@@ -1,0 +1,90 @@
+{
+ "experiment": "E-196",
+ "decision": "D-418",
+ "result": "pass",
+ "commit": "d9a3a41045633ddd1426fa84ff71f3fa44b5c702",
+ "ran_utc": "2026-11-15T08:17:09+00:00",
+ "what": "pipeline/spokane_score.py dry-run: the scoring path on synthetic inputs in a throwaway clone with a bare remote (guard G-F)",
+ "registration_draft_sha256": "89319390699b6b1dec3c81d6f764cd4d614a66bc0c5ad2238e4ba5ed182ff50e",
+ "synthetic_sha256": "6afb444169cd7f452d096a26b310c3379dc6a12b3cb46698143e971faad0358c",
+ "code_sha256": {
+  "pipeline/spokane_score.py": "f6a059f460c2f4befab1b9621bddfe464e5e7e6252e0f22bb0ff139f4e02ff6b",
+  "pipeline/retrocast_outcomes.py": "6d266705d03b4202b05e8d31fb9e15a76b31f8901de0094abbec2c8da926aee4",
+  "pipeline/retrocast.py": "80eada5f2584305aac25cb6e1ce95bcdb3ae301b4af4dadcec9b7a2070d1ee8b"
+ },
+ "dummy_result": {
+  "result": "FAIL",
+  "actual": 100,
+  "forecast_80pct": {
+   "p10": 60,
+   "p50": 110,
+   "p90": 210
+  }
+ },
+ "sealed_material_read": "none: synthetic seals and synthetic region files only; no case file, as-of folder or outcome was opened",
+ "steps": [
+  {
+   "step": "clone, bare remote, branch tracks origin/phase3/cross-validation",
+   "ok": true
+  },
+  {
+   "step": "before the registration exists, check refuses",
+   "ok": true,
+   "detail": "refused:\n  validation/registrations/e196_registration.json does not exist\n"
+  },
+  {
+   "step": "commit through the hooks (Rules Gate with gitleaks and the R20 lint)",
+   "ok": true,
+   "detail": "     \nPASS  R18  No API keys required                      \nPASS  R19  Copy guide: no banned words               \nPASS  R20  Registrations carry test guards G-A to G-G\n            1 registrations linted, 0 grandfathered (before D-338)\n\nRules Gate: all applicable checks passed\nno-inspection rule lifted (D-284): nothing to scan\nPASS  R11  AI-use log updated\n\nRules Gate: all applicable checks passed\n"
+  },
+  {
+   "step": "the guard refuses a registration on no remote branch",
+   "ok": true,
+   "detail": "refused:\n  the commit holding validation/registrations/e196_registration.json is on no remote branch (push it first)\n  the commit holding validation/registrations/e196_registration.sha256 is on no remote branch (push it first)\n"
+  },
+  {
+   "step": "push to the bare remote; the registration guard now holds",
+   "ok": true,
+   "detail": "registration guard holds; not scored\n"
+  },
+  {
+   "step": "unlock refused before the review record and unlock exist",
+   "ok": true,
+   "detail": "validation/accuracy/e196_scoring_unlock.json does not exist"
+  },
+  {
+   "step": "the scorer refuses without the scoring unlock and writes nothing",
+   "ok": true,
+   "detail": " RESULT, SEALED_LOG), root=root)\n  File \"/private/var/folders/6w/2xxv160x367_t_wf_5sg1fzh0000gn/T/e196-dry-run-brxcnc2n/clone/pipeline/scoring_unlock.py\", line 212, in require_scoring_unlock\n    raise ScoringRefused(f\"{experiment} scoring refused:\\n  \" + \"\\n  \".join(probs))\npipeline.scoring_unlock.ScoringRefused: E-196 scoring refused:\n  validation/accuracy/e196_scoring_unlock.json does not exist\n"
+  },
+  {
+   "step": "review and unlock commit through the hooks",
+   "ok": true,
+   "detail": "     \nPASS  R18  No API keys required                      \nPASS  R19  Copy guide: no banned words               \nPASS  R20  Registrations carry test guards G-A to G-G\n            0 registrations linted, 0 grandfathered (before D-338)\n\nRules Gate: all applicable checks passed\nno-inspection rule lifted (D-284): nothing to scan\nPASS  R11  AI-use log updated\n\nRules Gate: all applicable checks passed\n"
+  },
+  {
+   "step": "the shared unlock accepts it",
+   "ok": true
+  },
+  {
+   "step": "score on the synthetic inputs: forecast record commit and push (start marker), outcome through the D-418 loader, result commit and push",
+   "ok": true,
+   "detail": "E-196 FAIL (stub)\n"
+  },
+  {
+   "step": "the outcome is the synthetic case place's sum only (poisoned rows never parsed); a reading; tree clean",
+   "ok": true,
+   "detail": "{\"actual\": 100, \"result\": \"FAIL\"}"
+  },
+  {
+   "step": "start marker and result on the remote branch, the marker first",
+   "ok": true,
+   "detail": "E-196 scored once (stub): FAIL (D-418)\nE-196 start marker: the freeze-5 forecast of spokane_boca_2022, pushed before any outcome is read (scored once, D-418)\nE-196 dry run: review record and scoring unlock\nE-196 dry run: registration copy\nD-418: E-196 dry run excludes the clone's linked .venv (clean"
+  },
+  {
+   "step": "a second run is refused (scored once)",
+   "ok": true,
+   "detail": "e196 score: refused:\n  validation/accuracy/e196/forecast.json exists or existed: E-196 is scored once and never again\n  validation/accuracy/e196/result.json exists or existed: E-196 is scored once and never again\n"
+  }
+ ]
+}

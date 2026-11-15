@@ -67,9 +67,14 @@ GIT_REMOTE_ALLOW = {
                                          "local path, no remote reached)",
     ("tools/e194_market_balance.py", "clone"): "E-194 dry run only (D-397): clones this checkout into a throwaway local folder (git "
                                                "clone of a local path, no remote reached)",
+    ("pipeline/spokane_score.py", "clone"): "E-196 dry run only (D-418): clones this checkout into a throwaway local folder (git "
+                                            "clone of a local path, no remote reached)",
 }
 # Process calls whose command is built in a variable: each file and what the variable holds (checked by hand, 2026-10-18).
 VARIABLE_CMD = {
+    "pipeline/spokane_score.py": "cmd = pipeline.retrocast.run_command: node cli/run.ts on the E-196 as-of folder (offline); downloads "
+                                 "only through pipeline.retrocast build and the outcome loader (pipeline.http); the dry run's throwaway "
+                                 "clone pushes to its own local bare remote (D-418)",
     "pipeline/e193_score.py": "cmd = node tools/pencils_check.ts --origin O --rows FILE --out FILE (the E-193 layer, offline); the dry "
                               "run's git -C <throwaway clone> commit and push go to its own local bare remote (D-399)",
     "pipeline/e189_score.py": "cmd = git -C <checkout> ... (commit, push to origin with an explicit refspec, push --dry-run; the dry "
