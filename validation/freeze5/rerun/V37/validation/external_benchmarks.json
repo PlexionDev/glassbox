@@ -1,0 +1,745 @@
+{
+ "decision": "D-108",
+ "weakness": "W3",
+ "retrieved": "2026-10-17",
+ "horizon": "2027-2031",
+ "conversion_rule": "A published figure is converted only when it is a statewide flow over a stated period: its annual average x 5 years. Stock gaps (a level at one date) and figures with no unit count are shown side by side with the difference in definition stated, with no ratio.",
+ "ratio": "Glassbox P50 / converted published figure",
+ "freshness": "Each row stores the golden live P50 of its headline at build time (golden_live_p50_at_build); a test fails when the golden runs move, so the panel must be rebuilt after any change to model outputs.",
+ "inputs_note": "SB 1346 run used the Census ACS place table (acs5_place_housing) built in the bills worktree, since the shared processed folder lacks it; all other data identical (the plain PA run gives the same run ID with that folder).",
+ "sources": {
+  "pa_hap_2026": {
+   "publisher": "Commonwealth of Pennsylvania (Governor's Office; Department of Community and Economic Development)",
+   "title": "Pennsylvania Housing Action Plan 2026-2035",
+   "date": "2026-02-12",
+   "url": "https://dced.pa.gov/housing-and-development/pennsylvania-housing-action-plan/",
+   "document_url": "https://dced.pa.gov/download/housing-action-plan-2026/?wpdmdl=128767",
+   "pages": "letter page; p. 12 'Housing Supply vs. Demand'; p. 13 'Increasing Housing Demand, Stalled Housing Supply'",
+   "quote": "Pennsylvania will need to add 450,000 new housing units to our supply by 2035",
+   "method_stated": "Based on demographic trends, current construction rates and aging homes; source footnoted as DCED; method and base year not published.",
+   "citation_terms": "State government publication; no license or reuse terms stated. Figures cited with attribution and one short quote; no text, tables or graphics reproduced."
+  },
+  "nh_hna_2023": {
+   "publisher": "New Hampshire Housing (New Hampshire Housing Finance Authority); prepared by Root Policy Research",
+   "title": "2023 New Hampshire Statewide Housing Needs Assessment",
+   "date": "2023-03",
+   "url": "https://files.portsmouthnh.gov/files/planning/NH_Statewide-Housing-Needs-Assessment-2023.pdf",
+   "document_url": "https://files.portsmouthnh.gov/files/planning/NH_Statewide-Housing-Needs-Assessment-2023.pdf",
+   "pages": "Executive Summary pp. 1-7; Section IV (Need Forecasts) p. 1",
+   "quote": "building permit activity must increase by 36% statewide through 2030",
+   "method_stated": "Household growth from population projections at a 71% ownership rate, plus the 2022 shortage needed to reach 5% rental and 2% owner vacancy, smoothed over 2020-2040; year-round units only (seasonal demand reported separately).",
+   "citation_terms": "Public housing-finance agency report; no license or reuse terms stated. Figures cited with attribution and one short quote; nothing reproduced. Copy used is the one posted by the City of Portsmouth; no newer statewide assessment was found."
+  },
+  "ufg_2024": {
+   "publisher": "Up for Growth",
+   "title": "Housing Underproduction in the U.S. 2024",
+   "date": "2024-10-29",
+   "url": "https://upforgrowth.org/apply-the-vision/housing-underproduction-reports/",
+   "document_url": "https://upforgrowth.org/wp-content/uploads/2024/10/2024_Housing-Underproduction-in-the-U.S.-Report_Final-c-1.pdf",
+   "pages": "p. 10, map 'Units of underproduction, 2022'",
+   "quote": "the gap between the housing we have and the housing we need",
+   "method_stated": "Target units = (households + missing households) x 1.05, minus occupied units (total less second/vacation homes and uninhabitable units); a stock gap in 2022, not a flow.",
+   "citation_terms": "Copyright Up for Growth; no reuse terms stated. Two state figures cited with attribution; map and data not reproduced. The 2025 edition's public dataset is metro-level only."
+  },
+  "pa_hb2186_fiscal_note": {
+   "publisher": "Pennsylvania House Appropriations Committee",
+   "title": "Fiscal Note, House Bill 2186, PN 3373",
+   "date": "2026-06-01",
+   "url": "https://www.palegis.us/legislation/bills/2025/hb2186",
+   "document_url": "https://www.palegis.us/WU01/LI/BI/FN/2025/0/HB2186P3373.pdf",
+   "pages": "p. 1",
+   "quote": "This bill will have no impact on commonwealth funds.",
+   "method_stated": "Fiscal effect on state funds only; no housing-unit estimate.",
+   "citation_terms": "Official legislative record; cited with attribution."
+  }
+ },
+ "not_used": [
+  "National shortage estimates by mortgage and listing firms and realtor groups: national or metro level, and their reuse terms were not confirmed, so not cited",
+  "Sources the repo rules restrict were not consulted"
+ ],
+ "rows": [
+  {
+   "id": "PA-baseline",
+   "state": "42",
+   "headline": "baseline",
+   "bill": null,
+   "glassbox": {
+    "label": "No-reform baseline",
+    "measure": "homes permitted (Census Building Permits Survey units), statewide, 2027-2031",
+    "p10": 120694,
+    "p50": 138620,
+    "p90": 169533,
+    "run_id": "cefc59635355",
+    "command": "make setup && make data-live && node cli/run.ts --state 42"
+   },
+   "comparisons": [
+    {
+     "source": "pa_hap_2026",
+     "published_figure": "Shortfall of nearly 185,000 units by 2035 at the current build rate, against a need of 450,000; production must rise 18,500 a year (nearly 70%)",
+     "published_definition": "Housing units added to supply over the plan period 2026-2035 at the 'current build rate' (450,000 - 185,000 = 265,000; 26,500 a year, which the plan's +18,500 a year and 'nearly 70%' confirm). Whether permits or completions is not stated.",
+     "conversion_to_2027_2031": "26,500 a year x 5",
+     "comparable_five_year": 132500,
+     "comparable_five_year_range": null,
+     "ratio_glassbox_p50_to_published": 1.046,
+     "comparability": "converted",
+     "gap_kind": "agreement",
+     "gap_explanation": "Agree within about 5%, but not independently: both carry recent building forward (the plan's 26,500 a year; Glassbox's recent 25,280 permits a year, with its median about 10% above that pace since E-117 moved each county's median onto its recent level). If limit 23's low bias holds, actual permits would run above the plan's current-rate path."
+    },
+    {
+     "source": "pa_hap_2026",
+     "published_figure": "450,000 new housing units needed by 2035",
+     "published_definition": "Homes needed to meet projected demand and replace aging homes, 2026-2035 (a target, not a forecast)",
+     "conversion_to_2027_2031": "450,000 / 10 years x 5",
+     "comparable_five_year": 225000,
+     "comparable_five_year_range": null,
+     "ratio_glassbox_p50_to_published": 0.616,
+     "comparability": "converted",
+     "gap_kind": "definition",
+     "gap_explanation": "Definition: a need target, not a forecast; current law reaches about 62% of the needed pace, a five-year gap of about 86,000, close to the plan's own shortfall (about 92,500 per five years; this follows from the 1.05 ratio above)."
+    },
+    {
+     "source": "ufg_2024",
+     "published_figure": "Pennsylvania underproduction 105K units (2022)",
+     "published_definition": "Stock gap in 2022: target units (households incl. missing households x 1.05) minus occupied stock; a level, not a five-year flow",
+     "conversion_to_2027_2031": null,
+     "comparable_five_year": null,
+     "comparable_five_year_range": null,
+     "ratio_glassbox_p50_to_published": null,
+     "comparability": "side_by_side",
+     "gap_kind": "definition",
+     "gap_explanation": "Not convertible: a one-time stock gap, not a production pace; closing it would take production above household growth and replacement by about 105,000."
+    }
+   ],
+   "no_comparable_published_projection": false,
+   "searched": [],
+   "limit_23": "Limit 23 applies: the no-reform baseline's median county five-year total ran about 17% under the actual in expansion-year back-tests (start years 2010–2014, 2016 and 2018–2019, the E-058 back-test's) and neither under nor over the actual: about 0% over the full cycle (start years 2005–2020; validation/baseline_cycle_bias.json), so in an expansion actual permits are more likely above this figure than below it.",
+   "golden_live_p50_at_build": 137478
+  },
+  {
+   "id": "PA-net-homes",
+   "state": "42",
+   "headline": "net_homes",
+   "bill": null,
+   "glassbox": {
+    "label": "Net homes (new permitted + long-term vacant returned, net)",
+    "measure": "net additions to homes in use, 2027-2031",
+    "p10": 148542,
+    "p50": 166725,
+    "p90": 198078,
+    "run_id": "cefc59635355",
+    "command": "make setup && make data-live && node cli/run.ts --state 42"
+   },
+   "comparisons": [
+    {
+     "source": "pa_hap_2026",
+     "published_figure": "450,000 new housing units needed by 2035",
+     "published_definition": "Homes needed to meet projected demand and replace aging homes, 2026-2035",
+     "conversion_to_2027_2031": "450,000 / 10 years x 5",
+     "comparable_five_year": 225000,
+     "comparable_five_year_range": null,
+     "ratio_glassbox_p50_to_published": 0.741,
+     "comparability": "converted",
+     "gap_kind": "definition",
+     "gap_explanation": "Definition: net homes add vacant homes returned to use and subtract demolitions, which the plan's need counts as replacement; current law reaches about 74% of the needed pace (a target, not a forecast)."
+    }
+   ],
+   "no_comparable_published_projection": false,
+   "searched": [],
+   "limit_23": "Limit 23 applies to the permitted component: the no-reform baseline's median county five-year total ran about 17% under the actual in expansion-year back-tests (start years 2010–2014, 2016 and 2018–2019, the E-058 back-test's) and neither under nor over the actual: about 0% over the full cycle (start years 2005–2020; validation/baseline_cycle_bias.json), so in an expansion actual net additions are more likely above this figure than below it.",
+   "golden_live_p50_at_build": 165227
+  },
+  {
+   "id": "PA-adu_benchmark",
+   "state": "42",
+   "headline": "adu_benchmark",
+   "bill": null,
+   "glassbox": {
+    "label": "ADU benchmark (one detached ADU per single-family lot, no parking)",
+    "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
+    "p10": 2034,
+    "p50": 3912,
+    "p90": 6961,
+    "run_id": "cefc59635355",
+    "command": "make setup && make data-live && node cli/run.ts --state 42"
+   },
+   "comparisons": [],
+   "no_comparable_published_projection": true,
+   "gap_explanation": "No comparable published projection of this reform's effect in this state was found; nothing to compare.",
+   "searched": [
+    "Pennsylvania Housing Action Plan 2026-2035 (lists ADUs, missing middle and parking reform as actions; no unit estimate for any)",
+    "palegis.us bill pages for HB 2186, SB 1346, HB 2185 and HB 2155 (fiscal note only for HB 2186: no housing-unit estimate; none posted for the other three)",
+    "PHFA Pennsylvania Comprehensive Housing Study (March 2024): affordability deficit only, no reform-effect projection",
+    "Pew Charitable Trusts Pennsylvania housing brief (March 2025): historical permits vs households, recommends reforms, no projection",
+    "Terner Center: reform-effect estimates are for California (SB 9) and none for Pennsylvania",
+    "Up for Growth 2024 and 2025 reports: shortage levels only, no reform-effect projection",
+    "Press and advocacy coverage of HB 2186 / SB 1346 (no unit estimate found)"
+   ],
+   "limit_23": null,
+   "context": {
+    "plan_added_production_five_year": 92500,
+    "share_of_plan_gap": 0.042,
+    "note": "Context only, not a benchmark: the increment as a share of the Housing Action Plan's +18,500 homes a year (92,500 per five years)."
+   },
+   "golden_live_p50_at_build": 3764
+  },
+  {
+   "id": "PA-missing_middle_benchmark",
+   "state": "42",
+   "headline": "missing_middle_benchmark",
+   "bill": null,
+   "glassbox": {
+    "label": "Missing-middle benchmark (2-6 homes on single-family lots)",
+    "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
+    "p10": 2882,
+    "p50": 5608,
+    "p90": 9390,
+    "run_id": "cefc59635355",
+    "command": "make setup && make data-live && node cli/run.ts --state 42"
+   },
+   "comparisons": [],
+   "no_comparable_published_projection": true,
+   "gap_explanation": "No comparable published projection of this reform's effect in this state was found; nothing to compare.",
+   "searched": [
+    "Pennsylvania Housing Action Plan 2026-2035 (lists ADUs, missing middle and parking reform as actions; no unit estimate for any)",
+    "palegis.us bill pages for HB 2186, SB 1346, HB 2185 and HB 2155 (fiscal note only for HB 2186: no housing-unit estimate; none posted for the other three)",
+    "PHFA Pennsylvania Comprehensive Housing Study (March 2024): affordability deficit only, no reform-effect projection",
+    "Pew Charitable Trusts Pennsylvania housing brief (March 2025): historical permits vs households, recommends reforms, no projection",
+    "Terner Center: reform-effect estimates are for California (SB 9) and none for Pennsylvania",
+    "Up for Growth 2024 and 2025 reports: shortage levels only, no reform-effect projection",
+    "Press and advocacy coverage of HB 2186 / SB 1346 (no unit estimate found)"
+   ],
+   "limit_23": null,
+   "context": {
+    "plan_added_production_five_year": 92500,
+    "share_of_plan_gap": 0.061,
+    "note": "Context only, not a benchmark: the increment as a share of the Housing Action Plan's +18,500 homes a year (92,500 per five years)."
+   },
+   "golden_live_p50_at_build": 5720
+  },
+  {
+   "id": "PA-parking_benchmark",
+   "state": "42",
+   "headline": "parking_benchmark",
+   "bill": null,
+   "glassbox": {
+    "label": "Parking benchmark (minimums removed for 2+ home buildings)",
+    "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
+    "p10": 802,
+    "p50": 2272,
+    "p90": 6000,
+    "run_id": "cefc59635355",
+    "command": "make setup && make data-live && node cli/run.ts --state 42"
+   },
+   "comparisons": [],
+   "no_comparable_published_projection": true,
+   "gap_explanation": "No comparable published projection of this reform's effect in this state was found; nothing to compare.",
+   "searched": [
+    "Pennsylvania Housing Action Plan 2026-2035 (lists ADUs, missing middle and parking reform as actions; no unit estimate for any)",
+    "palegis.us bill pages for HB 2186, SB 1346, HB 2185 and HB 2155 (fiscal note only for HB 2186: no housing-unit estimate; none posted for the other three)",
+    "PHFA Pennsylvania Comprehensive Housing Study (March 2024): affordability deficit only, no reform-effect projection",
+    "Pew Charitable Trusts Pennsylvania housing brief (March 2025): historical permits vs households, recommends reforms, no projection",
+    "Terner Center: reform-effect estimates are for California (SB 9) and none for Pennsylvania",
+    "Up for Growth 2024 and 2025 reports: shortage levels only, no reform-effect projection",
+    "Press and advocacy coverage of HB 2186 / SB 1346 (no unit estimate found)"
+   ],
+   "limit_23": "Limit 23 applies: this increment is computed on baseline homes and inherits the baseline's lean (the no-reform baseline's median county five-year total ran about 17% under the actual in expansion-year back-tests (start years 2010–2014, 2016 and 2018–2019, the E-058 back-test's) and neither under nor over the actual: about 0% over the full cycle (start years 2005–2020; validation/baseline_cycle_bias.json)), so in an expansion it is likely understated by a similar share.",
+   "context": {
+    "plan_added_production_five_year": 92500,
+    "share_of_plan_gap": 0.025,
+    "note": "Context only, not a benchmark: the increment as a share of the Housing Action Plan's +18,500 homes a year (92,500 per five years)."
+   },
+   "golden_live_p50_at_build": 2306
+  },
+  {
+   "id": "PA-tod_benchmark",
+   "state": "42",
+   "headline": "tod_benchmark",
+   "bill": null,
+   "glassbox": {
+    "label": "TOD benchmark (density near major transit stops)",
+    "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
+    "p10": 4126,
+    "p50": 11427,
+    "p90": 20532,
+    "run_id": "cefc59635355",
+    "command": "make setup && make data-live && node cli/run.ts --state 42"
+   },
+   "comparisons": [],
+   "no_comparable_published_projection": true,
+   "gap_explanation": "No comparable published projection of this reform's effect in this state was found; nothing to compare.",
+   "searched": [
+    "Pennsylvania Housing Action Plan 2026-2035 (lists ADUs, missing middle and parking reform as actions; no unit estimate for any)",
+    "palegis.us bill pages for HB 2186, SB 1346, HB 2185 and HB 2155 (fiscal note only for HB 2186: no housing-unit estimate; none posted for the other three)",
+    "PHFA Pennsylvania Comprehensive Housing Study (March 2024): affordability deficit only, no reform-effect projection",
+    "Pew Charitable Trusts Pennsylvania housing brief (March 2025): historical permits vs households, recommends reforms, no projection",
+    "Terner Center: reform-effect estimates are for California (SB 9) and none for Pennsylvania",
+    "Up for Growth 2024 and 2025 reports: shortage levels only, no reform-effect projection",
+    "Press and advocacy coverage of HB 2186 / SB 1346 (no unit estimate found)"
+   ],
+   "limit_23": null,
+   "context": {
+    "plan_added_production_five_year": 92500,
+    "share_of_plan_gap": 0.124,
+    "note": "Context only, not a benchmark: the increment as a share of the Housing Action Plan's +18,500 homes a year (92,500 per five years)."
+   },
+   "golden_live_p50_at_build": 11921
+  },
+  {
+   "id": "PA-fee_benchmark",
+   "state": "42",
+   "headline": "fee_benchmark",
+   "bill": null,
+   "glassbox": {
+    "label": "Fee benchmark ($50,000 to $25,000 per home)",
+    "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
+    "p10": 4004,
+    "p50": 7393,
+    "p90": 14668,
+    "run_id": "cefc59635355",
+    "command": "make setup && make data-live && node cli/run.ts --state 42"
+   },
+   "comparisons": [],
+   "no_comparable_published_projection": true,
+   "gap_explanation": "No comparable published projection of this reform's effect in this state was found; nothing to compare.",
+   "searched": [
+    "Pennsylvania Housing Action Plan 2026-2035 (lists ADUs, missing middle and parking reform as actions; no unit estimate for any)",
+    "palegis.us bill pages for HB 2186, SB 1346, HB 2185 and HB 2155 (fiscal note only for HB 2186: no housing-unit estimate; none posted for the other three)",
+    "PHFA Pennsylvania Comprehensive Housing Study (March 2024): affordability deficit only, no reform-effect projection",
+    "Pew Charitable Trusts Pennsylvania housing brief (March 2025): historical permits vs households, recommends reforms, no projection",
+    "Terner Center: reform-effect estimates are for California (SB 9) and none for Pennsylvania",
+    "Up for Growth 2024 and 2025 reports: shortage levels only, no reform-effect projection",
+    "Press and advocacy coverage of HB 2186 / SB 1346 (no unit estimate found)"
+   ],
+   "limit_23": "Limit 23 applies: this increment is computed on baseline homes and inherits the baseline's lean (the no-reform baseline's median county five-year total ran about 17% under the actual in expansion-year back-tests (start years 2010–2014, 2016 and 2018–2019, the E-058 back-test's) and neither under nor over the actual: about 0% over the full cycle (start years 2005–2020; validation/baseline_cycle_bias.json)), so in an expansion it is likely understated by a similar share.",
+   "context": {
+    "plan_added_production_five_year": 92500,
+    "share_of_plan_gap": 0.08,
+    "note": "Context only, not a benchmark: the increment as a share of the Housing Action Plan's +18,500 homes a year (92,500 per five years)."
+   },
+   "golden_live_p50_at_build": 7338
+  },
+  {
+   "id": "PA-fee_companion_documented_fees",
+   "state": "42",
+   "headline": "fee_companion_documented_fees",
+   "bill": null,
+   "glassbox": {
+    "label": "Fee companion (50% cut of documented-or-pooled county fees, E-101)",
+    "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
+    "p10": 738,
+    "p50": 1583,
+    "p90": 3580,
+    "run_id": "cefc59635355",
+    "command": "make setup && make data-live && node cli/run.ts --state 42"
+   },
+   "comparisons": [],
+   "no_comparable_published_projection": true,
+   "gap_explanation": "No comparable published projection of this reform's effect in this state was found; nothing to compare.",
+   "searched": [
+    "Pennsylvania Housing Action Plan 2026-2035 (lists ADUs, missing middle and parking reform as actions; no unit estimate for any)",
+    "palegis.us bill pages for HB 2186, SB 1346, HB 2185 and HB 2155 (fiscal note only for HB 2186: no housing-unit estimate; none posted for the other three)",
+    "PHFA Pennsylvania Comprehensive Housing Study (March 2024): affordability deficit only, no reform-effect projection",
+    "Pew Charitable Trusts Pennsylvania housing brief (March 2025): historical permits vs households, recommends reforms, no projection",
+    "Terner Center: reform-effect estimates are for California (SB 9) and none for Pennsylvania",
+    "Up for Growth 2024 and 2025 reports: shortage levels only, no reform-effect projection",
+    "Press and advocacy coverage of HB 2186 / SB 1346 (no unit estimate found)"
+   ],
+   "limit_23": "Limit 23 applies: this increment is computed on baseline homes and inherits the baseline's lean (the no-reform baseline's median county five-year total ran about 17% under the actual in expansion-year back-tests (start years 2010–2014, 2016 and 2018–2019, the E-058 back-test's) and neither under nor over the actual: about 0% over the full cycle (start years 2005–2020; validation/baseline_cycle_bias.json)), so in an expansion it is likely understated by a similar share.",
+   "context": {
+    "plan_added_production_five_year": 92500,
+    "share_of_plan_gap": 0.017,
+    "note": "Context only, not a benchmark: the increment as a share of the Housing Action Plan's +18,500 homes a year (92,500 per five years)."
+   },
+   "golden_live_p50_at_build": 1596
+  },
+  {
+   "id": "PA-HB2186",
+   "state": "42",
+   "headline": "adu_benchmark",
+   "bill": "HB 2186",
+   "glassbox": {
+    "label": "HB 2186 (ADU by right, all municipalities): detached ADUs only (its headline counts all ADU types, D-175)",
+    "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
+    "p10": 2034,
+    "p50": 3912,
+    "p90": 6961,
+    "run_id": "cefc59635355",
+    "command": "make setup && make data-live && node cli/run.ts --state 42"
+   },
+   "comparisons": [
+    {
+     "source": "pa_hb2186_fiscal_note",
+     "published_figure": "No impact on commonwealth funds (no housing-unit estimate)",
+     "published_definition": "State fiscal cost only",
+     "conversion_to_2027_2031": null,
+     "comparable_five_year": null,
+     "comparable_five_year_range": null,
+     "ratio_glassbox_p50_to_published": null,
+     "comparability": "side_by_side",
+     "gap_kind": "definition",
+     "gap_explanation": "Not comparable: the only official estimate for any of the four bills covers state funds, not homes."
+    }
+   ],
+   "no_comparable_published_projection": true,
+   "gap_explanation": "No comparable published projection of this reform's effect in this state was found; nothing to compare.",
+   "searched": [
+    "Pennsylvania Housing Action Plan 2026-2035 (lists ADUs, missing middle and parking reform as actions; no unit estimate for any)",
+    "palegis.us bill pages for HB 2186, SB 1346, HB 2185 and HB 2155 (fiscal note only for HB 2186: no housing-unit estimate; none posted for the other three)",
+    "PHFA Pennsylvania Comprehensive Housing Study (March 2024): affordability deficit only, no reform-effect projection",
+    "Pew Charitable Trusts Pennsylvania housing brief (March 2025): historical permits vs households, recommends reforms, no projection",
+    "Terner Center: reform-effect estimates are for California (SB 9) and none for Pennsylvania",
+    "Up for Growth 2024 and 2025 reports: shortage levels only, no reform-effect projection",
+    "Press and advocacy coverage of HB 2186 / SB 1346 (no unit estimate found)"
+   ],
+   "limit_23": null,
+   "context": {
+    "plan_added_production_five_year": 92500,
+    "share_of_plan_gap": 0.042,
+    "note": "Context only, not a benchmark: the increment as a share of the Housing Action Plan's +18,500 homes a year."
+   },
+   "golden_live_p50_at_build": 3764
+  },
+  {
+   "id": "PA-SB1346",
+   "state": "42",
+   "headline": "adu_benchmark",
+   "bill": "SB 1346",
+   "glassbox": {
+    "label": "SB 1346 (ADU by right; the MPC's § 107 does not name first- or second-class cities, so Philadelphia and Pittsburgh are treated as excluded; whether \"home rule municipality\" brings them in is a question for counsel)",
+    "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
+    "p10": 1974,
+    "p50": 3807,
+    "p90": 6769,
+    "run_id": "fd02f04f8c3f",
+    "command": "make setup && make data-live && node cli/run.ts --state 42 --exclude-places 4260000:42101,4261000:42003"
+   },
+   "comparisons": [],
+   "no_comparable_published_projection": true,
+   "gap_explanation": "No comparable published projection of this reform's effect in this state was found; nothing to compare.",
+   "searched": [
+    "Pennsylvania Housing Action Plan 2026-2035 (lists ADUs, missing middle and parking reform as actions; no unit estimate for any)",
+    "palegis.us bill pages for HB 2186, SB 1346, HB 2185 and HB 2155 (fiscal note only for HB 2186: no housing-unit estimate; none posted for the other three)",
+    "PHFA Pennsylvania Comprehensive Housing Study (March 2024): affordability deficit only, no reform-effect projection",
+    "Pew Charitable Trusts Pennsylvania housing brief (March 2025): historical permits vs households, recommends reforms, no projection",
+    "Terner Center: reform-effect estimates are for California (SB 9) and none for Pennsylvania",
+    "Up for Growth 2024 and 2025 reports: shortage levels only, no reform-effect projection",
+    "Press and advocacy coverage of HB 2186 / SB 1346 (no unit estimate found)"
+   ],
+   "limit_23": null,
+   "context": {
+    "plan_added_production_five_year": 92500,
+    "share_of_plan_gap": 0.041,
+    "note": "Context only, not a benchmark: the increment as a share of the Housing Action Plan's +18,500 homes a year."
+   },
+   "golden_live_p50_at_build": 3764
+  },
+  {
+   "id": "PA-HB2185",
+   "state": "42",
+   "headline": "missing_middle_benchmark",
+   "bill": "HB 2185",
+   "glassbox": {
+    "label": "HB 2185 (duplex to quadplex by right, no parking minimums for them)",
+    "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
+    "p10": 3365,
+    "p50": 6051,
+    "p90": 9887,
+    "run_id": "a2f84e0691fd",
+    "command": "make setup && make data-live && node cli/run.ts --state 42 --set middle_max_units=4 --middle-parking market"
+   },
+   "comparisons": [],
+   "no_comparable_published_projection": true,
+   "gap_explanation": "No comparable published projection of this reform's effect in this state was found; nothing to compare.",
+   "searched": [
+    "Pennsylvania Housing Action Plan 2026-2035 (lists ADUs, missing middle and parking reform as actions; no unit estimate for any)",
+    "palegis.us bill pages for HB 2186, SB 1346, HB 2185 and HB 2155 (fiscal note only for HB 2186: no housing-unit estimate; none posted for the other three)",
+    "PHFA Pennsylvania Comprehensive Housing Study (March 2024): affordability deficit only, no reform-effect projection",
+    "Pew Charitable Trusts Pennsylvania housing brief (March 2025): historical permits vs households, recommends reforms, no projection",
+    "Terner Center: reform-effect estimates are for California (SB 9) and none for Pennsylvania",
+    "Up for Growth 2024 and 2025 reports: shortage levels only, no reform-effect projection",
+    "Press and advocacy coverage of HB 2186 / SB 1346 (no unit estimate found)"
+   ],
+   "limit_23": null,
+   "context": {
+    "plan_added_production_five_year": 92500,
+    "share_of_plan_gap": 0.065,
+    "note": "Context only, not a benchmark: the increment as a share of the Housing Action Plan's +18,500 homes a year."
+   },
+   "golden_live_p50_at_build": 5720
+  },
+  {
+   "id": "PA-HB2155",
+   "state": "42",
+   "headline": "parking_benchmark",
+   "bill": "HB 2155",
+   "glassbox": {
+    "label": "HB 2155 (no municipal parking minimums): parking benchmark unchanged",
+    "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
+    "p10": 802,
+    "p50": 2272,
+    "p90": 6000,
+    "run_id": "cefc59635355",
+    "command": "make setup && make data-live && node cli/run.ts --state 42"
+   },
+   "comparisons": [],
+   "no_comparable_published_projection": true,
+   "gap_explanation": "No comparable published projection of this reform's effect in this state was found; nothing to compare.",
+   "searched": [
+    "Pennsylvania Housing Action Plan 2026-2035 (lists ADUs, missing middle and parking reform as actions; no unit estimate for any)",
+    "palegis.us bill pages for HB 2186, SB 1346, HB 2185 and HB 2155 (fiscal note only for HB 2186: no housing-unit estimate; none posted for the other three)",
+    "PHFA Pennsylvania Comprehensive Housing Study (March 2024): affordability deficit only, no reform-effect projection",
+    "Pew Charitable Trusts Pennsylvania housing brief (March 2025): historical permits vs households, recommends reforms, no projection",
+    "Terner Center: reform-effect estimates are for California (SB 9) and none for Pennsylvania",
+    "Up for Growth 2024 and 2025 reports: shortage levels only, no reform-effect projection",
+    "Press and advocacy coverage of HB 2186 / SB 1346 (no unit estimate found)"
+   ],
+   "limit_23": "Limit 23 applies: this increment is computed on baseline homes and inherits the baseline's lean (the no-reform baseline's median county five-year total ran about 17% under the actual in expansion-year back-tests (start years 2010–2014, 2016 and 2018–2019, the E-058 back-test's) and neither under nor over the actual: about 0% over the full cycle (start years 2005–2020; validation/baseline_cycle_bias.json)), so in an expansion it is likely understated by a similar share.",
+   "context": {
+    "plan_added_production_five_year": 92500,
+    "share_of_plan_gap": 0.025,
+    "note": "Context only, not a benchmark: the increment as a share of the Housing Action Plan's +18,500 homes a year."
+   },
+   "golden_live_p50_at_build": 2306
+  },
+  {
+   "id": "NH-baseline",
+   "state": "33",
+   "headline": "baseline",
+   "bill": null,
+   "glassbox": {
+    "label": "No-reform baseline",
+    "measure": "homes permitted (Census Building Permits Survey units), statewide, 2027-2031",
+    "p10": 21323,
+    "p50": 26633,
+    "p90": 38375,
+    "run_id": "03a33854dbee",
+    "command": "make setup && make data-live && node cli/run.ts --state 33"
+   },
+   "comparisons": [
+    {
+     "source": "nh_hna_2023",
+     "published_figure": "Permits must rise 36% through 2030 from about 4,000 a year (2017-2021)",
+     "published_definition": "Required building-permit pace to meet year-round need through 2030 (about 5,440 a year)",
+     "conversion_to_2027_2031": "4,000 x 1.36 x 5",
+     "comparable_five_year": 27200,
+     "comparable_five_year_range": null,
+     "ratio_glassbox_p50_to_published": 0.979,
+     "comparability": "converted",
+     "gap_kind": "agreement",
+     "gap_explanation": "Close (ratio about 0.98): recent permits (about 4,850 a year) are about 89% of the required pace; Glassbox's median (about 5,340 a year) sits about 10% above recent pace, which brings it near. Not an independent check: the published figure is a target. The requirement runs to 2030, Glassbox covers 2027-2031."
+    },
+    {
+     "source": "nh_hna_2023",
+     "published_figure": "59,934 year-round units needed 2020-2030 (includes part of the 2022 shortage of 23,670, smoothed over 2020-2040)",
+     "published_definition": "Year-round housing units needed, 2020-2030, shortage smoothed over 2020-2040; excludes seasonal and second homes",
+     "conversion_to_2027_2031": "59,934 / 10 years x 5",
+     "comparable_five_year": 29967,
+     "comparable_five_year_range": null,
+     "ratio_glassbox_p50_to_published": 0.889,
+     "comparability": "converted",
+     "gap_kind": "horizon",
+     "gap_explanation": "Horizon and definition: the 2020s need front-loads growth that the 2030s do not repeat; permits also include seasonal homes the need excludes, so year-round supply falls short by more than the ratio shows."
+    },
+    {
+     "source": "nh_hna_2023",
+     "published_figure": "88,395 year-round units needed 2020-2040; 102,200-111,700 including seasonal and second-home demand",
+     "published_definition": "Housing units needed, 2020-2040, including seasonal and second-home demand (the definition closest to all permits)",
+     "conversion_to_2027_2031": "106,950 (midpoint) / 20 years x 5",
+     "comparable_five_year": 26738,
+     "comparable_five_year_range": [
+      25550,
+      27925
+     ],
+     "ratio_glassbox_p50_to_published": 0.996,
+     "comparability": "converted",
+     "gap_kind": "definition",
+     "gap_explanation": "Current law meets the twenty-year average need including seasonal homes (ratio about 1.00; a target, not a forecast); the year-round-only figure (22,099 per five years) is below the baseline because it averages in a slower 2030s."
+    },
+    {
+     "source": "ufg_2024",
+     "published_figure": "New Hampshire underproduction 26K units (2022)",
+     "published_definition": "Stock gap in 2022, a level, not a five-year flow",
+     "conversion_to_2027_2031": null,
+     "comparable_five_year": null,
+     "comparable_five_year_range": null,
+     "ratio_glassbox_p50_to_published": null,
+     "comparability": "side_by_side",
+     "gap_kind": "definition",
+     "gap_explanation": "Not convertible: a one-time stock gap of the same order as the assessment's 23,670 shortage (2022)."
+    }
+   ],
+   "no_comparable_published_projection": false,
+   "searched": [],
+   "limit_23": "Limit 23 applies: the no-reform baseline's median county five-year total ran about 17% under the actual in expansion-year back-tests (start years 2010–2014, 2016 and 2018–2019, the E-058 back-test's) and neither under nor over the actual: about 0% over the full cycle (start years 2005–2020; validation/baseline_cycle_bias.json), so in an expansion actual permits are more likely above this figure than below it.",
+   "golden_live_p50_at_build": 26898
+  },
+  {
+   "id": "NH-net-homes",
+   "state": "33",
+   "headline": "net_homes",
+   "bill": null,
+   "glassbox": {
+    "label": "Net homes (new permitted + long-term vacant returned, net)",
+    "measure": "net additions to homes in use, 2027-2031",
+    "p10": 20600,
+    "p50": 25887,
+    "p90": 37604,
+    "run_id": "03a33854dbee",
+    "command": "make setup && make data-live && node cli/run.ts --state 33"
+   },
+   "comparisons": [
+    {
+     "source": "nh_hna_2023",
+     "published_figure": "59,934 year-round units needed 2020-2030",
+     "published_definition": "Year-round housing units needed, 2020-2030 (net additions to the year-round stock)",
+     "conversion_to_2027_2031": "59,934 / 10 years x 5",
+     "comparable_five_year": 29967,
+     "comparable_five_year_range": null,
+     "ratio_glassbox_p50_to_published": 0.864,
+     "comparability": "converted",
+     "gap_kind": "definition",
+     "gap_explanation": "Current law falls about 13% short of the 2020s year-round need (a target, not a forecast); permits include seasonal homes the need excludes, so year-round additions are likely lower still."
+    }
+   ],
+   "no_comparable_published_projection": false,
+   "searched": [],
+   "limit_23": "Limit 23 applies to the permitted component: the no-reform baseline's median county five-year total ran about 17% under the actual in expansion-year back-tests (start years 2010–2014, 2016 and 2018–2019, the E-058 back-test's) and neither under nor over the actual: about 0% over the full cycle (start years 2005–2020; validation/baseline_cycle_bias.json), so in an expansion actual net additions are more likely above this figure than below it.",
+   "golden_live_p50_at_build": 26196
+  },
+  {
+   "id": "NH-adu_benchmark",
+   "state": "33",
+   "headline": "adu_benchmark",
+   "bill": null,
+   "glassbox": {
+    "label": "ADU benchmark (increment over current law RSA 674:71-73)",
+    "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
+    "p10": 11,
+    "p50": 21,
+    "p90": 42,
+    "run_id": "03a33854dbee",
+    "command": "make setup && make data-live && node cli/run.ts --state 33"
+   },
+   "comparisons": [],
+   "no_comparable_published_projection": true,
+   "gap_explanation": "No comparable published projection of this reform's effect in this state was found; nothing to compare.",
+   "searched": [
+    "2023 New Hampshire Statewide Housing Needs Assessment (recommends local and state action; no reform-effect estimate)",
+    "HB 577 (2025) ADU law: bill record, NH Municipal Association guidance, NH BEA summary of changes (no unit estimate found)",
+    "Terner Center: no New Hampshire estimates",
+    "Up for Growth 2024 and 2025 reports: shortage levels only"
+   ],
+   "limit_23": null,
+   "context": null,
+   "golden_live_p50_at_build": 21
+  },
+  {
+   "id": "NH-missing_middle_benchmark",
+   "state": "33",
+   "headline": "missing_middle_benchmark",
+   "bill": null,
+   "glassbox": {
+    "label": "Missing-middle benchmark (2-6 homes on single-family lots)",
+    "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
+    "p10": 319,
+    "p50": 686,
+    "p90": 1252,
+    "run_id": "03a33854dbee",
+    "command": "make setup && make data-live && node cli/run.ts --state 33"
+   },
+   "comparisons": [],
+   "no_comparable_published_projection": true,
+   "gap_explanation": "No comparable published projection of this reform's effect in this state was found; nothing to compare.",
+   "searched": [
+    "2023 New Hampshire Statewide Housing Needs Assessment (recommends local and state action; no reform-effect estimate)",
+    "HB 577 (2025) ADU law: bill record, NH Municipal Association guidance, NH BEA summary of changes (no unit estimate found)",
+    "Terner Center: no New Hampshire estimates",
+    "Up for Growth 2024 and 2025 reports: shortage levels only"
+   ],
+   "limit_23": null,
+   "context": null,
+   "golden_live_p50_at_build": 703
+  },
+  {
+   "id": "NH-parking_benchmark",
+   "state": "33",
+   "headline": "parking_benchmark",
+   "bill": null,
+   "glassbox": {
+    "label": "Parking benchmark (minimums removed for 2+ home buildings)",
+    "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
+    "p10": 114,
+    "p50": 310,
+    "p90": 854,
+    "run_id": "03a33854dbee",
+    "command": "make setup && make data-live && node cli/run.ts --state 33"
+   },
+   "comparisons": [],
+   "no_comparable_published_projection": true,
+   "gap_explanation": "No comparable published projection of this reform's effect in this state was found; nothing to compare.",
+   "searched": [
+    "2023 New Hampshire Statewide Housing Needs Assessment (recommends local and state action; no reform-effect estimate)",
+    "HB 577 (2025) ADU law: bill record, NH Municipal Association guidance, NH BEA summary of changes (no unit estimate found)",
+    "Terner Center: no New Hampshire estimates",
+    "Up for Growth 2024 and 2025 reports: shortage levels only"
+   ],
+   "limit_23": "Limit 23 applies: this increment is computed on baseline homes and inherits the baseline's lean (the no-reform baseline's median county five-year total ran about 17% under the actual in expansion-year back-tests (start years 2010–2014, 2016 and 2018–2019, the E-058 back-test's) and neither under nor over the actual: about 0% over the full cycle (start years 2005–2020; validation/baseline_cycle_bias.json)), so in an expansion it is likely understated by a similar share.",
+   "context": null,
+   "golden_live_p50_at_build": 321
+  },
+  {
+   "id": "NH-tod_benchmark",
+   "state": "33",
+   "headline": "tod_benchmark",
+   "bill": null,
+   "glassbox": {
+    "label": "TOD benchmark (density near major transit stops)",
+    "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
+    "p10": 19,
+    "p50": 59,
+    "p90": 113,
+    "run_id": "03a33854dbee",
+    "command": "make setup && make data-live && node cli/run.ts --state 33"
+   },
+   "comparisons": [],
+   "no_comparable_published_projection": true,
+   "gap_explanation": "No comparable published projection of this reform's effect in this state was found; nothing to compare.",
+   "searched": [
+    "2023 New Hampshire Statewide Housing Needs Assessment (recommends local and state action; no reform-effect estimate)",
+    "HB 577 (2025) ADU law: bill record, NH Municipal Association guidance, NH BEA summary of changes (no unit estimate found)",
+    "Terner Center: no New Hampshire estimates",
+    "Up for Growth 2024 and 2025 reports: shortage levels only"
+   ],
+   "limit_23": null,
+   "context": null,
+   "golden_live_p50_at_build": 65
+  },
+  {
+   "id": "NH-fee_benchmark",
+   "state": "33",
+   "headline": "fee_benchmark",
+   "bill": null,
+   "glassbox": {
+    "label": "Fee benchmark ($50,000 to $25,000 per home)",
+    "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
+    "p10": 649,
+    "p50": 1213,
+    "p90": 2492,
+    "run_id": "03a33854dbee",
+    "command": "make setup && make data-live && node cli/run.ts --state 33"
+   },
+   "comparisons": [],
+   "no_comparable_published_projection": true,
+   "gap_explanation": "No comparable published projection of this reform's effect in this state was found; nothing to compare.",
+   "searched": [
+    "2023 New Hampshire Statewide Housing Needs Assessment (recommends local and state action; no reform-effect estimate)",
+    "HB 577 (2025) ADU law: bill record, NH Municipal Association guidance, NH BEA summary of changes (no unit estimate found)",
+    "Terner Center: no New Hampshire estimates",
+    "Up for Growth 2024 and 2025 reports: shortage levels only"
+   ],
+   "limit_23": "Limit 23 applies: this increment is computed on baseline homes and inherits the baseline's lean (the no-reform baseline's median county five-year total ran about 17% under the actual in expansion-year back-tests (start years 2010–2014, 2016 and 2018–2019, the E-058 back-test's) and neither under nor over the actual: about 0% over the full cycle (start years 2005–2020; validation/baseline_cycle_bias.json)), so in an expansion it is likely understated by a similar share.",
+   "context": null,
+   "golden_live_p50_at_build": 1249
+  }
+ ]
+}

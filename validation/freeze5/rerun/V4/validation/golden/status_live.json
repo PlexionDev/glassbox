@@ -1,0 +1,62 @@
+{
+ "mode": "live",
+ "passed": 0,
+ "total": 7,
+ "states": {
+  "12": {
+   "status": "CHANGED",
+   "report": "match",
+   "changed": {},
+   "seconds": 8.2
+  },
+  "33": {
+   "status": "CHANGED",
+   "report": "match",
+   "changed": {},
+   "seconds": 4.9
+  },
+  "39": {
+   "status": "CHANGED",
+   "report": "match",
+   "changed": {},
+   "seconds": 8.9
+  },
+  "42": {
+   "status": "CHANGED",
+   "report": "CHANGED",
+   "changed": {
+    "adu_benchmark_five_year_p50": [
+     3764,
+     3770
+    ],
+    "missing_middle_benchmark_five_year_p50": [
+     5720,
+     5726
+    ],
+    "fee_benchmark_five_year_p50": [
+     7338,
+     7340
+    ]
+   },
+   "seconds": 9.2
+  },
+  "48": {
+   "status": "CHANGED",
+   "report": "match",
+   "changed": {},
+   "seconds": 18.1
+  },
+  "53": {
+   "status": "CHANGED",
+   "report": "match",
+   "changed": {},
+   "seconds": 6.3
+  },
+  "06": {
+   "status": "CHANGED",
+   "report": "match",
+   "changed": {},
+   "seconds": 7.9
+  }
+ }
+}

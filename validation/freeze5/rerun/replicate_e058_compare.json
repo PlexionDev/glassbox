@@ -1,0 +1,255 @@
+{
+ "target": "E-058 baseline benchmark table",
+ "file": "validation/baseline_benchmarks.json",
+ "commit": "bc172f6a1ccaf5edcc319d8c317f069d3db48ebd",
+ "published_sha256": "0bdf22abc66e048234d256b462295f24dc87f358c335432da8ee898750c77411",
+ "environment": {
+  "os": "macOS-26.2-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "python": "3.14.4",
+  "node": "v24.15.0"
+ },
+ "inputs": {
+  "data/processed/permits_county_annual.parquet": {
+   "sha256": "5707e5987c273689772b94784a9273f37a60ac0819fb33fa3d7e5749fe121402",
+   "reference": "94ed0d88d2034f8b03e625432ce63dc7a48e2c6e0e80206a10c48f87d98439ce",
+   "same": false
+  },
+  "data/processed/acs5_housing.parquet": {
+   "sha256": "aa860d9262e9ef9ead4d47267ed358eae1195b4a57478df5d958d0c02d773908",
+   "reference": "c0cff9663fb5d48040566ccc7261c5c97ef58c1e0a7befe481030c0c52d00321",
+   "same": false
+  },
+  "data/processed/county_land_area.parquet": {
+   "sha256": "e4d1ed32df7aed17815f9ffe3ea60fe6b10bfef26e241d7610158da8447ed9ae",
+   "reference": "49fc08164d647bc4fd8d791e220fb05626f417852f11edb7f2111e67937b0fd9",
+   "same": false
+  },
+  "outputs/replication/early_permits_1990s.parquet": {
+   "sha256": "86f5654f18ed2c29c1f739ee14ff24ed66d4afd566eda633a094745b9aedbd7c",
+   "reference": "51f40dc50b0665d7c292de2012fbeab175943ea3255ffb964c49c24b7079c19b",
+   "same": false
+  }
+ },
+ "all_inputs_match_reference": false,
+ "rows": [
+  {
+   "name": "counties",
+   "published": 23732,
+   "replicated": 23732,
+   "diff": 0,
+   "within_tolerance": true
+  },
+  {
+   "name": "states",
+   "published": 50,
+   "replicated": 50,
+   "diff": 0,
+   "within_tolerance": true
+  },
+  {
+   "name": "model.mean_abs_log_error",
+   "published": 0.533,
+   "replicated": 0.533,
+   "diff": 0.0,
+   "within_tolerance": true
+  },
+  {
+   "name": "avg5.mean_abs_log_error",
+   "published": 0.552,
+   "replicated": 0.552,
+   "diff": 0.0,
+   "within_tolerance": true
+  },
+  {
+   "name": "last3.mean_abs_log_error",
+   "published": 0.534,
+   "replicated": 0.534,
+   "diff": 0.0,
+   "within_tolerance": true
+  },
+  {
+   "name": "last1.mean_abs_log_error",
+   "published": 0.588,
+   "replicated": 0.588,
+   "diff": 0.0,
+   "within_tolerance": true
+  },
+  {
+   "name": "drift.mean_abs_log_error",
+   "published": 1.023,
+   "replicated": 1.023,
+   "diff": 0.0,
+   "within_tolerance": true
+  },
+  {
+   "name": "trend10.mean_abs_log_error",
+   "published": 1.693,
+   "replicated": 1.693,
+   "diff": 0.0,
+   "within_tolerance": true
+  },
+  {
+   "name": "model.coverage_80",
+   "published": 0.727,
+   "replicated": 0.727,
+   "diff": 0.0,
+   "within_tolerance": true
+  },
+  {
+   "name": "model.interval_score_80",
+   "published": 2.903,
+   "replicated": 2.903,
+   "diff": 0.0,
+   "within_tolerance": true
+  },
+  {
+   "name": "avg5_minus_model.mean_abs_log_error",
+   "published": 0.0188,
+   "replicated": 0.0188,
+   "diff": 0.0,
+   "within_tolerance": true
+  },
+  {
+   "name": "avg5_minus_model.mean_abs_log_error.verdict",
+   "published": "beats",
+   "replicated": "beats",
+   "diff": null,
+   "within_tolerance": true
+  },
+  {
+   "name": "avg5_minus_model.interval_score_80",
+   "published": 0.0068,
+   "replicated": 0.0068,
+   "diff": 0.0,
+   "within_tolerance": true
+  },
+  {
+   "name": "avg5_minus_model.interval_score_80.verdict",
+   "published": "ties",
+   "replicated": "ties",
+   "diff": null,
+   "within_tolerance": true
+  },
+  {
+   "name": "last3_minus_model.mean_abs_log_error",
+   "published": 0.0014,
+   "replicated": 0.0014,
+   "diff": 0.0,
+   "within_tolerance": true
+  },
+  {
+   "name": "last3_minus_model.mean_abs_log_error.verdict",
+   "published": "ties",
+   "replicated": "ties",
+   "diff": null,
+   "within_tolerance": true
+  },
+  {
+   "name": "last3_minus_model.interval_score_80",
+   "published": 0.0712,
+   "replicated": 0.0712,
+   "diff": 0.0,
+   "within_tolerance": true
+  },
+  {
+   "name": "last3_minus_model.interval_score_80.verdict",
+   "published": "beats",
+   "replicated": "beats",
+   "diff": null,
+   "within_tolerance": true
+  },
+  {
+   "name": "last1_minus_model.mean_abs_log_error",
+   "published": 0.0553,
+   "replicated": 0.0553,
+   "diff": 0.0,
+   "within_tolerance": true
+  },
+  {
+   "name": "last1_minus_model.mean_abs_log_error.verdict",
+   "published": "beats",
+   "replicated": "beats",
+   "diff": null,
+   "within_tolerance": true
+  },
+  {
+   "name": "last1_minus_model.interval_score_80",
+   "published": 0.7125,
+   "replicated": 0.7125,
+   "diff": 0.0,
+   "within_tolerance": true
+  },
+  {
+   "name": "last1_minus_model.interval_score_80.verdict",
+   "published": "beats",
+   "replicated": "beats",
+   "diff": null,
+   "within_tolerance": true
+  },
+  {
+   "name": "drift_minus_model.mean_abs_log_error",
+   "published": 0.4896,
+   "replicated": 0.4896,
+   "diff": 0.0,
+   "within_tolerance": true
+  },
+  {
+   "name": "drift_minus_model.mean_abs_log_error.verdict",
+   "published": "beats",
+   "replicated": "beats",
+   "diff": null,
+   "within_tolerance": true
+  },
+  {
+   "name": "drift_minus_model.interval_score_80",
+   "published": 2.9739,
+   "replicated": 2.9739,
+   "diff": 0.0,
+   "within_tolerance": true
+  },
+  {
+   "name": "drift_minus_model.interval_score_80.verdict",
+   "published": "beats",
+   "replicated": "beats",
+   "diff": null,
+   "within_tolerance": true
+  },
+  {
+   "name": "trend10_minus_model.mean_abs_log_error",
+   "published": 1.1595,
+   "replicated": 1.1595,
+   "diff": 0.0,
+   "within_tolerance": true
+  },
+  {
+   "name": "trend10_minus_model.mean_abs_log_error.verdict",
+   "published": "beats",
+   "replicated": "beats",
+   "diff": null,
+   "within_tolerance": true
+  },
+  {
+   "name": "trend10_minus_model.interval_score_80",
+   "published": 10.7896,
+   "replicated": 10.7896,
+   "diff": 0.0,
+   "within_tolerance": true
+  },
+  {
+   "name": "trend10_minus_model.interval_score_80.verdict",
+   "published": "beats",
+   "replicated": "beats",
+   "diff": null,
+   "within_tolerance": true
+  },
+  {
+   "name": "statewide.coverage_80",
+   "published": 0.749,
+   "replicated": 0.749,
+   "diff": 0.0,
+   "within_tolerance": true
+  }
+ ],
+ "all_within_tolerance": true
+}

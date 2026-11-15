@@ -1,0 +1,105 @@
+{
+ "description": "Back-test of homes released by older owners: 2010 \u2192 2020 census (D-062).",
+ "role": "tuning data for the 85+ rate (D-062)",
+ "cohorts": {
+  "55_64_to_65_74": {
+   "counties": 77,
+   "model_share_still_owning": {
+    "central": 0.841,
+    "range": [
+     0.808,
+     0.858
+    ]
+   },
+   "observed_share_median": 0.918,
+   "observed_p10_p90": [
+    0.875,
+    0.97
+   ],
+   "share_of_counties_within_model_range": 0.013,
+   "median_log_error_observed_vs_model": 0.088,
+   "statewide": {
+    "33": 0.93,
+    "42": 0.907
+   },
+   "by_state": {
+    "33": {
+     "counties": 10,
+     "median_log_error": 0.109,
+     "share_within_range": 0.0
+    },
+    "42": {
+     "counties": 67,
+     "median_log_error": 0.087,
+     "share_within_range": 0.015
+    }
+   }
+  },
+  "65_74_to_75_84": {
+   "counties": 77,
+   "model_share_still_owning": {
+    "central": 0.744,
+    "range": [
+     0.673,
+     0.79
+    ]
+   },
+   "observed_share_median": 0.721,
+   "observed_p10_p90": [
+    0.667,
+    0.757
+   ],
+   "share_of_counties_within_model_range": 0.844,
+   "median_log_error_observed_vs_model": -0.031,
+   "statewide": {
+    "33": 0.74,
+    "42": 0.718
+   },
+   "by_state": {
+    "33": {
+     "counties": 10,
+     "median_log_error": -0.011,
+     "share_within_range": 1.0
+    },
+    "42": {
+     "counties": 67,
+     "median_log_error": -0.037,
+     "share_within_range": 0.821
+    }
+   }
+  },
+  "75_plus_to_85_plus": {
+   "counties": 77,
+   "model_share_still_owning": {
+    "central": 0.296,
+    "range": [
+     0.202,
+     0.392
+    ]
+   },
+   "observed_share_median": 0.292,
+   "observed_p10_p90": [
+    0.262,
+    0.317
+   ],
+   "share_of_counties_within_model_range": 1.0,
+   "median_log_error_observed_vs_model": -0.009,
+   "statewide": {
+    "33": 0.307,
+    "42": 0.292
+   },
+   "by_state": {
+    "33": {
+     "counties": 10,
+     "median_log_error": 0.02,
+     "share_within_range": 1.0
+    },
+    "42": {
+     "counties": 67,
+     "median_log_error": -0.009,
+     "share_within_range": 1.0
+    }
+   }
+  }
+ }
+}

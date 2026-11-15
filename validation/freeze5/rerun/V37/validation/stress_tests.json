@@ -1,0 +1,333 @@
+{
+ "description": "Stress tests (docs/TUNING-PROGRAM.md Stage B; E-032): extreme inputs move outputs the right way and stay plausible.",
+ "passed": 14,
+ "total": 14,
+ "states": {
+  "42": {
+   "base": {
+    "baseline": 138036,
+    "adu_benchmark": 3898,
+    "missing_middle_benchmark": 5658,
+    "parking_benchmark": 2320,
+    "tod_benchmark": 11339,
+    "fee_benchmark": 7466,
+    "fee_companion_documented_fees": 1610
+   },
+   "stresses": {
+    "rates_2pct": {
+     "result": {
+      "baseline": 162636,
+      "adu_benchmark": 5905,
+      "missing_middle_benchmark": 12837,
+      "parking_benchmark": 2688,
+      "tod_benchmark": 18394,
+      "fee_benchmark": 8667,
+      "fee_companion_documented_fees": 1859
+     },
+     "baseline_change": 0.178,
+     "checks": {
+      "baseline": true,
+      "adu_benchmark": true,
+      "missing_middle_benchmark": true,
+      "parking_benchmark": true,
+      "tod_benchmark": true,
+      "fee_benchmark": true,
+      "plausible_baseline_change": true
+     },
+     "pass": true
+    },
+    "rates_10pct": {
+     "result": {
+      "baseline": 96507,
+      "adu_benchmark": 1678,
+      "missing_middle_benchmark": 1263,
+      "parking_benchmark": 1524,
+      "tod_benchmark": 4493,
+      "fee_benchmark": 4970,
+      "fee_companion_documented_fees": 1045
+     },
+     "baseline_change": -0.301,
+     "checks": {
+      "baseline": true,
+      "adu_benchmark": true,
+      "missing_middle_benchmark": true,
+      "parking_benchmark": true,
+      "tod_benchmark": true,
+      "fee_benchmark": true,
+      "plausible_baseline_change": true
+     },
+     "pass": true
+    },
+    "lumber_spike": {
+     "result": {
+      "baseline": 110411,
+      "adu_benchmark": 3898,
+      "missing_middle_benchmark": 3375,
+      "parking_benchmark": 1783,
+      "tod_benchmark": 8238,
+      "fee_benchmark": 5932,
+      "fee_companion_documented_fees": 1242
+     },
+     "baseline_change": -0.2,
+     "checks": {
+      "baseline": true,
+      "adu_benchmark": true,
+      "missing_middle_benchmark": true,
+      "parking_benchmark": true,
+      "tod_benchmark": true,
+      "fee_benchmark": true,
+      "plausible_baseline_change": true
+     },
+     "pass": true
+    },
+    "recession": {
+     "result": {
+      "baseline": 107774,
+      "adu_benchmark": 2998,
+      "missing_middle_benchmark": 3279,
+      "parking_benchmark": 1569,
+      "tod_benchmark": 7813,
+      "fee_benchmark": 5218,
+      "fee_companion_documented_fees": 1087
+     },
+     "baseline_change": -0.219,
+     "checks": {
+      "baseline": true,
+      "adu_benchmark": true,
+      "missing_middle_benchmark": true,
+      "parking_benchmark": true,
+      "tod_benchmark": true,
+      "fee_benchmark": true,
+      "plausible_baseline_change": true
+     },
+     "pass": true
+    },
+    "recession_no_credit": {
+     "result": {
+      "baseline": 134097,
+      "adu_benchmark": 4190,
+      "missing_middle_benchmark": 6176,
+      "parking_benchmark": 1968,
+      "tod_benchmark": 11778,
+      "fee_benchmark": 6446,
+      "fee_companion_documented_fees": 1398
+     },
+     "baseline_change": -0.029,
+     "checks": {
+      "baseline": true,
+      "adu_benchmark": true,
+      "missing_middle_benchmark": true,
+      "parking_benchmark": true,
+      "tod_benchmark": true,
+      "fee_benchmark": true,
+      "plausible_baseline_change": true
+     },
+     "pass": true
+    },
+    "zero_fees": {
+     "result": {
+      "baseline": 138036,
+      "adu_benchmark": 3898,
+      "missing_middle_benchmark": 5658,
+      "parking_benchmark": 2320,
+      "tod_benchmark": 11339,
+      "fee_benchmark": 0,
+      "fee_companion_documented_fees": 1610
+     },
+     "baseline_change": 0.0,
+     "checks": {
+      "baseline": true,
+      "adu_benchmark": true,
+      "missing_middle_benchmark": true,
+      "parking_benchmark": true,
+      "tod_benchmark": true,
+      "fee_benchmark": true,
+      "plausible_baseline_change": true
+     },
+     "pass": true
+    },
+    "job_boom": {
+     "result": {
+      "baseline": 180780,
+      "adu_benchmark": 3997,
+      "missing_middle_benchmark": 5834,
+      "parking_benchmark": 3174,
+      "tod_benchmark": 11508,
+      "fee_benchmark": 10223,
+      "fee_companion_documented_fees": 2135
+     },
+     "baseline_change": 0.31,
+     "checks": {
+      "baseline": true,
+      "adu_benchmark": true,
+      "missing_middle_benchmark": true,
+      "parking_benchmark": true,
+      "tod_benchmark": true,
+      "fee_benchmark": true,
+      "plausible_baseline_change": true
+     },
+     "pass": true
+    }
+   }
+  },
+  "33": {
+   "base": {
+    "baseline": 26633,
+    "adu_benchmark": 21,
+    "missing_middle_benchmark": 686,
+    "parking_benchmark": 310,
+    "tod_benchmark": 59,
+    "fee_benchmark": 1213
+   },
+   "stresses": {
+    "rates_2pct": {
+     "result": {
+      "baseline": 31553,
+      "adu_benchmark": 29,
+      "missing_middle_benchmark": 1560,
+      "parking_benchmark": 365,
+      "tod_benchmark": 95,
+      "fee_benchmark": 1419
+     },
+     "baseline_change": 0.185,
+     "checks": {
+      "baseline": true,
+      "adu_benchmark": true,
+      "missing_middle_benchmark": true,
+      "parking_benchmark": true,
+      "tod_benchmark": true,
+      "fee_benchmark": true,
+      "plausible_baseline_change": true
+     },
+     "pass": true
+    },
+    "rates_10pct": {
+     "result": {
+      "baseline": 18339,
+      "adu_benchmark": 10,
+      "missing_middle_benchmark": 153,
+      "parking_benchmark": 204,
+      "tod_benchmark": 24,
+      "fee_benchmark": 794
+     },
+     "baseline_change": -0.311,
+     "checks": {
+      "baseline": true,
+      "adu_benchmark": true,
+      "missing_middle_benchmark": true,
+      "parking_benchmark": true,
+      "tod_benchmark": true,
+      "fee_benchmark": true,
+      "plausible_baseline_change": true
+     },
+     "pass": true
+    },
+    "lumber_spike": {
+     "result": {
+      "baseline": 21124,
+      "adu_benchmark": 21,
+      "missing_middle_benchmark": 398,
+      "parking_benchmark": 245,
+      "tod_benchmark": 43,
+      "fee_benchmark": 942
+     },
+     "baseline_change": -0.207,
+     "checks": {
+      "baseline": true,
+      "adu_benchmark": true,
+      "missing_middle_benchmark": true,
+      "parking_benchmark": true,
+      "tod_benchmark": true,
+      "fee_benchmark": true,
+      "plausible_baseline_change": true
+     },
+     "pass": true
+    },
+    "recession": {
+     "result": {
+      "baseline": 20684,
+      "adu_benchmark": 16,
+      "missing_middle_benchmark": 388,
+      "parking_benchmark": 212,
+      "tod_benchmark": 40,
+      "fee_benchmark": 823
+     },
+     "baseline_change": -0.223,
+     "checks": {
+      "baseline": true,
+      "adu_benchmark": true,
+      "missing_middle_benchmark": true,
+      "parking_benchmark": true,
+      "tod_benchmark": true,
+      "fee_benchmark": true,
+      "plausible_baseline_change": true
+     },
+     "pass": true
+    },
+    "recession_no_credit": {
+     "result": {
+      "baseline": 25864,
+      "adu_benchmark": 22,
+      "missing_middle_benchmark": 742,
+      "parking_benchmark": 263,
+      "tod_benchmark": 59,
+      "fee_benchmark": 1030
+     },
+     "baseline_change": -0.029,
+     "checks": {
+      "baseline": true,
+      "adu_benchmark": true,
+      "missing_middle_benchmark": true,
+      "parking_benchmark": true,
+      "tod_benchmark": true,
+      "fee_benchmark": true,
+      "plausible_baseline_change": true
+     },
+     "pass": true
+    },
+    "zero_fees": {
+     "result": {
+      "baseline": 26633,
+      "adu_benchmark": 21,
+      "missing_middle_benchmark": 686,
+      "parking_benchmark": 310,
+      "tod_benchmark": 59,
+      "fee_benchmark": 0
+     },
+     "baseline_change": 0.0,
+     "checks": {
+      "baseline": true,
+      "adu_benchmark": true,
+      "missing_middle_benchmark": true,
+      "parking_benchmark": true,
+      "tod_benchmark": true,
+      "fee_benchmark": true,
+      "plausible_baseline_change": true
+     },
+     "pass": true
+    },
+    "job_boom": {
+     "result": {
+      "baseline": 35011,
+      "adu_benchmark": 22,
+      "missing_middle_benchmark": 709,
+      "parking_benchmark": 417,
+      "tod_benchmark": 65,
+      "fee_benchmark": 1654
+     },
+     "baseline_change": 0.315,
+     "checks": {
+      "baseline": true,
+      "adu_benchmark": true,
+      "missing_middle_benchmark": true,
+      "parking_benchmark": true,
+      "tod_benchmark": true,
+      "fee_benchmark": true,
+      "plausible_baseline_change": true
+     },
+     "pass": true
+    }
+   }
+  }
+ }
+}
