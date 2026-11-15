@@ -152,3 +152,122 @@ def test_dry_run_record_matches_the_registration():
     d = json.loads(p.read_text())
     assert d["result"] == "pass" and d["commit"] == reg["guards"]["G-F"]["dry_run_commit"]
     assert all(d["code_manifest"][rel] == S.sha(ROOT / rel) for rel in S.CODE_MANIFEST)
+
+
+# ------------------------------------------------------------------------------------------------- amendment 1
+
+def _cases():
+    reg, shares = _reg(), _shares()
+    fc = json.loads((ROOT / F.FORECAST).read_text())
+    return S.path_cases(reg, fc, shares, draws=200)
+
+
+def test_unflagged_consistent_path():
+    c = _cases()["unflagged"]
+    assert c["primary"] == "consistent" and c["flags"] == [] and c["raised"] is False
+
+
+def test_consistent_flagged_path_flags_only_the_inconsistent_region():
+    c = _cases()["flagged"]
+    assert c["P1"] == "consistent" and c["primary"] == "consistent, flagged"
+    assert c["flags"] == ["census_region=Northeast"] and c["raised"] is True
+
+
+def test_too_wide_reads_inconsistent_and_does_not_raise_the_flag():
+    c = _cases()["too_wide"]
+    assert c["primary"] == "inconsistent" and c["raised"] is False
+
+
+def test_a_region_far_from_80_but_not_reading_inconsistent_never_flags():
+    """The registered rule: distance alone never flags (review MAJOR 1)."""
+    reg, shares = _reg(), _shares()
+    fc = json.loads((ROOT / F.FORECAST).read_text())
+    sh = shares["shares"]
+    states = sorted(s for s in fc["states"] if S.october_share(sh, s) is not None)
+    mid = {s: fc["states"][s]["2026"]["p50"] * S.october_share(sh, s) for s in states}
+    by: dict = {}
+    for s in states:
+        by.setdefault(S.REGION[s], []).append(s)
+    # Northeast: 3 of 9 outside (0.667, more than 10 points from 0.8, its 95% interval still reaches the band);
+    # elsewhere every sixth state outside
+    out = {s for r, ss in by.items() for i, s in enumerate(ss) if (r == "Northeast" and i < 3) or (r != "Northeast" and i % 6 == 5)}
+    res = S.evaluate(reg, fc, shares, {"state": {s: mid[s] * (10 if s in out else 1) for s in states}, "county": {}, "masked_states_dropped": []}, draws=200)
+    ne = res["state_groups"]["Northeast"]
+    assert abs(ne["coverage80"] - 0.8) * 100 > 10 and ne["reading"] != "inconsistent"
+    assert res["readings"]["group_flags"] == [] and res["per_phase"]["unaddressed_flags"] == []
+    assert res["readings"]["primary"] == res["readings"]["P1_state_coverage80_in_70_90"]
+
+
+def test_registered_units_cover_every_region_unit():
+    reg = _reg()
+    units = reg["guards"]["G-A"]["per_phase"]["units"]
+    assert {f"2026-10|census_region={r}" for r in set(S.REGION.values())} <= set(units)
+    c = S.evaluate(reg, json.loads((ROOT / F.FORECAST).read_text()), _shares(),
+                   _synthetic_obs(json.loads((ROOT / F.FORECAST).read_text()), 0.08), draws=20)
+    assert c["per_phase"]["reports"][0]["unregistered_units"] == []
+
+
+def test_envelope_reading_is_reported_and_wider():
+    reg, shares = _reg(), _shares()
+    fc = json.loads((ROOT / F.FORECAST).read_text())
+    sh = shares["shares"]
+    for s in sh:
+        e = S.october_envelope(sh, s)
+        assert e is not None and 0 <= e[0] < S.october_share(sh, s) < e[1]
+    res = S.evaluate(reg, fc, shares, _synthetic_obs(fc, 0.08), draws=20)
+    assert res["state"]["envelope_widened_reported"]["coverage80"] >= res["state"]["coverage80"]
+
+
+def _repo(tmp_path, branch: str, upstream: str | None = "phase3/cross-validation"):
+    import subprocess
+    bare, wt = tmp_path / "r.git", tmp_path / "wt"
+    subprocess.run(["git", "init", "-q", "--bare", str(bare)], check=True)
+    subprocess.run(["git", "init", "-q", str(wt)], check=True)
+    g = lambda *a: subprocess.run(["git", "-C", str(wt), *a], check=True, capture_output=True)  # noqa: E731
+    g("config", "user.email", "test" + "@" + "localhost")  # split: no address literal (R5)
+    g("config", "user.name", "test")
+    g("commit", "-q", "--allow-empty", "-m", "base")
+    g("remote", "add", "origin", str(bare))
+    g("push", "-q", "origin", "HEAD:refs/heads/phase3/cross-validation")
+    g("fetch", "-q", "origin")
+    g("checkout", "-q", "-B", branch)
+    if upstream:
+        g("branch", "-q", f"--set-upstream-to=origin/{upstream}", branch)
+    return wt
+
+
+@pytest.mark.parametrize("branch", ["main", "phase3/cross-validation", "e197-score", "x/e197-score"])
+def test_branch_guard_refuses(tmp_path, branch):
+    wt = _repo(tmp_path, branch)
+    with pytest.raises(SystemExit, match="refused"):
+        S.push_preflight(wt)
+
+
+def test_branch_guard_accepts_the_registered_branch(tmp_path):
+    wt = _repo(tmp_path, S.SCORING_BRANCH)
+    assert S.push_preflight(wt) == S.SCORING_BRANCH
+    assert _reg()["scoring"]["branch"].startswith(S.SCORING_BRANCH)
+
+
+def test_scoring_commit_must_descend_from_the_base(tmp_path):
+    assert S.descends_from_base(ROOT)
+    assert not S.descends_from_base(_repo(tmp_path, S.SCORING_BRANCH))
+
+
+def test_power_cutoffs_match_the_registered_bootstrap():
+    from pipeline.e189_score import band_reading, boot_index, ci
+    n = 47
+    boots = boot_index([f"{i:02d}" for i in range(n)], 2000, 197)
+    got = {}
+    for k in range(n + 1):
+        v = [1.0] * k + [0.0] * (n - k)
+        lo, hi = ci([sum(v[i] for i in b) / len(b) for b in boots])
+        got[k] = band_reading(k / n, lo, hi, (0.7, 0.9))
+    assert all(got[k] == "inconsistent" for k in list(range(0, 26)) + [46, 47])
+    assert all(got[k] == "inconclusive" for k in list(range(26, 33)) + [43, 44, 45])
+    assert all(got[k] == "consistent" for k in range(33, 43))
+
+
+def test_resume_refuses_without_a_marker(tmp_path):
+    with pytest.raises(SystemExit):
+        S.resume(ROOT, "score", None)

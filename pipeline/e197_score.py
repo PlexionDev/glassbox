@@ -30,9 +30,11 @@ What:   The outcome is the October 2026 month as the year-to-date files carry it
         a second run. Writes validation/accuracy/e197/dry_run.json. Nothing real is fetched or read.
 Why:    The only permit data no one has read is what Census has not yet posted. October 2026 was not posted when E-197
         was registered (listing checked 2026-11-15: the latest 2026 files were September's, posted 2026-10-27).
-Usage:  uv run --frozen python -m pipeline.e197_score score
+Usage:  uv run --frozen python -m pipeline.e197_score score       (on branch f5/e197-score; registration scoring)
+        uv run --frozen python -m pipeline.e197_score resume      (marker committed, its push failed, nothing read)
         uv run --frozen python -m pipeline.e197_score dry-run
         uv run --frozen python -m pipeline.e197_score check [score|dry_run]
+        uv run --frozen python -m pipeline.e197_score preflight   (the branch guard alone)
 """
 
 from __future__ import annotations
@@ -71,6 +73,9 @@ DRY_RUN = "validation/accuracy/e197/dry_run.json"
 REVIEWS = "validation/reviews"
 MODES = ("score", "dry_run")
 METRIC = "state_coverage80_distance_points"
+SCORING_BRANCH = "f5/e197-score"  # registration scoring.branch
+PROTECTED = ("main", INTEGRATION)
+BASE_COMMIT = "88a1a244b0b6cbf4b7f945bf4133f11b143ef9b7"  # the scoring commit descends from it (D-421)
 SHARE_CAP = 0.25  # guard G-D: a one-month share is clipped here (registration guards.G-D)
 # The files that read, compute or record the score: every pipeline module in the import closure of this file (any
 # depth, inside functions too), the settings files they read, and the files that build or check the frozen record.
@@ -283,6 +288,26 @@ def october_share(sh: dict, st: str, key: str = "share") -> float | None:
     return min(SHARE_CAP, v) if v > 0 else None
 
 
+def october_envelope(sh: dict, st: str) -> tuple[float, float] | None:
+    """Reported only (no gate): the widest one-month share the two months' 10-90% envelopes in the E-189 share file
+    allow, lo = max(0, env(10).p10 - env(9).p90), hi = env(10).p90 - env(9).p10, on the same basis october_share() uses
+    (the national rows' envelopes when either month is on the national basis)."""
+    s = sh.get(st)
+    m, p = str(MONTH), str(PREV)
+    if not s or m not in s or p not in s:
+        return None
+    if str(s[m].get("basis", "")).startswith("national") or str(s[p].get("basis", "")).startswith("national"):
+        nat = [r for r in sh.values() if str(r.get(m, {}).get("basis", "")).startswith("national") and str(r.get(p, {}).get("basis", "")).startswith("national")]
+        if not nat:
+            return None
+        s = nat[0]
+    e10, e9 = s[m].get("envelope"), s[p].get("envelope")
+    if not e10 or not e9:
+        return None
+    lo, hi = max(0.0, e10["p10"] - e9["p90"]), min(SHARE_CAP, e10["p90"] - e9["p10"])
+    return (lo, hi) if hi > lo else None
+
+
 def level(y: list[float], q: list[list[float]], shr: list[float], clusters: list[str], draws: int, seed: int) -> dict:
     """Point summaries with state-cluster bootstrap intervals."""
     st = row_stats(y, scaled(q, shr))
@@ -310,11 +335,20 @@ def evaluate(reg: dict, fc: dict, shares: dict, obs: dict, draws: int | None = N
     shs = [october_share(sh, s) for s in sgeo]
     res["state"] = level(ys, qs, shs, sgeo, draws, seed) if sgeo else {"rows": 0}
     if sgeo:
+        env = [october_envelope(sh, s) for s in sgeo]
+        ok = [i for i, e in enumerate(env) if e is not None]
+        res["state"]["envelope_widened_reported"] = summary(row_stats(
+            [ys[i] for i in ok], scaled([qs[i] for i in ok], [shs[i] for i in ok]),
+            r80=[(qs[i][1] * env[i][0], qs[i][17] * env[i][1]) for i in ok],
+            r50=[(qs[i][4] * env[i][0], qs[i][14] * env[i][1]) for i in ok])) if ok else {"rows": 0}
+        res["state"]["envelope_widened_reported"]["rule"] = ("reported only: the 80% range is [q10 x lo, q90 x hi] and the 50% range "
+                                                            "[q25 x lo, q75 x hi], lo = max(0, env(10).p10 - env(9).p90), hi = env(10).p90 - env(9).p10")
         res["state"]["sensitivity_share_2022_2024"] = summary(row_stats(ys, scaled(qs, [october_share(sh, s, "share_2022_2024") or x for s, x in zip(sgeo, shs)])))
-    # ---- guard G-A groups at state level: census region
+    # ---- guard G-A groups at state level: census region. Registered rule: a region with at least min_states states
+    # flags only when it READS inconsistent (point outside 70-90% AND its whole 95% interval outside the band).
     res["state_groups"] = {}
     flags = []
-    ga_rows = []
+    ga_units = []
     for reg_name in sorted(set(REGION.get(s, "other") for s in sgeo)):
         idx = [i for i, s in enumerate(sgeo) if REGION.get(s, "other") == reg_name]
         cell = level([ys[i] for i in idx], [qs[i] for i in idx], [shs[i] for i in idx], [sgeo[i] for i in idx], draws, seed + 1)
@@ -324,8 +358,10 @@ def evaluate(reg: dict, fc: dict, shares: dict, obs: dict, draws: int | None = N
             cell["note"] = "too few states to read (reported, never flagged)"
         elif cell["reading"] == "inconsistent":
             flags.append(f"census_region={reg_name}")
-        if not small:
-            ga_rows.append({"unit": f"2026-10|census_region={reg_name}", "phase": "expansion", "d": abs(cell["coverage80"] - 0.8) * 100})
+        ga_units.append({"unit": f"2026-10|census_region={reg_name}", "phase": "expansion", "small": small,
+                         "distance_points": abs(cell["coverage80"] - 0.8) * 100, "coverage80": cell["coverage80"],
+                         "interval95": cell["intervals95"]["coverage80"], "reading": cell["reading"],
+                         "flagged": (not small) and cell["reading"] == "inconsistent"})
         res["state_groups"][reg_name] = cell
     # ---- county level (reported): counties in the forecast and both files, with their state's October share
     cgeo = sorted(g for g in obs["county"] if g in fc["counties"] and october_share(sh, g[:2]) is not None)
@@ -348,9 +384,7 @@ def evaluate(reg: dict, fc: dict, shares: dict, obs: dict, draws: int | None = N
     big = [i for i, g in enumerate(cgeo) if fc["counties"][g]["t5"] > 100]
     res["county_t5_over_100"] = level([yc[i] for i in big], [qc[i] for i in big], [shc[i] for i in big], [clc[i] for i in big], draws, seed + 4) if big else {"rows": 0}
     res["readings"] = readings(pb, res, flags)
-    res["per_phase"] = per_phase_block(reg, res, ga_rows)
-    if res["per_phase"]["unaddressed_flags"] and res["readings"]["primary"] == "consistent":
-        res["readings"]["primary"] = "consistent, flagged"
+    res["per_phase"] = per_phase_block(reg, res, ga_units, flags)
     return res
 
 
@@ -374,16 +408,28 @@ def readings(pb: dict, res: dict, flags: list[str]) -> dict:
     return out
 
 
-def per_phase_block(reg: dict, res: dict, ga_rows: list[dict]) -> dict:
-    """Guard G-A through pipeline/per_phase.py: the pooled month plus each census region as a unit."""
-    from pipeline.per_phase import per_phase_report, unaddressed_flags
+def per_phase_block(reg: dict, res: dict, ga_units: list[dict], flags: list[str]) -> dict:
+    """Guard G-A as registered: the pooled month and each census region as a unit (registration guards.G-A units). A
+    region flags only when it reads inconsistent (registration pass_bar.primary_reading); the distance from 80% is
+    reported beside it, never used to flag. The flag is raised when the pooled reading is consistent and a region
+    flags; the readings' primary is then "consistent, flagged" (readings()), and the flag is answered in writing.
+    pipeline/per_phase.py is not used here: its unit rule (distance beyond the margin) is not E-197's registered rule."""
     spec = reg["guards"]["G-A"]["per_phase"]
     if res["rows"]["states"] == 0:
         return {"reports": [], "unaddressed_flags": [], "note": "no state scored"}
-    pooled = res["readings"].get("P1_state_coverage80_in_70_90") == "consistent"
-    rows = [{"unit": "2026-10", "phase": "expansion", "d": abs(res["state"]["coverage80"] - 0.8) * 100}, *ga_rows]
-    rep = per_phase_report(rows, metric=METRIC, margin=spec["margins"][METRIC], pooled_pass=pooled)
-    return {"reports": [rep], "unaddressed_flags": unaddressed_flags([rep], {}),
+    rd = res["readings"]
+    pooled_consistent = rd.get("P1_state_coverage80_in_70_90") == "consistent"
+    raised = pooled_consistent and bool(flags)
+    pooled = {"unit": "2026-10", "phase": "expansion", "distance_points": abs(res["state"]["coverage80"] - 0.8) * 100,
+              "coverage80": res["state"]["coverage80"], "interval95": res["state"]["intervals95"]["coverage80"],
+              "reading": rd.get("P1_state_coverage80_in_70_90", rd["primary"])}
+    known = set(spec["units"])
+    unregistered = [u["unit"] for u in ga_units if u["unit"] not in known]
+    rep = {"metric": METRIC, "pooled": pooled, "by_unit": ga_units, "unregistered_units": unregistered,
+           "flag": {"guard": "G-A", "raised": raised, "failing": flags if raised else [],
+                    "rule": "raised when the pooled reading is consistent and a census region with at least "
+                            f"{reg['pass_bar']['groups']['min_states']} states reads inconsistent (registration)"}}
+    return {"reports": [rep], "unaddressed_flags": [METRIC] if raised else [],
             "rule": "a raised flag is answered in writing in validation/accuracy/e197_result_ga_response.json before any wording changes"}
 
 
@@ -397,27 +443,50 @@ def _git(root: Path, *a: str, check: bool = False) -> subprocess.CompletedProces
 
 
 def push_preflight(root: Path) -> str:
+    """Before the marker: a named branch that starts with f5/ (the registered scoring branch is SCORING_BRANCH), never
+    main or phase3/cross-validation, as the local branch or as the push target; tracking origin/phase3/cross-validation
+    (the shared unlock's rule) or its own origin branch; a dry-run push of HEAD to its own branch that succeeds."""
     b = _git(root, "symbolic-ref", "--short", "HEAD").stdout.strip()
     if not b:
         raise SystemExit("e197-score: refused: HEAD is detached (score on a named branch)")
+    target = f"refs/heads/{b}"
+    if b in PROTECTED or target in {f"refs/heads/{x}" for x in PROTECTED}:
+        raise SystemExit(f"e197-score: refused: the branch or push target is {b}; E-197 never commits to or pushes {', '.join(PROTECTED)}")
+    if not b.startswith("f5/"):
+        raise SystemExit(f"e197-score: refused: branch {b} does not start with f5/ (the registered scoring branch is {SCORING_BRANCH})")
     up = _git(root, "rev-parse", "--abbrev-ref", f"{b}@{{upstream}}").stdout.strip()
     if up not in (f"origin/{INTEGRATION}", f"origin/{b}"):
         raise SystemExit(f"e197-score: refused: branch {b} tracks {up or 'nothing'}, not origin/{INTEGRATION}")
-    p = _git(root, "push", "--dry-run", "origin", f"HEAD:refs/heads/{b}")
+    p = _git(root, "push", "--dry-run", "origin", f"HEAD:{target}")
     if p.returncode:
         raise SystemExit(f"e197-score: refused: a dry-run push of HEAD to origin/{b} fails; nothing written\n{p.stderr[-1500:]}")
     return b
 
 
-def commit_push(root: Path, files: list[str], msg: str, branch: str) -> str:
+def descends_from_base(root: Path) -> bool:
+    """The scoring commit descends from BASE_COMMIT (the freeze-5 validation commit, D-421)."""
+    return _git(root, "merge-base", "--is-ancestor", BASE_COMMIT, "HEAD").returncode == 0
+
+
+def commit_only(root: Path, files: list[str], msg: str) -> str:
     _git(root, "add", "--", *files, check=True)
     c = subprocess.run(["git", "-C", str(root), "commit", "-q", "-m", msg], capture_output=True, text=True)
     if c.returncode:
         raise SystemExit(f"e197-score: commit failed ({msg[:60]}); nothing further done\n{(c.stdout + c.stderr)[-3000:]}")
-    head = _git(root, "rev-parse", "HEAD", check=True).stdout.strip()
-    p = _git(root, "push", "-q", "origin", f"HEAD:refs/heads/{branch}")
-    if p.returncode:
-        raise SystemExit(f"e197-score: push of {head} failed; nothing further done\n{p.stderr[-2000:]}")
+    return _git(root, "rev-parse", "HEAD", check=True).stdout.strip()
+
+
+def push_head(root: Path, branch: str) -> bool:
+    if branch in PROTECTED:
+        raise SystemExit(f"e197-score: refused: never pushes {branch}")
+    return _git(root, "push", "-q", "origin", f"HEAD:refs/heads/{branch}").returncode == 0
+
+
+def commit_push(root: Path, files: list[str], msg: str, branch: str) -> str:
+    head = commit_only(root, files, msg)
+    if not push_head(root, branch):
+        raise SystemExit(f"e197-score: push of {head} failed; nothing further done. If this is the start marker, no outcome "
+                         "has been read: run `python -m pipeline.e197_score resume` (registration scoring.resume)")
     return head
 
 
@@ -448,8 +517,7 @@ def install_dry_run_stub(fixture: Path) -> None:
     http.open_url = stub
 
 
-def score(root: Path, mode: str, fixture: Path | None) -> dict:
-    """The one scoring run (module header)."""
+def _setup(root: Path, mode: str, fixture: Path | None) -> dict:
     if mode == "score" and fixture is not None:
         raise SystemExit("e197-score: the real run never reads a fixture")
     if mode == "dry_run":
@@ -460,6 +528,16 @@ def score(root: Path, mode: str, fixture: Path | None) -> dict:
     why = unlock_problem(root, mode)
     if why:
         raise SystemExit(f"e197-score: refused ({why})")
+    if not descends_from_base(root):
+        raise SystemExit(f"e197-score: refused: HEAD does not descend from {BASE_COMMIT[:12]} (registration scoring.base_commit)")
+    if _git(root, "fetch", "-q", "origin").returncode:
+        raise SystemExit("e197-score: refused: git fetch origin failed, so the scored-once check cannot see the remote; nothing written")
+    return prov
+
+
+def score(root: Path, mode: str, fixture: Path | None) -> dict:
+    """The one scoring run (module header)."""
+    prov = _setup(root, mode, fixture)
     if (root / RESULT).exists() or (root / STARTED).exists() or marker_in_history(root):
         raise SystemExit("e197-score: refused: E-197 is scored once (a result or start marker exists, or the marker is in the git history)")
     branch = push_preflight(root)
@@ -470,29 +548,80 @@ def score(root: Path, mode: str, fixture: Path | None) -> dict:
         raise SystemExit(f"e197-score: refused before the marker: the tree changed during the listing checks ({dirty[:3]})")
     unlock_sha = sha(root / UNLOCK)
     head = _git(root, "rev-parse", "HEAD", check=True).stdout.strip()
+    posted = {n: lst["names"][folder][n] for folder, ns in lst["targets"].items() for n in ns}
     marker = {"experiment": EXPERIMENT, "mode": mode, "started_utc": _utc(), "git_head": head, "unlock_sha256": unlock_sha,
-              "targets": lst["targets"], "listings": lst["listings"],
+              "targets": lst["targets"], "posted": posted, "listings": lst["listings"], "preflight": pre,
               "rule": f"while this file or {RESULT} exists, or this file is in the git history, pipeline/e197_score.py refuses",
-              "recovery": "a network failure or a refusal on the downloads after this marker is a recovery case under a recorded decision; any file that landed is recorded as exposure"}
+              "recovery": "marker committed but not pushed, no outcome read: `python -m pipeline.e197_score resume`; any failure "
+                          "after an outcome file is read is committed as a stopped result (scored once, never rescored)"}
     (root / STARTED).write_text(json.dumps(marker, indent=1) + "\n")
     mc = commit_push(root, [STARTED], "E-197 start marker: the one scoring run has started (scored once; pipeline/e197_score.py)", branch)
+    return _after_marker(root, mode, prov, branch, mc)
+
+
+def resume(root: Path, mode: str, fixture: Path | None) -> dict:
+    """The documented resume path (registration scoring.resume): the start marker is committed at HEAD but its push
+    failed, and no outcome file has been read. Pushes the marker, then runs the rest of the one scoring run."""
+    prov = _setup(root, mode, fixture)
+    if (root / RESULT).exists():
+        raise SystemExit("e197-score: refused: a result exists (scored once)")
+    if not (root / STARTED).is_file():
+        raise SystemExit("e197-score: refused: no start marker to resume (use score)")
+    subj = _git(root, "log", "-1", "--format=%s").stdout.strip()
+    changed = [x for x in _git(root, "show", "--name-only", "--format=", "HEAD").stdout.split() if x]
+    if not subj.startswith("E-197 start marker") or changed != [STARTED]:
+        raise SystemExit("e197-score: refused: HEAD is not the start-marker commit; resume only pushes a marker that never left this checkout")
+    branch = push_preflight(root)
+    head = _git(root, "rev-parse", "HEAD", check=True).stdout.strip()
+    if _git(root, "branch", "-r", "--contains", head).stdout.strip():
+        raise SystemExit("e197-score: refused: the marker is already on the remote; a stopped run is a recovery case under a recorded decision")
+    if (root / RAW).exists() and any(f.is_file() for f in (root / RAW).rglob("*")):
+        raise SystemExit(f"e197-score: refused: files exist under {RAW}; an outcome may have been read, so this is a stopped run, not a resume")
+    if not push_head(root, branch):
+        raise SystemExit("e197-score: the marker push failed again; nothing read; resume again later")
+    return _after_marker(root, mode, prov, branch, head)
+
+
+def _after_marker(root: Path, mode: str, prov: dict, branch: str, mc: str) -> dict:
+    """After the pushed marker: downloads, parse, evaluation, result. A failure after any outcome file has landed is
+    committed and pushed as a stopped result (scored once: never rescored); a failure before that is a recovery case."""
+    marker = json.loads((root / STARTED).read_text())
+    lst = {"targets": marker["targets"], "names": {folder: {n: marker["posted"][n] for n in ns} for folder, ns in marker["targets"].items()}}
     reg = registration(root)
     fc = json.loads((root / F.FORECAST).read_text())
     shares = json.loads((root / SHARES).read_text())
-    files = download_outcomes(root, mode, lst)
-    obs = parse_outcomes(root, mode, files)
-    if tree_dirty(root):
-        raise SystemExit("e197-score: the tree changed during the parse; recovery case")
-    files["tree_clean_after_parse"] = True
-    res = {"experiment": EXPERIMENT, "decision": json.loads((root / UNLOCK).read_text())["decision"], "mode": mode,
-           "label": reg["gate_note"], "registration_sha256": sha(root / REGISTRATION), "protocol_sha256": sha(root / PROTOCOL),
-           "unlock_sha256": unlock_sha, "start_marker": {"file": STARTED, "sha256": sha(root / STARTED), "commit": mc},
-           "provenance": {**prov, "listings": lst["listings"], "preflight": pre}, "outcome": files,
-           "masked_states_dropped": obs["masked_states_dropped"],
-           "outcome_counts": {"county": obs["county_counts"], "state": obs["state_counts"]},
-           "september_file_vs_e189": {"e189_recorded_sha256": reg["outcome_data"]["e189_september_county_sha256"],
-                                      "fetched_sha256": files["files"][targets()["County"][1]]["sha256"]}}
-    res |= evaluate(reg, fc, shares, obs)
+    stage = "download"
+    try:
+        files = download_outcomes(root, mode, lst)
+        stage = "parse"
+        obs = parse_outcomes(root, mode, files)
+        if tree_dirty(root):
+            raise SystemExit("e197-score: the tree changed during the parse")
+        files["tree_clean_after_parse"] = True
+        stage = "evaluate"
+        fetched = {k: files["files"][n]["sha256"] for k, n in (("county", targets()["County"][1]), ("state", targets()["State"][1]))}
+        res = {"experiment": EXPERIMENT, "decision": json.loads((root / UNLOCK).read_text())["decision"], "mode": mode,
+               "label": reg["gate_note"], "registration_sha256": sha(root / REGISTRATION), "protocol_sha256": sha(root / PROTOCOL),
+               "unlock_sha256": marker["unlock_sha256"], "start_marker": {"file": STARTED, "sha256": sha(root / STARTED), "commit": mc},
+               "provenance": {**prov, "listings": marker["listings"], "preflight": marker.get("preflight")}, "outcome": files,
+               "masked_states_dropped": obs["masked_states_dropped"],
+               "outcome_counts": {"county": obs["county_counts"], "state": obs["state_counts"]},
+               "september_files_vs_e189": {
+                   "county": {"e189_recorded_sha256": reg["outcome_data"]["e189_september_county_sha256"], "fetched_sha256": fetched["county"],
+                              "same": reg["outcome_data"]["e189_september_county_sha256"] == fetched["county"]},
+                   "state": {"e189_recorded_sha256": reg["outcome_data"]["e189_september_state_sha256"], "fetched_sha256": fetched["state"],
+                             "same": reg["outcome_data"]["e189_september_state_sha256"] == fetched["state"]}}}
+        res |= evaluate(reg, fc, shares, obs)
+    except BaseException as e:  # noqa: BLE001 - every failure after the marker is recorded or reported
+        landed = [f.relative_to(root).as_posix() for f in (root / RAW).rglob("*") if f.is_file()] if (root / RAW).exists() else []
+        if not landed:
+            raise SystemExit(f"e197-score: stopped at {stage} before any outcome file landed ({e}); recovery case under a recorded decision")
+        stopped = {"experiment": EXPERIMENT, "mode": mode, "stopped": True, "stage": stage, "error": str(e)[-2000:],
+                   "files_landed": landed, "start_marker": {"file": STARTED, "commit": mc},
+                   "rule": "a stopped result: an outcome was read, so E-197 counts as scored once and is never rescored"}
+        (root / RESULT).write_text(json.dumps(stopped, indent=1) + "\n")
+        commit_push(root, [RESULT], f"E-197 stopped after an outcome was read ({mode}, stage {stage}); scored once, not rescored", branch)
+        raise SystemExit(f"e197-score: stopped at {stage}; recorded in {RESULT} as a stopped result")
     (root / RESULT).write_text(json.dumps(res, indent=1) + "\n")
     rc = commit_push(root, [RESULT], f"E-197 scored once ({mode}): primary reading {res['readings']['primary']}", branch)
     res["result_commit"] = rc
@@ -500,6 +629,32 @@ def score(root: Path, mode: str, fixture: Path | None) -> dict:
 
 
 # ---------------------------------------------------------------------------------------------------------------- dry run
+
+def path_cases(reg: dict, fc: dict, shares: dict, draws: int = 200) -> dict:
+    """Synthetic state outcomes (no real value) that drive evaluate() down each reading path: 'unflagged' (about 20% of
+    each region's states far outside, the rest at the October median: pooled and regions consistent), 'flagged' (six of
+    the nine Northeast states and every sixth state elsewhere far outside: pooled consistent, the Northeast inconsistent) and
+    'too_wide' (every state at the median: 100% inside, inconsistent). Used by the dry run and the tests."""
+    sh = shares["shares"]
+    states = sorted(s for s in fc["states"] if october_share(sh, s) is not None)
+    mid = {s: fc["states"][s]["2026"]["p50"] * october_share(sh, s) for s in states}
+    by_region: dict[str, list[str]] = {}
+    for s in states:
+        by_region.setdefault(REGION.get(s, "other"), []).append(s)
+    every5th = {s for ss in by_region.values() for i, s in enumerate(ss) if i % 5 == 4}
+    ne_out = {s for r, ss in by_region.items() for i, s in enumerate(ss) if (r == "Northeast" and i < 6) or (r != "Northeast" and i % 6 == 5)}
+    cases = {"unflagged": {s: mid[s] * (10 if s in every5th else 1) for s in states},
+             "flagged": {s: mid[s] * (10 if s in ne_out else 1) for s in states},
+             "too_wide": dict(mid)}
+    out = {}
+    for name, st in cases.items():
+        obs = {"state": st, "county": {}, "masked_states_dropped": []}
+        r = evaluate(reg, fc, shares, obs, draws=draws)
+        out[name] = {"primary": r["readings"]["primary"], "P1": r["readings"].get("P1_state_coverage80_in_70_90"),
+                     "flags": r["readings"]["group_flags"], "raised": r["per_phase"]["reports"][0]["flag"]["raised"],
+                     "coverage80": r["state"]["coverage80"]}
+    return out
+
 
 def _fixture(fixture: Path, fc: dict, seed: int = 197) -> None:
     """Synthetic January-September and January-October files in the BPS layout (no real value), and the listings."""
@@ -588,7 +743,19 @@ def dry_run(root: Path = ROOT, keep: bool = False) -> dict:
         ok = subprocess.run(["uv", "run", "--frozen", "python", "-m", "pipeline.e197_score", "check", "dry_run"], cwd=clone, capture_output=True, text=True)
         step("review and unlock commit through the hooks, pushed; the shared unlock accepts it",
              ok.returncode == 0 and pu.returncode == 0, uc + " " + ok.stdout[-600:] + pu.stderr[-300:])
+        for bad in ("main", INTEGRATION, "x/e197-score"):
+            _git(clone, "checkout", "-q", "-B", bad, uc, check=True)
+            pb = subprocess.run(["uv", "run", "--frozen", "python", "-m", "pipeline.e197_score", "preflight"], cwd=clone, capture_output=True, text=True)
+            _git(clone, "checkout", "-q", branch, check=True)
+            _git(clone, "branch", "-q", "-D", bad, check=True)
+            step(f"the branch guard refuses branch {bad}", pb.returncode != 0 and "refused" in (pb.stdout + pb.stderr), (pb.stdout + pb.stderr)[-300:])
         fc = json.loads((clone / F.FORECAST).read_text())
+        cases = path_cases(registration(clone), fc, json.loads((clone / SHARES).read_text()))
+        step("reading paths on synthetic outcomes: unflagged consistent, consistent flagged (Northeast), too wide inconsistent",
+             cases["unflagged"]["primary"] == "consistent" and not cases["unflagged"]["raised"]
+             and cases["flagged"]["primary"] == "consistent, flagged" and cases["flagged"]["raised"]
+             and cases["flagged"]["flags"] == ["census_region=Northeast"] and cases["too_wide"]["primary"] == "inconsistent",
+             json.dumps(cases))
         _fixture(fixture, fc)
         env_cmd = ["uv", "run", "--frozen", "python", "-m", "pipeline.e197_score", "score", "--mode", "dry_run", "--fixture", str(fixture)]
         arch = clone / "data/archive"
@@ -622,6 +789,7 @@ def dry_run(root: Path = ROOT, keep: bool = False) -> dict:
                 "code_manifest": {rel: sha(root / rel) for rel in CODE_MANIFEST},
                 "forecast_sha256": sha(root / F.FORECAST), "shares_sha256": sha(root / SHARES),
                 "registration_sha256": sha(root / REGISTRATION),
+                "reading_paths": cases,
                 "dummy_result": {"rows": res["rows"], "primary": res["readings"]["primary"],
                                  "protocol_v2_result": res["readings"]["protocol_v2_result"]},
                 "steps": steps}
@@ -632,7 +800,7 @@ def dry_run(root: Path = ROOT, keep: bool = False) -> dict:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["score", "dry-run", "check", "fields"])
+    ap.add_argument("cmd", choices=["score", "resume", "dry-run", "check", "fields", "preflight"])
     ap.add_argument("check_mode", nargs="?", choices=MODES, default="score")
     ap.add_argument("--mode", choices=MODES, default="score", help="score only: dry_run is used inside the dry run's clone")
     ap.add_argument("--fixture", default=None)
@@ -645,8 +813,11 @@ def main() -> int:
     if a.cmd == "fields":
         print(json.dumps(expected_fields(ROOT, a.check_mode), indent=1))
         return 0
-    if a.cmd == "score":
-        res = score(ROOT, a.mode, Path(a.fixture) if a.fixture else None)
+    if a.cmd == "preflight":
+        print(f"branch {push_preflight(ROOT)} passes the branch guard")
+        return 0
+    if a.cmd in ("score", "resume"):
+        res = (score if a.cmd == "score" else resume)(ROOT, a.mode, Path(a.fixture) if a.fixture else None)
         print(f"wrote {RESULT}: primary reading {res['readings']['primary']}; protocol v2 {res['readings']['protocol_v2_result']}", file=sys.stderr)
         return 0
     rec = dry_run(ROOT, a.keep)
