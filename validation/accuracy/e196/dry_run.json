@@ -2,13 +2,13 @@
  "experiment": "E-196",
  "decision": "D-418, D-419, D-420",
  "result": "pass",
- "commit": "80f33ad4753b2f9ef70654d13304beea2118e7b4",
- "ran_utc": "2026-11-15T10:01:52+00:00",
+ "commit": "b5070ecab2e752a276615e99a5ea09d8a63c257b",
+ "ran_utc": "2026-11-15T13:23:01+00:00",
  "what": "pipeline/spokane_score.py dry-run: the scoring path in a sparse throwaway clone without the sealed paths, with a bare remote, f5/spokane tracking origin/f5/spokane (guard G-F); the real score refuses at its preflight; a cached download refuses before the marker; score --stop-after-marker then score --resume, with a gate refusal before the try in between",
- "registration_draft_sha256": "f5e024e1664c76ee6b78197e1318b4b25ce64259ba2a8a83ea00c0b8915e23fd",
+ "registration_draft_sha256": "4872b8de01b043df814c5e87832f599297f0dc7124383c33e93b65caa7b59eee",
  "synthetic_sha256": "29686793d1dd1f760c0e02e6b56380f3fb4e849b1aafa975ac061fcece4d8c05",
  "code_sha256": {
-  "pipeline/spokane_score.py": "f479916649b1173b0cb58a51cdbc4db0f8d293721443864237616b7531da57c5",
+  "pipeline/spokane_score.py": "4a1ea59a70d41c367407a825ebe56112df03a6f46eed2129b7ef44f56d34b052",
   "pipeline/retrocast_outcomes.py": "3475ef7ca224696ad53cb071cd848ef0fb15254316f2b9ad19e6097adf5317ce",
   "pipeline/retrocast.py": "c9ef821616aec5509c6ba46b188600a3beb666e4ac77faea04f4fa082773201f",
   "pipeline/scoring_unlock.py": "61b79aa13f4f52d1715eb0482fa0169531cc58c520b9f5072d90ebd005f145c4"
@@ -65,7 +65,7 @@
   {
    "step": "the real score refuses at its preflight in the sparse clone (guard files absent; nothing read, nothing written)",
    "ok": true,
-   "detail": "t it a guard would read as empty; refusing\n  validation/retrocasts/fresh_cases.json is not in place: the forecast path reads it, and without it a guard would read as empty; refusing\n  installed packages differ from package-lock.json: node_modules/@types/node: installed 26.6.5, locked 26.6.6\n  installed packages differ from package-lock.json: node_modules/hyparquet: installed 1.31.4, locked 1.32.0\n"
+   "detail": "ation/locked_test_set.json is not in place: the forecast path reads it, and without it a guard would read as empty; refusing\n  validation/sealed_county_years.json is not in place: the forecast path reads it, and without it a guard would read as empty; refusing\n  validation/retrocasts/fresh_cases.json is not in place: the forecast path reads it, and without it a guard would read as empty; refusing\n"
   },
   {
    "step": "a download record reused from the cache refuses before the start marker; nothing written, tree clean",
@@ -75,7 +75,7 @@
   {
    "step": "step 1 of 2, score --stop-after-marker: the forecast record and refit files commit through the hooks and push; nothing read; tree clean",
    "ok": true,
-   "detail": "E-196: stopped after the start marker (nothing read). Email Paul the forecast record's SHA-256 ca5034d42a82d03926f631e41dc1d544419ac7f8e692ebb67a681b65887f4c15 (validation/accuracy/e196/forecast.json); then run `score --resume`.\n"
+   "detail": "E-196: stopped after the start marker (nothing read). Email Paul the forecast record's SHA-256 e4d058b0550c6c33f808d328ea5d4c12cb4f8c28f1de90ac868b74e5982c049b (validation/accuracy/e196/forecast.json); then run `score --resume`.\n"
   },
   {
    "step": "a fresh score is refused once the marker exists",
@@ -100,7 +100,7 @@
   {
    "step": "start marker and result on origin/f5/spokane, the marker first; nothing on main or phase3/cross-validation",
    "ok": true,
-   "detail": "E-196 scored once (stub): FAIL (D-418)\nE-196 start marker: the freeze-5 forecast of spokane_boca_2022, pushed before any outcome is read (scored once, D-418)\nE-196 dry run: review record and scoring unlock\nE-196 dry run: registration copy\nD-420: E-196 second-review fixes in the scorer (the new G-F d"
+   "detail": "E-196 scored once (stub): FAIL (D-418)\nE-196 start marker: the freeze-5 forecast of spokane_boca_2022, pushed before any outcome is read (scored once, D-418)\nE-196 dry run: review record and scoring unlock\nE-196 dry run: registration copy\nD-423: E-196 scorer checks app/ packages against app/package-"
   },
   {
    "step": "a second run and a second resume are refused (scored once)",
