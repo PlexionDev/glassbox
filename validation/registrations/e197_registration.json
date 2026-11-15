@@ -1,5 +1,5 @@
 {
- "status": "REGISTERED 2026-11-15, amendment 1 (after the G-G review returned FIX FIRST; supersedes ab44a0e5): every rule fixed and committed before any October 2026 value exists (listing read again 2026-11-15: September is still the latest posting); G-F dry run passed on the amended scorer. Not scored: awaiting Paul's pre-registration email and the coordinator's new G-G review",
+ "status": "DRAFT (amendment 2)",
  "protocol": "validation/protocol_v2.json",
  "protocol_version": "2.4",
  "protocol_sha256": "6e9db91f369c2efc4aeeb0ccc21320462832d71636f646debb4d4002be4845d2",
@@ -41,7 +41,7 @@
   "sha256": "8a95d290cb5f506eeca08acbb5a42f6b0489eb4b66b9f3f748206b0e1c9c7005",
   "rule": "October share of state j: s_j(10) - s_j(9), the E-189 file's year-to-date shares (median over 2015-2024 of the state year-to-date file over the annual file). When either month is on the national basis in that file (fewer than 7 valid state years; Michigan, North Carolina and Washington), both months take the national shares. A share is clipped at 0.25 (G-D); a share at or below 0 drops the state and is counted. Counties take their state's share",
   "sensitivity": "the same with the file's 2022-2024 shares (reported, never gating). Where a state's 2022-2024 difference is 0 or below, its primary October share is used instead (one state now: New Mexico, 35, whose 2022-2024 difference is -0.0062)",
-  "caveat": "the October ranges are the 2026 annual quantiles times one fixed October share. They carry no uncertainty for how October's share of the year varies from year to year, so under-coverage can come partly from the one-month slice and not only from the annual ranges. A reported-only reading widens the share by the file's envelopes (metrics.envelope_reading)"
+  "caveat": "the October ranges are the 2026 annual quantiles times one fixed October share. They carry no uncertainty for how October's share of the year varies from year to year, so under-coverage can come partly from the one-month slice and not only from the annual ranges. A separate reported-only envelope reading exists (metrics.envelope_reading); it is a loose outer bound, not a calibrated range"
  },
  "outcome_data": {
   "product": "BPS County and State year-to-date files co2610y.txt, co2609y.txt, st2610y.txt and st2609y.txt (https://www2.census.gov/econ/bps/County/ and /State/; layout per https://www2.census.gov/econ/bps/Documentation/cntyasc.pdf and stateasc.pdf)",
@@ -170,7 +170,7 @@
    "negative differences floored at 0, and every drop",
    "the envelope reading (state, reported only)"
   ],
-  "envelope_reading": "reported only, never gating: state 80% range [q10 x lo, q90 x hi] and 50% range [q25 x lo, q75 x hi], with lo = max(0, env(10).p10 - env(9).p90) and hi = env(10).p90 - env(9).p10 from the share file's 10-90% envelopes of the year-to-date shares, on the basis the October share uses",
+  "envelope_reading": "reported only, never gating; a loose outer bound: pairs the opposite ends of two correlated 10 to 90% envelopes; not a calibrated range for October's share; expected to cover nearly every state; never cited as evidence that the annual ranges hold. State 80% range [q10 x lo, q90 x hi] and 50% range [q25 x lo, q75 x hi], with lo = max(0, env(10).p10 - env(9).p90) and hi = env(10).p90 - env(9).p10 from the share file's 10-90% envelopes of the year-to-date shares, on the basis the October share uses",
   "coverage_rule": "inside means q_lo <= A <= q_hi (ends included); the ranges are the 2026 annual quantiles times the October share",
   "bootstrap": {
    "draws": 2000,
@@ -212,7 +212,7 @@
    "consistent": "freeze-5 unchanged; the accuracy record may add 'consistent with October 2026 permits (E-197, one month)'",
    "consistent, flagged": "freeze-5 unchanged; the flagged region is answered in writing before any wording changes",
    "inconclusive": "freeze-5 unchanged; reported as inconclusive",
-   "inconsistent": "freeze-5 unchanged (nothing is retuned on this result). Disclosed as a failure of the October check: the fixed-share October slice of freeze-5's 2026 ranges did not cover October 2026 permits at the registered rate. Because the slice adds no uncertainty for October's share of the year, this is not by itself a failure of the annual ranges; the envelope reading is shown beside it. Recorded in the accuracy record and as a Model and Assumptions limit; any fix is registered fresh on fresh data",
+   "inconsistent": "freeze-5 unchanged (nothing is retuned on this result). Disclosed as a failure of the October check: the fixed-share October slice of freeze-5's 2026 ranges did not cover October 2026 permits at the registered rate. Because the slice adds no uncertainty for October's share of the year, this is not by itself a failure of the annual ranges. Recorded in the accuracy record and as a Model and Assumptions limit; any fix is registered fresh on fresh data",
    "INSUFFICIENT EVIDENCE": "freeze-5 unchanged; reported as insufficient evidence"
   }
  },
@@ -227,12 +227,12 @@
   "command": "uv run --frozen python -m pipeline.e197_score score",
   "unlock": "validation/accuracy/e197_scoring_unlock.json, written only at the scoring commit: experiment, decision, scoring_commit (with its review record), dry_run_commit, registration, registration_sha256, mode, forecast_sha256, shares_sha256; checked by pipeline/scoring_unlock.py and pipeline/e197_score.py",
   "once": "the scorer refuses if the result or the start marker exists or the marker is in any commit; the marker is committed and pushed before any October value is read",
-  "branch": "f5/e197-score: cut from f5/validation at a commit that descends from 88a1a244b0b6cbf4b7f945bf4133f11b143ef9b7 (the scorer refuses otherwise), tracking origin/phase3/cross-validation (the shared unlock's rule), pushed only to origin/f5/e197-score with an explicit refspec. The scorer refuses when the local branch or the push target is main or phase3/cross-validation, or when the branch does not start with f5/; a dry-run push must succeed before the marker",
+  "branch": "f5/e197-score: cut from f5/validation at a commit that descends from 88a1a244b0b6cbf4b7f945bf4133f11b143ef9b7 (the scorer refuses otherwise), tracking origin/phase3/cross-validation (the shared unlock's rule), pushed only to origin/f5/e197-score with an explicit refspec. The scorer refuses any local branch or push target other than f5/e197-score, main and phase3/cross-validation included (push_preflight and push_head); a dry-run push must succeed before the marker",
   "checkout": "~/Projects/permit-f5valid (or a fresh worktree with the same data links), on branch f5/e197-score",
   "exact_command": "cd ~/Projects/permit-f5valid && git checkout f5/e197-score && uv run --frozen python -m pipeline.e197_score score",
   "base_commit": "88a1a244b0b6cbf4b7f945bf4133f11b143ef9b7",
   "fetch": "the scorer runs git fetch origin before its scored-once check (a marker on any remote branch refuses); a failed fetch refuses",
-  "resume": "if the start marker was committed but its push failed, and nothing is under data/raw_asof/e197: uv run --frozen python -m pipeline.e197_score resume pushes that marker and runs the rest once. It refuses if the marker is already on the remote, if HEAD is not the marker commit, or if any outcome file has landed",
+  "resume": "if the start marker was committed but its push failed, and nothing is under data/raw_asof/e197: uv run --frozen python -m pipeline.e197_score resume pushes that marker and runs the rest once. After git fetch it refuses first if any start marker has ever reached a remote branch, or if a marker commit other than HEAD exists (so a pushed run can never be restarted with a new local marker commit); then if HEAD is not the marker commit, or if any outcome file has landed",
   "stopped": "any failure after an outcome file has landed is committed and pushed as a stopped result in validation/accuracy/e197_result.json (stopped: true, the stage, the error): E-197 then counts as scored once and is never rescored; a failure before any file lands is a recovery case under a recorded decision",
   "result": "validation/accuracy/e197_result.json, committed and pushed by the scorer",
   "before_scoring": "Paul receives the pre-registration email (commit, path, SHA-256, push time); the coordinator writes the G-G review record; nothing is scored before both"
@@ -280,6 +280,19 @@
    ]
   }
  ],
+ "amendment_2": {
+  "id": 2,
+  "date": "2026-11-15",
+  "before_any_october_value": true,
+  "by": "the second G-G review (one major, three minor findings), applied on f5/validation",
+  "superseded_registration_sha256": "b34a5442b651875f3c4fa63cccdfac4625c71001944d91dd515639b581a4f62a",
+  "changes": [
+   "the envelope reading described as a loose outer bound, kept reported only, and removed from the inconsistent effect",
+   "the branch guard enforces exactly f5/e197-score in push_preflight and push_head",
+   "resume checks for a marker that ever reached a remote, and for any other marker commit, before the unpushed-marker check",
+   "tests and a new G-F dry run covering a successful resume after a failed marker push and the stopped-result path"
+  ]
+ },
  "guards": {
   "G-A": {
    "per_phase": {
@@ -368,7 +381,7 @@
    ]
   },
   "G-F": {
-   "dry_run_commit": "de02bc132683fbdf354fdcbd740ac2eccf3c1a8b",
+   "dry_run_commit": "0000000000000000000000000000000000000000",
    "dataset": "synthetic 2026 January-September and January-October county and state year-to-date files and directory listings in the BPS layout, made from the freeze-5 2026 medians x 0.7 (September) plus x 0.08 (October) x lognormal noise (seed 197); no real value. pipeline.http.open_url is stubbed to serve them and a permissive robots.txt",
    "steps": [
     "commit",

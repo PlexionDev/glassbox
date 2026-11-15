@@ -289,8 +289,9 @@ def october_share(sh: dict, st: str, key: str = "share") -> float | None:
 
 
 def october_envelope(sh: dict, st: str) -> tuple[float, float] | None:
-    """Reported only (no gate): the widest one-month share the two months' 10-90% envelopes in the E-189 share file
-    allow, lo = max(0, env(10).p10 - env(9).p90), hi = env(10).p90 - env(9).p10, on the same basis october_share() uses
+    """Reported only (no gate), a loose outer bound: pairs the opposite ends of two correlated 10-90% envelopes in the
+    E-189 share file; not a calibrated range for October's share and expected to cover nearly every state; never cited as
+    evidence that the annual ranges hold. lo = max(0, env(10).p10 - env(9).p90), hi = env(10).p90 - env(9).p10, on the same basis october_share() uses
     (the national rows' envelopes when either month is on the national basis)."""
     s = sh.get(st)
     m, p = str(MONTH), str(PREV)
@@ -341,7 +342,9 @@ def evaluate(reg: dict, fc: dict, shares: dict, obs: dict, draws: int | None = N
             [ys[i] for i in ok], scaled([qs[i] for i in ok], [shs[i] for i in ok]),
             r80=[(qs[i][1] * env[i][0], qs[i][17] * env[i][1]) for i in ok],
             r50=[(qs[i][4] * env[i][0], qs[i][14] * env[i][1]) for i in ok])) if ok else {"rows": 0}
-        res["state"]["envelope_widened_reported"]["rule"] = ("reported only: the 80% range is [q10 x lo, q90 x hi] and the 50% range "
+        res["state"]["envelope_widened_reported"]["rule"] = ("reported only, a loose outer bound (pairs the opposite ends of two correlated "
+                                                            "10-90% envelopes; not a calibrated range for October's share; expected to cover nearly every "
+                                                            "state; never cited as evidence that the annual ranges hold): the 80% range is [q10 x lo, q90 x hi] and the 50% range "
                                                             "[q25 x lo, q75 x hi], lo = max(0, env(10).p10 - env(9).p90), hi = env(10).p90 - env(9).p10")
         res["state"]["sensitivity_share_2022_2024"] = summary(row_stats(ys, scaled(qs, [october_share(sh, s, "share_2022_2024") or x for s, x in zip(sgeo, shs)])))
     # ---- guard G-A groups at state level: census region. Registered rule: a region with at least min_states states
@@ -443,7 +446,7 @@ def _git(root: Path, *a: str, check: bool = False) -> subprocess.CompletedProces
 
 
 def push_preflight(root: Path) -> str:
-    """Before the marker: a named branch that starts with f5/ (the registered scoring branch is SCORING_BRANCH), never
+    """Before the marker: the registered scoring branch SCORING_BRANCH and nothing else, never
     main or phase3/cross-validation, as the local branch or as the push target; tracking origin/phase3/cross-validation
     (the shared unlock's rule) or its own origin branch; a dry-run push of HEAD to its own branch that succeeds."""
     b = _git(root, "symbolic-ref", "--short", "HEAD").stdout.strip()
@@ -452,8 +455,8 @@ def push_preflight(root: Path) -> str:
     target = f"refs/heads/{b}"
     if b in PROTECTED or target in {f"refs/heads/{x}" for x in PROTECTED}:
         raise SystemExit(f"e197-score: refused: the branch or push target is {b}; E-197 never commits to or pushes {', '.join(PROTECTED)}")
-    if not b.startswith("f5/"):
-        raise SystemExit(f"e197-score: refused: branch {b} does not start with f5/ (the registered scoring branch is {SCORING_BRANCH})")
+    if b != SCORING_BRANCH:
+        raise SystemExit(f"e197-score: refused: branch {b} is not the registered scoring branch {SCORING_BRANCH}")
     up = _git(root, "rev-parse", "--abbrev-ref", f"{b}@{{upstream}}").stdout.strip()
     if up not in (f"origin/{INTEGRATION}", f"origin/{b}"):
         raise SystemExit(f"e197-score: refused: branch {b} tracks {up or 'nothing'}, not origin/{INTEGRATION}")
@@ -477,8 +480,8 @@ def commit_only(root: Path, files: list[str], msg: str) -> str:
 
 
 def push_head(root: Path, branch: str) -> bool:
-    if branch in PROTECTED:
-        raise SystemExit(f"e197-score: refused: never pushes {branch}")
+    if branch in PROTECTED or branch != SCORING_BRANCH:
+        raise SystemExit(f"e197-score: refused: pushes only {SCORING_BRANCH}, never {branch}")
     return _git(root, "push", "-q", "origin", f"HEAD:refs/heads/{branch}").returncode == 0
 
 
@@ -567,6 +570,14 @@ def resume(root: Path, mode: str, fixture: Path | None) -> dict:
         raise SystemExit("e197-score: refused: a result exists (scored once)")
     if not (root / STARTED).is_file():
         raise SystemExit("e197-score: refused: no start marker to resume (use score)")
+    # a marker that ever reached a remote (fetched in _setup), or any marker commit other than HEAD, refuses first:
+    # a pushed run is never restarted with a new local marker commit
+    if _git(root, "log", "--remotes", "--format=%H", "--", STARTED).stdout.strip():
+        raise SystemExit("e197-score: refused: a start marker is on the remote (pushed before); a stopped run is a recovery case under a recorded decision")
+    head0 = _git(root, "rev-parse", "HEAD").stdout.strip()
+    others = [c for c in _git(root, "log", "--all", "--format=%H", "--", STARTED).stdout.split() if c != head0]
+    if others:
+        raise SystemExit(f"e197-score: refused: another start-marker commit exists ({others[0][:12]}); resume only pushes the one marker at HEAD")
     subj = _git(root, "log", "-1", "--format=%s").stdout.strip()
     changed = [x for x in _git(root, "show", "--name-only", "--format=", "HEAD").stdout.split() if x]
     if not subj.startswith("E-197 start marker") or changed != [STARTED]:
@@ -684,12 +695,64 @@ def _fixture(fixture: Path, fc: dict, seed: int = 197) -> None:
         (fixture / "listing" / f"{folder}.html").write_text(f"<html><body><table>\n{rows}</table></body></html>\n")
 
 
+def _prepare_clone(root: Path, head: str, branch: str, where: Path, step) -> tuple[Path, Path, str]:
+    """A throwaway clone of HEAD with its own bare remote, the branch tracking phase3/cross-validation, the
+    registration copy committed and pushed, and a dummy review record and dry-run unlock committed and pushed."""
+    where.mkdir(parents=True, exist_ok=True)
+    bare, clone = where / "remote.git", where / "clone"
+    subprocess.run(["git", "init", "-q", "--bare", str(bare)], check=True)
+    subprocess.run(["git", "clone", "-q", "--no-hardlinks", str(root), str(clone)], check=True, capture_output=True)
+    _git(clone, "checkout", "-q", "-B", branch, head, check=True)
+    _git(clone, "remote", "set-url", "origin", str(bare), check=True)
+    _git(clone, "config", "core.hooksPath", ".githooks", check=True)
+    for link in ("node_modules", ".venv"):  # the checkout's environments, kept out of the clone's status
+        if (root / link).exists() and not (clone / link).exists():
+            (clone / link).symlink_to((root / link).resolve())
+            with (clone / ".git/info/exclude").open("a") as fh:
+                fh.write(f"/{link}\n")
+    _git(clone, "push", "-q", "origin", f"{head}:refs/heads/{INTEGRATION}", check=True)
+    _git(clone, "fetch", "-q", "origin", check=True)
+    _git(clone, "branch", "-q", f"--set-upstream-to=origin/{INTEGRATION}", branch, check=True)
+    step("clone, bare remote, branch tracks origin/phase3/cross-validation", True)
+    # the clone's copy of the registration gets its G-F dry_run_commit (the cloned commit) and status REGISTERED,
+    # so the shared unlock lints and accepts it there; the repository's registration is untouched
+    reg = registration(clone)
+    reg["guards"]["G-F"]["dry_run_commit"] = head
+    reg["status"] = "REGISTERED (dry-run clone copy; never in the repository)"
+    (clone / REGISTRATION).write_text(json.dumps(reg, indent=1, ensure_ascii=False) + "\n")
+    rc = commit_push(clone, [REGISTRATION], "E-197 dry run: registration copy", branch)
+    step("commit and push through the hooks (Rules Gate with gitleaks and the R20 lint)", True, rc)
+    bad = subprocess.run(["uv", "run", "--frozen", "python", "-m", "pipeline.e197_score", "check", "dry_run"], cwd=clone, capture_output=True, text=True)
+    step("unlock refused before the review record and unlock exist", bad.returncode != 0, bad.stdout[-400:])
+    review = {"commit": rc, "reviewer": "DRY RUN DUMMY (throwaway clone; never in the repository)",
+              "date": dt.date.today().isoformat(), "findings": [], "verdict": "cleared for scoring"}
+    (clone / REVIEWS).mkdir(parents=True, exist_ok=True)
+    (clone / REVIEWS / f"{rc}.json").write_text(json.dumps(review, indent=1) + "\n")
+    unlock = expected_fields(clone, "dry_run") | {"decision": "D-000", "scoring_commit": rc}
+    (clone / UNLOCK).write_text(json.dumps(unlock, indent=1) + "\n")
+    coauthor = "Co-Authored-By: Claude Opus 5.5 <" + "noreply" + "@" + "anthropic.com>"  # split: no address literal in code (R5)
+    msg = f"E-197 dry run: review record and scoring unlock (mode dry_run)\n\n{coauthor}\n"
+    log = clone / "docs/AI-USE-LOG.md"
+    log.write_text(log.read_text() + f"| {dt.date.today().isoformat()} | Claude Code / Claude Opus 5.5 | E-197 dry run: G-G review "
+                   "record and scoring unlock (throwaway clone) | dummy review; never in the repository |\n")
+    _git(clone, "add", "--", f"{REVIEWS}/{rc}.json", UNLOCK, "docs/AI-USE-LOG.md", check=True)
+    c = subprocess.run(["git", "-C", str(clone), "commit", "-q", "-m", msg], capture_output=True, text=True)
+    if c.returncode:
+        step("review and unlock commit with the co-author line and an appended AI-USE-LOG row through the hooks", False, c.stdout + c.stderr)
+    uc = _git(clone, "rev-parse", "HEAD", check=True).stdout.strip()
+    pu = _git(clone, "push", "-q", "origin", f"HEAD:refs/heads/{branch}")
+    ok = subprocess.run(["uv", "run", "--frozen", "python", "-m", "pipeline.e197_score", "check", "dry_run"], cwd=clone, capture_output=True, text=True)
+    step("review and unlock commit through the hooks, pushed; the shared unlock accepts it",
+         ok.returncode == 0 and pu.returncode == 0, uc + " " + ok.stdout[-600:] + pu.stderr[-300:])
+    return clone, bare, uc
+
+
 def dry_run(root: Path = ROOT, keep: bool = False) -> dict:
     """The full scoring path on a dummy dataset in a throwaway clone (module header). Returns the dry-run record."""
     if _git(root, "status", "--porcelain", "--untracked-files=no").stdout.strip():
         raise SystemExit("e197 dry-run: commit first (the dry run clones HEAD)")
     head = _git(root, "rev-parse", "HEAD", check=True).stdout.strip()
-    branch = _git(root, "symbolic-ref", "--short", "HEAD").stdout.strip() or "e197-dry-run"
+    branch = SCORING_BRANCH  # the clone scores on the registered branch, as the real run must
     tmp = Path(tempfile.mkdtemp(prefix="e197-dry-run-"))
     steps: list[dict] = []
 
@@ -698,52 +761,9 @@ def dry_run(root: Path = ROOT, keep: bool = False) -> dict:
         if not ok:
             raise SystemExit(f"e197 dry-run: step {name} failed\n{detail[-3000:]}")
     try:
-        bare, clone, fixture = tmp / "remote.git", tmp / "clone", tmp / "fixture"
-        subprocess.run(["git", "init", "-q", "--bare", str(bare)], check=True)
-        subprocess.run(["git", "clone", "-q", "--no-hardlinks", str(root), str(clone)], check=True, capture_output=True)
-        _git(clone, "checkout", "-q", "-B", branch, head, check=True)
-        _git(clone, "remote", "set-url", "origin", str(bare), check=True)
-        _git(clone, "config", "core.hooksPath", ".githooks", check=True)
-        for link in ("node_modules", ".venv"):  # the checkout's environments, kept out of the clone's status
-            if (root / link).exists() and not (clone / link).exists():
-                (clone / link).symlink_to((root / link).resolve())
-                with (clone / ".git/info/exclude").open("a") as fh:
-                    fh.write(f"/{link}\n")
-        _git(clone, "push", "-q", "origin", f"{head}:refs/heads/{INTEGRATION}", check=True)
-        _git(clone, "fetch", "-q", "origin", check=True)
-        _git(clone, "branch", "-q", f"--set-upstream-to=origin/{INTEGRATION}", branch, check=True)
-        step("clone, bare remote, branch tracks origin/phase3/cross-validation", True)
-        # the clone's copy of the registration gets its G-F dry_run_commit (the cloned commit) and status REGISTERED,
-        # so the shared unlock lints and accepts it there; the repository's registration is untouched
-        reg = registration(clone)
-        reg["guards"]["G-F"]["dry_run_commit"] = head
-        reg["status"] = "REGISTERED (dry-run clone copy; never in the repository)"
-        (clone / REGISTRATION).write_text(json.dumps(reg, indent=1, ensure_ascii=False) + "\n")
-        rc = commit_push(clone, [REGISTRATION], "E-197 dry run: registration copy", branch)
-        step("commit and push through the hooks (Rules Gate with gitleaks and the R20 lint)", True, rc)
-        bad = subprocess.run(["uv", "run", "--frozen", "python", "-m", "pipeline.e197_score", "check", "dry_run"], cwd=clone, capture_output=True, text=True)
-        step("unlock refused before the review record and unlock exist", bad.returncode != 0, bad.stdout[-400:])
-        review = {"commit": rc, "reviewer": "DRY RUN DUMMY (throwaway clone; never in the repository)",
-                  "date": dt.date.today().isoformat(), "findings": [], "verdict": "cleared for scoring"}
-        (clone / REVIEWS).mkdir(parents=True, exist_ok=True)
-        (clone / REVIEWS / f"{rc}.json").write_text(json.dumps(review, indent=1) + "\n")
-        unlock = expected_fields(clone, "dry_run") | {"decision": "D-000", "scoring_commit": rc}
-        (clone / UNLOCK).write_text(json.dumps(unlock, indent=1) + "\n")
-        coauthor = "Co-Authored-By: Claude Opus 5.5 <" + "noreply" + "@" + "anthropic.com>"  # split: no address literal in code (R5)
-        msg = f"E-197 dry run: review record and scoring unlock (mode dry_run)\n\n{coauthor}\n"
-        log = clone / "docs/AI-USE-LOG.md"
-        log.write_text(log.read_text() + f"| {dt.date.today().isoformat()} | Claude Code / Claude Opus 5.5 | E-197 dry run: G-G review "
-                       "record and scoring unlock (throwaway clone) | dummy review; never in the repository |\n")
-        _git(clone, "add", "--", f"{REVIEWS}/{rc}.json", UNLOCK, "docs/AI-USE-LOG.md", check=True)
-        c = subprocess.run(["git", "-C", str(clone), "commit", "-q", "-m", msg], capture_output=True, text=True)
-        if c.returncode:
-            step("review and unlock commit with the co-author line and an appended AI-USE-LOG row through the hooks", False, c.stdout + c.stderr)
-        uc = _git(clone, "rev-parse", "HEAD", check=True).stdout.strip()
-        pu = _git(clone, "push", "-q", "origin", f"HEAD:refs/heads/{branch}")
-        ok = subprocess.run(["uv", "run", "--frozen", "python", "-m", "pipeline.e197_score", "check", "dry_run"], cwd=clone, capture_output=True, text=True)
-        step("review and unlock commit through the hooks, pushed; the shared unlock accepts it",
-             ok.returncode == 0 and pu.returncode == 0, uc + " " + ok.stdout[-600:] + pu.stderr[-300:])
-        for bad in ("main", INTEGRATION, "x/e197-score"):
+        fixture = tmp / "fixture"
+        clone, bare, uc = _prepare_clone(root, head, branch, tmp / "main_run", step)
+        for bad in ("main", INTEGRATION, "x/e197-score", "f5/validation"):
             _git(clone, "checkout", "-q", "-B", bad, uc, check=True)
             pb = subprocess.run(["uv", "run", "--frozen", "python", "-m", "pipeline.e197_score", "preflight"], cwd=clone, capture_output=True, text=True)
             _git(clone, "checkout", "-q", branch, check=True)
@@ -784,6 +804,56 @@ def dry_run(root: Path = ROOT, keep: bool = False) -> dict:
         step("deleting the marker does not re-arm the scorer", p3.returncode != 0 and "refused" in (p3.stdout + p3.stderr), (p3.stdout + p3.stderr)[-400:])
         real = unlock_problem(clone, "score")
         step("the dry-run unlock never unlocks a real score", real is not None, str(real))
+        # ---- the documented resume path: the marker push fails once (a pre-push hook blocks any push carrying the
+        # marker while a flag file exists), the scorer stops with the marker committed locally and nothing read; resume
+        # pushes it and finishes the one run
+        c2, b2, _ = _prepare_clone(root, head, branch, tmp / "resume_run", step)
+        flag, hooks = tmp / "block_marker_push", tmp / "hooks_resume"
+        hooks.mkdir()
+        for h in ("pre-commit", "commit-msg"):
+            (hooks / h).symlink_to(c2 / ".githooks" / h)
+        (hooks / "pre-push").write_text("#!/bin/sh\ninput=$(cat)\n"
+                                        f"if [ -f '{flag}' ]; then\n"
+                                        "  echo \"$input\" | while read l ls r rs; do\n"
+                                        f"    if git cat-file -e \"$ls:{STARTED}\" 2>/dev/null; then exit 1; fi\n"
+                                        "  done || { echo 'dry run: marker push blocked' >&2; exit 1; }\n"
+                                        "fi\n"
+                                        f"printf '%s\\n' \"$input\" | exec sh '{c2}/.githooks/pre-push' \"$@\"\n")
+        (hooks / "pre-push").chmod(0o755)
+        _git(c2, "config", "core.hooksPath", str(hooks), check=True)
+        flag.write_text("block\n")
+        fx2 = tmp / "fixture_resume"
+        _fixture(fx2, fc)
+        cmd2 = ["uv", "run", "--frozen", "python", "-m", "pipeline.e197_score"]
+        q1 = subprocess.run([*cmd2, "score", "--mode", "dry_run", "--fixture", str(fx2)], cwd=c2, capture_output=True, text=True, env=env)
+        local_marker = (c2 / STARTED).is_file() and not _git(c2, "branch", "-r", "--contains", "HEAD").stdout.strip()
+        raw_empty = not ((c2 / RAW).exists() and any(f.is_file() for f in (c2 / RAW).rglob("*")))
+        step("a failed marker push stops the scorer with the marker committed locally, nothing read, and points to resume",
+             q1.returncode != 0 and "resume" in (q1.stdout + q1.stderr) and local_marker and raw_empty, (q1.stdout + q1.stderr)[-400:])
+        flag.unlink()
+        q2 = subprocess.run([*cmd2, "resume", "--mode", "dry_run", "--fixture", str(fx2)], cwd=c2, capture_output=True, text=True, env=env)
+        log2 = _git(b2, "log", "--format=%s", branch).stdout
+        step("resume pushes the marker and finishes the one run (result on the remote)",
+             q2.returncode == 0 and (c2 / RESULT).is_file() and "E-197 start marker" in log2 and "E-197 scored once" in log2, (q2.stdout + q2.stderr)[-400:])
+        q3 = subprocess.run([*cmd2, "resume", "--mode", "dry_run", "--fixture", str(fx2)], cwd=c2, capture_output=True, text=True, env=env)
+        step("a second resume is refused", q3.returncode != 0 and "refused" in (q3.stdout + q3.stderr), (q3.stdout + q3.stderr)[-300:])
+        # ---- the stopped-result path: the October county file is a server refusal page, so the parse stops after the
+        # outcome files have landed; the scorer commits and pushes a stopped result, and any later run is refused
+        c3, b3, _ = _prepare_clone(root, head, branch, tmp / "stopped_run", step)
+        fx3 = tmp / "fixture_stopped"
+        _fixture(fx3, fc)
+        (fx3 / "County" / targets()["County"][0]).write_text("<html><body>Request Rejected</body></html>\n")
+        s1 = subprocess.run([*cmd2, "score", "--mode", "dry_run", "--fixture", str(fx3)], cwd=c3, capture_output=True, text=True, env=env)
+        sres = json.loads((c3 / RESULT).read_text()) if (c3 / RESULT).is_file() else {}
+        log3 = _git(b3, "log", "--format=%s", branch).stdout
+        step("a failure after the outcome files land is committed and pushed as a stopped result",
+             s1.returncode != 0 and sres.get("stopped") is True and sres.get("stage") == "parse" and bool(sres.get("files_landed"))
+             and "E-197 stopped after an outcome was read" in log3, (s1.stdout + s1.stderr)[-400:] + json.dumps(sres)[:300])
+        s2 = subprocess.run([*cmd2, "score", "--mode", "dry_run", "--fixture", str(fx3)], cwd=c3, capture_output=True, text=True, env=env)
+        s3 = subprocess.run([*cmd2, "resume", "--mode", "dry_run", "--fixture", str(fx3)], cwd=c3, capture_output=True, text=True, env=env)
+        step("after a stopped result, score and resume are both refused (scored once)",
+             s2.returncode != 0 and s3.returncode != 0 and "refused" in (s2.stdout + s2.stderr) and "refused" in (s3.stdout + s3.stderr),
+             (s2.stdout + s2.stderr)[-200:] + (s3.stdout + s3.stderr)[-200:])
         return {"experiment": EXPERIMENT, "result": "pass", "commit": head, "branch": branch, "ran_utc": _utc(),
                 "what": "pipeline/e197_score.py dry-run: the full scoring path on a dummy dataset in a throwaway clone with a bare remote",
                 "code_manifest": {rel: sha(root / rel) for rel in CODE_MANIFEST},

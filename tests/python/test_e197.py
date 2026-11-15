@@ -272,3 +272,106 @@ def test_resume_refuses_without_a_marker(tmp_path, monkeypatch):
     monkeypatch.setenv("GLASSBOX_ARCHIVE", "1")  # recorded, so teardown restores what archive_off() changes
     with pytest.raises(SystemExit):
         S.resume(ROOT, "score", None)
+
+
+# ------------------------------------------------------------------------------------------------- amendment 2
+
+def test_branch_guard_refuses_any_f5_branch_but_the_registered_one(tmp_path):
+    wt = _repo(tmp_path, "f5/validation")
+    with pytest.raises(SystemExit, match="registered scoring branch"):
+        S.push_preflight(wt)
+    with pytest.raises(SystemExit, match="refused"):
+        S.push_head(wt, "f5/validation")
+    with pytest.raises(SystemExit, match="refused"):
+        S.push_head(wt, "main")
+
+
+def _marker_repo(tmp_path, pushed_before: bool):
+    """A scoring-branch repository whose HEAD is an unpushed start-marker commit; with pushed_before, an earlier
+    marker commit reached the remote first."""
+    import subprocess
+    wt = _repo(tmp_path, S.SCORING_BRANCH)
+    g = lambda *a: subprocess.run(["git", "-C", str(wt), *a], check=True, capture_output=True)  # noqa: E731
+    m = wt / S.STARTED
+    m.parent.mkdir(parents=True, exist_ok=True)
+    if pushed_before:
+        m.write_text('{"first": true}\n')
+        g("add", S.STARTED)
+        g("commit", "-q", "-m", "E-197 start marker: an earlier run")
+        g("push", "-q", "origin", f"HEAD:refs/heads/{S.SCORING_BRANCH}")
+        g("rm", "-q", S.STARTED)
+        g("commit", "-q", "-m", "marker removed")
+        g("fetch", "-q", "origin")
+    m.parent.mkdir(parents=True, exist_ok=True)
+    m.write_text('{"second": true}\n')
+    g("add", S.STARTED)
+    g("commit", "-q", "-m", "E-197 start marker: the one scoring run has started")
+    return wt
+
+
+def _stub_resume(monkeypatch, calls):
+    monkeypatch.setattr(S, "_setup", lambda root, mode, fixture: {"release_archive": "off"})
+    monkeypatch.setattr(S, "push_head", lambda root, branch: calls.append(("push", branch)) or True)
+    monkeypatch.setattr(S, "_after_marker", lambda root, mode, prov, branch, mc: calls.append(("after", mc)) or {"ok": True})
+
+
+def test_resume_pushes_an_unpushed_marker_and_finishes(tmp_path, monkeypatch):
+    wt = _marker_repo(tmp_path, pushed_before=False)
+    calls: list = []
+    _stub_resume(monkeypatch, calls)
+    assert S.resume(wt, "dry_run", None) == {"ok": True}
+    assert calls[0] == ("push", S.SCORING_BRANCH) and calls[1][0] == "after"
+
+
+def test_resume_refuses_when_a_marker_was_pushed_before(tmp_path, monkeypatch):
+    wt = _marker_repo(tmp_path, pushed_before=True)
+    calls: list = []
+    _stub_resume(monkeypatch, calls)
+    with pytest.raises(SystemExit, match="on the remote"):
+        S.resume(wt, "dry_run", None)
+    assert calls == []
+
+
+def test_a_failure_after_an_outcome_lands_is_a_stopped_result(tmp_path, monkeypatch):
+    import shutil
+    root = tmp_path / "root"
+    for rel in (S.REGISTRATION, F.FORECAST, S.SHARES):
+        (root / rel).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(ROOT / rel, root / rel)
+    (root / S.STARTED).parent.mkdir(parents=True, exist_ok=True)
+    (root / S.STARTED).write_text(json.dumps({"targets": S.targets(), "posted": {n: "2026-11-25 08:00" for ns in S.targets().values() for n in ns},
+                                              "unlock_sha256": "0" * 64, "listings": {}}) + "\n")
+
+    def landed_then_fail(r, mode, lst):
+        f = r / S.RAW / "County" / "co2610y.txt"
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text("x\n")
+        return {"files": {}}
+
+    def parse_fails(*a, **k):
+        raise SystemExit("e197-score: a server refusal page")
+    committed: list = []
+    monkeypatch.setattr(S, "download_outcomes", landed_then_fail)
+    monkeypatch.setattr(S, "parse_outcomes", parse_fails)
+    monkeypatch.setattr(S, "commit_push", lambda r, files, msg, branch: committed.append((files, msg)) or "c" * 40)
+    with pytest.raises(SystemExit, match="stopped at parse"):
+        S._after_marker(root, "dry_run", {}, S.SCORING_BRANCH, "m" * 40)
+    res = json.loads((root / S.RESULT).read_text())
+    assert res["stopped"] is True and res["stage"] == "parse" and res["files_landed"]
+    assert committed and committed[0][0] == [S.RESULT] and "stopped" in committed[0][1]
+
+
+def test_a_failure_before_any_outcome_lands_is_a_recovery_case(tmp_path, monkeypatch):
+    import shutil
+    root = tmp_path / "root"
+    for rel in (S.REGISTRATION, F.FORECAST, S.SHARES):
+        (root / rel).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(ROOT / rel, root / rel)
+    (root / S.STARTED).write_text(json.dumps({"targets": S.targets(), "posted": {n: "t" for ns in S.targets().values() for n in ns}}) + "\n")
+
+    def fail(*a, **k):
+        raise SystemExit("network down")
+    monkeypatch.setattr(S, "download_outcomes", fail)
+    with pytest.raises(SystemExit, match="recovery case"):
+        S._after_marker(root, "dry_run", {}, S.SCORING_BRANCH, "m" * 40)
+    assert not (root / S.RESULT).exists()
