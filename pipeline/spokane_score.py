@@ -20,8 +20,12 @@ What:   check     the registration guard and the scored-once check only (prints 
                   4. the forecast, from the registration's case block: as-of inputs (pipeline.retrocast build, as of the
                      registered date, into outputs/e196/asof), the city refit (into validation/accuracy/e196/refit/<case>,
                      no overlay), the freeze-5 run (cli/run.ts; production settings and the registered model code hash
-                     checked); the forecast record is committed and pushed. That commit is the start marker: from here
-                     the case is spent;
+                     checked). D-420: the download cache is cleared first, every download record (build and refit pool,
+                     through pipeline.retrocast.FETCH_LOG) goes into the forecast record and a cached one refuses, the
+                     pinned inputs are checked again after the run, and the Node and Python versions and the installed
+                     packages are checked and recorded. The forecast record is committed and pushed. That commit is the
+                     start marker: from here the case is spent. With --stop-after-marker the run ends here (step 1 of
+                     2); after Paul has the forecast record's SHA-256, `score --resume` is step 2;
                   5. the outcome, only now, through pipeline.retrocast_outcomes.place_units_2_4 (sealing exception D-418;
                      its gate, require_outcome_gate, re-checks steps 1 and 2 and the pushed forecast record); region
                      files are held in memory and every other place's row is discarded unread;
@@ -72,6 +76,8 @@ FORECAST = "validation/accuracy/e196/forecast.json"
 RESULT = "validation/accuracy/e196/result.json"
 DRY_RUN = "validation/accuracy/e196/dry_run.json"
 SYNTHETIC = "validation/accuracy/e196/dry_run/synthetic_inputs.json"
+SYNTHETIC_CACHED = "validation/accuracy/e196/dry_run/synthetic_cached.json"  # a download record reused from the cache
+SYNTHETIC_FAULT = "validation/accuracy/e196/dry_run/synthetic_fault.json"  # an untracked file appears after the marker
 REFIT_DIR = f"validation/accuracy/e196/refit/{CASE_ID}"
 REFIT_FILES = ("baseline_range_errors.json", "place_2_4_range_errors.json")
 SEALED_LOG = f"validation/retrocasts/{CASE_ID}/sealed_row_filter_log.jsonl"
@@ -269,6 +275,64 @@ def guard_file_problems(root: Path) -> list[str]:
             for rel in GUARD_FILES if not (root / rel).is_file()]
 
 
+def post_marker_problems(root: Path) -> list[str]:
+    """D-420: right after the start marker commit, the tree is clean and the forecast record is on origin."""
+    out = []
+    if _git(root, "status", "--porcelain").stdout.strip():
+        out.append("the tree is not clean right after the start marker")
+    if not _pushed(root, FORECAST):
+        out.append(f"{FORECAST} is not on a branch of origin right after the start marker")
+    return out
+
+
+def download_problems(records: list[dict]) -> list[str]:
+    """D-420: every file the build and refit used was downloaded in this run (the cache was cleared first), with its
+    size and SHA-256 recorded; a record reused from the cache refuses."""
+    if not records:
+        return ["no download records: the forecast's downloads cannot be accounted for"]
+    out = []
+    for r in records:
+        if r.get("cached"):
+            out.append(f"{r.get('url')}: reused from the cache, not downloaded in this run; refusing (D-420)")
+        elif not (isinstance(r.get("sha256"), str) and re.fullmatch(r"[0-9a-f]{64}", r["sha256"]) and isinstance(r.get("bytes"), int)):
+            out.append(f"{r.get('url')}: no SHA-256 and size recorded")
+    return out
+
+
+def provenance_downloads(data: Path) -> list[dict]:
+    """The download records the as-of build wrote into its provenance (sources[].files)."""
+    prov = _read(data, "provenance.json")
+    return [f for src in prov.get("sources", []) for f in (src.get("files") or [])]
+
+
+def installed_lock_problems(root: Path) -> list[str]:
+    """D-420: the installed JavaScript packages (node_modules/.package-lock.json) are the ones package-lock.json pins:
+    every installed package at its locked version, and every locked package that is not optional installed."""
+    lock, inst = _read(root, "package-lock.json").get("packages") or {}, _read(root, "node_modules/.package-lock.json").get("packages") or {}
+    if not lock or not inst:
+        return ["package-lock.json or node_modules/.package-lock.json is missing"]
+    out = [f"{k}: installed {v.get('version')}, locked {(lock.get(k) or {}).get('version')}"
+           for k, v in sorted(inst.items()) if k.startswith("node_modules/") and v.get("version") != (lock.get(k) or {}).get("version")]
+    out += [f"{k}: locked {v.get('version')}, not installed" for k, v in sorted(lock.items())
+            if k.startswith("node_modules/") and not v.get("optional") and k not in inst]
+    return out
+
+
+def environment(root: Path) -> dict:
+    """D-420: the Node and Python versions the forecast ran on, and the installed-package check."""
+    node = subprocess.run(["node", "--version"], cwd=root, capture_output=True, text=True).stdout.strip()
+    nvmrc = (root / ".nvmrc").read_text().strip() if (root / ".nvmrc").is_file() else ""
+    return {"node": node, "python": sys.version.split()[0], "nvmrc": nvmrc, "installed_packages_problems": installed_lock_problems(root)}
+
+
+def environment_problems(env: dict) -> list[str]:
+    out = [f"installed packages differ from package-lock.json: {x}" for x in env["installed_packages_problems"]]
+    major = env["node"].lstrip("v").split(".")[0]
+    if not env["nvmrc"] or major != env["nvmrc"].lstrip("v").split(".")[0]:
+        out.append(f"Node {env['node'] or 'not found'} is not the major version .nvmrc names ({env['nvmrc'] or 'none'})")
+    return out
+
+
 # --------------------------------------------------------------------------------------------- forecast and score
 
 
@@ -279,7 +343,8 @@ def case_of(reg: dict) -> dict:
     return c
 
 
-def forecast_record(root: Path, reg: dict, run: dict, last5: dict, tables: dict, refit_files: dict, reproduce: str, stub: bool) -> dict:
+def forecast_record(root: Path, reg: dict, run: dict, last5: dict, tables: dict, refit_files: dict, reproduce: str, stub: bool,
+                    downloads: list[dict] | None = None, env: dict | None = None) -> dict:
     """The registered quantities from one freeze-5 run (pipeline.retrocast.extract), before any outcome is read."""
     from pipeline import retrocast as R
     case = case_of(reg)
@@ -311,6 +376,9 @@ def forecast_record(root: Path, reg: dict, run: dict, last5: dict, tables: dict,
                                 "missing_middle_gross_units_added_2023_2025": (s24.get("score_years") or {}).get("missing_middle_gross_units_added")},
         "run_id": run.get("run_id"), "settings_status": "production", "model_code_sha256": run["reproduce"]["model_code_sha256"],
         "input_tables_sha256": tables, "refit_files_sha256": refit_files, "reproduce": reproduce,
+        "downloads": [{k: r.get(k) for k in ("key", "url", "bytes", "sha256")} for r in (downloads or [])],
+        "inputs_pinned_checked": "every data/processed table in the registration's inputs_pinned equal to its SHA-256 before and after the run",
+        "environment": env or {},
         "computed_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
     }
 
@@ -401,16 +469,27 @@ def _use_stub(root: Path, stub: dict) -> None:
     O._fetch_bytes = lambda url: files[int(url.rsplit("/", 1)[1][2:6])]
 
 
-def _forecast_real(root: Path, reg: dict) -> tuple[dict, dict, dict, dict, str]:
+def _forecast_real(root: Path, reg: dict) -> tuple[dict, dict, dict, dict, str, list[dict]]:
     from pipeline import retrocast as R
     from pipeline.override_settings import refuse as refuse_override
     R.ASOF_ROOT, R.RAW_ROOT = root / ASOF_DIR, root / RAW_DIR
+    for d in (ASOF_DIR, RAW_DIR):  # D-420: no file from an earlier attempt is reused; every input is downloaded now
+        shutil.rmtree(root / d, ignore_errors=True)
     case = case_of(reg)
-    data = R.build(CASE_ID, case)
-    dest = root / REFIT_DIR
-    if dest.exists():
-        shutil.rmtree(dest)
-    R.refit(CASE_ID, case, dest)
+    R.FETCH_LOG = []  # every record of the build and the refit pool, downloaded or cached
+    try:
+        data = R.build(CASE_ID, case)
+        dest = root / REFIT_DIR
+        if dest.exists():
+            shutil.rmtree(dest)
+        R.refit(CASE_ID, case, dest)
+        downloads = list(R.FETCH_LOG)
+    finally:
+        R.FETCH_LOG = None
+    logged = {(r.get("url"), r.get("sha256")) for r in downloads}
+    missing = [f.get("url") for f in provenance_downloads(data) if (f.get("url"), f.get("sha256")) not in logged]
+    if missing:
+        raise SystemExit(f"e196: the as-of provenance lists downloads the run did not log: {missing[:3]} (refused before the start marker)")
     run_dir = root / RUN_DIR
     if run_dir.exists():
         shutil.rmtree(run_dir)
@@ -425,15 +504,15 @@ def _forecast_real(root: Path, reg: dict) -> tuple[dict, dict, dict, dict, str]:
     tables = {k: t["sha256"] for k, t in man["tables"].items()}
     refit_files = {f.name: sha(f) for f in sorted(dest.glob("*.json"))}
     last5 = R.last5_average(case, data, case["forecast"]["years"][1] - case["forecast"]["years"][0] + 1)
-    return run, last5, tables, refit_files, " ".join(cmd)
+    return run, last5, tables, refit_files, " ".join(cmd), downloads
 
 
-def _stub_forecast(root: Path, stub: dict) -> tuple[dict, dict, dict, dict, str]:
+def _stub_forecast(root: Path, stub: dict) -> tuple[dict, dict, dict, dict, str, list[dict]]:
     dest = root / REFIT_DIR
     dest.mkdir(parents=True, exist_ok=True)
     for f in REFIT_FILES:  # synthetic refit files, so the marker commit carries the same paths as the real one
         (dest / f).write_text(json.dumps({"what": "SYNTHETIC refit file for the dry run", "by_type": {}}) + "\n")
-    return stub["run"], stub["last5_average_x_years"], {"stub": "synthetic"}, {f: sha(dest / f) for f in REFIT_FILES}, "stub"
+    return stub["run"], stub["last5_average_x_years"], {"stub": "synthetic"}, {f: sha(dest / f) for f in REFIT_FILES}, "stub", stub["downloads"]
 
 
 def _outcome_and_result(root: Path, reg: dict, fc: dict, info: dict, stub: bool) -> dict:
@@ -441,6 +520,10 @@ def _outcome_and_result(root: Path, reg: dict, fc: dict, info: dict, stub: bool)
     already written is never overwritten or recomputed (finish pushes it as it is, D-344)."""
     from pipeline import retrocast_outcomes as O
     marker = _git(root, "log", "-1", "--format=%H", "--", FORECAST).stdout.strip()
+    gate = outcome_gate_problems(root)  # D-420: a gate refusal reads nothing and writes nothing; the case stays resumable
+    if gate:
+        raise SystemExit("e196 score: refused before any outcome read; no result written; the case stays resumable (score --resume):\n  "
+                         + "\n  ".join(gate))
     try:
         loaded = O.place_units_2_4(case_of(reg))  # the gate (require_outcome_gate) runs first, inside the loader
         out = evaluate(reg, fc, loaded["value"])
@@ -467,14 +550,17 @@ def _outcome_and_result(root: Path, reg: dict, fc: dict, info: dict, stub: bool)
         raise
 
 
-def score_cmd(root: Path, stub_path: str | None, resume: bool = False) -> dict:
-    """The one scoring run (module docstring, steps 1 to 6), or its resumption."""
+def score_cmd(root: Path, stub_path: str | None, resume: bool = False, stop_after_marker: bool = False) -> dict | None:
+    """The one scoring run (module docstring, steps 1 to 6), or its resumption. With stop_after_marker (D-420), the
+    run ends once the forecast record is committed and pushed: nothing is read; `score --resume` continues later."""
     from pipeline import scoring_unlock
     stub = None
     if stub_path:
         if why := stub_origin_problem(root):
             raise SystemExit(f"e196 score: refused: --stub runs only inside the dry run's throwaway clone ({why})")
         stub = json.loads(Path(stub_path).read_text())
+    if resume and stop_after_marker:
+        raise SystemExit("e196 score: refused: --resume and --stop-after-marker are two separate steps")
     if _git(root, "fetch", "-q", "origin").returncode:
         raise SystemExit("e196 score: refused: git fetch origin failed, so the scored-once check cannot be trusted")
     probs = registration_problems(root) + (resume_problems(root, bool(stub)) if resume else scored_once_problems(root, "before"))
@@ -494,20 +580,35 @@ def score_cmd(root: Path, stub_path: str | None, resume: bool = False) -> dict:
             _push(root)
         fc = _read(root, FORECAST)
     else:
-        if not stub:
-            pre = inputs_problems(root, reg) + guard_file_problems(root)
-            if pre:
-                raise SystemExit("e196 score: refused at the preflight (nothing read, case unspent):\n  " + "\n  ".join(pre))
-        run, last5, tables, refit_files, reproduce = _stub_forecast(root, stub) if stub else _forecast_real(root, reg)
-        fc = forecast_record(root, reg, run, last5, tables, refit_files, reproduce, bool(stub))
+        env = environment(root)
+        pre = inputs_problems(root, reg) + ([] if stub else guard_file_problems(root) + environment_problems(env))
+        if pre:
+            raise SystemExit("e196 score: refused at the preflight (nothing read, case unspent):\n  " + "\n  ".join(pre))
+        try:
+            run, last5, tables, refit_files, reproduce, downloads = _stub_forecast(root, stub) if stub else _forecast_real(root, reg)
+            post = download_problems(downloads) + inputs_problems(root, reg)  # data/processed is linked: checked again
+            if post:
+                raise SystemExit("e196 score: refused before the start marker (nothing read, case unspent):\n  " + "\n  ".join(post))
+            fc = forecast_record(root, reg, run, last5, tables, refit_files, reproduce, bool(stub), downloads, env)
+        except BaseException:
+            if not _in_history(root, f"{REFIT_DIR}/{REFIT_FILES[0]}"):
+                shutil.rmtree(root / REFIT_DIR, ignore_errors=True)  # never committed: leave the tree as it was
+            raise
         fc["unlock"] = info
         (root / FORECAST).parent.mkdir(parents=True, exist_ok=True)
         (root / FORECAST).write_text(json.dumps(fc, indent=1, ensure_ascii=False) + "\n")
         _ai_log_row(root, f"{EXPERIMENT} start marker: the freeze-5 forecast record, pushed before any outcome row is read")
         commit_push(root, [FORECAST, "docs/AI-USE-LOG.md", REFIT_DIR],
                     f"{EXPERIMENT} start marker: the freeze-5 forecast of {CASE_ID}, pushed before any outcome is read (scored once, {DECISION})")
-        if stub and stub.get("stop_after_marker"):
-            raise SystemExit("e196 score: stopped after the start marker (dry run rehearsal of the resume path)")
+        after = post_marker_problems(root)
+        if after:
+            raise SystemExit("e196 score: stopped right after the start marker, before any outcome read (score --resume once fixed):\n  " + "\n  ".join(after))
+        if stop_after_marker:
+            print(f"{EXPERIMENT}: stopped after the start marker (nothing read). Email Paul the forecast record's SHA-256 "
+                  f"{sha(root / FORECAST)} ({FORECAST}); then run `score --resume`.")
+            return None
+    if stub and stub.get("fault") == "untracked_after_marker":  # dry run only: shows the gate refusing before the try
+        (root / "e196_dry_run_fault.txt").write_text("fault\n")
     return _outcome_and_result(root, reg, fc, info, bool(stub))
 
 
@@ -555,6 +656,8 @@ def synthetic() -> dict:
     return {"what": "SYNTHETIC inputs for the E-196 dry run; not a measurement", "run": run,
             "last5_average_x_years": {"value": 90.0, "what": "synthetic"},
             "seals": [{"case_id": CASE_ID, "geoid": "5367000", "first_sealed_year": 2022}, {"case_id": "synthetic_state_seal", "state": "30", "first_sealed_year": 2024}],
+            "downloads": [{"key": "synthetic", "url": f"https://www2.census.gov/synthetic/{n}.txt", "bytes": 10 + n,
+                           "sha256": hashlib.sha256(f"synthetic {n}".encode()).hexdigest()} for n in range(3)],
             "region_files": files, "expected_actual": sum(10 + y % 7 + 20 + y % 5 for y in (2023, 2024, 2025))}
 
 
@@ -607,12 +710,16 @@ def dry_run(root: Path, registration: Path, keep: bool = False) -> dict:
         (clone / REGISTRATION_SHA).write_text(f"{sha(clone / REGISTRATION)}  {REGISTRATION}\n")
         syn = synthetic()
         (clone / SYNTHETIC).parent.mkdir(parents=True, exist_ok=True)
-        (clone / SYNTHETIC).write_text(json.dumps({**syn, "stop_after_marker": True}, indent=1) + "\n")
+        (clone / SYNTHETIC).write_text(json.dumps(syn, indent=1) + "\n")
+        cached = json.loads(json.dumps(syn))
+        cached["downloads"][1]["cached"] = True
+        (clone / SYNTHETIC_CACHED).write_text(json.dumps(cached, indent=1) + "\n")
+        (clone / SYNTHETIC_FAULT).write_text(json.dumps({**syn, "fault": "untracked_after_marker"}, indent=1) + "\n")
         pre = run("check")
         step("an uncommitted registration (the copy over the clone's committed one) is refused", pre.returncode != 0
              and "not committed, or differs from HEAD" in pre.stdout + pre.stderr, pre.stdout + pre.stderr)
         _ai_log_row(clone, f"{EXPERIMENT} dry run: registration copy and synthetic inputs (throwaway clone; never in the repository)")
-        c = commit([REGISTRATION, REGISTRATION_SHA, SYNTHETIC, "docs/AI-USE-LOG.md"], f"{EXPERIMENT} dry run: registration copy")
+        c = commit([REGISTRATION, REGISTRATION_SHA, SYNTHETIC, SYNTHETIC_CACHED, SYNTHETIC_FAULT, "docs/AI-USE-LOG.md"], f"{EXPERIMENT} dry run: registration copy")
         step("commit through the hooks (Rules Gate with gitleaks and the R20 lint) in the sparse clone", c.returncode == 0, c.stdout + c.stderr)
         unpushed = run("check")
         step("the guard refuses a registration on no branch of origin", unpushed.returncode != 0 and "no branch of origin" in unpushed.stdout + unpushed.stderr,
@@ -642,15 +749,25 @@ def dry_run(root: Path, registration: Path, keep: bool = False) -> dict:
         step("the real score refuses at its preflight in the sparse clone (guard files absent; nothing read, nothing written)",
              real.returncode != 0 and "refused at the preflight" in real.stdout + real.stderr and "fresh_cases.json is not in place" in real.stdout + real.stderr
              and not (clone / FORECAST).exists() and not _git(clone, "status", "--porcelain").stdout.strip(), (real.stdout + real.stderr)[-400:])
-        s1 = run("score", "--stub", str(clone / SYNTHETIC), env=env)
-        step("stub score: the start marker (forecast record and refit files) commits through the hooks and pushes, then the run stops",
-             s1.returncode != 0 and "stopped after the start marker" in s1.stdout + s1.stderr and _tracked_unchanged(clone, FORECAST)
-             and _pushed(clone, FORECAST) is not None and not (clone / RESULT).exists(), (s1.stdout + s1.stderr)[-400:])
+        clean = lambda: not _git(clone, "status", "--porcelain").stdout.strip()
+        cr = run("score", "--stub", str(clone / SYNTHETIC_CACHED), env=env)
+        step("a download record reused from the cache refuses before the start marker; nothing written, tree clean",
+             cr.returncode != 0 and "reused from the cache" in cr.stdout + cr.stderr and not (clone / FORECAST).exists() and clean()
+             and not _in_history(clone, FORECAST), (cr.stdout + cr.stderr)[-400:])
+        s1 = run("score", "--stop-after-marker", "--stub", str(clone / SYNTHETIC), env=env)
+        step("step 1 of 2, score --stop-after-marker: the forecast record and refit files commit through the hooks and push; nothing read; tree clean",
+             s1.returncode == 0 and "stopped after the start marker" in s1.stdout and _tracked_unchanged(clone, FORECAST)
+             and _pushed(clone, FORECAST) is not None and not (clone / RESULT).exists() and clean(), (s1.stdout + s1.stderr)[-400:])
         again = run("score", "--stub", str(clone / SYNTHETIC), env=env)
         step("a fresh score is refused once the marker exists", again.returncode != 0 and "resumes with `score --resume`" in again.stdout + again.stderr,
              (again.stdout + again.stderr)[-300:])
+        gf = run("score", "--resume", "--stub", str(clone / SYNTHETIC_FAULT), env=env)
+        step("the outcome gate refuses before the try (an untracked file after the marker): no result written, nothing read, still resumable",
+             gf.returncode != 0 and "refused before any outcome read; no result written" in gf.stdout + gf.stderr and not (clone / RESULT).exists()
+             and not _in_history(clone, RESULT) and not (clone / "outputs/e196/dry_run_case_out").exists(), (gf.stdout + gf.stderr)[-400:])
+        (clone / "e196_dry_run_fault.txt").unlink()
         s2 = run("score", "--resume", "--stub", str(clone / SYNTHETIC), env=env)
-        step("resume: the outcome through the D-418 loader (its gate re-checked), the result commits through the hooks and pushes",
+        step("step 2 of 2, score --resume: the outcome through the D-418 loader (its gate re-checked), the result commits through the hooks and pushes",
              s2.returncode == 0, s2.stdout + s2.stderr)
         res = json.loads((clone / RESULT).read_text())
         fc = json.loads((clone / FORECAST).read_text())
@@ -666,9 +783,9 @@ def dry_run(root: Path, registration: Path, keep: bool = False) -> dict:
         s4 = run("score", "--resume", "--stub", str(clone / SYNTHETIC), env=env)
         step("a second run and a second resume are refused (scored once)", s3.returncode != 0 and s4.returncode != 0
              and "scored once" in s3.stdout + s3.stderr and "scored once" in s4.stdout + s4.stderr, (s3.stdout + s3.stderr + s4.stderr)[-300:])
-        return {"experiment": EXPERIMENT, "decision": "D-418, D-419", "result": "pass", "commit": head,
+        return {"experiment": EXPERIMENT, "decision": "D-418, D-419, D-420", "result": "pass", "commit": head,
                 "ran_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
-                "what": "pipeline/spokane_score.py dry-run: the scoring path in a sparse throwaway clone without the sealed paths, with a bare remote, f5/spokane tracking origin/f5/spokane (guard G-F); the real score refuses at its preflight; the stub run stops after the start marker and is resumed",
+                "what": "pipeline/spokane_score.py dry-run: the scoring path in a sparse throwaway clone without the sealed paths, with a bare remote, f5/spokane tracking origin/f5/spokane (guard G-F); the real score refuses at its preflight; a cached download refuses before the marker; score --stop-after-marker then score --resume, with a gate refusal before the try in between",
                 "registration_draft_sha256": sha(registration), "synthetic_sha256": hashlib.sha256((json.dumps(syn, indent=1) + "\n").encode()).hexdigest(),
                 "code_sha256": {rel: sha(root / rel) for rel in ("pipeline/spokane_score.py", "pipeline/retrocast_outcomes.py", "pipeline/retrocast.py", "pipeline/scoring_unlock.py")},
                 "dummy_result": {"result": res["readings"]["result"], "actual": res["readings"]["actual"], "forecast_80pct": fc["forecast_80pct"]},
@@ -686,6 +803,7 @@ def main(argv: list[str] | None = None) -> int:
     s = sub.add_parser("score")
     s.add_argument("--stub", default=None, help="dry run only: the synthetic inputs file (refused outside the dry run's clone)")
     s.add_argument("--resume", action="store_true", help="continue a committed forecast record with no result (D-419)")
+    s.add_argument("--stop-after-marker", action="store_true", help="step 1 of 2 (D-420): build, commit and push the forecast record, then stop; nothing read")
     sub.add_parser("finish")
     d = sub.add_parser("dry-run")
     d.add_argument("--registration", required=True)
@@ -696,8 +814,9 @@ def main(argv: list[str] | None = None) -> int:
         print("registration guard holds; not scored" if not probs else "refused:\n  " + "\n  ".join(probs))
         return 0 if not probs else 1
     if a.cmd == "score":
-        res = score_cmd(ROOT, a.stub, a.resume)
-        print(EXPERIMENT, res["readings"]["result"], "(stub)" if res["stub"] else "")
+        res = score_cmd(ROOT, a.stub, a.resume, a.stop_after_marker)
+        if res:
+            print(EXPERIMENT, res["readings"]["result"], "(stub)" if res["stub"] else "")
         return 0
     if a.cmd == "finish":
         print(EXPERIMENT, "result pushed as written at", finish_cmd(ROOT))

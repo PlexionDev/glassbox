@@ -249,6 +249,11 @@ def acs_vintage(as_of: dt.date) -> int:
     return v
 
 
+# D-420: a caller that must account for every file a build or refit used sets this to a list; every record _fetch
+# returns (downloaded or reused from the cache) is appended to it, with its cache key. None (the default): no log.
+FETCH_LOG: list | None = None
+
+
 def _fetch(key: str, planned: list[tuple[str, str]]) -> tuple[Path, list[dict]]:
     raw = RAW_ROOT / key
     raw.mkdir(parents=True, exist_ok=True)
@@ -260,6 +265,8 @@ def _fetch(key: str, planned: list[tuple[str, str]]) -> tuple[Path, list[dict]]:
         else:
             print(f"  fetching {url}", flush=True)
             recs.append(download(url, dest))
+    if FETCH_LOG is not None:
+        FETCH_LOG.extend({"key": key, **r} for r in recs)
     return raw, recs
 
 

@@ -424,3 +424,56 @@ def test_the_registered_inputs_match_data_processed():
         pytest.skip("the registration on this commit predates amendment 1 (D-419)")
     assert S.inputs_problems(S.ROOT, reg) == []
     assert {b["local"] for b in reg["scoring"]["branches"]} == {"f5/spokane", "f5/build"}
+
+
+# --------------------------------------------------------------------------------------------- D-420 review fixes
+
+
+def test_download_records_must_be_fresh_and_hashed():
+    good = {"url": "u", "bytes": 3, "sha256": "a" * 64}
+    assert S.download_problems([good]) == []
+    assert S.download_problems([]) == ["no download records: the forecast's downloads cannot be accounted for"]
+    assert "reused from the cache" in S.download_problems([{**good, "cached": True}])[0]
+    assert "no SHA-256 and size" in S.download_problems([{"url": "u"}])[0]
+
+
+def test_the_harness_logs_every_fetch_when_asked(tmp_path, monkeypatch):
+    monkeypatch.setattr(R, "RAW_ROOT", tmp_path)
+    monkeypatch.setattr(R, "download", lambda url, dest: (dest.write_text("x"), {"url": url, "bytes": 1, "sha256": "b" * 64})[1])
+    monkeypatch.setattr(R, "FETCH_LOG", [])
+    R._fetch("k", [("https://x/a", "a.txt")])
+    R._fetch("k", [("https://x/a", "a.txt")])  # second time from the cache
+    assert [r.get("cached", False) for r in R.FETCH_LOG] == [False, True] and R.FETCH_LOG[0]["key"] == "k"
+    assert "reused from the cache" in " ".join(S.download_problems(R.FETCH_LOG))
+
+
+def test_installed_packages_and_node_major_are_checked(tmp_path):
+    (tmp_path / "node_modules").mkdir()
+    lock = {"packages": {"": {}, "node_modules/a": {"version": "1.0.0"}, "node_modules/opt": {"version": "2.0.0", "optional": True}}}
+    (tmp_path / "package-lock.json").write_text(json.dumps(lock))
+    (tmp_path / "node_modules/.package-lock.json").write_text(json.dumps({"packages": {"node_modules/a": {"version": "1.0.0"}}}))
+    assert S.installed_lock_problems(tmp_path) == []
+    (tmp_path / "node_modules/.package-lock.json").write_text(json.dumps({"packages": {"node_modules/a": {"version": "0.9.0"}}}))
+    assert S.installed_lock_problems(tmp_path) == ["node_modules/a: installed 0.9.0, locked 1.0.0"]
+    env = {"node": "v22.1.0", "python": "3.12", "nvmrc": "24", "installed_packages_problems": []}
+    assert "not the major version" in S.environment_problems(env)[0]
+    assert S.environment_problems({**env, "node": "v24.15.0"}) == []
+
+
+def test_a_gate_refusal_after_the_marker_writes_no_result(repo, monkeypatch):
+    called = []
+    monkeypatch.setattr(S, "outcome_gate_problems", lambda root: ["fixture refusal"])
+    monkeypatch.setattr(O, "place_units_2_4", lambda case: called.append(case))
+    with pytest.raises(SystemExit, match="no result written; the case stays resumable"):
+        S._outcome_and_result(repo, {"case": {"id": S.CASE_ID}}, {}, {}, False)
+    assert called == [] and not (repo / S.RESULT).exists()
+
+
+def test_the_tree_must_be_clean_and_the_marker_pushed_right_after_it(repo):
+    _forecast(repo)
+    _commit(repo)
+    assert any("not on a branch of origin" in x for x in S.post_marker_problems(repo))
+    _git(repo, "push", "-q", "origin", "work")
+    assert S.post_marker_problems(repo) == []
+    (repo / "stray.txt").write_text("x")
+    assert S.post_marker_problems(repo) == ["the tree is not clean right after the start marker"]
