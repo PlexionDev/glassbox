@@ -6958,15 +6958,15 @@
    "title": "E-197: freeze-5's 2026 county and state forecasts against the October 2026 month of the Building Permits Survey",
    "hypothesis": "freeze-5's frozen 2026 forecast (origin 2025; equal to E-189's freeze-3 arm quantile for quantile), scaled to October by each state's share s(10) - s(9) from the E-189 share file, is checked against October 2026 units (the January-October 2026 year-to-date file less the January-September file), which Census had not posted when this was registered. Registered before any October 2026 value existed.",
    "change": "",
-   "decisions": "D-421, D-422 (amendment 1)",
+   "decisions": "D-421, D-422 (amendments 1 and 2)",
    "expected": "No expectation on the direction. One month follows nine months E-189 scored on the same forecast, so the reading is not independent of E-189; one month of county permits is lumpy, so the county reading is reported only. Report-only under protocol v2 (one period: INSUFFICIENT EVIDENCE by construction).",
    "rule": "Primary P1: state 80% coverage of the October-share ranges within 70-90% (consistent if the point is in the band; inconsistent if outside with the state-clustered 95% interval clear of the band; inconclusive otherwise); 'consistent, flagged' if a census region with at least 5 states reads inconsistent (point outside 70-90% and its whole 95% interval outside; distance alone never flags); INSUFFICIENT EVIDENCE below 40 states. Reported: county coverage overall, by size band, type and region, and for counties with an as-of five-year total over 100. Effect: freeze-5 unchanged in every case; an inconsistent reading is disclosed as a failure and nothing is retuned on it. Bootstrap 2,000 state-cluster draws, seed 197. Scored once under validation/accuracy/e197_scoring_unlock.json (pipeline/e197_score.py).",
    "registered": "2026-11-15",
    "protocol": "validation/protocol_v2.json",
    "registration": "validation/registrations/e197_registration.json",
    "decision": "pending",
-   "registration_sha256": "b34a5442b651875f3c4fa63cccdfac4625c71001944d91dd515639b581a4f62a",
-   "note": "Registered, amendment 1 (D-422) after the G-G review returned FIX FIRST; supersedes ab44a0e5. Not scored. Scoring branch f5/e197-score, descending from 88a1a244b. Power with 47 states: inconsistent at 25 or fewer or 46 or more covered, inconclusive 26-32 and 43-45, consistent 33-42. The October ranges carry no uncertainty for October's share of the year; an envelope reading is reported beside. Before scoring: Paul's email, a new G-G review, Census's October posting. E-196 left for the f5/spokane lane."
+   "registration_sha256": "74d01e6c0fd036d348ae971d454ccbf0826b99ea74aa04601dd93a7915195ba5",
+   "note": "Registered, amendment 2 (D-422) after the second G-G review; supersedes b34a5442 and ab44a0e5. Not scored. Scoring branch f5/e197-score, descending from 88a1a244b. Power with 47 states: inconsistent at 25 or fewer or 46 or more covered, inconclusive 26-32 and 43-45, consistent 33-42. The October ranges carry no uncertainty for October's share of the year; an envelope reading (a loose outer bound, not a calibrated range) is reported only. Before scoring: Paul's email, a new G-G review, Census's October posting. E-196 left for the f5/spokane lane."
   }
  ]
 }

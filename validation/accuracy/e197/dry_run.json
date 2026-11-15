@@ -1,13 +1,13 @@
 {
  "experiment": "E-197",
  "result": "pass",
- "commit": "de02bc132683fbdf354fdcbd740ac2eccf3c1a8b",
- "branch": "f5/validation",
- "ran_utc": "2026-11-15T10:22:20+00:00",
+ "commit": "40a2ff4122de33b447145515910d7e35f1bbbdf5",
+ "branch": "f5/e197-score",
+ "ran_utc": "2026-11-15T11:18:45+00:00",
  "what": "pipeline/e197_score.py dry-run: the full scoring path on a dummy dataset in a throwaway clone with a bare remote",
  "code_manifest": {
   "pipeline/__init__.py": "4aaffbf10a8e032b9cc980107db8d37eadf3f8857c4347c761c005936015c5b9",
-  "pipeline/e197_score.py": "075c53abd7377771c9a33779017cc6e300f1731e9a535086b74b3c4685b903cb",
+  "pipeline/e197_score.py": "1fff58039cc8fd50509fae2cc148eb4ec386e1573ea3223fe9e0f867b39f3a19",
   "pipeline/e197_forecasts.py": "ea5f45ad06cb39dc8bc0ebfaea6afe7f3d9a06bfdae2cb87efedb3697ce0bef3",
   "pipeline/e189_score.py": "257d9d8a0627e396c068e2cfb495f9bfbbb4179674fd1d708c3d7025860f80b3",
   "pipeline/e189_unlock.py": "102c9c4052d087edd927b788f35735264bedc05f7e6fe17901105921a0c15165",
@@ -32,7 +32,7 @@
  },
  "forecast_sha256": "62d2e551f7df887759a0d13820b8e0e554d4d079fa2f4c139376afb8a79de2a3",
  "shares_sha256": "8a95d290cb5f506eeca08acbb5a42f6b0489eb4b66b9f3f748206b0e1c9c7005",
- "registration_sha256": "ccf5687a76b6d6433b082aa15d742c4dec3a2e28a2ec5e916917798393398804",
+ "registration_sha256": "59487fcad9a55634c50500bfcdce2af8b05e60ca2fa88639a4b31f25ed1b46c1",
  "reading_paths": {
   "unflagged": {
    "primary": "consistent",
@@ -80,7 +80,7 @@
   {
    "step": "commit and push through the hooks (Rules Gate with gitleaks and the R20 lint)",
    "ok": true,
-   "detail": "4e830a392f3d327fa9a6a36b08f4f1c6ff7c9dc8"
+   "detail": "3d0297404ce1477578d611d060dcd6dfb2bfbdd7"
   },
   {
    "step": "unlock refused before the review record and unlock exist",
@@ -90,7 +90,7 @@
   {
    "step": "review and unlock commit through the hooks, pushed; the shared unlock accepts it",
    "ok": true,
-   "detail": "dc9cac8788a4f553c429f3f0b2ca8f228ea9df6d valid\n"
+   "detail": "da26768821ade9e8bd78430aa40b0d798dcef2d8 valid\n"
   },
   {
    "step": "the branch guard refuses branch main",
@@ -105,7 +105,12 @@
   {
    "step": "the branch guard refuses branch x/e197-score",
    "ok": true,
-   "detail": "e197-score: refused: branch x/e197-score does not start with f5/ (the registered scoring branch is f5/e197-score)\n"
+   "detail": "e197-score: refused: branch x/e197-score is not the registered scoring branch f5/e197-score\n"
+  },
+  {
+   "step": "the branch guard refuses branch f5/validation",
+   "ok": true,
+   "detail": "e197-score: refused: branch f5/validation is not the registered scoring branch f5/e197-score\n"
   },
   {
    "step": "reading paths on synthetic outcomes: unflagged consistent, consistent flagged (Northeast), too wide inconsistent",
@@ -125,7 +130,7 @@
   {
    "step": "marker and result are on the remote branch",
    "ok": true,
-   "detail": "E-197 scored once (dry_run): primary reading inconclusive\nE-197 start marker: the one scoring run has started (scored once; pipeline/e197_score.py)\nE-197 dry run: review record and scoring unlock (mode dry_run)\nE-197 dry run: registration copy\nE-197 amendment 1 (draft): fixes from the G-G review before any October value exists\nD-421: freeze-5 full validation rerun; seen tests marked, not rescored;"
+   "detail": "E-197 scored once (dry_run): primary reading inconclusive\nE-197 start marker: the one scoring run has started (scored once; pipeline/e197_score.py)\nE-197 dry run: review record and scoring unlock (mode dry_run)\nE-197 dry run: registration copy\nE-197 dry run: the resume run's blocking hook passes an empty push list on unchanged\nE-197 amendment 2 (draft): fixes from the second G-G review before any "
   },
   {
    "step": "a second run is refused (scored once)",
@@ -141,6 +146,69 @@
    "step": "the dry-run unlock never unlocks a real score",
    "ok": true,
    "detail": "unlock mode is 'dry_run', this run is 'score' (a dry-run unlock never scores, a scoring unlock never dry-runs); validation/accuracy/e197/dry_run.json is not a passing dry run on the unlock's dry_run_commit (G-F); the dry run ran on other code (pipeline/e197_score.py changed since); dry-run again (G-F)"
+  },
+  {
+   "step": "clone, bare remote, branch tracks origin/phase3/cross-validation",
+   "ok": true
+  },
+  {
+   "step": "commit and push through the hooks (Rules Gate with gitleaks and the R20 lint)",
+   "ok": true,
+   "detail": "f2212e1be2bbd74324a04aa652ea0c771698b0d2"
+  },
+  {
+   "step": "unlock refused before the review record and unlock exist",
+   "ok": true,
+   "detail": "locked: validation/accuracy/e197_scoring_unlock.json does not exist\n"
+  },
+  {
+   "step": "review and unlock commit through the hooks, pushed; the shared unlock accepts it",
+   "ok": true,
+   "detail": "0b8734c14fdedad5d0117ff1d4079244bbaaa3d3 valid\n"
+  },
+  {
+   "step": "a failed marker push stops the scorer with the marker committed locally, nothing read, and points to resume",
+   "ok": true,
+   "detail": "e197-score: push of 77b6cff5812ad2c7bd3f1af4fbb2628b055b0bc3 failed; nothing further done. If this is the start marker, no outcome has been read: run `python -m pipeline.e197_score resume` (registration scoring.resume)\n"
+  },
+  {
+   "step": "resume pushes the marker and finishes the one run (result on the remote)",
+   "ok": true,
+   "detail": "wrote validation/accuracy/e197_result.json: primary reading inconclusive; protocol v2 INSUFFICIENT EVIDENCE\n"
+  },
+  {
+   "step": "a second resume is refused",
+   "ok": true,
+   "detail": "e197-score: refused (files changed after the reviewed commit (unreviewed): ['validation/accuracy/e197_result.json'])\n"
+  },
+  {
+   "step": "clone, bare remote, branch tracks origin/phase3/cross-validation",
+   "ok": true
+  },
+  {
+   "step": "commit and push through the hooks (Rules Gate with gitleaks and the R20 lint)",
+   "ok": true,
+   "detail": "9733ff4cbd8512308f27a825b52f4eccd30c53c5"
+  },
+  {
+   "step": "unlock refused before the review record and unlock exist",
+   "ok": true,
+   "detail": "locked: validation/accuracy/e197_scoring_unlock.json does not exist\n"
+  },
+  {
+   "step": "review and unlock commit through the hooks, pushed; the shared unlock accepts it",
+   "ok": true,
+   "detail": "6bc167b25c388f44b27779a39bba209854792171 valid\n"
+  },
+  {
+   "step": "a failure after the outcome files land is committed and pushed as a stopped result",
+   "ok": true,
+   "detail": "e197-score: stopped at parse; recorded in validation/accuracy/e197_result.json as a stopped result\n{\"experiment\": \"E-197\", \"mode\": \"dry_run\", \"stopped\": true, \"stage\": \"parse\", \"error\": \"e197-score: https://www2.census.gov/econ/bps/County/co2610y.txt is a server refusal page; nothing scored (recovery case)\", \"files_landed\": [\"data/raw_asof/e197/State/st2610y.txt\", \"data/raw_asof/e197/State/st2609"
+  },
+  {
+   "step": "after a stopped result, score and resume are both refused (scored once)",
+   "ok": true,
+   "detail": "e197-score: refused (files changed after the reviewed commit (unreviewed): ['validation/accuracy/e197_result.json'])\ne197-score: refused (files changed after the reviewed commit (unreviewed): ['validation/accuracy/e197_result.json'])\n"
   }
  ]
 }

@@ -121,6 +121,11 @@ de02bc132683fbdf354fdcbd740ac2eccf3c1a8b, the flag rule coded as registered, a b
 f5/e197-score), the month-share caveat with a reported envelope reading, and stated power cut-offs (47 states:
 inconsistent at 25 or fewer or 46 or more covered, inconclusive 26 to 32 and 43 to 45, consistent 33 to 42).
 
+**Amendment 2 (D-422, 2026-11-15):** after the second G-G review, b34a5442 is superseded too. Registration SHA-256
+74d01e6c0fd036d348ae971d454ccbf0826b99ea74aa04601dd93a7915195ba5, G-F dry run on
+40a2ff4122de33b447145515910d7e35f1bbbdf5. The envelope reading is a loose outer bound, reported only, and no longer part
+of the inconsistent effect; the branch guard accepts only f5/e197-score; resume refuses any marker that reached a remote.
+
 ## F. Final runs
 
 - `make test` on the final tree: pytest passes (exit 0; the run just before the allowlist fix: 2,016 passed, 1 failed, 22 skipped, 1 xfailed); TypeScript and app typecheck pass; node tests 852 pass, 0 fail (861
