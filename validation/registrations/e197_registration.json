@@ -1,5 +1,5 @@
 {
- "status": "DRAFT (amendment 1)",
+ "status": "REGISTERED 2026-11-15, amendment 1 (after the G-G review returned FIX FIRST; supersedes ab44a0e5): every rule fixed and committed before any October 2026 value exists (listing read again 2026-11-15: September is still the latest posting); G-F dry run passed on the amended scorer. Not scored: awaiting Paul's pre-registration email and the coordinator's new G-G review",
  "protocol": "validation/protocol_v2.json",
  "protocol_version": "2.4",
  "protocol_sha256": "6e9db91f369c2efc4aeeb0ccc21320462832d71636f646debb4d4002be4845d2",
@@ -368,7 +368,7 @@
    ]
   },
   "G-F": {
-   "dry_run_commit": "0000000000000000000000000000000000000000",
+   "dry_run_commit": "de02bc132683fbdf354fdcbd740ac2eccf3c1a8b",
    "dataset": "synthetic 2026 January-September and January-October county and state year-to-date files and directory listings in the BPS layout, made from the freeze-5 2026 medians x 0.7 (September) plus x 0.08 (October) x lognormal noise (seed 197); no real value. pipeline.http.open_url is stubbed to serve them and a permissive robots.txt",
    "steps": [
     "commit",

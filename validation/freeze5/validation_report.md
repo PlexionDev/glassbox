@@ -114,6 +114,13 @@ Why no other fresh check: annual county permits run through 2025 (the vintage re
 fits on them; January to September 2026 is spent by E-189; no unseen held-out state remains (WA, NC and MI spent,
 Montana sealed, Spokane in another lane).
 
+**Amendment 1 (D-422, 2026-11-15):** the G-G review returned FIX FIRST, so registration ab44a0e5 is superseded and
+its email was never sent. The amended registration (same path) has SHA-256
+b34a5442b651875f3c4fa63cccdfac4625c71001944d91dd515639b581a4f62a, a new G-F dry run on
+de02bc132683fbdf354fdcbd740ac2eccf3c1a8b, the flag rule coded as registered, a branch guard (scoring branch
+f5/e197-score), the month-share caveat with a reported envelope reading, and stated power cut-offs (47 states:
+inconsistent at 25 or fewer or 46 or more covered, inconclusive 26 to 32 and 43 to 45, consistent 33 to 42).
+
 ## F. Final runs
 
 - `make test` on the final tree: pytest passes (exit 0; the run just before the allowlist fix: 2,016 passed, 1 failed, 22 skipped, 1 xfailed); TypeScript and app typecheck pass; node tests 852 pass, 0 fail (861
