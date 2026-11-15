@@ -549,9 +549,11 @@ def dry_run(root: Path = ROOT, keep: bool = False) -> dict:
         _git(clone, "checkout", "-q", "-B", branch, head, check=True)
         _git(clone, "remote", "set-url", "origin", str(bare), check=True)
         _git(clone, "config", "core.hooksPath", ".githooks", check=True)
-        for link in ("node_modules", ".venv"):
+        for link in ("node_modules", ".venv"):  # the checkout's environments, kept out of the clone's status
             if (root / link).exists() and not (clone / link).exists():
                 (clone / link).symlink_to((root / link).resolve())
+                with (clone / ".git/info/exclude").open("a") as fh:
+                    fh.write(f"/{link}\n")
         _git(clone, "push", "-q", "origin", f"{head}:refs/heads/{INTEGRATION}", check=True)
         _git(clone, "fetch", "-q", "origin", check=True)
         _git(clone, "branch", "-q", f"--set-upstream-to=origin/{INTEGRATION}", branch, check=True)
