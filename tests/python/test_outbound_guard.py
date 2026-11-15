@@ -146,6 +146,8 @@ TS_ALLOW = {
                           "headers; the browser sets its own agent; no telemetry", ["fetch("]),
     "app/src/components/MarketContext.tsx": ("the market context tab reads its own static file (BASE_URL/pulse/pulse.json) from its own origin, "
                                              "once per page, no custom headers, no telemetry (D-193)", ["fetch("]),
+    "tools/f5_live_check.ts": ("D-412 live check: talks only to a headless Chromium's DevTools port on 127.0.0.1 (two fetch calls and "
+                               "one WebSocket) and loads the app from a local address it refuses otherwise; no outside host", ["fetch(", "fetch(", "new WebSocket"]),
     "tests/model/no-network.test.ts": ("asserts that fetch is blocked in the model tests", None),
     "tests/model/no-network.ts": ("imports node:net and node:tls only to replace their connect functions with ones that throw (R17)", None),
     "packages/law/tests/no-network.ts": ("the law package's copy of tests/model/no-network.ts: replaces connect functions with ones that throw (R17, D-186)", None),

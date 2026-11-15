@@ -8,6 +8,7 @@
  *         summary is "Show sources", "Sources" or "Reproduce"); console errors and uncaught exceptions; and a page
  *         wider than the window. Writes validation/freeze5/live_check.json; exits 1 on any finding.
  *         The browser is a permissive Chromium build (the one pipeline/briefs.py prints PDFs with), never Google Chrome.
+ *         A page with a lever setting (lv= in the address) also fails when it shows no stored run for the setting.
  * Usage:  node tools/f5_live_check.ts [--base http://localhost:5181] [--out validation/freeze5/live_check.json]
  */
 import { spawn } from "node:child_process";
@@ -18,6 +19,8 @@ import { parseArgs } from "node:util";
 
 const { values } = parseArgs({ options: { base: { type: "string", default: "http://localhost:5181" }, out: { type: "string", default: "validation/freeze5/live_check.json" }, only: { type: "string" } } });
 const BASE = values.base!;
+// local only: the app under test on this machine and the browser's own DevTools port (the outbound guard allows nothing else)
+if (!/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(BASE)) throw new Error(`live check: --base must be a local address (got ${BASE})`);
 
 const STATES_ANSWER = [["PA", ["hb2186", "sb1346", "hb2185", "hb2155", "middle", "tod", "fees", "fees_documented"]], ["NH", ["adu", "middle", "parking", "tod", "fees"]],
   ["IN", ["adu", "middle", "parking", "tod", "fees"]], ["KS", ["adu", "middle", "parking", "tod", "fees"]], ["OK", ["adu", "middle", "parking", "tod", "fees"]]] as const;
@@ -32,6 +35,19 @@ export const PAGES: string[] = [
   "/workspace/?state=NH&policy=middle&geo=county:33011",
   "/workspace/?state=PA&policy=sb1346&geo=house:012&lv=adu_types:detached,by_right:hearing,relief_odds:0.5",
   "/workspace/?state=PA&policy=hb2185&lv=reach_population:statewide,homes_per_lot:3",
+  // lever settings with their own funnel and lenses (D-413, D-414): group A (keeps the official Unlocked and Fits),
+  // group B (computed at the run's settings), group C (laid over the funnel's inputs), each at the state, a county and
+  // a district
+  ...["state", "county:42003", "house:057"].flatMap((g) => [
+    `/workspace/?state=PA&policy=hb2186&geo=${g}&lv=owner_occupancy:may_require`,
+    `/workspace/?state=PA&policy=sb1346&geo=${g}&lv=adu_types:detached,design_standards:local_review,design_premium:0.05`,
+    `/workspace/?state=PA&policy=hb2186&geo=${g}&lv=adu_per_lot:2`,
+    `/workspace/?state=PA&policy=hb2185&geo=${g}&lv=max_stories:4`,
+    `/workspace/?state=PA&policy=hb2186&geo=${g}&lv=adu_reach:excluded`,
+    `/workspace/?state=PA&policy=hb2186&geo=${g}&lv=reach_population:10000`,
+    `/workspace/?state=PA&policy=hb2185&geo=${g}&lv=opt_out:floor,opt_out_share:0.5`,
+    `/workspace/?state=PA&policy=tod&geo=${g}&lv=tod_frequency:30`,
+  ]),
 ];
 
 const SCAN = String.raw`(async () => {
@@ -48,7 +64,8 @@ const SCAN = String.raw`(async () => {
     all.push(n.textContent); if (!srcView(p)) screen.push(n.textContent); }
   const A = all.join(' ').replace(/\s+/g, ' '), S = screen.join(' ').replace(/\s+/g, ' ');
   const hits = (re, t) => { const o = []; let m; re.lastIndex = 0; while ((m = re.exec(t)) && o.length < 5) o.push(t.slice(Math.max(0, m.index - 50), m.index + 50)); return o; };
-  return JSON.stringify({ len: A.length, ban: hits(BAN, A), gap: hits(GAP, A), dash: hits(DASH, A), code: hits(CODE, S),
+  const NORUN = /No stored full run for this combination/g; // a lever setting the page could not resolve
+  return JSON.stringify({ len: A.length, ban: hits(BAN, A), gap: hits(GAP, A), dash: hits(DASH, A), code: hits(CODE, S), norun: location.search.includes('lv=') ? hits(NORUN, A) : [],
     overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1 ? document.documentElement.scrollWidth : 0,
     wide: (() => { const W = document.documentElement.clientWidth, o = [];
       const clipped = (el) => { for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) { const x = getComputedStyle(p).overflowX; if (x === 'auto' || x === 'hidden' || x === 'scroll') return true; } return false; };
@@ -92,12 +109,12 @@ async function main() {
         const v = JSON.parse(r.result?.result?.value ?? "{}");
         const row = { page: p, width, ...v, errors: [...errors] };
         rows.push(row);
-        const bad = (v.ban?.length || v.gap?.length || v.dash?.length || v.code?.length || v.overflow || errors.length);
-        if (bad) console.log(`${width} ${p}: ${JSON.stringify({ ban: v.ban, gap: v.gap, dash: v.dash, code: v.code, overflow: v.overflow, wide: v.overflow ? v.wide : undefined, errors })}`.slice(0, 900));
+        const bad = (v.ban?.length || v.gap?.length || v.dash?.length || v.code?.length || v.norun?.length || v.overflow || errors.length);
+        if (bad) console.log(`${width} ${p}: ${JSON.stringify({ ban: v.ban, gap: v.gap, dash: v.dash, code: v.code, norun: v.norun, overflow: v.overflow, wide: v.overflow ? v.wide : undefined, errors })}`.slice(0, 900));
       }
     }
     ws.close();
-    const failing = rows.filter((x: any) => x.ban?.length || x.gap?.length || x.dash?.length || x.code?.length || x.overflow || x.errors?.length || !x.len);
+    const failing = rows.filter((x: any) => x.ban?.length || x.gap?.length || x.dash?.length || x.code?.length || x.norun?.length || x.overflow || x.errors?.length || !x.len);
     mkdirSync(dirname(values.out!), { recursive: true });
     writeFileSync(values.out!, JSON.stringify({ decision: "D-411", base: BASE, widths: [1280, 375], pages: pages.length, checked: rows.length, failing: failing.length, rows }, null, 1) + "\n");
     console.log(`live check: ${rows.length} page views, ${failing.length} with a finding`);

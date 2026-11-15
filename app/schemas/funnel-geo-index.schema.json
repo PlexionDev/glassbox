@@ -104,7 +104,12 @@
               "string",
               "null"
             ],
-            "description": "levers.json run id; null for official."
+            "description": "levers.json run id; null for official. A key ending in __detached is that run shown on its detached ADU benchmark (D-414)."
+          },
+          "run_id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{12}$",
+            "description": "The stored run's run id (D-414); absent for official."
           }
         }
       }

@@ -112,3 +112,35 @@ U5 as written stays in the tests as a strict xfail (its failure is the record). 
 ## Freeze-5, step 1 (D-405)
 
 - Done by the integrator: HB 2185 runs on its 602(d) reading (`--reach-population hb2185`); the eligibility dump writes unrounded draws with the grid key; the run file lists each tier's excluded county parts (`excluded_places.reach_population.excluded_county_subdivisions_by_tier`); the ledger dump writes the TOD county-year draws (`tod/<county>/<year>`); Westmoreland's add-on takes the partial-map flood share.
+
+## Lever settings (D-414, phase 1)
+
+The funnel now holds, at the state, every county and every House and Senate district, one more setting for each stored lever run the workspace can show for a bill: its key is the run id (`app/lib/levers.ts` `f5SettingKey`; an ADU run that holds the all-types block and is shown on its detached ADU benchmark, "Kinds of ADU counted: detached only", is a result of its own, keyed `<run>__detached`). Which runs a bill can show comes from the app's own resolver (`app/scripts/funnel-lever-plan.ts` writes `outputs/funnel_geo/lever_plan.json`), so the funnel, the lenses and the figures are built for the same settings. A picked municipality reads official settings, as the lens bundle does at municipal level, and the funnel card says so in one line.
+
+`pipeline/funnel_levers.py` builds each setting with `pipeline/funnel_geo.py` at the run's own settings and checks it against the run first; a failed check stops the build, and no setting is written on a reading the run does not make:
+
+| Group | Levers | Unlocked and Fits | Check against the run |
+| --- | --- | --- | --- |
+| A | the deadline, owner occupancy, a hearing and its approval odds, design review and its cost, parking, the kinds of ADU counted, the smallest ADU allowed | the official ones: these levers move how many projects go ahead and what they cost, not which lots a bill unlocks or whether the homes fit. The smallest ADU allowed changes cost in the model, not lots: the funnel's room test uses the lot-fit footprint (`f4_adu_footprint_sqft`), as the run's own lot-room draws do | the run's eligible-lot and lot-room draws are identical to the official run's, county by county and draw by draw |
+| B | ADUs per lot, ADU setbacks, stories | the funnel's own settings (its GRID) | eligible lots identical; lot room official's, or for setbacks official's times the setback factor (`model/src/lotFit.ts`, capped at 1) to the dump's five decimals |
+| B | Philadelphia and Pittsburgh covered or not | both ADU bills read HB 2186's reach rows (covered) or SB 1346's (not covered) | the run's excluded places are exactly the municipalities on which the two readings differ |
+
+Likely built, every setting: the county five-year draws come from the run's own dump (`outputs/levers/<run>/scenario_draws_42/<scenario>.f32`), checked against the lever file's county cites (P10, P50 and P90 within one home; the dump is Float32); the state and district figures cite the lever file's blocks for the run, as the workspace's results do. Each check is recorded in `outputs/funnel_geo/lever_checks.json`.
+
+The area files that hold lever settings are packed losslessly (format `f5-funnel-geo-2`, `app/scripts/pack-funnel.ts`, read by `app/lib/funnelPacked.ts`): official settings stay plain, so every document anchor resolves in the file; each lever setting is a table of distinct strings, object shapes and objects, with its run name and run id written as `{run}` and `{run_id}`. The packer decodes every file again before writing, and `tests/app/funnel-format.test.ts` checks that every shipped file decodes to the plain document recorded in `app/scripts/funnel-packed-record.json`. `tests/app/f5-lever-settings.test.ts` checks, for every setting the workspace can show and every area above the municipality, that the figures, the funnel and the lenses read the same run.
+
+Rebuild: `node app/scripts/funnel-lever-plan.ts`, then `uv run --frozen python -m pipeline.funnel_levers --phase 1`, then `node app/scripts/pack-funnel.ts`.
+
+## Lever settings, phase 2 (D-413)
+
+Every lever setting the workspace can show for a bill now has its own funnel at the state, counties and districts; none falls back to official (`tests/app/f5-lever-settings.test.ts` requires it). The levers that move reach, homes per lot or transit stops (group C) are laid over the funnel's inputs as the run reads them, and each is checked against what the run records and against the model's own code before it is used (`tools/f5_lever_reach.ts` calls `model/src/exclusions.ts` as `cli/run.ts` does, on the same frozen census tables, seed and town tracker); a mismatch stops that setting and nothing is written:
+
+| Lever | What the funnel takes from the run | Checks |
+| --- | --- | --- |
+| Only towns above a population (5,000, 10,000, 20,000) | the county parts the run leaves out (`excluded_places.reach_population.excluded_county_subdivisions`), whole municipalities | the model's `reachExclusions` gives the same list; each county's share of single-family lots reached equals the run's record |
+| HB 2185 in every municipality (the what-if off its section 602(d) tiers) | every municipality the law reaches, at the run's homes per lot | as above (no part left out) |
+| Towns opting out (with or without the floor clause, three seeded choices) | the opted-out municipalities keep the floor share of the reform (0 without the floor) | the model's `optOutExclusions`, with the run's selection stream, gives the same municipalities in the same order and the same opted-out share; county reach equals the record; on HB 2185's tiers, each tier's excluded county parts equal the funnel's |
+| Missing-middle homes per lot | the run's homes per lot (the lot-fit table now holds 5 homes as well; the other entries are unchanged) | the run's setting |
+| Transit radius and stops | `model/src/tod.ts` `stationAreas` at the run's radius, with the run's bus table (`frequent_bus_stops_h<h>`, or none for rail only) | each county's station-area homes equal the run's (`scenario_draws_42/index.json`) |
+
+A municipality left out by the run has no Unlocked lots for that bill; an opted-out one under the floor clause keeps the floor share, and the area's reach reads reached where any of its towns keeps a share. HB 2185's sewer step and the benchmark's are weighted by the block groups the run's reach keeps. Each setting is computed in a spawned worker (`--jobs`), and the parent lays the same overlay again, so every check runs twice and must agree.

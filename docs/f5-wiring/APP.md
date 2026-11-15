@@ -9,7 +9,7 @@ The app reads bundles only. This note is the contract for lanes U/F (funnel_geo)
 | Lane | Path (under `app/public/bundles/pa/`) | Schema |
 | --- | --- | --- |
 | U/F | `funnel_geo/index.json` | `app/schemas/funnel-geo-index.schema.json` |
-| U/F | `funnel_geo/<kind>/<id>.json` for every area listed in the index | `app/schemas/funnel-geo-area.schema.json` |
+| U/F | `funnel_geo/<kind>/<id>.json` for every area listed in the index (with lever settings: packed, format `f5-funnel-geo-2`, read by `app/lib/funnelPacked.ts`; decoded, the schema; D-414) | `app/schemas/funnel-geo-area.schema.json` |
 | P | `pencils/index.json` | `app/schemas/pencils-index.schema.json` |
 | P | `pencils/<kind>/<id>.json` for every area in `funnel_geo/index.json` | `app/schemas/pencils-area.schema.json` |
 | L | `lenses/index.json` | `app/schemas/lenses-index.schema.json` |
@@ -32,6 +32,10 @@ The lens bundle covers every stored lever run (265 at freeze-5), so a plain file
 - Every other setting is in `packed`: `strings` (each distinct string once), `checks` (each distinct check as a row of string numbers, its value as built: a number, `null`, or `[string number]`; then `used`, the reason and the county mark, `-1` where absent), `results` (strip rows, the bottleneck, and the check rows in order), and `settings.<policy>.<key>`, the result a stored setting reads. A packed source names its run as `outputs/levers/{run}/`; the run is the setting key.
 - Nothing is rounded or recomputed: `decodeLensArea` gives the builder's `f5-lenses-1` document byte for byte (key order included). `packages/lenses/tests/f5.test.ts` checks that for every area and run against a fresh build, and on the fixtures and a synthetic area always. A plain `f5-lenses-1` file (the synthetic fixtures) is read as it is.
 - Every reader goes through `decodeLensArea`: the workspace (`Funnel.tsx`), the guided answer (`AnswerCard.tsx`), the document samples (`app/scripts/build-outputs.ts`), the answer bundles' lens lines (`app/scripts/build-bundles.ts` `lensesFor`) and the tests. The JSON Schema describes the decoded document.
+
+## Lever settings (D-414)
+
+The workspace shows the stored lever run the user's levers resolve to in the funnel and the lenses too, at the state, counties and districts: the setting key is `app/lib/levers.ts` `f5SettingKey` (the run id, or `<run>__detached` for an all-types ADU run shown on its detached benchmark), the funnel index lists each key with its `lever_run` and `run_id`, and the lens bundle holds the same keys. Since D-413 every setting the workspace can show is stored, the levers that move reach, homes per lot or transit stops included. A picked municipality reads official settings and says so in one line (`MUNI_OFFICIAL_NOTE`). How the funnel builds each setting and checks it against the run: `docs/f5-wiring/UF.md`, Lever settings.
 
 ## What the app shows for every area
 

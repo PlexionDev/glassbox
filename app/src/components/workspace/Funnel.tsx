@@ -11,8 +11,9 @@
 import { useEffect, useState } from "react";
 import { fetchReader } from "../../../lib/loader.ts";
 import { decodeLensArea } from "../../../lib/lensFormat.ts";
+import { decodeFunnelArea } from "../../../lib/funnelPacked.ts";
 import {
-  areaPath, commonSetting, funnelView, lensView, municipalitiesFor, settingFor,
+  areaPath, commonSetting, funnelView, lensView, MUNI_OFFICIAL_NOTE, municipalitiesFor, settingFor,
   type Area, type Note, type FunnelArea, type FunnelIndex, type FunnelViewPick, type LensArea, type LensIndex, type LensPick, type PencilsArea, type PencilsIndex,
 } from "../../../lib/funnel.ts";
 import { citeSource, triple, type Cite, type Geo, type PolicyId, type WorkspaceFile } from "../../../lib/workspace.ts";
@@ -41,7 +42,7 @@ export function useF5(area: Area | null): F5State {
     let live = true;
     setSt({ state: "loading" });
     const paths = { funnel: `funnel_geo/${key}.json`, pencils: `pencils/${key}.json`, lenses: `lenses/${key}.json` };
-    Promise.all([optional<FunnelIndex>("funnel_geo/index.json"), optional<FunnelArea>(paths.funnel), optional<PencilsIndex>("pencils/index.json"), optional<PencilsArea>(paths.pencils),
+    Promise.all([optional<FunnelIndex>("funnel_geo/index.json"), optional<unknown>(paths.funnel).then((x) => (x ? decodeFunnelArea<FunnelArea>(x) : null)).catch(() => null), optional<PencilsIndex>("pencils/index.json"), optional<PencilsArea>(paths.pencils),
       optional<LensIndex>("lenses/index.json"), optional<unknown>(paths.lenses).then((x) => (x ? decodeLensArea<LensArea>(x) : null)).catch(() => null)])
       .then(([fi, fa, pi, pa, li, la]) => {
         if (!live) return;
@@ -141,12 +142,16 @@ export function Funnel({ f5, w, wYours, geo, policy, addedFive, addedFiveYours, 
   if (f5.state === "loading") return <p className="ws-note" aria-live="polite">Loading the funnel.</p>;
   if (f5.state === "absent") return <p className="ws-note">The funnel files for this area are missing from this build.</p>;
   const files = f5.files;
-  const setting = f5Setting(policy, runKey, [files, ...(muni && mf.state === "ready" ? [mf.files] : [])]);
+  // D-414: the area's funnel, lenses and figures read one stored run; a picked municipality reads official settings
+  // (lever settings are stored for the state, counties and districts), and says so in one line
+  const setting = f5Setting(policy, runKey, [files]);
   const cite = setting === "official" ? addedFive : addedFiveYours;
   const q = triple(cite);
   const own = f5Views(files, policy, setting, q ? { q, src: citeSource(setting === "official" ? w : wYours, cite) } : null, yours);
   const munis = municipalitiesFor(files.fi, geo);
-  const m = muni && mf.state === "ready" ? f5Views(mf.files, policy, setting, null, yours) : null;
+  const mSetting = muni && mf.state === "ready" ? f5Setting(policy, runKey, [mf.files]) : "official";
+  const m = muni && mf.state === "ready" ? f5Views(mf.files, policy, mSetting, null, yours && mSetting === "official" && !runKey) : null;
+  const mOfficial = !!m && !!runKey && mSetting === "official";
   return (
     <div className="ws-f5-card">
       <FunnelStages pick={own.funnel} />
@@ -160,6 +165,7 @@ export function Funnel({ f5, w, wYours, geo, policy, addedFive, addedFiveYours, 
           </select>
         </label>
         {muni && mf.state === "loading" && <p className="ws-note" aria-live="polite">Loading the municipality.</p>}
+        {mOfficial && <p className="ws-note" data-f5="muni-official">{MUNI_OFFICIAL_NOTE}</p>}
         {m && <><FunnelStages pick={m.funnel} />{m.lens && <><h4 className="ws-h4">Five Lenses</h4><LensStrip pick={m.lens} detail={false} /></>}</>}
       </section>}
       <PanelSources panel="funnel-f5" lines={[...(own.funnel.ok ? own.funnel.view.sources : []), ...(own.lens?.ok ? own.lens.sources : []), ...(m?.funnel.ok ? m.funnel.view.sources : [])]} codes={["D-392", files.pi.registration]} />

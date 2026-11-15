@@ -8,7 +8,7 @@
  *         - every other setting (one stored lever run each) goes into `packed`: a string table, a table of distinct
  *           checks, a table of distinct results, and per policy the setting key and the result it reads.
  *         Sources name the run they were read from (outputs/levers/<run>/run_42.json); for a lever setting the run is
- *         the setting key itself, so the packed source holds "{run}" and decoding puts the key back.
+ *         the setting key itself (less "__detached", D-414), so the packed source holds "{run}" and decoding puts the run back.
  *         Nothing is rounded or recomputed: numbers are stored as built, so decoding gives the built file byte for
  *         byte (tests/f5pack.test.ts checks every area and run against buildF5).
  * Why:    265 stored runs made the plain bundle 1.5 GB; the same checks repeat across settings and areas, and the
@@ -35,7 +35,7 @@ export function pack(area: Doc): Doc {
     plain[policy] = { settings: { official: x.settings["official"] } };
     for (const [key, r] of Object.entries(x.settings)) {
       if (key === "official") continue;
-      const runPath = `outputs/levers/${key}/`;
+      const runPath = `outputs/levers/${key.replace(/__detached$/, "")}/`;
       const ids = (r["checks"] as Doc[]).map((c) => {
         const keys = Object.keys(c);
         if (keys.some((k, i) => k !== CHECK_KEYS.filter((q) => q in c)[i]) || keys.length > CHECK_KEYS.length) throw new Error(`pack: unexpected check fields ${keys.join(",")}`);

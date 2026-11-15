@@ -88,12 +88,22 @@ export function familiesOf(settings: Record<string, unknown>): Family[] {
   return out;
 }
 
-/** Every (policy, setting key, run id): official, then each stored run of the policy's family in levers.json order. */
-export function settingsPlan(levers: Doc, pols: PolicyDef[]): { policy: PolicyDef; key: string; run: string }[] {
-  const out: { policy: PolicyDef; key: string; run: string }[] = [];
+/** D-414: the key of a run that holds the all-types ADU block, shown on its detached ADU benchmark (app/lib/levers.ts f5SettingKey). */
+export const DETACHED_SUFFIX = "__detached";
+const allTypes = (r: Doc) => /--adu-headline all_types\b/.test(String(r["command"] ?? ""));
+
+/**
+ * Every (policy, setting key, run id): official, then each stored run of the policy's family in levers.json order. For
+ * the ADU bills, each run that holds the all-types block is also shown on its detached ADU benchmark (Kinds of ADU
+ * counted: detached only), a result of its own under the key <run>__detached (D-414), the bill's official run included.
+ */
+export function settingsPlan(levers: Doc, pols: PolicyDef[]): { policy: PolicyDef; key: string; run: string; detached?: boolean }[] {
+  const out: { policy: PolicyDef; key: string; run: string; detached?: boolean }[] = [];
   for (const p of pols) {
     out.push({ policy: p, key: "official", run: p.official });
-    for (const [id, r] of Object.entries(levers["runs"] as Record<string, Doc>)) if (id !== p.official && familiesOf(r["settings"]).includes(p.family)) out.push({ policy: p, key: id, run: id });
+    const runs = Object.entries(levers["runs"] as Record<string, Doc>).filter(([, r]) => familiesOf(r["settings"]).includes(p.family));
+    for (const [id] of runs) if (id !== p.official) out.push({ policy: p, key: id, run: id });
+    if (p.family === "adu") for (const [id, r] of runs) if (allTypes(r)) out.push({ policy: p, key: `${id}${DETACHED_SUFFIX}`, run: id, detached: true });
   }
   return out;
 }
@@ -462,7 +472,7 @@ export function buildF5(inp: F5Inputs, opts: { fragility?: boolean } = {}): F5Bu
       idx: { vg: geoIndex(run["value_gap"]?.counties), da: geoIndex(run["demand_absorption"]?.counties), el: geoIndex(run["eligible_lots"]?.counties), hz: geoIndex(run["hazards"]?.counties), lr: geoIndex(run["long_range_context"]?.counties) },
       stockIdx, stockPath: inp.stockPath };
     for (const item of items) {
-      const it = { ...item, policy: blockFor(item.policy, run) };
+      const it = { ...item, policy: item.detached ? { ...item.policy, block: "adu_benchmark" } : blockFor(item.policy, run) };
       const base = assembleBlock(inp, ctx, loaded.law, it.policy, it.key, meta["settings"], inp.reg);
       const fragile = new Map<string, Set<string>>();
       for (const v of variants) {
