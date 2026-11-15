@@ -137,6 +137,9 @@ def _place_units(case: dict, measures: tuple[str, ...]) -> dict:
     seals = unscored_seals() if SEALING_EXCEPTIONS.get(case["id"]) in _LOGGED else sealed_places()
     blocking = [s["case_id"] for s in seals  # region files hold every place
                 if s["case_id"] != case["id"] and bp._region(s.get("state") or s["geoid"][:2]) == region and y1 >= s["first_sealed_year"]]
+    if case["id"] in REGISTRATION_GATED and not blocking:  # D-419: this case's outcome files are never cached to disk
+        raise SystemExit(f"{case['id']}: no seal in force in the {region[0]} region would hold its outcome files in memory; "
+                         "a registration-gated case never caches outcome files to disk, so this read refuses")
     if blocking and case["id"] not in SEALING_EXCEPTIONS:
         raise SystemExit(f"{case['id']}: {region[0]} region place files for {y0}–{y1} hold sealed outcome years of {', '.join(blocking)}")
     if blocking:

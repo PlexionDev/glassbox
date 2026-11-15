@@ -1,4 +1,4 @@
-"""E-196: the sealed Spokane tuning case (spokane_boca_2022) scored once against freeze-5 (D-374, D-377, D-418).
+"""E-196: the sealed Spokane tuning case (spokane_boca_2022) scored once against freeze-5 (D-374, D-377, D-418, D-419).
 
 Registration: validation/registrations/e196_registration.json, with its SHA-256 recorded beside it in
 validation/registrations/e196_registration.sha256 (sha256sum format). Where this file and the registration differ, the
@@ -7,27 +7,42 @@ registration governs.
 What:   check     the registration guard and the scored-once check only (prints problems; reads no case or outcome
                   material).
         score     the one scoring run: `uv run --frozen python -m pipeline.spokane_score score`. In order, refusing at
-                  the first failure, and nothing sealed is read before step 3:
+                  the first failure, and nothing sealed is read before step 4:
                   1. the registration guard (registration_problems): the registration and its SHA-256 record are
-                     committed, unchanged and pushed, the SHA-256 matches, and the model code is the freeze-5 tag's;
-                     the scored-once check (scored_once_problems): no forecast record or result exists now or ever
-                     existed in history (after a fetch of origin);
-                  2. the shared scoring unlock (pipeline.scoring_unlock: guards G-F and G-G, branch tracking, clean tree);
-                  3. the forecast, from the registration's case block: as-of inputs (pipeline.retrocast build, as of the
+                     committed, unchanged and pushed to origin, the SHA-256 matches, and the frozen paths equal the
+                     freeze-5 tag's; the scored-once check: no forecast record or result now or in history (after a
+                     fetch of origin);
+                  2. the shared scoring unlock (pipeline.scoring_unlock: G-F, G-G, the registration's scoring branches,
+                     a clean tree) and the review record bound to this registration's SHA-256 (review_binding_problems);
+                  3. preflight: every data/processed table the forecast reads equals its registered SHA-256
+                     (inputs_problems), and the guard files the forecast path reads are in place (guard_file_problems;
+                     a missing one would make pipeline.crossval treat the lock as empty, so the run refuses instead);
+                  4. the forecast, from the registration's case block: as-of inputs (pipeline.retrocast build, as of the
                      registered date, into outputs/e196/asof), the city refit (into validation/accuracy/e196/refit/<case>,
                      no overlay), the freeze-5 run (cli/run.ts; production settings and the registered model code hash
-                     checked); the registered quantities are written to the forecast record, which is committed and
-                     pushed. That commit is the start marker: from here the case is spent and is never scored again;
-                  4. the outcome, only now, through pipeline.retrocast_outcomes.place_units_2_4 (sealing exception D-418;
-                     its gate, require_outcome_gate, checks the registration guard again and needs the pushed forecast
-                     record); region files are held in memory and every other place's row is discarded unread;
-                  5. the registered pass rule (D-083's four conditions) and the report-only readings; the result is
-                     written, committed and pushed (a stop after step 3 is written and pushed as a stopped result).
-        dry-run   guard G-F: the scoring path end to end in a throwaway clone with its own bare remote (branch tracking
-                  phase3/cross-validation, the hooks, a dummy review record and unlock that exist only there), on
-                  synthetic inputs (--stub): a synthetic run file and synthetic region place files whose other places'
-                  rows carry poison, so a parse of any of them would fail. No real case material is read.
-Usage:  uv run --frozen python -m pipeline.spokane_score check | score [--stub FILE] | dry-run --registration FILE [--keep]
+                     checked); the forecast record is committed and pushed. That commit is the start marker: from here
+                     the case is spent;
+                  5. the outcome, only now, through pipeline.retrocast_outcomes.place_units_2_4 (sealing exception D-418;
+                     its gate, require_outcome_gate, re-checks steps 1 and 2 and the pushed forecast record); region
+                     files are held in memory and every other place's row is discarded unread;
+                  6. the registered pass rule (D-083's four conditions) and the report-only readings; the result is
+                     written, committed and pushed. A failure in steps 5 or 6 before the result is written is recorded
+                     and pushed as a stopped result; a result written but not committed or pushed is finished by
+                     `finish` as it is, never recomputed (D-344).
+        score --resume  the one resumable state (D-419): the forecast record committed (pushed or not), bound to this
+                  registration's SHA-256, of this mode (stub or not) and model code, and no result now or in history.
+                  It pushes the forecast commit if needed and continues at step 5. Any other state refuses.
+        finish    a result file already written by `score`: commit it if needed and push it, unchanged (D-344).
+        dry-run   guard G-F in a throwaway clone with its own bare remote, the branch f5/spokane tracking
+                  origin/f5/spokane, the hooks, and a dummy review record and unlock that exist only there. The clone is
+                  sparse: the sealed paths (validation/retrocasts/, validation/locked_test_set.json,
+                  validation/sealed_county_years.json, validation/fresh_adu/) are never checked out, and data/asof and
+                  data/partc_parcels are removed (rm -rf, nothing listed). The real score is shown refusing at its
+                  preflight there; the scoring path then runs on synthetic inputs (--stub): a synthetic run file and
+                  West-region place files whose other places' rows carry poison. It stops once after the start marker
+                  and is resumed, then refuses a second run.
+Usage:  uv run --frozen python -m pipeline.spokane_score check | score [--resume] [--stub FILE] | finish
+        | dry-run --registration FILE [--keep]
 """
 
 from __future__ import annotations
@@ -58,11 +73,17 @@ RESULT = "validation/accuracy/e196/result.json"
 DRY_RUN = "validation/accuracy/e196/dry_run.json"
 SYNTHETIC = "validation/accuracy/e196/dry_run/synthetic_inputs.json"
 REFIT_DIR = f"validation/accuracy/e196/refit/{CASE_ID}"
+REFIT_FILES = ("baseline_range_errors.json", "place_2_4_range_errors.json")
 SEALED_LOG = f"validation/retrocasts/{CASE_ID}/sealed_row_filter_log.jsonl"
+ALLOWED_AFTER = (FORECAST, RESULT, SEALED_LOG, *(f"{REFIT_DIR}/{f}" for f in REFIT_FILES))
 ASOF_DIR, RAW_DIR, RUN_DIR = "outputs/e196/asof", "outputs/e196/raw_asof", "outputs/e196/run"
-INTEGRATION = "phase3/cross-validation"
+# Files the forecast path itself reads at scoring (pipeline.crossval, cli/baseline-backtest.ts, cli/run.ts). Only their
+# presence is checked here (a stat), at scoring, after the unlock; nothing else in this module opens them.
+GUARD_FILES = ("validation/locked_test_set.json", "validation/sealed_county_years.json", "validation/retrocasts/fresh_cases.json")
+SEALED_PATHS = ("validation/retrocasts", "validation/locked_test_set.json", "validation/sealed_county_years.json",
+                "validation/fresh_adu", "data/asof", "data/partc_parcels")
+DRY_BRANCH = "f5/spokane"
 COMMAND = "uv run --frozen python -m pipeline.spokane_score score"
-_SHA64 = re.compile(r"[0-9a-f]{64}")
 
 
 def sha(p: Path) -> str:
@@ -79,14 +100,28 @@ def _tracked_unchanged(root: Path, rel: str) -> bool:
             and _git(root, "diff", "--quiet", "--cached", "--", rel).returncode == 0)
 
 
+def _on_origin(root: Path, commit: str) -> bool:
+    """A branch of the remote named origin contains the commit (other remotes do not count)."""
+    refs = _git(root, "branch", "-r", "--contains", commit).stdout.split("\n")
+    return any(r.strip().startswith("origin/") for r in refs)
+
+
 def _pushed(root: Path, rel: str) -> str | None:
-    """The commit that last touched `rel`, if a remote branch contains it."""
+    """The commit that last touched `rel`, if a branch of origin contains it."""
     c = _git(root, "log", "-1", "--format=%H", "--", rel).stdout.strip()
-    return c if c and _git(root, "branch", "-r", "--contains", c).stdout.strip() else None
+    return c if c and _on_origin(root, c) else None
 
 
 def _in_history(root: Path, rel: str) -> bool:
     return bool(_git(root, "log", "--all", "--format=%H", "--", rel).stdout.strip())
+
+
+def _read(root: Path, rel: str) -> dict:
+    try:
+        d = json.loads((root / rel).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return d if isinstance(d, dict) else {}
 
 
 # --------------------------------------------------------------------------------------------- the registration guard
@@ -113,12 +148,9 @@ def registration_problems(root: Path = ROOT) -> list[str]:
             out.append(f"the SHA-256 of {REGISTRATION} is not the value recorded in {REGISTRATION_SHA}")
     for rel in (REGISTRATION, REGISTRATION_SHA):
         if (root / rel).is_file() and not _pushed(root, rel):
-            out.append(f"the commit holding {rel} is on no remote branch (push it first)")
-    try:
-        reg = json.loads(reg_p.read_text(encoding="utf-8"))
-    except ValueError:
-        return out + [f"{REGISTRATION} is not JSON"]
-    if not isinstance(reg, dict) or reg.get("experiment") != EXPERIMENT or (reg.get("case") or {}).get("id") != CASE_ID:
+            out.append(f"the commit holding {rel} is on no branch of origin (push it first)")
+    reg = _read(root, REGISTRATION)
+    if reg.get("experiment") != EXPERIMENT or (reg.get("case") or {}).get("id") != CASE_ID:
         return out + [f"{REGISTRATION} does not register {EXPERIMENT} for {CASE_ID}"]
     if str(reg.get("status", "")).upper().startswith("DRAFT"):
         out.append(f"{REGISTRATION} is a draft; a draft is never scored")
@@ -140,37 +172,101 @@ def registration_problems(root: Path = ROOT) -> list[str]:
 
 def scored_once_problems(root: Path = ROOT, stage: str = "before") -> list[str]:
     """Scored once. Before the run: neither the forecast record nor the result exists, now or in history. At the
-    outcome (stage "outcome"): the forecast record is committed, unchanged and pushed and binds this registration's
-    SHA-256, and the result does not exist, now or in history."""
+    outcome (stage "outcome"): the forecast record is committed, unchanged and pushed to origin, and the result does
+    not exist, now or in history."""
     out: list[str] = []
     if stage == "before":
         for rel in (FORECAST, RESULT):
             if (root / rel).exists() or _in_history(root, rel):
-                out.append(f"{rel} exists or existed: {EXPERIMENT} is scored once and never again")
+                out.append(f"{rel} exists or existed: {EXPERIMENT} is scored once and never again"
+                           + (" (a committed forecast with no result resumes with `score --resume`)" if rel == FORECAST else ""))
         return out
     if stage != "outcome":
         raise ValueError(stage)
-    f = root / FORECAST
-    if not f.is_file() or not _tracked_unchanged(root, FORECAST) or not _pushed(root, FORECAST):
-        out.append(f"{FORECAST} must be committed, unchanged and pushed before any outcome is read")
-    else:
-        try:
-            rec = json.loads(f.read_text(encoding="utf-8"))
-        except ValueError:
-            rec = {}
-        if not (root / REGISTRATION).is_file() or rec.get("registration_sha256") != sha(root / REGISTRATION):
-            out.append(f"{FORECAST} does not bind the registration's SHA-256")
+    if not (root / FORECAST).is_file() or not _tracked_unchanged(root, FORECAST) or not _pushed(root, FORECAST):
+        out.append(f"{FORECAST} must be committed, unchanged and pushed to origin before any outcome is read")
     if (root / RESULT).exists() or _in_history(root, RESULT):
         out.append(f"{RESULT} exists or existed: {EXPERIMENT} is scored once and never again")
     return out
 
 
+def forecast_binding_problems(root: Path = ROOT) -> list[str]:
+    """The forecast record binds this registration's SHA-256 and model code hash, and a stub record is accepted only
+    inside the dry run's throwaway clone."""
+    rec, reg = _read(root, FORECAST), _read(root, REGISTRATION)
+    out = []
+    if not rec:
+        return [f"{FORECAST} is missing or not JSON"]
+    if not (root / REGISTRATION).is_file() or rec.get("registration_sha256") != sha(root / REGISTRATION):
+        out.append(f"{FORECAST} does not bind the registration's SHA-256")
+    if rec.get("model_code_sha256") != (reg.get("freeze") or {}).get("model_code_sha256"):
+        out.append(f"{FORECAST} model code {rec.get('model_code_sha256')!r} is not the registration's")
+    if rec.get("stub") is not False and stub_origin_problem(root):
+        out.append(f"{FORECAST} is a stub (or does not say) and this is not the dry run's clone")
+    return out
+
+
+def review_binding_problems(root: Path = ROOT) -> list[str]:
+    """D-419: the unlock and the G-G review record of its scoring commit both carry this registration's SHA-256."""
+    unlock = _read(root, UNLOCK)
+    reg_sha = sha(root / REGISTRATION) if (root / REGISTRATION).is_file() else None
+    out = []
+    if unlock.get("registration_sha256") != reg_sha:
+        out.append(f"{UNLOCK} does not carry the registration's SHA-256")
+    commit = str(unlock.get("scoring_commit", ""))
+    review = _read(root, f"validation/reviews/{commit}.json") if re.fullmatch(r"[0-9a-f]{40}", commit) else {}
+    if review.get("registration_sha256") != reg_sha:
+        out.append("the G-G review record does not carry the registration's SHA-256 (D-419)")
+    return out
+
+
+def unlock_problems(root: Path = ROOT) -> list[str]:
+    from pipeline import scoring_unlock
+    return scoring_unlock.unlock_problems(UNLOCK, experiment=EXPERIMENT, allowed_after=ALLOWED_AFTER, root=root) + review_binding_problems(root)
+
+
+def outcome_gate_problems(root: Path = ROOT) -> list[str]:
+    return (registration_problems(root) + scored_once_problems(root, "outcome") + forecast_binding_problems(root)
+            + unlock_problems(root))
+
+
 def require_outcome_gate(root: Path = ROOT) -> None:
     """The outcome gate for the D-418 sealing exception (pipeline/retrocast_outcomes.py _gate): refuses, before any
-    outcome byte is fetched, unless the registration guard holds and the forecast record is committed and pushed."""
-    probs = registration_problems(root) + scored_once_problems(root, "outcome")
+    outcome byte is fetched, unless the registration guard, the unlock and its review record (bound to this
+    registration), and the pushed forecast record (bound to this registration and model code, not a stub outside the
+    dry run) all hold."""
+    probs = outcome_gate_problems(root)
     if probs:
         raise SystemExit(f"{CASE_ID}: outcomes stay sealed (D-418):\n  " + "\n  ".join(probs))
+
+
+def resume_problems(root: Path = ROOT, stub: bool = False) -> list[str]:
+    """D-419: the only state `score --resume` accepts: the forecast record committed and unchanged, bound to this
+    registration and model code, of the same mode (stub or not), and no result now or in history."""
+    out = []
+    if not (root / FORECAST).is_file() or not _tracked_unchanged(root, FORECAST):
+        out.append(f"{FORECAST} is not committed and unchanged: nothing to resume")
+    else:
+        out += forecast_binding_problems(root)
+        if _read(root, FORECAST).get("stub") is not stub:
+            out.append(f"{FORECAST} was made in the other mode (stub or not); it resumes only in its own mode")
+    if (root / RESULT).exists() or _in_history(root, RESULT):
+        out.append(f"{RESULT} exists or existed: {EXPERIMENT} is scored once and never again")
+    return out
+
+
+def inputs_problems(root: Path, reg: dict) -> list[str]:
+    """Every data/processed table the forecast reads equals the SHA-256 the registration pins (MAJOR-2 fallback)."""
+    pins = (reg.get("inputs_pinned") or {}).get("files")
+    if not isinstance(pins, dict) or not pins:
+        return ["the registration pins no input tables"]
+    return [f"{rel}: missing or not the registered SHA-256" for rel, h in sorted(pins.items())
+            if not (root / rel).is_file() or sha(root / rel) != h]
+
+
+def guard_file_problems(root: Path) -> list[str]:
+    return [f"{rel} is not in place: the forecast path reads it, and without it a guard would read as empty; refusing"
+            for rel in GUARD_FILES if not (root / rel).is_file()]
 
 
 # --------------------------------------------------------------------------------------------- forecast and score
@@ -220,7 +316,8 @@ def forecast_record(root: Path, reg: dict, run: dict, last5: dict, tables: dict,
 
 
 def evaluate(reg: dict, fc: dict, actual: float) -> dict:
-    """The registered pass rule (D-083's four conditions) and the report-only readings."""
+    """The registered pass rule (D-083's four conditions, on the values as pipeline.retrocast.apply_fresh_rule rounds
+    them) and the report-only readings."""
     from pipeline import protocol_v2 as P
     from pipeline import retrocast as R
     rule = reg["test"]["pass_rule"]
@@ -233,22 +330,43 @@ def evaluate(reg: dict, fc: dict, actual: float) -> dict:
             "report_only": {"wis_log_protocol_v2": P.wis(actual, levels), "note": "protocol v2 weighted interval score on log(units + 1), median and the 50% and 80% ranges; reported beside, report only (one held-out episode is below every v2 minimum)"}}
 
 
+def _branches(root: Path) -> list:
+    return (_read(root, REGISTRATION).get("scoring") or {}).get("branches") or []
+
+
+def push_target(root: Path) -> str:
+    """The branch of origin this checkout pushes to: its upstream, which must be a registered pair and never main or
+    phase3/cross-validation (D-419). Refuses otherwise, before anything is committed."""
+    from pipeline.scoring_unlock import branch_problems
+    local = _git(root, "symbolic-ref", "--short", "HEAD").stdout.strip()
+    up = _git(root, "rev-parse", "--abbrev-ref", "--symbolic-full-name", "@{upstream}")
+    upstream = up.stdout.strip() if up.returncode == 0 else ""
+    probs = branch_problems(local, upstream, _branches(root))
+    if not upstream.startswith("origin/"):
+        probs.append(f"the upstream {upstream or 'nothing'!r} is not a branch of origin")
+    if probs:
+        raise SystemExit("e196: refused before committing:\n  " + "\n  ".join(probs))
+    return upstream.split("/", 1)[1]
+
+
+def _push(root: Path) -> None:
+    target = push_target(root)
+    head = _git(root, "rev-parse", "HEAD").stdout.strip()
+    p = _git(root, "push", "-q", "origin", f"HEAD:refs/heads/{target}")
+    if p.returncode:
+        raise SystemExit(f"e196: push of {head} failed; re-push it as it is (D-344), never recompute\n{p.stderr[-2000:]}")
+
+
 def commit_push(root: Path, files: list[str], msg: str) -> str:
-    branch = _git(root, "symbolic-ref", "--short", "HEAD").stdout.strip()
-    if not branch:
-        raise SystemExit("e196: not on a branch; nothing further done")
+    push_target(root)  # refuses on main, phase3/cross-validation or an unregistered branch, before committing
     if _git(root, "add", "--", *files).returncode:
         raise SystemExit(f"e196: git add {files} failed; nothing further done")
     coauthor = "Co-Authored-By: Claude Opus 5.5 <" + "noreply" + "@" + "anthropic.com>"
-    c = subprocess.run(["git", "-C", str(root), "commit", "-q", "-m", f"{msg}\n\n{coauthor}\n"],
-                       capture_output=True, text=True)
+    c = subprocess.run(["git", "-C", str(root), "commit", "-q", "-m", f"{msg}\n\n{coauthor}\n"], capture_output=True, text=True)
     if c.returncode:
         raise SystemExit(f"e196: commit failed; nothing further done\n{(c.stdout + c.stderr)[-2000:]}")
-    head = _git(root, "rev-parse", "HEAD").stdout.strip()
-    p = _git(root, "push", "-q", "origin", f"HEAD:refs/heads/{branch}")
-    if p.returncode:
-        raise SystemExit(f"e196: push of {head} failed; nothing further done\n{p.stderr[-2000:]}")
-    return head
+    _push(root)
+    return _git(root, "rev-parse", "HEAD").stdout.strip()
 
 
 def _ai_log_row(root: Path, what: str) -> None:
@@ -297,10 +415,10 @@ def _forecast_real(root: Path, reg: dict) -> tuple[dict, dict, dict, dict, str]:
     if run_dir.exists():
         shutil.rmtree(run_dir)
     run_dir.mkdir(parents=True)
-    cmd = R.run_command(case, data, run_dir, dest)
+    cmd = R.run_command(case, data, run_dir, dest)  # no --fresh-without-adu: a tuning case (cli/fresh-no-adu.ts)
     p = subprocess.run(cmd, cwd=root, capture_output=True, text=True)
     if p.returncode not in (0, 2):  # 2 = napkin check outside its band (reported, not fatal)
-        raise SystemExit(f"e196: the freeze-5 run failed:\n{(p.stderr or p.stdout)[-3000:]}")
+        raise SystemExit(f"e196: the freeze-5 run failed before the start marker (nothing read, case unspent):\n{(p.stderr or p.stdout)[-3000:]}")
     run = json.loads((run_dir / f"run_{case['state']}.json").read_text())
     refuse_override(run, "registered")
     man = json.loads((data / "asof_manifest.json").read_text())
@@ -310,8 +428,47 @@ def _forecast_real(root: Path, reg: dict) -> tuple[dict, dict, dict, dict, str]:
     return run, last5, tables, refit_files, " ".join(cmd)
 
 
-def score_cmd(root: Path, stub_path: str | None) -> dict:
-    """The one scoring run (module docstring, steps 1 to 5)."""
+def _stub_forecast(root: Path, stub: dict) -> tuple[dict, dict, dict, dict, str]:
+    dest = root / REFIT_DIR
+    dest.mkdir(parents=True, exist_ok=True)
+    for f in REFIT_FILES:  # synthetic refit files, so the marker commit carries the same paths as the real one
+        (dest / f).write_text(json.dumps({"what": "SYNTHETIC refit file for the dry run", "by_type": {}}) + "\n")
+    return stub["run"], stub["last5_average_x_years"], {"stub": "synthetic"}, {f: sha(dest / f) for f in REFIT_FILES}, "stub"
+
+
+def _outcome_and_result(root: Path, reg: dict, fc: dict, info: dict, stub: bool) -> dict:
+    """Steps 5 and 6. Any failure before the result is written is recorded and pushed as a stopped result; a result
+    already written is never overwritten or recomputed (finish pushes it as it is, D-344)."""
+    from pipeline import retrocast_outcomes as O
+    marker = _git(root, "log", "-1", "--format=%H", "--", FORECAST).stdout.strip()
+    try:
+        loaded = O.place_units_2_4(case_of(reg))  # the gate (require_outcome_gate) runs first, inside the loader
+        out = evaluate(reg, fc, loaded["value"])
+        res = {"experiment": EXPERIMENT, "decision": DECISION, "case_id": CASE_ID, "stub": stub, "start_marker": {"commit": marker},
+               "unlock": info, "release_archive": "off", "registration_sha256": fc["registration_sha256"],
+               "outcome_notes": {k: v for k, v in loaded.items() if k != "value"},
+               **({"score_label": fc["score_label"]} if fc.get("score_label") else {}), "readings": out,
+               "scored_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+               "never": "rescored, retuned on, or used to choose any model value (D-374)"}
+        (root / RESULT).write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n")
+        _ai_log_row(root, f"{EXPERIMENT} scored once: {out['result']}")
+        commit_push(root, [RESULT, "docs/AI-USE-LOG.md", *([SEALED_LOG] if (root / SEALED_LOG).exists() else [])],
+                    f"{EXPERIMENT} scored once{' (stub)' if stub else ''}: {out['result']} ({DECISION})")
+        return res
+    except BaseException as e:
+        if (root / RESULT).exists():
+            print(f"e196: the result is written but its commit or push stopped ({type(e).__name__}); run `finish` to push it as it is (D-344)", file=sys.stderr)
+            raise
+        (root / RESULT).write_text(json.dumps({"experiment": EXPERIMENT, "stub": stub, "start_marker": {"commit": marker}, "unlock": info,
+                                               "stopped": f"{type(e).__name__}: {e}"[:500], "readings": None}, indent=1) + "\n")
+        _ai_log_row(root, f"{EXPERIMENT} stopped after the start marker; scored once, not rerun")
+        commit_push(root, [RESULT, "docs/AI-USE-LOG.md", *([SEALED_LOG] if (root / SEALED_LOG).exists() else [])],
+                    f"{EXPERIMENT} stopped after the start marker ({type(e).__name__}); scored once, not rerun")
+        raise
+
+
+def score_cmd(root: Path, stub_path: str | None, resume: bool = False) -> dict:
+    """The one scoring run (module docstring, steps 1 to 6), or its resumption."""
     from pipeline import scoring_unlock
     stub = None
     if stub_path:
@@ -320,49 +477,50 @@ def score_cmd(root: Path, stub_path: str | None) -> dict:
         stub = json.loads(Path(stub_path).read_text())
     if _git(root, "fetch", "-q", "origin").returncode:
         raise SystemExit("e196 score: refused: git fetch origin failed, so the scored-once check cannot be trusted")
-    probs = registration_problems(root) + scored_once_problems(root, "before")
+    probs = registration_problems(root) + (resume_problems(root, bool(stub)) if resume else scored_once_problems(root, "before"))
+    probs += unlock_problems(root)
     if probs:
         raise SystemExit("e196 score: refused:\n  " + "\n  ".join(probs))
-    info = scoring_unlock.require_scoring_unlock(UNLOCK, experiment=EXPERIMENT, allowed_after=(FORECAST, RESULT, SEALED_LOG), root=root)
+    info = scoring_unlock.require_scoring_unlock(UNLOCK, experiment=EXPERIMENT, allowed_after=ALLOWED_AFTER, root=root)
     os.environ.update({"GLASSBOX_ARCHIVE": "0"})  # set, never required: the release archive is off for the run
     from pipeline import release_archive
     if release_archive.enabled():
         raise SystemExit("e196 score: refused: the release archive is not off")
-    reg = json.loads((root / REGISTRATION).read_text(encoding="utf-8"))
+    reg = _read(root, REGISTRATION)
     if stub:
         _use_stub(root, stub)
-        run, last5, tables, refit_files, reproduce = stub["run"], stub["last5_average_x_years"], {"stub": "synthetic"}, {}, "stub"
+    if resume:
+        if not _pushed(root, FORECAST):
+            _push(root)
+        fc = _read(root, FORECAST)
     else:
-        run, last5, tables, refit_files, reproduce = _forecast_real(root, reg)
-    fc = forecast_record(root, reg, run, last5, tables, refit_files, reproduce, bool(stub))
-    fc["unlock"] = info
-    (root / FORECAST).parent.mkdir(parents=True, exist_ok=True)
-    (root / FORECAST).write_text(json.dumps(fc, indent=1, ensure_ascii=False) + "\n")
-    _ai_log_row(root, f"{EXPERIMENT} start marker: the freeze-5 forecast record, pushed before any outcome row is read")
-    marker = commit_push(root, [FORECAST, "docs/AI-USE-LOG.md", *([REFIT_DIR] if (root / REFIT_DIR).exists() else [])],
-                         f"{EXPERIMENT} start marker: the freeze-5 forecast of {CASE_ID}, pushed before any outcome is read (scored once, {DECISION})")
-    from pipeline import retrocast_outcomes as O
-    try:
-        loaded = O.place_units_2_4(case_of(reg))  # the gate (require_outcome_gate) runs first, inside the loader
-        out = evaluate(reg, fc, loaded["value"])
-    except BaseException as e:
-        (root / RESULT).write_text(json.dumps({"experiment": EXPERIMENT, "stub": bool(stub), "start_marker": {"commit": marker}, "unlock": info,
-                                               "stopped": f"{type(e).__name__}: {e}"[:500], "readings": None}, indent=1) + "\n")
-        _ai_log_row(root, f"{EXPERIMENT} stopped after the start marker; scored once, not rerun")
-        commit_push(root, [RESULT, "docs/AI-USE-LOG.md", *([SEALED_LOG] if (root / SEALED_LOG).exists() else [])],
-                    f"{EXPERIMENT} stopped after the start marker ({type(e).__name__}); scored once, not rerun")
-        raise
-    res = {"experiment": EXPERIMENT, "decision": DECISION, "case_id": CASE_ID, "stub": bool(stub), "start_marker": {"commit": marker},
-           "unlock": info, "release_archive": "off", "registration_sha256": fc["registration_sha256"],
-           "outcome_notes": {k: v for k, v in loaded.items() if k != "value"},
-           **({"score_label": fc["score_label"]} if fc.get("score_label") else {}), "readings": out,
-           "scored_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
-           "never": "rescored, retuned on, or used to choose any model value (D-374)"}
-    (root / RESULT).write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n")
-    _ai_log_row(root, f"{EXPERIMENT} scored once: {out['result']}")
-    commit_push(root, [RESULT, "docs/AI-USE-LOG.md", *([SEALED_LOG] if (root / SEALED_LOG).exists() else [])],
-                f"{EXPERIMENT} scored once{' (stub)' if stub else ''}: {out['result']} ({DECISION})")
-    return res
+        if not stub:
+            pre = inputs_problems(root, reg) + guard_file_problems(root)
+            if pre:
+                raise SystemExit("e196 score: refused at the preflight (nothing read, case unspent):\n  " + "\n  ".join(pre))
+        run, last5, tables, refit_files, reproduce = _stub_forecast(root, stub) if stub else _forecast_real(root, reg)
+        fc = forecast_record(root, reg, run, last5, tables, refit_files, reproduce, bool(stub))
+        fc["unlock"] = info
+        (root / FORECAST).parent.mkdir(parents=True, exist_ok=True)
+        (root / FORECAST).write_text(json.dumps(fc, indent=1, ensure_ascii=False) + "\n")
+        _ai_log_row(root, f"{EXPERIMENT} start marker: the freeze-5 forecast record, pushed before any outcome row is read")
+        commit_push(root, [FORECAST, "docs/AI-USE-LOG.md", REFIT_DIR],
+                    f"{EXPERIMENT} start marker: the freeze-5 forecast of {CASE_ID}, pushed before any outcome is read (scored once, {DECISION})")
+        if stub and stub.get("stop_after_marker"):
+            raise SystemExit("e196 score: stopped after the start marker (dry run rehearsal of the resume path)")
+    return _outcome_and_result(root, reg, fc, info, bool(stub))
+
+
+def finish_cmd(root: Path) -> str:
+    """D-344: a result already written is committed if needed and pushed, unchanged; never recomputed."""
+    if not (root / RESULT).is_file():
+        raise SystemExit(f"e196 finish: refused: {RESULT} does not exist (nothing to finish)")
+    if not _tracked_unchanged(root, RESULT):
+        _ai_log_row(root, f"{EXPERIMENT} result pushed as written (D-344)")
+        return commit_push(root, [RESULT, "docs/AI-USE-LOG.md", *([SEALED_LOG] if (root / SEALED_LOG).exists() else [])],
+                           f"{EXPERIMENT} result committed and pushed as written (D-344)")
+    _push(root)
+    return _git(root, "rev-parse", "HEAD").stdout.strip()
 
 
 # --------------------------------------------------------------------------------------------- synthetic inputs and dry run
@@ -404,9 +562,9 @@ def dry_run(root: Path, registration: Path, keep: bool = False) -> dict:
     if _git(root, "status", "--porcelain", "--untracked-files=no").stdout.strip():
         raise SystemExit("e196 dry-run: commit first (the dry run clones HEAD)")
     head = _git(root, "rev-parse", "HEAD").stdout.strip()
-    branch = "e196-dry-run"
     tmp = Path(tempfile.mkdtemp(prefix="e196-dry-run-"))
     steps: list[dict] = []
+    coauthor = "Co-Authored-By: Claude Opus 5.5 <" + "noreply" + "@" + "anthropic.com>"
 
     def step(name: str, ok: bool, detail: str = "") -> None:
         steps.append({"step": name, "ok": ok, **({"detail": detail[-400:]} if detail else {})})
@@ -418,25 +576,29 @@ def dry_run(root: Path, registration: Path, keep: bool = False) -> dict:
 
     def commit(files: list[str], msg: str) -> subprocess.CompletedProcess:
         _git(clone, "add", "--", *files)
-        return subprocess.run(["git", "-C", str(clone), "commit", "-q", "-m", f"{msg}\n\n{coauthor}\n"],
-                              capture_output=True, text=True)
-    coauthor = "Co-Authored-By: Claude Opus 5.5 <" + "noreply" + "@" + "anthropic.com>"
+        return subprocess.run(["git", "-C", str(clone), "commit", "-q", "-m", f"{msg}\n\n{coauthor}\n"], capture_output=True, text=True)
     try:
         bare, clone = tmp / "remote.git", tmp / "clone"
         subprocess.run(["git", "init", "-q", "--bare", str(bare)], check=True)
-        subprocess.run(["git", "clone", "-q", "--no-hardlinks", str(root), str(clone)], check=True, capture_output=True)
+        subprocess.run(["git", "clone", "-q", "--no-hardlinks", "--no-checkout", str(root), str(clone)], check=True, capture_output=True)
+        # Sparse: the sealed paths are never written to the clone's working tree; ignored sealed folders are removed.
+        _git(clone, "sparse-checkout", "set", "--no-cone", "/*", "!/validation/retrocasts/", "!/validation/locked_test_set.json",
+             "!/validation/sealed_county_years.json", "!/validation/fresh_adu/")
+        _git(clone, "checkout", "-q", "-B", DRY_BRANCH, head)
+        for rel in SEALED_PATHS:
+            subprocess.run(["rm", "-rf", str(clone / rel)], check=True)
         for link in (".venv", "node_modules", "app/node_modules", "data/processed"):
             if (root / link).exists() and not ((clone / link).exists() or (clone / link).is_symlink()):
                 (clone / link).parent.mkdir(parents=True, exist_ok=True)
                 os.symlink((root / link).resolve(), clone / link)
         with (clone / ".git/info/exclude").open("a") as f:  # a linked .venv is a symlink, which .gitignore's ".venv/" misses
             f.write(".venv\n")
-        _git(clone, "checkout", "-q", "-B", branch, head)
         _git(clone, "remote", "set-url", "origin", str(bare))
         _git(clone, "config", "core.hooksPath", ".githooks")
-        ok = all(_git(clone, *a).returncode == 0 for a in (("push", "-q", "origin", f"{head}:refs/heads/{INTEGRATION}"), ("fetch", "-q", "origin"),
-                                                           ("branch", "-q", f"--set-upstream-to=origin/{INTEGRATION}", branch)))
-        step("clone, bare remote, branch tracks origin/phase3/cross-validation", ok)
+        ok = all(_git(clone, *a).returncode == 0 for a in (("push", "-q", "origin", f"{head}:refs/heads/{DRY_BRANCH}"), ("fetch", "-q", "origin"),
+                                                           ("branch", "-q", f"--set-upstream-to=origin/{DRY_BRANCH}", DRY_BRANCH)))
+        step("sparse clone without the sealed paths; bare remote; f5/spokane tracks origin/f5/spokane", ok and not any((clone / r).exists() for r in SEALED_PATHS)
+             and not _git(clone, "status", "--porcelain").stdout.strip())
         pre = run("check")
         step("before the registration exists, check refuses", pre.returncode != 0 and "does not exist" in pre.stdout + pre.stderr, pre.stdout + pre.stderr)
         reg = json.loads(registration.read_text())
@@ -445,58 +607,71 @@ def dry_run(root: Path, registration: Path, keep: bool = False) -> dict:
         reg["status"] = "REGISTERED (dry-run clone copy; never in the repository)"
         (clone / REGISTRATION).write_text(json.dumps(reg, indent=1, ensure_ascii=False) + "\n")
         (clone / REGISTRATION_SHA).write_text(f"{sha(clone / REGISTRATION)}  {REGISTRATION}\n")
+        syn = synthetic()
         (clone / SYNTHETIC).parent.mkdir(parents=True, exist_ok=True)
-        (clone / SYNTHETIC).write_text(json.dumps(synthetic(), indent=1) + "\n")
+        (clone / SYNTHETIC).write_text(json.dumps({**syn, "stop_after_marker": True}, indent=1) + "\n")
         _ai_log_row(clone, f"{EXPERIMENT} dry run: registration copy and synthetic inputs (throwaway clone; never in the repository)")
         c = commit([REGISTRATION, REGISTRATION_SHA, SYNTHETIC, "docs/AI-USE-LOG.md"], f"{EXPERIMENT} dry run: registration copy")
-        step("commit through the hooks (Rules Gate with gitleaks and the R20 lint)", c.returncode == 0, c.stdout + c.stderr)
+        step("commit through the hooks (Rules Gate with gitleaks and the R20 lint) in the sparse clone", c.returncode == 0, c.stdout + c.stderr)
         unpushed = run("check")
-        step("the guard refuses a registration on no remote branch", unpushed.returncode != 0 and "no remote branch" in unpushed.stdout + unpushed.stderr,
+        step("the guard refuses a registration on no branch of origin", unpushed.returncode != 0 and "no branch of origin" in unpushed.stdout + unpushed.stderr,
              unpushed.stdout + unpushed.stderr)
         rc = _git(clone, "rev-parse", "HEAD").stdout.strip()
-        p = _git(clone, "push", "-q", "origin", f"HEAD:refs/heads/{branch}")
+        p = _git(clone, "push", "-q", "origin", f"HEAD:refs/heads/{DRY_BRANCH}")
         chk = run("check")
         step("push to the bare remote; the registration guard now holds", p.returncode == 0 and chk.returncode == 0, p.stderr + chk.stdout + chk.stderr)
-        from pipeline.scoring_unlock import unlock_problems
-        before = unlock_problems(UNLOCK, experiment=EXPERIMENT, allowed_after=(FORECAST, RESULT, SEALED_LOG), root=clone)
-        step("unlock refused before the review record and unlock exist", bool(before), "; ".join(before)[:400])
         refused = run("score", "--stub", str(clone / SYNTHETIC))
-        step("the scorer refuses without the scoring unlock and writes nothing",
+        step("the scorer refuses without the unlock and review record, and writes nothing",
              refused.returncode != 0 and "refused" in (refused.stdout + refused.stderr).lower() and not (clone / FORECAST).exists(), (refused.stdout + refused.stderr)[-400:])
+        reg_sha = sha(clone / REGISTRATION)
         (clone / "validation/reviews").mkdir(parents=True, exist_ok=True)
-        (clone / f"validation/reviews/{rc}.json").write_text(json.dumps({"commit": rc, "reviewer": "DRY RUN DUMMY (throwaway clone; never in the repository)",
+        (clone / f"validation/reviews/{rc}.json").write_text(json.dumps({"commit": rc, "registration_sha256": reg_sha,
+                                                                          "reviewer": "DRY RUN DUMMY (throwaway clone; never in the repository)",
                                                                           "date": dt.date.today().isoformat(), "findings": [], "verdict": "cleared for scoring"}, indent=1) + "\n")
         (clone / UNLOCK).write_text(json.dumps({"experiment": EXPERIMENT, "decision": DECISION, "scoring_commit": rc, "dry_run_commit": head,
-                                                "registration": REGISTRATION, "registration_sha256": sha(clone / REGISTRATION)}, indent=1) + "\n")
+                                                "registration": REGISTRATION, "registration_sha256": reg_sha}, indent=1) + "\n")
         _ai_log_row(clone, f"{EXPERIMENT} dry run: G-G review record and scoring unlock (throwaway clone; dummy review)")
         c = commit([f"validation/reviews/{rc}.json", UNLOCK, "docs/AI-USE-LOG.md"], f"{EXPERIMENT} dry run: review record and scoring unlock")
-        step("review and unlock commit through the hooks", c.returncode == 0, c.stdout + c.stderr)
-        p = _git(clone, "push", "-q", "origin", f"HEAD:refs/heads/{branch}")
-        after = unlock_problems(UNLOCK, experiment=EXPERIMENT, allowed_after=(FORECAST, RESULT, SEALED_LOG), root=clone)
-        step("the shared unlock accepts it", p.returncode == 0 and not after, "; ".join(after)[:400])
+        step("review record (bound to the registration's SHA-256) and unlock commit through the hooks", c.returncode == 0, c.stdout + c.stderr)
+        p = _git(clone, "push", "-q", "origin", f"HEAD:refs/heads/{DRY_BRANCH}")
+        after = unlock_problems(clone)
+        step("the unlock accepts f5/spokane tracking origin/f5/spokane", p.returncode == 0 and not after, "; ".join(after)[:400])
         env = {k: v for k, v in os.environ.items() if k != "GLASSBOX_ARCHIVE"}
-        s = run("score", "--stub", str(clone / SYNTHETIC), env=env)
-        step("score on the synthetic inputs: forecast record commit and push (start marker), outcome through the D-418 loader, result commit and push",
-             s.returncode == 0, s.stdout + s.stderr)
+        real = run("score", env=env)
+        step("the real score refuses at its preflight in the sparse clone (guard files absent; nothing read, nothing written)",
+             real.returncode != 0 and "refused at the preflight" in real.stdout + real.stderr and "fresh_cases.json is not in place" in real.stdout + real.stderr
+             and not (clone / FORECAST).exists() and not _git(clone, "status", "--porcelain").stdout.strip(), (real.stdout + real.stderr)[-400:])
+        s1 = run("score", "--stub", str(clone / SYNTHETIC), env=env)
+        step("stub score: the start marker (forecast record and refit files) commits through the hooks and pushes, then the run stops",
+             s1.returncode != 0 and "stopped after the start marker" in s1.stdout + s1.stderr and _tracked_unchanged(clone, FORECAST)
+             and _pushed(clone, FORECAST) is not None and not (clone / RESULT).exists(), (s1.stdout + s1.stderr)[-400:])
+        again = run("score", "--stub", str(clone / SYNTHETIC), env=env)
+        step("a fresh score is refused once the marker exists", again.returncode != 0 and "resumes with `score --resume`" in again.stdout + again.stderr,
+             (again.stdout + again.stderr)[-300:])
+        s2 = run("score", "--resume", "--stub", str(clone / SYNTHETIC), env=env)
+        step("resume: the outcome through the D-418 loader (its gate re-checked), the result commits through the hooks and pushes",
+             s2.returncode == 0, s2.stdout + s2.stderr)
         res = json.loads((clone / RESULT).read_text())
         fc = json.loads((clone / FORECAST).read_text())
-        syn = synthetic()
         step("the outcome is the synthetic case place's sum only (poisoned rows never parsed); a reading; tree clean",
              res["readings"]["actual"] == syn["expected_actual"] and res["readings"]["result"] in ("PASS", "FAIL")
              and res["outcome_notes"]["sealing_exception"].startswith(DECISION) and not _git(clone, "status", "--porcelain").stdout.strip(),
              json.dumps({"actual": res["readings"]["actual"], "result": res["readings"]["result"]}))
-        remote = _git(bare, "log", "--format=%s", branch).stdout
-        marker_first = remote.find(f"{EXPERIMENT} start marker") > remote.find(f"{EXPERIMENT} scored once") >= 0
-        step("start marker and result on the remote branch, the marker first", marker_first, remote[:300])
-        s2 = run("score", "--stub", str(clone / SYNTHETIC), env=env)
-        step("a second run is refused (scored once)", s2.returncode != 0 and "scored once" in (s2.stdout + s2.stderr), (s2.stdout + s2.stderr)[-300:])
-        return {"experiment": EXPERIMENT, "decision": DECISION, "result": "pass", "commit": head,
+        remote = _git(bare, "log", "--format=%s", DRY_BRANCH).stdout
+        step("start marker and result on origin/f5/spokane, the marker first; nothing on main or phase3/cross-validation",
+             remote.find(f"{EXPERIMENT} start marker") > remote.find(f"{EXPERIMENT} scored once") >= 0
+             and not _git(bare, "branch", "--list", "main", "phase3/cross-validation").stdout.strip(), remote[:300])
+        s3 = run("score", "--stub", str(clone / SYNTHETIC), env=env)
+        s4 = run("score", "--resume", "--stub", str(clone / SYNTHETIC), env=env)
+        step("a second run and a second resume are refused (scored once)", s3.returncode != 0 and s4.returncode != 0
+             and "scored once" in s3.stdout + s3.stderr and "scored once" in s4.stdout + s4.stderr, (s3.stdout + s3.stderr + s4.stderr)[-300:])
+        return {"experiment": EXPERIMENT, "decision": "D-418, D-419", "result": "pass", "commit": head,
                 "ran_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
-                "what": "pipeline/spokane_score.py dry-run: the scoring path on synthetic inputs in a throwaway clone with a bare remote (guard G-F)",
+                "what": "pipeline/spokane_score.py dry-run: the scoring path in a sparse throwaway clone without the sealed paths, with a bare remote, f5/spokane tracking origin/f5/spokane (guard G-F); the real score refuses at its preflight; the stub run stops after the start marker and is resumed",
                 "registration_draft_sha256": sha(registration), "synthetic_sha256": hashlib.sha256((json.dumps(syn, indent=1) + "\n").encode()).hexdigest(),
-                "code_sha256": {rel: sha(root / rel) for rel in ("pipeline/spokane_score.py", "pipeline/retrocast_outcomes.py", "pipeline/retrocast.py")},
+                "code_sha256": {rel: sha(root / rel) for rel in ("pipeline/spokane_score.py", "pipeline/retrocast_outcomes.py", "pipeline/retrocast.py", "pipeline/scoring_unlock.py")},
                 "dummy_result": {"result": res["readings"]["result"], "actual": res["readings"]["actual"], "forecast_80pct": fc["forecast_80pct"]},
-                "sealed_material_read": "none: synthetic seals and synthetic region files only; no case file, as-of folder or outcome was opened",
+                "sealed_material_read": "none: the sealed paths were never checked out in the clone; synthetic seals and synthetic region files only",
                 "steps": steps}
     finally:
         if not keep:
@@ -509,6 +684,8 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("check")
     s = sub.add_parser("score")
     s.add_argument("--stub", default=None, help="dry run only: the synthetic inputs file (refused outside the dry run's clone)")
+    s.add_argument("--resume", action="store_true", help="continue a committed forecast record with no result (D-419)")
+    sub.add_parser("finish")
     d = sub.add_parser("dry-run")
     d.add_argument("--registration", required=True)
     d.add_argument("--keep", action="store_true")
@@ -518,8 +695,11 @@ def main(argv: list[str] | None = None) -> int:
         print("registration guard holds; not scored" if not probs else "refused:\n  " + "\n  ".join(probs))
         return 0 if not probs else 1
     if a.cmd == "score":
-        res = score_cmd(ROOT, a.stub)
+        res = score_cmd(ROOT, a.stub, a.resume)
         print(EXPERIMENT, res["readings"]["result"], "(stub)" if res["stub"] else "")
+        return 0
+    if a.cmd == "finish":
+        print(EXPERIMENT, "result pushed as written at", finish_cmd(ROOT))
         return 0
     rec = dry_run(ROOT, Path(a.registration), a.keep)
     (ROOT / DRY_RUN).parent.mkdir(parents=True, exist_ok=True)

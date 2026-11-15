@@ -33,7 +33,7 @@ def _head(root):
 
 def _write_reg(root, freeze_commit, **extra):
     reg = {"status": "REGISTERED (fixture)", "experiment": S.EXPERIMENT, "case": {"id": S.CASE_ID},
-           "scoring": {"command": S.COMMAND}, "freeze": {"tag": "freeze-fixture", "commit": freeze_commit, "frozen_paths": ["model"]}, **extra}
+           "scoring": {"command": S.COMMAND, "branches": [{"local": "work", "upstream": "origin/work"}]}, "freeze": {"tag": "freeze-fixture", "commit": freeze_commit, "frozen_paths": ["model"]}, **extra}
     p = root / S.REGISTRATION
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(json.dumps(reg, indent=1) + "\n")
@@ -55,7 +55,7 @@ def repo(tmp_path):
     _write_reg(root, freeze)
     _commit(root, "registration")
     _git(root, "remote", "add", "origin", str(bare))
-    _git(root, "push", "-q", "origin", "work")
+    _git(root, "push", "-q", "-u", "origin", "work")
     _git(root, "fetch", "-q", "origin")
     return root
 
@@ -92,7 +92,7 @@ def test_a_registration_on_no_remote_branch_refuses(repo):
     _write_reg(repo, S._git(repo, "rev-parse", "freeze-fixture").stdout.strip(), note="new")
     _commit(repo)
     probs = S.registration_problems(repo)
-    assert any("on no remote branch" in x for x in probs)
+    assert any("no branch of origin" in x for x in probs)
     _git(repo, "push", "-q", "origin", "work")
     assert S.registration_problems(repo) == []
 
@@ -133,12 +133,14 @@ def test_the_outcome_gate_needs_a_pushed_forecast_that_binds_the_registration(re
     f.write_text(json.dumps({"registration_sha256": "0" * 64}) + "\n")
     _commit(repo)
     _git(repo, "push", "-q", "origin", "work")
-    assert any("does not bind" in x for x in S.scored_once_problems(repo, "outcome"))
+    assert any("does not bind" in x for x in S.forecast_binding_problems(repo))
     f.write_text(json.dumps({"registration_sha256": S.sha(repo / S.REGISTRATION)}) + "\n")
     _commit(repo)
     assert any("committed, unchanged and pushed" in x for x in S.scored_once_problems(repo, "outcome"))  # not pushed yet
     _git(repo, "push", "-q", "origin", "work")
-    S.require_outcome_gate(repo)  # holds
+    assert S.scored_once_problems(repo, "outcome") == []
+    probs = S.outcome_gate_problems(repo)  # no unlock or review record here: the gate still refuses
+    assert any(S.UNLOCK in x for x in probs) and any("is a stub (or does not say)" in x for x in probs)
     (repo / S.RESULT).write_text("{}\n")
     with pytest.raises(SystemExit, match="scored once"):
         S.require_outcome_gate(repo)
@@ -291,3 +293,134 @@ def test_the_committed_registration_is_well_formed_and_matches_its_recorded_sha2
     assert lint.scope(S.REGISTRATION, reg) == "lint" and lint.lint_record(reg) == []
     from pipeline import protocol_v2 as P
     assert P.check_registration(reg) == []
+
+
+# --------------------------------------------------------------------------------------------- D-419 review fixes
+
+
+def test_pushed_means_a_branch_of_origin_not_any_remote(repo, tmp_path):
+    other = tmp_path / "other.git"
+    subprocess.run(["git", "init", "-q", "--bare", str(other)], check=True)
+    _git(repo, "remote", "add", "other", str(other))
+    _write_reg(repo, S._git(repo, "rev-parse", "freeze-fixture").stdout.strip(), note="only on other")
+    _commit(repo)
+    _git(repo, "push", "-q", "other", "work")
+    _git(repo, "fetch", "-q", "other")
+    assert any("no branch of origin" in x for x in S.registration_problems(repo))
+
+
+@pytest.mark.parametrize("local,upstream,msg", [
+    ("phase3/cross-validation", "origin/phase3/cross-validation", "the local branch is 'phase3/cross-validation'"),
+    ("main", "origin/main", "the local branch is 'main'"),
+    ("f5/spokane", "origin/main", "the push target is 'main'"),
+    ("f5/spokane", "origin/phase3/cross-validation", "the push target is 'phase3/cross-validation'"),
+    ("f5/other", "origin/f5/other", "is not one of the registration's scoring branches"),
+])
+def test_the_freeze5_branch_rule_refuses_protected_and_unregistered_branches(local, upstream, msg):
+    from pipeline.scoring_unlock import branch_problems
+    named = [{"local": "f5/spokane", "upstream": "origin/f5/spokane"}, {"local": "f5/build", "upstream": "origin/f5/build"}]
+    assert any(msg in x for x in branch_problems(local, upstream, named))
+    assert branch_problems("f5/spokane", "origin/f5/spokane", named) == []
+    assert branch_problems("f5/build", "origin/f5/build", named) == []
+
+
+def test_commit_push_refuses_on_a_protected_branch_before_committing(repo):
+    for b in ("main", "phase3/cross-validation"):
+        _git(repo, "checkout", "-q", "-b", b)
+        _git(repo, "push", "-q", "-u", "origin", b)
+        (repo / "x.txt").write_text(b)
+        before = _head(repo)
+        with pytest.raises(SystemExit, match="never scores on or pushes to main or phase3/cross-validation"):
+            S.commit_push(repo, ["x.txt"], "should not commit")
+        assert _head(repo) == before  # nothing committed
+        (repo / "x.txt").unlink()
+        _git(repo, "checkout", "-q", "work")
+    (repo / "x.txt").write_text("ok")
+    S.commit_push(repo, ["x.txt"], "allowed")  # the registered pair work -> origin/work
+
+
+def test_the_unlock_uses_the_registered_branches_for_a_freeze5_registration(repo):
+    from pipeline import scoring_unlock as U
+    probs = U.unlock_problems(S.UNLOCK, experiment=S.EXPERIMENT, root=repo)
+    assert probs == [f"{S.UNLOCK} does not exist"]  # the unlock file is checked first
+    reg = json.loads((repo / S.REGISTRATION).read_text())
+    assert U.branch_problems("work", "origin/work", reg["scoring"]["branches"]) == []
+
+
+def _forecast(repo, **over):
+    rec = {"registration_sha256": S.sha(repo / S.REGISTRATION), "model_code_sha256": "HASH", "stub": False, **over}
+    f = repo / S.FORECAST
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(json.dumps(rec) + "\n")
+
+
+def test_forecast_binding_needs_the_registration_hash_model_code_and_no_stub(repo):
+    _write_reg(repo, S._git(repo, "rev-parse", "freeze-fixture").stdout.strip(), freeze={"model_code_sha256": "HASH"})
+    _forecast(repo)
+    assert S.forecast_binding_problems(repo) == []
+    _forecast(repo, model_code_sha256="OTHER")
+    assert any("model code" in x for x in S.forecast_binding_problems(repo))
+    _forecast(repo, stub=True)
+    assert any("is a stub" in x for x in S.forecast_binding_problems(repo))
+    _forecast(repo, registration_sha256="0" * 64)
+    assert any("does not bind" in x for x in S.forecast_binding_problems(repo))
+
+
+def test_resume_accepts_only_a_committed_bound_forecast_with_no_result(repo):
+    _write_reg(repo, S._git(repo, "rev-parse", "freeze-fixture").stdout.strip(), freeze={"model_code_sha256": "HASH"})
+    _commit(repo)
+    assert any("nothing to resume" in x for x in S.resume_problems(repo))
+    _forecast(repo)
+    assert any("nothing to resume" in x for x in S.resume_problems(repo))  # written, not committed
+    _commit(repo)
+    assert S.resume_problems(repo) == []  # committed, not yet pushed: resume pushes it
+    assert any("other mode" in x for x in S.resume_problems(repo, stub=True))
+    (repo / S.RESULT).write_text("{}\n")
+    _commit(repo)
+    (repo / S.RESULT).unlink()
+    _commit(repo)
+    assert any("scored once" in x for x in S.resume_problems(repo))  # a result in history ends it
+
+
+def test_review_record_and_unlock_must_carry_the_registration_hash(repo):
+    commit = _head(repo)
+    reg_sha = S.sha(repo / S.REGISTRATION)
+    (repo / S.UNLOCK).parent.mkdir(parents=True, exist_ok=True)
+    (repo / S.UNLOCK).write_text(json.dumps({"scoring_commit": commit, "registration_sha256": reg_sha}))
+    (repo / "validation/reviews").mkdir(parents=True)
+    rev = repo / f"validation/reviews/{commit}.json"
+    rev.write_text(json.dumps({"commit": commit}))
+    assert S.review_binding_problems(repo) == ["the G-G review record does not carry the registration's SHA-256 (D-419)"]
+    rev.write_text(json.dumps({"commit": commit, "registration_sha256": reg_sha}))
+    assert S.review_binding_problems(repo) == []
+
+
+def test_pinned_inputs_and_guard_files_refuse_on_mismatch_or_absence(tmp_path):
+    (tmp_path / "data/processed").mkdir(parents=True)
+    t = tmp_path / "data/processed/t.parquet"
+    t.write_bytes(b"x")
+    reg = {"inputs_pinned": {"files": {"data/processed/t.parquet": S.sha(t)}}}
+    assert S.inputs_problems(tmp_path, reg) == []
+    t.write_bytes(b"y")
+    assert S.inputs_problems(tmp_path, reg) == ["data/processed/t.parquet: missing or not the registered SHA-256"]
+    assert S.inputs_problems(tmp_path, {}) == ["the registration pins no input tables"]
+    assert len(S.guard_file_problems(tmp_path)) == len(S.GUARD_FILES)  # a stat only: none is in place here
+
+
+def test_the_gated_case_never_caches_outcome_files(world, tmp_path, monkeypatch):
+    monkeypatch.setattr(S, "require_outcome_gate", lambda root: None)
+    (tmp_path / "fresh_cases.json").write_text(json.dumps({"sealed_places": [{"case_id": S.CASE_ID, "geoid": "5367000", "first_sealed_year": 2022}]}))
+    with pytest.raises(SystemExit, match="never caches outcome files"):
+        O.place_units_2_4(SPOKANE)
+    assert world["memory"] == [] and world["disk"] == []
+
+
+def test_the_registered_inputs_match_data_processed():
+    reg_p = S.ROOT / S.REGISTRATION
+    if not reg_p.exists() or not (S.ROOT / "data/processed").exists():
+        pytest.skip("registration or data/processed not present")
+    reg = json.loads(reg_p.read_text())
+    if "inputs_pinned" not in reg:
+        pytest.skip("the registration on this commit predates amendment 1 (D-419)")
+    assert S.inputs_problems(S.ROOT, reg) == []
+    assert {b["local"] for b in reg["scoring"]["branches"]} == {"f5/spokane", "f5/build"}
