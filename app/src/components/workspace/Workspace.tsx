@@ -281,7 +281,7 @@ export function Workspace() {
   const byEconomy = ECONOMIES.map((e) => {
     if (st === "NH") { const c = choice?.conditions[e]; return { economy: e, q: c && !district ? [c.five_year.p10, c.five_year.p50, c.five_year.p90] as Q : null, src: src.results, note: district ? "typical economy only for districts" : "not in the run" }; }
     const f = forecastFor(wsE, view.geo, view.policy, e);
-    return { economy: e, q: triple(f?.addedFive ?? null), src: citeSource(wsE, f?.addedFive ?? null), note: yours && e !== "typical" && resolved.kind === "approximate" ? "no stored run between settings for this economy" : e === "downturn" && view.geo.kind !== "state" ? "not in the runs for this area" : "not available" };
+    return { economy: e, q: triple(f?.addedFive ?? null), src: citeSource(wsE, f?.addedFive ?? null), note: yours && e !== "typical" && resolved.kind === "approximate" ? "no stored run between settings for this economy" : e === "downturn" && view.geo.kind !== "state" ? "not in the runs for this area" : "no figure in the runs for this setting" };
   });
   const compareOptions = POLICIES_BY_STATE[st]!.filter((p) => p !== "current" && p !== view.policy).map((p) => ({ id: p, label: plainText(billShort(answers.choices.find((c) => c.id === p)?.label ?? p)) }));
   const cmpId = compareOptions.some((o) => o.id === cmp) ? cmp : compareOptions[0]?.id ?? "";

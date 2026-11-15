@@ -1,0 +1,107 @@
+/**
+ * Freeze-5 live check of the app (D-411): every screen in every state at desktop and 375 px, in a headless Chromium.
+ *
+ * What:   Opens each page of the running app (default http://localhost:5181) at 1280 and 375 px wide through the
+ *         Chrome DevTools Protocol, opens every <details>, and reports for each page and width: banned words, en or em
+ *         dashes, "not available", "coming later" and "interim" anywhere in the page text; decision and experiment
+ *         codes outside the sources views (elements whose class names a source or reproduce view, or a <details> whose
+ *         summary is "Show sources", "Sources" or "Reproduce"); console errors and uncaught exceptions; and a page
+ *         wider than the window. Writes validation/freeze5/live_check.json; exits 1 on any finding.
+ *         The browser is a permissive Chromium build (the one pipeline/briefs.py prints PDFs with), never Google Chrome.
+ * Usage:  node tools/f5_live_check.ts [--base http://localhost:5181] [--out validation/freeze5/live_check.json]
+ */
+import { spawn } from "node:child_process";
+import { existsSync, globSync, mkdirSync, writeFileSync } from "node:fs";
+import { homedir } from "node:os";
+import { dirname } from "node:path";
+import { parseArgs } from "node:util";
+
+const { values } = parseArgs({ options: { base: { type: "string", default: "http://localhost:5181" }, out: { type: "string", default: "validation/freeze5/live_check.json" }, only: { type: "string" } } });
+const BASE = values.base!;
+
+const STATES_ANSWER = [["PA", ["hb2186", "sb1346", "hb2185", "hb2155", "middle", "tod", "fees", "fees_documented"]], ["NH", ["adu", "middle", "parking", "tod", "fees"]],
+  ["IN", ["adu", "middle", "parking", "tod", "fees"]], ["KS", ["adu", "middle", "parking", "tod", "fees"]], ["OK", ["adu", "middle", "parking", "tod", "fees"]]] as const;
+const WS = [["PA", ["current", "hb2186", "sb1346", "hb2185", "hb2155", "middle", "tod", "fees"]], ["NH", ["current", "adu", "middle"]]] as const;
+const GEOS = ["state", "county:42003", "county:42101", "county:42053", "house:057", "senate:012", "municipality:4200300724"];
+export const PAGES: string[] = [
+  "/", "/compare/", "/chamber/", "/map/", "/states/", "/outputs/",
+  ...STATES_ANSWER.flatMap(([st, cs]) => cs.map((c) => `/?state=${st}&choice=${c}`)),
+  ...STATES_ANSWER.map(([st]) => `/chamber/?state=${st}`), ...STATES_ANSWER.map(([st]) => `/map/?state=${st}`), ...STATES_ANSWER.map(([st]) => `/compare/?state=${st}`),
+  ...WS.flatMap(([st, ps]) => ps.map((p) => `/workspace/?state=${st}&policy=${p}`)),
+  ...GEOS.map((g) => `/workspace/?state=PA&policy=hb2185&geo=${g}`), ...GEOS.map((g) => `/workspace/?state=PA&policy=hb2186&geo=${g}`),
+  "/workspace/?state=NH&policy=middle&geo=county:33011",
+  "/workspace/?state=PA&policy=sb1346&geo=house:012&lv=adu_types:detached,by_right:hearing,relief_odds:0.5",
+  "/workspace/?state=PA&policy=hb2185&lv=reach_population:statewide,homes_per_lot:3",
+];
+
+const SCAN = String.raw`(async () => {
+  document.querySelectorAll('details').forEach((d) => { d.open = true; });
+  await new Promise((r) => setTimeout(r, 400));
+  const BAN = /(eng[i]ne|pre[d]ict|algo[r]ithm|sm[a]rt|propr[i]etary|guar[a]ntee|ma[g]ic|bla[c]k box|ai-po[w]ered|compet[i]tor|outr[e]ach|engin[e]er)/gi; // bracketed so the copy scan does not match this list
+  const GAP = /(not available|coming later|\binterim\b)/gi, DASH = /[–—]/g, CODE = /\b[DE]-\d{2,3}[a-z]?\b/g;
+  const srcView = (el) => { for (let p = el; p && p !== document.body; p = p.parentElement) {
+    const c = String(p.className || ''); if (/source|reproduce/i.test(c)) return true;
+    if (p.tagName === 'DETAILS' && /^(Show sources|Sources|Reproduce)/i.test((p.querySelector('summary')?.textContent || '').trim())) return true; } return false; };
+  const all = [], screen = [];
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n;
+  while ((n = w.nextNode())) { const p = n.parentElement; if (!p || ['SCRIPT', 'STYLE', 'NOSCRIPT'].includes(p.tagName)) continue;
+    all.push(n.textContent); if (!srcView(p)) screen.push(n.textContent); }
+  const A = all.join(' ').replace(/\s+/g, ' '), S = screen.join(' ').replace(/\s+/g, ' ');
+  const hits = (re, t) => { const o = []; let m; re.lastIndex = 0; while ((m = re.exec(t)) && o.length < 5) o.push(t.slice(Math.max(0, m.index - 50), m.index + 50)); return o; };
+  return JSON.stringify({ len: A.length, ban: hits(BAN, A), gap: hits(GAP, A), dash: hits(DASH, A), code: hits(CODE, S),
+    overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1 ? document.documentElement.scrollWidth : 0,
+    wide: (() => { const W = document.documentElement.clientWidth, o = [];
+      const clipped = (el) => { for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) { const x = getComputedStyle(p).overflowX; if (x === 'auto' || x === 'hidden' || x === 'scroll') return true; } return false; };
+      for (const el of document.querySelectorAll('body *')) { const r = el.getBoundingClientRect(); if (r.right > W + 1 && r.width > 0 && !clipped(el)) o.push(el.tagName + '.' + String(el.className || '').slice(0, 30) + ' R' + Math.round(r.right)); if (o.length >= 5) break; }
+      return o; })() });
+})()`;
+
+function chromium(): string {
+  const hits = globSync(`${homedir()}/Library/Caches/ms-playwright/chromium-*/chrome-mac*/Chromium.app/Contents/MacOS/Chromium`);
+  if (!hits.length) throw new Error("live check: no Chromium build found (the one pipeline/briefs.py prints PDFs with)");
+  return hits.sort().at(-1)!;
+}
+
+async function main() {
+  const port = 9300 + Math.floor(Math.random() * 400);
+  const dataDir = `/tmp/f5-live-${port}`;
+  const proc = spawn(chromium(), ["--headless=new", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--no-first-run", "--no-default-browser-check", `--remote-debugging-port=${port}`, `--user-data-dir=${dataDir}`, "about:blank"], { stdio: "ignore" });
+  try {
+    let ver: { webSocketDebuggerUrl?: string } = {};
+    for (let i = 0; i < 50 && !ver.webSocketDebuggerUrl; i++) { await new Promise((r) => setTimeout(r, 200)); try { ver = await (await fetch(`http://127.0.0.1:${port}/json/version`)).json(); } catch { /* starting */ } }
+    const tgt = await (await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: "PUT" })).json() as { webSocketDebuggerUrl: string };
+    const ws = new WebSocket(tgt.webSocketDebuggerUrl);
+    await new Promise((r) => ws.addEventListener("open", r));
+    let id = 0; const pending = new Map<number, (v: any) => void>(); const errors: string[] = [];
+    ws.addEventListener("message", (ev) => { const m = JSON.parse(String(ev.data));
+      if (m.id && pending.has(m.id)) { pending.get(m.id)!(m); pending.delete(m.id); }
+      if (m.method === "Runtime.exceptionThrown") errors.push(`exception: ${m.params.exceptionDetails?.exception?.description ?? m.params.exceptionDetails?.text}`.slice(0, 300));
+      if (m.method === "Runtime.consoleAPICalled" && m.params.type === "error") errors.push(`console: ${m.params.args.map((a: any) => a.value ?? a.description ?? "").join(" ")}`.slice(0, 300));
+      if (m.method === "Log.entryAdded" && m.params.entry.level === "error") errors.push(`log: ${m.params.entry.text} ${m.params.entry.url ?? ""}`.slice(0, 300)); });
+    const send = (method: string, params: object = {}) => new Promise<any>((r) => { const i = ++id; pending.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
+    await send("Runtime.enable"); await send("Log.enable"); await send("Page.enable");
+    const pages = values.only ? PAGES.filter((p) => values.only!.split(",").some((o) => p.includes(o))) : PAGES;
+    const rows: object[] = [];
+    for (const width of [1280, 375]) {
+      await send("Emulation.setDeviceMetricsOverride", { width, height: 900, deviceScaleFactor: 1, mobile: width < 768 });
+      for (const p of pages) {
+        errors.length = 0;
+        await send("Page.navigate", { url: BASE + p });
+        await new Promise((r) => setTimeout(r, 4500));
+        const r = await send("Runtime.evaluate", { expression: SCAN, awaitPromise: true, returnByValue: true });
+        const v = JSON.parse(r.result?.result?.value ?? "{}");
+        const row = { page: p, width, ...v, errors: [...errors] };
+        rows.push(row);
+        const bad = (v.ban?.length || v.gap?.length || v.dash?.length || v.code?.length || v.overflow || errors.length);
+        if (bad) console.log(`${width} ${p}: ${JSON.stringify({ ban: v.ban, gap: v.gap, dash: v.dash, code: v.code, overflow: v.overflow, wide: v.overflow ? v.wide : undefined, errors })}`.slice(0, 900));
+      }
+    }
+    ws.close();
+    const failing = rows.filter((x: any) => x.ban?.length || x.gap?.length || x.dash?.length || x.code?.length || x.overflow || x.errors?.length || !x.len);
+    mkdirSync(dirname(values.out!), { recursive: true });
+    writeFileSync(values.out!, JSON.stringify({ decision: "D-411", base: BASE, widths: [1280, 375], pages: pages.length, checked: rows.length, failing: failing.length, rows }, null, 1) + "\n");
+    console.log(`live check: ${rows.length} page views, ${failing.length} with a finding`);
+    if (failing.length) process.exitCode = 1;
+  } finally { proc.kill(); }
+}
+if (existsSync) await main();

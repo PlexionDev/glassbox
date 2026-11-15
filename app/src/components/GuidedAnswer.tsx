@@ -2,6 +2,7 @@
  * Landing and guided answer: what Glassbox is, then three clicks (state → bill or reform → economic conditions)
  * to one sentence with range, odds and confidence, a "why" line, Show the math and editable assumptions.
  */
+import { plainCodes } from "../../lib/plain.ts";
 import { useEffect, useState } from "react";
 import { CYCLE_BIAS, ECONOMIES, ECONOMY_FRAMING, ECONOMY_LABEL, type Choice, type Economy } from "../../lib/answers.ts";
 import { AboutLabels } from "./AboutLabels.tsx";
@@ -103,11 +104,11 @@ export function GuidedAnswer() {
                 return <Option key={e} name="economy" checked={econ === e} disabled={!has} onChange={() => setEconomy(e)} title={`${ECONOMY_LABEL[e]}${e === "typical" ? " (default)" : ""}`} detail={has ? ECONOMY_DETAIL[e] : answers.economies_available.includes(e) ? "Not computed for this choice." : "Not in this run yet."} />;
               })}
             </div>
-            <p className="step-note">{answers.economy_note}</p>
+            <p className="step-note">{plainCodes(answers.economy_note)}</p>
             {answers.economy_limits.length > 0 && (
               <details className="step-note">
                 <summary>What changes with the economy</summary>
-                <ul className="limits-list">{answers.economy_limits.map((l) => <li key={l}>{l}</li>)}</ul>
+                <ul className="limits-list">{answers.economy_limits.map((l) => <li key={l}>{plainCodes(l)}</li>)}</ul>
               </details>
             )}
           </fieldset>

@@ -15,6 +15,7 @@
 .out-filter { display: block; margin: 10px 0; font-size: 14px; }
 .out-filter input { font: inherit; padding: 4px 8px; margin-left: 6px; }
 .out-index { border-collapse: collapse; width: 100%; font-size: 13px; }
+@media (max-width: 480px) { .out-index { display: block; overflow-x: auto; } } /* freeze-5: 375 px */
 .out-index th, .out-index td { border-bottom: 1px solid var(--doc-rule); padding: 3px 6px; text-align: left; }
 .out-doc main.doc { padding-left: 0; padding-right: 0; }
 :focus-visible { outline: 3px solid var(--doc-accent); outline-offset: 2px; }

@@ -73,15 +73,15 @@ export function AnswerCard({ answers, choice, economy, onShowMath }: { answers: 
       <h2 id="answer-title">{answers.state}: {choice.label}{choice.stand_in && <> <span className="badge badge-stand-in">{choice.stand_in}</span></>}</h2>
       <div aria-live="polite">
         <p className="answer-sentence"><Parts parts={parts} choice={choice} onShowMath={onShowMath} /></p>
-        {choice.headline_caution && <p className="answer-line answer-caution">{choice.headline_caution}</p>}
-        {choice.alternative_estimate && <p className="answer-line">{choice.alternative_estimate}</p>}
-        {choice.sensitivity_note && <p className="answer-line answer-caution">{choice.sensitivity_note}</p>}
-        {choice.reach_note && <p className="answer-line">{choice.reach_note}</p>}
+        {choice.headline_caution && <p className="answer-line answer-caution">{plainCodes(choice.headline_caution)}</p>}
+        {choice.alternative_estimate && <p className="answer-line">{plainCodes(choice.alternative_estimate)}</p>}
+        {choice.sensitivity_note && <p className="answer-line answer-caution">{plainCodes(choice.sensitivity_note)}</p>}
+        {choice.reach_note && <p className="answer-line">{plainCodes(choice.reach_note)}</p>}
         {o && <p className="answer-line">{o.any}</p>}
         {o && <p className="answer-line">{o.meaningful}</p>}
         {choice.back_tested === false && <p className="answer-line text-small">No odds are given for this result: its method has not been back-tested on past reforms, so only the range is shown.</p>}
         <RangesNote ranges={answers.ranges} />
-        <p className="answer-line">{confidenceSentence(answers, choice, economy)} <a href="#about-labels" className="text-small" onClick={openAboutLabels}>About these labels</a></p>
+        <p className="answer-line">{plainCodes(confidenceSentence(answers, choice, economy) ?? "")} <a href="#about-labels" className="text-small" onClick={openAboutLabels}>About these labels</a></p>
         <StateLenses state={answers.state_abbr} policy={choice.id} />
       </div>
       {r.stress_label && <p className="text-note">Under {ECONOMY_LABEL[economy].toLowerCase()} conditions: {plainCodes(r.stress_label)}.</p>}
@@ -93,13 +93,13 @@ export function AnswerCard({ answers, choice, economy, onShowMath }: { answers: 
 
       {choice.separate_lines.map((l) => (
         <p key={l.id} className="separate-line">
-          <strong>{l.in_headline ? (typicalOnly ? "Part of the typical-economy figure" : "Included in the figure above") : "Separate line, not added above"}: {l.label}{typicalOnly ? " (typical economy)" : ""}.</strong> <RangeText q={l.five_year} choice={choice} what={l.label} onShowMath={onShowMath} steps={l.steps} />. <span className="text-small">{l.note}</span>
+          <strong>{l.in_headline ? (typicalOnly ? "Part of the typical-economy figure" : "Included in the figure above") : "Separate line, not added above"}: {l.label}{typicalOnly ? " (typical economy)" : ""}.</strong> <RangeText q={l.five_year} choice={choice} what={l.label} onShowMath={onShowMath} steps={l.steps} />. <span className="text-small">{plainCodes(l.note)}</span>
         </p>
       ))}
       {mh && (
         <p className="separate-line">
           <strong>Separate line, not added above: manufactured homes placed {answers.forecast_years[0]} to {answers.forecast_years[answers.forecast_years.length - 1]} under current law{typicalOnly ? " (typical economy)" : ""}.</strong>{" "}
-          <RangeText q={mh} choice={choice} what="manufactured homes placed, current law" onShowMath={onShowMath} steps={answers.context.manufactured_steps} />. <span className="text-small">{answers.context.manufactured_note}</span>
+          <RangeText q={mh} choice={choice} what="manufactured homes placed, current law" onShowMath={onShowMath} steps={answers.context.manufactured_steps} />. <span className="text-small">{plainCodes(answers.context.manufactured_note ?? "")}</span>
         </p>
       )}
       <p className="text-note">Current law (the baseline) for comparison: <RangeText q={r.baseline_five_year} choice={choice} what="homes likely permitted under current law" onShowMath={onShowMath} /> homes permitted over the same years.</p>
@@ -113,7 +113,7 @@ export function AnswerCard({ answers, choice, economy, onShowMath }: { answers: 
           {choice.literature.status === "estimated" && choice.literature.rent_change_pct ? (
             <p className="text-note" data-one-signed="1">This range is one-signed by construction: the benchmark never lets added homes raise rents or values, and its upper end of zero also stands for the studies that find little or no rent effect. It is a market-wide average and says nothing about particular neighbourhoods, renters or owners, or income groups.</p>
           ) : (
-            <p className="text-note">Not estimated. {choice.literature.reason}</p>
+            <p className="text-note">Not estimated. {plainCodes(choice.literature.reason ?? "")}</p>
           )}
         </div>
       )}
@@ -121,8 +121,8 @@ export function AnswerCard({ answers, choice, economy, onShowMath }: { answers: 
       <details>
         <summary>Limits</summary>
         <ul className="limits-list">
-          {answers.limits.map((l) => <li key={l}>{l}</li>)}
-          {choice.limits.map((l) => <li key={l} className="text-note">{l}</li>)}
+          {answers.limits.map((l) => <li key={l}>{plainCodes(l)}</li>)}
+          {choice.limits.map((l) => <li key={l} className="text-note">{plainCodes(l)}</li>)}
         </ul>
       </details>
       <div className="answer-actions">

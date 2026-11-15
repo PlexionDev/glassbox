@@ -133,7 +133,7 @@ export function Results({ answers, choice, policyLabel, kind, forecast, w, econo
         {acc.tests.length > 0 && <>
           <h4 className="ws-h4">Tests scored after the model was frozen</h4>
           <ul className="ws-acc-notes" data-acc="tests">
-            {acc.tests.map((t) => <li key={t.id} title={`${accuracy.source.path}#${t.ptr}`} data-src={`${accuracy.source.path}#${t.ptr}`}><strong>{t.id}</strong> ({ROLE_LABEL[t.role] ?? t.role}{t.window ? `; scored: ${t.window}` : ""}): {t.verdict}{t.benchmark ? `. Simple benchmark, ${plainCodes(t.benchmark)}` : ""}</li>)}
+            {acc.tests.map((t) => <li key={t.id} title={`${accuracy.source.path}#${t.ptr}`} data-src={`${accuracy.source.path}#${t.ptr}`}><strong>{plainCodes(t.kind)}</strong> ({ROLE_LABEL[t.role] ?? t.role}{t.window ? `; scored: ${t.window}` : ""}): {t.verdict}{t.benchmark ? `. Simple benchmark, ${plainCodes(t.benchmark)}` : ""}</li>)}
           </ul>
         </>}
         <ul className="ws-acc-notes">

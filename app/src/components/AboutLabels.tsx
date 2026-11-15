@@ -2,6 +2,7 @@
  * "About these labels": the odds and confidence display rules (app/display_rules.json, D-174) printed from the
  * bundle, with the cutoffs, and, for the chosen result, each input's grade and why.
  */
+import { plainCodes } from "../../lib/plain.ts";
 import { confidenceLabel, showsOdds, thresholdText, type AnswersFile, type Choice, type Economy } from "../../lib/answers.ts";
 
 export function AboutLabels({ answers, choice, economy }: { answers: AnswersFile; choice?: Choice; economy?: Economy }) {
@@ -12,7 +13,7 @@ export function AboutLabels({ answers, choice, economy }: { answers: AnswersFile
   return (
     <details className="panel about-labels" id="about-labels">
       <summary>About these labels</summary>
-      <p className="text-note">These are display rules, not model outputs: they read the run's own percentiles, the State Data Availability Ledger and the committed validation results, and change no number ({r.decision}; app/display_rules.json).</p>
+      <p className="text-note">These are display rules, not model outputs: they read the run's own percentiles, the State Data Availability Ledger and the committed validation results, and change no number (app/display_rules.json).</p>
       <h3>Odds</h3>
       <dl className="def-list">
         <dt>{r.odds.any.label}</dt><dd>{capitalise(r.odds.any.plain)}.</dd>
@@ -38,7 +39,7 @@ export function AboutLabels({ answers, choice, economy }: { answers: AnswersFile
             </tr>
             <tr>
               <th scope="row">{c.validation.label}</th><td>{capitalise(c.validation.plain)}</td>
-              <td>{capitalise(c.validation.rules.high)}</td><td>{capitalise(c.validation.rules.medium)}</td><td>{capitalise(c.validation.rules.low)}</td>
+              <td>{capitalise(plainCodes(c.validation.rules.high))}</td><td>{capitalise(plainCodes(c.validation.rules.medium))}</td><td>{capitalise(plainCodes(c.validation.rules.low))}</td>
             </tr>
           </tbody>
         </table>
@@ -47,7 +48,7 @@ export function AboutLabels({ answers, choice, economy }: { answers: AnswersFile
         <>
           <h3>This result: {k.level}</h3>
           <ul className="limits-list">
-            {k.inputs.map((x) => <li key={x.input}><strong>{x.label}: {x.grade}.</strong> {capitalise(x.reason.replace(/\.$/, ""))}.</li>)}
+            {k.inputs.map((x) => <li key={x.input}><strong>{x.label}: {x.grade}.</strong> {capitalise(plainCodes(x.reason).replace(/\.$/, ""))}.</li>)}
           </ul>
           <p className="text-note">State data tier used: {answers.data_tier} ({c.data.ledger_file}).</p>
         </>

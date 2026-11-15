@@ -3,6 +3,7 @@
  * result from the run's precomputed sensitivity panel (one assumption pinned at a time); live rerun in the
  * browser is not wired yet, and the panel says so.
  */
+import { plainCodes } from "../../lib/plain.ts";
 import { useState } from "react";
 import type { AssumptionRow, Choice, MathStep, RunRef } from "../../lib/answers.ts";
 import { formatCount } from "../../lib/stats.ts";
@@ -42,12 +43,12 @@ export function Assumptions({ choice, run, onShowMath }: { choice: Choice; run: 
               const end: End = pinned?.id === r.id ? pinned.end : "central";
               return (
                 <tr key={r.id} className={v !== null ? "row-pinned" : undefined}>
-                  <th scope="row">{r.label}{r.variance_share !== undefined && <span className="text-small"> (about {Math.round(r.variance_share * 100)}%: share explained by a straight-line fit, squared correlation; it understates factors that act together)</span>}</th>
+                  <th scope="row">{plainCodes(r.label)}{r.variance_share !== undefined && <span className="text-small"> (about {Math.round(r.variance_share * 100)}%: share explained by a straight-line fit, squared correlation; it understates factors that act together)</span>}</th>
                   <td><span className="badge">{r.evidence}</span></td>
                   <td className="num">{sig(r.low_value)} to {sig(r.high_value)}</td>
                   <td>
                     <fieldset className="option-list">
-                      <legend className="visually-hidden">Setting for {r.label}</legend>
+                      <legend className="visually-hidden">Setting for {plainCodes(r.label)}</legend>
                       {(["low", "central", "high"] as const).map((e) => (
                         <label key={e}>
                           <input type="radio" name={`pin-${choice.id}-${r.id}`} checked={end === e} onChange={() => pick(r, e)} />{" "}
