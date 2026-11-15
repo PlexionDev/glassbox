@@ -1,5 +1,5 @@
 {
- "status": "DRAFT 2026-11-15: every rule fixed before any October 2026 value exists; awaiting the G-F dry run on the committed scorer, then REGISTERED with the dry-run commit",
+ "status": "REGISTERED 2026-11-15 (freeze-5 validation, f5/validation): every rule fixed and committed before any October 2026 value exists (Census had not posted October 2026 when this was registered); G-F dry run passed on the committed scorer. Not scored: awaiting Paul's pre-registration email and the coordinator's G-G review record",
  "protocol": "validation/protocol_v2.json",
  "protocol_version": "2.4",
  "protocol_sha256": "6e9db91f369c2efc4aeeb0ccc21320462832d71636f646debb4d4002be4845d2",
@@ -323,7 +323,7 @@
    ]
   },
   "G-F": {
-   "dry_run_commit": "0000000000000000000000000000000000000000",
+   "dry_run_commit": "244765beb49e5254de964235781acae9453c7551",
    "dataset": "synthetic 2026 January-September and January-October county and state year-to-date files and directory listings in the BPS layout, made from the freeze-5 2026 medians x 0.7 (September) plus x 0.08 (October) x lognormal noise (seed 197); no real value. pipeline.http.open_url is stubbed to serve them and a permissive robots.txt",
    "steps": [
     "commit",

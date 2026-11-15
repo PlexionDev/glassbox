@@ -1,0 +1,96 @@
+{
+ "experiment": "E-197",
+ "result": "pass",
+ "commit": "244765beb49e5254de964235781acae9453c7551",
+ "branch": "f5/validation",
+ "ran_utc": "2026-11-15T08:18:11+00:00",
+ "what": "pipeline/e197_score.py dry-run: the full scoring path on a dummy dataset in a throwaway clone with a bare remote",
+ "code_manifest": {
+  "pipeline/__init__.py": "4aaffbf10a8e032b9cc980107db8d37eadf3f8857c4347c761c005936015c5b9",
+  "pipeline/e197_score.py": "e03f28caaf700790a0fd650538afe1d3a0548ac3789b40759287146307342b25",
+  "pipeline/e197_forecasts.py": "ea5f45ad06cb39dc8bc0ebfaea6afe7f3d9a06bfdae2cb87efedb3697ce0bef3",
+  "pipeline/e189_score.py": "257d9d8a0627e396c068e2cfb495f9bfbbb4179674fd1d708c3d7025860f80b3",
+  "pipeline/e189_unlock.py": "102c9c4052d087edd927b788f35735264bedc05f7e6fe17901105921a0c15165",
+  "pipeline/e189_forecasts.py": "6cbab1f6676207fdd22e898d3a05d694bf84f00409800676b076e13d54c375f3",
+  "pipeline/e189_shares.py": "ca9016a64f9f43d7fe357b7702472d96ffbaf1a558222ac88faec9e5be9261be",
+  "pipeline/g1_data.py": "ab4ffe8caec1d6370b593ef7e3cfbeb3ccab90d8ba8be16625dde34199eda91c",
+  "pipeline/sealed.py": "713313f6442f161eb907409eba3a8d0e686405f9165f879d5aee410df82fda6a",
+  "pipeline/no_inspection.py": "966dea55ee1ef88eb53b74f7602a01e3a1915c5e44bc55029b409176a0898280",
+  "pipeline/http.py": "24acd441a130d064f36a5aec7717ecdcd9505591943df25827996938fc48bb24",
+  "pipeline/source_access.py": "5aa2080c5b6d082c7438fcacefefec196f598e2bc317e322960a12822f0497bc",
+  "pipeline/citation_access.py": "221377fd0007062fcd410c20568436094f17118f14d5fe40d1bd725b37790b98",
+  "pipeline/bandwidth.py": "e1a7a15b77beec95efac85487daae50945f811003053f1547b1e50a7ab29fbd6",
+  "pipeline/release_archive.py": "4bf797a9cf3dc1186bc90c572f70e2d122ffe1e42f7924c3d2bf3483523ac64f",
+  "pipeline/forecast_ledger.py": "2e020826ef8b630cf3af68cc4d36d41764bb5a62caf099116e4dc2bf1c1e8e23",
+  "pipeline/scoring_unlock.py": "5d96c908528b5afc3bfd81411c546af9e2e22fc47feb6a707e6c42cd9548a1fd",
+  "pipeline/per_phase.py": "ae2efc1c2773845a32bc87903ef328939343f354a4e11d7464f0f689608640f3",
+  "pipeline/bandwidth.yaml": "efa15be5dcf4c0e8ad1d63f4a2ef72c12e92aa8f6fafb2950d93f6eff0019b8d",
+  "pipeline/sources.yaml": "240eebae6926e1fd07f0a19d0b726a1d9147d0804df9672e7b095a02e85154bf",
+  "pipeline/access_extra.yaml": "b5c2265c652ce7b8a332eeb8416b72ac09f10edbfad60eefc02c2b450a87a7a6",
+  "tools/prereg_lint.py": "585d62155aca59352af00ab708be29a1475a4cd3645dd49b1da54e1dce392f3c",
+  "cli/run.ts": "ba830e09a61a9ec3e0df32ce45fe552f041494a67af83bf1ac8de3375acb5ff4"
+ },
+ "forecast_sha256": "62d2e551f7df887759a0d13820b8e0e554d4d079fa2f4c139376afb8a79de2a3",
+ "shares_sha256": "8a95d290cb5f506eeca08acbb5a42f6b0489eb4b66b9f3f748206b0e1c9c7005",
+ "registration_sha256": "95e1f6505fa13319fdb742d1c9389b3e6742ec2c064ff90a6973d0ee4191ec82",
+ "dummy_result": {
+  "rows": {
+   "states": 47,
+   "counties": 2946,
+   "county_states": 50
+  },
+  "primary": "inconclusive",
+  "protocol_v2_result": "INSUFFICIENT EVIDENCE"
+ },
+ "steps": [
+  {
+   "step": "clone, bare remote, branch tracks origin/phase3/cross-validation",
+   "ok": true
+  },
+  {
+   "step": "commit and push through the hooks (Rules Gate with gitleaks and the R20 lint)",
+   "ok": true,
+   "detail": "686e0973c3419c36e1e6ae8ab257454601bfa559"
+  },
+  {
+   "step": "unlock refused before the review record and unlock exist",
+   "ok": true,
+   "detail": "locked: validation/accuracy/e197_scoring_unlock.json does not exist\n"
+  },
+  {
+   "step": "review and unlock commit through the hooks, pushed; the shared unlock accepts it",
+   "ok": true,
+   "detail": "2561af43554184996670491fce13bf05d39116c9 valid\n"
+  },
+  {
+   "step": "scorer through pipeline.http (open_url stubbed with the synthetic files): listings before the marker, marker commit and push, downloads and parse, result commit and push",
+   "ok": true,
+   "detail": "wrote validation/accuracy/e197_result.json: primary reading inconclusive; protocol v2 INSUFFICIENT EVIDENCE\n"
+  },
+  {
+   "step": "tree clean through download and parse; archive off; URL, UTC time, bytes and SHA-256 recorded for the four files",
+   "ok": true,
+   "detail": "{\"clean\": true, \"archive_new_files\": 0}"
+  },
+  {
+   "step": "marker and result are on the remote branch",
+   "ok": true,
+   "detail": "E-197 scored once (dry_run): primary reading inconclusive\nE-197 start marker: the one scoring run has started (scored once; pipeline/e197_score.py)\nE-197 dry run: review record and scoring unlock (mode dry_run)\nE-197 dry run: registration copy\nE-197 draft: protocol v2 registration fields\nE-197 dry run: keep the clone's environment links out of its git status\nFreeze-5 validation: plan written befor"
+  },
+  {
+   "step": "a second run is refused (scored once)",
+   "ok": true,
+   "detail": "e197-score: refused (files changed after the reviewed commit (unreviewed): ['validation/accuracy/e197_result.json'])\n"
+  },
+  {
+   "step": "deleting the marker does not re-arm the scorer",
+   "ok": true,
+   "detail": "e197-score: refused: E-197 is scored once (a result or start marker exists, or the marker is in the git history)\n"
+  },
+  {
+   "step": "the dry-run unlock never unlocks a real score",
+   "ok": true,
+   "detail": "unlock mode is 'dry_run', this run is 'score' (a dry-run unlock never scores, a scoring unlock never dry-runs); validation/accuracy/e197/dry_run.json is not a passing dry run on the unlock's dry_run_commit (G-F)"
+  }
+ ]
+}
