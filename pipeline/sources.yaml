@@ -2233,7 +2233,8 @@ sources:
     cleaning: >-
       Rates read from the pages and checked in code against the stated text (pipeline/fiscal_rates.yaml state 20).
     limitations: >-
-      Local sales tax rates and any local transfer charges are not read; Kansas levies no state real estate transfer tax.
+      City and special district sales tax rates and any local transfer charges are not read; county sales tax rates are
+      read from Publication KS-1700 (pub17001026.xlsx, D-416); Kansas levies no state real estate transfer tax.
 
   - id: fiscal_nh_tax_rates
     name: New Hampshire Revised Statutes Annotated, Title V (Taxation) table of contents, chapter 78-B (tax on transfer of real property) and the repealed chapters 77 and 77-B (taxation of incomes, commuters income tax), for the fiscal calculation
@@ -2277,7 +2278,8 @@ sources:
     cleaning: >-
       Rates read from the pages and checked in code against the stated text (pipeline/fiscal_rates.yaml state 40).
     limitations: >-
-      Local (city and county) sales tax rates are not read.
+      City sales tax rates are not read; county sales tax rates are read from the current rate table (Currentcsv.csv,
+      D-416).
 
   - id: nh_house_districts
     name: New Hampshire RSA 662:5, State Representative Districts (which towns and wards make up each base and floterial House district)

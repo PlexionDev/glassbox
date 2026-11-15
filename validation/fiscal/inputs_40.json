@@ -11254,6 +11254,12 @@
    "source": "fiscal_ok_tax_rates"
   },
   {
+   "bytes": 171795,
+   "file": "Currentcsv.csv",
+   "sha256": "881372fd318f77b4e2f74d4860b5fa03c3dc0c5071b29098a379a6f21bda1dc9",
+   "source": "fiscal_ok_tax_rates"
+  },
+  {
    "bytes": 17917916,
    "file": "acsdt5y2024-b19013.dat",
    "sha256": "b25a176b0e6c339b6f3a2a0d3d8446bf06f5f080b4395993ec9a8313efb1c229",
@@ -11580,9 +11586,466 @@
   "source": "ACS 2020-2024 5-year, tables B19013 and B11001 (fiscal_acs5_values)"
  },
  "rates": {
-  "local_sales_tax": {},
+  "local_sales_tax": {
+   "40001": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.0175
+   },
+   "40003": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.02
+   },
+   "40005": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.02
+   },
+   "40007": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.02
+   },
+   "40009": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.0035
+   },
+   "40011": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.0088
+   },
+   "40013": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.005
+   },
+   "40015": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.015
+   },
+   "40017": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.0035
+   },
+   "40019": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.0088
+   },
+   "40021": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.0175
+   },
+   "40023": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.02
+   },
+   "40025": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.02
+   },
+   "40027": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.0013
+   },
+   "40029": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.02
+   },
+   "40031": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.0038
+   },
+   "40033": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.03
+   },
+   "40035": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.02
+   },
+   "40037": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.0117
+   },
+   "40039": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.005
+   },
+   "40041": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.017
+   },
+   "40045": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.02
+   },
+   "40047": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.0035
+   },
+   "40049": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.0075
+   },
+   "40051": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.0075
+   },
+   "40053": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.0125
+   },
+   "40055": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.02
+   },
+   "40059": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.02
+   },
+   "40061": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.02
+   },
+   "40063": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.01
+   },
+   "40065": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.0113
+   },
+   "40069": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.02
+   },
+   "40071": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.0125
+   },
+   "40073": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.0125
+   },
+   "40075": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.03
+   },
+   "40077": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.0125
+   },
+   "40079": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.023
+   },
+   "40081": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.01
+   },
+   "40083": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.0075
+   },
+   "40085": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.025
+   },
+   "40087": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.005
+   },
+   "40089": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.0175
+   },
+   "40091": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.02
+   },
+   "40093": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.0141
+   },
+   "40095": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.02
+   },
+   "40097": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.0138
+   },
+   "40099": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.02
+   },
+   "40101": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.015
+   },
+   "40103": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.015
+   },
+   "40105": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.02
+   },
+   "40107": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.02
+   },
+   "40109": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.0
+   },
+   "40111": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.0158
+   },
+   "40113": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.0125
+   },
+   "40115": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.0235
+   },
+   "40117": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.02
+   },
+   "40119": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.0081
+   },
+   "40121": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.015
+   },
+   "40123": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.0088
+   },
+   "40125": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.015
+   },
+   "40127": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.02
+   },
+   "40129": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.015
+   },
+   "40131": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.015
+   },
+   "40133": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.0125
+   },
+   "40135": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.0142
+   },
+   "40137": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.007
+   },
+   "40139": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.0145
+   },
+   "40141": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.03
+   },
+   "40143": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.0037
+   },
+   "40145": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.0155
+   },
+   "40147": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.01
+   },
+   "40149": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.02
+   },
+   "40151": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.005
+   },
+   "40153": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+    "value": 0.009
+   }
+  },
+  "local_sales_tax_table": {
+   "counties_with_a_rate": 74,
+   "note": "The county's own sales tax rate (the latest the table lists, so a rate scheduled from 2027 is used); city sales taxes are not added.",
+   "page": "Currentcsv.csv",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "table_counties_not_in_the_run": [
+    "dewey",
+    "harmon",
+    "jefferson"
+   ]
+  },
   "local_transfer_tax_split": null,
   "not_read": {
+   "local_sales_tax_city": "City sales tax rates are published for each city, but the run does not say which city or unincorporated area a new home is in, so city sales tax on materials is not counted; each county's own sales tax is.",
    "realty_transfer_tax_state": "Oklahoma's tax on deeds is not read from an official source the project may use (the Oklahoma State Courts Network refuses automated access, the Legislature's site could not be reached, and the Tax Commission pages read do not state a rate), so transfer tax on resales is not counted."
   },
   "rates": {
@@ -11648,6 +12111,7 @@
     },
     "income_basis": "ACS 2020-2024 5-year B19013 (median household income) and B11001 (married-couple share of households), county",
     "label": "estimated",
+    "screen_note": "Uses the latest schedule the Oklahoma Tax Commission publishes (2025); any later rate change is not counted.",
     "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, Pay Taxes page, 2025 Tax Rates; 2025 Form 511 packet, standard deduction and exemptions)",
     "standard_deduction": {
      "joint": 12700,
@@ -11659,12 +12123,13 @@
    "sales_use_tax_state": {
     "citation": "68 O.S. 1354",
     "label": "measured",
-    "note": "Applied to building materials as for the other states; Oklahoma guidance on how contractors are taxed on materials was not read, and city and county sales taxes are not added.",
+    "note": "Applied to building materials as for the other states; Oklahoma guidance on how contractors are taxed on materials was not read. County sales taxes are added from the Tax Commission's rate table (local_sales_tax_table); city sales taxes are not.",
     "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, Sales and Use Tax page)",
     "value": 0.045
    }
   }
  },
+ "rates_built_by": "uv run --frozen python -m pipeline.fiscal_inputs --state 40 --rates-only",
  "rates_not_available": null,
  "run": {
   "extract": "docs/generated/runs/ok.json",

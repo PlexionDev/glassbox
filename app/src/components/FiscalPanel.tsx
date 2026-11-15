@@ -120,7 +120,7 @@ export function FiscalPanel({ b, file, stateName, policy, geo, yours, economy, l
         <summary>Each revenue and cost line, statewide (default reading)</summary>
         <div className="fiscal-wrap"><table className="fiscal-table">
           <thead><tr><th scope="col">Level</th><th scope="col">Line</th><th scope="col">Kind</th><th scope="col" className="num">Dollars</th></tr></thead>
-          <tbody>{v.lines.map((l) => <tr key={`${l.level}-${l.kind}-${l.label}`} data-fiscal-level={l.level}><td>{LEVELS.find((x) => x.id === l.level)!.label}</td><td>{l.label}</td><td>{l.kind === "one_time" ? "one time, five years" : l.kind === "revenue" ? "revenue a year" : "costs a year"}</td><td className="num"><CellView c={l.cell} file={file} /></td></tr>)}</tbody>
+          <tbody>{v.lines.map((l) => <tr key={`${l.level}-${l.kind}-${l.label}`} data-fiscal-level={l.level}><td>{LEVELS.find((x) => x.id === l.level)!.label}</td><td>{l.label}</td><td>{l.kind === "one_time" ? "one time, five years" : l.kind === "revenue" ? "revenue a year" : "costs a year"}</td><td className="num"><CellView c={l.cell} file={file} />{l.note && <span className="fiscal-range" data-fiscal-line-note="true" title={`${file}#/tax_line_notes`}>{l.note}</span>}</td></tr>)}</tbody>
         </table></div>
       </details>}
 

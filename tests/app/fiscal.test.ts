@@ -174,11 +174,22 @@ test("Indiana: lines without published rates read not available; Kansas reads it
     const st = v.readings.find((r) => r.isDefault)!.rows.find((x) => x.level === "state")!;
     assert.ok("text" in st.revenue && /^not worked out/.test(st.revenue.text), "ok: no yearly state revenue counted, so no zero shown");
     assert.ok(v.stateTaxNotes.some((t) => /^Realty transfer tax on resales: /.test(t)));
+    // D-417: the schedule note beside the income tax line; county sales tax from the Tax Commission's table, city sales tax says why
+    const inc = v.lines.find((x) => x.level === "state" && /^Income tax/.test(x.label))!;
+    assert.match(inc.note ?? "", /latest schedule the Oklahoma Tax Commission publishes \(2025\); any later rate change is not counted/);
+    const cs = v.lines.find((x) => x.level === "county" && /^Local sales tax/.test(x.label))!;
+    assert.ok("fig" in cs.cell && cs.cell.fig.q[1] > 0);
+    const ms = v.lines.find((x) => x.level === "municipality" && /^Local sales tax/.test(x.label))!;
+    assert.ok("text" in ms.cell && /^not worked out/.test(ms.cell.text));
+    assert.ok(v.stateTaxNotes.some((t) => /^City sales tax on materials: /.test(t)));
   }
   { // Kansas: a yearly state revenue with no line reads "none counted", not zero dollars (applies to every state)
     const v = ok(fiscalView(bundle("ks"), "current", STATE, "Kansas"));
     const st = v.readings.find((r) => r.isDefault)!.rows.find((x) => x.level === "state")!;
     assert.ok("text" in st.revenue && st.revenue.text === "none counted");
+    const cs = v.lines.find((x) => x.level === "county" && /^Local sales tax/.test(x.label))!;
+    assert.ok("fig" in cs.cell && cs.cell.fig.q[1] > 0, "ks county sales tax from Publication KS-1700");
+    assert.ok(v.lines.every((x) => !x.note));
   }
   for (const name of ["Rhode Island"]) { // D-406: New Hampshire has budgets from Census and ACS inputs; Oklahoma after D-415
     const v = fiscalView(null, "current", STATE, name);

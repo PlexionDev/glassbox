@@ -60,7 +60,7 @@
   },
   {
    "reason": "f5_ok_fiscal",
-   "decision_rows": "D-416",
+   "decision_rows": "D-416, D-417",
    "why": "Oklahoma public budgets from Census and ACS inputs, its published run and the Tax Commission's published rates",
    "numbers_changed": 0,
    "files": 1,
@@ -80,8 +80,17 @@
    "reason": "fiscal_in_ks",
    "decision_rows": "D-402, D-406",
    "why": "Indiana and Kansas budgets read the run their answers show",
-   "numbers_changed": 14045,
+   "numbers_changed": 13896,
    "files": 2,
+   "files_added": 0,
+   "files_removed": 0
+  },
+  {
+   "reason": "fiscal_ks_county_sales",
+   "decision_rows": "D-417",
+   "why": "Kansas county sales tax on materials from Publication KS-1700 (county one-time amounts, their sums and the parameter rows)",
+   "numbers_changed": 1441,
+   "files": 1,
    "files_added": 0,
    "files_removed": 0
   },
@@ -199,8 +208,9 @@
   "files": [
    "figure_diff_changes_00.json",
    "figure_diff_changes_01.json",
-   "figure_diff_changes_02.json"
+   "figure_diff_changes_02.json",
+   "figure_diff_changes_03.json"
   ],
-  "rows": 95321
+  "rows": 96613
  }
 }

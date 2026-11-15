@@ -105681,7 +105681,7 @@
    "why": "Indiana's tax rates are not read, because the Indiana Department of Revenue site's terms allow personal use only and the General Assembly's code site refuses automated access."
   },
   "municipality/local_sales_tax_on_materials": {
-   "label": "Local sales tax on materials",
+   "label": "City sales tax on materials",
    "level": "municipality",
    "status": "not worked out",
    "why": "Indiana's tax rates are not read, because the Indiana Department of Revenue site's terms allow personal use only and the General Assembly's code site refuses automated access."
@@ -105708,7 +105708,7 @@
    "label": "Sales and use tax on materials",
    "level": "state",
    "status": "not worked out",
-   "why": "Indiana's sales and use tax rate is not read, because the Department of Revenue site's terms allow personal use only and the General Assembly's code site refuses automated access, so sales tax on materials is not counted."
+   "why": "Indiana's sales and use tax rate is not read, because the Department of Revenue site's terms allow personal use only, the General Assembly's code site refuses automated access, and the Streamlined Sales Tax Governing Board's site, which posts member rate files, states no terms of use beyond a copyright notice, so sales tax on materials is not counted."
   }
  },
  "what": "Public revenue and service costs that the homes in each published run would bring, by level of government, statewide and by county, P10, P50 and P90 (dollars). Supporting insight: homes are the headline."

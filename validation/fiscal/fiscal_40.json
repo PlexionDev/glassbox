@@ -1319,6 +1319,7 @@
   "state": "the state government"
  },
  "not_available": [
+  "City sales tax on materials: City sales tax rates are published for each city, but the run does not say which city or unincorporated area a new home is in, so city sales tax on materials is not counted; each county's own sales tax is.",
   "Census of Governments records county government property tax but no county government spending for counties 40035, 40091, 40153: county government costs and other revenue per resident are left out there, so that net leans high there",
   "ADU fees: no open fee sample for ADUs (left at zero)",
   "Residents' state income, sales and fuel taxes and the state's yearly costs for them: left out together (D-355)",
@@ -1404,9 +1405,527 @@
    "citation": "68 O.S. 1354",
    "id": "sales_use_tax_state",
    "label": "measured",
-   "note": "Applied to building materials as for the other states; Oklahoma guidance on how contractors are taxed on materials was not read, and city and county sales taxes are not added.",
+   "note": "Applied to building materials as for the other states; Oklahoma guidance on how contractors are taxed on materials was not read. County sales taxes are added from the Tax Commission's rate table (local_sales_tax_table); city sales taxes are not.",
    "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, Sales and Use Tax page)",
    "value": 0.045
+  },
+  {
+   "id": "local_sales_tax_40001",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.0175
+  },
+  {
+   "id": "local_sales_tax_40003",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.02
+  },
+  {
+   "id": "local_sales_tax_40005",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.02
+  },
+  {
+   "id": "local_sales_tax_40007",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.02
+  },
+  {
+   "id": "local_sales_tax_40009",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.0035
+  },
+  {
+   "id": "local_sales_tax_40011",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.0088
+  },
+  {
+   "id": "local_sales_tax_40013",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.005
+  },
+  {
+   "id": "local_sales_tax_40015",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.015
+  },
+  {
+   "id": "local_sales_tax_40017",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.0035
+  },
+  {
+   "id": "local_sales_tax_40019",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.0088
+  },
+  {
+   "id": "local_sales_tax_40021",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.0175
+  },
+  {
+   "id": "local_sales_tax_40023",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.02
+  },
+  {
+   "id": "local_sales_tax_40025",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.02
+  },
+  {
+   "id": "local_sales_tax_40027",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.0013
+  },
+  {
+   "id": "local_sales_tax_40029",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.02
+  },
+  {
+   "id": "local_sales_tax_40031",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.0038
+  },
+  {
+   "id": "local_sales_tax_40033",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.03
+  },
+  {
+   "id": "local_sales_tax_40035",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.02
+  },
+  {
+   "id": "local_sales_tax_40037",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.0117
+  },
+  {
+   "id": "local_sales_tax_40039",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.005
+  },
+  {
+   "id": "local_sales_tax_40041",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.017
+  },
+  {
+   "id": "local_sales_tax_40045",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.02
+  },
+  {
+   "id": "local_sales_tax_40047",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.0035
+  },
+  {
+   "id": "local_sales_tax_40049",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.0075
+  },
+  {
+   "id": "local_sales_tax_40051",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.0075
+  },
+  {
+   "id": "local_sales_tax_40053",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.0125
+  },
+  {
+   "id": "local_sales_tax_40055",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.02
+  },
+  {
+   "id": "local_sales_tax_40059",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.02
+  },
+  {
+   "id": "local_sales_tax_40061",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.02
+  },
+  {
+   "id": "local_sales_tax_40063",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.01
+  },
+  {
+   "id": "local_sales_tax_40065",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.0113
+  },
+  {
+   "id": "local_sales_tax_40069",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.02
+  },
+  {
+   "id": "local_sales_tax_40071",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.0125
+  },
+  {
+   "id": "local_sales_tax_40073",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.0125
+  },
+  {
+   "id": "local_sales_tax_40075",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.03
+  },
+  {
+   "id": "local_sales_tax_40077",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.0125
+  },
+  {
+   "id": "local_sales_tax_40079",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.023
+  },
+  {
+   "id": "local_sales_tax_40081",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.01
+  },
+  {
+   "id": "local_sales_tax_40083",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.0075
+  },
+  {
+   "id": "local_sales_tax_40085",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.025
+  },
+  {
+   "id": "local_sales_tax_40087",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.005
+  },
+  {
+   "id": "local_sales_tax_40089",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.0175
+  },
+  {
+   "id": "local_sales_tax_40091",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.02
+  },
+  {
+   "id": "local_sales_tax_40093",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.0141
+  },
+  {
+   "id": "local_sales_tax_40095",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.02
+  },
+  {
+   "id": "local_sales_tax_40097",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.0138
+  },
+  {
+   "id": "local_sales_tax_40099",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.02
+  },
+  {
+   "id": "local_sales_tax_40101",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.015
+  },
+  {
+   "id": "local_sales_tax_40103",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.015
+  },
+  {
+   "id": "local_sales_tax_40105",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.02
+  },
+  {
+   "id": "local_sales_tax_40107",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.02
+  },
+  {
+   "id": "local_sales_tax_40109",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.0
+  },
+  {
+   "id": "local_sales_tax_40111",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.0158
+  },
+  {
+   "id": "local_sales_tax_40113",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.0125
+  },
+  {
+   "id": "local_sales_tax_40115",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.0235
+  },
+  {
+   "id": "local_sales_tax_40117",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.02
+  },
+  {
+   "id": "local_sales_tax_40119",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.0081
+  },
+  {
+   "id": "local_sales_tax_40121",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.015
+  },
+  {
+   "id": "local_sales_tax_40123",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.0088
+  },
+  {
+   "id": "local_sales_tax_40125",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.015
+  },
+  {
+   "id": "local_sales_tax_40127",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.02
+  },
+  {
+   "id": "local_sales_tax_40129",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.015
+  },
+  {
+   "id": "local_sales_tax_40131",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.015
+  },
+  {
+   "id": "local_sales_tax_40133",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.0125
+  },
+  {
+   "id": "local_sales_tax_40135",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.0142
+  },
+  {
+   "id": "local_sales_tax_40137",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.007
+  },
+  {
+   "id": "local_sales_tax_40139",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.0145
+  },
+  {
+   "id": "local_sales_tax_40141",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.03
+  },
+  {
+   "id": "local_sales_tax_40143",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.0037
+  },
+  {
+   "id": "local_sales_tax_40145",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.0155
+  },
+  {
+   "id": "local_sales_tax_40147",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.01
+  },
+  {
+   "id": "local_sales_tax_40149",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.02
+  },
+  {
+   "id": "local_sales_tax_40151",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.005
+  },
+  {
+   "id": "local_sales_tax_40153",
+   "label": "measured",
+   "level": "county",
+   "source": "fiscal_ok_tax_rates (Oklahoma Tax Commission, current sales and use tax rate table, county rows)",
+   "value": 0.009
   },
   {
    "est": 2.90372,
@@ -2021,9 +2540,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1,
+        "p50": 1151,
+        "p90": 3343
        }
       },
       "municipality": {
@@ -2377,9 +2896,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1,
+        "p50": 1766,
+        "p90": 5238
        }
       },
       "municipality": {
@@ -2734,8 +3253,8 @@
       "county": {
        "total": {
         "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p50": 515,
+        "p90": 1041
        }
       },
       "municipality": {
@@ -2912,8 +3431,8 @@
       "county": {
        "total": {
         "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p50": 692,
+        "p90": 1387
        }
       },
       "municipality": {
@@ -3089,9 +3608,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 957,
+        "p50": 2928,
+        "p90": 7286
        }
       },
       "municipality": {
@@ -3267,9 +3786,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1,
+        "p50": 1181,
+        "p90": 4546
        }
       },
       "municipality": {
@@ -3445,9 +3964,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 6291,
+        "p50": 16298,
+        "p90": 40568
        }
       },
       "municipality": {
@@ -3623,9 +4142,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 2360,
+        "p50": 5831,
+        "p90": 14125
        }
       },
       "municipality": {
@@ -3801,9 +4320,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 3208,
+        "p50": 8982,
+        "p90": 20555
        }
       },
       "municipality": {
@@ -3979,9 +4498,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1029,
+        "p50": 2641,
+        "p90": 6165
        }
       },
       "municipality": {
@@ -4335,9 +4854,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 3227,
+        "p50": 12701,
+        "p90": 36708
        }
       },
       "municipality": {
@@ -4514,8 +5033,8 @@
       "county": {
        "total": {
         "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p50": 584,
+        "p90": 1193
        }
       },
       "municipality": {
@@ -4691,9 +5210,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1833,
+        "p50": 4975,
+        "p90": 12050
        }
       },
       "municipality": {
@@ -4870,8 +5389,8 @@
       "county": {
        "total": {
         "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p50": 1,
+        "p90": 1762
        }
       },
       "municipality": {
@@ -5048,8 +5567,8 @@
       "county": {
        "total": {
         "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p50": 1,
+        "p90": 3151
        }
       },
       "municipality": {
@@ -5225,9 +5744,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 3640,
+        "p50": 10436,
+        "p90": 26985
        }
       },
       "municipality": {
@@ -5403,9 +5922,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 410,
+        "p50": 1255,
+        "p90": 3252
        }
       },
       "municipality": {
@@ -5581,9 +6100,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 3250,
+        "p50": 8967,
+        "p90": 22612
        }
       },
       "municipality": {
@@ -5760,8 +6279,8 @@
       "county": {
        "total": {
         "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p50": 585,
+        "p90": 698
        }
       },
       "municipality": {
@@ -5937,9 +6456,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 618,
+        "p50": 1940,
+        "p90": 5260
        }
       },
       "municipality": {
@@ -6116,8 +6635,8 @@
       "county": {
        "total": {
         "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p50": 763,
+        "p90": 2634
        }
       },
       "municipality": {
@@ -6293,9 +6812,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1221,
+        "p50": 4395,
+        "p90": 12741
        }
       },
       "municipality": {
@@ -6473,7 +6992,7 @@
        "total": {
         "p10": 0,
         "p50": 0,
-        "p90": 0
+        "p90": 832
        }
       },
       "municipality": {
@@ -6650,8 +7169,8 @@
       "county": {
        "total": {
         "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p50": 1,
+        "p90": 1528
        }
       },
       "municipality": {
@@ -6829,7 +7348,7 @@
        "total": {
         "p10": 0,
         "p50": 0,
-        "p90": 0
+        "p90": 1420
        }
       },
       "municipality": {
@@ -7005,9 +7524,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 677,
+        "p50": 1411,
+        "p90": 3368
        }
       },
       "municipality": {
@@ -7184,8 +7703,8 @@
       "county": {
        "total": {
         "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p50": 440,
+        "p90": 1265
        }
       },
       "municipality": {
@@ -7361,9 +7880,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 977,
+        "p50": 2947,
+        "p90": 6848
        }
       },
       "municipality": {
@@ -7539,9 +8058,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1,
+        "p50": 1450,
+        "p90": 2887
        }
       },
       "municipality": {
@@ -7717,9 +8236,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1871,
+        "p50": 4423,
+        "p90": 11680
        }
       },
       "municipality": {
@@ -7895,9 +8414,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 829,
+        "p50": 2620,
+        "p90": 7468
        }
       },
       "municipality": {
@@ -8073,9 +8592,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1,
+        "p50": 1297,
+        "p90": 2599
        }
       },
       "municipality": {
@@ -8251,9 +8770,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 295,
+        "p50": 604,
+        "p90": 1177
        }
       },
       "municipality": {
@@ -8429,9 +8948,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 2569,
+        "p50": 7620,
+        "p90": 20012
        }
       },
       "municipality": {
@@ -8607,9 +9126,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 726,
+        "p50": 2960,
+        "p90": 7188
        }
       },
       "municipality": {
@@ -8785,9 +9304,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 2044,
+        "p50": 6837,
+        "p90": 17412
        }
       },
       "municipality": {
@@ -8963,9 +9482,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1,
+        "p50": 957,
+        "p90": 2825
        }
       },
       "municipality": {
@@ -9141,9 +9660,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1384,
+        "p50": 4431,
+        "p90": 11539
        }
       },
       "municipality": {
@@ -9319,9 +9838,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1318,
+        "p50": 3403,
+        "p90": 8051
        }
       },
       "municipality": {
@@ -9497,9 +10016,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 944,
+        "p50": 3732,
+        "p90": 9206
        }
       },
       "municipality": {
@@ -9675,9 +10194,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 539,
+        "p50": 1125,
+        "p90": 2718
        }
       },
       "municipality": {
@@ -9853,9 +10372,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1258,
+        "p50": 3869,
+        "p90": 8780
        }
       },
       "municipality": {
@@ -10031,9 +10550,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 2838,
+        "p50": 8187,
+        "p90": 18831
        }
       },
       "municipality": {
@@ -10209,9 +10728,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 880,
+        "p50": 1810,
+        "p90": 5291
        }
       },
       "municipality": {
@@ -10387,9 +10906,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1949,
+        "p50": 5975,
+        "p90": 15397
        }
       },
       "municipality": {
@@ -10565,9 +11084,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 794,
+        "p50": 1628,
+        "p90": 3901
        }
       },
       "municipality": {
@@ -10743,9 +11262,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 727,
+        "p50": 1485,
+        "p90": 2960
        }
       },
       "municipality": {
@@ -10921,9 +11440,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 618,
+        "p50": 745,
+        "p90": 2607
        }
       },
       "municipality": {
@@ -11277,9 +11796,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1333,
+        "p50": 3469,
+        "p90": 8004
        }
       },
       "municipality": {
@@ -11455,9 +11974,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1006,
+        "p50": 5167,
+        "p90": 15101
        }
       },
       "municipality": {
@@ -11633,9 +12152,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1234,
+        "p50": 4944,
+        "p90": 12050
        }
       },
       "municipality": {
@@ -11811,9 +12330,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 827,
+        "p50": 2546,
+        "p90": 6655
        }
       },
       "municipality": {
@@ -11989,9 +12508,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 2472,
+        "p50": 8140,
+        "p90": 21925
        }
       },
       "municipality": {
@@ -12167,9 +12686,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 2,
+        "p50": 3568,
+        "p90": 12276
        }
       },
       "municipality": {
@@ -12345,9 +12864,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 957,
+        "p50": 2491,
+        "p90": 6706
        }
       },
       "municipality": {
@@ -12523,9 +13042,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 3669,
+        "p50": 11141,
+        "p90": 27160
        }
       },
       "municipality": {
@@ -12701,9 +13220,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1,
+        "p50": 1499,
+        "p90": 3020
        }
       },
       "municipality": {
@@ -12881,7 +13400,7 @@
        "total": {
         "p10": 0,
         "p50": 0,
-        "p90": 0
+        "p90": 1140
        }
       },
       "municipality": {
@@ -13057,9 +13576,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 12735,
+        "p50": 34933,
+        "p90": 88036
        }
       },
       "municipality": {
@@ -13235,9 +13754,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 558,
+        "p50": 1694,
+        "p90": 3849
        }
       },
       "municipality": {
@@ -13413,9 +13932,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1539,
+        "p50": 4613,
+        "p90": 11040
        }
       },
       "municipality": {
@@ -13591,9 +14110,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1463,
+        "p50": 3545,
+        "p90": 9289
        }
       },
       "municipality": {
@@ -13769,9 +14288,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1133,
+        "p50": 2339,
+        "p90": 6749
        }
       },
       "municipality": {
@@ -14125,9 +14644,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 32873,
+        "p50": 96464,
+        "p90": 254865
        }
       },
       "municipality": {
@@ -14303,9 +14822,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 10707,
+        "p50": 28451,
+        "p90": 74314
        }
       },
       "municipality": {
@@ -14481,9 +15000,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 905,
+        "p50": 4655,
+        "p90": 14292
        }
       },
       "municipality": {
@@ -14659,9 +15178,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1430,
+        "p50": 1735,
+        "p90": 6046
        }
       },
       "municipality": {
@@ -14837,9 +15356,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 167,
+        "p50": 509,
+        "p90": 1490
        }
       },
       "municipality": {
@@ -15015,9 +15534,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 571,
+        "p50": 1753,
+        "p90": 4568
        }
       },
       "municipality": {
@@ -15305,9 +15824,9 @@
       },
       "one_time_five_year": {
        "county": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 205952,
+        "p50": 450828,
+        "p90": 900722
        },
        "municipality": {
         "p10": 0,
@@ -15373,9 +15892,9 @@
       },
       "one_time_five_year": {
        "county": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 205952,
+        "p50": 450828,
+        "p90": 900722
        },
        "municipality": {
         "p10": 0,
@@ -15513,10 +16032,15 @@
     },
     "one_time_five_year": {
      "county": {
+      "local_sales_tax_on_materials": {
+       "p10": 205952,
+       "p50": 450828,
+       "p90": 900722
+      },
       "total": {
-       "p10": 0,
-       "p50": 0,
-       "p90": 0
+       "p10": 205952,
+       "p50": 450828,
+       "p90": 900722
       }
      },
      "municipality": {
@@ -15551,9 +16075,9 @@
       }
      },
      "sum_across_levels_not_a_budget_result": {
-      "p10": 2407776,
-      "p50": 5275485,
-      "p90": 10477652
+      "p10": 2611391,
+      "p50": 5716873,
+      "p90": 11384559
      }
     },
     "sensitivities": {
@@ -15608,9 +16132,9 @@
       "label": "Aid at its average per resident and per pupil: school districts receive their average aid per pupil for each new pupil (as if aid grew with enrollment); county and municipal nets are unchanged, because their aid and the spending it pays for move together.",
       "one_time_five_year": {
        "county": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 205952,
+        "p50": 450828,
+        "p90": 900722
        },
        "municipality": {
         "p10": 0,
@@ -15680,9 +16204,9 @@
       "label": "Every resident and pupil counted as new to the place (share 1): the bound on costs, shown beside the default.",
       "one_time_five_year": {
        "county": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 205952,
+        "p50": 450828,
+        "p90": 900722
        },
        "municipality": {
         "p10": 0,
@@ -15753,9 +16277,9 @@
       "label": "Gross attribution and marginal cost together.",
       "one_time_five_year": {
        "county": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 205952,
+        "p50": 450828,
+        "p90": 900722
        },
        "municipality": {
         "p10": 0,
@@ -15825,9 +16349,9 @@
       "label": "Marginal cost: county and municipal costs from current spending on corrections, fire, courts, health, highways, parks, police and public welfare less its aid-funded share (no capital, no central administration); school costs at an assumed marginal share of the full cost per pupil; aid not counted.",
       "one_time_five_year": {
        "county": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 205952,
+        "p50": 450828,
+        "p90": 900722
        },
        "municipality": {
         "p10": 0,
@@ -15897,9 +16421,9 @@
       "label": "Multi-home buildings and ADUs valued at the county's ratio of new-home market value to single-family permit valuation times their construction value, instead of construction value alone.",
       "one_time_five_year": {
        "county": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 205952,
+        "p50": 450828,
+        "p90": 900722
        },
        "municipality": {
         "p10": 0,
@@ -15969,9 +16493,9 @@
       "label": "Persons and pupils per home reduced by the share of homes of the type that stand vacant (ACS PUMS).",
       "one_time_five_year": {
        "county": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 205952,
+        "p50": 450828,
+        "p90": 900722
        },
        "municipality": {
         "p10": 0,
@@ -16041,9 +16565,9 @@
       "label": "Transfer tax on multi-home buildings at the renter move rate instead of the owner rate: an upper bound, since a tenant moving out is not a sale.",
       "one_time_five_year": {
        "county": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 205952,
+        "p50": 450828,
+        "p90": 900722
        },
        "municipality": {
         "p10": 0,
@@ -16217,9 +16741,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 51867,
+        "p50": 117996,
+        "p90": 250671
        }
       },
       "municipality": {
@@ -16573,9 +17097,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 104971,
+        "p50": 244733,
+        "p90": 529866
        }
       },
       "municipality": {
@@ -16752,8 +17276,8 @@
       "county": {
        "total": {
         "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p50": 1,
+        "p90": 2454
        }
       },
       "municipality": {
@@ -16929,9 +17453,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 5640,
+        "p50": 13219,
+        "p90": 29051
        }
       },
       "municipality": {
@@ -17107,9 +17631,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 4197,
+        "p50": 11033,
+        "p90": 23672
        }
       },
       "municipality": {
@@ -17285,9 +17809,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 116407,
+        "p50": 275105,
+        "p90": 610853
        }
       },
       "municipality": {
@@ -17463,9 +17987,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 11040,
+        "p50": 23931,
+        "p90": 53398
        }
       },
       "municipality": {
@@ -17641,9 +18165,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 252602,
+        "p50": 586872,
+        "p90": 1305446
        }
       },
       "municipality": {
@@ -17819,9 +18343,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 83442,
+        "p50": 189998,
+        "p90": 431117
        }
       },
       "municipality": {
@@ -17997,9 +18521,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 136160,
+        "p50": 336052,
+        "p90": 748172
        }
       },
       "municipality": {
@@ -18176,8 +18700,8 @@
       "county": {
        "total": {
         "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p50": 337,
+        "p90": 952
        }
       },
       "municipality": {
@@ -18531,9 +19055,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 342347,
+        "p50": 531798,
+        "p90": 863679
        }
       },
       "municipality": {
@@ -18709,9 +19233,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 14012,
+        "p50": 34187,
+        "p90": 74460
        }
       },
       "municipality": {
@@ -18887,9 +19411,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 110431,
+        "p50": 263931,
+        "p90": 575342
        }
       },
       "municipality": {
@@ -19065,9 +19589,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 14527,
+        "p50": 30104,
+        "p90": 66171
        }
       },
       "municipality": {
@@ -19243,9 +19767,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 54861,
+        "p50": 126956,
+        "p90": 281078
        }
       },
       "municipality": {
@@ -19421,9 +19945,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 366883,
+        "p50": 855515,
+        "p90": 1821191
        }
       },
       "municipality": {
@@ -19599,9 +20123,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 35546,
+        "p50": 91601,
+        "p90": 195250
        }
       },
       "municipality": {
@@ -19777,9 +20301,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 186484,
+        "p50": 459693,
+        "p90": 1018548
        }
       },
       "municipality": {
@@ -19955,9 +20479,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 2419,
+        "p50": 5050,
+        "p90": 9871
        }
       },
       "municipality": {
@@ -20133,9 +20657,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 18445,
+        "p50": 43052,
+        "p90": 89608
        }
       },
       "municipality": {
@@ -20311,9 +20835,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 12022,
+        "p50": 27391,
+        "p90": 59071
        }
       },
       "municipality": {
@@ -20489,9 +21013,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 451596,
+        "p50": 1418944,
+        "p90": 4085565
        }
       },
       "municipality": {
@@ -20667,9 +21191,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 6124,
+        "p50": 12790,
+        "p90": 29246
        }
       },
       "municipality": {
@@ -20846,8 +21370,8 @@
       "county": {
        "total": {
         "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p50": 1,
+        "p90": 2439
        }
       },
       "municipality": {
@@ -21023,9 +21547,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 9711,
+        "p50": 20137,
+        "p90": 44247
        }
       },
       "municipality": {
@@ -21201,9 +21725,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 33725,
+        "p50": 78587,
+        "p90": 173829
        }
       },
       "municipality": {
@@ -21379,9 +21903,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 11076,
+        "p50": 27508,
+        "p90": 59066
        }
       },
       "municipality": {
@@ -21557,9 +22081,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 33193,
+        "p50": 82658,
+        "p90": 182953
        }
       },
       "municipality": {
@@ -21735,9 +22259,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 27150,
+        "p50": 62571,
+        "p90": 135332
        }
       },
       "municipality": {
@@ -21913,9 +22437,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 103206,
+        "p50": 247574,
+        "p90": 554805
        }
       },
       "municipality": {
@@ -22091,9 +22615,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 96492,
+        "p50": 231893,
+        "p90": 529648
        }
       },
       "municipality": {
@@ -22270,8 +22794,8 @@
       "county": {
        "total": {
         "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p50": 1,
+        "p90": 3673
        }
       },
       "municipality": {
@@ -22447,9 +22971,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 488,
+        "p50": 1487,
+        "p90": 3446
        }
       },
       "municipality": {
@@ -22625,9 +23149,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 259471,
+        "p50": 612892,
+        "p90": 1338683
        }
       },
       "municipality": {
@@ -22803,9 +23327,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 85256,
+        "p50": 201752,
+        "p90": 436339
        }
       },
       "municipality": {
@@ -22981,9 +23505,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 184248,
+        "p50": 468018,
+        "p90": 1043322
        }
       },
       "municipality": {
@@ -23159,9 +23683,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 39782,
+        "p50": 90363,
+        "p90": 200799
        }
       },
       "municipality": {
@@ -23337,9 +23861,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 465949,
+        "p50": 1114690,
+        "p90": 2399422
        }
       },
       "municipality": {
@@ -23515,9 +24039,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 30554,
+        "p50": 72086,
+        "p90": 166885
        }
       },
       "municipality": {
@@ -23693,9 +24217,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 46527,
+        "p50": 114540,
+        "p90": 256212
        }
       },
       "municipality": {
@@ -23871,9 +24395,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 10320,
+        "p50": 22605,
+        "p90": 51645
        }
       },
       "municipality": {
@@ -24049,9 +24573,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 200417,
+        "p50": 476341,
+        "p90": 1020342
        }
       },
       "municipality": {
@@ -24227,9 +24751,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 53885,
+        "p50": 130585,
+        "p90": 292744
        }
       },
       "municipality": {
@@ -24405,9 +24929,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 47607,
+        "p50": 111419,
+        "p90": 239519
        }
       },
       "municipality": {
@@ -24583,9 +25107,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 180112,
+        "p50": 442102,
+        "p90": 970765
        }
       },
       "municipality": {
@@ -24761,9 +25285,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 20074,
+        "p50": 46434,
+        "p90": 98488
        }
       },
       "municipality": {
@@ -24939,9 +25463,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 73442,
+        "p50": 174428,
+        "p90": 381818
        }
       },
       "municipality": {
@@ -25117,9 +25641,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 17195,
+        "p50": 40494,
+        "p90": 88407
        }
       },
       "municipality": {
@@ -25473,9 +25997,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 33243,
+        "p50": 78117,
+        "p90": 171839
        }
       },
       "municipality": {
@@ -25651,9 +26175,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 484701,
+        "p50": 1105710,
+        "p90": 2389678
        }
       },
       "municipality": {
@@ -25829,9 +26353,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 60679,
+        "p50": 140869,
+        "p90": 305694
        }
       },
       "municipality": {
@@ -26007,9 +26531,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 7369,
+        "p50": 17619,
+        "p90": 36649
        }
       },
       "municipality": {
@@ -26185,9 +26709,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 385940,
+        "p50": 861674,
+        "p90": 1813336
        }
       },
       "municipality": {
@@ -26363,9 +26887,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 151968,
+        "p50": 385108,
+        "p90": 907085
        }
       },
       "municipality": {
@@ -26541,9 +27065,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 24317,
+        "p50": 58409,
+        "p90": 133459
        }
       },
       "municipality": {
@@ -26719,9 +27243,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 514565,
+        "p50": 1192284,
+        "p90": 2532771
        }
       },
       "municipality": {
@@ -26898,8 +27422,8 @@
       "county": {
        "total": {
         "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p50": 1,
+        "p90": 2465
        }
       },
       "municipality": {
@@ -27253,9 +27777,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1969732,
+        "p50": 4677780,
+        "p90": 10224006
        }
       },
       "municipality": {
@@ -27431,9 +27955,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 108153,
+        "p50": 253103,
+        "p90": 547661
        }
       },
       "municipality": {
@@ -27609,9 +28133,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 153547,
+        "p50": 370703,
+        "p90": 773365
        }
       },
       "municipality": {
@@ -27787,9 +28311,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 42758,
+        "p50": 98801,
+        "p90": 213157
        }
       },
       "municipality": {
@@ -27965,9 +28489,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 51713,
+        "p50": 121630,
+        "p90": 263572
        }
       },
       "municipality": {
@@ -28144,8 +28668,8 @@
       "county": {
        "total": {
         "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p50": 1,
+        "p90": 3665
        }
       },
       "municipality": {
@@ -28321,9 +28845,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 3911235,
+        "p50": 6009231,
+        "p90": 9492831
        }
       },
       "municipality": {
@@ -28499,9 +29023,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 2274695,
+        "p50": 5215405,
+        "p90": 11769657
        }
       },
       "municipality": {
@@ -28677,9 +29201,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 113509,
+        "p50": 277811,
+        "p90": 639721
        }
       },
       "municipality": {
@@ -28855,9 +29379,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 24535,
+        "p50": 57770,
+        "p90": 124600
        }
       },
       "municipality": {
@@ -29033,9 +29557,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 3554,
+        "p50": 8466,
+        "p90": 18174
        }
       },
       "municipality": {
@@ -29211,9 +29735,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 6612,
+        "p50": 14611,
+        "p90": 30974
        }
       },
       "municipality": {
@@ -29503,9 +30027,9 @@
       },
       "one_time_five_year": {
        "county": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 28063560,
+        "p50": 35601477,
+        "p90": 48886652
        },
        "municipality": {
         "p10": 0,
@@ -29644,10 +30168,15 @@
     },
     "one_time_five_year": {
      "county": {
+      "local_sales_tax_on_materials": {
+       "p10": 28063560,
+       "p50": 35601477,
+       "p90": 48886652
+      },
       "total": {
-       "p10": 0,
-       "p50": 0,
-       "p90": 0
+       "p10": 28063560,
+       "p50": 35601477,
+       "p90": 48886652
       }
      },
      "municipality": {
@@ -29682,9 +30211,9 @@
       }
      },
      "sum_across_levels_not_a_budget_result": {
-      "p10": 360327199,
-      "p50": 458753180,
-      "p90": 628606522
+      "p10": 388239032,
+      "p50": 494379031,
+      "p90": 677621869
      }
     },
     "sensitivities": {
@@ -29739,9 +30268,9 @@
       "label": "Aid at its average per resident and per pupil: school districts receive their average aid per pupil for each new pupil (as if aid grew with enrollment); county and municipal nets are unchanged, because their aid and the spending it pays for move together.",
       "one_time_five_year": {
        "county": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 28063560,
+        "p50": 35601477,
+        "p90": 48886652
        },
        "municipality": {
         "p10": 0,
@@ -29811,9 +30340,9 @@
       "label": "Every resident and pupil counted as new to the place (share 1): the bound on costs, shown beside the default.",
       "one_time_five_year": {
        "county": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 28063560,
+        "p50": 35601477,
+        "p90": 48886652
        },
        "municipality": {
         "p10": 0,
@@ -29884,9 +30413,9 @@
       "label": "Gross attribution and marginal cost together.",
       "one_time_five_year": {
        "county": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 28063560,
+        "p50": 35601477,
+        "p90": 48886652
        },
        "municipality": {
         "p10": 0,
@@ -29956,9 +30485,9 @@
       "label": "Marginal cost: county and municipal costs from current spending on corrections, fire, courts, health, highways, parks, police and public welfare less its aid-funded share (no capital, no central administration); school costs at an assumed marginal share of the full cost per pupil; aid not counted.",
       "one_time_five_year": {
        "county": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 28063560,
+        "p50": 35601477,
+        "p90": 48886652
        },
        "municipality": {
         "p10": 0,
@@ -30028,9 +30557,9 @@
       "label": "Multi-home buildings and ADUs valued at the county's ratio of new-home market value to single-family permit valuation times their construction value, instead of construction value alone.",
       "one_time_five_year": {
        "county": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 28063560,
+        "p50": 35601477,
+        "p90": 48886652
        },
        "municipality": {
         "p10": 0,
@@ -30100,9 +30629,9 @@
       "label": "Persons and pupils per home reduced by the share of homes of the type that stand vacant (ACS PUMS).",
       "one_time_five_year": {
        "county": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 28063560,
+        "p50": 35601477,
+        "p90": 48886652
        },
        "municipality": {
         "p10": 0,
@@ -30172,9 +30701,9 @@
       "label": "Transfer tax on multi-home buildings at the renter move rate instead of the owner rate: an upper bound, since a tenant moving out is not a sale.",
       "one_time_five_year": {
        "county": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 28063560,
+        "p50": 35601477,
+        "p90": 48886652
        },
        "municipality": {
         "p10": 0,
@@ -30348,9 +30877,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 2459,
+        "p50": 8885,
+        "p90": 23631
        }
       },
       "municipality": {
@@ -30704,9 +31233,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 2843,
+        "p50": 11700,
+        "p90": 31298
        }
       },
       "municipality": {
@@ -31061,8 +31590,8 @@
       "county": {
        "total": {
         "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p50": 416,
+        "p90": 1210
        }
       },
       "municipality": {
@@ -31240,7 +31769,7 @@
        "total": {
         "p10": 0,
         "p50": 0,
-        "p90": 0
+        "p90": 1063
        }
       },
       "municipality": {
@@ -31416,9 +31945,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 7108,
+        "p50": 20776,
+        "p90": 53890
        }
       },
       "municipality": {
@@ -31594,9 +32123,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1,
+        "p50": 1809,
+        "p90": 3692
        }
       },
       "municipality": {
@@ -31772,9 +32301,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 12289,
+        "p50": 33953,
+        "p90": 94307
        }
       },
       "municipality": {
@@ -31950,9 +32479,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 4825,
+        "p50": 12738,
+        "p90": 34128
        }
       },
       "municipality": {
@@ -32128,9 +32657,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 9553,
+        "p50": 28529,
+        "p90": 78361
        }
       },
       "municipality": {
@@ -32662,9 +33191,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 10454,
+        "p50": 22829,
+        "p90": 49959
        }
       },
       "municipality": {
@@ -32840,9 +33369,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 767,
+        "p50": 2424,
+        "p90": 7811
        }
       },
       "municipality": {
@@ -33018,9 +33547,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 6451,
+        "p50": 18342,
+        "p90": 50811
        }
       },
       "municipality": {
@@ -33197,8 +33726,8 @@
       "county": {
        "total": {
         "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p50": 1,
+        "p90": 3665
        }
       },
       "municipality": {
@@ -33374,9 +33903,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 2,
+        "p50": 2907,
+        "p90": 8659
        }
       },
       "municipality": {
@@ -33552,9 +34081,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 23454,
+        "p50": 67229,
+        "p90": 184556
        }
       },
       "municipality": {
@@ -33730,9 +34259,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1136,
+        "p50": 4464,
+        "p90": 12542
        }
       },
       "municipality": {
@@ -33908,9 +34437,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 7815,
+        "p50": 24099,
+        "p90": 67612
        }
       },
       "municipality": {
@@ -34264,9 +34793,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 509,
+        "p50": 2120,
+        "p90": 5138
        }
       },
       "municipality": {
@@ -34443,8 +34972,8 @@
       "county": {
        "total": {
         "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p50": 932,
+        "p90": 2770
        }
       },
       "municipality": {
@@ -34620,9 +35149,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 17899,
+        "p50": 68339,
+        "p90": 225846
        }
       },
       "municipality": {
@@ -34799,8 +35328,8 @@
       "county": {
        "total": {
         "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p50": 1,
+        "p90": 1530
        }
       },
       "municipality": {
@@ -35155,8 +35684,8 @@
       "county": {
        "total": {
         "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p50": 1,
+        "p90": 2455
        }
       },
       "municipality": {
@@ -35332,9 +35861,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1303,
+        "p50": 5330,
+        "p90": 14499
        }
       },
       "municipality": {
@@ -35510,9 +36039,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1139,
+        "p50": 1408,
+        "p90": 4927
        }
       },
       "municipality": {
@@ -35688,9 +36217,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 2265,
+        "p50": 6343,
+        "p90": 16909
        }
       },
       "municipality": {
@@ -35866,9 +36395,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1,
+        "p50": 2513,
+        "p90": 9753
        }
       },
       "municipality": {
@@ -36044,9 +36573,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 5567,
+        "p50": 18369,
+        "p90": 50175
        }
       },
       "municipality": {
@@ -36222,9 +36751,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 4280,
+        "p50": 12331,
+        "p90": 34234
        }
       },
       "municipality": {
@@ -36580,7 +37109,7 @@
        "total": {
         "p10": 0,
         "p50": 0,
-        "p90": 0
+        "p90": 494
        }
       },
       "municipality": {
@@ -36756,9 +37285,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 12488,
+        "p50": 35254,
+        "p90": 95140
        }
       },
       "municipality": {
@@ -36934,9 +37463,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 3548,
+        "p50": 9854,
+        "p90": 27698
        }
       },
       "municipality": {
@@ -37112,9 +37641,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 8352,
+        "p50": 27979,
+        "p90": 74942
        }
       },
       "municipality": {
@@ -37290,9 +37819,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 2,
+        "p50": 3113,
+        "p90": 12252
        }
       },
       "municipality": {
@@ -37468,9 +37997,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 21821,
+        "p50": 59596,
+        "p90": 161378
        }
       },
       "municipality": {
@@ -37646,9 +38175,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 2483,
+        "p50": 6967,
+        "p90": 17489
        }
       },
       "municipality": {
@@ -37824,9 +38353,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1428,
+        "p50": 4545,
+        "p90": 11691
        }
       },
       "municipality": {
@@ -38002,9 +38531,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1,
+        "p50": 1737,
+        "p90": 5167
        }
       },
       "municipality": {
@@ -38180,9 +38709,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 10614,
+        "p50": 28986,
+        "p90": 82737
        }
       },
       "municipality": {
@@ -38358,9 +38887,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 3381,
+        "p50": 10778,
+        "p90": 30182
        }
       },
       "municipality": {
@@ -38536,9 +39065,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1361,
+        "p50": 5657,
+        "p90": 13634
        }
       },
       "municipality": {
@@ -38714,9 +39243,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 6218,
+        "p50": 17690,
+        "p90": 46519
        }
       },
       "municipality": {
@@ -38892,9 +39421,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1830,
+        "p50": 3841,
+        "p90": 9114
        }
       },
       "municipality": {
@@ -39070,9 +39599,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 3564,
+        "p50": 12656,
+        "p90": 32512
        }
       },
       "municipality": {
@@ -39248,9 +39777,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1,
+        "p50": 2568,
+        "p90": 9730
        }
       },
       "municipality": {
@@ -39604,9 +40133,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 2216,
+        "p50": 5708,
+        "p90": 15429
        }
       },
       "municipality": {
@@ -39782,9 +40311,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 18973,
+        "p50": 54096,
+        "p90": 142981
        }
       },
       "municipality": {
@@ -39960,9 +40489,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 4331,
+        "p50": 9014,
+        "p90": 26167
        }
       },
       "municipality": {
@@ -40138,9 +40667,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1,
+        "p50": 2188,
+        "p90": 2633
        }
       },
       "municipality": {
@@ -40316,9 +40845,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 15953,
+        "p50": 45306,
+        "p90": 121833
        }
       },
       "municipality": {
@@ -40494,9 +41023,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 4741,
+        "p50": 14166,
+        "p90": 41889
        }
       },
       "municipality": {
@@ -40672,9 +41201,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1370,
+        "p50": 3632,
+        "p90": 9076
        }
       },
       "municipality": {
@@ -40850,9 +41379,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 26512,
+        "p50": 76073,
+        "p90": 201706
        }
       },
       "municipality": {
@@ -41384,9 +41913,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 103991,
+        "p50": 302650,
+        "p90": 815013
        }
       },
       "municipality": {
@@ -41562,9 +42091,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 7477,
+        "p50": 22365,
+        "p90": 61186
        }
       },
       "municipality": {
@@ -41740,9 +42269,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 11519,
+        "p50": 33879,
+        "p90": 90187
        }
       },
       "municipality": {
@@ -41918,9 +42447,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 2226,
+        "p50": 6152,
+        "p90": 15933
        }
       },
       "municipality": {
@@ -42096,9 +42625,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 2152,
+        "p50": 6599,
+        "p90": 17223
        }
       },
       "municipality": {
@@ -42452,9 +42981,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 161632,
+        "p50": 352017,
+        "p90": 747278
        }
       },
       "municipality": {
@@ -42630,9 +43159,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 98075,
+        "p50": 276020,
+        "p90": 784420
        }
       },
       "municipality": {
@@ -42808,9 +43337,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 4242,
+        "p50": 12829,
+        "p90": 33878
        }
       },
       "municipality": {
@@ -42986,9 +43515,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 2288,
+        "p50": 2808,
+        "p90": 9806
        }
       },
       "municipality": {
@@ -43164,9 +43693,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 355,
+        "p50": 747,
+        "p90": 2154
        }
       },
       "municipality": {
@@ -43342,9 +43871,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1,
+        "p50": 1084,
+        "p90": 2200
        }
       },
       "municipality": {
@@ -43639,9 +44168,9 @@
       },
       "one_time_five_year": {
        "county": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1103220,
+        "p50": 2137496,
+        "p90": 4340285
        },
        "municipality": {
         "p10": -2752348362,
@@ -43707,9 +44236,9 @@
       },
       "one_time_five_year": {
        "county": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1103220,
+        "p50": 2137496,
+        "p90": 4340285
        },
        "municipality": {
         "p10": -2752348362,
@@ -43847,10 +44376,15 @@
     },
     "one_time_five_year": {
      "county": {
+      "local_sales_tax_on_materials": {
+       "p10": 1103220,
+       "p50": 2137496,
+       "p90": 4340285
+      },
       "total": {
-       "p10": 0,
-       "p50": 0,
-       "p90": 0
+       "p10": 1103220,
+       "p50": 2137496,
+       "p90": 4340285
       }
      },
      "municipality": {
@@ -43890,9 +44424,9 @@
       }
      },
      "sum_across_levels_not_a_budget_result": {
-      "p10": -2703383918,
-      "p50": -1974918914,
-      "p90": -1581239027
+      "p10": -2698945463,
+      "p50": -1972778779,
+      "p90": -1580206909
      }
     },
     "sensitivities": {
@@ -43947,9 +44481,9 @@
       "label": "Aid at its average per resident and per pupil: school districts receive their average aid per pupil for each new pupil (as if aid grew with enrollment); county and municipal nets are unchanged, because their aid and the spending it pays for move together.",
       "one_time_five_year": {
        "county": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1103220,
+        "p50": 2137496,
+        "p90": 4340285
        },
        "municipality": {
         "p10": -2752348362,
@@ -44019,9 +44553,9 @@
       "label": "Every resident and pupil counted as new to the place (share 1): the bound on costs, shown beside the default.",
       "one_time_five_year": {
        "county": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1103220,
+        "p50": 2137496,
+        "p90": 4340285
        },
        "municipality": {
         "p10": -2752348362,
@@ -44092,9 +44626,9 @@
       "label": "Gross attribution and marginal cost together.",
       "one_time_five_year": {
        "county": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1103220,
+        "p50": 2137496,
+        "p90": 4340285
        },
        "municipality": {
         "p10": -2752348362,
@@ -44164,9 +44698,9 @@
       "label": "Marginal cost: county and municipal costs from current spending on corrections, fire, courts, health, highways, parks, police and public welfare less its aid-funded share (no capital, no central administration); school costs at an assumed marginal share of the full cost per pupil; aid not counted.",
       "one_time_five_year": {
        "county": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1103220,
+        "p50": 2137496,
+        "p90": 4340285
        },
        "municipality": {
         "p10": -2752348362,
@@ -44236,9 +44770,9 @@
       "label": "Multi-home buildings and ADUs valued at the county's ratio of new-home market value to single-family permit valuation times their construction value, instead of construction value alone.",
       "one_time_five_year": {
        "county": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1103220,
+        "p50": 2137496,
+        "p90": 4340285
        },
        "municipality": {
         "p10": -2752348362,
@@ -44308,9 +44842,9 @@
       "label": "Persons and pupils per home reduced by the share of homes of the type that stand vacant (ACS PUMS).",
       "one_time_five_year": {
        "county": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1103220,
+        "p50": 2137496,
+        "p90": 4340285
        },
        "municipality": {
         "p10": -2752348362,
@@ -44380,9 +44914,9 @@
       "label": "Transfer tax on multi-home buildings at the renter move rate instead of the owner rate: an upper bound, since a tenant moving out is not a sale.",
       "one_time_five_year": {
        "county": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1103220,
+        "p50": 2137496,
+        "p90": 4340285
        },
        "municipality": {
         "p10": -2752348362,
@@ -44556,9 +45090,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 883,
+        "p50": 3726,
+        "p90": 8285
        }
       },
       "municipality": {
@@ -44735,8 +45269,8 @@
       "county": {
        "total": {
         "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p50": 733,
+        "p90": 2098
        }
       },
       "municipality": {
@@ -44912,9 +45446,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 2,
+        "p50": 2826,
+        "p90": 7129
        }
       },
       "municipality": {
@@ -45091,8 +45625,8 @@
       "county": {
        "total": {
         "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p50": 696,
+        "p90": 1439
        }
       },
       "municipality": {
@@ -45268,9 +45802,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 375,
+        "p50": 1263,
+        "p90": 2509
        }
       },
       "municipality": {
@@ -45446,9 +45980,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 623,
+        "p50": 1573,
+        "p90": 3148
        }
       },
       "municipality": {
@@ -45624,9 +46158,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 2759,
+        "p50": 5843,
+        "p90": 10631
        }
       },
       "municipality": {
@@ -45802,9 +46336,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1028,
+        "p50": 5406,
+        "p90": 12215
        }
       },
       "municipality": {
@@ -45980,9 +46514,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 19183,
+        "p50": 34596,
+        "p90": 58791
        }
       },
       "municipality": {
@@ -46158,9 +46692,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 11662,
+        "p50": 22625,
+        "p90": 38497
        }
       },
       "municipality": {
@@ -46336,9 +46870,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 11511,
+        "p50": 23856,
+        "p90": 40111
        }
       },
       "municipality": {
@@ -46514,9 +47048,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 17078,
+        "p50": 35374,
+        "p90": 71246
        }
       },
       "municipality": {
@@ -46693,8 +47227,8 @@
       "county": {
        "total": {
         "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p50": 693,
+        "p90": 1450
        }
       },
       "municipality": {
@@ -46870,9 +47404,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 2958,
+        "p50": 8684,
+        "p90": 17401
        }
       },
       "municipality": {
@@ -47048,9 +47582,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 3426,
+        "p50": 7109,
+        "p90": 12457
        }
       },
       "municipality": {
@@ -47226,9 +47760,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 10345,
+        "p50": 20503,
+        "p90": 34651
        }
       },
       "municipality": {
@@ -47404,9 +47938,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1024,
+        "p50": 4291,
+        "p90": 8565
        }
       },
       "municipality": {
@@ -47583,8 +48117,8 @@
       "county": {
        "total": {
         "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p50": 763,
+        "p90": 3525
        }
       },
       "municipality": {
@@ -47760,9 +48294,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 13339,
+        "p50": 29573,
+        "p90": 53447
        }
       },
       "municipality": {
@@ -47938,9 +48472,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 327,
+        "p50": 1732,
+        "p90": 4096
        }
       },
       "municipality": {
@@ -48116,9 +48650,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 15360,
+        "p50": 40688,
+        "p90": 74589
        }
       },
       "municipality": {
@@ -48294,9 +48828,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1394,
+        "p50": 3580,
+        "p90": 6379
        }
       },
       "municipality": {
@@ -48472,9 +49006,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 856,
+        "p50": 3511,
+        "p90": 7431
        }
       },
       "municipality": {
@@ -48650,9 +49184,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 777,
+        "p50": 3276,
+        "p90": 7551
        }
       },
       "municipality": {
@@ -48828,9 +49362,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 931,
+        "p50": 4337,
+        "p90": 10418
        }
       },
       "municipality": {
@@ -49006,9 +49540,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 888,
+        "p50": 2203,
+        "p90": 4084
        }
       },
       "municipality": {
@@ -49184,9 +49718,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1,
+        "p50": 1423,
+        "p90": 3628
        }
       },
       "municipality": {
@@ -49362,9 +49896,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 689,
+        "p50": 2060,
+        "p90": 3622
        }
       },
       "municipality": {
@@ -49540,9 +50074,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 5511,
+        "p50": 11399,
+        "p90": 20168
        }
       },
       "municipality": {
@@ -49718,9 +50252,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1767,
+        "p50": 3968,
+        "p90": 7182
        }
       },
       "municipality": {
@@ -49896,9 +50430,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 5781,
+        "p50": 13310,
+        "p90": 23730
        }
       },
       "municipality": {
@@ -50074,9 +50608,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 715,
+        "p50": 3528,
+        "p90": 7736
        }
       },
       "municipality": {
@@ -50252,9 +50786,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 16398,
+        "p50": 32731,
+        "p90": 57196
        }
       },
       "municipality": {
@@ -50430,9 +50964,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1771,
+        "p50": 4950,
+        "p90": 9472
        }
       },
       "municipality": {
@@ -50608,9 +51142,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 3157,
+        "p50": 8679,
+        "p90": 17386
        }
       },
       "municipality": {
@@ -50786,9 +51320,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 3953,
+        "p50": 8105,
+        "p90": 14893
        }
       },
       "municipality": {
@@ -50964,9 +51498,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 16693,
+        "p50": 37884,
+        "p90": 67820
        }
       },
       "municipality": {
@@ -51142,9 +51676,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1399,
+        "p50": 5999,
+        "p90": 13087
        }
       },
       "municipality": {
@@ -51320,9 +51854,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 2590,
+        "p50": 8265,
+        "p90": 16548
        }
       },
       "municipality": {
@@ -51498,9 +52032,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1724,
+        "p50": 5337,
+        "p90": 10919
        }
       },
       "municipality": {
@@ -51676,9 +52210,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1737,
+        "p50": 5180,
+        "p90": 9822
        }
       },
       "municipality": {
@@ -51854,9 +52388,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 7885,
+        "p50": 19293,
+        "p90": 35136
        }
       },
       "municipality": {
@@ -52032,9 +52566,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 7497,
+        "p50": 17690,
+        "p90": 31455
        }
       },
       "municipality": {
@@ -52210,9 +52744,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 2434,
+        "p50": 5510,
+        "p90": 10693
        }
       },
       "municipality": {
@@ -52388,9 +52922,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 4256,
+        "p50": 10656,
+        "p90": 19507
        }
       },
       "municipality": {
@@ -52566,9 +53100,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 16204,
+        "p50": 31768,
+        "p90": 54836
        }
       },
       "municipality": {
@@ -52744,9 +53278,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 7715,
+        "p50": 14300,
+        "p90": 24848
        }
       },
       "municipality": {
@@ -52922,9 +53456,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 6937,
+        "p50": 19214,
+        "p90": 36836
        }
       },
       "municipality": {
@@ -53100,9 +53634,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 3122,
+        "p50": 7002,
+        "p90": 12507
        }
       },
       "municipality": {
@@ -53278,9 +53812,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 4839,
+        "p50": 10081,
+        "p90": 17424
        }
       },
       "municipality": {
@@ -53456,9 +53990,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 4159,
+        "p50": 9311,
+        "p90": 16831
        }
       },
       "municipality": {
@@ -53812,9 +54346,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 12632,
+        "p50": 26454,
+        "p90": 45771
        }
       },
       "municipality": {
@@ -53990,9 +54524,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1733,
+        "p50": 8215,
+        "p90": 19523
        }
       },
       "municipality": {
@@ -54168,9 +54702,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 13077,
+        "p50": 30183,
+        "p90": 53805
        }
       },
       "municipality": {
@@ -54346,9 +54880,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 10486,
+        "p50": 19990,
+        "p90": 34926
        }
       },
       "municipality": {
@@ -54524,9 +55058,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 3010,
+        "p50": 11009,
+        "p90": 24094
        }
       },
       "municipality": {
@@ -54702,9 +55236,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 532,
+        "p50": 4421,
+        "p90": 12909
        }
       },
       "municipality": {
@@ -54880,9 +55414,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 2448,
+        "p50": 6909,
+        "p90": 13579
        }
       },
       "municipality": {
@@ -55058,9 +55592,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 13004,
+        "p50": 32835,
+        "p90": 59790
        }
       },
       "municipality": {
@@ -55236,9 +55770,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 691,
+        "p50": 2973,
+        "p90": 7804
        }
       },
       "municipality": {
@@ -55414,9 +55948,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1,
+        "p50": 1038,
+        "p90": 2191
        }
       },
       "municipality": {
@@ -55592,9 +56126,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 22356,
+        "p50": 48422,
+        "p90": 92558
        }
       },
       "municipality": {
@@ -55770,9 +56304,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 5336,
+        "p50": 10892,
+        "p90": 18881
        }
       },
       "municipality": {
@@ -55948,9 +56482,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 13614,
+        "p50": 26349,
+        "p90": 45978
        }
       },
       "municipality": {
@@ -56126,9 +56660,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 5345,
+        "p50": 12351,
+        "p90": 22697
        }
       },
       "municipality": {
@@ -56304,9 +56838,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1988,
+        "p50": 5729,
+        "p90": 11038
        }
       },
       "municipality": {
@@ -56482,9 +57016,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1,
+        "p50": 2117,
+        "p90": 5378
        }
       },
       "municipality": {
@@ -56660,9 +57194,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 41598,
+        "p50": 86908,
+        "p90": 154591
        }
       },
       "municipality": {
@@ -56838,9 +57372,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 23541,
+        "p50": 50641,
+        "p90": 89950
        }
       },
       "municipality": {
@@ -57016,9 +57550,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 3892,
+        "p50": 17167,
+        "p90": 37206
        }
       },
       "municipality": {
@@ -57194,9 +57728,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 4917,
+        "p50": 10025,
+        "p90": 17539
        }
       },
       "municipality": {
@@ -57372,9 +57906,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 2993,
+        "p50": 5942,
+        "p90": 11870
        }
       },
       "municipality": {
@@ -57550,9 +58084,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 2194,
+        "p50": 5389,
+        "p90": 9911
        }
       },
       "municipality": {
@@ -57840,9 +58374,9 @@
       },
       "one_time_five_year": {
        "county": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 465228,
+        "p50": 1026387,
+        "p90": 1803282
        },
        "municipality": {
         "p10": 0,
@@ -57908,9 +58442,9 @@
       },
       "one_time_five_year": {
        "county": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 465228,
+        "p50": 1026387,
+        "p90": 1803282
        },
        "municipality": {
         "p10": 0,
@@ -58048,10 +58582,15 @@
     },
     "one_time_five_year": {
      "county": {
+      "local_sales_tax_on_materials": {
+       "p10": 465228,
+       "p50": 1026387,
+       "p90": 1803282
+      },
       "total": {
-       "p10": 0,
-       "p50": 0,
-       "p90": 0
+       "p10": 465228,
+       "p50": 1026387,
+       "p90": 1803282
       }
      },
      "municipality": {
@@ -58086,9 +58625,9 @@
       }
      },
      "sum_across_levels_not_a_budget_result": {
-      "p10": 3092781,
-      "p50": 6798119,
-      "p90": 11909781
+      "p10": 3536593,
+      "p50": 7835782,
+      "p90": 13713116
      }
     },
     "sensitivities": {
@@ -58143,9 +58682,9 @@
       "label": "Aid at its average per resident and per pupil: school districts receive their average aid per pupil for each new pupil (as if aid grew with enrollment); county and municipal nets are unchanged, because their aid and the spending it pays for move together.",
       "one_time_five_year": {
        "county": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 465228,
+        "p50": 1026387,
+        "p90": 1803282
        },
        "municipality": {
         "p10": 0,
@@ -58215,9 +58754,9 @@
       "label": "Every resident and pupil counted as new to the place (share 1): the bound on costs, shown beside the default.",
       "one_time_five_year": {
        "county": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 465228,
+        "p50": 1026387,
+        "p90": 1803282
        },
        "municipality": {
         "p10": 0,
@@ -58288,9 +58827,9 @@
       "label": "Gross attribution and marginal cost together.",
       "one_time_five_year": {
        "county": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 465228,
+        "p50": 1026387,
+        "p90": 1803282
        },
        "municipality": {
         "p10": 0,
@@ -58360,9 +58899,9 @@
       "label": "Marginal cost: county and municipal costs from current spending on corrections, fire, courts, health, highways, parks, police and public welfare less its aid-funded share (no capital, no central administration); school costs at an assumed marginal share of the full cost per pupil; aid not counted.",
       "one_time_five_year": {
        "county": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 465228,
+        "p50": 1026387,
+        "p90": 1803282
        },
        "municipality": {
         "p10": 0,
@@ -58432,9 +58971,9 @@
       "label": "Multi-home buildings and ADUs valued at the county's ratio of new-home market value to single-family permit valuation times their construction value, instead of construction value alone.",
       "one_time_five_year": {
        "county": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 465228,
+        "p50": 1026387,
+        "p90": 1803282
        },
        "municipality": {
         "p10": 0,
@@ -58504,9 +59043,9 @@
       "label": "Persons and pupils per home reduced by the share of homes of the type that stand vacant (ACS PUMS).",
       "one_time_five_year": {
        "county": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 465228,
+        "p50": 1026387,
+        "p90": 1803282
        },
        "municipality": {
         "p10": 0,
@@ -58576,9 +59115,9 @@
       "label": "Transfer tax on multi-home buildings at the renter move rate instead of the owner rate: an upper bound, since a tenant moving out is not a sale.",
       "one_time_five_year": {
        "county": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 465228,
+        "p50": 1026387,
+        "p90": 1803282
        },
        "municipality": {
         "p10": 0,
@@ -58752,9 +59291,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1234,
+        "p50": 3831,
+        "p90": 12426
        }
       },
       "municipality": {
@@ -59108,9 +59647,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 2,
+        "p50": 2864,
+        "p90": 5723
        }
       },
       "municipality": {
@@ -59820,9 +60359,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1854,
+        "p50": 7411,
+        "p90": 25311
        }
       },
       "municipality": {
@@ -60176,9 +60715,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1117,
+        "p50": 3854,
+        "p90": 13436
        }
       },
       "municipality": {
@@ -60356,7 +60895,7 @@
        "total": {
         "p10": 0,
         "p50": 0,
-        "p90": 0
+        "p90": 817
        }
       },
       "municipality": {
@@ -60532,9 +61071,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1229,
+        "p50": 6338,
+        "p90": 18090
        }
       },
       "municipality": {
@@ -61066,9 +61605,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 891,
+        "p50": 2851,
+        "p90": 7579
        }
       },
       "municipality": {
@@ -61422,9 +61961,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 658,
+        "p50": 2627,
+        "p90": 8690
        }
       },
       "municipality": {
@@ -61956,9 +62495,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 7355,
+        "p50": 25740,
+        "p90": 83942
        }
       },
       "municipality": {
@@ -62134,9 +62673,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1,
+        "p50": 1193,
+        "p90": 3606
        }
       },
       "municipality": {
@@ -62312,9 +62851,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1,
+        "p50": 1660,
+        "p90": 4902
        }
       },
       "municipality": {
@@ -62669,8 +63208,8 @@
       "county": {
        "total": {
         "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p50": 517,
+        "p90": 1035
        }
       },
       "municipality": {
@@ -63024,9 +63563,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1290,
+        "p50": 6869,
+        "p90": 31328
        }
       },
       "municipality": {
@@ -64093,8 +64632,8 @@
       "county": {
        "total": {
         "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p50": 813,
+        "p90": 3003
        }
       },
       "municipality": {
@@ -64271,8 +64810,8 @@
       "county": {
        "total": {
         "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p50": 1,
+        "p90": 2459
        }
       },
       "municipality": {
@@ -64448,9 +64987,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1,
+        "p50": 1145,
+        "p90": 2460
        }
       },
       "municipality": {
@@ -65695,8 +66234,8 @@
       "county": {
        "total": {
         "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p50": 1,
+        "p90": 3036
        }
       },
       "municipality": {
@@ -65872,9 +66411,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 541,
+        "p50": 2821,
+        "p90": 9111
        }
       },
       "municipality": {
@@ -66050,9 +66589,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1,
+        "p50": 1323,
+        "p90": 4135
        }
       },
       "municipality": {
@@ -66584,9 +67123,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1,
+        "p50": 2137,
+        "p90": 4241
        }
       },
       "municipality": {
@@ -66763,8 +67302,8 @@
       "county": {
        "total": {
         "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p50": 865,
+        "p90": 2606
        }
       },
       "municipality": {
@@ -66942,7 +67481,7 @@
        "total": {
         "p10": 0,
         "p50": 0,
-        "p90": 0
+        "p90": 1370
        }
       },
       "municipality": {
@@ -68009,8 +68548,8 @@
       "county": {
        "total": {
         "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p50": 1,
+        "p90": 2230
        }
       },
       "municipality": {
@@ -68186,9 +68725,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1732,
+        "p50": 3665,
+        "p90": 13903
        }
       },
       "municipality": {
@@ -68720,9 +69259,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 2633,
+        "p50": 9061,
+        "p90": 30292
        }
       },
       "municipality": {
@@ -68898,9 +69437,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 2500,
+        "p50": 8743,
+        "p90": 30980
        }
       },
       "municipality": {
@@ -69077,8 +69616,8 @@
       "county": {
        "total": {
         "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p50": 734,
+        "p90": 3486
        }
       },
       "municipality": {
@@ -69254,9 +69793,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 3978,
+        "p50": 13861,
+        "p90": 45681
        }
       },
       "municipality": {
@@ -69788,9 +70327,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 11182,
+        "p50": 40788,
+        "p90": 128520
        }
       },
       "municipality": {
@@ -69966,9 +70505,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 2207,
+        "p50": 7715,
+        "p90": 26990
        }
       },
       "municipality": {
@@ -70144,9 +70683,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1362,
+        "p50": 6582,
+        "p90": 20965
        }
       },
       "municipality": {
@@ -70856,9 +71395,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 25970,
+        "p50": 79687,
+        "p90": 221017
        }
       },
       "municipality": {
@@ -71035,8 +71574,8 @@
       "county": {
        "total": {
         "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p50": 1,
+        "p90": 1740
        }
       },
       "municipality": {
@@ -71212,9 +71751,9 @@
      "one_time_five_year": {
       "county": {
        "total": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 1,
+        "p50": 1409,
+        "p90": 3155
        }
       },
       "municipality": {
@@ -71570,7 +72109,7 @@
        "total": {
         "p10": 0,
         "p50": 0,
-        "p90": 0
+        "p90": 716
        }
       },
       "municipality": {
@@ -72038,9 +72577,9 @@
       },
       "one_time_five_year": {
        "county": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 102173,
+        "p50": 284205,
+        "p90": 749759
        },
        "municipality": {
         "p10": 0,
@@ -72106,9 +72645,9 @@
       },
       "one_time_five_year": {
        "county": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 102173,
+        "p50": 284205,
+        "p90": 749759
        },
        "municipality": {
         "p10": 0,
@@ -72246,10 +72785,15 @@
     },
     "one_time_five_year": {
      "county": {
+      "local_sales_tax_on_materials": {
+       "p10": 102173,
+       "p50": 284205,
+       "p90": 749759
+      },
       "total": {
-       "p10": 0,
-       "p50": 0,
-       "p90": 0
+       "p10": 102173,
+       "p50": 284205,
+       "p90": 749759
       }
      },
      "municipality": {
@@ -72284,9 +72828,9 @@
       }
      },
      "sum_across_levels_not_a_budget_result": {
-      "p10": 1488920,
-      "p50": 4167796,
-      "p90": 10931145
+      "p10": 1588041,
+      "p50": 4452080,
+      "p90": 11699873
      }
     },
     "sensitivities": {
@@ -72341,9 +72885,9 @@
       "label": "Aid at its average per resident and per pupil: school districts receive their average aid per pupil for each new pupil (as if aid grew with enrollment); county and municipal nets are unchanged, because their aid and the spending it pays for move together.",
       "one_time_five_year": {
        "county": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 102173,
+        "p50": 284205,
+        "p90": 749759
        },
        "municipality": {
         "p10": 0,
@@ -72413,9 +72957,9 @@
       "label": "Every resident and pupil counted as new to the place (share 1): the bound on costs, shown beside the default.",
       "one_time_five_year": {
        "county": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 102173,
+        "p50": 284205,
+        "p90": 749759
        },
        "municipality": {
         "p10": 0,
@@ -72486,9 +73030,9 @@
       "label": "Gross attribution and marginal cost together.",
       "one_time_five_year": {
        "county": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 102173,
+        "p50": 284205,
+        "p90": 749759
        },
        "municipality": {
         "p10": 0,
@@ -72558,9 +73102,9 @@
       "label": "Marginal cost: county and municipal costs from current spending on corrections, fire, courts, health, highways, parks, police and public welfare less its aid-funded share (no capital, no central administration); school costs at an assumed marginal share of the full cost per pupil; aid not counted.",
       "one_time_five_year": {
        "county": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 102173,
+        "p50": 284205,
+        "p90": 749759
        },
        "municipality": {
         "p10": 0,
@@ -72630,9 +73174,9 @@
       "label": "Multi-home buildings and ADUs valued at the county's ratio of new-home market value to single-family permit valuation times their construction value, instead of construction value alone.",
       "one_time_five_year": {
        "county": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 102173,
+        "p50": 284205,
+        "p90": 749759
        },
        "municipality": {
         "p10": 0,
@@ -72702,9 +73246,9 @@
       "label": "Persons and pupils per home reduced by the share of homes of the type that stand vacant (ACS PUMS).",
       "one_time_five_year": {
        "county": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 102173,
+        "p50": 284205,
+        "p90": 749759
        },
        "municipality": {
         "p10": 0,
@@ -72774,9 +73318,9 @@
       "label": "Transfer tax on multi-home buildings at the renter move rate instead of the owner rate: an upper bound, since a tenant moving out is not a sale.",
       "one_time_five_year": {
        "county": {
-        "p10": 0,
-        "p50": 0,
-        "p90": 0
+        "p10": 102173,
+        "p50": 284205,
+        "p90": 749759
        },
        "municipality": {
         "p10": 0,
@@ -86442,6 +86986,11 @@
     },
     "one_time_five_year": {
      "county": {
+      "local_sales_tax_on_materials": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      },
       "total": {
        "p10": 0,
        "p50": 0,
@@ -86999,12 +87548,21 @@
  "state_fips": "40",
  "state_name": "Oklahoma",
  "state_tax_lines": {
+  "municipality/local_sales_tax_on_materials": {
+   "label": "City sales tax on materials",
+   "level": "municipality",
+   "status": "not worked out",
+   "why": "City sales tax rates are published for each city, but the run does not say which city or unincorporated area a new home is in, so city sales tax on materials is not counted; each county's own sales tax is."
+  },
   "state/realty_transfer_tax_on_resales": {
    "label": "Realty transfer tax on resales",
    "level": "state",
    "status": "not worked out",
    "why": "Oklahoma's tax on deeds is not read from an official source the project may use (the Oklahoma State Courts Network refuses automated access, the Legislature's site could not be reached, and the Tax Commission pages read do not state a rate), so transfer tax on resales is not counted."
   }
+ },
+ "tax_line_notes": {
+  "state/income_tax_on_construction_wages": "Uses the latest schedule the Oklahoma Tax Commission publishes (2025); any later rate change is not counted."
  },
  "what": "Public revenue and service costs that the homes in each published run would bring, by level of government, statewide and by county, P10, P50 and P90 (dollars). Supporting insight: homes are the headline."
 }

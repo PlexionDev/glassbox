@@ -18,7 +18,7 @@ def load(rule) -> None:
     rule("f5_lever_shards", "app/public/bundles/pa/levers_blocks/*", ADDED, "D-387, D-406", "The F5 lever file's per-run blocks, in shards under 5 MB")
     rule("f5_fiscal_district_files", "app/public/bundles/pa/fiscal_districts/*", ADDED, "D-402", "District public budgets, one file per scenario")
     rule("f5_nh_fiscal", "app/public/bundles/nh/fiscal.json", ADDED, "D-404, D-406, D-416", "New Hampshire public budgets from Census and ACS inputs; every benchmark and the statutory transfer tax on the state line (D-416)")
-    rule("f5_ok_fiscal", "app/public/bundles/ok/fiscal.json", ADDED, "D-416", "Oklahoma public budgets from Census and ACS inputs, its published run and the Tax Commission's published rates")
+    rule("f5_ok_fiscal", "app/public/bundles/ok/fiscal.json", ADDED, "D-416, D-417", "Oklahoma public budgets from Census and ACS inputs, its published run and the Tax Commission's published rates")
     rule("f5_places", "app/public/bundles/pa/places/*", ADDED, "D-370", "Place data bundles")
     rule("removed", "*", r"^/\(file removed\)$", "D-406", "File no longer published")
 
@@ -32,6 +32,7 @@ def load(rule) -> None:
     rule("combos", "app/public/bundles/pa/combos.json", r".", "D-367, D-405, D-406", "Combined bills rebuilt (HB 2185 on its 602(d) tiers)")
 
     # --- budgets
+    rule("fiscal_ks_county_sales", "app/public/bundles/ks/fiscal.json", r"one_time_five_year/county|/parameters/|sum_across_levels", "D-417", "Kansas county sales tax on materials from Publication KS-1700 (county one-time amounts, their sums and the parameter rows)")
     rule("fiscal_in_ks", "app/public/bundles/[ik][ns]/fiscal.json", r".", "D-402, D-406", "Indiana and Kansas budgets read the run their answers show")
     rule("fiscal_pa", "app/public/bundles/pa/fiscal.json", r".", "D-402, D-405, D-406", "Pennsylvania budgets on the regenerated runs (Westmoreland flood share, HB 2185)")
 

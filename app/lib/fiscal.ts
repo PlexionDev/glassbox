@@ -41,6 +41,8 @@ export interface FiscalBundle {
    *  text) or its rate is not read, with the one-line reason, keyed "<level>/<line>". Absent for a state with neither
    *  (Pennsylvania, Kansas). */
   state_tax_lines?: Record<string, StateTaxLine>;
+  /** D-417: a plain note shown beside a counted tax line, keyed "<level>/<line>" (Oklahoma's income tax schedule) */
+  tax_line_notes?: Record<string, string>;
 }
 export interface StateTaxLine { label: string; level?: LevelId; status: "levies none" | "not worked out"; why: string; source?: string; citation?: string }
 
@@ -165,7 +167,7 @@ export const unavailableWhy = (_policy: string): string => `${NA} for this polic
 export type Cell = { fig: FCite } | { text: string };
 export interface LevelRow { level: LevelId; label: string; revenue: Cell; costs: Cell; net: Cell }
 export interface Reading { id: "net_new" | "gross"; label: string; plain: string; isDefault: boolean; note: string | null; rows: LevelRow[] }
-export interface LineRow { level: LevelId; kind: "one_time" | "revenue" | "costs"; label: string; cell: Cell }
+export interface LineRow { level: LevelId; kind: "one_time" | "revenue" | "costs"; label: string; cell: Cell; note?: string }
 export interface SensRow { id: string; name: string; label: string; ptr: string; rows: { level: LevelId; label: string; revenue: Cell; costs: Cell }[] }
 export interface FiscalView {
   ok: true; scenario: string; scenarioLabel: string; area: "state" | "county" | "district"; name: string; base: string;
@@ -268,7 +270,8 @@ export function fiscalView(b: FiscalBundle | null, policy: string, geo: { kind: 
     if (!c && t) return { level: x.level, kind: x.kind, label: x.label, cell: { text: taxText(t) } };
     if (!c && x.level === "county" && x.key === "local_sales_tax_on_materials" && !has(b, `${sp}/state/${block}/municipality/local_sales_tax_on_materials`)) return { level: x.level, kind: x.kind, label: x.label, cell: { text: `${NA} (no local sales tax rate recorded)` } };
     // item 15: a state with recorded rates but none for this tax (Kansas levies no real estate transfer tax read here)
-    return { level: x.level, kind: x.kind, label: x.label, cell: c ? { fig: c } : { text: x.rate && noRates ? `${NA} (no published tax rate recorded)` : x.rate ? "not counted (no rate is recorded for this tax in this state)" : NA } };
+    const note = b.tax_line_notes?.[`${x.level}/${x.key}`];
+    return { level: x.level, kind: x.kind, label: x.label, ...(c && note ? { note } : {}), cell: c ? { fig: c } : { text: x.rate && noRates ? `${NA} (no published tax rate recorded)` : x.rate ? "not counted (no rate is recorded for this tax in this state)" : NA } };
   }).filter((x): x is LineRow => !!x);
   const sensitivities: SensRow[] = SENSITIVITIES.filter((x) => has(b, `${sp}/state/sensitivities/${x.id}`)).map((x) => {
     const p = `${sp}/state/sensitivities/${x.id}`;

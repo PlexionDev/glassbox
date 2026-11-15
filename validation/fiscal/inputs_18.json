@@ -13801,7 +13801,7 @@
    "local_income_tax": "Indiana's county local income tax rates are published by the Department of Revenue, whose site's terms allow personal use only, so the county local income tax on construction wages is not counted.",
    "personal_income_tax": "Indiana's income tax rate for the model's years is not read, because the Department of Revenue site's terms allow personal use only and the General Assembly's code site refuses automated access, so income tax on construction wages is not counted.",
    "realty_transfer_tax_state": "Whether Indiana taxes real estate transfers is not read, because the Department of Revenue site's terms allow personal use only and the General Assembly's code site refuses automated access, so no transfer tax on resales is counted.",
-   "sales_use_tax_state": "Indiana's sales and use tax rate is not read, because the Department of Revenue site's terms allow personal use only and the General Assembly's code site refuses automated access, so sales tax on materials is not counted."
+   "sales_use_tax_state": "Indiana's sales and use tax rate is not read, because the Department of Revenue site's terms allow personal use only, the General Assembly's code site refuses automated access, and the Streamlined Sales Tax Governing Board's site, which posts member rate files, states no terms of use beyond a copyright notice, so sales tax on materials is not counted."
   },
   "rates": {}
  },

@@ -420,7 +420,55 @@ def page_text(p: Path) -> str:
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s)))
 
 
-def rates(fips: str) -> tuple[dict | None, list[dict]]:
+def county_sales_table(fips: str, t: dict, sid: str, names: dict[str, str]) -> tuple[dict, list[str]]:
+    """D-417: each county's own sales tax rate from the state revenue department's published rate table,
+    matched to the run's counties by name. Oklahoma (format ok_copo): the Tax Commission's current rate table, sales
+    rows (STS) whose code ends in 88 (a county), the latest rate listed (one scheduled from 2027 is the one for the
+    model's years). Kansas (format ks_pub1700): Publication KS-1700, its county rows (code ending CO), the County column.
+    A county at zero is kept at zero (the table's own figure); a table county not in the run is listed, never matched
+    by guess."""
+    path = RAW / sid / t["page"]
+    key = lambda x: re.sub(r"[^a-z]", "", x.lower())  # noqa: E731  ("LEFLORE" is "Le Flore County")
+    by_name = {key(v.replace(" County", "")): g for g, v in names.items()}
+    found: dict[str, float] = {}
+    if t["format"] == "ok_copo":
+        with path.open(encoding="latin-1") as f:
+            for r in csv.reader(f):
+                if len(r) >= 4 and r[0] == "STS" and r[1].endswith("88") and len(r[1]) >= 3 and r[2].upper().endswith(" COUNTY"):
+                    found[r[2][: -len(" COUNTY")].lower().strip()] = round(float(r[3].rstrip("%")) / 100, 6)
+    elif t["format"] == "ks_pub1700":
+        import openpyxl
+        wb = openpyxl.load_workbook(path, read_only=True, data_only=False)
+        cover = " ".join(str(c) for row in wb.worksheets[0].iter_rows(values_only=True) for c in row if c)
+        if t["must_contain"] not in cover:
+            raise InputError(f"local sales tax table {t['page']}: cover no longer says {t['must_contain']!r}")
+        ws = wb["Sales Tax Rates"]
+        head = None
+        for row in ws.iter_rows(values_only=True):
+            if head is None:
+                if row and row[0] == "Special Jurisdiction and Address Range(s)":
+                    head = list(row)
+                continue
+            name, code = row[0], row[2]
+            if name and isinstance(code, str) and code.endswith("CO") and str(name).strip().endswith(" County"):
+                found[str(name).strip()[: -len(" County")].lower()] = round(float(row[head.index("County")] or 0), 6)
+        if head is None:
+            raise InputError(f"local sales tax table {t['page']}: no header row")
+    else:
+        raise InputError(f"unknown local sales tax table format {t['format']!r}")
+    out, unmatched = {}, []
+    for nm, v in sorted(found.items()):
+        g = by_name.get(key(nm))
+        if g is None:
+            unmatched.append(nm)
+        else:  # a county at zero is kept: the table says it levies none, so its line reads zero from the table
+            out[g] = v
+    if len(found) < t["min_counties"]:
+        raise InputError(f"local sales tax table {t['page']}: {len(found)} counties read, fewer than {t['min_counties']}")
+    return out, unmatched
+
+
+def rates(fips: str, county_names: dict[str, str] | None = None) -> tuple[dict | None, list[dict]]:
     spec = (yaml.safe_load((ROOT / "pipeline/fiscal_rates.yaml").read_text())["states"] or {}).get(fips)
     if not spec:
         return None, []
@@ -449,7 +497,7 @@ def rates(fips: str) -> tuple[dict | None, list[dict]]:
             raise InputError(f"{k}: page {r['page']} now says {m.group(0)!r}")
     for k, r in (spec.get("rates") or {}).items():
         checked(k, r)
-        out["rates"][k] = {x: r[x] for x in ("value", "label", "source", "citation", "brackets", "standard_deduction", "exemption", "income_basis", "why_estimated") if x in r} | ({"note": r["note"]} if r.get("note") else {})
+        out["rates"][k] = {x: r[x] for x in ("value", "label", "source", "citation", "brackets", "standard_deduction", "exemption", "income_basis", "why_estimated", "screen_note") if x in r} | ({"note": r["note"]} if r.get("note") else {})
     # D-416: taxes the state levies none of, each said so from a checked page; and taxes whose rate is
     # not read, each with its one-line reason (shown on screen in place of a figure)
     for k, r in (spec.get("levies_none") or {}).items():
@@ -457,6 +505,13 @@ def rates(fips: str) -> tuple[dict | None, list[dict]]:
         out.setdefault("levies_none", {})[k] = {x: r[x] for x in ("why", "source", "citation")}
     if spec.get("not_read"):
         out["not_read"] = dict(spec["not_read"])
+    if (t := spec.get("local_sales_tax_table")) and county_names:
+        tab, unmatched = county_sales_table(fips, t, sid, county_names)
+        recs.append(file_record(sid, t["page"]))
+        for g, v in tab.items():
+            out["local_sales_tax"][g] = {"value": v, "level": t["level"], "label": t["label"], "source": t["source"]}
+        out["local_sales_tax_table"] = {"source": t["source"], "page": t["page"], "note": t["note"], "counties_with_a_rate": len(tab),
+                                        "table_counties_not_in_the_run": unmatched}
     for g, r in (spec.get("local_sales_tax") or {}).items():
         if r["must_contain"] not in text(spec["local_sales_tax_page"]):
             raise InputError(f"local sales tax {g}: page no longer says {r['must_contain']!r}")
@@ -524,7 +579,7 @@ def build(fips: str, full_dir: Path) -> dict:
     jb, jb_recs = jobs(fips)
     pm, pm_recs, pm_why = pums(fips)
     ec, ec_recs = econ_census(fips)
-    rt, rt_recs = rates(fips)
+    rt, rt_recs = rates(fips, {g: c["name"] for g, c in rc.items()})
     ib, ib_recs = income_basis(fips) if rt and any("brackets" in r for r in rt["rates"].values()) else (None, [])
     counties = {}
     for g, c in rc.items():
@@ -563,7 +618,7 @@ def main() -> int:
         p = OUT_DIR / f"inputs_{a.state}.json"
         out = json.loads(p.read_text())
         try:
-            rt, rt_recs = rates(a.state)
+            rt, rt_recs = rates(a.state, {g: c["name"] for g, c in out["counties"].items()})
         except InputError as e:
             print(f"fiscal inputs: {e}", file=sys.stderr)
             return 1
@@ -573,8 +628,11 @@ def main() -> int:
             out["income_basis"] = ib
             rt_recs = rt_recs + ib_recs
         out["rates_not_available"] = None if rt else "no published tax rates are recorded for this state in pipeline/fiscal_rates.yaml"
-        src = {r.get("source") for r in rt_recs}
-        out["files"] = [f for f in out.get("files", []) if f.get("source") not in src] + rt_recs
+        # D-417: replace only the files re-read here (by source and file), so the other files of a shared
+        # source (the ACS value tables beside the income basis) keep their records
+        src = {r.get("source") for r in rt_recs if r.get("source", "").endswith("_tax_rates")}
+        got = {(r.get("source"), r.get("file")) for r in rt_recs}
+        out["files"] = [f for f in out.get("files", []) if f.get("source") not in src and (f.get("source"), f.get("file")) not in got] + rt_recs
         out["rates_built_by"] = f"uv run --frozen python -m pipeline.fiscal_inputs --state {a.state} --rates-only"
         p.write_text(json.dumps(out, indent=1, sort_keys=True) + "\n")
         print(f"rates re-read into {p.relative_to(ROOT)}")

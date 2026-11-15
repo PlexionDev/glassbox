@@ -65,10 +65,10 @@ def test_oklahoma_effective_rate_for_a_county_household():
     assert 0.03 < inp.pit(g) < 0.0475
 
 
-@pytest.mark.skipif(not _pages_here("fiscal_ok_tax_rates", ["sales-use-tax.html", "pay-taxes.html", "511-Pkt.pdf"]), reason="Oklahoma rate pages not fetched here")
+@pytest.mark.skipif(not _pages_here("fiscal_ok_tax_rates", ["sales-use-tax.html", "pay-taxes.html", "511-Pkt.pdf", "Currentcsv.csv"]), reason="Oklahoma rate pages not fetched here")
 def test_oklahoma_pages_still_say_it():
-    rt, recs = FI.rates("40")
-    assert set(rt["rates"]) == {"personal_income_tax", "sales_use_tax_state"}
+    rt, recs = FI.rates("40", {g: c["name"] for g, c in _inputs("40")["counties"].items()})
+    assert set(rt["rates"]) == {"personal_income_tax", "sales_use_tax_state"} and len(rt["local_sales_tax"]) == 74
     committed = {f["file"]: f["sha256"] for f in _inputs("40")["files"] if f["source"] == "fiscal_ok_tax_rates"}
     assert {r["file"]: r["sha256"] for r in recs} == committed
 
@@ -133,5 +133,29 @@ def test_indiana_has_no_rate_and_a_reason_on_every_line():
 
 
 def test_states_with_neither_keep_no_status_block():
-    for fips in ("42", "20"):
+    for fips in ("42",):
         assert "state_tax_lines" not in _out(fips)
+
+
+# ------------------------------------------------------------------------------- county sales tax (D-417)
+@pytest.mark.parametrize("fips,sid,page,n_run", [("40", "fiscal_ok_tax_rates", "Currentcsv.csv", 74), ("20", "fiscal_ks_tax_rates", "pub17001026.xlsx", 102)])
+def test_county_sales_tax_tables(fips, sid, page, n_run):
+    inp = _inputs(fips)
+    ls = inp["rates"]["local_sales_tax"]
+    assert len(ls) == n_run and all(r["level"] == "county" and r["label"] == "measured" and 0 <= r["value"] < 0.05 for r in ls.values())
+    assert set(ls) <= set(inp["counties"])
+    if (RAW / sid / page).is_file():
+        tab, unmatched = FI.county_sales_table(fips, SPEC[fips]["local_sales_tax_table"], sid, {g: c["name"] for g, c in inp["counties"].items()})
+        assert tab == {g: r["value"] for g, r in ls.items()} and unmatched == inp["rates"]["local_sales_tax_table"]["table_counties_not_in_the_run"]
+    out = _out(fips)
+    assert out["scenarios"]["current_law"]["state"]["one_time_five_year"]["county"]["local_sales_tax_on_materials"]["p50"] > 0
+    assert out["state_tax_lines"]["municipality/local_sales_tax_on_materials"]["status"] == "not worked out"
+
+
+def test_county_sales_table_spot_rates():
+    assert _inputs("40")["rates"]["local_sales_tax"]["40001"]["value"] == 0.0175  # ADAIR COUNTY 1.75%
+    assert _inputs("20")["rates"]["local_sales_tax"]["20001"]["value"] == 0.0125  # Allen County 0.0125
+
+
+def test_oklahoma_income_tax_note():
+    assert _out("40")["tax_line_notes"] == {"state/income_tax_on_construction_wages": "Uses the latest schedule the Oklahoma Tax Commission publishes (2025); any later rate change is not counted."}

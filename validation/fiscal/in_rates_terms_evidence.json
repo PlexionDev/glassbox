@@ -52,6 +52,45 @@
     "verdict": "read",
     "bytes": 66043,
     "sha256": "d57244e8864f6b1d007c99d909c0097b594164f5912fad2a2ebfaf6b13cc630e"
+   },
+   {
+    "url": "https://www.streamlinedsalestax.org/",
+    "accessed_utc": "2026-11-15T05:25:54Z",
+    "verdict": "read",
+    "bytes": 50195,
+    "sha256": "61f74649c31005bf178d1b5de9de4cb4c9c3fd3c5c85321dc47de58e1e66c22f"
+   },
+   {
+    "url": "https://www.streamlinedsalestax.org/for-businesses/rate-and-boundary-files",
+    "accessed_utc": "2026-11-15T05:26:10Z",
+    "verdict": "read",
+    "bytes": 38382,
+    "sha256": "2a9315b85504405b74fda2df9d044a019ad018d1cd156259ae30e00f253d2ef9"
+   },
+   {
+    "url": "https://www.streamlinedsalestax.org/state-details/indiana",
+    "accessed_utc": "2026-11-15T05:26:12Z",
+    "verdict": "read",
+    "bytes": 45135,
+    "sha256": "d4606d1aa6cbb42a96d071c72002c720349438f4a8149139ef9a91d3834a1626"
+   },
+   {
+    "url": "https://www.streamlinedsalestax.org/for-businesses/rate-and-boundary-files/state's-rate-files",
+    "accessed_utc": "2026-11-15T05:26:20Z",
+    "verdict": "refused by guard",
+    "reason": "https://streamlinedsalestax.org/ratesandboundry/Rates/: host streamlinedsalestax.org has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)"
+   },
+   {
+    "url": "https://streamlinedsalestax.org/ratesandboundry/Rates/",
+    "accessed_utc": "2026-11-15T05:26:32Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://www.mtc.gov/",
+    "accessed_utc": "2026-11-15T05:26:33Z",
+    "verdict": "read",
+    "bytes": 280184,
+    "sha256": "b2e90ee67da0c7635c4098a0a88170dfd2dcea5bb6973303753d92f9ae2ab90e"
    }
   ]
  }

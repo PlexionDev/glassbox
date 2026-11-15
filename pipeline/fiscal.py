@@ -945,7 +945,8 @@ STATE_TAX_LINES = {"sales_use_tax_state": ("state", "sales_use_tax_on_materials"
                    "realty_transfer_tax_state": ("state", "realty_transfer_tax_on_resales", "Realty transfer tax on resales"),
                    "realty_transfer_tax_local": ("municipality", "realty_transfer_tax_on_resales", "Local realty transfer tax on resales"),
                    "local_income_tax": ("county", "local_income_tax_on_construction_wages", "County local income tax on construction wages"),
-                   "local_sales_tax": ("county", "local_sales_tax_on_materials", "Local sales tax on materials")}
+                   "local_sales_tax": ("county", "local_sales_tax_on_materials", "Local sales tax on materials"),
+                   "local_sales_tax_city": ("municipality", "local_sales_tax_on_materials", "City sales tax on materials")}
 LOCAL_TAX_LINES = {k: v for k, v in STATE_TAX_LINES.items() if v[0] != "state"}
 ALSO_AT = {"local_sales_tax": ("municipality",)}  # a local sales tax line is shown for the county and the municipality
 
@@ -991,6 +992,7 @@ def build(fips: str, n: int = DRAWS, root: Path = ROOT, parts_dir: Path | None =
                   "costs_range_across_attribution_and_cost_basis": "statewide costs by level under gross and net-new attribution and average and marginal cost"},
         "formulas": FORMULAS, "parameters": parameter_table(inp), "not_available": not_available(inp, parts is not None), "cautions": CAUTIONS,
         **({"state_tax_lines": stl} if (stl := state_tax_lines(inp)) else {}),
+        **({"tax_line_notes": tln} if (tln := {f"{STATE_TAX_LINES[k][0]}/{STATE_TAX_LINES[k][1]}": r["screen_note"] for k, r in inp.rates.items() if r.get("screen_note") and k in STATE_TAX_LINES}) else {}),
         "crosscheck_school_millage": crosscheck(data),
         "closure": closure(inp),
         "default_reading": "net-new for reform-added homes (gross for current-law homes), average cost, aid not counted where the state treats it as fixed, full district cost per pupil; the gross reading is stored beside it (by_attribution, and gross_reading for each county)",
