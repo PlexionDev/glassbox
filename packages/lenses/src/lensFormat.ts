@@ -49,8 +49,9 @@ export function decodeLensArea<T = Doc>(file: unknown): T {
   const results: Doc = {};
   for (const [policy, x] of Object.entries(f["results"] as Record<string, { settings: Doc }>)) {
     const settings: Doc = { official: x.settings["official"] };
-    // a lever setting's key is the stored run it was read from
-    for (const [key, i] of Object.entries(p?.settings[policy] ?? {})) settings[key] = result(i, key);
+    // a lever setting's key is the stored run it was read from (with "__detached" when shown on its detached ADU
+    // benchmark, D-411)
+    for (const [key, i] of Object.entries(p?.settings[policy] ?? {})) settings[key] = result(i, key.replace(/__detached$/, ""));
     results[policy] = { settings };
   }
   return { schema_version: PLAIN_SCHEMA, kind: f["kind"], id: f["id"], name: f["name"], results } as T;

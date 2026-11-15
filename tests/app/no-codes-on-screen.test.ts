@@ -15,6 +15,7 @@ import { SAME_AS_TYPICAL_NOTE } from "../../app/lib/market.ts";
 import { plainCodes } from "../../app/lib/plain.ts";
 import { E191_NOTE } from "../../app/lib/scope.ts";
 import type { PolicyId } from "../../app/lib/workspace.ts";
+import { decodeFunnelArea } from "../../app/lib/funnelPacked.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const PUB = join(ROOT, "app", "public", "bundles");
@@ -31,7 +32,7 @@ test("the funnel for every county, district and the state (and a sample of munic
   fi.areas.municipality.filter((_, i) => i % 10 === 0).forEach((m) => areas.push({ kind: "municipality", id: m.id }));
   let n = 0;
   for (const a of areas) {
-    const fa = J(join(PUB, "pa/funnel_geo", `${areaPath(a)}.json`)) as FunnelArea;
+    const fa = decodeFunnelArea(J(join(PUB, "pa/funnel_geo", `${areaPath(a)}.json`))) as FunnelArea;
     const pa = J(join(PUB, "pa/pencils", `${areaPath(a)}.json`)) as PencilsArea;
     for (const policy of Object.keys(fa.bills) as PolicyId[]) {
       const p = funnelView({ index: fi, area: fa, pIndex: pi, pArea: pa, policy, settingKey: "official", paths: { funnel: "F", pencils: "P" } });

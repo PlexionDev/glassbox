@@ -57,7 +57,7 @@ export interface FunnelIndex {
   schema_version: string; fixture: boolean; decision: string; draws: number; seed: number;
   run: { path: string; run_id: string; sha256: string };
   bills: Partial<Record<BillId, { name: string; kind: "adu" | "middle" }>>;
-  settings: Record<string, { lever_run: string | null }>;
+  settings: Record<string, { lever_run: string | null; run_id?: string }>;
   steps: StepId[];
   areas: { state: string[]; county: string[]; house: string[]; senate: string[]; municipality: MuniEntry[] };
 }
@@ -199,11 +199,14 @@ export function observedHeadline(obs: PencilsArea["observed"], yrs: string): str
 export function observedDetail(obs: PencilsArea["observed"]): string | null {
   return obs.covered === false ? null : `${formatCount(obs.places_with_any)} of ${formatCount(obs.places_total)} municipalities permitted at least one.`;
 }
+/** D-411 (coordinator ruling 4): shown with a picked municipality when the user's levers resolve to a stored run. */
+export const MUNI_OFFICIAL_NOTE = "This municipality's funnel and lenses use the bill's official settings: lever settings are stored for the state, counties and districts.";
 /** The setting to show: the stored lever run when the area file has it, else the bill's official settings. */
 export function settingFor(index: FunnelIndex, runKey: string | null): string {
   if (!runKey) return "official";
-  const k = Object.keys(index.settings).find((s) => s === runKey || index.settings[s]!.lever_run === runKey);
-  return k ?? "official";
+  // D-411: the setting key first (a run shown on its detached ADU benchmark has its own key), then a key naming the run
+  const keys = Object.keys(index.settings);
+  return keys.find((s) => s === runKey) ?? keys.find((s) => index.settings[s]!.lever_run === runKey && !s.endsWith("__detached")) ?? "official";
 }
 
 export function funnelView(o: {

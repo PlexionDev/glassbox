@@ -20,6 +20,7 @@ import { BANNED as DOC_BANNED, checkDoc, docHtml, segsText, type Block } from ".
 import { f5Paths, generate, makeCtx, type Bundles } from "../../app/lib/outputs/generate.ts";
 import { bundles as realBundles } from "../../app/scripts/build-outputs.ts";
 import { decodeLensArea } from "../../app/lib/lensFormat.ts";
+import { decodeFunnelArea } from "../../app/lib/funnelPacked.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const FIX_ROOT = join(ROOT, "tests/app/fixtures/f5");
@@ -135,7 +136,7 @@ test("the schemas are well formed and every $ref resolves", () => {
 });
 
 test("the validator rejects what the schemas forbid", () => {
-  const a = J(fileOf(FIX, "funnel_geo", { kind: "county", id: "42003" })) as Record<string, unknown>;
+  const a = decodeFunnelArea(J(fileOf(FIX, "funnel_geo", { kind: "county", id: "42003" }))) as Record<string, unknown>;
   assert.deepEqual(validate(a, loadSchema("funnel-geo-area.schema.json"), "funnel-geo-area.schema.json"), []);
   const bad = structuredClone(a) as { bills: { hb2186: { settings: { official: { reach: string; fits: { steps: { q2: { basis: string } } } } } } } };
   bad.bills.hb2186.settings.official.reach = "interim";
@@ -157,7 +158,7 @@ test("every bundle file validates against its schema, every listed area has its 
     assert.equal(s.fi.fixture, !s.shipped, `${s.name}: fixture flag`);
     assert.equal(s.pi.fixture, !s.shipped, `${s.name}: pencils fixture flag`);
     for (const a of areasOf(s.fi)) {
-      const fa = J(fileOf(s.dir, "funnel_geo", a)) as FunnelArea;
+      const fa = decodeFunnelArea(J(fileOf(s.dir, "funnel_geo", a))) as FunnelArea;
       const pa = J(fileOf(s.dir, "pencils", a)) as PencilsArea;
       v(fa, "funnel-geo-area.schema.json", areaPath(a));
       v(pa, "pencils-area.schema.json", `pencils ${areaPath(a)}`);
@@ -248,7 +249,7 @@ test("every area kind shows the four stages with plain labels, ranges, step rows
   for (const s of sets()) {
     const kinds = new Set<AreaKind>();
     for (const a of areasOf(s.fi)) {
-      const fa = J(fileOf(s.dir, "funnel_geo", a)) as FunnelArea;
+      const fa = decodeFunnelArea(J(fileOf(s.dir, "funnel_geo", a))) as FunnelArea;
       const pa = J(fileOf(s.dir, "pencils", a)) as PencilsArea;
       for (const bill of Object.keys(s.fi.bills)) {
         for (const key of Object.keys(fa.bills[bill as "hb2186"]!.settings)) {
@@ -278,7 +279,7 @@ test("every area kind shows the four stages with plain labels, ranges, step rows
 test("ruling 4: unless the Pencils test passed with its record, the observed measure stands in under its label and no modelled figure shows", () => {
   for (const s of sets()) {
     for (const a of areasOf(s.fi)) {
-      const fa = J(fileOf(s.dir, "funnel_geo", a)) as FunnelArea;
+      const fa = decodeFunnelArea(J(fileOf(s.dir, "funnel_geo", a))) as FunnelArea;
       const pa = J(fileOf(s.dir, "pencils", a)) as PencilsArea;
       const view = (pi: PencilsIndex) => { const p = funnelView({ index: s.fi, area: fa, pIndex: pi, pArea: pa, policy: "hb2186", settingKey: "official", paths: { funnel: "f", pencils: "p" } }); assert.ok(p.ok); return p.view.stages[2]!; };
       for (const pi of [{ ...s.pi, status: "not_passed" as const, tranche: null, pass_record: null }, { ...passed(s.pi), pass_record: null }, { ...passed(s.pi), tranche: null }]) {
@@ -318,7 +319,7 @@ test("rendered funnel and lens text: no banned phrase (only the observed label a
   let n = 0;
   for (const s of sets()) {
     for (const a of areasOf(s.fi)) {
-      const fa = J(fileOf(s.dir, "funnel_geo", a)) as FunnelArea;
+      const fa = decodeFunnelArea(J(fileOf(s.dir, "funnel_geo", a))) as FunnelArea;
       const pa = J(fileOf(s.dir, "pencils", a)) as PencilsArea;
       const la = s.li ? decodeLensArea(J(fileOf(s.dir, "lenses", a))) as LensArea : null;
       for (const pi of [s.pi, passed(s.pi)]) for (const policy of POLICIES) for (const key of ["official", ...Object.keys(s.fi.settings)]) for (const changed of [false, true]) {
@@ -372,7 +373,7 @@ test("lever settings: a stored run in the bundle shows its own block; anything e
   assert.equal(settingFor(s.fi, "adu_min_800"), "adu_min_800");
   assert.equal(settingFor(s.fi, "fee_cut_50"), "official");
   const a = { kind: "county" as const, id: "42003" };
-  const fa = J(fileOf(FIX, "funnel_geo", a)) as FunnelArea;
+  const fa = decodeFunnelArea(J(fileOf(FIX, "funnel_geo", a))) as FunnelArea;
   const pa = J(fileOf(FIX, "pencils", a)) as PencilsArea;
   const v = (key: string, changed: boolean) => { const p = funnelView({ index: s.fi, area: fa, pIndex: s.pi, pArea: pa, policy: "hb2186", settingKey: key, changed, paths: { funnel: "f", pencils: "p" } }); assert.ok(p.ok); return p.view; };
   assert.equal(v("adu_min_800", true).setting, "adu_min_800");
@@ -386,7 +387,7 @@ test("lever settings: a stored run in the bundle shows its own block; anything e
 test("settings never mix: a setting missing from any file in view sends the whole funnel to official", () => {
   const s = sets().find((x) => x.name === "fixtures")!;
   const a = { kind: "county" as const, id: "42003" };
-  const fa = J(fileOf(FIX, "funnel_geo", a)) as FunnelArea;
+  const fa = decodeFunnelArea(J(fileOf(FIX, "funnel_geo", a))) as FunnelArea;
   const pa = J(fileOf(FIX, "pencils", a)) as PencilsArea;
   const la = decodeLensArea(J(fileOf(FIX, "lenses", a))) as LensArea;
   const one = { fa, pi: s.pi, pa, la };
@@ -397,7 +398,7 @@ test("settings never mix: a setting missing from any file in view sends the whol
   assert.equal(commonSetting("adu_min_800", "hb2186", [noModelled]), "official");
   assert.equal(commonSetting("adu_min_800", "hb2186", [{ ...one, pi: s.pi, pa: noModelled.pa }]), "adu_min_800", "unpassed modelled blocks are never read, so they cannot force official");
   const muni = { kind: "municipality" as const, id: "4200300724" };
-  const mfa = J(fileOf(FIX, "funnel_geo", muni)) as FunnelArea;
+  const mfa = decodeFunnelArea(J(fileOf(FIX, "funnel_geo", muni))) as FunnelArea;
   const mOnlyOfficial = { ...mfa, bills: { ...mfa.bills, hb2186: { settings: { official: mfa.bills.hb2186!.settings.official! } } } };
   assert.equal(commonSetting("adu_min_800", "hb2186", [one, { fa: mOnlyOfficial, pi: s.pi, pa: J(fileOf(FIX, "pencils", muni)) as PencilsArea }]), "official");
 });
@@ -405,7 +406,7 @@ test("settings never mix: a setting missing from any file in view sends the whol
 test("notes carry their figures' sources; municipal likely built is labelled shared from the county by homes that fit", () => {
   const s = sets().find((x) => x.name === "fixtures")!;
   const view = (a: { kind: AreaKind; id: string }, policy: PolicyId) => {
-    const p = funnelView({ index: s.fi, area: J(fileOf(FIX, "funnel_geo", a)) as FunnelArea, pIndex: s.pi, pArea: J(fileOf(FIX, "pencils", a)) as PencilsArea, policy, settingKey: "official", paths: { funnel: "F", pencils: "P" } });
+    const p = funnelView({ index: s.fi, area: decodeFunnelArea(J(fileOf(FIX, "funnel_geo", a))) as FunnelArea, pIndex: s.pi, pArea: J(fileOf(FIX, "pencils", a)) as PencilsArea, policy, settingKey: "official", paths: { funnel: "F", pencils: "P" } });
     assert.ok(p.ok); return p.view;
   };
   const pit = view({ kind: "municipality", id: "4200361000" }, "hb2185");
@@ -447,7 +448,7 @@ test("generated documents: the funnel lines read the per-area files, pass the nu
   for (const geo of [{ kind: "county" as const, id: "42003" }, { kind: "house" as const, id: "012" }, { kind: "state" as const, id: null }]) {
     const a = { kind: geo.kind, id: geo.id ?? "42" };
     const f5: NonNullable<Bundles["f5"]> = {
-      fi: s.fi, fa: J(fileOf(FIX, "funnel_geo", a)) as FunnelArea, pi: s.pi, pa: J(fileOf(FIX, "pencils", a)) as PencilsArea, la: decodeLensArea(J(fileOf(FIX, "lenses", a))) as LensArea, li: s.li,
+      fi: s.fi, fa: decodeFunnelArea(J(fileOf(FIX, "funnel_geo", a))) as FunnelArea, pi: s.pi, pa: J(fileOf(FIX, "pencils", a)) as PencilsArea, la: decodeLensArea(J(fileOf(FIX, "lenses", a))) as LensArea, li: s.li,
       paths: (({ fi, fa, pi, pa, la }) => ({ fi, fa, pi, pa, la }))(f5Paths(geo)),
     };
     for (const policy of ["hb2186", "sb1346", "hb2185"] as PolicyId[]) {
@@ -514,7 +515,7 @@ test("a fixture lens index puts the fixture marker on the lens strip (data-f5=fi
 test("D-396 M6: homes added are the headline, the gross count the detail, and the note sits under Unlocked (fixture)", () => {
   const s = sets().find((x) => x.name === "fixtures")!;
   const a = { kind: "county" as AreaKind, id: "42003" };
-  const fa = J(fileOf(FIX, "funnel_geo", a)) as FunnelArea;
+  const fa = decodeFunnelArea(J(fileOf(FIX, "funnel_geo", a))) as FunnelArea;
   const b = fa.bills.hb2186!.settings.official!;
   const gross = { p10: b.unlocked.homes.p10 + 10, p50: b.unlocked.homes.p50 + 20, p90: b.unlocked.homes.p90 + 30 };
   const area = { ...fa, bills: { ...fa.bills, hb2186: { settings: { ...fa.bills.hb2186!.settings, official: { ...b, unlocked: { ...b.unlocked, homes_gross: gross, note: "Lots estimated from a fixture note." }, fits: { ...b.fits, homes_gross: b.fits.homes } } } } } } as FunnelArea;
@@ -551,7 +552,7 @@ test("D-398: the room step's check is worded exactly under Fits, for every area 
   for (const s of sets()) {
     let n = 0;
     for (const a of areasOf(s.fi)) {
-      const fa = J(fileOf(s.dir, "funnel_geo", a)) as FunnelArea;
+      const fa = decodeFunnelArea(J(fileOf(s.dir, "funnel_geo", a))) as FunnelArea;
       for (const policy of Object.keys(fa.bills) as PolicyId[]) {
         const p = funnelView({ index: s.fi, area: fa, pIndex: s.pi, pArea: J(fileOf(s.dir, "pencils", a)) as PencilsArea, policy, settingKey: "official", paths: { funnel: "F", pencils: "P" } });
         if (!p.ok) continue;
@@ -578,7 +579,7 @@ test("D-401: county permit office rows: 19 municipalities not in the survey, 65 
     if (pa.observed.covered !== false) continue;
     if (pa.observed.office_note) inOffice++; else notIn++;
     if (!existsSync(fileOf(SHIP, "funnel_geo", { kind: "municipality", id }))) continue;
-    const p = funnelView({ index: fi, area: J(fileOf(SHIP, "funnel_geo", { kind: "municipality", id })) as FunnelArea, pIndex: s.pi, pArea: pa, policy: "hb2185", settingKey: "official", paths: { funnel: "F", pencils: "P" } });
+    const p = funnelView({ index: fi, area: decodeFunnelArea(J(fileOf(SHIP, "funnel_geo", { kind: "municipality", id }))) as FunnelArea, pIndex: s.pi, pArea: pa, policy: "hb2185", settingKey: "official", paths: { funnel: "F", pencils: "P" } });
     if (!p.ok) continue;
     const h = p.view.stages[2]!.headline;
     if (pa.observed.office_note) { assert.equal(h, pa.observed.office_note); assert.doesNotMatch(h, /^No building|^0 /); }
@@ -588,7 +589,7 @@ test("D-401: county permit office rows: 19 municipalities not in the survey, 65 
   assert.equal(inOffice, 65);
   for (const a of [{ kind: "county" as AreaKind, id: "42001" }, { kind: "county" as AreaKind, id: "42065" }, { kind: "house" as AreaKind, id: "091" }]) {
     const pa = J(fileOf(SHIP, "pencils", a)) as PencilsArea;
-    const p = funnelView({ index: fi, area: J(fileOf(SHIP, "funnel_geo", a)) as FunnelArea, pIndex: s.pi, pArea: pa, policy: "hb2185", settingKey: "official", paths: { funnel: "F", pencils: "P" } });
+    const p = funnelView({ index: fi, area: decodeFunnelArea(J(fileOf(SHIP, "funnel_geo", a))) as FunnelArea, pIndex: s.pi, pArea: pa, policy: "hb2185", settingKey: "official", paths: { funnel: "F", pencils: "P" } });
     assert.ok(p.ok);
     assert.equal(p.view.stages[2]!.headline, "No building with two to four homes, 2021 to 2025", a.id);
     assert.ok(p.view.stages[2]!.notes.some((n) => n.text === `${pa.observed.office_note}.`), a.id);
@@ -599,7 +600,7 @@ test("fee and parking policies: no funnel, said plainly (they unlock no lots); t
   const s = sets().find((x) => x.name === "shipped");
   if (!s) return;
   const a = { kind: "county" as AreaKind, id: "42003" };
-  const fa = J(fileOf(SHIP, "funnel_geo", a)) as FunnelArea;
+  const fa = decodeFunnelArea(J(fileOf(SHIP, "funnel_geo", a))) as FunnelArea;
   const pa = J(fileOf(SHIP, "pencils", a)) as PencilsArea;
   for (const policy of ["fees", "fees_documented", "hb2155"] as PolicyId[]) {
     const p = funnelView({ index: s.fi, area: fa, pIndex: s.pi, pArea: pa, policy, settingKey: "official", paths: { funnel: "F", pencils: "P" } });

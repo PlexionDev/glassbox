@@ -29,6 +29,7 @@ import { chartImageFor, DOC_KINDS, f5Paths, generate, makeCtx, placePath, TRACKE
 import type { Palette } from "../lib/outputs/chart.ts";
 import type { LensArea } from "../lib/funnel.ts";
 import { decodeLensArea } from "../lib/lensFormat.ts";
+import { decodeFunnelArea } from "../lib/funnelPacked.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const J = (p: string) => JSON.parse(readFileSync(join(ROOT, p), "utf8")) as never;
@@ -61,7 +62,7 @@ function f5For(geo: Geo): Pick<Bundles, "f5"> {
   if (![p.fi, p.fa, p.pi, p.pa].every((f) => existsSync(join(ROOT, f)))) return {};
   const lens = p.la && p.li && existsSync(join(ROOT, p.la)) && existsSync(join(ROOT, p.li));
   const la = lens ? decodeLensArea<LensArea>(J(p.la!)) : null, li = lens ? J(p.li!) : null;
-  return { f5: { fi: J(p.fi), fa: J(p.fa), pi: J(p.pi), pa: J(p.pa), la, li, paths: lens ? { fi: p.fi, fa: p.fa, pi: p.pi, pa: p.pa, la: p.la } : { fi: p.fi, fa: p.fa, pi: p.pi, pa: p.pa } } };
+  return { f5: { fi: J(p.fi), fa: decodeFunnelArea(J(p.fa)), pi: J(p.pi), pa: J(p.pa), la, li, paths: lens ? { fi: p.fi, fa: p.fa, pi: p.pi, pa: p.pa, la: p.la } : { fi: p.fi, fa: p.fa, pi: p.pi, pa: p.pa } } };
 }
 
 export const SAMPLES: { slug: string; geo: Geo }[] = [

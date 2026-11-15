@@ -411,6 +411,15 @@ function matches(rec: Settings, want: Settings): boolean {
     return typeof v === "number" ? typeof r === "number" && near(r, v) : r === v;
   });
 }
+/**
+ * D-411: the funnel and lens setting key for a stored run shown on one of its blocks. A run is keyed by its id; an ADU run
+ * that holds the all-types block and is shown on its detached ADU benchmark (Kinds of ADU counted: detached only) is a
+ * different result from the same run, so it has its own key, the run id with "__detached".
+ */
+export const DETACHED_SUFFIX = "__detached";
+export function f5SettingKey(f: Pick<LeversFile, "blocks">, run: string, scenario: string): string {
+  return scenario === "adu_benchmark" && f.blocks[run]?.["adu_all_types"] ? `${run}${DETACHED_SUFFIX}` : run;
+}
 export function findRun(f: Pick<LeversFile, "runs"> & Partial<Pick<LeversFile, "blocks">>, family: Family, s: Settings, opts: { gridOnly?: boolean; grid?: string[]; scenario?: string } = {}): string | null {
   const want = runKey(family, s);
   // D-387: only runs that hold the scenario asked for (a parking cap run and a missing-middle run can share settings)

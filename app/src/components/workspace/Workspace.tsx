@@ -28,7 +28,7 @@ import {
   GEO_KINDS, POLICIES_BY_STATE, citeSource, forecastFor, geoName, historyFor, parseView, plainText, triple, viewQuery,
   type Cite, type Geo, type GeoKind, type HistoryFile, type PolicyId, type Q, type View, type WorkspaceFile,
 } from "../../../lib/workspace.ts";
-import { evidenceLabels, leversQuery, loadLevers, overlayWorkspace, parseLevers, resolveLevers, resultLabel, type LeversFile, type Resolved, type Settings } from "../../../lib/levers.ts";
+import { evidenceLabels, f5SettingKey, leversQuery, loadLevers, overlayWorkspace, parseLevers, resolveLevers, resultLabel, type LeversFile, type Resolved, type Settings } from "../../../lib/levers.ts";
 import { MEDIANS_NOTE, answerLine, confidencePlain, workspaceCaveats } from "../../../lib/results.ts";
 import { bustCoverage, lowerEstimates, parseDisplayFigures, type DisplayFiguresFile } from "../../../lib/displayFigures.ts";
 import { BustCoverage, LowerEstimates } from "./RangeContext.tsx";
@@ -268,7 +268,8 @@ export function Workspace() {
     if (view.geo.kind === "state") { const s = choice.math.steps.find((x) => /^eligible_lots\b/.test(x.source ?? "")); return { q: null, text: s ? `${s.value.split(";")[0]!.replace(/ across (\d+) counties$/, "")} eligible single-family lots (summed over the counties)` : null, src: s?.source ?? "" }; }
     return { q: null, text: null, src: "" };
   })();
-  const runKey = resolved.kind === "exact" ? resolved.run : null;
+  // D-411: the funnel and lens setting the stored run is shown under (its id, or the id with "__detached")
+  const runKey = resolved.kind === "exact" ? f5SettingKey(lv, resolved.run, resolved.scenario) : null;
   const f5r = st === "PA" && f5.state === "ready" ? (() => {
     // likely built as the answer reads it (chosen economy), from the same settings the funnel shows
     const setting = f5Setting(view.policy, runKey, [f5.files]);
