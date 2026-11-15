@@ -1,5 +1,5 @@
 {
- "status": "REGISTERED 2026-11-15, D-418: written before anything under the Spokane seal was opened; committed and pushed on branch f5/spokane; its SHA-256 goes to Paul by email before anything is unsealed. Next: Paul has the hash, then an independent G-G review, its review record and the scoring unlock; only then the one scoring run",
+ "status": "REGISTERED 2026-11-15, D-418, amendment 1 (D-419, the independent review's findings, before anything under the Spokane seal was opened): committed and pushed on branch f5/spokane; its SHA-256 goes to Paul by email before anything is unsealed (the first version, SHA-256 338d9eeb..., was never sent and is superseded). Next: Paul has the hash, then a fresh independent G-G review, its review record and the scoring unlock; only then the one scoring run",
  "protocol": "validation/protocol_v2.json",
  "protocol_version": "2.4",
  "protocol_sha256": "6e9db91f369c2efc4aeeb0ccc21320462832d71636f646debb4d4002be4845d2",
@@ -68,7 +68,8 @@
    "components": "missing_middle only: the open record names duplexes to fourplexes in single-family zones and no parking change, so the parking layer is left out of the scored total. If the ordinance also changed parking, the score tests the missing-middle layer alone; this is stated now, not chosen after",
    "overlay": "none: no case fact (single-family-only share, parking per unit) is in the open record, so production settings and defaults supply every value (D-252, D-253)",
    "permit_level_truth": "none: pipeline/city_permits.py has no Spokane source (searched by name), so the outcome is the Census Building Permits Survey, as for Raleigh and Grand Rapids",
-   "as_of_and_horizon": "as of 2022-06-30 the model's five forecast years are 2023 to 2027; the scored window 2023 to 2025 is its first three years, labelled directional (D-102)"
+   "as_of_and_horizon": "as of 2022-06-30 the model's five forecast years are 2023 to 2027; the scored window 2023 to 2025 is its first three years, labelled directional (D-102)",
+   "fresh_without_adu": "the run is made without --fresh-without-adu: cli/fresh-no-adu.ts refuses that flag for any case not listed as fresh, and this is a tuning case. The scored 2 to 4 unit total has no ADU term (D-261), so the ADU block changes no scored number. If the case were listed among fresh_cases.json cases, cli/run.ts would stop at its D-255 check before the start marker: nothing read, the case unspent; this registration does not open the file to find out"
   }
  },
  "freeze": {
@@ -86,9 +87,13 @@
    "package.json",
    "package-lock.json",
    "pyproject.toml",
-   "uv.lock"
+   "uv.lock",
+   "packages",
+   "data/frozen",
+   "turbo"
   ],
-  "rule": "the scorer refuses unless these paths at HEAD equal the freeze-5 commit's and the run reports this model code hash on production settings"
+  "rule": "the scorer refuses unless these paths at HEAD equal the freeze-5 commit's and the run reports this model code hash on production settings",
+  "frozen_paths_note": "model/src, the run and back-test code (cli), assumptions, the data adapters, bills, levers and the lockfiles; data/frozen (cli/run.ts reads data/frozen/manifest.json and its tables), packages (law, lenses) and turbo (its layers and assumptions) hold code and inputs freeze-5 published, so they are frozen too"
  },
  "measure": {
   "quantity": "units in buildings with 2 to 4 units (Building Permits Survey units_2 plus units_34) permitted in the City of Spokane (FIPS place 5367000), summed over the calendar years 2023, 2024 and 2025",
@@ -103,7 +108,7 @@
   "p10": null,
   "p50": null,
   "p90": null,
-  "why_not_stated": "not stated in this registration: the as-of build, the city refit and the run need the case's working folders and downloads that stay closed until scoring. The numbers are fixed by this file (case block, freeze, run command) and public pre-reform data, computed by the scoring command, and pushed in the forecast record before any outcome row is read; the input tables' SHA-256s are recorded with them"
+  "why_not_stated": "not stated in this registration: the forecast path reads validation/retrocasts/fresh_cases.json, validation/locked_test_set.json and validation/sealed_county_years.json (inputs_pinned.why), which stay closed until Paul has this file's hash, and run without them it would silently drop a guard rather than fail. The numbers are fixed by this file (case block, freeze, run command, pinned inputs) and public pre-reform downloads; the scoring command computes them and pushes them in the forecast record before any outcome row is read"
  },
  "outcome": {
   "source": "Census Building Permits Survey annual place files, West region, 2023, 2024 and 2025 (https://www2.census.gov/econ/bps/Place/West%20Region/we{year}a.txt), downloaded only at scoring, after the start marker is pushed",
@@ -126,7 +131,8 @@
     "no_reform_baseline_distribution"
    ],
    "rule": "PASS only if all four hold (D-083 as amended 2026-10-16, applied by pipeline.retrocast.apply_fresh_rule): (1) |ln((actual + 1) / (median + 1))| is at most ln 2 (the median within a factor of 2); (2) the forecast's 80% interval score is strictly lower than each point benchmark's (the no-reform baseline median and the last-five-as-of-years average times three, each scored as a zero-width 80% range); (3) the actual's percentile in the forecast (PIT) lies in 0.1 to 0.9; (4) the 80% interval score is strictly lower than that of the model's full no-reform baseline 80% range on the same quantity and draws. Otherwise FAIL",
-   "source": "the rule Raleigh (E-182) and Grand Rapids (E-183) were scored under (D-083, D-281); the benchmarks are computed over the same three years, since D-083 defined them for full five-year windows"
+   "source": "the rule Raleigh (E-182) and Grand Rapids (E-183) were scored under (D-083, D-281); the benchmarks are computed over the same three years, since D-083 defined them for full five-year windows",
+   "rounding": "the conditions are applied to the values as pipeline.retrocast.apply_fresh_rule rounds them: interval scores to 3 decimals, PIT to 3 decimals, the log error to 4 decimals; the forecast quantiles are the run's rounded figures (whole units)"
   },
   "verdict": "the D-083 result (PASS or FAIL) decides; protocol v2 is reported beside, report only",
   "reported_not_gating": [
@@ -148,7 +154,8 @@
    "a PASS is not out-of-sample evidence: agreement may come partly from a ramp set with Spokane's share in view, so it does not count as a blind-test pass and is labelled tuning wherever it is shown",
    "it calibrates no range and changes no setting: one case, three of five years (directional), and D-374 forbids choosing any model value from it",
    "it does not attribute an effect to the reform: there is no effect estimate in this registration",
-   "it cannot confirm a later fix: a fix after this score would be checked on unseen evidence (Montana stays sealed for that, D-374), never on Spokane again"
+   "it cannot confirm a later fix: a fix after this score would be checked on unseen evidence (Montana stays sealed for that, D-374), never on Spokane again",
+   "policy changes inside 2023 to 2025 are not modelled: the forecast is of the interim ordinance as of mid-2022, so the permanent city code that followed it and Washington's 2023 middle-housing law (HB 1110, the D-294 episode audit) are not in it; their effect, if any, is inside the outcome"
   ]
  },
  "exposure": [
@@ -176,6 +183,11 @@
    "what": "production runs for Washington sum every county-year, so their inputs hold Spokane County's 2022 and later all-type county permits; the no-inspection rule for Washington was lifted",
    "decisions": "D-157, D-284",
    "effect": "county level, all building types, not the scored city 2 to 4 unit measure; no fit or back-test read them (D-087, D-151); the as-of run behind this score is cut at 2021"
+  },
+  {
+   "what": "settings fitted before D-087 (2026-10-16) may have seen Spokane County's 2022 to 2024 county rows, as D-083 found for the fresh cases: trend damping and range independence (E-034, E-036: national back-test windows to 2024) and the range-width upper bound's national check (E-037: 2020 to 2024) are used as is in as-of runs and include those rows among about 3,100 counties; the demand labour-force response (E-033: permits 2010 to 2019) does not",
+   "decisions": "D-083, D-087",
+   "effect": "county level, all building types, one county among about 3,100 in national fits; not re-checked here, because that would need the sealed county-year file"
   },
   {
    "what": "this registration: written from the decision log, the protocol, the code and the open tests only; no file under any seal was opened, listed, hashed or searched",
@@ -250,19 +262,33 @@
   "command": "uv run --frozen python -m pipeline.spokane_score score",
   "registration_sha256_record": "validation/registrations/e196_registration.sha256",
   "unlock": "validation/accuracy/e196_scoring_unlock.json",
-  "unlock_call": "pipeline.scoring_unlock.require_scoring_unlock('validation/accuracy/e196_scoring_unlock.json', experiment='E-196', allowed_after=('validation/accuracy/e196/forecast.json', 'validation/accuracy/e196/result.json', 'validation/retrocasts/spokane_boca_2022/sealed_row_filter_log.jsonl'))",
+  "unlock_call": "pipeline.scoring_unlock.require_scoring_unlock('validation/accuracy/e196_scoring_unlock.json', experiment='E-196', allowed_after=pipeline.spokane_score.ALLOWED_AFTER) with the review record and the unlock both carrying this registration's SHA-256 (registration_sha256)",
   "forecast_record": "validation/accuracy/e196/forecast.json",
   "result": "validation/accuracy/e196/result.json",
   "steps": [
-   "1. registration guard: this file and its SHA-256 record committed, unchanged and pushed, the SHA-256 equal to the record; the model code paths equal freeze-5's; no forecast record or result now or in history (after git fetch origin); else refuse, nothing read",
-   "2. the shared scoring unlock (G-F dry run commit, G-G review record, the branch tracking phase3/cross-validation, a clean tree); else refuse, nothing read",
-   "3. the forecast: pipeline.retrocast build as of 2022-06-30 into outputs/e196/asof, refit into validation/accuracy/e196/refit/spokane_boca_2022 (no overlay), cli/run.ts on production settings with the registered model code hash; the forecast record (80% and 50% ranges, median, the three benchmarks, input and refit SHA-256s) committed and pushed: the start marker. A failure before this commit reads no outcome and leaves the case unspent; a fix then needs a new reviewed commit",
-   "4. the outcome through the D-418 sealing exception, its gate checked again",
-   "5. the pass rule and the report-only readings; the result committed and pushed; after the marker any stop is recorded as a stopped result, scored once, never rerun"
+   "1. registration guard: this file and its SHA-256 record committed, unchanged and pushed to origin, the SHA-256 equal to the record; the frozen paths equal freeze-5's; no forecast record or result now or in history (after git fetch origin); else refuse, nothing read",
+   "2. the shared scoring unlock (G-F dry-run commit, G-G review record, the scoring branches above, a clean tree), with the unlock and the review record both carrying this registration's SHA-256; else refuse, nothing read",
+   "3. preflight: every pinned data/processed table equal to its SHA-256 (inputs_pinned) and the guard files in place; else refuse, nothing read, case unspent",
+   "4. the forecast: pipeline.retrocast build as of 2022-06-30 into outputs/e196/asof, refit into validation/accuracy/e196/refit/spokane_boca_2022 (no overlay), cli/run.ts on production settings with the registered model code hash; the forecast record (80% and 50% ranges, median, the three benchmarks, input and refit SHA-256s, stub false) committed and pushed: the start marker. A failure before this commit reads no outcome and leaves the case unspent; a fix then needs a new reviewed commit",
+   "5. the outcome through the D-418 sealing exception; its gate re-checks steps 1 and 2 and needs the pushed forecast record, bound to this registration's SHA-256 and model code hash and not a stub; outcome files are held in memory, never cached (the loader refuses if no seal in force would keep them in memory)",
+   "6. the pass rule and the report-only readings; the result committed and pushed. A failure in steps 5 or 6 before the result is written is recorded and pushed as a stopped result, scored once, never rerun"
   ],
-  "checkout": "a worktree at the reviewed commit on a branch tracking origin/phase3/cross-validation (the shared unlock's rule), with data/processed, node_modules and .venv linked read-only as for this branch; downloads only through pipeline.http",
+  "checkout": "a worktree at the reviewed commit on local f5/spokane tracking origin/f5/spokane (or f5/build tracking origin/f5/build), with data/processed, node_modules and .venv linked read-only as for this branch; downloads only through pipeline.http",
   "release_archive": "off for the run (GLASSBOX_ARCHIVE=0)",
-  "after": "published either way, never rescored; the ordinance's number and day are added to the write-up from the sealed case record after scoring"
+  "after": "published either way, never rescored; the ordinance's number and day are added to the write-up from the sealed case record after scoring",
+  "branches": [
+   {
+    "local": "f5/spokane",
+    "upstream": "origin/f5/spokane"
+   },
+   {
+    "local": "f5/build",
+    "upstream": "origin/f5/build"
+   }
+  ],
+  "branch_rule": "D-419: the shared unlock checks the local branch and its upstream against these pairs (the rule for freeze-3.x scorers, a branch tracking phase3/cross-validation, is unchanged for them); the unlock and every commit-and-push of the scorer refuse outright when the local branch or its push target is main or phase3/cross-validation, which keep the freeze-3.3 model code (D-377)",
+  "resume": "D-419: `uv run --frozen python -m pipeline.spokane_score score --resume` continues from step 5 only when the forecast record is committed and unchanged, bound to this registration's SHA-256 and model code hash, of the same mode (stub false), and no result exists now or in history; it pushes the forecast commit first if it is not on origin. Any other state refuses. An uncommitted forecast record (the marker commit stopped) means no outcome was read; it is removed only by a recorded decision row",
+  "re_push_rule": "D-344: a result written but stopped at its hook or push is committed and pushed as it is with `uv run --frozen python -m pipeline.spokane_score finish`, never recomputed or rescored"
  },
  "guards": {
   "G-A": {
@@ -338,8 +364,8 @@
    ]
   },
   "G-F": {
-   "dry_run_commit": "d9a3a41045633ddd1426fa84ff71f3fa44b5c702",
-   "dataset": "synthetic run file, last-five-years benchmark, seals and West-region place files for 2023 to 2025 in which every row but the synthetic case place's carries poison (pipeline.spokane_score synthetic; validation/accuracy/e196/dry_run/synthetic_inputs.json exists only in the dry run's clone)",
+   "dry_run_commit": "436df1f9d43c73deedfe9bc50ad9bc16778f2b2a",
+   "dataset": "a sparse throwaway clone that never checks out the sealed paths, on f5/spokane tracking origin/f5/spokane; the real score refuses there at its preflight; then a synthetic run file, last-five-years benchmark, seals and West-region place files for 2023 to 2025 in which every row but the synthetic case place's carries poison (pipeline.spokane_score synthetic; validation/accuracy/e196/dry_run/synthetic_inputs.json exists only in the dry run's clone); the stub run stops once after the start marker and is resumed",
    "steps": [
     "commit",
     "push",
@@ -348,11 +374,12 @@
     "unlock"
    ],
    "record": "validation/accuracy/e196/dry_run.json",
-   "result": "pass, 13 steps, 2026-11-15 (validation/accuracy/e196/dry_run.json): the stub run ended FAIL on the synthetic numbers, a dummy result; the second run was refused (scored once)"
+   "result": "pass, 15 steps, 2026-11-15 (validation/accuracy/e196/dry_run.json), in a sparse clone that never checked out the sealed paths: the real score refused at its preflight; the stub run's start marker and result committed through the hooks and pushed to origin/f5/spokane; the stop after the marker resumed; the stub ended FAIL on the synthetic numbers, a dummy result; a second run and a second resume were refused"
   },
   "G-G": {
    "review_record": "validation/reviews/<commit>.json",
-   "required": true
+   "required": true,
+   "binds": "the review record validation/reviews/<commit>.json carries registration_sha256, this file's SHA-256 (D-419); the scorer and the outcome gate refuse otherwise"
   }
  },
  "adequacy": {
@@ -361,5 +388,50 @@
   "macro_episodes_touched": [],
   "components": [],
   "pass_possible": null
- }
+ },
+ "amended_by": "D-419",
+ "inputs_pinned": {
+  "path_taken": "the fallback of the review's MAJOR-2: the forecast could not be computed before Paul has the hash, so every data/processed table it reads is pinned here by SHA-256 and the scorer refuses on any mismatch, before the forecast",
+  "why": "the forecast path reads three sealed or locked files itself: pipeline.retrocast build calls pipeline.crossval.locked (validation/locked_test_set.json) to keep the locked California ADU rows out; cli/baseline-backtest.ts drops sealed county-years from validation/sealed_county_years.json in the refit; cli/run.ts reads validation/retrocasts/fresh_cases.json (line 978) and validation/locked_test_set.json (line 1839). Without them the path would not fail: pipeline.crossval.load_lock returns an empty lock when its file is missing, so a run with those files removed would silently put locked rows into a fit. So the run was not attempted in a clone without them; the scorer refuses when any of them is missing (guard_file_problems), and the dry run shows that refusal in a sparse clone that never checked them out",
+  "files": {
+   "data/processed/ca_adu_county_year.parquet": "598486c0ec6ad0eebc3a5c1909c17482d403a0be7e8a1564e9ab7507b6b00874",
+   "data/processed/climate_zone_county.parquet": "fa68cd53c6bb74fbb2b740fe897114f310e437fba612206aa98a107ea91a1de9",
+   "data/processed/county_land_area.parquet": "49fc08164d647bc4fd8d791e220fb05626f417852f11edb7f2111e67937b0fd9",
+   "data/processed/credit_tightening_annual.parquet": "3d0aace77db97c555962fe8d760866d0ec7c408fe722d1fb7d35516201439267",
+   "data/processed/flood_insurance_county.parquet": "e5651ed90a32abf7aaf109b4d88eec14963ab397a2259bcc8163dfcd8ebfcb08",
+   "data/processed/frequent_bus_stops.parquet": "f1d43d250fd260c9bb40def0b4199d95044ee1d9b2546b98487ee5bd6746b534",
+   "data/processed/hazard_flood_county.parquet": "8cf7903ec8e9d69cfa17808c4c1acd2045301f9b9bdcf7dd3d0fd438c0eda4ec",
+   "data/processed/hazard_seismic_county.parquet": "a9c331e66beaca9761506135e52bbb3c17781f9ccd49ba24c3f6f0451c56d1ac",
+   "data/processed/homeowners_insurance_county.parquet": "dbfc5420f6eee433c29e81c98115a8d9ff7714703c10e5b3176b134548d17f59",
+   "data/processed/hud_zones_county.parquet": "93eb8fcb0123bc57eaeade64815859c8bc4a85b98bc987ee4e7a3e3f7c4120a3",
+   "data/processed/laus_county_annual.parquet": "dc13d4e2e328f66721432776c74aa58e3507d4f89ac9a5504d4dbb335935f5f8",
+   "data/processed/nri_county.parquet": "1341b763d76b6c6b5d49d37735875ee84b9380216238297774e9a49ded05d01a",
+   "data/processed/permits_county_annual.parquet": "94ed0d88d2034f8b03e625432ce63dc7a48e2c6e0e80206a10c48f87d98439ce",
+   "data/processed/ppi_residential_inputs_annual.parquet": "5c645684feda0e3190e78ad4fb976af742dc3f4eaf732f180cfd03044bfa16d1",
+   "data/processed/provenance.json": "0ce7f72595f869b400713c947747b1701546a3e30f6f03181ef56b6defa7e16e",
+   "data/processed/qcew_county_annual.parquet": "48d439384d93f2c94e3a7a0a328e43f49a45bd809497c8427a057de0007e75a3",
+   "data/processed/rail_stops.parquet": "d8d2df974e35d625f022fd03ce894b4a73dc121d3a1ab96d2c891cae09bece30",
+   "data/processed/treasury_yields_annual.parquet": "c9711d5be5497e77f17ebba2b58f7cb0e6c165cb8d6027b8c13e4f06a387f9f3",
+   "data/processed/wildfire_county.parquet": "51888bd1e6b2a8fe70f001f7f2e4452eb3f86ad8c43bebe0fc62e3c516144f3e"
+  },
+  "downloads": "the as-of build also downloads public pre-reform files through pipeline.http (ACS 5-year sequence files, the 2010 Gazetteer tract and county files, the 1990s BPS county files, the West-region BPS place files for 1990 to 2021); they are not pinned here (not fetched before scoring) and their URLs and SHA-256s go into the forecast record with the as-of manifest",
+  "recorded_at_scoring": "the as-of manifest's table SHA-256s, the refit outputs' SHA-256s (validation/accuracy/e196/refit/spokane_boca_2022/), the run ID and the model code hash, all in the forecast record pushed before the outcome is read"
+ },
+ "amendments": [
+  {
+   "id": 1,
+   "date": "2026-11-15",
+   "decision": "D-419",
+   "reason": "independent G-G review: FIX FIRST",
+   "before_any_sealed_read": true,
+   "superseded_registration_sha256": "338d9eebecdfe1a8d7924c21e323b306b680aaf954269c6283b6d145c002d2fb",
+   "superseded_sent_to_paul": false,
+   "changes": [
+    "MAJOR-1: scoring branches named (f5/spokane or f5/build, each tracking its own origin branch); main and phase3/cross-validation refused outright by the unlock and every commit-and-push",
+    "MAJOR-2: the forecast path reads sealed and locked files itself, so it is not run before Paul has the hash; fallback taken: every data/processed input pinned by SHA-256 (inputs_pinned), the scorer refusing on mismatch and on a missing guard file",
+    "MAJOR-3: a resume path for a committed, bound forecast with no result; the result's commit and push inside the recorded-stop path; the D-344 re-push rule (finish); the dry run rehearses the real preflight, the marker and result commits through the hooks, a stop after the marker and the resume, in a sparse clone",
+    "minor: the outcome gate checks the unlock, the review record bound to this SHA-256, stub false and the model hash; rounding stated; a pre-D-087 exposure row; policy changes inside 2023 to 2025 not modelled; packages, data/frozen and turbo frozen; outcome files never cached; the remote is origin"
+   ]
+  }
+ ]
 }
