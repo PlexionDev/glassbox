@@ -1,9 +1,9 @@
 {
- "generated": "2026-11-08T23:14:12",
+ "generated": "2026-11-15T09:17:59",
  "run_ids": {
-  "42": "fd366090b092",
+  "42": "cefc59635355",
   "42_counties": 67,
-  "33": "8640cd9a96b2",
+  "33": "03a33854dbee",
   "33_counties": 10
  },
  "rows": [
@@ -1133,28 +1133,28 @@
    "area": "Speed",
    "metric": "Full state build, command line (production draws, sensitivity panel computed)",
    "target": "PA build < 2 min (Paul, D-064 amendment)",
-   "value": 48.5,
+   "value": 50.0,
    "status": "meets",
    "source": "outputs/profile/profile_<fips>.json (`make profile`)",
    "detail": {
     "42": {
-     "total_s": 48.5,
+     "total_s": 50.0,
      "draws": 5000,
-     "peak_rss_mb": 1831,
+     "peak_rss_mb": 1697,
      "slowest_phase": {
       "phase": "assemble and write output",
-      "ms": 25503,
-      "heap_mb": 142
+      "ms": 26009,
+      "heap_mb": 172
      }
     },
     "33": {
-     "total_s": 20.7,
+     "total_s": 30.4,
      "draws": 5000,
-     "peak_rss_mb": 1070,
+     "peak_rss_mb": 1142,
      "slowest_phase": {
       "phase": "assemble and write output",
-      "ms": 12109,
-      "heap_mb": 123
+      "ms": 12409,
+      "heap_mb": 152
      }
     }
    }

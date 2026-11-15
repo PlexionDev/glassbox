@@ -15,7 +15,10 @@ Usage:
   node cli/run.ts --state 42 && node cli/run.ts --state 33
   node cli/run.ts --state 42 --exclude-places 4260000:42101,4261000:42003 --out-dir outputs/bill_sb1346
       (needs data/processed/acs5_place_housing.parquet, D-093; pass --data-dir to a folder that has it)
-  node cli/run.ts --state 42 --set middle_max_units=4 --middle-parking market --out-dir outputs/bill_hb2185
+  node cli/run.ts --state 42 --set middle_max_units=4 --middle-parking market --reach-population hb2185 --out-dir outputs/bill_hb2185
+      (HB 2185 on its own section 602(d) reading, the tiers by town size: the bill's official run from freeze-5, D-405)
+  node cli/run.ts --state 42 --set middle_max_units=4 --middle-parking market --out-dir outputs/bill_hb2185_statewide
+      (HB 2185 applied in every municipality: a what-if, labelled as such; D-424)
   uv run python -m pipeline.external_benchmarks
 """
 
@@ -39,6 +42,7 @@ RUNS = {
     "33": "outputs/run_33.json",
     "SB 1346": "outputs/bill_sb1346/run_42.json",
     "HB 2185": "outputs/bill_hb2185/run_42.json",
+    "HB 2185 statewide": "outputs/bill_hb2185_statewide/run_42.json",
 }
 
 # D-157: the panel reads Pennsylvania and New Hampshire runs only; a no-inspection state must never be added here.
@@ -228,12 +232,13 @@ def build() -> dict:
     bills = [
         ("HB 2186", "adu_benchmark", pa, "HB 2186 (ADU by right, all municipalities): detached ADUs only (its headline counts all ADU types, D-175)", False),
         ("SB 1346", "adu_benchmark", runs["SB 1346"], SB1346_LABEL, False),
-        ("HB 2185", "missing_middle_benchmark", runs["HB 2185"], "HB 2185 (duplex to quadplex by right, no parking minimums for them)", False),
+        ("HB 2185", "missing_middle_benchmark", runs["HB 2185"], "HB 2185 (duplex to quadplex by right, no parking minimums for them), on its own section 602(d) reading: homes allowed by town size (the bill's official run)", False),
+        ("HB 2185 statewide", "missing_middle_benchmark", runs["HB 2185 statewide"], "HB 2185 applied in every municipality (a what-if, not the bill's reading)", False),
         ("HB 2155", "parking_benchmark", pa, "HB 2155 (no municipal parking minimums): parking benchmark unchanged", True),
     ]
     for bill, name, run, label, _ in bills:
         inc = _scenario(run, name)
-        row = _noproj("PA-" + bill.replace(" ", ""), "42", name, bill, gb(run, label, "additional homes permitted vs the no-reform baseline, 2027-2031", inc),
+        row = _noproj("PA-" + bill.replace(" ", ""), "42", name, None if bill.endswith("statewide") else bill, gb(run, label, "additional homes permitted vs the no-reform baseline, 2027-2031", inc),
                       SEARCHED_PA_REFORM, LIMIT23_INCREMENT if name in INHERITS_LOW_BIAS else None,
                       {"plan_added_production_five_year": gap5, "share_of_plan_gap": round(inc["p50"] / gap5, 3),
                        "note": "Context only, not a benchmark: the increment as a share of the Housing Action Plan's +18,500 homes a year."})

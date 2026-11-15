@@ -1,4 +1,4 @@
-# Live goldens at freeze-5: every change traced, acceptance held (D-424)
+# Live goldens at freeze-5: every change traced, accepted (D-424)
 
 The seven live goldens (`make golden`, cli/golden.ts, 300 draws, seed fixed) were last accepted at D-363 (freeze-3.3)
 and not re-accepted after freeze-5's code changes, so all seven failed by run hash at the freeze-5 validation (V4).
@@ -48,3 +48,12 @@ gives for the published files (validation/freeze5/figure_diff.md: "Westmoreland'
 its land", "Pennsylvania runs regenerated (Westmoreland's flood share moves statewide sums)", D-405 (E-195)).
 
 The golden fixtures (CI, `make golden-ci`) were already accepted at freeze-5 as E-195 and pass; they are not changed.
+
+## Accepted (coordinator's approval, D-424 round 2)
+
+Accepted with `make golden ACCEPT=D-424` on the trace above only (D-387, D-405, E-195); `make golden` then matches 7 of 7.
+The external benchmark panel was rebuilt on the freeze-5 runs (pipeline.external_benchmarks): every row now cites a
+freeze-5 run ID, and HB 2185's row is the bill's own section 602(d) reading (the published brief run, byte for byte:
+4,758, 80% range 2,698 to 7,694), with HB 2185 applied in every municipality kept beside it as a labelled what-if
+(6,051, 3,365 to 9,887). Scorecard after both: 15 meets, 3 misses, 24 reported, 5 not yet measured (golden runs 10 of 10).
+No validation result was used to justify any of it.

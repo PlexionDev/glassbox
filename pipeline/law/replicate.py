@@ -83,7 +83,11 @@ def check_one(j: dict) -> list[str]:
     got = latest(st)
     mpath = MANIFESTS / f"{st}.json"
     if got is None:
-        return [f"{j['abbr']}: no stored snapshot"] if mpath.exists() else []
+        # D-424: a manifest whose jurisdiction the source guard refused at acquisition says so (not_acquired); that is a
+        # disclosed exception, printed by cmd_check, not a difference. Any other manifest without a snapshot fails.
+        if mpath.exists() and not json.loads(mpath.read_text()).get("not_acquired"):
+            return [f"{j['abbr']}: no stored snapshot"]
+        return []
     date, path = got
     errs = []
     folder = path.parent
@@ -131,6 +135,12 @@ def cmd_check(only: set[str] | None) -> int:
         n += 1
     for e in errs:
         print(f"FAIL {e}")
+    for j in jurisdictions():
+        mpath = MANIFESTS / f"{j['abbr'].lower()}.json"
+        if (not only or j["abbr"] in only) and latest(j["abbr"].lower()) is None and mpath.exists():
+            note = json.loads(mpath.read_text()).get("not_acquired")
+            if note:
+                print(f"DISCLOSED {j['abbr']}: no stored snapshot; {note['disclosure']}")
     print(f"law-replicate: {n} jurisdiction(s) checked; {len(errs)} difference(s)")
     return 1 if errs else 0
 

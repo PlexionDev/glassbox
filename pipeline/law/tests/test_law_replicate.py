@@ -33,3 +33,18 @@ def test_manifest_and_check_catch_a_changed_text_or_raw_file(tmp_path, monkeypat
     (d / "snapshot.json").write_text(json.dumps(_snap("Sec. 1. Text.")))
     (d / "raw" / "a.html").write_bytes(b"<p>Changed.</p>")
     assert any("differs from its recorded SHA-256" in e for e in replicate.check_one({"abbr": "ZZ", "adapter": "pa"}))
+
+
+def test_a_refused_jurisdiction_is_a_disclosed_exception_only_with_its_note(tmp_path, monkeypatch):
+    """D-424: a committed manifest with no stored snapshot fails, unless it carries the source guard's refusal note."""
+    law, man = tmp_path / "law", tmp_path / "manifests"
+    law.mkdir()
+    man.mkdir()
+    monkeypatch.setattr(replicate, "LAW", law)
+    monkeypatch.setattr(replicate, "MANIFESTS", man)
+    j = {"abbr": "ZZ", "adapter": "generic"}
+    (man / "zz.json").write_text(json.dumps({"jurisdiction": "ZZ", "snapshot_date": "2026-10-18"}))
+    assert replicate.check_one(j) == ["ZZ: no stored snapshot"]
+    (man / "zz.json").write_text(json.dumps({"jurisdiction": "ZZ", "snapshot_date": "2026-10-18",
+                                             "not_acquired": {"disclosure": "refused by the source guard"}}))
+    assert replicate.check_one(j) == []
