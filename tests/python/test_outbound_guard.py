@@ -67,6 +67,8 @@ GIT_REMOTE_ALLOW = {
                                          "local path, no remote reached)",
     ("tools/e194_market_balance.py", "clone"): "E-194 dry run only (D-397): clones this checkout into a throwaway local folder (git "
                                                "clone of a local path, no remote reached)",
+    ("pipeline/e197_score.py", "clone"): "E-197 dry run only (freeze-5 validation): clones this checkout into a throwaway local "
+                                         "folder (git clone of a local path, no remote reached)",
 }
 # Process calls whose command is built in a variable: each file and what the variable holds (checked by hand, 2026-10-18).
 VARIABLE_CMD = {
@@ -76,6 +78,9 @@ VARIABLE_CMD = {
                               "run's throwaway clone pushes to its own local bare remote) or uv run python -m pipeline.e189_score / "
                               "pipeline.e189_unlock inside that clone (offline); outcome files through pipeline.http.download (D-337)",
     "pipeline/e189_forecasts.py": "cmd = node cli/run.ts --state S --e189-forecast FILE (the frozen E-189 forecasts; offline)",
+    "pipeline/e197_score.py": "env_cmd = uv run python -m pipeline.e197_score score --mode dry_run --fixture DIR inside the dry run's "
+                              "throwaway clone (offline; open_url stubbed); the real run's outcome files go through "
+                              "pipeline.http.download",
     "pipeline/scoring_v4.py": "cmd = node cli/baseline-backtest.ts (D-324 calibration inputs and scored tables; offline)",
     "pipeline/e188_score.py": "cmd = node cli/baseline-backtest.ts or uv run python -m pipeline.e188_pools (D-326 E-188 runs; offline)",
     "pipeline/eval_forecasts.py": "cmd = node cli/baseline-backtest.ts or node cli/turbo-t3*.ts (P0 reproductions of stored scores; offline)",
