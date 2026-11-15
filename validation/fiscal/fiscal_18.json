@@ -2012,7 +2012,8 @@
   "state": "the state government"
  },
  "not_available": [
-  "published tax rates (pipeline/fiscal_rates.yaml has no entry): sales, income and transfer tax lines left out",
+  "State tax rates: Indiana's tax rates are not read, because the Indiana Department of Revenue site's terms allow personal use only and the General Assembly's code site refuses automated access. Sales, income and transfer tax lines are left out.",
+  "County local income tax on construction wages: Indiana's county local income tax rates are published by the Department of Revenue, whose site's terms allow personal use only, so the county local income tax on construction wages is not counted.",
   "ADU fees: no open fee sample for ADUs (left at zero)",
   "Residents' state income, sales and fuel taxes and the state's yearly costs for them: left out together (D-355)",
   "First sale of a new home: its transfer tax is not counted (resales only)",
@@ -105666,5 +105667,49 @@
  "seed": 20261108,
  "state_fips": "18",
  "state_name": "Indiana",
+ "state_tax_lines": {
+  "county/local_income_tax_on_construction_wages": {
+   "label": "County local income tax on construction wages",
+   "level": "county",
+   "status": "not worked out",
+   "why": "Indiana's county local income tax rates are published by the Department of Revenue, whose site's terms allow personal use only, so the county local income tax on construction wages is not counted."
+  },
+  "county/local_sales_tax_on_materials": {
+   "label": "Local sales tax on materials",
+   "level": "county",
+   "status": "not worked out",
+   "why": "Indiana's tax rates are not read, because the Indiana Department of Revenue site's terms allow personal use only and the General Assembly's code site refuses automated access."
+  },
+  "municipality/local_sales_tax_on_materials": {
+   "label": "Local sales tax on materials",
+   "level": "municipality",
+   "status": "not worked out",
+   "why": "Indiana's tax rates are not read, because the Indiana Department of Revenue site's terms allow personal use only and the General Assembly's code site refuses automated access."
+  },
+  "municipality/realty_transfer_tax_on_resales": {
+   "label": "Local realty transfer tax on resales",
+   "level": "municipality",
+   "status": "not worked out",
+   "why": "Indiana's tax rates are not read, because the Indiana Department of Revenue site's terms allow personal use only and the General Assembly's code site refuses automated access."
+  },
+  "state/income_tax_on_construction_wages": {
+   "label": "Income tax on construction wages",
+   "level": "state",
+   "status": "not worked out",
+   "why": "Indiana's income tax rate for the model's years is not read, because the Department of Revenue site's terms allow personal use only and the General Assembly's code site refuses automated access, so income tax on construction wages is not counted."
+  },
+  "state/realty_transfer_tax_on_resales": {
+   "label": "Realty transfer tax on resales",
+   "level": "state",
+   "status": "not worked out",
+   "why": "Whether Indiana taxes real estate transfers is not read, because the Department of Revenue site's terms allow personal use only and the General Assembly's code site refuses automated access, so no transfer tax on resales is counted."
+  },
+  "state/sales_use_tax_on_materials": {
+   "label": "Sales and use tax on materials",
+   "level": "state",
+   "status": "not worked out",
+   "why": "Indiana's sales and use tax rate is not read, because the Department of Revenue site's terms allow personal use only and the General Assembly's code site refuses automated access, so sales tax on materials is not counted."
+  }
+ },
  "what": "Public revenue and service costs that the homes in each published run would bring, by level of government, statewide and by county, P10, P50 and P90 (dollars). Supporting insight: homes are the headline."
 }

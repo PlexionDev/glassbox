@@ -33,6 +33,10 @@ export const PAGES: string[] = [
   ...WS.flatMap(([st, ps]) => ps.map((p) => `/workspace/?state=${st}&policy=${p}`)),
   ...GEOS.map((g) => `/workspace/?state=PA&policy=hb2185&geo=${g}`), ...GEOS.map((g) => `/workspace/?state=PA&policy=hb2186&geo=${g}`),
   "/workspace/?state=NH&policy=middle&geo=county:33011",
+  // the state pages and their Public budgets panels (D-416: Indiana, New Hampshire, Oklahoma among them), each
+  // at current law and at a benchmark
+  ...["PA", "NH", "IN", "KS", "OK"].flatMap((st) => [`/states/?state=${st}`, `/states/?state=${st}&budget=middle`]),
+  "/workspace/?state=NH&policy=fees", "/workspace/?state=NH&policy=adu&geo=county:33015",
   "/workspace/?state=PA&policy=sb1346&geo=house:012&lv=adu_types:detached,by_right:hearing,relief_odds:0.5",
   "/workspace/?state=PA&policy=hb2185&lv=reach_population:statewide,homes_per_lot:3",
   // lever settings with their own funnel and lenses (D-413, D-414): group A (keeps the official Unlocked and Fits),

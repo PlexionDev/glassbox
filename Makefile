@@ -58,9 +58,9 @@
 #   make lever-grid   the stored lever runs (29 full runs on the live path, 5,000 draws, about 1 minute each; needs the
 #                     live tables of make data-live) -> outputs/levers/, then app/public/bundles/pa/levers.json (D-350)
 #   make hero-baselines  every state's published full current-law run -> outputs/hero_baselines/ (about an hour; the
-#                     prerequisite of make fiscal-data for Indiana and Kansas)
+#                     prerequisite of make fiscal-data for Indiana, Kansas and Oklahoma)
 #   make fiscal-bundles  the fiscal calculation from the committed inputs (make fiscal), then the Public budgets bundles
-#                     app/public/bundles/<pa|in|ks>/fiscal.json (D-354 to D-358)
+#                     app/public/bundles/<pa|nh|in|ks|ok>/fiscal.json (D-354 to D-358)
 #   make state-bundles  Indiana, Kansas and Oklahoma: their app runs (about 1 minute each), the Kansas law run (SB 418 and HB 2088, D-375), their
 #                     answer and district bundles and their baseline and data panels (D-353)
 #   make accuracy-bundle  app/public/bundles/accuracy.json from the calibration card (D-350, D-362)
@@ -463,7 +463,7 @@ briefs-pdf:
 # Fiscal effects by level of government (W8a, D-354): fiscal-data downloads the open inputs through the source guard and
 # builds validation/fiscal/inputs_<fips>.json from them and the published full runs (make briefs-runs; other states'
 # runs in outputs/hero_baselines/); fiscal reruns the calculation from the committed inputs (offline, seeded).
-FISCAL_STATES ?= 42 33 18 20
+FISCAL_STATES ?= 42 33 18 20 40
 fiscal-data:
 	for s in $(FISCAL_STATES); do uv run --frozen python -m pipeline.fiscal_fetch --state $$s || exit 1; uv run --frozen python -m pipeline.fiscal_inputs --state $$s || exit 1; done
 

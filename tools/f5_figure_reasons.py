@@ -17,7 +17,8 @@ def load(rule) -> None:
     rule("f5_lens_files", "app/public/bundles/pa/lenses/*", ADDED, "D-397", "Five Lenses bundle added by lane L")
     rule("f5_lever_shards", "app/public/bundles/pa/levers_blocks/*", ADDED, "D-387, D-406", "The F5 lever file's per-run blocks, in shards under 5 MB")
     rule("f5_fiscal_district_files", "app/public/bundles/pa/fiscal_districts/*", ADDED, "D-402", "District public budgets, one file per scenario")
-    rule("f5_nh_fiscal", "app/public/bundles/nh/fiscal.json", ADDED, "D-404, D-406", "New Hampshire public budgets from Census and ACS inputs")
+    rule("f5_nh_fiscal", "app/public/bundles/nh/fiscal.json", ADDED, "D-404, D-406, D-416", "New Hampshire public budgets from Census and ACS inputs; every benchmark and the statutory transfer tax on the state line (D-416)")
+    rule("f5_ok_fiscal", "app/public/bundles/ok/fiscal.json", ADDED, "D-416", "Oklahoma public budgets from Census and ACS inputs, its published run and the Tax Commission's published rates")
     rule("f5_places", "app/public/bundles/pa/places/*", ADDED, "D-370", "Place data bundles")
     rule("removed", "*", r"^/\(file removed\)$", "D-406", "File no longer published")
 

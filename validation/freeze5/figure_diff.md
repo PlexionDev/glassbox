@@ -9,7 +9,8 @@ Against the freeze-3.3 tag (381080cc8). Every changed number, added file and rem
 | Funnel bundle (Unlocked, Fits, Likely built) added by lane U/F | D-391, D-405, D-406 | 0 | 2,894 | 2,894 | 0 |
 | Five Lenses bundle added by lane L | D-397 | 0 | 2,894 | 2,894 | 0 |
 | The F5 lever file's per-run blocks, in shards under 5 MB | D-387, D-406 | 0 | 7 | 7 | 0 |
-| New Hampshire public budgets from Census and ACS inputs | D-404, D-406 | 0 | 1 | 1 | 0 |
+| New Hampshire public budgets from Census and ACS inputs; every benchmark and the statutory transfer tax on the state line (D-416) | D-404, D-406, D-416 | 0 | 1 | 1 | 0 |
+| Oklahoma public budgets from Census and ACS inputs, its published run and the Tax Commission's published rates | D-416 | 0 | 1 | 1 | 0 |
 | Pencils observed-measure bundles added (Pennsylvania and New Hampshire) | D-389, D-401, D-403 | 0 | 3,394 | 3,394 | 0 |
 | Indiana and Kansas budgets read the run their answers show | D-402, D-406 | 14,045 | 2 | 0 | 0 |
 | Pennsylvania budgets on the regenerated runs (Westmoreland flood share, HB 2185) | D-402, D-405, D-406 | 11,662 | 1 | 0 | 0 |

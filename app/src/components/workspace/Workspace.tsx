@@ -89,6 +89,9 @@ export function Workspace() {
   const [err, setErr] = useState<string | null>(null);
   const [fiscal, setFiscal] = useState<FiscalBundle | null>(null);
   const [fiscalErr, setFiscalErr] = useState<string | null>(null);
+  // D-416: New Hampshire's public budgets (bundles/nh/fiscal.json) in its workspace too
+  const [nhFiscal, setNhFiscal] = useState<FiscalBundle | null>(null);
+  const [nhFiscalErr, setNhFiscalErr] = useState<string | null>(null);
   const [market, setMarket] = useState<MarketBundle | null>(null);
   const [marketErr, setMarketErr] = useState<string | null>(null);
   const [figs, setFigs] = useState<DisplayFiguresFile | null>(null);
@@ -104,6 +107,7 @@ export function Workspace() {
     fetchReader(`${BASE}hero`).json("geo.json").then((x) => setGeo(x as WsGeo)).catch(fail);
     loadBundle(fetchReader(`${BASE}bundles/nh/districts`)).then(setNhB).catch(fail);
     r.json("fiscal.json").then((x) => setFiscal(parseFiscal(x))).catch((e: unknown) => setFiscalErr(String(e)));
+    fetchReader(`${BASE}bundles/nh`).json("fiscal.json").then((x) => setNhFiscal(parseFiscal(x))).catch((e: unknown) => setNhFiscalErr(String(e)));
     fetchReader(`${BASE}bundles`).json("market.json").then((x) => setMarket(parseMarket(x))).catch((e: unknown) => setMarketErr(String(e)));
     // D-360: lower estimates and bust-window coverage beside the ranges; if the file fails to load, those lines are left out
     fetchReader(`${BASE}bundles`).json("display_figures.json").then((x) => setFigs(parseDisplayFigures(x))).catch(() => setFigs(null));
@@ -443,8 +447,8 @@ export function Workspace() {
 
         <section className="ws-card ws-fiscal" id="ws-fiscal" aria-labelledby="ws-fiscal-title">
           <h2 id="ws-fiscal-title" className="ws-h2">Public budgets for {name}{policyLabel ? `: ${policyLabel}` : ": current law"}</h2>
-          <FiscalPanel b={st === "PA" ? fiscal : null} file="app/public/bundles/pa/fiscal.json" stateName={st === "PA" ? "Pennsylvania" : "New Hampshire"} policy={view.policy}
-            geo={view.geo} yours={yours} economy={view.economy} loadError={st === "PA" ? fiscalErr : null} areaName={name} />
+          <FiscalPanel b={st === "PA" ? fiscal : nhFiscal} file={`app/public/bundles/${st === "PA" ? "pa" : "nh"}/fiscal.json`} stateName={st === "PA" ? "Pennsylvania" : "New Hampshire"} policy={view.policy}
+            geo={view.geo} yours={yours} economy={view.economy} loadError={st === "PA" ? fiscalErr : nhFiscalErr} areaName={name} />
         </section>
 
         <section className="ws-card ws-map-card" aria-labelledby="ws-map-title">

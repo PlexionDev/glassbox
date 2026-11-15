@@ -78,3 +78,103 @@ states:
         must_contain: "Kansas imposes a 6.5 percent"
         citation: K.S.A. 79-3603
         note: Applied to building materials as for the other states; Kansas guidance on how contractors are taxed on materials was not read, and local sales taxes are not added.
+  "33":
+    name: New Hampshire
+    # D-416: read from the statute pages on gc.nh.gov (source fiscal_nh_tax_rates); the Department of
+    # Revenue Administration site refuses the guard (D-404). New Hampshire levies no general sales and use tax and no
+    # income tax on wages, said so from the statute text (levies_none); its real estate transfer tax is a state tax.
+    rates:
+      realty_transfer_tax_state:
+        value: 0.015
+        label: measured
+        source: fiscal_nh_tax_rates (New Hampshire General Court, RSA chapter 78-B, Tax on Transfer of Real Property)
+        page: rsa_78-b.htm
+        must_contain:
+          - "The rate of the tax is $.75 per $100, or fractional part thereof, of the price or consideration for such sale, grant, or transfer"
+          - "The rate of tax established in RSA 78-B:1 shall apply to both the purchaser, grantee, assignee or transferee and the seller, grantor, assignor or transferor."
+          - "Tax revenue collected by RSA 78-B:1 shall be divided, with 39 percent of that total revenue deposited in the education trust fund established by RSA 198:39 and the remaining revenue deposited in the general fund."
+        citation: RSA 78-B:1, I(b) (rate) and 78-B:4, III (paid by both purchaser and seller); RSA 78-B:13 (all of it state revenue)
+        note: $0.75 per $100 of the price from the buyer and $0.75 from the seller, 1.5 percent of the price in all; all of it is state revenue (39 percent to the education trust fund, the rest to the general fund), so no local share is counted.
+    levies_none:
+      sales_use_tax_state:
+        why: New Hampshire levies no general sales and use tax; Title V (Taxation) of its statutes has no sales and use tax chapter (its meals and rooms tax does not reach building materials).
+        source: fiscal_nh_tax_rates (New Hampshire General Court, RSA Title V table of contents)
+        page: nhtoc_v.htm
+        must_contain: ["V: TAXATION CHAPTER 71: THE TAX COMMISSION", "CHAPTER 78-A: TAX ON MEALS AND ROOMS", "CHAPTER 78-B: TAX ON TRANSFER OF REAL PROPERTY"]
+        must_not_match: "CHAPTER [0-9]+(-[A-Z])?: (GENERAL |RETAIL )?SALES"
+        citation: RSA Title V, chapters 71 to 90
+      personal_income_tax:
+        why: New Hampshire levies no income tax on wages; its tax on incomes (RSA chapter 77, interest and dividends) is repealed from January 1, 2025, and its commuters income tax (RSA chapter 77-B) from 2017.
+        source: fiscal_nh_tax_rates (New Hampshire General Court, RSA chapters 77 and 77-B)
+        page: rsa_77.htm
+        must_contain: ["CHAPTER 77 TAXATION OF INCOMES", "Entire Chapter was repealed [Repealed by 2021, 91:99, II, eff. Jan. 1, 2025.]"]
+        also: {rsa_77-b.htm: ["CHAPTER 77-B COMMUTERS INCOME TAX", "Entire Chapter was repealed [Repealed by 2017, 54:1, eff. Aug. 1, 2017.]"]}
+        citation: RSA chapter 77 (repealed by 2021, 91:99, II, effective January 1, 2025); RSA chapter 77-B (repealed by 2017, 54:1)
+      local_sales_tax:
+        why: New Hampshire has no sales and use tax at any level; Title V (Taxation) of its statutes has no sales and use tax chapter, so no county or town sales tax applies to building materials.
+        source: fiscal_nh_tax_rates (New Hampshire General Court, RSA Title V table of contents)
+        page: nhtoc_v.htm
+        must_contain: ["V: TAXATION CHAPTER 71: THE TAX COMMISSION", "CHAPTER 78-A: TAX ON MEALS AND ROOMS"]
+        must_not_match: "CHAPTER [0-9]+(-[A-Z])?: (GENERAL |RETAIL |LOCAL )?SALES"
+        citation: RSA Title V, chapters 71 to 90
+      realty_transfer_tax_local:
+        why: New Hampshire's real estate transfer tax is a state tax only; its revenue goes to the education trust fund and the general fund, and no local share or local transfer tax is set in RSA chapter 78-B.
+        source: fiscal_nh_tax_rates (New Hampshire General Court, RSA chapter 78-B, Tax on Transfer of Real Property)
+        page: rsa_78-b.htm
+        must_contain: ["Tax revenue collected by RSA 78-B:1 shall be divided, with 39 percent of that total revenue deposited in the education trust fund established by RSA 198:39 and the remaining revenue deposited in the general fund."]
+        citation: RSA 78-B:13
+  "40":
+    name: Oklahoma
+    # D-416: read through the source access path (pipeline/fiscal_fetch.py, source fiscal_ok_tax_rates);
+    # the statute sites are not read (OSCN refuses the guard by robots; the Legislature's site was unreachable), so the
+    # rates are the Oklahoma Tax Commission's published 2025 figures; local sales tax rates are not read
+    rates:
+      personal_income_tax:
+        # every bracket, the standard deduction and the exemption, done the Kansas way (after D-402): the effective rate
+        # for each county is worked out in pipeline/fiscal.py from the county's median household income (ACS B19013)
+        # and married-couple share (B11001)
+        value: null
+        label: estimated
+        why_estimated: The brackets, standard deductions and exemptions are the Oklahoma Tax Commission's published 2025 figures; the household the rate is worked out for (the county median household income, married couples filing jointly and other households singly, no dependents, standard deduction) is an assumption, applied to construction wages. The 2025 schedule is the latest the Tax Commission publishes; any later change in law for the model's years is not read, because the statute sites refuse automated access or could not be reached.
+        source: fiscal_ok_tax_rates (Oklahoma Tax Commission, Pay Taxes page, 2025 Tax Rates; 2025 Form 511 packet, standard deduction and exemptions)
+        page: pay-taxes.html
+        must_contain:
+          - "2025 TAX RATES Single OR Married Filing Separately"
+          - "$0 up to $1,000: Pay $0.00 plus .25% over $0.00. $1,001 up to $2,500: Pay $2.50 plus .75% over $1,000. $2,501 up to $3,750: Pay $13.75 plus 1.75% over $2,500. $3,751 up to $4,900: Pay $35.63 plus 2.75% over $3,750. $4,901 up to $7,200: Pay $67.25 plus 3.75% over $4,900. $7,201 and over: Pay $153.50 plus 4.75% over $7,200. Head of Household, Married Filing Jointly OR Widow(er)"
+          - "$0 up to $2,000: Pay $0.00 plus .25% over $0.00. $2,001 up to $5,000: Pay $5.00 plus .75% over $2,000. $5,001 up to $7,500: Pay $27.50 plus 1.75% over $5,000. $7,501 up to $9,800 Pay $71.25 plus 2.75% over $7,500. $9,801 up to $14,400: Pay $134.50 plus 3.75% over $9,800. $14,401 and over: Pay $307.00 plus 4.75% over $14,400. 2024 TAX RATES"
+        also:
+          511-Pkt.pdf:
+            - "2025 Oklahoma Resident Individual Income Tax Forms and Instructions"
+            - "If your filing status is “single” or “married filing separate,” your Oklahoma standard deduction is $6,350."
+            - "If your filing status is “married filing joint” or “qualifying surviving spouse,” your Oklahoma standard deduction is $12,700."
+            - "Oklahoma allows $1,000 for each exemption claimed"
+        citation: 68 O.S. 2355 (rates and brackets), as published by the Oklahoma Tax Commission for tax year 2025; standard deduction and exemptions as stated in the 2025 Form 511 packet
+        brackets:
+          single: [[1000, 0.0025], [2500, 0.0075], [3750, 0.0175], [4900, 0.0275], [7200, 0.0375], [null, 0.0475]]
+          joint: [[2000, 0.0025], [5000, 0.0075], [7500, 0.0175], [9800, 0.0275], [14400, 0.0375], [null, 0.0475]]
+        standard_deduction: {single: 6350, joint: 12700}
+        exemption: {single: 1000, joint: 2000}
+        income_basis: ACS 2020-2024 5-year B19013 (median household income) and B11001 (married-couple share of households), county
+      sales_use_tax_state:
+        value: 0.045
+        label: measured
+        source: fiscal_ok_tax_rates (Oklahoma Tax Commission, Sales and Use Tax page)
+        page: sales-use-tax.html
+        must_contain: "Oklahoma sales tax is levied at 4.5% of the gross receipts from the sale or rental of tangible personal property"
+        citation: 68 O.S. 1354
+        note: Applied to building materials as for the other states; Oklahoma guidance on how contractors are taxed on materials was not read, and city and county sales taxes are not added.
+    not_read:
+      realty_transfer_tax_state: Oklahoma's tax on deeds is not read from an official source the project may use (the Oklahoma State Courts Network refuses automated access, the Legislature's site could not be reached, and the Tax Commission pages read do not state a rate), so transfer tax on resales is not counted.
+  "18":
+    name: Indiana
+    # D-416: no Indiana rate is read. The IN.gov Terms of Use (www.in.gov/core/terms_of_use.html, read
+    # through the guard, validation/fiscal/in_rates_terms_evidence.json) grant only a limited licence for personal use,
+    # not for republication or incorporation into any information retrieval system, and the General Assembly's code
+    # site (iga.in.gov) is refused by the guard (its robots file is an HTML page). The refusal is final.
+    rates: {}
+    not_read:
+      _all: Indiana's tax rates are not read, because the Indiana Department of Revenue site's terms allow personal use only and the General Assembly's code site refuses automated access.
+      sales_use_tax_state: Indiana's sales and use tax rate is not read, because the Department of Revenue site's terms allow personal use only and the General Assembly's code site refuses automated access, so sales tax on materials is not counted.
+      personal_income_tax: Indiana's income tax rate for the model's years is not read, because the Department of Revenue site's terms allow personal use only and the General Assembly's code site refuses automated access, so income tax on construction wages is not counted.
+      local_income_tax: Indiana's county local income tax rates are published by the Department of Revenue, whose site's terms allow personal use only, so the county local income tax on construction wages is not counted.
+      realty_transfer_tax_state: Whether Indiana taxes real estate transfers is not read, because the Department of Revenue site's terms allow personal use only and the General Assembly's code site refuses automated access, so no transfer tax on resales is counted.

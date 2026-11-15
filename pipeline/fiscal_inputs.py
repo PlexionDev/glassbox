@@ -436,11 +436,27 @@ def rates(fips: str) -> tuple[dict | None, list[dict]]:
             recs.append(file_record(sid, page))
         return texts[page]
     out = {"rates": {}, "local_sales_tax": {}, "local_transfer_tax_split": spec.get("local_transfer_tax_split")}
-    for k, r in spec["rates"].items():
-        for mc in (r["must_contain"] if isinstance(r["must_contain"], list) else [r["must_contain"]]):
-            if mc not in text(r["page"]):
-                raise InputError(f"{k}: page {r['page']} no longer says {mc!r}")
+
+    def checked(k: str, r: dict) -> None:
+        """Every must_contain string on its page (and on each `also` page); no must_not_match on the page."""
+        pages = [(r["page"], r["must_contain"] if isinstance(r["must_contain"], list) else [r["must_contain"]])]
+        pages += [(pg, v if isinstance(v, list) else [v]) for pg, v in (r.get("also") or {}).items()]
+        for pg, mcs in pages:
+            for mc in mcs:
+                if mc not in text(pg):
+                    raise InputError(f"{k}: page {pg} no longer says {mc!r}")
+        if r.get("must_not_match") and (m := re.search(r["must_not_match"], text(r["page"]))):
+            raise InputError(f"{k}: page {r['page']} now says {m.group(0)!r}")
+    for k, r in (spec.get("rates") or {}).items():
+        checked(k, r)
         out["rates"][k] = {x: r[x] for x in ("value", "label", "source", "citation", "brackets", "standard_deduction", "exemption", "income_basis", "why_estimated") if x in r} | ({"note": r["note"]} if r.get("note") else {})
+    # D-416: taxes the state levies none of, each said so from a checked page; and taxes whose rate is
+    # not read, each with its one-line reason (shown on screen in place of a figure)
+    for k, r in (spec.get("levies_none") or {}).items():
+        checked(k, r)
+        out.setdefault("levies_none", {})[k] = {x: r[x] for x in ("why", "source", "citation")}
+    if spec.get("not_read"):
+        out["not_read"] = dict(spec["not_read"])
     for g, r in (spec.get("local_sales_tax") or {}).items():
         if r["must_contain"] not in text(spec["local_sales_tax_page"]):
             raise InputError(f"local sales tax {g}: page no longer says {r['must_contain']!r}")
@@ -509,6 +525,7 @@ def build(fips: str, full_dir: Path) -> dict:
     pm, pm_recs, pm_why = pums(fips)
     ec, ec_recs = econ_census(fips)
     rt, rt_recs = rates(fips)
+    ib, ib_recs = income_basis(fips) if rt and any("brackets" in r for r in rt["rates"].values()) else (None, [])
     counties = {}
     for g, c in rc.items():
         counties[g] = {**c, "acs": acs.get(g, {}), "bps": bps_c.get(g), "cog": cog_c.get(g), "school": sch.get(g), "jobs": jb.get(g)}
@@ -521,9 +538,10 @@ def build(fips: str, full_dir: Path) -> dict:
         "counties": counties,
         "state": {"bps": bps_s.get(fips), "bps_california": ca, "cog": cog_s, "pums": pm, "pums_not_available": pm_why, "econ_census": ec},
         "rates": rt, "rates_not_available": None if rt else "no published tax rates are recorded for this state in pipeline/fiscal_rates.yaml",
+        **({"income_basis": ib} if ib else {}),
         "adu_cost": adu_params(),
         "crosscheck_school_millage": school_millage_check(fips, {g: c["name"] for g, c in rc.items()}),
-        "files": acs_recs + bps_recs + cog_recs + sch_recs + jb_recs + pm_recs + ec_recs + rt_recs,
+        "files": acs_recs + bps_recs + cog_recs + sch_recs + jb_recs + pm_recs + ec_recs + rt_recs + ib_recs,
         "cautions": COG_CAUTIONS,
     }
 

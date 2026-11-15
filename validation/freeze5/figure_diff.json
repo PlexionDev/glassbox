@@ -51,8 +51,17 @@
   },
   {
    "reason": "f5_nh_fiscal",
-   "decision_rows": "D-404, D-406",
-   "why": "New Hampshire public budgets from Census and ACS inputs",
+   "decision_rows": "D-404, D-406, D-416",
+   "why": "New Hampshire public budgets from Census and ACS inputs; every benchmark and the statutory transfer tax on the state line (D-416)",
+   "numbers_changed": 0,
+   "files": 1,
+   "files_added": 1,
+   "files_removed": 0
+  },
+  {
+   "reason": "f5_ok_fiscal",
+   "decision_rows": "D-416",
+   "why": "Oklahoma public budgets from Census and ACS inputs, its published run and the Tax Commission's published rates",
    "numbers_changed": 0,
    "files": 1,
    "files_added": 1,

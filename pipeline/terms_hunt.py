@@ -48,6 +48,14 @@ RUNS = {  # --run <name>: evidence file, raw folder, guard basis, release archiv
                   "Staging after D-403 (coordinator): New Hampshire Department of Revenue Administration and Department of Education terms and policy pages only", "terms_hunt"),
     "ks_rates": (ROOT / "validation/fiscal/ks_rates_terms_evidence.json", ROOT / "outputs/fiscal_terms/raw",
                  "Item 15 after D-396 (coordinator): Kansas Department of Revenue terms, disclaimer and policy pages only", "terms_hunt"),
+    # D-416 (coordinator): Indiana, New Hampshire and Oklahoma state tax rates for the fiscal
+    # calculation; terms, policy and robots pages read first, before any host is recorded
+    "in_rates": (ROOT / "validation/fiscal/in_rates_terms_evidence.json", ROOT / "outputs/fiscal_terms/raw",
+                 "D-416 (coordinator): Indiana Department of Revenue and Indiana General Assembly terms and policy pages only", "terms_hunt"),
+    "nh_rates": (ROOT / "validation/fiscal/nh_rates_terms_evidence.json", ROOT / "outputs/fiscal_terms/raw",
+                 "D-416 (coordinator): New Hampshire statute and terms pages only", "terms_hunt"),
+    "ok_rates": (ROOT / "validation/fiscal/ok_rates_terms_evidence.json", ROOT / "outputs/fiscal_terms/raw",
+                 "D-416 (coordinator): Oklahoma Tax Commission and Oklahoma Legislature terms and policy pages only", "terms_hunt"),
 }
 
 

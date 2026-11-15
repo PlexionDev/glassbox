@@ -29,7 +29,7 @@ def _bundle_tree(tmp: Path, abbr: str = "ks", fips: str = "20") -> Path:
 def test_committed_fiscal_bundles_clean():
     probs, n, files = bc.fiscal_bundle_problems(ROOT)
     assert probs == []
-    assert files == 4 + len(list((ROOT / "app/public/bundles").glob("*/fiscal_districts/*.json"))) and n > 50000  # D-402: the district files are checked too; D-406: four states (New Hampshire added)
+    assert files == 5 + len(list((ROOT / "app/public/bundles").glob("*/fiscal_districts/*.json"))) and n > 50000  # D-402: the district files are checked too; D-406: four states (New Hampshire added); five with Oklahoma (after D-415)
 
 
 def test_changed_value_dropped_caution_and_extra_key_caught(tmp_path):

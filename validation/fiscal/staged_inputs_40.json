@@ -1,0 +1,1960 @@
+{
+ "built_by": "uv run --frozen python -m pipeline.fiscal_ok_staging",
+ "counties": {
+  "40001": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00483,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 554.68
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 701.3
+    },
+    "population": 21955,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 4131,
+    "value": 13449
+   }
+  },
+  "40003": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00583,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 445.09
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 1069.25
+    },
+    "population": 5718,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 922,
+    "value": 17054
+   }
+  },
+  "40005": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00553,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 701.19
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 739.0
+    },
+    "population": 13912,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 2333,
+    "value": 14375
+   }
+  },
+  "40007": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00784,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 1960.63
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 398.69
+    },
+    "population": 5207,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 907,
+    "value": 15917
+   }
+  },
+  "40009": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00841,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 555.66
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 1921.93
+    },
+    "population": 21468,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 3954,
+    "value": 11045
+   }
+  },
+  "40011": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00575,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 387.11
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 2992.7
+    },
+    "population": 9447,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 2146,
+    "value": 16402
+   }
+  },
+  "40013": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00639,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 280.2
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 1034.23
+    },
+    "population": 48998,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 8274,
+    "value": 11000
+   }
+  },
+  "40015": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00541,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 254.74
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 964.68
+    },
+    "population": 28684,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 4680,
+    "value": 12663
+   }
+  },
+  "40017": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00972,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 216.94
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 714.26
+    },
+    "population": 153192,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 32393,
+    "value": 9921
+   }
+  },
+  "40019": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00738,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 598.56
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 1595.39
+    },
+    "population": 48353,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 8605,
+    "value": 11183
+   }
+  },
+  "40021": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00541,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 299.86
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 3759.95
+    },
+    "population": 49019,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 6972,
+    "value": 12446
+   }
+  },
+  "40023": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00411,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 623.51
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 1467.23
+    },
+    "population": 14646,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 2159,
+    "value": 11874
+   }
+  },
+  "40025": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00401,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 4646.15
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 1174.83
+    },
+    "population": 2145,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 380,
+    "value": 15508
+   }
+  },
+  "40027": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.01001,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 245.67
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 3185.71
+    },
+    "population": 287066,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 45975,
+    "value": 9949
+   }
+  },
+  "40029": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00526,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 1513.69
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 454.98
+    },
+    "population": 5587,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 1066,
+    "value": 16194
+   }
+  },
+  "40031": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00885,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 3133.39
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 1312.24
+    },
+    "population": 121099,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 21083,
+    "value": 11165
+   }
+  },
+  "40033": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00737,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 1150.99
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 891.47
+    },
+    "population": 5676,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 995,
+    "value": 11873
+   }
+  },
+  "40035": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00547,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 0.0
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 725.45
+    },
+    "population": 14194,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 2428,
+    "value": 13210
+   }
+  },
+  "40037": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00713,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 406.11
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 1040.41
+    },
+    "population": 71485,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 12110,
+    "value": 10511
+   }
+  },
+  "40039": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00688,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 210.73
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 2423.97
+    },
+    "population": 28648,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 5407,
+    "value": 11419
+   }
+  },
+  "40041": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.006,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 472.97
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 563.82
+    },
+    "population": 43136,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 6406,
+    "value": 12426
+   }
+  },
+  "40043": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00516,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 2737.69
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 1715.47
+    },
+    "population": 4815,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 1059,
+    "value": 17167
+   }
+  },
+  "40045": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00736,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 3796.08
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 820.1
+    },
+    "population": 3830,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 741,
+    "value": 18216
+   }
+  },
+  "40047": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00868,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 6.52
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 2964.12
+    },
+    "population": 60869,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 11228,
+    "value": 10866
+   }
+  },
+  "40049": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00553,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 638.4
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 1045.18
+    },
+    "population": 27691,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 5217,
+    "value": 11834
+   }
+  },
+  "40051": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.0068,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 1513.86
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 991.15
+    },
+    "population": 55906,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 9529,
+    "value": 11353
+   }
+  },
+  "40053": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00485,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 552.84
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 2172.46
+    },
+    "population": 4372,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 753,
+    "value": 20649
+   }
+  },
+  "40055": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.005,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 580.82
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 1302.07
+    },
+    "population": 5704,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 880,
+    "value": 12661
+   }
+  },
+  "40057": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00674,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 1094.64
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 1108.72
+    },
+    "population": 2557,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 492,
+    "value": 12673
+   }
+  },
+  "40059": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00639,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 2865.97
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 1681.53
+    },
+    "population": 3611,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 735,
+    "value": 12146
+   }
+  },
+  "40061": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00431,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 348.01
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 522.61
+    },
+    "population": 12652,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 2207,
+    "value": 11343
+   }
+  },
+  "40063": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00603,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 440.2
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 956.5
+    },
+    "population": 13126,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 2177,
+    "value": 14679
+   }
+  },
+  "40065": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00594,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 4148.2
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 3326.6
+    },
+    "population": 24305,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 4511,
+    "value": 11005
+   }
+  },
+  "40067": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00627,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 172.97
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 1008.91
+    },
+    "population": 5949,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 1106,
+    "value": 15553
+   }
+  },
+  "40069": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00558,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 229.86
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 1032.06
+    },
+    "population": 10824,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 1804,
+    "value": 13172
+   }
+  },
+  "40071": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00658,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 123.91
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 3473.12
+    },
+    "population": 43274,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 7546,
+    "value": 10888
+   }
+  },
+  "40073": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00576,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 2092.05
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 1485.83
+    },
+    "population": 15806,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 3721,
+    "value": 17594
+   }
+  },
+  "40075": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00583,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 48.39
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 1058.0
+    },
+    "population": 8741,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 1548,
+    "value": 12394
+   }
+  },
+  "40077": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00525,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 659.99
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 432.0
+    },
+    "population": 10132,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 1491,
+    "value": 10971
+   }
+  },
+  "40079": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00623,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 705.94
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 983.38
+    },
+    "population": 49935,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 9230,
+    "value": 11767
+   }
+  },
+  "40081": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00562,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 449.17
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 804.91
+    },
+    "population": 35045,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 5308,
+    "value": 11613
+   }
+  },
+  "40083": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00776,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 362.32
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 539.91
+    },
+    "population": 48777,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 4620,
+    "value": 10560
+   }
+  },
+  "40085": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00627,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 2596.68
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 433.33
+    },
+    "population": 10230,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 1780,
+    "value": 12315
+   }
+  },
+  "40087": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00791,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 409.79
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 1408.39
+    },
+    "population": 41348,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 8634,
+    "value": 9347
+   }
+  },
+  "40089": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00365,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 631.97
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 831.17
+    },
+    "population": 32772,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 6525,
+    "value": 12544
+   }
+  },
+  "40091": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00569,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 0.0
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 761.6
+    },
+    "population": 19635,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 2874,
+    "value": 12153
+   }
+  },
+  "40093": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00628,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 863.97
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 1210.98
+    },
+    "population": 7579,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 1123,
+    "value": 14613
+   }
+  },
+  "40095": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00549,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 152.33
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 565.79
+    },
+    "population": 17114,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 3028,
+    "value": 11859
+   }
+  },
+  "40097": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00649,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 563.01
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 711.56
+    },
+    "population": 41152,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 6914,
+    "value": 14404
+   }
+  },
+  "40099": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00416,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 1759.3
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 1281.4
+    },
+    "population": 13955,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 2361,
+    "value": 10565
+   }
+  },
+  "40101": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00666,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 407.68
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 1257.88
+    },
+    "population": 67610,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 12018,
+    "value": 11187
+   }
+  },
+  "40103": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00801,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 1065.51
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 1621.88
+    },
+    "population": 11113,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 2019,
+    "value": 14665
+   }
+  },
+  "40105": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00647,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 12.5
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 837.53
+    },
+    "population": 10076,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 1625,
+    "value": 11666
+   }
+  },
+  "40107": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00483,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 320.19
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 1039.35
+    },
+    "population": 11765,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 1718,
+    "value": 13266
+   }
+  },
+  "40109": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00967,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 250.27
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 2469.05
+    },
+    "population": 804041,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 116550,
+    "value": 10911
+   }
+  },
+  "40111": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00657,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 152.25
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 785.4
+    },
+    "population": 38234,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 6292,
+    "value": 11202
+   }
+  },
+  "40113": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00685,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 478.47
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 852.73
+    },
+    "population": 46642,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 3552,
+    "value": 13305
+   }
+  },
+  "40115": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00619,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 372.87
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 1778.07
+    },
+    "population": 30879,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 5587,
+    "value": 11451
+   }
+  },
+  "40117": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00666,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 381.42
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 753.62
+    },
+    "population": 16381,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 2494,
+    "value": 10623
+   }
+  },
+  "40119": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00852,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 441.09
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 2157.14
+    },
+    "population": 81755,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 10725,
+    "value": 11676
+   }
+  },
+  "40121": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00502,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 719.52
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 3523.36
+    },
+    "population": 43679,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 7368,
+    "value": 13153
+   }
+  },
+  "40123": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00647,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 597.94
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 1511.16
+    },
+    "population": 38397,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 7087,
+    "value": 11559
+   }
+  },
+  "40125": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00663,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 490.62
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 912.56
+    },
+    "population": 72998,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 12535,
+    "value": 11246
+   }
+  },
+  "40127": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00392,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 1531.63
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 922.61
+    },
+    "population": 10970,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 1996,
+    "value": 12855
+   }
+  },
+  "40129": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00456,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 4884.59
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 1107.56
+    },
+    "population": 3570,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 713,
+    "value": 17449
+   }
+  },
+  "40131": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00751,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 477.39
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 1069.75
+    },
+    "population": 93155,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 13265,
+    "value": 10928
+   }
+  },
+  "40133": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00616,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 609.41
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 966.76
+    },
+    "population": 24248,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 4430,
+    "value": 12433
+   }
+  },
+  "40135": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00546,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 1280.59
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 1324.62
+    },
+    "population": 41538,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 7590,
+    "value": 11366
+   }
+  },
+  "40137": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00681,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 523.32
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 1854.48
+    },
+    "population": 43100,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 7474,
+    "value": 11170
+   }
+  },
+  "40139": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00692,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 469.07
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 1566.99
+    },
+    "population": 19997,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 4523,
+    "value": 10826
+   }
+  },
+  "40141": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00627,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 393.42
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 1968.46
+    },
+    "population": 7229,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 1292,
+    "value": 12878
+   }
+  },
+  "40143": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00967,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 488.59
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 2261.96
+    },
+    "population": 657589,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 115554,
+    "value": 10427
+   }
+  },
+  "40145": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00791,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 364.84
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 448.55
+    },
+    "population": 82925,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 6558,
+    "value": 9248
+   }
+  },
+  "40147": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.009,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 562.37
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 1323.06
+    },
+    "population": 52222,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 8400,
+    "value": 10021
+   }
+  },
+  "40149": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00524,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 890.86
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 1820.31
+    },
+    "population": 10830,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 1781,
+    "value": 12538
+   }
+  },
+  "40151": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00575,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 1245.42
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 3750.2
+    },
+    "population": 8687,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 1294,
+    "value": 15522
+   }
+  },
+  "40153": {
+   "effective_property_tax_rate": {
+    "label": "estimated",
+    "value": 0.00576,
+    "why": "effective rate from median taxes paid over median home value, not the statutory rate"
+   },
+   "general_spending_per_resident": {
+    "county": {
+     "label": "measured",
+     "value": 0.0
+    },
+    "municipality": {
+     "label": "measured",
+     "value": 1333.74
+    },
+    "population": 19812,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "per_pupil_current_spending": {
+    "basis": "the county's school districts (survey county code), current spending over fall enrolment",
+    "label": "measured",
+    "pupils": 3437,
+    "value": 11678
+   }
+  }
+ },
+ "decision": "D-416 (staged the way D-404 staged New Hampshire's)",
+ "files": [
+  {
+   "bytes": 8679168,
+   "file": "elsec23.txt",
+   "sha256": "db51c7cef12fbe388b231dc498d73a93549174c8783772462c4bd474c879afd0",
+   "source": "fiscal_school_finance_2023"
+  },
+  {
+   "bytes": 18496426,
+   "file": "acsdt5y2024-b25077.dat",
+   "sha256": "89eb2153764a2330b23959d8bbc29b3a8f3016f087b990f2a8ea0d5096d9a816",
+   "source": "fiscal_acs5_values"
+  },
+  {
+   "bytes": 15291783,
+   "file": "acsdt5y2024-b25103.dat",
+   "sha256": "ba3a7cd0955d1d94d8e34632ba9e5e41780a97d4820fa7c534d23da7dfe2e1c8",
+   "source": "fiscal_acs5_values"
+  },
+  {
+   "bytes": 9719280,
+   "file": "2022_Individual_Unit_File.zip",
+   "sha256": "c8de889f6b3320d3be347e3880607346d6440eda82705b26db2fa410fe6e83a5",
+   "source": "fiscal_cog_finance_2022"
+  }
+ ],
+ "no_usable_rate": [],
+ "state_fips": "40",
+ "what": "Oklahoma fiscal inputs staged from national Census sources: per-pupil current spending, the effective property tax rate, and county and municipal general spending per resident for each county; no budget figure is computed here"
+}

@@ -20,7 +20,7 @@ const ROOT = join(import.meta.dirname, "..", "..");
 const raw = (p: string) => readFileSync(join(ROOT, p));
 const bundle = (abbr: string): FiscalBundle => parseFiscal(JSON.parse(raw(`app/public/bundles/${abbr}/fiscal.json`).toString("utf8")));
 const source = (fips: string) => JSON.parse(raw(`validation/fiscal/fiscal_${fips}.json`).toString("utf8")) as unknown;
-const FIPS: Record<string, string> = { pa: "42", in: "18", ks: "20" };
+const FIPS: Record<string, string> = { pa: "42", in: "18", ks: "20", nh: "33", ok: "40" };
 const STATE = { kind: "state", id: null };
 const ok = (v: ReturnType<typeof fiscalView>): FiscalView => { assert.ok(v.ok, v.ok ? "" : v.why); return v as FiscalView; };
 
@@ -45,13 +45,14 @@ test("each fiscal bundle is current, records its source checksum, and keeps ever
     assert.deepEqual(b.cautions, src.cautions);
     assert.deepEqual(b.scenarios, src.scenarios);
   }
-  assert.deepEqual(Object.keys(FISCAL_STATES).sort(), ["IN", "KS", "NH", "PA"]); // D-406: New Hampshire added
+  assert.deepEqual(Object.keys(FISCAL_STATES).sort(), ["IN", "KS", "NH", "OK", "PA"]); // D-406: New Hampshire added; Oklahoma after D-415
 });
 
 test("every figure the panel shows reads back from the bundle and from validation/fiscal at the same pointer", () => {
   const cases: [string, string, { kind: string; id: string | null }][] = [
     ["pa", "hb2185", STATE], ["pa", "hb2186", { kind: "county", id: "42003" }], ["pa", "current", STATE], ["pa", "fees", STATE], ["pa", "sb1346", { kind: "county", id: "42101" }],
     ["in", "current", STATE], ["in", "adu", STATE], ["ks", "current", STATE], ["ks", "middle", STATE],
+    ["nh", "current", STATE], ["nh", "adu", STATE], ["nh", "current", { kind: "county", id: "33011" }], ["ok", "current", STATE], ["ok", "middle", STATE], ["ok", "current", { kind: "county", id: "40109" }],
   ];
   for (const [abbr, policy, geo] of cases) {
     const b = bundle(abbr);
@@ -128,7 +129,9 @@ test("Indiana: lines without published rates read not available; Kansas reads it
   }
   for (const abbr of ["in"]) {
     const v = ok(fiscalView(bundle(abbr), "current", STATE, abbr));
-    assert.ok(v.ratesMissing);
+    // D-416: each line says why its rate is not read (the state sites' terms and robots), not just that none is recorded
+    assert.ok(v.stateTaxNotes.some((t) => /terms allow personal use only/.test(t)));
+    assert.ok(v.stateTaxNotes.some((t) => /^County local income tax on construction wages: /.test(t)));
     for (const key of ["sales_use_tax_on_materials", "income_tax_on_construction_wages", "realty_transfer_tax_on_resales"]) {
       const l = v.lines.find((x) => x.level === "state" && x.label.toLowerCase().startsWith(key.split("_")[0]!));
       assert.ok(l && "text" in l.cell && /^not worked out/.test(l.cell.text), `${abbr} ${key}`);
@@ -140,7 +143,44 @@ test("Indiana: lines without published rates read not available; Kansas reads it
     const mt = v.lines.find((x) => x.level === "municipality" && /transfer/.test(x.label))!;
     assert.ok("text" in mt.cell && /^not worked out/.test(mt.cell.text));
   }
-  for (const name of ["Oklahoma"]) { // D-406: New Hampshire has budgets from Census and ACS inputs
+  { // D-416: New Hampshire levies no sales or wage tax (said so), and counts its state transfer tax
+    for (const policy of ["current", "adu", "middle", "parking", "tod", "fees"]) assert.ok(scenarioFor(bundle("nh"), policy), `nh ${policy}`);
+    const v = ok(fiscalView(bundle("nh"), "current", STATE, "New Hampshire"));
+    for (const key of ["sales", "income"]) {
+      const l = v.lines.find((x) => x.level === "state" && x.label.toLowerCase().startsWith(key))!;
+      assert.ok(l && "text" in l.cell && l.cell.text === "levies none", `nh ${key}`);
+    }
+    assert.ok(v.lines.some((x) => x.level === "state" && /transfer/i.test(x.label) && "fig" in x.cell && x.cell.fig.q[1] > 0));
+    const mt = v.lines.find((x) => x.level === "municipality" && /transfer/.test(x.label))!;
+    assert.ok("text" in mt.cell && mt.cell.text === "levies none");
+    const ot = v.oneTime.find((o) => o.level === "state")!;
+    assert.ok("text" in ot.cell && ot.cell.text === "levies none");
+    assert.ok("fig" in v.readings.find((r) => r.isDefault)!.rows.find((x) => x.level === "state")!.revenue);
+    for (const lv of ["county", "municipality"]) {
+      const ls = v.lines.find((x) => x.level === lv && /^Local sales tax/.test(x.label))!;
+      assert.ok("text" in ls.cell && ls.cell.text === "levies none", `nh ${lv} local sales`);
+    }
+    assert.ok(v.stateTaxNotes.some((t) => /levies no general sales and use tax/.test(t)) && v.stateTaxNotes.some((t) => /levies no income tax on wages/.test(t)));
+    assert.ok(!v.lines.some((l) => "text" in l.cell && /no published|not available/.test(l.cell.text)));
+  }
+  { // Oklahoma: its published sales tax and brackets are counted; the transfer tax says why it is not
+    const v = ok(fiscalView(bundle("ok"), "current", STATE, "Oklahoma"));
+    for (const key of ["sales", "income"]) {
+      const l = v.lines.find((x) => x.level === "state" && x.label.toLowerCase().startsWith(key))!;
+      assert.ok(l && "fig" in l.cell && l.cell.fig.q[1] > 0, `ok ${key}`);
+    }
+    const rt = v.lines.find((x) => x.level === "state" && /transfer/i.test(x.label))!;
+    assert.ok("text" in rt.cell && /^not worked out/.test(rt.cell.text));
+    const st = v.readings.find((r) => r.isDefault)!.rows.find((x) => x.level === "state")!;
+    assert.ok("text" in st.revenue && /^not worked out/.test(st.revenue.text), "ok: no yearly state revenue counted, so no zero shown");
+    assert.ok(v.stateTaxNotes.some((t) => /^Realty transfer tax on resales: /.test(t)));
+  }
+  { // Kansas: a yearly state revenue with no line reads "none counted", not zero dollars (applies to every state)
+    const v = ok(fiscalView(bundle("ks"), "current", STATE, "Kansas"));
+    const st = v.readings.find((r) => r.isDefault)!.rows.find((x) => x.level === "state")!;
+    assert.ok("text" in st.revenue && st.revenue.text === "none counted");
+  }
+  for (const name of ["Rhode Island"]) { // D-406: New Hampshire has budgets from Census and ACS inputs; Oklahoma after D-415
     const v = fiscalView(null, "current", STATE, name);
     assert.ok(!v.ok && v.why === `not worked out for ${name}: no public budget inputs are built for it`);
   }

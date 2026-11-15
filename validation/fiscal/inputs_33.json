@@ -1698,11 +1698,69 @@
    "file": "EC2223BASIC.zip",
    "sha256": "a6e36d8584616ac18009ecf6b6473b5df3bd3b3c6ef24fc2b6037f7e6f9e9e4e",
    "source": "census_econ_census_construction"
+  },
+  {
+   "bytes": 30673,
+   "file": "rsa_78-b.htm",
+   "sha256": "971dc5fbc7128dd0e21e5b8e3a7a6a8d83550f332ca5695adc7e7533dd4b5645",
+   "source": "fiscal_nh_tax_rates"
+  },
+  {
+   "bytes": 8180,
+   "file": "nhtoc_v.htm",
+   "sha256": "c4d6e491db003ea74fe4aef22fcfaea9dfff06984fb7c1a36d6ac378e488f0d2",
+   "source": "fiscal_nh_tax_rates"
+  },
+  {
+   "bytes": 436,
+   "file": "rsa_77.htm",
+   "sha256": "ee47f4063c84be2d86e84542932cc7b39e8ac767491c1b14382e2c8f0dd0d938",
+   "source": "fiscal_nh_tax_rates"
+  },
+  {
+   "bytes": 441,
+   "file": "rsa_77-b.htm",
+   "sha256": "3be014986adf4ec3ff07833787b222d6b2844de1969120b029182bb9dd6e5e97",
+   "source": "fiscal_nh_tax_rates"
   }
  ],
- "rates": null,
+ "rates": {
+  "levies_none": {
+   "local_sales_tax": {
+    "citation": "RSA Title V, chapters 71 to 90",
+    "source": "fiscal_nh_tax_rates (New Hampshire General Court, RSA Title V table of contents)",
+    "why": "New Hampshire has no sales and use tax at any level; Title V (Taxation) of its statutes has no sales and use tax chapter, so no county or town sales tax applies to building materials."
+   },
+   "personal_income_tax": {
+    "citation": "RSA chapter 77 (repealed by 2021, 91:99, II, effective January 1, 2025); RSA chapter 77-B (repealed by 2017, 54:1)",
+    "source": "fiscal_nh_tax_rates (New Hampshire General Court, RSA chapters 77 and 77-B)",
+    "why": "New Hampshire levies no income tax on wages; its tax on incomes (RSA chapter 77, interest and dividends) is repealed from January 1, 2025, and its commuters income tax (RSA chapter 77-B) from 2017."
+   },
+   "realty_transfer_tax_local": {
+    "citation": "RSA 78-B:13",
+    "source": "fiscal_nh_tax_rates (New Hampshire General Court, RSA chapter 78-B, Tax on Transfer of Real Property)",
+    "why": "New Hampshire's real estate transfer tax is a state tax only; its revenue goes to the education trust fund and the general fund, and no local share or local transfer tax is set in RSA chapter 78-B."
+   },
+   "sales_use_tax_state": {
+    "citation": "RSA Title V, chapters 71 to 90",
+    "source": "fiscal_nh_tax_rates (New Hampshire General Court, RSA Title V table of contents)",
+    "why": "New Hampshire levies no general sales and use tax; Title V (Taxation) of its statutes has no sales and use tax chapter (its meals and rooms tax does not reach building materials)."
+   }
+  },
+  "local_sales_tax": {},
+  "local_transfer_tax_split": null,
+  "rates": {
+   "realty_transfer_tax_state": {
+    "citation": "RSA 78-B:1, I(b) (rate) and 78-B:4, III (paid by both purchaser and seller); RSA 78-B:13 (all of it state revenue)",
+    "label": "measured",
+    "note": "$0.75 per $100 of the price from the buyer and $0.75 from the seller, 1.5 percent of the price in all; all of it is state revenue (39 percent to the education trust fund, the rest to the general fund), so no local share is counted.",
+    "source": "fiscal_nh_tax_rates (New Hampshire General Court, RSA chapter 78-B, Tax on Transfer of Real Property)",
+    "value": 0.015
+   }
+  }
+ },
  "rates_built_by": "uv run --frozen python -m pipeline.fiscal_inputs --state 33 --rates-only",
- "rates_not_available": "no published tax rates are recorded for this state in pipeline/fiscal_rates.yaml",
+ "rates_not_available": null,
  "run": {
   "extract": "docs/generated/runs/nh.json",
   "full_run_sha256": "127ffb1929083b4368e5089fc84d1226a8bfdfc845285c2ac6209e208974f387",
