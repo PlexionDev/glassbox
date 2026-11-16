@@ -1,0 +1,699 @@
+{
+ "experiment": "E-196",
+ "decision": "D-418",
+ "case_id": "spokane_boca_2022",
+ "stub": false,
+ "what": "the freeze-5 forecast of the registered quantity, computed and pushed before any outcome row is read; the start marker of the one scoring run",
+ "registration": "validation/registrations/e196_registration.json",
+ "registration_sha256": "be95b5ae36f4a552ccd10bd6b1ebec64d92a8efe68b866bded73d61aa1c7bc73",
+ "score_label": "directional: a city scored on 2023–2025, a sub-window of its five-year forecast; the ranges are calibrated to five-year totals, not to totals over these years, so the score shows direction and rough size only (D-102)",
+ "forecast_quantity": {
+  "geography": "place",
+  "measure": "with_reform_2_4",
+  "years": [
+   2023,
+   2025
+  ]
+ },
+ "forecast_years": [
+  2023,
+  2024,
+  2025,
+  2026,
+  2027
+ ],
+ "forecast_80pct": {
+  "p10": 106,
+  "p50": 225,
+  "p90": 700
+ },
+ "forecast_quantiles": {
+  "p05": 86,
+  "p10": 106,
+  "p15": 122,
+  "p20": 136,
+  "p25": 150,
+  "p30": 165,
+  "p35": 180,
+  "p40": 194,
+  "p45": 209,
+  "p50": 225,
+  "p55": 243,
+  "p60": 263,
+  "p65": 287,
+  "p70": 316,
+  "p75": 354,
+  "p80": 406,
+  "p85": 502,
+  "p90": 700,
+  "p95": 1450
+ },
+ "benchmarks": {
+  "no_reform_baseline_median": {
+   "value": 78,
+   "what": "the model's no-reform city baseline median over the same years, same draws"
+  },
+  "last5_average_x_years": {
+   "value": 96.0,
+   "what": "mean units in 2–4 unit buildings 2017–2021 (as-of data) × 3 forecast years"
+  },
+  "no_reform_baseline_distribution": {
+   "quantiles": {
+    "p10": 15,
+    "p50": 78,
+    "p90": 552
+   },
+   "what": "the model's full no-reform city baseline 80% range over the same years, same draws, scored as a range"
+  }
+ },
+ "reported_not_scored": {
+  "with_reform_five_year_total": {
+   "p10": 222,
+   "p50": 443,
+   "p90": 1192,
+   "quantiles": {
+    "p05": 178,
+    "p10": 222,
+    "p15": 253,
+    "p20": 279,
+    "p25": 305,
+    "p30": 333,
+    "p35": 357,
+    "p40": 387,
+    "p45": 413,
+    "p50": 443,
+    "p55": 476,
+    "p60": 510,
+    "p65": 547,
+    "p70": 594,
+    "p75": 659,
+    "p80": 746,
+    "p85": 921,
+    "p90": 1192,
+    "p95": 2532
+   }
+  },
+  "baseline_five_year_total": {
+   "p10": 31,
+   "p50": 130,
+   "p90": 915,
+   "quantiles": {
+    "p05": 15,
+    "p10": 31,
+    "p15": 32,
+    "p20": 36,
+    "p25": 45,
+    "p30": 56,
+    "p35": 67,
+    "p40": 84,
+    "p45": 105,
+    "p50": 130,
+    "p55": 166,
+    "p60": 185,
+    "p65": 234,
+    "p70": 263,
+    "p75": 314,
+    "p80": 400,
+    "p85": 641,
+    "p90": 915,
+    "p95": 2320
+   }
+  },
+  "missing_middle_gross_units_added_2023_2025": {
+   "p10": 55,
+   "p50": 122,
+   "p90": 223,
+   "quantiles": {
+    "p05": 42,
+    "p10": 55,
+    "p15": 66,
+    "p20": 75,
+    "p25": 83,
+    "p30": 91,
+    "p35": 99,
+    "p40": 106,
+    "p45": 114,
+    "p50": 122,
+    "p55": 130,
+    "p60": 139,
+    "p65": 148,
+    "p70": 158,
+    "p75": 170,
+    "p80": 183,
+    "p85": 201,
+    "p90": 223,
+    "p95": 256
+   }
+  }
+ },
+ "run_id": "1bd708095eeb",
+ "settings_status": "production",
+ "model_code_sha256": "641528e1316813cf",
+ "input_tables_sha256": {
+  "permits_county_annual": "e4d171c0421ab8110ded784d450c1432802a5b15ec39af6be0b05e2536dd85d8",
+  "treasury_yields_annual": "7c164d0ac16cbaf54b7144e6442dc64ded0eead748b2c1dda3bb181d883cd0f5",
+  "credit_tightening_annual": "3e3786555fc471d3db561adbd9f701b2fa6e56bcb9516589066e39741b1df110",
+  "qcew_county_annual": "453ea1f914f5a14b6b265aa26764287c573870dbc62cfc59eade2b65aab188fd",
+  "laus_county_annual": "719cd525f67c5280f5b4ef9bdb25f7ef30507c4a13a7b1c4421a8f9718be7686",
+  "ppi_residential_inputs_annual": "7c9fde06902a863eb87183cf18c48816906289af21af614ade14c9994fc52aef",
+  "ca_adu_county_year": "b5359e5d42c28bd392028fd1acae214b012e72ce866dffe0da530890b37971f1",
+  "county_land_area": "49fc08164d647bc4fd8d791e220fb05626f417852f11edb7f2111e67937b0fd9",
+  "rail_stops": "d8d2df974e35d625f022fd03ce894b4a73dc121d3a1ab96d2c891cae09bece30",
+  "hazard_flood_county": "8cf7903ec8e9d69cfa17808c4c1acd2045301f9b9bdcf7dd3d0fd438c0eda4ec",
+  "hazard_seismic_county": "a9c331e66beaca9761506135e52bbb3c17781f9ccd49ba24c3f6f0451c56d1ac",
+  "climate_zone_county": "fa68cd53c6bb74fbb2b740fe897114f310e437fba612206aa98a107ea91a1de9",
+  "hud_zones_county": "93eb8fcb0123bc57eaeade64815859c8bc4a85b98bc987ee4e7a3e3f7c4120a3",
+  "nri_county": "1341b763d76b6c6b5d49d37735875ee84b9380216238297774e9a49ded05d01a",
+  "wildfire_county": "51888bd1e6b2a8fe70f001f7f2e4452eb3f86ad8c43bebe0fc62e3c516144f3e",
+  "flood_insurance_county": "e5651ed90a32abf7aaf109b4d88eec14963ab397a2259bcc8163dfcd8ebfcb08",
+  "homeowners_insurance_county": "dbfc5420f6eee433c29e81c98115a8d9ff7714703c10e5b3176b134548d17f59",
+  "acs5_housing": "92a4fefd0c05314dbb1c294a14b642c3ae4696eeca4857badc4a432fc74ec112",
+  "acs5_housing_2021": "92a4fefd0c05314dbb1c294a14b642c3ae4696eeca4857badc4a432fc74ec112",
+  "tract_housing": "4f55d638c9d2e254c6a35f78395a748d3cb33ab7ac9fe0412c6970a93ba32252",
+  "county_housing_units": "21e85206e66c3f2620bc74889f8b951b955094952ea54867c610739d81e681b2",
+  "permits_place_annual": "312fd502d9df22a89b7b3024bd9a81b0e27aba185170752cb995d3a0bcfb1e73"
+ },
+ "refit_files_sha256": {
+  "baseline_range_errors.json": "db2caa74cdc285f44761d904a1a9ef60aaae2d09ce35e69770bc55a6aa037058",
+  "place_2_4_range_errors.json": "82c63f0c9f0659e6535969bdef49d5fdd92922220516629138f1083ae081d739"
+ },
+ "reproduce": "node cli/run.ts --state 53 --as-of 2022-06-30 --data-dir outputs/e196/asof/spokane_boca_2022 --refit validation/accuracy/e196/refit/spokane_boca_2022 --sensitivity skip --out-dir outputs/e196/run --set horizon_start_year=2023 --place 5367000 --place-county 53063 --place-structure 2-4 --place-components missing_middle --score-years 2023-2025",
+ "downloads": [
+  {
+   "key": "bps_county_1990s",
+   "url": "https://www2.census.gov/econ/bps/County/co1990a.txt",
+   "bytes": 596872,
+   "sha256": "4087fbf42c14b986d646096ffddf4c8c139af92e86e2b91974835ac3b3bba056"
+  },
+  {
+   "key": "bps_county_1990s",
+   "url": "https://www2.census.gov/econ/bps/County/co1991a.txt",
+   "bytes": 601034,
+   "sha256": "e43aee14775b2335c61b6897e1fb7b1b0e9fb7ba6920daac9bfd117b52aeeff2"
+  },
+  {
+   "key": "bps_county_1990s",
+   "url": "https://www2.census.gov/econ/bps/County/co1992a.txt",
+   "bytes": 605847,
+   "sha256": "30a45f491a22fa0150c1c4434c63c9c0ad9c4d4b9a5cdcb8aa336990edd570b8"
+  },
+  {
+   "key": "bps_county_1990s",
+   "url": "https://www2.census.gov/econ/bps/County/co1993a.txt",
+   "bytes": 609732,
+   "sha256": "050cd38713ddd8ab256780eecaa0b9fd32702296326bf303b33e7c141bc76036"
+  },
+  {
+   "key": "bps_county_1990s",
+   "url": "https://www2.census.gov/econ/bps/County/co1994a.txt",
+   "bytes": 612512,
+   "sha256": "92be827e52a8898d84c8b619d2480bfec1440b0274c66850b9fd7f65c3111faa"
+  },
+  {
+   "key": "bps_county_1990s",
+   "url": "https://www2.census.gov/econ/bps/County/co1995a.txt",
+   "bytes": 610092,
+   "sha256": "8266f95ccb6f85314141566e9d98c7692ee7c037641a420769da16d08d26231f"
+  },
+  {
+   "key": "bps_county_1990s",
+   "url": "https://www2.census.gov/econ/bps/County/co1996a.txt",
+   "bytes": 613175,
+   "sha256": "245e5c9d0c11a63b7b8b0cc3a59279181000534ee99be8ec9f1a923a9aca81ec"
+  },
+  {
+   "key": "bps_county_1990s",
+   "url": "https://www2.census.gov/econ/bps/County/co1997a.txt",
+   "bytes": 611956,
+   "sha256": "a1f90d82ec12605f23c9bb8f33d3978693bc5687bdc2686595573a8407b72fbd"
+  },
+  {
+   "key": "bps_county_1990s",
+   "url": "https://www2.census.gov/econ/bps/County/co1998a.txt",
+   "bytes": 611999,
+   "sha256": "24a4897fddc863165b31e809f62cea067c1142820ea215f77311d0b2971948ae"
+  },
+  {
+   "key": "bps_county_1990s",
+   "url": "https://www2.census.gov/econ/bps/County/co1999a.txt",
+   "bytes": 383165,
+   "sha256": "f8fe24cffb4ab3df1e51d5730d541969877522c4deeec0be2101798ec41d52f3"
+  },
+  {
+   "key": "acs5_seq_2020",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2020/documentation/user_tools/ACS_5yr_Seq_Table_Number_Lookup.txt",
+   "bytes": 1707980,
+   "sha256": "caff15295ec8f5f59e37573620af01c4b176a19d329b5659b69ad22f37efff50"
+  },
+  {
+   "key": "acs5_seq_2020",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2020/data/5_year_seq_by_state/California/All_Geographies_Not_Tracts_Block_Groups/g20205ca.csv",
+   "bytes": 7182046,
+   "sha256": "48f798dabc9bb79aa04e3f568e175ad9b897e97e97ec975dd22eb4881bfddaba"
+  },
+  {
+   "key": "acs5_seq_2020",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2020/data/5_year_seq_by_state/California/All_Geographies_Not_Tracts_Block_Groups/20205ca0058000.zip",
+   "bytes": 3166235,
+   "sha256": "e4acbc382462a8ae34fd0c9986a4b1c08cd82eb59d07c80c5fc90533adf0defd"
+  },
+  {
+   "key": "acs5_seq_2020",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2020/data/5_year_seq_by_state/California/All_Geographies_Not_Tracts_Block_Groups/20205ca0062000.zip",
+   "bytes": 4085955,
+   "sha256": "470c65e762bdd096674346aaf7461a1968e4b033afeda2a8889ccb140e200c7c"
+  },
+  {
+   "key": "acs5_seq_2020",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2020/data/5_year_seq_by_state/California/All_Geographies_Not_Tracts_Block_Groups/20205ca0117000.zip",
+   "bytes": 4469021,
+   "sha256": "36c0ac39ab16c7fb5462ed9946ab614f17f904cb912fe5c530aaf9b2baa8fabd"
+  },
+  {
+   "key": "acs5_seq_2020",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2020/data/5_year_seq_by_state/California/All_Geographies_Not_Tracts_Block_Groups/20205ca0118000.zip",
+   "bytes": 3913211,
+   "sha256": "0b050e7b0c23ff840626a7181c62f9d6179281976804dbf5747a86067850fcd7"
+  },
+  {
+   "key": "acs5_seq_2020",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2020/data/5_year_seq_by_state/California/All_Geographies_Not_Tracts_Block_Groups/20205ca0119000.zip",
+   "bytes": 4222767,
+   "sha256": "574fb606332ae9fa2e9515b77d2c012ea4e48bde85dd613db1d9397d2138c5f3"
+  },
+  {
+   "key": "acs5_seq_2020",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2020/data/5_year_seq_by_state/California/All_Geographies_Not_Tracts_Block_Groups/20205ca0120000.zip",
+   "bytes": 3439745,
+   "sha256": "e65db7b050ec1c121aa8f66f0bb9ba1f0b030216442e90bc51c5eb0587ca898a"
+  },
+  {
+   "key": "acs5_seq_2020",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2020/data/5_year_seq_by_state/California/All_Geographies_Not_Tracts_Block_Groups/20205ca0122000.zip",
+   "bytes": 3501477,
+   "sha256": "526ea57992fd95c27047887a0d194493ec283265c1a5dec762d6c201974bcfbe"
+  },
+  {
+   "key": "acs5_seq_2020",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2020/data/5_year_seq_by_state/California/All_Geographies_Not_Tracts_Block_Groups/20205ca0123000.zip",
+   "bytes": 4742102,
+   "sha256": "ce4c5ae2a61b6e639f18d544923bc08f2dce66898d3fc64e237df107f9067d95"
+  },
+  {
+   "key": "acs5_seq_2020",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2020/data/5_year_seq_by_state/Maryland/All_Geographies_Not_Tracts_Block_Groups/g20205md.csv",
+   "bytes": 1394223,
+   "sha256": "86f92c996036f4c378581c1a95247046b56ee53bd90ce45a78461ba8b15f0827"
+  },
+  {
+   "key": "acs5_seq_2020",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2020/data/5_year_seq_by_state/Maryland/All_Geographies_Not_Tracts_Block_Groups/20205md0058000.zip",
+   "bytes": 802790,
+   "sha256": "0f76bea9925ba0051b857d66ca2c41e104a920ef0888e5a18bd7dce4f363daa3"
+  },
+  {
+   "key": "acs5_seq_2020",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2020/data/5_year_seq_by_state/Maryland/All_Geographies_Not_Tracts_Block_Groups/20205md0062000.zip",
+   "bytes": 1069818,
+   "sha256": "f8e48adb44112c36b319316dda25f7bfab6d342c17aed07a68605b3fa725a962"
+  },
+  {
+   "key": "acs5_seq_2020",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2020/data/5_year_seq_by_state/Maryland/All_Geographies_Not_Tracts_Block_Groups/20205md0117000.zip",
+   "bytes": 1213154,
+   "sha256": "68e00784ea6a653f2751018838c96ecdd7d35ed76ddbd4d2512ddf3c5b5da743"
+  },
+  {
+   "key": "acs5_seq_2020",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2020/data/5_year_seq_by_state/Maryland/All_Geographies_Not_Tracts_Block_Groups/20205md0118000.zip",
+   "bytes": 1036797,
+   "sha256": "d290e8486cf3298cc79428c1c5bb1c51cc3eb9bdc350cebede9d0fffc1b60dea"
+  },
+  {
+   "key": "acs5_seq_2020",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2020/data/5_year_seq_by_state/Maryland/All_Geographies_Not_Tracts_Block_Groups/20205md0119000.zip",
+   "bytes": 1166211,
+   "sha256": "0bddb660f8fc5b670c373768e3dbfa1d4329a8d0116ad5f0b2aae4e37fee237f"
+  },
+  {
+   "key": "acs5_seq_2020",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2020/data/5_year_seq_by_state/Maryland/All_Geographies_Not_Tracts_Block_Groups/20205md0120000.zip",
+   "bytes": 916928,
+   "sha256": "ff60b45f89fe7e59963a57c182ed8d4ea5ba57832a20593965109edc29c9f5d6"
+  },
+  {
+   "key": "acs5_seq_2020",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2020/data/5_year_seq_by_state/Maryland/All_Geographies_Not_Tracts_Block_Groups/20205md0122000.zip",
+   "bytes": 1004917,
+   "sha256": "4c6e1ed2eb584238470636bff559df7ef9bf0fc6c04dd2c171b60bff2eef46eb"
+  },
+  {
+   "key": "acs5_seq_2020",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2020/data/5_year_seq_by_state/Maryland/All_Geographies_Not_Tracts_Block_Groups/20205md0123000.zip",
+   "bytes": 1338863,
+   "sha256": "ba3bcd9d964a462d6c26c71f4aa4efc2f8a1d3e0f8c75e55079e56b21c348c67"
+  },
+  {
+   "key": "acs5_seq_2020",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2020/data/5_year_seq_by_state/Oregon/All_Geographies_Not_Tracts_Block_Groups/g20205or.csv",
+   "bytes": 1054333,
+   "sha256": "4cbab0e48ac25863aca11b9c8ed6a4851fb09af2780de1ace3ea0b1bf4bbde53"
+  },
+  {
+   "key": "acs5_seq_2020",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2020/data/5_year_seq_by_state/Oregon/All_Geographies_Not_Tracts_Block_Groups/20205or0058000.zip",
+   "bytes": 803093,
+   "sha256": "e65588f3010ca36cf6c27da71db4d477165cb09b59d26235f9400c8ad2be1fc7"
+  },
+  {
+   "key": "acs5_seq_2020",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2020/data/5_year_seq_by_state/Oregon/All_Geographies_Not_Tracts_Block_Groups/20205or0062000.zip",
+   "bytes": 1089013,
+   "sha256": "1c7e9fbe30a157372b67f5787f8f8d8770400c8763f31f5d63d9ccf4e93bad5b"
+  },
+  {
+   "key": "acs5_seq_2020",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2020/data/5_year_seq_by_state/Oregon/All_Geographies_Not_Tracts_Block_Groups/20205or0117000.zip",
+   "bytes": 1239848,
+   "sha256": "e644dded789fcd588e4c7f58497329ada780a1ec4242bce4af5dfd059ab618d2"
+  },
+  {
+   "key": "acs5_seq_2020",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2020/data/5_year_seq_by_state/Oregon/All_Geographies_Not_Tracts_Block_Groups/20205or0118000.zip",
+   "bytes": 1084257,
+   "sha256": "cd84468a96293fe74e7e6d48b8f461cdb5dd12bc510d2b80ad940cb537770755"
+  },
+  {
+   "key": "acs5_seq_2020",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2020/data/5_year_seq_by_state/Oregon/All_Geographies_Not_Tracts_Block_Groups/20205or0119000.zip",
+   "bytes": 1218457,
+   "sha256": "f7e8c14ca622f77b53e5b9faf9bfdeacda7385a93a6c3c49cf4b3068dc51c4d2"
+  },
+  {
+   "key": "acs5_seq_2020",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2020/data/5_year_seq_by_state/Oregon/All_Geographies_Not_Tracts_Block_Groups/20205or0120000.zip",
+   "bytes": 977409,
+   "sha256": "170b0153e7c5a755bfc645eeaed42376d5696e80db342cb0f53d754f71a8eedb"
+  },
+  {
+   "key": "acs5_seq_2020",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2020/data/5_year_seq_by_state/Oregon/All_Geographies_Not_Tracts_Block_Groups/20205or0122000.zip",
+   "bytes": 1028767,
+   "sha256": "5fa09d86606cbaffcec6d490525e625ea1205c1a9b7c3f4e7e18b9a0d0d5c064"
+  },
+  {
+   "key": "acs5_seq_2020",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2020/data/5_year_seq_by_state/Oregon/All_Geographies_Not_Tracts_Block_Groups/20205or0123000.zip",
+   "bytes": 1383961,
+   "sha256": "d4e4ce16b668e9a2e6fb242999cfe0912991f22034f77d6c07e9dad6d59de84f"
+  },
+  {
+   "key": "acs5_seq_2020",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2020/data/5_year_seq_by_state/Washington/All_Geographies_Not_Tracts_Block_Groups/g20205wa.csv",
+   "bytes": 1761978,
+   "sha256": "d04eb69de2ce3ee41f2ad0f71e3269aea392ef2a46b79ad79902fdc83f911b1d"
+  },
+  {
+   "key": "acs5_seq_2020",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2020/data/5_year_seq_by_state/Washington/All_Geographies_Not_Tracts_Block_Groups/20205wa0058000.zip",
+   "bytes": 1175797,
+   "sha256": "da8765dce02405efa6d5d4df54a5bf87d959878c9b48a238e239223458b50ff5"
+  },
+  {
+   "key": "acs5_seq_2020",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2020/data/5_year_seq_by_state/Washington/All_Geographies_Not_Tracts_Block_Groups/20205wa0062000.zip",
+   "bytes": 1571897,
+   "sha256": "1a3849bec165883551ea07d05a4a1cb412ef7178dd516c1623248c519c99db80"
+  },
+  {
+   "key": "acs5_seq_2020",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2020/data/5_year_seq_by_state/Washington/All_Geographies_Not_Tracts_Block_Groups/20205wa0117000.zip",
+   "bytes": 1754207,
+   "sha256": "7a9ee1d9ee5ac1f1cdf653257a5fa1fa7cd6f58d40d6388def494c1d9866e830"
+  },
+  {
+   "key": "acs5_seq_2020",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2020/data/5_year_seq_by_state/Washington/All_Geographies_Not_Tracts_Block_Groups/20205wa0118000.zip",
+   "bytes": 1535218,
+   "sha256": "57b527ea3705a194e9bf979ab4e38086669044086f71fde264752021879eb540"
+  },
+  {
+   "key": "acs5_seq_2020",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2020/data/5_year_seq_by_state/Washington/All_Geographies_Not_Tracts_Block_Groups/20205wa0119000.zip",
+   "bytes": 1688706,
+   "sha256": "476d0b2b802f49620918526ddbcd89c73e2421c40b1ee4ad7ee8c60660a66d20"
+  },
+  {
+   "key": "acs5_seq_2020",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2020/data/5_year_seq_by_state/Washington/All_Geographies_Not_Tracts_Block_Groups/20205wa0120000.zip",
+   "bytes": 1357782,
+   "sha256": "2d4d5f2bca1533f232db6db3f1ed1b64f5ae449cdac1a11237c3f2e9b5ebf57a"
+  },
+  {
+   "key": "acs5_seq_2020",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2020/data/5_year_seq_by_state/Washington/All_Geographies_Not_Tracts_Block_Groups/20205wa0122000.zip",
+   "bytes": 1437165,
+   "sha256": "1e4ed6cae9715b8ee90ba5832b996921757f6b3cc8143c538fe620711d80ab70"
+  },
+  {
+   "key": "acs5_seq_2020",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2020/data/5_year_seq_by_state/Washington/All_Geographies_Not_Tracts_Block_Groups/20205wa0123000.zip",
+   "bytes": 1942202,
+   "sha256": "86bb833fb39f616f9ea00da63874f8d1d75c8a0cb920aaad8bf91a46d5f02fc4"
+  },
+  {
+   "key": "tracts_2010",
+   "url": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/Gaz_tracts_national.zip",
+   "bytes": 2475122,
+   "sha256": "d1f4f1037e7d96d073a5b7c155289b7a974483b638f045d568848bde5219ad3b"
+  },
+  {
+   "key": "counties_2010",
+   "url": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/Gaz_counties_national.zip",
+   "bytes": 167168,
+   "sha256": "592fd19e5027658a4af44be22396561907032ec56b6fbd7ea2dc65ea9ddf4118"
+  },
+  {
+   "key": "counties_2010",
+   "url": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/Gaz_cousubs_national.zip",
+   "bytes": 1704307,
+   "sha256": "a135d64543798b45a812f409814246a7a0951f9c062942c4ec2ac3d2ab434725"
+  },
+  {
+   "key": "counties_2010",
+   "url": "https://www2.census.gov/geo/docs/reference/ct_change/ct_cou_to_cousub_crosswalk.txt",
+   "bytes": 22091,
+   "sha256": "13ad002564e30e6dcd1df112fdaa985f2cd0cdb908f7f3017cd2723db294cff8"
+  },
+  {
+   "key": "bps_place_spokane_boca_2022",
+   "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we2000a.txt",
+   "bytes": 287854,
+   "sha256": "6654746a8d4fabe6d270eff240e8b8b2d77d0598815858d0f9e12f899c0352ef"
+  },
+  {
+   "key": "bps_place_spokane_boca_2022",
+   "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we2001a.txt",
+   "bytes": 288244,
+   "sha256": "ba172c23fd9b4e17ca9887b0fbcef2b1d16b0a4d698d4d34df18b05c12028f7b"
+  },
+  {
+   "key": "bps_place_spokane_boca_2022",
+   "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we2002a.txt",
+   "bytes": 292794,
+   "sha256": "59598368aa69251815e94be28afc1d1d5564b01011519c563e2893bc0f5d49b0"
+  },
+  {
+   "key": "bps_place_spokane_boca_2022",
+   "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we2003a.txt",
+   "bytes": 300098,
+   "sha256": "8bc950fea68edb46b9e16752b1d388c9584ffd89773218e561be3a1b1f11a581"
+  },
+  {
+   "key": "bps_place_spokane_boca_2022",
+   "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we2004a.txt",
+   "bytes": 303104,
+   "sha256": "00aa7a8bf452865bdb1b6f27a9e2fbf02f0b872cf22cdfa08426df2193ac1ed2"
+  },
+  {
+   "key": "bps_place_spokane_boca_2022",
+   "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we2005a.txt",
+   "bytes": 296059,
+   "sha256": "8e09a0f7eec0c93fa6cea7a90df62529602d74f2f4d443076fc820231d0815b2"
+  },
+  {
+   "key": "bps_place_spokane_boca_2022",
+   "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we2006a.txt",
+   "bytes": 294989,
+   "sha256": "0ed3aa5c48e729ba9d1600121886cc24889f3aa46bdafddecd13556895b4b5fa"
+  },
+  {
+   "key": "bps_place_spokane_boca_2022",
+   "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we2007a.txt",
+   "bytes": 330248,
+   "sha256": "21929d3214f23127e21e4af191170d63785aa18707db9a76ab2bcd6839779593"
+  },
+  {
+   "key": "bps_place_spokane_boca_2022",
+   "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we2008a.txt",
+   "bytes": 325691,
+   "sha256": "6498d02f0b8769636dbabb15d3d2391dacc44589635502896f3775b3a98c8363"
+  },
+  {
+   "key": "bps_place_spokane_boca_2022",
+   "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we2009a.txt",
+   "bytes": 320570,
+   "sha256": "f2b6246d2c064a56eaa00885a7ccdbb553699214bb5c3c4e95c6cfd41433c3b3"
+  },
+  {
+   "key": "bps_place_spokane_boca_2022",
+   "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we2010a.txt",
+   "bytes": 321111,
+   "sha256": "4d072c05ac0d53df0fef43874e8760e618840aaead511ca29b628410bac32476"
+  },
+  {
+   "key": "bps_place_spokane_boca_2022",
+   "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we2011a.txt",
+   "bytes": 322111,
+   "sha256": "1090ad802a0d3262f94b7adaed9ea8aa53e1a5d8d3af3a35ae2ec1305ab78e1a"
+  },
+  {
+   "key": "bps_place_spokane_boca_2022",
+   "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we2012a.txt",
+   "bytes": 328347,
+   "sha256": "f6eed3864b2dc5ceed58f62861fb5954d5cfdbb8a992f472dc79424ff9e5d120"
+  },
+  {
+   "key": "bps_place_spokane_boca_2022",
+   "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we2013a.txt",
+   "bytes": 340244,
+   "sha256": "ac76746cbcbca583f90b656069d1f6407bec3ac7905715735051729fbb8bb97c"
+  },
+  {
+   "key": "bps_place_spokane_boca_2022",
+   "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we2014a.txt",
+   "bytes": 340725,
+   "sha256": "562f1a5b23dad005a6ca731c1b5c4e5b33a8ff7c7e2223fc91fb9313f5325ae1"
+  },
+  {
+   "key": "bps_place_spokane_boca_2022",
+   "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we2015a.txt",
+   "bytes": 326174,
+   "sha256": "dea64da02bd9586d76315bffb88220e9197593b00ca29d8c81bde60e357f432e"
+  },
+  {
+   "key": "bps_place_spokane_boca_2022",
+   "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we2016a.txt",
+   "bytes": 327553,
+   "sha256": "ff6934aba507bb4986ef6dedd8747fa4fbffcc966b8a07a6592eb747fe97695a"
+  },
+  {
+   "key": "bps_place_spokane_boca_2022",
+   "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we2017a.txt",
+   "bytes": 326523,
+   "sha256": "840ecc89b7504407ed8b6fbf3a3bfe97c11ecffcb7e9fe44af8d5bfb26c21495"
+  },
+  {
+   "key": "bps_place_spokane_boca_2022",
+   "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we2018a.txt",
+   "bytes": 328137,
+   "sha256": "0560f24e51197bc5bad07d0e2434ec42ac15a215e322cb8888a6781e432732b3"
+  },
+  {
+   "key": "bps_place_spokane_boca_2022",
+   "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we2019a.txt",
+   "bytes": 327196,
+   "sha256": "e3e3dcffb655dd3300203528fcd2913032d65f8118d724add27b9c76c651d4bb"
+  },
+  {
+   "key": "bps_place_spokane_boca_2022",
+   "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we2020a.txt",
+   "bytes": 326896,
+   "sha256": "86fdb0ef030a681126d6581ac2c7984d73f9505da471c56b5059117c4ae98848"
+  },
+  {
+   "key": "bps_place_spokane_boca_2022",
+   "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we2021a.txt",
+   "bytes": 327360,
+   "sha256": "893ce2c9393cff2dd005baf43ed692ef3e1d039b8d483f2780094afd50b369fe"
+  },
+  {
+   "key": "bps_place_spokane_boca_2022",
+   "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we1990a.txt",
+   "bytes": 246550,
+   "sha256": "764de0fdd441de703d5c85218fa3b55e63fbe694b4b3c2f4cb8c4de270ddaf8e"
+  },
+  {
+   "key": "bps_place_spokane_boca_2022",
+   "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we1991a.txt",
+   "bytes": 253701,
+   "sha256": "0d636b99cb37408deb538ed367ee666316cfaf6c1ee54fa144791b55252ba0b2"
+  },
+  {
+   "key": "bps_place_spokane_boca_2022",
+   "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we1992a.txt",
+   "bytes": 254029,
+   "sha256": "fddcee6b885d375674d57d2fe0b99bd26c65fcbda78566384c7e22aa1ac155a7"
+  },
+  {
+   "key": "bps_place_spokane_boca_2022",
+   "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we1993a.txt",
+   "bytes": 256376,
+   "sha256": "4dc0c2512430e75048437dc44c052a48b742f428809e7d76b2ea16e006a3c2c7"
+  },
+  {
+   "key": "bps_place_spokane_boca_2022",
+   "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we1994a.txt",
+   "bytes": 259874,
+   "sha256": "bc67975c310ef6e830bf9300b17b596963ce571e73b9e97a76950f88ca115920"
+  },
+  {
+   "key": "bps_place_spokane_boca_2022",
+   "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we1995a.txt",
+   "bytes": 257679,
+   "sha256": "bfd59466ef9b8d083472db39d21be38263fdac438c09a95f6ec4bc1832ee720c"
+  },
+  {
+   "key": "bps_place_spokane_boca_2022",
+   "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we1996a.txt",
+   "bytes": 257449,
+   "sha256": "deed1f423ef6689acdace4650a5feb873783c998c61fba56f9e324248c0f4351"
+  },
+  {
+   "key": "bps_place_spokane_boca_2022",
+   "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we1997a.txt",
+   "bytes": 250986,
+   "sha256": "95a06da11e21e4c2f60c5aacde461fff1114227b20b035172e0bcd72dbc1e8c4"
+  },
+  {
+   "key": "bps_place_spokane_boca_2022",
+   "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we1998a.txt",
+   "bytes": 250746,
+   "sha256": "dd1e7ee19a04c9c88655b900bd60d1c594dc8b2a318980d7b899b3d16d249ce3"
+  },
+  {
+   "key": "bps_place_spokane_boca_2022",
+   "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we1999a.txt",
+   "bytes": 288213,
+   "sha256": "f951bce2d8d82c2f3147c5c939b8c490f3512a5ea35c61de5844598a9442366c"
+  }
+ ],
+ "inputs_pinned_checked": "every data/processed table in the registration's inputs_pinned equal to its SHA-256 before and after the run",
+ "environment": {
+  "node": "v24.15.0",
+  "python": "3.14.4",
+  "nvmrc": "24",
+  "installed_packages_problems": []
+ },
+ "computed_utc": "2026-11-16T17:24:35+00:00",
+ "unlock": {
+  "experiment": "E-196",
+  "decision": "D-418",
+  "scoring_commit": "4850bf907bf2e00f417d36404dd154f16fbb6b94",
+  "dry_run_commit": "b5070ecab2e752a276615e99a5ea09d8a63c257b",
+  "registration": "validation/registrations/e196_registration.json",
+  "registration_sha256": "be95b5ae36f4a552ccd10bd6b1ebec64d92a8efe68b866bded73d61aa1c7bc73",
+  "review_record": "validation/reviews/4850bf907bf2e00f417d36404dd154f16fbb6b94.json",
+  "head": "f286017cdf2ee86bdf23de8f136b9809e250cc12"
+ }
+}
