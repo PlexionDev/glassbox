@@ -111,7 +111,8 @@ STEPS = (
     [sys.executable, "-m", "pipeline.briefs", "--extract"],
     # Paul, 2026-10-25: the hero prototype's published current-law baselines for every state (docs/generated/runs/<abbr>.json,
     # 5,000 draws); after the brief extracts, so PA's and NH's must be reproduced exactly; before R14 checks them.
-    [sys.executable, "-m", "pipeline.hero_baselines", "--run", "--write"],
+    # checked against the moved-aside published extracts (a check only, as the reach step's --committed)
+    [sys.executable, "-m", "pipeline.hero_baselines", "--run", "--write", "--published", "outputs/freeze_regenerate/previous/docs/generated/runs"],
     # the public budgets read the run extracts written by the two steps above
     *([sys.executable, "-m", "pipeline.fiscal", "--state", s, *(["--district-parts", "outputs/fiscal_district_parts"] if s == "42" else [])]
       for s in FISCAL_STATES),

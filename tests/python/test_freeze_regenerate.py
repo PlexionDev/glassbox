@@ -267,7 +267,7 @@ def test_hero_baselines_and_extract_are_remade_after_the_brief_extracts_and_befo
     names = [c[c.index("-m") + 1] if "-m" in c else (c[1] if c[0] == "node" else c[-1]) for c in FR.STEPS]
     hb = names.index("pipeline.hero_baselines")
     assert names.index("pipeline.briefs") < hb < names.index("tools/brief_check.py")
-    assert FR.STEPS[hb][-2:] == ["--run", "--write"]
+    assert "--run" in FR.STEPS[hb] and "--write" in FR.STEPS[hb]  # D-424: plus --published (the moved-aside extracts)
     assert names.index("app/scripts/build-bundles.ts") < names.index("app/scripts/build-hero-bundles.ts")
 
 
@@ -287,3 +287,10 @@ def test_missing_part_a_inputs_refuse_before_anything_moves(monkeypatch, tmp_pat
     with pytest.raises(SystemExit, match="Part A inputs are missing"):
         G.main(run=fake_run, dry_run=True)
     assert not (tmp_path / "outputs/freeze_regenerate/previous").exists()
+
+
+def test_hero_baselines_are_checked_against_the_moved_aside_extracts():
+    """D-424: the hero step compares its runs with the published extracts main() moved aside (a check only), so its
+    record reads the same in a rebuild from nothing as in place."""
+    step = next(c for c in G.STEPS if "pipeline.hero_baselines" in c)
+    assert (G.ROOT / step[step.index("--published") + 1]) == G.PREVIOUS / "docs/generated/runs"
