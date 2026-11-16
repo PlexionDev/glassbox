@@ -24,3 +24,15 @@ targetRules = ["generic-api-key"]
 condition = "AND"
 paths = ['''^validation/accuracy/e189_scoring_(unlock|started)\.json$''', '''^validation/accuracy/e189/dry_run\.json$''', '''^validation/accuracy/e189_result\.json$''']
 regexes = ['''^[0-9a-f]{64}$''']
+
+# D-425 (approved by Paul in chat, 2026-11-16): E-196 step 1 stopped at the forecast commit before the start marker: gitleaks
+# generic-api-key read the download records' "key" field (dataset names such as bps_county_1990s,
+# bps_place_spokane_boca_2022, counties_2010) as secrets. The dry run's synthetic downloads use the key "synthetic", which
+# never trips the rule. Allowed only when BOTH the file is one of E-196's scoring records AND the matched value is a
+# lowercase snake_case dataset name or a bare SHA-256.
+[[allowlists]]
+description = "E-196 scoring records: dataset-name keys and SHA-256 values only (D-425)"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['''^validation/accuracy/e196/forecast\.json$''', '''^validation/accuracy/e196/result\.json$''', '''^validation/accuracy/e196/refit/spokane_boca_2022/(baseline|place_2_4)_range_errors\.json$''', '''^validation/retrocasts/spokane_boca_2022/sealed_row_filter_log\.jsonl$''']
+regexes = ['''^[a-z][a-z0-9]*(_[a-z0-9]+)+$''', '''^[0-9a-f]{64}$''']
