@@ -1,16 +1,13 @@
 {
  "decision": "D-362",
  "what": "Regeneration record (D-362, D-363): the published run files tied to a commit, the freeze-3.3 tag and the model code hash",
- "built_from_commit": "012ec2579d2cdd3c789c63e5159d8cef78091465",
+ "built_from_commit": "ea1d210fa20c7e2aaeb4f279f0eecb9885223fec",
  "model_code_sha256": "641528e1316813cf",
  "tag": {
-  "tag": "freeze-5",
-  "tag_commit": "bc172f6a1ccaf5edcc319d8c317f069d3db48ebd",
-  "checked": true,
-  "model_src_unchanged_since_tag": true,
-  "run_files_changed_since_tag": [
-   "docs/generated/runs/lever_pins_42.json"
-  ]
+  "tag": "freeze-5.1",
+  "tag_commit": null,
+  "checked": false,
+  "why": "tag not present in this clone"
  },
  "run_files": [
   {

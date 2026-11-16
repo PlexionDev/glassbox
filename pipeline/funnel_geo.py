@@ -1254,6 +1254,10 @@ def write_bundle(base: Base, run: dict, alt: dict, levers: list | None = None, o
                   "municipality": [{"id": g, "name": part[g]["name"], "county": g[:5], "house": sorted(base.pieces[g]["house"]), "senate": sorted(base.pieces[g]["senate"])} for g in sorted(run["municipality"])]},
     }
     (dest / "index.json").write_text(json.dumps(index, indent=1) + "\n")
+    # D-424: the areas and their districts, beside the run outputs, for the lever file (app/scripts/build-levers.ts reads
+    # this instead of the published funnel index, so the lever file does not depend on the funnel bundle)
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    (OUT_DIR / "areas.json").write_text(json.dumps(index["areas"], indent=1) + "\n")
     # what the schema has no room for: definitions, bases, judgment values and inputs, beside the bundle
     meta = {
         "what": "Unlocked and Fits by county, municipality county part, House and Senate district and state (F5 funnel plan section 1)",

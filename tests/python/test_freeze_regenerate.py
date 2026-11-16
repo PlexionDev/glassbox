@@ -68,14 +68,43 @@ def test_the_sensitivity_cache_is_rebuilt_after_the_live_path_runs_and_before_th
     assert live and max(live) < sens < next(i for i, c in enumerate(flat) if "pipeline.brief_runs" in c)
 
 
-def test_freeze_five_downstream_builds_run_in_d406_order():
-    """D-424: the lever file, combined bills, funnel, Pencils and public budgets, then the lens bundle, briefs and bundles."""
+def test_freeze_five_builds_read_only_upstream_files():
+    """D-424: from an empty published folder, each builder runs after the steps that make what it reads: the answers
+    before the workspace, the funnel (areas list) before the lever file, the lever file before the combined bills and the
+    funnel at every setting, the lens bundle before the answers' lens line, the extracts before the public budgets."""
     flat = [" ".join(c) for c in G.STEPS]
     at = lambda s: next(i for i, c in enumerate(flat) if s in c)  # noqa: E731
-    order = [at("build-levers.ts"), at("build-combos.ts"), at("pack-funnel.ts"), at("pipeline.pencils_observed"), at("build-fiscal.ts"),
-             at("make lenses-f5"), at("pipeline.briefs --extract"), at("build-bundles.ts --run")]
-    assert order == sorted(order)
-    assert {"outputs/levers", "outputs/combos"} <= set(G.STALE)
+    chain = [at("lever-grid.ts"), at("make sensitivity"), at("pipeline.brief_runs"), at("pipeline.reach_uncertain"), at("make lenses-publish"),
+             at("build-bundles.ts --run"), at("build-workspace.ts"), at("pipeline.funnel_geo"), at("build-levers.ts"), at("build-combos.ts"),
+             at("pipeline.funnel_levers"), at("pack-funnel.ts"), at("make lenses-f5"), at("build-bundles.ts --lenses-only"),
+             at("pipeline.briefs --extract"), at("pipeline.hero_baselines"), at("pipeline.fiscal "), at("build-fiscal.ts"), at("tools/brief_check.py")]
+    assert chain == sorted(chain)
+    assert at("pipeline.kb_place_data") < at("pipeline.pencils_observed")
+    assert {"outputs/levers", "outputs/combos", "outputs/funnel_geo/runs"} <= set(G.STALE)
+    assert G.BUNDLES[:2] == ["env", f"GLASSBOX_BUILD_DATE={G.FREEZE_BUILD_DATE}"]
+
+
+def test_a_failed_step_puts_the_run_folders_back(monkeypatch, tmp_path):
+    """D-424: the run folders the steps remake are moved aside, never deleted; a failed step restores them."""
+    monkeypatch.setattr(G.freeze_manifest, "require", lambda *a, **k: None)
+    monkeypatch.setattr(G, "tree_clean", lambda root=None: True)
+    monkeypatch.setattr(G, "ROOT", tmp_path)
+    monkeypatch.setattr(G, "PARTA_INPUTS", ())
+    monkeypatch.setattr(G, "PREVIOUS", tmp_path / "outputs/freeze_regenerate/previous")
+    keep = tmp_path / "outputs/funnel_geo/runs/hb2186/run_42.json"
+    keep.parent.mkdir(parents=True)
+    keep.write_text("{}")
+
+    def fake_run(cmd, **k):
+        if cmd[:2] == ["git", "rev-parse"]:
+            return subprocess.CompletedProcess(cmd, 0, "c0ffee\n", "")
+        if cmd[:2] == ["git", "ls-files"] or cmd == G.LAW_PREFLIGHT:
+            return subprocess.CompletedProcess(cmd, 0, "", "")
+        (tmp_path / "outputs/funnel_geo/runs/half").mkdir(parents=True, exist_ok=True)
+        raise subprocess.CalledProcessError(1, cmd)
+    with pytest.raises(subprocess.CalledProcessError):
+        G.main(run=fake_run, dry_run=True)
+    assert keep.read_text() == "{}" and not (tmp_path / "outputs/funnel_geo/runs/half").exists()
 
 
 def test_steps_remake_everything_make_briefs_runs_writes():
@@ -172,7 +201,7 @@ def test_dry_run_refuses_a_dirty_tree(monkeypatch):
 def test_district_shapes_are_remade_before_the_bundles():
     """D-270: the dry run found the district bundles' shapes.json and districts.json not remade (they come from
     outputs/app-districts, which no step wrote)."""
-    i = G.STEPS.index(["node", "app/scripts/build-bundles.ts", "--run"])
+    i = G.STEPS.index(G.BUNDLES)
     shapes = [k for k, c in enumerate(G.STEPS) if "districts.app_shapes" in c]
     states = {G.STEPS[k][G.STEPS[k].index("--state") + 1] for k in shapes}
     assert shapes and max(shapes) < i and states == {"PA", "NH", "IN", "KS", "OK"}  # D-424: every state with district bundles

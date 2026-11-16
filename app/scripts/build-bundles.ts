@@ -735,7 +735,9 @@ function main(): void {
     }
     return;
   }
-  const created = new Date().toISOString().slice(0, 10);
+  // D-424: GLASSBOX_BUILD_DATE pins the build date (the freeze regeneration sets it), so a rebuild is byte for byte
+  const created = process.env.GLASSBOX_BUILD_DATE ?? new Date().toISOString().slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(created)) throw new Error(`GLASSBOX_BUILD_DATE ${created}: use YYYY-MM-DD`);
   const outRoot = join(ROOT, cfg.out_dir);
   const index: StateIndex = { states: [] };
   for (const s of states) {

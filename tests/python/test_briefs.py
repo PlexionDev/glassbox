@@ -391,10 +391,10 @@ def test_extract_resolves_every_source_of_every_brief():
 
 
 def test_freeze_regeneration_remakes_the_lens_bundle_before_the_briefs():
-    """D-424: the published bundles are moved aside before the steps; the briefs (D-411) and the app bundles read the
-    freeze-5 lens bundle, so `make lenses-f5` runs before both."""
+    """D-424: the published bundles are moved aside before the steps; the briefs (D-411) and the answers' lens line read
+    the freeze-5 lens bundle, so `make lenses-f5` runs before both (the answers' other fields are built earlier)."""
     from pipeline import freeze_regenerate as FR
     steps = [" ".join(c) for c in FR.STEPS]
     lens = steps.index("make lenses-f5")
     assert lens < next(i for i, s in enumerate(steps) if "pipeline.briefs --extract" in s)
-    assert lens < next(i for i, s in enumerate(steps) if "build-bundles.ts" in s)
+    assert lens < next(i for i, s in enumerate(steps) if "build-bundles.ts --lenses-only" in s)

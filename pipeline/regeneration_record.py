@@ -36,7 +36,10 @@ ROOT = Path(__file__).resolve().parent.parent
 RECORD = "validation/regeneration_record.json"
 RUNS = "docs/generated/runs"
 BUNDLES = "app/public/bundles"
-TAG = "freeze-5"  # D-405: the freeze-5 regeneration; the coordinator cuts the tag after review (pending until then)
+# D-424: the published run files changed after freeze-5 (reproduce commands only: --sensitivity skip, --live and the
+# lever-grid key; no figure), so the record names the tag the coordinator cuts on the merged tree, freeze-5.1. Until the
+# tag exists the record reads "pending" and --check passes; once it is cut, rebuild the record there (Usage) and commit it.
+TAG = "freeze-5.1"  # was "freeze-5" (D-405)
 
 
 def _git(root: Path, *args: str) -> str | None:

@@ -57,56 +57,66 @@ PART_RUNS = {"official_current": [], "official_hb2186": ["--adu-headline", "all_
              "official_hb2185": ["--set", "middle_max_units=4", "--reach-population", "hb2185", "--middle-parking", "market"]}
 FISCAL_STATES = ("42", "33", "18", "20", "40")
 PARTA_INPUTS = ("outputs/parta/blocks_pa.csv", "outputs/parta/proxy_inputs.json")
+# D-424: the build date the answer and district bundles carry (app/scripts/build-bundles.ts GLASSBOX_BUILD_DATE): freeze-5's,
+# so a rehearsal remakes them byte for byte on any day
+FREEZE_BUILD_DATE = "2026-11-14"
+BUNDLES = ["env", f"GLASSBOX_BUILD_DATE={FREEZE_BUILD_DATE}", "node", "app/scripts/build-bundles.ts", "--run"]
 STEPS = (
-    # D-424: freeze-5's downstream builds, in D-406's order: the lever file, the combined bills, the funnel, Pencils and
-    # the public budgets, then the lens bundle, the briefs and the bundles. The live-path runs (lever grid, combined
-    # bills, district parts) come first, before `make sensitivity`: they read the sensitivity panel from the cache only
-    # and were made without one (D-406 item 5), so a cache would change their files.
+    # D-424: every published file from upstream files only, so the rehearsal can start from an empty published folder.
+    # Each builder reads runs, records, Part A, law and lens results, or a file an earlier step of this list made; none
+    # reads a published file it could only get from a previous build. Order:
+    #   1. the live-path runs (lever grid, combined bills, district parts), before `make sensitivity`: they read the
+    #      sensitivity panel from the cache only and were made without one (D-406 item 5);
+    #   2. the sensitivity cache, brief runs, reach file, durability report and lens results;
+    #   3. the answer and district bundles (their lens line for now from the lens results), the workspace, the funnel
+    #      (its areas list in outputs/funnel_geo/areas.json for the lever file), the lever file, the combined bills, the
+    #      funnel at every lever setting, places and Pencils, the lens bundle, then the answers' lens line from it;
+    #   4. the briefs, hero baselines, public budgets (they read the extracts), and the remaining bundles; R14 last.
     ["node", "app/scripts/lever-grid.ts", "--data-dir", "data/processed", "--jobs", "4", "--scenario-draws", "--eligibility", "--ledger"],
-    ["node", "app/scripts/build-levers.ts"],
     ["node", "app/scripts/combo-runs.ts", "--data-dir", "data/processed"],
-    ["node", "app/scripts/build-combos.ts"],
     # GLASSBOX_LIVE_CACHE=off: a live run that loads its district block from cli/live-cache.ts writes no parts
     *(["env", f"GLASSBOX_GRID_KEY={k}", f"GLASSBOX_DISTRICT_PART_DRAWS=outputs/fiscal_district_parts/{k}", "GLASSBOX_LIVE_CACHE=off", "node", "cli/run.ts",
        "--state", "42", "--live", "--draws", "5000", "--economy", "typical", *f, "--data-dir", "data/processed",
        "--out-dir", f"outputs/fiscal_district_parts/{k}"] for k, f in PART_RUNS.items()),
-    [sys.executable, "-m", "pipeline.funnel_runs"],  # outputs/funnel_geo/runs/<bill>/ from the grid's official runs
-    ["node", "parta/l0.ts", "--draws", "5000", "--out", "outputs/funnel_geo/l0_draws.json"],
-    [sys.executable, "-m", "pipeline.funnel_geo", "--grid"],
-    ["node", "app/scripts/funnel-lever-plan.ts"],  # the stored lever runs each funnel policy resolves to (D-414)
-    [sys.executable, "-m", "pipeline.funnel_levers"],  # the funnel at every stored setting -> outputs/funnel_geo/plain/
-    ["node", "app/scripts/pack-funnel.ts"],
-    [sys.executable, "-m", "pipeline.pencils_observed"],
-    [sys.executable, "-m", "pipeline.kb_place_data", "build"],  # app/public/bundles/pa/places/ (the Pencils linking list)
     ["make", "sensitivity"],  # the production sensitivity cache for this commit's assumptions text (live runs read it only)
     [sys.executable, "-m", "pipeline.brief_runs"],
     # D-234: docs/generated/runs/pa_hb2185_reach_uncertain.json, as make briefs-runs; its full run is checked against the
-    # HB 2185 extract published at the tag, which main() has moved aside (the extract itself is remade by the next step).
+    # HB 2185 extract published at the tag, which main() has moved aside (a check only; the file is made from the runs).
     [sys.executable, "-m", "pipeline.reach_uncertain", "--reuse", "--committed", "outputs/freeze_regenerate/previous/docs/generated/runs/pa_hb2185.json"],
     ["make", "law-loopholes"],
     ["make", "lenses-publish"],  # D-237 (V6): docs/generated/runs/<abbr>_lenses.json, from the full runs remade above
-    *([sys.executable, "-m", "pipeline.fiscal", "--state", s, *(["--district-parts", "outputs/fiscal_district_parts"] if s == "42" else [])]
-      for s in FISCAL_STATES),
-    ["node", "app/scripts/build-fiscal.ts"],
-    # D-424: the freeze-5 lens bundle (app/public/bundles/pa/lenses/, D-397) from the stored lever runs; the briefs read its
-    # state file since D-411, and the published bundles were moved aside, so it is remade before the briefs and bundles
+    # D-270 (found by the dry run): the district bundles copy shapes.json and districts.json from outputs/app-districts,
+    # which no step made, so a fresh freeze worktree could not remake them; remade here from data/processed/districts.
+    *([sys.executable, "-m", "districts.app_shapes", "--state", st] for st in ("PA", "NH", "IN", "KS", "OK")),
+    BUNDLES,  # answers and districts for every state (the lens line is rewritten after the lens bundle, below)
+    ["node", "app/scripts/build-workspace.ts"],
+    [sys.executable, "-m", "pipeline.funnel_runs"],  # outputs/funnel_geo/runs/<bill>/ from the grid's official runs
+    ["node", "parta/l0.ts", "--draws", "5000", "--out", "outputs/funnel_geo/l0_draws.json"],
+    [sys.executable, "-m", "pipeline.funnel_geo", "--grid"],  # also outputs/funnel_geo/areas.json for the lever file
+    ["node", "app/scripts/build-levers.ts"],
+    ["node", "app/scripts/build-combos.ts"],
+    ["node", "app/scripts/funnel-lever-plan.ts"],  # the stored lever runs each funnel policy resolves to (D-414)
+    [sys.executable, "-m", "pipeline.funnel_levers"],  # the funnel at every stored setting -> outputs/funnel_geo/plain/
+    ["node", "app/scripts/pack-funnel.ts"],
+    [sys.executable, "-m", "pipeline.kb_place_data", "build"],  # app/public/bundles/pa/places/ (the Pencils linking list)
+    [sys.executable, "-m", "pipeline.pencils_observed"],
+    # D-424: the freeze-5 lens bundle (app/public/bundles/pa/lenses/, D-397) from the stored lever runs, the lever file
+    # and the funnel; then each answer's Five Lenses line from it (D-410)
     ["make", "lenses-f5"],
+    ["node", "app/scripts/build-bundles.ts", "--lenses-only"],
     [sys.executable, "-m", "pipeline.briefs", "--extract"],
     # Paul, 2026-10-25: the hero prototype's published current-law baselines for every state (docs/generated/runs/<abbr>.json,
     # 5,000 draws); after the brief extracts, so PA's and NH's must be reproduced exactly; before R14 checks them.
     [sys.executable, "-m", "pipeline.hero_baselines", "--run", "--write"],
+    # the public budgets read the run extracts written by the two steps above
+    *([sys.executable, "-m", "pipeline.fiscal", "--state", s, *(["--district-parts", "outputs/fiscal_district_parts"] if s == "42" else [])]
+      for s in FISCAL_STATES),
+    ["node", "app/scripts/build-fiscal.ts"],
     [sys.executable, "-m", "pipeline.doc_blocks"],  # D-234: the hand-written documents' generated blocks, run IDs included
     ["env", "GLASSBOX_REQUIRE_BILL_RUNS=1", "node", "--test", "tests/model/district-increments.test.ts"],
-    # D-270 (found by the dry run): the district bundles copy shapes.json and districts.json from outputs/app-districts,
-    # which no step made, so a fresh freeze worktree could not remake them; remade here from data/processed/districts.
-    *([sys.executable, "-m", "districts.app_shapes", "--state", st] for st in ("PA", "NH", "IN", "KS", "OK")),
-    ["node", "app/scripts/build-bundles.ts", "--run"],
-    # D-424: the other bundles freeze-5 publishes (make state-bundles, the workspace, the next funnel, history, display
-    # figures, accuracy, market, bills)
-    ["node", "app/scripts/build-bundles.ts", "--run", "--only", "IN,KS,OK"],
+    # the state panels (make state-bundles), the next funnel, history, display figures, accuracy, market, bills
     ["node", "cli/run.ts", "--state", "20", "--economy", "typical", "--lot-size-cap", "ks_sb418", "--approval-clock", "ks_sb418_hb2088", "--out-dir", "outputs/app-runs/ks-law"],
     ["node", "app/scripts/build-state-panels.ts", "--only", "IN,KS,OK"],
-    ["node", "app/scripts/build-workspace.ts"],
     ["node", "app/scripts/build-next-funnel.ts"],
     [sys.executable, "-m", "pipeline.workspace_history"],
     ["node", "app/scripts/build-display-figures.ts"],
@@ -193,8 +203,6 @@ def main(run=subprocess.run, dry_run: bool = False) -> int:
     missing = [str(p) for p in PARTA_INPUTS if not (ROOT / p).exists()]
     if missing:
         raise SystemExit(f"freeze-regenerate: refused before any published file was moved: the funnel's Part A inputs are missing ({', '.join(missing)}); run make parta first")
-    for d in STALE:
-        shutil.rmtree(ROOT / d, ignore_errors=True)
     # The published files as committed at the tag (not the folders, which an interrupted attempt may have half-remade).
     before = sorted(x for x in run(["git", "ls-files", "--", *PUBLISHED], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split("\n")
                     if x.endswith(".json"))
@@ -205,8 +213,22 @@ def main(run=subprocess.run, dry_run: bool = False) -> int:
             (PREVIOUS / d).parent.mkdir(parents=True, exist_ok=True)
             shutil.move(str(ROOT / d), str(PREVIOUS / d))
         (ROOT / d).mkdir(parents=True, exist_ok=True)
-    for cmd in STEPS:
-        run(cmd, cwd=ROOT, check=True)
+    # D-424: the run folders the steps remake are moved aside too, never deleted: if a step fails, each is put back as it
+    # was (a half-remade folder is removed first), so a failed rehearsal leaves outputs/ as it found it.
+    for d in STALE:
+        if (ROOT / d).exists():
+            (PREVIOUS / d).parent.mkdir(parents=True, exist_ok=True)
+            shutil.move(str(ROOT / d), str(PREVIOUS / d))
+    try:
+        for cmd in STEPS:
+            run(cmd, cwd=ROOT, check=True)
+    except BaseException:
+        for d in STALE:
+            if (PREVIOUS / d).exists():
+                shutil.rmtree(ROOT / d, ignore_errors=True)
+                (ROOT / d).parent.mkdir(parents=True, exist_ok=True)
+                shutil.move(str(PREVIOUS / d), str(ROOT / d))
+        raise
     res = {"decision": "D-229", "freeze_tag": tag, "commit": commit, **verify(model_code_hash(), ROOT, tag=tag, before=before)}
     record = RECORD
     if dry_run:
