@@ -48,7 +48,10 @@ ROOT = Path(__file__).resolve().parent.parent
 RECORD = ROOT / "validation/freeze_regeneration.json"
 DRY_RECORD = ROOT / "outputs/freeze_regenerate/dry_run.json"
 PUBLISHED = ("docs/generated/runs", "app/public/bundles")
-STALE = ("outputs/briefs/runs", "outputs/app-runs", "outputs/levers", "outputs/combos", "outputs/funnel_geo/runs", "outputs/fiscal_district_parts")
+# D-424: also the sensitivity and live caches (a cached PA panel changes the live-path runs' files, so the rehearsal
+# depended on what an earlier command left there) and the hero baselines' runs (kept runs were reused, not remade)
+STALE = ("outputs/briefs/runs", "outputs/app-runs", "outputs/levers", "outputs/combos", "outputs/funnel_geo/runs", "outputs/fiscal_district_parts",
+         "outputs/cache", "outputs/hero_baselines")
 PREVIOUS = ROOT / "outputs/freeze_regenerate/previous"
 # D-424: the official lever runs that hold the district parts the Pennsylvania district budgets read (pipeline/fiscal.py
 # PART_RUN), run with the grid's flags and key and GLASSBOX_DISTRICT_PART_DRAWS (read only: no figure or run ID changes).
@@ -100,6 +103,7 @@ STEPS = (
     ["node", "app/scripts/pack-funnel.ts"],
     [sys.executable, "-m", "pipeline.kb_place_data", "build"],  # app/public/bundles/pa/places/ (the Pencils linking list)
     [sys.executable, "-m", "pipeline.pencils_observed"],
+    [sys.executable, "-m", "pipeline.pencils_observed", "--state", "33"],  # New Hampshire's (app/public/bundles/nh/pencils/)
     # D-424: the freeze-5 lens bundle (app/public/bundles/pa/lenses/, D-397) from the stored lever runs, the lever file
     # and the funnel; then each answer's Five Lenses line from it (D-410)
     ["make", "lenses-f5"],
@@ -116,7 +120,7 @@ STEPS = (
     ["env", "GLASSBOX_REQUIRE_BILL_RUNS=1", "node", "--test", "tests/model/district-increments.test.ts"],
     # the state panels (make state-bundles), the next funnel, history, display figures, accuracy, market, bills
     ["node", "cli/run.ts", "--state", "20", "--economy", "typical", "--lot-size-cap", "ks_sb418", "--approval-clock", "ks_sb418_hb2088", "--out-dir", "outputs/app-runs/ks-law"],
-    ["node", "app/scripts/build-state-panels.ts", "--only", "IN,KS,OK"],
+    ["node", "app/scripts/build-state-panels.ts"],  # every state's panel (New Hampshire's too)
     ["node", "app/scripts/build-next-funnel.ts"],
     [sys.executable, "-m", "pipeline.workspace_history"],
     ["node", "app/scripts/build-display-figures.ts"],

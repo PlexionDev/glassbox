@@ -1,8 +1,8 @@
 {
  "_extract": {
   "what": "current-law baseline of the published production run for the hero prototype's national view (pipeline/hero_baselines.py, Paul 2026-10-25); same JSON Pointers as the full run",
-  "full_run_bytes": 5373274,
-  "full_run_sha256": "c6cda4b92b069b546b5a8e847823ccfd9cf53b7f2c40400f71c19fa1efd84e15",
+  "full_run_bytes": 5373293,
+  "full_run_sha256": "f0c8aa99ee5ccec9afc360e4cb12b54bb9eb6f5e7788835c530fb82c466e1e83",
   "remake": "node cli/run.ts --state 38 --sensitivity skip (model-freeze-3 medians and ranges; D-345)"
  },
  "baseline": {
@@ -27,7 +27,7 @@
   "settings": {
    "status": "production"
   },
-  "command": "make setup && make data-live && node cli/run.ts --state 38",
+  "command": "make setup && make data-live && node cli/run.ts --state 38 --sensitivity skip",
   "panel_flags": "[[\"allow-rail-only-tod\",false],[\"fresh-without-adu\",false],[\"lihtc-line\",false],[\"middle-parking\",\"required\"],[\"overlay\",\"overlay.yaml\"],[\"place-components\",\"missing_middle,parking\"],[\"sobol-n\",\"1024\"],[\"sobol-n-max\",\"16384\"],[\"state\",\"38\"],[\"without-placements-line\",false]]",
   "model_code_sha256": "641528e1316813cf",
   "assumptions_versions": [

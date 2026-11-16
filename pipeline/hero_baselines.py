@@ -109,7 +109,11 @@ def main() -> None:
             row["published_reproduced"] = same
             if not same:
                 raise SystemExit(f"{abbr}: the rerun does not reproduce the published extract {pub.relative_to(ROOT)}")
-        elif a.write and not row["flagged"]:
+        # D-424: a hero extract is written from the run whether or not one is published (its figures were just checked
+        # equal), so its run-file hash, size and reproduce command are the run's own, as a rebuild from nothing gives; a
+        # brief extract (Pennsylvania, New Hampshire: pipeline.briefs --extract) is left as it is
+        own = not pub.exists() or "current-law baseline of the published production run" in str((json.loads(pub.read_text()).get("_extract") or {}).get("what", ""))
+        if a.write and not row["flagged"] and own:
             ext = {
                 "_extract": {"what": "current-law baseline of the published production run for the hero prototype's national view (pipeline/hero_baselines.py, Paul 2026-10-25); same JSON Pointers as the full run",
                              "full_run_bytes": len(raw), "full_run_sha256": row["full_run_sha256"],
