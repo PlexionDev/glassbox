@@ -1,0 +1,14 @@
+{
+ "commit": "f5d4d62883232ead9f9ad435e8fd26da37f9c90d",
+ "registration_sha256": "be95b5ae36f4a552ccd10bd6b1ebec64d92a8efe68b866bded73d61aa1c7bc73",
+ "reviewer": "Critic (independent G-G review, Claude Opus 5.5; rounds 1 to 4)",
+ "date": "2026-11-15",
+ "findings": [
+  "minor: the app/ installed-package check (spokane_score.py installed_lock_problems(root, 'app/')) has no unit test and is skipped in stub mode, so the dry run did not exercise it; a false refusal can only happen at the preflight, before the start marker",
+  "minor: the reproducibility diagnosis (validation/freeze5/repro_diagnosis.md at ec39bb2c4, SHA-256 1e0a23f2...) sampled published state runs, not an as-of city retrocast, under hyparquet 1.32.0; freeze.environment.if_outputs_differ covers any residual",
+  "minor: 'recorded hashes' in freeze.environment.if_outputs_differ means the published freeze-5 run files' SHA-256s",
+  "minor: a plain `score` without --stop-after-marker runs both steps at once and skips the email to Paul; only the registration's words (scoring.two_step_procedure) forbid it",
+  "process: the reviewer ran one `git fetch origin` (network, no sealed path, no change) at the start of round 4"
+ ],
+ "verdict": "cleared for scoring"
+}
