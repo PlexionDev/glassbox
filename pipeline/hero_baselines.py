@@ -62,6 +62,10 @@ def main() -> None:
     ap.add_argument("--check", default="outputs/all_states", help="folder with the A13 all-states check runs (1,000 draws); "
                     "a state without one is not compared (recorded as such)")
     ap.add_argument("--write", action="store_true", help="write the extracts of the states not flagged")
+    # D-424: the folder holding the published extracts the rerun is checked against (a check only; nothing is read from
+    # it into an output). The freeze regeneration moves docs/generated/runs aside and passes its moved-aside copy, so the
+    # record's published_reproduced reads the same in a rebuild from nothing as in place.
+    ap.add_argument("--published", default=None, help="folder of the published extracts to compare with (default docs/generated/runs)")
     a = ap.parse_args()
     runs_dir = Path(a.runs) if Path(a.runs).is_absolute() else ROOT / a.runs
     check_dir = Path(a.check) if Path(a.check).is_absolute() else ROOT / a.check
@@ -101,15 +105,20 @@ def main() -> None:
                         "se_5000": round(s5, 1), "se_1000": round(s1, 1), "bound_3se": round(3 * sd, 1),
                         "z": round(diff / sd, 2) if sd else None, "flagged": abs(diff) > 3 * sd})
         pub = RUNS / f"{abbr.lower()}.json"
-        if pub.exists():
-            p = json.loads(pub.read_text())
+        cmp_pub = (ROOT / a.published if a.published else RUNS) / f"{abbr.lower()}.json"
+        if cmp_pub.exists():
+            p = json.loads(cmp_pub.read_text())
             pq = p["baseline"]["five_year_total"]
             same = p["run_id"] == r5["run_id"] and all(q5[k] == pq[k] for k in ("p10", "p50", "p90")) \
                 and all(q5["quantiles"][k] == v for k, v in (pq.get("quantiles") or {}).items())
             row["published_reproduced"] = same
             if not same:
-                raise SystemExit(f"{abbr}: the rerun does not reproduce the published extract {pub.relative_to(ROOT)}")
-        elif a.write and not row["flagged"]:
+                raise SystemExit(f"{abbr}: the rerun does not reproduce the published extract {cmp_pub.relative_to(ROOT)}")
+        # D-424: a hero extract is written from the run whether or not one is published (its figures were just checked
+        # equal), so its run-file hash, size and reproduce command are the run's own, as a rebuild from nothing gives; a
+        # brief extract (Pennsylvania, New Hampshire: pipeline.briefs --extract) is left as it is
+        own = not pub.exists() or "current-law baseline of the published production run" in str((json.loads(pub.read_text()).get("_extract") or {}).get("what", ""))
+        if a.write and not row["flagged"] and own:
             ext = {
                 "_extract": {"what": "current-law baseline of the published production run for the hero prototype's national view (pipeline/hero_baselines.py, Paul 2026-10-25); same JSON Pointers as the full run",
                              "full_run_bytes": len(raw), "full_run_sha256": row["full_run_sha256"],

@@ -735,7 +735,9 @@ function main(): void {
     }
     return;
   }
-  const created = new Date().toISOString().slice(0, 10);
+  // D-424: GLASSBOX_BUILD_DATE pins the build date (the freeze regeneration sets it), so a rebuild is byte for byte
+  const created = process.env.GLASSBOX_BUILD_DATE ?? new Date().toISOString().slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(created)) throw new Error(`GLASSBOX_BUILD_DATE ${created}: use YYYY-MM-DD`);
   const outRoot = join(ROOT, cfg.out_dir);
   const index: StateIndex = { states: [] };
   for (const s of states) {
@@ -787,8 +789,15 @@ function main(): void {
       writeFileSync(join(dir, "districts", "manifest.json"), JSON.stringify(b.manifest) + "\n");
       writeFileSync(join(dir, "districts", "draws.json"), JSON.stringify(b.draws) + "\n");
     }
-    rmSync(final, { recursive: true, force: true });
-    renameSync(dir, final);
+    // D-424: swap in only what this script writes (answers.json, districts/). The state folder also holds the bundles
+    // other builders write (fiscal, levers, combined bills, funnel, Pencils, places, lens bundle, workspace, state panel),
+    // which a whole-folder swap deleted, so a freeze regeneration could not keep them and the bundles in one pass.
+    mkdirSync(final, { recursive: true });
+    for (const name of ["answers.json", "districts"]) {
+      rmSync(join(final, name), { recursive: true, force: true });
+      if (existsSync(join(dir, name))) renameSync(join(dir, name), join(final, name));
+    }
+    rmSync(dir, { recursive: true, force: true });
     index.states.push({ abbr: s.abbr, name: s.name, fips: s.fips, folder, districts: !!s.districts });
     console.log(`${s.abbr}: ${answers.choices.length} choices, runs ${Object.values(answers.runs).map((r) => r.run_id).join(", ")}${s.districts ? ", district bundle" : ""}`);
   }

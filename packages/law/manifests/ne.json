@@ -23,5 +23,10 @@
   },
   "bill_version": {},
   "clause": {}
+ },
+ "not_acquired": {
+  "attempt_date": "2026-10-23",
+  "refused_by_source_guard": "TermsChanged: ne_leg: terms at https://nebraskalegislature.gov/contact/disclaimer.php changed since review on 2026-10-18 (excerpt SHA-256 2755f26a6640 vs aa4ccc562940); re-read them and update pipeline/law/sources.json",
+  "disclosure": "The 2026-10-23 acquisition of NE was refused by the source guard, so no NE snapshot is stored with this corpus. This manifest is the 2026-10-18 snapshot's, kept as committed; the refusal is final and nothing was fetched again (D-424)."
  }
 }

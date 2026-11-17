@@ -86,7 +86,8 @@ def test_figures_match_the_production_runs_when_present():
     """Where the runs that built the panel are in outputs/, their figures must match (skipped on a clean checkout)."""
     runs = {}
     for f in [ROOT / "outputs/run_42.json", ROOT / "outputs/run_33.json",
-              ROOT / "outputs/bill_sb1346/run_42.json", ROOT / "outputs/bill_hb2185/run_42.json"]:
+              ROOT / "outputs/bill_sb1346/run_42.json", ROOT / "outputs/bill_hb2185/run_42.json",
+              ROOT / "outputs/bill_hb2185_statewide/run_42.json"]:
         if f.exists():
             d = json.loads(f.read_text())
             runs[d["run_id"]] = d

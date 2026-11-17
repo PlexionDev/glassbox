@@ -415,7 +415,8 @@ def write_observed_bundles_nh(dest: Path = NH_PENCILS_DIR) -> dict:
             hu[b["cousub"]][key] += b["hu"]
             chu[b["county"]][key] += b["hu"]
         muni_hu[b["cousub"]] += b["hu"]
-    nd = json.loads((ROOT / "app/public/bundles/nh/districts/districts.json").read_text())
+    # D-424: the district list from districts.app_shapes' output, which the NH district bundle copies (not the bundle)
+    nd = json.loads((ROOT / "outputs/app-districts/nh/districts.json").read_text())
     districts = {"house": [(x["district"], x["name"]) for x in nd if x["chamber"] == "house"],
                  "senate": [(x["district"], x["name"]) for x in nd if x["chamber"] == "senate"]}
     areas, info = build_areas(bps_rows(st=st), munis, cnames, muni_hu, hu, chu, st=st, st_name="New Hampshire", districts=districts)

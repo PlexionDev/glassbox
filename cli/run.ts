@@ -3521,12 +3521,21 @@ async function main(): Promise<void> {
   if (F5_REACH !== undefined || F5_OPT) runId.update(readFileSync(REACH_PARTS)).update(readFileSync(REACH_COUNTIES));
   if (F5_OPT) runId.update(readFileSync(OPT_PARAMS)).update(TRACKER_TEXT);
   runId.update(drawFlags);
+  // D-424: the live path (1,000 draws unless --draws is given; the sensitivity panel from the cache only) is its own run:
+  // it enters the run ID and the command, so a live run never carries a production run's ID or reproduce command.
+  // Production runs (no --live) keep their run IDs.
+  if (values.live) runId.update("live|");
+  // D-424: what else a run file needs to be made again byte for byte, in its command only (no figure depends on them, so
+  // the run ID is unchanged): --sensitivity skip (no panel; hero baselines, the lever pin panel) and the lever-grid key
+  // (GLASSBOX_GRID_KEY, recorded in lever_settings.grid_key; grid, combined-bills and funnel runs).
+  const modeFlags = (values.live ? " --live" : "") + (SENS_MODE === "skip" ? " --sensitivity skip" : "");
+  const envPrefix = process.env.GLASSBOX_GRID_KEY ? `GLASSBOX_GRID_KEY=${process.env.GLASSBOX_GRID_KEY} ` : "";
   const ovFlag = SETTINGS.status === OVERRIDE_LABEL ? ` --override-settings ${JSON.stringify(SETTINGS.reason)}` : ""; // D-252
   const command = asOf
-    ? `make setup && uv run python -m pipeline.retrocast build ${asOf.case_id} && node cli/run.ts --state ${stateFips}${drawFlags}${ovFlag}`
+    ? `make setup && uv run python -m pipeline.retrocast build ${asOf.case_id} && ${envPrefix}node cli/run.ts --state ${stateFips}${drawFlags}${modeFlags}${ovFlag}`
     : provenance.mode === "fixtures"
-    ? `make setup && make data FIXTURES=1 && node cli/run.ts --state ${stateFips}${drawFlags}${ovFlag}`
-    : `make setup && make data-live && node cli/run.ts --state ${stateFips}${drawFlags}${ovFlag}`;  // live runs: data-live (D-218 frozen BLS inputs)
+    ? `make setup && make data FIXTURES=1 && ${envPrefix}node cli/run.ts --state ${stateFips}${drawFlags}${modeFlags}${ovFlag}`
+    : `make setup && make data-live && ${envPrefix}node cli/run.ts --state ${stateFips}${drawFlags}${modeFlags}${ovFlag}`;  // live runs: data-live (D-218 frozen BLS inputs)
   // As of a past date the demographic tables are not built (asof_manifest.json says so).
   for (const t of TABLES) if (!missingHazardTables.includes(t) && (!asOf || existsSync(`${DATA}/${t}.parquet`))) runId.update(readFileSync(`${DATA}/${t}.parquet`));
   if (asOf) for (const t of ASOF_TABLES) if (existsSync(`${DATA}/${t}.parquet`)) runId.update(`${t}:`).update(readFileSync(`${DATA}/${t}.parquet`));

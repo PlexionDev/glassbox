@@ -4,105 +4,39 @@
  "total": 7,
  "states": {
   "12": {
-   "status": "accepted (D-363)",
-   "report": "accepted (D-363)",
-   "changed": {
-    "adu_benchmark_five_year_p50": [
-     10874,
-     10910
-    ],
-    "missing_middle_benchmark_five_year_p50": [
-     26505,
-     25180
-    ]
-   },
-   "seconds": 8
+   "status": "match",
+   "report": "match",
+   "seconds": 7.9
   },
   "33": {
-   "status": "accepted (D-363)",
-   "report": "accepted (D-363)",
-   "changed": {
-    "missing_middle_benchmark_five_year_p50": [
-     729,
-     703
-    ]
-   },
-   "seconds": 4.8
+   "status": "match",
+   "report": "match",
+   "seconds": 4.7
   },
   "39": {
-   "status": "accepted (D-363)",
-   "report": "accepted (D-363)",
-   "changed": {
-    "adu_benchmark_five_year_p50": [
-     2952,
-     3157
-    ],
-    "missing_middle_benchmark_five_year_p50": [
-     6071,
-     6025
-    ]
-   },
+   "status": "match",
+   "report": "match",
    "seconds": 8.6
   },
   "42": {
-   "status": "accepted (D-363)",
-   "report": "accepted (D-363)",
-   "changed": {
-    "adu_benchmark_five_year_p50": [
-     3750,
-     3764
-    ],
-    "missing_middle_benchmark_five_year_p50": [
-     5972,
-     5720
-    ]
-   },
+   "status": "match",
+   "report": "match",
    "seconds": 8.8
   },
   "48": {
-   "status": "accepted (D-363)",
-   "report": "accepted (D-363)",
-   "changed": {
-    "adu_benchmark_five_year_p50": [
-     16824,
-     18322
-    ],
-    "missing_middle_benchmark_five_year_p50": [
-     33379,
-     33660
-    ]
-   },
-   "seconds": 17.9
+   "status": "match",
+   "report": "match",
+   "seconds": 18
   },
   "53": {
-   "status": "accepted (D-363)",
-   "report": "accepted (D-363)",
-   "changed": {
-    "adu_benchmark_five_year_p50": [
-     4388,
-     4331
-    ],
-    "missing_middle_benchmark_five_year_p50": [
-     9024,
-     8288
-    ]
-   },
-   "seconds": 6.1
+   "status": "match",
+   "report": "match",
+   "seconds": 6
   },
   "06": {
-   "status": "accepted (D-363)",
-   "report": "accepted (D-363)",
-   "changed": {
-    "adu_benchmark_five_year_p50": [
-     44665,
-     50423
-    ],
-    "missing_middle_benchmark_five_year_p50": [
-     58938,
-     60626
-    ]
-   },
-   "seconds": 7.6
+   "status": "match",
+   "report": "match",
+   "seconds": 7.5
   }
  }
 }

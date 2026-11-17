@@ -58,9 +58,53 @@ def test_verify_flags_stale_untagged_and_missing_files(tmp_path):
     assert G.verify("aaaa", tmp_path, tag="model-freeze-1", before=[])["pass"]
 
 
-def test_the_sensitivity_cache_is_rebuilt_first():
-    """Live runs read the sensitivity cache only; any assumptions-text edit changes its key (D-232)."""
-    assert G.STEPS[0] == ["make", "sensitivity"]
+def test_the_sensitivity_cache_is_rebuilt_after_the_live_path_runs_and_before_the_others():
+    """Live runs read the sensitivity cache only; any assumptions-text edit changes its key (D-232). D-424: the live-path
+    runs (lever grid, combined bills, district parts) are made with no panel in the cache (D-406 item 5), so they come
+    before `make sensitivity`; every run that reads the panel (brief runs and the rest) comes after it."""
+    flat = [" ".join(c) for c in G.STEPS]
+    sens = flat.index("make sensitivity")
+    live = [i for i, c in enumerate(flat) if "lever-grid.ts" in c or "combo-runs.ts" in c or ("cli/run.ts" in c and "--live" in c)]
+    assert live and max(live) < sens < next(i for i, c in enumerate(flat) if "pipeline.brief_runs" in c)
+
+
+def test_freeze_five_builds_read_only_upstream_files():
+    """D-424: from an empty published folder, each builder runs after the steps that make what it reads: the answers
+    before the workspace, the funnel (areas list) before the lever file, the lever file before the combined bills and the
+    funnel at every setting, the lens bundle before the answers' lens line, the extracts before the public budgets."""
+    flat = [" ".join(c) for c in G.STEPS]
+    at = lambda s: next(i for i, c in enumerate(flat) if s in c)  # noqa: E731
+    chain = [at("lever-grid.ts"), at("make sensitivity"), at("pipeline.brief_runs"), at("pipeline.reach_uncertain"), at("make lenses-publish"),
+             at("build-bundles.ts --run"), at("build-workspace.ts"), at("pipeline.funnel_geo"), at("build-levers.ts"), at("build-combos.ts"),
+             at("pipeline.funnel_levers"), at("pack-funnel.ts"), at("make lenses-f5"), at("build-bundles.ts --lenses-only"),
+             at("pipeline.briefs --extract"), at("pipeline.hero_baselines"), at("pipeline.fiscal "), at("build-fiscal.ts"), at("tools/brief_check.py")]
+    assert chain == sorted(chain)
+    assert at("pipeline.kb_place_data") < at("pipeline.pencils_observed")
+    assert {"outputs/levers", "outputs/combos", "outputs/funnel_geo/runs"} <= set(G.STALE)
+    assert G.BUNDLES[:2] == ["env", f"GLASSBOX_BUILD_DATE={G.FREEZE_BUILD_DATE}"]
+
+
+def test_a_failed_step_puts_the_run_folders_back(monkeypatch, tmp_path):
+    """D-424: the run folders the steps remake are moved aside, never deleted; a failed step restores them."""
+    monkeypatch.setattr(G.freeze_manifest, "require", lambda *a, **k: None)
+    monkeypatch.setattr(G, "tree_clean", lambda root=None: True)
+    monkeypatch.setattr(G, "ROOT", tmp_path)
+    monkeypatch.setattr(G, "PARTA_INPUTS", ())
+    monkeypatch.setattr(G, "PREVIOUS", tmp_path / "outputs/freeze_regenerate/previous")
+    keep = tmp_path / "outputs/funnel_geo/runs/hb2186/run_42.json"
+    keep.parent.mkdir(parents=True)
+    keep.write_text("{}")
+
+    def fake_run(cmd, **k):
+        if cmd[:2] == ["git", "rev-parse"]:
+            return subprocess.CompletedProcess(cmd, 0, "c0ffee\n", "")
+        if cmd[:2] == ["git", "ls-files"] or cmd == G.LAW_PREFLIGHT:
+            return subprocess.CompletedProcess(cmd, 0, "", "")
+        (tmp_path / "outputs/funnel_geo/runs/half").mkdir(parents=True, exist_ok=True)
+        raise subprocess.CalledProcessError(1, cmd)
+    with pytest.raises(subprocess.CalledProcessError):
+        G.main(run=fake_run, dry_run=True)
+    assert keep.read_text() == "{}" and not (tmp_path / "outputs/funnel_geo/runs/half").exists()
 
 
 def test_steps_remake_everything_make_briefs_runs_writes():
@@ -123,6 +167,7 @@ def test_dry_run_rehearses_without_a_tag_and_never_writes_the_freeze_record(monk
     monkeypatch.setattr(F, "freeze_tag_at_head", lambda root=None: (_ for _ in ()).throw(AssertionError("tag looked up")))
     monkeypatch.setattr(G, "tree_clean", lambda root=None: True)
     monkeypatch.setattr(G, "ROOT", tmp_path)
+    monkeypatch.setattr(G, "PARTA_INPUTS", ())  # D-424: tested on its own
     monkeypatch.setattr(G, "PREVIOUS", tmp_path / "outputs/freeze_regenerate/previous")
     monkeypatch.setattr(G, "RECORD", tmp_path / "validation/freeze_regeneration.json")
     monkeypatch.setattr(G, "DRY_RECORD", tmp_path / "outputs/freeze_regenerate/dry_run.json")
@@ -156,10 +201,10 @@ def test_dry_run_refuses_a_dirty_tree(monkeypatch):
 def test_district_shapes_are_remade_before_the_bundles():
     """D-270: the dry run found the district bundles' shapes.json and districts.json not remade (they come from
     outputs/app-districts, which no step wrote)."""
-    i = G.STEPS.index(["node", "app/scripts/build-bundles.ts", "--run"])
+    i = G.STEPS.index(G.BUNDLES)
     shapes = [k for k, c in enumerate(G.STEPS) if "districts.app_shapes" in c]
     states = {G.STEPS[k][G.STEPS[k].index("--state") + 1] for k in shapes}
-    assert shapes and max(shapes) < i and states == {"PA", "NH"}
+    assert shapes and max(shapes) < i and states == {"PA", "NH", "IN", "KS", "OK"}  # D-424: every state with district bundles
 
 
 def test_a_law_corpus_without_the_bills_reach_rows_refuses_before_anything_moves(monkeypatch, tmp_path):
@@ -167,6 +212,7 @@ def test_a_law_corpus_without_the_bills_reach_rows_refuses_before_anything_moves
     monkeypatch.setattr(G.freeze_manifest, "require", lambda *a, **k: None)  # D-280: tested on its own
     monkeypatch.setattr(G, "tree_clean", lambda root=None: True)
     monkeypatch.setattr(G, "ROOT", tmp_path)
+    monkeypatch.setattr(G, "PARTA_INPUTS", ())  # D-424: tested on its own
     monkeypatch.setattr(G, "PREVIOUS", tmp_path / "outputs/freeze_regenerate/previous")
 
     def fake_run(cmd, **k):
@@ -221,5 +267,30 @@ def test_hero_baselines_and_extract_are_remade_after_the_brief_extracts_and_befo
     names = [c[c.index("-m") + 1] if "-m" in c else (c[1] if c[0] == "node" else c[-1]) for c in FR.STEPS]
     hb = names.index("pipeline.hero_baselines")
     assert names.index("pipeline.briefs") < hb < names.index("tools/brief_check.py")
-    assert FR.STEPS[hb][-2:] == ["--run", "--write"]
+    assert "--run" in FR.STEPS[hb] and "--write" in FR.STEPS[hb]  # D-424: plus --published (the moved-aside extracts)
     assert names.index("app/scripts/build-bundles.ts") < names.index("app/scripts/build-hero-bundles.ts")
+
+
+def test_missing_part_a_inputs_refuse_before_anything_moves(monkeypatch, tmp_path):
+    """D-424: the funnel step needs make parta's tables; a freeze never fetches, so it refuses before moving anything."""
+    monkeypatch.setattr(G.freeze_manifest, "require", lambda *a, **k: None)
+    monkeypatch.setattr(G, "tree_clean", lambda root=None: True)
+    monkeypatch.setattr(G, "ROOT", tmp_path)
+    monkeypatch.setattr(G, "PREVIOUS", tmp_path / "outputs/freeze_regenerate/previous")
+
+    def fake_run(cmd, **k):
+        if cmd[:2] == ["git", "rev-parse"]:
+            return subprocess.CompletedProcess(cmd, 0, "c0ffee\n", "")
+        if cmd == G.LAW_PREFLIGHT:
+            return subprocess.CompletedProcess(cmd, 0, "", "")
+        raise AssertionError(f"ran {cmd}")
+    with pytest.raises(SystemExit, match="Part A inputs are missing"):
+        G.main(run=fake_run, dry_run=True)
+    assert not (tmp_path / "outputs/freeze_regenerate/previous").exists()
+
+
+def test_hero_baselines_are_checked_against_the_moved_aside_extracts():
+    """D-424: the hero step compares its runs with the published extracts main() moved aside (a check only), so its
+    record reads the same in a rebuild from nothing as in place."""
+    step = next(c for c in G.STEPS if "pipeline.hero_baselines" in c)
+    assert (G.ROOT / step[step.index("--published") + 1]) == G.PREVIOUS / "docs/generated/runs"

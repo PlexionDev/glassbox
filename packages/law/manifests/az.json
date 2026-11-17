@@ -14,5 +14,10 @@
   },
   "bill_version": {},
   "clause": {}
+ },
+ "not_acquired": {
+  "attempt_date": "2026-10-23",
+  "refused_by_source_guard": "AccessRefused: https://www.azleg.gov/ars/9/00462.htm: robots Crawl-delay 120 s is longer than a run can honour (60 s; H24, D-272)",
+  "disclosure": "The 2026-10-23 acquisition of AZ was refused by the source guard, so no AZ snapshot is stored with this corpus. This manifest is the 2026-10-18 snapshot's, kept as committed; the refusal is final and nothing was fetched again (D-424)."
  }
 }

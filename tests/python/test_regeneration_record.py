@@ -28,7 +28,7 @@ def test_record_lists_every_run_with_the_production_code_hash():
     assert [r["file"] for r in rec["run_files"]] == files
     # D-363: built before the coordinator cuts freeze-3.3 at the merge, the record may say the tag is pending; once the
     # tag exists, check() (test above) requires the record rebuilt against it.
-    assert rec["tag"]["tag"] == "freeze-5"  # D-405
+    assert rec["tag"]["tag"] == rr.TAG  # D-405; D-424: freeze-5.1
     assert rec["tag"].get("model_src_unchanged_since_tag") is True or (rec["tag"]["checked"] is False and rec["tag"]["tag_commit"] is None)
     assert all(r["model_code_sha256"] in ([], [rec["model_code_sha256"]]) for r in rec["run_files"])
 

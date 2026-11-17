@@ -231,7 +231,9 @@ function optOutTowns(docs: Record<string, Json>): NonNullable<LeversFile["opt_ou
   const rows = lines.map((l) => { const x = l.split(","); return Object.fromEntries(cols.map((c, i) => [c, x[i]!])) as Record<string, string>; });
   const pop = new Map<string, number>(), name = new Map<string, string>(), muniOf = new Map<string, string>();
   for (const r of rows) { pop.set(r.muni!, (pop.get(r.muni!) ?? 0) + Number(r.pop_2020)); name.set(r.muni!, r.name!); muniOf.set(r.geoid!, r.muni!); }
-  const fi = JSON.parse(readFileSync(join(ROOT, "app/public/bundles/pa/funnel_geo/index.json"), "utf8")) as { areas: { municipality: { id: string; county: string; house: string[]; senate: string[] }[] } };
+  // D-424: the funnel's areas from pipeline/funnel_geo.py's own output (outputs/funnel_geo/areas.json, the same list as the
+  // funnel index's areas), not the published funnel bundle, which is built from this lever file
+  const fi = { areas: JSON.parse(readFileSync(join(ROOT, "outputs/funnel_geo/areas.json"), "utf8")) as { municipality: { id: string; county: string; house: string[]; senate: string[] }[] } };
   const largest: NonNullable<LeversFile["opt_out_towns"]>["largest"] = { state: null, county: {}, house: {}, senate: {} };
   const better = (cur: { muni: string } | null | undefined, m: string) => !cur || (pop.get(m) ?? 0) > (pop.get(cur.muni) ?? 0) || ((pop.get(m) ?? 0) === (pop.get(cur.muni) ?? 0) && m < cur.muni);
   const town = (m: string) => ({ muni: m, name: name.get(m)! });
@@ -248,7 +250,7 @@ function optOutTowns(docs: Record<string, Json>): NonNullable<LeversFile["opt_ou
     const list = ((d.excluded_places as Json | undefined)?.opt_out as Json | undefined)?.opted_out_municipalities as string[] | undefined;
     if (list) opted_out[id] = list.filter((m) => watch.has(m)).sort();
   }
-  return { source: "data/frozen/census_cousub_reach/cousub_reach_pa.csv (2020 population) and bundles/pa/funnel_geo/index.json (districts); each opt-out run's excluded_places.opt_out.opted_out_municipalities", largest, opted_out };
+  return { source: "data/frozen/census_cousub_reach/cousub_reach_pa.csv (2020 population) and outputs/funnel_geo/areas.json (districts; pipeline/funnel_geo.py); each opt-out run's excluded_places.opt_out.opted_out_municipalities", largest, opted_out };
 }
 
 /** Held-out error of the straight-line estimate, per lever (recomputed by R14 levers_problems). */
