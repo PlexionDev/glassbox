@@ -1,0 +1,13 @@
+{
+ "commit": "4850bf907bf2e00f417d36404dd154f16fbb6b94",
+ "registration_sha256": "be95b5ae36f4a552ccd10bd6b1ebec64d92a8efe68b866bded73d61aa1c7bc73",
+ "reviewer": "Critic (independent G-G review, Claude Opus 5.5; round 5)",
+ "date": "2026-11-16",
+ "findings": [
+  "minor: a stopped result's free-text 'stopped' field (up to 500 characters) could, in principle, carry a keyword followed by a mixed-case or dotted token and trip gitleaks generic-api-key at the stopped-result commit; normal results and the sealed row filter log have no keyword field names; recovery would be the D-344 finish path after an allowlist commit",
+  "minor: the G-F dry run's synthetic download keys do not exercise the D-425 allowlist; the coordinator's direct gitleaks test on the attempt-1 forecast (passes, while a planted mixed-case token is caught) is the evidence and should be recorded",
+  "note: the attempt-1 forecast was computed but never committed or pushed; the rerun's quantiles, input_tables_sha256 and refit_files_sha256 should be compared with the kept attempt-1 copies and the comparison reported in the step-1 email to Paul",
+  "checked: changes since f5d4d6288 are only .gitleaks.toml, docs/DECISIONS.md (D-425), docs/AI-USE-LOG.md, the f5d4d6288 review record and unlock; no scorer code, test, frozen path or registration changed; registration SHA-256 be95b5ae unchanged; no forecast or result in any local or remote-tracking history; case unspent"
+ ],
+ "verdict": "cleared for scoring"
+}

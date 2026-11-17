@@ -13,7 +13,9 @@ What:   A scorer calls require_scoring_unlock() before it reads a single held-ou
           3. G-G: validation/reviews/<scoring_commit>.json exists with commit (that commit), reviewer, date
              (YYYY-MM-DD), findings (a list) and verdict "cleared for scoring";
           4. G-F: dry_run_commit equals the registration's guards.G-F.dry_run_commit and is a commit in this repository;
-          5. the current branch tracks phase3/cross-validation (on any remote);
+          5. the current branch tracks phase3/cross-validation (on any remote); or, when the registration names its
+             scoring branches (scoring.branches, freeze-5 scorers, D-419), the local branch and its upstream are one of
+             those pairs and neither is main or phase3/cross-validation;
           6. the tree is clean: no modified, staged or untracked file (git-ignored outputs excepted);
           7. HEAD is scoring_commit, or descends from it through commits that touch only the review record, the unlock
              and the paths the scorer passes in allowed_after (its start marker, say), and rows appended at the end of
@@ -50,6 +52,28 @@ REVIEW_DIR = "validation/reviews"
 TRACKED_BRANCH = "phase3/cross-validation"
 CLEARED = "cleared for scoring"
 _SHA40 = re.compile(r"[0-9a-f]{40}")
+
+
+# D-419: branches a freeze-5 scorer may never score on or push to: main and the freeze-3.x integration branch keep the
+# freeze-3.3 model code (D-377), so a scoring commit on either would carry freeze-5 code onto them.
+PROTECTED_BRANCHES = ("main", TRACKED_BRANCH)
+
+
+def branch_problems(local: str, upstream: str, named: object) -> list[str]:
+    """A freeze-5 scorer's branch rule (D-419): the local branch and its upstream must be one of the registration's
+    scoring.branches pairs ({"local": "f5/spokane", "upstream": "origin/f5/spokane"}, ...), and neither the local
+    branch nor the branch it pushes to may be main or phase3/cross-validation (refused outright)."""
+    out = []
+    target = upstream.split("/", 1)[1] if "/" in upstream else upstream
+    for b, what in ((local, "the local branch"), (target, "the push target")):
+        if b in PROTECTED_BRANCHES:
+            out.append(f"{what} is {b!r}: a freeze-5 scorer never scores on or pushes to main or {TRACKED_BRANCH} (D-377, D-419)")
+    pairs = [(x.get("local"), x.get("upstream")) for x in named if isinstance(x, dict)] if isinstance(named, list) else []
+    if not pairs:
+        out.append("the registration's scoring.branches lists no local and upstream pair")
+    elif (local, upstream) not in pairs:
+        out.append(f"the branch {local or 'none'!r} tracking {upstream or 'nothing'!r} is not one of the registration's scoring branches {pairs}")
+    return out
 
 
 class ScoringRefused(PermissionError):
@@ -176,10 +200,15 @@ def unlock_problems(unlock: str, *, experiment: str, allowed_after: tuple[str, .
         out.append("unlock dry_run_commit is not a 40-hex commit in this repository (G-F)")
     elif dry != reg_dry:
         out.append("unlock dry_run_commit is not the registration's G-F dry_run_commit")
-    # branch tracking
+    # branch tracking: freeze-3.x scorers track phase3/cross-validation; a registration naming its own scoring
+    # branches (scoring.branches, freeze-5 scorers, D-419) is checked against those instead (branch_problems)
     up = _git(root, "rev-parse", "--abbrev-ref", "--symbolic-full-name", "@{upstream}")
     upstream = up.stdout.strip() if up.returncode == 0 else ""
-    if not upstream.endswith("/" + TRACKED_BRANCH):
+    named = ((reg or {}).get("scoring") or {}).get("branches") if isinstance(reg, dict) else None
+    if named is not None:
+        local = _git(root, "symbolic-ref", "--short", "HEAD").stdout.strip()
+        out += branch_problems(local, upstream, named)
+    elif not upstream.endswith("/" + TRACKED_BRANCH):
         out.append(f"the branch tracks {upstream or 'nothing'!r}, not {TRACKED_BRANCH}")
     # clean tree
     if _git(root, "status", "--porcelain").stdout.strip():

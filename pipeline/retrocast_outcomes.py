@@ -19,6 +19,10 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def _gate(case: dict) -> None:
+    if case["id"] in REGISTRATION_GATED:  # D-418: the case's registration guard replaces the prereg.json gate
+        from pipeline import spokane_score
+        spokane_score.require_outcome_gate(ROOT)  # refuses (SystemExit) before any outcome byte is fetched
+        return
     if not may_load_outcomes(case["id"]):
         raise SystemExit(f"{case['id']}: outcomes are sealed until prereg.json is committed")
 
@@ -78,7 +82,16 @@ def nh_adu_town_permits(case: dict) -> dict:
 # place's outcome years, through `_filtered_place_rows` only — each file is held in memory, every row but the case
 # place's is discarded unread, and nothing is written to disk or displayed. D-102 adds Portland (West files 2022–2025:
 # Spokane, Montana) and Austin (South files 2024–2025: Raleigh), both TUNING cases.
-SEALING_EXCEPTIONS = {"mpls_2040_2019": "D-078", "portland_rip_2020": "D-102", "austin_home_2023": "D-102"}
+# D-418 adds Spokane itself (spokane_boca_2022, a TUNING case under D-077: West files 2023 to 2025 also hold the Montana reserve from 2024), read
+# the same way, only through `pipeline.spokane_score score` and only while its registration guard holds (REGISTRATION_GATED).
+SEALING_EXCEPTIONS = {"mpls_2040_2019": "D-078", "portland_rip_2020": "D-102", "austin_home_2023": "D-102",
+                      "spokane_boca_2022": "D-418"}
+# D-418: cases whose outcome gate is a committed registration with its recorded SHA-256 (pipeline/spokane_score.py
+# require_outcome_gate: registration committed, pushed and unchanged; never scored; the forecast record committed and
+# pushed before any outcome read), not a prereg.json.
+REGISTRATION_GATED = {"spokane_boca_2022": "D-418"}
+# Exceptions whose region-file reads hold every seal not yet scored in memory only and are logged (D-102 and D-418).
+_LOGGED = ("D-102", "D-418")
 
 
 def _filtered_place_rows(data: bytes, state_fips: str, fips_place: str) -> list[dict]:
@@ -121,9 +134,12 @@ def _place_units(case: dict, measures: tuple[str, ...]) -> dict:
     geoid = case["place"]["geoid"]
     region = bp._region(geoid[:2])
     # D-102 cases: files holding any seal not yet scored are read in memory only; others refuse on unregistered seals.
-    seals = unscored_seals() if SEALING_EXCEPTIONS.get(case["id"]) == "D-102" else sealed_places()
+    seals = unscored_seals() if SEALING_EXCEPTIONS.get(case["id"]) in _LOGGED else sealed_places()
     blocking = [s["case_id"] for s in seals  # region files hold every place
                 if s["case_id"] != case["id"] and bp._region(s.get("state") or s["geoid"][:2]) == region and y1 >= s["first_sealed_year"]]
+    if case["id"] in REGISTRATION_GATED and not blocking:  # D-419: this case's outcome files are never cached to disk
+        raise SystemExit(f"{case['id']}: no seal in force in the {region[0]} region would hold its outcome files in memory; "
+                         "a registration-gated case never caches outcome files to disk, so this read refuses")
     if blocking and case["id"] not in SEALING_EXCEPTIONS:
         raise SystemExit(f"{case['id']}: {region[0]} region place files for {y0}–{y1} hold sealed outcome years of {', '.join(blocking)}")
     if blocking:

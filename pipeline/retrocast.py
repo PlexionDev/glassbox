@@ -132,11 +132,14 @@ ALPHA = 0.2  # 80% central range
 Z90 = 1.2815515655446004  # standard normal quantile at 0.9
 
 
-def load_case(case_id: str) -> dict:
-    path = CASES / f"{case_id}.json"
-    if not path.exists():
-        raise SystemExit(f"no case file {path.relative_to(ROOT)}")
-    case = json.loads(path.read_text())
+def load_case(case_id: str, case: dict | None = None) -> dict:
+    """The case file validation/retrocasts/cases/<id>.json, checked; or, with `case`, that definition checked the same
+    way (D-418: the Spokane scorer passes the case block of its committed registration, which has no case file)."""
+    if case is None:
+        path = CASES / f"{case_id}.json"
+        if not path.exists():
+            raise SystemExit(f"no case file {path.relative_to(ROOT)}")
+        case = json.loads(path.read_text())
     for k in ("id", "label", "reform", "as_of_date", "state", "horizon_start_year", "forecast", "scoring_rule"):
         if k not in case:
             raise SystemExit(f"{case_id}: case file missing '{k}'")
@@ -246,6 +249,11 @@ def acs_vintage(as_of: dt.date) -> int:
     return v
 
 
+# D-420: a caller that must account for every file a build or refit used sets this to a list; every record _fetch
+# returns (downloaded or reused from the cache) is appended to it, with its cache key. None (the default): no log.
+FETCH_LOG: list | None = None
+
+
 def _fetch(key: str, planned: list[tuple[str, str]]) -> tuple[Path, list[dict]]:
     raw = RAW_ROOT / key
     raw.mkdir(parents=True, exist_ok=True)
@@ -257,6 +265,8 @@ def _fetch(key: str, planned: list[tuple[str, str]]) -> tuple[Path, list[dict]]:
         else:
             print(f"  fetching {url}", flush=True)
             recs.append(download(url, dest))
+    if FETCH_LOG is not None:
+        FETCH_LOG.extend({"key": key, **r} for r in recs)
     return raw, recs
 
 
@@ -391,8 +401,8 @@ def log_sealed_read(case_id: str, decision: str, purpose: str, region: str, file
                             "purpose": purpose, "region": region, "files": files}) + "\n")
 
 
-def build(case_id: str) -> Path:
-    case = load_case(case_id)
+def build(case_id: str, case: dict | None = None) -> Path:
+    case = load_case(case_id, case)
     if (CASE_OUT / case_id / "prereg.json").exists():
         raise SystemExit(f"{case_id} is pre-registered: its as-of inputs are not rebuilt (checksums in prereg.json)")
     as_of = dt.date.fromisoformat(case["as_of_date"])
@@ -550,16 +560,21 @@ def _check_overlay(case_id: str, name: str = "overlay.yaml") -> None:
         raise SystemExit(f"{case_id}: {name} changes baseline settings {clash}; the refit back-test would not use them")
 
 
-def refit(case_id: str) -> None:
-    case = load_case(case_id)
-    _check_overlay(case_id)
+def refit(case_id: str, case: dict | None = None, dest: Path | None = None) -> None:
+    """`dest` (D-418): a refit folder other than validation/retrocasts/<id>/, named after the case (cli/run.ts reads the
+    case from the folder name); it holds no overlay, so the run takes production settings only."""
+    case = load_case(case_id, case)
+    if dest is None:
+        _check_overlay(case_id)
+    elif dest.name != case_id or (dest / "overlay.yaml").exists():
+        raise SystemExit(f"refit {case_id}: a refit folder must be named after the case and hold no overlay ({dest})")
     data = ASOF_ROOT / case_id
     man = json.loads((data / "asof_manifest.json").read_text())
     last = man["last_year"]["permits_county_annual"]
     origins = case.get("refit_backtest_origins") or [last - 5 - k for k in (5, 3, 1, 0)]
     if max(origins) + 5 > last:
         raise SystemExit(f"refit origins {origins}: five-year windows must end by {last}")
-    dest = CASE_OUT / case_id
+    dest = dest or CASE_OUT / case_id
     dest.mkdir(parents=True, exist_ok=True)
     # Sealed county-years (validation/sealed_county_years.json) are dropped by the back-test at load (its default, D-087).
     subprocess.run(["node", "cli/baseline-backtest.ts", "--data-dir", str(data.relative_to(ROOT)), "--origins", ",".join(map(str, origins)),
