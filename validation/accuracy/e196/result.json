@@ -1,0 +1,98 @@
+{
+ "experiment": "E-196",
+ "decision": "D-418",
+ "case_id": "spokane_boca_2022",
+ "stub": false,
+ "start_marker": {
+  "commit": "98e943e32551f61b9fa459f7f4d78f78768f1428"
+ },
+ "unlock": {
+  "experiment": "E-196",
+  "decision": "D-418",
+  "scoring_commit": "4850bf907bf2e00f417d36404dd154f16fbb6b94",
+  "dry_run_commit": "b5070ecab2e752a276615e99a5ea09d8a63c257b",
+  "registration": "validation/registrations/e196_registration.json",
+  "registration_sha256": "be95b5ae36f4a552ccd10bd6b1ebec64d92a8efe68b866bded73d61aa1c7bc73",
+  "review_record": "validation/reviews/4850bf907bf2e00f417d36404dd154f16fbb6b94.json",
+  "head": "98e943e32551f61b9fa459f7f4d78f78768f1428"
+ },
+ "release_archive": "off",
+ "registration_sha256": "be95b5ae36f4a552ccd10bd6b1ebec64d92a8efe68b866bded73d61aa1c7bc73",
+ "outcome_notes": {
+  "by_year": {
+   "2023": 94,
+   "2024": 105,
+   "2025": 103
+  },
+  "files_sha256": [
+   {
+    "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we2023a.txt",
+    "sha256": "c5bcdabe0f3c960dfaa143d8c23873264614b9025eff6a385b406bf8bbd3f576",
+    "year": 2023,
+    "storage": "memory only",
+    "rows_kept": 1
+   },
+   {
+    "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we2024a.txt",
+    "sha256": "52ab04745122f7383e4ce274af3b4166a42f8c2556788f839306071b8117d864",
+    "year": 2024,
+    "storage": "memory only",
+    "rows_kept": 1
+   },
+   {
+    "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we2025a.txt",
+    "sha256": "c8208d2708ad75003c7c890e201dd522816e503a5fc1150f85b272b725f9d8c5",
+    "year": 2025,
+    "storage": "memory only",
+    "rows_kept": 1
+   }
+  ],
+  "sealing_exception": "D-418: region files held in memory only; rows of montana_sb323_duplexes_2023, montana_sb528_adu_2023 and every other place discarded unread"
+ },
+ "score_label": "directional: a city scored on 2023–2025, a sub-window of its five-year forecast; the ranges are calibrated to five-year totals, not to totals over these years, so the score shows direction and rough size only (D-102)",
+ "readings": {
+  "result": "FAIL",
+  "actual": 302,
+  "inside_80pct": true,
+  "inside_50pct": true,
+  "log_error": 0.2932,
+  "d083": {
+   "interval_score_80": 594.0,
+   "pinball": {
+    "p10": 19.6,
+    "p50": 38.5,
+    "p90": 39.8,
+    "mean": 32.633
+   },
+   "pit": 0.63,
+   "width_ratio_p90_p10": 6.604,
+   "log_error": 0.2932,
+   "pit_method": "three saved quantiles, piecewise linear in log(x + 1) on the normal-quantile scale, extended beyond p10/p90 (split log-normal)",
+   "benchmark_interval_scores_80": {
+    "no_reform_baseline_median": 2240.0,
+    "last5_average_x_years": 2060.0
+   },
+   "distribution_benchmark_interval_scores_80": {
+    "no_reform_baseline_distribution": 537.0
+   },
+   "checks": {
+    "abs_log_error_at_most": true,
+    "interval_score_beats_both_benchmarks": true,
+    "pit_inside": true,
+    "interval_score_beats_no_reform_distribution": false
+   },
+   "verdict": "fail"
+  },
+  "report_only": {
+   "wis_log_protocol_v2": {
+    "width": 0.16067095736895656,
+    "under": 0.05863956124741652,
+    "over": 0.0,
+    "wis": 0.21931051861637307
+   },
+   "note": "protocol v2 weighted interval score on log(units + 1), median and the 50% and 80% ranges; reported beside, report only (one held-out episode is below every v2 minimum)"
+  }
+ },
+ "scored_utc": "2026-11-17T18:21:19+00:00",
+ "never": "rescored, retuned on, or used to choose any model value (D-374)"
+}
