@@ -9,7 +9,7 @@ dependencies = [
     "pyyaml>=6.0",
     "openpyxl>=3.1",
     "pyshp>=2.3",
-    "pypdf>=6.21.4,<7",  # floor: GHSA advisories fixed in 6.21.0-6.21.4 (D-331)
+    "pypdf>=7.1.0,<8",  # floor: GHSA advisories fixed in 6.21.0-6.21.4 (D-331)
 ]
 
 [project.urls]
