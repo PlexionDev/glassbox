@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { readParam, stateQuery } from "./url.ts";
+import { freezeLabel } from "../../lib/freeze.ts";
 
 const BASE = import.meta.env.BASE_URL;
 const LINKS: [string, string][] = [["", "Guided answer"], ["compare/", "Compare reforms"], ["chamber/", "Chamber view"], ["map/", "District map"], ["states/", "State data"], ["scorecard/", "Test record"]];
@@ -21,6 +22,7 @@ export function Shell({ children }: { children: ReactNode }) {
       <main id="main" className="page-main">{children}</main>
       <footer className="site-footer">
         <p>Glassbox Housing. An open, glass-box model of housing legislation. Every number traceable. No tracking: this page sends nothing anywhere and loads only its own files.</p>
+        <p className="site-footer-version" data-freeze="footer">{freezeLabel()}</p>
       </footer>
     </>
   );

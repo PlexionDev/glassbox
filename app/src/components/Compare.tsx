@@ -1,6 +1,6 @@
 /** Scenario comparison: two to four bills or reforms side by side, each a range relative to current law. */
 import { useEffect, useMemo, useState } from "react";
-import { CYCLE_BIAS, ECONOMIES, ECONOMY_FRAMING, ECONOMY_LABEL, confidenceLabel, formatChance, odds, periodLabel, showsOdds, reproduceLine, whyLine, type Choice, type Economy } from "../../lib/answers.ts";
+import { CYCLE_BIAS, ECONOMIES, ECONOMY_FRAMING, ECONOMY_LABEL, confidenceLabel, formatChance, odds, periodLabel, showsOdds, reproduceLine, whyLine, zoningLine, TOD_LAND_PRICE, type Choice, type Economy } from "../../lib/answers.ts";
 import { plainCodes } from "../../lib/plain.ts";
 import { formatCount } from "../../lib/stats.ts";
 import { AboutLabels } from "./AboutLabels.tsx";
@@ -11,6 +11,8 @@ import { comboFor } from "../../lib/combos.ts";
 import { ShowMath, type MathFocus } from "./ShowMath.tsx";
 import { readParam, writeParams } from "./url.ts";
 import { useAnswers, useStateIndex } from "./useAnswers.ts";
+import { censusBasis } from "../../lib/displayFigures.ts";
+import { MiddleRange, useDisplayFigures } from "./workspace/RangeContext.tsx";
 
 const MAX = 4;
 
@@ -23,6 +25,7 @@ export function Compare() {
   const folder = index?.states.find((s) => s.abbr === stateAbbr)?.folder ?? null;
   const { answers, error } = useAnswers(folder);
   const combos = useCombos(folder);
+  const figs = useDisplayFigures();
 
   // Default picks: the first two bills, or the first two choices.
   useEffect(() => {
@@ -42,7 +45,7 @@ export function Compare() {
   return (
     <>
       <h1>Compare bills and reforms</h1>
-      <p>Two to four bills or reforms side by side. Each card gives the added homes likely to be permitted over five years relative to current law, from the same simulated futures (paired draws within a run). Bars share one scale.</p>
+      <p>Two to four bills or reforms side by side. Each card gives the added homes likely to be permitted over five years relative to current law, from the same simulated futures (paired draws within a run). Bars share one scale, starting at zero (the thin line at the left of each bar). Each card names its run under it.</p>
       {indexError && <p role="alert" className="panel panel-error">{indexError}</p>}
       <div className="controls">
         <label>State{" "}
@@ -87,14 +90,17 @@ export function Compare() {
                   {c.stand_in && <p><span className="badge badge-stand-in">{c.stand_in}</span></p>}
                   <p className="text-small">{c.description}</p>
                   <RangeBar lo={r.five_year.p10} mid={r.five_year.p50} hi={r.five_year.p90} max={max} wide />
+                  {c.mechanism === "missing_middle" && <MiddleRange scaleMax={max} q={[r.five_year.p10, r.five_year.p50, r.five_year.p90]} mark={censusBasis(figs, answers.state_abbr, c.id)} src={`bundles/${answers.state_abbr.toLowerCase()}/answers.json#/choices/${answers.choices.indexOf(c)}/conditions/${econ}/five_year`} />}
                   <p><RangeText q={r.five_year} choice={c} what={`${c.label}, added homes ${periodLabel(answers.forecast_years)}`} onShowMath={openMath} /> added homes{c.cost_only ? " (cost saving only)" : ""}, relative to current law.</p>
                   {c.headline_caution && <p className="text-small answer-caution">{plainCodes(c.headline_caution)}</p>}
                   {c.reach_note && <p className="text-small">{plainCodes(c.reach_note)}</p>}
+                  {c.mechanism === "tod" && <p className="text-small answer-caution" data-caveat="tod-land">{TOD_LAND_PRICE}</p>}
                   {c.alternative_estimate && <p className="text-small">{plainCodes(c.alternative_estimate)}</p>}
                   {c.sensitivity_note && <p className="text-small answer-caution">{plainCodes(c.sensitivity_note)}</p>}
                   {c.back_tested === false && <p className="text-small">No odds: this result's method has not been back-tested on past reforms.</p>}
                   {showsOdds(c) && <p className="text-small">Chance it adds any homes: {formatChance(o.any)}. Chance it clears the meaningful threshold (at least {formatCount(o.threshold)} homes, {pct}% of the {formatCount(o.baseline_median)} likely under current law): {formatChance(o.meaningful)}.</p>}
                   <p className="text-small">Confidence: {k.level} (lowest of range width {k.inputs[0]!.grade}, data tier {k.inputs[1]!.grade}, checks against past reforms {k.inputs[2]!.grade}). <a href="#about-labels" onClick={openAboutLabels}>About these labels</a></p>
+                  {zoningLine(c) && <p className="text-small" data-zoning="borrowed">{zoningLine(c)}</p>}
                   {c.separate_lines.map((l) => <p key={l.id} className="text-small separate-line">{l.in_headline ? (econ !== "typical" ? "Part of the typical-economy figure" : "Included") : "Separate line, not added"}: {l.label}: <RangeText q={l.five_year} choice={c} what={l.label} onShowMath={openMath} steps={l.steps} /> added homes, relative to current law.</p>)}
                   <p className="text-small">{whyLine(c) ?? "No precomputed sensitivity panel for this reform."}</p>
                   <button type="button" className="button" onClick={() => openMath(c, "median (P50)", formatCount(r.five_year.p50))}>Show the math</button>

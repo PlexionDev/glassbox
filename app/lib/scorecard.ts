@@ -39,10 +39,34 @@ export interface ScoreTest {
   fingerprint: Anchor | null;
   files: ScoreFile[];
 }
+/**
+ * D-429: a test written down in advance that has no score: still waiting on something it needs, or retired without one.
+ * Its status and registration date are anchored to its row in the experiments register; the reason is fixed copy with
+ * no figures.
+ */
+export interface RegisteredTest {
+  key: string;
+  name: string;
+  status: Anchor & { text: RegisteredStatus };
+  registered: Anchor;
+  reason: string;
+  files: ScoreFile[];
+}
+export type RegisteredStatus = "Registered, not yet scored" | "Retired, never scored" | "Closed, never scored";
+/** The status shown for a register row's decision word. */
+export function registeredStatus(raw: unknown): RegisteredStatus {
+  const s = String(raw ?? "").trim().toLowerCase();
+  if (s === "pending") return "Registered, not yet scored";
+  if (s.startsWith("retired unscored")) return "Retired, never scored";
+  if (s.startsWith("closed unscored")) return "Closed, never scored";
+  throw new Error(`scorecard: ${JSON.stringify(raw)} is not an unscored decision`);
+}
 export interface ScorecardFile {
   schema_version: string; decision: string; about: string;
   sources: Record<string, { path: string; sha256: string }>;
   tests: ScoreTest[];
+  /** D-429: registered tests with no score (absent in files built before it). */
+  registered?: RegisteredTest[];
   /** A line about the fresh reform cases (blind city cases scored once); `keys` are the tests it rests on, each checked to carry `result`. */
   fresh_cases: { keys: string[]; result: Shown; text: string };
 }

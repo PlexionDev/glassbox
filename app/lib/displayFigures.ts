@@ -46,6 +46,39 @@ export function lowerEstimates(f: DisplayFiguresFile | null, state: "PA" | "NH",
   ];
 }
 
+/** D-429: the Census-basis estimate for a missing-middle result (statewide), as a value for the range drawing. */
+export interface CensusMark { value: number; text: string; cite: string; earlierMedian: string | null }
+export function censusBasis(f: DisplayFiguresFile | null, state: string, policy: string): CensusMark | null {
+  if (!f) return null;
+  const id = state === "PA" ? (policy === "hb2185" ? "census_basis_pa_hb2185" : policy === "middle" ? "census_basis_pa_middle" : null) : state === "NH" && policy === "middle" ? "census_basis_nh_middle" : null;
+  const x = id ? f.figures[id] : undefined;
+  if (!id || !x) return null;
+  const value = Number(x.text.replace(/,/g, ""));
+  const em = f.figures[id.replace("census_basis_", "earlier_median_")];
+  return Number.isFinite(value) ? { value, text: x.text, cite: cite(f, id), earlierMedian: em ? em.text : null } : null;
+}
+
+/**
+ * D-429: the three things drawn for a missing-middle range, so the 80% range is not read as the whole uncertainty: the
+ * range itself, the Census-basis estimate as a mark, and the band between that estimate and the median, where the
+ * project reads the true effect as likely lying (the method's own doubt, which the simulated futures do not carry).
+ * Positions are shares of the drawing's scale (0 to the larger of the range's high end and the mark). Plain words only.
+ */
+export function middleBand(q: [number, number, number], m: CensusMark, scaleMax = 0): { max: number; band: [number, number]; outside: boolean; lines: { range: string; mark: string; band: string } } {
+  const [lo, mid, hi] = q;
+  const max = Math.max(1, hi, m.value, scaleMax);
+  const band: [number, number] = [Math.min(m.value, mid), Math.max(m.value, mid)];
+  const outside = m.value < lo || m.value > hi;
+  return {
+    max, band, outside,
+    lines: {
+      range: "Bar: the 80% range of the simulated futures, with the median as a tick.",
+      mark: `Diamond: the Census-basis estimate, near ${m.text} homes, the same calculation with a Census-basis uptake rate, worked out on the earlier model version${m.earlierMedian ? ` (whose median was ${m.earlierMedian})` : ""} and not rerun on the current one (untested on unseen cases; it ran low on most of the cases checked)${outside ? "; it lies outside the 80% range" : ""}.`,
+      band: "Shaded band: from the Census-basis estimate to the median, where the project reads the true effect as likely lying. Because the estimate comes from the earlier version, read the band as the size of this doubt, not as exact edges. The 80% range shows only the spread of the simulated futures, not this doubt about the method, so it is not the whole uncertainty.",
+    },
+  };
+}
+
 /** The bust-window coverage line beside a range (state ranges; county ranges in brackets). */
 export function bustCoverage(f: DisplayFiguresFile | null): { text: string; cites: string[] } | null {
   if (!f) return null;

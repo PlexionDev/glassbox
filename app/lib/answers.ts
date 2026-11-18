@@ -97,6 +97,20 @@ export interface LiteratureBenchmark {
   reading?: string;
 }
 
+/** D-429: the transit-oriented card's land-price caveat, in plain words (the same limit as lib/results.ts TOD_NOTE). */
+export const TOD_LAND_PRICE = "Land prices: when the rules near a station change, land close to it often gets dearer before anyone builds, and that can leave fewer projects that pay. This estimate does not allow for that rise, so it likely runs high.";
+
+/** D-429: the plain label for the rent and home-value ranges (their P10 to P90), the same wherever they are shown. */
+export const EIGHT_IN_TEN = "8 in 10 outcomes fall in this range";
+
+/** The rent and home-value line of the literature benchmark, with each range named in plain words; null when not estimated. */
+export function literatureText(l: LiteratureBenchmark): string | null {
+  if (l.status !== "estimated" || !l.rent_change_pct) return null;
+  const r = (q: Quant) => `${q.p10}% to ${q.p90}% (${EIGHT_IN_TEN}; median ${q.p50}%)`;
+  const reading = (l.reading ?? "").replace(/\bP10 is the larger fall, P90 the smaller\b/, "In each range the first figure is the larger fall and the second the smaller");
+  return `Applying published elasticities to these added homes, relative to current law: rents change by ${r(l.rent_change_pct)}${l.value_change_pct ? `; home values by ${r(l.value_change_pct)}` : ""}.${reading ? ` ${reading}` : ""}`;
+}
+
 export interface Choice {
   id: string;
   kind: "bill" | "reform";
@@ -267,7 +281,13 @@ export function rangeGrade(rules: DisplayRules, q: Quant): { grade: Grade; ratio
  */
 /** D-360: mechanisms whose figure rests on the single-family-only zoning share; where that share is assumed, not measured, the data grade drops. */
 export const ZONING_MECHANISMS = ["missing_middle"];
-export function dataGrade(rules: DisplayRules, tier: string, mechanism: string, place: Record<string, number> | null, zoning?: { assumed: number; of: number } | null): GradedInput {
+/** D-429: a grade one step lower (low stays low). */
+export function stepDown(g: Grade): Grade {
+  return g === "high" ? "medium" : "low";
+}
+/** D-429: the reason part that marks a zoning share borrowed from other places; zoningLine() reads it back for the screen. */
+const BORROWED = /zoning share borrowed from similar places, not measured locally, in (\d+) of (\d+) counties/;
+export function dataGrade(rules: DisplayRules, tier: string, mechanism: string, place: Record<string, number> | null, zoning?: { assumed: number; borrowed?: number; of: number } | null): GradedInput {
   const d = rules.confidence.data;
   const ledger = d.ledger_grade[tier];
   if (!ledger) throw new Error(`display rules: no grade for data tier ${tier}`);
@@ -287,7 +307,20 @@ export function dataGrade(rules: DisplayRules, tier: string, mechanism: string, 
     grade = lowestGrade([grade, zg]);
     parts.push(`zoning assumed, not measured, in ${zoning.assumed} of ${zoning.of} counties (${zg})`);
   }
+  // D-429: a zoning share borrowed from similar places in most counties, not measured there, lowers the grade one step.
+  const borrowed = zoning?.borrowed ?? 0;
+  if (ZONING_MECHANISMS.includes(mechanism) && zoning && zoning.of > 0 && borrowed / zoning.of > 0.5) {
+    const zb = stepDown(grade);
+    parts.push(`zoning share borrowed from similar places, not measured locally, in ${borrowed} of ${zoning.of} counties (lowered one step, to ${zb})`);
+    grade = zb;
+  }
   return { grade, reason: parts.join("; ") };
+}
+
+/** D-429: the one line that says why a result's confidence was lowered for borrowed zoning, or null. */
+export function zoningLine(c: Choice): string | null {
+  const m = BORROWED.exec(c.confidence_inputs.data.reason);
+  return m ? `Confidence lowered one step: the share of land zoned for single homes only is borrowed from similar places in ${m[1]} of ${m[2]} counties, not measured there.` : null;
 }
 
 /** One retrocast as validation/humming.json criterion 5 lists it (only the fields read here). */

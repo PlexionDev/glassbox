@@ -34,11 +34,21 @@ export interface AccuracyRow {
   role?: Role; window?: string; benchmark?: string | null;
 }
 /** D-362: a check's role. Tuning cases are in-sample; the other roles are scored once on outcomes not used to set the model. */
-export type Role = "tuning" | "held_out" | "blind" | "confirmation" | "development";
+export type Role = "tuning" | "held_out" | "blind" | "confirmation" | "development" | "scored_once";
 export const ROLE_LABEL: Record<Role, string> = {
   tuning: "tuned on this case (in-sample)", held_out: "held out, scored once", blind: "blind test, scored once",
   confirmation: "post-freeze test, scored once", development: "development only, decides nothing",
+  scored_once: "a case seen while the model was set, then scored once as registered in advance (not a blind test)",
 };
+/**
+ * D-429: the role shown for a record row. A tuning case that was then scored once as pre-registered (Spokane, D-427)
+ * keeps role "tuning" in the record (validation/calibration_card.json); the screen shows it as scored once, never as a
+ * blind test and never as a plain in-sample check.
+ */
+export function shownRole(v: Record<string, unknown>): Role {
+  const role = v.role as Role;
+  return role === "tuning" && /\bscored once\b/i.test(String(v.kind ?? "")) ? "scored_once" : role;
+}
 /** D-362: a check from the card's accuracy record (every check, the post-freeze tests E-188, E-189 and E-191 included). */
 export interface RecordRow { id: string; role: Role; confirmatory: boolean; kind: string; window: string; inside: boolean | null; verdict: string; benchmark: string | null; ptr: string }
 
@@ -55,8 +65,8 @@ function benchmarkText(v: Record<string, unknown>): string | null {
 /** Every check in the card's accuracy record, tuning rows first and marked, so they are never read as tests. */
 export function accuracyRecord(f: AccuracyFile): RecordRow[] {
   return f.items.filter((i) => i.kind === "record").map((it): RecordRow => {
-    const v = it.value, role = v.role as Role;
-    return { id: it.id, role, confirmatory: role !== "tuning" && role !== "development", kind: String(v.kind ?? ""), window: windowText(v),
+    const v = it.value, role = shownRole(v);
+    return { id: it.id, role, confirmatory: role !== "tuning" && role !== "development" && role !== "scored_once", kind: String(v.kind ?? ""), window: windowText(v),
       inside: typeof v.inside_80pct === "boolean" ? v.inside_80pct : null, verdict: String(v.verdict ?? (v.inside_80pct === true ? "inside the 80% range" : v.inside_80pct === false ? "outside the 80% range" : "")),
       benchmark: benchmarkText(v), ptr: it.ptr };
   });
@@ -100,7 +110,7 @@ export function accuracyFor(f: AccuracyFile, mech: Mechanism | null): { rows: Ac
     const x = record.find((y) => y.id === r.id);
     if (x) Object.assign(r, { role: x.role, window: x.window, benchmark: x.benchmark });
   }
-  const tests = record.filter((x) => x.id.startsWith("E-"));
+  const tests = record.filter((x) => x.id.startsWith("E-") || x.role === "scored_once");
   return { rows, blind, notes, none, record, tests };
 }
 

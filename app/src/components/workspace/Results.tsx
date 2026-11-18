@@ -93,7 +93,7 @@ export function Results({ answers, choice, policyLabel, kind, forecast, w, econo
           <div>
             <h4 className="ws-h4">What moves the result most (sensitivity)</h4>
             {choice && choice.assumptions.length && !yours ? <>
-              <Tornado title="Sensitivity" median={null} rows={[...choice.assumptions].sort((a, b) => b.swing - a.swing).slice(0, 6).map((r) => ({ label: plainCodes(r.label), low: r.result_at_low, high: r.result_at_high, evidence: r.evidence }))} />
+              <Tornado title="Sensitivity" median={null} rows={[...choice.assumptions].sort((a, b) => b.swing - a.swing).slice(0, 6).map((r) => ({ label: plainCodes(r.label), low: r.result_at_low, high: r.result_at_high, evidence: r.evidence }))} src={`bundles/${answers.state_abbr.toLowerCase()}/answers.json, choice ${choice.id} sensitivity panel`} />
               <p className="ws-note">Statewide median with one assumption at the low or high end of its range, the others varying.{choice.sensitivity_basis ? ` ${plainCodes(choice.sensitivity_basis)}` : ""}</p>
             </> : <p className="ws-na">{yours ? "Shown for official settings only." : choice ? "The run has no sensitivity panel for this policy." : "Choose a policy."}</p>}
           </div>

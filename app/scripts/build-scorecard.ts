@@ -16,7 +16,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { ROOT } from "./lever-grid.ts";
-import { dateText, partText, resultOf, type Anchor, type Figure, type PartRule, type ScoreFile, type ScoreTest, type ScorecardFile } from "../lib/scorecard.ts";
+import { dateText, partText, registeredStatus, resultOf, type Anchor, type Figure, type PartRule, type RegisteredTest, type ScoreFile, type ScoreTest, type ScorecardFile } from "../lib/scorecard.ts";
 
 export const SOURCES = {
   card: "validation/calibration_card.json",
@@ -37,6 +37,7 @@ export const SOURCES = {
   e196: "validation/accuracy/e196/result.json",
   e196reg: "validation/registrations/e196_registration.json",
   e196fc: "validation/accuracy/e196/forecast.json",
+  register: "validation/experiments.json",
 } as const;
 type Src = keyof typeof SOURCES;
 
@@ -202,6 +203,22 @@ export const SPEC: Spec[] = [
   },
 ];
 
+/**
+ * D-429: tests written down in advance with no score, each found by its id in the experiments register
+ * (validation/experiments.json), its status and registration date read from its row. The reason is fixed copy, with no
+ * figures: what the test waits on, or why it was retired.
+ */
+export const REGISTERED: { key: string; name: string; reason: string }[] = [
+  { key: "E-193", name: "Pencils: whether the builder layer's pencil share shows where two to four unit buildings were permitted this year",
+    reason: "Its rules are fixed and committed in draft; its last judgment values and a dry run are added before this year's place permit files are read, and then it is scored once." },
+  { key: "E-186", name: "Part C: parcel by parcel estimates against the lot class method in the usable Pennsylvania counties",
+    reason: "It is scored once, only after the rebuilt builder layer passes its own checks; until then it stays unscored, and it is report only, so it can never count as a pass." },
+  { key: "E-106", name: "California ADU permits: a county by county year to year variation term",
+    reason: "It may be scored only on the held back California county years, after the frozen model has been scored on them once; it has not been run." },
+  { key: "E-184", name: "Builder economics rebuild: the earlier builder test",
+    reason: "Retired without a score: its test years had already been read by a scored test, so it could no longer be a fresh test. The builder check moved to the Pencils test." },
+];
+
 /** The fresh reform cases: cities whose reform was forecast blind and scored once. The line is shown only as true:
  *  the builder and the Rules Gate check that each listed test's committed result is the one stated. */
 const FRESH = { keys: ["E-196", "E-183", "E-182"], result: "Fail" as const, text: "No fresh reform case has passed yet: Raleigh, Grand Rapids and Spokane, each forecast before its outcome was known, all failed." };
@@ -248,11 +265,25 @@ export function buildScorecard(): ScorecardFile {
     };
   });
   for (const k of FRESH.keys) if (tests.find((t) => t.key === k)?.result?.text !== FRESH.result) throw new Error(`fresh cases: ${k} is not ${FRESH.result}`);
+  const rows = (docs.register as { experiments: { id: string; registration?: string }[] }).experiments;
+  const registered: RegisteredTest[] = REGISTERED.map((r) => {
+    const i = rows.findIndex((x) => x.id === r.key);
+    if (i < 0) throw new Error(`registered: ${r.key} is not in ${SOURCES.register}`);
+    const reg = rows[i]!.registration;
+    return {
+      key: r.key, name: r.name,
+      status: anchor(["register", `/experiments/${i}/decision`], (raw) => registeredStatus(raw)) as RegisteredTest["status"],
+      registered: anchor(["register", `/experiments/${i}/registered`], dateText)!,
+      reason: r.reason,
+      files: [["record", SOURCES.register] as const, ...(reg && existsSync(join(ROOT, reg)) ? [["registration", reg] as const] : [])].map(([role, path]) => ({ role, path })),
+    };
+  });
   return {
     schema_version: "0.1", decision: "D-427",
     about: "Every pre-registered test of the model scored once, passes and fails alike, and the registered tests waiting for data (app/scripts/build-scorecard.ts): each result, figure and date copied from a committed file with its JSON Pointer and rule, checked by the Rules Gate's number check.",
     sources, tests,
     fresh_cases: FRESH,
+    registered,
   };
 }
 

@@ -1,7 +1,7 @@
 {
  "schema_version": "0.2",
- "about": "Hero prototype compact extract (app/scripts/build-hero-bundles.ts): medians and 80% ranges copied from existing published run files (model freeze 3's medians and ranges, D-345; the Pennsylvania and New Hampshire runs with the approved Phase B shared-lot accounting, D-292), each with its run ID, the run file's SHA-256 and the JSON Pointer read. No model was run.",
- "freeze_tag": "model-freeze-3",
+ "about": "Hero prototype compact extract (app/scripts/build-hero-bundles.ts): medians and 80% ranges copied from existing published run files (model version freeze-5.1, read from validation/regeneration_record.json), each with its run ID, the run file's SHA-256 and the JSON Pointer read. No model was run.",
+ "freeze_tag": "freeze-5.1",
  "model_code_sha256": "641528e1316813cf",
  "forecast_years": [
   2027,

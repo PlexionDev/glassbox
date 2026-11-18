@@ -9,7 +9,7 @@
  */
 import { useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { formatCount } from "../../../lib/stats.ts";
-import { MAP_LEVELS, MEASURES, NOT_AVAILABLE, UNCERTAIN_REACH, classify, formatShare, rankRows, searchPlaces, type AreaRow, type MapLevel, type Measure, type Place, type StateAbbr } from "../../../lib/scope.ts";
+import { MAP_LEVELS, MEASURES, NOT_AVAILABLE, UNCERTAIN_REACH, classify, fixedBreaks, formatShare, rankRows, searchPlaces, type AreaRow, type MapLevel, type Measure, type Place, type StateAbbr } from "../../../lib/scope.ts";
 import { UNIFORM_NOTE } from "../../../lib/results.ts";
 import { PanelSources } from "./Sources.tsx";
 import { CaveatLine } from "./CaveatLine.tsx";
@@ -26,7 +26,7 @@ export function ScopePanel({ geo, areas, levels, level, onLevel, measure, onMeas
   /** What the figures are: policy, economy, period. */
   context: string; caveats: CaveatSet | null; source: string; levelNote: string | null;
 }) {
-  const cls = useMemo(() => classify(rows), [rows]);
+  const cls = useMemo(() => classify(rows, fixedBreaks(focus, level, measure)), [rows, focus, level, measure]);
   const ranked = useMemo(() => rankRows(rows), [rows]);
   const [all, setAll] = useState(false);
   const [query, setQuery] = useState("");
@@ -76,10 +76,10 @@ export function ScopePanel({ geo, areas, levels, level, onLevel, measure, onMeas
         <div className="ws-scope-mapcol">
           <WorkspaceMap geo={geo} areas={areas} level={level} focus={focus} selId={selId} classes={cls.classOf} onPick={onPickArea} label={mapLabel} />
           <div className="ws-choro-legend" aria-label="Map legend">
-            <p className="ws-legend-title">{m.label}{share ? "" : ", median"}. Shades: {cls.bounds.length ? `${cls.bounds.length} classes holding about equal numbers of areas (quantiles of the ${levelLabel.toLowerCase()} with a figure); each shade covers the values printed beside it` : "no area has a figure under this choice"}.</p>
+            <p className="ws-legend-title" data-breaks="fixed">{m.label}{share ? "" : ", median"}. Shades: five fixed classes for the {levelLabel.toLowerCase()}, the same under every policy and economy, so a shade always means the same number{cls.counts.some((n) => n > 0) ? "" : "; no area has a figure under this choice"}.</p>
             <ul>
-              {cls.bounds.map((b, i) => (
-                <li key={i}><span className={`ws-swatch ${CHORO[i] ?? ""}`} aria-hidden="true" />{b[0] === b[1] ? fmt(b[0]) : `${fmt(b[0])} to ${fmt(b[1])}`}{share ? "" : b[1] === 1 ? " home" : " homes"}</li>
+              {cls.labels.map((l, i) => (
+                <li key={l} data-class={i}><span className={`ws-swatch ${CHORO[i] ?? ""}`} aria-hidden="true" />{l}{share ? "" : " homes"} <small>({cls.counts[i]} {cls.counts[i] === 1 ? "area" : "areas"})</small></li>
               ))}
               {naCount > 0 && <li><span className="ws-swatch ws-choro-na" aria-hidden="true" />{NOT_AVAILABLE} ({naCount} {naCount === 1 ? "area" : "areas"})</li>}
               {unsure > 0 && <li data-reach="uncertain"><span className="ws-swatch ws-choro-na" aria-hidden="true" />{UNCERTAIN_REACH}: the bill's reach here is a question for counsel, so no figure is shaded ({unsure} {unsure === 1 ? "area" : "areas"})</li>}

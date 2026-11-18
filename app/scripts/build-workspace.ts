@@ -24,6 +24,7 @@
  * Run:  node app/scripts/build-workspace.ts --outputs <outputs folder holding app-runs/>   (default: outputs)
  *       node app/scripts/build-workspace.ts --extract-yearly <folder of D-318 reruns, pa-<run>/run_42.json>
  */
+import { FREEZE } from "../lib/freeze.ts";
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, isAbsolute, join } from "node:path";
@@ -96,7 +97,6 @@ const triple = (v: unknown): Q => { const o = v as { p10: number; p50: number; p
 
 export function buildWorkspace(outputsDir: string) {
   const outputs = isAbsolute(outputsDir) ? outputsDir : join(ROOT, outputsDir);
-  const freezeHash = String((JSON.parse(readFileSync(join(ROOT, "validation/freeze_regeneration.json"), "utf8")) as Json).expected_model_code_sha256);
   const a = parseAnswers(JSON.parse(readFileSync(join(ROOT, "app/public/bundles/pa/answers.json"), "utf8")));
   const runs: Record<string, RunRecord> = {};
   const docs: Record<string, Json> = {};
@@ -243,9 +243,9 @@ export function buildWorkspace(outputsDir: string) {
   }
   return {
     schema_version: "0.2",
-    about: "Workspace forecast extract (app/scripts/build-workspace.ts): cites { run, ptr, q } from the published runs behind the committed PA answer bundle (model freeze 3 with the approved Phase B shared-lot accounting, D-292), read from their D-318 reruns, which add the yearly_outputs field and are otherwise byte for byte the published files; null where a run carries no figure. No model was run.",
-    freeze_tag: "model-freeze-3",
-    freeze_model_code_sha256: freezeHash,
+    about: `Workspace forecast extract (app/scripts/build-workspace.ts): cites { run, ptr, q } from the published runs behind the committed PA answer bundle (model version ${FREEZE.tag}, read from validation/regeneration_record.json), read from their D-318 reruns, which add the yearly_outputs field and are otherwise byte for byte the published files; null where a run carries no figure. No model was run.`,
+    freeze_tag: FREEZE.tag, // D-429: the current freeze, from the regeneration record (lib/freeze.ts)
+    freeze_model_code_sha256: FREEZE.model,
     model_code_sha256: a.runs.current!.model_code_sha256,
     yearly_decision: "D-318",
     forecast_years: years,

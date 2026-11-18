@@ -1,7 +1,8 @@
 /**
  * Test record page (D-427): every pre-registered test of the model scored once, passes and fails alike, then the
  * registered tests waiting for their data. Reads app/public/bundles/scorecard.json (app/scripts/build-scorecard.ts);
- * every result, figure and date is shown as stored there and names its file and JSON Pointer on hover. The three
+ * every result, figure and date is shown as stored there and names its file and JSON Pointer on hover. D-429: then the
+ * tests registered but not scored (waiting on something they need, or retired), each anchored to its register row. The three
  * results (Pass, Fail, Not enough evidence) share one style, so none stands out over another.
  */
 import { useEffect, useState } from "react";
@@ -101,6 +102,19 @@ export function Scorecard() {
       {waiting.length > 0 && <section aria-labelledby="sc-waiting">
         <h2 id="sc-waiting">Waiting to be scored</h2>
         {waiting.map((t) => <TestCard key={t.key} f={f} t={t} />)}
+      </section>}
+      {(f.registered ?? []).length > 0 && <section aria-labelledby="sc-registered" data-registered="1">
+        <h2 id="sc-registered">Registered, not yet scored</h2>
+        <p>Tests that were written down in advance but have no score: each is still waiting on something it needs, or was retired without one. None of them is counted above, and none will be scored more than once.</p>
+        <ul className="sc-registered">
+          {f.registered!.map((r) => (
+            <li key={r.key} data-test={r.key}>
+              <strong>{r.name}</strong>. <span className="sc-badge" title={where(f, r.status)} data-src={where(f, r.status)}>{r.status.text}</span>{" "}
+              <span className="sc-reg-date">(registered <span title={where(f, r.registered)} data-src={where(f, r.registered)}>{r.registered.text}</span>)</span>. {r.reason}{" "}
+              <span className="sc-reg-files">Check it yourself: {r.files.map((x, i) => <span key={x.path}>{i ? "; " : ""}{FILE_LABEL[x.role]}: <code>{x.path}</code></span>)}.</span>
+            </li>
+          ))}
+        </ul>
       </section>}
     </div>
   );

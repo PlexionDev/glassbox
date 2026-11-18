@@ -16,6 +16,7 @@ import { existsSync, globSync, mkdirSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname } from "node:path";
 import { parseArgs } from "node:util";
+import { BANNED_SOURCES } from "../app/lib/outputs/banned.ts";
 
 const { values } = parseArgs({ options: { base: { type: "string", default: "http://localhost:5181" }, out: { type: "string", default: "validation/freeze5/live_check.json" }, only: { type: "string" } } });
 const BASE = values.base!;
@@ -57,7 +58,7 @@ export const PAGES: string[] = [
 const SCAN = String.raw`(async () => {
   document.querySelectorAll('details').forEach((d) => { d.open = true; });
   await new Promise((r) => setTimeout(r, 400));
-  const BAN = /(eng[i]ne|pre[d]ict|algo[r]ithm|sm[a]rt|propr[i]etary|guar[a]ntee|ma[g]ic|bla[c]k box|ai-po[w]ered|compet[i]tor|outr[e]ach|engin[e]er)/gi; // bracketed so the copy scan does not match this list
+  const BAN = new RegExp(${JSON.stringify(BANNED_SOURCES.map((p) => `(?:${p})`).join("|"))}, 'gi'); // the Rules Gate's one list (tools/rules/config.yaml)
   const GAP = /(not available|coming later|\binterim\b)/gi, DASH = /[–—]/g, CODE = /\b[DE]-\d{2,3}[a-z]?\b/g;
   const srcView = (el) => { for (let p = el; p && p !== document.body; p = p.parentElement) {
     const c = String(p.className || ''); if (/source|reproduce/i.test(c)) return true;

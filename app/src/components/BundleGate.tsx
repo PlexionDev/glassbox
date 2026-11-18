@@ -7,6 +7,7 @@ import { Fragment, useEffect, useState, type ReactNode } from "react";
 import type { Bundle } from "../../lib/contract.ts";
 import { BundleError, fetchReader, loadBundle } from "../../lib/loader.ts";
 import { readParam, stateFolder } from "./url.ts";
+import { tagFor } from "../../lib/freeze.ts";
 
 /** D-271: the district bundle of the state named in the page address (?state=NH), Pennsylvania when none is named
  *  (built by app/scripts/build-bundles.ts); the synthetic fixture stays for tests. */
@@ -56,8 +57,8 @@ export function BundleGate({ children, url = BUNDLE_URL }: { children: (b: Bundl
         <summary>Reproduce: which run these numbers come from</summary>
         <dl>
           <dt>Run ID</dt><dd>{m.run_id}</dd>
-          <dt>Model version</dt><dd>{m.model_version}</dd>
-          <dt>Freeze tag</dt><dd>{m.freeze_tag}</dd>
+          <dt>Model code</dt><dd>{m.model_version}</dd>
+          <dt>Model version</dt><dd>{tagFor(m.model_version) ?? m.freeze_tag}</dd>
           {m.scenarios.filter((s) => s.run_id).map((s) => (
             <Fragment key={s.id}><dt>{s.bill}</dt><dd>run {s.run_id}: <span className="mono">{s.command}</span></dd></Fragment>
           ))}
