@@ -1,0 +1,65 @@
+{
+ "what": "E-074's held production what-if (missing-middle rate triangular 0.25 / 0.5 / 1, everything else production; --sensitivity skip) rerun unchanged at the current model code; the missing-middle benchmark's five-year added homes",
+ "experiment": "E-074 (held, not adopted; D-113, D-228)",
+ "decision": "D-431",
+ "model_code_sha256": "641528e1316813cf",
+ "commit": "c8587dd241567c2fee1e0664b6b104c32b7f84f0",
+ "data_dir": "data/processed",
+ "same_as_earlier_recipe": "the earlier what-if set the parameter by editing assumptions/scenarios.yaml; --e191-mm-rate 0.5 makes the same change (checked: the two forms give the same scenarios and baseline, all draws)",
+ "runs": [
+  {
+   "state_fips": "42",
+   "run_id": "5be8ebe2f130",
+   "command": "node cli/run.ts --state 42 --sensitivity skip --e191-mm-rate 0.5 --out-dir outputs/e074_rerun/42",
+   "reproduce": "make setup && make data-live && node cli/run.ts --state 42 --e191-mm-rate 0.5 --sensitivity skip",
+   "model_code_sha256": "641528e1316813cf",
+   "full_run_bytes": 12456136,
+   "full_run_sha256": "32e0421fad575846bb4bc5f8b5da2ae7cc69f362f0b17cfb7e141984ab0ea744",
+   "extract": "validation/experiments/e074/rerun/run_42.json"
+  },
+  {
+   "state_fips": "33",
+   "run_id": "645db19a2665",
+   "command": "node cli/run.ts --state 33 --sensitivity skip --e191-mm-rate 0.5 --out-dir outputs/e074_rerun/33",
+   "reproduce": "make setup && make data-live && node cli/run.ts --state 33 --e191-mm-rate 0.5 --sensitivity skip",
+   "model_code_sha256": "641528e1316813cf",
+   "full_run_bytes": 6460990,
+   "full_run_sha256": "59edce29e34c2736368976870037dcf4ae46caa06de66782116620a8e887fd67",
+   "extract": "validation/experiments/e074/rerun/run_33.json"
+  }
+ ],
+ "readings": {
+  "PA_a1": {
+   "run_file": "validation/experiments/e074/rerun/run_42.json",
+   "pointer": "/scenarios/1/increment_vs_baseline/five_year_total",
+   "p10_p50_p90": [
+    721,
+    1403,
+    2349
+   ]
+  },
+  "NH_a1": {
+   "run_file": "validation/experiments/e074/rerun/run_33.json",
+   "pointer": "/scenarios/1/increment_vs_baseline/five_year_total",
+   "p10_p50_p90": [
+    76,
+    171,
+    320
+   ]
+  }
+ },
+ "earlier_model_version": {
+  "source": "validation/experiments/e074/posthoc.json#/production_what_if_missing_middle_p10_p50_p90",
+  "PA_a1": [
+   950,
+   1690,
+   2749
+  ],
+  "NH_a1": [
+   119,
+   235,
+   410
+  ]
+ },
+ "shown_as": "the P50 to two significant figures (D-228), on the current model version"
+}

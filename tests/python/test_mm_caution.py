@@ -91,34 +91,68 @@ def test_missing_middle_briefs_drop_the_odds_and_show_the_alternative():
             assert "(New Hampshire: about " in ln, ln
 
 
+def e074_runs() -> dict:
+    """D-431: the E-074 alternative's run files (rerun unchanged at the current model code), by state FIPS."""
+    return {f: json.loads((ROOT / rel).read_text()) for f, rel in briefs.E074.items()}
+
+
+def e074_p50(fips: str) -> float:
+    return briefs.pointer_get(e074_runs()[fips], briefs.E074_P50)
+
+
 def test_alternative_estimate_uses_one_rounding_everywhere():
     """D-228 review: two significant figures in briefs, the comparison, the app and the law package."""
-    posthoc = json.loads((ROOT / "validation/experiments/e074/posthoc.json").read_text())["production_what_if_missing_middle_p10_p50_p90"]
-    pa, nh = briefs.fmt_sig(posthoc["PA_a1"][1], 2), briefs.fmt_sig(posthoc["NH_a1"][1], 2)
+    pa, nh = briefs.fmt_sig(e074_p50("42"), 2), briefs.fmt_sig(e074_p50("33"), 2)
     brief = plain((ROOT / "docs/generated/pa-missing-middle/brief.md").read_text())
     assert f"Pennsylvania would be about {pa} homes" in brief
     psc = plain((ROOT / "docs/POLICY_SCENARIO_COMPARISON.md").read_text())
-    assert f"Pennsylvania would be about {pa} homes (New Hampshire: about {nh})" in psc
+    assert f"Pennsylvania would be about {pa} homes (New Hampshire: about {nh}) on the current model version" in psc
     alt = json.loads((ROOT / "app/display_rules.json").read_text())["confidence"]["validation"]["mechanisms"]["missing_middle"]["alternative_estimate"]
     assert f"about {pa} homes" in alt["42"] and f"about {nh} homes" in alt["33"]
 
 
 def test_alternative_estimate_follows_the_e074_record():
-    posthoc = json.loads((ROOT / "validation/experiments/e074/posthoc.json").read_text())
+    runs = e074_runs()
     rules = json.loads((ROOT / "app/display_rules.json").read_text())
     alt = rules["confidence"]["validation"]["mechanisms"]["missing_middle"]["alternative_estimate"]
     for fips in ("42", "33"):
-        assert alt[fips] == briefs.mm_alternative_plain(posthoc, fips)
+        assert alt[fips] == briefs.mm_alternative_plain(runs[fips], fips)
     for st, fips in (("pa", "42"), ("nh", "33")):
         answers = json.loads((ROOT / f"app/public/bundles/{st}/answers.json").read_text())
         for c in answers["choices"]:
             assert c.get("alternative_estimate") == (alt[fips] if c["mechanism"] == "missing_middle" else None), (st, c["id"])
     law = json.loads((ROOT / "packages/law/model-limits.json").read_text())["missing_middle"]["alternative_estimate"]
-    words = {1700: "one thousand seven hundred", 1600: "one thousand six hundred", 1800: "one thousand eight hundred",
-             240: "two hundred and forty", 230: "two hundred and thirty", 250: "two hundred and fifty"}
-    for fips, key, step in (("42", "PA_a1", 100), ("33", "NH_a1", 10)):
-        v = posthoc["production_what_if_missing_middle_p10_p50_p90"][key][1]
-        assert f"about {words[int(round(v / step) * step)]} homes" in law[fips], fips
+    words = {1300: "one thousand three hundred", 1400: "one thousand four hundred", 1500: "one thousand five hundred",
+             160: "one hundred and sixty", 170: "one hundred and seventy", 180: "one hundred and eighty"}
+    for fips, step in (("42", 100), ("33", 10)):
+        v = e074_p50(fips)
+        assert f"about {words[int(round(v / step) * step)]} homes on the current model version" in law[fips], fips
+
+
+def test_alternative_and_census_basis_say_which_model_version():
+    """D-431: wherever both are shown (missing-middle and HB 2185 briefs, the comparison, the app's notes and the district
+    reports built from them), the alternative is on the current model version and the Census-basis figures on an earlier one;
+    the old earlier-version readings of the alternative are gone."""
+    for spec in ("pa-missing-middle", "pa-hb2185"):
+        for stem in ("brief", "full"):
+            text = plain((GEN / spec / f"{stem}.md").read_text())
+            assert "Census-basis uptake rate" in text, f"{spec}/{stem}"
+            assert "rerun on the current model version (the Census-basis figures were worked out on an earlier one)" in text, f"{spec}/{stem}"
+    psc = plain((ROOT / "docs/POLICY_SCENARIO_COMPARISON.md").read_text())
+    assert "on the current model version (the Census-basis figures are from an earlier one)" in psc
+    assert "homes on the current model version (the Census-basis figure is from an earlier one)" in psc
+    alt = json.loads((ROOT / "app/display_rules.json").read_text())["confidence"]["validation"]["mechanisms"]["missing_middle"]["alternative_estimate"]
+    for fips in ("42", "33"):
+        assert "rerun on the current model version (the Census-basis figure was worked out on an earlier one)" in alt[fips]
+    old = ("1,700", "1,690", "about 240 homes", "about 235", "one thousand seven hundred", "two hundred and forty")
+    surfaces = [GEN / s / f"{t}.md" for s in ("pa-missing-middle", "pa-hb2185") for t in ("brief", "full")]
+    surfaces += [ROOT / "docs/POLICY_SCENARIO_COMPARISON.md", ROOT / "app/display_rules.json", ROOT / "packages/law/model-limits.json"]
+    surfaces += sorted((GEN / "outputs").glob("pa-hb2185-*/*.html"))
+    for f in surfaces:
+        text = plain(f.read_text())
+        for i in [m.start() for m in re.finditer("re-tuned", text)]:
+            near = text[i:i + 400]
+            assert not any(o in near for o in old), f"{f.relative_to(ROOT)}: an earlier-version alternative reading"
 
 
 # D-287 (Paul, 2026-10-24): the Census-basis sensitivity note beside every PA and NH missing-middle and HB 2185 result.

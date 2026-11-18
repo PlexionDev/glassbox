@@ -54,7 +54,7 @@ export function LowerEstimates({ rows, range, q, mark, src }: { rows: LowerEstim
   return (
     <div className="ws-lower" data-lower="missing-middle">
       {q && <MiddleRange q={q} mark={mark ?? null} src={src} />}
-      <p className="ws-sub"><strong>Lower estimates the project also reports</strong> (statewide, beside the 80% range{range ? ` of ${range}` : ""}; both were worked out on the earlier model version and not rerun on the current one). Past missing-middle results ran high; the project reads the true effect as likely lying between the published figure and the Census-basis estimate.</p>
+      <p className="ws-sub"><strong>Lower estimates the project also reports</strong> (statewide, beside the 80% range{range ? ` of ${range}` : ""}; the Census-basis estimate was worked out on the earlier model version and not rerun on the current one, and the re-tuned estimate was rerun on the current one). Past missing-middle results ran high; the project reads the true effect as likely lying between the published figure and the Census-basis estimate.</p>
       <dl className="ws-dl ws-dl-tight">
         {rows.map((r) => <div key={r.label}><dt>{r.label}</dt><dd><span className="ws-fig" title={r.cite} data-src={r.cite}><strong>{r.text}</strong> homes</span> <span className="ws-note">({r.note})</span></dd></div>)}
       </dl>

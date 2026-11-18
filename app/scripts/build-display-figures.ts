@@ -4,7 +4,7 @@
  * What: copies, never computes, from committed records the project already discloses:
  *         - the Census-basis sensitivity (validation/revision1/sensitivity.json, D-287): the "near" figures for
  *           Pennsylvania missing middle, HB 2185 and New Hampshire missing middle, as the record rounds them;
- *         - the held re-tuned alternative (validation/experiments/e074/posthoc.json, E-074, D-228): the missing-middle
+ *         - the held re-tuned alternative (E-074, D-228), rerun on the current model version (D-431): the missing-middle
  *           benchmark's central figure for each state, to two significant figures as everywhere else it is shown;
  *         - the bust-window coverage (validation/accuracy/e188_result.json, E-188, D-332): how often the published
  *           (freeze-3) state and county 80% ranges held the outcome over years one to five and two to six.
@@ -21,7 +21,9 @@ import type { DisplayFigure, DisplayFiguresFile } from "../lib/displayFigures.ts
 
 export const SOURCES = {
   sens: "validation/revision1/sensitivity.json",
-  e074: "validation/experiments/e074/posthoc.json",
+  // D-431: E-074 rerun unchanged at the current model code (pipeline/e074_rerun.py), one run file per state
+  e074pa: "validation/experiments/e074/rerun/run_42.json",
+  e074nh: "validation/experiments/e074/rerun/run_33.json",
   e188: "validation/accuracy/e188_result.json",
 } as const;
 type Src = keyof typeof SOURCES;
@@ -34,8 +36,8 @@ const SPEC: Record<string, { src: Src; ptr: string; rule: DisplayFigure["rule"];
   earlier_median_pa_hb2185: { src: "sens", ptr: "/frozen/pa_hb2185/p50", rule: "int" },
   earlier_median_pa_middle: { src: "sens", ptr: "/frozen/pa_missing_middle/p50", rule: "int" },
   earlier_median_nh_middle: { src: "sens", ptr: "/frozen/nh_missing_middle/p50", rule: "int" },
-  retuned_pa_middle: { src: "e074", ptr: "/production_what_if_missing_middle_p10_p50_p90/PA_a1/1", rule: "sig2" },
-  retuned_nh_middle: { src: "e074", ptr: "/production_what_if_missing_middle_p10_p50_p90/NH_a1/1", rule: "sig2" },
+  retuned_pa_middle: { src: "e074pa", ptr: "/scenarios/1/increment_vs_baseline/five_year_total/p50", rule: "sig2" },
+  retuned_nh_middle: { src: "e074nh", ptr: "/scenarios/1/increment_vs_baseline/five_year_total/p50", rule: "sig2" },
   bust_state_y1_5: { src: "e188", ptr: "/humming_criteria/y1_5/freeze3/1_calibration/state/coverage_80", rule: "pct", dp: 1 },
   bust_state_y2_6: { src: "e188", ptr: "/humming_criteria/y2_6/freeze3/1_calibration/state/coverage_80", rule: "pct", dp: 1 },
   bust_county_y1_5: { src: "e188", ptr: "/humming_criteria/y1_5/freeze3/1_calibration/county/coverage_80", rule: "pct", dp: 1 },

@@ -89,6 +89,10 @@ test("lower estimates and bust-window coverage come from the checked figures fil
   const hb = lowerEstimates(figs, "PA", "hb2185")!;
   assert.deepEqual(hb.map((r) => r.text), [`near ${figs.figures.census_basis_pa_hb2185!.text}`, `about ${figs.figures.retuned_pa_middle!.text}`]);
   assert.match(hb[1]!.note, /not on this bill/);
+  // D-431: each lower estimate says which model version it is on (Census-basis earlier, re-tuned rerun on the current one)
+  assert.match(hb[0]!.note, /earlier model version and not rerun on the current one/);
+  assert.match(hb[1]!.note, /rerun on the current model version/);
+  assert.match(lowerEstimates(figs, "NH", "middle")![1]!.note, /rerun on the current model version/);
   assert.ok(lowerEstimates(figs, "PA", "middle"));
   assert.ok(lowerEstimates(figs, "NH", "middle"));
   assert.equal(lowerEstimates(figs, "PA", "hb2186"), null);
