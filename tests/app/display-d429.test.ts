@@ -126,9 +126,9 @@ test("7. the market card states the sampling error of every survey it shows", ()
   assert.match(read("app/src/components/workspace/MarketPanel.tsx"), /data-sampling-error=\{s\.source\}/);
 });
 
-test("8. a zoning share borrowed from other places lowers the data grade, with one line saying why (ready; bundles not rebuilt)", () => {
-  // The answer bundles are not rebuilt in this lane: a lower grade changes the generated documents (docs/generated/outputs),
-  // another lane's files. dataGrade and zoningLine are ready; the bundles carry no borrowed count yet, so no line shows.
+test("8. a zoning share borrowed from other places lowers the data grade, with one line saying why", () => {
+  // D-430: the PA and NH bundles are rebuilt with the borrowed count (build-bundles zoningCounts), so their missing-middle
+  // choices carry the lower data grade and the line; no other choice does.
   const rules = pa.display_rules as DisplayRules;
   assert.equal(dataGrade(rules, "T2", "missing_middle", { high: 10 }, { assumed: 0, borrowed: 10, of: 10 }).grade, "medium");
   assert.equal(dataGrade(rules, "T2", "missing_middle", { high: 10 }, { assumed: 0, borrowed: 4, of: 10 }).grade, "high", "most counties measured");
@@ -140,7 +140,22 @@ test("8. a zoning share borrowed from other places lowers the data grade, with o
   const line = zoningLine({ ...c, confidence_inputs: { ...c.confidence_inputs, data: g } });
   assert.equal(line, "Confidence lowered one step: the share of land zoned for single homes only is borrowed from similar places in 61 of 67 counties, not measured there.");
   plain(line!, "zoning line");
-  for (const a of [pa, nh]) for (const x of a.choices) assert.equal(zoningLine(x), null, `${a.state_abbr} ${x.id}: committed bundles unchanged`);
+  const want: Record<string, string> = {
+    PA: "Confidence lowered one step: the share of land zoned for single homes only is borrowed from similar places in 61 of 67 counties, not measured there.",
+    NH: "Confidence lowered one step: the share of land zoned for single homes only is borrowed from similar places in 10 of 10 counties, not measured there.",
+  };
+  for (const a of [pa, nh]) {
+    const mm = a.choices.filter((x) => x.mechanism === "missing_middle");
+    assert.ok(mm.length, `${a.state_abbr}: a missing-middle choice`);
+    for (const x of a.choices) {
+      if (x.mechanism === "missing_middle") {
+        assert.equal(zoningLine(x), want[a.state_abbr], `${a.state_abbr} ${x.id}`);
+        assert.equal(x.confidence_inputs.data.grade, "low", `${a.state_abbr} ${x.id}: lowered one step from medium`);
+      } else assert.equal(zoningLine(x), null, `${a.state_abbr} ${x.id}: no borrowed zoning line`);
+    }
+  }
+  // build-bundles counts the borrowed rows from the run's zoning basis (D-430)
+  assert.deepEqual(zoningCounts({ zoning_single_family_only_share: { counties: [{ basis: "borrowed from 4 siblings" }, { basis: "own layer" }, { basis: "no sibling zoning data for this state" }] } }), { assumed: 1, borrowed: 1, of: 3 });
 });
 
 test("9. the footer names the current model version from the regeneration record, not a written-in number", () => {
