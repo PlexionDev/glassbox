@@ -286,7 +286,14 @@ export function stepDown(g: Grade): Grade {
   return g === "high" ? "medium" : "low";
 }
 /** D-429: the reason part that marks a zoning share borrowed from other places; zoningLine() reads it back for the screen. */
-const BORROWED = /zoning share borrowed from similar places, not measured locally, in (\d+) of (\d+) counties/;
+const BORROWED = /zoning share borrowed from similar places, not measured locally, in (\d+) of (?:the )?(\d+) counties/;
+/**
+ * D-432: a county count in a stored grade reason ("in 0 of 102 counties") counts the counties the model fits, which can
+ * be fewer than the state has (Kansas: 102 of 105). Said that way on screen; reasons already worded so are left alone.
+ */
+export function fittedCounties(reason: string): string {
+  return reason.replace(/\b(\d+) of (\d+) counties\b/g, "$1 of the $2 counties the model fits");
+}
 export function dataGrade(rules: DisplayRules, tier: string, mechanism: string, place: Record<string, number> | null, zoning?: { assumed: number; borrowed?: number; of: number } | null): GradedInput {
   const d = rules.confidence.data;
   const ledger = d.ledger_grade[tier];
@@ -299,19 +306,19 @@ export function dataGrade(rules: DisplayRules, tier: string, mechanism: string, 
     const hi = (place.high ?? 0) / n, hm = ((place.high ?? 0) + (place.medium ?? 0)) / n;
     const pg: Grade = hi >= d.place.high_min_share_high ? "high" : hm >= d.place.medium_min_share_high_or_medium ? "medium" : "low";
     grade = lowestGrade([ledger, pg]);
-    parts.push(`eligible-lot counts at high confidence in ${place.high ?? 0} of ${n} counties and at medium in ${place.medium ?? 0} (${pg})`);
+    parts.push(`eligible-lot counts at high confidence in ${place.high ?? 0} of the ${n} counties the model fits and at medium in ${place.medium ?? 0} (${pg})`);
   }
   // Assumed zoning (the share set to one, no range) caps the grade: low where most counties are assumed, medium where some are.
   if (ZONING_MECHANISMS.includes(mechanism) && zoning && zoning.assumed > 0 && zoning.of > 0) {
     const zg: Grade = zoning.assumed / zoning.of > 0.5 ? "low" : "medium";
     grade = lowestGrade([grade, zg]);
-    parts.push(`zoning assumed, not measured, in ${zoning.assumed} of ${zoning.of} counties (${zg})`);
+    parts.push(`zoning assumed, not measured, in ${zoning.assumed} of the ${zoning.of} counties the model fits (${zg})`);
   }
   // D-429: a zoning share borrowed from similar places in most counties, not measured there, lowers the grade one step.
   const borrowed = zoning?.borrowed ?? 0;
   if (ZONING_MECHANISMS.includes(mechanism) && zoning && zoning.of > 0 && borrowed / zoning.of > 0.5) {
     const zb = stepDown(grade);
-    parts.push(`zoning share borrowed from similar places, not measured locally, in ${borrowed} of ${zoning.of} counties (lowered one step, to ${zb})`);
+    parts.push(`zoning share borrowed from similar places, not measured locally, in ${borrowed} of the ${zoning.of} counties the model fits (lowered one step, to ${zb})`);
     grade = zb;
   }
   return { grade, reason: parts.join("; ") };
@@ -320,7 +327,7 @@ export function dataGrade(rules: DisplayRules, tier: string, mechanism: string, 
 /** D-429: the one line that says why a result's confidence was lowered for borrowed zoning, or null. */
 export function zoningLine(c: Choice): string | null {
   const m = BORROWED.exec(c.confidence_inputs.data.reason);
-  return m ? `Confidence lowered one step: the share of land zoned for single homes only is borrowed from similar places in ${m[1]} of ${m[2]} counties, not measured there.` : null;
+  return m ? `Confidence lowered one step: the share of land zoned for single homes only is borrowed from similar places in ${m[1]} of the ${m[2]} counties the model fits, not measured there.` : null;
 }
 
 /** One retrocast as validation/humming.json criterion 5 lists it (only the fields read here). */
@@ -363,7 +370,7 @@ export function confidenceLabel(a: AnswersFile, c: Choice, e: Economy): { level:
   const rg = rangeGrade(a.display_rules, r.five_year);
   const inputs: ConfidenceInput[] = [
     { input: "range", label: rules.range.label, grade: rg.grade, reason: rg.reason },
-    { input: "data", label: rules.data.label, ...c.confidence_inputs.data },
+    { input: "data", label: rules.data.label, grade: c.confidence_inputs.data.grade, reason: fittedCounties(c.confidence_inputs.data.reason) },
     { input: "validation", label: rules.validation.label, ...c.confidence_inputs.validation },
   ];
   return { level: lowestGrade(inputs.map((x) => x.grade)), inputs };
@@ -480,7 +487,7 @@ export function derivedSteps(a: AnswersFile, c: Choice, e: Economy): MathStep[] 
   return [
     ...oddsSteps,
     { label: `Confidence, range width (high end ÷ low end of the 80% range; up to ${rules.confidence.range.high_max_ratio} high, up to ${rules.confidence.range.medium_max_ratio} medium, above that or a low end at or below zero low)`, value: rg.ratio === null ? `low (${rg.reason})` : `${formatCount(r.five_year.p90)} ÷ ${formatCount(r.five_year.p10)} = ${rg.ratio.toFixed(2)} → ${rg.grade}` },
-    { label: "Confidence, data tier", value: `${c.confidence_inputs.data.grade}: ${c.confidence_inputs.data.reason}`, source: `${rules.confidence.data.ledger_file}; run JSON eligible_lots.counties[].confidence` },
+    { label: "Confidence, data tier", value: `${c.confidence_inputs.data.grade}: ${fittedCounties(c.confidence_inputs.data.reason)}`, source: `${rules.confidence.data.ledger_file}; run JSON eligible_lots.counties[].confidence` },
     { label: "Confidence, checks against past reforms", value: `${c.confidence_inputs.validation.grade}: ${c.confidence_inputs.validation.reason}`, source: rules.confidence.validation.file },
     { label: "Confidence label (display rule: the lowest of the three grades)", value: k.level },
   ];

@@ -80,7 +80,7 @@ export function StatePanels() {
       {err && <p role="alert" className="panel panel-error">This state's panel could not be loaded: {err}</p>}
       {!p && !err && <p aria-live="polite">Loading the state panel.</p>}
       {p && <>
-        <p className={`mode-badge mode-${p.data_mode.mode}`} data-mode={p.data_mode.mode}><strong>{p.data_mode.label}</strong>: {p.data_mode.measured_lots.n} of {p.data_mode.measured_lots.of} counties have eligible lots measured from open parcel counts. {p.data_mode.confidence}</p>
+        <p className={`mode-badge mode-${p.data_mode.mode}`} data-mode={p.data_mode.mode}><strong>{p.data_mode.label}</strong>: {p.data_mode.counted} {p.data_mode.confidence}</p>
         <p className="step-note">{p.data_mode.rule}</p>
 
         <section className="panel" aria-labelledby="bp-title" id="baseline-panel">

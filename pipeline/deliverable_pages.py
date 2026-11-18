@@ -13,7 +13,12 @@ Method: The Overview's Markdown is turned into one HTML page by the small conver
         reads them back from each page's stylesheet, so a smaller type or narrower margin fails the test, not only a
         longer document). Tables print at 10pt and code at 9.5pt.
 Output: outputs/deliverables/{overview,comparison}.pdf, the Overview's HTML and pages.json (git-ignored).
+Record: with --record (make deliverable-record, D-432), also runs the R14 number check (tools/brief_check.py) and writes
+        validation/freeze5/deliverable_pages.json (committed): each document's source and its SHA-256, printed pages
+        and limit, and the anchored-number totals (all, per check, files and PDFs, problems), with the model code, so
+        slides can cite a file in the repository. tests/python/test_deliverable_record.py checks it against a fresh run.
 Usage:  uv run --frozen python -m pipeline.deliverable_pages           (print and check; exit 1 when over a limit)
+        uv run --frozen python -m pipeline.deliverable_pages --record  (the same, then the R14 check and the record)
 """
 
 from __future__ import annotations
@@ -200,7 +205,41 @@ def print_all(root: Path = ROOT, out_dir: Path | None = None) -> dict[str, dict]
     return result
 
 
-def main() -> int:
+RECORD = "validation/freeze5/deliverable_pages.json"
+
+
+def model_code(root: Path = ROOT) -> str:
+    """The model code hash the published runs carry (the Pennsylvania answer bundle's current-law run)."""
+    return json.loads((root / "app/public/bundles/pa/answers.json").read_text())["runs"]["current"]["model_code_sha256"]
+
+
+def sha256_file(path: Path) -> str:
+    import hashlib
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def build_record(pages: dict[str, dict], problems: list[str], stats: dict, root: Path = ROOT) -> dict:
+    """D-432: the committed record of the printed page counts and the R14 anchored-number totals."""
+    return {
+        "what": "Printed pages of the two page-limited submission documents (make deliverable-pages) and the totals of the "
+                "Rules Gate's number check (tools/brief_check.py, R14), recorded so slides can cite a committed file",
+        "decision": "D-432",
+        "model_code_sha256": model_code(root),
+        "produced_by": "make deliverable-record (uv run --frozen python -m pipeline.deliverable_pages --record)",
+        "print_settings": {"paper": "US Letter", "margins_in": PRINT_FLOOR["margin_in"], "body_text_pt_at_least": PRINT_FLOOR["body_pt"],
+                           "line_height_at_most": PRINT_FLOOR["max_line_height"]},
+        "deliverables": {name: {"source": r["source"], "source_sha256": sha256_file(root / r["source"]), "pages": r["pages"], "limit": r["limit"],
+                                "within_limit": r["pages"] <= r["limit"]} for name, r in pages.items()},
+        "anchored_numbers": {"total": stats["numbers"], "files": stats["files"], "pdfs": stats["pdfs"], "problems": len(problems),
+                             "by_check": dict(sorted(stats.get("by_check", {}).items())),
+                             "note": "Counts depend on which git-ignored raw files are present with their recorded SHA-256 "
+                                     "(place and workspace checks read them where present; D-417); this record was made "
+                                     "with the full local data setup."},
+    }
+
+
+def main(argv: list[str] | None = None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
     try:
         result = print_all()
     except RuntimeError as e:
@@ -211,6 +250,17 @@ def main() -> int:
         ok = r["pages"] <= r["limit"]
         over |= not ok
         print(f"{'PASS' if ok else 'FAIL'}  {name}: {r['pages']} printed pages (limit {r['limit']}; {r['source']})")
+    if "--record" in argv:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("brief_check", ROOT / "tools/brief_check.py")
+        bc = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(bc)
+        problems, stats = bc.check_tree(ROOT)
+        rec = build_record(result, problems, stats)
+        (ROOT / RECORD).write_text(json.dumps(rec, indent=1) + "\n")
+        print(f"record: {RECORD} ({stats['numbers']} anchored numbers, {len(problems)} problem(s))")
+        if problems:
+            return 1
     return 1 if over else 0
 
 

@@ -5,7 +5,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
-import { FULL_DATA_SHARE, RULE, STATES, at, cite, count, dataPanel, plain } from "../../app/scripts/build-state-panels.ts";
+import { FULL_DATA_SHARE, RULE, STATES, at, cite, count, countyCoverage, coverageSentence, dataPanel, gazetteerCounties, ofCounties, plain } from "../../app/scripts/build-state-panels.ts";
+import { fittedCounties } from "../../app/lib/answers.ts";
 import { NOT_AVAILABLE, PANEL_STATES, citeText, filledClass, parseStatePanel, rangeText, rankedCounties, type StatePanelFile } from "../../app/lib/statePanel.ts";
 import { loadMaskedStates } from "../../app/scripts/no-inspection-check.ts";
 
@@ -144,4 +145,54 @@ test("data panel rows from a synthetic thin run: borrowed lots, assumed zoning, 
   assert.match(by("permits").missing, /Gap County/);
   assert.equal(by("laws").filled, "not filled");
   assert.equal(by("state_sources").filled, "not filled");
+});
+
+// D-432: a county count on screen says what it counts. The model fits the counties with a full permit history; the state
+// may have more (Kansas 105, the model fits 102), and the rest are named with the reason.
+test("county counts say they count the counties the model fits, with the state's own total from the Gazetteer", () => {
+  const want: Record<string, { state: number; fitted: number; names: string[] }> = {
+    KS: { state: 105, fitted: 102, names: ["Hodgeman County", "Elk County", "Sheridan County"] },
+    OK: { state: 77, fitted: 74, names: ["Dewey County", "Harmon County", "Jefferson County"] },
+    IN: { state: 92, fitted: 91, names: ["Greene County"] },
+    NH: { state: 10, fitted: 10, names: [] },
+  };
+  for (const s of PANEL_STATES) {
+    const p = panel(s);
+    const w = want[s]!;
+    const cc = p.data_mode.counties;
+    assert.equal(cc.state, w.state, s);
+    assert.equal(cc.fitted, w.fitted, s);
+    assert.equal(cc.fitted, p.baseline.counties.length, `${s}: fitted = the baseline's counties`);
+    assert.equal(p.data_mode.measured_lots.of, cc.fitted, `${s}: the measured-lots count is out of the fitted counties`);
+    assert.deepEqual([...cc.missing_year, ...cc.no_permit_rows].sort(), [...w.names].sort(), s);
+    const t = p.data_mode.counted;
+    if (cc.fitted < cc.state) {
+      assert.ok(t.startsWith(`${p.data_mode.measured_lots.n} of the ${cc.fitted} counties the model fits have eligible lots measured`), `${s}: ${t}`);
+      assert.match(t, new RegExp(`${p.state} has ${cc.state} counties`), s);
+      for (const n of w.names) assert.ok(t.includes(n), `${s}: ${n} named`);
+    } else {
+      assert.ok(t.startsWith(`${p.data_mode.measured_lots.n} of ${p.state}'s ${cc.state} counties have`), `${s}: ${t}`);
+    }
+    for (const r of p.data_panel) assert.doesNotMatch(r.used, /\b\d+ of \d+ counties\b/, `${s} ${r.id}: a bare "n of m counties"`);
+    assert.doesNotMatch(t, /[\u2013\u2014]/);
+  }
+  const ks = panel("KS");
+  assert.match(ks.data_panel.find((r) => r.id === "permits")!.missing, /Elk County and Sheridan County have no rows in the Census county permit files/);
+  assert.match(ks.data_panel.find((r) => r.id === "permits")!.used, /^Fitted for 102 of Kansas's 105 counties\.$/);
+});
+
+test("county coverage helpers: Gazetteer rows, fitted and left-out counties, and the sentence", () => {
+  const gaz = "USPS\tGEOID\tANSICODE\tNAME\n" + ["99001\tA County", "99003\tB County", "99005\tC County", "98001\tOther"].map((r) => `ZZ\t${r.split("\t")[0]}\t0\t${r.split("\t")[1]}  `).join("\n");
+  const all = gazetteerCounties("99", gaz);
+  assert.deepEqual(all.map((c) => c.name), ["A County", "B County", "C County"]);
+  const run = { baseline: { counties: [{ geoid: "99001" }] }, excluded_counties: [{ geoid: "99003", name: "B County" }] };
+  const cc = countyCoverage(run, all);
+  assert.deepEqual([cc.state, cc.fitted, cc.missing_year, cc.no_permit_rows], [3, 1, ["B County"], ["C County"]]);
+  assert.equal(ofCounties(0, cc, "Test"), "0 of the 1 counties the model fits");
+  assert.equal(coverageSentence(cc, "Test"), "Test has 3 counties; 2 are not fitted: B County has a year missing from its permit history in the years the model is fitted to; C County has no rows in the Census county permit files the model reads.");
+  const full = countyCoverage({ baseline: { counties: [{ geoid: "99001" }] }, excluded_counties: [] }, all.slice(0, 1));
+  assert.equal(ofCounties(0, full, "Test"), "0 of Test's 1 counties");
+  assert.equal(coverageSentence(full, "Test"), "The model fits all 1.");
+  assert.equal(fittedCounties("eligible-lot counts at high confidence in 0 of 102 counties and at medium in 102"), "eligible-lot counts at high confidence in 0 of the 102 counties the model fits and at medium in 102");
+  assert.equal(fittedCounties("in 4 of the 67 counties the model fits"), "in 4 of the 67 counties the model fits");
 });

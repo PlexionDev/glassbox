@@ -12,7 +12,7 @@ import { caseName } from "../../app/lib/accuracy.ts";
 import { areaPath, funnelView, type AreaKind, type FunnelArea, type FunnelIndex, type PencilsArea, type PencilsIndex } from "../../app/lib/funnel.ts";
 import { LEVER_GROUPS, OPT_DISTRICT_NOTE, OPT_SHARE_DEFINITION } from "../../app/lib/levers.ts";
 import { SAME_AS_TYPICAL_NOTE } from "../../app/lib/market.ts";
-import { plainCodes } from "../../app/lib/plain.ts";
+import { PLANNING, plainCodes } from "../../app/lib/plain.ts";
 import { E191_NOTE } from "../../app/lib/scope.ts";
 import type { PolicyId } from "../../app/lib/workspace.ts";
 import { decodeFunnelArea } from "../../app/lib/funnelPacked.ts";
@@ -80,7 +80,9 @@ test("component text: no decision code in JSX text or visible string props (sour
       .replace(/\/\*[\s\S]*?\*\//g, "").replace(/\{\/\*[\s\S]*?\*\/\}/g, "").replace(/^\s*\/\/.*$/gm, "")
       // the sources view: PanelSources lines and codes, and title or data-src attributes, keep the codes on purpose
       .replace(/<PanelSources[\s\S]*?\/>/g, "").replace(/codes=\{\[[^\]]*\]\}/g, "").replace(/\b(?:title|data-src)=\{[^}]*\}/g, "");
-    for (const m of src.matchAll(/>([^<>{}]+)</g)) clean(`${f} JSX text`, m[1]);
+    for (const m of src.matchAll(/>([^<>{}]+)</g)) { clean(`${f} JSX text`, m[1]); assert.doesNotMatch(m[1]!, PLANNING, `${f} JSX text: ${m[1]}`); } // D-432
     for (const m of src.matchAll(/className="[^"]*(?:note|caveat|small|step-note)[^"]*"[^>]*>([^<]*)/g)) clean(`${f} note text`, m[1]);
+    // D-432: no planning reference in a visible string literal either (sentences: a space and a letter in them)
+    for (const m of src.matchAll(/"([^"\n]*\s[^"\n]*)"|`([^`]*\s[^`]*)`/g)) { const t = m[1] ?? m[2] ?? ""; assert.doesNotMatch(t, PLANNING, `${f} string: ${t.slice(0, 160)}`); }
   }
 });

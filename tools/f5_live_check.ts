@@ -6,7 +6,7 @@
  *         dashes, "not available", "coming later" and "interim" anywhere in the page text; decision and experiment
  *         codes outside the sources views (elements whose class names a source or reproduce view, or a <details> whose
  *         summary is "Show sources", "Sources" or "Reproduce"); console errors and uncaught exceptions; and a page
- *         wider than the window. Writes validation/freeze5/live_check.json; exits 1 on any finding.
+ *         wider than the window; internal planning references (win plan items, work phases, lane names; D-432) anywhere. Writes validation/freeze5/live_check.json; exits 1 on any finding.
  *         The browser is a permissive Chromium build (the one pipeline/briefs.py prints PDFs with), never Google Chrome.
  *         A page with a lever setting (lv= in the address) also fails when it shows no stored run for the setting.
  * Usage:  node tools/f5_live_check.ts [--base http://localhost:5181] [--out validation/freeze5/live_check.json]
@@ -17,6 +17,7 @@ import { homedir } from "node:os";
 import { dirname } from "node:path";
 import { parseArgs } from "node:util";
 import { BANNED_SOURCES } from "../app/lib/outputs/banned.ts";
+import { PLANNING } from "../app/lib/plain.ts";
 
 const { values } = parseArgs({ options: { base: { type: "string", default: "http://localhost:5181" }, out: { type: "string", default: "validation/freeze5/live_check.json" }, only: { type: "string" } } });
 const BASE = values.base!;
@@ -60,6 +61,7 @@ const SCAN = String.raw`(async () => {
   await new Promise((r) => setTimeout(r, 400));
   const BAN = new RegExp(${JSON.stringify(BANNED_SOURCES.map((p) => `(?:${p})`).join("|"))}, 'gi'); // the Rules Gate's one list (tools/rules/config.yaml)
   const GAP = /(not available|coming later|\binterim\b)/gi, DASH = /[–—]/g, CODE = /\b[DE]-\d{2,3}[a-z]?\b/g;
+  const PLAN = new RegExp(${JSON.stringify(PLANNING.source)}, 'g'); // D-432: internal planning references, anywhere on the page (sources view included)
   const srcView = (el) => { for (let p = el; p && p !== document.body; p = p.parentElement) {
     const c = String(p.className || ''); if (/source|reproduce/i.test(c)) return true;
     if (p.tagName === 'DETAILS' && /^(Show sources|Sources|Reproduce)/i.test((p.querySelector('summary')?.textContent || '').trim())) return true; } return false; };
@@ -70,7 +72,7 @@ const SCAN = String.raw`(async () => {
   const A = all.join(' ').replace(/\s+/g, ' '), S = screen.join(' ').replace(/\s+/g, ' ');
   const hits = (re, t) => { const o = []; let m; re.lastIndex = 0; while ((m = re.exec(t)) && o.length < 5) o.push(t.slice(Math.max(0, m.index - 50), m.index + 50)); return o; };
   const NORUN = /No stored full run for this combination/g; // a lever setting the page could not resolve
-  return JSON.stringify({ len: A.length, ban: hits(BAN, A), gap: hits(GAP, A), dash: hits(DASH, A), code: hits(CODE, S), norun: location.search.includes('lv=') ? hits(NORUN, A) : [],
+  return JSON.stringify({ len: A.length, ban: hits(BAN, A), gap: hits(GAP, A), dash: hits(DASH, A), code: hits(CODE, S), plan: hits(PLAN, A), norun: location.search.includes('lv=') ? hits(NORUN, A) : [],
     overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1 ? document.documentElement.scrollWidth : 0,
     wide: (() => { const W = document.documentElement.clientWidth, o = [];
       const clipped = (el) => { for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) { const x = getComputedStyle(p).overflowX; if (x === 'auto' || x === 'hidden' || x === 'scroll') return true; } return false; };
@@ -114,12 +116,12 @@ async function main() {
         const v = JSON.parse(r.result?.result?.value ?? "{}");
         const row = { page: p, width, ...v, errors: [...errors] };
         rows.push(row);
-        const bad = (v.ban?.length || v.gap?.length || v.dash?.length || v.code?.length || v.norun?.length || v.overflow || errors.length);
-        if (bad) console.log(`${width} ${p}: ${JSON.stringify({ ban: v.ban, gap: v.gap, dash: v.dash, code: v.code, norun: v.norun, overflow: v.overflow, wide: v.overflow ? v.wide : undefined, errors })}`.slice(0, 900));
+        const bad = (v.ban?.length || v.gap?.length || v.dash?.length || v.code?.length || v.plan?.length || v.norun?.length || v.overflow || errors.length);
+        if (bad) console.log(`${width} ${p}: ${JSON.stringify({ ban: v.ban, gap: v.gap, dash: v.dash, code: v.code, plan: v.plan, norun: v.norun, overflow: v.overflow, wide: v.overflow ? v.wide : undefined, errors })}`.slice(0, 900));
       }
     }
     ws.close();
-    const failing = rows.filter((x: any) => x.ban?.length || x.gap?.length || x.dash?.length || x.code?.length || x.norun?.length || x.overflow || x.errors?.length || !x.len);
+    const failing = rows.filter((x: any) => x.ban?.length || x.gap?.length || x.dash?.length || x.code?.length || x.plan?.length || x.norun?.length || x.overflow || x.errors?.length || !x.len);
     mkdirSync(dirname(values.out!), { recursive: true });
     writeFileSync(values.out!, JSON.stringify({ decision: "D-411", base: BASE, widths: [1280, 375], pages: pages.length, checked: rows.length, failing: failing.length, rows }, null, 1) + "\n");
     console.log(`live check: ${rows.length} page views, ${failing.length} with a finding`);

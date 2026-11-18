@@ -1,5 +1,7 @@
 """R14 for combined bills (D-367): the committed extract and its check record pass; a changed combined or interaction
-figure, a changed alone figure, a failed recorded check or a missing combination each fails the number check."""
+figure, a changed alone figure, a failed recorded check or a missing combination each fails the number check. D-432:
+the combinations' figures anchor to the committed results file (validation/combos/results.json), recorded in the
+bundle with its SHA-256, size and model code; a changed or missing results file, or a bundle citing another, fails."""
 
 import importlib.util
 import json
@@ -11,8 +13,8 @@ _spec = importlib.util.spec_from_file_location("brief_check", ROOT / "tools/brie
 bc = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(bc)
 
-FILES = ["app/public/bundles/pa/combos.json", "validation/combos/checks.json", "app/public/bundles/pa/answers.json",
-         "app/public/bundles/pa/levers.json"]
+FILES = ["app/public/bundles/pa/combos.json", "validation/combos/checks.json", "validation/combos/results.json",
+         "app/public/bundles/pa/answers.json", "app/public/bundles/pa/levers.json"]
 
 
 def _tree(tmp_path: Path) -> Path:
@@ -76,3 +78,41 @@ def test_changed_figures_or_failed_checks_fail(tmp_path, monkeypatch):
         _edit(root, rel, fn)
         probs, _ = bc.combos_problems(root)
         assert probs, (i, rel)
+
+
+def test_bundle_anchors_to_the_committed_results_file(tmp_path, monkeypatch):
+    import hashlib
+    monkeypatch.delenv("GLASSBOX_COMBO_OUTPUTS", raising=False)
+    monkeypatch.setenv("GLASSBOX_COMBO_OUTPUTS", str(tmp_path / "no-outputs"))  # no run files: only the committed file is read
+    doc = json.loads((ROOT / "app/public/bundles/pa/combos.json").read_text())
+    raw = (ROOT / "validation/combos/results.json").read_bytes()
+    res = json.loads(raw)
+    assert doc["results"] == {"path": "validation/combos/results.json", "sha256": hashlib.sha256(raw).hexdigest(), "bytes": len(raw),
+                              "model_code_sha256": "641528e1316813cf"}
+    assert res["model_code_sha256"] == doc["model_code_sha256"] == "641528e1316813cf"
+    assert len(raw) < 5_000_000
+    # every combined and interaction figure is the results file's at its pointer
+    n = 0
+    for c in doc["combos"]:
+        for e in c["economies"].values():
+            for k in ("combined", "interaction"):
+                v = bc.pointer_get(res, e[k]["ptr"])
+                assert [v["p10"], v["p50"], v["p90"]] == e[k]["q"], (c["id"], k)
+                n += 1
+    assert n == 66  # eleven combinations, three economies, combined and interaction
+    probs, _ = bc.combos_problems(_tree(tmp_path / "ok"))
+    assert probs == []
+    # a changed figure in the results file, a missing file, or a bundle citing the git-ignored copy each fails
+    cases = [
+        ("validation/combos/results.json", lambda d: d["hb2186+hb2185"]["typical"]["combined"].__setitem__("p50", d["hb2186+hb2185"]["typical"]["combined"]["p50"] + 1)),
+        ("validation/combos/results.json", lambda d: d.__setitem__("model_code_sha256", "0" * 16)),
+        ("app/public/bundles/pa/combos.json", lambda d: d["results"].__setitem__("path", "outputs/combos/results.json")),
+    ]
+    for i, (rel, fn) in enumerate(cases):
+        root = _tree(tmp_path / f"bad{i}")
+        _edit(root, rel, fn)
+        probs, _ = bc.combos_problems(root)
+        assert probs, (i, rel)
+    root = _tree(tmp_path / "missing")
+    (root / "validation/combos/results.json").unlink()
+    assert bc.combos_problems(root)[0]
