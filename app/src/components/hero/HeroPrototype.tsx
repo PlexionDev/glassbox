@@ -18,7 +18,7 @@ import type { Bundle } from "../../../lib/contract.ts";
 import { fetchReader, loadBundle } from "../../../lib/loader.ts";
 import { formatCount } from "../../../lib/stats.ts";
 import {
-  HERO_BILLS, HOUSING_TYPE_LABEL, LEVELS, areaSet, billName, billWhat, columnFootprint, columnRadiusKm, heroAnswer, housingType, labelPoint, levelMax, scaleText,
+  HERO_BILLS, HOUSING_TYPE_LABEL, LEVELS, areaSet, billName, billWhat, columnFootprint, COLUMN_RADIUS_KM, heroAnswer, housingType, labelPoint, levelMax, scaleText,
   type AreaSet, type HeroBundle, type Level,
 } from "../../../lib/hero.ts";
 import { heroMapColors } from "../../theme/map-colors.ts";
@@ -26,6 +26,7 @@ import { useAnswers } from "../useAnswers.ts";
 import { readParam, writeParams } from "../url.ts";
 import { HeroPanel } from "./HeroPanel.tsx";
 import { FindDialog, HowDialog } from "./HeroDialogs.tsx";
+import { FREEZE, tagFor } from "../../../lib/freeze.ts";
 
 const BASE = import.meta.env.BASE_URL;
 const PA_BOUNDS: [[number, number], [number, number]] = [[-80.52, 39.72], [-74.69, 42.27]];
@@ -56,7 +57,7 @@ function initialEconomy(): Economy { const e = readParam("economy"); return e &&
 function initialLevel(): Level { const l = readParam("level"); return l === "counties" || l === "senate" ? l : "house"; }
 
 /** Column polygons for one area set, with heights in metres and a west-to-east delay (0..1). */
-function columnFeatures(set: AreaSet | null, points: Map<string, { lon: number; lat: number; km2: number }>, metresPerHome: number, color: string): GFC {
+function columnFeatures(set: AreaSet | null, points: Map<string, { lon: number; lat: number; km2: number }>, metresPerHome: number, color: string, radiusKm: number): GFC {
   const feats: GFeature[] = [];
   if (!set) return { type: "FeatureCollection", features: feats };
   const pts = [...set.figures.values()].filter((f) => f.q && f.q.p50 > 0 && points.has(f.id));
@@ -67,7 +68,7 @@ function columnFeatures(set: AreaSet | null, points: Map<string, { lon: number; 
     feats.push({
       type: "Feature", id: feats.length,
       properties: { id: f.id, h: f.q!.p50 * metresPerHome, delay: hi > lo ? (p.lon - lo) / (hi - lo) : 0, color },
-      geometry: { type: "Polygon", coordinates: [columnFootprint(p.lon, p.lat, columnRadiusKm(p.km2))] },
+      geometry: { type: "Polygon", coordinates: [columnFootprint(p.lon, p.lat, radiusKm)] },
     });
   }
   return { type: "FeatureCollection", features: feats };
@@ -352,7 +353,7 @@ export function HeroPrototype() {
       m.setFilter("area-tint", ["==", ["get", "has"], 1]);
       m.setPaintProperty("area-lines", "line-opacity", level === "counties" ? 0 : 0.75);
       m.setPaintProperty("county-lines", "line-opacity", level === "counties" ? 0.95 : 0.55);
-      (m.getSource("cols") as GeoJSONSource).setData(columnFeatures(set, points[level], TALLEST_M[level] / max, color));
+      (m.getSource("cols") as GeoJSONSource).setData(columnFeatures(set, points[level], TALLEST_M[level] / max, color, COLUMN_RADIUS_KM[level]));
       m.setPaintProperty("cols", "fill-extrusion-height", heightExpr(0) as never);
       shown.current = { sel: "PA", key, colsUp: true };
       if (set.figures.size > 0) {
@@ -465,7 +466,7 @@ export function HeroPrototype() {
         <section className="hero-prompt hero-card" data-shown={!panelShown && !status && (sel === "US" || !choice)} aria-live="polite">
           <p className="hero-kicker">{sel === "US" ? "Start with a state" : "Pennsylvania"}</p>
           <p className="hero-prompt-text">{sel === "US" ? "Choose a state and bill to see where homes could be added." : "Choose a bill to see where homes could be added in Pennsylvania."}</p>
-          {sel === "US" && <p className="hero-prompt-note"><span className="hero-swatch hero-swatch-baseline hero-swatch-inline" />Columns show each state's current-law baseline, homes likely permitted over five years (published runs at the model freeze, 5,000 simulated futures each{checkRunNames.length ? `; ${checkRunNames.join(", ")} from the 1,000-draw check runs` : ""}). {scale} Hover a state for its range.</p>}
+          {sel === "US" && <p className="hero-prompt-note"><span className="hero-swatch hero-swatch-baseline hero-swatch-inline" />Columns show each state's current-law baseline, homes likely permitted over five years (published runs at {tagFor((hero as { model_code_sha256?: string } | null)?.model_code_sha256) ? `model version ${FREEZE.tag}` : "the model freeze"}, 5,000 simulated futures each{checkRunNames.length ? `; ${checkRunNames.join(", ")} from the 1,000-draw check runs` : ""}). {scale} Hover a state for its range.</p>}
           {loadError && <p className="hero-prompt-note" role="alert">The map could not load ({loadError}); the static final frame is shown.</p>}
         </section>
         <div className="hero-status" data-shown={!!status} aria-live="polite">{status ?? ""}</div>

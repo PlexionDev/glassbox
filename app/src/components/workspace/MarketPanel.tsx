@@ -7,7 +7,7 @@
  * Figures read as stored (lib/market.ts); geometry only, look in theme/workspace.css.
  */
 import { ECONOMY_LABEL } from "../../../lib/answers.ts";
-import { periodLabel, periodYear, readout, segments, valueText, type MarketBundle, type MarketSignal, type TurnCell, type TurnRow } from "../../../lib/market.ts";
+import { periodLabel, periodYear, readout, samplingError, segments, valueText, type MarketBundle, type MarketSignal, type TurnCell, type TurnRow } from "../../../lib/market.ts";
 import { formatCount } from "../../../lib/stats.ts";
 import { PanelSources } from "./Sources.tsx";
 
@@ -91,6 +91,7 @@ export function MarketNow({ m }: { m: MarketBundle }) {
                 <div key={s.id} className="ws-signal" data-signal={s.id}>
                   <p className="ws-signal-title">{s.title}</p>
                   <p className="ws-signal-now"><span className="ws-fig" title={`${s.unit_long}: ${where}`} data-src={where}><strong>{valueText(s.latest.value)}</strong> {s.unit}</span>, {periodLabel(s.latest.period)} <span className="ws-note">({src.publisher}, as published{src.raw_file.accessed ? `; read ${src.raw_file.accessed}` : ""})</span></p>
+                  <p className="ws-note ws-signal-error" data-sampling-error={s.source}>{samplingError(s.source)}</p>
                   <SignalChart s={s} />
                   <p className="ws-signal-meaning"><strong>What it has moved with:</strong> {s.meaning}</p>
                 </div>

@@ -15,7 +15,7 @@
  * come from app/public/bundles/accuracy.json (the approved calibration card).
  */
 import { useEffect, useMemo, useState } from "react";
-import { ECONOMY_LABEL, type AnswersFile, type Choice, type Economy } from "../../../lib/answers.ts";
+import { ECONOMY_LABEL, TOD_LAND_PRICE, zoningLine, type AnswersFile, type Choice, type Economy } from "../../../lib/answers.ts";
 import type { Bundle, Chamber } from "../../../lib/contract.ts";
 import { fetchReader, loadBundle } from "../../../lib/loader.ts";
 import { formatCount } from "../../../lib/stats.ts";
@@ -30,13 +30,14 @@ import {
 } from "../../../lib/workspace.ts";
 import { evidenceLabels, f5SettingKey, leversQuery, loadLevers, overlayWorkspace, parseLevers, resolveLevers, resultLabel, type LeversFile, type Resolved, type Settings } from "../../../lib/levers.ts";
 import { MEDIANS_NOTE, answerLine, confidencePlain, workspaceCaveats } from "../../../lib/results.ts";
-import { bustCoverage, lowerEstimates, parseDisplayFigures, type DisplayFiguresFile } from "../../../lib/displayFigures.ts";
+import { bustCoverage, censusBasis, lowerEstimates, parseDisplayFigures, type DisplayFiguresFile } from "../../../lib/displayFigures.ts";
 import { BustCoverage, LowerEstimates } from "./RangeContext.tsx";
 import { CaveatLine } from "./CaveatLine.tsx";
 import { DOC_KINDS } from "../../../lib/outputs/generate.ts";
 import { plainCodes } from "../../../lib/plain.ts";
 import type { AccuracyFile } from "../../../lib/accuracy.ts";
 import { useAnswers } from "../useAnswers.ts";
+import { freezeLabel, tagFor } from "../../../lib/freeze.ts";
 import { Funnel, f5Setting, f5Views, useF5 } from "./Funnel.tsx";
 import { NhPencils } from "./NhPencils.tsx";
 import { Timeline } from "./Timeline.tsx";
@@ -356,11 +357,12 @@ export function Workspace() {
       <section className={`ws-card ws-answer ${yours ? "ws-answer-yours" : ""}`} id="ws-answer" aria-labelledby="ws-answer-title">
         <h1 id="ws-answer-title" className="ws-h1 ws-answer-line"><span className="ws-fig" title={answerSrc} data-src={answerSrc}>{answer}</span></h1>
         <CaveatLine set={caveatsHere} where="answer" />
-        <LowerEstimates rows={lower} range={addedQ ? `${formatCount(addedQ[0])} to ${formatCount(addedQ[2])}` : null} />
+        <LowerEstimates rows={lower} range={addedQ ? `${formatCount(addedQ[0])} to ${formatCount(addedQ[2])}` : null} q={addedQ} mark={censusBasis(figs, st, view.policy)} src={answerSrc} />
         {(addedQ || (!choice && currentQ)) && !reach && <BustCoverage line={bust} />}
         <div className="ws-answer-meta">
           {badge}{backToOfficial}
           {conf && <p className="ws-conf">{conf}</p>}
+          {conf && choice && view.geo.kind === "state" && !yours && zoningLine(choice) && <p className="ws-conf" data-zoning="borrowed">{zoningLine(choice)}</p>}
         </div>
         {districtNote && <p className="ws-note">{districtNote}</p>}
         <PanelSources panel="answer" lines={[answerSrc ? `Figure: ${answerSrc}` : null, choice ? `Confidence: display rules in bundles/${st.toLowerCase()}/answers.json#/display_rules` : null]} codes={[...(choice?.sensitivity_note ? ["D-287"] : []), ...(isMiddle(view.policy) ? ["E-191", "D-347"] : []), ...(district && st === "PA" ? ["E-181"] : [])]} />
@@ -419,7 +421,7 @@ export function Workspace() {
           <BustCoverage line={bust} />
           <p className="ws-note">Hover a figure for its exact source.</p>
           <PanelSources panel="five" lines={[
-            st === "PA" ? `Published runs ${Object.values(ws.runs).map((r) => r.run_id).join(", ")} (model ${ws.model_code_sha256}: model freeze 3 with the approved Phase B shared-lot accounting, D-292), their yearly figures (D-318); Census Building Permits Survey.` : `New Hampshire answer bundle (runs ${Object.values(nh.runs).map((r) => r.run_id).join(", ")}) and district bundle (run ${nhB.manifest.run_id}).`,
+            st === "PA" ? `Published runs ${Object.values(ws.runs).map((r) => r.run_id).join(", ")} (model ${ws.model_code_sha256}${tagFor(ws.model_code_sha256) ? `: model version ${tagFor(ws.model_code_sha256)}` : ""}), their yearly figures (D-318); Census Building Permits Survey.` : `New Hampshire answer bundle (runs ${Object.values(nh.runs).map((r) => r.run_id).join(", ")}) and district bundle (run ${nhB.manifest.run_id}).`,
             yours && resolved.kind === "exact" ? `Your assumptions: lever run ${lv.runs[resolved.run]!.run_id} (${resolved.run}), bundles/pa/levers.json#/blocks/${resolved.run}/${resolved.scenario}` : null,
             yours && resolved.kind === "approximate" ? `Your assumptions: straight line between ${resolved.estimate.between.join(" and ")}, bundles/pa/levers.json` : null,
             read(src.results),
@@ -429,6 +431,7 @@ export function Workspace() {
         <section className={`ws-card ws-policy ${yours ? "ws-policy-yours" : ""}`} aria-labelledby="ws-pol-title">
           <h2 id="ws-pol-title" className="ws-h2">Policy panel{choice ? `: ${policyLabel}` : ""}</h2>
           {choice && <p className="ws-sub">{plainCodes(choice.description)}</p>}
+          {choice?.mechanism === "tod" && <p className="ws-caveat" data-caveat="tod-land">{TOD_LAND_PRICE}</p>}
           {choice && <p>Effect in {name}{yoursTag}: {st === "PA" && reach ? <>{unreached(policyLabel ?? "the bill")}.</> : <>{st === "PA"
             ? fig(forecast?.addedFive ?? null, `added homes under ${policyLabel}`)
             : nhFig?.added ? qText(nhFig.added) : <span className="ws-na">{NOT_AVAILABLE}</span>} over five years, relative to current law.</>}</p>}
@@ -487,6 +490,7 @@ export function Workspace() {
           <PanelSources panel="outputs" lines={[read(src.outputs)]} />
         </section>
       </main>
+      <footer className="ws-footer"><p className="ws-note" data-freeze="footer">Glassbox Housing. Every number traceable. {freezeLabel()}</p></footer>
     </div>
     </SourcesContext.Provider>
   );

@@ -100,6 +100,17 @@ export interface MarketBundle {
   signals: MarketSignal[]; sources: Record<string, MarketSource>; not_shown: { name: string; reason: string }[];
 }
 
+/**
+ * D-429: what is known about each survey source's sampling error, shown beside its reading. The bundle carries no
+ * margin of error for either survey (pipeline/market_signals.py copies the published value only), so none is drawn;
+ * the line says so in plain words instead of leaving a survey figure without one.
+ */
+export const SAMPLING_ERROR: Record<string, string> = {
+  fed_sloos_market: "Sampling error: none is published. The survey asks a fixed panel of large banks rather than a random sample, so it comes with no margin of error, and a small move can be a handful of banks changing their answer.",
+  census_nrs_for_sale: "Sampling error: this is a survey estimate, and the file Glassbox reads carries no margin of error for it, so none is shown. Read a small month to month change as possibly noise; the latest months are first estimates and are revised later.",
+};
+export const samplingError = (sourceId: string): string => SAMPLING_ERROR[sourceId] ?? "Sampling error: not stated for this source, so read small changes as possibly noise.";
+
 export function parseMarket(x: unknown): MarketBundle {
   const m = x as MarketBundle;
   if (!m || !Array.isArray(m.signals) || typeof m.caution !== "string" || !m.sources) throw new Error("market.json: not a market bundle");

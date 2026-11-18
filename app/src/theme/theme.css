@@ -190,3 +190,20 @@ select { font: inherit; padding: 2px var(--space-1); max-width: 100%; }
   .sc-facts { grid-template-columns: 1fr; gap: var(--space-1); }
   .sc-facts dd { margin-bottom: var(--space-2); }
 }
+
+/* D-429: missing-middle range with its Census-basis mark and band; zero reference lines; a chart's source line */
+.ws-middle { margin: 8px 0 10px; }
+.ws-middle-svg { display: block; width: 100%; height: 28px; }
+.ws-middle-band { fill: var(--ws-middle-band); }
+.ws-middle-range { fill: var(--ws-band-strong); }
+.ws-middle-med { fill: var(--ws-median); }
+.ws-middle-mark { fill: var(--ws-middle-mark); }
+.ws-middle-zero, .ws-zero-line { stroke: var(--ws-zero); stroke-width: 1; }
+.ws-middle-key { display: block; }
+.ws-chart-src { display: block; font-size: 12px; overflow-wrap: anywhere; }
+.ws-middle figcaption { font-size: var(--font-size-note); color: var(--color-muted); }
+.site-footer-version { margin-top: 0; }
+.range-zero { stroke: var(--color-muted); stroke-width: 1; }
+.sc-registered { padding-left: var(--space-4); }
+.sc-registered li { margin-bottom: var(--space-3); }
+.sc-reg-files { display: block; font-size: var(--font-size-small); color: var(--color-muted); overflow-wrap: anywhere; }

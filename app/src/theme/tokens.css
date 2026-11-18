@@ -120,6 +120,10 @@
   --ws-yours-line: #8b5cc4;
   --ws-acc-in: #1d8a5c;
   --ws-acc-out: #b2361f;
+  /* D-429: missing-middle range drawing (the Census-basis mark and the band to the median) and the charts' zero line */
+  --ws-middle-band: rgba(201, 138, 27, 0.22);
+  --ws-middle-mark: #8a4b00;
+  --ws-zero: #33465c;
 }
 @media (prefers-color-scheme: dark) {
   :root {

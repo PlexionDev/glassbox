@@ -165,3 +165,8 @@ body { font-family: var(--hero-font); color: var(--hero-ink); background: var(--
   .hero-panel, .hero-panel[data-shown="false"], .hero-prompt, .hero-status { transition: none; }
   .hero-panel[data-shown="true"] .hero-range-draw, .hero-panel[data-shown="true"] .hero-range-median { animation: none; }
 }
+
+/* D-429: the answer panel's figures keep a fixed footprint (same-width digits, a fixed minimum width), so the card does not jump when a value changes */
+.hero-panel { font-variant-numeric: tabular-nums; }
+.hero-range-head span { min-width: 8ch; }
+.hero-range-head span:last-child { text-align: right; }

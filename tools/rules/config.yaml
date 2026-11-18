@@ -116,6 +116,9 @@ banned_copy_patterns:
   - '\bguarantee\w*'
   - '\bmagic\w*'
   - '\bsmart\w*'
+  - '\bengineer\w*'  # D-429: named on its own (\bengine\w* already matches it), so the list states every banned word
+  - '\bcompetitor\w*'  # D-429: the two R13 topic words the app's own copy checks also ban, so they read this one list
+  - '\boutreach\w*'
 # Where user-facing copy lives: docs, assumptions (shown in the app), the data
 # catalog, CLI output, model module headers (shown in "Show the math"), the app.
 copy_scan_globs: ["*.md", "docs/**/*.md", "docs/generated/**/*.html", "data-catalog/**/*.md", "data-catalog/*.json", "assumptions/*.yaml", "cli/**/*.ts", "model/**/*.ts", "app/**/*", "packages/**/*.md", "packages/**/*.ts", "packages/**/*.json", "knowledge/**/*.md", "knowledge/**/*.json"]  # packages/: the law package (D-186); knowledge/: generator knowledge bases, strict copy (D-291)

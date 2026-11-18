@@ -234,12 +234,19 @@ export function columnFootprint(lon: number, lat: number, rKm: number): number[]
   return out;
 }
 
-/** Column radius from the area's size, so small city districts do not overlap and rural counties are not needles. */
+/** Column radius from the area's size (the earlier footprint, kept for reference; the map now draws COLUMN_RADIUS_KM). */
 export function columnRadiusKm(km2: number): number {
   return Math.max(0.4, Math.min(3.4, 0.14 * Math.sqrt(km2)));
 }
 
+/**
+ * D-429: one fixed footprint per area level, the same for every area, bill and economy, so a column never changes width
+ * when its figure changes and only its height carries the number (a wider column for a larger area read as more homes).
+ * Sized so neighbouring city districts do not overlap at the level's usual zoom.
+ */
+export const COLUMN_RADIUS_KM: Record<Level, number> = { counties: 2.8, house: 1.0, senate: 1.8 };
+
 /** Column height scale text (docs/HERO-PROTOTYPE.md: "column height = median added homes", and whether it is linear). */
 export function scaleText(max: number, what: string): string {
-  return `Column height = ${what}. Linear scale; the tallest column here is ${formatCount(max)} homes.`;
+  return `Column height = ${what}. Linear scale; the tallest column here is ${formatCount(max)} homes. Every column has the same footprint, so only its height carries the number.`;
 }

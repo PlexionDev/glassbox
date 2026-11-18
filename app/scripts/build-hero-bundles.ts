@@ -23,6 +23,7 @@
  *       The Rules Gate's number check (R14, tools/brief_check.py hero_problems) re-checks the committed extract.
  * Run:  node app/scripts/build-hero-bundles.ts --outputs <freeze-3 outputs folder>   (default: outputs)
  */
+import { FREEZE } from "../lib/freeze.ts";
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, isAbsolute, join } from "node:path";
@@ -173,8 +174,8 @@ export async function buildHero(outputsDir: string): Promise<HeroBundle> {
   }
   return {
     schema_version: "0.2",
-    about: "Hero prototype compact extract (app/scripts/build-hero-bundles.ts): medians and 80% ranges copied from existing published run files (model freeze 3's medians and ranges, D-345; the Pennsylvania and New Hampshire runs with the approved Phase B shared-lot accounting, D-292), each with its run ID, the run file's SHA-256 and the JSON Pointer read. No model was run.",
-    freeze_tag: "model-freeze-3",
+    about: `Hero prototype compact extract (app/scripts/build-hero-bundles.ts): medians and 80% ranges copied from existing published run files (model version ${FREEZE.tag}, read from validation/regeneration_record.json), each with its run ID, the run file's SHA-256 and the JSON Pointer read. No model was run.`,
+    freeze_tag: FREEZE.tag, // D-429: the current freeze, from the regeneration record (lib/freeze.ts)
     model_code_sha256: freezeHash,
     forecast_years: years,
     runs, baselines, baselines_missing: missing, counties, verification,

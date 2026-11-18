@@ -22,7 +22,7 @@ def _tree(tmp_path: Path) -> Path:
 def test_committed_display_figures_pass():
     p, n = bc.display_figures_problems(ROOT)
     assert p == []
-    assert n == 9
+    assert n == 12  # D-429: plus the earlier model version's three medians beside the Census-basis figures
 
 
 def test_the_figures_are_the_disclosed_ones():

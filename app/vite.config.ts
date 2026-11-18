@@ -1,9 +1,11 @@
 // Static multi-page build: /, /compare/, /chamber/, /map/, /hero-prototype/, /workspace/, /outputs/, /states/ (local prototypes) and /scorecard/ (the test record, D-427). No server, no database.
-import { copyFileSync, createReadStream, existsSync, mkdirSync, realpathSync } from "node:fs";
+import { copyFileSync, createReadStream, existsSync, mkdirSync, readFileSync, realpathSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { defineConfig, searchForWorkspaceRoot, type Plugin } from "vite";
 import { assertNoMaskedBundles } from "./scripts/no-inspection-check.ts";
+import { bannedPatterns, insideWords } from "./lib/outputs/banned.ts";
+import { freezeFrom } from "./lib/freeze.ts";
 
 const root = dirname(fileURLToPath(import.meta.url));
 
@@ -52,6 +54,12 @@ export default defineConfig({
   root,
   base: process.env.VITE_BASE ?? "/",
   esbuild: { jsx: "automatic" },
+  // D-429: the banned copy words, from the Rules Gate's one list (tools/rules/config.yaml), for lib/outputs/banned.ts
+  // and the current model version from the regeneration record (validation/regeneration_record.json), for lib/freeze.ts
+  define: {
+    __GLASSBOX_BANNED__: JSON.stringify(insideWords(bannedPatterns(readFileSync(join(root, "..", "tools", "rules", "config.yaml"), "utf8")))),
+    __GLASSBOX_FREEZE__: JSON.stringify(freezeFrom(JSON.parse(readFileSync(join(root, "..", "validation", "regeneration_record.json"), "utf8")))),
+  },
   plugins: [noInspection(), maplibreWorker(), maplibreWorkerDev()],
   // Dev server: the app's own dependencies may be a symlinked folder (git worktrees); allow their real path.
   server: { fs: { allow: [searchForWorkspaceRoot(root), realpathSync(join(root, "node_modules"))] } },

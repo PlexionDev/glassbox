@@ -29,6 +29,11 @@ const SPEC: Record<string, { src: Src; ptr: string; rule: DisplayFigure["rule"];
   census_basis_pa_hb2185: { src: "sens", ptr: "/near/pa_hb2185", rule: "int" },
   census_basis_pa_middle: { src: "sens", ptr: "/near/pa_missing_middle", rule: "int" },
   census_basis_nh_middle: { src: "sens", ptr: "/near/nh_missing_middle", rule: "int" },
+  // D-429: the median of the earlier model version each Census-basis figure was set beside (the same record), so the mark
+  // can say which version it belongs to; the Census-basis rate was not rerun on the current model
+  earlier_median_pa_hb2185: { src: "sens", ptr: "/frozen/pa_hb2185/p50", rule: "int" },
+  earlier_median_pa_middle: { src: "sens", ptr: "/frozen/pa_missing_middle/p50", rule: "int" },
+  earlier_median_nh_middle: { src: "sens", ptr: "/frozen/nh_missing_middle/p50", rule: "int" },
   retuned_pa_middle: { src: "e074", ptr: "/production_what_if_missing_middle_p10_p50_p90/PA_a1/1", rule: "sig2" },
   retuned_nh_middle: { src: "e074", ptr: "/production_what_if_missing_middle_p10_p50_p90/NH_a1/1", rule: "sig2" },
   bust_state_y1_5: { src: "e188", ptr: "/humming_criteria/y1_5/freeze3/1_calibration/state/coverage_80", rule: "pct", dp: 1 },

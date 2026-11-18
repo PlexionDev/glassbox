@@ -7,7 +7,7 @@ import { test } from "node:test";
 import { parseAnswers } from "../../app/lib/answers.ts";
 import { loadBundle, type BundleReader } from "../../app/lib/loader.ts";
 import {
-  areaCsv, classify, formatShare, nhAreaRows, paAreaRows, panelSources, rankRows, searchPlaces, stateRows, E191_NOTE,
+  areaCsv, classify, fixedBreaks, formatShare, nhAreaRows, paAreaRows, panelSources, rankRows, searchPlaces, stateRows, E191_NOTE,
   type HeroFile, type PanelSources, type Place,
 } from "../../app/lib/scope.ts";
 import { parseView, triple, type Geo, type WorkspaceFile } from "../../app/lib/workspace.ts";
@@ -147,11 +147,14 @@ test("ranking, legend classes and search", () => {
   const ranked = rankRows([...rows, { id: "x", name: "Zed", q: null, value: null, src: "", cite: "", note: "not available", reached: null }]);
   for (let i = 1; i < ranked.length - 1; i++) assert.ok(ranked[i - 1]!.value! >= ranked[i]!.value!);
   assert.equal(ranked.at(-1)!.id, "x");
-  const cls = classify(ranked);
-  assert.ok(cls.bounds.length <= 5 && cls.bounds.length >= 2);
+  // D-429: fixed breaks, the same for every policy and economy at a level; each area sits inside its class's edges
+  const br = fixedBreaks("PA", "county", "added");
+  const cls = classify(ranked, br);
+  assert.equal(cls.labels.length, 5);
   assert.equal(cls.classOf.x, -1);
-  for (const r of rows) { const b = cls.bounds[cls.classOf[r.id]!]!; assert.ok(r.value! >= b[0] && r.value! <= b[1]); }
-  for (let i = 1; i < cls.bounds.length; i++) assert.ok(cls.bounds[i - 1]![1] < cls.bounds[i]![0]);
+  const edges = [-Infinity, ...br.cuts, Infinity];
+  for (const r of rows) { const c = cls.classOf[r.id]!; assert.ok(r.value! >= edges[c]! && r.value! < edges[c + 1]!); }
+  assert.equal(cls.counts.reduce((a, b) => a + b, 0), rows.filter((r) => r.value !== null).length);
   const places: Place[] = [{ kind: "county", id: "42003", name: "Allegheny County", kindLabel: "County" }, { kind: "house", id: "101", name: "State House District 101", kindLabel: "House district" }];
   assert.deepEqual(searchPlaces(places, "alle").map((p) => p.id), ["42003"]);
   assert.deepEqual(searchPlaces(places, "101").map((p) => p.id), ["101"]);

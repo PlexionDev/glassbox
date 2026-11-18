@@ -20,6 +20,7 @@
 import type { AnswersFile, Choice, Economy } from "./answers.ts";
 import type { Bundle, Chamber } from "./contract.ts";
 import { statFor } from "./select.ts";
+import { formatCount } from "./stats.ts";
 import type { Cite, Geo, GeoKind, PolicyId, Q, WorkspaceFile } from "./workspace.ts";
 import { triple } from "./workspace.ts";
 import type { Reach } from "./results.ts";
@@ -202,26 +203,53 @@ export function rankRows(rows: AreaRow[]): AreaRow[] {
 }
 
 /**
- * Legend classes: up to five classes of about equal counts (quantile breaks) over the areas that have a figure. Each
- * class is [lo, hi] of the values it holds, printed in the legend; an area without a figure is class -1 ("not available").
+ * D-429: fixed colour breaks. Each map level and measure has its own five classes, set once here and never recomputed
+ * from the areas in view, so a shade means the same number under every policy, economy and area chosen, and the legend
+ * states the breaks. `cuts` are the four lower edges of classes 2 to 5 (class 1 is everything below the first cut).
+ * The breaks were set from the spread of the published figures at each level (display only; no figure moves).
  */
-export interface Classes { bounds: [number, number][]; classOf: Record<string, number> }
-export function classify(rows: AreaRow[], n = 5): Classes {
-  const vals = rows.filter((r) => r.value !== null).map((r) => r.value!).sort((a, b) => a - b);
+export interface Breaks { cuts: [number, number, number, number]; share: boolean }
+const SHARE_CUTS: [number, number, number, number] = [0.01, 0.025, 0.05, 0.1];
+const FIXED_CUTS: Record<"PA" | "NH", Partial<Record<MapLevel, Partial<Record<Exclude<Measure, "share">, [number, number, number, number]>>>>> = {
+  PA: {
+    states: { added: [100, 1000, 5000, 10000], current: [20000, 50000, 100000, 250000] },
+    county: { added: [10, 50, 200, 1000], current: [250, 1000, 3000, 8000] },
+    house: { added: [5, 15, 40, 100], current: [250, 500, 750, 1000] },
+    senate: { added: [25, 75, 200, 500], current: [1500, 2500, 3500, 5000] },
+  },
+  NH: {
+    states: { added: [100, 1000, 5000, 10000], current: [20000, 50000, 100000, 250000] },
+    house: { added: [1, 2, 3, 5], current: [250, 500, 750, 1000] },
+    senate: { added: [1, 5, 15, 30], current: [1500, 2500, 3500, 5000] },
+  },
+};
+export function fixedBreaks(state: StateAbbr, level: MapLevel, measure: Measure): Breaks {
+  if (measure === "share") return { cuts: SHARE_CUTS, share: true };
+  const c = FIXED_CUTS[state]?.[level]?.[measure] ?? FIXED_CUTS.PA[level]?.[measure] ?? FIXED_CUTS.PA.county![measure]!;
+  return { cuts: c, share: false };
+}
+
+/** The legend's five lines for fixed breaks, in plain words ("under 10", "10 to 49", ..., "1,000 or more"). */
+export function breakLabels(b: Breaks): string[] {
+  const f = (v: number) => (b.share ? formatShare(v) : formatCount(v));
+  const [c1, c2, c3, c4] = b.cuts;
+  const mid = (lo: number, hi: number) => (b.share ? `${f(lo)} to under ${f(hi)}` : hi - 1 <= lo ? f(lo) : `${f(lo)} to ${f(hi - 1)}`);
+  return [`under ${f(c1)}`, mid(c1, c2), mid(c2, c3), mid(c3, c4), `${f(c4)} or more`];
+}
+
+/** Each area's class under fixed breaks (0 to 4; -1 not available) and how many areas fall in each class. */
+export interface Classes { breaks: Breaks; labels: string[]; classOf: Record<string, number>; counts: number[] }
+export function classify(rows: AreaRow[], breaks: Breaks): Classes {
   const classOf: Record<string, number> = {};
-  if (!vals.length) { for (const r of rows) classOf[r.id] = -1; return { bounds: [], classOf }; }
-  const k = Math.min(n, new Set(vals).size);
-  const cuts: number[] = [];
-  for (let i = 1; i < k; i++) cuts.push(vals[Math.floor((i * vals.length) / k)]!);
-  const cls = (v: number) => { let c = 0; while (c < cuts.length && v >= cuts[c]!) c++; return c; };
-  const bounds: [number, number][] = [];
-  for (const v of vals) { const c = cls(v); const b = bounds[c]; bounds[c] = b ? [Math.min(b[0], v), Math.max(b[1], v)] : [v, v]; }
-  for (const r of rows) classOf[r.id] = r.value === null ? -1 : cls(r.value);
-  // drop empty classes (ties at a cut) and renumber in order
-  const used = bounds.map((b, i) => (b ? i : -1)).filter((i) => i >= 0);
-  const renum = Object.fromEntries(used.map((u, j) => [u, j]));
-  for (const id of Object.keys(classOf)) if (classOf[id]! >= 0) classOf[id] = renum[classOf[id]!]!;
-  return { bounds: used.map((u) => bounds[u]!), classOf };
+  const counts = [0, 0, 0, 0, 0];
+  for (const r of rows) {
+    if (r.value === null) { classOf[r.id] = -1; continue; }
+    let c = 0;
+    while (c < breaks.cuts.length && r.value >= breaks.cuts[c]!) c++;
+    classOf[r.id] = c;
+    counts[c]!++;
+  }
+  return { breaks, labels: breakLabels(breaks), classOf, counts };
 }
 
 /** Place list search: case-insensitive match on the name, or a district number ("101" finds District 101). */

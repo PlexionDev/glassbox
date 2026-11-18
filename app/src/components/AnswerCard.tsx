@@ -1,6 +1,6 @@
 /** The guided answer: one sentence with range, odds and confidence, a "why" line, separate lines, limits and reproduce. */
 import type { AnswersFile, Choice, Economy, MathStep, Part, Quant } from "../../lib/answers.ts";
-import { ECONOMY_LABEL, answerParts, confidenceSentence, oddsSentences, reproduceLine, whyLine } from "../../lib/answers.ts";
+import { ECONOMY_LABEL, answerParts, confidenceSentence, literatureText, TOD_LAND_PRICE, oddsSentences, reproduceLine, whyLine, zoningLine } from "../../lib/answers.ts";
 import { formatCount } from "../../lib/stats.ts";
 import { RangesNote } from "./RangesNote.tsx";
 import { plainCodes } from "../../lib/plain.ts";
@@ -9,6 +9,8 @@ import { fetchReader } from "../../lib/loader.ts";
 import { lensView, type LensArea, type LensIndex, type LensPick } from "../../lib/funnel.ts";
 import { decodeLensArea } from "../../lib/lensFormat.ts";
 import type { PolicyId } from "../../lib/workspace.ts";
+import { censusBasis } from "../../lib/displayFigures.ts";
+import { MiddleRange, useDisplayFigures } from "./workspace/RangeContext.tsx";
 
 /**
  * Lane L item 2 (D-397): the guided answer's Five Lenses read the state's lens file (bundles/pa/lenses/state/42.json,
@@ -60,6 +62,7 @@ export function openAboutLabels(): void {
 }
 
 export function AnswerCard({ answers, choice, economy, onShowMath }: { answers: AnswersFile; choice: Choice; economy: Economy; onShowMath: OpenMath }) {
+  const figs = useDisplayFigures();
   const parts = answerParts(answers, choice, economy);
   const run = answers.runs[choice.run]!;
   if (!parts) return <p className="notice">No result for {choice.label} under this economy in the run.</p>;
@@ -76,12 +79,15 @@ export function AnswerCard({ answers, choice, economy, onShowMath }: { answers: 
         {choice.headline_caution && <p className="answer-line answer-caution">{plainCodes(choice.headline_caution)}</p>}
         {choice.alternative_estimate && <p className="answer-line">{plainCodes(choice.alternative_estimate)}</p>}
         {choice.sensitivity_note && <p className="answer-line answer-caution">{plainCodes(choice.sensitivity_note)}</p>}
+        {choice.mechanism === "missing_middle" && <MiddleRange q={[r.five_year.p10, r.five_year.p50, r.five_year.p90]} mark={censusBasis(figs, answers.state_abbr, choice.id)} src={`bundles/${answers.state_abbr.toLowerCase()}/answers.json#/choices/${answers.choices.indexOf(choice)}/conditions/${economy}/five_year`} />}
         {choice.reach_note && <p className="answer-line">{plainCodes(choice.reach_note)}</p>}
+        {choice.mechanism === "tod" && <p className="answer-line answer-caution" data-caveat="tod-land">{TOD_LAND_PRICE}</p>}
         {o && <p className="answer-line">{o.any}</p>}
         {o && <p className="answer-line">{o.meaningful}</p>}
         {choice.back_tested === false && <p className="answer-line text-small">No odds are given for this result: its method has not been back-tested on past reforms, so only the range is shown.</p>}
         <RangesNote ranges={answers.ranges} />
         <p className="answer-line">{plainCodes(confidenceSentence(answers, choice, economy) ?? "")} <a href="#about-labels" className="text-small" onClick={openAboutLabels}>About these labels</a></p>
+        {zoningLine(choice) && <p className="answer-line" data-zoning="borrowed">{zoningLine(choice)}</p>}
         <StateLenses state={answers.state_abbr} policy={choice.id} />
       </div>
       {r.stress_label && <p className="text-note">Under {ECONOMY_LABEL[economy].toLowerCase()} conditions: {plainCodes(r.stress_label)}.</p>}
@@ -108,7 +114,7 @@ export function AnswerCard({ answers, choice, economy, onShowMath }: { answers: 
         <div className="literature-benchmark" role="note" aria-label="Literature benchmark">
           <p><span className="badge">literature benchmark</span> Rents and home values, not measured by Glassbox.</p>
           {choice.literature.status === "estimated" && choice.literature.rent_change_pct ? (
-            <p className="text-note">Applying published elasticities to these added homes: rents change by an 80% range of {choice.literature.rent_change_pct.p10}% to {choice.literature.rent_change_pct.p90}%, median {choice.literature.rent_change_pct.p50}%{choice.literature.value_change_pct ? `; home values ${choice.literature.value_change_pct.p10}% to ${choice.literature.value_change_pct.p90}%, median ${choice.literature.value_change_pct.p50}%` : ""}, relative to current law. {choice.literature.reading}</p>
+            <p className="text-note" data-literature="ranges">{literatureText(choice.literature)}</p>
           ) : null}
           {choice.literature.status === "estimated" && choice.literature.rent_change_pct ? (
             <p className="text-note" data-one-signed="1">This range is one-signed by construction: the benchmark never lets added homes raise rents or values, and its upper end of zero also stands for the studies that find little or no rent effect. It is a market-wide average and says nothing about particular neighbourhoods, renters or owners, or income groups.</p>

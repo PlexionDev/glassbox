@@ -14,6 +14,7 @@
  */
 import { formatCount } from "../stats.ts";
 import { LEVER_GROUPS } from "../levers.ts";
+import { BANNED_SOURCES } from "./banned.ts";
 
 export type SrcName = string;
 export interface N { t: "n"; src: SrcName; ptr: string; rule: Rule; text: string; dp?: number; ptr2?: string; lerp?: number }
@@ -240,10 +241,10 @@ export function docCsvs(d: Doc): { name: string; csv: string }[] {
 
 /**
  * Banned anywhere, even inside another word (CLAUDE.md §18 and R13; the Phase I brief also bans the two R13 topic
- * words and every word containing a banned stem). Each word is written with one letter in a character class so that this list itself does not
- * trip the Rules Gate's copy scan (tools/rules/config.yaml names the words; this file only matches them).
+ * words and every word containing a banned stem). Read from the Rules Gate's one list, tools/rules/config.yaml
+ * banned_copy_patterns (./banned.ts, D-429).
  */
-export const BANNED: RegExp[] = [/eng[i]ne/i, /pre[d]ict/i, /algo[r]ithm/i, /sm[a]rt/i, /propr[i]etary/i, /guar[a]ntee/i, /ma[g]ic/i, /bla[c]k box/i, /ai-po[w]ered/i, /compet[i]tor/i, /outr[e]ach/i];
+export const BANNED: RegExp[] = BANNED_SOURCES.map((p) => new RegExp(p, "i"));
 
 export function allSegs(d: Doc): Seg[] {
   const out: Seg[] = [...d.title, ...(d.banner ?? [])];
