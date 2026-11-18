@@ -126,6 +126,7 @@ STEPS = (
     [sys.executable, "-m", "pipeline.workspace_history"],
     ["node", "app/scripts/build-display-figures.ts"],
     ["node", "app/scripts/build-accuracy.ts"],
+    ["node", "app/scripts/build-scorecard.ts"],  # D-427: the test record page, from the committed result files
     [sys.executable, "-m", "pipeline.market_signals", "build"],
     ["make", "bills-bundle"],  # the Makefile names the law package (model code never does)
     # the hero prototype's compact extract (app/public/bundles/hero.json), from the bill runs and published baselines above
