@@ -6,7 +6,7 @@
   code appears in the comparison's text).
 - "What the Tool Cannot Say" points to limits 13, 33, 3, 4, 5 and 46 instead of restating them (D-271 precedent).
 - Entries are looked up by id, never by position.
-- The comparison's print line spacing (1.38) is scoped to it by a body class (four-page limit, R16).
+- The comparison's print rules (11pt, single-spaced, one-inch margins; D-426) are scoped to it by a body class (four-page limit, R16).
 No network; reads committed files only.
 """
 
@@ -90,12 +90,13 @@ def test_combo_guard_refuses_a_mutated_copy(tmp_path, change):
 
 
 def test_comparison_print_spacing_is_scoped_to_it():
-    """D-369: the tighter print line spacing (1.38, still single-spaced) applies to the comparison alone, through its
-    body class and a print rule in its own file; the other generated pages carry neither."""
+    """D-369, D-426: the comparison's print rules (11pt body text, single-spaced, one-inch margins on US Letter) apply to
+    the comparison alone, through its body class and rules in its own file; the other generated pages carry neither."""
     html = (ROOT / briefs.PSC_HTML).read_text()
     assert '<body class="full comparison">' in html
     rule = re.search(r"@media print \{ body\.comparison \{ ([^}]*) \} \}", html)
-    assert rule and rule.group(1).strip() == "line-height: 1.38;", "the rule is scoped and only sets line height"
+    assert rule and rule.group(1).strip() == "font-size: 11pt; line-height: 1.2;", "the print rule is scoped to the comparison"
+    assert "@page { size: Letter; margin: 1in; }" in html
     for other in (ROOT / "docs/generated").glob("*/*.html"):
         if other.name == "comparison.html":
             continue

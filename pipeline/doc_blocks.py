@@ -941,7 +941,7 @@ def overview_fiscal(c: Ctx) -> str:
     """The Public budgets panel (D-354 to D-358), described once, so the Overview no longer says fiscal effects are not estimated."""
     return md(["**Public budgets (supporting insight; ", Lit("ref", "D-354"), " to ", Lit("ref", "D-358"), ").** For Pennsylvania, New Hampshire, Indiana, Kansas and Oklahoma a Public budgets "
                "panel shows the yearly revenue and service costs the homes in each published run would bring, separately for the county, the municipalities, "
-               "the school districts and the state, as ranges from the run's homes under stated inputs. The state line is revenue only, so no state net is "
+               "the school districts and the state, as ranges from the run's homes under stated inputs. The state line counts revenue only and state costs are not counted, so no state net is "
                "shown, and no net across levels is made. The default reading counts residents of reform-added homes at an assumed share new to the county, "
                "uses average cost and leaves out aid the state treats as fixed; the every-occupant reading and labelled sensitivities (marginal cost, market "
                "value) sit beside it. House and Senate districts are budgeted draw by draw: each district's homes from each county part, in each draw, "
@@ -984,6 +984,42 @@ def overview_run_figures(text: str, c: Ctx) -> str:
     return ANCHOR.sub(one, text)
 
 
+# D-426: the Overview is a submission document, so its shown text carries no decision or experiment codes (the freeze-5
+# documents rule the Policy Scenario Comparison already follows). The codes behind each section are listed in
+# docs/overview-appendix/records.md. Applied to the whole file on every render, so a block or a hand edit cannot bring
+# one back; code blocks and HTML comments (the gen markers) are left as written.
+_CODE = r"[DE]-\d+[a-z]?"
+_GONE = "\x00"
+_CODE_RUNS = [
+    (re.compile(r'<span class="k" data-lit="ref">' + _CODE + r"</span>"), _GONE),
+    (re.compile(r"(?<![\w/.-])" + _CODE + r"(?![\w-])"), _GONE),
+    (re.compile(r"\x00(?:\s*(?:to|and)\s*\x00)+"), _GONE),                       # a range of codes ("D-377 to D-404")
+    (re.compile(r" ?\(\s*\x00(?:\s*[,;]\s*\x00)*\s*\)"), ""),                 # a parenthesis holding only codes
+    (re.compile(r"\(\s*\x00(?:\s*[,;]\s*\x00)*\s*[,;]\s*"), "("),             # codes opening a parenthesis
+    (re.compile(r"\s*[,;]\s*\x00(?:\s*[,;]\s*\x00)*(?=\s*[)|]|\s*$)", re.M), ""),  # codes closing a parenthesis or a cell
+    (re.compile(r"\x00(?:\s*,\s*\x00)*\s*[,;] ?"), ""),                      # codes opening a list
+    (re.compile(r" \x00(?=[ ,.;:)])"), ""),                                   # a code left in running text
+    (re.compile(r"\x00 ?"), ""),
+]
+_COMMENT = re.compile(r"(<!--.*?-->)", re.S)
+
+
+def without_codes(text: str) -> str:
+    """The text with every decision or experiment code removed and the punctuation it leaves tidied."""
+    out, fence = [], False
+    for line in text.split("\n"):
+        if line.strip().startswith("```"):
+            fence = not fence
+        elif not fence:
+            parts = _COMMENT.split(line)
+            for k in range(0, len(parts), 2):  # even parts lie outside comments
+                for pat, rep in _CODE_RUNS:
+                    parts[k] = pat.sub(rep, parts[k])
+            line = "".join(parts)
+        out.append(line)
+    return "\n".join(out)
+
+
 def render(path: Path, c: Ctx) -> str:
     text = path.read_text()
     for name, fn in BLOCKS[path].items():
@@ -993,7 +1029,7 @@ def render(path: Path, c: Ctx) -> str:
         body = fn(c)
         text = pat.sub(lambda m: m.group(1) + body + m.group(3), text)
     if path == OVERVIEW:
-        text = overview_run_figures(text, c)
+        text = without_codes(overview_run_figures(text, c))
     return text
 
 
