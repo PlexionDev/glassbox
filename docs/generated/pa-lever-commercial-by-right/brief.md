@@ -19,7 +19,7 @@ Five lenses: <span class="n" data-src="lens" data-path="/results/9/strip/0/label
 
 - The estimate counts homes likely to be permitted, not homes completed or capacity on paper.
 - Scope: <span class="n" data-src="run" data-path="/commercial_by_right_scenario/what_if" data-rule="str">a what-if run: the variant's terms are applied statewide and this state's own law, if any, is not encoded (New Hampshire's HB 631 is secondary only in the statute register)</span>.
-- Supply alone is not an affordability policy: the tool counts homes, not who can afford them. Local fiscal effects are not estimated.
+- Supply alone is not an affordability policy: the tool counts homes, not who can afford them. Public budgets are estimated in the Public budgets panel.
 
 Economic conditions: typical. The <span class="k" data-lit="def">10-year</span> Treasury is held at <span class="n" data-src="run" data-path="/treasury_10y_used/pct" data-rule="dp1">4.3</span>% (its <span class="n" data-src="run" data-path="/treasury_10y_used/year" data-rule="exact">2025</span> average) and construction costs grow at the pace of home values (a gap of <span class="n" data-src="run" data-path="/conditions/cost_to_value_drift_pct" data-rule="exact">0</span>% a year). The estimate compares policies under a chosen economy; it does not forecast the cycle.
 

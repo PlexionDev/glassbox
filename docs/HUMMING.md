@@ -23,6 +23,10 @@ Freeze-3's 80% coverage on county origins 1995-2004: county 74.1% (years 1 to 5)
 
 County ranges were briefly D-336 (D-341). E-189 found them too wide on 2026 county permits (93.6% of outcomes inside the 80% range, above the 70 to 90% bar), so freeze-3 ranges were restored (D-345). Freeze-3's own county coverage was 91.0%, also slightly wide. (validation/accuracy/e189_result.json; limit 72.)
 
+### Spokane, a tuning case scored once against freeze-5 (reported, not gating)
+
+Verdict: **FAIL** (scored once on 2023 to 2025; validation/accuracy/e196/result.json). The actual, 302, fell inside the 80% range (106 to 700) and the 50% range, and the with-reform median (225) was closer to it than the no-reform median (78); but the with-reform 80% range scored 594 against the no-reform range's 537 because it was wider, so the pass rule's last check failed. A tuning case: it sets no criterion's status and is not counted with the blind tests. No reform case scored once has passed (docs/WEAKNESSES.md, W20).
+
 ## 1. Calibration
 
 80% ranges cover 70-90% and 50% ranges cover 40-60% on held-out counties, held-out states and retrocasts.

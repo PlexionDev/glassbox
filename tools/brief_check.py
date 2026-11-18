@@ -56,6 +56,7 @@ SOURCE_PREFIXES = ("docs/generated/runs/", "bills/definitions/", "validation/exp
                    "validation/d336/diagnostic.json",  # D-336: the ranges-only arm on the spent E-188 rows (no longer cited since D-345)
                    "validation/accuracy/e189_result.json",  # D-345: the E-189 result behind the freeze-3 fallback (limit 72, W11, disclosures)
                    "validation/accuracy/e191/dev_readings.json",  # D-347: the E-191 refit, stopped at its development gate (beside D-287)
+                   "validation/accuracy/e196/result.json", "validation/accuracy/e196/forecast.json",  # D-428: the Spokane tuning case scored once (E-196)
                    "validation/protocol_v2.json",  # D-303: the held-out episode count and minimum in limit 51
                    # D-352: the dashboard's generated outputs (docs/generated/outputs/) cite the committed app bundles,
                    # each checked here against its runs (workspace, history, places, levers, accuracy) or by its own
@@ -135,7 +136,9 @@ LITERALS: dict[str, object] = {
             # D-369: the combined-bills subsection of the Policy Scenario Comparison (D-367, limit 84)
             "D-367", "limit 84",
             # D-426: the freeze tag the comparison's figures come from
-            "freeze-5.1"},
+            "freeze-5.1",
+            # D-428: the Spokane tuning case scored once (E-196) and the no-pass weakness: their source files
+            "validation/accuracy/e196/result.json", "validation/accuracy/e196/forecast.json", "validation/calibration_card.json"},
     # D-222: digit runs inside Model and Assumptions limit titles quoted in briefs (limit 3: "No cost step for 3–6 home buildings")
     # and the scored measure's building size ("2–4 unit buildings").
     "lim": {"3 to 6", "2 to 4", "2-4"},  # D-312: limit 69 uses a hyphen (no dashes in new text)
@@ -149,6 +152,8 @@ LITERALS: dict[str, object] = {
     "e191": {"freeze-3", "1,000 eligible lots"},
     # D-398: the room step's fresh-evidence check, word for word (E-192's scored county count)
     "e192": {"10 rural and suburban counties"},
+    # D-428: the Spokane tuning case scored once (E-196): its version label, scored years and as-of year
+    "e196": {"freeze-5", "2023 to 2025", "2022"},
     # D-332: E-188's registered gate and check ids and candidate components (docs/FREEZE-4-REGISTRATION.md sections 2 and 5)
     "check": re.compile(r"G1|C[1-5]|N(?:[1-9]|1[01])"),
     # D-352: bill numbers in the generated outputs' template text
@@ -228,6 +233,29 @@ def shown_number(text: str) -> float:
     return float(t)
 
 
+_CODE = re.compile(r"\b[DE]-\d{2,3}[a-z]?\b")
+
+
+def no_codes(s: str) -> str:
+    """D-428: a stored string as the generated outputs quote it, without decision and experiment codes (D-287, E-074),
+    tidied the same way (app/lib/outputs/generate.ts noCodes, which this mirrors step for step)."""
+    if not _CODE.search(s):
+        return s
+    t = _CODE.sub("", re.sub(r"\b(?:see|of|in)\s+(?=[DE]-\d{2,3}[a-z]?\b)", "", s))
+    for _ in range(3):
+        t = re.sub(r"\(\s*(?:and)?\s*[,;:]*\s*\)", "", t)
+        t = re.sub(r"\(\s*[,;:]\s*", "(", t)
+        t = re.sub(r"\s*[,;]\s*\)", ")", t)
+        t = re.sub(r"\(\s+", "(", t)
+        t = re.sub(r"\s+\)", ")", t)
+        t = re.sub(r",\s*,", ",", t)
+        t = re.sub(r";\s*;", ";", t)
+        t = re.sub(r"\s+([,;:.])", r"\1", t)
+        t = re.sub(r"[,;:]+(?=\.|\Z)", "", t)
+        t = re.sub(r" {2,}", " ", t).strip()
+    return re.sub(r"^\s*[:,;]\s*", "", t).strip()
+
+
 def plain_dashes(s: str) -> str:
     """En and em dashes in words, as the app writes them (app/lib/workspace.ts plainText, app/lib/outputs/doc.ts plain)."""
     s = re.sub(r"(\d)\s*[\u2013\u2014]\s*(\d)", r"\1 to \2", s)
@@ -259,7 +287,8 @@ def check_rule(rule: str, text: str, value, value2=None, pointer: str = "", dp: 
         field = quote_field(pointer)
         if rule == "str_plain":
             # D-352: a stored string quoted with its dashes in words (the generated outputs carry no en or em dash)
-            if not (isinstance(value, str) and text == plain_dashes(value)):
+            # D-428: or as the generated outputs quote it, without decision and experiment codes
+            if not (isinstance(value, str) and text in (plain_dashes(value), plain_dashes(no_codes(value)))):
                 return f"text {text!r} != value {value!r} (dashes in words)"
             # D-352: a starter bill's provision ids (bills.json lever_settings), quoted as identifiers
             provision_id = field == "id" and re.fullmatch(r"/variants/[a-z0-9_]+/lever_settings/\d+/id", pointer) is not None
@@ -268,7 +297,8 @@ def check_rule(rule: str, text: str, value, value2=None, pointer: str = "", dp: 
                 return f"string field {field!r} carries digits but is not a listed quote field"
             return None
         if rule == "str":
-            if not (isinstance(value, str) and text == value):
+            # D-428: or without decision and experiment codes, as the briefs quote it
+            if not (isinstance(value, str) and text in (value, no_codes(value))):
                 return f"text {text!r} != value {value!r}"
             if field == "district" and not (re.fullmatch(r"/district_increments/(lower|upper)/\d+/district|/districts/(lower|upper)/[0-9]{1,3}[A-Z]?/district", pointer) and re.fullmatch(r"[0-9]{1,3}[A-Z]?", text)):
                 return f"district identifier {text!r} at {pointer!r}: only /district_increments/<chamber>/<i>/district ids are quoted"

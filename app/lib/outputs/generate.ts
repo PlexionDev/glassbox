@@ -33,9 +33,13 @@ import { FISCAL_TEXT, LEVELS, SENSITIVITIES, closureRows, districtFile, fiscalVi
 export interface BillsFile {
   counsel_caveat: { legal_text: string }; floor_caveat: { legal_text: string };
   variants: Record<string, { kind: string; settings: Record<string, unknown>; snapshot_date: string; header: unknown; title: unknown; parts: { id: string; kind: string; label: unknown; lead: unknown; paras: { legal_text: string; provision: string | null; floor: boolean }[] }[];
-    provenance: { provision: string; source: string; tier: string | null }[]; lever_settings: { id: string; lever: string; mapping: string; bias?: string }[]; model_command: string; checks: { check: string; status: string; note?: string | null; scope?: string | null }[] }>;
+    provenance: { provision: string; source: string; tier: string | null }[]; lever_settings: { id: string; lever: string; mapping: string; bias?: string }[]; model_command: string; checks: { check: string; status: string; note?: string | null; scope?: string | null }[];
+    /** D-428: the stored run the draft is shown with, its reach setting and whether it is a what-if. */
+    paired_run?: { id: string; reach: string | null; what_if: boolean } }>;
   /** The Municipalities Planning Code sections the law package's snapshot holds (the scans of the act read only these). */
   mpc_snapshot?: { sections: string[]; sections_text: string; count: number; note: string };
+  /** D-428: each tracked bill's printer's number and last recorded action, from the law package's snapshot. */
+  bill_status?: Record<string, { bill: string; version: string; last_action: string; as_of: string }>;
 }
 export interface Bundles {
   ws: WorkspaceFile; hist: HistoryFile; ans: AnswersFile; acc: AccuracyFile; lv: LeversFile; bills: BillsFile;
@@ -114,13 +118,41 @@ export interface Ctx {
   /** Under a straight-line estimate: the lever-run pointers of the two stored runs for an area. */
 }
 
+/**
+ * D-428: decision and experiment codes (D-287, E-074) are record-keeping, not reading: the generated documents quote
+ * every stored string without them. The same rule is applied by the R14 checker (tools/brief_check.py no_codes) and by
+ * the number check here, because both read a quoted string through this reader.
+ */
+const CODE = /\b[DE]-\d{2,3}[a-z]?\b/g;
+export function noCodes(s: string): string {
+  if (!/\b[DE]-\d{2,3}[a-z]?\b/.test(s)) return s;
+  let t = s.replace(/\b(?:see|of|in)\s+(?=[DE]-\d{2,3}[a-z]?\b)/g, "").replace(CODE, "");
+  for (let i = 0; i < 3; i++) {
+    t = t.replace(/\(\s*(?:and)?\s*[,;:]*\s*\)/g, "")
+      .replace(/\(\s*[,;:]\s*/g, "(")
+      .replace(/\s*[,;]\s*\)/g, ")")
+      .replace(/\(\s+/g, "(").replace(/\s+\)/g, ")")
+      .replace(/,\s*,/g, ",").replace(/;\s*;/g, ";")
+      .replace(/\s+([,;:.])/g, "$1")
+      .replace(/[,;:]+(?=\.|$)/g, "")
+      .replace(/ {2,}/g, " ").trim();
+  }
+  return t.replace(/^\s*[:,;]\s*/, "").trim();
+}
+class PlainReader extends Reader {
+  override get(src: Parameters<Reader["get"]>[0], ptr: string): unknown {
+    const v = super.get(src, ptr);
+    return typeof v === "string" ? noCodes(v) : v;
+  }
+}
+
 export function makeCtx(b: Bundles, v: OutView): Ctx {
   const f5p = b.f5 ? { fi: b.f5.paths.fi, fa: b.f5.paths.fa, pi: b.f5.paths.pi, pa: b.f5.paths.pa, ...(b.f5.la && b.f5.paths.la ? { la: b.f5.paths.la } : {}) } : {};
   // D-402: a district reads its public budgets from the scenario's district file
   const dkey = v.geo.kind === "house" || v.geo.kind === "senate" ? scenarioFor(b.fiscal, v.policy)?.key ?? null : null;
   const fiscald = dkey ? b.fiscalDistricts?.[dkey] : undefined;
   const paths: Record<string, string> = { ...sourcePaths(v.geo), ...f5p, ...(fiscald ? { fiscald: districtFile("pa", dkey!) } : {}) };
-  const r = new Reader({ ws: b.ws, hist: b.hist, ans: b.ans, acc: b.acc, lv: b.lv, bills: b.bills, place: b.place, stplace: b.stplace, lit: b.lit, traps: b.traps, fiscal: b.fiscal, pair: b.pair, ...(fiscald ? { fiscald } : {}),
+  const r = new PlainReader({ ws: b.ws, hist: b.hist, ans: b.ans, acc: b.acc, lv: b.lv, bills: b.bills, place: b.place, stplace: b.stplace, lit: b.lit, traps: b.traps, fiscal: b.fiscal, pair: b.pair, ...(fiscald ? { fiscald } : {}),
     ...(b.f5 ? { fi: b.f5.fi, fa: b.f5.fa, pi: b.f5.pi, pa: b.f5.pa, ...(b.f5.la ? { la: b.f5.la } : {}) } : {}) }, paths);
   const ci = b.ans.choices.findIndex((c) => c.id === v.policy);
   const choice = v.policy === "current" ? null : b.ans.choices[ci] ?? null;
@@ -162,6 +194,8 @@ export function makeCtx(b: Bundles, v: OutView): Ctx {
 // ---------------------------------------------------------------- shared pieces
 
 const NA = "no figure";
+/** D-428: what an 80% range means, beside the answer's range in every document. */
+const ONE_IN_FIVE = " (one chance in five it falls outside)";
 const p = (...segs: Seg[]): Block => ({ b: "p", segs });
 const h2 = (...segs: Seg[]): Block => ({ b: "h", level: 2, segs });
 const h3 = (...segs: Seg[]): Block => ({ b: "h", level: 3, segs });
@@ -179,7 +213,7 @@ export function answerSegs(c: Ctx): Seg[] {
   const econ = econWords(c.v.economy);
   if (!c.choice) {
     const q = c.fig(f?.currentFive ?? null);
-    return q ? ["If nothing changes, about ", q[1], " homes are likely to be permitted in ", ...c.name, " over five years (", ...c.period, "), between ", q[0], " and ", q[2], `${econ}.`]
+    return q ? ["If nothing changes, about ", q[1], " homes are likely to be permitted in ", ...c.name, " over five years (", ...c.period, "), ", I80, " range ", q[0], " to ", q[2], ONE_IN_FIVE, `${econ}.`]
       : ["If nothing changes: the five-year path for ", ...c.name, ` is ${NA}${econ}.`];
   }
   const who: Seg[] = c.yours ? ["Your policy, based on ", ...bills(c.policyText), ","] : bills(c.policyText);
@@ -188,7 +222,7 @@ export function answerSegs(c: Ctx): Seg[] {
   if (f?.reached === false) return [...who, " does not reach ", ...c.name, ": it adds no homes there (the bill's reach)."];
   const q = c.fig(f?.addedFive ?? null);
   if (!q) return [...who, " added homes in ", ...c.name, `: ${NA} for this area and economy${c.resolved.kind === "none" ? " (no stored run for this combination of settings)" : ""}.`];
-  return [...who, ` would likely add ${c.resolved.kind === "approximate" ? "approximately" : "about"} `, q[1], " homes in ", ...c.name, " over five years (", ...c.period, "), between ", q[0], " and ", q[2], `, relative to current law${econ}.`];
+  return [...who, ` would likely add ${c.resolved.kind === "approximate" ? "approximately" : "about"} `, q[1], " homes in ", ...c.name, " over five years (", ...c.period, "), ", I80, " range ", q[0], " to ", q[2], ONE_IN_FIVE, `, relative to current law${econ}.`];
 }
 
 function bannerSegs(c: Ctx): Seg[] | null {
@@ -214,14 +248,19 @@ function caveatShort(c: Ctx, more = " More: see Caveats in full."): Block[] {
 }
 function e191Segs(): Seg[] {
   const out: Seg[] = [];
-  for (const part of E191_NOTE.split(/(E-191|D-347|freeze-3)/)) if (part) out.push(part === "freeze-3" ? lit("e191", part) : /^[DE]-\d+$/.test(part) ? lit("ref", part) : part);
+  for (const part of noCodes(E191_NOTE).split(/(freeze-3)/)) if (part) out.push(part === "freeze-3" ? lit("e191", part) : part);
   return out;
 }
-function caveatsFull(c: Ctx): Block[] {
+/** The caveats in full. brief (D-428; memo and summary): the sensitivity note and the alternative estimate are left to
+ *  the district report, because they state statewide missing-middle figures from other readings, and a staff page keeps
+ *  one statewide figure, the current run's. */
+function caveatsFull(c: Ctx, brief = false): Block[] {
   if (!c.choice) return [];
   const base = `/choices/${c.ci}`;
   const items: Seg[][] = [];
-  for (const k of ["headline_caution", "sensitivity_note", "alternative_estimate", "reach_note"] as const) if (c.choice[k]) items.push([c.r.q("ans", `${base}/${k}`)]);
+  const keys = brief ? (["headline_caution", "reach_note"] as const) : (["headline_caution", "sensitivity_note", "alternative_estimate", "reach_note"] as const);
+  for (const k of keys) if (c.choice[k]) items.push([c.r.q("ans", `${base}/${k}`)]);
+  if (brief && (c.choice.sensitivity_note || c.choice.alternative_estimate)) items.push(["Other readings of the missing-middle rate, and what they would give, are in the district report; the figure above is the current run's."]);
   if (c.choice.stand_in) items.push(["Stand-in: ", c.r.q("ans", `${base}/stand_in`)]);
   if (c.choice.conditions[c.v.economy]?.stress_label) items.push(["Downturn: ", c.r.q("ans", `${base}/conditions/${c.v.economy}/stress_label`)]);
   if (c.choice.mechanism === "missing_middle") items.push(e191Segs());
@@ -421,20 +460,23 @@ function funnelBlocksF5(c: Ctx, f: F5Docs): Block[] {
   });
   const pm = pencilsPassed(f.pi) ? f.pa.modelled?.bills[bill]?.settings.official ?? null : null;
   const gate = pencilsPassed(f.pi);
+  // D-428: each stage names its basis (what kind of figure it is)
+  const PB = "Basis: observed building permits";
   const pencils: Seg[] = none && pm ? [`${STAGE_TEXT.pencils.label}: none; the bill does not reach this area.`] : pm
-    ? [`${STAGE_TEXT.pencils.label}: `, c.r.n("pa", `/modelled/bills/${bill}/settings/official/homes/p50`), " (", I80, " range ", c.r.n("pa", `/modelled/bills/${bill}/settings/official/homes/p10`), " to ", c.r.n("pa", `/modelled/bills/${bill}/settings/official/homes/p90`), "), at today's costs and rents."]
+    ? [`${STAGE_TEXT.pencils.label} (basis: the model's builder test): `, c.r.n("pa", `/modelled/bills/${bill}/settings/official/homes/p50`), " (", I80, " range ", c.r.n("pa", `/modelled/bills/${bill}/settings/official/homes/p10`), " to ", c.r.n("pa", `/modelled/bills/${bill}/settings/official/homes/p90`), "), at today's costs and rents."]
     // D-396: an area with no municipality in the Building Permits Survey says so, as on screen, never "0 buildings"
-    : f.pa.observed.covered === false && f.pa.observed.office_note ? [`${OBSERVED_LABEL}: `, c.r.q("pa", "/observed/office_note"), "."]
-    : f.pa.observed.covered === false ? [`${OBSERVED_LABEL}: not in the Building Permits Survey `, year(c.r, "pi", "/observed/first_year"), " to ", year(c.r, "pi", "/observed/last_year"), ", so there is no count for this area."]
-    : [`${OBSERVED_LABEL}: `, c.r.n("pa", "/observed/buildings"), " buildings with two to four homes (", c.r.n("pa", "/observed/homes"), " homes) permitted from ", year(c.r, "pi", "/observed/first_year"), " to ", year(c.r, "pi", "/observed/last_year"),
+    : f.pa.observed.covered === false && f.pa.observed.office_note ? [`${PB}. ${OBSERVED_LABEL}: `, c.r.q("pa", "/observed/office_note"), "."]
+    : f.pa.observed.covered === false ? [`${PB}. ${OBSERVED_LABEL}: not in the Building Permits Survey `, year(c.r, "pi", "/observed/first_year"), " to ", year(c.r, "pi", "/observed/last_year"), ", so there is no count for this area."]
+    : [`${PB}. ${OBSERVED_LABEL}: `, c.r.n("pa", "/observed/buildings"), " buildings with two to four homes (", c.r.n("pa", "/observed/homes"), " homes) permitted from ", year(c.r, "pi", "/observed/first_year"), " to ", year(c.r, "pi", "/observed/last_year"),
       ...(gate ? [". The model's test of whether buildings pay (the builder test) passed, but this area has no modelled figure for this stage in the bundle; this observed count stands in its place."] as Seg[]
         : [". The model's own test of whether buildings pay (the builder test) has not passed, so its figure for this stage is not shown; this observed count stands in its place."] as Seg[]),
       ...(f.pa.observed.office_note ? [" ", c.r.q("pa", "/observed/office_note"), "."] as Seg[] : [])];
   const built = none ? null : c.fig(forecast(c)?.addedFive ?? null);
-  const builtSegs: Seg[] = none ? [`${STAGE_TEXT.built.label}: none.`] : built ? [`${STAGE_TEXT.built.label}: `, ...range(built), c.yours ? ", under your assumptions." : "."] : [`${STAGE_TEXT.built.label}: `, ...tri(`${base}/likely_built/homes`), " homes."];
+  const BB = `${STAGE_TEXT.built.label} (basis: the model's full run)`;
+  const builtSegs: Seg[] = none ? [`${STAGE_TEXT.built.label}: none.`] : built ? [`${BB}: `, ...range(built), c.yours ? ", under your assumptions." : "."] : [`${BB}: `, ...tri(`${base}/likely_built/homes`), " homes."];
   return [h3("From homes allowed to homes likely built"), ...(f.fi.fixture || f.pi.fixture || !!f.li?.fixture ? [p("Test fixture: these funnel and lens figures are synthetic and stand in for the funnel bundle.")] : []), { b: "list", ordered: true, items: [
-    stage(STAGE_TEXT.unlocked.label, `${base}/unlocked`, b.unlocked),
-    stage(STAGE_TEXT.fits.label, `${base}/fits`, b.fits),
+    stage(`${STAGE_TEXT.unlocked.label} (basis: the bill's text applied to counted single-family lots)`, `${base}/unlocked`, b.unlocked),
+    stage(`${STAGE_TEXT.fits.label} (basis: a lot-area check only, not a site plan; the steps below name the basis of each other barrier)`, `${base}/fits`, b.fits),
     pencils,
     builtSegs,
   ] }, ...(c.yours ? [p("The first three stages are at the bill's official settings.")] : []), p("What stands between allowed and fits, step by step:"), { b: "list", items: steps }, p(...roomCheckSegs())];
@@ -738,6 +780,7 @@ export function briefingMemo(c: Ctx): Doc {
   // Missing middle keeps its caveats in full on the memo: they size the likely upward lean (D-371 review ruling).
   const mm = c.choice?.mechanism === "missing_middle";
   if (caveatsFull(c).length && !mm) moved.push("the caveats in full");
+  if (mm && (c.choice?.sensitivity_note || c.choice?.alternative_estimate)) moved.push("the other readings of the missing-middle rate");
   moved.push(c.choice?.limits.length ? "the other limits" : "the limits", "main drivers", "how the numbers were made");
   const runs = howMadeBlocks(c, false).filter((b) => b.b === "list");
   return docOf(c, "memo", [
@@ -745,14 +788,32 @@ export function briefingMemo(c: Ctx): Doc {
     h2("Bottom line"), p(...answerSegs(c)), ...caveatShort(c, mm ? " More: see Caveats in full." : " More: the caveats in full are in the district report."), ...reachNoteBlocks(c), ...confidenceBlock(c),
     ...(c.choice ? [p("If nothing changes (current law): ", ...range(c.fig(f?.currentFive ?? null)), " over five years (", ...c.period, ").")] : []),
     h2("Key figures"), fiveYearTable(c, "key-figures"),
-    ...(c.choice ? [h2("The policy"), ...policyDesc(c)] : []),
+    ...(c.choice ? [h2("The policy"), ...policyDesc(c), ...billStatusBlocks(c), ...senateAduLine(c)] : []),
     ...(c.choice?.limits.length ? [h2("Limits that change how to read it"), { b: "list", items: c.choice.limits.map((_, j): Seg[] => [c.r.q("ans", `/choices/${c.ci}/limits/${j}`)]) } as Block] : []),
     ...staffQuestions(),
-    ...(mm ? caveatsFull(c) : []),
+    ...(mm ? caveatsFull(c, true) : []),
     p("More in the district report for the same place and policy (", "District report: ", ...c.name, ", ", ...c.policy, "): ", `${moved.slice(0, -1).join(", ")} and ${moved.at(-1)}.`, " The research paper adds the method and the tests."),
     h2("Sources"), p("Homes are Census building permits (units authorized), as in every Glassbox figure."), ...runs,
   ]);
 }
+
+/** D-428: the bill's printer's number and last recorded action, from the law package's snapshot (bills.json bill_status). */
+function billStatusBlocks(c: Ctx): Block[] {
+  const name = TRACKED_NAMES[c.v.policy];
+  const st = name ? c.b.bills.bill_status?.[name] : undefined;
+  if (!name || !st) return [];
+  const bp = `/bill_status/${esc(name)}`;
+  return [p("Printer's number ", c.r.q("bills", `${bp}/version`), "; last action: ", c.r.q("bills", `${bp}/last_action`), ".")];
+}
+/** D-428: an ADU bill's memo names the Senate ADU bill and its official statewide figure (the side-by-side is in the report). */
+function senateAduLine(c: Ctx): Block[] {
+  if (c.v.policy !== "hb2186") return [];
+  const f = forecastFor(c.b.ws, { kind: "state", id: null }, "sb1346", "typical");
+  const q = c.fig(f?.addedFive ?? null);
+  return [p("The Senate ADU bill, ", ...bills("SB 1346"), ", in its official run: ", ...(q ? [q[1], " homes statewide (", I80, " range ", q[0], " to ", q[2], ")"] : [NA]),
+    ", over the same five years, relative to current law. It is read as not reaching Philadelphia and Pittsburgh; the district report sets the two bills side by side.")];
+}
+const TRACKED_NAMES: Partial<Record<PolicyId, string>> = { hb2185: "HB 2185", hb2186: "HB 2186", sb1346: "SB 1346" };
 
 // ---------------------------------------------------------------- 3. plain-language summary
 
@@ -761,13 +822,13 @@ export function plainSummary(c: Ctx): Doc {
   const cur = c.fig(f?.currentFive ?? null);
   return docOf(c, "summary", [
     h2("In one sentence"), p(...answerSegs(c)), ...caveatShort(c), ...reachNoteBlocks(c),
-    h2("What this means"), p("If nothing changes, about ", ...(cur ? [cur[1], " homes are likely to be permitted in ", ...c.name, " over the next five years, somewhere between ", cur[0], " and ", cur[2], "."] : [`the path for this area is ${NA}.`])),
+    h2("What this means"), p("If nothing changes, about ", ...(cur ? [cur[1], " homes are likely to be permitted in ", ...c.name, " over the next five years, ", I80, " range ", cur[0], " to ", cur[2], ONE_IN_FIVE, "."] : [`the path for this area is ${NA}.`])),
     ...(c.choice ? [p(...bills(c.policyText), " changes what may be built. Not every lot it opens will get a new home: builders and owners decide based on costs, rents, financing and demand, so the likely number is far smaller than what the law allows.")] : []),
     ...pairBlocks(c),
     h2("The chart"), chartBlock(c, "chart-permits", "path-by-year"), byYearTable(c, "path-by-year"),
     p("Shareable chart images (SVG and PNG) of this chart are on the outputs page, with the same figures."),
     h2("What this does not say"), { b: "list", items: [["Who can afford the new homes: the figures count homes, not prices or rents."], ["When homes are finished: these are permits, not completions."], ["How anyone should vote: this is information, not a recommendation."]] },
-    ...caveatsFull(c), ...howMadeBlocks(c, false).slice(0, 2),
+    ...caveatsFull(c, true), ...howMadeBlocks(c, false).slice(0, 2),
   ]);
 }
 
@@ -839,7 +900,7 @@ function caseWords(id: string): string {
 
 // ---------------------------------------------------------------- 5. draft legislation
 
-export type BillPick = { ok: true; id: string; leverRun: string; scenario: string; notes: string[]; narrower?: boolean } | { ok: false; why: string };
+export type BillPick = { ok: true; id: string; leverRun: string; scenario: string; notes: string[]; narrower?: boolean; whatIf?: boolean } | { ok: false; why: string };
 /** The starter bill these lever settings can be written as, or why the generator cannot write them yet. */
 export function billFor(policy: PolicyId, user: Settings): BillPick {
   const fam = POLICY_LEVERS[policy]?.family ?? null;
@@ -856,9 +917,20 @@ export function billFor(policy: PolicyId, user: Settings): BillPick {
     const u = s.homes_per_lot ?? 6;
     if (u < 2 || u > 4) return { ok: false, why: "The law package's missing-middle starter bill writes two to four homes per building (from the text of the House bill on duplexes to quadplexes), so no starter text is written for five or six homes per lot. Set homes per lot to 2, 3 or 4 to get the starter bill." };
     const none = s.mm_parking === "none";
-    const run = none ? (u === 4 ? "official_hb2185" : `mm_u${u}_market`) : `mm_u${u}_required`;
+    // D-428: the draft is shown with a stored run whose reach matches its text (the law package's threshold check reads it)
+    const reach = s.reach_population ?? "statewide";
+    const cities = "It covers Philadelphia and Pittsburgh. This starter bill amends the Municipalities Planning Code, which is read as not reaching them (a question for counsel), so its own effect is lower; its own run is not stored, and its command is below. How much lower, from the stored runs:";
+    if (reach === "hb2185") {
+      if (!(u === 4 && none)) return { ok: false, why: "The starter text with the bill's own population tiers is written at the bill's own settings, four homes per building with no parking minimums, and no stored run applies the tiers at other settings. Set homes per lot to 4 and parking to none, or set where it applies to Statewide, to get a starter bill." };
+      return { ok: true, id: "mm_u4_no_parking_minimums_tiers", leverRun: "official_hb2185", scenario: "missing_middle_benchmark",
+        notes: [`This draft carries the bill's own population and density tiers, and the stored run shown is the official run, which applies the same tiers by whole municipality. ${cities}`], narrower: true };
+    }
+    if (reach !== "statewide") return { ok: false, why: "A limit to towns above a population is a what-if setting: no library bill limits its reach that way, so no starter text is written for it. Set where it applies to Statewide, or to the bill's own tiers, to get a starter bill." };
+    if (u === 4 && none) return { ok: true, id: "mm_u4_no_parking_minimums", leverRun: "f5_reach_statewide_hb2185", scenario: "missing_middle_benchmark", whatIf: true,
+      notes: [`This draft carries no population tiers, so the stored run shown is the statewide run at these settings: a what-if, not the official HB 2185 run, which applies the bill's own tiers. ${cities}`], narrower: true };
+    const run = none ? `mm_u${u}_market` : `mm_u${u}_required`;
     return { ok: true, id: `mm_u${u}_${none ? "no_parking_minimums" : "parking_minimums_kept"}`, leverRun: run, scenario: "missing_middle_benchmark",
-      notes: ["The stored run at these settings covers Philadelphia and Pittsburgh. This starter bill amends the Municipalities Planning Code, which is read as not reaching them (a question for counsel), so its own effect is lower; its own run is not stored, and its command is below. How much lower, from the stored runs:"], narrower: true };
+      notes: [`The stored run at these settings applies the permission in every municipality, as this draft does. ${cities}`], narrower: true };
   }
   return { ok: false, why: "The law package writes starter bills for ADU and missing-middle policies; this policy changes fees, parking or transit-area rules, which it does not write as a bill. The figures and the other documents for this policy are complete." };
 }
@@ -876,7 +948,7 @@ function reachGapBlocks(c: Ctx, blk: string, q: (ptr: string) => Seg[]): Block[]
   const g = c.v.geo;
   const rule = "under the model's reach rule (an excluded city's eligible lots are removed and nothing else changes; in the paired ADU runs, which exclude the same two cities, every other county is unchanged)";
   if (g.kind === "state") return [p("In the stored run, Philadelphia County (all of it the city of Philadelphia) adds ", ...q(`${blk}/counties/${PHILA}`), ", and Allegheny County, which contains Pittsburgh, adds ", ...q(`${blk}/counties/${ALLEGHENY}`),
-    `. Statewide, this draft's own effect is lower than the stored run's by at least the Philadelphia County homes and by at most those and Allegheny County's together, ${rule}. Medians do not subtract, so no single statewide figure for the draft is given.`)];
+    `. This draft and the stored run apply the permission to the same municipalities except the two cities, which the run covers and this draft is read as not reaching. So, ${rule}, this draft's own effect statewide is lower than the stored run's, by at least the Philadelphia County homes and by at most those and Allegheny County's together. Medians do not subtract, so no single statewide figure for the draft is given.`)];
   if (g.kind === "county") {
     if (g.id === PHILA) return [p("This draft does not reach this county (all of it is the city of Philadelphia): its own effect here is none, and the stored figure above does not apply to it.")];
     if (g.id === ALLEGHENY) return [p(`This county contains Pittsburgh, which this draft does not reach: its own effect here is lower than the stored figure above, by Pittsburgh's part, which no stored run gives on its own; the stored figure is an upper bound, ${rule}.`)];
@@ -913,8 +985,8 @@ export function draftLegislation(c: Ctx): Doc {
   const blk = `/blocks/${esc(pick.leverRun)}/${esc(pick.scenario)}`;
   const area = c.v.geo.kind === "state" ? `${blk}/state/added_five_year/typical` : c.v.geo.kind === "county" ? `${blk}/counties/${c.v.geo.id}` : `${blk}/districts/${c.v.geo.kind}/${c.v.geo.id}/added`;
   const q = (ptr: string): Seg[] => (c.r.has("lv", `${ptr}/q/1`) ? [c.r.n("lv", `${ptr}/q/1`), " homes (", I80, " range ", c.r.n("lv", `${ptr}/q/0`), " to ", c.r.n("lv", `${ptr}/q/2`), ")"] : [NA]);
-  blocks.push(p("Estimated effect over five years, typical economy, from stored run ", c.r.q("lv", `/runs/${esc(pick.leverRun)}/run_id`), ": ", ...c.name, " ", ...q(area), c.v.geo.kind === "state" ? "." : "; Pennsylvania ", ...(c.v.geo.kind === "state" ? [] : [...q(`${blk}/state/added_five_year/typical`), "."])));
-  for (const n of pick.notes) blocks.push(p(n));
+  blocks.push(p("Estimated effect over five years, typical economy, from stored run ", c.r.q("lv", `/runs/${esc(pick.leverRun)}/run_id`), pick.whatIf ? " (a what-if run, not the official one)" : "", ": ", ...c.name, " ", ...q(area), c.v.geo.kind === "state" ? "." : "; Pennsylvania ", ...(c.v.geo.kind === "state" ? [] : [...q(`${blk}/state/added_five_year/typical`), "."])));
+  for (const n of pick.notes) blocks.push(p(...bills(n)));
   if (pick.narrower) blocks.push(...reachGapBlocks(c, blk, q));
   blocks.push(p("This bill's own model command: ", c.r.q("bills", `${vb}/model_command`)));
   if (c.b.bills.mpc_snapshot) blocks.push(p(c.r.q("bills", "/mpc_snapshot/note")));

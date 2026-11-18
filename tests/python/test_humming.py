@@ -31,7 +31,7 @@ def test_make_humming_writes_every_output(made):
 
 def test_schema_is_stable(made):
     doc = json.loads((made / "humming.json").read_text())
-    assert set(doc) == {"description", "decision", "statuses", "criteria", "summary", "inputs", "inputs_notes", "scoring_basis", "scoring_v4", "e188"}
+    assert set(doc) == {"description", "decision", "statuses", "criteria", "summary", "inputs", "inputs_notes", "scoring_basis", "scoring_v4", "e188", "e196"}  # D-428: the Spokane note, reported, not gating
     assert set(doc["inputs_notes"]) <= set(doc["inputs"])
     assert doc["decision"] == "D-143" and set(doc["statuses"]) == STATUSES
     crits = doc["criteria"]

@@ -6917,8 +6917,19 @@
    "registered": "2026-11-10",
    "protocol": "validation/protocol_v2.json",
    "registration": "validation/registrations/e192_registration.json",
-   "decision": "pending",
-   "registration_sha256": "2211fa00b6b235690be312f16700d37b83708f490f465db523e739c5f970edca"
+   "decision": "keep",
+   "registration_sha256": "2211fa00b6b235690be312f16700d37b83708f490f465db523e739c5f970edca",
+   "before": {},
+   "after": {
+    "ADU threshold counties": 10,
+    "ADU 80% coverage": 0.8,
+    "ADU median log ratio": 0.0485,
+    "HB 2185 threshold counties": 10,
+    "HB 2185 80% coverage": 0.8,
+    "HB 2185 median log ratio": -0.0248
+   },
+   "note": "PASS: scored once on 2026-11-11 (validation/accuracy/e192/result.json); every gating component passed at both thresholds on the 10 Minnesota evidence counties. The Fits room step stays as frozen; the fail path (North Carolina) is not used. Recorded in the experiment log by D-428 (the row had been left pending).",
+   "closed": "2026-11-11"
   },
   {
    "id": "E-193",
@@ -6938,6 +6949,32 @@
    "registration_sha256": "33330fe814059cd6ce7b20cf9571235f8762af75ed89e7f9cfcc39bbb0bab2a9"
   },
   {
+   "id": "E-194",
+   "date": "2026-11-11",
+   "stage": "F5 Five Lenses: Market lens five-year balance (D-397)",
+   "title": "The Market lens's five-year balance as a stock-plus-flow measure, against later real rent growth in fresh counties",
+   "hypothesis": "Counties the measure marks short on homes (P10 above zero) show higher real rent growth afterwards than the other counties, in Washington, North Carolina and Michigan counties never used for the lens.",
+   "role": "test",
+   "change": "",
+   "decisions": "D-397, D-409",
+   "expected": "Shortage counties show higher real rent growth than the others; each group at least 10 counties.",
+   "rule": "shortage counties (P10 > 0) show higher real rent growth than the other counties: van Elteren test (Wilcoxon rank sums stratified by state, each stratum weighted 1/(N_s + 1); normal approximation with the tie correction), one-sided, p < 0.05; fewer than 10 counties in a group is INSUFFICIENT EVIDENCE (not passed). Fail path: the Market lens basis stays limited and the check stays not used; the failure is disclosed; any rebuild is registered fresh.",
+   "registered": "2026-11-11",
+   "protocol": "validation/protocol_v2.json",
+   "registration": "validation/registrations/e194_registration.json",
+   "registration_sha256": "cb1aab232d2214246174975765dce9dc2b3912f77c2289ae125d8bbb9e1cb3ac",
+   "before": {},
+   "after": {
+    "van Elteren z": -0.4952,
+    "one-sided p": 0.689757,
+    "shortage counties": 54,
+    "other counties": 106
+   },
+   "decision": "reject",
+   "note": "FAIL: scored once on 2026-11-11 (validation/accuracy/e194/result.json). Shortage counties did not show higher real rent growth (one-sided p above 0.05). The Market lens's five-year balance keeps its limited basis and is disclosed; nothing is retuned on this result.",
+   "closed": "2026-11-11"
+  },
+  {
    "id": "E-195",
    "date": "2026-11-14",
    "stage": "Freeze-5: Westmoreland partial-map flood share (D-405)",
@@ -6949,6 +6986,37 @@
    "decision": "accepted: golden fixtures move only in the Pennsylvania fixture's report-only figures (ADU 3,756 to 3,760; missing middle 5,654 to 5,658; parking 2,305 to 2,306; fees 7,333 to 7,334; documented-fee companion 1,594 to 1,595); with the list emptied the fixtures match except the model code hash.",
    "note": "Not tuned to any validation result; disclosed in the run's hazard method and notes.",
    "closed": "2026-11-14"
+  },
+  {
+   "id": "E-196",
+   "date": "2026-11-15",
+   "stage": "Freeze-5: the sealed Spokane case scored once (D-418)",
+   "title": "The sealed Spokane case (a tuning case) scored once against freeze-5: units in 2 to 4 unit buildings permitted in the City of Spokane, 2023 to 2025",
+   "hypothesis": "Freeze-5, run as of mid-2022 on pre-reform data, lands near the City of Spokane's count of homes in 2 to 4 unit buildings after its 2022 reform. Spokane is a tuning case (D-077), not a fresh case: a PASS would be published as a tuning-case pass, not blind evidence.",
+   "role": "test",
+   "change": "",
+   "decisions": "D-418, D-419, D-420, D-423, D-425",
+   "expected": "The fresh-case rule of D-083 on the three-year count (a directional score: the ranges are calibrated to five-year totals).",
+   "rule": "PASS only if all four hold (D-083 as amended 2026-10-16, applied by pipeline.retrocast.apply_fresh_rule): (1) |ln((actual + 1) / (median + 1))| is at most ln 2 (the median within a factor of 2); (2) the forecast's 80% interval score is strictly lower than each point benchmark's (the no-reform baseline median and the last-five-as-of-years average times three, each scored as a zero-width 80% range); (3) the actual's percentile in the forecast (PIT) lies in 0.1 to 0.9; (4) the 80% interval score is strictly lower than that of the model's full no-reform baseline 80% range on the same quantity and draws. Otherwise FAIL",
+   "registered": "2026-11-15",
+   "protocol": "validation/protocol_v2.json",
+   "registration": "validation/registrations/e196_registration.json",
+   "registration_sha256": "be95b5ae36f4a552ccd10bd6b1ebec64d92a8efe68b866bded73d61aa1c7bc73",
+   "before": {
+    "forecast median": 225,
+    "80% range": "106 to 700",
+    "no-reform median": 78
+   },
+   "after": {
+    "actual": 302,
+    "inside 80% range": true,
+    "inside 50% range": true,
+    "interval score (80%)": 594.0,
+    "no-reform range interval score": 537.0
+   },
+   "decision": "reject",
+   "note": "FAIL: scored once on 2026-11-17 (validation/accuracy/e196/result.json; forecast record validation/accuracy/e196/forecast.json). The actual, 302, fell inside both the 80% and 50% ranges, and the with-reform median (225) was closer to it than the no-reform median (78); but the with-reform 80% range scored 594 against the no-reform range's 537 because it was wider, so the fourth check failed. Production stays freeze-5 as tagged; nothing is retuned or rescored on Spokane; any rebuild of the missing-middle layer is registered fresh.",
+   "closed": "2026-11-17"
   }
  ]
 }
