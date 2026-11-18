@@ -31,6 +31,8 @@ What:   Rewrites the blocks between `<!-- gen:<name> start -->` and `<!-- gen:<n
           ma_e191            limit 66 (D-347): E-191, the missing-middle uptake refit, stopped at its development gate; the note
                              beside D-287 (also in overview_mm_sensitivity, the Policy Scenario Comparison and the calibration card's
                              missing_middle_uptake_refit), every figure from validation/accuracy/e191/dev_readings.json;
+          ma_e196            limit 99 (D-430): the Spokane tuning case scored once (E-196), as its registration's fail_path
+                             names, the same text as e196_disclosures (validation/accuracy/e196/result.json, forecast.json);
           ma_terms_limit     limit 67 (D-302, D-334): the Pennsylvania truth rows whose terms never cleared, removed by
                              D-334: each row's terms (paraphrased), its freeze-3 role, any Part C ruling on its county
                              (D-304, from validation/accuracy/partC_coverage_audit.json) and the removal's effect on the fit
@@ -982,7 +984,7 @@ def overview_fiscal(c: Ctx) -> str:
 
 # D-428: the Spokane tuning case, scored once against freeze-5 (E-196, D-418; validation/accuracy/e196/result.json and
 # forecast.json, never edited), published as it fell wherever its registration's fail_path names: the calibration card,
-# docs/DISCLOSURES.md and docs/WEAKNESSES.md (Model and Assumptions is another lane's file). Plain words, no codes.
+# docs/DISCLOSURES.md and docs/WEAKNESSES.md and, from D-430, Model and Assumptions limit 99. Plain words, no codes.
 E196_FILE = "validation/accuracy/e196/result.json"
 E196F_FILE = "validation/accuracy/e196/forecast.json"
 FREEZE5 = Lit("e196", "freeze-5")
@@ -1031,6 +1033,11 @@ def e196_disclosures(c: Ctx) -> str:
     return md(e196_segs(c) + [" Sources: ", Lit("ref", E196_FILE), " and ", Lit("ref", E196F_FILE), "."])
 
 
+def ma_e196(c: Ctx) -> str:
+    """D-430: the Spokane result in Model and Assumptions' limits, as the registration's fail_path names (limit 99)."""
+    return md(e196_segs(c) + [" Sources: ", Lit("ref", E196_FILE), " and ", Lit("ref", E196F_FILE), "."])
+
+
 def e196_weakness(c: Ctx) -> str:
     """No reform case scored once has passed: the two fresh cases (calibration card) and Spokane (E-196)."""
     _e196_ok(c)
@@ -1058,7 +1065,7 @@ def e196_weakness(c: Ctx) -> str:
 BLOCKS = {OVERVIEW: {**{name: run_id_block(src) for name, src in RUN_ID_BLOCKS.items()}, "overview_humming": overview_humming, "overview_range": overview_range, "overview_read": overview_read,
                      "overview_sobol": overview_sobol, "overview_mm_sensitivity": overview_mm_sensitivity, "overview_fiscal": overview_fiscal},
           MA: {"ma_retrocasts": ma_retrocasts, "ma_terms_limit": ma_terms_limit, "ma_builder_g0": ma_builder_g0, "ma_e188": ma_e188, "ma_d345": d345_ranges, "ma_e191": ma_e191,
-               "ma_reliability": ma_reliability, "ma_placebo_power": ma_placebo_power, "ma_parking_restated": ma_parking_restated},
+               "ma_reliability": ma_reliability, "ma_placebo_power": ma_placebo_power, "ma_parking_restated": ma_parking_restated, "ma_e196": ma_e196},
           PARTA: {"parta_terms": parta_terms},
           V2SPEC: {"v2_truth_terms": v2_truth_terms},
           F4REG: {"e188_registration": e188_registration}, F4IMP: {"e188_implementation": e188_implementation},

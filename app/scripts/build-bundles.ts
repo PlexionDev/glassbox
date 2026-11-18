@@ -416,10 +416,11 @@ export function lensesInterim(strip: { outcome: string; basis: string }[]): bool
   return strip.some((x) => x.basis !== "full" || x.outcome.startsWith("interim") || x.outcome === "not assessed");
 }
 
-/** D-360: how many counties' single-family-only zoning share is assumed (no sibling data: every lot treated as restricted). */
-export function zoningCounts(run: AnyRec): { assumed: number; of: number } | null {
+/** D-360: how many counties' single-family-only zoning share is assumed (no sibling data: every lot treated as restricted);
+ *  D-429: and how many borrow it from sibling places rather than measure it. */
+export function zoningCounts(run: AnyRec): { assumed: number; borrowed: number; of: number } | null {
   const rows = (run.zoning_single_family_only_share?.counties as AnyRec[] | undefined) ?? null;
-  return rows ? { assumed: rows.filter((c) => /no sibling/.test(String(c.basis))).length, of: rows.length } : null;
+  return rows ? { assumed: rows.filter((c) => /no sibling/.test(String(c.basis))).length, borrowed: rows.filter((c) => /^borrowed\b/.test(String(c.basis))).length, of: rows.length } : null;
 }
 
 export function buildAnswers(cfg: BundlesConfig, s: StateConfig, runs: Record<string, { run: AnyRec; json: string }>, created: string, districtsFolder: string | null, labels: LabelInputs): AnswersFile {
