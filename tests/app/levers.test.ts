@@ -164,7 +164,7 @@ test("accuracy: rows for the policy's kind of reform and, always, the two failed
 test("accuracy record (D-362): tuning cases apart from confirmatory ones, every check with its scored years, the post-freeze tests present", () => {
   const all = accuracyFor(acc, "missing_middle");
   const tuning = all.record.filter((r) => r.role === "tuning");
-  assert.deepEqual(tuning.map((r) => r.id).sort(), ["austin_home_2023", "ca_adu_2017", "houston_lot_size_2013", "mpls_2040_2019", "nh_adu_2017", "portland_rip_2020"]);
+  assert.deepEqual(tuning.map((r) => r.id).sort(), ["austin_home_2023", "ca_adu_2017", "houston_lot_size_2013", "mpls_2040_2019", "nh_adu_2017", "portland_rip_2020", "spokane_boca_2022"]); // D-428: Spokane, a tuning case scored once
   assert.ok(tuning.every((r) => !r.confirmatory), "a tuning case is never counted as a test");
   assert.deepEqual(all.tests.map((r) => r.id), ["E-188", "E-189", "E-191"]);
   assert.ok(all.record.every((r) => r.window.length > 0), "every check states the years it scored");

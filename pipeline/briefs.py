@@ -957,8 +957,10 @@ def limits_for(c: Ctx, spec: Spec, r: str, full: bool) -> list[list[Seg]]:
                     "optional plan or optional charter municipalities; the run includes those that are not cities or boroughs, and whether "
                     "the bill reaches them is also a question for counsel."])
     if spec.bill == "hb2185":
-        out.append(["The bill's population and density thresholds have no model parameter, so the run applies the bill in every "
-                    "municipality and overstates it in small, sparse ones."])
+        # D-428: freeze-5's official run applies section 602(d)'s tiers (--reach-population hb2185), so the old "no model
+        # parameter" sentence no longer held; what remains is the district-or-municipality reading of the density test.
+        out.append(["The run applies the bill's population and density tiers by whole municipality; a zoning district denser than "
+                    "its municipality is not seen (a question for counsel)."])
     if spec.block == "single_stair_scenario":
         b = "/single_stair_scenario/possible_additional_effect"
         out.append(["The result is the cost channel only. Site feasibility on small lots is a possible additional effect, evidence "
@@ -992,9 +994,13 @@ def limits_for(c: Ctx, spec: Spec, r: str, full: bool) -> list[list[Seg]]:
         out.append(["The transit-oriented rate's range rests mainly on Auckland's citywide upzoning (a strong market, not transit-specific) "
                     "and gives little weight to the null results from Los Angeles's transit incentives and Chicago; the effect ramps in "
                     "with no delay for entitlement or land prices, so the result likely leans high (Model and Assumptions ", Lit("ref", "limit 59"), ")."])
-    out.append(["Supply alone is not an affordability policy: the tool counts homes, not who can afford them. Local fiscal effects "
-                "are not estimated." if not full else "Supply alone is not an affordability policy: the tool counts homes, not who can afford "
-                "them. Local fiscal effects (tax revenue, school and service costs) are not estimated."])
+    # D-428: public budgets are estimated (the Public budgets panel and the district report; validation/fiscal), so the
+    # briefs no longer say they are not. The state line is revenue only; where a local net changes sign is not stored.
+    out.append(["Supply alone is not an affordability policy: the tool counts homes, not who can afford them. Public budgets are "
+                "estimated in the Public budgets panel." if not full else
+                "Supply alone is not an affordability policy: the tool counts homes, not who can afford them. Public budgets are "
+                "estimated in the Public budgets panel (assumed inputs, not checked against actual budgets); the state line counts "
+                "revenue only, and the share of new residents at which a local net changes sign is not reported."])
     return out
 
 
@@ -2671,6 +2677,82 @@ def load_json(path: Path) -> dict:
     return json.loads(path.read_text())
 
 
+_CODE = re.compile(r"\b[DE]-\d{2,3}[a-z]?\b")
+
+
+def no_codes(s: str) -> str:
+    """D-428: tools/brief_check.py no_codes (one rule, one place: the checker's), used for quoted strings in the briefs."""
+    from tools.brief_check import no_codes as nc
+    return nc(s)
+
+
+def _tidy(t: str, first: bool, last: bool) -> str:
+    """What removing a code leaves behind, inside one template string (never trimming the spaces next to a figure)."""
+    for _ in range(3):
+        t = re.sub(r"\(\s*(?:and)?\s*[,;:]*\s*\)", "", t)
+        t = re.sub(r"\(\s*[,;:]\s*", "(", t)
+        t = re.sub(r"\s*[,;]\s*\)", ")", t)
+        t = re.sub(r"\(\s+(?=\S)", "(", t)
+        t = re.sub(r"(?<=\S)\s+\)", ")", t)
+        t = re.sub(r",\s*,", ",", t)
+        t = re.sub(r";\s*;", ";", t)
+        t = re.sub(r"(?<=\S)\s+([,;:.])", r"\1", t)
+        if last:
+            t = re.sub(r"[,;:]+(?=\.|\Z)", "", t)
+        t = re.sub(r" {2,}", " ", t)
+    return re.sub(r"^\s*[:,;]\s*", "", t) if first else t
+
+
+def segs_without_codes(segs: list) -> list:
+    """D-428: a segment list without decision and experiment codes: reference literals that are codes are dropped, quoted
+    strings lose theirs (the checker accepts that form), and the template text around a removal is tidied."""
+    if not any((isinstance(x, Lit) and x.kind == "ref" and _CODE.fullmatch(x.text)) or (isinstance(x, Num) and x.rule in ("str", "str_plain") and _CODE.search(x.text)) for x in segs):
+        return segs
+    out: list = []
+    touched: set[int] = set()
+    for x in segs:
+        if isinstance(x, Lit) and x.kind == "ref" and _CODE.fullmatch(x.text):
+            if out and isinstance(out[-1], str):
+                out[-1] = re.sub(r"\b(?:see|of|in)\s+\Z", "", out[-1])  # "tested in <code> instead" reads "tested instead"
+                touched.add(len(out) - 1)
+            out.append("")  # a joint: the strings on both sides merge below
+            touched.add(len(out) - 1)
+            continue
+        if isinstance(x, Num) and x.rule in ("str", "str_plain") and _CODE.search(x.text):
+            x = Num(no_codes(x.text), x.src, x.path, x.rule, x.path2, x.dp, x.code)
+        out.append(x)
+    merged: list = []
+    flags: list[bool] = []
+    for i, x in enumerate(out):
+        if isinstance(x, str) and merged and isinstance(merged[-1], str):
+            merged[-1] += x
+            flags[-1] = flags[-1] or i in touched
+        else:
+            merged.append(x)
+            flags.append(i in touched)
+    res = [(_tidy(x, i == 0, i == len(merged) - 1) if isinstance(x, str) and f else x) for i, (x, f) in enumerate(zip(merged, flags))]
+    return [x for x in res if x != ""]
+
+
+def doc_without_codes(doc: "Doc") -> "Doc":
+    def blocks(bs):
+        out = []
+        for b in bs:
+            k = b[0]
+            if k in ("h2", "h3", "p"):
+                out.append((k, segs_without_codes(b[1]), *b[2:]))
+            elif k == "ul":
+                out.append((k, [segs_without_codes(i) for i in b[1]], *b[2:]))
+            elif k == "table":
+                out.append((k, [segs_without_codes(h) for h in b[1]], [[segs_without_codes(cell) for cell in r] for r in b[2]], *b[3:]))
+            elif k == "panel":
+                out.append((k, segs_without_codes(b[1]), blocks(b[2]), *b[3:]))
+            else:
+                out.append(b)
+        return out
+    return Doc(segs_without_codes(doc.title), doc.sources, doc.kind, blocks(doc.blocks))
+
+
 def render_all(load) -> tuple[dict[str, str], dict[str, Src]]:
     """Render every brief; `load(name, rel)` returns the data for a source. Returns {path: text} and the sources used."""
     out: dict[str, str] = {}
@@ -2688,6 +2770,7 @@ def render_all(load) -> tuple[dict[str, str], dict[str, Src]]:
             raise BriefError(f"{spec.id}: run file state does not match the brief spec")
         brief, full = build(spec, srcs, rels)
         for doc, stem in ((brief, "brief"), (full, "full")):
+            doc = doc_without_codes(doc)  # D-428: no decision or experiment codes in a brief
             where = f"{spec.id}/{stem}"
             out[f"{GEN}/{spec.id}/{stem}.html"] = render_html(doc, where)
             out[f"{GEN}/{spec.id}/{stem}.md"] = render_md(doc, where)

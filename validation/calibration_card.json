@@ -1227,7 +1227,7 @@
    "confirmation": "post-freeze test: registered before scoring and scored once on outcomes held out from development",
    "development": "development only: run on data already seen and stopped before registration; decides nothing"
   },
-  "description": "Every accuracy check on this card in one list: its role (tuning cases apart from confirmatory ones), the years it scored, whether the outcome fell inside the 80% range and the simple benchmark it was compared with where one is stored. Copied from the rows above, validation/revision1/frozen_episode_scores.json and the E-188, E-189 and E-191 result files.",
+  "description": "Every accuracy check on this card in one list: its role (tuning cases apart from confirmatory ones), the years it scored, whether the outcome fell inside the 80% range and the simple benchmark it was compared with where one is stored. Copied from the rows above, validation/revision1/frozen_episode_scores.json and the E-188, E-189, E-191 and E-196 result files.",
   "rows": [
    {
     "id": "ca_adu_2017",
@@ -1499,7 +1499,64 @@
      "refit_mean_wis_log": 0.7588
     },
     "source": "validation/accuracy/e191/dev_readings.json"
+   },
+   {
+    "id": "spokane_boca_2022",
+    "role": "tuning",
+    "kind": "tuning case, scored once against freeze-5 as pre-registered (not blind evidence)",
+    "scored_first": 2023,
+    "scored_last": 2025,
+    "inside_80pct": true,
+    "interval_score_80": 594.0,
+    "verdict": "FAIL",
+    "naive_benchmark": {
+     "what": "interval scores of the simple benchmarks scored with the case (pre-registered)",
+     "interval_score_80": {
+      "no_reform_baseline_median": 2240.0,
+      "last5_average_x_years": 2060.0,
+      "no_reform_baseline_distribution": 537.0
+     }
+    },
+    "source": "validation/accuracy/e196/result.json"
    }
+  ]
+ },
+ "tuning_case_scored_once": {
+  "decision": "D-418",
+  "experiment": "E-196",
+  "case": "spokane_boca_2022",
+  "role": "tuning case scored once (not blind evidence)",
+  "verdict": "FAIL",
+  "statement": "Spokane, a tuning case, was scored once against freeze-5 as pre-registered: homes in 2 to 4 unit buildings permitted in the City of Spokane in 2023 to 2025, forecast as of mid-2022 from data before its reform. The verdict is FAIL. The actual count, 302, fell inside both the 80% range (106 to 700) and the 50% range (150 to 354), and the with-reform median, 225, was closer to it than the no-reform median, 78. But the with-reform 80% range scored 594 against the no-reform range's 537 (lower is better): both held the actual, and the with-reform range was wider, so the last of the four checks in the pass rule failed. Spokane's earlier figures informed a production setting (how fast missing-middle building ramps up) before the case was sealed, so even a pass would not have been blind evidence. The score is directional: the ranges are set for five-year totals and the score reads three years. Production stays freeze-5 as tagged; nothing is retuned or rescored on Spokane, and any rebuild of the missing-middle layer is registered fresh and checked on unseen evidence.",
+  "forecast_80pct": {
+   "p10": 106,
+   "p50": 225,
+   "p90": 700
+  },
+  "forecast_50pct": {
+   "p25": 150,
+   "p75": 354
+  },
+  "no_reform_80pct": {
+   "p10": 15,
+   "p50": 78,
+   "p90": 552
+  },
+  "actual": 302,
+  "inside_80pct": true,
+  "inside_50pct": true,
+  "interval_score_80": 594.0,
+  "no_reform_range_interval_score_80": 537.0,
+  "checks": {
+   "abs_log_error_at_most": true,
+   "interval_score_beats_both_benchmarks": true,
+   "pit_inside": true,
+   "interval_score_beats_no_reform_distribution": false
+  },
+  "score_label": "directional: a city scored on 2023–2025, a sub-window of its five-year forecast; the ranges are calibrated to five-year totals, not to totals over these years, so the score shows direction and rough size only (D-102)",
+  "source": [
+   "validation/accuracy/e196/result.json",
+   "validation/accuracy/e196/forecast.json"
   ]
  }
 }

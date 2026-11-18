@@ -121,7 +121,12 @@ function carried(state: string, kind: string, id: string, s: Record<string, any>
       nm("parity_with_single_family", "missing_middle", "over", "Rules no stricter than for single-family homes: local rules are not model inputs, so where towns keep rules the parity test allows the estimate overstates.", "design_size")],
     planning_agency_review: [nm(id, "infrastructure_funds", "over", "Planning-agency review may require infrastructure improvements as a condition: not a model input, so where it applies the estimate overstates.", "utility")],
     proof_of_concurrency: [nm(id, "infrastructure_funds", "over", "Proof of infrastructure capacity before a permit: not a model input, so where capacity is short the estimate overstates.", "utility")],
-    population_thresholds: [nm(id, "missing_middle", "over", "Population and density thresholds need town-level inputs the model does not have, and the run applies the permission in every municipality: sparse municipalities below the thresholds are overstated.")],
+    // D-428: in Pennsylvania the official HB 2185 run applies section 602(d)'s tiers by whole municipality (--reach-population
+    // hb2185, freeze-5); a draft that carries them is run with that setting. New Hampshire has no such setting.
+    population_thresholds: state === "PA"
+      ? [row(id, "missing_middle", "option", "Section 602(d)'s population and density tiers, applied by whole municipality from census population and land area, as the official HB 2185 run applies them: --reach-population hb2185."),
+        nm("density_test_by_district", "missing_middle", "under", "The density test names a zoning district, but the run reads density over the whole municipality, so a district denser than its municipality is not seen and the estimate there reads low; whether it is a district or a municipal test is a question for counsel.")]
+      : [nm(id, "missing_middle", "over", "Population and density thresholds need town-level inputs the model does not have, and the run applies the permission in every municipality: sparse municipalities below the thresholds are overstated.")],
     administrative_approval: [nm(id, "permit_shot_clocks", PROCEDURE_BIAS(), PROCEDURE_TEXT("Administrative approval of a complying application", "middle-housing")),
       nm("no_hearing", "permit_shot_clocks", PROCEDURE_BIAS(), PROCEDURE_TEXT("No added meeting, hearing or board approval", "middle-housing"))],
     decision_deadline: [nm(id, "permit_shot_clocks", PROCEDURE_BIAS(), PROCEDURE_TEXT("The decision deadline", "middle-housing")),
@@ -142,7 +147,7 @@ function carried(state: string, kind: string, id: string, s: Record<string, any>
 }
 
 /** Row of a provision a setting turns off, or a source part not carried: the bias of leaving it out. */
-function omittedRow(kind: string, id: string, setting: string | null): LeverRow {
+function omittedRow(state: string, kind: string, id: string, setting: string | null): LeverRow {
   const off = { included: false as const, ...(setting ? { setting } : {}) };
   const m: Record<string, LeverRow> = {
     // ADU (Pennsylvania)
@@ -154,7 +159,11 @@ function omittedRow(kind: string, id: string, setting: string | null): LeverRow 
     // Missing middle
     planning_agency_review: row(id, "infrastructure_funds", "default", "Left out: the bill has no planning-agency review, as the run assumes."),
     proof_of_concurrency: row(id, "infrastructure_funds", "default", "Left out: the bill has no proof-of-concurrency step, as the run assumes."),
-    population_thresholds: row(id, "missing_middle", "default", "Left out: the permission applies wherever single-family homes are allowed, as the run applies it."),
+    // D-428: this draft's own run has no population tiers; in Pennsylvania the official HB 2185 run has them, so this draft is
+    // paired with the stored statewide what-if run, not the official one.
+    population_thresholds: state === "PA"
+      ? row(id, "missing_middle", "default", "Left out: the permission applies wherever single-family homes are allowed, as this draft's own run applies it (no population tiers). The official HB 2185 run applies section 602(d)'s tiers instead (--reach-population hb2185), so this draft's estimate is the statewide what-if run's, not the official run's.")
+      : row(id, "missing_middle", "default", "Left out: the permission applies wherever single-family homes are allowed, as the run applies it."),
     permitting_parity: nm(id, "missing_middle", "over", "Left out: towns may keep stricter permitting for these buildings; not a model input, so the estimate overstates.", "design_size"),
     reasonable_accommodations: nm(id, "missing_middle", "over", "Left out: no duty of reasonable accommodation; local rules are not model inputs, so the estimate overstates.", "design_size"),
     administrative_approval: nm(id, "permit_shot_clocks", "over", "Left out: towns may keep a hearing or board approval for these buildings; the missing-middle rate carries its reference places' by-right approval, so the estimate overstates.", "review_type"),
@@ -181,7 +190,7 @@ function omittedRow(kind: string, id: string, setting: string | null): LeverRow 
  *  structural rows (reach; the commercial building code for three or more homes). */
 export function leverRows(state: string, kind: string, carriedIds: string[], omitted: { provision: string; setting: string | null }[], s: Record<string, any>): LeverRow[] {
   const out = carriedIds.flatMap((id) => carried(state, kind, id, s));
-  for (const o of omitted) out.push(omittedRow(kind, o.provision, o.setting));
+  for (const o of omitted) out.push(omittedRow(state, kind, o.provision, o.setting));
   // D-228: the bias comes from the model's own limits (model-limits.json, kept equal to Model and Assumptions limit 3 by a test).
   if (kind === "missing_middle" && s.max_units >= 3) out.push(nm("building_code_threshold", "missing_middle", limitBias("missing_middle", "3"), "Buildings of three or more homes fall under the commercial building code, not the residential code; the bill does not change that, and the model's middle-housing cost is one benchmark with no separate cost step for them (Model and Assumptions, limit three), so the direction of the bias is not known."));
   return out;

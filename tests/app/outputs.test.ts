@@ -12,7 +12,7 @@ import { caveats, caveatSet, MIDDLE_SHORT } from "../../app/lib/results.ts";
 import { E191_NOTE } from "../../app/lib/scope.ts";
 import { BANNED, checkDoc, docCsvs, docHtml, figuresOf, ptrGet, segsText, type Seg } from "../../app/lib/outputs/doc.ts";
 import { chartImage, chartKey, keyLayout, ML, MR, textWidth, wrap, type ChartSpec, type Palette } from "../../app/lib/outputs/chart.ts";
-import { answerSegs, billFor, DOC_KINDS, generate, makeCtx, type DocKind, type OutView } from "../../app/lib/outputs/generate.ts";
+import { answerSegs, billFor, DOC_KINDS, generate, makeCtx, noCodes, type DocKind, type OutView } from "../../app/lib/outputs/generate.ts";
 import type { Geo, PolicyId } from "../../app/lib/workspace.ts";
 import { bundles, CSS, render, SAMPLES, SAMPLE_BILLS } from "../../app/scripts/build-outputs.ts";
 
@@ -101,10 +101,14 @@ test("draft legislation: the starter bill with the floor clause and the counsel 
   assert.ok(!billFor("hb2185", { homes_per_lot: 5 }).ok);
   assert.ok(!billFor("middle", {}).ok, "the benchmark's six homes per lot is not a template");
   assert.ok(!billFor("tod", {}).ok);
+  // D-428: HB 2185's own setting carries its population tiers (one draft, the official run); a statewide reach gives the
+  // statewide drafts at two to four homes, with and without parking minimums
+  assert.equal(billFor("hb2185", {}).ok, true);
+  assert.ok(!billFor("hb2185", { homes_per_lot: 3 }).ok, "the tiered draft is written at the bill's own settings only");
   for (const u of [2, 3, 4]) for (const park of ["none", "required"] as const) {
-    const pick = billFor("hb2185", { homes_per_lot: u, mm_parking: park });
+    const pick = billFor("hb2185", { homes_per_lot: u, mm_parking: park, reach_population: "statewide" });
     assert.ok(pick.ok);
-    const { d } = build(GEOS[0]!, "hb2185", "bill", { homes_per_lot: u, mm_parking: park });
+    const { d } = build(GEOS[0]!, "hb2185", "bill", { homes_per_lot: u, mm_parking: park, reach_population: "statewide" });
     const html = docHtml(d, CSS);
     assert.match(html, /Floor clause\. /);
     assert.match(html, /legislative counsel/);
@@ -283,7 +287,7 @@ test("the briefing memo keeps the answer, baseline, leans, limits and runs, and 
     assert.match(m, /Homes are Census building permits/, tag);
     const set = caveatSet(memo.c.choice, "typical", mm ? [E191_NOTE] : []);
     if (set) assert.ok(m.includes(set.short.replace(/\s+/g, " ")), `${tag}: short caveat`);
-    for (const lim of memo.c.choice?.limits ?? []) assert.ok(m.includes(lim.replace(/\s+/g, " ")), `${tag}: limit kept`);
+    for (const lim of memo.c.choice?.limits ?? []) assert.ok(m.includes(noCodes(lim).replace(/\s+/g, " ")), `${tag}: limit kept`);  // D-428: quoted without codes
     const runs = Object.keys(memo.c.b.ws.runs).filter((k) => k === "current" || k === memo.c.choice?.run);
     assert.ok(runs.length >= (memo.c.choice && memo.c.choice.run !== "current" ? 2 : 1), `${tag}: runs to check`);
     for (const k of runs) assert.ok(m.includes(memo.c.b.ws.runs[k]!.run_id), `${tag}: run ${k}`);
@@ -296,8 +300,13 @@ test("the briefing memo keeps the answer, baseline, leans, limits and runs, and 
     if (mm) {
       const full = caveatList(report.d);
       assert.ok(full.length >= 4, `${tag}: report caveats`);
-      assert.deepEqual(caveatList(memo.d), full, `${tag}: every caveat in full on the memo`);
       for (const k of ["headline_caution", "sensitivity_note", "alternative_estimate", "reach_note"] as const) if (memo.c.choice![k]) assert.ok(full.some((x) => x.includes(segsText([memo.c.r.q("ans", `/choices/${memo.c.ci}/${k}`)]))), `${tag}: ${k}`);
+      // D-428: the memo keeps one statewide missing-middle figure (the current run's): the readings that state other
+      // statewide figures (sensitivity note, held alternative) are in the report, and the memo says so
+      const kept = full.filter((x) => !["sensitivity_note", "alternative_estimate"].some((k) => memo.c.choice![k as "sensitivity_note"] && x === segsText([memo.c.r.q("ans", `/choices/${memo.c.ci}/${k}`)])));
+      const memoList = caveatList(memo.d);
+      assert.deepEqual(memoList.filter((x) => !/^Other readings of the missing-middle rate/.test(x)), kept, `${tag}: the memo's caveats are the report's less the other readings`);
+      if (memo.c.choice!.sensitivity_note || memo.c.choice!.alternative_estimate) assert.ok(memoList.some((x) => /^Other readings of the missing-middle rate, and what they would give, are in the district report/.test(x)), `${tag}: pointer to the other readings`);
     } else assert.doesNotMatch(m, /Caveats in full/, tag);
     // the pointer names the report, which carries each moved part
     const name = segsText(report.d.title);
@@ -313,12 +322,14 @@ test("the briefing memo keeps the answer, baseline, leans, limits and runs, and 
   }
 });
 
-test("the HB 2185 memo states the D-287 Census-basis sensitivity (D-371 review)", () => {
+test("the HB 2185 memo points to the Census-basis sensitivity, which the district report states (D-371 review; D-428)", () => {
   for (const geo of GEOS) {
-    const { c, d } = build(geo, "hb2185", "memo");
+    const { d } = build(geo, "hb2185", "memo");
     const m = flatText(docHtml(d, CSS));
-    assert.match(m, /Sensitivity \(D-287\)/, geo.kind);
-    assert.ok(d.blocks.some((b) => b.b === "list" && b.items.some((x) => segsText(x).includes(segsText([c.r.q("ans", `/choices/${c.ci}/sensitivity_note`)])))), geo.kind);
+    assert.match(m, /Other readings of the missing-middle rate, and what they would give, are in the district report/, geo.kind);
+    const { c, d: r } = build(geo, "hb2185", "report");
+    assert.match(flatText(docHtml(r, CSS)), /Sensitivity: blind tests/, geo.kind);
+    assert.ok(r.blocks.some((b) => b.b === "list" && b.items.some((x) => segsText(x).includes(segsText([c.r.q("ans", `/choices/${c.ci}/sensitivity_note`)])))), geo.kind);
   }
 });
 
@@ -327,7 +338,9 @@ test("the HB 2185 memo states the D-287 Census-basis sensitivity (D-371 review)"
 // at most 5,721 characters by this measure (SB 1346, page two nearly full), while a pre-cut memo with 5,752 printed at
 // three (tables and lists fill a page differently from prose). So this is a tripwire at the measured maximum, not a
 // proof: a memo that grows past it must be reprinted and its pages counted before the budget is raised.
-const MEMO_CHAR_BUDGET = 5725;
+// D-428: the memo's bill status line and labelled answer range added text; the five longest memos (SB 1346 in four
+// districts and Philadelphia County, up to 5,768 characters) were printed on 2026-11-17 and each is two pages.
+const MEMO_CHAR_BUDGET = 5775;
 test("every memo kind stays within the two-page text budget (tripwire for R16, D-371)", () => {
   const geos: Geo[] = [...GEOS, { kind: "county", id: "42101" }, { kind: "county", id: "42001" }, { kind: "house", id: "180" }, { kind: "senate", id: "003" }];
   const pols: PolicyId[] = ["hb2186", "sb1346", "hb2185", "hb2155", "adu", "middle", "parking", "tod", "fees", "fees_documented", "current"];

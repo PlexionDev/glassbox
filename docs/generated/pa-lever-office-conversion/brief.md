@@ -21,7 +21,7 @@ Five lenses: <span class="n" data-src="lens" data-path="/results/14/strip/0/labe
 
 - Homes from office conversion are a separate line: they are not new-construction permits and are never added to permit counts.
 - Covers downtown Pittsburgh only; Center City Philadelphia is no longer estimated (no source with cleared terms for its office stock and prices), nor are other downtowns.
-- Supply alone is not an affordability policy: the tool counts homes, not who can afford them. Local fiscal effects are not estimated.
+- Supply alone is not an affordability policy: the tool counts homes, not who can afford them. Public budgets are estimated in the Public budgets panel.
 
 Economic conditions: typical. The <span class="k" data-lit="def">10-year</span> Treasury is held at <span class="n" data-src="run" data-path="/treasury_10y_used/pct" data-rule="dp1">4.3</span>% (its <span class="n" data-src="run" data-path="/treasury_10y_used/year" data-rule="exact">2025</span> average) and construction costs grow at the pace of home values (a gap of <span class="n" data-src="run" data-path="/conditions/cost_to_value_drift_pct" data-rule="exact">0</span>% a year). The estimate compares policies under a chosen economy; it does not forecast the cycle.
 

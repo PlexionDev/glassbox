@@ -1192,6 +1192,15 @@ def markdown(doc: dict) -> str:
               f"{pc(f3['y1_5']['county'])} (years 1 to 5) and {pc(f3['y2_6']['county'])} (years 2 to 6); state {pc(f3['y1_5']['state'])} and "
               f"{pc(f3['y2_6']['state'])}, below the 70-90% band at state level (limit 71).", "",
               f"{e['ranges']['text']} ({e['ranges']['source']}; limit 72.)", ""]
+    t = doc.get("e196")
+    if t:
+        fr = t["forecast_80pct"]
+        o += ["### Spokane, a tuning case scored once against freeze-5 (reported, not gating)", "",
+              f"Verdict: **{t['verdict']}** (scored once on {t['years'][0]} to {t['years'][1]}; {t['source']}). The actual, {t['actual']:,}, fell inside "
+              f"the 80% range ({fr['p10']:,} to {fr['p90']:,}) and the 50% range, and the with-reform median ({fr['p50']:,}) was closer to it than the "
+              f"no-reform median ({t['no_reform_median']:,}); but the with-reform 80% range scored {t['interval_score_80']:,.0f} against the no-reform "
+              f"range's {t['no_reform_range_interval_score_80']:,.0f} because it was wider, so the pass rule's last check failed. A tuning case: it "
+              "sets no criterion's status and is not counted with the blind tests. No reform case scored once has passed (docs/WEAKNESSES.md, W20).", ""]
     c1 = c[0]
     o += ["## 1. Calibration", "", c1["target"] + ".", ""]
     safe = [r for r in c1["rows"] if r["source"] == SRC_ROLLING and r["horizon"] == "five-year total" and r["breakdown"] == "all"]
@@ -1520,6 +1529,21 @@ def e188_note() -> dict:
                      "and ranges are freeze-3's (D-345). The criteria above read freeze-3's committed back-tests")}
 
 
+def e196_note() -> dict:
+    """D-428: the Spokane tuning case scored once against freeze-5 (E-196), published as it fell; read from its result and
+    forecast records (never edited). Reported, not gating: a tuning case, so not blind evidence; it sets no status."""
+    r = _load("validation/accuracy/e196/result.json")
+    f = _load("validation/accuracy/e196/forecast.json")
+    rd = r["readings"]
+    return {"experiment": "E-196", "decision": "D-418", "gating": False, "case": r["case_id"], "role": "tuning case scored once",
+            "source": "validation/accuracy/e196/result.json", "verdict": rd["result"], "actual": rd["actual"],
+            "forecast_80pct": f["forecast_80pct"], "inside_80pct": rd["inside_80pct"], "inside_50pct": rd["inside_50pct"],
+            "no_reform_median": f["benchmarks"]["no_reform_baseline_median"]["value"],
+            "interval_score_80": rd["d083"]["interval_score_80"],
+            "no_reform_range_interval_score_80": rd["d083"]["distribution_benchmark_interval_scores_80"]["no_reform_baseline_distribution"],
+            "years": f["forecast_quantity"]["years"]}
+
+
 # Why an input hash changed without a humming rerun (P0 check; hashes refreshed on 2026-10-21, contents not inspected for it).
 INPUT_NOTES = {
     "validation/locked_test_set.json": ("e15eae72b651062137dcc5d8f29e4a1974ec9acf3fe4cf4e1549cedc30399238", "hash refreshed 2026-10-21 (P0b): the file was changed by the D-232 commits 4e40c2e4 and 8fafad87 after the last make humming; no scorecard number depends on the change (docs/EVAL-CONTRACT-CHECK.md finding 1)"),
@@ -1569,7 +1593,7 @@ def build() -> dict:
     fresh_scores = [f"validation/retrocasts/{c['id']}/score.json" for c in fresh["cases"] if (V / f"retrocasts/{c['id']}/score.json").exists()]  # D-281
     files = INPUTS + retro_q + fresh_scores + sorted(f"levers/{f}.yaml" for fs in P1_LEVERS.values() for f in fs)
     return {"description": "Humming criteria report (docs/TUNING-PROGRAM.md; D-143): each criterion met, not met (with the number and gap) or not yet measurable (with the reason).",
-            "decision": "D-143", "statuses": [MET, NOT_MET, NYM], "criteria": crits, "scoring_basis": BASIS_DISCLOSURE, "scoring_v4": scoring_v4(), "e188": e188_note(),
+            "decision": "D-143", "statuses": [MET, NOT_MET, NYM], "criteria": crits, "scoring_basis": BASIS_DISCLOSURE, "scoring_v4": scoring_v4(), "e188": e188_note(), "e196": e196_note(),
             "summary": {k: sum(c["status"] == k for c in crits) for k in (MET, NOT_MET, NYM)},
             "inputs": {f: _sha(f) for f in files},
             "inputs_notes": {f: n for f, (h, n) in INPUT_NOTES.items() if _sha(f) == h}}  # only while the hash is the one the note explains
