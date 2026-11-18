@@ -741,7 +741,9 @@ def r16_limits() -> Result:
     r = Result("R16", "Deliverable page/slide limits")
     deliverables = list((ROOT / "docs").glob("deliverables/*.pdf"))
     generated = sorted((ROOT / "docs/generated").rglob("*.pdf")) if (ROOT / "docs/generated").exists() else []
-    if not deliverables and not generated:
+    # D-426: the Overview and the comparison as make deliverable-pages prints them (11pt, one-inch margins)
+    printed = sorted((ROOT / "outputs/deliverables").glob("*.pdf")) if (ROOT / "outputs/deliverables").is_dir() else []
+    if not deliverables and not generated and not printed:
         r.status = "SKIP"
         r.details.append("no exported PDFs yet")
         return r
@@ -768,6 +770,18 @@ def r16_limits() -> Result:
             r.details.append(f"{len(generated)} generated PDFs within their page limits")
         for name, counts in sorted(unlimited.items()):
             r.details.append(f"{name}: no stated length, {min(counts)} to {max(counts)} pages")
+    if printed:
+        limits = CONFIG.get("deliverable_pdf_page_limits", {})
+        pages = _brief_check().pdf_pages
+        for pdf in printed:
+            if pdf.name not in limits:
+                r.fail(f"{pdf.relative_to(ROOT)}: no page limit configured for '{pdf.name}' (tools/rules/config.yaml)")
+                continue
+            n = pages(pdf)
+            if n > limits[pdf.name]:
+                r.fail(f"{pdf.relative_to(ROOT)}: {n} pages > {limits[pdf.name]}")
+            else:
+                r.details.append(f"{pdf.relative_to(ROOT)}: {n} of {limits[pdf.name]} pages")
     if deliverables:
         r.details.append(f"{len(deliverables)} deliverable PDFs: limits checked at submission (SUBMISSION_CHECKLIST)")
     return r

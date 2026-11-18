@@ -148,7 +148,8 @@ def test_sensitivity_note_is_beside_every_missing_middle_and_hb2185_result():
     assert note.replace(" (D-287)", "") in plain((ROOT / "docs/POLICY_SCENARIO_COMPARISON.md").read_text())
     hb = [ln for ln in plain((ROOT / "docs/POLICY_SCENARIO_COMPARISON.md").read_text()).splitlines() if ln.startswith("| HB 2185 |")]
     assert hb and all("Sensitivity: near 1,300" in ln for ln in hb)
-    assert note in plain((ROOT / "docs/MODEL_ASSUMPTIONS_OVERVIEW.md").read_text())
+    # D-426: the Overview's text carries no decision or experiment codes either (pipeline/doc_blocks.py without_codes)
+    assert note.replace(" (D-287)", "") in plain((ROOT / "docs/MODEL_ASSUMPTIONS_OVERVIEW.md").read_text())
     assert SENS[0].upper() + SENS[1:] in (ROOT / "docs/MODEL_AND_ASSUMPTIONS.md").read_text()
     rules = json.loads((ROOT / "app/display_rules.json").read_text())["confidence"]["validation"]["mechanisms"]
     assert rules["missing_middle"]["sensitivity_note"] == note

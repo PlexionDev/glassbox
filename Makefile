@@ -32,6 +32,7 @@
 #   make test-lenses  the Five Lenses package alone (packages/lenses: typecheck, tests, rules; part of make test; D-237)
 #   make briefs       one-page and full briefs (PA reforms, bills, levers; NH) from the committed run files -> docs/generated/ (D-170)
 #   make briefs-pdf   print the briefs and the output samples to PDF with a local Chromium (release build; PDFs are not committed)
+#   make deliverable-pages  print the Overview and the Policy Scenario Comparison honestly (11pt, one-inch margins) and check their page limits
 #   make briefs-runs  remake the runs behind the briefs (about 15 min) and refresh docs/generated/runs/, then make briefs
 #   make scoring-v4   D-324 rolling-origin back-test, origins 2005-2020, horizon years 1-5 and 2-6 -> validation/scoring_v4/ (about 4 min)
 #   make humming      the eight "humming" criteria from committed validation outputs -> validation/humming.json, docs/HUMMING.md (D-143)
@@ -71,7 +72,7 @@
 #                     (D-362); make test checks it
 # No API keys are needed for any target.
 
-.PHONY: bills-bundle lenses-runs lenses-f5 lenses-release-check dashboard-data lever-grid bill-combos hero-baselines fiscal-bundles state-bundles accuracy-bundle outputs-samples regeneration-record outputs asof-fresh prereg-fresh prereg-fresh-stage prereg-fresh-publish prereg-fresh-status prereg-fresh-dry-run bandwidth bulk-archives setup data data-live test test-law test-lenses lenses citation-check trap-citations law-data law-starter law-starter-nh law-loopholes law-preflight law-loopholes-nh law-reach law-health law-replicate law-repull law-diff app all rules-check validate final-accuracy freeze-regenerate freeze-regenerate-dry-run clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming eval-breakdowns noworse-proposal briefs briefs-runs briefs-pdf turbo-t1 turbo-t2 turbo-t3 turbo-t3b turbo-t4 lenses-publish lenses-validate lenses-all-states eval-recompute eval-forecasts parta scoring-v4 e188-score e188-development e189-score e189-dry-run sbom fiscal-data fiscal
+.PHONY: bills-bundle lenses-runs lenses-f5 lenses-release-check dashboard-data lever-grid bill-combos hero-baselines fiscal-bundles state-bundles accuracy-bundle outputs-samples regeneration-record outputs asof-fresh prereg-fresh prereg-fresh-stage prereg-fresh-publish prereg-fresh-status prereg-fresh-dry-run bandwidth bulk-archives setup data data-live test test-law test-lenses lenses citation-check trap-citations law-data law-starter law-starter-nh law-loopholes law-preflight law-loopholes-nh law-reach law-health law-replicate law-repull law-diff app all rules-check validate final-accuracy freeze-regenerate freeze-regenerate-dry-run clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming eval-breakdowns noworse-proposal briefs briefs-runs briefs-pdf deliverable-pages turbo-t1 turbo-t2 turbo-t3 turbo-t3b turbo-t4 lenses-publish lenses-validate lenses-all-states eval-recompute eval-forecasts parta scoring-v4 e188-score e188-development e189-score e189-dry-run sbom fiscal-data fiscal
 
 # Optional local settings (never committed); nothing in them is required.
 -include .env
@@ -464,6 +465,13 @@ briefs:
 briefs-pdf:
 	uv run --frozen python -m pipeline.briefs
 	uv run --frozen python tools/brief_check.py
+	$(MAKE) deliverable-pages
+
+# Page check for the two page-limited submission documents (D-426): prints the Model & Assumptions Overview and the
+# Policy Scenario Comparison with the same local Chromium (US Letter, one-inch margins, 11pt single-spaced body text)
+# to outputs/deliverables/ and fails if the Overview is over 25 pages or the comparison over 4 (R16 reads the PDFs too).
+deliverable-pages:
+	uv run --frozen python -m pipeline.deliverable_pages
 
 # Fiscal effects by level of government (W8a, D-354): fiscal-data downloads the open inputs through the source guard and
 # builds validation/fiscal/inputs_<fips>.json from them and the published full runs (make briefs-runs; other states'

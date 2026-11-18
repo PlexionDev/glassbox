@@ -135,6 +135,10 @@ generated_pdf_page_limits: {"brief.pdf": 1, "full.pdf": 10, "comparison.pdf": 4}
 # briefing memo is "One to two pages for staff" (app/lib/outputs/generate.ts DOC_KINDS); the outputs page states no
 # length for the other kinds, so they are listed with null (page count reported, no limit).
 generated_outputs_pdf_page_limits: {"memo.pdf": 2, "report.pdf": null, "summary.pdf": null, "paper.pdf": null, "bill.pdf": null, "data.pdf": null}
+# R16 (D-426): the two page-limited submission documents, printed by make deliverable-pages (pipeline/deliverable_pages.py)
+# to outputs/deliverables/ at 11pt, single-spaced, one-inch margins on US Letter: the Model & Assumptions Overview (at
+# most 25 pages) and the Policy Scenario Comparison (at most 4), from docs/CHALLENGE_SPEC.md "Deliverables".
+deliverable_pdf_page_limits: {"overview.pdf": 25, "comparison.pdf": 4}
 
 # Paths never scanned (generated / vendored).
 skip_dirs: [".git", "node_modules", ".venv", "data/raw", "data/processed", "outputs", ".pytest_cache", "dist", "build", "out"]
