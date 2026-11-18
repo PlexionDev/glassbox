@@ -30,8 +30,9 @@ const cite = (f: DisplayFiguresFile, id: string) => { const x = f.figures[id]!; 
 
 /**
  * The project's lower estimates for a missing-middle result (statewide only): the Census-basis uptake rate (untested on
- * unseen cases, and it ran low on four of the five cases checked) and the held re-tuned rate (run on the benchmark, so
- * beside a bill it is context). Null where none applies.
+ * unseen cases, and it ran low on four of the five cases checked; worked out on the earlier model version) and the held
+ * re-tuned rate (run on the benchmark, so beside a bill it is context; rerun on the current model version, D-431). Each
+ * note says which model version its figure is on. Null where none applies.
  */
 export function lowerEstimates(f: DisplayFiguresFile | null, state: "PA" | "NH", policy: string): LowerEstimate[] | null {
   if (!f) return null;
@@ -40,9 +41,9 @@ export function lowerEstimates(f: DisplayFiguresFile | null, state: "PA" | "NH",
   if (!census || !retuned || !f.figures[census] || !f.figures[retuned]) return null;
   return [
     { label: "With a Census-basis uptake rate", text: `near ${f.figures[census]!.text}`, cite: cite(f, census),
-      note: "untested on unseen cases; it ran low on most of the cases checked" },
+      note: "worked out on the earlier model version and not rerun on the current one; untested on unseen cases; it ran low on most of the cases checked" },
     { label: "With the rate re-tuned to measured city outcomes", text: `about ${f.figures[retuned]!.text}`, cite: cite(f, retuned),
-      note: policy === "hb2185" ? "held, not adopted; run on the missing-middle benchmark, not on this bill, so it is context here" : "held, not adopted" },
+      note: policy === "hb2185" ? "held, not adopted; rerun on the current model version; run on the missing-middle benchmark, not on this bill, so it is context here" : "held, not adopted; rerun on the current model version" },
   ];
 }
 

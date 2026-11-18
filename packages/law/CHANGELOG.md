@@ -13,6 +13,7 @@ The law package has its own version, independent of the forecasting model (LAW-M
 
 ## Unreleased
 
+- The held E-074 alternative estimate (D-431) is the rerun at the current model code: about one thousand four hundred homes for Pennsylvania and one hundred and seventy for New Hampshire (`model-limits.json` `alternative_estimate`), stated as on the current model version. Model code and `cli/run.ts` unchanged.
 - Starter-bill variants for the dashboard (D-352): `cli.ts starter-variants [--out <file>] [--check <file>]` writes every
   Pennsylvania starter bill the dashboard's levers can express (the ADU bill at its defaults; the missing-middle bill at
   2, 3 and 4 homes per building, with and without the no-parking-minimums provision) as one data document, from the

@@ -1774,7 +1774,8 @@ def accuracy_problems(root: Path) -> tuple[list[str], int]:
 
 # --------------------------------------------------------------------------- display figures (R14 extension, D-360)
 DISPLAY_FIGURES = "app/public/bundles/display_figures.json"
-DISPLAY_FIGURE_SOURCES = ("validation/revision1/sensitivity.json", "validation/experiments/e074/posthoc.json", "validation/accuracy/e188_result.json")
+DISPLAY_FIGURE_SOURCES = ("validation/revision1/sensitivity.json", "validation/experiments/e074/rerun/run_42.json",  # D-431: E-074 rerun
+                          "validation/experiments/e074/rerun/run_33.json", "validation/accuracy/e188_result.json")
 
 
 def display_figures_problems(root: Path) -> tuple[list[str], int]:

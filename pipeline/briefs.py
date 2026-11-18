@@ -124,7 +124,10 @@ K1 = "validation/evidence/k01_output_response.json"  # D-224: the long-run liter
 # retrocast (calibration card) and the E-108c power figures anchored to their files.
 CARD = "validation/calibration_card.json"
 POWER = "validation/experiments/e108c/power.json"
-E074 = "validation/experiments/e074/posthoc.json"  # D-228: the held re-tune's alternative estimate
+# D-228: the held re-tune's alternative estimate; D-431: rerun unchanged at the current model code (pipeline/e074_rerun.py), one
+# run file per state (the run fields the documents read), anchored at the missing-middle benchmark's five-year P50
+E074 = {"42": "validation/experiments/e074/rerun/run_42.json", "33": "validation/experiments/e074/rerun/run_33.json"}
+E074_P50 = "/scenarios/1/increment_vs_baseline/five_year_total/p50"
 REV1 = "validation/revision1/sensitivity.json"  # D-287: the Census-basis sensitivity (revision candidate 1, not adopted)
 E191 = "validation/accuracy/e191/dev_readings.json"  # D-347: the E-191 refit, stopped at its development gate (beside D-287)
 MA_DOC = ROOT / "docs/MODEL_AND_ASSUMPTIONS.md"
@@ -1206,41 +1209,44 @@ def reach_uncertain_share(c: Ctx, short: bool = False) -> list[Seg]:
 
 
 def mm_alternative_cell(c: Ctx) -> list[Seg]:
-    """D-228: the alternative estimate in a bill row of the comparison's table (R16): the same figure and label, fewer words."""
+    """D-228: the alternative estimate in a bill row of the comparison's table (R16): the same figure and label, fewer words.
+    D-431: on the current model version; the Census-basis figure beside it is from an earlier one."""
     return ["Alternative estimate (", Lit("ref", "E-074"), ", held, not adopted): about ",
-            c.n("e074", "/production_what_if_missing_middle_p10_p50_p90/PA_a1/1", "sig2"), " homes, the benchmark re-tuned to city "
-            "outcomes, not this bill's figure; no odds shown."]
+            c.n("e074pa", E074_P50, "sig2"), " homes on the current model version (the Census-basis figure is from an earlier one), "
+            "the benchmark re-tuned to city outcomes, not this bill's figure; no odds shown."]
 
 
 def mm_alternative_row(c: Ctx) -> list[Seg]:
     """D-228 in the comparison's ranking-table row (R16, trimmed for D-287): both states' alternative estimates, fewer words."""
-    p = "/production_what_if_missing_middle_p10_p50_p90/"
     return ["Alternative estimate (", Lit("ref", "E-074"), ", held, not adopted): re-tuned to measured city outcomes, the benchmark's "
-            "central estimate for Pennsylvania would be about ", c.n("e074", p + "PA_a1/1", "sig2"), " homes (New Hampshire: about ",
-            c.n("e074", p + "NH_a1/1", "sig2"), "); context, not a bill's figure. No odds are shown."]
+            "central estimate for Pennsylvania would be about ", c.n("e074pa", E074_P50, "sig2"), " homes (New Hampshire: about ",
+            c.n("e074nh", E074_P50, "sig2"), ") on the current model version (the Census-basis figures are from an earlier one); "
+            "context, not a bill's figure. No odds are shown."]
 
 
 def mm_alternative(c: Ctx, with_nh: bool = False) -> list[Seg]:
     """D-228 (Paul, 2026-10-19, C1): the held E-074 re-tune's missing-middle central estimate, labelled as an alternative
-    estimate not adopted (validation/experiments/e074/posthoc.json); Pennsylvania, and New Hampshire beside it where the
-    row shows both states. Two significant figures on every surface (briefs, app, law package)."""
-    p = "/production_what_if_missing_middle_p10_p50_p90/"
-    nh = [" (New Hampshire: about ", c.n("e074", p + "NH_a1/1", "sig2"), ")"] if with_nh else []
+    estimate not adopted; Pennsylvania, and New Hampshire beside it where the row shows both states. Two significant figures
+    on every surface (briefs, app, law package). D-431: rerun on the current model version (validation/experiments/e074/rerun);
+    the Census-basis figures shown beside it were worked out on an earlier one, and the text says which is which."""
+    nh = [" (New Hampshire: about ", c.n("e074nh", E074_P50, "sig2"), ")"] if with_nh else []
     return ["Alternative estimate (", Lit("ref", "E-074"), ", held, not adopted): with the missing-middle rate re-tuned to the "
             "measured city outcomes, the missing-middle benchmark's central estimate for Pennsylvania would be about ",
-            c.n("e074", p + "PA_a1/1", "sig2"), " homes", *nh, ". It was run on the benchmark, not on any bill; beside a bill it is "
+            c.n("e074pa", E074_P50, "sig2"), " homes", *nh, ", rerun on the current model version (the Census-basis figures were "
+            "worked out on an earlier one). It was run on the benchmark, not on any bill; beside a bill it is "
             "context, not that bill's own figure. No odds are shown for missing-middle results."]
 
 
-E074_STATE = {"42": ("PA_a1", "Pennsylvania"), "33": ("NH_a1", "New Hampshire")}
+E074_STATE = {"42": "Pennsylvania", "33": "New Hampshire"}
 
 
-def mm_alternative_plain(posthoc: dict, fips: str) -> str:
-    """D-228 (C1): the alternative-estimate line as plain text for the app, per state (validation/experiments/e074/posthoc.json)."""
-    key, name = E074_STATE[fips]
-    v = posthoc["production_what_if_missing_middle_p10_p50_p90"][key][1]
+def mm_alternative_plain(run: dict, fips: str) -> str:
+    """D-228 (C1): the alternative-estimate line as plain text for the app, per state, from that state's rerun file
+    (E074[fips], D-431: the current model version; the Census-basis figure beside it is from an earlier one)."""
+    v = pointer_get(run, E074_P50)
     return (f"Alternative estimate (E-074, held, not adopted): with the missing-middle rate re-tuned to the measured city outcomes, "
-            f"the missing-middle benchmark's central estimate for {name} would be about {fmt_sig(v, 2)} homes. It was run on the benchmark, not "
+            f"the missing-middle benchmark's central estimate for {E074_STATE[fips]} would be about {fmt_sig(v, 2)} homes, rerun on the "
+            f"current model version (the Census-basis figure was worked out on an earlier one). It was run on the benchmark, not "
             f"on any bill; beside a bill it is context, not that bill's own figure. No odds are shown for missing-middle results.")
 
 
@@ -2156,7 +2162,7 @@ COMBOS_CHECKS = "validation/combos/checks.json"  # D-367 combined bills, D-369: 
 PSC_RELS = {"run": f"{RUNS}/pa.json", "nh": f"{RUNS}/nh.json", "hb2186": f"{RUNS}/pa_hb2186.json", "sb1346": f"{RUNS}/pa_sb1346.json",
             "hb2185": f"{RUNS}/pa_hb2185.json", "bill_hb2186": "bills/definitions/hb2186.json", "bill_sb1346": "bills/definitions/sb1346.json",
             "bill_hb2185": "bills/definitions/hb2185.json", "bill_hb2155": "bills/definitions/hb2155.json", "cycle": CYCLE, "dur": DUR,
-            "card": CARD, "power": POWER, "k1": K1, "e166": E166, "e074": E074, "reach": REACH, "med": MED, "rev1": REV1,
+            "card": CARD, "power": POWER, "k1": K1, "e166": E166, "e074pa": E074["42"], "e074nh": E074["33"], "reach": REACH, "med": MED, "rev1": REV1,
             "e191": E191, "combos": COMBOS_CHECKS,
             # D-426: the Spokane result (E-196, scored once) in "What the Tool Cannot Say"
             "e196": "validation/accuracy/e196/result.json", "e196f": "validation/accuracy/e196/forecast.json"}
@@ -2661,7 +2667,8 @@ def source_rels(spec: Spec) -> dict[str, str]:
     if spec.scenario == "missing_middle_benchmark":
         rels["card"] = CARD
         rels["power"] = POWER
-        rels["e074"] = E074
+        rels["e074pa"] = E074["42"]
+        rels["e074nh"] = E074["33"]
         rels["rev1"] = REV1
     return rels
 
