@@ -850,6 +850,10 @@ def check_tree(root: Path) -> tuple[list[str], dict]:
     problems += dfp
     stats["numbers"] += dfn
     stats["files"] += 1 if dfn else 0
+    scp, scn = scorecard_problems(root)
+    problems += scp
+    stats["numbers"] += scn
+    stats["files"] += 1 if scn else 0
     sp, snum, sfiles = state_panel_problems(root)
     problems += sp
     stats["numbers"] += snum
@@ -1780,6 +1784,167 @@ def display_figures_problems(root: Path) -> tuple[list[str], int]:
         if err:
             probs.append(f"{DISPLAY_FIGURES}: {fid}: {err}")
         n += 1
+    return probs, n
+
+
+# --------------------------------------------------------------------------- test record (R14 extension, D-427)
+SCORECARD = "app/public/bundles/scorecard.json"
+ROOT_DIR = Path(__file__).resolve().parent.parent  # the repository, for the Rules Gate config when a test tree has none
+# never a source or a listed file of the test record (sealed or locked; see the lane rules and the sealed guards)
+SCORECARD_SEALED = ("validation/retrocasts", "validation/locked_test_set.json", "validation/sealed_county_years.json",
+                    "validation/fresh_adu", "validation/final_accuracy.json", "data/")
+_SC_MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+              "November", "December")
+
+
+def _copy_patterns(root: Path) -> list:
+    """The Rules Gate's R19 banned-copy patterns, read from tools/rules/config.yaml as tools/rules_check.py reads them
+    (banned_copy_patterns case-insensitive, banned_copy_case_sensitive as written): one list for both checks."""
+    import yaml
+    cfg = yaml.safe_load((root / "tools/rules/config.yaml").read_text())
+    return ([re.compile(x, re.IGNORECASE) for x in cfg["banned_copy_patterns"]]
+            + [re.compile(x) for x in cfg.get("banned_copy_case_sensitive", [])])
+
+
+def scorecard_result(raw) -> str:
+    """The result word shown for a stored verdict (app/lib/scorecard.ts resultOf)."""
+    if raw is True:
+        return "Pass"
+    if raw is False:
+        return "Fail"
+    s = str(raw if raw is not None else "").strip().lower()
+    if s.startswith("pass"):
+        return "Pass"
+    if s.startswith("fail"):
+        return "Fail"
+    if s.startswith("insufficient evidence") or s.startswith("too few"):
+        return "Not enough evidence"
+    raise ValueError(f"no result word for {raw!r}")
+
+
+def scorecard_date(raw) -> str:
+    """The first calendar date in a stored string, in words (app/lib/scorecard.ts dateText)."""
+    m = re.search(r"(\d{4})-(\d{2})-(\d{2})", str(raw))
+    if not m:
+        raise ValueError(f"no date in {raw!r}")
+    return f"{_SC_MONTHS[int(m.group(2)) - 1]} {int(m.group(3))}, {m.group(1)}"
+
+
+def scorecard_problems(root: Path) -> tuple[list[str], int]:
+    """The test record page (app/scripts/build-scorecard.ts, D-427): every source a committed validation record with the
+    recorded SHA-256 and never a sealed path; every result word, figure, date and fingerprint equal to the value at its
+    pointer under its rule; the copy (names, questions, takeaways, labels) free of digits, dashes, internal codes and
+    banned words, so every number on the page is an anchor; every listed file present. Returns (problems, numbers)."""
+    path = root / SCORECARD
+    if not path.is_file():
+        return [], 0
+    doc = json.loads(path.read_text())
+    probs: list[str] = []
+    docs: dict = {}
+    banned = _copy_patterns(ROOT_DIR if not (root / "tools/rules/config.yaml").is_file() else root)
+    sealed = lambda rel: any(rel == s or rel.startswith(s.rstrip("/") + "/") for s in SCORECARD_SEALED)  # noqa: E731
+    for key, src in (doc.get("sources") or {}).items():
+        rel = src.get("path", "")
+        f = root / rel
+        if not rel.startswith("validation/") or sealed(rel) or not f.is_file():
+            probs.append(f"{SCORECARD}: source {key} ({rel!r}) is not a committed, unsealed validation record")
+            continue
+        raw = f.read_bytes()
+        if hashlib.sha256(raw).hexdigest() != src.get("sha256"):
+            probs.append(f"{SCORECARD}: source {rel} SHA-256 differs (rebuild with node app/scripts/build-scorecard.ts)")
+            continue
+        docs[key] = json.loads(raw)
+
+    def get(where: str, a: dict):
+        if a.get("src") not in docs:
+            probs.append(f"{SCORECARD}: {where} cites an unchecked source {a.get('src')!r}")
+            return None, False
+        try:
+            return pointer_get(docs[a["src"]], a["ptr"]), True
+        except (KeyError, IndexError):
+            probs.append(f"{SCORECARD}: {where}: pointer {a['ptr']} not found")
+            return None, False
+
+    def copy_ok(where: str, text: str) -> None:
+        body = re.sub(r"\{\d+\}", "", text or "")
+        # the names of the range kinds ("80% range", "50% range") are labels, as everywhere in the app, not figures
+        if re.search(r"\d", re.sub(r"\b(80|50)% ranges?\b", "", body)):
+            probs.append(f"{SCORECARD}: {where}: copy carries a figure that is not an anchor: {text!r}")
+        if re.search(r"[\u2013\u2014]", body) or re.search(r"\b[DE]-\d", body) or any(rx.search(body) for rx in banned):
+            probs.append(f"{SCORECARD}: {where}: dash, internal code or banned word in {text!r}")
+
+    n = 0
+    for t in doc.get("tests") or []:
+        k = t.get("key", "?")
+        for fld in ("name", "asked", "takeaway", "caveat", "fixed_note", "read_note"):
+            if t.get(fld) is not None:
+                copy_ok(f"{k} {fld}", t[fld])
+        res = t.get("result")
+        if t.get("status") == "scored" and not res:
+            probs.append(f"{SCORECARD}: {k}: a scored test without a result")
+        if t.get("status") == "waiting" and res:
+            probs.append(f"{SCORECARD}: {k}: a waiting test carries a result")
+        if res:
+            v, ok = get(f"{k} result", res)
+            if ok:
+                try:
+                    want = scorecard_result(v)
+                except ValueError as e:
+                    want = str(e)
+                if v != res.get("raw") or res.get("text") != want:
+                    probs.append(f"{SCORECARD}: {k}: result {res.get('text')!r} is not the record's ({v!r})")
+        for fld in ("fixed", "read"):
+            a = t.get(fld)
+            if not a:
+                if t.get("status") == "scored" and not t.get(f"{fld}_note"):
+                    probs.append(f"{SCORECARD}: {k}: no {fld} date and no note")
+                continue
+            v, ok = get(f"{k} {fld}", a)
+            if ok:
+                try:
+                    good = v == a.get("raw") and a.get("text") == scorecard_date(v)
+                except ValueError:
+                    good = False
+                if not good:
+                    probs.append(f"{SCORECARD}: {k}: {fld} date {a.get('text')!r} is not the record's ({v!r})")
+        fp = t.get("fingerprint")
+        if fp:
+            v, ok = get(f"{k} fingerprint", fp)
+            if ok and not (isinstance(v, str) and v == fp.get("raw") and len(fp.get("text", "")) >= 8 and v.startswith(fp["text"])):
+                probs.append(f"{SCORECARD}: {k}: fingerprint {fp.get('text')!r} is not a prefix of the record's")
+        for g in (t.get("figures") or []) + ([t["explain"]] if t.get("explain") else []):
+            copy_ok(f"{k} figure label", g.get("label", ""))
+            copy_ok(f"{k} figure template", g.get("template", ""))
+            for i, part in enumerate(g.get("parts") or []):
+                where = f"{k} {g.get('label')!r} part {i}"
+                v, ok = get(where, part)
+                if not ok:
+                    continue
+                rule, text = part.get("rule"), part.get("text", "")
+                if rule == "year":
+                    err = None if isinstance(v, int) and not isinstance(v, bool) and text == str(v) else f"text {text!r} != year {v!r}"
+                elif rule == "bool":
+                    err = None if isinstance(v, bool) and text == ("Yes" if v else "No") else f"text {text!r} != {v!r}"
+                elif rule == "quote":
+                    err = None if isinstance(v, str) and re.search(r"\d", text) and text in v else f"{text!r} is not quoted from {v!r}"
+                elif rule in ("int", "pct", "dp2"):
+                    err = check_rule(rule, text, v, pointer=part["ptr"], dp=int(part.get("dp", 0)))
+                else:
+                    err = f"unknown rule {rule!r}"
+                if err:
+                    probs.append(f"{SCORECARD}: {where}: {err}")
+                n += 1
+        for fl in t.get("files") or []:
+            rel = fl.get("path", "")
+            if sealed(rel) or not (root / rel).is_file():
+                probs.append(f"{SCORECARD}: {k}: listed file {rel!r} is missing or sealed")
+    fc = doc.get("fresh_cases")
+    if fc:
+        copy_ok("fresh_cases", fc.get("text", ""))
+        for key in fc.get("keys") or []:
+            t = next((x for x in doc.get("tests") or [] if x.get("key") == key), None)
+            if not t or not t.get("result") or t["result"].get("text") != fc.get("result"):
+                probs.append(f"{SCORECARD}: fresh_cases: {key} does not carry the stated result {fc.get('result')!r}")
     return probs, n
 
 

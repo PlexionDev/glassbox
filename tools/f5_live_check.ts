@@ -27,7 +27,7 @@ const STATES_ANSWER = [["PA", ["hb2186", "sb1346", "hb2185", "hb2155", "middle",
 const WS = [["PA", ["current", "hb2186", "sb1346", "hb2185", "hb2155", "middle", "tod", "fees"]], ["NH", ["current", "adu", "middle"]]] as const;
 const GEOS = ["state", "county:42003", "county:42101", "county:42053", "house:057", "senate:012", "municipality:4200300724"];
 export const PAGES: string[] = [
-  "/", "/compare/", "/chamber/", "/map/", "/states/", "/outputs/",
+  "/", "/compare/", "/chamber/", "/map/", "/states/", "/outputs/", "/scorecard/",
   ...STATES_ANSWER.flatMap(([st, cs]) => cs.map((c) => `/?state=${st}&choice=${c}`)),
   ...STATES_ANSWER.map(([st]) => `/chamber/?state=${st}`), ...STATES_ANSWER.map(([st]) => `/map/?state=${st}`), ...STATES_ANSWER.map(([st]) => `/compare/?state=${st}`),
   ...WS.flatMap(([st, ps]) => ps.map((p) => `/workspace/?state=${st}&policy=${p}`)),

@@ -6,6 +6,9 @@
  * Every figure is read as stored (lib/results.ts, lib/accuracy.ts, lib/levers.ts); a missing one says "not available".
  * Figures under changed settings are marked "your assumptions"; parts that exist for official settings only say so.
  */
+import { useEffect, useState } from "react";
+import { fetchReader } from "../../../lib/loader.ts";
+import { parseScorecard, tally, type ScorecardFile } from "../../../lib/scorecard.ts";
 import { ECONOMY_LABEL, type AnswersFile, type Choice, type Economy } from "../../../lib/answers.ts";
 import { MECHANISM, MECHANISM_LABEL, ROLE_LABEL, accuracyFor, caseName, type AccuracyFile, type AccuracyRow } from "../../../lib/accuracy.ts";
 import { plainCodes } from "../../../lib/plain.ts";
@@ -16,6 +19,19 @@ import { BandChart, RangeRows, Tornado } from "./Charts.tsx";
 import { PanelSources } from "./Sources.tsx";
 import { FunnelStages, LensStrip } from "./Funnel.tsx";
 import type { FunnelViewPick, LensPick } from "../../../lib/funnel.ts";
+
+const scoreReader = fetchReader(`${import.meta.env.BASE_URL}bundles`);
+/** D-427: the test record's counts (bundles/scorecard.json), so this panel and the test record page say the same. */
+function useScorecard(): ScorecardFile | null {
+  const [f, setF] = useState<ScorecardFile | null>(null);
+  useEffect(() => { scoreReader.json("scorecard.json").then((x) => setF(parseScorecard(x))).catch(() => setF(null)); }, []);
+  return f;
+}
+function recordLine(f: ScorecardFile | null): string {
+  if (!f) return "Every test written down in advance and scored once, passes and fails alike, is on the";
+  const n = tally(f);
+  return `All ${n.scored} tests written down in advance and scored once so far (${n.Pass} passed, ${n.Fail} failed, ${n["Not enough evidence"]} gave not enough evidence), and ${n.waiting} waiting for data, are on the`;
+}
 
 export interface CompareSide { label: string; q: Q | null; src: string; kind: ResultKind; note?: string }
 
@@ -40,6 +56,7 @@ export function Results({ answers, choice, policyLabel, kind, forecast, w, econo
   const polY = series(forecast?.withPolicyByYear ?? null);
   const mech = choice ? MECHANISM[choice.scenario] ?? null : null;
   const acc = accuracyFor(accuracy, mech);
+  const record = useScorecard();
   const types = choice?.separate_lines.filter((s) => s.in_headline) ?? [];
   const steps = choice?.math.steps.filter((s) => !/\[object Object\]/.test(s.value)) ?? [];
   return (
@@ -122,7 +139,7 @@ export function Results({ answers, choice, policyLabel, kind, forecast, w, econo
 
       <section className="ws-res-block" aria-labelledby="ws-ra">
         <h3 id="ws-ra" className="ws-h3">How well tested is this kind of result?</h3>
-        {mech && <p className="ws-sub">Past reforms of this kind ({MECHANISM_LABEL[mech]}), re-run with only the data available before them; then the two blind tests, forecast before the outcome was seen.</p>}
+        {mech && <p className="ws-sub">Past reforms of this kind ({MECHANISM_LABEL[mech]}), re-run with only the data available before them; then the blind tests, forecast before the outcome was seen. These are some of the tests on the test record page.</p>}
         {acc.rows.length > 0 && <RangeRows ownScale title="Past reforms: the 80% range against what happened" rows={acc.rows.map((r) => ({ label: `${caseName(r.id)}: ${r.verdict}`, q: r.forecast ? [r.forecast.p10, r.forecast.p50, r.forecast.p90] : null, mark: r.actual, markLabel: "actual", src: `${accuracy.source.path}#${r.ptr}`, cls: r.inside ? "ws-acc-in" : "ws-acc-out" }))} />}
         {acc.none && <p className="ws-na">{acc.none}</p>}
         {!mech && <p className="ws-na">Choose a policy to see the tests for its kind of reform.</p>}
@@ -142,6 +159,7 @@ export function Results({ answers, choice, policyLabel, kind, forecast, w, econo
           {mech === "adu" && acc.notes.locked_adu?.result ? <li>Held-back ADU check, scored once: {plainCodes(String(acc.notes.locked_adu.result))}.</li> : null}
           {acc.notes.register_v2 ? <li>Six more past reforms held out and scored once: {String(acc.notes.register_v2.inside_80pct)} of {String(acc.notes.register_v2.scored)} inside their 80% range; {plainCodes(String(acc.notes.register_v2.label))}.</li> : null}
         </ul>
+        <p className="ws-note" data-acc="record">{recordLine(record)} <a href={`${import.meta.env.BASE_URL}scorecard/`}>test record</a> page.</p>
       </section>
       <PanelSources panel="results" lines={[
         choice ? `Policy: bundles/${answers.state_abbr.toLowerCase()}/answers.json, choice ${choice.id} (run ${answers.runs[choice.run]?.run_id ?? ""}); trace: its math.steps; sensitivity: its assumptions; lenses: its lenses (docs/generated/runs lens results)` : null,
