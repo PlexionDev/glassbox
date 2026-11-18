@@ -23,6 +23,7 @@
  * Run:  node app/scripts/build-state-panels.ts [--only KS,OK]   (after build-bundles.ts --run and the law runs below)
  *       Law run (Kansas SB 418 and HB 2088, D-375): node cli/run.ts --state 20 --economy typical --lot-size-cap ks_sb418 --approval-clock ks_sb418_hb2088 --out-dir outputs/app-runs/ks-law
  */
+import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -74,7 +75,7 @@ export function zoningNote(z: { own: number; sibling: number; assumed: number; o
   if (z.sibling) return `Zoning is borrowed, not measured, in ${z.sibling === z.of ? "every county of" : "most of"} ${name}: the single-family-only share comes from same-state sibling places, with the errors seen when zoning is borrowed as its range. No county's share is set to one.`;
   return `Zoning is measured from each county's own open layer in ${name}; no county's share is set to one.`;
 }
-export const RULE = "Lot data mode: full when at least half of the state's counties have eligible lots measured from open parcel counts, thin when fewer (win plan N4). Zoning is a separate input: where it is assumed, the label says so.";
+export const RULE = "Lot data mode: full when at least half of the state's counties have eligible lots measured from open parcel counts, thin when fewer. Zoning is a separate input: where it is assumed, the label says so.";
 
 const sha = (s: string) => createHash("sha256").update(s).digest("hex");
 export function at(doc: J, ptr: string): J {
@@ -98,8 +99,53 @@ export function plain(s: string): string {
   return s.replace(/(\d)\s*[\u2013\u2014]\s*(\d)/g, "$1 to $2").replace(/\s*[\u2013\u2014]\s*/g, ", ");
 }
 
-export function dataPanel(run: J, def: StateDef, ledger: J, catalog: J[], register: J[]): J[] {
+/** The state's full county list: the committed 2024 Census Gazetteer county file (every county, fitted or not). */
+export const GAZETTEER = "data/sample/census_gazetteer_counties/2024_Gaz_counties_national.zip";
+export function gazetteerCounties(fips: string, text?: string): { geoid: string; name: string }[] {
+  const t = text ?? (() => {
+    const r = spawnSync("unzip", ["-p", join(ROOT, GAZETTEER)], { encoding: "utf8", maxBuffer: 64 << 20 });
+    if (r.status !== 0) throw new Error(`could not read ${GAZETTEER}: ${r.stderr}`);
+    return r.stdout;
+  })();
+  return t.split(/\r?\n/).slice(1).map((l) => l.split("\t").map((x) => x.trim())).filter((c) => c[1]?.startsWith(fips) && c[1].length === 5).map((c) => ({ geoid: c[1]!, name: c[3]! }));
+}
+/**
+ * D-432: what a county count on screen counts. The model fits the counties with a full permit history in its fit
+ * window; the state may have more. state: the Gazetteer's count; fitted: the run's baseline counties; the rest are named
+ * with the reason they are not fitted (a year missing from their permit history, or no rows in the permit files).
+ */
+export interface CountyCoverage { state: number; fitted: number; missing_year: string[]; no_permit_rows: string[]; source: string }
+export function countyCoverage(run: J, all: { geoid: string; name: string }[]): CountyCoverage {
+  const fitted = (run.baseline.counties as J[]).map((c) => String(c.geoid));
+  const excluded = run.excluded_counties as J[];
+  const inRun = new Set([...fitted, ...excluded.map((c) => String(c.geoid))]);
+  if (all.length && !fitted.every((g) => all.some((c) => c.geoid === g))) throw new Error("a fitted county is not in the Gazetteer");
+  return { state: all.length || inRun.size, fitted: fitted.length, missing_year: excluded.map((c) => String(c.name)),
+    no_permit_rows: all.filter((c) => !inRun.has(c.geoid)).map((c) => c.name), source: GAZETTEER };
+}
+const names = (xs: string[]) => xs.length <= 2 ? xs.join(" and ") : `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}`;
+/** Why the counties the model does not fit are left out, in plain words ("" when it fits every county). */
+export function notFittedText(cc: CountyCoverage): string {
+  const parts = [
+    cc.missing_year.length ? `${names(cc.missing_year)} ${cc.missing_year.length === 1 ? "has" : "have"} a year missing from ${cc.missing_year.length === 1 ? "its" : "their"} permit history in the years the model is fitted to` : "",
+    cc.no_permit_rows.length ? `${names(cc.no_permit_rows)} ${cc.no_permit_rows.length === 1 ? "has" : "have"} no rows in the Census county permit files the model reads` : "",
+  ].filter(Boolean);
+  return parts.join("; ");
+}
+/** "n of the 102 counties the model fits" (or "n of Kansas's 105 counties" when it fits them all), then what the rest are. */
+export function ofCounties(n: number, cc: CountyCoverage, name: string): string {
+  return cc.fitted === cc.state ? `${n} of ${name}'s ${cc.state} counties` : `${n} of the ${cc.fitted} counties the model fits`;
+}
+export function coverageSentence(cc: CountyCoverage, name: string): string {
+  if (cc.fitted === cc.state) return `The model fits all ${cc.state}.`;
+  const rest = cc.state - cc.fitted;
+  return `${name} has ${cc.state} counties; ${rest === 1 ? "one is" : `${rest} are`} not fitted: ${notFittedText(cc)}.`;
+}
+
+export function dataPanel(run: J, def: StateDef, ledger: J, catalog: J[], register: J[], cc?: CountyCoverage): J[] {
   const nCounties = (run.baseline.counties as J[]).length;
+  const cov = cc ?? countyCoverage(run, []);
+  if ((run.eligible_lots.counties as J[]).length !== cov.fitted) throw new Error(`${def.abbr}: the eligible-lot table does not cover exactly the fitted counties`);
   const lots = count(run, "/eligible_lots/counties", "basis", ["parcel count"]);
   const lotsNat = count(run, "/eligible_lots/counties", "basis", ["national estimate"]);
   const room = count(run, "/eligible_lots/counties", "lot_room_basis", ["county parcel lot areas"]);
@@ -124,19 +170,20 @@ export function dataPanel(run: J, def: StateDef, ledger: J, catalog: J[], regist
   return [
     { id: "permits", input: "Building permits by county (the outcome measure and the current-law path)",
       available: "Census Building Permits Survey, county files 2000 to 2025 (public domain), every county.",
-      used: `Fitted for ${nCounties} counties.`, counts: { fitted: { n: nCounties, of: nCounties + excluded.length, ptr: "/baseline/counties", field: "", values: [] } },
-      missing: excluded.length ? `${excluded.length} ${excluded.length === 1 ? "county has" : "counties have"} a missing year in the fit window (${excluded.join(", ")}).` : "None.",
-      filled: excluded.length ? "not filled" : "measured",
-      how: excluded.length ? "Left out of the path and of every scenario, so the state totals leave out their permits (stated beside the totals)." : "Measured for every county." },
+      used: cov.fitted === cov.state ? `Fitted for all ${cov.state} of ${def.name}'s counties.` : `Fitted for ${nCounties} of ${def.name}'s ${cov.state} counties.`,
+      counts: { fitted: { n: nCounties, of: nCounties + excluded.length, ptr: "/baseline/counties", field: "", values: [] } },
+      missing: cov.fitted === cov.state ? "None." : `${cov.state - cov.fitted} ${cov.state - cov.fitted === 1 ? "county is" : "counties are"} not fitted: ${notFittedText(cov)}.`,
+      filled: cov.fitted === cov.state ? "measured" : "not filled",
+      how: cov.fitted === cov.state ? "Measured for every county." : "Left out of the path and of every scenario, so the state totals leave out their permits (stated beside the totals)." },
     { id: "eligible_lots", input: "Eligible single-family lots",
       available: usable.some((c) => c.data_type === "parcels") ? `Open statewide parcel layer: ${usable.filter((c) => c.data_type === "parcels").map((c) => c.title).join("; ")}.` : "No open parcel layer for the state (see the state's own data below).",
-      used: `${lots.n} of ${lots.of} counties measured from open parcel counts; ${lotsNat.n} from the national estimate.`, counts: { measured: lots, borrowed: lotsNat },
+      used: `${ofCounties(lots.n, cov, def.name)} measured from open parcel counts; ${lotsNat.n} from the national estimate.`, counts: { measured: lots, borrowed: lotsNat },
       missing: lotsNat.n ? `Parcel counts for ${lotsNat.n} ${lotsNat.n === 1 ? "county" : "counties"}.` : "None.",
       filled: filled(lots.n, lotsNat.n, 0),
       how: lotsNat.n ? "Borrowed: Census ACS detached homes times a ratio validated on parcel counts in other states, with that class's observed errors as the range (wider than a measured count)." : "Measured from parcel counts." },
     { id: "lot_room", input: "Room on the lot (share of lots of about 5,000 sq ft or more)",
       available: room.n ? "County parcel lot areas." : "No county lot areas.",
-      used: `${room.n} of ${room.of} counties from their own lot areas.`, counts: { measured: room },
+      used: `${ofCounties(room.n, cov, def.name)} from their own lot areas.`, counts: { measured: room },
       missing: room.of - room.n ? `Lot areas for ${room.of - room.n} counties.` : "None.", filled: filled(room.n, room.of - room.n, 0),
       how: room.of - room.n ? "Borrowed: a model of lot room from density and housing age, fitted on counties with parcel data in other states." : "Measured." },
     { id: "zoning", input: "Share of single-family land zoned for single-family homes only (missing middle)",
@@ -144,7 +191,7 @@ export function dataPanel(run: J, def: StateDef, ledger: J, catalog: J[], regist
       used: zOwn.n ? `${zOwn.n} counties from their own open layer.` : zSib.n ? `${zSib.n} counties drawn from same-state sibling places.` : "None.",
       counts: { measured: zOwn, borrowed: zSib, assumed: zNone },
       missing: zOwn.n === zRows.length ? "None." : `A county zoning layer for ${zRows.length - zOwn.n} counties.`, filled: filled(zOwn.n, zSib.n, zNone.n),
-      how: zNone.n ? "Assumed: with no sibling zoning data in the state, every single-family lot is treated as restricted (the model's documented fallback, D-045), which is the upper end for what the reform can change." : zSib.n ? "Borrowed from same-state sibling places, with the errors seen when zoning is borrowed (Pennsylvania and Washington tuning places) as the range; low confidence." : "Measured." },
+      how: zNone.n ? "Assumed: with no sibling zoning data in the state, every single-family lot is treated as restricted (the model's documented fallback), which is the upper end for what the reform can change." : zSib.n ? "Borrowed from same-state sibling places, with the errors seen when zoning is borrowed (Pennsylvania and Washington tuning places) as the range; low confidence." : "Measured." },
     { id: "fees", input: "Local development fees",
       available: feesMissing ? "No documented local fee schedules in the repository for this state's towns." : "Documented local fee schedules.",
       used: "The contest fee benchmark ($50,000 per home cut by half) needs no local data; the documented-fee companion " + (feesMissing ? "is not estimated." : "is estimated."),
@@ -166,7 +213,7 @@ export function dataPanel(run: J, def: StateDef, ledger: J, catalog: J[], regist
       filled: laws.length || aduLaw ? "measured" : "not filled",
       how: laws.length || aduLaw ? "Each law's effect comes from its own stored run, on the same simulated futures as the path; a law with no stored run shows no effect figure." : "Not filled: the path is the state's permit trend through 2025 and carries the laws in force in those years only implicitly." },
     { id: "demand", input: "Demand (jobs, labour force, vacancy, households)", available: "BLS QCEW and LAUS, Census ACS and population estimates (public domain), every county.",
-      used: `${demand} counties.`, missing: "None.", filled: "measured", how: "Measured for every county the run fits." },
+      used: cov.fitted === cov.state ? `All ${demand} counties.` : `The ${demand} counties the model fits.`, missing: "None.", filled: "measured", how: "Measured for every county the run fits." },
     { id: "prices", input: "Home values, rents, property tax and insurance", available: "FHFA house price index, Census ACS values, rents and taxes paid, Treasury FIO insurance (public domain).",
       used: `${tax.length} counties with a value gap; each county's property tax rate is partly pooled with the state's (weight on its own rate stored per county).`,
       missing: "None at county level.", filled: "measured", how: "Measured; within-county land prices are not modelled (a stated limit)." },
@@ -178,7 +225,7 @@ export function dataPanel(run: J, def: StateDef, ledger: J, catalog: J[], regist
       available: `Ledger tier ${ledger.overall_tier} (parcels ${ledger.parcels_tier}, zoning ${ledger.zoning_tier}, land use ${ledger.land_use_tier}); usable: ${usable.map((c) => c.id).join(", ") || "none"}.`,
       used: usable.some((c) => c.data_type === "parcels") && lots.n ? "Parcel counts (eligible lots)." : "None: national data only.",
       missing: [pending.length ? `terms not clear, left out: ${pending.map((c) => c.id).join(", ")}` : "", restricted.length ? `restricted, refused: ${restricted.map((c) => c.id).join(", ")}` : ""].filter(Boolean).join("; ") || "None listed.",
-      filled: usable.some((c) => c.data_type === "parcels") && lots.n ? "measured" : "not filled", how: "A source whose terms are not clearly open stays out (D-334); the national stack fills its place." },
+      filled: usable.some((c) => c.data_type === "parcels") && lots.n ? "measured" : "not filled", how: "A source whose terms are not clearly open stays out; the national stack fills its place." },
   ].map((r) => ({ ...r, ...Object.fromEntries(["available", "used", "missing", "how"].map((k) => [k, plain(String((r as J)[k]))])) }));
 }
 function state(catalog: J[], abbr: string): J[] { return catalog.filter((c) => String(c.id).startsWith(`${abbr}-`)); }
@@ -230,8 +277,9 @@ function lawLines(def: StateDef, runs: Record<string, { doc: J }>, answers: J, r
   return out;
 }
 
-export function buildPanel(def: StateDef, runs: Record<string, { doc: J; path: string; sha256: string }>, answers: J, ledger: J, catalog: J[], register: J[]): J {
+export function buildPanel(def: StateDef, runs: Record<string, { doc: J; path: string; sha256: string }>, answers: J, ledger: J, catalog: J[], register: J[], all?: { geoid: string; name: string }[]): J {
   const current = runs.current!.doc;
+  const cc = countyCoverage(current, all ?? gazetteerCounties(def.fips));
   const lots = count(current, "/eligible_lots/counties", "basis", ["parcel count"]);
   const mode = lots.n >= FULL_DATA_SHARE * lots.of ? "full" : "thin";
   const laws = lawLines(def, runs, answers, register, current);
@@ -245,6 +293,9 @@ export function buildPanel(def: StateDef, runs: Record<string, { doc: J; path: s
     runs: Object.fromEntries(Object.entries(runs).map(([k, r]) => [k, { path: r.path, run_id: r.doc.run_id, sha256: r.sha256, model_code_sha256: r.doc.reproduce.model_code_sha256, command: r.doc.reproduce.command }])),
     // D-360: "full" (the lot rule) is not full data where zoning is assumed; the label says what is measured and what is not.
     data_mode: { mode, label: mode === "full" ? (zoningAssumed ? "Lots measured, zoning assumed" : "Full data") : "Thin data", rule: RULE, measured_lots: lots,
+      // D-432: what the count counts, in plain words (the fitted counties, not the state's full county count)
+      counted: `${ofCounties(lots.n, cc, def.name)} ${lots.n === 1 ? "has" : "have"} eligible lots measured from open parcel counts. ${coverageSentence(cc, def.name)}`,
+      counties: cc,
       confidence: mode === "thin" ? "Low confidence for every lot-based scenario: lots, lot room and zoning are borrowed or assumed (labelled in the data panel)."
         : zoningAssumed ? "Lot counts are measured for most counties, but zoning is assumed, not measured (the single-family-only share is set to one), parking minimums use Pennsylvania judgment values, and uptake is borrowed from other places (each labelled in the data panel). Parcel counts also include lots that cannot be built on (no slope, wetland or flood test)."
         : "Lot inputs measured for most counties; uptake is still borrowed from other places (labelled)." },
@@ -252,8 +303,8 @@ export function buildPanel(def: StateDef, runs: Record<string, { doc: J; path: s
     baseline: baselinePanel(current, "current"),
     laws: laws.length ? laws : [],
     laws_note: laws.length ? "Laws enacted before the last permit year are already in the permit history the path is fitted to; later laws are their own lines." : `No state housing law for ${def.name} is in the statute register, so no law line is shown. The path is the state's permit trend through 2025 and carries the laws in force in those years only implicitly.`,
-    data_panel: dataPanel(current, def, ledger, catalog, register),
-    ranges_note: `Thin-data mode widens ranges only through the model's existing mechanisms: borrowed eligible lots carry the observed errors of the national estimate (wider than a measured count), and ${zoningAssumed ? "assumed zoning (the share set to one) carries no error at all, so it adds no width; borrowed zoning, where used, carries the borrowing errors" : "borrowed zoning carries the borrowing errors"}. The current-law path's range comes from the same back-test errors in every state; data thinness does not widen it (that would be a model change, not made: the model is frozen, D-348).`,
+    data_panel: dataPanel(current, def, ledger, catalog, register, cc),
+    ranges_note: `Thin-data mode widens ranges only through the model's existing mechanisms: borrowed eligible lots carry the observed errors of the national estimate (wider than a measured count), and ${zoningAssumed ? "assumed zoning (the share set to one) carries no error at all, so it adds no width; borrowed zoning, where used, carries the borrowing errors" : "borrowed zoning carries the borrowing errors"}. The current-law path's range comes from the same back-test errors in every state; data thinness does not widen it (that would be a model change, not made: the model is frozen).`,
   };
 }
 

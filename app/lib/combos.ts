@@ -1,12 +1,12 @@
 /**
- * Combined pending bills (D-367; win plan W7, N2): the reader for app/public/bundles/pa/combos.json, built by
+ * Combined pending bills (D-367): the reader for app/public/bundles/pa/combos.json, built by
  * app/scripts/build-combos.ts from the bills' own stored runs (cli/bill-package.ts).
  *
  * What: for every combination of two or more Pennsylvania bills and each economy, each bill's effect alone, the bills
  *       combined (one lot ledger: a lot is counted once), and the interaction (combined minus the sum of the alone
  *       effects, draw by draw, with its own range); SB 1346's 14-day clock as its own line; county figures (typical
  *       economy). Every figure is a cite { run, ptr, q }: q is P10, P50, P90 found at JSON Pointer ptr of that run file
- *       (a bill's run) or of the combinations' results file (outputs/combos/results.json), checked by the Rules Gate.
+ *       (a bill's run) or of the combinations' results file (validation/combos/results.json, committed; D-432), checked by the Rules Gate.
  *       The plain-language explanation is built here from the combination's bills and its figures; template text holds
  *       no digit.
  * Inputs/outputs: plain JSON values; no I/O.
@@ -43,7 +43,8 @@ export interface CombosFile {
   model_code_sha256: string;
   draws: number;
   runs: Record<string, { run_id: string; command: string; sha256: string; lever_official_run: string }>;
-  results: { path: string; sha256: string | null };
+  /** D-432: the committed results file (validation/combos/results.json), its SHA-256, size and model code. */
+  results: { path: string; sha256: string | null; bytes?: number; model_code_sha256?: string };
   bills: Record<ComboBill, { label: string; scenario: string; reach: string }>;
   combos: Combo[];
 }

@@ -2684,7 +2684,8 @@ def load_json(path: Path) -> dict:
     return json.loads(path.read_text())
 
 
-_CODE = re.compile(r"\b[DE]-\d{2,3}[a-z]?\b")
+_CODE = re.compile(r"\b[DE]-\d{2,3}[a-z]?\b|\bwin plan\b|\b[NWK]\d{1,2}[a-z]?\b|\bPhase [A-Z]\b")  # D-432: planning references too (tools/brief_check.py PLANNING)
+_REF = re.compile(r"\b[DE]-\d{2,3}[a-z]?\b")
 
 
 def no_codes(s: str) -> str:
@@ -2713,12 +2714,12 @@ def _tidy(t: str, first: bool, last: bool) -> str:
 def segs_without_codes(segs: list) -> list:
     """D-428: a segment list without decision and experiment codes: reference literals that are codes are dropped, quoted
     strings lose theirs (the checker accepts that form), and the template text around a removal is tidied."""
-    if not any((isinstance(x, Lit) and x.kind == "ref" and _CODE.fullmatch(x.text)) or (isinstance(x, Num) and x.rule in ("str", "str_plain") and _CODE.search(x.text)) for x in segs):
+    if not any((isinstance(x, Lit) and x.kind == "ref" and _REF.fullmatch(x.text)) or (isinstance(x, Num) and x.rule in ("str", "str_plain") and _CODE.search(x.text)) for x in segs):
         return segs
     out: list = []
     touched: set[int] = set()
     for x in segs:
-        if isinstance(x, Lit) and x.kind == "ref" and _CODE.fullmatch(x.text):
+        if isinstance(x, Lit) and x.kind == "ref" and _REF.fullmatch(x.text):
             if out and isinstance(out[-1], str):
                 out[-1] = re.sub(r"\b(?:see|of|in)\s+\Z", "", out[-1])  # "tested in <code> instead" reads "tested instead"
                 touched.add(len(out) - 1)

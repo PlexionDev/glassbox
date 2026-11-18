@@ -10,6 +10,41 @@
  */
 import { plainText } from "./workspace.ts";
 
+/**
+ * Internal planning references (D-432): the win plan's item numbers (N4, W8a, K12), its work phases ("Phase B"), and
+ * lane or branch names (f5/polish). None of them means anything to a reader; the screen never shows them.
+ */
+export const PLANNING = /\bwin plan\b|\b[NWK]\d{1,2}[a-z]?\b|\bPhase [A-Z]\b|\bf\d\/[a-z][\w-]*|\bpermit-f\d\w*/;
+const PLANNING_G = new RegExp(PLANNING.source, "g");
+
+/** stripPlanning on every string of a bundle (the builders call it before they write; identifiers carry no planning reference). */
+export function stripPlanningDeep<T>(x: T): T {
+  if (typeof x === "string") return stripPlanning(x) as T;
+  if (Array.isArray(x)) return x.map(stripPlanningDeep) as T;
+  if (x && typeof x === "object") return Object.fromEntries(Object.entries(x).map(([k, v]) => [k, stripPlanningDeep(v)])) as T;
+  return x;
+}
+
+/** Plain words in place of the planning references, then the references themselves removed. Nothing else changes. */
+export function stripPlanning(s: string): string {
+  if (!PLANNING.test(s)) return s;
+  let t = s
+    .replace(/\bno study in K12, or found in the W1 search, estimates\b/g, "no study we reviewed estimates")
+    .replace(/\bno study in K12 estimates\b/g, "no study we reviewed estimates")
+    .replace(/\blocally in K12\b/g, "locally in the studies reviewed")
+    .replace(/\bwin plan\s+[NWK]\d{1,2}[a-z]?(?:\s+shown)?(?:\s*[,;]\s*[NWK]\d{1,2}[a-z]?(?:\s+shown)?)*/g, "")
+    .replace(/\bon the Phase [A-Z] live path\b/g, "on the live path")
+    .replace(/\s*\(Phase [A-Z]\)/g, "")
+    .replace(/[,;]?\s*\bPhase [A-Z]\b/g, "")
+    .replace(/\s*\(\s*[NWK]\d{1,2}[a-z]?(?:\s*[,;]\s*[NWK]\d{1,2}[a-z]?)*\s*\)/g, "")
+    .replace(PLANNING_G, "");
+  for (let i = 0; i < 2; i++) {
+    t = t.replace(/\(\s*[,;:]*\s*\)/g, "").replace(/\(\s*[,;]\s*/g, "(").replace(/\s*[,;]\s*\)/g, ")")
+      .replace(/\s+([,;:.])/g, "$1").replace(/ {2,}/g, " ");
+  }
+  return t.trim();
+}
+
 const CODE = /\b(?:[DE]-\d{2,3}[a-z]?|R1[0-9])\b/g;
 export const CODE_GLOSSARY: Record<string, string> = {
   "D-083": "rule for scoring blind tests",
@@ -51,7 +86,7 @@ export function codesIn(s: string): string[] {
 }
 
 export function plainCodes(s: string): string {
-  let t = plainText(s)
+  let t = stripPlanning(plainText(s))
     .replace(/\(E-181 location basis\)/g, "(by where homes were built)")
     .replace(/the E-181 location basis/g, "where homes were built")
     // D-429: freeze-3 is an earlier frozen version, not the current one (lib/freeze.ts names the current one)
@@ -82,7 +117,7 @@ export function plainCodes(s: string): string {
   return t.replace(/^\s*[:,;]\s*/, "").trim();
 }
 
-/** True when a visible sentence still carries an internal code (the browser check and tests use it). */
+/** True when a visible sentence still carries an internal code or planning reference (the browser check and tests use it). */
 export function hasCode(s: string): boolean {
-  return /\b(?:[DE]-\d{2,3}[a-z]?|R1[0-9])\b|\bL[0-8]\b|freeze-3/.test(s);
+  return /\b(?:[DE]-\d{2,3}[a-z]?|R1[0-9])\b|\bL[0-8]\b|freeze-3/.test(s) || PLANNING.test(s);
 }

@@ -1,4 +1,6 @@
-// Static multi-page build: /, /compare/, /chamber/, /map/, /hero-prototype/, /workspace/, /outputs/, /states/ (local prototypes) and /scorecard/ (the test record, D-427). No server, no database.
+// Static multi-page build: /, /compare/, /chamber/, /map/, /workspace/, /outputs/, /states/ (local prototypes) and /scorecard/ (the test record, D-427). No server, no database.
+// D-432: the national map prototype (/hero-prototype/, docs/HERO-PROTOTYPE.md) is left out of the build: it is not a finished page
+// (no phone layout, hover-only ranges, no table of its figures), so the built app does not ship it; the dev server still opens it for review.
 import { copyFileSync, createReadStream, existsSync, mkdirSync, readFileSync, realpathSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -73,7 +75,6 @@ export default defineConfig({
         compare: resolve(root, "compare/index.html"),
         chamber: resolve(root, "chamber/index.html"),
         map: resolve(root, "map/index.html"),
-        hero: resolve(root, "hero-prototype/index.html"),
         workspace: resolve(root, "workspace/index.html"),
         outputs: resolve(root, "outputs/index.html"),
         states: resolve(root, "states/index.html"),

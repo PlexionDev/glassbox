@@ -42,7 +42,7 @@ export function buildAccuracy(): AccuracyFile {
   (rec.rows as Json[]).forEach((r, i) => items.push({ kind: "record", id: String(r.id), ptr: `/accuracy_record/rows/${i}`,
     value: pick(r, ["id", "role", "kind", "scored_first", "scored_last", "scored_window", "inside_80pct", "interval_score_80", "verdict", "freeze3_coverage", "freeze3", "county_rows", "states", "naive_benchmark", "source"]) }));
   return {
-    about: "Accuracy rows for the workspace (Phase F), copied as stored from the approved calibration card by app/scripts/build-accuracy.ts; each item names the JSON Pointer it was read from.",
+    about: "Accuracy rows for the workspace, copied as stored from the approved calibration card by app/scripts/build-accuracy.ts; each item names the JSON Pointer it was read from.",
     decision: "D-350",
     source: { path: SRC, sha256: createHash("sha256").update(buf).digest("hex"), approved: "D-285" },
     items,

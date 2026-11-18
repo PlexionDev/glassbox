@@ -22,6 +22,7 @@ import { accuracyFor, caseName, MECHANISM } from "../accuracy.ts";
 import { effectiveSettings, evidenceLabels, ledger, overlayWorkspace, POLICY_LEVERS, resolveLevers, resultLabel, settingText, type LeversFile, type Resolved, type Settings } from "../levers.ts";
 import { caveatSet, confidencePlain } from "../results.ts";
 import { E191_NOTE, REACH_READINGS, reachOf, uncertainReachText } from "../scope.ts";
+import { stripPlanning } from "../plain.ts";
 import { forecastFor, type Cite, type Geo, type HistoryFile, type PolicyId, type WorkspaceFile } from "../workspace.ts";
 import { BASIS_WORDS, OBSERVED_LABEL, STAGE_TEXT, STEP_IDS, STEP_WORDS, pencilsPassed, ROOM_CHECK, unlockedNote, LENS_NAMES, OUTCOME_WORDS, type BillId, type FunnelArea, type FunnelIndex, type LotsHomes, type LensArea, type LensIndex, type PencilsArea, type PencilsIndex } from "../funnel.ts";
 import { chartImage, chartPlace, chartSvg, Hh, MB, ML, MR, MT, W, type ChartSpec, type Palette, type Q } from "./chart.ts";
@@ -125,6 +126,7 @@ export interface Ctx {
  */
 const CODE = /\b[DE]-\d{2,3}[a-z]?\b/g;
 export function noCodes(s: string): string {
+  s = stripPlanning(s); // D-432: no internal planning reference either (tools/brief_check.py strip_planning mirrors it)
   if (!/\b[DE]-\d{2,3}[a-z]?\b/.test(s)) return s;
   let t = s.replace(/\b(?:see|of|in)\s+(?=[DE]-\d{2,3}[a-z]?\b)/g, "").replace(CODE, "");
   for (let i = 0; i < 3; i++) {

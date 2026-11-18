@@ -205,7 +205,7 @@ export function buildLevers(outputsDir: string, opts: { checkPublished?: boolean
   // the in-between estimate's error, measured on the held-out runs
   const file: LeversFile = {
     schema_version: "0.1",
-    about: "Live levers (Phase F): stored full-model runs on the Phase G live path at the production draw count (app/scripts/lever-grid.ts), copied as cites { run, ptr, q } by app/scripts/build-levers.ts. Official runs reproduce the published figures exactly; every other run is a changed setting (your assumptions). Between two stored settings the workspace shows a straight-line estimate, labelled approximate, with its error measured on held-out runs.",
+    about: "Live levers: stored full-model runs on the live path at the production draw count (app/scripts/lever-grid.ts), copied as cites { run, ptr, q } by app/scripts/build-levers.ts. Official runs reproduce the published figures exactly; every other run is a changed setting (your assumptions). Between two stored settings the workspace shows a straight-line estimate, labelled approximate, with its error measured on held-out runs.",
     decision: "D-350",
     model_code_sha256: modelHash,
     draws: 5000,

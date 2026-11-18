@@ -138,11 +138,12 @@ test("8. a zoning share borrowed from other places lowers the data grade, with o
   const c = pa.choices.find((x) => x.mechanism === "missing_middle")!;
   const g = dataGrade(rules, "T3", "missing_middle", { high: 4, medium: 60, low: 3 }, { assumed: 0, borrowed: 61, of: 67 });
   const line = zoningLine({ ...c, confidence_inputs: { ...c.confidence_inputs, data: g } });
-  assert.equal(line, "Confidence lowered one step: the share of land zoned for single homes only is borrowed from similar places in 61 of 67 counties, not measured there.");
+  assert.equal(line, "Confidence lowered one step: the share of land zoned for single homes only is borrowed from similar places in 61 of the 67 counties the model fits, not measured there.");
   plain(line!, "zoning line");
+  // D-432: a county count says what it counts (the counties the model fits)
   const want: Record<string, string> = {
-    PA: "Confidence lowered one step: the share of land zoned for single homes only is borrowed from similar places in 61 of 67 counties, not measured there.",
-    NH: "Confidence lowered one step: the share of land zoned for single homes only is borrowed from similar places in 10 of 10 counties, not measured there.",
+    PA: "Confidence lowered one step: the share of land zoned for single homes only is borrowed from similar places in 61 of the 67 counties the model fits, not measured there.",
+    NH: "Confidence lowered one step: the share of land zoned for single homes only is borrowed from similar places in 10 of the 10 counties the model fits, not measured there.",
   };
   for (const a of [pa, nh]) {
     const mm = a.choices.filter((x) => x.mechanism === "missing_middle");

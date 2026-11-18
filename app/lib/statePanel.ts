@@ -20,7 +20,10 @@ export interface AreaLine { five_year: PanelCite; by_year: PanelCite[] }
 export interface StatePanelFile {
   schema_version: string; decision: string; state: string; abbr: string; fips: string; about: string;
   runs: Record<string, { path: string; run_id: string; sha256: string; model_code_sha256: string; command: string }>;
-  data_mode: { mode: "full" | "thin"; label: string; rule: string; measured_lots: PanelCount; confidence: string };
+  data_mode: { mode: "full" | "thin"; label: string; rule: string; measured_lots: PanelCount; confidence: string;
+    /** D-432: the measured-lots count in plain words, saying which counties it counts (the fitted ones) and why the rest are not fitted. */
+    counted: string;
+    counties: { state: number; fitted: number; missing_year: string[]; no_permit_rows: string[]; source: string } };
   baseline: { years: number[]; state: AreaLine; counties: ({ geoid: string; name: string } & AreaLine)[];
     districts: { house: ({ district: string } & AreaLine)[]; senate: ({ district: string } & AreaLine)[] }; note: string };
   laws: LawLine[]; laws_note: string; data_panel: DataRow[]; ranges_note: string;

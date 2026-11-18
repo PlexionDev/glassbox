@@ -65,6 +65,7 @@ SOURCE_PREFIXES = ("docs/generated/runs/", "bills/definitions/", "validation/exp
                    "validation/baseline_benchmarks.json", "validation/baseline_benchmarks_rolling.json",  # D-362: small-county range reliability
                    "validation/fiscal/",  # D-354: fiscal amounts by level of government (pipeline/fiscal.py), for W9 and the Policy Scenario Comparison
                    "validation/combos/checks.json",  # D-367 combined bills, featured in the Policy Scenario Comparison (D-369)
+                   "validation/combos/results.json",  # D-432: the committed combined-bills results the app bundle cites
                    "validation/accuracy/e196/")  # D-426: the Spokane result (E-196, scored once) in the Overview's validation record
 # Deliverables outside docs/generated/ (Paul, 2026-10-19: remaining documents; numbers anchored for R14). CHECKED_DOCS are checked like a brief (every
 # digit anchored). ANCHORED_DOCS carry many cited records, dates and section numbers, so only their anchors are checked:
@@ -234,11 +235,37 @@ def shown_number(text: str) -> float:
 
 
 _CODE = re.compile(r"\b[DE]-\d{2,3}[a-z]?\b")
+# D-432: internal planning references (win plan items such as N4 or W8a, work phases, lane names); app/lib/plain.ts PLANNING
+PLANNING = re.compile(r"\bwin plan\b|\b[NWK]\d{1,2}[a-z]?\b|\bPhase [A-Z]\b|\bf\d/[a-z][\w-]*|\bpermit-f\d\w*")
+
+
+def strip_planning(s: str) -> str:
+    """D-432: a stored string without internal planning references (app/lib/plain.ts stripPlanning, mirrored step for step)."""
+    if not PLANNING.search(s):
+        return s
+    t = s.replace("no study in K12, or found in the W1 search, estimates", "no study we reviewed estimates")
+    t = re.sub(r"\bno study in K12 estimates\b", "no study we reviewed estimates", t)
+    t = re.sub(r"\blocally in K12\b", "locally in the studies reviewed", t)
+    t = re.sub(r"\bwin plan\s+[NWK]\d{1,2}[a-z]?(?:\s+shown)?(?:\s*[,;]\s*[NWK]\d{1,2}[a-z]?(?:\s+shown)?)*", "", t)
+    t = re.sub(r"\bon the Phase [A-Z] live path\b", "on the live path", t)
+    t = re.sub(r"\s*\(Phase [A-Z]\)", "", t)
+    t = re.sub(r"[,;]?\s*\bPhase [A-Z]\b", "", t)
+    t = re.sub(r"\s*\(\s*[NWK]\d{1,2}[a-z]?(?:\s*[,;]\s*[NWK]\d{1,2}[a-z]?)*\s*\)", "", t)
+    t = PLANNING.sub("", t)
+    for _ in range(2):
+        t = re.sub(r"\(\s*[,;:]*\s*\)", "", t)
+        t = re.sub(r"\(\s*[,;]\s*", "(", t)
+        t = re.sub(r"\s*[,;]\s*\)", ")", t)
+        t = re.sub(r"\s+([,;:.])", r"\1", t)
+        t = re.sub(r" {2,}", " ", t)
+    return t.strip()
 
 
 def no_codes(s: str) -> str:
     """D-428: a stored string as the generated outputs quote it, without decision and experiment codes (D-287, E-074),
-    tidied the same way (app/lib/outputs/generate.ts noCodes, which this mirrors step for step)."""
+    tidied the same way (app/lib/outputs/generate.ts noCodes, which this mirrors step for step); D-432: and without
+    internal planning references."""
+    s = strip_planning(s)
     if not _CODE.search(s):
         return s
     t = _CODE.sub("", re.sub(r"\b(?:see|of|in)\s+(?=[DE]-\d{2,3}[a-z]?\b)", "", s))
@@ -838,11 +865,12 @@ def place_problems(root: Path) -> tuple[list[str], int]:
 def check_tree(root: Path) -> tuple[list[str], dict]:
     gen = root / GENERATED
     problems: list[str] = []
-    stats = {"files": 0, "numbers": 0, "pdfs": 0}
+    stats = {"files": 0, "numbers": 0, "pdfs": 0, "by_check": {}}  # by_check: anchored numbers per check (D-432 record)
     cache: dict = {}
     pp, pn = place_problems(root)
     problems += pp
     stats["numbers"] += pn
+    stats["by_check"]["place_problems"] = pn
     for rel in CHECKED_DOCS + ANCHORED_DOCS + RECORD_DOCS:
         path = root / rel
         if not path.is_file():  # a test tree without the deliverables; the repository's own are checked by tests
@@ -852,49 +880,61 @@ def check_tree(root: Path) -> tuple[list[str], dict]:
         problems += p + bias_problems(rel, cited, rel in BIAS_DOCS)
         stats["files"] += 1
         stats["numbers"] += n
+        stats["by_check"]["documents"] = stats["by_check"].get("documents", 0) + n
     hp, hn = hero_problems(root)
     problems += hp
     stats["numbers"] += hn
+    stats["by_check"]["hero_problems"] = hn
     stats["files"] += 1 if hn else 0
     wp, wn = workspace_problems(root)
     problems += wp
     stats["numbers"] += wn
+    stats["by_check"]["workspace_problems"] = wn
     stats["files"] += 2 if wn else 0
     fp, fnum = next_funnel_problems(root)
     problems += fp
     stats["numbers"] += fnum
+    stats["by_check"]["next_funnel_problems"] = fnum
     stats["files"] += 1 if fnum else 0
     lp, lnum = levers_problems(root)
     problems += lp
     stats["numbers"] += lnum
+    stats["by_check"]["levers_problems"] = lnum
     stats["files"] += 1 if lnum else 0
     cbp, cbn = combos_problems(root)
     problems += cbp
     stats["numbers"] += cbn
+    stats["by_check"]["combos_problems"] = cbn
     stats["files"] += 1 if cbn else 0
     ap, anum = accuracy_problems(root)
     problems += ap
     stats["numbers"] += anum
+    stats["by_check"]["accuracy_problems"] = anum
     stats["files"] += 1 if anum else 0
     dfp, dfn = display_figures_problems(root)
     problems += dfp
     stats["numbers"] += dfn
+    stats["by_check"]["display_figures_problems"] = dfn
     stats["files"] += 1 if dfn else 0
     scp, scn = scorecard_problems(root)
     problems += scp
     stats["numbers"] += scn
+    stats["by_check"]["scorecard_problems"] = scn
     stats["files"] += 1 if scn else 0
     sp, snum, sfiles = state_panel_problems(root)
     problems += sp
     stats["numbers"] += snum
+    stats["by_check"]["state_panel_problems"] = snum
     stats["files"] += sfiles
     fbp, fbn, fbf = fiscal_bundle_problems(root)
     problems += fbp
     stats["numbers"] += fbn
+    stats["by_check"]["fiscal_bundle_problems"] = fbn
     stats["files"] += fbf
     mbp, mbn = market_bundle_problems(root)
     problems += mbp
     stats["numbers"] += mbn
+    stats["by_check"]["market_bundle_problems"] = mbn
     stats["files"] += 1 if mbn else 0
     if not gen.exists():
         return problems, stats
@@ -909,6 +949,7 @@ def check_tree(root: Path) -> tuple[list[str], dict]:
         problems += no_all_levels_net(path.relative_to(root).as_posix(), cited)
         stats["files"] += 1
         stats["numbers"] += n
+        stats["by_check"]["generated"] = stats["by_check"].get("generated", 0) + n
         visible[path.relative_to(root).as_posix()] = vis
     pdfs = sorted(gen.rglob("*.pdf"))
     if pdfs:
@@ -1506,6 +1547,7 @@ def load_levers(root: Path) -> dict:
     return doc
 COMBOS = "app/public/bundles/pa/combos.json"
 COMBOS_CHECKS = "validation/combos/checks.json"
+COMBOS_RESULTS = "validation/combos/results.json"  # D-432: the committed results file the bundle cites
 ACCURACY = "app/public/bundles/accuracy.json"
 
 
@@ -1526,8 +1568,10 @@ def combos_problems(root: Path) -> tuple[list[str], int]:
     integer triple; each bill alone equals the PA answer bundle under each economy and SB 1346's clock line equals its
     separate line; the four runs carry the lever grid's official run IDs and the published model hash; the committed
     check record (validation/combos/checks.json) shows the dump left every run byte-identical, paired draws, null
-    recovery, combined <= sum and the interaction identity, and holds the same figures as the bundle. Where the results
-    file and run files are present (GLASSBOX_COMBO_OUTPUTS, else <root>/outputs), every cite is checked against them.
+    recovery, combined <= sum and the interaction identity, and holds the same figures as the bundle. Every cite of the
+    combinations is checked against the committed results file (validation/combos/results.json, its SHA-256, size and
+    model code as the bundle records them; D-432), and each bill's against its run file where present
+    (GLASSBOX_COMBO_OUTPUTS, else <root>/outputs).
     Returns (problems, numbers checked)."""
     import hashlib
     import itertools
@@ -1592,18 +1636,24 @@ def combos_problems(root: Path) -> tuple[list[str], int]:
         probs.append(f"{COMBOS_CHECKS}: a combination of one bill differs from its published run")
     if rec.get("results_sha256") != doc["results"]["sha256"]:
         probs.append(f"{COMBOS}: results SHA-256 differs from {COMBOS_CHECKS}")
-    # against the results and run files, where present
-    outputs = Path(os.environ.get("GLASSBOX_COMBO_OUTPUTS") or (root / "outputs"))
-    res_f = outputs / "combos" / "results.json"
+    # D-432: against the committed results file (always present), then the run files, where present
     loaded: dict = {}
-    if res_f.is_file():
+    res = doc.get("results") or {}
+    res_f = root / str(res.get("path", ""))
+    if res.get("path") != COMBOS_RESULTS or not res_f.is_file():
+        probs.append(f"{COMBOS}: results must cite the committed {COMBOS_RESULTS} (found {res.get('path')!r})")
+    else:
         raw = res_f.read_bytes()
-        if hashlib.sha256(raw).hexdigest() != doc["results"]["sha256"]:
-            probs.append(f"{COMBOS}: results file SHA-256 differs in {outputs}")
+        rdoc = json.loads(raw)
+        if hashlib.sha256(raw).hexdigest() != res.get("sha256") or len(raw) != res.get("bytes"):
+            probs.append(f"{COMBOS}: {COMBOS_RESULTS} SHA-256 or size differs from the bundle's record")
+        elif not (rdoc.get("model_code_sha256") == res.get("model_code_sha256") == doc.get("model_code_sha256")):
+            probs.append(f"{COMBOS_RESULTS}: model code differs from the bundle's")
         else:
-            loaded["combos"] = json.loads(raw)
-    elif os.environ.get("GLASSBOX_COMBO_OUTPUTS"):
-        probs.append(f"{COMBOS}: results file missing from {outputs}")
+            loaded["combos"] = rdoc
+    if "combos" in loaded and not any(c["run"] == "combos" for _w, c in cites):
+        probs.append(f"{COMBOS}: no figure cites {COMBOS_RESULTS}")
+    outputs = Path(os.environ.get("GLASSBOX_COMBO_OUTPUTS") or (root / "outputs"))
     for k, r in doc["runs"].items():
         f = outputs / "combos" / "runs" / k / "run_42.json"
         if f.is_file():
@@ -1901,7 +1951,7 @@ def scorecard_problems(root: Path) -> tuple[list[str], int]:
         # the names of the range kinds ("80% range", "50% range") are labels, as everywhere in the app, not figures
         if re.search(r"\d", re.sub(r"\b(80|50)% ranges?\b", "", body)):
             probs.append(f"{SCORECARD}: {where}: copy carries a figure that is not an anchor: {text!r}")
-        if re.search(r"[\u2013\u2014]", body) or re.search(r"\b[DE]-\d", body) or any(rx.search(body) for rx in banned):
+        if re.search(r"[\u2013\u2014]", body) or re.search(r"\b[DE]-\d", body) or PLANNING.search(body) or any(rx.search(body) for rx in banned):
             probs.append(f"{SCORECARD}: {where}: dash, internal code or banned word in {text!r}")
 
     n = 0

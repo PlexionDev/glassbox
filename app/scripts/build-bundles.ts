@@ -34,6 +34,7 @@ import { CODE_PATHS, freezeTagAtHead, treeClean } from "../../cli/freeze-tag.ts"
 import { range } from "../../model/src/stats.ts";
 import { LENS_NAMES, OUTCOME_WORDS, type LensArea } from "../lib/funnel.ts";
 import { decodeLensArea } from "../lib/lensFormat.ts";
+import { stripPlanningDeep } from "../lib/plain.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 
@@ -348,7 +349,7 @@ export const K1_SCENARIOS = new Set(["fee_benchmark", "fee_companion_documented_
 export function k1Note(): string {
   const g = (JSON.parse(readFileSync(join(ROOT, "validation/evidence/k01_output_response.json"), "utf8")) as { syntheses: AnyRec[] }).syntheses[0]!;
   const n = g.result.n as number, med = (g.result.median as number).toFixed(2), cen = (g.glassbox_range.median as number).toFixed(2);
-  return `The long-run literature (${n} US studies) puts the response of construction higher than the model's: a median of ${med} percent more homes for each percent of cost removed, against the model's median over its draws of ${cen}. Caveats: only ${n} estimates, with different methods and only one reporting standard errors; they measure the response to price, not to development cost; and fees partly fall back on land prices, which offsets part of the effect (K7).`;
+  return `The long-run literature (${n} US studies) puts the response of construction higher than the model's: a median of ${med} percent more homes for each percent of cost removed, against the model's median over its draws of ${cen}. Caveats: only ${n} estimates, with different methods and only one reporting standard errors; they measure the response to price, not to development cost; and fees partly fall back on land prices, which offsets part of the effect.`;
 }
 
 function limitsFor(run: AnyRec, sc: AnyRec, c: ChoiceConfig): string[] {
@@ -766,7 +767,8 @@ function main(): void {
     const dir = join(outRoot, `.${folder}-building`); // written in full, then swapped in, so a failed build keeps the old bundle
     rmSync(dir, { recursive: true, force: true });
     mkdirSync(dir, { recursive: true });
-    const answers = buildAnswers(cfg, s, runs, created, s.districts ? "districts" : null, loadLabelInputs(cfg, s.abbr));
+    // D-432: no internal planning reference (win plan items, work phases, lane names) in any shown string
+    const answers = stripPlanningDeep(buildAnswers(cfg, s, runs, created, s.districts ? "districts" : null, loadLabelInputs(cfg, s.abbr)));
     // D-336: every run behind a bundle carries the same range layer, and a labelled layer's label goes with every range the
     // app shows. D-345: production runs use freeze-3's ranges everywhere (one range model) and carry no ranges block, so
     // the bundle carries no ranges label; a mix of labelled and unlabelled runs is refused.
@@ -787,7 +789,7 @@ function main(): void {
       const b = buildDistricts(s, runs, answers, created, shapes, drawsFor);
       mkdirSync(join(dir, "districts"), { recursive: true });
       if (shapes) for (const f of ["shapes.json", "districts.json"]) copyFileSync(join(shapes.dir, f), join(dir, "districts", f));
-      writeFileSync(join(dir, "districts", "manifest.json"), JSON.stringify(b.manifest) + "\n");
+      writeFileSync(join(dir, "districts", "manifest.json"), JSON.stringify(stripPlanningDeep(b.manifest)) + "\n");
       writeFileSync(join(dir, "districts", "draws.json"), JSON.stringify(b.draws) + "\n");
     }
     // D-424: swap in only what this script writes (answers.json, districts/). The state folder also holds the bundles

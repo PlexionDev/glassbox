@@ -1,6 +1,7 @@
 /**
- * Builds the combined-bills extract (D-367; win plan W7, N2): app/public/bundles/pa/combos.json, the results file
- * outputs/combos/results.json it cites, and the committed check record validation/combos/checks.json.
+ * Builds the combined-bills extract (D-367): app/public/bundles/pa/combos.json, the committed results file
+ * validation/combos/results.json it cites (with its SHA-256 and model code; D-432), and the committed check record
+ * validation/combos/checks.json.
  *
  * What: reads the four bill runs and their ledger dumps (app/scripts/combo-runs.ts) and, for every combination of two or
  *       more of HB 2186, SB 1346, HB 2185 and HB 2155 under each economy, combines them (cli/bill-package.ts): each bill
@@ -30,6 +31,9 @@ type Json = Record<string, unknown>;
 const sha = (b: Buffer | string) => createHash("sha256").update(b).digest("hex");
 const OUT = join(ROOT, "app", "public", "bundles", "pa", "combos.json");
 const CHECKS = join(ROOT, "validation", "combos", "checks.json");
+/** D-432: the committed results file every combination figure is read from (the bundle's cites with run "combos"). */
+export const RESULTS_PATH = "validation/combos/results.json";
+const RESULTS = join(ROOT, RESULTS_PATH);
 const SCEN: Record<Bill, string> = { hb2186: "adu_all_types", sb1346: "adu_all_types", hb2185: "missing_middle_benchmark", hb2155: "parking_benchmark" };
 const REACH: Record<Bill, string> = {
   hb2186: "every municipality with zoning, Philadelphia and Pittsburgh included",
@@ -167,13 +171,16 @@ export function buildCombos(outputs: string) {
     runs: Object.fromEntries(Object.entries(runs).map(([k, v]) => [k, v.run_id])),
     economies: Object.fromEntries(ECONOMIES.map((c) => [c, Object.fromEntries((["hb2186", "sb1346", "hb2185", "hb2155"] as Bill[]).map((b) => [b, Array.from(combine([b], c, dumps).alone[b]!)]))])) };
   writeFileSync(join(ROOT, "validation", "combos", "state_draws.json"), JSON.stringify(stateDraws) + "\n");
-  const resultsDoc = { decision: "D-367", about: "Combined pending bills: statewide and county figures of every combination (app/scripts/build-combos.ts from cli/bill-package.ts); P10, P50, P90 of the draws, rounded.", runs: Object.fromEntries(Object.entries(runs).map(([k, v]) => [k, v.run_id])), ...results };
+  // D-432: the results file is committed (validation/combos/results.json, well under the 5 MB limit) with the model code
+  // it was computed on, so the bundle and the Rules Gate's number check (R14) anchor to a file in the repository
+  const resultsDoc = { decision: "D-367", about: "Combined pending bills: statewide and county figures of every combination (app/scripts/build-combos.ts from cli/bill-package.ts); P10, P50, P90 of the draws, rounded.",
+    model_code_sha256: modelHash, runs: Object.fromEntries(Object.entries(runs).map(([k, v]) => [k, v.run_id])), ...results };
   const resultsBuf = JSON.stringify(resultsDoc, null, 1) + "\n";
-  mkdirSync(join(outputs, "combos"), { recursive: true });
-  writeFileSync(join(outputs, "combos", "results.json"), resultsBuf);
+  mkdirSync(dirname(RESULTS), { recursive: true });
+  writeFileSync(RESULTS, resultsBuf);
   const bundle: CombosFile = {
     schema_version: "0.1", decision: "D-367", model_code_sha256: modelHash, draws: geo.draws, runs,
-    results: { path: "outputs/combos/results.json", sha256: sha(resultsBuf) },
+    results: { path: RESULTS_PATH, sha256: sha(resultsBuf), bytes: Buffer.byteLength(resultsBuf), model_code_sha256: modelHash },
     bills: Object.fromEntries((["hb2186", "sb1346", "hb2185", "hb2155"] as Bill[]).map((b) => [b, { label: BILL_LABEL[b], scenario: SCEN[b], reach: REACH[b] }])) as CombosFile["bills"],
     combos,
   };
