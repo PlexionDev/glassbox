@@ -376,14 +376,25 @@ test("drafting (D-274): one 'Dwelling unit' definition across the Pennsylvania s
   assert.match(chk(more).detail, /"Dwelling unit" is used in MPC 604/);
 });
 
-test("drafting (D-274): thresholds off by default so the text matches the run; carried, they are flagged for counsel", () => {
+test("drafting (D-274, D-428): the threshold check reads the run's reach setting; text and run must agree", () => {
+  const th = (b: ReturnType<typeof buildStarterBill>, reach?: string | null) => checkStarterBill(b, SNAPS[0], reach).find((x) => x.check.startsWith("population and density"))!;
   const off = buildStarterBill("missing_middle", {}, SNAPS);
   assert.equal(off.settings.include_population_thresholds, false);
-  assert.equal(checkStarterBill(off, SNAPS[0]).find((x) => x.check.startsWith("population and density"))!.status, "pass");
+  assert.equal(off.lever_settings.model_inputs.options["reach-population"], undefined, "no tiers in the text: its own run has none");
+  assert.equal(th(off).status, "pass");
+  assert.equal(th(off, null).status, "pass");
+  // the statewide text paired with the official HB 2185 run (section 602(d)'s tiers) is a mismatch and fails
+  const bad = th(off, "hb2185");
+  assert.equal(bad.status, "fail"); assert.match(bad.detail, /--reach-population hb2185/);
   const on = buildStarterBill("missing_middle", { include_population_thresholds: true }, SNAPS);
-  const c = checkStarterBill(on, SNAPS[0]).find((x) => x.check.startsWith("population and density"))!;
+  assert.equal(on.lever_settings.model_inputs.options["reach-population"], "hb2185", "tiers in the text: its own run applies them");
+  const c = th(on);
   assert.equal(c.status, "flag"); assert.match(c.detail, /district or a municipal test is a question for counsel/);
-  assert.equal(on.lever_settings.provisions.find((p) => p.id === "population_thresholds")!.bias, "over");
+  // the tiered text paired with a run in every municipality fails
+  assert.equal(th(on, null).status, "fail");
+  const row = on.lever_settings.provisions.find((p) => p.id === "population_thresholds")!;
+  assert.equal(row.mapping, "option");
+  assert.equal(on.lever_settings.provisions.find((p) => p.id === "density_test_by_district")!.bias, "under");
 });
 
 test("drafting (D-274): mappings logged both ways; a renamed mapped term left in the operative text is flagged", () => {

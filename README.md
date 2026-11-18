@@ -4,7 +4,7 @@
 
 Glassbox estimates how many homes a housing reform is likely to add over five years — as a range with odds, never a single number — shows the calculation behind every number, lets you see and change every assumption, and is tested against places where the answer is known. Pennsylvania is the showcase state; the method runs for any state on national data.
 
-> **Status (2026-10-25):** Phases 1-2 are complete. In Phase 3 (Evidence), model-freeze-3 was approved and cut (D-280); the blind tests were scored once (both fail, running high; D-281) and the locked set once (the locked ADU set passes, D-282). The legislative layer (Pennsylvania bills, district results), the briefs and the web app (`app/`) publish the freeze-3 figures with the Phase B shared-lot accounting fix applied to combined ADU results (D-288, D-292). Phased plan: [CLAUDE.md](CLAUDE.md) §8. Known limits and disclosures are in [docs/MODEL_AND_ASSUMPTIONS.md](docs/MODEL_AND_ASSUMPTIONS.md) (limits 1-70) and [docs/DISCLOSURES.md](docs/DISCLOSURES.md).
+> **Status (2026-11-17):** Production is the freeze-5 build, tagged `freeze-5.1`; every published run carries model code hash `641528e1316813cf` ([validation/regeneration_record.json](validation/regeneration_record.json)). The legislative layer (Pennsylvania bills, district results), the briefs, the generated documents and the web app (`app/`) publish the freeze-5.1 figures. No reform case scored once has passed: the two blind tests (Raleigh, Grand Rapids) failed, and so did the Spokane tuning case, scored once against freeze-5 ([docs/WEAKNESSES.md](docs/WEAKNESSES.md), W20). Phased plan: [CLAUDE.md](CLAUDE.md) §8. Known limits and disclosures are in [docs/MODEL_AND_ASSUMPTIONS.md](docs/MODEL_AND_ASSUMPTIONS.md) and [docs/DISCLOSURES.md](docs/DISCLOSURES.md).
 
 This README follows the structure of the [Social Science Data Editors' template README](https://social-science-data-editors.github.io/template_README/) for replication packages (D-060).
 
@@ -67,7 +67,7 @@ All dependencies are permissively licensed (checked by `make rules-check`, R2). 
 | `make setup` | 1–2 min | < 1 GB |
 | `make data` (offline extracts, default) | 1–2 min | < 100 MB |
 | `make test` | about 8 min (pytest about 7 min; measured on a clean checkout on 2026-11-10, D-371) | none |
-| `make lever-grid` (29 stored lever runs, live path, 5,000 draws; needs `make data-live`) | about 30 min (about 1 min a run) | < 1 GB in `outputs/levers/` |
+| `make lever-grid` (the stored lever runs, 291 at freeze-5.1, live path, 5,000 draws; needs `make data-live` and an empty sensitivity cache, step 4) | about 5 h (about 1 min a run) | < 1 GB in `outputs/levers/` |
 | `make bill-combos` (8 bill runs, live path, 5,000 draws, with and without the ledger dump; needs `make data-live`) | about 6 min (about 3 min combining) | about 1.5 GB in `outputs/combos/` |
 | `make hero-baselines` (every state's published current-law run; prerequisite of `make fiscal-data` for Indiana and Kansas) | about 1 h | < 1 GB |
 | `make fiscal-bundles` (fiscal calculation from committed inputs, seeded, then the three Public budgets bundles) | about 7 min (about 2 min a state) | none |
@@ -106,22 +106,22 @@ Apache License 2.0 ([LICENSE](LICENSE)); third-party data attributions in [NOTIC
 2. `make data` — build every input table from the committed extracts (offline). For live data instead: `make data-live` (and optionally `make data-flood-national`).
    Known limit (checked 2026-11-07, D-342): four sources whose terms clear can no longer be fetched afresh by script, because the source guard now refuses them (FEMA NRI and OpenFEMA NFIP: fema.gov robots disallow an AI agent on those paths; BTS rail stops: robots answer HTTP 403; California HCD APR: data.ca.gov robots disallow its query path). `make data-live` marks each "limited (D-217)" in `data/processed/provenance.json` and keeps its stored table, so outputs are unchanged; it does not work around the refusal. Details: [docs/DATA_PROVENANCE.md](docs/DATA_PROVENANCE.md), Known Limitations.
 3. `make test` — Python and TypeScript suites, network disabled.
-4. `make app` — run Pennsylvania and New Hampshire; results in `outputs/run_42.json` and `outputs/run_33.json`. Any state: `node cli/run.ts --state <FIPS>`.
-5. `make validate` — cross-validation on the tuning sets: hide-one-county and hide-one-state errors, maps of misses.
-6. `make rules-check` — the Rules Gate: secrets, licenses, data, personal data, provenance, copy guide ([RULES-GATE.md](RULES-GATE.md)).
-   `make sbom` writes the CycloneDX SBOMs (Python, root npm, app npm) to `outputs/sbom/` and checks that every installed package is in them with a license.
-7. `make briefs` — the one-page and full briefs and the Policy Scenario Comparison from the committed run files, every number checked against its run (R14).
-8. `make dashboard-data`: every extract the web app and its generated outputs read, each remade from stored runs and committed records (none changes a model number):
-   - `make lever-grid`: the 29 stored lever runs (`app/scripts/lever-grid.ts`, needs the live tables of `make data-live`), then `app/public/bundles/pa/levers.json` (`app/scripts/build-levers.ts`; official settings must reproduce the published figures);
+4. `make dashboard-data`: every extract the web app and its generated outputs read, each remade from stored runs and committed records (none changes a model number). Run it before step 5 and before `make sensitivity` or `make briefs-runs`, from an `outputs/` folder with no `outputs/cache/sensitivity_*` files: the lever-grid, combined-bills and funnel runs are live-path runs that read the sensitivity panel from that cache only, and they were made without it, so a panel left there by a later step changes their files (their `sensitivity` block only; no figure moves; validation/freeze5/repro_diagnosis.md). The scripts set `GLASSBOX_GRID_KEY` for each run themselves.
+   - `make lever-grid`: the stored lever runs (`app/scripts/lever-grid.ts`, needs the live tables of `make data-live`), then `app/public/bundles/pa/levers.json` (`app/scripts/build-levers.ts`; official settings must reproduce the published figures);
    - `make bill-combos`: combined pending bills (D-367): the four Pennsylvania bill runs on the lever grid's path, each with and without the ledger dump (`app/scripts/combo-runs.ts`), then every combination of two or more bills on one lot ledger (`cli/bill-package.ts`) into `app/public/bundles/pa/combos.json` and the check record `validation/combos/checks.json` (`app/scripts/build-combos.ts`; it refuses unless each run is byte-identical with and without the dump, the runs are paired, each lever alone reproduces its run and each bill alone equals its published figures);
    - `make fiscal-bundles`: the fiscal calculation from the committed inputs (`make fiscal`), then `app/public/bundles/<pa|in|ks>/fiscal.json` (`app/scripts/build-fiscal.ts`). To refetch the fiscal inputs first: `make hero-baselines` (Indiana's and Kansas's full runs), then `make fiscal-data` (network);
    - `make state-bundles`: the Indiana, Kansas and Oklahoma runs, the Kansas law run (SB 418 and HB 2088), their answer and district bundles and their baseline and data panels (`app/scripts/build-bundles.ts --run --only IN,KS,OK`, `app/scripts/build-state-panels.ts`);
    - `make accuracy-bundle`: `app/public/bundles/accuracy.json` from the calibration card;
    - `make outputs-samples`: the R14-checked samples in `docs/generated/outputs` (`app/scripts/build-outputs.ts --sample`), then a check that they are current;
-   - `make regeneration-record`: `validation/regeneration_record.json`, which ties every published run file's SHA-256 to the model code hash and the `freeze-3.2` tag (checked by `make test`).
+   - `make regeneration-record`: `validation/regeneration_record.json`, which ties every published run file's SHA-256 to the model code hash and the `freeze-5.1` tag (checked by `make test`).
+5. `make app` — run Pennsylvania and New Hampshire; results in `outputs/run_42.json` and `outputs/run_33.json`. Any state: `node cli/run.ts --state <FIPS>`.
+6. `make validate` — cross-validation on the tuning sets: hide-one-county and hide-one-state errors, maps of misses.
+7. `make rules-check` — the Rules Gate: secrets, licenses, data, personal data, provenance, copy guide ([RULES-GATE.md](RULES-GATE.md)).
+   `make sbom` writes the CycloneDX SBOMs (Python, root npm, app npm) to `outputs/sbom/` and checks that every installed package is in them with a license.
+8. `make briefs` — the one-page and full briefs and the Policy Scenario Comparison from the committed run files, every number checked against its run (R14).
 9. `make golden-ci` and `make eval-recompute` — the golden-run check on fixtures, and every scorecard number recomputed from the saved forecasts (the latter needs `data/eval/`, which is not committed).
 
-`make all` runs steps 1–4 offline. Production is freeze-3 with the post-freeze accounting fixes, tagged `freeze-3.2`; every published run carries model code hash `0cee953560435be1` (validation/regeneration_record.json). `scripts/setup.sh`, `scripts/run.sh` and `scripts/test.sh` are thin wrappers around the same targets.
+`make all` runs steps 1 to 3 and step 5 offline. Production is the freeze-5 build, tagged `freeze-5.1`; every published run carries model code hash `641528e1316813cf` (validation/regeneration_record.json). `scripts/setup.sh`, `scripts/run.sh` and `scripts/test.sh` are thin wrappers around the same targets.
 
 ## Bandwidth protection
 
@@ -165,7 +165,7 @@ Glassbox limits bandwidth in both directions (D-190).
 | Humming criteria and calibration card | `pipeline/humming.py` | `validation/humming.json`, `docs/HUMMING.md`, `validation/calibration_card.json` |
 | Forecast ledger (append-only: run ID, date, hash of each published forecast) | `pipeline/forecast_ledger.py` | `validation/forecast_ledger.jsonl` |
 | Scoring terms for the ledger rows that can be scored (target, resolution date, outcome source, scoring rule; append-only) | `pipeline/forecast_ledger.py terms` | `validation/forecast_ledger_scoring.jsonl` |
-| Regeneration record (published run hashes, model code hash, `freeze-3.2` tag) | `pipeline/regeneration_record.py` | `validation/regeneration_record.json` |
+| Regeneration record (published run hashes, model code hash, `freeze-5.1` tag) | `pipeline/regeneration_record.py` | `validation/regeneration_record.json` |
 | Stored lever runs and the live-lever extract | `app/scripts/lever-grid.ts`, `app/scripts/build-levers.ts` | `outputs/levers/`, `app/public/bundles/pa/levers.json` |
 | Combined pending bills (each alone, combined on one lot ledger, interaction) | `app/scripts/combo-runs.ts`, `cli/bill-package.ts`, `app/scripts/build-combos.ts` | `outputs/combos/`, `app/public/bundles/pa/combos.json`, `validation/combos/checks.json`, `validation/combos/state_draws.json` |
 | Fiscal amounts by level of government and the Public budgets bundles | `pipeline/fiscal.py`, `app/scripts/build-fiscal.ts` | `validation/fiscal/fiscal_<fips>.json`, `app/public/bundles/<abbr>/fiscal.json` |

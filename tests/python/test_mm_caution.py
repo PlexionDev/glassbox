@@ -82,7 +82,7 @@ def test_missing_middle_briefs_drop_the_odds_and_show_the_alternative():
             text = plain((GEN / spec / f"{stem}.md").read_text())
             paras = [p for p in text.split("\n\n") if p.strip()]
             head = next(i for i, p in enumerate(paras) if p.startswith("**Relative to current law"))
-            assert paras[head + 2].startswith(ALT), f"{spec}/{stem}"
+            assert paras[head + 2].startswith(ALT.replace("E-074, ", "")), f"{spec}/{stem}"  # D-428: briefs carry no codes
             assert "Odds:" not in text, f"{spec}/{stem} still has an odds line"
     rows = [ln for ln in plain((ROOT / "docs/POLICY_SCENARIO_COMPARISON.md").read_text()).splitlines() if ln.startswith("|")]
     for ln in [x for x in rows if ("Missing-middle benchmark" in x and "of current law" in x) or x.startswith("| HB 2185 |")]:
@@ -140,10 +140,10 @@ def test_sensitivity_note_is_beside_every_missing_middle_and_hb2185_result():
     note = briefs.mm_sensitivity_plain(json.loads((ROOT / "validation/revision1/sensitivity.json").read_text()))
     for spec in ("pa-missing-middle", "pa-hb2185"):
         for stem in ("brief", "full"):
-            assert note in plain((GEN / spec / f"{stem}.md").read_text()), f"{spec}/{stem}"
+            assert note.replace(" (D-287)", "") in plain((GEN / spec / f"{stem}.md").read_text()), f"{spec}/{stem}"  # D-428: no codes
     for spec, near in (("pa-current-law", "PA missing middle near 2,100 and HB 2185 near 1,300"), ("nh-current-law", "New Hampshire missing middle near 270")):
         text = plain((GEN / spec / "brief.md").read_text())
-        assert "Sensitivity (D-287): blind tests show these estimates likely run high" in text and near in text and SENS_TAIL in text, spec
+        assert "Sensitivity: blind tests show these estimates likely run high" in text and near in text and SENS_TAIL in text, spec
     # freeze-5: the comparison's text carries no decision or experiment codes, so its note reads "Sensitivity:"
     assert note.replace(" (D-287)", "") in plain((ROOT / "docs/POLICY_SCENARIO_COMPARISON.md").read_text())
     hb = [ln for ln in plain((ROOT / "docs/POLICY_SCENARIO_COMPARISON.md").read_text()).splitlines() if ln.startswith("| HB 2185 |")]

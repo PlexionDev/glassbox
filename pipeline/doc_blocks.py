@@ -54,7 +54,7 @@ import re
 import sys
 from pathlib import Path
 
-from pipeline.briefs import Ctx, Lit, Src, e191_note, e191_plain, inline_md, mm_sensitivity
+from pipeline.briefs import Ctx, Lit, Src, e191_note, e191_plain, inline_md, mm_sensitivity, plain
 
 ROOT = Path(__file__).resolve().parent.parent
 OVERVIEW = ROOT / "docs/MODEL_ASSUMPTIONS_OVERVIEW.md"
@@ -83,7 +83,9 @@ SOURCES = {"hum": "validation/humming.json", "card": "validation/calibration_car
            # D-362: range reliability by evidence set and county size, placebo power and the parking cost centre
            "bench": "validation/baseline_benchmarks_rolling.json", "benchold": "validation/baseline_benchmarks.json",
            "power": "validation/experiments/e108c/power.json", "med": "validation/input_medians.json",
-           "eps": "validation/revision1/frozen_episode_scores.json"}  # D-362: the held-out episodes' scored years and no-reform comparator
+           "eps": "validation/revision1/frozen_episode_scores.json",  # D-362: the held-out episodes' scored years and no-reform comparator
+           # D-428: the Spokane tuning case scored once (E-196): its result and forecast records, never edited
+           "e196": "validation/accuracy/e196/result.json", "e196f": "validation/accuracy/e196/forecast.json"}
 CASE_NAMES = {"ca_adu_2017": "California ADU laws", "mpls_2040_2019": "Minneapolis's citywide plan (three homes and parking)",
               "nh_adu_2017": "New Hampshire ADU law", "portland_rip_2020": "Portland Residential Infill Project",
               "houston_lot_size_2013": "Houston minimum lot size", "austin_home_2023": "Austin HOME"}
@@ -529,6 +531,20 @@ def render_card(c: Ctx) -> str:
                      "fold_choices": {k: v["chosen"] for k, v in d["folds"].items()}, "development_gate": d["development_gate"]},
         "beside": "D-287 (validation/revision1/sensitivity.json)",
     }
+    # D-428: the Spokane tuning case scored once (E-196), published as it fell (its registration's fail_path)
+    _e196_ok(c)
+    r, f = c.s["e196"].data, c.s["e196f"].data
+    card["tuning_case_scored_once"] = {
+        "decision": "D-418", "experiment": "E-196", "case": r["case_id"], "role": "tuning case scored once (not blind evidence)",
+        "verdict": r["readings"]["result"], "statement": plain(e196_segs(c)),
+        "forecast_80pct": f["forecast_80pct"], "forecast_50pct": {"p25": f["forecast_quantiles"]["p25"], "p75": f["forecast_quantiles"]["p75"]},
+        "no_reform_80pct": {k: f["benchmarks"]["no_reform_baseline_distribution"]["quantiles"][k] for k in ("p10", "p50", "p90")},
+        "actual": r["readings"]["actual"], "inside_80pct": r["readings"]["inside_80pct"], "inside_50pct": r["readings"]["inside_50pct"],
+        "interval_score_80": r["readings"]["d083"]["interval_score_80"],
+        "no_reform_range_interval_score_80": r["readings"]["d083"]["distribution_benchmark_interval_scores_80"]["no_reform_baseline_distribution"],
+        "checks": r["readings"]["d083"]["checks"], "score_label": r["score_label"],
+        "source": [E196_FILE, E196F_FILE],
+    }
     card["accuracy_record"] = accuracy_record(c, card)
     return json.dumps(card, indent=1, ensure_ascii=False) + "\n"
 
@@ -590,10 +606,18 @@ def accuracy_record(c: Ctx, card: dict) -> dict:
                  "naive_benchmark": {"what": "freeze-3's own rate, the comparator of the development gate", "freeze3_mean_wis_log": e1["freeze3_mean_wis_log"],
                                      "refit_mean_wis_log": e1["loco_mean_wis_log"]},
                  "source": SOURCES["e191"]})
+    t = card["tuning_case_scored_once"]  # D-428: E-196, the Spokane tuning case scored once
+    rows.append({"id": t["case"], "role": "tuning", "kind": "tuning case, scored once against freeze-5 as pre-registered (not blind evidence)",
+                 "scored_first": c.s["e196f"].data["forecast_quantity"]["years"][0], "scored_last": c.s["e196f"].data["forecast_quantity"]["years"][1],
+                 "inside_80pct": t["inside_80pct"], "interval_score_80": t["interval_score_80"], "verdict": t["verdict"],
+                 "naive_benchmark": {"what": "interval scores of the simple benchmarks scored with the case (pre-registered)",
+                                     "interval_score_80": {**c.s["e196"].data["readings"]["d083"]["benchmark_interval_scores_80"],
+                                                           **c.s["e196"].data["readings"]["d083"]["distribution_benchmark_interval_scores_80"]}},
+                 "source": E196_FILE})
     return {"decision": "D-362", "roles": ROLES,
             "description": "Every accuracy check on this card in one list: its role (tuning cases apart from confirmatory ones), the years it scored, "
                            "whether the outcome fell inside the 80% range and the simple benchmark it was compared with where one is stored. Copied "
-                           "from the rows above, validation/revision1/frozen_episode_scores.json and the E-188, E-189 and E-191 result files.",
+                           "from the rows above, validation/revision1/frozen_episode_scores.json and the E-188, E-189, E-191 and E-196 result files.",
             "rows": rows}
 
 
@@ -954,6 +978,83 @@ def overview_fiscal(c: Ctx) -> str:
                "headline (docs/WEAKNESSES.md, ", Lit("ref", "W12"), ")."])
 
 
+# ------------------------------------------------------------------------------------------- E-196 result (D-428)
+
+# D-428: the Spokane tuning case, scored once against freeze-5 (E-196, D-418; validation/accuracy/e196/result.json and
+# forecast.json, never edited), published as it fell wherever its registration's fail_path names: the calibration card,
+# docs/DISCLOSURES.md and docs/WEAKNESSES.md (Model and Assumptions is another lane's file). Plain words, no codes.
+E196_FILE = "validation/accuracy/e196/result.json"
+E196F_FILE = "validation/accuracy/e196/forecast.json"
+FREEZE5 = Lit("e196", "freeze-5")
+
+
+def _e196_ok(c: Ctx) -> None:
+    """The facts the text states in words; a different record stops the generator (rewrite the text)."""
+    r, f = c.s["e196"], c.s["e196f"]
+    rd = r.v("/readings")
+    chk = rd["d083"]["checks"]
+    lo, hi = f.v("/forecast_80pct/p10"), f.v("/forecast_80pct/p90")
+    nq = f.v("/benchmarks/no_reform_baseline_distribution/quantiles")
+    act, med, nmed = rd["actual"], f.v("/forecast_80pct/p50"), f.v("/benchmarks/no_reform_baseline_median/value")
+    ok = (r.v("/experiment") == "E-196" and r.v("/stub") is False and rd["result"] == "FAIL" and rd["d083"]["verdict"] == "fail"
+          and rd["inside_80pct"] and rd["inside_50pct"] and lo <= act <= hi
+          and f.v("/forecast_quantiles/p25") <= act <= f.v("/forecast_quantiles/p75") and nq["p10"] <= act <= nq["p90"]
+          and abs(act - med) < abs(act - nmed)
+          and chk["abs_log_error_at_most"] and chk["interval_score_beats_both_benchmarks"] and chk["pit_inside"]
+          and not chk["interval_score_beats_no_reform_distribution"]
+          and rd["d083"]["interval_score_80"] == hi - lo and rd["d083"]["distribution_benchmark_interval_scores_80"]["no_reform_baseline_distribution"] == nq["p90"] - nq["p10"]
+          and hi - lo > nq["p90"] - nq["p10"] and f.v("/forecast_quantity/years") == [2023, 2025])
+    if not ok:
+        raise SystemExit(f"{E196_FILE} does not record the FAIL the Spokane text states (inside both ranges, median closer, wider range scored worse): rewrite it")
+
+
+def e196_segs(c: Ctx) -> list:
+    _e196_ok(c)
+    d = "/readings/d083"
+    return ["Spokane, a tuning case, was scored once against ", FREEZE5, " as pre-registered: homes in ", Lit("lim", "2 to 4"),
+            " unit buildings permitted in the City of Spokane in ", Lit("e196", "2023 to 2025"), ", forecast as of mid-", Lit("e196", "2022"),
+            " from data before its reform. The verdict is FAIL. The actual count, ", c.n("e196", "/readings/actual", "int"), ", fell inside both the ",
+            Lit("interval", "80%"), " range (", c.n("e196f", "/forecast_80pct/p10", "int"), " to ", c.n("e196f", "/forecast_80pct/p90", "int"),
+            ") and the ", Lit("interval", "50%"), " range (", c.n("e196f", "/forecast_quantiles/p25", "int"), " to ", c.n("e196f", "/forecast_quantiles/p75", "int"),
+            "), and the with-reform median, ", c.n("e196f", "/forecast_80pct/p50", "int"), ", was closer to it than the no-reform median, ",
+            c.n("e196f", "/benchmarks/no_reform_baseline_median/value", "int"), ". But the with-reform ", Lit("interval", "80%"), " range scored ",
+            c.n("e196", f"{d}/interval_score_80", "int"), " against the no-reform range's ",
+            c.n("e196", f"{d}/distribution_benchmark_interval_scores_80/no_reform_baseline_distribution", "int"),
+            " (lower is better): both held the actual, and the with-reform range was wider, so the last of the four checks in the pass rule failed. "
+            "Spokane's earlier figures informed a production setting (how fast missing-middle building ramps up) before the case was sealed, so even "
+            "a pass would not have been blind evidence. The score is directional: the ranges are set for five-year totals and the score reads three "
+            "years. Production stays ", FREEZE5, " as tagged; nothing is retuned or rescored on Spokane, and any rebuild of the missing-middle "
+            "layer is registered fresh and checked on unseen evidence."]
+
+
+def e196_disclosures(c: Ctx) -> str:
+    return md(e196_segs(c) + [" Sources: ", Lit("ref", E196_FILE), " and ", Lit("ref", E196F_FILE), "."])
+
+
+def e196_weakness(c: Ctx) -> str:
+    """No reform case scored once has passed: the two fresh cases (calibration card) and Spokane (E-196)."""
+    _e196_ok(c)
+    cases = c.s["card"].v("/fresh_cases/cases")
+    want = {"raleigh_missing_middle_2021": 0, "grand_rapids_housing_now_2018": 1}
+    for case, i in want.items():
+        if cases[i]["case"] != case or not cases[i]["verdict"].startswith("FAIL"):
+            raise SystemExit(f"calibration card: {case} is not recorded as FAIL at position {i}: rewrite the no-pass text")
+    if (cases[0]["inside_80pct"] or not cases[0]["actual"] < cases[0]["forecast_80pct"]["p10"] or not cases[1]["inside_80pct"]
+            or not cases[1]["forecast_80pct"]["p50"] > cases[1]["actual"] or cases[1]["d083_checks"]["interval_score_beats_no_reform_distribution"]):
+        raise SystemExit("calibration card: the fresh cases' inside-range readings differ from the no-pass text: rewrite it")
+    fc = lambda i, k: c.n("card", f"/fresh_cases/cases/{i}/{k}", "int")  # noqa: E731
+    return md(["No reform case scored once has passed. Raleigh's missing-middle rules (a fresh case, scored blind) failed: the actual, ",
+               fc(0, "actual"), ", fell below its ", Lit("interval", "80%"), " range (", fc(0, "forecast_80pct/p10"), " to ", fc(0, "forecast_80pct/p90"),
+               "). Grand Rapids's zoning changes (a fresh case, scored blind) failed: the actual, ", fc(1, "actual"), ", fell inside the range (",
+               fc(1, "forecast_80pct/p10"), " to ", fc(1, "forecast_80pct/p90"), "), but the median, ", fc(1, "forecast_80pct/p50"),
+               ", ran high and the range scored worse than the no-reform range. Spokane (a tuning case, so not blind) failed: the actual, ",
+               c.n("e196", "/readings/actual", "int"), ", fell inside the range (", c.n("e196f", "/forecast_80pct/p10", "int"), " to ",
+               c.n("e196f", "/forecast_80pct/p90", "int"), ") and the median was closer than the no-reform one, but the range was wider than the "
+               "no-reform range and scored worse. So the reform layers have no passed test on a reform scored once: every reform figure is a "
+               "model estimate whose direction past cases support only in part. Sources: ", Lit("ref", "validation/calibration_card.json"),
+               " (fresh_cases) and ", Lit("ref", E196_FILE), "."])
+
+
 BLOCKS = {OVERVIEW: {**{name: run_id_block(src) for name, src in RUN_ID_BLOCKS.items()}, "overview_humming": overview_humming, "overview_range": overview_range, "overview_read": overview_read,
                      "overview_sobol": overview_sobol, "overview_mm_sensitivity": overview_mm_sensitivity, "overview_fiscal": overview_fiscal},
           MA: {"ma_retrocasts": ma_retrocasts, "ma_terms_limit": ma_terms_limit, "ma_builder_g0": ma_builder_g0, "ma_e188": ma_e188, "ma_d345": d345_ranges, "ma_e191": ma_e191,
@@ -961,8 +1062,9 @@ BLOCKS = {OVERVIEW: {**{name: run_id_block(src) for name, src in RUN_ID_BLOCKS.i
           PARTA: {"parta_terms": parta_terms},
           V2SPEC: {"v2_truth_terms": v2_truth_terms},
           F4REG: {"e188_registration": e188_registration}, F4IMP: {"e188_implementation": e188_implementation},
-          DISCLOSURES: {"e188_disclosures": e188_disclosures, "d345_disclosures": d345_disclosures},
-          WEAKNESSES: {"e188_weakness": e188_weakness, "d345_weakness": d345_weakness, "reliability_weakness": reliability_weakness}}
+          DISCLOSURES: {"e188_disclosures": e188_disclosures, "d345_disclosures": d345_disclosures, "e196_disclosures": e196_disclosures},
+          WEAKNESSES: {"e188_weakness": e188_weakness, "d345_weakness": d345_weakness, "reliability_weakness": reliability_weakness,
+                       "e196_weakness": e196_weakness}}
 
 
 RUN_SOURCES = ("run", "nh", "hb2186", "sb1346", "hb2185", "levers")

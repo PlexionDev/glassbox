@@ -473,7 +473,7 @@
      "id": "population_thresholds",
      "lever": "missing_middle",
      "mapping": "default",
-     "description": "Left out: the permission applies wherever single-family homes are allowed, as the run applies it.",
+     "description": "Left out: the permission applies wherever single-family homes are allowed, as this draft's own run applies it (no population tiers). The official HB 2185 run applies section 602(d)'s tiers instead (--reach-population hb2185), so this draft's estimate is the statewide what-if run's, not the official run's.",
      "included": false,
      "setting": "include_population_thresholds"
     },
@@ -787,7 +787,7 @@
   {
    "check": "population and density thresholds match the run",
    "status": "pass",
-   "detail": "Not carried: the text applies the permission wherever single-family homes are allowed, as the run does."
+   "detail": "Not carried: the text applies the permission wherever single-family homes are allowed, and so does the run it is paired with (no population tiers)."
   },
   {
    "check": "conflict treatment or adoption default for each mandate",
@@ -820,6 +820,6 @@
    "detail": "runs at PDF export (Rules Gate R14 validator, tools/brief_check.py)"
   }
  ],
- "docx_sha256": "a8714802cd511904f79b9fff97dca2e083b000e44b4969cff92d1e76191731c4",
- "html_sha256": "eb286f635a9e1a16be367c3b830132f6474b8d2c7679bab7c462c53880d81172"
+ "docx_sha256": "ce1aafb0c05e8f429c6fa6278b7aacdfe1ac37c7f932679328ebac263f9cc950",
+ "html_sha256": "4dcd28f87b33e36e5061b42dd92e52ef683f947bea8812320ee1a273994281f6"
 }

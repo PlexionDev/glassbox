@@ -484,7 +484,12 @@ export function leverSettings(kind: Kind, s: Record<string, any>, home: Snap, id
   const set: { id: string; value: number }[] = [];
   const options: Record<string, string> = { "exclude-places": "4260000:42101,4261000:42003" };
   if (kind === "adu") { options["adu-headline"] = "all_types"; if (s.deadline_days === 14) options["approval-clock"] = "pa_sb1346"; }
-  else { set.push({ id: "middle_max_units", value: s.max_units }); if (s.include_no_parking_minimums) options["middle-parking"] = "market"; }
+  else {
+    set.push({ id: "middle_max_units", value: s.max_units });
+    // D-428: a draft that carries section 602(d)'s tiers is run with them, as the official HB 2185 run is
+    if (s.include_population_thresholds) options["reach-population"] = "hb2185";
+    if (s.include_no_parking_minimums) options["middle-parking"] = "market";
+  }
   const P = leverRows("PA", kind, [...ids, "mpc_reach"], omitted, s).map(toProvision);
   return { schema_version: 1, kind: "glassbox.lever_settings", law_package_version: PACKAGE_VERSION,
     jurisdiction: { state_fips: home.jurisdiction.state_fips, name: home.jurisdiction.name },
@@ -588,14 +593,21 @@ export function termUseCheck(bill: StarterBill, home: Snap, code: string, defsSe
       : `No other section in the ${home.snapshot_date} snapshot of the ${code} uses ${terms.map((t) => `"${t}"`).join(", ")} (the snapshot may hold an extract of the act).` };
 }
 
-/** §4e (D-274): the population and density thresholds, read the way the run reads them. Carried, they withhold the
- *  permission below the thresholds while the run applies it in every municipality, and their density test names a
- *  zoning district but computes density over the whole municipality: both are flagged for counsel. */
-export function thresholdCheck(bill: StarterBill): Check {
+/** §4e (D-274; D-428): the population and density thresholds against the reach setting of the run the draft is paired
+ *  with (its --reach-population option; by default the draft's own run). Text and run must agree: tiers in the text and
+ *  a run in every municipality, or the reverse, fails. Carried and matched, the density test is still flagged for
+ *  counsel: it names a zoning district, but the run reads density over the whole municipality. */
+export function thresholdCheck(bill: StarterBill, runReach: string | null = bill.lever_settings?.model_inputs.options["reach-population"] ?? null): Check {
   const on = bill.provenance.some((r) => r.provision === "population_thresholds");
-  return { check: "population and density thresholds match the run", status: on ? "flag" : "pass",
-    detail: on ? "The text applies the permission only above population or density thresholds; the run applies it in every municipality (lever row population_thresholds, bias over). The density test names a municipality zoning district but divides the municipality's whole population by its land area: whether it is a district or a municipal test is a question for counsel."
-      : "Not carried: the text applies the permission wherever single-family homes are allowed, as the run does." };
+  const tiers = runReach === "hb2185";
+  const check = "population and density thresholds match the run";
+  if (on && tiers) return { check, status: "flag",
+    detail: "Carried, and the run applies the same tiers by whole municipality (--reach-population hb2185). The density test names a zoning district, but the run reads density over the whole municipality, so a district denser than its municipality is not seen: whether it is a district or a municipal test is a question for counsel." };
+  if (on) return { check, status: "fail",
+    detail: "The text applies the permission only above population or density thresholds, but the run it is paired with applies it in every municipality: the run overstates this text in the municipalities below the thresholds. Pair it with a run that applies the tiers (--reach-population hb2185)." };
+  if (tiers) return { check, status: "fail",
+    detail: "The text applies the permission wherever single-family homes are allowed, but the run it is paired with applies section 602(d)'s tiers (--reach-population hb2185): the run leaves out the municipalities below the thresholds that this text reaches. Pair it with a run without the tiers." };
+  return { check, status: "pass", detail: "Not carried: the text applies the permission wherever single-family homes are allowed, and so does the run it is paired with (no population tiers)." };
 }
 
 const MANDATE = /\b(?:shall|must) (?:allow|permit|adopt|be a permitted use|make|approve)\b|\bshall be a permitted use\b/i;
@@ -637,7 +649,7 @@ export function omittedCheck(bill: StarterBill): Check {
       + (bad.length ? ` Left out with no setting: ${bad.map((x) => x.source).join(", ")}.` : "") + (off.length ? ` Construction clause turned off: ${off.map((x) => x.source).join(", ")} (rules of general application are no longer said to stay in force).` : "") };
 }
 
-export function checkStarterBill(bill: StarterBill, home: Snap): Check[] {
+export function checkStarterBill(bill: StarterBill, home: Snap, runReach?: string | null): Check[] {
   const out: Check[] = [];
   const secs = new Map((home.records["statute_section"] ?? []).filter((s) => s.code === "MPC").map((s) => [`MPC ${s.section}`, s]));
   const bad = bill.parts.filter((p) => (p.kind === "amend" && !secs.has(p.target)) || (p.kind === "add" && secs.has(p.target)));
@@ -666,7 +678,7 @@ export function checkStarterBill(bill: StarterBill, home: Snap): Check[] {
   const mpc107 = (home.records["statute_section"] ?? []).find((s) => s.code === "MPC" && s.section === "107");
   out.push(undefinedTermsCheck(bill, mpc107 ? definedTerms(mpc107.text) : []));
   out.push(termUseCheck(bill, home, "MPC", "107"));
-  if (bill.bill === "missing_middle") out.push(thresholdCheck(bill));
+  if (bill.bill === "missing_middle") out.push(runReach === undefined ? thresholdCheck(bill) : thresholdCheck(bill, runReach));
   out.push(conflictTreatmentCheck(bill, bill.bill === "adu" ? "include_adoption_default" : undefined));
   out.push(reverseXrefCheck(bill, home, "MPC", (t) => new RegExp(`\\bsection ${esc(t)}(?![.\\d])(?:\\([a-z0-9]+\\))*`, "i")));
   out.push(leverCheck(bill));

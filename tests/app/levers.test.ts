@@ -166,7 +166,11 @@ test("accuracy record (D-362): tuning cases apart from confirmatory ones, every 
   const tuning = all.record.filter((r) => r.role === "tuning");
   assert.deepEqual(tuning.map((r) => r.id).sort(), ["austin_home_2023", "ca_adu_2017", "houston_lot_size_2013", "mpls_2040_2019", "nh_adu_2017", "portland_rip_2020"]);
   assert.ok(tuning.every((r) => !r.confirmatory), "a tuning case is never counted as a test");
-  assert.deepEqual(all.tests.map((r) => r.id), ["E-188", "E-189", "E-191"]);
+  // D-428/D-429: Spokane is a tuning case in the record, shown as scored once: listed with the scored tests, never as a blind or confirmatory one
+  const spokane = all.record.find((r) => r.id === "spokane_boca_2022");
+  assert.equal(spokane?.role, "scored_once");
+  assert.equal(spokane?.confirmatory, false);
+  assert.deepEqual(all.tests.map((r) => r.id), ["E-188", "E-189", "E-191", "spokane_boca_2022"]);
   assert.ok(all.record.every((r) => r.window.length > 0), "every check states the years it scored");
   assert.ok(all.rows.every((r) => r.role && r.window), "every panel row carries its role and window");
   assert.equal(all.record.find((r) => r.id === "grand_rapids_housing_now_2018")?.inside, true, "Grand Rapids fell inside its 80% range");

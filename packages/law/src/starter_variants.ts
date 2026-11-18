@@ -10,7 +10,10 @@
  *         Municipalities Planning Code sections the snapshot holds, so a pass on a scan of the act can be read for
  *         what it covers: those sections, not the whole act.
  *         Variants: the ADU bill at its defaults (an MPC amendment with the 14-day decision deadline) and the
- *         missing-middle bill at 2, 3 and 4 homes per building, with and without its no-parking-minimums provision.
+ *         missing-middle bill at 2, 3 and 4 homes per building, with and without its no-parking-minimums provision, plus
+ *         the four-home draft with HB 2185's section 602(d) tiers (D-428). Each names the stored run it is shown with
+ *         (paired_run) and its threshold check reads that run's reach. bill_status: each tracked bill's printer's number
+ *         and last recorded action, from the snapshot's bill records (D-428).
  * Why:    the static app cannot run this package in the browser, and the model side may not import it (the two
  *         interface rule, tests/contract.test.ts). The app reads this document as data, like a run bundle.
  * Output: `node packages/law/src/cli.ts starter-variants --out <file>` (the app's copy is
@@ -19,16 +22,26 @@
 
 import { FLOOR_CAVEAT, FLOOR_ID } from "./floor.ts";
 import { toModelCommand } from "./contract.ts";
-import type { Kind, Snap, StarterBill } from "./starter.ts";
+import { thresholdCheck, type Kind, type Snap, type StarterBill } from "./starter.ts";
 
-export interface VariantSpec { id: string; kind: Kind; settings: Record<string, number | boolean> }
+/** D-428: the stored full run each draft is shown with (the dashboard's lever-run id) and that run's reach setting
+ *  (--reach-population; null = every municipality). The draft's threshold check is read against it, so text and run must
+ *  agree. HB 2185's official run applies section 602(d)'s tiers; the statewide run at four homes is a what-if. */
+export interface PairedRun { id: string; reach: "hb2185" | null; what_if: boolean }
+export interface VariantSpec { id: string; kind: Kind; settings: Record<string, number | boolean>; run: PairedRun }
 export const VARIANTS: VariantSpec[] = [
-  { id: "adu_default", kind: "adu", settings: {} },
+  { id: "adu_default", kind: "adu", settings: {}, run: { id: "official_sb1346", reach: null, what_if: false } },
   ...[2, 3, 4].flatMap((u): VariantSpec[] => [
-    { id: `mm_u${u}_no_parking_minimums`, kind: "missing_middle", settings: { max_units: u, include_no_parking_minimums: true } },
-    { id: `mm_u${u}_parking_minimums_kept`, kind: "missing_middle", settings: { max_units: u, include_no_parking_minimums: false } },
+    { id: `mm_u${u}_no_parking_minimums`, kind: "missing_middle", settings: { max_units: u, include_no_parking_minimums: true },
+      run: u === 4 ? { id: "f5_reach_statewide_hb2185", reach: null, what_if: true } : { id: `mm_u${u}_market`, reach: null, what_if: false } },
+    { id: `mm_u${u}_parking_minimums_kept`, kind: "missing_middle", settings: { max_units: u, include_no_parking_minimums: false },
+      run: { id: `mm_u${u}_required`, reach: null, what_if: false } },
   ]),
+  // D-428: HB 2185's own reading, with section 602(d)'s tiers, for the official run
+  { id: "mm_u4_no_parking_minimums_tiers", kind: "missing_middle", settings: { max_units: 4, include_no_parking_minimums: true, include_population_thresholds: true },
+    run: { id: "official_hb2185", reach: "hb2185", what_if: false } },
 ];
+const THRESHOLD_CHECK = "population and density thresholds match the run";
 
 type Build = (kind: Kind, settings: Record<string, number | boolean>, snaps: Snap[]) => { bill: StarterBill; checks: { check: string; status: string; detail?: string }[] };
 
@@ -46,7 +59,10 @@ const WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eig
 export function starterVariants(build: Build, snaps: Snap[]): Record<string, unknown> {
   const variants: Record<string, unknown> = {};
   for (const v of VARIANTS) {
-    const { bill, checks } = build(v.kind, v.settings, snaps);
+    const built = build(v.kind, v.settings, snaps);
+    const bill = built.bill;
+    // D-428: the threshold check reads the reach of the stored run the draft is shown with, not only the draft's own
+    const checks = built.checks.map((c) => (c.check === THRESHOLD_CHECK ? thresholdCheck(bill, v.run.reach) : c));
     const fails = checks.filter((c) => c.status === "fail");
     if (fails.length) throw new Error(`${v.id}: checks failed: ${fails.map((c) => c.check).join("; ")}`);
     if (!bill.provenance.some((p) => p.provision === FLOOR_ID)) throw new Error(`${v.id}: no floor clause`);
@@ -59,6 +75,7 @@ export function starterVariants(build: Build, snaps: Snap[]): Record<string, unk
       provenance: bill.provenance.map((p) => ({ provision: p.provision, source: p.source, tier: (p as { tier?: string }).tier ?? null })),
       lever_settings: bill.lever_settings.provisions.map((p) => ({ id: p.id, lever: p.lever, mapping: p.mapping, ...(p.bias ? { bias: p.bias } : {}) })),
       model_command: toModelCommand(bill.lever_settings),
+      paired_run: v.run,
       checks: checks.map((c) => ({ check: c.check, status: c.status, note: c.detail ?? null, scope: SNAPSHOT_SCANS.has(c.check) ? "snapshot extract" : null })),
     };
   }
@@ -75,5 +92,18 @@ export function starterVariants(build: Build, snaps: Snap[]): Record<string, unk
       note: `The checks that scan the act read the package's snapshot of the Municipalities Planning Code, which holds ${WORDS[mpc.length] ?? "a few"} of its sections (sections ${list}), not the whole act. A pass on those checks means nothing was found in those sections; other sections of the act were not read.`,
     },
     variants,
+    bill_status: billStatus(snaps[0]),
   };
+}
+
+/** D-428: each tracked bill's printer's number and last recorded action, as the snapshot's bill records hold them, for the
+ *  briefing memo's status line; as_of is the snapshot's date. */
+export const TRACKED = ["HB 2185", "HB 2186", "SB 1346"];
+export function billStatus(snap: Snap | undefined): Record<string, { bill: string; version: string; last_action: string; as_of: string }> {
+  const out: Record<string, { bill: string; version: string; last_action: string; as_of: string }> = {};
+  for (const r of (snap?.records["bill"] ?? []) as { number: string; status_history?: { version: string; action: string }[] }[]) {
+    const last = r.status_history?.at(-1);
+    if (TRACKED.includes(r.number) && last) out[r.number] = { bill: r.number, version: last.version, last_action: last.action, as_of: snap!.snapshot_date };
+  }
+  return out;
 }

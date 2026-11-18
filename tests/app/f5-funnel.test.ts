@@ -534,7 +534,7 @@ test("D-396 M6: the generated report uses the screen's headline, gross detail an
   const { render } = await import("../../app/scripts/build-outputs.ts");
   const text = (geo: { kind: "county" | "house"; id: string }) => render({ geo, policy: "hb2185", economy: "typical", user: {} } as never, "report").html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
   const t = text({ kind: "county", id: "42003" });
-  assert.match(t, /Homes the bill allows: [\d,]+ homes \( ?80% range [\d,]+ to [\d,]+ ?\) added, on /);
+  assert.match(t, /Homes the bill allows(?: \(basis: [^)]*\))?: [\d,]+ homes \( ?80% range [\d,]+ to [\d,]+ ?\) added, on /);
   assert.match(t, /homes \( ?80% range [\d,]+ to [\d,]+ ?\) in all, including the existing house/);
   assert.match(t, /Lots estimated from /);
   // D-401: Adams, Jefferson and House 91 are observed zeros reported by the county permit office, with its note
