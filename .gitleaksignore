@@ -1,0 +1,6 @@
+# D-434 (approved by Paul): three false positives, ignored by exact fingerprint only. Each is a SHA-256 of a code file
+# (pipeline/source_access.py, pipeline/citation_access.py, pipeline/scoring_unlock.py) recorded in the October permits dry run;
+# the generic-api-key rule matches the words access and unlock in the file names. No secret. Every other finding still fails.
+64d6d3c438f59b640c9c35099e15208f5c3a6513:validation/accuracy/e197/dry_run.json:generic-api-key:20
+64d6d3c438f59b640c9c35099e15208f5c3a6513:validation/accuracy/e197/dry_run.json:generic-api-key:21
+64d6d3c438f59b640c9c35099e15208f5c3a6513:validation/accuracy/e197/dry_run.json:generic-api-key:29
