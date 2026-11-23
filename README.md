@@ -118,6 +118,7 @@ Apache License 2.0 ([LICENSE](LICENSE)); third-party data attributions in [NOTIC
 6. `make validate` — cross-validation on the tuning sets: hide-one-county and hide-one-state errors, maps of misses.
 7. `make rules-check` — the Rules Gate: secrets, licenses, data, personal data, provenance, copy guide ([RULES-GATE.md](RULES-GATE.md)).
    `make sbom` writes the CycloneDX SBOMs (Python, root npm, app npm) to `outputs/sbom/` and checks that every installed package is in them with a license.
+   The committed SBOM, [`docs/sbom/glassbox.cdx.json`](docs/sbom/glassbox.cdx.json) (CycloneDX 1.6), lists every package pinned in `uv.lock`, `package-lock.json` and `app/package-lock.json` with its license, archive hash and dependency graph. `make sbom-lock` remakes it offline from the lock files, and `make test` fails when it no longer matches them.
 8. `make briefs` — the one-page and full briefs and the Policy Scenario Comparison from the committed run files, every number checked against its run (R14).
 9. `make golden-ci` and `make eval-recompute` — the golden-run check on fixtures, and every scorecard number recomputed from the saved forecasts (the latter needs `data/eval/`, which is not committed).
 
