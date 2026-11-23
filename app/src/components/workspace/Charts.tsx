@@ -11,6 +11,7 @@
  */
 import { insideClass, scaleFloor, sourceShort } from "../../../lib/chartMarks.ts";
 import { formatCount } from "../../../lib/stats.ts";
+import { namedCodes } from "../../../lib/plain.ts";
 
 type Q = [number, number, number];
 const W = 560;
@@ -70,7 +71,7 @@ export function RangeRows({ title, rows, ownScale = false }: { title: string; ro
                 </svg>
               ) : null}
             </span>
-            <span role="cell" className="ws-row-num" title={r.src}>
+            <span role="cell" className="ws-row-num" title={namedCodes(r.src)}>
               {r.q ? <><strong>{formatCount(r.q[1])}</strong> ({formatCount(r.q[0])} to {formatCount(r.q[2])})</> : <span className="ws-na">{r.note ?? "no figure in the runs"}</span>}
               {r.mark !== undefined && r.mark !== null && <> · {r.markLabel ?? "actual"} <strong>{formatCount(r.mark)}</strong></>}
             </span>
@@ -115,7 +116,7 @@ export function ChartSource({ srcs }: { srcs: (string | null | undefined)[] }) {
   const all = [...new Set(srcs.filter((x): x is string => !!x))];
   if (!all.length) return null;
   const short = [...new Set(all.map(sourceShort))];
-  return <p className="ws-chart-src" data-chart-source="1" title={all.join("; ")}>Source: {short.join("; ")}.</p>;
+  return <p className="ws-chart-src" data-chart-source="1" title={namedCodes(all.join("; "))}>Source: {short.join("; ")}.</p>;
 }
 
 export function niceMax(v: number): number {

@@ -1,0 +1,40 @@
+/* National map (/national/): a plain SVG map, its legend, the reading beside it and the table of every state. */
+
+.nat-figure { margin: 0; }
+.nat-map { display: block; width: 100%; height: auto; }
+.nat-state { stroke: var(--nat-line); stroke-width: 0.8; vector-effect: non-scaling-stroke; cursor: pointer; }
+.nat-state:focus { outline: none; }
+.nat-marker { stroke: var(--nat-line); stroke-width: 1.5; vector-effect: non-scaling-stroke; cursor: pointer; }
+.nat-c0 { fill: var(--nat-c0); background: var(--nat-c0); }
+.nat-c1 { fill: var(--nat-c1); background: var(--nat-c1); }
+.nat-c2 { fill: var(--nat-c2); background: var(--nat-c2); }
+.nat-c3 { fill: var(--nat-c3); background: var(--nat-c3); }
+.nat-c4 { fill: var(--nat-c4); background: var(--nat-c4); }
+.nat-halo { fill: none; stroke: var(--color-bg); stroke-width: 7; vector-effect: non-scaling-stroke; pointer-events: none; }
+.nat-outline { fill: none; stroke: var(--nat-sel); stroke-width: 3; vector-effect: non-scaling-stroke; pointer-events: none; }
+.nat-outline-focus { stroke: var(--color-focus); stroke-width: 4; }
+.nat-labels { pointer-events: none; }
+.nat-label { font-size: 15px; font-weight: 600; text-anchor: middle; dominant-baseline: central; }
+.nat-label-c0, .nat-label-c1, .nat-label-c2 { fill: var(--nat-label-on-light); }
+.nat-label-c3, .nat-label-c4 { fill: var(--nat-label-on-dark); }
+@media (max-width: 600px) { .nat-labels { display: none; } }
+
+.nat-swatch { display: inline-block; width: 1.1em; height: 0.8em; border: 1px solid var(--nat-line); vertical-align: -0.05em; }
+.nat-legend-title { font-weight: 600; margin: 0 0 var(--space-1); }
+.nat-legend ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); }
+.nat-legend li { white-space: nowrap; }
+.nat-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); grid-template-areas: "map read" "legend read"; gap: var(--space-2) var(--space-4); }
+.nat-map-col { grid-area: map; min-width: 0; }
+.nat-reading { grid-area: read; align-self: start; margin: 0; }
+.nat-legend { grid-area: legend; }
+@media (max-width: 760px) { .nat-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "map" "read" "legend"; } }
+.nat-reading h2 { margin-top: 0; }
+.nat-src { overflow-wrap: anywhere; }
+.nat-table .nat-fig-row th, .nat-table .nat-fig-row td { border-bottom: 0; padding-bottom: 0; }
+.nat-table .nat-src { font-size: var(--font-size-small); color: var(--color-muted); padding-top: 0; }
+.nat-path { font-family: var(--font-mono); }
+.nat-table .nat-range { font-variant-numeric: tabular-nums; }
+.nat-table .nat-range .num { white-space: nowrap; }
+@media (max-width: 600px) { .nat-shade-col { display: none; } }
+#nat-table:focus { outline: none; }
+.nat-table tr.nat-row-sel > * { background: var(--color-surface-strong); }

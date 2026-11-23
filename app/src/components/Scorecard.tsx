@@ -8,13 +8,14 @@
 import { useEffect, useState } from "react";
 import { fetchReader } from "../../lib/loader.ts";
 import { FILE_LABEL, figureText, parseScorecard, tally, type Anchor, type ScoreTest, type ScorecardFile } from "../../lib/scorecard.ts";
+import { namedCodes } from "../../lib/plain.ts";
 
 const reader = fetchReader(`${import.meta.env.BASE_URL}bundles`);
 
 const where = (f: ScorecardFile, a: { src: string; ptr: string }) => `${f.sources[a.src]?.path ?? a.src}#${a.ptr}`;
 
 function When({ f, a, note }: { f: ScorecardFile; a: Anchor | null; note?: string }) {
-  if (a) return <span title={where(f, a)} data-src={where(f, a)}>{a.text}</span>;
+  if (a) return <span title={namedCodes(where(f, a))} data-src={where(f, a)}>{a.text}</span>;
   return <>{note}</>;
 }
 
@@ -25,7 +26,7 @@ function TestCard({ f, t }: { f: ScorecardFile; t: ScoreTest }) {
       <header className="sc-test-head">
         <h3 id={id}>{t.name}</h3>
         {t.result
-          ? <p className="sc-result">Result: <strong className="sc-badge" title={where(f, t.result)} data-src={where(f, t.result)}>{t.result.text}</strong></p>
+          ? <p className="sc-result">Result: <strong className="sc-badge" title={namedCodes(where(f, t.result))} data-src={where(f, t.result)}>{t.result.text}</strong></p>
           : <p className="sc-result">Result: <strong className="sc-badge">Waiting</strong></p>}
       </header>
       <dl className="sc-facts">
@@ -37,14 +38,14 @@ function TestCard({ f, t }: { f: ScorecardFile; t: ScoreTest }) {
             <ul className="sc-figures">
               {t.figures.map((g) => {
                 const src = g.parts.map((p) => where(f, p)).join(" ");
-                return <li key={g.label} title={src} data-src={src}><span className="sc-fig-label">{g.label}:</span> {figureText(g)}</li>;
+                return <li key={g.label} title={namedCodes(src)} data-src={src}><span className="sc-fig-label">{g.label}:</span> {figureText(g)}</li>;
               })}
             </ul>
           </dd>
         </>}
         {t.explain && <>
           <dt>{t.explain.label}</dt>
-          <dd title={t.explain.parts.map((p) => where(f, p)).join(" ")} data-src={t.explain.parts.map((p) => where(f, p)).join(" ")}>{figureText(t.explain)}</dd>
+          <dd title={namedCodes(t.explain.parts.map((p) => where(f, p)).join(" "))} data-src={t.explain.parts.map((p) => where(f, p)).join(" ")}>{figureText(t.explain)}</dd>
         </>}
         <dt>What it means for you</dt>
         <dd>{t.takeaway}{t.caveat && <span className="sc-caveat"> {t.caveat}</span>}</dd>
@@ -59,7 +60,7 @@ function TestCard({ f, t }: { f: ScorecardFile; t: ScoreTest }) {
           {t.files.length > 0
             ? <ul className="sc-files">
                 {t.files.map((x) => <li key={x.path}>{FILE_LABEL[x.role]}: <code>{x.path}</code></li>)}
-                {t.fingerprint && <li>Registration fingerprint, recorded before scoring: <code title={where(f, t.fingerprint)} data-src={where(f, t.fingerprint)}>{t.fingerprint.text}</code></li>}
+                {t.fingerprint && <li>Registration fingerprint, recorded before scoring: <code title={namedCodes(where(f, t.fingerprint))} data-src={where(f, t.fingerprint)}>{t.fingerprint.text}</code></li>}
               </ul>
             : <span>The registration and its result will be listed here when the test is scored.</span>}
         </dd>
@@ -109,8 +110,8 @@ export function Scorecard() {
         <ul className="sc-registered">
           {f.registered!.map((r) => (
             <li key={r.key} data-test={r.key}>
-              <strong>{r.name}</strong>. <span className="sc-badge" title={where(f, r.status)} data-src={where(f, r.status)}>{r.status.text}</span>{" "}
-              <span className="sc-reg-date">(registered <span title={where(f, r.registered)} data-src={where(f, r.registered)}>{r.registered.text}</span>)</span>. {r.reason}{" "}
+              <strong>{r.name}</strong>. <span className="sc-badge" title={namedCodes(where(f, r.status))} data-src={where(f, r.status)}>{r.status.text}</span>{" "}
+              <span className="sc-reg-date">(registered <span title={namedCodes(where(f, r.registered))} data-src={where(f, r.registered)}>{r.registered.text}</span>)</span>. {r.reason}{" "}
               <span className="sc-reg-files">Check it yourself: {r.files.map((x, i) => <span key={x.path}>{i ? "; " : ""}{FILE_LABEL[x.role]}: <code>{x.path}</code></span>)}.</span>
             </li>
           ))}

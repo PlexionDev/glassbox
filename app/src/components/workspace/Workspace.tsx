@@ -34,7 +34,7 @@ import { bustCoverage, censusBasis, lowerEstimates, parseDisplayFigures, type Di
 import { BustCoverage, LowerEstimates } from "./RangeContext.tsx";
 import { CaveatLine } from "./CaveatLine.tsx";
 import { DOC_KINDS } from "../../../lib/outputs/generate.ts";
-import { plainCodes } from "../../../lib/plain.ts";
+import { namedCodes, plainCodes } from "../../../lib/plain.ts";
 import type { AccuracyFile } from "../../../lib/accuracy.ts";
 import { useAnswers } from "../useAnswers.ts";
 import { freezeLabel, tagFor } from "../../../lib/freeze.ts";
@@ -248,7 +248,7 @@ export function Workspace() {
   const fig = (c: Cite | null, what: string) => {
     const q = triple(c);
     if (!q) return <span className="ws-na">{NOT_AVAILABLE}</span>;
-    return <span className="ws-fig" title={`${what}: ${citeSource(wsE, c)}`} data-src={citeSource(wsE, c)}><strong>{formatCount(q[1])}</strong> homes (80% range {formatCount(q[0])} to {formatCount(q[2])})</span>;
+    return <span className="ws-fig" title={namedCodes(`${what}: ${citeSource(wsE, c)}`)} data-src={citeSource(wsE, c)}><strong>{formatCount(q[1])}</strong> homes (80% range {formatCount(q[0])} to {formatCount(q[2])})</span>;
   };
   const areaOptions = view.geo.kind === "state" ? [] : places.filter((p) => p.kind === view.geo.kind);
   const read = (s: string) => `Read for ${name}: ${s}`;
@@ -355,7 +355,7 @@ export function Workspace() {
         {yours && <> <strong className="ws-yours-flag" data-yours="true">Your assumptions are on.</strong> <button type="button" className="ws-linkish" onClick={reset} data-reset="scope">Back to official</button></>}</p>
 
       <section className={`ws-card ws-answer ${yours ? "ws-answer-yours" : ""}`} id="ws-answer" aria-labelledby="ws-answer-title">
-        <h1 id="ws-answer-title" className="ws-h1 ws-answer-line"><span className="ws-fig" title={answerSrc} data-src={answerSrc}>{answer}</span></h1>
+        <h1 id="ws-answer-title" className="ws-h1 ws-answer-line"><span className="ws-fig" title={namedCodes(answerSrc)} data-src={answerSrc}>{answer}</span></h1>
         <CaveatLine set={caveatsHere} where="answer" />
         <LowerEstimates rows={lower} range={addedQ ? `${formatCount(addedQ[0])} to ${formatCount(addedQ[2])}` : null} q={addedQ} mark={censusBasis(figs, st, view.policy)} src={answerSrc} />
         {(addedQ || (!choice && currentQ)) && !reach && <BustCoverage line={bust} />}
@@ -408,10 +408,10 @@ export function Workspace() {
             </dl>
           ) : (
             <dl className="ws-dl">
-              <dt>If nothing changes</dt><dd title={district ? "" : "bundles/nh/answers.json"}>{nhFig?.current ? qText(nhFig.current) : <span className="ws-na">{NOT_AVAILABLE}{district ? " (no current path by district in the New Hampshire bundle)" : ""}</span>}</dd>
+              <dt>If nothing changes</dt><dd title={namedCodes(district ? "" : "bundles/nh/answers.json")}>{nhFig?.current ? qText(nhFig.current) : <span className="ws-na">{NOT_AVAILABLE}{district ? " (no current path by district in the New Hampshire bundle)" : ""}</span>}</dd>
               {choice && <>
                 <dt>Added homes under {policyLabel}</dt>
-                <dd title={src.results}>{nhFig?.added ? qText(nhFig.added) : <span className="ws-na">{NOT_AVAILABLE} ({nhFig?.addedWhy})</span>}</dd>
+                <dd title={namedCodes(src.results)}>{nhFig?.added ? qText(nhFig.added) : <span className="ws-na">{NOT_AVAILABLE} ({nhFig?.addedWhy})</span>}</dd>
               </>}
             </dl>
           )}

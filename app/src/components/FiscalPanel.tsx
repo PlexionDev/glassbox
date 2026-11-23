@@ -11,7 +11,7 @@
  *       "not available"; districts read "not available for districts (counted by county)". Neutral words only.
  * Inputs: the bundle (null when the state has none), the policy, the area, and whether your assumptions are on.
  */
-import { plainCodes } from "../../lib/plain.ts";
+import { namedCodes, plainCodes } from "../../lib/plain.ts";
 import { useEffect, useState } from "react";
 import { fetchReader } from "../../lib/loader.ts";
 import { FISCAL_TEXT, LEVELS, closureRows, districtFile, exactWords, fiscalView, scenarioFor, isMiddle, marketValueSchool, paramValue, dollars, signRows, signSentence, type Cell, type FiscalBundle, type Reading } from "../../lib/fiscal.ts";
@@ -120,7 +120,7 @@ export function FiscalPanel({ b, file, stateName, policy, geo, yours, economy, l
         <summary>Each revenue and cost line, statewide (default reading)</summary>
         <div className="fiscal-wrap"><table className="fiscal-table">
           <thead><tr><th scope="col">Level</th><th scope="col">Line</th><th scope="col">Kind</th><th scope="col" className="num">Dollars</th></tr></thead>
-          <tbody>{v.lines.map((l) => <tr key={`${l.level}-${l.kind}-${l.label}`} data-fiscal-level={l.level}><td>{LEVELS.find((x) => x.id === l.level)!.label}</td><td>{l.label}</td><td>{l.kind === "one_time" ? "one time, five years" : l.kind === "revenue" ? "revenue a year" : "costs a year"}</td><td className="num"><CellView c={l.cell} file={file} />{l.note && <span className="fiscal-range" data-fiscal-line-note="true" title={`${file}#/tax_line_notes`}>{l.note}</span>}</td></tr>)}</tbody>
+          <tbody>{v.lines.map((l) => <tr key={`${l.level}-${l.kind}-${l.label}`} data-fiscal-level={l.level}><td>{LEVELS.find((x) => x.id === l.level)!.label}</td><td>{l.label}</td><td>{l.kind === "one_time" ? "one time, five years" : l.kind === "revenue" ? "revenue a year" : "costs a year"}</td><td className="num"><CellView c={l.cell} file={file} />{l.note && <span className="fiscal-range" data-fiscal-line-note="true" title={namedCodes(`${file}#/tax_line_notes`)}>{l.note}</span>}</td></tr>)}</tbody>
         </table></div>
       </details>}
 
@@ -140,7 +140,7 @@ export function FiscalPanel({ b, file, stateName, policy, geo, yours, economy, l
       <h3>What is counted and what is not</h3>
       <p>{FISCAL_TEXT.counted}</p>
       <p>{FISCAL_TEXT.notCounted}</p>
-      {v.stateTaxNotes.length > 0 ? <ul className="fiscal-list" data-fiscal-rates="notes">{v.stateTaxNotes.map((t, i) => <li key={i} title={`${file}#/state_tax_lines`}>{t}</li>)}</ul>
+      {v.stateTaxNotes.length > 0 ? <ul className="fiscal-list" data-fiscal-rates="notes">{v.stateTaxNotes.map((t, i) => <li key={i} title={namedCodes(`${file}#/state_tax_lines`)}>{t}</li>)}</ul>
         : v.ratesMissing && <p className="fiscal-flag" data-fiscal-rates="missing">No published state tax rates are recorded for {stateName}, so its sales, income and transfer tax lines are left out.</p>}
       <h3>Which way the remaining biases lean</h3>
       <p className="fiscal-reading-head">Leaning toward a higher local net (in the policy's favour)</p>
@@ -167,11 +167,11 @@ export function FiscalPanel({ b, file, stateName, policy, geo, yours, economy, l
       <details className="fiscal-details" data-fiscal-details="formulas">
         <summary>Every formula and assumption, with its label and source</summary>
         <h4>Formulas</h4>
-        {Object.entries(b.formulas).map(([k, f]) => <p key={k} className="fiscal-formula" title={`${file}#/formulas/${k}`}><strong>{k.replace(/_/g, " ")}</strong>: {words(f)}</p>)}
+        {Object.entries(b.formulas).map(([k, f]) => <p key={k} className="fiscal-formula" title={namedCodes(`${file}#/formulas/${k}`)}><strong>{k.replace(/_/g, " ")}</strong>: {words(f)}</p>)}
         <h4>Assumptions and inputs</h4>
         <div className="fiscal-wrap"><table className="fiscal-table" data-fiscal-table="parameters">
           <thead><tr><th scope="col">Input</th><th scope="col">Value</th><th scope="col">Label</th><th scope="col">Source or reason</th></tr></thead>
-          <tbody>{params.map((p, i) => <tr key={`${p.id}-${i}`} title={`${file}#/parameters/${i}`} data-label={p.label}>
+          <tbody>{params.map((p, i) => <tr key={`${p.id}-${i}`} title={namedCodes(`${file}#/parameters/${i}`)} data-label={p.label}>
             <td>{p.id.replace(/_/g, " ")}</td><td>{paramValue(p)}</td><td><span className="fiscal-label">{p.label}</span></td>
             <td>{[p.source, p.citation, p.why ?? p.note].filter(Boolean).map((x) => words(String(x))).join("; ")}</td>
           </tr>)}</tbody>
