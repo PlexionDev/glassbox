@@ -1,4 +1,6 @@
-// D-396 (coordinator): no decision or experiment code (a D- or E-number) is shown to staff anywhere on screen; the sources view keeps them.
+// D-396 (coordinator): no decision or experiment code (a D- or E-number) is shown to staff anywhere on screen.
+// D-433: the sources views included: the bundles keep their codes verbatim, and the sources view shows each code as the
+// plain name of the record it points to, with that record's file (lib/plain.ts RECORD_NAMES, namedCodes, recordLabel).
 // Checked here on every string the screens build from the shipped bundles and the libraries (the funnel for every
 // county, district and the state, a sample of municipalities, every bill; the levers; the shared notes; the bundle
 // sentences the chamber, map, states and compare pages show through plainCodes), and on the text written into the
@@ -12,7 +14,8 @@ import { caseName } from "../../app/lib/accuracy.ts";
 import { areaPath, funnelView, type AreaKind, type FunnelArea, type FunnelIndex, type PencilsArea, type PencilsIndex } from "../../app/lib/funnel.ts";
 import { LEVER_GROUPS, OPT_DISTRICT_NOTE, OPT_SHARE_DEFINITION } from "../../app/lib/levers.ts";
 import { SAME_AS_TYPICAL_NOTE } from "../../app/lib/market.ts";
-import { PLANNING, plainCodes } from "../../app/lib/plain.ts";
+import { PLANNING, RECORD_NAMES, codesIn, namedCodes, plainCodes, recordLabel } from "../../app/lib/plain.ts";
+import { BANNED_SOURCES } from "../../app/lib/outputs/banned.ts";
 import { E191_NOTE } from "../../app/lib/scope.ts";
 import type { PolicyId } from "../../app/lib/workspace.ts";
 import { decodeFunnelArea } from "../../app/lib/funnelPacked.ts";
@@ -85,4 +88,73 @@ test("component text: no decision code in JSX text or visible string props (sour
     // D-432: no planning reference in a visible string literal either (sentences: a space and a letter in them)
     for (const m of src.matchAll(/"([^"\n]*\s[^"\n]*)"|`([^`]*\s[^`]*)`/g)) { const t = m[1] ?? m[2] ?? ""; assert.doesNotMatch(t, PLANNING, `${f} string: ${t.slice(0, 160)}`); }
   }
+});
+
+// ---------------------------------------------------------------------------------------------------- D-433: sources views
+const walkFiles = (d: string, ext: RegExp, out: string[] = []) => { for (const f of readdirSync(d)) { const p = join(d, f); if (statSync(p).isDirectory()) walkFiles(p, ext, out); else if (ext.test(f)) out.push(p); } return out; };
+const CODE_G = /\b(?:[DE]-\d{2,3}[a-z]?|R1[0-9])\b/g;
+const BANNED = new RegExp(BANNED_SOURCES.map((p) => `(?:${p})`).join("|"), "i");
+
+/** Every code the shipped bundles and the screens' own code carry (the sources views can show any of them). */
+function shippedCodes(): Map<string, string> {
+  const where = new Map<string, string>();
+  const files = [...walkFiles(PUB, /\.json$/), ...walkFiles(join(ROOT, "app", "src"), /\.tsx?$/), ...walkFiles(join(ROOT, "app", "lib"), /\.ts$/)];
+  for (const f of files) for (const m of readFileSync(f, "utf8").matchAll(CODE_G)) if (!where.has(m[0])) where.set(m[0], f.slice(ROOT.length + 1));
+  return where;
+}
+
+test("sources views: every code a bundle or screen carries has a plain record name, from a record that exists", () => {
+  const decisions = readFileSync(join(ROOT, "docs", "DECISIONS.md"), "utf8"), rules = readFileSync(join(ROOT, "RULES-GATE.md"), "utf8");
+  const experiments = new Set((J(join(ROOT, "validation", "experiments.json")) as { experiments: { id: string }[] }).experiments.map((x) => x.id));
+  const codes = shippedCodes();
+  assert.ok(codes.size > 100, `codes found: ${codes.size}`);
+  for (const [c, f] of codes) {
+    const r = RECORD_NAMES[c];
+    assert.ok(r, `${c} (first seen in ${f}) has no plain record name in app/lib/plain.ts RECORD_NAMES`);
+    if (c.startsWith("D-")) assert.match(decisions, new RegExp(`^\\| ${c}\\b`, "m"), `${c}: no row in docs/DECISIONS.md`);
+    else if (c.startsWith("E-")) {
+      if (r.file === "docs/EXPERIMENTS.md") assert.ok(experiments.has(c), `${c}: not in validation/experiments.json (docs/EXPERIMENTS.md)`);
+      else assert.ok(decisions.includes(c), `${c}: not named in docs/DECISIONS.md`);
+    } else assert.match(rules, new RegExp(`^\\| ${c} \\|`, "m"), `${c}: no row in RULES-GATE.md`);
+  }
+  for (const [c, r] of Object.entries(RECORD_NAMES)) {
+    const label = recordLabel(c);
+    assert.equal(codesIn(label).length, 0, `${c}: ${label}`);
+    assert.doesNotMatch(label, D, `${c}: ${label}`);
+    assert.doesNotMatch(label, /[\u2013\u2014]/, `${c}: dash in ${label}`);
+    assert.doesNotMatch(label, PLANNING, `${c}: planning reference in ${label}`);
+    assert.doesNotMatch(r.name, BANNED, `${c}: banned word in ${label}`);
+    assert.ok(label.includes(r.file), `${c}: the record's file is shown`);
+  }
+  assert.equal(recordLabel("E-196"), "test record: Spokane, scored once (docs/EXPERIMENTS.md)");
+});
+
+test("sources views: every shipped string with a code reads without one once its codes are named; the file paths stay", () => {
+  let n = 0;
+  const visit = (x: unknown, where: string): void => {
+    if (typeof x === "string") {
+      if (!codesIn(x).length) return;
+      const shown = namedCodes(x);
+      assert.doesNotMatch(shown, D, `${where}: ${shown.slice(0, 200)}`);
+      for (const p of x.match(/[\w./-]+\.(?:json|md|py|ts|yaml|csv)\b/g) ?? []) assert.ok(shown.includes(p), `${where}: path ${p} kept`);
+      n++;
+    } else if (Array.isArray(x)) x.forEach((v, i) => visit(v, `${where}[${i}]`));
+    else if (x && typeof x === "object") for (const [k, v] of Object.entries(x)) visit(v, `${where}.${k}`);
+  };
+  for (const f of walkFiles(PUB, /\.json$/)) {
+    const text = readFileSync(f, "utf8");
+    if (!CODE_G.test(text)) continue;
+    CODE_G.lastIndex = 0;
+    visit(JSON.parse(text), f.slice(ROOT.length + 1));
+  }
+  assert.ok(n > 100, `strings checked: ${n}`);
+  // the panel's own lists of records (codes={[...]} in the components) go through the same names
+  for (const f of walkFiles(join(ROOT, "app", "src"), /\.tsx$/)) for (const m of readFileSync(f, "utf8").matchAll(/codes=\{([^}]*)\}/g)) for (const c of codesIn(m[1]!)) assert.ok(RECORD_NAMES[c], `${f}: ${c}`);
+});
+
+test("sources views: the panel shows named records, never the bare code list", () => {
+  const src = readFileSync(join(ROOT, "app", "src", "components", "workspace", "Sources.tsx"), "utf8");
+  assert.match(src, /namedCodes\(l\)/);
+  assert.match(src, /used\.map\(recordLabel\)/);
+  assert.doesNotMatch(src, /Codes used/);
 });

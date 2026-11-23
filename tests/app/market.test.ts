@@ -11,7 +11,7 @@ import { parseAnswers } from "../../app/lib/answers.ts";
 import { loadBundle, type BundleReader } from "../../app/lib/loader.ts";
 import { nhTurnRows, paTurnRows, parseMarket, periodLabel, readout, SAME_AS_TYPICAL_NOTE, sameAsTypical, segments, valueText, TURN_ECONOMIES } from "../../app/lib/market.ts";
 import { insideClass } from "../../app/lib/chartMarks.ts";
-import { CODE_GLOSSARY } from "../../app/lib/plain.ts";
+import { RECORD_NAMES } from "../../app/lib/plain.ts";
 import { citeSource, triple, type WorkspaceFile } from "../../app/lib/workspace.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
@@ -153,7 +153,7 @@ test("expansion equal to typical is explained by the policy family (D-173), neve
   assert.equal(SAME_AS_TYPICAL_NOTE.match(/\d+/g), null);
   assert.match(SAME_AS_TYPICAL_NOTE, /own stress path\.$/);
   assert.doesNotMatch(SAME_AS_TYPICAL_NOTE, /[\u2013\u2014]/);
-  assert.ok(CODE_GLOSSARY["D-173"] && CODE_GLOSSARY["D-359"]);
+  assert.ok(RECORD_NAMES["D-173"] && RECORD_NAMES["D-359"]);
 });
 
 // ---------------------------------------------------------------- D-361

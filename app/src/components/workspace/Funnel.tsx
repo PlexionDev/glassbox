@@ -18,6 +18,7 @@ import {
 } from "../../../lib/funnel.ts";
 import { citeSource, triple, type Cite, type Geo, type PolicyId, type WorkspaceFile } from "../../../lib/workspace.ts";
 import { PanelSources } from "./Sources.tsx";
+import { namedCodes } from "../../../lib/plain.ts";
 
 const BASE = import.meta.env.BASE_URL;
 const cache = new Map<string, Promise<unknown>>();
@@ -91,7 +92,7 @@ export function FunnelStages({ pick }: { pick: FunnelViewPick }) {
           <li key={s.id} className={`ws-f5-stage${s.observed ? " ws-f5-observed" : ""}`} data-stage={s.id}>
             <div className="ws-f5-head">
               <span className="ws-f5-label">{s.label}</span>
-              <span className="ws-f5-num ws-fig" title={s.src} data-src={s.src}><strong>{s.headline}</strong></span>
+              <span className="ws-f5-num ws-fig" title={namedCodes(s.src)} data-src={s.src}><strong>{s.headline}</strong></span>
             </div>
             {s.detail && <span className="ws-f5-detail">{s.detail}</span>}
             {!s.observed && <span className="ws-f5-track" aria-hidden="true"><span className="ws-stage-bar" ref={barWidth(top && s.homes ? s.homes.p50 / top : 0)} /></span>}
@@ -99,7 +100,7 @@ export function FunnelStages({ pick }: { pick: FunnelViewPick }) {
             {s.rows.length > 0 && <details className="ws-f5-steps">
               <summary>What stands between allowed and fits ({s.rows.length} steps)</summary>
               <ul>
-                {s.rows.map((r) => <li key={r.id} title={r.src} data-src={r.src} data-step={r.id}><strong>{r.name}</strong>: {r.text}{r.basis ? <span className="ws-f5-basis">; {r.basis}</span> : null}</li>)}
+                {s.rows.map((r) => <li key={r.id} title={namedCodes(r.src)} data-src={r.src} data-step={r.id}><strong>{r.name}</strong>: {r.text}{r.basis ? <span className="ws-f5-basis">; {r.basis}</span> : null}</li>)}
               </ul>
             </details>}
             {s.notes.map((n) => <NoteLine key={n.text} n={n} block={false} />)}
@@ -123,7 +124,7 @@ export function LensStrip({ pick, detail }: { pick: LensPick; detail: boolean })
         <details key={l.id} className="ws-f5-steps">
           <summary>{l.name}: {l.checks.length} {l.checks.length === 1 ? "check" : "checks"}{l.reads ? `; ${l.reads}` : ""}</summary>
           <ul>
-            {l.checks.map((c) => <li key={c.id} title={c.src} data-src={c.src}><strong>{c.label}</strong>: {c.used ? <>{c.value ? `${c.value}, ` : ""}{c.word}. {c.band}{c.countyValue ? " (county value)" : ""}</> : <>not used for the colour: {c.reason}</>}</li>)}
+            {l.checks.map((c) => <li key={c.id} title={namedCodes(c.src)} data-src={c.src}><strong>{c.label}</strong>: {c.used ? <>{c.value ? `${c.value}, ` : ""}{c.word}. {c.band}{c.countyValue ? " (county value)" : ""}</> : <>not used for the colour: {c.reason}</>}</li>)}
           </ul>
         </details>
       ))}

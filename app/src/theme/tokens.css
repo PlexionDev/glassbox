@@ -124,6 +124,16 @@
   --ws-middle-band: rgba(201, 138, 27, 0.22);
   --ws-middle-mark: #8a4b00;
   --ws-zero: #33465c;
+  /* national map (/national/): five fixed classes, state lines, labels on light and dark shades, the chosen state */
+  --nat-c0: #eaf1fb;
+  --nat-c1: #b9cdf0;
+  --nat-c2: #7fa2e0;
+  --nat-c3: #4271c9;
+  --nat-c4: #173f8f;
+  --nat-line: #5b6b7d;
+  --nat-label-on-light: #10203a;
+  --nat-label-on-dark: #ffffff;
+  --nat-sel: #b35300;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -138,5 +148,7 @@
     --color-notice-bg: #2a2a2a;
     --color-notice-fg: #ececec;
     --color-error: #ff9c9c;
+    --nat-line: #8b96a5;
+    --nat-sel: #f0a12c;
   }
 }

@@ -10,14 +10,15 @@ import { ECONOMY_LABEL } from "../../../lib/answers.ts";
 import { periodLabel, periodYear, readout, samplingError, segments, valueText, type MarketBundle, type MarketSignal, type TurnCell, type TurnRow } from "../../../lib/market.ts";
 import { formatCount } from "../../../lib/stats.ts";
 import { PanelSources } from "./Sources.tsx";
+import { namedCodes } from "../../../lib/plain.ts";
 
 const W = 520, H = 150, P = { l: 40, r: 10, t: 10, b: 22 };
 
 function Cell({ c, what }: { c: TurnCell | null; what: string }) {
   if (!c) return <span className="ws-na">choose a bill</span>;
   if (!c.q) return <span className="ws-na" data-reach={c.uncertain ? "uncertain" : undefined}>{c.why}</span>;
-  if (c.zero) return <span className="ws-fig" title={`${what}: ${c.src}`} data-src={c.src}>0 homes (the bill does not reach this district)</span>;
-  return <span className="ws-fig" title={`${what}: ${c.src}`} data-src={c.src}><strong>{formatCount(c.q[1])}</strong> homes ({formatCount(c.q[0])} to {formatCount(c.q[2])})</span>;
+  if (c.zero) return <span className="ws-fig" title={namedCodes(`${what}: ${c.src}`)} data-src={c.src}>0 homes (the bill does not reach this district)</span>;
+  return <span className="ws-fig" title={namedCodes(`${what}: ${c.src}`)} data-src={c.src}><strong>{formatCount(c.q[1])}</strong> homes ({formatCount(c.q[0])} to {formatCount(c.q[2])})</span>;
 }
 
 export function SideBySide({ rows, policyLabel, area, period }: { rows: TurnRow[]; policyLabel: string | null; area: string; period: string }) {
@@ -90,7 +91,7 @@ export function MarketNow({ m }: { m: MarketBundle }) {
               return (
                 <div key={s.id} className="ws-signal" data-signal={s.id}>
                   <p className="ws-signal-title">{s.title}</p>
-                  <p className="ws-signal-now"><span className="ws-fig" title={`${s.unit_long}: ${where}`} data-src={where}><strong>{valueText(s.latest.value)}</strong> {s.unit}</span>, {periodLabel(s.latest.period)} <span className="ws-note">({src.publisher}, as published{src.raw_file.accessed ? `; read ${src.raw_file.accessed}` : ""})</span></p>
+                  <p className="ws-signal-now"><span className="ws-fig" title={namedCodes(`${s.unit_long}: ${where}`)} data-src={where}><strong>{valueText(s.latest.value)}</strong> {s.unit}</span>, {periodLabel(s.latest.period)} <span className="ws-note">({src.publisher}, as published{src.raw_file.accessed ? `; read ${src.raw_file.accessed}` : ""})</span></p>
                   <p className="ws-note ws-signal-error" data-sampling-error={s.source}>{samplingError(s.source)}</p>
                   <SignalChart s={s} />
                   <p className="ws-signal-meaning"><strong>What it has moved with:</strong> {s.meaning}</p>

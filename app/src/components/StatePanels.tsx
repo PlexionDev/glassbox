@@ -17,7 +17,7 @@ import { FiscalPanel } from "./FiscalPanel.tsx";
 import { FISCAL_STATES, parseFiscal, scenarioFor, type FiscalBundle } from "../../lib/fiscal.ts";
 import { bustCoverage, parseDisplayFigures, type DisplayFiguresFile } from "../../lib/displayFigures.ts";
 import { BustCoverage } from "./workspace/RangeContext.tsx";
-import { plainCodes } from "../../lib/plain.ts";
+import { namedCodes, plainCodes } from "../../lib/plain.ts";
 
 /** The public-budget scenarios a state page offers (current law and the five benchmarks). */
 const FISCAL_CHOICES: { id: string; label: string }[] = [
@@ -29,7 +29,7 @@ const BASE = import.meta.env.BASE_URL;
 const reader = fetchReader(`${BASE}bundles`);
 
 function Fig({ p, c }: { p: StatePanelFile; c: StatePanelFile["baseline"]["state"]["five_year"] | null }) {
-  return c ? <span title={citeText(p, c)} data-src={citeText(p, c)}>{rangeText(c)}</span> : <span className="na">{NOT_AVAILABLE}</span>;
+  return c ? <span title={namedCodes(citeText(p, c))} data-src={citeText(p, c)}>{rangeText(c)}</span> : <span className="na">{NOT_AVAILABLE}</span>;
 }
 
 export function StatePanels() {
@@ -91,7 +91,7 @@ export function StatePanels() {
             <table className="data-table">
               <caption>Homes likely permitted per year, current law</caption>
               <thead><tr><th scope="col">Year</th><th scope="col" className="num">P10</th><th scope="col" className="num">Median</th><th scope="col" className="num">P90</th></tr></thead>
-              <tbody>{p.baseline.state.by_year.map((c, i) => <tr key={years[i]} title={citeText(p, c)}><th scope="row">{years[i]}</th><td className="num">{formatCount(c.q[0])}</td><td className="num">{formatCount(c.q[1])}</td><td className="num">{formatCount(c.q[2])}</td></tr>)}</tbody>
+              <tbody>{p.baseline.state.by_year.map((c, i) => <tr key={years[i]} title={namedCodes(citeText(p, c))}><th scope="row">{years[i]}</th><td className="num">{formatCount(c.q[0])}</td><td className="num">{formatCount(c.q[1])}</td><td className="num">{formatCount(c.q[2])}</td></tr>)}</tbody>
             </table>
           </div>
           <h3>What is already in the baseline</h3>
@@ -110,7 +110,7 @@ export function StatePanels() {
           <div className="table-wrap"><table className="data-table">
             <caption>{allCounties ? `All ${counties.length} counties` : `The ${shown.length} counties with the most homes`}, five years, current law</caption>
             <thead><tr><th scope="col">County</th><th scope="col" className="num">P10</th><th scope="col" className="num">Median</th><th scope="col" className="num">P90</th></tr></thead>
-            <tbody>{shown.map((c) => <tr key={c.geoid} title={citeText(p, c.five_year)}><th scope="row">{c.name}</th><td className="num">{formatCount(c.five_year.q[0])}</td><td className="num">{formatCount(c.five_year.q[1])}</td><td className="num">{formatCount(c.five_year.q[2])}</td></tr>)}</tbody>
+            <tbody>{shown.map((c) => <tr key={c.geoid} title={namedCodes(citeText(p, c.five_year))}><th scope="row">{c.name}</th><td className="num">{formatCount(c.five_year.q[0])}</td><td className="num">{formatCount(c.five_year.q[1])}</td><td className="num">{formatCount(c.five_year.q[2])}</td></tr>)}</tbody>
           </table></div>
           <button type="button" className="ws-more" onClick={() => setAllCounties((x) => !x)}>{allCounties ? "Show the top 10" : `Show all ${counties.length} counties`}</button>
           <h3>Legislative districts</h3>
@@ -120,7 +120,7 @@ export function StatePanels() {
           {dists.length ? <details><summary>{dists.length} {chamber === "house" ? "House" : "Senate"} districts, five years, current law</summary>
             <div className="table-wrap"><table className="data-table">
               <thead><tr><th scope="col">District</th><th scope="col" className="num">P10</th><th scope="col" className="num">Median</th><th scope="col" className="num">P90</th></tr></thead>
-              <tbody>{dists.map((d) => <tr key={d.district} title={citeText(p, d.five_year)}><th scope="row">{Number(d.district) || d.district}</th><td className="num">{formatCount(d.five_year.q[0])}</td><td className="num">{formatCount(d.five_year.q[1])}</td><td className="num">{formatCount(d.five_year.q[2])}</td></tr>)}</tbody>
+              <tbody>{dists.map((d) => <tr key={d.district} title={namedCodes(citeText(p, d.five_year))}><th scope="row">{Number(d.district) || d.district}</th><td className="num">{formatCount(d.five_year.q[0])}</td><td className="num">{formatCount(d.five_year.q[1])}</td><td className="num">{formatCount(d.five_year.q[2])}</td></tr>)}</tbody>
             </table></div></details> : <p className="na">Districts: {NOT_AVAILABLE}</p>}
           <p className="step-note">{p.baseline.note}</p>
         </section>

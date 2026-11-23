@@ -12,6 +12,7 @@ import { fetchReader } from "../../lib/loader.ts";
 import { BUNDLES_URL } from "./useAnswers.ts";
 import { RangeBar } from "./RangeBar.tsx";
 import { PanelSources } from "./workspace/Sources.tsx";
+import { namedCodes } from "../../lib/plain.ts";
 
 const reader = fetchReader(BUNDLES_URL);
 
@@ -50,14 +51,14 @@ export function CombinedPanel({ f, combo, economy }: { f: CombosFile; combo: Com
       <table className="combo-table">
         <caption className="text-small">Median with its 80% range{economy !== "typical" && !combo.economies[economy] ? " (typical economy)" : ""}</caption>
         <tbody>
-          {combo.bills.map((b) => <Row key={b} label={`${f.bills[b].label} alone`} q={e.alone[b]!.q} max={max} title={src(f, e.alone[b]!)} />)}
-          <Row label="Combined" q={e.combined.q} max={max} title={src(f, e.combined)} />
+          {combo.bills.map((b) => <Row key={b} label={`${f.bills[b].label} alone`} q={e.alone[b]!.q} max={max} title={namedCodes(src(f, e.alone[b]!))} />)}
+          <Row label="Combined" q={e.combined.q} max={max} title={namedCodes(src(f, e.combined))} />
           <tr>
             <th scope="row">Interaction</th>
-            <td title={src(f, e.interaction)} data-src={src(f, e.interaction)}>{rangeText(e.interaction.q)}</td>
+            <td title={namedCodes(src(f, e.interaction))} data-src={src(f, e.interaction)}>{rangeText(e.interaction.q)}</td>
             <td className="text-small">combined minus the sum of the bills alone, draw by draw</td>
           </tr>
-          {e.clock && <Row label={`SB 1346 14-day approval clock (own line, not added${economy !== "typical" ? "; typical economy" : ""})`} q={e.clock.q} max={max} title={src(f, e.clock)} />}
+          {e.clock && <Row label={`SB 1346 14-day approval clock (own line, not added${economy !== "typical" ? "; typical economy" : ""})`} q={e.clock.q} max={max} title={namedCodes(src(f, e.clock))} />}
         </tbody>
       </table>
       <h3>Where the interaction comes from</h3>
@@ -72,8 +73,8 @@ export function CombinedPanel({ f, combo, economy }: { f: CombosFile; combo: Com
           <table className="combo-table text-small">
             <thead><tr><th scope="col">County</th>{combo.bills.map((b) => <th key={b} scope="col">{f.bills[b].label} alone</th>)}<th scope="col">Combined</th><th scope="col">Interaction</th></tr></thead>
             <tbody>{combo.counties.map((c) => (
-              <tr key={c.geoid}><th scope="row">{c.name}</th>{combo.bills.map((b) => <td key={b} title={src(f, c.alone[b]!)}>{rangeText(c.alone[b]!.q)}</td>)}
-                <td title={src(f, c.combined)}>{rangeText(c.combined.q)}</td><td title={src(f, c.interaction)}>{rangeText(c.interaction.q)}</td></tr>
+              <tr key={c.geoid}><th scope="row">{c.name}</th>{combo.bills.map((b) => <td key={b} title={namedCodes(src(f, c.alone[b]!))}>{rangeText(c.alone[b]!.q)}</td>)}
+                <td title={namedCodes(src(f, c.combined))}>{rangeText(c.combined.q)}</td><td title={namedCodes(src(f, c.interaction))}>{rangeText(c.interaction.q)}</td></tr>
             ))}</tbody>
           </table>
         )}

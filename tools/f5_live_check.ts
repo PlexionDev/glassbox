@@ -4,8 +4,9 @@
  * What:   Opens each page of the running app (default http://localhost:5181) at 1280 and 375 px wide through the
  *         Chrome DevTools Protocol, opens every <details>, and reports for each page and width: banned words, en or em
  *         dashes, "not available", "coming later" and "interim" anywhere in the page text; decision and experiment
- *         codes outside the sources views (elements whose class names a source or reproduce view, or a <details> whose
- *         summary is "Show sources", "Sources" or "Reproduce"); console errors and uncaught exceptions; and a page
+ *         codes and Rules Gate rule numbers anywhere on the page, the sources views included, and in the text a reader meets in a tooltip or a
+ *         screen reader (title, aria-label, alt; D-433: the sources views name the record instead of the code);
+ *         console errors and uncaught exceptions; and a page
  *         wider than the window; internal planning references (win plan items, work phases, lane names; D-432) anywhere. Writes validation/freeze5/live_check.json; exits 1 on any finding.
  *         The browser is a permissive Chromium build (the one pipeline/briefs.py prints PDFs with), never Google Chrome.
  *         A page with a lever setting (lv= in the address) also fails when it shows no stored run for the setting.
@@ -30,6 +31,8 @@ const WS = [["PA", ["current", "hb2186", "sb1346", "hb2185", "hb2155", "middle",
 const GEOS = ["state", "county:42003", "county:42101", "county:42053", "house:057", "senate:012", "municipality:4200300724"];
 export const PAGES: string[] = [
   "/", "/compare/", "/chamber/", "/map/", "/states/", "/outputs/", "/scorecard/",
+  // D-433: the national map, at its default state, a large state and the smallest area (Washington DC)
+  "/national/", "/national/?show=TX", "/national/?show=DC",
   ...STATES_ANSWER.flatMap(([st, cs]) => cs.map((c) => `/?state=${st}&choice=${c}`)),
   ...STATES_ANSWER.map(([st]) => `/chamber/?state=${st}`), ...STATES_ANSWER.map(([st]) => `/map/?state=${st}`), ...STATES_ANSWER.map(([st]) => `/compare/?state=${st}`),
   ...WS.flatMap(([st, ps]) => ps.map((p) => `/workspace/?state=${st}&policy=${p}`)),
@@ -60,16 +63,16 @@ const SCAN = String.raw`(async () => {
   document.querySelectorAll('details').forEach((d) => { d.open = true; });
   await new Promise((r) => setTimeout(r, 400));
   const BAN = new RegExp(${JSON.stringify(BANNED_SOURCES.map((p) => `(?:${p})`).join("|"))}, 'gi'); // the Rules Gate's one list (tools/rules/config.yaml)
-  const GAP = /(not available|coming later|\binterim\b)/gi, DASH = /[–—]/g, CODE = /\b[DE]-\d{2,3}[a-z]?\b/g;
+  const GAP = /(not available|coming later|\binterim\b)/gi, DASH = /[–—]/g, CODE = /\b(?:[DE]-\d{2,4}[a-z]?|R1[0-9])\b/g;
   const PLAN = new RegExp(${JSON.stringify(PLANNING.source)}, 'g'); // D-432: internal planning references, anywhere on the page (sources view included)
-  const srcView = (el) => { for (let p = el; p && p !== document.body; p = p.parentElement) {
-    const c = String(p.className || ''); if (/source|reproduce/i.test(c)) return true;
-    if (p.tagName === 'DETAILS' && /^(Show sources|Sources|Reproduce)/i.test((p.querySelector('summary')?.textContent || '').trim())) return true; } return false; };
-  const all = [], screen = [];
+  // D-433: every sources view opened too (each panel's "Show sources" button), so its text is checked like the rest
+  document.querySelectorAll('[data-sources-toggle]:not([data-sources-toggle="all"])').forEach((b) => { if (b.getAttribute('aria-expanded') === 'false' && !b.disabled) b.click(); });
+  await new Promise((r) => setTimeout(r, 300));
+  const all = [], attrs = [];
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n;
-  while ((n = w.nextNode())) { const p = n.parentElement; if (!p || ['SCRIPT', 'STYLE', 'NOSCRIPT'].includes(p.tagName)) continue;
-    all.push(n.textContent); if (!srcView(p)) screen.push(n.textContent); }
-  const A = all.join(' ').replace(/\s+/g, ' '), S = screen.join(' ').replace(/\s+/g, ' ');
+  while ((n = w.nextNode())) { const p = n.parentElement; if (!p || ['SCRIPT', 'STYLE', 'NOSCRIPT'].includes(p.tagName)) continue; all.push(n.textContent); }
+  for (const el of document.querySelectorAll('[title], [aria-label], [alt]')) for (const a of ['title', 'aria-label', 'alt']) { const v = el.getAttribute(a); if (v) attrs.push(v); }
+  const A = all.join(' ').replace(/\s+/g, ' '), S = (A + ' ' + attrs.join(' ')).replace(/\s+/g, ' ');
   const hits = (re, t) => { const o = []; let m; re.lastIndex = 0; while ((m = re.exec(t)) && o.length < 5) o.push(t.slice(Math.max(0, m.index - 50), m.index + 50)); return o; };
   const NORUN = /No stored full run for this combination/g; // a lever setting the page could not resolve
   return JSON.stringify({ len: A.length, ban: hits(BAN, A), gap: hits(GAP, A), dash: hits(DASH, A), code: hits(CODE, S), plan: hits(PLAN, A), norun: location.search.includes('lv=') ? hits(NORUN, A) : [],
@@ -123,7 +126,7 @@ async function main() {
     ws.close();
     const failing = rows.filter((x: any) => x.ban?.length || x.gap?.length || x.dash?.length || x.code?.length || x.plan?.length || x.norun?.length || x.overflow || x.errors?.length || !x.len);
     mkdirSync(dirname(values.out!), { recursive: true });
-    writeFileSync(values.out!, JSON.stringify({ decision: "D-411", base: BASE, widths: [1280, 375], pages: pages.length, checked: rows.length, failing: failing.length, rows }, null, 1) + "\n");
+    writeFileSync(values.out!, JSON.stringify({ decision: "D-411", amended: "D-433", base: BASE, widths: [1280, 375], pages: pages.length, checked: rows.length, failing: failing.length, rows }, null, 1) + "\n");
     console.log(`live check: ${rows.length} page views, ${failing.length} with a finding`);
     if (failing.length) process.exitCode = 1;
   } finally { proc.kill(); }

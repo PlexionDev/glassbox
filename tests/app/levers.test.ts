@@ -133,7 +133,8 @@ test("sources: every panel keeps its sources behind a toggle, hidden not removed
   for (const panel of ["answer", "timeline", "five", "policy", "map", "funnel", "outputs"]) assert.match(ui, new RegExp(`<PanelSources panel="${panel}"`), panel);
   assert.match(ui, /<GlobalSourcesToggle \/>/);
   assert.doesNotMatch(ui, /scopedSrc|ws-src ws-scope-src/, "no source path printed in plain view");
-  assert.match(ui, /title=\{`\$\{what\}: \$\{citeSource\(wsE, c\)\}`\}/, "each five-year figure carries its exact source");
+  // D-433: the hover title names each code's record (namedCodes); the exact source string stays in data-src
+  assert.match(ui, /title=\{namedCodes\(`\$\{what\}: \$\{citeSource\(wsE, c\)\}`\)\} data-src=\{citeSource\(wsE, c\)\}/, "each five-year figure carries its exact source");
   for (const f of ["Results.tsx", "LeverPanel.tsx", "Funnel.tsx", "ScopePanel.tsx"]) assert.match(readFileSync(join(ROOT, "app/src/components/workspace", f), "utf8"), /<PanelSources/, f);
 });
 

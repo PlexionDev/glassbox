@@ -11,7 +11,7 @@ import { fetchReader } from "../../../lib/loader.ts";
 import { parseScorecard, tally, type ScorecardFile } from "../../../lib/scorecard.ts";
 import { ECONOMY_LABEL, type AnswersFile, type Choice, type Economy } from "../../../lib/answers.ts";
 import { MECHANISM, MECHANISM_LABEL, ROLE_LABEL, accuracyFor, caseName, type AccuracyFile, type AccuracyRow } from "../../../lib/accuracy.ts";
-import { plainCodes } from "../../../lib/plain.ts";
+import { namedCodes, plainCodes } from "../../../lib/plain.ts";
 import { MIDDLE_WHY_NOTE, storyLines, type ResultKind } from "../../../lib/results.ts";
 import { formatCount } from "../../../lib/stats.ts";
 import { citeSource, series, triple, type ForecastSeries, type Q, type WorkspaceFile } from "../../../lib/workspace.ts";
@@ -126,7 +126,7 @@ export function Results({ answers, choice, policyLabel, kind, forecast, w, econo
           <ol className="ws-chain">
             {yours && <li className="ws-chain-yours"><span className="ws-chain-label">Your change</span><span className="ws-chain-val">settings changed in the policy panel; result from {kind === "approximate" ? "a straight line between two full model runs" : kind === "exact" ? "a full model run at your settings" : "no stored run"}</span></li>}
             <li><span className="ws-chain-label">Method</span><span className="ws-chain-val">{plainCodes(choice.math.equation.replace(/\s*\(CLAUDE\.md[^)]*\)/, ""))}</span></li>
-            {steps.map((s) => <li key={s.label} title={s.source ?? ""} data-src={s.source ?? ""}><span className="ws-chain-label">{plainCodes(s.label)}</span><span className="ws-chain-val">{plainCodes(s.value)}</span></li>)}
+            {steps.map((s) => <li key={s.label} title={namedCodes(s.source ?? "")} data-src={s.source ?? ""}><span className="ws-chain-label">{plainCodes(s.label)}</span><span className="ws-chain-val">{plainCodes(s.value)}</span></li>)}
           </ol>
           {choice.mechanism === "missing_middle" && <p className="ws-caveat" data-why="missing-middle">{MIDDLE_WHY_NOTE}</p>}
         </> : <p className="ws-na">Choose a policy.</p>}
@@ -150,7 +150,7 @@ export function Results({ answers, choice, policyLabel, kind, forecast, w, econo
         {acc.tests.length > 0 && <>
           <h4 className="ws-h4">Tests scored after the model was frozen</h4>
           <ul className="ws-acc-notes" data-acc="tests">
-            {acc.tests.map((t) => <li key={t.id} title={`${accuracy.source.path}#${t.ptr}`} data-src={`${accuracy.source.path}#${t.ptr}`}><strong>{plainCodes(t.kind)}</strong> ({ROLE_LABEL[t.role] ?? t.role}{t.window ? `; scored: ${t.window}` : ""}): {t.verdict}{t.benchmark ? `. Simple benchmark, ${plainCodes(t.benchmark)}` : ""}</li>)}
+            {acc.tests.map((t) => <li key={t.id} title={namedCodes(`${accuracy.source.path}#${t.ptr}`)} data-src={`${accuracy.source.path}#${t.ptr}`}><strong>{plainCodes(t.kind)}</strong> ({ROLE_LABEL[t.role] ?? t.role}{t.window ? `; scored: ${t.window}` : ""}): {t.verdict}{t.benchmark ? `. Simple benchmark, ${plainCodes(t.benchmark)}` : ""}</li>)}
           </ul>
         </>}
         <ul className="ws-acc-notes">

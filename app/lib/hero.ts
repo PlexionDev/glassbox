@@ -64,6 +64,7 @@ export interface HeroCountyRow { geoid: string; name: string; p10: number; p50: 
 export interface HeroCounties { run: string; pointer: string; rows: HeroCountyRow[] }
 export interface HeroBaseline { abbr: string; name: string; run: string; pointer: string; p10: number; p50: number; p90: number }
 export interface HeroBundle {
+  freeze_tag?: string;
   forecast_years: number[];
   runs: Record<string, { path: string; run_id: string; sha256: string; draws: number; basis: string }>;
   baselines: HeroBaseline[];
