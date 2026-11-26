@@ -1,0 +1,331 @@
+{
+ "status": "DRAFT, amendment 1 (coordinator review of the first draft, 2026-11-26, before any scale was computed): method, cells, checks and pass bars fixed and committed before any range scale was computed. Draft only because the dry run (G-F) and the review record (G-G) belong to the coordinator, who scores the October check once; a draft is never scored (pipeline/scoring_unlock.py refuses a draft)",
+ "experiment": "E-200",
+ "registered": "2026-11-26",
+ "decision": "D-441",
+ "ruling": {
+  "by": "coordinator brief relaying Paul's approval of model version 6 (a model change; the model code hash 641528e1316813cf is expected to change)",
+  "task": "widen baseline ranges where back-tests that ran into a bust showed them too narrow, and widen inputs labelled assumed in thin-data states; flag Census-imputed permit counts and test their effect; use the within-county spread of rents and values"
+ },
+ "title": "E-200: baseline ranges calibrated on the back-test windows that ran into a bust (by level, window and the state's regime at the origin), a range for assumed zoning shares, a flag for Census-imputed permits and county yield dispersion from the within-county spread of rents and values",
+ "honesty": "The range scales are estimated on back-test rows that were already scored and read (the E-188 confirmation rows, spent at D-332 and read again for D-336). Coverage on those rows after calibration is in-sample by construction and is never presented as an out-of-sample pass. The only unseen evidence is the October 2026 check below, one month, scored once by the coordinator.",
+ "changes": {
+  "C1_bust_regime_ranges": {
+   "what": "Each published current-law range (state and county, five-year totals and by year) keeps its median and moves its ends outward on the log(x + 1) scale by a side-specific scale: P10' = (m + 1) exp(L_lo log((P10 + 1) / (m + 1))) - 1 and P90' = (m + 1) exp(L_hi log((P90 + 1) / (m + 1))) - 1, m the published median. Implemented on the draws: a draw x below m maps to (m + 1) exp(L_lo log((x + 1) / (m + 1))) - 1, above m with L_hi; every year of a draw is scaled by the same factor as its five-year total, so years add to the five-year total in every draw. The published P50 stays the freeze-5 draws' median, byte for byte; increments (homes a reform adds) keep the freeze-5 draws; a with-reform range is the widened current path plus the increment, draw by draw (the D-336 pattern). State draws are widened as state totals, county draws as county totals, so county ranges no longer add to the state range draw by draw (stated on screen as before D-345).",
+   "calibration_rows": "the E-188 confirmation rows of the freeze-3 arm (freeze-3's calibrated ranges as production, county origins 1995 to 2004, five-year windows years 1 to 5 and years 2 to 6; outputs/e188/confirmation/rows_h1_5.jsonl.gz and rows_h2_6.jsonl.gz of the scoring checkout, SHA-256 recorded in validation/accuracy/e188_result.json inputs) with a range (q present). Freeze-5 did not change the baseline, so freeze-3's back-test ranges are the published ranges' back-test (E-197 forecast note). Washington, North Carolina, Michigan and Montana are absent from these rows already; sealed county-years were dropped when the rows were made; nothing sealed is read.",
+   "regime": "the state's regime at the origin, last3_vs_normal (D-327, pipeline/e188_pools.py state_regime): above if the mean annual units of the three years to the origin exceed the mean over 1980 to origin - 3, else normal; read from the pools files' state_regime_at_origin (rows) and from validation/baseline_range_errors_d336.json state_regime_at_origin (production origin 2025). Counties take their state's regime. Chosen because it is the regime variable already registered for this purpose (E-188 amendment 2) and observable at the origin, not because of any reading in this lane.",
+   "scores": "per row with m = q50, P10 = q10, P90 = q90, actual a: e = log((a + 1) / (m + 1)); w_lo = log((m + 1) / (P10 + 1)), w_hi = log((P90 + 1) / (m + 1)); s_lo = -e / w_lo, s_hi = e / w_hi. Rows with w_lo <= 0 or w_hi <= 0 are left out and counted.",
+   "scale_rule": "split-conformal per side: in a cell of n rows, L_side = the k-th smallest s_side with k = ceil((n + 1) x 0.9) (the largest if k > n), then L = min(3, max(1, L)). Floor 1: ranges are only ever widened, never narrowed. Cap 3 (G-D). Each side targets nine outcomes in ten on its own side, so the 80% range targets eight in ten.",
+   "cells": "state: level x window (h1_5, h2_6) x regime (above, normal). county: level x window x regime x group, group = small (as-of five-year total under 20 homes, size band 1), urban (county type urban, band 2 or more) or other. A cell with fewer than 60 rows (the D-327 regime floor) takes, in order, its pooled cell without the regime (county: level x window x group), then level x window (every row, rows with no regime included). A production state with no regime at the origin (Washington, North Carolina, Michigan, Montana) takes the cell without the regime. Production counties take their state's regime, county type (pipeline county type rule) and size band from the as-of five-year total.",
+   "window_in_production": "a run whose reporting starts two years after the last data year (production: data through 2025, years 2027 to 2031) uses the h2_6 scales; a run starting one year after (the 2026 forecast record, --e189-forecast) uses the h1_5 scales. The other runs (as-of, refit, place, metro and split baselines and the E-188 path) are unchanged.",
+   "switch": "assumptions/baseline.yaml range_model_e200 (1 = on, model version 6 default; 0 = freeze-5 ranges, the fallback)",
+   "floor_justification": "Scales below 1 are not allowed. Narrowing would rest on the only calm rows available, three start years whose five-year windows overlap (2016, 2018, 2019; D-220), which is thin evidence for a cut; freeze-5's state ranges held 80.9% of 2026 state permits (E-189), inside the band, so narrowing has no unseen support; and the layer keeps medians fixed, so it can only correct width, never centre. Where widening would make calm periods worse, the calm-period check below sets the cell back to 1 instead of narrowing it."
+  },
+  "C2_assumed_zoning_range": {
+   "what": "Inputs labelled assumed with no measured range take a range from measured values of the same input. The one such input: the single-family-only zoning share in a state with no zoning sibling, now a fixed 1 ('all single-family lots treated as restricted'; Indiana, Kansas, Oklahoma and every state outside the sibling set). Rule: the share is borrowed as a same-state share is (model/src/eligibility.ts zoningShare: the siblings' median plus a resampled observed hide-one borrowing error, validation/zoning_validation.json, clamped to 0 to 1), with every state's measured sibling rows (validation/zoning_siblings.json, use_as_sibling) as the siblings, so it is centred on the national distribution of measured shares, not on the extreme value 1. Basis label 'borrowed from other states' measured zoning (no sibling in this state)', confidence low. This lowers the missing-middle median in those states (stated in D-441).",
+   "borrowed_inputs": "Inputs labelled borrowed already draw from their measured borrowing errors (zoning, D-057; eligible lots without parcels, E-119 with the state's shared shift) and are not widened again: their range is the observed error, not a judgment."
+  },
+  "C3_imputed_permits": {
+   "what": "Flag, per county, the share of its anchor-year permits (the last three data years, 2023 to 2025) that the Census Bureau imputed rather than received as reports: imputed share = 1 - reported only / estimates with imputation, from the county annual files (pipeline/g0_bps_reporting.py fields). Flag when the share exceeds 5% (E-155's low-imputation threshold). Test of effect: each state's freeze-5 point level (5 x mean of the last three years) on estimates against the same on reported-only units; the share of each state's anchor that is imputed; reported beside each run. No model value changes from C3: E-155 (D-206) found no larger back-test error where counts were imputed once selection on the outcome was removed (its imputation-only split), so no rule-based widening follows from imputation."
+  },
+  "C4_within_county_spread": {
+   "what": "The yield dispersion sigma (how much project returns vary within a county; one statewide prior) is scaled per county by the county's within-county spread of rents and values: sigma_c = sigma x r_c, r_c = min(2, max(0.5, s_c / s_bar)). s_c = the mean of two housing-unit-weighted standard deviations across the county's tracts: of log(tract median gross rent) (ACS 2020-2024 B25064) and of log(tract median home value) (B25077), each tract weighted by its housing units (B25001); tracts without the estimate are left out. s_bar = the housing-unit-weighted mean of s_c over every county with at least three tracts carrying both estimates. A county with fewer than three such tracts takes r_c = 1. The national mean is kept, so the change moves dispersion between counties, not its overall level. Read where the model draws sigma (the pencil share in every scenario that uses it), California calibration counties included, so the calibration stays like for like.",
+   "switch": "assumptions/scenarios.yaml yield_dispersion_county_spread (1 = on; 0 = the statewide sigma)",
+   "gate": "on against off on California's hide-one-county check of sigma (cli/calibrate-sigma.ts: the 34 California tuning counties x 2022 to 2023, sigma and levels refit without each county): C4 stays on only if its hide-one errors are no worse than the statewide sigma's (mean absolute log error not higher by more than 0.02 or by more than 2 SE, paired by county-year). Otherwise yield_dispersion_county_spread = 0."
+  },
+  "increments_uncalibrated": {
+   "what": "the ranges of homes a reform adds are not calibrated against any outcome (no reform outcome set exists for them at state or county level); stated beside every widened range on screen and in docs/MODEL_AND_ASSUMPTIONS.md. E-200 widens the current-law path only."
+  }
+ },
+ "in_sample_check": {
+  "what": "80% coverage of the calibration rows before (freeze-5 ranges) and after C1, state and county, both windows, by regime and by origin (G-A); written to validation/e200/calibration.json by pipeline/e200_ranges.py calibrate",
+  "label": "in-sample: the rows that set the scales; describes the fit, never a test",
+  "also": "WIS before and after, same rows, same cells; in-sample"
+ },
+ "judge": {
+  "what": "the unseen October 2026 check of E-197 applied to two E-200 forecast records of 2026, both built before any October 2026 value is read: e200_h2_6, the years 2 to 6 scales the published ranges use, applied to the 2026 draws (cli/run.ts --e189-forecast --e200-window h2_6), the arm that judges the published ranges; and e200_h1_5, the years 1 to 5 scales that match a 2026 window (--e189-forecast). Files validation/accuracy/e200/forecast_e200_h2_6.json and forecast_e200_h1_5.json, each appended to validation/forecast_ledger.jsonl",
+  "scorer": "E-197's rules, unchanged (validation/registrations/e197_registration.json on f5/validation: October units = January to October less January to September year-to-date files; ranges = the 2026 annual quantiles times the state's fixed October share; coverage, bootstrap, insufficiency and region rules as E-197). Scored once, by the coordinator, after E-197 is scored on the same files. This lane does not read, fetch or score any October value.",
+  "primary": "P1 on e200_h2_6: state 80% coverage of October 2026 units in 70% to 90%, read as E-197 reads it; and WIS (E-197's nine-range WIS on log(x + 1)) no worse than the freeze-5 arm's by the proper_score rule",
+  "reported": "county coverage for counties with an as-of five-year total over 100; the freeze-5 arm's reading from E-197 beside it",
+  "pass_bar": "C1 stays in model version 6 unless e200_h2_6 reads inconsistent on P1 or worse on WIS. Then production returns to the freeze-5 ranges (range_model_e200 = 0, the fallback named now) and the failure is disclosed. e200_h1_5 is reported beside it, never deciding. Consistent or inconclusive and not worse: C1 stays, labelled 'calibrated on back-tests already seen; one unseen month consistent' (or inconclusive). Nothing is retuned on the result.",
+  "weakness": "one month and one period, so evidence is thin either way; October follows January to September 2026, which E-189 scored on freeze-3's equal forecast, so it is not independent of E-189 (freeze-3's state coverage there was 80.9%, county 91.0%). A bust-regime scale can only show its value in a bust; 2026 is not one, so this check mainly guards against over-widening."
+ },
+ "guards": {
+  "G-A": {
+   "per_phase": {
+    "metrics": [
+     "state_coverage80_distance_points"
+    ],
+    "unit": "period",
+    "units": [
+     "2026-10",
+     "2026-10|census_region=Midwest",
+     "2026-10|census_region=Northeast",
+     "2026-10|census_region=South",
+     "2026-10|census_region=West"
+    ],
+    "phases": {
+     "expansion": [
+      "2026-10",
+      "2026-10|census_region=Midwest",
+      "2026-10|census_region=Northeast",
+      "2026-10|census_region=South",
+      "2026-10|census_region=West"
+     ]
+    },
+    "margins": {
+     "state_coverage80_distance_points": 10
+    }
+   },
+   "note": "as E-197 for the October check; the in-sample, block-out and calm readings are reported by origin and regime in validation/e200/calibration.json"
+  },
+  "G-B": {
+   "arms": [
+    {
+     "id": "freeze5_ranges",
+     "changes": []
+    },
+    {
+     "id": "e200_c1",
+     "changes": [
+      "C1_bust_regime_ranges"
+     ]
+    }
+   ],
+   "change_gates": {
+    "C2_assumed_zoning_range": "report only: no outcome measures the zoning share where no zoning data exist; its effect on Indiana, Kansas and Oklahoma missing-middle ranges is reported in D-441",
+    "C3_imputed_permits": "report only: a flag and a sensitivity, no model value changes",
+    "C4_within_county_spread": "California hide-one-county check of sigma, C4 on against off, no-worse (changes.C4_within_county_spread.gate)"
+   }
+  },
+  "G-C": {
+   "primary_arm": "e200_c1",
+   "fallback_arm": "freeze5_ranges"
+  },
+  "G-D": {
+   "coefficients": [
+    {
+     "name": "L_lo and L_hi per cell (level, window, regime, county group)",
+     "source": "estimated_capped",
+     "cap": 3,
+     "horizons": [
+      "1-5",
+      "2-6"
+     ],
+     "tested_horizons": [
+      "1-5",
+      "2-6"
+     ]
+    },
+    {
+     "name": "r_c bounds 0.5 to 2",
+     "source": "reasoned_with_sensitivity",
+     "value": [
+      0.5,
+      2
+     ],
+     "reason": "keeps a county with few or unusual tracts from halving or more than doubling the statewide dispersion; the bounds are a guard, not a fit",
+     "sensitivity": "the share of counties at a bound is reported",
+     "horizons": [
+      "1-5"
+     ],
+     "tested_horizons": [
+      "1-5"
+     ]
+    }
+   ]
+  },
+  "G-E": {
+   "component_audit": [
+    {
+     "component": "C1_bust_regime_ranges",
+     "phase": "expansion",
+     "readings": {
+      "state_coverage80_distance_points": null
+     },
+     "note": "no expansion-period reading of C1 exists before the judge except the calm-period check (2016 to 2019 rows, seen); freeze-3's own 2026 state coverage (E-189) was 80.9%, so any widening risks over-coverage, which the band's upper end and the WIS check guard"
+    }
+   ]
+  },
+  "G-F": {
+   "dry_run_commit": "pending: the coordinator dry-runs E-197's scorer on forecast_e200.json before scoring",
+   "dataset": "E-197's dummy October files",
+   "steps": [
+    "commit",
+    "push",
+    "gitleaks",
+    "branch_tracking",
+    "unlock"
+   ]
+  },
+  "G-G": {
+   "review_record": "validation/reviews/<commit>.json",
+   "required": true
+  }
+ },
+ "amendment_1": {
+  "date": "2026-11-26",
+  "by": "coordinator review",
+  "before_any_scale": true,
+  "changes": [
+   "October check on the years 2 to 6 scales the screen publishes, beside the years 1 to 5 scales",
+   "a proper score (WIS on log(x + 1), 50% and 80% ranges and the median) as a no-worse check beside coverage everywhere",
+   "a block-out check: scales fitted on origins 1995 to 2000 and scored on 2001 to 2004, then the reverse",
+   "a calm-period check on the 2016, 2018 and 2019 state rows; the floor of 1 kept and justified in writing",
+   "county cells by size and type (under 20 homes; urban)",
+   "the increments' ranges disclosed as uncalibrated, on screen and in the Model and Assumptions",
+   "the assumed zoning share centred on the national distribution of measured shares, not on 1",
+   "the county spread of project returns gated on California's hide-one-county check, on against off",
+   "D-441 supersedes the downturn-only ruling of 2026-10-19 in limit 42"
+  ]
+ },
+ "proper_score": {
+  "what": "WIS on log(x + 1) from the median and the 50% (q25 to q75) and 80% (q10 to q90) ranges: WIS = (|y - m| / 2 + sum over k of (alpha_k / 2) IS_k) / (K + 1/2), alpha = 0.5 and 0.2, IS_k the interval score (u - l) + (2 / alpha)(l - y)+ + (2 / alpha)(y - u)+; the q25 and q75 ends widen by the same side scales as q10 and q90 (the draw map is one map)",
+  "no_worse_rule": "D-211: worse means the arm's mean WIS exceeds the freeze-5 ranges' by more than 0.02 log points, or by more than 2 state-clustered standard errors of the paired difference even inside 0.02",
+  "coverage_rule": "distance from the 70 to 90% band (0 inside it); worse means more than 2 points further from the band than freeze-5's"
+ },
+ "block_out_check": {
+  "label": "the only out-of-sample estimate available before the October check scores; still on rows read before (E-188, D-336), so not blind",
+  "what": "the C1 rule (cells, floors, cap) fitted on the rows of origins 1995 to 2000 only and applied to the rows of origins 2001 to 2004; then fitted on 2001 to 2004 and applied to 1995 to 2000; both windows; state and county",
+  "pass_bar": "for each level, each window and each direction, on the held-out block: no worse than freeze-5's ranges on the band distance and on WIS (proper_score rules). Effect: a level whose years 2 to 6 reading fails in either direction gets scale 1 (no widening) in production at that level; years 1 to 5 failures set the years 1 to 5 scales of that level to 1. Recorded in validation/e200/calibration.json block_out."
+ },
+ "calm_period_check": {
+  "rows": "freeze-3's (= freeze-5's) state rows at start years 2016, 2018 and 2019 (validation/baseline_humming_rows.json state_rows, five-year totals, years 1 to 5; Washington, North Carolina, Michigan, Montana left out), each state's regime at the origin by the registered rule (pipeline/e188_pools.py state_series ratio_1993 and state_regime; E-137 raw files only, data/raw_asof/e137)",
+  "what": "the production state scales of each window applied to these rows",
+  "pass_bar": "no worse than freeze-5's ranges on the band distance and on WIS (proper_score rules), for each state regime cell present in the rows (and pooled). Effect: a state cell (window x regime) whose scales make these readings worse gets scale 1 in production.",
+  "label": "rows already seen (criterion one of docs/HUMMING.md); a guard against over-widening calm periods, not a test",
+  "wis_note": "the humming state rows carry p10, p50 and p90 only, so WIS on these rows uses the median and the 80% range (K = 1); fixed now, before any reading",
+  "window_note": "the rows are five-year totals of years 1 to 5; both windows' state scales are applied to them, each its own reading"
+ },
+ "supersedes": "Limit 42 and Paul's ruling of 2026-10-19 (D-212) that any downturn widening apply only in the downturn economy as a stress assumption: superseded by D-441 under Paul's approval of model version 6 with wider downturn-period ranges (2026-11-26, relayed by the coordinator). Limit 42 is rewritten.",
+ "label_note": "in-sample calibration plus one unseen check",
+ "protocol": "validation/protocol_v2.json",
+ "protocol_version": "2.4",
+ "protocol_sha256": "6e9db91f369c2efc4aeeb0ccc21320462832d71636f646debb4d4002be4845d2",
+ "label": "historical_forecast",
+ "vintage_label": "strict",
+ "gate": "report_only",
+ "scoreboards": [
+  "A"
+ ],
+ "gating": [
+  "A"
+ ],
+ "calibration_gating": false,
+ "gate_note": "report_only under protocol v2 (one month gives 1 independent period, INSUFFICIENT EVIDENCE by construction, as E-197). Adoption follows the judge block's registered pass bar: a reading of consistent or inconsistent with 70% to 90% plus a WIS no-worse check (D-211) against the freeze-5 arm",
+ "candidate": "e200_c1 (forecast record e200_h2_6 decides; e200_h1_5 reported)",
+ "benchmark": "freeze5_ranges: E-197's freeze-5 forecast record (validation/accuracy/e197/forecast_freeze5.json on f5/validation), the same draws before widening",
+ "test_set": {
+  "outcome": "Census Building Permits Survey (BPS) units authorized, all building sizes (1, 2, 3-4, 5+ summed), estimates with imputation, in October 2026: the January-October 2026 year-to-date file less the January-September 2026 file, county and state",
+  "unit": "state (primary) and county (reported) x October 2026",
+  "origins": [
+   2025
+  ],
+  "horizon_years": 1,
+  "last_outcome_year": 2026,
+  "rows": 2995,
+  "rows_scorable": "at most 47 states (state-years holding a sealed county have no state row) and 2,946 counties (sealed county-years dropped), as the dry run's parse of the full forecast found",
+  "state_fips": [
+   "01",
+   "02",
+   "04",
+   "05",
+   "06",
+   "08",
+   "09",
+   "10",
+   "11",
+   "12",
+   "13",
+   "15",
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27",
+   "28",
+   "29",
+   "30",
+   "31",
+   "32",
+   "33",
+   "34",
+   "35",
+   "36",
+   "37",
+   "38",
+   "39",
+   "40",
+   "41",
+   "42",
+   "44",
+   "45",
+   "46",
+   "47",
+   "48",
+   "49",
+   "50",
+   "51",
+   "53",
+   "54",
+   "55",
+   "56"
+  ],
+  "excluded_counties": [
+   "26081",
+   "37063",
+   "37183"
+  ],
+  "excluded_counties_note": "the protocol's sealed counties, as E-189 lists them. Every county-year pipeline/sealed.py seals for 2026, the Spokane and Montana reserve seals included, is dropped before its measures are read (pipeline/g1_data.py through pipeline/sealed.py); a state holding a sealed county-year in 2026 has no state-level row. The seal files are read only through that guard and never listed here",
+  "groups": {
+   "all_states": {
+    "rows": 51,
+    "clusters": 51
+   },
+   "all_counties": {
+    "rows": 2995,
+    "clusters": 51
+   }
+  },
+  "rows_note": "states and counties in the frozen forecast and in both year-to-date files; any state pipeline/no_inspection.py masks at scoring is dropped; every drop is counted"
+ },
+ "holdout": {
+  "unit": "origin_block",
+  "episodes": [],
+  "states": [],
+  "rule": "no October 2026 value is read by this lane or anyone before the coordinator's scoring commit; E-197's scorer reads none before a valid unlock"
+ },
+ "margins": {},
+ "noninferiority": [],
+ "seed": 20261014,
+ "draws": 5000,
+ "development": {
+  "episodes": [],
+  "states": [],
+  "uses_sealed_or_locked": false,
+  "note": "the scales are fitted on the spent E-188 confirmation rows (origins 1995 to 2004), already scored (D-332) and read again (D-336); the calm rows (2016, 2018, 2019) are criterion one of docs/HUMMING.md, seen. Neither is an episode of the October test"
+ },
+ "place_specific_exceptions": [
+  {
+   "category": "sealing",
+   "what": "sealed county-years and sealed state-years dropped through pipeline/sealed.py"
+  }
+ ],
+ "adequacy": {
+  "protocol_sha256": "6e9db91f369c2efc4aeeb0ccc21320462832d71636f646debb4d4002be4845d2",
+  "independent_periods": 1,
+  "macro_episodes_touched": [
+   "M2022"
+  ],
+  "components": [],
+  "pass_possible": null
+ },
+ "noninferiority_note": "the WIS no-worse checks (0.02 log points or 2 state-clustered SE, D-211) are stated in proper_score and judge; protocol v2's non-inferiority list is for its own subsets and stays empty, as in E-197"
+}
