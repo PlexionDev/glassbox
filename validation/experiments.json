@@ -7017,6 +7017,23 @@
    "decision": "reject",
    "note": "FAIL: scored once on 2026-11-17 (validation/accuracy/e196/result.json; forecast record validation/accuracy/e196/forecast.json). The actual, 302, fell inside both the 80% and 50% ranges, and the with-reform median (225) was closer to it than the no-reform median (78); but the with-reform 80% range scored 594 against the no-reform range's 537 because it was wider, so the fourth check failed. Production stays freeze-5 as tagged; nothing is retuned or rescored on Spokane; any rebuild of the missing-middle layer is registered fresh.",
    "closed": "2026-11-17"
+  },
+  {
+   "id": "E-198",
+   "date": "2026-11-26",
+   "stage": "Model version 6, checklist N1: enacted state housing law inside the current-law path (D-439)",
+   "role": "structural",
+   "title": "Law ledgers for Pennsylvania, New Hampshire and Kansas, and each applied law carried inside the current-law path through the lever the scenarios use",
+   "hypothesis": "Not a test: a disclosed structural change with no accuracy claim. Rule fixed before any run: an enacted law on a lever the model runs is applied inside the current-law path when it took effect on or after 2025-01-01 (the first day of the last permit year); it adds that lever's increment (the same scenario flag and code a scenario uses, on the same simulated futures) from its effective date: nothing in reported years before it, the share of the year in force in the year it takes effect, the full increment after. A law in force before 2025-01-01 is carried by the permit history the path is fitted to. Pending bills never enter the ledger or the path. A bill's or scenario's effect is the future with it minus the future without it, with the same ledger laws in both; where the bill acts on a lever an applied law already moved, its effect is the larger of the two settings minus the law's, county by county, year by year and draw by draw (never below zero).",
+   "change": "bills/law_ledger.py and bills/ledger/<pa,nh,ks>.json (ledgers from official records through the source guard); model/src/lawLedger.ts (effective-date shares, the law lines added to the path, the with-minus-without effect and its guards); cli/run.ts applies the ledger of the run's state (--baseline-laws ledger, the default; none for the trend alone); app bundle builder and panel for what is already in the baseline.",
+   "decisions": "D-439",
+   "expected": "Structural checks only, enforced by tests: (S1) a state whose ledger applies no law gives every figure of the run without the ledger; (S2) the current-law path with the ledger equals the trend plus the sum of the applied law lines, county by county, year by year and draw by draw; (S3) a law adds nothing in reported years before its effective date; (S4) a scenario's effect is the same with the ledger and without it where it neither reads current-law homes nor shares a lever with an applied law; (S5) a pending bill is refused by the ledger and by the run; a scenario flag naming a lever setting the ledger already applies is refused; (S6) as-of runs (retrocasts) and place runs never apply a ledger.",
+   "rule": "No accuracy claim. Comparing the path with the ledger against permits already seen (2025 and earlier) is not a valid test: those years were used to fit the path and the applied laws took effect at the end of them or after. No unseen check is registered: the Kansas and New Hampshire permits of 2026 and later are not yet published, and the applied lines are expected to be small against the year-to-year spread of permits, so such a check would have no power. The change is disclosed in the Model and Assumptions Overview and beside the baseline; nothing is tuned on any result.",
+   "registered": "2026-11-26",
+   "before": {},
+   "after": {},
+   "decision": "pending",
+   "note": "Registered before any run with the ledger. Closed as accepted or not when the structural checks pass on the committed code."
   }
  ]
 }
