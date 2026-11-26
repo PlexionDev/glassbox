@@ -91,13 +91,15 @@ export const MAP_RULES: Rule[] = [
   { id: "adu_clock", base: "adu", lever: "adu_clock", re: /\b(?:within|after|not later than)\s+(\w+)\s+(?:\(\d+\)\s+)?(?:calendar\s+|business\s+)?days\b[^.;]*\bdeemed (?:approved|granted)|\bdeemed (?:approved|granted)\b[^.;]*?\b(\w+)\s+(?:\(\d+\)\s+)?(?:calendar\s+)?days/i,
     read: (m) => num(m[1] ?? m[2]) === 14 ? "on" : `not:the model's approval deadline lever is the 14-day deemed approval only` },
   { id: "adu_any", base: "adu", lever: null, re: /\baccessory dwelling units?\b/i, read: () => null },
-  { id: "homes_per_lot", base: "middle", lever: "homes_per_lot", re: /\b(duplex|triplex|quadplex|fourplex|two-family|three-family|four-family)(?:es)?\b/i,
+  // a building type sets homes per lot only where the clause allows it (a definition or a code requirement does not)
+  { id: "homes_per_lot", base: "middle", lever: "homes_per_lot", re: /\b(duplex|triplex|quadplex|fourplex|two-family|three-family|four-family)(?:es)?\b(?=[^.;]*\b(?:permitted use|shall (?:be )?(?:permit|allow)\w*|by right|may not (?:prohibit|exclude)))|\b(?:shall (?:be )?(?:permit|allow)\w*|by right|may not (?:prohibit|exclude))\b[^.;]*\b(duplex|triplex|quadplex|fourplex|two-family|three-family|four-family)/i,
     // the largest building type the clause names (a clause listing "duplex, triplex or quadplex" allows four homes)
     read: (m) => Math.max(...[...m.input.matchAll(/\b(duplex|triplex|quadplex|fourplex|two-family|three-family|four-family)/gi)]
       .map((x) => ({ duplex: 2, "two-family": 2, triplex: 3, "three-family": 3, quadplex: 4, fourplex: 4, "four-family": 4 } as Record<string, number>)[x[1]!.toLowerCase()] ?? 0)) || null },
   { id: "homes_units", base: "middle", lever: "homes_per_lot", re: /\b(?:up to|at least|no fewer than)\s+(two|three|four|five|six|2|3|4|5|6)\s+(?:dwelling\s+|housing\s+)?units\b[^.;]*\bsingle-family\b|\bsingle-family\b[^.;]*\b(?:up to|at least)\s+(two|three|four|five|six|2|3|4|5|6)\s+(?:dwelling\s+|housing\s+)?units\b/i,
     read: (m) => num(m[1] ?? m[2]) },
-  { id: "max_stories", base: "middle", lever: "max_stories", re: /\b(one|two|three|four|1|2|3|4)\s+(?:\(\d\)\s+)?stor(?:y|ies)\b/i, read: (m) => choice("max_stories", String(num(m[1]))) },
+  // a height limit, not any mention of stories (a building type or a code threshold is not a height limit)
+  { id: "max_stories", base: "middle", lever: "max_stories", re: /\b(?:up to|not (?:more|greater) than|no more than|a maximum of|at least)\s+(one|two|three|four|1|2|3|4)\s+(?:\(\d\)\s+)?stor(?:y|ies)\b(?![- ]?(?:building|structure|dwelling))/i, read: (m) => choice("max_stories", String(num(m[1]))) },
   { id: "parking_cap", base: "parking", lever: "parking_per_home", stop: true, re: /\b(?:more than|exceed\w*|in excess of)\s+(one-half|one half|0\.5|one|two|1|2)\s+(?:off-street\s+)?parking spaces?\s+(?:for each|per)\s+(?:dwelling\s+)?unit/i,
     read: (m) => choice("parking_per_home", String(num(m[1]))) },
   { id: "parking_none", base: "parking", lever: "parking_per_home", re: /\b(?:may not|shall not|cannot)\s+(?:require|impose|enforce|mandate)\b[^.;]*\b(?:minimum\s+)?(?:off-street\s+)?parking\b|\bminimum parking requirements?\b[^.;]*\b(?:prohibited|repealed|abolished|may not|shall not)\b/i,
@@ -141,6 +143,14 @@ export function mapBill(text: string): Mapping {
     }
     if (!hit && OPERATIVE.test(c)) notModelled.push({ clause: i, quote: quoteAround(c, 0, 0), why: "no written rule matches this clause; the model has no lever for it, or the rules do not read it" });
   });
+  // the story lever is the height limit of the two to six home buildings a bill allows: without such a building, a story
+  // limit (an elevator or code threshold, say) is not that lever
+  if (!proposals.some((p) => p.lever === "homes_per_lot")) {
+    for (const p of proposals.filter((x) => x.lever === "max_stories")) notModelled.push({ clause: p.clause, quote: p.quote, why: "a story limit counts here only as the height limit of two to six home buildings the bill allows, and this bill allows none under the written rules" });
+    const keep = proposals.filter((x) => x.lever !== "max_stories");
+    proposals.length = 0;
+    proposals.push(...keep);
+  }
   return { clauseCount: clauses.length, proposals, notModelled, notModelledTotal: notModelled.length };
 }
 

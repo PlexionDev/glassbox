@@ -463,18 +463,8 @@
      "mapping": {
       "printers_number": "0312",
       "clause_count": 9,
-      "not_modelled_total": 4,
-      "proposals": [
-       {
-        "id": "max_stories-4",
-        "rule": "max_stories",
-        "base": "middle",
-        "lever": "max_stories",
-        "value": "2",
-        "quote": "or condominium that is at least two stories above grade to have no less",
-        "note": null
-       }
-      ],
+      "not_modelled_total": 5,
+      "proposals": [],
       "not_modelled": [
        {
         "clause": 5,
@@ -495,6 +485,11 @@
         "clause": 8,
         "quote": "This act shall take effect in 60 days.",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+       },
+       {
+        "clause": 4,
+        "quote": "building or condominium that is at least two stories above grade to have no",
+        "why": "a story limit counts here only as the height limit of two to six home buildings the bill allows, and this bill allows none under the written rules"
        }
       ]
      }
@@ -562,18 +557,8 @@
      "mapping": {
       "printers_number": "0509",
       "clause_count": 18,
-      "not_modelled_total": 2,
-      "proposals": [
-       {
-        "id": "max_stories-7",
-        "rule": "max_stories",
-        "base": "middle",
-        "lever": "max_stories",
-        "value": "2",
-        "quote": "(4) not greater than two stories in height, excluding basement;",
-        "note": null
-       }
-      ],
+      "not_modelled_total": 3,
+      "proposals": [],
       "not_modelled": [
        {
         "clause": 3,
@@ -584,6 +569,11 @@
         "clause": 17,
         "quote": "This act shall take effect in 60 days.",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+       },
+       {
+        "clause": 7,
+        "quote": "(4) not greater than two stories in height, excluding basement;",
+        "why": "a story limit counts here only as the height limit of two to six home buildings the bill allows, and this bill allows none under the written rules"
        }
       ]
      }
@@ -666,27 +656,8 @@
      "mapping": {
       "printers_number": "0522",
       "clause_count": 152,
-      "not_modelled_total": 71,
-      "proposals": [
-       {
-        "id": "homes_per_lot-10",
-        "rule": "homes_per_lot",
-        "base": "middle",
-        "lever": "homes_per_lot",
-        "value": 2,
-        "quote": "for environmental reasons, such as wetlands. \"Duplex housing.\" A residential building with two dwelling",
-        "note": null
-       },
-       {
-        "id": "homes_per_lot-17",
-        "rule": "homes_per_lot",
-        "base": "middle",
-        "lever": "homes_per_lot",
-        "value": 3,
-        "quote": "location, in accordance with section 6304. \"Triplex housing.\" A residential building with three dwelling",
-        "note": null
-       }
-      ],
+      "not_modelled_total": 72,
+      "proposals": [],
       "not_modelled": [
        {
         "clause": 6,
@@ -754,6 +725,11 @@
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        },
        {
+        "clause": 40,
+        "quote": null,
+        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+       },
+       {
         "clause": 41,
         "quote": null,
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
@@ -805,11 +781,6 @@
        },
        {
         "clause": 54,
-        "quote": null,
-        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
-       },
-       {
-        "clause": 58,
         "quote": null,
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        }
@@ -1506,22 +1477,17 @@
      "mapping": {
       "printers_number": "3171",
       "clause_count": 19,
-      "not_modelled_total": 2,
-      "proposals": [
-       {
-        "id": "homes_per_lot-17",
-        "rule": "homes_per_lot",
-        "base": "middle",
-        "lever": "homes_per_lot",
-        "value": 2,
-        "quote": "* (1.1) If a one-family or two-family dwelling is utilized as a community home",
-        "note": null
-       }
-      ],
+      "not_modelled_total": 3,
+      "proposals": [],
       "not_modelled": [
        {
         "clause": 3,
         "quote": "The following words and phrases when used in this act shall have the meanings",
+        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+       },
+       {
+        "clause": 17,
+        "quote": "(g) Automatic fire sprinkler systems in one-family and two- family dwellings.-- * * *",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        },
        {
@@ -2079,19 +2045,14 @@
      "mapping": {
       "printers_number": "1121",
       "clause_count": 5,
-      "not_modelled_total": 1,
-      "proposals": [
-       {
-        "id": "homes_per_lot-3",
-        "rule": "homes_per_lot",
-        "base": "middle",
-        "lever": "homes_per_lot",
-        "value": 2,
-        "quote": "provide that if a one-family or two-family dwelling is demolished and replaced by another",
-        "note": null
-       }
-      ],
+      "not_modelled_total": 2,
+      "proposals": [],
       "not_modelled": [
+       {
+        "clause": 3,
+        "quote": "Contents of Subdivision and Land Development Ordinance.--The subdivision and land development ordinance may include,",
+        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+       },
        {
         "clause": 4,
         "quote": "This act shall take effect in 60 days.",
@@ -3266,19 +3227,24 @@
      "mapping": {
       "printers_number": "2564",
       "clause_count": 14,
-      "not_modelled_total": 1,
-      "proposals": [
-       {
-        "id": "homes_per_lot-5",
-        "rule": "homes_per_lot",
-        "base": "middle",
-        "lever": "homes_per_lot",
-        "value": 2,
-        "quote": "fire sprinkler systems in one-family and two-family dwellings as set forth in section R313.2",
-        "note": null
-       }
-      ],
+      "not_modelled_total": 4,
+      "proposals": [],
       "not_modelled": [
+       {
+        "clause": 5,
+        "quote": "(5) The department shall promulgate regulations adopting the standards for requiring automatic fire sprinkler",
+        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+       },
+       {
+        "clause": 8,
+        "quote": "(1) Section R313.2 (relating to one- and two-family dwellings automatic fire sprinkler systems) of",
+        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+       },
+       {
+        "clause": 9,
+        "quote": "(2) A builder of a one-family or two-family dwelling subject to the International Residential",
+        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+       },
        {
         "clause": 13,
         "quote": "This act shall take effect in 60 days.",
@@ -4194,15 +4160,6 @@
         "value": null,
         "quote": "(12) Allowing accessory dwelling units as a matter of right.",
         "note": null
-       },
-       {
-        "id": "homes_per_lot-21",
-        "rule": "homes_per_lot",
-        "base": "middle",
-        "lever": "homes_per_lot",
-        "value": 4,
-        "quote": "(13) Allowing for townhome, duplex, triplex and quadplex dwellings as a matter of right.",
-        "note": null
        }
       ],
       "not_modelled": [
@@ -5086,19 +5043,19 @@
      "mapping": {
       "printers_number": "3698",
       "clause_count": 16,
-      "not_modelled_total": 7,
-      "proposals": [
-       {
-        "id": "homes_per_lot-5",
-        "rule": "homes_per_lot",
-        "base": "middle",
-        "lever": "homes_per_lot",
-        "value": 2,
-        "quote": "construction permit for one- family and two-family dwelling units and utility and miscellaneous use",
-        "note": null
-       }
-      ],
+      "not_modelled_total": 9,
+      "proposals": [],
       "not_modelled": [
+       {
+        "clause": 5,
+        "quote": "(1) Every application for a construction permit for one- family and two-family dwelling units",
+        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+       },
+       {
+        "clause": 6,
+        "quote": "Every application for a certificate of occupancy for one-family and two-family dwelling units and",
+        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+       },
        {
         "clause": 7,
         "quote": "All other construction permits shall be granted or denied[, in whole or in part,]",
@@ -5153,27 +5110,8 @@
      "mapping": {
       "printers_number": "3780",
       "clause_count": 175,
-      "not_modelled_total": 74,
-      "proposals": [
-       {
-        "id": "homes_per_lot-35",
-        "rule": "homes_per_lot",
-        "base": "middle",
-        "lever": "homes_per_lot",
-        "value": 2,
-        "quote": "Department of State of the Commonwealth. \"Duplex.\" A residential building divided into two residential",
-        "note": null
-       },
-       {
-        "id": "homes_per_lot-46",
-        "rule": "homes_per_lot",
-        "base": "middle",
-        "lever": "homes_per_lot",
-        "value": 3,
-        "quote": "land intended for single-family residential dwellings, duplexes or triplexes.",
-        "note": null
-       }
-      ],
+      "not_modelled_total": 75,
+      "proposals": [],
       "not_modelled": [
        {
         "clause": 3,
@@ -5218,6 +5156,11 @@
        {
         "clause": 33,
         "quote": "Prohibited concealment of ownership information.",
+        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+       },
+       {
+        "clause": 35,
+        "quote": "The following words and phrases when used in this chapter shall have the meanings",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        },
        {
@@ -5294,11 +5237,6 @@
         "clause": 85,
         "quote": "The additional 90-day period shall commence on the date the covered entity pays the",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
-       },
-       {
-        "clause": 87,
-        "quote": "(e) Completed transaction.--If a covered entity completes a transaction in violation of this section,",
-        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        }
       ]
      }
@@ -5320,17 +5258,7 @@
       "printers_number": "3890",
       "clause_count": 48,
       "not_modelled_total": 8,
-      "proposals": [
-       {
-        "id": "homes_per_lot-32",
-        "rule": "homes_per_lot",
-        "base": "middle",
-        "lever": "homes_per_lot",
-        "value": 2,
-        "quote": "household, including detached single-family residences, condominiums, duplexes and townhouses.",
-        "note": null
-       }
-      ],
+      "proposals": [],
       "not_modelled": [
        {
         "clause": 2,
@@ -5560,27 +5488,8 @@
      "mapping": {
       "printers_number": "0220",
       "clause_count": 19,
-      "not_modelled_total": 2,
-      "proposals": [
-       {
-        "id": "max_stories-16",
-        "rule": "max_stories",
-        "base": "middle",
-        "lever": "max_stories",
-        "value": "1",
-        "quote": "(ii) no more than one story high and not more than 200 square feet.",
-        "note": null
-       },
-       {
-        "id": "homes_per_lot-17",
-        "rule": "homes_per_lot",
-        "base": "middle",
-        "lever": "homes_per_lot",
-        "value": 2,
-        "quote": "International Residential Code for One- and Two-Family Dwellings or its successor requirement. * *",
-        "note": null
-       }
-      ],
+      "not_modelled_total": 3,
+      "proposals": [],
       "not_modelled": [
        {
         "clause": 4,
@@ -5591,6 +5500,11 @@
         "clause": 18,
         "quote": "This act shall take effect in 60 days.",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+       },
+       {
+        "clause": 16,
+        "quote": "(ii) no more than one story high and not more than 200 square feet.",
+        "why": "a story limit counts here only as the height limit of two to six home buildings the bill allows, and this bill allows none under the written rules"
        }
       ]
      }
@@ -6725,18 +6639,8 @@
      "mapping": {
       "printers_number": "1548",
       "clause_count": 20,
-      "not_modelled_total": 4,
-      "proposals": [
-       {
-        "id": "max_stories-18",
-        "rule": "max_stories",
-        "base": "middle",
-        "lever": "max_stories",
-        "value": "2",
-        "quote": "of buildings that are at least two stories. \"Multifamily development\" shall mean a building",
-        "note": null
-       }
-      ],
+      "not_modelled_total": 5,
+      "proposals": [],
       "not_modelled": [
        {
         "clause": 4,
@@ -6757,6 +6661,11 @@
         "clause": 19,
         "quote": "This act shall take effect in 60 days.",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+       },
+       {
+        "clause": 18,
+        "quote": "floor of buildings that are at least two stories. \"Multifamily development\" shall mean a",
+        "why": "a story limit counts here only as the height limit of two to six home buildings the bill allows, and this bill allows none under the written rules"
        }
       ]
      }
@@ -7043,15 +6952,6 @@
         "lever": null,
         "value": null,
         "quote": "Attached or detached housing, including accessory dwelling units, prefabricated or modular housing or mixed",
-        "note": null
-       },
-       {
-        "id": "homes_per_lot-8",
-        "rule": "homes_per_lot",
-        "base": "middle",
-        "lever": "homes_per_lot",
-        "value": 4,
-        "quote": "a single-unit dwelling, accessory dwelling unit, duplex, triplex, quadplex or townhouse.",
         "note": null
        }
       ],

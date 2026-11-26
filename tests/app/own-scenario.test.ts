@@ -174,6 +174,12 @@ test("map a bill's text: proposals from written rules with quotes under fifteen 
   for (const n of [...m.notModelled, ...mid.notModelled]) screenClean("not modelled", n.why);
 });
 
+test("map a bill's text: definitions and code thresholds set no lever", () => {
+  const m = mapBill("Section 1. \"Duplex housing.\" A residential building with two dwelling units. Section 2. An elevator shall be provided in any residential building of not more than four stories.");
+  assert.deepEqual(m.proposals.filter((p) => p.lever), []);
+  assert.ok(m.notModelled.some((n) => /story limit counts here only/.test(n.why)));
+});
+
 test("combine bills: encoded pairs from the combined-bills file, narrowed where stored; custom stacks say outside and give commands", () => {
   const two = stackView(COMBOS, F, ["hb2186", "hb2185"], null, [], STATE, "Pennsylvania");
   const combo = COMBOS.combos.find((c) => c.id === "hb2186+hb2185")!;
