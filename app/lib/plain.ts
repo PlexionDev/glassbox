@@ -150,6 +150,7 @@ export const RECORD_NAMES: Record<string, { kind: RecordKind; name: string; file
   "D-431": d("held re-tuned missing-middle alternative rerun"),
   "D-432": d("plain words on screen"),
   "D-433": d("national map and plain record names"),
+  "D-442": d("bill watch, your own scenario, your mapped bill and combined stacks"),
   "E-043": e("recession stress path"),
   "E-053": e("ADU other-types variant"),
   "E-054": e("detached ADU benchmark refit"),

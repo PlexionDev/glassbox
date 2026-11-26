@@ -1,0 +1,46 @@
+/**
+ * Bills found by the bill watch go through the same written rules as an uploaded bill (D-442; Paul's ruling: one path).
+ *
+ * What: for every listed bill with no final action and no definition whose printed text the watch read
+ *       (bills/watch/<state>.json, text.path, git-ignored), runs app/lib/billMapper.ts mapBill on that text and writes
+ *       bills/watch/mapped.json: per bill, the text's SHA-256, the proposals (lever, setting, the quoted words), and the
+ *       clauses not modelled (the first 25 and the total). The file records the mapper file's SHA-256, so a change to
+ *       the rules shows as stale (python -m bills.watch check). Then `python -m bills.watch app` folds it into the app file.
+ * Run:  node app/scripts/map-watched-bills.ts   (part of make bill-watch; no network)
+ */
+import { createHash } from "node:crypto";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { mapBill } from "../lib/billMapper.ts";
+
+const ROOT = join(import.meta.dirname, "..", "..");
+const MAPPER = "app/lib/billMapper.ts";
+const sha = (s: string | Buffer) => createHash("sha256").update(s).digest("hex");
+const KEEP = 25;
+
+interface WatchBill { id: string; no_final_action: boolean; encoded: string | null; text?: { verdict: string; path?: string; sha256?: string; printers_number?: string } }
+const out: { about: string; mapper: { file: string; sha256: string }; bills: Record<string, Record<string, unknown>> } = {
+  about: "Watched bills mapped by the same written rules as an uploaded bill (app/scripts/map-watched-bills.ts, D-442).",
+  mapper: { file: MAPPER, sha256: sha(readFileSync(join(ROOT, MAPPER))) },
+  bills: {},
+};
+for (const st of ["pa", "nh", "in", "ks", "ok"]) {
+  const p = join(ROOT, "bills", "watch", `${st}.json`);
+  if (!existsSync(p)) continue;
+  const w = JSON.parse(readFileSync(p, "utf8")) as { state: string; bills: WatchBill[] };
+  const rows: Record<string, unknown> = {};
+  for (const b of w.bills) {
+    if (!b.no_final_action || b.encoded || b.text?.verdict !== "read" || !b.text.path) continue;
+    const text = readFileSync(join(ROOT, b.text.path), "utf8");
+    if (sha(text) !== b.text.sha256) throw new Error(`${b.id}: text differs from the SHA-256 the watch recorded`);
+    const m = mapBill(text);
+    rows[b.id] = {
+      text_sha256: b.text.sha256, printers_number: b.text.printers_number ?? null, clause_count: m.clauseCount,
+      proposals: m.proposals.map(({ id, rule, base, lever, value, quote, note }) => ({ id, rule, base, lever, value, quote, note })),
+      not_modelled: m.notModelled.slice(0, KEEP), not_modelled_total: m.notModelledTotal,
+    };
+  }
+  out.bills[w.state] = rows;
+}
+writeFileSync(join(ROOT, "bills", "watch", "mapped.json"), JSON.stringify(out, null, 1) + "\n");
+console.log("wrote bills/watch/mapped.json:", Object.entries(out.bills).map(([s, r]) => `${s} ${Object.keys(r).length}`).join(", "));

@@ -1,0 +1,612 @@
+"""Bill watch (D-442): new or changed housing bills in each build state's official legislative record.
+
+What:   For each build state (Makefile FISCAL_STATES: Pennsylvania, New Hampshire, Indiana, Kansas, Oklahoma) the watch
+        reads the state's official legislative record through pipeline/source_access.py and pipeline/http.py only
+        (project User-Agent, robots, the AI-agent rule, Crawl-delay, release archive), lists the session's housing
+        bills under the written rule in bills/watch/housing_rule.yaml (keywords and subjects; no AI reads a bill), and
+        writes bills/watch/<abbr>.json: each bill's number, title, prime sponsor, chamber, status, last action and its
+        date, official link, whether a bill definition exists (encoded), and what changed since the last check.
+          Pennsylvania  palegis.us Bill History data (one ZIP of XML for the 2025-2026 session, updated hourly).
+          New Hampshire gc.nh.gov dynamic data files (bill table, docket, sponsors, members, status codes; 11 s apart).
+          Kansas        the Legislature's read-only API (biennia, then the open biennium's bill list; 2.5 s apart).
+          Indiana       iga.in.gov: robots rules are an HTML page, refused by the guard (final): checked by hand.
+          Oklahoma      oklegislature.gov: no recorded terms basis, and its robots rules cannot be read by the guard
+                        (certificate not verified): checked by hand.
+        A refusal is recorded with its reason and the state is marked "checked by hand"; it is never worked around.
+        For each encoded bill (bills/definitions/<id>.json) the watch compares the record with what was encoded: a new
+        printer's number is flagged (never re-encoded here), and the last action and the check date are recorded.
+          run    (network) read every state, write the watch files and the app's file app/public/bundles/bill_watch.json
+          app    (no network) rebuild the app's file from the committed watch files
+          check  (no network) fail if the app's file differs from a rebuild, or a watch file breaks the rules below
+Why:    Real legislators use the tool first: a bill filed after the last encoding must show up, plainly marked as not
+        yet modelled and with no figures, and every encoded bill must show when its status was last checked.
+Usage:  make bill-watch   (uv run --frozen python -m bills.watch run)
+        Designed to run once a day (docs/ENCODING-A-BILL.md, "Running the watch daily"); no scheduled job is set up.
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import hashlib
+import html
+import io
+import json
+import re
+import sys
+import time
+import zipfile
+from pathlib import Path
+from urllib.parse import urlparse
+
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+WATCH = ROOT / "bills" / "watch"
+RULE = WATCH / "housing_rule.yaml"
+DEFS = ROOT / "bills" / "definitions"
+APP_FILE = ROOT / "app" / "public" / "bundles" / "bill_watch.json"
+RAW = ROOT / "data" / "raw" / "bills" / "watch"  # git-ignored; the watch files keep each read's SHA-256
+SOURCE = "d442_bill_watch"
+STATES = ["pa", "nh", "in", "ks", "ok"]
+NAMES = {"pa": "Pennsylvania", "nh": "New Hampshire", "in": "Indiana", "ks": "Kansas", "ok": "Oklahoma"}
+
+PA_DATA = "https://www.palegis.us/data/file?documentType=BillHistoryData&session={s}"
+PA_BILL = "https://www.palegis.us/legislation/bills/{year}/{kind}{num}"
+NH_DUMP = "https://gc.nh.gov/dynamicdatadump/"
+NH_FILES = ["LSRs.txt", "Docket.txt", "LsrsOnly.txt", "legislators.txt", "BodyStatusCodes.txt", "GeneralCodes.txt"]
+NH_BILL = "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr={lsr}&sy={sy}&txtFormat=html"
+KS = "https://www.kslegislature.gov"
+KS_BILL = KS + "/li/{bien}/measures/{no}/"
+KS_GAP_S = 2.5  # the Kansas API allows 30 anonymous requests a minute
+KS_BASIS = ("D-442 bill watch: the Kansas Legislature's read-only API, published for downstream tools on its own pages "
+            "(terms pages read and recorded under D-372, bills/sources/pending_manifest.json)")
+HAND = "checked by hand"
+# Fields compared between two checks of the same bill (anything else is bookkeeping).
+TRACKED = ("title", "sponsor", "chamber", "status", "last_action", "last_action_date", "printers_numbers")
+
+
+def now_utc() -> str:
+    return dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+# --------------------------------------------------------------------------- the written rule
+
+def load_rule(path: Path = RULE) -> dict:
+    r = yaml.safe_load(path.read_text())
+    r["_sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
+    return r
+
+
+def _terms(terms: list[str]) -> list[tuple[str, re.Pattern]]:
+    return [(t, re.compile(rf"(?<![\w-])(?:{t})(?![\w-])", re.I)) for t in terms]
+
+
+def relevance(rule: dict, state: str, text: str, subjects: list[str]) -> list[str]:
+    """Why a bill is listed under the written rule (empty: not listed). Pure function of the rule and the record."""
+    if any(p.search(text) for _, p in _terms(rule["exclude_terms"])):
+        return []
+    why = [f"title: {t}" for t, p in _terms(rule["include_terms"]) if p.search(text)]
+    housing_subjects = [s for s in subjects if s in (rule["subjects"].get(state) or [])]
+    if housing_subjects:
+        hits = [t for t, p in _terms(rule["subject_title_terms"]) if p.search(text)]
+        if hits:
+            why += [f"subject: {s} with title: {hits[0]}" for s in housing_subjects]
+    return why
+
+
+# --------------------------------------------------------------------------- parsers (pure; tested on saved fixtures)
+
+def _pa_date(s: str | None) -> str | None:
+    m = re.fullmatch(r"(\d\d)/(\d\d)/(\d\d)", (s or "").strip())
+    return f"20{m.group(3)}-{m.group(1)}-{m.group(2)}" if m else None
+
+
+def _kids(el, tag: str) -> list:
+    c = el.find(tag)
+    return list(c) if c is not None else []
+
+
+def parse_pa(xml_bytes: bytes) -> list[dict]:
+    """Every House and Senate bill (not resolutions) in a palegis.us Bill History XML file."""
+    import xml.etree.ElementTree as ET
+    root = ET.fromstring(xml_bytes)
+    out = []
+    for b in root.iter("bill"):
+        if (b.findtext("type") or "").strip() != "B":
+            continue
+        body, num, year = b.findtext("body"), int(b.findtext("number")), b.findtext("sessionYear")
+        kind = "hb" if body == "H" else "sb"
+        acts = [a for a in _kids(b, "actionHistory") if not (a.findtext("verb") or "").startswith("(Remarks")]
+        last = acts[-1] if acts else None
+        sponsors = [s.text.strip() for s in _kids(b, "sponsors") if s.text]
+        pns = [n.text.strip() for n in _kids(b, "printersNumberHistory") if n.text]
+        pdfs = [n.get("billTextPdfUrl") for n in _kids(b, "printersNumberHistory") if n.text]
+        full = [re.sub(r"\s+", " ", (a.findtext("fullAction") or "")).strip() for a in acts]
+        enacted = any(re.search(r"Approved by the Governor|Act No\. \d+", f) for f in full)
+        vetoed = any(re.search(r"Vetoed", f) for f in full)
+        memo = b.find("cosponsorshipMemo")
+        out.append({
+            "id": f"{kind}{num}", "number": f"{body}B {num}", "session_year": year,
+            "title": re.sub(r"\s+", " ", b.findtext("shortTitle") or "").strip(),
+            "plain_title": re.sub(r"\s+", " ", html.unescape(memo.text)).strip() if memo is not None and memo.text else None,
+            "sponsor": sponsors[0].title() if sponsors else None,
+            "chamber": "House" if body == "H" else "Senate",
+            "last_action": re.sub(r"\s+,", ",", full[-1]) if full else None,
+            "last_action_date": _pa_date(last.findtext("date")) if last is not None else None,
+            "last_action_chamber": {"H": "House", "S": "Senate"}.get(last.get("actionChamber")) if last is not None else None,
+            "printers_numbers": pns,
+            "final": "enacted" if enacted else "vetoed" if vetoed else None,
+            "subjects": [s for s in ("Pennsylvania Municipalities Planning Code", "Pennsylvania Construction Code Act")
+                         if s.lower() in (b.findtext("shortTitle") or "").lower()],
+            "url": PA_BILL.format(year=year, kind=kind, num=num),
+            "record_updated": b.get("lastUpdate"),
+            "text_url": pdfs[0] if pdfs else None,
+        })
+    return out
+
+
+def _nh_date(s: str) -> str | None:
+    m = re.match(r"(\d{1,2})/(\d{1,2})/(\d{4})", (s or "").strip())
+    return f"{m.group(3)}-{int(m.group(1)):02d}-{int(m.group(2)):02d}" if m else None
+
+
+def _rows(text: str) -> list[list[str]]:
+    return [line.split("|") for line in text.lstrip("﻿").splitlines() if line.strip()]
+
+
+def parse_nh(files: dict[str, str], session: dict) -> list[dict]:
+    """Every House and Senate bill in the General Court's bill table, with its docket's last entry, the prime sponsor
+    (LsrsOnly.txt and legislators.txt) and its status in words (status code tables). Member contact fields are never read."""
+    body_codes = {c[0]: c[1] for c in _rows(files["BodyStatusCodes.txt"]) if len(c) > 1}
+    gen_codes = {c[0]: c[1] for c in _rows(files["GeneralCodes.txt"]) if len(c) > 1}
+    names = {c[0]: f"{c[2]} {c[1]}".strip() for c in _rows(files["legislators.txt"]) if len(c) > 4}
+    prime: dict[str, str] = {}
+    for c in _rows(files["LsrsOnly.txt"]):
+        if len(c) >= 8 and c[4] == "Prime" and c[5]:
+            prime.setdefault(c[5], names.get(c[1], ""))
+    docket: dict[tuple[str, int], tuple[str, str]] = {}
+    for c in _rows(files["Docket.txt"]):
+        if len(c) < 6 or not c[1].isdigit():
+            continue
+        key, when = (c[0], int(c[1])), dt.datetime.strptime(c[2].strip(), "%m/%d/%Y %I:%M:%S %p")
+        if key not in docket or when >= docket[key][0]:
+            docket[key] = (when, re.sub(r"\s+", " ", c[5]).strip())
+    out = []
+    for c in _rows(files["LSRs.txt"]):
+        if len(c) < 30 or not re.fullmatch(r"(HB|SB)\d+", c[10]) or c[0] != session["record_session"]:
+            continue
+        sy, lsr, bill = c[0], int(c[1]), c[10]
+        gen, house, senate = c[29], c[16], c[24]
+        here = "House" if gen == "02" else "Senate" if gen == "03" else None
+        code = house if here == "House" else senate if here == "Senate" else ""
+        final = ("enacted" if gen in session["enacted_codes"] else "vetoed" if gen in session["vetoed_codes"]
+                 else "ended" if code in session["final_body_codes"] else None)
+        status = gen_codes.get(gen, "").capitalize() if not here else f"In the {here}" + (f": {body_codes[code].lower()}" if code in body_codes else "")
+        when, what = docket.get((sy, lsr), (None, None))
+        out.append({
+            "id": bill.lower(), "number": re.sub(r"^(HB|SB)(\d+)$", r"\1 \2", bill), "session_year": sy,
+            "title": re.sub(r"\s+", " ", c[2]).strip(), "plain_title": None,
+            "sponsor": prime.get(bill) or None,
+            "chamber": "House" if bill.startswith("HB") else "Senate",
+            "status_text": status,
+            "last_action": what, "last_action_date": when.date().isoformat() if when else None, "last_action_chamber": None,
+            "printers_numbers": [], "final": final, "subjects": [c[12]] if c[12] else [],
+            "url": NH_BILL.format(lsr=lsr, sy=sy), "record_updated": None,
+        })
+    return out
+
+
+def parse_ks(rows: list[dict], biennium: str) -> list[dict]:
+    """Every House and Senate bill in the Kansas API's bill_status list (as published)."""
+    out = []
+    for x in rows:
+        no = x.get("BILLNO") or ""
+        if not re.fullmatch(r"(HB|SB)\d+", no):
+            continue
+        hist = sorted(x.get("HISTORY") or [], key=lambda h: (h.get("occurred_datetime") or "", h.get("session_date") or ""))
+        last = hist[-1] if hist else {}
+        state = x.get("measure_state")
+        out.append({
+            "id": no.lower(), "number": re.sub(r"^(HB|SB)(\d+)$", r"\1 \2", no), "session_year": biennium,
+            "title": re.sub(r"\s+", " ", f"{x.get('SHORTTITLE') or ''}").strip(),
+            "plain_title": re.sub(r"\s+", " ", x.get("LONGTITLE") or "").strip() or None,
+            "sponsor": ", ".join(x.get("ORIGINAL_SPONSOR") or []) or None,
+            "chamber": "House" if no.startswith("HB") else "Senate",
+            "status_text": x.get("STATUS"),
+            "last_action": last.get("status"), "last_action_date": last.get("session_date"),
+            "last_action_chamber": last.get("chamber"),
+            "printers_numbers": [], "final": "enacted" if state == "enacted" else "ended" if state == "dead" else None,
+            "subjects": [], "url": KS_BILL.format(bien=biennium, no=no.lower()), "record_updated": None,
+        })
+    return out
+
+
+# --------------------------------------------------------------------------- the watch file
+
+def status_of(rec: dict, session: dict, check_date: str) -> tuple[str, bool]:
+    """(status in words, whether the record shows no final action). Only the record and the session rule decide."""
+    final = rec.get("final")
+    if not final and session.get("final_last_action") and re.search(session["final_last_action"], rec.get("last_action") or ""):
+        return (f"Did not pass: {rec['last_action'][0].lower()}{rec['last_action'][1:]}", False)
+    ended = bool(session.get("ends")) and check_date > session["ends"]
+    words = {"enacted": "Enacted", "vetoed": "Vetoed", "ended": "Did not pass"}
+    if final:
+        return (f"{words[final]}" + (f" ({rec['status_text'].lower()})" if final == "ended" and rec.get("status_text") else ""), False)
+    if ended:
+        return ("Did not pass: the session ended", False)
+    base = rec.get("status_text") or (f"In the {rec['last_action_chamber']}" if rec.get("last_action_chamber") else "In the legislature")
+    return (base[0].upper() + base[1:], True)
+
+
+def encoded_bills() -> dict[str, dict]:
+    """state -> bill id -> what was encoded (bills/definitions/<id>.json): printer's number and status as encoded."""
+    out: dict[str, dict] = {"pa": {}}
+    for p in sorted(DEFS.glob("*.json")):
+        d = json.loads(p.read_text())
+        if "printers_number" not in d or "status" not in d:
+            continue
+        num = re.sub(r"\s+", "", d["bill"]).lower()
+        out["pa"][num] = {"definition": str(p.relative_to(ROOT)), "printers_number": str(d["printers_number"]),
+                          "status_as_of": d["status"].get("as_of"), "last_action": d["status"].get("last_action")}
+    return out
+
+
+def build_watch(abbr: str, records: list[dict], rule: dict, check: dict, previous: dict | None, encoded: dict) -> dict:
+    """The watch file for a state that was read: housing bills under the rule, compared with the previous check and
+    with what was encoded. `check` holds checked_utc and the access record."""
+    session = rule["sessions"][abbr]
+    day = check["checked_utc"][:10]
+    prev = {b["id"]: b for b in (previous or {}).get("bills", [])}
+    bills = []
+    for r in records:
+        text = " ".join(x for x in (r["title"], r.get("plain_title")) if x)
+        why = relevance(rule, abbr, text, r.get("subjects", []))
+        if not why and r["id"] not in encoded:
+            continue
+        status, open_ = status_of(r, session, day)
+        row = {k: r.get(k) for k in ("id", "number", "title", "plain_title", "sponsor", "chamber")}
+        row |= {"status": status, "no_final_action": open_, "last_action": r.get("last_action"), "last_action_date": r.get("last_action_date"),
+                "printers_numbers": r.get("printers_numbers", []), "official_url": r["url"], "text_url": r.get("text_url"), "matched": why or ["encoded bill"],
+                "encoded": encoded.get(r["id"], {}).get("definition")}
+        old = prev.get(r["id"])
+        if previous is None:
+            row["change"], row["changed_fields"] = "first check", []
+        elif old is None:
+            row["change"], row["changed_fields"] = "new", []
+        else:
+            diff = [k for k in TRACKED if old.get(k) != row.get(k)]
+            row["change"], row["changed_fields"] = ("changed" if diff else "unchanged"), diff
+        row["first_seen"] = (old or {}).get("first_seen") or day
+        bills.append(row)
+    bills.sort(key=lambda b: (b["chamber"], int(re.sub(r"\D", "", b["number"]) or 0)))
+    enc_checks = []
+    for bid, e in sorted(encoded.items()):
+        cur = next((b for b in bills if b["id"] == bid), None)
+        if cur is None:
+            enc_checks.append({"bill": bid, "definition": e["definition"], "found": False})
+            continue
+        latest = cur["printers_numbers"][0] if cur["printers_numbers"] else None
+        enc_checks.append({
+            "bill": bid, "definition": e["definition"], "found": True,
+            "encoded_printers_number": e["printers_number"], "current_printers_number": latest,
+            "new_printers_number": bool(latest) and latest != e["printers_number"],
+            "encoded_status_as_of": e["status_as_of"], "encoded_last_action": e["last_action"],
+            "last_action": cur["last_action"], "last_action_date": cur["last_action_date"], "checked": day,
+        })
+    return {
+        "schema_version": 1, "state": abbr.upper(), "state_name": NAMES[abbr], "checked_utc": check["checked_utc"], "check_date": day,
+        "verdict": "read", "session": {k: session[k] for k in ("name", "ends", "basis")},
+        "rule": {"file": str(RULE.relative_to(ROOT)), "sha256": rule["_sha256"]},
+        "access": check["access"], "bills_in_record": len(records),
+        "bills": bills, "encoded_checks": enc_checks,
+        "summary": summary_line(abbr, bills, previous is None),
+    }
+
+
+def summary_line(abbr: str, bills: list[dict], first: bool) -> str:
+    open_ = [b for b in bills if b["no_final_action"]]
+    new_open = [b for b in open_ if not b["encoded"]]
+    changed = [b for b in bills if b["change"] in ("new", "changed")]
+    parts = [f"{len(bills)} housing bills in {NAMES[abbr]}'s current record under the written rule",
+             f"{len(open_)} with no final action recorded ({len(new_open)} not reviewed by Glassbox)"]
+    if not first:
+        parts.append(f"{len(changed)} new or changed since the last check")
+    return "; ".join(parts) + "."
+
+
+PLAIN_REFUSAL = {
+    "in": "the General Assembly's site answers its robots rules with a web page, which the project's access rules refuse, and its "
+          "data service needs a key; no other permitted official bulk channel was found",
+    "ok": "the Legislature's site could not be reached under the project's access rules (its security certificate could not be "
+          "verified, so its robots rules were not read), no terms basis is recorded for it, and no other permitted official bulk "
+          "channel was found",
+}
+
+
+def hand_watch(abbr: str, checked_utc: str, access: dict, reason: str, previous: dict | None) -> dict:
+    """The watch file for a state whose record the guard refused: no bills, the refusal kept as recorded."""
+    return {
+        "schema_version": 1, "state": abbr.upper(), "state_name": NAMES[abbr], "checked_utc": checked_utc, "check_date": checked_utc[:10],
+        "verdict": HAND, "reason": reason, "reason_plain": PLAIN_REFUSAL.get(abbr, "the record could not be read under the project's access rules"),
+        "access": access, "bills": [], "encoded_checks": [], "last_read": (previous or {}).get("last_read"),
+        "summary": f"{NAMES[abbr]}'s official legislative record was not read: {PLAIN_REFUSAL.get(abbr, 'refused under the project access rules')}. "
+                   "Its bills are checked by hand; none is listed or guessed.",
+    }
+
+
+# --------------------------------------------------------------------------- network (run)
+
+def _read(url: str, gap: float = 0.0) -> tuple[bytes | None, dict]:
+    """One guarded GET; a refusal or HTTP error is recorded, never worked around."""
+    from pipeline import bandwidth
+    from pipeline.http import fetch_bytes
+    row = {"url": url, "accessed_utc": now_utc()}
+    try:
+        with bandwidth.source(SOURCE):
+            body = fetch_bytes(url, timeout=120)
+        row |= {"verdict": "read", "bytes": len(body), "sha256": hashlib.sha256(body).hexdigest()}
+    except Exception as e:  # AccessRefused, an HTTP 403, a bandwidth stop: recorded as is
+        body = None
+        row |= {"verdict": "refused or error", "reason": f"{type(e).__name__}: {str(e)[:300]}"}
+    if gap:
+        time.sleep(gap)
+    return body, row
+
+
+def robots_row(host: str) -> dict:
+    from pipeline import source_access
+    row = {"host": host, "robots_url": f"https://{host}/robots.txt", "checked_utc": now_utc()}
+    try:
+        row |= {"verdict": "robots read", "root_allowed": source_access.robots_allows(f"https://{host}/")}
+    except Exception as e:
+        cause = f" ({type(e.__cause__).__name__}: {str(e.__cause__)[:160]})" if e.__cause__ else ""
+        row |= {"verdict": "refused", "reason": f"{type(e).__name__}: {str(e)[:240]}{cause}"}
+    return row
+
+
+def _keep(abbr: str, name: str, body: bytes, day: str) -> None:
+    d = RAW / abbr / day
+    d.mkdir(parents=True, exist_ok=True)
+    (d / name).write_bytes(body)
+
+
+def fetch_pa(rule: dict) -> tuple[list[dict] | None, dict, str | None]:
+    url = PA_DATA.format(s=rule["sessions"]["pa"]["record_session"])
+    access = {"robots": robots_row(urlparse(url).hostname), "reads": []}
+    body, row = _read(url)
+    access["reads"].append(row)
+    if body is None:
+        return None, access, row["reason"]
+    _keep("pa", "bill_history.zip", body, row["accessed_utc"][:10])
+    with zipfile.ZipFile(io.BytesIO(body)) as z:
+        name = next(n for n in z.namelist() if n.lower().endswith(".xml"))
+        xml = z.read(name)
+    row["xml_file"], row["xml_sha256"] = name, hashlib.sha256(xml).hexdigest()
+    return parse_pa(xml), access, None
+
+
+def fetch_nh(rule: dict) -> tuple[list[dict] | None, dict, str | None]:
+    access = {"robots": robots_row("gc.nh.gov"), "reads": []}
+    files = {}
+    for n in NH_FILES:
+        body, row = _read(NH_DUMP + n)
+        access["reads"].append(row)
+        if body is None:
+            return None, access, row["reason"]
+        if n != "legislators.txt":  # members' contact fields are not kept, even in the git-ignored copy
+            _keep("nh", n, body, row["accessed_utc"][:10])
+        files[n] = body.decode("utf-8", errors="replace")
+    return parse_nh(files, rule["sessions"]["nh"]), access, None
+
+
+def fetch_ks(rule: dict) -> tuple[list[dict] | None, dict, str | None]:
+    from pipeline import source_access
+    source_access.register_gated(["www.kslegislature.gov"], KS_BASIS)
+    access = {"robots": robots_row("www.kslegislature.gov"), "reads": []}
+    body, row = _read(f"{KS}/api/v1/biennia/", KS_GAP_S)
+    access["reads"].append(row)
+    if body is None:
+        return None, access, row["reason"]
+    bien = json.loads(body)["active"]["biennium"]
+    access["active_biennium"] = bien
+    rows, url = [], f"{KS}/api/v1/bill_status/?biennium={bien}&limit=200&offset=0"
+    while url:
+        body, row = _read(url, KS_GAP_S)
+        access["reads"].append(row)
+        if body is None:
+            return None, access, row["reason"]
+        d = json.loads(body)
+        rows += d["results"]
+        url = d.get("next")
+    _keep("ks", f"bill_status_{bien}.json", json.dumps(rows).encode(), access["reads"][-1]["accessed_utc"][:10])
+    rule["sessions"]["ks"]["record_session"] = bien
+    return parse_ks(rows, bien), access, None
+
+
+def fetch_robots_only(abbr: str, host: str, why_not: str) -> tuple[None, dict, str]:
+    r = robots_row(host)
+    return None, {"robots": r, "reads": [], "note": why_not}, (f"robots refused: {r['reason']}" if r["verdict"] == "refused" else why_not)
+
+
+TEXTS = RAW / "texts"  # git-ignored: the printed texts the mapping reads (each recorded in the watch file by SHA-256)
+
+
+def text_lines_to_plain(numbered: str) -> str:
+    """The bill's numbered lines ('p<page> l<line>: text', bills/reader.py) as plain lines for the written mapping rules."""
+    return "\n".join(re.sub(r"^p\d+ l\d+: ?", "", l) for l in numbered.splitlines()) + "\n"
+
+
+def fetch_texts(abbr: str, w: dict) -> None:
+    """The current printed text of each listed bill with no final action and no definition, read through the guard
+    (a text already read for the same printer's number is not read again); the mapping (app/scripts/map-watched-bills.ts)
+    then applies the same written rules an uploaded bill gets. A refusal is recorded on the bill."""
+    from bills.reader import pdf_to_lines
+    for b in w["bills"]:
+        if not b["no_final_action"] or b["encoded"] or not b.get("text_url"):
+            continue
+        pn = b["printers_numbers"][0] if b["printers_numbers"] else "text"
+        path = TEXTS / abbr / f"{b['id']}_PN{pn}.txt"
+        if not path.exists():
+            body, row = _read(b["text_url"])
+            if body is None:
+                b["text"] = {"url": b["text_url"], "verdict": row["verdict"], "reason": row.get("reason")}
+                continue
+            path.parent.mkdir(parents=True, exist_ok=True)
+            pdf = path.with_suffix(".pdf")
+            pdf.write_bytes(body)
+            path.write_text(text_lines_to_plain(pdf_to_lines(pdf)))
+        t = path.read_text()
+        b["text"] = {"url": b["text_url"], "printers_number": pn, "verdict": "read", "path": str(path.relative_to(ROOT)),
+                     "sha256": hashlib.sha256(t.encode()).hexdigest(), "chars": len(t)}
+
+
+FETCH = {
+    "pa": fetch_pa, "nh": fetch_nh, "ks": fetch_ks,
+    "in": lambda rule: fetch_robots_only("in", "iga.in.gov", "the guard refuses iga.in.gov's robots rules"),
+    "ok": lambda rule: fetch_robots_only("ok", "www.oklegislature.gov",
+                                         "no terms basis is recorded for oklegislature.gov, so no record is read"),
+}
+
+
+def load_watch(abbr: str) -> dict | None:
+    p = WATCH / f"{abbr}.json"
+    return json.loads(p.read_text()) if p.exists() else None
+
+
+def write_json(p: Path, d: dict) -> None:
+    p.write_text(json.dumps(d, indent=1, ensure_ascii=False) + "\n")
+
+
+def run(states: list[str]) -> None:
+    rule = load_rule()
+    enc = encoded_bills()
+    for abbr in states:
+        previous = load_watch(abbr)
+        checked = now_utc()
+        records, access, refusal = FETCH[abbr](rule)
+        if records is None:
+            w = hand_watch(abbr, checked, access, refusal or "not read", previous)
+        else:
+            w = build_watch(abbr, records, rule, {"checked_utc": checked, "access": access}, previous, enc.get(abbr, {}))
+            w["last_read"] = checked
+            fetch_texts(abbr, w)
+        write_json(WATCH / f"{abbr}.json", w)
+        print(f"{abbr}: {w['verdict']}: {w['summary']}", flush=True)
+        for e in w.get("encoded_checks", []):
+            if e.get("new_printers_number"):
+                print(f"  {e['bill']}: NEW PRINTER'S NUMBER {e['current_printers_number']} (encoded {e['encoded_printers_number']}); not re-encoded", flush=True)
+    write_json(APP_FILE, app_file())
+    print("wrote", APP_FILE.relative_to(ROOT))
+
+
+# --------------------------------------------------------------------------- the app's file
+
+CODE_ON_SCREEN = re.compile(r"\b[DER]-\d{2,4}[a-z]?\b")
+
+
+def _copy_rules() -> list[re.Pattern]:
+    """The Rules Gate's copy patterns (tools/rules/config.yaml, R19): words kept off screen in every app file."""
+    cfg = yaml.safe_load((ROOT / "tools" / "rules" / "config.yaml").read_text())
+    return ([re.compile(p, re.I) for p in cfg["banned_copy_patterns"]] + [re.compile(p) for p in cfg["banned_copy_case_sensitive"]]
+            + [CODE_ON_SCREEN])
+
+
+def screen(value: str | None, rules: list[re.Pattern]) -> str | None:
+    """A record field as published, or None when it holds a word the copy rules keep off screen (or a text that reads as
+    an internal code): the field is then left to the official page the row links to, never reworded."""
+    if value is None or any(p.search(value) for p in rules):
+        return None
+    return value
+
+
+def app_file() -> dict:
+    """What the bill pickers read: per state, the check date and verdict, each housing bill with no final action and no
+    definition ("New: not yet modelled"), each encoded bill's last action and check date, and the ended bills by
+    count. Only record fields and dates: no figure of any kind."""
+    states = {}
+    rules = _copy_rules()
+    mp = ROOT / "bills" / "watch" / "mapped.json"
+    mapped = json.loads(mp.read_text())["bills"] if mp.exists() else {}
+
+    def mapping(st: str, b: dict) -> dict | None:
+        """The written rules' mapping of the bill's printed text (app/scripts/map-watched-bills.ts); quotes as published,
+        or None where a quote holds a word the copy rules keep off screen."""
+        m = mapped.get(st, {}).get(b["id"])
+        if not m or m["text_sha256"] != (b.get("text") or {}).get("sha256"):
+            return None
+        return {"printers_number": m["printers_number"], "clause_count": m["clause_count"], "not_modelled_total": m["not_modelled_total"],
+                "proposals": [p | {"quote": screen(p["quote"], rules)} for p in m["proposals"]],
+                "not_modelled": [n | {"quote": screen(n["quote"], rules)} for n in m["not_modelled"]]}
+
+    def text_state(b: dict) -> str:
+        t = b.get("text") or {}
+        return "read" if t.get("verdict") == "read" else "refused" if t else "none"
+    for abbr in STATES:
+        w = load_watch(abbr)
+        if w is None:
+            continue
+        keep = ("number", "title", "plain_title", "sponsor", "chamber", "status", "last_action", "last_action_date", "official_url", "change")
+        states[w["state"]] = {
+            "name": w["state_name"], "checked": w["check_date"], "verdict": w["verdict"], "reason": w.get("reason_plain"),
+            "session": (w.get("session") or {}).get("name"), "summary": w["summary"],
+            "new_bills": [{k: screen(b.get(k), rules) if k not in ("official_url", "last_action_date") else b.get(k) for k in keep}
+                          | {"text_url": b.get("text_url"), "text": text_state(b), "mapping": mapping(w["state"], b)}
+                          for b in w["bills"] if b["no_final_action"] and not b["encoded"]],
+            "encoded": [{"bill": e["bill"], "last_action": screen(e.get("last_action"), rules), "last_action_date": e.get("last_action_date"),
+                         "checked": e.get("checked") or w["check_date"], "new_printers_number": e.get("new_printers_number", False),
+                         "current_printers_number": e.get("current_printers_number"), "encoded_printers_number": e.get("encoded_printers_number")}
+                        for e in w["encoded_checks"] if e.get("found")],
+            "ended_count": sum(1 for b in w["bills"] if not b["no_final_action"] and not b["encoded"]),
+        }
+    return {"schema_version": 1, "about": "Bill watch (bills/watch.py, D-442): built from bills/watch/<state>.json by `python -m bills.watch app`. "
+            "Record fields, dates and, for each new bill, the written rules' mapping of its printed text to lever settings (the "
+            "figures come from the stored lever grid on screen). A field holding a word the copy rules keep off screen is left "
+            "out (null) and read on the official page.", "states": states}
+
+
+def check() -> list[str]:
+    bad = []
+    rule = load_rule()
+    for abbr in STATES:
+        w = load_watch(abbr)
+        if w is None:
+            bad.append(f"{abbr}: no watch file")
+            continue
+        if w["verdict"] == "read":
+            if w["rule"]["sha256"] != rule["_sha256"]:
+                bad.append(f"{abbr}: watch file made under an older housing rule; rerun make bill-watch")
+            for b in w["bills"]:
+                if not b.get("official_url", "").startswith("https://"):
+                    bad.append(f"{abbr}: {b['number']} has no official link")
+        elif w["verdict"] != HAND or not w.get("reason"):
+            bad.append(f"{abbr}: a state not read must be '{HAND}' with its reason")
+    mp = ROOT / "bills" / "watch" / "mapped.json"
+    if mp.exists():
+        m = json.loads(mp.read_text())
+        if m["mapper"]["sha256"] != hashlib.sha256((ROOT / m["mapper"]["file"]).read_bytes()).hexdigest():
+            bad.append("bills/watch/mapped.json was made with older mapping rules; rerun make bill-watch")
+    if not APP_FILE.exists() or json.loads(APP_FILE.read_text()) != json.loads(json.dumps(app_file(), ensure_ascii=False)):
+        bad.append(f"{APP_FILE.relative_to(ROOT)} differs from a rebuild (python -m bills.watch app)")
+    return bad
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("cmd", choices=["run", "app", "check"])
+    ap.add_argument("--state", action="append", choices=STATES)
+    a = ap.parse_args(argv)
+    if a.cmd == "run":
+        run(a.state or STATES)
+        return 0
+    if a.cmd == "app":
+        write_json(APP_FILE, app_file())
+        return 0
+    bad = check()
+    for b in bad:
+        print(b, file=sys.stderr)
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -343,6 +343,24 @@ Indiana (full data until D-363, thin data since: its parcel rows were removed), 
 | Oklahoma: Oklahoma County and Tulsa County parcels (`OK-parcels-oklahoma-tulsa`); no statewide layer (`OK-parcels-none`) | Not used | Terms not found | Catalog check 2026-10-14 | Left out: terms not clearly open (D-334) |
 | Indiana transit GTFS (`IN-transit-note`) | Not used | Unverified | Catalog check 2026-10-14 | Left out: terms not clearly open |
 
+## Bill watch: official legislative records (D-442, 2026-11-26)
+
+`make bill-watch` (`bills/watch.py`) reads each build state's official legislative record through `pipeline/source_access.py` and `pipeline/http.py` (robots, the AI-agent rule, Crawl-delay, the release archive) and writes `bills/watch/<state>.json`. Housing relevance is the written rule `bills/watch/housing_rule.yaml`; listed bills' printed texts are mapped to levers by the written rules in `app/lib/billMapper.ts` (`bills/watch/mapped.json`). Where a state's site refused the guard, its official bulk channels and the cross-state sources were checked as well (coordinator brief, 2026-11-26); only robots, terms and index pages were read for that check, never data, and nothing needing a key or an account was used.
+
+| State or source | Channel | Robots (through the guard, 2026-11-26) | Terms | Status |
+| --- | --- | --- | --- | --- |
+| Pennsylvania | Bill History data, `www.palegis.us/data/file?documentType=BillHistoryData&session=2025_0` (one ZIP of XML, updated hourly), and each listed bill's printed text (PDF) | Read; no rule for the project User-Agent | Legal Notices (`www.palegis.us/legal`): a disclaimer and a DMCA notice, no clause restricting automated access or reuse (as recorded for the law corpus, `pipeline/access_extra.yaml`); official legislative text | Used |
+| New Hampshire | General Court dynamic data files, `gc.nh.gov/dynamicdatadump/` (bill table, docket, sponsors, status codes; members' names only, contact fields never kept) | Read; Crawl-delay 11 s honoured | No terms-of-use page on gc.nh.gov; the downloads page offers the tables as public data files (as recorded for the law corpus) | Used |
+| Kansas | The Legislature's read-only REST API, `www.kslegislature.gov/api/v1/` (biennia, bill status list) | Read | The API is published for researchers and downstream tools on the Legislature's own pages (terms pages read under D-372) | Used |
+| Indiana | `iga.in.gov` (site) | Refused: robots rules answer with an HTML page | Not reachable | Checked by hand |
+| Indiana | `api.iga.in.gov` (the General Assembly's API) | Its documentation host refuses its robots file (HTTP 403) | The API needs a key | Credential: not used (listed for Paul) |
+| Oklahoma | `www.oklegislature.gov` and its file server `webserver1.lsb.state.ok.us` | Unread: the guard cannot verify the sites' certificate | No terms basis recorded | Checked by hand; no other official bulk channel found |
+| California (not a build state) | Legislative information database download, `downloads.leginfo.legislature.ca.gov` (pubinfo ZIP files) | Read (no rules) | No terms page on the download host; the leginfo site that would carry its terms refuses the guard (robots HTTP 403), so no terms basis can be recorded | Not used: terms not established |
+| Texas (not a build state) | The Legislature's file download site, `ftp.legis.state.tx.us` | Unread: no https answer the guard can verify | Not reached | Not used |
+| New York (not a build state) | New York Senate Open Legislation API, `legislation.nysenate.gov` | Read (no rules) | The API needs a key | Credential: not used (listed for Paul) |
+| Cross-state | Open States bulk data, `open.pluralpolicy.com/data/` | Read; `/api/v1/` disallowed | Terms of Service (`open.pluralpolicy.com/tos/`, effective 2021-09-15): use constitutes acceptance; no copyright claimed over the data. Session CSV and JSON archives need an account login; the monthly database dump host `data.openstates.org` refuses its robots file (HTTP 403) | Not used: account needed, and the data host is refused |
+| Cross-state | LegiScan, `legiscan.com` and `api.legiscan.com` | Refused: robots files answer HTTP 403 | The API needs a key | Not used (refused; credential) |
+
 # Cleaning and Preparation
 
 | Dataset | Steps | Assumptions embedded |

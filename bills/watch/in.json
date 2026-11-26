@@ -1,0 +1,25 @@
+{
+ "schema_version": 1,
+ "state": "IN",
+ "state_name": "Indiana",
+ "checked_utc": "2026-11-26T19:32:57Z",
+ "check_date": "2026-11-26",
+ "verdict": "checked by hand",
+ "reason": "robots refused: AccessRefused: https://iga.in.gov/robots.txt: robots unreadable (an HTML page)",
+ "reason_plain": "the General Assembly's site answers its robots rules with a web page, which the project's access rules refuse, and its data service needs a key; no other permitted official bulk channel was found",
+ "access": {
+  "robots": {
+   "host": "iga.in.gov",
+   "robots_url": "https://iga.in.gov/robots.txt",
+   "checked_utc": "2026-11-26T19:32:57Z",
+   "verdict": "refused",
+   "reason": "AccessRefused: https://iga.in.gov/robots.txt: robots unreadable (an HTML page)"
+  },
+  "reads": [],
+  "note": "the guard refuses iga.in.gov's robots rules"
+ },
+ "bills": [],
+ "encoded_checks": [],
+ "last_read": null,
+ "summary": "Indiana's official legislative record was not read: the General Assembly's site answers its robots rules with a web page, which the project's access rules refuse, and its data service needs a key; no other permitted official bulk channel was found. Its bills are checked by hand; none is listed or guessed."
+}
