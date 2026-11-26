@@ -215,3 +215,20 @@ export function plainDeep<T>(x: T): T {
   if (x && typeof x === "object") return Object.fromEntries(Object.entries(x).map(([k, v]) => [k, plainDeep(v)])) as T;
   return x;
 }
+
+// ---------------------------------------------------------------- links in (D-436)
+
+/** Where the guided answer's "Open in the workspace" link goes for a state, a choice and an economy. The workspace
+ *  covers the states in POLICIES_BY_STATE; elsewhere there is no link (null). A choice the state's workspace does not
+ *  carry opens the state at current law, and `carried` says so, so the link text can say it plainly. */
+export function workspaceLink(state: string, choiceId: string | null, economy: Economy): { query: string; carried: boolean } | null {
+  const policies = POLICIES_BY_STATE[state];
+  if (!policies) return null;
+  const carried = choiceId !== null && (policies as string[]).includes(choiceId);
+  const p = new URLSearchParams();
+  p.set("state", state);
+  p.set("geo", "state");
+  if (carried && choiceId !== "current") p.set("policy", choiceId);
+  if (economy !== "typical") p.set("economy", economy);
+  return { query: `?${p.toString()}`, carried };
+}
