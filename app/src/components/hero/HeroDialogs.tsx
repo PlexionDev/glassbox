@@ -1,5 +1,6 @@
-/** Hero dialogs: "How was this made?" (the calculation, the run and its sources, from the bundle) and "Find a district"
- *  (a keyboard-searchable list of the areas at the chosen level; choosing one centres the map on it). Native <dialog>. */
+/** The front door's dialogs (D-437): "How was this made?" (the calculation, the run and its sources, from the bundle)
+ *  and "Find a district" (a keyboard-searchable list of every area at the chosen level with its figure; choosing one
+ *  centres the map on it and pins its reading). Native <dialog>. */
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import type { AnswersFile, Choice, Economy } from "../../../lib/answers.ts";
 import { plain, type AreaSet } from "../../../lib/hero.ts";
@@ -51,10 +52,10 @@ export function HowDialog({ open, onClose, answers, choice, economy, areas, full
               <dt>Run</dt><dd className="mono">{run.run_id}</dd>
               <dt>Command</dt><dd className="mono">{run.command}</dd>
               <dt>Model code</dt><dd className="mono">{run.model_code_sha256}</dd>
-              <dt>Assumptions</dt><dd>{run.assumptions_versions.join(", ")}</dd>
+              <dt>Assumptions</dt><dd>{plain(run.assumptions_versions.join(", "))}</dd>
             </dl>
             <h3>Sources</h3>
-            <ul>{run.data_versions.slice(0, 12).map((d) => <li key={d.source}>{d.source}: {plain(d.version)}</li>)}</ul>
+            <ul>{run.data_versions.slice(0, 12).map((d) => <li key={d.source}>{plain(d.source)}: {plain(d.version)}</li>)}</ul>
             {run.data_versions.length > 12 && <p>{run.data_versions.length - 12} more sources in the full result.</p>}
             <p><a href={fullHref}>Open the full result</a> for every figure's calculation, the editable assumptions and the odds.</p>
           </>
@@ -64,8 +65,8 @@ export function HowDialog({ open, onClose, answers, choice, economy, areas, full
   );
 }
 
-export function FindDialog({ open, onClose, areas, names, onPick, levelLabel }: {
-  open: boolean; onClose: () => void; areas: AreaSet | null; names: { id: string; name: string }[]; onPick: (id: string) => void; levelLabel: string;
+export function FindDialog({ open, onClose, areas, names, onPick, levelLabel, title }: {
+  open: boolean; onClose: () => void; areas: AreaSet | null; names: { id: string; name: string }[]; onPick: (id: string) => void; levelLabel: string; title: string;
 }) {
   const ref = useDialog(open, onClose);
   const [q, setQ] = useState("");
@@ -77,14 +78,14 @@ export function FindDialog({ open, onClose, areas, names, onPick, levelLabel }: 
     <dialog ref={ref} className="hero-dialog" aria-labelledby="find-title">
       <div className="hero-dialog-body">
         <button type="button" className="hero-btn hero-btn-ghost hero-dialog-close" onClick={onClose}>Close</button>
-        <h2 id="find-title">Find a district</h2>
-        <p>{levelLabel}. Choose one to centre the map on it.</p>
+        <h2 id="find-title">{title}</h2>
+        <p>{levelLabel}, with each one's median added homes. Choose one to centre the map on it and read its range.</p>
         <label className="visually-hidden" htmlFor="find-q">Search by name or number</label>
         <input id="find-q" className="hero-find-input" type="search" placeholder="Name or number" value={q} onChange={(e) => setQ(e.target.value)} />
         <ul className="hero-find-list">
           {list.map((n) => {
             const f = areas?.figures.get(n.id);
-            const fig = f ? (f.q ? `median ${formatCount(f.q.p50)}` : "not reached") : "";
+            const fig = f ? (f.q ? `median ${formatCount(f.q.p50)}, 80% range ${formatCount(f.q.p10)} to ${formatCount(f.q.p90)}` : "not reached: 0 homes") : "no figure";
             return <li key={n.id}><button type="button" onClick={() => { onPick(n.id); onClose(); }}>{n.name}<span>{fig}</span></button></li>;
           })}
         </ul>
