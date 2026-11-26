@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
 import { readParam, stateQuery } from "./url.ts";
 import { freezeLabel } from "../../lib/freeze.ts";
+import { SITE_LINKS } from "./siteLinks.ts";
 
 const BASE = import.meta.env.BASE_URL;
-const LINKS: [string, string][] = [["", "Guided answer"], ["compare/", "Compare reforms"], ["chamber/", "Chamber view"], ["map/", "District map"], ["national/", "National map"], ["states/", "State data"], ["scorecard/", "Test record"]];
 
 export function Shell({ children }: { children: ReactNode }) {
   // D-271: keep the state named in the address on every page link, so New Hampshire pages link to New Hampshire
@@ -14,7 +14,7 @@ export function Shell({ children }: { children: ReactNode }) {
       <header className="site-nav">
         <a href={BASE} className="site-brand">Glassbox Housing</a>
         <nav aria-label="Main" className="site-nav-links">
-          {LINKS.map(([path, label]) => (
+          {SITE_LINKS.map(([path, label]) => (
             <a key={path} href={`${BASE}${path}${q}`} aria-current={window.location.pathname === `${BASE}${path}` ? "page" : undefined}>{label}</a>
           ))}
         </nav>
