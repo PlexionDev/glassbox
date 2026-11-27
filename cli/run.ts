@@ -31,6 +31,7 @@ import { assertAduTuningRows } from "./adu-lock.ts";
 import { parse as parseYaml } from "yaml";
 import { BASE_YEAR as DEMO_BASE_YEAR, DEMO_DRAWS, bedroomMismatch, countyDemographics, districtCountyShares, districtPyramids } from "./demographics-county.ts";
 import { isWithdrawn, WITHDRAWN_VARIANTS } from "./withdrawn-variants.ts";
+import { withdrawalsApplied, withdrawnFeeds, withdrawnTables, WITHDRAWALS_FILE } from "./withdrawn-inputs.ts";
 import { basisPlaces, districtIncrements, optOutOutsideShares, placeSplitShares, STATION_AREA_SCENARIOS, stationAreaShares, type E181County } from "./district-increments.ts";
 import { LedgerDump } from "./bill-package.ts";
 import { loadavg } from "node:os";
@@ -1744,7 +1745,7 @@ async function main(): Promise<void> {
     laborForceDeclineResponse: get(params, "demand_labour_force_decline_response"),
   };
   // Labour-force growth 2019–2024 (BLS LAUS; E-038). Missing table or county: no labour-force term.
-  const laus = existsSync(`${DATA}/laus_county_annual.parquet`)
+  const laus = existsSync(`${DATA}/laus_county_annual.parquet`) && !withdrawnTables().has("laus_county_annual") // D-444
     ? new Map((await read<{ geoid: string; year: number; labor_force: number | null }>("laus_county_annual", ["geoid", "year", "labor_force"]))
       .filter((r) => r.geoid.startsWith(stateFips) && (Number(r.year) === JOBS_FROM || Number(r.year) === JOBS_TO)).map((r) => [`${r.geoid}|${Number(r.year)}`, num(r.labor_force)]))
     : new Map<string, number | null>();
@@ -1807,8 +1808,9 @@ async function main(): Promise<void> {
     : TOD_RAIL ? { present: false, read: false, reason: "tod_frequency setting rail only (D-378): no bus table read" }
     : freqPresent ? { present: true, read: true, sha256: createHash("sha256").update(readFileSync(FREQ_TABLE)).digest("hex") }
     : { present: false, read: false, reason: "missing; run with --allow-rail-only-tod (rail stations only)" };
+  const WD_FEEDS = withdrawnFeeds(); // D-444: feeds whose files the access gate refuses (registration)
   const freqBusStops = !asOf && freqPresent
-    ? (await read<{ lat: number; lon: number; feed_id: number | bigint; provider: string }>(FREQ_TABLE_NAME, ["lat", "lon", "feed_id", "provider"])) : [];
+    ? (await read<{ lat: number; lon: number; feed_id: number | bigint; provider: string }>(FREQ_TABLE_NAME, ["lat", "lon", "feed_id", "provider"])).filter((b) => !WD_FEEDS.has(String(b.feed_id))) : [];
   const majorStops = allRailStops.filter((s) => !s.street_running);
   const busStops = freqBusStops.map((b) => ({ lat: b.lat, lon: b.lon })); // union of circles, model/src/tod.ts (D-239)
   const todMaxDensity = param(scen, "tod_exclude_tract_density_from").value;
@@ -3506,6 +3508,9 @@ async function main(): Promise<void> {
   // D-402: the read-only sink blocks (READ-ONLY-SINK to END-READ-ONLY-SINK) are left out, so a dump that changes no
   // figure changes no run ID; the rest of the file is hashed byte for byte as before
   runId.update("cli/district-increments.ts:").update(readFileSync("cli/district-increments.ts", "utf8").replace(/\n[^\n]*\/\/ READ-ONLY-SINK[\s\S]*?\/\/ END-READ-ONLY-SINK[^\n]*/g, ""));
+  // D-444: when the input withdrawals apply (version 6 rerun, or a measurement run), the registration is part of the run ID
+  const WITHDRAWALS = withdrawalsApplied() ? { file: WITHDRAWALS_FILE, sha256: createHash("sha256").update(readFileSync(WITHDRAWALS_FILE)).digest("hex") } : null;
+  if (WITHDRAWALS) runId.update(`withdrawals|${WITHDRAWALS.sha256}`);
   // Reproduce: everything needed to rerun this exact result (CLAUDE.md §18).
   const provenance = JSON.parse(readFileSync(`${DATA}/provenance.json`, "utf8")) as {
     mode: string;
@@ -3913,6 +3918,7 @@ async function main(): Promise<void> {
       command,
       panel_flags: PANEL_FLAGS,
       model_code_sha256: codeHash.digest("hex").slice(0, 16),
+      ...(WITHDRAWALS ? { input_withdrawals: { ...WITHDRAWALS, tables: [...withdrawnTables()], feeds: [...withdrawnFeeds()] } } : {}),
       ...(DISTRICT_BASIS.length ? { district_basis_places: DISTRICT_BASIS.map((b) => `${b.place}:${b.county}`) } : {}),
       assumptions_versions: [...files.map((f) => f.version), ...(cbrFile ? [cbrFile.version] : []), ...(lscFile ? [lscFile.version] : [])],
       data_mode: provenance.mode,

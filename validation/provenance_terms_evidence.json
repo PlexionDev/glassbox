@@ -19,6 +19,24 @@
    "text_sha256": "e61059f2441e98f86a55ae3f2136cc917c2c4acfba4793bfcd247e0d20129232"
   },
   {
+   "host": "data-usdot.opendata.arcgis.com",
+   "url": "https://data-usdot.opendata.arcgis.com/",
+   "read_at": "2026-11-27T15:46:22+00:00",
+   "verdict": "read",
+   "bytes": 51228,
+   "sha256": "60f9ca5d926d38f306a9489fc2af597e7287b73752e43d104969445a39d5aefd",
+   "text_sha256": "cd9617546d2193f3b3d4ebfa27b2cb19aa9173453a7557fef2629f0732f8e385"
+  },
+  {
+   "host": "data-usdot.opendata.arcgis.com",
+   "url": "https://data-usdot.opendata.arcgis.com/api/search/v1/collections/all/items?q=National%20Transit%20Map%20Stops&limit=5",
+   "read_at": "2026-11-27T15:53:46+00:00",
+   "verdict": "read",
+   "bytes": 21893,
+   "sha256": "8bdbcf2c0cfdb9f6e3aa71c486fc455665be2e98aabe29067a40ec50202afe02",
+   "text_sha256": "8bdbcf2c0cfdb9f6e3aa71c486fc455665be2e98aabe29067a40ec50202afe02"
+  },
+  {
    "host": "dced.pa.gov",
    "url": "https://dced.pa.gov/",
    "read_at": "2026-11-27T06:15:40+00:00",
@@ -53,6 +71,24 @@
    "bytes": 8519,
    "sha256": "25fd6108fe4160afe08242380902fdfc8852e1af16418da053a1f1e6ddd0fc0e",
    "text_sha256": "9c1ba87adf6dcc48340857a78e703b35184d65f90dddc241a280c4ca1d06b550"
+  },
+  {
+   "host": "fred.stlouisfed.org",
+   "url": "https://fred.stlouisfed.org/",
+   "read_at": "2026-11-27T15:46:23+00:00",
+   "verdict": "read",
+   "bytes": 59273,
+   "sha256": "d9c336afa9dd328ac267c719e9e493825fc397c8fff74750d30734bee946b7fa",
+   "text_sha256": "b3d948ba9a334202fe9101226ed6d9064680ebc27b7529d21f1f48a289238770"
+  },
+  {
+   "host": "fred.stlouisfed.org",
+   "url": "https://fred.stlouisfed.org/legal/",
+   "read_at": "2026-11-27T15:47:06+00:00",
+   "verdict": "read",
+   "bytes": 132201,
+   "sha256": "b5460261568821d48e774196a90c4eec674a44dace8c9b70594f5e9f1745d2ce",
+   "text_sha256": "12a3d05848c62c9290a7846934666a8a0c3c7eaa6a8cae42181e721886143889"
   },
   {
    "host": "gov.georgia.gov",
@@ -150,6 +186,15 @@
    "read_at": "2026-11-27T06:18:52+00:00",
    "verdict": "refused",
    "why": "https://lis.virginia.gov/robots.txt: robots unreadable (an HTML page)"
+  },
+  {
+   "host": "msc.fema.gov",
+   "url": "https://msc.fema.gov/",
+   "read_at": "2026-11-27T15:46:20+00:00",
+   "verdict": "read",
+   "bytes": 36662,
+   "sha256": "afcb262f2bd86ca2b81c4e2b5f8636117c42d52a0ac035a3e3dc76af6c0d1295",
+   "text_sha256": "d5faa0d3b8d6b65a3271031bfdd51ebfbd5b5bd23c2c2c5980db0bc8609d1d77"
   },
   {
    "host": "www.boe.ca.gov",

@@ -410,3 +410,26 @@ def test_http_to_https_on_the_same_host_is_followed_but_not_a_downgrade(monkeypa
     _chain(monkeypatch, tmp_path, {"https://gis.ne.gov/robots.txt": "http://gis.ne.gov/robots.txt"})
     with pytest.raises(A.AccessRefused, match="not https"):
         A._robots_text("https://gis.ne.gov/robots.txt")
+
+
+def test_robots_reads_and_downloads_verify_tls_against_the_same_bundle(monkeypatch):
+    """D-444: robots.txt reads (follow_redirects=False) and urlopen() use the CA bundle download() uses, so a host whose
+    root is only in the bundle is not misread as 'robots unavailable'; verification stays on."""
+    import ssl
+    import urllib.request
+    ctx = ssl.create_default_context()
+    monkeypatch.setattr(http, "_ssl_context", lambda: ctx)
+    built = []
+    real = urllib.request.build_opener
+
+    def capture(*handlers):
+        built.append(handlers)
+        raise RuntimeError("stop before any request")
+    monkeypatch.setattr(urllib.request, "build_opener", capture)
+    monkeypatch.setattr(A, "is_robots_fetch", lambda u: True)
+    with pytest.raises(RuntimeError, match="stop before any request"):
+        http.open_url("https://example.test/robots.txt", timeout=5, follow_redirects=False)
+    https = [h for h in built[0] if isinstance(h, urllib.request.HTTPSHandler)]
+    assert https and https[0]._context is ctx and ctx.verify_mode == ssl.CERT_REQUIRED
+    monkeypatch.setattr(urllib.request, "build_opener", real)
+    assert any(isinstance(h, urllib.request.HTTPSHandler) for h in real(*http._https_handlers()).handlers)

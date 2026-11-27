@@ -1,16 +1,16 @@
 {
  "decision": "D-444",
  "what": "Replay every URL in the committed fetch provenance through the access gate (D-444).",
- "replayed_at": "2026-11-27T13:15:40+00:00",
+ "replayed_at": "2026-11-27T16:43:38+00:00",
  "user_agent": "Glassbox-pipeline/0.1 (open-source housing policy model; +https://glassbox.org)",
  "scope": "archive",
  "sources": [
   "validation/release_archive/*.json (sealed shards not opened)"
  ],
  "counts": {
-  "allowed": 19186,
-  "refused": 757,
-  "unavailable": 252
+  "allowed": 19311,
+  "refused": 837,
+  "unavailable": 44
  },
  "refused": [
   {
@@ -22,66 +22,6 @@
    "why": "https://www.akleg.gov/basis/statutes.asp?media=print&secStart=29.40.010&secEnd=29.40.200: refused by the AI-agent rule (H24, D-272): robots disallow ClaudeBot for 1 of 1 needed paths (e.g. /basis/statutes.asp); robots disallow Claude-Web for 1 of 1 needed paths (e.g. /basis/statutes.asp); robots disallow anthropic-ai for 1 of 1 needed paths (e.g. /basis/statutes.asp); robots disallow GPTBot for 1 of 1 needed paths (e.g. /basis/statutes.asp); robots disallow CCBot for 1 of 1 needed paths (e.g. /basis/statutes.asp); robots disallow Google-Extended for 1 of 1 needed paths (e.g. /basis/statutes.asp); robots disallow Bytespider for 1 of 1 needed paths (e.g. /basis/statutes.asp); robots disallow Applebot-Extended for 1 of 1 needed paths (e.g. /basis/statutes.asp); robots disallow cohere-ai for 1 of 1 needed paths (e.g. /basis/statutes.asp); robots disallow Meta-ExternalAgent for 1 of 1 needed paths (e.g. /basis/statutes.asp); robots disallow Amazonbot for 1 of 1 needed paths (e.g. /basis/statutes.asp); robots disallow Diffbot for 1 of 1 needed paths (e.g. /basis/statutes.asp); robots content signal 'Content-Signal: search=yes,ai-train=no'",
    "kind": "final",
    "reason": "refused by the AI-agent rule (H24, D-272): robots disallow ClaudeBot for 1 of 1 needed paths (e.g. /basis/statutes.asp); robots disallow Claude-Web for 1 of 1 needed paths (e.g. /basis/statutes.asp); robots disallow anthropic-ai for 1 of 1 needed paths (e.g. /basis/statutes.asp); robots disallow GPTBot for 1 of 1 needed paths (e.g. /basis/statutes.asp); robots disallow CCBot for 1 of 1 needed paths (e.g. /basis/statutes.asp); robots disallow Google-Extended for 1 of 1 needed paths (e.g. /basis/statutes.asp); robots disallow Bytespider for 1 of 1 needed paths (e.g. /basis/statutes.asp); robots disallow Applebot-Extended for 1 of 1 needed paths (e.g. /basis/statutes.asp); robots disallow cohere-ai for 1 of 1 needed paths (e.g. /basis/statutes.asp); robots disallow Meta-ExternalAgent for 1 of 1 needed paths (e.g. /basis/statutes.asp); robots disallow Amazonbot for 1 of 1 needed paths (e.g. /basis/statutes.asp); robots disallow Diffbot for 1 of 1 needed paths (e.g. /basis/statutes.asp); robots content signal 'Content-Signal: search=yes,ai-train=no'"
-  },
-  {
-   "file": "validation/release_archive/az_leg.json",
-   "ptr": "/releases/0/url",
-   "url": "https://www.azleg.gov/ars/9/00462.htm",
-   "id": "az_leg",
-   "verdict": "refused",
-   "why": "https://www.azleg.gov/ars/9/00462.htm: robots Crawl-delay 120 s is longer than a run can honour (60 s; H24, D-272)",
-   "kind": "final",
-   "reason": "robots Crawl-delay 120 s is longer than a run can honour (60 s; H24, D-272)"
-  },
-  {
-   "file": "validation/release_archive/az_leg.json",
-   "ptr": "/releases/1/url",
-   "url": "https://www.azleg.gov/ars/9/00462-01.htm",
-   "id": "az_leg",
-   "verdict": "refused",
-   "why": "https://www.azleg.gov/ars/9/00462-01.htm: robots Crawl-delay 120 s is longer than a run can honour (60 s; H24, D-272)",
-   "kind": "final",
-   "reason": "robots Crawl-delay 120 s is longer than a run can honour (60 s; H24, D-272)"
-  },
-  {
-   "file": "validation/release_archive/az_leg.json",
-   "ptr": "/releases/2/url",
-   "url": "https://www.azleg.gov/ars/9/00462-02.htm",
-   "id": "az_leg",
-   "verdict": "refused",
-   "why": "https://www.azleg.gov/ars/9/00462-02.htm: robots Crawl-delay 120 s is longer than a run can honour (60 s; H24, D-272)",
-   "kind": "final",
-   "reason": "robots Crawl-delay 120 s is longer than a run can honour (60 s; H24, D-272)"
-  },
-  {
-   "file": "validation/release_archive/az_leg.json",
-   "ptr": "/releases/3/url",
-   "url": "https://www.azleg.gov/ars/9/00462-03.htm",
-   "id": "az_leg",
-   "verdict": "refused",
-   "why": "https://www.azleg.gov/ars/9/00462-03.htm: robots Crawl-delay 120 s is longer than a run can honour (60 s; H24, D-272)",
-   "kind": "final",
-   "reason": "robots Crawl-delay 120 s is longer than a run can honour (60 s; H24, D-272)"
-  },
-  {
-   "file": "validation/release_archive/az_leg.json",
-   "ptr": "/releases/4/url",
-   "url": "https://www.azleg.gov/ars/9/00462-04.htm",
-   "id": "az_leg",
-   "verdict": "refused",
-   "why": "https://www.azleg.gov/ars/9/00462-04.htm: robots Crawl-delay 120 s is longer than a run can honour (60 s; H24, D-272)",
-   "kind": "final",
-   "reason": "robots Crawl-delay 120 s is longer than a run can honour (60 s; H24, D-272)"
-  },
-  {
-   "file": "validation/release_archive/az_leg.json",
-   "ptr": "/releases/5/url",
-   "url": "https://www.azleg.gov/ars/9/00462-05.htm",
-   "id": "az_leg",
-   "verdict": "refused",
-   "why": "https://www.azleg.gov/ars/9/00462-05.htm: robots Crawl-delay 120 s is longer than a run can honour (60 s; H24, D-272)",
-   "kind": "final",
-   "reason": "robots Crawl-delay 120 s is longer than a run can honour (60 s; H24, D-272)"
   },
   {
    "file": "validation/release_archive/bls_laus_county.json",
@@ -534,50 +474,12 @@
    "reason": "robots unreadable (HTTP 403)"
   },
   {
-   "file": "validation/release_archive/census_cb_counties.json",
-   "ptr": "/releases/1/url",
-   "url": "fixture:county_shapes_extract.json",
-   "id": "census_cb_counties",
-   "verdict": "refused",
-   "why": "fixture:county_shapes_extract.json: https only",
-   "kind": "final",
-   "reason": "https only"
-  },
-  {
-   "file": "validation/release_archive/dot_ntd_agency_service.json",
-   "ptr": "/releases/0/url",
-   "url": "https://data.transportation.gov/resource/6y83-7vuw.csv?$limit=50000",
-   "id": "dot_ntd_agency_service",
-   "verdict": "unavailable",
-   "why": "https://data.transportation.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/dot_ntd_agency_service.json",
-   "ptr": "/releases/1/url",
-   "url": "https://data.transportation.gov/resource/6y83-7vuw.csv?$limit=50000",
-   "id": "dot_ntd_agency_service",
-   "verdict": "unavailable",
-   "why": "https://data.transportation.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/fed_sloos_credit.json",
-   "ptr": "/releases/1/url",
-   "url": "fixture:sloos_credit_tightening_extract.csv",
-   "id": "fed_sloos_credit",
-   "verdict": "refused",
-   "why": "fixture:sloos_credit_tightening_extract.csv: https only",
-   "kind": "final",
-   "reason": "https only"
-  },
-  {
    "file": "validation/release_archive/fema_nfhl_county.json",
    "ptr": "/releases/0/url",
    "url": "https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/22/query?where=DFIRM_ID+NOT+LIKE+%27_____C%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22SHAPE.STArea%28%29%22%2C%22outStatisticFieldName%22%3A%22area%22%7D%5D&groupByFieldsForStatistics=DFIRM_ID%2CST_FIPS%2CCO_FIPS&f=json",
    "id": "fema_nfhl_county",
-   "verdict": "refused",
-   "why": "https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/22/query?where=DFIRM_ID+NOT+LIKE+%27_____C%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22SHAPE.STArea%28%29%22%2C%22outStatisticFieldName%22%3A%22area%22%7D%5D&groupByFieldsForStatistics=DFIRM_ID%2CST_FIPS%2CCO_FIPS&f=json: disallowed by https://hazards.fema.gov/robots.txt for the project User-Agent",
-   "kind": "final",
-   "reason": "disallowed by https://hazards.fema.gov/robots.txt for the project User-Agent"
+   "verdict": "unavailable",
+   "why": "https://hazards.fema.gov/robots.txt: robots unavailable (URLError); try again later"
   },
   {
    "file": "validation/release_archive/fema_nfhl_county.json",
@@ -1100,14 +1002,214 @@
    "reason": "disallowed by https://hazards.fema.gov/robots.txt for the project User-Agent"
   },
   {
-   "file": "validation/release_archive/fema_nri_county.json",
-   "ptr": "/releases/1/url",
-   "url": "fixture:nri_county_extract.csv",
-   "id": "fema_nri_county",
+   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
+   "ptr": "/releases/70/url",
+   "url": "https://atcog.org/image-sitemap-1.xml",
+   "id": "gtfs_frequent_stops",
    "verdict": "refused",
-   "why": "fixture:nri_county_extract.csv: https only",
+   "why": "https://atcog.org/robots.txt: robots unreadable (HTTP 403)",
    "kind": "final",
-   "reason": "https only"
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
+   "ptr": "/releases/71/url",
+   "url": "https://atcog.org/legal-disclaimer/",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://atcog.org/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
+   "ptr": "/releases/72/url",
+   "url": "https://atcog.org/news-sitemap.xml",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://atcog.org/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
+   "ptr": "/releases/73/url",
+   "url": "https://atcog.org/sitemap-1.xml",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://atcog.org/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
+   "ptr": "/releases/74/url",
+   "url": "https://atcog.org/sitemap.xml",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://atcog.org/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
+   "ptr": "/releases/75/url",
+   "url": "https://atcog.org/transportation/",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://atcog.org/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
+   "ptr": "/releases/76/url",
+   "url": "https://atcog.org/transportation/",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://atcog.org/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
+   "ptr": "/releases/77/url",
+   "url": "https://atcog.org/transportation/",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://atcog.org/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
+   "ptr": "/releases/78/url",
+   "url": "https://atcog.org/transportation/",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://atcog.org/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
+   "ptr": "/releases/79/url",
+   "url": "https://atcog.org/transportation/",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://atcog.org/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
+   "ptr": "/releases/80/url",
+   "url": "https://atcog.org/transportation/",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://atcog.org/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
+   "ptr": "/releases/81/url",
+   "url": "https://atcog.org/transportation/",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://atcog.org/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
+   "ptr": "/releases/82/url",
+   "url": "https://atcog.org/transportation/",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://atcog.org/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
+   "ptr": "/releases/83/url",
+   "url": "https://atcog.org/transportation/",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://atcog.org/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
+   "ptr": "/releases/98/url",
+   "url": "https://bcta.com/image-sitemap-1.xml",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://bcta.com/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
+   "ptr": "/releases/99/url",
+   "url": "https://bcta.com/mobiletickettermsandconditions/",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://bcta.com/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
+   "ptr": "/releases/100/url",
+   "url": "https://bcta.com/news-sitemap.xml",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://bcta.com/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
+   "ptr": "/releases/101/url",
+   "url": "https://bcta.com/sitemap-1.xml",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://bcta.com/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
+   "ptr": "/releases/102/url",
+   "url": "https://bcta.com/sitemap.xml",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://bcta.com/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
+   "ptr": "/releases/103/url",
+   "url": "https://bcta.com/video-sitemap-1.xml",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://bcta.com/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
+   "ptr": "/releases/104/url",
+   "url": "https://bcta.com/",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://bcta.com/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
   },
   {
    "file": "validation/release_archive/gtfs_frequent_stops~1.json",
@@ -1231,6 +1333,66 @@
   },
   {
    "file": "validation/release_archive/gtfs_frequent_stops~1.json",
+   "ptr": "/releases/394/url",
+   "url": "https://cms.clmcaa.org/location-sitemap.xml",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://cms.clmcaa.org/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
+   "ptr": "/releases/395/url",
+   "url": "https://cms.clmcaa.org/menu-sitemap.xml",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://cms.clmcaa.org/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
+   "ptr": "/releases/396/url",
+   "url": "https://cms.clmcaa.org/our-services/transportation/",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://cms.clmcaa.org/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
+   "ptr": "/releases/397/url",
+   "url": "https://cms.clmcaa.org/page-sitemap.xml",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://cms.clmcaa.org/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
+   "ptr": "/releases/398/url",
+   "url": "https://cms.clmcaa.org/post-sitemap.xml",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://cms.clmcaa.org/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
+   "ptr": "/releases/399/url",
+   "url": "https://cms.clmcaa.org/sitemap_index.xml",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://cms.clmcaa.org/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
    "ptr": "/releases/430/url",
    "url": "https://coostransit.org/coos_event-sitemap.xml",
    "id": "gtfs_frequent_stops",
@@ -1291,59 +1453,163 @@
   },
   {
    "file": "validation/release_archive/gtfs_frequent_stops~1.json",
-   "ptr": "/releases/455/url",
-   "url": "https://data.transportation.gov/resource/ccvf-fykn.json?$limit=50000&$select=ntd_id,agency_name,url",
+   "ptr": "/releases/474/url",
+   "url": "https://earpdc.org/data-center/",
    "id": "gtfs_frequent_stops",
-   "verdict": "unavailable",
-   "why": "https://data.transportation.gov/robots.txt: robots unavailable (URLError); try again later"
+   "verdict": "refused",
+   "why": "https://earpdc.org/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
   },
   {
    "file": "validation/release_archive/gtfs_frequent_stops~1.json",
-   "ptr": "/releases/456/url",
-   "url": "https://data.transportation.gov/resource/ccvf-fykn.json?$limit=50000&$select=ntd_id,agency_name,url",
+   "ptr": "/releases/475/url",
+   "url": "https://earpdc.org/data-center/",
    "id": "gtfs_frequent_stops",
-   "verdict": "unavailable",
-   "why": "https://data.transportation.gov/robots.txt: robots unavailable (URLError); try again later"
+   "verdict": "refused",
+   "why": "https://earpdc.org/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
   },
   {
    "file": "validation/release_archive/gtfs_frequent_stops~1.json",
-   "ptr": "/releases/457/url",
-   "url": "https://data.transportation.gov/resource/ccvf-fykn.json?$limit=50000&$select=ntd_id,agency_name,url",
+   "ptr": "/releases/476/url",
+   "url": "https://earpdc.org/data-center/",
    "id": "gtfs_frequent_stops",
-   "verdict": "unavailable",
-   "why": "https://data.transportation.gov/robots.txt: robots unavailable (URLError); try again later"
+   "verdict": "refused",
+   "why": "https://earpdc.org/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
   },
   {
    "file": "validation/release_archive/gtfs_frequent_stops~1.json",
-   "ptr": "/releases/458/url",
-   "url": "https://data.transportation.gov/resource/ccvf-fykn.json?$limit=50000&$select=ntd_id,agency_name,url",
+   "ptr": "/releases/477/url",
+   "url": "https://earpdc.org/data-center/",
    "id": "gtfs_frequent_stops",
-   "verdict": "unavailable",
-   "why": "https://data.transportation.gov/robots.txt: robots unavailable (URLError); try again later"
+   "verdict": "refused",
+   "why": "https://earpdc.org/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
   },
   {
    "file": "validation/release_archive/gtfs_frequent_stops~1.json",
-   "ptr": "/releases/459/url",
-   "url": "https://data.transportation.gov/resource/ccvf-fykn.json?$limit=50000&$select=ntd_id,agency_name,url",
+   "ptr": "/releases/478/url",
+   "url": "https://earpdc.org/data-center/",
    "id": "gtfs_frequent_stops",
-   "verdict": "unavailable",
-   "why": "https://data.transportation.gov/robots.txt: robots unavailable (URLError); try again later"
+   "verdict": "refused",
+   "why": "https://earpdc.org/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
   },
   {
    "file": "validation/release_archive/gtfs_frequent_stops~1.json",
-   "ptr": "/releases/460/url",
-   "url": "https://data.transportation.gov/resource/ccvf-fykn.json?$limit=50000&$select=ntd_id,agency_name,url",
+   "ptr": "/releases/479/url",
+   "url": "https://earpdc.org/data-center/",
    "id": "gtfs_frequent_stops",
-   "verdict": "unavailable",
-   "why": "https://data.transportation.gov/robots.txt: robots unavailable (URLError); try again later"
+   "verdict": "refused",
+   "why": "https://earpdc.org/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
   },
   {
    "file": "validation/release_archive/gtfs_frequent_stops~1.json",
-   "ptr": "/releases/617/url",
-   "url": "https://gismap.augustaga.gov/",
+   "ptr": "/releases/480/url",
+   "url": "https://earpdc.org/data-center/",
    "id": "gtfs_frequent_stops",
-   "verdict": "unavailable",
-   "why": "https://gismap.augustaga.gov/robots.txt: robots unavailable (URLError); try again later"
+   "verdict": "refused",
+   "why": "https://earpdc.org/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
+   "ptr": "/releases/481/url",
+   "url": "https://earpdc.org/data-center/",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://earpdc.org/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
+   "ptr": "/releases/482/url",
+   "url": "https://earpdc.org/data-center/",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://earpdc.org/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
+   "ptr": "/releases/483/url",
+   "url": "https://earpdc.org/job_listing-sitemap.xml",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://earpdc.org/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
+   "ptr": "/releases/484/url",
+   "url": "https://earpdc.org/mec-events-sitemap.xml",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://earpdc.org/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
+   "ptr": "/releases/485/url",
+   "url": "https://earpdc.org/page-sitemap.xml",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://earpdc.org/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
+   "ptr": "/releases/486/url",
+   "url": "https://earpdc.org/post-sitemap.xml",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://earpdc.org/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
+   "ptr": "/releases/487/url",
+   "url": "https://earpdc.org/sitemap_index.xml",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://earpdc.org/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
+   "ptr": "/releases/488/url",
+   "url": "https://earpdc.org/transportation-services/",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://earpdc.org/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
+   "ptr": "/releases/489/url",
+   "url": "https://earpdc.org/",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://earpdc.org/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
   },
   {
    "file": "validation/release_archive/gtfs_frequent_stops~1.json",
@@ -1411,14 +1677,6 @@
   },
   {
    "file": "validation/release_archive/gtfs_frequent_stops~1.json",
-   "ptr": "/releases/844/url",
-   "url": "https://www.utrgv.edu/parking-and-transportation-services/transportation-services/utrgv_gtfs.zip",
-   "id": "gtfs_frequent_stops",
-   "verdict": "unavailable",
-   "why": "https://www.utrgv.edu/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
    "ptr": "/releases/875/url",
    "url": "https://www.leegov.com/leetran/Documents/GTFS.zip",
    "id": "gtfs_frequent_stops",
@@ -1429,27 +1687,21 @@
   },
   {
    "file": "validation/release_archive/gtfs_frequent_stops~1.json",
-   "ptr": "/releases/909/url",
-   "url": "https://murfreesborotransit.tripsparkhost.com/gtfs/google_transit.zip",
-   "id": "gtfs_frequent_stops",
-   "verdict": "unavailable",
-   "why": "https://murfreesborotransit.tripsparkhost.com/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
-   "ptr": "/releases/910/url",
-   "url": "https://murfreesborotransit.tripsparkhost.com/gtfs/google_transit.zip",
-   "id": "gtfs_frequent_stops",
-   "verdict": "unavailable",
-   "why": "https://murfreesborotransit.tripsparkhost.com/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
    "ptr": "/releases/992/url",
    "url": "https://www.buncombenc.gov/DocumentCenter/View/2215/GTFS-Data-ZIP",
    "id": "gtfs_frequent_stops",
    "verdict": "refused",
    "why": "https://www.buncombenc.gov/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
+   "ptr": "/releases/1060/url",
+   "url": "https://ilcao.org/wp-content/uploads/2026/06/Fw_-Zip-File.zip",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://ilcao.org/robots.txt: robots unreadable (HTTP 403)",
    "kind": "final",
    "reason": "robots unreadable (HTTP 403)"
   },
@@ -1465,14 +1717,6 @@
   },
   {
    "file": "validation/release_archive/gtfs_frequent_stops~1.json",
-   "ptr": "/releases/1095/url",
-   "url": "https://breezerider.tripsparkhost.com/gtfs/Static/google_transit.zip",
-   "id": "gtfs_frequent_stops",
-   "verdict": "unavailable",
-   "why": "https://breezerider.tripsparkhost.com/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
    "ptr": "/releases/1121/url",
    "url": "https://ridgecrest-ca.gov/DocumentCenter/View/8038/Ridgecrest-GTFS-03052026",
    "id": "gtfs_frequent_stops",
@@ -1480,6 +1724,26 @@
    "why": "https://ridgecrest-ca.gov/DocumentCenter/View/8038/Ridgecrest-GTFS-03052026: refused by the AI-agent rule (H24, D-272): robots disallow ClaudeBot for 1 of 1 needed paths (e.g. /DocumentCenter/View/8038/Ridgecrest-GTFS-03052026); robots disallow Claude-Web for 1 of 1 needed paths (e.g. /DocumentCenter/View/8038/Ridgecrest-GTFS-03052026); robots disallow anthropic-ai for 1 of 1 needed paths (e.g. /DocumentCenter/View/8038/Ridgecrest-GTFS-03052026); robots disallow GPTBot for 1 of 1 needed paths (e.g. /DocumentCenter/View/8038/Ridgecrest-GTFS-03052026); robots disallow CCBot for 1 of 1 needed paths (e.g. /DocumentCenter/View/8038/Ridgecrest-GTFS-03052026); robots disallow Google-Extended for 1 of 1 needed paths (e.g. /DocumentCenter/View/8038/Ridgecrest-GTFS-03052026); robots disallow Bytespider for 1 of 1 needed paths (e.g. /DocumentCenter/View/8038/Ridgecrest-GTFS-03052026); robots disallow Applebot-Extended for 1 of 1 needed paths (e.g. /DocumentCenter/View/8038/Ridgecrest-GTFS-03052026); robots disallow cohere-ai for 1 of 1 needed paths (e.g. /DocumentCenter/View/8038/Ridgecrest-GTFS-03052026); robots disallow Meta-ExternalAgent for 1 of 1 needed paths (e.g. /DocumentCenter/View/8038/Ridgecrest-GTFS-03052026); robots disallow Amazonbot for 1 of 1 needed paths (e.g. /DocumentCenter/View/8038/Ridgecrest-GTFS-03052026); robots disallow Diffbot for 1 of 1 needed paths (e.g. /DocumentCenter/View/8038/Ridgecrest-GTFS-03052026); robots content signal 'Content-Signal: search=yes,ai-train=no'",
    "kind": "final",
    "reason": "refused by the AI-agent rule (H24, D-272): robots disallow ClaudeBot for 1 of 1 needed paths (e.g. /DocumentCenter/View/8038/Ridgecrest-GTFS-03052026); robots disallow Claude-Web for 1 of 1 needed paths (e.g. /DocumentCenter/View/8038/Ridgecrest-GTFS-03052026); robots disallow anthropic-ai for 1 of 1 needed paths (e.g. /DocumentCenter/View/8038/Ridgecrest-GTFS-03052026); robots disallow GPTBot for 1 of 1 needed paths (e.g. /DocumentCenter/View/8038/Ridgecrest-GTFS-03052026); robots disallow CCBot for 1 of 1 needed paths (e.g. /DocumentCenter/View/8038/Ridgecrest-GTFS-03052026); robots disallow Google-Extended for 1 of 1 needed paths (e.g. /DocumentCenter/View/8038/Ridgecrest-GTFS-03052026); robots disallow Bytespider for 1 of 1 needed paths (e.g. /DocumentCenter/View/8038/Ridgecrest-GTFS-03052026); robots disallow Applebot-Extended for 1 of 1 needed paths (e.g. /DocumentCenter/View/8038/Ridgecrest-GTFS-03052026); robots disallow cohere-ai for 1 of 1 needed paths (e.g. /DocumentCenter/View/8038/Ridgecrest-GTFS-03052026); robots disallow Meta-ExternalAgent for 1 of 1 needed paths (e.g. /DocumentCenter/View/8038/Ridgecrest-GTFS-03052026); robots disallow Amazonbot for 1 of 1 needed paths (e.g. /DocumentCenter/View/8038/Ridgecrest-GTFS-03052026); robots disallow Diffbot for 1 of 1 needed paths (e.g. /DocumentCenter/View/8038/Ridgecrest-GTFS-03052026); robots content signal 'Content-Signal: search=yes,ai-train=no'"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
+   "ptr": "/releases/1186/url",
+   "url": "https://ridesolution.org/wp-content/uploads/2024/04/Ride_Solution-WATSGTFSFeed.zip",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://ridesolution.org/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
+   "ptr": "/releases/1223/url",
+   "url": "https://thehubsheridan.org/wp-content/uploads/2026/03/gct_wy_gtfs.zip",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://thehubsheridan.org/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
   },
   {
    "file": "validation/release_archive/gtfs_frequent_stops~1.json",
@@ -1540,22 +1804,6 @@
    "why": "https://mountainline.com/files/MUTD_GTFS.zip: refused by the AI-agent rule (H24, D-272): robots disallow ClaudeBot for 1 of 1 needed paths (e.g. /files/MUTD_GTFS.zip); robots disallow Claude-Web for 1 of 1 needed paths (e.g. /files/MUTD_GTFS.zip); robots disallow anthropic-ai for 1 of 1 needed paths (e.g. /files/MUTD_GTFS.zip); robots disallow GPTBot for 1 of 1 needed paths (e.g. /files/MUTD_GTFS.zip); robots disallow CCBot for 1 of 1 needed paths (e.g. /files/MUTD_GTFS.zip); robots disallow Google-Extended for 1 of 1 needed paths (e.g. /files/MUTD_GTFS.zip); robots disallow Bytespider for 1 of 1 needed paths (e.g. /files/MUTD_GTFS.zip); robots disallow Applebot-Extended for 1 of 1 needed paths (e.g. /files/MUTD_GTFS.zip); robots disallow cohere-ai for 1 of 1 needed paths (e.g. /files/MUTD_GTFS.zip); robots disallow Meta-ExternalAgent for 1 of 1 needed paths (e.g. /files/MUTD_GTFS.zip); robots disallow Amazonbot for 1 of 1 needed paths (e.g. /files/MUTD_GTFS.zip); robots disallow Diffbot for 1 of 1 needed paths (e.g. /files/MUTD_GTFS.zip); robots content signal 'Content-Signal: search=yes,ai-train=no'",
    "kind": "final",
    "reason": "refused by the AI-agent rule (H24, D-272): robots disallow ClaudeBot for 1 of 1 needed paths (e.g. /files/MUTD_GTFS.zip); robots disallow Claude-Web for 1 of 1 needed paths (e.g. /files/MUTD_GTFS.zip); robots disallow anthropic-ai for 1 of 1 needed paths (e.g. /files/MUTD_GTFS.zip); robots disallow GPTBot for 1 of 1 needed paths (e.g. /files/MUTD_GTFS.zip); robots disallow CCBot for 1 of 1 needed paths (e.g. /files/MUTD_GTFS.zip); robots disallow Google-Extended for 1 of 1 needed paths (e.g. /files/MUTD_GTFS.zip); robots disallow Bytespider for 1 of 1 needed paths (e.g. /files/MUTD_GTFS.zip); robots disallow Applebot-Extended for 1 of 1 needed paths (e.g. /files/MUTD_GTFS.zip); robots disallow cohere-ai for 1 of 1 needed paths (e.g. /files/MUTD_GTFS.zip); robots disallow Meta-ExternalAgent for 1 of 1 needed paths (e.g. /files/MUTD_GTFS.zip); robots disallow Amazonbot for 1 of 1 needed paths (e.g. /files/MUTD_GTFS.zip); robots disallow Diffbot for 1 of 1 needed paths (e.g. /files/MUTD_GTFS.zip); robots content signal 'Content-Signal: search=yes,ai-train=no'"
-  },
-  {
-   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
-   "ptr": "/releases/1762/url",
-   "url": "https://gismap.augustaga.gov/AugGAgis/GISWebLinks/Transit/GTFS/google_transit.zip",
-   "id": "gtfs_frequent_stops",
-   "verdict": "unavailable",
-   "why": "https://gismap.augustaga.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
-   "ptr": "/releases/1904/url",
-   "url": "https://makah.com/makah-tribal-info/legal-notices/",
-   "id": "gtfs_frequent_stops",
-   "verdict": "unavailable",
-   "why": "https://makah.com/robots.txt: robots unavailable (HTTP 502); try again later"
   },
   {
    "file": "validation/release_archive/gtfs_frequent_stops~1.json",
@@ -1777,14 +2025,6 @@
   },
   {
    "file": "validation/release_archive/gtfs_frequent_stops~1.json",
-   "ptr": "/releases/2104/url",
-   "url": "https://data.transportation.gov/resource/2u7n-ub22.json?$limit=50000",
-   "id": "gtfs_frequent_stops",
-   "verdict": "unavailable",
-   "why": "https://data.transportation.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
    "ptr": "/releases/2114/url",
    "url": "https://oceancitymd.gov/oc/departments/public-works/transportation/",
    "id": "gtfs_frequent_stops",
@@ -1852,6 +2092,56 @@
    "why": "https://oceancitymd.gov/: refused by the AI-agent rule (H24, D-272): robots disallow ClaudeBot for 1 of 1 needed paths (e.g. /); robots disallow Claude-Web for 1 of 1 needed paths (e.g. /); robots disallow anthropic-ai for 1 of 1 needed paths (e.g. /); robots disallow GPTBot for 1 of 1 needed paths (e.g. /); robots disallow CCBot for 1 of 1 needed paths (e.g. /); robots disallow Google-Extended for 1 of 1 needed paths (e.g. /); robots disallow Bytespider for 1 of 1 needed paths (e.g. /); robots disallow Applebot-Extended for 1 of 1 needed paths (e.g. /); robots disallow cohere-ai for 1 of 1 needed paths (e.g. /); robots disallow Meta-ExternalAgent for 1 of 1 needed paths (e.g. /); robots disallow Amazonbot for 1 of 1 needed paths (e.g. /); robots disallow Diffbot for 1 of 1 needed paths (e.g. /); robots content signal 'Content-Signal: search=yes,ai-train=no'",
    "kind": "final",
    "reason": "refused by the AI-agent rule (H24, D-272): robots disallow ClaudeBot for 1 of 1 needed paths (e.g. /); robots disallow Claude-Web for 1 of 1 needed paths (e.g. /); robots disallow anthropic-ai for 1 of 1 needed paths (e.g. /); robots disallow GPTBot for 1 of 1 needed paths (e.g. /); robots disallow CCBot for 1 of 1 needed paths (e.g. /); robots disallow Google-Extended for 1 of 1 needed paths (e.g. /); robots disallow Bytespider for 1 of 1 needed paths (e.g. /); robots disallow Applebot-Extended for 1 of 1 needed paths (e.g. /); robots disallow cohere-ai for 1 of 1 needed paths (e.g. /); robots disallow Meta-ExternalAgent for 1 of 1 needed paths (e.g. /); robots disallow Amazonbot for 1 of 1 needed paths (e.g. /); robots disallow Diffbot for 1 of 1 needed paths (e.g. /); robots content signal 'Content-Signal: search=yes,ai-train=no'"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
+   "ptr": "/releases/2174/url",
+   "url": "https://piercetransit.org/image-sitemap-index-1.xml",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://piercetransit.org/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
+   "ptr": "/releases/2175/url",
+   "url": "https://piercetransit.org/sitemap-1.xml",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://piercetransit.org/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
+   "ptr": "/releases/2176/url",
+   "url": "https://piercetransit.org/sitemap.xml",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://piercetransit.org/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
+   "ptr": "/releases/2177/url",
+   "url": "https://piercetransit.org/video-sitemap-1.xml",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://piercetransit.org/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
+   "ptr": "/releases/2178/url",
+   "url": "https://piercetransit.org/",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://piercetransit.org/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
   },
   {
    "file": "validation/release_archive/gtfs_frequent_stops~1.json",
@@ -2035,6 +2325,66 @@
   },
   {
    "file": "validation/release_archive/gtfs_frequent_stops~1.json",
+   "ptr": "/releases/2361/url",
+   "url": "https://ridesolution.org/image-sitemap-1.xml",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://ridesolution.org/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
+   "ptr": "/releases/2362/url",
+   "url": "https://ridesolution.org/news-sitemap.xml",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://ridesolution.org/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
+   "ptr": "/releases/2363/url",
+   "url": "https://ridesolution.org/sitemap-1.xml",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://ridesolution.org/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
+   "ptr": "/releases/2364/url",
+   "url": "https://ridesolution.org/sitemap.xml",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://ridesolution.org/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
+   "ptr": "/releases/2365/url",
+   "url": "https://ridesolution.org/",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://ridesolution.org/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
+   "ptr": "/releases/2366/url",
+   "url": "https://ridesolution.org/",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://ridesolution.org/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
    "ptr": "/releases/2371/url",
    "url": "https://ridethewavebus.org/wp-sitemap-posts-events-1.xml",
    "id": "gtfs_frequent_stops",
@@ -2202,6 +2552,136 @@
    "why": "https://shawneemtd.com/: refused by the AI-agent rule (H24, D-272): robots disallow ClaudeBot for 1 of 1 needed paths (e.g. /); robots disallow Claude-Web for 1 of 1 needed paths (e.g. /); robots disallow anthropic-ai for 1 of 1 needed paths (e.g. /); robots disallow GPTBot for 1 of 1 needed paths (e.g. /); robots disallow CCBot for 1 of 1 needed paths (e.g. /); robots disallow Google-Extended for 1 of 1 needed paths (e.g. /); robots disallow Bytespider for 1 of 1 needed paths (e.g. /); robots disallow Applebot-Extended for 1 of 1 needed paths (e.g. /); robots disallow cohere-ai for 1 of 1 needed paths (e.g. /); robots disallow Meta-ExternalAgent for 1 of 1 needed paths (e.g. /); robots disallow Amazonbot for 1 of 1 needed paths (e.g. /); robots disallow Diffbot for 1 of 1 needed paths (e.g. /); robots content signal 'Content-Signal: search=yes,ai-train=no'",
    "kind": "final",
    "reason": "refused by the AI-agent rule (H24, D-272): robots disallow ClaudeBot for 1 of 1 needed paths (e.g. /); robots disallow Claude-Web for 1 of 1 needed paths (e.g. /); robots disallow anthropic-ai for 1 of 1 needed paths (e.g. /); robots disallow GPTBot for 1 of 1 needed paths (e.g. /); robots disallow CCBot for 1 of 1 needed paths (e.g. /); robots disallow Google-Extended for 1 of 1 needed paths (e.g. /); robots disallow Bytespider for 1 of 1 needed paths (e.g. /); robots disallow Applebot-Extended for 1 of 1 needed paths (e.g. /); robots disallow cohere-ai for 1 of 1 needed paths (e.g. /); robots disallow Meta-ExternalAgent for 1 of 1 needed paths (e.g. /); robots disallow Amazonbot for 1 of 1 needed paths (e.g. /); robots disallow Diffbot for 1 of 1 needed paths (e.g. /); robots content signal 'Content-Signal: search=yes,ai-train=no'"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
+   "ptr": "/releases/2656/url",
+   "url": "https://thehubsheridan.org/image-sitemap-index-1.xml",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://thehubsheridan.org/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
+   "ptr": "/releases/2657/url",
+   "url": "https://thehubsheridan.org/news-sitemap.xml",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://thehubsheridan.org/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
+   "ptr": "/releases/2658/url",
+   "url": "https://thehubsheridan.org/sitemap-1.xml",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://thehubsheridan.org/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
+   "ptr": "/releases/2659/url",
+   "url": "https://thehubsheridan.org/sitemap.xml",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://thehubsheridan.org/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
+   "ptr": "/releases/2660/url",
+   "url": "https://thehubsheridan.org/video-sitemap-1.xml",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://thehubsheridan.org/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
+   "ptr": "/releases/2661/url",
+   "url": "https://thehubsheridan.org",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://thehubsheridan.org/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
+   "ptr": "/releases/2662/url",
+   "url": "https://thehubsheridan.org",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://thehubsheridan.org/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
+   "ptr": "/releases/2663/url",
+   "url": "https://thehubsheridan.org",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://thehubsheridan.org/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
+   "ptr": "/releases/2664/url",
+   "url": "https://thehubsheridan.org",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://thehubsheridan.org/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
+   "ptr": "/releases/2665/url",
+   "url": "https://thehubsheridan.org",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://thehubsheridan.org/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
+   "ptr": "/releases/2666/url",
+   "url": "https://thehubsheridan.org",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://thehubsheridan.org/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
+   "ptr": "/releases/2667/url",
+   "url": "https://thehubsheridan.org",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://thehubsheridan.org/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~1.json",
+   "ptr": "/releases/2668/url",
+   "url": "https://thehubsheridan.org",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://thehubsheridan.org/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
   },
   {
    "file": "validation/release_archive/gtfs_frequent_stops~1.json",
@@ -2415,6 +2895,14 @@
   },
   {
    "file": "validation/release_archive/gtfs_frequent_stops~2.json",
+   "ptr": "/releases/209/url",
+   "url": "https://www.connectdouglas.com/app-developers",
+   "id": "gtfs_frequent_stops",
+   "verdict": "unavailable",
+   "why": "https://www.connectdouglas.com/robots.txt: robots unavailable (URLError); try again later"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~2.json",
    "ptr": "/releases/257/url",
    "url": "https://www.davie-fl.gov/quicklinks.aspx?CID=85",
    "id": "gtfs_frequent_stops",
@@ -2430,6 +2918,126 @@
    "id": "gtfs_frequent_stops",
    "verdict": "refused",
    "why": "https://www.davie-fl.gov/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~2.json",
+   "ptr": "/releases/597/url",
+   "url": "https://www.hopi-nsn.gov/attachment-sitemap.xml",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://www.hopi-nsn.gov/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~2.json",
+   "ptr": "/releases/598/url",
+   "url": "https://www.hopi-nsn.gov/attachment-sitemap2.xml",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://www.hopi-nsn.gov/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~2.json",
+   "ptr": "/releases/599/url",
+   "url": "https://www.hopi-nsn.gov/hopi-credit-association/rfp-web-site-developer/",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://www.hopi-nsn.gov/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~2.json",
+   "ptr": "/releases/600/url",
+   "url": "https://www.hopi-nsn.gov/page-sitemap.xml",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://www.hopi-nsn.gov/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~2.json",
+   "ptr": "/releases/601/url",
+   "url": "https://www.hopi-nsn.gov/post-sitemap.xml",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://www.hopi-nsn.gov/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~2.json",
+   "ptr": "/releases/602/url",
+   "url": "https://www.hopi-nsn.gov/sitemap_index.xml",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://www.hopi-nsn.gov/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~2.json",
+   "ptr": "/releases/603/url",
+   "url": "https://www.hopi-nsn.gov/sitemap_index.xml",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://www.hopi-nsn.gov/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~2.json",
+   "ptr": "/releases/604/url",
+   "url": "https://www.hopi-nsn.gov/terms-of-services/",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://www.hopi-nsn.gov/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~2.json",
+   "ptr": "/releases/605/url",
+   "url": "https://www.hopi-nsn.gov/terms-of-services/",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://www.hopi-nsn.gov/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~2.json",
+   "ptr": "/releases/606/url",
+   "url": "https://www.hopi-nsn.gov/terms-of-services/",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://www.hopi-nsn.gov/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~2.json",
+   "ptr": "/releases/607/url",
+   "url": "https://www.hopi-nsn.gov/terms-of-services/",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://www.hopi-nsn.gov/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~2.json",
+   "ptr": "/releases/608/url",
+   "url": "https://www.hopi-nsn.gov/terms-of-services/",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://www.hopi-nsn.gov/robots.txt: robots unreadable (HTTP 403)",
    "kind": "final",
    "reason": "robots unreadable (HTTP 403)"
   },
@@ -2452,6 +3060,86 @@
    "why": "https://www.joplinmo.org/robots.txt: robots redirect refused (leaves the organisation's domain: https://www.joplinmo.gov/robots.txt)",
    "kind": "final",
    "reason": "robots redirect refused (leaves the organisation's domain: https://www.joplinmo.gov/robots.txt)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~2.json",
+   "ptr": "/releases/702/url",
+   "url": "https://www.kartsnc.com/terms-and-conditions/",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://www.kartsnc.com/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~2.json",
+   "ptr": "/releases/703/url",
+   "url": "https://www.kartsnc.com/wp-sitemap-posts-page-1.xml",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://www.kartsnc.com/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~2.json",
+   "ptr": "/releases/704/url",
+   "url": "https://www.kartsnc.com/wp-sitemap.xml",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://www.kartsnc.com/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~2.json",
+   "ptr": "/releases/705/url",
+   "url": "https://www.kartsnc.com/wp-sitemap.xml",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://www.kartsnc.com/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~2.json",
+   "ptr": "/releases/706/url",
+   "url": "https://www.kartsnc.com/wp-sitemap.xml",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://www.kartsnc.com/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~2.json",
+   "ptr": "/releases/707/url",
+   "url": "https://www.kartsnc.com/wp-sitemap.xml",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://www.kartsnc.com/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~2.json",
+   "ptr": "/releases/708/url",
+   "url": "https://www.kartsnc.com/wp-sitemap.xml",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://www.kartsnc.com/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~2.json",
+   "ptr": "/releases/709/url",
+   "url": "https://www.kartsnc.com/",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://www.kartsnc.com/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
   },
   {
    "file": "validation/release_archive/gtfs_frequent_stops~2.json",
@@ -2745,6 +3433,30 @@
   },
   {
    "file": "validation/release_archive/gtfs_frequent_stops~2.json",
+   "ptr": "/releases/1036/url",
+   "url": "https://www.nwcttransit.com/page-sitemap.xml",
+   "id": "gtfs_frequent_stops",
+   "verdict": "unavailable",
+   "why": "https://www.nwcttransit.com/robots.txt: robots unavailable (URLError); try again later"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~2.json",
+   "ptr": "/releases/1037/url",
+   "url": "https://www.nwcttransit.com/sitemap_index.xml",
+   "id": "gtfs_frequent_stops",
+   "verdict": "unavailable",
+   "why": "https://www.nwcttransit.com/robots.txt: robots unavailable (URLError); try again later"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~2.json",
+   "ptr": "/releases/1038/url",
+   "url": "https://www.nwcttransit.com/",
+   "id": "gtfs_frequent_stops",
+   "verdict": "unavailable",
+   "why": "https://www.nwcttransit.com/robots.txt: robots unavailable (URLError); try again later"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~2.json",
    "ptr": "/releases/1039/url",
    "url": "https://www.nywaterway.com/404.aspx?aspxerrorpath=/TermsAndConditions.aspx",
    "id": "gtfs_frequent_stops",
@@ -2895,6 +3607,46 @@
   },
   {
    "file": "validation/release_archive/gtfs_frequent_stops~2.json",
+   "ptr": "/releases/1568/url",
+   "url": "https://www.srcity.org/1036/CityBus-and-Paratransit",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://www.srcity.org/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~2.json",
+   "ptr": "/releases/1569/url",
+   "url": "https://www.srcity.org/1036/CityBus-and-Paratransit",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://www.srcity.org/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~2.json",
+   "ptr": "/releases/1570/url",
+   "url": "https://www.srcity.org/678/Developer-Information",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://www.srcity.org/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~2.json",
+   "ptr": "/releases/1571/url",
+   "url": "https://www.srcity.org/sitemap.xml",
+   "id": "gtfs_frequent_stops",
+   "verdict": "refused",
+   "why": "https://www.srcity.org/robots.txt: robots unreadable (HTTP 403)",
+   "kind": "final",
+   "reason": "robots unreadable (HTTP 403)"
+  },
+  {
+   "file": "validation/release_archive/gtfs_frequent_stops~2.json",
    "ptr": "/releases/1581/url",
    "url": "https://www.startransit.org/dar-sitemap.xml",
    "id": "gtfs_frequent_stops",
@@ -2975,134 +3727,6 @@
   },
   {
    "file": "validation/release_archive/gtfs_frequent_stops~2.json",
-   "ptr": "/releases/1775/url",
-   "url": "https://www.unh.edu/sitemap.xml",
-   "id": "gtfs_frequent_stops",
-   "verdict": "unavailable",
-   "why": "https://www.unh.edu/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/gtfs_frequent_stops~2.json",
-   "ptr": "/releases/1776/url",
-   "url": "https://www.unh.edu/transportation/",
-   "id": "gtfs_frequent_stops",
-   "verdict": "unavailable",
-   "why": "https://www.unh.edu/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/gtfs_frequent_stops~2.json",
-   "ptr": "/releases/1777/url",
-   "url": "https://www.utrgv.edu/app-developers",
-   "id": "gtfs_frequent_stops",
-   "verdict": "unavailable",
-   "why": "https://www.utrgv.edu/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/gtfs_frequent_stops~2.json",
-   "ptr": "/releases/1778/url",
-   "url": "https://www.utrgv.edu/data",
-   "id": "gtfs_frequent_stops",
-   "verdict": "unavailable",
-   "why": "https://www.utrgv.edu/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/gtfs_frequent_stops~2.json",
-   "ptr": "/releases/1779/url",
-   "url": "https://www.utrgv.edu/developer",
-   "id": "gtfs_frequent_stops",
-   "verdict": "unavailable",
-   "why": "https://www.utrgv.edu/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/gtfs_frequent_stops~2.json",
-   "ptr": "/releases/1780/url",
-   "url": "https://www.utrgv.edu/developer-resources",
-   "id": "gtfs_frequent_stops",
-   "verdict": "unavailable",
-   "why": "https://www.utrgv.edu/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/gtfs_frequent_stops~2.json",
-   "ptr": "/releases/1781/url",
-   "url": "https://www.utrgv.edu/developers",
-   "id": "gtfs_frequent_stops",
-   "verdict": "unavailable",
-   "why": "https://www.utrgv.edu/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/gtfs_frequent_stops~2.json",
-   "ptr": "/releases/1782/url",
-   "url": "https://www.utrgv.edu/gtfs",
-   "id": "gtfs_frequent_stops",
-   "verdict": "unavailable",
-   "why": "https://www.utrgv.edu/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/gtfs_frequent_stops~2.json",
-   "ptr": "/releases/1783/url",
-   "url": "https://www.utrgv.edu/open-data",
-   "id": "gtfs_frequent_stops",
-   "verdict": "unavailable",
-   "why": "https://www.utrgv.edu/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/gtfs_frequent_stops~2.json",
-   "ptr": "/releases/1784/url",
-   "url": "https://www.utrgv.edu/parking-and-transportation-services/transportation-services/index.htm",
-   "id": "gtfs_frequent_stops",
-   "verdict": "unavailable",
-   "why": "https://www.utrgv.edu/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/gtfs_frequent_stops~2.json",
-   "ptr": "/releases/1785/url",
-   "url": "https://www.utrgv.edu/",
-   "id": "gtfs_frequent_stops",
-   "verdict": "unavailable",
-   "why": "https://www.utrgv.edu/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/gtfs_frequent_stops~2.json",
-   "ptr": "/releases/1898/url",
-   "url": "https://www.wichita.gov/1459/Wichita-Transit",
-   "id": "gtfs_frequent_stops",
-   "verdict": "refused",
-   "why": "https://www.wichita.gov/robots.txt: robots unreadable (HTTP 403)",
-   "kind": "final",
-   "reason": "robots unreadable (HTTP 403)"
-  },
-  {
-   "file": "validation/release_archive/gtfs_frequent_stops~2.json",
-   "ptr": "/releases/1899/url",
-   "url": "https://www.wichita.gov/1459/Wichita-Transit",
-   "id": "gtfs_frequent_stops",
-   "verdict": "refused",
-   "why": "https://www.wichita.gov/robots.txt: robots unreadable (HTTP 403)",
-   "kind": "final",
-   "reason": "robots unreadable (HTTP 403)"
-  },
-  {
-   "file": "validation/release_archive/gtfs_frequent_stops~2.json",
-   "ptr": "/releases/1900/url",
-   "url": "https://www.wichita.gov/1459/Wichita-Transit",
-   "id": "gtfs_frequent_stops",
-   "verdict": "refused",
-   "why": "https://www.wichita.gov/robots.txt: robots unreadable (HTTP 403)",
-   "kind": "final",
-   "reason": "robots unreadable (HTTP 403)"
-  },
-  {
-   "file": "validation/release_archive/gtfs_frequent_stops~2.json",
-   "ptr": "/releases/1901/url",
-   "url": "https://www.wichita.gov/sitemap.xml",
-   "id": "gtfs_frequent_stops",
-   "verdict": "refused",
-   "why": "https://www.wichita.gov/robots.txt: robots unreadable (HTTP 403)",
-   "kind": "final",
-   "reason": "robots unreadable (HTTP 403)"
-  },
-  {
-   "file": "validation/release_archive/gtfs_frequent_stops~2.json",
    "ptr": "/releases/1902/url",
    "url": "https://www.wichitafallstx.gov/339/Falls-Ride---Public-Transportation",
    "id": "gtfs_frequent_stops",
@@ -3140,1294 +3764,6 @@
    "why": "https://data.ca.gov/api/3/action/datastore_search_sql?sql=SELECT+%22CNTY_NAME%22+county%2C+%22YEAR%22+yr%2C+SUM%28%22NO_BUILDING_PERMITS%22%29+adu_permits+FROM+%22fe505d9b-8c36-42ba-ba30-08bc4f34e022%22+WHERE+%22UNIT_CAT%22%3D%27ADU%27+AND+LEFT%28%22BP_ISSUE_DT1%22%3A%3Atext%2C4%29%3D%22YEAR%22%3A%3Atext+GROUP+BY+1%2C2+ORDER+BY+1%2C2: disallowed by https://data.ca.gov/robots.txt for the project User-Agent",
    "kind": "final",
    "reason": "disallowed by https://data.ca.gov/robots.txt for the project User-Agent"
-  },
-  {
-   "file": "validation/release_archive/md_leg.json",
-   "ptr": "/releases/0/url",
-   "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=glu&section=4-101&enactments=false",
-   "id": "md_leg",
-   "verdict": "unavailable",
-   "why": "https://mgaleg.maryland.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/md_leg.json",
-   "ptr": "/releases/1/url",
-   "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=glu&section=4-102&enactments=false",
-   "id": "md_leg",
-   "verdict": "unavailable",
-   "why": "https://mgaleg.maryland.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/md_leg.json",
-   "ptr": "/releases/2/url",
-   "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=glu&section=4-103&enactments=false",
-   "id": "md_leg",
-   "verdict": "unavailable",
-   "why": "https://mgaleg.maryland.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/md_leg.json",
-   "ptr": "/releases/3/url",
-   "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=glu&section=4-104&enactments=false",
-   "id": "md_leg",
-   "verdict": "unavailable",
-   "why": "https://mgaleg.maryland.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/md_leg.json",
-   "ptr": "/releases/4/url",
-   "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=glu&section=4-105&enactments=false",
-   "id": "md_leg",
-   "verdict": "unavailable",
-   "why": "https://mgaleg.maryland.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/0/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/AK1.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/1/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/AK2.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/2/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/AK3.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/3/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/AL1.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/4/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/AL2.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/5/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/AL3.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/6/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/AR1.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/7/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/AR2.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/8/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/AR3.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/9/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/AZ1.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/10/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/AZ2.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/11/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/AZ3.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/12/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/CA1.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/13/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/CA2.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/14/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/CA3.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/15/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/CO1.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/16/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/CO2.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/17/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/CO3.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/18/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/CT1.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/19/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/CT2.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/20/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/CT3.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/21/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/DC1.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/22/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/DC2.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/23/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/DC3.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/24/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/DE1.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/25/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/DE2.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/26/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/DE3.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/27/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/FL1.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/28/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/FL2.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/29/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/FL3.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/30/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/GA1.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/31/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/GA2.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/32/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/GA3.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/33/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/HI1.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/34/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/HI2.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/35/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/HI3.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/36/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/IA1.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/37/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/IA2.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/38/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/IA3.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/39/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/ID1.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/40/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/ID2.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/41/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/ID3.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/42/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/IL1.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/43/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/IL2.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/44/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/IL3.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/45/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/IN1.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/46/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/IN2.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/47/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/IN3.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/48/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/KS1.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/49/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/KS2.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/50/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/KS3.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/51/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/KY1.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/52/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/KY2.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/53/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/KY3.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/54/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/LA1.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/55/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/LA2.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/56/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/LA3.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/57/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/MA1.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/58/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/MA2.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/59/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/MA3.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/60/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/MD1.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/61/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/MD2.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/62/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/MD3.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/63/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/ME1.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/64/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/ME2.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/65/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/ME3.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/66/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/MI1.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/67/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/MI2.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/68/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/MI3.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/69/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/MN1.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/70/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/MN2.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/71/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/MN3.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/72/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/MO1.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/73/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/MO2.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/74/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/MO3.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/75/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/MS1.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/76/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/MS2.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/77/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/MS3.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/78/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/MT1.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/79/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/MT2.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/80/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/MT3.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/81/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/NC1.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/82/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/NC2.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/83/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/NC3.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/84/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/ND1.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/85/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/ND2.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/86/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/ND3.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/87/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/NE1.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/88/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/NE2.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/89/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/NE3.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/90/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/NH1.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/91/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/NH2.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/92/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/NH3.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/93/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/NJ1.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/94/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/NJ2.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/95/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/NJ3.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/96/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/NM1.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/97/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/NM2.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/98/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/NM3.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/99/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/NV1.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/100/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/NV2.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/101/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/NV3.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/102/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/NY1.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/103/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/NY2.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/104/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/NY3.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/105/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/OH1.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/106/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/OH2.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/107/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/OH3.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/108/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/OK1.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/109/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/OK2.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/110/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/OK3.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/111/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/OR1.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/112/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/OR2.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/113/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/OR3.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/114/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/PA1.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/115/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/PA2.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/116/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/PA3.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/117/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/RI1.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/118/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/RI2.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/119/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/RI3.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/120/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/SC1.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/121/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/SC2.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/122/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/SC3.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/123/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/SD1.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/124/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/SD2.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/125/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/SD3.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/126/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/TN1.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/127/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/TN2.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/128/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/TN3.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/129/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/TX1.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/130/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/TX2.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/131/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/TX3.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/132/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/75-05/Table01.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/133/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/75-05/Table02.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/134/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/75-05/Table03.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/135/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/UT1.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/136/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/UT2.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/137/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/UT3.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/138/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/VA1.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/139/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/VA2.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/140/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/VA3.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/141/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/VT1.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/142/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/VT2.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/143/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/VT3.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/144/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/WA1.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/145/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/WA2.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/146/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/WA3.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/147/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/WI1.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/148/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/WI2.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/149/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/WI3.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/150/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/WV1.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/151/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/WV2.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/152/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/WV3.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/153/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/WY1.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/154/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/WY2.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/nchs_state_life_tables.json",
-   "ptr": "/releases/155/url",
-   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/WY3.xlsx",
-   "id": "nchs_state_life_tables",
-   "verdict": "unavailable",
-   "why": "https://ftp.cdc.gov/robots.txt: robots unavailable (URLError); try again later"
   },
   {
    "file": "validation/release_archive/openfema_nfip_policies.json",
@@ -9160,206 +8496,6 @@
    "reason": "refused by the AI-agent rule (H24, D-272): robots disallow Meta-ExternalAgent for 1 of 1 needed paths (e.g. /api/open/v1/DataSets)"
   },
   {
-   "file": "validation/release_archive/parcel_terms.json",
-   "ptr": "/releases/54/url",
-   "url": "https://www.sco.wisc.edu/parcels/data-county/js/Distribution_Map.js",
-   "id": "parcel_terms",
-   "verdict": "unavailable",
-   "why": "https://www.sco.wisc.edu/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/parcel_terms.json",
-   "ptr": "/releases/55/url",
-   "url": "https://www.sco.wisc.edu/parcels/data-county/js/Distribution_Map_Data.js",
-   "id": "parcel_terms",
-   "verdict": "unavailable",
-   "why": "https://www.sco.wisc.edu/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/parcel_terms.json",
-   "ptr": "/releases/56/url",
-   "url": "https://www.sco.wisc.edu/parcels/data-county/",
-   "id": "parcel_terms",
-   "verdict": "unavailable",
-   "why": "https://www.sco.wisc.edu/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/parcel_terms.json",
-   "ptr": "/releases/57/url",
-   "url": "https://www.sco.wisc.edu/parcels/data/",
-   "id": "parcel_terms",
-   "verdict": "unavailable",
-   "why": "https://www.sco.wisc.edu/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/parcel_truth_wi.json",
-   "ptr": "/releases/0/url",
-   "url": "https://web.s3.wisc.edu/parcels/v12_parcels/V12.0.0_Wisconsin_Parcels_2026_10.3_Uncompressed.zip",
-   "id": "parcel_truth_wi",
-   "verdict": "unavailable",
-   "why": "https://web.s3.wisc.edu/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/parta_counts.json",
-   "ptr": "/releases/0/url",
-   "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/BedfordCounty/MapServer/0/query?where=%28LAND_USE_1+IN+%28101%2C110%2C111%29%29+AND+ACRES+%3E%3D+0.115&returnCountOnly=true&f=json",
-   "id": "parta_counts",
-   "verdict": "unavailable",
-   "why": "https://mapservices.pasda.psu.edu/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/parta_counts.json",
-   "ptr": "/releases/1/url",
-   "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/BedfordCounty/MapServer/0/query?where=%28LAND_USE_1+IN+%28101%2C110%2C111%29%29+AND+ACRES+%3E%3D+0.161&returnCountOnly=true&f=json",
-   "id": "parta_counts",
-   "verdict": "unavailable",
-   "why": "https://mapservices.pasda.psu.edu/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/parta_counts.json",
-   "ptr": "/releases/2/url",
-   "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/BedfordCounty/MapServer/0/query?where=%28LAND_USE_1+IN+%28101%2C110%2C111%29%29+AND+ACRES+%3E%3D+0.069&returnCountOnly=true&f=json",
-   "id": "parta_counts",
-   "verdict": "unavailable",
-   "why": "https://mapservices.pasda.psu.edu/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/parta_counts.json",
-   "ptr": "/releases/3/url",
-   "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/BedfordCounty/MapServer/0/query?where=LAND_USE_1+IN+%28101%2C110%2C111%29&returnCountOnly=true&f=json",
-   "id": "parta_counts",
-   "verdict": "unavailable",
-   "why": "https://mapservices.pasda.psu.edu/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/parta_counts.json",
-   "ptr": "/releases/4/url",
-   "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/BedfordCounty/MapServer/0/query?where=%28LAND_USE_1+IN+%28101%2C110%2C111%29%29+AND+ACRES+%3E+0&returnCountOnly=true&f=json",
-   "id": "parta_counts",
-   "verdict": "unavailable",
-   "why": "https://mapservices.pasda.psu.edu/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/parta_counts.json",
-   "ptr": "/releases/5/url",
-   "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/ForestCounty/MapServer/3/query?where=%28PROP_USE+IN+%28%27R%27%2C%27S%27%29%29+AND+ACRES+%3E%3D+0.161&returnCountOnly=true&f=json",
-   "id": "parta_counts",
-   "verdict": "unavailable",
-   "why": "https://mapservices.pasda.psu.edu/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/parta_counts.json",
-   "ptr": "/releases/6/url",
-   "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/ForestCounty/MapServer/3/query?where=PROP_USE+IN+%28%27R%27%2C%27S%27%29&returnCountOnly=true&f=json",
-   "id": "parta_counts",
-   "verdict": "unavailable",
-   "why": "https://mapservices.pasda.psu.edu/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/parta_counts.json",
-   "ptr": "/releases/7/url",
-   "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/ForestCounty/MapServer/3/query?where=%28PROP_USE+IN+%28%27R%27%2C%27S%27%29%29+AND+ACRES+%3E+0&returnCountOnly=true&f=json",
-   "id": "parta_counts",
-   "verdict": "unavailable",
-   "why": "https://mapservices.pasda.psu.edu/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/parta_counts.json",
-   "ptr": "/releases/8/url",
-   "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/ForestCounty/MapServer/3/query?where=%28PROP_USE+IN+%28%27R%27%2C%27S%27%29%29+AND+ACRES+%3E%3D+0.115&returnCountOnly=true&f=json",
-   "id": "parta_counts",
-   "verdict": "unavailable",
-   "why": "https://mapservices.pasda.psu.edu/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/parta_counts.json",
-   "ptr": "/releases/9/url",
-   "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/ForestCounty/MapServer/3/query?where=%28PROP_USE+IN+%28%27R%27%2C%27S%27%29%29+AND+ACRES+%3E%3D+0.069&returnCountOnly=true&f=json",
-   "id": "parta_counts",
-   "verdict": "unavailable",
-   "why": "https://mapservices.pasda.psu.edu/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/parta_counts.json",
-   "ptr": "/releases/10/url",
-   "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/MontgomeryCounty/MapServer/14/query?where=%28LAND_USE%3D%271101%27+AND+STYLE+NOT+IN+%28%2710%27%2C%2709%27%2C%2704%27%2C%2723%27%2C%2715%27%2C%27+%27%29%29+AND+LAND_ACRES+%3E%3D+0.161&returnCountOnly=true&f=json",
-   "id": "parta_counts",
-   "verdict": "unavailable",
-   "why": "https://mapservices.pasda.psu.edu/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/parta_counts.json",
-   "ptr": "/releases/11/url",
-   "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/MontgomeryCounty/MapServer/14/query?where=%28LAND_USE%3D%271101%27+AND+STYLE+NOT+IN+%28%2710%27%2C%2709%27%2C%2704%27%2C%2723%27%2C%2715%27%2C%27+%27%29%29+AND+LAND_ACRES+%3E+0&returnCountOnly=true&f=json",
-   "id": "parta_counts",
-   "verdict": "unavailable",
-   "why": "https://mapservices.pasda.psu.edu/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/parta_counts.json",
-   "ptr": "/releases/12/url",
-   "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/MontgomeryCounty/MapServer/14/query?where=%28LAND_USE%3D%271101%27+AND+STYLE+NOT+IN+%28%2710%27%2C%2709%27%2C%2704%27%2C%2723%27%2C%2715%27%2C%27+%27%29%29+AND+LAND_ACRES+%3E%3D+0.069&returnCountOnly=true&f=json",
-   "id": "parta_counts",
-   "verdict": "unavailable",
-   "why": "https://mapservices.pasda.psu.edu/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/parta_counts.json",
-   "ptr": "/releases/13/url",
-   "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/MontgomeryCounty/MapServer/14/query?where=%28LAND_USE%3D%271101%27+AND+STYLE+NOT+IN+%28%2710%27%2C%2709%27%2C%2704%27%2C%2723%27%2C%2715%27%2C%27+%27%29%29+AND+LAND_ACRES+%3E%3D+0.115&returnCountOnly=true&f=json",
-   "id": "parta_counts",
-   "verdict": "unavailable",
-   "why": "https://mapservices.pasda.psu.edu/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/parta_counts.json",
-   "ptr": "/releases/14/url",
-   "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/MontgomeryCounty/MapServer/14/query?where=LAND_USE%3D%271101%27+AND+STYLE+NOT+IN+%28%2710%27%2C%2709%27%2C%2704%27%2C%2723%27%2C%2715%27%2C%27+%27%29&returnCountOnly=true&f=json",
-   "id": "parta_counts",
-   "verdict": "unavailable",
-   "why": "https://mapservices.pasda.psu.edu/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/rules_register.json",
-   "ptr": "/releases/16/url",
-   "url": "https://apps.hud.gov/pub/chums/cy2024-forward-limits.txt",
-   "id": "rules_register",
-   "verdict": "unavailable",
-   "why": "https://apps.hud.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/rules_register.json",
-   "ptr": "/releases/17/url",
-   "url": "https://apps.hud.gov/pub/chums/cy2025-forward-limits.txt",
-   "id": "rules_register",
-   "verdict": "unavailable",
-   "why": "https://apps.hud.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/rules_register.json",
-   "ptr": "/releases/18/url",
-   "url": "https://apps.hud.gov/pub/chums/cy2026-forward-limits.txt",
-   "id": "rules_register",
-   "verdict": "unavailable",
-   "why": "https://apps.hud.gov/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/terms_hunt.json",
-   "ptr": "/releases/31/url",
-   "url": "https://www.law.cornell.edu/supremecourt/text/18-1150",
-   "id": "terms_hunt",
-   "verdict": "unavailable",
-   "why": "https://www.law.cornell.edu/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
-   "file": "validation/release_archive/terms_hunt.json",
-   "ptr": "/releases/32/url",
-   "url": "https://www.law.cornell.edu/supremecourt/text/499/340",
-   "id": "terms_hunt",
-   "verdict": "unavailable",
-   "why": "https://www.law.cornell.edu/robots.txt: robots unavailable (URLError); try again later"
-  },
-  {
    "file": "validation/release_archive/wv_leg.json",
    "ptr": "/releases/0/url",
    "url": "https://code.wvlegislature.gov/8A-7/",
@@ -9666,6 +8802,10 @@
    "robots_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
    "robots_file": "outputs/provenance_robots/apps.charlottesville.gov_robots.txt"
   },
+  "https://apps.hud.gov": {
+   "robots_sha256": "545db94e2d16ed987e1c2d32c45b6734946d74cda07bd497727c4b8aed62a733",
+   "robots_file": "outputs/provenance_robots/apps.hud.gov_robots.txt"
+  },
   "https://apps.legislature.ky.gov": {
    "robots_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
    "robots_file": "outputs/provenance_robots/apps.legislature.ky.gov_robots.txt"
@@ -9703,8 +8843,7 @@
    "robots_file": "outputs/provenance_robots/atcgtfsdownload.itcurves.us_robots.txt"
   },
   "https://atcog.org": {
-   "robots_sha256": "ccff6574c23fff03322986b502ecd81cc6d2d7a6117bfc83041bc9013f47ff7e",
-   "robots_file": "outputs/provenance_robots/atcog.org_robots.txt"
+   "refused": "https://atcog.org/robots.txt: robots unreadable (HTTP 403)"
   },
   "https://bangormaine.gov": {
    "robots_sha256": "9340481a0af59414fd114f3a9e8048f4ba2b91d3c6ee20dcfec607beed7b3892",
@@ -9719,8 +8858,7 @@
    "robots_file": "outputs/provenance_robots/baytransit.org_robots.txt"
   },
   "https://bcta.com": {
-   "robots_sha256": "d37344ae2c9582e84969296dd791fc6cfdd2357667b065855ae1ee36b24c8dd7",
-   "robots_file": "outputs/provenance_robots/bcta.com_robots.txt"
+   "refused": "https://bcta.com/robots.txt: robots unreadable (HTTP 403)"
   },
   "https://beaumontzip.com": {
    "robots_sha256": "779714a9b6e20d2f39b5db4425562888da12e87cd92436d0cd84c7923ac84c09",
@@ -9741,6 +8879,10 @@
   "https://boisforte.com": {
    "robots_sha256": "49dbcfadbb7849b561966ddd52500acf8e62a1b12c20995dd24510330f7db950",
    "robots_file": "outputs/provenance_robots/boisforte.com_robots.txt"
+  },
+  "https://breezerider.tripsparkhost.com": {
+   "robots_sha256": "b18444c408c3b9db352f8e802921208278c4ce0cbad3eeccd4036945986d9aa7",
+   "robots_file": "outputs/provenance_robots/breezerider.tripsparkhost.com_robots.txt"
   },
   "https://bsoobtransit.org": {
    "robots_sha256": "310ce2aeb593abc055f823524f366069eca38d9c9e4b854d72d3c9f2930e73ef",
@@ -9911,8 +9053,7 @@
    "robots_file": "outputs/provenance_robots/cloud.longviewtexas.gov_robots.txt"
   },
   "https://cms.clmcaa.org": {
-   "robots_sha256": "56c033ca6b34cd16b3b2efee78540086786d9e170934c7c590f6708485287f26",
-   "robots_file": "outputs/provenance_robots/cms.clmcaa.org_robots.txt"
+   "refused": "https://cms.clmcaa.org/robots.txt: robots unreadable (HTTP 403)"
   },
   "https://cnhrpc.org": {
    "robots_sha256": "cfb6ce2a95620cf07f4969941ad02281ea871dc180f2b76ddb6d13081017f5a9",
@@ -10022,6 +9163,10 @@
    "robots_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
    "robots_file": "outputs/provenance_robots/data.peaktransit.com_robots.txt"
   },
+  "https://data.transportation.gov": {
+   "robots_sha256": "f1487db48a65679b607b1fd649ed56adc44f5eb18bb4a2168f96ec35fedcad63",
+   "robots_file": "outputs/provenance_robots/data.transportation.gov_robots.txt"
+  },
   "https://data.trilliumtransit.com": {
    "robots_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
    "robots_file": "outputs/provenance_robots/data.trilliumtransit.com_robots.txt"
@@ -10087,8 +9232,7 @@
    "robots_file": "outputs/provenance_robots/dpw.vi.gov_robots.txt"
   },
   "https://earpdc.org": {
-   "robots_sha256": "be211df2f90ec41a853bbcd6a5f87a267c97ec0b50bb388ea5608bca6a566536",
-   "robots_file": "outputs/provenance_robots/earpdc.org_robots.txt"
+   "refused": "https://earpdc.org/robots.txt: robots unreadable (HTTP 403)"
   },
   "https://earthquake.usgs.gov": {
    "robots_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -10198,6 +9342,10 @@
    "robots_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
    "robots_file": "outputs/provenance_robots/ftis.org_robots.txt"
   },
+  "https://ftp.cdc.gov": {
+   "robots_sha256": "809e99b16b50d12d34452e9f91f5a8658153afb712e3f64f1e0eb86397b2b026",
+   "robots_file": "outputs/provenance_robots/ftp.cdc.gov_robots.txt"
+  },
   "https://fwcitilink.com": {
    "robots_sha256": "3e9bbecea767b5e24c9a75ee43e9d878eb7bd58db2293623ba4b6a81a78d81a3",
    "robots_file": "outputs/provenance_robots/fwcitilink.com_robots.txt"
@@ -10265,6 +9413,10 @@
   "https://gis4u.fresno.gov": {
    "robots_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
    "robots_file": "outputs/provenance_robots/gis4u.fresno.gov_robots.txt"
+  },
+  "https://gismap.augustaga.gov": {
+   "robots_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "robots_file": "outputs/provenance_robots/gismap.augustaga.gov_robots.txt"
   },
   "https://glaciervalleytransit.com": {
    "robots_sha256": "39ed56a382c8a8fe33444e2284a130b8e071b9ef6aebf8d2842b173808bd8067",
@@ -10447,8 +9599,7 @@
    "robots_file": "outputs/provenance_robots/hub-mndot-prod.camsys-apps.com_robots.txt"
   },
   "https://ilcao.org": {
-   "robots_sha256": "487616a6eb6b6f8a0e5af529f2e8d001d4b31a8be8ed91126e9da42e6e65b442",
-   "robots_file": "outputs/provenance_robots/ilcao.org_robots.txt"
+   "refused": "https://ilcao.org/robots.txt: robots unreadable (HTTP 403)"
   },
   "https://img1.wsimg.com": {
    "robots_sha256": "c2e0374d5339c9f3088553493979dc5b1b330eed0cea35bf2728640e58a27475",
@@ -10614,6 +9765,10 @@
    "robots_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
    "robots_file": "outputs/provenance_robots/maps2.dcgis.dc.gov_robots.txt"
   },
+  "https://mapservices.pasda.psu.edu": {
+   "robots_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "robots_file": "outputs/provenance_robots/mapservices.pasda.psu.edu_robots.txt"
+  },
   "https://marintransit.gov": {
    "robots_sha256": "8e8cb58d810473a52cce903be5ffb73d948eef981bbd101cffbf8dc2c02fcf4e",
    "robots_file": "outputs/provenance_robots/marintransit.gov_robots.txt"
@@ -10670,6 +9825,10 @@
    "robots_sha256": "773fb8d35bb9a39d35335ee6db8dc5c912d2aacbfb823152d9c61cd647dd902d",
    "robots_file": "outputs/provenance_robots/mettransit.org_robots.txt"
   },
+  "https://mgaleg.maryland.gov": {
+   "robots_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "robots_file": "outputs/provenance_robots/mgaleg.maryland.gov_robots.txt"
+  },
   "https://miamiaz.gov": {
    "robots_sha256": "73fd70d897d7aa5262b0e32e9d41b8eb35cdbc66ae51d91b60c74caf0424b96b",
    "robots_file": "outputs/provenance_robots/miamiaz.gov_robots.txt"
@@ -10724,6 +9883,10 @@
   "https://mtd.org": {
    "robots_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
    "robots_file": "outputs/provenance_robots/mtd.org_robots.txt"
+  },
+  "https://murfreesborotransit.tripsparkhost.com": {
+   "robots_sha256": "b18444c408c3b9db352f8e802921208278c4ce0cbad3eeccd4036945986d9aa7",
+   "robots_file": "outputs/provenance_robots/murfreesborotransit.tripsparkhost.com_robots.txt"
   },
   "https://muskegon.connexionz.net": {
    "robots_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -10906,8 +10069,7 @@
    "robots_file": "outputs/provenance_robots/pdrta.org_robots.txt"
   },
   "https://piercetransit.org": {
-   "robots_sha256": "370718c6391044f7c305664dd4aa4af1e4c5b769489698adc46d19197a999d4a",
-   "robots_file": "outputs/provenance_robots/piercetransit.org_robots.txt"
+   "refused": "https://piercetransit.org/robots.txt: robots unreadable (HTTP 403)"
   },
   "https://pigeonforge.connexionz.net": {
    "robots_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -11102,8 +10264,7 @@
    "robots_file": "outputs/provenance_robots/ridescpt.com_robots.txt"
   },
   "https://ridesolution.org": {
-   "robots_sha256": "1ce6f7ce53856180148d63428d5eb47a61e03622c5dfee1b689920b4cc05486e",
-   "robots_file": "outputs/provenance_robots/ridesolution.org_robots.txt"
+   "refused": "https://ridesolution.org/robots.txt: robots unreadable (HTTP 403)"
   },
   "https://ridesteuben.com": {
    "robots_sha256": "b0badb1a6e6cf7444fb0e354203aa0f662ade78b49ddc68d3a1b892214f7897a",
@@ -11369,8 +10530,7 @@
    "robots_file": "outputs/provenance_robots/thebus.com_robots.txt"
   },
   "https://thehubsheridan.org": {
-   "robots_sha256": "94da324e0a78a8d5f4b696d163d3178c61b4e24a011f7dc7d7c4325919e23616",
-   "robots_file": "outputs/provenance_robots/thehubsheridan.org_robots.txt"
+   "refused": "https://thehubsheridan.org/robots.txt: robots unreadable (HTTP 403)"
   },
   "https://thrivewestcentral.com": {
    "robots_sha256": "3a125e84a637dc3f5442bb6949fa200056f37db4627b4c2a3addc55bbb89b703",
@@ -11473,6 +10633,10 @@
   "https://wave.connexionz.net": {
    "robots_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
    "robots_file": "outputs/provenance_robots/wave.connexionz.net_robots.txt"
+  },
+  "https://web.s3.wisc.edu": {
+   "robots_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "robots_file": "outputs/provenance_robots/web.s3.wisc.edu_robots.txt"
   },
   "https://webapi.legistar.com": {
    "robots_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -11802,7 +10966,7 @@
    "robots_file": "outputs/provenance_robots/www.cedarcityut.gov_robots.txt"
   },
   "https://www.census.gov": {
-   "robots_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "robots_sha256": "3e644e79e72fc4eb5fd91d3d35f26fee38a05c13ffb9f36918606c1ca08f3871",
    "robots_file": "outputs/provenance_robots/www.census.gov_robots.txt"
   },
   "https://www.centro.org": {
@@ -12304,8 +11468,7 @@
    "robots_file": "outputs/provenance_robots/www.hopesource.us_robots.txt"
   },
   "https://www.hopi-nsn.gov": {
-   "robots_sha256": "a70392788c29550dd518f7b2c78b7b91a819e813f670340f8dc6f6c8c3fed601",
-   "robots_file": "outputs/provenance_robots/www.hopi-nsn.gov_robots.txt"
+   "refused": "https://www.hopi-nsn.gov/robots.txt: robots unreadable (HTTP 403)"
   },
   "https://www.hpca.gov": {
    "robots_sha256": "576d4083c2e0d024abc0fd0f2888043cc3d6bb6d1c11fd0c028ec42509cb7d58",
@@ -12395,8 +11558,7 @@
    "robots_file": "outputs/provenance_robots/www.kartbus.org_robots.txt"
   },
   "https://www.kartsnc.com": {
-   "robots_sha256": "b5f0423f427a605f81f2374fe8a634597de4428506a97efb42d857d0716eddfc",
-   "robots_file": "outputs/provenance_robots/www.kartsnc.com_robots.txt"
+   "refused": "https://www.kartsnc.com/robots.txt: robots unreadable (HTTP 403)"
   },
   "https://www.kauai.gov": {
    "robots_sha256": "d3f8cdb287d1d90ab8c5738a7b99d27b62ad3768225e42a31c2cfb7596748cfc",
@@ -12441,6 +11603,10 @@
   "https://www.lauderdalelakes.org": {
    "robots_sha256": "5b62a1edb7fa94b783cd675a6c9aebb3c155136845b36c14eb49d5e420646311",
    "robots_file": "outputs/provenance_robots/www.lauderdalelakes.org_robots.txt"
+  },
+  "https://www.law.cornell.edu": {
+   "robots_sha256": "730a298f7b888e2a3a1e32dc4fe2270a108bf346873295acc17f3c90685911cf",
+   "robots_file": "outputs/provenance_robots/www.law.cornell.edu_robots.txt"
   },
   "https://www.lawrencecountytransit.com": {
    "robots_sha256": "dc2f08337f914b83104b1cc09a2e273eec7d4003cc6fd7046411db9500c6056f",
@@ -12616,7 +11782,7 @@
    "robots_file": "outputs/provenance_robots/www.mtaflint.org_robots.txt"
   },
   "https://www.mtawv.com": {
-   "robots_sha256": "9311bab30d8b5d05f5fa5563a251b8c96b8470873bb77c62d3d17c146d7acab7",
+   "robots_sha256": "39b63453cb4c3d8b411cb57294ec5ea71c9039cb343db25942f432a51bfd82fc",
    "robots_file": "outputs/provenance_robots/www.mtawv.com_robots.txt"
   },
   "https://www.mtc.gov": {
@@ -12721,10 +11887,6 @@
   "https://www.nps.gov": {
    "robots_sha256": "7fdf9eb41209068c7a8663b838beb34efcf30f31dd709b1643c724554b4e2a8c",
    "robots_file": "outputs/provenance_robots/www.nps.gov_robots.txt"
-  },
-  "https://www.nwcttransit.com": {
-   "robots_sha256": "b4dc42d05d3b0b3c80ee7c06f49b5cfe6d11c942565f64902c3ce31748ecc641",
-   "robots_file": "outputs/provenance_robots/www.nwcttransit.com_robots.txt"
   },
   "https://www.nyc.gov": {
    "robots_sha256": "2bc363ecd41731d45a1e4fbdf6f7cfc7a6a88b746ab35bb36c4e80d36d23995a",
@@ -13045,6 +12207,10 @@
    "robots_sha256": "1803702fe557965caae30b280a5b30adbd7ca10482d287746f694de1e42b80f3",
    "robots_file": "outputs/provenance_robots/www.schuylercountytransit.org_robots.txt"
   },
+  "https://www.sco.wisc.edu": {
+   "robots_sha256": "ec3ac3652af73cd2f3fbac93416ed1c5d0a2866b3061860894b8c762b0b3d102",
+   "robots_file": "outputs/provenance_robots/www.sco.wisc.edu_robots.txt"
+  },
   "https://www.scshelps.org": {
    "robots_sha256": "c9da225e28c9233853786eef651f452f0d0cc2ffe0cefdc5381897d3b16f0295",
    "robots_file": "outputs/provenance_robots/www.scshelps.org_robots.txt"
@@ -13130,8 +12296,7 @@
    "robots_file": "outputs/provenance_robots/www.sportran.org_robots.txt"
   },
   "https://www.srcity.org": {
-   "robots_sha256": "9340481a0af59414fd114f3a9e8048f4ba2b91d3c6ee20dcfec607beed7b3892",
-   "robots_file": "outputs/provenance_robots/www.srcity.org_robots.txt"
+   "refused": "https://www.srcity.org/robots.txt: robots unreadable (HTTP 403)"
   },
   "https://www.srda.org": {
    "robots_sha256": "9340481a0af59414fd114f3a9e8048f4ba2b91d3c6ee20dcfec607beed7b3892",
@@ -13317,6 +12482,10 @@
    "robots_sha256": "07b5eff104be7c2da90394e42313bae2687883e6513be064f380165ad3f7d632",
    "robots_file": "outputs/provenance_robots/www.umt.edu_robots.txt"
   },
+  "https://www.unh.edu": {
+   "robots_sha256": "3ba8b38d002e5f09e2f5dd11579adb1f821110c93f653907752413b377c21476",
+   "robots_file": "outputs/provenance_robots/www.unh.edu_robots.txt"
+  },
   "https://www.ura.org": {
    "robots_sha256": "3e4648c59ecc56c6a718b9e24aa09261d36bb0b7ddad8d24fe26ff3297da4b6c",
    "robots_file": "outputs/provenance_robots/www.ura.org_robots.txt"
@@ -13324,6 +12493,10 @@
   "https://www.usgs.gov": {
    "robots_sha256": "20fea4f9e919c333a73389ce5c419f5f653451423d5116a837d4548f8f0d0c57",
    "robots_file": "outputs/provenance_robots/www.usgs.gov_robots.txt"
+  },
+  "https://www.utrgv.edu": {
+   "robots_sha256": "3bd9fa56d73482bc5b4691f8efcd04de80ec3a7e2d0de0ae044b0cd2faa4f589",
+   "robots_file": "outputs/provenance_robots/www.utrgv.edu_robots.txt"
   },
   "https://www.valleyexpressbus.org": {
    "robots_sha256": "98a51357f3f3742ed4b9f2c9448b7aad9fafc7a05006f640ccd8fde65b70d407",
@@ -13398,7 +12571,8 @@
    "robots_file": "outputs/provenance_robots/www.whiteearth.com_robots.txt"
   },
   "https://www.wichita.gov": {
-   "refused": "https://www.wichita.gov/robots.txt: robots unreadable (HTTP 403)"
+   "robots_sha256": "9340481a0af59414fd114f3a9e8048f4ba2b91d3c6ee20dcfec607beed7b3892",
+   "robots_file": "outputs/provenance_robots/www.wichita.gov_robots.txt"
   },
   "https://www.wichitafallstx.gov": {
    "refused": "https://www.wichitafallstx.gov/robots.txt: robots unreadable (HTTP 403)"

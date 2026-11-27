@@ -153,8 +153,10 @@ test("sources views: every shipped string with a code reads without one once its
 });
 
 test("sources views: the panel shows named records, never the bare code list", () => {
+  // D-443: the panel opens the shared readable view; the records behind it are named there (lib/provenance.ts, recordLabel)
   const src = readFileSync(join(ROOT, "app", "src", "components", "workspace", "Sources.tsx"), "utf8");
-  assert.match(src, /namedCodes\(l\)/);
-  assert.match(src, /used\.map\(recordLabel\)/);
-  assert.doesNotMatch(src, /Codes used/);
+  assert.match(src, /<ProvenanceFor meta=\{meta\}/);
+  const lib = readFileSync(join(ROOT, "app", "lib", "provenance.ts"), "utf8");
+  assert.match(lib, /plainRecord\(recordLabel\(c\)\)/);
+  assert.doesNotMatch(src + lib, /Codes used/);
 });

@@ -19,6 +19,7 @@ import { checkDoc, bodyHtml, docCsvs, docHtml, figuresOf } from "../../../lib/ou
 import { chartImageFor, DOC_KINDS, f5Paths, generate, makeCtx, TRACKED_BILLS, type Bundles, type DocKind, type F5Docs, type OutView } from "../../../lib/outputs/generate.ts";
 import type { Palette } from "../../../lib/outputs/chart.ts";
 import { parseView, type Geo, type PolicyId } from "../../../lib/workspace.ts";
+import { FigureSources } from "../Provenance.tsx";
 import docCss from "../../theme/outputs-doc.css?raw";
 import palette from "../../theme/chart-palette.json";
 import lit from "../../../../knowledge/econ-style/sources.json";
@@ -45,6 +46,18 @@ function savePng(name: string, svg: string) {
     c.toBlob((b) => b && save(name, b), "image/png");
   };
   img.src = url;
+}
+/** The committed bundle each of the document's sources names (lib/outputs PlainReader), for its sources view. */
+const SRC_FILES: Record<string, (g: Geo) => string> = {
+  ws: () => "bundles/pa/workspace.json", hist: () => "bundles/pa/history.json", ans: () => "bundles/pa/answers.json", acc: () => "bundles/accuracy.json",
+  lv: () => "bundles/pa/levers.json", bills: () => "bundles/pa/bills.json", place: (g) => `bundles/pa/${placeFile(g)}`, stplace: () => "bundles/pa/places/state/42.json",
+  fiscal: () => "bundles/pa/fiscal.json", pair: () => "bundles/pa/districts/draws.json",
+};
+/** One line per bundle the document reads, at the first figure it reads there (the run behind it follows from the bundle's keys). */
+function docSourceLines(figs: { src: string; ptr: string }[], g: Geo): string[] {
+  const seen = new Map<string, string>();
+  for (const f of figs) { const file = SRC_FILES[f.src]?.(g); if (file && !seen.has(file)) seen.set(file, `${file}#${f.ptr}`); }
+  return [...seen.values()];
 }
 const placeFile = (g: Geo) => `places/${g.kind === "state" || !g.id ? "state/42" : `${g.kind}/${g.id}`}.json`;
 const slug = (g: Geo) => (g.kind === "state" ? "state" : `${g.kind}-${g.id}`);
@@ -130,6 +143,14 @@ export function OutputsPage() {
         <span className="out-note" data-number-check="pass">Number check passed: {figures} figures, each read from its file and position (hover a number for it in the downloaded HTML).</span>
       </div>
       <div className="out-doc" dangerouslySetInnerHTML={{ __html: bodyHtml(d) }} />
+      <FigureSources label="Show sources for this document" meta={{
+        id: "document", topic: view.policy === "current" ? "baseline" : "bills",
+        title: `${DOC_KINDS.find((k) => k.id === docKind)?.label ?? "Document"}: Pennsylvania, ${slug(view.geo).replace(/-/g, " ")}, ${view.policy === "current" ? "current law" : view.policy.toUpperCase().replace(/^(HB|SB)(\d+)$/, "$1 $2")}`,
+        figure: `${DOC_KINDS.find((k) => k.id === docKind)?.label ?? "Document"} for this area: ${figures} figures, each read from a committed record`,
+        what: "medians and 80% ranges over five years, relative to current law, each checked against its record before the document is shown",
+        lines: docSourceLines(figuresOf(d), view.geo),
+        runIds: [view.policy, "current"].map((k) => (base?.ws as { runs?: Record<string, { run_id: string }> } | undefined)?.runs?.[k]?.run_id).filter((x): x is string => !!x),
+      }} />
     </div>
   );
 }

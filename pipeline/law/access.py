@@ -169,11 +169,14 @@ class Gate:
         self._last[host] = time.monotonic()
 
     def _get(self, url: str, fetch) -> bytes:
-        self._wait(url)
+        self._wait(url)  # waits out the host's own Crawl-delay before every request
         self.last_headers = None
         if fetch is not None:
             return fetch(url)
-        with http.open_url(url, timeout=120, follow_redirects=False) as r:
+        from pipeline import source_access
+        # D-444: this gate waits each host's Crawl-delay itself (_wait), so a long one (Arizona's 120 s) is honoured,
+        # not refused, up to source_access.MAX_HONOURED_CRAWL_DELAY_S
+        with source_access.honour_long_crawl_delay(), http.open_url(url, timeout=120, follow_redirects=False) as r:
             self.last_headers = r.headers
             return r.read()
 

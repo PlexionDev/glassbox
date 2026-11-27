@@ -434,6 +434,11 @@ class Base:
 
     # hazards ------------------------------------------------------------------
     def _flood(self) -> None:
+        from pipeline.withdrawn_inputs import withdrawn_tables
+        if "hazard_flood_county" in withdrawn_tables():  # D-444: flood map withdrawn; flood shares 0, step q4 removes nothing
+            self.flood = {c: {"share": 0.0, "map_coverage": 0.0, "basis": "flood map withdrawn (D-444): its source is refused by the access gate; no flood land counted (assumed)"}
+                          for c in self.block_table["county"].unique().to_list()}
+            return
         fl = {r["geoid"]: r for r in pl.read_parquet(FLOOD).filter(pl.col("geoid").str.starts_with("42")).iter_rows(named=True)}
         land = self.block_table.group_by("county").agg((pl.col("aland_m2") / (M_PER_DEG * M_PER_DEG * (pl.col("lat") * math.pi / 180).cos())).sum().alias("sqdeg"))
         self.flood = {}

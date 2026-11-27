@@ -55,7 +55,7 @@ def archive_urls(root: Path = ROOT) -> list[dict]:
         d = json.loads(Path(f).read_text())
         texts = d.get("texts", {})
         for i, r in enumerate(d.get("releases", [])):
-            if r.get("url"):
+            if r.get("url") and str(r["url"]).startswith(("http://", "https://")):  # fixture labels are not fetched addresses
                 b = r.get("terms_basis")
                 b = texts.get(b, b) if isinstance(b, str) and b.startswith("#") else b
                 out.append({"file": f"validation/release_archive/{name}", "ptr": f"/releases/{i}/url", "url": r["url"], "id": r.get("source_id"), "basis": b})
@@ -168,9 +168,12 @@ def replay(scope: str, preloaded: dict | None = None) -> dict:
     if preloaded:
         preload(preloaded)
     register(items)
+    # the statute texts and the law corpus are fetched at the host's own pace (law Gate._wait; capture
+    # --honour-long-crawl-delay), so their reads honour a long Crawl-delay
+    law_ids = {x["id"] for x in json.loads((ROOT / "pipeline/law/sources.json").read_text())["sources"]}
     rows = []
     for it in items:
-        v, why = verdict(it["url"], long_delay_ok=it["file"] == REGISTER)
+        v, why = verdict(it["url"], long_delay_ok=it["file"] == REGISTER or it.get("id") in law_ids)
         rows.append({**{k: it[k] for k in ("file", "ptr", "url", "id")}, "verdict": v, "why": why, **(classify(it["url"], why) if v == "refused" else {})})
     hosts = {}
     for key, rp in sorted(source_access._ROBOTS.items()):

@@ -1,4 +1,4 @@
-// Hero prototype (docs/HERO-PROTOTYPE.md, app/lib/hero.ts): every figure it shows is read from the committed freeze-3
+// The front door's 3D map (D-437; docs/HERO-PROTOTYPE.md, app/lib/hero.ts): every figure it shows is read from the committed freeze-3
 // outputs, the D-287 note is shown exactly as committed, nothing is drawn where the outputs have no figure, and the
 // hero's own on-screen text has no en or em dashes and no banned words (R19).
 import assert from "node:assert/strict";
@@ -37,10 +37,14 @@ test("the answer card reads the bundle's figures for each bill and economy", () 
   assert.equal(heroAnswer(a, choice("hb2186"), "typical")!.median, "8,248 homes"); // the published figure since D-406 (Westmoreland's flood share; 8,234 from D-363, 8,296 from D-342, 7,153 from D-334, 7,084 from D-292)
 });
 
-test("D-287: the sensitivity note is beside HB 2185 exactly as committed; the ADU bills show their own caveat", () => {
+test("D-287: the sensitivity note is beside HB 2185 as committed, its record code removed on screen; the ADU bills show their own caveat", () => {
   const c = choice("hb2185");
   assert.ok(c.sensitivity_note?.startsWith("Sensitivity (D-287)"));
-  assert.ok(heroAnswer(a, c, "typical")!.caveats.includes(c.sensitivity_note!));
+  const shown = heroAnswer(a, c, "typical")!.caveats.find((x) => x.startsWith("Sensitivity"))!;
+  assert.equal(shown, plain(c.sensitivity_note!));
+  assert.doesNotMatch(shown, /\b[DE]-\d{2,3}\b/);
+  // the note's words are all there: only the code and its brackets go
+  assert.equal(shown.replace(/\W+/g, ""), c.sensitivity_note!.replace(/\(D-287\)/, "").replace(/\W+/g, ""));
   const adu = heroAnswer(a, choice("hb2186"), "typical")!;
   // D-336: the ranges label is the first caveat of every answer, before the bill's own
   assert.equal(adu.caveats.length, a.ranges ? 2 : 1);
@@ -118,7 +122,7 @@ test("geometry: Census 1:500,000 states, counties and districts only (no parcel 
 
 test("hero source: no en or em dashes, no banned words, no parcel layer", () => {
   const dir = join(ROOT, "app", "src", "components", "hero");
-  const files = [...readdirSync(dir).map((f) => join(dir, f)), join(ROOT, "app", "lib", "hero.ts"), join(ROOT, "app", "scripts", "build-hero-bundles.ts"), join(ROOT, "app", "hero-prototype", "index.html")];
+  const files = [...readdirSync(dir).map((f) => join(dir, f)), join(ROOT, "app", "lib", "hero.ts"), join(ROOT, "app", "scripts", "build-hero-bundles.ts"), join(ROOT, "app", "index.html"), join(ROOT, "app", "guided", "index.html")];
   for (const f of files) {
     const s = readFileSync(f, "utf8");
     assert.doesNotMatch(s, /[–—]/, f);
