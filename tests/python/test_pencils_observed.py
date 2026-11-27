@@ -88,6 +88,8 @@ def test_shipped_bundles_hold_the_bounds_and_add_up():
     assert sum(obs("county", c)["buildings"] for c in counties) == st["buildings"]
     import polars as pl
     from pipeline.sealed import read_county_permits
+    if not (ROOT / "data/processed/permits_county_annual.parquet").is_file():  # D-438: say why, never pass silently
+        pytest.skip("needs data/processed/permits_county_annual.parquet (make data); the bundle bounds above were checked, the county sums need the table")
     cp = read_county_permits().filter((pl.col("state_fips") == "42") & pl.col("year").is_between(2021, 2025))
     for g, b, h in cp.group_by("geoid").agg((pl.col("bldgs_2") + pl.col("bldgs_34")).sum(), (pl.col("units_2") + pl.col("units_34")).sum()).iter_rows():
         assert (obs("county", g)["buildings"], obs("county", g)["homes"]) == (b, h), g
