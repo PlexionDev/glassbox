@@ -234,3 +234,15 @@ test("the two unregistered sources stay listed as gaps with the reason they coul
   }
   assert.doesNotMatch(GAPS, /no command recorded|no data versions|no committed run file path/);
 });
+
+test("the front door's map source: plain words in the dialog, the exact path and pointer only under Reproduce this", () => {
+  const c = readFileSync(join(ROOT, "app", "src", "components", "hero", "HeroDialogs.tsx"), "utf8");
+  assert.doesNotMatch(c, /plain\(areas\.source\)|\{areas\.source\}/, "the dialog's paragraph no longer prints the raw source");
+  assert.match(c, /rawSources: areas\?\.source \? \[areas\.source\]/);
+  const raw = "app/public/bundles/pa/districts/draws.json, districts.house.<district>.hb2186 (run fb48d51c9c37)";
+  const v = provenanceView({ ...BASE, title: "t", figure: "f", what: "w", topic: "bills", lines: [], rawSources: [raw] });
+  assert.deepEqual(v.rawSources, [raw]);
+  assert.ok(v.refs.some((r) => r.file === "bundles/pa/districts/draws.json"), "the path becomes a record for the raw view");
+  assert.ok(v.runs.some((r) => r.runId === "fb48d51c9c37"), "and its run resolves");
+  for (const s of visible(v)) assert.ok(!s.includes("draws.json"), `no path in the visible text: ${s}`);
+});

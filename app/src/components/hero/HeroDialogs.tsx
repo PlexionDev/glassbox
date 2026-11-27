@@ -6,6 +6,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { periodLabel, type AnswersFile, type Choice, type Economy } from "../../../lib/answers.ts";
 import { ProvenanceFor } from "../Provenance.tsx";
+import { recordName } from "../../../lib/provenance.ts";
 import { plain, type AreaSet } from "../../../lib/hero.ts";
 import { formatCount } from "../../../lib/stats.ts";
 
@@ -27,6 +28,14 @@ function useDialog(open: boolean, onClose: () => void) {
   return ref;
 }
 
+/** The map's figures in plain words: what they are and the record they are read from, with no file path (D-443). */
+function mapSourceWords(areas: AreaSet, state: string): string {
+  const path = /\b(?:app\/public\/)?((?:bundles|docs\/generated|outputs)\/[\w./-]+\.json)/.exec(areas.source)?.[1];
+  const record = path ? recordName(path.replace(/^outputs\/app-runs\//, "app-runs/")) : "the published run";
+  const level = areas.level === "counties" ? "county" : areas.level === "senate" ? "Senate district" : "House district";
+  return `Each ${level} figure on the map is that area's median over five years, with its 80% range, from ${state}'s published run, read from the record \u201c${record}\u201d.`;
+}
+
 export function HowDialog({ open, onClose, answers, choice, economy, areas, fullHref }: {
   open: boolean; onClose: () => void; answers: AnswersFile | null; choice: Choice | null; economy: Economy; areas: AreaSet | null; fullHref: string;
 }) {
@@ -41,7 +50,7 @@ export function HowDialog({ open, onClose, answers, choice, economy, areas, full
             <h2 id="how-title">How was this made?</h2>
             <p>{plain(choice.description)}</p>
             <h3>Where the map's figures come from</h3>
-            <p>{areas?.source ? plain(areas.source) : "No area figures are drawn for this choice."} {areas?.level !== "counties" && areas?.source ? "District figures share each county's homes out to its districts by population." : ""}</p>
+            <p>{areas?.source ? mapSourceWords(areas, answers.state) : "No area figures are drawn for this choice."} {areas?.level !== "counties" && areas?.source ? "District figures share each county's homes out to its districts by population." : ""} {areas?.source ? "The exact file and position are under Reproduce this, below." : ""}</p>
             {economy !== "typical" && <p>Economy: {economy}. {plain(answers.economy_limits[0] ?? "")}</p>}
             {/* D-443: the calculation, its inputs and sources, the run, the command and a citation, in the shared sources view */}
             <ProvenanceFor headingLevel={3} meta={{
@@ -52,6 +61,7 @@ export function HowDialog({ open, onClose, answers, choice, economy, areas, full
               what: `median and 80% range of added homes likely permitted over five years, ${periodLabel(answers.forecast_years)}, relative to current law, ${economy} economy`,
               lines: [`published run ${run.run_id}`, `bundles/${answers.state_abbr.toLowerCase()}/answers.json#/choices/${answers.choices.indexOf(choice)}/math`],
               runIds: [run.run_id],
+              rawSources: areas?.source ? [areas.source] : undefined,
               steps: choice.math.steps,
               assumptions: choice.assumptions,
             }} />
