@@ -19,8 +19,8 @@ jurisdictions:
     primary_text: {status: unverified, register_id: null, verified_by: null}
   - place: Texas
     measure: SB 15 (2025), lots up to 3,000 sq ft (30 ft wide, 75 ft deep) on unplatted tracts of 5+ acres zoned single-family, in cities over 150,000 in counties over 300,000; effective 2025-09-01
-    primary_text: {status: verified, register_id: TX-SB15-2025, verified_by: null}
-    note: "Variant tx_sb15: new subdivisions only, in listed covered cities (Pennsylvania: Philadelphia, Pittsburgh; New Hampshire: none). The text has no home-size condition (that is Kansas)."
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+    note: "Withdrawn (D-444): the primary text came only from a page the access gate refuses, so the register entry and this variant were withdrawn and the variant is not run. Earlier note: Variant tx_sb15: new subdivisions only, in listed covered cities (Pennsylvania: Philadelphia, Pittsburgh; New Hampshire: none). The text has no home-size condition (that is Kansas)."
   - place: Maine
     measure: LD 1829, P.L. 2025 c. 385, as amended by P.L. 2026 c. 733 (retroactive to 2025-09-24); 5,000 sq ft on sewered lots in growth areas, 10,000 sq ft on sewered lots outside them
     primary_text: {status: verified, register_id: ME-LD1829-2025, verified_by: null}
@@ -31,8 +31,8 @@ jurisdictions:
     note: Register verdict "corrected" (no "HOME Act" title; the cap applies only to homes under 2,500 sq ft). Sewer is applied as a physical limit, not a statutory one.
   - place: Idaho
     measure: S 1352 (2026), Idaho Code 67-6541; lots up to 1,500 sq ft in starter-home subdivisions of 4+ acres, cities over 10,000, plans amended by 2027-02-01
-    primary_text: {status: verified, register_id: ID-S1352-2026, verified_by: null}
-    note: Variant id_s1352, new subdivisions only; the infrastructure carve-outs are not modeled.
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+    note: "Withdrawn (D-444): the primary text came only from a page the access gate refuses, so the register entry and this variant were withdrawn and the variant is not run. Earlier note: Variant id_s1352, new subdivisions only; the infrastructure carve-outs are not modeled."
   - place: Utah
     measure: HB 184 (2026), not enacted (filed 2026-03-06)
     primary_text: {status: unverified, register_id: UT-HB184-2026, verified_by: null}

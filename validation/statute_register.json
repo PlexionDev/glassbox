@@ -752,186 +752,6 @@
    "notes": "Do not use as a statute count. Pew page itself returned 403 to WebFetch."
   },
   {
-   "id": "TX-SB840-2025",
-   "lever": "commercial_by_right",
-   "jurisdiction": "TX",
-   "bill": "SB 840",
-   "act_name": null,
-   "session": "89th Legislature, Regular Session (2025)",
-   "chamber_of_origin": "Senate",
-   "status": "enacted",
-   "chapter_or_public_law": "Acts 2025, 89th Leg., R.S. (chapter number not shown on TLO history page)",
-   "date_signed": "2025-06-20",
-   "effective_date": "2025-09-01",
-   "codified_at": "Tex. Loc. Gov't Code ch. 218 (new); §211.0011; §395.011",
-   "sources": [
-    {
-     "url": "https://capitol.texas.gov/tlodocs/89R/billtext/html/SB00840F.htm",
-     "kind": "enrolled bill text",
-     "retrieved": "2026-10-17",
-     "file": "outputs/statute_texts/TX-SB840-2025.htm",
-     "sha256_raw": "bc4122ace54ed68dc954ce5a6e37e9b9c65ac7ad7d9e5a50a945f22f4de40025",
-     "text_file": "outputs/statute_texts/TX-SB840-2025.txt",
-     "sha256_text": "f376ebfaa8738ac3740207df66091294fdd584b6e09ec243bbc929114c4a1c51",
-     "text_capture": "curl"
-    },
-    {
-     "url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB840",
-     "kind": "bill history",
-     "retrieved": "2026-10-17",
-     "file": "outputs/statute_texts/TX-SB840-2025_history.htm",
-     "sha256_raw": "5fbdd1d15b1ab4fb9f0f1ac31863969777bc48536dcbefa37f1c8f5716f82549",
-     "text_file": "outputs/statute_texts/TX-SB840-2025_history.txt",
-     "sha256_text": "163efaa5dea7c9119a335cd1b08627ad5e83fc2d464eefe101919a52b450fd89",
-     "text_capture": "curl"
-    }
-   ],
-   "claims": [
-    {
-     "claim": "TX SB 840 (2025) allows residential/mixed-use by right on commercial-zoned land",
-     "primary_text_says": "Covered cities must allow multifamily (3+ units) and mixed-use residential (>=65% residential sq ft) in any zoning classification allowing office, commercial, retail, warehouse or mixed use; no rezoning, SUP, CUP, variance or other discretionary approval may be required; compliant projects must be administratively approved.",
-     "quotes": [
-      {
-       "section": "Sec. 218.101(a)",
-       "text": "development in a zoning classification that allows office,"
-      },
-      {
-       "section": "Sec. 218.101(b)",
-       "text": "a municipality may not require the change of a zoning district"
-      },
-      {
-       "section": "Sec. 218.102(b)(1)",
-       "text": "(1) shall administratively approve the permit or other"
-      }
-     ],
-     "verdict": "verified",
-     "correction": null
-    },
-    {
-     "claim": "Which cities/counties",
-     "primary_text_says": "Only municipalities with population >150,000 wholly or partly in a county >300,000. Counties are not regulated.",
-     "quotes": [
-      {
-       "section": "Sec. 218.002",
-       "text": "a municipality with a population greater than 150,000 that is"
-      },
-      {
-       "section": "Sec. 218.002",
-       "text": "wholly or partly located in a county with a population greater than"
-      }
-     ],
-     "verdict": "verified",
-     "correction": null
-    },
-    {
-     "claim": "Density, height, setback, parking thresholds",
-     "primary_text_says": "City may not cap density below the greater of the city's highest residential density or 36 du/acre; height below the greater of the commercial height on the site or 45 ft; setbacks may be no more restrictive than the lesser of commercial setback or 25 ft; max 1 parking space per unit, no structured parking mandate; no FAR limit; no ground-floor commercial mandate outside mixed-use zones.",
-     "quotes": [
-      {
-       "section": "Sec. 218.102(a)(1)(A)(ii)",
-       "text": "(ii) 36 units per acre;"
-      },
-      {
-       "section": "Sec. 218.102(a)(1)(B)(ii)",
-       "text": "(ii) 45 feet; or"
-      },
-      {
-       "section": "Sec. 218.102(a)(1)(C)(ii)",
-       "text": "(ii) 25 feet;"
-      },
-      {
-       "section": "Sec. 218.102(a)(2)(A)",
-       "text": "(A) more than one parking space per dwelling"
-      }
-     ],
-     "verdict": "verified",
-     "correction": null
-    },
-    {
-     "claim": "Exclusions",
-     "primary_text_says": "Does not apply to zones allowing heavy industrial use, land within 1,000 ft of a heavy industrial site, within 3,000 ft of an airport or military base, or clear/accident potential zones. Cities keep STR, water quality, stormwater, building code, utility access, and historic preservation rules.",
-     "quotes": [
-      {
-       "section": "Sec. 218.101(c)(2)(A)",
-       "text": "(A) 1,000 feet of an existing heavy industrial"
-      },
-      {
-       "section": "Sec. 218.101(c)(2)(B)",
-       "text": "(B) 3,000 feet of an airport or military base; or"
-      }
-     ],
-     "verdict": "verified",
-     "correction": null
-    }
-   ],
-   "overall_verdict": "verified",
-   "notes": "No affordability set-aside. Also Subch. C: office/retail/warehouse buildings >=5 years old converted (>=65% residential) are exempt from TIA, added parking, impact fees, and design rules stricter than IBC. Private right of action for housing organizations with fee-shifting; Fifteenth Court of Appeals. Applies to projects initiated on/after 2025-09-01. Signed 2025-06-20 per TLO history; no sunset."
-  },
-  {
-   "id": "ID-S1352-2026",
-   "lever": "lot_size_caps",
-   "jurisdiction": "ID",
-   "bill": "S 1352",
-   "act_name": null,
-   "session": "68th Legislature, Second Regular Session (2026)",
-   "chamber_of_origin": "Senate",
-   "status": "enacted",
-   "chapter_or_public_law": "2026 Idaho Sess. Laws ch. 264",
-   "date_signed": "2026-03-31",
-   "effective_date": "2026-07-01",
-   "codified_at": "Idaho Code sec. 67-6541",
-   "sources": [
-    {
-     "url": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2026/legislation/S1352E1.pdf",
-     "kind": "engrossed (final, as amended) bill text",
-     "retrieved": "2026-10-17",
-     "file": "outputs/statute_texts/ID-S1352-2026.pdf",
-     "sha256_raw": "8a00f4262041406ea1f2212e96a568661d6a99ceb8a751b1338ca0886d54ff0e",
-     "text_file": "outputs/statute_texts/ID-S1352-2026.txt",
-     "sha256_text": "7155baba9224fc022c1135488759643ed1175387dbeb81d74db566faf715107f",
-     "text_capture": "curl"
-    },
-    {
-     "url": "https://legislature.idaho.gov/sessioninfo/2026/legislation/S1352/",
-     "kind": "bill history",
-     "retrieved": "2026-10-17",
-     "file": "outputs/statute_texts/ID-S1352-2026_history.htm",
-     "sha256_raw": "f7cbfa5f70960487c32f5e49a6ba8461bde81691b3b0c78d03cf1d95a54dcbfd",
-     "text_file": "outputs/statute_texts/ID-S1352-2026_history.txt",
-     "sha256_text": "32cce69266cf5c0769a7fc4434e712d2d1f08a5d5f4c1fbd93cac445d8907bd5",
-     "text_capture": "curl"
-    }
-   ],
-   "claims": [
-    {
-     "claim": "minimum lot size / starter homes",
-     "primary_text_says": "Cities >10,000 pop. may not ban 'starter home subdivisions' (>=4 acres, single-family detached on small lots) and by Feb 1, 2027 must amend plans/codes to allow them in residential zones (except historic districts), barring: min lot sizes >1,500 sq ft (unless infrastructure/lot/environmental constraints make it unfeasible), setbacks >15 ft front/rear or >5 ft side, front widths >30 ft for narrow lots, depths >70 ft, and higher fees than other single-family subdivisions. Cities may still condition/deny for inadequate infrastructure. Passed Senate 25-10, House 36-34; signed 3/31/26.",
-     "quotes": [
-      {
-       "section": "67-6541(2)(a)",
-       "text": "(a) Prohibit requiring minimum lot sizes exceeding one thousand five"
-      },
-      {
-       "section": "67-6541(1)",
-       "text": "dential subdivision on at least four (4) acres of land that is designed to"
-      },
-      {
-       "section": "67-6541(4)",
-       "text": "population greater than ten thousand (10,000)."
-      },
-      {
-       "section": "Hist.",
-       "text": "Signed by Governor on 03/31/26"
-      }
-     ],
-     "verdict": "verified",
-     "correction": null
-    }
-   ],
-   "overall_verdict": "verified",
-   "notes": "1,500 sq ft lot cap within starter home subdivisions only (>=4 acres); cities >10,000 pop. only; compliance deadline 2027-02-01; emergency clause, effective 2026-07-01. Broad carve-outs for infrastructure capacity, water/sewer, aquifer recharge, steep slopes."
-  },
-  {
    "id": "KS-SB418-2026",
    "lever": "lot_size_caps",
    "jurisdiction": "KS",
@@ -1136,78 +956,6 @@
    ],
    "overall_verdict": "corrected",
    "notes": "Non-emergency law; effective 2025-09-24 (90 days after adjournment; c. 733 refers to that date for retroactivity). Municipal application deferred to 7/1/2026 or 7/1/2027. LD 2173 (P.L. 2026 c. 733) revised the lot-size rules; model should use the c. 733 version. Exempts lots subject to Title 12 ch. 423-A (shoreland) rules; c. 733 adds Lewiston/Auburn watershed and coastal/flood-zone exceptions."
-  },
-  {
-   "id": "TX-SB15-2025",
-   "lever": "lot_size_caps",
-   "jurisdiction": "TX",
-   "bill": "SB 15",
-   "act_name": null,
-   "session": "89th Legislature, Regular Session (2025)",
-   "chamber_of_origin": "Senate",
-   "status": "enacted",
-   "chapter_or_public_law": null,
-   "date_signed": "2025-06-20",
-   "effective_date": "2025-09-01",
-   "codified_at": "Tex. Loc. Gov't Code ch. 211, subch. D (Secs. 211.051-211.058)",
-   "sources": [
-    {
-     "url": "https://capitol.texas.gov/tlodocs/89R/billtext/html/SB00015F.htm",
-     "kind": "enrolled bill text",
-     "retrieved": "2026-10-17",
-     "file": "outputs/statute_texts/TX-SB15-2025.htm",
-     "sha256_raw": "5e2962595fec4258a1a968fa8ba2bca7ca92053ed23cd67a8d20acb389fee02d",
-     "text_file": "outputs/statute_texts/TX-SB15-2025.txt",
-     "sha256_text": "e7ed2a4cc2f8c0624c5a61f9e0b01bf42668251efeea50164e90dce92072d069",
-     "text_capture": "curl"
-    },
-    {
-     "url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB15",
-     "kind": "bill history",
-     "retrieved": "2026-10-17",
-     "file": "outputs/statute_texts/TX-SB15-2025_history.htm",
-     "sha256_raw": "51ac935403c33a5f3965eda2239917042d5dffbe0893636ebdfab0d5055e8b00",
-     "text_file": "outputs/statute_texts/TX-SB15-2025_history.txt",
-     "sha256_text": "cca09e383acb52da05a7bb3f2002263f4ac914bbbdab958dba6ea05efe9171f8",
-     "text_capture": "curl"
-    }
-   ],
-   "claims": [
-    {
-     "claim": "3,000 sq ft in large new subdivisions",
-     "primary_text_says": "In covered cities, a city may not require a residential lot larger than 3,000 sq ft, wider than 30 ft, or deeper than 75 ft, nor a density ratio that blocks a single-family home on a 3,000 sq ft lot. Applies only to unplatted tracts of 5 acres or more to be platted in single-family zones, in cities >150,000 pop. wholly/partly in a county >300,000. 'Small lots' (<=4,000 sq ft) also get caps: setbacks max 15 ft front/10 ft rear/5 ft side; no covered parking, max 1 space/unit; open space/permeable surface max 30%; must allow 3 stories; no max bulk or wall articulation. Exclusions near airports/military bases/a law-enforcement training center. Private right of action incl. housing organizations, mandatory attorney fees.",
-     "quotes": [
-      {
-       "section": "Sec. 211.054(1)(A)",
-       "text": "(A) larger than 3,000 square feet;"
-      },
-      {
-       "section": "Sec. 211.054(1)(C)",
-       "text": "(C) deeper than 75 feet; or"
-      },
-      {
-       "section": "Sec. 211.052(a)(1)(A)",
-       "text": "(A) has a population of more than 150,000; and"
-      },
-      {
-       "section": "Sec. 211.052(a)(2)(B)",
-       "text": "(B) is five acres or more; and"
-      },
-      {
-       "section": "Sec. 211.055(a)(5)",
-       "text": "(5) more than 30 percent open space or permeable"
-      },
-      {
-       "section": "SECTION 2",
-       "text": "SECTION 2. This Act takes effect September 1, 2025."
-      }
-     ],
-     "verdict": "verified",
-     "correction": null
-    }
-   ],
-   "overall_verdict": "verified",
-   "notes": "Scope: cities >150,000 pop. wholly/partly in a county >300,000 pop.; only new tracts >=5 acres, unplatted, zoned single-family. Width cap 30 ft, depth cap 75 ft. Small-lot (<=4,000 sq ft) setback cap 15 ft front/10 ft rear/5 ft side; open space/permeable max 30% (aquifer recharge zone exception); 1 parking space/unit max. HOA/deed restrictions unaffected. Session-law chapter number not retrieved (statutes.capitol.texas.gov is a JS app; no curl text). Signed 06/20/2025 per TLO history."
   },
   {
    "id": "UT-HB184-2026",
@@ -1664,79 +1412,6 @@
    "notes": "Mandatory only for subject jurisdictions (approx. the large Front Range cities); other municipalities may opt in. Practical effect not until local code adoption by 2027-12-01. Signed date/chapter number from leg.colorado.gov page via WebFetch (approval date on the signed PDF is handwritten and OCR-illegible). Section sunsets 2037-07-01. Locator note: Bill is HB25-1273 (not HB24-1152, which is ADUs). Mandate limited to large municipalities (>=100k pop. with accredited fire service), 5 stories, compliance deadline 2027-12-01, sunset 2037-07-01."
   },
   {
-   "id": "ID-H0706-2026",
-   "lever": "single_stair",
-   "jurisdiction": "ID",
-   "bill": "H 706 (H0706)",
-   "act_name": null,
-   "session": "68th Legislature, Second Regular Session (2026)",
-   "chamber_of_origin": "House",
-   "status": "enacted",
-   "chapter_or_public_law": "2026 Idaho Sess. Laws ch. 320",
-   "date_signed": "2026-04-10",
-   "effective_date": "2026-07-01",
-   "codified_at": "Idaho Code § 39-4109C (and amends § 39-4116)",
-   "sources": [
-    {
-     "url": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2026/legislation/H0706.pdf",
-     "kind": "bill text (as introduced; history shows no amendments adopted)",
-     "retrieved": "2026-10-17",
-     "file": "outputs/statute_texts/ID-H0706-2026.pdf",
-     "sha256_raw": "a063db6b712c8e0143f29eb0ae16c2e2e973c3ba489c612e04a76bcb90a56190",
-     "text_file": "outputs/statute_texts/ID-H0706-2026.txt",
-     "sha256_text": "cb40137873a32cd72cf782be9305091c5d3ad4bb9328b4b78114788ddd5648ee",
-     "text_capture": "curl"
-    },
-    {
-     "url": "https://legislature.idaho.gov/sessioninfo/2026/legislation/H0706/",
-     "kind": "bill history",
-     "retrieved": "2026-10-17",
-     "file": "outputs/statute_texts/ID-H0706-2026_history.htm",
-     "sha256_raw": "a99154122d4f8992f3863db56f9428d5a195b0ae3fa2eb4bac409763081e0319",
-     "text_file": "outputs/statute_texts/ID-H0706-2026_history.txt",
-     "sha256_text": "b1de5d68cd402275d549892be78d5a9734b2383f0d8701d9dd22b969c0a0dc1c",
-     "text_capture": "curl"
-    }
-   ],
-   "claims": [
-    {
-     "claim": "ID HB 706 (2026)",
-     "primary_text_says": "Passed House 63-7, Senate 18-17; signed 2026-04-10; Session Law ch. 320; effective 2026-07-01 (emergency clause). New Idaho Code 39-4109C: local governments MAY allow R-2 apartment buildings with one stairway if: max 6 stories above grade plane without occupiable roof (or 5 with occupiable roof) and max 1 basement level; max 4 dwelling units per floor and max 6,000 sq ft gross per story; Type I-V construction; NFPA 13 sprinklers throughout; 2-hour stair/elevator shaft; 48-in min stair width; 1-hour corridors; max 20 ft unit door to stair; max 125 ft travel; max 2 single-exit buildings/areas per lot; sign 'THIS BUILDING CONTAINS ONLY ONE STAIR'; fire alarm/smoke detection; other items (a)-(u).",
-     "quotes": [
-      {
-       "section": "Idaho Code 39-4109C(1)",
-       "text": "provision of law to the contrary, local governments may allow residential"
-      },
-      {
-       "section": "Idaho Code 39-4109C(1)(a)",
-       "text": "(a) The building has no more than six (6) stories above grade plane"
-      },
-      {
-       "section": "Idaho Code 39-4109C(1)(b)",
-       "text": "(b) The building has no more than four (4) dwelling units on any floor"
-      },
-      {
-       "section": "Idaho Code 39-4109C(1)(b)",
-       "text": "with a maximum gross floor area not exceeding six thousand (6,000)"
-      },
-      {
-       "section": "H0706 Sec. 3",
-       "text": "July 1, 2026."
-      },
-      {
-       "section": "Bill history",
-       "text": "Session Law Chapter 320"
-      }
-     ],
-     "verdict": "verified",
-     "correction": null,
-     "clarification": "Local option: local governments 'may allow' single-stair buildings; not a mandate."
-    }
-   ],
-   "overall_verdict": "verified",
-   "notes": "Local option ('may allow'), not mandate. 6 stories (5 with occupiable roof), 4 units/floor, 6,000 sq ft per story, sprinklered. Text file is the introduced print; the status page lists no adopted amendments, so introduced = enacted text (enrolled/session-law PDF not separately retrieved)."
-  },
-  {
    "id": "MT-SB213-2025",
    "lever": "single_stair",
    "jurisdiction": "MT",
@@ -1967,75 +1642,6 @@
    "notes": "Local option, not statewide mandate: effective in a locality only upon local adoption by resolution/ordinance (Pew/Stateline report the four most populous TN cities adopted). Max 6 stories (statute lead-in says 'less than six'), 4 units/floor, 20 ft to stair, 125 ft travel. Same act also bars utilities from charging offsite improvements where line is adjacent (TCA 7-82-709) - unrelated lever."
   },
   {
-   "id": "TX-SB2835-2025",
-   "lever": "single_stair",
-   "jurisdiction": "TX",
-   "bill": "SB 2835 (companion HB 5148)",
-   "act_name": null,
-   "session": "89th Legislature, Regular Session (2025)",
-   "chamber_of_origin": "Senate",
-   "status": "enacted",
-   "chapter_or_public_law": "Acts 2025, 89th Leg., R.S. (chapter number not retrieved)",
-   "date_signed": null,
-   "effective_date": "2025-09-01",
-   "codified_at": "Tex. Loc. Gov't Code § 214.301 (ch. 214, subch. I)",
-   "sources": [
-    {
-     "url": "https://capitol.texas.gov/tlodocs/89R/billtext/html/SB02835F.htm",
-     "kind": "enrolled bill text",
-     "retrieved": "2026-10-17",
-     "file": "outputs/statute_texts/TX-SB2835-2025.htm",
-     "sha256_raw": "c26a9f040484e30f4baee600314e1b75c8836cb9a48f6ca48b02a0b978ad8143",
-     "text_file": "outputs/statute_texts/TX-SB2835-2025.txt",
-     "sha256_text": "726ebef0058cabb8bbe06c2bc92b04039085f1285620721d1e197018f7b51717",
-     "text_capture": "curl"
-    },
-    {
-     "url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB2835",
-     "kind": "bill history",
-     "retrieved": "2026-10-17",
-     "file": "outputs/statute_texts/TX-SB2835-2025_history.htm",
-     "sha256_raw": "d4eb6b1af8c36e9725fc154d734a05dcbfd584ba0a98a736799c5581c47fc9e1",
-     "text_file": "outputs/statute_texts/TX-SB2835-2025_history.txt",
-     "sha256_text": "b794c4038069e4bf35af817e3b12b6acbc3e84e7ebd5574757fe5dce81c5fbd2",
-     "text_capture": "curl"
-    }
-   ],
-   "claims": [
-    {
-     "claim": "TX (2025) single-stair law",
-     "primary_text_says": "SB 2835 became law without the Governor's signature (filed 2025-06-20), effective 2025-09-01. Adds Loc. Gov't Code 214.301: a municipality MAY authorize an apartment building to have a single stairway only if: max 6 stories above grade plane and not a high-rise; max 4 dwelling units per floor; sprinklers in interior exit stairways per NFPA 13; 2-hour rated stair enclosure with no elevator opening; 1-hour rated corridor; max 20 ft from unit door to stair; max 125 ft exit access travel; no discharge through other occupancy; egress court limits; emergency escape openings; no stair receptacles; smoke/fire detection with occupant notification. No floor-area cap in text.",
-     "quotes": [
-      {
-       "section": "Loc. Gov't Code 214.301(b)",
-       "text": "A municipality may authorize an apartment building to"
-      },
-      {
-       "section": "Loc. Gov't Code 214.301(b)(1)",
-       "text": "does not have more than six stories above grade"
-      },
-      {
-       "section": "Loc. Gov't Code 214.301(b)(2)",
-       "text": "does not have more than four dwelling units on any"
-      },
-      {
-       "section": "SB 2835, Sec. 2",
-       "text": "This Act takes effect September 1, 2025."
-      },
-      {
-       "section": "Bill history",
-       "text": "Filed without the Governor's signature"
-      }
-     ],
-     "verdict": "verified",
-     "correction": null,
-     "clarification": "Local option: a municipality 'may authorize' single-stair buildings; counties not covered; not statewide."
-    }
-   ],
-   "overall_verdict": "verified",
-   "notes": "Permissive/local option only; applies to municipalities (not counties). 6 stories, 4 units/floor; Pew's 'limits on square footage' is not in the statutory text (no floor-area cap). Session-law chapter number not retrieved. Locator note: Bill is SB 2835 (not SB 2347). Local option (municipality 'may authorize'), not a statewide mandate; became law without signature."
-  },
-  {
    "id": "US-PL119-101-2026-SEC102",
    "lever": "single_stair",
    "jurisdiction": "US",
@@ -2080,67 +1686,6 @@
    ],
    "overall_verdict": "verified",
    "notes": "Same public law as US-PL119-101-2026 (manufactured/modular). Guidelines due about 18 months after 2026-07-11; non-binding; no preemption of state or local codes."
-  },
-  {
-   "id": "ID-H800-2026",
-   "lever": "manufactured_modular",
-   "jurisdiction": "ID",
-   "bill": "H 800",
-   "act_name": null,
-   "session": "68th Legislature, Second Regular Session (2026)",
-   "chamber_of_origin": "House",
-   "status": "enacted",
-   "chapter_or_public_law": "2026 Idaho Sess. Laws ch. 171",
-   "date_signed": "2026-03-26",
-   "effective_date": "2026-07-01",
-   "codified_at": "Idaho Code §§ 39-4105(8), 67-6509A",
-   "sources": [
-    {
-     "url": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2026/legislation/H0800.pdf",
-     "kind": "enrolled bill text",
-     "retrieved": "2026-10-17",
-     "file": "outputs/statute_texts/ID-H800-2026.pdf",
-     "sha256_raw": "9c1ddbcbd84585ec785d40b2dc20b8406acb1bf79e8f68f5fb7af2fa61638372",
-     "text_file": "outputs/statute_texts/ID-H800-2026.txt",
-     "sha256_text": "6284a7992ad322b255374f2bbad83af5fc83da00500d16773b78f0715da8ad34",
-     "text_capture": "curl"
-    },
-    {
-     "url": "https://legislature.idaho.gov/sessioninfo/2026/legislation/H0800/",
-     "kind": "bill history",
-     "retrieved": "2026-10-17",
-     "file": "outputs/statute_texts/ID-H800-2026_history.htm",
-     "sha256_raw": "5e41ca23a89f1d8440aff635efa7871681bae041cd8904558eaff2687584a2a5",
-     "text_file": "outputs/statute_texts/ID-H800-2026_history.txt",
-     "sha256_text": "6e24065129e8721a87d00cd655b2ed4088f8f653d857e117f880083d5f30628a",
-     "text_capture": "curl"
-    }
-   ],
-   "claims": [
-    {
-     "claim": "ID HB 800 (2026): manufactured housing allowed where single-family is",
-     "primary_text_says": "Idaho Code 67-6509A already required local plans to allow manufactured homes on all land zoned single-family, except historic districts. H 800 does four things: (1) single-dwelling-unit homes may be sited on lots where single-family dwellings are allowed; (2) multidwelling-unit homes are limited to areas where multifamily is allowed; (3) the optional local minimum size drops from 1,000 sq ft to 400 sq ft (single-section) or 800 sq ft (multisection); (4) local standards must be clear and objective. Localities may still impose placement standards on foundation, roof pitch (up to 3:12), siding, and garage parity.",
-     "quotes": [
-      {
-       "section": "§ 67-6509A(1)",
-       "text": "a single dwelling unit may be sited on lots where"
-      },
-      {
-       "section": "§ 67-6509A(4)(a)",
-       "text": "at least four hundred (400) square feet for a single"
-      },
-      {
-       "section": "Bill history",
-       "text": "Reported Signed by Governor on March 26, 2026"
-      }
-     ],
-     "verdict": "verified",
-     "clarification": "The single-family siting mandate already existed. H 800 lowers the minimum-size standards, adds multidwelling HUD-code homes (multifamily zones only), and requires clear and objective standards. Design standards are still allowed.",
-     "correction": null
-    }
-   ],
-   "overall_verdict": "verified",
-   "notes": "Extracted PDF text cannot show strike/underline markup. The struck items ('1,000 sq ft', 'shall be') were inferred from context and the Statement of Purpose. It is unconfirmed whether 'built on a permanent chassis' in 39-4105(8) was struck. Historic districts are exempt and restrictive covenants are preserved."
   },
   {
    "id": "NH-RSA674-32",
@@ -4009,5 +3554,17 @@
    "overall_verdict": "not enacted",
    "notes": "PN 3373 is the current printer's number (PN 2842 introduced; PN 3173 committee amendments; PN 3373 floor amendments, adding 'one ADU per lot or parcel' and the 30-day short-term rental option). Status: passed the House 139-62 on 2026-06-01; referred to Senate Urban Affairs and Housing on 2026-06-05; no later action as of 2026-10-18. Encoded in bills/rules/hb2186.yaml and bills/definitions/hb2186.json (D-175). Coverage decided by Paul on 2026-10-18: Philadelphia and Pittsburgh covered; both ADU bills headlined on all ADU types."
   }
- ]
+ ],
+ "withdrawn": {
+  "decision": "D-444",
+  "entries": [
+   "ID-H0706-2026",
+   "ID-H800-2026",
+   "ID-S1352-2026",
+   "TX-SB15-2025",
+   "TX-SB2835-2025",
+   "TX-SB840-2025"
+  ],
+  "why": "Their only texts were captured with curl from pages the access gate refuses (Texas capitol.texas.gov /tlodocs/ and /BillLookup/, disallowed by its robots rules; Idaho legislature.idaho.gov, limited under the AI-agent rule when the law corpus read it). No allowed official host carries the same text (Texas Legislative Reference Library: refused by the AI-agent rule), so the entries, their local copies and the variants built on them are withdrawn (validation/provenance_access_replay.json)."
+ }
 }

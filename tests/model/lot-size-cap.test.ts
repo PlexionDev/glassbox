@@ -2,6 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { isWithdrawn, WITHDRAWN_VARIANTS } from "../../cli/withdrawn-variants.ts";
 import { LOT_SIZE_CAP_VARIANTS, ramp, runLotSizeCap, splitShareId, type CountyContext, type Draws, type LotSizeCapVariant } from "../../model/index.ts";
 
 const D = 4;
@@ -102,7 +103,11 @@ test("the Kansas size condition only lowers the subdivision channel", () => {
 test("variants encode the statute register's verified or corrected facts only (UT HB 184 not encoded)", () => {
   const reg = JSON.parse(readFileSync("validation/statute_register.json", "utf8")) as { statutes: { id: string; overall_verdict: string }[] };
   const verdict = new Map(reg.statutes.map((s) => [s.id, s.overall_verdict]));
-  for (const v of Object.values(LOT_SIZE_CAP_VARIANTS)) for (const id of v.register) assert.ok(["verified", "corrected"].includes(verdict.get(id)!), id);
+  // D-444: a withdrawn variant's register entry is gone (its text came from a refused page) and the variant is not run
+  for (const [k, v] of Object.entries(LOT_SIZE_CAP_VARIANTS)) for (const id of v.register) {
+    if (isWithdrawn("lot-size-cap", k)) assert.ok(!verdict.has(id) && WITHDRAWN_VARIANTS["lot-size-cap"]!.register.includes(id), id);
+    else assert.ok(["verified", "corrected"].includes(verdict.get(id)!), id);
+  }
   assert.ok(!Object.values(LOT_SIZE_CAP_VARIANTS).some((v) => v.register.includes("UT-HB184-2026")));
   const me = LOT_SIZE_CAP_VARIANTS.me_ld1829;
   assert.deepEqual(me.split.map((t) => [t.capSqft, t.coverage]), [[5000, "sewered_growth"], [10000, "sewered_outside_growth"]]); // P.L. 2026 c. 733

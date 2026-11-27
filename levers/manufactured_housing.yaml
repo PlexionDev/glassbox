@@ -27,8 +27,8 @@ jurisdictions:
     note: Register verdict "corrected" (scope limited to homes converted to real property, under 5 years old at occupancy, on individual lots; historic districts carved out). Variant va_hb655 uses the corrected scope; design standards only if uniform (no add-on).
   - place: Idaho
     measure: H 800 (2026, Sess. Laws ch. 171), Idaho Code 67-6509A
-    primary_text: {status: verified, register_id: ID-H800-2026, verified_by: null}
-    note: "Variant id_h800 is Idaho Code 67-6509A as amended by H 800, run as a what-if: its single-family siting rule predates H 800; what H 800 changed (minimum sizes down to 400 / 800 sq ft, multidwelling homes in multifamily zones, clear and objective standards) is not modeled. Local placement standards enter as a cost add-on."
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+    note: "Withdrawn (D-444): the primary text came only from a page the access gate refuses, so the register entry and this variant were withdrawn and the variant is not run. Earlier note: Variant id_h800 is Idaho Code 67-6509A as amended by H 800, run as a what-if: its single-family siting rule predates H 800; what H 800 changed (minimum sizes down to 400 / 800 sq ft, multidwelling homes in multifamily zones, clear and objective standards) is not modeled. Local placement standards enter as a cost add-on."
 mechanisms:
   - mechanism: M1
     change: >-

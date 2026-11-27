@@ -527,7 +527,9 @@ function limitsBlocks(c: Ctx): Block[] {
   const items: Seg[][] = [];
   if (c.choice) c.choice.limits.forEach((_, j) => items.push([c.r.q("ans", `/choices/${c.ci}/limits/${j}`)]));
   c.b.ans.limits.forEach((_, j) => items.push([c.r.q("ans", `/limits/${j}`)]));
-  if (c.district) items.push(["District figures: each county's simulated homes are split over its district parts by where homes were built, as in the published district results; district ranges are a share of county ranges."]);
+  if (c.district) items.push([c.v.policy === "tod"
+    ? "District figures: each county's simulated transit homes are split over its district parts by the homes near major stops, the same basis as the funnel, so a district with no station area gets none; district ranges are a share of county ranges."
+    : "District figures: each county's simulated homes are split over its district parts by where homes were built, as in the published district results; district ranges are a share of county ranges."]);
   if (c.v.geo.kind !== "state") items.push(["Confidence is graded for the statewide result; this area's figure is a share of it."]);
   return [h2("Limits"), { b: "list", items }];
 }

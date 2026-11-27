@@ -756,8 +756,8 @@
   {
    "id": "official_current",
    "path": "outputs/levers/official_current/run_42.json",
-   "run_id": "066fb9734cad",
-   "sha256": "97f8bb672ef5f491d425f6eb302ee77a75f9c34d01ad2f79ac67ebd7ee5d05a8",
+   "run_id": "893fd8d78e32",
+   "sha256": "f361aaa54d0460e4d8b9740ad97718da84029ede0d6d4a2fa7f0222619966b60",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical"
   },
   {
@@ -1638,57 +1638,57 @@
   {
    "id": "tod_r25",
    "path": "outputs/levers/tod_r25/run_42.json",
-   "run_id": "dd32d04d79c6",
-   "sha256": "0830a08f6bfd771180689506e8a459a7e82909af5366f97e0565a6c8a5ef03b0",
+   "run_id": "2b5e0ee54190",
+   "sha256": "897e874f7edae0dd9f7c4d082c1e5ecb4de9a99582501591677a1ef95bad6012",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set tod_radius_miles=0.25"
   },
   {
    "id": "tod_r75",
    "path": "outputs/levers/tod_r75/run_42.json",
-   "run_id": "aeee3e0b7c63",
-   "sha256": "e23b4910400dd972e861d24cc3df599e3cb171e51e00d12abe3c0652a177eb86",
+   "run_id": "a8a78139ace3",
+   "sha256": "5597c1041b3e477a8aa3fb729d3bcf05391462abe91592905f055f9c7a1dd7a3",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set tod_radius_miles=0.75"
   },
   {
    "id": "tod_r35",
    "path": "outputs/levers/tod_r35/run_42.json",
-   "run_id": "7e3d460ff022",
-   "sha256": "8fb29ed318c02fb95abe2edb2d482f05c17ade6c7b9b88bf2d86940de4d5efd1",
+   "run_id": "f13aa176ee9a",
+   "sha256": "9e6b6b7316daea5b2ec4e4fd7ab15c29bc7921f8658f90036f178b62052c6880",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set tod_radius_miles=0.35"
   },
   {
    "id": "tod_r65",
    "path": "outputs/levers/tod_r65/run_42.json",
-   "run_id": "7b87952c40b3",
-   "sha256": "ce1a7d7763192a5bd549a21026aa080cd1f3eda485baff6a36c55151e87430a7",
+   "run_id": "99e51952bf32",
+   "sha256": "686df8ceeb6cf35537360c9cf67c607c62b0abef08c6f387c60a9cd864562cfc",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set tod_radius_miles=0.65"
   },
   {
    "id": "f5_tod_stops_rail",
    "path": "outputs/levers/f5_tod_stops_rail/run_42.json",
-   "run_id": "c07e0e3188de",
-   "sha256": "7dbb65a7a3f34f2143bebd349a53bf7305332a9ffb5e8a9b9f8e294f77fb5e7f",
+   "run_id": "f7b45d35d170",
+   "sha256": "7e9af1441fe7b6be65b2802dad9a6328f751db280c2748d4d71cb35159dea272",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --tod-stops rail"
   },
   {
    "id": "f5_tod_stops_10",
    "path": "outputs/levers/f5_tod_stops_10/run_42.json",
-   "run_id": "c8a2207829ba",
-   "sha256": "647c6579342003ddc4c367472b97f885aa98085493ad2b0cd19dcd70eb6d5a52",
+   "run_id": "0634408aa239",
+   "sha256": "5e3f805cc365857a496745c89ad9f6e49df32724532569d9bbbfd44b4a4da8c8",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --tod-stops 10"
   },
   {
    "id": "f5_tod_stops_20",
    "path": "outputs/levers/f5_tod_stops_20/run_42.json",
-   "run_id": "c1a871f295d4",
-   "sha256": "6d18adbc12a085c58e8c90058925f71a3f4d91eac330e909b940f6f64b9399c4",
+   "run_id": "5798c376d385",
+   "sha256": "2ea036d28575bca401999531cfd29da29ea829636deb9fdade1eb299f8c68fd5",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --tod-stops 20"
   },
   {
    "id": "f5_tod_stops_30",
    "path": "outputs/levers/f5_tod_stops_30/run_42.json",
-   "run_id": "e851e40db4b4",
-   "sha256": "dfa42680db4b1c259a68f839d78e8d0fb1e9e9e38d20864a516cabf18cd59423",
+   "run_id": "19a7d0f62a72",
+   "sha256": "6fc00a3a440133ac7da7150cc472fa36433aacb03f3feb795438b0a0b70cb9bc",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --tod-stops 30"
   },
   {
@@ -1797,7 +1797,7 @@
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set fee_baseline_per_unit_usd=87500"
   }
  ],
- "funnel_index_sha256": "11d10f87621b37c834c81f0d1e4a50c889b26c63c294db98816503e823f5779a",
+ "funnel_index_sha256": "c77b6cdbbec40e90ef1512536de9be6aacff3a37d568f1e7b123dc66e11caf9c",
  "law": {
   "reach": {
    "path": "validation/lenses/law/reach.json",
@@ -1825,5 +1825,5 @@
  "areas": 2893,
  "results": 263553,
  "files": 2894,
- "bytes": 126544288
+ "bytes": 126422040
 }

@@ -15,7 +15,8 @@ summary: >-
 jurisdictions:
   - place: Texas
     measure: SB 840 (2025), by right in cities over 150,000 in counties over 300,000; no set-aside; cities may require at most 1 parking space per home
-    primary_text: {status: verified, register_id: TX-SB840-2025, verified_by: null}
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+    note: "Withdrawn (D-444): the primary text came only from a page the access gate refuses, so the register entry and this variant were withdrawn and the variant is not run."
   - place: Florida
     measure: Live Local Act, SB 102 (2023); 40% of homes affordable (≤ 120% AMI) for 30 years; administrative approval
     primary_text: {status: verified, register_id: FL-SB102-2023, verified_by: null}

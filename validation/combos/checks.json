@@ -3,9 +3,9 @@
  "built_with": "node app/scripts/combo-runs.ts --data-dir data/processed && node app/scripts/build-combos.ts (make bill-combos)",
  "runs": {
   "current": {
-   "run_id": "066fb9734cad",
+   "run_id": "893fd8d78e32",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical",
-   "sha256": "97f8bb672ef5f491d425f6eb302ee77a75f9c34d01ad2f79ac67ebd7ee5d05a8",
+   "sha256": "f361aaa54d0460e4d8b9740ad97718da84029ede0d6d4a2fa7f0222619966b60",
    "lever_official_run": "official_current"
   },
   "hb2186": {
@@ -30,10 +30,10 @@
  "flag_off_identical": {
   "current": {
    "identical": true,
-   "run_id": "066fb9734cad",
-   "official_run_id": "066fb9734cad",
-   "sha256": "97f8bb672ef5f491d425f6eb302ee77a75f9c34d01ad2f79ac67ebd7ee5d05a8",
-   "lever_grid_sha256": "97f8bb672ef5f491d425f6eb302ee77a75f9c34d01ad2f79ac67ebd7ee5d05a8",
+   "run_id": "893fd8d78e32",
+   "official_run_id": "893fd8d78e32",
+   "sha256": "f361aaa54d0460e4d8b9740ad97718da84029ede0d6d4a2fa7f0222619966b60",
+   "lever_grid_sha256": "f361aaa54d0460e4d8b9740ad97718da84029ede0d6d4a2fa7f0222619966b60",
    "equals_lever_grid_file": true
   },
   "hb2186": {
@@ -246,7 +246,7 @@
    "hb2185_middle_alone": 1.1237207365683171e-15
   }
  },
- "results_sha256": "d6ac1d5cf68457770f540ca0a75d3bdd2e8130800e4708ead0395bbac66eaca7",
+ "results_sha256": "36a269d88a5cb6c45f3fee4868a2dbf4938e2fbed0c2d8e390a6b22bbdf2e0d8",
  "combinations": [
   {
    "id": "hb2186+sb1346",

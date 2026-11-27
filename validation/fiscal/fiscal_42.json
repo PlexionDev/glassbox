@@ -14317,7 +14317,7 @@
     },
     "label": "shared from the county by the district's share of added homes",
     "medians_note": "District medians do not add up to the county median: each draw splits the county's homes among its districts at random, so the parts add up draw by draw, but the middle of each part is not the middle of the whole.",
-    "sha256": "9dcb18b1ff5fe27afec92d419a6b7ab098d741cba67d3555a291ab784871dd1a"
+    "sha256": "5b6b1267742e62fd186f0f177e7f74625d365cbf19f33cfcdbe6c39585b82aae"
    },
    "fee_treatment": "documented",
    "home_mix": {
@@ -27298,7 +27298,7 @@
     },
     "label": "shared from the county by the district's share of added homes",
     "medians_note": "District medians do not add up to the county median: each draw splits the county's homes among its districts at random, so the parts add up draw by draw, but the middle of each part is not the middle of the whole.",
-    "sha256": "f6311108b77cf8fd39dc3171526ca43629c9f920018bdf3b2f4b63341dc124ff"
+    "sha256": "741c18a59b1607e204f9ec1cdcdefa26bc0c414c481edc238ddb686bcf7b096a"
    },
    "fee_treatment": "documented",
    "home_mix": {
@@ -40219,7 +40219,7 @@
     },
     "label": "shared from the county by the district's share of added homes",
     "medians_note": "District medians do not add up to the county median: each draw splits the county's homes among its districts at random, so the parts add up draw by draw, but the middle of each part is not the middle of the whole.",
-    "sha256": "410d292c4323d6403faad1e09fa3db9718605415b1ad7542708ce0260a7221c7"
+    "sha256": "059d3b25ecce18d468493dca9799c881964c48d06bbdfdbb52315c6540caea61"
    },
    "fee_benchmark": {
     "after": 25000.0,
@@ -53217,7 +53217,7 @@
     },
     "label": "shared from the county by the district's share of added homes",
     "medians_note": "District medians do not add up to the county median: each draw splits the county's homes among its districts at random, so the parts add up draw by draw, but the middle of each part is not the middle of the whole.",
-    "sha256": "af6ae5e064324f6954094cf4f1e98e9d5fc0fd779aa1c154f266b66ff4c6fb7b"
+    "sha256": "d0a9a61eb98c32fce363a96706d85ac03321921ec294ac62ca9c639561a343f1"
    },
    "fee_benchmark": {
     "cut": 0.5,
@@ -92187,7 +92187,7 @@
     },
     "label": "shared from the county by the district's share of added homes",
     "medians_note": "District medians do not add up to the county median: each draw splits the county's homes among its districts at random, so the parts add up draw by draw, but the middle of each part is not the middle of the whole.",
-    "sha256": "1c574fbe83936a84b5ce277135ea44df65fc46cbd0c5e744182f5ff00df96306"
+    "sha256": "4d454a2077398fda0ada73f8446893aba10ff2dfc6a56355f1c20c549dacf090"
    },
    "fee_treatment": "documented",
    "home_mix": {
@@ -105173,7 +105173,7 @@
     },
     "label": "shared from the county by the district's share of added homes",
     "medians_note": "District medians do not add up to the county median: each draw splits the county's homes among its districts at random, so the parts add up draw by draw, but the middle of each part is not the middle of the whole.",
-    "sha256": "0902e361621147a27966db874a7de7b5332f54c21ae612891bd229e4d7a41b41"
+    "sha256": "ed912588cf7336be7aa3496327908bad45a5f058a1a22f646fa98c45838f17af"
    },
    "fee_treatment": "documented",
    "home_mix": {
@@ -131135,13 +131135,13 @@
    "districts": {
     "file": "validation/fiscal/districts_42/tod_benchmark.json",
     "identity": {
-     "max_relative_gap": 1.0065088579321806e-07,
+     "max_relative_gap": 8.832810097291636e-08,
      "pass": true,
      "rule": "per draw, each county's district parts add up to the same county draw in the House and the Senate split (the run splits the county draw itself)"
     },
     "label": "shared from the county by the district's share of added homes",
     "medians_note": "District medians do not add up to the county median: each draw splits the county's homes among its districts at random, so the parts add up draw by draw, but the middle of each part is not the middle of the whole.",
-    "sha256": "28b904190c8371444da7f6135e70d39a6a88ddba2dd0dd77b58ce4456ae86a0f"
+    "sha256": "b53b27451d353f787399c812329d103fc13257373463084c1c36689f43c3fd20"
    },
    "fee_treatment": "documented",
    "home_mix": {
