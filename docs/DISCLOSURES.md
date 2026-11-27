@@ -516,7 +516,9 @@ Until 2026-11-26 the sealed and locked sets were protected by written rules and 
 - **Where blindness is provable.** Only where the outcomes were downloaded from the network after a committed, timestamped start marker, with their file hashes recorded: the 2026 county permits check (test record "2026 county permits check, scored once") and the outcome step of the Spokane test. The blindness of the confirmation test scored on 1995 to 2004 county origins (test record "fourth model freeze, scored once") cannot be shown.
 - **Montana.** The reserved blind duplex and ADU cases for Montana have never been scored. On 2026-11-26 a review agent printed the Montana reserve case definitions; an independent check found no outcome value in what was printed, so the Montana cases remain unseen. Montana stays the reserved blind test.
 
-From 2026-11-26 a pre-tool check (a hook in the agent software) refuses any agent command or file read that touches a sealed path, and logs every refusal.
+From 2026-11-26 a pre-tool check (a hook in the agent software) refuses any agent command or file read that touches a sealed path, and logs every refusal. The pre-tool check inspects the commands and file paths an agent names. It does not inspect what a script or program opens once it is running, so it is a guard against accidental reads and a record of refusals, not proof that no read happened.
+
+The standard test suite, which every change runs, includes a check that reads registration and input-date files inside the sealed back-test folder (each case's pre-registration, lever overlay, as-of archive list and state code). By its design and its header, it reads no outcome file and prints no value.
 
 # Security Scans While the Repository Is Private
 

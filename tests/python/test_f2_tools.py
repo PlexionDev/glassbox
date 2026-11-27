@@ -200,9 +200,13 @@ def _repo(path: Path, bare: bool = False, origin: str | None = None) -> Path:
     return path
 
 
-def test_stub_origin_problem_accepts_only_the_dry_runs_bare_repository(tmp_path):
+def test_stub_origin_problem_accepts_only_the_dry_runs_bare_repository(tmp_path, monkeypatch):
     import shutil
     import tempfile
+    # D-438: the temporary folder is pinned to one inside tmp_path, so the "outside" case below is outside it wherever the
+    # checkout sits (a clone made inside the system temporary folder used to put ROOT/outputs inside it too).
+    (tmp_path / "t").mkdir()
+    monkeypatch.setattr(tempfile, "tempdir", str(tmp_path / "t"))
     assert "not a local folder" in C.stub_origin_problem(_repo(tmp_path / "a", origin="https://github.com/example/repo.git"))
     assert "not a local folder" in C.stub_origin_problem(_repo(tmp_path / "b", origin="git" + "@" + "github.com:example/repo.git"))  # scp-style origin, written split (R5)
     dry = Path(tempfile.mkdtemp(prefix="e192-dry-run-"))
@@ -214,12 +218,9 @@ def test_stub_origin_problem_accepts_only_the_dry_runs_bare_repository(tmp_path)
         assert C.stub_origin_problem(_repo(tmp_path / "d", origin=str(good))) is None
     finally:
         shutil.rmtree(dry, ignore_errors=True)
-    outside = ROOT / "outputs/e192_test_origin/e192-dry-run-x"
-    try:
-        bare_out = _repo(outside / "remote.git", bare=True)
-        assert "is not the dry run's bare repository" in C.stub_origin_problem(_repo(tmp_path / "e", origin=str(bare_out)))
-    finally:
-        shutil.rmtree(ROOT / "outputs/e192_test_origin", ignore_errors=True)
+    outside = tmp_path / "elsewhere" / "e192-dry-run-x"
+    bare_out = _repo(outside / "remote.git", bare=True)
+    assert "is not the dry run's bare repository" in C.stub_origin_problem(_repo(tmp_path / "e", origin=str(bare_out)))
 
 
 def _model(n: int = 10, p10: float = 0.4, p90: float = 0.6, central: float = 0.5) -> dict:
