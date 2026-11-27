@@ -1285,6 +1285,29 @@ sources:
       the 2025 April file was posted 25 June 2025 and is not used for the 2024 start year. Monthly year-to-date figures
       are preliminary and differ from the annual totals.
 
+  - id: census_bps_archive_annual
+    name: Building Permits Survey, state annual files 1980 to 1999 and county annual files 1990 to 1999, from the Census archive, for the E-200 calm-period check
+    publisher: U.S. Census Bureau
+    adapter: pipeline.e200_bps_archive
+    retrocast_only: true
+    url: https://www2.census.gov/econ/bps/
+    files: "State/st{YYYY}a.txt (1980 to 1999); County/co{YYYY}a.txt (1990 to 1999)"
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "Files as posted on www2.census.gov (posting times 2016-09-30 on the directory listings), accessed 2026-11-26; URL, bytes, SHA-256 and posting time per file in validation/e200/bps_archive_check.json"
+    access_date: 2026-11-26
+    access_method: http_download
+    cleaning: >-
+      Units = 1 + 2 + 3 to 4 + 5 or more unit structures (imputed columns). The registered ratio_1993 state series
+      (pipeline/e188_pools.py ratio_splice) is built from these files and the county table read through the seal guard,
+      for the state regime at the 2016, 2018 and 2019 origins only. Fetched by `python -m pipeline.e200_bps_archive fetch`
+      into data/raw/bps_archive/ (git-ignored; release archive source id bps_archive). Every file's SHA-256 equals the copy
+      E-188 recorded (validation/accuracy/e188_inputs.json); Paul, 2026-11-26: the official public archive, not a sealed copy.
+    limitations: >-
+      Files posted before mid-2016 were all re-posted on 2016-09-30, so their first release date is not on the listing.
+      Used for regime labels only, never as an outcome.
+
   - id: census_bps_g1
     name: Building Permits Survey — state monthly files 1988 on, county monthly files 2000 on, state and county annual files, and the BPS methodology and ASCII documentation, for G1
     publisher: U.S. Census Bureau

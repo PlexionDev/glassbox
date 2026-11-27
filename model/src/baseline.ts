@@ -136,6 +136,14 @@ export interface BaselineSettings {
    * (stateTotalDraws, countyYearDraws); the D-336 draws are returned in `d336`.
    */
   d336?: { origin: number; residualQ: (geoid: string) => ArrayLike<number>; stateShock: ArrayLike<number> };
+  /**
+   * E-200 (D-441, model version 6): range scales from the back-test windows that ran into a bust, by level, window and
+   * the state's regime at the origin (validation/e200/range_scales.json; pipeline/e200_ranges.py calibrate). After
+   * freeze-5's calibration, each county's five-year draws, and separately the state's, are moved away from their median
+   * on log(x + 1) by the side's scale (widenDraws); every year of a draw takes its five-year factor. Published P50s stay
+   * the freeze-5 draws' (d336Range); the draws that scenarios scale stay freeze-5's; the widened draws are in `e200`.
+   */
+  e200?: { state: RangeScale; county: (geoid: string) => RangeScale };
   draws: number;
   seed: number;
 }
@@ -168,17 +176,48 @@ export interface BaselineResult {
   countyYearDraws?: Float64Array[][];
   /** D-336: the range draws (same shapes as above; county arrays only with the matching keep option) and the freeze-3
    *  ranges they replace, kept for the labelled comparison. Present only when settings.d336 is set. */
-  d336?: {
-    stateTotalDraws: Float64Array;
-    stateYearDraws: Float64Array[];
-    countyTotalDraws?: Float64Array[];
-    countyYearDraws?: Float64Array[][];
-    freeze3: { state: { byYear: Range[]; total: Range }; counties: { geoid: string; byYear: Range[]; total: Range }[] };
-  };
+  d336?: RangeDraws;
+  /** E-200: the widened range draws (state and counties widened separately) and the freeze-5 ranges they replace. The
+   *  published state and county ranges take their ends from these; present only when settings.e200 is set. */
+  e200?: RangeDraws;
 }
+
+/** A range layer's draws beside the scenario draws (D-336, E-200). `freeze3` holds the ranges they replace. */
+export interface RangeDraws {
+  stateTotalDraws: Float64Array;
+  stateYearDraws: Float64Array[];
+  countyTotalDraws?: Float64Array[];
+  countyYearDraws?: Float64Array[][];
+  freeze3: { state: { byYear: Range[]; total: Range }; counties: { geoid: string; byYear: Range[]; total: Range }[] };
+}
+
+/** E-200: the scale below the median (lo) and above it (hi); 1 leaves that side as it is. */
+export interface RangeScale { lo: number; hi: number }
 
 /** D-336 published range: the median from the freeze-3 range, the ends from the D-336 range. */
 export const d336Range = (f3: Range, alt: Range): Range => ({ p10: alt.p10, p50: f3.p50, p90: alt.p90 });
+
+/**
+ * E-200 (D-441): widened copies of a set of five-year draws and its year draws. With m the draws' median, a draw x below
+ * m becomes (m + 1) exp(lo log((x + 1) / (m + 1))) - 1, above m the same with hi (floored at 0); each year of a draw is
+ * multiplied by the draw's five-year factor, so the years still add to the five-year draw. The order of the draws is
+ * kept, so each quantile moves exactly as the registered rule moves a range end.
+ */
+export function widenDraws(total: ArrayLike<number>, years: ArrayLike<number>[], sc: RangeScale): { total: Float64Array; years: Float64Array[] } {
+  if (!(sc.lo >= 1 && sc.hi >= 1)) throw new Error("E-200: range scales are at least 1 (ranges are only widened)");
+  const m = range(total).p50;
+  const t = Float64Array.from(total);
+  const y = years.map((x) => Float64Array.from(x));
+  for (let d = 0; d < t.length; d++) {
+    const x = t[d]!;
+    const k = x < m ? sc.lo : x > m ? sc.hi : 1;
+    if (k === 1) continue;
+    const w = Math.max(0, (m + 1) * Math.exp(k * Math.log((x + 1) / (m + 1))) - 1);
+    if (x > 0) { const f = w / x; for (const yd of y) yd[d]! *= f; } else for (const yd of y) yd[d] = w / y.length;
+    t[d] = w;
+  }
+  return { total: t, years: y };
+}
 
 export interface PermitRecord {
   geoid: string;
@@ -367,6 +406,7 @@ export function runBaseline(
   const altCountyTotal: Float64Array[] = [], altCountyYear: Float64Array[][] = [];
   const f3Counties: { geoid: string; byYear: Range[]; total: Range }[] = [];
   if (s.d336 && s.e188) throw new Error("d336 and e188 are alternatives (D-336 keeps freeze-3's medians)");
+  if (s.e200 && (s.d336 || s.e188)) throw new Error("e200 is an alternative to d336 and e188 (E-200 keeps freeze-5's medians)");
   if (s.d336 && s.d336.stateShock.length !== D) throw new Error("d336: one state shock per draw");
   const countyTotalDraws: Float64Array[] = [];
   const countyYearDraws: Float64Array[][] = [];
@@ -505,6 +545,20 @@ export function runBaseline(
         if (opts.keepCountyYearDraws) countyYearDraws.push(yearDraws);
         continue;
       }
+      if (s.e200) {
+        // E-200: the county's widened range draws beside its freeze-5 draws (which scenarios keep scaling)
+        const w = widenDraws(total, yearDraws, s.e200.county(c.geoid));
+        if (opts.keepCountyDraws) altCountyTotal.push(w.total);
+        if (opts.keepCountyYearDraws) altCountyYear.push(w.years);
+        const f3 = { geoid: c.geoid, byYear: yearDraws.map(range), total: range(total) };
+        f3Counties.push(f3);
+        for (let h = 0; h < H; h++) for (let d = 0; d < D; d++) stateYear[h]![d]! += yearDraws[h]![d]!;
+        counties.push({ geoid: c.geoid, name: c.name, recentAnnualMean, trendLog, byYear: w.years.map((yd, h) => d336Range(f3.byYear[h]!, range(yd))),
+          total: d336Range(f3.total, range(w.total)) });
+        if (opts.keepCountyDraws) countyTotalDraws.push(total);
+        if (opts.keepCountyYearDraws) countyYearDraws.push(yearDraws);
+        continue;
+      }
     }
     for (let h = 0; h < H; h++) for (let d = 0; d < D; d++) stateYear[h]![d]! += yearDraws[h]![d]!;
     counties.push({ geoid: c.geoid, name: c.name, recentAnnualMean, trendLog, byYear: yearDraws.map(range), total: range(total) });
@@ -516,7 +570,15 @@ export function runBaseline(
   for (let h = 0; h < H; h++) for (let d = 0; d < D; d++) stateTotalDraws[d]! += stateYear[h]![d]!;
   const f3State = { byYear: stateYear.map(range), total: range(stateTotalDraws) };
   let d336: BaselineResult["d336"];
-  const state = f3State;
+  let e200: BaselineResult["e200"];
+  let state: { byYear: Range[]; total: Range } = f3State;
+  if (s.e200) {
+    // E-200: the state's own widened draws (from its freeze-5 sums); county ranges no longer add to the state range
+    const w = widenDraws(stateTotalDraws, stateYear, s.e200.state);
+    state = { byYear: w.years.map((yd, h) => d336Range(f3State.byYear[h]!, range(yd))), total: d336Range(f3State.total, range(w.total)) };
+    e200 = { stateTotalDraws: w.total, stateYearDraws: w.years, ...(opts.keepCountyDraws ? { countyTotalDraws: altCountyTotal } : {}),
+      ...(opts.keepCountyYearDraws ? { countyYearDraws: altCountyYear } : {}), freeze3: { state: f3State, counties: f3Counties } };
+  }
   if (altStateYear) {
     const altStateTotal = new Float64Array(D);
     for (let h = 0; h < H; h++) for (let d = 0; d < D; d++) altStateTotal[d]! += altStateYear[h]![d]!;
@@ -536,6 +598,7 @@ export function runBaseline(
     ...(opts.keepCountyDraws ? { countyTotalDraws } : {}),
     ...(opts.keepCountyYearDraws ? { countyYearDraws } : {}),
     ...(d336 ? { d336 } : {}),
+    ...(e200 ? { e200 } : {}),
   };
 }
 

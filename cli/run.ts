@@ -355,8 +355,13 @@ const { values } = parseArgs({ options: {
   // D-336 (Paul, 2026-11-07, "Adopt register"): the range layer of the current-law baseline. Default: assumptions/baseline.yaml
   // range_model_d336 (0 = freeze-3 ranges, production since D-345, the E-189 fallback; 1 = D-336: freeze-3 medians with the
   // E-188 ranges from validation/baseline_range_errors_d336.json, a diagnostic arm only). "freeze3" or "d336" overrides it.
+  // E-200 (D-441, model version 6): range_model_e200 1 (default) widens the ranges by the scales in
+  // validation/e200/range_scales.json; "e200" asks for it, "freeze3" gives freeze-5's own ranges (the registered fallback).
   // County panels only; enters the run ID.
   "baseline-ranges": { type: "string" },
+  // E-200 (D-441): with --e189-forecast only, the window whose scales are applied (h1_5 matches a 2026 window; h2_6 is the
+  // published ranges' window, the arm the October check judges). Default: the run's own window.
+  "e200-window": { type: "string" },
   // E-119 (D-153): eligible-lot ranges with a between-state term and partial pooling (on) or the pooled
   // hide-one-county errors (off); overrides assumptions/eligibility.yaml's eligible_lot_state_pooling entry if present
   "lot-state-pooling": { type: "string" },
@@ -929,9 +934,18 @@ const totalQ = (r: Range, draws: ArrayLike<number> | undefined) => {
   const q = withQuantiles(out, draws).quantiles;
   return q.p10 === out.p10 && q.p50 === out.p50 && q.p90 === out.p90 ? { ...out, quantiles: q } : out;
 };
+// E-200 (D-441): the quantiles of a range layer's draws with the published (freeze-5) P50 in the middle
+const altTotalQ = (r: Range, alt: ArrayLike<number>) => {
+  const out = roundRange(r);
+  const q: Record<string, number> = { ...withQuantiles(out, alt).quantiles, p50: out.p50 };
+  return q.p10 === out.p10 && q.p90 === out.p90 ? { ...out, quantiles: q } : out;
+};
 const D336_SUM_NOTE = "County ranges no longer add up to the state range: they come from different range models (D-341). Medians are unchanged.";
 // D-345: the D-336 county layer is a diagnostic arm only (E-189 found it too wide; production ranges are freeze-3's)
 const D336_LABEL = "County ranges: the D-336 layer, a diagnostic arm only, not published (D-345: E-189 found it too wide). State ranges: freeze-3.";
+// E-200 (D-441): the range label beside every widened range
+const E200_LABEL = "Ranges widened by scales calibrated on past back-tests that ran into a bust (in-sample: those back-tests were already seen); medians unchanged.";
+const E200_SUM_NOTE = "County ranges do not add up to the state range: the state's range and each county's are widened separately (D-441). Medians are unchanged.";
 const roundTo3 = (r: Range) => ({ p10: Number(r.p10.toFixed(3)), p50: Number(r.p50.toFixed(3)), p90: Number(r.p90.toFixed(3)) });
 const roundTo2 = (r: Range) => ({ p10: Number(r.p10.toFixed(2)), p50: Number(r.p50.toFixed(2)), p90: Number(r.p90.toFixed(2)) });
 const scenarioJson = (s: ScenarioResult & { currentLawAlone?: Range }) => ({
@@ -960,14 +974,19 @@ async function main(): Promise<void> {
   const pinsAll = new Map((values.set ?? []).map((s) => { const [id, x] = s.split("="); if (!id || x === undefined || !Number.isFinite(Number(x))) throw new Error(`--set ${s}: use id=number`); return [id, Number(x)] as const; }));
   const v = (f: AssumptionFile, id: string) => (pinsAll.has(id) && f.parameters.some((q) => q.id === id) ? pinsAll.get(id)! : param(f, id).value);
   // D-336: the range layer (assumptions/baseline.yaml range_model_d336, or --baseline-ranges); a current county panel only
-  const D336_MODE = ((): "d336" | "freeze3" => {
+  const RANGE_MODE = ((): "d336" | "freeze3" | "e200" => {
     const x = values["baseline-ranges"];
-    if (x !== undefined) { if (x !== "d336" && x !== "freeze3") throw new Error("--baseline-ranges must be d336 or freeze3"); return x; }
+    if (x !== undefined) { if (x !== "d336" && x !== "freeze3" && x !== "e200") throw new Error("--baseline-ranges must be e200, d336 or freeze3"); return x; }
+    if (base.parameters.some((q) => q.id === "range_model_e200") && v(base, "range_model_e200") === 1) return "e200";
     return base.parameters.some((q) => q.id === "range_model_d336") && v(base, "range_model_d336") === 1 ? "d336" : "freeze3";
   })();
+  const D336_MODE = RANGE_MODE === "e200" ? "freeze3" : RANGE_MODE;
   const D336_PATH = "validation/baseline_range_errors_d336.json";
   const D336_ON = D336_MODE === "d336" && !asOf && !REFIT && !values.place && !values["baseline-e188"] && !values["baseline-metro"] && !values["baseline-split"];
   if (D336_ON && !existsSync(D336_PATH)) throw new Error(`D-336 ranges: ${D336_PATH} missing (uv run python -m pipeline.d336_ranges production), or run with --baseline-ranges freeze3`);
+  const E200_PATH = "validation/e200/range_scales.json";
+  const E200_ON = RANGE_MODE === "e200" && !asOf && !REFIT && !values.place && !values["baseline-e188"] && !values["baseline-metro"] && !values["baseline-split"];
+  if (E200_ON && !existsSync(E200_PATH)) throw new Error(`E-200 ranges: ${E200_PATH} missing (uv run python -m pipeline.e200_ranges calibrate), or run with --baseline-ranges freeze3`);
   // D-252: a retrocast runs on production settings only; an overlay setting or a --set pin on an assumption (other than
   // the challenge's scenario definitions and the start year) is an override, allowed only with --override-settings.
   const pinnedOverrides = REFIT ? overridingPins([...pinsAll.keys()], new Set(bench.parameters.map((q) => q.id)), new Set(files.flatMap((f) => f.parameters.map((q) => q.id)))) : [];
@@ -1020,6 +1039,10 @@ async function main(): Promise<void> {
     .filter((r) => !r.partial_year && r.ust_10y_pct != null).sort((a, b) => Number(a.year) - Number(b.year));
   const rateRow = rates[rates.length - 1]!;
   const lastDataYear = Math.max(...mine.map((r) => Number(r.year)));
+  // E-200 C3 (D-441): the Census-imputed share of each county's recent permits (pipeline/e200_ranges.py imputed); a flag only
+  const IMPUTED_PATH = "validation/e200/imputed_permits.json";
+  const IMPUTED = !asOf && !REFIT && existsSync(IMPUTED_PATH) && (JSON.parse(readFileSync(IMPUTED_PATH, "utf8")) as { anchor_years: number[] }).anchor_years.at(-1) === lastDataYear
+    ? JSON.parse(readFileSync(IMPUTED_PATH, "utf8")) as { anchor_years: number[]; flag_rule: string; states: Record<string, unknown>; counties: Record<string, { imputed_share: number; flag: boolean }> } : undefined;
   // E-189 (D-337): with --e189-forecast the five-year window starts the year after the data (no bridge year); otherwise as
   // assumptions/baseline.yaml sets it (production: 2027, D-019).
   const E189_OUT = values["e189-forecast"];
@@ -1338,6 +1361,31 @@ async function main(): Promise<void> {
     if (!statePool) throw new Error(`D-336 ranges: no state shock pool ${pick} for state ${stateFips}`);
     return { residualFor, statePool: Float64Array.from(statePool), pick };
   })() : undefined;
+  // E-200 (D-441): this state's range scales for the run's window (h1_5 when reporting starts the year after the data,
+  // h2_6 two years after) and its regime at the origin (pooled scales where the state has none)
+  const e200 = E200_ON ? (() => {
+    type Cell = { lo: number; hi: number };
+    type SF = { decision: string; regime_origin: number; production_window: { report_start_minus_last_data_year: Record<string, string> };
+      scales: Record<string, Record<"state" | "county", Record<string, Cell>>>; state_regime_at_origin: Record<string, string | null> };
+    const f = JSON.parse(readFileSync(E200_PATH, "utf8")) as SF;
+    if (f.decision !== "D-441") throw new Error(`${E200_PATH}: not the E-200 range scales (pipeline/e200_ranges.py calibrate)`);
+    const wArg = values["e200-window"];
+    if (wArg !== undefined && (!E189_OUT || (wArg !== "h1_5" && wArg !== "h2_6"))) throw new Error("--e200-window h1_5|h2_6 goes with --e189-forecast only");
+    const w = wArg ?? f.production_window.report_start_minus_last_data_year[String(FIRST_REPORT_YEAR - lastDataYear)];
+    if (!w || !f.scales[w]) throw new Error(`E-200 ranges: no scales for reporting ${FIRST_REPORT_YEAR - lastDataYear} years after the data (--baseline-ranges freeze3 runs without them)`);
+    if (f.regime_origin !== lastDataYear) throw new Error(`E-200 ranges: regimes recorded for data through ${f.regime_origin}; this run has data through ${lastDataYear}`);
+    const regime = f.state_regime_at_origin[stateFips] ?? null;
+    // the registered cell order: state = regime, then pooled; county = group|regime, group, then pooled (group: small if the
+    // as-of five-year total is under 20 homes, urban by county type, else other)
+    const pickCell = (c: Record<string, Cell>, keys: string[]): Cell => { const k = keys.find((x) => c[x]) ?? "all"; return { lo: c[k]!.lo, hi: c[k]!.hi }; };
+    const sc = f.scales[w]!;
+    const state = pickCell(sc.state, regime ? [regime] : []);
+    const countyCell = (geoid: string, t5: number): Cell => {
+      const g = sizeBand(t5) === 1 ? "small" : countyType(geoid) === "urban" ? "urban" : "other";
+      return pickCell(sc.county, [...(regime ? [`${g}|${regime}`] : []), g]);
+    };
+    return { window: w, regime: regime ?? "none (pooled scales)", state, countyCell, county_cells: sc.county };
+  })() : undefined;
   const large5 = new Map(split ? mine.map((r) => [`${r.geoid}|${r.year}`, num(r.units_5p) ?? 0]) : []);
   // --baseline-split applies to the county panel only: a --place run keeps production's city series (the run ID still
   // names the pools); no warning is printed here, because nothing may print before the no-inspection guard (D-157).
@@ -1377,6 +1425,8 @@ async function main(): Promise<void> {
       // D-336 (default): freeze-3 medians with the E-188 range layer, for the current county panel of the typical economy
       ...(d336 && !over.rangeErrors && !over.place && !econOn && !metroRun && inp.counties.every((c) => /^\d{5}$/.test(c.geoid)) ? { d336: {
         origin: lastDataYear, residualQ: d336.residualFor(inp), stateShock: stateShockDraws(d336.statePool, D, e188StateSeed(seed, stateFips, lastDataYear)) } } : {}),
+      // E-200 (default, model version 6): the widened range draws, for the current county panel of the typical economy
+      ...(e200 && !over.rangeErrors && !over.place && !econOn && !metroRun && inp.counties.every((c) => /^\d{5}$/.test(c.geoid)) ? { e200: { state: e200.state, county: ((m) => (g: string) => m.get(g)!)(new Map(inp.counties.map((c) => [c.geoid, e200.countyCell(c.geoid, c.units.slice(-5).reduce((a, b) => a + b, 0))]))) } } : {}),
     };
     const splitRun = split && !over.rangeErrors && !over.place && inp.counties.every((c) => /^\d{5}$/.test(c.geoid) && c.geoid.startsWith(stateFips));
     const raw = splitRun
@@ -1410,8 +1460,12 @@ async function main(): Promise<void> {
     const rnd = (o: Record<string, number>) => Object.fromEntries(Object.entries(o).map(([k, x]) => [k, Math.round(x * 100) / 100]));
     // D-341: with the D-336 layer on, a county's quantiles are those of its D-336 range draws with freeze-3's P50 in the
     // middle (as published, d336Range); the state's stay freeze-3's (per-draw sums of the freeze-3 draws). Off: freeze-3's.
-    const alt = baseline.d336?.countyYearDraws;
-    if (baseline.d336 && !alt) throw new Error("--e189-forecast: D-336 county year draws missing");
+    // E-200 (D-441): county quantiles from the county's widened draws and the state's from its own widened draws, each P50
+    // the freeze-5 draws'.
+    const layer = baseline.d336 ?? baseline.e200;
+    const alt = layer?.countyYearDraws;
+    if (layer && !alt) throw new Error("--e189-forecast: range-layer county year draws missing");
+    const stateQ = (h: number) => (baseline.e200 ? { ...quantiles(baseline.e200.stateYearDraws[h]!), p50: quantiles(sy[h]!).p50! } : quantiles(sy[h]!));
     const countyQ = (i: number, h: number) => {
       const f3 = quantiles(yd[i]![h]!);
       return alt ? { ...quantiles(alt[i]![h]!), p50: f3.p50! } : f3;
@@ -1420,8 +1474,9 @@ async function main(): Promise<void> {
       experiment: "E-189", decision: "D-337", state_fips: stateFips, last_data_year: lastDataYear, years: baseline.years,
       draws, seed, method: baseline.method,
       model_code_sha256: (() => { const h = createHash("sha256"); for (const f of readdirSync("model/src").filter((n) => n.endsWith(".ts")).sort()) h.update(readFileSync(`model/src/${f}`)); return h.digest("hex"); })(),
-      settings: { first_report_year: FIRST_REPORT_YEAR, baseline_e188: values["baseline-e188"] ?? null, pins: pins.map(([id, x]) => `${id}=${x}`), ...(alt ? { ranges: "d336_counties_freeze3_state" } : {}) },
-      state: Object.fromEntries(baseline.years.map((y, h) => [String(y), rnd(quantiles(sy[h]!))])),
+      settings: { first_report_year: FIRST_REPORT_YEAR, baseline_e188: values["baseline-e188"] ?? null, pins: pins.map(([id, x]) => `${id}=${x}`),
+        ...(baseline.d336 ? { ranges: "d336_counties_freeze3_state" } : {}), ...(baseline.e200 ? { ranges: "e200", e200: { window: e200!.window, regime: e200!.regime, state: e200!.state, county_cells: e200!.county_cells } } : {}) },
+      state: Object.fromEntries(baseline.years.map((y, h) => [String(y), rnd(stateQ(h))])),
       // county type (model/src/eligibility.ts rule) and the as-of five-year total (data years last-4..last; the size band input)
       counties: Object.fromEntries(baseline.counties.map((c, i) => [c.geoid, { type: countyType(c.geoid), t5: input.counties[i]!.units.slice(-5).reduce((a, b) => a + b, 0),
         ...Object.fromEntries(baseline.years.map((y, h) => [String(y), rnd(countyQ(i, h))])) }])),
@@ -1812,11 +1867,16 @@ async function main(): Promise<void> {
   const todHomes = stationHomes(todRadius);
 
   // Zoning restrictiveness for missing middle (D-045): own layer, else borrowed from same-state siblings.
-  const siblingRows = (JSON.parse(readFileSync("validation/zoning_siblings.json", "utf8")) as {
+  const siblingAll = (JSON.parse(readFileSync("validation/zoning_siblings.json", "utf8")) as {
     rows: { geoid: string; state: string; unit: string; town?: string; use_as_sibling: boolean; share_sf_only: number; share_sf_only_low: number | null; share_sf_only_high: number | null }[];
-  }).rows.filter((r) => r.use_as_sibling && r.geoid.startsWith(stateFips))
+  }).rows.filter((r) => r.use_as_sibling)
     // Town-level siblings (New Hampshire) are borrowed but never treated as a county's own layer.
     .map((r) => ({ geoid: r.unit === "county" ? r.geoid : `${r.geoid}:${r.town ?? "town"}`, share: r.share_sf_only, low: r.share_sf_only_low ?? r.share_sf_only, high: r.share_sf_only_high ?? r.share_sf_only }));
+  const siblingRows = siblingAll.filter((r) => r.geoid.startsWith(stateFips));
+  // E-200 C2 (D-441): a state with no zoning sibling borrows from every state's measured siblings (their median plus the
+  // observed borrowing errors), instead of treating every single-family lot as restricted (an assumed 1 with no range).
+  // assumptions/scenarios.yaml zoning_assumed_national (1 = on; 0 = the earlier all-restricted assumption).
+  const ZONING_NATIONAL = scen.parameters.some((q) => q.id === "zoning_assumed_national") && v(scen, "zoning_assumed_national") === 1;
   // Observed errors when a county's zoning is borrowed from same-state siblings (validation/zoning_validation.json,
   // tuning places only, county units; D-057) — they set the borrowed range.
   const zoningVal = JSON.parse(readFileSync("validation/zoning_validation.json", "utf8")) as { by_state: Record<string, { counties: { error: number }[] }> };
@@ -1826,8 +1886,10 @@ async function main(): Promise<void> {
       c.sfOnlyShareDraws = get(params, "place_sf_only_share");
       return { geoid: c.geoid, basis: "refit overlay: the place's single-family-only share (pre-cutoff evidence)", share: roundTo3(range(c.sfOnlyShareDraws)) };
     }
-    if (siblingRows.length === 0) return { geoid: c.geoid, basis: "no sibling zoning data for this state — all single-family lots treated as restricted", share: null };
-    const z = zoningShare(c.geoid, siblingRows, draws, streamSeed(seed, `zoning_share|${c.geoid}`), zoningBorrowErrors);
+    if (siblingRows.length === 0 && !ZONING_NATIONAL) return { geoid: c.geoid, basis: "no sibling zoning data for this state — all single-family lots treated as restricted", share: null };
+    const national = siblingRows.length === 0;
+    const z0 = zoningShare(c.geoid, national ? siblingAll : siblingRows, draws, streamSeed(seed, `zoning_share|${c.geoid}`), zoningBorrowErrors);
+    const z = national ? { ...z0, basis: "borrowed from other states' measured zoning (no sibling in this state)" as const } : z0;
     c.sfOnlyShareDraws = z.draws;
     // City retrocasts (D-072): a refit overlay may give the place's single-family-only share (pre-cutoff evidence),
     // used for the place's county, whose increment is scaled to the place.
@@ -2592,7 +2654,7 @@ async function main(): Promise<void> {
       const list = [r.adu, r.middle, r.parking, r.tod, r.fees, ...(r.feesLocal ? [r.feesLocal] : []), ...(all ? [all] : [])];
       // D-318: the same figures by year (the current path, each increment, and the bill line from per-draw sums)
       const bY = stateYears(b.countyYearDraws!, years.length, draws);
-      const bA = undefined as ReturnType<typeof runBaseline>["d336"]; // D-341: statewide figures keep freeze-3's ranges
+      const bA = b.e200; // D-341: with D-336 statewide figures kept freeze-3's ranges; E-200 (D-441) widens the state's own draws
       const bU = ycheck.unit(`economy:${c}:current_law`, `${c} current law`, bY, { five: b.stateTotalDraws, published: roundRange(b.state.total), ...(bA ? { alt: bA.stateYearDraws, altFive: bA.stateTotalDraws } : {}) });
       const wrRange = (x: { stateTotalDraws: Float64Array }) => { const f3 = range(addDraws(b.stateTotalDraws, x.stateTotalDraws));
         return bA ? d336Range(f3, range(addDraws(bA.stateTotalDraws, x.stateTotalDraws))) : f3; };
@@ -3163,7 +3225,8 @@ async function main(): Promise<void> {
     .add("flags", Object.fromEntries(Object.entries(values).filter(([k]) => k !== "out-dir")))
     .add("env", Object.fromEntries(Object.entries(process.env).filter(([k]) => k.startsWith("GLASSBOX_")).sort(([a], [b]) => (a < b ? -1 : 1))))
     .dir("assumptions").dir("bills/definitions").file(ALLOC_FILE).file(E176_FILE).file(E177_FILE).file(E181_FILE).file(E181_STATE_FILE).file("validation/county_successors.json")
-    .add("d336", D336_ON && existsSync(D336_PATH) ? readFileSync(D336_PATH, "utf8") : "off"); // D-336 range pools
+    .add("d336", D336_ON && existsSync(D336_PATH) ? readFileSync(D336_PATH, "utf8") : "off") // D-336 range pools
+    .add("e200", E200_ON && existsSync(E200_PATH) ? readFileSync(E200_PATH, "utf8") : "off"); // E-200 range scales
   const demoCached = asOf ? undefined : await liveCached({ on: LIVE_CACHE, block: "demographics", stateFips, key: () => {
     const h = liveBase().add("geoids", contexts.map((c) => c.geoid)).add("params", params);
     for (const t of ["population_county_age_sex", "life_tables_state", "projection_inputs_national", "acs5_households_age"]) h.file(`${DATA}/${t}.parquet`);
@@ -3542,6 +3605,7 @@ async function main(): Promise<void> {
   if (!asOf && !TOD_RAIL && existsSync(FREQ_TABLE)) runId.update("frequent_bus_stops:").update(readFileSync(FREQ_TABLE)); // D-239; D-378: the table actually read
   if (existsSync(RANGE_ERRORS_PATH)) runId.update(readFileSync(RANGE_ERRORS_PATH)); // shapes the baseline ranges (E-036)
   if (D336_ON) runId.update("d336:").update(readFileSync(D336_PATH)); // D-336 range layer (default for current county panels)
+  if (E200_ON) runId.update("e200:").update(readFileSync(E200_PATH)); // E-200 range scales (default since model version 6)
   if (values["baseline-anchor"]) runId.update(readFileSync(values["baseline-anchor"])); // E-105 what-if anchor settings
   if (values["baseline-cycle-drift"]) runId.update(readFileSync(values["baseline-cycle-drift"])); // E-121 candidate cycle drift
   if (ECON) runId.update(readFileSync(ECON_FILE)); // E-134 economic conditions, only when its flag is on
@@ -3641,7 +3705,9 @@ async function main(): Promise<void> {
     if (E181_ON && baseline.countyYearDraws) scen.push({ id: E181_BASELINE, counties: contexts.map((c) => ({ geoid: c.geoid })), countyYearDraws: baseline.countyYearDraws, exclusionApplies: false });
     // D-336: the district split of the D-336 range draws, for the district current-law ranges (P50 stays freeze-3's)
     const E181_BASELINE_D336 = "baseline_homes_permitted_d336_ranges";
-    // D-341 (Paul, "Yes counties only"): districts, like the state, keep freeze-3's ranges, so no D-336 split is pushed
+    // D-341 (Paul, "Yes counties only"): districts, like the state, keep freeze-3's ranges, so no D-336 split is pushed.
+    // E-200 (D-441): districts take the split of the counties' widened draws (P50 freeze-5's).
+    if (E181_ON && baseline.e200?.countyYearDraws) scen.push({ id: E181_BASELINE_D336, counties: contexts.map((c) => ({ geoid: c.geoid })), countyYearDraws: baseline.e200.countyYearDraws, exclusionApplies: false });
     const allocation = E181_ON ? { seed, kappa: () => 0, experiment: "E-181",
       e181: { counties: new Map(Object.entries(E181_STATE?.counties ?? {})), grids: (cls: string) => (E181_STATE?.grids[cls] ?? E181_STATE?.grids.all)! } }
       : ALLOC ? { seed, kappa: (g: string) => { const cls = clsOf(g); return (cls && ALLOC.kappa[cls]) ?? ALLOC.kappa.all ?? 0; },
@@ -3770,9 +3836,11 @@ async function main(): Promise<void> {
   const yearlyOut = timed("yearly outputs", () => {
     const yList = [adu, middle, parking, tod, fees, ...(feesLocal ? [feesLocal] : []), ...(aduAll ? [aduAll] : [])].filter((x) => x.countyYearDraws);
     const bY = stateYears(baseline.countyYearDraws!, years.length, draws);
-    const B3 = baseline.d336; // D-336 range draws (absent: freeze-3 ranges)
-    // D-341: the state's ranges stay freeze-3's; counties take the D-336 range draws
-    const cur = ycheck.unit("state:current_law", "state current law", bY, { five: baseline.stateTotalDraws, published: roundRange(baseline.state.total) });
+    const B3 = baseline.d336 ?? baseline.e200; // range-layer draws (absent: freeze-5 ranges)
+    // D-341: with D-336 the state's ranges stayed freeze-3's; E-200 (D-441): the state's own widened draws
+    const SA = baseline.e200;
+    const cur = ycheck.unit("state:current_law", "state current law", bY, { five: baseline.stateTotalDraws, published: roundRange(baseline.state.total),
+      ...(SA ? { alt: SA.stateYearDraws, altFive: SA.stateTotalDraws } : {}) });
     const pair = (fam: string, label: string, base: Float64Array[], inc: Float64Array[], five: { inc?: ArrayLike<number>; withReform?: ArrayLike<number>; altWithReform?: ArrayLike<number> }, published: YR, altBase?: Float64Array[]) => {
       const add = ycheck.unit(`${fam}:added`, label, inc, { five: five.inc, published });
       const wr = ycheck.unit(`${fam}:with_reform`, `${label} with reform`, plusYears(base, inc), { five: five.withReform,
@@ -3780,7 +3848,7 @@ async function main(): Promise<void> {
       return { added_by_year: add.by_year, added_five_year_from_years: add.five_year_from_years, with_reform_by_year: wr.by_year, with_reform_five_year_from_years: wr.five_year_from_years };
     };
     const state = { current_law: cur, scenarios: Object.fromEntries(yList.map((x) => [x.scenario,
-      pair("state", `state ${x.scenario}`, bY, x.stateYearDraws ?? stateYears(x.countyYearDraws!, years.length, draws), { inc: x.stateTotalDraws, withReform: addDraws(baseline.stateTotalDraws, x.stateTotalDraws) }, roundRange(x.state.total))])) };
+      pair("state", `state ${x.scenario}`, bY, x.stateYearDraws ?? stateYears(x.countyYearDraws!, years.length, draws), { inc: x.stateTotalDraws, withReform: addDraws(baseline.stateTotalDraws, x.stateTotalDraws), ...(SA ? { altWithReform: addDraws(SA.stateTotalDraws, x.stateTotalDraws) } : {}) }, roundRange(x.state.total), SA?.stateYearDraws)])) };
     const counties = baseline.counties.map((c, i) => {
       const cy = baseline.countyYearDraws![i]!;
       return { geoid: c.geoid, name: c.name,
@@ -4152,14 +4220,25 @@ async function main(): Promise<void> {
     baseline: {
       recent_annual_mean: Math.round(baseline.state.recentAnnualMean),
       by_year: baseline.state.byYear.map(roundRange),
-      five_year_total: totalQ(baseline.state.total, baseline.stateTotalDraws), // D-341: state ranges stay freeze-3's
-      counties: baseline.counties.map((c) => ({ geoid: c.geoid, name: c.name, recent_annual_mean: Math.round(c.recentAnnualMean), five_year_total: roundRange(c.total), by_year: c.byYear.map(roundRange) })),
+      five_year_total: baseline.e200 ? altTotalQ(baseline.state.total, baseline.e200.stateTotalDraws) : totalQ(baseline.state.total, baseline.stateTotalDraws), // E-200: widened ends
+      counties: baseline.counties.map((c) => ({ geoid: c.geoid, name: c.name, recent_annual_mean: Math.round(c.recentAnnualMean), five_year_total: roundRange(c.total), by_year: c.byYear.map(roundRange),
+        ...(IMPUTED?.counties[c.geoid] ? { census_imputed_share_recent: IMPUTED.counties[c.geoid]!.imputed_share, census_imputed_flag: IMPUTED.counties[c.geoid]!.flag } : {}) })),
+      // E-200 C3 (D-441): how much of the recent permit counts the Census Bureau estimated rather than received (report only)
+      ...(IMPUTED ? { census_imputed_permits: { anchor_years: IMPUTED.anchor_years, flag_rule: IMPUTED.flag_rule, state: IMPUTED.states[stateFips] ?? null,
+        note: "Census permit counts include units the Census Bureau imputes for places that did not report; they are estimates, not counts. Flagged counties: more than 5% of their recent units imputed. The model uses the published estimates; validation/e200/imputed_permits.json gives each state's level on reported units only." } } : {}),
       ranges: baseline.d336 ? {
         decision: "D-341", label: D336_LABEL, sum_note: D336_SUM_NOTE,
         method: "D-341 (Paul, 2026-11-07, \"Yes counties only\"): county ranges come from the D-336 range layer; the state's ranges, and the districts', stay freeze-3's (the freeze-3 draws' per-draw sums), byte for byte. Medians: freeze-3's everywhere. County D-336 draws: max(0, (M + 1) exp(S + r) - 1), M the county's freeze-3 median, r from a residual pool by county type and as-of size band, S the state's shock for the draw (shared by its counties, from freeze-3's own state errors in the same as-of regime, ratio_1993 state series); a county's P10, P90 and other quantiles are those draws'. County ranges therefore no longer add up to the state range: they come from different range models. The homes a reform adds keep freeze-3's draws; a county with-reform range adds them to the county's D-336 draws. pipeline/d336_ranges.py; validation/baseline_range_errors_d336.json.",
         state_shock_pool: d336?.pick === "all" ? "full pool" : `${d336?.pick} regime`,
         freeze3_comparison: { label: "Freeze-3 county ranges (E-036), shown for comparison; not the published county ranges (the state's published ranges are freeze-3's)",
           counties: baseline.d336.freeze3.counties.map((c) => ({ geoid: c.geoid, five_year_total: roundRange(c.total) })) },
+      } : baseline.e200 ? {
+        decision: "D-441", experiment: "E-200", label: E200_LABEL, sum_note: E200_SUM_NOTE,
+        method: "E-200 (D-441, model version 6): freeze-5's draws, then each county's five-year draws, and separately the state's, moved away from their median on log(x + 1) by side scales (below the median lo, above it hi), every year of a draw by its five-year factor; P50s are freeze-5's. Scales by level, window, the state's regime at the origin and (counties) size and type group, from the E-188 confirmation back-test rows (in-sample: rows already seen), with block-out and calm-period checks that set failing cells to 1 (validation/e200/calibration.json). The homes a reform adds keep freeze-5's draws, and their ranges are not calibrated against any outcome.",
+        window: e200!.window, regime: e200!.regime, state_scales: e200!.state, county_scales: "per county by group (small: under 20 homes in the last five data years; urban; other) and the state's regime (validation/e200/range_scales.json)",
+        freeze5_comparison: { label: "Freeze-5 ranges before the E-200 widening, shown for comparison; not the published ranges",
+          state_five_year_total: roundRange(baseline.e200.freeze3.state.total),
+          counties: baseline.e200.freeze3.counties.map((c) => ({ geoid: c.geoid, five_year_total: roundRange(c.total) })) },
       } : undefined, // D-345: freeze-3 ranges everywhere (one range model), so no ranges label or sum note
     },
     scenarios: [
@@ -4405,7 +4484,7 @@ async function main(): Promise<void> {
   if (ECONOMY === "downturn") console.log(`  Note: ${DOWNTURN_STRESS_LABEL} (ADU, missing-middle and TOD results, and lever blocks marked stress_path; D-173).`);
   console.log(`\nUnder current law, ${UNDER}, about ${fmtRange(baseline.state.total)} homes are likely to be permitted ${y0}–${y1},`);
   console.log(`compared with ${fmt(baseline.state.recentAnnualMean)} a year recently.`);
-  console.log(baseline.d336 ? `${D336_LABEL}\n` : "");
+  console.log(baseline.d336 ? `${D336_LABEL}\n` : baseline.e200 ? `${E200_LABEL}\n` : "");
   console.log(`ADU benchmark (one ≥${v(bench, "adu_min_size_sqft")} sq ft detached ADU per single-family lot, no parking):`);
   console.log(`  about ${fmtRange(adu.state.total)} additional homes over ${y0}–${y1} ${UNDER} (${pct(adu.state.total)} of baseline).`);
   if (aduTypes.length) {

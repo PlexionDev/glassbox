@@ -244,6 +244,21 @@ parameters:
     evidence: judgment
     last_reviewed: 2026-10-14
 
+  - id: zoning_assumed_national
+    label: "Single-family-only zoning share where a state has no zoning sibling (1 = borrowed from every state's measured siblings, E-200; 0 = every single-family lot treated as restricted)"
+    value: 1
+    distribution: { type: fixed }
+    units: switch (1 or 0)
+    source: "docs/DECISIONS.md D-441; validation/registrations/e200_registration.json (C2); validation/zoning_siblings.json, validation/zoning_validation.json"
+    citation: >-
+      Before D-441 a state with no zoning sibling (Indiana, Kansas, Oklahoma and most states) treated every single-family
+      lot as restricted: an assumed share of 1 with no range (D-353 listed cross-state borrowing as a needed model change).
+    rationale: >-
+      1: the share is borrowed as a same-state share is (the siblings' median plus a resampled observed borrowing error,
+      D-057), with every state's measured siblings, so the assumed input carries a measured range centred on measured
+      shares instead of the extreme value 1. Labelled borrowed, low confidence.
+    last_reviewed: 2026-11-26
+
   - id: yield_dispersion
     label: How much project returns vary within a county (σ of log yield)
     value: 0.57

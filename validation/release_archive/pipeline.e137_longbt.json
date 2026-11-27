@@ -1,0 +1,8 @@
+{
+  "source_id": "pipeline.e137_longbt",
+  "note": "terms_basis and release_label values starting '#' are keys of 'texts' in the index",
+  "releases": [
+    {"source_id":"pipeline.e137_longbt","file":"www2.census.gov/econ/bps/County__index","url":"https://www2.census.gov/econ/bps/County/","downloaded_at":"2026-11-27T02:09:31.452923+00:00","download_date":"2026-11-27","date_basis":"recorded at acquisition","archived_at":"2026-11-27T02:09:31.452954+00:00","sha256":"3a2dc90a7db29e241ff1dd58d0a8edf0181440ddbca3e25dfe8dc98b38069874","bytes":150539,"archive_path":"pipeline.e137_longbt/2026-11-27/www2.census.gov/econ/bps/County__index","release_label":null,"publisher_last_modified":null,"terms_basis":"#8014aed3c8"},
+    {"source_id":"pipeline.e137_longbt","file":"www2.census.gov/econ/bps/State__index","url":"https://www2.census.gov/econ/bps/State/","downloaded_at":"2026-11-27T02:09:29.735598+00:00","download_date":"2026-11-27","date_basis":"recorded at acquisition","archived_at":"2026-11-27T02:09:29.735704+00:00","sha256":"45a65a446ccb75d9250485ca5047a5580ae4d05d3ad2cb51b388eeadef0ec3d7","bytes":210088,"archive_path":"pipeline.e137_longbt/2026-11-27/www2.census.gov/econ/bps/State__index","release_label":null,"publisher_last_modified":null,"terms_basis":"#8014aed3c8"}
+  ]
+}

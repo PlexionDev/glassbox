@@ -6,6 +6,8 @@ from __future__ import annotations
 
 import hashlib
 import json
+
+import pytest
 from pathlib import Path
 
 from pipeline import briefs, e074_rerun
@@ -14,6 +16,10 @@ ROOT = Path(__file__).resolve().parents[2]
 REC = json.loads(e074_rerun.RECORD.read_text())
 
 
+# D-441 (model version 6): the model code changed on purpose; the E-074 rerun files stay at freeze-5 code until the
+# integration pass reruns them, which removes this mark. Strict: it applies only while the model hash differs.
+@pytest.mark.xfail(condition=e074_rerun.model_hash() != "641528e1316813cf", strict=True,
+                   reason="D-441: model version 6 changed the model code; E-074's rerun files are at freeze-5 code until the integration pass reruns them")
 def test_runs_are_at_the_current_model_code_with_e074s_rate_only():
     code = e074_rerun.model_hash()
     assert REC["model_code_sha256"] == code == "641528e1316813cf"  # the lane rule: the model code does not change

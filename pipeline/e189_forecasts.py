@@ -33,18 +33,18 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = "validation/accuracy/e189"
 LEDGER = "validation/forecast_ledger.jsonl"
 YEARS = ("2026", "2027")
-ARMS = ("freeze3", "d336")
+ARMS = ("freeze3", "d336", "e200_h1_5", "e200_h2_6")  # E-200 (D-441): the widened ranges, each window's scales
 STATES = ("01", "02", "04", "05", "06", "08", "09", "10", "11", "12", "13", "15", "16", "17", "18", "19", "20", "21", "22",
           "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41",
           "42", "44", "45", "46", "47", "48", "49", "50", "51", "53", "54", "55", "56")
 
 
 def forecast_path(arm: str) -> str:
-    return f"{OUT_DIR}/forecast_{arm}.json"
+    return f"validation/accuracy/e200/forecast_{arm}.json" if arm.startswith("e200") else f"{OUT_DIR}/forecast_{arm}.json"
 
 
 def run_id(arm: str) -> str:
-    return f"e189-{arm}-origin2025-years2026-2027"
+    return f"{'e200' if arm.startswith('e200') else 'e189'}-{arm}-origin2025-years2026-2027"
 
 
 def _one(state: str, tmp: Path, extra: list[str]) -> dict:
@@ -61,28 +61,32 @@ def build(arm: str, extra: list[str], jobs: int = 4) -> dict:
     with tempfile.TemporaryDirectory() as td:
         with cf.ThreadPoolExecutor(jobs) as ex:
             docs = list(ex.map(lambda s: _one(s, Path(td), extra), STATES))
-    meta = {(d["last_data_year"], d["draws"], d["seed"], d["method"], d["model_code_sha256"], json.dumps(d["settings"], sort_keys=True)) for d in docs}
+    # E-200: each state's own range scales and regime (settings.e200) differ by design; every other setting must agree
+    shared = lambda st: json.dumps({k: v for k, v in st.items() if k != "e200"}, sort_keys=True)
+    meta = {(d["last_data_year"], d["draws"], d["seed"], d["method"], d["model_code_sha256"], shared(d["settings"])) for d in docs}
     if len(meta) != 1:
         raise SystemExit("e189-forecasts: the state runs differ in data year, draws, seed, method, code or settings")
     d0 = docs[0]
     if d0["last_data_year"] != 2025 or [str(y) for y in d0["years"][:2]] != list(YEARS):
         raise SystemExit(f"e189-forecasts: expected data through 2025 and years 2026, 2027 first; got {d0['last_data_year']}, {d0['years'][:2]}")
     states = {d["state_fips"]: {y: d["state"][y] for y in YEARS} for d in docs}
+    e200_by_state = {d["state_fips"]: d["settings"]["e200"] for d in docs if "e200" in d["settings"]}
     counties = {}
     for d in docs:
         for g, c in d["counties"].items():
             if g in counties:
                 raise SystemExit(f"e189-forecasts: county {g} appears in two state runs")
             counties[g] = {"state": d["state_fips"], "type": c["type"], "t5": c["t5"], **{y: c[y] for y in YEARS}}
-    return {"experiment": "E-189", "decision": "D-337", "arm": arm, "origin": 2025, "years": list(YEARS),
+    exp, dec = ("E-200", "D-441") if arm.startswith("e200") else ("E-189", "D-337")
+    return {"experiment": exp, "decision": dec, "arm": arm, "origin": 2025, "years": list(YEARS),
             "what": "draw quantiles p05-p95 of each year's permitted units (units_total) by county and state (per-draw sums "
                     "over the state's counties), production settings, data through 2025, window starting in 2026 "
                     "(cli/run.ts --e189-forecast); annual totals, before any year-to-date scaling",
             "built_at_commit": head, "built_utc": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),
             "command": "node cli/run.ts --state <S> --e189-forecast <file>" + "".join(f" {x}" for x in extra),
             "draws": d0["draws"], "seed": d0["seed"], "method": d0["method"], "model_code_sha256": d0["model_code_sha256"],
-            "settings": d0["settings"], "state_count": len(states), "county_count": len(counties),
-            "states": states, "counties": counties}
+            "settings": {k: v for k, v in d0["settings"].items() if k != "e200"}, "state_count": len(states), "county_count": len(counties),
+            "states": states, "counties": counties, **({"e200_by_state": e200_by_state} if e200_by_state else {})}
 
 
 def append_ledger(arm: str, root: Path = ROOT) -> dict:
@@ -130,7 +134,7 @@ def main() -> int:
         if (ROOT / forecast_path(a.arm)).exists():
             raise SystemExit(f"e189-forecasts: {forecast_path(a.arm)} exists; a frozen forecast is never rebuilt in place")
         doc = build(a.arm, a.run_arg, a.jobs)
-        (ROOT / OUT_DIR).mkdir(parents=True, exist_ok=True)
+        (ROOT / forecast_path(a.arm)).parent.mkdir(parents=True, exist_ok=True)
         (ROOT / forecast_path(a.arm)).write_text(json.dumps(doc, sort_keys=True) + "\n")
         sha = hashlib.sha256((ROOT / forecast_path(a.arm)).read_bytes()).hexdigest()
         print(f"wrote {forecast_path(a.arm)}: {doc['state_count']} states, {doc['county_count']} counties, SHA-256 {sha}")
