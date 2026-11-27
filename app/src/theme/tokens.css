@@ -41,8 +41,8 @@
   --page-width: 1100px;
 }
 /*
- * Hero prototype tokens (docs/HERO-PROTOTYPE.md, /hero-prototype/): matched to the target frame
- * docs/glassbox_static_hero.png (cool light surfaces, cobalt accent, navy primary, white cards).
+ * Front door tokens (the 3D map intro at /, D-437; docs/HERO-PROTOTYPE.md): matched to the target frame
+ * docs/glassbox_static_hero.png (cool light surfaces, cobalt accent, navy primary, white cards), with a dark set below.
  * Map: NLCD land cover in the natural palette of terrain-palette.json with USGS shaded relief, painted under these
  * flat colours' boundaries (docs/HERO-PROTOTYPE-SOURCES.md); --hero-land is the fallback when the images are absent.
  */
@@ -73,7 +73,8 @@
   --hero-badge-low-fg: #9a2617;
   --hero-page: #edf2f7;
 
-  /* map (read at runtime by map-colors.ts) */
+  /* map (read at runtime by map-colors.ts); terrain-dim caps the terrain images' brightness (1 = as drawn) */
+  --hero-terrain-dim: 1;
   --hero-water: #a9c9de;
   --hero-land: #b8cba1;
   --hero-land-dim: #cad5bf;
@@ -151,5 +152,41 @@
     --color-error: #ff9c9c;
     --nat-line: #8b96a5;
     --nat-sel: #f0a12c;
+    /* front door (D-437): navy cards and a night map; the terrain images are dimmed, the columns stay bright */
+    --hero-ink: #e8eef6;
+    --hero-ink-soft: #c3cfdd;
+    --hero-muted: #9fb0c3;
+    --hero-line: #2f3f55;
+    --hero-card: rgba(18, 27, 41, 0.94);
+    --hero-card-soft: rgba(18, 27, 41, 0.84);
+    --hero-card-shadow: 0 18px 48px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.3);
+    --hero-cobalt: #7aa2ff;
+    --hero-cobalt-soft: #1f3460;
+    --hero-cobalt-track: #34507f;
+    --hero-primary: #e8eef6;
+    --hero-primary-fg: #0f1b2d;
+    --hero-focus-ring: #9dbbff;
+    --hero-badge-high-bg: #12391f;
+    --hero-badge-high-fg: #9be3b4;
+    --hero-badge-medium-bg: #3b2c0c;
+    --hero-badge-medium-fg: #f5cf86;
+    --hero-badge-low-bg: #461a14;
+    --hero-badge-low-fg: #ffb4a8;
+    --hero-page: #0d1522;
+    --hero-terrain-dim: 0.62;
+    --hero-water: #10233a;
+    --hero-land: #3c4d3a;
+    --hero-land-dim: #2a3530;
+    --hero-land-focus: #4c6346;
+    --hero-veil: #0b1320;
+    --hero-state-line: #93a8bf;
+    --hero-county-line: #b7c6d6;
+    --hero-inset-frame: #6f8aa3;
+    --hero-tint: #7aa2ff;
+    --hero-not-reached: #6b7682;
+    --hero-col-accessory: #7aa2ff;
+    --hero-col-middle: #f5b54a;
+    --hero-col-baseline: #c9d6e6;
+    --hero-col-light: #f7fbff;
   }
 }

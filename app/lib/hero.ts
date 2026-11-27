@@ -1,5 +1,5 @@
 /**
- * Home page hero prototype (docs/HERO-PROTOTYPE.md): the pure helpers behind /hero-prototype/.
+ * The front door's 3D map (docs/HERO-PROTOTYPE.md, D-437): the pure helpers behind the home page, /.
  *
  * What: picks the figures the hero shows from the committed freeze-3 outputs and turns them into on-screen text:
  *       the state answer (app/public/bundles/<abbr>/answers.json, read with lib/answers.ts), district figures
@@ -9,9 +9,11 @@
  *       level or an economy, the hero shows nothing there and says so (AreaSet.gap).
  * Inputs/outputs: plain JSON values; no I/O.
  */
-import { confidenceLabel, quantFor, type AnswersFile, type Choice, type Economy, type Quant } from "./answers.ts";
+import { confidenceLabel, literatureText, quantFor, type AnswersFile, type Choice, type Economy, type Quant } from "./answers.ts";
 import type { Bundle, Chamber } from "./contract.ts";
 import { formatCount } from "./stats.ts";
+import { plainCodes } from "./plain.ts";
+import { POLICIES_BY_STATE } from "./workspace.ts";
 
 export type Level = "counties" | "house" | "senate";
 export const LEVELS: { id: Level; label: string; one: string }[] = [
@@ -19,8 +21,20 @@ export const LEVELS: { id: Level; label: string; one: string }[] = [
   { id: "house", label: "House districts", one: "House district" },
   { id: "senate", label: "Senate districts", one: "Senate district" },
 ];
-/** The bills the prototype offers (docs/HERO-PROTOTYPE.md: at least HB 2186, SB 1346 and HB 2185). */
+/** The Pennsylvania bills whose county figures app/public/bundles/hero.json carries (app/scripts/build-hero-bundles.ts). */
 export const HERO_BILLS = ["hb2186", "sb1346", "hb2185"] as const;
+
+/** The area levels the map can draw for a state: Pennsylvania's counties come from hero/geo.json; districts wherever
+ *  the state's district bundle has shapes (D-437). */
+export function levelsFor(abbr: string, hasDistrictShapes: boolean): Level[] {
+  if (abbr === "PA") return ["counties", "house", "senate"];
+  return hasDistrictShapes ? ["house", "senate"] : [];
+}
+
+/** A choice's short name: the bill number for a bill, the label for a benchmark reform. */
+export function choiceName(c: Choice): string {
+  return c.kind === "bill" ? billName(c) : c.label;
+}
 
 /** Housing types the outputs split, and only those (accessory units for the ADU bills; 2 to 4 homes for HB 2185). */
 export type HousingType = "accessory" | "middle";
@@ -34,9 +48,10 @@ export function housingType(c: Choice): HousingType | null {
   return null;
 }
 
-/** On-screen text carries no en or em dashes (Paul): a dash between numbers reads "to"; any other becomes a comma. */
+/** On-screen text carries no en or em dashes (Paul): a dash between numbers reads "to"; any other becomes a comma.
+ *  Decision and experiment codes and planning references are removed as on every other page (lib/plain.ts). */
 export function plain(s: string): string {
-  return s.replace(/(\d)\s*[\u2013\u2014]\s*(\d)/g, "$1 to $2").replace(/\s*[\u2013\u2014]\s*/g, ", ");
+  return plainCodes(s.replace(/(\d)\s*[\u2013\u2014]\s*(\d)/g, "$1 to $2").replace(/\s*[\u2013\u2014]\s*/g, ", "));
 }
 
 /** Bill number for the sentence: "HB 2186 (House ADU bill)" -> "HB 2186". */
@@ -48,7 +63,13 @@ export function billWhat(c: Choice): string {
   return /\(([^)]*)\)/.exec(c.label)?.[1] ?? "";
 }
 
-export interface AreaFigure { id: string; name: string; q: Quant | null; reached: boolean }
+export interface AreaFigure {
+  id: string; name: string; q: Quant | null; reached: boolean;
+  /** A building type split where the outputs hold one (the detached ADUs inside an all-types ADU figure). */
+  byType?: { label: string; q: Quant }[];
+  /** JSON Pointer into the run file for this area's row, where the district bundle records one. */
+  pointer?: string;
+}
 export interface AreaSet {
   level: Level;
   /** Areas with a figure (q) or known not to be reached; areas the outputs lack are absent. */
@@ -80,7 +101,7 @@ function economyGap(c: Choice, e: Economy): string | null {
 
 export function areaSet(a: AnswersFile, c: Choice, e: Economy, level: Level, b: Bundle | null, hero: HeroBundle | null, countyNames: Map<string, string>): AreaSet {
   const figures = new Map<string, AreaFigure>();
-  const label = LEVELS.find((l) => l.id === level)!.label.toLowerCase();
+  const label = LEVELS.find((l) => l.id === level)!.one;
   const eg = level === "counties" && hero?.counties[a.state_abbr]?.[c.id]?.[e] ? null : economyGap(c, e);
   if (eg) return { level, figures, source: "", gap: eg };
   if (level === "counties") {
@@ -97,21 +118,26 @@ export function areaSet(a: AnswersFile, c: Choice, e: Economy, level: Level, b: 
     }
     return {
       level, figures, source: `app/public/bundles/${a.state_abbr.toLowerCase()}/answers.json, choices[${c.id}].top_counties (run ${a.runs[c.run]?.run_id ?? ""})`,
-      gap: `The committed run files give county figures for ${billName(c)} in its top ${c.top_counties.length} counties only; House and Senate districts cover every area.`,
+      gap: `The committed run files give county figures for ${choiceName(c)} in its top ${c.top_counties.length} counties only.`,
     };
   }
   const chamber: Chamber = level;
   const scen = b?.manifest.scenarios.find((s) => s.id === c.id);
   const per = b?.draws.districts[chamber];
-  if (!b || !scen || !per) return { level, figures, source: "", gap: `${label[0]!.toUpperCase()}${label.slice(1)} figures for ${billName(c)} are not in the committed outputs; choose Counties to see its areas.` };
+  if (!b || !scen || !per) {
+    const split = b?.manifest.scenarios.map((x) => x.label.replace(/\s*\(.*\)\s*$/, "")) ?? [];
+    const why = split.length ? ` (the district split was run for ${split.join(" and ")} only)` : "";
+    return { level, figures, source: "", gap: `${label[0]!.toUpperCase()}${label.slice(1)} figures for ${choiceName(c)} are not in the committed outputs${why}, so no columns are drawn; the statewide answer is shown${a.state_abbr === "PA" ? " and Counties shows its county figures" : ""}.` };
+  }
   for (const [id, row] of Object.entries(per)) {
     const s = row[c.id];
     if (!s || Array.isArray(s)) continue;
     const det = b.draws.mode === "summaries" ? b.draws.detail?.[chamber]?.[id]?.[c.id] : undefined;
     const name = b.districts.find((d) => d.chamber === chamber && d.district === id)?.name ?? `${chamber === "house" ? "House" : "Senate"} district ${id}`;
-    figures.set(id, { id, name, q: det?.reached === false ? null : s, reached: det?.reached !== false });
+    const byType = det?.detached && det.reached !== false ? [{ label: "Detached ADUs within it", q: det.detached }] : undefined;
+    figures.set(id, { id, name, q: det?.reached === false ? null : s, reached: det?.reached !== false, byType, pointer: det?.source });
   }
-  return { level, figures, source: `app/public/bundles/pa/districts/draws.json, districts.${chamber}.<district>.${c.id} (run ${scen.run_id ?? b.manifest.run_id})`, gap: null };
+  return { level, figures, source: `app/public/bundles/${a.state_abbr.toLowerCase()}/districts/draws.json, districts.${chamber}.<district>.${c.id} (run ${scen.run_id ?? b.manifest.run_id})`, gap: null };
 }
 
 /** The tallest median at a level across the hero's bills (typical economy), so one scale serves every bill there. */
@@ -119,6 +145,42 @@ export function levelMax(sets: AreaSet[]): number {
   let m = 0;
   for (const s of sets) for (const f of s.figures.values()) if (f.q) m = Math.max(m, f.q.p50);
   return m;
+}
+
+// ---------------------------------------------------------------- measured coverage (D-437)
+
+/** The test record's measured coverage of the published county ranges (bundles/scorecard.json; R14 scorecard_problems
+ *  checks every figure text against its result file), in place of a fixed promise about the 80% range. */
+export interface ScorecardLike { tests: { key: string; name: string; result: { text: string }; figures: { label: string; parts: { ptr: string; text: string }[] }[] }[] }
+export function coverageLine(sc: ScorecardLike | null): string | null {
+  if (!sc) return null;
+  for (const t of sc.tests) {
+    const fig = (ptr: string) => t.figures.flatMap((f) => f.parts).find((p) => p.ptr === ptr)?.text;
+    const inside = fig("/county/arms/freeze3/coverage80");
+    if (!inside) continue;
+    const n = fig("/rows/county"), months = fig("/month");
+    return `Measured so far: ${inside} of ${n ?? "the"} counties scored${months ? ` over the first ${months} months of this year` : ""} fell inside the published 80% county ranges (test record result: ${t.result.text}).`;
+  }
+  return null;
+}
+
+// ---------------------------------------------------------------- the Full result link (D-437)
+
+/**
+ * Where "Full result" goes: the workspace, with the state, policy and economy in its address, for a state and choice it
+ * carries; the guided answer for a choice it does not carry (or a state it does not cover) that has results; the
+ * national map for a state with its current-law path only, or before a state is chosen. `note` says where, for the
+ * button's description.
+ */
+export function fullResult(base: string, state: string, c: Choice | null, e: Economy): { href: string; note: string; kind: "workspace" | "guided" | "national" } {
+  const econ = e !== "typical" ? `&economy=${e}` : "";
+  if (state === "US") return { href: `${base}national/`, note: "Opens the national map: every state's current-law path in a table.", kind: "national" };
+  const policies = POLICIES_BY_STATE[state] as string[] | undefined;
+  if (policies && (!c || policies.includes(c.id))) {
+    return { href: `${base}workspace/?state=${state}&geo=state${c ? `&policy=${c.id}` : ""}${econ}`, note: "Opens the workspace with this state, bill or reform and economy: permit history, five-year ranges, the map and every district.", kind: "workspace" };
+  }
+  if (c) return { href: `${base}guided/?state=${state}&choice=${c.id}${econ}`, note: "Opens the guided answer for this state, bill or reform and economy, with every figure's calculation and the odds.", kind: "guided" };
+  return { href: `${base}national/?show=${state}`, note: "Opens the national map at this state, with every state's figures in a table.", kind: "national" };
 }
 
 // ---------------------------------------------------------------- answer panel text
@@ -138,6 +200,33 @@ export interface HeroAnswer {
   economy: string;
   caveats: string[];
   driver: string | null;
+  /** "More on this result" (D-437): the five lenses and bottleneck, the separate lines (never added to the headline
+   *  unless the run says they are part of it), and the literature benchmark for rents and home values. */
+  more: {
+    lenses: string | null;
+    bottleneck: string | null;
+    lines: { label: string; range: string; note: string; inHeadline: boolean }[];
+    literature: { text: string; oneSigned: boolean } | null;
+  };
+}
+
+/** The literature benchmark's caveat, as the guided answer shows it (src/components/AnswerCard.tsx). */
+export const ONE_SIGNED = "This range is one-signed by construction: the benchmark never lets added homes raise rents or values, and its upper end of zero also stands for the studies that find little or no rent effect. It is a market-wide average and says nothing about particular neighbourhoods, renters or owners, or income groups.";
+const rangeOf = (q: Quant) => `median ${formatCount(q.p50)}, 80% range ${formatCount(q.p10)} to ${formatCount(q.p90)}`;
+function moreFor(a: AnswersFile, c: Choice, e: Economy): HeroAnswer["more"] {
+  const years = a.forecast_years;
+  const tOnly = e !== "typical" ? " (typical economy)" : "";
+  const lines = c.separate_lines.map((l) => ({ label: `${plain(l.label)}${tOnly}`, range: rangeOf(l.five_year), note: plain(l.note), inHeadline: !!l.in_headline }));
+  const mh = a.context.manufactured_placed_five_year;
+  if (mh) lines.push({ label: `Manufactured homes placed ${years[0]} to ${years[years.length - 1]} under current law${tOnly}`, range: rangeOf(mh), note: plain(a.context.manufactured_note ?? ""), inHeadline: false });
+  const lit = c.literature;
+  const lt = lit ? literatureText(lit) : null;
+  return {
+    lenses: c.lenses ? plain(c.lenses.strip) : null,
+    bottleneck: c.lenses ? plain(c.lenses.bottleneck) : null,
+    lines,
+    literature: lit ? (lt ? { text: plain(lt), oneSigned: true } : { text: `Not estimated. ${plain(lit.reason ?? "")}`, oneSigned: false }) : null,
+  };
 }
 
 export function heroAnswer(a: AnswersFile, c: Choice, e: Economy): HeroAnswer | null {
@@ -150,16 +239,17 @@ export function heroAnswer(a: AnswersFile, c: Choice, e: Economy): HeroAnswer | 
   const caveats: string[] = [];
   if (a.ranges) caveats.push(a.ranges.sum_note ? `${a.ranges.label} ${a.ranges.sum_note}` : a.ranges.label); // D-336, D-341
   if (c.headline_caution) caveats.push(plain(c.headline_caution));
-  if (c.sensitivity_note) caveats.push(c.sensitivity_note); // D-287: exactly as committed
+  if (c.sensitivity_note) caveats.push(plain(c.sensitivity_note)); // D-287: as committed, its record code removed on screen
+  if (c.reach_note) caveats.push(plain(c.reach_note));
   const stress = c.conditions[e]?.stress_label;
-  if (stress) caveats.push(`Downturn: ${plain(stress)} (E-135).`);
+  if (stress) caveats.push(`Downturn: ${plain(stress)}`);
   if (!c.headline_caution && !c.sensitivity_note && c.limits[0]) caveats.push(plain(c.limits[0]));
   const top = [...c.assumptions].sort((x, y) => y.swing - x.swing)[0];
   const driver = top ? `Biggest driver of the range: ${plain(top.label)}${c.sensitivity_basis ? " (from the detached ADU panel)" : ""}.` : null;
   return {
-    context: `${a.state} · ${billName(c)}`,
+    context: `${a.state} · ${choiceName(c)}`,
     confidence: k ? `${k.level[0]!.toUpperCase()}${k.level.slice(1)} confidence` : null,
-    lead: `${billName(c)} would likely add about `,
+    lead: `${c.kind === "bill" ? billName(c) : `The ${/^[A-Z][a-z]/.test(c.label) ? c.label[0]!.toLowerCase() + c.label.slice(1) : c.label}`} would likely add about `,
     median: `${formatCount(q.p50)} homes`,
     tail: " over five years, between ",
     low: formatCount(q.p10),
@@ -170,6 +260,7 @@ export function heroAnswer(a: AnswersFile, c: Choice, e: Economy): HeroAnswer | 
     economy: `Under a ${e} economy${e !== "typical" && c.conditions[e]?.same_as_typical ? " (same as typical for this bill)" : ""}.`,
     caveats,
     driver,
+    more: moreFor(a, c, e),
   };
 }
 
@@ -246,6 +337,12 @@ export function columnRadiusKm(km2: number): number {
  * Sized so neighbouring city districts do not overlap at the level's usual zoom.
  */
 export const COLUMN_RADIUS_KM: Record<Level, number> = { counties: 2.8, house: 1.0, senate: 1.8 };
+
+/** The column scale for a choice: one linear scale shared by every choice at the level (so heights compare across
+ *  choices), naming the tallest column this choice draws, not another choice's (D-437: the legend matches the map). */
+export function sharedScaleText(sharedMax: number, drawnMax: number, what: string): string {
+  return `Column height = ${what}. Linear scale, the same for every bill and reform here (a column ${formatCount(sharedMax)} homes high is the tallest any of them draws); the tallest column drawn now is ${formatCount(drawnMax)} homes. Every column has the same footprint, so only its height carries the number.`;
+}
 
 /** Column height scale text (docs/HERO-PROTOTYPE.md: "column height = median added homes", and whether it is linear). */
 export function scaleText(max: number, what: string): string {

@@ -30,12 +30,17 @@ const STATES_ANSWER = [["PA", ["hb2186", "sb1346", "hb2185", "hb2155", "middle",
 const WS = [["PA", ["current", "hb2186", "sb1346", "hb2185", "hb2155", "middle", "tod", "fees"]], ["NH", ["current", "adu", "middle"]]] as const;
 const GEOS = ["state", "county:42003", "county:42101", "county:42053", "house:057", "senate:012", "municipality:4200300724"];
 export const PAGES: string[] = [
-  "/", "/compare/", "/chamber/", "/map/", "/states/", "/outputs/", "/scorecard/",
+  "/", "/guided/", "/compare/", "/chamber/", "/map/", "/states/", "/outputs/", "/scorecard/",
+  // D-437: the front door (the 3D map intro) at its national view, a state with each kind of result, the flat map
+  // it falls back to without WebGL, and every bill and reform of every state with results through the guided answer
+  ...STATES_ANSWER.flatMap(([st, cs]) => cs.map((c) => `/?state=${st}&bill=${c}`)),
+  "/?state=PA&bill=hb2186&level=counties&economy=expansion", "/?state=PA&bill=sb1346&level=senate&area=001", "/?state=PA&bill=hb2185&economy=downturn",
+  "/?state=TX", "/?state=DC", "/?state=PA&bill=hb2186&flat=1", "/?state=NH&bill=middle&flat=1",
   // D-433: the national map, at its default state, a large state and the smallest area (Washington DC)
   "/national/", "/national/?show=TX", "/national/?show=DC",
-  ...STATES_ANSWER.flatMap(([st, cs]) => cs.map((c) => `/?state=${st}&choice=${c}`)),
+  ...STATES_ANSWER.flatMap(([st, cs]) => cs.map((c) => `/guided/?state=${st}&choice=${c}`)),
   // D-436: the guided answer's way into the workspace: a choice the workspace does not carry, and an economy carried over
-  "/?state=NH&choice=single_stair", "/?state=PA&choice=hb2186&economy=downturn", "/workspace/?state=PA&geo=state&policy=hb2186&economy=downturn",
+  "/guided/?state=NH&choice=single_stair", "/guided/?state=PA&choice=hb2186&economy=downturn", "/workspace/?state=PA&geo=state&policy=hb2186&economy=downturn",
   ...STATES_ANSWER.map(([st]) => `/chamber/?state=${st}`), ...STATES_ANSWER.map(([st]) => `/map/?state=${st}`), ...STATES_ANSWER.map(([st]) => `/compare/?state=${st}`),
   ...WS.flatMap(([st, ps]) => ps.map((p) => `/workspace/?state=${st}&policy=${p}`)),
   ...GEOS.map((g) => `/workspace/?state=PA&policy=hb2185&geo=${g}`), ...GEOS.map((g) => `/workspace/?state=PA&policy=hb2186&geo=${g}`),
@@ -116,7 +121,7 @@ async function main() {
       for (const p of pages) {
         errors.length = 0;
         await send("Page.navigate", { url: BASE + p });
-        await new Promise((r) => setTimeout(r, 4500));
+        await new Promise((r) => setTimeout(r, p.startsWith("/?") || p === "/" ? 9000 : 4500)); // the front door's flight and rising columns
         const r = await send("Runtime.evaluate", { expression: SCAN, awaitPromise: true, returnByValue: true });
         const v = JSON.parse(r.result?.result?.value ?? "{}");
         const row = { page: p, width, ...v, errors: [...errors] };

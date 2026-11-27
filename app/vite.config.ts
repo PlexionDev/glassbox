@@ -1,6 +1,6 @@
-// Static multi-page build: /, /compare/, /chamber/, /map/, /national/, /workspace/, /outputs/, /states/ (local prototypes) and /scorecard/ (the test record, D-427). No server, no database.
+// Static multi-page build: / (the front door, D-437), /guided/, /compare/, /chamber/, /map/, /national/, /workspace/, /outputs/, /states/ and /scorecard/ (the test record, D-427). No server, no database.
 // D-433: /national/ is the national map rebuilt as a finished page (plain SVG, no WebGL; a table of every figure with its source).
-// The 3D motion study it came from (/hero-prototype/, docs/HERO-PROTOTYPE.md) stays out of the build (D-432); the dev server still opens it for review.
+// D-437: the 3D map study (docs/HERO-PROTOTYPE.md) finished as the front door at /; the guided answer moved to /guided/.
 import { copyFileSync, createReadStream, existsSync, mkdirSync, readFileSync, realpathSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -72,6 +72,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         index: resolve(root, "index.html"),
+        guided: resolve(root, "guided/index.html"),
         compare: resolve(root, "compare/index.html"),
         chamber: resolve(root, "chamber/index.html"),
         map: resolve(root, "map/index.html"),
