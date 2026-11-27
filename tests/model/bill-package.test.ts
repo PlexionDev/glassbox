@@ -188,3 +188,24 @@ test("freeze-5: HB 2185's 602(d) tiers on the ledger; alone it reproduces its ow
     assert.throws(() => packageCells({ lots: 10, roomMm: 10, reachMm: 1, sfOnly: 1, mmTierShares: [0.5, 0.2] }), /tier shares add to/);
   } finally { rmSync(troot, { recursive: true, force: true }); }
 });
+
+test("D-440: ADUs on attached one-family lots (their own ledger) add to the package's ADU homes as they are, draw by draw", () => {
+  const aroot = mkdtempSync(join(tmpdir(), "bill-package-attached-"));
+  try {
+    const cs = counties([1, 1]);
+    const attachedCY = cs.map((_, i) => years.map((_, h) => draw((d) => 3 + 2 * i + h + 0.05 * d)));
+    const attached = scen("adu_all_types_on_attached_lots", cs, attachedCY);
+    const dump = new LedgerDump(join(aroot, "hb2186"), { state: "99", draws: D, years, mmMinUnits: 2, mmMaxUnits: 6, params, aduRoomShare: ADU_REF, mmRoomShare: MM_REF, counties: cs });
+    for (const c of ["typical", "expansion", "downturn"] as Econ[]) dump.economy(c, { baseline, middle: middle(cs), parking: parking(cs), adu: { ...aduParts(cs), attached } });
+    const withAtt = new Dump(join(aroot, "hb2186"));
+    assert.ok(withAtt.has("typical", "adu_attached/0/0") && !dumps.hb2186!.has("typical", "adu_attached/0/0"), "written only when the run has attached lots");
+    const pk = ledgerPackage("typical", withAtt, dumps.hb2185), pk0 = ledgerPackage("typical", dumps.hb2186, dumps.hb2185);
+    for (let i = 0; i < cs.length; i++) for (let h = 0; h < Y; h++) for (let d = 0; d < D; d++)
+      assert.ok(Math.abs(pk.adu![i]![h]![d]! - pk0.adu![i]![h]![d]! - attachedCY[i]![h]![d]!) < 1e-9, `county ${i} year ${h} draw ${d}`);
+    // missing middle builds on detached lots only: its homes and the overlapping lots do not move
+    for (let i = 0; i < cs.length; i++) for (let d = 0; d < D; d++) {
+      assert.equal(pk.overlapLots[i]![d], pk0.overlapLots[i]![d]);
+      for (let h = 0; h < Y; h++) assert.equal(pk.mm![i]![h]![d], pk0.mm![i]![h]![d]);
+    }
+  } finally { rmSync(aroot, { recursive: true, force: true }); }
+});
