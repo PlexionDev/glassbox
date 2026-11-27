@@ -258,6 +258,12 @@ export function ProvenanceBody({ v, headingLevel = 3 }: { v: ProvenanceView; hea
             <ul className="pv-refs">{v.refs.map((r) => <li key={`${r.file}#${r.pointer}`}>{r.record}: <span className="pv-mono pv-wrap">{r.file}{r.pointer ? `, at ${r.pointer}` : ""}</span></li>)}</ul>
           </>
         )}
+        {v.rawSources.length > 0 && (
+          <>
+            <p className="pv-k pv-refs-title">Exact source, as the record states it</p>
+            <ul className="pv-refs">{v.rawSources.map((r) => <li key={r}><span className="pv-mono pv-wrap">{r}</span></li>)}</ul>
+          </>
+        )}
         {v.records.length > 0 && <p className="pv-in-note">Decisions and tests behind it: {v.records.join("; ")}.</p>}
       </details>
 
