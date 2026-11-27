@@ -45,6 +45,7 @@ import { ScopePanel } from "./ScopePanel.tsx";
 import { LeverPanel } from "./LeverPanel.tsx";
 import { Results, type CompareSide } from "./Results.tsx";
 import { GlobalSourcesToggle, PanelSources, SourcesContext } from "./Sources.tsx";
+import { sourcesHash } from "../url.ts";
 import { areasFor, statesOf, type GFC, type WsGeo } from "./WorkspaceMap.tsx";
 import { RangesNote } from "../RangesNote.tsx";
 import { FiscalPanel } from "../FiscalPanel.tsx";
@@ -124,7 +125,7 @@ export function Workspace() {
   useEffect(() => {
     const lq = st === "PA" ? leversQuery(rawView.policy, user) : "";
     const extra = `${level !== (rawView.geo.kind === "state" ? defaultLevel(st) : rawView.geo.kind) ? `&map=${level}` : ""}${measure !== "added" ? `&measure=${measure}` : ""}${lq ? `&${lq}` : ""}${cmp ? `&cmp=${cmp}` : ""}`;
-    window.history.replaceState(null, "", `${window.location.pathname}${viewQuery(rawView, lastYear)}${extra}`);
+    window.history.replaceState(null, "", `${window.location.pathname}${viewQuery(rawView, lastYear)}${extra}${sourcesHash()}`);
   }, [rawView, lastYear, level, measure, st, user, cmp]);
   const set = (p: Partial<View>) => setView((v) => ({ ...v, ...p }));
   const setPolicy = (p: PolicyId) => { setUser({}); set({ policy: p }); };
@@ -365,7 +366,7 @@ export function Workspace() {
           {conf && choice && view.geo.kind === "state" && !yours && zoningLine(choice) && <p className="ws-conf" data-zoning="borrowed">{zoningLine(choice)}</p>}
         </div>
         {districtNote && <p className="ws-note">{districtNote}</p>}
-        <PanelSources panel="answer" lines={[answerSrc ? `Figure: ${answerSrc}` : null, choice ? `Confidence: display rules in bundles/${st.toLowerCase()}/answers.json#/display_rules` : null]} codes={[...(choice?.sensitivity_note ? ["D-287"] : []), ...(isMiddle(view.policy) ? ["E-191", "D-347"] : []), ...(district && st === "PA" ? ["E-181"] : [])]} />
+        <PanelSources panel="answer" steps={choice && view.geo.kind === "state" && !yours ? choice.math.steps : undefined} assumptions={choice && view.geo.kind === "state" && !yours ? choice.assumptions : undefined} figure={typeof answer === "string" ? answer : undefined} title={`${name}: ${policyLabel ?? "current law"}`} topic={choice ? "reform" : "baseline"} what={choice ? `median and 80% range of added homes likely permitted over five years (${period}), relative to current law, ${ECONOMY_LABEL[view.economy].toLowerCase()} economy` : `median and 80% range of homes likely permitted over five years (${period}) under current law, ${ECONOMY_LABEL[view.economy].toLowerCase()} economy`} lines={[answerSrc ? `Figure: ${answerSrc}` : null, choice ? `Confidence: display rules in bundles/${st.toLowerCase()}/answers.json#/display_rules` : null]} codes={[...(choice?.sensitivity_note ? ["D-287"] : []), ...(isMiddle(view.policy) ? ["E-191", "D-347"] : []), ...(district && st === "PA" ? ["E-181"] : [])]} />
       </section>
 
       <section className="ws-card ws-market" id="ws-market" aria-labelledby="ws-market-title">
@@ -390,7 +391,7 @@ export function Workspace() {
               )}
             </>;
           })() : <p className="ws-note">Permit history and the year-by-year path: {NOT_AVAILABLE} for New Hampshire in the workspace (no history extract or yearly fields are committed for it). The five-year figures are beside.</p>}
-          <PanelSources panel="timeline" lines={[read(src.timeline)]} codes={district && st === "PA" ? ["E-181", "D-318"] : ["D-318"]} />
+          <PanelSources panel="timeline" figure={`${name}: homes permitted per year`} lines={[read(src.timeline)]} codes={district && st === "PA" ? ["E-181", "D-318"] : ["D-318"]} />
         </section>
 
         <section className="ws-card ws-five" aria-labelledby="ws-five-title">
@@ -420,7 +421,7 @@ export function Workspace() {
           <RangesNote ranges={answers.ranges} />
           <BustCoverage line={bust} />
           <p className="ws-note">Hover a figure for its exact source.</p>
-          <PanelSources panel="five" lines={[
+          <PanelSources panel="five" figure={`${name}: next five years, ${period}`} topic={choice ? "reform" : "baseline"} lines={[
             st === "PA" ? `Published runs ${Object.values(ws.runs).map((r) => r.run_id).join(", ")} (model ${ws.model_code_sha256}${tagFor(ws.model_code_sha256) ? `: model version ${tagFor(ws.model_code_sha256)}` : ""}), their yearly figures (D-318); Census Building Permits Survey.` : `New Hampshire answer bundle (runs ${Object.values(nh.runs).map((r) => r.run_id).join(", ")}) and district bundle (run ${nhB.manifest.run_id}).`,
             yours && resolved.kind === "exact" ? `Your assumptions: lever run ${lv.runs[resolved.run]!.run_id} (${resolved.run}), bundles/pa/levers.json#/blocks/${resolved.run}/${resolved.scenario}` : null,
             yours && resolved.kind === "approximate" ? `Your assumptions: straight line between ${resolved.estimate.between.join(" and ")}, bundles/pa/levers.json` : null,
@@ -436,7 +437,7 @@ export function Workspace() {
             ? fig(forecast?.addedFive ?? null, `added homes under ${policyLabel}`)
             : nhFig?.added ? qText(nhFig.added) : <span className="ws-na">{NOT_AVAILABLE}</span>} over five years, relative to current law.</>}</p>}
           <LeverPanel f={lv} policy={view.policy} policyLabel={policyLabel} user={user} onChange={setUser} onReset={reset} resolved={resolved} areaName={name} available={st === "PA"} geo={view.geo} />
-          <PanelSources panel="policy" lines={[read(src.levers)]} />
+          <PanelSources panel="policy" figure={`${name}: ${policyLabel ?? "current law"}, policy options`} lines={[read(src.levers)]} />
         </section>
 
         <section className="ws-card ws-res" aria-labelledby="ws-res-title">
@@ -463,7 +464,7 @@ export function Workspace() {
             context={context} caveats={measure !== "current" && isMiddle(view.policy) ? caveatsHere : null}
             source={`${level === "states" ? "bundles/hero.json (current path) and the state's own bundles (added homes)" : st === "PA" ? `bundles/pa/workspace.json${yours ? " and bundles/pa/levers.json (your assumptions)" : ""}, ${MAP_LEVELS.find((l) => l.id === level)!.label.toLowerCase()}` : "bundles/nh/districts/draws.json"}; boundaries: Census cartographic files 1:500,000 (2024) and TIGER/Line 2026 districts, public domain`}
             levelNote={levelNote} />
-          <PanelSources panel="map" lines={[read(src.map)]} />
+          <PanelSources panel="map" figure={`Map, places and ranking: ${name}`} lines={[read(src.map)]} />
         </section>
 
         <section className="ws-card ws-funnel" aria-labelledby="ws-fun-title">
@@ -474,7 +475,7 @@ export function Workspace() {
               addedFiveYours={runKey ? forecastFor(wsE, view.geo, view.policy, "typical")?.addedFive ?? null : null} />
             {view.economy !== "typical" && <p className="ws-note">The funnel is shown for the typical economy, whatever the economy chosen above.</p>}
           </> : <NhPencils geo={view.geo} />}
-          <PanelSources panel="funnel" lines={[read(src.funnel)]} />
+          <PanelSources panel="funnel" figure={`${name}: homes the bill allows to homes likely built`} topic={st === "PA" ? "funnel" : "nh"} lines={[read(src.funnel)]} />
         </section>
 
         <section className="ws-card ws-outputs" aria-labelledby="ws-out-title">
@@ -487,7 +488,7 @@ export function Workspace() {
             )) : <li className="ws-note">District report, briefing memo, research paper and draft legislation: {NOT_AVAILABLE} for New Hampshire (built for Pennsylvania).</li>}
             {st === "PA" && <li><a href={`${BASE}outputs/`}>Standing pages: every county and district, each tracked bill</a></li>}
           </ul>
-          <PanelSources panel="outputs" lines={[read(src.outputs)]} />
+          <PanelSources panel="outputs" figure={`Outputs for ${name}`} lines={[read(src.outputs)]} />
         </section>
       </main>
       <footer className="ws-footer"><p className="ws-note" data-freeze="footer">Glassbox Housing. Every number traceable. {freezeLabel()}</p></footer>

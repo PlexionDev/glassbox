@@ -152,3 +152,68 @@
     --nat-sel: #f0a12c;
   }
 }
+
+/*
+ * Sources view (D-443, components/Provenance.tsx; provenance.css): one cobalt accent for links and actions, and one
+ * colour per way an input is known. The kind is also carried by its word and by the rule's line style (solid for
+ * measured, dotted for estimated or borrowed, dashed for assumed), so colour is never the only signal.
+ */
+:root {
+  --pv-ink: #0f1b2d;
+  --pv-ink-soft: #33465c;
+  --pv-muted: #5d6e82;
+  --pv-line: #d8e0ea;
+  --pv-card: #ffffff;
+  --pv-well: #f4f7fb;
+  --pv-accent: #2353c9;
+  --pv-accent-soft: #e6edfc;
+  --pv-code-bg: #0f1b2d;
+  --pv-code-fg: #e3ebf7;
+  --pv-measured: #11643a;
+  --pv-measured-bg: #e2f3e9;
+  --pv-estimated: #1f4598;
+  --pv-estimated-bg: #e5ecfa;
+  --pv-borrowed: #7a4c00;
+  --pv-borrowed-bg: #fbefd5;
+  --pv-assumed: #8c3412;
+  --pv-assumed-bg: #fbe7de;
+  --pv-rule: #3d4a5c;
+  --pv-rule-bg: #e8ecf1;
+  --pv-result: #0f1b2d;
+  --pv-result-bg: #e9edf3;
+  --pv-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --pv-ink: #ecf1f8;
+    --pv-ink-soft: #c3cedb;
+    --pv-muted: #9aa8b8;
+    --pv-line: #3a4656;
+    --pv-card: #1b2230;
+    --pv-well: #141a25;
+    --pv-accent: #8fb0ff;
+    --pv-accent-soft: #24324d;
+    --pv-code-bg: #0b0f16;
+    --pv-code-fg: #dfe8f5;
+    --pv-measured: #7fd6a4;
+    --pv-measured-bg: #173326;
+    --pv-estimated: #a9c2ff;
+    --pv-estimated-bg: #1d2a46;
+    --pv-borrowed: #f2c46b;
+    --pv-borrowed-bg: #3a2c10;
+    --pv-assumed: #f5a585;
+    --pv-assumed-bg: #3d2117;
+    --pv-rule: #c9d3df;
+    --pv-rule-bg: #2a3341;
+    --pv-result: #ecf1f8;
+    --pv-result-bg: #2a3341;
+  }
+  /* the workspace keeps its light surfaces in dark mode, so its sources view stays light too */
+  .ws {
+    --pv-ink: #0f1b2d; --pv-ink-soft: #33465c; --pv-muted: #5d6e82; --pv-line: #d8e0ea; --pv-card: #ffffff; --pv-well: #f4f7fb;
+    --pv-accent: #2353c9; --pv-accent-soft: #e6edfc; --pv-code-bg: #0f1b2d; --pv-code-fg: #e3ebf7;
+    --pv-measured: #11643a; --pv-measured-bg: #e2f3e9; --pv-estimated: #1f4598; --pv-estimated-bg: #e5ecfa;
+    --pv-borrowed: #7a4c00; --pv-borrowed-bg: #fbefd5; --pv-assumed: #8c3412; --pv-assumed-bg: #fbe7de;
+    --pv-rule: #3d4a5c; --pv-rule-bg: #e8ecf1; --pv-result: #0f1b2d; --pv-result-bg: #e9edf3;
+  }
+}

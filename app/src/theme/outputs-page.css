@@ -3,6 +3,7 @@
  * index. Hidden in print, so the printed page is the document alone (outputs-doc.css).
  */
 @import "./tokens.css";
+@import "./provenance.css";
 .out-page { max-width: 8.2in; margin: 0 auto; padding: 12px 16px 32px; }
 .out-toolbar { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; font-size: 14px; padding: 10px 0; border-bottom: 1px solid var(--doc-rule); }
 .out-toolbar a { color: var(--doc-accent); }

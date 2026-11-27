@@ -1,0 +1,122 @@
+/*
+ * Sources view (D-443, components/Provenance.tsx): the readable record behind a figure. Imported by theme.css,
+ * workspace.css and outputs-page.css, so every page draws it the same way. Colours come from the --pv-* tokens
+ * in tokens.css (light and dark). Layout: one column on a phone; label and value side by side from 560px.
+ */
+.pv {
+  --pv-radius: 14px;
+  margin: 12px 0 4px;
+  padding: 18px 20px 16px;
+  background: var(--pv-card);
+  color: var(--pv-ink);
+  border: 1px solid var(--pv-line);
+  border-radius: var(--pv-radius);
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: left;
+  max-width: 880px;
+}
+.pv a { color: var(--pv-accent); text-underline-offset: 2px; }
+.pv a:focus-visible, .pv summary:focus-visible, .pv button:focus-visible, .pv pre:focus-visible { outline: 3px solid var(--pv-accent); outline-offset: 2px; border-radius: 4px; }
+.pv-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+.pv-mono { font-family: var(--pv-font-mono); font-size: 12.5px; }
+.pv-wrap { overflow-wrap: anywhere; word-break: break-word; }
+.pv-k { font-size: 11px; font-weight: 650; letter-spacing: 0.06em; text-transform: uppercase; color: var(--pv-muted); }
+
+/* the figure */
+.pv-head { padding-bottom: 12px; border-bottom: 1px solid var(--pv-line); }
+.pv-eyebrow { margin: 0 0 4px; font-size: 11px; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; color: var(--pv-accent); }
+.pv .pv-figure { margin: 0; font-size: 18px; line-height: 1.3; font-weight: 680; letter-spacing: -0.005em; color: var(--pv-ink); font-variant-numeric: tabular-nums; }
+.pv-what { margin: 4px 0 0; color: var(--pv-ink-soft); font-size: 14px; }
+
+/* sections */
+.pv-block { margin-top: 16px; }
+.pv .pv-h { margin: 0 0 8px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--pv-muted); }
+.pv-method p { margin: 0 0 6px; max-width: 68ch; }
+.pv-in-note { margin: 6px 0 0; color: var(--pv-ink-soft); font-size: 13px; }
+
+/* inputs: a receipt line per input, its rule's style and colour saying how it is known */
+.pv-inputs { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.pv-input { --pv-k-fg: var(--pv-rule); --pv-k-bg: var(--pv-rule-bg); --pv-k-line: solid; padding: 8px 0 8px 14px; border-left: 3px var(--pv-k-line) var(--pv-k-fg); }
+.pv-input[data-kind="measured"] { --pv-k-fg: var(--pv-measured); --pv-k-bg: var(--pv-measured-bg); }
+.pv-input[data-kind="estimated"] { --pv-k-fg: var(--pv-estimated); --pv-k-bg: var(--pv-estimated-bg); --pv-k-line: dotted; }
+.pv-input[data-kind="borrowed"] { --pv-k-fg: var(--pv-borrowed); --pv-k-bg: var(--pv-borrowed-bg); --pv-k-line: dotted; }
+.pv-input[data-kind="assumed"] { --pv-k-fg: var(--pv-assumed); --pv-k-bg: var(--pv-assumed-bg); --pv-k-line: dashed; }
+.pv-input[data-kind="setting"] { --pv-k-line: dashed; }
+.pv-input[data-kind="result"] { --pv-k-fg: var(--pv-result); --pv-k-bg: var(--pv-result-bg); --pv-k-line: double; border-left-width: 4px; }
+.pv-in-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
+.pv-in-name { font-weight: 600; color: var(--pv-ink); }
+.pv-in-value { margin: 2px 0 0; font-variant-numeric: tabular-nums; color: var(--pv-ink); overflow-wrap: anywhere; }
+.pv-kind { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 650; line-height: 1.6; white-space: nowrap; color: var(--pv-k-fg); background: var(--pv-k-bg); }
+.pv-src { display: grid; grid-template-columns: 1fr; gap: 2px; margin: 8px 0 0; padding: 8px 10px; background: var(--pv-well); border-radius: 8px; font-size: 13px; }
+.pv-src > div, .pv-run > div { display: grid; grid-template-columns: 1fr; }
+.pv-src dt, .pv-run dt { color: var(--pv-muted); font-size: 12px; }
+.pv-src dd, .pv-run dd { margin: 0; overflow-wrap: anywhere; }
+
+/* data the run read, by publisher */
+.pv-data { margin-top: 16px; border-top: 1px solid var(--pv-line); padding-top: 4px; }
+.pv-data > summary, .pv-fold > summary, .pv-raw > summary { cursor: pointer; padding: 10px 0; font-weight: 650; color: var(--pv-ink); list-style: none; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+.pv-data > summary::-webkit-details-marker, .pv-fold > summary::-webkit-details-marker, .pv-raw > summary::-webkit-details-marker { display: none; }
+.pv-data > summary::before, .pv-fold > summary::before, .pv-raw > summary::before { content: ""; width: 7px; height: 7px; border-right: 2px solid var(--pv-accent); border-bottom: 2px solid var(--pv-accent); transform: rotate(-45deg); transition: transform 140ms ease; flex: 0 0 auto; align-self: center; margin-right: 2px; }
+.pv-data[open] > summary::before, .pv-fold[open] > summary::before, .pv-raw[open] > summary::before { transform: rotate(45deg); }
+.pv-sum-meta { font-weight: 400; font-size: 13px; color: var(--pv-muted); }
+.pv-pub { margin: 4px 0 12px; }
+.pv .pv-pub-name { margin: 0 0 4px; font-size: 13px; font-weight: 700; color: var(--pv-ink-soft); }
+.pv-pub-rows { list-style: none; margin: 0; padding: 0; }
+.pv-pub-rows li { padding: 7px 0 7px 12px; border-left: 3px solid var(--pv-measured); border-top: 1px solid var(--pv-line); }
+.pv-pub-rows li:first-child { border-top: 0; }
+.pv-pub-dataset { display: block; font-weight: 600; font-size: 13.5px; }
+.pv-pub-meta { display: flex; flex-wrap: wrap; gap: 2px 16px; font-size: 12.5px; color: var(--pv-ink-soft); }
+.pv-pub-meta .pv-k { margin-right: 4px; font-size: 10.5px; }
+
+/* run */
+.pv-run { display: grid; gap: 4px; margin: 0; font-size: 13.5px; }
+.pv-run-tight { margin-top: 8px; font-size: 13px; }
+
+/* the folds: reproduce, cite, raw */
+.pv-fold, .pv-raw { margin-top: 4px; border-top: 1px solid var(--pv-line); }
+.pv-fold > :not(summary), .pv-raw > :not(summary) { margin-bottom: 10px; }
+.pv-repro + .pv-repro { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--pv-line); }
+.pv-repro-name { margin: 0 0 6px; font-weight: 600; }
+.pv-cmd { display: flex; align-items: flex-start; gap: 8px; padding: 10px 12px; background: var(--pv-code-bg); color: var(--pv-code-fg); border-radius: 10px; }
+.pv-cmd code { flex: 1; font-family: var(--pv-font-mono); font-size: 12.5px; line-height: 1.55; overflow-wrap: anywhere; white-space: pre-wrap; }
+.pv-cmd .pv-copy { color: var(--pv-code-fg); border-color: var(--pv-code-fg); background: transparent; }
+.pv-refs-title { margin: 12px 0 4px; }
+.pv-refs { margin: 0; padding-left: 18px; font-size: 13px; }
+.pv-refs li { margin: 2px 0; }
+.pv-refs-open { padding-left: 0; list-style: none; }
+.pv-refs-open li { padding: 6px 0 6px 12px; border-left: 3px solid var(--pv-rule); margin: 0 0 6px; }
+.pv-cite-box { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; background: var(--pv-well); border: 1px solid var(--pv-line); border-radius: 10px; margin: 4px 0 10px; }
+.pv-cite-box > :first-child { flex: 1; min-width: 0; }
+.pv-cite-text { margin: 0; font-size: 13.5px; overflow-wrap: anywhere; }
+.pv-bib, .pv-json { margin: 0; font-family: var(--pv-font-mono); font-size: 12px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.pv-copy { flex: 0 0 auto; font: inherit; font-size: 12px; font-weight: 650; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--pv-accent); background: var(--pv-card); color: var(--pv-accent); cursor: pointer; }
+.pv-copy:hover { background: var(--pv-accent-soft); }
+.pv-raw-item { margin: 0 0 12px; }
+.pv-raw-item figcaption { font-size: 12.5px; color: var(--pv-ink-soft); margin-bottom: 4px; overflow-wrap: anywhere; }
+.pv-json { max-height: 360px; overflow: auto; padding: 10px 12px; background: var(--pv-code-bg); color: var(--pv-code-fg); border-radius: 10px; }
+
+/* the button that opens a figure's sources where a page had none */
+.pv-wrapper { margin: 8px 0; }
+.pv-toggle { font: inherit; font-size: 13px; font-weight: 600; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--pv-line); background: var(--pv-card); color: var(--pv-accent); cursor: pointer; }
+.pv-toggle[aria-expanded="true"] { background: var(--pv-accent-soft); border-color: var(--pv-accent); }
+
+/* inside the workspace's small-print sources area, the view keeps its own type */
+.ws-src .pv { font-size: 14px; color: var(--pv-ink); }
+
+@media (min-width: 560px) {
+  .pv-src > div, .pv-run > div { grid-template-columns: 9.5rem 1fr; gap: 12px; }
+}
+@media (max-width: 420px) {
+  .pv { padding: 14px 14px 12px; border-radius: 12px; }
+  .pv .pv-figure { font-size: 16.5px; }
+  .pv-cite-box, .pv-cmd { flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pv-data > summary::before, .pv-fold > summary::before, .pv-raw > summary::before { transition: none; }
+}
+@media print {
+  .pv-copy, .pv-toggle { display: none; }
+  .pv-fold, .pv-raw { display: none; }
+}
+.pv-head + .pv-data { border-top: 0; margin-top: 4px; }
