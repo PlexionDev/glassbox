@@ -1,8 +1,11 @@
 /** The front door's dialogs (D-437): "How was this made?" (the calculation, the run and its sources, from the bundle)
  *  and "Find a district" (a keyboard-searchable list of every area at the chosen level with its figure; choosing one
- *  centres the map on it and pins its reading). Native <dialog>. */
-import { Fragment, useEffect, useMemo, useRef, useState } from "react";
-import type { AnswersFile, Choice, Economy } from "../../../lib/answers.ts";
+ *  centres the map on it and pins its reading). Native <dialog>. D-443: "How was this made?" shows the shared readable
+ *  sources view (Provenance.tsx) for the choice: its calculation chain and assumptions as inputs, their sources, the run,
+ *  the command and a citation. */
+import { useEffect, useMemo, useRef, useState } from "react";
+import { periodLabel, type AnswersFile, type Choice, type Economy } from "../../../lib/answers.ts";
+import { ProvenanceFor } from "../Provenance.tsx";
 import { plain, type AreaSet } from "../../../lib/hero.ts";
 import { formatCount } from "../../../lib/stats.ts";
 
@@ -37,26 +40,21 @@ export function HowDialog({ open, onClose, answers, choice, economy, areas, full
           <>
             <h2 id="how-title">How was this made?</h2>
             <p>{plain(choice.description)}</p>
-            <h3>The calculation</h3>
-            <p>{plain(choice.math.equation)}</p>
-            <dl>
-              {choice.math.steps.slice(0, 8).map((s) => (
-                <Fragment key={s.label}><dt>{plain(s.label)}</dt><dd>{plain(s.value)}{s.source ? <> <span className="mono">{plain(s.source)}</span></> : null}</dd></Fragment>
-              ))}
-            </dl>
             <h3>Where the map's figures come from</h3>
             <p>{areas?.source ? plain(areas.source) : "No area figures are drawn for this choice."} {areas?.level !== "counties" && areas?.source ? "District figures share each county's homes out to its districts by population." : ""}</p>
             {economy !== "typical" && <p>Economy: {economy}. {plain(answers.economy_limits[0] ?? "")}</p>}
-            <h3>Reproduce</h3>
-            <dl>
-              <dt>Run</dt><dd className="mono">{run.run_id}</dd>
-              <dt>Command</dt><dd className="mono">{run.command}</dd>
-              <dt>Model code</dt><dd className="mono">{run.model_code_sha256}</dd>
-              <dt>Assumptions</dt><dd>{plain(run.assumptions_versions.join(", "))}</dd>
-            </dl>
-            <h3>Sources</h3>
-            <ul>{run.data_versions.slice(0, 12).map((d) => <li key={d.source}>{plain(d.source)}: {plain(d.version)}</li>)}</ul>
-            {run.data_versions.length > 12 && <p>{run.data_versions.length - 12} more sources in the full result.</p>}
+            {/* D-443: the calculation, its inputs and sources, the run, the command and a citation, in the shared sources view */}
+            <ProvenanceFor headingLevel={3} meta={{
+              id: `how-${choice.id}`,
+              topic: choice.kind === "bill" ? "bills" : "reform",
+              title: `${answers.state}: ${choice.label}`,
+              figure: `${choice.label}, ${answers.state}`,
+              what: `median and 80% range of added homes likely permitted over five years, ${periodLabel(answers.forecast_years)}, relative to current law, ${economy} economy`,
+              lines: [`published run ${run.run_id}`, `bundles/${answers.state_abbr.toLowerCase()}/answers.json#/choices/${answers.choices.indexOf(choice)}/math`],
+              runIds: [run.run_id],
+              steps: choice.math.steps,
+              assumptions: choice.assumptions,
+            }} />
             <p><a href={fullHref}>Open the full result</a> for every figure's calculation, the editable assumptions and the odds.</p>
           </>
         )}

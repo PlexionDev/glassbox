@@ -5,6 +5,7 @@
 @import "./tokens.css";
 @import "maplibre-gl/dist/maplibre-gl.css";
 @import "./fiscal.css";
+@import "./provenance.css";
 
 * { box-sizing: border-box; }
 body { margin: 0; font-family: var(--hero-font); color: var(--hero-ink); background: var(--hero-page); -webkit-font-smoothing: antialiased; }
