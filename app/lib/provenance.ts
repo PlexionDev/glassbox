@@ -123,6 +123,8 @@ export interface ProvenanceView {
   runs: RunFacts[];
   refs: RefFacts[];
   records: string[];
+  /** Exact source strings from the caller, verbatim, for "Reproduce this". */
+  rawSources: string[];
   citation: Citation;
 }
 
@@ -438,6 +440,8 @@ export interface ViewInput {
   figure: string;
   what: string;
   topic: MethodTopic;
+  /** Exact source strings a caller holds (a bundle path with a dotted pointer, say), shown verbatim under "Reproduce this". */
+  rawSources?: string[];
   /** Calculation chain and assumption rows, when the figure has them. */
   steps?: MathStep[];
   assumptions?: AssumptionRow[];
@@ -449,10 +453,10 @@ export interface ViewInput {
 }
 
 export function provenanceView(v: ViewInput): ProvenanceView {
-  const refs = v.lines.flatMap((l) => [...runPointerRefs(v.p, l), ...refsIn(l)]);
+  const refs = [...v.lines, ...(v.rawSources ?? [])].flatMap((l) => [...runPointerRefs(v.p, l), ...refsIn(l)]);
   const seen = new Set<string>();
   const uniqRefs = refs.filter((r) => { const k = `${r.file}#${r.pointer}`; if (seen.has(k)) return false; seen.add(k); return true; });
-  const ids = [...new Set([...(v.runIds ?? []), ...v.lines.flatMap((l) => runsIn(v.p, l, refsIn(l)))])];
+  const ids = [...new Set([...(v.runIds ?? []), ...[...v.lines, ...(v.rawSources ?? [])].flatMap((l) => runsIn(v.p, l, refsIn(l)))])];
   const runs = ids.map((id) => runFacts(v.p, id));
   const first = ids[0];
   const inputs: InputRow[] = [
@@ -470,7 +474,7 @@ export function provenanceView(v: ViewInput): ProvenanceView {
   return {
     title: v.title, figure: v.figure, what: v.what, inputs, data,
     method: methodFacts(v.topic, v.p.model.tag),
-    runs, refs: uniqRefs, records,
+    runs, refs: uniqRefs, records, rawSources: v.rawSources ?? [],
     citation: citation({ title: v.title, figure: v.figure, what: v.what, tag: v.p.model.tag, modelCode: v.p.model.model_code, runIds: ids, link: v.link, accessed: v.accessed }),
   };
 }
