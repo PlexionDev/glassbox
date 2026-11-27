@@ -1,0 +1,1780 @@
+{
+ "schema_version": 1,
+ "state": "PA",
+ "as_of": "2026-11-26",
+ "source": "Open States people repository (CC0 1.0), github.com/openstates/people",
+ "fields": "name, chamber, district; our district id where a district bundle exists; the member's page on an official site",
+ "members": [
+  {
+   "name": "Pat Harkins",
+   "chamber": "house",
+   "district": "1",
+   "district_id": "001",
+   "official_page": "https://pahouse.com/Harkins"
+  },
+  {
+   "name": "Bob Merski",
+   "chamber": "house",
+   "district": "2",
+   "district_id": "002",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1822"
+  },
+  {
+   "name": "Ryan Bizzarro",
+   "chamber": "house",
+   "district": "3",
+   "district_id": "003",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1619"
+  },
+  {
+   "name": "Jake Banta",
+   "chamber": "house",
+   "district": "4",
+   "district_id": "004",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1937"
+  },
+  {
+   "name": "Eric Weaknecht",
+   "chamber": "house",
+   "district": "5",
+   "district_id": "005",
+   "official_page": "https://www.palegis.us/house/members/bio/2021/rep-weaknecht"
+  },
+  {
+   "name": "Brad Roae",
+   "chamber": "house",
+   "district": "6",
+   "district_id": "006",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1083"
+  },
+  {
+   "name": "Parke Wentling",
+   "chamber": "house",
+   "district": "7",
+   "district_id": "007",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1709"
+  },
+  {
+   "name": "Aaron Bernstine",
+   "chamber": "house",
+   "district": "8",
+   "district_id": "008",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1742"
+  },
+  {
+   "name": "Marla Brown",
+   "chamber": "house",
+   "district": "9",
+   "district_id": "009",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1938"
+  },
+  {
+   "name": "Amen Brown",
+   "chamber": "house",
+   "district": "10",
+   "district_id": "010",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1919"
+  },
+  {
+   "name": "Marci Mustello",
+   "chamber": "house",
+   "district": "11",
+   "district_id": "011",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1868"
+  },
+  {
+   "name": "Brandon Dukes",
+   "chamber": "house",
+   "district": "12",
+   "district_id": "012",
+   "official_page": "https://www.pahouse.com/dukes/"
+  },
+  {
+   "name": "John Lawrence",
+   "chamber": "house",
+   "district": "13",
+   "district_id": "013",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1215"
+  },
+  {
+   "name": "Roman Kozak",
+   "chamber": "house",
+   "district": "14",
+   "district_id": "014",
+   "official_page": "https://www.palegis.us/house/members/bio/2022/rep-kozak"
+  },
+  {
+   "name": "Josh Kail",
+   "chamber": "house",
+   "district": "15",
+   "district_id": "015",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1823"
+  },
+  {
+   "name": "Rob Matzie",
+   "chamber": "house",
+   "district": "16",
+   "district_id": "016",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1173"
+  },
+  {
+   "name": "Tim Bonner",
+   "chamber": "house",
+   "district": "17",
+   "district_id": "017",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1877"
+  },
+  {
+   "name": "K.C. Tomlinson",
+   "chamber": "house",
+   "district": "18",
+   "district_id": "018",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1876"
+  },
+  {
+   "name": "Aerion Abney",
+   "chamber": "house",
+   "district": "19",
+   "district_id": "019",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1933"
+  },
+  {
+   "name": "Emily Kinkead",
+   "chamber": "house",
+   "district": "20",
+   "district_id": "020",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1896"
+  },
+  {
+   "name": "Lindsay Powell",
+   "chamber": "house",
+   "district": "21",
+   "district_id": "021",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=2016"
+  },
+  {
+   "name": "Ana Tiburcio",
+   "chamber": "house",
+   "district": "22",
+   "district_id": "022",
+   "official_page": "https://www.pahouse.com/Tiburcio/"
+  },
+  {
+   "name": "Dan Frankel",
+   "chamber": "house",
+   "district": "23",
+   "district_id": "023",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=84"
+  },
+  {
+   "name": "La'Tasha Mayes",
+   "chamber": "house",
+   "district": "24",
+   "district_id": "024",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1941"
+  },
+  {
+   "name": "Brandon Markosek",
+   "chamber": "house",
+   "district": "25",
+   "district_id": "025",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1825"
+  },
+  {
+   "name": "Paul Friel",
+   "chamber": "house",
+   "district": "26",
+   "district_id": "026",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1942"
+  },
+  {
+   "name": "Dan Deasy",
+   "chamber": "house",
+   "district": "27",
+   "district_id": "027",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1166"
+  },
+  {
+   "name": "Jeremy Shaffer",
+   "chamber": "house",
+   "district": "28",
+   "district_id": "028",
+   "official_page": "https://www.palegis.us/house/members/bio/2023/rep-shaffer"
+  },
+  {
+   "name": "Tim Brennan",
+   "chamber": "house",
+   "district": "29",
+   "district_id": "029",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1943"
+  },
+  {
+   "name": "Arvind Venkat",
+   "chamber": "house",
+   "district": "30",
+   "district_id": "030",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1944"
+  },
+  {
+   "name": "Perry Warren",
+   "chamber": "house",
+   "district": "31",
+   "district_id": "031",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1743"
+  },
+  {
+   "name": "Joe McAndrew",
+   "chamber": "house",
+   "district": "32",
+   "district_id": "032",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=2011"
+  },
+  {
+   "name": "Mandy Steele",
+   "chamber": "house",
+   "district": "33",
+   "district_id": "033",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1945"
+  },
+  {
+   "name": "Abigail Salisbury",
+   "chamber": "house",
+   "district": "34",
+   "district_id": "034",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=2012"
+  },
+  {
+   "name": "Dan Goughnour",
+   "chamber": "house",
+   "district": "35",
+   "district_id": "035",
+   "official_page": "https://www.pahouse.com/gergely"
+  },
+  {
+   "name": "Jessica Benham",
+   "chamber": "house",
+   "district": "36",
+   "district_id": "036",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1899"
+  },
+  {
+   "name": "Mindy Fee",
+   "chamber": "house",
+   "district": "37",
+   "district_id": "037",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1625"
+  },
+  {
+   "name": "John Inglis",
+   "chamber": "house",
+   "district": "38",
+   "district_id": "038",
+   "official_page": "https://www.pahouse.com/inglis/"
+  },
+  {
+   "name": "Andrew Kuzma",
+   "chamber": "house",
+   "district": "39",
+   "district_id": "039",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1946"
+  },
+  {
+   "name": "Natalie Mihalek",
+   "chamber": "house",
+   "district": "40",
+   "district_id": "040",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1830"
+  },
+  {
+   "name": "Brett Miller",
+   "chamber": "house",
+   "district": "41",
+   "district_id": "041",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1699"
+  },
+  {
+   "name": "Jen Mazzocco",
+   "chamber": "house",
+   "district": "42",
+   "district_id": "042",
+   "official_page": "https://www.pahouse.com/Mazzocco/"
+  },
+  {
+   "name": "Keith Greiner",
+   "chamber": "house",
+   "district": "43",
+   "district_id": "043",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1632"
+  },
+  {
+   "name": "Valerie Gaydos",
+   "chamber": "house",
+   "district": "44",
+   "district_id": "044",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1831"
+  },
+  {
+   "name": "Anita Kulik",
+   "chamber": "house",
+   "district": "45",
+   "district_id": "045",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1744"
+  },
+  {
+   "name": "Jason Ortitay",
+   "chamber": "house",
+   "district": "46",
+   "district_id": "046",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1701"
+  },
+  {
+   "name": "Joe D'Orsie",
+   "chamber": "house",
+   "district": "47",
+   "district_id": "047",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1947"
+  },
+  {
+   "name": "Tim O'Neal",
+   "chamber": "house",
+   "district": "48",
+   "district_id": "048",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1797"
+  },
+  {
+   "name": "Izzy Smith-Wade-El",
+   "chamber": "house",
+   "district": "49",
+   "district_id": "049",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1948"
+  },
+  {
+   "name": "Bud Cook",
+   "chamber": "house",
+   "district": "50",
+   "district_id": "050",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1745"
+  },
+  {
+   "name": "Charity Krupa",
+   "chamber": "house",
+   "district": "51",
+   "district_id": "051",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1949"
+  },
+  {
+   "name": "Ryan Warner",
+   "chamber": "house",
+   "district": "52",
+   "district_id": "052",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1708"
+  },
+  {
+   "name": "Steve Malagari",
+   "chamber": "house",
+   "district": "53",
+   "district_id": "053",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1832"
+  },
+  {
+   "name": "Greg Scott",
+   "chamber": "house",
+   "district": "54",
+   "district_id": "054",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1950"
+  },
+  {
+   "name": "Jill Cooper",
+   "chamber": "house",
+   "district": "55",
+   "district_id": "055",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1951"
+  },
+  {
+   "name": "Brian Rasel",
+   "chamber": "house",
+   "district": "56",
+   "district_id": "056",
+   "official_page": "https://www.palegis.us/house/members/bio/2025/rep-rasel"
+  },
+  {
+   "name": "Eric Nelson",
+   "chamber": "house",
+   "district": "57",
+   "district_id": "057",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1738"
+  },
+  {
+   "name": "Eric Davanzo",
+   "chamber": "house",
+   "district": "58",
+   "district_id": "058",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1875"
+  },
+  {
+   "name": "Leslie Rossi",
+   "chamber": "house",
+   "district": "59",
+   "district_id": "059",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1927"
+  },
+  {
+   "name": "Abby Major",
+   "chamber": "house",
+   "district": "60",
+   "district_id": "060",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1926"
+  },
+  {
+   "name": "Liz Hanbidge",
+   "chamber": "house",
+   "district": "61",
+   "district_id": "061",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1834"
+  },
+  {
+   "name": "Jim Struzzi",
+   "chamber": "house",
+   "district": "62",
+   "district_id": "062",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1835"
+  },
+  {
+   "name": "Josh Bashline",
+   "chamber": "house",
+   "district": "63",
+   "district_id": "063",
+   "official_page": "https://www.palegis.us/house/members/bio/2026/rep-bashline"
+  },
+  {
+   "name": "Lee James",
+   "chamber": "house",
+   "district": "64",
+   "district_id": "064",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1634"
+  },
+  {
+   "name": "Kathy Rapp",
+   "chamber": "house",
+   "district": "65",
+   "district_id": "065",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1028"
+  },
+  {
+   "name": "Brian Smith",
+   "chamber": "house",
+   "district": "66",
+   "district_id": "066",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1902"
+  },
+  {
+   "name": "Marty Causer",
+   "chamber": "house",
+   "district": "67",
+   "district_id": "067",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=982"
+  },
+  {
+   "name": "Clint Owlett",
+   "chamber": "house",
+   "district": "68",
+   "district_id": "068",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1796"
+  },
+  {
+   "name": "Carl Metzgar",
+   "chamber": "house",
+   "district": "69",
+   "district_id": "069",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1174"
+  },
+  {
+   "name": "Matt Bradford",
+   "chamber": "house",
+   "district": "70",
+   "district_id": "070",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1161"
+  },
+  {
+   "name": "Jim Rigby",
+   "chamber": "house",
+   "district": "71",
+   "district_id": "071",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1836"
+  },
+  {
+   "name": "Frank Burns",
+   "chamber": "house",
+   "district": "72",
+   "district_id": "072",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1163"
+  },
+  {
+   "name": "Dallas Kephart",
+   "chamber": "house",
+   "district": "73",
+   "district_id": "073",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1952"
+  },
+  {
+   "name": "Dan Williams",
+   "chamber": "house",
+   "district": "74",
+   "district_id": "074",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1837"
+  },
+  {
+   "name": "Mike Armanini",
+   "chamber": "house",
+   "district": "75",
+   "district_id": "075",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1903"
+  },
+  {
+   "name": "Stephanie Borowicz",
+   "chamber": "house",
+   "district": "76",
+   "district_id": "076",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1838"
+  },
+  {
+   "name": "Scott Conklin",
+   "chamber": "house",
+   "district": "77",
+   "district_id": "077",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1096"
+  },
+  {
+   "name": "Jesse Topper",
+   "chamber": "house",
+   "district": "78",
+   "district_id": "078",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1681"
+  },
+  {
+   "name": "Andrea Verobish",
+   "chamber": "house",
+   "district": "79",
+   "district_id": "079",
+   "official_page": "https://www.palegis.us/house/members/bio/2065/rep-verobish"
+  },
+  {
+   "name": "Scott Barger",
+   "chamber": "house",
+   "district": "80",
+   "district_id": "080",
+   "official_page": "https://www.palegis.us/house/members/bio/2027/rep-barger"
+  },
+  {
+   "name": "Rich Irvin",
+   "chamber": "house",
+   "district": "81",
+   "district_id": "081",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1691"
+  },
+  {
+   "name": "Paul Takac",
+   "chamber": "house",
+   "district": "82",
+   "district_id": "082",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1953"
+  },
+  {
+   "name": "Jamie Flick",
+   "chamber": "house",
+   "district": "83",
+   "district_id": "083",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1954"
+  },
+  {
+   "name": "Joe Hamm",
+   "chamber": "house",
+   "district": "84",
+   "district_id": "084",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1904"
+  },
+  {
+   "name": "David Rowe",
+   "chamber": "house",
+   "district": "85",
+   "district_id": "085",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1871"
+  },
+  {
+   "name": "Perry Stambaugh",
+   "chamber": "house",
+   "district": "86",
+   "district_id": "086",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1905"
+  },
+  {
+   "name": "Thomas Kutz",
+   "chamber": "house",
+   "district": "87",
+   "district_id": "087",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1955"
+  },
+  {
+   "name": "Sheryl Delozier",
+   "chamber": "house",
+   "district": "88",
+   "district_id": "088",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1167"
+  },
+  {
+   "name": "Rob Kauffman",
+   "chamber": "house",
+   "district": "89",
+   "district_id": "089",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1022"
+  },
+  {
+   "name": "Chad Reichard",
+   "chamber": "house",
+   "district": "90",
+   "district_id": "090",
+   "official_page": "https://www.palegis.us/house/members/bio/2028/rep-reichard"
+  },
+  {
+   "name": "Dan Moul",
+   "chamber": "house",
+   "district": "91",
+   "district_id": "091",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1101"
+  },
+  {
+   "name": "Marc Anderson",
+   "chamber": "house",
+   "district": "92",
+   "district_id": "092",
+   "official_page": "https://www.palegis.us/house/members/bio/2029/rep-anderson"
+  },
+  {
+   "name": "Mike Jones",
+   "chamber": "house",
+   "district": "93",
+   "district_id": "093",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1842"
+  },
+  {
+   "name": "Wendy Fink",
+   "chamber": "house",
+   "district": "94",
+   "district_id": "094",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1956"
+  },
+  {
+   "name": "Carol Hill-Evans",
+   "chamber": "house",
+   "district": "95",
+   "district_id": "095",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1749"
+  },
+  {
+   "name": "Nikki Rivera",
+   "chamber": "house",
+   "district": "96",
+   "district_id": "096",
+   "official_page": "https://www.pahouse.com/Rivera/"
+  },
+  {
+   "name": "Steve Mentzer",
+   "chamber": "house",
+   "district": "97",
+   "district_id": "097",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1642"
+  },
+  {
+   "name": "Tom Jones",
+   "chamber": "house",
+   "district": "98",
+   "district_id": "098",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1957"
+  },
+  {
+   "name": "Dave Zimmerman",
+   "chamber": "house",
+   "district": "99",
+   "district_id": "099",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1711"
+  },
+  {
+   "name": "Bryan Cutler",
+   "chamber": "house",
+   "district": "100",
+   "district_id": "100",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1105"
+  },
+  {
+   "name": "John Schlegel",
+   "chamber": "house",
+   "district": "101",
+   "district_id": "101",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1958"
+  },
+  {
+   "name": "Russ Diamond",
+   "chamber": "house",
+   "district": "102",
+   "district_id": "102",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1686"
+  },
+  {
+   "name": "Nate Davidson",
+   "chamber": "house",
+   "district": "103",
+   "district_id": "103",
+   "official_page": "https://www.pahouse.com/davidson/"
+  },
+  {
+   "name": "Dave Madsen",
+   "chamber": "house",
+   "district": "104",
+   "district_id": "104",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1959"
+  },
+  {
+   "name": "Justin Fleming",
+   "chamber": "house",
+   "district": "105",
+   "district_id": "105",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1960"
+  },
+  {
+   "name": "Tom Mehaffie",
+   "chamber": "house",
+   "district": "106",
+   "district_id": "106",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1751"
+  },
+  {
+   "name": "Joanne Stehr",
+   "chamber": "house",
+   "district": "107",
+   "district_id": "107",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1961"
+  },
+  {
+   "name": "Michael Stender",
+   "chamber": "house",
+   "district": "108",
+   "district_id": "108",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=2014"
+  },
+  {
+   "name": "Robert Leadbeter",
+   "chamber": "house",
+   "district": "109",
+   "district_id": "109",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1962"
+  },
+  {
+   "name": "Tina Pickett",
+   "chamber": "house",
+   "district": "110",
+   "district_id": "110",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=97"
+  },
+  {
+   "name": "Jonathan Fritz",
+   "chamber": "house",
+   "district": "111",
+   "district_id": "111",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1752"
+  },
+  {
+   "name": "Kyle Mullins",
+   "chamber": "house",
+   "district": "112",
+   "district_id": "112",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1844"
+  },
+  {
+   "name": "Kyle Donahue",
+   "chamber": "house",
+   "district": "113",
+   "district_id": "113",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1963"
+  },
+  {
+   "name": "Bridget Malloy Kosierowski",
+   "chamber": "house",
+   "district": "114",
+   "district_id": "114",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1866"
+  },
+  {
+   "name": "Maureen Madden",
+   "chamber": "house",
+   "district": "115",
+   "district_id": "115",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1753"
+  },
+  {
+   "name": "Dane Watro",
+   "chamber": "house",
+   "district": "116",
+   "district_id": "116",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1964"
+  },
+  {
+   "name": "Jamie Walsh",
+   "chamber": "house",
+   "district": "117",
+   "district_id": "117",
+   "official_page": "https://www.palegis.us/house/members/bio/2032/rep-walsh"
+  },
+  {
+   "name": "Jim Haddock",
+   "chamber": "house",
+   "district": "118",
+   "district_id": "118",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1966"
+  },
+  {
+   "name": "Alec Ryncavage",
+   "chamber": "house",
+   "district": "119",
+   "district_id": "119",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1967"
+  },
+  {
+   "name": "Brenda Pugh",
+   "chamber": "house",
+   "district": "120",
+   "district_id": "120",
+   "official_page": "https://www.palegis.us/house/members/bio/2033/rep-pugh"
+  },
+  {
+   "name": "Eddie Pashinski",
+   "chamber": "house",
+   "district": "121",
+   "district_id": "121",
+   "official_page": "https://pahouse.com/Pashinski"
+  },
+  {
+   "name": "Doyle Heffley",
+   "chamber": "house",
+   "district": "122",
+   "district_id": "122",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1211"
+  },
+  {
+   "name": "Tim Twardzik",
+   "chamber": "house",
+   "district": "123",
+   "district_id": "123",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1906"
+  },
+  {
+   "name": "Jamie Barton",
+   "chamber": "house",
+   "district": "124",
+   "district_id": "124",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1968"
+  },
+  {
+   "name": "Joe Kerwin",
+   "chamber": "house",
+   "district": "125",
+   "district_id": "125",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1907"
+  },
+  {
+   "name": "Jacklyn Rusnock",
+   "chamber": "house",
+   "district": "126",
+   "district_id": "126",
+   "official_page": "https://www.pahouse.com/Rusnock/"
+  },
+  {
+   "name": "Manny Guzman",
+   "chamber": "house",
+   "district": "127",
+   "district_id": "127",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1908"
+  },
+  {
+   "name": "Mark Gillen",
+   "chamber": "house",
+   "district": "128",
+   "district_id": "128",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1209"
+  },
+  {
+   "name": "Johanny Cepeda-Freytiz",
+   "chamber": "house",
+   "district": "129",
+   "district_id": "129",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1969"
+  },
+  {
+   "name": "David Maloney",
+   "chamber": "house",
+   "district": "130",
+   "district_id": "130",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1226"
+  },
+  {
+   "name": "Milou Mackenzie",
+   "chamber": "house",
+   "district": "131",
+   "district_id": "131",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1909"
+  },
+  {
+   "name": "Mike Schlossberg",
+   "chamber": "house",
+   "district": "132",
+   "district_id": "132",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1649"
+  },
+  {
+   "name": "Jeanne McNeill",
+   "chamber": "house",
+   "district": "133",
+   "district_id": "133",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1793"
+  },
+  {
+   "name": "Pete Schweyer",
+   "chamber": "house",
+   "district": "134",
+   "district_id": "134",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1706"
+  },
+  {
+   "name": "Steve Samuelson",
+   "chamber": "house",
+   "district": "135",
+   "district_id": "135",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=80"
+  },
+  {
+   "name": "Bob Freeman",
+   "chamber": "house",
+   "district": "136",
+   "district_id": "136",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=136"
+  },
+  {
+   "name": "Joe Emrick",
+   "chamber": "house",
+   "district": "137",
+   "district_id": "137",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1207"
+  },
+  {
+   "name": "Ann Flood",
+   "chamber": "house",
+   "district": "138",
+   "district_id": "138",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1910"
+  },
+  {
+   "name": "Jeff Olsommer",
+   "chamber": "house",
+   "district": "139",
+   "district_id": "139",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=2018"
+  },
+  {
+   "name": "Jim Prokopiak",
+   "chamber": "house",
+   "district": "140",
+   "district_id": "140",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=2017"
+  },
+  {
+   "name": "Tina Davis",
+   "chamber": "house",
+   "district": "141",
+   "district_id": "141",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1204"
+  },
+  {
+   "name": "Joe Hogan",
+   "chamber": "house",
+   "district": "142",
+   "district_id": "142",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1971"
+  },
+  {
+   "name": "Shelby Labs",
+   "chamber": "house",
+   "district": "143",
+   "district_id": "143",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1911"
+  },
+  {
+   "name": "Brian Munroe",
+   "chamber": "house",
+   "district": "144",
+   "district_id": "144",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1972"
+  },
+  {
+   "name": "Craig Staats",
+   "chamber": "house",
+   "district": "145",
+   "district_id": "145",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1707"
+  },
+  {
+   "name": "Joe Ciresi",
+   "chamber": "house",
+   "district": "146",
+   "district_id": "146",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1847"
+  },
+  {
+   "name": "Donna Scheuren",
+   "chamber": "house",
+   "district": "147",
+   "district_id": "147",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1973"
+  },
+  {
+   "name": "Mary Jo Daley",
+   "chamber": "house",
+   "district": "148",
+   "district_id": "148",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1622"
+  },
+  {
+   "name": "Tim Briggs",
+   "chamber": "house",
+   "district": "149",
+   "district_id": "149",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1159"
+  },
+  {
+   "name": "Joe Webster",
+   "chamber": "house",
+   "district": "150",
+   "district_id": "150",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1848"
+  },
+  {
+   "name": "Missy Cerrato",
+   "chamber": "house",
+   "district": "151",
+   "district_id": "151",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1974"
+  },
+  {
+   "name": "Nancy Guenst",
+   "chamber": "house",
+   "district": "152",
+   "district_id": "152",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1913"
+  },
+  {
+   "name": "Ben Sanchez",
+   "chamber": "house",
+   "district": "153",
+   "district_id": "153",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1849"
+  },
+  {
+   "name": "Napoleon Nelson",
+   "chamber": "house",
+   "district": "154",
+   "district_id": "154",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1914"
+  },
+  {
+   "name": "Danielle Otten",
+   "chamber": "house",
+   "district": "155",
+   "district_id": "155",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1850"
+  },
+  {
+   "name": "Chris Pielli",
+   "chamber": "house",
+   "district": "156",
+   "district_id": "156",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1975"
+  },
+  {
+   "name": "Melissa Shusterman",
+   "chamber": "house",
+   "district": "157",
+   "district_id": "157",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1851"
+  },
+  {
+   "name": "Christina Sappey",
+   "chamber": "house",
+   "district": "158",
+   "district_id": "158",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1852"
+  },
+  {
+   "name": "Carol Kazeem",
+   "chamber": "house",
+   "district": "159",
+   "district_id": "159",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1976"
+  },
+  {
+   "name": "Craig Williams",
+   "chamber": "house",
+   "district": "160",
+   "district_id": "160",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1916"
+  },
+  {
+   "name": "Leanne Krueger",
+   "chamber": "house",
+   "district": "161",
+   "district_id": "161",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1735"
+  },
+  {
+   "name": "Dave Delloso",
+   "chamber": "house",
+   "district": "162",
+   "district_id": "162",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1853"
+  },
+  {
+   "name": "Heather Boyd",
+   "chamber": "house",
+   "district": "163",
+   "district_id": "163",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=2015"
+  },
+  {
+   "name": "Gina Curry",
+   "chamber": "house",
+   "district": "164",
+   "district_id": "164",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1932"
+  },
+  {
+   "name": "Jenn O'Mara",
+   "chamber": "house",
+   "district": "165",
+   "district_id": "165",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1855"
+  },
+  {
+   "name": "Greg Vitali",
+   "chamber": "house",
+   "district": "166",
+   "district_id": "166",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=210"
+  },
+  {
+   "name": "Kristine Howard",
+   "chamber": "house",
+   "district": "167",
+   "district_id": "167",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1856"
+  },
+  {
+   "name": "Lisa Borowski",
+   "chamber": "house",
+   "district": "168",
+   "district_id": "168",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1977"
+  },
+  {
+   "name": "Kate Klunk",
+   "chamber": "house",
+   "district": "169",
+   "district_id": "169",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1694"
+  },
+  {
+   "name": "Martina White",
+   "chamber": "house",
+   "district": "170",
+   "district_id": "170",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1732"
+  },
+  {
+   "name": "Kerry Benninghoff",
+   "chamber": "house",
+   "district": "171",
+   "district_id": "171",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=215"
+  },
+  {
+   "name": "Sean Dougherty",
+   "chamber": "house",
+   "district": "172",
+   "district_id": "172",
+   "official_page": "https://www.pahouse.com/dougherty/"
+  },
+  {
+   "name": "Pat Gallagher",
+   "chamber": "house",
+   "district": "173",
+   "district_id": "173",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1978"
+  },
+  {
+   "name": "Ed Neilson",
+   "chamber": "house",
+   "district": "174",
+   "district_id": "174",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1615"
+  },
+  {
+   "name": "Mary Isaacson",
+   "chamber": "house",
+   "district": "175",
+   "district_id": "175",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1857"
+  },
+  {
+   "name": "Jack Rader",
+   "chamber": "house",
+   "district": "176",
+   "district_id": "176",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1703"
+  },
+  {
+   "name": "Joe Hohenstein",
+   "chamber": "house",
+   "district": "177",
+   "district_id": "177",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1858"
+  },
+  {
+   "name": "Kristin Marcell",
+   "chamber": "house",
+   "district": "178",
+   "district_id": "178",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1979"
+  },
+  {
+   "name": "Jason Dawkins",
+   "chamber": "house",
+   "district": "179",
+   "district_id": "179",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1685"
+  },
+  {
+   "name": "José Giral",
+   "chamber": "house",
+   "district": "180",
+   "district_id": "180",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1980"
+  },
+  {
+   "name": "Malcolm Kenyatta",
+   "chamber": "house",
+   "district": "181",
+   "district_id": "181",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1860"
+  },
+  {
+   "name": "Ben Waxman",
+   "chamber": "house",
+   "district": "182",
+   "district_id": "182",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1981"
+  },
+  {
+   "name": "Zach Mako",
+   "chamber": "house",
+   "district": "183",
+   "district_id": "183",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1758"
+  },
+  {
+   "name": "Elizabeth Fiedler",
+   "chamber": "house",
+   "district": "184",
+   "district_id": "184",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1861"
+  },
+  {
+   "name": "Regina Young",
+   "chamber": "house",
+   "district": "185",
+   "district_id": "185",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1917"
+  },
+  {
+   "name": "Jordan Harris",
+   "chamber": "house",
+   "district": "186",
+   "district_id": "186",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1633"
+  },
+  {
+   "name": "Gary Day",
+   "chamber": "house",
+   "district": "187",
+   "district_id": "187",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1190"
+  },
+  {
+   "name": "Rick Krajewski",
+   "chamber": "house",
+   "district": "188",
+   "district_id": "188",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1918"
+  },
+  {
+   "name": "Tarah Probst",
+   "chamber": "house",
+   "district": "189",
+   "district_id": "189",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1982"
+  },
+  {
+   "name": "Roni Green",
+   "chamber": "house",
+   "district": "190",
+   "district_id": "190",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1874"
+  },
+  {
+   "name": "Joanna McClinton",
+   "chamber": "house",
+   "district": "191",
+   "district_id": "191",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1734"
+  },
+  {
+   "name": "Morgan Cephas",
+   "chamber": "house",
+   "district": "192",
+   "district_id": "192",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1759"
+  },
+  {
+   "name": "Catherine Wallen",
+   "chamber": "house",
+   "district": "193",
+   "district_id": "193",
+   "official_page": "https://www.palegis.us/house/members/bio/2064/rep-wallen"
+  },
+  {
+   "name": "Tarik Khan",
+   "chamber": "house",
+   "district": "194",
+   "district_id": "194",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1983"
+  },
+  {
+   "name": "Keith Harris",
+   "chamber": "house",
+   "district": "195",
+   "district_id": "195",
+   "official_page": "https://www.pahouse.com/KHarris/"
+  },
+  {
+   "name": "George Margetas",
+   "chamber": "house",
+   "district": "196",
+   "district_id": "196",
+   "official_page": "https://www.palegis.us/house/members/bio/2066/rep-margetas"
+  },
+  {
+   "name": "Danilo Burgos",
+   "chamber": "house",
+   "district": "197",
+   "district_id": "197",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1863"
+  },
+  {
+   "name": "Darisha Parker",
+   "chamber": "house",
+   "district": "198",
+   "district_id": "198",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1920"
+  },
+  {
+   "name": "Barb Gleim",
+   "chamber": "house",
+   "district": "199",
+   "district_id": "199",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1864"
+  },
+  {
+   "name": "Chris Rabb",
+   "chamber": "house",
+   "district": "200",
+   "district_id": "200",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1760"
+  },
+  {
+   "name": "Andre Carroll",
+   "chamber": "house",
+   "district": "201",
+   "district_id": "201",
+   "official_page": "https://www.pahouse.com/Carroll/"
+  },
+  {
+   "name": "Jared Solomon",
+   "chamber": "house",
+   "district": "202",
+   "district_id": "202",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1761"
+  },
+  {
+   "name": "Anthony Bellmon",
+   "chamber": "house",
+   "district": "203",
+   "district_id": "203",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1984"
+  },
+  {
+   "name": "Nikil Saval",
+   "chamber": "senate",
+   "district": "1",
+   "district_id": "001",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/Senate_bio.cfm?id=1921"
+  },
+  {
+   "name": "Tina Tartaglione",
+   "chamber": "senate",
+   "district": "2",
+   "district_id": "002",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/Senate_bio.cfm?id=277"
+  },
+  {
+   "name": "Sharif Street",
+   "chamber": "senate",
+   "district": "3",
+   "district_id": "003",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/Senate_bio.cfm?id=1767"
+  },
+  {
+   "name": "Art Haywood",
+   "chamber": "senate",
+   "district": "4",
+   "district_id": "004",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/Senate_bio.cfm?id=1689"
+  },
+  {
+   "name": "Joe Picozzi",
+   "chamber": "senate",
+   "district": "5",
+   "district_id": "005",
+   "official_page": "https://www.palegis.us/senate/members/bio/2036/sen-picozzi"
+  },
+  {
+   "name": "Frank Farry",
+   "chamber": "senate",
+   "district": "6",
+   "district_id": "006",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1169"
+  },
+  {
+   "name": "Vincent Hughes",
+   "chamber": "senate",
+   "district": "7",
+   "district_id": "007",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/Senate_bio.cfm?id=152"
+  },
+  {
+   "name": "Tony Williams",
+   "chamber": "senate",
+   "district": "8",
+   "district_id": "008",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/Senate_bio.cfm?id=153"
+  },
+  {
+   "name": "John Kane",
+   "chamber": "senate",
+   "district": "9",
+   "district_id": "009",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/Senate_bio.cfm?id=1925"
+  },
+  {
+   "name": "Steve Santarsiero",
+   "chamber": "senate",
+   "district": "10",
+   "district_id": "010",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/Senate_bio.cfm?id=1179"
+  },
+  {
+   "name": "Judy Schwank",
+   "chamber": "senate",
+   "district": "11",
+   "district_id": "011",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/Senate_bio.cfm?id=1234"
+  },
+  {
+   "name": "Maria Collett",
+   "chamber": "senate",
+   "district": "12",
+   "district_id": "012",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/Senate_bio.cfm?id=1799"
+  },
+  {
+   "name": "Scott Martin",
+   "chamber": "senate",
+   "district": "13",
+   "district_id": "013",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/Senate_bio.cfm?id=1763"
+  },
+  {
+   "name": "Nick Miller",
+   "chamber": "senate",
+   "district": "14",
+   "district_id": "014",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/Senate_bio.cfm?id=2009"
+  },
+  {
+   "name": "Patty Kim",
+   "chamber": "senate",
+   "district": "15",
+   "district_id": "015",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1636"
+  },
+  {
+   "name": "Jarrett Coleman",
+   "chamber": "senate",
+   "district": "16",
+   "district_id": "016",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/Senate_bio.cfm?id=2008"
+  },
+  {
+   "name": "Amanda Cappelletti",
+   "chamber": "senate",
+   "district": "17",
+   "district_id": "017",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/Senate_bio.cfm?id=1923"
+  },
+  {
+   "name": "Lisa Boscola",
+   "chamber": "senate",
+   "district": "18",
+   "district_id": "018",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/Senate_bio.cfm?id=179"
+  },
+  {
+   "name": "Carolyn Comitta",
+   "chamber": "senate",
+   "district": "19",
+   "district_id": "019",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1790"
+  },
+  {
+   "name": "Lisa Baker",
+   "chamber": "senate",
+   "district": "20",
+   "district_id": "020",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/Senate_bio.cfm?id=1077"
+  },
+  {
+   "name": "Scott Hutchinson",
+   "chamber": "senate",
+   "district": "21",
+   "district_id": "021",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/Senate_bio.cfm?id=1629"
+  },
+  {
+   "name": "Marty Flynn",
+   "chamber": "senate",
+   "district": "22",
+   "district_id": "022",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1626"
+  },
+  {
+   "name": "Gene Yaw",
+   "chamber": "senate",
+   "district": "23",
+   "district_id": "023",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/Senate_bio.cfm?id=1186"
+  },
+  {
+   "name": "Tracy Pennycuick",
+   "chamber": "senate",
+   "district": "24",
+   "district_id": "024",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1912"
+  },
+  {
+   "name": "Cris Dush",
+   "chamber": "senate",
+   "district": "25",
+   "district_id": "025",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1687"
+  },
+  {
+   "name": "Tim Kearney",
+   "chamber": "senate",
+   "district": "26",
+   "district_id": "026",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/Senate_bio.cfm?id=1800"
+  },
+  {
+   "name": "Lynda Culver",
+   "chamber": "senate",
+   "district": "27",
+   "district_id": "027",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1202"
+  },
+  {
+   "name": "Kristin Phillips-Hill",
+   "chamber": "senate",
+   "district": "28",
+   "district_id": "028",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/Senate_bio.cfm?id=1801"
+  },
+  {
+   "name": "Dave Argall",
+   "chamber": "senate",
+   "district": "29",
+   "district_id": "029",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/Senate_bio.cfm?id=69"
+  },
+  {
+   "name": "Judy Ward",
+   "chamber": "senate",
+   "district": "30",
+   "district_id": "030",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/Senate_bio.cfm?id=1683"
+  },
+  {
+   "name": "Dawn Keefer",
+   "chamber": "senate",
+   "district": "31",
+   "district_id": "031",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1748"
+  },
+  {
+   "name": "Pat Stefano",
+   "chamber": "senate",
+   "district": "32",
+   "district_id": "032",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/Senate_bio.cfm?id=1697"
+  },
+  {
+   "name": "Doug Mastriano",
+   "chamber": "senate",
+   "district": "33",
+   "district_id": "033",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/Senate_bio.cfm?id=1869"
+  },
+  {
+   "name": "Greg Rothman",
+   "chamber": "senate",
+   "district": "34",
+   "district_id": "034",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1733"
+  },
+  {
+   "name": "Wayne Langerholc",
+   "chamber": "senate",
+   "district": "35",
+   "district_id": "035",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/Senate_bio.cfm?id=1764"
+  },
+  {
+   "name": "James Malone",
+   "chamber": "senate",
+   "district": "36",
+   "district_id": "036",
+   "official_page": "https://www.palegis.us/senate/members/bio/2061/sen-malone"
+  },
+  {
+   "name": "Devlin Robinson",
+   "chamber": "senate",
+   "district": "37",
+   "district_id": "037",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/Senate_bio.cfm?id=1924"
+  },
+  {
+   "name": "Lindsey Williams",
+   "chamber": "senate",
+   "district": "38",
+   "district_id": "038",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/Senate_bio.cfm?id=1803"
+  },
+  {
+   "name": "Kim Ward",
+   "chamber": "senate",
+   "district": "39",
+   "district_id": "039",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/Senate_bio.cfm?id=1188"
+  },
+  {
+   "name": "Rosemary Brown",
+   "chamber": "senate",
+   "district": "40",
+   "district_id": "040",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1200"
+  },
+  {
+   "name": "Joe Pittman",
+   "chamber": "senate",
+   "district": "41",
+   "district_id": "041",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/Senate_bio.cfm?id=1870"
+  },
+  {
+   "name": "Wayne Fontana",
+   "chamber": "senate",
+   "district": "42",
+   "district_id": "042",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/Senate_bio.cfm?id=1041"
+  },
+  {
+   "name": "Jay Costa",
+   "chamber": "senate",
+   "district": "43",
+   "district_id": "043",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/Senate_bio.cfm?id=254"
+  },
+  {
+   "name": "Katie Muth",
+   "chamber": "senate",
+   "district": "44",
+   "district_id": "044",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/Senate_bio.cfm?id=1802"
+  },
+  {
+   "name": "Nick Pisciottano",
+   "chamber": "senate",
+   "district": "45",
+   "district_id": "045",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1900"
+  },
+  {
+   "name": "Camera Bartolotta",
+   "chamber": "senate",
+   "district": "46",
+   "district_id": "046",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/Senate_bio.cfm?id=1698"
+  },
+  {
+   "name": "Elder Vogel",
+   "chamber": "senate",
+   "district": "47",
+   "district_id": "047",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/Senate_bio.cfm?id=1189"
+  },
+  {
+   "name": "Chris Gebhard",
+   "chamber": "senate",
+   "district": "48",
+   "district_id": "048",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/Senate_bio.cfm?id=1928"
+  },
+  {
+   "name": "Dan Laughlin",
+   "chamber": "senate",
+   "district": "49",
+   "district_id": "049",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/Senate_bio.cfm?id=1766"
+  },
+  {
+   "name": "Michele Brooks",
+   "chamber": "senate",
+   "district": "50",
+   "district_id": "050",
+   "official_page": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/Senate_bio.cfm?id=1087"
+  }
+ ]
+}

@@ -103,6 +103,31 @@ hosts:
     used_by: "E-192 second evidence set (North Carolina, fail path only): count queries on NC1Map_Parcels/MapServer/1"
     terms_basis: "NC OneMap terms page (www.nconemap.gov/pages/terms, item e60514c3b78542ef9902e3d7f7a671c1, read 2026-11-11): 'free and unrestricted use policy'; no written release required; robots checked by the guard 2026-11-11"
 
+  - host: v3.openstates.org
+    used_by: "bills/watch.py (D-442 bill watch, KEYED=1 only: Open States API v3 bill records, key in the X-API-KEY header from bills/keys.py)"
+    terms_basis: "Open States Terms of Service (open.pluralpolicy.com/tos/, effective 2021-09-15, read 2026-11-26 through the guard): no attribution required, no copyright claimed over the data, no stated restriction on redistributing derived lists; use may be limited and keys revoked; API documentation (docs.openstates.org/api-v3/, read 2026-11-26): a free key passed in the X-API-KEY header; no rate limit stated on the pages read (the watch keeps one request per 7 s, 450 a run); robots.txt read: no rules"
+  - host: codeload.github.com
+    used_by: "bills/members.py (D-442: the Open States people repository archive, github.com/openstates/people, current legislators by state and district)"
+    terms_basis: "Repository data under CC0 1.0 (LICENSE read 2026-11-26 through the guard at raw.githubusercontent.com/openstates/people/main/LICENSE, SHA-256 a2010f34...); GitHub serves public repository archives to anonymous clients; robots.txt read 2026-11-26: no rules. Contact fields (email, phone, address) and images are never kept"
+  - host: raw.githubusercontent.com
+    used_by: "bills/members.py (D-442: the openstates/people LICENSE file, read before the archive)"
+    terms_basis: "Public repository files served to anonymous clients; the repository's own licence (CC0 1.0) governs its data; robots.txt read 2026-11-26: no rules"
+  - host: www.legislature.mi.gov
+    used_by: "bills/watch.py (D-442 bill watch: Michigan bill list and bill status pages)"
+    terms_basis: "Michigan Legislature Automated Data Collection Policy (www.legislature.mi.gov/Home/AutomatedDataCollectionPolicy, read 2026-11-27 through the guard, SHA-256 f53f933d...): automated collection is permitted if it does not impact the site, at most one request per second; Acceptable Use Policy (read the same day): respect copyright and licences, do not hinder others; robots.txt read: no rules"
+  - host: legislature.mi.gov
+    used_by: "bills/watch.py (D-442 bill watch: the Legislature's bill update feed and LITWebServices)"
+    terms_basis: "as www.legislature.mi.gov above (the same Automated Data Collection Policy names these resources); robots.txt read: no rules"
+  - host: www.ncleg.gov
+    used_by: "bills/watch.py (D-442 bill watch: North Carolina General Assembly bill feeds listed on its Web Services page)"
+    terms_basis: "NCGA Disclaimer (www.ncleg.gov/Disclaimer, read 2026-11-27 through the guard, SHA-256 d662c47a...): the site is for 'research and use of legislative information'; information 'as is'; only photographs and graphics may be under copyright; the Web Services page (www.ncleg.gov/About/Webservices) offers the bill feeds for automated use; robots.txt read: Crawl-delay 2 s honoured"
+  - host: webservices.ncleg.gov
+    used_by: "bills/watch.py (D-442 bill watch: NCGA web services)"
+    terms_basis: "as www.ncleg.gov above (the same General Assembly; its Web Services page); robots.txt read: no rules"
+  - host: www.flsenate.gov
+    used_by: "bills/watch.py (D-442 bill watch: the Florida Senate's bill list and bill pages, which cover both chambers)"
+    terms_basis: "No terms-of-use page (home page and its About pages read 2026-11-27 through the guard: a privacy statement and a footer disclaimer that the information is unverified and the printed journals and bills are official); no clause restricts automated access or reuse; bill status records are public records; robots.txt read 2026-11-27: /api/ and account paths disallowed, bill pages allowed"
+
 # Per-dataset terms rows (Part C parcel coverage audit, D-290 decision 3, approved D-297). Config only: the guard
 # reads the hosts list above, never this list, so a dataset row does not clear a host and a host basis does not
 # clear a dataset. Quotes are 15 words or fewer; staff names, emails and phone numbers on the pages are never copied.

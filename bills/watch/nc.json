@@ -1,0 +1,1339 @@
+{
+ "schema_version": 1,
+ "state": "NC",
+ "state_name": "North Carolina",
+ "checked_utc": "2026-11-27T11:16:15Z",
+ "check_date": "2026-11-27",
+ "verdict": "read",
+ "session": {
+  "name": "2025-2026 session",
+  "ends": "2026-12-31",
+  "basis": "The General Assembly's biennial session ends by the end of the even-numbered year; bills not enacted do not carry into the next session. A last action reading 'Ch. SL' (a session law) is enactment; 'Vetoed' is a veto."
+ },
+ "rule": {
+  "file": "bills/watch/housing_rule.yaml",
+  "sha256": "1ad252650443ca01a4380f340708b269341067e16ce2c70f7c8f7cae5d08d73b"
+ },
+ "access": {
+  "robots": {
+   "host": "www.ncleg.gov",
+   "robots_url": "https://www.ncleg.gov/robots.txt",
+   "checked_utc": "2026-11-27T11:16:15Z",
+   "verdict": "robots read",
+   "root_allowed": true
+  },
+  "reads": [
+   {
+    "url": "https://www.ncleg.gov/Legislation/Bills/LastActionByYear/2025/All/RSS",
+    "accessed_utc": "2026-11-27T11:16:15Z",
+    "verdict": "read",
+    "bytes": 965319,
+    "sha256": "00cbe7388ad4e1d06befaba6a09b5955efe6353ca2bd86284a4ee3951828d714"
+   }
+  ]
+ },
+ "bills_in_record": 2285,
+ "bills": [
+  {
+   "id": "hb209",
+   "number": "HB 209",
+   "title": "Employee Housing/Durham County",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Ref to the Com on Judiciary 2, if favorable, Education - K-12, if favorable, State and Local Government, if favorable, Rules, Calendar, and Operations of the House",
+   "last_action_date": "2025-02-27",
+   "printers_numbers": [],
+   "official_url": "https://www.ncleg.gov/BillLookup/2025/H209",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/House/PDF/H209v1.pdf",
+    "printers_number": "H209v1",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/nc/hb209_H209v1.txt",
+    "sha256": "1db35889eb424de58998486ec7daa968132ff7feebb06d1141d04854f514dd22",
+    "chars": 3765
+   }
+  },
+  {
+   "id": "hb245",
+   "number": "HB 245",
+   "title": "Affordable Housing in Rural Areas",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Ref to the Com on Housing and Development, if favorable, Judiciary 1, if favorable, Rules, Calendar, and Operations of the House",
+   "last_action_date": "2025-03-03",
+   "printers_numbers": [],
+   "official_url": "https://www.ncleg.gov/BillLookup/2025/H245",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/House/PDF/H245v1.pdf",
+    "printers_number": "H245v1",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/nc/hb245_H245v1.txt",
+    "sha256": "30bb39e6838374ee6ea027f930692051263d01caf98d1548940bc7bbc4ad322d",
+    "chars": 7379
+   }
+  },
+  {
+   "id": "hb248",
+   "number": "HB 248",
+   "title": "Live/Work Exemption for One-Family Dwellings",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Ref to the Com on Housing and Development, if favorable, Judiciary 1, if favorable, Rules, Calendar, and Operations of the House",
+   "last_action_date": "2025-03-03",
+   "printers_numbers": [],
+   "official_url": "https://www.ncleg.gov/BillLookup/2025/H248",
+   "text_url": null,
+   "matched": [
+    "title: dwellings?"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/House/PDF/H248v1.pdf",
+    "printers_number": "H248v1",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/nc/hb248_H248v1.txt",
+    "sha256": "1f704e3c58fbbd30f82995118c8ed639507f2eb69bd398b903535a6543ffb114",
+    "chars": 7472
+   }
+  },
+  {
+   "id": "hb306",
+   "number": "HB 306",
+   "title": "Affordable Housing for Local Employees",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Re-ref Com On Rules, Calendar, and Operations of the House",
+   "last_action_date": "2025-05-06",
+   "printers_numbers": [],
+   "official_url": "https://www.ncleg.gov/BillLookup/2025/H306",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/House/PDF/H306v2.pdf",
+    "printers_number": "H306v2",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/nc/hb306_H306v2.txt",
+    "sha256": "b21abda5444ade490c7784cb5c53f6b458085a7902a7c86b399fc087751b02f3",
+    "chars": 1974
+   }
+  },
+  {
+   "id": "hb404",
+   "number": "HB 404",
+   "title": "Fair & Affordable Housing Act",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Ref To Com On Rules, Calendar, and Operations of the House",
+   "last_action_date": "2025-03-17",
+   "printers_numbers": [],
+   "official_url": "https://www.ncleg.gov/BillLookup/2025/H404",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/House/PDF/H404v1.pdf",
+    "printers_number": "H404v1",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/nc/hb404_H404v1.txt",
+    "sha256": "d3eab474bed19f1604d803b0435b2879527022053e2b2254f1018dbc080abc01",
+    "chars": 20059
+   }
+  },
+  {
+   "id": "hb458",
+   "number": "HB 458",
+   "title": "Improve Enforcement/Migrant Housing",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Ref To Com On Rules, Calendar, and Operations of the House",
+   "last_action_date": "2025-03-20",
+   "printers_numbers": [],
+   "official_url": "https://www.ncleg.gov/BillLookup/2025/H458",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/House/PDF/H458v1.pdf",
+    "printers_number": "H458v1",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/nc/hb458_H458v1.txt",
+    "sha256": "0e67a27f7788e60ce86a5bd9ac299fe13252020e2e88a6b35269a8d47a2fdd35",
+    "chars": 14182
+   }
+  },
+  {
+   "id": "hb467",
+   "number": "HB 467",
+   "title": "Reenact Low-Income Housing Tax Credits",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Ref To Com On Rules, Calendar, and Operations of the House",
+   "last_action_date": "2025-03-24",
+   "printers_numbers": [],
+   "official_url": "https://www.ncleg.gov/BillLookup/2025/H467",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/House/PDF/H467v1.pdf",
+    "printers_number": "H467v1",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/nc/hb467_H467v1.txt",
+    "sha256": "65a5c116f137a781805bbc15b94df59e5fdf24be44992f4e9787b8b075533c37",
+    "chars": 10848
+   }
+  },
+  {
+   "id": "hb603",
+   "number": "HB 603",
+   "title": "Workforce Housing Loans-Preconstruction Costs",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Ref to the Com on Appropriations, if favorable, Finance, if favorable, Rules, Calendar, and Operations of the House",
+   "last_action_date": "2025-04-01",
+   "printers_numbers": [],
+   "official_url": "https://www.ncleg.gov/BillLookup/2025/H603",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/House/PDF/H603v1.pdf",
+    "printers_number": "H603v1",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/nc/hb603_H603v1.txt",
+    "sha256": "68fc2869339eca240d08cb373be730599e8603d93c69751f876c17ebbb90992a",
+    "chars": 3000
+   }
+  },
+  {
+   "id": "hb626",
+   "number": "HB 626",
+   "title": "Housing Choice Act",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Ref To Com On Rules, Calendar, and Operations of the House",
+   "last_action_date": "2025-04-02",
+   "printers_numbers": [],
+   "official_url": "https://www.ncleg.gov/BillLookup/2025/H626",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/House/PDF/H626v1.pdf",
+    "printers_number": "H626v1",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/nc/hb626_H626v1.txt",
+    "sha256": "4514994a88b62bb92b997ec95463f32a2274c0385a9a9b015ef59c2c0f8d8284",
+    "chars": 11856
+   }
+  },
+  {
+   "id": "hb627",
+   "number": "HB 627",
+   "title": "Regulation of Accessory Dwelling Units",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Re-ref Com On Rules, Calendar, and Operations of the House",
+   "last_action_date": "2025-05-07",
+   "printers_numbers": [],
+   "official_url": "https://www.ncleg.gov/BillLookup/2025/H627",
+   "text_url": null,
+   "matched": [
+    "title: accessory dwelling units?",
+    "title: accessory dwellings?",
+    "title: dwelling units?",
+    "title: dwellings?"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/House/PDF/H627v2.pdf",
+    "printers_number": "H627v2",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/nc/hb627_H627v2.txt",
+    "sha256": "17530c38b555b041f814f0103f7732a8ac60fa1355241f69028260dabb49674e",
+    "chars": 4510
+   }
+  },
+  {
+   "id": "hb914",
+   "number": "HB 914",
+   "title": "Higher Ed./Religious Inst. Affordable Housing",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Ref To Com On Rules, Calendar, and Operations of the House",
+   "last_action_date": "2025-04-14",
+   "printers_numbers": [],
+   "official_url": "https://www.ncleg.gov/BillLookup/2025/H914",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/House/PDF/H914v1.pdf",
+    "printers_number": "H914v1",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/nc/hb914_H914v1.txt",
+    "sha256": "04eb3396fce72ff16f0ff4001b55d07a1c40fc64c249f110470a35ec2c480c2e",
+    "chars": 5208
+   }
+  },
+  {
+   "id": "hb1042",
+   "number": "HB 1042",
+   "title": "Affordable Housing Exemption Mods",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the Senate",
+   "no_final_action": true,
+   "last_action": "Ref To Com On Rules and Operations of the Senate",
+   "last_action_date": "2026-05-22",
+   "printers_numbers": [],
+   "official_url": "https://www.ncleg.gov/BillLookup/2025/H1042",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/House/PDF/H1042v3.pdf",
+    "printers_number": "H1042v3",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/nc/hb1042_H1042v3.txt",
+    "sha256": "8b931531669ee48cee060525096bc1a0d56e9bceff0203a27782f0ea32598f70",
+    "chars": 17636
+   }
+  },
+  {
+   "id": "hb1056",
+   "number": "HB 1056",
+   "title": "Relieving Housing Bottlenecks",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Ref to the Com on Appropriations, if favorable, Rules, Calendar, and Operations of the House",
+   "last_action_date": "2026-04-28",
+   "printers_numbers": [],
+   "official_url": "https://www.ncleg.gov/BillLookup/2025/H1056",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/House/PDF/H1056v1.pdf",
+    "printers_number": "H1056v1",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/nc/hb1056_H1056v1.txt",
+    "sha256": "336dba088a99cd3398e3257e4ac8e6b9d3b7a63a19839dd43b772348e0a13abf",
+    "chars": 18876
+   }
+  },
+  {
+   "id": "hb1069",
+   "number": "HB 1069",
+   "title": "New Bern Unfit Dwelling Enforcement Options",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Re-ref Com On Rules, Calendar, and Operations of the House",
+   "last_action_date": "2026-04-29",
+   "printers_numbers": [],
+   "official_url": "https://www.ncleg.gov/BillLookup/2025/H1069",
+   "text_url": null,
+   "matched": [
+    "title: dwellings?"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/House/PDF/H1069v1.pdf",
+    "printers_number": "H1069v1",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/nc/hb1069_H1069v1.txt",
+    "sha256": "ec53676cbccfae42d82de608b3a7dc97aba94af7730a32eb70fc25b8638bf11c",
+    "chars": 733
+   }
+  },
+  {
+   "id": "hb1072",
+   "number": "HB 1072",
+   "title": "Affordable Housing Infrastructure Development",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Ref to the Com on Housing and Development, if favorable, Appropriations, if favorable, Rules, Calendar, and Operations of the House",
+   "last_action_date": "2026-04-29",
+   "printers_numbers": [],
+   "official_url": "https://www.ncleg.gov/BillLookup/2025/H1072",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/House/PDF/H1072v1.pdf",
+    "printers_number": "H1072v1",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/nc/hb1072_H1072v1.txt",
+    "sha256": "090eca88f2e1da34aec641787136bdf52ac018c15c02000a2e6541ff096a6dcf",
+    "chars": 5648
+   }
+  },
+  {
+   "id": "hb1118",
+   "number": "HB 1118",
+   "title": "Workforce Housing Loan Renewal Act",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Ref to the Com on Appropriations, if favorable, Rules, Calendar, and Operations of the House",
+   "last_action_date": "2026-04-30",
+   "printers_numbers": [],
+   "official_url": "https://www.ncleg.gov/BillLookup/2025/H1118",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/House/PDF/H1118v1.pdf",
+    "printers_number": "H1118v1",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/nc/hb1118_H1118v1.txt",
+    "sha256": "315e0783d572405a9d20c047eaf9ba859ee633a220d7c963256ca432d6d775e4",
+    "chars": 447
+   }
+  },
+  {
+   "id": "hb1192",
+   "number": "HB 1192",
+   "title": "Energy and Housing Affordability Act",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Re-ref to the Com on Energy and Public Utilities, if favorable, Regulatory Reform, if favorable, Appropriations, if favorable, Rules, Calendar, and Operations of the House",
+   "last_action_date": "2026-05-07",
+   "printers_numbers": [],
+   "official_url": "https://www.ncleg.gov/BillLookup/2025/H1192",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/House/PDF/H1192v1.pdf",
+    "printers_number": "H1192v1",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/nc/hb1192_H1192v1.txt",
+    "sha256": "6344863e62254623ac4faf3c9faa5b332f1102dc3c3c0b202b5f518ec0b04b0f",
+    "chars": 18282
+   }
+  },
+  {
+   "id": "hb1224",
+   "number": "HB 1224",
+   "title": "Local Gov. Assisting Affordable Housing",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Ref To Com On Rules, Calendar, and Operations of the House",
+   "last_action_date": "2026-05-06",
+   "printers_numbers": [],
+   "official_url": "https://www.ncleg.gov/BillLookup/2025/H1224",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/House/PDF/H1224v1.pdf",
+    "printers_number": "H1224v1",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/nc/hb1224_H1224v1.txt",
+    "sha256": "e6fd4da519c3f1bc75b8087b1b021095dd901c759fec5bf1484a9454979babd7",
+    "chars": 1140
+   }
+  },
+  {
+   "id": "hb1225",
+   "number": "HB 1225",
+   "title": "Winston-Salem Zoning Procedure Changes",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Re-ref Com On Rules, Calendar, and Operations of the House",
+   "last_action_date": "2026-06-17",
+   "printers_numbers": [],
+   "official_url": "https://www.ncleg.gov/BillLookup/2025/H1225",
+   "text_url": null,
+   "matched": [
+    "title: zoning"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/House/PDF/H1225v1.pdf",
+    "printers_number": "H1225v1",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/nc/hb1225_H1225v1.txt",
+    "sha256": "fcc1e48d198d9758fffe1aef43ed67ceba52eca57c923eed7545e36d42a66d1d",
+    "chars": 900
+   }
+  },
+  {
+   "id": "hb1226",
+   "number": "HB 1226",
+   "title": "Winston-Salem/Forsyth Co. Planning & Zoning",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Ref To Com On Rules, Calendar, and Operations of the House",
+   "last_action_date": "2026-05-06",
+   "printers_numbers": [],
+   "official_url": "https://www.ncleg.gov/BillLookup/2025/H1226",
+   "text_url": null,
+   "matched": [
+    "title: zoning"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/House/PDF/H1226v1.pdf",
+    "printers_number": "H1226v1",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/nc/hb1226_H1226v1.txt",
+    "sha256": "eba72c38631fe3d924b2a04b6316ec12fe48e0efa4e939478ba38e0a3c784705",
+    "chars": 9672
+   }
+  },
+  {
+   "id": "sb134",
+   "number": "SB 134",
+   "title": "Inclusionary Zoning/Workforce Housing Funds",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the Senate",
+   "no_final_action": true,
+   "last_action": "Re-ref Com On Appropriations/Base Budget",
+   "last_action_date": "2025-02-24",
+   "printers_numbers": [],
+   "official_url": "https://www.ncleg.gov/BillLookup/2025/S134",
+   "text_url": null,
+   "matched": [
+    "title: housing",
+    "title: zoning"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/Senate/PDF/S134v1.pdf",
+    "printers_number": "S134v1",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/nc/sb134_S134v1.txt",
+    "sha256": "63e9a1a83b3d1b501b6208deebe2143e7684d07d28090d548538894bf12f230e",
+    "chars": 1935
+   }
+  },
+  {
+   "id": "sb164",
+   "number": "SB 164",
+   "title": "Theft of Temporary Housing During Emergency",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Re-ref to the Com on Education - K-12, if favorable, Rules, Calendar, and Operations of the House",
+   "last_action_date": "2026-05-12",
+   "printers_numbers": [],
+   "official_url": "https://www.ncleg.gov/BillLookup/2025/S164",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/Senate/PDF/S164v3.pdf",
+    "printers_number": "S164v3",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/nc/sb164_S164v3.txt",
+    "sha256": "584f1183f4711786ff56ab6b5c55e4b6b2c8d672505610cb15b8b66aea775214",
+    "chars": 3465
+   }
+  },
+  {
+   "id": "sb196",
+   "number": "SB 196",
+   "title": "Winston-Salem/Forsyth Co. Planning & Zoning",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the Senate",
+   "no_final_action": true,
+   "last_action": "Ref To Com On Rules and Operations of the Senate",
+   "last_action_date": "2025-03-03",
+   "printers_numbers": [],
+   "official_url": "https://www.ncleg.gov/BillLookup/2025/S196",
+   "text_url": null,
+   "matched": [
+    "title: zoning"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/Senate/PDF/S196v1.pdf",
+    "printers_number": "S196v1",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/nc/sb196_S196v1.txt",
+    "sha256": "886cec0dd587a57c3e72c0bd99934c2590876d83aedb13c6622f38202f7b7da4",
+    "chars": 9575
+   }
+  },
+  {
+   "id": "sb200",
+   "number": "SB 200",
+   "title": "Housing Support for Hurricane Impacted Areas",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the Senate",
+   "no_final_action": true,
+   "last_action": "Ref To Com On Appropriations/Base Budget",
+   "last_action_date": "2025-03-03",
+   "printers_numbers": [],
+   "official_url": "https://www.ncleg.gov/BillLookup/2025/S200",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/Senate/PDF/S200v1.pdf",
+    "printers_number": "S200v1",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/nc/sb200_S200v1.txt",
+    "sha256": "0949b742f61b2b456da2232042a9ca81683e697d1b93c85026b75c2f84034cab",
+    "chars": 770
+   }
+  },
+  {
+   "id": "sb205",
+   "number": "SB 205",
+   "title": "Swimming Pools/Housing Regulatory Reform",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Re-ref Com On Rules, Calendar, and Operations of the House",
+   "last_action_date": "2025-06-11",
+   "printers_numbers": [],
+   "official_url": "https://www.ncleg.gov/BillLookup/2025/S205",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/Senate/PDF/S205v3.pdf",
+    "printers_number": "S205v3",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/nc/sb205_S205v3.txt",
+    "sha256": "3f70914b0fcb11bc4966439e38f80e35071d6f8853813d71dfe4118cb40ba2b5",
+    "chars": 65120
+   }
+  },
+  {
+   "id": "sb237",
+   "number": "SB 237",
+   "title": "Funds for Transitional Housing in Pitt County",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the Senate",
+   "no_final_action": true,
+   "last_action": "Re-ref Com On Appropriations/Base Budget",
+   "last_action_date": "2025-03-06",
+   "printers_numbers": [],
+   "official_url": "https://www.ncleg.gov/BillLookup/2025/S237",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/Senate/PDF/S237v1.pdf",
+    "printers_number": "S237v1",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/nc/sb237_S237v1.txt",
+    "sha256": "0cf95c6c29062712d86cae8e7441614d1b2ee3cd878e0f769ebb88e2082cd694",
+    "chars": 611
+   }
+  },
+  {
+   "id": "sb325",
+   "number": "SB 325",
+   "title": "Create Dept. of Housing and Comm. Development",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the Senate",
+   "no_final_action": true,
+   "last_action": "Ref To Com On Rules and Operations of the Senate",
+   "last_action_date": "2025-03-19",
+   "printers_numbers": [],
+   "official_url": "https://www.ncleg.gov/BillLookup/2025/S325",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/Senate/PDF/S325v1.pdf",
+    "printers_number": "S325v1",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/nc/sb325_S325v1.txt",
+    "sha256": "3f0da3e6a498704783a57d51217785dffd733653a6711f520ded83b9a6c1314b",
+    "chars": 4955
+   }
+  },
+  {
+   "id": "sb365",
+   "number": "SB 365",
+   "title": "Theft of Temporary Housing During Emergency",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the Senate",
+   "no_final_action": true,
+   "last_action": "Ref To Com On Rules and Operations of the Senate",
+   "last_action_date": "2025-03-24",
+   "printers_numbers": [],
+   "official_url": "https://www.ncleg.gov/BillLookup/2025/S365",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/Senate/PDF/S365v1.pdf",
+    "printers_number": "S365v1",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/nc/sb365_S365v1.txt",
+    "sha256": "7fdfc9a3f0a0a77a744c228724bc79518464e46859827271ae216754e1bb02da",
+    "chars": 2640
+   }
+  },
+  {
+   "id": "sb446",
+   "number": "SB 446",
+   "title": "Expand Workforce Housing",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the Senate",
+   "no_final_action": true,
+   "last_action": "Ref To Com On Rules and Operations of the Senate",
+   "last_action_date": "2025-03-25",
+   "printers_numbers": [],
+   "official_url": "https://www.ncleg.gov/BillLookup/2025/S446",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/Senate/PDF/S446v1.pdf",
+    "printers_number": "S446v1",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/nc/sb446_S446v1.txt",
+    "sha256": "03b129dad1e8661c8880924f9f636c3937accd55f3bff63ad48af51f284cdc0a",
+    "chars": 6096
+   }
+  },
+  {
+   "id": "sb493",
+   "number": "SB 493",
+   "title": "Land Use Clarification and Changes",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Ref To Com On Rules, Calendar, and Operations of the House",
+   "last_action_date": "2025-05-06",
+   "printers_numbers": [],
+   "official_url": "https://www.ncleg.gov/BillLookup/2025/S493",
+   "text_url": null,
+   "matched": [
+    "title: land use"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/Senate/PDF/S493v2.pdf",
+    "printers_number": "S493v2",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/nc/sb493_S493v2.txt",
+    "sha256": "af48e5c8c54de8e9af8e57a276f08a49497b81cb985a71ee1422b3623433636e",
+    "chars": 35763
+   }
+  },
+  {
+   "id": "sb495",
+   "number": "SB 495",
+   "title": "Regulation of Accessory Dwelling Units",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the Senate",
+   "no_final_action": true,
+   "last_action": "Ref To Com On Rules and Operations of the Senate",
+   "last_action_date": "2025-03-26",
+   "printers_numbers": [],
+   "official_url": "https://www.ncleg.gov/BillLookup/2025/S495",
+   "text_url": null,
+   "matched": [
+    "title: accessory dwelling units?",
+    "title: accessory dwellings?",
+    "title: dwelling units?",
+    "title: dwellings?"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/Senate/PDF/S495v1.pdf",
+    "printers_number": "S495v1",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/nc/sb495_S495v1.txt",
+    "sha256": "fcae597d1008712bd760ac31171faa7a9351d282993b7529c81c4603e4d0bf79",
+    "chars": 4493
+   }
+  },
+  {
+   "id": "sb497",
+   "number": "SB 497",
+   "title": "Expand Middle Housing",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the Senate",
+   "no_final_action": true,
+   "last_action": "Ref To Com On Rules and Operations of the Senate",
+   "last_action_date": "2025-03-26",
+   "printers_numbers": [],
+   "official_url": "https://www.ncleg.gov/BillLookup/2025/S497",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/Senate/PDF/S497v1.pdf",
+    "printers_number": "S497v1",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/nc/sb497_S497v1.txt",
+    "sha256": "c613c603077cd7fda6c33cb2065f36c94d64ff32369ea36cdea8d95465585cce",
+    "chars": 5800
+   }
+  },
+  {
+   "id": "sb499",
+   "number": "SB 499",
+   "title": "Allow Housing Near Jobs",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the Senate",
+   "no_final_action": true,
+   "last_action": "Ref To Com On Rules and Operations of the Senate",
+   "last_action_date": "2025-03-26",
+   "printers_numbers": [],
+   "official_url": "https://www.ncleg.gov/BillLookup/2025/S499",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/Senate/PDF/S499v1.pdf",
+    "printers_number": "S499v1",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/nc/sb499_S499v1.txt",
+    "sha256": "564a228eafdf699480642441002299eb4e56d578a04e2cff9bc86c463220c30a",
+    "chars": 1004
+   }
+  },
+  {
+   "id": "sb518",
+   "number": "SB 518",
+   "title": "Mobile Home Park Act",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the Senate",
+   "no_final_action": true,
+   "last_action": "Ref To Com On Rules and Operations of the Senate",
+   "last_action_date": "2025-03-26",
+   "printers_numbers": [],
+   "official_url": "https://www.ncleg.gov/BillLookup/2025/S518",
+   "text_url": null,
+   "matched": [
+    "title: mobile homes?"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/Senate/PDF/S518v1.pdf",
+    "printers_number": "S518v1",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/nc/sb518_S518v1.txt",
+    "sha256": "f58342d30c2d1f122694fe0dd66b6fdf617f2798991c6df06d855989702b1497",
+    "chars": 106638
+   }
+  },
+  {
+   "id": "sb688",
+   "number": "SB 688",
+   "title": "Local Government Land Use Reform",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the Senate",
+   "no_final_action": true,
+   "last_action": "Ref To Com On Rules and Operations of the Senate",
+   "last_action_date": "2025-03-26",
+   "printers_numbers": [],
+   "official_url": "https://www.ncleg.gov/BillLookup/2025/S688",
+   "text_url": null,
+   "matched": [
+    "title: land use"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/Senate/PDF/S688v1.pdf",
+    "printers_number": "S688v1",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/nc/sb688_S688v1.txt",
+    "sha256": "9db5ad2eb64676569d8ba6d6bdd6117cf99d621d5b10f40d87e8d69e6e87b497",
+    "chars": 21119
+   }
+  },
+  {
+   "id": "sb736",
+   "number": "SB 736",
+   "title": "Foundation Act: Building NC's Housing Future",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the Senate",
+   "no_final_action": true,
+   "last_action": "Ref To Com On Rules and Operations of the Senate",
+   "last_action_date": "2025-03-26",
+   "printers_numbers": [],
+   "official_url": "https://www.ncleg.gov/BillLookup/2025/S736",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/Senate/PDF/S736v1.pdf",
+    "printers_number": "S736v1",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/nc/sb736_S736v1.txt",
+    "sha256": "e4e78f70e16537b7e8307de71b719a1b90eefd1c781e20dfdd6e2d4bf3d149fd",
+    "chars": 49767
+   }
+  },
+  {
+   "id": "sb853",
+   "number": "SB 853",
+   "title": "Create Dept. of Housing and Comm. Development",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the Senate",
+   "no_final_action": true,
+   "last_action": "Re-ref Com On Appropriations/Base Budget",
+   "last_action_date": "2026-04-29",
+   "printers_numbers": [],
+   "official_url": "https://www.ncleg.gov/BillLookup/2025/S853",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/Senate/PDF/S853v1.pdf",
+    "printers_number": "S853v1",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/nc/sb853_S853v1.txt",
+    "sha256": "d46e8eeea3d47b3157690879179e386e34b26dd9fd8322328f28d1d522572c07",
+    "chars": 4959
+   }
+  },
+  {
+   "id": "sb929",
+   "number": "SB 929",
+   "title": "Forsyth County Affordable Housing Funding",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the Senate",
+   "no_final_action": true,
+   "last_action": "Re-ref Com On Appropriations/Base Budget",
+   "last_action_date": "2026-04-30",
+   "printers_numbers": [],
+   "official_url": "https://www.ncleg.gov/BillLookup/2025/S929",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/Senate/PDF/S929v1.pdf",
+    "printers_number": "S929v1",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/nc/sb929_S929v1.txt",
+    "sha256": "f32e6a3918d5ba51c6f9e287e52896e853c2b08e12d0ba4ef4f6cb42be88f118",
+    "chars": 590
+   }
+  },
+  {
+   "id": "sb932",
+   "number": "SB 932",
+   "title": "Winston-Salem/Forsyth Co. Planning & Zoning",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the Senate",
+   "no_final_action": true,
+   "last_action": "Ref To Com On Rules and Operations of the Senate",
+   "last_action_date": "2026-04-30",
+   "printers_numbers": [],
+   "official_url": "https://www.ncleg.gov/BillLookup/2025/S932",
+   "text_url": null,
+   "matched": [
+    "title: zoning"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/Senate/PDF/S932v1.pdf",
+    "printers_number": "S932v1",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/nc/sb932_S932v1.txt",
+    "sha256": "084f2cdffa93e014deb5d9af97a6efcff2c6d3dfd725411914c282b062652e0a",
+    "chars": 9635
+   }
+  },
+  {
+   "id": "sb998",
+   "number": "SB 998",
+   "title": "Housing Acceleration Fund",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the Senate",
+   "no_final_action": true,
+   "last_action": "Re-ref Com On Appropriations/Base Budget",
+   "last_action_date": "2026-05-05",
+   "printers_numbers": [],
+   "official_url": "https://www.ncleg.gov/BillLookup/2025/S998",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/Senate/PDF/S998v1.pdf",
+    "printers_number": "S998v1",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/nc/sb998_S998v1.txt",
+    "sha256": "688d26a56212ff882ab7a315672d6bd241948ddc2e096ca5b2e75dd985323e63",
+    "chars": 1351
+   }
+  },
+  {
+   "id": "sb1020",
+   "number": "SB 1020",
+   "title": "Affordable Housing Efficiency Grant Program",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the Senate",
+   "no_final_action": true,
+   "last_action": "Re-ref Com On Appropriations/Base Budget",
+   "last_action_date": "2026-05-05",
+   "printers_numbers": [],
+   "official_url": "https://www.ncleg.gov/BillLookup/2025/S1020",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/Senate/PDF/S1020v1.pdf",
+    "printers_number": "S1020v1",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/nc/sb1020_S1020v1.txt",
+    "sha256": "e395d9c165cb959f634e3d39ecfa30d90fc84896076c389d35d8d4dab6e88617",
+    "chars": 4788
+   }
+  },
+  {
+   "id": "sb1055",
+   "number": "SB 1055",
+   "title": "Carolina Housing Promise Act",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the Senate",
+   "no_final_action": true,
+   "last_action": "Re-ref Com On Appropriations/Base Budget",
+   "last_action_date": "2026-05-06",
+   "printers_numbers": [],
+   "official_url": "https://www.ncleg.gov/BillLookup/2025/S1055",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/Senate/PDF/S1055v1.pdf",
+    "printers_number": "S1055v1",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/nc/sb1055_S1055v1.txt",
+    "sha256": "bec9c8894ee252aca45d2cf452cc46f6959e8b01e8d9c74a1912cf8572772455",
+    "chars": 50713
+   }
+  },
+  {
+   "id": "sb1069",
+   "number": "SB 1069",
+   "title": "Inclusionary Zoning/Workforce Housing Funds",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the Senate",
+   "no_final_action": true,
+   "last_action": "Re-ref Com On Appropriations/Base Budget",
+   "last_action_date": "2026-05-05",
+   "printers_numbers": [],
+   "official_url": "https://www.ncleg.gov/BillLookup/2025/S1069",
+   "text_url": null,
+   "matched": [
+    "title: housing",
+    "title: zoning"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/Senate/PDF/S1069v1.pdf",
+    "printers_number": "S1069v1",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/nc/sb1069_S1069v1.txt",
+    "sha256": "ce7894de218c5539973c1393ccb05e3ace825faa428a4e38fa3e24730f8d3b88",
+    "chars": 1944
+   }
+  }
+ ],
+ "encoded_checks": [],
+ "summary": "43 housing bills in North Carolina's current record under the written rule; 43 with no final action recorded (43 not reviewed by Glassbox); 0 new or changed since the last check.",
+ "last_read": "2026-11-27T11:16:15Z"
+}

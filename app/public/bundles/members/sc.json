@@ -1,0 +1,1199 @@
+{
+ "schema_version": 1,
+ "state": "SC",
+ "as_of": "2026-11-26",
+ "source": "Open States people repository (CC0 1.0), github.com/openstates/people",
+ "fields": "name, chamber, district; our district id where a district bundle exists; the member's page on an official site",
+ "members": [
+  {
+   "name": "Bill Whitmire",
+   "chamber": "house",
+   "district": "1",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=1914204316"
+  },
+  {
+   "name": "Adam Duncan",
+   "chamber": "house",
+   "district": "2",
+   "district_id": null,
+   "official_page": "https://www.scstatehouse.gov/member.php?code=0502272667"
+  },
+  {
+   "name": "Phillip Bowers",
+   "chamber": "house",
+   "district": "3",
+   "district_id": null,
+   "official_page": "https://www.scstatehouse.gov/member.php?code=0169318162"
+  },
+  {
+   "name": "Davey Hiott",
+   "chamber": "house",
+   "district": "4",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0848863535"
+  },
+  {
+   "name": "Neal Collins",
+   "chamber": "house",
+   "district": "5",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0388636317"
+  },
+  {
+   "name": "April Cromer",
+   "chamber": "house",
+   "district": "6",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0434090857"
+  },
+  {
+   "name": "Lee Gilreath",
+   "chamber": "house",
+   "district": "7",
+   "district_id": null,
+   "official_page": "https://www.scstatehouse.gov/member.php?code=0675852192"
+  },
+  {
+   "name": "Don Chapman",
+   "chamber": "house",
+   "district": "8",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0347727231"
+  },
+  {
+   "name": "Blake Sanders",
+   "chamber": "house",
+   "district": "9",
+   "district_id": null,
+   "official_page": "https://www.scstatehouse.gov/member.php?code=1624999805"
+  },
+  {
+   "name": "Thomas Beach",
+   "chamber": "house",
+   "district": "10",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0129545439"
+  },
+  {
+   "name": "Craig Gagnon",
+   "chamber": "house",
+   "district": "11",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0632954470"
+  },
+  {
+   "name": "Daniel Gibson",
+   "chamber": "house",
+   "district": "12",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0667045375"
+  },
+  {
+   "name": "John McCravy",
+   "chamber": "house",
+   "district": "13",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=1217045309"
+  },
+  {
+   "name": "Luke Rankin",
+   "chamber": "house",
+   "district": "14",
+   "district_id": null,
+   "official_page": "https://www.scstatehouse.gov/member.php?code=1510227092"
+  },
+  {
+   "name": "J.A. Moore",
+   "chamber": "house",
+   "district": "15",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=1356818019"
+  },
+  {
+   "name": "Mark Willis",
+   "chamber": "house",
+   "district": "16",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=1942613404"
+  },
+  {
+   "name": "Mike Burns",
+   "chamber": "house",
+   "district": "17",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0257954515"
+  },
+  {
+   "name": "Alan Morgan",
+   "chamber": "house",
+   "district": "18",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=1374999835"
+  },
+  {
+   "name": "Patrick Haddon",
+   "chamber": "house",
+   "district": "19",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0733806731"
+  },
+  {
+   "name": "Stephen Frank",
+   "chamber": "house",
+   "district": "20",
+   "district_id": null,
+   "official_page": "https://www.scstatehouse.gov/member.php?code=0614772654"
+  },
+  {
+   "name": "Dianne Mitchell",
+   "chamber": "house",
+   "district": "21",
+   "district_id": null,
+   "official_page": "https://www.scstatehouse.gov/member.php?code=1344175976"
+  },
+  {
+   "name": "Paul Wickensimer",
+   "chamber": "house",
+   "district": "22",
+   "district_id": null,
+   "official_page": "https://www.scstatehouse.gov/member.php?code=1914630453"
+  },
+  {
+   "name": "Chandra Dillard",
+   "chamber": "house",
+   "district": "23",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0479545397"
+  },
+  {
+   "name": "Bruce Bannister",
+   "chamber": "house",
+   "district": "24",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0103409079"
+  },
+  {
+   "name": "Wendell Jones",
+   "chamber": "house",
+   "district": "25",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0953408977"
+  },
+  {
+   "name": "David Martin",
+   "chamber": "house",
+   "district": "26",
+   "district_id": null,
+   "official_page": "https://www.scstatehouse.gov/member.php?code=1157954407"
+  },
+  {
+   "name": "David Vaughan",
+   "chamber": "house",
+   "district": "27",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=1865908867"
+  },
+  {
+   "name": "Chris Huff",
+   "chamber": "house",
+   "district": "28",
+   "district_id": null,
+   "official_page": "https://www.scstatehouse.gov/member.php?code=0893181711"
+  },
+  {
+   "name": "Dennis Moss",
+   "chamber": "house",
+   "district": "29",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=1379545289"
+  },
+  {
+   "name": "Brian Lawson",
+   "chamber": "house",
+   "district": "30",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=1067613508"
+  },
+  {
+   "name": "Rosalyn Henderson-Myers",
+   "chamber": "house",
+   "district": "31",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0824999901"
+  },
+  {
+   "name": "Scott Montgomery",
+   "chamber": "house",
+   "district": "32",
+   "district_id": null,
+   "official_page": "https://www.scstatehouse.gov/member.php?code=1351704384"
+  },
+  {
+   "name": "Travis Moore",
+   "chamber": "house",
+   "district": "33",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=1365908927"
+  },
+  {
+   "name": "Sarita Edgerton",
+   "chamber": "house",
+   "district": "34",
+   "district_id": null,
+   "official_page": "https://www.scstatehouse.gov/member.php?code=0522159029"
+  },
+  {
+   "name": "Bill Chumley",
+   "chamber": "house",
+   "district": "35",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0351704504"
+  },
+  {
+   "name": "Rob Harris",
+   "chamber": "house",
+   "district": "36",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0764772636"
+  },
+  {
+   "name": "Steven Long",
+   "chamber": "house",
+   "district": "37",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=1120454411"
+  },
+  {
+   "name": "Josiah Magnuson",
+   "chamber": "house",
+   "district": "38",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=1130965774"
+  },
+  {
+   "name": "Cal Forrest",
+   "chamber": "house",
+   "district": "39",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0608238564"
+  },
+  {
+   "name": "Joe White",
+   "chamber": "house",
+   "district": "40",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=1912499771"
+  },
+  {
+   "name": "Annie McDaniel",
+   "chamber": "house",
+   "district": "41",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=1221590763"
+  },
+  {
+   "name": "Doug Gilliam",
+   "chamber": "house",
+   "district": "42",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0675426055"
+  },
+  {
+   "name": "Randy Ligon",
+   "chamber": "house",
+   "district": "43",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=1087499870"
+  },
+  {
+   "name": "Mike Neese",
+   "chamber": "house",
+   "district": "44",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=1403977105"
+  },
+  {
+   "name": "Brandon Newton",
+   "chamber": "house",
+   "district": "45",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=1418607785"
+  },
+  {
+   "name": "Heath Sessions",
+   "chamber": "house",
+   "district": "46",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=1649715712"
+  },
+  {
+   "name": "Tommy Pope",
+   "chamber": "house",
+   "district": "47",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=1484090731"
+  },
+  {
+   "name": "Brandon Guffey",
+   "chamber": "house",
+   "district": "48",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0730681731"
+  },
+  {
+   "name": "John King",
+   "chamber": "house",
+   "district": "49",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=1002272607"
+  },
+  {
+   "name": "Keishan Scott",
+   "chamber": "house",
+   "district": "50",
+   "district_id": null,
+   "official_page": "https://www.scstatehouse.gov/member.php?code=1645738439"
+  },
+  {
+   "name": "David Weeks",
+   "chamber": "house",
+   "district": "51",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=1898863409"
+  },
+  {
+   "name": "Jermaine Johnson",
+   "chamber": "house",
+   "district": "52",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0943181705"
+  },
+  {
+   "name": "Richie Yow",
+   "chamber": "house",
+   "district": "53",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=1998863577"
+  },
+  {
+   "name": "Jason Luck",
+   "chamber": "house",
+   "district": "54",
+   "district_id": null,
+   "official_page": "https://www.scstatehouse.gov/member.php?code=1126420320"
+  },
+  {
+   "name": "Jackie Hayes",
+   "chamber": "house",
+   "district": "55",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0802272631"
+  },
+  {
+   "name": "Tim McGinnis",
+   "chamber": "house",
+   "district": "56",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=1256818031"
+  },
+  {
+   "name": "Lucas Atkinson",
+   "chamber": "house",
+   "district": "57",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0066477265"
+  },
+  {
+   "name": "Jeff Johnson",
+   "chamber": "house",
+   "district": "58",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0938636251"
+  },
+  {
+   "name": "Terry Alexander",
+   "chamber": "house",
+   "district": "59",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0011363635"
+  },
+  {
+   "name": "Phillip Lowe",
+   "chamber": "house",
+   "district": "60",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=1125568047"
+  },
+  {
+   "name": "Carla Schuessler",
+   "chamber": "house",
+   "district": "61",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=1635227077"
+  },
+  {
+   "name": "Robert Williams",
+   "chamber": "house",
+   "district": "62",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=1942045222"
+  },
+  {
+   "name": "Jay Jordan",
+   "chamber": "house",
+   "district": "63",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0957954431"
+  },
+  {
+   "name": "Fawn Pedalino",
+   "chamber": "house",
+   "district": "64",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=1453408917"
+  },
+  {
+   "name": "Cody Mitchell",
+   "chamber": "house",
+   "district": "65",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=1344033930"
+  },
+  {
+   "name": "Jackie Terribile",
+   "chamber": "house",
+   "district": "66",
+   "district_id": null,
+   "official_page": "https://www.scstatehouse.gov/member.php?code=1812357738"
+  },
+  {
+   "name": "Murrell Smith",
+   "chamber": "house",
+   "district": "67",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=1703408887"
+  },
+  {
+   "name": "Heather Crawford",
+   "chamber": "house",
+   "district": "68",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0428977222"
+  },
+  {
+   "name": "Chris Wooten",
+   "chamber": "house",
+   "district": "69",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=1978408854"
+  },
+  {
+   "name": "Robert Reese",
+   "chamber": "house",
+   "district": "70",
+   "district_id": null,
+   "official_page": "https://www.scstatehouse.gov/member.php?code=1527840726"
+  },
+  {
+   "name": "Nathan Ballentine",
+   "chamber": "house",
+   "district": "71",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0102272715"
+  },
+  {
+   "name": "Seth Rose",
+   "chamber": "house",
+   "district": "72",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=1584090719"
+  },
+  {
+   "name": "Chris Hart",
+   "chamber": "house",
+   "district": "73",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0770454453"
+  },
+  {
+   "name": "Todd Rutherford",
+   "chamber": "house",
+   "district": "74",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=1614772534"
+  },
+  {
+   "name": "Heather Bauer",
+   "chamber": "house",
+   "district": "75",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0125568167"
+  },
+  {
+   "name": "Leon Howard",
+   "chamber": "house",
+   "district": "76",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0879545349"
+  },
+  {
+   "name": "Kambrell Garvin",
+   "chamber": "house",
+   "district": "77",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0657954467"
+  },
+  {
+   "name": "Beth Bernstein",
+   "chamber": "house",
+   "district": "78",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0141477256"
+  },
+  {
+   "name": "Hamilton Grant",
+   "chamber": "house",
+   "district": "79",
+   "district_id": null,
+   "official_page": "https://www.scstatehouse.gov/member.php?code=0705681734"
+  },
+  {
+   "name": "Kathy Landing",
+   "chamber": "house",
+   "district": "80",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=1066477145"
+  },
+  {
+   "name": "Charlie Hartz",
+   "chamber": "house",
+   "district": "81",
+   "district_id": null,
+   "official_page": "https://www.scstatehouse.gov/member.php?code=0776136271"
+  },
+  {
+   "name": "Bill Clyburn",
+   "chamber": "house",
+   "district": "82",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0363636320"
+  },
+  {
+   "name": "Bill Hixon",
+   "chamber": "house",
+   "district": "83",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0849715808"
+  },
+  {
+   "name": "Melissa Oremus",
+   "chamber": "house",
+   "district": "84",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=1432386192"
+  },
+  {
+   "name": "Jay Kilmartin",
+   "chamber": "house",
+   "district": "85",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0993323745"
+  },
+  {
+   "name": "Bill Taylor",
+   "chamber": "house",
+   "district": "86",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=1811363419"
+  },
+  {
+   "name": "Paula Calhoon",
+   "chamber": "house",
+   "district": "87",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0293181783"
+  },
+  {
+   "name": "John Lastinger",
+   "chamber": "house",
+   "district": "88",
+   "district_id": null,
+   "official_page": "https://www.scstatehouse.gov/member.php?code=1066761236"
+  },
+  {
+   "name": "Micah Caskey",
+   "chamber": "house",
+   "district": "89",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0329545415"
+  },
+  {
+   "name": "Justin Bamberg",
+   "chamber": "house",
+   "district": "90",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0102840897"
+  },
+  {
+   "name": "Lonnie Hosey",
+   "chamber": "house",
+   "district": "91",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0874999895"
+  },
+  {
+   "name": "Brandon Cox",
+   "chamber": "house",
+   "district": "92",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0428124949"
+  },
+  {
+   "name": "Jerry Govan",
+   "chamber": "house",
+   "district": "93",
+   "district_id": null,
+   "official_page": "https://www.scstatehouse.gov/member.php?code=0702272643"
+  },
+  {
+   "name": "Gil Gatch",
+   "chamber": "house",
+   "district": "94",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0658522648"
+  },
+  {
+   "name": "Gilda Cobb-Hunter",
+   "chamber": "house",
+   "district": "95",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0372727228"
+  },
+  {
+   "name": "Ryan McCabe",
+   "chamber": "house",
+   "district": "96",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=1206818037"
+  },
+  {
+   "name": "Robby Robbins",
+   "chamber": "house",
+   "district": "97",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=1565340722"
+  },
+  {
+   "name": "Greg Ford",
+   "chamber": "house",
+   "district": "98",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0605681746"
+  },
+  {
+   "name": "Mark Smith",
+   "chamber": "house",
+   "district": "99",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=1724999793"
+  },
+  {
+   "name": "Sylleste Davis",
+   "chamber": "house",
+   "district": "100",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0456249946"
+  },
+  {
+   "name": "Roger Kirby",
+   "chamber": "house",
+   "district": "101",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=1006818061"
+  },
+  {
+   "name": "Harriet Holman",
+   "chamber": "house",
+   "district": "102",
+   "district_id": null,
+   "official_page": "https://www.scstatehouse.gov/member.php?code=0867045351"
+  },
+  {
+   "name": "Carl Anderson",
+   "chamber": "house",
+   "district": "103",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0021590907"
+  },
+  {
+   "name": "William Bailey",
+   "chamber": "house",
+   "district": "104",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0088636353"
+  },
+  {
+   "name": "Kevin Hardee",
+   "chamber": "house",
+   "district": "105",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0743749911"
+  },
+  {
+   "name": "Val Guest",
+   "chamber": "house",
+   "district": "106",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0730113549"
+  },
+  {
+   "name": "Case Brittain",
+   "chamber": "house",
+   "district": "107",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0202272703"
+  },
+  {
+   "name": "Lee Hewitt",
+   "chamber": "house",
+   "district": "108",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0834658991"
+  },
+  {
+   "name": "Tiffany Spann-Wilder",
+   "chamber": "house",
+   "district": "109",
+   "district_id": null,
+   "official_page": "https://www.scstatehouse.gov/member.php?code=1742897519"
+  },
+  {
+   "name": "Tom Hartnett",
+   "chamber": "house",
+   "district": "110",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0774999907"
+  },
+  {
+   "name": "Wendell Gilliard",
+   "chamber": "house",
+   "district": "111",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0675568101"
+  },
+  {
+   "name": "Joe Bustos",
+   "chamber": "house",
+   "district": "112",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0278409057"
+  },
+  {
+   "name": "Courtney Waters",
+   "chamber": "house",
+   "district": "113",
+   "district_id": null,
+   "official_page": "https://www.scstatehouse.gov/member.php?code=1896590682"
+  },
+  {
+   "name": "Gary Brewer",
+   "chamber": "house",
+   "district": "114",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0192045432"
+  },
+  {
+   "name": "Spencer Wetmore",
+   "chamber": "house",
+   "district": "115",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=1905681590"
+  },
+  {
+   "name": "James Teeple",
+   "chamber": "house",
+   "district": "116",
+   "district_id": null,
+   "official_page": "https://www.scstatehouse.gov/member.php?code=1812215692"
+  },
+  {
+   "name": "Jordan Pace",
+   "chamber": "house",
+   "district": "117",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=1433984204"
+  },
+  {
+   "name": "Bill Herbkersman",
+   "chamber": "house",
+   "district": "118",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0832954446"
+  },
+  {
+   "name": "Leon Stavrinakis",
+   "chamber": "house",
+   "district": "119",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=1747727063"
+  },
+  {
+   "name": "Weston Newton",
+   "chamber": "house",
+   "district": "120",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=1418749830"
+  },
+  {
+   "name": "Michael Rivers",
+   "chamber": "house",
+   "district": "121",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=1564346404"
+  },
+  {
+   "name": "Bill Hager",
+   "chamber": "house",
+   "district": "122",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0733948776"
+  },
+  {
+   "name": "Jeff Bradley",
+   "chamber": "house",
+   "district": "123",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0171590889"
+  },
+  {
+   "name": "Shannon Erickson",
+   "chamber": "house",
+   "district": "124",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0539772663"
+  },
+  {
+   "name": "Tom Alexander",
+   "chamber": "senate",
+   "district": "1",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0013636362"
+  },
+  {
+   "name": "Rex Rice",
+   "chamber": "senate",
+   "district": "2",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=1547727087"
+  },
+  {
+   "name": "Richard Cash",
+   "chamber": "senate",
+   "district": "3",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0328409052"
+  },
+  {
+   "name": "Mike Gambrell",
+   "chamber": "senate",
+   "district": "4",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0635227197"
+  },
+  {
+   "name": "Tom Corbin",
+   "chamber": "senate",
+   "district": "5",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0402272679"
+  },
+  {
+   "name": "Jason Elliott",
+   "chamber": "senate",
+   "district": "6",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0529545391"
+  },
+  {
+   "name": "Karl Allen",
+   "chamber": "senate",
+   "district": "7",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0015340908"
+  },
+  {
+   "name": "Ross Turner",
+   "chamber": "senate",
+   "district": "8",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=1847727051"
+  },
+  {
+   "name": "Danny Verdin",
+   "chamber": "senate",
+   "district": "9",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=1874999775"
+  },
+  {
+   "name": "Billy Garrett",
+   "chamber": "senate",
+   "district": "10",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0638636287"
+  },
+  {
+   "name": "Josh Kimbrell",
+   "chamber": "senate",
+   "district": "11",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0993465790"
+  },
+  {
+   "name": "Lee Bright",
+   "chamber": "senate",
+   "district": "12",
+   "district_id": null,
+   "official_page": "https://www.scstatehouse.gov/member.php?code=0193181795"
+  },
+  {
+   "name": "Shane Martin",
+   "chamber": "senate",
+   "district": "13",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=1179545313"
+  },
+  {
+   "name": "Harvey Peeler",
+   "chamber": "senate",
+   "district": "14",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=1454545280"
+  },
+  {
+   "name": "Wes Climer",
+   "chamber": "senate",
+   "district": "15",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0356818139"
+  },
+  {
+   "name": "Michael Johnson",
+   "chamber": "senate",
+   "district": "16",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0949431704"
+  },
+  {
+   "name": "Everett Stubbs",
+   "chamber": "senate",
+   "district": "17",
+   "district_id": null,
+   "official_page": "https://www.scstatehouse.gov/member.php?code=1780681605"
+  },
+  {
+   "name": "Ronnie Cromer",
+   "chamber": "senate",
+   "district": "18",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0438636311"
+  },
+  {
+   "name": "Tameika Isaac Devine",
+   "chamber": "senate",
+   "district": "19",
+   "district_id": null,
+   "official_page": "https://www.scstatehouse.gov/member.php?code=0477840852"
+  },
+  {
+   "name": "Ed Sutton",
+   "chamber": "senate",
+   "district": "20",
+   "district_id": null,
+   "official_page": "https://www.scstatehouse.gov/member.php?code=1782954332"
+  },
+  {
+   "name": "Darrell Jackson",
+   "chamber": "senate",
+   "district": "21",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0920454435"
+  },
+  {
+   "name": "Overture Walker",
+   "chamber": "senate",
+   "district": "22",
+   "district_id": null,
+   "official_page": "https://www.scstatehouse.gov/member.php?code=1889772501"
+  },
+  {
+   "name": "Carlisle Kennedy",
+   "chamber": "senate",
+   "district": "23",
+   "district_id": null,
+   "official_page": "https://www.scstatehouse.gov/member.php?code=0984090791"
+  },
+  {
+   "name": "Tom Young",
+   "chamber": "senate",
+   "district": "24",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=1996590730"
+  },
+  {
+   "name": "Shane Massey",
+   "chamber": "senate",
+   "district": "25",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=1185227131"
+  },
+  {
+   "name": "Russell Ott",
+   "chamber": "senate",
+   "district": "26",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=1433096420"
+  },
+  {
+   "name": "Allen Blackmon",
+   "chamber": "senate",
+   "district": "27",
+   "district_id": null,
+   "official_page": "https://www.scstatehouse.gov/member.php?code=0143749983"
+  },
+  {
+   "name": "Greg Hembree",
+   "chamber": "senate",
+   "district": "28",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0819318084"
+  },
+  {
+   "name": "J.D. Chaplin",
+   "chamber": "senate",
+   "district": "29",
+   "district_id": null,
+   "official_page": "https://www.scstatehouse.gov/member.php?code=0346590868"
+  },
+  {
+   "name": "Kent Williams",
+   "chamber": "senate",
+   "district": "30",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=1938636131"
+  },
+  {
+   "name": "Mike Reichenbach",
+   "chamber": "senate",
+   "district": "31",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=1528408908"
+  },
+  {
+   "name": "Ronnie Sabb",
+   "chamber": "senate",
+   "district": "32",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=1617045261"
+  },
+  {
+   "name": "Luke Rankin",
+   "chamber": "senate",
+   "district": "33",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=1511363455"
+  },
+  {
+   "name": "Stephen Goldfinch",
+   "chamber": "senate",
+   "district": "34",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0682386282"
+  },
+  {
+   "name": "Jeffrey Graham",
+   "chamber": "senate",
+   "district": "35",
+   "district_id": null,
+   "official_page": "https://www.scstatehouse.gov/member.php?code=0703124916"
+  },
+  {
+   "name": "Jeff Zell",
+   "chamber": "senate",
+   "district": "36",
+   "district_id": null,
+   "official_page": "https://www.scstatehouse.gov/member.php?code=1999431789"
+  },
+  {
+   "name": "Larry Grooms",
+   "chamber": "senate",
+   "district": "37",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0729545367"
+  },
+  {
+   "name": "Sean Bennett",
+   "chamber": "senate",
+   "district": "38",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0141193165"
+  },
+  {
+   "name": "Tom Fernandez",
+   "chamber": "senate",
+   "district": "39",
+   "district_id": null,
+   "official_page": "https://www.scstatehouse.gov/member.php?code=0574999931"
+  },
+  {
+   "name": "Brad Hutto",
+   "chamber": "senate",
+   "district": "40",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0912499891"
+  },
+  {
+   "name": "Matt Leber",
+   "chamber": "senate",
+   "district": "41",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=1074431690"
+  },
+  {
+   "name": "Deon Tedder",
+   "chamber": "senate",
+   "district": "42",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=1811931601"
+  },
+  {
+   "name": "Chip Campsen",
+   "chamber": "senate",
+   "district": "43",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0302272691"
+  },
+  {
+   "name": "Brian Adams",
+   "chamber": "senate",
+   "district": "44",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0002272727"
+  },
+  {
+   "name": "Margie Bright Matthews",
+   "chamber": "senate",
+   "district": "45",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0194318159"
+  },
+  {
+   "name": "Tom Davis",
+   "chamber": "senate",
+   "district": "46",
+   "district_id": null,
+   "official_page": "https://scstatehouse.gov/member.php?code=0456818127"
+  }
+ ]
+}

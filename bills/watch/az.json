@@ -1,0 +1,25 @@
+{
+ "schema_version": 1,
+ "state": "AZ",
+ "state_name": "Arizona",
+ "checked_utc": "2026-11-27T07:10:01Z",
+ "check_date": "2026-11-27",
+ "verdict": "checked by hand",
+ "reason": "www.azleg.gov asks for a Crawl-delay of 120 s, longer than the guard honours (60 s), and apps.azleg.gov disallows every path",
+ "reason_plain": "the Arizona Legislature's site asks for a two-minute gap between requests, longer than the project's access rules allow, and its data service disallows every path",
+ "access": {
+  "robots": {
+   "host": "www.azleg.gov",
+   "robots_url": "https://www.azleg.gov/robots.txt",
+   "checked_utc": "2026-11-27T07:10:01Z",
+   "verdict": "robots read",
+   "root_allowed": true
+  },
+  "reads": [],
+  "note": "www.azleg.gov asks for a Crawl-delay of 120 s, longer than the guard honours (60 s), and apps.azleg.gov disallows every path"
+ },
+ "bills": [],
+ "encoded_checks": [],
+ "last_read": null,
+ "summary": "Arizona's official legislative record was not read: the Arizona Legislature's site asks for a two-minute gap between requests, longer than the project's access rules allow, and its data service disallows every path. Its bills are checked by hand; none is listed or guessed."
+}

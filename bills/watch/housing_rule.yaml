@@ -1,0 +1,149 @@
+# Housing relevance rule for the bill watch (bills/watch.py, D-442). Written by hand; no AI reads any bill.
+#
+# A bill is listed when it is a bill (not a resolution) of the session being watched and either
+#   (a) its title text matches one of include_terms and none of exclude_terms, or
+#   (b) its subject is a housing subject (subjects below) and its title text matches one of subject_title_terms
+#       and none of exclude_terms.
+# Title text is what the official record publishes: Pennsylvania's short title and co-sponsorship memo title;
+# New Hampshire's bill table title; Kansas's short and long titles. Matching is case-insensitive on whole words
+# (each term is a regular expression wrapped in word boundaries). The watch file records which rule and terms
+# matched each bill, so every listing can be checked by hand against this file.
+#
+# Scope: housing supply and its costs (what may be built, where, how fast, at what cost or fee, and the money
+# for building it). Landlord-tenant, eviction and rent rules are left out on purpose: they are housing law, but
+# the model has no lever for them.
+version: 1
+include_terms:
+  - accessory dwelling units?
+  - accessory dwellings?
+  - ADUs?
+  - dwelling units?
+  - dwellings?
+  - housing
+  - homes? (?:builders?|building|construction)
+  - homebuild(?:ers?|ing)
+  - residential (?:construction|development|units?|building|zoning|parking|lots?)
+  - zoning
+  - zoned
+  - land use
+  - land development
+  - planning code
+  - subdivision and land development
+  - subdivision (?:regulations?|ordinances?|plans?|review|approvals?)
+  - building permits?
+  - building codes?
+  - construction codes?
+  - lot sizes?
+  - minimum lot
+  - parking (?:requirements?|minimums?|mandates?)
+  - off-street parking
+  - impact fees?
+  - by right
+  - by-right
+  - single-family
+  - multi-family
+  - multifamily
+  - duplex(?:es)?
+  - triplex(?:es)?
+  - quadplex(?:es)?
+  - townhouses?
+  - missing middle
+  - (?:residential|housing) density
+  - infill
+  - manufactured (?:housing|homes?)
+  - mobile homes?
+  - modular (?:homes?|housing|construction)
+  - tiny (?:homes?|houses?)
+  - land banks?
+  - starter homes?
+  - transit-oriented
+exclude_terms:
+  - landlords?
+  - tenants?
+  - evictions?
+  - rent control
+  - rental assistance
+  - firearms?
+  - motor vehicles?
+  - correctional
+  - inmates?
+  - prisons?
+  - jails?
+  - animal housing
+  - livestock
+  - discrimination
+  - data cent(?:er|re)s?
+  - skills? (?:video )?games?
+  - warehouses?
+  - landfills?
+  - wells?
+  - natural gas
+  - power plants?
+  - aviation
+  - juveniles?
+  - police
+  - hotel workers?
+  - cannabis
+  - human bodies
+  - squatters?
+subjects:
+  # New Hampshire: the General Court's subject code (dynamicdatadump/SubjectCodes.txt).
+  nh: [ZAP]  # Zoning and Planning
+  # Pennsylvania: the statute a bill amends, as named in its short title.
+  pa: [Pennsylvania Municipalities Planning Code, Pennsylvania Construction Code Act]
+  # Kansas publishes no subject codes in its bill status records.
+  ks: []
+  # Michigan: the subject heading that opens each bill's subject line in the Legislature's Bill Summary report.
+  mi: [Housing, Land use, Construction]
+  nc: []
+subject_title_terms:
+  - development
+  - developments
+  - residential
+  - building
+  - buildings
+  - construction
+  - permits?
+  - permitting
+  - commercially zoned
+  - lots?
+  - land
+  - plans?
+  - planning
+  - ordinances?
+  - codes?
+# Sessions: when each watched session ends, and how the record marks a final action. A bill is "no final action
+# recorded" (shown as not yet modelled when no definition exists) until the record shows it enacted, vetoed or ended,
+# or its session has ended. The watch never guesses beyond these rules.
+sessions:
+  pa:
+    name: 2025-2026 Regular Session
+    record_session: "2025_0"
+    ends: "2026-11-30"
+    basis: "The General Assembly's two-year session ends on November 30 of the even-numbered year, when House members' terms end (Pa. Const. art. II, sections 2 and 4); bills not enacted by then do not carry into the next session."
+  nh:
+    name: 2026 session (second year of the 2025-2026 General Court)
+    record_session: "2026"
+    ends: "2026-08-19"
+    basis: "The General Court's own docket records the session's end: bills left on the table are entered as 'Died on Table, Session ended 08/19/2026' (Docket.txt, e.g. HB 1098 and HB 1786). Bills of the second year of a biennium do not carry into the 2027 session."
+    # Body status codes (dynamicdatadump/BodyStatusCodes.txt) that end a bill in a chamber.
+    final_body_codes: ["08", "09", "18", "24", "29", "30", "31"]
+    # General status codes (dynamicdatadump/GeneralCodes.txt): enacted, vetoed.
+    enacted_codes: ["05", "06", "09"]
+    vetoed_codes: ["07", "08"]
+  ks:
+    name: 2025-2026 biennium
+    record_session: b2025_26
+    ends: null
+    basis: "Each bill's own measure state in the Legislature's API (dead, enacted or still open) decides, and a bill whose own last action reads 'Died in' a committee has ended whatever its measure state; the API's list of biennia shows whether a new biennium is open."
+    final_last_action: "^Died in\\b"
+  mi:
+    name: 2025-2026 session (103rd Legislature)
+    record_session: "2025"
+    ends: "2026-12-31"
+    basis: "The Michigan Legislature's term ends with the even-numbered year; a bill not passed by the end of the two-year session does not carry into the next Legislature. A bill with a public act number in the Legislature's report is enacted."
+  nc:
+    name: 2025-2026 session
+    record_session: "2025"
+    ends: "2026-12-31"
+    basis: "The General Assembly's biennial session ends by the end of the even-numbered year; bills not enacted do not carry into the next session. A last action reading 'Ch. SL' (a session law) is enactment; 'Vetoed' is a veto."

@@ -52,6 +52,15 @@ import { FiscalPanel } from "../FiscalPanel.tsx";
 import { parseFiscal, type FiscalBundle } from "../../../lib/fiscal.ts";
 import { nhTurnRows, paTurnRows, parseMarket, type MarketBundle } from "../../../lib/market.ts";
 import { MarketPanel } from "./MarketPanel.tsx";
+import { BillWatchList, EncodedBillStatus } from "../BillWatchList.tsx";
+import { parseBillWatch, billTitle, type BillWatchFile } from "../../../lib/billWatch.ts";
+import { OwnScenario } from "../OwnScenario.tsx";
+import { BillUpload, type MappedBill } from "../BillUpload.tsx";
+import { ScenarioStack } from "../ScenarioStack.tsx";
+import { DistrictMembers, useMembers } from "../DistrictMembers.tsx";
+import { mappedLabel } from "../../../lib/billMapper.ts";
+import { useCombos } from "../CombinedPanel.tsx";
+import { ownQuery, parseOwn, type OwnState } from "../../../lib/ownScenario.ts";
 import { SiteMenu } from "./SiteMenu.tsx";
 
 const BASE = import.meta.env.BASE_URL;
@@ -99,6 +108,11 @@ export function Workspace() {
   const [marketErr, setMarketErr] = useState<string | null>(null);
   const [figs, setFigs] = useState<DisplayFiguresFile | null>(null);
   const [allSources, setAllSources] = useState(false);
+  // D-442: the bill watch (bills/watch.py) for the Policy picker; if it fails to load, the picker shows no watch line
+  const [watch, setWatch] = useState<BillWatchFile | null>(null);
+  const combos = useCombos("pa");
+  const [membersState, setMembersState] = useState<string>("PA");
+  const members = useMembers(membersState);
   useEffect(() => {
     const r = fetchReader(`${BASE}bundles/pa`);
     const fail = (e: unknown) => setErr(String(e));
@@ -113,21 +127,26 @@ export function Workspace() {
     fetchReader(`${BASE}bundles/nh`).json("fiscal.json").then((x) => setNhFiscal(parseFiscal(x))).catch((e: unknown) => setNhFiscalErr(String(e)));
     fetchReader(`${BASE}bundles`).json("market.json").then((x) => setMarket(parseMarket(x))).catch((e: unknown) => setMarketErr(String(e)));
     // D-360: lower estimates and bust-window coverage beside the ranges; if the file fails to load, those lines are left out
+    fetchReader(`${BASE}bundles`).json("bill_watch.json").then((x) => setWatch(parseBillWatch(x))).catch(() => setWatch(null));
     fetchReader(`${BASE}bundles`).json("display_figures.json").then((x) => setFigs(parseDisplayFigures(x))).catch(() => setFigs(null));
   }, []);
   const lastYear = ws ? ws.forecast_years[ws.forecast_years.length - 1]! : 2031;
   const [rawView, setView] = useState<View>(() => parseView(window.location.search, 2031));
   const [user, setUser] = useState<Settings>(() => parseLevers(window.location.search));
   const [cmp, setCmp] = useState<string>(() => new URLSearchParams(window.location.search).get("cmp") ?? "");
+  // D-442: your own scenario (kept in the address) and your mapped bill (kept in this browser only)
+  const [own, setOwn] = useState<OwnState | null>(() => parseOwn(window.location.search));
+  const [mapped, setMapped] = useState<MappedBill | null>(null);
   const st = rawView.state as StateAbbr;
+  useEffect(() => setMembersState(st), [st]);
   const [level, setLevel] = useState<MapLevel>(() => readLevel(st, rawView.geo.kind));
   const [measure, setMeasure] = useState<Measure>(readMeasure);
   const [nationalPick, setNationalPick] = useState<string | null>(null);
   useEffect(() => {
     const lq = st === "PA" ? leversQuery(rawView.policy, user) : "";
-    const extra = `${level !== (rawView.geo.kind === "state" ? defaultLevel(st) : rawView.geo.kind) ? `&map=${level}` : ""}${measure !== "added" ? `&measure=${measure}` : ""}${lq ? `&${lq}` : ""}${cmp ? `&cmp=${cmp}` : ""}`;
+    const extra = `${level !== (rawView.geo.kind === "state" ? defaultLevel(st) : rawView.geo.kind) ? `&map=${level}` : ""}${measure !== "added" ? `&measure=${measure}` : ""}${lq ? `&${lq}` : ""}${cmp ? `&cmp=${cmp}` : ""}${st === "PA" && own ? `&${ownQuery(own)}` : ""}`;
     window.history.replaceState(null, "", `${window.location.pathname}${viewQuery(rawView, lastYear)}${extra}${sourcesHash()}`);
-  }, [rawView, lastYear, level, measure, st, user, cmp]);
+  }, [rawView, lastYear, level, measure, st, user, cmp, own]);
   const set = (p: Partial<View>) => setView((v) => ({ ...v, ...p }));
   const setPolicy = (p: PolicyId) => { setUser({}); set({ policy: p }); };
   const scopeTo = (g: Geo) => { set({ geo: g }); setNationalPick(null); if (g.kind !== "state") setLevel(g.kind); };
@@ -341,6 +360,9 @@ export function Workspace() {
         <label className="ws-field ws-field-wide"><span>Policy</span>
           <select value={view.policy} onChange={(e) => setPolicy(e.target.value as PolicyId)}>
             {POLICIES_BY_STATE[st]!.map((p) => { const c = answers.choices.find((x) => x.id === p); return <option key={p} value={p}>{p === "current" ? "Current law" : `${plainText(c?.label ?? p)}${p === view.policy && yours ? ", your assumptions" : ""}`}</option>; })}
+            {(watch?.states[st]?.new_bills.length ?? 0) > 0 && <optgroup label="New, not reviewed by Glassbox (see the list under the bar)">
+              {watch!.states[st]!.new_bills.map((b) => <option key={b.official_url} disabled>{`${b.number ?? "Bill"}: ${billTitle(b).slice(0, 70)}`}</option>)}
+            </optgroup>}
           </select>
         </label>
         <label className="ws-field"><span>Economy</span>
@@ -352,6 +374,15 @@ export function Workspace() {
         <button type="button" className="ws-share" onClick={() => void navigator.clipboard?.writeText(window.location.href)}>Copy link to this view</button>
         <GlobalSourcesToggle />
       </header>
+      <div className="ws-watch-line" data-watch-line="1">
+        {st === "PA" && view.policy !== "current" && <EncodedBillStatus watch={watch} state={st} bill={view.policy} />}
+        <BillWatchList watch={watch} state={st} f={st === "PA" ? lv : null} geo={view.geo} areaName={name} />
+      </div>
+      {(view.geo.kind === "house" || view.geo.kind === "senate") && (
+        <div className="ws-scope-line" data-members-line="1">
+          <DistrictMembers f={members?.state === st ? members : null} chamber={view.geo.kind} districtId={view.geo.id} districtName={name} />
+        </div>
+      )}
       {!known && <p className="ws-scope-line" role="status">The address named an area that is not in {st === "PA" ? "Pennsylvania" : "New Hampshire"}'s list ({rawView.geo.kind} {rawView.geo.id}); showing the whole state.</p>}
       <p className="ws-scope-line" aria-live="polite">Scope: <strong>{name}</strong>{view.geo.kind === "state" ? "" : ` (${kindLabel.one})`}. Every panel below reads this area's figures.{view.geo.kind !== "state" && <> <button type="button" className="ws-linkish" onClick={() => scopeTo({ kind: "state", id: null })}>Back to the whole state</button></>}
         {yours && <> <strong className="ws-yours-flag" data-yours="true">Your assumptions are on.</strong> <button type="button" className="ws-linkish" onClick={reset} data-reset="scope">Back to official</button></>}</p>
@@ -440,6 +471,25 @@ export function Workspace() {
           <LeverPanel f={lv} policy={view.policy} policyLabel={policyLabel} user={user} onChange={setUser} onReset={reset} resolved={resolved} areaName={name} available={st === "PA"} geo={view.geo} />
           <PanelSources panel="policy" figure={`${name}: ${policyLabel ?? "current law"}, policy options`} lines={[read(src.levers)]} />
         </section>
+
+        {st === "PA" && (
+          <section className="ws-card ws-own" id="ws-own" aria-labelledby="ws-own-title">
+            <h2 id="ws-own-title" className="ws-h2">Build your own, map a bill's text, combine bills</h2>
+            <p className="ws-sub">Figures here are for {name} where the stored runs hold them; otherwise the whole state, labelled.</p>
+            <details className="ws-own-part" open={!!own}>
+              <summary className="ws-h3">Build your own scenario</summary>
+              <OwnScenario f={lv} state={own} onChange={setOwn} geo={view.geo} areaName={name} />
+            </details>
+            <details className="ws-own-part" open={!!mapped}>
+              <summary className="ws-h3">Map a bill's text</summary>
+              <BillUpload f={lv} geo={view.geo} areaName={name} value={mapped} onChange={setMapped} onOpen={(x) => { setOwn(x); document.getElementById("ws-own")?.scrollIntoView(); }} />
+            </details>
+            <details className="ws-own-part">
+              <summary className="ws-h3">Combine bills</summary>
+              <ScenarioStack combos={combos} f={lv} own={own} mapped={mapped?.parts ?? []} mappedLabel={mapped ? mappedLabel(mapped.edits) : undefined} geo={view.geo} areaName={name} />
+            </details>
+          </section>
+        )}
 
         <section className="ws-card ws-res" aria-labelledby="ws-res-title">
           <h2 id="ws-res-title" className="ws-h2">Results for {name}{policyLabel ? `: ${policyLabel}${yoursTag}` : ""}</h2>

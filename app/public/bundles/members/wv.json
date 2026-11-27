@@ -1,0 +1,947 @@
+{
+ "schema_version": 1,
+ "state": "WV",
+ "as_of": "2026-11-26",
+ "source": "Open States people repository (CC0 1.0), github.com/openstates/people",
+ "fields": "name, chamber, district; our district id where a district bundle exists; the member's page on an official site",
+ "members": [
+  {
+   "name": "Pat McGeehan",
+   "chamber": "house",
+   "district": "1",
+   "district_id": null,
+   "official_page": "https://www.legis.state.wv.us/House/lawmaker.cfm?member=Delegate+McGeehan"
+  },
+  {
+   "name": "Mark Zatezalo",
+   "chamber": "house",
+   "district": "2",
+   "district_id": null,
+   "official_page": "https://www.legis.state.wv.us/House/lawmaker.cfm?member=Delegate+Zatezalo"
+  },
+  {
+   "name": "Jimmy Willis",
+   "chamber": "house",
+   "district": "3",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/House/lawmaker.cfm?member=Delegate%20Willis"
+  },
+  {
+   "name": "Shane Stack",
+   "chamber": "house",
+   "district": "4",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/House/lawmaker.cfm?member=Delegate%20Stack"
+  },
+  {
+   "name": "Shawn Fluharty",
+   "chamber": "house",
+   "district": "5",
+   "district_id": null,
+   "official_page": "https://www.legis.state.wv.us/House/lawmaker.cfm?member=Delegate+Fluharty"
+  },
+  {
+   "name": "Jeff Stephens",
+   "chamber": "house",
+   "district": "6",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/House/lawmaker.cfm?member=Delegate%20Stephens"
+  },
+  {
+   "name": "Chuck Sheedy",
+   "chamber": "house",
+   "district": "7",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/House/lawmaker.cfm?member=Delegate%20Sheedy"
+  },
+  {
+   "name": "Bill Bell",
+   "chamber": "house",
+   "district": "8",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/House/lawmaker.cfm?member=Delegate%20Bell"
+  },
+  {
+   "name": "Betsy Kelly",
+   "chamber": "house",
+   "district": "9",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/House/lawmaker.cfm?member=Delegate%20Kelly"
+  },
+  {
+   "name": "Bill Anderson",
+   "chamber": "house",
+   "district": "10",
+   "district_id": null,
+   "official_page": "https://www.legis.state.wv.us/House/lawmaker.cfm?member=Delegate+Anderson"
+  },
+  {
+   "name": "Bob Fehrenbacher",
+   "chamber": "house",
+   "district": "11",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/House/lawmaker.cfm?member=Delegate%20Fehrenbacher"
+  },
+  {
+   "name": "Vernon Criss",
+   "chamber": "house",
+   "district": "12",
+   "district_id": null,
+   "official_page": "https://www.legis.state.wv.us/House/lawmaker.cfm?member=Delegate+Criss"
+  },
+  {
+   "name": "Scot Heckert",
+   "chamber": "house",
+   "district": "13",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/House/lawmaker.cfm?member=Delegate%20Heckert"
+  },
+  {
+   "name": "Dave Foggin",
+   "chamber": "house",
+   "district": "14",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/House/lawmaker.cfm?member=Delegate%20Foggin"
+  },
+  {
+   "name": "Erica Moore",
+   "chamber": "house",
+   "district": "15",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/House/lawmaker.cfm?member=Delegate%20Moore"
+  },
+  {
+   "name": "Joe Parsons",
+   "chamber": "house",
+   "district": "16",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/House/lawmaker.cfm?member=Delegate%20Parsons"
+  },
+  {
+   "name": "Jonathan Pinson",
+   "chamber": "house",
+   "district": "17",
+   "district_id": null,
+   "official_page": "https://www.legis.state.wv.us/House/lawmaker.cfm?member=Delegate+Pinson"
+  },
+  {
+   "name": "Jim Butler",
+   "chamber": "house",
+   "district": "18",
+   "district_id": null,
+   "official_page": "https://www.legis.state.wv.us/House/lawmaker.cfm?member=Delegate+Butler"
+  },
+  {
+   "name": "Kathie Hess Crouse",
+   "chamber": "house",
+   "district": "19",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/House/lawmaker.cfm?member=Delegate%20Crouse"
+  },
+  {
+   "name": "Sarah Drennan",
+   "chamber": "house",
+   "district": "20",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/House/lawmaker.cfm?member=Delegate%20Drennan"
+  },
+  {
+   "name": "Jarred Cannon",
+   "chamber": "house",
+   "district": "21",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/House/lawmaker.cfm?member=Delegate%20Cannon"
+  },
+  {
+   "name": "Aaron Holley",
+   "chamber": "house",
+   "district": "22",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/House/lawmaker.cfm?member=Delegate%20Holley"
+  },
+  {
+   "name": "Evan Worrell",
+   "chamber": "house",
+   "district": "23",
+   "district_id": null,
+   "official_page": "https://www.legis.state.wv.us/House/lawmaker.cfm?member=Delegate+Worrell"
+  },
+  {
+   "name": "Patrick Lucas",
+   "chamber": "house",
+   "district": "24",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/House/lawmaker.cfm?member=Delegate%20Lucas"
+  },
+  {
+   "name": "Sean Hornbuckle",
+   "chamber": "house",
+   "district": "25",
+   "district_id": null,
+   "official_page": "https://www.legis.state.wv.us/House/lawmaker.cfm?member=Delegate+Hornbuckle"
+  },
+  {
+   "name": "Matthew Rohrbach",
+   "chamber": "house",
+   "district": "26",
+   "district_id": null,
+   "official_page": "https://www.legis.state.wv.us/House/lawmaker.cfm?member=Delegate+Rohrbach"
+  },
+  {
+   "name": "Michael Amos",
+   "chamber": "house",
+   "district": "27",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/House/lawmaker.cfm?member=Delegate%20Amos"
+  },
+  {
+   "name": "Ryan Browning",
+   "chamber": "house",
+   "district": "28",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/House/lawmaker.cfm?member=Delegate%20Browning"
+  },
+  {
+   "name": "Corby Dillon",
+   "chamber": "house",
+   "district": "29",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/House/lawmaker.cfm?member=Delegate%20Dillon"
+  },
+  {
+   "name": "Jeff Eldridge",
+   "chamber": "house",
+   "district": "30",
+   "district_id": null,
+   "official_page": "https://www.legis.state.wv.us/House/lawmaker.cfm?member=Delegate+Eldridge"
+  },
+  {
+   "name": "Margitta Mazzocchi",
+   "chamber": "house",
+   "district": "31",
+   "district_id": null,
+   "official_page": "https://www.legis.state.wv.us/House/lawmaker.cfm?member=Delegate+Mazzocchi"
+  },
+  {
+   "name": "Josh Holstein",
+   "chamber": "house",
+   "district": "32",
+   "district_id": null,
+   "official_page": "https://www.legis.state.wv.us/House/lawmaker.cfm?member=Delegate+Holstein"
+  },
+  {
+   "name": "Jordan Bridges",
+   "chamber": "house",
+   "district": "33",
+   "district_id": null,
+   "official_page": "https://www.legis.state.wv.us/House/lawmaker.cfm?member=Delegate+Bridges"
+  },
+  {
+   "name": "Mark Dean",
+   "chamber": "house",
+   "district": "34",
+   "district_id": null,
+   "official_page": "https://www.legis.state.wv.us/House/lawmaker.cfm?member=Delegate+Dean"
+  },
+  {
+   "name": "Adam Vance",
+   "chamber": "house",
+   "district": "35",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/House/lawmaker.cfm?member=Delegate%20Vance"
+  },
+  {
+   "name": "David Green",
+   "chamber": "house",
+   "district": "36",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/House/lawmaker.cfm?member=Delegate%20Green"
+  },
+  {
+   "name": "Marty Gearheart",
+   "chamber": "house",
+   "district": "37",
+   "district_id": null,
+   "official_page": "https://www.legis.state.wv.us/House/lawmaker.cfm?member=Delegate+Gearheart"
+  },
+  {
+   "name": "Joe Ellington",
+   "chamber": "house",
+   "district": "38",
+   "district_id": null,
+   "official_page": "https://www.legis.state.wv.us/House/lawmaker.cfm?member=Delegate+Ellington"
+  },
+  {
+   "name": "Doug Smith",
+   "chamber": "house",
+   "district": "39",
+   "district_id": null,
+   "official_page": "https://www.legis.state.wv.us/House/lawmaker.cfm?member=Delegate+Smith"
+  },
+  {
+   "name": "Roy Cooper",
+   "chamber": "house",
+   "district": "40",
+   "district_id": null,
+   "official_page": "https://www.legis.state.wv.us/House/lawmaker.cfm?member=Delegate+Cooper"
+  },
+  {
+   "name": "Jordan Maynor",
+   "chamber": "house",
+   "district": "41",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/House/lawmaker.cfm?member=Delegate%20Maynor"
+  },
+  {
+   "name": "John Jordan",
+   "chamber": "house",
+   "district": "42",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/House/lawmaker.cfm?member=Delegate%20Jordan"
+  },
+  {
+   "name": "Chris Toney",
+   "chamber": "house",
+   "district": "43",
+   "district_id": null,
+   "official_page": "https://www.legis.state.wv.us/House/lawmaker.cfm?member=Delegate+Toney"
+  },
+  {
+   "name": "Bill Roop",
+   "chamber": "house",
+   "district": "44",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/House/lawmaker.cfm?member=Delegate%20Roop"
+  },
+  {
+   "name": "Eric Brooks",
+   "chamber": "house",
+   "district": "45",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/House/lawmaker.cfm?member=Delegate%20Brooks"
+  },
+  {
+   "name": "Jeff Campbell",
+   "chamber": "house",
+   "district": "46",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/House/lawmaker.cfm?member=Delegate%20Campbell"
+  },
+  {
+   "name": "Ray Canterbury",
+   "chamber": "house",
+   "district": "47",
+   "district_id": null,
+   "official_page": "https://www.legis.state.wv.us/House/lawmaker.cfm?member=Delegate+Canterbury"
+  },
+  {
+   "name": "Greg Watt",
+   "chamber": "house",
+   "district": "48",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/House/lawmaker.cfm?member=Delegate%20Watt"
+  },
+  {
+   "name": "Stan Adkins",
+   "chamber": "house",
+   "district": "49",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/House/lawmaker.cfm?member=Delegate%20Adkins"
+  },
+  {
+   "name": "Bill Vest",
+   "chamber": "house",
+   "district": "50",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/House/lawmaker.cfm?member=Delegate%20Vest"
+  },
+  {
+   "name": "Marshall Clay",
+   "chamber": "house",
+   "district": "51",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/House/lawmaker.cfm?member=Delegate%20Clay"
+  },
+  {
+   "name": "Tresa Howell",
+   "chamber": "house",
+   "district": "52",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/House/lawmaker.cfm?member=Delegate%20Howell,%20T."
+  },
+  {
+   "name": "Tristan Leavitt",
+   "chamber": "house",
+   "district": "53",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/House/lawmaker.cfm?member=Delegate%20Leavitt"
+  },
+  {
+   "name": "Mike Pushkin",
+   "chamber": "house",
+   "district": "54",
+   "district_id": null,
+   "official_page": "https://www.legis.state.wv.us/House/lawmaker.cfm?member=Delegate+Pushkin"
+  },
+  {
+   "name": "J.B. Akers",
+   "chamber": "house",
+   "district": "55",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/house/lawmaker.cfm?member=Delegate%20Akers"
+  },
+  {
+   "name": "Kayla Young",
+   "chamber": "house",
+   "district": "56",
+   "district_id": null,
+   "official_page": "https://www.legis.state.wv.us/House/lawmaker.cfm?member=Delegate+Young"
+  },
+  {
+   "name": "Hollis Lewis",
+   "chamber": "house",
+   "district": "57",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/House/lawmaker.cfm?member=Delegate%20Lewis"
+  },
+  {
+   "name": "Walter Hall",
+   "chamber": "house",
+   "district": "58",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/House/lawmaker.cfm?member=Delegate%20Hall"
+  },
+  {
+   "name": "Andy Shamblin",
+   "chamber": "house",
+   "district": "59",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/House/lawmaker.cfm?member=Delegate%20Shamblin"
+  },
+  {
+   "name": "Dana Ferrell",
+   "chamber": "house",
+   "district": "60",
+   "district_id": null,
+   "official_page": "https://www.legis.state.wv.us/House/lawmaker.cfm?member=Delegate+Ferrell"
+  },
+  {
+   "name": "Dean Jeffries",
+   "chamber": "house",
+   "district": "61",
+   "district_id": null,
+   "official_page": "https://www.legis.state.wv.us/House/lawmaker.cfm?member=Delegate+Jeffries"
+  },
+  {
+   "name": "Roger Hanshaw",
+   "chamber": "house",
+   "district": "62",
+   "district_id": null,
+   "official_page": "https://www.legis.state.wv.us/House/lawmaker.cfm?member=Speaker+Hanshaw"
+  },
+  {
+   "name": "Lori Dittman",
+   "chamber": "house",
+   "district": "63",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/House/lawmaker.cfm?member=Delegate%20Dittman"
+  },
+  {
+   "name": "Adam Burkhammer",
+   "chamber": "house",
+   "district": "64",
+   "district_id": null,
+   "official_page": "https://www.legis.state.wv.us/House/lawmaker.cfm?member=Delegate+Burkhammer"
+  },
+  {
+   "name": "Robbie Martin",
+   "chamber": "house",
+   "district": "65",
+   "district_id": null,
+   "official_page": "https://www.legis.state.wv.us/House/lawmaker.cfm?member=Delegate+Martin"
+  },
+  {
+   "name": "Jonathan Kyle",
+   "chamber": "house",
+   "district": "66",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/House/lawmaker.cfm?member=Delegate%20Kyle"
+  },
+  {
+   "name": "Elías Coop-González",
+   "chamber": "house",
+   "district": "67",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/House/lawmaker.cfm?member=Delegate%20Coop-Gonzalez"
+  },
+  {
+   "name": "Chris Phillips",
+   "chamber": "house",
+   "district": "68",
+   "district_id": null,
+   "official_page": "https://www.legis.state.wv.us/House/lawmaker.cfm?member=Delegate+Phillips"
+  },
+  {
+   "name": "Keith Marple",
+   "chamber": "house",
+   "district": "69",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/House/lawmaker.cfm?member=Delegate%20Marple"
+  },
+  {
+   "name": "Mickey Petitto",
+   "chamber": "house",
+   "district": "70",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/House/lawmaker.cfm?member=Delegate%20Petitto"
+  },
+  {
+   "name": "Laura Kimble",
+   "chamber": "house",
+   "district": "71",
+   "district_id": null,
+   "official_page": "https://www.legis.state.wv.us/House/lawmaker.cfm?member=Delegate+Kimble"
+  },
+  {
+   "name": "Clay Riley",
+   "chamber": "house",
+   "district": "72",
+   "district_id": null,
+   "official_page": "https://www.legis.state.wv.us/House/lawmaker.cfm?member=Delegate+Riley"
+  },
+  {
+   "name": "Bryan Smith",
+   "chamber": "house",
+   "district": "73",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/House/lawmaker.cfm?member=Delegate%20Smith,%20B."
+  },
+  {
+   "name": "Guy Ward",
+   "chamber": "house",
+   "district": "74",
+   "district_id": null,
+   "official_page": "https://www.legis.state.wv.us/House/lawmaker.cfm?member=Delegate+Ward"
+  },
+  {
+   "name": "Phil Mallow",
+   "chamber": "house",
+   "district": "75",
+   "district_id": null,
+   "official_page": "https://www.legis.state.wv.us/House/lawmaker.cfm?member=Delegate+Mallow"
+  },
+  {
+   "name": "Rick Garcia",
+   "chamber": "house",
+   "district": "76",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/House/lawmaker.cfm?member=Delegate%20Garcia"
+  },
+  {
+   "name": "Joe Statler",
+   "chamber": "house",
+   "district": "77",
+   "district_id": null,
+   "official_page": "https://www.legis.state.wv.us/House/lawmaker.cfm?member=Delegate+Statler"
+  },
+  {
+   "name": "Geno Chiarelli",
+   "chamber": "house",
+   "district": "78",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/House/lawmaker.cfm?member=Delegate%20Chiarelli"
+  },
+  {
+   "name": "Evan Hansen",
+   "chamber": "house",
+   "district": "79",
+   "district_id": null,
+   "official_page": "https://www.legis.state.wv.us/House/lawmaker.cfm?member=Delegate+Hansen"
+  },
+  {
+   "name": "John Williams",
+   "chamber": "house",
+   "district": "80",
+   "district_id": null,
+   "official_page": "https://www.legis.state.wv.us/House/lawmaker.cfm?member=Delegate+Williams"
+  },
+  {
+   "name": "Anitra Hamilton",
+   "chamber": "house",
+   "district": "81",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/House/lawmaker.cfm?member=Delegate%20Hamilton"
+  },
+  {
+   "name": "Dave McCormick",
+   "chamber": "house",
+   "district": "82",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/House/lawmaker.cfm?member=Delegate%20McCormick"
+  },
+  {
+   "name": "George Street",
+   "chamber": "house",
+   "district": "83",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/House/lawmaker.cfm?member=Delegate%20Street"
+  },
+  {
+   "name": "Buck Jennings",
+   "chamber": "house",
+   "district": "84",
+   "district_id": null,
+   "official_page": "https://www.legis.state.wv.us/House/lawmaker.cfm?member=Delegate+Jennings"
+  },
+  {
+   "name": "John Paul Hott",
+   "chamber": "house",
+   "district": "85",
+   "district_id": null,
+   "official_page": "https://www.legis.state.wv.us/House/lawmaker.cfm?member=Delegate+Hott"
+  },
+  {
+   "name": "Bryan Ward",
+   "chamber": "house",
+   "district": "86",
+   "district_id": null,
+   "official_page": "https://www.legis.state.wv.us/House/lawmaker.cfm?member=Delegate+Ward%2C+B."
+  },
+  {
+   "name": "Gary Howell",
+   "chamber": "house",
+   "district": "87",
+   "district_id": null,
+   "official_page": "https://www.legis.state.wv.us/House/lawmaker.cfm?member=Delegate+Howell"
+  },
+  {
+   "name": "Rick Hillenbrand",
+   "chamber": "house",
+   "district": "88",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/House/lawmaker.cfm?member=Delegate%20Hillenbrand"
+  },
+  {
+   "name": "David Cannon",
+   "chamber": "house",
+   "district": "89",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/House/lawmaker.cfm?member=Delegate%20Cannon,%20D."
+  },
+  {
+   "name": "George Miller",
+   "chamber": "house",
+   "district": "90",
+   "district_id": null,
+   "official_page": "https://www.legis.state.wv.us/House/lawmaker.cfm?member=Delegate+Miller"
+  },
+  {
+   "name": "Ian Masters",
+   "chamber": "house",
+   "district": "91",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/house/lawmaker.cfm?member=Delegate%20Masters"
+  },
+  {
+   "name": "Mike Hite",
+   "chamber": "house",
+   "district": "92",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/House/lawmaker.cfm?member=Delegate%20Hite"
+  },
+  {
+   "name": "Mike Hornby",
+   "chamber": "house",
+   "district": "93",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/House/lawmaker.cfm?member=Delegate%20Hornby"
+  },
+  {
+   "name": "Donald Bennett",
+   "chamber": "house",
+   "district": "94",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/House/lawmaker.cfm?member=Delegate%20Bennett"
+  },
+  {
+   "name": "Chuck Horst",
+   "chamber": "house",
+   "district": "95",
+   "district_id": null,
+   "official_page": "https://www.legis.state.wv.us/House/lawmaker.cfm?member=Delegate+Horst"
+  },
+  {
+   "name": "Lisa White",
+   "chamber": "house",
+   "district": "96",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/House/lawmaker.cfm?member=Delegate%20White"
+  },
+  {
+   "name": "Chris Anders",
+   "chamber": "house",
+   "district": "97",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/House/lawmaker.cfm?member=Delegate%20Anders"
+  },
+  {
+   "name": "Joe Funkhouser",
+   "chamber": "house",
+   "district": "98",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/House/lawmaker.cfm?member=Delegate%20Funkhouser"
+  },
+  {
+   "name": "Wayne Clark",
+   "chamber": "house",
+   "district": "99",
+   "district_id": null,
+   "official_page": "https://www.legis.state.wv.us/House/lawmaker.cfm?member=Delegate+Clark"
+  },
+  {
+   "name": "Bill Ridenour",
+   "chamber": "house",
+   "district": "100",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/House/lawmaker.cfm?member=Delegate%20Ridenour"
+  },
+  {
+   "name": "Laura Chapman",
+   "chamber": "senate",
+   "district": "1",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/Senate1/lawmaker.cfm?member=Senator%20Chapman"
+  },
+  {
+   "name": "Ryan Weld",
+   "chamber": "senate",
+   "district": "1",
+   "district_id": null,
+   "official_page": "https://www.legis.state.wv.us/Senate1/lawmaker.cfm?member=Senator+Weld"
+  },
+  {
+   "name": "Charles Clements",
+   "chamber": "senate",
+   "district": "2",
+   "district_id": null,
+   "official_page": "https://www.legis.state.wv.us/Senate1/lawmaker.cfm?member=Senator+Clements"
+  },
+  {
+   "name": "Chris Rose",
+   "chamber": "senate",
+   "district": "2",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/Senate1/lawmaker.cfm?member=Senator%20Rose"
+  },
+  {
+   "name": "Mike Azinger",
+   "chamber": "senate",
+   "district": "3",
+   "district_id": null,
+   "official_page": "https://www.legis.state.wv.us/Senate1/lawmaker.cfm?member=Senator+Azinger"
+  },
+  {
+   "name": "Trenton Barnhart",
+   "chamber": "senate",
+   "district": "3",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/Senate1/lawmaker.cfm?member=Senator%20Barnhart"
+  },
+  {
+   "name": "Amy Grady",
+   "chamber": "senate",
+   "district": "4",
+   "district_id": null,
+   "official_page": "https://www.legis.state.wv.us/Senate1/lawmaker.cfm?member=Senator+Grady"
+  },
+  {
+   "name": "Eric Tarr",
+   "chamber": "senate",
+   "district": "4",
+   "district_id": null,
+   "official_page": "https://www.legis.state.wv.us/Senate1/lawmaker.cfm?member=Senator+Tarr"
+  },
+  {
+   "name": "Mike Woelfel",
+   "chamber": "senate",
+   "district": "5",
+   "district_id": null,
+   "official_page": "https://www.legis.state.wv.us/Senate1/lawmaker.cfm?member=Senator+Woelfel"
+  },
+  {
+   "name": "Scott Fuller",
+   "chamber": "senate",
+   "district": "5",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/Senate1/lawmaker.cfm?member=Senator%20Fuller"
+  },
+  {
+   "name": "Craig Hart",
+   "chamber": "senate",
+   "district": "6",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/senate1/lawmaker.cfm?member=Senator%20Hart"
+  },
+  {
+   "name": "Mark Maynard",
+   "chamber": "senate",
+   "district": "6",
+   "district_id": null,
+   "official_page": "https://www.legis.state.wv.us/Senate1/lawmaker.cfm?member=Senator+Maynard"
+  },
+  {
+   "name": "Rupie Phillips",
+   "chamber": "senate",
+   "district": "7",
+   "district_id": null,
+   "official_page": "https://www.legis.state.wv.us/Senate1/lawmaker.cfm?member=Senator+Phillips"
+  },
+  {
+   "name": "Zack Maynard",
+   "chamber": "senate",
+   "district": "7",
+   "district_id": null,
+   "official_page": "https://www.legis.state.wv.us/House/lawmaker.cfm?member=Delegate+Maynard"
+  },
+  {
+   "name": "Glenn Jeffries",
+   "chamber": "senate",
+   "district": "8",
+   "district_id": null,
+   "official_page": "https://www.legis.state.wv.us/Senate1/lawmaker.cfm?member=Senator+Jeffries"
+  },
+  {
+   "name": "Kevan Bartlett",
+   "chamber": "senate",
+   "district": "8",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/Senate1/lawmaker.cfm?member=Senator%20Bartlett"
+  },
+  {
+   "name": "Brian Helton",
+   "chamber": "senate",
+   "district": "9",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/Senate1/lawmaker.cfm?member=Senator%20Helton"
+  },
+  {
+   "name": "Rollan Roberts",
+   "chamber": "senate",
+   "district": "9",
+   "district_id": null,
+   "official_page": "https://www.legis.state.wv.us/Senate1/lawmaker.cfm?member=Senator+Roberts"
+  },
+  {
+   "name": "Jack Woodrum",
+   "chamber": "senate",
+   "district": "10",
+   "district_id": null,
+   "official_page": "https://www.legis.state.wv.us/Senate1/lawmaker.cfm?member=Senator+Woodrum"
+  },
+  {
+   "name": "Vince Deeds",
+   "chamber": "senate",
+   "district": "10",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/Senate1/lawmaker.cfm?member=Senator%20Deeds"
+  },
+  {
+   "name": "Bill Hamilton",
+   "chamber": "senate",
+   "district": "11",
+   "district_id": null,
+   "official_page": "https://www.legis.state.wv.us/Senate1/lawmaker.cfm?member=Senator+Hamilton"
+  },
+  {
+   "name": "Robbie Morris",
+   "chamber": "senate",
+   "district": "11",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/Senate1/lawmaker.cfm?member=Senator%20Morris"
+  },
+  {
+   "name": "Ben Queen",
+   "chamber": "senate",
+   "district": "12",
+   "district_id": null,
+   "official_page": "https://www.legis.state.wv.us/House/lawmaker.cfm?member=Delegate+Queen"
+  },
+  {
+   "name": "Patrick Martin",
+   "chamber": "senate",
+   "district": "12",
+   "district_id": null,
+   "official_page": "https://www.legis.state.wv.us/House/lawmaker.cfm?member=Delegate+Martin"
+  },
+  {
+   "name": "Joey Garcia",
+   "chamber": "senate",
+   "district": "13",
+   "district_id": null,
+   "official_page": "https://www.legis.state.wv.us/House/lawmaker.cfm?member=Delegate+Garcia"
+  },
+  {
+   "name": "Mike Oliverio",
+   "chamber": "senate",
+   "district": "13",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/Senate1/lawmaker.cfm?member=Senator%20Oliverio"
+  },
+  {
+   "name": "Jay Taylor",
+   "chamber": "senate",
+   "district": "14",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/Senate1/lawmaker.cfm?member=Senator%20Taylor"
+  },
+  {
+   "name": "Randy Smith",
+   "chamber": "senate",
+   "district": "14",
+   "district_id": null,
+   "official_page": "https://www.legis.state.wv.us/Senate1/lawmaker.cfm?member=Senator+Smith"
+  },
+  {
+   "name": "Darren Thorne",
+   "chamber": "senate",
+   "district": "15",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/House/lawmaker.cfm?member=Delegate%20Thorne"
+  },
+  {
+   "name": "Tom Willis",
+   "chamber": "senate",
+   "district": "15",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/Senate1/lawmaker.cfm?member=Senator%20Willis"
+  },
+  {
+   "name": "Jason Barrett",
+   "chamber": "senate",
+   "district": "16",
+   "district_id": null,
+   "official_page": "https://www.legis.state.wv.us/House/lawmaker.cfm?member=Delegate+Barrett"
+  },
+  {
+   "name": "Patricia Rucker",
+   "chamber": "senate",
+   "district": "16",
+   "district_id": null,
+   "official_page": "https://www.legis.state.wv.us/Senate1/lawmaker.cfm?member=Senator+Rucker"
+  },
+  {
+   "name": "Anne Charnock",
+   "chamber": "senate",
+   "district": "17",
+   "district_id": null,
+   "official_page": "https://www.wvlegislature.gov/Senate1/lawmaker.cfm?member=Senator%20Charnock"
+  },
+  {
+   "name": "Tom Takubo",
+   "chamber": "senate",
+   "district": "17",
+   "district_id": null,
+   "official_page": "https://www.legis.state.wv.us/Senate1/lawmaker.cfm?member=Senator+Takubo"
+  }
+ ]
+}

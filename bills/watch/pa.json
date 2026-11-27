@@ -1,0 +1,3119 @@
+{
+ "schema_version": 1,
+ "state": "PA",
+ "state_name": "Pennsylvania",
+ "checked_utc": "2026-11-27T07:08:03Z",
+ "check_date": "2026-11-27",
+ "verdict": "read",
+ "session": {
+  "name": "2025-2026 Regular Session",
+  "ends": "2026-11-30",
+  "basis": "The General Assembly's two-year session ends on November 30 of the even-numbered year, when House members' terms end (Pa. Const. art. II, sections 2 and 4); bills not enacted by then do not carry into the next session."
+ },
+ "rule": {
+  "file": "bills/watch/housing_rule.yaml",
+  "sha256": "1ad252650443ca01a4380f340708b269341067e16ce2c70f7c8f7cae5d08d73b"
+ },
+ "access": {
+  "robots": {
+   "host": "www.palegis.us",
+   "robots_url": "https://www.palegis.us/robots.txt",
+   "checked_utc": "2026-11-27T07:08:03Z",
+   "verdict": "robots read",
+   "root_allowed": true
+  },
+  "reads": [
+   {
+    "url": "https://www.palegis.us/data/file?documentType=BillHistoryData&session=2025_0",
+    "accessed_utc": "2026-11-27T07:08:05Z",
+    "verdict": "read",
+    "bytes": 1744238,
+    "sha256": "1417c6fd5ab7ed406cf201a60c009e7158525501c1ccf65369bfaf9c99cc82c8",
+    "xml_file": "PA-Bill-History-2025-RegularSession.xml",
+    "xml_sha256": "d8f29ab19119e9986116ae364d9cc8556ba14aed8504f5f805a6f7b8f2a322e3"
+   }
+  ]
+ },
+ "bills_in_record": 4194,
+ "bills": [
+  {
+   "id": "hb24",
+   "number": "HB 24",
+   "title": "An Act providing for off-campus student housing rights.",
+   "plain_title": "Student Bill of Rights for Off-Campus Housing",
+   "sponsor": "Ciresi",
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, Jan. 8, 2025",
+   "last_action_date": "2025-01-08",
+   "printers_numbers": [
+    "0005"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb24",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0024/PN0005",
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0024/PN0005",
+    "printers_number": "0005",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/hb24_PN0005.txt",
+    "sha256": "ddb3421b69627cecca1b3b73d4019fccbf2e20b7d3e2880869d852013edb08ff",
+    "chars": 3479
+   }
+  },
+  {
+   "id": "hb52",
+   "number": "HB 52",
+   "title": "An Act amending the act of November 10, 1999 (P.L.491, No.45), known as the Pennsylvania Construction Code Act, providing for building permits and endangered and threatened species; and making an appropriation.",
+   "plain_title": "Stop Habitat Loss (Previously HB840)",
+   "sponsor": "Howard",
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Referred to ENVIRONMENTAL AND NATURAL RESOURCE PROTECTION, Jan. 14, 2025",
+   "last_action_date": "2025-01-14",
+   "printers_numbers": [
+    "0042"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb52",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0052/PN0042",
+   "matched": [
+    "title: building permits?",
+    "title: construction codes?",
+    "subject: Pennsylvania Construction Code Act with title: building"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0052/PN0042",
+    "printers_number": "0042",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/hb52_PN0042.txt",
+    "sha256": "0ef8a9960bf04014edb8df2b3cebe12552a046d00176fa497ad2f9e52f07f11f",
+    "chars": 7873
+   }
+  },
+  {
+   "id": "hb283",
+   "number": "HB 283",
+   "title": "An Act amending the act of July 31, 1968 (P.L.805, No.247), known as the Pennsylvania Municipalities Planning Code, in subdivision and land development, providing for nonbuilding lots.",
+   "plain_title": "Family Land Preservation Act",
+   "sponsor": "Maloney",
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Referred to LOCAL GOVERNMENT, Jan. 23, 2025",
+   "last_action_date": "2025-01-23",
+   "printers_numbers": [
+    "0228"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb283",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0283/PN0228",
+   "matched": [
+    "title: land development",
+    "title: planning code",
+    "title: subdivision and land development",
+    "subject: Pennsylvania Municipalities Planning Code with title: development"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0283/PN0228",
+    "printers_number": "0228",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/hb283_PN0228.txt",
+    "sha256": "b551d4eafd1cd00f8348d574e25d03585bb92545686690942083717826614efe",
+    "chars": 3185
+   }
+  },
+  {
+   "id": "hb287",
+   "number": "HB 287",
+   "title": "An Act amending the act of April 9, 1929 (P.L.343, No.176), known as The Fiscal Code, in additional special funds and restricted accounts, establishing the Survivor-Centered, Accessible, Fair and Empowering Housing Trust Fund; and making an interfund transfer.",
+   "plain_title": "SAFE Housing Trust Fund",
+   "sponsor": "Briggs",
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, Jan. 23, 2025",
+   "last_action_date": "2025-01-23",
+   "printers_numbers": [
+    "0232"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb287",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0287/PN0232",
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0287/PN0232",
+    "printers_number": "0232",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/hb287_PN0232.txt",
+    "sha256": "349b13f11f6735fd979edf821e925d6659dc40e3b5bfe9b48da7d4a697c9496a",
+    "chars": 11685
+   }
+  },
+  {
+   "id": "hb303",
+   "number": "HB 303",
+   "title": "An Act amending the act of March 4, 1971 (P.L.6, No.2), known as the Tax Reform Code of 1971, in sales and use tax, further providing for exclusions from tax.",
+   "plain_title": "Sales Tax Exemption for Affordable Housing Building Materials",
+   "sponsor": "Prokopiak",
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Referred to FINANCE, Jan. 23, 2025",
+   "last_action_date": "2025-01-23",
+   "printers_numbers": [
+    "0256"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb303",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0303/PN0256",
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0303/PN0256",
+    "printers_number": "0256",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/hb303_PN0256.txt",
+    "sha256": "836e41847147e181cb4009752ac15fc3b740aa5a9b817fb92d4e6130280cd60e",
+    "chars": 1315
+   }
+  },
+  {
+   "id": "hb307",
+   "number": "HB 307",
+   "title": "An Act amending the act of November 10, 1999 (P.L.491, No.45), known as the Pennsylvania Construction Code Act, in Uniform Construction Code, further providing for adoption by regulations.",
+   "plain_title": "Increasing the Width of Access Aisles for Accessible Parking Spaces",
+   "sponsor": "Munroe",
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, Jan. 23, 2025",
+   "last_action_date": "2025-01-23",
+   "printers_numbers": [
+    "0260"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb307",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0307/PN0260",
+   "matched": [
+    "title: construction codes?",
+    "subject: Pennsylvania Construction Code Act with title: construction"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0307/PN0260",
+    "printers_number": "0260",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/hb307_PN0260.txt",
+    "sha256": "0ff4dfb3bb66792575cf075ef038ffb4d97d6017b174548d15df5e245e2939d6",
+    "chars": 1602
+   }
+  },
+  {
+   "id": "hb358",
+   "number": "HB 358",
+   "title": "An Act amending the act of November 10, 1999 (P.L.491, No.45), known as the Pennsylvania Construction Code Act, in Uniform Construction Code, further providing for adoption by regulations.",
+   "plain_title": "Requiring Elevators in Multi-Story Residential Buildings",
+   "sponsor": "Munroe",
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, Jan. 27, 2025",
+   "last_action_date": "2025-01-27",
+   "printers_numbers": [
+    "0312"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb358",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0358/PN0312",
+   "matched": [
+    "title: construction codes?",
+    "subject: Pennsylvania Construction Code Act with title: residential"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0358/PN0312",
+    "printers_number": "0312",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/hb358_PN0312.txt",
+    "sha256": "c1292ff05d1125b0f9a2905a7e23912b6ff89e9d30f97787a52ddd31b78021f8",
+    "chars": 2004
+   }
+  },
+  {
+   "id": "hb369",
+   "number": "HB 369",
+   "title": "An Act amending Title 68 (Real and Personal Property) of the Pennsylvania Consolidated Statutes, in land banks, further providing for definitions.",
+   "plain_title": "Permitting Municipalities of any Size to Establish a Land Bank",
+   "sponsor": "Freeman",
+   "chamber": "House",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "Act No. 65 of 2026, Oct. 22, 2026",
+   "last_action_date": "2026-10-22",
+   "printers_numbers": [
+    "4017",
+    "0325"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb369",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0369/PN4017",
+   "matched": [
+    "title: land banks?"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26"
+  },
+  {
+   "id": "hb375",
+   "number": "HB 375",
+   "title": "An Act amending the act of July 31, 1968 (P.L.805, No.247), known as the Pennsylvania Municipalities Planning Code, in subdivision and land development, providing for signage on subdivision or land development.",
+   "plain_title": "Signage Requirements for Subdivision and Land Development",
+   "sponsor": "Ciresi",
+   "chamber": "House",
+   "status": "In the Senate",
+   "no_final_action": true,
+   "last_action": "Referred to LOCAL GOVERNMENT, June 18, 2025",
+   "last_action_date": "2025-06-18",
+   "printers_numbers": [
+    "0331"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb375",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0375/PN0331",
+   "matched": [
+    "title: land development",
+    "title: planning code",
+    "title: subdivision and land development",
+    "subject: Pennsylvania Municipalities Planning Code with title: development"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0375/PN0331",
+    "printers_number": "0331",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/hb375_PN0331.txt",
+    "sha256": "5dee8273b418fef69e651cae5ad5bc6bf43723073d68cf2d209f5e8eeeaccb60",
+    "chars": 2929
+   }
+  },
+  {
+   "id": "hb516",
+   "number": "HB 516",
+   "title": "An Act amending the act of November 10, 1999 (P.L.491, No.45), known as the Pennsylvania Construction Code Act, in preliminary provisions, further providing for definitions.",
+   "plain_title": "Campground Cabin Construction - Former HB 56",
+   "sponsor": "Owlett",
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, Feb. 5, 2025",
+   "last_action_date": "2025-02-05",
+   "printers_numbers": [
+    "0509"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb516",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0516/PN0509",
+   "matched": [
+    "title: construction codes?",
+    "subject: Pennsylvania Construction Code Act with title: construction"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0516/PN0509",
+    "printers_number": "0509",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/hb516_PN0509.txt",
+    "sha256": "8679952088d7d3ad7f386b825736e0bafa92ef966123fcd82c26db95340e1baf",
+    "chars": 2173
+   }
+  },
+  {
+   "id": "hb519",
+   "number": "HB 519",
+   "title": "An Act amending the act of November 10, 1999 (P.L.491, No.45), known as the Pennsylvania Construction Code Act, in training and certification of inspectors, further providing for training of inspectors.",
+   "plain_title": "Legislation to Create a Building Code Official \"Trainee\" Program (former House Bill 1047)",
+   "sponsor": "Delozier",
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Referred to LABOR AND INDUSTRY, Feb. 5, 2025",
+   "last_action_date": "2025-02-05",
+   "printers_numbers": [
+    "0512"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb519",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0519/PN0512",
+   "matched": [
+    "title: building codes?",
+    "title: construction codes?",
+    "subject: Pennsylvania Construction Code Act with title: building"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0519/PN0512",
+    "printers_number": "0512",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/hb519_PN0512.txt",
+    "sha256": "334601d00cf79effd026f51981d997537e632878f779273e2deaa3647104d8ca",
+    "chars": 2185
+   }
+  },
+  {
+   "id": "hb529",
+   "number": "HB 529",
+   "title": "An Act amending Title 53 (Municipalities Generally) of the Pennsylvania Consolidated Statutes, establishing the Smart Growth Zoning and Housing Program and the Smart Growth Zoning District Fund.",
+   "plain_title": "Increasing Affordable Housing Availability",
+   "sponsor": "Prokopiak",
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, Feb. 10, 2025",
+   "last_action_date": "2025-02-10",
+   "printers_numbers": [
+    "0522"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb529",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0529/PN0522",
+   "matched": [
+    "title: housing",
+    "title: zoning"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0529/PN0522",
+    "printers_number": "0522",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/hb529_PN0522.txt",
+    "sha256": "b5e7a5b5a8e44300f9990fdb6274ee9bd457d593a309c7fa103b8aaff121f26d",
+    "chars": 28590
+   }
+  },
+  {
+   "id": "hb570",
+   "number": "HB 570",
+   "title": "An Act providing for middle-income, low-income and very-low-income housing units in new residential development projects.",
+   "plain_title": "Affordable Housing for Working Families",
+   "sponsor": "Carroll",
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, Feb. 12, 2025",
+   "last_action_date": "2025-02-12",
+   "printers_numbers": [
+    "0574"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb570",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0570/PN0574",
+   "matched": [
+    "title: housing",
+    "title: residential (?:construction|development|units?|building|zoning|parking|lots?)"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0570/PN0574",
+    "printers_number": "0574",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/hb570_PN0574.txt",
+    "sha256": "39f3c724883d18ff6b913feaee7152902e1ab4dcca242d72ff40fdfbd528486b",
+    "chars": 7256
+   }
+  },
+  {
+   "id": "hb600",
+   "number": "HB 600",
+   "title": "An Act providing for regulation of housing wholesalers.",
+   "plain_title": "Protecting Homeowners – Registration of Housing Wholesalers",
+   "sponsor": "Neilson",
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Referred to PROFESSIONAL LICENSURE, Feb. 12, 2025",
+   "last_action_date": "2025-02-12",
+   "printers_numbers": [
+    "0608"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb600",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0600/PN0608",
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0600/PN0608",
+    "printers_number": "0608",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/hb600_PN0608.txt",
+    "sha256": "16e8fe78b8ef91c00d5a496d1b0885493eb446ba8be6ef8897ad16174002940c",
+    "chars": 7209
+   }
+  },
+  {
+   "id": "hb609",
+   "number": "HB 609",
+   "title": "An Act amending Title 68 (Real and Personal Property) of the Pennsylvania Consolidated Statutes, in general provisions relating to residential real property, further providing for definitions; and, in seller disclosures, further providing for application of chapter and providing for disclosure of construction defects.",
+   "plain_title": "Protecting Homeowners from Defective or Faulty New Home Construction (Former HB 377)",
+   "sponsor": "Isaacson",
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, Feb. 20, 2025",
+   "last_action_date": "2025-02-20",
+   "printers_numbers": [
+    "0622"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb609",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0609/PN0622",
+   "matched": [
+    "title: homes? (?:builders?|building|construction)"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0609/PN0622",
+    "printers_number": "0622",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/hb609_PN0622.txt",
+    "sha256": "ab01f8f9157ee3454897a2f6e1dbb6ecb9ff1e516f8544a51c452801bf24ecc7",
+    "chars": 3891
+   }
+  },
+  {
+   "id": "hb611",
+   "number": "HB 611",
+   "title": "An Act amending the act of November 10, 1999 (P.L.491, No.45), known as the Pennsylvania Construction Code Act, providing for deconstruction standards; and imposing penalties.",
+   "plain_title": "Deconstruction Standards, Certification and Training (Former HB 379)",
+   "sponsor": "Isaacson",
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, Feb. 20, 2025",
+   "last_action_date": "2025-02-20",
+   "printers_numbers": [
+    "0624"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb611",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0611/PN0624",
+   "matched": [
+    "title: construction codes?",
+    "subject: Pennsylvania Construction Code Act with title: construction"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0611/PN0624",
+    "printers_number": "0624",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/hb611_PN0624.txt",
+    "sha256": "12e7b3f52d56da3aa3484f04d4d4d6dc11fbbddebab3b11acaa2759acd3e734f",
+    "chars": 12365
+   }
+  },
+  {
+   "id": "hb614",
+   "number": "HB 614",
+   "title": "An Act establishing the Shared Housing and Resource Exchange Program; and imposing powers and duties on the Department of Aging.",
+   "plain_title": "Increasing Access to Affordable Housing with the Shared Housing and Resource Exchange (SHARE) Program",
+   "sponsor": "Khan",
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, Feb. 20, 2025",
+   "last_action_date": "2025-02-20",
+   "printers_numbers": [
+    "0627"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb614",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0614/PN0627",
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0614/PN0627",
+    "printers_number": "0627",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/hb614_PN0627.txt",
+    "sha256": "94ee0cb5e3b52a57f4d1b38e76632eea3d6881f7a577ca98fded944e3e9b873c",
+    "chars": 3097
+   }
+  },
+  {
+   "id": "hb626",
+   "number": "HB 626",
+   "title": "An Act amending Title 68 (Real and Personal Property) of the Pennsylvania Consolidated Statutes, in real estate foreclosure, providing for code compliance notice following sheriff's sale.",
+   "plain_title": "Providing Building Permit Information Following a Sheriff's Sale (Former HB 382)",
+   "sponsor": "Isaacson",
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, Feb. 20, 2025",
+   "last_action_date": "2025-02-20",
+   "printers_numbers": [
+    "0637"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb626",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0626/PN0637",
+   "matched": [
+    "title: building permits?"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0626/PN0637",
+    "printers_number": "0637",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/hb626_PN0637.txt",
+    "sha256": "bbf5f8558bc6a5f80869e2858a54366b9a105fe95bb200bf32bee19d303b3402",
+    "chars": 4253
+   }
+  },
+  {
+   "id": "hb643",
+   "number": "HB 643",
+   "title": "An Act amending the act of March 4, 1971 (P.L.6, No.2), known as the Tax Reform Code of 1971, in realty transfer tax, further providing for transfer of tax.",
+   "plain_title": "Bringing More Affordable Housing to PA",
+   "sponsor": "Dougherty",
+   "chamber": "House",
+   "status": "In the Senate",
+   "no_final_action": true,
+   "last_action": "Referred to URBAN AFFAIRS AND HOUSING, April 28, 2025",
+   "last_action_date": "2025-04-28",
+   "printers_numbers": [
+    "0619"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb643",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0643/PN0619",
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0643/PN0619",
+    "printers_number": "0619",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/hb643_PN0619.txt",
+    "sha256": "d2f98d652366331371143c1a10d544ed4a1e5ec4ebf53d72e3f655db53f07a30",
+    "chars": 1403
+   }
+  },
+  {
+   "id": "hb711",
+   "number": "HB 711",
+   "title": "An Act amending the act of November 10, 1999 (P.L.491, No.45), known as the Pennsylvania Construction Code Act, in preliminary provisions, further providing for definitions; and, in exemptions, applicability and penalties, further providing for exemptions.",
+   "plain_title": "Exempting Community Homes for Adults with Disabilities from Discriminatory Sprinkler Requirements",
+   "sponsor": "Delozier",
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Laid on the table, April 13, 2026",
+   "last_action_date": "2026-04-13",
+   "printers_numbers": [
+    "3171",
+    "0730"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb711",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0711/PN3171",
+   "matched": [
+    "title: construction codes?",
+    "subject: Pennsylvania Construction Code Act with title: construction"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0711/PN3171",
+    "printers_number": "3171",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/hb711_PN3171.txt",
+    "sha256": "bad605dd50dc646c782891c0c6e343d9973285dab71f871dbdfef8d982b8212d",
+    "chars": 3400
+   }
+  },
+  {
+   "id": "hb743",
+   "number": "HB 743",
+   "title": "An Act amending Title 68 (Real and Personal Property) of the Pennsylvania Consolidated Statutes, in land banks, further providing for acquisition of property and providing for municipal acquisition of real property.",
+   "plain_title": "Use It or Lose It: Giving Municipalities More Tools to Redevelop Blighted or Vacant Properties",
+   "sponsor": "Salisbury",
+   "chamber": "House",
+   "status": "In the Senate",
+   "no_final_action": true,
+   "last_action": "Referred to URBAN AFFAIRS AND HOUSING, April 28, 2025",
+   "last_action_date": "2025-04-28",
+   "printers_numbers": [
+    "0766"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb743",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0743/PN0766",
+   "matched": [
+    "title: land banks?"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0743/PN0766",
+    "printers_number": "0766",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/hb743_PN0766.txt",
+    "sha256": "cb7df0bbee1b66c137d7104879001ac58018938429ac4eb4ef8d942f2a5e3f72",
+    "chars": 4149
+   }
+  },
+  {
+   "id": "hb821",
+   "number": "HB 821",
+   "title": "An Act amending the act of June 13, 1967 (P.L.31, No.21), known as the Human Services Code, in departmental powers and duties as to licensing, further providing for regulations.",
+   "plain_title": "Improving Pennsylvania Older Adults' Housing Choices Under Medicaid",
+   "sponsor": "Khan",
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Referred to HUMAN SERVICES, March 6, 2025",
+   "last_action_date": "2025-03-06",
+   "printers_numbers": [
+    "0849"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb821",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0821/PN0849",
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0821/PN0849",
+    "printers_number": "0849",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/hb821_PN0849.txt",
+    "sha256": "c4146f46532b70b0f7f351130f33182faf50aecf3170e10b0126faa35feae60d",
+    "chars": 1117
+   }
+  },
+  {
+   "id": "hb841",
+   "number": "HB 841",
+   "title": "An Act amending the act of April 9, 1929 (P.L.177, No.175), known as The Administrative Code of 1929, in disposition of Commonwealth surplus land, further providing for annual property survey.",
+   "plain_title": "Assessing the Affordable Housing Development Potential of Surplus State-Owned Property",
+   "sponsor": "Webster",
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Referred to STATE GOVERNMENT, March 10, 2025",
+   "last_action_date": "2025-03-10",
+   "printers_numbers": [
+    "0871"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb841",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0841/PN0871",
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0841/PN0871",
+    "printers_number": "0871",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/hb841_PN0871.txt",
+    "sha256": "c9a95dafc3b6889522d4466e5230959b62ac8a1ad4a52982197ff40a2eebf4de",
+    "chars": 4856
+   }
+  },
+  {
+   "id": "hb842",
+   "number": "HB 842",
+   "title": "An Act amending the act of March 4, 1971 (P.L.6, No.2), known as the Tax Reform Code of 1971, in realty transfer tax, providing for deductions.",
+   "plain_title": "Real Estate Transfer Tax Deduction for Affordable Housing",
+   "sponsor": "Webster",
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, March 10, 2025",
+   "last_action_date": "2025-03-10",
+   "printers_numbers": [
+    "0872"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb842",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0842/PN0872",
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0842/PN0872",
+    "printers_number": "0872",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/hb842_PN0872.txt",
+    "sha256": "48472ad7a8cd39abb83718ebb62833256b6cbe5d4f95c6b9bea771c029fb456e",
+    "chars": 2149
+   }
+  },
+  {
+   "id": "hb843",
+   "number": "HB 843",
+   "title": "An Act amending the act of November 24, 1976 (P.L.1176, No.261), known as the Manufactured Home Community Rights Act, further providing for closure of manufactured home communities.",
+   "plain_title": "Granting First-Right-of-Refusal for Residents of Manufactured Home Communities",
+   "sponsor": "Webster",
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, March 10, 2025",
+   "last_action_date": "2025-03-10",
+   "printers_numbers": [
+    "0873"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb843",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0843/PN0873",
+   "matched": [
+    "title: manufactured (?:housing|homes?)"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0843/PN0873",
+    "printers_number": "0873",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/hb843_PN0873.txt",
+    "sha256": "3bd831faf3290033f216831020f26cc916a8046f55ea716d54dc60c04dd6b18b",
+    "chars": 7534
+   }
+  },
+  {
+   "id": "hb844",
+   "number": "HB 844",
+   "title": "An Act amending the act of December 3, 1959 (P.L.1688, No.621), known as the Housing Finance Agency Law, establishing the Housing Construction Loan Program and the Housing Construction Loan Fund; and providing for duties of Pennsylvania Housing Finance Agency.",
+   "plain_title": "Incentives to Build Affordable Homes",
+   "sponsor": "Webster",
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, March 10, 2025",
+   "last_action_date": "2025-03-10",
+   "printers_numbers": [
+    "0874"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb844",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0844/PN0874",
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0844/PN0874",
+    "printers_number": "0874",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/hb844_PN0874.txt",
+    "sha256": "f18bea3c9c496a884b166d5989891ddfd41fd6326a550a40ef74ec3b4897c30b",
+    "chars": 6033
+   }
+  },
+  {
+   "id": "hb977",
+   "number": "HB 977",
+   "title": "An Act amending the act of July 31, 1968 (P.L.805, No.247), known as the Pennsylvania Municipalities Planning Code, in general provisions, further providing for definitions; and, in zoning hearing board and other administrative proceedings, further providing for hearings.",
+   "plain_title": "Co-Sponsorship of Legislation to Permit Audio Recordings as an Alternative to Stenographers for Zoning Hearing Board Proceedings",
+   "sponsor": "Kuzma",
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Laid on the table, May 7, 2025",
+   "last_action_date": "2025-05-07",
+   "printers_numbers": [
+    "1650",
+    "1060"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb977",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0977/PN1650",
+   "matched": [
+    "title: zoning",
+    "title: planning code",
+    "subject: Pennsylvania Municipalities Planning Code with title: permits?"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0977/PN1650",
+    "printers_number": "1650",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/hb977_PN1650.txt",
+    "sha256": "a4aa9f96767e79570589e9e89efe1ebc88aff1405ad30540629ab10635251f52",
+    "chars": 3202
+   }
+  },
+  {
+   "id": "hb1003",
+   "number": "HB 1003",
+   "title": "An Act establishing the Veterans' Housing Assistance Program; and imposing duties on Pennsylvania Housing Finance Agency and Department of Military and Veterans Affairs.",
+   "plain_title": "VETERANS HOMELESSNESS",
+   "sponsor": "Hill-Evans",
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, March 24, 2025",
+   "last_action_date": "2025-03-24",
+   "printers_numbers": [
+    "1090"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb1003",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1003/PN1090",
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1003/PN1090",
+    "printers_number": "1090",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/hb1003_PN1090.txt",
+    "sha256": "93f14e9134761cdd52746ca60680e2a4bb26912e1fcd268669041a2c23a0532c",
+    "chars": 6244
+   }
+  },
+  {
+   "id": "hb1037",
+   "number": "HB 1037",
+   "title": "An Act amending the act of July 31, 1968 (P.L.805, No.247), known as the Pennsylvania Municipalities Planning Code, in subdivision and land development, further providing for contents of subdivision and land development ordinance.",
+   "plain_title": "Uniform Construction Code Setback Requirements",
+   "sponsor": "Irvin",
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Laid on the table, April 8, 2025",
+   "last_action_date": "2025-04-08",
+   "printers_numbers": [
+    "1121"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb1037",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1037/PN1121",
+   "matched": [
+    "title: land development",
+    "title: planning code",
+    "title: subdivision and land development",
+    "title: construction codes?",
+    "subject: Pennsylvania Municipalities Planning Code with title: development"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1037/PN1121",
+    "printers_number": "1121",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/hb1037_PN1121.txt",
+    "sha256": "c2bbc3397d57afe2e70277adec03070b4f7070a9a732b9c2809ce335ae752057",
+    "chars": 2207
+   }
+  },
+  {
+   "id": "hb1147",
+   "number": "HB 1147",
+   "title": "An Act amending the act of November 10, 1999 (P.L.491, No.45), known as the Pennsylvania Construction Code Act, in exemptions, applicability and penalties, providing for residential building construction defect remedies.",
+   "plain_title": "Residential Construction Protection Package",
+   "sponsor": "Hohenstein",
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, April 4, 2025",
+   "last_action_date": "2025-04-04",
+   "printers_numbers": [
+    "1268"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb1147",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1147/PN1268",
+   "matched": [
+    "title: residential (?:construction|development|units?|building|zoning|parking|lots?)",
+    "title: construction codes?",
+    "subject: Pennsylvania Construction Code Act with title: residential"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1147/PN1268",
+    "printers_number": "1268",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/hb1147_PN1268.txt",
+    "sha256": "6a9e5a49d5b4257227338ab37471e515ba9dfc28ee5b9b1bb5739e2f57f0ebec",
+    "chars": 2274
+   }
+  },
+  {
+   "id": "hb1148",
+   "number": "HB 1148",
+   "title": "An Act amending the act of October 17, 2008 (P.L.1645, No.132), known as the Home Improvement Consumer Protection Act, further providing for definitions and for the offense of home improvement fraud.",
+   "plain_title": "Residential Construction Protection Package",
+   "sponsor": "Hohenstein",
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Referred to JUDICIARY, April 4, 2025",
+   "last_action_date": "2025-04-04",
+   "printers_numbers": [
+    "1269"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb1148",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1148/PN1269",
+   "matched": [
+    "title: residential (?:construction|development|units?|building|zoning|parking|lots?)"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1148/PN1269",
+    "printers_number": "1269",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/hb1148_PN1269.txt",
+    "sha256": "f7a425d6e06f6106655c7f9a62d0fe667f12f1a723b9fae62730c06e775b202f",
+    "chars": 2845
+   }
+  },
+  {
+   "id": "hb1149",
+   "number": "HB 1149",
+   "title": "An Act amending the act of November 10, 1999 (P.L.491, No.45), known as the Pennsylvania Construction Code Act, in training and certification of inspectors, providing for residential building inspectors.",
+   "plain_title": "Residential Construction Protection Package",
+   "sponsor": "Hohenstein",
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, April 4, 2025",
+   "last_action_date": "2025-04-04",
+   "printers_numbers": [
+    "1270"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb1149",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1149/PN1270",
+   "matched": [
+    "title: residential (?:construction|development|units?|building|zoning|parking|lots?)",
+    "title: construction codes?",
+    "subject: Pennsylvania Construction Code Act with title: residential"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1149/PN1270",
+    "printers_number": "1270",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/hb1149_PN1270.txt",
+    "sha256": "cf57cbee1ab368d97b42f446871ea06ba563129fcab56d71168880b06db5da01",
+    "chars": 1110
+   }
+  },
+  {
+   "id": "hb1151",
+   "number": "HB 1151",
+   "title": "An Act providing for the Adjacent Neighbors' Bill of Rights.",
+   "plain_title": "Residential Construction Protection Package",
+   "sponsor": "Hohenstein",
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, April 4, 2025",
+   "last_action_date": "2025-04-04",
+   "printers_numbers": [
+    "1271"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb1151",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1151/PN1271",
+   "matched": [
+    "title: residential (?:construction|development|units?|building|zoning|parking|lots?)"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1151/PN1271",
+    "printers_number": "1271",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/hb1151_PN1271.txt",
+    "sha256": "6447d7686e8d9812052b60aaf30281254d9549f4c955a75d20aca6012ed2283b",
+    "chars": 3830
+   }
+  },
+  {
+   "id": "hb1175",
+   "number": "HB 1175",
+   "title": "An Act amending the act of December 9, 2002 (P.L.1701, No.214), known as the Religious Freedom Protection Act, further providing for definitions; and providing for land use regulation limited.",
+   "plain_title": "Ensuring Integral Parts of Religious Organizations Activities (former HB1921)",
+   "sponsor": "Malagari",
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Referred to LOCAL GOVERNMENT, April 9, 2025",
+   "last_action_date": "2025-04-09",
+   "printers_numbers": [
+    "1312"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb1175",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1175/PN1312",
+   "matched": [
+    "title: land use"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1175/PN1312",
+    "printers_number": "1312",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/hb1175_PN1312.txt",
+    "sha256": "1ff9985fa33dca5080649daa5c7545e438531caba23e0865574f10434132d1fb",
+    "chars": 1919
+   }
+  },
+  {
+   "id": "hb1214",
+   "number": "HB 1214",
+   "title": "An Act amending the act of May 22, 1933 (P.L.853, No.155), known as The General County Assessment Law, in subjects of taxation and exemptions, further providing for temporary tax exemption for residential construction.",
+   "plain_title": "Tax Relief Through Abatements for Dwelling Construction and Improvement",
+   "sponsor": "Solomon",
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Re-referred to LOCAL GOVERNMENT, Oct. 28, 2025",
+   "last_action_date": "2025-10-28",
+   "printers_numbers": [
+    "1362"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb1214",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1214/PN1362",
+   "matched": [
+    "title: dwellings?",
+    "title: residential (?:construction|development|units?|building|zoning|parking|lots?)"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1214/PN1362",
+    "printers_number": "1362",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/hb1214_PN1362.txt",
+    "sha256": "810578c09593cfcbf316870140a4d6a4862c2c55b324dadf98e81fe0ad9fd6e0",
+    "chars": 1789
+   }
+  },
+  {
+   "id": "hb1250",
+   "number": "HB 1250",
+   "title": "An Act amending the act of November 24, 1976 (P.L.1176, No.261), known as the Manufactured Home Community Rights Act, providing for resident associations and group meetings; further providing for disclosure of fees; providing for reasonable increases in rent and fees and for justified rent increase to support extraordinary increases in operating expenses; and further providing for damages.",
+   "plain_title": "Protecting Residents of Manufactured Home Communities",
+   "sponsor": "Hanbidge",
+   "chamber": "House",
+   "status": "In the Senate",
+   "no_final_action": true,
+   "last_action": "Referred to URBAN AFFAIRS AND HOUSING, June 18, 2025",
+   "last_action_date": "2025-06-18",
+   "printers_numbers": [
+    "1379"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb1250",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1250/PN1379",
+   "matched": [
+    "title: manufactured (?:housing|homes?)"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1250/PN1379",
+    "printers_number": "1379",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/hb1250_PN1379.txt",
+    "sha256": "6fed19732d5249ee6060756e6e7ed93ab6d1a97c9f8a90eed4729489b7cc7605",
+    "chars": 14945
+   }
+  },
+  {
+   "id": "hb1377",
+   "number": "HB 1377",
+   "title": "An Act amending Title 68 (Real and Personal Property) of the Pennsylvania Consolidated Statutes, in general provisions regarding condominiums, further providing for applicability of local ordinances, regulations and building codes; in creation, alteration and termination of condominiums, further providing for creation of condominium; in general provisions regarding cooperatives, further providing for applicability of local ordinances, regulations and building codes; in creation, alteration and termination of cooperatives, further providing for creation of cooperative ownership; in general provisions regarding planned communities, further providing for applicability of local ordinances, regulations and building codes; and, in creation, alteration and termination of planned communities, further providing for creation of planned community.",
+   "plain_title": "Increasing Data Transparency of Common Interest Ownership Communities",
+   "sponsor": "Brennan",
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, May 2, 2025",
+   "last_action_date": "2025-05-02",
+   "printers_numbers": [
+    "1574"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb1377",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1377/PN1574",
+   "matched": [
+    "title: building codes?"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1377/PN1574",
+    "printers_number": "1574",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/hb1377_PN1574.txt",
+    "sha256": "f6a144f243f7da771ec9cddefc8d0feef7d9743b18aef0f709989f9cef9b1688",
+    "chars": 8122
+   }
+  },
+  {
+   "id": "hb1459",
+   "number": "HB 1459",
+   "title": "An Act amending Title 53 (Municipalities Generally) of the Pennsylvania Consolidated Statutes, providing for multiple-unit dwelling zoning ordinances.",
+   "plain_title": "Multi-Family Housing in Areas Zoned for Office Space",
+   "sponsor": "Siegel",
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Referred to LOCAL GOVERNMENT, May 13, 2025",
+   "last_action_date": "2025-05-13",
+   "printers_numbers": [
+    "1712"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb1459",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1459/PN1712",
+   "matched": [
+    "title: dwellings?",
+    "title: housing",
+    "title: zoning",
+    "title: zoned",
+    "title: multi-family"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1459/PN1712",
+    "printers_number": "1712",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/hb1459_PN1712.txt",
+    "sha256": "5f74311393cb3f02f2456f9c46ad679e94901caa66653568c3e0df0511c22a6d",
+    "chars": 3717
+   }
+  },
+  {
+   "id": "hb1532",
+   "number": "HB 1532",
+   "title": "An Act amending the act of July 31, 1968 (P.L.805, No.247), known as the Pennsylvania Municipalities Planning Code, in general provisions, further providing for definitions; in comprehensive plan, providing for municipal specific plans; and, in intergovernmental cooperative planning and implementation agreements, further providing for specific plans.",
+   "plain_title": "Expanding the Use and Scope of Specific Plans",
+   "sponsor": "Freeman",
+   "chamber": "House",
+   "status": "In the Senate",
+   "no_final_action": true,
+   "last_action": "Referred to LOCAL GOVERNMENT, July 14, 2025",
+   "last_action_date": "2025-07-14",
+   "printers_numbers": [
+    "1904",
+    "1793"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb1532",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1532/PN1904",
+   "matched": [
+    "title: planning code",
+    "subject: Pennsylvania Municipalities Planning Code with title: plans?"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1532/PN1904",
+    "printers_number": "1904",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/hb1532_PN1904.txt",
+    "sha256": "4e5d8b1d0250a7100141c825f46494179c63ea0cd111cd573b79db20da0eae8b",
+    "chars": 7012
+   }
+  },
+  {
+   "id": "hb1620",
+   "number": "HB 1620",
+   "title": "An Act authorizing the Department of General Services, with the approval of the Governor, to grant and convey to the Philadelphia Housing Authority certain lands situate in the City of Philadelphia, Philadelphia County.",
+   "plain_title": "2100 W. Girard Avenue Land Transfer",
+   "sponsor": "K. Harris",
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Laid on the table, Sept. 8, 2026",
+   "last_action_date": "2026-09-08",
+   "printers_numbers": [
+    "1954"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb1620",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1620/PN1954",
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1620/PN1954",
+    "printers_number": "1954",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/hb1620_PN1954.txt",
+    "sha256": "4b7067ddb427a361a72b3c9de40499c1d560a1b7b4501263a172a1e186636a28",
+    "chars": 7934
+   }
+  },
+  {
+   "id": "hb1656",
+   "number": "HB 1656",
+   "title": "An Act promoting indoor air quality in facilities housing or serving vulnerable populations; providing for tax credits, for certification programs, for public education and for data collection; and imposing duties on the Department of Health.",
+   "plain_title": "Indoor Air Quality Improvement Act",
+   "sponsor": "Benham",
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Referred to HEALTH, June 25, 2025",
+   "last_action_date": "2025-06-25",
+   "printers_numbers": [
+    "2015"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb1656",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1656/PN2015",
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1656/PN2015",
+    "printers_number": "2015",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/hb1656_PN2015.txt",
+    "sha256": "a9462917cba9348d9fbbbae648e57c4b4ed9dbdeb7cdc031c2ce8a8d334a5316",
+    "chars": 3937
+   }
+  },
+  {
+   "id": "hb1696",
+   "number": "HB 1696",
+   "title": "An Act amending the act of December 3, 1959 (P.L.1688, No.621), known as the Housing Finance Agency Law, establishing the Pennsylvania Lease with Guaranteed Purchase Option Home Ownership Program and the Pennsylvania Lease with Guaranteed Purchase Option Home Ownership Program Fund.",
+   "plain_title": "Lease with Guaranteed Purchase Option Home Ownership Program",
+   "sponsor": "Freeman",
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, July 7, 2025",
+   "last_action_date": "2025-07-07",
+   "printers_numbers": [
+    "2086"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb1696",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1696/PN2086",
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1696/PN2086",
+    "printers_number": "2086",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/hb1696_PN2086.txt",
+    "sha256": "f966cf6da21fc5efeaca41b1dee5e2e318ceae455ee83645cdc406208b1e7a21",
+    "chars": 27259
+   }
+  },
+  {
+   "id": "hb1713",
+   "number": "HB 1713",
+   "title": "An Act amending the act of May 19, 1995 (P.L.33, No.3), known as the Economic Development Agency, Fiduciary and Lender Environmental Liability Protection Act, further providing for definitions.",
+   "plain_title": "Environmental Liability Exemption for Land Banks",
+   "sponsor": "Freeman",
+   "chamber": "House",
+   "status": "In the Senate",
+   "no_final_action": true,
+   "last_action": "Re-referred to APPROPRIATIONS, Oct. 19, 2026",
+   "last_action_date": "2026-10-19",
+   "printers_numbers": [
+    "2110"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb1713",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1713/PN2110",
+   "matched": [
+    "title: land banks?"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1713/PN2110",
+    "printers_number": "2110",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/hb1713_PN2110.txt",
+    "sha256": "5398731891678c79d8e58ea03627c92b68801dd74f73f913d275c5d00710ac93",
+    "chars": 2403
+   }
+  },
+  {
+   "id": "hb1764",
+   "number": "HB 1764",
+   "title": "An Act amending the act of July 31, 1968 (P.L.805, No.247), known as the Pennsylvania Municipalities Planning Code, in subdivision and land development, providing for potentially impacted municipalities and further providing for approval of plats and for completion of improvements or guarantee thereof prerequisite to final plat approval; providing for developments of regional significance and impact; and, in zoning hearing board and other administrative proceedings, further providing for jurisdiction.",
+   "plain_title": "Time to Fight Back for Our Communities",
+   "sponsor": "Madden",
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Laid on the table, Dec. 17, 2025",
+   "last_action_date": "2025-12-17",
+   "printers_numbers": [
+    "2717",
+    "2170"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb1764",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1764/PN2717",
+   "matched": [
+    "title: zoning",
+    "title: land development",
+    "title: planning code",
+    "title: subdivision and land development",
+    "subject: Pennsylvania Municipalities Planning Code with title: development"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1764/PN2717",
+    "printers_number": "2717",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/hb1764_PN2717.txt",
+    "sha256": "7849769eddc3f4a90356dae4ea4da2ba5b624cb20e8a8a930c07dfe9167cd67f",
+    "chars": 30320
+   }
+  },
+  {
+   "id": "hb2010",
+   "number": "HB 2010",
+   "title": "An Act amending the act of November 10, 1999 (P.L.491, No.45), known as the Pennsylvania Construction Code Act, in Uniform Construction Code, further providing for revised or successor codes; and, in exemptions, applicability and penalties, repealing provisions relating to exemptions.",
+   "plain_title": "Protecting New Family Homes by Requiring Fire Sprinklers",
+   "sponsor": "Scott",
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, Nov. 6, 2025",
+   "last_action_date": "2025-11-06",
+   "printers_numbers": [
+    "2564"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb2010",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2010/PN2564",
+   "matched": [
+    "title: construction codes?",
+    "subject: Pennsylvania Construction Code Act with title: construction"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2010/PN2564",
+    "printers_number": "2564",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/hb2010_PN2564.txt",
+    "sha256": "f10982f718fcfa61e2e3bc379689db943d44a508c5a4488e446924128e401f8a",
+    "chars": 2486
+   }
+  },
+  {
+   "id": "hb2089",
+   "number": "HB 2089",
+   "title": "An Act amending the act of November 10, 1999 (P.L.491, No.45), known as the Pennsylvania Construction Code Act, in Uniform Construction Code, further providing for adoption by regulations.",
+   "plain_title": "Ending IT/Cybersecurity Waste and Provide Greater Oversight",
+   "sponsor": "Sponsors Withdrawn",
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Corrective Reprint, Printer's No. 2725, Dec. 18, 2025",
+   "last_action_date": "2025-12-18",
+   "printers_numbers": [
+    "2725",
+    "2686"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb2089",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2089/PN2725",
+   "matched": [
+    "title: construction codes?",
+    "subject: Pennsylvania Construction Code Act with title: construction"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2089/PN2725",
+    "printers_number": "2725",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/hb2089_PN2725.txt",
+    "sha256": "80eaed19c712b241e5e03f55c7f77bc5f7b735f0bd05df29b389ec027985458a",
+    "chars": 4938
+   }
+  },
+  {
+   "id": "hb2098",
+   "number": "HB 2098",
+   "title": "An Act amending Title 68 (Real and Personal Property) of the Pennsylvania Consolidated Statutes, providing for manufactured homes; consolidating the Manufactured Home Community Rights Act; establishing the Office of Manufactured Home Ombudsman, the position of Manufactured Home Ombudsman, the Manufactured Home Hearing Board and the Manufactured Home Restricted Account; imposing duties on the Department of Community and Economic Development; and making a repeal.",
+   "plain_title": "Manufactured Housing Ombudsman",
+   "sponsor": "Ciresi",
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, Dec. 11, 2025",
+   "last_action_date": "2025-12-11",
+   "printers_numbers": [
+    "2697"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb2098",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2098/PN2697",
+   "matched": [
+    "title: housing",
+    "title: manufactured (?:housing|homes?)"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2098/PN2697",
+    "printers_number": "2697",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/hb2098_PN2697.txt",
+    "sha256": "5d11aa0fdfa23106c4892492a14162c6feb8495e2226a969ddbce44ecf6b1bf0",
+    "chars": 70519
+   }
+  },
+  {
+   "id": "hb2155",
+   "number": "HB 2155",
+   "title": "An Act amending Title 53 (Municipalities Generally) of the Pennsylvania Consolidated Statutes, in prohibition options, providing for prohibitions on parking limitations; and making editorial changes.",
+   "plain_title": "Prohibiting Municipal Parking Minimums",
+   "sponsor": "Scott",
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, Jan. 26, 2026",
+   "last_action_date": "2026-01-26",
+   "printers_numbers": [
+    "2789"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb2155",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2155/PN2789",
+   "matched": [
+    "title: parking (?:requirements?|minimums?|mandates?)"
+   ],
+   "encoded": "bills/definitions/hb2155.json",
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26"
+  },
+  {
+   "id": "hb2160",
+   "number": "HB 2160",
+   "title": "An Act amending the act of June 27, 1996 (P.L.403, No.58), known as the Community and Economic Development Enhancement Act, renaming the Department of Community and Economic Development to the Department of Housing and Community Development; and making a repeal and editorial changes.",
+   "plain_title": "Department of Housing and Community Development",
+   "sponsor": "Scott",
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, Jan. 28, 2026",
+   "last_action_date": "2026-01-28",
+   "printers_numbers": [
+    "2803"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb2160",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2160/PN2803",
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2160/PN2803",
+    "printers_number": "2803",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/hb2160_PN2803.txt",
+    "sha256": "a218b2c195dc3ed083b5d978cfd9aeb3634da19a0f96fbebc0986318b3e060b6",
+    "chars": 13627
+   }
+  },
+  {
+   "id": "hb2185",
+   "number": "HB 2185",
+   "title": "An Act amending Title 53 (Municipalities Generally) of the Pennsylvania Consolidated Statutes, providing for special provisions relating to ordinances.",
+   "plain_title": "Duplex, Triplex and Quadplex Housing in Single-Family Designated Areas",
+   "sponsor": "Inglis",
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Referred to LOCAL GOVERNMENT, Feb. 2, 2026",
+   "last_action_date": "2026-02-02",
+   "printers_numbers": [
+    "2841"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb2185",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2185/PN2841",
+   "matched": [
+    "title: housing",
+    "title: single-family",
+    "title: duplex(?:es)?",
+    "title: triplex(?:es)?",
+    "title: quadplex(?:es)?"
+   ],
+   "encoded": "bills/definitions/hb2185.json",
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26"
+  },
+  {
+   "id": "hb2186",
+   "number": "HB 2186",
+   "title": "An Act amending Title 53 (Municipalities Generally) of the Pennsylvania Consolidated Statutes, providing for accessory dwelling units.",
+   "plain_title": "Removing Barriers to the Creation of Accessory Dwelling Units",
+   "sponsor": "Inglis",
+   "chamber": "House",
+   "status": "In the Senate",
+   "no_final_action": true,
+   "last_action": "Referred to URBAN AFFAIRS AND HOUSING, June 5, 2026",
+   "last_action_date": "2026-06-05",
+   "printers_numbers": [
+    "3373",
+    "3173",
+    "2842"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb2186",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2186/PN3373",
+   "matched": [
+    "title: accessory dwelling units?",
+    "title: accessory dwellings?",
+    "title: dwelling units?",
+    "title: dwellings?"
+   ],
+   "encoded": "bills/definitions/hb2186.json",
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26"
+  },
+  {
+   "id": "hb2192",
+   "number": "HB 2192",
+   "title": "An Act amending the act of April 9, 1929 (P.L.177, No.175), known as The Administrative Code of 1929, establishing the Commonwealth Housing Council; and providing for duties of council.",
+   "plain_title": "Creation of a Housing Council",
+   "sponsor": "Smith-Wade-El",
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, Feb. 3, 2026",
+   "last_action_date": "2026-02-03",
+   "printers_numbers": [
+    "2856"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb2192",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2192/PN2856",
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2192/PN2856",
+    "printers_number": "2856",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/hb2192_PN2856.txt",
+    "sha256": "6daa19f848414d2f0d9355fef4348f72b55434453573d8e85eeb9e2ee8850b5e",
+    "chars": 9431
+   }
+  },
+  {
+   "id": "hb2303",
+   "number": "HB 2303",
+   "title": "An Act amending Title 48 (Lodging and Housing) of the Pennsylvania Consolidated Statutes, providing for temporary lodging at short-term rentals; and imposing penalties.",
+   "plain_title": "Compliance Regulations for Short-Term Rentals",
+   "sponsor": "Powell",
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Referred to TOURISM, RECREATION AND ECONOMIC DEVELOPMENT, March 19, 2026",
+   "last_action_date": "2026-03-19",
+   "printers_numbers": [
+    "3026"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb2303",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2303/PN3026",
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2303/PN3026",
+    "printers_number": "3026",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/hb2303_PN3026.txt",
+    "sha256": "47f868c2ba3200cf5962dd2616de6c287595c5b4a95fc11869b1d2d32dd4dbbb",
+    "chars": 19544
+   }
+  },
+  {
+   "id": "hb2306",
+   "number": "HB 2306",
+   "title": "An Act amending the act of November 10, 1999 (P.L.491, No.45), known as the Pennsylvania Construction Code Act, in preliminary provisions, further providing for definitions and for Accessibility Advisory Board; in Uniform Construction Code, further providing for adoption by regulations and for revised or successor codes; in training and certification of inspectors, further providing for education and training programs; and establishing the Accessibility Advisory Board Administration Account.",
+   "plain_title": "Resolving Pennsylvania's Accessibility Code Dilemma",
+   "sponsor": "Inglis",
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, March 23, 2026",
+   "last_action_date": "2026-03-23",
+   "printers_numbers": [
+    "3039"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb2306",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2306/PN3039",
+   "matched": [
+    "title: construction codes?",
+    "subject: Pennsylvania Construction Code Act with title: construction"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2306/PN3039",
+    "printers_number": "3039",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/hb2306_PN3039.txt",
+    "sha256": "bbcb49734efabeb3b17f59c450f7906c85ac905866c399fb20816c7c82e28760",
+    "chars": 13217
+   }
+  },
+  {
+   "id": "hb2367",
+   "number": "HB 2367",
+   "title": "An Act amending the act of February 9, 1999 (P.L.1, No.1), known as the Capital Facilities Debt Enabling Act, in capital facilities, further providing for definitions and repealing provisions relating to appropriation for and limitation on redevelopment assistance capital projects.",
+   "plain_title": "Authorizing the Use of RACP for Housing Development",
+   "sponsor": "Boyd",
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Laid on the table, April 13, 2026",
+   "last_action_date": "2026-04-13",
+   "printers_numbers": [
+    "3148"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb2367",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2367/PN3148",
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2367/PN3148",
+    "printers_number": "3148",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/hb2367_PN3148.txt",
+    "sha256": "8bb4e3e87ef5e8c5098a9e8c304c1e6c09ec44c57e66833303977c30c576893b",
+    "chars": 2959
+   }
+  },
+  {
+   "id": "hb2391",
+   "number": "HB 2391",
+   "title": "An Act amending the act of January 30, 1974 (P.L.13, No.6), referred to as the Loan Interest and Protection Law, in protective provisions, further providing for prepayment penalty prohibited.",
+   "plain_title": "Housing Affordability Initiative: Lower Investment Costs for Real Estate Investors",
+   "sponsor": "Conklin",
+   "chamber": "House",
+   "status": "In the Senate",
+   "no_final_action": true,
+   "last_action": "First consideration, Oct. 6, 2026",
+   "last_action_date": "2026-10-06",
+   "printers_numbers": [
+    "3211"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb2391",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2391/PN3211",
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2391/PN3211",
+    "printers_number": "3211",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/hb2391_PN3211.txt",
+    "sha256": "32d804b70ad9230c95165fc799e16b4deee7d059fd88300903316f7995052699",
+    "chars": 1969
+   }
+  },
+  {
+   "id": "hb2423",
+   "number": "HB 2423",
+   "title": "An Act amending Title 53 (Municipalities Generally) of the Pennsylvania Consolidated Statutes, establishing the Residential Economic Development District Grant Program and the Residential Economic Development District Fund.",
+   "plain_title": "Addressing Pennsylvania's Critical Housing Shortage",
+   "sponsor": "Solomon",
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, April 18, 2026",
+   "last_action_date": "2026-04-18",
+   "printers_numbers": [
+    "3224"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb2423",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2423/PN3224",
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2423/PN3224",
+    "printers_number": "3224",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/hb2423_PN3224.txt",
+    "sha256": "4d799c6a720ab33dca96d4635af19805b10ef9b5c4a5ee4a098d2b78884fcf6e",
+    "chars": 8239
+   }
+  },
+  {
+   "id": "hb2428",
+   "number": "HB 2428",
+   "title": "An Act amending the act of November 10, 1999 (P.L.491, No.45), known as the Pennsylvania Construction Code Act, in training and certification of inspectors, further providing for education and training programs and providing for the Residential Construction Workforce Training Grant Program; and establishing the Residential Construction Workforce Training Account.",
+   "plain_title": "New Measures to Boost Housing Development in Pennsylvania",
+   "sponsor": "Solomon",
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, April 21, 2026",
+   "last_action_date": "2026-04-21",
+   "printers_numbers": [
+    "3234"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb2428",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2428/PN3234",
+   "matched": [
+    "title: housing",
+    "title: residential (?:construction|development|units?|building|zoning|parking|lots?)",
+    "title: construction codes?",
+    "subject: Pennsylvania Construction Code Act with title: development"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2428/PN3234",
+    "printers_number": "3234",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/hb2428_PN3234.txt",
+    "sha256": "ced92716702276b80218bae0a8acc9236752fd3e7bcd71b9addca899095e5573",
+    "chars": 5210
+   }
+  },
+  {
+   "id": "hb2430",
+   "number": "HB 2430",
+   "title": "An Act establishing the Office of Transformation and Opportunity and the Commonwealth Housing Ombudsman.",
+   "plain_title": "Addressing Pennsylvania's Critical Housing Shortage",
+   "sponsor": "Solomon",
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, April 21, 2026",
+   "last_action_date": "2026-04-21",
+   "printers_numbers": [
+    "3235"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb2430",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2430/PN3235",
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2430/PN3235",
+    "printers_number": "3235",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/hb2430_PN3235.txt",
+    "sha256": "156ad0f510b2825ff29249ba80eaa4a7c80798eb77a88dea216cd0a6f4053816",
+    "chars": 6866
+   }
+  },
+  {
+   "id": "hb2434",
+   "number": "HB 2434",
+   "title": "An Act amending the act of July 31, 1968 (P.L.805, No.247), known as the Pennsylvania Municipalities Planning Code, in zoning, providing for expedited high density housing approval.",
+   "plain_title": "Addressing Pennsylvania's Critical Housing Shortage",
+   "sponsor": "Solomon",
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, April 21, 2026",
+   "last_action_date": "2026-04-21",
+   "printers_numbers": [
+    "3239"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb2434",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2434/PN3239",
+   "matched": [
+    "title: housing",
+    "title: zoning",
+    "title: planning code",
+    "subject: Pennsylvania Municipalities Planning Code with title: planning"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2434/PN3239",
+    "printers_number": "3239",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/hb2434_PN3239.txt",
+    "sha256": "723a03b5fe4c700ff4ae42fa5efef496db57d68ba0787e3f1411c0ea9748cb69",
+    "chars": 6440
+   }
+  },
+  {
+   "id": "hb2445",
+   "number": "HB 2445",
+   "title": "An Act amending the act of June 27, 1996 (P.L.403, No.58), known as the Community and Economic Development Enhancement Act, providing for Office of Housing Opportunity.",
+   "plain_title": "Addressing Pennsylvania's Critical Housing Shortage",
+   "sponsor": "Solomon",
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, April 22, 2026",
+   "last_action_date": "2026-04-22",
+   "printers_numbers": [
+    "3255"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb2445",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2445/PN3255",
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2445/PN3255",
+    "printers_number": "3255",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/hb2445_PN3255.txt",
+    "sha256": "09836f279e8eca19d0be1e5f8136a1e5162d700be7ba90b0f9e69f94eccffeea",
+    "chars": 11296
+   }
+  },
+  {
+   "id": "hb2498",
+   "number": "HB 2498",
+   "title": "An Act amending the act of November 10, 1999 (P.L.491, No.45), known as the Pennsylvania Construction Code Act, in preliminary provisions, further providing for review of updated sections and adoption of updated sections into Uniform Construction Code and providing for pause of review of 2024 ICC codes, review of existing codes and creation of alternative economic standards to reduce construction costs and for resumption of 2027 and successor ICC code review; and, in Uniform Construction Code, further providing for revised or successor codes.",
+   "plain_title": "Pressing Pause: Require a Review of Uniform Construction Code Standards and Recommendations to Lower Building Costs",
+   "sponsor": "Heffley",
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, May 8, 2026",
+   "last_action_date": "2026-05-08",
+   "printers_numbers": [
+    "3383"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb2498",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2498/PN3383",
+   "matched": [
+    "title: construction codes?",
+    "subject: Pennsylvania Construction Code Act with title: building"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2498/PN3383",
+    "printers_number": "3383",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/hb2498_PN3383.txt",
+    "sha256": "4a36afe8be63cf46fe1e5e6f662f6d48c7a6a9d3a9f85456a132496bd411a7c9",
+    "chars": 8480
+   }
+  },
+  {
+   "id": "hb2504",
+   "number": "HB 2504",
+   "title": "An Act amending the act of June 22, 1937 (P.L.1987, No.394), known as The Clean Streams Law, in other pollutions and potential pollution, further providing for potential pollution.",
+   "plain_title": "Removing a Government Obstacle to Housing Development",
+   "sponsor": "Owlett",
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Referred to ENVIRONMENTAL AND NATURAL RESOURCE PROTECTION, May 11, 2026",
+   "last_action_date": "2026-05-11",
+   "printers_numbers": [
+    "3390"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb2504",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2504/PN3390",
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2504/PN3390",
+    "printers_number": "3390",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/hb2504_PN3390.txt",
+    "sha256": "0c356595da481f210bade94d20bdb2c108e4d9faccd3b27c20fdac7d4b23a1ac",
+    "chars": 1741
+   }
+  },
+  {
+   "id": "hb2559",
+   "number": "HB 2559",
+   "title": "An Act authorizing the Department of General Services, with the approval of the Governor, to grant and convey to Student Lodging, Inc., a Pennsylvania nonprofit corporation, certain land situate in Millersville Borough, Lancaster County; authorizing the Department of General Services, with the approval of the Governor, to grant and convey to the Philadelphia Housing Authority certain lands situate in the City of Philadelphia, Philadelphia County; authorizing the Department of General Services, with the approval of the Department of Corrections and the Governor, to grant and convey to Ferris Land Development, LP, a Pennsylvania limited partnership, certain lands situate in Benner Township, Centre County; authorizing the Pennsylvania Historical and Museum Commission, with the approval of the Governor, to grant and convey to Friends of Peace Church, a Pennsylvania nonprofit corporation, certain lands and improvements known as Peace Church situate in Hampden Township, Cumberland County; authorizing the Department of General Services, with the approval of the Governor, to grant and convey to the Borough of Danville certain lands situate in Danville Borough, Montour County; authorizing the Department of General Services, with the approval of the Governor, to grant and convey to Gaudenzia Foundation, Inc., certain lands situate in the City of Philadelphia, Philadelphia County; authorizing the Department of General Services, with the approval of the Governor, to grant and convey to the City of Hermitage, certain lands situate in the City of Hermitage, formerly known as Hickory Township, Mercer County; authorizing the Department of General Services, with the approval of the Governor, to grant and convey certain lands situate in the City of Nanticoke, Luzerne County; authorizing the Department of General Services, with the consent and approval of the Governor, to grant and convey certain lands situate in the City of Philadelphia, Philadelphia County; authorizing the release of Project 70 restrictions on certain lands owned by the Pennsylvania Game Commission in exchange for the imposition of Project 70 restrictions on other land in Sandy Creek Township, Mercer County; authorizing the Department of General Services, with the approval of the Governor, to grant and convey to Penn Township Municipal Authority certain lands situate in Penn Township, Snyder County; and authorizing the Department of General Services, with the approval of the Governor, to release a use restriction and reversionary interest affecting certain real property located on the following campuses of The Pennsylvania State University: Dubois Campus, located in Dubois, Clearfield County; Fayette Campus, located in Lemont Furnace, Fayette County; Mont Alto Campus, located in Mont Alto, Franklin County; New Kensington Campus, located in New Kensington, Westmoreland County; Shenango Campus, located in Sharon, Mercer County; Wilkes-Barre Campus, located in West Pittston, Luzerne County; and York Campus, located in York, York County.",
+   "plain_title": null,
+   "sponsor": "Smith-Wade-El",
+   "chamber": "House",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "Act No. 40 of 2026, July 20, 2026",
+   "last_action_date": "2026-07-20",
+   "printers_numbers": [
+    "3769",
+    "3734",
+    "3648",
+    "3470"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb2559",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2559/PN3769",
+   "matched": [
+    "title: housing",
+    "title: land development"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26"
+  },
+  {
+   "id": "hb2629",
+   "number": "HB 2629",
+   "title": "An Act amending the act of July 31, 1968 (P.L.805, No.247), known as the Pennsylvania Municipalities Planning Code, in zoning, further providing for enforcement notice.",
+   "plain_title": "Improve Municipal Zoning Enforcement Notices",
+   "sponsor": "Davidson",
+   "chamber": "House",
+   "status": "In the Senate",
+   "no_final_action": true,
+   "last_action": "Referred to LOCAL GOVERNMENT, Oct. 14, 2026",
+   "last_action_date": "2026-10-14",
+   "printers_numbers": [
+    "3589"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb2629",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2629/PN3589",
+   "matched": [
+    "title: zoning",
+    "title: planning code",
+    "subject: Pennsylvania Municipalities Planning Code with title: planning"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2629/PN3589",
+    "printers_number": "3589",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/hb2629_PN3589.txt",
+    "sha256": "6cfdd053a9f75aaa669063d3e3976121fee9d85e51d396be1de716f0cb6947c8",
+    "chars": 1891
+   }
+  },
+  {
+   "id": "hb2651",
+   "number": "HB 2651",
+   "title": "An Act amending the act of July 31, 1968 (P.L.805, No.247), known as the Pennsylvania Municipalities Planning Code, in general provisions, further providing for definitions; in comprehensive plan, further providing for preparation of comprehensive plan; in subdivision and land development, further providing for contents of subdivision and land development ordinance; in zoning, further providing for ordinance provisions; and providing for renewable energy siting standards.",
+   "plain_title": "Lowering Electricity Bills by Keeping Energy Investment, Construction Jobs, and Affordable Power in Pennsylvania",
+   "sponsor": "Steele",
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Referred to LOCAL GOVERNMENT, June 22, 2026",
+   "last_action_date": "2026-06-22",
+   "printers_numbers": [
+    "3664"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb2651",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2651/PN3664",
+   "matched": [
+    "title: zoning",
+    "title: land development",
+    "title: planning code",
+    "title: subdivision and land development",
+    "subject: Pennsylvania Municipalities Planning Code with title: development"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2651/PN3664",
+    "printers_number": "3664",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/hb2651_PN3664.txt",
+    "sha256": "39efcc52af005424d69404b2ea8cda350d7494de9285c41245661ed461dde359",
+    "chars": 26549
+   }
+  },
+  {
+   "id": "hb2663",
+   "number": "HB 2663",
+   "title": "An Act amending the act of November 10, 1999 (P.L.491, No.45), known as the Pennsylvania Construction Code Act, in adoption and enforcement by municipalities, further providing for consideration of applications and inspections.",
+   "plain_title": "UCC and Building Permits",
+   "sponsor": "Maloney",
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, June 24, 2026",
+   "last_action_date": "2026-06-24",
+   "printers_numbers": [
+    "3698"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb2663",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2663/PN3698",
+   "matched": [
+    "title: building permits?",
+    "title: construction codes?",
+    "subject: Pennsylvania Construction Code Act with title: building"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2663/PN3698",
+    "printers_number": "3698",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/hb2663_PN3698.txt",
+    "sha256": "71d602d7f4137ab5cbfa09010fc41bb39f6601734c1a2c0ef3116cf1db47ae25",
+    "chars": 3378
+   }
+  },
+  {
+   "id": "hb2704",
+   "number": "HB 2704",
+   "title": "An Act amending Titles 15 (Corporations and Unincorporated Associations) and 68 (Real and Personal Property) of the Pennsylvania Consolidated Statutes, in general provisions relating to corporations and unincorporated associations, further providing for annual report; in entity transactions, further providing for grounds for administrative dissolution or cancellation and for procedure and effect; in foreign associations, further providing for termination of registration; providing for investor ownership of single-family residential property; imposing duties on the Department of State and the Office of Attorney General; and imposing penalties.",
+   "plain_title": "Institutional Investors Buying Single-Family Homes",
+   "sponsor": "Scott",
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, July 16, 2026",
+   "last_action_date": "2026-07-16",
+   "printers_numbers": [
+    "3780"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb2704",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2704/PN3780",
+   "matched": [
+    "title: single-family"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2704/PN3780",
+    "printers_number": "3780",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/hb2704_PN3780.txt",
+    "sha256": "9ed3e62086dd58c69873162d2ef4a5430e3cc92882104c13261ca83cd47ded15",
+    "chars": 28067
+   }
+  },
+  {
+   "id": "hb2781",
+   "number": "HB 2781",
+   "title": "An Act providing for limitations on the purchase of single-family residences; and imposing powers and duties on the Pennsylvania State Real Estate Commission and the Office of the Attorney General.",
+   "plain_title": "Homes for People, Not Corporations: Preserving Affordable Homeownership",
+   "sponsor": "D. Williams",
+   "chamber": "House",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, Sept. 21, 2026",
+   "last_action_date": "2026-09-21",
+   "printers_numbers": [
+    "3890"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/hb2781",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2781/PN3890",
+   "matched": [
+    "title: single-family"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2781/PN3890",
+    "printers_number": "3890",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/hb2781_PN3890.txt",
+    "sha256": "81c032ba6516973b12513a00270ac5417df6ec0e4fd79f8f22a2b4bfa03dbec6",
+    "chars": 7628
+   }
+  },
+  {
+   "id": "sb34",
+   "number": "SB 34",
+   "title": "An Act authorizing the Department of General Services, with the approval of the Governor, to grant and convey to the Philadelphia Housing Authority certain lands situate in the City of Philadelphia, Philadelphia County.",
+   "plain_title": "2100 W. Girard Avenue Land Transfer",
+   "sponsor": "Street",
+   "chamber": "Senate",
+   "status": "In the Senate",
+   "no_final_action": true,
+   "last_action": "Referred to STATE GOVERNMENT, Jan. 22, 2025",
+   "last_action_date": "2025-01-22",
+   "printers_numbers": [
+    "0013"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/sb34",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0034/PN0013",
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0034/PN0013",
+    "printers_number": "0013",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/sb34_PN0013.txt",
+    "sha256": "4b7067ddb427a361a72b3c9de40499c1d560a1b7b4501263a172a1e186636a28",
+    "chars": 7934
+   }
+  },
+  {
+   "id": "sb87",
+   "number": "SB 87",
+   "title": "An Act amending the act of May 28, 1937 (P.L.955, No.265), referred to as the Housing Authorities Law, providing for training requirement for members of authority.",
+   "plain_title": "Comprehensive Housing Commissioners Training",
+   "sponsor": "Miller",
+   "chamber": "Senate",
+   "status": "In the Senate",
+   "no_final_action": true,
+   "last_action": "Referred to URBAN AFFAIRS AND HOUSING, Jan. 22, 2025",
+   "last_action_date": "2025-01-22",
+   "printers_numbers": [
+    "0043"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/sb87",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0087/PN0043",
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0087/PN0043",
+    "printers_number": "0043",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/sb87_PN0043.txt",
+    "sha256": "0d89e44fd21d7635a07f0ae45c6e75000b13c6d171e639fc317db57bcc5720fb",
+    "chars": 5073
+   }
+  },
+  {
+   "id": "sb267",
+   "number": "SB 267",
+   "title": "An Act amending the act of November 10, 1999 (P.L.491, No.45), known as the Pennsylvania Construction Code Act, in preliminary provisions, further providing for application.",
+   "plain_title": "Exempting Small Home Improvement Projects from the Building Code",
+   "sponsor": "Brooks",
+   "chamber": "Senate",
+   "status": "In the Senate",
+   "no_final_action": true,
+   "last_action": "Referred to LABOR AND INDUSTRY, Feb. 20, 2025",
+   "last_action_date": "2025-02-20",
+   "printers_numbers": [
+    "0220"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/sb267",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0267/PN0220",
+   "matched": [
+    "title: building codes?",
+    "title: construction codes?",
+    "subject: Pennsylvania Construction Code Act with title: building"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0267/PN0220",
+    "printers_number": "0220",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/sb267_PN0220.txt",
+    "sha256": "3f9ba0817de8b8ad1b2a0d66ecdf7b07b18d9924c05fedeb9cb38079fa33b546",
+    "chars": 1618
+   }
+  },
+  {
+   "id": "sb294",
+   "number": "SB 294",
+   "title": "An Act amending the act of February 9, 1999 (P.L.1, No.1), known as the Capital Facilities Debt Enabling Act, in capital facilities, further providing for definitions and for appropriation for and limitation on redevelopment assistance capital projects.",
+   "plain_title": "Expanding the use of the Redevelopment Assistance Capital Program (RACP) for Housing",
+   "sponsor": "Hughes",
+   "chamber": "Senate",
+   "status": "In the Senate",
+   "no_final_action": true,
+   "last_action": "Referred to URBAN AFFAIRS AND HOUSING, May 1, 2026",
+   "last_action_date": "2026-05-01",
+   "printers_numbers": [
+    "1657"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/sb294",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0294/PN1657",
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0294/PN1657",
+    "printers_number": "1657",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/sb294_PN1657.txt",
+    "sha256": "3ad2863ca252dad5aa5d5b90717da0f314d04f7526dd965701a9975ff4f16a55",
+    "chars": 2949
+   }
+  },
+  {
+   "id": "sb309",
+   "number": "SB 309",
+   "title": "An Act amending the act of November 10, 1999 (P.L.491, No.45), known as the Pennsylvania Construction Code Act, in adoption and enforcement by municipalities, further providing for administration and enforcement.",
+   "plain_title": "Ensuring Competition in UCC Enforcement",
+   "sponsor": "Laughlin",
+   "chamber": "Senate",
+   "status": "In the Senate",
+   "no_final_action": true,
+   "last_action": "Referred to LABOR AND INDUSTRY, Feb. 26, 2025",
+   "last_action_date": "2025-02-26",
+   "printers_numbers": [
+    "0245"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/sb309",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0309/PN0245",
+   "matched": [
+    "title: construction codes?",
+    "subject: Pennsylvania Construction Code Act with title: construction"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0309/PN0245",
+    "printers_number": "0245",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/sb309_PN0245.txt",
+    "sha256": "b7d2e41f70afaa35642306f16c38162adef364da5b0bb1b44a1fad68aadb0e6c",
+    "chars": 8236
+   }
+  },
+  {
+   "id": "sb566",
+   "number": "SB 566",
+   "title": "An Act amending the act of November 10, 1999 (P.L.491, No.45), known as the Pennsylvania Construction Code Act, in preliminary provisions, further providing for definitions and for application.",
+   "plain_title": "Providing a Limited Exemption from the Uniform Construction Code for Agricultural Buildings Used for Special Events",
+   "sponsor": "J. Ward",
+   "chamber": "Senate",
+   "status": "In the Senate",
+   "no_final_action": true,
+   "last_action": "Referred to LABOR AND INDUSTRY, April 4, 2025",
+   "last_action_date": "2025-04-04",
+   "printers_numbers": [
+    "0556"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/sb566",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0566/PN0556",
+   "matched": [
+    "title: construction codes?",
+    "subject: Pennsylvania Construction Code Act with title: buildings"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0566/PN0556",
+    "printers_number": "0556",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/sb566_PN0556.txt",
+    "sha256": "d05a3445e19ffe58e1b483690d3887fd134ec19df12d70d22e8d0264652488c1",
+    "chars": 4617
+   }
+  },
+  {
+   "id": "sb609",
+   "number": "SB 609",
+   "title": "An Act amending Title 53 (Municipalities Generally) of the Pennsylvania Consolidated Statutes, in optional affordable housing funding, further providing for affordable housing programs fee in counties and providing for reporting requirements and for Pennsylvania Affordable Housing Advisory Committee; and imposing duties on the Pennsylvania Housing Finance Agency.",
+   "plain_title": "Optional Affordable Housing Trust Funds (Act 137) Enhancements",
+   "sponsor": "Cappelletti",
+   "chamber": "Senate",
+   "status": "In the Senate",
+   "no_final_action": true,
+   "last_action": "Referred to URBAN AFFAIRS AND HOUSING, April 9, 2025",
+   "last_action_date": "2025-04-09",
+   "printers_numbers": [
+    "0615"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/sb609",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0609/PN0615",
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0609/PN0615",
+    "printers_number": "0615",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/sb609_PN0615.txt",
+    "sha256": "f5f9974fb533fe39f74c6dc288b7ef3c280da17ecd3bcdff86bda74e8e833142",
+    "chars": 9897
+   }
+  },
+  {
+   "id": "sb646",
+   "number": "SB 646",
+   "title": "An Act amending the act of April 9, 1929 (P.L.343, No.176), known as The Fiscal Code, in additional special funds and restricted accounts, establishing the Survivor-Centered, Accessible, Fair and Empowering Housing Trust Fund; and making an interfund transfer.",
+   "plain_title": "Creating the \"Survivor-centered, accessible, fair and empowering\" (SAFE) Housing Trust Fund",
+   "sponsor": "Hughes",
+   "chamber": "Senate",
+   "status": "In the Senate",
+   "no_final_action": true,
+   "last_action": "Referred to URBAN AFFAIRS AND HOUSING, April 21, 2025",
+   "last_action_date": "2025-04-21",
+   "printers_numbers": [
+    "0658"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/sb646",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0646/PN0658",
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0646/PN0658",
+    "printers_number": "0658",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/sb646_PN0658.txt",
+    "sha256": "f0c2c1c671f6afa8c2c1cc16351c6a52dd4d15b7bd7f0e6841565506609f0861",
+    "chars": 11582
+   }
+  },
+  {
+   "id": "sb657",
+   "number": "SB 657",
+   "title": "An Act amending the act of June 13, 1967 (P.L.31, No.21), known as the Human Services Code, in departmental powers and duties as to licensing, further providing for regulations.",
+   "plain_title": "Removing regulatory barriers for housing and work opportunities for individuals with I/DD",
+   "sponsor": "Coleman",
+   "chamber": "Senate",
+   "status": "In the Senate",
+   "no_final_action": true,
+   "last_action": "Referred to INTERGOVERNMENTAL OPERATIONS, May 12, 2025",
+   "last_action_date": "2025-05-12",
+   "printers_numbers": [
+    "0766"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/sb657",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0657/PN0766",
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0657/PN0766",
+    "printers_number": "0766",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/sb657_PN0766.txt",
+    "sha256": "3e0804fc66f079f520f27f832e56c677fc659a83ad5d78250191655a582244d3",
+    "chars": 2245
+   }
+  },
+  {
+   "id": "sb673",
+   "number": "SB 673",
+   "title": "An Act amending the act of April 9, 1929 (P.L.343, No.176), known as The Fiscal Code, in fiscal supplements to statutory programs, establishing a tracking system for publicly financed housing.",
+   "plain_title": "Public Database of Affordable Housing",
+   "sponsor": "Hughes",
+   "chamber": "Senate",
+   "status": "In the Senate",
+   "no_final_action": true,
+   "last_action": "Referred to URBAN AFFAIRS AND HOUSING, April 28, 2025",
+   "last_action_date": "2025-04-28",
+   "printers_numbers": [
+    "0680"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/sb673",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0673/PN0680",
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0673/PN0680",
+    "printers_number": "0680",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/sb673_PN0680.txt",
+    "sha256": "9295ce9e3bf374c3331681296544f118dd4d4889b27fbf3be6e46325ef8044f5",
+    "chars": 9441
+   }
+  },
+  {
+   "id": "sb745",
+   "number": "SB 745",
+   "title": "An Act amending the act of November 24, 1976 (P.L.1176, No.261), known as the Manufactured Home Community Rights Act, providing for resident associations and group meetings; further providing for disclosure of fees; providing for reasonable increases in rent and fees, for justified rent increase to support extraordinary increases in operating expenses and for temporary surcharge for capital improvements; and further providing for damages.",
+   "plain_title": "Manufactured Homeowner Equity Preservation Package",
+   "sponsor": "Schwank",
+   "chamber": "Senate",
+   "status": "In the Senate",
+   "no_final_action": true,
+   "last_action": "Referred to URBAN AFFAIRS AND HOUSING, June 3, 2025",
+   "last_action_date": "2025-06-03",
+   "printers_numbers": [
+    "0872"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/sb745",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0745/PN0872",
+   "matched": [
+    "title: manufactured (?:housing|homes?)"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0745/PN0872",
+    "printers_number": "0872",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/sb745_PN0872.txt",
+    "sha256": "1ccd93954e1682a044fe2d7eb8f71176553317efb8216be7e19d1978397bc6b8",
+    "chars": 18115
+   }
+  },
+  {
+   "id": "sb746",
+   "number": "SB 746",
+   "title": "An Act amending the act of November 24, 1976 (P.L.1176, No.261), known as the Manufactured Home Community Rights Act, providing for residents' right to purchase manufactured home community; and further providing for remedies.",
+   "plain_title": "Manufactured Homeowner Equity Preservation Package",
+   "sponsor": "Schwank",
+   "chamber": "Senate",
+   "status": "In the Senate",
+   "no_final_action": true,
+   "last_action": "Re-referred to APPROPRIATIONS, June 30, 2026",
+   "last_action_date": "2026-06-30",
+   "printers_numbers": [
+    "1793",
+    "0873"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/sb746",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0746/PN1793",
+   "matched": [
+    "title: manufactured (?:housing|homes?)"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0746/PN1793",
+    "printers_number": "1793",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/sb746_PN1793.txt",
+    "sha256": "09d4e5e29a28ecd783cec25df7793a9823bf7781011f418fc3e57329dd2b72bb",
+    "chars": 8675
+   }
+  },
+  {
+   "id": "sb854",
+   "number": "SB 854",
+   "title": "An Act amending the act of November 10, 1999 (P.L.491, No.45), known as the Pennsylvania Construction Code Act, in Uniform Construction Code, providing for changing stations in public buildings or facilities.",
+   "plain_title": "Adult Changing Stations",
+   "sponsor": "Cappelletti",
+   "chamber": "Senate",
+   "status": "In the Senate",
+   "no_final_action": true,
+   "last_action": "Referred to LABOR AND INDUSTRY, June 18, 2025",
+   "last_action_date": "2025-06-18",
+   "printers_numbers": [
+    "0955"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/sb854",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0854/PN0955",
+   "matched": [
+    "title: construction codes?",
+    "subject: Pennsylvania Construction Code Act with title: buildings"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0854/PN0955",
+    "printers_number": "0955",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/sb854_PN0955.txt",
+    "sha256": "0ddac86452a815a31f98ed6ea9870ad4732fe22c4d81e97ad33920fe75e4aa0d",
+    "chars": 4182
+   }
+  },
+  {
+   "id": "sb867",
+   "number": "SB 867",
+   "title": "An Act amending the act of November 10, 1999 (P.L.491, No.45), known as the Pennsylvania Construction Code Act, in preliminary provisions, further providing for definitions and for Accessibility Advisory Board; in Uniform Construction Code, further providing for adoption by regulations and for revised or successor codes; in training and certification of inspectors, further providing for education and training programs; and establishing the Accessibility Advisory Board Administration Account.",
+   "plain_title": "Resolving Pennsylvania's Accessibility Code Dilemma",
+   "sponsor": "Tartaglione",
+   "chamber": "Senate",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "Act No. 16 of 2026, May 6, 2026",
+   "last_action_date": "2026-05-06",
+   "printers_numbers": [
+    "0968"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/sb867",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0867/PN0968",
+   "matched": [
+    "title: construction codes?",
+    "subject: Pennsylvania Construction Code Act with title: construction"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26"
+  },
+  {
+   "id": "sb920",
+   "number": "SB 920",
+   "title": "An Act amending Title 68 (Real and Personal Property) of the Pennsylvania Consolidated Statutes, in general provisions regarding condominiums, further providing for applicability of local ordinances, regulations and building codes; in creation, alteration and termination of condominiums, further providing for creation of condominium; in general provisions regarding cooperatives, further providing for applicability of local ordinances, regulations and building codes; in creation, alteration and termination of cooperatives, further providing for creation of cooperative ownership; in general provisions regarding planned communities, further providing for applicability of local ordinances, regulations and building codes; and, in creation, alteration and termination of planned communities, further providing for creation of planned community.",
+   "plain_title": "Increasing Data Transparency of Common Interest Ownership Communities",
+   "sponsor": "Argall",
+   "chamber": "Senate",
+   "status": "In the Senate",
+   "no_final_action": true,
+   "last_action": "Referred to LOCAL GOVERNMENT, July 15, 2025",
+   "last_action_date": "2025-07-15",
+   "printers_numbers": [
+    "1054"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/sb920",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0920/PN1054",
+   "matched": [
+    "title: building codes?"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0920/PN1054",
+    "printers_number": "1054",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/sb920_PN1054.txt",
+    "sha256": "f6a144f243f7da771ec9cddefc8d0feef7d9743b18aef0f709989f9cef9b1688",
+    "chars": 8122
+   }
+  },
+  {
+   "id": "sb979",
+   "number": "SB 979",
+   "title": "An Act amending Title 53 (Municipalities Generally) of the Pennsylvania Consolidated Statutes, in consolidated county assessment, further providing for changes in assessed valuation.",
+   "plain_title": "Reinvestment in Housing Legislation",
+   "sponsor": "Brown",
+   "chamber": "Senate",
+   "status": "In the Senate",
+   "no_final_action": true,
+   "last_action": "Laid on the table (Pursuant to Senate Rule 9), March 24, 2026",
+   "last_action_date": "2026-03-24",
+   "printers_numbers": [
+    "1141"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/sb979",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0979/PN1141",
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0979/PN1141",
+    "printers_number": "1141",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/sb979_PN1141.txt",
+    "sha256": "2e677306d181495c43a8b53de15359da5e2a11bc222c8682651b71fe15c5cfbc",
+    "chars": 1886
+   }
+  },
+  {
+   "id": "sb1239",
+   "number": "SB 1239",
+   "title": "An Act amending the act of July 31, 1968 (P.L.805, No.247), known as the Pennsylvania Municipalities Planning Code, in zoning, further providing for ordinance provisions.",
+   "plain_title": "Cutting Red Tape to Expand Housing Options",
+   "sponsor": "Coleman",
+   "chamber": "Senate",
+   "status": "In the Senate",
+   "no_final_action": true,
+   "last_action": "Referred to LOCAL GOVERNMENT, March 30, 2026",
+   "last_action_date": "2026-03-30",
+   "printers_numbers": [
+    "1548"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/sb1239",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1239/PN1548",
+   "matched": [
+    "title: housing",
+    "title: zoning",
+    "title: planning code",
+    "subject: Pennsylvania Municipalities Planning Code with title: planning"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1239/PN1548",
+    "printers_number": "1548",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/sb1239_PN1548.txt",
+    "sha256": "b3416c2066209c539c2b5e672f45efe315fdf90425a8fe2155ecc52ac1bfb466",
+    "chars": 5123
+   }
+  },
+  {
+   "id": "sb1256",
+   "number": "SB 1256",
+   "title": "An Act amending the act of July 31, 1968 (P.L.805, No.247), known as the Pennsylvania Municipalities Planning Code, in general provisions, further providing for definitions; and, in zoning, providing for accessory dwelling units and for public availability of public utility fees.",
+   "plain_title": "Increasing the Number of Accessory Dwelling Units (ADUs)",
+   "sponsor": "Collett",
+   "chamber": "Senate",
+   "status": "In the Senate",
+   "no_final_action": true,
+   "last_action": "Referred to URBAN AFFAIRS AND HOUSING, April 6, 2026",
+   "last_action_date": "2026-04-06",
+   "printers_numbers": [
+    "1568"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/sb1256",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1256/PN1568",
+   "matched": [
+    "title: accessory dwelling units?",
+    "title: accessory dwellings?",
+    "title: ADUs?",
+    "title: dwelling units?",
+    "title: dwellings?",
+    "title: zoning",
+    "title: planning code",
+    "subject: Pennsylvania Municipalities Planning Code with title: planning"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1256/PN1568",
+    "printers_number": "1568",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/sb1256_PN1568.txt",
+    "sha256": "6bcfc37d0725bbb7a65172ec0bd7b5344e9c900be27f41abde01d0838808aec4",
+    "chars": 12029
+   }
+  },
+  {
+   "id": "sb1279",
+   "number": "SB 1279",
+   "title": "An Act providing for issuance of housing construction permits by executive agencies, for designation of Commonwealth Housing Regulatory Compliance Officer and for timelines for permits related to housing construction; and imposing duties on the Office of Transformation and Opportunity.",
+   "plain_title": "Home Ownership and Housing Development Regulatory Compliance Officer",
+   "sponsor": "Phillips-Hill",
+   "chamber": "Senate",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, June 3, 2026",
+   "last_action_date": "2026-06-03",
+   "printers_numbers": [
+    "1756",
+    "1588"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/sb1279",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1279/PN1756",
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1279/PN1756",
+    "printers_number": "1756",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/sb1279_PN1756.txt",
+    "sha256": "701877429997fa23a730512bf2afa658f8ff7cb263394095c275bab9654b6d71",
+    "chars": 7086
+   }
+  },
+  {
+   "id": "sb1281",
+   "number": "SB 1281",
+   "title": "An Act amending the act of July 31, 1968 (P.L.805, No.247), known as the Pennsylvania Municipalities Planning Code, in planned residential development, providing for expedited high density housing approval.",
+   "plain_title": "Lowering Housing Costs: Pre-Approved Housing Plans",
+   "sponsor": "Rothman",
+   "chamber": "Senate",
+   "status": "In the House",
+   "no_final_action": true,
+   "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, June 3, 2026",
+   "last_action_date": "2026-06-03",
+   "printers_numbers": [
+    "1760",
+    "1589"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/sb1281",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1281/PN1760",
+   "matched": [
+    "title: housing",
+    "title: residential (?:construction|development|units?|building|zoning|parking|lots?)",
+    "title: planning code",
+    "subject: Pennsylvania Municipalities Planning Code with title: development"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1281/PN1760",
+    "printers_number": "1760",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/sb1281_PN1760.txt",
+    "sha256": "23607f9c32cb4b8840ce50aa915d018d7754c2628f8cb2f0d185ce807baf4306",
+    "chars": 5395
+   }
+  },
+  {
+   "id": "sb1287",
+   "number": "SB 1287",
+   "title": "An Act amending the act of July 31, 1968 (P.L.805, No.247), known as the Pennsylvania Municipalities Planning Code, in subdivision and land development, further providing for water supply.",
+   "plain_title": "Ensuring Adequate Water Supply Before Final Land Development Approval",
+   "sponsor": "Keefer",
+   "chamber": "Senate",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "Act No. 58 of 2026, Oct. 8, 2026",
+   "last_action_date": "2026-10-08",
+   "printers_numbers": [
+    "1597"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/sb1287",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1287/PN1597",
+   "matched": [
+    "title: land development",
+    "title: planning code",
+    "title: subdivision and land development",
+    "subject: Pennsylvania Municipalities Planning Code with title: development"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26"
+  },
+  {
+   "id": "sb1346",
+   "number": "SB 1346",
+   "title": "An Act amending the act of July 31, 1968 (P.L.805, No.247), known as the Pennsylvania Municipalities Planning Code, in general provisions, further providing for definitions; in subdivision and land development, further providing for contents of subdivision and land development ordinance; and, in zoning, further providing for ordinance provisions and providing for accessory dwelling units.",
+   "plain_title": "Lowering Housing Costs: Accessory Dwelling Unit Reform",
+   "sponsor": "Rothman",
+   "chamber": "Senate",
+   "status": "In the Senate",
+   "no_final_action": true,
+   "last_action": "Laid on the table (Pursuant to Senate Rule 9), Nov. 17, 2026",
+   "last_action_date": "2026-11-17",
+   "printers_numbers": [
+    "1747"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/sb1346",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1346/PN1747",
+   "matched": [
+    "title: accessory dwelling units?",
+    "title: accessory dwellings?",
+    "title: dwelling units?",
+    "title: dwellings?",
+    "title: housing",
+    "title: zoning",
+    "title: land development",
+    "title: planning code",
+    "title: subdivision and land development",
+    "subject: Pennsylvania Municipalities Planning Code with title: development"
+   ],
+   "encoded": "bills/definitions/sb1346.json",
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26"
+  },
+  {
+   "id": "sb1444",
+   "number": "SB 1444",
+   "title": "An Act amending the act of July 31, 1968 (P.L.805, No.247), known as the Pennsylvania Municipalities Planning Code, in general provisions, further providing for definitions; and, in zoning, further providing for ordinance provisions and for interpretation of ordinance provisions.",
+   "plain_title": "Protecting Home-Based Businesses from Burdensome Regulation",
+   "sponsor": "Rothman",
+   "chamber": "Senate",
+   "status": "In the Senate",
+   "no_final_action": true,
+   "last_action": "Referred to LOCAL GOVERNMENT, Sept. 24, 2026",
+   "last_action_date": "2026-09-24",
+   "printers_numbers": [
+    "1951"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/sb1444",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1444/PN1951",
+   "matched": [
+    "title: zoning",
+    "title: planning code",
+    "subject: Pennsylvania Municipalities Planning Code with title: planning"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1444/PN1951",
+    "printers_number": "1951",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/sb1444_PN1951.txt",
+    "sha256": "b361541278bd0baade9a42f3b41b56978c9f6d5b56da6103a47c53f5f8600063",
+    "chars": 4709
+   }
+  },
+  {
+   "id": "sb1446",
+   "number": "SB 1446",
+   "title": "An Act amending Title 68 (Real and Personal Property) of the Pennsylvania Consolidated Statutes, providing for manufactured homes; consolidating the Manufactured Home Community Rights Act; establishing the Office of Manufactured Home Ombudsman, the position of Manufactured Home Ombudsman, the Manufactured Home Hearing Board and the Manufactured Home Restricted Account; imposing duties on the Department of Community and Economic Development; and making a repeal.",
+   "plain_title": "Protecting Residents of Manufactured Home Communities",
+   "sponsor": "Santarsiero",
+   "chamber": "Senate",
+   "status": "In the Senate",
+   "no_final_action": true,
+   "last_action": "Referred to URBAN AFFAIRS AND HOUSING, Oct. 26, 2026",
+   "last_action_date": "2026-10-26",
+   "printers_numbers": [
+    "2065"
+   ],
+   "official_url": "https://www.palegis.us/legislation/bills/2025/sb1446",
+   "text_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1446/PN2065",
+   "matched": [
+    "title: manufactured (?:housing|homes?)"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26",
+   "text": {
+    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1446/PN2065",
+    "printers_number": "2065",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/pa/sb1446_PN2065.txt",
+    "sha256": "c5e6beed7add5607b016f8c570d7eab1e21a82bfdea350b15d19e21680f35da4",
+    "chars": 70520
+   }
+  }
+ ],
+ "encoded_checks": [
+  {
+   "bill": "hb2155",
+   "definition": "bills/definitions/hb2155.json",
+   "found": true,
+   "encoded_printers_number": "2789",
+   "current_printers_number": "2789",
+   "new_printers_number": false,
+   "encoded_status_as_of": "2026-10-16",
+   "encoded_last_action": "Referred to House Housing and Community Development, Jan. 26, 2026",
+   "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, Jan. 26, 2026",
+   "last_action_date": "2026-01-26",
+   "checked": "2026-11-27"
+  },
+  {
+   "bill": "hb2185",
+   "definition": "bills/definitions/hb2185.json",
+   "found": true,
+   "encoded_printers_number": "2841",
+   "current_printers_number": "2841",
+   "new_printers_number": false,
+   "encoded_status_as_of": "2026-10-16",
+   "encoded_last_action": "Referred to House Local Government, Feb. 2, 2026",
+   "last_action": "Referred to LOCAL GOVERNMENT, Feb. 2, 2026",
+   "last_action_date": "2026-02-02",
+   "checked": "2026-11-27"
+  },
+  {
+   "bill": "hb2186",
+   "definition": "bills/definitions/hb2186.json",
+   "found": true,
+   "encoded_printers_number": "3373",
+   "current_printers_number": "3373",
+   "new_printers_number": false,
+   "encoded_status_as_of": "2026-10-16",
+   "encoded_last_action": "In the Senate: referred to Urban Affairs and Housing, June 5, 2026",
+   "last_action": "Referred to URBAN AFFAIRS AND HOUSING, June 5, 2026",
+   "last_action_date": "2026-06-05",
+   "checked": "2026-11-27"
+  },
+  {
+   "bill": "sb1346",
+   "definition": "bills/definitions/sb1346.json",
+   "found": true,
+   "encoded_printers_number": "1747",
+   "current_printers_number": "1747",
+   "new_printers_number": false,
+   "encoded_status_as_of": "2026-10-16",
+   "encoded_last_action": "First consideration, July 12, 2026",
+   "last_action": "Laid on the table (Pursuant to Senate Rule 9), Nov. 17, 2026",
+   "last_action_date": "2026-11-17",
+   "checked": "2026-11-27"
+  }
+ ],
+ "summary": "93 housing bills in Pennsylvania's current record under the written rule; 89 with no final action recorded (85 not reviewed by Glassbox); 0 new or changed since the last check.",
+ "last_read": "2026-11-27T07:08:03Z"
+}
