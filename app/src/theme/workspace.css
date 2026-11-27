@@ -15,7 +15,18 @@ body { margin: 0; font-family: var(--hero-font); color: var(--hero-ink); backgro
 .ws { min-height: 100vh; padding: 16px 20px 32px; --ws-bar-clearance: 150px; }
 html { scroll-padding-top: 150px; }
 .ws-bar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px; background: var(--hero-card); border-radius: var(--hero-radius-card); box-shadow: var(--hero-card-shadow); padding: 14px 20px; position: sticky; top: 10px; z-index: 5; }
-.ws-logo { width: 160px; height: 42px; margin-right: auto; align-self: center; background: image-set(url("./assets/glassbox-logo-bar-1x.png") 1x, url("./assets/glassbox-logo-bar-2x.png") 2x) left center / contain no-repeat; }
+.ws-logo { display: block; flex: none; width: 160px; height: 42px; align-self: center; border-radius: 8px; background: image-set(url("./assets/glassbox-logo-bar-1x.png") 1x, url("./assets/glassbox-logo-bar-2x.png") 2x) left center / contain no-repeat; }
+/* D-436: the site menu beside the logo (the way back to the rest of the site) */
+.ws-menu { position: relative; align-self: center; margin-right: auto; }
+.ws-menu-button { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 12px; border: 1px solid var(--hero-line); border-radius: var(--hero-radius-control); background: var(--hero-card); color: var(--hero-ink); font-size: 14px; font-weight: 600; white-space: nowrap; }
+.ws-menu-button::-webkit-details-marker { display: none; }
+.ws-menu-button::before { content: ""; width: 14px; height: 10px; background: linear-gradient(var(--hero-ink-soft), var(--hero-ink-soft)) top / 100% 2px no-repeat, linear-gradient(var(--hero-ink-soft), var(--hero-ink-soft)) center / 100% 2px no-repeat, linear-gradient(var(--hero-ink-soft), var(--hero-ink-soft)) bottom / 100% 2px no-repeat; }
+.ws-menu-button:hover, .ws-menu[open] .ws-menu-button { border-color: var(--hero-cobalt); color: var(--hero-cobalt); }
+.ws-menu-list { position: absolute; left: 0; top: calc(100% + 8px); z-index: 20; min-width: 220px; background: var(--hero-card-solid); border: 1px solid var(--hero-line); border-radius: var(--hero-radius-control); box-shadow: var(--hero-card-shadow); padding: 6px; }
+.ws-menu-list ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.ws-menu-list a { display: block; padding: 9px 12px; border-radius: 8px; color: var(--hero-ink); text-decoration: none; font-size: 15px; }
+.ws-menu-list a:hover, .ws-menu-list a:focus-visible { background: var(--hero-cobalt-soft); color: var(--hero-cobalt); }
+.ws-menu-list a[aria-current="page"] { font-weight: 700; color: var(--hero-cobalt); }
 .ws-field { display: flex; flex-direction: column; gap: 5px; font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--hero-muted); }
 .ws-field select { font: inherit; font-size: 15px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--hero-ink); height: 42px; min-width: 150px; padding: 0 10px; border: 1px solid var(--hero-line); border-radius: var(--hero-radius-control); background: var(--hero-card); }
 .ws-field-wide select { min-width: 230px; }
@@ -162,6 +173,7 @@ html { scroll-padding-top: 150px; }
   .ws-dl dd, .ws-dl dt { min-width: 0; overflow-wrap: anywhere; }
   .ws-field, .ws-field select, .ws-field-wide select { min-width: 0; width: 100%; }
   .ws-field { flex: 1 1 140px; }
+  .ws-menu-list { left: auto; right: 0; }
 }
 
 /* ---- Phase F: answer, levers, results, sources (D-350) */

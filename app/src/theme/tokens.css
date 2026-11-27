@@ -55,6 +55,7 @@
   --hero-line: #dbe3ec;
   --hero-card: rgba(255, 255, 255, 0.95);
   --hero-card-soft: rgba(255, 255, 255, 0.86);
+  --hero-card-solid: #ffffff; /* D-436: menus that open over other cards */
   --hero-card-shadow: 0 18px 48px rgba(15, 27, 45, 0.16), 0 2px 6px rgba(15, 27, 45, 0.06);
   --hero-radius-card: 22px;
   --hero-radius-control: 12px;

@@ -39,6 +39,8 @@ export const PAGES: string[] = [
   // D-433: the national map, at its default state, a large state and the smallest area (Washington DC)
   "/national/", "/national/?show=TX", "/national/?show=DC",
   ...STATES_ANSWER.flatMap(([st, cs]) => cs.map((c) => `/guided/?state=${st}&choice=${c}`)),
+  // D-436: the guided answer's way into the workspace: a choice the workspace does not carry, and an economy carried over
+  "/guided/?state=NH&choice=single_stair", "/guided/?state=PA&choice=hb2186&economy=downturn", "/workspace/?state=PA&geo=state&policy=hb2186&economy=downturn",
   ...STATES_ANSWER.map(([st]) => `/chamber/?state=${st}`), ...STATES_ANSWER.map(([st]) => `/map/?state=${st}`), ...STATES_ANSWER.map(([st]) => `/compare/?state=${st}`),
   ...WS.flatMap(([st, ps]) => ps.map((p) => `/workspace/?state=${st}&policy=${p}`)),
   ...GEOS.map((g) => `/workspace/?state=PA&policy=hb2185&geo=${g}`), ...GEOS.map((g) => `/workspace/?state=PA&policy=hb2186&geo=${g}`),
