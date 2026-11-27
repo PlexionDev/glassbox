@@ -1,0 +1,1206 @@
+{
+ "schema_version": 1,
+ "state": "MS",
+ "as_of": "2026-11-26",
+ "source": "Open States people repository (CC0 1.0), github.com/openstates/people",
+ "fields": "name, chamber, district; our district id where a district bundle exists; the member's page on an official site",
+ "members": [
+  {
+   "name": "Bubba Carpenter",
+   "chamber": "house",
+   "district": "1",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/carpenter.xml"
+  },
+  {
+   "name": "Brad Mattox",
+   "chamber": "house",
+   "district": "2",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/mattox.xml"
+  },
+  {
+   "name": "Tracy Arnold",
+   "chamber": "house",
+   "district": "3",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/arnold.xml"
+  },
+  {
+   "name": "Jody Steverson",
+   "chamber": "house",
+   "district": "4",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/steverson.xml"
+  },
+  {
+   "name": "John Faulkner",
+   "chamber": "house",
+   "district": "5",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/faulkner.xml"
+  },
+  {
+   "name": "Justin Keen",
+   "chamber": "house",
+   "district": "6",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/keen.xml"
+  },
+  {
+   "name": "Kimberly Remak",
+   "chamber": "house",
+   "district": "7",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/remak.xml"
+  },
+  {
+   "name": "Trey Lamar",
+   "chamber": "house",
+   "district": "8",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/lamar.xml"
+  },
+  {
+   "name": "Cedric Burnett",
+   "chamber": "house",
+   "district": "9",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/burnett.xml"
+  },
+  {
+   "name": "Josh Hawkins",
+   "chamber": "house",
+   "district": "10",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/hawkins.xml"
+  },
+  {
+   "name": "Lataisha Jackson",
+   "chamber": "house",
+   "district": "11",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/2023/pdf/house_authors/jackson.xml"
+  },
+  {
+   "name": "Clay Deweese",
+   "chamber": "house",
+   "district": "12",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/deweese.xml"
+  },
+  {
+   "name": "Steve Massengill",
+   "chamber": "house",
+   "district": "13",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/massengill.xml"
+  },
+  {
+   "name": "Sam Creekmore",
+   "chamber": "house",
+   "district": "14",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/creekmore_iv.xml"
+  },
+  {
+   "name": "Beth Waldo",
+   "chamber": "house",
+   "district": "15",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/waldo.xml"
+  },
+  {
+   "name": "Rickey Thompson",
+   "chamber": "house",
+   "district": "16",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/thompson.xml"
+  },
+  {
+   "name": "Shane Aguirre",
+   "chamber": "house",
+   "district": "17",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/aguirre.xml"
+  },
+  {
+   "name": "Jerry Turner",
+   "chamber": "house",
+   "district": "18",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/turner.xml"
+  },
+  {
+   "name": "Randy Boyd",
+   "chamber": "house",
+   "district": "19",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/boyd.xml"
+  },
+  {
+   "name": "Rodney Hall",
+   "chamber": "house",
+   "district": "20",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/hall.xml"
+  },
+  {
+   "name": "Donnie Bell",
+   "chamber": "house",
+   "district": "21",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/bell_(21st).xml"
+  },
+  {
+   "name": "Justin Crosby",
+   "chamber": "house",
+   "district": "22",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/crosby.xml"
+  },
+  {
+   "name": "Perry Bailey",
+   "chamber": "house",
+   "district": "23",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/bailey_(23rd).xml"
+  },
+  {
+   "name": "Jeff Hale",
+   "chamber": "house",
+   "district": "24",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/hale.xml"
+  },
+  {
+   "name": "Dan Eubanks",
+   "chamber": "house",
+   "district": "25",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/eubanks.xml"
+  },
+  {
+   "name": "Otha Williams",
+   "chamber": "house",
+   "district": "26",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/williams.xml"
+  },
+  {
+   "name": "Kenji Holloway",
+   "chamber": "house",
+   "district": "27",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/holloway_(27th).xml"
+  },
+  {
+   "name": "Doc Harris",
+   "chamber": "house",
+   "district": "28",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/harris.xml"
+  },
+  {
+   "name": "Robert Sanders",
+   "chamber": "house",
+   "district": "29",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/sanders.xml"
+  },
+  {
+   "name": "Tracey Rosebud",
+   "chamber": "house",
+   "district": "30",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/rosebud.xml"
+  },
+  {
+   "name": "Otis Anthony",
+   "chamber": "house",
+   "district": "31",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/anthony.xml"
+  },
+  {
+   "name": "Solomon Osborne",
+   "chamber": "house",
+   "district": "32",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/osborne.xml"
+  },
+  {
+   "name": "Jim Estrada",
+   "chamber": "house",
+   "district": "33",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/estrada.xml"
+  },
+  {
+   "name": "Kevin Horan",
+   "chamber": "house",
+   "district": "34",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/horan.xml"
+  },
+  {
+   "name": "Joey Hood",
+   "chamber": "house",
+   "district": "35",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/hood.xml"
+  },
+  {
+   "name": "Karl Gibbs",
+   "chamber": "house",
+   "district": "36",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/gibbs.xml"
+  },
+  {
+   "name": "Andy Boyd",
+   "chamber": "house",
+   "district": "37",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/boyd_(37).xml"
+  },
+  {
+   "name": "Cheikh Taylor",
+   "chamber": "house",
+   "district": "38",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/taylor.xml"
+  },
+  {
+   "name": "Dana McLean",
+   "chamber": "house",
+   "district": "39",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/mclean.xml"
+  },
+  {
+   "name": "Hester Jackson-McCray",
+   "chamber": "house",
+   "district": "40",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/mccray.xml"
+  },
+  {
+   "name": "Kabir Karriem",
+   "chamber": "house",
+   "district": "41",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/karriem.xml"
+  },
+  {
+   "name": "Carl Mickens",
+   "chamber": "house",
+   "district": "42",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/mickens.xml"
+  },
+  {
+   "name": "Rob Roberson",
+   "chamber": "house",
+   "district": "43",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/roberson.xml"
+  },
+  {
+   "name": "Scott Bounds",
+   "chamber": "house",
+   "district": "44",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/bounds.xml"
+  },
+  {
+   "name": "Keith Jackson",
+   "chamber": "house",
+   "district": "45",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/jackson_(45th).xml"
+  },
+  {
+   "name": "Karl Oliver",
+   "chamber": "house",
+   "district": "46",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/oliver.xml"
+  },
+  {
+   "name": "Bryant Clark",
+   "chamber": "house",
+   "district": "47",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/clark.xml"
+  },
+  {
+   "name": "Jason White",
+   "chamber": "house",
+   "district": "48",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/White.xml"
+  },
+  {
+   "name": "Willie Bailey",
+   "chamber": "house",
+   "district": "49",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/bailey.xml"
+  },
+  {
+   "name": "John Hines",
+   "chamber": "house",
+   "district": "50",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/hines.xml"
+  },
+  {
+   "name": "Timaka James-Jones",
+   "chamber": "house",
+   "district": "51",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/james-jones.xml"
+  },
+  {
+   "name": "Bill Kinkade",
+   "chamber": "house",
+   "district": "52",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/kinkade.xml"
+  },
+  {
+   "name": "Vince Mangold",
+   "chamber": "house",
+   "district": "53",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/mangold.xml"
+  },
+  {
+   "name": "Kevin Ford",
+   "chamber": "house",
+   "district": "54",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/ford.xml"
+  },
+  {
+   "name": "Oscar Denton",
+   "chamber": "house",
+   "district": "55",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/denton.xml"
+  },
+  {
+   "name": "Clay Mansell",
+   "chamber": "house",
+   "district": "56",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/mansell.xml"
+  },
+  {
+   "name": "Lawrence Blackmon",
+   "chamber": "house",
+   "district": "57",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/blackmon.xml"
+  },
+  {
+   "name": "Jonathan McMillan",
+   "chamber": "house",
+   "district": "58",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/mcmillan.xml"
+  },
+  {
+   "name": "Brent Powell",
+   "chamber": "house",
+   "district": "59",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/powell.xml"
+  },
+  {
+   "name": "Fred Shanks",
+   "chamber": "house",
+   "district": "60",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/shanks.xml"
+  },
+  {
+   "name": "Gene Newman",
+   "chamber": "house",
+   "district": "61",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/newman.xml"
+  },
+  {
+   "name": "Lance Varner",
+   "chamber": "house",
+   "district": "62",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/varner.xml"
+  },
+  {
+   "name": "Stephanie Foster",
+   "chamber": "house",
+   "district": "63",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/foster.xml"
+  },
+  {
+   "name": "Shanda Yates",
+   "chamber": "house",
+   "district": "64",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/yates.xml"
+  },
+  {
+   "name": "Chris Bell",
+   "chamber": "house",
+   "district": "65",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/bell_(65th).xml"
+  },
+  {
+   "name": "Fabian Nelson",
+   "chamber": "house",
+   "district": "66",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/nelson.xml"
+  },
+  {
+   "name": "Earle Banks",
+   "chamber": "house",
+   "district": "67",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/banks.xml"
+  },
+  {
+   "name": "Zakiya Summers",
+   "chamber": "house",
+   "district": "68",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/summers.xml"
+  },
+  {
+   "name": "Grace Butler-Washington",
+   "chamber": "house",
+   "district": "69",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/butler-washington.xml"
+  },
+  {
+   "name": "Ronnie Crudup",
+   "chamber": "house",
+   "district": "71",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/crudup.xml"
+  },
+  {
+   "name": "Justis Gibbs",
+   "chamber": "house",
+   "district": "72",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/gibbs_(72nd).xml"
+  },
+  {
+   "name": "Jill Ford",
+   "chamber": "house",
+   "district": "73",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/ford_(73rd).xml"
+  },
+  {
+   "name": "Lee Yancey",
+   "chamber": "house",
+   "district": "74",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/yancey.xml"
+  },
+  {
+   "name": "Celeste Hurst",
+   "chamber": "house",
+   "district": "75",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/hurst.xml"
+  },
+  {
+   "name": "Greg Holloway",
+   "chamber": "house",
+   "district": "76",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/holloway.xml"
+  },
+  {
+   "name": "Randy Rushing",
+   "chamber": "house",
+   "district": "78",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/rushing.xml"
+  },
+  {
+   "name": "Mark Tullos",
+   "chamber": "house",
+   "district": "79",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/tullos.xml"
+  },
+  {
+   "name": "Omeria Scott",
+   "chamber": "house",
+   "district": "80",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/scott.xml"
+  },
+  {
+   "name": "Steve Horne",
+   "chamber": "house",
+   "district": "81",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/horne.xml"
+  },
+  {
+   "name": "Gregory Elliott",
+   "chamber": "house",
+   "district": "82",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/elliott.xml"
+  },
+  {
+   "name": "Billy Adam Calvert",
+   "chamber": "house",
+   "district": "83",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/calvert.xml"
+  },
+  {
+   "name": "Troy Smith",
+   "chamber": "house",
+   "district": "84",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/smith.xml"
+  },
+  {
+   "name": "Jeffery Harness",
+   "chamber": "house",
+   "district": "85",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/harness.xml"
+  },
+  {
+   "name": "Shane Barnett",
+   "chamber": "house",
+   "district": "86",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/barnett.xml"
+  },
+  {
+   "name": "Bubba Tubb",
+   "chamber": "house",
+   "district": "87",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/tubb.xml"
+  },
+  {
+   "name": "Chuck Blackwell",
+   "chamber": "house",
+   "district": "88",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/blackwell.xml"
+  },
+  {
+   "name": "Donnie Scoggin",
+   "chamber": "house",
+   "district": "89",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/scoggin.xml"
+  },
+  {
+   "name": "Noah Sanford",
+   "chamber": "house",
+   "district": "90",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/sanford.xml"
+  },
+  {
+   "name": "Bob Evans",
+   "chamber": "house",
+   "district": "91",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/evans_%2891st%29.xml"
+  },
+  {
+   "name": "Becky Currie",
+   "chamber": "house",
+   "district": "92",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/currie.xml"
+  },
+  {
+   "name": "Timmy Ladner",
+   "chamber": "house",
+   "district": "93",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/ladner.xml"
+  },
+  {
+   "name": "Robert Johnson",
+   "chamber": "house",
+   "district": "94",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/johnson.xml"
+  },
+  {
+   "name": "Jay McKnight",
+   "chamber": "house",
+   "district": "95",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/mcknight.xml"
+  },
+  {
+   "name": "Angela Cockerham",
+   "chamber": "house",
+   "district": "96",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/cockerham.xml"
+  },
+  {
+   "name": "Sam Mims",
+   "chamber": "house",
+   "district": "97",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/mims.xml"
+  },
+  {
+   "name": "Daryl Porter",
+   "chamber": "house",
+   "district": "98",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/porter.xml"
+  },
+  {
+   "name": "Bill Pigott",
+   "chamber": "house",
+   "district": "99",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/pigott.xml"
+  },
+  {
+   "name": "Ken Morgan",
+   "chamber": "house",
+   "district": "100",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/morgan.xml"
+  },
+  {
+   "name": "Kent McCarty",
+   "chamber": "house",
+   "district": "101",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/mccarty.xml"
+  },
+  {
+   "name": "Missy McGee",
+   "chamber": "house",
+   "district": "102",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/mcgee.xml"
+  },
+  {
+   "name": "Percy Watson",
+   "chamber": "house",
+   "district": "103",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/watson.xml"
+  },
+  {
+   "name": "Larry Byrd",
+   "chamber": "house",
+   "district": "104",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/byrd.xml"
+  },
+  {
+   "name": "Elliot Burch",
+   "chamber": "house",
+   "district": "105",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/burch.xml"
+  },
+  {
+   "name": "Jansen Owen",
+   "chamber": "house",
+   "district": "106",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/owen.xml"
+  },
+  {
+   "name": "Steve Lott",
+   "chamber": "house",
+   "district": "107",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/lott.xml"
+  },
+  {
+   "name": "Stacey Hobgood-Wilkes",
+   "chamber": "house",
+   "district": "108",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/hobgood-wilkes.xml"
+  },
+  {
+   "name": "Manly Barton",
+   "chamber": "house",
+   "district": "109",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/barton.xml"
+  },
+  {
+   "name": "Jeramey Anderson",
+   "chamber": "house",
+   "district": "110",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/anderson.xml"
+  },
+  {
+   "name": "Jimmy Fondren",
+   "chamber": "house",
+   "district": "111",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/fondren.xml"
+  },
+  {
+   "name": "John Read",
+   "chamber": "house",
+   "district": "112",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/read.xml"
+  },
+  {
+   "name": "Hank Zuber",
+   "chamber": "house",
+   "district": "113",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/zuber.xml"
+  },
+  {
+   "name": "Jeff Guice",
+   "chamber": "house",
+   "district": "114",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/guice.xml"
+  },
+  {
+   "name": "Zack Grady",
+   "chamber": "house",
+   "district": "115",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/grady.xml"
+  },
+  {
+   "name": "Casey Eure",
+   "chamber": "house",
+   "district": "116",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/eure.xml"
+  },
+  {
+   "name": "Kevin Felsher",
+   "chamber": "house",
+   "district": "117",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/felsher.xml"
+  },
+  {
+   "name": "Greg Haney",
+   "chamber": "house",
+   "district": "118",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/haney.xml"
+  },
+  {
+   "name": "Jeffrey Hulum",
+   "chamber": "house",
+   "district": "119",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/hulum.xml"
+  },
+  {
+   "name": "Richard Bennett",
+   "chamber": "house",
+   "district": "120",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/bennett.xml"
+  },
+  {
+   "name": "Carolyn Crawford",
+   "chamber": "house",
+   "district": "121",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/crawford.xml"
+  },
+  {
+   "name": "Brent Anderson",
+   "chamber": "house",
+   "district": "122",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/anderson_(122nd).xml"
+  },
+  {
+   "name": "Michael McLendon",
+   "chamber": "senate",
+   "district": "1",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/senate/mclendon.xml"
+  },
+  {
+   "name": "Theresa Gillespie Isom",
+   "chamber": "senate",
+   "district": "2",
+   "district_id": null,
+   "official_page": null
+  },
+  {
+   "name": "Kathy Chism",
+   "chamber": "senate",
+   "district": "3",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/senate/chism.xml"
+  },
+  {
+   "name": "Rita Parks",
+   "chamber": "senate",
+   "district": "4",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/senate/parks.xml"
+  },
+  {
+   "name": "Daniel Sparks",
+   "chamber": "senate",
+   "district": "5",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/senate/sparks.xml"
+  },
+  {
+   "name": "Chad McMahan",
+   "chamber": "senate",
+   "district": "6",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/senate/mcmahan.xml"
+  },
+  {
+   "name": "Hob Bryan",
+   "chamber": "senate",
+   "district": "7",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/senate/bryan.xml"
+  },
+  {
+   "name": "Ben Suber",
+   "chamber": "senate",
+   "district": "8",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/senate/suber.xml"
+  },
+  {
+   "name": "Nicole Boyd",
+   "chamber": "senate",
+   "district": "9",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/senate/boyd.xml"
+  },
+  {
+   "name": "Neil Whaley",
+   "chamber": "senate",
+   "district": "10",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/senate/whaley.xml"
+  },
+  {
+   "name": "Reginald Jackson",
+   "chamber": "senate",
+   "district": "11",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/senate/jackson.xml"
+  },
+  {
+   "name": "Derrick Simmons",
+   "chamber": "senate",
+   "district": "12",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/senate/simmons_(12th).xml"
+  },
+  {
+   "name": "Sarita Simmons",
+   "chamber": "senate",
+   "district": "13",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/senate/simmons_(13th).xml"
+  },
+  {
+   "name": "Lydia Chassaniol",
+   "chamber": "senate",
+   "district": "14",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/senate/chassaniol.xml"
+  },
+  {
+   "name": "Bart Williams",
+   "chamber": "senate",
+   "district": "15",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/senate/williams.xml"
+  },
+  {
+   "name": "Angela Turner-Ford",
+   "chamber": "senate",
+   "district": "16",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/senate/turner-ford.xml"
+  },
+  {
+   "name": "Chuck Younger",
+   "chamber": "senate",
+   "district": "17",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/senate/younger.xml"
+  },
+  {
+   "name": "Lane Taylor",
+   "chamber": "senate",
+   "district": "18",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/senate/taylor.xml"
+  },
+  {
+   "name": "Kevin Blackwell",
+   "chamber": "senate",
+   "district": "19",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/senate/blackwell.xml"
+  },
+  {
+   "name": "Josh Harkins",
+   "chamber": "senate",
+   "district": "20",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/senate/harkins.xml"
+  },
+  {
+   "name": "Bradford Blackmon",
+   "chamber": "senate",
+   "district": "21",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/senate/blackmon.xml"
+  },
+  {
+   "name": "Joseph Thomas",
+   "chamber": "senate",
+   "district": "22",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/senate/thomas.xml"
+  },
+  {
+   "name": "Briggs Hopson",
+   "chamber": "senate",
+   "district": "23",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/senate/hopson.xml"
+  },
+  {
+   "name": "Justin Pope",
+   "chamber": "senate",
+   "district": "24",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/senate/pope.xml"
+  },
+  {
+   "name": "Walter Michel",
+   "chamber": "senate",
+   "district": "25",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/senate/michel.xml"
+  },
+  {
+   "name": "Kamesha Mumford",
+   "chamber": "senate",
+   "district": "26",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/senate/mumford.xml"
+  },
+  {
+   "name": "Hillman Frazier",
+   "chamber": "senate",
+   "district": "27",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/senate/frazier.xml"
+  },
+  {
+   "name": "Sollie Norwood",
+   "chamber": "senate",
+   "district": "28",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/senate/norwood.xml"
+  },
+  {
+   "name": "David Blount",
+   "chamber": "senate",
+   "district": "29",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/senate/blount.xml"
+  },
+  {
+   "name": "Dean Kirby",
+   "chamber": "senate",
+   "district": "30",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/senate/Kirby.xml"
+  },
+  {
+   "name": "Tyler McCaughn",
+   "chamber": "senate",
+   "district": "31",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/senate/mccaughn.xml"
+  },
+  {
+   "name": "Rod Hickman",
+   "chamber": "senate",
+   "district": "32",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/senate/hickman.xml"
+  },
+  {
+   "name": "Jeff Tate",
+   "chamber": "senate",
+   "district": "33",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/senate/tate.xml"
+  },
+  {
+   "name": "Andy Berry",
+   "chamber": "senate",
+   "district": "35",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/senate/berry.xml"
+  },
+  {
+   "name": "Brian Rhodes",
+   "chamber": "senate",
+   "district": "36",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/senate/rhodes.xml"
+  },
+  {
+   "name": "Albert Butler",
+   "chamber": "senate",
+   "district": "37",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/senate/butler.xml"
+  },
+  {
+   "name": "Gary Brumfield",
+   "chamber": "senate",
+   "district": "38",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/senate/brumfield.xml"
+  },
+  {
+   "name": "Jason Barrett",
+   "chamber": "senate",
+   "district": "39",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/senate/barrett.xml"
+  },
+  {
+   "name": "Angela Hill",
+   "chamber": "senate",
+   "district": "40",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/senate/hill.xml"
+  },
+  {
+   "name": "Joey Fillingane",
+   "chamber": "senate",
+   "district": "41",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/senate/fillingane.xml"
+  },
+  {
+   "name": "Don Hartness",
+   "chamber": "senate",
+   "district": "42",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/senate/hartness.xml"
+  },
+  {
+   "name": "Dennis DeBar",
+   "chamber": "senate",
+   "district": "43",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/senate/debar.xml"
+  },
+  {
+   "name": "Chris Johnson",
+   "chamber": "senate",
+   "district": "44",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/johnson_(87th).xml"
+  },
+  {
+   "name": "Johnny DuPree",
+   "chamber": "senate",
+   "district": "45",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/senate/dupree.xml"
+  },
+  {
+   "name": "Philman Ladner",
+   "chamber": "senate",
+   "district": "46",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/senate/ladner.xml"
+  },
+  {
+   "name": "Mike Seymour",
+   "chamber": "senate",
+   "district": "47",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/senate/seymour.xml"
+  },
+  {
+   "name": "Mike Thompson",
+   "chamber": "senate",
+   "district": "48",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/senate/thompson.xml"
+  },
+  {
+   "name": "Joel Carter",
+   "chamber": "senate",
+   "district": "49",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/senate/carter.xml"
+  },
+  {
+   "name": "Scott DeLano",
+   "chamber": "senate",
+   "district": "50",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/house/delano.xml"
+  },
+  {
+   "name": "Jeremy England",
+   "chamber": "senate",
+   "district": "51",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/senate/england.xml"
+  },
+  {
+   "name": "Brice Wiggins",
+   "chamber": "senate",
+   "district": "52",
+   "district_id": null,
+   "official_page": "https://billstatus.ls.state.ms.us/members/senate/wiggins.xml"
+  }
+ ]
+}

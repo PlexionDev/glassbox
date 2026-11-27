@@ -1,0 +1,919 @@
+{
+ "schema_version": 1,
+ "state": "OH",
+ "as_of": "2026-11-26",
+ "source": "Open States people repository (CC0 1.0), github.com/openstates/people",
+ "fields": "name, chamber, district; our district id where a district bundle exists; the member's page on an official site",
+ "members": [
+  {
+   "name": "Dontavius Jarrells",
+   "chamber": "house",
+   "district": "1",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/dontavius-l-jarrells"
+  },
+  {
+   "name": "Latyna Humphrey",
+   "chamber": "house",
+   "district": "2",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/latyna-m-humphrey"
+  },
+  {
+   "name": "Ismail Mohamed",
+   "chamber": "house",
+   "district": "3",
+   "district_id": null,
+   "official_page": "https://www.ohiohouse.gov/members/ismail-mohamed"
+  },
+  {
+   "name": "Beryl Piccolantonio",
+   "chamber": "house",
+   "district": "4",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/members/beryl-brown-piccolantonio"
+  },
+  {
+   "name": "Meredith Lawson‐Rowe",
+   "chamber": "house",
+   "district": "5",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/members/meredith-r-lawson-rowe"
+  },
+  {
+   "name": "Christine Cockley",
+   "chamber": "house",
+   "district": "6",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/members/christine-cockley"
+  },
+  {
+   "name": "Allison Russo",
+   "chamber": "house",
+   "district": "7",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/c-allison-russo"
+  },
+  {
+   "name": "Anita Somani",
+   "chamber": "house",
+   "district": "8",
+   "district_id": null,
+   "official_page": "https://www.ohiohouse.gov/members/anita-somani"
+  },
+  {
+   "name": "Munira Abdullahi",
+   "chamber": "house",
+   "district": "9",
+   "district_id": null,
+   "official_page": "https://www.ohiohouse.gov/members/munira-abdullahi"
+  },
+  {
+   "name": "Mark Sigrist",
+   "chamber": "house",
+   "district": "10",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/members/mark-sigrist"
+  },
+  {
+   "name": "Crystal Lett",
+   "chamber": "house",
+   "district": "11",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/members/crystal-lett"
+  },
+  {
+   "name": "Brian Stewart",
+   "chamber": "house",
+   "district": "12",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/brian-stewart"
+  },
+  {
+   "name": "Tristan Rader",
+   "chamber": "house",
+   "district": "13",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/members/tristan-rader"
+  },
+  {
+   "name": "Sean Brennan",
+   "chamber": "house",
+   "district": "14",
+   "district_id": null,
+   "official_page": "https://www.ohiohouse.gov/members/sean-p-brennan"
+  },
+  {
+   "name": "Chris Glassburn",
+   "chamber": "house",
+   "district": "15",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/members/chris-glassburn"
+  },
+  {
+   "name": "Bride Sweeney",
+   "chamber": "house",
+   "district": "16",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/bride-rose-sweeney"
+  },
+  {
+   "name": "Mike Dovilla",
+   "chamber": "house",
+   "district": "17",
+   "district_id": null,
+   "official_page": "https://www.ohiohouse.gov/members/michael-d-dovilla"
+  },
+  {
+   "name": "Juanita Brent",
+   "chamber": "house",
+   "district": "18",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/juanita-o-brent"
+  },
+  {
+   "name": "Phil Robinson",
+   "chamber": "house",
+   "district": "19",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/phillip-m-robinson-jr"
+  },
+  {
+   "name": "Terrence Upchurch",
+   "chamber": "house",
+   "district": "20",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/terrence-upchurch"
+  },
+  {
+   "name": "Eric Synenberg",
+   "chamber": "house",
+   "district": "21",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/members/eric-synenberg"
+  },
+  {
+   "name": "Darnell Brewer",
+   "chamber": "house",
+   "district": "22",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/members/darnell-t-brewer"
+  },
+  {
+   "name": "Dan Troy",
+   "chamber": "house",
+   "district": "23",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/daniel-p-troy"
+  },
+  {
+   "name": "Dani Isaacsohn",
+   "chamber": "house",
+   "district": "24",
+   "district_id": null,
+   "official_page": "https://www.ohiohouse.gov/members/dani-isaacsohn"
+  },
+  {
+   "name": "Cecil Thomas",
+   "chamber": "house",
+   "district": "25",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/members/cecil-thomas"
+  },
+  {
+   "name": "Ashley Bryant Bailey",
+   "chamber": "house",
+   "district": "26",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/members/ashley-bryant-bailey"
+  },
+  {
+   "name": "Rachel Baker",
+   "chamber": "house",
+   "district": "27",
+   "district_id": null,
+   "official_page": "https://www.ohiohouse.gov/members/rachel-b-baker"
+  },
+  {
+   "name": "Karen Brownlee",
+   "chamber": "house",
+   "district": "28",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/members/karen-brownlee"
+  },
+  {
+   "name": "Cindy Abrams",
+   "chamber": "house",
+   "district": "29",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/cindy-abrams"
+  },
+  {
+   "name": "Mike Odioso",
+   "chamber": "house",
+   "district": "30",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/members/mike-odioso"
+  },
+  {
+   "name": "Bill Roemer",
+   "chamber": "house",
+   "district": "31",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/bill-roemer"
+  },
+  {
+   "name": "Jack Daniels",
+   "chamber": "house",
+   "district": "32",
+   "district_id": null,
+   "official_page": "https://www.ohiohouse.gov/members/jack-k-daniels"
+  },
+  {
+   "name": "Veronica Sims",
+   "chamber": "house",
+   "district": "33",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/members/veronica-r-sims"
+  },
+  {
+   "name": "Derrick Hall",
+   "chamber": "house",
+   "district": "34",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/members/derrick-hall"
+  },
+  {
+   "name": "Steve Demetriou",
+   "chamber": "house",
+   "district": "35",
+   "district_id": null,
+   "official_page": "https://www.ohiohouse.gov/members/steve-demetriou"
+  },
+  {
+   "name": "Andrea White",
+   "chamber": "house",
+   "district": "36",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/andrea-white"
+  },
+  {
+   "name": "Tom Young",
+   "chamber": "house",
+   "district": "37",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/members/tom-young"
+  },
+  {
+   "name": "Desireè Tims",
+   "chamber": "house",
+   "district": "38",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/members/desiree-tims"
+  },
+  {
+   "name": "Phil Plummer",
+   "chamber": "house",
+   "district": "39",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/phil-plummer"
+  },
+  {
+   "name": "Rodney Creech",
+   "chamber": "house",
+   "district": "40",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/members/rodney-creech"
+  },
+  {
+   "name": "Erika White",
+   "chamber": "house",
+   "district": "41",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/members/erika-white"
+  },
+  {
+   "name": "Elgin Rogers",
+   "chamber": "house",
+   "district": "42",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/members/elgin-rogers-jr"
+  },
+  {
+   "name": "Michele Grim",
+   "chamber": "house",
+   "district": "43",
+   "district_id": null,
+   "official_page": "https://www.ohiohouse.gov/members/michele-grim"
+  },
+  {
+   "name": "Josh Williams",
+   "chamber": "house",
+   "district": "44",
+   "district_id": null,
+   "official_page": "https://www.ohiohouse.gov/members/josh-williams"
+  },
+  {
+   "name": "Jennifer Gross",
+   "chamber": "house",
+   "district": "45",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/jennifer-gross"
+  },
+  {
+   "name": "Thomas Hall",
+   "chamber": "house",
+   "district": "46",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/members/thomas-hall"
+  },
+  {
+   "name": "Diane Mullins",
+   "chamber": "house",
+   "district": "47",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/members/diane-mullins"
+  },
+  {
+   "name": "Scott Oelslager",
+   "chamber": "house",
+   "district": "48",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/scott-oelslager"
+  },
+  {
+   "name": "Jim Thomas",
+   "chamber": "house",
+   "district": "49",
+   "district_id": null,
+   "official_page": "https://www.ohiohouse.gov/members/jim-thomas"
+  },
+  {
+   "name": "Matt Kishman",
+   "chamber": "house",
+   "district": "50",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/members/matthew-kishman"
+  },
+  {
+   "name": "Jodi Salvo",
+   "chamber": "house",
+   "district": "51",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/members/jodi-salvo"
+  },
+  {
+   "name": "Gayle Manning",
+   "chamber": "house",
+   "district": "52",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/gayle-manning"
+  },
+  {
+   "name": "Joe Miller",
+   "chamber": "house",
+   "district": "53",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/joseph-a-miller-iii"
+  },
+  {
+   "name": "Kellie Deeter",
+   "chamber": "house",
+   "district": "54",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/members/kellie-deeter"
+  },
+  {
+   "name": "Michelle Teska",
+   "chamber": "house",
+   "district": "55",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/members/michelle-teska"
+  },
+  {
+   "name": "Adam Mathews",
+   "chamber": "house",
+   "district": "56",
+   "district_id": null,
+   "official_page": "https://www.ohiohouse.gov/members/adam-mathews"
+  },
+  {
+   "name": "Jamie Callender",
+   "chamber": "house",
+   "district": "57",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/jamie-callender"
+  },
+  {
+   "name": "Lauren McNally",
+   "chamber": "house",
+   "district": "58",
+   "district_id": null,
+   "official_page": "https://www.ohiohouse.gov/members/lauren-mcnally"
+  },
+  {
+   "name": "Tex Fischer",
+   "chamber": "house",
+   "district": "59",
+   "district_id": null,
+   "official_page": "https://www.ohiohouse.gov/members/tex-fischer"
+  },
+  {
+   "name": "Brian Lorenz",
+   "chamber": "house",
+   "district": "60",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/members/brian-lorenz"
+  },
+  {
+   "name": "Beth Lear",
+   "chamber": "house",
+   "district": "61",
+   "district_id": null,
+   "official_page": "https://www.ohiohouse.gov/members/beth-lear"
+  },
+  {
+   "name": "Jean Schmidt",
+   "chamber": "house",
+   "district": "62",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/jean-schmidt"
+  },
+  {
+   "name": "Adam Bird",
+   "chamber": "house",
+   "district": "63",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/adam-c-bird"
+  },
+  {
+   "name": "Nick Santucci",
+   "chamber": "house",
+   "district": "64",
+   "district_id": null,
+   "official_page": "https://www.ohiohouse.gov/members/nick-santucci"
+  },
+  {
+   "name": "David Thomas",
+   "chamber": "house",
+   "district": "65",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/members/david-thomas"
+  },
+  {
+   "name": "Sean Hutson",
+   "chamber": "house",
+   "district": "66",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/members/sean-hutson"
+  },
+  {
+   "name": "Melanie Miller",
+   "chamber": "house",
+   "district": "67",
+   "district_id": null,
+   "official_page": "https://www.ohiohouse.gov/members/melanie-miller"
+  },
+  {
+   "name": "Thad Claggett",
+   "chamber": "house",
+   "district": "68",
+   "district_id": null,
+   "official_page": "https://www.ohiohouse.gov/members/thaddeus-j-claggett"
+  },
+  {
+   "name": "Kevin Miller",
+   "chamber": "house",
+   "district": "69",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/kevin-d-miller"
+  },
+  {
+   "name": "Brian Lampton",
+   "chamber": "house",
+   "district": "70",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/members/brian-e-lampton"
+  },
+  {
+   "name": "Levi Dean",
+   "chamber": "house",
+   "district": "71",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/members/levi-dean"
+  },
+  {
+   "name": "Heidi Workman",
+   "chamber": "house",
+   "district": "72",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/members/heidi-workman"
+  },
+  {
+   "name": "Jeff LaRe",
+   "chamber": "house",
+   "district": "73",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/jeff-lare"
+  },
+  {
+   "name": "Bernie Willis",
+   "chamber": "house",
+   "district": "74",
+   "district_id": null,
+   "official_page": "https://www.ohiohouse.gov/members/bernard-willis"
+  },
+  {
+   "name": "Haraz Ghanbari",
+   "chamber": "house",
+   "district": "75",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/haraz-n-ghanbari"
+  },
+  {
+   "name": "Marilyn John",
+   "chamber": "house",
+   "district": "76",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/members/marilyn-john"
+  },
+  {
+   "name": "Meredith Craig",
+   "chamber": "house",
+   "district": "77",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/members/meredith-craig"
+  },
+  {
+   "name": "Matt Huffman",
+   "chamber": "house",
+   "district": "78",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/members/matt-huffman"
+  },
+  {
+   "name": "Monica Blasdel",
+   "chamber": "house",
+   "district": "79",
+   "district_id": null,
+   "official_page": "https://www.ohiohouse.gov/members/monica-robb-blasdel"
+  },
+  {
+   "name": "Johnathan Newman",
+   "chamber": "house",
+   "district": "80",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/members/johnathan-newman"
+  },
+  {
+   "name": "Jim Hoops",
+   "chamber": "house",
+   "district": "81",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/james-m-hoops"
+  },
+  {
+   "name": "Roy Klopfenstein",
+   "chamber": "house",
+   "district": "82",
+   "district_id": null,
+   "official_page": "https://www.ohiohouse.gov/members/roy-klopfenstein"
+  },
+  {
+   "name": "Ty Mathews",
+   "chamber": "house",
+   "district": "83",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/members/ty-d-mathews"
+  },
+  {
+   "name": "Angie King",
+   "chamber": "house",
+   "district": "84",
+   "district_id": null,
+   "official_page": "https://www.ohiohouse.gov/members/angela-n-king"
+  },
+  {
+   "name": "Tim Barhorst",
+   "chamber": "house",
+   "district": "85",
+   "district_id": null,
+   "official_page": "https://www.ohiohouse.gov/members/tim-barhorst"
+  },
+  {
+   "name": "Tracy Richardson",
+   "chamber": "house",
+   "district": "86",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/tracy-m-richardson"
+  },
+  {
+   "name": "Riordan McClain",
+   "chamber": "house",
+   "district": "87",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/members/riordan-t-mcclain"
+  },
+  {
+   "name": "Gary Click",
+   "chamber": "house",
+   "district": "88",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/gary-click"
+  },
+  {
+   "name": "Justin Pizzulli",
+   "chamber": "house",
+   "district": "90",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/members/justin-pizzulli"
+  },
+  {
+   "name": "Bob Peterson",
+   "chamber": "house",
+   "district": "91",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/members/bob-peterson"
+  },
+  {
+   "name": "Mark Johnson",
+   "chamber": "house",
+   "district": "92",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/mark-johnson"
+  },
+  {
+   "name": "Jason Stephens",
+   "chamber": "house",
+   "district": "93",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/jason-stephens"
+  },
+  {
+   "name": "Kevin Ritter",
+   "chamber": "house",
+   "district": "94",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/members/kevin-ritter"
+  },
+  {
+   "name": "Ty Moore",
+   "chamber": "house",
+   "district": "95",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/members/ty-moore"
+  },
+  {
+   "name": "Ron Ferguson",
+   "chamber": "house",
+   "district": "96",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/members/ron-ferguson"
+  },
+  {
+   "name": "Adam Holmes",
+   "chamber": "house",
+   "district": "97",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/adam-holmes"
+  },
+  {
+   "name": "Mark Hiner",
+   "chamber": "house",
+   "district": "98",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/members/mark-hiner"
+  },
+  {
+   "name": "Sarah Fowler Arthur",
+   "chamber": "house",
+   "district": "99",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/members/sarah-fowler-arthur"
+  },
+  {
+   "name": "Rob McColley",
+   "chamber": "senate",
+   "district": "1",
+   "district_id": null,
+   "official_page": "https://www.ohiosenate.gov/members/rob-mccolley"
+  },
+  {
+   "name": "Theresa Gavarone",
+   "chamber": "senate",
+   "district": "2",
+   "district_id": null,
+   "official_page": "https://www.ohiosenate.gov/members/theresa-gavarone"
+  },
+  {
+   "name": "Michele Reynolds",
+   "chamber": "senate",
+   "district": "3",
+   "district_id": null,
+   "official_page": "https://www.ohiosenate.gov/members/michele-reynolds"
+  },
+  {
+   "name": "George Lang",
+   "chamber": "senate",
+   "district": "4",
+   "district_id": null,
+   "official_page": "https://www.ohiosenate.gov/members/george-f-lang"
+  },
+  {
+   "name": "Steve Huffman",
+   "chamber": "senate",
+   "district": "5",
+   "district_id": null,
+   "official_page": "https://www.ohiosenate.gov/members/stephen-a-huffman"
+  },
+  {
+   "name": "Willis Blackshear",
+   "chamber": "senate",
+   "district": "6",
+   "district_id": null,
+   "official_page": "https://ohiohouse.gov/members/willis-e-blackshear-jr"
+  },
+  {
+   "name": "Steve Wilson",
+   "chamber": "senate",
+   "district": "7",
+   "district_id": null,
+   "official_page": "https://www.ohiosenate.gov/members/steve-wilson"
+  },
+  {
+   "name": "Bill Blessing",
+   "chamber": "senate",
+   "district": "8",
+   "district_id": null,
+   "official_page": "https://www.ohiosenate.gov/members/louis-w-blessing-iii"
+  },
+  {
+   "name": "Catherine Ingram",
+   "chamber": "senate",
+   "district": "9",
+   "district_id": null,
+   "official_page": "https://www.ohiosenate.gov/members/catherine-d-ingram"
+  },
+  {
+   "name": "Kyle Koehler",
+   "chamber": "senate",
+   "district": "10",
+   "district_id": null,
+   "official_page": "https://ohiosenate.gov/members/kyle-koehler"
+  },
+  {
+   "name": "Paula Hicks-Hudson",
+   "chamber": "senate",
+   "district": "11",
+   "district_id": null,
+   "official_page": "https://ohiosenate.gov/members/paula-hicks-hudson"
+  },
+  {
+   "name": "Susan Manchester",
+   "chamber": "senate",
+   "district": "12",
+   "district_id": null,
+   "official_page": "https://ohiosenate.gov/members/susan-manchester"
+  },
+  {
+   "name": "Terry Johnson",
+   "chamber": "senate",
+   "district": "14",
+   "district_id": null,
+   "official_page": "https://www.ohiosenate.gov/members/terry-johnson"
+  },
+  {
+   "name": "Hearcel Craig",
+   "chamber": "senate",
+   "district": "15",
+   "district_id": null,
+   "official_page": "https://www.ohiosenate.gov/members/hearcel-f-craig"
+  },
+  {
+   "name": "Beth Liston",
+   "chamber": "senate",
+   "district": "16",
+   "district_id": null,
+   "official_page": "https://ohiosenate.gov/members/beth-liston"
+  },
+  {
+   "name": "Shane Wilkin",
+   "chamber": "senate",
+   "district": "17",
+   "district_id": null,
+   "official_page": "https://ohiosenate.gov/members/shane-wilkin"
+  },
+  {
+   "name": "Jerry Cirino",
+   "chamber": "senate",
+   "district": "18",
+   "district_id": null,
+   "official_page": "https://ohiosenate.gov/members/jerry-c-cirino"
+  },
+  {
+   "name": "Andrew Brenner",
+   "chamber": "senate",
+   "district": "19",
+   "district_id": null,
+   "official_page": "https://www.ohiosenate.gov/members/andrew-o-brenner"
+  },
+  {
+   "name": "Tim Schaffer",
+   "chamber": "senate",
+   "district": "20",
+   "district_id": null,
+   "official_page": "https://www.ohiosenate.gov/members/tim-schaffer"
+  },
+  {
+   "name": "Kent Smith",
+   "chamber": "senate",
+   "district": "21",
+   "district_id": null,
+   "official_page": "https://ohiosenate.gov/members/kent-smith"
+  },
+  {
+   "name": "Mark Romanchuk",
+   "chamber": "senate",
+   "district": "22",
+   "district_id": null,
+   "official_page": "https://www.ohiosenate.gov/members/mark-romanchuk"
+  },
+  {
+   "name": "Nickie Antonio",
+   "chamber": "senate",
+   "district": "23",
+   "district_id": null,
+   "official_page": "https://www.ohiosenate.gov/members/nickie-j-antonio"
+  },
+  {
+   "name": "Tom Patton",
+   "chamber": "senate",
+   "district": "24",
+   "district_id": null,
+   "official_page": "https://ohiosenate.gov/members/thomas-f-patton"
+  },
+  {
+   "name": "Bill DeMora",
+   "chamber": "senate",
+   "district": "25",
+   "district_id": null,
+   "official_page": "https://www.ohiosenate.gov/members/william-p-demora"
+  },
+  {
+   "name": "Bill Reineke",
+   "chamber": "senate",
+   "district": "26",
+   "district_id": null,
+   "official_page": "https://www.ohiosenate.gov/members/bill-reineke"
+  },
+  {
+   "name": "Kristina Roegner",
+   "chamber": "senate",
+   "district": "27",
+   "district_id": null,
+   "official_page": "https://www.ohiosenate.gov/members/kristina-d-roegner"
+  },
+  {
+   "name": "Casey Weinstein",
+   "chamber": "senate",
+   "district": "28",
+   "district_id": null,
+   "official_page": "https://ohiosenate.gov/members/casey-weinstein"
+  },
+  {
+   "name": "Jane Timken",
+   "chamber": "senate",
+   "district": "29",
+   "district_id": null,
+   "official_page": "https://www.ohiosenate.gov/members/jane-m-timken"
+  },
+  {
+   "name": "Brian Chavez",
+   "chamber": "senate",
+   "district": "30",
+   "district_id": null,
+   "official_page": "https://www.ohiosenate.gov/members/brian-m-chavez"
+  },
+  {
+   "name": "Al Landis",
+   "chamber": "senate",
+   "district": "31",
+   "district_id": null,
+   "official_page": "https://ohiosenate.gov/members/al-landis"
+  },
+  {
+   "name": "Sandy O'Brien",
+   "chamber": "senate",
+   "district": "32",
+   "district_id": null,
+   "official_page": "https://www.ohiosenate.gov/members/sandra-obrien"
+  },
+  {
+   "name": "Al Cutrona",
+   "chamber": "senate",
+   "district": "33",
+   "district_id": null,
+   "official_page": "https://www.ohiohouse.gov/members/al-cutrona"
+  }
+ ]
+}

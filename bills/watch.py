@@ -469,6 +469,127 @@ FETCH = {
 }
 
 
+# --------------------------------------------------------------------------- Open States API v3 (keyed; off by default)
+# Terms read 2026-11-26 (docs/DATA_PROVENANCE.md, "Bill watch"): no copyright claimed over the data, no attribution
+# required, no stated restriction on redistributing derived lists; the key goes in the X-API-KEY header (never in a URL).
+# The pages read state no rate limit, so the watch keeps its own: one request every OS_GAP_S seconds (under ten a
+# minute) and at most OS_RUN_CAP requests a run. A session too large for one run is read over several runs (its paging
+# progress is kept with the raw records under data/raw, git-ignored); until a state's session is read in full, that
+# state keeps its official channel. Used only with --keyed and a key (bills/keys.py).
+OS_API = "https://v3.openstates.org"
+OS_GAP_S = 7.0
+OS_RUN_CAP = 450
+OS_PER_PAGE = 20
+OS_JURISDICTION = {a: f"ocd-jurisdiction/country:us/state:{a}/government" for a in STATES}
+OS_RAW = RAW / "openstates"
+
+
+class OsBudget:
+    def __init__(self, cap: int = OS_RUN_CAP):
+        self.left = cap
+
+
+def os_get(path: str, params: dict, key, budget: OsBudget, transport=None) -> tuple[dict | None, dict]:
+    """One Open States request with the key in its header. transport(url, headers) -> bytes stands in for the guarded
+    open_url in tests. The row recorded holds the URL (no key in it) and, on failure, a redacted reason."""
+    from urllib.parse import urlencode
+    from bills.keys import redact
+    url = f"{OS_API}{path}?{urlencode(params, doseq=True)}"
+    row = {"url": url, "accessed_utc": now_utc()}
+    if budget.left <= 0:
+        return None, row | {"verdict": "not read", "reason": "this run's request cap is used"}
+    budget.left -= 1
+    try:
+        if transport is not None:
+            body = transport(url, key.header())
+        else:
+            from pipeline import bandwidth, release_archive
+            from pipeline.http import open_url
+            with bandwidth.source(SOURCE), open_url(url, timeout=60, extra_headers=key.header()) as r:
+                body = r.read()
+            release_archive.on_fetch(url, body, SOURCE)
+            time.sleep(OS_GAP_S)
+        row |= {"verdict": "read", "bytes": len(body), "sha256": hashlib.sha256(body).hexdigest()}
+        return json.loads(body), row
+    except Exception as e:  # a refusal, an HTTP error (401, 429): recorded redacted, never retried around
+        return None, row | {"verdict": "refused or error", "reason": redact(f"{type(e).__name__}: {str(e)[:300]}")}
+
+
+def parse_openstates(bills: list[dict]) -> list[dict]:
+    """Every bill (not resolution) in Open States API v3 bill records, in the watch's record shape."""
+    out = []
+    for b in bills:
+        ident = re.sub(r"\s+", " ", b.get("identifier") or "").strip()
+        if "bill" not in (b.get("classification") or []):
+            continue
+        org = (b.get("from_organization") or {}).get("classification")
+        prime = next((sp.get("name") for sp in b.get("sponsorships") or [] if sp.get("primary")), None)
+        acts = sorted(b.get("actions") or [], key=lambda a: (a.get("date") or "", a.get("order") or 0))
+        kinds = {c for a in acts for c in (a.get("classification") or [])}
+        src = next((x.get("url") for x in b.get("sources") or [] if (x.get("url") or "").startswith("https://")), None)
+        ver = next((l.get("url") for v in reversed(b.get("versions") or []) for l in v.get("links") or [] if (l.get("url") or "").startswith("https://")), None)
+        out.append({
+            "id": re.sub(r"[^a-z0-9]", "", ident.lower()), "number": ident, "session_year": b.get("session"),
+            "title": re.sub(r"\s+", " ", b.get("title") or "").strip(), "plain_title": None,
+            "sponsor": prime, "chamber": {"upper": "Senate", "lower": "House"}.get(org, "Legislature"),
+            "last_action": b.get("latest_action_description"), "last_action_date": (b.get("latest_action_date") or "")[:10] or None,
+            "last_action_chamber": None, "printers_numbers": [],
+            "final": "enacted" if kinds & {"became-law", "executive-signature"} else "vetoed" if "executive-veto" in kinds else None,
+            "subjects": list(b.get("subject") or []), "url": src or b.get("openstates_url"), "record_updated": b.get("updated_at"),
+            "text_url": ver,
+        })
+    return out
+
+
+def fetch_openstates(abbr: str, key, budget: OsBudget, transport=None, raw_dir: Path | None = None) -> tuple[list[dict] | None, dict, str | None]:
+    """A state's current session from Open States, paged over as many runs as its size needs; then kept current with
+    updated_since. Returns records only once the session has been read in full."""
+    raw_dir = raw_dir or OS_RAW
+    jid = OS_JURISDICTION[abbr]
+    access: dict = {"channel": "Open States API v3", "reads": []}
+    j, row = os_get(f"/jurisdictions/{jid}", {"include": "legislative_sessions"}, key, budget, transport)
+    access["reads"].append(row)
+    if j is None:
+        return None, access, row.get("reason")
+    sessions = sorted(j.get("legislative_sessions") or [], key=lambda x: (x.get("start_date") or "", x.get("identifier") or ""))
+    if not sessions:
+        return None, access, "Open States lists no session"
+    sess = sessions[-1]["identifier"]
+    access["session"] = sess
+    store_p = raw_dir / abbr / f"{re.sub(r'[^A-Za-z0-9_-]', '_', sess)}.json"
+    store = json.loads(store_p.read_text()) if store_p.exists() else {"session": sess, "complete": False, "next_page": 1, "updated_through": None, "bills": {}}
+    started = now_utc()
+    base = {"jurisdiction": jid, "session": sess, "include": ["sponsorships", "actions", "sources", "versions"], "per_page": OS_PER_PAGE, "sort": "updated_desc"}
+    if store["complete"]:
+        base["updated_since"] = store["updated_through"]
+        page = 1
+    else:
+        page = store["next_page"]
+    finished = False
+    while True:
+        d, row = os_get("/bills", base | {"page": page}, key, budget, transport)
+        access["reads"].append(row)
+        if d is None:
+            break
+        for b in d.get("results") or []:
+            store["bills"][b["id"]] = b
+        maxp = (d.get("pagination") or {}).get("max_page") or page
+        if page >= maxp:
+            finished = True
+            break
+        page += 1
+    if finished:
+        store["complete"], store["next_page"], store["updated_through"] = True, 1, started
+    elif not store["complete"]:
+        store["next_page"] = page
+    store_p.parent.mkdir(parents=True, exist_ok=True)
+    store_p.write_text(json.dumps(store))
+    access["progress"] = {"complete": store["complete"], "bills": len(store["bills"]), "next_page": store["next_page"]}
+    if not store["complete"]:
+        return None, access, "Open States session not yet read in full (continues next run)"
+    return parse_openstates(list(store["bills"].values())), access, None
+
+
 def load_watch(abbr: str) -> dict | None:
     p = WATCH / f"{abbr}.json"
     return json.loads(p.read_text()) if p.exists() else None
@@ -478,13 +599,30 @@ def write_json(p: Path, d: dict) -> None:
     p.write_text(json.dumps(d, indent=1, ensure_ascii=False) + "\n")
 
 
-def run(states: list[str]) -> None:
+def run(states: list[str], keyed: bool = False) -> None:
+    """keyed: try Open States first for every state (needs a key, bills/keys.py); a state Open States cannot give in
+    full keeps its official channel (LegiScan is not used: its robots files refuse the guard)."""
     rule = load_rule()
     enc = encoded_bills()
+    os_key = None
+    if keyed:
+        from bills.keys import get_key
+        os_key = get_key("openstates")
+        print("Open States key:", "found" if os_key else "none (official channels only)", flush=True)
+    budget = OsBudget()
     for abbr in states:
         previous = load_watch(abbr)
         checked = now_utc()
-        records, access, refusal = FETCH[abbr](rule)
+        records = None
+        if os_key is not None:
+            records, access, refusal = fetch_openstates(abbr, os_key, budget)
+            os_access = access
+        if records is None:
+            records, access, refusal = FETCH[abbr](rule)
+            if os_key is not None:
+                access["open_states"] = os_access
+        else:
+            access["channel"] = "Open States API v3"
         if records is None:
             w = hand_watch(abbr, checked, access, refusal or "not read", previous)
         else:
@@ -591,13 +729,30 @@ def check() -> list[str]:
     return bad
 
 
+def offline() -> None:
+    """No network and no key: the committed watch files stand, each state labelled with its check date."""
+    for abbr in STATES:
+        w = load_watch(abbr)
+        if w is None:
+            print(f"{abbr}: no watch file", flush=True)
+        else:
+            print(f"{abbr}: saved check of {w['check_date']} ({w['verdict']})", flush=True)
+    write_json(APP_FILE, app_file())
+    print("wrote", APP_FILE.relative_to(ROOT), "from the saved watch files")
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("cmd", choices=["run", "app", "check"])
     ap.add_argument("--state", action="append", choices=STATES)
+    ap.add_argument("--offline", action="store_true", help="no network, no key: rebuild from the committed watch files")
+    ap.add_argument("--keyed", action="store_true", help="try Open States first (needs a key); off unless asked")
     a = ap.parse_args(argv)
     if a.cmd == "run":
-        run(a.state or STATES)
+        if a.offline:
+            offline()
+        else:
+            run(a.state or STATES, keyed=a.keyed)
         return 0
     if a.cmd == "app":
         write_json(APP_FILE, app_file())

@@ -344,3 +344,6 @@ html { scroll-padding-top: 150px; }
 .upl-part { border-top: 1px solid var(--hero-line); margin-top: 10px; padding-top: 6px; }
 .stk-picks { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14px; }
 .stk-item, .stk-combined, .stk-outside { border-top: 1px solid var(--hero-line); margin-top: 8px; padding-top: 6px; }
+.dm-list { list-style: none; padding: 0; margin: 4px 0; display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.dm-item { display: flex; align-items: center; gap: 8px; }
+.dm-avatar { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 999px; background: var(--hero-cobalt-soft); color: var(--hero-ink); font-size: 12px; font-weight: 600; flex: none; }

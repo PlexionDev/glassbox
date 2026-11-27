@@ -82,3 +82,26 @@ local cron entry that runs `cd <repo> && make bill-watch`.
 code, the Pennsylvania statutes a bill amends) and when each session ends. Every listed bill records which terms
 matched, so a staffer can check any listing by hand. Changing the rule changes its SHA-256, and
 `python -m bills.watch check` (run by the tests) then asks for a fresh `make bill-watch`.
+
+## Keys (optional)
+
+Nothing here needs a key: `make test`, the app and `make bill-watch OFFLINE=1` run on the saved watch files
+(`bills/watch/*.json`), and each state on screen shows the date of its saved check. With a free Open States API key,
+`make bill-watch KEYED=1` reads every state's current session through Open States first (Indiana and Oklahoma
+included, whose own sites refuse the project's access rules); a state Open States cannot give in full that day keeps
+its official channel. Open States states no rate limit on the pages read, so the watch keeps its own: one request every
+seven seconds and at most 450 a run; a large session is read over several daily runs.
+
+How a judge gets a key: sign up at open.pluralpolicy.com, then request an API key from the account page (free). A
+LegiScan key (legiscan.com, free tier) can be stored the same way, but the watch does not use LegiScan: its site
+answers the project's robots check with HTTP 403, which the access rules treat as final.
+
+Two ways to give Glassbox a key:
+
+1. **macOS Keychain** (preferred): `security add-generic-password -s glassbox-openstates -a "$USER" -w` (it prompts
+   for the key, so the key is not left in your shell history). Use `glassbox-legiscan` for LegiScan.
+2. **Environment variable**: `OPENSTATES_API_KEY` (or `LEGISCAN_API_KEY`) in the shell that runs `make`.
+
+Glassbox reads the Keychain first, then the environment. It never prints, logs or saves a key, never puts it in a web
+address, and sends it only as the request header the service documents (`bills/keys.py`; tested in
+`tests/python/test_bill_keys.py`).

@@ -1,0 +1,88 @@
+"""Bill and member channels by state (D-442): which official channel the bill watch may use in each state, and why not.
+
+What:   survey (network: robots files only) reads, through pipeline/source_access.py, the robots rules of each state
+        legislature host whose terms the law corpus already reviewed (pipeline/law/sources.json, generic adapters;
+        pipeline/law/jurisdictions.json), and writes bills/watch/state_channels.json: per state, the bills channel
+        (built, allowed with no adapter yet, or refused with the reason), the members channel (the Open States people
+        repository, CC0, for every state; bills/members.py), and whether terms are recorded. States the law survey
+        refused keep that recorded reason and are not asked again (a refusal is final); California and Texas keep the
+        results of the 2026-11-26 bulk-channel check. No bill data is read here.
+        build (no network) rewrites the file from the last survey's robots rows (kept in the file itself).
+Why:    Paul's ruling (2026-11-26): use every state's official channel whose robots and terms allow automated use, and
+        log each state's result.
+Usage:  uv run python -m bills.state_channels survey
+"""
+
+from __future__ import annotations
+
+import datetime as dt
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "bills" / "watch" / "state_channels.json"
+BUILT = {
+    "PA": "palegis.us Bill History data (ZIP of XML) and printed texts",
+    "NH": "gc.nh.gov dynamic data files",
+    "KS": "kslegislature.gov read-only API",
+}
+BULK_CHECK = {  # the 2026-11-26 bulk-channel check (docs/DATA_PROVENANCE.md, "Bill watch"); final, not asked again
+    "CA": "downloads.leginfo.legislature.ca.gov has no terms page and leginfo.legislature.ca.gov refuses its robots file (HTTP 403): terms not established",
+    "TX": "ftp.legis.state.tx.us gives no https answer the guard accepts",
+    "IN": "iga.in.gov robots rules are an HTML page; its API needs a key",
+    "OK": "www.oklegislature.gov certificate not verifiable by the guard; no terms basis recorded",
+}
+
+
+def survey() -> dict:
+    from pipeline import source_access
+    J = json.loads((ROOT / "pipeline/law/jurisdictions.json").read_text())["jurisdictions"]
+    S = {s["id"]: s for s in json.loads((ROOT / "pipeline/law/sources.json").read_text())["sources"]}
+    rows = {}
+    for j in J:
+        st, row = j["abbr"], {"name": j["name"]}
+        row["members_channel"] = "Open States people repository (CC0 1.0), bills/members.py"
+        src = S.get(j.get("source") or "")
+        if st in BUILT:
+            row |= {"bills_channel": BUILT[st], "status": "built", "terms_recorded": True}
+        elif st in BULK_CHECK:
+            row |= {"bills_channel": None, "status": "refused", "reason": BULK_CHECK[st], "terms_recorded": False}
+        elif j["adapter"] == "limited":
+            why = j["limited"]["reason"]
+            # a refusal of the legislature host (robots, certificate, AI-agent rule, HTTP 403, terms) is final; a reason
+            # about the statute text only (published by script, by a vendor, no stable address) says nothing of bills
+            host_refused = any(k in why for k in ("robots", "TLS", "certificate", "AI-agent", "403", "terms unclear", "access refused"))
+            row |= {"bills_channel": None, "status": "refused" if host_refused else "not established",
+                    "reason": why if host_refused else f"the law survey's reason concerns statute text only ({why[:160]}); the bills host is not yet surveyed",
+                    "reason_checked": j["limited"].get("evidence"), "terms_recorded": False}
+        elif src:
+            host = src["hosts"][0]
+            try:
+                ok = source_access.robots_allows(f"https://{host}/")
+                verdict = "robots read" + ("" if ok else "; root disallowed for the project User-Agent")
+            except Exception as e:  # RobotsUnavailable (network or certificate) is not final; the next survey asks again
+                ok, verdict = False, f"refused: {type(e).__name__}: {str(e)[:200]}"
+            row |= {"host": host, "robots": verdict, "robots_checked": dt.date.today().isoformat(),
+                    "terms": {"url": src.get("terms_url"), "checked": src.get("terms_checked"), "summary": src.get("terms_summary")},
+                    "terms_recorded": bool(src.get("terms_checked")),
+                    "bills_channel": None,
+                    "status": "allowed, no adapter yet" if ok else "refused",
+                    **({} if ok else {"reason": verdict})}
+        else:
+            row |= {"bills_channel": None, "status": "not surveyed", "terms_recorded": False}
+        rows[st] = row
+    return {"schema_version": 1, "what": "Bill and member channels by state (bills/state_channels.py, D-442)",
+            "surveyed": dt.date.today().isoformat(), "states": rows}
+
+
+def main(argv: list[str] | None = None) -> int:
+    d = survey()
+    OUT.write_text(json.dumps(d, indent=1, ensure_ascii=False) + "\n")
+    for st, r in d["states"].items():
+        print(f"{st}: {r['status']}" + (f" ({r.get('reason', '')[:90]})" if r["status"] == "refused" else ""))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

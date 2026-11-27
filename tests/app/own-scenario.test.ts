@@ -13,6 +13,7 @@ import { ADJUSTED_LABEL, AUTO_LABEL, AUTO_NOTE, MAX_QUOTE_WORDS, REVIEWED_LABEL,
 import { stackView } from "../../app/lib/stack.ts";
 import type { CombosFile } from "../../app/lib/combos.ts";
 import { plainDeep } from "../../app/lib/workspace.ts";
+import { MEMBERS_SOURCE, initials, membersFor, type MembersFile } from "../../app/lib/members.ts";
 import { parse } from "yaml";
 
 const ROOT = join(import.meta.dirname, "..", "..");
@@ -200,4 +201,15 @@ test("combine bills: encoded pairs from the combined-bills file, narrowed where 
   assert.equal(own.items.length, 2);
   for (const it of [...two.items, ...own.items]) { screenClean("stack", it.label); screenClean("stack", it.note); screenClean("stack", it.figure?.note); }
   screenClean("outside", own.outside!.reason);
+});
+
+test("district members: names for the district in scope, allowed fields only, plain on screen", () => {
+  const pa = plainDeep(J(join(PUB, "members", "pa.json"))) as MembersFile;
+  const h = membersFor(pa, "house", "021");
+  assert.equal(h.length, 1);
+  assert.equal(membersFor(pa, "senate", "001").length, 1);
+  assert.deepEqual(membersFor(pa, "house", null), []);
+  assert.equal(initials("Mary Jo Daley Jr."), "MD");
+  screenClean("members source", MEMBERS_SOURCE);
+  for (const m of pa.members) { screenClean(`member ${m.name}`, m.name ?? ""); assert.deepEqual(Object.keys(m).sort(), ["chamber", "district", "district_id", "name", "official_page"]); }
 });

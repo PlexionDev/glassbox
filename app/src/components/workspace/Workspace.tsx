@@ -56,6 +56,7 @@ import { parseBillWatch, billTitle, type BillWatchFile } from "../../../lib/bill
 import { OwnScenario } from "../OwnScenario.tsx";
 import { BillUpload, type MappedBill } from "../BillUpload.tsx";
 import { ScenarioStack } from "../ScenarioStack.tsx";
+import { DistrictMembers, useMembers } from "../DistrictMembers.tsx";
 import { mappedLabel } from "../../../lib/billMapper.ts";
 import { useCombos } from "../CombinedPanel.tsx";
 import { ownQuery, parseOwn, type OwnState } from "../../../lib/ownScenario.ts";
@@ -108,6 +109,8 @@ export function Workspace() {
   // D-442: the bill watch (bills/watch.py) for the Policy picker; if it fails to load, the picker shows no watch line
   const [watch, setWatch] = useState<BillWatchFile | null>(null);
   const combos = useCombos("pa");
+  const [membersState, setMembersState] = useState<string>("PA");
+  const members = useMembers(membersState);
   useEffect(() => {
     const r = fetchReader(`${BASE}bundles/pa`);
     const fail = (e: unknown) => setErr(String(e));
@@ -133,6 +136,7 @@ export function Workspace() {
   const [own, setOwn] = useState<OwnState | null>(() => parseOwn(window.location.search));
   const [mapped, setMapped] = useState<MappedBill | null>(null);
   const st = rawView.state as StateAbbr;
+  useEffect(() => setMembersState(st), [st]);
   const [level, setLevel] = useState<MapLevel>(() => readLevel(st, rawView.geo.kind));
   const [measure, setMeasure] = useState<Measure>(readMeasure);
   const [nationalPick, setNationalPick] = useState<string | null>(null);
@@ -372,6 +376,11 @@ export function Workspace() {
         {st === "PA" && view.policy !== "current" && <EncodedBillStatus watch={watch} state={st} bill={view.policy} />}
         <BillWatchList watch={watch} state={st} f={st === "PA" ? lv : null} geo={view.geo} areaName={name} />
       </div>
+      {(view.geo.kind === "house" || view.geo.kind === "senate") && (
+        <div className="ws-scope-line" data-members-line="1">
+          <DistrictMembers f={members?.state === st ? members : null} chamber={view.geo.kind} districtId={view.geo.id} districtName={name} />
+        </div>
+      )}
       {!known && <p className="ws-scope-line" role="status">The address named an area that is not in {st === "PA" ? "Pennsylvania" : "New Hampshire"}'s list ({rawView.geo.kind} {rawView.geo.id}); showing the whole state.</p>}
       <p className="ws-scope-line" aria-live="polite">Scope: <strong>{name}</strong>{view.geo.kind === "state" ? "" : ` (${kindLabel.one})`}. Every panel below reads this area's figures.{view.geo.kind !== "state" && <> <button type="button" className="ws-linkish" onClick={() => scopeTo({ kind: "state", id: null })}>Back to the whole state</button></>}
         {yours && <> <strong className="ws-yours-flag" data-yours="true">Your assumptions are on.</strong> <button type="button" className="ws-linkish" onClick={reset} data-reset="scope">Back to official</button></>}</p>
