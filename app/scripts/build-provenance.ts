@@ -15,6 +15,8 @@
  *         current assumptions/*.yaml;
  *       - for the bundles that are not run results (the permit history, the observed small-building counts), the registry
  *         sources their own records name (data/raw/<source id>/ in their file lists and source lines);
+ *       - for runs whose files are not committed (each over the 5 MB limit), the run file's own path, SHA-256 and
+ *         reproduce block from validation/app_run_records.json (app/scripts/build-run-records.ts);
  *       - the model version (tag, commit, model code) from validation/regeneration_record.json.
  *       Text is copied with dashes turned to words and planning references removed, as every bundle builder does.
  *       A field missing in a record is left out here, and the sources view shows "not recorded" for it.
@@ -129,6 +131,22 @@ export function buildProvenance(): ProvenanceFile {
   bundleRuns["bundles/hero.json"] = Object.fromEntries(Object.entries(hero.runs).map(([k, r]) => [k, r.run_id]));
   for (const r of Object.values(hero.runs)) if (runs[r.run_id] && !runs[r.run_id]!.sha256) runs[r.run_id]!.sha256 = r.sha256;
 
+  // the app's run files' own reproduce blocks, committed in validation/app_run_records.json (the files are over the
+  // 5 MB limit): they fill each run's file path, command, model code and data versions where a bundle left them out
+  const recs = existsSync(join(ROOT, "validation/app_run_records.json"))
+    ? (J("validation/app_run_records.json") as { runs: { run_id: string; path: string; sha256: string; reproduce: RawRun }[] }).runs : [];
+  for (const rec of recs) {
+    const cur = runs[rec.run_id];
+    if (!cur) continue;
+    cur.file ??= rec.path;
+    cur.sha256 ??= rec.sha256;
+    cur.command ??= str(rec.reproduce.command);
+    cur.model ??= str(rec.reproduce.model_code_sha256);
+    cur.assumptions ??= rec.reproduce.assumptions_versions;
+    cur.data_mode ??= str(rec.reproduce.data_mode);
+    if (!cur.data.length && rec.reproduce.data_versions?.length) cur.data = rec.reproduce.data_versions.map(dataIndex);
+  }
+
   // the assumption rows the answer bundles show (their sensitivity panels), with each parameter's own source and
   // citation from assumptions/*.yaml (the current files; the rows' values stay the bundles')
   const wanted = new Set<string>();
@@ -170,6 +188,12 @@ export function buildProvenance(): ProvenanceFile {
     for (const id of Object.keys(sources)) if (new RegExp(`\\b${id}\\b`).test(text)) named.add(id);
   }
   for (const id of Object.keys(sources)) if (!named.has(id)) delete sources[id];
+
+  // parameters whose own record says they are pooled from other places (assumptions/borrowed_from.json; each listed
+  // only when its YAML source or citation says so, checked by tests/app/provenance.test.ts)
+  const bf = existsSync(join(ROOT, "assumptions/borrowed_from.json"))
+    ? (J("assumptions/borrowed_from.json") as { parameters: Record<string, { borrowed_from: string }> }).parameters : {};
+  for (const [id, x] of Object.entries(bf)) if (assumptions[id]) assumptions[id]!.borrowed_from = x.borrowed_from;
 
   const doc: ProvenanceFile = {
     schema_version: "1",

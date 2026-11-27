@@ -5,7 +5,8 @@
 // and names a gap only where recordGaps() lists it; that raw JSON is shown only behind the closed "Raw data" toggle;
 // the citation's format; and that no code, dash or banned word reaches the view's text.
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import YAML from "yaml";
 import { join } from "node:path";
 import { test } from "node:test";
 import { buildProvenance } from "../../app/scripts/build-provenance.ts";
@@ -194,4 +195,42 @@ test("the gaps list names each missing record once, and the components wire the 
   const builder = readFileSync(join(ROOT, "app", "scripts", "build-provenance.ts"), "utf8");
   for (const s of ["locked_test_set", "sealed_county_years", "retrocasts", "fresh_adu", "data/asof", "partc_parcels", "sealed-cases", "permit-private"]) assert.ok(!builder.includes(s), s);
   assert.ok(readdirSync(PUB).includes("provenance.json"));
+});
+
+// ---------------------------------------------------------------- the gaps filled at the source (coordinator follow-up)
+test("the app's run records: each committed reproduce block belongs to a file whose SHA-256 its bundle records", async () => {
+  const { buildRunRecords, wantedRuns, RUN_RECORDS } = await import("../../app/scripts/build-run-records.ts");
+  const rec = J<import("../../app/scripts/build-run-records.ts").RunRecordFile>(join(ROOT, RUN_RECORDS));
+  const wanted = wantedRuns();
+  for (const r of rec.runs) {
+    const hashes = wanted.filter((w) => w.run_id === r.run_id).map((w) => w.sha256);
+    assert.ok(hashes.includes(r.sha256), `${r.run_id}: SHA-256 ${r.sha256} is not the one its bundle records`);
+    assert.ok(r.bytes > 5 * 1024 * 1024, `${r.run_id}: a file under 5 MB could be committed itself`);
+    assert.ok(r.reproduce.command && r.reproduce.model_code_sha256, `${r.run_id}: command and model code`);
+  }
+  assert.deepEqual([...new Set(wanted.map((w) => w.run_id))].sort(), [...rec.runs.map((r) => r.run_id), ...rec.not_found.map((r) => r.run_id)].sort(), "every run a bundle names is recorded or listed as not found");
+  // where the run files are present, the record is exactly what they hold
+  if (rec.runs.every((r) => existsSync(join(ROOT, r.path)))) assert.deepEqual(buildRunRecords(), rec, "node app/scripts/build-run-records.ts");
+});
+
+test("borrowed_from: listed only where the parameter's own source or citation says it is pooled from other places", () => {
+  const bf = J<{ parameters: Record<string, { file: string; borrowed_from: string; quote: string }> }>(join(ROOT, "assumptions", "borrowed_from.json"));
+  assert.ok(Object.keys(bf.parameters).length > 0);
+  for (const [id, x] of Object.entries(bf.parameters)) {
+    const y = YAML.parse(readFileSync(join(ROOT, x.file), "utf8")) as { parameters: { id: string; source?: string; citation?: string }[] };
+    const prm = y.parameters.find((q) => q.id === id);
+    assert.ok(prm, `${id}: not in ${x.file}`);
+    const text = `${prm.source ?? ""} ${prm.citation ?? ""}`;
+    assert.ok(text.includes(x.quote), `${id}: its record does not say "${x.quote}"`);
+    assert.match(x.quote, /pool/i, `${id}: the quoted words must say it is pooled`);
+    if (P.assumptions[id]) assert.equal(P.assumptions[id]!.borrowed_from, x.borrowed_from);
+  }
+});
+
+test("the two unregistered sources stay listed as gaps with the reason they could not be filled here", () => {
+  for (const id of ["fed_h15_treasury", "census_bps_place_national"]) {
+    assert.ok(!P.sources[id], `${id} is registered now: drop this test's gap check`);
+    assert.match(GAPS, new RegExp(`^${id}: .*vintage_register`, "m"), id);
+  }
+  assert.doesNotMatch(GAPS, /no command recorded|no data versions|no committed run file path/);
 });

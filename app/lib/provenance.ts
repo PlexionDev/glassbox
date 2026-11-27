@@ -27,7 +27,7 @@ export const NOT_RECORDED = "not recorded";
 export interface RegistrySource { dataset?: string; publisher?: string; table?: string; vintage?: string; accessed?: string; licence?: string; url?: string; terms_url?: string }
 export interface DataVersionRecord { source: string; vintage?: string; fetched?: string; sha256?: string }
 export interface RunRecord { label: string; file?: string; sha256?: string; command?: string; model?: string; assumptions?: string[]; data_mode?: string; data: number[] }
-export interface AssumptionRecord { file: string; units?: string; source?: string; citation?: string; evidence?: string }
+export interface AssumptionRecord { file: string; units?: string; source?: string; citation?: string; evidence?: string; borrowed_from?: string }
 export interface ProvenanceFile {
   schema_version: string;
   about: string;
@@ -396,9 +396,9 @@ export function assumptionInput(a: AssumptionRow, fmt: (v: number) => string, re
   return {
     name: plainCodes(a.label),
     value: `range ${fmt(a.low_value)} to ${fmt(a.high_value)}${units}; across that range the median moves from ${Math.round(a.result_at_low).toLocaleString("en-US")} to ${Math.round(a.result_at_high).toLocaleString("en-US")} homes`,
-    kind: kindOfEvidence(a.evidence),
+    kind: rec?.borrowed_from ? "borrowed" : kindOfEvidence(a.evidence),
     source: null,
-    note: src.length ? `${src.join(". ")}${rec ? ` (${rec.file})` : ""}` : NOT_RECORDED,
+    note: rec?.borrowed_from ? `Borrowed from ${plainCodes(plainText(rec.borrowed_from))}. ${src.join(". ")}${rec ? ` (${rec.file})` : ""}` : src.length ? `${src.join(". ")}${rec ? ` (${rec.file})` : ""}` : NOT_RECORDED,
   };
 }
 
@@ -515,10 +515,10 @@ export function recordGaps(p: ProvenanceFile): string[] {
   for (const r of Object.values(p.runs)) for (const i of r.data) used.add(p.data[i]!.source);
   for (const id of [...used].sort()) {
     const s = p.sources[id];
-    if (!s) { out.push(`${id}: read by the published runs but not in the source registry (pipeline/sources.yaml)`); continue; }
+    if (!s) { out.push(`${id}: read by the published runs but not in the source registry (pipeline/sources.yaml) (not filled here: a new registry entry needs validation/vintage_register.json rebuilt by tools/vintage_register.py, which reads sealed retrocast records)`); continue; }
     for (const [k, w] of fields) if (!s[k]) out.push(`${id}: no ${w} in pipeline/sources.yaml`);
   }
-  for (const [k, ids] of Object.entries(p.bundle_sources ?? {})) for (const id of ids) if (!p.sources[id]) out.push(`${id}: named by ${k} but not in the source registry (pipeline/sources.yaml)`);
+  for (const [k, ids] of Object.entries(p.bundle_sources ?? {})) for (const id of ids) if (!p.sources[id]) out.push(`${id}: named by ${k} but not in the source registry (pipeline/sources.yaml) (not filled here: a new registry entry needs validation/vintage_register.json rebuilt by tools/vintage_register.py, which reads sealed retrocast records)`);
   const noSha = new Set<string>(), noFetch = new Set<string>();
   for (const d of p.data) { if (!d.sha256) noSha.add(d.source); if (!d.fetched) noFetch.add(d.source); }
   for (const id of [...noSha].sort()) out.push(`${id}: some runs record no table SHA-256 for it`);
@@ -530,7 +530,7 @@ export function recordGaps(p: ProvenanceFile): string[] {
   const noSha256 = Object.entries(p.runs).filter(([, r]) => !r.sha256).map(([id]) => id);
   if (noSha256.length) out.push(`runs ${noSha256.join(", ")}: no run-file SHA-256 recorded`);
   const uncommitted = Object.entries(p.runs).filter(([, r]) => r.file?.startsWith("outputs/")).map(([id]) => id);
-  if (uncommitted.length) out.push(`runs ${uncommitted.join(", ")}: run file under outputs/ (git-ignored, not committed); only the run block copied into the bundle is committed`);
+  if (uncommitted.length) out.push(`runs ${uncommitted.join(", ")}: run file under outputs/ is not committed: each is over the Rules Gate's 5 MB file limit; its path, SHA-256 and reproduce block are committed in validation/app_run_records.json, and the command rebuilds it`);
   const noData = Object.entries(p.runs).filter(([, r]) => !r.data.length).map(([id]) => id);
   if (noData.length) out.push(`runs ${noData.join(", ")}: no data versions in any committed record`);
   out.push("every run: no run date recorded in the run file (the view shows the latest data fetch date instead)");
