@@ -20,11 +20,11 @@
   "verdicts": "labels only: no registered verdict, score or output changes"
  },
  "summary": {
-  "inputs_registered": 616,
+  "inputs_registered": 618,
   "inputs_used_by_tests": 396,
   "used_dated": 396,
   "used_undated": 0,
-  "registered_dated": 616,
+  "registered_dated": 618,
   "registered_undated": 0,
   "origins_and_cases": 60,
   "relabelled": 60,
@@ -9744,6 +9744,17 @@
    "release_date": "2026-10-14",
    "release_basis": "value set in this repository (last_reviewed); its citation names 2022 but gives no URL"
   },
+  "param:adu_attached_lot_uptake_ratio": {
+   "id": "param:adu_attached_lot_uptake_ratio",
+   "kind": "parameter",
+   "file": "assumptions/version6/adu_bill_lots.yaml",
+   "evidence_grade": "judgment",
+   "url": null,
+   "set_in_repository": "2026-11-26",
+   "archive": "assumptions/version6/adu_bill_lots.yaml (git history)",
+   "release_date": "2026-11-26",
+   "release_basis": "value set in this repository (last_reviewed); judgment or no dated source"
+  },
   "param:adu_construction_months": {
    "id": "param:adu_construction_months",
    "kind": "parameter",
@@ -9766,6 +9777,17 @@
    "cited_year_without_url": 2021,
    "release_date": "2026-10-16",
    "release_basis": "value set in this repository (last_reviewed); its citation names 2021 but gives no URL"
+  },
+  "param:adu_house_cap_town_share": {
+   "id": "param:adu_house_cap_town_share",
+   "kind": "parameter",
+   "file": "assumptions/version6/adu_bill_lots.yaml",
+   "evidence_grade": "derived",
+   "url": null,
+   "set_in_repository": "2026-11-26",
+   "archive": "assumptions/version6/adu_bill_lots.yaml (git history)",
+   "release_date": "2026-11-26",
+   "release_basis": "value set in this repository (last_reviewed); judgment or no dated source"
   },
   "param:adu_min_size_sqft": {
    "id": "param:adu_min_size_sqft",

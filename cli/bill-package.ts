@@ -44,7 +44,8 @@ interface EconInput {
   middle: ScenarioResult & { tierFirstYearDraws?: Float64Array[][] };
   parking: ScenarioResult;
   tod?: ScenarioResult;
-  adu?: { parts: { name: string; r: ScenarioResult & { ledgerInputs?: AduLedgerInputs[] } }[]; all: ScenarioResult };
+  /** `attached` (D-440): the ADU homes on attached one-family lots, a second ledger missing middle does not share. */
+  adu?: { parts: { name: string; r: ScenarioResult & { ledgerInputs?: AduLedgerInputs[] } }[]; all: ScenarioResult; attached?: ScenarioResult };
   clock?: ScenarioResult;
 }
 
@@ -128,6 +129,7 @@ export class LedgerDump {
     });
     if (x.adu) {
       cy("adu_all", x.adu.all);
+      if (x.adu.attached) cy("adu_attached", x.adu.attached);
       for (const p of x.adu.parts) {
         const L = p.r.ledgerInputs;
         if (!L) throw new Error(`ledger dump: ADU part ${p.name} has no ledger inputs`);
@@ -253,6 +255,8 @@ export function ledgerPackage(c: Econ, adu: Dump | undefined, mm: Dump | undefin
       // the lots both levers may use (overlapping lots): every cell whose attributes satisfy an ADU type and missing middle
       if (adu && mm) overlapLots[i]![d] = cells.filter((cl) => actions.some((a) => !a.lever.startsWith("mm") && a.requires.every((q) => cl.attrs.includes(q))) && ["room_mm", "sf_only", "reach_mm"].every((q) => cl.attrs.includes(q))).reduce((t, cl) => t + cl.lots, 0);
     }
+    // D-440: ADUs on attached one-family lots (their own ledger; missing middle builds on detached lots only) add as they are.
+    if (adu && adu.has(c, `adu_attached/${i}/0`)) for (let t = 0; t < Y; t++) { const a = adu.e(c, `adu_attached/${i}/${t}`); for (let d = 0; d < D; d++) outA![i]![t]![d]! += a[d]!; }
   }
   return { ...(outA ? { adu: outA } : {}), ...(outM ? { mm: outM } : {}), overlapLots };
 }

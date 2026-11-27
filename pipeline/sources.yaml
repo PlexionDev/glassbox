@@ -2003,7 +2003,7 @@ sources:
       Generalized boundaries; edge block groups can be misclassified.
 
   - id: parta_ahs_puf
-    name: American Housing Survey national public use files 2015, 2017, 2019, 2021 and 2023 (flat CSV), the HOA flag for owner-occupied single-family detached homes
+    name: American Housing Survey national public use files 2015, 2017, 2019, 2021 and 2023 (flat CSV), the HOA flag for owner-occupied single-family detached homes; floor area, basement, garage and lot size of one-family homes for the ADU bills (D-440)
     publisher: U.S. Census Bureau and U.S. Department of Housing and Urban Development
     parta_only: true
     url: https://www2.census.gov/programs-surveys/ahs/
@@ -2019,10 +2019,18 @@ sources:
       registration's "fee above zero"; the flag's meaning is read from the variable name and its 1/2 coding, not yet
       confirmed against the AHS codebook; HOAAMT and CONDO are not used) by
       geography (Philadelphia and Pittsburgh metros, Middle Atlantic division by metro status) and year-built band,
-      pooled over the five files; individual records are never stored or committed.
+      pooled over the five files; individual records are never stored or committed. D-440 (pipeline/adu_lot_stock.py):
+      occupied one-family homes (BLD 02 detached, 03 attached) in the Middle Atlantic division, by geography
+      (Philadelphia metro, other metro, not metro; a geography with fewer than 100 homes of a kind takes the other-metro
+      shares), weighted shares of the UNITSIZE floor-area bands, a basement (FOUNDTYPE 1 or 2), a garage or carport
+      (GARAGE 1) and a lot of 1/8 acre or more (LOTSIZE 2 to 7), pooled over the five files with replicate standard
+      errors; codes read from the AHS 2023 value labels package (www2.census.gov, through the source guard). Written to
+      assumptions/adu_lot_stock.json, shares only.
     limitations: >-
       Survey sample; the national PUF identifies only large metros (Philadelphia, not Pittsburgh), so Pittsburgh-area
       counties take the Middle Atlantic division share; deed restrictions outside associations are not asked about.
+      Floor area is reported in bands, so shares below a size are linear within a band; garage includes carports; the
+      division pools New York and New Jersey with Pennsylvania.
 
   - id: parta_pa_farmland_easements
     name: PA Conserved Land, farmland preservation easements (statewide polygons); NOT USED (D-319)

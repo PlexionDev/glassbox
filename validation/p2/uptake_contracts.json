@@ -185,6 +185,24 @@
    ]
   },
   {
+   "id": "adu_attached_lot_uptake_ratio",
+   "where": "assumptions/version6/adu_bill_lots.yaml (read only with --adu-attached-lots; D-440, E-199)",
+   "scenario": "ADU bills on attached one-family lots (HB 2186)",
+   "numerator": "ADUs on attached one-family lots where a type is possible (judgment: no open permit records separate them)",
+   "denominator": "ADUs on detached lots where the same type is possible, at the California-fitted level",
+   "exposure_period": "the five-year horizon",
+   "unit": "ratio",
+   "legal_scope": "bills that reach any lot with a residential building (HB 2186)",
+   "activity": "gross (scales the gross level, before substitution)",
+   "applied_as": "multiplies the transfer factor, so the uptake level, on the attached lot pool only (cli/adu-lots.ts, cli/run.ts)",
+   "mismatches": [
+    {
+     "text": "Unit: a judgment ratio with no measured numerator; the attached-lot results move almost one for one with it (stated in the parameter).",
+     "tag": "disclosure only (no number changes)"
+    }
+   ]
+  },
+  {
    "id": "adu_uptake_home_value_elasticity",
    "where": "assumptions/scenarios.yaml (and the ADU tuning overlays)",
    "scenario": "ADU",

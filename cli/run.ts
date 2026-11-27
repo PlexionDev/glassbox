@@ -39,6 +39,7 @@ import type { Grid } from "./district-split-e181.ts";
 import { impliedResponse as feeResponse } from "./fee-response.ts";
 import { noticeFor, suppressTerminal } from "./no-inspection.ts";
 import { freshWithoutAdu, noAduStamp } from "./fresh-no-adu.ts";
+import { ADU_SIZE_CAPS, attachedLotShares, capBindsShare, conversionHazardParams, sizeCapKeep, withLotShares, type AttachedLotShares, type HomeStock } from "./adu-lots.ts"; // D-440 (E-199)
 import { HAZARD_TABLES, loadHazardProfiles, missingHazardTables, unknownProfile, type ProfileMap } from "./hazard-profiles.ts";
 import {
   alignCounties,
@@ -202,6 +203,7 @@ import {
   type FeePool,
   aduTypesOnOneLedger,
   checkAduLedgerOnRealInputs,
+  type AduLedgerInputs,
   lotsWithRoom,
   homesPerProject,
   // F5 levers (D-387)
@@ -390,6 +392,14 @@ const { values } = parseArgs({ options: {
   // benchmark plus the ADU-types variant summed draw by draw per county and year (the headline of a bill that allows every
   // ADU type, HB 2186 and SB 1346), and its increment under each economy. Reporting only: no other output changes.
   "adu-headline": { type: "string" },
+  // ADU bills on attached one-family lots (D-440, E-199; off unless given; needs --adu-headline all_types): "on" adds
+  // rowhouse and twin lots (ACS B25024 one-unit attached) as a second lot pool with the ADU types possible on them
+  // (model/src/aduLots.ts); a bill that reaches only single-family detached lots (SB 1346) leaves it off. Pennsylvania only.
+  "adu-attached-lots": { type: "string" },
+  // The size limit an ADU bill lets a municipality tie to the house (D-440, E-199; off unless given; needs
+  // --adu-headline all_types): hb2186 (half the house or 850 sq ft, basement and attic floors exempt) or sb1346 (half the
+  // house or 1,250 sq ft). Parameters in assumptions/version6/adu_bill_lots.yaml, read only with this flag or the one above.
+  "adu-size-cap": { type: "string" },
   // Single-stair buildings (P1 lever 4, E-086, D-122; off unless given): mt_sb213, nh_sb282, co_hb1273, tn_sb2834,
   // tx_sb2835 or id_h706 (statute register variants; small apartment buildings). Its parameters are in
   // assumptions/levers/single_stair.yaml, read only with this flag. Adds a single_stair_scenario block; no other output changes.
@@ -490,6 +500,8 @@ const LR_PARAMS = "assumptions/reporting/long_range.yaml"; // long-range context
 const SLK_PARAMS = "assumptions/reporting/stress_lockin.yaml"; // D-165 high lock-in stress scenario: read only with --stress-lockin
 const FMR_CROSSCHECK = "validation/w6/hud_fmr_county.json"; // HUD FMR at county internal points (cross-check only)
 const ACL_PARAMS = "assumptions/levers/approval_clocks.yaml"; // P1 lever 3 (E-080): read only with --approval-clock
+const ADU_LOTS_PARAMS = "assumptions/version6/adu_bill_lots.yaml"; // D-440 (E-199): read only with --adu-attached-lots or --adu-size-cap
+const ADU_LOT_STOCK = "assumptions/adu_lot_stock.json"; // D-440 (E-199): AHS floor area and attached-home shares (pipeline/adu_lot_stock.py)
 const SST_PARAMS = "assumptions/levers/single_stair.yaml"; // P1 lever 4 (E-086): read only with --single-stair
 const OPT_PARAMS = "assumptions/levers/opt_out.yaml"; // D-388 opt_out: read only with --opt-out
 const LF_PARAMS = "assumptions/levers/lot_fit.yaml"; // D-382 setbacks and max_stories: read only away from official
@@ -1084,6 +1096,19 @@ async function main(): Promise<void> {
   const ACL = values["approval-clock"] as ApprovalClockVariant | undefined;
   const ADU_ALL = values["adu-headline"] === "all_types";
   if (values["adu-headline"] && !ADU_ALL) throw new Error(`--adu-headline ${values["adu-headline"]}: the only value is all_types`);
+  // D-440 (E-199): attached one-family lots and the house-size limit, on the all-ADU-types headline only.
+  const ADU_ATTACHED = values["adu-attached-lots"] === "on";
+  if (values["adu-attached-lots"] && !ADU_ATTACHED) throw new Error(`--adu-attached-lots ${values["adu-attached-lots"]}: the only value is on`);
+  const ADU_CAP = values["adu-size-cap"] as keyof typeof ADU_SIZE_CAPS | undefined;
+  if (ADU_CAP && !(ADU_CAP in ADU_SIZE_CAPS)) throw new Error(`--adu-size-cap ${ADU_CAP}: use ${Object.keys(ADU_SIZE_CAPS).join(" or ")}`);
+  if ((ADU_ATTACHED || ADU_CAP) && !ADU_ALL) throw new Error("--adu-attached-lots and --adu-size-cap act on the all-ADU-types headline: add --adu-headline all_types");
+  if ((ADU_ATTACHED || ADU_CAP) && stateFips !== "42") throw new Error("--adu-attached-lots and --adu-size-cap: the home shares (assumptions/adu_lot_stock.json) cover Pennsylvania's counties only");
+  const aduLotsFile = ADU_ATTACHED || ADU_CAP ? (() => {
+    const f = parseYaml(readFileSync(ADU_LOTS_PARAMS, "utf8")) as AssumptionFile;
+    const errors = validateAssumptions(f, ADU_LOTS_PARAMS);
+    if (errors.length) throw new Error(errors.join("\n"));
+    return f;
+  })() : undefined;
   const aclFile = ACL ? (() => {
     const f = parseYaml(readFileSync(ACL_PARAMS, "utf8")) as AssumptionFile;
     const errors = validateAssumptions(f, ACL_PARAMS);
@@ -1098,7 +1123,7 @@ async function main(): Promise<void> {
     if (errors.length) throw new Error(errors.join("\n"));
     return f;
   })() : undefined;
-  const known = (id: string) => [...files, ...(cbrFile ? [cbrFile] : []), ...(lscFile ? [lscFile] : []), ...(aclFile ? [aclFile] : []), ...(sstFile ? [sstFile] : []), ...(mhlFile ? [mhlFile] : []), ...(ocFile ? [ocFile] : [])].some((f) => f.parameters.some((q) => q.id === id));
+  const known = (id: string) => [...files, ...(aduLotsFile ? [aduLotsFile] : []), ...(cbrFile ? [cbrFile] : []), ...(lscFile ? [lscFile] : []), ...(aclFile ? [aclFile] : []), ...(sstFile ? [sstFile] : []), ...(mhlFile ? [mhlFile] : []), ...(ocFile ? [ocFile] : [])].some((f) => f.parameters.some((q) => q.id === id));
   // P1 lever 5 (E-087): the same pattern.
   const MHL = values.manufactured as ManufacturedVariant | undefined;
   const mhlFile = MHL ? (() => {
@@ -1953,6 +1978,14 @@ async function main(): Promise<void> {
   // cached by the parameters it actually read, so pinning a midrise parameter never recomputes ADU hazards; reference
   // add-ons (California weighted, Portland, the TOD anchor) are computed once per draw, not once per county and draw.
   type HazardPart = "adu" | "middle" | "midrise" | "own";
+  const aduConversionMult = new Map<string, Float64Array>(); // D-440: per county, set with the ADU part
+  /** D-440: county contexts whose ADU hazard multiplier is the conversion one (garage and interior conversions). */
+  const withConversionHazard = (cs: CountyContext[]): CountyContext[] => cs.map((c) => {
+    if (!c.hazard) return c;
+    const m = aduConversionMult.get(c.geoid);
+    if (!m) throw new Error(`county ${c.geoid}: no conversion hazard multiplier (D-440)`);
+    return { ...c, hazard: { ...c.hazard, costMultiplier: { ...c.hazard.costMultiplier, adu: m } } };
+  });
   const partCache = new Map<HazardPart, { D: number; ids: string[]; key: Float64Array[] }>();
   const ensureHazards = (p: Draws, D: number, part: HazardPart) => {
     const c0 = partCache.get(part);
@@ -1966,9 +1999,14 @@ async function main(): Promise<void> {
     const profileOf = (geoid: string) => hazardProfiles.get(geoid) ?? unknownProfile(geoid);
     if (part === "adu") {
       const ref = perDraw((d) => caWeighted((h) => hazardAddOns(h, "adu", tp, d).total));
+      // D-440 (E-199): garage and interior conversions build no new structure or roof: no wind, seismic or snow add-on,
+      // here or at the California reference (cli/adu-lots.ts conversionHazardParams).
+      const convP = conversionHazardParams(tp);
+      const refConv = perDraw((d) => caWeighted((h) => hazardAddOns(h, "adu", convP, d).total));
       for (const c of contexts) {
         const h = profileOf(c.geoid);
         c.hazard!.costMultiplier.adu = perDraw((d) => hazardCostMultiplier(hazardAddOns(h, "adu", tp, d).total, ref[d]!, tp, d));
+        aduConversionMult.set(c.geoid, perDraw((d) => hazardCostMultiplier(hazardAddOns(h, "adu", convP, d).total, refConv[d]!, tp, d)));
         c.hazard!.insurancePerHome.adu = perDraw((d) => extraInsurancePerHome(h, "adu", tp, d).total);
       }
       aduRef.insurancePerHome = perDraw((d) => caWeighted((h) => extraInsurancePerHome(h, "adu", tp, d).total));
@@ -2507,29 +2545,103 @@ async function main(): Promise<void> {
   // ADU other-types variant (D-076, E-053): garage conversions, interior conversions or junior ADUs, attached additions,
   // each with its own size, cost, rent, eligible-lot share and share of California's permits. Never part of the benchmark.
   const TYPE_NAMES = { garage: "garage_conversion", interior: "interior_conversion_or_junior_adu", attached: "attached_addition" } as const;
-  const runTypes = (env: ScenEnv | undefined) => {
+  // D-440 (E-199): attached one-family lots (rowhouses and twins) as a second lot pool, and the house-size limit.
+  // Home shares from the AHS (assumptions/adu_lot_stock.json), by the county's AHS geography; a geography whose sample has
+  // fewer than LOT_STOCK_MIN_N homes of a kind (or none: the national files carry no Pittsburgh metro) takes the
+  // division's other-metro shares.
+  type LotStockFile = { floor_area_bands_sqft: [number, number][]; county_geography_pa: Record<string, string>;
+    geographies: Record<string, Partial<Record<"detached" | "attached", { floor_area_band_shares: number[]; floor_area_n: number; basement: { share: number }; garage: { share: number }; lot_ge_eighth_acre: { share: number } }>>> };
+  type AttachedPool = { counties: CountyContext[]; shares: { interior: Float64Array; garage: Float64Array; room: number }[]; uptakeFactor: Float64Array; homes: number[];
+    /** The transfer factor per uptake type and draw times the attached-lot uptake ratio (the ratio enters as a factor on uptake). */
+    transfer: (q: Draws) => Record<string, Float64Array> };
+  const LOT_STOCK_MIN_N = 100;
+  const lotStock = ADU_ATTACHED || ADU_CAP ? JSON.parse(readFileSync(ADU_LOT_STOCK, "utf8")) as LotStockFile : undefined;
+  const aduLotsDraws = aduLotsFile ? applyPins(drawParameters([aduLotsFile], aduLotsFile.parameters.map((q) => q.id), draws, seed)) : undefined;
+  const lotStockGeo = (geoid: string, kind: "detached" | "attached"): string => {
+    const g = lotStock!.county_geography_pa[geoid];
+    if (!g) throw new Error(`${ADU_LOT_STOCK}: no AHS geography for county ${geoid}`);
+    const row = lotStock!.geographies[g]?.[kind];
+    return row && row.floor_area_n >= LOT_STOCK_MIN_N ? g : "div_metro";
+  };
+  const stockOf = (geoid: string, kind: "detached" | "attached"): HomeStock => {
+    const r = lotStock!.geographies[lotStockGeo(geoid, kind)]![kind]!;
+    return { bandsSqft: lotStock!.floor_area_bands_sqft, bandShares: r.floor_area_band_shares, basement: r.basement.share, garage: r.garage.share, lotGeEighthAcre: r.lot_ge_eighth_acre.share };
+  };
+  let attachedPoolMemo: AttachedPool | undefined;
+  /** Built after the detached ADU run (the county contexts then carry their hazard multipliers, shared by reference). */
+  const attachedPool = (): AttachedPool => {
+    if (attachedPoolMemo) return attachedPoolMemo;
+    const elI = get(params, "adu_types_eligible_interior"), elG = get(params, "adu_types_eligible_garage");
+    const base = aduCounties();
+    const homes = base.map((c) => { const a = acs.get(c.geoid)?.units_1_attached; if (a == null) throw new Error(`--adu-attached-lots: no ACS one-unit attached count for ${c.geoid}`); return a; });
+    const shares = base.map((c) => {
+      const at = stockOf(c.geoid, "attached"), dt = stockOf(c.geoid, "detached");
+      const per = Array.from({ length: draws }, (_, d): AttachedLotShares => attachedLotShares(at, dt, elI[d]!, elG[d]!));
+      return { interior: Float64Array.from(per, (x) => x.interior), garage: Float64Array.from(per, (x) => x.garage), room: per[0]!.room };
+    });
+    const counties = base.map((c, i) => ({ ...c, eligibleLotsDraws: new Float64Array(draws).fill(homes[i]!), roomShareDraws: new Float64Array(draws).fill(shares[i]!.room) }));
+    const ratio = get(aduLotsDraws!, "adu_attached_lot_uptake_ratio");
+    const transfer = (q: Draws) => {
+      const byType = transferByTypeFor(q), flat = byType ? undefined : get(q, "adu_transfer_factor_outside_ca");
+      const types = [...new Set(aduCalibration.map((o) => o.uptakeType ?? o.densityClass))].filter((t): t is string => !!t);
+      return Object.fromEntries(types.map((t) => [t, Float64Array.from({ length: draws }, (_, d) => (byType ? byType[t]![d]! : flat![d]!) * ratio[d]!)]));
+    };
+    if (stateFips === REFERENCE_FIPS) throw new Error("--adu-attached-lots: the uptake ratio enters through the out-of-state transfer factor, so not in the calibration state");
+    return (attachedPoolMemo = { counties, shares, uptakeFactor: ratio, homes, transfer });
+  };
+  /** The detached ADU on attached lots of 1/8 acre or more: the benchmark's mechanics on the attached pool. */
+  const runAttachedDetached = (env: ScenEnv | undefined, pool: AttachedPool) => {
+    const q = env ? env.credit(params) : params, t10 = env?.treasuryForProjects ?? treasuryForProjects;
+    return withEnv(env, () => runAduBenchmark({ counties: pool.counties, reference: aduRef, treasury10y: t10, years, draws, params: q, ...f5Adu(q, draws, t10), minSqft: v(bench, "adu_min_size_sqft"),
+      currentLaw: aduLaw(q), localLaw: localAduLaw(q), calibration: aduCalibration, outsideCalibrationState: stateFips !== REFERENCE_FIPS,
+      calibrationCredit: aduCredit(params, draws, env), priorRate: usePrior ? { urban: get(q, priorIds.urban), "not urban": get(q, priorIds["not urban"]) } : undefined,
+      calibrationShare: detachedShareFor(q), seed, captureLedgerInputs: true, transferByType: pool.transfer(q) }));
+  };
+  const runAttached = (env: ScenEnv | undefined) => { const pool = attachedPool(); return { det: runAttachedDetached(env, pool), types: runTypes(env, pool) }; };
+  // The size limit (model/src/aduLots.ts): each type's share of lots × (1 − share of towns tying the cap to the house ×
+  // share of houses on which the cap may rule out the priced unit); on the shared ledgers only, never the benchmark.
+  const TYPE_KEY: Record<string, keyof typeof TYPE_NAMES> = Object.fromEntries(Object.entries(TYPE_NAMES).map(([k, n]) => [n, k as keyof typeof TYPE_NAMES]));
+  const unitSqft = (name: string, d: number) => (name === "detached" ? v(bench, "adu_min_size_sqft") : get(params, `adu_types_sqft_${TYPE_KEY[name]!}`)[d]!);
+  const capParts = (parts: { name: string; r: { ledgerInputs?: AduLedgerInputs[] } }[], kind: "detached" | "attached", cap: typeof ADU_CAP | null = ADU_CAP) => parts.map((p) => {
+    const inputs = p.r.ledgerInputs!;
+    if (!cap) return { name: p.name, inputs };
+    const rule = ADU_SIZE_CAPS[cap], town = get(aduLotsDraws!, "adu_house_cap_town_share");
+    return { name: p.name, inputs: inputs.map((L, i) => {
+      const st = stockOf(contexts[i]!.geoid, kind);
+      return { ...L, lotShare: Float64Array.from(L.lotShare, (x, d) => x * sizeCapKeep(capBindsShare(st, unitSqft(p.name, d), rule, p.name), town[d]!)) };
+    }) };
+  });
+  const runTypes = (env: ScenEnv | undefined, pool?: AttachedPool) => {
     const typesParams = env ? env.credit(params) : params; // E-135: the same mechanism as the benchmark, so the same stress
     return withEnv(env, () => (Object.keys(TYPE_NAMES) as (keyof typeof TYPE_NAMES)[]).map((k) => runAduBenchmark({
-      counties: aduCounties(), reference: aduRef, treasury10y: env?.treasuryForProjects ?? treasuryForProjects, years, draws, params: typesParams, ...f5Adu(typesParams, draws, env?.treasuryForProjects ?? treasuryForProjects), minSqft: v(bench, "adu_min_size_sqft"), currentLaw: aduLaw(typesParams), localLaw: localAduLaw(typesParams),
+      counties: k === "attached" ? (pool ? pool.counties : aduCounties()) : withConversionHazard(pool ? pool.counties : aduCounties()), reference: aduRef, treasury10y: env?.treasuryForProjects ?? treasuryForProjects, years, draws, params: typesParams, ...f5Adu(typesParams, draws, env?.treasuryForProjects ?? treasuryForProjects), minSqft: v(bench, "adu_min_size_sqft"), currentLaw: aduLaw(typesParams), localLaw: localAduLaw(typesParams),
       calibration: aduCalibration, outsideCalibrationState: stateFips !== REFERENCE_FIPS, transferByType: transferByTypeFor(typesParams), calibrationCredit: aduCredit(params, draws, env), seed,
       priorRate: usePrior ? { urban: get(typesParams, priorIds.urban), "not urban": get(typesParams, priorIds["not urban"]) } : undefined,
       variant: { name: TYPE_NAMES[k], sqft: get(params, `adu_types_sqft_${k}`), costRatio: get(params, `adu_types_cost_ratio_${k}`), rentRatio: get(params, `adu_types_rent_ratio_${k}`),
         lotShare: k === "attached" ? new Float64Array(draws).fill(1) : get(params, `adu_types_eligible_${k}`), permitShare: normalizedAduShares(params)[`adu_types_share_${k}`], needsYardRoom: k === "attached" },
       ...(ADU_ALL ? { captureLedgerInputs: true } : {}),
-    })));
+      ...(pool ? { transferByType: pool.transfer(typesParams) } : {}),
+    })).map((r, j) => {
+      // D-440: on attached lots a conversion is possible on that pool's own share of homes (the ledger's lot share; the
+      // level stays fitted on the detached share), and only the shared ledger reads these results.
+      const k = (Object.keys(TYPE_NAMES) as (keyof typeof TYPE_NAMES)[])[j]!;
+      return pool && k !== "attached" ? { ...r, ledgerInputs: withLotShares(r.ledgerInputs!, pool.shares.map((x) => x[k])) } : r;
+    }));
   };
-  const aduTypes = !typesAllowed ? [] : timed("adu other types", () => runTypes(SC_ENV));
+  const aduTypes = !typesAllowed ? [] : timed("adu other types", () => runTypes(SC_ENV, undefined));
   // D-175 (--adu-headline all_types): every ADU type in one package. Phase B (D-288): the types share one lot ledger per
   // county and draw (model/src/siteInventory.ts aduTypesOnOneLedger: one ADU per lot, each type at its own production
   // rate, no payoff ranking), so a lot is counted once; until D-288 the types were summed draw by draw.
   let phaseBChecked = false;
-  const sumAllTypes = (det: ReturnType<typeof main.adu>, types: typeof aduTypes) => {
+  const sumAllTypes = (det: ReturnType<typeof main.adu>, types: typeof aduTypes, att?: ReturnType<typeof runAttached>) => {
     const parts = [{ name: "detached", r: det }, ...types.map((r) => ({ name: r.scenario, r }))];
     if (parts.some((p) => !p.r.ledgerInputs)) throw new Error("--adu-headline all_types: ledger inputs missing (captureLedgerInputs)");
     // D-384: the ADU-rules settings on the shared ledger (undefined at official settings: the published path, unchanged).
     const rules = F5_ADU_RULES ? (() => { const x = withF5(params, draws); return { aduPerLot: F5_ADU_PER_LOT ?? 1, ...(F5_ADU_PER_LOT === 2 ? { secondUnitFactor: secondUnitFactorDraws(x) } : {}),
       ...(F5_OWNER ? { ownerFactor: ownerRuleFactors(F5_OWNER, contexts, x, draws) } : {}) }; })() : undefined;
-    const shared = aduTypesOnOneLedger(parts.map((p) => ({ name: p.name, inputs: p.r.ledgerInputs! })), years.length, draws, rules);
+    // D-440: the size limit on each type's lots (a no-op without --adu-size-cap), then the detached lots' ledger.
+    const ledgerParts = capParts(parts, "detached");
+    const shared = aduTypesOnOneLedger(ledgerParts, years.length, draws, rules);
     // D-288 check on the run's real inputs (off unless GLASSBOX_PHASEB_CHECK names an output file): P2.1 properties per county on the first 200 draws.
     const checkOut = process.env.GLASSBOX_PHASEB_CHECK;
     if (checkOut && !phaseBChecked) {
@@ -2537,12 +2649,50 @@ async function main(): Promise<void> {
       const res = checkAduLedgerOnRealInputs(parts.map((p) => ({ name: p.name, inputs: p.r.ledgerInputs!, standaloneCountyYear: p.r.countyYearDraws! })), years.length, Array.from({ length: Math.min(200, draws) }, (_, d) => d));
       writeFileSync(checkOut, JSON.stringify({ state: stateFips, draws_checked: Math.min(200, draws), counties: contexts.length, ...res }, null, 1) + "\n");
     }
-    const res = summarize("adu_all_types", years, contexts, contexts.map((_, i) => years.map((_, h) => Float64Array.from({ length: draws }, (_, d) => parts.reduce((t, p) => t + shared.get(p.name)![i]![h]![d]!, 0)))), draws,
-      ["All ADU types: the detached ADU benchmark and the ADU-types variant's garage conversions, interior conversions or junior ADUs and attached additions (D-076, E-053) on one shared lot ledger per county and draw: one ADU per lot, each type at its own rate, no payoff ranking (D-288; until then summed draw by draw, D-175)."]);
-    return { ...res, parts: Object.fromEntries(parts.map((p) => [p.name, summarize(`adu_all_types_${p.name}`, years, contexts, shared.get(p.name)!, draws)])) };
+    // D-440: attached one-family lots, a second ledger (no lot is in both pools); the same types, at the same rules.
+    const attParts = att ? [{ name: "detached", r: att.det }, ...att.types.map((r) => ({ name: r.scenario, r }))] : undefined;
+    const sharedAtt = attParts ? aduTypesOnOneLedger(capParts(attParts, "attached"), years.length, draws, rules) : undefined;
+    const homesOf = (name: string, i: number, h: number, d: number) => shared.get(name)![i]![h]![d]! + (sharedAtt ? sharedAtt.get(name)![i]![h]![d]! : 0);
+    const cyOf = (f: (i: number, h: number, d: number) => number) => contexts.map((_, i) => years.map((_, h) => Float64Array.from({ length: draws }, (_, d) => f(i, h, d))));
+    const res = summarize("adu_all_types", years, contexts, cyOf((i, h, d) => parts.reduce((t, p) => t + homesOf(p.name, i, h, d), 0)), draws,
+      ["All ADU types: the detached ADU benchmark and the ADU-types variant's garage conversions, interior conversions or junior ADUs and attached additions (D-076, E-053) on one shared lot ledger per county and draw: one ADU per lot, each type at its own rate, no payoff ranking (D-288; until then summed draw by draw, D-175).",
+        ...(att ? ["Attached one-family lots (D-440, E-199): rowhouse and twin lots as a second ledger, with the ADU types possible on them; each type's line includes its homes on both kinds of lot."] : []),
+        ...(ADU_CAP ? [`House-size limit (D-440, E-199): ${ADU_SIZE_CAPS[ADU_CAP].citation}; lots where a municipality may cap the priced unit are taken out for that type in the share of towns that tie the cap to the house.`] : [])]);
+    const partsOut = Object.fromEntries(parts.map((p) => [p.name, summarize(`adu_all_types_${p.name}`, years, contexts, cyOf((i, h, d) => homesOf(p.name, i, h, d)), draws)]));
+    // E-199 checks (b) and (c), on every county and draw of this run.
+    let attachedOverLots = 0, attachedYardOverRoom = 0, capRaise = 0;
+    if (sharedAtt) {
+      const pool = attachedPool();
+      for (let i = 0; i < contexts.length; i++) for (let d = 0; d < draws; d++) {
+        let all = 0, yard = 0;
+        for (const p of attParts!) for (let h = 0; h < years.length; h++) { const x = sharedAtt.get(p.name)![i]![h]![d]!; all += x; if (p.r.ledgerInputs![i]!.needsYardRoom) yard += x; }
+        attachedOverLots = Math.max(attachedOverLots, all - pool.homes[i]!);
+        attachedYardOverRoom = Math.max(attachedYardOverRoom, yard - lotsWithRoom(pool.counties[i]!, aduRef, d));
+      }
+    }
+    let uncapped: Float64Array | undefined;
+    if (ADU_CAP) {
+      const s0 = aduTypesOnOneLedger(capParts(parts, "detached", null), years.length, draws, rules);
+      const a0 = attParts ? aduTypesOnOneLedger(capParts(attParts, "attached", null), years.length, draws, rules) : undefined;
+      uncapped = new Float64Array(draws);
+      for (let i = 0; i < contexts.length; i++) for (let d = 0; d < draws; d++) {
+        let withCap = 0, without = 0;
+        for (const p of parts) for (let h = 0; h < years.length; h++) { withCap += homesOf(p.name, i, h, d); without += s0.get(p.name)![i]![h]![d]! + (a0 ? a0.get(p.name)![i]![h]![d]! : 0); }
+        uncapped[d]! += without;
+        capRaise = Math.max(capRaise, (withCap - without) / Math.max(without, 1e-9));
+      }
+    }
+    const attachedOut = sharedAtt ? {
+      total: summarize("adu_all_types_on_attached_lots", years, contexts, cyOf((i, h, d) => attParts!.reduce((t, p) => t + sharedAtt.get(p.name)![i]![h]![d]!, 0)), draws),
+      parts: Object.fromEntries(attParts!.map((p) => [p.name, summarize(`adu_all_types_on_attached_lots_${p.name}`, years, contexts, cyOf((i, h, d) => sharedAtt.get(p.name)![i]![h]![d]!), draws)])),
+    } : undefined;
+    return { ...res, parts: partsOut, ledgerParts: ledgerParts.map((lp, k) => ({ name: lp.name, r: { ...parts[k]!.r, ledgerInputs: lp.inputs } })), attachedLots: attachedOut,
+      e199Checks: { ...(sharedAtt ? { attached_homes_minus_attached_lots_max: attachedOverLots, attached_yard_types_minus_lots_with_room_max: attachedYardOverRoom } : {}),
+        ...(uncapped ? { size_limit_largest_relative_rise: capRaise, without_size_limit_five_year_total: range(uncapped) } : {}) } };
   };
   if (ADU_ALL && !aduTypes.length) throw new Error("--adu-headline all_types needs the ADU-types variant, which is not run as of a past date");
-  const aduAll = ADU_ALL ? sumAllTypes(adu, aduTypes) : undefined;
+  const aduAttached = ADU_ATTACHED ? timed("adu attached lots", () => runAttached(SC_ENV)) : undefined;
+  const aduAll = ADU_ALL ? sumAllTypes(adu, aduTypes, aduAttached) : undefined;
   const otherTypesDraws = Float64Array.from({ length: draws }, (_, d) => aduTypes.reduce((t, r) => t + r.stateTotalDraws[d]!, 0));
   const allTypesDraws = Float64Array.from(otherTypesDraws, (x, d) => x + adu.stateTotalDraws[d]!);
   const middle = timed("middle", main.middle);
@@ -2584,10 +2734,11 @@ async function main(): Promise<void> {
       const stressed = c === "downturn";
       const st = stressed === (ECONOMY === "downturn") ? undefined : scenarios(params, draws, b.countyYearDraws!, stressed ? downturnEnv : undefined);
       const r = { adu: st ? st.adu() : adu, middle: st ? st.middle() : middle, tod: st ? st.tod() : tod, parking: sc ? sc.parking() : parking, fees: sc ? sc.fees() : fees, feesLocal: sc && documentedFees ? sc.feesLocal() : feesLocal };
-      const typesC = aduAll && st ? runTypes(stressed ? downturnEnv : undefined) : aduTypes;
-      const all = aduAll ? (st ? sumAllTypes(r.adu, typesC) : aduAll) : undefined;
+      const typesC = aduAll && st ? runTypes(stressed ? downturnEnv : undefined, undefined) : aduTypes;
+      const attC = aduAttached && st ? runAttached(stressed ? downturnEnv : undefined) : aduAttached;
+      const all = aduAll ? (st ? sumAllTypes(r.adu, typesC, attC) : aduAll) : undefined;
       // D-367: the lot inputs and increments of this condition, for combined bills (reading only)
-      LEDGER?.economy(c, { baseline: b, middle: r.middle, parking: r.parking, tod: r.tod, ...(all ? { adu: { parts: [{ name: "detached", r: r.adu }, ...typesC.map((t) => ({ name: t.scenario, r: t }))], all } } : {}),
+      LEDGER?.economy(c, { baseline: b, middle: r.middle, parking: r.parking, tod: r.tod, ...(all ? { adu: { parts: all.ledgerParts, all, ...(all.attachedLots ? { attached: all.attachedLots.total } : {}) } } : {}),
         ...(c === "typical" && clock ? { clock } : {}) });
       const list = [r.adu, r.middle, r.parking, r.tod, r.fees, ...(r.feesLocal ? [r.feesLocal] : []), ...(all ? [all] : [])];
       // D-318: the same figures by year (the current path, each increment, and the bill line from per-draw sums)
@@ -3477,6 +3628,7 @@ async function main(): Promise<void> {
   if (CBR) runId.update(readFileSync(CBR_PARAMS)); // E-078: the lever's own parameter file, only when its flag is on
   if (LSC) { runId.update(readFileSync(LSC_PARAMS)); runId.update(readFileSync(SPLIT_EVIDENCE)); } // E-079, E-102: likewise
   if (ACL) runId.update(readFileSync(ACL_PARAMS)); // E-080: likewise
+  if (aduLotsFile) runId.update(readFileSync(ADU_LOTS_PARAMS)).update(readFileSync(ADU_LOT_STOCK)); // D-440: likewise
   if (SST) runId.update(readFileSync(SST_PARAMS)); // E-086: likewise
   if (MHL) { runId.update(readFileSync(MHL_PARAMS)); runId.update(readFileSync(MH_SHIPMENTS)); } // E-087: likewise, with its shipments file
   if (OCV) { runId.update(readFileSync(OC_PARAMS)); runId.update(readFileSync(OC_STOCK)); runId.update(readFileSync(OC_RENTS)); } // E-091/E-092: likewise, with its query and rent files
@@ -3500,6 +3652,9 @@ async function main(): Promise<void> {
   // D-402: the read-only sink blocks (READ-ONLY-SINK to END-READ-ONLY-SINK) are left out, so a dump that changes no
   // figure changes no run ID; the rest of the file is hashed byte for byte as before
   runId.update("cli/district-increments.ts:").update(readFileSync("cli/district-increments.ts", "utf8").replace(/\n[^\n]*\/\/ READ-ONLY-SINK[\s\S]*?\/\/ END-READ-ONLY-SINK[^\n]*/g, ""));
+  // D-440 (E-199): the conversion hazard scope, attached lots and the house-size limit live in cli/adu-lots.ts (they act
+  // on the unchanged model functions' inputs), so the run ID hashes it as well; model_code_sha256 stays the model/src hash.
+  runId.update("cli/adu-lots.ts:").update(readFileSync("cli/adu-lots.ts", "utf8"));
   // Reproduce: everything needed to rerun this exact result (CLAUDE.md §18).
   const provenance = JSON.parse(readFileSync(`${DATA}/provenance.json`, "utf8")) as {
     mode: string;
@@ -3509,7 +3664,7 @@ async function main(): Promise<void> {
   const drawFlags0 = (NO_ADU.on ? " --fresh-without-adu" : "") + (values["shared-lots-diagnostic"] ? " --shared-lots-diagnostic" : "") + (ECON ? ` --economy ${ECONOMY}` : "") + (SLK ? ` --stress-lockin ${SLK.level}` : "") + (values.draws ? ` --draws ${draws}` : "") + (values["sensitivity-draws"] ? ` --sensitivity-draws ${SENSITIVITY_DRAWS}` : "") + pins.map(([id, x]) => ` --set ${id}=${x}`).join("") + (values["demand-shock"] ? ` --demand-shock ${values["demand-shock"]}` : "") + (values["credit-shock"] ? ` --credit-shock ${values["credit-shock"]}` : "")
     + (asOf ? ` --as-of ${asOf.as_of_date} --data-dir ${relative(process.cwd(), resolve(DATA))} --refit ${relative(process.cwd(), resolve(REFIT!))}` : REFIT ? ` --refit ${relative(process.cwd(), resolve(REFIT))}` : "") + (values.place ? ` --place ${values.place} --place-county ${values["place-county"]}` : "") + (PLACE_OTHER_COUNTIES.length ? ` --place-other-counties ${PLACE_OTHER_COUNTIES.join(",")} --place-primary-share ${values["place-primary-share"]}` : "")
     + (values["place-structure"] ? ` --place-structure ${values["place-structure"]}` : "") + (values["place-components"] !== "missing_middle,parking" ? ` --place-components ${values["place-components"]}` : "") + (values["score-years"] ? ` --score-years ${values["score-years"]}` : "") + (values["score-weights"] ? ` --score-weights ${values["score-weights"]}` : "") + (values.overlay !== "overlay.yaml" ? ` --overlay ${values.overlay}` : "")
-    + (values["lot-size"] ? ` --lot-size ${values["lot-size"]}` : "") + (EXCLUDE.length ? ` --exclude-places ${EXCLUDE.map((e) => `${e.place}:${e.county}`).join(",")}` : "") + (MARKET_PARKING ? " --middle-parking market" : "") + (CBR ? ` --commercial-by-right ${CBR}` : "") + (LSC ? ` --lot-size-cap ${LSC}` : "") + (ACL ? ` --approval-clock ${ACL}` : "") + (ADU_ALL ? " --adu-headline all_types" : "") + (SST ? ` --single-stair ${SST}` : "") + (MHL ? ` --manufactured ${MHL}` : "") + (values["without-placements-line"] ? " --without-placements-line" : "") + (LIHTC_ON ? ` --lihtc-line${values["lihtc-line-file"] ? ` --lihtc-line-file ${values["lihtc-line-file"]}` : ""}` : "") + (OCV ? ` --office-conversion ${OCV}` : "") + (OCV && OCL.length ? ` --office-conversion-layers ${OCL.join(",")}` : "") + (values["baseline-anchor"] ? ` --baseline-anchor ${values["baseline-anchor"]}` : "") + (values["baseline-centre"] ? ` --baseline-centre ${values["baseline-centre"]}` : "") + (values["lot-state-pooling"] ? ` --lot-state-pooling ${values["lot-state-pooling"]}` : "") + (values["baseline-cycle-drift"] ? ` --baseline-cycle-drift ${values["baseline-cycle-drift"]}` : "") + (values["baseline-metro"] ? ` --baseline-metro ${values["baseline-metro"]}` : "") + (values["baseline-split"] ? ` --baseline-split ${values["baseline-split"]}` : "") + (values["baseline-e188"] ? ` --baseline-e188 ${values["baseline-e188"]}` : "") + (values["baseline-ranges"] ? ` --baseline-ranges ${values["baseline-ranges"]}` : "") + (E191_RATE !== undefined ? ` --e191-mm-rate ${values["e191-mm-rate"]}` : "");
+    + (values["lot-size"] ? ` --lot-size ${values["lot-size"]}` : "") + (EXCLUDE.length ? ` --exclude-places ${EXCLUDE.map((e) => `${e.place}:${e.county}`).join(",")}` : "") + (MARKET_PARKING ? " --middle-parking market" : "") + (CBR ? ` --commercial-by-right ${CBR}` : "") + (LSC ? ` --lot-size-cap ${LSC}` : "") + (ACL ? ` --approval-clock ${ACL}` : "") + (ADU_ATTACHED ? " --adu-attached-lots on" : "") + (ADU_ALL ? " --adu-headline all_types" : "") + (ADU_CAP ? ` --adu-size-cap ${ADU_CAP}` : "") + (SST ? ` --single-stair ${SST}` : "") + (MHL ? ` --manufactured ${MHL}` : "") + (values["without-placements-line"] ? " --without-placements-line" : "") + (LIHTC_ON ? ` --lihtc-line${values["lihtc-line-file"] ? ` --lihtc-line-file ${values["lihtc-line-file"]}` : ""}` : "") + (OCV ? ` --office-conversion ${OCV}` : "") + (OCV && OCL.length ? ` --office-conversion-layers ${OCL.join(",")}` : "") + (values["baseline-anchor"] ? ` --baseline-anchor ${values["baseline-anchor"]}` : "") + (values["baseline-centre"] ? ` --baseline-centre ${values["baseline-centre"]}` : "") + (values["lot-state-pooling"] ? ` --lot-state-pooling ${values["lot-state-pooling"]}` : "") + (values["baseline-cycle-drift"] ? ` --baseline-cycle-drift ${values["baseline-cycle-drift"]}` : "") + (values["baseline-metro"] ? ` --baseline-metro ${values["baseline-metro"]}` : "") + (values["baseline-split"] ? ` --baseline-split ${values["baseline-split"]}` : "") + (values["baseline-e188"] ? ` --baseline-e188 ${values["baseline-e188"]}` : "") + (values["baseline-ranges"] ? ` --baseline-ranges ${values["baseline-ranges"]}` : "") + (E191_RATE !== undefined ? ` --e191-mm-rate ${values["e191-mm-rate"]}` : "");
   // D-387: F5 lever flags (absent at official settings, so the published commands and run IDs are unchanged).
   const drawFlags = drawFlags0 + ["adu-per-lot", "owner-occupancy", "setbacks", "max-stories", "parking-cap", "by-right", "relief-odds", "design-standards", "design-premium", "reach-population", "reach-district-share", "tod-stops", "opt-out", "opt-out-share", "floor-credit", "opt-out-weight", "opt-out-seed"]
     .filter((k) => (values as Record<string, unknown>)[k] !== undefined).map((k) => ` --${k} ${(values as Record<string, unknown>)[k]}`).join("");
@@ -3927,7 +4082,7 @@ async function main(): Promise<void> {
     ...(placeOut ? { place: placeOut } : {}),
     ...(scoreYearsOut ? { score_years: scoreYearsOut } : {}),
     ...(aduTypes.length ? { adu_types_variant: {
-      method: "ADU types the benchmark leaves out (D-076): garage conversions, interior conversions or junior ADUs, and attached additions, each with its own size, cost per sq ft and rent relative to the detached benchmark, the share of single-family lots where it is possible (conversions need no yard room), and a level fitted on its share of California's all-type ADU permits (UC Berkeley CCI 2021 owner survey; EIA RECS 2020). Increments over the baseline, net of substitution. Not part of the contest benchmark. Reused from the detached benchmark, unexamined: hazard cost multipliers apply to the full cost (overstated for conversions, which build no new structure), and outside California the benchmark's transfer factor applies to every type. The detached benchmark is fitted on the detached share of permits (E-054), so benchmark + other types covers all ADU types once.",
+      method: "ADU types the benchmark leaves out (D-076): garage conversions, interior conversions or junior ADUs, and attached additions, each with its own size, cost per sq ft and rent relative to the detached benchmark, the share of single-family lots where it is possible (conversions need no yard room), and a level fitted on its share of California's all-type ADU permits (UC Berkeley CCI 2021 owner survey; EIA RECS 2020). Increments over the baseline, net of substitution. Not part of the contest benchmark. Hazard cost multipliers (D-440, E-199): garage and interior conversions build no new structure or roof, so they leave out the wind, seismic and snow add-ons (here and at the California reference) and keep flood, cold-climate and wildfire; attached additions keep every add-on, as new construction. Outside California the benchmark's transfer factor applies to every type in the same draw (kept under D-440: no openly licensed out-of-state evidence separates the types, and one shared draw keeps the all-type range at least as wide as independent draws would). The detached benchmark is fitted on the detached share of permits (E-054), so benchmark + other types covers all ADU types once.",
       components: Object.fromEntries(aduTypes.map((r) => [r.scenario, { five_year_total: roundRange(r.state.total) }])),
       other_types_five_year_total: roundRange(range(otherTypesDraws)),
       all_types_five_year_total: { ...roundRange(range(allTypesDraws)), note: "detached benchmark + other types, summed draw by draw" },
@@ -3937,7 +4092,18 @@ async function main(): Promise<void> {
       parts_on_shared_lots: Object.fromEntries(Object.entries(aduAll.parts).map(([k, r]) => [k, { five_year_total: totalQ(r.state.total, r.stateTotalDraws) }])), // D-292: with the draws' quantiles, like every published line
       parts_standalone: { detached: roundRange(adu.state.total), ...Object.fromEntries(aduTypes.map((r) => [r.scenario, roundRange(r.state.total)])), note: "each type run alone (its own lots), for comparison; the package does not add these" },
       method: "The ADU benchmark (detached, at least 600 sq ft) and the ADU-types variant (D-076, E-053) on one shared lot ledger per county and draw (D-288, Phase B; model/src/siteInventory.ts): every lot is counted once and takes at most one ADU; each type keeps its own production rate and competes for the untouched lots it can use (detached and attached additions on lots with room, conversions on the share of eligible lots where each is possible, independent of room and of each other), with no payoff ranking. The detached benchmark is fitted on the detached share of California's ADU permits (E-054), so each type is counted once. Until D-288 the types were summed draw by draw (D-175). Sensitivity panel and decisive assumption: the detached benchmark's.",
-      limits: "Counts single-family detached lots only: rowhouse, twin and other attached single-family lots, which ADU bills such as HB 2186 also cover, are not eligible ADU lots in the model (understates, most in Philadelphia and Pittsburgh). House floor areas are not in the model, so a limit tied to the house's size (HB 2186: half the house) is not applied (overstates on small houses). The ADU-types variant reuses the benchmark's hazard multipliers and, outside California, its transfer factor (unexamined)." } } : {}),
+      limits: [
+        aduAll.attachedLots ? "Attached one-family lots (rowhouses and twins, ACS B25024) are a second lot pool (D-440): interior conversions where the home has a basement, garage conversions where it has a garage, attached additions and detached ADUs only on lots of 1/8 acre or more (AHS 2015 to 2023, Middle Atlantic, by AHS geography; Pittsburgh-area counties take the division's other-metro shares); uptake there is the detached level times a judgment ratio (adu_attached_lot_uptake_ratio). Where the run excludes municipalities, the attached lots take the county's detached reach share." : "Counts single-family detached lots only (the bill's reach, or the run's setting): attached one-family lots are not ADU lots in this run.",
+        ADU_CAP ? `The house-size limit (${ADU_SIZE_CAPS[ADU_CAP].citation}) takes lots where a municipality may cap the priced unit out for that type, in the share of towns that tie a cap to the house (adu_house_cap_town_share); smaller units on those lots are not priced (understates slightly). House floor areas are AHS size bands, linear within a band.` : "No house-size limit is applied in this run.",
+        "Garage and interior conversions leave out the wind, seismic and snow hazard add-ons; outside California every ADU type takes the same transfer-factor draw (D-440).",
+      ].join(" "),
+      ...(aduAll.attachedLots ? { attached_lots: { decision: "D-440", experiment: "E-199", lots: Math.round(attachedPool().homes.reduce((a, b) => a + b, 0)), source: "ACS 2020-2024 B25024 one-unit attached; AHS shares in assumptions/adu_lot_stock.json",
+        five_year_total: totalQ(aduAll.attachedLots.total.state.total, aduAll.attachedLots.total.stateTotalDraws),
+        parts: Object.fromEntries(Object.entries(aduAll.attachedLots.parts).map(([k, r]) => [k, { five_year_total: totalQ(r.state.total, r.stateTotalDraws) }])),
+        counties: aduAll.attachedLots.total.counties.map((c) => ({ geoid: c.geoid, five_year_total: roundRange(c.total) })),
+        ahs_geography: Object.fromEntries(contexts.map((c) => [c.geoid, lotStockGeo(c.geoid, "attached")])) } } : {}),
+      ...(ADU_CAP ? { size_limit: { decision: "D-440", experiment: "E-199", rule: ADU_SIZE_CAPS[ADU_CAP], parameters_file: ADU_LOTS_PARAMS, town_share: roundTo3(range(get(aduLotsDraws!, "adu_house_cap_town_share"))) } } : {}),
+      ...(Object.keys(aduAll.e199Checks).length ? { checks_e199: aduAll.e199Checks } : {}) } } : {}),
     ...(exclusionOut ? { excluded_places: exclusionOut } : {}),
     ...(localTowns && TRACKER ? { local_implementation: {
       tracker: TRACKER_PATH, label: TRACKER.label, decision: "D-109",

@@ -217,7 +217,12 @@ clauses:
       value: 600
       gap: >-
         A 600 sq ft ADU is always allowed where the house has at least 1,200 sq ft; where it is smaller a
-        municipality may cap the ADU below 600 sq ft. House sizes are not in the model, so this is not applied.
+        municipality may cap the ADU below 600 sq ft. The published runs do not apply it (house sizes were not in
+        the model); model version 6 (D-440, E-199) applies it by house size (AHS floor areas; --adu-size-cap sb1346,
+        interior conversions included), and the bill's run takes it when rerun for version 6.
+    # D-440 version 6: a second clause, house_size_limit (quote "square feet, whichever is less.", § 603.2(f)), maps to
+    # kind flag, flag adu-size-cap, value sb1346, applied with the version 6 rerun. SB 1346 reaches single-family
+    # detached lots only, so it takes no attached lots.
 
   - id: height_cap_floor
     topic: height_cap_floor

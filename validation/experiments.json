@@ -7029,8 +7029,24 @@
    "expected": "Direction only, stated before any run: HB 2186's all-type five-year median rises, most in Philadelphia, then Allegheny and Delaware counties (attached lots added outweigh the size limit); SB 1346's moves little (size limit lowers it slightly; dropping structural add-ons for conversions moves it either way, since California's reference loses its seismic add-on too). The detached ADU benchmark and every scenario that is not an ADU bill or the ADU-types variant are unchanged.",
    "rule": "Structural pass bar (all must hold on the demo run of each bill, seed 42, 2,000 draws or more): (a) with neither new flag set, the ADU benchmark, missing middle, parking, TOD and fee results equal the version 5 golden fixtures (only the ADU-types variant and the all-type headline may move, through the conversion hazard change); (b) in every county and draw, homes on attached lots never exceed attached lots, and detached ADUs and additions there never exceed the attached lots with room; (c) in every county and draw, the size limit never raises the all-type five-year total by more than 0.1% (with against without the limit, same draws; lots a capped type gives up may go to another type with a different current-law share, so the total can move very slightly either way, while a single type may rise); (d) SB 1346 has no homes on attached lots. Any accuracy claim needs unseen evidence: none is made here. If the coordinator judges that the sealed fresh ADU set is the right test, it is registered separately for one later scoring by the coordinator; this lane does not open it.",
    "decisions": "D-440",
-   "decision": "pending",
-   "note": "Registered 2026-11-26, committed before the changed model was run on real data (a structural change, not a test, so no protocol v2 registration file; the commit is the timestamp). A demo run for each bill gives the size of the change (not a published figure; the integration pass reruns every published file)."
+   "decision": "keep",
+   "note": "Registered 2026-11-26 and committed (cd62d8fae8) before the changed model was run on real data; a structural change, not a test, so no protocol v2 registration file. Structural pass bar met on all four checks. Demo figures are not published: the integration pass reruns every published file, and the bill overlays take --adu-attached-lots on and --adu-size-cap with that rerun (bills/README.md). Hazard multipliers for garage and interior conversions: wind (three tiers), seismic (two) and snow (two) replaced by zero; flood, cold-climate and wildfire kept; attached additions keep every add-on; the valuation share and insurance kept. Transfer factor: kept, one shared draw for every type. No accuracy claim; the sealed fresh ADU set was not opened. The two parameters moved from assumptions/levers/adu_bill_lots.yaml (as registered) to assumptions/version6/adu_bill_lots.yaml, unchanged, so the input-medians file keeps every existing index.",
+   "before": {
+    "HB 2186 all types (published freeze-5.1 run)": "8,248 (80% range 4,583 to 14,160)",
+    "SB 1346 all types (published)": "8,013 (4,444 to 13,751)",
+    "Philadelphia County, HB 2186": "70",
+    "Allegheny County, HB 2186": "594"
+   },
+   "after": {
+    "demo runs": "seed 42, default draws, --sensitivity skip, Pennsylvania live data, not published",
+    "HB 2186 all types": "8,757 (4,896 to 14,901); conversion hazard scope alone 8,232; with attached lots, no size limit 8,994",
+    "HB 2186 on attached lots": "698 (334 to 1,349) on 1,089,832 attached one-family homes; Philadelphia County 177, Allegheny 23, Montgomery 92, Delaware 49",
+    "Philadelphia County, HB 2186": "253",
+    "Allegheny County, HB 2186": "600",
+    "SB 1346 all types": "7,791 (4,316 to 13,387); conversion hazard scope alone 7,993; without the size limit 7,993",
+    "checks": "(a) golden fixtures and live: no headline field moved; only the ADU-types variant, the all-types side-by-side line and the variant's method text changed (accepted under E-199); (b) attached-lot homes minus attached lots, max 0; yard types minus attached lots with room, max 0; (c) largest relative rise of the all-type county total under the size limit 0; (d) SB 1346 run has no attached-lot block"
+   },
+   "closed": "2026-11-26"
   }
  ]
 }
