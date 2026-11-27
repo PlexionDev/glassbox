@@ -13,6 +13,7 @@ import pytest
 from bills import watch
 
 FIX = Path(__file__).resolve().parents[1] / "fixtures" / "bill_watch"
+ROOT_SAMPLE = Path(__file__).resolve().parents[2] / "data" / "sample" / "bill_watch"  # data files sit in data/sample/ (R4)
 CHECK = {"checked_utc": "2026-11-26T18:00:00Z", "access": {"fixture": True}}
 
 
@@ -159,7 +160,7 @@ def test_app_file_carries_record_text_and_the_mapping_only():
 
 # ---------------------------------------------------------------------------------------------- batch 1 (D-442)
 def test_mi_parser_on_the_saved_bill_summary(rule):
-    recs = {r["id"]: r for r in watch.parse_mi((FIX / "mi_bill_summary.xlsx").read_bytes())}
+    recs = {r["id"]: r for r in watch.parse_mi((ROOT_SAMPLE / "mi_bill_summary.xlsx").read_bytes())}
     assert set(recs) == {"hb4001", "hb4002", "hb4027", "hb4028", "hb4049"}
     assert recs["hb4002"]["final"] == "enacted"  # a public act number
     assert recs["hb4001"]["last_action_date"] == "2025-02-04" and recs["hb4001"]["sponsor"] == "John Roth"
