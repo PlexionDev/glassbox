@@ -4,9 +4,9 @@ The statute register's sources (D-105) were captured with curl outside the gate.
 replayed each through pipeline.source_access.check() (check only: robots.txt read through pipeline.http, no recorded URL
 fetched) and recorded every host's robots rules as read in validation/provenance_access_replay.json. Here the same
 check() runs again on every URL now in the register, with those recorded rules and the network shut, so a change to the
-gate's code, its terms registry or the register is caught. A refused URL fails the test unless the record lists it as
-awaiting Paul's ruling; Texas and Idaho legislature URLs (withdrawn under D-444) fail always, as does a host the record
-never read (rerun the replay).
+gate's code, its terms registry or the register is caught. Strict (coordinator ruling 2026-11-27): any refused URL fails,
+and so does a URL whose host has no reviewed terms basis (check() refuses it) or whose robots rules the record never read
+(rerun the replay); Texas and Idaho legislature URLs (withdrawn) fail always.
 """
 
 from __future__ import annotations
@@ -49,21 +49,21 @@ def offline_gate(monkeypatch):
     source_access.registry.cache_clear()
 
 
-def test_every_statute_register_url_passes_the_gate_or_awaits_a_ruling(offline_gate):
+def test_every_statute_register_url_passes_the_gate(offline_gate):
     items = replay.collect("statute")
     assert len(items) > 50
     replay.register(items)
-    listed = {r["url"] for r in RECORD["refused"]}
     problems = []
     for it in items:
-        v, why = replay.verdict(it["url"])
+        v, why = replay.verdict(it["url"], long_delay_ok=True)  # statute texts are fetched at the host's own pace
         if v == "allowed":
             continue
         if v == "unavailable" or "network shut" in why:
             problems.append(f"{it['id']} {it['url']}: host not in the replay record; rerun pipeline/law/provenance_replay.py")
-        elif it["url"] not in listed:
-            problems.append(f"{it['id']} {it['url']}: refused by the gate and not awaiting a ruling: {why}")
+        else:
+            problems.append(f"{it['id']} {it['url']}: refused by the gate: {why}")
     assert problems == []
+    assert RECORD["refused"] == [] and RECORD["counts"]["refused"] == 0
 
 
 def test_no_withdrawn_texas_or_idaho_source_remains():
@@ -74,8 +74,16 @@ def test_no_withdrawn_texas_or_idaho_source_remains():
     assert not {s["id"] for s in reg["statutes"]} & set(reg["withdrawn"]["entries"])
 
 
-def test_record_lists_only_urls_still_in_provenance():
-    now = {it["url"] for it in replay.collect("statute")}
-    stale = [r["url"] for r in RECORD["refused"] if r["url"] not in now]
-    assert stale == []
-    assert all(r["kind"] in ("final", "pending terms review") for r in RECORD["refused"])
+def test_every_reviewed_host_is_recorded_with_its_reading_and_reads():
+    """Item 3 of the ruling: each register host reviewed under D-444 has its reading and the pages read through the guard;
+    a host that passes has its terms basis in pipeline/access_extra.yaml, one that fails cites no register URL."""
+    import yaml
+    from urllib.parse import urlparse
+    extra = {e["host"] for e in yaml.safe_load((ROOT / "pipeline/access_extra.yaml").read_text())["hosts"]}
+    hosts = {urlparse(it["url"]).hostname for it in replay.collect("statute")}
+    for h, r in RECORD["terms_reviews"].items():
+        assert r["reading"] in ("pass", "fail") and r["why"], h
+        assert any(x["verdict"] == "read" for x in r["reads"]), h
+        assert (h in extra) == (r["reading"] == "pass"), h
+        if r["reading"] == "fail":
+            assert h not in hosts, h

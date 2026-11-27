@@ -28,12 +28,12 @@
     {
      "url": "https://www.azleg.gov/legtext/56leg/2R/laws/0141.htm",
      "kind": "chaptered law text",
-     "retrieved": "2026-10-17",
+     "retrieved": "2026-11-27",
      "file": "outputs/statute_texts/AZ-HB2297-2024.htm",
      "sha256_raw": "462bd5803ef89b60f14cac127de5b661ccb3bfb62aa01f70c4a0132c93d36684",
      "text_file": "outputs/statute_texts/AZ-HB2297-2024.txt",
-     "sha256_text": "9a3ad11d48c0adaf43b6aafcfc28cfb9ceff77cff7b29148833737879de0552a",
-     "text_capture": "curl"
+     "sha256_text": "01b279f51f99a354b2af78323205ccb497e8ed956128188d1df38495aa486c9e",
+     "text_capture": "pipeline.http through the source guard at the host's 120-second Crawl-delay (D-444)"
     }
    ],
    "claims": [
@@ -678,80 +678,6 @@
    "notes": "Quoted code text is the current MCA version, which was further amended in 2025 (Ch. 591, Ch. 682); a version effective 2026-10-01 adds a height limit and more parking limits per WebFetch summary (not verified verbatim). Requires municipal water+sewer will-serve letters. No affordability requirement."
   },
   {
-   "id": "NH-HB631-2025",
-   "lever": "commercial_by_right",
-   "jurisdiction": "NH",
-   "bill": "HB 631",
-   "act_name": null,
-   "session": "2025 Regular Session",
-   "chamber_of_origin": "House",
-   "status": "enacted",
-   "chapter_or_public_law": "Laws 2025, ch. 201 (per secondary source)",
-   "date_signed": "2025-07-15",
-   "effective_date": "2026-07-01",
-   "codified_at": "RSA 674:77-78 (per secondary source)",
-   "sources": [
-    {
-     "url": "https://bills.nhliberty.org/bills/2025/HB631",
-     "kind": "secondary (bill tracker reproducing docket/text)",
-     "retrieved": "2026-10-17",
-     "file": null,
-     "sha256_raw": null,
-     "text_file": null,
-     "sha256_text": null,
-     "text_capture": "webfetch"
-    }
-   ],
-   "claims": [
-    {
-     "claim": "NH 2025 commercial-to-residential law",
-     "primary_text_says": "Primary text not reachable: gc.nh.gov returned empty replies to curl and socket hang-ups to WebFetch. Secondary tracker reports HB 631 enacted as ch. 201 (signed 2025-07-15, effective 2026-07-01), creating RSA 674:77-78: municipalities must allow multifamily residential on commercially zoned land where roads/water/sewer are available or provided; may restrict near industrial/manufacturing zones, may require ground-floor retail; adaptive-reuse conversions exempt from setback/height/frontage if envelope unchanged; no density/parking terms.",
-     "quotes": [],
-     "verdict": "unverified, secondary only",
-     "correction": null
-    }
-   ],
-   "overall_verdict": "unverified, secondary only",
-   "notes": "Needs primary check at https://gc.nh.gov/legislation/2025/HB0631.html or RSA 674:77-78 from a network that can reach gc.nh.gov."
-  },
-  {
-   "id": "PEW-COUNT-2025",
-   "lever": "commercial_by_right",
-   "jurisdiction": "US (multi-state)",
-   "bill": "n/a (Pew count)",
-   "act_name": null,
-   "session": "2025",
-   "chamber_of_origin": null,
-   "status": "n/a (secondary count)",
-   "chapter_or_public_law": null,
-   "date_signed": null,
-   "effective_date": null,
-   "codified_at": null,
-   "sources": [
-    {
-     "url": "https://www.pew.org/en/research-and-analysis/articles/2025/09/15/state-legislatures-make-bipartisan-breakthroughs-on-policies-that-promote-housing",
-     "kind": "secondary (Pew article; WebFetch 403, claim taken from search-result summary)",
-     "retrieved": "2026-10-17",
-     "file": null,
-     "sha256_raw": null,
-     "text_file": null,
-     "sha256_text": null,
-     "text_capture": "webfetch"
-    }
-   ],
-   "claims": [
-    {
-     "claim": "5 states before 2025 and 9 more in 2025 allow housing on commercial land",
-     "primary_text_says": "Secondary only. Per search summary, Pew (2025-09-15) counts states allowing homes in commercial zones OR near transit: pre-2025 CA, CO, FL, MA, OR; 2025 AZ, HI, ME, MT, NV, NH, RI, TX, WA. The count mixes commercial-zone and transit-area laws, so it is not a pure commercial-by-right count; of these, primary text here confirms only TX, FL, CA, ME, MT, AZ, and the MT and AZ laws checked here predate 2025 (MT SB 245 = 2023; AZ HB 2297 = 2024), so Pew's 2025 MT/AZ entries probably refer to later laws not checked here (MCA 76-2-304 was amended again in 2025 by chs. 591 and 682).",
-     "quotes": [],
-     "verdict": "unverified, secondary only",
-     "correction": null
-    }
-   ],
-   "overall_verdict": "unverified, secondary only",
-   "notes": "Do not use as a statute count. Pew page itself returned 403 to WebFetch."
-  },
-  {
    "id": "KS-SB418-2026",
    "lever": "lot_size_caps",
    "jurisdiction": "KS",
@@ -892,16 +818,6 @@
      "text_capture": "curl"
     },
     {
-     "url": "https://legislature.maine.gov/LawMakerWeb/summary.asp?LD=1829&SessionID=16",
-     "kind": "bill history",
-     "retrieved": "2026-10-17",
-     "file": "outputs/statute_texts/ME-LD1829-2025_status.htm",
-     "sha256_raw": "f9373bb2030c40b24774c07d704363bc550dcab0caeccb55cb061f28064f2236",
-     "text_file": "outputs/statute_texts/ME-LD1829-2025_status.txt",
-     "sha256_text": "780f147ffd2e3a052e88182b79104d11824d24d9b6cd514a09dd0c5e6078583b",
-     "text_capture": "curl"
-    },
-    {
      "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP1461&item=5&snum=132",
      "kind": "chaptered law text (amending law LD 2173, P.L. 2026 c. 733)",
      "retrieved": "2026-10-17",
@@ -1030,32 +946,32 @@
     {
      "url": "https://www.azleg.gov/legtext/57leg/1R/laws/0187.htm",
      "kind": "enrolled bill text (chaptered)",
-     "retrieved": "2026-10-17",
+     "retrieved": "2026-11-27",
      "file": "outputs/statute_texts/AZ-SB1353-2025.htm",
      "sha256_raw": "714539bdffb7919e3d8d6d3a7f269edd79b3e0a700762bcc11c0be4064072e8f",
      "text_file": "outputs/statute_texts/AZ-SB1353-2025.txt",
-     "sha256_text": "39d8c048743f536aacc9858dbffefc12dfd1471467ef85447af46c3fb1b7622c",
-     "text_capture": "curl"
+     "sha256_text": "65d9543271648ba89604df8f80b6fc68ce13f1d5db441d71971a9ba54600f079",
+     "text_capture": "pipeline.http through the source guard at the host's 120-second Crawl-delay (D-444)"
     },
     {
      "url": "https://www.azleg.gov/ars/9/00470-01.htm",
      "kind": "code section",
-     "retrieved": "2026-10-17",
+     "retrieved": "2026-11-27",
      "file": "outputs/statute_texts/AZ-ARS9-470.01.htm",
      "sha256_raw": "dd33306e853580025db3b43ccee0f76088fce7ac748240c67f024ab217bef5fb",
      "text_file": "outputs/statute_texts/AZ-ARS9-470.01.txt",
-     "sha256_text": "dfefb99636823acb797aeeff15f200807b755a9575c9dbc59b14a7a5deba798b",
-     "text_capture": "curl"
+     "sha256_text": "78735e630359c2e04d6c94c45a3130958b15c7a6de734531edb62a95ed6a1f4d",
+     "text_capture": "pipeline.http through the source guard at the host's 120-second Crawl-delay (D-444)"
     },
     {
      "url": "https://www.azleg.gov/legtext/57leg/1R/summary/H.SB1353_060325_SIGNED.DOCX.htm",
      "kind": "bill history (House signed summary, Chapter 187)",
-     "retrieved": "2026-10-17",
+     "retrieved": "2026-11-27",
      "file": "outputs/statute_texts/AZ-SB1353-2025_summary.htm",
      "sha256_raw": "5b136d03e3d6424411c8bbabd10afe2b4f6794139099cb8e2f71988d7f392436",
      "text_file": "outputs/statute_texts/AZ-SB1353-2025_summary.txt",
-     "sha256_text": "d40a9366ae5901164dc6f48b085c9a951d374d8d4ac85c684e558b244935404f",
-     "text_capture": "curl"
+     "sha256_text": "bc07f8e0589c0ab3d98933bc9a0f9ef633ab88d3b3e48e5c0ebcecb8f7728df2",
+     "text_capture": "pipeline.http through the source guard at the host's 120-second Crawl-delay (D-444)"
     }
    ],
    "claims": [
@@ -1476,53 +1392,6 @@
    "notes": "Statewide via state building code rules (department implements by rule). Broadest of the group: no floor-area or travel-distance caps in statute, 6 stories. Governor signing date not retrieved from a primary page (bills.legmt.gov is a JS app); enrolled 2025-04-11 per secondary tracker. Locator note: Year is 2025 (SB 213), if the catalog implies otherwise; 6 stories, 4 units/floor, sprinklered."
   },
   {
-   "id": "MULTI-19STATES-DC-2022",
-   "lever": "single_stair",
-   "jurisdiction": "multi-state",
-   "bill": "n/a (count of introduced bills)",
-   "act_name": null,
-   "session": "2022-2025",
-   "chamber_of_origin": null,
-   "status": "n/a",
-   "chapter_or_public_law": null,
-   "date_signed": null,
-   "effective_date": null,
-   "codified_at": null,
-   "sources": [
-    {
-     "url": "https://www.newstribune.com/news/2026/jun/28/states-are-changing-fire-codes-to-make-housing/",
-     "kind": "secondary (Stateline reprint citing Pew)",
-     "retrieved": "2026-10-17",
-     "file": null,
-     "sha256_raw": null,
-     "text_file": null,
-     "sha256_text": null,
-     "text_capture": "webfetch"
-    },
-    {
-     "url": "https://www.pew.org/en/research-and-analysis/articles/2025/11/04/states-advance-single-stairway-reforms-to-expand-housing",
-     "kind": "secondary (Pew; HTTP 403 to WebFetch, seen only in search snippet)",
-     "retrieved": "2026-10-17",
-     "file": null,
-     "sha256_raw": null,
-     "text_file": null,
-     "sha256_text": null,
-     "text_capture": "webfetch"
-    }
-   ],
-   "claims": [
-    {
-     "claim": "19 states + DC introduced bills since 2022",
-     "primary_text_says": "No primary compilation exists. Stateline (June 2026), citing Pew, says 19 states and DC introduced bills between 2022 and 2025 to STUDY OR ALLOW single-stairway apartment buildings, and seven states passed such bills in 2025 alone.",
-     "quotes": [],
-     "verdict": "unverified, secondary only",
-     "correction": "Count covers bills to 'study or allow' (not only to allow), window 2022-2025, per Pew."
-    }
-   ],
-   "overall_verdict": "unverified, secondary only",
-   "notes": "Same Stateline piece reports Connecticut enacted a single-stair law in 2024 and repealed it in 2026, and that California's 2023 law was study-only (State Fire Marshal report released early 2026); IL, NY, RI bills failed in 2026. None of these verified against primary text here."
-  },
-  {
    "id": "NH-SB282-2025",
    "lever": "single_stair",
    "jurisdiction": "NH",
@@ -1537,14 +1406,14 @@
    "codified_at": "RSA 155-A:2, XII",
    "sources": [
     {
-     "url": "https://web.archive.org/web/20251122011139id_/https://gc.nh.gov/rsa/html/XII/155-A/155-A-2.htm",
-     "kind": "code section (official gc.nh.gov RSA page, Wayback capture 2025-11-22; gc.nh.gov unreachable from this host on 2026-10-17)",
-     "retrieved": "2026-10-17",
+     "url": "https://gc.nh.gov/rsa/html/XII/155-A/155-A-2.htm",
+     "kind": "code section (official gc.nh.gov RSA page)",
+     "retrieved": "2026-11-27",
      "file": "outputs/statute_texts/NH-SB282-2025_rsa.htm",
-     "sha256_raw": "155780e7e9a6d7537ac005eba2760570cd758f600f47b73d3028b55779f413c7",
+     "sha256_raw": "82cbd43a683a5fcffac8e675f71761a8b7a2ab7dc7c92f22f8d00f1e5ce95628",
      "text_file": "outputs/statute_texts/NH-SB282-2025_rsa.txt",
-     "sha256_text": "7b51f00350ab7c868d08971c7aa6f1f7a4be293962f5a09cfb4c837e8a81476b",
-     "text_capture": "curl"
+     "sha256_text": "f3ad6dc682aa2c2be335c1a45e6162d238aaa2ee9d55e911af9f296ff757122c",
+     "text_capture": "pipeline.http through the source guard (D-444)"
     }
    ],
    "claims": [
@@ -1571,75 +1440,6 @@
    ],
    "overall_verdict": "verified",
    "notes": "Statewide, 4 floors above grade plane; operational conditions left to the state building code review board (check whether board has adopted conditions). Signing date = effective date per source note (act effective on passage); 'signed 07/15/2025' also per secondary trackers. Chaptered bill text page on gc.nh.gov could not be fetched (site timed out); verification rests on the official RSA page captured by Wayback."
-  },
-  {
-   "id": "TN-SB2834-2024",
-   "lever": "single_stair",
-   "jurisdiction": "TN",
-   "bill": "SB 2834 (companion HB 2925)",
-   "act_name": null,
-   "session": "113th General Assembly (2024)",
-   "chamber_of_origin": "Senate",
-   "status": "enacted",
-   "chapter_or_public_law": "Public Chapter No. 820 (2024)",
-   "date_signed": "2024-04-29",
-   "effective_date": "2024-04-29 (on becoming law, Sec. 4; Pub. Ch. 820 assigned 2024-05-09)",
-   "codified_at": "Tenn. Code Ann. § 68-120-101(a)(11)",
-   "sources": [
-    {
-     "url": "https://publications.tnsosfiles.com/acts/113/pub/pc0820.pdf",
-     "kind": "enrolled bill text (public chapter)",
-     "retrieved": "2026-10-17",
-     "file": "outputs/statute_texts/TN-SB2834-2024.pdf",
-     "sha256_raw": "f29c4daa27d899bfe4d8dfd1f9ef8965e67d04bc8c5594521434d86a23efca4a",
-     "text_file": "outputs/statute_texts/TN-SB2834-2024.txt",
-     "sha256_text": "be5f83dd6acddab0a1b86f78f8e1513f2bc1862a2de26d09d17e6fe65ccd5f10",
-     "text_capture": "curl"
-    },
-    {
-     "url": "https://wapp.capitol.tn.gov/apps/BillInfo/Default.aspx?BillNumber=SB2834&GA=113",
-     "kind": "bill history",
-     "retrieved": "2026-10-17",
-     "file": "outputs/statute_texts/TN-SB2834-2024_history.htm",
-     "sha256_raw": "c467ce597fdfaf8a9c90bd5f9a295d1d2f282f0db83e1db3ee110dc1a90334d7",
-     "text_file": "outputs/statute_texts/TN-SB2834-2024_history.txt",
-     "sha256_text": "c8dd0e1592181e84137dd69352440b680d63dedd1ac1476e46c7d3e46d0a0a22",
-     "text_capture": "curl"
-    }
-   ],
-   "claims": [
-    {
-     "claim": "TN (2024) single-stair law",
-     "primary_text_says": "Pub. Ch. 820 (signed 2024-05-09, effective on becoming law) adds TCA 68-120-101(a)(11): the state fire marshal's minimum building standards shall not prohibit Group R-2 buildings of up to 6 stories above grade plane served by a single exit, if: max 4 dwelling units per floor; exterior or interior exit stairway; rated corridor separation, unit doors not opening into interior stair; max 20 ft from unit door to stair; max 125 ft travel distance; other occupancies no access to R-2 portion/stair (parking garages and occupied roofs may); exit does not discharge through other occupancy; no openings within 10 ft of unprotected stair openings except 1-hr rated exit doors. LOCAL OPTION: the exception becomes operative only when a local government adopts it by resolution or ordinance. No explicit sprinkler condition in the statute text (IBC R-2 sprinkler rules otherwise apply). Note internal wording inconsistency: lead-in says 'less than six (6) stories' while (i) says 'not more than six (6) stories'.",
-     "quotes": [
-      {
-       "section": "TCA 68-120-101(a)(11)(A)",
-       "text": "Shall not prohibit less than six (6) stories of Group R-2 occupancy"
-      },
-      {
-       "section": "TCA 68-120-101(a)(11)(A)(i)",
-       "text": "The building has not more than six (6) stories above grade plane;"
-      },
-      {
-       "section": "TCA 68-120-101(a)(11)(A)(ii)",
-       "text": "The building does not contain more than four (4) dwelling units on"
-      },
-      {
-       "section": "TCA 68-120-101(a)(11)(B)",
-       "text": "A local government may adopt the exception set out in this subdivision"
-      },
-      {
-       "section": "Pub. Ch. 820, Sec. 4",
-       "text": "This act takes effect; upon becoming a law"
-      }
-     ],
-     "verdict": "verified",
-     "correction": null,
-     "clarification": "Local option: in force in a locality only once it adopts it by resolution or ordinance (68-120-101(a)(11)(B)); not statewide."
-    }
-   ],
-   "overall_verdict": "verified",
-   "notes": "Local option, not statewide mandate: effective in a locality only upon local adoption by resolution/ordinance (Pew/Stateline report the four most populous TN cities adopted). Max 6 stories (statute lead-in says 'less than six'), 4 units/floor, 20 ft to stair, 125 ft travel. Same act also bars utilities from charging offsite improvements where line is adjacent (TCA 7-82-709) - unrelated lever."
   },
   {
    "id": "US-PL119-101-2026-SEC102",
@@ -1952,52 +1752,6 @@
    ],
    "overall_verdict": "verified",
    "notes": "The bill also creates Home Ownership Promotion Zones (10 acres or less, up to 15 years of tax increment) and amends the First-Time Homebuyer program. It preempts building codes; it does not grant zoning by right."
-  },
-  {
-   "id": "VA-HB655-2026",
-   "lever": "manufactured_modular",
-   "jurisdiction": "VA",
-   "bill": "HB 655 (identical companion SB 346)",
-   "act_name": null,
-   "session": "2026 Regular Session",
-   "chamber_of_origin": "House",
-   "status": "enacted",
-   "chapter_or_public_law": "Acts 2026, cc. 19 and 20 (HB 655 / SB 346). BillTrack50, a secondary source, lists SB 346 as c. 20, so HB 655 is likely c. 19. Unconfirmed.",
-   "date_signed": "2026-03-31 (secondary only)",
-   "effective_date": "2026-07-01 (Virginia default; not read in chapter text)",
-   "codified_at": "Va. Code § 15.2-2290(B)",
-   "sources": [
-    {
-     "url": "https://law.lis.virginia.gov/vacode/title15.2/chapter22/section15.2-2290/",
-     "kind": "code section",
-     "retrieved": "2026-10-17",
-     "file": "outputs/statute_texts/VA-HB655-2026_code.htm",
-     "sha256_raw": "bd592b64fc6d91a68e31555d98db5236a6073dc9ff19d55b0935dd0f60d93f69",
-     "text_file": "outputs/statute_texts/VA-HB655-2026_code.txt",
-     "sha256_text": "37312b7bdc5ccf0061cb1d480a432a2fefc57cc8f747ca5cd02e0db5c5f81d11",
-     "text_capture": "curl"
-    }
-   ],
-   "claims": [
-    {
-     "claim": "VA (2026): manufactured housing allowed where single-family is",
-     "primary_text_says": "As amended by 2026 cc. 19 and 20, § 15.2-2290(B) covers every non-agricultural district where site-built housing is allowed. In those districts, localities must permit manufactured homes that are (i) converted to real property under § 46.2-653.1, (ii) issued a certificate of occupancy within 5 years of the manufacture date, and (iii) placed on individual lots. Localities may not treat manufactured homes differently from, or more restrictively than, single-family site-built homes in the same district. Historic-district ordinances are preserved. Subsection C allows uniform design standards only if they apply to all residential structures. Restrictive covenants are preserved. Agricultural districts were already covered by subsection A (1990).",
-     "quotes": [
-      {
-       "section": "§ 15.2-2290(B)",
-       "text": "treats manufactured homes differently or more restrictively than a single-family site-built dwelling"
-      },
-      {
-       "section": "§ 15.2-2290(B)",
-       "text": "certificate of occupancy is issued within five years following the date of manufacture"
-      }
-     ],
-     "verdict": "corrected",
-     "correction": "Scope is limited: the home must be converted to real property, be no more than 5 years old at the certificate of occupancy, and sit on an individual lot. Historic districts are carved out."
-    }
-   ],
-   "overall_verdict": "corrected",
-   "notes": "lis.virginia.gov is a JavaScript app (curl and WebFetch returned an empty shell) and legacylis returned 'not available'. The amendment is confirmed from the official Code page's history line ('2026, cc. 19, 20') and the amended text. The bill-to-chapter mapping and the signing date are secondary only."
   },
   {
    "id": "US-IRC42-H3-2024",
@@ -3134,24 +2888,24 @@
    "codified_at": "Cal. Const. art. XIII A, §2.1; Rev. & Tax. Code §69.6",
    "sources": [
     {
-     "url": "https://vig.cdn.sos.ca.gov/2020/general/pdf/topl-prop19.pdf",
-     "kind": "text of proposed law (Secretary of State, Official Voter Information Guide)",
-     "retrieved": "2026-10-17",
-     "file": "outputs/statute_texts/CA-PROP19-2020.pdf",
-     "sha256_raw": "50981155c99076f0e211e4a4104519dbaf18e59751cb0de1f0c84efe9470b18f",
-     "text_file": "outputs/statute_texts/CA-PROP19-2020.txt",
-     "sha256_text": "f657028e71c74e367f05f4d8c5d4f55ed8d92217bb8bc5fcf76b59e3cb0ac659",
-     "text_capture": "curl"
+     "url": "https://www.boe.ca.gov/proptaxes/pdf/lta20061.pdf",
+     "kind": "State Board of Equalization Letter To Assessors No. 2020/061 (text of Proposition 19)",
+     "retrieved": "2026-11-27",
+     "file": "outputs/statute_texts/CA-BOE-LTA2020-061.pdf",
+     "sha256_raw": "11f12c7724004637c8659f410f69ff80719adb13b96f101abc949d85cb26fe5f",
+     "text_file": "outputs/statute_texts/CA-BOE-LTA2020-061.txt",
+     "sha256_text": "761364618bf99e4699395787e99f88bf46be5188b4b9716ee4a844d8adf09494",
+     "text_capture": "pipeline.http through the source guard (D-444)"
     },
     {
      "url": "https://www.boe.ca.gov/prop19/",
      "kind": "State Board of Equalization Proposition 19 page",
-     "retrieved": "2026-10-17",
+     "retrieved": "2026-11-27",
      "file": "outputs/statute_texts/CA-BOE-PROP19.htm",
      "sha256_raw": "96c500d6aaecf69bee510b92da99a3e4dba10071afb322d20b9d71b2c7b4ad90",
      "text_file": "outputs/statute_texts/CA-BOE-PROP19.txt",
-     "sha256_text": "532bf9d069a227d0a5cc74dadf9947f3eb544eb54069ee1341437e02493846a8",
-     "text_capture": "curl"
+     "sha256_text": "654d47b32d6ba8dbc20b1add0324341ba35c2e3ac0588155c70a675689f6e41e",
+     "text_capture": "pipeline.http through the source guard (D-444)"
     }
    ],
    "claims": [
@@ -3199,14 +2953,14 @@
    "codified_at": "Fla. Stat. §193.155(8)",
    "sources": [
     {
-     "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0193/Sections/0193.155.html",
+     "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0193/Sections/0193.155.html",
      "kind": "Florida Statutes (Online Sunshine)",
-     "retrieved": "2026-10-17",
+     "retrieved": "2026-11-27",
      "file": "outputs/statute_texts/FL-193.155.htm",
-     "sha256_raw": "74d2819e0546163697934411cdf000e87421bf16f6ea9cdb42186b785cedd556",
+     "sha256_raw": "2a293b09b4d147667b58793d41a0286e24084e11a05ddf876617ee9496e9e9dc",
      "text_file": "outputs/statute_texts/FL-193.155.txt",
-     "sha256_text": "9fca655f814d62cd5f8a08d8bc05e0dcba72cd5f92db2670420d6f5ae43096d1",
-     "text_capture": "curl"
+     "sha256_text": "453aef7c25bf8bf152eb852c69d8da114b2332dfaa705671770b0deff8fa4f0a",
+     "text_capture": "pipeline.http through the source guard (D-444)"
     }
    ],
    "claims": [
@@ -3561,10 +3315,15 @@
    "ID-H0706-2026",
    "ID-H800-2026",
    "ID-S1352-2026",
+   "MULTI-19STATES-DC-2022",
+   "NH-HB631-2025",
+   "PEW-COUNT-2025",
+   "TN-SB2834-2024",
    "TX-SB15-2025",
    "TX-SB2835-2025",
-   "TX-SB840-2025"
+   "TX-SB840-2025",
+   "VA-HB655-2026"
   ],
-  "why": "Their only texts were captured with curl from pages the access gate refuses (Texas capitol.texas.gov /tlodocs/ and /BillLookup/, disallowed by its robots rules; Idaho legislature.idaho.gov, limited under the AI-agent rule when the law corpus read it). No allowed official host carries the same text (Texas Legislative Reference Library: refused by the AI-agent rule), so the entries, their local copies and the variants built on them are withdrawn (validation/provenance_access_replay.json)."
+  "why": "Their only texts were captured with curl from pages the access gate refuses (Texas capitol.texas.gov /tlodocs/ and /BillLookup/, disallowed by its robots rules; Idaho legislature.idaho.gov, limited under the AI-agent rule when the law corpus read it). No allowed official host carries the same text (Texas Legislative Reference Library: refused by the AI-agent rule), so the entries, their local copies and the variants built on them are withdrawn (validation/provenance_access_replay.json). On the replay of every register URL (coordinator ruling, 2026-11-27): Tennessee SB 2834 (capitol.tn.gov refused by robots and the AI-agent rule; publications.tnsosfiles.com and sos.tn.gov robots unreadable) and Virginia HB 655 (law.lis.virginia.gov refused by the AI-agent rule; legacylis.virginia.gov does not carry the 2026 text) had no allowed official host, so they and their variants (tn_sb2834, va_hb655) are withdrawn; three secondary-only entries are withdrawn because their only sources were not official texts (a news reprint, Pew pages whose terms allow personal, educational or news use only, and an unofficial bill tracker): MULTI-19STATES-DC-2022, PEW-COUNT-2025, NH-HB631-2025. Re-sourced through the guard: NH SB 282 (gc.nh.gov in place of a web archive copy), California Proposition 19 (State Board of Equalization in place of a Secretary of State page whose robots file cannot be read), Florida 193.155 (https), Arizona (azleg.gov at its 120-second Crawl-delay); Maine LD 1829's status page (robots disallow) is dropped, its law texts stay."
  }
 }

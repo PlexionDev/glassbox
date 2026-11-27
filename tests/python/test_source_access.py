@@ -238,6 +238,39 @@ def test_a_crawl_delay_beyond_what_a_run_can_honour_is_refused(monkeypatch):
         A.check("https://www2.census.gov/econ/x.txt")
 
 
+def test_a_long_crawl_delay_is_honoured_only_inside_the_waiting_block(monkeypatch, tmp_path):
+    """D-444: a 120 s Crawl-delay (Arizona's) is a rate, not a refusal: refused by default, allowed inside
+    honour_long_crawl_delay(), and every request to the host is then spaced by the full delay; above the cap it stays refused."""
+    from pipeline import bandwidth
+    monkeypatch.setattr(A, "_robots_text", lambda u: "User-agent: *\nCrawl-delay: 120\n")
+    monkeypatch.setattr(A, "_GATED", {"www.azleg.gov": "test basis"})
+    url = "https://www.azleg.gov/ars/9/00470-01.htm"
+    with pytest.raises(A.AccessRefused, match="Crawl-delay 120 s is longer than a run can honour \\(60 s"):
+        A.check(url)
+    with A.honour_long_crawl_delay():
+        assert A.check(url) == "test basis"
+        assert A.max_crawl_delay() == A.MAX_HONOURED_CRAWL_DELAY_S
+    assert A.max_crawl_delay() == A.MAX_CRAWL_DELAY_S  # the block ends: back to the run limit
+    with pytest.raises(A.AccessRefused):
+        A.check(url)
+    with pytest.raises(ValueError):
+        A.honour_long_crawl_delay(A.MAX_HONOURED_CRAWL_DELAY_S + 1)
+    bandwidth.configure(dict(bandwidth.DEFAULTS), tmp_path / "bw")
+    sleeps = []
+    monkeypatch.setattr(bandwidth.time, "sleep", lambda s: sleeps.append(s))
+    try:
+        m = bandwidth.meter()
+        for _ in range(2):
+            m.acquire(url)()
+        assert sleeps and 119.0 < sleeps[-1] <= 120.0
+    finally:
+        bandwidth._meter = None
+    monkeypatch.setattr(A, "_robots_text", lambda u: "User-agent: *\nCrawl-delay: 3600\n")
+    A._ROBOTS.clear()
+    with A.honour_long_crawl_delay(), pytest.raises(A.AccessRefused, match="Crawl-delay 3600"):
+        A.check(url)
+
+
 SNAP = "https://download.bls.gov/pub/time.series/cu/cu.data.1.AllItems"
 
 

@@ -26,7 +26,8 @@ What:   pipeline.http.open_url() calls check(url) before every request (robots.t
              AI crawler named in pipeline/citation_access.py, or carries a content signal ai-train=no or ai-input=no.
              A Crawl-delay the robots rules give the project User-Agent (or every agent) is the minimum gap between
              requests to that host (pipeline/bandwidth.py acquire()), never shortened by a per-host override; a host
-             asking for more than MAX_CRAWL_DELAY_S is refused. BLS's documented products (rule 2) keep D-217's
+             asking for more than MAX_CRAWL_DELAY_S is refused, unless the caller waits inside honour_long_crawl_delay()
+             (up to MAX_HONOURED_CRAWL_DELAY_S; D-444). BLS's documented products (rule 2) keep D-217's
              exemption from robots, the AI-agent rule included.
 Why:    Automated acquisition only, from sources whose terms allow it, never crawling.
 """
@@ -308,6 +309,34 @@ def ai_agent_reasons(url: str) -> list[str]:
 
 
 MAX_CRAWL_DELAY_S = 60  # a host asking for a longer gap is refused, not waited on for hours (H24, D-272)
+# D-444: a long Crawl-delay is the host's rate, not a refusal. A caller that can wait (a handful of statute pages, not a
+# data run) opens honour_long_crawl_delay(); inside it check() allows delays up to MAX_HONOURED_CRAWL_DELAY_S and
+# pipeline/bandwidth.py acquire() spaces every request to the host by the full delay, as for any other Crawl-delay.
+MAX_HONOURED_CRAWL_DELAY_S = 600
+_LONG_DELAY = __import__("threading").local()
+
+
+class honour_long_crawl_delay:  # noqa: N801 (a context manager used as a statement)
+    """Within the block, this thread's check() accepts a Crawl-delay up to `max_s` seconds and waits it out."""
+
+    def __init__(self, max_s: float = MAX_HONOURED_CRAWL_DELAY_S):
+        if not 0 < max_s <= MAX_HONOURED_CRAWL_DELAY_S:
+            raise ValueError(f"max_s must lie in (0, {MAX_HONOURED_CRAWL_DELAY_S}]")
+        self.max_s = max_s
+
+    def __enter__(self):
+        self.prev = getattr(_LONG_DELAY, "max_s", None)
+        _LONG_DELAY.max_s = self.max_s
+        return self
+
+    def __exit__(self, *exc):
+        _LONG_DELAY.max_s = self.prev
+        return False
+
+
+def max_crawl_delay() -> float:
+    """The longest Crawl-delay this thread's check() honours now (MAX_CRAWL_DELAY_S unless honour_long_crawl_delay)."""
+    return float(getattr(_LONG_DELAY, "max_s", None) or MAX_CRAWL_DELAY_S)
 
 
 def crawl_delay(url: str) -> float:
@@ -350,8 +379,8 @@ def check(url: str) -> str:
         raise AccessRefused(f"{url}: disallowed by {p.scheme}://{p.netloc}/robots.txt for the project User-Agent")
     if why := ai_agent_reasons(url):
         raise AccessRefused(f"{url}: refused by the AI-agent rule (H24, D-272): {'; '.join(why)}")
-    if (delay := crawl_delay(url)) > MAX_CRAWL_DELAY_S:
-        raise AccessRefused(f"{url}: robots Crawl-delay {delay:g} s is longer than a run can honour ({MAX_CRAWL_DELAY_S} s; H24, D-272)")
+    if (delay := crawl_delay(url)) > (limit := max_crawl_delay()):
+        raise AccessRefused(f"{url}: robots Crawl-delay {delay:g} s is longer than a run can honour ({limit:g} s; H24, D-272)")
     return basis[0]
 
 

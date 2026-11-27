@@ -2999,7 +2999,7 @@ async function main(): Promise<void> {
     // E-087 plausibility checks, draw by draw: never negative; no barred lots / no saving gives no homes; a larger value
     // discount never raises homes; Idaho's placement standards never raise homes above Virginia's terms.
     const disc = r.terms.channel === "parity" ? run(MHL, withParam("mh_value_discount", (x) => x + 0.1)) : undefined;
-    const va = r.terms.channel === "parity" ? run("va_hb655") : undefined, id = undefined as ReturnType<typeof run> | undefined; // D-444: Idaho H 800 withdrawn
+    const va = undefined as ReturnType<typeof run> | undefined, id = undefined as ReturnType<typeof run> | undefined; // D-444: Virginia HB 655 and Idaho H 800 withdrawn
     const checks = {
       non_negative: r.countyYearDraws!.every((cy) => cy.every((yd) => yd.every((u) => u >= 0))),
       no_reach_no_homes: every((d) => none.stateTotalDraws[d]! === 0),

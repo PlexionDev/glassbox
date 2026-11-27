@@ -2,14 +2,14 @@
  "what": "the F5 lever grid (app/scripts/lever-grid.ts ALL_RUNS and CHECK_RUNS) at one model code hash: each run's command and the SHA-256 of its run file; rebuilt with tools/f5_grid_record.ts --rebuild, with no Pennsylvania sensitivity panel in outputs/cache (the live path reads the cache only, and the grid was made without one; D-406)",
  "decision": "D-396",
  "model_code_sha256": "641528e1316813cf",
- "commit": "3140f405fd966f79b1ba7492e83001a72cda7706",
+ "commit": "a27ddd7fb5ffcdfcad8c69fe9dd09727e98fd888",
  "data_dir": "data/processed",
  "runs": [
   {
    "id": "official_current",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical",
    "model_code_sha256": "641528e1316813cf",
-   "sha256": "f361aaa54d0460e4d8b9740ad97718da84029ede0d6d4a2fa7f0222619966b60"
+   "sha256": "416d2e92733662e9f3101860246555ca857c88b31e45821ad671d4cca2629f1b"
   },
   {
    "id": "official_hb2186",
@@ -105,13 +105,13 @@
    "id": "tod_r25",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set tod_radius_miles=0.25",
    "model_code_sha256": "641528e1316813cf",
-   "sha256": "897e874f7edae0dd9f7c4d082c1e5ecb4de9a99582501591677a1ef95bad6012"
+   "sha256": "82a7f3061338c0d3b51986d57585fdd3b7246ee2f24280f260645336ddf921f9"
   },
   {
    "id": "tod_r75",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set tod_radius_miles=0.75",
    "model_code_sha256": "641528e1316813cf",
-   "sha256": "5597c1041b3e477a8aa3fb729d3bcf05391462abe91592905f055f9c7a1dd7a3"
+   "sha256": "dc051b5f021421b8e90174e991877143ae7bba4ef2d5cf833061c5fd424a4582"
   },
   {
    "id": "adu_min_400",
@@ -159,13 +159,13 @@
    "id": "tod_r35",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set tod_radius_miles=0.35",
    "model_code_sha256": "641528e1316813cf",
-   "sha256": "9e6b6b7316daea5b2ec4e4fd7ab15c29bc7921f8658f90036f178b62052c6880"
+   "sha256": "617c43c590f4c84d4affa9a1b887cd732bce3031dcc24bd17351d91344e92785"
   },
   {
    "id": "tod_r65",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set tod_radius_miles=0.65",
    "model_code_sha256": "641528e1316813cf",
-   "sha256": "686df8ceeb6cf35537360c9cf67c607c62b0abef08c6f387c60a9cd864562cfc"
+   "sha256": "d6b54ddcefa2710eea3fc31142475675c8cb330328b849f9df21ed95959b39d3"
   },
   {
    "id": "adu_min_500",
@@ -573,25 +573,25 @@
    "id": "f5_tod_stops_rail",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --tod-stops rail",
    "model_code_sha256": "641528e1316813cf",
-   "sha256": "7e9af1441fe7b6be65b2802dad9a6328f751db280c2748d4d71cb35159dea272"
+   "sha256": "18cd02a0ba47e8e22ba2e48c760259b0a109b92841e52ab301f7fe048befce12"
   },
   {
    "id": "f5_tod_stops_10",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --tod-stops 10",
    "model_code_sha256": "641528e1316813cf",
-   "sha256": "5e3f805cc365857a496745c89ad9f6e49df32724532569d9bbbfd44b4a4da8c8"
+   "sha256": "9183ffb23bd8875998ad5846f23b867f658df790bd15490b3a25c40c6188d841"
   },
   {
    "id": "f5_tod_stops_20",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --tod-stops 20",
    "model_code_sha256": "641528e1316813cf",
-   "sha256": "2ea036d28575bca401999531cfd29da29ea829636deb9fdade1eb299f8c68fd5"
+   "sha256": "53accf0a7fc1038659a2cb2f918a18aa2a071e4683e83f751e630fac5204d737"
   },
   {
    "id": "f5_tod_stops_30",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --tod-stops 30",
    "model_code_sha256": "641528e1316813cf",
-   "sha256": "6fc00a3a440133ac7da7150cc472fa36433aacb03f3feb795438b0a0b70cb9bc"
+   "sha256": "79d333953381b1918913de7e564da41e7a2e3e1e923f38dca3adb1baed579ae5"
   },
   {
    "id": "f5_fee_amount_0",

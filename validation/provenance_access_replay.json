@@ -1,498 +1,282 @@
 {
  "decision": "D-444",
  "what": "Replay every URL in the committed fetch provenance through the access gate (D-444).",
- "replayed_at": "2026-11-26T19:14:34+00:00",
+ "replayed_at": "2026-11-27T12:49:55+00:00",
  "user_agent": "Glassbox-pipeline/0.1 (open-source housing policy model; +https://glassbox.org)",
  "scope": "statute",
  "sources": [
   "validation/statute_register.json"
  ],
  "counts": {
-  "allowed": 46,
-  "refused": 47,
+  "allowed": 85,
+  "refused": 0,
   "unavailable": 0
  },
- "refused": [
-  {
-   "file": "validation/statute_register.json",
-   "ptr": "/statutes/0/sources/0/url",
-   "url": "https://www.azleg.gov/legtext/56leg/2R/laws/0141.htm",
-   "id": "AZ-HB2297-2024",
-   "verdict": "refused",
-   "why": "https://www.azleg.gov/legtext/56leg/2R/laws/0141.htm: robots Crawl-delay 120 s is longer than a run can honour (60 s; H24, D-272)",
-   "kind": "final",
-   "reason": "robots Crawl-delay 120 s is longer than a run can honour (60 s; H24, D-272)"
+ "refused": [],
+ "terms_reviews": {
+  "archive.legmt.gov": {
+   "reading": "pass",
+   "why": "Montana Legislature; the state portal disclaimer (mt.gov/discover/disclaimer) disclaims endorsement and accuracy only; no clause restricts automated access or reuse",
+   "reads": [
+    {
+     "url": "https://archive.legmt.gov/",
+     "read_at": "2026-11-27T06:15:36+00:00",
+     "verdict": "error"
+    },
+    {
+     "url": "https://mt.gov/discover/disclaimer",
+     "read_at": "2026-11-27T06:17:06+00:00",
+     "verdict": "read",
+     "sha256": "dc6262f3262ea2b168d930ecac000fa1cdcac38fe4ed9205a0fb27fd2b294373"
+    },
+    {
+     "url": "https://www.legmt.gov/",
+     "read_at": "2026-11-27T06:16:33+00:00",
+     "verdict": "read",
+     "sha256": "c8cfcde75797a1cfca5a8ecaa2d737db0b1c70f3335fabd6896200bf0ad45add"
+    }
+   ]
   },
-  {
-   "file": "validation/statute_register.json",
-   "ptr": "/statutes/1/sources/0/url",
-   "url": "https://downloads.leginfo.legislature.ca.gov/pubinfo_2021.zip (BILL_VERSION_TBL_18454.lob, version 20210AB201190CHP; leginfo web pages blocked by Cloudflare)",
-   "id": "CA-AB2011-2022",
-   "verdict": "refused",
-   "why": "https://downloads.leginfo.legislature.ca.gov/pubinfo_2021.zip (BILL_VERSION_TBL_18454.lob, version 20210AB201190CHP; leginfo web pages blocked by Cloudflare): host downloads.leginfo.legislature.ca.gov has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)",
-   "kind": "pending terms review",
-   "reason": "no recorded terms basis; robots and the AI-agent rule allow it"
+  "bills.nhliberty.org": {
+   "reading": "fail",
+   "why": "an unofficial bill tracker run by an advocacy group, not the publisher of the text; withdrawn (its entry, NH-HB631-2025, had no other source)",
+   "reads": [
+    {
+     "url": "https://bills.nhliberty.org/",
+     "read_at": "2026-11-27T06:15:38+00:00",
+     "verdict": "read",
+     "sha256": "09305b74a585b124a9006c431cf37c6a5b75f97a4cf337fc470b1ee7de56c3fa"
+    }
+   ]
   },
-  {
-   "file": "validation/statute_register.json",
-   "ptr": "/statutes/2/sources/0/url",
-   "url": "https://downloads.leginfo.legislature.ca.gov/pubinfo_2021.zip",
-   "id": "CA-SB6-2022",
-   "verdict": "refused",
-   "why": "https://downloads.leginfo.legislature.ca.gov/pubinfo_2021.zip: host downloads.leginfo.legislature.ca.gov has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)",
-   "kind": "pending terms review",
-   "reason": "no recorded terms basis; robots and the AI-agent rule allow it"
+  "dced.pa.gov": {
+   "reading": "pass",
+   "why": "Pennsylvania DCED; dced.pa.gov and pa.gov privacy policies: privacy and analytics terms; the permission clause covers content on the Commonwealth's social media pages; nothing restricts automated access or reuse of agency press releases",
+   "reads": [
+    {
+     "url": "https://dced.pa.gov/",
+     "read_at": "2026-11-27T06:15:40+00:00",
+     "verdict": "read",
+     "sha256": "066eb8e481cc7702d5539b4e99731219ffab80ca806beda6598cb66c821aa341"
+    },
+    {
+     "url": "https://dced.pa.gov/privacy-policy/",
+     "read_at": "2026-11-27T06:17:08+00:00",
+     "verdict": "read",
+     "sha256": "d7bf8a1aa3df84b02eee6f622a81406196b0c9e1c1d59355cbb071e4313a944c"
+    },
+    {
+     "url": "https://www.pa.gov/privacy-policy/",
+     "read_at": "2026-11-27T06:17:09+00:00",
+     "verdict": "read",
+     "sha256": "b05247ef647e5c0ef799e803de25a7eaa743d1e04a02e5e17ccbeb0c06d2dd3f"
+    }
+   ]
   },
-  {
-   "file": "validation/statute_register.json",
-   "ptr": "/statutes/2/sources/1/url",
-   "url": "https://downloads.leginfo.legislature.ca.gov/pubinfo_2021.zip",
-   "id": "CA-SB6-2022",
-   "verdict": "refused",
-   "why": "https://downloads.leginfo.legislature.ca.gov/pubinfo_2021.zip: host downloads.leginfo.legislature.ca.gov has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)",
-   "kind": "pending terms review",
-   "reason": "no recorded terms basis; robots and the AI-agent rule allow it"
+  "downloads.leginfo.legislature.ca.gov": {
+   "reading": "pass",
+   "why": "California Legislative Counsel bulk files: a plain directory index with no terms page; the site's own terms page answers bots with HTTP 403 and is not read; official legislative text, a public record",
+   "reads": [
+    {
+     "url": "https://downloads.leginfo.legislature.ca.gov/",
+     "read_at": "2026-11-27T06:15:42+00:00",
+     "verdict": "read",
+     "sha256": "25fd6108fe4160afe08242380902fdfc8852e1af16418da053a1f1e6ddd0fc0e"
+    }
+   ]
   },
-  {
-   "file": "validation/statute_register.json",
-   "ptr": "/statutes/3/sources/0/url",
-   "url": "https://www.flsenate.gov/Session/Bill/2023/102/BillText/er/PDF",
-   "id": "FL-SB102-2023",
-   "verdict": "refused",
-   "why": "https://www.flsenate.gov/Session/Bill/2023/102/BillText/er/PDF: host www.flsenate.gov has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)",
-   "kind": "pending terms review",
-   "reason": "no recorded terms basis; robots and the AI-agent rule allow it"
+  "gov.georgia.gov": {
+   "reading": "pass",
+   "why": "Office of the Governor of Georgia; georgia.gov privacy and security page only; no clause restricts automated access or reuse",
+   "reads": [
+    {
+     "url": "https://georgia.gov/privacysecurity",
+     "read_at": "2026-11-27T06:17:11+00:00",
+     "verdict": "read",
+     "sha256": "c28dd6fe9d6fe76240e55f2c182dcecc99b3f360e000acabef5256f7058899ad"
+    },
+    {
+     "url": "https://gov.georgia.gov/",
+     "read_at": "2026-11-27T06:15:43+00:00",
+     "verdict": "read",
+     "sha256": "a6216bfe6ffd9e76d689d07464fbe5b757b78aa8d53e686d49dede4f4a758e4b"
+    }
+   ]
   },
-  {
-   "file": "validation/statute_register.json",
-   "ptr": "/statutes/3/sources/1/url",
-   "url": "https://www.flsenate.gov/Session/Bill/2023/102",
-   "id": "FL-SB102-2023",
-   "verdict": "refused",
-   "why": "https://www.flsenate.gov/Session/Bill/2023/102: host www.flsenate.gov has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)",
-   "kind": "pending terms review",
-   "reason": "no recorded terms basis; robots and the AI-agent rule allow it"
+  "kslegislature.gov": {
+   "reading": "pass",
+   "why": "Kansas Legislature; the terms basis recorded for its API and bill text in bills/pending_records.py (coordinator ruling, D-372)",
+   "reads": [
+    {
+     "url": "https://kslegislature.gov/",
+     "read_at": "2026-11-27T06:15:45+00:00",
+     "verdict": "read",
+     "sha256": "cb256bc71b55c2d954984d14e03a3f03f0b01695f0ccda2bba01c7f940e280eb"
+    }
+   ]
   },
-  {
-   "file": "validation/statute_register.json",
-   "ptr": "/statutes/4/sources/0/url",
-   "url": "https://www.flsenate.gov/Session/Bill/2025/1730/BillText/er/PDF",
-   "id": "FL-SB1730-2025",
-   "verdict": "refused",
-   "why": "https://www.flsenate.gov/Session/Bill/2025/1730/BillText/er/PDF: host www.flsenate.gov has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)",
-   "kind": "pending terms review",
-   "reason": "no recorded terms basis; robots and the AI-agent rule allow it"
+  "le.utah.gov": {
+   "reading": "pass",
+   "why": "Utah Legislature; its terms of use bar commercial use without proper attribution of source; nothing restricts automated access; used with attribution",
+   "reads": [
+    {
+     "url": "https://le.utah.gov/",
+     "read_at": "2026-11-27T06:16:18+00:00",
+     "verdict": "read",
+     "sha256": "60b0a7ac7ba6d7a72a0c3df0f65c32b5f029f7f37bd016d28010b5def0550d92"
+    },
+    {
+     "url": "https://le.utah.gov/documents/disclaimer.htm",
+     "read_at": "2026-11-27T06:16:43+00:00",
+     "verdict": "read",
+     "sha256": "c24951b71999e43254946f43aa3e61fdb43a06248a572056967d3f6d27752717"
+    }
+   ]
   },
-  {
-   "file": "validation/statute_register.json",
-   "ptr": "/statutes/4/sources/1/url",
-   "url": "https://www.flsenate.gov/Session/Bill/2025/1730",
-   "id": "FL-SB1730-2025",
-   "verdict": "refused",
-   "why": "https://www.flsenate.gov/Session/Bill/2025/1730: host www.flsenate.gov has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)",
-   "kind": "pending terms review",
-   "reason": "no recorded terms basis; robots and the AI-agent rule allow it"
+  "legacylis.virginia.gov": {
+   "reading": "pass",
+   "why": "Virginia Division of Legislative Automated Systems; privacy statement and a linked-site disclaimer only; it does not carry the 2026 Virginia text, so Virginia HB 655 is withdrawn",
+   "reads": [
+    {
+     "url": "https://legacylis.virginia.gov/",
+     "read_at": "2026-11-27T06:18:51+00:00",
+     "verdict": "read",
+     "sha256": "35a60f6f1a6d78881dffba64fa972d489a7ea68c78986f1f636b56eeca1d05e2"
+    },
+    {
+     "url": "https://legacylis.virginia.gov/cgi-bin/legp604.exe?000+cod+15.2-2290",
+     "read_at": "2026-11-27T06:19:10+00:00",
+     "verdict": "read",
+     "sha256": "5e0cb65a11acba7f36d93a2f5029aaf126dbdb966e2cb63b855954078a6c9e23"
+    },
+    {
+     "url": "https://legacylis.virginia.gov/cgi-bin/legp604.exe?261+sum+HB655",
+     "read_at": "2026-11-27T06:19:00+00:00",
+     "verdict": "read",
+     "sha256": "968e65b4d785e457fa9643dff2c85b45050aff85f3a451a7b9a8f3a0ef1ad460"
+    },
+    {
+     "url": "https://legacylis.virginia.gov/cgi-bin/legp604.exe?261+sum+HB655S1",
+     "read_at": "2026-11-27T06:19:11+00:00",
+     "verdict": "read",
+     "sha256": "968e65b4d785e457fa9643dff2c85b45050aff85f3a451a7b9a8f3a0ef1ad460"
+    },
+    {
+     "url": "https://legacylis.virginia.gov/priv.htm",
+     "read_at": "2026-11-27T06:18:59+00:00",
+     "verdict": "read",
+     "sha256": "95891fa782b5d8976c368748d7b81d18805dd0fd46de1a7ee3974675cf051433"
+    }
+   ]
   },
-  {
-   "file": "validation/statute_register.json",
-   "ptr": "/statutes/5/sources/0/url",
-   "url": "https://www.flsenate.gov/Session/Bill/2024/328/BillText/er/PDF",
-   "id": "FL-SB328-2024",
-   "verdict": "refused",
-   "why": "https://www.flsenate.gov/Session/Bill/2024/328/BillText/er/PDF: host www.flsenate.gov has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)",
-   "kind": "pending terms review",
-   "reason": "no recorded terms basis; robots and the AI-agent rule allow it"
+  "www.boe.ca.gov": {
+   "reading": "pass",
+   "why": "California State Board of Equalization; its conditions of use: site information is in the public domain unless otherwise indicated",
+   "reads": [
+    {
+     "url": "https://www.boe.ca.gov/",
+     "read_at": "2026-11-27T06:16:20+00:00",
+     "verdict": "read",
+     "sha256": "af57fe8c7ab7dfe9947bdc9863a73a4449394ce182f0656601cea8cfaf80e431"
+    },
+    {
+     "url": "https://www.boe.ca.gov/info/conditofuse.htm",
+     "read_at": "2026-11-27T06:16:53+00:00",
+     "verdict": "read",
+     "sha256": "1dcadb821781e4b11d310fa0c59bd123241968afc0571bcdb12bcb8486dea2da"
+    },
+    {
+     "url": "https://www.boe.ca.gov/info/disclaimer.htm",
+     "read_at": "2026-11-27T06:16:59+00:00",
+     "verdict": "read",
+     "sha256": "47cab1e0f887d97d050d80557d11086f400bff20d2329def02830a35ec6e00de"
+    }
+   ]
   },
-  {
-   "file": "validation/statute_register.json",
-   "ptr": "/statutes/5/sources/1/url",
-   "url": "https://www.flsenate.gov/Session/Bill/2024/328",
-   "id": "FL-SB328-2024",
-   "verdict": "refused",
-   "why": "https://www.flsenate.gov/Session/Bill/2024/328: host www.flsenate.gov has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)",
-   "kind": "pending terms review",
-   "reason": "no recorded terms basis; robots and the AI-agent rule allow it"
+  "www.flsenate.gov": {
+   "reading": "pass",
+   "why": "Florida Senate; no terms-of-use page (privacy statement only); official legislative text",
+   "reads": [
+    {
+     "url": "https://www.flsenate.gov/",
+     "read_at": "2026-11-27T06:16:23+00:00",
+     "verdict": "read",
+     "sha256": "95bba901cf10b5bcdb4cf896d387e426babad02c6427c00bfb51a87c3f2f2cbd"
+    },
+    {
+     "url": "https://www.flsenate.gov/About/Privacy",
+     "read_at": "2026-11-27T06:17:01+00:00",
+     "verdict": "read",
+     "sha256": "318f10a7b1782d0a38afb3ff771d45c5f58c0c4f851632c763885bc8dd61f05c"
+    }
+   ]
   },
-  {
-   "file": "validation/statute_register.json",
-   "ptr": "/statutes/7/sources/1/url",
-   "url": "https://archive.legmt.gov/content/Publications/sales/2023-legislative-review.pdf",
-   "id": "MT-SB245-2023",
-   "verdict": "refused",
-   "why": "https://archive.legmt.gov/content/Publications/sales/2023-legislative-review.pdf: host archive.legmt.gov has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)",
-   "kind": "pending terms review",
-   "reason": "no recorded terms basis; robots and the AI-agent rule allow it"
+  "www.kslegislature.gov": {
+   "reading": "pass",
+   "why": "Kansas Legislature; as above",
+   "reads": [
+    {
+     "url": "https://www.kslegislature.gov/",
+     "read_at": "2026-11-27T06:15:47+00:00",
+     "verdict": "read",
+     "sha256": "2cce403c18ca11808ed114eaad2799dfcaade6e0e6ffed13ba360880f14e14bc"
+    }
+   ]
   },
-  {
-   "file": "validation/statute_register.json",
-   "ptr": "/statutes/8/sources/0/url",
-   "url": "https://bills.nhliberty.org/bills/2025/HB631",
-   "id": "NH-HB631-2025",
-   "verdict": "refused",
-   "why": "https://bills.nhliberty.org/bills/2025/HB631: host bills.nhliberty.org has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)",
-   "kind": "pending terms review",
-   "reason": "no recorded terms basis; robots and the AI-agent rule allow it"
+  "www.pew.org": {
+   "reading": "fail",
+   "why": "The Pew Charitable Trusts; its terms allow personal, educational or news reporting use only and bar commercial use without a written agreement; withdrawn (PEW-COUNT-2025, MULTI-19STATES-DC-2022)",
+   "reads": [
+    {
+     "url": "https://www.pew.org/",
+     "read_at": "2026-11-27T06:16:25+00:00",
+     "verdict": "read",
+     "sha256": "1e9da9eb4e00d6e9a99d84ebad4e3b113b50eac1fddc661ba3e5a6245cea9ac7"
+    },
+    {
+     "url": "https://www.pew.org/en/about/terms-and-conditions",
+     "read_at": "2026-11-27T06:17:03+00:00",
+     "verdict": "read",
+     "sha256": "b7154e7380e0f8ee98f5959b3556fa60897f20fa138cc3a211cbdf3b0fd9e721"
+    }
+   ]
   },
-  {
-   "file": "validation/statute_register.json",
-   "ptr": "/statutes/9/sources/0/url",
-   "url": "https://www.pew.org/en/research-and-analysis/articles/2025/09/15/state-legislatures-make-bipartisan-breakthroughs-on-policies-that-promote-housing",
-   "id": "PEW-COUNT-2025",
-   "verdict": "refused",
-   "why": "https://www.pew.org/en/research-and-analysis/articles/2025/09/15/state-legislatures-make-bipartisan-breakthroughs-on-policies-that-promote-housing: host www.pew.org has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)",
-   "kind": "pending terms review",
-   "reason": "no recorded terms basis; robots and the AI-agent rule allow it"
+  "www.ura.org": {
+   "reading": "pass",
+   "why": "Urban Redevelopment Authority of Pittsburgh, a public authority; no terms-of-use page (Right-to-Know and non-discrimination policies only)",
+   "reads": [
+    {
+     "url": "https://www.ura.org/",
+     "read_at": "2026-11-27T06:16:26+00:00",
+     "verdict": "read",
+     "sha256": "57c6a84dd21d02ff75ae1d5df96fd715e4d1a666bde1112a03ed79f73767bd25"
+    },
+    {
+     "url": "https://www.ura.org/pages/right-to-know-policy",
+     "read_at": "2026-11-27T06:17:04+00:00",
+     "verdict": "read",
+     "sha256": "032d315b5a17914a52846355d58aa5e07e55cb5dbe580fea662ef3e25b10a1c2"
+    }
+   ]
   },
-  {
-   "file": "validation/statute_register.json",
-   "ptr": "/statutes/10/sources/0/url",
-   "url": "https://kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/sb_418/sb418_enrolled.pdf",
-   "id": "KS-SB418-2026",
-   "verdict": "refused",
-   "why": "https://kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/sb_418/sb418_enrolled.pdf: host kslegislature.gov has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)",
-   "kind": "pending terms review",
-   "reason": "no recorded terms basis; robots and the AI-agent rule allow it"
-  },
-  {
-   "file": "validation/statute_register.json",
-   "ptr": "/statutes/10/sources/1/url",
-   "url": "https://kslegislature.gov/li/b2025_26/measures/sb418/",
-   "id": "KS-SB418-2026",
-   "verdict": "refused",
-   "why": "https://kslegislature.gov/li/b2025_26/measures/sb418/: host kslegislature.gov has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)",
-   "kind": "pending terms review",
-   "reason": "no recorded terms basis; robots and the AI-agent rule allow it"
-  },
-  {
-   "file": "validation/statute_register.json",
-   "ptr": "/statutes/11/sources/1/url",
-   "url": "https://legislature.maine.gov/LawMakerWeb/summary.asp?LD=1829&SessionID=16",
-   "id": "ME-LD1829-2025",
-   "verdict": "refused",
-   "why": "https://legislature.maine.gov/LawMakerWeb/summary.asp?LD=1829&SessionID=16: disallowed by https://legislature.maine.gov/robots.txt for the project User-Agent",
-   "kind": "final",
-   "reason": "disallowed by https://legislature.maine.gov/robots.txt for the project User-Agent"
-  },
-  {
-   "file": "validation/statute_register.json",
-   "ptr": "/statutes/12/sources/0/url",
-   "url": "https://le.utah.gov/Session/2026/bills/introduced/HB0184S03.pdf",
-   "id": "UT-HB184-2026",
-   "verdict": "refused",
-   "why": "https://le.utah.gov/Session/2026/bills/introduced/HB0184S03.pdf: host le.utah.gov has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)",
-   "kind": "pending terms review",
-   "reason": "no recorded terms basis; robots and the AI-agent rule allow it"
-  },
-  {
-   "file": "validation/statute_register.json",
-   "ptr": "/statutes/12/sources/1/url",
-   "url": "https://le.utah.gov/data/2026GS/HB0184.json",
-   "id": "UT-HB184-2026",
-   "verdict": "refused",
-   "why": "https://le.utah.gov/data/2026GS/HB0184.json: host le.utah.gov has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)",
-   "kind": "pending terms review",
-   "reason": "no recorded terms basis; robots and the AI-agent rule allow it"
-  },
-  {
-   "file": "validation/statute_register.json",
-   "ptr": "/statutes/13/sources/0/url",
-   "url": "https://www.azleg.gov/legtext/57leg/1R/laws/0187.htm",
-   "id": "AZ-SB1353-2025",
-   "verdict": "refused",
-   "why": "https://www.azleg.gov/legtext/57leg/1R/laws/0187.htm: robots Crawl-delay 120 s is longer than a run can honour (60 s; H24, D-272)",
-   "kind": "final",
-   "reason": "robots Crawl-delay 120 s is longer than a run can honour (60 s; H24, D-272)"
-  },
-  {
-   "file": "validation/statute_register.json",
-   "ptr": "/statutes/13/sources/1/url",
-   "url": "https://www.azleg.gov/ars/9/00470-01.htm",
-   "id": "AZ-SB1353-2025",
-   "verdict": "refused",
-   "why": "https://www.azleg.gov/ars/9/00470-01.htm: robots Crawl-delay 120 s is longer than a run can honour (60 s; H24, D-272)",
-   "kind": "final",
-   "reason": "robots Crawl-delay 120 s is longer than a run can honour (60 s; H24, D-272)"
-  },
-  {
-   "file": "validation/statute_register.json",
-   "ptr": "/statutes/13/sources/2/url",
-   "url": "https://www.azleg.gov/legtext/57leg/1R/summary/H.SB1353_060325_SIGNED.DOCX.htm",
-   "id": "AZ-SB1353-2025",
-   "verdict": "refused",
-   "why": "https://www.azleg.gov/legtext/57leg/1R/summary/H.SB1353_060325_SIGNED.DOCX.htm: robots Crawl-delay 120 s is longer than a run can honour (60 s; H24, D-272)",
-   "kind": "final",
-   "reason": "robots Crawl-delay 120 s is longer than a run can honour (60 s; H24, D-272)"
-  },
-  {
-   "file": "validation/statute_register.json",
-   "ptr": "/statutes/14/sources/0/url",
-   "url": "https://gov.georgia.gov/document/2026-signed-legislation/sb-447/download",
-   "id": "GA-SB447-2026",
-   "verdict": "refused",
-   "why": "https://gov.georgia.gov/document/2026-signed-legislation/sb-447/download: host gov.georgia.gov has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)",
-   "kind": "pending terms review",
-   "reason": "no recorded terms basis; robots and the AI-agent rule allow it"
-  },
-  {
-   "file": "validation/statute_register.json",
-   "ptr": "/statutes/14/sources/1/url",
-   "url": "https://gov.georgia.gov/executive-action/legislation/signed-legislation/2026?page=1",
-   "id": "GA-SB447-2026",
-   "verdict": "refused",
-   "why": "https://gov.georgia.gov/executive-action/legislation/signed-legislation/2026?page=1: host gov.georgia.gov has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)",
-   "kind": "pending terms review",
-   "reason": "no recorded terms basis; robots and the AI-agent rule allow it"
-  },
-  {
-   "file": "validation/statute_register.json",
-   "ptr": "/statutes/15/sources/0/url",
-   "url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2088/hb2088_enrolled.pdf",
-   "id": "KS-HB2088-2025",
-   "verdict": "refused",
-   "why": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2088/hb2088_enrolled.pdf: host www.kslegislature.gov has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)",
-   "kind": "pending terms review",
-   "reason": "no recorded terms basis; robots and the AI-agent rule allow it"
-  },
-  {
-   "file": "validation/statute_register.json",
-   "ptr": "/statutes/15/sources/1/url",
-   "url": "https://www.kslegislature.gov/api/v1/bill_status/HB2088/",
-   "id": "KS-HB2088-2025",
-   "verdict": "refused",
-   "why": "https://www.kslegislature.gov/api/v1/bill_status/HB2088/: host www.kslegislature.gov has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)",
-   "kind": "pending terms review",
-   "reason": "no recorded terms basis; robots and the AI-agent rule allow it"
-  },
-  {
-   "file": "validation/statute_register.json",
-   "ptr": "/statutes/17/sources/1/url",
-   "url": "https://www.wyoleg.gov/2026/Digest/HB0002.pdf",
-   "id": "WY-HB2-2026",
-   "verdict": "refused",
-   "why": "https://www.wyoleg.gov/2026/Digest/HB0002.pdf: host www.wyoleg.gov has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)",
-   "kind": "pending terms review",
-   "reason": "no recorded terms basis; robots and the AI-agent rule allow it"
-  },
-  {
-   "file": "validation/statute_register.json",
-   "ptr": "/statutes/19/sources/0/url",
-   "url": "https://archive.legmt.gov/content/Sessions/69th/Contractor_index/CH0368.pdf",
-   "id": "MT-SB213-2025",
-   "verdict": "refused",
-   "why": "https://archive.legmt.gov/content/Sessions/69th/Contractor_index/CH0368.pdf: host archive.legmt.gov has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)",
-   "kind": "pending terms review",
-   "reason": "no recorded terms basis; robots and the AI-agent rule allow it"
-  },
-  {
-   "file": "validation/statute_register.json",
-   "ptr": "/statutes/20/sources/0/url",
-   "url": "https://www.newstribune.com/news/2026/jun/28/states-are-changing-fire-codes-to-make-housing/",
-   "id": "MULTI-19STATES-DC-2022",
-   "verdict": "refused",
-   "why": "https://www.newstribune.com/news/2026/jun/28/states-are-changing-fire-codes-to-make-housing/: host www.newstribune.com has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)",
-   "kind": "final",
-   "reason": "no recorded terms basis; and AI-agent rule: robots disallow ClaudeBot for 1 of 1 needed paths (e.g. /news/2026/jun/28/states-are-changing-fire-codes-to-make-housing/)"
-  },
-  {
-   "file": "validation/statute_register.json",
-   "ptr": "/statutes/20/sources/1/url",
-   "url": "https://www.pew.org/en/research-and-analysis/articles/2025/11/04/states-advance-single-stairway-reforms-to-expand-housing",
-   "id": "MULTI-19STATES-DC-2022",
-   "verdict": "refused",
-   "why": "https://www.pew.org/en/research-and-analysis/articles/2025/11/04/states-advance-single-stairway-reforms-to-expand-housing: host www.pew.org has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)",
-   "kind": "pending terms review",
-   "reason": "no recorded terms basis; robots and the AI-agent rule allow it"
-  },
-  {
-   "file": "validation/statute_register.json",
-   "ptr": "/statutes/21/sources/0/url",
-   "url": "https://web.archive.org/web/20251122011139id_/https://gc.nh.gov/rsa/html/XII/155-A/155-A-2.htm",
-   "id": "NH-SB282-2025",
-   "verdict": "refused",
-   "why": "https://web.archive.org/web/20251122011139id_/https://gc.nh.gov/rsa/html/XII/155-A/155-A-2.htm: host web.archive.org has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)",
-   "kind": "final",
-   "reason": "an archive copy, not the publisher (archives, caches and mirrors are not sources)"
-  },
-  {
-   "file": "validation/statute_register.json",
-   "ptr": "/statutes/22/sources/0/url",
-   "url": "https://publications.tnsosfiles.com/acts/113/pub/pc0820.pdf",
-   "id": "TN-SB2834-2024",
-   "verdict": "refused",
-   "why": "https://publications.tnsosfiles.com/acts/113/pub/pc0820.pdf: host publications.tnsosfiles.com has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)",
-   "kind": "final",
-   "reason": "no recorded terms basis; and robots unreadable: https://publications.tnsosfiles.com/robots.txt: robots unreadable (HTTP 403)"
-  },
-  {
-   "file": "validation/statute_register.json",
-   "ptr": "/statutes/22/sources/1/url",
-   "url": "https://wapp.capitol.tn.gov/apps/BillInfo/Default.aspx?BillNumber=SB2834&GA=113",
-   "id": "TN-SB2834-2024",
-   "verdict": "refused",
-   "why": "https://wapp.capitol.tn.gov/apps/BillInfo/Default.aspx?BillNumber=SB2834&GA=113: host wapp.capitol.tn.gov has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)",
-   "kind": "final",
-   "reason": "no recorded terms basis; and disallowed by robots"
-  },
-  {
-   "file": "validation/statute_register.json",
-   "ptr": "/statutes/27/sources/0/url",
-   "url": "https://le.utah.gov/~2024/bills/sbillenr/SB0168.pdf",
-   "id": "UT-SB168-2024",
-   "verdict": "refused",
-   "why": "https://le.utah.gov/~2024/bills/sbillenr/SB0168.pdf: host le.utah.gov has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)",
-   "kind": "pending terms review",
-   "reason": "no recorded terms basis; robots and the AI-agent rule allow it"
-  },
-  {
-   "file": "validation/statute_register.json",
-   "ptr": "/statutes/27/sources/1/url",
-   "url": "https://le.utah.gov/~2024/bills/static/SB0168.html",
-   "id": "UT-SB168-2024",
-   "verdict": "refused",
-   "why": "https://le.utah.gov/~2024/bills/static/SB0168.html: host le.utah.gov has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)",
-   "kind": "pending terms review",
-   "reason": "no recorded terms basis; robots and the AI-agent rule allow it"
-  },
-  {
-   "file": "validation/statute_register.json",
-   "ptr": "/statutes/28/sources/0/url",
-   "url": "https://law.lis.virginia.gov/vacode/title15.2/chapter22/section15.2-2290/",
-   "id": "VA-HB655-2026",
-   "verdict": "refused",
-   "why": "https://law.lis.virginia.gov/vacode/title15.2/chapter22/section15.2-2290/: host law.lis.virginia.gov has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)",
-   "kind": "final",
-   "reason": "no recorded terms basis; and AI-agent rule: robots disallow GPTBot for 1 of 1 needed paths (e.g. /vacode/title15.2/chapter22/section15.2-2290/)"
-  },
-  {
-   "file": "validation/statute_register.json",
-   "ptr": "/statutes/34/sources/0/url",
-   "url": "https://www.ura.org/news/revitalizing-pittsburgh-downtown-lerta-program-passes-in-landmark-collaboration-among-pittsburgh-school-district-allegheny-county-and-city-of-pittsburgh",
-   "id": "PGH-DTLERTA-2024",
-   "verdict": "refused",
-   "why": "https://www.ura.org/news/revitalizing-pittsburgh-downtown-lerta-program-passes-in-landmark-collaboration-among-pittsburgh-school-district-allegheny-county-and-city-of-pittsburgh: host www.ura.org has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)",
-   "kind": "pending terms review",
-   "reason": "no recorded terms basis; robots and the AI-agent rule allow it"
-  },
-  {
-   "file": "validation/statute_register.json",
-   "ptr": "/statutes/35/sources/0/url",
-   "url": "https://www.ura.org/pages/downtown-revitalization",
-   "id": "PGH-URA-PDCP-2023",
-   "verdict": "refused",
-   "why": "https://www.ura.org/pages/downtown-revitalization: host www.ura.org has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)",
-   "kind": "pending terms review",
-   "reason": "no recorded terms basis; robots and the AI-agent rule allow it"
-  },
-  {
-   "file": "validation/statute_register.json",
-   "ptr": "/statutes/35/sources/1/url",
-   "url": "https://www.ura.org/news/ura-to-advance-multiple-downtown-residential-developments",
-   "id": "PGH-URA-PDCP-2023",
-   "verdict": "refused",
-   "why": "https://www.ura.org/news/ura-to-advance-multiple-downtown-residential-developments: host www.ura.org has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)",
-   "kind": "pending terms review",
-   "reason": "no recorded terms basis; robots and the AI-agent rule allow it"
-  },
-  {
-   "file": "validation/statute_register.json",
-   "ptr": "/statutes/35/sources/2/url",
-   "url": "https://www.ura.org/news/urban-redevelopment-authority-of-pittsburgh-announces-funding-for-multiple-downtown-conversion-projects",
-   "id": "PGH-URA-PDCP-2023",
-   "verdict": "refused",
-   "why": "https://www.ura.org/news/urban-redevelopment-authority-of-pittsburgh-announces-funding-for-multiple-downtown-conversion-projects: host www.ura.org has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)",
-   "kind": "pending terms review",
-   "reason": "no recorded terms basis; robots and the AI-agent rule allow it"
-  },
-  {
-   "file": "validation/statute_register.json",
-   "ptr": "/statutes/39/sources/0/url",
-   "url": "https://dced.pa.gov/newsroom/shapiro-administration-highlights-the-need-for-critical-infrastructure-funding-for-housing-during-allegheny-county-visit/",
-   "id": "PA-CIIF-2026",
-   "verdict": "refused",
-   "why": "https://dced.pa.gov/newsroom/shapiro-administration-highlights-the-need-for-critical-infrastructure-funding-for-housing-during-allegheny-county-visit/: host dced.pa.gov has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)",
-   "kind": "pending terms review",
-   "reason": "no recorded terms basis; robots and the AI-agent rule allow it"
-  },
-  {
-   "file": "validation/statute_register.json",
-   "ptr": "/statutes/40/sources/0/url",
-   "url": "https://le.utah.gov/Session/2026/bills/enrolled/HB0492.pdf",
-   "id": "UT-HB492-2026",
-   "verdict": "refused",
-   "why": "https://le.utah.gov/Session/2026/bills/enrolled/HB0492.pdf: host le.utah.gov has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)",
-   "kind": "pending terms review",
-   "reason": "no recorded terms basis; robots and the AI-agent rule allow it"
-  },
-  {
-   "file": "validation/statute_register.json",
-   "ptr": "/statutes/40/sources/1/url",
-   "url": "https://le.utah.gov/data/2026GS/HB0492.json",
-   "id": "UT-HB492-2026",
-   "verdict": "refused",
-   "why": "https://le.utah.gov/data/2026GS/HB0492.json: host le.utah.gov has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)",
-   "kind": "pending terms review",
-   "reason": "no recorded terms basis; robots and the AI-agent rule allow it"
-  },
-  {
-   "file": "validation/statute_register.json",
-   "ptr": "/statutes/41/sources/0/url",
-   "url": "https://le.utah.gov/Session/2026/bills/enrolled/HB0068.pdf",
-   "id": "UT-HB68-2026",
-   "verdict": "refused",
-   "why": "https://le.utah.gov/Session/2026/bills/enrolled/HB0068.pdf: host le.utah.gov has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)",
-   "kind": "pending terms review",
-   "reason": "no recorded terms basis; robots and the AI-agent rule allow it"
-  },
-  {
-   "file": "validation/statute_register.json",
-   "ptr": "/statutes/41/sources/1/url",
-   "url": "https://le.utah.gov/data/2026GS/HB0068.json",
-   "id": "UT-HB68-2026",
-   "verdict": "refused",
-   "why": "https://le.utah.gov/data/2026GS/HB0068.json: host le.utah.gov has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)",
-   "kind": "pending terms review",
-   "reason": "no recorded terms basis; robots and the AI-agent rule allow it"
-  },
-  {
-   "file": "validation/statute_register.json",
-   "ptr": "/statutes/44/sources/0/url",
-   "url": "https://vig.cdn.sos.ca.gov/2020/general/pdf/topl-prop19.pdf",
-   "id": "CA-PROP19-2020",
-   "verdict": "refused",
-   "why": "https://vig.cdn.sos.ca.gov/2020/general/pdf/topl-prop19.pdf: host vig.cdn.sos.ca.gov has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)",
-   "kind": "final",
-   "reason": "no recorded terms basis; and robots unreadable: https://vig.cdn.sos.ca.gov/robots.txt: robots unreadable (HTTP 403)"
-  },
-  {
-   "file": "validation/statute_register.json",
-   "ptr": "/statutes/44/sources/1/url",
-   "url": "https://www.boe.ca.gov/prop19/",
-   "id": "CA-PROP19-2020",
-   "verdict": "refused",
-   "why": "https://www.boe.ca.gov/prop19/: host www.boe.ca.gov has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)",
-   "kind": "pending terms review",
-   "reason": "no recorded terms basis; robots and the AI-agent rule allow it"
-  },
-  {
-   "file": "validation/statute_register.json",
-   "ptr": "/statutes/45/sources/0/url",
-   "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0193/Sections/0193.155.html",
-   "id": "FL-193.155-8",
-   "verdict": "refused",
-   "why": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0193/Sections/0193.155.html: https only",
-   "kind": "final",
-   "reason": "https only"
+  "www.wyoleg.gov": {
+   "reading": "pass",
+   "why": "Wyoming Legislature; the same organisation as the law corpus source wy_leg (no terms-of-use page found)",
+   "reads": [
+    {
+     "url": "https://www.wyoleg.gov/",
+     "read_at": "2026-11-27T06:16:28+00:00",
+     "verdict": "read",
+     "sha256": "e6af9ef41d22e064a7d604141cb19246b066f4327076b0ad029025ea728b2cda"
+    }
+   ]
   }
- ],
- "awaiting_sign_off": "every URL under refused stays in committed provenance only until Paul rules on it (D-444): a final refusal means the text is re-sourced from an allowed official host or its entry and any variant built on it are withdrawn; a pending one needs a terms review of the host. tests/python/test_provenance_access.py fails on any refused URL not listed here and on any Texas or Idaho legislature URL.",
+ },
+ "rule": "strict (coordinator ruling 2026-11-27): no URL in the statute register may be refused or come from a host without a reviewed terms basis; a refused text is re-sourced from an allowed official host through the gate or withdrawn with any variant built on it. tests/python/test_provenance_access.py fails on any refused URL.",
  "hosts": {
   "https://archive.legmt.gov": {
    "robots_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
    "robots": ""
-  },
-  "https://bills.nhliberty.org": {
-   "robots_sha256": "f0ac4b1605b9c0fe63d0613a223c0d3a7c131e0b634a5e719065581e879a2267",
-   "robots": "User-agent: *\nDisallow: /billreview/\n"
   },
   "https://dced.pa.gov": {
    "robots_sha256": "401293a0e909fa4b96953719d997bca9b284576a9b086917654df9b30c3211bc",
@@ -514,10 +298,6 @@
    "robots_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
    "robots": ""
   },
-  "https://law.lis.virginia.gov": {
-   "robots_sha256": "b95c7d49ce36dfe426a9c17d90c870c7996f8e893b3833cb1ecb2ee9cfa71ce2",
-   "robots": "# Allow good bots or apply general rules\r\nUser-agent: *\r\nCrawl-delay: 10\r\n\r\n# Block specific aggressive AI/scrapers completely\r\nUser-agent: GPTBot\r\nDisallow: /"
-  },
   "https://lawfilesext.leg.wa.gov": {
    "robots_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
    "robots": ""
@@ -537,16 +317,6 @@
   "https://mca.legmt.gov": {
    "robots_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
    "robots": ""
-  },
-  "https://publications.tnsosfiles.com": {
-   "refused": "https://publications.tnsosfiles.com/robots.txt: robots unreadable (HTTP 403)"
-  },
-  "https://vig.cdn.sos.ca.gov": {
-   "refused": "https://vig.cdn.sos.ca.gov/robots.txt: robots unreadable (HTTP 403)"
-  },
-  "https://wapp.capitol.tn.gov": {
-   "robots_sha256": "3de14c7371990ac5ab427b2e71060769da66f7d54c47f4c1f400a5787e530c19",
-   "robots": "SiteMap: https://capitol.tn.gov/sitemap.xml\r\n\r\nUser-agent: SiteimproveBot\r\nAllow: /\r\n\r\nUser-agent: Googlebot\r\nAllow: /\r\n\r\nUser-agent: Googlebot-Image/1.0\r\nAllow: /\r\n\r\nUser-agent: Bingbot\r\nAllow: /\r\n\r\nUser-agent: Slurp\r\nAllow: /\r\n\r\nUser-agent: DuckDuckBot\r\nAllow: /\r\n\r\nUser-agent: ia_archiver\r\nAllow: /\r\n\r\nUser-agent: archive.org_bot\r\nAllow: /\r\n\r\nUser-agent: *\r\nDisallow: /\r\n\r\n"
   },
   "https://www.azleg.gov": {
    "robots_sha256": "f9317ac9b6563e48e308f91ea5bd4011ed499ada1ba2896855e8203b99085c80",
@@ -572,9 +342,9 @@
    "robots_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
    "robots": ""
   },
-  "https://www.newstribune.com": {
-   "robots_sha256": "da0cadf9e179e3feb4c15154e869c44d0e541d81dc9b8202f32b1b4ac113aa4c",
-   "robots": "# As a condition of accessing this website, you agree to abide by the following\n# content signals:\n\n# (a)  If a Content-Signal = yes, you may collect content for the corresponding\n#      use.\n# (b)  If a Content-Signal = no, you may not collect content for the\n#      corresponding use.\n# (c)  If the website operator does not include a Content-Signal for a\n#      corresponding use, the website operator neither grants nor restricts\n#      permission via Content-Signal with respect to the corresponding use.\n\n# The content signals and their meanings are:\n\n# search:   building a search index and providing search results (e.g., returning\n#           hyperlinks and short excerpts from your website's contents). Search does not\n#           include providing AI-generated search summaries.\n# ai-input: inputting content into one or more AI models (e.g., retrieval\n#           augmented generation, grounding, or other real-time taking of content for\n#           generative AI search answers).\n# ai-train: training or fine-tuning AI models.\n# use:      how AI systems may consume the content (immediate, reference, or full).\n\n# ANY RESTRICTIONS EXPRESSED VIA CONTENT SIGNALS ARE EXPRESS RESERVATIONS OF\n# RIGHTS UNDER ARTICLE 4 OF THE EUROPEAN UNION DIRECTIVE 2019/790 ON COPYRIGHT\n# AND RELATED RIGHTS IN THE DIGITAL SINGLE MARKET.\n\n# BEGIN Cloudflare Managed content\n\n\nUser-agent: *\nContent-Signal: search=yes,ai-train=no,use=reference\nAllow: /\n\n# Training crawlers\nUser-agent: Amazonbot\nDisallow: /\n\nUser-agent: Applebot-Extended\nDisallow: /\n\nUser-agent: Bytespider\nDisallow: /\n\nUser-agent: CCBot\nDisallow: /\n\nUser-agent: ClaudeBot\nDisallow: /\n\nUser-agent: Diffbot\nDisallow: /\n\nUser-agent: Google-Extended\nDisallow: /\n\nUser-agent: GPTBot\nDisallow: /\n\nUser-agent: omgili\nDisallow: /\n\nUser-agent: anthropic-ai\nDisallow: /\n\nUser-agent: Claude-Web\nDisallow: /\n\nUser-agent: cohere-ai\nDisallow: /\n\nUser-agent: MistralAI-Training\nDisallow: /\n\nUser-agent: meta-externalagent\nDisallow: /\n\nUser-agent: GoogleOther\nDisallow: /\n\nUser-agent: Baiduspider\nDisallow: /\n\nUser-agent: PetalBot\nDisallow: /\n\nUser-agent: AwarioSmartBot\nUser-agent: AwarioRssBot\nDisallow: /\n\nUser-agent: Google-CloudVertexBot\nDisallow: /\n\nUser-agent: QualifiedBot\nDisallow: /\n\nUser-agent: Cotoyogi\nDisallow: /\n\nUser-agent: ICC-Crawler\nDisallow: /\n\nUser-agent: atlassian-bot\nDisallow: /\n\nUser-agent: FishBot\nDisallow: /\n\nUser-agent: BorderxBot\nDisallow: /\n\nUser-agent: NavuBot\nDisallow: /\n\nUser-agent: SemrushBot-SWA\nDisallow: /\n\nUser-agent: WARDBot\nDisallow: /\n\nUser-agent: magpie-crawler\nDisallow: /\n\nUser-agent: KimiBot\nDisallow: /\n\nUser-agent: CitibotSiteCrawler\nDisallow: /\n\n# END Cloudflare Managed Content\n\nUser-agent: *\nDisallow: /\n"
+  "https://www.leg.state.fl.us": {
+   "robots_sha256": "3b05c51a4308d53e9960e87d40cfbffe1d3ca3a466414f4ca2bf64ccfcfb39b1",
+   "robots": "# robots.txt for Online Sunshine\r\nUser-agent: Drifter\r\nDisallow: /\r\nUser-agent: *\r\nDisallow: /employees/\r\nUser-agent: SemrushBot\r\nDisallow: /"
   },
   "https://www.oregonlegislature.gov": {
    "robots_sha256": "f64530030f4ebe29055fa82ebea52edab6b4c223b1325f0ea5308b170f075658",
@@ -587,10 +357,6 @@
   "https://www.palegis.us": {
    "robots_sha256": "7428b8dee10f5bd4168c00fd6b2537a5e8a8776e9474fcb407dc706eeed3e4ce",
    "robots": "#Userway ADA Scanner\r\nUser-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_3) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/80.0.3987.132 Safari/537.36 UserWay/Scanner\r\nAllow: /legislation/bills/2023/*\r\nDisallow: /cfdocs/\r\nDisallow: /cfdocs/*.*\r\nDisallow: /legislation/bills/*\r\n\r\n"
-  },
-  "https://www.pew.org": {
-   "robots_sha256": "09edffe96419fc04c45eb2f83dbb1c219807ed00ddc19bbf713c1a91fcb7236d",
-   "robots": "User-agent: Twitterbot\r\nDisallow:\r\n\r\nUser-agent: *\r\nCrawl-delay: 2\r\nDisallow: /search\r\nDisallow: /projects/pew-biomedical-scholars/directory-of-pew-scholars/search\r\nDisallow: /projects/pew-latin-american-fellows/directory-of-latin-fellows/search\r\nDisallow: /projects/marine-fellows/fellows-directory/search\r\nDisallow: /projects/pew-stewart-scholars-for-cancer-research/directory-of-stewart-scholars/search\r\nDisallow: /api/*\r\nDisallow: /sitecore/*\r\nDisallow: /sessioninfo.aspx\r\nDisallow: /error/*\r\n\r\nSitemap: https://www.pew.org/site-map\r\nSitemap: https://www.pew.org/video-site-map\r\n\r\nDisallow: /en/microsites/"
   },
   "https://www.ura.org": {
    "robots_sha256": "3e4648c59ecc56c6a718b9e24aa09261d36bb0b7ddad8d24fe26ff3297da4b6c",
