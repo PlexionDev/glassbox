@@ -309,7 +309,7 @@ def locate(text: BillText, quote: str, where: str) -> dict:
         raise ValueError(f"{where}: {e}") from None
 
 
-def _text_record(abbr: str, ref: str, man: dict, pending_man: dict, pages: list[int] | None = None) -> dict:
+def _text_record(abbr: str, ref: str, man: dict, pending_man: dict, pages: list[int] | None = None, total: int | None = None) -> dict:
     """Where a law's hashed text is: a NH section, a PA act, or a Kansas text read for the pending list (D-372)."""
     if abbr == "ks":
         t = pending_man["states"]["ks"]["texts"][ref]
@@ -319,15 +319,91 @@ def _text_record(abbr: str, ref: str, man: dict, pending_man: dict, pages: list[
         t = man["states"]["nh"]["texts"][ref]
         return {"text_path": t["text_path"], "text_sha256": t["text_sha256"], "url": t["url"], "retrieved": t["retrieved"], "sha256": t["page_sha256"], "read_by": "bills/law_ledger.py fetch"}
     t = man["states"]["pa"]["texts"][ref]
-    dest = SOURCES / f"PA_ACT_{ref.replace('-', '_')}.txt"
-    if not dest.exists():  # promote the cited act's text, or only its cited pages (fetch keeps every screened act's text git-ignored)
-        raw = (ROOT / t["raw_text"]).read_text()
-        if sha256_text(raw) != t["text_sha256"]:
-            raise ValueError(f"{t['raw_text']}: SHA-256 differs from the manifest; rerun fetch")
-        dest.write_text(raw if not pages else "".join(r + "\n" for r in raw.splitlines() if int(r.split()[0][1:]) in pages))
+    if pages and not total:
+        raise ValueError(f"pa:{ref}: an excerpt names the act's total pages (excerpt_total_pages)")
+    if not pages:
+        dest = SOURCES / f"PA_ACT_{ref.replace('-', '_')}.txt"
+        if not dest.exists():  # promote the cited act's text (fetch keeps every screened act's text git-ignored)
+            raw = (ROOT / t["raw_text"]).read_text()
+            if sha256_text(raw) != t["text_sha256"]:
+                raise ValueError(f"{t['raw_text']}: SHA-256 differs from the manifest; rerun fetch")
+            dest.write_text(raw)
+        return {"text_path": str(dest.relative_to(ROOT)), "text_sha256": t["text_sha256"], "url": t["pdf_url"], "retrieved": t["retrieved"],
+                "sha256": t["pdf_sha256"], "read_by": "bills/law_ledger.py fetch"}
+    # An excerpt: only the cited pages are committed, labelled with their range; the full official text's URL and
+    # SHA-256 stay in the manifest beside the excerpt's, and every quote is checked against the full text wherever the
+    # fetched copy is present (check_excerpts).
+    label = excerpt_label(pages)
+    dest = SOURCES / f"PA_ACT_{ref.replace('-', '_')}_excerpt_{label}.txt"
+    if not dest.exists():
+        dest.write_text(excerpt_of(_full_text(t), pages))
     body = dest.read_text()
-    return {"text_path": f"bills/sources/PA_ACT_{ref.replace('-', '_')}.txt", "text_sha256": sha256_text(body) if pages else t["text_sha256"], "url": t["pdf_url"], "retrieved": t["retrieved"],
-            "sha256": t["pdf_sha256"], "read_by": "bills/law_ledger.py fetch", **({"excerpt_pages": pages, "full_text_sha256": t["text_sha256"]} if pages else {})}
+    return {"text_path": str(dest.relative_to(ROOT)), "text_sha256": sha256_text(body), "url": t["pdf_url"], "retrieved": t["retrieved"], "sha256": t["pdf_sha256"],
+            "read_by": "bills/law_ledger.py fetch", "excerpt_pages": pages, "excerpt_label": f"pages {excerpt_words(pages)} of {total}",
+            "full_text_sha256": t["text_sha256"]}
+
+
+def excerpt_label(pages: list[int]) -> str:
+    """'pp1_20-22_70' for pages [1, 20, 21, 22, 70]: consecutive pages as a range."""
+    runs, out = [], []
+    for p in sorted(pages):
+        if runs and p == runs[-1][1] + 1:
+            runs[-1][1] = p
+        else:
+            runs.append([p, p])
+    for a, b in runs:
+        out.append(str(a) if a == b else f"{a}-{b}")
+    return "pp" + "_".join(out)
+
+
+def excerpt_words(pages: list[int]) -> str:
+    parts = excerpt_label(pages)[2:].replace("-", " to ").split("_")
+    return ", ".join(parts[:-1]) + " and " + parts[-1] if len(parts) > 1 else parts[0]
+
+
+def excerpt_of(full: str, pages: list[int]) -> str:
+    return "".join(r + "\n" for r in full.splitlines() if int(r.split()[0][1:]) in pages)
+
+
+def _full_text(t: dict) -> str:
+    raw = (ROOT / t["raw_text"]).read_text()
+    if sha256_text(raw) != t["text_sha256"]:
+        raise ValueError(f"{t['raw_text']}: SHA-256 differs from the manifest's full text; rerun fetch")
+    return raw
+
+
+def check_excerpts(ledgers: dict[str, dict]) -> list[str]:
+    """Every committed excerpt equals its manifest record; where the fetched full text is present, it matches the
+    manifest's full-text SHA-256, the excerpt is exactly its cited pages, and every quote is found once in it."""
+    man = json.loads(MANIFEST.read_text())
+    bad = []
+    for abbr, d in ledgers.items():
+        for law in d["laws"]:
+            src = law.get("source", {})
+            if "excerpt_pages" not in src:
+                continue
+            ref = law["id"]
+            rec = man["states"][abbr]["excerpts"].get(src["text_path"])
+            body = (ROOT / src["text_path"]).read_text()
+            if not rec or rec["sha256"] != sha256_text(body) or rec["pages"] != src["excerpt_pages"] or rec["full_text_sha256"] != src["full_text_sha256"]:
+                bad.append(f"{src['text_path']}: excerpt record in the ledger manifest missing or different")
+                continue
+            t = man["states"][abbr]["texts"][rec["text"]]
+            if not (ROOT / t["raw_text"]).exists():
+                continue  # a clean checkout: the excerpt's own hash is checked above; fetch brings the full text back
+            try:
+                full = _full_text(t)
+            except ValueError as e:
+                bad.append(str(e))
+                continue
+            if excerpt_of(full, src["excerpt_pages"]) != body:
+                bad.append(f"{src['text_path']}: not the cited pages of the full text")
+            ft = BillText(full)
+            for q in law["quotes"]:
+                n = len(ft.find_all(q["citation"]["quote"]))
+                if n != 1:
+                    bad.append(f"{ref}: quote found {n} times in the full text: {q['citation']['quote']!r}")
+    return bad
 
 
 def build_state(abbr: str) -> dict:
@@ -392,11 +468,11 @@ def build_state(abbr: str) -> dict:
             lv = law.get("lever_flag") or {}
             if set(lv) != {"flag", "value"} or lv["flag"] not in LEVER_FLAGS:
                 raise ValueError(f"{where}: an applied law needs lever_flag {{flag, value}} with flag in {sorted(LEVER_FLAGS)}")
-        trec = _text_record(abbr, law["text"], man, pending_man, law.get("excerpt_pages"))  # every rules entry cites a hashed text
+        trec = _text_record(abbr, law["text"], man, pending_man, law.get("excerpt_pages"), law.get("excerpt_total_pages"))  # every rules entry cites a hashed text
         text = _text(trec["text_path"], trec["text_sha256"])
         quotes = [{"what": q["what"], "citation": locate(text, q["quote"], f"{where}:{q['what']}")} for q in law["quotes"]]
         row = {k: law[k] for k in ("id", "law", "citation", "session_law", "status", "enacted", "effective_date", "effective_basis", "reach", "mandate", "levers", "treatment", "reading") if k in law}
-        row["source"] = {k: trec[k] for k in ("url", "retrieved", "sha256", "text_path", "text_sha256", "read_by", "excerpt_pages", "full_text_sha256") if k in trec}
+        row["source"] = {k: trec[k] for k in ("url", "retrieved", "sha256", "text_path", "text_sha256", "read_by", "excerpt_pages", "excerpt_label", "full_text_sha256") if k in trec}
         row["quotes"] = quotes
         if law["treatment"] == "applied":
             row["lever_flag"] = law["lever_flag"]
@@ -436,6 +512,10 @@ def benchmark_row(abbr: str, rules: dict, ledger: dict) -> dict:
                 raise ValueError(f"{abbr}:{lv}: ledger_id {r.get('ledger_id')!r} is not a ledger law")
             r = {**r, "citation": law["citation"], "effective_date": law["effective_date"], "fetched": "url" in law["source"], "source_url": law["source"].get("url")}
         row[lv] = r
+    # Every law the ledger applies is already state law on its own lever (benchmark or not): a scenario never re-adds it.
+    row["applied_laws"] = [{"id": x["id"], "lever": x["model_lever"], "lever_flag": x["lever_flag"], "status": "state_law", "citation": x["citation"],
+                            "effective_date": x["effective_date"], "fetched": "url" in x["source"], "source_url": x["source"].get("url")}
+                           for x in ledger["laws"] if x["treatment"] == "applied"]
     return row
 
 
@@ -452,7 +532,8 @@ def register_doc(ledgers: dict[str, dict]) -> dict:
     for fips, ab in ALL_STATES.items():
         led = ledgers.get(ab.lower())
         states[ab] = {"fips": fips, "ledger": f"bills/ledger/{ab.lower()}.json" if led else None,
-                      "levers": led["benchmark_register"] if led else {lv: {"status": "not_checked", "fetched": False} for lv in BENCHMARKS}}
+                      "levers": {k: v for k, v in led["benchmark_register"].items() if k != "applied_laws"} if led else {lv: {"status": "not_checked", "fetched": False} for lv in BENCHMARKS},
+                      "applied_laws": led["benchmark_register"]["applied_laws"] if led else []}
     return {"schema_version": 1, "decision": "D-439", "what": "Statewide-reform register: for every state and each benchmark lever, whether the benchmark is already state law (official citation, effective date, whether the record was fetched). A benchmark that is already state law is shown as such instead of a number.",
             "statuses": {"state_law": "the benchmark's rule is state law", "partial_state_law": "state law covers part of the benchmark (what differs is listed)",
                          "none_in_screen": "the ledger's screen found no such state law (its window is stated)", "not_checked": "no ledger for this state yet"},
@@ -469,12 +550,24 @@ def build(write: bool = True) -> dict[str, dict]:
         out[abbr] = d
     if write:
         REGISTER_FILE.write_text(json.dumps(register_doc(out), indent=1, ensure_ascii=False) + "\n")
+        man = json.loads(MANIFEST.read_text())
+        for abbr, d in out.items():
+            ex = {law["source"]["text_path"]: {"text": next(k for k, v in man["states"][abbr]["texts"].items() if v.get("pdf_url") == law["source"]["url"]),
+                                               "pages": law["source"]["excerpt_pages"], "label": law["source"]["excerpt_label"],
+                                               "sha256": law["source"]["text_sha256"], "full_text_url": law["source"]["url"],
+                                               "full_pdf_sha256": law["source"]["sha256"], "full_text_sha256": law["source"]["full_text_sha256"]}
+                  for law in d["laws"] if "excerpt_pages" in law.get("source", {})}
+            if abbr in man["states"] and (ex or "excerpts" in man["states"][abbr]):
+                man["states"][abbr]["excerpts"] = ex
+        MANIFEST.write_text(json.dumps(man, indent=1) + "\n")
     return out
 
 
 def check() -> int:
     bad = []
-    for abbr, d in build(write=False).items():
+    ledgers = build(write=False)
+    bad += check_excerpts(ledgers)
+    for abbr, d in ledgers.items():
         p = LEDGER / f"{abbr}.json"
         if not p.exists() or json.loads(p.read_text()) != d:
             bad.append(str(p.relative_to(ROOT)))

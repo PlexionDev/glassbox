@@ -52,6 +52,7 @@ export function BaselineLawsPanel({ abbr }: { abbr: string }) {
           <td>{l.placement}{l.reason ? <div className="step-note">{l.reason}</div> : null}</td>
         </tr>)}</tbody>
       </table></div>
+      {b.already_state_law.length > 0 && <ul className="step-note">{b.already_state_law.map((a) => <li key={a.id}>{b.laws.find((l) => l.id === a.id)?.law ?? a.id}: {a.label} (in force {a.effective}). It is in the current-law path, so it is not offered as a reform.</li>)}</ul>}
       <div className="table-wrap"><table className="data-table">
         <caption>The five benchmarks against state law</caption>
         <tbody>{Object.entries(b.benchmarks).map(([k, r]) => <tr key={k}><th scope="row">{BENCHMARK_LABEL[k] ?? k}</th>

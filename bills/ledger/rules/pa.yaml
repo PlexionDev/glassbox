@@ -20,7 +20,8 @@ laws:
     levers: [housing_tax_credit]
     treatment: not_modelled
     text: "2025-45"
-    excerpt_pages: [1, 20, 21, 22, 70]  # the act runs 70 pages; only the title page, the article and the effective-date section are kept
+    excerpt_pages: [1, 20, 21, 22, 70]  # only the title page, the article and the effective-date section are committed
+    excerpt_total_pages: 70
     reading: "Creates a state affordable housing tax credit program run by the Pennsylvania Housing Finance Agency for qualified low-income housing projects."
     reason: "The model's housing tax credit line is built but not adopted (limit 34: the federal project data could not convert credits to homes), so the current-law path carries none of this credit. Likely bias: current law under for subsidized homes from 2026."
     bias: under

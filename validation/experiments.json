@@ -7036,23 +7036,31 @@
     "Pennsylvania": "no ledger law enters the path; its current-law figures are unchanged"
    },
    "decision": "keep",
-   "note": "Accepted as a disclosed structural change, no accuracy claim (registered and amended before any run with a ledger). The law parts are not validated against outcomes; the validation plan stays registered until 8 eligible held-out episodes exist. Demo figures are not published figures; the integration pass reruns the published runs. Written before any run with a ledger (commit 2042fa1a3, amended in 2c80ecd91 and the lane's later commit); it carries no protocol v2 registration file because it is a structural change, not a validation or test.",
+   "note": "Accepted as a disclosed structural change, no accuracy claim (registered and amended before any run with a ledger). The law parts are not validated against outcomes; the validation plan stays registered until 8 eligible held-out episodes exist. Demo figures are not published figures; the integration pass reruns the published runs. Registered before any run with a ledger (commit 2042fa1a3), amended before any run (2c80ecd91, e8aebbd47). Kind: a structural change, not a test, so it carries no protocol v2 registration file and no score; pipeline/protocol_v2.py accepts that kind explicitly and refuses any score on it.",
    "amendments": [
     {
      "date": "2026-11-26",
      "by": "coordinator review finding (D-439), before any run with a ledger",
      "replaces": "the applied-from rule in the hypothesis (a law applied in full when it took effect on or after 2025-01-01)",
      "rule": "Ramp rule. The current-law path carries forward the start level, the mean of the last three permit years (2023 to 2025, start_level_years in assumptions/baseline.yaml), so a law in force during those years is partly in it already. For each ledger law on a lever the model runs, the lever's own increment by reported year, L[0..4] (county by county and draw by draw, as a scenario with that flag gives it), is read as the law's path by years in force: in calendar year y the law's own increment is I(y) = share of y in force x L[min(4, y - effective year)] (0 before the effective year). The start level already shows S = the mean of I(y) over the three start years. The path adds max(0, I(y) - S) in each reported year, element by element. So a law fully ramped before the start window adds nothing; one still ramping adds only its remaining ramp; one taking effect after 2025 adds its own path from its effective date. Treatment: in_history when the effective year is at most 2019 (fully ramped through the window, so the rule adds exactly zero and no run is needed); applied otherwise, when its lever is one the model runs; not_modelled otherwise, with the reason.",
-     "added_checks": "(S7) a law effective before the start window with a flat lever path adds nothing; one still ramping adds only L[4] minus its start-window mean; (S8) a law effective after the window adds I(y) unchanged."
+     "added_checks": "(S7) a law effective before the start window with a flat lever path adds nothing; one still ramping adds only L[4] minus its start-window mean; (S8) a law effective after the window adds I(y) unchanged.",
+     "commit": "2c80ecd91"
     },
     {
      "date": "2026-11-26",
      "by": "coordinator ruling (Paul delegated the call), before any run with a ledger",
      "rule": "Ledger laws go inside the current-law path (the do-nothing line includes laws already passed, even those not yet in effect), under the ramp rule above, with three conditions: (a) the path is always reported decomposed, the trend part plus each law's part, so a reader can see and remove each law; (b) a law enters the path only if its ledger entry states its reach, whether it is a mandate or an opt-in, its effective date and its official source; a law missing any of these is a separate labelled line, never inside; an opt-in law is a separate line too, since its reach depends on local choices the ledger does not record; (c) the law parts are not validated against outcomes, and this is said on screen and in the documents.",
-     "validation_plan": "What would validate the law parts: protocol v2's minimum of 8 held-out reform episodes with post-reform permit years outside every fitted back-test window, scored once against the path with and without each law's part. Candidates as ledgers grow: Kansas SB 418 lot sizes and the HB 2088 and SB 418 clocks, New Hampshire single-stair buildings and multi-family homes on commercial land (their 2027 and later permits, not yet published), and the applied laws of other states' ledgers in the 51-state rollout. Not scheduled; registered when 8 eligible episodes exist."
+     "validation_plan": "What would validate the law parts: protocol v2's minimum of 8 held-out reform episodes with post-reform permit years outside every fitted back-test window, scored once against the path with and without each law's part. Candidates as ledgers grow: Kansas SB 418 lot sizes and the HB 2088 and SB 418 clocks, New Hampshire single-stair buildings and multi-family homes on commercial land (their 2027 and later permits, not yet published), and the applied laws of other states' ledgers in the 51-state rollout. Not scheduled; registered when 8 eligible episodes exist.",
+     "commit": "e8aebbd47"
     }
    ],
-   "closed": "2026-11-26"
+   "closed": "2026-11-26",
+   "registered": "2026-11-26",
+   "kind": "structural change, not a test",
+   "registered_commit": {
+    "commit": "2042fa1a3",
+    "committed": "2026-11-26T13:43:32-05:00"
+   }
   }
  ]
 }

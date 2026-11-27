@@ -865,6 +865,34 @@
   "fees": {
    "status": "none_in_screen",
    "note": "RSA 674:21, V (impact fees) was amended in 2025 (ch. 58, eff. Aug. 1, 2025); the text in force sets rules for how fees are calculated, kept and refunded, not a cut in their amount, so no state law matches the benchmark. Which words the 2025 chapter changed is not identified from the text in force alone."
-  }
+  },
+  "applied_laws": [
+   {
+    "id": "NH-SB282-2025",
+    "lever": "single_stair",
+    "lever_flag": {
+     "flag": "single-stair",
+     "value": "nh_sb282"
+    },
+    "status": "state_law",
+    "citation": "RSA 155-A:2, XII",
+    "effective_date": "2025-07-15",
+    "fetched": true,
+    "source_url": "https://gc.nh.gov/rsa/html/XII/155-A/155-A-2.htm"
+   },
+   {
+    "id": "NH-RSA674-80-2025",
+    "lever": "commercial_by_right",
+    "lever_flag": {
+     "flag": "commercial-by-right",
+     "value": "nh_rsa674_80"
+    },
+    "status": "state_law",
+    "citation": "RSA 674:79 to 674:80",
+    "effective_date": "2026-07-01",
+    "fetched": true,
+    "source_url": "https://gc.nh.gov/rsa/html/LXIV/674/674-mrg.htm"
+   }
+  ]
  }
 }

@@ -244,7 +244,7 @@
     "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2025&ActNum=0045.&SessInd=0",
     "retrieved": "2026-11-26",
     "sha256": "a06fdb5b794fee31f29204f20c7bf3165f0bb29521a25bbe47696785320a7792",
-    "text_path": "bills/sources/PA_ACT_2025_45.txt",
+    "text_path": "bills/sources/PA_ACT_2025_45_excerpt_pp1_20-22_70.txt",
     "text_sha256": "8e5d6f1345841b34517afe3f84034461386abb73e118fa84fb86e5a2c957f453",
     "read_by": "bills/law_ledger.py fetch",
     "excerpt_pages": [
@@ -254,6 +254,7 @@
      22,
      70
     ],
+    "excerpt_label": "pages 1, 20 to 22 and 70 of 70",
     "full_text_sha256": "f415116cba30e80be762dbca2536919c07854b2c8ebcb883404f6b5e3ecd6f87"
    },
    "quotes": [
@@ -416,6 +417,7 @@
   "fees": {
    "status": "none_in_screen",
    "note": "No act of the 2015 to 2026 screen changes development fees; the planning code's 1990 limits on impact fees are older than the screen and in the permit history (the fee benchmark's Pennsylvania companion uses documented fees)."
-  }
+  },
+  "applied_laws": []
  }
 }

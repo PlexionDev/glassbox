@@ -9,6 +9,7 @@ export interface BaselineLawsFile {
   runs: Record<string, { path: string; run_id: string; run_json_sha256: string }>;
   path: { label: string; five_year: LawCite }; trend: { label: string; five_year: LawCite };
   laws: BaselineLaw[]; benchmarks: Record<string, BenchmarkRow>;
+  already_state_law: { id: string; lever: string; label: string; effective: string }[];
 }
 
 export function parseBaselineLaws(x: unknown): BaselineLawsFile {

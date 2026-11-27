@@ -340,6 +340,34 @@
   "fees": {
    "status": "none_in_screen",
    "note": "Screen: the 2025 to 2026 biennium."
-  }
+  },
+  "applied_laws": [
+   {
+    "id": "KS-SB418-2026",
+    "lever": "lot_size_cap",
+    "lever_flag": {
+     "flag": "lot-size-cap",
+     "value": "ks_sb418"
+    },
+    "status": "state_law",
+    "citation": "2026 Kan. Sess. Laws, SB 418 (enrolled); amends K.S.A. 12-757 and 12-758",
+    "effective_date": "2026",
+    "fetched": true,
+    "source_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/sb_418/sb418_enrolled.pdf"
+   },
+   {
+    "id": "KS-HB2088-2025",
+    "lever": "approval_clock",
+    "lever_flag": {
+     "flag": "approval-clock",
+     "value": "ks_sb418_hb2088"
+    },
+    "status": "state_law",
+    "citation": "2025 Kan. Sess. Laws, HB 2088 (enrolled), Sec. 3; with SB 418 (2026) New Sec. 1(c)(2)",
+    "effective_date": "2025",
+    "fetched": true,
+    "source_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2088/hb2088_enrolled.pdf"
+   }
+  ]
  }
 }

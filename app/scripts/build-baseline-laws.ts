@@ -23,7 +23,7 @@ const sha = (t: string) => createHash("sha256").update(t).digest("hex");
 const q = (r: J) => [r.p10, r.p50, r.p90] as [number, number, number];
 
 export const PLACEMENT_TEXT: Record<string, string> = {
-  applied: "Inside the current-law path (only the part of its ramp-up the 2023 to 2025 permits do not already show)",
+  applied: "Already state law: inside the current-law path (only the part of its ramp-up the 2023 to 2025 permits do not already show), never added again as a scenario",
   in_history: "Already in the permit history the path is fitted to; nothing added",
   not_modelled: "Shown as its own line; not inside the path",
 };
@@ -56,6 +56,7 @@ export function buildBaselineLaws(abbr: string, fips: string, run: { doc: J; pat
         source_url: l.source?.url ?? null,
         part: i >= 0 ? cite(`/baseline_laws/laws/${i}/five_year_total`, bl!.laws[i].five_year_total) : null };
     }),
+    already_state_law: (reg.applied_laws as J[]).map((a) => ({ id: a.id, lever: a.lever, label: `Already state law: ${a.citation}`, effective: a.effective_date })),
     benchmarks: Object.fromEntries(Object.entries(reg.levers as J).map(([k, r]) => [k, {
       status: r.status, label: r.status === "state_law" || r.status === "partial_state_law" ? `${REGISTER_TEXT[r.status]}: ${r.citation}` : REGISTER_TEXT[r.status],
       differs: r.differs ?? [], note: r.note ?? null, citation: r.citation ?? null, effective: r.effective_date ?? null, fetched: !!r.fetched }])),

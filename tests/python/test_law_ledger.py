@@ -26,7 +26,7 @@ def test_every_ledger_law_enacted_and_cited():
             assert law["treatment"] in L.TREATMENTS
             for q in law.get("quotes", []):
                 assert len(q["citation"]["quote"].split()) < 15 and q["citation"]["page"] >= 1
-        assert set(d["benchmark_register"]) == set(L.BENCHMARKS)
+        assert set(d["benchmark_register"]) == set(L.BENCHMARKS) | {"applied_laws"}
 
 
 def _rules(abbr):
@@ -56,3 +56,18 @@ def test_register_covers_every_state():
     assert reg["states"]["NH"]["levers"]["adu"]["status"] == "state_law"
     assert reg["states"]["NH"]["levers"]["adu"]["citation"].startswith("RSA 674:71")
     assert reg["states"]["AL"]["levers"]["adu"] == {"status": "not_checked", "fetched": False}
+
+
+def test_excerpt_checked_against_its_record_and_the_full_text(tmp_path, monkeypatch):
+    ledgers = L.build(write=False)
+    assert L.check_excerpts(ledgers) == []
+    man = json.loads(L.MANIFEST.read_text())
+    rec = man["states"]["pa"]["excerpts"]
+    (path, r), = rec.items()
+    assert r["label"] == "pages 1, 20 to 22 and 70 of 70" and r["full_text_url"].startswith("https://www.palegis.us/")
+    bad = copy.deepcopy(man)
+    bad["states"]["pa"]["excerpts"][path]["sha256"] = "0" * 64
+    p = tmp_path / "m.json"
+    p.write_text(json.dumps(bad))
+    monkeypatch.setattr(L, "MANIFEST", p)
+    assert any("excerpt record" in x for x in L.check_excerpts(ledgers))
