@@ -1,0 +1,78 @@
+{
+ "what": "E-199 demo runs (D-440): Pennsylvania live data, seed 42, default draws, --sensitivity skip; five-year ADU homes of every type, 2027 to 2031, median and 80% range. Demo figures, not published: the integration pass reruns every published file.",
+ "decision": "D-440",
+ "experiment": "E-199",
+ "committed_overlay_commands_on_version6_code": {
+  "note": "the bills' committed overlay commands (no new flag) on this branch's code: only the conversion hazard scope differs from the published freeze-5.1 runs (8,248 and 8,013)",
+  "hb2186": {
+   "p10": 4563,
+   "p50": 8232,
+   "p90": 14143
+  },
+  "sb1346": {
+   "p10": 4428,
+   "p50": 7993,
+   "p90": 13725
+  }
+ },
+ "version6_flags": {
+  "as_first_closed": {
+   "hb2186": {
+    "p10": 4896,
+    "p50": 8757,
+    "p90": 14901,
+    "philadelphia_county_p50": 253,
+    "allegheny_county_p50": 600,
+    "attached_lots_p50": 698
+   },
+   "sb1346": {
+    "p10": 4316,
+    "p50": 7791,
+    "p90": 13387,
+    "allegheny_county_p50": 452
+   }
+  },
+  "after_correction_1_fallback_pool": {
+   "hb2186": {
+    "p10": 4911,
+    "p50": 8815,
+    "p90": 14972,
+    "philadelphia_county_p50": 253,
+    "allegheny_county_p50": 604,
+    "attached_lots_p50": 748
+   },
+   "sb1346": {
+    "p10": 4315,
+    "p50": 7792,
+    "p90": 13383,
+    "allegheny_county_p50": 451
+   }
+  },
+  "after_corrections_1_and_2": {
+   "hb2186": {
+    "p10": 4910,
+    "p50": 8805,
+    "p90": 14967,
+    "philadelphia_county_p50": 253,
+    "allegheny_county_p50": 604,
+    "attached_lots_p50": 746,
+    "attached_lots_philadelphia_p50": 177,
+    "attached_lots_allegheny_p50": 27
+   },
+   "sb1346": {
+    "p10": 4315,
+    "p50": 7792,
+    "p90": 13383,
+    "allegheny_county_p50": 451
+   }
+  }
+ },
+ "corrections": {
+  "1": "the AHS other-metro pool left out Philadelphia (its own geography) and the New York metro (35620), as its label says; before, every metro code but not-metro went in",
+  "2": "HB 2186 exempts only a whole basement or attic floor: interior conversions are exempt in the AHS basement share only (attics cannot be separated); SB 1346 has no such exemption, so it does not move"
+ },
+ "commands": {
+  "hb2186": "node cli/run.ts --state 42 --adu-attached-lots on --adu-headline all_types --adu-size-cap hb2186 --sensitivity skip",
+  "sb1346": "node cli/run.ts --state 42 --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --adu-size-cap sb1346 --sensitivity skip"
+ }
+}

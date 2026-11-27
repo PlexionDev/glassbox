@@ -56,24 +56,28 @@ export interface SizeCapRule {
   shareOfHouse: number;
   /** ... or this many sq ft, whichever is less. */
   capFloorSqft: number;
-  /** ADU types the bill exempts from the cap (HB 2186: a whole basement or attic floor, so interior conversions). */
-  exemptTypes: readonly string[];
+  /** ADU types that may take the bill's basement-or-attic exemption (HB 2186: a cap may not be below "the entire floor
+   *  plate of a basement or attic"). Only the share of such conversions in a basement is exempt, read as the AHS share of
+   *  homes with a basement (D-440 correction, E-199); attics cannot be separated in the AHS, so attic conversions take the
+   *  cap (understates slightly), and main-floor conversions and junior ADUs take it too. */
+  basementOrAtticExemptTypes: readonly string[];
   citation: string;
 }
 
 export const ADU_SIZE_CAPS: Record<"hb2186" | "sb1346", SizeCapRule> = {
-  hb2186: { shareOfHouse: 0.5, capFloorSqft: 850, exemptTypes: ["interior_conversion_or_junior_adu"], citation: "HB 2186 § 6305(2), p3 l24 to 28" },
-  sb1346: { shareOfHouse: 0.5, capFloorSqft: 1250, exemptTypes: [], citation: "SB 1346 § 603.2(f), p4 l30 to p5 l3" },
+  hb2186: { shareOfHouse: 0.5, capFloorSqft: 850, basementOrAtticExemptTypes: ["interior_conversion_or_junior_adu"], citation: "HB 2186 § 6305(2), p3 l24 to 28" },
+  sb1346: { shareOfHouse: 0.5, capFloorSqft: 1250, basementOrAtticExemptTypes: [], citation: "SB 1346 § 603.2(f), p4 l30 to p5 l3" },
 };
 
 /**
  * Share of houses on which a municipality may cap an ADU of `unitSqft` below that size: those where the lowest cap
- * the bill allows, min(share × floor area, cap floor), is under the unit. 0 for an exempt type.
+ * the bill allows, min(share × floor area, cap floor), is under the unit; for a type that may take a basement-or-attic
+ * exemption, times the share not in a basement (1 − the homes' basement share).
  */
 export function capBindsShare(s: HomeStock, unitSqft: number, rule: SizeCapRule, type: string): number {
-  if (rule.exemptTypes.includes(type)) return 0;
-  if (unitSqft > rule.capFloorSqft) return 1;
-  return shareBelow(s, unitSqft / rule.shareOfHouse);
+  const notExempt = rule.basementOrAtticExemptTypes.includes(type) ? 1 - Math.min(1, Math.max(0, s.basement)) : 1;
+  if (unitSqft > rule.capFloorSqft) return notExempt;
+  return notExempt * shareBelow(s, unitSqft / rule.shareOfHouse);
 }
 
 /** Share of a type's lots kept under the limit: 1 − (share of municipalities that tie the cap to the house) × binds. */

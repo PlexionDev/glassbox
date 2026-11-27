@@ -7030,7 +7030,7 @@
    "rule": "Structural pass bar (all must hold on the demo run of each bill, seed 42, 2,000 draws or more): (a) with neither new flag set, the ADU benchmark, missing middle, parking, TOD and fee results equal the version 5 golden fixtures (only the ADU-types variant and the all-type headline may move, through the conversion hazard change); (b) in every county and draw, homes on attached lots never exceed attached lots, and detached ADUs and additions there never exceed the attached lots with room; (c) in every county and draw, the size limit never raises the all-type five-year total by more than 0.1% (with against without the limit, same draws; lots a capped type gives up may go to another type with a different current-law share, so the total can move very slightly either way, while a single type may rise); (d) SB 1346 has no homes on attached lots. Any accuracy claim needs unseen evidence: none is made here. If the coordinator judges that the sealed fresh ADU set is the right test, it is registered separately for one later scoring by the coordinator; this lane does not open it.",
    "decisions": "D-440",
    "decision": "keep",
-   "note": "Registered 2026-11-26 and committed (cd62d8fae8) before the changed model was run on real data; a structural change, not a test, so no protocol v2 registration file. Structural pass bar met on all four checks. Demo figures are not published: the integration pass reruns every published file, and the bill overlays take --adu-attached-lots on and --adu-size-cap with that rerun (bills/README.md). Hazard multipliers for garage and interior conversions: wind (three tiers), seismic (two) and snow (two) replaced by zero; flood, cold-climate and wildfire kept; attached additions keep every add-on; the valuation share and insurance kept. Transfer factor: kept, one shared draw for every type. No accuracy claim; the sealed fresh ADU set was not opened. The two parameters moved from assumptions/levers/adu_bill_lots.yaml (as registered) to assumptions/version6/adu_bill_lots.yaml, unchanged, so the input-medians file keeps every existing index.",
+   "note": "Registered 2026-11-26 and committed (cd62d8fae8) before the changed model was run on real data; a structural change, not a test, so no protocol v2 registration file. Structural pass bar met on all four checks. Demo figures are not published: the integration pass reruns every published file, and the bill overlays take --adu-attached-lots on and --adu-size-cap with that rerun (bills/README.md). Hazard multipliers for garage and interior conversions: wind (three tiers), seismic (two) and snow (two) replaced by zero; flood, cold-climate and wildfire kept; attached additions keep every add-on; the valuation share and insurance kept. Transfer factor: kept, one shared draw for every type. No accuracy claim; the sealed fresh ADU set was not opened. The two parameters moved from assumptions/levers/adu_bill_lots.yaml (as registered) to assumptions/version6/adu_bill_lots.yaml, unchanged, so the input-medians file keeps every existing index. Corrections of 2026-11-27 (two, listed under corrections, demo record validation/experiments/e199/demo_runs.json): the registered hypothesis, rule and result above are unchanged; the four structural checks still pass after both. The registered expectation that the rise is largest in Philadelphia, then Allegheny and Delaware, is missed for Allegheny (its rise is small: 594 to 604 after the corrections, while Montgomery's attached lots add more) and stays recorded as missed.",
    "before": {
     "HB 2186 all types (published freeze-5.1 run)": "8,248 (80% range 4,583 to 14,160)",
     "SB 1346 all types (published)": "8,013 (4,444 to 13,751)",
@@ -7046,7 +7046,33 @@
     "SB 1346 all types": "7,791 (4,316 to 13,387); conversion hazard scope alone 7,993; without the size limit 7,993",
     "checks": "(a) golden fixtures and live: no headline field moved; only the ADU-types variant, the all-types side-by-side line and the variant's method text changed (accepted under E-199); (b) attached-lot homes minus attached lots, max 0; yard types minus attached lots with room, max 0; (c) largest relative rise of the all-type county total under the size limit 0; (d) SB 1346 run has no attached-lot block"
    },
-   "closed": "2026-11-26"
+   "closed": "2026-11-26",
+   "corrections": [
+    {
+     "date": "2026-11-27",
+     "what": "Bug fix after an independent review, not a re-fit: the AHS other-metro pool that Pittsburgh-area and other Pennsylvania metro counties fall back to took every metro code, Philadelphia's (37980) and the New York metro's (35620) included; it now leaves both out, as its label says (pipeline/adu_lot_stock.py).",
+     "before": {
+      "HB 2186": "8,757 (4,896 to 14,901); Philadelphia County 253; Allegheny 600",
+      "SB 1346": "7,791 (4,316 to 13,387); Allegheny 452"
+     },
+     "after": {
+      "HB 2186": "8,815 (4,911 to 14,972); Philadelphia County 253; Allegheny 604",
+      "SB 1346": "7,792 (4,315 to 13,383); Allegheny 451"
+     }
+    },
+    {
+     "date": "2026-11-27",
+     "what": "Correction after the same review: HB 2186 section 6305(2) exempts only the entire floor plate of a basement or attic, so interior conversions are exempt only in the AHS basement share (attics cannot be separated and take the cap); main-floor conversions and junior ADUs take the cap. SB 1346 section 603.2(f) has no such exemption, as coded, so it does not move (cli/adu-lots.ts).",
+     "before": {
+      "HB 2186": "8,815 (4,911 to 14,972); Philadelphia County 253; Allegheny 604",
+      "SB 1346": "7,792 (4,315 to 13,383); Allegheny 451"
+     },
+     "after": {
+      "HB 2186": "8,805 (4,910 to 14,967); Philadelphia County 253; Allegheny 604; on attached lots 746 (Philadelphia 177, Allegheny 27)",
+      "SB 1346": "7,792 (4,315 to 13,383); Allegheny 451"
+     }
+    }
+   ]
   }
  ]
 }

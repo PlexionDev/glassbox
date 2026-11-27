@@ -37,6 +37,8 @@ def planned() -> list[tuple[str, str, Path]]:
     out += [("parta_census_1990_stf3a", f"{STF3A}{d}/{f}", RAW / "parta_census_1990_stf3a" / d / f) for d in STF3A_DISCS for f in STF3A_FILES]
     out.append(("parta_census_1990_ua", "https://www2.census.gov/geo/tiger/PREVGENZ/ua/ua99_d90_shp.zip", RAW / "parta_census_1990_ua" / "ua99_d90_shp.zip"))
     out += [("parta_ahs_puf", f"{AHS}{y}/{f}", RAW / "parta_ahs_puf" / f"ahs{y}_national_flat_csv.zip") for y, f in AHS_FILES.items()]
+    # D-440: the 2023 value labels package, whose codes pipeline/adu_lot_stock.py reads (UNITSIZE, FOUNDTYPE, GARAGE, LOTSIZE)
+    out.append(("parta_ahs_puf", f"{AHS}2023/AHS%202023%20Value%20Labels%20Package.zip", RAW / "parta_ahs_puf" / "ahs2023_value_labels.zip"))
     out.append(("parta_cbsa_2013", "https://www2.census.gov/programs-surveys/popest/datasets/2010-2015/metro/totals/cbsa-est2015-alldata.csv",
                 RAW / "parta_cbsa_2013" / "cbsa-est2015-alldata.csv"))
     out.append(("parta_pa_farmland_easements", "https://www.pasda.psu.edu/download/weconservepa/FarmEasements202610.zip",

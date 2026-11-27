@@ -22,8 +22,10 @@ test("the size limit binds below twice the unit, never on an exempt type, and on
   const hb = ADU_SIZE_CAPS.hb2186, sb = ADU_SIZE_CAPS.sb1346;
   // 600 sq ft unit: a municipality may cap it where the house is under 1,200 sq ft
   assert.ok(Math.abs(capBindsShare(even, 600, hb, "detached") - shareBelow(even, 1200)) < 1e-12);
-  assert.equal(capBindsShare(even, 550, hb, "interior_conversion_or_junior_adu"), 0); // whole basement or attic floor (HB 2186)
-  assert.ok(capBindsShare(even, 550, sb, "interior_conversion_or_junior_adu") > 0); // SB 1346 has no such exemption
+  // HB 2186 exempts a whole basement or attic floor: only the basement share (0.8 here) is exempt; main-floor units take the cap
+  assert.ok(Math.abs(capBindsShare(even, 550, hb, "interior_conversion_or_junior_adu") - 0.2 * shareBelow(even, 1100)) < 1e-12);
+  assert.equal(capBindsShare({ ...even, basement: 1 }, 550, hb, "interior_conversion_or_junior_adu"), 0);
+  assert.ok(Math.abs(capBindsShare(even, 550, sb, "interior_conversion_or_junior_adu") - shareBelow(even, 1100)) < 1e-12); // SB 1346: no exemption
   assert.equal(capBindsShare(even, 900, hb, "attached_addition"), 1); // above the 850 sq ft floor every house may cap it
   for (const b of [0, 0.3, 1]) for (const t of [0, 0.24, 1]) { const k = sizeCapKeep(b, t); assert.ok(k >= 0 && k <= 1); }
   assert.equal(sizeCapKeep(0.4, 0), 1);
