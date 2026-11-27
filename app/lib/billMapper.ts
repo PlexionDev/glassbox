@@ -124,6 +124,8 @@ export function mapBill(text: string): Mapping {
   clauses.forEach((c, i) => {
     let hit = false;
     for (const r of MAP_RULES) {
+      // an ADU clause names house types only to say where ADUs go; it is never a homes-per-lot setting
+      if (r.lever === "homes_per_lot" && /\baccessory dwelling/i.test(c)) continue;
       const m = r.re.exec(c);
       if (!m) continue;
       const v = r.read(m);

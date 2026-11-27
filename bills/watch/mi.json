@@ -2,7 +2,7 @@
  "schema_version": 1,
  "state": "MI",
  "state_name": "Michigan",
- "checked_utc": "2026-11-27T09:17:10Z",
+ "checked_utc": "2026-11-27T11:27:07Z",
  "check_date": "2026-11-27",
  "verdict": "read",
  "session": {
@@ -18,17 +18,17 @@
   "robots": {
    "host": "www.legislature.mi.gov",
    "robots_url": "https://www.legislature.mi.gov/robots.txt",
-   "checked_utc": "2026-11-27T09:17:10Z",
+   "checked_utc": "2026-11-27T11:27:07Z",
    "verdict": "robots read",
    "root_allowed": true
   },
   "reads": [
    {
     "url": "https://www.legislature.mi.gov/Reports/BillSummary?sessionID=16&amendsLine=False",
-    "accessed_utc": "2026-11-27T09:17:11Z",
+    "accessed_utc": "2026-11-27T11:27:07Z",
     "verdict": "read",
     "bytes": 372352,
-    "sha256": "edd0ada1b98f5fcd16673f80b6ce47a4b21db9db2752710e0ff9ee2dc0ab93bd"
+    "sha256": "559eb9c38745a47f749cd41784fb359bf05907d14f00f531207fc193edd8cc83"
    }
   ]
  },
@@ -56,7 +56,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billengrossed/House/htm/2025-HEBH-4027.htm",
+    "printers_number": "2025-HEBH-4027",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb4027_2025-HEBH-4027.txt",
+    "sha256": "12847a2d17276351715a9583c0d9c1beaa243aac3f127a39393c11ca8d6b8242",
+    "chars": 3750
+   }
   },
   {
    "id": "hb4028",
@@ -78,7 +86,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billengrossed/House/htm/2025-HEBH-4028.htm",
+    "printers_number": "2025-HEBH-4028",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb4028_2025-HEBH-4028.txt",
+    "sha256": "ea52624ca973fc21beb137e2e15182c36283e4bd26f04253f41a75b307d3ab29",
+    "chars": 3606
+   }
   },
   {
    "id": "hb4049",
@@ -102,7 +118,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2025-HIB-4049.htm",
+    "printers_number": "2025-HIB-4049",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb4049_2025-HIB-4049.txt",
+    "sha256": "7f5049bffca549b70e84aa2feab35b0fff98125e5bfc6a00a47d0e8cd861e780",
+    "chars": 1144
+   }
   },
   {
    "id": "hb4081",
@@ -125,7 +149,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billengrossed/House/htm/2025-HEBH-4081.htm",
+    "printers_number": "2025-HEBH-4081",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb4081_2025-HEBH-4081.txt",
+    "sha256": "0c6fc9b50ad3d15c905ed54aea01de5e646a4d16d1888f1681cecd855784e503",
+    "chars": 3643
+   }
   },
   {
    "id": "hb4085",
@@ -150,7 +182,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2025-HIB-4085.htm",
+    "printers_number": "2025-HIB-4085",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb4085_2025-HIB-4085.txt",
+    "sha256": "41f1a1c65bb04a68872bc4f49448b9f50c8cd414e44a3c458ea1c8bf89a5b4ea",
+    "chars": 2152
+   }
   },
   {
    "id": "hb4097",
@@ -172,7 +212,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2025-HIB-4097.htm",
+    "printers_number": "2025-HIB-4097",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb4097_2025-HIB-4097.txt",
+    "sha256": "0453336f08c4ab783de1cefd69836db0730d8627a4034ee9ae7dacf95e3a1484",
+    "chars": 1766
+   }
   },
   {
    "id": "hb4197",
@@ -194,7 +242,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2025-HIB-4197.htm",
+    "printers_number": "2025-HIB-4197",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb4197_2025-HIB-4197.txt",
+    "sha256": "35f4e78dc723c6064069e74e2a8ff7eeb61d1c232927f0ddaefda8bf23d2d6ba",
+    "chars": 5293
+   }
   },
   {
    "id": "hb4224",
@@ -216,7 +272,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2025-HIB-4224.htm",
+    "printers_number": "2025-HIB-4224",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb4224_2025-HIB-4224.txt",
+    "sha256": "d05bf35e01d6261230bc19685a040e681a8fd1baf3454ad20f6f36f3b9bfbb74",
+    "chars": 5852
+   }
   },
   {
    "id": "hb4341",
@@ -239,7 +303,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billengrossed/House/htm/2025-HEBH-4341.htm",
+    "printers_number": "2025-HEBH-4341",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb4341_2025-HEBH-4341.txt",
+    "sha256": "8cec34b6e38e895615cab1181abe61f3c1b50c402bd831967a2c38ee4ba3eb71",
+    "chars": 522
+   }
   },
   {
    "id": "hb4363",
@@ -261,7 +333,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2025-HIB-4363.htm",
+    "printers_number": "2025-HIB-4363",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb4363_2025-HIB-4363.txt",
+    "sha256": "59fa5aa9ea4dbe1762f8fd56fa8bbd56ae3a5ecba70ade84b2a4a87a79c02e4e",
+    "chars": 263
+   }
   },
   {
    "id": "hb4539",
@@ -284,7 +364,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billengrossed/House/htm/2025-HEBH-4539.htm",
+    "printers_number": "2025-HEBH-4539",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb4539_2025-HEBH-4539.txt",
+    "sha256": "585526502eb5a31f7bcffb60485be833fe80a8b546fe19a19803265adfee186c",
+    "chars": 8266
+   }
   },
   {
    "id": "hb4540",
@@ -307,7 +395,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billengrossed/House/htm/2025-HEBH-4540.htm",
+    "printers_number": "2025-HEBH-4540",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb4540_2025-HEBH-4540.txt",
+    "sha256": "d9cd062612e29954814e24ee5d5ab1accdf23f281a1523b9b15d0c4304639d26",
+    "chars": 3274
+   }
   },
   {
    "id": "hb4762",
@@ -329,7 +425,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2025-HIB-4762.htm",
+    "printers_number": "2025-HIB-4762",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb4762_2025-HIB-4762.txt",
+    "sha256": "7a356a321b4d3162cb51c0675c977158d7a39670b1591656083baa89f5cefc87",
+    "chars": 4616
+   }
   },
   {
    "id": "hb4850",
@@ -352,7 +456,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2025-HIB-4850.htm",
+    "printers_number": "2025-HIB-4850",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb4850_2025-HIB-4850.txt",
+    "sha256": "36ac449ad00dbf566d3d0d36b1aed7d52f4b753e71ed98b7b787ab660d462a4b",
+    "chars": 2056
+   }
   },
   {
    "id": "hb4866",
@@ -374,7 +486,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2025-HIB-4866.htm",
+    "printers_number": "2025-HIB-4866",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb4866_2025-HIB-4866.txt",
+    "sha256": "81913ac81e71f87e6353ff12609d0c9a099968d457446576bb5ec4bbf4912d82",
+    "chars": 7184
+   }
   },
   {
    "id": "hb5033",
@@ -396,7 +516,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2025-HIB-5033.htm",
+    "printers_number": "2025-HIB-5033",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb5033_2025-HIB-5033.txt",
+    "sha256": "9b29585c57d9154ee147ce8adabb985215fbae0ef9ad9bf50d0e03700a69e86d",
+    "chars": 3465
+   }
   },
   {
    "id": "hb5045",
@@ -418,7 +546,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billengrossed/House/htm/2025-HEBH-5045.htm",
+    "printers_number": "2025-HEBH-5045",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb5045_2025-HEBH-5045.txt",
+    "sha256": "44d063f59c577d39580caf0d4384b730847ebc2d7909a8e39b3fee737280f25e",
+    "chars": 6089
+   }
   },
   {
    "id": "hb5056",
@@ -441,7 +577,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2025-HIB-5056.htm",
+    "printers_number": "2025-HIB-5056",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb5056_2025-HIB-5056.txt",
+    "sha256": "01e9db0182d5ffa381f060e61e99111b4944640bf90a8f05eb846c06fdd73b6e",
+    "chars": 12203
+   }
   },
   {
    "id": "hb5057",
@@ -466,7 +610,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2025-HIB-5057.htm",
+    "printers_number": "2025-HIB-5057",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb5057_2025-HIB-5057.txt",
+    "sha256": "96ad2a8724e16f810f6b3b7e013926b0bfa38751e1599e8bb764309499f1314f",
+    "chars": 1153
+   }
   },
   {
    "id": "hb5073",
@@ -488,7 +640,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2025-HIB-5073.htm",
+    "printers_number": "2025-HIB-5073",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb5073_2025-HIB-5073.txt",
+    "sha256": "ab5ec1086698a14bc3e07f9c0c5cf3aca960c1b178e2698d72733091fc8d45e3",
+    "chars": 71748
+   }
   },
   {
    "id": "hb5144",
@@ -510,7 +670,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2025-HIB-5144.htm",
+    "printers_number": "2025-HIB-5144",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb5144_2025-HIB-5144.txt",
+    "sha256": "475c260479a12769b6bb28da8e3ec17e5641fe775fa962f64144f4057f3283be",
+    "chars": 10081
+   }
   },
   {
    "id": "hb5355",
@@ -532,7 +700,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2025-HIB-5355.htm",
+    "printers_number": "2025-HIB-5355",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb5355_2025-HIB-5355.txt",
+    "sha256": "c459728989790dc90fb68b657363d7d10b97d8030e9eac972de3c0c29e73636c",
+    "chars": 12496
+   }
   },
   {
    "id": "hb5400",
@@ -555,7 +731,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2025-HIB-5400.htm",
+    "printers_number": "2025-HIB-5400",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb5400_2025-HIB-5400.txt",
+    "sha256": "bbffd6e9b0b687f4b75a8ce669b44bcefb820c0aada296c25f9a2a130ae88aef",
+    "chars": 355
+   }
   },
   {
    "id": "hb5401",
@@ -577,7 +761,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2025-HIB-5401.htm",
+    "printers_number": "2025-HIB-5401",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb5401_2025-HIB-5401.txt",
+    "sha256": "182f87322f3789a5031fc44fef92eb5e3c313cfb70326522cdf6ef5e213de9bd",
+    "chars": 354
+   }
   },
   {
    "id": "hb5529",
@@ -601,7 +793,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2026-HIB-5529.htm",
+    "printers_number": "2026-HIB-5529",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb5529_2026-HIB-5529.txt",
+    "sha256": "6c235d028fcd645790f311a7f56802acbce66d4c5106da8191e831af5bd6f392",
+    "chars": 12994
+   }
   },
   {
    "id": "hb5530",
@@ -627,7 +827,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2026-HIB-5530.htm",
+    "printers_number": "2026-HIB-5530",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb5530_2026-HIB-5530.txt",
+    "sha256": "b3e33ace91b203619b7c9746f0410a200d213394a6c368807e6e740cedd5e82b",
+    "chars": 2467
+   }
   },
   {
    "id": "hb5531",
@@ -651,7 +859,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2026-HIB-5531.htm",
+    "printers_number": "2026-HIB-5531",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb5531_2026-HIB-5531.txt",
+    "sha256": "8c47bd257d00e83e16c71da0ccd7c529edc03cda2db424bec50c96d4d646db3c",
+    "chars": 3916
+   }
   },
   {
    "id": "hb5532",
@@ -675,7 +891,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2026-HIB-5532.htm",
+    "printers_number": "2026-HIB-5532",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb5532_2026-HIB-5532.txt",
+    "sha256": "a79f55dcd784babe4143a9cf42a35ce77290d67ce5529c330c14bb46470bfd47",
+    "chars": 4176
+   }
   },
   {
    "id": "hb5542",
@@ -697,7 +921,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2026-HIB-5542.htm",
+    "printers_number": "2026-HIB-5542",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb5542_2026-HIB-5542.txt",
+    "sha256": "5aeaa84da5df728e8a5c0ea33de4da20276f22ddac2c0c34f1e1bc0620dfe8e2",
+    "chars": 2568
+   }
   },
   {
    "id": "hb5570",
@@ -765,7 +997,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billengrossed/House/htm/2026-HEBH-5577.htm",
+    "printers_number": "2026-HEBH-5577",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb5577_2026-HEBH-5577.txt",
+    "sha256": "8d3e0d6e1c3192f28f34c3bdd6bc2d191f425c25e9cd033dd1d3020fc4ba1972",
+    "chars": 8689
+   }
   },
   {
    "id": "hb5581",
@@ -789,7 +1029,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2026-HIB-5581.htm",
+    "printers_number": "2026-HIB-5581",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb5581_2026-HIB-5581.txt",
+    "sha256": "5d4c9447dbdd668848440a315d42498b22aa11d2a28af9e8a721fc0334ee6222",
+    "chars": 2335
+   }
   },
   {
    "id": "hb5582",
@@ -815,7 +1063,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2026-HIB-5582.htm",
+    "printers_number": "2026-HIB-5582",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb5582_2026-HIB-5582.txt",
+    "sha256": "84cf233844a324e48cfe2b057333fe04403705d24f9c9b8bff2ab5789c828031",
+    "chars": 918
+   }
   },
   {
    "id": "hb5583",
@@ -839,7 +1095,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2026-HIB-5583.htm",
+    "printers_number": "2026-HIB-5583",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb5583_2026-HIB-5583.txt",
+    "sha256": "338d5ed856333cc9675954c6e693643bfcd5c98c201c8da21e9363e2f096f1c7",
+    "chars": 1482
+   }
   },
   {
    "id": "hb5584",
@@ -865,7 +1129,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2026-HIB-5584.htm",
+    "printers_number": "2026-HIB-5584",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb5584_2026-HIB-5584.txt",
+    "sha256": "8e2684dea7a44d0452e76a3b61e28d4a95745cb84d9e9c498907c48d3aa2340b",
+    "chars": 7135
+   }
   },
   {
    "id": "hb5585",
@@ -894,7 +1166,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2026-HIB-5585.htm",
+    "printers_number": "2026-HIB-5585",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb5585_2026-HIB-5585.txt",
+    "sha256": "28410667a2806d742946fc3b5ce9e4bfdf9556df1b56e5d09cc32550385f9e01",
+    "chars": 8640
+   }
   },
   {
    "id": "hb5597",
@@ -916,7 +1196,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2026-HIB-5597.htm",
+    "printers_number": "2026-HIB-5597",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb5597_2026-HIB-5597.txt",
+    "sha256": "e4d7b276730ea3c3faaa67e8651c3c84954fd45f477c8f23ce0bec78dd2db7c0",
+    "chars": 9393
+   }
   },
   {
    "id": "hb5660",
@@ -938,7 +1226,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2026-HIB-5660.htm",
+    "printers_number": "2026-HIB-5660",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb5660_2026-HIB-5660.txt",
+    "sha256": "9f155b611b7fb20433230066de08f89d5459c04d55cac26a9f745061f7bd87fb",
+    "chars": 44407
+   }
   },
   {
    "id": "hb5661",
@@ -960,7 +1256,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2026-HIB-5661.htm",
+    "printers_number": "2026-HIB-5661",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb5661_2026-HIB-5661.txt",
+    "sha256": "f14b24fd34a19da84724c8bb8de8b784546d5e3afb3939a9452e36c8e082e514",
+    "chars": 25501
+   }
   },
   {
    "id": "hb5700",
@@ -982,7 +1286,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2026-HIB-5700.htm",
+    "printers_number": "2026-HIB-5700",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb5700_2026-HIB-5700.txt",
+    "sha256": "75a3e3b52e9e65d3b6ebb65d2c8e61698c9051fd6a0da7c07e855307386d69d2",
+    "chars": 6486
+   }
   },
   {
    "id": "hb5716",
@@ -1004,7 +1316,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2026-HIB-5716.htm",
+    "printers_number": "2026-HIB-5716",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb5716_2026-HIB-5716.txt",
+    "sha256": "cc828b49af5a2c67f5b59e03da3a4eec503645cb9f35432b99b435ff04e88061",
+    "chars": 6567
+   }
   },
   {
    "id": "hb5732",
@@ -1026,7 +1346,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2026-HIB-5732.htm",
+    "printers_number": "2026-HIB-5732",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb5732_2026-HIB-5732.txt",
+    "sha256": "b6a34db42b72ca2df53d03a6725f5c2d4da009f9eb395922e8cfcf2be7478d6a",
+    "chars": 4448
+   }
   },
   {
    "id": "hb5784",
@@ -1048,11 +1376,17 @@
     "subject: Housing with title: plans?"
    ],
    "encoded": null,
-   "change": "changed",
-   "changed_fields": [
-    "title"
-   ],
-   "first_seen": "2026-11-27"
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2026-HIB-5784.htm",
+    "printers_number": "2026-HIB-5784",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb5784_2026-HIB-5784.txt",
+    "sha256": "70a053dc530678868ada35f19a1ed2b07070423d6fd8ebbb99fcbacf20d1bd2c",
+    "chars": 6489
+   }
   },
   {
    "id": "hb5804",
@@ -1075,7 +1409,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2026-HIB-5804.htm",
+    "printers_number": "2026-HIB-5804",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb5804_2026-HIB-5804.txt",
+    "sha256": "a3ad994258a4f72ae2886a6a7f86f9d4c82413793761d5718c54d96788cb05a5",
+    "chars": 7894
+   }
   },
   {
    "id": "hb5805",
@@ -1098,7 +1440,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billengrossed/House/htm/2026-HEBH-5805.htm",
+    "printers_number": "2026-HEBH-5805",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb5805_2026-HEBH-5805.txt",
+    "sha256": "3b0a29c26cb1952e997545e420247487d9e07193b282337a7a82372319177aca",
+    "chars": 40812
+   }
   },
   {
    "id": "hb5806",
@@ -1165,7 +1515,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2026-HIB-5809.htm",
+    "printers_number": "2026-HIB-5809",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb5809_2026-HIB-5809.txt",
+    "sha256": "4c72bfb0751af34059bedf308e3fdcf77f8888e5273f540ad629d26b6a04497e",
+    "chars": 25825
+   }
   },
   {
    "id": "hb5824",
@@ -1187,7 +1545,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2026-HIB-5824.htm",
+    "printers_number": "2026-HIB-5824",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb5824_2026-HIB-5824.txt",
+    "sha256": "a3bdc4c86f1f412d00ebde2d37ab2b0e4df4deb6c1de351c7cbfadf4066de636",
+    "chars": 1793
+   }
   },
   {
    "id": "hb5905",
@@ -1209,7 +1575,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2026-HIB-5905.htm",
+    "printers_number": "2026-HIB-5905",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb5905_2026-HIB-5905.txt",
+    "sha256": "7cf32279eaab0ab77af945584e6949b73eed2d8f319bb9e555a5abc56d17e03d",
+    "chars": 10041
+   }
   },
   {
    "id": "hb5932",
@@ -1232,7 +1606,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billengrossed/House/htm/2026-HEBH-5932.htm",
+    "printers_number": "2026-HEBH-5932",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb5932_2026-HEBH-5932.txt",
+    "sha256": "a417137d309fc789ff7782a24b25b03d69fbb2daff173c6c92f07a7b276c1dd3",
+    "chars": 1644
+   }
   },
   {
    "id": "hb5933",
@@ -1255,7 +1637,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billengrossed/House/htm/2026-HEBH-5933.htm",
+    "printers_number": "2026-HEBH-5933",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb5933_2026-HEBH-5933.txt",
+    "sha256": "d988be5ce70f2bde93d918986d1c66ec0b51323fd123c81d882f13c4c5007cca",
+    "chars": 3540
+   }
   },
   {
    "id": "hb5934",
@@ -1277,7 +1667,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billengrossed/House/htm/2026-HEBH-5934.htm",
+    "printers_number": "2026-HEBH-5934",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb5934_2026-HEBH-5934.txt",
+    "sha256": "4cb92c4b8dc8718dfdbdb4067b25c8323ef59102bd0c1673b0402013fd67153e",
+    "chars": 830
+   }
   },
   {
    "id": "hb5935",
@@ -1300,7 +1698,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billengrossed/House/htm/2026-HEBH-5935.htm",
+    "printers_number": "2026-HEBH-5935",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb5935_2026-HEBH-5935.txt",
+    "sha256": "cc5c6522ccafe5aafb978f21f3585764ef88c5ab94e90846338f0d198f24168c",
+    "chars": 1853
+   }
   },
   {
    "id": "hb6026",
@@ -1322,7 +1728,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2026-HIB-6026.htm",
+    "printers_number": "2026-HIB-6026",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb6026_2026-HIB-6026.txt",
+    "sha256": "9a32f63085770cb6dd5cf49c3696d3b975c66841bb7a92e3fb2270b4ae341edb",
+    "chars": 22449
+   }
   },
   {
    "id": "hb6027",
@@ -1346,7 +1760,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2026-HIB-6027.htm",
+    "printers_number": "2026-HIB-6027",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb6027_2026-HIB-6027.txt",
+    "sha256": "e45b6477e590f78b646e8f2025f91c55d3bde9b5c7c43c79a1346ced7084ff7e",
+    "chars": 1221
+   }
   },
   {
    "id": "hb6082",
@@ -1373,7 +1795,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2026-HIB-6082.htm",
+    "printers_number": "2026-HIB-6082",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb6082_2026-HIB-6082.txt",
+    "sha256": "28a1f55a3009e89641c6c66b49edcd72c6c5ae99736847b0a14b548ddf1ac5e8",
+    "chars": 1063
+   }
   },
   {
    "id": "hb6083",
@@ -1401,7 +1831,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2026-HIB-6083.htm",
+    "printers_number": "2026-HIB-6083",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb6083_2026-HIB-6083.txt",
+    "sha256": "019bd1eda7a733409cdffd4c02a4340770b380d1180c0c1484facd1a53570a8a",
+    "chars": 786
+   }
   },
   {
    "id": "hb6084",
@@ -1426,7 +1864,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2026-HIB-6084.htm",
+    "printers_number": "2026-HIB-6084",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb6084_2026-HIB-6084.txt",
+    "sha256": "e1de8878c6b9002bb2d212ac8ae3032b7947826f971eaeed2db647d5478e6d98",
+    "chars": 1406
+   }
   },
   {
    "id": "hb6085",
@@ -1454,7 +1900,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2026-HIB-6085.htm",
+    "printers_number": "2026-HIB-6085",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb6085_2026-HIB-6085.txt",
+    "sha256": "49e0bc1fabbf12de811f93208a2ec0fe9dd44d4aed46beda2db077ad86e879fc",
+    "chars": 891
+   }
   },
   {
    "id": "hb6103",
@@ -1476,7 +1930,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2026-HIB-6103.htm",
+    "printers_number": "2026-HIB-6103",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb6103_2026-HIB-6103.txt",
+    "sha256": "4ec1fbc3e5bf7e34360781164a7fa1af72503b006816af6971989a6450fbc3c2",
+    "chars": 11561
+   }
   },
   {
    "id": "hb6120",
@@ -1498,7 +1960,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2026-HIB-6120.htm",
+    "printers_number": "2026-HIB-6120",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb6120_2026-HIB-6120.txt",
+    "sha256": "2470b1175f57968b3919fe3d68b0d0e8f90e9dc642470ad98a5894c271fc9fbf",
+    "chars": 2119
+   }
   },
   {
    "id": "hb6176",
@@ -1520,7 +1990,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2026-HIB-6176.htm",
+    "printers_number": "2026-HIB-6176",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb6176_2026-HIB-6176.txt",
+    "sha256": "ca2af1653161580a0ff23a3ee1c494310339b4a9905ed15bcf7e4906db514a4f",
+    "chars": 843
+   }
   },
   {
    "id": "hb6179",
@@ -1542,7 +2020,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2026-HIB-6179.htm",
+    "printers_number": "2026-HIB-6179",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb6179_2026-HIB-6179.txt",
+    "sha256": "bf8af9033beb56ce521a04b811aeeda46f440b06f8b1dee34472e47c6351f903",
+    "chars": 2771
+   }
   },
   {
    "id": "hb6180",
@@ -1564,7 +2050,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2026-HIB-6180.htm",
+    "printers_number": "2026-HIB-6180",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb6180_2026-HIB-6180.txt",
+    "sha256": "4dc676faaccc7b060371d459087d87a799a66a6ae8faf57580c4ad9172c028b9",
+    "chars": 2848
+   }
   },
   {
    "id": "hb6236",
@@ -1586,7 +2080,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2026-HIB-6236.htm",
+    "printers_number": "2026-HIB-6236",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb6236_2026-HIB-6236.txt",
+    "sha256": "e8fb20003cc829b57916fc2515476daebc61ecfad7f3898a2651382d86ea585b",
+    "chars": 919
+   }
   },
   {
    "id": "hb6269",
@@ -1608,7 +2110,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2026-HIB-6269.htm",
+    "printers_number": "2026-HIB-6269",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb6269_2026-HIB-6269.txt",
+    "sha256": "b9718256526d697a688988edffe40e0ff3c69a2243ab57f0f52461b344d07bf2",
+    "chars": 19213
+   }
   },
   {
    "id": "hb6270",
@@ -1630,7 +2140,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2026-HIB-6270.htm",
+    "printers_number": "2026-HIB-6270",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb6270_2026-HIB-6270.txt",
+    "sha256": "b6fed59e966c0d32d9768c70c412495a2663f390014c7604570e5f0d1a1f4595",
+    "chars": 3462
+   }
   },
   {
    "id": "hb6271",
@@ -1653,7 +2171,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2026-HIB-6271.htm",
+    "printers_number": "2026-HIB-6271",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb6271_2026-HIB-6271.txt",
+    "sha256": "60cbf264ccf2c42182feed75ea0986e35ab3057e75fe3e09ad25c3e560edcd2d",
+    "chars": 773
+   }
   },
   {
    "id": "hb6303",
@@ -1675,7 +2201,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2026-HIB-6303.htm",
+    "printers_number": "2026-HIB-6303",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb6303_2026-HIB-6303.txt",
+    "sha256": "52bec76ebaf231246f2036ab1231d7f51f9809bf5ec7ae028e8321a4385668c3",
+    "chars": 649
+   }
   },
   {
    "id": "hb6304",
@@ -1698,7 +2232,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2026-HIB-6304.htm",
+    "printers_number": "2026-HIB-6304",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb6304_2026-HIB-6304.txt",
+    "sha256": "bc7d71b70e8d3a26e77a6a9202173ae49803a40d90f8c03a26db237a6674db8e",
+    "chars": 9533
+   }
   },
   {
    "id": "hb6352",
@@ -1720,7 +2262,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2026-HIB-6352.htm",
+    "printers_number": "2026-HIB-6352",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb6352_2026-HIB-6352.txt",
+    "sha256": "ed38585fe3eb85378dbd4455022e0a5d0493481267d0678606fbf0026572582d",
+    "chars": 6071
+   }
   },
   {
    "id": "hb6354",
@@ -1742,7 +2292,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2026-HIB-6354.htm",
+    "printers_number": "2026-HIB-6354",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb6354_2026-HIB-6354.txt",
+    "sha256": "b96061572488aef66c01152b2982b909bbd5ec87e455c5159f5181ec04a01bd6",
+    "chars": 3557
+   }
   },
   {
    "id": "hb6356",
@@ -1764,7 +2322,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2026-HIB-6356.htm",
+    "printers_number": "2026-HIB-6356",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb6356_2026-HIB-6356.txt",
+    "sha256": "4b2860bb6ddf4819c1837d6a41c9da6eb066c5066e1d11639b32f0c24a4ee638",
+    "chars": 3737
+   }
   },
   {
    "id": "hb6390",
@@ -1786,7 +2352,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2026-HIB-6390.htm",
+    "printers_number": "2026-HIB-6390",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb6390_2026-HIB-6390.txt",
+    "sha256": "3174265aba643531ed1e46603e6def890fe9b59f64a8d65b9e7dc534878a41aa",
+    "chars": 3920
+   }
   },
   {
    "id": "hb6486",
@@ -1809,7 +2383,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2026-HIB-6486.htm",
+    "printers_number": "2026-HIB-6486",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/hb6486_2026-HIB-6486.txt",
+    "sha256": "88d94e8938b215893a74c60dd63c9b816ab71c45df82351c9908d9ff7adae738",
+    "chars": 12387
+   }
   },
   {
    "id": "sb16",
@@ -1823,7 +2405,7 @@
    "last_action": "REFERRED TO COMMITTEE ON NATURAL RESOURCES AND AGRICULTURE",
    "last_action_date": "2025-01-22",
    "printers_numbers": [],
-   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-16",
+   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-0016",
    "text_url": null,
    "matched": [
     "title: land use",
@@ -1832,7 +2414,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/Senate/htm/2025-SIB-0016.htm",
+    "printers_number": "2025-SIB-0016",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/sb16_2025-SIB-0016.txt",
+    "sha256": "d60012ee66840ee4627b6d5201677aa0e82921af1f0611a929fcc959361819fa",
+    "chars": 16562
+   }
   },
   {
    "id": "sb23",
@@ -1846,7 +2436,7 @@
    "last_action": "ASSIGNED PA 0058'25",
    "last_action_date": "2025-12-23",
    "printers_numbers": [],
-   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-23",
+   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-0023",
    "text_url": null,
    "matched": [
     "title: land use",
@@ -1869,7 +2459,7 @@
    "last_action": "referred to Committee on Regulatory Reform",
    "last_action_date": "2025-06-26",
    "printers_numbers": [],
-   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-46",
+   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-0046",
    "text_url": null,
    "matched": [
     "title: mobile homes?"
@@ -1877,7 +2467,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billengrossed/Senate/htm/2025-SEBS-0046.htm",
+    "printers_number": "2025-SEBS-0046",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/sb46_2025-SEBS-0046.txt",
+    "sha256": "ed2ba454255c5ffb5cc223e650b816a178cdf7b93069d0c6fc8c1db19ac4b131",
+    "chars": 11426
+   }
   },
   {
    "id": "sb84",
@@ -1891,7 +2489,7 @@
    "last_action": "REFERRED TO COMMITTEE ON LOCAL GOVERNMENT",
    "last_action_date": "2025-02-12",
    "printers_numbers": [],
-   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-84",
+   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-0084",
    "text_url": null,
    "matched": [
     "title: housing",
@@ -1900,7 +2498,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/Senate/htm/2025-SIB-0084.htm",
+    "printers_number": "2025-SIB-0084",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/sb84_2025-SIB-0084.txt",
+    "sha256": "f6c9bfdcd487c065aac33ec14b16f997ecaba3d7d6b9e62d291830b98de5a5e7",
+    "chars": 2164
+   }
   },
   {
    "id": "sb96",
@@ -1914,7 +2520,7 @@
    "last_action": "ASSIGNED PA 0060'25",
    "last_action_date": "2025-12-23",
    "printers_numbers": [],
-   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-96",
+   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-0096",
    "text_url": null,
    "matched": [
     "subject: Construction with title: construction"
@@ -1936,7 +2542,7 @@
    "last_action": "ASSIGNED PA 0061'25",
    "last_action_date": "2025-12-23",
    "printers_numbers": [],
-   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-97",
+   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-0097",
    "text_url": null,
    "matched": [
     "subject: Construction with title: construction"
@@ -1958,7 +2564,7 @@
    "last_action": "ASSIGNED PA 0062'25",
    "last_action_date": "2025-12-23",
    "printers_numbers": [],
-   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-98",
+   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-0098",
    "text_url": null,
    "matched": [
     "subject: Construction with title: construction"
@@ -1980,7 +2586,7 @@
    "last_action": "referred to Committee on Regulatory Reform",
    "last_action_date": "2026-03-19",
    "printers_numbers": [],
-   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-272",
+   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-0272",
    "text_url": null,
    "matched": [
     "title: housing",
@@ -1989,7 +2595,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billengrossed/Senate/htm/2025-SEBS-0272.htm",
+    "printers_number": "2025-SEBS-0272",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/sb272_2025-SEBS-0272.txt",
+    "sha256": "a62bfb11bb901e988978ee0ffc423c4faa9df292aef90d135c0e92a884080dc9",
+    "chars": 5175
+   }
   },
   {
    "id": "sb278",
@@ -2003,7 +2617,7 @@
    "last_action": "referred to Committee on Regulatory Reform",
    "last_action_date": "2026-06-24",
    "printers_numbers": [],
-   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-278",
+   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-0278",
    "text_url": null,
    "matched": [
     "title: housing",
@@ -2012,7 +2626,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billengrossed/Senate/htm/2025-SEBS-0278.htm",
+    "printers_number": "2025-SEBS-0278",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/sb278_2025-SEBS-0278.txt",
+    "sha256": "ce784e1a34b1009c1d919eee4a95646f49a208885b2ce61796eae5fe1bdce018",
+    "chars": 10882
+   }
   },
   {
    "id": "sb315",
@@ -2026,7 +2648,7 @@
    "last_action": "REFERRED TO COMMITTEE ON EDUCATION",
    "last_action_date": "2025-05-20",
    "printers_numbers": [],
-   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-315",
+   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-0315",
    "text_url": null,
    "matched": [
     "title: housing"
@@ -2034,7 +2656,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/Senate/htm/2025-SIB-0315.htm",
+    "printers_number": "2025-SIB-0315",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/sb315_2025-SIB-0315.txt",
+    "sha256": "428b55e4b5dd1ca147bffef9619c717828fd492a4ada73596854ef27d6350d74",
+    "chars": 20885
+   }
   },
   {
    "id": "sb322",
@@ -2048,7 +2678,7 @@
    "last_action": "REFERRED TO COMMITTEE ON GOVERNMENT OPERATIONS",
    "last_action_date": "2025-05-21",
    "printers_numbers": [],
-   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-322",
+   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-0322",
    "text_url": null,
    "matched": [
     "title: zoning"
@@ -2056,7 +2686,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/Senate/htm/2025-SIB-0322.htm",
+    "printers_number": "2025-SIB-0322",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/sb322_2025-SIB-0322.txt",
+    "sha256": "e69dc364c36c9cd3f55d6806776f909a1b894da62a0f1b0a8e48197192be9e4f",
+    "chars": 121486
+   }
   },
   {
    "id": "sb323",
@@ -2070,7 +2708,7 @@
    "last_action": "REFERRED TO COMMITTEE ON GOVERNMENT OPERATIONS",
    "last_action_date": "2025-05-21",
    "printers_numbers": [],
-   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-323",
+   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-0323",
    "text_url": null,
    "matched": [
     "title: zoning",
@@ -2080,7 +2718,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/Senate/htm/2025-SIB-0323.htm",
+    "printers_number": "2025-SIB-0323",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/sb323_2025-SIB-0323.txt",
+    "sha256": "ca92bdc3bf4a2fb563cd93f3f9505245898a8c555f1b2f2a66fcda0a70ae1722",
+    "chars": 3726
+   }
   },
   {
    "id": "sb327",
@@ -2094,7 +2740,7 @@
    "last_action": "REFERRED TO COMMITTEE ON GOVERNMENT OPERATIONS",
    "last_action_date": "2025-05-21",
    "printers_numbers": [],
-   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-327",
+   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-0327",
    "text_url": null,
    "matched": [
     "title: land use",
@@ -2103,7 +2749,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/Senate/htm/2025-SIB-0327.htm",
+    "printers_number": "2025-SIB-0327",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/sb327_2025-SIB-0327.txt",
+    "sha256": "3e33357744eb3029da4edcccd8b5a1088218f0ec0ab0d8af6c6599386ad7b11d",
+    "chars": 5527
+   }
   },
   {
    "id": "sb442",
@@ -2117,7 +2771,7 @@
    "last_action": "REFERRED TO COMMITTEE ON HOUSING AND HUMAN SERVICES",
    "last_action_date": "2025-06-25",
    "printers_numbers": [],
-   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-442",
+   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-0442",
    "text_url": null,
    "matched": [
     "title: housing"
@@ -2125,7 +2779,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/Senate/htm/2025-SIB-0442.htm",
+    "printers_number": "2025-SIB-0442",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/sb442_2025-SIB-0442.txt",
+    "sha256": "82372354f95289aae6932c2e9d9772cacabcf0fd9ba3962479737c94fdc74228",
+    "chars": 5278
+   }
   },
   {
    "id": "sb481",
@@ -2139,7 +2801,7 @@
    "last_action": "referred to Committee on Regulatory Reform",
    "last_action_date": "2026-04-22",
    "printers_numbers": [],
-   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-481",
+   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-0481",
    "text_url": null,
    "matched": [
     "title: housing"
@@ -2147,7 +2809,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billengrossed/Senate/htm/2025-SEBS-0481.htm",
+    "printers_number": "2025-SEBS-0481",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/sb481_2025-SEBS-0481.txt",
+    "sha256": "9a49653b220727e563c0f70105db279cf3164f0697dbb9d0121fbeb525c3bc94",
+    "chars": 4583
+   }
   },
   {
    "id": "sb515",
@@ -2161,7 +2831,7 @@
    "last_action": "referred to Committee on Regulatory Reform",
    "last_action_date": "2025-10-23",
    "printers_numbers": [],
-   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-515",
+   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-0515",
    "text_url": null,
    "matched": [
     "title: housing"
@@ -2169,7 +2839,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billengrossed/Senate/htm/2025-SEBS-0515.htm",
+    "printers_number": "2025-SEBS-0515",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/sb515_2025-SEBS-0515.txt",
+    "sha256": "5bfa0c2df6141c41d27f1511545c42b2cf4ef164a004a4cf58a7549926384b21",
+    "chars": 1493
+   }
   },
   {
    "id": "sb595",
@@ -2183,7 +2861,7 @@
    "last_action": "ASSIGNED PA 0067'25 WITH IMMEDIATE EFFECT",
    "last_action_date": "2025-12-23",
    "printers_numbers": [],
-   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-595",
+   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-0595",
    "text_url": null,
    "matched": [
     "title: land use",
@@ -2206,7 +2884,7 @@
    "last_action": "REFERRED TO COMMITTEE ON GOVERNMENT OPERATIONS",
    "last_action_date": "2025-10-30",
    "printers_numbers": [],
-   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-654",
+   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-0654",
    "text_url": null,
    "matched": [
     "title: land banks?"
@@ -2214,7 +2892,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/Senate/htm/2025-SIB-0654.htm",
+    "printers_number": "2025-SIB-0654",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/sb654_2025-SIB-0654.txt",
+    "sha256": "e561dc70d2426d0d2f8a17786e6b3a215ed2d07c70f041bbffb45e42cc6f30da",
+    "chars": 18276
+   }
   },
   {
    "id": "sb658",
@@ -2228,7 +2914,7 @@
    "last_action": "REFERRED TO COMMITTEE ON GOVERNMENT OPERATIONS",
    "last_action_date": "2025-10-30",
    "printers_numbers": [],
-   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-658",
+   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-0658",
    "text_url": null,
    "matched": [
     "title: construction codes?"
@@ -2236,7 +2922,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/Senate/htm/2025-SIB-0658.htm",
+    "printers_number": "2025-SIB-0658",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/sb658_2025-SIB-0658.txt",
+    "sha256": "d82998b3bf79fef2c62056fe8eb20b6e6a16178a75037fe6662d805d2b941415",
+    "chars": 2678
+   }
   },
   {
    "id": "sb674",
@@ -2250,7 +2944,7 @@
    "last_action": "REFERRED TO COMMITTEE ON GOVERNMENT OPERATIONS",
    "last_action_date": "2025-10-30",
    "printers_numbers": [],
-   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-674",
+   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-0674",
    "text_url": null,
    "matched": [
     "title: zoning"
@@ -2258,7 +2952,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/Senate/htm/2025-SIB-0674.htm",
+    "printers_number": "2025-SIB-0674",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/sb674_2025-SIB-0674.txt",
+    "sha256": "43838c08cacc710dd4f5e62f4ae5195228bff81b167d340a748097b2a50ace3f",
+    "chars": 2756
+   }
   },
   {
    "id": "sb685",
@@ -2272,7 +2974,7 @@
    "last_action": "ASSIGNED PA 0068'25 WITH IMMEDIATE EFFECT",
    "last_action_date": "2025-12-23",
    "printers_numbers": [],
-   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-685",
+   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-0685",
    "text_url": null,
    "matched": [
     "title: land use",
@@ -2295,7 +2997,7 @@
    "last_action": "ASSIGNED PA 0069'25 WITH IMMEDIATE EFFECT",
    "last_action_date": "2025-12-23",
    "printers_numbers": [],
-   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-686",
+   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-0686",
    "text_url": null,
    "matched": [
     "title: land use",
@@ -2318,7 +3020,7 @@
    "last_action": "ASSIGNED PA 0070'25 WITH IMMEDIATE EFFECT",
    "last_action_date": "2025-12-23",
    "printers_numbers": [],
-   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-687",
+   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-0687",
    "text_url": null,
    "matched": [
     "title: land use",
@@ -2341,7 +3043,7 @@
    "last_action": "ASSIGNED PA 0071'25 WITH IMMEDIATE EFFECT",
    "last_action_date": "2025-12-23",
    "printers_numbers": [],
-   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-688",
+   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-0688",
    "text_url": null,
    "matched": [
     "title: land use",
@@ -2364,7 +3066,7 @@
    "last_action": "ASSIGNED PA 0072'25 WITH IMMEDIATE EFFECT",
    "last_action_date": "2025-12-23",
    "printers_numbers": [],
-   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-689",
+   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-0689",
    "text_url": null,
    "matched": [
     "title: land use",
@@ -2387,7 +3089,7 @@
    "last_action": "ASSIGNED PA 0073'25 WITH IMMEDIATE EFFECT",
    "last_action_date": "2025-12-23",
    "printers_numbers": [],
-   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-690",
+   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-0690",
    "text_url": null,
    "matched": [
     "title: land use",
@@ -2410,7 +3112,7 @@
    "last_action": "ASSIGNED PA 0074'25 WITH IMMEDIATE EFFECT",
    "last_action_date": "2025-12-23",
    "printers_numbers": [],
-   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-699",
+   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-0699",
    "text_url": null,
    "matched": [
     "title: land use",
@@ -2433,7 +3135,7 @@
    "last_action": "REFERRED TO COMMITTEE ON HOUSING AND HUMAN SERVICES",
    "last_action_date": "2025-12-16",
    "printers_numbers": [],
-   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-738",
+   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-0738",
    "text_url": null,
    "matched": [
     "title: housing"
@@ -2441,7 +3143,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/Senate/htm/2025-SIB-0738.htm",
+    "printers_number": "2025-SIB-0738",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/sb738_2025-SIB-0738.txt",
+    "sha256": "33c43fb159cba1c0a1db1d1df7d195c18ace4a87ea49c65acf2af70568a0411b",
+    "chars": 12496
+   }
   },
   {
    "id": "sb884",
@@ -2455,7 +3165,7 @@
    "last_action": "REFERRED TO COMMITTEE ON LOCAL GOVERNMENT",
    "last_action_date": "2026-03-25",
    "printers_numbers": [],
-   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-884",
+   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-0884",
    "text_url": null,
    "matched": [
     "title: zoning",
@@ -2465,7 +3175,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/Senate/htm/2026-SIB-0884.htm",
+    "printers_number": "2026-SIB-0884",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/sb884_2026-SIB-0884.txt",
+    "sha256": "c5607fabcd62d9c21f8f25be5e3fd6168092e7c04fedc525c64d529f6b991174",
+    "chars": 2642
+   }
   },
   {
    "id": "sb923",
@@ -2479,7 +3197,7 @@
    "last_action": "REFERRED TO COMMITTEE ON ECONOMIC AND COMMUNITY DEVELOPMENT",
    "last_action_date": "2026-04-23",
    "printers_numbers": [],
-   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-923",
+   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-0923",
    "text_url": null,
    "matched": [
     "title: housing",
@@ -2488,7 +3206,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/Senate/htm/2026-SIB-0923.htm",
+    "printers_number": "2026-SIB-0923",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/sb923_2026-SIB-0923.txt",
+    "sha256": "9c4d08b9e673a91ad9bb256074f202b4ceef1cc12693f0cb27187330a883be7f",
+    "chars": 25773
+   }
   },
   {
    "id": "sb934",
@@ -2502,7 +3228,7 @@
    "last_action": "referred to Committee on Government Operations",
    "last_action_date": "2026-05-19",
    "printers_numbers": [],
-   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-934",
+   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-0934",
    "text_url": null,
    "matched": [
     "title: mobile homes?"
@@ -2510,7 +3236,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billengrossed/Senate/htm/2026-SEBS-0934.htm",
+    "printers_number": "2026-SEBS-0934",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/sb934_2026-SEBS-0934.txt",
+    "sha256": "9fd5104ef5eedb9429d68df465a9d7f45aa540ba4af901377dbe1fe2eadc4dab",
+    "chars": 54551
+   }
   },
   {
    "id": "sb935",
@@ -2524,7 +3258,7 @@
    "last_action": "referred to Committee on Government Operations",
    "last_action_date": "2026-05-19",
    "printers_numbers": [],
-   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-935",
+   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-0935",
    "text_url": null,
    "matched": [
     "title: mobile homes?"
@@ -2532,7 +3266,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billengrossed/Senate/htm/2026-SEBS-0935.htm",
+    "printers_number": "2026-SEBS-0935",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/sb935_2026-SEBS-0935.txt",
+    "sha256": "a577913b384d8309c01797a2342efc96296d4e9e0fa915b80fcfc8c6d9b31faf",
+    "chars": 20599
+   }
   },
   {
    "id": "sb936",
@@ -2546,7 +3288,7 @@
    "last_action": "referred to Committee on Government Operations",
    "last_action_date": "2026-05-19",
    "printers_numbers": [],
-   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-936",
+   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-0936",
    "text_url": null,
    "matched": [
     "title: mobile homes?"
@@ -2554,7 +3296,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billengrossed/Senate/htm/2026-SEBS-0936.htm",
+    "printers_number": "2026-SEBS-0936",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/sb936_2026-SEBS-0936.txt",
+    "sha256": "642522f66f7e392c077807fd0cef7a1b53b28e3b338a05d5096a4987d3839972",
+    "chars": 11175
+   }
   },
   {
    "id": "sb937",
@@ -2568,7 +3318,7 @@
    "last_action": "referred to Committee on Government Operations",
    "last_action_date": "2026-05-19",
    "printers_numbers": [],
-   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-937",
+   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-0937",
    "text_url": null,
    "matched": [
     "title: mobile homes?"
@@ -2576,7 +3326,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billengrossed/Senate/htm/2026-SEBS-0937.htm",
+    "printers_number": "2026-SEBS-0937",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/sb937_2026-SEBS-0937.txt",
+    "sha256": "2f26f6528c7b4a4f13ca532349f1e9c80a31e4b718badbee15ab9f57b2edb7a6",
+    "chars": 29735
+   }
   },
   {
    "id": "sb938",
@@ -2590,7 +3348,7 @@
    "last_action": "referred to Committee on Government Operations",
    "last_action_date": "2026-05-19",
    "printers_numbers": [],
-   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-938",
+   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-0938",
    "text_url": null,
    "matched": [
     "title: mobile homes?"
@@ -2598,7 +3356,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billengrossed/Senate/htm/2026-SEBS-0938.htm",
+    "printers_number": "2026-SEBS-0938",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/sb938_2026-SEBS-0938.txt",
+    "sha256": "791e7ed532ea2e330bc69c77614d25be00443faf97c5b1b27949fd36c07b3da7",
+    "chars": 3659
+   }
   },
   {
    "id": "sb939",
@@ -2612,7 +3378,7 @@
    "last_action": "referred to Committee on Government Operations",
    "last_action_date": "2026-05-19",
    "printers_numbers": [],
-   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-939",
+   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-0939",
    "text_url": null,
    "matched": [
     "title: housing",
@@ -2621,7 +3387,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billengrossed/Senate/htm/2026-SEBS-0939.htm",
+    "printers_number": "2026-SEBS-0939",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/sb939_2026-SEBS-0939.txt",
+    "sha256": "97766c18255202b7c7d4d87e576da45376768147295d2d6e8d89eea896955fec",
+    "chars": 25012
+   }
   },
   {
    "id": "sb966",
@@ -2635,7 +3409,7 @@
    "last_action": "ASSIGNED PA 0023'26 WITH IMMEDIATE EFFECT",
    "last_action_date": "2026-07-29",
    "printers_numbers": [],
-   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-966",
+   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-0966",
    "text_url": null,
    "matched": [
     "title: housing",
@@ -2658,7 +3432,7 @@
    "last_action": "referred to Committee on Regulatory Reform",
    "last_action_date": "2026-06-18",
    "printers_numbers": [],
-   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-967",
+   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-0967",
    "text_url": null,
    "matched": [
     "title: housing"
@@ -2666,7 +3440,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billengrossed/Senate/htm/2026-SEBS-0967.htm",
+    "printers_number": "2026-SEBS-0967",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/sb967_2026-SEBS-0967.txt",
+    "sha256": "3d6c1e0db1f3291c4bd153666d0b3e36dc223bba160b24683226d592d470f43b",
+    "chars": 10766
+   }
   },
   {
    "id": "sb968",
@@ -2680,7 +3462,7 @@
    "last_action": "referred to Committee on Regulatory Reform",
    "last_action_date": "2026-06-18",
    "printers_numbers": [],
-   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-968",
+   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-0968",
    "text_url": null,
    "matched": [
     "title: housing"
@@ -2688,7 +3470,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billengrossed/Senate/htm/2026-SEBS-0968.htm",
+    "printers_number": "2026-SEBS-0968",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/sb968_2026-SEBS-0968.txt",
+    "sha256": "5f65c57c866b5680328d4891a260d5523b4acfd910bee3a47969b7bdd825e1c9",
+    "chars": 5586
+   }
   },
   {
    "id": "sb985",
@@ -2702,7 +3492,7 @@
    "last_action": "REFERRED TO COMMITTEE ON LOCAL GOVERNMENT",
    "last_action_date": "2026-05-20",
    "printers_numbers": [],
-   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-985",
+   "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-0985",
    "text_url": null,
    "matched": [
     "title: zoning",
@@ -2713,7 +3503,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/Senate/htm/2026-SIB-0985.htm",
+    "printers_number": "2026-SIB-0985",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/sb985_2026-SIB-0985.txt",
+    "sha256": "1dc2803068aaa8d0c5ae9ce6365c88c6b29acc3812cb1209e306f6bacca04d99",
+    "chars": 2456
+   }
   },
   {
    "id": "sb1041",
@@ -2735,7 +3533,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billengrossed/Senate/htm/2026-SEBS-1041.htm",
+    "printers_number": "2026-SEBS-1041",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/sb1041_2026-SEBS-1041.txt",
+    "sha256": "521fe96ce1562e83ed4cde574835f3f58f64097e9fe9c81ba23b6f15ac5d4927",
+    "chars": 11550
+   }
   },
   {
    "id": "sb1125",
@@ -2758,7 +3564,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/Senate/htm/2026-SIB-1125.htm",
+    "printers_number": "2026-SIB-1125",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/sb1125_2026-SIB-1125.txt",
+    "sha256": "2c067d73245bce74b421fb5252a3a72342be9d8014770b8f8477880056f17377",
+    "chars": 2724
+   }
   },
   {
    "id": "sb1126",
@@ -2781,7 +3595,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/Senate/htm/2026-SIB-1126.htm",
+    "printers_number": "2026-SIB-1126",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/sb1126_2026-SIB-1126.txt",
+    "sha256": "e56576ac18dbaa0c906443a2cecb947f86bbef407d8b7554fafaffedf9370aa3",
+    "chars": 2208
+   }
   },
   {
    "id": "sb1127",
@@ -2804,7 +3626,15 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/Senate/htm/2026-SIB-1127.htm",
+    "printers_number": "2026-SIB-1127",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/sb1127_2026-SIB-1127.txt",
+    "sha256": "30f83d65aa56a5a65fd7d8a28bd384dea014ade8d01ff73a11c03d38de42ef66",
+    "chars": 4296
+   }
   },
   {
    "id": "sb1148",
@@ -2826,10 +3656,18 @@
    "encoded": null,
    "change": "unchanged",
    "changed_fields": [],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-27",
+   "text": {
+    "url": "https://www.legislature.mi.gov/documents/2025-2026/billintroduced/Senate/htm/2026-SIB-1148.htm",
+    "printers_number": "2026-SIB-1148",
+    "verdict": "read",
+    "path": "data/raw/bills/watch/texts/mi/sb1148_2026-SIB-1148.txt",
+    "sha256": "04d863987e01129ecec0ec516eb3f95d4247aca24e74fb141eb808aad2c76880",
+    "chars": 7185
+   }
   }
  ],
  "encoded_checks": [],
- "summary": "122 housing bills in Michigan's current record under the written rule; 105 with no final action recorded (105 not reviewed by Glassbox); 1 new or changed since the last check.",
- "last_read": "2026-11-27T09:17:10Z"
+ "summary": "122 housing bills in Michigan's current record under the written rule; 105 with no final action recorded (105 not reviewed by Glassbox); 0 new or changed since the last check.",
+ "last_read": "2026-11-27T11:27:07Z"
 }

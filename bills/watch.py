@@ -51,9 +51,9 @@ SOURCE = "d442_bill_watch"
 STATES = ["pa", "nh", "in", "ks", "ok", "fl", "oh", "mi", "nc", "az"]
 NAMES = {"pa": "Pennsylvania", "nh": "New Hampshire", "in": "Indiana", "ks": "Kansas", "ok": "Oklahoma",
          "fl": "Florida", "oh": "Ohio", "mi": "Michigan", "nc": "North Carolina", "az": "Arizona"}
-# States the app bundles' no-inspection test still names (D-157 fixture rule; D-284 lifted the live rule): their watch
-# files are kept in bills/watch/ but not put in the app file until the coordinator extends the members exemption.
-APP_HELD = {"mi", "nc", "wa", "mt"}
+# Montana stays sealed (D-284 kept its seal): no bill watch entry in the app file. Michigan, North Carolina and
+# Washington are in it under the coordinator's exemption (tests/app/no-inspection.test.ts, D-442, 2026-11-27).
+APP_HELD = {"mt"}
 
 PA_DATA = "https://www.palegis.us/data/file?documentType=BillHistoryData&session={s}"
 PA_BILL = "https://www.palegis.us/legislation/bills/{year}/{kind}{num}"
@@ -245,7 +245,7 @@ def parse_mi(xlsx: bytes, session: str = "2025") -> list[dict]:
             "last_action_chamber": None, "printers_numbers": [],
             "final": "enacted" if enacted else "vetoed" if re.search(r"\bvetoed\b", act, re.I) else None,
             "subjects": [subject] if subject else [],
-            "url": f"https://www.legislature.mi.gov/Bills/Bill?ObjectName={session}-{kind}-{num}", "record_updated": None,
+            "url": f"https://www.legislature.mi.gov/Bills/Bill?ObjectName={session}-{kind}-{num:04d}", "record_updated": None,
         })
     return out
 
@@ -554,27 +554,91 @@ def text_lines_to_plain(numbered: str) -> str:
     return "\n".join(re.sub(r"^p\d+ l\d+: ?", "", l) for l in numbered.splitlines()) + "\n"
 
 
-def fetch_texts(abbr: str, w: dict) -> None:
-    """The current printed text of each listed bill with no final action and no definition, read through the guard
-    (a text already read for the same printer's number is not read again); the mapping (app/scripts/map-watched-bills.ts)
-    then applies the same written rules an uploaded bill gets. A refusal is recorded on the bill."""
+MI_TEXT_ORDER = ["billenrolled", "billconcurred", "billengrossed", "billsubstitute", "billintroduced"]
+TEXT_GAP = {"mi": 1.0, "nc": 2.0}  # Michigan's policy: one request a second; North Carolina's robots: Crawl-delay 2 s
+
+
+def text_links(abbr: str, page: str) -> list[tuple[str, str]]:
+    """(URL, version label) of the printed texts a bill page links to, latest first, for states whose list names none."""
+    if abbr == "mi":
+        found = re.findall(r"documents/(\d{4}-\d{4})/(bill\w+)/(House|Senate)/htm/([\w.-]+)\.htm", page)
+        return [(f"https://www.legislature.mi.gov/documents/{sess}/{k}/{ch}/htm/{name}.htm", name)
+                for kind in MI_TEXT_ORDER for sess, k, ch, name in dict.fromkeys(found) if k == kind]
+    if abbr == "nc":
+        vs = sorted(set(re.findall(r"/Sessions/(\d{4})/Bills/(House|Senate)/PDF/([HS]\d+)v(\d+)\.pdf", page)), key=lambda x: -int(x[3]))
+        return [(f"https://www.ncleg.gov/Sessions/{y}/Bills/{ch}/PDF/{b}v{v}.pdf", f"{b}v{v}") for y, ch, b, v in vs]
+    return []
+
+
+def visible_text(body: bytes) -> str:
+    """A text page's words, one block per line (scripts, styles and tags removed)."""
+    t = body.decode("utf-8", errors="replace")
+    t = re.sub(r"(?is)<script.*?</script>|<style.*?</style>|<!--.*?-->", " ", t)
+    t = re.sub(r"(?i)<\s*(br|/p|/div|/li|/tr|/h\d)\b[^>]*>", "\n", t)
+    t = html.unescape(re.sub(r"<[^>]+>", " ", t))
+    return "\n".join(l for l in (re.sub(r"[ \t\xa0]+", " ", x).strip() for x in t.splitlines()) if l) + "\n"
+
+
+def pdf_text(path: Path) -> str:
+    """A bill PDF's text: its numbered lines where it has them (bills/reader.py), else every line."""
     from bills.reader import pdf_to_lines
+    t = text_lines_to_plain(pdf_to_lines(path))
+    if len(t.strip()) < 200:
+        import pypdf
+        t = "\n".join((pg.extract_text() or "") for pg in pypdf.PdfReader(str(path)).pages) + "\n"
+    return t
+
+
+def fetch_texts(abbr: str, w: dict) -> None:
+    """The current printed text of each listed bill with no final action and no definition, read through the guard at
+    the state's stated rate (a text already read for the same version is not read again); the mapping
+    (app/scripts/map-watched-bills.ts) then applies the same written rules an uploaded bill gets. Where the state's
+    list names no text, the bill's official page is read for its latest version. A refusal is recorded on the bill."""
+    gap = TEXT_GAP.get(abbr, 0.0)
     for b in w["bills"]:
-        if not b["no_final_action"] or b["encoded"] or not b.get("text_url"):
+        if not b["no_final_action"] or b["encoded"]:
             continue
-        pn = b["printers_numbers"][0] if b["printers_numbers"] else "text"
-        path = TEXTS / abbr / f"{b['id']}_PN{pn}.txt"
-        if not path.exists():
-            body, row = _read(b["text_url"])
-            if body is None:
-                b["text"] = {"url": b["text_url"], "verdict": row["verdict"], "reason": row.get("reason")}
+        url, label = b.get("text_url"), (b["printers_numbers"][0] if b["printers_numbers"] else None)
+        if not url and abbr in TEXT_GAP:
+            page, row = _read(b["official_url"], gap)  # the bill page names its latest printed version
+            if page is None:
+                b["text"] = {"url": b["official_url"], "verdict": row["verdict"], "reason": row.get("reason")}
                 continue
+            cands = text_links(abbr, page.decode("utf-8", errors="replace"))
+            if not cands:
+                b["text"] = {"url": b["official_url"], "verdict": "no text linked"}
+                continue
+        else:
+            cands = [(url, label)] if url else []
+        if not cands:
+            continue
+        got = None
+        for url, label in cands:  # the latest version first; a version the page links but the server lacks (404) is skipped
+            label = label or "text"
+            path = TEXTS / abbr / f"{b['id']}_{'PN' if abbr == 'pa' else ''}{label}.txt"
+            if path.exists():
+                got = (url, label, path, None)
+                break
+            body, row = _read(url, gap)
+            if body is not None:
+                got = (url, label, path, body)
+                break
+            if "404" not in (row.get("reason") or ""):
+                break
+        if got is None:
+            b["text"] = {"url": url, "verdict": row["verdict"], "reason": row.get("reason")}
+            continue
+        url, label, path, body = got
+        if body is not None:
             path.parent.mkdir(parents=True, exist_ok=True)
-            pdf = path.with_suffix(".pdf")
-            pdf.write_bytes(body)
-            path.write_text(text_lines_to_plain(pdf_to_lines(pdf)))
+            if url.lower().endswith(".pdf") or body[:4] == b"%PDF":
+                pdf = path.with_suffix(".pdf")
+                pdf.write_bytes(body)
+                path.write_text(pdf_text(pdf))
+            else:
+                path.write_text(visible_text(body))
         t = path.read_text()
-        b["text"] = {"url": b["text_url"], "printers_number": pn, "verdict": "read", "path": str(path.relative_to(ROOT)),
+        b["text"] = {"url": url, "printers_number": label, "verdict": "read", "path": str(path.relative_to(ROOT)),
                      "sha256": hashlib.sha256(t.encode()).hexdigest(), "chars": len(t)}
 
 

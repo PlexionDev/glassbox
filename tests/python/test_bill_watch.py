@@ -132,7 +132,7 @@ def test_app_file_carries_record_text_and_the_mapping_only():
     assert watch.check() == [], watch.check()
     app = json.loads(watch.APP_FILE.read_text())
     mapped = json.loads((watch.WATCH / "mapped.json").read_text())
-    assert set(app["states"]) == {"PA", "NH", "IN", "KS", "OK", "FL", "OH", "AZ"}
+    assert set(app["states"]) == {"PA", "NH", "IN", "KS", "OK", "FL", "OH", "AZ", "MI", "NC"}
     for st, s in app["states"].items():
         assert s["checked"] and s["verdict"] in ("read", watch.HAND)
         if s["verdict"] == watch.HAND:
@@ -185,3 +185,17 @@ def test_held_states_stay_out_of_the_app_file():
     for st in ("fl", "oh", "az"):
         w = watch.load_watch(st)
         assert w["verdict"] == watch.HAND and w["reason_plain"]
+
+
+def test_text_links_pick_the_latest_printed_version_first():
+    mi = watch.text_links("mi", (FIX / "mi_bill_page_links.html").read_text())
+    assert mi[0][1] == "2025-HEBH-4027" and mi[-1][1] == "2025-HIB-4027"  # engrossed before introduced
+    assert all(u.startswith("https://www.legislature.mi.gov/documents/2025-2026/") and u.endswith(".htm") for u, _ in mi)
+    nc = watch.text_links("nc", (FIX / "nc_bill_page_links.html").read_text())
+    assert [x[1] for x in nc] == ["H245v1", "H245v0"]
+    assert watch.text_links("pa", "anything") == []
+
+
+def test_visible_text_keeps_blocks_as_lines():
+    t = watch.visible_text(b"<html><style>x{}</style><p>Sec. 1. A duplex is</p><p>a permitted use.</p><script>y()</script></html>")
+    assert t == "Sec. 1. A duplex is\na permitted use.\n"

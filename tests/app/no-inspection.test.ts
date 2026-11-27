@@ -22,12 +22,33 @@ function bundle(files: Record<string, unknown>): string {
 }
 
 // D-284 lifted the no-inspection rule for Washington, North Carolina and Michigan (Montana stays sealed); the national
-// view already names them. Coordinator ruling (D-442, 2026-11-27): their legislators' names are not permit outcomes, so
-// the members files of those three states only are exempt here; Montana has no members file until after its blind score.
+// view already names them. Coordinator rulings (D-442, 2026-11-27): their legislators' names and their bill status
+// records are not permit outcomes, so the members files of those three states, and those three states' entries in the
+// bill watch file, are exempt here; nothing for Montana, and no other file for these states.
 const MEMBERS_EXEMPT = ["bundles/members/wa.json", "bundles/members/nc.json", "bundles/members/mi.json"];
+const WATCH_FILE = "bundles/bill_watch.json";
+const WATCH_EXEMPT_STATES = ["MI", "NC", "WA"];
+/** The bill watch file with the exempt states' entries removed: what the guard must find clean. */
+function watchWithoutExempt(): string {
+  const w = JSON.parse(readFileSync(join(ROOT, "app", "public", WATCH_FILE), "utf8")) as { states: Record<string, unknown> };
+  for (const s of WATCH_EXEMPT_STATES) delete w.states[s];
+  return bundle({ [WATCH_FILE]: w });
+}
 test("the committed app bundles hold no no-inspection state", () => {
   const found = checkBundles(join(ROOT, "app", "public"), states);
-  assert.deepEqual(found.filter((m) => !MEMBERS_EXEMPT.some((f) => m.startsWith(`${f}:`))), []);
+  assert.deepEqual(found.filter((m) => !MEMBERS_EXEMPT.some((f) => m.startsWith(`${f}:`)) && !m.startsWith(`${WATCH_FILE}:`)), []);
+  // the bill watch file passes once its exempt entries are taken out, so only those entries are exempt
+  assert.deepEqual(checkBundles(watchWithoutExempt(), states), []);
+});
+
+test("the bill watch exemption covers the Michigan, North Carolina and Washington entries only, never Montana", () => {
+  const w = JSON.parse(readFileSync(join(ROOT, "app", "public", WATCH_FILE), "utf8")) as { states: Record<string, unknown> };
+  assert.ok(!("MT" in w.states), "no Montana entry in the bill watch file");
+  assert.deepEqual([...WATCH_EXEMPT_STATES].sort(), ["MI", "NC", "WA"]);
+  // a Montana entry would still be refused after the exempt entries are removed
+  const withMt = { states: { ...w.states, MT: { name: "Montana", state: "MT" } } };
+  for (const s of WATCH_EXEMPT_STATES) delete (withMt.states as Record<string, unknown>)[s];
+  assert.ok(checkBundles(bundle({ [WATCH_FILE]: withMt }), states).length > 0, "a Montana entry is refused");
 });
 
 test("the members exemption covers three members files only, never Montana", () => {
