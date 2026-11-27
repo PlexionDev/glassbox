@@ -10,7 +10,7 @@ What:   survey (network: robots files only) reads, through pipeline/source_acces
         build (no network) rewrites the file from the last survey's robots rows (kept in the file itself).
 Why:    Paul's ruling (2026-11-26): use every state's official channel whose robots and terms allow automated use, and
         log each state's result.
-Usage:  uv run python -m bills.state_channels survey
+Usage:  uv run python -m pipeline.law.state_channels   (it lives in the law package because it reads the law survey)
 """
 
 from __future__ import annotations
@@ -20,7 +20,7 @@ import json
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "bills" / "watch" / "state_channels.json"
 BUILT = {
     "PA": "palegis.us Bill History data (ZIP of XML) and printed texts",
@@ -72,7 +72,7 @@ def survey() -> dict:
         else:
             row |= {"bills_channel": None, "status": "not surveyed", "terms_recorded": False}
         rows[st] = row
-    return {"schema_version": 1, "what": "Bill and member channels by state (bills/state_channels.py, D-442)",
+    return {"schema_version": 1, "what": "Bill and member channels by state (pipeline/law/state_channels.py, D-442)",
             "surveyed": dt.date.today().isoformat(), "states": rows}
 
 

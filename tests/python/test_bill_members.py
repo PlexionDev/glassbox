@@ -1,4 +1,4 @@
-"""Legislators by district (D-442, bills/members.py) and the state channel log (bills/state_channels.py): allowed fields
+"""Legislators by district (D-442, bills/members.py) and the state channel log (pipeline/law/state_channels.py): allowed fields
 only, our district ids where bundles exist, Nebraska's single chamber, and every state's channel recorded. Offline."""
 
 from __future__ import annotations

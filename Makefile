@@ -214,13 +214,13 @@ bill-watch:
 
 # Legislators by district (D-442, bills/members.py): the Open States people repository (CC0) through the source guard,
 # then app/public/bundles/members/<st>.json. state-channels: each legislature's robots and recorded terms
-# (bills/state_channels.py) -> bills/watch/state_channels.json. Both network.
+# (pipeline/law/state_channels.py) -> bills/watch/state_channels.json. Both network.
 members:
 	uv run --frozen python -m bills.members fetch
 	uv run --frozen python -m bills.members build
 
 state-channels:
-	uv run --frozen python -m bills.state_channels
+	uv run --frozen python -m pipeline.law.state_channels
 
 law-health:
 	node packages/law/src/cli.ts health
