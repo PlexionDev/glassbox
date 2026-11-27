@@ -1,19 +1,19 @@
 {
  "decision": "D-411",
  "amended": "D-433",
- "base": "http://localhost:5181",
+ "base": "http://localhost:5197",
  "widths": [
   1280,
   375
  ],
- "pages": 117,
- "checked": 234,
+ "pages": 120,
+ "checked": 240,
  "failing": 0,
  "rows": [
   {
    "page": "/",
    "width": 1280,
-   "len": 1123,
+   "len": 1341,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -27,7 +27,7 @@
   {
    "page": "/compare/",
    "width": 1280,
-   "len": 23118,
+   "len": 23128,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -41,7 +41,7 @@
   {
    "page": "/chamber/",
    "width": 1280,
-   "len": 19234,
+   "len": 19244,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -55,7 +55,7 @@
   {
    "page": "/map/",
    "width": 1280,
-   "len": 9040,
+   "len": 9050,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -69,7 +69,7 @@
   {
    "page": "/states/",
    "width": 1280,
-   "len": 76454,
+   "len": 76464,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -97,7 +97,7 @@
   {
    "page": "/scorecard/",
    "width": 1280,
-   "len": 13121,
+   "len": 13131,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -111,7 +111,7 @@
   {
    "page": "/national/",
    "width": 1280,
-   "len": 10696,
+   "len": 10706,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -125,7 +125,7 @@
   {
    "page": "/national/?show=TX",
    "width": 1280,
-   "len": 10782,
+   "len": 10792,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -139,7 +139,7 @@
   {
    "page": "/national/?show=DC",
    "width": 1280,
-   "len": 10803,
+   "len": 10813,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -153,7 +153,7 @@
   {
    "page": "/?state=PA&choice=hb2186",
    "width": 1280,
-   "len": 18382,
+   "len": 18789,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -167,7 +167,7 @@
   {
    "page": "/?state=PA&choice=sb1346",
    "width": 1280,
-   "len": 20365,
+   "len": 20772,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -181,7 +181,7 @@
   {
    "page": "/?state=PA&choice=hb2185",
    "width": 1280,
-   "len": 19757,
+   "len": 20164,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -195,7 +195,7 @@
   {
    "page": "/?state=PA&choice=hb2155",
    "width": 1280,
-   "len": 18155,
+   "len": 18562,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -209,7 +209,7 @@
   {
    "page": "/?state=PA&choice=middle",
    "width": 1280,
-   "len": 19364,
+   "len": 19773,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -223,7 +223,7 @@
   {
    "page": "/?state=PA&choice=tod",
    "width": 1280,
-   "len": 17226,
+   "len": 17635,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -237,7 +237,7 @@
   {
    "page": "/?state=PA&choice=fees",
    "width": 1280,
-   "len": 17040,
+   "len": 17449,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -251,7 +251,7 @@
   {
    "page": "/?state=PA&choice=fees_documented",
    "width": 1280,
-   "len": 13556,
+   "len": 13965,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -265,7 +265,7 @@
   {
    "page": "/?state=NH&choice=adu",
    "width": 1280,
-   "len": 15628,
+   "len": 16044,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -279,7 +279,7 @@
   {
    "page": "/?state=NH&choice=middle",
    "width": 1280,
-   "len": 18161,
+   "len": 18577,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -293,7 +293,7 @@
   {
    "page": "/?state=NH&choice=parking",
    "width": 1280,
-   "len": 16733,
+   "len": 17149,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -307,7 +307,7 @@
   {
    "page": "/?state=NH&choice=tod",
    "width": 1280,
-   "len": 16050,
+   "len": 16466,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -321,7 +321,7 @@
   {
    "page": "/?state=NH&choice=fees",
    "width": 1280,
-   "len": 15951,
+   "len": 16367,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -335,7 +335,7 @@
   {
    "page": "/?state=IN&choice=adu",
    "width": 1280,
-   "len": 15317,
+   "len": 15695,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -349,7 +349,7 @@
   {
    "page": "/?state=IN&choice=middle",
    "width": 1280,
-   "len": 16854,
+   "len": 17232,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -363,7 +363,7 @@
   {
    "page": "/?state=IN&choice=parking",
    "width": 1280,
-   "len": 16441,
+   "len": 16819,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -377,7 +377,7 @@
   {
    "page": "/?state=IN&choice=tod",
    "width": 1280,
-   "len": 15732,
+   "len": 16110,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -391,7 +391,7 @@
   {
    "page": "/?state=IN&choice=fees",
    "width": 1280,
-   "len": 15591,
+   "len": 15969,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -405,7 +405,7 @@
   {
    "page": "/?state=KS&choice=adu",
    "width": 1280,
-   "len": 15474,
+   "len": 15851,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -419,7 +419,7 @@
   {
    "page": "/?state=KS&choice=middle",
    "width": 1280,
-   "len": 16924,
+   "len": 17301,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -433,7 +433,7 @@
   {
    "page": "/?state=KS&choice=parking",
    "width": 1280,
-   "len": 16505,
+   "len": 16882,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -447,7 +447,7 @@
   {
    "page": "/?state=KS&choice=tod",
    "width": 1280,
-   "len": 15921,
+   "len": 16298,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -461,7 +461,7 @@
   {
    "page": "/?state=KS&choice=fees",
    "width": 1280,
-   "len": 15845,
+   "len": 16222,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -475,7 +475,7 @@
   {
    "page": "/?state=OK&choice=adu",
    "width": 1280,
-   "len": 15496,
+   "len": 15875,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -489,7 +489,7 @@
   {
    "page": "/?state=OK&choice=middle",
    "width": 1280,
-   "len": 16966,
+   "len": 17345,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -503,7 +503,7 @@
   {
    "page": "/?state=OK&choice=parking",
    "width": 1280,
-   "len": 16512,
+   "len": 16891,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -517,7 +517,7 @@
   {
    "page": "/?state=OK&choice=tod",
    "width": 1280,
-   "len": 15929,
+   "len": 16308,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -531,7 +531,49 @@
   {
    "page": "/?state=OK&choice=fees",
    "width": 1280,
-   "len": 15851,
+   "len": 16230,
+   "ban": [],
+   "gap": [],
+   "dash": [],
+   "code": [],
+   "plan": [],
+   "norun": [],
+   "overflow": 0,
+   "wide": [],
+   "errors": []
+  },
+  {
+   "page": "/?state=NH&choice=single_stair",
+   "width": 1280,
+   "len": 12610,
+   "ban": [],
+   "gap": [],
+   "dash": [],
+   "code": [],
+   "plan": [],
+   "norun": [],
+   "overflow": 0,
+   "wide": [],
+   "errors": []
+  },
+  {
+   "page": "/?state=PA&choice=hb2186&economy=downturn",
+   "width": 1280,
+   "len": 19428,
+   "ban": [],
+   "gap": [],
+   "dash": [],
+   "code": [],
+   "plan": [],
+   "norun": [],
+   "overflow": 0,
+   "wide": [],
+   "errors": []
+  },
+  {
+   "page": "/workspace/?state=PA&geo=state&policy=hb2186&economy=downturn",
+   "width": 1280,
+   "len": 197100,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -545,7 +587,7 @@
   {
    "page": "/chamber/?state=PA",
    "width": 1280,
-   "len": 19234,
+   "len": 19244,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -559,7 +601,7 @@
   {
    "page": "/chamber/?state=NH",
    "width": 1280,
-   "len": 13208,
+   "len": 13218,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -573,7 +615,7 @@
   {
    "page": "/chamber/?state=IN",
    "width": 1280,
-   "len": 9442,
+   "len": 9452,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -587,7 +629,7 @@
   {
    "page": "/chamber/?state=KS",
    "width": 1280,
-   "len": 9171,
+   "len": 9181,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -601,7 +643,7 @@
   {
    "page": "/chamber/?state=OK",
    "width": 1280,
-   "len": 9075,
+   "len": 9085,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -615,7 +657,7 @@
   {
    "page": "/map/?state=PA",
    "width": 1280,
-   "len": 9040,
+   "len": 9050,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -629,7 +671,7 @@
   {
    "page": "/map/?state=NH",
    "width": 1280,
-   "len": 8836,
+   "len": 8846,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -643,7 +685,7 @@
   {
    "page": "/map/?state=IN",
    "width": 1280,
-   "len": 5729,
+   "len": 5739,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -657,7 +699,7 @@
   {
    "page": "/map/?state=KS",
    "width": 1280,
-   "len": 5180,
+   "len": 5190,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -671,7 +713,7 @@
   {
    "page": "/map/?state=OK",
    "width": 1280,
-   "len": 5589,
+   "len": 5599,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -685,7 +727,7 @@
   {
    "page": "/compare/?state=PA",
    "width": 1280,
-   "len": 23118,
+   "len": 23128,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -699,7 +741,7 @@
   {
    "page": "/compare/?state=NH",
    "width": 1280,
-   "len": 9266,
+   "len": 9276,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -713,7 +755,7 @@
   {
    "page": "/compare/?state=IN",
    "width": 1280,
-   "len": 7777,
+   "len": 7787,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -727,7 +769,7 @@
   {
    "page": "/compare/?state=KS",
    "width": 1280,
-   "len": 7757,
+   "len": 7767,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -741,7 +783,7 @@
   {
    "page": "/compare/?state=OK",
    "width": 1280,
-   "len": 7846,
+   "len": 7856,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -755,7 +797,7 @@
   {
    "page": "/workspace/?state=PA&policy=current",
    "width": 1280,
-   "len": 160338,
+   "len": 160450,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -769,7 +811,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2186",
    "width": 1280,
-   "len": 195767,
+   "len": 195879,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -783,7 +825,7 @@
   {
    "page": "/workspace/?state=PA&policy=sb1346",
    "width": 1280,
-   "len": 196517,
+   "len": 196629,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -797,7 +839,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2185",
    "width": 1280,
-   "len": 202721,
+   "len": 202833,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -811,7 +853,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2155",
    "width": 1280,
-   "len": 180858,
+   "len": 180970,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -825,7 +867,7 @@
   {
    "page": "/workspace/?state=PA&policy=middle",
    "width": 1280,
-   "len": 199446,
+   "len": 199558,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -839,7 +881,7 @@
   {
    "page": "/workspace/?state=PA&policy=tod",
    "width": 1280,
-   "len": 185598,
+   "len": 185710,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -853,7 +895,7 @@
   {
    "page": "/workspace/?state=PA&policy=fees",
    "width": 1280,
-   "len": 180877,
+   "len": 180989,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -867,7 +909,7 @@
   {
    "page": "/workspace/?state=NH&policy=current",
    "width": 1280,
-   "len": 69569,
+   "len": 69681,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -881,7 +923,7 @@
   {
    "page": "/workspace/?state=NH&policy=adu",
    "width": 1280,
-   "len": 77483,
+   "len": 77595,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -895,7 +937,7 @@
   {
    "page": "/workspace/?state=NH&policy=middle",
    "width": 1280,
-   "len": 84564,
+   "len": 84676,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -909,7 +951,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2185&geo=state",
    "width": 1280,
-   "len": 202721,
+   "len": 202833,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -923,7 +965,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2185&geo=county:42003",
    "width": 1280,
-   "len": 108570,
+   "len": 108682,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -937,7 +979,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2185&geo=county:42101",
    "width": 1280,
-   "len": 105387,
+   "len": 105499,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -951,7 +993,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2185&geo=county:42053",
    "width": 1280,
-   "len": 103634,
+   "len": 103746,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -965,7 +1007,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2185&geo=house:057",
    "width": 1280,
-   "len": 110950,
+   "len": 111062,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -979,7 +1021,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2185&geo=senate:012",
    "width": 1280,
-   "len": 108250,
+   "len": 108362,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -993,7 +1035,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2185&geo=municipality:4200300724",
    "width": 1280,
-   "len": 202721,
+   "len": 202833,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1007,7 +1049,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2186&geo=state",
    "width": 1280,
-   "len": 195767,
+   "len": 195879,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1021,7 +1063,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2186&geo=county:42003",
    "width": 1280,
-   "len": 103464,
+   "len": 103576,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1035,7 +1077,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2186&geo=county:42101",
    "width": 1280,
-   "len": 100402,
+   "len": 100514,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1049,7 +1091,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2186&geo=county:42053",
    "width": 1280,
-   "len": 99159,
+   "len": 99271,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1063,7 +1105,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2186&geo=house:057",
    "width": 1280,
-   "len": 105614,
+   "len": 105726,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1077,7 +1119,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2186&geo=senate:012",
    "width": 1280,
-   "len": 103171,
+   "len": 103283,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1091,7 +1133,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2186&geo=municipality:4200300724",
    "width": 1280,
-   "len": 195767,
+   "len": 195879,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1105,7 +1147,7 @@
   {
    "page": "/workspace/?state=NH&policy=middle&geo=county:33011",
    "width": 1280,
-   "len": 84564,
+   "len": 84676,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1119,7 +1161,7 @@
   {
    "page": "/states/?state=PA",
    "width": 1280,
-   "len": 76454,
+   "len": 76464,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1133,7 +1175,7 @@
   {
    "page": "/states/?state=PA&budget=middle",
    "width": 1280,
-   "len": 78186,
+   "len": 78196,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1147,7 +1189,7 @@
   {
    "page": "/states/?state=NH",
    "width": 1280,
-   "len": 59549,
+   "len": 59559,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1161,7 +1203,7 @@
   {
    "page": "/states/?state=NH&budget=middle",
    "width": 1280,
-   "len": 60886,
+   "len": 60896,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1175,7 +1217,7 @@
   {
    "page": "/states/?state=IN",
    "width": 1280,
-   "len": 53718,
+   "len": 53728,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1189,7 +1231,7 @@
   {
    "page": "/states/?state=IN&budget=middle",
    "width": 1280,
-   "len": 55833,
+   "len": 55843,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1203,7 +1245,7 @@
   {
    "page": "/states/?state=KS",
    "width": 1280,
-   "len": 76454,
+   "len": 76464,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1217,7 +1259,7 @@
   {
    "page": "/states/?state=KS&budget=middle",
    "width": 1280,
-   "len": 78186,
+   "len": 78196,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1231,7 +1273,7 @@
   {
    "page": "/states/?state=OK",
    "width": 1280,
-   "len": 64644,
+   "len": 64654,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1245,7 +1287,7 @@
   {
    "page": "/states/?state=OK&budget=middle",
    "width": 1280,
-   "len": 66554,
+   "len": 66564,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1259,7 +1301,7 @@
   {
    "page": "/workspace/?state=NH&policy=fees",
    "width": 1280,
-   "len": 77688,
+   "len": 77800,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1273,7 +1315,7 @@
   {
    "page": "/workspace/?state=NH&policy=adu&geo=county:33015",
    "width": 1280,
-   "len": 77483,
+   "len": 77595,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1287,7 +1329,7 @@
   {
    "page": "/workspace/?state=PA&policy=sb1346&geo=house:012&lv=adu_types:detached,by_right:hearing,relief_odds:0.5",
    "width": 1280,
-   "len": 104941,
+   "len": 105053,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1301,7 +1343,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2185&lv=reach_population:statewide,homes_per_lot:3",
    "width": 1280,
-   "len": 201973,
+   "len": 202085,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1315,7 +1357,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2186&geo=state&lv=owner_occupancy:may_require",
    "width": 1280,
-   "len": 196526,
+   "len": 196638,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1329,7 +1371,7 @@
   {
    "page": "/workspace/?state=PA&policy=sb1346&geo=state&lv=adu_types:detached,design_standards:local_review,design_premium:0.05",
    "width": 1280,
-   "len": 197337,
+   "len": 197449,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1343,7 +1385,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2186&geo=state&lv=adu_per_lot:2",
    "width": 1280,
-   "len": 196466,
+   "len": 196578,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1357,7 +1399,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2185&geo=state&lv=max_stories:4",
    "width": 1280,
-   "len": 202069,
+   "len": 202181,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1371,7 +1413,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2186&geo=state&lv=adu_reach:excluded",
    "width": 1280,
-   "len": 196440,
+   "len": 196552,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1385,7 +1427,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2186&geo=state&lv=reach_population:10000",
    "width": 1280,
-   "len": 196318,
+   "len": 196430,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1399,7 +1441,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2185&geo=state&lv=opt_out:floor,opt_out_share:0.5",
    "width": 1280,
-   "len": 202403,
+   "len": 202515,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1413,7 +1455,7 @@
   {
    "page": "/workspace/?state=PA&policy=tod&geo=state&lv=tod_frequency:30",
    "width": 1280,
-   "len": 186650,
+   "len": 186762,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1427,7 +1469,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2186&geo=county:42003&lv=owner_occupancy:may_require",
    "width": 1280,
-   "len": 101839,
+   "len": 101951,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1441,7 +1483,7 @@
   {
    "page": "/workspace/?state=PA&policy=sb1346&geo=county:42003&lv=adu_types:detached,design_standards:local_review,design_premium:0.05",
    "width": 1280,
-   "len": 103090,
+   "len": 103202,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1455,7 +1497,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2186&geo=county:42003&lv=adu_per_lot:2",
    "width": 1280,
-   "len": 101779,
+   "len": 101891,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1469,7 +1511,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2185&geo=county:42003&lv=max_stories:4",
    "width": 1280,
-   "len": 107262,
+   "len": 107374,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1483,7 +1525,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2186&geo=county:42003&lv=adu_reach:excluded",
    "width": 1280,
-   "len": 101750,
+   "len": 101862,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1497,7 +1539,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2186&geo=county:42003&lv=reach_population:10000",
    "width": 1280,
-   "len": 101767,
+   "len": 101879,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1511,7 +1553,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2185&geo=county:42003&lv=opt_out:floor,opt_out_share:0.5",
    "width": 1280,
-   "len": 107614,
+   "len": 107726,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1525,7 +1567,7 @@
   {
    "page": "/workspace/?state=PA&policy=tod&geo=county:42003&lv=tod_frequency:30",
    "width": 1280,
-   "len": 91511,
+   "len": 91623,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1539,7 +1581,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2186&geo=house:057&lv=owner_occupancy:may_require",
    "width": 1280,
-   "len": 104023,
+   "len": 104135,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1553,7 +1595,7 @@
   {
    "page": "/workspace/?state=PA&policy=sb1346&geo=house:057&lv=adu_types:detached,design_standards:local_review,design_premium:0.05",
    "width": 1280,
-   "len": 105254,
+   "len": 105366,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1567,7 +1609,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2186&geo=house:057&lv=adu_per_lot:2",
    "width": 1280,
-   "len": 103964,
+   "len": 104076,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1581,7 +1623,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2185&geo=house:057&lv=max_stories:4",
    "width": 1280,
-   "len": 109669,
+   "len": 109781,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1595,7 +1637,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2186&geo=house:057&lv=adu_reach:excluded",
    "width": 1280,
-   "len": 103949,
+   "len": 104061,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1609,7 +1651,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2186&geo=house:057&lv=reach_population:10000",
    "width": 1280,
-   "len": 104175,
+   "len": 104287,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1623,7 +1665,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2185&geo=house:057&lv=opt_out:floor,opt_out_share:0.5",
    "width": 1280,
-   "len": 110203,
+   "len": 110315,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1637,7 +1679,7 @@
   {
    "page": "/workspace/?state=PA&policy=tod&geo=house:057&lv=tod_frequency:30",
    "width": 1280,
-   "len": 92269,
+   "len": 92381,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1651,7 +1693,7 @@
   {
    "page": "/",
    "width": 375,
-   "len": 1123,
+   "len": 1341,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1665,7 +1707,7 @@
   {
    "page": "/compare/",
    "width": 375,
-   "len": 23118,
+   "len": 23128,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1679,7 +1721,7 @@
   {
    "page": "/chamber/",
    "width": 375,
-   "len": 19234,
+   "len": 19244,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1693,7 +1735,7 @@
   {
    "page": "/map/",
    "width": 375,
-   "len": 9040,
+   "len": 9050,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1707,7 +1749,7 @@
   {
    "page": "/states/",
    "width": 375,
-   "len": 76454,
+   "len": 76464,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1735,7 +1777,7 @@
   {
    "page": "/scorecard/",
    "width": 375,
-   "len": 13121,
+   "len": 13131,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1749,7 +1791,7 @@
   {
    "page": "/national/",
    "width": 375,
-   "len": 10696,
+   "len": 10706,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1763,7 +1805,7 @@
   {
    "page": "/national/?show=TX",
    "width": 375,
-   "len": 10782,
+   "len": 10792,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1777,7 +1819,7 @@
   {
    "page": "/national/?show=DC",
    "width": 375,
-   "len": 10803,
+   "len": 10813,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1791,7 +1833,7 @@
   {
    "page": "/?state=PA&choice=hb2186",
    "width": 375,
-   "len": 18382,
+   "len": 18789,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1805,7 +1847,7 @@
   {
    "page": "/?state=PA&choice=sb1346",
    "width": 375,
-   "len": 20365,
+   "len": 20772,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1819,7 +1861,7 @@
   {
    "page": "/?state=PA&choice=hb2185",
    "width": 375,
-   "len": 19757,
+   "len": 20164,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1833,7 +1875,7 @@
   {
    "page": "/?state=PA&choice=hb2155",
    "width": 375,
-   "len": 18155,
+   "len": 18562,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1847,7 +1889,7 @@
   {
    "page": "/?state=PA&choice=middle",
    "width": 375,
-   "len": 19364,
+   "len": 19773,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1861,7 +1903,7 @@
   {
    "page": "/?state=PA&choice=tod",
    "width": 375,
-   "len": 17226,
+   "len": 17635,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1875,7 +1917,7 @@
   {
    "page": "/?state=PA&choice=fees",
    "width": 375,
-   "len": 17040,
+   "len": 17449,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1889,7 +1931,7 @@
   {
    "page": "/?state=PA&choice=fees_documented",
    "width": 375,
-   "len": 13556,
+   "len": 13965,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1903,7 +1945,7 @@
   {
    "page": "/?state=NH&choice=adu",
    "width": 375,
-   "len": 15628,
+   "len": 16044,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1917,7 +1959,7 @@
   {
    "page": "/?state=NH&choice=middle",
    "width": 375,
-   "len": 18161,
+   "len": 18577,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1931,7 +1973,7 @@
   {
    "page": "/?state=NH&choice=parking",
    "width": 375,
-   "len": 16733,
+   "len": 17149,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1945,7 +1987,7 @@
   {
    "page": "/?state=NH&choice=tod",
    "width": 375,
-   "len": 16050,
+   "len": 16466,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1959,7 +2001,7 @@
   {
    "page": "/?state=NH&choice=fees",
    "width": 375,
-   "len": 15951,
+   "len": 16367,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1973,7 +2015,7 @@
   {
    "page": "/?state=IN&choice=adu",
    "width": 375,
-   "len": 15317,
+   "len": 15695,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -1987,7 +2029,7 @@
   {
    "page": "/?state=IN&choice=middle",
    "width": 375,
-   "len": 16854,
+   "len": 17232,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2001,7 +2043,7 @@
   {
    "page": "/?state=IN&choice=parking",
    "width": 375,
-   "len": 16441,
+   "len": 16819,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2015,7 +2057,7 @@
   {
    "page": "/?state=IN&choice=tod",
    "width": 375,
-   "len": 15732,
+   "len": 16110,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2029,7 +2071,7 @@
   {
    "page": "/?state=IN&choice=fees",
    "width": 375,
-   "len": 15591,
+   "len": 15969,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2043,7 +2085,7 @@
   {
    "page": "/?state=KS&choice=adu",
    "width": 375,
-   "len": 15474,
+   "len": 15851,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2057,7 +2099,7 @@
   {
    "page": "/?state=KS&choice=middle",
    "width": 375,
-   "len": 16924,
+   "len": 17301,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2071,7 +2113,7 @@
   {
    "page": "/?state=KS&choice=parking",
    "width": 375,
-   "len": 16505,
+   "len": 16882,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2085,7 +2127,7 @@
   {
    "page": "/?state=KS&choice=tod",
    "width": 375,
-   "len": 15921,
+   "len": 16298,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2099,7 +2141,7 @@
   {
    "page": "/?state=KS&choice=fees",
    "width": 375,
-   "len": 15845,
+   "len": 16222,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2113,7 +2155,7 @@
   {
    "page": "/?state=OK&choice=adu",
    "width": 375,
-   "len": 15496,
+   "len": 15875,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2127,7 +2169,7 @@
   {
    "page": "/?state=OK&choice=middle",
    "width": 375,
-   "len": 16966,
+   "len": 17345,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2141,7 +2183,7 @@
   {
    "page": "/?state=OK&choice=parking",
    "width": 375,
-   "len": 16512,
+   "len": 16891,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2155,7 +2197,7 @@
   {
    "page": "/?state=OK&choice=tod",
    "width": 375,
-   "len": 15929,
+   "len": 16308,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2169,7 +2211,49 @@
   {
    "page": "/?state=OK&choice=fees",
    "width": 375,
-   "len": 15851,
+   "len": 16230,
+   "ban": [],
+   "gap": [],
+   "dash": [],
+   "code": [],
+   "plan": [],
+   "norun": [],
+   "overflow": 0,
+   "wide": [],
+   "errors": []
+  },
+  {
+   "page": "/?state=NH&choice=single_stair",
+   "width": 375,
+   "len": 12610,
+   "ban": [],
+   "gap": [],
+   "dash": [],
+   "code": [],
+   "plan": [],
+   "norun": [],
+   "overflow": 0,
+   "wide": [],
+   "errors": []
+  },
+  {
+   "page": "/?state=PA&choice=hb2186&economy=downturn",
+   "width": 375,
+   "len": 19428,
+   "ban": [],
+   "gap": [],
+   "dash": [],
+   "code": [],
+   "plan": [],
+   "norun": [],
+   "overflow": 0,
+   "wide": [],
+   "errors": []
+  },
+  {
+   "page": "/workspace/?state=PA&geo=state&policy=hb2186&economy=downturn",
+   "width": 375,
+   "len": 197100,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2183,7 +2267,7 @@
   {
    "page": "/chamber/?state=PA",
    "width": 375,
-   "len": 19234,
+   "len": 19244,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2197,7 +2281,7 @@
   {
    "page": "/chamber/?state=NH",
    "width": 375,
-   "len": 13208,
+   "len": 13218,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2211,7 +2295,7 @@
   {
    "page": "/chamber/?state=IN",
    "width": 375,
-   "len": 9442,
+   "len": 9452,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2225,7 +2309,7 @@
   {
    "page": "/chamber/?state=KS",
    "width": 375,
-   "len": 9171,
+   "len": 9181,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2239,7 +2323,7 @@
   {
    "page": "/chamber/?state=OK",
    "width": 375,
-   "len": 9075,
+   "len": 9085,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2253,7 +2337,7 @@
   {
    "page": "/map/?state=PA",
    "width": 375,
-   "len": 9040,
+   "len": 9050,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2267,7 +2351,7 @@
   {
    "page": "/map/?state=NH",
    "width": 375,
-   "len": 8836,
+   "len": 8846,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2281,7 +2365,7 @@
   {
    "page": "/map/?state=IN",
    "width": 375,
-   "len": 5729,
+   "len": 5739,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2295,7 +2379,7 @@
   {
    "page": "/map/?state=KS",
    "width": 375,
-   "len": 5180,
+   "len": 5190,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2309,7 +2393,7 @@
   {
    "page": "/map/?state=OK",
    "width": 375,
-   "len": 5589,
+   "len": 5599,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2323,7 +2407,7 @@
   {
    "page": "/compare/?state=PA",
    "width": 375,
-   "len": 23118,
+   "len": 23128,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2337,7 +2421,7 @@
   {
    "page": "/compare/?state=NH",
    "width": 375,
-   "len": 9266,
+   "len": 9276,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2351,7 +2435,7 @@
   {
    "page": "/compare/?state=IN",
    "width": 375,
-   "len": 7777,
+   "len": 7787,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2365,7 +2449,7 @@
   {
    "page": "/compare/?state=KS",
    "width": 375,
-   "len": 7757,
+   "len": 7767,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2379,7 +2463,7 @@
   {
    "page": "/compare/?state=OK",
    "width": 375,
-   "len": 7846,
+   "len": 7856,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2393,7 +2477,7 @@
   {
    "page": "/workspace/?state=PA&policy=current",
    "width": 375,
-   "len": 160338,
+   "len": 160450,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2407,7 +2491,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2186",
    "width": 375,
-   "len": 195767,
+   "len": 195879,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2421,7 +2505,7 @@
   {
    "page": "/workspace/?state=PA&policy=sb1346",
    "width": 375,
-   "len": 196517,
+   "len": 196629,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2435,7 +2519,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2185",
    "width": 375,
-   "len": 202721,
+   "len": 202833,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2449,7 +2533,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2155",
    "width": 375,
-   "len": 180858,
+   "len": 180970,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2463,7 +2547,7 @@
   {
    "page": "/workspace/?state=PA&policy=middle",
    "width": 375,
-   "len": 199446,
+   "len": 199558,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2477,7 +2561,7 @@
   {
    "page": "/workspace/?state=PA&policy=tod",
    "width": 375,
-   "len": 185598,
+   "len": 185710,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2491,7 +2575,7 @@
   {
    "page": "/workspace/?state=PA&policy=fees",
    "width": 375,
-   "len": 180877,
+   "len": 180989,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2505,7 +2589,7 @@
   {
    "page": "/workspace/?state=NH&policy=current",
    "width": 375,
-   "len": 69569,
+   "len": 69681,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2519,7 +2603,7 @@
   {
    "page": "/workspace/?state=NH&policy=adu",
    "width": 375,
-   "len": 77483,
+   "len": 77595,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2533,7 +2617,7 @@
   {
    "page": "/workspace/?state=NH&policy=middle",
    "width": 375,
-   "len": 84564,
+   "len": 84676,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2547,7 +2631,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2185&geo=state",
    "width": 375,
-   "len": 202721,
+   "len": 202833,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2561,7 +2645,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2185&geo=county:42003",
    "width": 375,
-   "len": 108570,
+   "len": 108682,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2575,7 +2659,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2185&geo=county:42101",
    "width": 375,
-   "len": 105387,
+   "len": 105499,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2589,7 +2673,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2185&geo=county:42053",
    "width": 375,
-   "len": 103634,
+   "len": 103746,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2603,7 +2687,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2185&geo=house:057",
    "width": 375,
-   "len": 110950,
+   "len": 111062,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2617,7 +2701,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2185&geo=senate:012",
    "width": 375,
-   "len": 108250,
+   "len": 108362,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2631,7 +2715,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2185&geo=municipality:4200300724",
    "width": 375,
-   "len": 202721,
+   "len": 202833,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2645,7 +2729,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2186&geo=state",
    "width": 375,
-   "len": 195767,
+   "len": 195879,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2659,7 +2743,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2186&geo=county:42003",
    "width": 375,
-   "len": 103464,
+   "len": 103576,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2673,7 +2757,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2186&geo=county:42101",
    "width": 375,
-   "len": 100402,
+   "len": 100514,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2687,7 +2771,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2186&geo=county:42053",
    "width": 375,
-   "len": 99159,
+   "len": 99271,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2701,7 +2785,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2186&geo=house:057",
    "width": 375,
-   "len": 105614,
+   "len": 105726,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2715,7 +2799,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2186&geo=senate:012",
    "width": 375,
-   "len": 103171,
+   "len": 103283,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2729,7 +2813,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2186&geo=municipality:4200300724",
    "width": 375,
-   "len": 195767,
+   "len": 195879,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2743,7 +2827,7 @@
   {
    "page": "/workspace/?state=NH&policy=middle&geo=county:33011",
    "width": 375,
-   "len": 84564,
+   "len": 84676,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2757,7 +2841,7 @@
   {
    "page": "/states/?state=PA",
    "width": 375,
-   "len": 76454,
+   "len": 76464,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2771,7 +2855,7 @@
   {
    "page": "/states/?state=PA&budget=middle",
    "width": 375,
-   "len": 78186,
+   "len": 78196,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2785,7 +2869,7 @@
   {
    "page": "/states/?state=NH",
    "width": 375,
-   "len": 59549,
+   "len": 59559,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2799,7 +2883,7 @@
   {
    "page": "/states/?state=NH&budget=middle",
    "width": 375,
-   "len": 60886,
+   "len": 60896,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2813,7 +2897,7 @@
   {
    "page": "/states/?state=IN",
    "width": 375,
-   "len": 53718,
+   "len": 53728,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2827,7 +2911,7 @@
   {
    "page": "/states/?state=IN&budget=middle",
    "width": 375,
-   "len": 55833,
+   "len": 55843,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2841,7 +2925,7 @@
   {
    "page": "/states/?state=KS",
    "width": 375,
-   "len": 76454,
+   "len": 76464,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2855,7 +2939,7 @@
   {
    "page": "/states/?state=KS&budget=middle",
    "width": 375,
-   "len": 78186,
+   "len": 78196,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2869,7 +2953,7 @@
   {
    "page": "/states/?state=OK",
    "width": 375,
-   "len": 64644,
+   "len": 64654,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2883,7 +2967,7 @@
   {
    "page": "/states/?state=OK&budget=middle",
    "width": 375,
-   "len": 66554,
+   "len": 66564,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2897,7 +2981,7 @@
   {
    "page": "/workspace/?state=NH&policy=fees",
    "width": 375,
-   "len": 77688,
+   "len": 77800,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2911,7 +2995,7 @@
   {
    "page": "/workspace/?state=NH&policy=adu&geo=county:33015",
    "width": 375,
-   "len": 77483,
+   "len": 77595,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2925,7 +3009,7 @@
   {
    "page": "/workspace/?state=PA&policy=sb1346&geo=house:012&lv=adu_types:detached,by_right:hearing,relief_odds:0.5",
    "width": 375,
-   "len": 104941,
+   "len": 105053,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2939,7 +3023,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2185&lv=reach_population:statewide,homes_per_lot:3",
    "width": 375,
-   "len": 201973,
+   "len": 202085,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2953,7 +3037,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2186&geo=state&lv=owner_occupancy:may_require",
    "width": 375,
-   "len": 196526,
+   "len": 196638,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2967,7 +3051,7 @@
   {
    "page": "/workspace/?state=PA&policy=sb1346&geo=state&lv=adu_types:detached,design_standards:local_review,design_premium:0.05",
    "width": 375,
-   "len": 197337,
+   "len": 197449,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2981,7 +3065,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2186&geo=state&lv=adu_per_lot:2",
    "width": 375,
-   "len": 196466,
+   "len": 196578,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -2995,7 +3079,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2185&geo=state&lv=max_stories:4",
    "width": 375,
-   "len": 202069,
+   "len": 202181,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -3009,7 +3093,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2186&geo=state&lv=adu_reach:excluded",
    "width": 375,
-   "len": 196440,
+   "len": 196552,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -3023,7 +3107,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2186&geo=state&lv=reach_population:10000",
    "width": 375,
-   "len": 196318,
+   "len": 196430,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -3037,7 +3121,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2185&geo=state&lv=opt_out:floor,opt_out_share:0.5",
    "width": 375,
-   "len": 202403,
+   "len": 202515,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -3051,7 +3135,7 @@
   {
    "page": "/workspace/?state=PA&policy=tod&geo=state&lv=tod_frequency:30",
    "width": 375,
-   "len": 186650,
+   "len": 186762,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -3065,7 +3149,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2186&geo=county:42003&lv=owner_occupancy:may_require",
    "width": 375,
-   "len": 101839,
+   "len": 101951,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -3079,7 +3163,7 @@
   {
    "page": "/workspace/?state=PA&policy=sb1346&geo=county:42003&lv=adu_types:detached,design_standards:local_review,design_premium:0.05",
    "width": 375,
-   "len": 103090,
+   "len": 103202,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -3093,7 +3177,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2186&geo=county:42003&lv=adu_per_lot:2",
    "width": 375,
-   "len": 101779,
+   "len": 101891,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -3107,7 +3191,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2185&geo=county:42003&lv=max_stories:4",
    "width": 375,
-   "len": 107262,
+   "len": 107374,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -3121,7 +3205,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2186&geo=county:42003&lv=adu_reach:excluded",
    "width": 375,
-   "len": 101750,
+   "len": 101862,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -3135,7 +3219,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2186&geo=county:42003&lv=reach_population:10000",
    "width": 375,
-   "len": 101767,
+   "len": 101879,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -3149,7 +3233,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2185&geo=county:42003&lv=opt_out:floor,opt_out_share:0.5",
    "width": 375,
-   "len": 107614,
+   "len": 107726,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -3163,7 +3247,7 @@
   {
    "page": "/workspace/?state=PA&policy=tod&geo=county:42003&lv=tod_frequency:30",
    "width": 375,
-   "len": 91511,
+   "len": 91623,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -3177,7 +3261,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2186&geo=house:057&lv=owner_occupancy:may_require",
    "width": 375,
-   "len": 104023,
+   "len": 104135,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -3191,7 +3275,7 @@
   {
    "page": "/workspace/?state=PA&policy=sb1346&geo=house:057&lv=adu_types:detached,design_standards:local_review,design_premium:0.05",
    "width": 375,
-   "len": 105254,
+   "len": 105366,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -3205,7 +3289,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2186&geo=house:057&lv=adu_per_lot:2",
    "width": 375,
-   "len": 103964,
+   "len": 104076,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -3219,7 +3303,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2185&geo=house:057&lv=max_stories:4",
    "width": 375,
-   "len": 109669,
+   "len": 109781,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -3233,7 +3317,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2186&geo=house:057&lv=adu_reach:excluded",
    "width": 375,
-   "len": 103949,
+   "len": 104061,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -3247,7 +3331,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2186&geo=house:057&lv=reach_population:10000",
    "width": 375,
-   "len": 104175,
+   "len": 104287,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -3261,7 +3345,7 @@
   {
    "page": "/workspace/?state=PA&policy=hb2185&geo=house:057&lv=opt_out:floor,opt_out_share:0.5",
    "width": 375,
-   "len": 110203,
+   "len": 110315,
    "ban": [],
    "gap": [],
    "dash": [],
@@ -3275,7 +3359,7 @@
   {
    "page": "/workspace/?state=PA&policy=tod&geo=house:057&lv=tod_frequency:30",
    "width": 375,
-   "len": 92269,
+   "len": 92381,
    "ban": [],
    "gap": [],
    "dash": [],

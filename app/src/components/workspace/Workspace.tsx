@@ -52,6 +52,7 @@ import { FiscalPanel } from "../FiscalPanel.tsx";
 import { parseFiscal, type FiscalBundle } from "../../../lib/fiscal.ts";
 import { nhTurnRows, paTurnRows, parseMarket, type MarketBundle } from "../../../lib/market.ts";
 import { MarketPanel } from "./MarketPanel.tsx";
+import { SiteMenu } from "./SiteMenu.tsx";
 
 const BASE = import.meta.env.BASE_URL;
 const ECONOMIES: Economy[] = ["typical", "expansion", "downturn"];
@@ -314,7 +315,7 @@ export function Workspace() {
       <a className="skip-link" href="#ws-answer">Skip to the answer</a>
       <a className="skip-link" href="#ws-place-search">Skip to the place list</a>
       <header className="ws-bar" aria-label="Question">
-        <span className="ws-logo" role="img" aria-label="Glassbox" />
+        <SiteMenu state={st} />
         <label className="ws-field"><span>State</span>
           <select value={st} onChange={(e) => switchState(e.target.value as StateAbbr)}>
             {WORKSPACE_STATES.map((s) => <option key={s.abbr} value={s.abbr}>{s.name}</option>)}

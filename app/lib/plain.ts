@@ -150,6 +150,8 @@ export const RECORD_NAMES: Record<string, { kind: RecordKind; name: string; file
   "D-431": d("held re-tuned missing-middle alternative rerun"),
   "D-432": d("plain words on screen"),
   "D-433": d("national map and plain record names"),
+  "D-436": d("site menu and links into the workspace"),
+  "D-437": d("the front door: the 3D map intro"),
   "D-443": d("one readable sources view for every figure"),
   "E-043": e("recession stress path"),
   "E-053": e("ADU other-types variant"),

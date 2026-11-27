@@ -188,7 +188,7 @@ test("each method sentence links to a section of the Model and Assumptions Overv
 test("the gaps list names each missing record once, and the components wire the shared view in", () => {
   const gaps = recordGaps(P);
   assert.equal(new Set(gaps).size, gaps.length);
-  for (const f of ["StatePanels.tsx", "Scorecard.tsx", "NationalMap.tsx", "ShowMath.tsx", "outputs/OutputsPage.tsx", "workspace/Sources.tsx"]) {
+  for (const f of ["StatePanels.tsx", "Scorecard.tsx", "NationalMap.tsx", "ShowMath.tsx", "outputs/OutputsPage.tsx", "workspace/Sources.tsx", "AnswerCard.tsx", "hero/HeroDialogs.tsx"]) {
     assert.match(readFileSync(join(ROOT, "app", "src", "components", f), "utf8"), /FigureSources|ProvenanceFor/, f);
   }
   // the builder reads no sealed path (the bundle may quote a record's own words that name one; it never reads it)
