@@ -48,8 +48,12 @@ DEFS = ROOT / "bills" / "definitions"
 APP_FILE = ROOT / "app" / "public" / "bundles" / "bill_watch.json"
 RAW = ROOT / "data" / "raw" / "bills" / "watch"  # git-ignored; the watch files keep each read's SHA-256
 SOURCE = "d442_bill_watch"
-STATES = ["pa", "nh", "in", "ks", "ok"]
-NAMES = {"pa": "Pennsylvania", "nh": "New Hampshire", "in": "Indiana", "ks": "Kansas", "ok": "Oklahoma"}
+STATES = ["pa", "nh", "in", "ks", "ok", "fl", "oh", "mi", "nc", "az"]
+NAMES = {"pa": "Pennsylvania", "nh": "New Hampshire", "in": "Indiana", "ks": "Kansas", "ok": "Oklahoma",
+         "fl": "Florida", "oh": "Ohio", "mi": "Michigan", "nc": "North Carolina", "az": "Arizona"}
+# States the app bundles' no-inspection test still names (D-157 fixture rule; D-284 lifted the live rule): their watch
+# files are kept in bills/watch/ but not put in the app file until the coordinator extends the members exemption.
+APP_HELD = {"mi", "nc", "wa", "mt"}
 
 PA_DATA = "https://www.palegis.us/data/file?documentType=BillHistoryData&session={s}"
 PA_BILL = "https://www.palegis.us/legislation/bills/{year}/{kind}{num}"
@@ -197,6 +201,81 @@ def parse_nh(files: dict[str, str], session: dict) -> list[dict]:
     return out
 
 
+def _xlsx_rows(xlsx: bytes) -> list[list[str]]:
+    """The first sheet of an .xlsx file as rows of strings (standard library only: zip and XML)."""
+    import xml.etree.ElementTree as ET
+    ns = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
+    z = zipfile.ZipFile(io.BytesIO(xlsx))
+    shared = [] if "xl/sharedStrings.xml" not in z.namelist() else \
+        ["".join(t.text or "" for t in si.iter(ns + "t")) for si in ET.fromstring(z.read("xl/sharedStrings.xml")).findall(ns + "si")]
+    out = []
+    for r in ET.fromstring(z.read("xl/worksheets/sheet1.xml")).iter(ns + "row"):
+        row: dict[int, str] = {}
+        for c in r.findall(ns + "c"):
+            col = re.match(r"[A-Z]+", c.get("r", "A"))[0]
+            idx = sum((ord(ch) - 64) * 26 ** i for i, ch in enumerate(reversed(col))) - 1
+            v = c.find(ns + "v")
+            row[idx] = (shared[int(v.text)] if c.get("t") == "s" else v.text) if v is not None else "".join(t.text or "" for t in c.iter(ns + "t"))
+        out.append([row.get(i, "") or "" for i in range(max(row) + 1)] if row else [])
+    return out
+
+
+def parse_mi(xlsx: bytes, session: str = "2025") -> list[dict]:
+    """Every House and Senate bill in the Michigan Legislature's Bill Summary report (an .xlsx: type, bill number,
+    public act number and year, subject, date and text of the last history action, primary sponsor)."""
+    rows = _xlsx_rows(xlsx)
+    head = next(i for i, r in enumerate(rows) if r[:2] == ["Type", "Bill #"])
+    out = []
+    for r in rows[head + 1:]:
+        if len(r) < 8 or r[0] not in ("House Bill", "Senate Bill"):
+            continue
+        kind = "HB" if r[0] == "House Bill" else "SB"
+        num = int(float(r[1]))
+        try:
+            day = (dt.date(1899, 12, 30) + dt.timedelta(days=float(r[5]))).isoformat()
+        except ValueError:
+            day = None
+        subject = r[4].split(":", 1)[0].strip() if ":" in r[4] else ""
+        act = re.sub(r"\s+", " ", r[6]).strip()
+        enacted = r[2].strip() not in ("", "0")
+        out.append({
+            "id": f"{kind.lower()}{num}", "number": f"{kind} {num}", "session_year": session,
+            "title": re.sub(r"\s+", " ", r[4]).strip(), "plain_title": None, "sponsor": r[7].strip() or None,
+            "chamber": "House" if kind == "HB" else "Senate", "last_action": act or None, "last_action_date": day,
+            "last_action_chamber": None, "printers_numbers": [],
+            "final": "enacted" if enacted else "vetoed" if re.search(r"\bvetoed\b", act, re.I) else None,
+            "subjects": [subject] if subject else [],
+            "url": f"https://www.legislature.mi.gov/Bills/Bill?ObjectName={session}-{kind}-{num}", "record_updated": None,
+        })
+    return out
+
+
+def parse_nc(rss: bytes, session: str = "2025") -> list[dict]:
+    """Every House and Senate bill in the North Carolina General Assembly's 'all bills by last action' feed (title,
+    last action with its chamber, date, link). The feed names no sponsor."""
+    import email.utils
+    import xml.etree.ElementTree as ET
+    out = []
+    for it in ET.fromstring(rss).iter("item"):
+        title = re.sub(r"\s+", " ", it.findtext("title") or "").strip()
+        m = re.match(r"(HB|SB)\s+(\d+)\s+-\s+(.*)$", title)
+        if not m:
+            continue
+        desc = re.sub(r"\s+", " ", it.findtext("description") or "").strip()
+        dm = re.match(r"Last action:\s*(.*?)(?:\s*\((House|Senate) action\))?$", desc)
+        act, chamber = (dm.group(1), dm.group(2)) if dm else (desc, None)
+        when = email.utils.parsedate_to_datetime(it.findtext("pubDate")) if it.findtext("pubDate") else None
+        out.append({
+            "id": f"{m.group(1).lower()}{int(m.group(2))}", "number": f"{m.group(1)} {int(m.group(2))}", "session_year": session,
+            "title": m.group(3).rstrip("."), "plain_title": None, "sponsor": None,
+            "chamber": "House" if m.group(1) == "HB" else "Senate", "last_action": act or None,
+            "last_action_date": when.date().isoformat() if when else None, "last_action_chamber": chamber, "printers_numbers": [],
+            "final": "enacted" if re.match(r"Ch\.\s*(SL|Res)", act) else "vetoed" if re.match(r"Vetoed", act) else None,
+            "subjects": [], "url": it.findtext("link"), "record_updated": None,
+        })
+    return out
+
+
 def parse_ks(rows: list[dict], biennium: str) -> list[dict]:
     """Every House and Senate bill in the Kansas API's bill_status list (as published)."""
     out = []
@@ -252,12 +331,20 @@ def encoded_bills() -> dict[str, dict]:
     return out
 
 
+def _strategy_rules() -> list[re.Pattern]:
+    """The Rules Gate's R13 patterns (tools/rules/config.yaml): words a committed file may not hold. An official title
+    that happens to use one (a condominium reserve bill's title, for one) is left to the official page, never reworded."""
+    cfg = yaml.safe_load((ROOT / "tools" / "rules" / "config.yaml").read_text())
+    return [re.compile(p, re.I) for p in cfg["strategy_patterns"]]
+
+
 def build_watch(abbr: str, records: list[dict], rule: dict, check: dict, previous: dict | None, encoded: dict) -> dict:
     """The watch file for a state that was read: housing bills under the rule, compared with the previous check and
     with what was encoded. `check` holds checked_utc and the access record."""
     session = rule["sessions"][abbr]
     day = check["checked_utc"][:10]
     prev = {b["id"]: b for b in (previous or {}).get("bills", [])}
+    strategy = _strategy_rules()
     bills = []
     for r in records:
         text = " ".join(x for x in (r["title"], r.get("plain_title")) if x)
@@ -266,6 +353,9 @@ def build_watch(abbr: str, records: list[dict], rule: dict, check: dict, previou
             continue
         status, open_ = status_of(r, session, day)
         row = {k: r.get(k) for k in ("id", "number", "title", "plain_title", "sponsor", "chamber")}
+        for k in ("title", "plain_title"):
+            if row[k] and any(p.search(row[k]) for p in strategy):
+                row[k], row["title_on_official_page"] = None, True
         row |= {"status": status, "no_final_action": open_, "last_action": r.get("last_action"), "last_action_date": r.get("last_action_date"),
                 "printers_numbers": r.get("printers_numbers", []), "official_url": r["url"], "text_url": r.get("text_url"), "matched": why or ["encoded bill"],
                 "encoded": encoded.get(r["id"], {}).get("definition")}
@@ -316,6 +406,9 @@ def summary_line(abbr: str, bills: list[dict], first: bool) -> str:
 
 
 PLAIN_REFUSAL = {
+    "fl": "the Florida Senate's bill list asked the project to slow down (too many requests) on its first read, on November 27, 2026, and no Florida adapter is built yet",
+    "oh": "the Ohio General Assembly's site could not be reached under the project's access rules (its security certificate could not be verified)",
+    "az": "the Arizona Legislature's site asks for a two-minute gap between requests, longer than the project's access rules allow, and its data service disallows every path",
     "in": "the General Assembly's site answers its robots rules with a web page, which the project's access rules refuse, and its "
           "data service needs a key; no other permitted official bulk channel was found",
     "ok": "the Legislature's site could not be reached under the project's access rules (its security certificate could not be "
@@ -424,6 +517,30 @@ def fetch_ks(rule: dict) -> tuple[list[dict] | None, dict, str | None]:
     return parse_ks(rows, bien), access, None
 
 
+MI_REPORT = "https://www.legislature.mi.gov/Reports/BillSummary?sessionID=16&amendsLine=False"  # 2025-2026
+NC_FEED = "https://www.ncleg.gov/Legislation/Bills/LastActionByYear/2025/All/RSS"
+
+
+def fetch_mi(rule: dict) -> tuple[list[dict] | None, dict, str | None]:
+    access = {"robots": robots_row("www.legislature.mi.gov"), "reads": []}
+    body, row = _read(MI_REPORT, 1.0)  # the Legislature's policy: at most one request a second
+    access["reads"].append(row)
+    if body is None:
+        return None, access, row["reason"]
+    _keep("mi", "bill_summary.xlsx", body, row["accessed_utc"][:10])
+    return parse_mi(body), access, None
+
+
+def fetch_nc(rule: dict) -> tuple[list[dict] | None, dict, str | None]:
+    access = {"robots": robots_row("www.ncleg.gov"), "reads": []}
+    body, row = _read(NC_FEED, 2.0)  # robots Crawl-delay 2 s
+    access["reads"].append(row)
+    if body is None:
+        return None, access, row["reason"]
+    _keep("nc", "last_action_2025.rss", body, row["accessed_utc"][:10])
+    return parse_nc(body), access, None
+
+
 def fetch_robots_only(abbr: str, host: str, why_not: str) -> tuple[None, dict, str]:
     r = robots_row(host)
     return None, {"robots": r, "reads": [], "note": why_not}, (f"robots refused: {r['reason']}" if r["verdict"] == "refused" else why_not)
@@ -466,6 +583,12 @@ FETCH = {
     "in": lambda rule: fetch_robots_only("in", "iga.in.gov", "the guard refuses iga.in.gov's robots rules"),
     "ok": lambda rule: fetch_robots_only("ok", "www.oklegislature.gov",
                                          "no terms basis is recorded for oklegislature.gov, so no record is read"),
+    "mi": fetch_mi, "nc": fetch_nc,
+    # Florida: the Senate's bill list answered HTTP 429 (too many requests) on its first read, 2026-11-27; not retried
+    # around; the next daily run reads it again (an adapter is to follow once a list read succeeds).
+    "fl": lambda rule: fetch_robots_only("fl", "www.flsenate.gov", "the Florida Senate's bill list answered HTTP 429 (too many requests) on 2026-11-27; no adapter yet"),
+    "oh": lambda rule: fetch_robots_only("oh", "www.legislature.ohio.gov", "the guard cannot verify the certificate of www.legislature.ohio.gov, so its robots rules and terms were not read"),
+    "az": lambda rule: fetch_robots_only("az", "www.azleg.gov", "www.azleg.gov asks for a Crawl-delay of 120 s, longer than the guard honours (60 s), and apps.azleg.gov disallows every path"),
 }
 
 
@@ -482,6 +605,9 @@ OS_RUN_CAP = 450
 OS_PER_PAGE = 20
 OS_JURISDICTION = {a: f"ocd-jurisdiction/country:us/state:{a}/government" for a in STATES}
 OS_RAW = RAW / "openstates"
+# Coordinator ruling (2026-11-27): Indiana and Oklahoma stay "checked by hand", even with a key, until Paul rules on
+# reading Open States' copies of records whose own sites refuse the guard.
+OS_HELD = {"in", "ok"}
 
 
 class OsBudget:
@@ -614,12 +740,12 @@ def run(states: list[str], keyed: bool = False) -> None:
         previous = load_watch(abbr)
         checked = now_utc()
         records = None
-        if os_key is not None:
+        if os_key is not None and abbr not in OS_HELD:
             records, access, refusal = fetch_openstates(abbr, os_key, budget)
             os_access = access
         if records is None:
             records, access, refusal = FETCH[abbr](rule)
-            if os_key is not None:
+            if os_key is not None and abbr not in OS_HELD:
                 access["open_states"] = os_access
         else:
             access["channel"] = "Open States API v3"
@@ -682,7 +808,7 @@ def app_file() -> dict:
         return "read" if t.get("verdict") == "read" else "refused" if t else "none"
     for abbr in STATES:
         w = load_watch(abbr)
-        if w is None:
+        if w is None or abbr in APP_HELD:
             continue
         keep = ("number", "title", "plain_title", "sponsor", "chamber", "status", "last_action", "last_action_date", "official_url", "change")
         states[w["state"]] = {

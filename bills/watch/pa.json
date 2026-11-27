@@ -2,8 +2,8 @@
  "schema_version": 1,
  "state": "PA",
  "state_name": "Pennsylvania",
- "checked_utc": "2026-11-26T19:31:46Z",
- "check_date": "2026-11-26",
+ "checked_utc": "2026-11-27T07:08:03Z",
+ "check_date": "2026-11-27",
  "verdict": "read",
  "session": {
   "name": "2025-2026 Regular Session",
@@ -12,25 +12,25 @@
  },
  "rule": {
   "file": "bills/watch/housing_rule.yaml",
-  "sha256": "c9cd3702518e98be0f1bc76057f49c31e6f2d5548009d384e186591186d1fa7a"
+  "sha256": "1ad252650443ca01a4380f340708b269341067e16ce2c70f7c8f7cae5d08d73b"
  },
  "access": {
   "robots": {
    "host": "www.palegis.us",
    "robots_url": "https://www.palegis.us/robots.txt",
-   "checked_utc": "2026-11-26T19:31:46Z",
+   "checked_utc": "2026-11-27T07:08:03Z",
    "verdict": "robots read",
    "root_allowed": true
   },
   "reads": [
    {
     "url": "https://www.palegis.us/data/file?documentType=BillHistoryData&session=2025_0",
-    "accessed_utc": "2026-11-26T19:31:46Z",
+    "accessed_utc": "2026-11-27T07:08:05Z",
     "verdict": "read",
-    "bytes": 1744239,
-    "sha256": "ae8325cd592034ae334254ba588c38585c7ba88a87f6fbb6a754b498dba6371a",
+    "bytes": 1744238,
+    "sha256": "1417c6fd5ab7ed406cf201a60c009e7158525501c1ccf65369bfaf9c99cc82c8",
     "xml_file": "PA-Bill-History-2025-RegularSession.xml",
-    "xml_sha256": "f0b846ade3ddf37371073a1221bff585600bfd6cc62cd36dcf144eb55f6dab01"
+    "xml_sha256": "d8f29ab19119e9986116ae364d9cc8556ba14aed8504f5f805a6f7b8f2a322e3"
    }
   ]
  },
@@ -56,7 +56,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -90,7 +90,7 @@
     "subject: Pennsylvania Construction Code Act with title: building"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -125,7 +125,7 @@
     "subject: Pennsylvania Municipalities Planning Code with title: development"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -157,7 +157,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -189,7 +189,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -222,7 +222,7 @@
     "subject: Pennsylvania Construction Code Act with title: construction"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -255,7 +255,7 @@
     "subject: Pennsylvania Construction Code Act with title: residential"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -288,7 +288,7 @@
     "title: land banks?"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -315,7 +315,7 @@
     "subject: Pennsylvania Municipalities Planning Code with title: development"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -348,7 +348,7 @@
     "subject: Pennsylvania Construction Code Act with title: construction"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -382,7 +382,7 @@
     "subject: Pennsylvania Construction Code Act with title: building"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -415,7 +415,7 @@
     "title: zoning"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -448,7 +448,7 @@
     "title: residential (?:construction|development|units?|building|zoning|parking|lots?)"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -480,7 +480,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -512,7 +512,7 @@
     "title: homes? (?:builders?|building|construction)"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -545,7 +545,7 @@
     "subject: Pennsylvania Construction Code Act with title: construction"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -577,7 +577,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -609,7 +609,7 @@
     "title: building permits?"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -641,7 +641,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -675,7 +675,7 @@
     "subject: Pennsylvania Construction Code Act with title: construction"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -707,7 +707,7 @@
     "title: land banks?"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -739,7 +739,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -771,7 +771,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -803,7 +803,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -835,7 +835,7 @@
     "title: manufactured (?:housing|homes?)"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -867,7 +867,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -902,7 +902,7 @@
     "subject: Pennsylvania Municipalities Planning Code with title: permits?"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -934,7 +934,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -970,7 +970,7 @@
     "subject: Pennsylvania Municipalities Planning Code with title: development"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -1004,7 +1004,7 @@
     "subject: Pennsylvania Construction Code Act with title: residential"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -1036,7 +1036,7 @@
     "title: residential (?:construction|development|units?|building|zoning|parking|lots?)"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -1070,7 +1070,7 @@
     "subject: Pennsylvania Construction Code Act with title: residential"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -1102,7 +1102,7 @@
     "title: residential (?:construction|development|units?|building|zoning|parking|lots?)"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -1134,7 +1134,7 @@
     "title: land use"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -1167,7 +1167,7 @@
     "title: residential (?:construction|development|units?|building|zoning|parking|lots?)"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -1199,7 +1199,7 @@
     "title: manufactured (?:housing|homes?)"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -1231,7 +1231,7 @@
     "title: building codes?"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -1267,7 +1267,7 @@
     "title: multi-family"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -1301,7 +1301,7 @@
     "subject: Pennsylvania Municipalities Planning Code with title: plans?"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -1333,7 +1333,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -1365,7 +1365,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -1397,7 +1397,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -1429,7 +1429,7 @@
     "title: land banks?"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -1466,7 +1466,7 @@
     "subject: Pennsylvania Municipalities Planning Code with title: development"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -1499,7 +1499,7 @@
     "subject: Pennsylvania Construction Code Act with title: construction"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -1533,7 +1533,7 @@
     "subject: Pennsylvania Construction Code Act with title: construction"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -1566,7 +1566,7 @@
     "title: manufactured (?:housing|homes?)"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -1598,7 +1598,7 @@
     "title: parking (?:requirements?|minimums?|mandates?)"
    ],
    "encoded": "bills/definitions/hb2155.json",
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -1622,7 +1622,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -1658,7 +1658,7 @@
     "title: quadplex(?:es)?"
    ],
    "encoded": "bills/definitions/hb2185.json",
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -1687,7 +1687,7 @@
     "title: dwellings?"
    ],
    "encoded": "bills/definitions/hb2186.json",
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -1711,7 +1711,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -1743,7 +1743,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -1776,7 +1776,7 @@
     "subject: Pennsylvania Construction Code Act with title: construction"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -1808,7 +1808,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -1840,7 +1840,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -1872,7 +1872,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -1907,7 +1907,7 @@
     "subject: Pennsylvania Construction Code Act with title: development"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -1939,7 +1939,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -1974,7 +1974,7 @@
     "subject: Pennsylvania Municipalities Planning Code with title: planning"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -2006,7 +2006,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -2039,7 +2039,7 @@
     "subject: Pennsylvania Construction Code Act with title: building"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -2071,7 +2071,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -2107,7 +2107,7 @@
     "title: land development"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -2133,7 +2133,7 @@
     "subject: Pennsylvania Municipalities Planning Code with title: planning"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -2169,7 +2169,7 @@
     "subject: Pennsylvania Municipalities Planning Code with title: development"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -2203,7 +2203,7 @@
     "subject: Pennsylvania Construction Code Act with title: building"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -2235,7 +2235,7 @@
     "title: single-family"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -2267,7 +2267,7 @@
     "title: single-family"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -2299,7 +2299,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -2331,7 +2331,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -2365,7 +2365,7 @@
     "subject: Pennsylvania Construction Code Act with title: building"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -2397,7 +2397,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -2430,7 +2430,7 @@
     "subject: Pennsylvania Construction Code Act with title: construction"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -2463,7 +2463,7 @@
     "subject: Pennsylvania Construction Code Act with title: buildings"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -2495,7 +2495,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -2527,7 +2527,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -2559,7 +2559,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -2591,7 +2591,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -2623,7 +2623,7 @@
     "title: manufactured (?:housing|homes?)"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -2656,7 +2656,7 @@
     "title: manufactured (?:housing|homes?)"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -2689,7 +2689,7 @@
     "subject: Pennsylvania Construction Code Act with title: buildings"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -2722,7 +2722,7 @@
     "subject: Pennsylvania Construction Code Act with title: construction"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -2746,7 +2746,7 @@
     "title: building codes?"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -2778,7 +2778,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -2813,7 +2813,7 @@
     "subject: Pennsylvania Municipalities Planning Code with title: planning"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -2852,7 +2852,7 @@
     "subject: Pennsylvania Municipalities Planning Code with title: planning"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -2885,7 +2885,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -2921,7 +2921,7 @@
     "subject: Pennsylvania Municipalities Planning Code with title: development"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -2956,7 +2956,7 @@
     "subject: Pennsylvania Municipalities Planning Code with title: development"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -2989,7 +2989,7 @@
     "subject: Pennsylvania Municipalities Planning Code with title: development"
    ],
    "encoded": "bills/definitions/sb1346.json",
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -3015,7 +3015,7 @@
     "subject: Pennsylvania Municipalities Planning Code with title: planning"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -3047,7 +3047,7 @@
     "title: manufactured (?:housing|homes?)"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26",
    "text": {
@@ -3072,7 +3072,7 @@
    "encoded_last_action": "Referred to House Housing and Community Development, Jan. 26, 2026",
    "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, Jan. 26, 2026",
    "last_action_date": "2026-01-26",
-   "checked": "2026-11-26"
+   "checked": "2026-11-27"
   },
   {
    "bill": "hb2185",
@@ -3085,7 +3085,7 @@
    "encoded_last_action": "Referred to House Local Government, Feb. 2, 2026",
    "last_action": "Referred to LOCAL GOVERNMENT, Feb. 2, 2026",
    "last_action_date": "2026-02-02",
-   "checked": "2026-11-26"
+   "checked": "2026-11-27"
   },
   {
    "bill": "hb2186",
@@ -3098,7 +3098,7 @@
    "encoded_last_action": "In the Senate: referred to Urban Affairs and Housing, June 5, 2026",
    "last_action": "Referred to URBAN AFFAIRS AND HOUSING, June 5, 2026",
    "last_action_date": "2026-06-05",
-   "checked": "2026-11-26"
+   "checked": "2026-11-27"
   },
   {
    "bill": "sb1346",
@@ -3111,9 +3111,9 @@
    "encoded_last_action": "First consideration, July 12, 2026",
    "last_action": "Laid on the table (Pursuant to Senate Rule 9), Nov. 17, 2026",
    "last_action_date": "2026-11-17",
-   "checked": "2026-11-26"
+   "checked": "2026-11-27"
   }
  ],
- "summary": "93 housing bills in Pennsylvania's current record under the written rule; 89 with no final action recorded (85 not reviewed by Glassbox).",
- "last_read": "2026-11-26T19:31:46Z"
+ "summary": "93 housing bills in Pennsylvania's current record under the written rule; 89 with no final action recorded (85 not reviewed by Glassbox); 0 new or changed since the last check.",
+ "last_read": "2026-11-27T07:08:03Z"
 }

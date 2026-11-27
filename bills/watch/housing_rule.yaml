@@ -93,6 +93,9 @@ subjects:
   pa: [Pennsylvania Municipalities Planning Code, Pennsylvania Construction Code Act]
   # Kansas publishes no subject codes in its bill status records.
   ks: []
+  # Michigan: the subject heading that opens each bill's subject line in the Legislature's Bill Summary report.
+  mi: [Housing, Land use, Construction]
+  nc: []
 subject_title_terms:
   - development
   - developments
@@ -134,3 +137,13 @@ sessions:
     ends: null
     basis: "Each bill's own measure state in the Legislature's API (dead, enacted or still open) decides, and a bill whose own last action reads 'Died in' a committee has ended whatever its measure state; the API's list of biennia shows whether a new biennium is open."
     final_last_action: "^Died in\\b"
+  mi:
+    name: 2025-2026 session (103rd Legislature)
+    record_session: "2025"
+    ends: "2026-12-31"
+    basis: "The Michigan Legislature's term ends with the even-numbered year; a bill not passed by the end of the two-year session does not carry into the next Legislature. A bill with a public act number in the Legislature's report is enacted."
+  nc:
+    name: 2025-2026 session
+    record_session: "2025"
+    ends: "2026-12-31"
+    basis: "The General Assembly's biennial session ends by the end of the even-numbered year; bills not enacted do not carry into the next session. A last action reading 'Ch. SL' (a session law) is enactment; 'Vetoed' is a veto."

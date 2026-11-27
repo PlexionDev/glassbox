@@ -24,7 +24,7 @@ const out: { about: string; mapper: { file: string; sha256: string }; bills: Rec
   mapper: { file: MAPPER, sha256: sha(readFileSync(join(ROOT, MAPPER))) },
   bills: {},
 };
-for (const st of ["pa", "nh", "in", "ks", "ok"]) {
+for (const st of ["pa", "nh", "in", "ks", "ok", "fl", "oh", "mi", "nc", "az"]) {
   const p = join(ROOT, "bills", "watch", `${st}.json`);
   if (!existsSync(p)) continue;
   const w = JSON.parse(readFileSync(p, "utf8")) as { state: string; bills: WatchBill[] };

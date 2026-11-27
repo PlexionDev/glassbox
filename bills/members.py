@@ -37,9 +37,9 @@ ARCHIVE_URL = "https://codeload.github.com/openstates/people/tar.gz/refs/heads/m
 LICENSE_URL = "https://raw.githubusercontent.com/openstates/people/main/LICENSE"
 CHAMBER = {"lower": "house", "upper": "senate", "legislature": "unicameral"}
 BUNDLE_STATES = {"pa", "nh", "in", "ks", "ok"}
-# The app bundles hold no state of the no-inspection guard's rule (tests/app/no-inspection.test.ts, D-157 fixture rule:
-# Washington, North Carolina, Michigan, Montana; Montana stays sealed), so no members file is written for them.
-NO_BUNDLE = {"wa", "nc", "mi", "mt"}
+# Montana stays sealed (D-284 kept its reserve seal): no members file until after its blind score. Washington, North
+# Carolina and Michigan, lifted by D-284, are written; tests/app/no-inspection.test.ts exempts those three members files.
+NO_BUNDLE = {"mt"}
 # Official legislature hosts a member link may point to (the record's links also hold campaign and party sites).
 OFFICIAL_HOST = re.compile(r"(\.gov|\.us|\.gov\.\w+|palegis\.us|legis\.\w+|legislature\.\w+|senate\.\w+|house\.\w+)$", re.I)
 

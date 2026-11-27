@@ -26,6 +26,14 @@ BUILT = {
     "PA": "palegis.us Bill History data (ZIP of XML) and printed texts",
     "NH": "gc.nh.gov dynamic data files",
     "KS": "kslegislature.gov read-only API",
+    "MI": "legislature.mi.gov Bill Summary report (one .xlsx for the session), under its Automated Data Collection Policy",
+    "NC": "ncleg.gov all-bills-by-last-action feed (listed on its Web Services page)",
+}
+# Batch 1 (2026-11-27): bill hosts checked through the guard, not the statute hosts
+BATCH_RESULTS = {
+    "FL": ("not established", "the Florida Senate's bill list (www.flsenate.gov/Session/Bills) answered HTTP 429 on its first read, 2026-11-27; terms recorded (no restricting clause); adapter to follow"),
+    "OH": ("refused", "www.legislature.ohio.gov: the guard cannot verify its certificate, so robots and terms were not read; search-prod.lis.state.oh.us (robots: no rules) has no terms page of its own"),
+    "AZ": ("refused", "www.azleg.gov asks Crawl-delay 120 s (the guard honours at most 60 s) and apps.azleg.gov disallows every path"),
 }
 BULK_CHECK = {  # the 2026-11-26 bulk-channel check (docs/DATA_PROVENANCE.md, "Bill watch"); final, not asked again
     "CA": "downloads.leginfo.legislature.ca.gov has no terms page and leginfo.legislature.ca.gov refuses its robots file (HTTP 403): terms not established",
@@ -46,6 +54,9 @@ def survey() -> dict:
         src = S.get(j.get("source") or "")
         if st in BUILT:
             row |= {"bills_channel": BUILT[st], "status": "built", "terms_recorded": True}
+        elif st in BATCH_RESULTS:
+            status, why = BATCH_RESULTS[st]
+            row |= {"bills_channel": None, "status": status, "reason": why, "terms_recorded": st == "FL"}
         elif st in BULK_CHECK:
             row |= {"bills_channel": None, "status": "refused", "reason": BULK_CHECK[st], "terms_recorded": False}
         elif j["adapter"] == "limited":

@@ -132,7 +132,7 @@ def test_app_file_carries_record_text_and_the_mapping_only():
     assert watch.check() == [], watch.check()
     app = json.loads(watch.APP_FILE.read_text())
     mapped = json.loads((watch.WATCH / "mapped.json").read_text())
-    assert set(app["states"]) == {"PA", "NH", "IN", "KS", "OK"}
+    assert set(app["states"]) == {"PA", "NH", "IN", "KS", "OK", "FL", "OH", "AZ"}
     for st, s in app["states"].items():
         assert s["checked"] and s["verdict"] in ("read", watch.HAND)
         if s["verdict"] == watch.HAND:
@@ -155,3 +155,33 @@ def test_app_file_carries_record_text_and_the_mapping_only():
     read = {b["id"] for b in pa["bills"] if b["no_final_action"] and not b["encoded"] and (b.get("text") or {}).get("verdict") == "read"}
     assert read == set(mapped["bills"]["PA"])
     assert mapped["mapper"]["file"] == "app/lib/billMapper.ts"
+
+
+# ---------------------------------------------------------------------------------------------- batch 1 (D-442)
+def test_mi_parser_on_the_saved_bill_summary(rule):
+    recs = {r["id"]: r for r in watch.parse_mi((FIX / "mi_bill_summary.xlsx").read_bytes())}
+    assert set(recs) == {"hb4001", "hb4002", "hb4027", "hb4028", "hb4049"}
+    assert recs["hb4002"]["final"] == "enacted"  # a public act number
+    assert recs["hb4001"]["last_action_date"] == "2025-02-04" and recs["hb4001"]["sponsor"] == "John Roth"
+    assert recs["hb4027"]["subjects"] == ["Land use"]
+    assert recs["hb4027"]["url"] == "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-HB-4027"
+    listed = {b["id"] for b in watch.build_watch("mi", list(recs.values()), rule, CHECK, None, {})["bills"]}
+    assert "hb4027" in listed and "hb4001" not in listed
+
+
+def test_nc_parser_on_the_saved_feed(rule):
+    recs = {r["id"]: r for r in watch.parse_nc((FIX / "nc_last_action.rss").read_bytes())}
+    assert set(recs) == {"hb2", "hb3", "hb209", "hb245"}  # the House resolution is skipped
+    assert recs["hb3"]["final"] == "enacted" and recs["hb3"]["last_action"].startswith("Ch. SL")
+    assert recs["hb2"]["last_action_chamber"] == "Senate" and recs["hb2"]["last_action_date"] == "2025-03-06"
+    assert recs["hb245"]["url"] == "https://www.ncleg.gov/BillLookup/2025/H245" and recs["hb245"]["sponsor"] is None
+    listed = {b["id"] for b in watch.build_watch("nc", list(recs.values()), rule, CHECK, None, {})["bills"]}
+    assert {"hb209", "hb245"} <= listed and "hb2" not in listed
+
+
+def test_held_states_stay_out_of_the_app_file():
+    app = json.loads(watch.APP_FILE.read_text())
+    assert not {s.lower() for s in app["states"]} & watch.APP_HELD
+    for st in ("fl", "oh", "az"):
+        w = watch.load_watch(st)
+        assert w["verdict"] == watch.HAND and w["reason_plain"]

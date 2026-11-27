@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[2]
 def test_members_files_keep_allowed_fields_only():
     assert members.check() == []
     files = sorted(members.OUT.glob("*.json"))
-    assert len(files) == 46 and not {p.stem for p in files} & members.NO_BUNDLE  # the no-inspection guard's states
+    assert len(files) == 49 and "mt" not in {p.stem for p in files}  # Montana waits for its blind score
     for p in files:
         t = p.read_text()
         assert not re.search(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z]{2,}", t), p  # no email
@@ -51,4 +51,4 @@ def test_state_channel_log_covers_every_state():
         assert r["members_channel"].startswith("Open States people")
         if r["status"] == "refused":
             assert r.get("reason"), st
-    assert {s for s, r in d["states"].items() if r["status"] == "built"} == {"PA", "NH", "KS"}
+    assert {s for s, r in d["states"].items() if r["status"] == "built"} == {"PA", "NH", "KS", "MI", "NC"}

@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "what": "Bill and member channels by state (pipeline/law/state_channels.py, D-442)",
- "surveyed": "2026-11-26",
+ "surveyed": "2026-11-27",
  "states": {
   "AL": {
    "name": "Alabama",
@@ -17,7 +17,7 @@
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
    "host": "www.akleg.gov",
    "robots": "robots read",
-   "robots_checked": "2026-11-26",
+   "robots_checked": "2026-11-27",
    "terms": {
     "url": "none",
     "checked": "2026-10-18",
@@ -30,17 +30,10 @@
   "AZ": {
    "name": "Arizona",
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
-   "host": "www.azleg.gov",
-   "robots": "robots read",
-   "robots_checked": "2026-11-26",
-   "terms": {
-    "url": "none",
-    "checked": "2026-10-18",
-    "summary": "No terms-of-use page found among the home page's terms, disclaimer, legal and policy links (checked 2026-10-18; pages that were only privacy, accessibility or workplace policies do not govern reuse). Official statute text, a public record; quoted with citation."
-   },
-   "terms_recorded": true,
    "bills_channel": null,
-   "status": "allowed, no adapter yet"
+   "status": "refused",
+   "reason": "www.azleg.gov asks Crawl-delay 120 s (the guard honours at most 60 s) and apps.azleg.gov disallows every path",
+   "terms_recorded": false
   },
   "AR": {
    "name": "Arkansas",
@@ -64,7 +57,7 @@
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
    "host": "content.leg.colorado.gov",
    "robots": "robots read",
-   "robots_checked": "2026-11-26",
+   "robots_checked": "2026-11-27",
    "terms": {
     "url": "none",
     "checked": "2026-10-18",
@@ -88,7 +81,7 @@
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
    "host": "delcode.delaware.gov",
    "robots": "robots read",
-   "robots_checked": "2026-11-26",
+   "robots_checked": "2026-11-27",
    "terms": {
     "url": "none",
     "checked": "2026-10-18",
@@ -110,17 +103,10 @@
   "FL": {
    "name": "Florida",
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
-   "host": "www.leg.state.fl.us",
-   "robots": "robots read",
-   "robots_checked": "2026-11-26",
-   "terms": {
-    "url": "none",
-    "checked": "2026-10-18",
-    "summary": "No terms-of-use page found: the home page (www.leg.state.fl.us redirects on the same host to /Welcome/index.cfm, reviewed 2026-10-18) links no terms, disclaimer, legal-notice or site-policy page. Official statute text, a public record; quoted with citation."
-   },
-   "terms_recorded": true,
    "bills_channel": null,
-   "status": "allowed, no adapter yet"
+   "status": "not established",
+   "reason": "the Florida Senate's bill list (www.flsenate.gov/Session/Bills) answered HTTP 429 on its first read, 2026-11-27; terms recorded (no restricting clause); adapter to follow",
+   "terms_recorded": true
   },
   "GA": {
    "name": "Georgia",
@@ -136,7 +122,7 @@
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
    "host": "www.capitol.hawaii.gov",
    "robots": "robots read",
-   "robots_checked": "2026-11-26",
+   "robots_checked": "2026-11-27",
    "terms": {
     "url": "none",
     "checked": "2026-10-18",
@@ -177,7 +163,7 @@
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
    "host": "www.legis.iowa.gov",
    "robots": "robots read",
-   "robots_checked": "2026-11-26",
+   "robots_checked": "2026-11-27",
    "terms": {
     "url": "https://www.legis.iowa.gov/law/disclaimer",
     "checked": "2026-10-18",
@@ -199,7 +185,7 @@
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
    "host": "apps.legislature.ky.gov",
    "robots": "robots read",
-   "robots_checked": "2026-11-26",
+   "robots_checked": "2026-11-27",
    "terms": {
     "url": "none",
     "checked": "2026-10-18",
@@ -214,7 +200,7 @@
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
    "host": "legis.la.gov",
    "robots": "robots read",
-   "robots_checked": "2026-11-26",
+   "robots_checked": "2026-11-27",
    "terms": {
     "url": "none",
     "checked": "2026-10-18",
@@ -229,7 +215,7 @@
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
    "host": "legislature.maine.gov",
    "robots": "robots read",
-   "robots_checked": "2026-11-26",
+   "robots_checked": "2026-11-27",
    "terms": {
     "url": "none",
     "checked": "2026-10-18",
@@ -244,7 +230,7 @@
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
    "host": "mgaleg.maryland.gov",
    "robots": "refused: RobotsUnavailable: https://mgaleg.maryland.gov/robots.txt: robots unavailable (URLError); try again later",
-   "robots_checked": "2026-11-26",
+   "robots_checked": "2026-11-27",
    "terms": {
     "url": "none",
     "checked": "2026-10-18",
@@ -260,7 +246,7 @@
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
    "host": "malegislature.gov",
    "robots": "robots read",
-   "robots_checked": "2026-11-26",
+   "robots_checked": "2026-11-27",
    "terms": {
     "url": "https://malegislature.gov/StateHouse/TermsAndConditions",
     "checked": "2026-10-18",
@@ -273,24 +259,16 @@
   "MI": {
    "name": "Michigan",
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
-   "host": "www.legislature.mi.gov",
-   "robots": "robots read",
-   "robots_checked": "2026-11-26",
-   "terms": {
-    "url": "https://www.legislature.mi.gov/Home/AutomatedDataCollectionPolicy",
-    "checked": "2026-10-18",
-    "summary": "Automated Data Collection Policy: automated requests are allowed at most one per second and may be blocked under high load; this run spaces requests at least one second apart. Excerpt re-anchored 2026-10-18 (the page's header carries the date and session status)."
-   },
-   "terms_recorded": true,
-   "bills_channel": null,
-   "status": "allowed, no adapter yet"
+   "bills_channel": "legislature.mi.gov Bill Summary report (one .xlsx for the session), under its Automated Data Collection Policy",
+   "status": "built",
+   "terms_recorded": true
   },
   "MN": {
    "name": "Minnesota",
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
    "host": "www.revisor.mn.gov",
    "robots": "robots read",
-   "robots_checked": "2026-11-26",
+   "robots_checked": "2026-11-27",
    "terms": {
     "url": "none",
     "checked": "2026-10-18",
@@ -323,7 +301,7 @@
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
    "host": "mca.legmt.gov",
    "robots": "robots read",
-   "robots_checked": "2026-11-26",
+   "robots_checked": "2026-11-27",
    "terms": {
     "url": "https://mt.gov/discover/disclaimer",
     "checked": "2026-10-18",
@@ -338,7 +316,7 @@
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
    "host": "nebraskalegislature.gov",
    "robots": "robots read",
-   "robots_checked": "2026-11-26",
+   "robots_checked": "2026-11-27",
    "terms": {
     "url": "https://nebraskalegislature.gov/contact/disclaimer.php",
     "checked": "2026-10-18",
@@ -353,7 +331,7 @@
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
    "host": "www.leg.state.nv.us",
    "robots": "robots read",
-   "robots_checked": "2026-11-26",
+   "robots_checked": "2026-11-27",
    "terms": {
     "url": "none",
     "checked": "2026-10-18",
@@ -400,24 +378,16 @@
   "NC": {
    "name": "North Carolina",
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
-   "host": "www.ncleg.gov",
-   "robots": "robots read",
-   "robots_checked": "2026-11-26",
-   "terms": {
-    "url": "https://www.ncleg.gov/Disclaimer",
-    "checked": "2026-10-18",
-    "summary": "Disclaimer: the use limits concern photographs and graphics; nothing restricts automated access or reuse of statute text."
-   },
-   "terms_recorded": true,
-   "bills_channel": null,
-   "status": "allowed, no adapter yet"
+   "bills_channel": "ncleg.gov all-bills-by-last-action feed (listed on its Web Services page)",
+   "status": "built",
+   "terms_recorded": true
   },
   "ND": {
    "name": "North Dakota",
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
    "host": "ndlegis.gov",
    "robots": "robots read",
-   "robots_checked": "2026-11-26",
+   "robots_checked": "2026-11-27",
    "terms": {
     "url": "https://ndlegis.gov/disclaimer",
     "checked": "2026-10-18",
@@ -430,17 +400,10 @@
   "OH": {
    "name": "Ohio",
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
-   "host": "codes.ohio.gov",
-   "robots": "robots read",
-   "robots_checked": "2026-11-26",
-   "terms": {
-    "url": "https://codes.ohio.gov/legal/disclaimer",
-    "checked": "2026-10-18",
-    "summary": "Disclaimer: use of the service for unlawful activity is barred; nothing restricts automated access or reuse of the Revised Code text."
-   },
-   "terms_recorded": true,
    "bills_channel": null,
-   "status": "allowed, no adapter yet"
+   "status": "refused",
+   "reason": "www.legislature.ohio.gov: the guard cannot verify its certificate, so robots and terms were not read; search-prod.lis.state.oh.us (robots: no rules) has no terms page of its own",
+   "terms_recorded": false
   },
   "OK": {
    "name": "Oklahoma",
@@ -455,7 +418,7 @@
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
    "host": "olis.oregonlegislature.gov",
    "robots": "robots read",
-   "robots_checked": "2026-11-26",
+   "robots_checked": "2026-11-27",
    "terms": {
     "url": "https://www.oregonlegislature.gov/Pages/disclaimer.aspx",
     "checked": "2026-10-18",
@@ -477,7 +440,7 @@
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
    "host": "webserver.rilegislature.gov",
    "robots": "robots read",
-   "robots_checked": "2026-11-26",
+   "robots_checked": "2026-11-27",
    "terms": {
     "url": "none",
     "checked": "2026-10-18",
@@ -501,7 +464,7 @@
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
    "host": "sdlegislature.gov",
    "robots": "robots read",
-   "robots_checked": "2026-11-26",
+   "robots_checked": "2026-11-27",
    "terms": {
     "url": "none",
     "checked": "2026-10-18",
@@ -542,7 +505,7 @@
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
    "host": "legislature.vermont.gov",
    "robots": "robots read",
-   "robots_checked": "2026-11-26",
+   "robots_checked": "2026-11-27",
    "terms": {
     "url": "https://legislature.vermont.gov/home/site-resources/disclaimers",
     "checked": "2026-10-18",
@@ -566,7 +529,7 @@
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
    "host": "lawfilesext.leg.wa.gov",
    "robots": "robots read",
-   "robots_checked": "2026-11-26",
+   "robots_checked": "2026-11-27",
    "terms": {
     "url": "https://leg.wa.gov/disclaimer/",
     "checked": "2026-10-18",
@@ -581,7 +544,7 @@
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
    "host": "code.wvlegislature.gov",
    "robots": "refused: RobotsUnavailable: https://code.wvlegislature.gov/robots.txt: robots unavailable (URLError); try again later",
-   "robots_checked": "2026-11-26",
+   "robots_checked": "2026-11-27",
    "terms": {
     "url": "none",
     "checked": "2026-10-18",
@@ -597,7 +560,7 @@
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
    "host": "docs.legis.wisconsin.gov",
    "robots": "robots read",
-   "robots_checked": "2026-11-26",
+   "robots_checked": "2026-11-27",
    "terms": {
     "url": "none",
     "checked": "2026-10-18",
@@ -612,7 +575,7 @@
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
    "host": "wyoleg.gov",
    "robots": "robots read",
-   "robots_checked": "2026-11-26",
+   "robots_checked": "2026-11-27",
    "terms": {
     "url": "none",
     "checked": "2026-10-18",

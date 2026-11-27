@@ -1,0 +1,25 @@
+{
+ "schema_version": 1,
+ "state": "FL",
+ "state_name": "Florida",
+ "checked_utc": "2026-11-27T07:10:27Z",
+ "check_date": "2026-11-27",
+ "verdict": "checked by hand",
+ "reason": "the Florida Senate's bill list answered HTTP 429 (too many requests) on 2026-11-27; no adapter yet",
+ "reason_plain": "the Florida Senate's bill list asked the project to slow down (too many requests) on its first read, on November 27, 2026, and no Florida adapter is built yet",
+ "access": {
+  "robots": {
+   "host": "www.flsenate.gov",
+   "robots_url": "https://www.flsenate.gov/robots.txt",
+   "checked_utc": "2026-11-27T07:10:27Z",
+   "verdict": "robots read",
+   "root_allowed": true
+  },
+  "reads": [],
+  "note": "the Florida Senate's bill list answered HTTP 429 (too many requests) on 2026-11-27; no adapter yet"
+ },
+ "bills": [],
+ "encoded_checks": [],
+ "last_read": null,
+ "summary": "Florida's official legislative record was not read: the Florida Senate's bill list asked the project to slow down (too many requests) on its first read, on November 27, 2026, and no Florida adapter is built yet. Its bills are checked by hand; none is listed or guessed."
+}

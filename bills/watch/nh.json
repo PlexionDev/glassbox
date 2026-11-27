@@ -2,8 +2,8 @@
  "schema_version": 1,
  "state": "NH",
  "state_name": "New Hampshire",
- "checked_utc": "2026-11-26T19:31:58Z",
- "check_date": "2026-11-26",
+ "checked_utc": "2026-11-27T07:08:08Z",
+ "check_date": "2026-11-27",
  "verdict": "read",
  "session": {
   "name": "2026 session (second year of the 2025-2026 General Court)",
@@ -12,55 +12,55 @@
  },
  "rule": {
   "file": "bills/watch/housing_rule.yaml",
-  "sha256": "c9cd3702518e98be0f1bc76057f49c31e6f2d5548009d384e186591186d1fa7a"
+  "sha256": "1ad252650443ca01a4380f340708b269341067e16ce2c70f7c8f7cae5d08d73b"
  },
  "access": {
   "robots": {
    "host": "gc.nh.gov",
    "robots_url": "https://gc.nh.gov/robots.txt",
-   "checked_utc": "2026-11-26T19:31:58Z",
+   "checked_utc": "2026-11-27T07:08:08Z",
    "verdict": "robots read",
    "root_allowed": true
   },
   "reads": [
    {
     "url": "https://gc.nh.gov/dynamicdatadump/LSRs.txt",
-    "accessed_utc": "2026-11-26T19:31:58Z",
+    "accessed_utc": "2026-11-27T07:08:08Z",
     "verdict": "read",
     "bytes": 437218,
     "sha256": "63fceeec47ca567abe26f7e7d9b1a42db9e9b79bec4050b5062b58abb2b8dcad"
    },
    {
     "url": "https://gc.nh.gov/dynamicdatadump/Docket.txt",
-    "accessed_utc": "2026-11-26T19:32:01Z",
+    "accessed_utc": "2026-11-27T07:08:10Z",
     "verdict": "read",
     "bytes": 3246954,
     "sha256": "989d74beec5b82eaa423c159f9c5fa1b8dd6fab82b1b544d91edee69e7e733f1"
    },
    {
     "url": "https://gc.nh.gov/dynamicdatadump/LsrsOnly.txt",
-    "accessed_utc": "2026-11-26T19:32:12Z",
+    "accessed_utc": "2026-11-27T07:08:21Z",
     "verdict": "read",
     "bytes": 1018044,
     "sha256": "086747a02c4e5edca7a18226ca58ee29b2016a87a9f1c2265c24e47601fb6672"
    },
    {
     "url": "https://gc.nh.gov/dynamicdatadump/legislators.txt",
-    "accessed_utc": "2026-11-26T19:32:23Z",
+    "accessed_utc": "2026-11-27T07:08:33Z",
     "verdict": "read",
     "bytes": 43338,
     "sha256": "d32f725124c717833bd63e82ccdb5005e951cd93303191f10aa66cfd3f3b7bc5"
    },
    {
     "url": "https://gc.nh.gov/dynamicdatadump/BodyStatusCodes.txt",
-    "accessed_utc": "2026-11-26T19:32:34Z",
+    "accessed_utc": "2026-11-27T07:08:44Z",
     "verdict": "read",
     "bytes": 822,
     "sha256": "d9791dc9359cde7a577a5e624f78c412f2a2546fa1b36fa1b4f4a0390dff971e"
    },
    {
     "url": "https://gc.nh.gov/dynamicdatadump/GeneralCodes.txt",
-    "accessed_utc": "2026-11-26T19:32:45Z",
+    "accessed_utc": "2026-11-27T07:08:54Z",
     "verdict": "read",
     "bytes": 186,
     "sha256": "3aed113259205ff524d1563a9933651aa3d9976f6005579a7396d9f32e719009"
@@ -87,7 +87,7 @@
     "subject: ZAP with title: building"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -109,7 +109,7 @@
     "subject: ZAP with title: development"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -133,7 +133,7 @@
     "subject: ZAP with title: residential"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -155,7 +155,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -177,7 +177,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -202,7 +202,7 @@
     "title: dwellings?"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -225,7 +225,7 @@
     "title: dwellings?"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -247,7 +247,7 @@
     "title: zoning"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -273,7 +273,7 @@
     "title: parking (?:requirements?|minimums?|mandates?)"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -296,7 +296,7 @@
     "title: manufactured (?:housing|homes?)"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -319,7 +319,7 @@
     "subject: ZAP with title: land"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -343,7 +343,7 @@
     "subject: ZAP with title: residential"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -368,7 +368,7 @@
     "subject: ZAP with title: development"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -392,7 +392,7 @@
     "title: zoning"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -417,7 +417,7 @@
     "title: dwellings?"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -441,7 +441,7 @@
     "subject: ZAP with title: development"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -467,7 +467,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -489,7 +489,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -511,7 +511,7 @@
     "title: by right"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -534,7 +534,7 @@
     "title: manufactured (?:housing|homes?)"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -556,7 +556,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -578,7 +578,7 @@
     "title: zoned"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -602,7 +602,7 @@
     "subject: ZAP with title: development"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -627,7 +627,7 @@
     "title: dwellings?"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -650,7 +650,7 @@
     "subject: ZAP with title: land"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -672,7 +672,7 @@
     "subject: ZAP with title: building"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -694,7 +694,7 @@
     "title: subdivision (?:regulations?|ordinances?|plans?|review|approvals?)"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -719,7 +719,7 @@
     "title: dwellings?"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -741,7 +741,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -763,7 +763,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -786,7 +786,7 @@
     "subject: ZAP with title: building"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -808,7 +808,7 @@
     "title: building codes?"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -830,7 +830,7 @@
     "title: zoning"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -852,7 +852,7 @@
     "title: zoning"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -874,7 +874,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -896,7 +896,7 @@
     "title: mobile homes?"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -918,7 +918,7 @@
     "subject: ZAP with title: planning"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -941,7 +941,7 @@
     "subject: ZAP with title: building"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -963,7 +963,7 @@
     "subject: ZAP with title: residential"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -985,7 +985,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -1007,7 +1007,7 @@
     "title: zoning"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -1029,7 +1029,7 @@
     "subject: ZAP with title: land"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -1052,7 +1052,7 @@
     "title: multi-family"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -1077,7 +1077,7 @@
     "subject: ZAP with title: permitting"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -1099,7 +1099,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -1121,7 +1121,7 @@
     "subject: ZAP with title: plans?"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -1144,7 +1144,7 @@
     "subject: ZAP with title: residential"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -1167,7 +1167,7 @@
     "subject: ZAP with title: land"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -1191,7 +1191,7 @@
     "title: zoning"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -1217,7 +1217,7 @@
     "subject: ZAP with title: ordinances?"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -1239,7 +1239,7 @@
     "subject: ZAP with title: codes?"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -1261,7 +1261,7 @@
     "subject: ZAP with title: permitting"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -1284,7 +1284,7 @@
     "title: multifamily"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -1306,7 +1306,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -1329,7 +1329,7 @@
     "title: land use"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -1355,7 +1355,7 @@
     "subject: ZAP with title: construction"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -1377,7 +1377,7 @@
     "subject: ZAP with title: residential"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -1399,7 +1399,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -1421,7 +1421,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -1446,7 +1446,7 @@
     "title: dwellings?"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -1469,7 +1469,7 @@
     "title: tiny (?:homes?|houses?)"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -1491,7 +1491,7 @@
     "title: impact fees?"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -1513,7 +1513,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -1535,7 +1535,7 @@
     "subject: ZAP with title: land"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -1557,7 +1557,7 @@
     "title: zoning"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -1580,7 +1580,7 @@
     "subject: ZAP with title: developments"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -1603,7 +1603,7 @@
     "subject: ZAP with title: land"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -1626,7 +1626,7 @@
     "subject: ZAP with title: development"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -1649,7 +1649,7 @@
     "subject: ZAP with title: development"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -1672,7 +1672,7 @@
     "subject: ZAP with title: land"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -1694,7 +1694,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -1716,7 +1716,7 @@
     "title: dwellings?"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -1738,7 +1738,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -1762,7 +1762,7 @@
     "subject: ZAP with title: residential"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -1786,7 +1786,7 @@
     "subject: ZAP with title: development"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -1809,7 +1809,7 @@
     "subject: ZAP with title: building"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -1831,7 +1831,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -1853,7 +1853,7 @@
     "title: zoning"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -1875,7 +1875,7 @@
     "title: zoning"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -1897,7 +1897,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -1919,7 +1919,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -1941,7 +1941,7 @@
     "title: zoning"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -1963,12 +1963,12 @@
     "subject: ZAP with title: codes?"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   }
  ],
  "encoded_checks": [],
- "summary": "83 housing bills in New Hampshire's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox).",
- "last_read": "2026-11-26T19:31:58Z"
+ "summary": "83 housing bills in New Hampshire's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox); 0 new or changed since the last check.",
+ "last_read": "2026-11-27T07:08:08Z"
 }

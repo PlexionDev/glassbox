@@ -2,8 +2,8 @@
  "schema_version": 1,
  "state": "KS",
  "state_name": "Kansas",
- "checked_utc": "2026-11-26T19:32:57Z",
- "check_date": "2026-11-26",
+ "checked_utc": "2026-11-27T07:09:06Z",
+ "check_date": "2026-11-27",
  "verdict": "read",
  "session": {
   "name": "2025-2026 biennium",
@@ -12,76 +12,76 @@
  },
  "rule": {
   "file": "bills/watch/housing_rule.yaml",
-  "sha256": "c9cd3702518e98be0f1bc76057f49c31e6f2d5548009d384e186591186d1fa7a"
+  "sha256": "1ad252650443ca01a4380f340708b269341067e16ce2c70f7c8f7cae5d08d73b"
  },
  "access": {
   "robots": {
    "host": "www.kslegislature.gov",
    "robots_url": "https://www.kslegislature.gov/robots.txt",
-   "checked_utc": "2026-11-26T19:32:57Z",
+   "checked_utc": "2026-11-27T07:09:06Z",
    "verdict": "robots read",
    "root_allowed": true
   },
   "reads": [
    {
     "url": "https://www.kslegislature.gov/api/v1/biennia/",
-    "accessed_utc": "2026-11-26T19:32:57Z",
+    "accessed_utc": "2026-11-27T07:09:06Z",
     "verdict": "read",
     "bytes": 267,
     "sha256": "7ddfb13de4ba331069462fa4580252165c136e86b3cfb905060b490e353ddcb6"
    },
    {
     "url": "https://www.kslegislature.gov/api/v1/bill_status/?biennium=b2025_26&limit=200&offset=0",
-    "accessed_utc": "2026-11-26T19:33:02Z",
+    "accessed_utc": "2026-11-27T07:09:11Z",
     "verdict": "read",
     "bytes": 965587,
     "sha256": "1abad45799935214ddcb207256aa9ad5dac95acf26ee64f8f2e64e2adfc683d5"
    },
    {
     "url": "https://www.kslegislature.gov/api/v1/bill_status/?biennium=b2025_26&limit=200&offset=200",
-    "accessed_utc": "2026-11-26T19:33:07Z",
+    "accessed_utc": "2026-11-27T07:09:15Z",
     "verdict": "read",
     "bytes": 868719,
     "sha256": "089a96acab4d246b6853cdb7099fb95ee4c7b563b41e54be111c978913bb33ab"
    },
    {
     "url": "https://www.kslegislature.gov/api/v1/bill_status/?biennium=b2025_26&limit=200&offset=400",
-    "accessed_utc": "2026-11-26T19:33:12Z",
+    "accessed_utc": "2026-11-27T07:09:19Z",
     "verdict": "read",
     "bytes": 894597,
     "sha256": "14d83e3fb00c3ba45043315710b2323b59a75fcffc6440edfef6e4f4edc0091c"
    },
    {
     "url": "https://www.kslegislature.gov/api/v1/bill_status/?biennium=b2025_26&limit=200&offset=600",
-    "accessed_utc": "2026-11-26T19:33:17Z",
+    "accessed_utc": "2026-11-27T07:09:24Z",
     "verdict": "read",
     "bytes": 690623,
     "sha256": "6ee901bf901cc0d857fa0a13b9578ab889625ddac291aa7a6278090a8e27669f"
    },
    {
     "url": "https://www.kslegislature.gov/api/v1/bill_status/?biennium=b2025_26&limit=200&offset=800",
-    "accessed_utc": "2026-11-26T19:33:21Z",
+    "accessed_utc": "2026-11-27T07:09:28Z",
     "verdict": "read",
     "bytes": 668356,
     "sha256": "55f24bcded44c699e8ff8161ac5b6f68af536b699d46a9b7c993ff99289a1c24"
    },
    {
     "url": "https://www.kslegislature.gov/api/v1/bill_status/?biennium=b2025_26&limit=200&offset=1000",
-    "accessed_utc": "2026-11-26T19:33:26Z",
+    "accessed_utc": "2026-11-27T07:09:32Z",
     "verdict": "read",
     "bytes": 798818,
     "sha256": "7b493396a109998758a3e14382412bbdf4b22b090fd87cb5e7e995491aac4efb"
    },
    {
     "url": "https://www.kslegislature.gov/api/v1/bill_status/?biennium=b2025_26&limit=200&offset=1200",
-    "accessed_utc": "2026-11-26T19:33:30Z",
+    "accessed_utc": "2026-11-27T07:09:37Z",
     "verdict": "read",
     "bytes": 783935,
     "sha256": "15aa92660290e7ec9a40acf710b6f341a513455ab6430a4ad0920e9a35f10891"
    },
    {
     "url": "https://www.kslegislature.gov/api/v1/bill_status/?biennium=b2025_26&limit=200&offset=1400",
-    "accessed_utc": "2026-11-26T19:33:35Z",
+    "accessed_utc": "2026-11-27T07:09:41Z",
     "verdict": "read",
     "bytes": 251030,
     "sha256": "da7045ba3cdb777d2b23fee987cda52f0a808b3c88f7e2d9d28b065592fdcfbf"
@@ -109,7 +109,7 @@
     "title: zoning"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -132,7 +132,7 @@
     "title: building permits?"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -154,7 +154,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -176,7 +176,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -198,7 +198,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -220,7 +220,7 @@
     "title: single-family"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -242,7 +242,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -264,7 +264,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -286,7 +286,7 @@
     "title: mobile homes?"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -311,7 +311,7 @@
     "title: modular (?:homes?|housing|construction)"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -333,7 +333,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -355,7 +355,7 @@
     "title: mobile homes?"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -378,7 +378,7 @@
     "title: zoning"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -400,7 +400,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -422,7 +422,7 @@
     "title: zoning"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -444,7 +444,7 @@
     "title: zoning"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -466,7 +466,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -489,7 +489,7 @@
     "title: subdivision (?:regulations?|ordinances?|plans?|review|approvals?)"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -511,7 +511,7 @@
     "title: building permits?"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -533,7 +533,7 @@
     "title: single-family"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   },
@@ -559,12 +559,12 @@
     "title: single-family"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-26"
   }
  ],
  "encoded_checks": [],
- "summary": "21 housing bills in Kansas's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox).",
- "last_read": "2026-11-26T19:32:57Z"
+ "summary": "21 housing bills in Kansas's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox); 0 new or changed since the last check.",
+ "last_read": "2026-11-27T07:09:06Z"
 }

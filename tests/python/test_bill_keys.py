@@ -116,3 +116,16 @@ def test_no_fixture_or_committed_watch_file_holds_a_key_shaped_header():
         if p.is_file():
             t = p.read_text(errors="replace")
             assert "X-API-KEY" not in t and "apikey=" not in t.lower(), p
+
+
+def test_indiana_and_oklahoma_stay_checked_by_hand_with_a_key(key, monkeypatch):
+    assert watch.OS_HELD == {"in", "ok"}
+    calls = []
+    monkeypatch.setattr(watch, "fetch_openstates", lambda *a, **k: calls.append(a[0]) or (None, {}, "x"))
+    monkeypatch.setattr(watch, "write_json", lambda *a, **k: None)
+    monkeypatch.setattr(watch, "FETCH", {s: (lambda rule: (None, {"reads": []}, "test refusal")) for s in watch.STATES})
+    monkeypatch.setattr(watch, "load_watch", lambda abbr: None)
+    monkeypatch.setattr(watch, "app_file", lambda: {})
+    monkeypatch.setattr("bills.keys.get_key", lambda s: key)
+    watch.run(["in", "ok", "pa"], keyed=True)
+    assert calls == ["pa"]
