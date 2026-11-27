@@ -13,6 +13,40 @@ import { ShowMath, type MathFocus } from "./ShowMath.tsx";
 import { Tabs } from "./Tabs.tsx";
 import { readParam, writeParams } from "./url.ts";
 import { useAnswers, useStateIndex } from "./useAnswers.ts";
+import { workspaceLink } from "../../lib/workspace.ts";
+import { WORKSPACE_STATES } from "../../lib/scope.ts";
+
+const BASE = import.meta.env.BASE_URL;
+/** "A, B and C" */
+const andList = (xs: string[]) => xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`;
+const WORKSPACE_NAMES = andList(WORKSPACE_STATES.map((s) => s.name));
+
+/**
+ * D-436: the way from a guided answer into the workspace, carrying the state, the bill or reform and the economy
+ * (lib/workspace.ts workspaceLink). A state the workspace does not cover is sent to the national map instead.
+ */
+function WorkspaceLink({ state, stateName, choice, economy }: { state: string; stateName: string; choice: Choice; economy: Economy }) {
+  const link = workspaceLink(state, choice.id, economy);
+  if (!link) {
+    return (
+      <aside className="workspace-cta" aria-label="Workspace" data-workspace-link="none">
+        <p className="workspace-cta-text"><strong>The workspace covers {WORKSPACE_NAMES}.</strong> For {stateName}, the national map shows its current-law path beside every other state.</p>
+        <a className="button" href={`${BASE}national/?show=${state}`}>Open the national map</a>
+      </aside>
+    );
+  }
+  const where = WORKSPACE_STATES.find((s) => s.abbr === state)?.levels.includes("county") ? "every county and district" : "every House and Senate district";
+  return (
+    <aside className="workspace-cta" aria-label="Workspace" data-workspace-link={link.carried ? "carried" : "current"}>
+      <p className="workspace-cta-text">
+        {link.carried
+          ? <><strong>See this on maps and charts.</strong> The workspace opens with {stateName}, this {choice.kind === "bill" ? "bill" : "reform"} and the {ECONOMY_LABEL[economy].toLowerCase()} economy chosen, and adds permit history and {where}.</>
+          : <><strong>The workspace does not carry {choice.label}.</strong> It opens {stateName} at current law, with permit history and {where}.</>}
+      </p>
+      <a className="button button-primary workspace-cta-button" href={`${BASE}workspace/${link.query}`}>{link.carried ? "Open in the workspace" : `Open ${stateName} in the workspace`}</a>
+    </aside>
+  );
+}
 
 // E-134 (D-169): a condition shifts current-law homes by how far the baseline missed in that kind of period on the
 // back-test, by county type. E-135 (D-173): downturn also applies the E-043 recession stress path to the reforms
@@ -63,6 +97,10 @@ export function GuidedAnswer() {
           <li>Every figure opens to its calculation, inputs, sources and the command that reproduces it.</li>
           <li>The method is tested against reforms that already happened; its assumptions are shown with their evidence and can be changed.</li>
         </ul>
+        <div className="landing-cta">
+          <a className="button button-primary" href={`${BASE}workspace/`}>Open the workspace</a>
+          <p className="text-small">The full tool for {WORKSPACE_NAMES}: permit history, five-year ranges, maps and every district on one screen. Or answer the three questions below.</p>
+        </div>
       </section>
 
       <form className="guided-steps" aria-label="Guided answer" onSubmit={(e) => e.preventDefault()}>
@@ -74,7 +112,7 @@ export function GuidedAnswer() {
               <Option key={s.abbr} name="state" checked={stateAbbr === s.abbr} onChange={() => { setStateAbbr(s.abbr); setChoiceId(null); }} title={s.name} />
             ))}
           </div>
-          {index && <p className="step-note">States in this build: {index.states.map((s) => s.name).join(", ")}. More states are added as their results are checked.</p>}
+          {index && <p className="step-note">Bill and reform results are here for {andList(index.states.map((s) => s.name))}. For every state, the <a href={`${BASE}national/`}>national map</a> shows its current-law path.</p>}
         </fieldset>
 
         {stateAbbr && (
@@ -118,6 +156,7 @@ export function GuidedAnswer() {
       {answers && choice && (() => {
         const estimate = (
           <>
+            <WorkspaceLink state={answers.state_abbr} stateName={answers.state} choice={choice} economy={econ} />
             <AnswerCard answers={answers} choice={choice} economy={econ} onShowMath={openMath} />
             <AboutLabels answers={answers} choice={choice} economy={econ} />
             <Assumptions key={choice.id} choice={choice} run={answers.runs[choice.run]!} onShowMath={(label, value, extra) => openMath(choice, label, value, extra)} />

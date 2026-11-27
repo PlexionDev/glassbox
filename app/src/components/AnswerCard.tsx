@@ -1,8 +1,9 @@
 /** The guided answer: one sentence with range, odds and confidence, a "why" line, separate lines, limits and reproduce. */
 import type { AnswersFile, Choice, Economy, MathStep, Part, Quant } from "../../lib/answers.ts";
-import { ECONOMY_LABEL, answerParts, confidenceSentence, literatureText, TOD_LAND_PRICE, oddsSentences, reproduceLine, whyLine, zoningLine } from "../../lib/answers.ts";
+import { ECONOMY_LABEL, answerParts, confidenceSentence, literatureText, TOD_LAND_PRICE, oddsSentences, periodLabel, whyLine, zoningLine } from "../../lib/answers.ts";
 import { formatCount } from "../../lib/stats.ts";
 import { RangesNote } from "./RangesNote.tsx";
+import { FigureSources } from "./Provenance.tsx";
 import { plainCodes } from "../../lib/plain.ts";
 import { useEffect, useState } from "react";
 import { fetchReader } from "../../lib/loader.ts";
@@ -135,7 +136,18 @@ export function AnswerCard({ answers, choice, economy, onShowMath }: { answers: 
         <button type="button" className="button button-primary" onClick={() => onShowMath(choice, "median (P50)", formatCount(r.five_year.p50))}>Show the math</button>
         <a className="button" href="#assumptions-title">Change an assumption</a>
       </div>
-      <p className="reproduce-line">Reproduce: {reproduceLine(run)} <span className="mono">(model code {run.model_code_sha256})</span>.</p>
+      {/* D-443: the run, its sources, the command and a citation, in the shared readable sources view */}
+      <FigureSources label="Show sources" meta={{
+        id: `answer-${choice.id}`,
+        topic: choice.kind === "bill" ? "bills" : "reform",
+        title: `${answers.state}: ${choice.label}`,
+        figure: `${choice.label}: ${formatCount(r.five_year.p50)} added homes (80% range ${formatCount(r.five_year.p10)} to ${formatCount(r.five_year.p90)})`,
+        what: `median and 80% range of added homes likely permitted over five years, ${periodLabel(answers.forecast_years)}, relative to current law, ${ECONOMY_LABEL[economy].toLowerCase()} economy`,
+        lines: [`published run ${run.run_id}`, `bundles/${answers.state_abbr.toLowerCase()}/answers.json#/choices/${answers.choices.indexOf(choice)}/conditions/${economy}/five_year`],
+        runIds: [run.run_id],
+        steps: choice.math.steps,
+        assumptions: choice.assumptions,
+      }} />
     </section>
   );
 }

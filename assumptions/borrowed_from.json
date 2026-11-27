@@ -1,0 +1,10 @@
+{
+  "about": "Parameters whose current source or citation in assumptions/*.yaml says the value is pooled from other places (D-443). The project's own rule (CLAUDE.md 18a): where local evidence is thin, sparse places borrow from similar places through partial pooling. Only parameters whose own record says 'pooled' or 'pooling' are listed; nothing is added by judgment. Kept beside the YAML, not in it, because every run's ID hashes the full text of assumptions/*.yaml: a field added there would change every run ID without changing any figure.",
+  "rule": "listed only when the parameter's own source or citation text, as quoted, says the value is pooled across places",
+  "parameters": {
+    "ins_trend_z": { "file": "assumptions/hazards.yaml", "borrowed_from": "other states: each state's growth in owners' insurance, partially pooled across states", "quote": "partially pooled across states" },
+    "fees_pool_z_urban": { "file": "assumptions/scenarios.yaml", "borrowed_from": "municipalities with documented fees in the same state and county class (the pooled fee prior)", "quote": "E-101 pooling: a municipality's fee = exp(mean_log + sd_log z) for its state and class" },
+    "fees_pool_z_suburban": { "file": "assumptions/scenarios.yaml", "borrowed_from": "municipalities with documented fees in the same state and county class (the pooled fee prior)", "quote": "E-101 pooling: a municipality's fee = exp(mean_log + sd_log z) for its state and class" },
+    "fees_pool_z_rural": { "file": "assumptions/scenarios.yaml", "borrowed_from": "municipalities with documented fees in the same state and county class (the pooled fee prior)", "quote": "E-101 pooling: a municipality's fee = exp(mean_log + sd_log z) for its state and class" }
+  }
+}
