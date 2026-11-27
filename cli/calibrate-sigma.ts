@@ -97,7 +97,7 @@ async function main(): Promise<void> {
   }
 
   // cov: candidate explanations for uptake beyond the pro forma (Stage A experiments; logs, not used by the adopted fit).
-  type Obs = { county: string; year: number; permits: number; sfd: number; rent: number; scaler: number; cls: string; cov: Record<string, number> };
+  type Obs = { county: string; geoid: string; year: number; permits: number; sfd: number; rent: number; scaler: number; cls: string; cov: Record<string, number> };
   const roomOf = (geoid: string) => {
     const a = acs.get(geoid)!, l = land.get(geoid) ?? 0;
     return a.housing_units && l > 0 && a.year_built_total ? roomShareCentral(a.housing_units / l, (a.built_1939_earlier ?? 0) / a.year_built_total, roomCoef3) : 1;
@@ -112,7 +112,7 @@ async function main(): Promise<void> {
       income: Math.log(a.median_household_income_usd || 1), owner_share: Math.log(Math.max(0.01, (a.owner_1_detached ?? 0) / a.units_1_detached)),
       size: Math.log(a.units_1_detached), cost: Math.log(k.scaler),
     };
-    all.push({ county: r.county_name, year: Number(r.year), permits: num(r.adu_permits), sfd: a.units_1_detached * (USE_ROOM ? roomOf(k.geoid) : 1), rent: a.median_gross_rent_usd, scaler: k.scaler, cls: densityClass(k.geoid), cov });
+    all.push({ county: r.county_name, geoid: k.geoid, year: Number(r.year), permits: num(r.adu_permits), sfd: a.units_1_detached * (USE_ROOM ? roomOf(k.geoid) : 1), rent: a.median_gross_rent_usd, scaler: k.scaler, cls: densityClass(k.geoid), cov });
   }
   const tuning = assertAduTuningRows(all.filter((o) => isTuningCounty(o.county) && TUNING_YEARS.includes(o.year)).map((o) => ({ ...o, county_name: o.county })), "calibrate-sigma tuning rows");
   const proto = aduPrototype(param(bench, "adu_min_size_sqft").value);
@@ -206,6 +206,67 @@ async function main(): Promise<void> {
     return { county: cn, class: own[0]!.cls, sigma_without: Number(sig.toFixed(2)), actual, estimated: Math.round(estimated), log_error: Number(Math.log((actual + 0.5) / (estimated + 0.5)).toFixed(3)), stages };
   });
   const absErr = hideOne.map((h) => Math.abs(h.log_error)).sort((a, b) => a - b);
+  // E-200 C4 gate (D-441; validation/registrations/e200_registration.json changes.C4_within_county_spread.gate), committed
+  // before it is run: the adopted hide-one-county method with the statewide σ (off) against σ × r_c, r_c the county's
+  // within-county spread of rents and values over the national mean (validation/e200/county_yield_spread.json), on the
+  // same tuning rows; errors per county-year, paired. C4 stays on only if the on arm is no worse: mean |log error| not
+  // higher by more than 0.02, nor by more than 2 standard errors of the paired difference. Scored once: refuses if the
+  // result file exists. Writes validation/e200/c4_gate.json only (never sigma_calibration.json).
+  if (process.env.GLASSBOX_SIGMA_COUNTY_SPREAD === "gate") {
+    const GATE_OUT = "validation/e200/c4_gate.json";
+    if (existsSync(GATE_OUT)) throw new Error(`${GATE_OUT} exists: the C4 gate is scored once`);
+    const spread = JSON.parse(readFileSync("validation/e200/county_yield_spread.json", "utf8")) as { s_bar: number; counties: Record<string, { r: number }> };
+    const rOf = (o: Obs) => spread.counties[o.geoid]?.r ?? 1;
+    const arm = (scaled: boolean) => {
+      const cache = new Map<string, number>();
+      const pf = (o: Obs, sg: number) => { const k = `${o.county}|${o.year}|${sg.toFixed(2)}`; let v = cache.get(k); if (v === undefined) { v = pencil(o, scaled ? sg * rOf(o) : sg); cache.set(k, v); } return v; };
+      const lv = (obs: Obs[], sg: number) => { let n0 = 0, d0 = 0; for (const o of obs) { n0 += o.permits; d0 += pf(o, sg) * o.sfd; } return n0 / d0; };
+      const nl = (obs: Obs[], sg: number) => { const A = lv(obs, sg); return obs.reduce((t, o) => { const mu = A * pf(o, sg) * o.sfd; return t + mu - (mu > 0 ? o.permits * Math.log(mu) : 0); }, 0); };
+      const bst = (obs: Obs[]) => SIGMA_GRID.reduce((b, sg) => { const v = nl(obs, sg); return v < b.v ? { s: sg, v } : b; }, { s: NaN, v: Infinity }).s;
+      const cl = (obs: Obs[], sg: number, b: number, x: (o: Obs) => number) => {
+        const nu = new Map<string, number>(), de = new Map<string, number>();
+        for (const o of obs) { nu.set(o.cls, (nu.get(o.cls) ?? 0) + o.permits); de.set(o.cls, (de.get(o.cls) ?? 0) + pf(o, sg) * o.sfd * Math.exp(b * x(o))); }
+        return (o: Obs) => (de.get(o.cls) ? nu.get(o.cls)! / de.get(o.cls)! : 0);
+      };
+      const fb = (obs: Obs[], sg: number, x: (o: Obs) => number) => {
+        let bestB = 0, bestV = Infinity;
+        for (const b of BETA) { const A = cl(obs, sg, b, x); let v = 0; for (const o of obs) { const mu = A(o) * pf(o, sg) * o.sfd * Math.exp(b * x(o)); v += mu - (mu > 0 ? o.permits * Math.log(mu) : 0); } if (v < bestV) { bestV = v; bestB = b; } }
+        return bestB;
+      };
+      return counties.flatMap((cn) => {
+        const rest = tuning.filter((o) => o.county !== cn);
+        if (BY_CLASS) throw new Error("the C4 gate uses the adopted single-level σ fit");
+        const sg = bst(rest), hv = typeCentered(rest, "home_value"), b = fb(rest, sg, hv), A = cl(rest, sg, b, hv);
+        return tuning.filter((o) => o.county === cn).map((o) => {
+          const est = A(o) * pf(o, sg) * o.sfd * Math.exp(b * hv(o));
+          return { county: cn, year: o.year, r: rOf(o), sigma_without: Number(sg.toFixed(2)), actual: o.permits, estimated: Number(est.toFixed(2)), log_error: Math.log((o.permits + 0.5) / (est + 0.5)) };
+        });
+      });
+    };
+    const off = arm(false), on = arm(true);
+    // the off arm must be the adopted hide-one test: its county totals equal the hide-one estimates above
+    for (const h of hideOne) {
+      const e = off.filter((x) => x.county === h.county).reduce((t, x) => t + x.estimated, 0);
+      if (Math.abs(Math.round(e) - h.estimated) > 1) throw new Error(`C4 gate: the off arm does not reproduce the adopted hide-one estimate for ${h.county}`);
+    }
+    const d = on.map((x, i) => Math.abs(x.log_error) - Math.abs(off[i]!.log_error));
+    const n = d.length, D = d.reduce((a, b) => a + b, 0) / n;
+    const se = Math.sqrt(d.reduce((a, b) => a + (b - D) ** 2, 0) / (n - 1) / n);
+    const meanAbs = (xs: { log_error: number }[]) => xs.reduce((t, x) => t + Math.abs(x.log_error), 0) / xs.length;
+    const worse = D > 0.02 || (D > 0 && D > 2 * se);
+    mkdirSync("validation/e200", { recursive: true });
+    writeFileSync(GATE_OUT, JSON.stringify({
+      experiment: "E-200", decision: "D-441", change: "C4_within_county_spread", label: "California hide-one-county check of sigma, C4 on against off (the registered gate); tuning rows only, scored once",
+      rule: "on stays only if mean |log error| per county-year is not higher than off's by more than 0.02 and not by more than 2 SE of the paired difference",
+      county_years: n, counties: counties.length, mean_abs_log_error_off: Number(meanAbs(off).toFixed(4)), mean_abs_log_error_on: Number(meanAbs(on).toFixed(4)),
+      paired_difference: Number(D.toFixed(4)), paired_se: Number(se.toFixed(4)), worse, pass: !worse,
+      r_listed_for: on.filter((x) => spread.counties[tuning.find((o) => o.county === x.county)!.geoid]).length, s_bar: spread.s_bar,
+      rows: off.map((x, i) => ({ county: x.county, year: x.year, r: on[i]!.r, actual: x.actual, estimated_off: x.estimated, estimated_on: on[i]!.estimated,
+        log_error_off: Number(x.log_error.toFixed(4)), log_error_on: Number(on[i]!.log_error.toFixed(4)) })),
+    }, null, 1) + "\n");
+    console.log(`C4 gate: ${worse ? "FAIL (worse)" : "PASS (no worse)"}; written to ${GATE_OUT}`);
+    return;
+  }
   const heldCounties = [...new Set(all.map((o) => o.county))].filter((cn) => !isTuningCounty(cn)).sort();
   const result = {
     method: "Poisson fit of California county ADU permits to A × P_pencil(σ) × single-family detached homes; σ grid 0.10–1.20; county bootstrap (D-051)",

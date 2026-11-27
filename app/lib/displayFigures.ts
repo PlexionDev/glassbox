@@ -11,6 +11,8 @@
  * Inputs/outputs: plain JSON values; no I/O.
  */
 
+import { stateCoverageText } from "./plain.ts";
+
 export interface DisplayFigure { src: string; ptr: string; rule: "int" | "sig2" | "pct"; dp?: number; text: string }
 export interface DisplayFiguresFile {
   schema_version: string; decision: string; about: string;
@@ -78,6 +80,15 @@ export function middleBand(q: [number, number, number], m: CensusMark, scaleMax 
       band: "Shaded band: from the Census-basis estimate to the median, where the project reads the true effect as likely lying. Because the estimate comes from the earlier version, read the band as the size of this doubt, not as exact edges. The 80% range shows only the spread of the simulated futures, not this doubt about the method, so it is not the whole uncertainty.",
     },
   };
+}
+
+/** D-441: the state ranges' measured back-test coverage by window and pace (wording in app/lib/plain.ts); null until
+ *  the display bundle carries the figures. */
+export function stateCoverage(f: DisplayFiguresFile | null): { text: string; cites: string[] } | null {
+  const ids = ["state_fast_y1_5", "state_fast_y2_6", "state_other_y1_5", "state_other_y2_6"];
+  if (!f || !ids.every((id) => f.figures[id])) return null;
+  const share = (id: string) => { const m = /^(\d+(?:\.\d+)?)%$/.exec(f.figures[id]!.text.trim()); return m ? Number(m[1]) / 100 : null; };
+  return { text: stateCoverageText((id) => f.figures[id]!.text, share), cites: ids.map((id) => cite(f, id)) };
 }
 
 /** The bust-window coverage line beside a range (state ranges; county ranges in brackets). */

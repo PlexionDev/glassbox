@@ -48,6 +48,11 @@ const SPEC: Record<string, { src: Src; ptr: string; rule: DisplayFigure["rule"];
   widened_state_y2_6: { src: "e200", ptr: "/windows/h2_6/state/in_sample_production/coverage_80_after", rule: "pct", dp: 1 },
   widened_county_y1_5: { src: "e200", ptr: "/windows/h1_5/county/in_sample_production/coverage_80_after", rule: "pct", dp: 1 },
   widened_county_y2_6: { src: "e200", ptr: "/windows/h2_6/county/in_sample_production/coverage_80_after", rule: "pct", dp: 1 },
+  // D-441 (coordinator ruling 1): the state ranges' measured back-test coverage by window and the state's pace at the start
+  state_fast_y1_5: { src: "e200", ptr: "/windows/h1_5/state/by_cell/above/coverage_80_before", rule: "pct", dp: 1 },
+  state_fast_y2_6: { src: "e200", ptr: "/windows/h2_6/state/by_cell/above/coverage_80_before", rule: "pct", dp: 1 },
+  state_other_y1_5: { src: "e200", ptr: "/windows/h1_5/state/by_cell/all/coverage_80_before", rule: "pct", dp: 1 },
+  state_other_y2_6: { src: "e200", ptr: "/windows/h2_6/state/by_cell/all/coverage_80_before", rule: "pct", dp: 1 },
 };
 
 export function at(doc: unknown, ptr: string): unknown {

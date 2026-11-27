@@ -15,7 +15,7 @@ import { readParam, writeParams } from "./url.ts";
 import { useStateIndex } from "./useAnswers.ts";
 import { FiscalPanel } from "./FiscalPanel.tsx";
 import { FISCAL_STATES, parseFiscal, scenarioFor, type FiscalBundle } from "../../lib/fiscal.ts";
-import { bustCoverage, parseDisplayFigures, type DisplayFiguresFile } from "../../lib/displayFigures.ts";
+import { bustCoverage, parseDisplayFigures, stateCoverage, type DisplayFiguresFile } from "../../lib/displayFigures.ts";
 import { BustCoverage } from "./workspace/RangeContext.tsx";
 import { namedCodes, plainCodes } from "../../lib/plain.ts";
 
@@ -87,6 +87,7 @@ export function StatePanels() {
           <h2 id="bp-title">Baseline panel: {p.state} under current law</h2>
           <p>If nothing changes, about <strong><Fig p={p} c={p.baseline.state.five_year} /></strong> are likely to be permitted in {p.state} over {years[0]} to {years[years.length - 1]} (typical economy). About one outcome in five falls outside the 80% range.</p>
           <BustCoverage line={bustCoverage(figs)} className="step-note" />
+          <BustCoverage line={stateCoverage(figs)} className="step-note" />
           <div className="table-wrap">
             <table className="data-table">
               <caption>Homes likely permitted per year, current law</caption>
