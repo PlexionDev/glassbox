@@ -7039,7 +7039,7 @@
    },
    "after": {},
    "decision": "pending",
-   "note": "Registered as a draft before fitting: G-F (dry run) and G-G (review) are the coordinator's, who scores the judge once. The calibration rows were already scored and read; coverage on them after calibration is in-sample, never an out-of-sample pass."
+   "note": "Registered as a draft before fitting: G-F (dry run) and G-G (review) are the coordinator's, who scores the judge once. The calibration rows were already scored and read; coverage on them after calibration is in-sample, never an out-of-sample pass. C4 gate scored once (2026-11-27): FAIL, the county spread of project returns made California's hide-one-county miss worse by more than the registered margin, so C4 is closed and off (validation/e200/c4_gate_record.json). C1 still waits for the October 2026 check."
   }
  ]
 }

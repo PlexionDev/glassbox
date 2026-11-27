@@ -51,3 +51,13 @@ def test_calm_check_reads_the_public_archive_copies_only():
     assert "raw_" + "asof" not in src and "e188_pools.state_series" not in src.replace("pipeline.e188_pools.state_series", "")
     cal = json.loads((ROOT / "validation/e200/calibration.json").read_text())
     assert cal["calm_period"]["status"].startswith("run on the Census Building Permits Survey archive")
+
+
+def test_c4_closed_after_its_gate_failed():
+    # the registered gate was scored once and failed, so the county spread enters no model calculation
+    rec = json.loads((ROOT / "validation/e200/c4_gate_record.json").read_text())
+    gate = json.loads((ROOT / "validation/e200/c4_gate.json").read_text())
+    assert rec["result"] == "FAIL" and gate["pass"] is False and gate["worse"] is True
+    users = [p for p in (ROOT / "model/src").glob("*.ts") if "county_yield_spread" in p.read_text()]
+    users += [p for p in [ROOT / "cli/run.ts"] if "county_yield_spread" in p.read_text()]
+    assert users == []
