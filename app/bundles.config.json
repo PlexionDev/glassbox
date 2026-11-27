@@ -40,7 +40,7 @@
       "name": "New Hampshire",
       "runs": {
         "current": [],
-        "sb282": ["--single-stair", "nh_sb282"]
+        "sb282": ["--single-stair", "nh_sb282", "--baseline-laws", "none"]
       },
       "extra_choices": [
         { "id": "single_stair", "kind": "reform", "label": "Single-stair rule (SB 282, 2025)", "description": "Residential buildings up to four floors may have one stairway (RSA 155-A:2, XII). Headline counts the cost saving only.", "run": "sb282", "scenario": "single_stair_scenario", "cost_only": true }

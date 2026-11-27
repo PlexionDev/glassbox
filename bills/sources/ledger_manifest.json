@@ -1,0 +1,2303 @@
+{
+ "what": "D-439 reads (bills/law_ledger.py fetch)",
+ "states": {
+  "pa": {
+   "robots": {
+    "host": "www.palegis.us",
+    "robots_url": "https://www.palegis.us/robots.txt",
+    "checked_utc": "2026-11-26T18:43:22Z",
+    "verdict": "robots read",
+    "root_allowed": true
+   },
+   "terms_reads": [
+    {
+     "url": "https://www.palegis.us/legal",
+     "accessed_utc": "2026-11-26T18:43:22Z",
+     "verdict": "read",
+     "bytes": 16990,
+     "sha256": "017514f9fdab07d69f931fb32585641ec723df1e6dfb7c17e1e4542f504bc52d"
+    }
+   ],
+   "terms_basis": "palegis.us Legal Notices (read through the guard): no clause restricts automated access or reuse; official legislative text (pipeline/law/sources.json palegis)",
+   "act_years": {
+    "2015": {
+     "url": "https://www.palegis.us/statutes/unconsolidated/law-information?sessYr=2015&sessInd=0",
+     "accessed_utc": "2026-11-26T18:43:25Z",
+     "verdict": "read",
+     "bytes": 84670,
+     "sha256": "957c6c14c323f7192e6829f6c2bb7eea00ff7f729bfb1af2879cb8a00ee90516",
+     "acts": 96,
+     "screened": [
+      {
+       "act": 34,
+       "pl": "162",
+       "titles": "18, 53",
+       "name": "CRIMES CODE (18 PA.C.S.) AND MUNICIPALITIES CODE (53 PA.C.S.) - REPEALING MUNICIPAL HOUSING CODE AVOIDANCE, NEIGHBORHOOD BLIGHT RECLAMATION AND REVITALIZATION, AND FAILURE TO COMPLY WITH A CODE REQUIREMENT"
+      },
+      {
+       "act": 42,
+       "pl": "176",
+       "titles": "40",
+       "name": "PENNSYLVANIA MUNICIPALITIES PLANNING CODE - APPOINTMENT, TERM AND VACANCY OF PLANNING COMMISSION MEMBERS AND CONDUCT OF BUSINESS OF PLANNING COMMISSION"
+      },
+      {
+       "act": 51,
+       "pl": "207",
+       "titles": "73",
+       "name": "FIRST CLASS TOWNSHIP CODE - POWERS OF BOARD OF TOWNSHIP COMMISSIONERS AS TO BUILDING AND HOUSING REGULATIONS AND INSPECTORS, UNIFORM CONSTRUCTION CODE, PROPERTY MAINTENANCE CODE AND RESERVED POWERS"
+      },
+      {
+       "act": 58,
+       "pl": "222",
+       "titles": "48, 64, 72",
+       "name": "HOUSING FINANCE AGENCY LAW - INTERFUND TRANSFERS FROM HOUSING AFFORDABILITY AND REHABILITATION ENHANCEMENT FUND"
+      },
+      {
+       "act": 69,
+       "pl": "427",
+       "titles": "73",
+       "name": "SECOND CLASS TOWNSHIP CODE - BUILDING AND HOUSING REGULATIONS, BUILDING AND HOUSING INSPECTORS, UNIFORM CONSTRUCTION CODE, PROPERTY MAINTENANCE CODE AND RESERVED POWERS"
+      },
+      {
+       "act": 88,
+       "pl": "494",
+       "titles": "26",
+       "name": "EMINENT DOMAIN CODE - MOVING AND RELATED EXPENSES OF DISPLACED PERSONS, FOR REPLACEMENT HOUSING FOR HOMEOWNERS AND AND FOR REPLACEMENT HOUSING FOR TENANTS AND OTHERS"
+      }
+     ]
+    },
+    "2016": {
+     "url": "https://www.palegis.us/statutes/unconsolidated/law-information?sessYr=2016&sessInd=0",
+     "accessed_utc": "2026-11-26T18:43:40Z",
+     "verdict": "read",
+     "bytes": 132950,
+     "sha256": "0c495c05a2a93da1ffacbadd70de6613f775819802f952feb0f2b46893cd9261",
+     "acts": 175,
+     "screened": [
+      {
+       "act": 7,
+       "pl": "15",
+       "titles": "71",
+       "name": "ADMINISTRATIVE CODE OF 1929 - OMNIBUS AMENDMENTS"
+      },
+      {
+       "act": 25,
+       "pl": "168",
+       "titles": "72",
+       "name": "FISCAL CODE - OMNIBUS AMENDMENTS"
+      },
+      {
+       "act": 51,
+       "pl": "365",
+       "titles": "48",
+       "name": "LODGING AND HOUSING (48 PA.C.S.) - OMNIBUS AMENDMENTS"
+      },
+      {
+       "act": 84,
+       "pl": "526",
+       "titles": "72",
+       "name": "TAX REFORM CODE OF 1971 - OMNIBUS AMENDMENTS"
+      },
+      {
+       "act": 85,
+       "pl": "664",
+       "titles": "72",
+       "name": "FISCAL CODE - OMNIBUS AMENDMENTS"
+      },
+      {
+       "act": 167,
+       "pl": "1314",
+       "titles": "71",
+       "name": "CIVIL SERVICE ACT - STATE CIVIL SERVICE COMMISSION, POWERS AND DUTIES OF DIRECTOR, SERVICE TO STATE DEPARTMENTS, BOARDS AND COMMISSIONS OR AGENCIES AND POLITICAL SUBDIVISIONS; COOPERATION COMMISSIONS OR AGENCIES AND POLITICAL SUBDIVISIONS; COOPERATION"
+      }
+     ]
+    },
+    "2017": {
+     "url": "https://www.palegis.us/statutes/unconsolidated/law-information?sessYr=2017&sessInd=0",
+     "accessed_utc": "2026-11-26T18:44:00Z",
+     "verdict": "read",
+     "bytes": 75727,
+     "sha256": "4b55925280707dee9ff8f9e412ab304bec5994724677d904f6ef75a1195f4062",
+     "acts": 82,
+     "screened": [
+      {
+       "act": 26,
+       "pl": "321",
+       "titles": "35",
+       "name": "PENNSYLVANIA SEWAGE FACILITIES ACT - OFFICIAL PLANS"
+      },
+      {
+       "act": 35,
+       "pl": "353",
+       "titles": "35",
+       "name": "PENNSYLVANIA CONSTRUCTION CODE ACT - DEFINITIONS AND APPLICATION"
+      },
+      {
+       "act": 36,
+       "pl": "356",
+       "titles": "35",
+       "name": "PENNSYLVANIA CONSTRUCTION CODE ACT - OMNIBUS AMENDMENTS"
+      },
+      {
+       "act": 40,
+       "pl": "379",
+       "titles": "71",
+       "name": "ADMINISTRATIVE CODE OF 1929 - OMNIBUS AMENDMENTS"
+      },
+      {
+       "act": 43,
+       "pl": "672",
+       "titles": "72",
+       "name": "TAX REFORM CODE OF 1971 - OMNIBUS AMENDMENTS"
+      },
+      {
+       "act": 44,
+       "pl": "725",
+       "titles": "72",
+       "name": "FISCAL CODE - OMNIBUS AMENDMENTS"
+      },
+      {
+       "act": 45,
+       "pl": "772",
+       "titles": "72, 84",
+       "name": "CAPITAL FACILITIES DEBT ENABLING ACT - BONDS, ISSUE OF BONDS AND NOTES, MATURITY, INTEREST AND LIMITATION ON REDEVELOPMENT ASSISTANCE CAPITAL PROJECTS AND CAPITAL BUDGETS"
+      },
+      {
+       "act": 48,
+       "pl": "797",
+       "titles": "",
+       "name": "PERFORMANCE-BASED BUDGETING AND TAX CREDIT EFFICIENCY ACT - ENACTMENT"
+      },
+      {
+       "act": 53,
+       "pl": "1140",
+       "titles": "53",
+       "name": "MUNICIPALITIES (53 PA.C.S.) - PROCEDURE FOR AMENDMENT OF CHARTER OR OPTIONAL PLAN"
+      },
+      {
+       "act": 54,
+       "pl": "1141",
+       "titles": "53",
+       "name": "MUNICIPALITIES (53 PA.C.S.) - RESIDENCY DURING MILITARY SERVICE"
+      },
+      {
+       "act": 76,
+       "pl": "1242",
+       "titles": "53",
+       "name": "MUNICIPALITIES (53 PA.C.S.) - GRANTING OF INTERESTS AND MIXED-USE PROJECTS FOR AUTHORITIES IN CITIES OF THE SECOND CLASS"
+      }
+     ]
+    },
+    "2018": {
+     "url": "https://www.palegis.us/statutes/unconsolidated/law-information?sessYr=2018&sessInd=0",
+     "accessed_utc": "2026-11-26T18:44:28Z",
+     "verdict": "read",
+     "bytes": 126628,
+     "sha256": "7dd32f2fd4191b24cfb4045a320a99ba9331a6ee5ec08dfe861ccf73915adc6f",
+     "acts": 164,
+     "screened": [
+      {
+       "act": 18,
+       "pl": "102",
+       "titles": "53",
+       "name": "LOCAL TAX ENABLING ACT - OMNIBUS AMENDMENTS"
+      },
+      {
+       "act": 42,
+       "pl": "281",
+       "titles": "72",
+       "name": "FISCAL CODE - OMNIBUS AMENDMENTS"
+      },
+      {
+       "act": 78,
+       "pl": "516",
+       "titles": "18, 53",
+       "name": "CRIMES CODE (18 PA.C.S.) AND MUNICIPALITIES (53 PA.C.S.) - UNLAWFUL USE OF UNMANNED AIRCRAFT AND PROHIBITING LOCAL REGULATION OF UNMANNED AIRCRAFT"
+      },
+      {
+       "act": 100,
+       "pl": "675",
+       "titles": "72",
+       "name": "TAX REFORM CODE OF 1971 - EXCLUDED TRANSACTIONS, TAX CREDIT, GRANT OF TAX CREDIT AND REPORTING"
+      },
+      {
+       "act": 101,
+       "pl": "678",
+       "titles": "53",
+       "name": "MUNICIPAL WASTE PLANNING, RECYCLING AND WASTE REDUCTION ACT - MUNICIPAL IMPLEMENTATION OF RECYCLING PROGRAMS"
+      },
+      {
+       "act": 129,
+       "pl": "796",
+       "titles": "53",
+       "name": "MUNICIPALITIES (53 PA.C.S.) - COMMISSION MEMBERS"
+      },
+      {
+       "act": 144,
+       "pl": "889",
+       "titles": "75",
+       "name": "VEHICLE CODE (75 PA.C.S.) - ADDITIONAL PARKING REGULATIONS"
+      },
+      {
+       "act": 148,
+       "pl": "914",
+       "titles": "64",
+       "name": "HOUSING AUTHORITIES LAW - POWERS OF AUTHORITY AND RELOCATION"
+      },
+      {
+       "act": 155,
+       "pl": "1139",
+       "titles": "53",
+       "name": "MUNICIPALITIES (53 PA.C.S.) - OMNIBUS AMENDMENTS"
+      }
+     ]
+    },
+    "2019": {
+     "url": "https://www.palegis.us/statutes/unconsolidated/law-information?sessYr=2019&sessInd=0",
+     "accessed_utc": "2026-11-26T18:44:49Z",
+     "verdict": "read",
+     "bytes": 98072,
+     "sha256": "80ab41f51121c036fffabcaa8aba8f71bb2b922a4f5d54d00d87278332597e10",
+     "acts": 118,
+     "screened": [
+      {
+       "act": 4,
+       "pl": "25",
+       "titles": "53",
+       "name": "MUNICIPALITIES (53 PA.C.S.) - MONEY OF AUTHORITY"
+      },
+      {
+       "act": 13,
+       "pl": "50",
+       "titles": "72",
+       "name": "TAX REFORM CODE OF 1971 - OMNIBUS AMENDMENTS"
+      },
+      {
+       "act": 15,
+       "pl": "101",
+       "titles": "71",
+       "name": "ADMINISTRATIVE CODE OF 1929 - OMNIBUS AMENDMENTS"
+      },
+      {
+       "act": 20,
+       "pl": "173",
+       "titles": "71",
+       "name": "FISCAL CODE - OMNIBUS AMENDMENTS"
+      },
+      {
+       "act": 63,
+       "pl": "394",
+       "titles": "53",
+       "name": "MUNICIPALITIES (53 PA.C.S.) - OPTION TO PROHIBIT THE LOCATION OF AN ESTABLISHMENT LICENSE WITHIN A MUNICIPALITY"
+      },
+      {
+       "act": 65,
+       "pl": "399",
+       "titles": "72",
+       "name": "TAX REFORM CODE OF 1971 - BEGINNING FARMER TAX CREDIT"
+      },
+      {
+       "act": 80,
+       "pl": "613",
+       "titles": "53",
+       "name": "MUNICIPALITIES (53 PA.C.S.) - ORDINANCE, CONTENT OF ORDINANCE, JOINT PURCHASES WITH PRIVATE EDUCATIONAL ESTABLISHMENTS, REQUIRED REVIEW OF SPECIFIED AGREEMENTS AND EFFECT OF JOINT COOPERATION AGREEMENTS"
+      },
+      {
+       "act": 82,
+       "pl": "616",
+       "titles": "11",
+       "name": "CITIES (11 PA.C.S.) - MUNICIPAL AUTHORITIES AND COOPERATION WITH OTHER POLITICAL SUBDIVISIONS"
+      },
+      {
+       "act": 90,
+       "pl": "651",
+       "titles": "72",
+       "name": "TAX REFORM CODE OF 1971 - OMNIBUS AMENDMENTS"
+      },
+      {
+       "act": 93,
+       "pl": "669",
+       "titles": "18, 53",
+       "name": "CRIMES CODE (18 PA.C.S.) AND MUNICIPALITIES (53 PA.C.S.) - OFFENSE OF SALE OF TOBACCO, OFFENSE OF USE OF TOBACCO IN SCHOOLS AND TOBACCO"
+      },
+      {
+       "act": 99,
+       "pl": "689",
+       "titles": "53",
+       "name": "MUNICIPALITIES (53 PA.C.S.) - MONEY OF AUTHORITY"
+      },
+      {
+       "act": 111,
+       "pl": "759",
+       "titles": "18, 53",
+       "name": "CRIMES CODE (18 PA.C.S.) AND MUNICIPALITIES (53 PA.C.S.) - OFFENSE OF SALE OF TOBACCO, OFFENSE OF USE OF TOBACCO IN SCHOOLS AND TOBACCO"
+      }
+     ]
+    },
+    "2020": {
+     "url": "https://www.palegis.us/statutes/unconsolidated/law-information?sessYr=2020&sessInd=0",
+     "accessed_utc": "2026-11-26T18:45:23Z",
+     "verdict": "read",
+     "bytes": 112480,
+     "sha256": "5d0f2204b3c9f95560fc91d31e1b7c7ca014ffb2f8f2e9e7141acc724a319e79",
+     "acts": 140,
+     "screened": [
+      {
+       "act": 23,
+       "pl": "158",
+       "titles": "72",
+       "name": "FISCAL CODE - OMNIBUS AMENDMENTS"
+      },
+      {
+       "act": 24,
+       "pl": "186",
+       "titles": "72",
+       "name": "FISCAL CODE - OMNIBUS AMENDMENTS"
+      },
+      {
+       "act": 33,
+       "pl": "250",
+       "titles": "48",
+       "name": "LODGING AND HOUSING (48 PA.C.S.) - OMNIBUS AMENDMENTS"
+      },
+      {
+       "act": 34,
+       "pl": "257",
+       "titles": "35",
+       "name": "PENNSYLVANIA SEWAGE FACILITIES ACT - OFFICIAL PLANS"
+      },
+      {
+       "act": 46,
+       "pl": "543",
+       "titles": "53",
+       "name": "MUNICIPALITIES (53 PA.C.S.) - SUBJECTS OF LOCAL TAXATION, ASSESSMENT OF MOBILE HOMES AND HOUSE TRAILERS, SPECIAL PROVISIONS RELATING TO COUNTYWIDE REVISIONS OF ASSESSMENTS AND REGULATIONS AND TRAINING OF BOARDS"
+      },
+      {
+       "act": 58,
+       "pl": "620",
+       "titles": "14",
+       "name": "URBAN REDEVELOPMENT LAW - FORMATION OF AUTHORITIES, DISSOLUTION OF CITY AUTHORITIES AND EMINENT DOMAIN"
+      },
+      {
+       "act": 59,
+       "pl": "624",
+       "titles": "42, 44, 53",
+       "name": "JUDICIAL CODE (42 PA.C.S.), LAW AND JUSTICE (44 PA.C.S.) AND MUNICIPALITIES (53 PA.C.S.) - CONTINUING EDUCATION REQUIREMENTS, MENTAL HEALTH EVALUATIONS AND POWERS AND DUTIES OF COMMISSION"
+      },
+      {
+       "act": 66,
+       "pl": "654",
+       "titles": "72",
+       "name": "TAX REFORM CODE OF 1971 - EXCLUDED TRANSACTIONS AND LOCAL RESOURCE MANUFACTURING TAX CREDIT"
+      },
+      {
+       "act": 68,
+       "pl": "665",
+       "titles": "72",
+       "name": "TAX REFORM CODE OF 1971 - OMNIBUS AMENDMENTS"
+      },
+      {
+       "act": 107,
+       "pl": "1074",
+       "titles": "72",
+       "name": "TAX REFORM CODE OF 1971 - REPORTS, RESTRICTIONS AND PENNSYLVANIA HOUSING TAX CREDIT"
+      },
+      {
+       "act": 114,
+       "pl": "1140",
+       "titles": "72",
+       "name": "FISCAL CODE - OMNIBUS AMENDMENTS"
+      },
+      {
+       "act": 129,
+       "pl": "1242",
+       "titles": "75",
+       "name": "VEHICLE CODE (75 PA.C.S.) - POLITICAL SUBDIVISION AND VOLUNTEER SERVICE USE OF TAX-FREE MOTOR FUELS AND EXAMINATION OF RECORDS AND EQUIPMENT"
+      }
+     ]
+    },
+    "2021": {
+     "url": "https://www.palegis.us/statutes/unconsolidated/law-information?sessYr=2021&sessInd=0",
+     "accessed_utc": "2026-11-26T18:45:51Z",
+     "verdict": "read",
+     "bytes": 85969,
+     "sha256": "392e1ca93ef7b51d2bb9c515c900a5a8354f273fcdfbe1de3fca3378b7a7b5c5",
+     "acts": 100,
+     "screened": [
+      {
+       "act": 1,
+       "pl": "1",
+       "titles": "72",
+       "name": "FISCAL CODE - OMNIBUS AMENDMENTS"
+      },
+      {
+       "act": 9,
+       "pl": "35",
+       "titles": "53",
+       "name": "MUNICIPALITIES (53 PA.C.S.) - LIMITATION ON MUNICIPAL POWERS"
+      },
+      {
+       "act": 24,
+       "pl": "62",
+       "titles": "72",
+       "name": "FISCAL CODE - OMNIBUS AMENDMENTS"
+      },
+      {
+       "act": 25,
+       "pl": "124",
+       "titles": "72",
+       "name": "TAX REFORM CODE OF 1971 - OMNIBUS AMENDMENTS"
+      },
+      {
+       "act": 34,
+       "pl": "184",
+       "titles": "53, 68",
+       "name": "MUNICIPALITIES (53 PA.C.S.) AND REAL AND PERSONAL PROPERTY (68 PA.C.S.) - BUSINESSES OPERATED BY MINORS"
+      },
+      {
+       "act": 43,
+       "pl": "208",
+       "titles": "53",
+       "name": "MUNICIPALITIES (53 PA.C.S.) - PURPOSES AND POWERS"
+      },
+      {
+       "act": 70,
+       "pl": "377",
+       "titles": "71",
+       "name": "ADMINISTRATIVE CODE OF 1929 - OMNIBUS AMENDMENTS"
+      },
+      {
+       "act": 97,
+       "pl": "469",
+       "titles": "53",
+       "name": "PENNSYLVANIA MUNICIPALITIES PLANNING CODE - COMPLETION OF IMPROVEMENTS OR GUARANTEE THEREOF PREREQUISITE TO FINAL PLAT APPROVAL"
+      }
+     ]
+    },
+    "2022": {
+     "url": "https://www.palegis.us/statutes/unconsolidated/law-information?sessYr=2022&sessInd=0",
+     "accessed_utc": "2026-11-26T18:46:10Z",
+     "verdict": "read",
+     "bytes": 127242,
+     "sha256": "7019d6745361699d3b813ac5a3d6586a3a2858bbccf08729e8ce904a9d232ace",
+     "acts": 166,
+     "screened": [
+      {
+       "act": 41,
+       "pl": "455",
+       "titles": "53",
+       "name": "MUNICIPALITIES (53 PA.C.S.) - MUNICIPAL BOUNDARY CHANGE, CHANGES IN ASSESSED VALUATION, ABSTRACTS OF BUILDING AND DEMOLITION PERMITS TO BE FORWARDED TO THE COUNTY ASSESSMENT OFFICE AND REPEALS"
+      },
+      {
+       "act": 53,
+       "pl": "513",
+       "titles": "72",
+       "name": "TAX REFORM CODE OF 1971 - OMNIBUS AMENDMENTS"
+      },
+      {
+       "act": 54,
+       "pl": "540",
+       "titles": "72",
+       "name": "FISCAL CODE - OMNIBUS AMENDMENTS AND RELATED REPEALS"
+      },
+      {
+       "act": 58,
+       "pl": "703",
+       "titles": "48",
+       "name": "AFFORDABLE HOUSING UNIT TAX EXEMPTION ACT - ENACTMENT"
+      },
+      {
+       "act": 60,
+       "pl": "719",
+       "titles": "18, 35, 42, 53",
+       "name": "CRIMES CODE (18 PA.C.S.), HEALTH AND SAFETY (35 PA.C.S.), JUDICIAL CODE (42 PA.C.S.) AND MUNICIPALITIES (53 PA.C.S.) - OMNIBUS AMENDMENTS"
+      },
+      {
+       "act": 108,
+       "pl": "1695",
+       "titles": "72",
+       "name": "TAX REFORM CODE OF 1971 - OMNIBUS AMENDMENTS"
+      },
+      {
+       "act": 121,
+       "pl": "1788",
+       "titles": "42, 53",
+       "name": "JUDICIAL CODE (42 PA.C.S.) AND MUNICIPALITIES (53 PA.C.S.) - AUTOMATIC CERTIFICATION BY THE MUNICIPAL POLICE OFFICERS' EDUCATION AND TRAINING COMMISSION"
+      },
+      {
+       "act": 123,
+       "pl": "1932",
+       "titles": "35",
+       "name": "PENNSYLVANIA CONSTRUCTION CODE ACT - EXEMPTIONS"
+      },
+      {
+       "act": 126,
+       "pl": "1936",
+       "titles": "68",
+       "name": "ABANDONED AND BLIGHTED PROPERTY CONSERVATORSHIP ACT - DEFINITIONS"
+      },
+      {
+       "act": 141,
+       "pl": "2048",
+       "titles": "71",
+       "name": "ADMINISTRATIVE CODE OF 1929 - OMNIBUS AMENDMENTS AND A REPEAL"
+      }
+     ]
+    },
+    "2023": {
+     "url": "https://www.palegis.us/statutes/unconsolidated/law-information?sessYr=2023&sessInd=0",
+     "accessed_utc": "2026-11-26T18:46:34Z",
+     "verdict": "read",
+     "bytes": 66141,
+     "sha256": "5ff92d5b23120612e17b5eb090a2825ac8ba250de2c5cf9732aca07301285dba",
+     "acts": 66,
+     "screened": [
+      {
+       "act": 10,
+       "pl": "49",
+       "titles": "53",
+       "name": "MUNICIPALITIES (53 PA.C.S.) - POWERS AND DUTIES OF COMMISSION"
+      },
+      {
+       "act": 34,
+       "pl": "251",
+       "titles": "72",
+       "name": "FISCAL CODE - OMNIBUS AMENDMENTS"
+      },
+      {
+       "act": 37,
+       "pl": "342",
+       "titles": "53",
+       "name": "MUNICIPALITIES (53 PA.C.S.) - POWERS AND DUTIES OF COMMISSION"
+      },
+      {
+       "act": 46,
+       "pl": "395",
+       "titles": "48",
+       "name": "HOUSING AUTHORITIES LAW - ORGANIZATION OF AN AUTHORITY"
+      }
+     ]
+    },
+    "2024": {
+     "url": "https://www.palegis.us/statutes/unconsolidated/law-information?sessYr=2024&sessInd=0",
+     "accessed_utc": "2026-11-26T18:46:46Z",
+     "verdict": "read",
+     "bytes": 118066,
+     "sha256": "c0612af3afb44754efbbf9aa37466109c09e66ee3304d9ee99c1abc09468ee3c",
+     "acts": 151,
+     "screened": [
+      {
+       "act": 44,
+       "pl": "522",
+       "titles": "53",
+       "name": "PENNSYLVANIA MUNICIPALITIES PLANNING CODE - CERTAIN TRANSMITTALS AND SUBMISSIONS TO GOVERNMENTAL BODIES"
+      },
+      {
+       "act": 49,
+       "pl": "536",
+       "titles": "53",
+       "name": "MUNICIPALITIES (53 PA.C.S.) - PENSION SERVICE CREDIT FOR PRIOR SERVICE WITH POLICE DEPARTMENT"
+      },
+      {
+       "act": 50,
+       "pl": "538",
+       "titles": "53",
+       "name": "MUNICIPALITIES (53 PA.C.S.) - TEN-YEAR LIMITATION FOR ACQUIRING TITLE TO VACANT LAND FOR GARDENS IN CITIES OF THE FIRST CLASS"
+      },
+      {
+       "act": 54,
+       "pl": "550",
+       "titles": "72",
+       "name": "FISCAL CODE - OMNIBUS AMENDMENTS"
+      },
+      {
+       "act": 56,
+       "pl": "674",
+       "titles": "72",
+       "name": "TAX REFORM CODE OF 1971 - OMNIBUS AMENDMENTS"
+      },
+      {
+       "act": 113,
+       "pl": "1026",
+       "titles": "35",
+       "name": "HEALTH AND SAFETY (35 PA.C.S.) - COUNTERTERRORISM PLANNING, PREPAREDNESS AND RESPONSE, CONSTRUCTION AND MAKING REPEALS"
+      }
+     ]
+    },
+    "2025": {
+     "url": "https://www.palegis.us/statutes/unconsolidated/law-information?sessYr=2025&sessInd=0",
+     "accessed_utc": "2026-11-26T18:47:02Z",
+     "verdict": "read",
+     "bytes": 62740,
+     "sha256": "4eff7bb7714a9dda2ff9c8c3378ee9e8b3de76f15c52443cb4fcccbc05191bfc",
+     "acts": 60,
+     "screened": [
+      {
+       "act": 14,
+       "pl": "30",
+       "titles": "71",
+       "name": "ADMINISTRATIVE CODE OF 1929 - OMNIBUS AMENDMENTS AND REPEALS"
+      },
+      {
+       "act": 45,
+       "pl": "156",
+       "titles": "72",
+       "name": "FISCAL CODE - OMNIBUS AMENDMENTS"
+      }
+     ]
+    },
+    "2026": {
+     "url": "https://www.palegis.us/statutes/unconsolidated/law-information?sessYr=2026&sessInd=0",
+     "accessed_utc": "2026-11-26T18:47:09Z",
+     "verdict": "read",
+     "bytes": 99269,
+     "sha256": "2f190c1f343015055926abc9a98037f5c7cc7950cde00f8807b68ab583f0af70",
+     "acts": 119,
+     "screened": [
+      {
+       "act": 5,
+       "pl": "10",
+       "titles": "24, 53",
+       "name": "PUBLIC SCHOOL CODE OF 1949 AND MUNICIPALITIES (53 PA.C.S.) - POWERS AND DUTIES OF COUNCILS OF TRUSTEES AND AUTOMATIC CERTIFICATION"
+      },
+      {
+       "act": 15,
+       "pl": "200",
+       "titles": "71",
+       "name": "ADMINISTRATIVE CODE OF 1929 - STATE PLANNING BOARD"
+      },
+      {
+       "act": 16,
+       "pl": "202",
+       "titles": "35",
+       "name": "PENNSYLVANIA CONSTRUCTION CODE ACT - ACCESSIBILITY ADVISORY BOARD, ADOPTION BY REGULATIONS, REVISED OR SUCCESSOR CODES, EDUCATION AND TRAINING PROGRAMS AND ACCESSIBILITY ADVISORY BOARD ADMINISTRATION ACCOUNT"
+      },
+      {
+       "act": 18,
+       "pl": "216",
+       "titles": "18, 53",
+       "name": "CRIMES CODE (18 PA.C.S.) AND MUNICIPALITIES (53 PA.C.S.) - CANINE TRAINING STANDARDS FOR POLICE OFFICERS"
+      },
+      {
+       "act": 21,
+       "pl": "265",
+       "titles": "72",
+       "name": "FISCAL CODE - OMNIBUS AMENDMENTS"
+      },
+      {
+       "act": 53,
+       "pl": "554",
+       "titles": "53",
+       "name": "LOCAL TAX ENABLING ACT - OMNIBUS AMENDMENTS"
+      },
+      {
+       "act": 58,
+       "pl": "565",
+       "titles": "53",
+       "name": "PENNSYLVANIA MUNICIPALITIES PLANNING CODE - WATER SUPPLY"
+      },
+      {
+       "act": 64,
+       "pl": "579",
+       "titles": "68",
+       "name": "LANDLORD AND TENANT ACT OF 1951 - PARKING PROVISIONS IN LEASE"
+      },
+      {
+       "act": 85,
+       "pl": "679",
+       "titles": "40",
+       "name": "INSURANCE COMPANY LAW OF 1921 - INPATIENT DETOXIFICATION, NON-HOSPITAL RESIDENTIAL ALCOHOL OR OTHER DRUG SERVICES, OUTPATIENT ALCOHOL OR OTHER DRUG SERVICES, RULES AND REGULATIONS AND EDITORIAL CHANGES"
+      },
+      {
+       "act": 95,
+       "pl": "716",
+       "titles": "16, 53",
+       "name": "COUNTIES (16 PA.C.S.) AND MUNICIPALITIES (53 PA.C.S.) - FILLING OF VACANCIES, LIMITATION ON MUNICIPAL POWERS AND MANNER OF FILLING VACANCIES IN OFFICE"
+      },
+      {
+       "act": 96,
+       "pl": "718",
+       "titles": "53",
+       "name": "MUNICIPALITIES (53 PA.C.S.) - CONDUCT OF REFERENDA AND COURT REVIEW OF TRANSITIONAL PLAN"
+      },
+      {
+       "act": 109,
+       "pl": "794",
+       "titles": "53",
+       "name": "COMMERCIAL AND NONRESIDENTIAL PRODUCTS AND PROPERTY PROTECTION ACT - ENACTMENT"
+      }
+     ]
+    }
+   },
+   "texts": {
+    "2015-34": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2015&ActNum=0034.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "9f9151b9d072a316e6cabc19181fb6c30beacda1a66d97ad5388326a53ab8bc5",
+     "pdf_bytes": 134358,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2015_34.txt",
+     "text_sha256": "86d5cbdfe55b1f888ab7a8bf162bac0b2159f82063450fe33ef5d098bf5a5d89",
+     "name": "CRIMES CODE (18 PA.C.S.) AND MUNICIPALITIES CODE (53 PA.C.S.) - REPEALING MUNICIPAL HOUSING CODE AVOIDANCE, NEIGHBORHOOD BLIGHT RECLAMATION AND REVITALIZATION, AND FAILURE TO COMPLY WITH A CODE REQUIREMENT"
+    },
+    "2015-42": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2015&ActNum=0042.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "34b1a894e31e513c9763e2cbf4c320ba5bb5462928613e25da7ed271dabf389d",
+     "pdf_bytes": 134528,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2015_42.txt",
+     "text_sha256": "eee8c786ffcb0862168afb80950a09658729191d64606441549e88d05a876857",
+     "name": "PENNSYLVANIA MUNICIPALITIES PLANNING CODE - APPOINTMENT, TERM AND VACANCY OF PLANNING COMMISSION MEMBERS AND CONDUCT OF BUSINESS OF PLANNING COMMISSION"
+    },
+    "2015-51": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2015&ActNum=0051.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "a0fc5a6bf75e20d7a8e579635f1e6fcbcbfa0f1fd6ffcadd8f9bb62bd772ef68",
+     "pdf_bytes": 153887,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2015_51.txt",
+     "text_sha256": "186b4364af7e1d4aee2186820b1261685fccd1845bf7c4e861b20e7858dffd15",
+     "name": "FIRST CLASS TOWNSHIP CODE - POWERS OF BOARD OF TOWNSHIP COMMISSIONERS AS TO BUILDING AND HOUSING REGULATIONS AND INSPECTORS, UNIFORM CONSTRUCTION CODE, PROPERTY MAINTENANCE CODE AND RESERVED POWERS"
+    },
+    "2015-58": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2015&ActNum=0058.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "324e9c8ade2be67471298b429a95a6664e6f211fdbdf174baf2729140dc2edc1",
+     "pdf_bytes": 137044,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2015_58.txt",
+     "text_sha256": "f9bcd9207b7ce65fd2da9303c3b7800f878fba89daae614f2ecbc8946f4931e0",
+     "name": "HOUSING FINANCE AGENCY LAW - INTERFUND TRANSFERS FROM HOUSING AFFORDABILITY AND REHABILITATION ENHANCEMENT FUND"
+    },
+    "2015-69": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2015&ActNum=0069.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "7b7b514df2feff24f2db620248161af15eb00a0cf3e2764d55c248a058c280d5",
+     "pdf_bytes": 145272,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2015_69.txt",
+     "text_sha256": "236c9088146826a14493e7b26e524f1bb8864d0cb3128e899ca01e94a6730bd5",
+     "name": "SECOND CLASS TOWNSHIP CODE - BUILDING AND HOUSING REGULATIONS, BUILDING AND HOUSING INSPECTORS, UNIFORM CONSTRUCTION CODE, PROPERTY MAINTENANCE CODE AND RESERVED POWERS"
+    },
+    "2015-88": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2015&ActNum=0088.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "c14486797761b9efb0fa842d89ed2edd176a0aa392a0f162a04c9caf1c2b6f25",
+     "pdf_bytes": 127064,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2015_88.txt",
+     "text_sha256": "47ec618d22408a308ca8a2fbf2e296439c326ed038df987502e2f10751a4bac5",
+     "name": "EMINENT DOMAIN CODE - MOVING AND RELATED EXPENSES OF DISPLACED PERSONS, FOR REPLACEMENT HOUSING FOR HOMEOWNERS AND AND FOR REPLACEMENT HOUSING FOR TENANTS AND OTHERS"
+    },
+    "2016-7": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2016&ActNum=0007.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "152a65102074304e4b80d1360141985eb6601fcf1d7788c4e3c51ba762ab18eb",
+     "pdf_bytes": 385313,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2016_7.txt",
+     "text_sha256": "d517a567e674f2d0a09927abc926c26925df16b4ee30f68cc1b1bfcd1905d0c6",
+     "name": "ADMINISTRATIVE CODE OF 1929 - OMNIBUS AMENDMENTS"
+    },
+    "2016-25": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2016&ActNum=0025.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "a5a879a4d2d527ed26228a516dbbfbe200fbfb0e1d0ba28258cdb17a9c2f2739",
+     "pdf_bytes": 352752,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2016_25.txt",
+     "text_sha256": "224a0d455b562ab5aee67a8101935bff6d97d55a52c78149717c01f9b801a71e",
+     "name": "FISCAL CODE - OMNIBUS AMENDMENTS"
+    },
+    "2016-51": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2016&ActNum=0051.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "e6bc412c1a91833e426ccb4678b9d35124bca4fd17e59540113de32d6ef08bc7",
+     "pdf_bytes": 175623,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2016_51.txt",
+     "text_sha256": "2587bd31087224b2d271823c5103e6a9b083f128dcd5007e19d9a6f290f06372",
+     "name": "LODGING AND HOUSING (48 PA.C.S.) - OMNIBUS AMENDMENTS"
+    },
+    "2016-84": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2016&ActNum=0084.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "c028f3dc98b280ad096a75861dca89728e524939a99a50460415c252b79e86e7",
+     "pdf_bytes": 798659,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2016_84.txt",
+     "text_sha256": "4dda42fd4367f1eba17a8c49d5f9898d1fcff8820872b12ceee7f8944a51d341",
+     "name": "TAX REFORM CODE OF 1971 - OMNIBUS AMENDMENTS"
+    },
+    "2016-85": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2016&ActNum=0085.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "773aa2a20a803cc19c983ad51f6c2118a2766261b98e25d84514c95504c6e177",
+     "pdf_bytes": 372613,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2016_85.txt",
+     "text_sha256": "a9544b749624fa41c242ef14f04c559b46db50628c343e2bcdfb8707ae8cd04e",
+     "name": "FISCAL CODE - OMNIBUS AMENDMENTS"
+    },
+    "2016-167": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2016&ActNum=0167.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "158de84038fa8f63a83720b0215ef222ea98d9b8c7f1a9f369bf2739abd99940",
+     "pdf_bytes": 142786,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2016_167.txt",
+     "text_sha256": "0fc610b6834525c1219b653802b7eabcb0fd3d8f973efc8a26baa9c57745d162",
+     "name": "CIVIL SERVICE ACT - STATE CIVIL SERVICE COMMISSION, POWERS AND DUTIES OF DIRECTOR, SERVICE TO STATE DEPARTMENTS, BOARDS AND COMMISSIONS OR AGENCIES AND POLITICAL SUBDIVISIONS; COOPERATION COMMISSIONS OR AGENCIES AND POLITICAL SUBDIVISIONS; COOPERATION"
+    },
+    "2017-26": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2017&ActNum=0026.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "77800c26c8bc7f300de9725e3c744adee288d4df9e03ff8affba91b9be8da9bd",
+     "pdf_bytes": 128793,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2017_26.txt",
+     "text_sha256": "ff6668161d935dae031f86c6cfb267c243475a69ed3639d3eba6669184c8ac7d",
+     "name": "PENNSYLVANIA SEWAGE FACILITIES ACT - OFFICIAL PLANS"
+    },
+    "2017-35": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2017&ActNum=0035.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "83f5c5a9e494e693a12af90233854146c6f54975a8b125d32a4fcd0408b24815",
+     "pdf_bytes": 137815,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2017_35.txt",
+     "text_sha256": "f98b7bae49d43c703986b520e0ca27919634fd88404ae2171e331f3a6a459a9e",
+     "name": "PENNSYLVANIA CONSTRUCTION CODE ACT - DEFINITIONS AND APPLICATION"
+    },
+    "2017-36": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2017&ActNum=0036.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "b77ae46bc8afc1e55bd5dca22e8cfac1f1d2e116d72520ae461b228fb7597f78",
+     "pdf_bytes": 212126,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2017_36.txt",
+     "text_sha256": "10bda24366c2e4dceb56a849fbf92508350823a62dd0daab7ec3e2f57fcce9ec",
+     "name": "PENNSYLVANIA CONSTRUCTION CODE ACT - OMNIBUS AMENDMENTS"
+    },
+    "2017-40": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2017&ActNum=0040.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "60b5ccf04e83278d0cfa8935ac4be0a486b13a7c62f2753783d2bb0dcdc11bf5",
+     "pdf_bytes": 267170,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2017_40.txt",
+     "text_sha256": "2287e16b24fbb95a275786b4104d805fccf300b382df6f7dda9b4e0f267ce9aa",
+     "name": "ADMINISTRATIVE CODE OF 1929 - OMNIBUS AMENDMENTS"
+    },
+    "2017-43": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2017&ActNum=0043.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "645108b5280d62d4abecc45ad8c1bbba522f6344acaf63beed7d241a8b7d0a74",
+     "pdf_bytes": 387947,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2017_43.txt",
+     "text_sha256": "6b4bc49dd965c77feaa251bc4e7df02efa37703ab12e91680b89bb30ca3c863e",
+     "name": "TAX REFORM CODE OF 1971 - OMNIBUS AMENDMENTS"
+    },
+    "2017-44": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2017&ActNum=0044.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "53f6c05786ecf1cdd5c90818974b99afe1a15cd23b373e2b1c8e802a69af6430",
+     "pdf_bytes": 353105,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2017_44.txt",
+     "text_sha256": "d8cbdf05c937bb3f22e397e3b7f9e14a93fafc4db384f67297fbbc958ff92b4b",
+     "name": "FISCAL CODE - OMNIBUS AMENDMENTS"
+    },
+    "2017-45": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2017&ActNum=0045.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "d544f0c902027dc4675485e78e15e7d9f491823a12410d2eaedcbc2f4b37c570",
+     "pdf_bytes": 135392,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2017_45.txt",
+     "text_sha256": "15db15ba2cabdf0e68674895e7d8c2835a75ef5b762089069f388fe1c01e0c5d",
+     "name": "CAPITAL FACILITIES DEBT ENABLING ACT - BONDS, ISSUE OF BONDS AND NOTES, MATURITY, INTEREST AND LIMITATION ON REDEVELOPMENT ASSISTANCE CAPITAL PROJECTS AND CAPITAL BUDGETS"
+    },
+    "2017-48": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2017&ActNum=0048.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "0535ce6dd4538ec69b38adf011892750df4010d14c7de4f56b37215f40a9f672",
+     "pdf_bytes": 140007,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2017_48.txt",
+     "text_sha256": "60fea8ce89871c4255439872928f278f463c919ca4c29f2ce8510b4eebbce269",
+     "name": "PERFORMANCE-BASED BUDGETING AND TAX CREDIT EFFICIENCY ACT - ENACTMENT"
+    },
+    "2017-53": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2017&ActNum=0053.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "d833aecb04fbc316dd5660f51f8c7d62bf99730d36a52c72880aa3a35855b5d4",
+     "pdf_bytes": 128372,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2017_53.txt",
+     "text_sha256": "fde5d6b697c87c98b3f5775c20aa4a12aa65ef0e7a5ddbc8b7e1080aa72f4c08",
+     "name": "MUNICIPALITIES (53 PA.C.S.) - PROCEDURE FOR AMENDMENT OF CHARTER OR OPTIONAL PLAN"
+    },
+    "2017-54": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2017&ActNum=0054.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "a4bb684dcb22b7e6a05720c8774b8fbf408f68866224bb11e49becee28141cad",
+     "pdf_bytes": 125143,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2017_54.txt",
+     "text_sha256": "7fa2df7428ca13494625fcd3a66fad5f8115d13aeb50988a65ec733478821c35",
+     "name": "MUNICIPALITIES (53 PA.C.S.) - RESIDENCY DURING MILITARY SERVICE"
+    },
+    "2017-76": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2017&ActNum=0076.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "b3336616c90e67bfa576aaf0f0f826aecb812178f537de1b20328da7d43d7468",
+     "pdf_bytes": 134093,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2017_76.txt",
+     "text_sha256": "272ab9b8f6217d11a7960206ae298f2b73841f30c7f915ff0a2026017b6d8fd0",
+     "name": "MUNICIPALITIES (53 PA.C.S.) - GRANTING OF INTERESTS AND MIXED-USE PROJECTS FOR AUTHORITIES IN CITIES OF THE SECOND CLASS"
+    },
+    "2018-18": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2018&ActNum=0018.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "52c9e9a6d29bfc50bf776c4fc5f87314e0f6e3f2128b71dd46c6b0d0466d58c5",
+     "pdf_bytes": 167807,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2018_18.txt",
+     "text_sha256": "00f76b6d49b789b92c350f2bb19d464fdf27e881ff6acccb528303e9e9eab875",
+     "name": "LOCAL TAX ENABLING ACT - OMNIBUS AMENDMENTS"
+    },
+    "2018-42": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2018&ActNum=0042.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "ef2323a19b45fbc5c34033969b363ff12d194fd66bff0a07a029be57af6cc71b",
+     "pdf_bytes": 328941,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2018_42.txt",
+     "text_sha256": "38e728c0b8dff813b539accf49fd36d0f27223cca334421eaf9dbb69c6021c6f",
+     "name": "FISCAL CODE - OMNIBUS AMENDMENTS"
+    },
+    "2018-78": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2018&ActNum=0078.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "ea08d316836d7d03c973a00b504a0f35522ad221c5d2c4ca3cf744fcd6035573",
+     "pdf_bytes": 136865,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2018_78.txt",
+     "text_sha256": "1d1890242aaa380acbd46f4b4cc2fc8a16e5ee190cab9b9f69c237a5ebcbf0e3",
+     "name": "CRIMES CODE (18 PA.C.S.) AND MUNICIPALITIES (53 PA.C.S.) - UNLAWFUL USE OF UNMANNED AIRCRAFT AND PROHIBITING LOCAL REGULATION OF UNMANNED AIRCRAFT"
+    },
+    "2018-100": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2018&ActNum=0100.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "c6c1886ae9f72afdcd36aa2d6983162dc40c0a4764a574c33ad4b6cb45f481d6",
+     "pdf_bytes": 140586,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2018_100.txt",
+     "text_sha256": "74ccfc23d4997e4a64c47c777fe053ecc32a132902441efd409f0484c97b3496",
+     "name": "TAX REFORM CODE OF 1971 - EXCLUDED TRANSACTIONS, TAX CREDIT, GRANT OF TAX CREDIT AND REPORTING"
+    },
+    "2018-101": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2018&ActNum=0101.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "4ae8beaaa1755ee6da43a016912169201499e95e2e721f9e86825b4c9247b4d9",
+     "pdf_bytes": 133470,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2018_101.txt",
+     "text_sha256": "d979239c27c593a0e5d55080bceb04c8ac1e68d9f555d6598bedce86a15cee5f",
+     "name": "MUNICIPAL WASTE PLANNING, RECYCLING AND WASTE REDUCTION ACT - MUNICIPAL IMPLEMENTATION OF RECYCLING PROGRAMS"
+    },
+    "2018-129": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2018&ActNum=0129.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "7f209a0679f644907e6aa8bcc1464163572e1b82a6b39921e33b5c618766fa37",
+     "pdf_bytes": 125301,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2018_129.txt",
+     "text_sha256": "535da741456e1e7f4fcd30c61ed193038e61f693c2af8c7a344c3267b106cae9",
+     "name": "MUNICIPALITIES (53 PA.C.S.) - COMMISSION MEMBERS"
+    },
+    "2018-144": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2018&ActNum=0144.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "5901b886f8f65cda670ceb0e54805965443e6814b74a2e2423bf9483a2633248",
+     "pdf_bytes": 132506,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2018_144.txt",
+     "text_sha256": "276265ea705519d03ef169fbc2e6bd09571ebeb223e63e750a967efe4543a0e4",
+     "name": "VEHICLE CODE (75 PA.C.S.) - ADDITIONAL PARKING REGULATIONS"
+    },
+    "2018-148": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2018&ActNum=0148.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "c852828502504e51b2090b6e1c8be3c448918b58be3a583c94ca1df9d2a46b4a",
+     "pdf_bytes": 148077,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2018_148.txt",
+     "text_sha256": "13881e9447ce2c0a0e0596585d8bc5224ec974c2f7554c350a20703d69f4c5ff",
+     "name": "HOUSING AUTHORITIES LAW - POWERS OF AUTHORITY AND RELOCATION"
+    },
+    "2018-155": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2018&ActNum=0155.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "d4a05c6e699131a26e7ecb0510b771bf9d964a955db89c323586014966c6faaa",
+     "pdf_bytes": 156743,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2018_155.txt",
+     "text_sha256": "ee3fa658f2f61b833a1f3e4bf64ed6ceb164c0f14f90d892ea7e72f67126f94f",
+     "name": "MUNICIPALITIES (53 PA.C.S.) - OMNIBUS AMENDMENTS"
+    },
+    "2019-4": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2019&ActNum=0004.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "1d302bbc601459263937fcd25157fee0e22c1a0bbc2b536d39b79e9680152834",
+     "pdf_bytes": 136678,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2019_4.txt",
+     "text_sha256": "47dc21d1b654489e7b623f876e11b7b7216e3c7d1e6489cc1d5b04b40a8d4ac7",
+     "name": "MUNICIPALITIES (53 PA.C.S.) - MONEY OF AUTHORITY"
+    },
+    "2019-13": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2019&ActNum=0013.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "a62da17a8cd19d8ed57fd50dfcf662f74cf723f7ee40a03ec56aeafd75950249",
+     "pdf_bytes": 345764,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2019_13.txt",
+     "text_sha256": "21b148344d39cfd0863ccd389531d7564d9781c6c8d2d44a1b245e883632d4fa",
+     "name": "TAX REFORM CODE OF 1971 - OMNIBUS AMENDMENTS"
+    },
+    "2019-15": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2019&ActNum=0015.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "876ab934ea3daf7e1cc4622a5e894083d0368efce0aa26819391a546aaa681cd",
+     "pdf_bytes": 207899,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2019_15.txt",
+     "text_sha256": "482d1b200d1737021df441ef4dcb8413aaa141f433ce1f5b8c7bb0a2c3836b6b",
+     "name": "ADMINISTRATIVE CODE OF 1929 - OMNIBUS AMENDMENTS"
+    },
+    "2019-20": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2019&ActNum=0020.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "e7c785269c67d12a8dcf84a97b2e33da39ccb29e9e4f170ba7031ad53db9d453",
+     "pdf_bytes": 306673,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2019_20.txt",
+     "text_sha256": "41df4a312d8c369a88e409e09f8044ca8aef9a26661e862826090684da380748",
+     "name": "FISCAL CODE - OMNIBUS AMENDMENTS"
+    },
+    "2019-63": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2019&ActNum=0063.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "68107a2203025f2c0e5156271b885c5aeaa039ced8e4a87c6cbc5f06b1af2149",
+     "pdf_bytes": 136518,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2019_63.txt",
+     "text_sha256": "065503a76ddc764fc564664dbafd034b45f1ffdf268885e71b685db7023a22e5",
+     "name": "MUNICIPALITIES (53 PA.C.S.) - OPTION TO PROHIBIT THE LOCATION OF AN ESTABLISHMENT LICENSE WITHIN A MUNICIPALITY"
+    },
+    "2019-65": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2019&ActNum=0065.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "76f611ee5e616483208788569f39a659881eada0fb09ecf9b99e77d2f776108c",
+     "pdf_bytes": 149942,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2019_65.txt",
+     "text_sha256": "44f233cc2846ab14180319adee8316a99ad0f1c878149a78a3ac91ccf120661f",
+     "name": "TAX REFORM CODE OF 1971 - BEGINNING FARMER TAX CREDIT"
+    },
+    "2019-80": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2019&ActNum=0080.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "3ad50cdf5e9ba0f019d3c0a8846b0b2b8e36731c4c21e3174a03554b973f2640",
+     "pdf_bytes": 141454,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2019_80.txt",
+     "text_sha256": "05e9861d31744ce7b65c301ae029e6d5a81793c1969f1a9a0d32e6d186ef5ada",
+     "name": "MUNICIPALITIES (53 PA.C.S.) - ORDINANCE, CONTENT OF ORDINANCE, JOINT PURCHASES WITH PRIVATE EDUCATIONAL ESTABLISHMENTS, REQUIRED REVIEW OF SPECIFIED AGREEMENTS AND EFFECT OF JOINT COOPERATION AGREEMENTS"
+    },
+    "2019-82": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2019&ActNum=0082.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "f47fef04ddb443a189f7dc5a7083e2bc9c995a01e4b9d7dff55ca5158deddfe2",
+     "pdf_bytes": 123553,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2019_82.txt",
+     "text_sha256": "c27e0116b3cb77a4a41728bd5ef4fb3f210650e0082225e8e0ed30630ebcc9ae",
+     "name": "CITIES (11 PA.C.S.) - MUNICIPAL AUTHORITIES AND COOPERATION WITH OTHER POLITICAL SUBDIVISIONS"
+    },
+    "2019-90": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2019&ActNum=0090.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "4702fb15f8cecea7ee4d477bd199569b8422fa9e52c32a5c3cca27999cd7bd03",
+     "pdf_bytes": 190093,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2019_90.txt",
+     "text_sha256": "2cf20ab62261f29f4e32e274e521375f1257d4d391910c89c86eb037dcfebdcd",
+     "name": "TAX REFORM CODE OF 1971 - OMNIBUS AMENDMENTS"
+    },
+    "2019-93": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2019&ActNum=0093.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "1d9aefa06c60d98ac78e52dd75f4ebf5f0a4c7be2098ae8791d1b77764759e6a",
+     "pdf_bytes": 150944,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2019_93.txt",
+     "text_sha256": "2cc01117746f4af25202d5fde554e830f0838fd021fef04dca3529f75a28ff97",
+     "name": "CRIMES CODE (18 PA.C.S.) AND MUNICIPALITIES (53 PA.C.S.) - OFFENSE OF SALE OF TOBACCO, OFFENSE OF USE OF TOBACCO IN SCHOOLS AND TOBACCO"
+    },
+    "2019-99": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2019&ActNum=0099.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "471d885445b537e7790776c5a0e1111baa0d109d5e2420fdc7546e4c47cf2419",
+     "pdf_bytes": 138430,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2019_99.txt",
+     "text_sha256": "c15efc004502c5b689ab058962b9b0381ab77d678f2d48eb54c6ac9fc42b9a53",
+     "name": "MUNICIPALITIES (53 PA.C.S.) - MONEY OF AUTHORITY"
+    },
+    "2019-111": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2019&ActNum=0111.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "35c3f0b81d460c50e56f84ff8c458083eb61ea0132aacd58c828d217f225fa9a",
+     "pdf_bytes": 154954,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2019_111.txt",
+     "text_sha256": "b69055f8e6a371f2414fbfe6204a7e8fcac229c741371b38a17c1f03ef909c42",
+     "name": "CRIMES CODE (18 PA.C.S.) AND MUNICIPALITIES (53 PA.C.S.) - OFFENSE OF SALE OF TOBACCO, OFFENSE OF USE OF TOBACCO IN SCHOOLS AND TOBACCO"
+    },
+    "2020-23": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2020&ActNum=0023.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "2f66311dba60e380fe61036ac8f01a731c4648e45f874652e1fa8974562f8cd8",
+     "pdf_bytes": 266723,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2020_23.txt",
+     "text_sha256": "6474e748f257053114d898dc970dd3ddf100ae81b87eb842d2982bf65cf4f72c",
+     "name": "FISCAL CODE - OMNIBUS AMENDMENTS"
+    },
+    "2020-24": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2020&ActNum=0024.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "5f7a671338b86a3cf7a9dcba276190fcb355f4ba4ccd9ac9e21e9569632950cf",
+     "pdf_bytes": 213616,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2020_24.txt",
+     "text_sha256": "becb0470258671d4685d0d41e584975392326cbe330a699aa5acb42d069e4e18",
+     "name": "FISCAL CODE - OMNIBUS AMENDMENTS"
+    },
+    "2020-33": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2020&ActNum=0033.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "455f0f20005f1e129dc925c1a454fb906134db424910a04fd5103d5e351cd2dc",
+     "pdf_bytes": 162428,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2020_33.txt",
+     "text_sha256": "821cd9bcaa2b261ce98ade61eb2f70c12aac40afdb1880cb2ed64d6bf04c1676",
+     "name": "LODGING AND HOUSING (48 PA.C.S.) - OMNIBUS AMENDMENTS"
+    },
+    "2020-34": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2020&ActNum=0034.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "dc25ae868812ffcb2f982aa2ee8a7fde9150fcad2840d68b40a586abdf4f511b",
+     "pdf_bytes": 131928,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2020_34.txt",
+     "text_sha256": "0faf78a9a24ee8776a8c0dde6f6c24e6d1ed8e0d7ac09c412c8e0e74b78d799e",
+     "name": "PENNSYLVANIA SEWAGE FACILITIES ACT - OFFICIAL PLANS"
+    },
+    "2020-46": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2020&ActNum=0046.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "aa0dddf8c5e62ead5abcb5f8d04b8b32ea5c32a8ffc34305b3edb6bc8702180f",
+     "pdf_bytes": 159544,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2020_46.txt",
+     "text_sha256": "52a1e4255cbfaac54f9d6068fa413ec9f9b6c431dcd728049e1b07cc93987bd2",
+     "name": "MUNICIPALITIES (53 PA.C.S.) - SUBJECTS OF LOCAL TAXATION, ASSESSMENT OF MOBILE HOMES AND HOUSE TRAILERS, SPECIAL PROVISIONS RELATING TO COUNTYWIDE REVISIONS OF ASSESSMENTS AND REGULATIONS AND TRAINING OF BOARDS"
+    },
+    "2020-58": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2020&ActNum=0058.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "471cf0754be1427fd12aee330b39676e3e941a445a3f6fe97754aef2cb480f26",
+     "pdf_bytes": 151149,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2020_58.txt",
+     "text_sha256": "e314ca7871c0411e7624f5e923403f71696b3ba5745c2af48c0cfff2a0c11d24",
+     "name": "URBAN REDEVELOPMENT LAW - FORMATION OF AUTHORITIES, DISSOLUTION OF CITY AUTHORITIES AND EMINENT DOMAIN"
+    },
+    "2020-59": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2020&ActNum=0059.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "ab23563ce5046afd759ba19a991b21a12fd7f2492566d8b45ba26657a001cc60",
+     "pdf_bytes": 150104,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2020_59.txt",
+     "text_sha256": "c1d753d8046aeb77e5c5983af21e87920e13efc733052ecdc85c3279f5f78cfe",
+     "name": "JUDICIAL CODE (42 PA.C.S.), LAW AND JUSTICE (44 PA.C.S.) AND MUNICIPALITIES (53 PA.C.S.) - CONTINUING EDUCATION REQUIREMENTS, MENTAL HEALTH EVALUATIONS AND POWERS AND DUTIES OF COMMISSION"
+    },
+    "2020-66": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2020&ActNum=0066.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "8f9decc16a6342c0f2f16d662a8ebae7626afc98c50207eea4285b5ceefbff59",
+     "pdf_bytes": 174186,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2020_66.txt",
+     "text_sha256": "9c1b944960c7f96fdcb0475540bbd346ce4c43278da921f690edec4e6c0caecc",
+     "name": "TAX REFORM CODE OF 1971 - EXCLUDED TRANSACTIONS AND LOCAL RESOURCE MANUFACTURING TAX CREDIT"
+    },
+    "2020-68": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2020&ActNum=0068.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "b0da397e1780740e161048228d92190c23b043444dcaee66d9c6fa1acb21a504",
+     "pdf_bytes": 154532,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2020_68.txt",
+     "text_sha256": "78bc4a1dc2e0ed32fb630583ddb3864b8a06492d2a80e440f058b6658b1f0a4c",
+     "name": "TAX REFORM CODE OF 1971 - OMNIBUS AMENDMENTS"
+    },
+    "2020-107": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2020&ActNum=0107.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "414de90778593884ed566e1fc744d49a8c3727c1d20db245bdbb3a968ed8282a",
+     "pdf_bytes": 162283,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2020_107.txt",
+     "text_sha256": "d21bd82d2457937c68c445f97cca7b29c3d5a1250cf893799aa45eb2ad51c187",
+     "name": "TAX REFORM CODE OF 1971 - REPORTS, RESTRICTIONS AND PENNSYLVANIA HOUSING TAX CREDIT"
+    },
+    "2020-114": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2020&ActNum=0114.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "85b184f6da2fd271fe967a8cfd8ceade181b236cb82b7f4fb14ea49c09c44f04",
+     "pdf_bytes": 353548,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2020_114.txt",
+     "text_sha256": "ec0c7bafcb9127be4c2e22f35fe2a625cc7380cec06534688bf10e4479807536",
+     "name": "FISCAL CODE - OMNIBUS AMENDMENTS"
+    },
+    "2020-129": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2020&ActNum=0129.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "ceeb77307262c64350bb33e659c05990b6a7df439d8eaff3a96a0b8bb68bebf8",
+     "pdf_bytes": 144332,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2020_129.txt",
+     "text_sha256": "67387f8584f6b48e0d4ae2c4cd380c9492bec252a909eafdacf77060879d48ae",
+     "name": "VEHICLE CODE (75 PA.C.S.) - POLITICAL SUBDIVISION AND VOLUNTEER SERVICE USE OF TAX-FREE MOTOR FUELS AND EXAMINATION OF RECORDS AND EQUIPMENT"
+    },
+    "2021-1": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2021&ActNum=0001.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "ddff2f3e56cd0aa096a1eec1712e72323b27de3f835ce15dd178635b48c0f775",
+     "pdf_bytes": 216769,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2021_1.txt",
+     "text_sha256": "6d56917aa3d47b24566caa52c6ccd80f161d2be383d4354ff68439328ca3031c",
+     "name": "FISCAL CODE - OMNIBUS AMENDMENTS"
+    },
+    "2021-9": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2021&ActNum=0009.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "c5198b7963be8a628a1c25f266864f2665232a011778ae1f3d5f779acc8fd2e2",
+     "pdf_bytes": 125998,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2021_9.txt",
+     "text_sha256": "ea46ede23d308663cbcc19f1dc04524c7ff759f694542509b3b8b04cad10f8fd",
+     "name": "MUNICIPALITIES (53 PA.C.S.) - LIMITATION ON MUNICIPAL POWERS"
+    },
+    "2021-24": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2021&ActNum=0024.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "4783be980e0d0cf883e6b9cbad9feefd33c67bd32513100deb2b40a2668b9667",
+     "pdf_bytes": 413229,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2021_24.txt",
+     "text_sha256": "f963bffa59ac72b9366b10e552cc6794b66c47a4af14940e0ef87d15cfdee8d0",
+     "name": "FISCAL CODE - OMNIBUS AMENDMENTS"
+    },
+    "2021-25": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2021&ActNum=0025.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "9ad0280d33e3bc24b11ba7feb4bef8889c718f083a554da5f9bdd22e2d10cb1f",
+     "pdf_bytes": 296109,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2021_25.txt",
+     "text_sha256": "0ef6060fff1f07299d8d6d85a3c73896214ae7d5599961e3644d61258e0b378f",
+     "name": "TAX REFORM CODE OF 1971 - OMNIBUS AMENDMENTS"
+    },
+    "2021-34": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2021&ActNum=0034.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "655eb50acf7afcd7f28842ee5da1033c38c1d9a8f7d98a83b81c2b71a199db8b",
+     "pdf_bytes": 137691,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2021_34.txt",
+     "text_sha256": "efbf5a62796107a3512a132385968f0e357e720e1d93893ddf0ca33205eaa8c7",
+     "name": "MUNICIPALITIES (53 PA.C.S.) AND REAL AND PERSONAL PROPERTY (68 PA.C.S.) - BUSINESSES OPERATED BY MINORS"
+    },
+    "2021-43": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2021&ActNum=0043.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "072e318c6d9de69fab9661aee4dfd6de3a62f337c395d2e30d81d4d49016f097",
+     "pdf_bytes": 135908,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2021_43.txt",
+     "text_sha256": "f530a239f75fa68a21517bfa64af329340f20a5c42af2895118675df98abad83",
+     "name": "MUNICIPALITIES (53 PA.C.S.) - PURPOSES AND POWERS"
+    },
+    "2021-70": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2021&ActNum=0070.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "e5ffaa2d0368cbb4223f35dc153c5ce023dfe6a99feac73be957cf2e9ec09f17",
+     "pdf_bytes": 231831,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2021_70.txt",
+     "text_sha256": "4f2d8a3583a46cdf0754e861b37ef1945ff39b2ec1c9bb96287810cfed628a23",
+     "name": "ADMINISTRATIVE CODE OF 1929 - OMNIBUS AMENDMENTS"
+    },
+    "2021-97": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2021&ActNum=0097.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "09d64ac449b67bdbd7a026680210e03d24d9b3dab496abe6911199359731ef00",
+     "pdf_bytes": 137238,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2021_97.txt",
+     "text_sha256": "d2791d96f5b9d8f9d465bcd5615152381250e9b0a4f9dccb8c3d0b977444f12f",
+     "name": "PENNSYLVANIA MUNICIPALITIES PLANNING CODE - COMPLETION OF IMPROVEMENTS OR GUARANTEE THEREOF PREREQUISITE TO FINAL PLAT APPROVAL"
+    },
+    "2022-41": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2022&ActNum=0041.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "b278351cc9e6e1ffa34ac62ca0bf02604b1da7d434859a96cc3379f4049905c6",
+     "pdf_bytes": 196940,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2022_41.txt",
+     "text_sha256": "9fd0bde8886719d81b747749cbcb91d85d0388d93153215792877a1ab73af509",
+     "name": "MUNICIPALITIES (53 PA.C.S.) - MUNICIPAL BOUNDARY CHANGE, CHANGES IN ASSESSED VALUATION, ABSTRACTS OF BUILDING AND DEMOLITION PERMITS TO BE FORWARDED TO THE COUNTY ASSESSMENT OFFICE AND REPEALS"
+    },
+    "2022-53": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2022&ActNum=0053.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "de4fea796248e46cf81e617a3ff9e882aea2da7827dcf7d8a563ba209561ff47",
+     "pdf_bytes": 262569,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2022_53.txt",
+     "text_sha256": "13aa88054638c6c7be04a9bf78c2069ff1a8a17ec0334d3e774a85bbcea8cd72",
+     "name": "TAX REFORM CODE OF 1971 - OMNIBUS AMENDMENTS"
+    },
+    "2022-54": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2022&ActNum=0054.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "7d41c73cab69fb87e4850f6e9b767d62b8dcc68a59d6f222f94a580a242d2fcc",
+     "pdf_bytes": 496832,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2022_54.txt",
+     "text_sha256": "e7d933680f8dc3df7b8218eeeb2ebd0e0bcf930230efd5cbfd167338a1a79d7b",
+     "name": "FISCAL CODE - OMNIBUS AMENDMENTS AND RELATED REPEALS"
+    },
+    "2022-58": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2022&ActNum=0058.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "f1ca977b7f558be037770daf220bb1b852eb6df81a5db4fd820ada510ff156d6",
+     "pdf_bytes": 184310,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2022_58.txt",
+     "text_sha256": "f363259fceb74ccea83cc7f69c386ce60d6f71435a70942c7e8aa765d7c04b58",
+     "name": "AFFORDABLE HOUSING UNIT TAX EXEMPTION ACT - ENACTMENT"
+    },
+    "2022-60": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2022&ActNum=0060.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "d3b5b3389ca10bd392eca215d129efe1e44ac69bd663f08b24b0425760d9169c",
+     "pdf_bytes": 146194,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2022_60.txt",
+     "text_sha256": "eae9fed9234b21eff0752e84ad53ba41d23ac37f3fdd267e36f518e87e43aa7a",
+     "name": "CRIMES CODE (18 PA.C.S.), HEALTH AND SAFETY (35 PA.C.S.), JUDICIAL CODE (42 PA.C.S.) AND MUNICIPALITIES (53 PA.C.S.) - OMNIBUS AMENDMENTS"
+    },
+    "2022-108": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2022&ActNum=0108.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "85e3bce22c04de8a6e15b3a3e56e395bbfad7dcd8edd94d02d7d0e117534281b",
+     "pdf_bytes": 260376,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2022_108.txt",
+     "text_sha256": "bd1de0480663a509a0bb82d5a1f3199cbcca200c3fe29fe6a1fde22b6f72fae6",
+     "name": "TAX REFORM CODE OF 1971 - OMNIBUS AMENDMENTS"
+    },
+    "2022-121": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2022&ActNum=0121.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "2ccd7473b689419f9e14574ec70845858658886b64ef73365ea6eba9154896f2",
+     "pdf_bytes": 144732,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2022_121.txt",
+     "text_sha256": "2e5d6528c65a4924afd31191bc3afd8552f59fd74683f276a5ca966fe9bcf7ad",
+     "name": "JUDICIAL CODE (42 PA.C.S.) AND MUNICIPALITIES (53 PA.C.S.) - AUTOMATIC CERTIFICATION BY THE MUNICIPAL POLICE OFFICERS' EDUCATION AND TRAINING COMMISSION"
+    },
+    "2022-123": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2022&ActNum=0123.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "7f3814c3851de72c436477955922fd5d84ec39b2d11d17cca2d9ff5d7c313260",
+     "pdf_bytes": 134746,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2022_123.txt",
+     "text_sha256": "cf5b456217fb0704cd3df30294df91e9feea8eb4df4700cf55564628dc1d2da5",
+     "name": "PENNSYLVANIA CONSTRUCTION CODE ACT - EXEMPTIONS"
+    },
+    "2022-126": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2022&ActNum=0126.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "9da65c9fed94cf8c0482795717fa35e7c5227f6287fc7ba6a4749c256c6ca353",
+     "pdf_bytes": 129882,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2022_126.txt",
+     "text_sha256": "5b5198ea3afaf9f4bb347be6e7f0857d518fb1a9b18ec6389eb9ed96d8cd6fee",
+     "name": "ABANDONED AND BLIGHTED PROPERTY CONSERVATORSHIP ACT - DEFINITIONS"
+    },
+    "2022-141": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2022&ActNum=0141.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "44831ecaaac80244b8cf34f58337f3cd9daaa5d03dbaf1cd77e8c683d3fcda7e",
+     "pdf_bytes": 201618,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2022_141.txt",
+     "text_sha256": "f4449648b7662943b062a2b879045c6b89b8122b7dc624fc6f9ed2e185125422",
+     "name": "ADMINISTRATIVE CODE OF 1929 - OMNIBUS AMENDMENTS AND A REPEAL"
+    },
+    "2023-10": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2023&ActNum=0010.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "3b83bc2ac7c02cb9e8b354790a93888af793bd4b8c4653a4c22ea938fd542345",
+     "pdf_bytes": 143839,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2023_10.txt",
+     "text_sha256": "c0f6eb8f9699c6778aec691a610896b7bd4dfae799ab23c4cccf0d9c25c6f195",
+     "name": "MUNICIPALITIES (53 PA.C.S.) - POWERS AND DUTIES OF COMMISSION"
+    },
+    "2023-34": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2023&ActNum=0034.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "c83f6c26590196f7477e65c035de2431f38c11d0132428de879a5f8a02e21890",
+     "pdf_bytes": 413191,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2023_34.txt",
+     "text_sha256": "fb9f2ec23eb43915bcfbdb9078faae0795627a1f045f05c12e02ed2b2dcb2d83",
+     "name": "FISCAL CODE - OMNIBUS AMENDMENTS"
+    },
+    "2023-37": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2023&ActNum=0037.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "dd6c74528823e6f089e936daf4958355b2492c50cd8aaf1808bc5d7b449aa66d",
+     "pdf_bytes": 138996,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2023_37.txt",
+     "text_sha256": "360800b25f5bdcb8ee4269633c36c8b5d7cf9cc3bbc3ac668b3a6bc793148f08",
+     "name": "MUNICIPALITIES (53 PA.C.S.) - POWERS AND DUTIES OF COMMISSION"
+    },
+    "2023-46": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2023&ActNum=0046.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "494e1f15c339aa66c006b21840279974514e2176e262b60eadff2c2e39801d3d",
+     "pdf_bytes": 138281,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2023_46.txt",
+     "text_sha256": "c376471b294b986f746637e6db710003c52eb80907e26dab560c253969a5a71f",
+     "name": "HOUSING AUTHORITIES LAW - ORGANIZATION OF AN AUTHORITY"
+    },
+    "2024-44": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2024&ActNum=0044.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "4cf024f3c2d3e8e25897714686951282fa2545b0292fa37df6ea24b496b9c828",
+     "pdf_bytes": 140854,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2024_44.txt",
+     "text_sha256": "bdefe204acdd7b7771fb40a77c1c2a873704cdbe63373bf0d463d60ee8c9fbcd",
+     "name": "PENNSYLVANIA MUNICIPALITIES PLANNING CODE - CERTAIN TRANSMITTALS AND SUBMISSIONS TO GOVERNMENTAL BODIES"
+    },
+    "2024-49": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2024&ActNum=0049.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "8749671a423860cfd158a298666151fd5560d8a48a61a43067845205405be03b",
+     "pdf_bytes": 140333,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2024_49.txt",
+     "text_sha256": "378f72f64883ee4e10013383d63f4cc5aaa3846327cdf1192bc110193598b9a8",
+     "name": "MUNICIPALITIES (53 PA.C.S.) - PENSION SERVICE CREDIT FOR PRIOR SERVICE WITH POLICE DEPARTMENT"
+    },
+    "2024-50": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2024&ActNum=0050.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "3848fb2745f97b615443bba04840fb973ab1b4b97f6266941e3b955d488e55f0",
+     "pdf_bytes": 147409,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2024_50.txt",
+     "text_sha256": "73aa6ce9627857a0991ec3098af0e442975934d7b648afb051c79d24c61bdd6a",
+     "name": "MUNICIPALITIES (53 PA.C.S.) - TEN-YEAR LIMITATION FOR ACQUIRING TITLE TO VACANT LAND FOR GARDENS IN CITIES OF THE FIRST CLASS"
+    },
+    "2024-54": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2024&ActNum=0054.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "a6ea6af7ceeb03fb3a621ec41aa81a6df6474b8d54b4fb8acb30b48c36c81ea0",
+     "pdf_bytes": 446824,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2024_54.txt",
+     "text_sha256": "6740315b80ef59653032eedbb9f92965bb05f83b5be6f3a1b92d07b62beddaea",
+     "name": "FISCAL CODE - OMNIBUS AMENDMENTS"
+    },
+    "2024-56": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2024&ActNum=0056.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "0fb5dfa0dfe2e43186fdfccc7fff9435347febf062b6b8ecb84dba674561b9e0",
+     "pdf_bytes": 261271,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2024_56.txt",
+     "text_sha256": "b18a3b3e5bfe1f10d7e5b5ca100c286dc4d3c9ce3856c84532ad12d5d736c084",
+     "name": "TAX REFORM CODE OF 1971 - OMNIBUS AMENDMENTS"
+    },
+    "2024-113": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2024&ActNum=0113.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "f2369a645562c1e09ffd8f726a0bb660e41720a95eb92591d871a9ec0e686dc8",
+     "pdf_bytes": 184653,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2024_113.txt",
+     "text_sha256": "73e7f37aa0e7fb2158262bb114c83a88aaac37126b9af3f9fd05586a65f9352d",
+     "name": "HEALTH AND SAFETY (35 PA.C.S.) - COUNTERTERRORISM PLANNING, PREPAREDNESS AND RESPONSE, CONSTRUCTION AND MAKING REPEALS"
+    },
+    "2025-14": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2025&ActNum=0014.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "d195cf3f5019f3a4ecf6dde2353199d4d127946f561623be3a7f748bb69bc0c7",
+     "pdf_bytes": 156082,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2025_14.txt",
+     "text_sha256": "365c995707c39be52289ba3d143237617f67a85da72d44bc1a7f406b7360bfa9",
+     "name": "ADMINISTRATIVE CODE OF 1929 - OMNIBUS AMENDMENTS AND REPEALS"
+    },
+    "2025-45": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2025&ActNum=0045.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "a06fdb5b794fee31f29204f20c7bf3165f0bb29521a25bbe47696785320a7792",
+     "pdf_bytes": 498912,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2025_45.txt",
+     "text_sha256": "f415116cba30e80be762dbca2536919c07854b2c8ebcb883404f6b5e3ecd6f87",
+     "name": "FISCAL CODE - OMNIBUS AMENDMENTS"
+    },
+    "2026-5": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2026&ActNum=0005.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "b6ce70cf0f2d04e95bdaee391b4d62fc32b6e20c7cc6275ccc6449ad74c39a45",
+     "pdf_bytes": 142414,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2026_5.txt",
+     "text_sha256": "73a3bfc9960f2cccffcfb61627201d44a1206bec7a0a828c28a05c4f3796f676",
+     "name": "PUBLIC SCHOOL CODE OF 1949 AND MUNICIPALITIES (53 PA.C.S.) - POWERS AND DUTIES OF COUNCILS OF TRUSTEES AND AUTOMATIC CERTIFICATION"
+    },
+    "2026-15": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2026&ActNum=0015.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "4bd2cc3b3aa97aa3b08c757e27d61f869d51a6fc2c66863c47c35e980c28e755",
+     "pdf_bytes": 140634,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2026_15.txt",
+     "text_sha256": "8bbfc2f389eb06f1eda6d6ac586a1e42e5a9cf7f3ab721bf008a78811efa1b64",
+     "name": "ADMINISTRATIVE CODE OF 1929 - STATE PLANNING BOARD"
+    },
+    "2026-16": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2026&ActNum=0016.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "279d33f13591d40c0ffbf9b7d7a559114e17c298c991350b1b3376f90ba8fb05",
+     "pdf_bytes": 161749,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2026_16.txt",
+     "text_sha256": "368df9d18cf0d5b2f31b70225e6b54a1375723dc19c8199f5247b03db0f7fcdd",
+     "name": "PENNSYLVANIA CONSTRUCTION CODE ACT - ACCESSIBILITY ADVISORY BOARD, ADOPTION BY REGULATIONS, REVISED OR SUCCESSOR CODES, EDUCATION AND TRAINING PROGRAMS AND ACCESSIBILITY ADVISORY BOARD ADMINISTRATION ACCOUNT"
+    },
+    "2026-18": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2026&ActNum=0018.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "75d088c4cb74e6bf7ea0c85b972b84ee5e2703fa33c5f85b971bc05fa7540809",
+     "pdf_bytes": 140624,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2026_18.txt",
+     "text_sha256": "c7508a1e954f550551c8925e338bc4f4510f27fc8d783052f1f50407bb23ec30",
+     "name": "CRIMES CODE (18 PA.C.S.) AND MUNICIPALITIES (53 PA.C.S.) - CANINE TRAINING STANDARDS FOR POLICE OFFICERS"
+    },
+    "2026-21": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2026&ActNum=0021.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "e2c8f177b91a4f97545d277436becc2a9d7f1402b27448988e29f36204bae60b",
+     "pdf_bytes": 605422,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2026_21.txt",
+     "text_sha256": "3f02d67330890c461cb5bc97324c642135226d1bf86419df77e17d61e0c9e046",
+     "name": "FISCAL CODE - OMNIBUS AMENDMENTS"
+    },
+    "2026-53": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2026&ActNum=0053.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "a3bb7ce1c0bda4e70e657c1bd8379d7aa575ba69e4297b6a9105ba44aab22cc5",
+     "pdf_bytes": 147911,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2026_53.txt",
+     "text_sha256": "a862212c6bf18c963283e802222a05e8b7c90edb1be4bff3ea4636b244283578",
+     "name": "LOCAL TAX ENABLING ACT - OMNIBUS AMENDMENTS"
+    },
+    "2026-58": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2026&ActNum=0058.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "94b905e7b77f257217e652ce5af26f21e39639d634564506a5272f73839f8ad6",
+     "pdf_bytes": 135389,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2026_58.txt",
+     "text_sha256": "380e536c3573c4d59e278b9e85fbf73c7f6c1d48dbc8b4f1e03e4bed0ff3d273",
+     "name": "PENNSYLVANIA MUNICIPALITIES PLANNING CODE - WATER SUPPLY"
+    },
+    "2026-64": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2026&ActNum=0064.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "95b3ce5511318a36dc6a8154ca70f67f89fae669b0e50809494ffa9a90b69217",
+     "pdf_bytes": 136380,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2026_64.txt",
+     "text_sha256": "2dae94191a3a7d17b88bf632641ce0a322d502c65a1be767656828cd1e5b12ac",
+     "name": "LANDLORD AND TENANT ACT OF 1951 - PARKING PROVISIONS IN LEASE"
+    },
+    "2026-85": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2026&ActNum=0085.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "b223cebecbea5a5e91e158163f75880c5439184a36a7c2d5937519771a37b5db",
+     "pdf_bytes": 227231,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2026_85.txt",
+     "text_sha256": "e9d413e0642fcbb9fc1bfef8f4413afc496d41710b0bb18af6085fcede024925",
+     "name": "INSURANCE COMPANY LAW OF 1921 - INPATIENT DETOXIFICATION, NON-HOSPITAL RESIDENTIAL ALCOHOL OR OTHER DRUG SERVICES, OUTPATIENT ALCOHOL OR OTHER DRUG SERVICES, RULES AND REGULATIONS AND EDITORIAL CHANGES"
+    },
+    "2026-95": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2026&ActNum=0095.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "e24e0bedb9000644074ff615a8e09ed99cf9e4a230dc794beec9da217443d156",
+     "pdf_bytes": 140158,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2026_95.txt",
+     "text_sha256": "d15cc36dbda9d18914fd5337a49be96e4507b73bbfddce1b0ac14a25351cada7",
+     "name": "COUNTIES (16 PA.C.S.) AND MUNICIPALITIES (53 PA.C.S.) - FILLING OF VACANCIES, LIMITATION ON MUNICIPAL POWERS AND MANNER OF FILLING VACANCIES IN OFFICE"
+    },
+    "2026-96": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2026&ActNum=0096.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "ccd4133a931fd20308e99a4fedbbbe142f0aeea0f61d0441c6255eedaeabaf24",
+     "pdf_bytes": 142042,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2026_96.txt",
+     "text_sha256": "d63974be5a1582cc9e95bd32f380c5daeab99847c8c5da5e32b4644cb1ef63c0",
+     "name": "MUNICIPALITIES (53 PA.C.S.) - CONDUCT OF REFERENDA AND COURT REVIEW OF TRANSITIONAL PLAN"
+    },
+    "2026-109": {
+     "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2026&ActNum=0109.&SessInd=0",
+     "retrieved": "2026-11-26",
+     "pdf_sha256": "9c51e00716ad170a99ad74b2bcfec5a9d2b7bd92a84583ea2153af3219e08c13",
+     "pdf_bytes": 129454,
+     "raw_text": "data/raw/bills/ledger/PA_ACT_2026_109.txt",
+     "text_sha256": "ffd09bc9a53fd264e94eecb4e9c157b69cdfb7c9e0f0b9bda89f412cfac184f8",
+     "name": "COMMERCIAL AND NONRESIDENTIAL PRODUCTS AND PROPERTY PROTECTION ACT - ENACTMENT"
+    }
+   }
+  },
+  "nh": {
+   "robots": {
+    "host": "gc.nh.gov",
+    "robots_url": "https://gc.nh.gov/robots.txt",
+    "checked_utc": "2026-11-26T18:34:15Z",
+    "verdict": "robots read",
+    "root_allowed": true
+   },
+   "terms_basis": "gc.nh.gov: no terms-of-use page; official statute text and legislative records, public records (pipeline/law/sources.json nh_gc); Crawl-delay 11 s honoured by the guard",
+   "probes": [
+    {
+     "url": "https://gc.nh.gov/bill_status/",
+     "accessed_utc": "2026-11-26T18:34:16Z",
+     "verdict": "refused or error",
+     "reason": "HTTPError: HTTP Error 403: Forbidden"
+    }
+   ],
+   "pages": {
+    "rsa_674": {
+     "url": "https://gc.nh.gov/rsa/html/LXIV/674/674-mrg.htm",
+     "accessed_utc": "2026-11-26T18:34:17Z",
+     "verdict": "read",
+     "bytes": 242610,
+     "sha256": "284b69da9a3eeda16735f0bd2c55dab4179fc532e06a14432ebf4f48184e735b",
+     "source_notes_2015_on": {
+      "674:1": {
+       "heading": "Duties of the Planning Board",
+       "source_note": "1983, 447:1. 1991, 231:12. 2011, 85:3. 2015, 247:2, eff. Sept. 11, 2015. 2025, 141:210, eff. June 30, 2025."
+      },
+      "674:2": {
+       "heading": "Master Plan; Purpose and Description",
+       "source_note": "1983, 447:1. 1986, 167:2. 1988, 270:1. 1989, 339:28; 363:15. 2002, 178:2. 2007, 40:1. 2008, 269:1. 2011, 224:118. 2013, 76:1, eff. Jan. 1, 2014; 189:1, eff. Aug. 31, 2013; 202:1, eff. Sept. 7, 2013. 2024, 266:1, eff. Sept. 24, 2024. 2026, 170:1, eff. Aug. 18, 2026."
+      },
+      "674:3": {
+       "heading": "Master Plan Preparation",
+       "source_note": "1983, 447:1. 2002, 178:3; 229:9. 2003, 319:93. 2004, 257:44, eff. July 1, 2004. 2017, 156:64, eff. July 1, 2017. 2021, 91:198, eff. July 1, 2021."
+      },
+      "674:13": {
+       "heading": "Appeals Where There is a Zoning Ordinance",
+       "source_note": "1983, 447:1. 1995, 43:3, 4, eff. July 2, 1995. 2026, 318:29, 30, eff. July 1, 2026 at 12:01 a.m."
+      },
+      "674:15": {
+       "heading": "Appeals; Public Hearing",
+       "source_note": "1983, 447:1, eff. Jan. 1, 1984. 2026, 318:31, eff. July 1, 2026 at 12:01 a.m. Zoning"
+      },
+      "674:16": {
+       "heading": "Grant of Power",
+       "source_note": "1983, 447:1. 1985, 103:19. 1989, 266:14, 15. 1995, 176:1. 1996, 218:1, eff. Aug. 9, 1996. 2024, 271:2, eff. Sept. 24, 2024; 370:1, eff. Jan. 1, 2025. 2025, 188:1, eff. Sept. 13, 2025; 258:1, eff. Sept. 13, 2025. 2026, 217:1, eff. July 1, 2026; 329:1, eff. Sept. 13, 2026."
+      },
+      "674:16-a": {
+       "heading": "On-site Parking Requirements",
+       "source_note": "2024, 370:13, eff. July 1, 2024."
+      },
+      "674:17": {
+       "heading": "Purposes of Zoning Ordinances",
+       "source_note": "1983, 447:1. 1989, 42:2. 1995, 176:2. 2000, 279:2. 2002, 73:2. 2011, 85:2, eff. July 15, 2011. 2022, 272:72, eff. Aug. 23, 2022."
+      },
+      "674:18-a": {
+       "heading": "Alternative Procedure for Adoption of Zoning Ordinances",
+       "source_note": "2024, 370:12, eff. July 1, 2024."
+      },
+      "674:21": {
+       "heading": "Innovative Land Use Controls",
+       "source_note": "1983, 447:1. 1988, 149:1, 2. 1991, 283:1, 2. 1992, 42:1. 1994, 278:1. 2002, 236:1, 2. 2004, 71:1, 2; 199:2, 3. 2005, 61:1, 2. 2008, 63:1. 2012, 106:1, 2. 2013, 270:5, 6. 2015, 31:1, eff. July 6, 2015. 2016, 6:3, 4, eff. June 1, 2017. 2025, 58:1, eff. Aug. 1, 2025."
+      },
+      "674:21-a": {
+       "heading": "Development Restrictions Enforceable",
+       "source_note": "1988, 149:3. 2002, 236:3, eff. July 16, 2002. Section 674:21-b [RSA 674:21-b effective April 1, 2027.] 674:21-b Prohibition of Certain Municipal Development Restrictions. \u2013 I. Municipalities shall not limit maximum road length so as to impede development, provided that the proposed roadway or extension thereof fully complies with the state fire code. II. Municipalities shall not impose a cap on the number of housing lots on a dead-end road or street unless such cap in compliance with the state fire code and National Fire Protection Association (NFPA) standard 1141, and provided that the propos"
+      },
+      "674:23": {
+       "heading": "Temporary Moratoria and Limitations on Building Permits and the Approval of Subdivisions a",
+       "source_note": "1983, 447:1. 1989, 266:16. 1997, 15:1. 2008, 360:2, eff. July 11, 2008. Commission to Study the Historical Evolution of the New Hampshire Zoning Enabling Act Section 674:23-a [RSA 674:23-a repealed by 2025, 2:3, effective November 1, 2026.] 674:23-a Commission Established. \u2013 There is established a commission to study the historical evolution of New Hampshire's zoning enabling act, currently codified at RSA 674:16. The legislative intent is to study the evolution of the New Hampshire Zoning Enabling Act as it turns 100 this year. The goal is to see how the New Hampshire Zoning Enabling Act has "
+      },
+      "674:27": {
+       "heading": "Commercial Exceptions Under Interim Zoning Ordinance",
+       "source_note": "1983, 447:1, eff. Jan. 1, 1984. 2017, 59:1, eff. Aug. 1, 2017. 2019, 242:3, eff. Oct. 10, 2019."
+      },
+      "674:29": {
+       "heading": "Board of Adjustment and Administrative Provisions Under Interim Zoning Ordinance",
+       "source_note": "1983, 447:1, eff. Jan. 1, 1984. 2026, 318:32, eff. July 1, 2026 at 12:01 a.m."
+      },
+      "674:30": {
+       "heading": "Utility Structures",
+       "source_note": "1983, 447:1. 1986, 147:1. 1987, 152:1. 1998, 124:5. 2006, 294:4, eff. Aug. 14, 2006. 2026, 318:33, 34, eff. July 1, 2026 at 12:01 a.m. Manufactured Housing"
+      },
+      "674:32": {
+       "heading": "Manufactured Housing",
+       "source_note": "1983, 447:1. 1986, 91:2. 1987, 378:1. 1993, 158:1, eff. July 23, 1993. 2024, 23:1, eff. July 19, 2024. Agricultural Uses of Land"
+      },
+      "674:32-a": {
+       "heading": "Presumption",
+       "source_note": "2000, 279:3, eff. July 1, 2001. 2019, 338:5, eff. Sept. 5, 2019."
+      },
+      "674:32-b": {
+       "heading": "Existing Agricultural Uses and Activities",
+       "source_note": "2000, 279:3, eff. July 1, 2001. 2016, 86:1, eff. July 18, 2016; 267:4, eff. June 16, 2016; 267:7, eff. July 18, 2016 at 12:01 a.m. 2018, 56:1, eff. July 15, 2018. 2019, 338:6, eff. Sept. 5, 2019."
+      },
+      "674:32-c": {
+       "heading": "Other General Provisions",
+       "source_note": "2000, 279:3, eff. July 1, 2001. 2019, 338:7, eff. Sept. 5, 2019. 2026, 318:35, eff. July 1, 2026 at 12:01 a.m."
+      },
+      "674:32-d": {
+       "heading": "Agritourism Permitted",
+       "source_note": "2016, 267:5, eff. June 16, 2016. Zoning Board of Adjustment and Building Code Board of Appeals"
+      },
+      "674:33": {
+       "heading": "Powers of Zoning Board of Adjustment",
+       "source_note": "1983, 447:1. 1985, 103:20. 1987, 256:1. 1998, 218:1. 2009, 307:6. 2013, 93:1, 2, eff. Aug. 19, 2013; 267:9, eff. Sept. 22, 2013; 270:3, eff. Sept. 22, 2013. 2018, 75:1, 2, eff. July 24, 2018; 168:1, 2, eff. Aug. 7, 2018; 214:1, eff. Aug. 7, 2018. 2022, 272:74, eff. Aug. 23, 2022."
+      },
+      "674:33-a": {
+       "heading": "Equitable Waiver of Dimensional Requirement",
+       "source_note": "1996, 226:4, eff. Jan. 1, 1997. Section 674:34 Repealed by 2026, 318:64, IV, eff. July 1, 2026. For derivation information, see the Historical and Statutory Notes. 674:34 Repealed by 2026, 318:64, IV, eff. July 1, 2026 at 12:01 a.m. \u2013 Regulation of Subdivision of Land"
+      },
+      "674:36": {
+       "heading": "Subdivision Regulations",
+       "source_note": "1983, 447:1. 1986, 200:2. 1988, 3:1. 2002, 73:3; 236:4. 2004, 71:4; 199:4. 2009, 292:1. 2011, 203:1. 2013, 76:2, eff. Jan. 1, 2014; 207:1, eff. Sept. 8, 2013. 2023, 208:1, eff. Oct. 3, 2023."
+      },
+      "674:39": {
+       "heading": "Seven-Year Exemption",
+       "source_note": "1983, 447:1. 1989, 266:17, 18. 1991, 331:1, 2. 1995, 43:5; 291:7, 8. 2004, 199:1. 2009, 93:1. 2011, 215:1, eff. June 27, 2011. 2025, 186:1, eff. July 1, 2025."
+      },
+      "674:39-a": {
+       "heading": "Voluntary Merger",
+       "source_note": "1995, 291:9. 2010, 345:1, eff. Sept. 18, 2010. 2016, 327:1, eff. Aug. 23, 2016. Section 674:39-aa 674:39-aa Restoration of Involuntarily Merged Lots. \u2013 I. In this section: (a) \"Involuntary merger\" and \"involuntarily merged\" mean lots merged by municipal action for zoning, assessing, or taxation purposes without the consent of the owner. (b) \"Owner\" means the person or entity that holds legal title to the lots in question, even if such person or entity did not hold legal title at the time of the involuntary merger. (c) \"Voluntary merger\" and \"voluntarily merged\" mean a merger under RSA 674:39-a"
+      },
+      "674:41": {
+       "heading": "Erection of Buildings on Streets; Appeals",
+       "source_note": "1983, 447:1. 1988, 131:2, 3. 1989, 266:20. 1995, 291:10. 1998, 344:6. 2002, 270:1, 5. 2004, 154:1, 2. 2005, 226:1, 2, eff. Sept. 3, 2005. 2025, 175:1, eff. Sept. 13, 2025; 256:1, eff. July 1, 2026. 2026, 318:36, 37, eff. July 1, 2026 at 12:01 a.m."
+      },
+      "674:43": {
+       "heading": "Power to Review Site Plans",
+       "source_note": "1983, 447:1. 1987, 256:2. 1988, 9:1. 1995, 303:3. 2005, 33:1. 2013, 267:10, eff. Sept. 22, 2013. 2025, 141:213, eff. June 30, 2025."
+      },
+      "674:50": {
+       "heading": "Remedies for Violations",
+       "source_note": "1983, 447:1, eff. Jan. 1, 1984. Building Codes Section 674:51 Repealed by 2025, 276:13, II, eff. July 1, 2026. For derivation information, see the Historical and Statutory Notes. 674:51 Repealed by 2025, 276:13, II, eff. July 1, 2026. \u2013"
+      },
+      "674:54": {
+       "heading": "Governmental Land Uses",
+       "source_note": "1996, 262:1. 1998, 281:2. 2007, 29:1, eff. May 14, 2007; 361:32, eff. July 17, 2007. 2026, 118:2, eff. Aug. 4, 2026. Wetlands"
+      },
+      "674:60": {
+       "heading": "Procedure",
+       "source_note": "2008, 299:2. 2010, 150:1, eff. June 14, 2010. 2026, 318:38, eff. July 1, 2026 at 12:01 a.m."
+      },
+      "674:63": {
+       "heading": "Municipal Regulations of Small Wind Energy Systems",
+       "source_note": "2008, 357:1, eff. July 11, 2009. 2018, 2:1, eff. Mar. 27, 2018/ 2026, 318:39, eff. July 1, 2026 at 12:01 a.m."
+      },
+      "674:66": {
+       "heading": "Abutter and Regional Notification",
+       "source_note": "2008, 357:1, eff. July 11, 2009. 2017, 59:2, eff. Aug. 1, 2017. 2019, 242:3, eff. Oct. 10, 2019. 2026, 318:40, eff. July 1, 2026 at 12:01 a.m. Traditional Commercial and Recreational Fishing Protection Act"
+      },
+      "674:67": {
+       "heading": "Definitions",
+       "source_note": "2015, 236:2, eff. Sept. 11, 2015."
+      },
+      "674:68": {
+       "heading": "Protection of Commercial and Recreational Fishing Operations",
+       "source_note": "2015, 236:2, eff. Sept. 11, 2015."
+      },
+      "674:69": {
+       "heading": "Local Ordinances Prohibited",
+       "source_note": "2015, 236:2, eff. Sept. 11, 2015."
+      },
+      "674:70": {
+       "heading": "Construction of Subdivision",
+       "source_note": "2015, 236:2, eff. Sept. 11, 2015. Accessory Dwelling Units"
+      },
+      "674:71": {
+       "heading": "Definitions",
+       "source_note": "2016, 6:2, eff. June 1, 2017. 2025, 197:1, eff. July 1, 2025. 2026, 210:1, eff. Aug. 31, 2026."
+      },
+      "674:72": {
+       "heading": "Accessory Dwelling Units",
+       "source_note": "2016, 6:2, eff. June 1, 2017. 2017, 89:1, eff. June 5, 2017; 238:4, eff. Sept. 16, 2017. 2025, 197:2, eff. July 1, 2025. 2026, 210:2, eff. Aug. 31, 2026."
+      },
+      "674:73": {
+       "heading": "Detached Accessory Dwelling Units",
+       "source_note": "2016, 6:2, eff. June 1, 2017. 2025, 197:3, eff. July 1, 2025. Protection of Pre-existing, Non-conforming Use Status for Summer Camps"
+      },
+      "674:74": {
+       "heading": "Protection of Pre-existing, Non-conforming Use Status for Summer Camps",
+       "source_note": "2021, 121:6, eff. July 9, 2021. Advance Pipeline Notification"
+      },
+      "674:75": {
+       "heading": "Advance Pipeline Notification",
+       "source_note": "2022, 75:2, eff. Jan. 1, 2023. Religious Use of Land and Structures"
+      },
+      "674:76": {
+       "heading": "Religious Use of Land and Structures",
+       "source_note": "2022, 291:1, eff. July 1, 2022. Maximum Capacity and Height Potential for New Construction"
+      },
+      "674:77": {
+       "heading": "Definitions",
+       "source_note": "2025, 301:1, eff. Sept. 30, 2025."
+      },
+      "674:78": {
+       "heading": "Amendment to Zoning Regulations",
+       "source_note": "2025, 301:1, eff. Sept. 30, 2025. Multi-Family Residential Development on Commercially Zoned Land"
+      },
+      "674:79": {
+       "heading": "Definitions",
+       "source_note": "2025, 201:1, eff. July 1, 2026."
+      },
+      "674:80": {
+       "heading": "Amendment to Zoning Regulations",
+       "source_note": "2025, 201:1, eff. July 1, 2026. 2026, 319:1, eff. July 1, 2026 at 12:01 a.m.; 329:6, eff. Sept. 13, 2026. Child Care Centers"
+      },
+      "674:81": {
+       "heading": "Child Care Centers",
+       "source_note": "2026, 217:2, eff. July 1, 2026. Innovative Housing Structures Section 674:82 [RSA 674:82 effective Sept. 13, 2026.] 674:82 Definitions. \u2013 As used in this subdivision: I. \"Dwelling site\" means the property where the innovative housing structure is or will be located when used as a dwelling unit. II. \"Innovative housing structure\" or \"IHS\" means a unique single residential unit such as a tiny house, tiny house on wheels, or a yurt. III. \"Off-site construction\" means, for the purposes of this subdivision, any tiny house of closed construction, which is made or assembled in manufacturing facilitie"
+      }
+     }
+    },
+    "rsa_155a_2": {
+     "url": "https://gc.nh.gov/rsa/html/XII/155-A/155-A-2.htm",
+     "accessed_utc": "2026-11-26T18:34:29Z",
+     "verdict": "read",
+     "bytes": 9900,
+     "sha256": "82cbd43a683a5fcffac8e675f71761a8b7a2ab7dc7c92f22f8d00f1e5ce95628"
+    },
+    "chaptered_2026": {
+     "url": "https://gc.nh.gov/bill_status/misc/chaptered_final_version.aspx",
+     "accessed_utc": "2026-11-26T18:34:40Z",
+     "verdict": "read",
+     "bytes": 258479,
+     "sha256": "ac1374922c2d02f1cdc1d2d8e1af9bbdc2dfb64044b6e0fedec24ed56f584311",
+     "year": 2026,
+     "chapters": 344,
+     "screened": [
+      {
+       "chapter": 14,
+       "bill": "SB0027",
+       "id": 982,
+       "title": "relative to dwellings over water."
+      },
+      {
+       "chapter": 17,
+       "bill": "SB0094",
+       "id": 1063,
+       "title": "(New Title) repealing municipal amendments to technical requirements of the state building code in certain circumstances."
+      },
+      {
+       "chapter": 33,
+       "bill": "HB1246",
+       "id": 1946,
+       "title": "relative to planning board members serving on other local boards."
+      },
+      {
+       "chapter": 49,
+       "bill": "HB1159",
+       "id": 1843,
+       "title": "relative to updating the state building code."
+      },
+      {
+       "chapter": 118,
+       "bill": "HB1093",
+       "id": 1875,
+       "title": "(New Title) relative to public charter schools and governmental land use exemptions."
+      },
+      {
+       "chapter": 120,
+       "bill": "HB1192",
+       "id": 1686,
+       "title": "exempting certain household pharmaceutical wastes from the definition of hazardous waste."
+      },
+      {
+       "chapter": 207,
+       "bill": "HB1021",
+       "id": 1542,
+       "title": "amending the date to provide written notice to a municipality of a taxpayer's election to be assessed under the low-income housing tax credit program."
+      },
+      {
+       "chapter": 210,
+       "bill": "HB1079",
+       "id": 1800,
+       "title": "allowing accessory dwelling units to be built within or attached to certain non-conforming structures."
+      },
+      {
+       "chapter": 217,
+       "bill": "HB1195",
+       "id": 1963,
+       "title": "relative to municipal zoning requirements for child day care providers."
+      },
+      {
+       "chapter": 225,
+       "bill": "HB1332",
+       "id": 2128,
+       "title": "(New Title) relative to the authorized display of flags on state house grounds."
+      },
+      {
+       "chapter": 241,
+       "bill": "HB1765",
+       "id": 1712,
+       "title": "(New Title) enabling wine and beverage manufacturers to offer tastings of and sell products of certain New Hampshire wine and beverage manufacturers and relative to defacing of controlled products."
+      },
+      {
+       "chapter": 255,
+       "bill": "SB0490",
+       "id": 1244,
+       "title": "establishing a task force to assess the development of housing at Great Bay community college and authorizing the college the right to use vacant property for the purpose of developing housing."
+      },
+      {
+       "chapter": 319,
+       "bill": "HB1010",
+       "id": 1505,
+       "title": "(New Title) relative to multi-family residential development on commercially zoned land."
+      },
+      {
+       "chapter": 320,
+       "bill": "HB1042",
+       "id": 2378,
+       "title": "(Second New Title) relative to the cap on outstanding obligations for which the housing finance authority is allowed."
+      },
+      {
+       "chapter": 329,
+       "bill": "HB1588",
+       "id": 2446,
+       "title": "(Second New Title) relative to the regulation of accessory parking for vehicles by local legislative bodies and multifamily housing within commercial districts by municipalities; establishing special assessment districts; and relative to expanding the housing infrastructure municipal grant program and making an appropriation therefor."
+      },
+      {
+       "chapter": 330,
+       "bill": "HB1681",
+       "id": 2322,
+       "title": "relative to the definition, inspection, and local approval of tiny houses and yurts as innovative housing structures."
+      },
+      {
+       "chapter": 332,
+       "bill": "HB1738",
+       "id": 1849,
+       "title": "(Second New Title) relative to ratepayer benefits from the regional greenhouse gas initiative and relative to energy procurement and nuclear regulatory duties."
+      },
+      {
+       "chapter": 344,
+       "bill": "SB0468",
+       "id": 1443,
+       "title": "relative to enabling alternative treatment centers to operate a greenhouse cultivation location."
+      }
+     ],
+     "status_pages": {
+      "SB0027": {
+       "url": "https://gc.nh.gov/bill_status/billinfo.aspx?id=982",
+       "accessed_utc": "2026-11-26T18:34:52Z",
+       "verdict": "read",
+       "bytes": 55861,
+       "sha256": "361163fe835c6d12bf554a2fdd22161081d290bb22ba2f2e5803e40a59768d17",
+       "fields": {
+        "general_status": "SIGNED BY GOVERNOR",
+        "chapter": "14",
+        "signed": null,
+        "effective": "05/26/2026"
+       }
+      },
+      "SB0094": {
+       "url": "https://gc.nh.gov/bill_status/billinfo.aspx?id=1063",
+       "accessed_utc": "2026-11-26T18:35:03Z",
+       "verdict": "read",
+       "bytes": 52056,
+       "sha256": "1ae1cdf0c0d71bc4e1f84bdf2086f771f6c4e62347100fc39554c6a4411d2429",
+       "fields": {
+        "general_status": "SIGNED BY GOVERNOR",
+        "chapter": "17",
+        "signed": null,
+        "effective": "07/01/2026"
+       }
+      },
+      "HB1246": {
+       "url": "https://gc.nh.gov/bill_status/billinfo.aspx?id=1946",
+       "accessed_utc": "2026-11-26T18:35:14Z",
+       "verdict": "read",
+       "bytes": 46409,
+       "sha256": "06c77825de9ff05a9317e146a78500402a6af90045da7884b26a995b1b522522",
+       "fields": {
+        "general_status": "SIGNED BY GOVERNOR",
+        "chapter": "33",
+        "signed": "04/22/2026",
+        "effective": null
+       }
+      },
+      "HB1159": {
+       "url": "https://gc.nh.gov/bill_status/billinfo.aspx?id=1843",
+       "accessed_utc": "2026-11-26T18:35:25Z",
+       "verdict": "read",
+       "bytes": 50781,
+       "sha256": "17a8447884abea6df03de54db960850344262b649046e6cc7edd54e46be89839",
+       "fields": {
+        "general_status": "SIGNED BY GOVERNOR",
+        "chapter": "49",
+        "signed": "05/08/2026",
+        "effective": null
+       }
+      },
+      "HB1093": {
+       "url": "https://gc.nh.gov/bill_status/billinfo.aspx?id=1875",
+       "accessed_utc": "2026-11-26T18:35:36Z",
+       "verdict": "read",
+       "bytes": 56127,
+       "sha256": "cf808c96acc8ddcb8fa7fa4c69acbef53cac6ea0feffdda71e9fcd9c6ad786e1",
+       "fields": {
+        "general_status": "SIGNED BY GOVERNOR",
+        "chapter": "118",
+        "signed": "06/05/2026",
+        "effective": null
+       }
+      },
+      "HB1192": {
+       "url": "https://gc.nh.gov/bill_status/billinfo.aspx?id=1686",
+       "accessed_utc": "2026-11-26T18:35:48Z",
+       "verdict": "read",
+       "bytes": 46328,
+       "sha256": "89b9d84597bd67d2fc0743821872e6acef0ad00b467f0299aa3248bb4c4600ef",
+       "fields": {
+        "general_status": "SIGNED BY GOVERNOR",
+        "chapter": "120",
+        "signed": "06/05/2026",
+        "effective": null
+       }
+      },
+      "HB1021": {
+       "url": "https://gc.nh.gov/bill_status/billinfo.aspx?id=1542",
+       "accessed_utc": "2026-11-26T18:35:58Z",
+       "verdict": "read",
+       "bytes": 50549,
+       "sha256": "acdd35f4eb937b6e1f6abebc4b3179148db86dca153463c3dbf8861072484459",
+       "fields": {
+        "general_status": "SIGNED BY GOVERNOR",
+        "chapter": "207",
+        "signed": "07/02/2026",
+        "effective": null
+       }
+      },
+      "HB1079": {
+       "url": "https://gc.nh.gov/bill_status/billinfo.aspx?id=1800",
+       "accessed_utc": "2026-11-26T18:36:09Z",
+       "verdict": "read",
+       "bytes": 54244,
+       "sha256": "6e57e8c256c020047e2a8c2dad67585eaef877ffe3426187f3f6e7f46f647834",
+       "fields": {
+        "general_status": "SIGNED BY GOVERNOR",
+        "chapter": "210",
+        "signed": "07/02/2026",
+        "effective": null
+       }
+      },
+      "HB1195": {
+       "url": "https://gc.nh.gov/bill_status/billinfo.aspx?id=1963",
+       "accessed_utc": "2026-11-26T18:36:20Z",
+       "verdict": "read",
+       "bytes": 57388,
+       "sha256": "e8820e92550e50e0f63e6ce550e224dd0b5f64764b22b12960b5ae4334e8cbb8",
+       "fields": {
+        "general_status": "SIGNED BY GOVERNOR",
+        "chapter": "217",
+        "signed": "07/02/2026",
+        "effective": null
+       }
+      },
+      "HB1332": {
+       "url": "https://gc.nh.gov/bill_status/billinfo.aspx?id=2128",
+       "accessed_utc": "2026-11-26T18:36:31Z",
+       "verdict": "read",
+       "bytes": 58880,
+       "sha256": "86ada21cb65d2edc48cd65657c0de3cf9293ae8f11b8c0e4b1ecd510fb1c5a4d",
+       "fields": {
+        "general_status": "SIGNED BY GOVERNOR",
+        "chapter": "225",
+        "signed": "07/02/2026",
+        "effective": null
+       }
+      },
+      "HB1765": {
+       "url": "https://gc.nh.gov/bill_status/billinfo.aspx?id=1712",
+       "accessed_utc": "2026-11-26T18:36:42Z",
+       "verdict": "read",
+       "bytes": 53704,
+       "sha256": "66f16e946f7032e744b2d88ba5bd83c0bc697c7fe83cd934e0e1dbd95408f81c",
+       "fields": {
+        "general_status": "SIGNED BY GOVERNOR",
+        "chapter": "241",
+        "signed": "07/02/2026",
+        "effective": null
+       }
+      },
+      "SB0490": {
+       "url": "https://gc.nh.gov/bill_status/billinfo.aspx?id=1244",
+       "accessed_utc": "2026-11-26T18:36:53Z",
+       "verdict": "read",
+       "bytes": 61592,
+       "sha256": "4e12c2f4ed3dcf8f43115c3c451ed85e02fca6442810d8b8beeebf8d85a86156",
+       "fields": {
+        "general_status": "SIGNED BY GOVERNOR",
+        "chapter": "255",
+        "signed": null,
+        "effective": "07/01/2029"
+       }
+      },
+      "HB1010": {
+       "url": "https://gc.nh.gov/bill_status/billinfo.aspx?id=1505",
+       "accessed_utc": "2026-11-26T18:37:04Z",
+       "verdict": "read",
+       "bytes": 68551,
+       "sha256": "8b1e09052ba87246d27ca7b8d8f283d9ecaa1370389a0546b3186a6cce700dc3",
+       "fields": {
+        "general_status": "SIGNED BY GOVERNOR",
+        "chapter": "319",
+        "signed": "07/15/2026",
+        "effective": null
+       }
+      },
+      "HB1042": {
+       "url": "https://gc.nh.gov/bill_status/billinfo.aspx?id=2378",
+       "accessed_utc": "2026-11-26T18:37:15Z",
+       "verdict": "read",
+       "bytes": 68055,
+       "sha256": "895d8942821c0e3b92e166a2606f3234fa2592c0a8b1148c1c89bc775fe2f727",
+       "fields": {
+        "general_status": "SIGNED BY GOVERNOR",
+        "chapter": "320",
+        "signed": "07/15/2026",
+        "effective": null
+       }
+      },
+      "HB1588": {
+       "url": "https://gc.nh.gov/bill_status/billinfo.aspx?id=2446",
+       "accessed_utc": "2026-11-26T18:37:26Z",
+       "verdict": "read",
+       "bytes": 61238,
+       "sha256": "7994e4371b6f09eae3430e3e5f69ba6ca7ef8faec0b0e8a65a046f66db032d2b",
+       "fields": {
+        "general_status": "SIGNED BY GOVERNOR",
+        "chapter": "329",
+        "signed": "07/15/2026",
+        "effective": null
+       }
+      },
+      "HB1681": {
+       "url": "https://gc.nh.gov/bill_status/billinfo.aspx?id=2322",
+       "accessed_utc": "2026-11-26T18:37:37Z",
+       "verdict": "read",
+       "bytes": 59557,
+       "sha256": "cf43cf639aafc7a8f5ed82220ee60a7b288618cdf9f5fad6de58f26d2ec72c85",
+       "fields": {
+        "general_status": "SIGNED BY GOVERNOR",
+        "chapter": "330",
+        "signed": "07/15/2026",
+        "effective": null
+       }
+      },
+      "HB1738": {
+       "url": "https://gc.nh.gov/bill_status/billinfo.aspx?id=1849",
+       "accessed_utc": "2026-11-26T18:37:48Z",
+       "verdict": "read",
+       "bytes": 66147,
+       "sha256": "4e7fdf3011a75d61375f745ba98c1fbedbfc9aff39dc511f5db88e37499ccd67",
+       "fields": {
+        "general_status": "SIGNED BY GOVERNOR",
+        "chapter": "332",
+        "signed": "07/15/2026",
+        "effective": null
+       }
+      },
+      "SB0468": {
+       "url": "https://gc.nh.gov/bill_status/billinfo.aspx?id=1443",
+       "accessed_utc": "2026-11-26T18:37:59Z",
+       "verdict": "read",
+       "bytes": 53026,
+       "sha256": "b79824dd4269095072c2dc5755f833e4bed2c1c8aaccbae8537161b60adad923",
+       "fields": {
+        "general_status": "LAW WITHOUT SIGNATURE",
+        "chapter": "344",
+        "signed": null,
+        "effective": "08/19/2026"
+       }
+      }
+     }
+    }
+   },
+   "texts": {
+    "674:16": {
+     "url": "https://gc.nh.gov/rsa/html/LXIV/674/674-mrg.htm",
+     "retrieved": "2026-11-26",
+     "page_sha256": "284b69da9a3eeda16735f0bd2c55dab4179fc532e06a14432ebf4f48184e735b",
+     "text_path": "bills/sources/NH_RSA_674_16.txt",
+     "text_sha256": "8ce45ca218761aef93f571a7a09ae8988fea4fff109834e12472bd8b14a2c2af",
+     "extraction": "visible text of the chapter page; one line per paragraph, page 1"
+    },
+    "674:16-a": {
+     "url": "https://gc.nh.gov/rsa/html/LXIV/674/674-mrg.htm",
+     "retrieved": "2026-11-26",
+     "page_sha256": "284b69da9a3eeda16735f0bd2c55dab4179fc532e06a14432ebf4f48184e735b",
+     "text_path": "bills/sources/NH_RSA_674_16-a.txt",
+     "text_sha256": "ca110461614ac865b1a38d6d25ab654496e5b221e88d1ee8f03cf18b002bc8f0",
+     "extraction": "visible text of the chapter page; one line per paragraph, page 1"
+    },
+    "674:21": {
+     "url": "https://gc.nh.gov/rsa/html/LXIV/674/674-mrg.htm",
+     "retrieved": "2026-11-26",
+     "page_sha256": "284b69da9a3eeda16735f0bd2c55dab4179fc532e06a14432ebf4f48184e735b",
+     "text_path": "bills/sources/NH_RSA_674_21.txt",
+     "text_sha256": "9836c3a56b3059b2a6b5e4d6ece1af4888a9b2bfdc18056722e4495600f7663d",
+     "extraction": "visible text of the chapter page; one line per paragraph, page 1"
+    },
+    "674:32": {
+     "url": "https://gc.nh.gov/rsa/html/LXIV/674/674-mrg.htm",
+     "retrieved": "2026-11-26",
+     "page_sha256": "284b69da9a3eeda16735f0bd2c55dab4179fc532e06a14432ebf4f48184e735b",
+     "text_path": "bills/sources/NH_RSA_674_32.txt",
+     "text_sha256": "0dbaa3b31038d8315f1a20e32fa74606642e6b0e96a519f01c8eb8d58d8a96a8",
+     "extraction": "visible text of the chapter page; one line per paragraph, page 1"
+    },
+    "674:36": {
+     "url": "https://gc.nh.gov/rsa/html/LXIV/674/674-mrg.htm",
+     "retrieved": "2026-11-26",
+     "page_sha256": "284b69da9a3eeda16735f0bd2c55dab4179fc532e06a14432ebf4f48184e735b",
+     "text_path": "bills/sources/NH_RSA_674_36.txt",
+     "text_sha256": "64db728fd971908823b726979132e6fb8eceda908147305c912459c8516b2008",
+     "extraction": "visible text of the chapter page; one line per paragraph, page 1"
+    },
+    "674:71": {
+     "url": "https://gc.nh.gov/rsa/html/LXIV/674/674-mrg.htm",
+     "retrieved": "2026-11-26",
+     "page_sha256": "284b69da9a3eeda16735f0bd2c55dab4179fc532e06a14432ebf4f48184e735b",
+     "text_path": "bills/sources/NH_RSA_674_71.txt",
+     "text_sha256": "1c52ed1af35b90e8ca8543fceaeafa532f8e74fd18c83bcd7337d36ed67ebdd7",
+     "extraction": "visible text of the chapter page; one line per paragraph, page 1"
+    },
+    "674:72": {
+     "url": "https://gc.nh.gov/rsa/html/LXIV/674/674-mrg.htm",
+     "retrieved": "2026-11-26",
+     "page_sha256": "284b69da9a3eeda16735f0bd2c55dab4179fc532e06a14432ebf4f48184e735b",
+     "text_path": "bills/sources/NH_RSA_674_72.txt",
+     "text_sha256": "2355e150894aca4ef54255d9baa5b143c0cc63b59110f5ccc62f099bbcc794d4",
+     "extraction": "visible text of the chapter page; one line per paragraph, page 1"
+    },
+    "674:73": {
+     "url": "https://gc.nh.gov/rsa/html/LXIV/674/674-mrg.htm",
+     "retrieved": "2026-11-26",
+     "page_sha256": "284b69da9a3eeda16735f0bd2c55dab4179fc532e06a14432ebf4f48184e735b",
+     "text_path": "bills/sources/NH_RSA_674_73.txt",
+     "text_sha256": "3198598c3dbd8312ca06d9ed409405614130e9dc234ccea96c2376a72cdc3aec",
+     "extraction": "visible text of the chapter page; one line per paragraph, page 1"
+    },
+    "674:77": {
+     "url": "https://gc.nh.gov/rsa/html/LXIV/674/674-mrg.htm",
+     "retrieved": "2026-11-26",
+     "page_sha256": "284b69da9a3eeda16735f0bd2c55dab4179fc532e06a14432ebf4f48184e735b",
+     "text_path": "bills/sources/NH_RSA_674_77.txt",
+     "text_sha256": "96c3f865245f53d3b1e5852556c2699f36ce4a89f074bbf12960f04dd1472f01",
+     "extraction": "visible text of the chapter page; one line per paragraph, page 1"
+    },
+    "674:78": {
+     "url": "https://gc.nh.gov/rsa/html/LXIV/674/674-mrg.htm",
+     "retrieved": "2026-11-26",
+     "page_sha256": "284b69da9a3eeda16735f0bd2c55dab4179fc532e06a14432ebf4f48184e735b",
+     "text_path": "bills/sources/NH_RSA_674_78.txt",
+     "text_sha256": "9aabda99de153ce5ff87012f69d5185b837ace7f58c5fb3c352613f43f4dde11",
+     "extraction": "visible text of the chapter page; one line per paragraph, page 1"
+    },
+    "674:79": {
+     "url": "https://gc.nh.gov/rsa/html/LXIV/674/674-mrg.htm",
+     "retrieved": "2026-11-26",
+     "page_sha256": "284b69da9a3eeda16735f0bd2c55dab4179fc532e06a14432ebf4f48184e735b",
+     "text_path": "bills/sources/NH_RSA_674_79.txt",
+     "text_sha256": "ad21be264b0f695dbd24b166ad93e368fc3416637501beb54d2387efc6fb416d",
+     "extraction": "visible text of the chapter page; one line per paragraph, page 1"
+    },
+    "674:80": {
+     "url": "https://gc.nh.gov/rsa/html/LXIV/674/674-mrg.htm",
+     "retrieved": "2026-11-26",
+     "page_sha256": "284b69da9a3eeda16735f0bd2c55dab4179fc532e06a14432ebf4f48184e735b",
+     "text_path": "bills/sources/NH_RSA_674_80.txt",
+     "text_sha256": "1c479a04fadb1b3cdffe82416b5178240ea3be04c679645dedae62aec55a2b29",
+     "extraction": "visible text of the chapter page; one line per paragraph, page 1"
+    },
+    "155-A:2": {
+     "url": "https://gc.nh.gov/rsa/html/XII/155-A/155-A-2.htm",
+     "retrieved": "2026-11-26",
+     "page_sha256": "82cbd43a683a5fcffac8e675f71761a8b7a2ab7dc7c92f22f8d00f1e5ce95628",
+     "text_path": "bills/sources/NH_RSA_155-A_2.txt",
+     "text_sha256": "46a509622d928daa850c1d7bbe8a20ee68df922fdb522c49105ee377ca10ba9e",
+     "extraction": "visible text of the section page; one line per paragraph, page 1"
+    }
+   }
+  }
+ }
+}

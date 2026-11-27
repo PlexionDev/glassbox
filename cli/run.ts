@@ -138,6 +138,12 @@ import {
   type Draws,
   tracing,
   validateAssumptions,
+  assertLedgerLaws,
+  ledgerStamp,
+  overLaw,
+  remainingLine,
+  withLawLines,
+  type LedgerLaw,
   type AssumptionFile,
   type AduCurrentLaw,
   type LocalAduLaw,
@@ -305,6 +311,10 @@ const { values } = parseArgs({ options: {
   // folder (cli/bill-package.ts), so bills from separate runs can be combined on one lot ledger. Reading only: it is not
   // in the run ID, the reproduce command or the sensitivity key, and no figure in the run file changes. Needs --economy.
   "ledger-dump": { type: "string" },
+  // D-439 (model version 6, E-198): the state's law ledger (bills/ledger/<abbr>.json) inside the current-law path.
+  // "ledger" (the default) adds each applied law's remaining ramp through its lever; "none" is the trend alone.
+  // Never applied as of a past date or for one place (retrocasts and place runs keep the trend alone).
+  "baseline-laws": { type: "string" },
   // D-275 (A3): a fresh case whose as-of California ADU table is truncated_current (D-255) runs without the ADU
   // component (cli/fresh-no-adu.ts); stamped in the run's provenance and part of the run ID.
   "fresh-without-adu": { type: "boolean", default: false },
@@ -455,6 +465,24 @@ const { values } = parseArgs({ options: {
   "opt-out-seed": { type: "string" },
 } });
 const stateFips = values.state!.padStart(2, "0");
+// D-439: the state's ledger laws (bills/ledger, built by bills/law_ledger.py from official records). A scenario flag that
+// names the same lever setting as an applied law is refused: that setting is already current law in this state.
+const LAW_MODE = values["baseline-laws"] ?? "ledger";
+if (!["ledger", "none"].includes(LAW_MODE)) throw new Error(`--baseline-laws ${LAW_MODE}: ledger or none`);
+const LEDGER_REGISTER = JSON.parse(readFileSync("bills/ledger/benchmark_register.json", "utf8")) as { states: Record<string, { fips: string; ledger: string | null }> };
+const LEDGER_PATH = Object.values(LEDGER_REGISTER.states).find((s) => s.fips === stateFips)?.ledger ?? null;
+// Fixture data (the committed offline samples, provenance mode "fixtures") hold none of the ledger levers' inputs, so a
+// fixture run is the trend alone, as stated in its command; live data runs carry the ledger.
+const FIXTURE_DATA = (() => { try { return (JSON.parse(readFileSync(`${values["data-dir"]}/provenance.json`, "utf8")) as { mode?: string }).mode === "fixtures"; } catch { return false; } })();
+const LAWS_ON = LAW_MODE === "ledger" && !values["as-of"] && !values.place && !values.sobol && !FIXTURE_DATA && LEDGER_PATH !== null;
+const LEDGER_TEXT = LAWS_ON ? readFileSync(LEDGER_PATH!, "utf8") : "";
+const LEDGER_DOC = LAWS_ON ? JSON.parse(LEDGER_TEXT) as { laws: (LedgerLaw & { reach: string; mandate: string })[]; rule: { text: string; start_years: number[] } } : undefined;
+const LEDGER_LAWS: LedgerLaw[] = (LEDGER_DOC?.laws ?? []).filter((l) => l.treatment === "applied");
+assertLedgerLaws(LEDGER_LAWS);
+const lawVariant = (flag: string) => LEDGER_LAWS.find((l) => l.lever_flag.flag === flag)?.lever_flag.value;
+for (const l of LEDGER_LAWS) if ((values as Record<string, unknown>)[l.lever_flag.flag] === l.lever_flag.value)
+  throw new Error(`--${l.lever_flag.flag} ${l.lever_flag.value}: already current law in this state's baseline (${l.law}; bills/ledger). Run without the flag (its part is in baseline_laws), or with --baseline-laws none for the trend alone`);
+if (values["single-stair"] !== undefined && lawVariant("single-stair")) throw new Error("--single-stair: this state's baseline already applies a single-stair law; a second variant on the same lever is not supported (use --baseline-laws none)");
 // D-387: an explicit official F5 lever setting is the run without the flag (same figures, same run ID, same panel key).
 // Numeric settings compare as numbers (0.0, 3.0, 0.80 are official); the hearing odds, review premium and district
 // share at their defaults are the run without the flag too.
@@ -1066,7 +1094,7 @@ async function main(): Promise<void> {
   const pins = [...pinsAll];
   // P1 lever 1 (E-078): its own parameter file, loaded only with the flag, so no other run sees it.
   const CBR = values["commercial-by-right"] as CommercialVariant | undefined;
-  const cbrFile = CBR ? (() => {
+  const cbrFile = CBR || lawVariant("commercial-by-right") ? (() => {
     const f = parseYaml(readFileSync(CBR_PARAMS, "utf8")) as AssumptionFile;
     const errors = validateAssumptions(f, CBR_PARAMS);
     if (errors.length) throw new Error(errors.join("\n"));
@@ -1074,7 +1102,7 @@ async function main(): Promise<void> {
   })() : undefined;
   // P1 lever 2 (E-079): the same pattern.
   const LSC = values["lot-size-cap"] as LotSizeCapVariant | undefined;
-  const lscFile = LSC ? (() => {
+  const lscFile = LSC || lawVariant("lot-size-cap") ? (() => {
     const f = parseYaml(readFileSync(LSC_PARAMS, "utf8")) as AssumptionFile;
     const errors = validateAssumptions(f, LSC_PARAMS);
     if (errors.length) throw new Error(errors.join("\n"));
@@ -1084,7 +1112,7 @@ async function main(): Promise<void> {
   const ACL = values["approval-clock"] as ApprovalClockVariant | undefined;
   const ADU_ALL = values["adu-headline"] === "all_types";
   if (values["adu-headline"] && !ADU_ALL) throw new Error(`--adu-headline ${values["adu-headline"]}: the only value is all_types`);
-  const aclFile = ACL ? (() => {
+  const aclFile = ACL || lawVariant("approval-clock") ? (() => {
     const f = parseYaml(readFileSync(ACL_PARAMS, "utf8")) as AssumptionFile;
     const errors = validateAssumptions(f, ACL_PARAMS);
     if (errors.length) throw new Error(errors.join("\n"));
@@ -1092,7 +1120,7 @@ async function main(): Promise<void> {
   })() : undefined;
   // P1 lever 4 (E-086): the same pattern.
   const SST = values["single-stair"] as SingleStairVariant | undefined;
-  const sstFile = SST ? (() => {
+  const sstFile = SST || lawVariant("single-stair") ? (() => {
     const f = parseYaml(readFileSync(SST_PARAMS, "utf8")) as AssumptionFile;
     const errors = validateAssumptions(f, SST_PARAMS);
     if (errors.length) throw new Error(errors.join("\n"));
@@ -1399,7 +1427,7 @@ async function main(): Promise<void> {
     const up = SLK ? 1 + SLK.uplift : undefined;
     return applyConditions(raw, mult.map((m, h) => m.map((x, d) => (up === undefined ? x * ch[h]![d]! : x * ch[h]![d]! * up))));
   };
-  const baseline = runBase(input, draws, params);
+  let baseline = runBase(input, draws, params); // D-439: reassigned once below to the trend plus the ledger laws
   if (E189_OUT) {
     // E-189 (D-337): the frozen forecast record: per county and for the state (per-draw sums over the state's counties),
     // the quantiles of each reported year's draws. Nothing else is computed; nothing is printed.
@@ -2301,7 +2329,7 @@ async function main(): Promise<void> {
     const run = (v: CommercialVariant) => runCommercialByRight({ counties: contexts, parcels, variant: v, anchor, years, draws, params: cp, treasury10y,
       rateShift: SC_ENV?.rateShift ?? shift0 / 100, costFactor: SC_ENV?.costFactor ?? costFactorMid, premiumShift: SC_ENV?.premiumShift ?? premiumShift });
     const all = { tx: run("tx"), fl: run("fl"), sb6: run("sb6") };
-    const r = all[variant];
+    const r = variant in all ? all[variant as "tx" | "fl" | "sb6"] : run(variant); // D-439: nh_rsa674_80 runs only from its ledger
     const others = (["tx", "fl", "sb6"] as const).filter((x) => x !== variant).map((x) => ({ variant: x, label: COMMERCIAL_VARIANTS[x].label, five_year_total: roundRange(all[x].state.total) }));
     // E-078 plausibility checks, draw by draw: never negative; a set-aside or discretionary approval never adds homes.
     const every = (f: (d: number) => boolean) => Array.from({ length: draws }, (_, d) => d).every(f);
@@ -2499,6 +2527,25 @@ async function main(): Promise<void> {
   };
   // E-135: a downturn run's own ADU, missing-middle and TOD results carry the stress path (the block's entry equals them).
   const SC_ENV = ECONOMY === "downturn" ? downturnEnv : undefined;
+  // D-439 (E-198): the ledger laws inside the current-law path. Each applied law's lever runs on the trend, as its
+  // scenario flag would; the path adds only what the start years do not already show (model/src/lawLedger.ts).
+  const trendBaseline = baseline;
+  const startYearsList = Array.from({ length: v(base, "start_level_years") }, (_, i) => lastDataYear - v(base, "start_level_years") + 1 + i);
+  const lawRuns = LEDGER_LAWS.map((l) => {
+    const f = l.lever_flag.flag, x = l.lever_flag.value as never;
+    const r = f === "lot-size-cap" ? runLotSizeCapLever(x) : f === "approval-clock" ? runApprovalClockLever(x) : f === "single-stair" ? runSingleStairLever(x).costChannel : runCommercialLand(x);
+    const line = remainingLine(r.countyYearDraws!, years, startYearsList, l.effective_date);
+    return { law: l, lever: r, line, summary: summarize(`law_${l.id}`, years, contexts, line, draws) };
+  });
+  const LAW_LINES = lawRuns.map((x) => x.line);
+  baseline = withLawLines(trendBaseline, LAW_LINES);
+  const lawLineOf = (flag: string) => lawRuns.find((x) => x.law.lever_flag.flag === flag)?.line;
+  // The same-lever rule: a scenario on a lever an applied law already moved adds only what exceeds the law's part.
+  const overLawResult = <R extends { scenario: string; countyYearDraws?: Float64Array[][] }>(r: R, flag: string): R => {
+    const law = lawLineOf(flag);
+    return law ? { ...r, ...summarize(r.scenario, years, contexts, overLaw(r.countyYearDraws!, law), draws), over_law: flag } : r;
+  };
+  const LEDGER_STAMP = ledgerStamp(stateFips, LAWS_ON ? createHash("sha256").update(LEDGER_TEXT).digest("hex") : null, LEDGER_LAWS);
   const main = scenarios(params, draws, baseline.countyYearDraws!, SC_ENV);
   // Per-scenario timing: a slider move recomputes one scenario at the live draw count with every input cached.
   const scenarioMs: Record<string, number> = {};
@@ -2552,11 +2599,11 @@ async function main(): Promise<void> {
   // Minimum-lot-size scenario (E-071): off unless --lot-size names the reference county.
   const lotSize = values["lot-size"] ? timed("lot size", () => runLotSize(values["lot-size"]!)) : undefined;
   // Housing by right on commercial land (E-078, D-111): off unless --commercial-by-right names a variant.
-  const commercial = CBR ? timed("commercial land", () => runCommercialLand(CBR)) : undefined;
+  const commercial = CBR ? timed("commercial land", () => overLawResult(runCommercialLand(CBR), "commercial-by-right")) : undefined;
   // Statewide minimum-lot-size caps (E-079, D-114): off unless --lot-size-cap names a variant.
-  const lotCap = LSC ? timed("lot-size cap", () => runLotSizeCapLever(LSC)) : undefined;
+  const lotCap = LSC ? timed("lot-size cap", () => overLawResult(runLotSizeCapLever(LSC), "lot-size-cap")) : undefined;
   // Permit shot clocks / third-party review (E-080, D-116): off unless --approval-clock names a variant.
-  const clock = ACL ? timed("approval clock", () => runApprovalClockLever(ACL)) : undefined;
+  const clock = ACL ? timed("approval clock", () => overLawResult(runApprovalClockLever(ACL), "approval-clock")) : undefined;
   // Single-stair buildings (E-086, D-122): off unless --single-stair names a variant.
   const stair = SST ? timed("single stair", () => runSingleStairLever(SST)) : undefined;
   // A second ADU run with one assumption moved, as a slider would (hazard and context caches warm).
@@ -2579,7 +2626,7 @@ async function main(): Promise<void> {
     aduRoomShare: aduRef.roomShare, mmRoomShare: mmRef.roomShare, counties: contexts, ...(REACH_TIERS ? { mmTiers: REACH_TIERS } : {}) }) : undefined;
   const economyOut = ECON ? timed("economy conditions", () => {
     const entry = (c: Economy) => {
-      const b = c === ECONOMY ? baseline : runBase(input, draws, params, { economy: c });
+      const b = c === ECONOMY ? baseline : withLawLines(runBase(input, draws, params, { economy: c }), LAW_LINES); // D-439: the same law parts under every economy
       const sc = c === ECONOMY ? undefined : scenarios(params, draws, b.countyYearDraws!);
       const stressed = c === "downturn";
       const st = stressed === (ECONOMY === "downturn") ? undefined : scenarios(params, draws, b.countyYearDraws!, stressed ? downturnEnv : undefined);
@@ -3474,6 +3521,11 @@ async function main(): Promise<void> {
   mark("sensitivity panel (tornado, fit window, variance shares)");
   // The run ID covers the model code too, so a code change always yields a new ID.
   const runId = createHash("sha256").update(BASELINE_METHOD).update(stateFips).update(texts);
+  if (LEDGER_LAWS.length) { // D-439: the ledger and its levers' parameter files, only when a law is applied
+    runId.update("baseline_laws:").update(LEDGER_TEXT);
+    for (const [f, path] of [["commercial-by-right", CBR_PARAMS], ["lot-size-cap", LSC_PARAMS], ["approval-clock", ACL_PARAMS], ["single-stair", SST_PARAMS]] as const) if (lawVariant(f)) runId.update(readFileSync(path));
+    if (lawVariant("lot-size-cap")) runId.update(readFileSync(SPLIT_EVIDENCE));
+  }
   if (CBR) runId.update(readFileSync(CBR_PARAMS)); // E-078: the lever's own parameter file, only when its flag is on
   if (LSC) { runId.update(readFileSync(LSC_PARAMS)); runId.update(readFileSync(SPLIT_EVIDENCE)); } // E-079, E-102: likewise
   if (ACL) runId.update(readFileSync(ACL_PARAMS)); // E-080: likewise
@@ -3509,7 +3561,7 @@ async function main(): Promise<void> {
   const drawFlags0 = (NO_ADU.on ? " --fresh-without-adu" : "") + (values["shared-lots-diagnostic"] ? " --shared-lots-diagnostic" : "") + (ECON ? ` --economy ${ECONOMY}` : "") + (SLK ? ` --stress-lockin ${SLK.level}` : "") + (values.draws ? ` --draws ${draws}` : "") + (values["sensitivity-draws"] ? ` --sensitivity-draws ${SENSITIVITY_DRAWS}` : "") + pins.map(([id, x]) => ` --set ${id}=${x}`).join("") + (values["demand-shock"] ? ` --demand-shock ${values["demand-shock"]}` : "") + (values["credit-shock"] ? ` --credit-shock ${values["credit-shock"]}` : "")
     + (asOf ? ` --as-of ${asOf.as_of_date} --data-dir ${relative(process.cwd(), resolve(DATA))} --refit ${relative(process.cwd(), resolve(REFIT!))}` : REFIT ? ` --refit ${relative(process.cwd(), resolve(REFIT))}` : "") + (values.place ? ` --place ${values.place} --place-county ${values["place-county"]}` : "") + (PLACE_OTHER_COUNTIES.length ? ` --place-other-counties ${PLACE_OTHER_COUNTIES.join(",")} --place-primary-share ${values["place-primary-share"]}` : "")
     + (values["place-structure"] ? ` --place-structure ${values["place-structure"]}` : "") + (values["place-components"] !== "missing_middle,parking" ? ` --place-components ${values["place-components"]}` : "") + (values["score-years"] ? ` --score-years ${values["score-years"]}` : "") + (values["score-weights"] ? ` --score-weights ${values["score-weights"]}` : "") + (values.overlay !== "overlay.yaml" ? ` --overlay ${values.overlay}` : "")
-    + (values["lot-size"] ? ` --lot-size ${values["lot-size"]}` : "") + (EXCLUDE.length ? ` --exclude-places ${EXCLUDE.map((e) => `${e.place}:${e.county}`).join(",")}` : "") + (MARKET_PARKING ? " --middle-parking market" : "") + (CBR ? ` --commercial-by-right ${CBR}` : "") + (LSC ? ` --lot-size-cap ${LSC}` : "") + (ACL ? ` --approval-clock ${ACL}` : "") + (ADU_ALL ? " --adu-headline all_types" : "") + (SST ? ` --single-stair ${SST}` : "") + (MHL ? ` --manufactured ${MHL}` : "") + (values["without-placements-line"] ? " --without-placements-line" : "") + (LIHTC_ON ? ` --lihtc-line${values["lihtc-line-file"] ? ` --lihtc-line-file ${values["lihtc-line-file"]}` : ""}` : "") + (OCV ? ` --office-conversion ${OCV}` : "") + (OCV && OCL.length ? ` --office-conversion-layers ${OCL.join(",")}` : "") + (values["baseline-anchor"] ? ` --baseline-anchor ${values["baseline-anchor"]}` : "") + (values["baseline-centre"] ? ` --baseline-centre ${values["baseline-centre"]}` : "") + (values["lot-state-pooling"] ? ` --lot-state-pooling ${values["lot-state-pooling"]}` : "") + (values["baseline-cycle-drift"] ? ` --baseline-cycle-drift ${values["baseline-cycle-drift"]}` : "") + (values["baseline-metro"] ? ` --baseline-metro ${values["baseline-metro"]}` : "") + (values["baseline-split"] ? ` --baseline-split ${values["baseline-split"]}` : "") + (values["baseline-e188"] ? ` --baseline-e188 ${values["baseline-e188"]}` : "") + (values["baseline-ranges"] ? ` --baseline-ranges ${values["baseline-ranges"]}` : "") + (E191_RATE !== undefined ? ` --e191-mm-rate ${values["e191-mm-rate"]}` : "");
+    + (values["lot-size"] ? ` --lot-size ${values["lot-size"]}` : "") + (EXCLUDE.length ? ` --exclude-places ${EXCLUDE.map((e) => `${e.place}:${e.county}`).join(",")}` : "") + (MARKET_PARKING ? " --middle-parking market" : "") + (CBR ? ` --commercial-by-right ${CBR}` : "") + (LSC ? ` --lot-size-cap ${LSC}` : "") + (ACL ? ` --approval-clock ${ACL}` : "") + (ADU_ALL ? " --adu-headline all_types" : "") + (SST ? ` --single-stair ${SST}` : "") + (MHL ? ` --manufactured ${MHL}` : "") + (values["without-placements-line"] ? " --without-placements-line" : "") + (LIHTC_ON ? ` --lihtc-line${values["lihtc-line-file"] ? ` --lihtc-line-file ${values["lihtc-line-file"]}` : ""}` : "") + (OCV ? ` --office-conversion ${OCV}` : "") + (OCV && OCL.length ? ` --office-conversion-layers ${OCL.join(",")}` : "") + (values["baseline-anchor"] ? ` --baseline-anchor ${values["baseline-anchor"]}` : "") + (values["baseline-centre"] ? ` --baseline-centre ${values["baseline-centre"]}` : "") + (values["lot-state-pooling"] ? ` --lot-state-pooling ${values["lot-state-pooling"]}` : "") + (values["baseline-cycle-drift"] ? ` --baseline-cycle-drift ${values["baseline-cycle-drift"]}` : "") + (values["baseline-metro"] ? ` --baseline-metro ${values["baseline-metro"]}` : "") + (values["baseline-split"] ? ` --baseline-split ${values["baseline-split"]}` : "") + (values["baseline-e188"] ? ` --baseline-e188 ${values["baseline-e188"]}` : "") + (values["baseline-ranges"] ? ` --baseline-ranges ${values["baseline-ranges"]}` : "") + (E191_RATE !== undefined ? ` --e191-mm-rate ${values["e191-mm-rate"]}` : "") + (LAW_MODE === "none" && LEDGER_PATH && !values["as-of"] && !values.place ? " --baseline-laws none" : "");
   // D-387: F5 lever flags (absent at official settings, so the published commands and run IDs are unchanged).
   const drawFlags = drawFlags0 + ["adu-per-lot", "owner-occupancy", "setbacks", "max-stories", "parking-cap", "by-right", "relief-odds", "design-standards", "design-premium", "reach-population", "reach-district-share", "tod-stops", "opt-out", "opt-out-share", "floor-credit", "opt-out-weight", "opt-out-seed"]
     .filter((k) => (values as Record<string, unknown>)[k] !== undefined).map((k) => ` --${k} ${(values as Record<string, unknown>)[k]}`).join("");
@@ -4162,6 +4214,20 @@ async function main(): Promise<void> {
           counties: baseline.d336.freeze3.counties.map((c) => ({ geoid: c.geoid, five_year_total: roundRange(c.total) })) },
       } : undefined, // D-345: freeze-3 ranges everywhere (one range model), so no ranges label or sum note
     },
+    // D-439 (E-198): the current-law path above is the trend plus each ledger law's part; each part is listed so it can
+    // be seen and removed (the trend alone: --baseline-laws none). Written only when the state's ledger applies a law.
+    ...(lawRuns.length ? { baseline_laws: {
+      decision: "D-439", experiment: "E-198", ledger: LEDGER_PATH, ledger_sha256: createHash("sha256").update(LEDGER_TEXT).digest("hex"), stamp: LEDGER_STAMP,
+      rule: LEDGER_DOC!.rule.text, start_years: startYearsList,
+      not_validated: "The law parts have not been checked against observed permits: no held-out reform episodes are yet available to test them (E-198 registers what would).",
+      trend: { by_year: trendBaseline.state.byYear.map(roundRange), five_year_total: totalQ(trendBaseline.state.total, trendBaseline.stateTotalDraws) },
+      laws: lawRuns.map((x) => ({ id: x.law.id, law: x.law.law, citation: x.law.citation, effective_date: x.law.effective_date,
+        reach: (x.law as LedgerLaw & { reach?: string }).reach, mandate: (x.law as LedgerLaw & { mandate?: string }).mandate,
+        lever: x.law.lever_flag, by_year: x.summary.state.byYear.map(roundRange), five_year_total: totalQ(x.summary.state.total, x.summary.stateTotalDraws),
+        counties: x.summary.counties.map((c) => ({ geoid: c.geoid, five_year_total: roundRange(c.total) })),
+        lever_as_a_scenario_five_year_total: roundRange(x.lever.state.total) })),
+      sum_check: "baseline = trend + every law part, county by county, year by year and draw by draw",
+    } } : {}),
     scenarios: [
       { ...scenarioJson(adu), ...(aduTransfer ? { decisive_assumption: aduTransfer } : {}), ...f5AduJson,
         // Shown side by side (D-076, E-054): the contest benchmark counts detached ADUs only; all types adds conversions,

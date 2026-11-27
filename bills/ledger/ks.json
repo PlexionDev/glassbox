@@ -1,0 +1,345 @@
+{
+ "schema_version": 1,
+ "state": "Kansas",
+ "state_fips": "20",
+ "as_of": "2026-11-26",
+ "decision": "D-439",
+ "experiment": "E-198",
+ "rule": {
+  "start_years": [
+   2023,
+   2024,
+   2025
+  ],
+  "in_history_through": 2019,
+  "last_permit_year": 2025,
+  "text": "The current-law path carries forward the average of the last three permit years, 2023 to 2025, so a law already in force then is partly in it. For each law on a lever the model runs, the path adds only the part of the law's own yearly path, counted from its effective date, that those three years do not already show. A law in force since 2019 or earlier is fully in them and adds nothing. A law that took effect later adds what remains of its ramp-up. Only a statewide mandate with a stated reach, effective date and official source goes inside; any other law is shown as its own line. The path is always shown as the trend plus each law's part, so each law can be seen and removed. The law parts have not been checked against observed permits. Pending bills are never in the ledger."
+ },
+ "screen": {
+  "window": "The 2025 to 2026 biennium, every measure (the Legislature's bill status API), read for the pending-bill list (D-372)",
+  "title_screen": "bills/pending_records.py TITLE_SCREEN; each matching enacted bill's enrolled text read by hand",
+  "result": "Four enacted acts touch a model lever: SB 418 (lot sizes, by-right clocks), HB 2088 (building permit clock), HB 2289 (state housing tax credit) and HB 2596 (a prison production pilot for factory-built homes). HB 2739, SB 194 and SB 391 are enacted but change no lever. Nothing is pending: the biennium has ended."
+ },
+ "access": {
+  "robots": {
+   "host": "www.kslegislature.gov",
+   "robots_url": "https://www.kslegislature.gov/robots.txt",
+   "checked_utc": "2026-11-11T00:48:28Z",
+   "verdict": "robots read",
+   "root_allowed": true
+  },
+  "biennium_scan": {
+   "biennium": "b2025_26",
+   "measures": 1484,
+   "title_screen_matches": {
+    "HB2025": "Dead / Failed",
+    "HB2043": "Vetoed",
+    "HB2075": "Approved by Governor",
+    "HB2079": "Dead / Failed",
+    "HB2088": "Approved by Governor",
+    "HB2096": "Dead / Failed",
+    "HB2119": "Dead / Failed",
+    "HB2125": "Approved by Governor",
+    "HB2172": "Approved by Governor",
+    "HB2204": "Dead / Failed",
+    "HB2225": "Dead / Failed",
+    "HB2228": "Vetoed",
+    "HB2282": "Dead / Failed",
+    "HB2289": "Approved by Governor",
+    "HB2345": "Dead / Failed",
+    "HB2357": "Approved by Governor",
+    "HB2363": "Dead / Failed",
+    "HB2378": "Approved by Governor",
+    "HB2383": "Dead / Failed",
+    "HB2394": "Dead / Failed",
+    "HB2504": "Dead / Failed",
+    "HB2593": "Vetoes Overridden",
+    "HB2596": "Approved by Governor",
+    "HB2619": "Dead / Failed",
+    "HB2621": "Dead / Failed",
+    "HB2634": "Dead / Failed",
+    "HB2636": "Dead / Failed",
+    "HB2641": "Dead / Failed",
+    "HB2644": "Approved by Governor",
+    "HB2667": "Dead / Failed",
+    "HB2682": "Dead / Failed",
+    "HB2693": "Dead / Failed",
+    "HB2701": "Dead / Failed",
+    "HB2714": "Dead / Failed",
+    "HB2734": "Dead / Failed",
+    "HB2739": "Approved by Governor",
+    "HB2745": "Vetoed",
+    "HB2780": "Dead / Failed",
+    "HCR5008": "Dead / Failed",
+    "HCR5011": "Dead / Failed",
+    "HCR5025": "Dead / Failed",
+    "SB100": "Dead / Failed",
+    "SB112": "Dead / Failed",
+    "SB169": "Dead / Failed",
+    "SB194": "Approved by Governor",
+    "SB207": "Dead / Failed",
+    "SB242": "Dead / Failed",
+    "SB283": "Dead / Failed",
+    "SB343": "Dead / Failed",
+    "SB37": "Dead / Failed",
+    "SB371": "Dead / Failed",
+    "SB391": "Vetoes Overridden",
+    "SB415": "Dead / Failed",
+    "SB417": "Dead / Failed",
+    "SB418": "Approved by Governor",
+    "SB462": "Vetoes Overridden",
+    "SB466": "Dead / Failed",
+    "SB482": "Dead / Failed",
+    "SB485": "Dead / Failed",
+    "SB488": "Dead / Failed",
+    "SB51": "Approved by Governor",
+    "SB526": "Dead / Failed",
+    "SB57": "Dead / Failed",
+    "SB66": "Dead / Failed",
+    "SB72": "Dead / Failed",
+    "SB73": "Dead / Failed",
+    "SB83": "Dead / Failed",
+    "SB9": "Approved by Governor",
+    "SCR1603": "Dead / Failed",
+    "SCR1616": "Dead / Failed",
+    "SCR1619": "Dead / Failed",
+    "SCR1621": "Dead / Failed"
+   }
+  },
+  "reading": "No new read: the enrolled texts and status records are the ones bills/pending_records.py read through the guard on 2026-11-11 (bills/sources/pending_manifest.json)."
+ },
+ "laws": [
+  {
+   "id": "KS-SB418-2026",
+   "law": "SB 418 (2026), the by-right housing development act",
+   "citation": "2026 Kan. Sess. Laws, SB 418 (enrolled); amends K.S.A. 12-757 and 12-758",
+   "session_law": "SB 418 (2026)",
+   "status": "enacted",
+   "enacted": "2026-04-07",
+   "effective_date": "2026",
+   "effective_basis": "Sec. 7: in force on publication in the 2026 statute book; the day was not retrieved, so the model counts it in force for half of 2026 (the first reported year is 2027, which it fully covers either way)",
+   "reach": "every city and county with zoning or subdivision rules in Kansas (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "lot_size_cap",
+    "approval_clock"
+   ],
+   "treatment": "applied",
+   "reading": "Local rules must allow a 3,000 square foot lot for new homes under 2,500 square feet; complete by-right applications are deemed approved unless denied within 30 days.",
+   "source": {
+    "url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/sb_418/sb418_enrolled.pdf",
+    "retrieved": "2026-11-11",
+    "sha256": "b864360449aee557635fb1a10db7559ad136b5c15ee23dfaea2845ecfcd45a50",
+    "text_path": "bills/sources/KS_SB418_enrolled.txt",
+    "text_sha256": "917a21e16554f269e6a1d8901a0f0fecd97a92670ec93c0f95791816e97b578f",
+    "read_by": "bills/pending_records.py fetch (D-372), through the same guard"
+   },
+   "quotes": [
+    {
+     "what": "lot size",
+     "citation": {
+      "page": 4,
+      "line": 44,
+      "page_end": 4,
+      "line_end": 44,
+      "quote": "a minimum residential lot size of 3,000 square feet subject to"
+     }
+    },
+    {
+     "what": "30-day clock",
+     "citation": {
+      "page": 2,
+      "line": 5,
+      "page_end": 2,
+      "line_end": 5,
+      "quote": "unless the application is denied within 30 days of receipt by the"
+     }
+    }
+   ],
+   "lever_flag": {
+    "flag": "lot-size-cap",
+    "value": "ks_sb418"
+   },
+   "model_lever": "lot_size_cap",
+   "register_id": "KS-SB418-2026",
+   "also_counts": "Its 30-day by-right clock (New Sec. 1(c)(2)) is part of HB 2088's line below, which runs both acts' clocks together so no home is counted twice; its opt-in third-party review substitutes a reviewer and adds nothing."
+  },
+  {
+   "id": "KS-HB2088-2025",
+   "law": "HB 2088 (2025), the fast-track permits act, with SB 418's 30-day clock",
+   "citation": "2025 Kan. Sess. Laws, HB 2088 (enrolled), Sec. 3; with SB 418 (2026) New Sec. 1(c)(2)",
+   "session_law": "HB 2088 (2025)",
+   "status": "enacted",
+   "enacted": "2025-04-07",
+   "effective_date": "2025",
+   "effective_basis": "Sec. 5: in force on publication in the 2025 statute book; the day was not retrieved, so the model counts it in force for half of 2025, one of the three start years",
+   "reach": "every local government that issues building permits for single-family homes in Kansas (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "approval_clock"
+   ],
+   "treatment": "applied",
+   "reading": "A complete building permit application for a single-family home is deemed approved unless decided within 60 days; run together with SB 418's 30-day by-right clock, a home both reach credited the larger effect (D-375).",
+   "source": {
+    "url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2088/hb2088_enrolled.pdf",
+    "retrieved": "2026-11-11",
+    "sha256": "e8946d91bf4b6f9820709b67e21e5b132c08fefdf16a2c4ef30ddc1d7bc89984",
+    "text_path": "bills/sources/KS_HB2088_enrolled.txt",
+    "text_sha256": "845ac3006c17c6b48900f6bc7371a225f200c0d1534049caf8b0733180252561",
+    "read_by": "bills/pending_records.py fetch (D-372), through the same guard"
+   },
+   "quotes": [
+    {
+     "what": "60-day clock",
+     "citation": {
+      "page": 2,
+      "line": 17,
+      "page_end": 2,
+      "line_end": 17,
+      "quote": "application shall be deemed approved by the local government."
+     }
+    },
+    {
+     "what": "effective date",
+     "citation": {
+      "page": 3,
+      "line": 16,
+      "page_end": 3,
+      "line_end": 16,
+      "quote": "publication in the statute book."
+     }
+    }
+   ],
+   "lever_flag": {
+    "flag": "approval-clock",
+    "value": "ks_sb418_hb2088"
+   },
+   "model_lever": "approval_clock",
+   "register_id": "KS-HB2088-2025"
+  },
+  {
+   "id": "KS-HB2289-2025",
+   "law": "HB 2289 (2025), Kansas affordable housing tax credit changes",
+   "citation": "2025 Kan. Sess. Laws, HB 2289 (enrolled), Sec. 1, K.S.A. 79-32,306",
+   "session_law": "HB 2289 (2025)",
+   "status": "enacted",
+   "enacted": "2025-04-24",
+   "effective_date": "2025",
+   "effective_basis": "Sec. 4: in force on publication in the 2025 statute book (day not retrieved)",
+   "reach": "the state credit program (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "housing_tax_credit"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Stops the state credit for developments with a 4% federal credit, caps it for the 2026 to 2028 plans and ends it after 2028.",
+   "source": {
+    "url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2289/hb2289_enrolled.pdf",
+    "retrieved": "2026-11-11",
+    "sha256": "090f9e0b959738d5b59c0498dbb702a7b5324d39d5471241b69c64045457c6f3",
+    "text_path": "bills/sources/KS_HB2289_enrolled.txt",
+    "text_sha256": "850b64b9a6bc400ff28319daea238977a79aec662cb26bd014f48ee4520d3fa0",
+    "read_by": "bills/pending_records.py fetch (D-372), through the same guard"
+   },
+   "quotes": [
+    {
+     "what": "the change",
+     "citation": {
+      "page": 2,
+      "line": 30,
+      "page_end": 2,
+      "line_end": 30,
+      "quote": "qualified development receiving a 4% federal tax credit, which is"
+     }
+    }
+   ],
+   "reason": "The model's housing tax credit line is built but not adopted (limit 34), so the path carries none of it. Likely bias: unknown (a cut and a cap on an existing credit).",
+   "bias": "unknown"
+  },
+  {
+   "id": "KS-HB2596-2026",
+   "law": "HB 2596 (2026), factory-built homes at the Hutchinson correctional facility",
+   "citation": "2026 Kan. Sess. Laws, HB 2596 (enrolled), Sec. 1, K.S.A. 75-5275a",
+   "session_law": "HB 2596 (2026)",
+   "status": "enacted",
+   "enacted": "2026-04-09",
+   "effective_date": "2026",
+   "effective_basis": "Sec. 3: in force on publication in the Kansas register (day not retrieved)",
+   "reach": "one correctional facility (Hutchinson)",
+   "mandate": "opt-in",
+   "levers": [
+    "manufactured_housing"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Lets the secretary of corrections contract for manufactured or modular home production at a prison, a pilot.",
+   "source": {
+    "url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2596/hb2596_enrolled.pdf",
+    "retrieved": "2026-11-11",
+    "sha256": "a1c7e963974bab309f6f5163bb3bb512d27bcbca47dec4e0f6e4ccb9d220ba93",
+    "text_path": "bills/sources/KS_HB2596_enrolled.txt",
+    "text_sha256": "72419b614281776e8c0acc7b5e31e98f2bdee268186a76bae1dfef731957918a",
+    "read_by": "bills/pending_records.py fetch (D-372), through the same guard"
+   },
+   "quotes": [
+    {
+     "what": "the pilot",
+     "citation": {
+      "page": 1,
+      "line": 3,
+      "page_end": 1,
+      "line_end": 3,
+      "quote": "permitting certain contracts for the production of manufactured or modular"
+     }
+    }
+   ],
+   "reason": "A state production pilot, not a zoning or cost rule; the manufactured housing lever models zoning parity and the chassis rule, and manufactured homes are outside the permit measure. Likely bias: under, small.",
+   "bias": "under"
+  }
+ ],
+ "federal": [
+  {
+   "id": "US-PL119-101-2026",
+   "law": "21st Century ROAD to Housing Act, Sec. 301 (Pub. L. 119-101, 2026-07-11)",
+   "levers": [
+    "manufactured_housing"
+   ],
+   "treatment": "not_modelled",
+   "reason": "Manufactured homes are outside the building-permit measure (they are shipments and placements), so the path does not carry them; the manufactured housing lever (road301) reports them as their own line."
+  },
+  {
+   "id": "US-PL119-21-2025",
+   "law": "Housing credit ceiling raised 12% from 2026 (Pub. L. 119-21 sec. 70422)",
+   "levers": [
+    "housing_tax_credit"
+   ],
+   "treatment": "not_modelled",
+   "reason": "The housing tax credit line is built but not adopted (limit 34)."
+  }
+ ],
+ "applied": [
+  "KS-SB418-2026",
+  "KS-HB2088-2025"
+ ],
+ "benchmark_register": {
+  "adu": {
+   "status": "none_in_screen",
+   "note": "Screen: the 2025 to 2026 biennium."
+  },
+  "missing_middle": {
+   "status": "none_in_screen",
+   "note": "Screen: the 2025 to 2026 biennium. SB 418 sets lot sizes, not homes per lot."
+  },
+  "tod": {
+   "status": "none_in_screen",
+   "note": "Screen: the 2025 to 2026 biennium."
+  },
+  "parking": {
+   "status": "none_in_screen",
+   "note": "Screen: the 2025 to 2026 biennium."
+  },
+  "fees": {
+   "status": "none_in_screen",
+   "note": "Screen: the 2025 to 2026 biennium."
+  }
+ }
+}

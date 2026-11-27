@@ -1,0 +1,421 @@
+{
+ "schema_version": 1,
+ "state": "Pennsylvania",
+ "state_fips": "42",
+ "as_of": "2026-11-26",
+ "decision": "D-439",
+ "experiment": "E-198",
+ "rule": {
+  "start_years": [
+   2023,
+   2024,
+   2025
+  ],
+  "in_history_through": 2019,
+  "last_permit_year": 2025,
+  "text": "The current-law path carries forward the average of the last three permit years, 2023 to 2025, so a law already in force then is partly in it. For each law on a lever the model runs, the path adds only the part of the law's own yearly path, counted from its effective date, that those three years do not already show. A law in force since 2019 or earlier is fully in them and adds nothing. A law that took effect later adds what remains of its ramp-up. Only a statewide mandate with a stated reach, effective date and official source goes inside; any other law is shown as its own line. The path is always shown as the trend plus each law's part, so each law can be seen and removed. The law parts have not been checked against observed permits. Pending bills are never in the ledger."
+ },
+ "screen": {
+  "window": "Every act year from 2015 to 2026 (the span of the 15-year fit window and the years since), Acts on General Legislation, palegis.us act lists",
+  "title_screen": "Act names matching the pattern in bills/law_ledger.py PA_SCREEN (planning code, construction code, zoning, housing, dwelling, manufactured, impact fee, parking, subdivision, land bank, tax credit, Title 53 municipalities, fiscal, tax reform and administrative code omnibus acts, and others); each screened act's printed text was read and searched by hand for the model's levers",
+  "result": "No act of the window changes the reach of ADUs, missing middle, transit-area density, parking minimums, development fees, lot sizes, approval clocks, single-stair buildings or housing on commercial land. Two acts create state housing tax credits (the model's housing tax credit lever is built but not adopted, limit 34). Pending bills (HB 2186, SB 1346, HB 2185, HB 2155) are scenarios, never ledger laws."
+ },
+ "access": {
+  "robots": {
+   "host": "www.palegis.us",
+   "robots_url": "https://www.palegis.us/robots.txt",
+   "checked_utc": "2026-11-26T18:43:22Z",
+   "verdict": "robots read",
+   "root_allowed": true
+  },
+  "terms_basis": "palegis.us Legal Notices (read through the guard): no clause restricts automated access or reuse; official legislative text (pipeline/law/sources.json palegis)",
+  "terms_checked": [
+   {
+    "url": "https://www.palegis.us/legal",
+    "accessed_utc": "2026-11-26T18:43:22Z",
+    "verdict": "read",
+    "sha256": "017514f9fdab07d69f931fb32585641ec723df1e6dfb7c17e1e4542f504bc52d"
+   }
+  ],
+  "act_years": {
+   "2015": {
+    "url": "https://www.palegis.us/statutes/unconsolidated/law-information?sessYr=2015&sessInd=0",
+    "verdict": "read",
+    "acts": 96,
+    "screened": [
+     "Act 34: CRIMES CODE (18 PA.C.S.) AND MUNICIPALITIES CODE (53 PA.C.S.) - REPEALING MUNICIPAL HOUSING CODE AVOIDANCE, NEIGHBORHOOD BLIGHT RECLAMATION AND REVITALIZATION, AND FAILURE TO COMPLY WITH A CODE REQUIREMENT",
+     "Act 42: PENNSYLVANIA MUNICIPALITIES PLANNING CODE - APPOINTMENT, TERM AND VACANCY OF PLANNING COMMISSION MEMBERS AND CONDUCT OF BUSINESS OF PLANNING COMMISSION",
+     "Act 51: FIRST CLASS TOWNSHIP CODE - POWERS OF BOARD OF TOWNSHIP COMMISSIONERS AS TO BUILDING AND HOUSING REGULATIONS AND INSPECTORS, UNIFORM CONSTRUCTION CODE, PROPERTY MAINTENANCE CODE AND RESERVED POWERS",
+     "Act 58: HOUSING FINANCE AGENCY LAW - INTERFUND TRANSFERS FROM HOUSING AFFORDABILITY AND REHABILITATION ENHANCEMENT FUND",
+     "Act 69: SECOND CLASS TOWNSHIP CODE - BUILDING AND HOUSING REGULATIONS, BUILDING AND HOUSING INSPECTORS, UNIFORM CONSTRUCTION CODE, PROPERTY MAINTENANCE CODE AND RESERVED POWERS",
+     "Act 88: EMINENT DOMAIN CODE - MOVING AND RELATED EXPENSES OF DISPLACED PERSONS, FOR REPLACEMENT HOUSING FOR HOMEOWNERS AND AND FOR REPLACEMENT HOUSING FOR TENANTS AND OTHERS"
+    ]
+   },
+   "2016": {
+    "url": "https://www.palegis.us/statutes/unconsolidated/law-information?sessYr=2016&sessInd=0",
+    "verdict": "read",
+    "acts": 175,
+    "screened": [
+     "Act 7: ADMINISTRATIVE CODE OF 1929 - OMNIBUS AMENDMENTS",
+     "Act 25: FISCAL CODE - OMNIBUS AMENDMENTS",
+     "Act 51: LODGING AND HOUSING (48 PA.C.S.) - OMNIBUS AMENDMENTS",
+     "Act 84: TAX REFORM CODE OF 1971 - OMNIBUS AMENDMENTS",
+     "Act 85: FISCAL CODE - OMNIBUS AMENDMENTS",
+     "Act 167: CIVIL SERVICE ACT - STATE CIVIL SERVICE COMMISSION, POWERS AND DUTIES OF DIRECTOR, SERVICE TO STATE DEPARTMENTS, BOARDS AND COMMISSIONS OR AGENCIES AND POLITICAL SUBDIVISIONS; COOPERATION COMMISSIONS OR AGENCIES AND POLITICAL SUBDIVISIONS; COOPERATION"
+    ]
+   },
+   "2017": {
+    "url": "https://www.palegis.us/statutes/unconsolidated/law-information?sessYr=2017&sessInd=0",
+    "verdict": "read",
+    "acts": 82,
+    "screened": [
+     "Act 26: PENNSYLVANIA SEWAGE FACILITIES ACT - OFFICIAL PLANS",
+     "Act 35: PENNSYLVANIA CONSTRUCTION CODE ACT - DEFINITIONS AND APPLICATION",
+     "Act 36: PENNSYLVANIA CONSTRUCTION CODE ACT - OMNIBUS AMENDMENTS",
+     "Act 40: ADMINISTRATIVE CODE OF 1929 - OMNIBUS AMENDMENTS",
+     "Act 43: TAX REFORM CODE OF 1971 - OMNIBUS AMENDMENTS",
+     "Act 44: FISCAL CODE - OMNIBUS AMENDMENTS",
+     "Act 45: CAPITAL FACILITIES DEBT ENABLING ACT - BONDS, ISSUE OF BONDS AND NOTES, MATURITY, INTEREST AND LIMITATION ON REDEVELOPMENT ASSISTANCE CAPITAL PROJECTS AND CAPITAL BUDGETS",
+     "Act 48: PERFORMANCE-BASED BUDGETING AND TAX CREDIT EFFICIENCY ACT - ENACTMENT",
+     "Act 53: MUNICIPALITIES (53 PA.C.S.) - PROCEDURE FOR AMENDMENT OF CHARTER OR OPTIONAL PLAN",
+     "Act 54: MUNICIPALITIES (53 PA.C.S.) - RESIDENCY DURING MILITARY SERVICE",
+     "Act 76: MUNICIPALITIES (53 PA.C.S.) - GRANTING OF INTERESTS AND MIXED-USE PROJECTS FOR AUTHORITIES IN CITIES OF THE SECOND CLASS"
+    ]
+   },
+   "2018": {
+    "url": "https://www.palegis.us/statutes/unconsolidated/law-information?sessYr=2018&sessInd=0",
+    "verdict": "read",
+    "acts": 164,
+    "screened": [
+     "Act 18: LOCAL TAX ENABLING ACT - OMNIBUS AMENDMENTS",
+     "Act 42: FISCAL CODE - OMNIBUS AMENDMENTS",
+     "Act 78: CRIMES CODE (18 PA.C.S.) AND MUNICIPALITIES (53 PA.C.S.) - UNLAWFUL USE OF UNMANNED AIRCRAFT AND PROHIBITING LOCAL REGULATION OF UNMANNED AIRCRAFT",
+     "Act 100: TAX REFORM CODE OF 1971 - EXCLUDED TRANSACTIONS, TAX CREDIT, GRANT OF TAX CREDIT AND REPORTING",
+     "Act 101: MUNICIPAL WASTE PLANNING, RECYCLING AND WASTE REDUCTION ACT - MUNICIPAL IMPLEMENTATION OF RECYCLING PROGRAMS",
+     "Act 129: MUNICIPALITIES (53 PA.C.S.) - COMMISSION MEMBERS",
+     "Act 144: VEHICLE CODE (75 PA.C.S.) - ADDITIONAL PARKING REGULATIONS",
+     "Act 148: HOUSING AUTHORITIES LAW - POWERS OF AUTHORITY AND RELOCATION",
+     "Act 155: MUNICIPALITIES (53 PA.C.S.) - OMNIBUS AMENDMENTS"
+    ]
+   },
+   "2019": {
+    "url": "https://www.palegis.us/statutes/unconsolidated/law-information?sessYr=2019&sessInd=0",
+    "verdict": "read",
+    "acts": 118,
+    "screened": [
+     "Act 4: MUNICIPALITIES (53 PA.C.S.) - MONEY OF AUTHORITY",
+     "Act 13: TAX REFORM CODE OF 1971 - OMNIBUS AMENDMENTS",
+     "Act 15: ADMINISTRATIVE CODE OF 1929 - OMNIBUS AMENDMENTS",
+     "Act 20: FISCAL CODE - OMNIBUS AMENDMENTS",
+     "Act 63: MUNICIPALITIES (53 PA.C.S.) - OPTION TO PROHIBIT THE LOCATION OF AN ESTABLISHMENT LICENSE WITHIN A MUNICIPALITY",
+     "Act 65: TAX REFORM CODE OF 1971 - BEGINNING FARMER TAX CREDIT",
+     "Act 80: MUNICIPALITIES (53 PA.C.S.) - ORDINANCE, CONTENT OF ORDINANCE, JOINT PURCHASES WITH PRIVATE EDUCATIONAL ESTABLISHMENTS, REQUIRED REVIEW OF SPECIFIED AGREEMENTS AND EFFECT OF JOINT COOPERATION AGREEMENTS",
+     "Act 82: CITIES (11 PA.C.S.) - MUNICIPAL AUTHORITIES AND COOPERATION WITH OTHER POLITICAL SUBDIVISIONS",
+     "Act 90: TAX REFORM CODE OF 1971 - OMNIBUS AMENDMENTS",
+     "Act 93: CRIMES CODE (18 PA.C.S.) AND MUNICIPALITIES (53 PA.C.S.) - OFFENSE OF SALE OF TOBACCO, OFFENSE OF USE OF TOBACCO IN SCHOOLS AND TOBACCO",
+     "Act 99: MUNICIPALITIES (53 PA.C.S.) - MONEY OF AUTHORITY",
+     "Act 111: CRIMES CODE (18 PA.C.S.) AND MUNICIPALITIES (53 PA.C.S.) - OFFENSE OF SALE OF TOBACCO, OFFENSE OF USE OF TOBACCO IN SCHOOLS AND TOBACCO"
+    ]
+   },
+   "2020": {
+    "url": "https://www.palegis.us/statutes/unconsolidated/law-information?sessYr=2020&sessInd=0",
+    "verdict": "read",
+    "acts": 140,
+    "screened": [
+     "Act 23: FISCAL CODE - OMNIBUS AMENDMENTS",
+     "Act 24: FISCAL CODE - OMNIBUS AMENDMENTS",
+     "Act 33: LODGING AND HOUSING (48 PA.C.S.) - OMNIBUS AMENDMENTS",
+     "Act 34: PENNSYLVANIA SEWAGE FACILITIES ACT - OFFICIAL PLANS",
+     "Act 46: MUNICIPALITIES (53 PA.C.S.) - SUBJECTS OF LOCAL TAXATION, ASSESSMENT OF MOBILE HOMES AND HOUSE TRAILERS, SPECIAL PROVISIONS RELATING TO COUNTYWIDE REVISIONS OF ASSESSMENTS AND REGULATIONS AND TRAINING OF BOARDS",
+     "Act 58: URBAN REDEVELOPMENT LAW - FORMATION OF AUTHORITIES, DISSOLUTION OF CITY AUTHORITIES AND EMINENT DOMAIN",
+     "Act 59: JUDICIAL CODE (42 PA.C.S.), LAW AND JUSTICE (44 PA.C.S.) AND MUNICIPALITIES (53 PA.C.S.) - CONTINUING EDUCATION REQUIREMENTS, MENTAL HEALTH EVALUATIONS AND POWERS AND DUTIES OF COMMISSION",
+     "Act 66: TAX REFORM CODE OF 1971 - EXCLUDED TRANSACTIONS AND LOCAL RESOURCE MANUFACTURING TAX CREDIT",
+     "Act 68: TAX REFORM CODE OF 1971 - OMNIBUS AMENDMENTS",
+     "Act 107: TAX REFORM CODE OF 1971 - REPORTS, RESTRICTIONS AND PENNSYLVANIA HOUSING TAX CREDIT",
+     "Act 114: FISCAL CODE - OMNIBUS AMENDMENTS",
+     "Act 129: VEHICLE CODE (75 PA.C.S.) - POLITICAL SUBDIVISION AND VOLUNTEER SERVICE USE OF TAX-FREE MOTOR FUELS AND EXAMINATION OF RECORDS AND EQUIPMENT"
+    ]
+   },
+   "2021": {
+    "url": "https://www.palegis.us/statutes/unconsolidated/law-information?sessYr=2021&sessInd=0",
+    "verdict": "read",
+    "acts": 100,
+    "screened": [
+     "Act 1: FISCAL CODE - OMNIBUS AMENDMENTS",
+     "Act 9: MUNICIPALITIES (53 PA.C.S.) - LIMITATION ON MUNICIPAL POWERS",
+     "Act 24: FISCAL CODE - OMNIBUS AMENDMENTS",
+     "Act 25: TAX REFORM CODE OF 1971 - OMNIBUS AMENDMENTS",
+     "Act 34: MUNICIPALITIES (53 PA.C.S.) AND REAL AND PERSONAL PROPERTY (68 PA.C.S.) - BUSINESSES OPERATED BY MINORS",
+     "Act 43: MUNICIPALITIES (53 PA.C.S.) - PURPOSES AND POWERS",
+     "Act 70: ADMINISTRATIVE CODE OF 1929 - OMNIBUS AMENDMENTS",
+     "Act 97: PENNSYLVANIA MUNICIPALITIES PLANNING CODE - COMPLETION OF IMPROVEMENTS OR GUARANTEE THEREOF PREREQUISITE TO FINAL PLAT APPROVAL"
+    ]
+   },
+   "2022": {
+    "url": "https://www.palegis.us/statutes/unconsolidated/law-information?sessYr=2022&sessInd=0",
+    "verdict": "read",
+    "acts": 166,
+    "screened": [
+     "Act 41: MUNICIPALITIES (53 PA.C.S.) - MUNICIPAL BOUNDARY CHANGE, CHANGES IN ASSESSED VALUATION, ABSTRACTS OF BUILDING AND DEMOLITION PERMITS TO BE FORWARDED TO THE COUNTY ASSESSMENT OFFICE AND REPEALS",
+     "Act 53: TAX REFORM CODE OF 1971 - OMNIBUS AMENDMENTS",
+     "Act 54: FISCAL CODE - OMNIBUS AMENDMENTS AND RELATED REPEALS",
+     "Act 58: AFFORDABLE HOUSING UNIT TAX EXEMPTION ACT - ENACTMENT",
+     "Act 60: CRIMES CODE (18 PA.C.S.), HEALTH AND SAFETY (35 PA.C.S.), JUDICIAL CODE (42 PA.C.S.) AND MUNICIPALITIES (53 PA.C.S.) - OMNIBUS AMENDMENTS",
+     "Act 108: TAX REFORM CODE OF 1971 - OMNIBUS AMENDMENTS",
+     "Act 121: JUDICIAL CODE (42 PA.C.S.) AND MUNICIPALITIES (53 PA.C.S.) - AUTOMATIC CERTIFICATION BY THE MUNICIPAL POLICE OFFICERS' EDUCATION AND TRAINING COMMISSION",
+     "Act 123: PENNSYLVANIA CONSTRUCTION CODE ACT - EXEMPTIONS",
+     "Act 126: ABANDONED AND BLIGHTED PROPERTY CONSERVATORSHIP ACT - DEFINITIONS",
+     "Act 141: ADMINISTRATIVE CODE OF 1929 - OMNIBUS AMENDMENTS AND A REPEAL"
+    ]
+   },
+   "2023": {
+    "url": "https://www.palegis.us/statutes/unconsolidated/law-information?sessYr=2023&sessInd=0",
+    "verdict": "read",
+    "acts": 66,
+    "screened": [
+     "Act 10: MUNICIPALITIES (53 PA.C.S.) - POWERS AND DUTIES OF COMMISSION",
+     "Act 34: FISCAL CODE - OMNIBUS AMENDMENTS",
+     "Act 37: MUNICIPALITIES (53 PA.C.S.) - POWERS AND DUTIES OF COMMISSION",
+     "Act 46: HOUSING AUTHORITIES LAW - ORGANIZATION OF AN AUTHORITY"
+    ]
+   },
+   "2024": {
+    "url": "https://www.palegis.us/statutes/unconsolidated/law-information?sessYr=2024&sessInd=0",
+    "verdict": "read",
+    "acts": 151,
+    "screened": [
+     "Act 44: PENNSYLVANIA MUNICIPALITIES PLANNING CODE - CERTAIN TRANSMITTALS AND SUBMISSIONS TO GOVERNMENTAL BODIES",
+     "Act 49: MUNICIPALITIES (53 PA.C.S.) - PENSION SERVICE CREDIT FOR PRIOR SERVICE WITH POLICE DEPARTMENT",
+     "Act 50: MUNICIPALITIES (53 PA.C.S.) - TEN-YEAR LIMITATION FOR ACQUIRING TITLE TO VACANT LAND FOR GARDENS IN CITIES OF THE FIRST CLASS",
+     "Act 54: FISCAL CODE - OMNIBUS AMENDMENTS",
+     "Act 56: TAX REFORM CODE OF 1971 - OMNIBUS AMENDMENTS",
+     "Act 113: HEALTH AND SAFETY (35 PA.C.S.) - COUNTERTERRORISM PLANNING, PREPAREDNESS AND RESPONSE, CONSTRUCTION AND MAKING REPEALS"
+    ]
+   },
+   "2025": {
+    "url": "https://www.palegis.us/statutes/unconsolidated/law-information?sessYr=2025&sessInd=0",
+    "verdict": "read",
+    "acts": 60,
+    "screened": [
+     "Act 14: ADMINISTRATIVE CODE OF 1929 - OMNIBUS AMENDMENTS AND REPEALS",
+     "Act 45: FISCAL CODE - OMNIBUS AMENDMENTS"
+    ]
+   },
+   "2026": {
+    "url": "https://www.palegis.us/statutes/unconsolidated/law-information?sessYr=2026&sessInd=0",
+    "verdict": "read",
+    "acts": 119,
+    "screened": [
+     "Act 5: PUBLIC SCHOOL CODE OF 1949 AND MUNICIPALITIES (53 PA.C.S.) - POWERS AND DUTIES OF COUNCILS OF TRUSTEES AND AUTOMATIC CERTIFICATION",
+     "Act 15: ADMINISTRATIVE CODE OF 1929 - STATE PLANNING BOARD",
+     "Act 16: PENNSYLVANIA CONSTRUCTION CODE ACT - ACCESSIBILITY ADVISORY BOARD, ADOPTION BY REGULATIONS, REVISED OR SUCCESSOR CODES, EDUCATION AND TRAINING PROGRAMS AND ACCESSIBILITY ADVISORY BOARD ADMINISTRATION ACCOUNT",
+     "Act 18: CRIMES CODE (18 PA.C.S.) AND MUNICIPALITIES (53 PA.C.S.) - CANINE TRAINING STANDARDS FOR POLICE OFFICERS",
+     "Act 21: FISCAL CODE - OMNIBUS AMENDMENTS",
+     "Act 53: LOCAL TAX ENABLING ACT - OMNIBUS AMENDMENTS",
+     "Act 58: PENNSYLVANIA MUNICIPALITIES PLANNING CODE - WATER SUPPLY",
+     "Act 64: LANDLORD AND TENANT ACT OF 1951 - PARKING PROVISIONS IN LEASE",
+     "Act 85: INSURANCE COMPANY LAW OF 1921 - INPATIENT DETOXIFICATION, NON-HOSPITAL RESIDENTIAL ALCOHOL OR OTHER DRUG SERVICES, OUTPATIENT ALCOHOL OR OTHER DRUG SERVICES, RULES AND REGULATIONS AND EDITORIAL CHANGES",
+     "Act 95: COUNTIES (16 PA.C.S.) AND MUNICIPALITIES (53 PA.C.S.) - FILLING OF VACANCIES, LIMITATION ON MUNICIPAL POWERS AND MANNER OF FILLING VACANCIES IN OFFICE",
+     "Act 96: MUNICIPALITIES (53 PA.C.S.) - CONDUCT OF REFERENDA AND COURT REVIEW OF TRANSITIONAL PLAN",
+     "Act 109: COMMERCIAL AND NONRESIDENTIAL PRODUCTS AND PROPERTY PROTECTION ACT - ENACTMENT"
+    ]
+   }
+  },
+  "reading": "palegis.us robots rules and Legal Notices read through the guard before any act list; every act list and text read through it; no refusal."
+ },
+ "laws": [
+  {
+   "id": "PA-ACT-2025-45-XVI-W.1",
+   "law": "Act 45 of 2025 (Fiscal Code omnibus amendments), Article XVI-W.1, Affordable Housing Tax Credit",
+   "citation": "Act of Nov. 12, 2025, P.L. 156, No. 45, Article XVI-W.1 (72 P.S., Fiscal Code)",
+   "session_law": "Act 2025-45",
+   "status": "enacted",
+   "enacted": "2025-11-12",
+   "effective_date": "2025-11-12",
+   "effective_basis": "Section 52(2): the remainder of the act, including Article XVI-W.1, takes effect immediately",
+   "reach": "the state credit program (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "housing_tax_credit"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Creates a state affordable housing tax credit program run by the Pennsylvania Housing Finance Agency for qualified low-income housing projects.",
+   "source": {
+    "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2025&ActNum=0045.&SessInd=0",
+    "retrieved": "2026-11-26",
+    "sha256": "a06fdb5b794fee31f29204f20c7bf3165f0bb29521a25bbe47696785320a7792",
+    "text_path": "bills/sources/PA_ACT_2025_45.txt",
+    "text_sha256": "8e5d6f1345841b34517afe3f84034461386abb73e118fa84fb86e5a2c957f453",
+    "read_by": "bills/law_ledger.py fetch",
+    "excerpt_pages": [
+     1,
+     20,
+     21,
+     22,
+     70
+    ],
+    "full_text_sha256": "f415116cba30e80be762dbca2536919c07854b2c8ebcb883404f6b5e3ecd6f87"
+   },
+   "quotes": [
+    {
+     "what": "the credit",
+     "citation": {
+      "page": 20,
+      "line": 41,
+      "page_end": 20,
+      "line_end": 41,
+      "quote": "This article establishes the affordable housing tax credit,"
+     }
+    },
+    {
+     "what": "effective date",
+     "citation": {
+      "page": 70,
+      "line": 51,
+      "page_end": 70,
+      "line_end": 51,
+      "quote": "(2) The remainder of this act shall take effect"
+     }
+    }
+   ],
+   "reason": "The model's housing tax credit line is built but not adopted (limit 34: the federal project data could not convert credits to homes), so the current-law path carries none of this credit. Likely bias: current law under for subsidized homes from 2026.",
+   "bias": "under"
+  },
+  {
+   "id": "PA-ACT-2020-107-XIX-G",
+   "law": "Act 107 of 2020 (Tax Reform Code), Article XIX-G, Pennsylvania Housing Tax Credit",
+   "citation": "Act of Nov. 3, 2020, P.L. 1074, No. 107, Article XIX-G (72 P.S., Tax Reform Code of 1971)",
+   "session_law": "Act 2020-107",
+   "status": "enacted",
+   "enacted": "2020-11-03",
+   "effective_date": "2020-11-03",
+   "effective_basis": "Section 5: the act takes effect immediately",
+   "reach": "the state credit program (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "housing_tax_credit"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Creates the Pennsylvania Housing Tax Credit for low-income housing developments that receive the federal credit.",
+   "source": {
+    "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2020&ActNum=0107.&SessInd=0",
+    "retrieved": "2026-11-26",
+    "sha256": "414de90778593884ed566e1fc744d49a8c3727c1d20db245bdbb3a968ed8282a",
+    "text_path": "bills/sources/PA_ACT_2020_107.txt",
+    "text_sha256": "d21bd82d2457937c68c445f97cca7b29c3d5a1250cf893799aa45eb2ad51c187",
+    "read_by": "bills/law_ledger.py fetch"
+   },
+   "quotes": [
+    {
+     "what": "the credit",
+     "citation": {
+      "page": 2,
+      "line": 42,
+      "page_end": 2,
+      "line_end": 42,
+      "quote": "This article establishes the Pennsylvania Housing Tax Credit."
+     }
+    },
+    {
+     "what": "effective date",
+     "citation": {
+      "page": 6,
+      "line": 3,
+      "page_end": 6,
+      "line_end": 3,
+      "quote": "Section 5. This act shall take effect immediately."
+     }
+    }
+   ],
+   "reason": "In force since 2020, so the 2023 to 2025 start years carry most of what it produces; any ramp-up left is not added because the housing tax credit line is not adopted (limit 34). Likely bias: current law under, small.",
+   "bias": "under"
+  },
+  {
+   "id": "PA-MPC604-1968",
+   "law": "Manufactured and modular homes may not be excluded by a zoning ordinance (MPC section 604(4))",
+   "citation": "53 P.S. § 10604(4)",
+   "status": "enacted",
+   "effective_date": null,
+   "reach": "every municipality that zones (statewide)",
+   "mandate": "mandate",
+   "effective_basis": "In force for decades (statute register, current text read 2026-10-17)",
+   "levers": [
+    "manufactured_housing"
+   ],
+   "treatment": "in_history",
+   "reading": "Zoning ordinances must provide for manufactured housing; the rule predates the permit history.",
+   "reason": "In force long before the start years, so the permit history carries it (and manufactured homes are outside the permit measure).",
+   "source": {
+    "statute_register": "PA-MPC604-1968",
+    "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?2&iFrame=true&txtType=HTM&SessYr=1968&SessInd=0&ActNum=0247.&chpt=6&subchpt=000.&sctn=4&subsctn=000.",
+    "retrieved": "2026-10-17",
+    "verdict": "verified"
+   }
+  },
+  {
+   "id": "PA-HPTC-1971-XVIIH",
+   "law": "Pennsylvania historic preservation tax credit (Tax Reform Code Article XVII-H)",
+   "citation": "72 P.S. 8701-H et seq.",
+   "status": "enacted",
+   "effective_date": null,
+   "reach": "the state credit program (statewide)",
+   "mandate": "mandate",
+   "effective_basis": "In force (statute register; the 20 million dollar limit applies to fiscal years after 2024-06-30)",
+   "levers": [
+    "office_conversion"
+   ],
+   "treatment": "in_history",
+   "reading": "A state credit for rehabilitating historic buildings, one of the office conversion lever's layers.",
+   "reason": "In force before the start years, so the permit history carries what it produced; the office conversion lever uses it as a layer only when that lever is run.",
+   "source": {
+    "statute_register": "PA-HPTC-1971-XVIIH",
+    "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?2&iFrame=true&txtType=HTM&SessYr=1971&SessInd=0&ActNum=0002.&chpt=17H&subchpt=000.&sctn=3&subsctn=000.",
+    "retrieved": "2026-10-17",
+    "verdict": "verified"
+   }
+  }
+ ],
+ "federal": [
+  {
+   "id": "US-PL119-101-2026",
+   "law": "21st Century ROAD to Housing Act, Sec. 301 (Pub. L. 119-101, 2026-07-11)",
+   "levers": [
+    "manufactured_housing"
+   ],
+   "treatment": "not_modelled",
+   "reason": "Manufactured homes are outside the building-permit measure (they are shipments and placements), so the path does not carry them; the manufactured housing lever (road301) reports them as their own line."
+  },
+  {
+   "id": "US-PL119-21-2025",
+   "law": "Housing credit ceiling raised 12% from 2026 (Pub. L. 119-21 sec. 70422)",
+   "levers": [
+    "housing_tax_credit"
+   ],
+   "treatment": "not_modelled",
+   "reason": "The housing tax credit line is built but not adopted (limit 34)."
+  }
+ ],
+ "applied": [],
+ "benchmark_register": {
+  "adu": {
+   "status": "none_in_screen",
+   "note": "No enacted statewide ADU law in the 2015 to 2026 screen; HB 2186 and SB 1346 are pending bills (scenarios)."
+  },
+  "missing_middle": {
+   "status": "none_in_screen",
+   "note": "No enacted statewide rule; HB 2185 is pending."
+  },
+  "tod": {
+   "status": "none_in_screen",
+   "note": "No enacted statewide transit-area density rule."
+  },
+  "parking": {
+   "status": "none_in_screen",
+   "note": "No enacted statewide limit on parking minimums; HB 2155 is pending."
+  },
+  "fees": {
+   "status": "none_in_screen",
+   "note": "No act of the 2015 to 2026 screen changes development fees; the planning code's 1990 limits on impact fees are older than the screen and in the permit history (the fee benchmark's Pennsylvania companion uses documented fees)."
+  }
+ }
+}

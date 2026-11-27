@@ -51,6 +51,7 @@ import { FiscalPanel } from "../FiscalPanel.tsx";
 import { parseFiscal, type FiscalBundle } from "../../../lib/fiscal.ts";
 import { nhTurnRows, paTurnRows, parseMarket, type MarketBundle } from "../../../lib/market.ts";
 import { MarketPanel } from "./MarketPanel.tsx";
+import { BaselineLawsPanel } from "../BaselineLawsPanel.tsx";
 
 const BASE = import.meta.env.BASE_URL;
 const ECONOMIES: Economy[] = ["typical", "expansion", "downturn"];
@@ -419,6 +420,7 @@ export function Workspace() {
           {backToOfficial}
           <RangesNote ranges={answers.ranges} />
           <BustCoverage line={bust} />
+          <BaselineLawsPanel abbr={st} />
           <p className="ws-note">Hover a figure for its exact source.</p>
           <PanelSources panel="five" lines={[
             st === "PA" ? `Published runs ${Object.values(ws.runs).map((r) => r.run_id).join(", ")} (model ${ws.model_code_sha256}${tagFor(ws.model_code_sha256) ? `: model version ${tagFor(ws.model_code_sha256)}` : ""}), their yearly figures (D-318); Census Building Permits Survey.` : `New Hampshire answer bundle (runs ${Object.values(nh.runs).map((r) => r.run_id).join(", ")}) and district bundle (run ${nhB.manifest.run_id}).`,

@@ -605,7 +605,7 @@
    "no_comparable_published_projection": false,
    "searched": [],
    "limit_23": "Limit 23 applies: the no-reform baseline's median county five-year total ran about 17% under the actual in expansion-year back-tests (start years 2010–2014, 2016 and 2018–2019, the E-058 back-test's) and neither under nor over the actual: about 0% over the full cycle (start years 2005–2020; validation/baseline_cycle_bias.json), so in an expansion actual permits are more likely above this figure than below it.",
-   "golden_live_p50_at_build": 26898
+   "golden_live_p50_at_build": 28051
   },
   {
    "id": "NH-net-homes",
@@ -638,7 +638,7 @@
    "no_comparable_published_projection": false,
    "searched": [],
    "limit_23": "Limit 23 applies to the permitted component: the no-reform baseline's median county five-year total ran about 17% under the actual in expansion-year back-tests (start years 2010–2014, 2016 and 2018–2019, the E-058 back-test's) and neither under nor over the actual: about 0% over the full cycle (start years 2005–2020; validation/baseline_cycle_bias.json), so in an expansion actual net additions are more likely above this figure than below it.",
-   "golden_live_p50_at_build": 26196
+   "golden_live_p50_at_build": 27297
   },
   {
    "id": "NH-adu_benchmark",
@@ -719,7 +719,7 @@
    ],
    "limit_23": "Limit 23 applies: this increment is computed on baseline homes and inherits the baseline's lean (the no-reform baseline's median county five-year total ran about 17% under the actual in expansion-year back-tests (start years 2010–2014, 2016 and 2018–2019, the E-058 back-test's) and neither under nor over the actual: about 0% over the full cycle (start years 2005–2020; validation/baseline_cycle_bias.json)), so in an expansion it is likely understated by a similar share.",
    "context": null,
-   "golden_live_p50_at_build": 321
+   "golden_live_p50_at_build": 338
   },
   {
    "id": "NH-tod_benchmark",
@@ -773,7 +773,7 @@
    ],
    "limit_23": "Limit 23 applies: this increment is computed on baseline homes and inherits the baseline's lean (the no-reform baseline's median county five-year total ran about 17% under the actual in expansion-year back-tests (start years 2010–2014, 2016 and 2018–2019, the E-058 back-test's) and neither under nor over the actual: about 0% over the full cycle (start years 2005–2020; validation/baseline_cycle_bias.json)), so in an expansion it is likely understated by a similar share.",
    "context": null,
-   "golden_live_p50_at_build": 1249
+   "golden_live_p50_at_build": 1312
   }
  ]
 }

@@ -1,0 +1,870 @@
+{
+ "schema_version": 1,
+ "state": "New Hampshire",
+ "state_fips": "33",
+ "as_of": "2026-11-26",
+ "decision": "D-439",
+ "experiment": "E-198",
+ "rule": {
+  "start_years": [
+   2023,
+   2024,
+   2025
+  ],
+  "in_history_through": 2019,
+  "last_permit_year": 2025,
+  "text": "The current-law path carries forward the average of the last three permit years, 2023 to 2025, so a law already in force then is partly in it. For each law on a lever the model runs, the path adds only the part of the law's own yearly path, counted from its effective date, that those three years do not already show. A law in force since 2019 or earlier is fully in them and adds nothing. A law that took effect later adds what remains of its ramp-up. Only a statewide mandate with a stated reach, effective date and official source goes inside; any other law is shown as its own line. The path is always shown as the trend plus each law's part, so each law can be seen and removed. The law parts have not been checked against observed permits. Pending bills are never in the ledger."
+ },
+ "screen": {
+  "window": "RSA chapter 674 (local land use powers), every section's source note with a session law from 2015 on, and RSA 155-A:2 (state building code); the 2026 chaptered laws list (gc.nh.gov shows the current year only)",
+  "title_screen": "Chapter 674 sections on the model's levers (zoning grant of power, parking, innovative controls, manufactured housing, subdivision, ADUs, floor area, housing on commercial land) read in full; 2026 chapters whose titles match bills/law_ledger.py NH_SCREEN, each with its status page",
+  "result": "Applied: single-stair buildings up to 4 floors (2025) and multi-family homes on commercially zoned land (in force July 1, 2026). In the permit history: the 2017 ADU law. Not modelled: the 2025 and 2026 ADU amendments, the one-space parking cap (its date not established), alternative parking solutions, manufactured housing, below-grade floor area."
+ },
+ "access": {
+  "robots": {
+   "host": "gc.nh.gov",
+   "robots_url": "https://gc.nh.gov/robots.txt",
+   "checked_utc": "2026-11-26T18:34:15Z",
+   "verdict": "robots read",
+   "root_allowed": true
+  },
+  "terms_basis": "gc.nh.gov: no terms-of-use page; official statute text and legislative records, public records (pipeline/law/sources.json nh_gc); Crawl-delay 11 s honoured by the guard",
+  "probes": [
+   {
+    "url": "https://gc.nh.gov/bill_status/",
+    "accessed_utc": "2026-11-26T18:34:16Z",
+    "verdict": "refused or error",
+    "reason": "HTTPError: HTTP Error 403: Forbidden"
+   }
+  ],
+  "pages": {
+   "rsa_674": {
+    "url": "https://gc.nh.gov/rsa/html/LXIV/674/674-mrg.htm",
+    "accessed_utc": "2026-11-26T18:34:17Z",
+    "verdict": "read",
+    "sha256": "284b69da9a3eeda16735f0bd2c55dab4179fc532e06a14432ebf4f48184e735b"
+   },
+   "rsa_155a_2": {
+    "url": "https://gc.nh.gov/rsa/html/XII/155-A/155-A-2.htm",
+    "accessed_utc": "2026-11-26T18:34:29Z",
+    "verdict": "read",
+    "sha256": "82cbd43a683a5fcffac8e675f71761a8b7a2ab7dc7c92f22f8d00f1e5ce95628"
+   },
+   "chaptered_2026": {
+    "url": "https://gc.nh.gov/bill_status/misc/chaptered_final_version.aspx",
+    "accessed_utc": "2026-11-26T18:34:40Z",
+    "verdict": "read",
+    "sha256": "ac1374922c2d02f1cdc1d2d8e1af9bbdc2dfb64044b6e0fedec24ed56f584311",
+    "year": 2026,
+    "chapters": 344,
+    "screened": [
+     "ch. 14 SB0027: relative to dwellings over water.",
+     "ch. 17 SB0094: (New Title) repealing municipal amendments to technical requirements of the state building code in certain circumstances.",
+     "ch. 33 HB1246: relative to planning board members serving on other local boards.",
+     "ch. 49 HB1159: relative to updating the state building code.",
+     "ch. 118 HB1093: (New Title) relative to public charter schools and governmental land use exemptions.",
+     "ch. 120 HB1192: exempting certain household pharmaceutical wastes from the definition of hazardous waste.",
+     "ch. 207 HB1021: amending the date to provide written notice to a municipality of a taxpayer's election to be assessed under the low-income housing tax credit program.",
+     "ch. 210 HB1079: allowing accessory dwelling units to be built within or attached to certain non-conforming structures.",
+     "ch. 217 HB1195: relative to municipal zoning requirements for child day care providers.",
+     "ch. 225 HB1332: (New Title) relative to the authorized display of flags on state house grounds.",
+     "ch. 241 HB1765: (New Title) enabling wine and beverage manufacturers to offer tastings of and sell products of certain New Hampshire wine and beverage manufacturers and relative to defacing of controlled products.",
+     "ch. 255 SB0490: establishing a task force to assess the development of housing at Great Bay community college and authorizing the college the right to use vacant property for the purpose of developing housing.",
+     "ch. 319 HB1010: (New Title) relative to multi-family residential development on commercially zoned land.",
+     "ch. 320 HB1042: (Second New Title) relative to the cap on outstanding obligations for which the housing finance authority is allowed.",
+     "ch. 329 HB1588: (Second New Title) relative to the regulation of accessory parking for vehicles by local legislative bodies and multifamily housing within commercial districts by municipalities; establishing special assessment districts; and relative to expanding the housing infrastructure municipal grant program and making an appropriation therefor.",
+     "ch. 330 HB1681: relative to the definition, inspection, and local approval of tiny houses and yurts as innovative housing structures.",
+     "ch. 332 HB1738: (Second New Title) relative to ratepayer benefits from the regional greenhouse gas initiative and relative to energy procurement and nuclear regulatory duties.",
+     "ch. 344 SB0468: relative to enabling alternative treatment centers to operate a greenhouse cultivation location."
+    ],
+    "status_pages": {
+     "SB0027": {
+      "url": "https://gc.nh.gov/bill_status/billinfo.aspx?id=982",
+      "verdict": "read",
+      "fields": {
+       "general_status": "SIGNED BY GOVERNOR",
+       "chapter": "14",
+       "signed": null,
+       "effective": "05/26/2026"
+      }
+     },
+     "SB0094": {
+      "url": "https://gc.nh.gov/bill_status/billinfo.aspx?id=1063",
+      "verdict": "read",
+      "fields": {
+       "general_status": "SIGNED BY GOVERNOR",
+       "chapter": "17",
+       "signed": null,
+       "effective": "07/01/2026"
+      }
+     },
+     "HB1246": {
+      "url": "https://gc.nh.gov/bill_status/billinfo.aspx?id=1946",
+      "verdict": "read",
+      "fields": {
+       "general_status": "SIGNED BY GOVERNOR",
+       "chapter": "33",
+       "signed": "04/22/2026",
+       "effective": null
+      }
+     },
+     "HB1159": {
+      "url": "https://gc.nh.gov/bill_status/billinfo.aspx?id=1843",
+      "verdict": "read",
+      "fields": {
+       "general_status": "SIGNED BY GOVERNOR",
+       "chapter": "49",
+       "signed": "05/08/2026",
+       "effective": null
+      }
+     },
+     "HB1093": {
+      "url": "https://gc.nh.gov/bill_status/billinfo.aspx?id=1875",
+      "verdict": "read",
+      "fields": {
+       "general_status": "SIGNED BY GOVERNOR",
+       "chapter": "118",
+       "signed": "06/05/2026",
+       "effective": null
+      }
+     },
+     "HB1192": {
+      "url": "https://gc.nh.gov/bill_status/billinfo.aspx?id=1686",
+      "verdict": "read",
+      "fields": {
+       "general_status": "SIGNED BY GOVERNOR",
+       "chapter": "120",
+       "signed": "06/05/2026",
+       "effective": null
+      }
+     },
+     "HB1021": {
+      "url": "https://gc.nh.gov/bill_status/billinfo.aspx?id=1542",
+      "verdict": "read",
+      "fields": {
+       "general_status": "SIGNED BY GOVERNOR",
+       "chapter": "207",
+       "signed": "07/02/2026",
+       "effective": null
+      }
+     },
+     "HB1079": {
+      "url": "https://gc.nh.gov/bill_status/billinfo.aspx?id=1800",
+      "verdict": "read",
+      "fields": {
+       "general_status": "SIGNED BY GOVERNOR",
+       "chapter": "210",
+       "signed": "07/02/2026",
+       "effective": null
+      }
+     },
+     "HB1195": {
+      "url": "https://gc.nh.gov/bill_status/billinfo.aspx?id=1963",
+      "verdict": "read",
+      "fields": {
+       "general_status": "SIGNED BY GOVERNOR",
+       "chapter": "217",
+       "signed": "07/02/2026",
+       "effective": null
+      }
+     },
+     "HB1332": {
+      "url": "https://gc.nh.gov/bill_status/billinfo.aspx?id=2128",
+      "verdict": "read",
+      "fields": {
+       "general_status": "SIGNED BY GOVERNOR",
+       "chapter": "225",
+       "signed": "07/02/2026",
+       "effective": null
+      }
+     },
+     "HB1765": {
+      "url": "https://gc.nh.gov/bill_status/billinfo.aspx?id=1712",
+      "verdict": "read",
+      "fields": {
+       "general_status": "SIGNED BY GOVERNOR",
+       "chapter": "241",
+       "signed": "07/02/2026",
+       "effective": null
+      }
+     },
+     "SB0490": {
+      "url": "https://gc.nh.gov/bill_status/billinfo.aspx?id=1244",
+      "verdict": "read",
+      "fields": {
+       "general_status": "SIGNED BY GOVERNOR",
+       "chapter": "255",
+       "signed": null,
+       "effective": "07/01/2029"
+      }
+     },
+     "HB1010": {
+      "url": "https://gc.nh.gov/bill_status/billinfo.aspx?id=1505",
+      "verdict": "read",
+      "fields": {
+       "general_status": "SIGNED BY GOVERNOR",
+       "chapter": "319",
+       "signed": "07/15/2026",
+       "effective": null
+      }
+     },
+     "HB1042": {
+      "url": "https://gc.nh.gov/bill_status/billinfo.aspx?id=2378",
+      "verdict": "read",
+      "fields": {
+       "general_status": "SIGNED BY GOVERNOR",
+       "chapter": "320",
+       "signed": "07/15/2026",
+       "effective": null
+      }
+     },
+     "HB1588": {
+      "url": "https://gc.nh.gov/bill_status/billinfo.aspx?id=2446",
+      "verdict": "read",
+      "fields": {
+       "general_status": "SIGNED BY GOVERNOR",
+       "chapter": "329",
+       "signed": "07/15/2026",
+       "effective": null
+      }
+     },
+     "HB1681": {
+      "url": "https://gc.nh.gov/bill_status/billinfo.aspx?id=2322",
+      "verdict": "read",
+      "fields": {
+       "general_status": "SIGNED BY GOVERNOR",
+       "chapter": "330",
+       "signed": "07/15/2026",
+       "effective": null
+      }
+     },
+     "HB1738": {
+      "url": "https://gc.nh.gov/bill_status/billinfo.aspx?id=1849",
+      "verdict": "read",
+      "fields": {
+       "general_status": "SIGNED BY GOVERNOR",
+       "chapter": "332",
+       "signed": "07/15/2026",
+       "effective": null
+      }
+     },
+     "SB0468": {
+      "url": "https://gc.nh.gov/bill_status/billinfo.aspx?id=1443",
+      "verdict": "read",
+      "fields": {
+       "general_status": "LAW WITHOUT SIGNATURE",
+       "chapter": "344",
+       "signed": null,
+       "effective": "08/19/2026"
+      }
+     }
+    }
+   }
+  },
+  "source_notes_2015_on": {
+   "674:1": {
+    "heading": "Duties of the Planning Board",
+    "source_note": "1983, 447:1. 1991, 231:12. 2011, 85:3. 2015, 247:2, eff. Sept. 11, 2015. 2025, 141:210, eff. June 30, 2025."
+   },
+   "674:2": {
+    "heading": "Master Plan; Purpose and Description",
+    "source_note": "1983, 447:1. 1986, 167:2. 1988, 270:1. 1989, 339:28; 363:15. 2002, 178:2. 2007, 40:1. 2008, 269:1. 2011, 224:118. 2013, 76:1, eff. Jan. 1, 2014; 189:1, eff. Aug. 31, 2013; 202:1, eff. Sept. 7, 2013. 2024, 266:1, eff. Sept. 24, 2024. 2026, 170:1, eff. Aug. 18, 2026."
+   },
+   "674:3": {
+    "heading": "Master Plan Preparation",
+    "source_note": "1983, 447:1. 2002, 178:3; 229:9. 2003, 319:93. 2004, 257:44, eff. July 1, 2004. 2017, 156:64, eff. July 1, 2017. 2021, 91:198, eff. July 1, 2021."
+   },
+   "674:13": {
+    "heading": "Appeals Where There is a Zoning Ordinance",
+    "source_note": "1983, 447:1. 1995, 43:3, 4, eff. July 2, 1995. 2026, 318:29, 30, eff. July 1, 2026 at 12:01 a.m."
+   },
+   "674:15": {
+    "heading": "Appeals; Public Hearing",
+    "source_note": "1983, 447:1, eff. Jan. 1, 1984. 2026, 318:31, eff. July 1, 2026 at 12:01 a.m. Zoning"
+   },
+   "674:16": {
+    "heading": "Grant of Power",
+    "source_note": "1983, 447:1. 1985, 103:19. 1989, 266:14, 15. 1995, 176:1. 1996, 218:1, eff. Aug. 9, 1996. 2024, 271:2, eff. Sept. 24, 2024; 370:1, eff. Jan. 1, 2025. 2025, 188:1, eff. Sept. 13, 2025; 258:1, eff. Sept. 13, 2025. 2026, 217:1, eff. July 1, 2026; 329:1, eff. Sept. 13, 2026."
+   },
+   "674:16-a": {
+    "heading": "On-site Parking Requirements",
+    "source_note": "2024, 370:13, eff. July 1, 2024."
+   },
+   "674:17": {
+    "heading": "Purposes of Zoning Ordinances",
+    "source_note": "1983, 447:1. 1989, 42:2. 1995, 176:2. 2000, 279:2. 2002, 73:2. 2011, 85:2, eff. July 15, 2011. 2022, 272:72, eff. Aug. 23, 2022."
+   },
+   "674:18-a": {
+    "heading": "Alternative Procedure for Adoption of Zoning Ordinances",
+    "source_note": "2024, 370:12, eff. July 1, 2024."
+   },
+   "674:21": {
+    "heading": "Innovative Land Use Controls",
+    "source_note": "1983, 447:1. 1988, 149:1, 2. 1991, 283:1, 2. 1992, 42:1. 1994, 278:1. 2002, 236:1, 2. 2004, 71:1, 2; 199:2, 3. 2005, 61:1, 2. 2008, 63:1. 2012, 106:1, 2. 2013, 270:5, 6. 2015, 31:1, eff. July 6, 2015. 2016, 6:3, 4, eff. June 1, 2017. 2025, 58:1, eff. Aug. 1, 2025."
+   },
+   "674:21-a": {
+    "heading": "Development Restrictions Enforceable",
+    "source_note": "1988, 149:3. 2002, 236:3, eff. July 16, 2002. Section 674:21-b [RSA 674:21-b effective April 1, 2027.] 674:21-b Prohibition of Certain Municipal Development Restrictions. – I. Municipalities shall not limit maximum road length so as to impede development, provided that the proposed roadway or extension thereof fully complies with the state fire code. II. Municipalities shall not impose a cap on the number of housing lots on a dead-end road or street unless such cap in compliance with the state fire code and National Fire Protection Association (NFPA) standard 1141, and provided that the propos"
+   },
+   "674:23": {
+    "heading": "Temporary Moratoria and Limitations on Building Permits and the Approval of Subdivisions a",
+    "source_note": "1983, 447:1. 1989, 266:16. 1997, 15:1. 2008, 360:2, eff. July 11, 2008. Commission to Study the Historical Evolution of the New Hampshire Zoning Enabling Act Section 674:23-a [RSA 674:23-a repealed by 2025, 2:3, effective November 1, 2026.] 674:23-a Commission Established. – There is established a commission to study the historical evolution of New Hampshire's zoning enabling act, currently codified at RSA 674:16. The legislative intent is to study the evolution of the New Hampshire Zoning Enabling Act as it turns 100 this year. The goal is to see how the New Hampshire Zoning Enabling Act has "
+   },
+   "674:27": {
+    "heading": "Commercial Exceptions Under Interim Zoning Ordinance",
+    "source_note": "1983, 447:1, eff. Jan. 1, 1984. 2017, 59:1, eff. Aug. 1, 2017. 2019, 242:3, eff. Oct. 10, 2019."
+   },
+   "674:29": {
+    "heading": "Board of Adjustment and Administrative Provisions Under Interim Zoning Ordinance",
+    "source_note": "1983, 447:1, eff. Jan. 1, 1984. 2026, 318:32, eff. July 1, 2026 at 12:01 a.m."
+   },
+   "674:30": {
+    "heading": "Utility Structures",
+    "source_note": "1983, 447:1. 1986, 147:1. 1987, 152:1. 1998, 124:5. 2006, 294:4, eff. Aug. 14, 2006. 2026, 318:33, 34, eff. July 1, 2026 at 12:01 a.m. Manufactured Housing"
+   },
+   "674:32": {
+    "heading": "Manufactured Housing",
+    "source_note": "1983, 447:1. 1986, 91:2. 1987, 378:1. 1993, 158:1, eff. July 23, 1993. 2024, 23:1, eff. July 19, 2024. Agricultural Uses of Land"
+   },
+   "674:32-a": {
+    "heading": "Presumption",
+    "source_note": "2000, 279:3, eff. July 1, 2001. 2019, 338:5, eff. Sept. 5, 2019."
+   },
+   "674:32-b": {
+    "heading": "Existing Agricultural Uses and Activities",
+    "source_note": "2000, 279:3, eff. July 1, 2001. 2016, 86:1, eff. July 18, 2016; 267:4, eff. June 16, 2016; 267:7, eff. July 18, 2016 at 12:01 a.m. 2018, 56:1, eff. July 15, 2018. 2019, 338:6, eff. Sept. 5, 2019."
+   },
+   "674:32-c": {
+    "heading": "Other General Provisions",
+    "source_note": "2000, 279:3, eff. July 1, 2001. 2019, 338:7, eff. Sept. 5, 2019. 2026, 318:35, eff. July 1, 2026 at 12:01 a.m."
+   },
+   "674:32-d": {
+    "heading": "Agritourism Permitted",
+    "source_note": "2016, 267:5, eff. June 16, 2016. Zoning Board of Adjustment and Building Code Board of Appeals"
+   },
+   "674:33": {
+    "heading": "Powers of Zoning Board of Adjustment",
+    "source_note": "1983, 447:1. 1985, 103:20. 1987, 256:1. 1998, 218:1. 2009, 307:6. 2013, 93:1, 2, eff. Aug. 19, 2013; 267:9, eff. Sept. 22, 2013; 270:3, eff. Sept. 22, 2013. 2018, 75:1, 2, eff. July 24, 2018; 168:1, 2, eff. Aug. 7, 2018; 214:1, eff. Aug. 7, 2018. 2022, 272:74, eff. Aug. 23, 2022."
+   },
+   "674:33-a": {
+    "heading": "Equitable Waiver of Dimensional Requirement",
+    "source_note": "1996, 226:4, eff. Jan. 1, 1997. Section 674:34 Repealed by 2026, 318:64, IV, eff. July 1, 2026. For derivation information, see the Historical and Statutory Notes. 674:34 Repealed by 2026, 318:64, IV, eff. July 1, 2026 at 12:01 a.m. – Regulation of Subdivision of Land"
+   },
+   "674:36": {
+    "heading": "Subdivision Regulations",
+    "source_note": "1983, 447:1. 1986, 200:2. 1988, 3:1. 2002, 73:3; 236:4. 2004, 71:4; 199:4. 2009, 292:1. 2011, 203:1. 2013, 76:2, eff. Jan. 1, 2014; 207:1, eff. Sept. 8, 2013. 2023, 208:1, eff. Oct. 3, 2023."
+   },
+   "674:39": {
+    "heading": "Seven-Year Exemption",
+    "source_note": "1983, 447:1. 1989, 266:17, 18. 1991, 331:1, 2. 1995, 43:5; 291:7, 8. 2004, 199:1. 2009, 93:1. 2011, 215:1, eff. June 27, 2011. 2025, 186:1, eff. July 1, 2025."
+   },
+   "674:39-a": {
+    "heading": "Voluntary Merger",
+    "source_note": "1995, 291:9. 2010, 345:1, eff. Sept. 18, 2010. 2016, 327:1, eff. Aug. 23, 2016. Section 674:39-aa 674:39-aa Restoration of Involuntarily Merged Lots. – I. In this section: (a) \"Involuntary merger\" and \"involuntarily merged\" mean lots merged by municipal action for zoning, assessing, or taxation purposes without the consent of the owner. (b) \"Owner\" means the person or entity that holds legal title to the lots in question, even if such person or entity did not hold legal title at the time of the involuntary merger. (c) \"Voluntary merger\" and \"voluntarily merged\" mean a merger under RSA 674:39-a"
+   },
+   "674:41": {
+    "heading": "Erection of Buildings on Streets; Appeals",
+    "source_note": "1983, 447:1. 1988, 131:2, 3. 1989, 266:20. 1995, 291:10. 1998, 344:6. 2002, 270:1, 5. 2004, 154:1, 2. 2005, 226:1, 2, eff. Sept. 3, 2005. 2025, 175:1, eff. Sept. 13, 2025; 256:1, eff. July 1, 2026. 2026, 318:36, 37, eff. July 1, 2026 at 12:01 a.m."
+   },
+   "674:43": {
+    "heading": "Power to Review Site Plans",
+    "source_note": "1983, 447:1. 1987, 256:2. 1988, 9:1. 1995, 303:3. 2005, 33:1. 2013, 267:10, eff. Sept. 22, 2013. 2025, 141:213, eff. June 30, 2025."
+   },
+   "674:50": {
+    "heading": "Remedies for Violations",
+    "source_note": "1983, 447:1, eff. Jan. 1, 1984. Building Codes Section 674:51 Repealed by 2025, 276:13, II, eff. July 1, 2026. For derivation information, see the Historical and Statutory Notes. 674:51 Repealed by 2025, 276:13, II, eff. July 1, 2026. –"
+   },
+   "674:54": {
+    "heading": "Governmental Land Uses",
+    "source_note": "1996, 262:1. 1998, 281:2. 2007, 29:1, eff. May 14, 2007; 361:32, eff. July 17, 2007. 2026, 118:2, eff. Aug. 4, 2026. Wetlands"
+   },
+   "674:60": {
+    "heading": "Procedure",
+    "source_note": "2008, 299:2. 2010, 150:1, eff. June 14, 2010. 2026, 318:38, eff. July 1, 2026 at 12:01 a.m."
+   },
+   "674:63": {
+    "heading": "Municipal Regulations of Small Wind Energy Systems",
+    "source_note": "2008, 357:1, eff. July 11, 2009. 2018, 2:1, eff. Mar. 27, 2018/ 2026, 318:39, eff. July 1, 2026 at 12:01 a.m."
+   },
+   "674:66": {
+    "heading": "Abutter and Regional Notification",
+    "source_note": "2008, 357:1, eff. July 11, 2009. 2017, 59:2, eff. Aug. 1, 2017. 2019, 242:3, eff. Oct. 10, 2019. 2026, 318:40, eff. July 1, 2026 at 12:01 a.m. Traditional Commercial and Recreational Fishing Protection Act"
+   },
+   "674:67": {
+    "heading": "Definitions",
+    "source_note": "2015, 236:2, eff. Sept. 11, 2015."
+   },
+   "674:68": {
+    "heading": "Protection of Commercial and Recreational Fishing Operations",
+    "source_note": "2015, 236:2, eff. Sept. 11, 2015."
+   },
+   "674:69": {
+    "heading": "Local Ordinances Prohibited",
+    "source_note": "2015, 236:2, eff. Sept. 11, 2015."
+   },
+   "674:70": {
+    "heading": "Construction of Subdivision",
+    "source_note": "2015, 236:2, eff. Sept. 11, 2015. Accessory Dwelling Units"
+   },
+   "674:71": {
+    "heading": "Definitions",
+    "source_note": "2016, 6:2, eff. June 1, 2017. 2025, 197:1, eff. July 1, 2025. 2026, 210:1, eff. Aug. 31, 2026."
+   },
+   "674:72": {
+    "heading": "Accessory Dwelling Units",
+    "source_note": "2016, 6:2, eff. June 1, 2017. 2017, 89:1, eff. June 5, 2017; 238:4, eff. Sept. 16, 2017. 2025, 197:2, eff. July 1, 2025. 2026, 210:2, eff. Aug. 31, 2026."
+   },
+   "674:73": {
+    "heading": "Detached Accessory Dwelling Units",
+    "source_note": "2016, 6:2, eff. June 1, 2017. 2025, 197:3, eff. July 1, 2025. Protection of Pre-existing, Non-conforming Use Status for Summer Camps"
+   },
+   "674:74": {
+    "heading": "Protection of Pre-existing, Non-conforming Use Status for Summer Camps",
+    "source_note": "2021, 121:6, eff. July 9, 2021. Advance Pipeline Notification"
+   },
+   "674:75": {
+    "heading": "Advance Pipeline Notification",
+    "source_note": "2022, 75:2, eff. Jan. 1, 2023. Religious Use of Land and Structures"
+   },
+   "674:76": {
+    "heading": "Religious Use of Land and Structures",
+    "source_note": "2022, 291:1, eff. July 1, 2022. Maximum Capacity and Height Potential for New Construction"
+   },
+   "674:77": {
+    "heading": "Definitions",
+    "source_note": "2025, 301:1, eff. Sept. 30, 2025."
+   },
+   "674:78": {
+    "heading": "Amendment to Zoning Regulations",
+    "source_note": "2025, 301:1, eff. Sept. 30, 2025. Multi-Family Residential Development on Commercially Zoned Land"
+   },
+   "674:79": {
+    "heading": "Definitions",
+    "source_note": "2025, 201:1, eff. July 1, 2026."
+   },
+   "674:80": {
+    "heading": "Amendment to Zoning Regulations",
+    "source_note": "2025, 201:1, eff. July 1, 2026. 2026, 319:1, eff. July 1, 2026 at 12:01 a.m.; 329:6, eff. Sept. 13, 2026. Child Care Centers"
+   },
+   "674:81": {
+    "heading": "Child Care Centers",
+    "source_note": "2026, 217:2, eff. July 1, 2026. Innovative Housing Structures Section 674:82 [RSA 674:82 effective Sept. 13, 2026.] 674:82 Definitions. – As used in this subdivision: I. \"Dwelling site\" means the property where the innovative housing structure is or will be located when used as a dwelling unit. II. \"Innovative housing structure\" or \"IHS\" means a unique single residential unit such as a tiny house, tiny house on wheels, or a yurt. III. \"Off-site construction\" means, for the purposes of this subdivision, any tiny house of closed construction, which is made or assembled in manufacturing facilitie"
+   }
+  },
+  "reading": "gc.nh.gov robots rules read (Crawl-delay 11 s honoured); RSA pages, the 2026 chaptered list and bill status pages read through the guard. The bill status root answers 403 (refusal recorded, final), so bill texts and earlier years' chaptered lists, which the site serves only through form posts, were not read: each law is cited to the RSA text in force and its source note."
+ },
+ "laws": [
+  {
+   "id": "NH-SB282-2025",
+   "law": "Single-stair residential buildings up to 4 floors (2025 N.H. Laws ch. 257; SB 282 in the statute register)",
+   "citation": "RSA 155-A:2, XII",
+   "session_law": "2025, 257:1",
+   "status": "enacted",
+   "enacted": "2025",
+   "effective_date": "2025-07-15",
+   "effective_basis": "RSA 155-A:2 source note: 2025, 257:1, eff. July 15, 2025",
+   "reach": "every residential building of up to 4 floors in New Hampshire (the state building code, statewide), under conditions the review board sets",
+   "mandate": "mandate",
+   "levers": [
+    "single_stair"
+   ],
+   "treatment": "applied",
+   "reading": "Residential buildings up to 4 floors above grade may have one stairway, under conditions the building code review board sets.",
+   "source": {
+    "url": "https://gc.nh.gov/rsa/html/XII/155-A/155-A-2.htm",
+    "retrieved": "2026-11-26",
+    "sha256": "82cbd43a683a5fcffac8e675f71761a8b7a2ab7dc7c92f22f8d00f1e5ce95628",
+    "text_path": "bills/sources/NH_RSA_155-A_2.txt",
+    "text_sha256": "46a509622d928daa850c1d7bbe8a20ee68df922fdb522c49105ee377ca10ba9e",
+    "read_by": "bills/law_ledger.py fetch"
+   },
+   "quotes": [
+    {
+     "what": "single stair",
+     "citation": {
+      "page": 1,
+      "line": 15,
+      "page_end": 1,
+      "line_end": 15,
+      "quote": "4 floors above grade plane shall be allowed to have only one stairway"
+     }
+    },
+    {
+     "what": "effective date",
+     "citation": {
+      "page": 1,
+      "line": 16,
+      "page_end": 1,
+      "line_end": 16,
+      "quote": "2025, 257:1, eff. July 15, 2025;"
+     }
+    }
+   ],
+   "lever_flag": {
+    "flag": "single-stair",
+    "value": "nh_sb282"
+   },
+   "model_lever": "single_stair",
+   "register_id": "NH-SB282-2025"
+  },
+  {
+   "id": "NH-RSA674-80-2025",
+   "law": "Multi-family homes on commercially zoned land (2025 N.H. Laws ch. 201, as amended 2026 chs. 319 and 329)",
+   "citation": "RSA 674:79 to 674:80",
+   "session_law": "2025, 201:1; 2026, 319:1; 2026, 329:6",
+   "status": "enacted",
+   "enacted": "2025",
+   "effective_date": "2026-07-01",
+   "effective_basis": "RSA 674:80 source note: 2025, 201:1, eff. July 1, 2026 (as a matter of right from Sept. 13, 2026, 329:6). The statute register's secondary source placed it at RSA 674:77 to 78, which the official text shows is the floor-area act (2025, ch. 301)",
+   "reach": "every municipality with commercially zoned land in New Hampshire (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "commercial_by_right"
+   ],
+   "treatment": "applied",
+   "reading": "Municipalities must allow multi-family homes on commercially zoned land where infrastructure is adequate; from September 13, 2026 as a matter of right, with no affordability set-aside.",
+   "source": {
+    "url": "https://gc.nh.gov/rsa/html/LXIV/674/674-mrg.htm",
+    "retrieved": "2026-11-26",
+    "sha256": "284b69da9a3eeda16735f0bd2c55dab4179fc532e06a14432ebf4f48184e735b",
+    "text_path": "bills/sources/NH_RSA_674_80.txt",
+    "text_sha256": "1c479a04fadb1b3cdffe82416b5178240ea3be04c679645dedae62aec55a2b29",
+    "read_by": "bills/law_ledger.py fetch"
+   },
+   "quotes": [
+    {
+     "what": "the rule",
+     "citation": {
+      "page": 1,
+      "line": 2,
+      "page_end": 1,
+      "line_end": 2,
+      "quote": "municipalities shall allow multi-family dwelling units, as defined in RSA 674:43,"
+     }
+    },
+    {
+     "what": "by right",
+     "citation": {
+      "page": 1,
+      "line": 9,
+      "page_end": 1,
+      "line_end": 9,
+      "quote": "Multi-family dwelling units shall be allowed as a matter of right,"
+     }
+    },
+    {
+     "what": "effective date",
+     "citation": {
+      "page": 1,
+      "line": 14,
+      "page_end": 1,
+      "line_end": 14,
+      "quote": "2025, 201:1, eff. July 1, 2026."
+     }
+    }
+   ],
+   "lever_flag": {
+    "flag": "commercial-by-right",
+    "value": "nh_rsa674_80"
+   },
+   "model_lever": "commercial_by_right",
+   "register_id": "NH-HB631-2025"
+  },
+  {
+   "id": "NH-RSA674-72-2016",
+   "law": "One accessory dwelling unit per single-family home (2016 N.H. Laws ch. 6)",
+   "citation": "RSA 674:71 to 674:73",
+   "session_law": "2016, 6:2",
+   "status": "enacted",
+   "enacted": "2016",
+   "effective_date": "2017-06-01",
+   "effective_basis": "RSA 674:72 source note: 2016, 6:2, eff. June 1, 2017",
+   "reach": "every municipality that zones (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "adu"
+   ],
+   "treatment": "in_history",
+   "reading": "Towns that zone must allow ADUs wherever single-family homes are allowed.",
+   "source": {
+    "url": "https://gc.nh.gov/rsa/html/LXIV/674/674-mrg.htm",
+    "retrieved": "2026-11-26",
+    "sha256": "284b69da9a3eeda16735f0bd2c55dab4179fc532e06a14432ebf4f48184e735b",
+    "text_path": "bills/sources/NH_RSA_674_72.txt",
+    "text_sha256": "2355e150894aca4ef54255d9baa5b143c0cc63b59110f5ccc62f099bbcc794d4",
+    "read_by": "bills/law_ledger.py fetch"
+   },
+   "quotes": [
+    {
+     "what": "the rule",
+     "citation": {
+      "page": 1,
+      "line": 2,
+      "page_end": 1,
+      "line_end": 2,
+      "quote": "shall allow accessory dwelling units in all zoning districts that permit single-family dwellings."
+     }
+    },
+    {
+     "what": "effective date",
+     "citation": {
+      "page": 1,
+      "line": 15,
+      "page_end": 1,
+      "line_end": 15,
+      "quote": "Source. 2016, 6:2, eff. June 1, 2017. 2017, 89:1,"
+     }
+    }
+   ],
+   "reason": "In force since 2017, before the start years, so the permit history carries it. The ADU benchmark is measured against this law (its comparison point), so it is never added to the ADU result either."
+  },
+  {
+   "id": "NH-RSA674-72-2025",
+   "law": "ADU amendments: attached or detached by right, size and parking limits (2025 N.H. Laws ch. 197; HB 577)",
+   "citation": "RSA 674:71 to 674:73",
+   "session_law": "2025, 197:1 to 3",
+   "status": "enacted",
+   "enacted": "2025",
+   "effective_date": "2025-07-01",
+   "effective_basis": "RSA 674:72 source note: 2025, 197:2, eff. July 1, 2025",
+   "reach": "every municipality that zones (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "adu"
+   ],
+   "treatment": "not_modelled",
+   "reading": "One ADU, attached or detached, as a matter of right; living space at least 750 square feet may not be restricted further; at most one added parking space.",
+   "source": {
+    "url": "https://gc.nh.gov/rsa/html/LXIV/674/674-mrg.htm",
+    "retrieved": "2026-11-26",
+    "sha256": "284b69da9a3eeda16735f0bd2c55dab4179fc532e06a14432ebf4f48184e735b",
+    "text_path": "bills/sources/NH_RSA_674_72.txt",
+    "text_sha256": "2355e150894aca4ef54255d9baa5b143c0cc63b59110f5ccc62f099bbcc794d4",
+    "read_by": "bills/law_ledger.py fetch"
+   },
+   "quotes": [
+    {
+     "what": "by right",
+     "citation": {
+      "page": 1,
+      "line": 2,
+      "page_end": 1,
+      "line_end": 2,
+      "quote": "One accessory dwelling unit, which may be either attached or detached, shall be allowed"
+     }
+    },
+    {
+     "what": "effective date",
+     "citation": {
+      "page": 1,
+      "line": 15,
+      "page_end": 1,
+      "line_end": 15,
+      "quote": "2025, 197:2, eff. July 1, 2025."
+     }
+    }
+   ],
+   "reason": "The ADU benchmark's comparison point already prices New Hampshire's ADU law as amended, as one law; no scenario flag runs the 2025 amendment's added part alone, so the path does not add it. Likely bias: current law under, by the amendment's ADUs not yet in the 2023 to 2025 permits.",
+   "bias": "under"
+  },
+  {
+   "id": "NH-RSA674-72-2026",
+   "law": "ADUs within or attached to non-conforming structures (2026 N.H. Laws ch. 210; HB 1079)",
+   "citation": "RSA 674:71 to 674:72",
+   "session_law": "2026, 210:1 to 2",
+   "status": "enacted",
+   "enacted": "2026-07-02",
+   "effective_date": "2026-08-31",
+   "effective_basis": "RSA 674:72 source note: 2026, 210:2, eff. Aug. 31, 2026; signed 07/02/2026 (bill status page)",
+   "reach": "every municipality that zones (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "adu"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Towns must allow ADUs converted from existing structures, such as detached garages, even where those structures break today's setback or lot coverage rules.",
+   "source": {
+    "url": "https://gc.nh.gov/rsa/html/LXIV/674/674-mrg.htm",
+    "retrieved": "2026-11-26",
+    "sha256": "284b69da9a3eeda16735f0bd2c55dab4179fc532e06a14432ebf4f48184e735b",
+    "text_path": "bills/sources/NH_RSA_674_72.txt",
+    "text_sha256": "2355e150894aca4ef54255d9baa5b143c0cc63b59110f5ccc62f099bbcc794d4",
+    "read_by": "bills/law_ledger.py fetch"
+   },
+   "quotes": [
+    {
+     "what": "the rule",
+     "citation": {
+      "page": 1,
+      "line": 12,
+      "page_end": 1,
+      "line_end": 12,
+      "quote": "shall allow accessory dwelling units to be converted from existing structures,"
+     }
+    },
+    {
+     "what": "effective date",
+     "citation": {
+      "page": 1,
+      "line": 15,
+      "page_end": 1,
+      "line_end": 15,
+      "quote": "2026, 210:2, eff. Aug. 31, 2026."
+     }
+    }
+   ],
+   "reason": "The model's ADU types (garage and interior conversions among them) do not separate structures that break today's dimensional rules, so no flag runs this amendment. Likely bias: current law under, small.",
+   "bias": "under"
+  },
+  {
+   "id": "NH-RSA674-16-VII",
+   "law": "At most one required parking space per home",
+   "citation": "RSA 674:16, VII",
+   "session_law": "one of 2024, 271:2; 2024, 370:1; 2025, 188:1; 2025, 258:1 (the source note does not say which added paragraph VII); amended 2026, 329:1",
+   "status": "enacted",
+   "enacted": "2024 or 2025",
+   "effective_date": null,
+   "effective_basis": "Not established from the records read: the paragraph took effect between Sept. 24, 2024 and Sept. 13, 2025 (the source note's dates); the chaptered texts that would say which are served only through form posts, not read",
+   "reach": "every municipality that zones (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "parking"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Towns may regulate parking but may not require more than one residential space per home (from September 13, 2026, nor require it to be garaged).",
+   "source": {
+    "url": "https://gc.nh.gov/rsa/html/LXIV/674/674-mrg.htm",
+    "retrieved": "2026-11-26",
+    "sha256": "284b69da9a3eeda16735f0bd2c55dab4179fc532e06a14432ebf4f48184e735b",
+    "text_path": "bills/sources/NH_RSA_674_16.txt",
+    "text_sha256": "8ce45ca218761aef93f571a7a09ae8988fea4fff109834e12472bd8b14a2c2af",
+    "read_by": "bills/law_ledger.py fetch"
+   },
+   "quotes": [
+    {
+     "what": "the cap",
+     "citation": {
+      "page": 1,
+      "line": 9,
+      "page_end": 1,
+      "line_end": 9,
+      "quote": "but shall not require more than one residential parking space per unit."
+     }
+    }
+   ],
+   "reason": "Its effective date is not established, so the registered ramp rule cannot be applied; and the parking cap lever acts on buildings of two or more homes only. Likely bias: current law under (a parking cap that took effect in 2024 or 2025 is at most partly in the start years).",
+   "bias": "under"
+  },
+  {
+   "id": "NH-RSA674-16a-2024",
+   "law": "Alternative parking solutions (2024 N.H. Laws ch. 370)",
+   "citation": "RSA 674:16-a",
+   "session_law": "2024, 370:13",
+   "status": "enacted",
+   "enacted": "2024",
+   "effective_date": "2024-07-01",
+   "effective_basis": "RSA 674:16-a source note: 2024, 370:13, eff. July 1, 2024",
+   "reach": "every planning board (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "parking"
+   ],
+   "treatment": "not_modelled",
+   "reading": "A planning board must approve an applicant's alternative parking solution that meets the parking demand of a residential use.",
+   "source": {
+    "url": "https://gc.nh.gov/rsa/html/LXIV/674/674-mrg.htm",
+    "retrieved": "2026-11-26",
+    "sha256": "284b69da9a3eeda16735f0bd2c55dab4179fc532e06a14432ebf4f48184e735b",
+    "text_path": "bills/sources/NH_RSA_674_16-a.txt",
+    "text_sha256": "ca110461614ac865b1a38d6d25ab654496e5b221e88d1ee8f03cf18b002bc8f0",
+    "read_by": "bills/law_ledger.py fetch"
+   },
+   "quotes": [
+    {
+     "what": "the rule",
+     "citation": {
+      "page": 1,
+      "line": 4,
+      "page_end": 1,
+      "line_end": 4,
+      "quote": "a planning board shall be required to approve the alternative parking solution"
+     }
+    },
+    {
+     "what": "effective date",
+     "citation": {
+      "page": 1,
+      "line": 7,
+      "page_end": 1,
+      "line_end": 7,
+      "quote": "Source. 2024, 370:13, eff. July 1, 2024."
+     }
+    }
+   ],
+   "reason": "An approval rule for substitutes, not a lower minimum; no parking lever setting expresses it. Likely bias: current law under, small (it is partly in the 2024 and 2025 permits).",
+   "bias": "under"
+  }
+ ],
+ "federal": [
+  {
+   "id": "US-PL119-101-2026",
+   "law": "21st Century ROAD to Housing Act, Sec. 301 (Pub. L. 119-101, 2026-07-11)",
+   "levers": [
+    "manufactured_housing"
+   ],
+   "treatment": "not_modelled",
+   "reason": "Manufactured homes are outside the building-permit measure (they are shipments and placements), so the path does not carry them; the manufactured housing lever (road301) reports them as their own line."
+  },
+  {
+   "id": "US-PL119-21-2025",
+   "law": "Housing credit ceiling raised 12% from 2026 (Pub. L. 119-21 sec. 70422)",
+   "levers": [
+    "housing_tax_credit"
+   ],
+   "treatment": "not_modelled",
+   "reason": "The housing tax credit line is built but not adopted (limit 34)."
+  }
+ ],
+ "applied": [
+  "NH-SB282-2025",
+  "NH-RSA674-80-2025"
+ ],
+ "benchmark_register": {
+  "adu": {
+   "status": "state_law",
+   "ledger_id": "NH-RSA674-72-2016",
+   "differs": [
+    "Towns may require one added parking space (the benchmark adds none)",
+    "Towns may require the owner to live on site"
+   ],
+   "note": "One ADU, attached or detached, by right wherever single-family homes are allowed (as amended 2025).",
+   "citation": "RSA 674:71 to 674:73",
+   "effective_date": "2017-06-01",
+   "fetched": true,
+   "source_url": "https://gc.nh.gov/rsa/html/LXIV/674/674-mrg.htm"
+  },
+  "missing_middle": {
+   "status": "none_in_screen",
+   "note": "No statewide rule for two to six homes on single-family lots in chapter 674."
+  },
+  "tod": {
+   "status": "none_in_screen",
+   "note": "No statewide transit-area density rule in chapter 674."
+  },
+  "parking": {
+   "status": "partial_state_law",
+   "ledger_id": "NH-RSA674-16-VII",
+   "differs": [
+    "A cap of one space per home, not removal of minimums"
+   ],
+   "citation": "RSA 674:16, VII",
+   "effective_date": null,
+   "fetched": true,
+   "source_url": "https://gc.nh.gov/rsa/html/LXIV/674/674-mrg.htm"
+  },
+  "fees": {
+   "status": "none_in_screen",
+   "note": "RSA 674:21, V (impact fees) was amended in 2025 (ch. 58, eff. Aug. 1, 2025); the text in force sets rules for how fees are calculated, kept and refunded, not a cut in their amount, so no state law matches the benchmark. Which words the 2025 chapter changed is not identified from the text in force alone."
+  }
+ }
+}
