@@ -72,6 +72,20 @@ First clone, tip 780aa11b (2026-11-27 00:31 to 01:11 UTC):
 
 The same branch also fixes the red GitHub CI run on `f5/build` 3140f405f (run 45273092205; 8 failures in the test job, 7 in the reproduce job): the test and reproduce jobs check out the full history (`fetch-depth: 0`), the E-192 tool's truth-row refusal runs before it reads any data table, and the live-data checks of three tests skip with a printed reason on fixture data (D-438). The second clone below re-proves the gates after the fix.
 
+Second clone, tip 8026a0ab (2026-11-27 11:20 to 13:35 UTC), after the fix, the same commands:
+
+| Step | Result | Time |
+| --- | --- | --- |
+| Setup | exit 0 | 3 s |
+| Tests (`bash scripts/test.sh`) | **exit 0**: Python 2,444 passed, 48 skipped; model and app 875 passed, 22 skipped; law package 136 passed, 13 skipped; lens package 74 passed, 4 skipped; both typechecks and both package rule checks pass. Every skip prints its reason (inputs that are not committed: live tables, full data runs, the acquired law corpus) | 5,169 s (the Python suite 1,307 s; the machine was shared) |
+| Reproduce (`make all FIXTURES=1`) | **exit 0**: Python 2,446 passed, 46 skipped; the other suites as above | 2,914 s |
+| Golden (`make golden-ci`) | exit 0: all three states match | 17 s |
+| SBOM (`make sbom`) | `SBOM check: PASS` | 6 s |
+
+`make golden-ci` rewrites the timing fields of `validation/golden/status_fixtures.json` (timings only), as noted for gate 1. The temporary clone was deleted afterwards.
+
+**GitHub CI on `f5/clean` (not yet green, infrastructure).** Two manual runs (45917235059 on 780aa11b, 46008519939 on 8026a0ab) did not reach the tests: the SBOM job passed, and the test, reproduce and rules jobs ended with "The self-hosted runner lost communication with the server" while the shared machine ran at a load average near 110 with other work; runs on `f5/build` were cancelled or queued over the same hours. The fresh clones above run the same commands as the test and reproduce jobs; a CI run on an idle runner is still owed.
+
 ## Commands to repeat this dry run
 
 ```sh
