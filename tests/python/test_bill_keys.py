@@ -129,7 +129,10 @@ def test_open_states_only_where_no_official_channel_is_allowed(key, monkeypatch)
     monkeypatch.setattr(watch, "load_watch", lambda abbr: None)
     monkeypatch.setattr(watch, "app_file", lambda: {})
     monkeypatch.setattr("bills.keys.get_key", lambda s: key)
+    backups = []
+    monkeypatch.setattr(watch, "legiscan_backup", lambda abbr, k: backups.append(abbr) or (None, {"channel": "LegiScan API", "reads": []}))
     watch.run(["in", "ok", "oh", "az", "pa", "fl"], keyed=True)
+    assert backups == ["in", "ok", "oh", "az", "fl"]  # LegiScan only where Open States (and the official list) had a gap
     assert calls == ["in", "ok", "oh", "az", "fl"]  # Florida only after its official read failed
     assert "pa" in official and "fl" in official
 

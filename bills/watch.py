@@ -1012,6 +1012,39 @@ def write_json(p: Path, d: dict) -> None:
     p.write_text(redact(json.dumps(d, indent=1, ensure_ascii=False)) + "\n")
 
 
+LS_SOURCE = "LegiScan (legiscan.com, a third party; data under CC BY 4.0)"
+
+
+def legiscan_backup(abbr: str, key) -> tuple[list[dict] | None, dict]:
+    """A state's current bills from LegiScan, where Open States and the official channel both failed (one query)."""
+    from bills import legiscan
+    access: dict = {"channel": "LegiScan API", "reads": []}
+    try:
+        d, row = legiscan.ls_get("getMasterList", {"state": abbr.upper()}, key)
+    except legiscan.QuotaStop as e:
+        access["reads"].append({"verdict": "not read", "reason": str(e)})
+        return None, access
+    access["reads"].append(row)
+    if d is None:
+        return None, access
+    access["session"] = ((d.get("masterlist") or {}).get("session") or {}).get("session_name")
+    return legiscan.parse_masterlist(d, abbr), access
+
+
+def legiscan_cross_check(abbr: str, key, rule: dict, w: dict) -> dict:
+    """LegiScan beside a state read from Open States: notes where they disagree, kept apart and never merged."""
+    from bills import legiscan
+    try:
+        d, row = legiscan.ls_get("getMasterList", {"state": abbr.upper()}, key)
+    except legiscan.QuotaStop as e:
+        return {"source": legiscan.CREDIT, "checked": now_utc()[:10], "verdict": "not read", "reason": str(e), "notes": []}
+    if d is None:
+        return {"source": legiscan.CREDIT, "checked": now_utc()[:10], "verdict": row["verdict"], "reason": row.get("reason"), "notes": []}
+    recs = legiscan.parse_masterlist(d, abbr)
+    notes = legiscan.cross_check(w["bills"], recs, lambda r: bool(relevance(rule, abbr, " ".join(x for x in (r["title"], r.get("plain_title")) if x), [])))
+    return {"source": legiscan.CREDIT, "checked": now_utc()[:10], "verdict": "read", "read": row, "notes": notes[:50], "notes_total": len(notes)}
+
+
 def os_session_rule(rule: dict, abbr: str, access: dict) -> None:
     """The session rule for a state read from Open States: its session and end date as Open States lists them."""
     info = access.get("session_info") or {}
@@ -1026,11 +1059,13 @@ def run(states: list[str], keyed: bool = True) -> None:
     every other state keeps its official channel. Without a key nothing changes from the official-only run."""
     rule = load_rule()
     enc = encoded_bills()
-    os_key = None
+    os_key = ls_key = None
     if keyed:
         from bills.keys import get_key
         os_key = get_key("openstates")
+        ls_key = get_key("legiscan")
         print("Open States key:", "found" if os_key else "none (official channels only)", flush=True)
+        print("LegiScan key:", "found (backup and cross-check only)" if ls_key else "none", flush=True)
     budget = OsBudget()
     for abbr in states:
         previous = load_watch(abbr)
@@ -1046,15 +1081,25 @@ def run(states: list[str], keyed: bool = True) -> None:
                 access = os_access | {"official_channel": access} if records is not None else access | {"open_states": os_access}
             elif os_access is not None:
                 access["open_states"] = os_access
+        if records is None and ls_key is not None and abbr in OS_STATES | OS_GAP_FILL:
+            ls_records, ls_access = legiscan_backup(abbr, ls_key)
+            if ls_records is not None:
+                records, access = ls_records, ls_access | {"earlier_channels": access}
         if records is not None and access.get("channel") == "Open States API v3":
             access["source"] = OS_SOURCE
             os_session_rule(rule, abbr, access)
+        if records is not None and access.get("channel") == "LegiScan API":
+            access["source"] = LS_SOURCE
+            rule["sessions"][abbr] = {"name": access.get("session") or "current session", "ends": None,
+                                      "basis": "LegiScan's status codes decide enactment, vetoes and failure."}
         if records is None:
             w = hand_watch(abbr, checked, access, refusal or "not read", previous)
         else:
             w = build_watch(abbr, records, rule, {"checked_utc": checked, "access": access}, previous, enc.get(abbr, {}))
             w["last_read"] = checked
             w["source"] = access.get("source") or "official"
+            if ls_key is not None and access.get("channel") == "Open States API v3":
+                w["cross_check"] = legiscan_cross_check(abbr, ls_key, rule, w)
             fetch_texts(abbr, w)
         write_json(WATCH / f"{abbr}.json", w)
         print(f"{abbr}: {w['verdict']}: {w['summary']}", flush=True)
@@ -1115,6 +1160,9 @@ def app_file() -> dict:
         states[w["state"]] = {
             "name": w["state_name"], "checked": w["check_date"], "verdict": w["verdict"], "reason": w.get("reason_plain"),
             "source": w.get("source") or "official",
+            "cross_check": ({"source": w["cross_check"]["source"], "checked": w["cross_check"]["checked"],
+                             "notes": [screen(n, rules) for n in w["cross_check"].get("notes", [])],
+                             "notes_total": w["cross_check"].get("notes_total", 0)} if w.get("cross_check") else None),
             "session": (w.get("session") or {}).get("name"), "summary": w["summary"],
             "new_bills": [{k: screen(b.get(k), rules) if k not in ("official_url", "last_action_date") else b.get(k) for k in keep}
                           | {"text_url": b.get("text_url"), "text": text_state(b), "mapping": mapping(w["state"], b)}

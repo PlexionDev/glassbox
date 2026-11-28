@@ -101,3 +101,9 @@ Give Glassbox the key once, in the macOS Keychain: `security add-generic-passwor
 also works. Glassbox reads the Keychain first, then the environment, at run time only. It never prints, logs or saves a
 key, never puts it in a web address, and sends it only as the `X-API-KEY` header (`bills/keys.py`; tested in
 `tests/python/test_bill_keys.py`).
+
+**LegiScan (optional).** A LegiScan key (legiscan.com, free tier) stored as `glassbox-legiscan` in the Keychain (or
+`LEGISCAN_API_KEY`) adds a backup where Open States has a gap and a cross-check of the states read from Open States;
+disagreements show as notes beside the list, credited to LegiScan (CC BY 4.0), and are never merged. LegiScan takes the
+key only in the web address, so Glassbox removes it from every record, log line, error and saved answer, never keeps a
+full request address, uses https only, and stops at 9,000 queries a month (the key allows 10,000).

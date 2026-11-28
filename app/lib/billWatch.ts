@@ -32,6 +32,8 @@ export interface StateWatch {
   name: string; checked: string; verdict: "read" | "checked by hand"; reason: string | null; session: string | null; summary: string;
   /** "official", or the third party the records came from (Open States), shown beside the state's list */
   source?: string;
+  /** LegiScan beside a state read from Open States: disagreements as notes, never merged (CC BY 4.0, credited) */
+  cross_check?: { source: string; checked: string; notes: (string | null)[]; notes_total: number } | null;
   new_bills: WatchedBill[]; encoded: EncodedCheck[]; ended_count: number;
 }
 export interface BillWatchFile { schema_version: number; about: string; states: Record<string, StateWatch> }

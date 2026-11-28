@@ -139,6 +139,9 @@ hosts:
   - host: docs.legis.wisconsin.gov
     used_by: "bills/watch.py (D-442 bill watch: Wisconsin proposal lists and histories)"
     terms_basis: "as reviewed for the law corpus (pipeline/law/sources.json wi_leg, 2026-10-18; re-checked 2026-11-27): no terms-of-use page; official legislative records; robots.txt read 2026-11-27: feeds and search disallowed (not read), proposal pages allowed"
+  - host: api.legiscan.com
+    used_by: "bills/legiscan.py (D-442: LegiScan API, backup and cross-check only where Open States has a gap; key in the URL, never stored)"
+    terms_basis: "Paul's ruling (2026-11-27): LegiScan's official API issued the project's key after automated use was described. Terms as relayed with the key (legiscan.com refuses the guard, so its pages were not read through it): data under CC BY 4.0, credit shown on screen; one key; 10,000 queries a month (the watch stops at 9,000). robots.txt is not read for this host's API endpoint only (pipeline/source_access.py ROBOTS_EXEMPT_API, named exception)"
 
 # Per-dataset terms rows (Part C parcel coverage audit, D-290 decision 3, approved D-297). Config only: the guard
 # reads the hosts list above, never this list, so a dataset row does not clear a host and a host basis does not

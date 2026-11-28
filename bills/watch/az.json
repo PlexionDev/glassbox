@@ -2,7 +2,7 @@
  "schema_version": 1,
  "state": "AZ",
  "state_name": "Arizona",
- "checked_utc": "2026-11-28T01:36:33Z",
+ "checked_utc": "2026-11-28T03:24:12Z",
  "check_date": "2026-11-28",
  "verdict": "read",
  "session": {
@@ -19,17 +19,16 @@
   "reads": [
    {
     "url": "https://v3.openstates.org/jurisdictions/ocd-jurisdiction/country:us/state:az/government?include=legislative_sessions",
-    "accessed_utc": "2026-11-28T01:36:33Z",
+    "accessed_utc": "2026-11-28T03:24:12Z",
     "verdict": "read",
     "bytes": 9660,
     "sha256": "828b07578b23dfbd8bcdefb8c9d87af3832a27e0846ca64a4727c3e700dab85d"
    },
    {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aaz%2Fgovernment&session=58th-1st-regular&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=1",
-    "accessed_utc": "2026-11-28T01:36:42Z",
-    "verdict": "read",
-    "bytes": 51489,
-    "sha256": "15ab0b690dc7963acc89be3368ce8f6fdbbf99280cf362cfc48e1400be039202"
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aaz%2Fgovernment&session=58th-1st-regular&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&updated_since=2026-11-28T01%3A36%3A42Z&page=1",
+    "accessed_utc": "2026-11-28T03:24:20Z",
+    "verdict": "refused or error",
+    "reason": "HTTPError: HTTP Error 400: Bad Request"
    }
   ],
   "session": "58th-1st-regular",
@@ -50,6 +49,20 @@
  "bills": [],
  "encoded_checks": [],
  "summary": "0 housing bills in Arizona's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox); 0 new or changed since the last check.",
- "last_read": "2026-11-28T01:36:33Z",
- "source": "Open States API v3 (openstates.org, a third party that gathers the records from the state's own site)"
+ "last_read": "2026-11-28T03:24:12Z",
+ "source": "Open States API v3 (openstates.org, a third party that gathers the records from the state's own site)",
+ "cross_check": {
+  "source": "LegiScan (legiscan.com), data under CC BY 4.0",
+  "checked": "2026-11-28",
+  "verdict": "read",
+  "read": {
+   "url": "https://api.legiscan.com/?op=getMasterList&state=AZ",
+   "accessed_utc": "2026-11-28T03:24:20Z",
+   "verdict": "read",
+   "bytes": 3682,
+   "sha256": "5943a2da5b36ce450e6882e522db5491751e9b7a46ec277d6fffa16ee5bae989"
+  },
+  "notes": [],
+  "notes_total": 0
+ }
 }

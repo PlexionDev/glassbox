@@ -8,6 +8,7 @@
    "verdict": "read",
    "reason": null,
    "source": "official",
+   "cross_check": null,
    "session": "2025-2026 Regular Session",
    "summary": "93 housing bills in Pennsylvania's current record under the written rule; 89 with no final action recorded (85 not reviewed by Glassbox); 0 new or changed since the last check.",
    "new_bills": [
@@ -7286,6 +7287,7 @@
    "verdict": "read",
    "reason": null,
    "source": "official",
+   "cross_check": null,
    "session": "2026 session (second year of the 2025-2026 General Court)",
    "summary": "83 housing bills in New Hampshire's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox); 0 new or changed since the last check.",
    "new_bills": [],
@@ -7298,6 +7300,12 @@
    "verdict": "read",
    "reason": null,
    "source": "Open States API v3 (openstates.org, a third party that gathers the records from the state's own site)",
+   "cross_check": {
+    "source": "LegiScan (legiscan.com), data under CC BY 4.0",
+    "checked": "2026-11-28",
+    "notes": [],
+    "notes_total": 0
+   },
    "session": "2027 Regular Session",
    "summary": "0 housing bills in Indiana's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox); 0 new or changed since the last check.",
    "new_bills": [],
@@ -7310,6 +7318,7 @@
    "verdict": "read",
    "reason": null,
    "source": "official",
+   "cross_check": null,
    "session": "2025-2026 biennium",
    "summary": "21 housing bills in Kansas's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox); 0 new or changed since the last check.",
    "new_bills": [],
@@ -7322,6 +7331,12 @@
    "verdict": "read",
    "reason": null,
    "source": "Open States API v3 (openstates.org, a third party that gathers the records from the state's own site)",
+   "cross_check": {
+    "source": "LegiScan (legiscan.com), data under CC BY 4.0",
+    "checked": "2026-11-28",
+    "notes": [],
+    "notes_total": 0
+   },
    "session": "2027 Regular Session",
    "summary": "0 housing bills in Oklahoma's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox); 0 new or changed since the last check.",
    "new_bills": [],
@@ -7334,6 +7349,7 @@
    "verdict": "read",
    "reason": null,
    "source": "official",
+   "cross_check": null,
    "session": "2027 Regular Session (bills filed before it opens)",
    "summary": "0 housing bills in Florida's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox); 0 new or changed since the last check.",
    "new_bills": [],
@@ -7346,8 +7362,21 @@
    "verdict": "read",
    "reason": null,
    "source": "Open States API v3 (openstates.org, a third party that gathers the records from the state's own site)",
+   "cross_check": {
+    "source": "LegiScan (legiscan.com), data under CC BY 4.0",
+    "checked": "2026-11-28",
+    "notes": [
+     "HB 704: listed by LegiScan as a housing bill, not in the list shown",
+     "SB 120: listed by LegiScan as a housing bill, not in the list shown",
+     "SB 138: listed by LegiScan as a housing bill, not in the list shown",
+     "SB 190: listed by LegiScan as a housing bill, not in the list shown",
+     "SB 250: listed by LegiScan as a housing bill, not in the list shown",
+     "SB 428: listed by LegiScan as a housing bill, not in the list shown"
+    ],
+    "notes_total": 6
+   },
    "session": "136th Legislature (2025-2026)",
-   "summary": "15 housing bills in Ohio's current record under the written rule; 15 with no final action recorded (15 not reviewed by Glassbox); 15 new or changed since the last check.",
+   "summary": "15 housing bills in Ohio's current record under the written rule; 15 with no final action recorded (15 not reviewed by Glassbox); 0 new or changed since the last check.",
    "new_bills": [
     {
      "number": "HB 58",
@@ -7359,7 +7388,7 @@
      "last_action": "Concurred in Senate amendments",
      "last_action_date": "2026-11-18",
      "official_url": "https://www.legislature.ohio.gov/legislation/136/hb58",
-     "change": "new",
+     "change": "unchanged",
      "text_url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb58/05_EN/pdf/",
      "text": "refused",
      "mapping": null
@@ -7374,7 +7403,7 @@
      "last_action": "Referred to committee",
      "last_action_date": "2025-04-30",
      "official_url": "https://www.legislature.ohio.gov/legislation/136/hb238",
-     "change": "new",
+     "change": "unchanged",
      "text_url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb238/00_IN/pdf/",
      "text": "refused",
      "mapping": null
@@ -7389,7 +7418,7 @@
      "last_action": "Referred to committee",
      "last_action_date": "2025-06-18",
      "official_url": "https://www.legislature.ohio.gov/legislation/136/hb361",
-     "change": "new",
+     "change": "unchanged",
      "text_url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb361/00_IN/pdf/",
      "text": "refused",
      "mapping": null
@@ -7404,7 +7433,7 @@
      "last_action": "Referred to committee",
      "last_action_date": "2025-11-05",
      "official_url": "https://www.legislature.ohio.gov/legislation/136/hb569",
-     "change": "new",
+     "change": "unchanged",
      "text_url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb569/00_IN/pdf/",
      "text": "refused",
      "mapping": null
@@ -7419,7 +7448,7 @@
      "last_action": "Referred to committee",
      "last_action_date": "2026-03-25",
      "official_url": "https://www.legislature.ohio.gov/legislation/136/hb765",
-     "change": "new",
+     "change": "unchanged",
      "text_url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb765/00_IN/pdf/",
      "text": "refused",
      "mapping": null
@@ -7434,7 +7463,7 @@
      "last_action": "Referred to committee",
      "last_action_date": "2026-05-13",
      "official_url": "https://www.legislature.ohio.gov/legislation/136/hb857",
-     "change": "new",
+     "change": "unchanged",
      "text_url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb857/00_IN/pdf/",
      "text": "refused",
      "mapping": null
@@ -7449,7 +7478,7 @@
      "last_action": "Referred to committee",
      "last_action_date": "2026-05-20",
      "official_url": "https://www.legislature.ohio.gov/legislation/136/hb925",
-     "change": "new",
+     "change": "unchanged",
      "text_url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb925/00_IN/pdf/",
      "text": "refused",
      "mapping": null
@@ -7464,7 +7493,7 @@
      "last_action": "Referred to committee",
      "last_action_date": "2026-11-10",
      "official_url": "https://www.legislature.ohio.gov/legislation/136/hb997",
-     "change": "new",
+     "change": "unchanged",
      "text_url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb997/00_IN/pdf/",
      "text": "refused",
      "mapping": null
@@ -7479,7 +7508,7 @@
      "last_action": "Referred to committee",
      "last_action_date": "2025-01-29",
      "official_url": "https://www.legislature.ohio.gov/legislation/136/sb54",
-     "change": "new",
+     "change": "unchanged",
      "text_url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb54/00_IN/pdf/",
      "text": "refused",
      "mapping": null
@@ -7494,7 +7523,7 @@
      "last_action": "Referred to committee",
      "last_action_date": "2025-02-26",
      "official_url": "https://www.legislature.ohio.gov/legislation/136/sb122",
-     "change": "new",
+     "change": "unchanged",
      "text_url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb122/00_IN/pdf/",
      "text": "refused",
      "mapping": null
@@ -7509,7 +7538,7 @@
      "last_action": "Referred to committee",
      "last_action_date": "2025-03-19",
      "official_url": "https://www.legislature.ohio.gov/legislation/136/sb145",
-     "change": "new",
+     "change": "unchanged",
      "text_url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb145/00_IN/pdf/",
      "text": "refused",
      "mapping": null
@@ -7524,7 +7553,7 @@
      "last_action": "Referred to committee",
      "last_action_date": "2025-04-30",
      "official_url": "https://www.legislature.ohio.gov/legislation/136/sb184",
-     "change": "new",
+     "change": "unchanged",
      "text_url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb184/00_IN/pdf/",
      "text": "refused",
      "mapping": null
@@ -7539,7 +7568,7 @@
      "last_action": "Referred to committee",
      "last_action_date": "2025-05-14",
      "official_url": "https://www.legislature.ohio.gov/legislation/136/sb192",
-     "change": "new",
+     "change": "unchanged",
      "text_url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb192/00_IN/pdf/",
      "text": "refused",
      "mapping": null
@@ -7554,7 +7583,7 @@
      "last_action": "Referred to committee",
      "last_action_date": "2025-05-28",
      "official_url": "https://www.legislature.ohio.gov/legislation/136/sb208",
-     "change": "new",
+     "change": "unchanged",
      "text_url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb208/00_IN/pdf/",
      "text": "refused",
      "mapping": null
@@ -7569,7 +7598,7 @@
      "last_action": "Referred to committee",
      "last_action_date": "2026-05-13",
      "official_url": "https://www.legislature.ohio.gov/legislation/136/sb435",
-     "change": "new",
+     "change": "unchanged",
      "text_url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb435/00_IN/pdf/",
      "text": "refused",
      "mapping": null
@@ -7584,6 +7613,7 @@
    "verdict": "read",
    "reason": null,
    "source": "official",
+   "cross_check": null,
    "session": "2025-2026 session (103rd Legislature)",
    "summary": "122 housing bills in Michigan's current record under the written rule; 105 with no final action recorded (105 not reviewed by Glassbox); 0 new or changed since the last check.",
    "new_bills": [
@@ -14731,6 +14761,7 @@
    "verdict": "read",
    "reason": null,
    "source": "official",
+   "cross_check": null,
    "session": "2025-2026 session",
    "summary": "43 housing bills in North Carolina's current record under the written rule; 43 with no final action recorded (43 not reviewed by Glassbox); 0 new or changed since the last check.",
    "new_bills": [
@@ -18233,6 +18264,12 @@
    "verdict": "read",
    "reason": null,
    "source": "Open States API v3 (openstates.org, a third party that gathers the records from the state's own site)",
+   "cross_check": {
+    "source": "LegiScan (legiscan.com), data under CC BY 4.0",
+    "checked": "2026-11-28",
+    "notes": [],
+    "notes_total": 0
+   },
    "session": "58th Legislature - First Regular Session",
    "summary": "0 housing bills in Arizona's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox); 0 new or changed since the last check.",
    "new_bills": [],
@@ -18245,6 +18282,7 @@
    "verdict": "checked by hand",
    "reason": "the Legislature's bill status site and its web services disallow automated access in their robots rules",
    "source": "official",
+   "cross_check": null,
    "session": null,
    "summary": "Washington's official legislative record was not read: the Legislature's bill status site and its web services disallow automated access in their robots rules. Its bills are checked by hand; none is listed or guessed.",
    "new_bills": [],
@@ -18257,6 +18295,7 @@
    "verdict": "read",
    "reason": null,
    "source": "official",
+   "cross_check": null,
    "session": "194th General Court (2025-2026)",
    "summary": "265 housing bills in Massachusetts's current record under the written rule; 255 with no final action recorded (255 not reviewed by Glassbox); 0 new or changed since the last check.",
    "new_bills": [
@@ -33813,6 +33852,7 @@
    "verdict": "checked by hand",
    "reason": "the Revisor's bill list names bills only by number and its status search is closed to automated access, so no Minnesota list is built yet",
    "source": "official",
+   "cross_check": null,
    "session": null,
    "summary": "Minnesota's official legislative record was not read: the Revisor's bill list names bills only by number and its status search is closed to automated access, so no Minnesota list is built yet. Its bills are checked by hand; none is listed or guessed.",
    "new_bills": [],
@@ -33825,6 +33865,7 @@
    "verdict": "checked by hand",
    "reason": "Colorado's 2026 bills are all final and no list of 2027 bills is published yet, so no Colorado list is built yet",
    "source": "official",
+   "cross_check": null,
    "session": null,
    "summary": "Colorado's official legislative record was not read: Colorado's 2026 bills are all final and no list of 2027 bills is published yet, so no Colorado list is built yet. Its bills are checked by hand; none is listed or guessed.",
    "new_bills": [],
@@ -33837,6 +33878,7 @@
    "verdict": "read",
    "reason": null,
    "source": "official",
+   "cross_check": null,
    "session": "2025-2026 Legislature",
    "summary": "57 housing bills in Wisconsin's current record under the written rule; 3 with no final action recorded (3 not reviewed by Glassbox); 0 new or changed since the last check.",
    "new_bills": [
