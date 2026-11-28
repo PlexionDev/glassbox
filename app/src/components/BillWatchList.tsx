@@ -10,7 +10,7 @@
  */
 import { useState } from "react";
 import { AUTO_LABEL, REVIEWED_LABEL } from "../../lib/billMapper.ts";
-import { NEW_LABEL, actionText, billTitle, encodedLine, mappingOf, watchFor, watchHeading, type BillWatchFile, type WatchedBill } from "../../lib/billWatch.ts";
+import { NEW_LABEL, actionText, billTitle, encodedLine, mappingOf, sourceLine, watchFor, watchHeading, type BillWatchFile, type WatchedBill } from "../../lib/billWatch.ts";
 import type { LeversFile } from "../../lib/levers.ts";
 import type { Geo } from "../../lib/workspace.ts";
 import { MappedBillView, type Edits } from "./BillUpload.tsx";
@@ -45,6 +45,7 @@ export function BillWatchList({ watch, state, open = false, f = null, geo = STAT
   return (
     <section className="bw" aria-label={`Bill watch for ${w.name}`} data-bill-watch={w.verdict === "read" ? "read" : "hand"}>
       <p className="bw-head">{watchHeading(w)}</p>
+      {w.verdict === "read" && <p className="bw-note" data-bill-source={w.source === "official" || !w.source ? "official" : "third party"}>{sourceLine(w)}</p>}
       {w.verdict === "read" && w.ended_count > 0 && <p className="bw-note">Housing bills of this session with a final action (enacted, vetoed or did not pass) are kept in the watch file, not listed here.</p>}
       {bills.length > 0 && (
         <details className="bw-list" open={open}>

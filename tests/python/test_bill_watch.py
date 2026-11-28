@@ -183,9 +183,10 @@ def test_nc_parser_on_the_saved_feed(rule):
 def test_held_states_stay_out_of_the_app_file():
     app = json.loads(watch.APP_FILE.read_text())
     assert not {s.lower() for s in app["states"]} & watch.APP_HELD
-    for st in ("oh", "az"):
+    for st in ("oh", "az", "in", "ok"):  # read from Open States, a third party, and labelled so
         w = watch.load_watch(st)
-        assert w["verdict"] == watch.HAND and w["reason_plain"]
+        assert w["verdict"] == "read" and w["source"] == watch.OS_SOURCE, st
+        assert app["states"][st.upper()]["source"] == watch.OS_SOURCE
 
 
 def test_text_links_pick_the_latest_printed_version_first():
@@ -233,6 +234,6 @@ def test_wi_parsers_on_the_saved_pages():
 
 
 def test_states_without_an_allowed_list_are_checked_by_hand():
-    for st in ("oh", "az", "wa", "mn", "co"):
+    for st in ("wa", "mn", "co"):
         w = watch.load_watch(st)
         assert w["verdict"] == watch.HAND and w["reason_plain"] and w["bills"] == [], st

@@ -206,10 +206,11 @@ bills-bundle:
 # pickers' file app/public/bundles/bill_watch.json. Network; a few minutes (New Hampshire asks 11 s between requests).
 # Designed to run once a day (docs/ENCODING-A-BILL.md); no scheduled job is set up.
 # OFFLINE=1: no network and no key; the committed watch files stand, each state labelled with its check date.
-# KEYED=1: try Open States first for every state (needs a key: docs/ENCODING-A-BILL.md, "Keys").
+# With an Open States key in the Keychain (glassbox-openstates; README step 10), the states whose own sites refuse the
+# guard are read from Open States, a third party, labelled so on screen; every other state keeps its official channel.
 bill-watch:
 	@if [ "$(OFFLINE)" = "1" ]; then uv run --frozen python -m bills.watch run --offline; else \
-	  uv run --frozen python -m bills.watch run $(if $(filter 1,$(KEYED)),--keyed,) && \
+	  uv run --frozen python -m bills.watch run && \
 	  node app/scripts/map-watched-bills.ts && uv run --frozen python -m bills.watch app; fi
 
 # Legislators by district (D-442, bills/members.py): the Open States people repository (CC0) through the source guard,

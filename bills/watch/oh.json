@@ -2,24 +2,1400 @@
  "schema_version": 1,
  "state": "OH",
  "state_name": "Ohio",
- "checked_utc": "2026-11-27T15:22:42Z",
- "check_date": "2026-11-27",
- "verdict": "checked by hand",
- "reason": "robots refused: RobotsUnavailable: https://www.legislature.ohio.gov/robots.txt: robots unavailable (URLError); try again later (URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>)",
- "reason_plain": "the Ohio General Assembly's site could not be reached under the project's access rules (its security certificate could not be verified)",
- "access": {
-  "robots": {
-   "host": "www.legislature.ohio.gov",
-   "robots_url": "https://www.legislature.ohio.gov/robots.txt",
-   "checked_utc": "2026-11-27T15:22:42Z",
-   "verdict": "refused",
-   "reason": "RobotsUnavailable: https://www.legislature.ohio.gov/robots.txt: robots unavailable (URLError); try again later (URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>)"
-  },
-  "reads": [],
-  "note": "the guard cannot verify the certificate of www.legislature.ohio.gov, so its robots rules and terms were not read"
+ "checked_utc": "2026-11-28T01:15:23Z",
+ "check_date": "2026-11-28",
+ "verdict": "read",
+ "session": {
+  "name": "136th Legislature (2025-2026)",
+  "ends": "2026-12-31",
+  "basis": "Open States lists the session and its end date from the state's own records; the bills' own actions decide enactment and vetoes."
  },
- "bills": [],
+ "rule": {
+  "file": "bills/watch/housing_rule.yaml",
+  "sha256": "4c3050099a2c8373f4500e1b8f3c85b95a6ce50e445bc5ece483503ce989551b"
+ },
+ "access": {
+  "channel": "Open States API v3",
+  "reads": [
+   {
+    "url": "https://v3.openstates.org/jurisdictions/ocd-jurisdiction/country:us/state:oh/government?include=legislative_sessions",
+    "accessed_utc": "2026-11-28T01:15:23Z",
+    "verdict": "read",
+    "bytes": 2998,
+    "sha256": "fdca713ac9873185d4232efbe59564fd3d64f911f17fbbf1e491be894f704f88"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=1",
+    "accessed_utc": "2026-11-28T01:15:33Z",
+    "verdict": "read",
+    "bytes": 131091,
+    "sha256": "d356eecf2ecbe203b13f8b965dbe0a8cf63a050202a13e790be02ea86e4a5114"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=2",
+    "accessed_utc": "2026-11-28T01:15:41Z",
+    "verdict": "read",
+    "bytes": 148319,
+    "sha256": "735855771b89ffe5ba492654154a3a56e8514ec5eabde09f75338b55fce26293"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=3",
+    "accessed_utc": "2026-11-28T01:15:49Z",
+    "verdict": "read",
+    "bytes": 118693,
+    "sha256": "4c91bd1b5df46920ccf0bac7877208c564d59ffdc1cb49e067d7f1315abe8c8b"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=4",
+    "accessed_utc": "2026-11-28T01:15:58Z",
+    "verdict": "read",
+    "bytes": 113062,
+    "sha256": "5569d2b886f53fbcab3f13a734b3d4a371de0cfbf8bc2b48587c004b9eb3bd0c"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=5",
+    "accessed_utc": "2026-11-28T01:16:07Z",
+    "verdict": "read",
+    "bytes": 116657,
+    "sha256": "efab2b4ff0d38d3acf3474e37f4dc20deaff95adaaf425d3524cd6e557d4e38e"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=6",
+    "accessed_utc": "2026-11-28T01:16:15Z",
+    "verdict": "read",
+    "bytes": 132386,
+    "sha256": "7e5f9bc5d6ce01235670e1d5826d565ebc7d2c7db4f7187c872224062967ec2b"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=7",
+    "accessed_utc": "2026-11-28T01:16:23Z",
+    "verdict": "read",
+    "bytes": 132647,
+    "sha256": "a775dde0a8394757c600fb13d8c0345d483957598d1cc6dd61f8a545e06483d8"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=8",
+    "accessed_utc": "2026-11-28T01:16:33Z",
+    "verdict": "read",
+    "bytes": 166682,
+    "sha256": "4f869fa72ee63e19a60a07d36905fdb742ad3c730f7feecf25e46114204c7f90"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=9",
+    "accessed_utc": "2026-11-28T01:16:42Z",
+    "verdict": "read",
+    "bytes": 114984,
+    "sha256": "95dca921df247f6d856573d4ab0ffc5bf67e796728bd6c2bcb2aa4cdec89b9aa"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=10",
+    "accessed_utc": "2026-11-28T01:16:52Z",
+    "verdict": "read",
+    "bytes": 210612,
+    "sha256": "ca6a89d343545ac371d62be6caef582ecdec61e9043903dc1b16487f17237ee0"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=11",
+    "accessed_utc": "2026-11-28T01:17:00Z",
+    "verdict": "read",
+    "bytes": 133560,
+    "sha256": "698d681fffcf3c93c722ecd8f29e8612f83c6245c30af83b5bc3ef7b125c761e"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=12",
+    "accessed_utc": "2026-11-28T01:17:09Z",
+    "verdict": "read",
+    "bytes": 81651,
+    "sha256": "ed097bdbf568e4e3eca0df988b38c5bb981ef521de93f9b689cfb3ef2dda13a9"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=13",
+    "accessed_utc": "2026-11-28T01:17:19Z",
+    "verdict": "read",
+    "bytes": 139124,
+    "sha256": "35e5ae51efee8b7ab2086ac7d9923a7006cabf953693617eb2a2e32ccd2d9fa9"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=14",
+    "accessed_utc": "2026-11-28T01:17:28Z",
+    "verdict": "read",
+    "bytes": 89358,
+    "sha256": "fab8802a1b3850f2f6429f19b644825f73f16f0170edb322e688dcf0343eb87c"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=15",
+    "accessed_utc": "2026-11-28T01:17:37Z",
+    "verdict": "read",
+    "bytes": 123034,
+    "sha256": "ddcae7601d553c00939869083099b3470d15ea08807dc70815a169bc62b2ee7b"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=16",
+    "accessed_utc": "2026-11-28T01:17:45Z",
+    "verdict": "read",
+    "bytes": 174541,
+    "sha256": "fe5265a02653557c368627d3161a49da464cd9b90cc3c9c9ddb2cafa9c1997a1"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=17",
+    "accessed_utc": "2026-11-28T01:17:53Z",
+    "verdict": "read",
+    "bytes": 90572,
+    "sha256": "f069bb2e54a239f2628ad06d2b5c686efd7979a27c7c2da03ede16487c6f99c2"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=18",
+    "accessed_utc": "2026-11-28T01:18:02Z",
+    "verdict": "read",
+    "bytes": 168108,
+    "sha256": "73ae924d2a69286f6858c94f19b1b7e6f74831e9f4ec40f06fdee3b26270cb25"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=19",
+    "accessed_utc": "2026-11-28T01:18:11Z",
+    "verdict": "read",
+    "bytes": 119569,
+    "sha256": "19ec71935a40a7eb6b2ba01952cc9bdbea73c981b364e640e9f90f49fcaeb4d6"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=20",
+    "accessed_utc": "2026-11-28T01:18:19Z",
+    "verdict": "read",
+    "bytes": 101755,
+    "sha256": "91cbb879bca28669f0b9a4b63f65b2c8f5da7eb73c1aaa86fdb74516b8ee276b"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=21",
+    "accessed_utc": "2026-11-28T01:18:27Z",
+    "verdict": "read",
+    "bytes": 170749,
+    "sha256": "38dca3bc765a345ad6bbdb3272d80987bf58ce9d8cfa33ab28a0cec836cb4d07"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=22",
+    "accessed_utc": "2026-11-28T01:18:36Z",
+    "verdict": "read",
+    "bytes": 184429,
+    "sha256": "a11726bfd7da4004603cefbf9e431957cdad57fe08fc1d4963c4c7afb8069726"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=23",
+    "accessed_utc": "2026-11-28T01:18:44Z",
+    "verdict": "read",
+    "bytes": 108363,
+    "sha256": "36a61134f86779bb1ed37a90b15af9a5d3b310b4dfd79d668284a306a9d448ed"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=24",
+    "accessed_utc": "2026-11-28T01:18:52Z",
+    "verdict": "read",
+    "bytes": 99414,
+    "sha256": "e5f6f41abbe3ad1beeebf6def1e6e6b0b5cd18f9dbb39bef1aa373e1e154b9c7"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=25",
+    "accessed_utc": "2026-11-28T01:19:01Z",
+    "verdict": "read",
+    "bytes": 94952,
+    "sha256": "2fa83fe35b5ebea1578a211012db282e37bfe2bdcad7ba163c8d061c6cb7bf54"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=26",
+    "accessed_utc": "2026-11-28T01:19:09Z",
+    "verdict": "read",
+    "bytes": 155495,
+    "sha256": "ea9be1ae94344c97bc46e20ec3ff84fad93636bc0b42d5c0496ccc0afc273f06"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=27",
+    "accessed_utc": "2026-11-28T01:19:20Z",
+    "verdict": "read",
+    "bytes": 201349,
+    "sha256": "1a2d298bc30c7aae1f3d5d637e93cd8db3606f517793495e022afa5086b47652"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=28",
+    "accessed_utc": "2026-11-28T01:19:28Z",
+    "verdict": "read",
+    "bytes": 97632,
+    "sha256": "08c0a70e697c4fc4cec36ae6fc7b446ea455a4bc4fbf8fa41b4095065bf73cb5"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=29",
+    "accessed_utc": "2026-11-28T01:19:37Z",
+    "verdict": "read",
+    "bytes": 100513,
+    "sha256": "2cc8d7ea46699fdcbb3bca7f55782d41489f1e13cf2e79f5cd136373d799e74f"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=30",
+    "accessed_utc": "2026-11-28T01:19:45Z",
+    "verdict": "read",
+    "bytes": 79915,
+    "sha256": "15ccf62fa4a7abfc5c7c4f846591bc02c51ade62f9f76d1e0c81848a79689511"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=31",
+    "accessed_utc": "2026-11-28T01:19:53Z",
+    "verdict": "read",
+    "bytes": 85848,
+    "sha256": "b3260943c2622fbe2036f04c915821f10d265921c417d96fb4dba5ff27b46067"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=32",
+    "accessed_utc": "2026-11-28T01:20:01Z",
+    "verdict": "read",
+    "bytes": 89414,
+    "sha256": "4f4279165523743b6bb2961fde86b3d67cba2ac20e9c5f513c7e206d2f7bb0a9"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=33",
+    "accessed_utc": "2026-11-28T01:20:10Z",
+    "verdict": "read",
+    "bytes": 93172,
+    "sha256": "429ca8322d3e3c4bcd9f0429d196cd3ed24a379fac2957ddce48e9adbb4a5fb4"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=34",
+    "accessed_utc": "2026-11-28T01:20:32Z",
+    "verdict": "read",
+    "bytes": 168483,
+    "sha256": "6a2d92540e5f465a6d17cfe931695a0b37797e43618751f0e22d7a96d418edc0"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=35",
+    "accessed_utc": "2026-11-28T01:20:52Z",
+    "verdict": "read",
+    "bytes": 118644,
+    "sha256": "0c9a38c2670f29eed54528ca3d04daa0e46e84e6e8e9cf581bfae0d2686d1bb0"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=36",
+    "accessed_utc": "2026-11-28T01:21:01Z",
+    "verdict": "read",
+    "bytes": 144244,
+    "sha256": "4ea50686b337997f7eca6de340274c1cd5dc64ef27d0c88255e2c1591cc45b66"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=37",
+    "accessed_utc": "2026-11-28T01:21:09Z",
+    "verdict": "read",
+    "bytes": 120006,
+    "sha256": "9f89a0a072ab46629271afed01aa735c15f17859c9b9463ccfaf629470a8e6de"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=38",
+    "accessed_utc": "2026-11-28T01:21:17Z",
+    "verdict": "read",
+    "bytes": 183012,
+    "sha256": "bb31acbf37b383ffba6ec383ed6e4f36106b2bf419f89937e10cc89e7dd84626"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=39",
+    "accessed_utc": "2026-11-28T01:21:26Z",
+    "verdict": "read",
+    "bytes": 152949,
+    "sha256": "17abc4832418f78e2d35aeb76da093a4f51b7a8a2ce0f6005cf99cb076d7f178"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=40",
+    "accessed_utc": "2026-11-28T01:21:34Z",
+    "verdict": "read",
+    "bytes": 89691,
+    "sha256": "41ee3b6aa85a89d09a871fd9eb66b860d507e3ba874136ea46d1bf27fc4800fb"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=41",
+    "accessed_utc": "2026-11-28T01:21:43Z",
+    "verdict": "read",
+    "bytes": 166866,
+    "sha256": "c2479c4e240ebfcae731950847695be85386de00a119eb06114614eae44bc006"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=42",
+    "accessed_utc": "2026-11-28T01:21:51Z",
+    "verdict": "read",
+    "bytes": 117831,
+    "sha256": "0ba2cf2460ee39e0a2344da466c4d2c712701b6ffb0a7446747eab2726c4e710"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=43",
+    "accessed_utc": "2026-11-28T01:21:59Z",
+    "verdict": "read",
+    "bytes": 120711,
+    "sha256": "ff929ffe86a1bacd2cd8a7463d7c1e79fa0f0b209d18fb0b711a1682e52d433b"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=44",
+    "accessed_utc": "2026-11-28T01:22:08Z",
+    "verdict": "read",
+    "bytes": 144740,
+    "sha256": "799e0b902e9b5202a00615c602858cc5c69e6d0f014532c22de3157020068fe4"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=45",
+    "accessed_utc": "2026-11-28T01:22:16Z",
+    "verdict": "read",
+    "bytes": 90655,
+    "sha256": "7252a518041920dfc31318fa160dc5bfe3c30bbfc1f4980d94696643ed5fb5de"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=46",
+    "accessed_utc": "2026-11-28T01:22:25Z",
+    "verdict": "read",
+    "bytes": 109399,
+    "sha256": "cbb7dfbbec88ae11801810941e00ea8c28e04bf94a25a79eb5ed827ac67100de"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=47",
+    "accessed_utc": "2026-11-28T01:22:33Z",
+    "verdict": "read",
+    "bytes": 148458,
+    "sha256": "cb8ed09c5599e9427c39c89e78d8c1b91107c7a7fb3f0679503db936557ded9c"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=48",
+    "accessed_utc": "2026-11-28T01:22:42Z",
+    "verdict": "read",
+    "bytes": 134732,
+    "sha256": "79f3a6b8e02d49fa62caf4cbfaddba8536d34a6a62b1509e03888e02a7e4ded4"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=49",
+    "accessed_utc": "2026-11-28T01:22:50Z",
+    "verdict": "read",
+    "bytes": 140339,
+    "sha256": "21f943a8dd9c598da71b88cdef2a158df4241113cbdb2f60b419ba72f3830447"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=50",
+    "accessed_utc": "2026-11-28T01:22:59Z",
+    "verdict": "read",
+    "bytes": 209269,
+    "sha256": "60d23cf8c942ba9fcab1726ae8b59512c4d9ede1ede31773404dc97a80f30072"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=51",
+    "accessed_utc": "2026-11-28T01:23:07Z",
+    "verdict": "read",
+    "bytes": 108750,
+    "sha256": "33f426500ceeebd8f1147feb0c646c45503465f95e2247daab2e100c4a381158"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=52",
+    "accessed_utc": "2026-11-28T01:23:16Z",
+    "verdict": "read",
+    "bytes": 110410,
+    "sha256": "205c0f2f0651976c2ff1eb6620b08540abb89dd513235489f2817df1746b24a6"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=53",
+    "accessed_utc": "2026-11-28T01:23:25Z",
+    "verdict": "read",
+    "bytes": 111623,
+    "sha256": "b818381ff095c1305960c142be2032f20041cf8a6baa92e1faa25cce5691f493"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=54",
+    "accessed_utc": "2026-11-28T01:23:34Z",
+    "verdict": "read",
+    "bytes": 162828,
+    "sha256": "4f502adf047deaac0e7fa73c1d92222592cea5080da2f4b35d82adb3b4a5a05b"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=55",
+    "accessed_utc": "2026-11-28T01:23:43Z",
+    "verdict": "read",
+    "bytes": 121853,
+    "sha256": "6340cf491875d91dec6215f838ae736540a17895b50596ae1e99c38bffc1f09c"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=56",
+    "accessed_utc": "2026-11-28T01:23:52Z",
+    "verdict": "read",
+    "bytes": 140900,
+    "sha256": "bfce55f8f6b55db58e8eed272862040ec0912178dd3264ab9e6be91afb5b8db5"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=57",
+    "accessed_utc": "2026-11-28T01:24:01Z",
+    "verdict": "read",
+    "bytes": 145874,
+    "sha256": "7560f82743b90037400ee4fb03734667c692c45d3528bfe6bdaf1cf06beb4f12"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=58",
+    "accessed_utc": "2026-11-28T01:24:10Z",
+    "verdict": "read",
+    "bytes": 146136,
+    "sha256": "a1f2a90f70fd0cd344851bb3b7669806799b64ef2661a80b1a46b520d143f5cb"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=59",
+    "accessed_utc": "2026-11-28T01:24:19Z",
+    "verdict": "read",
+    "bytes": 135752,
+    "sha256": "e85d8fd1645891ea45a81abe45f9a067a5132a572e82f2854a9fadf25627bf53"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=60",
+    "accessed_utc": "2026-11-28T01:24:27Z",
+    "verdict": "read",
+    "bytes": 138448,
+    "sha256": "a944d26690a2c8ca64ab7ecd2c318e5cd8bed426a8af577ddbf7b0c326ec086d"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=61",
+    "accessed_utc": "2026-11-28T01:24:35Z",
+    "verdict": "read",
+    "bytes": 107197,
+    "sha256": "4e7d3c2755b2dd7af976b177bc2635b51d57a1dcdbec504b100e7df4f224b539"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=62",
+    "accessed_utc": "2026-11-28T01:24:44Z",
+    "verdict": "read",
+    "bytes": 161703,
+    "sha256": "9f0ef966af7a5b8dc90f9f045a62ca91937a390589bc3ccf199b3a2153467023"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=63",
+    "accessed_utc": "2026-11-28T01:24:52Z",
+    "verdict": "read",
+    "bytes": 203133,
+    "sha256": "f644ee3262334b0ac7b1aa74cd451556f070a4c05923bdb85d25150bd02e4003"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=64",
+    "accessed_utc": "2026-11-28T01:25:01Z",
+    "verdict": "read",
+    "bytes": 150496,
+    "sha256": "ecc1d3491979e3784176e64c80da72782b2176f4e87ecb82e634dde617365ace"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=65",
+    "accessed_utc": "2026-11-28T01:25:09Z",
+    "verdict": "read",
+    "bytes": 159537,
+    "sha256": "6476db1a884715479965e970f1c01dabea3297da6c36d6dee8ce2468bf1b05ce"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=66",
+    "accessed_utc": "2026-11-28T01:25:17Z",
+    "verdict": "read",
+    "bytes": 145520,
+    "sha256": "531b933c404ae63c346d891e9d76177ae44ec67bfbffcc182ba313ecaf1fb1a4"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=67",
+    "accessed_utc": "2026-11-28T01:25:26Z",
+    "verdict": "read",
+    "bytes": 97489,
+    "sha256": "8a97b5da96de4ae902b1be6cee713f97c01b0241951d0f9314e094f2a9283acd"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=68",
+    "accessed_utc": "2026-11-28T01:25:34Z",
+    "verdict": "read",
+    "bytes": 164919,
+    "sha256": "3b8f5f5900b62357886b4f3c0f692d92f70b8b5f4948a6dbbe574d4a9e5338af"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=69",
+    "accessed_utc": "2026-11-28T01:25:42Z",
+    "verdict": "read",
+    "bytes": 183734,
+    "sha256": "dad1ab5d3cea2bbc3c3fef7800538791e75b77408fc07b8f6c6cf02d980d6aa4"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=70",
+    "accessed_utc": "2026-11-28T01:25:51Z",
+    "verdict": "read",
+    "bytes": 241348,
+    "sha256": "718f9ca4660ab9313fc83e5103843469beecc3730cc76e71eb3d058bf0d2cf6b"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=71",
+    "accessed_utc": "2026-11-28T01:26:00Z",
+    "verdict": "read",
+    "bytes": 88004,
+    "sha256": "dce53e883cb037a69717009ff9dd8cb2227c11f9e616de50f0bbcbd744c28e49"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=72",
+    "accessed_utc": "2026-11-28T01:26:08Z",
+    "verdict": "read",
+    "bytes": 105795,
+    "sha256": "792f706a834191c6108e1f1c2169e3a55bf0cb0e2f78ae95b00ec03519047579"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=73",
+    "accessed_utc": "2026-11-28T01:26:16Z",
+    "verdict": "read",
+    "bytes": 139275,
+    "sha256": "5bbf08bd402e5f379b837c207b6e89e1e375e92dc9bba9d8d69cb17e8eb27329"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=74",
+    "accessed_utc": "2026-11-28T01:26:25Z",
+    "verdict": "read",
+    "bytes": 98571,
+    "sha256": "962e1aa0d8820bc4fbde79d7355f735a4b3f898a29432c3e31e140f65a628c4e"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=75",
+    "accessed_utc": "2026-11-28T01:26:33Z",
+    "verdict": "read",
+    "bytes": 231741,
+    "sha256": "ca601d5d651fba04f776e668dccbdacb55f4076704fab90a2b6e1add2edbfcca"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=76",
+    "accessed_utc": "2026-11-28T01:26:42Z",
+    "verdict": "read",
+    "bytes": 126787,
+    "sha256": "f7934ea489c8256d74132fc1d459079ce8c10920f672fc312c61db2a6d989e7c"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=77",
+    "accessed_utc": "2026-11-28T01:26:50Z",
+    "verdict": "read",
+    "bytes": 85260,
+    "sha256": "f3320702dc7bd7c4858f66421bdc5d6866f793de9621f598e5b0ed8c7cb76525"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=78",
+    "accessed_utc": "2026-11-28T01:26:59Z",
+    "verdict": "read",
+    "bytes": 134161,
+    "sha256": "e383d2ec09b6ce556ee4449af7baa2a1b41dc86abbc76c00bbbb632074845e76"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=79",
+    "accessed_utc": "2026-11-28T01:27:07Z",
+    "verdict": "read",
+    "bytes": 133700,
+    "sha256": "39f763dcd4a256b78138d92ffb1e85bb5e9db9cff2ee5420347fddcef02abd52"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=80",
+    "accessed_utc": "2026-11-28T01:27:15Z",
+    "verdict": "read",
+    "bytes": 164206,
+    "sha256": "5fcd7b9109817eee391022a7cf8c9e5ab3b5d4a1be3f7f8b67fff52efbe9d132"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=81",
+    "accessed_utc": "2026-11-28T01:27:24Z",
+    "verdict": "read",
+    "bytes": 133601,
+    "sha256": "0e1b7ba6927904b200c1f1395a6608f52eeb83a6743edbee32939d10573870ce"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=82",
+    "accessed_utc": "2026-11-28T01:27:32Z",
+    "verdict": "read",
+    "bytes": 100972,
+    "sha256": "37a21f516f853b6826663e8f6690cc37adec1a3f6cd628ae4225ef0777bc512d"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=83",
+    "accessed_utc": "2026-11-28T01:27:40Z",
+    "verdict": "read",
+    "bytes": 176257,
+    "sha256": "52365ed9693047ec2c9adc61ca83a53a1adac2133e10f3bd92af1c1e52b2b6bd"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=84",
+    "accessed_utc": "2026-11-28T01:27:51Z",
+    "verdict": "read",
+    "bytes": 172199,
+    "sha256": "ba60fdad02ad4f52c10e259e1d72ae9c6d121414d0646b40f1fbb47e75b1e392"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=85",
+    "accessed_utc": "2026-11-28T01:28:00Z",
+    "verdict": "read",
+    "bytes": 121834,
+    "sha256": "e8887c271017aac75124834b8e4e44f1e7df07ecd540e5047ed038bfa58459ff"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=86",
+    "accessed_utc": "2026-11-28T01:28:08Z",
+    "verdict": "read",
+    "bytes": 187624,
+    "sha256": "898ade16f067083750dff69a9edfca87b69a14f3d01a5e8398c7dfb466b04f0e"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=87",
+    "accessed_utc": "2026-11-28T01:28:19Z",
+    "verdict": "read",
+    "bytes": 132830,
+    "sha256": "dc968889bd658a208f36cbc80bf5cc5b383950ee17d04828dd2d0dcfdfb07530"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=88",
+    "accessed_utc": "2026-11-28T01:28:34Z",
+    "verdict": "read",
+    "bytes": 153329,
+    "sha256": "42dc1766fade009933246a0489689c72ca5d05151dd4776fbbfdc896ebecfc3d"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=89",
+    "accessed_utc": "2026-11-28T01:28:42Z",
+    "verdict": "read",
+    "bytes": 196862,
+    "sha256": "f574f366e842d1e4a5a897844aa2d3cecf1795832d041580dc4338bbf91d993b"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=90",
+    "accessed_utc": "2026-11-28T01:28:51Z",
+    "verdict": "read",
+    "bytes": 155942,
+    "sha256": "14b8d901e8de47e123656c49c7c6323346de8f5a3cf1ea4441aeb7f964bdd423"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=91",
+    "accessed_utc": "2026-11-28T01:29:00Z",
+    "verdict": "read",
+    "bytes": 213365,
+    "sha256": "b4eee79b2c720fa93b7f402eddf412e3ff4365c30720862c601bab05cf08e0b0"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=92",
+    "accessed_utc": "2026-11-28T01:29:08Z",
+    "verdict": "read",
+    "bytes": 92931,
+    "sha256": "bdec86a27d9779403381bfccb0685acb243d28220896a0aff7c551336fc9c581"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=93",
+    "accessed_utc": "2026-11-28T01:29:17Z",
+    "verdict": "read",
+    "bytes": 215714,
+    "sha256": "f1276cd486a3a7f9bb4d24027a758fe3de130997c90c8dfea2bfe7a44dccbbda"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=94",
+    "accessed_utc": "2026-11-28T01:29:25Z",
+    "verdict": "read",
+    "bytes": 157954,
+    "sha256": "cb258f52fce76895cdec4b09ff1f804ed8e1ba5529ae67a0bafe9b49579b176b"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=95",
+    "accessed_utc": "2026-11-28T01:29:34Z",
+    "verdict": "read",
+    "bytes": 109892,
+    "sha256": "6f2223d55e3cd53063e61f57b2e406f35cc3a2cdcff6dbe2a90563e9aa7dd90a"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=96",
+    "accessed_utc": "2026-11-28T01:29:43Z",
+    "verdict": "read",
+    "bytes": 73636,
+    "sha256": "3a37ccba27464d7cce35e878532d56948fd5af49369a8ddae9c069153a695c09"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=97",
+    "accessed_utc": "2026-11-28T01:30:03Z",
+    "verdict": "read",
+    "bytes": 53854,
+    "sha256": "9ba73835a600aa85b37ba517322855b2aaf130313ad12adf61b1b09a4839e602"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=98",
+    "accessed_utc": "2026-11-28T01:30:12Z",
+    "verdict": "read",
+    "bytes": 113728,
+    "sha256": "90277706ea900465c7fa24a9ee8a0da31d71813f43b34f002f97d45085096b54"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=99",
+    "accessed_utc": "2026-11-28T01:30:44Z",
+    "verdict": "read",
+    "bytes": 53754,
+    "sha256": "5021ea7c1bc513b7ff830e989aac2a50488a22372177261db79c5452eef44925"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=100",
+    "accessed_utc": "2026-11-28T01:30:52Z",
+    "verdict": "read",
+    "bytes": 149691,
+    "sha256": "77bb2603c3dc505ec37fc7e120c0e32865502c3d2fd304df93b1e6b7fe11c7ae"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=101",
+    "accessed_utc": "2026-11-28T01:31:01Z",
+    "verdict": "read",
+    "bytes": 74628,
+    "sha256": "180bfc98c58c962631d29da3a057a3d700b711692d98213a07f4c7a74e1fe457"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=102",
+    "accessed_utc": "2026-11-28T01:31:09Z",
+    "verdict": "read",
+    "bytes": 64421,
+    "sha256": "99f8bd8d89fe77e198722a33db8695d4030165f76a78c9e736b4cb87f94210c0"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=103",
+    "accessed_utc": "2026-11-28T01:31:17Z",
+    "verdict": "read",
+    "bytes": 51617,
+    "sha256": "a9d2ca8558671d524b6e079e88ac0e27d07d8c92e3c77f9a3f6f8eaa87ad259f"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=104",
+    "accessed_utc": "2026-11-28T01:31:25Z",
+    "verdict": "read",
+    "bytes": 52877,
+    "sha256": "85baf3ecd7bd5110d8203cd1e47c0c76878b8f57170326ac48a1f57b37894082"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=105",
+    "accessed_utc": "2026-11-28T01:31:33Z",
+    "verdict": "read",
+    "bytes": 51612,
+    "sha256": "ceadea2eab1813b10d3c56e5a84c7cd96c0aaf750bc137d688759236672d13b4"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=106",
+    "accessed_utc": "2026-11-28T01:31:41Z",
+    "verdict": "read",
+    "bytes": 51603,
+    "sha256": "2311ee87ce6a68367f7539cee1bee7cdf6aa8e69086c3a1e1f7b1b3ca46c36b6"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=107",
+    "accessed_utc": "2026-11-28T01:31:50Z",
+    "verdict": "read",
+    "bytes": 52088,
+    "sha256": "042721f36588d44063e2b47e256791d9da4302af2db253016b34455ff03e8d74"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=108",
+    "accessed_utc": "2026-11-28T01:31:58Z",
+    "verdict": "read",
+    "bytes": 80365,
+    "sha256": "569e2be5e55859cbdc86dd0dbce1374c97bf764f63c6931b902aa26e4ed8ab8d"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=109",
+    "accessed_utc": "2026-11-28T01:32:06Z",
+    "verdict": "read",
+    "bytes": 54072,
+    "sha256": "332a719d3a40c8e4dee570994b2649becae5b5c3ef48d7fa5ebc5856ce3a9af3"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=110",
+    "accessed_utc": "2026-11-28T01:32:14Z",
+    "verdict": "read",
+    "bytes": 53752,
+    "sha256": "32e617d47879c6e56838d6c5ca8807efd978c99f6b92e7c9f41296d96600fc9c"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=111",
+    "accessed_utc": "2026-11-28T01:32:22Z",
+    "verdict": "read",
+    "bytes": 51211,
+    "sha256": "c0dd3450e2c2d75040e931fef5d92904c13c1d9fddad6e1eb9df9007ffab0560"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=112",
+    "accessed_utc": "2026-11-28T01:32:35Z",
+    "verdict": "read",
+    "bytes": 64802,
+    "sha256": "cf3c9f7699c2b58d099827e955d8d113430318cb14e0ab5c60f34e1a64b448ca"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=113",
+    "accessed_utc": "2026-11-28T01:32:44Z",
+    "verdict": "read",
+    "bytes": 93171,
+    "sha256": "323faee003e9751e3e9190ba92fd1ad3583cbbdfcfbf712f4a515c0e725f506e"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=114",
+    "accessed_utc": "2026-11-28T01:32:52Z",
+    "verdict": "read",
+    "bytes": 92064,
+    "sha256": "044f89df57885b42ca5f462bb19d0c031f88d3a8cb29c129cf3d90b7b3fe29f3"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=115",
+    "accessed_utc": "2026-11-28T01:33:00Z",
+    "verdict": "read",
+    "bytes": 53453,
+    "sha256": "e4914cda14327cdc56871ba25395b934847f6b83908b8f8e716da1dad638db52"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=116",
+    "accessed_utc": "2026-11-28T01:33:08Z",
+    "verdict": "read",
+    "bytes": 68206,
+    "sha256": "43d0fdf579a065cf3a7301ac235d82c2c8119fd24b159ae3120a81c4bed18940"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=117",
+    "accessed_utc": "2026-11-28T01:33:17Z",
+    "verdict": "read",
+    "bytes": 79382,
+    "sha256": "5957b1fceae2f300607c312d0f9caa32fb3105fa8e6d8397038ca5f154f640ee"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=118",
+    "accessed_utc": "2026-11-28T01:33:25Z",
+    "verdict": "read",
+    "bytes": 61532,
+    "sha256": "cfeab27e055ea53524adbb7b478482a2ac5341931c539944b7b2058925a496e6"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=119",
+    "accessed_utc": "2026-11-28T01:33:34Z",
+    "verdict": "read",
+    "bytes": 72233,
+    "sha256": "96b92ac8f647b9d3e0a3efcee938e13a678b99063a542a80a62349911d85ebb3"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=120",
+    "accessed_utc": "2026-11-28T01:33:42Z",
+    "verdict": "read",
+    "bytes": 77279,
+    "sha256": "5d5da81d8da25e771a093d8a041c09b3fc9db208cbb5e225f4dc6b81dd021c38"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=121",
+    "accessed_utc": "2026-11-28T01:33:50Z",
+    "verdict": "read",
+    "bytes": 99128,
+    "sha256": "bfe377041299b968748cb62f96e5bfbceef53ddc418c55d5c183e8d5e2161882"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=122",
+    "accessed_utc": "2026-11-28T01:33:59Z",
+    "verdict": "read",
+    "bytes": 83909,
+    "sha256": "876e6038aeb575d999b65b08a5a6b5f33743825c0d57d76dd2c2e4b5adca77f1"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=123",
+    "accessed_utc": "2026-11-28T01:34:07Z",
+    "verdict": "read",
+    "bytes": 88119,
+    "sha256": "7e3a8c874c3da6b16030dbee900a1542d8193295f5f91a4afb6bb69fca1f2588"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=124",
+    "accessed_utc": "2026-11-28T01:34:15Z",
+    "verdict": "read",
+    "bytes": 88684,
+    "sha256": "72b0e3986930f1368df4e6463bfde5052ea2c1d96295c06e240d110165ae79e2"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=125",
+    "accessed_utc": "2026-11-28T01:34:24Z",
+    "verdict": "read",
+    "bytes": 70348,
+    "sha256": "27384a0ecd6eee84d935bd08cdc15a98dd4531a19e09a27e11541571bd664b4f"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=126",
+    "accessed_utc": "2026-11-28T01:34:32Z",
+    "verdict": "read",
+    "bytes": 72945,
+    "sha256": "44e551e378fafc4e7b3a33b95e8da8d768d8fac4fe9bbaa47d6ac4447495dfcb"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=127",
+    "accessed_utc": "2026-11-28T01:34:40Z",
+    "verdict": "read",
+    "bytes": 93551,
+    "sha256": "10afaa9c534bf3a98ac04252151bd49797c971a745748382900d080969d5750e"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=128",
+    "accessed_utc": "2026-11-28T01:34:48Z",
+    "verdict": "read",
+    "bytes": 93224,
+    "sha256": "4254beb4a6a47eac6547f16258a42ecbff19ef5038b8e06de82ede68482b43e0"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=129",
+    "accessed_utc": "2026-11-28T01:34:57Z",
+    "verdict": "read",
+    "bytes": 51898,
+    "sha256": "47cc9dc13c6c84bee6036d0cab082dab8ebe5d3396342ab7e81921de8bfbccd9"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=130",
+    "accessed_utc": "2026-11-28T01:35:32Z",
+    "verdict": "read",
+    "bytes": 77786,
+    "sha256": "9c0e287a39b14a0f99249ad171b8f5d36293d4ba1be24bf356e80f72dd82e559"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=131",
+    "accessed_utc": "2026-11-28T01:35:40Z",
+    "verdict": "read",
+    "bytes": 63398,
+    "sha256": "6f3710cfbfa86d1232fb786bcffe3d1b81ed4ded7969bd6e2a350b6e1b77c61a"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=132",
+    "accessed_utc": "2026-11-28T01:35:48Z",
+    "verdict": "read",
+    "bytes": 80342,
+    "sha256": "0d4ee0b27e551d1f117b1aa5ce0b49e12f024285b901590f7dad11060d5ba983"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=133",
+    "accessed_utc": "2026-11-28T01:35:57Z",
+    "verdict": "read",
+    "bytes": 63823,
+    "sha256": "961358b05f3e41297910c9da0fc67aaaee22a8d1909db2b0d41e4d0ce2baa550"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=134",
+    "accessed_utc": "2026-11-28T01:36:05Z",
+    "verdict": "read",
+    "bytes": 64203,
+    "sha256": "78a163441f1d716b6ae148bcd037b728c18a8ca9c815c94040ad9a77ff8d2dfa"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=135",
+    "accessed_utc": "2026-11-28T01:36:24Z",
+    "verdict": "read",
+    "bytes": 23521,
+    "sha256": "92c8b2486cc3a65ac1be7ae2ff3139432781ab621edc576d71695c67fb9e163f"
+   }
+  ],
+  "session": "136",
+  "session_info": {
+   "identifier": "136",
+   "name": "136th Legislature (2025-2026)",
+   "start_date": "2025-01-06",
+   "end_date": "2026-12-31"
+  },
+  "progress": {
+   "complete": true,
+   "bills": 2689,
+   "next_page": 1
+  },
+  "source": "Open States API v3 (openstates.org, a third party that gathers the records from the state's own site)"
+ },
+ "bills_in_record": 1538,
+ "bills": [
+  {
+   "id": "hb58",
+   "number": "HB 58",
+   "title": "Create recovery housing residences certificate of need program",
+   "plain_title": null,
+   "sponsor": "Justin Pizzulli",
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Concurred in Senate amendments",
+   "last_action_date": "2026-11-18",
+   "printers_numbers": [],
+   "official_url": "https://www.legislature.ohio.gov/legislation/136/hb58",
+   "text_url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb58/05_EN/pdf/",
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-11-28",
+   "text": {
+    "url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb58/05_EN/pdf/",
+    "verdict": "refused or error",
+    "reason": "AccessRefused: https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb58/05_EN/pdf/: host search-prod.lis.state.oh.us has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)"
+   }
+  },
+  {
+   "id": "hb238",
+   "number": "HB 238",
+   "title": "Establish specified parking requirements",
+   "plain_title": null,
+   "sponsor": "Elgin Rogers, Jr.",
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Referred to committee",
+   "last_action_date": "2025-04-30",
+   "printers_numbers": [],
+   "official_url": "https://www.legislature.ohio.gov/legislation/136/hb238",
+   "text_url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb238/00_IN/pdf/",
+   "matched": [
+    "title: parking (?:requirements?|minimums?|mandates?)"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-11-28",
+   "text": {
+    "url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb238/00_IN/pdf/",
+    "verdict": "refused or error",
+    "reason": "AccessRefused: https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb238/00_IN/pdf/: host search-prod.lis.state.oh.us has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)"
+   }
+  },
+  {
+   "id": "hb361",
+   "number": "HB 361",
+   "title": "Regards building inspections, local regulations, and zoning",
+   "plain_title": null,
+   "sponsor": "Brian Lorenz",
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Referred to committee",
+   "last_action_date": "2025-06-18",
+   "printers_numbers": [],
+   "official_url": "https://www.legislature.ohio.gov/legislation/136/hb361",
+   "text_url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb361/00_IN/pdf/",
+   "matched": [
+    "title: zoning"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-11-28",
+   "text": {
+    "url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb361/00_IN/pdf/",
+    "verdict": "refused or error",
+    "reason": "AccessRefused: https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb361/00_IN/pdf/: host search-prod.lis.state.oh.us has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)"
+   }
+  },
+  {
+   "id": "hb569",
+   "number": "HB 569",
+   "title": "Regards abandoned manufactured homes",
+   "plain_title": null,
+   "sponsor": "James M. Hoops",
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Referred to committee",
+   "last_action_date": "2025-11-05",
+   "printers_numbers": [],
+   "official_url": "https://www.legislature.ohio.gov/legislation/136/hb569",
+   "text_url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb569/00_IN/pdf/",
+   "matched": [
+    "title: manufactured (?:housing|homes?)"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-11-28",
+   "text": {
+    "url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb569/00_IN/pdf/",
+    "verdict": "refused or error",
+    "reason": "AccessRefused: https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb569/00_IN/pdf/: host search-prod.lis.state.oh.us has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)"
+   }
+  },
+  {
+   "id": "hb765",
+   "number": "HB 765",
+   "title": "Modify the affordable single-family home credit",
+   "plain_title": null,
+   "sponsor": "Andrea White",
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Referred to committee",
+   "last_action_date": "2026-03-25",
+   "printers_numbers": [],
+   "official_url": "https://www.legislature.ohio.gov/legislation/136/hb765",
+   "text_url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb765/00_IN/pdf/",
+   "matched": [
+    "title: single-family"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-11-28",
+   "text": {
+    "url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb765/00_IN/pdf/",
+    "verdict": "refused or error",
+    "reason": "AccessRefused: https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb765/00_IN/pdf/: host search-prod.lis.state.oh.us has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)"
+   }
+  },
+  {
+   "id": "hb857",
+   "number": "HB 857",
+   "title": "Enact the Housing Recovery Act",
+   "plain_title": null,
+   "sponsor": "Karen Brownlee",
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Referred to committee",
+   "last_action_date": "2026-05-13",
+   "printers_numbers": [],
+   "official_url": "https://www.legislature.ohio.gov/legislation/136/hb857",
+   "text_url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb857/00_IN/pdf/",
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-11-28",
+   "text": {
+    "url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb857/00_IN/pdf/",
+    "verdict": "refused or error",
+    "reason": "AccessRefused: https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb857/00_IN/pdf/: host search-prod.lis.state.oh.us has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)"
+   }
+  },
+  {
+   "id": "hb925",
+   "number": "HB 925",
+   "title": "Allow area agency on aging to couple certain housing tax credits",
+   "plain_title": null,
+   "sponsor": "Josh Williams",
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Referred to committee",
+   "last_action_date": "2026-05-20",
+   "printers_numbers": [],
+   "official_url": "https://www.legislature.ohio.gov/legislation/136/hb925",
+   "text_url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb925/00_IN/pdf/",
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-11-28",
+   "text": {
+    "url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb925/00_IN/pdf/",
+    "verdict": "refused or error",
+    "reason": "AccessRefused: https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb925/00_IN/pdf/: host search-prod.lis.state.oh.us has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)"
+   }
+  },
+  {
+   "id": "hb997",
+   "number": "HB 997",
+   "title": "Regards recovery housing residences and zoning",
+   "plain_title": null,
+   "sponsor": "Brian Lorenz",
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Referred to committee",
+   "last_action_date": "2026-11-10",
+   "printers_numbers": [],
+   "official_url": "https://www.legislature.ohio.gov/legislation/136/hb997",
+   "text_url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb997/00_IN/pdf/",
+   "matched": [
+    "title: housing",
+    "title: zoning"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-11-28",
+   "text": {
+    "url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb997/00_IN/pdf/",
+    "verdict": "refused or error",
+    "reason": "AccessRefused: https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb997/00_IN/pdf/: host search-prod.lis.state.oh.us has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)"
+   }
+  },
+  {
+   "id": "sb54",
+   "number": "SB 54",
+   "title": "Certify specialty residential construction contractor",
+   "plain_title": null,
+   "sponsor": "Tim Schaffer",
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Referred to committee",
+   "last_action_date": "2025-01-29",
+   "printers_numbers": [],
+   "official_url": "https://www.legislature.ohio.gov/legislation/136/sb54",
+   "text_url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb54/00_IN/pdf/",
+   "matched": [
+    "title: residential (?:construction|development|units?|building|zoning|parking|lots?)"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-11-28",
+   "text": {
+    "url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb54/00_IN/pdf/",
+    "verdict": "refused or error",
+    "reason": "AccessRefused: https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb54/00_IN/pdf/: host search-prod.lis.state.oh.us has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)"
+   }
+  },
+  {
+   "id": "sb122",
+   "number": "SB 122",
+   "title": "Regards local authority for agricultural land zoning resolutions",
+   "plain_title": null,
+   "sponsor": "Paula Hicks-Hudson",
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Referred to committee",
+   "last_action_date": "2025-02-26",
+   "printers_numbers": [],
+   "official_url": "https://www.legislature.ohio.gov/legislation/136/sb122",
+   "text_url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb122/00_IN/pdf/",
+   "matched": [
+    "title: zoning"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-11-28",
+   "text": {
+    "url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb122/00_IN/pdf/",
+    "verdict": "refused or error",
+    "reason": "AccessRefused: https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb122/00_IN/pdf/: host search-prod.lis.state.oh.us has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)"
+   }
+  },
+  {
+   "id": "sb145",
+   "number": "SB 145",
+   "title": "Rename the Department of Development; modify the housing law",
+   "plain_title": null,
+   "sponsor": "Michele Reynolds",
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Referred to committee",
+   "last_action_date": "2025-03-19",
+   "printers_numbers": [],
+   "official_url": "https://www.legislature.ohio.gov/legislation/136/sb145",
+   "text_url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb145/00_IN/pdf/",
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-11-28",
+   "text": {
+    "url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb145/00_IN/pdf/",
+    "verdict": "refused or error",
+    "reason": "AccessRefused: https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb145/00_IN/pdf/: host search-prod.lis.state.oh.us has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)"
+   }
+  },
+  {
+   "id": "sb184",
+   "number": "SB 184",
+   "title": "Create residential development districts, housing grant program",
+   "plain_title": null,
+   "sponsor": "Michele Reynolds",
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Referred to committee",
+   "last_action_date": "2025-04-30",
+   "printers_numbers": [],
+   "official_url": "https://www.legislature.ohio.gov/legislation/136/sb184",
+   "text_url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb184/00_IN/pdf/",
+   "matched": [
+    "title: housing",
+    "title: residential (?:construction|development|units?|building|zoning|parking|lots?)"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-11-28",
+   "text": {
+    "url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb184/00_IN/pdf/",
+    "verdict": "refused or error",
+    "reason": "AccessRefused: https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb184/00_IN/pdf/: host search-prod.lis.state.oh.us has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)"
+   }
+  },
+  {
+   "id": "sb192",
+   "number": "SB 192",
+   "title": "Declare intent to provide funding re: housing in rural counties",
+   "plain_title": null,
+   "sponsor": "Michele Reynolds",
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Referred to committee",
+   "last_action_date": "2025-05-14",
+   "printers_numbers": [],
+   "official_url": "https://www.legislature.ohio.gov/legislation/136/sb192",
+   "text_url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb192/00_IN/pdf/",
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-11-28",
+   "text": {
+    "url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb192/00_IN/pdf/",
+    "verdict": "refused or error",
+    "reason": "AccessRefused: https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb192/00_IN/pdf/: host search-prod.lis.state.oh.us has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)"
+   }
+  },
+  {
+   "id": "sb208",
+   "number": "SB 208",
+   "title": "Require certain conveyance fees be allocated for housing purposes",
+   "plain_title": null,
+   "sponsor": "Andrew O. Brenner",
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Referred to committee",
+   "last_action_date": "2025-05-28",
+   "printers_numbers": [],
+   "official_url": "https://www.legislature.ohio.gov/legislation/136/sb208",
+   "text_url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb208/00_IN/pdf/",
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-11-28",
+   "text": {
+    "url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb208/00_IN/pdf/",
+    "verdict": "refused or error",
+    "reason": "AccessRefused: https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb208/00_IN/pdf/: host search-prod.lis.state.oh.us has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)"
+   }
+  },
+  {
+   "id": "sb435",
+   "number": "SB 435",
+   "title": "Regards abandoned manufactured homes",
+   "plain_title": null,
+   "sponsor": "Michele Reynolds",
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Referred to committee",
+   "last_action_date": "2026-05-13",
+   "printers_numbers": [],
+   "official_url": "https://www.legislature.ohio.gov/legislation/136/sb435",
+   "text_url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb435/00_IN/pdf/",
+   "matched": [
+    "title: manufactured (?:housing|homes?)"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-11-28",
+   "text": {
+    "url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb435/00_IN/pdf/",
+    "verdict": "refused or error",
+    "reason": "AccessRefused: https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb435/00_IN/pdf/: host search-prod.lis.state.oh.us has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)"
+   }
+  }
+ ],
  "encoded_checks": [],
- "last_read": null,
- "summary": "Ohio's official legislative record was not read: the Ohio General Assembly's site could not be reached under the project's access rules (its security certificate could not be verified). Its bills are checked by hand; none is listed or guessed."
+ "summary": "15 housing bills in Ohio's current record under the written rule; 15 with no final action recorded (15 not reviewed by Glassbox); 15 new or changed since the last check.",
+ "last_read": "2026-11-28T01:15:23Z",
+ "source": "Open States API v3 (openstates.org, a third party that gathers the records from the state's own site)"
 }

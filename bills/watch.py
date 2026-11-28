@@ -866,22 +866,28 @@ FETCH = {
 }
 
 
-# --------------------------------------------------------------------------- Open States API v3 (keyed; off by default)
+# --------------------------------------------------------------------------- Open States API v3 (keyed; states with no allowed official channel)
 # Terms read 2026-11-26 (docs/DATA_PROVENANCE.md, "Bill watch"): no copyright claimed over the data, no attribution
 # required, no stated restriction on redistributing derived lists; the key goes in the X-API-KEY header (never in a URL).
 # The pages read state no rate limit, so the watch keeps its own: one request every OS_GAP_S seconds (under ten a
 # minute) and at most OS_RUN_CAP requests a run. A session too large for one run is read over several runs (its paging
 # progress is kept with the raw records under data/raw, git-ignored); until a state's session is read in full, that
-# state keeps its official channel. Used only with --keyed and a key (bills/keys.py).
+# state keeps its official channel. Used only with a key (bills/keys.py, read at run time from the Keychain) and only
+# for OS_STATES, the states whose own sites refuse the guard, and for Florida where its official list is not read.
 OS_API = "https://v3.openstates.org"
 OS_GAP_S = 7.0
+OS_PACE = {"gap": OS_GAP_S}  # doubled (up to 60 s) after an HTTP 429, for the rest of the run
 OS_RUN_CAP = 450
 OS_PER_PAGE = 20
 OS_JURISDICTION = {a: f"ocd-jurisdiction/country:us/state:{a}/government" for a in STATES}
 OS_RAW = RAW / "openstates"
 # Coordinator ruling (2026-11-27): Indiana and Oklahoma stay "checked by hand", even with a key, until Paul rules on
 # reading Open States' copies of records whose own sites refuse the guard.
-OS_HELD = {"in", "ok"}
+OS_HELD: set[str] = set()  # Paul's ruling (2026-11-27): Indiana and Oklahoma are read from Open States
+# Coordinator brief (2026-11-27): Open States only where no official channel is allowed; Florida only to fill a gap.
+OS_STATES = {"oh", "az", "in", "ok"}
+OS_GAP_FILL = {"fl"}
+OS_SOURCE = "Open States API v3 (openstates.org, a third party that gathers the records from the state's own site)"
 
 
 class OsBudget:
@@ -908,11 +914,15 @@ def os_get(path: str, params: dict, key, budget: OsBudget, transport=None) -> tu
             with bandwidth.source(SOURCE), open_url(url, timeout=60, extra_headers=key.header()) as r:
                 body = r.read()
             release_archive.on_fetch(url, body, SOURCE)
-            time.sleep(OS_GAP_S)
+            time.sleep(OS_PACE["gap"])
         row |= {"verdict": "read", "bytes": len(body), "sha256": hashlib.sha256(body).hexdigest()}
         return json.loads(body), row
     except Exception as e:  # a refusal, an HTTP error (401, 429): recorded redacted, never retried around
-        return None, row | {"verdict": "refused or error", "reason": redact(f"{type(e).__name__}: {str(e)[:300]}")}
+        ra = getattr(getattr(e, "headers", None), "get", lambda k: None)("Retry-After")
+        if getattr(e, "code", None) == 429:  # the load stays high: every later request waits twice as long
+            OS_PACE["gap"] = min(OS_PACE["gap"] * 2, 60.0)
+        return None, row | {"verdict": "refused or error", "reason": redact(f"{type(e).__name__}: {str(e)[:300]}"),
+                            **({"retry_after": str(ra)} if ra else {})}
 
 
 def parse_openstates(bills: list[dict]) -> list[dict]:
@@ -956,6 +966,7 @@ def fetch_openstates(abbr: str, key, budget: OsBudget, transport=None, raw_dir: 
         return None, access, "Open States lists no session"
     sess = sessions[-1]["identifier"]
     access["session"] = sess
+    access["session_info"] = {k: sessions[-1].get(k) for k in ("identifier", "name", "start_date", "end_date")}
     store_p = raw_dir / abbr / f"{re.sub(r'[^A-Za-z0-9_-]', '_', sess)}.json"
     store = json.loads(store_p.read_text()) if store_p.exists() else {"session": sess, "complete": False, "next_page": 1, "updated_through": None, "bills": {}}
     started = now_utc()
@@ -996,12 +1007,23 @@ def load_watch(abbr: str) -> dict | None:
 
 
 def write_json(p: Path, d: dict) -> None:
-    p.write_text(json.dumps(d, indent=1, ensure_ascii=False) + "\n")
+    """Every file the watch writes passes through the key redaction (bills/keys.py), so no key can reach one."""
+    from bills.keys import redact
+    p.write_text(redact(json.dumps(d, indent=1, ensure_ascii=False)) + "\n")
 
 
-def run(states: list[str], keyed: bool = False) -> None:
-    """keyed: try Open States first for every state (needs a key, bills/keys.py); a state Open States cannot give in
-    full keeps its official channel (LegiScan is not used: its robots files refuse the guard)."""
+def os_session_rule(rule: dict, abbr: str, access: dict) -> None:
+    """The session rule for a state read from Open States: its session and end date as Open States lists them."""
+    info = access.get("session_info") or {}
+    rule["sessions"][abbr] = {"name": info.get("name") or info.get("identifier") or "current session",
+                              "ends": (info.get("end_date") or None) and str(info["end_date"])[:10],
+                              "basis": "Open States lists the session and its end date from the state's own records; the bills' own actions decide enactment and vetoes."}
+
+
+def run(states: list[str], keyed: bool = True) -> None:
+    """With an Open States key (bills/keys.py, read at run time), the states whose own sites refuse the guard
+    (OS_STATES) are read from Open States, and Florida from Open States only when its official list is not read;
+    every other state keeps its official channel. Without a key nothing changes from the official-only run."""
     rule = load_rule()
     enc = encoded_bills()
     os_key = None
@@ -1013,21 +1035,26 @@ def run(states: list[str], keyed: bool = False) -> None:
     for abbr in states:
         previous = load_watch(abbr)
         checked = now_utc()
-        records = None
-        if os_key is not None and abbr not in OS_HELD:
-            records, access, refusal = fetch_openstates(abbr, os_key, budget)
-            os_access = access
+        records, os_access = None, None
+        if os_key is not None and abbr in OS_STATES - OS_HELD:
+            records, os_access, refusal = fetch_openstates(abbr, os_key, budget)
+            access = os_access
         if records is None:
             records, access, refusal = FETCH[abbr](rule)
-            if os_key is not None and abbr not in OS_HELD:
+            if os_key is not None and records is None and abbr in OS_GAP_FILL:
+                records, os_access, refusal = fetch_openstates(abbr, os_key, budget)
+                access = os_access | {"official_channel": access} if records is not None else access | {"open_states": os_access}
+            elif os_access is not None:
                 access["open_states"] = os_access
-        else:
-            access["channel"] = "Open States API v3"
+        if records is not None and access.get("channel") == "Open States API v3":
+            access["source"] = OS_SOURCE
+            os_session_rule(rule, abbr, access)
         if records is None:
             w = hand_watch(abbr, checked, access, refusal or "not read", previous)
         else:
             w = build_watch(abbr, records, rule, {"checked_utc": checked, "access": access}, previous, enc.get(abbr, {}))
             w["last_read"] = checked
+            w["source"] = access.get("source") or "official"
             fetch_texts(abbr, w)
         write_json(WATCH / f"{abbr}.json", w)
         print(f"{abbr}: {w['verdict']}: {w['summary']}", flush=True)
@@ -1087,6 +1114,7 @@ def app_file() -> dict:
         keep = ("number", "title", "plain_title", "sponsor", "chamber", "status", "last_action", "last_action_date", "official_url", "change")
         states[w["state"]] = {
             "name": w["state_name"], "checked": w["check_date"], "verdict": w["verdict"], "reason": w.get("reason_plain"),
+            "source": w.get("source") or "official",
             "session": (w.get("session") or {}).get("name"), "summary": w["summary"],
             "new_bills": [{k: screen(b.get(k), rules) if k not in ("official_url", "last_action_date") else b.get(k) for k in keep}
                           | {"text_url": b.get("text_url"), "text": text_state(b), "mapping": mapping(w["state"], b)}
@@ -1146,13 +1174,13 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("cmd", choices=["run", "app", "check"])
     ap.add_argument("--state", action="append", choices=STATES)
     ap.add_argument("--offline", action="store_true", help="no network, no key: rebuild from the committed watch files")
-    ap.add_argument("--keyed", action="store_true", help="try Open States first (needs a key); off unless asked")
+    ap.add_argument("--no-keyed", action="store_true", help="official channels only, even with an Open States key")
     a = ap.parse_args(argv)
     if a.cmd == "run":
         if a.offline:
             offline()
         else:
-            run(a.state or STATES, keyed=a.keyed)
+            run(a.state or STATES, keyed=not a.no_keyed)
         return 0
     if a.cmd == "app":
         write_json(APP_FILE, app_file())

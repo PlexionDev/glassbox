@@ -30,6 +30,8 @@ export interface EncodedCheck {
 
 export interface StateWatch {
   name: string; checked: string; verdict: "read" | "checked by hand"; reason: string | null; session: string | null; summary: string;
+  /** "official", or the third party the records came from (Open States), shown beside the state's list */
+  source?: string;
   new_bills: WatchedBill[]; encoded: EncodedCheck[]; ended_count: number;
 }
 export interface BillWatchFile { schema_version: number; about: string; states: Record<string, StateWatch> }
@@ -85,6 +87,13 @@ export function encodedLine(f: BillWatchFile | null, state: string, bill: string
 }
 
 /** The picker's heading line for a state. */
+/** Where a state's bills came from, in plain words. */
+export function sourceLine(w: StateWatch): string {
+  return !w.source || w.source === "official"
+    ? `Source: ${w.name}'s official legislative record.`
+    : `Source: ${w.source}, not ${w.name}'s own site.`;
+}
+
 export function watchHeading(w: StateWatch): string {
   if (w.verdict === "checked by hand") return `${w.name}: checked by hand. The official record was not read: ${w.reason ?? "refused under the project's access rules"}. No bill is listed or guessed.`;
   const n = w.new_bills.length;
