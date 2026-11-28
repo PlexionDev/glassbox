@@ -2,7 +2,7 @@
  "schema_version": 1,
  "state": "OK",
  "state_name": "Oklahoma",
- "checked_utc": "2026-11-27T07:09:47Z",
+ "checked_utc": "2026-11-27T15:17:30Z",
  "check_date": "2026-11-27",
  "verdict": "checked by hand",
  "reason": "robots refused: RobotsUnavailable: https://www.oklegislature.gov/robots.txt: robots unavailable (URLError); try again later (URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>)",
@@ -11,7 +11,7 @@
   "robots": {
    "host": "www.oklegislature.gov",
    "robots_url": "https://www.oklegislature.gov/robots.txt",
-   "checked_utc": "2026-11-27T07:09:47Z",
+   "checked_utc": "2026-11-27T15:17:30Z",
    "verdict": "refused",
    "reason": "RobotsUnavailable: https://www.oklegislature.gov/robots.txt: robots unavailable (URLError); try again later (URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>)"
   },

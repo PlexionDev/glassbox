@@ -127,6 +127,18 @@ hosts:
   - host: www.flsenate.gov
     used_by: "bills/watch.py (D-442 bill watch: the Florida Senate's bill list and bill pages, which cover both chambers)"
     terms_basis: "No terms-of-use page (home page and its About pages read 2026-11-27 through the guard: a privacy statement and a footer disclaimer that the information is unverified and the printed journals and bills are official); no clause restricts automated access or reuse; bill status records are public records; robots.txt read 2026-11-27: /api/ and account paths disallowed, bill pages allowed"
+  - host: malegislature.gov
+    used_by: "bills/watch.py (D-442 bill watch: the Massachusetts Legislature Public API, 'for use in obtaining all publicly available information')"
+    terms_basis: "Terms and Conditions (malegislature.gov/StateHouse/TermsAndConditions, read 2026-11-27 through the guard, SHA-256 ca042643...; named as the API's termsOfService in its OpenAPI description): use is agreement; photographs and videos may not be reproduced without consent; material the General Court copyrights (design, layout) only under fair use; bill numbers, titles and status are public records and facts; no clause restricts automated access; robots.txt read: empty Disallow"
+  - host: www.revisor.mn.gov
+    used_by: "bills/watch.py (D-442 bill watch: Minnesota bill list and bill status pages)"
+    terms_basis: "as reviewed for the law corpus (pipeline/law/sources.json mn_leg, 2026-10-18; re-checked 2026-11-27): no terms-of-use page; official legislative records; robots.txt read 2026-11-27: /bills/status_results.php and search results disallowed, bill pages allowed"
+  - host: leg.colorado.gov
+    used_by: "bills/watch.py (D-442 bill watch: Colorado bill list and bill pages)"
+    terms_basis: "as reviewed for the law corpus (pipeline/law/sources.json co_leg, 2026-10-18; re-checked 2026-11-27): no terms-of-use page, a privacy policy only; robots.txt read 2026-11-27: bill pages allowed, file downloads disallowed (not read)"
+  - host: docs.legis.wisconsin.gov
+    used_by: "bills/watch.py (D-442 bill watch: Wisconsin proposal lists and histories)"
+    terms_basis: "as reviewed for the law corpus (pipeline/law/sources.json wi_leg, 2026-10-18; re-checked 2026-11-27): no terms-of-use page; official legislative records; robots.txt read 2026-11-27: feeds and search disallowed (not read), proposal pages allowed"
 
 # Per-dataset terms rows (Part C parcel coverage audit, D-290 decision 3, approved D-297). Config only: the guard
 # reads the hosts list above, never this list, so a dataset row does not clear a host and a host basis does not

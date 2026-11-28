@@ -2,7 +2,7 @@
  "schema_version": 1,
  "state": "AZ",
  "state_name": "Arizona",
- "checked_utc": "2026-11-27T07:10:01Z",
+ "checked_utc": "2026-11-27T15:30:55Z",
  "check_date": "2026-11-27",
  "verdict": "checked by hand",
  "reason": "www.azleg.gov asks for a Crawl-delay of 120 s, longer than the guard honours (60 s), and apps.azleg.gov disallows every path",
@@ -11,7 +11,7 @@
   "robots": {
    "host": "www.azleg.gov",
    "robots_url": "https://www.azleg.gov/robots.txt",
-   "checked_utc": "2026-11-27T07:10:01Z",
+   "checked_utc": "2026-11-27T15:30:55Z",
    "verdict": "robots read",
    "root_allowed": true
   },

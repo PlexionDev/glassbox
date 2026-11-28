@@ -2,7 +2,7 @@
  "schema_version": 1,
  "state": "NC",
  "state_name": "North Carolina",
- "checked_utc": "2026-11-27T11:16:15Z",
+ "checked_utc": "2026-11-27T15:28:19Z",
  "check_date": "2026-11-27",
  "verdict": "read",
  "session": {
@@ -12,23 +12,23 @@
  },
  "rule": {
   "file": "bills/watch/housing_rule.yaml",
-  "sha256": "1ad252650443ca01a4380f340708b269341067e16ce2c70f7c8f7cae5d08d73b"
+  "sha256": "4c3050099a2c8373f4500e1b8f3c85b95a6ce50e445bc5ece483503ce989551b"
  },
  "access": {
   "robots": {
    "host": "www.ncleg.gov",
    "robots_url": "https://www.ncleg.gov/robots.txt",
-   "checked_utc": "2026-11-27T11:16:15Z",
+   "checked_utc": "2026-11-27T15:28:19Z",
    "verdict": "robots read",
    "root_allowed": true
   },
   "reads": [
    {
     "url": "https://www.ncleg.gov/Legislation/Bills/LastActionByYear/2025/All/RSS",
-    "accessed_utc": "2026-11-27T11:16:15Z",
+    "accessed_utc": "2026-11-27T15:28:19Z",
     "verdict": "read",
     "bytes": 965319,
-    "sha256": "00cbe7388ad4e1d06befaba6a09b5955efe6353ca2bd86284a4ee3951828d714"
+    "sha256": "15a71daddbe52879b30e61ccba1f8fda15023b2d380d4a74a5b4762dceaa9e08"
    }
   ]
  },
@@ -1335,5 +1335,5 @@
  ],
  "encoded_checks": [],
  "summary": "43 housing bills in North Carolina's current record under the written rule; 43 with no final action recorded (43 not reviewed by Glassbox); 0 new or changed since the last check.",
- "last_read": "2026-11-27T11:16:15Z"
+ "last_read": "2026-11-27T15:28:19Z"
 }

@@ -2,7 +2,7 @@
  "schema_version": 1,
  "state": "IN",
  "state_name": "Indiana",
- "checked_utc": "2026-11-27T07:09:06Z",
+ "checked_utc": "2026-11-27T15:16:45Z",
  "check_date": "2026-11-27",
  "verdict": "checked by hand",
  "reason": "robots refused: AccessRefused: https://iga.in.gov/robots.txt: robots unreadable (an HTML page)",
@@ -11,7 +11,7 @@
   "robots": {
    "host": "iga.in.gov",
    "robots_url": "https://iga.in.gov/robots.txt",
-   "checked_utc": "2026-11-27T07:09:06Z",
+   "checked_utc": "2026-11-27T15:16:45Z",
    "verdict": "refused",
    "reason": "AccessRefused: https://iga.in.gov/robots.txt: robots unreadable (an HTML page)"
   },

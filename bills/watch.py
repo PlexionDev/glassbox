@@ -48,9 +48,10 @@ DEFS = ROOT / "bills" / "definitions"
 APP_FILE = ROOT / "app" / "public" / "bundles" / "bill_watch.json"
 RAW = ROOT / "data" / "raw" / "bills" / "watch"  # git-ignored; the watch files keep each read's SHA-256
 SOURCE = "d442_bill_watch"
-STATES = ["pa", "nh", "in", "ks", "ok", "fl", "oh", "mi", "nc", "az"]
+STATES = ["pa", "nh", "in", "ks", "ok", "fl", "oh", "mi", "nc", "az", "wa", "ma", "mn", "co", "wi"]
 NAMES = {"pa": "Pennsylvania", "nh": "New Hampshire", "in": "Indiana", "ks": "Kansas", "ok": "Oklahoma",
-         "fl": "Florida", "oh": "Ohio", "mi": "Michigan", "nc": "North Carolina", "az": "Arizona"}
+         "fl": "Florida", "oh": "Ohio", "mi": "Michigan", "nc": "North Carolina", "az": "Arizona", "wa": "Washington", "ma": "Massachusetts",
+         "mn": "Minnesota", "co": "Colorado", "wi": "Wisconsin"}
 # Montana stays sealed (D-284 kept its seal): no bill watch entry in the app file. Michigan, North Carolina and
 # Washington are in it under the coordinator's exemption (tests/app/no-inspection.test.ts, D-442, 2026-11-27).
 APP_HELD = {"mt"}
@@ -276,6 +277,113 @@ def parse_nc(rss: bytes, session: str = "2025") -> list[dict]:
     return out
 
 
+def parse_fl(page: bytes, session: str = "2027") -> list[dict]:
+    """Every House and Senate bill in the Florida Senate's bill list for a session (number, title, filed by, last action
+    with its date and chamber), as the page shows it."""
+    t = page.decode("utf-8", errors="replace")
+    out = []
+    for m in re.finditer(r'<tr\s*>\s*<th scope="row"><a href="(/Session/Bill/\d+\w*/(\w+))">\s*(HB|SB)\s+(\d+)\s*</a></th>(.*?)</tr>', t, re.S):
+        cells = [re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", c))).strip() for c in re.findall(r"<td[^>]*>(.*?)</td>", m.group(5), re.S)]
+        if len(cells) < 3:
+            continue
+        la = re.match(r"Last Action:\s*(\d{1,2})/(\d{1,2})/(\d{4})\s+([HS])\s+(.*)$", cells[2])
+        act = la.group(5).strip() if la else cells[2]
+        out.append({
+            "id": f"{m.group(3).lower()}{int(m.group(4))}", "number": f"{m.group(3)} {int(m.group(4))}", "session_year": session,
+            "title": cells[0], "plain_title": None, "sponsor": cells[1] or None,
+            "chamber": "House" if m.group(3) == "HB" else "Senate", "last_action": act or None,
+            "last_action_date": f"{la.group(3)}-{int(la.group(1)):02d}-{int(la.group(2)):02d}" if la else None,
+            "last_action_chamber": {"H": "House", "S": "Senate"}.get(la.group(4)) if la else None, "printers_numbers": [],
+            "final": "enacted" if re.search(r"Chapter No\.|Approved by Governor", act) else "vetoed" if re.search(r"Vetoed", act) else None,
+            "subjects": [], "url": f"https://www.flsenate.gov{m.group(1)}", "record_updated": None,
+        })
+    return out
+
+
+def parse_wi_list(page: bytes, session: str = "2025") -> list[dict]:
+    """Every bill in a Wisconsin proposal list page (Assembly or Senate bills): number, where it stands, title."""
+    t = page.decode("utf-8", errors="replace")
+    out = []
+    for m in re.finditer(r'<a href="(/\d{4}/proposals/reg/(asm|sen)/bill/(ab|sb)(\d+))">[^<]*</a></div>\s*<div class="span3">([^<]*)</div>\s*<div class="span6">(.*?)</div>', t, re.S):
+        kind = "AB" if m.group(3) == "ab" else "SB"
+        title = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", m.group(6)))).strip()
+        title = re.sub(r"^Relating to:\s*", "", title)
+        out.append({
+            "id": f"{m.group(3)}{int(m.group(4))}", "number": f"{kind} {int(m.group(4))}", "session_year": session,
+            "title": title, "plain_title": None, "sponsor": None,
+            "chamber": "Assembly" if kind == "AB" else "Senate", "status_text": html.unescape(m.group(5)).strip() or None,
+            "last_action": None, "last_action_date": None, "last_action_chamber": None, "printers_numbers": [],
+            "final": None, "subjects": [], "url": f"https://docs.legis.wisconsin.gov{m.group(1)}", "record_updated": None,
+            "text_url": f"https://docs.legis.wisconsin.gov/document/proposaltext/{session}/REG/{kind}{int(m.group(4))}",
+        })
+    return out
+
+
+def wi_status(rec: dict, page: bytes) -> dict:
+    """A listed Wisconsin bill's history: last action, its date and chamber, prime sponsor, final action."""
+    t = page.decode("utf-8", errors="replace")
+    rows = []  # each history row: [date, chamber, action]; the page's first row repeats the last action
+    for r in re.findall(r"<tr[^>]*>(.*?)</tr>", t, re.S):
+        d = re.search(r'<td class="date">\s*(\d{1,2}/\d{1,2}/\d{4})\s*<abbr[^>]*>([^<]*)</abbr>', r)
+        e = re.search(r'<td class="entry">(.*?)</td>', r, re.S)
+        if d and e:
+            rows.append([d.group(1), d.group(2).strip(), re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", e.group(1)))).strip()])
+    if not rows:
+        return rec
+    def iso(d):
+        mo, da, yr = d.split("/")
+        return f"{yr}-{int(mo):02d}-{int(da):02d}"
+    rows.sort(key=lambda c: iso(c[0]))
+    last = rows[-1]
+    words = " ".join(c[2] for c in rows)
+    intro = next((c[2] for c in rows if c[2].startswith("Introduced by")), "")
+    sponsor = re.match(r"Introduced by (?:Representatives?|Senators?|(?:the )?[A-Z][\w ]+?) ([A-Z][\w'-]+)", intro)
+    act = last[2]
+    return rec | {
+        "last_action": act, "last_action_date": iso(last[0]),
+        "last_action_chamber": {"Asm.": "Assembly", "Sen.": "Senate"}.get(last[1]),
+        "sponsor": sponsor.group(1) if sponsor else None,
+        "final": "enacted" if re.search(r"\bPublished\b|Approved by the Governor", words) and not re.search(r"Vetoed", act) else
+                 "vetoed" if re.search(r"Vetoed by the Governor|notwithstanding the objections of the Governor", act) else
+                 "ended" if re.search(r"Failed to (?:pass|concur|adopt)\b.*\bpursuant to", act) else None,
+    }
+
+
+def parse_ma(docs: list[dict], court: int = 194) -> list[dict]:
+    """Every House and Senate bill in the Massachusetts Legislature API's document list for a General Court (number,
+    title, primary sponsor); status and text come later, for listed bills only (ma_status)."""
+    out = []
+    for d in docs:
+        no = (d.get("BillNumber") or "").strip()
+        m = re.fullmatch(r"([HS])(\d+)", no)
+        if not m or d.get("IsDocketBookOnly"):
+            continue
+        out.append({
+            "id": no.lower(), "number": f"{m.group(1)} {int(m.group(2))}", "session_year": str(court),
+            "title": re.sub(r"\s+", " ", d.get("Title") or "").strip(), "plain_title": None,
+            "sponsor": ((d.get("PrimarySponsor") or {}).get("Name") or None),
+            "chamber": "House" if m.group(1) == "H" else "Senate",
+            "last_action": None, "last_action_date": None, "last_action_chamber": None, "printers_numbers": [],
+            "final": None, "subjects": [], "url": f"https://malegislature.gov/Bills/{court}/{no}", "record_updated": None,
+        })
+    return out
+
+
+def ma_status(rec: dict, detail: dict, history: list[dict]) -> dict:
+    """A listed Massachusetts bill's last action, date, final action and printed text from its document record and
+    history (as published)."""
+    acts = sorted((h for h in history if not h.get("IsStricken")), key=lambda h: h.get("Date") or "")
+    last = acts[-1] if acts else {}
+    words = " ".join(re.sub(r"\s+", " ", h.get("Action") or "") for h in acts)
+    act = re.sub(r"\s+", " ", last.get("Action") or "").strip() or None
+    return rec | {
+        "last_action": act, "last_action_date": (last.get("Date") or "")[:10] or None, "last_action_chamber": last.get("Branch"),
+        "final": "enacted" if re.search(r"Signed by the Governor|Chapter \d+ of the Acts", words) else
+                 "vetoed" if re.search(r"\bVetoed\b", act or "") else None,
+        "inline_text": (detail.get("DocumentText") or None),
+    }
+
+
 def parse_ks(rows: list[dict], biennium: str) -> list[dict]:
     """Every House and Senate bill in the Kansas API's bill_status list (as published)."""
     out = []
@@ -358,6 +466,7 @@ def build_watch(abbr: str, records: list[dict], rule: dict, check: dict, previou
                 row[k], row["title_on_official_page"] = None, True
         row |= {"status": status, "no_final_action": open_, "last_action": r.get("last_action"), "last_action_date": r.get("last_action_date"),
                 "printers_numbers": r.get("printers_numbers", []), "official_url": r["url"], "text_url": r.get("text_url"), "matched": why or ["encoded bill"],
+                **({"inline_text": r["inline_text"]} if r.get("inline_text") else {}),
                 "encoded": encoded.get(r["id"], {}).get("definition")}
         old = prev.get(r["id"])
         if previous is None:
@@ -406,7 +515,10 @@ def summary_line(abbr: str, bills: list[dict], first: bool) -> str:
 
 
 PLAIN_REFUSAL = {
-    "fl": "the Florida Senate's bill list asked the project to slow down (too many requests) on its first read, on November 27, 2026, and no Florida adapter is built yet",
+    "fl": "the Florida Senate's bill list asked the project to slow down (too many requests) and did not answer after the wait it asked for",
+    "mn": "the Revisor's bill list names bills only by number and its status search is closed to automated access, so no Minnesota list is built yet",
+    "co": "Colorado's 2026 bills are all final and no list of 2027 bills is published yet, so no Colorado list is built yet",
+    "wa": "the Legislature's bill status site and its web services disallow automated access in their robots rules",
     "oh": "the Ohio General Assembly's site could not be reached under the project's access rules (its security certificate could not be verified)",
     "az": "the Arizona Legislature's site asks for a two-minute gap between requests, longer than the project's access rules allow, and its data service disallows every path",
     "in": "the General Assembly's site answers its robots rules with a web page, which the project's access rules refuse, and its "
@@ -541,6 +653,91 @@ def fetch_nc(rule: dict) -> tuple[list[dict] | None, dict, str | None]:
     return parse_nc(body), access, None
 
 
+FL_LIST = "https://www.flsenate.gov/Session/Bills/2027"
+FL_GAP_S = 10.0  # the Senate's site answered HTTP 429 to a single request; the watch keeps ten seconds between reads
+
+
+def fetch_fl(rule: dict) -> tuple[list[dict] | None, dict, str | None]:
+    """The Florida Senate's bill list for the session; an HTTP 429 is honoured once at its Retry-After (up to 300 s),
+    never worked around."""
+    import urllib.error
+    from pipeline import bandwidth
+    from pipeline.http import open_url
+    access = {"robots": robots_row("www.flsenate.gov"), "reads": []}
+    for attempt in (1, 2):
+        row = {"url": FL_LIST, "accessed_utc": now_utc()}
+        try:
+            with bandwidth.source(SOURCE), open_url(FL_LIST, timeout=60) as r:
+                body = r.read()
+            access["reads"].append(row | {"verdict": "read", "bytes": len(body), "sha256": hashlib.sha256(body).hexdigest()})
+            _keep("fl", "bills_2027.html", body, row["accessed_utc"][:10])
+            time.sleep(FL_GAP_S)
+            return parse_fl(body), access, None
+        except urllib.error.HTTPError as e:
+            ra = (e.headers.get("Retry-After") if e.headers else None) or ""
+            access["reads"].append(row | {"verdict": "refused or error", "reason": f"HTTP {e.code}", "retry_after": ra or None})
+            if attempt == 1 and e.code == 429 and ra.strip().isdigit() and int(ra) <= 300:
+                time.sleep(int(ra) + 1)
+                continue
+            return None, access, f"HTTP {e.code}" + (f" (Retry-After {ra})" if ra else "")
+        except Exception as e:
+            access["reads"].append(row | {"verdict": "refused or error", "reason": f"{type(e).__name__}: {str(e)[:200]}"})
+            return None, access, f"{type(e).__name__}"
+    return None, access, "not read"
+
+
+MA_API = "https://malegislature.gov/api/GeneralCourts/194"
+MA_GAP_S = 1.0  # no rate is stated; one request a second
+
+
+def fetch_ma(rule: dict) -> tuple[list[dict] | None, dict, str | None]:
+    """The document list (one request), then, for each bill the written rule lists, its record and history."""
+    access = {"robots": robots_row("malegislature.gov"), "reads": []}
+    body, row = _read(f"{MA_API}/Documents", MA_GAP_S)
+    access["reads"].append(row)
+    if body is None:
+        return None, access, row["reason"]
+    recs = parse_ma(json.loads(body))
+    out, n = [], 0
+    for r in recs:
+        if not relevance(rule, "ma", r["title"], []):
+            out.append(r)
+            continue
+        d, row1 = _read(f"{MA_API}/Documents/{r['id'].upper()}", MA_GAP_S)
+        h, row2 = _read(f"{MA_API}/Documents/{r['id'].upper()}/DocumentHistoryActions", MA_GAP_S)
+        n += 2
+        if d is None or h is None:
+            out.append(r | {"status_text": "Status not read: " + ((row1 if d is None else row2).get("reason") or "")[:120]})
+            continue
+        out.append(ma_status(r, json.loads(d), json.loads(h)))
+    access["status_reads"] = n
+    return out, access, None
+
+
+WI_LISTS = ["https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill", "https://docs.legis.wisconsin.gov/2025/proposals/reg/sen/bill"]
+WI_GAP_S = 1.0  # no rate is stated; one request a second
+
+
+def fetch_wi(rule: dict) -> tuple[list[dict] | None, dict, str | None]:
+    """The Assembly and Senate bill lists, then each listed bill's history page."""
+    access = {"robots": robots_row("docs.legis.wisconsin.gov"), "reads": []}
+    recs = []
+    for u in WI_LISTS:
+        body, row = _read(u, WI_GAP_S)
+        access["reads"].append(row)
+        if body is None:
+            return None, access, row["reason"]
+        recs += parse_wi_list(body)
+    out = []
+    for r in recs:
+        if not relevance(rule, "wi", r["title"], []):
+            out.append(r)
+            continue
+        page, row = _read(r["url"], WI_GAP_S)
+        out.append(wi_status(r, page) if page is not None else r | {"status_text": "Status not read: " + (row.get("reason") or "")[:120]})
+    return out, access, None
+
+
 def fetch_robots_only(abbr: str, host: str, why_not: str) -> tuple[None, dict, str]:
     r = robots_row(host)
     return None, {"robots": r, "reads": [], "note": why_not}, (f"robots refused: {r['reason']}" if r["verdict"] == "refused" else why_not)
@@ -555,7 +752,7 @@ def text_lines_to_plain(numbered: str) -> str:
 
 
 MI_TEXT_ORDER = ["billenrolled", "billconcurred", "billengrossed", "billsubstitute", "billintroduced"]
-TEXT_GAP = {"mi": 1.0, "nc": 2.0}  # Michigan's policy: one request a second; North Carolina's robots: Crawl-delay 2 s
+TEXT_GAP = {"mi": 1.0, "nc": 2.0, "fl": 10.0, "wi": 1.0}  # Michigan's policy: one request a second; North Carolina's robots: Crawl-delay 2 s
 
 
 def text_links(abbr: str, page: str) -> list[tuple[str, str]]:
@@ -564,6 +761,9 @@ def text_links(abbr: str, page: str) -> list[tuple[str, str]]:
         found = re.findall(r"documents/(\d{4}-\d{4})/(bill\w+)/(House|Senate)/htm/([\w.-]+)\.htm", page)
         return [(f"https://www.legislature.mi.gov/documents/{sess}/{k}/{ch}/htm/{name}.htm", name)
                 for kind in MI_TEXT_ORDER for sess, k, ch, name in dict.fromkeys(found) if k == kind]
+    if abbr == "fl":
+        found = re.findall(r'href="(/Session/Bill/\d+\w*/\w+/BillText/([\w-]+)/PDF)"', page)
+        return [(f"https://www.flsenate.gov{u}", v) for u, v in reversed(list(dict.fromkeys(found)))]
     if abbr == "nc":
         vs = sorted(set(re.findall(r"/Sessions/(\d{4})/Bills/(House|Senate)/PDF/([HS]\d+)v(\d+)\.pdf", page)), key=lambda x: -int(x[3]))
         return [(f"https://www.ncleg.gov/Sessions/{y}/Bills/{ch}/PDF/{b}v{v}.pdf", f"{b}v{v}") for y, ch, b, v in vs]
@@ -596,7 +796,16 @@ def fetch_texts(abbr: str, w: dict) -> None:
     list names no text, the bill's official page is read for its latest version. A refusal is recorded on the bill."""
     gap = TEXT_GAP.get(abbr, 0.0)
     for b in w["bills"]:
+        inline = b.pop("inline_text", None)  # a text the state's record carries itself (Massachusetts): kept, not committed
         if not b["no_final_action"] or b["encoded"]:
+            continue
+        if inline:
+            path = TEXTS / abbr / f"{b['id']}_record.txt"
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(inline.replace("\r\n", "\n").replace("\t", " ") + "\n")
+            t = path.read_text()
+            b["text"] = {"url": b["official_url"], "printers_number": "record", "verdict": "read", "path": str(path.relative_to(ROOT)),
+                         "sha256": hashlib.sha256(t.encode()).hexdigest(), "chars": len(t)}
             continue
         url, label = b.get("text_url"), (b["printers_numbers"][0] if b["printers_numbers"] else None)
         if not url and abbr in TEXT_GAP:
@@ -647,11 +856,12 @@ FETCH = {
     "in": lambda rule: fetch_robots_only("in", "iga.in.gov", "the guard refuses iga.in.gov's robots rules"),
     "ok": lambda rule: fetch_robots_only("ok", "www.oklegislature.gov",
                                          "no terms basis is recorded for oklegislature.gov, so no record is read"),
-    "mi": fetch_mi, "nc": fetch_nc,
-    # Florida: the Senate's bill list answered HTTP 429 (too many requests) on its first read, 2026-11-27; not retried
-    # around; the next daily run reads it again (an adapter is to follow once a list read succeeds).
-    "fl": lambda rule: fetch_robots_only("fl", "www.flsenate.gov", "the Florida Senate's bill list answered HTTP 429 (too many requests) on 2026-11-27; no adapter yet"),
+    "mi": fetch_mi, "nc": fetch_nc, "ma": fetch_ma, "wi": fetch_wi,
+    "mn": lambda rule: fetch_robots_only("mn", "www.revisor.mn.gov", "the Revisor's bill list names bills only by number, and its status search is disallowed by robots; titles would need every bill page read (no adapter yet)"),
+    "co": lambda rule: fetch_robots_only("co", "leg.colorado.gov", "the 2026 session's bills are all final and no list of 2027 bills is published yet; no adapter yet"),
+    "fl": fetch_fl,
     "oh": lambda rule: fetch_robots_only("oh", "www.legislature.ohio.gov", "the guard cannot verify the certificate of www.legislature.ohio.gov, so its robots rules and terms were not read"),
+    "wa": lambda rule: fetch_robots_only("wa", "app.leg.wa.gov", "app.leg.wa.gov and wslwebservices.leg.wa.gov, which hold Washington's bill status, disallow every path in their robots rules"),
     "az": lambda rule: fetch_robots_only("az", "www.azleg.gov", "www.azleg.gov asks for a Crawl-delay of 120 s, longer than the guard honours (60 s), and apps.azleg.gov disallows every path"),
 }
 

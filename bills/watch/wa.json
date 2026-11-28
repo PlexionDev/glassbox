@@ -1,0 +1,25 @@
+{
+ "schema_version": 1,
+ "state": "WA",
+ "state_name": "Washington",
+ "checked_utc": "2026-11-27T15:30:55Z",
+ "check_date": "2026-11-27",
+ "verdict": "checked by hand",
+ "reason": "app.leg.wa.gov and wslwebservices.leg.wa.gov, which hold Washington's bill status, disallow every path in their robots rules",
+ "reason_plain": "the Legislature's bill status site and its web services disallow automated access in their robots rules",
+ "access": {
+  "robots": {
+   "host": "app.leg.wa.gov",
+   "robots_url": "https://app.leg.wa.gov/robots.txt",
+   "checked_utc": "2026-11-27T15:30:55Z",
+   "verdict": "robots read",
+   "root_allowed": true
+  },
+  "reads": [],
+  "note": "app.leg.wa.gov and wslwebservices.leg.wa.gov, which hold Washington's bill status, disallow every path in their robots rules"
+ },
+ "bills": [],
+ "encoded_checks": [],
+ "last_read": null,
+ "summary": "Washington's official legislative record was not read: the Legislature's bill status site and its web services disallow automated access in their robots rules. Its bills are checked by hand; none is listed or guessed."
+}

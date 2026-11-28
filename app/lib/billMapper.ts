@@ -108,8 +108,10 @@ export const MAP_RULES: Rule[] = [
     read: (m) => { const v = (num(m[1]) ?? 0) / 100; return v > 0 && v <= 1 ? Math.round(v * 20) / 20 : null; } },
   { id: "tod_radius", base: "tod", lever: "tod_radius", re: /\b(one-half|one half|half|one-quarter|quarter|three-quarters?|0\.\d+)\s+(?:of\s+a\s+)?miles?\b[^.;]*\b(?:transit|station|stop)\b|\b(?:transit|station|stop)\b[^.;]*\b(one-half|one half|half|one-quarter|quarter|three-quarters?|0\.\d+)\s+(?:of\s+a\s+)?miles?\b/i,
     read: (m) => { const v = num(m[1] ?? m[2]); return v !== null && v >= 0.25 && v <= 0.75 ? v : `not:a ${m[1] ?? m[2]} mile radius is outside the lever's quarter to three-quarter mile`; } },
-  { id: "min_lot_size", base: "lots", lever: "min_lot_size", re: /\bminimum lot (?:size|area)\b[^.;]*?\b([\d,]+)\s+square feet/i,
-    read: (m) => choice("min_lot_size", String(num(m[1]))) },
+  // a cap on minimum lot size: a clause that bars requiring more, or reduces the requirement, to a stated area (a clause
+  // that only names a lot size as a condition, such as where ADUs go, is not a cap)
+  { id: "min_lot_size", base: "lots", lever: "min_lot_size", re: /\b(?:may not|shall not|cannot)\s+(?:require|impose|establish|adopt|enforce)\b[^.;]*\bminimum lot (?:size|area)s?\b[^.;]*?\b([\d,]+)\s+square feet|\bminimum lot (?:size|area)s?\b[^.;]*\b(?:may not|shall not|cannot)\s+exceed\b[^.;]*?\b([\d,]+)\s+square feet|\breduc\w*\s+minimum lot (?:size|area)s?(?:\s+requirements?)?\s+to\s+([\d,]+)\s+square feet/i,
+    read: (m) => choice("min_lot_size", String(num(m[1] ?? m[2] ?? m[3]))) },
   { id: "single_stair", base: "lots", lever: "single_stair", re: /\bsingle[- ](?:stair|exit)\w*\b[^.;]*?\b(four|five|six|4|5|6)\s+(?:\(\d\)\s+)?stor(?:y|ies)/i,
     read: (m) => choice("single_stair", String(num(m[1]))) },
 ];

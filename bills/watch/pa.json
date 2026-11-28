@@ -2,7 +2,7 @@
  "schema_version": 1,
  "state": "PA",
  "state_name": "Pennsylvania",
- "checked_utc": "2026-11-27T07:08:03Z",
+ "checked_utc": "2026-11-27T15:15:38Z",
  "check_date": "2026-11-27",
  "verdict": "read",
  "session": {
@@ -12,25 +12,25 @@
  },
  "rule": {
   "file": "bills/watch/housing_rule.yaml",
-  "sha256": "1ad252650443ca01a4380f340708b269341067e16ce2c70f7c8f7cae5d08d73b"
+  "sha256": "4c3050099a2c8373f4500e1b8f3c85b95a6ce50e445bc5ece483503ce989551b"
  },
  "access": {
   "robots": {
    "host": "www.palegis.us",
    "robots_url": "https://www.palegis.us/robots.txt",
-   "checked_utc": "2026-11-27T07:08:03Z",
+   "checked_utc": "2026-11-27T15:15:38Z",
    "verdict": "robots read",
    "root_allowed": true
   },
   "reads": [
    {
     "url": "https://www.palegis.us/data/file?documentType=BillHistoryData&session=2025_0",
-    "accessed_utc": "2026-11-27T07:08:05Z",
+    "accessed_utc": "2026-11-27T15:15:38Z",
     "verdict": "read",
     "bytes": 1744238,
-    "sha256": "1417c6fd5ab7ed406cf201a60c009e7158525501c1ccf65369bfaf9c99cc82c8",
+    "sha256": "8c6e21b8c4335f6640be37d25c1b5dd68c2f9475b9c6b350e9b7fc3793056613",
     "xml_file": "PA-Bill-History-2025-RegularSession.xml",
-    "xml_sha256": "d8f29ab19119e9986116ae364d9cc8556ba14aed8504f5f805a6f7b8f2a322e3"
+    "xml_sha256": "196698b63008dd2a1ad66c26848db6f9242af47da7ddaf6302e1dfe1152378a5"
    }
   ]
  },
@@ -3115,5 +3115,5 @@
   }
  ],
  "summary": "93 housing bills in Pennsylvania's current record under the written rule; 89 with no final action recorded (85 not reviewed by Glassbox); 0 new or changed since the last check.",
- "last_read": "2026-11-27T07:08:03Z"
+ "last_read": "2026-11-27T15:15:38Z"
 }
