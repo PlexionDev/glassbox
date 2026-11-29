@@ -166,10 +166,9 @@
   "KY": {
    "name": "Kentucky",
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
-   "bills_channel": null,
-   "status": "not established",
-   "reason": "apps.legislature.ky.gov now forwards to legislature.ky.gov, a host with no recorded terms basis; the guard refuses it until its terms are reviewed (checked 2026-11-29)",
-   "terms_recorded": false
+   "bills_channel": "apps.legislature.ky.gov Legislative Record House and Senate bill lists with titles, then each listed bill's page",
+   "status": "built",
+   "terms_recorded": true
   },
   "LA": {
    "name": "Louisiana",
@@ -433,7 +432,7 @@
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
    "bills_channel": null,
    "status": "not established",
-   "reason": "le.utah.gov allows the bill list (robots Crawl-delay 10 s) but has no recorded terms basis; the guard refuses it until its terms are reviewed (checked 2026-11-29)",
+   "reason": "le.utah.gov terms reviewed through the guard and recorded (2026-11-29, bills/watch/terms_reviews.json); the 2027 General Session list has no bills yet and the bill status pages read did not carry the session's own actions in their HTML, so no adapter yet",
    "terms_recorded": false
   },
   "VT": {

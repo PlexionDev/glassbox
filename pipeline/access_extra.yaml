@@ -157,6 +157,12 @@ hosts:
   - host: www.leg.state.nv.us
     used_by: "bills/watch.py (D-442 bill watch: the Nevada Legislature's NELIS bill lists and each listed bill's overview)"
     terms_basis: "No terms-of-use page found among the home page's terms, disclaimer, legal and policy links (law corpus review, pipeline/law/sources.json nv_leg, checked 2026-10-18); official legislative records, public; robots.txt read 2026-11-29 (reports and exhibit documents disallowed, not read)"
+  - host: legislature.ky.gov
+    used_by: "bills/watch.py (D-442 bill watch: the Kentucky General Assembly's bill lists and each listed bill's page)"
+    terms_basis: "Legislative Research Commission Disclaimers page (legislature.ky.gov/policies-security/Pages/Disclaimers.aspx, read through the guard 2026-11-29, visible-text SHA-256 797c3c9ee15f3ec7..., bills/watch/terms_reviews.json): no-endorsement and no-warranty statements; no clause restricting automated access or reuse of legislative records"
+  - host: le.utah.gov
+    used_by: "bills/watch.py (D-442 bill watch: the Utah Legislature's bill list and each listed bill's status page)"
+    terms_basis: "Utah Legislature terms of use (le.utah.gov/documents/disclaimer.htm, read through the guard 2026-11-29, visible-text SHA-256 a24170f273ac559f..., bills/watch/terms_reviews.json): information may not be used for commercial gain without proper attribution of source; legislative records are public under GRAMA; no clause restricting automated access; robots Crawl-delay 10 s honoured"
 
 # Per-dataset terms rows (Part C parcel coverage audit, D-290 decision 3, approved D-297). Config only: the guard
 # reads the hosts list above, never this list, so a dataset row does not clear a host and a host basis does not
