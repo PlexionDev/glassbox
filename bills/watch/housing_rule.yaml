@@ -99,6 +99,8 @@ subjects:
   ma: []
   fl: []
   wi: []
+  or: []
+  ia: []
 subject_title_terms:
   - development
   - developments
@@ -165,3 +167,13 @@ sessions:
     record_session: "2025"
     ends: "2027-01-03"
     basis: "The 2027 Legislature convenes on the first Monday of January 2027 (Wis. Stat. 13.02(1)); bills of the 2025-2026 session do not carry over. 'Failed to pass pursuant to' a joint resolution is the record's own end of a bill; 'Published' or 'Approved by the Governor' is enactment."
+  or:
+    name: 2026 Regular Session
+    record_session: "2026R1"
+    ends: "2026-03-08"
+    basis: "The Oregon Legislature's own history records 'In committee upon adjournment' for bills left at the end of the 2026 session (the API's last actions are dated March 6, 2026); a chapter number is enactment and the record's veto flag a veto."
+  ia:
+    name: 91st General Assembly (2025-2026)
+    record_session: "91"
+    ends: "2027-01-10"
+    basis: "The 92nd General Assembly convenes in January 2027 (on the second Monday, January 11); bills of the 91st do not carry over. 'Signed by Governor' in a bill's own history is enactment; 'Vetoed by Governor' a veto."

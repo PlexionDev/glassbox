@@ -50,13 +50,16 @@ RAW = ROOT / "data" / "raw" / "bills" / "watch"  # git-ignored; the watch files 
 SOURCE = "d442_bill_watch"
 STATES = ["pa", "nh", "in", "ks", "ok", "fl", "oh", "mi", "nc", "az", "wa", "ma", "mn", "co", "wi",
           # states whose own legislature sites refuse the guard (bills/watch/state_channels.json), read from Open States
-          "ca", "tx", "ny", "il", "ga", "nj", "tn", "md", "mo", "sc", "al", "ct", "ms", "id", "wv", "dc"]
+          "ca", "tx", "ny", "il", "ga", "nj", "tn", "md", "mo", "sc", "al", "ct", "ms", "id", "wv", "dc",
+          # batch 3: official channels (Oregon), and states whose bill hosts the guard refuses (Open States)
+          "or", "ar", "nm", "va", "ia"]
 NAMES = {"pa": "Pennsylvania", "nh": "New Hampshire", "in": "Indiana", "ks": "Kansas", "ok": "Oklahoma",
          "fl": "Florida", "oh": "Ohio", "mi": "Michigan", "nc": "North Carolina", "az": "Arizona", "wa": "Washington", "ma": "Massachusetts",
          "mn": "Minnesota", "co": "Colorado", "wi": "Wisconsin",
          "ca": "California", "tx": "Texas", "ny": "New York", "il": "Illinois", "ga": "Georgia", "nj": "New Jersey",
          "tn": "Tennessee", "md": "Maryland", "mo": "Missouri", "sc": "South Carolina", "al": "Alabama", "ct": "Connecticut",
-         "ms": "Mississippi", "id": "Idaho", "wv": "West Virginia", "dc": "District of Columbia"}
+         "ms": "Mississippi", "id": "Idaho", "wv": "West Virginia", "dc": "District of Columbia",
+         "or": "Oregon", "ar": "Arkansas", "nm": "New Mexico", "va": "Virginia", "ia": "Iowa"}
 # Montana stays sealed (D-284 kept its seal): no bill watch entry in the app file. Michigan, North Carolina and
 # Washington are in it under the coordinator's exemption (tests/app/no-inspection.test.ts, D-442, 2026-11-27).
 APP_HELD = {"mt"}
@@ -86,6 +89,14 @@ def load_rule(path: Path = RULE) -> dict:
     r = yaml.safe_load(path.read_text())
     r["_sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
     return r
+
+
+def relevance_digest(rule: dict, abbr: str) -> str:
+    """SHA-256 of the parts of the written rule that decide which of a state's bills are listed (the terms and that
+    state's housing subjects); a change elsewhere in the rule file (another state's subjects or a session date) does not
+    change which bills a state lists."""
+    part = {k: rule[k] for k in ("include_terms", "exclude_terms", "subject_title_terms")} | {"subjects": rule["subjects"].get(abbr) or []}
+    return hashlib.sha256(json.dumps(part, sort_keys=True).encode()).hexdigest()
 
 
 def _terms(terms: list[str]) -> list[tuple[str, re.Pattern]]:
@@ -354,6 +365,85 @@ def wi_status(rec: dict, page: bytes) -> dict:
     }
 
 
+def parse_or(measures: list[dict], session: str = "2026R1") -> list[dict]:
+    """Every House and Senate bill in the Oregon Legislature's OData Measures for a session (title, where it stands,
+    chapter or veto), as published; the last action comes from or_status for listed bills."""
+    out = []
+    for m in measures:
+        if m.get("MeasurePrefix") not in ("HB", "SB") or m.get("SessionKey") != session:
+            continue
+        kind, num = m["MeasurePrefix"], int(m["MeasureNumber"])
+        out.append({
+            "id": f"{kind.lower()}{num}", "number": f"{kind} {num}", "session_year": session,
+            "title": re.sub(r"\s+", " ", m.get("RelatingTo") or m.get("CatchLine") or "").strip(),
+            "plain_title": re.sub(r"\s+", " ", m.get("CatchLine") or "").strip() or None,
+            "sponsor": (m.get("AtTheRequestOf") or None), "chamber": "House" if kind == "HB" else "Senate",
+            "status_text": m.get("CurrentLocation"), "last_action": None, "last_action_date": None, "last_action_chamber": None,
+            "printers_numbers": [], "final": "enacted" if m.get("ChapterNumber") else "vetoed" if m.get("Vetoed") else None,
+            "subjects": [], "url": f"https://olis.oregonlegislature.gov/liz/{session}/Measures/Overview/{kind}{num}", "record_updated": m.get("ModifiedDate"),
+        })
+    return out
+
+
+def parse_ia_list(page: bytes, ga: str = "91") -> list[dict]:
+    """Every House File and Senate File in the Iowa Legislature's all-bills list for a General Assembly (number,
+    title, sponsor)."""
+    t = page.decode("utf-8", errors="replace")
+    out = []
+    for r in re.findall(r"<tr>(.*?)</tr>", t, re.S):
+        cells = [re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", c))).strip() for c in re.findall(r"<td[^>]*>(.*?)</td>", r, re.S)]
+        if len(cells) < 6:
+            continue
+        m = re.fullmatch(r"(HF|SF)\s+(\d+)", cells[1])
+        if not m:
+            continue
+        kind, num = m.group(1), int(m.group(2))
+        out.append({
+            "id": f"{kind.lower()}{num}", "number": f"{kind} {num}", "session_year": ga,
+            "title": re.sub(r"^A bill for an act\s+", "", cells[2]).rstrip("."), "plain_title": None,
+            "sponsor": cells[5].title() or None, "chamber": "House" if kind == "HF" else "Senate",
+            "last_action": None, "last_action_date": None, "last_action_chamber": None, "printers_numbers": [],
+            "final": None, "subjects": [], "url": f"https://www.legis.iowa.gov/legislation/BillBook?ga={ga}&ba={kind}%20{num}",
+            "record_updated": None,
+        })
+    return out
+
+
+def ia_status(rec: dict, page: bytes) -> dict:
+    """A listed Iowa bill's own history (the first table of its Bill History page): last action and date, final action."""
+    t = page.decode("utf-8", errors="replace")
+    i = t.find('<table class="billActionTable')
+    if i < 0:
+        return rec
+    table = t[i:t.find("</table>", i)]
+    rows = []
+    for r in re.findall(r"<tr>(.*?)</tr>", table, re.S):
+        cells = [re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", c))).strip() for c in re.findall(r"<td[^>]*>(.*?)</td>", r, re.S)]
+        if len(cells) >= 3 and cells[0]:
+            try:
+                day = dt.datetime.strptime(cells[0], "%B %d, %Y").date().isoformat()
+            except ValueError:
+                continue
+            rows.append((day, cells[2]))
+    if not rows:
+        return rec
+    day, act = rows[-1]
+    words = " ".join(a for _, a in rows)
+    return rec | {"last_action": act, "last_action_date": day,
+                  "final": "enacted" if re.search(r"Signed by Governor|Became law", words) else "vetoed" if re.search(r"Vetoed by Governor", words) else None}
+
+
+def or_status(rec: dict, history: list[dict]) -> dict:
+    acts = sorted(history, key=lambda h: h.get("ActionDate") or "")
+    if not acts:
+        return rec
+    last = acts[-1]
+    act = re.sub(r"\s+", " ", last.get("ActionText") or "").strip()
+    return rec | {"last_action": act or None, "last_action_date": (last.get("ActionDate") or "")[:10] or None,
+                  "last_action_chamber": {"H": "House", "S": "Senate"}.get(last.get("Chamber")),
+                  "final": rec["final"] or ("ended" if re.search(r"upon adjournment", act) else None)}
+
+
 def parse_ma(docs: list[dict], court: int = 194) -> list[dict]:
     """Every House and Senate bill in the Massachusetts Legislature API's document list for a General Court (number,
     title, primary sponsor); status and text come later, for listed bills only (ma_status)."""
@@ -501,7 +591,7 @@ def build_watch(abbr: str, records: list[dict], rule: dict, check: dict, previou
     return {
         "schema_version": 1, "state": abbr.upper(), "state_name": NAMES[abbr], "checked_utc": check["checked_utc"], "check_date": day,
         "verdict": "read", "session": {k: session[k] for k in ("name", "ends", "basis")},
-        "rule": {"file": str(RULE.relative_to(ROOT)), "sha256": rule["_sha256"]},
+        "rule": {"file": str(RULE.relative_to(ROOT)), "sha256": rule["_sha256"], "relevance_sha256": relevance_digest(rule, abbr)},
         "access": check["access"], "bills_in_record": len(records),
         "bills": bills, "encoded_checks": enc_checks,
         "summary": summary_line(abbr, bills, previous is None),
@@ -521,7 +611,7 @@ def summary_line(abbr: str, bills: list[dict], first: bool) -> str:
 
 PLAIN_REFUSAL = {
     **{st: "the state's own legislature site refuses the project's access rules, and no Open States key was available for this run"
-       for st in ("ca", "tx", "ny", "il", "ga", "nj", "tn", "md", "mo", "sc", "al", "ct", "ms", "id", "wv", "dc")},
+       for st in ("ca", "tx", "ny", "il", "ga", "nj", "tn", "md", "mo", "sc", "al", "ct", "ms", "id", "wv", "dc", "ar", "nm", "va")},
     "fl": "the Florida Senate's bill list asked the project to slow down (too many requests) and did not answer after the wait it asked for",
     "mn": "Minnesota's 2025-2026 session has adjourned and the 2027 bill lists are not published yet; the Revisor's list names bills only by number and its status search is closed to automated access",
     "co": "Colorado's 2026 bills are all final and no list of 2027 bills is published yet, so no Colorado list is built yet",
@@ -721,6 +811,56 @@ def fetch_ma(rule: dict) -> tuple[list[dict] | None, dict, str | None]:
     return out, access, None
 
 
+OR_API = "https://api.oregonlegislature.gov/odata/odataservice.svc"
+OR_SESSION = "2026R1"  # the latest regular session in the API's LegislativeSessions (read 2026-11-29)
+OR_GAP_S = 1.0  # no rate is stated; one request a second
+
+
+def fetch_or(rule: dict) -> tuple[list[dict] | None, dict, str | None]:
+    """The Oregon Legislature's OData Measures for the session, then each listed bill's history actions."""
+    from urllib.parse import quote
+    access = {"robots": robots_row("api.oregonlegislature.gov"), "reads": []}
+    f = quote(f"SessionKey eq '{OR_SESSION}'")
+    body, row = _read(f"{OR_API}/Measures?$format=json&$filter={f}", OR_GAP_S)
+    access["reads"].append(row)
+    if body is None:
+        return None, access, row["reason"]
+    recs = parse_or(json.loads(body)["value"])
+    out = []
+    for r in recs:
+        if not relevance(rule, "or", " ".join(x for x in (r["title"], r.get("plain_title")) if x), []):
+            out.append(r)
+            continue
+        kind, num = r["number"].split()
+        hf = quote(f"SessionKey eq '{OR_SESSION}' and MeasurePrefix eq '{kind}' and MeasureNumber eq {num}")
+        h, row = _read(f"{OR_API}/MeasureHistoryActions?$format=json&$filter={hf}", OR_GAP_S)
+        out.append(or_status(r, json.loads(h)["value"]) if h is not None else r | {"status_text": "Status not read: " + (row.get("reason") or "")[:120]})
+    return out, access, None
+
+
+IA_LIST = "https://www.legis.iowa.gov/legislation/findLegislation/allbills?ga=91"
+IA_HISTORY = "https://www.legis.iowa.gov/legislation/billTracking/billHistory?billName={kind}%20{num}&ga=91"
+IA_GAP_S = 1.0  # no rate is stated; one request a second
+
+
+def fetch_ia(rule: dict) -> tuple[list[dict] | None, dict, str | None]:
+    """The Iowa Legislature's all-bills list for the 91st General Assembly, then each listed bill's history."""
+    access = {"robots": robots_row("www.legis.iowa.gov"), "reads": []}
+    body, row = _read(IA_LIST, IA_GAP_S)
+    access["reads"].append(row)
+    if body is None:
+        return None, access, row["reason"]
+    out = []
+    for r in parse_ia_list(body):
+        if not relevance(rule, "ia", r["title"], []):
+            out.append(r)
+            continue
+        kind, num = r["number"].split()
+        page, row = _read(IA_HISTORY.format(kind=kind, num=num), IA_GAP_S)
+        out.append(ia_status(r, page) if page is not None else r | {"status_text": "Status not read: " + (row.get("reason") or "")[:120]})
+    return out, access, None
+
+
 WI_LISTS = ["https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill", "https://docs.legis.wisconsin.gov/2025/proposals/reg/sen/bill"]
 WI_GAP_S = 1.0  # no rate is stated; one request a second
 
@@ -871,7 +1011,8 @@ FETCH = {
     "in": lambda rule: fetch_robots_only("in", "iga.in.gov", "the guard refuses iga.in.gov's robots rules"),
     "ok": lambda rule: fetch_robots_only("ok", "www.oklegislature.gov",
                                          "no terms basis is recorded for oklegislature.gov, so no record is read"),
-    "mi": fetch_mi, "nc": fetch_nc, "ma": fetch_ma, "wi": fetch_wi,
+    "mi": fetch_mi, "nc": fetch_nc, "ma": fetch_ma, "wi": fetch_wi, "or": fetch_or, "ia": fetch_ia,
+    **{st: (lambda rule, st=st: recorded_refusal(st)) for st in ("ar", "nm", "va")},
     **{st: (lambda rule, st=st: recorded_refusal(st)) for st in ("ca", "tx", "ny", "il", "ga", "nj", "tn", "md", "mo", "sc", "al", "ct", "ms", "id", "wv", "dc")},
     "mn": lambda rule: fetch_robots_only("mn", "www.revisor.mn.gov", "the 2025-2026 session has adjourned and no 2027 list is published yet; the Revisor's bill list names bills only by number, and its status search is disallowed by robots"),
     "co": lambda rule: fetch_robots_only("co", "leg.colorado.gov", "the 2026 session's bills are all final and no list of 2027 bills is published yet; no adapter yet"),
@@ -901,7 +1042,8 @@ OS_RAW = RAW / "openstates"
 # reading Open States' copies of records whose own sites refuse the guard.
 OS_HELD: set[str] = set()  # Paul's ruling (2026-11-27): Indiana and Oklahoma are read from Open States
 # Coordinator brief (2026-11-27): Open States only where no official channel is allowed; Florida only to fill a gap.
-OS_STATES = {"oh", "az", "in", "ok", "wa", "ca", "tx", "ny", "il", "ga", "nj", "tn", "md", "mo", "sc", "al", "ct", "ms", "id", "wv", "dc"}
+OS_STATES = {"oh", "az", "in", "ok", "wa", "ca", "tx", "ny", "il", "ga", "nj", "tn", "md", "mo", "sc", "al", "ct", "ms", "id", "wv", "dc",
+             "ar", "nm", "va"}
 OS_GAP_FILL = {"fl"}
 OS_SOURCE = "Open States API v3 (openstates.org, a third party that gathers the records from the state's own site)"
 
@@ -1208,7 +1350,8 @@ def check() -> list[str]:
             bad.append(f"{abbr}: no watch file")
             continue
         if w["verdict"] == "read":
-            if w["rule"]["sha256"] != rule["_sha256"]:
+            stamp = w["rule"].get("relevance_sha256")
+            if (stamp or w["rule"]["sha256"]) != (relevance_digest(rule, abbr) if stamp else rule["_sha256"]):
                 bad.append(f"{abbr}: watch file made under an older housing rule; rerun make bill-watch")
             for b in w["bills"]:
                 if not b.get("official_url", "").startswith("https://"):
@@ -1237,9 +1380,34 @@ def offline() -> None:
     print("wrote", APP_FILE.relative_to(ROOT), "from the saved watch files")
 
 
+def restamp() -> list[str]:
+    """For watch files made before the relevance stamp: find the rule file they were made under in git history and, when
+    its listing terms and the state's subjects equal today's, record today's relevance stamp (no bill changes). A file
+    whose listing rule differs is left as is and still needs a rerun."""
+    import subprocess
+    rule = load_rule()
+    hist: dict[str, dict] = {}
+    for c in subprocess.run(["git", "log", "--format=%H", "--", str(RULE.relative_to(ROOT))], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split():
+        body = subprocess.run(["git", "show", f"{c}:{RULE.relative_to(ROOT)}"], cwd=ROOT, capture_output=True, check=True).stdout
+        hist.setdefault(hashlib.sha256(body).hexdigest(), yaml.safe_load(body))
+    hist.setdefault(rule["_sha256"], rule)
+    done = []
+    for abbr in STATES:
+        w = load_watch(abbr)
+        if not w or w["verdict"] != "read" or w["rule"].get("relevance_sha256"):
+            continue
+        old = hist.get(w["rule"]["sha256"])
+        if old is not None and relevance_digest(old, abbr) == relevance_digest(rule, abbr):
+            w["rule"]["relevance_sha256"] = relevance_digest(rule, abbr)
+            w["rule"]["restamped"] = f"listing terms and subjects unchanged from the rule file {w['rule']['sha256'][:12]} this file was made under"
+            write_json(WATCH / f"{abbr}.json", w)
+            done.append(abbr)
+    return done
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("cmd", choices=["run", "app", "check"])
+    ap.add_argument("cmd", choices=["run", "app", "check", "restamp"])
     ap.add_argument("--state", action="append", choices=STATES)
     ap.add_argument("--offline", action="store_true", help="no network, no key: rebuild from the committed watch files")
     ap.add_argument("--no-keyed", action="store_true", help="official channels only, even with an Open States key")
@@ -1249,6 +1417,9 @@ def main(argv: list[str] | None = None) -> int:
             offline()
         else:
             run(a.state or STATES, keyed=not a.no_keyed)
+        return 0
+    if a.cmd == "restamp":
+        print("restamped:", ", ".join(restamp()) or "none")
         return 0
     if a.cmd == "app":
         write_json(APP_FILE, app_file())

@@ -238,3 +238,33 @@ def test_states_without_an_allowed_list_are_checked_by_hand():
     for st in ("mn", "co"):
         w = watch.load_watch(st)
         assert w["verdict"] == watch.HAND and w["reason_plain"] and w["bills"] == [], st
+
+
+# ---------------------------------------------------------------------------------------------- batch 3 (D-442)
+def test_or_parsers_on_the_saved_odata():
+    d = json.loads((FIX / "or_odata.json").read_text())
+    recs = {r["id"]: r for r in watch.parse_or(d["measures"])}
+    assert "hb4001" in recs and not any(k.startswith("hcr") for k in recs)  # resolutions skipped
+    assert any(r["final"] == "enacted" for r in recs.values())  # a chapter number is enactment
+    x = watch.or_status(recs["hb4001"], d["HB4001_history"])
+    assert x["last_action"] == "In committee upon adjournment." and x["final"] == "ended" and x["last_action_date"] == "2026-03-06"
+    assert recs["hb4001"]["url"] == "https://olis.oregonlegislature.gov/liz/2026R1/Measures/Overview/HB4001"
+
+
+def test_ia_parsers_on_the_saved_pages():
+    recs = {r["id"]: r for r in watch.parse_ia_list((FIX / "ia_allbills.html").read_bytes())}
+    assert {"sf3", "sf4"} <= set(recs)
+    assert recs["sf3"]["title"].startswith("designating certain county flood mitigation") and recs["sf3"]["sponsor"] == "Evans"
+    x = watch.ia_status(recs["sf3"], (FIX / "ia_sf3_history.html").read_bytes())
+    assert x["last_action"] == "Subcommittee recommends passage." and x["last_action_date"] == "2025-01-22" and x["final"] is None
+
+
+def test_listing_stamp_ignores_other_states_and_sessions():
+    import copy
+    rule = watch.load_rule()
+    other = copy.deepcopy(rule)
+    other["subjects"]["zz"] = ["Anything"]
+    other["sessions"] = {}
+    assert watch.relevance_digest(other, "pa") == watch.relevance_digest(rule, "pa")
+    other["include_terms"] = list(rule["include_terms"]) + ["parking lot"]
+    assert watch.relevance_digest(other, "pa") != watch.relevance_digest(rule, "pa")

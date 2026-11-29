@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "what": "Bill and member channels by state (pipeline/law/state_channels.py, D-442)",
- "surveyed": "2026-11-27",
+ "surveyed": "2026-11-29",
  "states": {
   "AL": {
    "name": "Alabama",
@@ -17,7 +17,7 @@
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
    "host": "www.akleg.gov",
    "robots": "robots read",
-   "robots_checked": "2026-11-27",
+   "robots_checked": "2026-11-29",
    "terms": {
     "url": "none",
     "checked": "2026-10-18",
@@ -39,9 +39,8 @@
    "name": "Arkansas",
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
    "bills_channel": null,
-   "status": "not established",
-   "reason": "the law survey's reason concerns statute text only (no official free text host: the Arkansas Code is published through a private vendor's site linked from arkleg.state.ar.us, which is not used (mirrors and vendor); the bills host is not yet surveyed",
-   "reason_checked": "checked 2026-10-18",
+   "status": "refused",
+   "reason": "www.arkleg.state.ar.us: robots disallow ChatGPT agents, so the guard's AI-agent rule refuses every bill path (checked 2026-11-29)",
    "terms_recorded": false
   },
   "CA": {
@@ -74,7 +73,7 @@
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
    "host": "delcode.delaware.gov",
    "robots": "robots read",
-   "robots_checked": "2026-11-27",
+   "robots_checked": "2026-11-29",
    "terms": {
     "url": "none",
     "checked": "2026-10-18",
@@ -114,7 +113,7 @@
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
    "host": "www.capitol.hawaii.gov",
    "robots": "robots read",
-   "robots_checked": "2026-11-27",
+   "robots_checked": "2026-11-29",
    "terms": {
     "url": "none",
     "checked": "2026-10-18",
@@ -153,17 +152,9 @@
   "IA": {
    "name": "Iowa",
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
-   "host": "www.legis.iowa.gov",
-   "robots": "robots read",
-   "robots_checked": "2026-11-27",
-   "terms": {
-    "url": "https://www.legis.iowa.gov/law/disclaimer",
-    "checked": "2026-10-18",
-    "summary": "Disclaimer: the restrictions on reproduction concern an image (photograph) on the site; nothing restricts automated access to or reuse of the statute text, an official public record."
-   },
-   "terms_recorded": true,
-   "bills_channel": null,
-   "status": "allowed, no adapter yet"
+   "bills_channel": "www.legis.iowa.gov all-bills list for the 91st General Assembly, then each listed bill's history",
+   "status": "built",
+   "terms_recorded": true
   },
   "KS": {
    "name": "Kansas",
@@ -177,7 +168,7 @@
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
    "host": "apps.legislature.ky.gov",
    "robots": "robots read",
-   "robots_checked": "2026-11-27",
+   "robots_checked": "2026-11-29",
    "terms": {
     "url": "none",
     "checked": "2026-10-18",
@@ -192,7 +183,7 @@
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
    "host": "legis.la.gov",
    "robots": "robots read",
-   "robots_checked": "2026-11-27",
+   "robots_checked": "2026-11-29",
    "terms": {
     "url": "none",
     "checked": "2026-10-18",
@@ -207,7 +198,7 @@
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
    "host": "legislature.maine.gov",
    "robots": "robots read",
-   "robots_checked": "2026-11-27",
+   "robots_checked": "2026-11-29",
    "terms": {
     "url": "none",
     "checked": "2026-10-18",
@@ -222,7 +213,7 @@
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
    "host": "mgaleg.maryland.gov",
    "robots": "refused: RobotsUnavailable: https://mgaleg.maryland.gov/robots.txt: robots unavailable (URLError); try again later",
-   "robots_checked": "2026-11-27",
+   "robots_checked": "2026-11-29",
    "terms": {
     "url": "none",
     "checked": "2026-10-18",
@@ -278,7 +269,7 @@
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
    "host": "mca.legmt.gov",
    "robots": "robots read",
-   "robots_checked": "2026-11-27",
+   "robots_checked": "2026-11-29",
    "terms": {
     "url": "https://mt.gov/discover/disclaimer",
     "checked": "2026-10-18",
@@ -293,7 +284,7 @@
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
    "host": "nebraskalegislature.gov",
    "robots": "robots read",
-   "robots_checked": "2026-11-27",
+   "robots_checked": "2026-11-29",
    "terms": {
     "url": "https://nebraskalegislature.gov/contact/disclaimer.php",
     "checked": "2026-10-18",
@@ -308,7 +299,7 @@
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
    "host": "www.leg.state.nv.us",
    "robots": "robots read",
-   "robots_checked": "2026-11-27",
+   "robots_checked": "2026-11-29",
    "terms": {
     "url": "none",
     "checked": "2026-10-18",
@@ -338,9 +329,8 @@
    "name": "New Mexico",
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
    "bills_channel": null,
-   "status": "not established",
-   "reason": "the law survey's reason concerns statute text only (no stable document address: the official compilation (nmonesource.com, the New Mexico Compilation Commission's site) serves statute text only through its search); the bills host is not yet surveyed",
-   "reason_checked": "checked 2026-10-18",
+   "status": "refused",
+   "reason": "www.nmlegis.gov and nmlegis.gov did not resolve or answer on 2026-11-29 (robots unavailable; not final, asked again on a later survey)",
    "terms_recorded": false
   },
   "NY": {
@@ -364,7 +354,7 @@
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
    "host": "ndlegis.gov",
    "robots": "robots read",
-   "robots_checked": "2026-11-27",
+   "robots_checked": "2026-11-29",
    "terms": {
     "url": "https://ndlegis.gov/disclaimer",
     "checked": "2026-10-18",
@@ -393,17 +383,9 @@
   "OR": {
    "name": "Oregon",
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
-   "host": "olis.oregonlegislature.gov",
-   "robots": "robots read",
-   "robots_checked": "2026-11-27",
-   "terms": {
-    "url": "https://www.oregonlegislature.gov/Pages/disclaimer.aspx",
-    "checked": "2026-10-18",
-    "summary": "Information \"made available as a public service\"; not an official record; no warranty. No clause restricts automated access or reuse."
-   },
-   "terms_recorded": true,
-   "bills_channel": null,
-   "status": "allowed, no adapter yet"
+   "bills_channel": "api.oregonlegislature.gov OData service (Measures, then each listed bill's history actions)",
+   "status": "built",
+   "terms_recorded": true
   },
   "PA": {
    "name": "Pennsylvania",
@@ -417,7 +399,7 @@
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
    "host": "webserver.rilegislature.gov",
    "robots": "robots read",
-   "robots_checked": "2026-11-27",
+   "robots_checked": "2026-11-29",
    "terms": {
     "url": "none",
     "checked": "2026-10-18",
@@ -441,7 +423,7 @@
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
    "host": "sdlegislature.gov",
    "robots": "robots read",
-   "robots_checked": "2026-11-27",
+   "robots_checked": "2026-11-29",
    "terms": {
     "url": "none",
     "checked": "2026-10-18",
@@ -482,7 +464,7 @@
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
    "host": "legislature.vermont.gov",
    "robots": "robots read",
-   "robots_checked": "2026-11-27",
+   "robots_checked": "2026-11-29",
    "terms": {
     "url": "https://legislature.vermont.gov/home/site-resources/disclaimers",
     "checked": "2026-10-18",
@@ -496,9 +478,8 @@
    "name": "Virginia",
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
    "bills_channel": null,
-   "status": "not established",
-   "reason": "the law survey's reason concerns statute text only (text loaded by script: law.lis.virginia.gov's section pages write the statute text by script (the served HTML holds only a print template), and the site's data ); the bills host is not yet surveyed",
-   "reason_checked": "checked 2026-10-18 (43 section pages fetched, none with the text in the served HTML)",
+   "status": "refused",
+   "reason": "lis.virginia.gov answers its robots rules with an HTML page, and its document store's robots file answers HTTP 400 (checked 2026-11-29)",
    "terms_recorded": false
   },
   "WA": {
@@ -514,7 +495,7 @@
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
    "host": "code.wvlegislature.gov",
    "robots": "refused: RobotsUnavailable: https://code.wvlegislature.gov/robots.txt: robots unavailable (URLError); try again later",
-   "robots_checked": "2026-11-27",
+   "robots_checked": "2026-11-29",
    "terms": {
     "url": "none",
     "checked": "2026-10-18",
@@ -537,7 +518,7 @@
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
    "host": "wyoleg.gov",
    "robots": "robots read",
-   "robots_checked": "2026-11-27",
+   "robots_checked": "2026-11-29",
    "terms": {
     "url": "none",
     "checked": "2026-10-18",

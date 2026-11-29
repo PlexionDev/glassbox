@@ -1,0 +1,18 @@
+{
+ "schema_version": 1,
+ "state": "NM",
+ "state_name": "New Mexico",
+ "checked_utc": "2026-11-29T18:26:47Z",
+ "check_date": "2026-11-29",
+ "verdict": "checked by hand",
+ "reason": "www.nmlegis.gov and nmlegis.gov did not resolve or answer on 2026-11-29 (robots unavailable; not final, asked again on a later survey)",
+ "reason_plain": "the state's own legislature site refuses the project's access rules, and no Open States key was available for this run",
+ "access": {
+  "recorded_refusal": "www.nmlegis.gov and nmlegis.gov did not resolve or answer on 2026-11-29 (robots unavailable; not final, asked again on a later survey)",
+  "reads": []
+ },
+ "bills": [],
+ "encoded_checks": [],
+ "last_read": null,
+ "summary": "New Mexico's official legislative record was not read: the state's own legislature site refuses the project's access rules, and no Open States key was available for this run. Its bills are checked by hand; none is listed or guessed."
+}
