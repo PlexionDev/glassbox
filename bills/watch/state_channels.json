@@ -55,17 +55,10 @@
   "CO": {
    "name": "Colorado",
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
-   "host": "content.leg.colorado.gov",
-   "robots": "robots read",
-   "robots_checked": "2026-11-27",
-   "terms": {
-    "url": "none",
-    "checked": "2026-10-18",
-    "summary": "No terms-of-use page found among the home page's terms, disclaimer, legal and policy links (checked 2026-10-18; pages that were only privacy, accessibility or workplace policies do not govern reuse). Official statute text, a public record; quoted with citation."
-   },
-   "terms_recorded": true,
    "bills_channel": null,
-   "status": "allowed, no adapter yet"
+   "status": "not established",
+   "reason": "leg.colorado.gov: the 2026 session's bills are all final and no 2027 list is published yet; no adapter yet",
+   "terms_recorded": true
   },
   "CT": {
    "name": "Connecticut",
@@ -103,9 +96,8 @@
   "FL": {
    "name": "Florida",
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
-   "bills_channel": null,
-   "status": "not established",
-   "reason": "the Florida Senate's bill list (www.flsenate.gov/Session/Bills) answered HTTP 429 on its first read, 2026-11-27; terms recorded (no restricting clause); adapter to follow",
+   "bills_channel": "flsenate.gov bill list for the 2027 session (one Retry-After of up to 300 s honoured, then 10 s between reads)",
+   "status": "built",
    "terms_recorded": true
   },
   "GA": {
@@ -244,17 +236,9 @@
   "MA": {
    "name": "Massachusetts",
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
-   "host": "malegislature.gov",
-   "robots": "robots read",
-   "robots_checked": "2026-11-27",
-   "terms": {
-    "url": "https://malegislature.gov/StateHouse/TermsAndConditions",
-    "checked": "2026-10-18",
-    "summary": "Terms of use: photographs and video may not be reproduced without permission, and the General Court claims copyright in the site's design and layout; the General Laws text is an official public record, quoted with citation; nothing bars automated access. Excerpt re-anchored 2026-10-18 (the page's header carries the date and session status)."
-   },
-   "terms_recorded": true,
-   "bills_channel": null,
-   "status": "allowed, no adapter yet"
+   "bills_channel": "malegislature.gov Public API (document list, then each listed bill's record and history)",
+   "status": "built",
+   "terms_recorded": true
   },
   "MI": {
    "name": "Michigan",
@@ -266,17 +250,10 @@
   "MN": {
    "name": "Minnesota",
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
-   "host": "www.revisor.mn.gov",
-   "robots": "robots read",
-   "robots_checked": "2026-11-27",
-   "terms": {
-    "url": "none",
-    "checked": "2026-10-18",
-    "summary": "No terms-of-use page found among the home page's terms, disclaimer, legal and policy links (checked 2026-10-18; pages that were only privacy, accessibility or workplace policies do not govern reuse). Official statute text, a public record; quoted with citation."
-   },
-   "terms_recorded": true,
    "bills_channel": null,
-   "status": "allowed, no adapter yet"
+   "status": "not established",
+   "reason": "www.revisor.mn.gov's bill list names bills only by number and its status search is disallowed by robots; titles need every bill page read; no adapter yet",
+   "terms_recorded": true
   },
   "MS": {
    "name": "Mississippi",
@@ -402,7 +379,7 @@
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
    "bills_channel": null,
    "status": "refused",
-   "reason": "www.legislature.ohio.gov: the guard cannot verify its certificate, so robots and terms were not read; search-prod.lis.state.oh.us (robots: no rules) has no terms page of its own",
+   "reason": "www.legislature.ohio.gov: the guard cannot verify its certificate (tried again 2026-11-27, still 'unable to get local issuer certificate'), so robots and terms were not read",
    "terms_recorded": false
   },
   "OK": {
@@ -527,17 +504,10 @@
   "WA": {
    "name": "Washington",
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
-   "host": "lawfilesext.leg.wa.gov",
-   "robots": "robots read",
-   "robots_checked": "2026-11-27",
-   "terms": {
-    "url": "https://leg.wa.gov/disclaimer/",
-    "checked": "2026-10-18",
-    "summary": "Disclaimer of accuracy only; the Statute Law Committee claims copyright in the RCW and WAC for anyone \"intending to obtain\" them \"for the purpose of selling\". Session laws (bill text) are used, not the codes; no clause restricts automated access."
-   },
-   "terms_recorded": true,
    "bills_channel": null,
-   "status": "allowed, no adapter yet"
+   "status": "refused",
+   "reason": "app.leg.wa.gov and wslwebservices.leg.wa.gov, which hold bill status, disallow every path in their robots rules",
+   "terms_recorded": false
   },
   "WV": {
    "name": "West Virginia",
@@ -558,17 +528,9 @@
   "WI": {
    "name": "Wisconsin",
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
-   "host": "docs.legis.wisconsin.gov",
-   "robots": "robots read",
-   "robots_checked": "2026-11-27",
-   "terms": {
-    "url": "none",
-    "checked": "2026-10-18",
-    "summary": "No terms-of-use page found among the home page's terms, disclaimer, legal and policy links (checked 2026-10-18; pages that were only privacy, accessibility or workplace policies do not govern reuse). Official statute text, a public record; quoted with citation."
-   },
-   "terms_recorded": true,
-   "bills_channel": null,
-   "status": "allowed, no adapter yet"
+   "bills_channel": "docs.legis.wisconsin.gov Assembly and Senate bill lists, then each listed bill's history page",
+   "status": "built",
+   "terms_recorded": true
   },
   "WY": {
    "name": "Wyoming",

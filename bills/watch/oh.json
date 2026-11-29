@@ -2,24 +2,482 @@
  "schema_version": 1,
  "state": "OH",
  "state_name": "Ohio",
- "checked_utc": "2026-11-27T07:09:47Z",
- "check_date": "2026-11-27",
- "verdict": "checked by hand",
- "reason": "robots refused: RobotsUnavailable: https://www.legislature.ohio.gov/robots.txt: robots unavailable (URLError); try again later (URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>)",
- "reason_plain": "the Ohio General Assembly's site could not be reached under the project's access rules (its security certificate could not be verified)",
- "access": {
-  "robots": {
-   "host": "www.legislature.ohio.gov",
-   "robots_url": "https://www.legislature.ohio.gov/robots.txt",
-   "checked_utc": "2026-11-27T07:09:47Z",
-   "verdict": "refused",
-   "reason": "RobotsUnavailable: https://www.legislature.ohio.gov/robots.txt: robots unavailable (URLError); try again later (URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>)"
-  },
-  "reads": [],
-  "note": "the guard cannot verify the certificate of www.legislature.ohio.gov, so its robots rules and terms were not read"
+ "checked_utc": "2026-11-28T03:24:01Z",
+ "check_date": "2026-11-28",
+ "verdict": "read",
+ "session": {
+  "name": "136th Legislature (2025-2026)",
+  "ends": "2026-12-31",
+  "basis": "Open States lists the session and its end date from the state's own records; the bills' own actions decide enactment and vetoes."
  },
- "bills": [],
+ "rule": {
+  "file": "bills/watch/housing_rule.yaml",
+  "sha256": "4c3050099a2c8373f4500e1b8f3c85b95a6ce50e445bc5ece483503ce989551b"
+ },
+ "access": {
+  "channel": "Open States API v3",
+  "reads": [
+   {
+    "url": "https://v3.openstates.org/jurisdictions/ocd-jurisdiction/country:us/state:oh/government?include=legislative_sessions",
+    "accessed_utc": "2026-11-28T03:24:01Z",
+    "verdict": "read",
+    "bytes": 2998,
+    "sha256": "1906a66122b13594dacb93260ef42faed0060209af4f17d9368a649612416e3b"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aoh%2Fgovernment&session=136&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&updated_since=2026-11-28T01%3A15%3A33Z&page=1",
+    "accessed_utc": "2026-11-28T03:24:10Z",
+    "verdict": "refused or error",
+    "reason": "HTTPError: HTTP Error 400: Bad Request"
+   }
+  ],
+  "session": "136",
+  "session_info": {
+   "identifier": "136",
+   "name": "136th Legislature (2025-2026)",
+   "start_date": "2025-01-06",
+   "end_date": "2026-12-31"
+  },
+  "progress": {
+   "complete": true,
+   "bills": 2689,
+   "next_page": 1
+  },
+  "source": "Open States API v3 (openstates.org, a third party that gathers the records from the state's own site)"
+ },
+ "bills_in_record": 1538,
+ "bills": [
+  {
+   "id": "hb58",
+   "number": "HB 58",
+   "title": "Create recovery housing residences certificate of need program",
+   "plain_title": null,
+   "sponsor": "Justin Pizzulli",
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Concurred in Senate amendments",
+   "last_action_date": "2026-11-18",
+   "printers_numbers": [],
+   "official_url": "https://www.legislature.ohio.gov/legislation/136/hb58",
+   "text_url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb58/05_EN/pdf/",
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-28",
+   "text": {
+    "url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb58/05_EN/pdf/",
+    "verdict": "refused or error",
+    "reason": "AccessRefused: https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb58/05_EN/pdf/: host search-prod.lis.state.oh.us has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)"
+   }
+  },
+  {
+   "id": "hb238",
+   "number": "HB 238",
+   "title": "Establish specified parking requirements",
+   "plain_title": null,
+   "sponsor": "Elgin Rogers, Jr.",
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Referred to committee",
+   "last_action_date": "2025-04-30",
+   "printers_numbers": [],
+   "official_url": "https://www.legislature.ohio.gov/legislation/136/hb238",
+   "text_url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb238/00_IN/pdf/",
+   "matched": [
+    "title: parking (?:requirements?|minimums?|mandates?)"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-28",
+   "text": {
+    "url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb238/00_IN/pdf/",
+    "verdict": "refused or error",
+    "reason": "AccessRefused: https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb238/00_IN/pdf/: host search-prod.lis.state.oh.us has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)"
+   }
+  },
+  {
+   "id": "hb361",
+   "number": "HB 361",
+   "title": "Regards building inspections, local regulations, and zoning",
+   "plain_title": null,
+   "sponsor": "Brian Lorenz",
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Referred to committee",
+   "last_action_date": "2025-06-18",
+   "printers_numbers": [],
+   "official_url": "https://www.legislature.ohio.gov/legislation/136/hb361",
+   "text_url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb361/00_IN/pdf/",
+   "matched": [
+    "title: zoning"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-28",
+   "text": {
+    "url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb361/00_IN/pdf/",
+    "verdict": "refused or error",
+    "reason": "AccessRefused: https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb361/00_IN/pdf/: host search-prod.lis.state.oh.us has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)"
+   }
+  },
+  {
+   "id": "hb569",
+   "number": "HB 569",
+   "title": "Regards abandoned manufactured homes",
+   "plain_title": null,
+   "sponsor": "James M. Hoops",
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Referred to committee",
+   "last_action_date": "2025-11-05",
+   "printers_numbers": [],
+   "official_url": "https://www.legislature.ohio.gov/legislation/136/hb569",
+   "text_url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb569/00_IN/pdf/",
+   "matched": [
+    "title: manufactured (?:housing|homes?)"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-28",
+   "text": {
+    "url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb569/00_IN/pdf/",
+    "verdict": "refused or error",
+    "reason": "AccessRefused: https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb569/00_IN/pdf/: host search-prod.lis.state.oh.us has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)"
+   }
+  },
+  {
+   "id": "hb765",
+   "number": "HB 765",
+   "title": "Modify the affordable single-family home credit",
+   "plain_title": null,
+   "sponsor": "Andrea White",
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Referred to committee",
+   "last_action_date": "2026-03-25",
+   "printers_numbers": [],
+   "official_url": "https://www.legislature.ohio.gov/legislation/136/hb765",
+   "text_url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb765/00_IN/pdf/",
+   "matched": [
+    "title: single-family"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-28",
+   "text": {
+    "url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb765/00_IN/pdf/",
+    "verdict": "refused or error",
+    "reason": "AccessRefused: https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb765/00_IN/pdf/: host search-prod.lis.state.oh.us has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)"
+   }
+  },
+  {
+   "id": "hb857",
+   "number": "HB 857",
+   "title": "Enact the Housing Recovery Act",
+   "plain_title": null,
+   "sponsor": "Karen Brownlee",
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Referred to committee",
+   "last_action_date": "2026-05-13",
+   "printers_numbers": [],
+   "official_url": "https://www.legislature.ohio.gov/legislation/136/hb857",
+   "text_url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb857/00_IN/pdf/",
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-28",
+   "text": {
+    "url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb857/00_IN/pdf/",
+    "verdict": "refused or error",
+    "reason": "AccessRefused: https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb857/00_IN/pdf/: host search-prod.lis.state.oh.us has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)"
+   }
+  },
+  {
+   "id": "hb925",
+   "number": "HB 925",
+   "title": "Allow area agency on aging to couple certain housing tax credits",
+   "plain_title": null,
+   "sponsor": "Josh Williams",
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Referred to committee",
+   "last_action_date": "2026-05-20",
+   "printers_numbers": [],
+   "official_url": "https://www.legislature.ohio.gov/legislation/136/hb925",
+   "text_url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb925/00_IN/pdf/",
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-28",
+   "text": {
+    "url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb925/00_IN/pdf/",
+    "verdict": "refused or error",
+    "reason": "AccessRefused: https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb925/00_IN/pdf/: host search-prod.lis.state.oh.us has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)"
+   }
+  },
+  {
+   "id": "hb997",
+   "number": "HB 997",
+   "title": "Regards recovery housing residences and zoning",
+   "plain_title": null,
+   "sponsor": "Brian Lorenz",
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Referred to committee",
+   "last_action_date": "2026-11-10",
+   "printers_numbers": [],
+   "official_url": "https://www.legislature.ohio.gov/legislation/136/hb997",
+   "text_url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb997/00_IN/pdf/",
+   "matched": [
+    "title: housing",
+    "title: zoning"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-28",
+   "text": {
+    "url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb997/00_IN/pdf/",
+    "verdict": "refused or error",
+    "reason": "AccessRefused: https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb997/00_IN/pdf/: host search-prod.lis.state.oh.us has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)"
+   }
+  },
+  {
+   "id": "sb54",
+   "number": "SB 54",
+   "title": "Certify specialty residential construction contractor",
+   "plain_title": null,
+   "sponsor": "Tim Schaffer",
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Referred to committee",
+   "last_action_date": "2025-01-29",
+   "printers_numbers": [],
+   "official_url": "https://www.legislature.ohio.gov/legislation/136/sb54",
+   "text_url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb54/00_IN/pdf/",
+   "matched": [
+    "title: residential (?:construction|development|units?|building|zoning|parking|lots?)"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-28",
+   "text": {
+    "url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb54/00_IN/pdf/",
+    "verdict": "refused or error",
+    "reason": "AccessRefused: https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb54/00_IN/pdf/: host search-prod.lis.state.oh.us has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)"
+   }
+  },
+  {
+   "id": "sb122",
+   "number": "SB 122",
+   "title": "Regards local authority for agricultural land zoning resolutions",
+   "plain_title": null,
+   "sponsor": "Paula Hicks-Hudson",
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Referred to committee",
+   "last_action_date": "2025-02-26",
+   "printers_numbers": [],
+   "official_url": "https://www.legislature.ohio.gov/legislation/136/sb122",
+   "text_url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb122/00_IN/pdf/",
+   "matched": [
+    "title: zoning"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-28",
+   "text": {
+    "url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb122/00_IN/pdf/",
+    "verdict": "refused or error",
+    "reason": "AccessRefused: https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb122/00_IN/pdf/: host search-prod.lis.state.oh.us has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)"
+   }
+  },
+  {
+   "id": "sb145",
+   "number": "SB 145",
+   "title": "Rename the Department of Development; modify the housing law",
+   "plain_title": null,
+   "sponsor": "Michele Reynolds",
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Referred to committee",
+   "last_action_date": "2025-03-19",
+   "printers_numbers": [],
+   "official_url": "https://www.legislature.ohio.gov/legislation/136/sb145",
+   "text_url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb145/00_IN/pdf/",
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-28",
+   "text": {
+    "url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb145/00_IN/pdf/",
+    "verdict": "refused or error",
+    "reason": "AccessRefused: https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb145/00_IN/pdf/: host search-prod.lis.state.oh.us has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)"
+   }
+  },
+  {
+   "id": "sb184",
+   "number": "SB 184",
+   "title": "Create residential development districts, housing grant program",
+   "plain_title": null,
+   "sponsor": "Michele Reynolds",
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Referred to committee",
+   "last_action_date": "2025-04-30",
+   "printers_numbers": [],
+   "official_url": "https://www.legislature.ohio.gov/legislation/136/sb184",
+   "text_url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb184/00_IN/pdf/",
+   "matched": [
+    "title: housing",
+    "title: residential (?:construction|development|units?|building|zoning|parking|lots?)"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-28",
+   "text": {
+    "url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb184/00_IN/pdf/",
+    "verdict": "refused or error",
+    "reason": "AccessRefused: https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb184/00_IN/pdf/: host search-prod.lis.state.oh.us has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)"
+   }
+  },
+  {
+   "id": "sb192",
+   "number": "SB 192",
+   "title": "Declare intent to provide funding re: housing in rural counties",
+   "plain_title": null,
+   "sponsor": "Michele Reynolds",
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Referred to committee",
+   "last_action_date": "2025-05-14",
+   "printers_numbers": [],
+   "official_url": "https://www.legislature.ohio.gov/legislation/136/sb192",
+   "text_url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb192/00_IN/pdf/",
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-28",
+   "text": {
+    "url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb192/00_IN/pdf/",
+    "verdict": "refused or error",
+    "reason": "AccessRefused: https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb192/00_IN/pdf/: host search-prod.lis.state.oh.us has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)"
+   }
+  },
+  {
+   "id": "sb208",
+   "number": "SB 208",
+   "title": "Require certain conveyance fees be allocated for housing purposes",
+   "plain_title": null,
+   "sponsor": "Andrew O. Brenner",
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Referred to committee",
+   "last_action_date": "2025-05-28",
+   "printers_numbers": [],
+   "official_url": "https://www.legislature.ohio.gov/legislation/136/sb208",
+   "text_url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb208/00_IN/pdf/",
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-28",
+   "text": {
+    "url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb208/00_IN/pdf/",
+    "verdict": "refused or error",
+    "reason": "AccessRefused: https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb208/00_IN/pdf/: host search-prod.lis.state.oh.us has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)"
+   }
+  },
+  {
+   "id": "sb435",
+   "number": "SB 435",
+   "title": "Regards abandoned manufactured homes",
+   "plain_title": null,
+   "sponsor": "Michele Reynolds",
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Referred to committee",
+   "last_action_date": "2026-05-13",
+   "printers_numbers": [],
+   "official_url": "https://www.legislature.ohio.gov/legislation/136/sb435",
+   "text_url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb435/00_IN/pdf/",
+   "matched": [
+    "title: manufactured (?:housing|homes?)"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-28",
+   "text": {
+    "url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb435/00_IN/pdf/",
+    "verdict": "refused or error",
+    "reason": "AccessRefused: https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb435/00_IN/pdf/: host search-prod.lis.state.oh.us has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)"
+   }
+  }
+ ],
  "encoded_checks": [],
- "last_read": null,
- "summary": "Ohio's official legislative record was not read: the Ohio General Assembly's site could not be reached under the project's access rules (its security certificate could not be verified). Its bills are checked by hand; none is listed or guessed."
+ "summary": "15 housing bills in Ohio's current record under the written rule; 15 with no final action recorded (15 not reviewed by Glassbox); 0 new or changed since the last check.",
+ "last_read": "2026-11-28T03:24:01Z",
+ "source": "Open States API v3 (openstates.org, a third party that gathers the records from the state's own site)",
+ "cross_check": {
+  "source": "LegiScan (legiscan.com), data under CC BY 4.0",
+  "checked": "2026-11-28",
+  "verdict": "read",
+  "read": {
+   "url": "https://api.legiscan.com/?op=getMasterList&state=OH",
+   "accessed_utc": "2026-11-28T03:24:10Z",
+   "verdict": "read",
+   "bytes": 1466439,
+   "sha256": "9a1b215a6c7b1f00be5909dd9535d2181d34812c1ca56ca22f3a2807e62b9b40"
+  },
+  "notes": [
+   "HB 704: listed by LegiScan as a housing bill, not in the list shown",
+   "SB 120: listed by LegiScan as a housing bill, not in the list shown",
+   "SB 138: listed by LegiScan as a housing bill, not in the list shown",
+   "SB 190: listed by LegiScan as a housing bill, not in the list shown",
+   "SB 250: listed by LegiScan as a housing bill, not in the list shown",
+   "SB 428: listed by LegiScan as a housing bill, not in the list shown"
+  ],
+  "notes_total": 6
+ }
 }

@@ -133,7 +133,7 @@ def test_app_file_carries_record_text_and_the_mapping_only():
     assert watch.check() == [], watch.check()
     app = json.loads(watch.APP_FILE.read_text())
     mapped = json.loads((watch.WATCH / "mapped.json").read_text())
-    assert set(app["states"]) == {"PA", "NH", "IN", "KS", "OK", "FL", "OH", "AZ", "MI", "NC"}
+    assert set(app["states"]) == {"PA", "NH", "IN", "KS", "OK", "FL", "OH", "AZ", "MI", "NC", "WA", "MA", "MN", "CO", "WI"}
     for st, s in app["states"].items():
         assert s["checked"] and s["verdict"] in ("read", watch.HAND)
         if s["verdict"] == watch.HAND:
@@ -183,9 +183,10 @@ def test_nc_parser_on_the_saved_feed(rule):
 def test_held_states_stay_out_of_the_app_file():
     app = json.loads(watch.APP_FILE.read_text())
     assert not {s.lower() for s in app["states"]} & watch.APP_HELD
-    for st in ("fl", "oh", "az"):
+    for st in ("oh", "az", "in", "ok"):  # read from Open States, a third party, and labelled so
         w = watch.load_watch(st)
-        assert w["verdict"] == watch.HAND and w["reason_plain"]
+        assert w["verdict"] == "read" and w["source"] == watch.OS_SOURCE, st
+        assert app["states"][st.upper()]["source"] == watch.OS_SOURCE
 
 
 def test_text_links_pick_the_latest_printed_version_first():
@@ -200,3 +201,39 @@ def test_text_links_pick_the_latest_printed_version_first():
 def test_visible_text_keeps_blocks_as_lines():
     t = watch.visible_text(b"<html><style>x{}</style><p>Sec. 1. A duplex is</p><p>a permitted use.</p><script>y()</script></html>")
     assert t == "Sec. 1. A duplex is\na permitted use.\n"
+
+
+# ---------------------------------------------------------------------------------------------- batch 2 (D-442)
+def test_fl_parser_on_the_saved_list():
+    recs = watch.parse_fl((FIX / "fl_bill_list.html").read_bytes())
+    assert [r["number"] for r in recs] == ["SB 12", "SB 14", "SB 16", "SB 18"]
+    r = recs[0]
+    assert r["last_action"] == "Filed" and r["last_action_date"] == "2026-08-07" and r["last_action_chamber"] == "Senate"
+    assert r["sponsor"] == "Rodriguez" and r["url"] == "https://www.flsenate.gov/Session/Bill/2027/12"
+
+
+def test_ma_parsers_on_the_saved_api_records(rule):
+    d = json.loads((FIX / "ma_api.json").read_text())
+    recs = {r["id"]: r for r in watch.parse_ma(d["documents"])}
+    assert "h1283" in recs and all(not k.startswith("hd") for k in recs)  # docket-only items are skipped
+    assert recs["h1283"]["sponsor"] == "Alice Hanlon Peisch" and recs["h1283"]["url"] == "https://malegislature.gov/Bills/194/H1283"
+    x = watch.ma_status(recs["h1283"], d["H1283"]["detail"], d["H1283"]["history"])
+    assert x["last_action_date"] == "2026-01-12" and x["last_action"].startswith("Bill reported favorably") and x["final"] is None
+    assert x["inline_text"].startswith("\tChapter 93")
+    assert any("accessory dwelling" in r["title"].lower() and watch.relevance(rule, "ma", r["title"], []) for r in recs.values())
+
+
+def test_wi_parsers_on_the_saved_pages():
+    recs = watch.parse_wi_list((FIX / "wi_asm_bills.html").read_bytes())
+    assert [(r["number"], r["status_text"]) for r in recs] == [("AB 9", "A - Tabled"), ("AB 10", "A - Rules"), ("AB 1070", "A - Housing and Real Estate")]
+    assert recs[0]["url"] == "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab9"
+    x = watch.wi_status(recs[0], (FIX / "wi_ab9_history.html").read_bytes())
+    assert x["final"] == "ended" and x["last_action_date"] == "2026-03-23" and x["sponsor"] == "Dittrich"
+    veto = watch.wi_status(recs[1], b'<tr><td class="date">5/13/2026 <abbr>Asm.</abbr></td><td class="entry">Failed to pass notwithstanding the objections of the Governor pursuant to Joint Rule 82</td></tr>')
+    assert veto["final"] == "vetoed"
+
+
+def test_states_without_an_allowed_list_are_checked_by_hand():
+    for st in ("wa", "mn", "co"):
+        w = watch.load_watch(st)
+        assert w["verdict"] == watch.HAND and w["reason_plain"] and w["bills"] == [], st

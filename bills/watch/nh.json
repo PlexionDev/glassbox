@@ -2,7 +2,7 @@
  "schema_version": 1,
  "state": "NH",
  "state_name": "New Hampshire",
- "checked_utc": "2026-11-27T07:08:08Z",
+ "checked_utc": "2026-11-27T15:15:47Z",
  "check_date": "2026-11-27",
  "verdict": "read",
  "session": {
@@ -12,55 +12,55 @@
  },
  "rule": {
   "file": "bills/watch/housing_rule.yaml",
-  "sha256": "1ad252650443ca01a4380f340708b269341067e16ce2c70f7c8f7cae5d08d73b"
+  "sha256": "4c3050099a2c8373f4500e1b8f3c85b95a6ce50e445bc5ece483503ce989551b"
  },
  "access": {
   "robots": {
    "host": "gc.nh.gov",
    "robots_url": "https://gc.nh.gov/robots.txt",
-   "checked_utc": "2026-11-27T07:08:08Z",
+   "checked_utc": "2026-11-27T15:15:47Z",
    "verdict": "robots read",
    "root_allowed": true
   },
   "reads": [
    {
     "url": "https://gc.nh.gov/dynamicdatadump/LSRs.txt",
-    "accessed_utc": "2026-11-27T07:08:08Z",
+    "accessed_utc": "2026-11-27T15:15:47Z",
     "verdict": "read",
     "bytes": 437218,
     "sha256": "63fceeec47ca567abe26f7e7d9b1a42db9e9b79bec4050b5062b58abb2b8dcad"
    },
    {
     "url": "https://gc.nh.gov/dynamicdatadump/Docket.txt",
-    "accessed_utc": "2026-11-27T07:08:10Z",
+    "accessed_utc": "2026-11-27T15:15:49Z",
     "verdict": "read",
     "bytes": 3246954,
     "sha256": "989d74beec5b82eaa423c159f9c5fa1b8dd6fab82b1b544d91edee69e7e733f1"
    },
    {
     "url": "https://gc.nh.gov/dynamicdatadump/LsrsOnly.txt",
-    "accessed_utc": "2026-11-27T07:08:21Z",
+    "accessed_utc": "2026-11-27T15:16:00Z",
     "verdict": "read",
     "bytes": 1018044,
     "sha256": "086747a02c4e5edca7a18226ca58ee29b2016a87a9f1c2265c24e47601fb6672"
    },
    {
     "url": "https://gc.nh.gov/dynamicdatadump/legislators.txt",
-    "accessed_utc": "2026-11-27T07:08:33Z",
+    "accessed_utc": "2026-11-27T15:16:11Z",
     "verdict": "read",
     "bytes": 43338,
     "sha256": "d32f725124c717833bd63e82ccdb5005e951cd93303191f10aa66cfd3f3b7bc5"
    },
    {
     "url": "https://gc.nh.gov/dynamicdatadump/BodyStatusCodes.txt",
-    "accessed_utc": "2026-11-27T07:08:44Z",
+    "accessed_utc": "2026-11-27T15:16:22Z",
     "verdict": "read",
     "bytes": 822,
     "sha256": "d9791dc9359cde7a577a5e624f78c412f2a2546fa1b36fa1b4f4a0390dff971e"
    },
    {
     "url": "https://gc.nh.gov/dynamicdatadump/GeneralCodes.txt",
-    "accessed_utc": "2026-11-27T07:08:54Z",
+    "accessed_utc": "2026-11-27T15:16:33Z",
     "verdict": "read",
     "bytes": 186,
     "sha256": "3aed113259205ff524d1563a9933651aa3d9976f6005579a7396d9f32e719009"
@@ -1970,5 +1970,5 @@
  ],
  "encoded_checks": [],
  "summary": "83 housing bills in New Hampshire's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox); 0 new or changed since the last check.",
- "last_read": "2026-11-27T07:08:08Z"
+ "last_read": "2026-11-27T15:15:47Z"
 }

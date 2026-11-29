@@ -10,7 +10,7 @@
  */
 import { useState } from "react";
 import { AUTO_LABEL, REVIEWED_LABEL } from "../../lib/billMapper.ts";
-import { NEW_LABEL, actionText, billTitle, encodedLine, mappingOf, watchFor, watchHeading, type BillWatchFile, type WatchedBill } from "../../lib/billWatch.ts";
+import { NEW_LABEL, actionText, billTitle, encodedLine, longDate, mappingOf, sourceLine, watchFor, watchHeading, type BillWatchFile, type WatchedBill } from "../../lib/billWatch.ts";
 import type { LeversFile } from "../../lib/levers.ts";
 import type { Geo } from "../../lib/workspace.ts";
 import { MappedBillView, type Edits } from "./BillUpload.tsx";
@@ -45,6 +45,14 @@ export function BillWatchList({ watch, state, open = false, f = null, geo = STAT
   return (
     <section className="bw" aria-label={`Bill watch for ${w.name}`} data-bill-watch={w.verdict === "read" ? "read" : "hand"}>
       <p className="bw-head">{watchHeading(w)}</p>
+      {w.verdict === "read" && <p className="bw-note" data-bill-source={w.source === "official" || !w.source ? "official" : "third party"}>{sourceLine(w)}</p>}
+      {w.cross_check && (
+        <details className="bw-note" data-cross-check={w.cross_check.notes_total}>
+          <summary>Checked against {w.cross_check.source} on {longDate(w.cross_check.checked)}: {w.cross_check.notes_total === 0 ? "no disagreement" : w.cross_check.notes_total === 1 ? "one disagreement" : `${w.cross_check.notes_total} disagreements`}</summary>
+          <ul>{w.cross_check.notes.filter((n): n is string => !!n).map((n, i) => <li key={i}>{n}</li>)}</ul>
+          <p>The two are shown side by side and never merged.</p>
+        </details>
+      )}
       {w.verdict === "read" && w.ended_count > 0 && <p className="bw-note">Housing bills of this session with a final action (enacted, vetoed or did not pass) are kept in the watch file, not listed here.</p>}
       {bills.length > 0 && (
         <details className="bw-list" open={open}>

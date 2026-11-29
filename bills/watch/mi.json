@@ -2,7 +2,7 @@
  "schema_version": 1,
  "state": "MI",
  "state_name": "Michigan",
- "checked_utc": "2026-11-27T11:27:07Z",
+ "checked_utc": "2026-11-27T15:22:43Z",
  "check_date": "2026-11-27",
  "verdict": "read",
  "session": {
@@ -12,23 +12,23 @@
  },
  "rule": {
   "file": "bills/watch/housing_rule.yaml",
-  "sha256": "1ad252650443ca01a4380f340708b269341067e16ce2c70f7c8f7cae5d08d73b"
+  "sha256": "4c3050099a2c8373f4500e1b8f3c85b95a6ce50e445bc5ece483503ce989551b"
  },
  "access": {
   "robots": {
    "host": "www.legislature.mi.gov",
    "robots_url": "https://www.legislature.mi.gov/robots.txt",
-   "checked_utc": "2026-11-27T11:27:07Z",
+   "checked_utc": "2026-11-27T15:22:43Z",
    "verdict": "robots read",
    "root_allowed": true
   },
   "reads": [
    {
     "url": "https://www.legislature.mi.gov/Reports/BillSummary?sessionID=16&amendsLine=False",
-    "accessed_utc": "2026-11-27T11:27:07Z",
+    "accessed_utc": "2026-11-27T15:22:43Z",
     "verdict": "read",
-    "bytes": 372352,
-    "sha256": "559eb9c38745a47f749cd41784fb359bf05907d14f00f531207fc193edd8cc83"
+    "bytes": 372353,
+    "sha256": "cb8fa997b420a551ccf5c68356758a70ee332ba47b19d7bf45dd417151107bd3"
    }
   ]
  },
@@ -3669,5 +3669,5 @@
  ],
  "encoded_checks": [],
  "summary": "122 housing bills in Michigan's current record under the written rule; 105 with no final action recorded (105 not reviewed by Glassbox); 0 new or changed since the last check.",
- "last_read": "2026-11-27T11:27:07Z"
+ "last_read": "2026-11-27T15:22:43Z"
 }

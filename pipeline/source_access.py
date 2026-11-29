@@ -28,6 +28,8 @@ What:   pipeline.http.open_url() calls check(url) before every request (robots.t
              requests to that host (pipeline/bandwidth.py acquire()), never shortened by a per-host override; a host
              asking for more than MAX_CRAWL_DELAY_S is refused. BLS's documented products (rule 2) keep D-217's
              exemption from robots, the AI-agent rule included.
+          5. Named exception (D-442, Paul 2026-11-27): api.legiscan.com's API endpoint only (ROBOTS_EXEMPT_API): its
+             robots file (HTTP 403) is not read; every other rule above still applies.
 Why:    Automated acquisition only, from sources whose terms allow it, never crawling.
 """
 
@@ -324,6 +326,22 @@ def crawl_delay(url: str) -> float:
         return 0.0
 
 
+# D-442 (Paul, 2026-11-27), a named exception to "a robots refusal is final", for one official API only: "Robots rules
+# govern crawlers; this is LegiScan's official API, and they issued our key after we described automated use."
+# api.legiscan.com answers its robots file with HTTP 403; for that host and its API endpoint path "/" only, the robots
+# file is not read. Every other check stands (https, the recorded terms basis, the bandwidth caps), and nothing else on
+# legiscan.com or any other host is covered (tests/python/test_source_access_legiscan.py).
+ROBOTS_EXEMPT_API = {
+    "api.legiscan.com": "D-442 named exception (Paul, 2026-11-27): LegiScan's official API; the key was issued for automated use",
+}
+
+
+def robots_exempt_api(url: str) -> bool:
+    """True only for https://api.legiscan.com/ (path "/" or empty) with a query: the API endpoint, nothing else."""
+    p = urlparse(url)
+    return p.scheme == "https" and (p.hostname or "") in ROBOTS_EXEMPT_API and p.port is None and p.path in ("", "/") and bool(p.query)
+
+
 def check(url: str) -> str:
     """Refuse (AccessRefused) unless the URL may be fetched; returns the basis it was allowed on."""
     p = urlparse(url)
@@ -346,6 +364,8 @@ def check(url: str) -> str:
         basis = registry().get(host)
     if not basis:
         raise AccessRefused(f"{url}: host {host} has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)")
+    if robots_exempt_api(url):
+        return f"{basis[0]}; robots not read: {ROBOTS_EXEMPT_API[host]}"
     if not robots_allows(url):
         raise AccessRefused(f"{url}: disallowed by {p.scheme}://{p.netloc}/robots.txt for the project User-Agent")
     if why := ai_agent_reasons(url):

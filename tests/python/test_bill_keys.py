@@ -118,14 +118,42 @@ def test_no_fixture_or_committed_watch_file_holds_a_key_shaped_header():
             assert "X-API-KEY" not in t and "apikey=" not in t.lower(), p
 
 
-def test_indiana_and_oklahoma_stay_checked_by_hand_with_a_key(key, monkeypatch):
-    assert watch.OS_HELD == {"in", "ok"}
-    calls = []
-    monkeypatch.setattr(watch, "fetch_openstates", lambda *a, **k: calls.append(a[0]) or (None, {}, "x"))
+def test_open_states_only_where_no_official_channel_is_allowed(key, monkeypatch):
+    """With a key: Ohio, Arizona, Indiana and Oklahoma from Open States; Florida only when its official list is not
+    read; every other state keeps its official channel."""
+    assert watch.OS_STATES == {"oh", "az", "in", "ok"} and watch.OS_GAP_FILL == {"fl"}
+    calls, official = [], []
+    monkeypatch.setattr(watch, "fetch_openstates", lambda *a, **k: calls.append(a[0]) or (None, {"channel": "Open States API v3", "reads": []}, "x"))
     monkeypatch.setattr(watch, "write_json", lambda *a, **k: None)
-    monkeypatch.setattr(watch, "FETCH", {s: (lambda rule: (None, {"reads": []}, "test refusal")) for s in watch.STATES})
+    monkeypatch.setattr(watch, "FETCH", {s: (lambda rule, s=s: official.append(s) or (None, {"reads": []}, "test refusal")) for s in watch.STATES})
     monkeypatch.setattr(watch, "load_watch", lambda abbr: None)
     monkeypatch.setattr(watch, "app_file", lambda: {})
     monkeypatch.setattr("bills.keys.get_key", lambda s: key)
-    watch.run(["in", "ok", "pa"], keyed=True)
-    assert calls == ["pa"]
+    backups = []
+    monkeypatch.setattr(watch, "legiscan_backup", lambda abbr, k: backups.append(abbr) or (None, {"channel": "LegiScan API", "reads": []}))
+    watch.run(["in", "ok", "oh", "az", "pa", "fl"], keyed=True)
+    assert backups == ["in", "ok", "oh", "az", "fl"]  # LegiScan only where Open States (and the official list) had a gap
+    assert calls == ["in", "ok", "oh", "az", "fl"]  # Florida only after its official read failed
+    assert "pa" in official and "fl" in official
+
+
+def test_no_key_value_or_query_form_in_committed_files_or_logs():
+    """The 'apikey=' query form never appears in a committed file or a log; a key given in the environment never does
+    either. Never reads the Keychain."""
+    files = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
+    logs = [p for d in ("outputs/logs", "data/bandwidth/runs") for p in (ROOT / d).glob("*") if p.is_file()] if (ROOT / "outputs").exists() else []
+    env_key = (os.environ.get("OPENSTATES_API_KEY") or "").strip()
+    skip = {"tests/python/test_bill_keys.py", "bills/keys.py"}  # these name the forbidden form to test for it
+    for rel in files:
+        if rel in skip:
+            continue
+        p = ROOT / rel
+        if not p.is_file() or p.stat().st_size > 20_000_000:
+            continue
+        t = p.read_bytes()
+        assert b"apikey=" not in t.lower(), rel
+        assert not env_key or env_key.encode() not in t, rel
+    for p in logs[-200:]:
+        t = p.read_bytes()
+        assert b"apikey=" not in t.lower(), p
+        assert not env_key or env_key.encode() not in t, p

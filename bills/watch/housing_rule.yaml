@@ -96,6 +96,9 @@ subjects:
   # Michigan: the subject heading that opens each bill's subject line in the Legislature's Bill Summary report.
   mi: [Housing, Land use, Construction]
   nc: []
+  ma: []
+  fl: []
+  wi: []
 subject_title_terms:
   - development
   - developments
@@ -147,3 +150,18 @@ sessions:
     record_session: "2025"
     ends: "2026-12-31"
     basis: "The General Assembly's biennial session ends by the end of the even-numbered year; bills not enacted do not carry into the next session. A last action reading 'Ch. SL' (a session law) is enactment; 'Vetoed' is a veto."
+  ma:
+    name: 194th General Court (2025-2026)
+    record_session: "194"
+    ends: "2026-12-31"
+    basis: "The General Court's two-year session ends with the calendar year 2026; bills not enacted do not carry into the 195th General Court. A history action 'Signed by the Governor' or a chapter of the Acts is enactment."
+  fl:
+    name: 2027 Regular Session (bills filed before it opens)
+    record_session: "2027"
+    ends: null
+    basis: "Bills for the 2027 session are being filed; the record's own last action decides ('Chapter No.' or 'Approved by Governor' is enactment, 'Vetoed' a veto)."
+  wi:
+    name: 2025-2026 Legislature
+    record_session: "2025"
+    ends: "2027-01-03"
+    basis: "The 2027 Legislature convenes on the first Monday of January 2027 (Wis. Stat. 13.02(1)); bills of the 2025-2026 session do not carry over. 'Failed to pass pursuant to' a joint resolution is the record's own end of a bill; 'Published' or 'Approved by the Governor' is enactment."

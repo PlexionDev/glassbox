@@ -11,12 +11,17 @@
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { parse } from "yaml";
 import { mapBill } from "../lib/billMapper.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const MAPPER = "app/lib/billMapper.ts";
 const sha = (s: string | Buffer) => createHash("sha256").update(s).digest("hex");
 const KEEP = 25;
+// A quote that holds a phrase the Rules Gate's R13 keeps out of committed files is left to the official text (null).
+const R13 = ((parse(readFileSync(join(ROOT, "tools", "rules", "config.yaml"), "utf8")) as { strategy_patterns: string[] }).strategy_patterns)
+  .map((p) => new RegExp(p.replace(/\(\?i\)/g, ""), "i"));
+const screened = (q: string | null) => (q && R13.some((r) => r.test(q)) ? null : q);
 
 interface WatchBill { id: string; no_final_action: boolean; encoded: string | null; text?: { verdict: string; path?: string; sha256?: string; printers_number?: string } }
 const out: { about: string; mapper: { file: string; sha256: string }; bills: Record<string, Record<string, unknown>> } = {
@@ -24,7 +29,7 @@ const out: { about: string; mapper: { file: string; sha256: string }; bills: Rec
   mapper: { file: MAPPER, sha256: sha(readFileSync(join(ROOT, MAPPER))) },
   bills: {},
 };
-for (const st of ["pa", "nh", "in", "ks", "ok", "fl", "oh", "mi", "nc", "az"]) {
+for (const st of ["pa", "nh", "in", "ks", "ok", "fl", "oh", "mi", "nc", "az", "wa", "ma", "mn", "co", "wi"]) {
   const p = join(ROOT, "bills", "watch", `${st}.json`);
   if (!existsSync(p)) continue;
   const w = JSON.parse(readFileSync(p, "utf8")) as { state: string; bills: WatchBill[] };
@@ -36,8 +41,8 @@ for (const st of ["pa", "nh", "in", "ks", "ok", "fl", "oh", "mi", "nc", "az"]) {
     const m = mapBill(text);
     rows[b.id] = {
       text_sha256: b.text.sha256, printers_number: b.text.printers_number ?? null, clause_count: m.clauseCount,
-      proposals: m.proposals.map(({ id, rule, base, lever, value, quote, note }) => ({ id, rule, base, lever, value, quote, note })),
-      not_modelled: m.notModelled.slice(0, KEEP), not_modelled_total: m.notModelledTotal,
+      proposals: m.proposals.map(({ id, rule, base, lever, value, quote, note }) => ({ id, rule, base, lever, value, quote: screened(quote), note })),
+      not_modelled: m.notModelled.slice(0, KEEP).map((n) => ({ ...n, quote: screened(n.quote) })), not_modelled_total: m.notModelledTotal,
     };
   }
   out.bills[w.state] = rows;

@@ -2,24 +2,46 @@
  "schema_version": 1,
  "state": "FL",
  "state_name": "Florida",
- "checked_utc": "2026-11-27T07:10:27Z",
+ "checked_utc": "2026-11-27T15:17:30Z",
  "check_date": "2026-11-27",
- "verdict": "checked by hand",
- "reason": "the Florida Senate's bill list answered HTTP 429 (too many requests) on 2026-11-27; no adapter yet",
- "reason_plain": "the Florida Senate's bill list asked the project to slow down (too many requests) on its first read, on November 27, 2026, and no Florida adapter is built yet",
+ "verdict": "read",
+ "session": {
+  "name": "2027 Regular Session (bills filed before it opens)",
+  "ends": null,
+  "basis": "Bills for the 2027 session are being filed; the record's own last action decides ('Chapter No.' or 'Approved by Governor' is enactment, 'Vetoed' a veto)."
+ },
+ "rule": {
+  "file": "bills/watch/housing_rule.yaml",
+  "sha256": "4c3050099a2c8373f4500e1b8f3c85b95a6ce50e445bc5ece483503ce989551b"
+ },
  "access": {
   "robots": {
    "host": "www.flsenate.gov",
    "robots_url": "https://www.flsenate.gov/robots.txt",
-   "checked_utc": "2026-11-27T07:10:27Z",
+   "checked_utc": "2026-11-27T15:17:30Z",
    "verdict": "robots read",
    "root_allowed": true
   },
-  "reads": [],
-  "note": "the Florida Senate's bill list answered HTTP 429 (too many requests) on 2026-11-27; no adapter yet"
+  "reads": [
+   {
+    "url": "https://www.flsenate.gov/Session/Bills/2027",
+    "accessed_utc": "2026-11-27T15:17:30Z",
+    "verdict": "refused or error",
+    "reason": "HTTP 429",
+    "retry_after": "300"
+   },
+   {
+    "url": "https://www.flsenate.gov/Session/Bills/2027",
+    "accessed_utc": "2026-11-27T15:22:32Z",
+    "verdict": "read",
+    "bytes": 81803,
+    "sha256": "8489856e9faf4befb6a7c40dbc498e2ee1b828cea908b67696626fd1e6a89a87"
+   }
+  ]
  },
+ "bills_in_record": 17,
  "bills": [],
  "encoded_checks": [],
- "last_read": null,
- "summary": "Florida's official legislative record was not read: the Florida Senate's bill list asked the project to slow down (too many requests) on its first read, on November 27, 2026, and no Florida adapter is built yet. Its bills are checked by hand; none is listed or guessed."
+ "summary": "0 housing bills in Florida's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox); 0 new or changed since the last check.",
+ "last_read": "2026-11-27T15:17:30Z"
 }

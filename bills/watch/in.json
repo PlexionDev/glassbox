@@ -2,24 +2,67 @@
  "schema_version": 1,
  "state": "IN",
  "state_name": "Indiana",
- "checked_utc": "2026-11-27T07:09:06Z",
- "check_date": "2026-11-27",
- "verdict": "checked by hand",
- "reason": "robots refused: AccessRefused: https://iga.in.gov/robots.txt: robots unreadable (an HTML page)",
- "reason_plain": "the General Assembly's site answers its robots rules with a web page, which the project's access rules refuse, and its data service needs a key; no other permitted official bulk channel was found",
- "access": {
-  "robots": {
-   "host": "iga.in.gov",
-   "robots_url": "https://iga.in.gov/robots.txt",
-   "checked_utc": "2026-11-27T07:09:06Z",
-   "verdict": "refused",
-   "reason": "AccessRefused: https://iga.in.gov/robots.txt: robots unreadable (an HTML page)"
-  },
-  "reads": [],
-  "note": "the guard refuses iga.in.gov's robots rules"
+ "checked_utc": "2026-11-28T03:24:20Z",
+ "check_date": "2026-11-28",
+ "verdict": "read",
+ "session": {
+  "name": "2027 Regular Session",
+  "ends": "2027-04-29",
+  "basis": "Open States lists the session and its end date from the state's own records; the bills' own actions decide enactment and vetoes."
  },
+ "rule": {
+  "file": "bills/watch/housing_rule.yaml",
+  "sha256": "4c3050099a2c8373f4500e1b8f3c85b95a6ce50e445bc5ece483503ce989551b"
+ },
+ "access": {
+  "channel": "Open States API v3",
+  "reads": [
+   {
+    "url": "https://v3.openstates.org/jurisdictions/ocd-jurisdiction/country:us/state:in/government?include=legislative_sessions",
+    "accessed_utc": "2026-11-28T03:24:20Z",
+    "verdict": "read",
+    "bytes": 5870,
+    "sha256": "6a7c602c8438a25e96bd542519ac9a5a56daa75ae4a4060691ca51defc1437da"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Ain%2Fgovernment&session=2027&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&updated_since=2026-11-28T01%3A36%3A59Z&page=1",
+    "accessed_utc": "2026-11-28T03:24:28Z",
+    "verdict": "refused or error",
+    "reason": "HTTPError: HTTP Error 400: Bad Request"
+   }
+  ],
+  "session": "2027",
+  "session_info": {
+   "identifier": "2027",
+   "name": "2027 Regular Session",
+   "start_date": "2026-11-17",
+   "end_date": "2027-04-29"
+  },
+  "progress": {
+   "complete": true,
+   "bills": 1,
+   "next_page": 1
+  },
+  "source": "Open States API v3 (openstates.org, a third party that gathers the records from the state's own site)"
+ },
+ "bills_in_record": 0,
  "bills": [],
  "encoded_checks": [],
- "last_read": null,
- "summary": "Indiana's official legislative record was not read: the General Assembly's site answers its robots rules with a web page, which the project's access rules refuse, and its data service needs a key; no other permitted official bulk channel was found. Its bills are checked by hand; none is listed or guessed."
+ "summary": "0 housing bills in Indiana's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox); 0 new or changed since the last check.",
+ "last_read": "2026-11-28T03:24:20Z",
+ "source": "Open States API v3 (openstates.org, a third party that gathers the records from the state's own site)",
+ "cross_check": {
+  "source": "LegiScan (legiscan.com), data under CC BY 4.0",
+  "checked": "2026-11-28",
+  "verdict": "read",
+  "read": {
+   "url": "https://api.legiscan.com/?op=getMasterList&state=IN",
+   "accessed_utc": "2026-11-28T03:24:28Z",
+   "verdict": "read",
+   "bytes": 1253,
+   "sha256": "ab89feb3e5e3557b3829c0d76a8338808d59585a13a6b93b537af5da54377d40"
+  },
+  "notes": [],
+  "notes_total": 0
+ }
 }

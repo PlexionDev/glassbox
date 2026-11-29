@@ -28,11 +28,16 @@ BUILT = {
     "KS": "kslegislature.gov read-only API",
     "MI": "legislature.mi.gov Bill Summary report (one .xlsx for the session), under its Automated Data Collection Policy",
     "NC": "ncleg.gov all-bills-by-last-action feed (listed on its Web Services page)",
+    "MA": "malegislature.gov Public API (document list, then each listed bill's record and history)",
+    "WI": "docs.legis.wisconsin.gov Assembly and Senate bill lists, then each listed bill's history page",
+    "FL": "flsenate.gov bill list for the 2027 session (one Retry-After of up to 300 s honoured, then 10 s between reads)",
 }
 # Batch 1 (2026-11-27): bill hosts checked through the guard, not the statute hosts
 BATCH_RESULTS = {
-    "FL": ("not established", "the Florida Senate's bill list (www.flsenate.gov/Session/Bills) answered HTTP 429 on its first read, 2026-11-27; terms recorded (no restricting clause); adapter to follow"),
-    "OH": ("refused", "www.legislature.ohio.gov: the guard cannot verify its certificate, so robots and terms were not read; search-prod.lis.state.oh.us (robots: no rules) has no terms page of its own"),
+    "OH": ("refused", "www.legislature.ohio.gov: the guard cannot verify its certificate (tried again 2026-11-27, still 'unable to get local issuer certificate'), so robots and terms were not read"),
+    "WA": ("refused", "app.leg.wa.gov and wslwebservices.leg.wa.gov, which hold bill status, disallow every path in their robots rules"),
+    "MN": ("not established", "www.revisor.mn.gov's bill list names bills only by number and its status search is disallowed by robots; titles need every bill page read; no adapter yet"),
+    "CO": ("not established", "leg.colorado.gov: the 2026 session's bills are all final and no 2027 list is published yet; no adapter yet"),
     "AZ": ("refused", "www.azleg.gov asks Crawl-delay 120 s (the guard honours at most 60 s) and apps.azleg.gov disallows every path"),
 }
 BULK_CHECK = {  # the 2026-11-26 bulk-channel check (docs/DATA_PROVENANCE.md, "Bill watch"); final, not asked again
@@ -56,7 +61,7 @@ def survey() -> dict:
             row |= {"bills_channel": BUILT[st], "status": "built", "terms_recorded": True}
         elif st in BATCH_RESULTS:
             status, why = BATCH_RESULTS[st]
-            row |= {"bills_channel": None, "status": status, "reason": why, "terms_recorded": st == "FL"}
+            row |= {"bills_channel": None, "status": status, "reason": why, "terms_recorded": st in ("MN", "CO")}
         elif st in BULK_CHECK:
             row |= {"bills_channel": None, "status": "refused", "reason": BULK_CHECK[st], "terms_recorded": False}
         elif j["adapter"] == "limited":
