@@ -329,9 +329,10 @@
    "name": "New Mexico",
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
    "bills_channel": null,
-   "status": "refused",
-   "reason": "www.nmlegis.gov and nmlegis.gov did not resolve or answer on 2026-11-29 (robots unavailable; not final, asked again on a later survey)",
-   "terms_recorded": false
+   "status": "not established",
+   "terms_recorded": false,
+   "reason": "www.nmlegis.gov did not answer (RobotsUnavailable); not a refusal, asked again each survey; Open States fills the gap meanwhile",
+   "robots_checked": "2026-11-29"
   },
   "NY": {
    "name": "New York",

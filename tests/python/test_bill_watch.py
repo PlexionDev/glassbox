@@ -268,3 +268,13 @@ def test_listing_stamp_ignores_other_states_and_sessions():
     assert watch.relevance_digest(other, "pa") == watch.relevance_digest(rule, "pa")
     other["include_terms"] = list(rule["include_terms"]) + ["parking lot"]
     assert watch.relevance_digest(other, "pa") != watch.relevance_digest(rule, "pa")
+
+
+def test_new_mexico_asks_its_own_site_first_every_run(monkeypatch):
+    seen = []
+    monkeypatch.setattr(watch, "robots_row", lambda h: seen.append(h) or {"host": h, "verdict": "refused", "reason": "gaierror"})
+    records, access, why = watch.FETCH["nm"](watch.load_rule())
+    assert records is None and seen == list(watch.NM_HOSTS) and "not a refusal" in why
+    assert "nm" in watch.OS_GAP_FILL and "nm" not in watch.OS_STATES
+    monkeypatch.setattr(watch, "robots_row", lambda h: {"host": h, "verdict": "robots read", "root_allowed": True})
+    assert "answers again" in watch.FETCH["nm"](watch.load_rule())[2]

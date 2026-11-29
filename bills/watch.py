@@ -611,7 +611,8 @@ def summary_line(abbr: str, bills: list[dict], first: bool) -> str:
 
 PLAIN_REFUSAL = {
     **{st: "the state's own legislature site refuses the project's access rules, and no Open States key was available for this run"
-       for st in ("ca", "tx", "ny", "il", "ga", "nj", "tn", "md", "mo", "sc", "al", "ct", "ms", "id", "wv", "dc", "ar", "nm", "va")},
+       for st in ("ca", "tx", "ny", "il", "ga", "nj", "tn", "md", "mo", "sc", "al", "ct", "ms", "id", "wv", "dc", "ar", "va")},
+    "nm": "New Mexico's own legislature site did not answer (not a refusal; it is asked again on every run), and no Open States key was available for this run",
     "fl": "the Florida Senate's bill list asked the project to slow down (too many requests) and did not answer after the wait it asked for",
     "mn": "Minnesota's 2025-2026 session has adjourned and the 2027 bill lists are not published yet; the Revisor's list names bills only by number and its status search is closed to automated access",
     "co": "Colorado's 2026 bills are all final and no list of 2027 bills is published yet, so no Colorado list is built yet",
@@ -893,6 +894,21 @@ def recorded_refusal(abbr: str) -> tuple[None, dict, str]:
     return None, {"recorded_refusal": why, "reads": []}, why
 
 
+NM_HOSTS = ("www.nmlegis.gov", "nmlegis.gov")
+
+
+def fetch_nm() -> tuple[None, dict, str]:
+    """New Mexico's own site did not resolve on 2026-11-29. A DNS failure is not a refusal (coordinator, 2026-11-29),
+    so every run asks the site first; Open States fills the gap only while the site does not answer, or until an
+    adapter for it is built."""
+    rows = [robots_row(h) for h in NM_HOSTS]
+    if any(r["verdict"] == "robots read" for r in rows):
+        why = "New Mexico's own site answers again; no adapter for it yet, so Open States fills the gap until one is built"
+    else:
+        why = "New Mexico's own site did not answer (not a refusal; asked again on the next run)"
+    return None, {"official_retry": rows, "reads": []}, why
+
+
 def fetch_robots_only(abbr: str, host: str, why_not: str) -> tuple[None, dict, str]:
     r = robots_row(host)
     return None, {"robots": r, "reads": [], "note": why_not}, (f"robots refused: {r['reason']}" if r["verdict"] == "refused" else why_not)
@@ -1012,7 +1028,8 @@ FETCH = {
     "ok": lambda rule: fetch_robots_only("ok", "www.oklegislature.gov",
                                          "no terms basis is recorded for oklegislature.gov, so no record is read"),
     "mi": fetch_mi, "nc": fetch_nc, "ma": fetch_ma, "wi": fetch_wi, "or": fetch_or, "ia": fetch_ia,
-    **{st: (lambda rule, st=st: recorded_refusal(st)) for st in ("ar", "nm", "va")},
+    **{st: (lambda rule, st=st: recorded_refusal(st)) for st in ("ar", "va")},
+    "nm": lambda rule: fetch_nm(),
     **{st: (lambda rule, st=st: recorded_refusal(st)) for st in ("ca", "tx", "ny", "il", "ga", "nj", "tn", "md", "mo", "sc", "al", "ct", "ms", "id", "wv", "dc")},
     "mn": lambda rule: fetch_robots_only("mn", "www.revisor.mn.gov", "the 2025-2026 session has adjourned and no 2027 list is published yet; the Revisor's bill list names bills only by number, and its status search is disallowed by robots"),
     "co": lambda rule: fetch_robots_only("co", "leg.colorado.gov", "the 2026 session's bills are all final and no list of 2027 bills is published yet; no adapter yet"),
@@ -1043,8 +1060,8 @@ OS_RAW = RAW / "openstates"
 OS_HELD: set[str] = set()  # Paul's ruling (2026-11-27): Indiana and Oklahoma are read from Open States
 # Coordinator brief (2026-11-27): Open States only where no official channel is allowed; Florida only to fill a gap.
 OS_STATES = {"oh", "az", "in", "ok", "wa", "ca", "tx", "ny", "il", "ga", "nj", "tn", "md", "mo", "sc", "al", "ct", "ms", "id", "wv", "dc",
-             "ar", "nm", "va"}
-OS_GAP_FILL = {"fl"}
+             "ar", "va"}
+OS_GAP_FILL = {"fl", "nm"}
 OS_SOURCE = "Open States API v3 (openstates.org, a third party that gathers the records from the state's own site)"
 
 
