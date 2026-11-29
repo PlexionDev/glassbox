@@ -1,0 +1,1199 @@
+{
+ "schema_version": 1,
+ "state": "NY",
+ "state_name": "New York",
+ "checked_utc": "2026-11-29T17:13:54Z",
+ "check_date": "2026-11-29",
+ "verdict": "read",
+ "session": {
+  "name": "2025-2026 General Assembly",
+  "ends": null,
+  "basis": "LegiScan's status codes decide enactment, vetoes and failure."
+ },
+ "rule": {
+  "file": "bills/watch/housing_rule.yaml",
+  "sha256": "4c3050099a2c8373f4500e1b8f3c85b95a6ce50e445bc5ece483503ce989551b"
+ },
+ "access": {
+  "channel": "LegiScan API",
+  "reads": [
+   {
+    "url": "https://api.legiscan.com/?op=getMasterList&state=NY",
+    "accessed_utc": "2026-11-29T17:36:27Z",
+    "verdict": "read",
+    "bytes": 17821621,
+    "sha256": "78ac26a1dc324bffd3f6516d11d97640ad55fd0b4541a86244ca6c57fe100bf8"
+   }
+  ],
+  "session": "2025-2026 General Assembly",
+  "earlier_channels": {
+   "recorded_refusal": "access refused: the official laws pages on www.nysenate.gov answer HTTP 403 to the project, and public.leginfo.state.ny.us did not answer; an account-keyed API is not used",
+   "reads": [],
+   "open_states": {
+    "channel": "Open States API v3",
+    "reads": [
+     {
+      "url": "https://v3.openstates.org/jurisdictions/ocd-jurisdiction/country:us/state:ny/government?include=legislative_sessions",
+      "accessed_utc": "2026-11-29T17:13:54Z",
+      "verdict": "read",
+      "bytes": 2637,
+      "sha256": "29272a5307783c211160fba8ef31e2fcb7d0171ae941e9d79ed8e54d7cfed7bc"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=1",
+      "accessed_utc": "2026-11-29T17:14:02Z",
+      "verdict": "read",
+      "bytes": 85487,
+      "sha256": "f71e254d2f1d658cd034ccf1e2a5efd9aae40ad9601fffa4b5a00662d6fe757e"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=2",
+      "accessed_utc": "2026-11-29T17:14:10Z",
+      "verdict": "read",
+      "bytes": 88649,
+      "sha256": "32952ed9281a412328ea3637af3983eddc6dc3cae9c8474994d68c0212b0e266"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=3",
+      "accessed_utc": "2026-11-29T17:14:18Z",
+      "verdict": "read",
+      "bytes": 93113,
+      "sha256": "752ac93c7ee77507384d4755a77627ccb652fde2bb1b451166e6159e81106470"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=4",
+      "accessed_utc": "2026-11-29T17:14:26Z",
+      "verdict": "read",
+      "bytes": 78347,
+      "sha256": "caeca7f8195fdf0ab5e8b18e22d8d3062dfe5f83dc6e524f83efa327aed98d1e"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=5",
+      "accessed_utc": "2026-11-29T17:14:34Z",
+      "verdict": "read",
+      "bytes": 72609,
+      "sha256": "b9a0708cd87c3693ddbb300ce03d44d7d3a91b69f0ded225ac67fbbd765e7de8"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=6",
+      "accessed_utc": "2026-11-29T17:14:42Z",
+      "verdict": "read",
+      "bytes": 83882,
+      "sha256": "35b360fc4473e2cda17ed063ab6f2f1eb9e532ff1d34ebfaad831ec8f848d90d"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=7",
+      "accessed_utc": "2026-11-29T17:14:50Z",
+      "verdict": "read",
+      "bytes": 66400,
+      "sha256": "08e21fe8cd0c1f38b7c81253725782c09294990cdedc48deefeaa717db89b90a"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=8",
+      "accessed_utc": "2026-11-29T17:14:58Z",
+      "verdict": "read",
+      "bytes": 97354,
+      "sha256": "1251dcd016c2f1733d311aa997e4d97d5af23853c4b367187fc7f5a769521e42"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=9",
+      "accessed_utc": "2026-11-29T17:15:07Z",
+      "verdict": "read",
+      "bytes": 88782,
+      "sha256": "eda6ffeb3d3a07537613b14e52739e7cbccdf8bc3e0d9b9542d57ed345c562d7"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=10",
+      "accessed_utc": "2026-11-29T17:15:15Z",
+      "verdict": "read",
+      "bytes": 66592,
+      "sha256": "da596a65f0561de069e5d3a77a7d2bf82bab32f1e943728bed26b90c39e79683"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=11",
+      "accessed_utc": "2026-11-29T17:15:23Z",
+      "verdict": "read",
+      "bytes": 61707,
+      "sha256": "ce4c90b8b715876e9a70704d25a2ea310f2326f7b8fc64b81aaf863f2dad7c0d"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=12",
+      "accessed_utc": "2026-11-29T17:15:32Z",
+      "verdict": "read",
+      "bytes": 106618,
+      "sha256": "5adf3cbc9b7da7f0ae75aa61dbf1eaa9ea458bb2fe854095ffcaf19df7a71e34"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=13",
+      "accessed_utc": "2026-11-29T17:15:40Z",
+      "verdict": "read",
+      "bytes": 74206,
+      "sha256": "4936f5de30cd53c74c35075f240e76107718ee50b23067f1e8af6d71464706a1"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=14",
+      "accessed_utc": "2026-11-29T17:15:48Z",
+      "verdict": "read",
+      "bytes": 105242,
+      "sha256": "7d5c08a681eabf3355ec78ef94522e40f1e93d82676b4919364f66e27cacf7e9"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=15",
+      "accessed_utc": "2026-11-29T17:15:56Z",
+      "verdict": "read",
+      "bytes": 91982,
+      "sha256": "439925b2a2480115a58c6b8d167bf3c4a306a9ef69892cb9989185e50b7955d4"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=16",
+      "accessed_utc": "2026-11-29T17:16:04Z",
+      "verdict": "read",
+      "bytes": 101922,
+      "sha256": "3934c868f1f40cf27637cbeaccb9c07c4f50a1baddebead4d0d87b5fd128ee93"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=17",
+      "accessed_utc": "2026-11-29T17:16:13Z",
+      "verdict": "read",
+      "bytes": 88817,
+      "sha256": "8704b5b115ccda8f571a263b5c598552ab2075a76e9682a9d8b826b802b4cd92"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=18",
+      "accessed_utc": "2026-11-29T17:16:21Z",
+      "verdict": "read",
+      "bytes": 105429,
+      "sha256": "23c1b97a6248fee3bf138a81da971f1b63d9630cd29251ab8eb5a19ca034f602"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=19",
+      "accessed_utc": "2026-11-29T17:16:29Z",
+      "verdict": "read",
+      "bytes": 69111,
+      "sha256": "f933e1c92a9eab41789678612a9528c72f74cdf17d628caa0ebbf2b56d0d0f95"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=20",
+      "accessed_utc": "2026-11-29T17:16:37Z",
+      "verdict": "read",
+      "bytes": 111374,
+      "sha256": "b61e1f1d8f4eb62bd011a2473cf4c9ef68a04acfc572acf251ccf980be856bd9"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=21",
+      "accessed_utc": "2026-11-29T17:16:46Z",
+      "verdict": "read",
+      "bytes": 107736,
+      "sha256": "1999a98aabfd48cdf346af26ca59a45cec6dcf1b55bb61ca7b0e50fcd323faa4"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=22",
+      "accessed_utc": "2026-11-29T17:16:55Z",
+      "verdict": "read",
+      "bytes": 108850,
+      "sha256": "c860d03fabbf59f34f15c37c335ac3a7ba54805df0d01d65904cf5f34fce68df"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=23",
+      "accessed_utc": "2026-11-29T17:17:03Z",
+      "verdict": "read",
+      "bytes": 69011,
+      "sha256": "e6fca6ad9a045ff6d771de26b42ca6c0141bff332785b73d0bd18a6029ca9f31"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=24",
+      "accessed_utc": "2026-11-29T17:17:11Z",
+      "verdict": "read",
+      "bytes": 116196,
+      "sha256": "825d3c93a4502f3b38c7f9e6960f978d8288656f1bddd2da105e4109a6c867a0"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=25",
+      "accessed_utc": "2026-11-29T17:17:19Z",
+      "verdict": "read",
+      "bytes": 91635,
+      "sha256": "c361fc50b562a744544c13edce24249c6f4277f18d52b236d117f541fd72beba"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=26",
+      "accessed_utc": "2026-11-29T17:17:27Z",
+      "verdict": "read",
+      "bytes": 66854,
+      "sha256": "4c27467607508ee6caa867195c56bc05e37cc48217f7abfbaa64c71faac23c70"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=27",
+      "accessed_utc": "2026-11-29T17:17:36Z",
+      "verdict": "read",
+      "bytes": 78165,
+      "sha256": "be674f53561d09d46c41400cf38120302c7ebf4629c66978cd9b3ad01196a3fc"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=28",
+      "accessed_utc": "2026-11-29T17:17:44Z",
+      "verdict": "read",
+      "bytes": 78459,
+      "sha256": "254a46f68098948a2f4946b95ae007e37938585bc086bac033690d57add62ce5"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=29",
+      "accessed_utc": "2026-11-29T17:17:52Z",
+      "verdict": "read",
+      "bytes": 85814,
+      "sha256": "4666b1c9a0db13fab901c9adc27a8128cd21f45181229f287649d2be033e2cdc"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=30",
+      "accessed_utc": "2026-11-29T17:18:00Z",
+      "verdict": "read",
+      "bytes": 82970,
+      "sha256": "05bdf52e30d295f9e517cc94550a8c86e9ffe359b07fd935d59be5bfc5f2ef11"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=31",
+      "accessed_utc": "2026-11-29T17:18:08Z",
+      "verdict": "read",
+      "bytes": 70089,
+      "sha256": "a0ae8991adb92cc86a60cb7378ad134baee101a0ae9411f1c48d5bc4976e862c"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=32",
+      "accessed_utc": "2026-11-29T17:18:17Z",
+      "verdict": "read",
+      "bytes": 89640,
+      "sha256": "3c0b4e3df653aa4cab084c4553967fc3daaf29200a8be26337e08e570a2287ea"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=33",
+      "accessed_utc": "2026-11-29T17:18:25Z",
+      "verdict": "read",
+      "bytes": 110564,
+      "sha256": "a79dbc735afc1786a0783bcc006960d98e96c08883d89504c6ac1fe3e60fdfcd"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=34",
+      "accessed_utc": "2026-11-29T17:18:33Z",
+      "verdict": "read",
+      "bytes": 73091,
+      "sha256": "e4ffd3dba6944fc4e7b9d6692b74841beca15b0edb486f208f2637f390e70c5a"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=35",
+      "accessed_utc": "2026-11-29T17:18:41Z",
+      "verdict": "read",
+      "bytes": 81295,
+      "sha256": "12eb815547228265e03a64c4d68b1b32c542aee58aaf5b514ebab9eeae797049"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=36",
+      "accessed_utc": "2026-11-29T17:18:49Z",
+      "verdict": "read",
+      "bytes": 81115,
+      "sha256": "3e9e31a844715d71f6e1636c3d826476788670b9380c9ea091ec4a4033eeaf75"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=37",
+      "accessed_utc": "2026-11-29T17:18:58Z",
+      "verdict": "read",
+      "bytes": 84363,
+      "sha256": "168c9e861f0f65324136c61140bad0713b9cb3c69ace40399d713f493225f939"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=38",
+      "accessed_utc": "2026-11-29T17:19:06Z",
+      "verdict": "read",
+      "bytes": 67785,
+      "sha256": "d32e7eadfa7a84f03d153f0a64aa29e8d455cc129a0c9faabc69f2f3e82fec0f"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=39",
+      "accessed_utc": "2026-11-29T17:19:14Z",
+      "verdict": "read",
+      "bytes": 106046,
+      "sha256": "54d674197ed8e4c02d2cb094fba387c35ccd2ad8af7684b755d1135340444c4a"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=40",
+      "accessed_utc": "2026-11-29T17:19:22Z",
+      "verdict": "read",
+      "bytes": 96852,
+      "sha256": "b11021aab221ddf6688759d77e0c9ff2a36c559e7d33ee104486af66a9def5d6"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=41",
+      "accessed_utc": "2026-11-29T17:19:31Z",
+      "verdict": "read",
+      "bytes": 103777,
+      "sha256": "f1c8ed0286d63e336c5b387ed8f34c98cd768798adad5d7baf0c8634fb159a7f"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=42",
+      "accessed_utc": "2026-11-29T17:19:39Z",
+      "verdict": "read",
+      "bytes": 75704,
+      "sha256": "c0f66716dc8ad5ec37c4723980bbc2fd4eb299fde2a71d12e9510d0501f776d8"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=43",
+      "accessed_utc": "2026-11-29T17:19:47Z",
+      "verdict": "read",
+      "bytes": 69855,
+      "sha256": "6f9a29bf496b86e24059b3f9e6017cd4c61f5b394ce1aa045b55738095d6eaff"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=44",
+      "accessed_utc": "2026-11-29T17:19:55Z",
+      "verdict": "read",
+      "bytes": 76006,
+      "sha256": "57fe84691fb6c6e30f5ce33acf23d4197d716925442ce01c7be1d9a24bb70a42"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=45",
+      "accessed_utc": "2026-11-29T17:20:04Z",
+      "verdict": "read",
+      "bytes": 69542,
+      "sha256": "d335c8932a4c9eb4406907662af6da0579cfdb8354f6aa6c74853558f6f6fc2c"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=46",
+      "accessed_utc": "2026-11-29T17:20:12Z",
+      "verdict": "read",
+      "bytes": 79535,
+      "sha256": "0c32d8004f483fe1fb56f1d9fe0626c458c870b07b797cc1d81d26573f8305b8"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=47",
+      "accessed_utc": "2026-11-29T17:20:25Z",
+      "verdict": "read",
+      "bytes": 97529,
+      "sha256": "d364469bd86928f0adf0b8cc9d655631db0c119c17824a259e2b4ef087986b65"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=48",
+      "accessed_utc": "2026-11-29T17:20:37Z",
+      "verdict": "read",
+      "bytes": 82280,
+      "sha256": "e149892a8efebf73bf3a8299c6da87e8759637a23d306a63b46c3340cfa92c05"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=49",
+      "accessed_utc": "2026-11-29T17:20:47Z",
+      "verdict": "read",
+      "bytes": 104419,
+      "sha256": "00ace9b3455e0b76e14048a4e783f758be9dd788aeb00f3e018dc680f478046f"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=50",
+      "accessed_utc": "2026-11-29T17:20:55Z",
+      "verdict": "read",
+      "bytes": 109332,
+      "sha256": "184389ff0aeab6f80726024567bce56bba4a011562d943d806c35d8cd7e3c421"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=51",
+      "accessed_utc": "2026-11-29T17:21:03Z",
+      "verdict": "read",
+      "bytes": 71581,
+      "sha256": "303e356b5369548177808c12444d886e1146e67f9659d07c651e9cac5627148e"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=52",
+      "accessed_utc": "2026-11-29T17:21:11Z",
+      "verdict": "read",
+      "bytes": 125600,
+      "sha256": "ea9c30f0362fb7dd5c00c587f16876455a58a44239b2bd569783a3a4f9fd47a2"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=53",
+      "accessed_utc": "2026-11-29T17:21:19Z",
+      "verdict": "read",
+      "bytes": 87515,
+      "sha256": "d3444178d75d375818563a4c502ef999ad3af04e28e77bd225942763c7455ebd"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=54",
+      "accessed_utc": "2026-11-29T17:21:28Z",
+      "verdict": "read",
+      "bytes": 93706,
+      "sha256": "555c3667ea4991400d2a38a71ca52f5f99d4a20dea7b4657c596fe3ac56cc34e"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=55",
+      "accessed_utc": "2026-11-29T17:21:36Z",
+      "verdict": "read",
+      "bytes": 105084,
+      "sha256": "8b67efb26cbef595b893c7b86b2d3c57c600df87c3f48b19cd7399d4a19fb373"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=56",
+      "accessed_utc": "2026-11-29T17:21:44Z",
+      "verdict": "read",
+      "bytes": 140917,
+      "sha256": "118f25089a866863e1d07f00abef479cc45da4d88220cd58860f5aa7f2be7947"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=57",
+      "accessed_utc": "2026-11-29T17:21:52Z",
+      "verdict": "read",
+      "bytes": 122757,
+      "sha256": "b7041d32205034b5593b1976ce0a3ce13bf5cc08931ce0cd72de4a4bee8297f3"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=58",
+      "accessed_utc": "2026-11-29T17:22:01Z",
+      "verdict": "read",
+      "bytes": 107730,
+      "sha256": "10822b7e1d2bb218033d4a281752b93d284afe28fd87e3a5b2c5cefabf6b4963"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=59",
+      "accessed_utc": "2026-11-29T17:22:09Z",
+      "verdict": "read",
+      "bytes": 98949,
+      "sha256": "71fb8001cfc8e1ab9b966e6c3b56604521b653d9a08035b234f2478720d368c6"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=60",
+      "accessed_utc": "2026-11-29T17:22:17Z",
+      "verdict": "read",
+      "bytes": 71306,
+      "sha256": "a023b9cdabe4544bc80fb9c6121eb379429f538e5a1e7e9cb40743ad620f780c"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=61",
+      "accessed_utc": "2026-11-29T17:22:25Z",
+      "verdict": "read",
+      "bytes": 78601,
+      "sha256": "4a821419d1af26f85b8a892e5e5a0f0a0e7909759d26365741876800db20dd14"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=62",
+      "accessed_utc": "2026-11-29T17:22:33Z",
+      "verdict": "read",
+      "bytes": 111284,
+      "sha256": "9011f9da9d9ce26878502229fb9d8883ab55b2634b65243fba0bd8e81d09002d"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=63",
+      "accessed_utc": "2026-11-29T17:22:42Z",
+      "verdict": "read",
+      "bytes": 95615,
+      "sha256": "a8e3c3ed33178d604d7415a61b6e730197fc22192cea0c33b89787ce31581e4f"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=64",
+      "accessed_utc": "2026-11-29T17:22:50Z",
+      "verdict": "read",
+      "bytes": 93374,
+      "sha256": "101115f90ad6880044f8b0dd2239d51b1a64e8c244aacc9fdee915c04728ef1e"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=65",
+      "accessed_utc": "2026-11-29T17:22:58Z",
+      "verdict": "read",
+      "bytes": 88898,
+      "sha256": "164e458eab4836444d74f713985b360e2108c07285a2f1335959820f7c04ebfa"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=66",
+      "accessed_utc": "2026-11-29T17:23:06Z",
+      "verdict": "read",
+      "bytes": 67629,
+      "sha256": "974baa4d3a69229a5c4b9b475670250981d43301542b9131cbf7c214e9f4d69f"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=67",
+      "accessed_utc": "2026-11-29T17:23:14Z",
+      "verdict": "read",
+      "bytes": 144286,
+      "sha256": "ab7779b4039ecb77a5cb064cc2ecf298dbbb4f7810aec618c62a145b14afe7b1"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=68",
+      "accessed_utc": "2026-11-29T17:23:23Z",
+      "verdict": "read",
+      "bytes": 115463,
+      "sha256": "26b216fda3b21ecc6e78cd139142c394a4c36e76030d060859740b8c07c900bc"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=69",
+      "accessed_utc": "2026-11-29T17:23:31Z",
+      "verdict": "read",
+      "bytes": 84705,
+      "sha256": "96c65b58d42851e60c5c270a466fc53c3620c88968866ebf15f0c3ac9ad09266"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=70",
+      "accessed_utc": "2026-11-29T17:23:39Z",
+      "verdict": "read",
+      "bytes": 70416,
+      "sha256": "425eb1a9b0dc974c2cdc0050c48622aa30ba2e661c238eb4a04203afaf26bc4a"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=71",
+      "accessed_utc": "2026-11-29T17:23:47Z",
+      "verdict": "read",
+      "bytes": 74586,
+      "sha256": "bc244eacd4ae530da747173fff00273371d15e6c134e023ef574d253a329c832"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=72",
+      "accessed_utc": "2026-11-29T17:23:56Z",
+      "verdict": "read",
+      "bytes": 83004,
+      "sha256": "30b3a448bc49243913ff999c93d5d1ceacd168c5c37d16497a925f76bfed3efd"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=73",
+      "accessed_utc": "2026-11-29T17:24:04Z",
+      "verdict": "read",
+      "bytes": 74342,
+      "sha256": "263e54ebe6e543b1ae9131e4e299f5091be5c047fa9b6dabf3a2025c54104b54"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=74",
+      "accessed_utc": "2026-11-29T17:24:12Z",
+      "verdict": "read",
+      "bytes": 101578,
+      "sha256": "a8d7a0906e36413d4cc0547689dcc7963841f10106c7b9235e83a8d2a4aa9980"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=75",
+      "accessed_utc": "2026-11-29T17:24:20Z",
+      "verdict": "read",
+      "bytes": 86252,
+      "sha256": "0d083ae54a8d88a91857b498bf1682fd4e345756d964ad3097dea99604bb23d5"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=76",
+      "accessed_utc": "2026-11-29T17:24:28Z",
+      "verdict": "read",
+      "bytes": 72849,
+      "sha256": "c8f8e6289a27f20de272dc0f6ef5c0374030142376f5940c41f8253ae88c4b67"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=77",
+      "accessed_utc": "2026-11-29T17:24:36Z",
+      "verdict": "read",
+      "bytes": 74861,
+      "sha256": "c3d78986487fb72086ac62b747a7ff1961a04f1046dca4867003f0d284c94259"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=78",
+      "accessed_utc": "2026-11-29T17:24:45Z",
+      "verdict": "read",
+      "bytes": 94524,
+      "sha256": "2fc98f60a7e6ebbf38c136405d59ac53e7a4d093725c27b71927c0ba05a666dc"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=79",
+      "accessed_utc": "2026-11-29T17:24:53Z",
+      "verdict": "read",
+      "bytes": 73468,
+      "sha256": "078f4feeb39f90cd18ccf12bb270e07a3ff3bc3366133a28ac5c0636f0458f3a"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=80",
+      "accessed_utc": "2026-11-29T17:25:01Z",
+      "verdict": "read",
+      "bytes": 105508,
+      "sha256": "43e4341786b5afde62183f1da7ced4ea6b1f03597784d6bb99a13dae1de52d3d"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=81",
+      "accessed_utc": "2026-11-29T17:25:10Z",
+      "verdict": "read",
+      "bytes": 72302,
+      "sha256": "a9169971a5bea30cd55595015810988a133d42680f9331f535e84e3e9a6667e3"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=82",
+      "accessed_utc": "2026-11-29T17:25:18Z",
+      "verdict": "read",
+      "bytes": 71150,
+      "sha256": "b89735ec27bab4122543d7dd7d42b7882b12c83dc204caafc59bccd7746547ea"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=83",
+      "accessed_utc": "2026-11-29T17:25:27Z",
+      "verdict": "read",
+      "bytes": 74457,
+      "sha256": "6e678bc9d76c987a753c039e498a3b88646074a3cf9d270142eb2cca9a87da19"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=84",
+      "accessed_utc": "2026-11-29T17:25:35Z",
+      "verdict": "read",
+      "bytes": 146120,
+      "sha256": "7c78b9b1fb95980b40c4cf374185a5478d43561d134bc2894a82ff20e3c6d535"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=85",
+      "accessed_utc": "2026-11-29T17:25:43Z",
+      "verdict": "read",
+      "bytes": 69185,
+      "sha256": "e039034fa9ec6f725bd71e9ec80c6739e8c7ee2582917193927ae1ce44cca3f2"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=86",
+      "accessed_utc": "2026-11-29T17:25:51Z",
+      "verdict": "read",
+      "bytes": 90129,
+      "sha256": "b90b824626ab089b289b419a260ea8e1297ea4c40730657f6ab99264e0c46ac3"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=87",
+      "accessed_utc": "2026-11-29T17:25:59Z",
+      "verdict": "read",
+      "bytes": 68907,
+      "sha256": "8782bc3644000bc941c4fd2f1b4197b44627e86fd789cceef3232e8bff64aefd"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=88",
+      "accessed_utc": "2026-11-29T17:26:07Z",
+      "verdict": "read",
+      "bytes": 82625,
+      "sha256": "167c2268da6ca93aa3dee7558191e6c93804804dbf85ece0c43c8de9a058f7ce"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=89",
+      "accessed_utc": "2026-11-29T17:26:16Z",
+      "verdict": "read",
+      "bytes": 86824,
+      "sha256": "d8149bf7bcb5a458f491f86eaf5e6add5a2f3b12ca1b44bf64155615099b74d6"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=90",
+      "accessed_utc": "2026-11-29T17:26:24Z",
+      "verdict": "read",
+      "bytes": 64947,
+      "sha256": "707c01e764069f3b70f570e04b4f6b689b39af9233e3b1904fff036cb5a5cad2"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=91",
+      "accessed_utc": "2026-11-29T17:26:32Z",
+      "verdict": "read",
+      "bytes": 77317,
+      "sha256": "83cb4c902dba33dd73143632c962ab3efdb2fdb727f072251af291d7e03069e7"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=92",
+      "accessed_utc": "2026-11-29T17:26:40Z",
+      "verdict": "read",
+      "bytes": 75406,
+      "sha256": "19d36de79c2e8d4702970803b4b3ab3c9180dc301b7a18e058117da55dafb7aa"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=93",
+      "accessed_utc": "2026-11-29T17:26:48Z",
+      "verdict": "read",
+      "bytes": 90940,
+      "sha256": "f69edfa15c58e47ec53911146aa1f5a63aa54201536c17e3a13535b6c3c5f537"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=94",
+      "accessed_utc": "2026-11-29T17:26:56Z",
+      "verdict": "read",
+      "bytes": 77207,
+      "sha256": "5d7c7dac111260964ca01a3b23d12dc05fb322155d5623bbec97c219a4b8340e"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=95",
+      "accessed_utc": "2026-11-29T17:27:04Z",
+      "verdict": "read",
+      "bytes": 97267,
+      "sha256": "8649b74830798154fe51ebce776cdb8fde38d44d1ce596f4bb2c916d76559388"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=96",
+      "accessed_utc": "2026-11-29T17:27:12Z",
+      "verdict": "read",
+      "bytes": 109296,
+      "sha256": "f68dbe285625e47576c1d199d7298661b7d3137bac3635f0f8e074449cde9b0c"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=97",
+      "accessed_utc": "2026-11-29T17:27:21Z",
+      "verdict": "read",
+      "bytes": 70634,
+      "sha256": "1db61c3040b0dbac9b2b7edc77ac36117dba5eb8d4815b70266672bc11379084"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=98",
+      "accessed_utc": "2026-11-29T17:27:29Z",
+      "verdict": "read",
+      "bytes": 109119,
+      "sha256": "eeb3cfb51b43540b91060382838befd4abae2c2b9b6b3f9013728cf5de398c21"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=99",
+      "accessed_utc": "2026-11-29T17:27:37Z",
+      "verdict": "read",
+      "bytes": 62040,
+      "sha256": "72555935b9092a8324da09066a0a3f6f901edf41e53135fdedff42a1bfa2203a"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=100",
+      "accessed_utc": "2026-11-29T17:27:45Z",
+      "verdict": "read",
+      "bytes": 125556,
+      "sha256": "11db6c56738c889f160485aa7184832869c50a2e4c29ad203bbc6480e50c4a78"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=101",
+      "accessed_utc": "2026-11-29T17:27:54Z",
+      "verdict": "read",
+      "bytes": 76790,
+      "sha256": "202678aaff6490b3a1b4c069de8f86e802a2082c91bfba64d1ed2c87d80f814c"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=102",
+      "accessed_utc": "2026-11-29T17:28:02Z",
+      "verdict": "read",
+      "bytes": 66675,
+      "sha256": "4d35ae2ae8001b86d9abafe594501e75f13b56c13887aa5f084b550cc53899f5"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=103",
+      "accessed_utc": "2026-11-29T17:28:10Z",
+      "verdict": "read",
+      "bytes": 64443,
+      "sha256": "a6c4fcb0bb87d9929e60b2e159dbd60a5c9e8411a554423da56edb8493da19cd"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=104",
+      "accessed_utc": "2026-11-29T17:28:18Z",
+      "verdict": "read",
+      "bytes": 111776,
+      "sha256": "934c51944c661fffe1ebc7918d0081c90011a5a74503337174cf1f866a9dda52"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=105",
+      "accessed_utc": "2026-11-29T17:28:27Z",
+      "verdict": "read",
+      "bytes": 81620,
+      "sha256": "55f2f2e739bc61deb948cb26b3153b748910de216b86cffc8273808abc856e63"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=106",
+      "accessed_utc": "2026-11-29T17:28:35Z",
+      "verdict": "read",
+      "bytes": 88947,
+      "sha256": "5ca14476ebcbf00b1e3b6e55fef9cfd64dc88fc8bf70ab0d92752b498bb01540"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=107",
+      "accessed_utc": "2026-11-29T17:28:43Z",
+      "verdict": "read",
+      "bytes": 92299,
+      "sha256": "5c35c4c5fb30f61c3a7aae1bcfeb299f110c3643a4b3d66b8c1475011320ea8a"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=108",
+      "accessed_utc": "2026-11-29T17:28:51Z",
+      "verdict": "read",
+      "bytes": 88357,
+      "sha256": "45202868836a4cf4238d23f045e0646a44d57a1bed09ba2180109af193a63417"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=109",
+      "accessed_utc": "2026-11-29T17:29:00Z",
+      "verdict": "read",
+      "bytes": 84813,
+      "sha256": "842077c918ec95253d5fe739cd590e159e8cf5a327b7c206e6d2818dd05c60fc"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=110",
+      "accessed_utc": "2026-11-29T17:29:08Z",
+      "verdict": "read",
+      "bytes": 115499,
+      "sha256": "6ac8eec2f07790757f150d008cbe7b81a35a6a913aea33da79e150ee62a7debd"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=111",
+      "accessed_utc": "2026-11-29T17:29:16Z",
+      "verdict": "read",
+      "bytes": 68542,
+      "sha256": "c54c2756aca07db1a26b62b9be4c88c81d40f174160573ddce3f64b91107b7a0"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=112",
+      "accessed_utc": "2026-11-29T17:29:24Z",
+      "verdict": "read",
+      "bytes": 90939,
+      "sha256": "dace697b9433b61e1f04291b772df0a893edd837741f35c07063681cbbf7277c"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=113",
+      "accessed_utc": "2026-11-29T17:29:32Z",
+      "verdict": "read",
+      "bytes": 99251,
+      "sha256": "4002193492dc12934896460b28528da3e6adc370682f1cc2ce9e7464c6c34571"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=114",
+      "accessed_utc": "2026-11-29T17:29:42Z",
+      "verdict": "read",
+      "bytes": 73763,
+      "sha256": "1ed2a84780ac75fa6a2afc33a77c25af14109875acb42811da62563ce9ef6244"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=115",
+      "accessed_utc": "2026-11-29T17:29:50Z",
+      "verdict": "read",
+      "bytes": 91829,
+      "sha256": "8110c5aa72450f1a539bf2fc2aac18a24eb68423e88f368c509b763c8f93cc93"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=116",
+      "accessed_utc": "2026-11-29T17:29:58Z",
+      "verdict": "read",
+      "bytes": 136310,
+      "sha256": "f63b68d1a3c81003c739003f4313ecf953f9f9680f67f92df9478c62847f7d80"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=117",
+      "accessed_utc": "2026-11-29T17:30:06Z",
+      "verdict": "read",
+      "bytes": 84882,
+      "sha256": "1087a816714e8663742257db4c075939160da47527f3e96cb9ae546ab64319b5"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=118",
+      "accessed_utc": "2026-11-29T17:30:16Z",
+      "verdict": "read",
+      "bytes": 119127,
+      "sha256": "fa567a140d001295aba62a97893ed92628e4f903603e8fc0b41727968909c975"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=119",
+      "accessed_utc": "2026-11-29T17:30:25Z",
+      "verdict": "read",
+      "bytes": 81762,
+      "sha256": "a4ca813390277ea1e9f8227ac9bc8bbee4947d92bc39150dc4ab2ff603f27ba1"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=120",
+      "accessed_utc": "2026-11-29T17:30:36Z",
+      "verdict": "read",
+      "bytes": 69414,
+      "sha256": "9b166717fdacd3507dba49f200dc9fdbb615647b879aa23a9572e6f029b8c2ca"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=121",
+      "accessed_utc": "2026-11-29T17:30:46Z",
+      "verdict": "read",
+      "bytes": 67488,
+      "sha256": "ecfdd16a8feb1f79452748ad36a0eaa5a0512e3be448fc6d3fb884d740261dd0"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=122",
+      "accessed_utc": "2026-11-29T17:30:54Z",
+      "verdict": "read",
+      "bytes": 110259,
+      "sha256": "0d13799e6541b8c8b979a198afd6f13f2490ccf58919ee2b280a2debdb6cf1ae"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=123",
+      "accessed_utc": "2026-11-29T17:31:03Z",
+      "verdict": "read",
+      "bytes": 77943,
+      "sha256": "c5a26b843f3bf672b5e60fb8b25f7984ea25356a40791273662595226b5d1fcd"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=124",
+      "accessed_utc": "2026-11-29T17:31:11Z",
+      "verdict": "read",
+      "bytes": 77320,
+      "sha256": "2812f3cee3e98c8104af40d6a9ccd1112cbc27b081b7fb1f41483deeb5c4cb6e"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=125",
+      "accessed_utc": "2026-11-29T17:31:19Z",
+      "verdict": "read",
+      "bytes": 89738,
+      "sha256": "f5cd9f889c366a0c31f6ae782dda740f4f7bbdbd04e4d84f78320b366d93cac5"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=126",
+      "accessed_utc": "2026-11-29T17:31:27Z",
+      "verdict": "read",
+      "bytes": 103807,
+      "sha256": "1ae01ae6c3d550879e734b0e53e8a6bdf8b76b04e572a75249de77486f21e43f"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=127",
+      "accessed_utc": "2026-11-29T17:31:36Z",
+      "verdict": "read",
+      "bytes": 78964,
+      "sha256": "57d508cf2a0dd2425777432498c604508f859316668d497786f308696bd3a41a"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=128",
+      "accessed_utc": "2026-11-29T17:31:44Z",
+      "verdict": "read",
+      "bytes": 123935,
+      "sha256": "b2c2e7d26a152a50d4d36b839abaab6ff9ddb0f38481a8fe254ba17fd4ee6c26"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=129",
+      "accessed_utc": "2026-11-29T17:31:52Z",
+      "verdict": "read",
+      "bytes": 103540,
+      "sha256": "4eb177cb124d811ff1d6b9ece0ad20c353f3382e7bf8ed9474bc3860e8cc20aa"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=130",
+      "accessed_utc": "2026-11-29T17:32:00Z",
+      "verdict": "read",
+      "bytes": 90619,
+      "sha256": "e6bc90710dcd7fb8e2f8e400af2c7872a46597fae42649424dba8c6f66ea3b0a"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=131",
+      "accessed_utc": "2026-11-29T17:32:08Z",
+      "verdict": "read",
+      "bytes": 105859,
+      "sha256": "68fce24e9460678c9a23ec54a914da6fb31f94a30942903a0ce81e3752d98550"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=132",
+      "accessed_utc": "2026-11-29T17:32:17Z",
+      "verdict": "read",
+      "bytes": 105349,
+      "sha256": "ebd177e9dcc782d895883cc061178044b8f5e87c04db492e35522eef2cef65d0"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=133",
+      "accessed_utc": "2026-11-29T17:32:25Z",
+      "verdict": "read",
+      "bytes": 111190,
+      "sha256": "1571cac346302cd76f88c2bcce2499889a983cbd665af84ee1b391ff68bfd64d"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=134",
+      "accessed_utc": "2026-11-29T17:32:33Z",
+      "verdict": "read",
+      "bytes": 80785,
+      "sha256": "832acee9766c9ac53e5089cf5917a1a2750e7649b23808d230d33bcb8499f5a5"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=135",
+      "accessed_utc": "2026-11-29T17:32:41Z",
+      "verdict": "read",
+      "bytes": 118149,
+      "sha256": "afa06acda98bc8e9b8d80934ff15dcfdbde34244127e0ba317fa74c576b0feef"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=136",
+      "accessed_utc": "2026-11-29T17:32:49Z",
+      "verdict": "read",
+      "bytes": 70968,
+      "sha256": "12d19add36e4ee31299706c1122f948d480c73c7c52821d086f32bcfeee7d130"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=137",
+      "accessed_utc": "2026-11-29T17:32:57Z",
+      "verdict": "read",
+      "bytes": 73053,
+      "sha256": "405e8108bf6855816b8b3eb12be14a915f9b56afee87a5f634451acf951300ec"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=138",
+      "accessed_utc": "2026-11-29T17:33:06Z",
+      "verdict": "read",
+      "bytes": 60552,
+      "sha256": "768912ecc88e685b07f28cb7ac149514408e195826087b8331578aeb547334af"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=139",
+      "accessed_utc": "2026-11-29T17:33:14Z",
+      "verdict": "read",
+      "bytes": 91705,
+      "sha256": "10b6de667d13f73ca096feaf602eee57446993229a928d47f1ef57ec8191ae23"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=140",
+      "accessed_utc": "2026-11-29T17:33:22Z",
+      "verdict": "read",
+      "bytes": 81805,
+      "sha256": "52200ec675bcf7e9a54f33a84295591d4ac5dcdbf25e385138a306cbc7ef5da4"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=141",
+      "accessed_utc": "2026-11-29T17:33:30Z",
+      "verdict": "read",
+      "bytes": 119633,
+      "sha256": "e5a928e17d9122a44c664e1b41e71173ce176892da9fd3c2273c4f19b56dc7a1"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=142",
+      "accessed_utc": "2026-11-29T17:33:38Z",
+      "verdict": "read",
+      "bytes": 123800,
+      "sha256": "0751a7e85c43bb17dc225b39277579cb1e3e892241905955de7871a1f70d7a99"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=143",
+      "accessed_utc": "2026-11-29T17:33:47Z",
+      "verdict": "read",
+      "bytes": 103051,
+      "sha256": "358c884045f686daf7ed6584f2f0e0281e9b8020a01442458a6865da4ecb8bcb"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=144",
+      "accessed_utc": "2026-11-29T17:33:55Z",
+      "verdict": "read",
+      "bytes": 84107,
+      "sha256": "4917e03436fe134e8530239f59b5497df6bf5cc3c7b588f2090698e5b4fd9a6a"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=145",
+      "accessed_utc": "2026-11-29T17:34:03Z",
+      "verdict": "read",
+      "bytes": 120249,
+      "sha256": "dca950553adb680ce6ee1af07052baad60870fb2eae46bca4369edd8813e4bc5"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=146",
+      "accessed_utc": "2026-11-29T17:34:12Z",
+      "verdict": "read",
+      "bytes": 80472,
+      "sha256": "651724b77671a7bcc1c732e9967b6bf35802a00131c30a67455a4765f2762f5d"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=147",
+      "accessed_utc": "2026-11-29T17:34:20Z",
+      "verdict": "read",
+      "bytes": 87950,
+      "sha256": "78099ea9786f10f99c434acaca162e201618539c1f338990796279d7e3d98bd9"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=148",
+      "accessed_utc": "2026-11-29T17:34:28Z",
+      "verdict": "read",
+      "bytes": 114111,
+      "sha256": "232988ef172df0e7b231b87d4449af7dad4220cb5a877ee90820ea76984f6d7f"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=149",
+      "accessed_utc": "2026-11-29T17:34:36Z",
+      "verdict": "read",
+      "bytes": 156435,
+      "sha256": "3120f145641d4a0e4de28175aa46f2bcc04ece5f758853bcc991230fa5a086ff"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=150",
+      "accessed_utc": "2026-11-29T17:34:44Z",
+      "verdict": "read",
+      "bytes": 102152,
+      "sha256": "6e2ca9b79f763b06972658fb2e4ee0cb98fa0d7daa2a3b078e28837bc4428e68"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=151",
+      "accessed_utc": "2026-11-29T17:34:53Z",
+      "verdict": "read",
+      "bytes": 78127,
+      "sha256": "682c7960f2b866d6e2699784b7c87c55bf41617bb7338f561109ff955a499f9a"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=152",
+      "accessed_utc": "2026-11-29T17:35:01Z",
+      "verdict": "read",
+      "bytes": 73901,
+      "sha256": "21618db320099f66830490741c0d15d705bcbab823b3fffbc75ac3cdc54a2f64"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=153",
+      "accessed_utc": "2026-11-29T17:35:09Z",
+      "verdict": "read",
+      "bytes": 99341,
+      "sha256": "2fbc4ee356771883e09c3b9140bd0f5c80276d55812dda6a2e457111ba8f5472"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=154",
+      "accessed_utc": "2026-11-29T17:35:17Z",
+      "verdict": "read",
+      "bytes": 71468,
+      "sha256": "09c2d8760b36942d10767855b070fb4cb130bb9554c48631a299c2847eb63186"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=155",
+      "accessed_utc": "2026-11-29T17:35:25Z",
+      "verdict": "read",
+      "bytes": 73085,
+      "sha256": "1c5043bd55f5c037896e8d5f149b954a1067e79c146dbf430dccff16550e6303"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=156",
+      "accessed_utc": "2026-11-29T17:35:34Z",
+      "verdict": "read",
+      "bytes": 96946,
+      "sha256": "cb4b3f4f107a39999a6ed65ca7a51cfad8cd89489ae799797219dff6aa788e92"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=157",
+      "accessed_utc": "2026-11-29T17:35:43Z",
+      "verdict": "read",
+      "bytes": 92500,
+      "sha256": "e52664d9bb9682ff7a97ca8193985502a067aaba065c19c15bb16c5f5da8d77f"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=158",
+      "accessed_utc": "2026-11-29T17:35:52Z",
+      "verdict": "read",
+      "bytes": 70266,
+      "sha256": "530907efae815d49d10e5148f0df225ba06d7f9e11f03ebcd47ff4b63ddf292a"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=159",
+      "accessed_utc": "2026-11-29T17:36:01Z",
+      "verdict": "read",
+      "bytes": 89473,
+      "sha256": "c8d8c8c1070b61e89519f5010cf6ac898405ad5738217ba5a1ba900fd795ece2"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=160",
+      "accessed_utc": "2026-11-29T17:36:10Z",
+      "verdict": "read",
+      "bytes": 73714,
+      "sha256": "7f0cabc5baf12393204e6548ad352249a1fadc4268f2598d3da4e76701e82e70"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=161",
+      "accessed_utc": "2026-11-29T17:36:18Z",
+      "verdict": "read",
+      "bytes": 67646,
+      "sha256": "0f04d1efebb256a5d7db9852ce9769d5f7b9a57bb92c816c9ef6ba206228ebe2"
+     },
+     {
+      "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Any%2Fgovernment&session=2025-2026&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=162",
+      "accessed_utc": "2026-11-29T17:36:26Z",
+      "verdict": "refused or error",
+      "reason": "HTTPError: HTTP Error 429: Too Many Requests"
+     }
+    ],
+    "session": "2025-2026",
+    "session_info": {
+     "identifier": "2025-2026",
+     "name": "2025 Regular Session",
+     "start_date": "2025-01-08",
+     "end_date": "2026-12-31"
+    },
+    "store_restarted": true,
+    "progress": {
+     "complete": false,
+     "bills": 3220,
+     "next_page": 162
+    }
+   }
+  },
+  "source": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)"
+ },
+ "bills_in_record": 0,
+ "bills": [],
+ "encoded_checks": [],
+ "summary": "0 housing bills in New York's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox).",
+ "last_read": "2026-11-29T17:13:54Z",
+ "source": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)"
+}

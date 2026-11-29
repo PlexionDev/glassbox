@@ -48,10 +48,15 @@ DEFS = ROOT / "bills" / "definitions"
 APP_FILE = ROOT / "app" / "public" / "bundles" / "bill_watch.json"
 RAW = ROOT / "data" / "raw" / "bills" / "watch"  # git-ignored; the watch files keep each read's SHA-256
 SOURCE = "d442_bill_watch"
-STATES = ["pa", "nh", "in", "ks", "ok", "fl", "oh", "mi", "nc", "az", "wa", "ma", "mn", "co", "wi"]
+STATES = ["pa", "nh", "in", "ks", "ok", "fl", "oh", "mi", "nc", "az", "wa", "ma", "mn", "co", "wi",
+          # states whose own legislature sites refuse the guard (bills/watch/state_channels.json), read from Open States
+          "ca", "tx", "ny", "il", "ga", "nj", "tn", "md", "mo", "sc", "al", "ct", "ms", "id", "wv", "dc"]
 NAMES = {"pa": "Pennsylvania", "nh": "New Hampshire", "in": "Indiana", "ks": "Kansas", "ok": "Oklahoma",
          "fl": "Florida", "oh": "Ohio", "mi": "Michigan", "nc": "North Carolina", "az": "Arizona", "wa": "Washington", "ma": "Massachusetts",
-         "mn": "Minnesota", "co": "Colorado", "wi": "Wisconsin"}
+         "mn": "Minnesota", "co": "Colorado", "wi": "Wisconsin",
+         "ca": "California", "tx": "Texas", "ny": "New York", "il": "Illinois", "ga": "Georgia", "nj": "New Jersey",
+         "tn": "Tennessee", "md": "Maryland", "mo": "Missouri", "sc": "South Carolina", "al": "Alabama", "ct": "Connecticut",
+         "ms": "Mississippi", "id": "Idaho", "wv": "West Virginia", "dc": "District of Columbia"}
 # Montana stays sealed (D-284 kept its seal): no bill watch entry in the app file. Michigan, North Carolina and
 # Washington are in it under the coordinator's exemption (tests/app/no-inspection.test.ts, D-442, 2026-11-27).
 APP_HELD = {"mt"}
@@ -515,8 +520,10 @@ def summary_line(abbr: str, bills: list[dict], first: bool) -> str:
 
 
 PLAIN_REFUSAL = {
+    **{st: "the state's own legislature site refuses the project's access rules, and no Open States key was available for this run"
+       for st in ("ca", "tx", "ny", "il", "ga", "nj", "tn", "md", "mo", "sc", "al", "ct", "ms", "id", "wv", "dc")},
     "fl": "the Florida Senate's bill list asked the project to slow down (too many requests) and did not answer after the wait it asked for",
-    "mn": "the Revisor's bill list names bills only by number and its status search is closed to automated access, so no Minnesota list is built yet",
+    "mn": "Minnesota's 2025-2026 session has adjourned and the 2027 bill lists are not published yet; the Revisor's list names bills only by number and its status search is closed to automated access",
     "co": "Colorado's 2026 bills are all final and no list of 2027 bills is published yet, so no Colorado list is built yet",
     "wa": "the Legislature's bill status site and its web services disallow automated access in their robots rules",
     "oh": "the Ohio General Assembly's site could not be reached under the project's access rules (its security certificate could not be verified)",
@@ -738,6 +745,14 @@ def fetch_wi(rule: dict) -> tuple[list[dict] | None, dict, str | None]:
     return out, access, None
 
 
+def recorded_refusal(abbr: str) -> tuple[None, dict, str]:
+    """A state whose legislature site the guard refused before (bills/watch/state_channels.json): not asked again."""
+    p = WATCH / "state_channels.json"
+    row = json.loads(p.read_text())["states"].get(abbr.upper(), {}) if p.exists() else {}
+    why = row.get("reason") or "the state's legislature site refuses the project's access rules"
+    return None, {"recorded_refusal": why, "reads": []}, why
+
+
 def fetch_robots_only(abbr: str, host: str, why_not: str) -> tuple[None, dict, str]:
     r = robots_row(host)
     return None, {"robots": r, "reads": [], "note": why_not}, (f"robots refused: {r['reason']}" if r["verdict"] == "refused" else why_not)
@@ -857,7 +872,8 @@ FETCH = {
     "ok": lambda rule: fetch_robots_only("ok", "www.oklegislature.gov",
                                          "no terms basis is recorded for oklegislature.gov, so no record is read"),
     "mi": fetch_mi, "nc": fetch_nc, "ma": fetch_ma, "wi": fetch_wi,
-    "mn": lambda rule: fetch_robots_only("mn", "www.revisor.mn.gov", "the Revisor's bill list names bills only by number, and its status search is disallowed by robots; titles would need every bill page read (no adapter yet)"),
+    **{st: (lambda rule, st=st: recorded_refusal(st)) for st in ("ca", "tx", "ny", "il", "ga", "nj", "tn", "md", "mo", "sc", "al", "ct", "ms", "id", "wv", "dc")},
+    "mn": lambda rule: fetch_robots_only("mn", "www.revisor.mn.gov", "the 2025-2026 session has adjourned and no 2027 list is published yet; the Revisor's bill list names bills only by number, and its status search is disallowed by robots"),
     "co": lambda rule: fetch_robots_only("co", "leg.colorado.gov", "the 2026 session's bills are all final and no list of 2027 bills is published yet; no adapter yet"),
     "fl": fetch_fl,
     "oh": lambda rule: fetch_robots_only("oh", "www.legislature.ohio.gov", "the guard cannot verify the certificate of www.legislature.ohio.gov, so its robots rules and terms were not read"),
@@ -885,7 +901,7 @@ OS_RAW = RAW / "openstates"
 # reading Open States' copies of records whose own sites refuse the guard.
 OS_HELD: set[str] = set()  # Paul's ruling (2026-11-27): Indiana and Oklahoma are read from Open States
 # Coordinator brief (2026-11-27): Open States only where no official channel is allowed; Florida only to fill a gap.
-OS_STATES = {"oh", "az", "in", "ok"}
+OS_STATES = {"oh", "az", "in", "ok", "wa", "ca", "tx", "ny", "il", "ga", "nj", "tn", "md", "mo", "sc", "al", "ct", "ms", "id", "wv", "dc"}
 OS_GAP_FILL = {"fl"}
 OS_SOURCE = "Open States API v3 (openstates.org, a third party that gathers the records from the state's own site)"
 
@@ -968,7 +984,11 @@ def fetch_openstates(abbr: str, key, budget: OsBudget, transport=None, raw_dir: 
     access["session"] = sess
     access["session_info"] = {k: sessions[-1].get(k) for k in ("identifier", "name", "start_date", "end_date")}
     store_p = raw_dir / abbr / f"{re.sub(r'[^A-Za-z0-9_-]', '_', sess)}.json"
-    store = json.loads(store_p.read_text()) if store_p.exists() else {"session": sess, "complete": False, "next_page": 1, "updated_through": None, "bills": {}}
+    fresh = {"session": sess, "complete": False, "next_page": 1, "updated_through": None, "bills": {}}
+    try:
+        store = json.loads(store_p.read_text()) if store_p.exists() else fresh
+    except ValueError:  # a store cut short (a full disk, an interrupted run) is read again from the first page
+        store, access["store_restarted"] = fresh, True
     started = now_utc()
     base = {"jurisdiction": jid, "session": sess, "include": ["sponsorships", "actions", "sources", "versions"], "per_page": OS_PER_PAGE, "sort": "updated_desc"}
     if store["complete"]:

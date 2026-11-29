@@ -1,0 +1,52 @@
+{
+ "schema_version": 1,
+ "state": "NJ",
+ "state_name": "New Jersey",
+ "checked_utc": "2026-11-29T17:36:42Z",
+ "check_date": "2026-11-29",
+ "verdict": "read",
+ "session": {
+  "name": "2026-2027 Regular Session",
+  "ends": null,
+  "basis": "LegiScan's status codes decide enactment, vetoes and failure."
+ },
+ "rule": {
+  "file": "bills/watch/housing_rule.yaml",
+  "sha256": "4c3050099a2c8373f4500e1b8f3c85b95a6ce50e445bc5ece483503ce989551b"
+ },
+ "access": {
+  "channel": "LegiScan API",
+  "reads": [
+   {
+    "url": "https://api.legiscan.com/?op=getMasterList&state=NJ",
+    "accessed_utc": "2026-11-29T17:36:42Z",
+    "verdict": "read",
+    "bytes": 6547334,
+    "sha256": "bdf0fa83573297ab126c99501f2dd48bdd2e06ef79222ac6f5e1780570e94320"
+   }
+  ],
+  "session": "2026-2027 Regular Session",
+  "earlier_channels": {
+   "recorded_refusal": "robots rules unreadable: https://lis.njleg.state.nj.us/robots.txt answers with a redirect (HTTP 302) to another host (njleg.state.nj.us), which is not followed, so the statutes gateway is not used",
+   "reads": [],
+   "open_states": {
+    "channel": "Open States API v3",
+    "reads": [
+     {
+      "url": "https://v3.openstates.org/jurisdictions/ocd-jurisdiction/country:us/state:nj/government?include=legislative_sessions",
+      "accessed_utc": "2026-11-29T17:36:42Z",
+      "verdict": "refused or error",
+      "reason": "HTTPError: HTTP Error 429: Too Many Requests"
+     }
+    ]
+   }
+  },
+  "source": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)"
+ },
+ "bills_in_record": 0,
+ "bills": [],
+ "encoded_checks": [],
+ "summary": "0 housing bills in New Jersey's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox).",
+ "last_read": "2026-11-29T17:36:42Z",
+ "source": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)"
+}
