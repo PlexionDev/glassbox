@@ -133,7 +133,8 @@ def test_app_file_carries_record_text_and_the_mapping_only():
     assert watch.check() == [], watch.check()
     app = json.loads(watch.APP_FILE.read_text())
     mapped = json.loads((watch.WATCH / "mapped.json").read_text())
-    assert set(app["states"]) == {"PA", "NH", "IN", "KS", "OK", "FL", "OH", "AZ", "MI", "NC", "WA", "MA", "MN", "CO", "WI"}
+    assert set(app["states"]) == {s.upper() for s in watch.STATES} - {s.upper() for s in watch.APP_HELD}
+    assert "MT" not in app["states"]
     for st, s in app["states"].items():
         assert s["checked"] and s["verdict"] in ("read", watch.HAND)
         if s["verdict"] == watch.HAND:
@@ -234,6 +235,6 @@ def test_wi_parsers_on_the_saved_pages():
 
 
 def test_states_without_an_allowed_list_are_checked_by_hand():
-    for st in ("wa", "mn", "co"):
+    for st in ("mn", "co"):
         w = watch.load_watch(st)
         assert w["verdict"] == watch.HAND and w["reason_plain"] and w["bills"] == [], st

@@ -1,0 +1,119 @@
+{
+ "schema_version": 1,
+ "state": "CA",
+ "state_name": "California",
+ "checked_utc": "2026-11-29T17:02:26Z",
+ "check_date": "2026-11-29",
+ "verdict": "read",
+ "session": {
+  "name": "2025-2026, Special Session 1",
+  "ends": "2024-12-02",
+  "basis": "Open States lists the session and its end date from the state's own records; the bills' own actions decide enactment and vetoes."
+ },
+ "rule": {
+  "file": "bills/watch/housing_rule.yaml",
+  "sha256": "4c3050099a2c8373f4500e1b8f3c85b95a6ce50e445bc5ece483503ce989551b"
+ },
+ "access": {
+  "channel": "Open States API v3",
+  "reads": [
+   {
+    "url": "https://v3.openstates.org/jurisdictions/ocd-jurisdiction/country:us/state:ca/government?include=legislative_sessions",
+    "accessed_utc": "2026-11-29T17:02:26Z",
+    "verdict": "read",
+    "bytes": 22425,
+    "sha256": "1da4aafb08a5e6395bd6e8880195bd19ab4c6ae032af50818112144d732fd6e1"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aca%2Fgovernment&session=20252026+Special+Session+1&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&updated_since=2026-11-28T04%3A09%3A32Z&page=1",
+    "accessed_utc": "2026-11-29T17:02:33Z",
+    "verdict": "refused or error",
+    "reason": "HTTPError: HTTP Error 400: Bad Request"
+   }
+  ],
+  "session": "20252026 Special Session 1",
+  "session_info": {
+   "identifier": "20252026 Special Session 1",
+   "name": "2025-2026, Special Session 1",
+   "start_date": "2024-12-02",
+   "end_date": "2024-12-02"
+  },
+  "progress": {
+   "complete": true,
+   "bills": 24,
+   "next_page": 1
+  },
+  "source": "Open States API v3 (openstates.org, a third party that gathers the records from the state's own site)"
+ },
+ "bills_in_record": 19,
+ "bills": [],
+ "encoded_checks": [],
+ "summary": "0 housing bills in California's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox); 0 new or changed since the last check.",
+ "last_read": "2026-11-29T17:02:26Z",
+ "source": "Open States API v3 (openstates.org, a third party that gathers the records from the state's own site)",
+ "cross_check": {
+  "source": "LegiScan (legiscan.com), data under CC BY 4.0",
+  "checked": "2026-11-29",
+  "verdict": "read",
+  "read": {
+   "url": "https://api.legiscan.com/?op=getMasterList&state=CA",
+   "accessed_utc": "2026-11-29T17:02:33Z",
+   "verdict": "read",
+   "bytes": 2575019,
+   "sha256": "e13cab49cd5eaece73108ee3fb31ef4ad1be156c0d1c18ff8ae48cdc859ecfc2"
+  },
+  "notes": [
+   "SB 1003: listed by LegiScan as a housing bill, not in the list shown",
+   "SB 1036: listed by LegiScan as a housing bill, not in the list shown",
+   "SB 1072: listed by LegiScan as a housing bill, not in the list shown",
+   "SB 1085: listed by LegiScan as a housing bill, not in the list shown",
+   "SB 1086: listed by LegiScan as a housing bill, not in the list shown",
+   "SB 1090: listed by LegiScan as a housing bill, not in the list shown",
+   "SB 1091: listed by LegiScan as a housing bill, not in the list shown",
+   "SB 1093: listed by LegiScan as a housing bill, not in the list shown",
+   "SB 1116: listed by LegiScan as a housing bill, not in the list shown",
+   "SB 1117: listed by LegiScan as a housing bill, not in the list shown",
+   "SB 1122: listed by LegiScan as a housing bill, not in the list shown",
+   "SB 1145: listed by LegiScan as a housing bill, not in the list shown",
+   "SB 1169: listed by LegiScan as a housing bill, not in the list shown",
+   "SB 1170: listed by LegiScan as a housing bill, not in the list shown",
+   "SB 1182: listed by LegiScan as a housing bill, not in the list shown",
+   "SB 1215: listed by LegiScan as a housing bill, not in the list shown",
+   "SB 1254: listed by LegiScan as a housing bill, not in the list shown",
+   "SB 1256: listed by LegiScan as a housing bill, not in the list shown",
+   "SB 130: listed by LegiScan as a housing bill, not in the list shown",
+   "SB 1344: listed by LegiScan as a housing bill, not in the list shown",
+   "SB 1361: listed by LegiScan as a housing bill, not in the list shown",
+   "SB 1367: listed by LegiScan as a housing bill, not in the list shown",
+   "SB 1383: listed by LegiScan as a housing bill, not in the list shown",
+   "SB 1388: listed by LegiScan as a housing bill, not in the list shown",
+   "SB 1415: listed by LegiScan as a housing bill, not in the list shown",
+   "SB 1423: listed by LegiScan as a housing bill, not in the list shown",
+   "SB 1426: listed by LegiScan as a housing bill, not in the list shown",
+   "SB 158: listed by LegiScan as a housing bill, not in the list shown",
+   "SB 179: listed by LegiScan as a housing bill, not in the list shown",
+   "SB 21: listed by LegiScan as a housing bill, not in the list shown",
+   "SB 222: listed by LegiScan as a housing bill, not in the list shown",
+   "SB 231: listed by LegiScan as a housing bill, not in the list shown",
+   "SB 233: listed by LegiScan as a housing bill, not in the list shown",
+   "SB 262: listed by LegiScan as a housing bill, not in the list shown",
+   "SB 273: listed by LegiScan as a housing bill, not in the list shown",
+   "SB 282: listed by LegiScan as a housing bill, not in the list shown",
+   "SB 299: listed by LegiScan as a housing bill, not in the list shown",
+   "SB 315: listed by LegiScan as a housing bill, not in the list shown",
+   "SB 328: listed by LegiScan as a housing bill, not in the list shown",
+   "SB 336: listed by LegiScan as a housing bill, not in the list shown",
+   "SB 340: listed by LegiScan as a housing bill, not in the list shown",
+   "SB 358: listed by LegiScan as a housing bill, not in the list shown",
+   "SB 380: listed by LegiScan as a housing bill, not in the list shown",
+   "SB 415: listed by LegiScan as a housing bill, not in the list shown",
+   "SB 417: listed by LegiScan as a housing bill, not in the list shown",
+   "SB 434: listed by LegiScan as a housing bill, not in the list shown",
+   "SB 457: listed by LegiScan as a housing bill, not in the list shown",
+   "SB 477: listed by LegiScan as a housing bill, not in the list shown",
+   "SB 484: listed by LegiScan as a housing bill, not in the list shown",
+   "SB 486: listed by LegiScan as a housing bill, not in the list shown"
+  ],
+  "notes_total": 91
+ }
+}

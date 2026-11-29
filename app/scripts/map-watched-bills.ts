@@ -9,7 +9,7 @@
  * Run:  node app/scripts/map-watched-bills.ts   (part of make bill-watch; no network)
  */
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { parse } from "yaml";
 import { mapBill } from "../lib/billMapper.ts";
@@ -29,7 +29,7 @@ const out: { about: string; mapper: { file: string; sha256: string }; bills: Rec
   mapper: { file: MAPPER, sha256: sha(readFileSync(join(ROOT, MAPPER))) },
   bills: {},
 };
-for (const st of ["pa", "nh", "in", "ks", "ok", "fl", "oh", "mi", "nc", "az", "wa", "ma", "mn", "co", "wi"]) {
+for (const st of readdirSync(join(ROOT, "bills", "watch")).filter((f) => /^[a-z]{2}\.json$/.test(f)).map((f) => f.slice(0, 2)).sort()) {
   const p = join(ROOT, "bills", "watch", `${st}.json`);
   if (!existsSync(p)) continue;
   const w = JSON.parse(readFileSync(p, "utf8")) as { state: string; bills: WatchBill[] };
