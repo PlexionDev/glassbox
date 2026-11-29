@@ -1,0 +1,131 @@
+{
+ "schema_version": 1,
+ "state": "NV",
+ "state_name": "Nevada",
+ "checked_utc": "2026-11-29T21:11:10Z",
+ "check_date": "2026-11-29",
+ "verdict": "read",
+ "session": {
+  "name": "84th Session (2027)",
+  "ends": "2027-05-31",
+  "basis": "The 84th Session convenes on February 1, 2027 (NELIS); the Nevada Constitution (art. 4, sec. 2) limits a regular session to 120 calendar days, so it ends by May 31, 2027. 'Approved by the Governor' or a chapter number in a bill's own history is enactment; 'Vetoed by the Governor' a veto."
+ },
+ "rule": {
+  "file": "bills/watch/housing_rule.yaml",
+  "sha256": "7e754e8293aecaeef5bb388cd41ef262392dbedd68a230dbf8f6c6dd8f341447",
+  "relevance_sha256": "a9d1fdc045eb5b2dd4ffed45f3e07c168fe2a04fdbb996a358538c895355b286"
+ },
+ "access": {
+  "robots": {
+   "host": "www.leg.state.nv.us",
+   "robots_url": "https://www.leg.state.nv.us/robots.txt",
+   "checked_utc": "2026-11-29T21:11:10Z",
+   "verdict": "robots read",
+   "root_allowed": true
+  },
+  "reads": [
+   {
+    "url": "https://www.leg.state.nv.us/App/NELIS/REL/84th2027/HomeBill/BillsTab?Page=1&Filters.DisplayTitles=True&Filters.PageSize=200",
+    "accessed_utc": "2026-11-29T21:11:10Z",
+    "verdict": "read",
+    "bytes": 217734,
+    "sha256": "329ab6e12880854083a25569959aa4f0bfaedba3ebc4a618bec026cfb1aebc95"
+   }
+  ]
+ },
+ "bills_in_record": 190,
+ "bills": [
+  {
+   "id": "ab58",
+   "number": "AB 58",
+   "title": "Revises provisions relating to residential contractors",
+   "plain_title": "AN ACT relating to contractors; changing the name of the Recovery Fund administered by the State Contractors' Board to the Residential Construction Recovery Fund; revising the content of certain written statements that a residential contractor is required to provide to certain persons with whom he or she contracts; and providing other matters properly relating thereto.",
+   "sponsor": null,
+   "chamber": "Assembly",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Prefiled. Referred to Committee on Commerce and Labor. To printer.",
+   "last_action_date": "2026-11-12",
+   "printers_numbers": [],
+   "official_url": "https://www.leg.state.nv.us/App/NELIS/REL/84th2027/Bill/13213/Overview",
+   "text_url": null,
+   "matched": [
+    "title: residential (?:construction|development|units?|building|zoning|parking|lots?)"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "ab72",
+   "number": "AB 72",
+   "title": "Revises provisions related to homelessness",
+   "plain_title": "AN ACT relating to homelessness; requiring the Housing Division of the Department of Business and Industry to request to serve as the collaborative applicant for certain Continuums of Care; making an appropriation; and providing other matters properly relating thereto.",
+   "sponsor": null,
+   "chamber": "Assembly",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Prefiled. Referred to Committee on Government Affairs. To printer.",
+   "last_action_date": "2026-11-17",
+   "printers_numbers": [],
+   "official_url": "https://www.leg.state.nv.us/App/NELIS/REL/84th2027/Bill/13243/Overview",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "ab80",
+   "number": "AB 80",
+   "title": "Revises provisions relating to housing",
+   "plain_title": "AN ACT relating to housing; creating the position of Housing Preservation Coordinator within the Housing Division of the Department of Business and Industry; revising provisions related to certain affordability restrictions on low-income residential housing; revising provisions governing eligibility for certain housing assistance; revising provisions related to the statewide low-income housing database maintained by the Division; and providing other matters properly relating thereto.",
+   "sponsor": null,
+   "chamber": "Assembly",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Prefiled. Referred to Committee on Government Affairs. To printer.",
+   "last_action_date": "2026-11-18",
+   "printers_numbers": [],
+   "official_url": "https://www.leg.state.nv.us/App/NELIS/REL/84th2027/Bill/13254/Overview",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "ab89",
+   "number": "AB 89",
+   "title": "Makes an appropriation to the Nevada State Infrastructure Bank Fund for certain projects relating to affordable housing",
+   "plain_title": "AN ACT making an appropriation to the Nevada State Infrastructure Bank Fund for certain projects relating to affordable housing; and providing other matters properly relating thereto.",
+   "sponsor": null,
+   "chamber": "Assembly",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Prefiled. Referred to Committee on Ways and Means. To printer.",
+   "last_action_date": "2026-11-18",
+   "printers_numbers": [],
+   "official_url": "https://www.leg.state.nv.us/App/NELIS/REL/84th2027/Bill/13271/Overview",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  }
+ ],
+ "encoded_checks": [],
+ "summary": "4 housing bills in Nevada's current record under the written rule; 4 with no final action recorded (4 not reviewed by Glassbox).",
+ "last_read": "2026-11-29T21:11:10Z",
+ "source": "official"
+}

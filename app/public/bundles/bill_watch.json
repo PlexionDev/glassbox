@@ -42165,6 +42165,93 @@
    ],
    "encoded": [],
    "ended_count": 6
+  },
+  "NV": {
+   "name": "Nevada",
+   "checked": "2026-11-29",
+   "verdict": "read",
+   "reason": null,
+   "source": "official",
+   "cross_check": null,
+   "session": "84th Session (2027)",
+   "summary": "4 housing bills in Nevada's current record under the written rule; 4 with no final action recorded (4 not reviewed by Glassbox).",
+   "new_bills": [
+    {
+     "number": "AB 58",
+     "title": "Revises provisions relating to residential contractors",
+     "plain_title": "AN ACT relating to contractors; changing the name of the Recovery Fund administered by the State Contractors' Board to the Residential Construction Recovery Fund; revising the content of certain written statements that a residential contractor is required to provide to certain persons with whom he or she contracts; and providing other matters properly relating thereto.",
+     "sponsor": null,
+     "chamber": "Assembly",
+     "status": "In the legislature",
+     "last_action": "Prefiled. Referred to Committee on Commerce and Labor. To printer.",
+     "last_action_date": "2026-11-12",
+     "official_url": "https://www.leg.state.nv.us/App/NELIS/REL/84th2027/Bill/13213/Overview",
+     "change": "first check",
+     "text_url": null,
+     "text": "none",
+     "mapping": null
+    },
+    {
+     "number": "AB 72",
+     "title": "Revises provisions related to homelessness",
+     "plain_title": "AN ACT relating to homelessness; requiring the Housing Division of the Department of Business and Industry to request to serve as the collaborative applicant for certain Continuums of Care; making an appropriation; and providing other matters properly relating thereto.",
+     "sponsor": null,
+     "chamber": "Assembly",
+     "status": "In the legislature",
+     "last_action": "Prefiled. Referred to Committee on Government Affairs. To printer.",
+     "last_action_date": "2026-11-17",
+     "official_url": "https://www.leg.state.nv.us/App/NELIS/REL/84th2027/Bill/13243/Overview",
+     "change": "first check",
+     "text_url": null,
+     "text": "none",
+     "mapping": null
+    },
+    {
+     "number": "AB 80",
+     "title": "Revises provisions relating to housing",
+     "plain_title": "AN ACT relating to housing; creating the position of Housing Preservation Coordinator within the Housing Division of the Department of Business and Industry; revising provisions related to certain affordability restrictions on low-income residential housing; revising provisions governing eligibility for certain housing assistance; revising provisions related to the statewide low-income housing database maintained by the Division; and providing other matters properly relating thereto.",
+     "sponsor": null,
+     "chamber": "Assembly",
+     "status": "In the legislature",
+     "last_action": "Prefiled. Referred to Committee on Government Affairs. To printer.",
+     "last_action_date": "2026-11-18",
+     "official_url": "https://www.leg.state.nv.us/App/NELIS/REL/84th2027/Bill/13254/Overview",
+     "change": "first check",
+     "text_url": null,
+     "text": "none",
+     "mapping": null
+    },
+    {
+     "number": "AB 89",
+     "title": "Makes an appropriation to the Nevada State Infrastructure Bank Fund for certain projects relating to affordable housing",
+     "plain_title": "AN ACT making an appropriation to the Nevada State Infrastructure Bank Fund for certain projects relating to affordable housing; and providing other matters properly relating thereto.",
+     "sponsor": null,
+     "chamber": "Assembly",
+     "status": "In the legislature",
+     "last_action": "Prefiled. Referred to Committee on Ways and Means. To printer.",
+     "last_action_date": "2026-11-18",
+     "official_url": "https://www.leg.state.nv.us/App/NELIS/REL/84th2027/Bill/13271/Overview",
+     "change": "first check",
+     "text_url": null,
+     "text": "none",
+     "mapping": null
+    }
+   ],
+   "encoded": [],
+   "ended_count": 0
+  },
+  "LA": {
+   "name": "Louisiana",
+   "checked": "2026-11-29",
+   "verdict": "read",
+   "reason": null,
+   "source": "official",
+   "cross_check": null,
+   "session": "2026 Regular Session",
+   "summary": "24 housing bills in Louisiana's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox).",
+   "new_bills": [],
+   "encoded": [],
+   "ended_count": 24
   }
  }
 }
