@@ -1,0 +1,18 @@
+{
+ "schema_version": 1,
+ "state": "VA",
+ "state_name": "Virginia",
+ "checked_utc": "2026-11-29T18:26:47Z",
+ "check_date": "2026-11-29",
+ "verdict": "checked by hand",
+ "reason": "lis.virginia.gov answers its robots rules with an HTML page, and its document store's robots file answers HTTP 400 (checked 2026-11-29)",
+ "reason_plain": "the state's own legislature site refuses the project's access rules, and no Open States key was available for this run",
+ "access": {
+  "recorded_refusal": "lis.virginia.gov answers its robots rules with an HTML page, and its document store's robots file answers HTTP 400 (checked 2026-11-29)",
+  "reads": []
+ },
+ "bills": [],
+ "encoded_checks": [],
+ "last_read": null,
+ "summary": "Virginia's official legislative record was not read: the state's own legislature site refuses the project's access rules, and no Open States key was available for this run. Its bills are checked by hand; none is listed or guessed."
+}

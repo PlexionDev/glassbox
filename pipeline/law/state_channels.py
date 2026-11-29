@@ -31,10 +31,15 @@ BUILT = {
     "MA": "malegislature.gov Public API (document list, then each listed bill's record and history)",
     "WI": "docs.legis.wisconsin.gov Assembly and Senate bill lists, then each listed bill's history page",
     "FL": "flsenate.gov bill list for the 2027 session (one Retry-After of up to 300 s honoured, then 10 s between reads)",
+    "OR": "api.oregonlegislature.gov OData service (Measures, then each listed bill's history actions)",
+    "IA": "www.legis.iowa.gov all-bills list for the 91st General Assembly, then each listed bill's history",
 }
 # Batch 1 (2026-11-27): bill hosts checked through the guard, not the statute hosts
 BATCH_RESULTS = {
     "OH": ("refused", "www.legislature.ohio.gov: the guard cannot verify its certificate (tried again 2026-11-27, still 'unable to get local issuer certificate'), so robots and terms were not read"),
+    "AR": ("refused", "www.arkleg.state.ar.us: robots disallow ChatGPT agents, so the guard's AI-agent rule refuses every bill path (checked 2026-11-29)"),
+    "NM": ("refused", "www.nmlegis.gov and nmlegis.gov did not resolve or answer on 2026-11-29 (robots unavailable; not final, asked again on a later survey)"),
+    "VA": ("refused", "lis.virginia.gov answers its robots rules with an HTML page, and its document store's robots file answers HTTP 400 (checked 2026-11-29)"),
     "WA": ("refused", "app.leg.wa.gov and wslwebservices.leg.wa.gov, which hold bill status, disallow every path in their robots rules"),
     "MN": ("not established", "www.revisor.mn.gov's bill list names bills only by number and its status search is disallowed by robots; titles need every bill page read; no adapter yet"),
     "CO": ("not established", "leg.colorado.gov: the 2026 session's bills are all final and no 2027 list is published yet; no adapter yet"),

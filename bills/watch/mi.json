@@ -12,7 +12,9 @@
  },
  "rule": {
   "file": "bills/watch/housing_rule.yaml",
-  "sha256": "4c3050099a2c8373f4500e1b8f3c85b95a6ce50e445bc5ece483503ce989551b"
+  "sha256": "4c3050099a2c8373f4500e1b8f3c85b95a6ce50e445bc5ece483503ce989551b",
+  "relevance_sha256": "98fea957eac187fd2f9d6bc78e02a2726acb307b1d5333f26bc9337d38c1d7a3",
+  "restamped": "listing terms and subjects unchanged from the rule file 4c3050099a2c this file was made under"
  },
  "access": {
   "robots": {
