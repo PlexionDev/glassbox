@@ -433,3 +433,60 @@ def test_robots_reads_and_downloads_verify_tls_against_the_same_bundle(monkeypat
     assert https and https[0]._context is ctx and ctx.verify_mode == ssl.CERT_REQUIRED
     monkeypatch.setattr(urllib.request, "build_opener", real)
     assert any(isinstance(h, urllib.request.HTTPSHandler) for h in real(*http._https_handlers()).handlers)
+
+
+# ---------------------------------------------------------------- D-444 narrow rule (Paul, 2026-11-30)
+_R = A.NARROW_FILES["hcd_apr_table_a2"]
+_FILE = f"https://{_R['file_host']}{_R['file_path']}?X-Amz-Signature=abc"
+_PAGE = '<a href="' + _R["download_url"] + '">tablea2.csv</a> {"id":"' + _R["resource_id"] + '","last_modified":"2026-11-27T17:04:59"}'
+
+
+@pytest.fixture()
+def _narrow(monkeypatch, tmp_path):
+    """The linking page and the download URL pass robots; the storage host's robots file cannot be read (HTTP 400)."""
+    def robots(u):
+        if A.NARROW_FILES["hcd_apr_table_a2"]["file_host"] in u:
+            raise A.AccessRefused(f"{u}: robots unreadable (HTTP 400)")
+        return ""
+    monkeypatch.setattr(A, "_robots_text", robots)
+    monkeypatch.setattr(A, "_GATED", {"data.ca.gov": "test basis", "publish.data.ca.gov": "test basis"})
+    monkeypatch.setattr(A, "NARROW_LEDGER", tmp_path / "ledger.json")
+    yield
+    A.narrow_close("hcd_apr_table_a2")
+
+
+def test_narrow_rule_allows_only_its_file_reached_by_its_redirect_after_the_linking_page(_narrow):
+    with pytest.raises(A.AccessRefused):
+        A.check(_FILE)  # before the linking page is read (no terms basis of its own, robots unreadable)
+    assert A.narrow_open("hcd_apr_table_a2", fetch_page=lambda u: _PAGE) == "2026-11-27T17:04:59"
+    with pytest.raises(A.AccessRefused):
+        A.check(_FILE)  # not reached by the download URL's redirect
+    with A.redirect_from(_R["download_url"]):
+        assert A.check(_FILE).startswith("narrow rule hcd_apr_table_a2")
+        for other in (f"https://{_R['file_host']}/ckan-cdt-prod/ckan-cdt-prod/resources/other/tablea.csv",
+                      f"https://{_R['file_host']}/",
+                      f"https://other.r2.cloudflarestorage.com{_R['file_path']}",
+                      f"http://{_R['file_host']}{_R['file_path']}"):
+            with pytest.raises(A.AccessRefused):
+                A.check(other)
+    with A.redirect_from("https://publish.data.ca.gov/dataset/x/resource/y/download/tablea.csv"), pytest.raises(A.AccessRefused):
+        A.check(_FILE)  # a redirect from any other download URL
+    A.narrow_close("hcd_apr_table_a2")
+    with A.redirect_from(_R["download_url"]), pytest.raises(A.AccessRefused):
+        A.check(_FILE)  # the rule ends with its block
+
+
+def test_narrow_rule_keeps_a_refusal_on_the_linking_page_final(_narrow, monkeypatch):
+    monkeypatch.setattr(A, "_robots_text", lambda u: "User-agent: *\nDisallow: /dataset/\n")
+    with pytest.raises(A.AccessRefused, match="disallowed by"):
+        A.narrow_open("hcd_apr_table_a2", fetch_page=lambda u: _PAGE)
+    with A.redirect_from(_R["download_url"]), pytest.raises(A.AccessRefused):
+        A.check(_FILE)
+
+
+def test_narrow_rule_needs_the_link_and_allows_one_fetch_per_release(_narrow):
+    with pytest.raises(A.AccessRefused, match="not linked"):
+        A.narrow_open("hcd_apr_table_a2", fetch_page=lambda u: "<html>no link</html>")
+    A.NARROW_LEDGER.write_text('{"fetches": [{"rule": "hcd_apr_table_a2", "release": "2026-11-27T17:04:59"}]}')
+    with pytest.raises(A.AccessRefused, match="fetched once already"):
+        A.narrow_open("hcd_apr_table_a2", fetch_page=lambda u: _PAGE)

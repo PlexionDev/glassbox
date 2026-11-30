@@ -1,0 +1,443 @@
+{
+ "schema_version": 1,
+ "state": "DE",
+ "as_of": "2026-11-26",
+ "source": "Open States people repository (CC0 1.0), github.com/openstates/people",
+ "fields": "name, chamber, district; our district id where a district bundle exists; the member's page on an official site",
+ "members": [
+  {
+   "name": "Nnamdi Chukwuocha",
+   "chamber": "house",
+   "district": "1",
+   "district_id": null,
+   "official_page": "https://housedems.delaware.gov/members/house-district-1/"
+  },
+  {
+   "name": "Stephanie Bolden",
+   "chamber": "house",
+   "district": "2",
+   "district_id": null,
+   "official_page": "https://housedems.delaware.gov/members/house-district-2/"
+  },
+  {
+   "name": "Josue Ortega",
+   "chamber": "house",
+   "district": "3",
+   "district_id": null,
+   "official_page": "https://housedems.delaware.gov/members/house-district-3/"
+  },
+  {
+   "name": "Jeff Hilovsky",
+   "chamber": "house",
+   "district": "4",
+   "district_id": null,
+   "official_page": "https://housegop.delaware.gov/members/house-district-4/"
+  },
+  {
+   "name": "Kendra Johnson",
+   "chamber": "house",
+   "district": "5",
+   "district_id": null,
+   "official_page": "https://housedems.delaware.gov/members/house-district-5/"
+  },
+  {
+   "name": "Debra Heffernan",
+   "chamber": "house",
+   "district": "6",
+   "district_id": null,
+   "official_page": "https://housedems.delaware.gov/members/house-district-6/"
+  },
+  {
+   "name": "Larry Lambert",
+   "chamber": "house",
+   "district": "7",
+   "district_id": null,
+   "official_page": "https://housedems.delaware.gov/members/house-district-7/"
+  },
+  {
+   "name": "Rae Moore",
+   "chamber": "house",
+   "district": "8",
+   "district_id": null,
+   "official_page": "https://housedems.delaware.gov/members/house-district-8/"
+  },
+  {
+   "name": "Kevin Hensley",
+   "chamber": "house",
+   "district": "9",
+   "district_id": null,
+   "official_page": "https://housegop.delaware.gov/members/house-district-9/"
+  },
+  {
+   "name": "Melanie Ross Levin",
+   "chamber": "house",
+   "district": "10",
+   "district_id": null,
+   "official_page": "https://housedems.delaware.gov/members/house-district-10/"
+  },
+  {
+   "name": "Jeff Spiegelman",
+   "chamber": "house",
+   "district": "11",
+   "district_id": null,
+   "official_page": "https://housegop.delaware.gov/members/house-district-11/"
+  },
+  {
+   "name": "Krista Griffith",
+   "chamber": "house",
+   "district": "12",
+   "district_id": null,
+   "official_page": "https://housedems.delaware.gov/members/house-district-12/"
+  },
+  {
+   "name": "DeShanna Neal",
+   "chamber": "house",
+   "district": "13",
+   "district_id": null,
+   "official_page": "https://housedems.delaware.gov/members/house-district-13/"
+  },
+  {
+   "name": "Claire Snyder-Hall",
+   "chamber": "house",
+   "district": "14",
+   "district_id": null,
+   "official_page": "https://housedems.delaware.gov/members/house-district-14/"
+  },
+  {
+   "name": "Kam Smith",
+   "chamber": "house",
+   "district": "15",
+   "district_id": null,
+   "official_page": "https://housedems.delaware.gov/members/house-district-15/"
+  },
+  {
+   "name": "Frank Cooke",
+   "chamber": "house",
+   "district": "16",
+   "district_id": null,
+   "official_page": "https://housedems.delaware.gov/members/house-district-16/"
+  },
+  {
+   "name": "Melissa Minor-Brown",
+   "chamber": "house",
+   "district": "17",
+   "district_id": null,
+   "official_page": "https://housedems.delaware.gov/members/house-district-17/"
+  },
+  {
+   "name": "Sophie Phillips",
+   "chamber": "house",
+   "district": "18",
+   "district_id": null,
+   "official_page": "https://housedems.delaware.gov/members/house-district-18/"
+  },
+  {
+   "name": "Kim Williams",
+   "chamber": "house",
+   "district": "19",
+   "district_id": null,
+   "official_page": "https://housedems.delaware.gov/members/house-district-19/"
+  },
+  {
+   "name": "Alonna Berry",
+   "chamber": "house",
+   "district": "20",
+   "district_id": null,
+   "official_page": "https://housedems.delaware.gov/members/house-district-20/"
+  },
+  {
+   "name": "Frank Burns",
+   "chamber": "house",
+   "district": "21",
+   "district_id": null,
+   "official_page": "https://housedems.delaware.gov/members/house-district-21/"
+  },
+  {
+   "name": "Mike Smith",
+   "chamber": "house",
+   "district": "22",
+   "district_id": null,
+   "official_page": "https://housegop.delaware.gov/members/house-district-22/"
+  },
+  {
+   "name": "Mara Gorman",
+   "chamber": "house",
+   "district": "23",
+   "district_id": null,
+   "official_page": "https://housedems.delaware.gov/members/house-district-23/"
+  },
+  {
+   "name": "Ed Osienski",
+   "chamber": "house",
+   "district": "24",
+   "district_id": null,
+   "official_page": "https://housedems.delaware.gov/members/house-district-24/"
+  },
+  {
+   "name": "Cyndie Romer",
+   "chamber": "house",
+   "district": "25",
+   "district_id": null,
+   "official_page": "https://housedems.delaware.gov/members/house-district-25/"
+  },
+  {
+   "name": "Madinah Wilson-Anton",
+   "chamber": "house",
+   "district": "26",
+   "district_id": null,
+   "official_page": "https://housedems.delaware.gov/members/house-district-26/"
+  },
+  {
+   "name": "Eric Morrison",
+   "chamber": "house",
+   "district": "27",
+   "district_id": null,
+   "official_page": "https://housedems.delaware.gov/members/house-district-27/"
+  },
+  {
+   "name": "Bill Carson",
+   "chamber": "house",
+   "district": "28",
+   "district_id": null,
+   "official_page": "https://housedems.delaware.gov/members/house-district-28/"
+  },
+  {
+   "name": "Bill Bush",
+   "chamber": "house",
+   "district": "29",
+   "district_id": null,
+   "official_page": "https://housedems.delaware.gov/members/house-district-29/"
+  },
+  {
+   "name": "Shannon Morris",
+   "chamber": "house",
+   "district": "30",
+   "district_id": null,
+   "official_page": "https://housegop.delaware.gov/members/house-district-30/"
+  },
+  {
+   "name": "Sean Lynn",
+   "chamber": "house",
+   "district": "31",
+   "district_id": null,
+   "official_page": "https://housedems.delaware.gov/members/house-district-31/"
+  },
+  {
+   "name": "Kerri Harris",
+   "chamber": "house",
+   "district": "32",
+   "district_id": null,
+   "official_page": "https://housedems.delaware.gov/members/house-district-32/"
+  },
+  {
+   "name": "Charles Postles",
+   "chamber": "house",
+   "district": "33",
+   "district_id": null,
+   "official_page": "https://housegop.delaware.gov/members/house-district-33/"
+  },
+  {
+   "name": "Lyndon Yearick",
+   "chamber": "house",
+   "district": "34",
+   "district_id": null,
+   "official_page": "https://housegop.delaware.gov/members/house-district-34/"
+  },
+  {
+   "name": "Jesse Vanderwende",
+   "chamber": "house",
+   "district": "35",
+   "district_id": null,
+   "official_page": "https://housegop.delaware.gov/members/house-district-35/"
+  },
+  {
+   "name": "Bryan Shupe",
+   "chamber": "house",
+   "district": "36",
+   "district_id": null,
+   "official_page": "https://housegop.delaware.gov/members/house-district-36/"
+  },
+  {
+   "name": "Valerie Giltner",
+   "chamber": "house",
+   "district": "37",
+   "district_id": null,
+   "official_page": "https://housegop.delaware.gov/members/house-district-37/"
+  },
+  {
+   "name": "Ron Gray",
+   "chamber": "house",
+   "district": "38",
+   "district_id": null,
+   "official_page": "https://housegop.delaware.gov/members/house-district-38/"
+  },
+  {
+   "name": "Danny Short",
+   "chamber": "house",
+   "district": "39",
+   "district_id": null,
+   "official_page": "https://housegop.delaware.gov/members/house-district-39/"
+  },
+  {
+   "name": "Tim Dukes",
+   "chamber": "house",
+   "district": "40",
+   "district_id": null,
+   "official_page": "https://housegop.delaware.gov/members/house-district-40/"
+  },
+  {
+   "name": "Rich Collins",
+   "chamber": "house",
+   "district": "41",
+   "district_id": null,
+   "official_page": "https://housegop.delaware.gov/members/house-district-41/"
+  },
+  {
+   "name": "Dan Cruce",
+   "chamber": "senate",
+   "district": "1",
+   "district_id": null,
+   "official_page": "https://senatedems.delaware.gov/members/senate-district-1/"
+  },
+  {
+   "name": "Darius Brown",
+   "chamber": "senate",
+   "district": "2",
+   "district_id": null,
+   "official_page": "https://legis.delaware.gov/AssemblyMember/150/Brown"
+  },
+  {
+   "name": "Tizzy Lockman",
+   "chamber": "senate",
+   "district": "3",
+   "district_id": null,
+   "official_page": "https://legis.delaware.gov/AssemblyMember/150/Lockman"
+  },
+  {
+   "name": "Laura Sturgeon",
+   "chamber": "senate",
+   "district": "4",
+   "district_id": null,
+   "official_page": "https://legis.delaware.gov/AssemblyMember/150/Sturgeon"
+  },
+  {
+   "name": "Ray Seigfried",
+   "chamber": "senate",
+   "district": "5",
+   "district_id": null,
+   "official_page": "https://senatedems.delaware.gov/members/senate-district-5/"
+  },
+  {
+   "name": "Russ Huxtable",
+   "chamber": "senate",
+   "district": "6",
+   "district_id": null,
+   "official_page": "https://legis.delaware.gov/AssemblyMember/152/Huxtable"
+  },
+  {
+   "name": "Spiros Mantzavinos",
+   "chamber": "senate",
+   "district": "7",
+   "district_id": null,
+   "official_page": "https://legis.delaware.gov/AssemblyMember/151/Mantzavinos"
+  },
+  {
+   "name": "Dave Sokola",
+   "chamber": "senate",
+   "district": "8",
+   "district_id": null,
+   "official_page": "https://legis.delaware.gov/AssemblyMember/150/Sokola"
+  },
+  {
+   "name": "Jack Walsh",
+   "chamber": "senate",
+   "district": "9",
+   "district_id": null,
+   "official_page": "https://legis.delaware.gov/AssemblyMember/150/Walsh"
+  },
+  {
+   "name": "Stephanie Hansen",
+   "chamber": "senate",
+   "district": "10",
+   "district_id": null,
+   "official_page": "https://legis.delaware.gov/AssemblyMember/150/Hansen"
+  },
+  {
+   "name": "Bryan Townsend",
+   "chamber": "senate",
+   "district": "11",
+   "district_id": null,
+   "official_page": "https://legis.delaware.gov/AssemblyMember/150/Townsend"
+  },
+  {
+   "name": "Nicole Poore",
+   "chamber": "senate",
+   "district": "12",
+   "district_id": null,
+   "official_page": "https://legis.delaware.gov/AssemblyMember/150/Poore"
+  },
+  {
+   "name": "Marie Pinkney",
+   "chamber": "senate",
+   "district": "13",
+   "district_id": null,
+   "official_page": "https://legis.delaware.gov/AssemblyMember/151/Pinkney"
+  },
+  {
+   "name": "Kyra Hoffner",
+   "chamber": "senate",
+   "district": "14",
+   "district_id": null,
+   "official_page": "https://legis.delaware.gov/AssemblyMember/152/Hoffner"
+  },
+  {
+   "name": "Dave Lawson",
+   "chamber": "senate",
+   "district": "15",
+   "district_id": null,
+   "official_page": "https://legis.delaware.gov/AssemblyMember/150/Lawson"
+  },
+  {
+   "name": "Eric Buckson",
+   "chamber": "senate",
+   "district": "16",
+   "district_id": null,
+   "official_page": "https://legis.delaware.gov/AssemblyMember/152/Buckson"
+  },
+  {
+   "name": "Trey Paradee",
+   "chamber": "senate",
+   "district": "17",
+   "district_id": null,
+   "official_page": "https://legis.delaware.gov/AssemblyMember/150/Paradee"
+  },
+  {
+   "name": "Dave Wilson",
+   "chamber": "senate",
+   "district": "18",
+   "district_id": null,
+   "official_page": "https://legis.delaware.gov/AssemblyMember/150/Wilson"
+  },
+  {
+   "name": "Brian Pettyjohn",
+   "chamber": "senate",
+   "district": "19",
+   "district_id": null,
+   "official_page": "https://legis.delaware.gov/AssemblyMember/150/Pettyjohn"
+  },
+  {
+   "name": "Gerald Hocker",
+   "chamber": "senate",
+   "district": "20",
+   "district_id": null,
+   "official_page": "https://legis.delaware.gov/AssemblyMember/150/Hocker"
+  },
+  {
+   "name": "Bryant Richardson",
+   "chamber": "senate",
+   "district": "21",
+   "district_id": null,
+   "official_page": "https://legis.delaware.gov/AssemblyMember/151/Richardson"
+  }
+ ]
+}

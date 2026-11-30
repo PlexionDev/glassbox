@@ -1,0 +1,33 @@
+{
+ "schema_version": 1,
+ "state": "NE",
+ "state_name": "Nebraska",
+ "checked_utc": "2026-11-30T02:49:06Z",
+ "check_date": "2026-11-30",
+ "verdict": "checked by hand",
+ "reason": "Nebraska's own site publishes no list of all bills (search forms only); asked again on the next run",
+ "reason_plain": "Nebraska's own legislature site publishes no list of all bills (it is asked again on every run), and no Open States key was available for this run",
+ "access": {
+  "robots": {
+   "host": "nebraskalegislature.gov",
+   "robots_url": "https://nebraskalegislature.gov/robots.txt",
+   "checked_utc": "2026-11-30T02:49:10Z",
+   "verdict": "robots read",
+   "root_allowed": true
+  },
+  "official_retry": [
+   {
+    "url": "https://nebraskalegislature.gov/bills/",
+    "accessed_utc": "2026-11-30T02:49:06Z",
+    "verdict": "read",
+    "bytes": 80801,
+    "sha256": "abd49cdd5eb1f4f40b43def596fa8a5bb616a8bbcabf613bc9e8063503ea2bcc"
+   }
+  ],
+  "reads": []
+ },
+ "bills": [],
+ "encoded_checks": [],
+ "last_read": null,
+ "summary": "Nebraska's official legislative record was not read: Nebraska's own legislature site publishes no list of all bills (it is asked again on every run), and no Open States key was available for this run. Its bills are checked by hand; none is listed or guessed."
+}

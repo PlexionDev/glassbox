@@ -91,6 +91,47 @@
    "text_sha256": "12a3d05848c62c9290a7846934666a8a0c3c7eaa6a8cae42181e721886143889"
   },
   {
+   "host": "geo.dot.gov",
+   "url": "https://geo.dot.gov/",
+   "read_at": "2026-11-27T22:36:22+00:00",
+   "verdict": "read",
+   "bytes": 703,
+   "sha256": "557b5e9015b4963a130c7039e077b3ec0306d401b6ee13d631721d5d969d2917",
+   "text_sha256": "02c1791148fddc196125db29cdd39f9ad78dba1e8ed5998560da96c4767eb1d6"
+  },
+  {
+   "host": "geo.dot.gov",
+   "url": "https://www.transportation.gov/disclaimer",
+   "read_at": "2026-11-27T22:38:25+00:00",
+   "verdict": "refused",
+   "why": "https://www.transportation.gov/robots.txt: robots unreadable (HTTP 403)"
+  },
+  {
+   "host": "geo.dot.gov",
+   "url": "https://www.transportation.gov/web-policies",
+   "read_at": "2026-11-27T22:38:25+00:00",
+   "verdict": "refused",
+   "why": "https://www.transportation.gov/robots.txt: robots unreadable (HTTP 403)"
+  },
+  {
+   "host": "geo.dot.gov",
+   "url": "https://www.usa.gov/government-copyright",
+   "read_at": "2026-11-27T22:38:38+00:00",
+   "verdict": "read",
+   "bytes": 40560,
+   "sha256": "403641f7256f0a9b93e6818b8e189a294d1518a50b5b29e32dbeb024be002c5a",
+   "text_sha256": "74316602f67e4a1e97a66bb15fcad7ddaeda693cfe3de3eff4ddcdf30cfd7903"
+  },
+  {
+   "host": "geo.dot.gov",
+   "url": "https://www.usa.gov/government-works",
+   "read_at": "2026-11-27T22:38:31+00:00",
+   "verdict": "read",
+   "bytes": 521,
+   "sha256": "b5128fd8bd0fbcb642b2cc21647a3352bfeea66030abe6221084b41db2cc1c71",
+   "text_sha256": "d305612cc311b08d508739039fd6b6b4a1bc77014aea38c3cca78090146e6e6a"
+  },
+  {
    "host": "gov.georgia.gov",
    "url": "https://georgia.gov/privacysecurity",
    "read_at": "2026-11-27T06:17:11+00:00",
@@ -240,6 +281,15 @@
    "bytes": 51153,
    "sha256": "318f10a7b1782d0a38afb3ff771d45c5f58c0c4f851632c763885bc8dd61f05c",
    "text_sha256": "904a2d23d3b4f5ffd3eb42934700cbc7c24813a6564b8d2a3de8de7bc05cf881"
+  },
+  {
+   "host": "www.hcd.ca.gov",
+   "url": "https://www.hcd.ca.gov/planning-and-community-development/annual-progress-reports",
+   "read_at": "2026-11-27T22:38:17+00:00",
+   "verdict": "read",
+   "bytes": 112010,
+   "sha256": "1d99309e03e417b6a07b595f3f98f26a682955588ea9bd40ef8d670dae2a984b",
+   "text_sha256": "99067a1abbe5e3c89af98008a9ebe40e526494c090e9ab8a47029ff929822116"
   },
   {
    "host": "www.kslegislature.gov",

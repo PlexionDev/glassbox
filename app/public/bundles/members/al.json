@@ -1,0 +1,989 @@
+{
+ "schema_version": 1,
+ "state": "AL",
+ "as_of": "2026-11-26",
+ "source": "Open States people repository (CC0 1.0), github.com/openstates/people",
+ "fields": "name, chamber, district; our district id where a district bundle exists; the member's page on an official site",
+ "members": [
+  {
+   "name": "Phillip Pettus",
+   "chamber": "house",
+   "district": "1",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Ben Harrison",
+   "chamber": "house",
+   "district": "2",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Bubba Underwood",
+   "chamber": "house",
+   "district": "3",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Parker Moore",
+   "chamber": "house",
+   "district": "4",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Danny Crawford",
+   "chamber": "house",
+   "district": "5",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Andy Whitt",
+   "chamber": "house",
+   "district": "6",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Ernie Yarbrough",
+   "chamber": "house",
+   "district": "7",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Terri Collins",
+   "chamber": "house",
+   "district": "8",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Scott Stadthagen",
+   "chamber": "house",
+   "district": "9",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Marilyn Lands",
+   "chamber": "house",
+   "district": "10",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members?tab=1&search=lands"
+  },
+  {
+   "name": "Heath Allbright",
+   "chamber": "house",
+   "district": "11",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members?tab=1&search=Allbright"
+  },
+  {
+   "name": "Cindy Myrex",
+   "chamber": "house",
+   "district": "12",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members?tab=1&search=myrex"
+  },
+  {
+   "name": "Greg Barnes",
+   "chamber": "house",
+   "district": "13",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members?tab=1&search=barnes"
+  },
+  {
+   "name": "Tim Wadsworth",
+   "chamber": "house",
+   "district": "14",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Leigh Hulsey",
+   "chamber": "house",
+   "district": "15",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Bryan Brinyark",
+   "chamber": "house",
+   "district": "16",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members?tab=1&search=brinyark"
+  },
+  {
+   "name": "Tracy Estes",
+   "chamber": "house",
+   "district": "17",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Jamie Kiel",
+   "chamber": "house",
+   "district": "18",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Laura Hall",
+   "chamber": "house",
+   "district": "19",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "James Lomax",
+   "chamber": "house",
+   "district": "20",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Rex Reynolds",
+   "chamber": "house",
+   "district": "21",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Ritchie Whorton",
+   "chamber": "house",
+   "district": "22",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Mike Kirkland",
+   "chamber": "house",
+   "district": "23",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Nathaniel Ledbetter",
+   "chamber": "house",
+   "district": "24",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Phillip Rigsby",
+   "chamber": "house",
+   "district": "25",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Brock Colvin",
+   "chamber": "house",
+   "district": "26",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Jeana Ross",
+   "chamber": "house",
+   "district": "27",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members?tab=1&search=Ross"
+  },
+  {
+   "name": "Mack Butler",
+   "chamber": "house",
+   "district": "28",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Mark Gidley",
+   "chamber": "house",
+   "district": "29",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Craig Lipscomb",
+   "chamber": "house",
+   "district": "30",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Troy Stubbs",
+   "chamber": "house",
+   "district": "31",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Barbara Boyd",
+   "chamber": "house",
+   "district": "32",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Ben Robbins",
+   "chamber": "house",
+   "district": "33",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "David Standridge",
+   "chamber": "house",
+   "district": "34",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Steve Hurst",
+   "chamber": "house",
+   "district": "35",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Randy Wood",
+   "chamber": "house",
+   "district": "36",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Bob Fincher",
+   "chamber": "house",
+   "district": "37",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Kristin Nelson",
+   "chamber": "house",
+   "district": "38",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members?tab=1&search=nelson"
+  },
+  {
+   "name": "Ginny Shaver",
+   "chamber": "house",
+   "district": "39",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Chad Robertson",
+   "chamber": "house",
+   "district": "40",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Corley Ellis",
+   "chamber": "house",
+   "district": "41",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Van Smith",
+   "chamber": "house",
+   "district": "42",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Arnold Mooney",
+   "chamber": "house",
+   "district": "43",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Danny Garrett",
+   "chamber": "house",
+   "district": "44",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Susan DuBose",
+   "chamber": "house",
+   "district": "45",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "David Faulkner",
+   "chamber": "house",
+   "district": "46",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Mike Shaw",
+   "chamber": "house",
+   "district": "47",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Jim Carns",
+   "chamber": "house",
+   "district": "48",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Russell Bedsole",
+   "chamber": "house",
+   "district": "49",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Jim Hill",
+   "chamber": "house",
+   "district": "50",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Allen Treadaway",
+   "chamber": "house",
+   "district": "51",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Kelvin Datcher",
+   "chamber": "house",
+   "district": "52",
+   "district_id": null,
+   "official_page": null
+  },
+  {
+   "name": "Anthony Daniels",
+   "chamber": "house",
+   "district": "53",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Neil Rafferty",
+   "chamber": "house",
+   "district": "54",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Travis Hendrix",
+   "chamber": "house",
+   "district": "55",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Ontario Tillman",
+   "chamber": "house",
+   "district": "56",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Patrick Sellers",
+   "chamber": "house",
+   "district": "57",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Rolanda Hollis",
+   "chamber": "house",
+   "district": "58",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Mary Moore",
+   "chamber": "house",
+   "district": "59",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Juandalynn Givan",
+   "chamber": "house",
+   "district": "60",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Ron Bolton",
+   "chamber": "house",
+   "district": "61",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Bill Lamb",
+   "chamber": "house",
+   "district": "62",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Norman Crow",
+   "chamber": "house",
+   "district": "63",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members?tab=1&search=crow"
+  },
+  {
+   "name": "Donna Givens",
+   "chamber": "house",
+   "district": "64",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Brett Easterbrook",
+   "chamber": "house",
+   "district": "65",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Alan Baker",
+   "chamber": "house",
+   "district": "66",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Prince Chestnut",
+   "chamber": "house",
+   "district": "67",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Thomas Jackson",
+   "chamber": "house",
+   "district": "68",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Kelvin Lawrence",
+   "chamber": "house",
+   "district": "69",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Chris England",
+   "chamber": "house",
+   "district": "70",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "A.J. McCampbell",
+   "chamber": "house",
+   "district": "71",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Curtis Travis",
+   "chamber": "house",
+   "district": "72",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Kenneth Paschal",
+   "chamber": "house",
+   "district": "73",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Phillip Ensler",
+   "chamber": "house",
+   "district": "74",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Reed Ingram",
+   "chamber": "house",
+   "district": "75",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Penni McClammy",
+   "chamber": "house",
+   "district": "76",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "TaShina Morris",
+   "chamber": "house",
+   "district": "77",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Kenyatté Hassell",
+   "chamber": "house",
+   "district": "78",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Joe Lovvorn",
+   "chamber": "house",
+   "district": "79",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Chris Blackshear",
+   "chamber": "house",
+   "district": "80",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Ed Oliver",
+   "chamber": "house",
+   "district": "81",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Pebblin Warren",
+   "chamber": "house",
+   "district": "82",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Jeremy Gray",
+   "chamber": "house",
+   "district": "83",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Berry Forte",
+   "chamber": "house",
+   "district": "84",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Rick Rehm",
+   "chamber": "house",
+   "district": "85",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Paul Lee",
+   "chamber": "house",
+   "district": "86",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Jeff Sorrells",
+   "chamber": "house",
+   "district": "87",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Jerry Starnes",
+   "chamber": "house",
+   "district": "88",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Marcus Paramore",
+   "chamber": "house",
+   "district": "89",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Chris Sells",
+   "chamber": "house",
+   "district": "90",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Rhett Marques",
+   "chamber": "house",
+   "district": "91",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Matthew Hammett",
+   "chamber": "house",
+   "district": "92",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Steve Clouse",
+   "chamber": "house",
+   "district": "93",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Jennifer Fidler",
+   "chamber": "house",
+   "district": "94",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Frances Holk-Jones",
+   "chamber": "house",
+   "district": "95",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Matt Simpson",
+   "chamber": "house",
+   "district": "96",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Adline Clarke",
+   "chamber": "house",
+   "district": "97",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Napoleon Bracy",
+   "chamber": "house",
+   "district": "98",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Sam Jones",
+   "chamber": "house",
+   "district": "99",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Mark Shirey",
+   "chamber": "house",
+   "district": "100",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Chris Pringle",
+   "chamber": "house",
+   "district": "101",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Shane Stringer",
+   "chamber": "house",
+   "district": "102",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Barbara Drummond",
+   "chamber": "house",
+   "district": "103",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Margie Wilcox",
+   "chamber": "house",
+   "district": "104",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Chip Brown",
+   "chamber": "house",
+   "district": "105",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Tim Melson",
+   "chamber": "senate",
+   "district": "1",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/senate-leaders-members"
+  },
+  {
+   "name": "Tom Butler",
+   "chamber": "senate",
+   "district": "2",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/senate-leaders-members"
+  },
+  {
+   "name": "Arthur Orr",
+   "chamber": "senate",
+   "district": "3",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/senate-leaders-members"
+  },
+  {
+   "name": "Garlan Gudger",
+   "chamber": "senate",
+   "district": "4",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/senate-leaders-members"
+  },
+  {
+   "name": "Matt Woods",
+   "chamber": "senate",
+   "district": "5",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Larry Stutts",
+   "chamber": "senate",
+   "district": "6",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/senate-leaders-members"
+  },
+  {
+   "name": "Sam Givhan",
+   "chamber": "senate",
+   "district": "7",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/senate-leaders-members"
+  },
+  {
+   "name": "Steve Livingston",
+   "chamber": "senate",
+   "district": "8",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/senate-leaders-members"
+  },
+  {
+   "name": "Wes Kitchens",
+   "chamber": "senate",
+   "district": "9",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/house-leaders-members"
+  },
+  {
+   "name": "Andrew Jones",
+   "chamber": "senate",
+   "district": "10",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/senate-leaders-members"
+  },
+  {
+   "name": "Lance Bell",
+   "chamber": "senate",
+   "district": "11",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/senate-leaders-members"
+  },
+  {
+   "name": "Keith Kelley",
+   "chamber": "senate",
+   "district": "12",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/senate-leaders-members"
+  },
+  {
+   "name": "Randy Price",
+   "chamber": "senate",
+   "district": "13",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/senate-leaders-members"
+  },
+  {
+   "name": "April Weaver",
+   "chamber": "senate",
+   "district": "14",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/senate-leaders-members"
+  },
+  {
+   "name": "Dan Roberts",
+   "chamber": "senate",
+   "district": "15",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/senate-leaders-members"
+  },
+  {
+   "name": "Jabo Waggoner",
+   "chamber": "senate",
+   "district": "16",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/senate-leaders-members"
+  },
+  {
+   "name": "Shay Shelnutt",
+   "chamber": "senate",
+   "district": "17",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/senate-leaders-members"
+  },
+  {
+   "name": "Rodger Smitherman",
+   "chamber": "senate",
+   "district": "18",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/senate-leaders-members"
+  },
+  {
+   "name": "Merika Coleman",
+   "chamber": "senate",
+   "district": "19",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/senate-leaders-members"
+  },
+  {
+   "name": "Linda Coleman-Madison",
+   "chamber": "senate",
+   "district": "20",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/senate-leaders-members"
+  },
+  {
+   "name": "Gerald Allen",
+   "chamber": "senate",
+   "district": "21",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/senate-leaders-members"
+  },
+  {
+   "name": "Greg Albritton",
+   "chamber": "senate",
+   "district": "22",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/senate-leaders-members"
+  },
+  {
+   "name": "Rob Stewart",
+   "chamber": "senate",
+   "district": "23",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/senate-leaders-members"
+  },
+  {
+   "name": "Bobby Singleton",
+   "chamber": "senate",
+   "district": "24",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/senate-leaders-members"
+  },
+  {
+   "name": "Will Barfoot",
+   "chamber": "senate",
+   "district": "25",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/senate-leaders-members"
+  },
+  {
+   "name": "Kirk Hatcher",
+   "chamber": "senate",
+   "district": "26",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/senate-leaders-members"
+  },
+  {
+   "name": "Jay Hovey",
+   "chamber": "senate",
+   "district": "27",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/senate-leaders-members"
+  },
+  {
+   "name": "Billy Beasley",
+   "chamber": "senate",
+   "district": "28",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/senate-leaders-members"
+  },
+  {
+   "name": "Donnie Chesteen",
+   "chamber": "senate",
+   "district": "29",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/senate-leaders-members"
+  },
+  {
+   "name": "Clyde Chambliss",
+   "chamber": "senate",
+   "district": "30",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/senate-leaders-members"
+  },
+  {
+   "name": "Josh Carnley",
+   "chamber": "senate",
+   "district": "31",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/senate-leaders-members"
+  },
+  {
+   "name": "Chris Elliott",
+   "chamber": "senate",
+   "district": "32",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/senate-leaders-members"
+  },
+  {
+   "name": "Vivian Figures",
+   "chamber": "senate",
+   "district": "33",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/senate-leaders-members"
+  },
+  {
+   "name": "Jack Williams",
+   "chamber": "senate",
+   "district": "34",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/senate-leaders-members"
+  },
+  {
+   "name": "David Sessions",
+   "chamber": "senate",
+   "district": "35",
+   "district_id": null,
+   "official_page": "https://alison.legislature.state.al.us/senate-leaders-members"
+  }
+ ]
+}

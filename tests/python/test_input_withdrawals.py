@@ -16,7 +16,7 @@ def test_withdrawals_apply_only_when_registered_as_applied_or_measured(monkeypat
     monkeypatch.delenv("GLASSBOX_D444_APPLY", raising=False)
     assert W.withdrawn_tables() == (set() if not REG["applied"] else {w["table"] for w in REG["withdrawn"] if "feeds" not in w})
     monkeypatch.setenv("GLASSBOX_D444_APPLY", "1")
-    assert W.withdrawn_tables() == {"flood_insurance_county", "hazard_flood_county", "laus_county_annual", "ppi_residential_inputs_annual"}
+    assert W.withdrawn_tables() == {"flood_insurance_county", "hazard_flood_county", "laus_county_annual", "ppi_residential_inputs_annual", "rail_stops"}
 
 
 def test_every_withdrawal_states_its_replacement_and_what_moves():
@@ -29,6 +29,7 @@ def test_every_source_still_refused_in_the_archive_replay_is_accounted_for():
     """A source with a refused URL in a release-archive shard is withdrawn, awaiting a ruling (not_resolved_here) or
     a law corpus source (no published figure reads it)."""
     law = {x["id"] for x in json.loads((ROOT / "pipeline/law/sources.json").read_text())["sources"]}
-    named = {w["source"] for w in REG["withdrawn"]} | {x["source"] for x in REG["not_resolved_here"] if "source" in x}
+    named = ({w["source"] for w in REG["withdrawn"]} | {x["source"] for x in REG["not_resolved_here"] if "source" in x}
+             | {x["source"] for x in REG.get("resolved_by_ruling", [])})
     left = sorted({r["id"] for r in ARCHIVE["refused"] if r["verdict"] == "refused"} - named - law)
     assert left == []

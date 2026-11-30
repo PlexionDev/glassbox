@@ -1,0 +1,18 @@
+{
+ "schema_version": 1,
+ "state": "AR",
+ "state_name": "Arkansas",
+ "checked_utc": "2026-11-29T18:26:47Z",
+ "check_date": "2026-11-29",
+ "verdict": "checked by hand",
+ "reason": "www.arkleg.state.ar.us: robots disallow ChatGPT agents, so the guard's AI-agent rule refuses every bill path (checked 2026-11-29)",
+ "reason_plain": "the state's own legislature site refuses the project's access rules, and no Open States key was available for this run",
+ "access": {
+  "recorded_refusal": "www.arkleg.state.ar.us: robots disallow ChatGPT agents, so the guard's AI-agent rule refuses every bill path (checked 2026-11-29)",
+  "reads": []
+ },
+ "bills": [],
+ "encoded_checks": [],
+ "last_read": null,
+ "summary": "Arkansas's official legislative record was not read: the state's own legislature site refuses the project's access rules, and no Open States key was available for this run. Its bills are checked by hand; none is listed or guessed."
+}

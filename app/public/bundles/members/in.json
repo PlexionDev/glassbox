@@ -1,0 +1,1059 @@
+{
+ "schema_version": 1,
+ "state": "IN",
+ "as_of": "2026-11-26",
+ "source": "Open States people repository (CC0 1.0), github.com/openstates/people",
+ "fields": "name, chamber, district; our district id where a district bundle exists; the member's page on an official site",
+ "members": [
+  {
+   "name": "Carolyn Jackson",
+   "chamber": "house",
+   "district": "1",
+   "district_id": "001",
+   "official_page": "https://iga.in.gov/legislative/2019/legislators/legislator_carolyn_jackson_1/"
+  },
+  {
+   "name": "Earl Harris",
+   "chamber": "house",
+   "district": "2",
+   "district_id": "002",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_earl_harris_1"
+  },
+  {
+   "name": "Ragen Hatcher",
+   "chamber": "house",
+   "district": "3",
+   "district_id": "003",
+   "official_page": "https://iga.in.gov/legislative/2019/legislators/legislator_ragen_hatcher_1/"
+  },
+  {
+   "name": "Ed Soliday",
+   "chamber": "house",
+   "district": "4",
+   "district_id": "004",
+   "official_page": "https://iga.in.gov/legislative/2019/legislators/legislator_edmond_soliday_864/"
+  },
+  {
+   "name": "Dale DeVon",
+   "chamber": "house",
+   "district": "5",
+   "district_id": "005",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_dale_devon_1108"
+  },
+  {
+   "name": "Maureen Bauer",
+   "chamber": "house",
+   "district": "6",
+   "district_id": "006",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_maureen_bauer_1"
+  },
+  {
+   "name": "Jake Teshka",
+   "chamber": "house",
+   "district": "7",
+   "district_id": "007",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_jake_teshka_1"
+  },
+  {
+   "name": "Ryan Dvorak",
+   "chamber": "house",
+   "district": "8",
+   "district_id": "008",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_ryan_dvorak_697"
+  },
+  {
+   "name": "Randy Novak",
+   "chamber": "house",
+   "district": "9",
+   "district_id": "009",
+   "official_page": "https://iga.in.gov/legislative/2025/legislators/legislator_randy_novak_1"
+  },
+  {
+   "name": "Chuck Moseley",
+   "chamber": "house",
+   "district": "10",
+   "district_id": "010",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_charles_moseley_973"
+  },
+  {
+   "name": "Mike Aylesworth",
+   "chamber": "house",
+   "district": "11",
+   "district_id": "011",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_mike_aylesworth_1"
+  },
+  {
+   "name": "Mike Andrade",
+   "chamber": "house",
+   "district": "12",
+   "district_id": "012",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_mike_andrade_1"
+  },
+  {
+   "name": "Matt Commons",
+   "chamber": "house",
+   "district": "13",
+   "district_id": "013",
+   "official_page": "https://iga.in.gov/legislative/2026/legislators/legislator_matt_commons_1"
+  },
+  {
+   "name": "Vernon Smith",
+   "chamber": "house",
+   "district": "14",
+   "district_id": "014",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_vernon_smith_230"
+  },
+  {
+   "name": "Hal Slager",
+   "chamber": "house",
+   "district": "15",
+   "district_id": "015",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_harold_slager_1111"
+  },
+  {
+   "name": "Kendell Culp",
+   "chamber": "house",
+   "district": "16",
+   "district_id": "016",
+   "official_page": "https://iga.in.gov/legislative/2024/legislators/legislator_kendell_culp_1"
+  },
+  {
+   "name": "Jack Jordan",
+   "chamber": "house",
+   "district": "17",
+   "district_id": "017",
+   "official_page": "https://iga.in.gov/legislative/2019/legislators/legislator_jack_jordan_1/"
+  },
+  {
+   "name": "David Abbott",
+   "chamber": "house",
+   "district": "18",
+   "district_id": "018",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_david_abbott_1"
+  },
+  {
+   "name": "Julie Olthoff",
+   "chamber": "house",
+   "district": "19",
+   "district_id": "019",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_julie_olthoff_1"
+  },
+  {
+   "name": "Jim Pressel",
+   "chamber": "house",
+   "district": "20",
+   "district_id": "020",
+   "official_page": "https://iga.in.gov/legislative/2019/legislators/legislator_jim_pressel_1/"
+  },
+  {
+   "name": "Tim Wesco",
+   "chamber": "house",
+   "district": "21",
+   "district_id": "021",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_timothy_wesco_1025"
+  },
+  {
+   "name": "Craig Snow",
+   "chamber": "house",
+   "district": "22",
+   "district_id": "022",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_craig_snow_1"
+  },
+  {
+   "name": "Ethan Manning",
+   "chamber": "house",
+   "district": "23",
+   "district_id": "023",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_ethan_manning_1"
+  },
+  {
+   "name": "Hunter Smith",
+   "chamber": "house",
+   "district": "24",
+   "district_id": "024",
+   "official_page": "https://iga.in.gov/legislative/2026/legislators/legislator_hunter_smith_1"
+  },
+  {
+   "name": "Becky Cash",
+   "chamber": "house",
+   "district": "25",
+   "district_id": "025",
+   "official_page": "https://iga.in.gov/legislative/2024/legislators/legislator_becky_cash_1"
+  },
+  {
+   "name": "Chris Campbell",
+   "chamber": "house",
+   "district": "26",
+   "district_id": "026",
+   "official_page": "https://iga.in.gov/legislative/2019/legislators/legislator_christine_campbell_1/"
+  },
+  {
+   "name": "Sheila Klinker",
+   "chamber": "house",
+   "district": "27",
+   "district_id": "027",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_sheila_klinker_212"
+  },
+  {
+   "name": "Jeff Thompson",
+   "chamber": "house",
+   "district": "28",
+   "district_id": "028",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_jeffrey_thompson_529"
+  },
+  {
+   "name": "Alaina Shonkwiler",
+   "chamber": "house",
+   "district": "29",
+   "district_id": "029",
+   "official_page": "https://iga.in.gov/legislative/2026/legislators/legislator_alaina_shonkwiler_1"
+  },
+  {
+   "name": "Mike Karickhoff",
+   "chamber": "house",
+   "district": "30",
+   "district_id": "030",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_michael_karickhoff_1027"
+  },
+  {
+   "name": "Lori Goss-Reaves",
+   "chamber": "house",
+   "district": "31",
+   "district_id": "031",
+   "official_page": "https://iga.in.gov/legislative/2024/legislators/legislator_lori_goss_reaves_1"
+  },
+  {
+   "name": "Victoria Garcia Wilburn",
+   "chamber": "house",
+   "district": "32",
+   "district_id": "032",
+   "official_page": "https://iga.in.gov/legislative/2024/legislators/legislator_victoria_garcia_wilburn_1"
+  },
+  {
+   "name": "J.D. Prescott",
+   "chamber": "house",
+   "district": "33",
+   "district_id": "033",
+   "official_page": "https://iga.in.gov/legislative/2019/legislators/legislator_john_prescott_1/"
+  },
+  {
+   "name": "Sue Errington",
+   "chamber": "house",
+   "district": "34",
+   "district_id": "034",
+   "official_page": "https://iga.in.gov/legislative/2019/legislators/legislator_sue_errington_866/"
+  },
+  {
+   "name": "Elizabeth Rowray",
+   "chamber": "house",
+   "district": "35",
+   "district_id": "035",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_elizabeth_rowray_1"
+  },
+  {
+   "name": "Kyle Pierce",
+   "chamber": "house",
+   "district": "36",
+   "district_id": "036",
+   "official_page": "https://iga.in.gov/legislative/2024/legislators/legislator_kyle_pierce_1"
+  },
+  {
+   "name": "Todd Huston",
+   "chamber": "house",
+   "district": "37",
+   "district_id": "037",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_todd_huston_1114"
+  },
+  {
+   "name": "Heath VanNatter",
+   "chamber": "house",
+   "district": "38",
+   "district_id": "038",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_heath_vannatter_956"
+  },
+  {
+   "name": "Danny Lopez",
+   "chamber": "house",
+   "district": "39",
+   "district_id": "039",
+   "official_page": "https://iga.in.gov/legislative/2026/legislators/legislator_danny_lopez_1"
+  },
+  {
+   "name": "Greg Steuerwald",
+   "chamber": "house",
+   "district": "40",
+   "district_id": "040",
+   "official_page": "https://iga.in.gov/legislative/2019/legislators/legislator_gregory_steuerwald_927/"
+  },
+  {
+   "name": "Mark Genda",
+   "chamber": "house",
+   "district": "41",
+   "district_id": "041",
+   "official_page": "https://iga.in.gov/legislative/2024/legislators/legislator_mark_genda_1"
+  },
+  {
+   "name": "Tim Yocum",
+   "chamber": "house",
+   "district": "42",
+   "district_id": "042",
+   "official_page": "https://iga.in.gov/legislative/2026/legislators/legislator_tim_yocum_1"
+  },
+  {
+   "name": "Tonya Pfaff",
+   "chamber": "house",
+   "district": "43",
+   "district_id": "043",
+   "official_page": "https://iga.in.gov/legislative/2019/legislators/legislator_tonya_pfaff_1/"
+  },
+  {
+   "name": "Beau Baird",
+   "chamber": "house",
+   "district": "44",
+   "district_id": "044",
+   "official_page": "https://iga.in.gov/legislative/2019/legislators/legislator_beau_baird_1/"
+  },
+  {
+   "name": "Bruce Borders",
+   "chamber": "house",
+   "district": "45",
+   "district_id": "045",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_bruce_borders_1"
+  },
+  {
+   "name": "Bob Heaton",
+   "chamber": "house",
+   "district": "46",
+   "district_id": "046",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_robert_heaton_1030"
+  },
+  {
+   "name": "Robb Greene",
+   "chamber": "house",
+   "district": "47",
+   "district_id": "047",
+   "official_page": "https://iga.in.gov/legislative/2024/legislators/legislator_robb_greene_1"
+  },
+  {
+   "name": "Doug Miller",
+   "chamber": "house",
+   "district": "48",
+   "district_id": "048",
+   "official_page": "https://iga.in.gov/legislative/2019/legislators/legislator_doug_miller_1/"
+  },
+  {
+   "name": "Joanna King",
+   "chamber": "house",
+   "district": "49",
+   "district_id": "049",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_joanna_king_1"
+  },
+  {
+   "name": "Lorissa Sweet",
+   "chamber": "house",
+   "district": "50",
+   "district_id": "050",
+   "official_page": null
+  },
+  {
+   "name": "Tony Isa",
+   "chamber": "house",
+   "district": "51",
+   "district_id": "051",
+   "official_page": "https://iga.in.gov/legislative/2026/legislators/legislator_tony_isa_1"
+  },
+  {
+   "name": "Ben Smaltz",
+   "chamber": "house",
+   "district": "52",
+   "district_id": "052",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_ben_smaltz_1118"
+  },
+  {
+   "name": "Ethan Lawson",
+   "chamber": "house",
+   "district": "53",
+   "district_id": "053",
+   "official_page": "https://iga.in.gov/legislative/2026/legislators/legislator_ethan_lawson_1"
+  },
+  {
+   "name": "Cory Criswell",
+   "chamber": "house",
+   "district": "54",
+   "district_id": "054",
+   "official_page": "https://iga.in.gov/legislative/2024/legislators/legislator_cory_criswell_1"
+  },
+  {
+   "name": "Lindsay Patterson",
+   "chamber": "house",
+   "district": "55",
+   "district_id": "055",
+   "official_page": "https://iga.in.gov/legislative/2024/legislators/legislator_lindsay_patterson_1"
+  },
+  {
+   "name": "Brad Barrett",
+   "chamber": "house",
+   "district": "56",
+   "district_id": "056",
+   "official_page": "https://iga.in.gov/legislative/2019/legislators/legislator_bradford_barrett_1/"
+  },
+  {
+   "name": "Craig Haggard",
+   "chamber": "house",
+   "district": "57",
+   "district_id": "057",
+   "official_page": "https://iga.in.gov/legislative/2024/legislators/legislator_craig_haggard_1"
+  },
+  {
+   "name": "Michelle Davis",
+   "chamber": "house",
+   "district": "58",
+   "district_id": "058",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_michelle_davis_1"
+  },
+  {
+   "name": "Ryan Lauer",
+   "chamber": "house",
+   "district": "59",
+   "district_id": "059",
+   "official_page": "https://iga.in.gov/legislative/2019/legislators/legislator_ryan_lauer_1/"
+  },
+  {
+   "name": "Peggy Mayfield",
+   "chamber": "house",
+   "district": "60",
+   "district_id": "060",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_peggy_mayfield_1121"
+  },
+  {
+   "name": "Matt Pierce",
+   "chamber": "house",
+   "district": "61",
+   "district_id": "061",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_matthew_pierce_708"
+  },
+  {
+   "name": "Dave Hall",
+   "chamber": "house",
+   "district": "62",
+   "district_id": "062",
+   "official_page": "https://iga.in.gov/legislative/2024/legislators/legislator_david_hall_1"
+  },
+  {
+   "name": "Shane Lindauer",
+   "chamber": "house",
+   "district": "63",
+   "district_id": "063",
+   "official_page": "https://iga.in.gov/legislative/2019/legislators/legislator_shane_lindauer_1/"
+  },
+  {
+   "name": "Matt Hostettler",
+   "chamber": "house",
+   "district": "64",
+   "district_id": "064",
+   "official_page": "https://iga.in.gov/legislative/2019/legislators/legislator_matthew_hostettler_1/"
+  },
+  {
+   "name": "Chris May",
+   "chamber": "house",
+   "district": "65",
+   "district_id": "065",
+   "official_page": "https://iga.in.gov/legislative/2019/legislators/legislator_chris_may_1/"
+  },
+  {
+   "name": "Zach Payne",
+   "chamber": "house",
+   "district": "66",
+   "district_id": "066",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_zach_payne_1"
+  },
+  {
+   "name": "Alex Zimmerman",
+   "chamber": "house",
+   "district": "67",
+   "district_id": "067",
+   "official_page": "https://iga.in.gov/legislative/2024/legislators/legislator_alex_zimmerman_1"
+  },
+  {
+   "name": "Garrett Bascom",
+   "chamber": "house",
+   "district": "68",
+   "district_id": "068",
+   "official_page": "https://iga.in.gov/legislative/2026/legislators/legislator_garrett_bascom_1"
+  },
+  {
+   "name": "Jim Lucas",
+   "chamber": "house",
+   "district": "69",
+   "district_id": "069",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_jim_lucas_1123"
+  },
+  {
+   "name": "Karen Engleman",
+   "chamber": "house",
+   "district": "70",
+   "district_id": "070",
+   "official_page": "https://iga.in.gov/legislative/2019/legislators/legislator_karen_engleman_1/"
+  },
+  {
+   "name": "Wendy Dant Chesser",
+   "chamber": "house",
+   "district": "71",
+   "district_id": "071",
+   "official_page": "https://iga.in.gov/legislative/2024/legislators/legislator_wendy_dant_chesser_1/"
+  },
+  {
+   "name": "Ed Clere",
+   "chamber": "house",
+   "district": "72",
+   "district_id": "072",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_edward_clere_984"
+  },
+  {
+   "name": "Jenny Meltzer",
+   "chamber": "house",
+   "district": "73",
+   "district_id": "073",
+   "official_page": "https://iga.in.gov/legislative/2024/legislators/legislator_jennifer_meltzer_1"
+  },
+  {
+   "name": "Steve Bartels",
+   "chamber": "house",
+   "district": "74",
+   "district_id": "074",
+   "official_page": "https://iga.in.gov/legislative/2019/legislators/legislator_stephen_bartels_1/"
+  },
+  {
+   "name": "Cindy Ledbetter",
+   "chamber": "house",
+   "district": "75",
+   "district_id": "075",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_cindy_ledbetter_1"
+  },
+  {
+   "name": "Wendy McNamara",
+   "chamber": "house",
+   "district": "76",
+   "district_id": "076",
+   "official_page": "https://iga.in.gov/legislative/2019/legislators/legislator_wendy_mcnamara_1046/"
+  },
+  {
+   "name": "Alex Burton",
+   "chamber": "house",
+   "district": "77",
+   "district_id": "077",
+   "official_page": "https://iga.in.gov/legislative/2026/legislators/legislator_alex_burton_1"
+  },
+  {
+   "name": "Tim O'Brien",
+   "chamber": "house",
+   "district": "78",
+   "district_id": "078",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_timothy_obrien_1/"
+  },
+  {
+   "name": "Matt Lehman",
+   "chamber": "house",
+   "district": "79",
+   "district_id": "079",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_matthew_lehman_987"
+  },
+  {
+   "name": "Phil GiaQuinta",
+   "chamber": "house",
+   "district": "80",
+   "district_id": "080",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_philip_giaquinta_879"
+  },
+  {
+   "name": "Martin Carbaugh",
+   "chamber": "house",
+   "district": "81",
+   "district_id": "081",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_martin_carbaugh_1125"
+  },
+  {
+   "name": "Kyle Miller",
+   "chamber": "house",
+   "district": "82",
+   "district_id": "082",
+   "official_page": "https://iga.in.gov/legislative/2024/legislators/legislator_kyle_miller_1"
+  },
+  {
+   "name": "Chris Judy",
+   "chamber": "house",
+   "district": "83",
+   "district_id": "083",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_christopher_judy_1"
+  },
+  {
+   "name": "Bob Morris",
+   "chamber": "house",
+   "district": "84",
+   "district_id": "084",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_robert_morris_1021"
+  },
+  {
+   "name": "Dave Heine",
+   "chamber": "house",
+   "district": "85",
+   "district_id": "085",
+   "official_page": "https://iga.in.gov/legislative/2019/legislators/legislator_dave_heine_1/"
+  },
+  {
+   "name": "Ed DeLaney",
+   "chamber": "house",
+   "district": "86",
+   "district_id": "086",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_edward_delaney_988"
+  },
+  {
+   "name": "Carey Hamilton",
+   "chamber": "house",
+   "district": "87",
+   "district_id": "087",
+   "official_page": "https://iga.in.gov/legislative/2019/legislators/legislator_carey_hamilton_1/"
+  },
+  {
+   "name": "Chris Jeter",
+   "chamber": "house",
+   "district": "88",
+   "district_id": "088",
+   "official_page": "https://iga.in.gov/legislative/2020/legislators/legislator_chris_jeter_1/"
+  },
+  {
+   "name": "Mitch Gore",
+   "chamber": "house",
+   "district": "89",
+   "district_id": "089",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_mitch_gore_1"
+  },
+  {
+   "name": "Andrew Ireland",
+   "chamber": "house",
+   "district": "90",
+   "district_id": "090",
+   "official_page": "https://iga.in.gov/legislative/2026/legislators/legislator_andrew_ireland_1"
+  },
+  {
+   "name": "Bob Behning",
+   "chamber": "house",
+   "district": "91",
+   "district_id": "091",
+   "official_page": "https://iga.in.gov/legislative/2019/legislators/legislator_robert_behning_187/"
+  },
+  {
+   "name": "Reneé Pack",
+   "chamber": "house",
+   "district": "92",
+   "district_id": "092",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_renee_pack_1"
+  },
+  {
+   "name": "Julie McGuire",
+   "chamber": "house",
+   "district": "93",
+   "district_id": "093",
+   "official_page": "https://iga.in.gov/legislative/2024/legislators/legislator_julie_mcguire_1"
+  },
+  {
+   "name": "Cherrish Pryor",
+   "chamber": "house",
+   "district": "94",
+   "district_id": "094",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_cherrish_pryor_990"
+  },
+  {
+   "name": "John Bartlett",
+   "chamber": "house",
+   "district": "95",
+   "district_id": "095",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_john_bartlett_942"
+  },
+  {
+   "name": "Gregory Porter",
+   "chamber": "house",
+   "district": "96",
+   "district_id": "096",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_gregory_porter_115"
+  },
+  {
+   "name": "Justin Moed",
+   "chamber": "house",
+   "district": "97",
+   "district_id": "097",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_justin_moed_908"
+  },
+  {
+   "name": "Robin Shackleford",
+   "chamber": "house",
+   "district": "98",
+   "district_id": "098",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_robin_shackleford_1128"
+  },
+  {
+   "name": "Vanessa Summers",
+   "chamber": "house",
+   "district": "99",
+   "district_id": "099",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_vanessa_summers_231"
+  },
+  {
+   "name": "Blake Johnson",
+   "chamber": "house",
+   "district": "100",
+   "district_id": "100",
+   "official_page": "https://iga.in.gov/legislative/2020/legislators/legislator_blake_johnson_1/"
+  },
+  {
+   "name": "Dan Dernulc",
+   "chamber": "senate",
+   "district": "1",
+   "district_id": "001",
+   "official_page": null
+  },
+  {
+   "name": "Lonnie Randolph",
+   "chamber": "senate",
+   "district": "2",
+   "district_id": "002",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_lonnie_randolph_160"
+  },
+  {
+   "name": "Mark Spencer",
+   "chamber": "senate",
+   "district": "3",
+   "district_id": "003",
+   "official_page": "https://iga.in.gov/legislative/2025/legislators/legislator_mark_spencer_1"
+  },
+  {
+   "name": "Rodney Pol",
+   "chamber": "senate",
+   "district": "4",
+   "district_id": "004",
+   "official_page": null
+  },
+  {
+   "name": "Ed Charbonneau",
+   "chamber": "senate",
+   "district": "5",
+   "district_id": "005",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_ed_charbonneau_919"
+  },
+  {
+   "name": "Rick Niemeyer",
+   "chamber": "senate",
+   "district": "6",
+   "district_id": "006",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_rick_niemeyer_1109"
+  },
+  {
+   "name": "Brian Buchanan",
+   "chamber": "senate",
+   "district": "7",
+   "district_id": "007",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_brian_buchanan_1"
+  },
+  {
+   "name": "Mike Bohacek",
+   "chamber": "senate",
+   "district": "8",
+   "district_id": "008",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_mike_bohacek_1"
+  },
+  {
+   "name": "Ryan Mishler",
+   "chamber": "senate",
+   "district": "9",
+   "district_id": "009",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_ryan_mishler_801"
+  },
+  {
+   "name": "David Niezgodski",
+   "chamber": "senate",
+   "district": "10",
+   "district_id": "010",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_david_niezgodski_1"
+  },
+  {
+   "name": "Linda Rogers",
+   "chamber": "senate",
+   "district": "11",
+   "district_id": "011",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_linda_rogers_1"
+  },
+  {
+   "name": "Blake Doriot",
+   "chamber": "senate",
+   "district": "12",
+   "district_id": "012",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_blake_doriot_1"
+  },
+  {
+   "name": "Sue Glick",
+   "chamber": "senate",
+   "district": "13",
+   "district_id": "013",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_susan_glick_1048"
+  },
+  {
+   "name": "Tyler Johnson",
+   "chamber": "senate",
+   "district": "14",
+   "district_id": "014",
+   "official_page": null
+  },
+  {
+   "name": "Liz Brown",
+   "chamber": "senate",
+   "district": "15",
+   "district_id": "015",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_liz_brown_1"
+  },
+  {
+   "name": "Justin Busch",
+   "chamber": "senate",
+   "district": "16",
+   "district_id": "016",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_justin_busch_1"
+  },
+  {
+   "name": "Nick McKinley",
+   "chamber": "senate",
+   "district": "17",
+   "district_id": "017",
+   "official_page": "https://iga.in.gov/legislative/2026/legislators/legislator_nick_mckinley_1"
+  },
+  {
+   "name": "Stacey Donato",
+   "chamber": "senate",
+   "district": "18",
+   "district_id": "018",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_stacey_donato_1"
+  },
+  {
+   "name": "Travis Holdman",
+   "chamber": "senate",
+   "district": "19",
+   "district_id": "019",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_travis_holdman_955"
+  },
+  {
+   "name": "Scott Baldwin",
+   "chamber": "senate",
+   "district": "20",
+   "district_id": "020",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_scott_baldwin_1"
+  },
+  {
+   "name": "Jim Buck",
+   "chamber": "senate",
+   "district": "21",
+   "district_id": "021",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_james_buck_124"
+  },
+  {
+   "name": "Ron Alting",
+   "chamber": "senate",
+   "district": "22",
+   "district_id": "022",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_ron_alting_538"
+  },
+  {
+   "name": "Spencer Deery",
+   "chamber": "senate",
+   "district": "23",
+   "district_id": "023",
+   "official_page": null
+  },
+  {
+   "name": "Brett Clark",
+   "chamber": "senate",
+   "district": "24",
+   "district_id": "024",
+   "official_page": null
+  },
+  {
+   "name": "Mike Gaskill",
+   "chamber": "senate",
+   "district": "25",
+   "district_id": "025",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_mike_gaskill_1"
+  },
+  {
+   "name": "Scott Alexander",
+   "chamber": "senate",
+   "district": "26",
+   "district_id": "026",
+   "official_page": null
+  },
+  {
+   "name": "Jeff Raatz",
+   "chamber": "senate",
+   "district": "27",
+   "district_id": "027",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_jeff_raatz_1"
+  },
+  {
+   "name": "Michael Crider",
+   "chamber": "senate",
+   "district": "28",
+   "district_id": "028",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_michael_crider_1130"
+  },
+  {
+   "name": "J.D. Ford",
+   "chamber": "senate",
+   "district": "29",
+   "district_id": "029",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_jd_ford_1"
+  },
+  {
+   "name": "Fady Qaddoura",
+   "chamber": "senate",
+   "district": "30",
+   "district_id": "030",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_fady_qaddoura_1"
+  },
+  {
+   "name": "Kyle Walker",
+   "chamber": "senate",
+   "district": "31",
+   "district_id": "031",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_kyle_walker_1"
+  },
+  {
+   "name": "Aaron Freeman",
+   "chamber": "senate",
+   "district": "32",
+   "district_id": "032",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_aaron_freeman_1"
+  },
+  {
+   "name": "Greg Taylor",
+   "chamber": "senate",
+   "district": "33",
+   "district_id": "033",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_greg_taylor_976"
+  },
+  {
+   "name": "La Keisha Jackson",
+   "chamber": "senate",
+   "district": "34",
+   "district_id": "034",
+   "official_page": "https://iga.in.gov/legislative/2024/legislators/legislator_la_keisha_jackson_1"
+  },
+  {
+   "name": "Mike Young",
+   "chamber": "senate",
+   "district": "35",
+   "district_id": "035",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_r_michael_young_645"
+  },
+  {
+   "name": "Cyndi Carrasco",
+   "chamber": "senate",
+   "district": "36",
+   "district_id": "036",
+   "official_page": null
+  },
+  {
+   "name": "Rod Bray",
+   "chamber": "senate",
+   "district": "37",
+   "district_id": "037",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_rodric_bray_1106"
+  },
+  {
+   "name": "Greg Goode",
+   "chamber": "senate",
+   "district": "38",
+   "district_id": "038",
+   "official_page": null
+  },
+  {
+   "name": "Eric Bassler",
+   "chamber": "senate",
+   "district": "39",
+   "district_id": "039",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_eric_bassler_1"
+  },
+  {
+   "name": "Shelli Yoder",
+   "chamber": "senate",
+   "district": "40",
+   "district_id": "040",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_shelli_yoder_1"
+  },
+  {
+   "name": "Greg Walker",
+   "chamber": "senate",
+   "district": "41",
+   "district_id": "041",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_greg_walker_867"
+  },
+  {
+   "name": "Jean Leising",
+   "chamber": "senate",
+   "district": "42",
+   "district_id": "042",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_jean_leising_136"
+  },
+  {
+   "name": "Randy Maxwell",
+   "chamber": "senate",
+   "district": "43",
+   "district_id": "043",
+   "official_page": null
+  },
+  {
+   "name": "Eric Koch",
+   "chamber": "senate",
+   "district": "44",
+   "district_id": "044",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_eric_koch_1"
+  },
+  {
+   "name": "Chris Garten",
+   "chamber": "senate",
+   "district": "45",
+   "district_id": "045",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_chris_garten_1"
+  },
+  {
+   "name": "Andrea Hunley",
+   "chamber": "senate",
+   "district": "46",
+   "district_id": "046",
+   "official_page": null
+  },
+  {
+   "name": "Gary Byrne",
+   "chamber": "senate",
+   "district": "47",
+   "district_id": "047",
+   "official_page": "https://iga.in.gov/legislative/2022/legislators/legislator_gary_byrne_1/"
+  },
+  {
+   "name": "Daryl Schmitt",
+   "chamber": "senate",
+   "district": "48",
+   "district_id": "048",
+   "official_page": null
+  },
+  {
+   "name": "Jim Tomes",
+   "chamber": "senate",
+   "district": "49",
+   "district_id": "049",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_james_tomes_1041"
+  },
+  {
+   "name": "Vaneta Becker",
+   "chamber": "senate",
+   "district": "50",
+   "district_id": "050",
+   "official_page": "https://iga.in.gov/legislative/2021/legislators/legislator_vaneta_becker_228"
+  }
+ ]
+}

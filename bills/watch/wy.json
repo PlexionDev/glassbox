@@ -1,0 +1,265 @@
+{
+ "schema_version": 1,
+ "state": "WY",
+ "state_name": "Wyoming",
+ "checked_utc": "2026-11-30T02:03:35Z",
+ "check_date": "2026-11-30",
+ "verdict": "read",
+ "session": {
+  "name": "2026 Budget Session",
+  "ends": "2026-03-31",
+  "basis": "The Wyoming Constitution (art. 3, sec. 6) limits the even-year budget session to 20 legislative days; the 2026 session met in February and March 2026, and the watch takes March 31, 2026 as the latest date it can have ended. 'Assigned Chapter Number' or a chapter in the record is enactment; 'Failed', 'Did not consider' or 'Died in Committee' ends a bill."
+ },
+ "rule": {
+  "file": "bills/watch/housing_rule.yaml",
+  "sha256": "0bcbae8227ead8a453e82f703a82f37c36e0fbfc945b35d7b46c6c17ae1def49",
+  "relevance_sha256": "a9d1fdc045eb5b2dd4ffed45f3e07c168fe2a04fdbb996a358538c895355b286"
+ },
+ "access": {
+  "robots": {
+   "host": "web.wyoleg.gov",
+   "robots_url": "https://web.wyoleg.gov/robots.txt",
+   "checked_utc": "2026-11-30T02:03:35Z",
+   "verdict": "robots read",
+   "root_allowed": true
+  },
+  "reads": [
+   {
+    "url": "https://web.wyoleg.gov/LsoService/api/BillInformation/2026",
+    "accessed_utc": "2026-11-30T02:03:36Z",
+    "verdict": "read",
+    "bytes": 520970,
+    "sha256": "c74085f32468a13db87e053e4886a203c210491fbd2b2f101e8613d6ac212a68"
+   }
+  ]
+ },
+ "bills_in_record": 318,
+ "bills": [
+  {
+   "id": "hb2",
+   "number": "HB 2",
+   "title": "Fast Track Permits Act",
+   "plain_title": "AN ACT relating to city, county, state and local powers; requiring local government entities to comply with deadlines for reviewing specified residential building permits; allowing deadlines to be suspended and extended as specified; requiring local government entities to provide notice; providing definitions; providing penalties; specifying applicability; and providing for an effective date.",
+   "sponsor": "Filer",
+   "chamber": "House",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "Assigned Chapter Number 42",
+   "last_action_date": "2026-03-05",
+   "printers_numbers": [],
+   "official_url": "https://wyoleg.gov/Legislation/2026/HB0002",
+   "text_url": null,
+   "matched": [
+    "title: residential (?:construction|development|units?|building|zoning|parking|lots?)",
+    "title: building permits?"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-30"
+  },
+  {
+   "id": "hb27",
+   "number": "HB 27",
+   "title": "Continuity of Permitting Act",
+   "plain_title": "AN ACT relating to cities and towns; requiring jurisdiction over pending building permit or land use applications on land annexed by a city or town to remain with the county until the applications are issued or denied by the county following annexation; requiring jurisdiction to transfer to an annexing city or town as specified; prohibiting counties from arbitrarily and capriciously denying applications for the purpose of transferring jurisdiction; specifying applicability; and providing for an effective date.",
+   "sponsor": "Filer",
+   "chamber": "House",
+   "status": "Did not pass",
+   "no_final_action": false,
+   "last_action": "H Failed Introduction 37-24-1-0-0",
+   "last_action_date": "2026-02-10",
+   "printers_numbers": [],
+   "official_url": "https://wyoleg.gov/Legislation/2026/HB0027",
+   "text_url": null,
+   "matched": [
+    "title: land use",
+    "title: building permits?"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-30"
+  },
+  {
+   "id": "hb55",
+   "number": "HB 55",
+   "title": "Wyoming homestead opportunity program",
+   "plain_title": "AN ACT relating to state lands; establishing the Wyoming Homestead Opportunity Program; making legislative findings; providing for the establishment and disposal of lots to eligible purchasers as specified; prohibiting ownership of lots by business entities; requiring the use of lots for single-family residential purposes; providing for reversion of lots; requiring rulemaking; requiring reports; providing definitions; making conforming amendments; providing an appropriation; and providing for an effective date.",
+   "sponsor": "Wasserburger",
+   "chamber": "House",
+   "status": "Did not pass",
+   "no_final_action": false,
+   "last_action": "H Did not Consider for Introduction",
+   "last_action_date": "2026-02-13",
+   "printers_numbers": [],
+   "official_url": "https://wyoleg.gov/Legislation/2026/HB0055",
+   "text_url": null,
+   "matched": [
+    "title: single-family"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-30"
+  },
+  {
+   "id": "hb77",
+   "number": "HB 77",
+   "title": "Zoning protest petition-repeal",
+   "plain_title": "AN ACT relating to cities and towns; repealing the zoning protest process as specified; specifying applicability; and providing for an effective date.",
+   "sponsor": "Filer",
+   "chamber": "House",
+   "status": "Did not pass",
+   "no_final_action": false,
+   "last_action": "H Failed Introduction 26-35-1-0-0",
+   "last_action_date": "2026-02-10",
+   "printers_numbers": [],
+   "official_url": "https://wyoleg.gov/Legislation/2026/HB0077",
+   "text_url": null,
+   "matched": [
+    "title: zoning"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-30"
+  },
+  {
+   "id": "hb140",
+   "number": "HB 140",
+   "title": "Construction inspections-qualified third parties",
+   "plain_title": "AN ACT relating to cities, towns and counties; authorizing third parties to provide building permit inspections as specified; providing definitions; specifying applicability; and providing for an effective date.",
+   "sponsor": "Filer",
+   "chamber": "House",
+   "status": "Did not pass",
+   "no_final_action": false,
+   "last_action": "H COW:H Did not consider for COW",
+   "last_action_date": "2026-02-23",
+   "printers_numbers": [],
+   "official_url": "https://wyoleg.gov/Legislation/2026/HB0140",
+   "text_url": null,
+   "matched": [
+    "title: building permits?"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-30"
+  },
+  {
+   "id": "hb141",
+   "number": "HB 141",
+   "title": "Fifth Amendment Protection Act",
+   "plain_title": "AN ACT relating to cities, towns and counties; prohibiting cities, towns and counties from imposing fees or conditions related to housing on residential or commercial development as specified; specifying applicability; and providing for an effective date.",
+   "sponsor": "Bear",
+   "chamber": "House",
+   "status": "Did not pass",
+   "no_final_action": false,
+   "last_action": "S:Died in Committee Returned Bill Pursuant to SR 5-4",
+   "last_action_date": "2026-03-04",
+   "printers_numbers": [],
+   "official_url": "https://wyoleg.gov/Legislation/2026/HB0141",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-30"
+  },
+  {
+   "id": "sf42",
+   "number": "SF 42",
+   "title": "County zoning authority-amendments",
+   "plain_title": "AN ACT relating to counties; amending and clarifying the authority for counties to implement zoning regulations for specified purposes; amending the ability of counties to enact zoning resolutions associated to the extraction and production of specified minerals; making conforming amendments; specifying applicability; and providing for an effective date.",
+   "sponsor": "Gierau",
+   "chamber": "Senate",
+   "status": "Did not pass",
+   "no_final_action": false,
+   "last_action": "S Failed Introduction 18-12-1-0-0",
+   "last_action_date": "2026-02-10",
+   "printers_numbers": [],
+   "official_url": "https://wyoleg.gov/Legislation/2026/SF0042",
+   "text_url": null,
+   "matched": [
+    "title: zoning"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-30"
+  },
+  {
+   "id": "sf64",
+   "number": "SF 64",
+   "title": "Investment in Wyoming housing",
+   "plain_title": "AN ACT relating to community development; creating the Wyoming housing revolving loan program; providing legislative findings; providing for loans for housing projects; specifying terms and conditions for loans; creating an account; providing for the appropriation of funds; requiring reports; requiring rulemaking; making conforming amendments; and providing for an effective date.",
+   "sponsor": "Brennan",
+   "chamber": "Senate",
+   "status": "Did not pass",
+   "no_final_action": false,
+   "last_action": "S Failed Introduction 15-15-1-0-0",
+   "last_action_date": "2026-02-10",
+   "printers_numbers": [],
+   "official_url": "https://wyoleg.gov/Legislation/2026/SF0064",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-30"
+  },
+  {
+   "id": "sf89",
+   "number": "SF 89",
+   "title": "Local housing projects-tax exemption amendments",
+   "plain_title": "AN ACT relating to cities and towns; amending a tax exemption for locally owned property used for housing projects; specifying applicability; and providing for an effective date.",
+   "sponsor": "Steinmetz",
+   "chamber": "Senate",
+   "status": "Did not pass",
+   "no_final_action": false,
+   "last_action": "S Failed Introduction 18-13-0-0-0",
+   "last_action_date": "2026-02-11",
+   "printers_numbers": [],
+   "official_url": "https://wyoleg.gov/Legislation/2026/SF0089",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-30"
+  },
+  {
+   "id": "sf117",
+   "number": "SF 117",
+   "title": "Zoning protest petition-amendments",
+   "plain_title": "AN ACT relating to cities and towns; amending the zoning protest process as specified; specifying applicability; and providing for an effective date.",
+   "sponsor": "Pappas",
+   "chamber": "Senate",
+   "status": "Did not pass",
+   "no_final_action": false,
+   "last_action": "H:Died in Committee Returned Bill Pursuant to HR 5-4",
+   "last_action_date": "2026-03-03",
+   "printers_numbers": [],
+   "official_url": "https://wyoleg.gov/Legislation/2026/SF0117",
+   "text_url": null,
+   "matched": [
+    "title: zoning"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-30"
+  }
+ ],
+ "encoded_checks": [],
+ "summary": "10 housing bills in Wyoming's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox).",
+ "last_read": "2026-11-30T02:03:35Z",
+ "source": "official"
+}

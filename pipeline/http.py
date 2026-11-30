@@ -85,7 +85,7 @@ class _CheckedRedirect(urllib.request.HTTPRedirectHandler):
         from pipeline import source_access
         same_host_robots = source_access.is_robots_fetch(newurl) and urlparse(newurl).hostname == urlparse(req.full_url).hostname
         if not same_host_robots:
-            with bandwidth.shared_slot():  # a robots read for the target uses this response's slot (D-272: no deadlock)
+            with bandwidth.shared_slot(), source_access.redirect_from(req.full_url):  # a robots read for the target uses this response's slot (D-272: no deadlock); the narrow rule (D-444) needs the redirect's origin
                 source_access.check(newurl)
         bandwidth.meter().gate(newurl, bandwidth.current_source())  # schedule, budget and run caps for the target too
         return super().redirect_request(req, fp, code, msg, hdrs, newurl)

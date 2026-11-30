@@ -1,0 +1,1031 @@
+{
+ "schema_version": 1,
+ "state": "OK",
+ "as_of": "2026-11-26",
+ "source": "Open States people repository (CC0 1.0), github.com/openstates/people",
+ "fields": "name, chamber, district; our district id where a district bundle exists; the member's page on an official site",
+ "members": [
+  {
+   "name": "Eddy Dempsey",
+   "chamber": "house",
+   "district": "1",
+   "district_id": "001",
+   "official_page": "https://www.okhouse.gov/representatives/eddy-dempsey"
+  },
+  {
+   "name": "Jim Olsen",
+   "chamber": "house",
+   "district": "2",
+   "district_id": "002",
+   "official_page": "https://www.okhouse.gov/representatives/jim-olsen"
+  },
+  {
+   "name": "Rick West",
+   "chamber": "house",
+   "district": "3",
+   "district_id": "003",
+   "official_page": "https://www.okhouse.gov/representatives/rick-west"
+  },
+  {
+   "name": "Bob Culver",
+   "chamber": "house",
+   "district": "4",
+   "district_id": "004",
+   "official_page": "https://www.okhouse.gov/representatives/bob-culver"
+  },
+  {
+   "name": "Josh West",
+   "chamber": "house",
+   "district": "5",
+   "district_id": "005",
+   "official_page": "https://www.okhouse.gov/representatives/josh-west"
+  },
+  {
+   "name": "Rusty Cornwell",
+   "chamber": "house",
+   "district": "6",
+   "district_id": "006",
+   "official_page": "https://www.okhouse.gov/representatives/rusty-cornwell"
+  },
+  {
+   "name": "Steve Bashore",
+   "chamber": "house",
+   "district": "7",
+   "district_id": "007",
+   "official_page": "https://www.okhouse.gov/representatives/steve-bashore"
+  },
+  {
+   "name": "Tom Gann",
+   "chamber": "house",
+   "district": "8",
+   "district_id": "008",
+   "official_page": "https://www.okhouse.gov/representatives/tom-gann"
+  },
+  {
+   "name": "Mark Lepak",
+   "chamber": "house",
+   "district": "9",
+   "district_id": "009",
+   "official_page": "https://www.okhouse.gov/representatives/mark-lepak"
+  },
+  {
+   "name": "Judd Strom",
+   "chamber": "house",
+   "district": "10",
+   "district_id": "010",
+   "official_page": "https://www.okhouse.gov/representatives/judd-strom"
+  },
+  {
+   "name": "John Kane",
+   "chamber": "house",
+   "district": "11",
+   "district_id": "011",
+   "official_page": "https://www.okhouse.gov/representatives/john-kane"
+  },
+  {
+   "name": "Mark Chapman",
+   "chamber": "house",
+   "district": "12",
+   "district_id": "012",
+   "official_page": "https://www.okhouse.gov/representatives/mark-chapman"
+  },
+  {
+   "name": "Neil Hays",
+   "chamber": "house",
+   "district": "13",
+   "district_id": "013",
+   "official_page": "https://www.okhouse.gov/representatives/neil-hays"
+  },
+  {
+   "name": "Chris Sneed",
+   "chamber": "house",
+   "district": "14",
+   "district_id": "014",
+   "official_page": "https://www.okhouse.gov/representatives/chris-sneed"
+  },
+  {
+   "name": "Tim Turner",
+   "chamber": "house",
+   "district": "15",
+   "district_id": "015",
+   "official_page": "https://www.okhouse.gov/representatives/tim-turner"
+  },
+  {
+   "name": "Scott Fetgatter",
+   "chamber": "house",
+   "district": "16",
+   "district_id": "016",
+   "official_page": "https://www.okhouse.gov/representatives/scott-fetgatter"
+  },
+  {
+   "name": "Jim Grego",
+   "chamber": "house",
+   "district": "17",
+   "district_id": "017",
+   "official_page": "https://www.okhouse.gov/representatives/jim-grego"
+  },
+  {
+   "name": "David Smith",
+   "chamber": "house",
+   "district": "18",
+   "district_id": "018",
+   "official_page": "https://www.okhouse.gov/representatives/david-smith"
+  },
+  {
+   "name": "Justin Humphrey",
+   "chamber": "house",
+   "district": "19",
+   "district_id": "019",
+   "official_page": "https://www.okhouse.gov/representatives/justin-humphrey"
+  },
+  {
+   "name": "Jonathan Wilk",
+   "chamber": "house",
+   "district": "20",
+   "district_id": "020",
+   "official_page": "https://www.okhouse.gov/representatives/jonathan-wilk"
+  },
+  {
+   "name": "Cody Maynard",
+   "chamber": "house",
+   "district": "21",
+   "district_id": "021",
+   "official_page": "https://www.okhouse.gov/representatives/cody-maynard"
+  },
+  {
+   "name": "Ryan Eaves",
+   "chamber": "house",
+   "district": "22",
+   "district_id": "022",
+   "official_page": "https://www.okhouse.gov/representatives/ryan-eaves"
+  },
+  {
+   "name": "Derrick Hildebrant",
+   "chamber": "house",
+   "district": "23",
+   "district_id": "023",
+   "official_page": "https://www.okhouse.gov/representatives/derrick.hildebrant"
+  },
+  {
+   "name": "Chris Banning",
+   "chamber": "house",
+   "district": "24",
+   "district_id": "024",
+   "official_page": "https://www.okhouse.gov/representatives/59th-chris-banning"
+  },
+  {
+   "name": "Ronny Johns",
+   "chamber": "house",
+   "district": "25",
+   "district_id": "025",
+   "official_page": "https://www.okhouse.gov/representatives/ronny-johns"
+  },
+  {
+   "name": "Dell Kerbs",
+   "chamber": "house",
+   "district": "26",
+   "district_id": "026",
+   "official_page": "https://www.okhouse.gov/representatives/dell-kerbs"
+  },
+  {
+   "name": "Danny Sterling",
+   "chamber": "house",
+   "district": "27",
+   "district_id": "027",
+   "official_page": "https://www.okhouse.gov/representatives/danny-sterling"
+  },
+  {
+   "name": "Danny Williams",
+   "chamber": "house",
+   "district": "28",
+   "district_id": "028",
+   "official_page": "https://www.okhouse.gov/representatives/danny-williams"
+  },
+  {
+   "name": "Kyle Hilbert",
+   "chamber": "house",
+   "district": "29",
+   "district_id": "029",
+   "official_page": "https://www.okhouse.gov/representatives/kyle-hilbert"
+  },
+  {
+   "name": "Mark Lawson",
+   "chamber": "house",
+   "district": "30",
+   "district_id": "030",
+   "official_page": "https://www.okhouse.gov/representatives/mark-lawson"
+  },
+  {
+   "name": "Collin Duel",
+   "chamber": "house",
+   "district": "31",
+   "district_id": "031",
+   "official_page": "https://www.okhouse.gov/representatives/collin-duel"
+  },
+  {
+   "name": "Jim Shaw",
+   "chamber": "house",
+   "district": "32",
+   "district_id": "032",
+   "official_page": "https://www.okhouse.gov/representatives/jim-shaw"
+  },
+  {
+   "name": "Molly Jenkins",
+   "chamber": "house",
+   "district": "33",
+   "district_id": "033",
+   "official_page": "https://www.okhouse.gov/representatives/molly-jenkins"
+  },
+  {
+   "name": "Trish Ranson",
+   "chamber": "house",
+   "district": "34",
+   "district_id": "034",
+   "official_page": "https://www.okhouse.gov/representatives/trish-ranson"
+  },
+  {
+   "name": "Dillon Travis",
+   "chamber": "house",
+   "district": "35",
+   "district_id": "035",
+   "official_page": "https://www.okhouse.gov/representatives/dillon-travis"
+  },
+  {
+   "name": "John George",
+   "chamber": "house",
+   "district": "36",
+   "district_id": "036",
+   "official_page": "https://www.okhouse.gov/representatives/john-george"
+  },
+  {
+   "name": "Ken Luttrell",
+   "chamber": "house",
+   "district": "37",
+   "district_id": "037",
+   "official_page": "https://www.okhouse.gov/representatives/ken-luttrell"
+  },
+  {
+   "name": "John Pfeiffer",
+   "chamber": "house",
+   "district": "38",
+   "district_id": "038",
+   "official_page": "https://www.okhouse.gov/representatives/john-pfeiffer"
+  },
+  {
+   "name": "Erick Harris",
+   "chamber": "house",
+   "district": "39",
+   "district_id": "039",
+   "official_page": "https://www.okhouse.gov/representatives/erick-harris"
+  },
+  {
+   "name": "Chad Caldwell",
+   "chamber": "house",
+   "district": "40",
+   "district_id": "040",
+   "official_page": "https://www.okhouse.gov/representatives/chad-caldwell"
+  },
+  {
+   "name": "Denise Crosswhite Hader",
+   "chamber": "house",
+   "district": "41",
+   "district_id": "041",
+   "official_page": "https://www.okhouse.gov/representatives/denise-crosswhitehader"
+  },
+  {
+   "name": "Cindy Roe",
+   "chamber": "house",
+   "district": "42",
+   "district_id": "042",
+   "official_page": "https://www.okhouse.gov/representatives/cynthia-roe"
+  },
+  {
+   "name": "Jay Steagall",
+   "chamber": "house",
+   "district": "43",
+   "district_id": "043",
+   "official_page": "https://www.okhouse.gov/representatives/jay-steagall"
+  },
+  {
+   "name": "Jared Deck",
+   "chamber": "house",
+   "district": "44",
+   "district_id": "044",
+   "official_page": "https://www.okhouse.gov/representatives/jared-deck"
+  },
+  {
+   "name": "Annie Menz",
+   "chamber": "house",
+   "district": "45",
+   "district_id": "045",
+   "official_page": "https://www.okhouse.gov/representatives/annie-menz"
+  },
+  {
+   "name": "Jacob Rosecrants",
+   "chamber": "house",
+   "district": "46",
+   "district_id": "046",
+   "official_page": "https://www.okhouse.gov/representatives/jacob-rosecrants"
+  },
+  {
+   "name": "Brian Hill",
+   "chamber": "house",
+   "district": "47",
+   "district_id": "047",
+   "official_page": "https://www.okhouse.gov/representatives/brian-hill"
+  },
+  {
+   "name": "Tammy Townley",
+   "chamber": "house",
+   "district": "48",
+   "district_id": "048",
+   "official_page": "https://www.okhouse.gov/representatives/tammy-townley"
+  },
+  {
+   "name": "Josh Cantrell",
+   "chamber": "house",
+   "district": "49",
+   "district_id": "049",
+   "official_page": "https://www.okhouse.gov/representatives/josh-cantrell"
+  },
+  {
+   "name": "Stacy Adams",
+   "chamber": "house",
+   "district": "50",
+   "district_id": "050",
+   "official_page": "https://www.okhouse.gov/representatives/stacy-adams"
+  },
+  {
+   "name": "Brad Boles",
+   "chamber": "house",
+   "district": "51",
+   "district_id": "051",
+   "official_page": "https://www.okhouse.gov/representatives/brad-boles"
+  },
+  {
+   "name": "Gerrid Kendrix",
+   "chamber": "house",
+   "district": "52",
+   "district_id": "052",
+   "official_page": "https://www.okhouse.gov/representatives/gerrid-kendrix"
+  },
+  {
+   "name": "Jason Blair",
+   "chamber": "house",
+   "district": "53",
+   "district_id": "053",
+   "official_page": "https://www.okhouse.gov/representatives/jason-blair"
+  },
+  {
+   "name": "Kevin West",
+   "chamber": "house",
+   "district": "54",
+   "district_id": "054",
+   "official_page": "https://www.okhouse.gov/representatives/kevin-west"
+  },
+  {
+   "name": "Nick Archer",
+   "chamber": "house",
+   "district": "55",
+   "district_id": "055",
+   "official_page": "https://www.okhouse.gov/representatives/nick-archer"
+  },
+  {
+   "name": "Dick Lowe",
+   "chamber": "house",
+   "district": "56",
+   "district_id": "056",
+   "official_page": "https://www.okhouse.gov/representatives/dick-lowe"
+  },
+  {
+   "name": "Anthony Moore",
+   "chamber": "house",
+   "district": "57",
+   "district_id": "057",
+   "official_page": "https://www.okhouse.gov/representatives/anthony-moore"
+  },
+  {
+   "name": "Carl Newton",
+   "chamber": "house",
+   "district": "58",
+   "district_id": "058",
+   "official_page": "https://www.okhouse.gov/representatives/carl-newton"
+  },
+  {
+   "name": "Mike Dobrinski",
+   "chamber": "house",
+   "district": "59",
+   "district_id": "059",
+   "official_page": "https://www.okhouse.gov/representatives/mike-dobrinski"
+  },
+  {
+   "name": "Mike Kelley",
+   "chamber": "house",
+   "district": "60",
+   "district_id": "060",
+   "official_page": "https://www.okhouse.gov/representatives/mike-kelley"
+  },
+  {
+   "name": "Kenton Patzkowsky",
+   "chamber": "house",
+   "district": "61",
+   "district_id": "061",
+   "official_page": "https://www.okhouse.gov/representatives/kenton-patzkowsky"
+  },
+  {
+   "name": "Daniel Pae",
+   "chamber": "house",
+   "district": "62",
+   "district_id": "062",
+   "official_page": "https://www.okhouse.gov/representatives/daniel-pae"
+  },
+  {
+   "name": "Trey Caldwell",
+   "chamber": "house",
+   "district": "63",
+   "district_id": "063",
+   "official_page": "https://www.okhouse.gov/representatives/trey-caldwell"
+  },
+  {
+   "name": "Rande Worthen",
+   "chamber": "house",
+   "district": "64",
+   "district_id": "064",
+   "official_page": "https://www.okhouse.gov/representatives/rande-worthen"
+  },
+  {
+   "name": "Toni Hasenbeck",
+   "chamber": "house",
+   "district": "65",
+   "district_id": "065",
+   "official_page": "https://www.okhouse.gov/representatives/toni-hasenbeck"
+  },
+  {
+   "name": "Clay Staires",
+   "chamber": "house",
+   "district": "66",
+   "district_id": "066",
+   "official_page": "https://www.okhouse.gov/representatives/clay-staires"
+  },
+  {
+   "name": "Rob Hall",
+   "chamber": "house",
+   "district": "67",
+   "district_id": "067",
+   "official_page": "https://www.okhouse.gov/representatives/rob-hall"
+  },
+  {
+   "name": "Mike Lay",
+   "chamber": "house",
+   "district": "68",
+   "district_id": "068",
+   "official_page": "https://www.okhouse.gov/representatives/mike-lay"
+  },
+  {
+   "name": "Mark Tedford",
+   "chamber": "house",
+   "district": "69",
+   "district_id": "069",
+   "official_page": "https://www.okhouse.gov/representatives/mark-tedford"
+  },
+  {
+   "name": "Suzanne Schreiber",
+   "chamber": "house",
+   "district": "70",
+   "district_id": "070",
+   "official_page": "https://www.okhouse.gov/representatives/suzanne-schreiber"
+  },
+  {
+   "name": "Amanda Clinton",
+   "chamber": "house",
+   "district": "71",
+   "district_id": "071",
+   "official_page": "https://www.okhouse.gov/representatives/amanda-clinton"
+  },
+  {
+   "name": "Michelle McCane",
+   "chamber": "house",
+   "district": "72",
+   "district_id": "072",
+   "official_page": "https://www.okhouse.gov/representatives/michelle-mccane"
+  },
+  {
+   "name": "Ron Stewart",
+   "chamber": "house",
+   "district": "73",
+   "district_id": "073",
+   "official_page": "https://www.okhouse.gov/representatives/ronald-stewart"
+  },
+  {
+   "name": "Kevin Norwood",
+   "chamber": "house",
+   "district": "74",
+   "district_id": "074",
+   "official_page": "https://www.okhouse.gov/representatives/kevin-norwood"
+  },
+  {
+   "name": "T.J. Marti",
+   "chamber": "house",
+   "district": "75",
+   "district_id": "075",
+   "official_page": "https://www.okhouse.gov/representatives/tj-marti"
+  },
+  {
+   "name": "Ross Ford",
+   "chamber": "house",
+   "district": "76",
+   "district_id": "076",
+   "official_page": "https://www.okhouse.gov/representatives/ross-ford"
+  },
+  {
+   "name": "Meloyde Blancett",
+   "chamber": "house",
+   "district": "78",
+   "district_id": "078",
+   "official_page": "https://www.okhouse.gov/representatives/meloyde-blancett"
+  },
+  {
+   "name": "Melissa Provenzano",
+   "chamber": "house",
+   "district": "79",
+   "district_id": "079",
+   "official_page": "https://www.okhouse.gov/representatives/melissa-provenzano"
+  },
+  {
+   "name": "Stan May",
+   "chamber": "house",
+   "district": "80",
+   "district_id": "080",
+   "official_page": "https://www.okhouse.gov/representatives/stan-may"
+  },
+  {
+   "name": "Mike Osburn",
+   "chamber": "house",
+   "district": "81",
+   "district_id": "081",
+   "official_page": "https://www.okhouse.gov/representatives/mike-osburn"
+  },
+  {
+   "name": "Nicole Miller",
+   "chamber": "house",
+   "district": "82",
+   "district_id": "082",
+   "official_page": "https://www.okhouse.gov/representatives/nicole-miller"
+  },
+  {
+   "name": "Eric Roberts",
+   "chamber": "house",
+   "district": "83",
+   "district_id": "083",
+   "official_page": "https://www.okhouse.gov/representatives/eric-roberts"
+  },
+  {
+   "name": "Tammy West",
+   "chamber": "house",
+   "district": "84",
+   "district_id": "084",
+   "official_page": "https://www.okhouse.gov/representatives/tammy-west"
+  },
+  {
+   "name": "Cyndi Munson",
+   "chamber": "house",
+   "district": "85",
+   "district_id": "085",
+   "official_page": "https://www.okhouse.gov/representatives/cyndi-munson"
+  },
+  {
+   "name": "David Hardin",
+   "chamber": "house",
+   "district": "86",
+   "district_id": "086",
+   "official_page": "https://www.okhouse.gov/representatives/david-hardin"
+  },
+  {
+   "name": "Ellyn Hefner",
+   "chamber": "house",
+   "district": "87",
+   "district_id": "087",
+   "official_page": "https://www.okhouse.gov/representatives/ellyn-hefner"
+  },
+  {
+   "name": "Ellen Pogemiller",
+   "chamber": "house",
+   "district": "88",
+   "district_id": "088",
+   "official_page": "https://www.okhouse.gov/representatives/ellen-pogemiller"
+  },
+  {
+   "name": "Arturo Alonso",
+   "chamber": "house",
+   "district": "89",
+   "district_id": "089",
+   "official_page": "https://www.okhouse.gov/representatives/arturo-alonsosandoval"
+  },
+  {
+   "name": "Emily Gise",
+   "chamber": "house",
+   "district": "90",
+   "district_id": "090",
+   "official_page": "https://www.okhouse.gov/representatives/emily-gise"
+  },
+  {
+   "name": "Chris Kannady",
+   "chamber": "house",
+   "district": "91",
+   "district_id": "091",
+   "official_page": "https://www.okhouse.gov/representatives/chris-kannady"
+  },
+  {
+   "name": "Sam Wargin Grimaldo",
+   "chamber": "house",
+   "district": "92",
+   "district_id": "092",
+   "official_page": "https://www.okhouse.gov/representatives/sam-wargingrimaldo"
+  },
+  {
+   "name": "Mickey Dollens",
+   "chamber": "house",
+   "district": "93",
+   "district_id": "093",
+   "official_page": "https://www.okhouse.gov/representatives/mickey-dollens"
+  },
+  {
+   "name": "Andy Fugate",
+   "chamber": "house",
+   "district": "94",
+   "district_id": "094",
+   "official_page": "https://www.okhouse.gov/representatives/andy-fugate"
+  },
+  {
+   "name": "Max Wolfley",
+   "chamber": "house",
+   "district": "95",
+   "district_id": "095",
+   "official_page": "https://www.okhouse.gov/representatives/max-wolfley"
+  },
+  {
+   "name": "Preston Stinson",
+   "chamber": "house",
+   "district": "96",
+   "district_id": "096",
+   "official_page": "https://www.okhouse.gov/representatives/preston-stinson"
+  },
+  {
+   "name": "Aletia Timmons",
+   "chamber": "house",
+   "district": "97",
+   "district_id": "097",
+   "official_page": "https://www.okhouse.gov/representatives/aletia-timmons"
+  },
+  {
+   "name": "Gabe Woolley",
+   "chamber": "house",
+   "district": "98",
+   "district_id": "098",
+   "official_page": "https://www.okhouse.gov/representatives/gabe-woolley"
+  },
+  {
+   "name": "Marilyn Stark",
+   "chamber": "house",
+   "district": "100",
+   "district_id": "100",
+   "official_page": "https://www.okhouse.gov/representatives/marilyn-stark"
+  },
+  {
+   "name": "Robert Manger",
+   "chamber": "house",
+   "district": "101",
+   "district_id": "101",
+   "official_page": "https://www.okhouse.gov/representatives/robert-manger"
+  },
+  {
+   "name": "Micheal Bergstrom",
+   "chamber": "senate",
+   "district": "1",
+   "district_id": "001",
+   "official_page": "https://oksenate.gov/contact-senator?sid=1838"
+  },
+  {
+   "name": "Ally Seifried",
+   "chamber": "senate",
+   "district": "2",
+   "district_id": "002",
+   "official_page": "https://oksenate.gov/contact-senator?sid=1523279"
+  },
+  {
+   "name": "Julie McIntosh",
+   "chamber": "senate",
+   "district": "3",
+   "district_id": "003",
+   "official_page": "https://oksenate.gov/senators/julie-mcintosh"
+  },
+  {
+   "name": "Tom Woods",
+   "chamber": "senate",
+   "district": "4",
+   "district_id": "004",
+   "official_page": "https://oksenate.gov/contact-senator?sid=1523280"
+  },
+  {
+   "name": "George Burns",
+   "chamber": "senate",
+   "district": "5",
+   "district_id": "005",
+   "official_page": "https://oksenate.gov/contact-senator?sid=1521373"
+  },
+  {
+   "name": "David Bullard",
+   "chamber": "senate",
+   "district": "6",
+   "district_id": "006",
+   "official_page": "https://oksenate.gov/contact-senator?sid=1843"
+  },
+  {
+   "name": "Warren Hamilton",
+   "chamber": "senate",
+   "district": "7",
+   "district_id": "007",
+   "official_page": "https://oksenate.gov/contact-senator?sid=1521374"
+  },
+  {
+   "name": "Bryan Logan",
+   "chamber": "senate",
+   "district": "8",
+   "district_id": "008",
+   "official_page": "https://oksenate.gov/senators/bryan-logan"
+  },
+  {
+   "name": "Avery Frix",
+   "chamber": "senate",
+   "district": "9",
+   "district_id": "009",
+   "official_page": "https://oksenate.gov/senators/avery-frix"
+  },
+  {
+   "name": "Bill Coleman",
+   "chamber": "senate",
+   "district": "10",
+   "district_id": "010",
+   "official_page": "https://oksenate.gov/contact-senator?sid=1844"
+  },
+  {
+   "name": "Regina Goodwin",
+   "chamber": "senate",
+   "district": "11",
+   "district_id": "011",
+   "official_page": "https://oksenate.gov/senators/regina-goodwin"
+  },
+  {
+   "name": "Todd Gollihare",
+   "chamber": "senate",
+   "district": "12",
+   "district_id": "012",
+   "official_page": "https://oksenate.gov/contact-senator?sid=1523282"
+  },
+  {
+   "name": "Jonathan Wingard",
+   "chamber": "senate",
+   "district": "13",
+   "district_id": "013",
+   "official_page": "https://oksenate.gov/senators/jonathan-wingard"
+  },
+  {
+   "name": "Jerry Alvord",
+   "chamber": "senate",
+   "district": "14",
+   "district_id": "014",
+   "official_page": "https://oksenate.gov/contact-senator?sid=1523283"
+  },
+  {
+   "name": "Lisa Standridge",
+   "chamber": "senate",
+   "district": "15",
+   "district_id": "015",
+   "official_page": "https://oksenate.gov/senators/lisa-standridge"
+  },
+  {
+   "name": "Mary Boren",
+   "chamber": "senate",
+   "district": "16",
+   "district_id": "016",
+   "official_page": "https://oksenate.gov/contact-senator?sid=1841"
+  },
+  {
+   "name": "Shane Jett",
+   "chamber": "senate",
+   "district": "17",
+   "district_id": "017",
+   "official_page": "https://oksenate.gov/contact-senator?sid=1521375"
+  },
+  {
+   "name": "Jack Stewart",
+   "chamber": "senate",
+   "district": "18",
+   "district_id": "018",
+   "official_page": "https://oksenate.gov/contact-senator?sid=1523284"
+  },
+  {
+   "name": "Roland Pederson",
+   "chamber": "senate",
+   "district": "19",
+   "district_id": "019",
+   "official_page": "https://oksenate.gov/contact-senator?sid=1892"
+  },
+  {
+   "name": "Chuck Hall",
+   "chamber": "senate",
+   "district": "20",
+   "district_id": "020",
+   "official_page": "https://oksenate.gov/contact-senator?sid=1850"
+  },
+  {
+   "name": "Randy Grellner",
+   "chamber": "senate",
+   "district": "21",
+   "district_id": "021",
+   "official_page": "https://oksenate.gov/senators/randy-grellner"
+  },
+  {
+   "name": "Kristen Thompson",
+   "chamber": "senate",
+   "district": "22",
+   "district_id": "022",
+   "official_page": "https://oksenate.gov/contact-senator?sid=1523285"
+  },
+  {
+   "name": "Lonnie Paxton",
+   "chamber": "senate",
+   "district": "23",
+   "district_id": "023",
+   "official_page": "https://oksenate.gov/contact-senator?sid=1893"
+  },
+  {
+   "name": "Brian Guthrie",
+   "chamber": "senate",
+   "district": "25",
+   "district_id": "025",
+   "official_page": "https://oksenate.gov/senators/brian-guthrie"
+  },
+  {
+   "name": "Darcy Jech",
+   "chamber": "senate",
+   "district": "26",
+   "district_id": "026",
+   "official_page": "https://oksenate.gov/contact-senator?sid=1855"
+  },
+  {
+   "name": "Casey Murdock",
+   "chamber": "senate",
+   "district": "27",
+   "district_id": "027",
+   "official_page": "https://oksenate.gov/contact-senator?sid=1862"
+  },
+  {
+   "name": "Grant Green",
+   "chamber": "senate",
+   "district": "28",
+   "district_id": "028",
+   "official_page": "https://oksenate.gov/contact-senator?sid=1523286"
+  },
+  {
+   "name": "Julie Daniels",
+   "chamber": "senate",
+   "district": "29",
+   "district_id": "029",
+   "official_page": "https://oksenate.gov/contact-senator?sid=1846"
+  },
+  {
+   "name": "Julia Kirt",
+   "chamber": "senate",
+   "district": "30",
+   "district_id": "030",
+   "official_page": "https://oksenate.gov/contact-senator?sid=1857"
+  },
+  {
+   "name": "Spencer Kern",
+   "chamber": "senate",
+   "district": "31",
+   "district_id": "031",
+   "official_page": "https://oksenate.gov/senators/spencer-kern"
+  },
+  {
+   "name": "Dusty Deevers",
+   "chamber": "senate",
+   "district": "32",
+   "district_id": "032",
+   "official_page": "https://oksenate.gov/contact-senator?sid=1861"
+  },
+  {
+   "name": "Christi Gillespie",
+   "chamber": "senate",
+   "district": "33",
+   "district_id": "033",
+   "official_page": "https://oksenate.gov/senators/christi-gillespie"
+  },
+  {
+   "name": "Dana Prieto",
+   "chamber": "senate",
+   "district": "34",
+   "district_id": "034",
+   "official_page": "https://oksenate.gov/contact-senator?sid=1523287"
+  },
+  {
+   "name": "Jo Anna Dossett",
+   "chamber": "senate",
+   "district": "35",
+   "district_id": "035",
+   "official_page": "https://oksenate.gov/contact-senator?sid=1521376"
+  },
+  {
+   "name": "John Haste",
+   "chamber": "senate",
+   "district": "36",
+   "district_id": "036",
+   "official_page": "https://oksenate.gov/contact-senator?sid=1851"
+  },
+  {
+   "name": "Aaron Reinhardt",
+   "chamber": "senate",
+   "district": "37",
+   "district_id": "037",
+   "official_page": "https://oksenate.gov/senators/aaron-reinhardt"
+  },
+  {
+   "name": "Brent Howard",
+   "chamber": "senate",
+   "district": "38",
+   "district_id": "038",
+   "official_page": "https://oksenate.gov/contact-senator?sid=1853"
+  },
+  {
+   "name": "Dave Rader",
+   "chamber": "senate",
+   "district": "39",
+   "district_id": "039",
+   "official_page": "https://oksenate.gov/contact-senator?sid=1898"
+  },
+  {
+   "name": "Carri Hicks",
+   "chamber": "senate",
+   "district": "40",
+   "district_id": "040",
+   "official_page": "https://oksenate.gov/contact-senator?sid=1852"
+  },
+  {
+   "name": "Adam Pugh",
+   "chamber": "senate",
+   "district": "41",
+   "district_id": "041",
+   "official_page": "https://oksenate.gov/contact-senator?sid=1899"
+  },
+  {
+   "name": "Brenda Stanley",
+   "chamber": "senate",
+   "district": "42",
+   "district_id": "042",
+   "official_page": "https://oksenate.gov/contact-senator?sid=1900"
+  },
+  {
+   "name": "Kendal Sacchieri",
+   "chamber": "senate",
+   "district": "43",
+   "district_id": "043",
+   "official_page": "https://oksenate.gov/senators/kendal-sacchieri"
+  },
+  {
+   "name": "Michael Brooks",
+   "chamber": "senate",
+   "district": "44",
+   "district_id": "044",
+   "official_page": "https://oksenate.gov/contact-senator?sid=1842"
+  },
+  {
+   "name": "Paul Rosino",
+   "chamber": "senate",
+   "district": "45",
+   "district_id": "045",
+   "official_page": "https://oksenate.gov/contact-senator?sid=1902"
+  },
+  {
+   "name": "Mark Mann",
+   "chamber": "senate",
+   "district": "46",
+   "district_id": "046",
+   "official_page": "https://oksenate.gov/senators/mark-mann"
+  },
+  {
+   "name": "Kelly Hines",
+   "chamber": "senate",
+   "district": "47",
+   "district_id": "047",
+   "official_page": "https://oksenate.gov/senators/kelly-hines"
+  },
+  {
+   "name": "Nikki Nice",
+   "chamber": "senate",
+   "district": "48",
+   "district_id": "048",
+   "official_page": "https://oksenate.gov/senators/nikki-nice"
+  }
+ ]
+}

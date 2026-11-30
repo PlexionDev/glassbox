@@ -610,6 +610,10 @@ const ECONOMY: Economy = ECON?.chosen ?? "typical";
 // credit shock enters the baseline channel only, so it has no effect here. Expansion has no stress path.
 const DOWNTURN_STRESS = { treasuryShiftPp: -1, riskPremiumUp: 0.02, constructionSpreadUp: 0.02, costToValueDriftPct: 1, jobs: -0.01, lf: -0.005, creditShock: [60, 60] } as const;
 const DOWNTURN_STRESS_LABEL = "downturn includes the recession stress path (E-043), a stress assumption, not a fitted relationship";
+/** D-444: the plain on-screen line when the national rail stop layer is missing (no codes, no dashes). */
+const RAIL_MISSING_LIMIT = "Rail stations are missing: the national map of rail stops could not be read from an allowed source, so this estimate counts homes near frequent bus stops only. Homes near rail stations are left out, so the range reads low wherever rail service runs, most of all in Philadelphia and Pittsburgh.";
+/** D-444: the same, where the state has no frequent bus stops in the data either, so nothing is counted at all. */
+const RAIL_MISSING_NONE_LIMIT = "Rail stations are missing: the national map of rail stops could not be read from an allowed source, and this state has no frequent bus stops in the data, so this estimate counts no station areas and shows no added homes. That is a gap in the data, not a finding that homes near transit would not be added.";
 const STRESS_APPLIES_TO = ["adu_benchmark", "adu_types_variant", "missing_middle_benchmark", "tod_benchmark (with its radius and definition variants)"] as const;
 // E-135 amendment 1 (D-173): opt-in lever increments that do not read the baseline also take it under downturn.
 const LEVER_STRESS_APPLIES_TO = ["commercial_by_right_scenario (every variant)", "manufactured_housing_scenario: chassis channel (road301; absorption)", "office_conversion_scenario (every variant and cross-check)"] as const;
@@ -1785,7 +1789,11 @@ async function main(): Promise<void> {
   // Major transit stops (D-053, California PRC 21064.3 style): rail and light-rail stations count;
   // street-running trolley stops count only under the frequent-bus test, which needs schedule
   // data not yet cleared — so they are left out of the central case and shown as a variant.
-  const allRailStops = await read<{ lat: number; lon: number; street_running: boolean }>("rail_stops", ["lat", "lon", "street_running"]);
+  // D-444 (Paul, 2026-11-30, "keep it. Say plainly on screen what's missing"): when the input withdrawals apply, the
+  // national rail stop layer (its source refused by the access gate, no allowed replacement yet) is left out: the
+  // transit benchmark counts frequent bus stops only and says so in its limits
+  const RAIL_WITHDRAWN = withdrawnTables().has("rail_stops");
+  const allRailStops = RAIL_WITHDRAWN ? [] : await read<{ lat: number; lon: number; street_running: boolean }>("rail_stops", ["lat", "lon", "street_running"]);
   // D-239 (Paul 2026-10-20): major stops also include stops a bus route (BRT included) serves every 15 minutes or
   // better in both weekday peaks, from the GTFS feeds NTD reporters submit to FTA (D-241; table frequent_bus_stops, adapter
   // adapters/national/gtfs_frequent_stops.py; PRC 21155(b) service interval). Optional table: absent = rail only.
@@ -4197,6 +4205,7 @@ async function main(): Promise<void> {
           disclosure: PARKING_CAP_DISCLOSURE, bias: "under" } } : {}) },
       {
         ...scenarioJson(tod), ...TOD_EVIDENCE,
+        ...(RAIL_WITHDRAWN ? { rail_stops: "missing", limits: [todHomes.some((h) => h > 0) ? RAIL_MISSING_LIMIT : RAIL_MISSING_NONE_LIMIT] } : {}),
         major_transit_stop: (freqBusStops.length || existsSync(FREQ_TABLE)) && !TOD_RAIL
           ? (F5_TOD && !TOD_RAIL ? "D-378 (tod_frequency): " : "") + "D-239: a rail (subway, commuter rail) or light-rail station (California PRC 21064.3; street-running trolley stops excluded), or a stop served by a bus route (BRT included) with a headway of " + (F5_TOD && !TOD_RAIL ? F5_TOD : "15") + " minutes or less in both weekday peaks (07:00-09:00 and 16:00-18:00; California PRC 21155(b) service interval), from the GTFS feeds NTD reporters submit to FTA (public domain under FTA's NTD requirement; only the weblinks FTA publishes, D-241; skipped links are listed by the adapter). Stations: U.S. DOT/BTS National Transit Map (CC-BY 3.0 US); bus: adapters/national/gtfs_frequent_stops.py"
           : "California PRC 21064.3 style: rail (subway, commuter rail) and light-rail stations; street-running trolley stops and intersections of 15-minute bus routes qualify only by the frequency test, which awaits schedule data (excluded here). Stops: U.S. DOT/BTS National Transit Map (CC-BY 3.0 US)",

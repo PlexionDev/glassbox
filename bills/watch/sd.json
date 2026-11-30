@@ -1,0 +1,394 @@
+{
+ "schema_version": 1,
+ "state": "SD",
+ "state_name": "South Dakota",
+ "checked_utc": "2026-11-29T23:37:34Z",
+ "check_date": "2026-11-29",
+ "verdict": "read",
+ "session": {
+  "name": "101st Session (2026)",
+  "ends": "2026-03-30",
+  "basis": "The South Dakota Constitution (art. III, sec. 6) limits an even-year session to 35 legislative days; the 2026 session's last day was March 30, 2026 (veto day). The watch reads whichever regular session the Legislature's API marks as current, so the 2027 session replaces this entry when it becomes current. 'Signed by the Governor' in a bill's action log is enactment; 'Vetoed by the Governor' a veto; 'Deferred to the 41st legislative day' ends a bill."
+ },
+ "rule": {
+  "file": "bills/watch/housing_rule.yaml",
+  "sha256": "e08546ab98a17e6c72f8fd678574507b9d399c0a01c15783a5c6ff2a2b72ebc9",
+  "relevance_sha256": "a9d1fdc045eb5b2dd4ffed45f3e07c168fe2a04fdbb996a358538c895355b286"
+ },
+ "access": {
+  "robots": {
+   "host": "sdlegislature.gov",
+   "robots_url": "https://sdlegislature.gov/robots.txt",
+   "checked_utc": "2026-11-29T23:37:34Z",
+   "verdict": "robots read",
+   "root_allowed": true
+  },
+  "reads": [
+   {
+    "url": "https://sdlegislature.gov/api/Sessions",
+    "accessed_utc": "2026-11-29T23:37:35Z",
+    "verdict": "read",
+    "bytes": 14524,
+    "sha256": "6984f6f790f983cc603cd37c01075f112f03a5cb6ab54fa58acc3163b17067b7"
+   },
+   {
+    "url": "https://sdlegislature.gov/api/Bills/Session/71",
+    "accessed_utc": "2026-11-29T23:37:37Z",
+    "verdict": "read",
+    "bytes": 337011,
+    "sha256": "63f12c0986e80f79f8bb55a784b4f08017ef1aac740c2cd96f90b1506fce2b07"
+   }
+  ],
+  "current_session": {
+   "SessionId": 71,
+   "Year": "2026",
+   "LongName": "One Hundred First Session",
+   "StartDate": "2026-01-13T00:00:00-06:00"
+  }
+ },
+ "bills_in_record": 571,
+ "bills": [
+  {
+   "id": "hb1036",
+   "number": "HB 1036",
+   "title": "limit annual valuation increases on owner-occupied single-family dwellings and nonagricultural property",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
+   "last_action": "Table",
+   "last_action_date": "2026-01-22",
+   "printers_numbers": [],
+   "official_url": "https://sdlegislature.gov/Session/Bill/26594",
+   "text_url": null,
+   "matched": [
+    "title: dwellings?",
+    "title: single-family"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb1113",
+   "number": "HB 1113",
+   "title": "establish a manufactured housing downpayment assistance program",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
+   "last_action": "Do Pass",
+   "last_action_date": "2026-02-24",
+   "printers_numbers": [],
+   "official_url": "https://sdlegislature.gov/Session/Bill/26971",
+   "text_url": null,
+   "matched": [
+    "title: housing",
+    "title: manufactured (?:housing|homes?)"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb1231",
+   "number": "HB 1231",
+   "title": "clarify documentation requirements for assistance animals in rental dwelling units",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
+   "last_action": "Table",
+   "last_action_date": "2026-02-11",
+   "printers_numbers": [],
+   "official_url": "https://sdlegislature.gov/Session/Bill/26843",
+   "text_url": null,
+   "matched": [
+    "title: dwelling units?",
+    "title: dwellings?"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb1253",
+   "number": "HB 1253",
+   "title": "adjust the assessment methodology for owner-occupied single-family dwellings and nonagricultural property",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
+   "last_action": "Do Pass as amended",
+   "last_action_date": "2026-03-09",
+   "printers_numbers": [],
+   "official_url": "https://sdlegislature.gov/Session/Bill/26727",
+   "text_url": null,
+   "matched": [
+    "title: dwellings?",
+    "title: single-family"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb1307",
+   "number": "HB 1307",
+   "title": "limit the annual increase in assessed value of each owner-occupied single-family dwelling",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
+   "last_action": "Table",
+   "last_action_date": "2026-02-19",
+   "printers_numbers": [],
+   "official_url": "https://sdlegislature.gov/Session/Bill/27292",
+   "text_url": null,
+   "matched": [
+    "title: dwellings?",
+    "title: single-family"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb1312",
+   "number": "HB 1312",
+   "title": "limit annual valuation increases on owner-occupied single-family dwellings and provide an exception for mill rate limitations on taxing districts",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
+   "last_action": "Defer to the 41st legislative day",
+   "last_action_date": "2026-02-17",
+   "printers_numbers": [],
+   "official_url": "https://sdlegislature.gov/Session/Bill/27275",
+   "text_url": null,
+   "matched": [
+    "title: dwellings?",
+    "title: single-family"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb1325",
+   "number": "HB 1325",
+   "title": "prohibit the Board of Regents and institutions under its control from requiring certain students to reside in on-campus housing or purchase meal plans",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
+   "last_action": "Defer to the 41st legislative day",
+   "last_action_date": "2026-02-11",
+   "printers_numbers": [],
+   "official_url": "https://sdlegislature.gov/Session/Bill/26766",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb76",
+   "number": "SB 76",
+   "title": "authorize loans from the South Dakota housing infrastructure fund for airport infrastructure",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "Signed by the Governor",
+   "last_action_date": "2026-03-30",
+   "printers_numbers": [],
+   "official_url": "https://sdlegislature.gov/Session/Bill/26866",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb91",
+   "number": "SB 91",
+   "title": "clarify the procedure for petitioning a board of county commissioners for a change to the comprehensive plan or zoning ordinances",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "Signed by the Governor",
+   "last_action_date": "2026-02-23",
+   "printers_numbers": [],
+   "official_url": "https://sdlegislature.gov/Session/Bill/26742",
+   "text_url": null,
+   "matched": [
+    "title: zoning"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb129",
+   "number": "SB 129",
+   "title": "update references in certain statutes to the 2024 standard building codes",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "Signed by the Governor",
+   "last_action_date": "2026-03-04",
+   "printers_numbers": [],
+   "official_url": "https://sdlegislature.gov/Session/Bill/27050",
+   "text_url": null,
+   "matched": [
+    "title: building codes?"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb144",
+   "number": "SB 144",
+   "title": "provide property tax relief to certain senior owners of owner-occupied single-family dwellings",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
+   "last_action": "Defer to the 41st legislative day",
+   "last_action_date": "2026-02-18",
+   "printers_numbers": [],
+   "official_url": "https://sdlegislature.gov/Session/Bill/26931",
+   "text_url": null,
+   "matched": [
+    "title: dwellings?",
+    "title: single-family"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb166",
+   "number": "SB 166",
+   "title": "require boards of county commissioners and county planning and zoning commissions to hold meetings after certain times or provide recordings of meetings to the public for later viewing",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
+   "last_action": "Defer to the 41st legislative day",
+   "last_action_date": "2026-02-11",
+   "printers_numbers": [],
+   "official_url": "https://sdlegislature.gov/Session/Bill/26600",
+   "text_url": null,
+   "matched": [
+    "title: zoning"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb204",
+   "number": "SB 204",
+   "title": "revise certain criteria for loans from the South Dakota housing infrastructure fund",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "Signed by the Governor",
+   "last_action_date": "2026-03-30",
+   "printers_numbers": [],
+   "official_url": "https://sdlegislature.gov/Session/Bill/27131",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb209",
+   "number": "SB 209",
+   "title": "authorize the creation of land banks",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
+   "last_action": "Table",
+   "last_action_date": "2026-02-17",
+   "printers_numbers": [],
+   "official_url": "https://sdlegislature.gov/Session/Bill/26735",
+   "text_url": null,
+   "matched": [
+    "title: land banks?"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb216",
+   "number": "SB 216",
+   "title": "limit annual valuation increases on owner-occupied single-family dwellings and provide an exception for mill rate limitations on taxing districts",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
+   "last_action": "Defer to the 41st legislative day",
+   "last_action_date": "2026-02-23",
+   "printers_numbers": [],
+   "official_url": "https://sdlegislature.gov/Session/Bill/27232",
+   "text_url": null,
+   "matched": [
+    "title: dwellings?",
+    "title: single-family"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  }
+ ],
+ "encoded_checks": [],
+ "summary": "15 housing bills in South Dakota's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox).",
+ "last_read": "2026-11-29T23:37:34Z",
+ "source": "official"
+}
