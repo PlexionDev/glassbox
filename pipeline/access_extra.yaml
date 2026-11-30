@@ -163,6 +163,51 @@ hosts:
   - host: le.utah.gov
     used_by: "bills/watch.py (D-442 bill watch: the Utah Legislature's bill list and each listed bill's status page)"
     terms_basis: "Utah Legislature terms of use (le.utah.gov/documents/disclaimer.htm, read through the guard 2026-11-29, visible-text SHA-256 a24170f273ac559f..., bills/watch/terms_reviews.json): information may not be used for commercial gain without proper attribution of source; legislative records are public under GRAMA; no clause restricting automated access; robots Crawl-delay 10 s honoured"
+  - host: www.capitol.hawaii.gov
+    used_by: "bills/watch.py (D-442 bill watch: the Hawaii State Legislature's bill status pages)"
+    terms_basis: "No terms, disclaimer, legal or policy link on the home page (www.capitol.hawaii.gov, read through the guard 2026-11-29; bills/watch/terms_reviews.json HI); official legislative records, public; no clause restricting automated access found"
+  - host: data.capitol.hawaii.gov
+    used_by: "bills/watch.py (D-442 bill watch: the Hawaii State Legislature's bill status pages)"
+    terms_basis: "No terms, disclaimer, legal or policy link on the home page (www.capitol.hawaii.gov, read through the guard 2026-11-29; bills/watch/terms_reviews.json HI); official legislative records, public; no clause restricting automated access found"
+  - host: legislature.maine.gov
+    used_by: "bills/watch.py (D-442 bill watch: the Maine Legislature's bill lists and status pages)"
+    terms_basis: "No terms, disclaimer, legal or policy link on the home page (legislature.maine.gov, read through the guard 2026-11-29; bills/watch/terms_reviews.json ME); official legislative records, public; no clause restricting automated access found"
+  - host: nebraskalegislature.gov
+    used_by: "bills/watch.py (D-442 bill watch: the Nebraska Legislature's bill lists and status pages)"
+    terms_basis: "Disclaimer page (nebraskalegislature.gov/contact/disclaimer.php, read through the guard 2026-11-29, visible-text SHA-256 0fab31297fc24e7e...; bills/watch/terms_reviews.json): no sentence on automated access, copying or reuse"
+  - host: ndlegis.gov
+    used_by: "bills/watch.py (D-442 bill watch: the North Dakota Legislative Assembly's bill lists and status pages)"
+    terms_basis: "Disclaimer page (ndlegis.gov/disclaimer, read through the guard 2026-11-29, visible-text SHA-256 dcd361db7c3327f9...; bills/watch/terms_reviews.json): visitor logging only; no clause restricting automated access or reuse"
+  - host: www.ndlegis.gov
+    used_by: "bills/watch.py (D-442 bill watch: the North Dakota Legislative Assembly's bill lists and status pages)"
+    terms_basis: "Disclaimer page (ndlegis.gov/disclaimer, read through the guard 2026-11-29, visible-text SHA-256 dcd361db7c3327f9...; bills/watch/terms_reviews.json): visitor logging only; no clause restricting automated access or reuse"
+  - host: www.rilegislature.gov
+    used_by: "bills/watch.py (D-442 bill watch: the Rhode Island General Assembly's bill status reports)"
+    terms_basis: "No terms, disclaimer, legal or policy link on the home page (www.rilegislature.gov, read through the guard 2026-11-29; bills/watch/terms_reviews.json RI); official legislative records, public; no clause restricting automated access found"
+  - host: webserver.rilegislature.gov
+    used_by: "bills/watch.py (D-442 bill watch: the Rhode Island General Assembly's bill status reports)"
+    terms_basis: "No terms, disclaimer, legal or policy link on the home page (www.rilegislature.gov, read through the guard 2026-11-29; bills/watch/terms_reviews.json RI); official legislative records, public; no clause restricting automated access found"
+  - host: status.rilegislature.gov
+    used_by: "bills/watch.py (D-442 bill watch: the Rhode Island General Assembly's bill status reports)"
+    terms_basis: "No terms, disclaimer, legal or policy link on the home page (www.rilegislature.gov, read through the guard 2026-11-29; bills/watch/terms_reviews.json RI); official legislative records, public; no clause restricting automated access found"
+  - host: sdlegislature.gov
+    used_by: "bills/watch.py (D-442 bill watch: the South Dakota Legislature's bill lists and API)"
+    terms_basis: "No terms, disclaimer, legal or policy link on the home page (sdlegislature.gov, read through the guard 2026-11-29; bills/watch/terms_reviews.json SD); official legislative records, public; no clause restricting automated access found; the home page is drawn by script, so its links may not all be in the HTML read"
+  - host: mylrc.sdlegislature.gov
+    used_by: "bills/watch.py (D-442 bill watch: the South Dakota Legislature's bill lists and API)"
+    terms_basis: "No terms, disclaimer, legal or policy link on the home page (sdlegislature.gov, read through the guard 2026-11-29; bills/watch/terms_reviews.json SD); official legislative records, public; no clause restricting automated access found; the home page is drawn by script, so its links may not all be in the HTML read"
+  - host: legislature.vermont.gov
+    used_by: "bills/watch.py (D-442 bill watch: the Vermont General Assembly's bill lists and status pages)"
+    terms_basis: "Disclaimers page (legislature.vermont.gov/home/site-resources/disclaimers, read through the guard 2026-11-29, visible-text SHA-256 d9eaa7dacf42ea2f...; bills/watch/terms_reviews.json): prohibits unauthorized attempts to upload or change information; nothing restricts reading or reuse"
+  - host: wyoleg.gov
+    used_by: "bills/watch.py (D-442 bill watch: the Wyoming Legislature's bill lists and API)"
+    terms_basis: "No terms, disclaimer, legal or policy link on the home page (wyoleg.gov, read through the guard 2026-11-29; bills/watch/terms_reviews.json WY); official legislative records, public; no clause restricting automated access found; the home page is drawn by script, so its links may not all be in the HTML read"
+  - host: www.wyoleg.gov
+    used_by: "bills/watch.py (D-442 bill watch: the Wyoming Legislature's bill lists and API)"
+    terms_basis: "No terms, disclaimer, legal or policy link on the home page (wyoleg.gov, read through the guard 2026-11-29; bills/watch/terms_reviews.json WY); official legislative records, public; no clause restricting automated access found; the home page is drawn by script, so its links may not all be in the HTML read"
+  - host: web.wyoleg.gov
+    used_by: "bills/watch.py (D-442 bill watch: the Wyoming Legislature's bill lists and API)"
+    terms_basis: "No terms, disclaimer, legal or policy link on the home page (wyoleg.gov, read through the guard 2026-11-29; bills/watch/terms_reviews.json WY); official legislative records, public; no clause restricting automated access found; the home page is drawn by script, so its links may not all be in the HTML read"
 
 # Per-dataset terms rows (Part C parcel coverage audit, D-290 decision 3, approved D-297). Config only: the guard
 # reads the hosts list above, never this list, so a dataset row does not clear a host and a host basis does not

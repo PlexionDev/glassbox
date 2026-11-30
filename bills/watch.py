@@ -54,14 +54,18 @@ STATES = ["pa", "nh", "in", "ks", "ok", "fl", "oh", "mi", "nc", "az", "wa", "ma"
           # batch 3: official channels (Oregon), and states whose bill hosts the guard refuses (Open States)
           "or", "ar", "nm", "va", "ia",
           # batch 4: official channels
-          "nv", "la", "ky"]
+          "nv", "la", "ky",
+          # batch 6: small states
+          "sd", "hi",
+          # small states whose bill hosts the guard refuses (Open States, a labelled third party)
+          "ak", "de", "ri"]
 NAMES = {"pa": "Pennsylvania", "nh": "New Hampshire", "in": "Indiana", "ks": "Kansas", "ok": "Oklahoma",
          "fl": "Florida", "oh": "Ohio", "mi": "Michigan", "nc": "North Carolina", "az": "Arizona", "wa": "Washington", "ma": "Massachusetts",
          "mn": "Minnesota", "co": "Colorado", "wi": "Wisconsin",
          "ca": "California", "tx": "Texas", "ny": "New York", "il": "Illinois", "ga": "Georgia", "nj": "New Jersey",
          "tn": "Tennessee", "md": "Maryland", "mo": "Missouri", "sc": "South Carolina", "al": "Alabama", "ct": "Connecticut",
          "ms": "Mississippi", "id": "Idaho", "wv": "West Virginia", "dc": "District of Columbia",
-         "or": "Oregon", "ar": "Arkansas", "nm": "New Mexico", "va": "Virginia", "ia": "Iowa", "nv": "Nevada", "la": "Louisiana", "ky": "Kentucky"}
+         "or": "Oregon", "ar": "Arkansas", "nm": "New Mexico", "va": "Virginia", "ia": "Iowa", "nv": "Nevada", "la": "Louisiana", "ky": "Kentucky", "sd": "South Dakota", "hi": "Hawaii", "ak": "Alaska", "de": "Delaware", "ri": "Rhode Island"}
 # Montana stays sealed (D-284 kept its seal): no bill watch entry in the app file. Michigan, North Carolina and
 # Washington are in it under the coordinator's exemption (tests/app/no-inspection.test.ts, D-442, 2026-11-27).
 APP_HELD = {"mt"}
@@ -508,6 +512,76 @@ def ky_status(rec: dict, page: bytes) -> dict:
                   "final": "enacted" if re.search(r"\(Acts Ch\. \d+\)|became law without", act, re.I) else "vetoed" if re.search(r"\bvetoed\b", act, re.I) else None}
 
 
+def parse_sd(rows: list[dict], session: str) -> list[dict]:
+    """Every House and Senate bill in the South Dakota Legislature API's bill list for a session (number, title)."""
+    out = []
+    for x in rows:
+        kind, num = (x.get("BillType") or "").upper(), x.get("BillNumberOnly")
+        if kind not in ("HB", "SB") or not num:
+            continue
+        out.append({
+            "id": f"{kind.lower()}{num}", "number": f"{kind} {num}", "session_year": session, "sd_bill_id": x.get("BillId"),
+            "title": re.sub(r"\s+", " ", x.get("Title") or "").strip().rstrip("."), "plain_title": None, "sponsor": None,
+            "chamber": "House" if kind == "HB" else "Senate",
+            "last_action": None, "last_action_date": None, "last_action_chamber": None, "printers_numbers": [],
+            "final": None, "subjects": [], "url": f"https://sdlegislature.gov/Session/Bill/{x.get('BillId')}", "record_updated": None,
+        })
+    return out
+
+
+def parse_hi(page: bytes, year: str = "2026") -> list[dict]:
+    """Every measure in a Hawaii State Legislature report of all House or Senate bills for a year (number, the
+    official 'RELATING TO' title, the description kept apart as a summary, introducer, and the status line as
+    published: chamber, date, action)."""
+    t = page.decode("utf-8", errors="replace")
+    lab = lambda n, i, blk: (lambda m: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", m.group(1)))).strip() if m else "")(
+        re.search(rf'id="GridViewReports_Label{n}_{i}"[^>]*>(.*?)</span>', blk, re.S))
+    out = []
+    parts = re.split(r'(?=<a id="GridViewReports_HyperLink1_\d+")', t)
+    for blk in parts[1:]:
+        m = re.match(r'<a id="GridViewReports_HyperLink1_(\d+)"[^>]*billtype=(HB|SB)&amp;billnumber=(\d+)&amp;year=(\d+)"[^>]*>', blk)
+        if not m:
+            continue
+        i, kind, num, yr = m.groups()
+        when, act = lab(5, i, blk), lab(4, i, blk)
+        try:
+            day = dt.datetime.strptime(when, "%m/%d/%Y").date().isoformat()
+        except ValueError:
+            day = None
+        out.append({
+            "id": f"{kind.lower()}{int(num)}", "number": f"{kind} {int(num)}", "session_year": yr,
+            "title": re.sub(r"^RELATING TO\s+", "", lab(7, i, blk)).rstrip(".").capitalize(), "plain_title": None,
+            # the report's description is a summary of the bill's contents, not a title: the written rule reads
+            # titles only, so it is kept apart and never matched (it named housing words in passing: leaf blowers in
+            # an urban land use district, insurers of cooperative housing corporations)
+            "summary": lab(2, i, blk) or None,
+            "sponsor": lab(27, i, blk).title() or None, "chamber": "House" if kind == "HB" else "Senate",
+            "last_action": act or None, "last_action_date": day,
+            "last_action_chamber": {"H": "House", "S": "Senate", "D": None}.get(lab(3, i, blk)),
+            "printers_numbers": [], "subjects": [],
+            "final": "enacted" if re.match(r"Act \d+", act) else "vetoed" if re.search(r"\bVetoed\b|Veto list", act) else None,
+            "url": f"https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype={kind}&billnumber={int(num)}&year={yr}",
+            "record_updated": None,
+        })
+    return out
+
+
+def sd_status(rec: dict, log: list[dict]) -> dict:
+    """A listed South Dakota bill's action log (as published): last action, date, chamber, final action."""
+    acts = sorted(log, key=lambda a: (a.get("ActionDate") or "", a.get("StatusSort") or 0))
+    if not acts:
+        return rec
+    last = acts[-1]
+    words = " ".join(a.get("Description") or "" for a in acts)
+    body = ((last.get("ActionCommittee") or {}).get("Body") or "")
+    return rec | {"last_action": re.sub(r"\s+", " ", last.get("Description") or "").strip() or None,
+                  "last_action_date": (last.get("ActionDate") or "")[:10] or None,
+                  "last_action_chamber": {"H": "House", "S": "Senate"}.get(body),
+                  "final": "enacted" if re.search(r"Signed by the Governor|Governor's veto overridden", words) else
+                           "vetoed" if re.search(r"Vetoed by the Governor", words) else
+                           "ended" if re.search(r"Deferred to the 41st legislative day|Failed", last.get("Description") or "") else None}
+
+
 def la_status(rec: dict, page: bytes, year: int) -> dict:
     """A listed Louisiana bill's history (its BillInfo page, newest first): last action, date and chamber."""
     t = page.decode("utf-8", errors="replace")
@@ -721,7 +795,7 @@ def summary_line(abbr: str, bills: list[dict], first: bool) -> str:
 
 PLAIN_REFUSAL = {
     **{st: "the state's own legislature site refuses the project's access rules, and no Open States key was available for this run"
-       for st in ("ca", "tx", "ny", "il", "ga", "nj", "tn", "md", "mo", "sc", "al", "ct", "ms", "id", "wv", "dc", "ar", "va")},
+       for st in ("ca", "tx", "ny", "il", "ga", "nj", "tn", "md", "mo", "sc", "al", "ct", "ms", "id", "wv", "dc", "ar", "va", "ak", "de", "ri")},
     "nm": "New Mexico's own legislature site did not answer (not a refusal; it is asked again on every run), and no Open States key was available for this run",
     "fl": "the Florida Senate's bill list asked the project to slow down (too many requests) and did not answer after the wait it asked for",
     "mn": "Minnesota's 2025-2026 session has adjourned and the 2027 bill lists are not published yet; the Revisor's list names bills only by number and its status search is closed to automated access",
@@ -1014,6 +1088,57 @@ def fetch_ky(rule: dict) -> tuple[list[dict] | None, dict, str | None]:
     return out, access, None
 
 
+HI_YEAR = "2026"  # the latest session year with reports (read 2026-11-29); 2027 once its bills are filed
+HI_REPORT = "https://www.capitol.hawaii.gov/advreports/advreport.aspx?year={y}&report=deadline&active=false&rpt_type=&measuretype={t}"
+HI_GAP_S = 2.0  # each report is a few megabytes; two seconds between reads
+
+
+def fetch_hi(rule: dict) -> tuple[list[dict] | None, dict, str | None]:
+    """The Hawaii State Legislature's reports of all House and Senate bills for the year (status line included)."""
+    access = {"robots": robots_row("www.capitol.hawaii.gov"), "reads": []}
+    recs = []
+    for t in ("hb", "sb"):
+        body, row = _read(HI_REPORT.format(y=HI_YEAR, t=t), HI_GAP_S)
+        access["reads"].append(row)
+        if body is None:
+            return None, access, row["reason"]
+        got = parse_hi(body, HI_YEAR)
+        row["bills_parsed"] = len(got)
+        recs += got
+    return recs, access, None
+
+
+SD_API = "https://sdlegislature.gov/api"
+SD_GAP_S = 1.0  # no rate is stated; one request a second
+
+
+def fetch_sd(rule: dict) -> tuple[list[dict] | None, dict, str | None]:
+    """The South Dakota Legislature API: the current session (Sessions, CurrentSession), its bill list, then each
+    listed bill's action log."""
+    access = {"robots": robots_row("sdlegislature.gov"), "reads": []}
+    body, row = _read(f"{SD_API}/Sessions", SD_GAP_S)
+    access["reads"].append(row)
+    if body is None:
+        return None, access, row["reason"]
+    cur = next((x for x in json.loads(body) if x.get("CurrentSession") and not x.get("SpecialSession")), None)
+    if cur is None:
+        return None, access, "no current regular session in the API's session list"
+    access["current_session"] = {k: cur.get(k) for k in ("SessionId", "Year", "LongName", "StartDate")}
+    rule["sessions"]["sd"]["record_session"] = str(cur["Year"])
+    body, row = _read(f"{SD_API}/Bills/Session/{cur['SessionId']}", SD_GAP_S)
+    access["reads"].append(row)
+    if body is None:
+        return None, access, row["reason"]
+    out = []
+    for r in parse_sd(json.loads(body), str(cur["Year"])):
+        if not relevance(rule, "sd", r["title"], []):
+            out.append(r)
+            continue
+        b, row = _read(f"{SD_API}/Bills/ActionLog/{r['sd_bill_id']}", SD_GAP_S)
+        out.append(sd_status(r, json.loads(b)) if b is not None else r | {"status_text": "Status not read: " + (row.get("reason") or "")[:120]})
+    return out, access, None
+
+
 NV_BASE = "https://www.leg.state.nv.us/App/NELIS/REL/84th2027"
 NV_LIST = NV_BASE + "/HomeBill/BillsTab?Page={page}&Filters.DisplayTitles=True&Filters.PageSize=200"
 NV_OVERVIEW = NV_BASE + "/Bill/FillSelectedBillTab?selectedTab=Overview&billKey={key}"
@@ -1228,8 +1353,8 @@ FETCH = {
     "in": lambda rule: fetch_robots_only("in", "iga.in.gov", "the guard refuses iga.in.gov's robots rules"),
     "ok": lambda rule: fetch_robots_only("ok", "www.oklegislature.gov",
                                          "no terms basis is recorded for oklegislature.gov, so no record is read"),
-    "mi": fetch_mi, "nc": fetch_nc, "ma": fetch_ma, "wi": fetch_wi, "or": fetch_or, "ia": fetch_ia, "nv": fetch_nv, "la": fetch_la, "ky": fetch_ky,
-    **{st: (lambda rule, st=st: recorded_refusal(st)) for st in ("ar", "va")},
+    "mi": fetch_mi, "nc": fetch_nc, "ma": fetch_ma, "wi": fetch_wi, "or": fetch_or, "ia": fetch_ia, "nv": fetch_nv, "la": fetch_la, "ky": fetch_ky, "sd": fetch_sd, "hi": fetch_hi,
+    **{st: (lambda rule, st=st: recorded_refusal(st)) for st in ("ar", "va", "ak", "de", "ri")},
     "nm": lambda rule: fetch_nm(),
     **{st: (lambda rule, st=st: recorded_refusal(st)) for st in ("ca", "tx", "ny", "il", "ga", "nj", "tn", "md", "mo", "sc", "al", "ct", "ms", "id", "wv", "dc")},
     "mn": lambda rule: fetch_robots_only("mn", "www.revisor.mn.gov", "the 2025-2026 session has adjourned and no 2027 list is published yet; the Revisor's bill list names bills only by number, and its status search is disallowed by robots"),
@@ -1261,7 +1386,7 @@ OS_RAW = RAW / "openstates"
 OS_HELD: set[str] = set()  # Paul's ruling (2026-11-27): Indiana and Oklahoma are read from Open States
 # Coordinator brief (2026-11-27): Open States only where no official channel is allowed; Florida only to fill a gap.
 OS_STATES = {"oh", "az", "in", "ok", "wa", "ca", "tx", "ny", "il", "ga", "nj", "tn", "md", "mo", "sc", "al", "ct", "ms", "id", "wv", "dc",
-             "ar", "va"}
+             "ar", "va", "ak", "de", "ri"}
 OS_GAP_FILL = {"fl", "nm"}
 OS_SOURCE = "Open States API v3 (openstates.org, a third party that gathers the records from the state's own site)"
 

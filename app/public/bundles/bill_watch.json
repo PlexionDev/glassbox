@@ -42265,6 +42265,71 @@
    "new_bills": [],
    "encoded": [],
    "ended_count": 26
+  },
+  "SD": {
+   "name": "South Dakota",
+   "checked": "2026-11-29",
+   "verdict": "read",
+   "reason": null,
+   "source": "official",
+   "cross_check": null,
+   "session": "101st Session (2026)",
+   "summary": "15 housing bills in South Dakota's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox).",
+   "new_bills": [],
+   "encoded": [],
+   "ended_count": 15
+  },
+  "HI": {
+   "name": "Hawaii",
+   "checked": "2026-11-30",
+   "verdict": "read",
+   "reason": null,
+   "source": "official",
+   "cross_check": null,
+   "session": "2026 Regular Session (second year of the 2025-2026 Legislature)",
+   "summary": "296 housing bills in Hawaii's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox); 13 new or changed since the last check.",
+   "new_bills": [],
+   "encoded": [],
+   "ended_count": 296
+  },
+  "AK": {
+   "name": "Alaska",
+   "checked": "2026-11-30",
+   "verdict": "checked by hand",
+   "reason": "the state's own legislature site refuses the project's access rules, and no Open States key was available for this run",
+   "source": "official",
+   "cross_check": null,
+   "session": null,
+   "summary": "Alaska's official legislative record was not read: the state's own legislature site refuses the project's access rules, and no Open States key was available for this run. Its bills are checked by hand; none is listed or guessed.",
+   "new_bills": [],
+   "encoded": [],
+   "ended_count": 0
+  },
+  "DE": {
+   "name": "Delaware",
+   "checked": "2026-11-30",
+   "verdict": "checked by hand",
+   "reason": "the state's own legislature site refuses the project's access rules, and no Open States key was available for this run",
+   "source": "official",
+   "cross_check": null,
+   "session": null,
+   "summary": "Delaware's official legislative record was not read: the state's own legislature site refuses the project's access rules, and no Open States key was available for this run. Its bills are checked by hand; none is listed or guessed.",
+   "new_bills": [],
+   "encoded": [],
+   "ended_count": 0
+  },
+  "RI": {
+   "name": "Rhode Island",
+   "checked": "2026-11-30",
+   "verdict": "checked by hand",
+   "reason": "the state's own legislature site refuses the project's access rules, and no Open States key was available for this run",
+   "source": "official",
+   "cross_check": null,
+   "session": null,
+   "summary": "Rhode Island's official legislative record was not read: the state's own legislature site refuses the project's access rules, and no Open States key was available for this run. Its bills are checked by hand; none is listed or guessed.",
+   "new_bills": [],
+   "encoded": [],
+   "ended_count": 0
   }
  }
 }

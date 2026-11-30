@@ -104,6 +104,8 @@ subjects:
   nv: []
   la: []
   ky: []
+  sd: []
+  hi: []
 subject_title_terms:
   - development
   - developments
@@ -195,3 +197,13 @@ sessions:
     record_session: "26RS"
     ends: "2026-04-15"
     basis: "The Kentucky Constitution (sec. 36 and 42) limits an even-year regular session to 60 legislative days ending no later than April 15; 2026 bills do not carry over. 'Acts Ch.' in a bill's last action is enactment; 'vetoed' a veto. The 2027 Regular Session's lists are read once its Legislative Record is published."
+  sd:
+    name: 101st Session (2026)
+    record_session: "2026"
+    ends: "2026-03-30"
+    basis: "The South Dakota Constitution (art. III, sec. 6) limits an even-year session to 35 legislative days; the 2026 session's last day was March 30, 2026 (veto day). The watch reads whichever regular session the Legislature's API marks as current, so the 2027 session replaces this entry when it becomes current. 'Signed by the Governor' in a bill's action log is enactment; 'Vetoed by the Governor' a veto; 'Deferred to the 41st legislative day' ends a bill."
+  hi:
+    name: 2026 Regular Session (second year of the 2025-2026 Legislature)
+    record_session: "2026"
+    ends: "2026-05-08"
+    basis: "The 2026 Regular Session adjourned sine die on May 8, 2026 (the Legislature's session calendar); bills of the 2025-2026 Legislature do not carry over to 2027. 'Act' and a number in a bill's status line is enactment; 'Vetoed' a veto."

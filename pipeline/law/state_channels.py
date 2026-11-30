@@ -36,6 +36,8 @@ BUILT = {
     "NV": "www.leg.state.nv.us NELIS bill list for the 84th (2027) Session, then each listed bill's overview (history)",
     "LA": "legis.la.gov instrument lists for the session (100 from a starting number), then each listed bill's history",
     "KY": "apps.legislature.ky.gov Legislative Record House and Senate bill lists with titles, then each listed bill's page",
+    "SD": "sdlegislature.gov API (the session marked current, its bill list, then each listed bill's action log)",
+    "HI": "www.capitol.hawaii.gov reports of all House and Senate bills for the year, with each bill's status line",
 }
 # Batch 1 (2026-11-27): bill hosts checked through the guard, not the statute hosts
 BATCH_RESULTS = {
@@ -46,6 +48,9 @@ BATCH_RESULTS = {
     "MN": ("not established", "www.revisor.mn.gov's bill list names bills only by number and its status search is disallowed by robots; titles need every bill page read; no adapter yet"),
     "CO": ("not established", "leg.colorado.gov: the 2026 session's bills are all final and no 2027 list is published yet; no adapter yet"),
     "UT": ("not established", "le.utah.gov terms reviewed through the guard and recorded (2026-11-29, bills/watch/terms_reviews.json); the 2027 General Session list has no bills yet and the bill status pages read did not carry the session's own actions in their HTML, so no adapter yet"),
+    "AK": ("refused", "www.akleg.gov: robots disallow ClaudeBot, Claude-Web and anthropic-ai for every path, so the guard's AI-agent rule refuses it (checked 2026-11-29)"),
+    "DE": ("refused", "legis.delaware.gov answers its robots rules with an HTML page, unreadable under the guard (checked 2026-11-29)"),
+    "RI": ("refused", "status.rilegislature.gov, the bill status host, disallows the project User-Agent in its robots rules (checked 2026-11-29)"),
     "AZ": ("refused", "www.azleg.gov asks Crawl-delay 120 s (the guard honours at most 60 s) and apps.azleg.gov disallows every path"),
 }
 BULK_CHECK = {  # the 2026-11-26 bulk-channel check (docs/DATA_PROVENANCE.md, "Bill watch"); final, not asked again
@@ -112,6 +117,20 @@ def survey() -> dict:
 
 
 REVIEW_OUT = ROOT / "bills/watch/terms_reviews.json"
+REVIEW_HOSTS = [  # (state, bill hosts, home page) for terms reviews before any bill page is read
+    ("KY", ["legislature.ky.gov", "apps.legislature.ky.gov"], "https://legislature.ky.gov/"),
+    ("UT", ["le.utah.gov"], "https://le.utah.gov/"),
+    ("AK", ["www.akleg.gov", "akleg.gov"], "https://www.akleg.gov/"),
+    ("DE", ["legis.delaware.gov"], "https://legis.delaware.gov/"),
+    ("HI", ["www.capitol.hawaii.gov", "data.capitol.hawaii.gov"], "https://www.capitol.hawaii.gov/"),
+    ("ME", ["legislature.maine.gov"], "https://legislature.maine.gov/"),
+    ("NE", ["nebraskalegislature.gov"], "https://nebraskalegislature.gov/"),
+    ("ND", ["ndlegis.gov", "www.ndlegis.gov"], "https://ndlegis.gov/"),
+    ("RI", ["www.rilegislature.gov", "webserver.rilegislature.gov", "status.rilegislature.gov"], "https://www.rilegislature.gov/"),
+    ("SD", ["sdlegislature.gov", "mylrc.sdlegislature.gov"], "https://sdlegislature.gov/"),
+    ("VT", ["legislature.vermont.gov"], "https://legislature.vermont.gov/"),
+    ("WY", ["wyoleg.gov", "www.wyoleg.gov", "web.wyoleg.gov"], "https://wyoleg.gov/"),
+]
 
 
 def review_terms(hosts: list[str], home: str) -> dict:
@@ -164,8 +183,10 @@ def main(argv: list[str] | None = None) -> int:
         argv = sys.argv[1:]
     if argv[:1] == ["review"]:
         out = json.loads(REVIEW_OUT.read_text()) if REVIEW_OUT.exists() else {"what": "Terms reviews of bill hosts (pipeline/law/state_channels.py review, D-442)", "reviews": {}}
-        for st, hosts, home in (("KY", ["legislature.ky.gov", "apps.legislature.ky.gov"], "https://legislature.ky.gov/"),
-                                ("UT", ["le.utah.gov"], "https://le.utah.gov/")):
+        only = set(argv[1:])
+        for st, hosts, home in REVIEW_HOSTS:
+            if only and st not in only:
+                continue
             out["reviews"][st] = review_terms(hosts, home)
             r = out["reviews"][st]
             print(st, r.get("home_error") or f"{len(r['links_found'])} links, {len(r['pages'])} pages read")
