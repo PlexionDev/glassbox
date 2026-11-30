@@ -51,4 +51,4 @@ def test_state_channel_log_covers_every_state():
         assert r["members_channel"].startswith("Open States people")
         if r["status"] == "refused":
             assert r.get("reason"), st
-    assert {s for s, r in d["states"].items() if r["status"] == "built"} == {"PA", "NH", "KS", "MI", "NC", "MA", "WI", "FL", "OR", "IA", "NV", "LA", "KY"}
+    assert {s for s, r in d["states"].items() if r["status"] == "built"} == {"PA", "NH", "KS", "MI", "NC", "MA", "WI", "FL", "OR", "IA", "NV", "LA", "KY", "SD", "HI"}

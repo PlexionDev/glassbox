@@ -302,3 +302,17 @@ def test_ky_parsers_on_the_saved_pages():
     assert [r["number"] for r in recs] == ["HB 1", "HB 2", "HB 3"] and recs[0]["title"].startswith("implementing the federal education")
     st = watch.ky_status(recs[0], (FIX / "ky_hb1.html").read_bytes())
     assert st["last_action_date"] == "2026-03-17" and st["final"] == "enacted" and st["last_action"].startswith("delivered to Secretary of State")
+
+
+def test_sd_parsers_on_the_saved_api_answers():
+    import json
+    recs = watch.parse_sd(json.loads((FIX / "sd_bills.json").read_text()), "2026")
+    assert [r["number"] for r in recs] == ["HB 1001", "HB 1002", "HB 1003"]  # a resolution is not a bill
+    st = watch.sd_status(recs[0], json.loads((FIX / "sd_actionlog_hb1001.json").read_text()))
+    assert st["final"] == "enacted" and st["last_action_date"] == "2026-03-09" and st["last_action"] == "Signed by the Governor"
+
+
+def test_hi_parser_on_the_saved_report():
+    recs = watch.parse_hi((FIX / "hi_report_hb.html").read_bytes())
+    assert [r["number"] for r in recs] == ["HB 1", "HB 2", "HB 4"]
+    assert recs[0]["title"] == "Building codes" and recs[0]["last_action_date"] == "2025-02-05" and recs[0]["final"] is None

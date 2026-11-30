@@ -15,17 +15,10 @@
   "AK": {
    "name": "Alaska",
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
-   "host": "www.akleg.gov",
-   "robots": "robots read",
-   "robots_checked": "2026-11-29",
-   "terms": {
-    "url": "none",
-    "checked": "2026-10-18",
-    "summary": "No terms-of-use page found: the home page (www.akleg.gov redirects to w3.akleg.gov/index.php, reviewed 2026-10-18) links no terms, disclaimer, legal-notice or site-policy page. Official statute text, a public record; quoted with citation."
-   },
-   "terms_recorded": true,
    "bills_channel": null,
-   "status": "allowed, no adapter yet"
+   "status": "refused",
+   "reason": "www.akleg.gov: robots disallow ClaudeBot, Claude-Web and anthropic-ai for every path, so the guard's AI-agent rule refuses it (checked 2026-11-29)",
+   "terms_recorded": false
   },
   "AZ": {
    "name": "Arizona",
@@ -71,17 +64,10 @@
   "DE": {
    "name": "Delaware",
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
-   "host": "delcode.delaware.gov",
-   "robots": "robots read",
-   "robots_checked": "2026-11-29",
-   "terms": {
-    "url": "none",
-    "checked": "2026-10-18",
-    "summary": "No terms-of-use page found among the home page's terms, disclaimer, legal and policy links (checked 2026-10-18; pages that were only privacy, accessibility or workplace policies do not govern reuse). Official statute text, a public record; quoted with citation."
-   },
-   "terms_recorded": true,
    "bills_channel": null,
-   "status": "allowed, no adapter yet"
+   "status": "refused",
+   "reason": "legis.delaware.gov answers its robots rules with an HTML page, unreadable under the guard (checked 2026-11-29)",
+   "terms_recorded": false
   },
   "DC": {
    "name": "District of Columbia",
@@ -111,17 +97,9 @@
   "HI": {
    "name": "Hawaii",
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
-   "host": "www.capitol.hawaii.gov",
-   "robots": "robots read",
-   "robots_checked": "2026-11-29",
-   "terms": {
-    "url": "none",
-    "checked": "2026-10-18",
-    "summary": "No terms-of-use page found among the home page's terms, disclaimer, legal and policy links (checked 2026-10-18; pages that were only privacy, accessibility or workplace policies do not govern reuse). Official statute text, a public record; quoted with citation."
-   },
-   "terms_recorded": true,
-   "bills_channel": null,
-   "status": "allowed, no adapter yet"
+   "bills_channel": "www.capitol.hawaii.gov reports of all House and Senate bills for the year, with each bill's status line",
+   "status": "built",
+   "terms_recorded": true
   },
   "ID": {
    "name": "Idaho",
@@ -374,17 +352,10 @@
   "RI": {
    "name": "Rhode Island",
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
-   "host": "webserver.rilegislature.gov",
-   "robots": "robots read",
-   "robots_checked": "2026-11-29",
-   "terms": {
-    "url": "none",
-    "checked": "2026-10-18",
-    "summary": "No terms-of-use page found among the home page's terms, disclaimer, legal and policy links (checked 2026-10-18; pages that were only privacy, accessibility or workplace policies do not govern reuse). Official statute text, a public record; quoted with citation."
-   },
-   "terms_recorded": true,
    "bills_channel": null,
-   "status": "allowed, no adapter yet"
+   "status": "not established",
+   "reason": "status.rilegislature.gov, the bill status host, disallows the project User-Agent in its robots rules; terms recorded for the other hosts (no terms page); another bill channel not yet found (checked 2026-11-29)",
+   "terms_recorded": false
   },
   "SC": {
    "name": "South Carolina",
@@ -398,17 +369,9 @@
   "SD": {
    "name": "South Dakota",
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
-   "host": "sdlegislature.gov",
-   "robots": "robots read",
-   "robots_checked": "2026-11-29",
-   "terms": {
-    "url": "none",
-    "checked": "2026-10-18",
-    "summary": "No terms-of-use page found among the home page's terms, disclaimer, legal and policy links (checked 2026-10-18; pages that were only privacy, accessibility or workplace policies do not govern reuse). Official statute text, a public record; quoted with citation."
-   },
-   "terms_recorded": true,
-   "bills_channel": null,
-   "status": "allowed, no adapter yet"
+   "bills_channel": "sdlegislature.gov API (the session marked current, its bill list, then each listed bill's action log)",
+   "status": "built",
+   "terms_recorded": true
   },
   "TN": {
    "name": "Tennessee",
