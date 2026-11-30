@@ -316,3 +316,14 @@ def test_hi_parser_on_the_saved_report():
     recs = watch.parse_hi((FIX / "hi_report_hb.html").read_bytes())
     assert [r["number"] for r in recs] == ["HB 1", "HB 2", "HB 4"]
     assert recs[0]["title"] == "Building codes" and recs[0]["last_action_date"] == "2025-02-05" and recs[0]["final"] is None
+
+
+def test_hi_lists_by_title_not_by_the_summary(rule):
+    """Hawaii's report carries a summary of each bill; the written rule reads titles only. Leaf blowers (land use in
+    the summary), insurance (cooperative housing in the summary), higher education and self defense (dwelling) are
+    not listed; a bill titled Housing is."""
+    recs = {r["number"]: r for r in watch.parse_hi((FIX / "hi_report_summaries.html").read_bytes())}
+    assert set(recs) == {"HB 30", "HB 74", "HB 91", "HB 255", "HB 851"}
+    assert "land use" in recs["HB 30"]["summary"] and recs["HB 30"]["plain_title"] is None
+    listed = {n for n, r in recs.items() if watch.relevance(rule, "hi", " ".join(x for x in (r["title"], r["plain_title"]) if x), [])}
+    assert listed == {"HB 74"}

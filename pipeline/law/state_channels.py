@@ -50,7 +50,7 @@ BATCH_RESULTS = {
     "UT": ("not established", "le.utah.gov terms reviewed through the guard and recorded (2026-11-29, bills/watch/terms_reviews.json); the 2027 General Session list has no bills yet and the bill status pages read did not carry the session's own actions in their HTML, so no adapter yet"),
     "AK": ("refused", "www.akleg.gov: robots disallow ClaudeBot, Claude-Web and anthropic-ai for every path, so the guard's AI-agent rule refuses it (checked 2026-11-29)"),
     "DE": ("refused", "legis.delaware.gov answers its robots rules with an HTML page, unreadable under the guard (checked 2026-11-29)"),
-    "RI": ("not established", "status.rilegislature.gov, the bill status host, disallows the project User-Agent in its robots rules; terms recorded for the other hosts (no terms page); another bill channel not yet found (checked 2026-11-29)"),
+    "RI": ("refused", "status.rilegislature.gov, the bill status host, disallows the project User-Agent in its robots rules (checked 2026-11-29)"),
     "AZ": ("refused", "www.azleg.gov asks Crawl-delay 120 s (the guard honours at most 60 s) and apps.azleg.gov disallows every path"),
 }
 BULK_CHECK = {  # the 2026-11-26 bulk-channel check (docs/DATA_PROVENANCE.md, "Bill watch"); final, not asked again
