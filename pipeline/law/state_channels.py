@@ -35,6 +35,7 @@ BUILT = {
     "IA": "www.legis.iowa.gov all-bills list for the 91st General Assembly, then each listed bill's history",
     "NV": "www.leg.state.nv.us NELIS bill list for the 84th (2027) Session, then each listed bill's overview (history)",
     "LA": "legis.la.gov instrument lists for the session (100 from a starting number), then each listed bill's history",
+    "KY": "apps.legislature.ky.gov Legislative Record House and Senate bill lists with titles, then each listed bill's page",
 }
 # Batch 1 (2026-11-27): bill hosts checked through the guard, not the statute hosts
 BATCH_RESULTS = {
@@ -44,8 +45,7 @@ BATCH_RESULTS = {
     "WA": ("refused", "app.leg.wa.gov and wslwebservices.leg.wa.gov, which hold bill status, disallow every path in their robots rules"),
     "MN": ("not established", "www.revisor.mn.gov's bill list names bills only by number and its status search is disallowed by robots; titles need every bill page read; no adapter yet"),
     "CO": ("not established", "leg.colorado.gov: the 2026 session's bills are all final and no 2027 list is published yet; no adapter yet"),
-    "KY": ("not established", "apps.legislature.ky.gov now forwards to legislature.ky.gov, a host with no recorded terms basis; the guard refuses it until its terms are reviewed (checked 2026-11-29)"),
-    "UT": ("not established", "le.utah.gov allows the bill list (robots Crawl-delay 10 s) but has no recorded terms basis; the guard refuses it until its terms are reviewed (checked 2026-11-29)"),
+    "UT": ("not established", "le.utah.gov terms reviewed through the guard and recorded (2026-11-29, bills/watch/terms_reviews.json); the 2027 General Session list has no bills yet and the bill status pages read did not carry the session's own actions in their HTML, so no adapter yet"),
     "AZ": ("refused", "www.azleg.gov asks Crawl-delay 120 s (the guard honours at most 60 s) and apps.azleg.gov disallows every path"),
 }
 BULK_CHECK = {  # the 2026-11-26 bulk-channel check (docs/DATA_PROVENANCE.md, "Bill watch"); final, not asked again
@@ -111,7 +111,66 @@ def survey() -> dict:
             "surveyed": dt.date.today().isoformat(), "states": rows}
 
 
+REVIEW_OUT = ROOT / "bills/watch/terms_reviews.json"
+
+
+def review_terms(hosts: list[str], home: str) -> dict:
+    """A terms review of a bill host before any bill page is read (coordinator, 2026-11-29): the hosts are registered
+    with the guard for this review only (as the law corpus gate does), the guard still checks robots and the AI-agent
+    rule for every read, and only the home page and its links labelled terms, disclaimer, legal, copyright or policy
+    are read. Each page's visible text is kept by SHA-256 with its sentences on automated use, copying or reuse; the
+    registration is removed afterwards whatever the result. Deciding whether the terms allow the watch is a person's
+    reading of the recorded sentences, written into pipeline/access_extra.yaml."""
+    import html as _html
+    import re
+    import time
+    from urllib.parse import urljoin, urlparse
+    from pipeline import source_access
+    from pipeline.http import fetch_bytes
+    from pipeline.law import access
+    from pipeline.law.jurisdictions import TERMS_HIT, TERMS_LINK
+    rec: dict = {"hosts": hosts, "home": home, "reviewed_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "pages": []}
+    source_access.register_gated(hosts, "terms review only (bills/watch terms review, coordinator 2026-11-29): home page and terms links")
+    try:
+        try:
+            page = fetch_bytes(home, timeout=60).decode("utf-8", "replace")
+        except Exception as e:
+            rec["home_error"] = f"{type(e).__name__}: {str(e)[:240]}"
+            return rec
+        links = []
+        for m in re.finditer(r'(?is)<a\b[^>]*href="([^"#]+)"[^>]*>(.*?)</a>', page):
+            u = urljoin(home, _html.unescape(m.group(1)))
+            label = access.visible_text(m.group(2))
+            if urlparse(u).scheme == "https" and urlparse(u).hostname in hosts and not u.lower().endswith(".pdf") \
+                    and (TERMS_LINK.search(label) or TERMS_LINK.search(urlparse(u).path)) and u not in links:
+                links.append(u)
+        rec["links_found"] = links
+        for u in links[:6]:
+            time.sleep(1.0)
+            try:
+                t = access.visible_text(fetch_bytes(u, timeout=60).decode("utf-8", "replace"))
+            except Exception as e:
+                rec["pages"].append({"url": u, "error": f"{type(e).__name__}: {str(e)[:200]}"})
+                continue
+            sents = [x for x in re.split(r"(?<=[.!?])\s+", t) if TERMS_HIT.search(x) and len(x) < 400 and not re.search(r"\(\d{3}\)|\d{3}-\d{4}|@|Contact Us", x)]
+            rec["pages"].append({"url": u, "sha256": access.sha256_text(t), "chars": len(t), "sentences": sents[:15]})
+    finally:
+        source_access.unregister_gated(hosts)
+    return rec
+
+
 def main(argv: list[str] | None = None) -> int:
+    if argv is None:
+        argv = sys.argv[1:]
+    if argv[:1] == ["review"]:
+        out = json.loads(REVIEW_OUT.read_text()) if REVIEW_OUT.exists() else {"what": "Terms reviews of bill hosts (pipeline/law/state_channels.py review, D-442)", "reviews": {}}
+        for st, hosts, home in (("KY", ["legislature.ky.gov", "apps.legislature.ky.gov"], "https://legislature.ky.gov/"),
+                                ("UT", ["le.utah.gov"], "https://le.utah.gov/")):
+            out["reviews"][st] = review_terms(hosts, home)
+            r = out["reviews"][st]
+            print(st, r.get("home_error") or f"{len(r['links_found'])} links, {len(r['pages'])} pages read")
+        REVIEW_OUT.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
+        return 0
     d = survey()
     OUT.write_text(json.dumps(d, indent=1, ensure_ascii=False) + "\n")
     for st, r in d["states"].items():

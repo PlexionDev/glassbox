@@ -295,3 +295,10 @@ def test_la_parsers_on_the_saved_pages():
     assert recs[0]["final"] == "enacted" and recs[3]["final"] is None and recs[3]["status_text"].startswith("Pending Senate")
     st = watch.la_status(recs[3], (FIX / "la_hb4_history.html").read_bytes(), 2026)
     assert st["last_action_date"] == "2026-05-18" and st["last_action_chamber"] == "Senate" and st["last_action"].startswith("Read second time")
+
+
+def test_ky_parsers_on_the_saved_pages():
+    recs = watch.parse_ky_list((FIX / "ky_house_bills_title.html").read_bytes())
+    assert [r["number"] for r in recs] == ["HB 1", "HB 2", "HB 3"] and recs[0]["title"].startswith("implementing the federal education")
+    st = watch.ky_status(recs[0], (FIX / "ky_hb1.html").read_bytes())
+    assert st["last_action_date"] == "2026-03-17" and st["final"] == "enacted" and st["last_action"].startswith("delivered to Secretary of State")

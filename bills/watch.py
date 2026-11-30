@@ -54,14 +54,14 @@ STATES = ["pa", "nh", "in", "ks", "ok", "fl", "oh", "mi", "nc", "az", "wa", "ma"
           # batch 3: official channels (Oregon), and states whose bill hosts the guard refuses (Open States)
           "or", "ar", "nm", "va", "ia",
           # batch 4: official channels
-          "nv", "la"]
+          "nv", "la", "ky"]
 NAMES = {"pa": "Pennsylvania", "nh": "New Hampshire", "in": "Indiana", "ks": "Kansas", "ok": "Oklahoma",
          "fl": "Florida", "oh": "Ohio", "mi": "Michigan", "nc": "North Carolina", "az": "Arizona", "wa": "Washington", "ma": "Massachusetts",
          "mn": "Minnesota", "co": "Colorado", "wi": "Wisconsin",
          "ca": "California", "tx": "Texas", "ny": "New York", "il": "Illinois", "ga": "Georgia", "nj": "New Jersey",
          "tn": "Tennessee", "md": "Maryland", "mo": "Missouri", "sc": "South Carolina", "al": "Alabama", "ct": "Connecticut",
          "ms": "Mississippi", "id": "Idaho", "wv": "West Virginia", "dc": "District of Columbia",
-         "or": "Oregon", "ar": "Arkansas", "nm": "New Mexico", "va": "Virginia", "ia": "Iowa", "nv": "Nevada", "la": "Louisiana"}
+         "or": "Oregon", "ar": "Arkansas", "nm": "New Mexico", "va": "Virginia", "ia": "Iowa", "nv": "Nevada", "la": "Louisiana", "ky": "Kentucky"}
 # Montana stays sealed (D-284 kept its seal): no bill watch entry in the app file. Michigan, North Carolina and
 # Washington are in it under the coordinator's exemption (tests/app/no-inspection.test.ts, D-442, 2026-11-27).
 APP_HELD = {"mt"}
@@ -476,6 +476,36 @@ def parse_la_list(page: bytes, session: str = "26RS") -> list[dict]:
             "subjects": [], "url": f"https://legis.la.gov/legis/BillInfo.aspx?i={key}", "record_updated": None,
         })
     return out
+
+
+def parse_ky_list(page: bytes, session: str = "26RS") -> list[dict]:
+    """Every bill in a Kentucky Legislative Record bills-with-title list (number, prime sponsor, title)."""
+    t = page.decode("utf-8", errors="replace")
+    clean = lambda x: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", x))).strip()
+    out = []
+    for m in re.finditer(r'<td><a href="((hb|sb)(\d+))\.html">(?:House|Senate) Bill \d+</a></td>\s*<td>(.*?)</td>\s*<td>(.*?)</td>', t, re.S):
+        slug, kind, num, sponsor, title = m.groups()
+        out.append({
+            "id": f"{kind}{int(num)}", "number": f"{kind.upper()} {int(num)}", "session_year": session,
+            "title": re.sub(r"^AN ACT\s+", "", clean(title)).rstrip("."), "plain_title": None, "sponsor": clean(sponsor) or None,
+            "chamber": "House" if kind == "hb" else "Senate",
+            "last_action": None, "last_action_date": None, "last_action_chamber": None, "printers_numbers": [],
+            "final": None, "subjects": [], "url": f"https://apps.legislature.ky.gov/record/{session.lower()}/{slug}.html",
+            "record_updated": None,
+        })
+    return out
+
+
+def ky_status(rec: dict, page: bytes) -> dict:
+    """A listed Kentucky bill's Last Action row (its Legislative Record page): date, action, final action."""
+    t = page.decode("utf-8", errors="replace")
+    m = re.search(r"<th>Last Action</th>\s*<td>\s*(\d\d)/(\d\d)/(\d\d):\s*(.*?)</td>", t, re.S)
+    if not m:
+        return rec
+    mo, d, y, act = m.groups()
+    act = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", act))).strip()
+    return rec | {"last_action": act, "last_action_date": f"20{y}-{mo}-{d}",
+                  "final": "enacted" if re.search(r"\(Acts Ch\. \d+\)|became law without", act, re.I) else "vetoed" if re.search(r"\bvetoed\b", act, re.I) else None}
 
 
 def la_status(rec: dict, page: bytes, year: int) -> dict:
@@ -959,6 +989,31 @@ def fetch_la(rule: dict) -> tuple[list[dict] | None, dict, str | None]:
     return out, access, None
 
 
+KY_SESSION = "26RS"  # the latest session on the Legislative Record page (read 2026-11-29); 27RS once published
+KY_LISTS = ["https://apps.legislature.ky.gov/record/{s}/house_bills_title.html", "https://apps.legislature.ky.gov/record/{s}/senate_bills_title.html"]
+KY_GAP_S = 1.0  # robots.txt answers HTTP 404 (no rules) and no rate is stated; one request a second
+
+
+def fetch_ky(rule: dict) -> tuple[list[dict] | None, dict, str | None]:
+    """The Kentucky Legislative Record's House and Senate bill lists with titles, then each listed bill's page."""
+    access = {"robots": robots_row("apps.legislature.ky.gov"), "reads": []}
+    recs = []
+    for u in KY_LISTS:
+        body, row = _read(u.format(s=KY_SESSION.lower()), KY_GAP_S)
+        access["reads"].append(row)
+        if body is None:
+            return None, access, row["reason"]
+        recs += parse_ky_list(body, KY_SESSION)
+    out = []
+    for r in recs:
+        if not relevance(rule, "ky", r["title"], []):
+            out.append(r)
+            continue
+        p, row = _read(r["url"], KY_GAP_S)
+        out.append(ky_status(r, p) if p is not None else r | {"status_text": "Status not read: " + (row.get("reason") or "")[:120]})
+    return out, access, None
+
+
 NV_BASE = "https://www.leg.state.nv.us/App/NELIS/REL/84th2027"
 NV_LIST = NV_BASE + "/HomeBill/BillsTab?Page={page}&Filters.DisplayTitles=True&Filters.PageSize=200"
 NV_OVERVIEW = NV_BASE + "/Bill/FillSelectedBillTab?selectedTab=Overview&billKey={key}"
@@ -1173,7 +1228,7 @@ FETCH = {
     "in": lambda rule: fetch_robots_only("in", "iga.in.gov", "the guard refuses iga.in.gov's robots rules"),
     "ok": lambda rule: fetch_robots_only("ok", "www.oklegislature.gov",
                                          "no terms basis is recorded for oklegislature.gov, so no record is read"),
-    "mi": fetch_mi, "nc": fetch_nc, "ma": fetch_ma, "wi": fetch_wi, "or": fetch_or, "ia": fetch_ia, "nv": fetch_nv, "la": fetch_la,
+    "mi": fetch_mi, "nc": fetch_nc, "ma": fetch_ma, "wi": fetch_wi, "or": fetch_or, "ia": fetch_ia, "nv": fetch_nv, "la": fetch_la, "ky": fetch_ky,
     **{st: (lambda rule, st=st: recorded_refusal(st)) for st in ("ar", "va")},
     "nm": lambda rule: fetch_nm(),
     **{st: (lambda rule, st=st: recorded_refusal(st)) for st in ("ca", "tx", "ny", "il", "ga", "nj", "tn", "md", "mo", "sc", "al", "ct", "ms", "id", "wv", "dc")},

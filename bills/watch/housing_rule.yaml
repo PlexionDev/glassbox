@@ -103,6 +103,7 @@ subjects:
   ia: []
   nv: []
   la: []
+  ky: []
 subject_title_terms:
   - development
   - developments
@@ -189,3 +190,8 @@ sessions:
     record_session: "26RS"
     ends: "2026-06-01"
     basis: "The Legislature's Session Information page: convened March 9, 2026, final adjournment June 1, 2026 (La. Const. art. III, sec. 2). 'Signed by the Governor' or an Act number in a bill's current status is enactment; 'Vetoed' a veto. The 2027 Regular Session's instruments are listed under its own session code once published."
+  ky:
+    name: 2026 Regular Session
+    record_session: "26RS"
+    ends: "2026-04-15"
+    basis: "The Kentucky Constitution (sec. 36 and 42) limits an even-year regular session to 60 legislative days ending no later than April 15; 2026 bills do not carry over. 'Acts Ch.' in a bill's last action is enactment; 'vetoed' a veto. The 2027 Regular Session's lists are read once its Legislative Record is published."
