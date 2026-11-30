@@ -26,7 +26,8 @@ What:   pipeline.http.open_url() calls check(url) before every request (robots.t
              AI crawler named in pipeline/citation_access.py, or carries a content signal ai-train=no or ai-input=no.
              A Crawl-delay the robots rules give the project User-Agent (or every agent) is the minimum gap between
              requests to that host (pipeline/bandwidth.py acquire()), never shortened by a per-host override; a host
-             asking for more than MAX_CRAWL_DELAY_S is refused. BLS's documented products (rule 2) keep D-217's
+             asking for more than MAX_CRAWL_DELAY_S is refused, unless the caller waits inside honour_long_crawl_delay()
+             (up to MAX_HONOURED_CRAWL_DELAY_S; D-444). BLS's documented products (rule 2) keep D-217's
              exemption from robots, the AI-agent rule included.
           5. Named exception (D-442, Paul 2026-11-27): api.legiscan.com's API endpoint only (ROBOTS_EXEMPT_API): its
              robots file (HTTP 403) is not read; every other rule above still applies.
@@ -310,6 +311,34 @@ def ai_agent_reasons(url: str) -> list[str]:
 
 
 MAX_CRAWL_DELAY_S = 60  # a host asking for a longer gap is refused, not waited on for hours (H24, D-272)
+# D-444: a long Crawl-delay is the host's rate, not a refusal. A caller that can wait (a handful of statute pages, not a
+# data run) opens honour_long_crawl_delay(); inside it check() allows delays up to MAX_HONOURED_CRAWL_DELAY_S and
+# pipeline/bandwidth.py acquire() spaces every request to the host by the full delay, as for any other Crawl-delay.
+MAX_HONOURED_CRAWL_DELAY_S = 600
+_LONG_DELAY = __import__("threading").local()
+
+
+class honour_long_crawl_delay:  # noqa: N801 (a context manager used as a statement)
+    """Within the block, this thread's check() accepts a Crawl-delay up to `max_s` seconds and waits it out."""
+
+    def __init__(self, max_s: float = MAX_HONOURED_CRAWL_DELAY_S):
+        if not 0 < max_s <= MAX_HONOURED_CRAWL_DELAY_S:
+            raise ValueError(f"max_s must lie in (0, {MAX_HONOURED_CRAWL_DELAY_S}]")
+        self.max_s = max_s
+
+    def __enter__(self):
+        self.prev = getattr(_LONG_DELAY, "max_s", None)
+        _LONG_DELAY.max_s = self.max_s
+        return self
+
+    def __exit__(self, *exc):
+        _LONG_DELAY.max_s = self.prev
+        return False
+
+
+def max_crawl_delay() -> float:
+    """The longest Crawl-delay this thread's check() honours now (MAX_CRAWL_DELAY_S unless honour_long_crawl_delay)."""
+    return float(getattr(_LONG_DELAY, "max_s", None) or MAX_CRAWL_DELAY_S)
 
 
 def crawl_delay(url: str) -> float:
@@ -342,6 +371,87 @@ def robots_exempt_api(url: str) -> bool:
     return p.scheme == "https" and (p.hostname or "") in ROBOTS_EXEMPT_API and p.port is None and p.path in ("", "/") and bool(p.query)
 
 
+# D-444 narrow rule (Paul, 2026-11-30): "A robots rule governs crawlers; this is an official agency data file linked
+# from the agency's page for downloading. Fetch it once per release only, and record the linking page, file host and
+# terms in data provenance." It covers exactly one file: the agency's download URL on its own portal redirects to a
+# storage host whose robots.txt cannot be read, and only that file, on that host, reached by that redirect, after the
+# linking page (read through check() in the same thread) links the download URL, and only once per release (the
+# ledger below). Any other URL on the file host, or any other route to it, is checked as usual and refused; a refusal
+# of the linking page or the download URL stays final.
+NARROW_FILES: dict[str, dict] = {
+    "hcd_apr_table_a2": {
+        "source_id": "hcd_apr_adu_county",
+        "linking_page": "https://data.ca.gov/dataset/housing-element-annual-progress-report-apr-data-by-jurisdiction-and-year",
+        "download_url": "https://publish.data.ca.gov/dataset/81b0841f-2802-403e-b48e-2ef4b751f77c/resource/fe505d9b-8c36-42ba-ba30-08bc4f34e022/download/tablea2.csv",
+        "resource_id": "fe505d9b-8c36-42ba-ba30-08bc4f34e022",
+        "file_host": "83025b28472d6aa2bf5ae59f3724aa78.us.r2.cloudflarestorage.com",
+        "file_path": "/ckan-cdt-prod/ckan-cdt-prod/resources/fe505d9b-8c36-42ba-ba30-08bc4f34e022/tablea2.csv",
+        "ruling": "Paul, 2026-11-30 (D-444): one official agency data file linked from the agency's page, once per release",
+    },
+}
+NARROW_LEDGER = ROOT / "validation/d444/narrow_fetches.json"
+_NARROW = __import__("threading").local()  # verified: {rule id: release}; via: the URL a redirect comes from
+
+
+def narrow_ledger() -> list[dict]:
+    return json.loads(NARROW_LEDGER.read_text())["fetches"] if NARROW_LEDGER.exists() else []
+
+
+def narrow_release(page_html: str, rule: dict) -> str | None:
+    """The release of the rule's file as the linking page states it (the resource's last_modified), or None when the
+    page does not link the download URL (then the rule does not apply)."""
+    if rule["download_url"] not in page_html:
+        return None
+    m = re.search(r'"id":"' + re.escape(rule["resource_id"]) + r'"[^{}]*?"last_modified":"([^"]+)"', page_html) or \
+        re.search(r'"last_modified":"([^"]+)"[^{}]*?"id":"' + re.escape(rule["resource_id"]) + '"', page_html)
+    return m.group(1) if m else "unstated"
+
+
+def narrow_open(rule_id: str, fetch_page=None) -> str:
+    """Read the rule's linking page through check() (a refusal there is final and raised), confirm it links the
+    download URL, and refuse if this release was fetched before; then allow the redirect target for this thread."""
+    rule = NARROW_FILES[rule_id]
+    check(rule["linking_page"])  # robots, terms and the AI-agent rule for the linking page: a refusal is final
+    if fetch_page is None:
+        from pipeline.http import fetch_bytes
+        fetch_page = lambda u: fetch_bytes(u, timeout=60).decode("utf-8", "replace")  # noqa: E731
+    release = narrow_release(fetch_page(rule["linking_page"]), rule)
+    if release is None:
+        raise AccessRefused(f"{rule['download_url']}: not linked from {rule['linking_page']}; the narrow rule does not apply")
+    if any(f["rule"] == rule_id and f["release"] == release for f in narrow_ledger()):
+        raise AccessRefused(f"{rule['download_url']}: release {release} was fetched once already (the narrow rule allows one fetch per release)")
+    verified = _NARROW.__dict__.setdefault("verified", {})
+    verified[rule_id] = release
+    return release
+
+
+def narrow_close(rule_id: str) -> None:
+    _NARROW.__dict__.setdefault("verified", {}).pop(rule_id, None)
+
+
+class redirect_from:  # noqa: N801 (pipeline/http.py's redirect handler states where a redirect comes from)
+    def __init__(self, url: str):
+        self.url = url
+
+    def __enter__(self):
+        self.prev = getattr(_NARROW, "via", None)
+        _NARROW.via = self.url
+        return self
+
+    def __exit__(self, *exc):
+        _NARROW.via = self.prev
+        return False
+
+
+def _narrow_basis(url: str) -> str | None:
+    p = urlparse(url)
+    for rid, r in NARROW_FILES.items():
+        if (p.hostname == r["file_host"] and p.path == r["file_path"] and getattr(_NARROW, "via", None) == r["download_url"]
+                and rid in _NARROW.__dict__.get("verified", {})):
+            return f"narrow rule {rid}: {r['ruling']}; linked from {r['linking_page']}; release {_NARROW.verified[rid]}"
+    return None
+
+
 def check(url: str) -> str:
     """Refuse (AccessRefused) unless the URL may be fetched; returns the basis it was allowed on."""
     p = urlparse(url)
@@ -352,6 +462,8 @@ def check(url: str) -> str:
         return "test host (RFC 2606)"
     if p.scheme != "https":
         raise AccessRefused(f"{url}: https only")
+    if narrow := _narrow_basis(url):  # D-444: the one file the narrow rule covers, reached only as it allows
+        return narrow
     if is_bls(host) and bls_snapshot_file(url):
         if sha := bls_snapshot_archived(url):
             raise AccessRefused(f"{url}: D-296 allows one fetch only; already archived with SHA-256 {sha} (frozen snapshot)")
@@ -370,8 +482,8 @@ def check(url: str) -> str:
         raise AccessRefused(f"{url}: disallowed by {p.scheme}://{p.netloc}/robots.txt for the project User-Agent")
     if why := ai_agent_reasons(url):
         raise AccessRefused(f"{url}: refused by the AI-agent rule (H24, D-272): {'; '.join(why)}")
-    if (delay := crawl_delay(url)) > MAX_CRAWL_DELAY_S:
-        raise AccessRefused(f"{url}: robots Crawl-delay {delay:g} s is longer than a run can honour ({MAX_CRAWL_DELAY_S} s; H24, D-272)")
+    if (delay := crawl_delay(url)) > (limit := max_crawl_delay()):
+        raise AccessRefused(f"{url}: robots Crawl-delay {delay:g} s is longer than a run can honour ({limit:g} s; H24, D-272)")
     return basis[0]
 
 

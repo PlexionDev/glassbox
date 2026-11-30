@@ -11,7 +11,7 @@ from pipeline import run as R
 
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = json.loads((ROOT / "data/frozen/manifest.json").read_text())
-IDS = {"bls_laus_county", "bls_ppi_residential_inputs"}
+IDS = {"bls_laus_county", "bls_ppi_residential_inputs", "hcd_apr_adu_county"}  # D-444: the narrow-rule fetch's California ADU sums
 
 
 def _no_network(*a, **k):

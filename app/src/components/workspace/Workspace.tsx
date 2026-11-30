@@ -209,7 +209,9 @@ export function Workspace() {
   const reachReading = st === "PA" ? REACH_READINGS[view.policy] ?? null : null;
   const caveatsHere = workspaceCaveats(choice, view.economy, { extra: choice && isMiddle(view.policy) ? [E191_NOTE] : [], reachNote: reachReading?.note ?? null });
   const districtNote = district ? st === "PA"
-    ? "District figures: each county's simulated homes are split over its district parts by where homes were built, as in the published district results."
+    ? view.policy === "tod"
+      ? "District figures: each county's simulated transit homes are split over its district parts by the homes near major stops, the same basis as the funnel, so a district with no station area gets none."
+      : "District figures: each county's simulated homes are split over its district parts by where homes were built, as in the published district results."
     : `${plainCodes((nhB.manifest.note ?? "").split(". ")[0] ?? "")}.${showDistrictCaveat(nhB.manifest) ? ` ${plainCodes(DISTRICT_CAVEAT)}.` : ""}`
     : null;
 

@@ -305,6 +305,26 @@ function assumptionsFor(run: AnyRec, key: string | undefined): AssumptionRow[] {
   }));
 }
 
+/** D-444: the scenario each sensitivity panel (run JSON sensitivity.scenarios key) is computed on. */
+const PANEL_SCENARIO: Record<string, string> = { adu: "adu_benchmark", middle: "missing_middle_benchmark", parking: "parking_benchmark", tod: "tod_benchmark", fees: "fee_benchmark" };
+
+/** D-444: the central figure the "Change an assumption" panel shows, from the scenario its panel was computed on: the
+ *  headline when the panel is the headline scenario's; for an all-types ADU headline (no panel of its own), the
+ *  detached ADUs' line (the ADU benchmark's panel). Never the headline of another measure. */
+function sensitivityMeasure(run: AnyRec, c: ChoiceConfig, headlineP50: number | undefined): Choice["sensitivity_measure"] {
+  if (!c.sensitivity) return null;
+  const ps = PANEL_SCENARIO[c.sensitivity];
+  if (!ps) throw new Error(`choice ${c.id}: no scenario for sensitivity panel ${c.sensitivity} (build-bundles.ts PANEL_SCENARIO)`);
+  if (ps === c.scenario) return headlineP50 === undefined ? null : { scenario: c.scenario, label: c.label, p50: headlineP50, same_as_headline: true };
+  if (c.scenario === "adu_all_types" && ps === "adu_benchmark") {
+    const b = scenarioBlock(run, "adu_detached");
+    const f = q3(b?.increment_vs_baseline?.five_year_total);
+    if (!b || !f) throw new Error(`choice ${c.id}: no detached ADU line for its panel's central figure`);
+    return { scenario: "adu_detached", label: String(b.label), p50: f.p50, same_as_headline: false };
+  }
+  throw new Error(`choice ${c.id}: its panel (${c.sensitivity}, ${ps}) is not its headline scenario (${c.scenario}) and has no stated line`);
+}
+
 function separateLines(run: AnyRec, c: ChoiceConfig, sc: AnyRec): SeparateLine[] {
   const out: SeparateLine[] = [];
   for (const k of c.separate_lines ?? []) {
@@ -466,6 +486,7 @@ export function buildAnswers(cfg: BundlesConfig, s: StateConfig, runs: Record<st
       separate_lines: separateLines(r.run, c, sc),
       assumptions: assumptionsFor(r.run, c.sensitivity),
       sensitivity_basis: c.sensitivity_basis ?? null,
+      sensitivity_measure: sensitivityMeasure(r.run, c, economyResults(r.run, c.scenario).typical?.five_year.p50),
       decisive: (() => {
         // D-175: an all-types ADU headline has no panel of its own; it shows the detached ADUs' decisive assumption, labelled.
         const det = c.scenario === "adu_all_types" ? scenarioBlock(r.run, "adu_benchmark") : null;

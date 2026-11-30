@@ -150,6 +150,9 @@ export interface Choice {
   assumptions: AssumptionRow[];
   /** When the panel was computed on a different basis than the headline (e.g. without a bill overlay), what that basis is. */
   sensitivity_basis: string | null;
+  /** D-444: the central figure of the sensitivity panel and the scenario it belongs to (the headline's, or for an
+   *  all-types ADU headline the detached ADUs' line, whose panel it is); absent in bundles built before D-444. */
+  sensitivity_measure?: { scenario: string; label: string; p50: number; same_as_headline: boolean } | null;
   /** The run's decisive-assumption panel: the median with that assumption pinned at listed values. */
   decisive: { assumption: string; why_decisive: string; pins: Record<string, number> } | null;
   math: { equation: string; steps: MathStep[]; notes: string[] };
@@ -453,12 +456,23 @@ export function confidenceSentence(a: AnswersFile, c: Choice, e: Economy): strin
   return `Confidence: ${k.level}, the lowest of three grades (range width, data tier, checks against past reforms). ${lead}: ${weakest.join("; ")}.`;
 }
 
-/** The "why" line: the assumption with the largest swing in the precomputed panel. */
+/** D-444: the sensitivity panel's central figure and what it measures; the headline when the bundle predates the field. */
+export function sensitivityMeasure(c: Choice): { label: string; p50: number; sameAsHeadline: boolean } | null {
+  if (c.sensitivity_measure) return { label: c.sensitivity_measure.label, p50: c.sensitivity_measure.p50, sameAsHeadline: c.sensitivity_measure.same_as_headline };
+  const p50 = c.conditions.typical?.five_year.p50;
+  return p50 === undefined ? null : { label: c.label, p50, sameAsHeadline: true };
+}
+
+/** The "why" line: the assumption with the largest swing in the precomputed panel, stated on the panel's own measure
+ *  (D-444: for an all-types ADU headline the panel is the detached ADUs', so its median is the detached one). */
 export function whyLine(c: Choice): string | null {
   const top = [...c.assumptions].sort((x, y) => y.swing - x.swing)[0];
   if (!top) return c.decisive ? `Why: ${c.decisive.why_decisive}.` : null;
-  const basis = c.sensitivity_basis ? " (from a sensitivity panel computed without this bill's overlay)" : "";
-  return `Why: the median moves most with ${lowerFirst(top.label)} (${top.evidence}); with it at the low end of its range the median is ${formatCount(top.result_at_low)}, at the high end ${formatCount(top.result_at_high)}${basis}.`;
+  const k = sensitivityMeasure(c);
+  const of = k && !k.sameAsHeadline ? `for ${lowerFirst(k.label)}, part of the headline, the median (${formatCount(k.p50)})` : "the median";
+  // the panel's own basis note, where it was computed without this bill's overlay (SB 1346's municipal exclusions)
+  const basis = c.sensitivity_basis && /without/.test(c.sensitivity_basis) ? " (from a sensitivity panel computed without this bill's overlay)" : "";
+  return `Why: ${of} moves most with ${lowerFirst(top.label)} (${top.evidence}); with it at the low end of its range that median is ${formatCount(top.result_at_low)}, at the high end ${formatCount(top.result_at_high)}${basis}.`;
 }
 
 function lowerFirst(s: string): string {

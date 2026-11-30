@@ -5,7 +5,7 @@
  */
 import { plainCodes } from "../../lib/plain.ts";
 import { useState } from "react";
-import type { AssumptionRow, Choice, MathStep, RunRef } from "../../lib/answers.ts";
+import { sensitivityMeasure, type AssumptionRow, type Choice, type MathStep, type RunRef } from "../../lib/answers.ts";
 import { formatCount } from "../../lib/stats.ts";
 
 type End = "low" | "central" | "high";
@@ -14,7 +14,10 @@ const sig = (v: number): string => (Math.abs(v) >= 100 ? formatCount(v) : Number
 export function Assumptions({ choice, run, onShowMath }: { choice: Choice; run: RunRef; onShowMath: (label: string, value: string, extra?: { title: string; steps: MathStep[] }) => void }) {
   const [pinned, setPinned] = useState<{ id: string; end: End } | null>(null);
   const rows = [...choice.assumptions].sort((a, b) => b.swing - a.swing).slice(0, 8);
-  const central = choice.conditions.typical?.five_year.p50 ?? 0;
+  // D-444: "As configured" is the panel's own measure (for an all-types ADU headline, the detached ADUs' line)
+  const k = sensitivityMeasure(choice);
+  const central = k?.p50 ?? 0;
+  const measure = k && !k.sameAsHeadline ? k.label : null;
   const pick = (r: AssumptionRow, end: End) => setPinned(end === "central" ? null : { id: r.id, end });
   const result = (r: AssumptionRow): number | null => (pinned?.id !== r.id ? null : pinned.end === "low" ? r.result_at_low : r.result_at_high);
 
@@ -28,12 +31,13 @@ export function Assumptions({ choice, run, onShowMath }: { choice: Choice; run: 
   }
   return (
     <section aria-labelledby="assumptions-title" className="panel">
-      <h2 id="assumptions-title">Change an assumption</h2>
-      <p className="notice">Precomputed sensitivity panel, not a live rerun: each result below was computed in run {run.run_id} with one assumption pinned at the low (10th percentile) or high (90th percentile) end of its range and the others varying (statewide median of the added homes over five years). Rerunning with any value in the browser is not wired yet. One assumption can be changed at a time; “As configured” shows the headline median from the full run, which uses more simulated futures than the panel, so small differences between the two are noise.</p>
+      <h2 id="assumptions-title">{measure ? `Change an assumption: ${measure}` : "Change an assumption"}</h2>
+      {measure && <p className="notice">This panel measures {measure.charAt(0).toLowerCase() + measure.slice(1)} only, one part of the {choice.label} headline of {formatCount(choice.conditions.typical?.five_year.p50 ?? 0)}; no panel is computed for the headline total, so every figure below, “As configured” included, is that part alone.</p>}
+      <p className="notice">Precomputed sensitivity panel, not a live rerun: each result below was computed in run {run.run_id} with one assumption pinned at the low (10th percentile) or high (90th percentile) end of its range and the others varying (statewide median of the added homes over five years). Rerunning with any value in the browser is not wired yet. One assumption can be changed at a time; “As configured” shows this measure's median from the full run, which uses more simulated futures than the panel, so small differences between the two are noise.</p>
       {choice.sensitivity_basis && <p className="text-note">{choice.sensitivity_basis}</p>}
       <div className="table-wrap">
         <table className="data-table">
-          <caption>Assumptions that move {choice.label} most</caption>
+          <caption>Assumptions that move {measure ?? choice.label} most</caption>
           <thead>
             <tr><th scope="col">Assumption</th><th scope="col">Evidence</th><th scope="col">Range (P10 to P90)</th><th scope="col">Setting</th><th scope="col" className="num">Statewide median</th></tr>
           </thead>
@@ -66,7 +70,7 @@ export function Assumptions({ choice, run, onShowMath }: { choice: Choice; run: 
                         ...(choice.sensitivity_basis ? [{ label: "Basis", value: choice.sensitivity_basis }] : []),
                       ] })}>{formatCount(v)}</button>
                     ) : (
-                      <button type="button" className="figure-link" onClick={() => onShowMath("median (P50), as configured", formatCount(central))}>{formatCount(central)}</button>
+                      <button type="button" className="figure-link" onClick={() => onShowMath(measure ? `median (P50) of ${measure.charAt(0).toLowerCase() + measure.slice(1)}, as configured` : "median (P50), as configured", formatCount(central))}>{formatCount(central)}</button>
                     )}
                   </td>
                 </tr>
