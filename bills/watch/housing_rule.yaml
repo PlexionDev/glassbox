@@ -106,6 +106,8 @@ subjects:
   ky: []
   sd: []
   hi: []
+  vt: []
+  wy: []
 subject_title_terms:
   - development
   - developments
@@ -207,3 +209,13 @@ sessions:
     record_session: "2026"
     ends: "2026-05-08"
     basis: "The 2026 Regular Session adjourned sine die on May 8, 2026 (the Legislature's session calendar); bills of the 2025-2026 Legislature do not carry over to 2027. 'Act' and a number in a bill's status line is enactment; 'Vetoed' a veto."
+  vt:
+    name: 2025-2026 Regular Session
+    record_session: "2026"
+    ends: "2026-06-30"
+    basis: "The Vermont General Assembly's 2026 session adjourned in June 2026 (the biennium's last session; bills do not carry over to 2027); the watch takes June 30, 2026 as the latest date it can have ended. An act number in the all-bills list is enactment; each bill's detailed status is disallowed by robots, so no other action is read."
+  wy:
+    name: 2026 Budget Session
+    record_session: "2026"
+    ends: "2026-03-31"
+    basis: "The Wyoming Constitution (art. 3, sec. 6) limits the even-year budget session to 20 legislative days; the 2026 session met in February and March 2026, and the watch takes March 31, 2026 as the latest date it can have ended. 'Assigned Chapter Number' or a chapter in the record is enactment; 'Failed', 'Did not consider' or 'Died in Committee' ends a bill."
