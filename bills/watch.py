@@ -59,14 +59,16 @@ STATES = ["pa", "nh", "in", "ks", "ok", "fl", "oh", "mi", "nc", "az", "wa", "ma"
           "sd", "hi",
           # small states whose bill hosts the guard refuses (Open States, a labelled third party)
           "ak", "de", "ri",
-          "vt", "wy", "me"]
+          "vt", "wy", "me",
+          # no official list yet: own site asked first every run, Open States as a labelled gap fill
+          "ne", "nd"]
 NAMES = {"pa": "Pennsylvania", "nh": "New Hampshire", "in": "Indiana", "ks": "Kansas", "ok": "Oklahoma",
          "fl": "Florida", "oh": "Ohio", "mi": "Michigan", "nc": "North Carolina", "az": "Arizona", "wa": "Washington", "ma": "Massachusetts",
          "mn": "Minnesota", "co": "Colorado", "wi": "Wisconsin",
          "ca": "California", "tx": "Texas", "ny": "New York", "il": "Illinois", "ga": "Georgia", "nj": "New Jersey",
          "tn": "Tennessee", "md": "Maryland", "mo": "Missouri", "sc": "South Carolina", "al": "Alabama", "ct": "Connecticut",
          "ms": "Mississippi", "id": "Idaho", "wv": "West Virginia", "dc": "District of Columbia",
-         "or": "Oregon", "ar": "Arkansas", "nm": "New Mexico", "va": "Virginia", "ia": "Iowa", "nv": "Nevada", "la": "Louisiana", "ky": "Kentucky", "sd": "South Dakota", "hi": "Hawaii", "ak": "Alaska", "de": "Delaware", "ri": "Rhode Island", "vt": "Vermont", "wy": "Wyoming", "me": "Maine"}
+         "or": "Oregon", "ar": "Arkansas", "nm": "New Mexico", "va": "Virginia", "ia": "Iowa", "nv": "Nevada", "la": "Louisiana", "ky": "Kentucky", "sd": "South Dakota", "hi": "Hawaii", "ak": "Alaska", "de": "Delaware", "ri": "Rhode Island", "vt": "Vermont", "wy": "Wyoming", "me": "Maine", "ne": "Nebraska", "nd": "North Dakota"}
 # Montana stays sealed (D-284 kept its seal): no bill watch entry in the app file. Michigan, North Carolina and
 # Washington are in it under the coordinator's exemption (tests/app/no-inspection.test.ts, D-442, 2026-11-27).
 APP_HELD = {"mt"}
@@ -846,6 +848,8 @@ PLAIN_REFUSAL = {
     **{st: "the state's own legislature site refuses the project's access rules, and no Open States key was available for this run"
        for st in ("ca", "tx", "ny", "il", "ga", "nj", "tn", "md", "mo", "sc", "al", "ct", "ms", "id", "wv", "dc", "ar", "va", "ak", "de", "ri", "me")},
     "nm": "New Mexico's own legislature site did not answer (not a refusal; it is asked again on every run), and no Open States key was available for this run",
+    "ne": "Nebraska's own legislature site publishes no list of all bills (it is asked again on every run), and no Open States key was available for this run",
+    "nd": "North Dakota's own bill index was not readable under the project's access rules (it is asked again on every run), and no Open States key was available for this run",
     "fl": "the Florida Senate's bill list asked the project to slow down (too many requests) and did not answer after the wait it asked for",
     "mn": "Minnesota's 2025-2026 session has adjourned and the 2027 bill lists are not published yet; the Revisor's list names bills only by number and its status search is closed to automated access",
     "co": "Colorado's 2026 bills are all final and no list of 2027 bills is published yet, so no Colorado list is built yet",
@@ -1317,6 +1321,28 @@ def fetch_nm() -> tuple[None, dict, str]:
     return None, {"official_retry": rows, "reads": []}, why
 
 
+ND_INDEX = "https://ndlegis.gov/assembly/70-2027/regular/bill-index"
+
+
+def fetch_ne() -> tuple[None, dict, str]:
+    """Nebraska's own site is asked first every run (robots, and its bills page for a list of all bills); it offers
+    only per-bill and per-day search forms, so Open States fills the gap until a list is published (coordinator,
+    2026-11-29)."""
+    body, row = _read("https://nebraskalegislature.gov/bills/", 1.0)
+    access = {"robots": robots_row("nebraskalegislature.gov"), "official_retry": [row], "reads": []}
+    return None, access, "Nebraska's own site publishes no list of all bills (search forms only); asked again on the next run"
+
+
+def fetch_nd() -> tuple[None, dict, str]:
+    """North Dakota's own site is asked first every run (the 70th Assembly's bill index); Open States fills the gap
+    while it is not published or answers only through an http address (coordinator, 2026-11-29)."""
+    body, row = _read(ND_INDEX, 1.0)
+    access = {"robots": robots_row("ndlegis.gov"), "official_retry": [row], "reads": []}
+    why = ("North Dakota's 2027 bill index answers, but no adapter for it is built yet" if body is not None else
+           "North Dakota's own bill index was not read (" + (row.get("reason") or "")[:120] + "); asked again on the next run")
+    return None, access, why
+
+
 def fetch_robots_only(abbr: str, host: str, why_not: str) -> tuple[None, dict, str]:
     r = robots_row(host)
     return None, {"robots": r, "reads": [], "note": why_not}, (f"robots refused: {r['reason']}" if r["verdict"] == "refused" else why_not)
@@ -1438,6 +1464,8 @@ FETCH = {
     "mi": fetch_mi, "nc": fetch_nc, "ma": fetch_ma, "wi": fetch_wi, "or": fetch_or, "ia": fetch_ia, "nv": fetch_nv, "la": fetch_la, "ky": fetch_ky, "sd": fetch_sd, "hi": fetch_hi, "vt": fetch_vt, "wy": fetch_wy,
     **{st: (lambda rule, st=st: recorded_refusal(st)) for st in ("ar", "va", "ak", "de", "ri", "me")},
     "nm": lambda rule: fetch_nm(),
+    "ne": lambda rule: fetch_ne(),
+    "nd": lambda rule: fetch_nd(),
     **{st: (lambda rule, st=st: recorded_refusal(st)) for st in ("ca", "tx", "ny", "il", "ga", "nj", "tn", "md", "mo", "sc", "al", "ct", "ms", "id", "wv", "dc")},
     "mn": lambda rule: fetch_robots_only("mn", "www.revisor.mn.gov", "the 2025-2026 session has adjourned and no 2027 list is published yet; the Revisor's bill list names bills only by number, and its status search is disallowed by robots"),
     "co": lambda rule: fetch_robots_only("co", "leg.colorado.gov", "the 2026 session's bills are all final and no list of 2027 bills is published yet; no adapter yet"),
@@ -1469,7 +1497,7 @@ OS_HELD: set[str] = set()  # Paul's ruling (2026-11-27): Indiana and Oklahoma ar
 # Coordinator brief (2026-11-27): Open States only where no official channel is allowed; Florida only to fill a gap.
 OS_STATES = {"oh", "az", "in", "ok", "wa", "ca", "tx", "ny", "il", "ga", "nj", "tn", "md", "mo", "sc", "al", "ct", "ms", "id", "wv", "dc",
              "ar", "va", "ak", "de", "ri", "me"}
-OS_GAP_FILL = {"fl", "nm"}
+OS_GAP_FILL = {"fl", "nm", "ne", "nd"}
 OS_SOURCE = "Open States API v3 (openstates.org, a third party that gathers the records from the state's own site)"
 
 

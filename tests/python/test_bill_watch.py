@@ -343,3 +343,14 @@ def test_wy_parser_on_the_saved_service_answer(rule):
     assert set(recs) == {"HB 1", "HB 2", "HB 77"}  # joint resolutions are not bills
     assert recs["HB 2"]["final"] == "enacted" and recs["HB 2"]["last_action"].startswith("Assigned Chapter Number")
     assert recs["HB 77"]["final"] == "ended" and recs["HB 77"]["last_action_date"] == "2026-02-10"
+
+
+def test_nebraska_and_north_dakota_ask_their_own_sites_first(monkeypatch):
+    seen = []
+    monkeypatch.setattr(watch, "_read", lambda url, gap=0.0: (seen.append(url), (None, {"url": url, "verdict": "refused or error", "reason": "HTTPError 404"}))[1])
+    monkeypatch.setattr(watch, "robots_row", lambda h: {"host": h, "verdict": "robots read", "root_allowed": True})
+    for st in ("ne", "nd"):
+        records, access, why = watch.FETCH[st](watch.load_rule())
+        assert records is None and access["official_retry"] and "next run" in why
+        assert st in watch.OS_GAP_FILL and st not in watch.OS_STATES
+    assert seen == ["https://nebraskalegislature.gov/bills/", watch.ND_INDEX]
