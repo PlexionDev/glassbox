@@ -158,17 +158,10 @@
   "ME": {
    "name": "Maine",
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
-   "host": "legislature.maine.gov",
-   "robots": "robots read",
-   "robots_checked": "2026-11-29",
-   "terms": {
-    "url": "none",
-    "checked": "2026-10-18",
-    "summary": "No terms-of-use or disclaimer page is linked from legislature.maine.gov (home page links checked 2026-10-18). Chaptered laws are official legislative text, a public record; quoted with citation."
-   },
-   "terms_recorded": true,
    "bills_channel": null,
-   "status": "allowed, no adapter yet"
+   "status": "refused",
+   "reason": "legislature.maine.gov: the bill status system (LawMakerWeb) is disallowed by robots for the project User-Agent (checked 2026-11-29)",
+   "terms_recorded": false
   },
   "MD": {
    "name": "Maryland",
@@ -244,17 +237,10 @@
   "NE": {
    "name": "Nebraska",
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
-   "host": "nebraskalegislature.gov",
-   "robots": "robots read",
-   "robots_checked": "2026-11-29",
-   "terms": {
-    "url": "https://nebraskalegislature.gov/contact/disclaimer.php",
-    "checked": "2026-10-18",
-    "summary": "Disclaimer page reviewed 2026-10-18: no clause restricts automated access or reuse of statute text (the automated sentence scan found only navigation text)."
-   },
-   "terms_recorded": true,
    "bills_channel": null,
-   "status": "allowed, no adapter yet"
+   "status": "not established",
+   "reason": "nebraskalegislature.gov publishes bill lists only through search forms that return one bill or one introduction day at a time; no list of all bills found (checked 2026-11-29); asked first every run, Open States as a labelled gap fill",
+   "terms_recorded": false
   },
   "NV": {
    "name": "Nevada",
@@ -307,17 +293,10 @@
   "ND": {
    "name": "North Dakota",
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
-   "host": "ndlegis.gov",
-   "robots": "robots read",
-   "robots_checked": "2026-11-29",
-   "terms": {
-    "url": "https://ndlegis.gov/disclaimer",
-    "checked": "2026-10-18",
-    "summary": "Disclaimer and privacy statement: the server logs visits; no clause restricts automated access or reuse of the code text. Excerpt re-anchored 2026-10-18 (the page's header carries the date and session status)."
-   },
-   "terms_recorded": true,
    "bills_channel": null,
-   "status": "allowed, no adapter yet"
+   "status": "not established",
+   "reason": "ndlegis.gov's 69th Assembly bill index redirects to an http address, which the guard refuses (https only), and the 70th (2027) index is not published yet (HTTP 404, checked 2026-11-29); asked first every run, Open States as a labelled gap fill",
+   "terms_recorded": false
   },
   "OH": {
    "name": "Ohio",
@@ -401,17 +380,9 @@
   "VT": {
    "name": "Vermont",
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
-   "host": "legislature.vermont.gov",
-   "robots": "robots read",
-   "robots_checked": "2026-11-29",
-   "terms": {
-    "url": "https://legislature.vermont.gov/home/site-resources/disclaimers",
-    "checked": "2026-10-18",
-    "summary": "Disclaimers: unauthorized attempts to upload or change information are barred; nothing restricts reading or reusing the statute text; robots asks for a 30-second crawl delay, which the run honours. Excerpt re-anchored 2026-10-18 (the page's header carries the date and session status)."
-   },
-   "terms_recorded": true,
-   "bills_channel": null,
-   "status": "allowed, no adapter yet"
+   "bills_channel": "legislature.vermont.gov all-bills lists by chamber (title and act number; detailed status disallowed by robots, not read)",
+   "status": "built",
+   "terms_recorded": true
   },
   "VA": {
    "name": "Virginia",
@@ -455,17 +426,9 @@
   "WY": {
    "name": "Wyoming",
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
-   "host": "wyoleg.gov",
-   "robots": "robots read",
-   "robots_checked": "2026-11-29",
-   "terms": {
-    "url": "none",
-    "checked": "2026-10-18",
-    "summary": "No terms-of-use page found among the home page's terms, disclaimer, legal and policy links (checked 2026-10-18; pages that were only privacy, accessibility or workplace policies do not govern reuse). Official statute text, a public record; quoted with citation."
-   },
-   "terms_recorded": true,
-   "bills_channel": null,
-   "status": "allowed, no adapter yet"
+   "bills_channel": "web.wyoleg.gov bill information service for the year (titles, last action and date, chapter)",
+   "status": "built",
+   "terms_recorded": true
   }
  }
 }

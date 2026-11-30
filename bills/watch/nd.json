@@ -1,0 +1,32 @@
+{
+ "schema_version": 1,
+ "state": "ND",
+ "state_name": "North Dakota",
+ "checked_utc": "2026-11-30T02:49:10Z",
+ "check_date": "2026-11-30",
+ "verdict": "checked by hand",
+ "reason": "North Dakota's own bill index was not read (HTTPError: HTTP Error 404: Not Found); asked again on the next run",
+ "reason_plain": "North Dakota's own bill index was not readable under the project's access rules (it is asked again on every run), and no Open States key was available for this run",
+ "access": {
+  "robots": {
+   "host": "ndlegis.gov",
+   "robots_url": "https://ndlegis.gov/robots.txt",
+   "checked_utc": "2026-11-30T02:49:12Z",
+   "verdict": "robots read",
+   "root_allowed": true
+  },
+  "official_retry": [
+   {
+    "url": "https://ndlegis.gov/assembly/70-2027/regular/bill-index",
+    "accessed_utc": "2026-11-30T02:49:10Z",
+    "verdict": "refused or error",
+    "reason": "HTTPError: HTTP Error 404: Not Found"
+   }
+  ],
+  "reads": []
+ },
+ "bills": [],
+ "encoded_checks": [],
+ "last_read": null,
+ "summary": "North Dakota's official legislative record was not read: North Dakota's own bill index was not readable under the project's access rules (it is asked again on every run), and no Open States key was available for this run. Its bills are checked by hand; none is listed or guessed."
+}

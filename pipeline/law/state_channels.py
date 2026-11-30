@@ -38,6 +38,8 @@ BUILT = {
     "KY": "apps.legislature.ky.gov Legislative Record House and Senate bill lists with titles, then each listed bill's page",
     "SD": "sdlegislature.gov API (the session marked current, its bill list, then each listed bill's action log)",
     "HI": "www.capitol.hawaii.gov reports of all House and Senate bills for the year, with each bill's status line",
+    "VT": "legislature.vermont.gov all-bills lists by chamber (title and act number; detailed status disallowed by robots, not read)",
+    "WY": "web.wyoleg.gov bill information service for the year (titles, last action and date, chapter)",
 }
 # Batch 1 (2026-11-27): bill hosts checked through the guard, not the statute hosts
 BATCH_RESULTS = {
@@ -51,6 +53,9 @@ BATCH_RESULTS = {
     "AK": ("refused", "www.akleg.gov: robots disallow ClaudeBot, Claude-Web and anthropic-ai for every path, so the guard's AI-agent rule refuses it (checked 2026-11-29)"),
     "DE": ("refused", "legis.delaware.gov answers its robots rules with an HTML page, unreadable under the guard (checked 2026-11-29)"),
     "RI": ("refused", "status.rilegislature.gov, the bill status host, disallows the project User-Agent in its robots rules (checked 2026-11-29)"),
+    "ME": ("refused", "legislature.maine.gov: the bill status system (LawMakerWeb) is disallowed by robots for the project User-Agent (checked 2026-11-29)"),
+    "NE": ("not established", "nebraskalegislature.gov publishes bill lists only through search forms that return one bill or one introduction day at a time; no list of all bills found (checked 2026-11-29); asked first every run, Open States as a labelled gap fill"),
+    "ND": ("not established", "ndlegis.gov's 69th Assembly bill index redirects to an http address, which the guard refuses (https only), and the 70th (2027) index is not published yet (HTTP 404, checked 2026-11-29); asked first every run, Open States as a labelled gap fill"),
     "AZ": ("refused", "www.azleg.gov asks Crawl-delay 120 s (the guard honours at most 60 s) and apps.azleg.gov disallows every path"),
 }
 BULK_CHECK = {  # the 2026-11-26 bulk-channel check (docs/DATA_PROVENANCE.md, "Bill watch"); final, not asked again

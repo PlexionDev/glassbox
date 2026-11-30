@@ -121,7 +121,7 @@ def test_no_fixture_or_committed_watch_file_holds_a_key_shaped_header():
 def test_open_states_only_where_no_official_channel_is_allowed(key, monkeypatch):
     """With a key: Ohio, Arizona, Indiana and Oklahoma from Open States; Florida only when its official list is not
     read; every other state keeps its official channel."""
-    assert {"oh", "az", "in", "ok"} <= watch.OS_STATES and watch.OS_GAP_FILL == {"fl", "nm"}
+    assert {"oh", "az", "in", "ok"} <= watch.OS_STATES and watch.OS_GAP_FILL == {"fl", "nm", "ne", "nd"}
     assert not watch.OS_STATES & {"pa", "nh", "ks", "mi", "nc", "ma", "wi", "fl", "mn", "co", "mt"}  # official channels kept; Montana sealed
     calls, official = [], []
     monkeypatch.setattr(watch, "fetch_openstates", lambda *a, **k: calls.append(a[0]) or (None, {"channel": "Open States API v3", "reads": []}, "x"))
