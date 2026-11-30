@@ -101,6 +101,8 @@ subjects:
   wi: []
   or: []
   ia: []
+  nv: []
+  la: []
 subject_title_terms:
   - development
   - developments
@@ -177,3 +179,13 @@ sessions:
     record_session: "91"
     ends: "2027-01-10"
     basis: "The 92nd General Assembly convenes in January 2027 (on the second Monday, January 11); bills of the 91st do not carry over. 'Signed by Governor' in a bill's own history is enactment; 'Vetoed by Governor' a veto."
+  nv:
+    name: 84th Session (2027)
+    record_session: "84th2027"
+    ends: "2027-05-31"
+    basis: "The 84th Session convenes on February 1, 2027 (NELIS); the Nevada Constitution (art. 4, sec. 2) limits a regular session to 120 calendar days, so it ends by May 31, 2027. 'Approved by the Governor' or a chapter number in a bill's own history is enactment; 'Vetoed by the Governor' a veto."
+  la:
+    name: 2026 Regular Session
+    record_session: "26RS"
+    ends: "2026-06-01"
+    basis: "The Legislature's Session Information page: convened March 9, 2026, final adjournment June 1, 2026 (La. Const. art. III, sec. 2). 'Signed by the Governor' or an Act number in a bill's current status is enactment; 'Vetoed' a veto. The 2027 Regular Session's instruments are listed under its own session code once published."

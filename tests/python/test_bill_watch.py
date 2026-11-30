@@ -268,3 +268,30 @@ def test_listing_stamp_ignores_other_states_and_sessions():
     assert watch.relevance_digest(other, "pa") == watch.relevance_digest(rule, "pa")
     other["include_terms"] = list(rule["include_terms"]) + ["parking lot"]
     assert watch.relevance_digest(other, "pa") != watch.relevance_digest(rule, "pa")
+
+
+def test_new_mexico_asks_its_own_site_first_every_run(monkeypatch):
+    seen = []
+    monkeypatch.setattr(watch, "robots_row", lambda h: seen.append(h) or {"host": h, "verdict": "refused", "reason": "gaierror"})
+    records, access, why = watch.FETCH["nm"](watch.load_rule())
+    assert records is None and seen == list(watch.NM_HOSTS) and "not a refusal" in why
+    assert "nm" in watch.OS_GAP_FILL and "nm" not in watch.OS_STATES
+    monkeypatch.setattr(watch, "robots_row", lambda h: {"host": h, "verdict": "robots read", "root_allowed": True})
+    assert "answers again" in watch.FETCH["nm"](watch.load_rule())[2]
+
+
+def test_nv_parsers_on_the_saved_pages(rule):
+    recs = watch.parse_nv_list((FIX / "nv_bill_list.html").read_bytes())
+    assert [r["number"] for r in recs] == ["AB 1", "AB 2", "AB 3", "AB 80"]
+    assert recs[1]["plain_title"].startswith("AN ACT relating to public employment") and recs[0]["title"].endswith("Department of Corrections")
+    assert [r["number"] for r in recs if watch.relevance(rule, "nv", " ".join(x for x in (r["title"], r["plain_title"]) if x), [])] == ["AB 80"]
+    st = watch.nv_status(recs[0], (FIX / "nv_overview_ab1.html").read_bytes())
+    assert st["last_action_date"] == "2026-10-26" and st["last_action"].startswith("Prefiled") and st["final"] is None
+
+
+def test_la_parsers_on_the_saved_pages():
+    recs = watch.parse_la_list((FIX / "la_bill_list.html").read_bytes())
+    assert [r["number"] for r in recs] == ["HB 1", "HB 2", "HB 3", "HB 4"]
+    assert recs[0]["final"] == "enacted" and recs[3]["final"] is None and recs[3]["status_text"].startswith("Pending Senate")
+    st = watch.la_status(recs[3], (FIX / "la_hb4_history.html").read_bytes(), 2026)
+    assert st["last_action_date"] == "2026-05-18" and st["last_action_chamber"] == "Senate" and st["last_action"].startswith("Read second time")

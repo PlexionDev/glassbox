@@ -148,6 +148,15 @@ hosts:
   - host: www.legis.iowa.gov
     used_by: "bills/watch.py (D-442 bill watch: the Iowa Legislature's all-bills list and bill histories)"
     terms_basis: "Iowa Legislature disclaimer (www.legis.iowa.gov/law/disclaimer, as reviewed for the law corpus, pipeline/law/sources.json ia_leg): reproduction limits concern an image only; nothing restricts automated access to or reuse of legislative records; robots.txt read 2026-11-29"
+  - host: legis.la.gov
+    used_by: "bills/watch.py (D-442 bill watch: the Louisiana Legislature's bill lists and each listed bill's history)"
+    terms_basis: "No terms-of-use page found among the home page's terms, disclaimer, legal and policy links (law corpus review, pipeline/law/sources.json la_leg, checked 2026-10-18); official legislative records, public; robots.txt answered HTTP 404 on 2026-11-29 (no rules)"
+  - host: apps.legislature.ky.gov
+    used_by: "bills/watch.py (D-442 bill watch: the Kentucky General Assembly's bill lists and each listed bill's page)"
+    terms_basis: "No terms-of-use page found among the home page's terms, disclaimer, legal and policy links (law corpus review, pipeline/law/sources.json ky_leg, checked 2026-10-18); official legislative records, public; robots.txt answered HTTP 404 on 2026-11-29 (no rules)"
+  - host: www.leg.state.nv.us
+    used_by: "bills/watch.py (D-442 bill watch: the Nevada Legislature's NELIS bill lists and each listed bill's overview)"
+    terms_basis: "No terms-of-use page found among the home page's terms, disclaimer, legal and policy links (law corpus review, pipeline/law/sources.json nv_leg, checked 2026-10-18); official legislative records, public; robots.txt read 2026-11-29 (reports and exhibit documents disallowed, not read)"
 
 # Per-dataset terms rows (Part C parcel coverage audit, D-290 decision 3, approved D-297). Config only: the guard
 # reads the hosts list above, never this list, so a dataset row does not clear a host and a host basis does not

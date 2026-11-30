@@ -33,16 +33,19 @@ BUILT = {
     "FL": "flsenate.gov bill list for the 2027 session (one Retry-After of up to 300 s honoured, then 10 s between reads)",
     "OR": "api.oregonlegislature.gov OData service (Measures, then each listed bill's history actions)",
     "IA": "www.legis.iowa.gov all-bills list for the 91st General Assembly, then each listed bill's history",
+    "NV": "www.leg.state.nv.us NELIS bill list for the 84th (2027) Session, then each listed bill's overview (history)",
+    "LA": "legis.la.gov instrument lists for the session (100 from a starting number), then each listed bill's history",
 }
 # Batch 1 (2026-11-27): bill hosts checked through the guard, not the statute hosts
 BATCH_RESULTS = {
     "OH": ("refused", "www.legislature.ohio.gov: the guard cannot verify its certificate (tried again 2026-11-27, still 'unable to get local issuer certificate'), so robots and terms were not read"),
     "AR": ("refused", "www.arkleg.state.ar.us: robots disallow ChatGPT agents, so the guard's AI-agent rule refuses every bill path (checked 2026-11-29)"),
-    "NM": ("refused", "www.nmlegis.gov and nmlegis.gov did not resolve or answer on 2026-11-29 (robots unavailable; not final, asked again on a later survey)"),
     "VA": ("refused", "lis.virginia.gov answers its robots rules with an HTML page, and its document store's robots file answers HTTP 400 (checked 2026-11-29)"),
     "WA": ("refused", "app.leg.wa.gov and wslwebservices.leg.wa.gov, which hold bill status, disallow every path in their robots rules"),
     "MN": ("not established", "www.revisor.mn.gov's bill list names bills only by number and its status search is disallowed by robots; titles need every bill page read; no adapter yet"),
     "CO": ("not established", "leg.colorado.gov: the 2026 session's bills are all final and no 2027 list is published yet; no adapter yet"),
+    "KY": ("not established", "apps.legislature.ky.gov now forwards to legislature.ky.gov, a host with no recorded terms basis; the guard refuses it until its terms are reviewed (checked 2026-11-29)"),
+    "UT": ("not established", "le.utah.gov allows the bill list (robots Crawl-delay 10 s) but has no recorded terms basis; the guard refuses it until its terms are reviewed (checked 2026-11-29)"),
     "AZ": ("refused", "www.azleg.gov asks Crawl-delay 120 s (the guard honours at most 60 s) and apps.azleg.gov disallows every path"),
 }
 BULK_CHECK = {  # the 2026-11-26 bulk-channel check (docs/DATA_PROVENANCE.md, "Bill watch"); final, not asked again
@@ -64,6 +67,17 @@ def survey() -> dict:
         src = S.get(j.get("source") or "")
         if st in BUILT:
             row |= {"bills_channel": BUILT[st], "status": "built", "terms_recorded": True}
+        elif st == "NM":
+            # a DNS failure is not a refusal (coordinator, 2026-11-29): each survey asks New Mexico's own site again
+            try:
+                ok = source_access.robots_allows("https://www.nmlegis.gov/")
+                row |= {"bills_channel": None, "status": "allowed, no adapter yet" if ok else "refused",
+                        "reason": "www.nmlegis.gov answered; Open States fills the gap until an adapter is built" if ok else "www.nmlegis.gov robots disallow the project User-Agent",
+                        "robots_checked": dt.date.today().isoformat(), "terms_recorded": False}
+            except Exception as e:
+                row |= {"bills_channel": None, "status": "not established", "terms_recorded": False,
+                        "reason": f"www.nmlegis.gov did not answer ({type(e).__name__}); not a refusal, asked again each survey; Open States fills the gap meanwhile",
+                        "robots_checked": dt.date.today().isoformat()}
         elif st in BATCH_RESULTS:
             status, why = BATCH_RESULTS[st]
             row |= {"bills_channel": None, "status": status, "reason": why, "terms_recorded": st in ("MN", "CO")}

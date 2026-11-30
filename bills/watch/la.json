@@ -1,0 +1,706 @@
+{
+ "schema_version": 1,
+ "state": "LA",
+ "state_name": "Louisiana",
+ "checked_utc": "2026-11-29T21:08:42Z",
+ "check_date": "2026-11-29",
+ "verdict": "read",
+ "session": {
+  "name": "2026 Regular Session",
+  "ends": "2026-06-01",
+  "basis": "The Legislature's Session Information page: convened March 9, 2026, final adjournment June 1, 2026 (La. Const. art. III, sec. 2). 'Signed by the Governor' or an Act number in a bill's current status is enactment; 'Vetoed' a veto. The 2027 Regular Session's instruments are listed under its own session code once published."
+ },
+ "rule": {
+  "file": "bills/watch/housing_rule.yaml",
+  "sha256": "7e754e8293aecaeef5bb388cd41ef262392dbedd68a230dbf8f6c6dd8f341447",
+  "relevance_sha256": "a9d1fdc045eb5b2dd4ffed45f3e07c168fe2a04fdbb996a358538c895355b286"
+ },
+ "access": {
+  "robots": {
+   "host": "legis.la.gov",
+   "robots_url": "https://legis.la.gov/robots.txt",
+   "checked_utc": "2026-11-29T21:08:42Z",
+   "verdict": "robots read",
+   "root_allowed": true
+  },
+  "reads": [
+   {
+    "url": "https://legis.la.gov/legis/BillSearchListQ.aspx?s=26RS&r=HB1*",
+    "accessed_utc": "2026-11-29T21:08:42Z",
+    "verdict": "read",
+    "bytes": 1465783,
+    "sha256": "2b65aa24d5682143dc7bc6c4b59b1a59479e10532cb3019a06e10dbb3c5ef64a"
+   },
+   {
+    "url": "https://legis.la.gov/legis/BillSearchListQ.aspx?s=26RS&r=HB101*",
+    "accessed_utc": "2026-11-29T21:08:46Z",
+    "verdict": "read",
+    "bytes": 1366547,
+    "sha256": "264fc6315749c8791bbc03c363a0d8a2ec36ffe25086844808d8cac001e328bc"
+   },
+   {
+    "url": "https://legis.la.gov/legis/BillSearchListQ.aspx?s=26RS&r=HB201*",
+    "accessed_utc": "2026-11-29T21:08:48Z",
+    "verdict": "read",
+    "bytes": 1274407,
+    "sha256": "5ac504b6f821af263c5596aae30029ea326bf31b9c480389ae3ea7e4499e6e64"
+   },
+   {
+    "url": "https://legis.la.gov/legis/BillSearchListQ.aspx?s=26RS&r=HB301*",
+    "accessed_utc": "2026-11-29T21:08:51Z",
+    "verdict": "read",
+    "bytes": 1175349,
+    "sha256": "14c1491d5f4ac43a0bbf6b2c281a8b5c8e2de8c9f29178fd8761a0bbf4f6a142"
+   },
+   {
+    "url": "https://legis.la.gov/legis/BillSearchListQ.aspx?s=26RS&r=HB401*",
+    "accessed_utc": "2026-11-29T21:08:53Z",
+    "verdict": "read",
+    "bytes": 1081878,
+    "sha256": "ca9765283d2272fa676b6599e166ae4ef54cb0a1cd4f4a00dfe134ee2c1f09a1"
+   },
+   {
+    "url": "https://legis.la.gov/legis/BillSearchListQ.aspx?s=26RS&r=HB501*",
+    "accessed_utc": "2026-11-29T21:08:56Z",
+    "verdict": "read",
+    "bytes": 980535,
+    "sha256": "22ca188c796c3bebb4233c27826b727b26c954cf53fab07117b1bc1f6386e390"
+   },
+   {
+    "url": "https://legis.la.gov/legis/BillSearchListQ.aspx?s=26RS&r=HB601*",
+    "accessed_utc": "2026-11-29T21:08:58Z",
+    "verdict": "read",
+    "bytes": 881181,
+    "sha256": "83a55898d82f9219b34d0f09bf55cc37d36322d9eec88a4d60eb9242f18a1571"
+   },
+   {
+    "url": "https://legis.la.gov/legis/BillSearchListQ.aspx?s=26RS&r=HB701*",
+    "accessed_utc": "2026-11-29T21:09:00Z",
+    "verdict": "read",
+    "bytes": 783510,
+    "sha256": "9d9cdbae6a117b068f4393cdafeea4a2bf8d8eb77a63fc5d6c1d61d3027b2f5a"
+   },
+   {
+    "url": "https://legis.la.gov/legis/BillSearchListQ.aspx?s=26RS&r=HB801*",
+    "accessed_utc": "2026-11-29T21:09:03Z",
+    "verdict": "read",
+    "bytes": 685584,
+    "sha256": "dc71233fa6498d36292f3d4a318d5b7561c67cb43ccb1243744a1ac71af3bf9d"
+   },
+   {
+    "url": "https://legis.la.gov/legis/BillSearchListQ.aspx?s=26RS&r=HB901*",
+    "accessed_utc": "2026-11-29T21:09:05Z",
+    "verdict": "read",
+    "bytes": 587908,
+    "sha256": "7fda089059b021c4c1523a7ba9a24a7d7d08ddaecdc14b27a37a0f9263e3f7c5"
+   },
+   {
+    "url": "https://legis.la.gov/legis/BillSearchListQ.aspx?s=26RS&r=HB1001*",
+    "accessed_utc": "2026-11-29T21:09:07Z",
+    "verdict": "read",
+    "bytes": 494317,
+    "sha256": "9b21576da131c837f49814b2d82d1ad7bd77cb864770144354eba2207fa88298"
+   },
+   {
+    "url": "https://legis.la.gov/legis/BillSearchListQ.aspx?s=26RS&r=HB1101*",
+    "accessed_utc": "2026-11-29T21:09:10Z",
+    "verdict": "read",
+    "bytes": 398006,
+    "sha256": "769dc4c1fcacc9517bf4013d73409ba7c431fe5cdd8e09726e5b136b4f9672de"
+   },
+   {
+    "url": "https://legis.la.gov/legis/BillSearchListQ.aspx?s=26RS&r=HB1201*",
+    "accessed_utc": "2026-11-29T21:09:12Z",
+    "verdict": "read",
+    "bytes": 211259,
+    "sha256": "7188bb15ae6e2b8f788112c6b4a1b7daa77d3e41089dab2668189ba3af7357ea"
+   },
+   {
+    "url": "https://legis.la.gov/legis/BillSearchListQ.aspx?s=26RS&r=SB1*",
+    "accessed_utc": "2026-11-29T21:09:14Z",
+    "verdict": "read",
+    "bytes": 735207,
+    "sha256": "5cb1a031546fff7d6bb558f27483f5ba32efc2e5d44e111b90bfcda28265a04a"
+   },
+   {
+    "url": "https://legis.la.gov/legis/BillSearchListQ.aspx?s=26RS&r=SB101*",
+    "accessed_utc": "2026-11-29T21:09:16Z",
+    "verdict": "read",
+    "bytes": 640585,
+    "sha256": "294c120012e6975f27126c8d03f11e9c53176ec5ccb083cd2f1a4324c7253bed"
+   },
+   {
+    "url": "https://legis.la.gov/legis/BillSearchListQ.aspx?s=26RS&r=SB201*",
+    "accessed_utc": "2026-11-29T21:09:18Z",
+    "verdict": "read",
+    "bytes": 543798,
+    "sha256": "d875273bb2f8a79b82204ae3473dc28b7962e1ad61339d9204cb39c0077ac9d4"
+   },
+   {
+    "url": "https://legis.la.gov/legis/BillSearchListQ.aspx?s=26RS&r=SB301*",
+    "accessed_utc": "2026-11-29T21:09:21Z",
+    "verdict": "read",
+    "bytes": 452250,
+    "sha256": "fa7695611a0f492a0bb09575aead8e20336cafc50cb660f0f5fe8ec80181f306"
+   },
+   {
+    "url": "https://legis.la.gov/legis/BillSearchListQ.aspx?s=26RS&r=SB401*",
+    "accessed_utc": "2026-11-29T21:09:23Z",
+    "verdict": "read",
+    "bytes": 354226,
+    "sha256": "fa924d4313f46b55a89ae9036e84ff60a7fe44549adb0f4ae6bcf3d6dc74d01e"
+   },
+   {
+    "url": "https://legis.la.gov/legis/BillSearchListQ.aspx?s=26RS&r=SB501*",
+    "accessed_utc": "2026-11-29T21:09:25Z",
+    "verdict": "read",
+    "bytes": 108315,
+    "sha256": "254fea64366fa73571391d6d4c12faba25c7d268b8ce71a63f7ee25ace2d62b2"
+   }
+  ],
+  "hb_instruments_stated": 1259,
+  "hb_bills_parsed": 1259,
+  "sb_instruments_stated": 525,
+  "sb_bills_parsed": 525
+ },
+ "bills_in_record": 1784,
+ "bills": [
+  {
+   "id": "hb292",
+   "number": "HB 292",
+   "title": "HOUSING: Provides relative to the return of security deposits",
+   "plain_title": null,
+   "sponsor": "Boyd",
+   "chamber": "House",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "Effective date: 08/01/2026.",
+   "last_action_date": "2026-05-11",
+   "printers_numbers": [],
+   "official_url": "https://legis.la.gov/legis/BillInfo.aspx?i=250012",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb387",
+   "number": "HB 387",
+   "title": "BUILDING CODES: Provides relative to plans submitted to the fire marshal",
+   "plain_title": null,
+   "sponsor": "Gadberry",
+   "chamber": "House",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "Effective date: 08/01/2026.",
+   "last_action_date": "2026-06-08",
+   "printers_numbers": [],
+   "official_url": "https://legis.la.gov/legis/BillInfo.aspx?i=250156",
+   "text_url": null,
+   "matched": [
+    "title: building codes?"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb457",
+   "number": "HB 457",
+   "title": "HOMELESS: Establishes minimum housing standards for individuals experiencing homelessness (EN SEE FISC NOTE GF EX See Note)",
+   "plain_title": null,
+   "sponsor": "Knox",
+   "chamber": "House",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "Effective date: 08/01/2026.",
+   "last_action_date": "2026-06-09",
+   "printers_numbers": [],
+   "official_url": "https://legis.la.gov/legis/BillInfo.aspx?i=250269",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb461",
+   "number": "HB 461",
+   "title": "BUILDING CODES: Provides relative to allowing municipalities or parishes to adopt certain construction standards",
+   "plain_title": null,
+   "sponsor": "Mandie Landry",
+   "chamber": "House",
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
+   "last_action": "Read by title, under the rules, referred to the Committee on Commerce.",
+   "last_action_date": "2026-03-09",
+   "printers_numbers": [],
+   "official_url": "https://legis.la.gov/legis/BillInfo.aspx?i=250273",
+   "text_url": null,
+   "matched": [
+    "title: building codes?"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb467",
+   "number": "HB 467",
+   "title": "BUILDING CODES: Provides relative to standards when constructing a residential roof in a parish in the coastal zone boundary",
+   "plain_title": null,
+   "sponsor": "Freeman",
+   "chamber": "House",
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
+   "last_action": "Read by title, under the rules, referred to the Committee on Commerce.",
+   "last_action_date": "2026-03-09",
+   "printers_numbers": [],
+   "official_url": "https://legis.la.gov/legis/BillInfo.aspx?i=250292",
+   "text_url": null,
+   "matched": [
+    "title: building codes?"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb472",
+   "number": "HB 472",
+   "title": "HOUSING: Authorizes municipalities to implement rent stabilization",
+   "plain_title": null,
+   "sponsor": "Knox",
+   "chamber": "House",
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
+   "last_action": "Involuntarily deferred in committee.",
+   "last_action_date": "2026-05-05",
+   "printers_numbers": [],
+   "official_url": "https://legis.la.gov/legis/BillInfo.aspx?i=250297",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb741",
+   "number": "HB 741",
+   "title": "HOUSING: Provides relative to housing for victims of human trafficking",
+   "plain_title": null,
+   "sponsor": "Boyd",
+   "chamber": "House",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "Effective date: 08/01/2026.",
+   "last_action_date": "2026-06-01",
+   "printers_numbers": [],
+   "official_url": "https://legis.la.gov/legis/BillInfo.aspx?i=250603",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb794",
+   "number": "HB 794",
+   "title": "HOUSING: Creates the Louisiana First-Generation Homebuyer Assistance Act",
+   "plain_title": null,
+   "sponsor": "Jordan",
+   "chamber": "House",
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
+   "last_action": "Read by title, under the rules, referred to the Committee on Commerce.",
+   "last_action_date": "2026-03-09",
+   "printers_numbers": [],
+   "official_url": "https://legis.la.gov/legis/BillInfo.aspx?i=250681",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb809",
+   "number": "HB 809",
+   "title": "HOUSING: Provides for the transfer of surplus immovable state property in certain circumstances for the development of low-income housing",
+   "plain_title": null,
+   "sponsor": "Boyd",
+   "chamber": "House",
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
+   "last_action": "Read by title, under the rules, referred to the Committee on Appropriations.",
+   "last_action_date": "2026-03-09",
+   "printers_numbers": [],
+   "official_url": "https://legis.la.gov/legis/BillInfo.aspx?i=250696",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb928",
+   "number": "HB 928",
+   "title": "BUILDING CODES: Provides relative to commercial building codes (OR +$1,176,171 SG EX See Note)",
+   "plain_title": null,
+   "sponsor": "Fontenot",
+   "chamber": "House",
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
+   "last_action": "Read by title, under the rules, referred to the Committee on Commerce.",
+   "last_action_date": "2026-03-09",
+   "printers_numbers": [],
+   "official_url": "https://legis.la.gov/legis/BillInfo.aspx?i=250881",
+   "text_url": null,
+   "matched": [
+    "title: building codes?"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb1026",
+   "number": "HB 1026",
+   "title": "BUILDING CODES: Provides relative to the issuance of permits for construction",
+   "plain_title": null,
+   "sponsor": "Gadberry",
+   "chamber": "House",
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
+   "last_action": "Read by title, under the rules, referred to the Committee on Commerce.",
+   "last_action_date": "2026-03-31",
+   "printers_numbers": [],
+   "official_url": "https://legis.la.gov/legis/BillInfo.aspx?i=251228",
+   "text_url": null,
+   "matched": [
+    "title: building codes?"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb1103",
+   "number": "HB 1103",
+   "title": "BUILDING CODES: Provides with respect to the regulation of construction or improvement of industrial facilities",
+   "plain_title": null,
+   "sponsor": "Turner",
+   "chamber": "House",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "Effective date: 06/01/2026.",
+   "last_action_date": "2026-06-01",
+   "printers_numbers": [],
+   "official_url": "https://legis.la.gov/legis/BillInfo.aspx?i=251363",
+   "text_url": null,
+   "matched": [
+    "title: building codes?"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb1133",
+   "number": "HB 1133",
+   "title": "HOUSING: Creates the Dream Starter Act",
+   "plain_title": null,
+   "sponsor": "Dana Henry",
+   "chamber": "House",
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
+   "last_action": "Read by title, under the rules, referred to the Committee on Commerce.",
+   "last_action_date": "2026-04-01",
+   "printers_numbers": [],
+   "official_url": "https://legis.la.gov/legis/BillInfo.aspx?i=251418",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb1164",
+   "number": "HB 1164",
+   "title": "BUILDING CODES: Requires gas detection devices in homes with gas appliances",
+   "plain_title": null,
+   "sponsor": "Mena",
+   "chamber": "House",
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
+   "last_action": "Read by title, under the rules, referred to the Committee on Commerce.",
+   "last_action_date": "2026-04-01",
+   "printers_numbers": [],
+   "official_url": "https://legis.la.gov/legis/BillInfo.aspx?i=251451",
+   "text_url": null,
+   "matched": [
+    "title: building codes?"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb1168",
+   "number": "HB 1168",
+   "title": "BUILDING CODES: Provides standards for precast concrete pilings used in public or private construction projects",
+   "plain_title": null,
+   "sponsor": "Wright",
+   "chamber": "House",
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
+   "last_action": "Read by title, recommitted to the Committee on Commerce.",
+   "last_action_date": "2026-05-06",
+   "printers_numbers": [],
+   "official_url": "https://legis.la.gov/legis/BillInfo.aspx?i=251516",
+   "text_url": null,
+   "matched": [
+    "title: building codes?"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb1186",
+   "number": "HB 1186",
+   "title": "BUILDING CODES: Provides relative to the Uniform Construction Code and inspector licensing",
+   "plain_title": null,
+   "sponsor": "Jacob Landry",
+   "chamber": "House",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "Effective date: See Act.",
+   "last_action_date": "2026-06-09",
+   "printers_numbers": [],
+   "official_url": "https://legis.la.gov/legis/BillInfo.aspx?i=251492",
+   "text_url": null,
+   "matched": [
+    "title: building codes?",
+    "title: construction codes?"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb1255",
+   "number": "HB 1255",
+   "title": "LOCAL GOVERNMENT: Provides relative to the violation of certain zoning restrictions, building restrictions, and subdivision regulations",
+   "plain_title": null,
+   "sponsor": "Muscarello",
+   "chamber": "House",
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
+   "last_action": "Read by title, returned to the calendar.",
+   "last_action_date": "2026-05-18",
+   "printers_numbers": [],
+   "official_url": "https://legis.la.gov/legis/BillInfo.aspx?i=251904",
+   "text_url": null,
+   "matched": [
+    "title: zoning",
+    "title: subdivision (?:regulations?|ordinances?|plans?|review|approvals?)"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb148",
+   "number": "SB 148",
+   "title": "PLANNING/ZONING: Provides for compensation to the members of the Lake Charles planning commission. (8/1/26)",
+   "plain_title": null,
+   "sponsor": "Stine",
+   "chamber": "Senate",
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
+   "last_action": "Effective date 8/1/2026.",
+   "last_action_date": "2026-05-27",
+   "printers_numbers": [],
+   "official_url": "https://legis.la.gov/legis/BillInfo.aspx?i=250118",
+   "text_url": null,
+   "matched": [
+    "title: zoning"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb172",
+   "number": "SB 172",
+   "title": "PLANNING/ZONING: Provides relative to planning commissions. (8/1/26)",
+   "plain_title": null,
+   "sponsor": "Luneau",
+   "chamber": "Senate",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "Effective date 8/1/2026.",
+   "last_action_date": "2026-05-22",
+   "printers_numbers": [],
+   "official_url": "https://legis.la.gov/legis/BillInfo.aspx?i=250164",
+   "text_url": null,
+   "matched": [
+    "title: zoning"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb301",
+   "number": "SB 301",
+   "title": "PUBLIC LANDS: Provides relative to surplus immovable property for affordable housing. (7/1/26)",
+   "plain_title": null,
+   "sponsor": "Duplessis",
+   "chamber": "Senate",
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
+   "last_action": "Introduced in the Senate; read by title. Rules suspended. Read second time and referred to the Committee on Finance.",
+   "last_action_date": "2026-03-09",
+   "printers_numbers": [],
+   "official_url": "https://legis.la.gov/legis/BillInfo.aspx?i=250735",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb334",
+   "number": "SB 334",
+   "title": "LOCAL AGENCIES: Provides for enforcement of ordinances by a municipality or parish relative to public health, housing, fire codes, building codes, zoning, vegetation, nuisances, licensing and permits. (8/1/26)",
+   "plain_title": null,
+   "sponsor": "Cathey",
+   "chamber": "Senate",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "Effective date 8/1/2026.",
+   "last_action_date": "2026-05-22",
+   "printers_numbers": [],
+   "official_url": "https://legis.la.gov/legis/BillInfo.aspx?i=250862",
+   "text_url": null,
+   "matched": [
+    "title: housing",
+    "title: zoning",
+    "title: building codes?"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb398",
+   "number": "SB 398",
+   "title": "HOUSING: Provides relative to the regulation of manufactured housing. (1/1/27) (EN +$40,000 SG RV See Note)",
+   "plain_title": null,
+   "sponsor": "Foil",
+   "chamber": "Senate",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "Effective date 1/1/2027.",
+   "last_action_date": "2026-06-02",
+   "printers_numbers": [],
+   "official_url": "https://legis.la.gov/legis/BillInfo.aspx?i=250957",
+   "text_url": null,
+   "matched": [
+    "title: housing",
+    "title: manufactured (?:housing|homes?)"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb437",
+   "number": "SB 437",
+   "title": "HEALTH DEPARTMENT: Provides relative to treatment services provided at facilities providing housing or temporary residence for individuals referred by judicial agencies. (8/1/26) (EN NO IMPACT See Note)",
+   "plain_title": null,
+   "sponsor": "Abraham",
+   "chamber": "Senate",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "Effective date 8/1/2026.",
+   "last_action_date": "2026-05-29",
+   "printers_numbers": [],
+   "official_url": "https://legis.la.gov/legis/BillInfo.aspx?i=251310",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb506",
+   "number": "SB 506",
+   "title": "HOUSING: Creates the Dream Starter Act. (gov sig) (OR +$542,635 GF EX See Note)",
+   "plain_title": null,
+   "sponsor": "Barthelemy",
+   "chamber": "Senate",
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
+   "last_action": "Read second time by title and referred to the Committee on Finance.",
+   "last_action_date": "2026-04-01",
+   "printers_numbers": [],
+   "official_url": "https://legis.la.gov/legis/BillInfo.aspx?i=251512",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  }
+ ],
+ "encoded_checks": [],
+ "summary": "24 housing bills in Louisiana's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox).",
+ "last_read": "2026-11-29T21:08:42Z",
+ "source": "official"
+}

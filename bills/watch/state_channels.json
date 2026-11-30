@@ -166,32 +166,17 @@
   "KY": {
    "name": "Kentucky",
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
-   "host": "apps.legislature.ky.gov",
-   "robots": "robots read",
-   "robots_checked": "2026-11-29",
-   "terms": {
-    "url": "none",
-    "checked": "2026-10-18",
-    "summary": "No terms-of-use page found among the home page's terms, disclaimer, legal and policy links (checked 2026-10-18; pages that were only privacy, accessibility or workplace policies do not govern reuse). Official statute text, a public record; quoted with citation."
-   },
-   "terms_recorded": true,
    "bills_channel": null,
-   "status": "allowed, no adapter yet"
+   "status": "not established",
+   "reason": "apps.legislature.ky.gov now forwards to legislature.ky.gov, a host with no recorded terms basis; the guard refuses it until its terms are reviewed (checked 2026-11-29)",
+   "terms_recorded": false
   },
   "LA": {
    "name": "Louisiana",
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
-   "host": "legis.la.gov",
-   "robots": "robots read",
-   "robots_checked": "2026-11-29",
-   "terms": {
-    "url": "none",
-    "checked": "2026-10-18",
-    "summary": "No terms-of-use page found among the home page's terms, disclaimer, legal and policy links (checked 2026-10-18; pages that were only privacy, accessibility or workplace policies do not govern reuse). Official statute text, a public record; quoted with citation."
-   },
-   "terms_recorded": true,
-   "bills_channel": null,
-   "status": "allowed, no adapter yet"
+   "bills_channel": "legis.la.gov instrument lists for the session (100 from a starting number), then each listed bill's history",
+   "status": "built",
+   "terms_recorded": true
   },
   "ME": {
    "name": "Maine",
@@ -297,17 +282,9 @@
   "NV": {
    "name": "Nevada",
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
-   "host": "www.leg.state.nv.us",
-   "robots": "robots read",
-   "robots_checked": "2026-11-29",
-   "terms": {
-    "url": "none",
-    "checked": "2026-10-18",
-    "summary": "No terms-of-use page found among the home page's terms, disclaimer, legal and policy links (checked 2026-10-18; pages that were only privacy, accessibility or workplace policies do not govern reuse). Official statute text, a public record; quoted with citation."
-   },
-   "terms_recorded": true,
-   "bills_channel": null,
-   "status": "allowed, no adapter yet"
+   "bills_channel": "www.leg.state.nv.us NELIS bill list for the 84th (2027) Session, then each listed bill's overview (history)",
+   "status": "built",
+   "terms_recorded": true
   },
   "NH": {
    "name": "New Hampshire",
@@ -329,9 +306,10 @@
    "name": "New Mexico",
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
    "bills_channel": null,
-   "status": "refused",
-   "reason": "www.nmlegis.gov and nmlegis.gov did not resolve or answer on 2026-11-29 (robots unavailable; not final, asked again on a later survey)",
-   "terms_recorded": false
+   "status": "not established",
+   "terms_recorded": false,
+   "reason": "www.nmlegis.gov did not answer (RobotsUnavailable); not a refusal, asked again each survey; Open States fills the gap meanwhile",
+   "robots_checked": "2026-11-29"
   },
   "NY": {
    "name": "New York",
@@ -455,8 +433,7 @@
    "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
    "bills_channel": null,
    "status": "not established",
-   "reason": "the law survey's reason concerns statute text only (text loaded by script: le.utah.gov's code pages load the statute text by script from a version list that the page leaves empty for automated readers, so no text); the bills host is not yet surveyed",
-   "reason_checked": "checked 2026-10-18",
+   "reason": "le.utah.gov allows the bill list (robots Crawl-delay 10 s) but has no recorded terms basis; the guard refuses it until its terms are reviewed (checked 2026-11-29)",
    "terms_recorded": false
   },
   "VT": {
