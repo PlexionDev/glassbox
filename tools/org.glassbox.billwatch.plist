@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<!-- Daily bill run (D-442; Paul's approval of 2026-11-30). A user LaunchAgent, not loaded by any tool: Paul reviews it,
-     copies it to ~/Library/LaunchAgents/ and loads it himself (launchctl bootstrap gui/$(id -u) <path>).
-     Once a day at 06:15 local time; bills/daily.py also refuses a second run on the same day. -->
+<!-- Daily bill run (D-442). A user LaunchAgent, loaded by the lead developer after review under Paul's approval of
+     2026-11-30 (copy to ~/Library/LaunchAgents/, then launchctl bootstrap gui/$(id -u) <path>); no tool loads it.
+     Once a day at 06:15 local time in the test copy ~/Projects/permit-f6watch, after a fast-forward-only git pull there (the
+     merge target ~/Projects/permit-f5build is never written); bills/daily.py also refuses a second run on the same day. -->
 <plist version="1.0">
 <dict>
   <key>Label</key>
@@ -11,7 +12,7 @@
   <array>
     <string>/bin/sh</string>
     <string>-c</string>
-    <string>exec "$HOME/Projects/permit-f5build/tools/billwatch_daily.sh"</string>
+    <string>exec "$HOME/Projects/permit-f6watch/tools/billwatch_daily.sh"</string>
   </array>
   <key>StartCalendarInterval</key>
   <dict>
