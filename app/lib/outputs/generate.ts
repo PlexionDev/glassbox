@@ -219,6 +219,9 @@ export function answerSegs(c: Ctx): Seg[] {
       : ["If nothing changes: the five-year path for ", ...c.name, ` is ${NA}${econ}.`];
   }
   const who: Seg[] = c.yours ? ["Your policy, based on ", ...bills(c.policyText), ","] : bills(c.policyText);
+  // Paul (2026-11-30): no figure (rail stop data missing): the reason, never 0 or a range
+  const naWhy = f?.notAvailable ?? c.choice.not_available ?? null;
+  if (naWhy) return [...who, " added homes in ", ...c.name, `: ${naWhy}.`];
   const reach = reachOf(c.v.policy, { reached: f?.reached ?? null, county: c.v.geo.kind === "county" ? c.v.geo.id : null, q: f?.addedFive ? (f.addedFive.q as Q) : null });
   if (reach === "uncertain") return [...who, " in ", ...c.name, ": ", uncertainReachText(c.v.policy), "."];
   if (f?.reached === false) return [...who, " does not reach ", ...c.name, ": it adds no homes there (the bill's reach)."];
@@ -276,11 +279,13 @@ function confidenceBlock(c: Ctx): Block[] {
 
 function fiveYearRows(c: Ctx, geo: Geo, label: Seg[]): Seg[][][] {
   const f = forecast(c, geo);
-  const row = (what: string | Seg[], q: Trio | null): Seg[][] => [[...label], typeof what === "string" ? [what] : what, ...(q ? [[q[0]], [q[1]], [q[2]]] : [[NA], [NA], [NA]])];
+  // Paul (2026-11-30): a policy row with no figure (rail stop data missing) gives the reason in each cell, never 0
+  const naWhy = f?.notAvailable ?? (geo.kind === "state" ? c.choice?.not_available ?? null : null);
+  const row = (what: string | Seg[], q: Trio | null, why: string = NA): Seg[][] => [[...label], typeof what === "string" ? [what] : what, ...(q ? [[q[0]], [q[1]], [q[2]]] : [[why], [why], [why]])];
   const out = [row("If nothing changes", c.fig(f?.currentFive ?? null))];
   if (c.choice) {
-    out.push(row(["With ", ...bills(c.policyText), c.yours ? " (your assumptions)" : ""], c.fig(f?.withPolicyFive ?? null)));
-    out.push(row(`Added homes, relative to current law${c.yours ? " (your assumptions)" : ""}`, f?.reached === false ? null : c.fig(f?.addedFive ?? null)));
+    out.push(row(["With ", ...bills(c.policyText), c.yours ? " (your assumptions)" : ""], naWhy ? null : c.fig(f?.withPolicyFive ?? null), naWhy ?? NA));
+    out.push(row(`Added homes, relative to current law${c.yours ? " (your assumptions)" : ""}`, naWhy || f?.reached === false ? null : c.fig(f?.addedFive ?? null), naWhy ?? NA));
   }
   return out;
 }
@@ -292,9 +297,10 @@ function fiveYearTable(c: Ctx, name: string): Block {
 
 function byYearTable(c: Ctx, name: string): Block {
   const f = forecast(c);
+  const why = f?.notAvailable ?? c.choice?.not_available ?? NA; // Paul (2026-11-30): the reason, never 0
   const rows: Seg[][][] = c.b.ws.forecast_years.map((_, i) => {
     const cur = c.fig(f?.currentByYear ?? null, i), wp = c.fig(f?.withPolicyByYear ?? null, i);
-    return [[year(c.r, "ws", `/forecast_years/${i}`)], ...(cur ? [[cur[0]], [cur[1]], [cur[2]]] : [[NA], [NA], [NA]]), ...(c.choice ? (wp ? [[wp[0]], [wp[1]], [wp[2]]] : [[NA], [NA], [NA]]) : [])];
+    return [[year(c.r, "ws", `/forecast_years/${i}`)], ...(cur ? [[cur[0]], [cur[1]], [cur[2]]] : [[NA], [NA], [NA]]), ...(c.choice ? (wp ? [[wp[0]], [wp[1]], [wp[2]]] : [[why], [why], [why]]) : [])];
   });
   const head: (string | Seg[])[] = ["Year", ["If nothing changes, ", Pq("P10")], [Pq("P50")], [Pq("P90")], ...(c.choice ? [["With ", ...bills(c.policyText), ", ", Pq("P10")], [Pq("P50")], [Pq("P90")]] : [])];
   return { b: "table", name, caption: ["Homes likely to be permitted each year in ", ...c.name, " (each year's own ", I80, ` range; ${c.v.economy === "typical" || c.v.geo.kind === "state" ? "" : "counties and districts have yearly figures for the typical economy only; "}${c.yours ? "your-assumptions results have yearly figures only for an exact stored run, statewide" : "official runs"}).`], head, rows };
@@ -438,6 +444,8 @@ function todayTable(c: Ctx, name: string): Block {
 /** D-398: the room check as on screen, its county count a registered literal (R14 kind e192). */
 const roomCheckSegs = (): Seg[] => { const [a, b] = ROOM_CHECK.split("10 rural and suburban counties"); return [a!, lit("e192", "10 rural and suburban counties"), `${b}.`]; };
 function funnelBlocksF5(c: Ctx, f: F5Docs): Block[] {
+  const naWhy = forecast(c)?.notAvailable ?? c.choice?.not_available ?? null; // Paul (2026-11-30): no stage figures, never 0
+  if (naWhy) return [h3("From homes allowed to homes likely built"), p(`${naWhy}.`)];
   const bill = c.v.policy as BillId;
   const byBill = f.fa.bills[bill];
   if (!byBill?.settings.official) return [h3("From homes allowed to homes likely built"), p("The funnel is computed bill by bill, for ", ...bills(Object.values(f.fi.bills).map((x) => x!.name).join(", ")), ".")];
@@ -488,6 +496,8 @@ function funnelBlocks(c: Ctx): Block[] {
   if (!c.choice) return [];
   if (c.b.f5) return funnelBlocksF5(c, c.b.f5);
   const f = forecast(c);
+  const naWhy = f?.notAvailable ?? c.choice.not_available ?? null;
+  if (naWhy) return [h3("From unlocked to likely built"), p(`${naWhy}.`)];
   const built = f?.reached === false ? null : c.fig(f?.addedFive ?? null);
   let lots: Seg[] = [NA];
   if (c.v.geo.kind === "county") { const q = c.fig(c.b.ws.counties[c.v.geo.id!]?.eligible_lots ?? null); if (q) lots = [q[1], " eligible single-family lots (", I80, " range ", q[0], " to ", q[2], ")"]; }

@@ -31,7 +31,7 @@ import { assertAduTuningRows } from "./adu-lock.ts";
 import { parse as parseYaml } from "yaml";
 import { BASE_YEAR as DEMO_BASE_YEAR, DEMO_DRAWS, bedroomMismatch, countyDemographics, districtCountyShares, districtPyramids } from "./demographics-county.ts";
 import { isWithdrawn, WITHDRAWN_VARIANTS } from "./withdrawn-variants.ts";
-import { withdrawalsApplied, withdrawnFeeds, withdrawnTables, WITHDRAWALS_FILE } from "./withdrawn-inputs.ts";
+import { RAIL_NOT_AVAILABLE, railNoFigure, withdrawalsApplied, withdrawnFeeds, withdrawnTables, WITHDRAWALS_FILE } from "./withdrawn-inputs.ts";
 import { basisPlaces, districtIncrements, optOutOutsideShares, placeSplitShares, STATION_AREA_SCENARIOS, stationAreaShares, type E181County } from "./district-increments.ts";
 import { LedgerDump } from "./bill-package.ts";
 import { loadavg } from "node:os";
@@ -611,9 +611,9 @@ const ECONOMY: Economy = ECON?.chosen ?? "typical";
 const DOWNTURN_STRESS = { treasuryShiftPp: -1, riskPremiumUp: 0.02, constructionSpreadUp: 0.02, costToValueDriftPct: 1, jobs: -0.01, lf: -0.005, creditShock: [60, 60] } as const;
 const DOWNTURN_STRESS_LABEL = "downturn includes the recession stress path (E-043), a stress assumption, not a fitted relationship";
 /** D-444: the plain on-screen line when the national rail stop layer is missing (no codes, no dashes). */
-const RAIL_MISSING_LIMIT = "Rail stations are missing: the national map of rail stops could not be read from an allowed source, so this estimate counts homes near frequent bus stops only. Homes near rail stations are left out, so the range reads low wherever rail service runs, most of all in Philadelphia and Pittsburgh.";
-/** D-444: the same, where the state has no frequent bus stops in the data either, so nothing is counted at all. */
-const RAIL_MISSING_NONE_LIMIT = "Rail stations are missing: the national map of rail stops could not be read from an allowed source, and this state has no frequent bus stops in the data, so this estimate counts no station areas and shows no added homes. That is a gap in the data, not a finding that homes near transit would not be added.";
+const RAIL_MISSING_LIMIT = "Rail stations are missing: the national map of rail stops could not be read from an allowed source, so this estimate counts homes near frequent bus stops only. Homes near rail stations are left out, so the range reads low wherever rail service runs. A county with no frequent bus stops in the data shows no figure: Not available yet: rail stop data missing.";
+/** D-444, Paul (2026-11-30): where the state has no frequent bus stops in the data either, so nothing can be counted: no figure. */
+const RAIL_MISSING_NONE_LIMIT = `${RAIL_NOT_AVAILABLE}. The national map of rail stops could not be read from an allowed source, and this state has no frequent bus stops in the data, so no station areas can be counted and no figure is shown until rail stop data is back. That is a gap in the data, not a finding that homes near transit would not be added.`;
 const STRESS_APPLIES_TO = ["adu_benchmark", "adu_types_variant", "missing_middle_benchmark", "tod_benchmark (with its radius and definition variants)"] as const;
 // E-135 amendment 1 (D-173): opt-in lever increments that do not read the baseline also take it under downturn.
 const LEVER_STRESS_APPLIES_TO = ["commercial_by_right_scenario (every variant)", "manufactured_housing_scenario: chassis channel (road301; absorption)", "office_conversion_scenario (every variant and cross-check)"] as const;
@@ -2564,6 +2564,36 @@ async function main(): Promise<void> {
   const middle = timed("middle", main.middle);
   const parking = timed("parking", main.parking);
   const tod = timed("tod", () => main.tod());
+  // Paul (2026-11-30): with the rail stop layer missing, a transit figure that is zero in every draw is not shown (railNoFigure).
+  const todNoFigure = railNoFigure(RAIL_WITHDRAWN, tod.state.total);
+  /** Paul (2026-11-30): the transit scenario as published while the rail stop layer is missing: the state, and each county
+   *  whose figure is zero in every draw, read RAIL_NOT_AVAILABLE with null figures (no number, no range, no 0). */
+  /** The same rule in the yearly block (yearly_outputs): a geography with no transit figure keeps no yearly numbers either. */
+  type YSc = { scenarios?: Record<string, { reached?: boolean | null } | null> };
+  const todYearly = <Y,>(y: Y): Y => {
+    if (!RAIL_WITHDRAWN || !y) return y;
+    const put = <R extends YSc>(row: R, na: boolean): R => (row?.scenarios && "tod_benchmark" in row.scenarios && na
+      ? { ...row, scenarios: { ...row.scenarios, tod_benchmark: { not_available: RAIL_NOT_AVAILABLE } } } : row);
+    const o = y as unknown as { state: YSc; counties: (YSc & { geoid: string })[]; districts: unknown; economies: unknown };
+    const cNa = new Set(tod.counties.filter((c) => railNoFigure(true, c.total)).map((c) => c.geoid));
+    const dists = o.districts && typeof o.districts === "object"
+      ? Object.fromEntries(Object.entries(o.districts as Record<string, unknown>).map(([k, v]) => [k, Array.isArray(v)
+        ? (v as YSc[]).map((r) => put(r, todNoFigure || r.scenarios?.tod_benchmark?.reached === false)) : v]))
+      : o.districts;
+    const ec = o.economies as { conditions?: Record<string, YSc> } | string;
+    const econ = typeof ec === "object" && ec?.conditions
+      ? { ...ec, conditions: Object.fromEntries(Object.entries(ec.conditions).map(([k, v]) => [k, put(v, todNoFigure)])) } : ec;
+    return { ...o, state: put(o.state, todNoFigure), counties: o.counties.map((c) => put(c, cNa.has(c.geoid))), districts: dists, economies: econ } as unknown as Y;
+  };
+  const todPublish = <T extends Record<string, unknown>>(o: T): T => {
+    if (!RAIL_WITHDRAWN) return o;
+    const counties = (o.counties as { geoid: string; name: string }[]).map((c, i) =>
+      railNoFigure(true, tod.counties[i]!.total) ? { geoid: c.geoid, name: c.name, five_year_total: null, not_available: RAIL_NOT_AVAILABLE } : c);
+    if (!todNoFigure) return { ...o, counties } as T;
+    return { ...o, counties, not_available: RAIL_NOT_AVAILABLE, increment_vs_baseline: { by_year: null, five_year_total: null },
+      station_area_homes: null, street_running_station_area_homes_excluded: null, market_factor_by_county: [],
+      sensitivity: (o.sensitivity as { variant: string }[]).map((x) => ({ variant: x.variant, five_year_total_p50: null })) } as T;
+  };
   const fees = timed("fees", main.fees);
   // Minimum-lot-size scenario (E-071): off unless --lot-size names the reference county.
   const lotSize = values["lot-size"] ? timed("lot size", () => runLotSize(values["lot-size"]!)) : undefined;
@@ -2623,8 +2653,9 @@ async function main(): Promise<void> {
         condition: c, chosen: c === ECONOMY, label: ECON!.f.conditions[c].label, under: underEconomy(c),
         level_shift_by_county_type: ECON!.f.conditions[c].shift_by_type,
         baseline_five_year: roundRange(b.state.total),
-        increments_five_year: Object.fromEntries(list.map((x) => [x.scenario, roundRange(x.state.total)])),
-        with_reform_five_year: Object.fromEntries(list.map((x) => [x.scenario, roundRange(wrRange(x))])),
+        // Paul (2026-11-30): a transit figure with no rail stop data and no station area is null, never 0, and no total counts it.
+        increments_five_year: Object.fromEntries(list.map((x) => [x.scenario, x.scenario === "tod_benchmark" && railNoFigure(RAIL_WITHDRAWN, x.state.total) ? null : roundRange(x.state.total)])),
+        with_reform_five_year: Object.fromEntries(list.map((x) => [x.scenario, x.scenario === "tod_benchmark" && railNoFigure(RAIL_WITHDRAWN, x.state.total) ? null : roundRange(wrRange(x))])),
         ...(stressed ? { stress_path: { label: DOWNTURN_STRESS_LABEL, experiment: "E-135", decision: "D-173", applies_to: [...STRESS_APPLIES_TO, ...(aduAll ? ["adu_all_types"] : [])] } } : {}),
       };
     };
@@ -3792,7 +3823,19 @@ async function main(): Promise<void> {
     return r.value ?? undefined;
   })();
   const districtYearly = districtIncrementsBlock?.yearly;
-  const districtIncrementsOut = districtIncrementsBlock?.di;
+  // Paul (2026-11-30): while the rail stop layer is missing, a district the transit scenario does not reach (zero in every
+  // draw, so no station area in the data) reads RAIL_NOT_AVAILABLE with no figure, not 0 homes.
+  type DiRow = { homes_added_five_year: Record<string, { reached: boolean; homes_added_five_year: unknown; not_available?: string }> };
+  const districtIncrementsOut = districtIncrementsBlock?.di && RAIL_WITHDRAWN
+    ? (() => {
+      const di = districtIncrementsBlock.di as Record<string, unknown> & { lower?: DiRow[]; upper?: DiRow[] };
+      const fix = (rows?: DiRow[]) => rows?.map((d) => {
+        const h = d.homes_added_five_year.tod_benchmark;
+        return h && (!h.reached || todNoFigure) ? { ...d, homes_added_five_year: { ...d.homes_added_five_year, tod_benchmark: { reached: false, homes_added_five_year: null, not_available: RAIL_NOT_AVAILABLE } } } : d;
+      });
+      return { ...di, lower: fix(di.lower), upper: fix(di.upper) };
+    })()
+    : districtIncrementsBlock?.di;
   // D-318 (Paul 2026-11-05): yearly outputs for the state, counties, districts and economies, from the run's own draws.
   const yearlyOut = timed("yearly outputs", () => {
     const yList = [adu, middle, parking, tod, fees, ...(feesLocal ? [feesLocal] : []), ...(aduAll ? [aduAll] : [])].filter((x) => x.countyYearDraws);
@@ -4203,9 +4246,9 @@ async function main(): Promise<void> {
       { ...scenarioJson(parking), decisive_assumption: parkingSigma, spaces_required_per_home: roundTo2(parking.spacesRequiredPerUnit), spaces_built_anyway_per_home: roundTo2(parking.spacesBuiltAnywayPerUnit), ...PARKING_EVIDENCE,
         ...(F5_PARKING_CAP !== undefined ? { parking_cap: { spaces_per_home: F5_PARKING_CAP, saving: "the spaces between the requirement and the larger of the cap and builders' own choice, max(cap, required × (1 − parking_share_dropped)) (D-383)",
           disclosure: PARKING_CAP_DISCLOSURE, bias: "under" } } : {}) },
-      {
+      todPublish({
         ...scenarioJson(tod), ...TOD_EVIDENCE,
-        ...(RAIL_WITHDRAWN ? { rail_stops: "missing", limits: [todHomes.some((h) => h > 0) ? RAIL_MISSING_LIMIT : RAIL_MISSING_NONE_LIMIT] } : {}),
+        ...(RAIL_WITHDRAWN ? { rail_stops: "missing", limits: [todNoFigure ? RAIL_MISSING_NONE_LIMIT : RAIL_MISSING_LIMIT] } : {}),
         major_transit_stop: (freqBusStops.length || existsSync(FREQ_TABLE)) && !TOD_RAIL
           ? (F5_TOD && !TOD_RAIL ? "D-378 (tod_frequency): " : "") + "D-239: a rail (subway, commuter rail) or light-rail station (California PRC 21064.3; street-running trolley stops excluded), or a stop served by a bus route (BRT included) with a headway of " + (F5_TOD && !TOD_RAIL ? F5_TOD : "15") + " minutes or less in both weekday peaks (07:00-09:00 and 16:00-18:00; California PRC 21155(b) service interval), from the GTFS feeds NTD reporters submit to FTA (public domain under FTA's NTD requirement; only the weblinks FTA publishes, D-241; skipped links are listed by the adapter). Stations: U.S. DOT/BTS National Transit Map (CC-BY 3.0 US); bus: adapters/national/gtfs_frequent_stops.py"
           : "California PRC 21064.3 style: rail (subway, commuter rail) and light-rail stations; street-running trolley stops and intersections of 15-minute bus routes qualify only by the frequency test, which awaits schedule data (excluded here). Stops: U.S. DOT/BTS National Transit Map (CC-BY 3.0 US)",
@@ -4226,7 +4269,7 @@ async function main(): Promise<void> {
           ...[12000, 20000, Infinity].map((x) => ({ variant: Number.isFinite(x) ? `exclude tracts ≥ ${fmt(x)} homes/sq mi` : "no dense-tract exclusion", five_year_total_p50: Math.round(main.tod(stationHomes(todRadius, majorStops, x)).state.total.p50) })),
           { variant: "no market-strength factor", five_year_total_p50: Math.round(main.tod(todHomes, false).state.total.p50) },
         ],
-      },
+      }),
       { ...scenarioJson(fees), decisive_assumption: feeSigma, implied_output_response_per_1pct_cost_cut: { p10: Number(impliedRange.p10.toFixed(2)), p50: Number(impliedRange.p50.toFixed(2)), p90: Number(impliedRange.p90.toFixed(2)),
         what: "% more homes per 1% cut in development cost, statewide average costs, over the simulation draws (D-230: the median is the published figure)" },
         central_input_diagnostics: { implied_output_response_per_1pct_cost_cut: Number(impliedResponse.toFixed(2)),
@@ -4338,7 +4381,7 @@ async function main(): Promise<void> {
       counties: hazardMath,
     },
     sensitivity,
-    yearly_outputs: yearlyOut,
+    yearly_outputs: todYearly(yearlyOut),
   };
   // E-135 amendment 1: each lever block that took the downturn stress path says so, with the same label.
   if (SC_ENV) {
@@ -4524,7 +4567,7 @@ async function main(): Promise<void> {
     console.log(`\nThe reform comparison under each economy (E-134; five-year totals ${y0}–${y1}, median and 80% range; reform increments over current law):`);
     for (const c of ECONOMIES) {
       const e = economyOut.conditions[c]!;
-      const inc = Object.entries(e.increments_five_year).map(([k, r]) => `${k.replace(/_benchmark$/, "").replace(/_/g, " ")} +${fmt(r.p50)} (${fmt(r.p10)}–${fmt(r.p90)})`).join("; ");
+      const inc = Object.entries(e.increments_five_year).map(([k, r]) => `${k.replace(/_benchmark$/, "").replace(/_/g, " ")} ${r ? `+${fmt(r.p50)} (${fmt(r.p10)}–${fmt(r.p90)})` : RAIL_NOT_AVAILABLE}`).join("; ");
       console.log(`  ${e.under}${e.chosen ? " (chosen)" : ""}: current law ${fmtRange(e.baseline_five_year)}; ${inc}.`);
     }
     console.log("  Parking and fee increments are computed on baseline homes and move with it. ADU, missing-middle and TOD increments do not read the baseline:");

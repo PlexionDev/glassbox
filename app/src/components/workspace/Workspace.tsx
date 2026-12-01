@@ -237,8 +237,10 @@ export function Workspace() {
 
   // ------------------------------------------------ scoped figures and outputs
   const forecast = st === "PA" ? forecastFor(wsE, view.geo, view.policy, view.economy) : null;
+  // Paul (2026-11-30): no figure here (rail stop data missing): the reason in place of every number, never 0
+  const na = choice ? forecast?.notAvailable ?? choice.not_available ?? null : null;
   // a place the bill does not reach: settled (0 homes) or a reading that is a question for counsel ("uncertain reach")
-  const reach = st === "PA" && choice ? reachOf(view.policy, { reached: forecast?.reached ?? null, county: view.geo.kind === "county" ? view.geo.id : null, q: triple(forecast?.addedFive ?? null) }) : null;
+  const reach = st === "PA" && choice && !na ? reachOf(view.policy, { reached: forecast?.reached ?? null, county: view.geo.kind === "county" ? view.geo.id : null, q: triple(forecast?.addedFive ?? null) }) : null;
   const unreached = (what: string) => reach === "uncertain"
     ? <span data-reach="uncertain">{UNCERTAIN_REACH}: Glassbox reads {what} as not reaching {reachReading?.cities ?? "this place"}, so it counts no added homes here; a question for counsel</span>
     : <span>0 homes: {what} does not reach this {view.geo.kind === "county" ? "county" : "district"}</span>;
@@ -270,7 +272,7 @@ export function Workspace() {
 
   const fig = (c: Cite | null, what: string) => {
     const q = triple(c);
-    if (!q) return <span className="ws-na">{NOT_AVAILABLE}</span>;
+    if (!q) return <span className="ws-na">{na && what !== "current law, five years" ? <span data-not-available="figure">{na}</span> : NOT_AVAILABLE}</span>;
     return <span className="ws-fig" title={namedCodes(`${what}: ${citeSource(wsE, c)}`)} data-src={citeSource(wsE, c)}><strong>{formatCount(q[1])}</strong> homes (80% range {formatCount(q[0])} to {formatCount(q[2])})</span>;
   };
   const areaOptions = view.geo.kind === "state" ? [] : places.filter((p) => p.kind === view.geo.kind);
@@ -281,7 +283,7 @@ export function Workspace() {
   const currentQ = st === "PA" ? triple(forecast?.currentFive ?? null) : nhFig?.current ?? null;
   const answer = answerLine({
     policy: policyLabel, based: policyLabel, q: addedQ, current: currentQ, area: name, period,
-    kind: resolved.kind, economy: view.economy, reason: resolved.kind === "none" ? "no stored run for this combination" : st === "NH" ? nhFig?.addedWhy : "not in the runs for this area and economy",
+    kind: resolved.kind, economy: view.economy, notAvailable: na, reason: resolved.kind === "none" ? "no stored run for this combination" : st === "NH" ? nhFig?.addedWhy : "not in the runs for this area and economy",
     reach, uncertainWhere: reachReading?.cities ?? null,
   });
   const lower = view.geo.kind === "state" && choice && !yours && isMiddle(view.policy) ? lowerEstimates(figs, st, view.policy) : null;
@@ -298,7 +300,7 @@ export function Workspace() {
   })();
   // D-414: the funnel and lens setting the stored run is shown under (its id, or the id with "__detached")
   const runKey = resolved.kind === "exact" ? f5SettingKey(lv, resolved.run, resolved.scenario) : null;
-  const f5r = st === "PA" && f5.state === "ready" ? (() => {
+  const f5r = st === "PA" && f5.state === "ready" && !na ? (() => {
     // likely built as the answer reads it (chosen economy), from the same settings the funnel shows
     const setting = f5Setting(view.policy, runKey, [f5.files]);
     const official = setting === "official";
@@ -310,7 +312,7 @@ export function Workspace() {
   const byEconomy = ECONOMIES.map((e) => {
     if (st === "NH") { const c = choice?.conditions[e]; return { economy: e, q: c && !district ? [c.five_year.p10, c.five_year.p50, c.five_year.p90] as Q : null, src: src.results, note: district ? "typical economy only for districts" : "not in the run" }; }
     const f = forecastFor(wsE, view.geo, view.policy, e);
-    return { economy: e, q: triple(f?.addedFive ?? null), src: citeSource(wsE, f?.addedFive ?? null), note: yours && e !== "typical" && resolved.kind === "approximate" ? "no stored run between settings for this economy" : e === "downturn" && view.geo.kind !== "state" ? "not in the runs for this area" : "no figure in the runs for this setting" };
+    return { economy: e, q: triple(f?.addedFive ?? null), src: citeSource(wsE, f?.addedFive ?? null), note: f?.notAvailable ?? choice?.not_available ?? (yours && e !== "typical" && resolved.kind === "approximate" ? "no stored run between settings for this economy" : e === "downturn" && view.geo.kind !== "state" ? "not in the runs for this area" : "no figure in the runs for this setting") };
   });
   const compareOptions = POLICIES_BY_STATE[st]!.filter((p) => p !== "current" && p !== view.policy).map((p) => ({ id: p, label: plainText(billShort(answers.choices.find((c) => c.id === p)?.label ?? p)) }));
   const cmpId = compareOptions.some((o) => o.id === cmp) ? cmp : compareOptions[0]?.id ?? "";
@@ -322,6 +324,7 @@ export function Workspace() {
       const q = c?.conditions[view.economy]?.five_year; return { label, q: q ? [q.p10, q.p50, q.p90] : null, src: "bundles/nh/answers.json", kind: "official" };
     }
     const f = forecastFor(w, view.geo, p, view.economy);
+    if (f?.notAvailable || c?.not_available) return { label, q: null, src: "", kind: k, note: f?.notAvailable ?? c!.not_available! };
     const r = reachOf(p, { reached: f?.reached ?? null, county: view.geo.kind === "county" ? view.geo.id : null, q: triple(f?.addedFive ?? null) });
     if (r === "uncertain") return { label, q: null, src: citeSource(w, f?.addedFive ?? null), kind: k, note: `${UNCERTAIN_REACH} (a question for counsel)` };
     return { label, q: f?.reached === false ? [0, 0, 0] : triple(f?.addedFive ?? null), src: citeSource(w, f?.addedFive ?? null), kind: k };
@@ -436,7 +439,7 @@ export function Workspace() {
             <dl className="ws-dl">
               <dt>If nothing changes</dt><dd>{fig(forecast?.currentFive ?? null, "current law, five years")}</dd>
               {choice && <>
-                <dt>With {policyLabel}{yoursTag}</dt><dd>{forecast?.withPolicyFive ? fig(forecast.withPolicyFive, `with ${policyLabel}, five years`) : <span className="ws-na">no figure in the runs for this area{yours ? " under your assumptions" : " and economy"}</span>}</dd>
+                <dt>With {policyLabel}{yoursTag}</dt><dd>{na ? <span className="ws-na" data-not-available="figure">{na}</span> : forecast?.withPolicyFive ? fig(forecast.withPolicyFive, `with ${policyLabel}, five years`) : <span className="ws-na">no figure in the runs for this area{yours ? " under your assumptions" : " and economy"}</span>}</dd>
                 <dt>Added homes under {policyLabel}{yoursTag}</dt>
                 <dd>{reach ? unreached(policyLabel ?? "the bill") : fig(forecast?.addedFive ?? null, `added homes under ${policyLabel}, five years`)}</dd>
               </>}
@@ -522,7 +525,7 @@ export function Workspace() {
 
         <section className="ws-card ws-funnel" aria-labelledby="ws-fun-title">
           <h2 id="ws-fun-title" className="ws-h2">Funnel: homes the bill allows to homes likely built</h2>
-          {st === "PA" ? <>
+          {st === "PA" && na ? <p className="ws-na" data-not-available="figure">{na}</p> : st === "PA" ? <>
             <Funnel f5={f5} w={ws} wYours={wsE} runKey={runKey} yours={yours} geo={view.geo} policy={view.policy} areaName={name}
               addedFive={forecastFor(ws, view.geo, view.policy, "typical")?.addedFive ?? null}
               addedFiveYours={runKey ? forecastFor(wsE, view.geo, view.policy, "typical")?.addedFive ?? null : null} />

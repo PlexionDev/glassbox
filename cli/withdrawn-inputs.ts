@@ -38,3 +38,16 @@ export function withdrawnFeeds(): Set<string> {
   if (!r || !withdrawalsApplied()) return new Set();
   return new Set(r.withdrawn.flatMap((w) => (w.feeds ?? []).map((f) => String(f.feed_id))));
 }
+
+/** Paul's ruling (2026-11-30, item 2): while the rail stop layer is withdrawn, a transit-oriented figure that is zero in
+ *  every draw cannot be told apart from stations that are missing, so it is not shown: the geography (state, county,
+ *  district, municipality or area) reads RAIL_NOT_AVAILABLE with no number, no range and no 0, and no total counts it. */
+export const RAIL_NOT_AVAILABLE = "Not available yet: rail stop data missing";
+
+/** True when the figure must read RAIL_NOT_AVAILABLE: the rail stop layer is missing and every value given (draws, or a
+ *  range's ends and median) is zero. */
+export function railNoFigure(railMissing: boolean, values: ArrayLike<number> | { p10: number; p50: number; p90: number } | null | undefined): boolean {
+  if (!railMissing || !values) return false;
+  const xs = "p50" in values ? [values.p10, values.p50, values.p90] : Array.from(values as ArrayLike<number>);
+  return xs.every((x) => x === 0);
+}

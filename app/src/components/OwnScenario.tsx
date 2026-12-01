@@ -63,7 +63,7 @@ export function ResultBox({ r, labelOverride, howOverride }: { r: OwnResult; lab
       <p className={`ws-badge ${r.kind === "official" ? "ws-badge-official" : "ws-badge-yours"}`} data-own-label="1">{labelOverride ?? r.label}</p>
       <p className="ws-note">{howOverride ?? r.how}</p>
       {r.kind === "none" && <p role="status" className="ws-caveat" data-out-of-grid="true">{r.reason}</p>}
-      {r.kind !== "none" && r.kind !== "lines" && <FigureLine fig={r.figure} what="this setting" />}
+      {r.kind !== "none" && r.kind !== "lines" && (r.reason ? <p className="ws-note" data-not-available="figure">{r.reason}</p> : <FigureLine fig={r.figure} what="this setting" />)}
       {r.lines.map((l) => <div key={l.run}><p className="ws-note">{l.label}, a line of its own:</p><FigureLine fig={l.figure} what={l.label} /></div>)}
     </div>
   );

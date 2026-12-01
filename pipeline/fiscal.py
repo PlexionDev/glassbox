@@ -191,6 +191,15 @@ def pointer_get(doc, ptr: str):
 USPS = {"42": "pa", "33": "nh", "18": "in", "20": "ks", "40": "ok"}
 
 
+def scenarios_not_available(fips: str, root: Path = ROOT) -> dict[str, str]:
+    """Paul (2026-11-30): benchmarks the state's published run carries with no figure, and why (rail stop data missing)."""
+    usps = USPS.get(fips)
+    if not usps or not (root / EXTRACTS / f"{usps}.json").is_file():
+        return {}
+    base = json.loads((root / EXTRACTS / f"{usps}.json").read_text())
+    return {s["scenario"]: s["not_available"] for s in base.get("scenarios") or [] if isinstance(s.get("not_available"), str)}
+
+
 def scenario_specs(fips: str, root: Path = ROOT, inputs: dict | None = None) -> list[dict]:
     """Every published run of the state the fiscal calculation reads: current law, the benchmarks in the state's run
     extract (or, where the extract keeps only the baseline, the benchmark homes copied from the verified full run into
@@ -210,8 +219,10 @@ def scenario_specs(fips: str, root: Path = ROOT, inputs: dict | None = None) -> 
     # each benchmark from the extract where it keeps the county ranges; otherwise (the extract keeps only the baseline,
     # or its benchmarks without counties, as New Hampshire's: D-416) the benchmark homes copied into
     # the inputs file from the verified full run
-    rs = (inputs or {}).get("run_scenarios") or {}
-    in_ext = {s["scenario"]: i for i, s in enumerate(base.get("scenarios") or []) if s["scenario"] in mix_of and "counties" in s}
+    # Paul (2026-11-30): a benchmark the run publishes with no figure (rail stop data missing) gets no fiscal figures
+    # (they would read its homes as 0); scenarios_not_available() gives the reason instead
+    in_ext = {s["scenario"]: i for i, s in enumerate(base.get("scenarios") or []) if s["scenario"] in mix_of and "counties" in s and not s.get("not_available")}
+    rs = {k: v for k, v in ((inputs or {}).get("run_scenarios") or {}).items() if k not in scenarios_not_available(fips, root)}
     found = [(k, f"/scenarios/{in_ext[k]}", cl) if k in in_ext else (k, f"/run_scenarios/{k}", f"validation/fiscal/inputs_{fips}.json")
              for k in order if k in in_ext or k in rs]
     if base.get("scenarios") and in_ext:  # keep the extract's own order where it supplies the benchmarks
@@ -998,6 +1009,7 @@ def build(fips: str, n: int = DRAWS, root: Path = ROOT, parts_dir: Path | None =
         "default_reading": "net-new for reform-added homes (gross for current-law homes), average cost, aid not counted where the state treats it as fixed, full district cost per pupil; the gross reading is stored beside it (by_attribution, and gross_reading for each county)",
         **({"district_parts": f"--district-parts (D-402): {DISTRICT_LABEL}"} if parts_dir else {}),
         "scenarios": {s["key"]: run_scenario(inp, s, params, n, root, parts) for s in specs},
+        **({"scenarios_not_available": na} if (na := scenarios_not_available(fips, root)) else {}),
     }
 
 

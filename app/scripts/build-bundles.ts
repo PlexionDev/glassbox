@@ -461,8 +461,12 @@ export function buildAnswers(cfg: BundlesConfig, s: StateConfig, runs: Record<st
     if (!mechanism) throw new Error(`${s.abbr} choice ${c.id}: no mechanism for ${c.scenario} in ${cfg.display_rules}`);
     const place: Record<string, number> = {};
     for (const x of (r.run.eligible_lots?.counties as AnyRec[] | undefined) ?? []) place[x.confidence] = (place[x.confidence] ?? 0) + 1;
+    // Paul (2026-11-30): a scenario the run publishes with no figure (rail stop data missing) carries its reason and
+    // nothing else that could print a number: no range, odds, counties, panel or math figures.
+    const na = typeof sc.not_available === "string" ? sc.not_available : null;
     choices.push({
       id: c.id, kind: c.kind, label: c.label, description: c.description, stand_in: c.stand_in ?? null, mechanism, run: c.run, scenario: c.scenario,
+      ...(na ? { not_available: na } : {}),
       confidence_inputs: {
         data: dataGrade(labels.rules, labels.tier, mechanism, Object.keys(place).length ? place : null, zoningCounts(r.run)),
         validation: validationGrade(labels.rules, mechanism, labels.retrocasts, labels.levers),
@@ -484,23 +488,23 @@ export function buildAnswers(cfg: BundlesConfig, s: StateConfig, runs: Record<st
       conditions: economyResults(r.run, c.scenario),
       by_year: ((sc.increment_vs_baseline?.by_year as AnyRec[] | undefined) ?? []).map((y) => q3(y)!),
       separate_lines: separateLines(r.run, c, sc),
-      assumptions: assumptionsFor(r.run, c.sensitivity),
+      assumptions: na ? [] : assumptionsFor(r.run, c.sensitivity),
       sensitivity_basis: c.sensitivity_basis ?? null,
-      sensitivity_measure: sensitivityMeasure(r.run, c, economyResults(r.run, c.scenario).typical?.five_year.p50),
+      sensitivity_measure: na ? null : sensitivityMeasure(r.run, c, economyResults(r.run, c.scenario).typical?.five_year.p50),
       decisive: (() => {
         // D-175: an all-types ADU headline has no panel of its own; it shows the detached ADUs' decisive assumption, labelled.
         const det = c.scenario === "adu_all_types" ? scenarioBlock(r.run, "adu_benchmark") : null;
         const da = (sc.decisive_assumption ?? det?.decisive_assumption) as AnyRec | undefined;
-        return da ? { assumption: String(da.assumption) + (det && !sc.decisive_assumption ? " (detached ADUs' panel)" : ""), why_decisive: String(da.why_decisive ?? ""), pins: da.five_year_total_p50_at ?? {} } : null;
+        return da && !na ? { assumption: String(da.assumption) + (det && !sc.decisive_assumption ? " (detached ADUs' panel)" : ""), why_decisive: String(da.why_decisive ?? ""), pins: da.five_year_total_p50_at ?? {} } : null;
       })(),
-      math: mathFor(r.run, sc, c),
+      math: na ? { equation: EQUATION, steps: [{ label: "Result", value: na, source: `run JSON scenarios[${c.scenario}].not_available` }], notes: [] } : mathFor(r.run, sc, c),
       top_counties: (((sc.counties ?? sc.by_county) as AnyRec[] | undefined) ?? []).map((x) => ({ name: String(x.name), five_year: q3(x.five_year_total ?? x.five_year)! })).filter((x) => x.five_year).sort((a, b) => b.five_year.p50 - a.five_year.p50).slice(0, 5),
-      literature: literatureFor(r.run, c.scenario) ?? (c.scenario === "adu_all_types" ? literatureFor(r.run, "adu_benchmark") : null),
+      literature: na ? null : literatureFor(r.run, c.scenario) ?? (c.scenario === "adu_all_types" ? literatureFor(r.run, "adu_benchmark") : null),
       limits: limitsFor(r.run, sc, c),
     });
   }
   const economies = ECONOMIES.filter((e) => choices.some((c) => c.conditions[e]));
-  const missing = (e: Economy) => choices.filter((c) => !c.conditions[e]).map((c) => c.label);
+  const missing = (e: Economy) => choices.filter((c) => !c.conditions[e] && !c.not_available).map((c) => c.label);
   const mh = current.value_gap?.net_homes_five_year?.manufactured_homes_placed_not_in_permit_counts as AnyRec | undefined;
   const years = (current.forecast_years as number[]) ?? [];
   return {

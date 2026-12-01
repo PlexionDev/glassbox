@@ -24,10 +24,14 @@ export interface LeverCite { run: string; ptr: string; q: Q | Q[] }
 type Five = Partial<Record<Economy, LeverCite | null>>;
 export interface LeverBlock {
   state: { added_by_year: Five; with_policy_by_year: Five; added_five_year: Five; with_policy_five_year: Five };
-  counties: Record<string, LeverCite>;
-  districts: Record<"house" | "senate", Record<string, { reached: boolean; added: LeverCite }>>;
+  counties: Record<string, LeverCite | null>;
+  districts: Record<"house" | "senate", Record<string, { reached: boolean; added: LeverCite | null }>>;
   /** The 14-day approval clock's separate line (never added to the headline). */
   approval_clock?: LeverCite;
+  /** Paul (2026-11-30): the run has no figure for this scenario at all (rail stop data missing); every cite is null. */
+  not_available?: string;
+  /** Paul (2026-11-30): the reason an area's cite is null (rail stop data missing there), shown in place of a number. */
+  area_not_available?: string;
 }
 export interface Settings {
   homes_per_lot?: number;
@@ -472,9 +476,10 @@ export function interpolate(f: Pick<LeversFile, "runs" | "blocks" | "grid">, lev
   const A = f.blocks[lo.id]![scenario]!, B = f.blocks[hi.id]![scenario]!;
   const q = (c: LeverCite | null | undefined) => (c?.q ?? null) as Q | null;
   const counties: Record<string, Q> = {};
-  for (const [g, c] of Object.entries(A.counties)) { const b = q(B.counties[g]); if (b) counties[g] = lerp(q(c)!, b, t); }
+  if (A.not_available || B.not_available || A.area_not_available || B.area_not_available) return null; // Paul (2026-11-30): no line through a missing figure
+  for (const [g, c] of Object.entries(A.counties)) { const b = q(B.counties[g]), a = q(c); if (a && b) counties[g] = lerp(a, b, t); }
   const districts: Estimate["districts"] = { house: {}, senate: {} };
-  for (const ch of ["house", "senate"] as const) for (const [d, x] of Object.entries(A.districts[ch])) { const b = q(B.districts[ch][d]?.added); if (b) districts[ch][d] = lerp(q(x.added)!, b, t); }
+  for (const ch of ["house", "senate"] as const) for (const [d, x] of Object.entries(A.districts[ch])) { const b = q(B.districts[ch][d]?.added), a = q(x.added); if (a && b) districts[ch][d] = lerp(a, b, t); }
   return { between: [lo.id, hi.id], at: [lo.v, hi.v], state: lerp(q(A.state.added_five_year.typical)!, q(B.state.added_five_year.typical)!, t), counties, districts };
 }
 
@@ -530,6 +535,9 @@ export function resolveLevers(f: LeversFile, policy: PolicyId, user: Settings): 
       return { kind: "approximate", lever: slider, value, scenario, estimate: est, error: f.emulator[slider] ?? null, nearest };
     }
   }
+  // Paul (2026-11-30): where the scenario has no figure (rail stop data missing), say so rather than "no stored run"
+  const na = Object.values(f.blocks).map((b) => b[scenario]).find((b) => b?.not_available || b?.area_not_available);
+  if (na) return { kind: "none", reason: (na.not_available ?? na.area_not_available)! };
   return { kind: "none", reason: "No stored full run for this combination of changes. Change one lever at a time from the bill's settings, or reset to official." };
 }
 
@@ -588,9 +596,12 @@ export function overlayWorkspace(w: WorkspaceFile, f: LeversFile, policy: Policy
   if (r.kind === "exact") {
     const rec = f.runs[r.run]!;
     runs[r.run] = { path: rec.path, run_id: rec.run_id, sha256: rec.sha256, command: rec.command };
-    state = r.block.state as never;
-    for (const [g, c] of Object.entries(r.block.counties)) counties[g] = { added_five_year: { typical: c }, added_by_year: null, with_policy_by_year: null, with_policy_five_year: null };
-    for (const ch of ["house", "senate"] as const) for (const [d, x] of Object.entries(r.block.districts[ch])) districts[ch][d] = { reached: x.reached, added_five_year: { typical: x.added }, added_by_year: null, with_policy_by_year: null, with_policy_five_year: null };
+    // Paul (2026-11-30): a block or area with no figure (rail stop data missing) carries the reason, never a 0
+    const why = (c: LeverCite | null) => (r.block.not_available ?? (c ? undefined : r.block.area_not_available));
+    const naP = (w: string): PolicyCites => ({ added_five_year: {}, added_by_year: null, with_policy_by_year: null, with_policy_five_year: null, not_available: w });
+    state = r.block.not_available ? { added_by_year: {}, with_policy_by_year: {}, added_five_year: {}, with_policy_five_year: {}, not_available: r.block.not_available } : r.block.state as never;
+    for (const [g, c] of Object.entries(r.block.counties)) { const w = why(c); counties[g] = w ? naP(w) : { added_five_year: { typical: c }, added_by_year: null, with_policy_by_year: null, with_policy_five_year: null }; }
+    for (const ch of ["house", "senate"] as const) for (const [d, x] of Object.entries(r.block.districts[ch])) { const w = why(x.added); districts[ch][d] = w ? { ...naP(w), reached: false } : { reached: x.reached, added_five_year: { typical: x.added }, added_by_year: null, with_policy_by_year: null, with_policy_five_year: null }; }
   } else {
     const what = `estimate: straight line between stored runs ${r.estimate.between.join(" and ")} (${f.runs[r.estimate.between[0]]!.run_id}, ${f.runs[r.estimate.between[1]]!.run_id})`;
     state = { added_by_year: {}, with_policy_by_year: {}, added_five_year: { typical: est(r.estimate.state, what) }, with_policy_five_year: {} };

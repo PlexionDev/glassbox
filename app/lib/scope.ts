@@ -130,10 +130,11 @@ export function paAreaRows(w: WorkspaceFile, names: Record<string, string>, leve
       ? fromCite(id, name, u.current.five_year, `${PA_WS}${base}/current/five_year`, NOT_AVAILABLE)
       : na(id, name, `no figure under ${economy === "expansion" ? "an expansion" : "a downturn"}: the runs carry county and district current paths for the typical economy only`, `${PA_WS}${base}/current/five_year`);
     const p = policy === "current" ? null : u.policy[policy] ?? null;
-    const reach = p ? reachOf(policy, { reached: p.reached ?? null, county: level === "county" ? id : null, q: triple(p.added_five_year[economy] ?? null) }) : null;
+    const reach = p && !p.not_available ? reachOf(policy, { reached: p.reached ?? null, county: level === "county" ? id : null, q: triple(p.added_five_year[economy] ?? null) }) : null;
     const added = policy === "current"
       ? { ...na(id, name, "choose a bill to see added homes"), label: "no bill chosen" }
       : !p ? na(id, name, "no figure: no run of this bill covers this area")
+      : p.not_available ? na(id, name, p.not_available, `${PA_WS}${base}/policy/${policy}/not_available`) // Paul (2026-11-30): never 0
       : reach === "uncertain" ? { ...na(id, name, uncertainReachText(policy), `${PA_WS}${base}/policy/${policy}/added_five_year/${economy}`), reach }
       : fromCite(id, name, p.added_five_year[economy], `${PA_WS}${base}/policy/${policy}/added_five_year/${economy}`,
         `no figure under ${economy === "expansion" ? "an expansion" : economy === "downturn" ? "a downturn" : "this economy"} for this area: the runs carry it for the typical economy`, p.reached ?? null);
@@ -185,10 +186,11 @@ export function stateRows(hero: HeroFile, paWs: WorkspaceFile, nh: AnswersFile, 
       if (b.abbr !== scope) return na(b.abbr, b.name, `no figure: no run of this ${scope === "PA" ? "Pennsylvania bill" : "New Hampshire benchmark"} for ${b.name}`);
       if (scope === "PA") {
         const p = paWs.state.policy[policy];
-        return p ? fromCite("PA", b.name, p.added_five_year[economy], `${PA_WS}/state/policy/${policy}/added_five_year/${economy}`, NOT_AVAILABLE) : na("PA", b.name, NOT_AVAILABLE);
+        return p?.not_available ? na("PA", b.name, p.not_available) : p ? fromCite("PA", b.name, p.added_five_year[economy], `${PA_WS}/state/policy/${policy}/added_five_year/${economy}`, NOT_AVAILABLE) : na("PA", b.name, NOT_AVAILABLE);
       }
       const ci = choiceIndex(nh, policy);
       const c = nh.choices[ci]?.conditions[economy]?.five_year;
+      if (nh.choices[ci]?.not_available) return na("NH", b.name, nh.choices[ci]!.not_available!);
       return c ? fromQ("NH", b.name, qOf(c), `bundles/nh/answers.json#/choices/${ci}/conditions/${economy}/five_year`) : na("NH", b.name, NOT_AVAILABLE);
     })();
     return measure === "current" ? current : measure === "added" ? added : shareRow(added, current);
