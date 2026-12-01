@@ -6,6 +6,7 @@
 import { useEffect, useRef } from "react";
 import { derivedSteps, periodLabel, type AnswersFile, type Choice, type Economy, type MathStep } from "../../lib/answers.ts";
 import { formatCount } from "../../lib/stats.ts";
+import { namedCodes, recordLabel } from "../../lib/plain.ts";
 import { ProvenanceFor } from "./Provenance.tsx";
 
 export interface MathFocus {
@@ -23,8 +24,8 @@ function Steps({ steps }: { steps: MathStep[] }) {
     <ol className="math-steps">
       {steps.map((s) => (
         <li key={s.label}>
-          <strong>{s.label}:</strong> {s.value}
-          {s.source && <span className="math-step-source">Source: {s.source}</span>}
+          <strong>{s.label}:</strong> {namedCodes(s.value)}
+          {s.source && <span className="math-step-source">Source: {namedCodes(s.source)}</span>}
         </li>
       ))}
     </ol>
@@ -60,14 +61,14 @@ export function ShowMath({ answers, focus, onClose }: { answers: AnswersFile; fo
             </>
           )}
           <h3>Equation{focus.extra ? " (headline)" : ""}</h3>
-          <p className="math-equation">{c.math.equation}</p>
+          <p className="math-equation">{namedCodes(c.math.equation)}</p>
           <h3>Odds and confidence (worked out on this page from the run's quantiles)</h3>
           <Steps steps={derivedSteps(answers, c, focus.economy ?? "typical")} />
-          <p className="text-note">The cutoffs are published under "About these labels" on this page (app/display_rules.json, {answers.display_rules.decision}).</p>
+          <p className="text-note">The cutoffs are published under "About these labels" on this page (app/display_rules.json, {recordLabel(answers.display_rules.decision)}).</p>
           {c.math.notes.length > 0 && (
             <details>
               <summary>Method notes from the run</summary>
-              <ul>{c.math.notes.map((n) => <li key={n} className="text-note">{n}</li>)}</ul>
+              <ul>{c.math.notes.map((n) => <li key={n} className="text-note">{namedCodes(n)}</li>)}</ul>
             </details>
           )}
           {c.top_counties.length > 0 && (
