@@ -27,3 +27,13 @@ def withdrawn_tables() -> set[str]:
     if not applied():
         return set()
     return {w["table"] for w in json.loads(REGISTRATION.read_text())["withdrawn"] if "feeds" not in w}
+
+
+# Paul (2026-11-30): while the rail stop layer is withdrawn, a transit-oriented figure that is zero in every draw cannot
+# be told apart from missing stations, so it is not shown: the reason below, never a number, a range or 0 (the same
+# text and rule as cli/withdrawn-inputs.ts RAIL_NOT_AVAILABLE and railNoFigure).
+RAIL_NOT_AVAILABLE = "Not available yet: rail stop data missing"
+
+
+def rail_missing() -> bool:
+    return "rail_stops" in withdrawn_tables()

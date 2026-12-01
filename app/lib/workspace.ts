@@ -54,6 +54,8 @@ export interface PolicyCites {
   with_policy_by_year: Cite | null;
   with_policy_five_year: Cite | null;
   reached?: boolean;
+  /** Paul (2026-11-30): the reason there is no figure here ("Not available yet: rail stop data missing"); every cite is null. */
+  not_available?: string;
 }
 export interface WorkspaceFile {
   forecast_years: number[];
@@ -61,7 +63,7 @@ export interface WorkspaceFile {
   runs: Record<string, { path: string; run_id: string; sha256: string; yearly?: { path: string; sha256: string }; command: string }>;
   state: {
     current: { by_year: Five; five_year: Five };
-    policy: Record<string, { added_by_year: Five; with_policy_by_year: Five; added_five_year: Five; with_policy_five_year: Five }>;
+    policy: Record<string, { added_by_year: Five; with_policy_by_year: Five; added_five_year: Five; with_policy_five_year: Five; not_available?: string }>;
   };
   counties: Record<string, { name: string; current: { by_year: Cite | null; five_year: Cite | null }; eligible_lots: Cite | null; policy: Record<string, PolicyCites> }>;
   districts: Record<"house" | "senate", Record<string, { current: { by_year: Cite | null; five_year: Cite | null }; policy: Record<string, PolicyCites> }>>;
@@ -135,6 +137,8 @@ export interface ForecastSeries {
   withPolicyFive: Cite | null;
   /** District and bill: false where the bill reaches no home in the district. */
   reached: boolean | null;
+  /** Paul (2026-11-30): no figure here, and why; shown in place of every number (never 0). */
+  notAvailable: string | null;
 }
 
 /**
@@ -156,6 +160,7 @@ export function forecastFor(w: WorkspaceFile, geo: Geo, policy: PolicyId, econom
       addedFive: p ? p.added_five_year[economy] ?? null : null,
       withPolicyFive: p ? p.with_policy_five_year[economy] ?? null : null,
       reached: null,
+      notAvailable: p?.not_available ?? null,
     };
   }
   if (!geo.id) return null;
@@ -170,7 +175,8 @@ export function forecastFor(w: WorkspaceFile, geo: Geo, policy: PolicyId, econom
     withPolicyByYear: p && typical ? p.with_policy_by_year : null,
     addedFive: p ? p.added_five_year[economy] ?? null : null,
     withPolicyFive: p && typical ? p.with_policy_five_year : null,
-    reached: p ? p.reached ?? null : null,
+    reached: p && !p.not_available ? p.reached ?? null : null,
+    notAvailable: p?.not_available ?? null,
   };
 }
 

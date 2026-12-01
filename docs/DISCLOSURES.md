@@ -471,3 +471,10 @@ Some of the project's archived data files were fetched when the access check all
 The California ADU permit counts that calibrate the ADU estimates are read from the housing department's own data file, once per release, under a narrow rule Paul set: the file is linked for download from the department's page, but it sits on a storage host whose robots file cannot be read. Only that file, reached that way, is allowed, and a refusal on the linking page stays final. The file is summed by county and year as it streams; no record of a single permit is kept. Twelve of 418 county and year totals differ from the earlier copy and are reported, not adjusted.
 
 The national map of rail stops can no longer be read from an allowed source. The transit estimate is kept and, from the next full rerun, counts homes near frequent bus stops only, with a plain note on screen; where a state has no frequent bus stop data either, as in Pennsylvania, it shows no added homes and says that this is a gap in the data.
+
+# Transit Estimate: Not Shown Where Rail Stops Are Missing; Licence Rule for a Replacement (November 30, 2026)
+
+Until the national map of rail stops can be read from an allowed source, a state, county or district whose transit estimate would count no station area at all reads "Not available yet: rail stop data missing", with no number, no range and no zero, on screen, in printed documents, in the public budget panel, in the funnel and in the comparison of reforms; no total counts it. In Pennsylvania this covers the whole state, because its two largest agencies' bus feeds stay out under their terms. Where frequent bus stops remain, the estimate is shown and says that rail stations are left out, so it reads low.
+
+A replacement rail stop source will be used only if it states an open licence, or the agency's published developer terms allow reuse without restrictions that conflict with the contest rules. An agency feed is not treated as federal public domain. Federal station datasets are being checked. Paul decides before any source is used.
+

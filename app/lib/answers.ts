@@ -144,6 +144,9 @@ export interface Choice {
   lenses?: { strip: string; bottleneck: string } | null;
   /** Five-year increment over current law, per economy present in the run. same_as_typical: the increment does not
    *  move with the economy (typical's result and grid are reused); stress_label: E-135's downturn stress path, where it applies. */
+  /** Paul (2026-11-30): the reason this choice has no figure ("Not available yet: rail stop data missing"), shown in
+   *  place of every number; null or absent when it has one. */
+  not_available?: string | null;
   conditions: Partial<Record<Economy, { five_year: Quant; baseline_five_year: Quant; same_as_typical?: boolean; stress_label?: string }>>;
   by_year: Quant[];
   separate_lines: SeparateLine[];
@@ -412,12 +415,14 @@ export const partsText = (ps: Part[]): string => ps.map((p) => (typeof p === "st
 
 /** The guided answer in one sentence: range first, median, baseline in the same sentence, economy named. */
 export function answerParts(a: AnswersFile, c: Choice, e: Economy): Part[] | null {
+  const under = c.kind === "bill" ? `${a.state} ${c.label}` : `the ${lowerFirst(c.label)} in ${a.state}`;
+  const standIn = c.stand_in ? ` (${c.stand_in})` : "";
+  // Paul (2026-11-30): no figure at all, only the reason (never a 0 or a range).
+  if (c.not_available) return [`Additional homes under ${under}${standIn}: ${c.not_available}.`];
   const r = quantFor(c, e);
   if (!r) return null;
   const q = r.five_year;
   const what = c.cost_only ? "Additional homes likely to be permitted from the cost saving alone" : "Additional homes likely to be permitted";
-  const under = c.kind === "bill" ? `${a.state} ${c.label}` : `the ${lowerFirst(c.label)} in ${a.state}`;
-  const standIn = c.stand_in ? ` (${c.stand_in})` : "";
   return [
     `${what} over ${periodLabel(a.forecast_years)} under ${under}${standIn}, relative to current law: 80% range `,
     { figure: formatCount(q.p10), label: "low end of the 80% range (P10)" }, " to ", { figure: formatCount(q.p90), label: "high end of the 80% range (P90)" },
@@ -521,6 +526,10 @@ export function parseAnswers(raw: unknown): AnswersFile {
   if (!o.runs || typeof o.runs !== "object") throw new Error("answers: no runs");
   for (const c of o.choices) {
     if (!o.runs[c.run]) throw new Error(`answers: choice ${c.id} names run ${c.run}, which is not listed`);
+    if (c.not_available) {
+      if (c.conditions && Object.keys(c.conditions).length) throw new Error(`answers: choice ${c.id} is not available but carries a result`);
+      continue;
+    }
     if (!c.conditions?.typical) throw new Error(`answers: choice ${c.id} has no typical-economy result`);
     const q = c.conditions.typical.five_year;
     if (!(q.p10 <= q.p50 && q.p50 <= q.p90)) throw new Error(`answers: choice ${c.id} has P10 > P50 or P50 > P90`);

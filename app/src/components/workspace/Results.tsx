@@ -50,7 +50,7 @@ export function Results({ answers, choice, policyLabel, kind, forecast, w, econo
   const src = (c: Parameters<typeof citeSource>[1]) => (w && c ? citeSource(w, c) : "");
   const added = triple(forecast?.addedFive ?? null);
   const allowed = f5?.funnel.ok ? f5.funnel.view.stages[0]! : null;
-  const story = storyLines({ policy: policyLabel, allowed: allowed ? `${allowed.headline} ${allowed.detail ?? ""}`.trim() : null, lotsText: lots.text ?? (lots.q ? `about ${formatCount(lots.q[1])} eligible single-family lots (${formatCount(lots.q[0])} to ${formatCount(lots.q[2])})` : null), built: added, area, kind, mechanism: choice?.mechanism ?? null });
+  const story = storyLines({ policy: policyLabel, allowed: allowed ? `${allowed.headline} ${allowed.detail ?? ""}`.trim() : null, lotsText: lots.text ?? (lots.q ? `about ${formatCount(lots.q[1])} eligible single-family lots (${formatCount(lots.q[0])} to ${formatCount(lots.q[2])})` : null), built: added, area, kind, mechanism: choice?.mechanism ?? null, notAvailable: forecast?.notAvailable ?? choice?.not_available ?? null });
   const addY = series(forecast?.addedByYear ?? null);
   const curY = series(forecast?.currentByYear ?? null);
   const polY = series(forecast?.withPolicyByYear ?? null);
@@ -77,12 +77,12 @@ export function Results({ answers, choice, policyLabel, kind, forecast, w, econo
           <div>
             <h4 className="ws-h4">Added homes by year, with the 80% range{tag}</h4>
             {addY ? <BandChart title="Added homes by year" years={years} lines={[{ label: `Added homes${policyLabel ? `, ${policyLabel}` : ""}`, q: addY, cls: "ws-c-pol", src: src(forecast?.addedByYear ?? null) }]} />
-              : <p className="ws-na">{policyLabel ? `${yours ? "Stored year by year for the state only under changed settings; the five-year figures are above" : "The runs report no figure for this area and economy"}.` : "Choose a policy."}</p>}
+              : <p className="ws-na">{forecast?.notAvailable ? forecast.notAvailable : policyLabel ? `${yours ? "Stored year by year for the state only under changed settings; the five-year figures are above" : "The runs report no figure for this area and economy"}.` : "Choose a policy."}</p>}
           </div>
           <div>
             <h4 className="ws-h4">With the policy against the current path{tag}</h4>
             {curY && polY ? <BandChart title="With the policy against the current path" years={years} lines={[{ label: "If nothing changes", q: curY, cls: "ws-c-cur", src: src(forecast?.currentByYear ?? null) }, { label: `With ${policyLabel}${tag}`, q: polY, cls: "ws-c-pol", src: src(forecast?.withPolicyByYear ?? null) }]} />
-              : <p className="ws-na">{policyLabel ? "The runs report five-year totals only for this area and setting; the timeline shows them." : "Choose a policy."}</p>}
+              : <p className="ws-na">{forecast?.notAvailable ? forecast.notAvailable : policyLabel ? "The runs report five-year totals only for this area and setting; the timeline shows them." : "Choose a policy."}</p>}
           </div>
           <div>
             <h4 className="ws-h4">Homes by building type</h4>
