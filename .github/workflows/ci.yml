@@ -28,12 +28,6 @@ concurrency:
 permissions:
   contents: read
 
-# Every run step leaves the runner service's Darwin background band (tools/ci/foreground.sh, D-445): the LaunchDaemon
-# starts the runner with ProcessType Background, which on a busy Mac slowed jobs past their time limit.
-defaults:
-  run:
-    shell: sh tools/ci/foreground.sh {0}
-
 jobs:
   test:
     runs-on: [self-hosted, macOS, glassbox]
