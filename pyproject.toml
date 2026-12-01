@@ -29,4 +29,4 @@ package = false
 testpaths = ["tests/python", "pipeline/law/tests"]
 pythonpath = ["."]
 # R17: tests never touch the network.
-addopts = "--disable-socket -q -rs"  # -rs: every skip prints its reason (D-438)
+addopts = "--disable-socket -q -rs"  # -rs: every skip prints its reason (D-446)

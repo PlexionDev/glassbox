@@ -1,0 +1,208 @@
+{
+ "about": "cut from the Massachusetts Legislature Public API, read 2026-11-27; test fixture",
+ "documents": [
+  {
+   "BillNumber": "H3444",
+   "DocketNumber": "HD2050",
+   "Title": "An Act relative to s-license compliance",
+   "PrimarySponsor": {
+    "Id": "JCD1",
+    "Name": "James C. Arena-DeRosa",
+    "Type": 1,
+    "Details": "https://malegislature.gov/api/GeneralCourts/194/LegislativeMembers/JCD1",
+    "ResponseDate": "2025-01-01T10:42:53.773"
+   },
+   "Cosponsors": [
+    {
+     "Id": "JCD1",
+     "Name": "James C. Arena-DeRosa",
+     "Type": 1,
+     "Details": "https://malegislature.gov/api/GeneralCourts/194/LegislativeMembers/JCD1",
+     "ResponseDate": "2025-01-01T10:42:53.773"
+    }
+   ],
+   "JointSponsor": null,
+   "GeneralCourtNumber": 194,
+   "Details": "https://malegislature.gov/api/GeneralCourts/194/Documents/H3444",
+   "IsDocketBookOnly": false
+  },
+  {
+   "BillNumber": "H1283",
+   "DocketNumber": "HD3832",
+   "Title": "An Act relative to real estate disclosure forms",
+   "PrimarySponsor": {
+    "Id": "AHP1",
+    "Name": "Alice Hanlon Peisch",
+    "Type": 1,
+    "Details": "https://malegislature.gov/api/GeneralCourts/194/LegislativeMembers/AHP1",
+    "ResponseDate": "2025-01-01T11:42:35.97"
+   },
+   "Cosponsors": [
+    {
+     "Id": "AHP1",
+     "Name": "Alice Hanlon Peisch",
+     "Type": 1,
+     "Details": "https://malegislature.gov/api/GeneralCourts/194/LegislativeMembers/AHP1",
+     "ResponseDate": "2025-01-01T11:42:35.97"
+    }
+   ],
+   "JointSponsor": null,
+   "GeneralCourtNumber": 194,
+   "Details": "https://malegislature.gov/api/GeneralCourts/194/Documents/H1283",
+   "IsDocketBookOnly": false
+  },
+  {
+   "BillNumber": "S1002",
+   "DocketNumber": "SD1582",
+   "Title": "An Act relative to accessory dwelling units on smaller lots",
+   "PrimarySponsor": {
+    "Id": "EDJ0",
+    "Name": "Edward J. Kennedy",
+    "Type": 1,
+    "Details": "https://malegislature.gov/api/GeneralCourts/194/LegislativeMembers/EDJ0",
+    "ResponseDate": "2025-01-06T15:17:57.203"
+   },
+   "Cosponsors": [
+    {
+     "Id": "EDJ0",
+     "Name": "Edward J. Kennedy",
+     "Type": 1,
+     "Details": "https://malegislature.gov/api/GeneralCourts/194/LegislativeMembers/EDJ0",
+     "ResponseDate": "2025-01-06T15:17:57.203"
+    },
+    {
+     "Id": "RME1",
+     "Name": "Rodney M. Elliott",
+     "Type": 1,
+     "Details": "https://malegislature.gov/api/GeneralCourts/194/LegislativeMembers/RME1",
+     "ResponseDate": "2025-06-27T16:06:17.887"
+    }
+   ],
+   "JointSponsor": null,
+   "GeneralCourtNumber": 194,
+   "Details": "https://malegislature.gov/api/GeneralCourts/194/Documents/S1002",
+   "IsDocketBookOnly": false
+  },
+  {
+   "BillNumber": "S1474",
+   "DocketNumber": "SD296",
+   "Title": "An Act allowing moveable tiny houses as permanent residential dwellings and accessory dwelling units",
+   "PrimarySponsor": {
+    "Id": "BET0",
+    "Name": "Bruce E. Tarr",
+    "Type": 1,
+    "Details": "https://malegislature.gov/api/GeneralCourts/194/LegislativeMembers/BET0",
+    "ResponseDate": "2025-01-10T15:13:35.467"
+   },
+   "Cosponsors": [
+    {
+     "Id": "JDM1",
+     "Name": "Joseph D. McKenna",
+     "Type": 1,
+     "Details": "https://malegislature.gov/api/GeneralCourts/194/LegislativeMembers/JDM1",
+     "ResponseDate": "2025-02-07T10:00:19.687"
+    },
+    {
+     "Id": "JBE0",
+     "Name": "James B. Eldridge",
+     "Type": 1,
+     "Details": "https://malegislature.gov/api/GeneralCourts/194/LegislativeMembers/JBE0",
+     "ResponseDate": "2025-02-20T13:29:59.657"
+    },
+    {
+     "Id": "JRO0",
+     "Name": "Jacob R. Oliveira",
+     "Type": 1,
+     "Details": "https://malegislature.gov/api/GeneralCourts/194/LegislativeMembers/JRO0",
+     "ResponseDate": "2025-02-20T16:25:56.153"
+    },
+    {
+     "Id": "PWM0",
+     "Name": "Paul W. Mark",
+     "Type": 1,
+     "Details": "https://malegislature.gov/api/GeneralCourts/194/LegislativeMembers/PWM0",
+     "ResponseDate": "2025-02-27T13:05:18.343"
+    },
+    {
+     "Id": "MDB0",
+     "Name": "Michael D. Brady",
+     "Type": 1,
+     "Details": "https://malegislature.gov/api/GeneralCourts/194/LegislativeMembers/MDB0",
+     "ResponseDate": "2025-02-27T13:05:18.343"
+    },
+    {
+     "Id": "LME0",
+     "Name": "Lydia Edwards",
+     "Type": 1,
+     "Details": "https://malegislature.gov/api/GeneralCourts/194/LegislativeMembers/LME0",
+     "ResponseDate": "2025-04-16T15:34:23.297"
+    },
+    {
+     "Id": "BET0",
+     "Name": "Bruce E. Tarr",
+     "Type": 1,
+     "Details": "https://malegislature.gov/api/GeneralCourts/194/LegislativeMembers/BET0",
+     "ResponseDate": "2025-01-10T15:13:35.467"
+    },
+    {
+     "Id": "DFD1",
+     "Name": "David F. DeCoste",
+     "Type": 1,
+     "Details": "https://malegislature.gov/api/GeneralCourts/194/LegislativeMembers/DFD1",
+     "ResponseDate": "2025-01-23T12:23:50.61"
+    },
+    {
+     "Id": "CMG1",
+     "Name": "Colleen M. Garry",
+     "Type": 1,
+     "Details": "https://malegislature.gov/api/GeneralCourts/194/LegislativeMembers/CMG1",
+     "ResponseDate": "2025-01-31T10:16:44.357"
+    },
+    {
+     "Id": "JMC0",
+     "Name": "Joanne M. Comerford",
+     "Type": 1,
+     "Details": "https://malegislature.gov/api/GeneralCourts/194/LegislativeMembers/JMC0",
+     "ResponseDate": "2025-02-03T11:32:39.77"
+    }
+   ],
+   "JointSponsor": null,
+   "GeneralCourtNumber": 194,
+   "Details": "https://malegislature.gov/api/GeneralCourts/194/Documents/S1474",
+   "IsDocketBookOnly": false
+  }
+ ],
+ "H1283": {
+  "detail": {
+   "BillNumber": "H1283",
+   "Title": "An Act relative to real estate disclosure forms",
+   "DocumentText": "\tChapter 93 of the General Laws, as appearing in the 2022 Official Edition, is hereby amended after section 114 by adding the following section:- \r\n\tSection 115. The office of the attorney general shall promulgate regulations to create a standard disclosure form for real estate sales. Such a form shall disclose all relevant and material information known to a real estate broker or real estate salesman as defined in section 87PP of chapter 112 of the General Laws, or a seller, about the property to be sold, and shall include information on, but not limited to: (i) the roof, foundation, and othe"
+  },
+  "history": [
+   {
+    "Date": "2025-02-27T10:38:52.3833333",
+    "Branch": "House",
+    "Action": "Referred to the committee on Financial Services",
+    "IsStricken": false
+   },
+   {
+    "Date": "2025-02-27T10:38:52.3833333",
+    "Branch": "Senate",
+    "Action": "Senate concurred",
+    "IsStricken": false
+   },
+   {
+    "Date": "2025-09-05T14:09:51.4033333",
+    "Branch": "Joint",
+    "Action": "Hearing scheduled for 09/15/2025 from 10:30 AM-01:00 PM in A-1                                                                                                            ",
+    "IsStricken": false
+   },
+   {
+    "Date": "2026-01-12T14:20:26.0366667",
+    "Branch": "House",
+    "Action": "Bill reported favorably by committee and referred to the committee on House Ways and Means",
+    "IsStricken": false
+   }
+  ]
+ }
+}

@@ -149,7 +149,7 @@ def test_no_lookahead_rates():
 
 
 def _needs_live_tables(*rels: str) -> None:
-    """D-438: skip, with the reason printed, where data/processed holds no live copy of these tables (a clean checkout
+    """D-446: skip, with the reason printed, where data/processed holds no live copy of these tables (a clean checkout
     builds only fixture tables); on live or mixed data every assertion runs."""
     missing = [r for r in rels if not (ROOT / r).is_file()]
     if missing:

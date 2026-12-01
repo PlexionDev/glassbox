@@ -1,0 +1,2851 @@
+{
+ "schema_version": 1,
+ "state": "NH",
+ "as_of": "2026-11-26",
+ "source": "Open States people repository (CC0 1.0), github.com/openstates/people",
+ "fields": "name, chamber, district; our district id where a district bundle exists; the member's page on an official site",
+ "members": [
+  {
+   "name": "Tom Ploszaj",
+   "chamber": "house",
+   "district": "Belknap 1",
+   "district_id": "001",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9860"
+  },
+  {
+   "name": "Matt Coker",
+   "chamber": "house",
+   "district": "Belknap 2",
+   "district_id": "002",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10733"
+  },
+  {
+   "name": "Juliet Harvey-Bolia",
+   "chamber": "house",
+   "district": "Belknap 3",
+   "district_id": "003",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9865"
+  },
+  {
+   "name": "Travis Toner",
+   "chamber": "house",
+   "district": "Belknap 4",
+   "district_id": "004",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11309"
+  },
+  {
+   "name": "Mike Bordes",
+   "chamber": "house",
+   "district": "Belknap 5",
+   "district_id": "005",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9861"
+  },
+  {
+   "name": "Sheri Minor",
+   "chamber": "house",
+   "district": "Belknap 5",
+   "district_id": "005",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11310"
+  },
+  {
+   "name": "Steve Bogert",
+   "chamber": "house",
+   "district": "Belknap 5",
+   "district_id": "005",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10573"
+  },
+  {
+   "name": "Dave Nagel",
+   "chamber": "house",
+   "district": "Belknap 6",
+   "district_id": "006",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10574"
+  },
+  {
+   "name": "Glen Aldrich",
+   "chamber": "house",
+   "district": "Belknap 6",
+   "district_id": "006",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=806"
+  },
+  {
+   "name": "Russ Dumais",
+   "chamber": "house",
+   "district": "Belknap 6",
+   "district_id": "006",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=377221"
+  },
+  {
+   "name": "Barbara Comtois",
+   "chamber": "house",
+   "district": "Belknap 7",
+   "district_id": "007",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=408274"
+  },
+  {
+   "name": "Paul Terry",
+   "chamber": "house",
+   "district": "Belknap 7",
+   "district_id": "007",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9866"
+  },
+  {
+   "name": "Peter Varney",
+   "chamber": "house",
+   "district": "Belknap 7",
+   "district_id": "007",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=377271"
+  },
+  {
+   "name": "Douglas Trottier",
+   "chamber": "house",
+   "district": "Belknap 8",
+   "district_id": null,
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9867"
+  },
+  {
+   "name": "Lisa Freeman",
+   "chamber": "house",
+   "district": "Belknap 8",
+   "district_id": null,
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=8324"
+  },
+  {
+   "name": "David Paige",
+   "chamber": "house",
+   "district": "Carroll 1",
+   "district_id": "101",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10741"
+  },
+  {
+   "name": "Steve Woodcock",
+   "chamber": "house",
+   "district": "Carroll 1",
+   "district_id": "101",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9046"
+  },
+  {
+   "name": "Tom Buco",
+   "chamber": "house",
+   "district": "Carroll 1",
+   "district_id": "101",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=376645"
+  },
+  {
+   "name": "Anita Burroughs",
+   "chamber": "house",
+   "district": "Carroll 2",
+   "district_id": "102",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=408822"
+  },
+  {
+   "name": "Chris McAleer",
+   "chamber": "house",
+   "district": "Carroll 2",
+   "district_id": "102",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9871"
+  },
+  {
+   "name": "Joe Hamblen",
+   "chamber": "house",
+   "district": "Carroll 3",
+   "district_id": "103",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11313"
+  },
+  {
+   "name": "Karel Crawford",
+   "chamber": "house",
+   "district": "Carroll 3",
+   "district_id": "103",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=377087"
+  },
+  {
+   "name": "Lino Avellani",
+   "chamber": "house",
+   "district": "Carroll 4",
+   "district_id": "104",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=377205"
+  },
+  {
+   "name": "Mike Belcher",
+   "chamber": "house",
+   "district": "Carroll 4",
+   "district_id": "104",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10578"
+  },
+  {
+   "name": "Jonathan Smith",
+   "chamber": "house",
+   "district": "Carroll 5",
+   "district_id": "105",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9869"
+  },
+  {
+   "name": "John MacDonald",
+   "chamber": "house",
+   "district": "Carroll 6",
+   "district_id": "106",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9411"
+  },
+  {
+   "name": "Katy Peternel",
+   "chamber": "house",
+   "district": "Carroll 6",
+   "district_id": "106",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10579"
+  },
+  {
+   "name": "Bobbi Boudman",
+   "chamber": "house",
+   "district": "Carroll 7",
+   "district_id": null,
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10746"
+  },
+  {
+   "name": "Brian Taylor",
+   "chamber": "house",
+   "district": "Carroll 8",
+   "district_id": null,
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11314"
+  },
+  {
+   "name": "Richard Brown",
+   "chamber": "house",
+   "district": "Carroll 8",
+   "district_id": null,
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10577"
+  },
+  {
+   "name": "Barry Faulkner",
+   "chamber": "house",
+   "district": "Cheshire 10",
+   "district_id": "210",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=407628"
+  },
+  {
+   "name": "Sly Karasinski",
+   "chamber": "house",
+   "district": "Cheshire 10",
+   "district_id": "210",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10037"
+  },
+  {
+   "name": "Denis Murphy",
+   "chamber": "house",
+   "district": "Cheshire 11",
+   "district_id": "211",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11452"
+  },
+  {
+   "name": "Dick Thackston",
+   "chamber": "house",
+   "district": "Cheshire 12",
+   "district_id": "212",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=6938"
+  },
+  {
+   "name": "Dick Ames",
+   "chamber": "house",
+   "district": "Cheshire 13",
+   "district_id": "213",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=377061"
+  },
+  {
+   "name": "John Hunt",
+   "chamber": "house",
+   "district": "Cheshire 14",
+   "district_id": "214",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=372375"
+  },
+  {
+   "name": "Nick Germana",
+   "chamber": "house",
+   "district": "Cheshire 15",
+   "district_id": null,
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10748"
+  },
+  {
+   "name": "Samantha Jacobs",
+   "chamber": "house",
+   "district": "Cheshire 15",
+   "district_id": null,
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11170"
+  },
+  {
+   "name": "Jim Gruber",
+   "chamber": "house",
+   "district": "Cheshire 16",
+   "district_id": null,
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11171"
+  },
+  {
+   "name": "Jennifer Rhodes",
+   "chamber": "house",
+   "district": "Cheshire 17",
+   "district_id": null,
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9878"
+  },
+  {
+   "name": "Jim Qualey",
+   "chamber": "house",
+   "district": "Cheshire 18",
+   "district_id": null,
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9875"
+  },
+  {
+   "name": "Rita Mattson",
+   "chamber": "house",
+   "district": "Cheshire 18",
+   "district_id": null,
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10034"
+  },
+  {
+   "name": "Dru Fox",
+   "chamber": "house",
+   "district": "Cheshire 2",
+   "district_id": "202",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9873"
+  },
+  {
+   "name": "Philip Jones",
+   "chamber": "house",
+   "district": "Cheshire 3",
+   "district_id": "203",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10749"
+  },
+  {
+   "name": "Jodi Newell",
+   "chamber": "house",
+   "district": "Cheshire 4",
+   "district_id": "204",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10750"
+  },
+  {
+   "name": "Lucy Weber",
+   "chamber": "house",
+   "district": "Cheshire 5",
+   "district_id": "205",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=531"
+  },
+  {
+   "name": "Cathryn Harvey",
+   "chamber": "house",
+   "district": "Cheshire 6",
+   "district_id": "206",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=408479"
+  },
+  {
+   "name": "Paul Berch",
+   "chamber": "house",
+   "district": "Cheshire 6",
+   "district_id": "206",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=676"
+  },
+  {
+   "name": "Terri O'Rorke",
+   "chamber": "house",
+   "district": "Cheshire 7",
+   "district_id": "207",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11167"
+  },
+  {
+   "name": "Lucius Parshall",
+   "chamber": "house",
+   "district": "Cheshire 8",
+   "district_id": "208",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9874"
+  },
+  {
+   "name": "Rich Nalevanko",
+   "chamber": "house",
+   "district": "Cheshire 9",
+   "district_id": "209",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10030"
+  },
+  {
+   "name": "James Tierney",
+   "chamber": "house",
+   "district": "Coos 1",
+   "district_id": "301",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=8023"
+  },
+  {
+   "name": "Sean Durkin",
+   "chamber": "house",
+   "district": "Coos 1",
+   "district_id": "301",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11118"
+  },
+  {
+   "name": "Arnie Davis",
+   "chamber": "house",
+   "district": "Coos 2",
+   "district_id": "302",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9882"
+  },
+  {
+   "name": "Mike Ouellet",
+   "chamber": "house",
+   "district": "Coos 3",
+   "district_id": "303",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10609"
+  },
+  {
+   "name": "Seth King",
+   "chamber": "house",
+   "district": "Coos 4",
+   "district_id": "304",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10610"
+  },
+  {
+   "name": "Marc Tremblay",
+   "chamber": "house",
+   "district": "Coos 5",
+   "district_id": "305",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=6469"
+  },
+  {
+   "name": "Pete Morency",
+   "chamber": "house",
+   "district": "Coos 5",
+   "district_id": "305",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=8401"
+  },
+  {
+   "name": "Lori Korzen",
+   "chamber": "house",
+   "district": "Coos 7",
+   "district_id": null,
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10612"
+  },
+  {
+   "name": "Calvin Beaulier",
+   "chamber": "house",
+   "district": "Grafton 1",
+   "district_id": "401",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9140"
+  },
+  {
+   "name": "Darrell Louis",
+   "chamber": "house",
+   "district": "Grafton 1",
+   "district_id": "401",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11321"
+  },
+  {
+   "name": "Joseph Barton",
+   "chamber": "house",
+   "district": "Grafton 1",
+   "district_id": "401",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11320"
+  },
+  {
+   "name": "John Sellers",
+   "chamber": "house",
+   "district": "Grafton 10",
+   "district_id": "410",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10620"
+  },
+  {
+   "name": "Lex Berezhny",
+   "chamber": "house",
+   "district": "Grafton 11",
+   "district_id": "411",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9887"
+  },
+  {
+   "name": "Ellen Rockmore",
+   "chamber": "house",
+   "district": "Grafton 12",
+   "district_id": "412",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11183"
+  },
+  {
+   "name": "Mary Hakken-Phillips",
+   "chamber": "house",
+   "district": "Grafton 12",
+   "district_id": "412",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9889"
+  },
+  {
+   "name": "Russ Muirhead",
+   "chamber": "house",
+   "district": "Grafton 12",
+   "district_id": "412",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9890"
+  },
+  {
+   "name": "Terry Spahr",
+   "chamber": "house",
+   "district": "Grafton 12",
+   "district_id": "412",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11184"
+  },
+  {
+   "name": "Laurel Stavis",
+   "chamber": "house",
+   "district": "Grafton 13",
+   "district_id": "413",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9063"
+  },
+  {
+   "name": "George Sykes",
+   "chamber": "house",
+   "district": "Grafton 14",
+   "district_id": "414",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=377176"
+  },
+  {
+   "name": "Tom Cormen",
+   "chamber": "house",
+   "district": "Grafton 15",
+   "district_id": "415",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10769"
+  },
+  {
+   "name": "David Fracht",
+   "chamber": "house",
+   "district": "Grafton 16",
+   "district_id": "416",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11041"
+  },
+  {
+   "name": "Susan Almy",
+   "chamber": "house",
+   "district": "Grafton 17",
+   "district_id": null,
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=376095"
+  },
+  {
+   "name": "Donald McFarlane",
+   "chamber": "house",
+   "district": "Grafton 18",
+   "district_id": null,
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10913"
+  },
+  {
+   "name": "Jared Sullivan",
+   "chamber": "house",
+   "district": "Grafton 2",
+   "district_id": "402",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10761"
+  },
+  {
+   "name": "Jerry Stringham",
+   "chamber": "house",
+   "district": "Grafton 3",
+   "district_id": "403",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9058"
+  },
+  {
+   "name": "Heather Baldwin",
+   "chamber": "house",
+   "district": "Grafton 4",
+   "district_id": "404",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10762"
+  },
+  {
+   "name": "Marie Bjelobrk",
+   "chamber": "house",
+   "district": "Grafton 5",
+   "district_id": "405",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11326"
+  },
+  {
+   "name": "Rick Ladd",
+   "chamber": "house",
+   "district": "Grafton 5",
+   "district_id": "405",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=582"
+  },
+  {
+   "name": "Linda Franz",
+   "chamber": "house",
+   "district": "Grafton 6",
+   "district_id": "406",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11328"
+  },
+  {
+   "name": "Janet Lucas",
+   "chamber": "house",
+   "district": "Grafton 7",
+   "district_id": "407",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11181"
+  },
+  {
+   "name": "Bill Bolton",
+   "chamber": "house",
+   "district": "Grafton 8",
+   "district_id": "408",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10765"
+  },
+  {
+   "name": "Peter Lovett",
+   "chamber": "house",
+   "district": "Grafton 8",
+   "district_id": "408",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10766"
+  },
+  {
+   "name": "Sallie Fellows",
+   "chamber": "house",
+   "district": "Grafton 8",
+   "district_id": "408",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9059"
+  },
+  {
+   "name": "Jeff Tenczar",
+   "chamber": "house",
+   "district": "Hillsborough 1",
+   "district_id": "501",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10624"
+  },
+  {
+   "name": "Tim Mannion",
+   "chamber": "house",
+   "district": "Hillsborough 1",
+   "district_id": "501",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11332"
+  },
+  {
+   "name": "Tom Mannion",
+   "chamber": "house",
+   "district": "Hillsborough 1",
+   "district_id": "501",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10622"
+  },
+  {
+   "name": "Bill Ohm",
+   "chamber": "house",
+   "district": "Hillsborough 10",
+   "district_id": "510",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=968"
+  },
+  {
+   "name": "Linda Harriott-Gathright",
+   "chamber": "house",
+   "district": "Hillsborough 10",
+   "district_id": "510",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=720"
+  },
+  {
+   "name": "Martin Jack",
+   "chamber": "house",
+   "district": "Hillsborough 10",
+   "district_id": "510",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=377126"
+  },
+  {
+   "name": "Laura Telerski",
+   "chamber": "house",
+   "district": "Hillsborough 11",
+   "district_id": "511",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9117"
+  },
+  {
+   "name": "Manoj Chourasia",
+   "chamber": "house",
+   "district": "Hillsborough 11",
+   "district_id": "511",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11194"
+  },
+  {
+   "name": "Will Darby",
+   "chamber": "house",
+   "district": "Hillsborough 11",
+   "district_id": "511",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10785"
+  },
+  {
+   "name": "Adam Presa",
+   "chamber": "house",
+   "district": "Hillsborough 12",
+   "district_id": "512",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11346"
+  },
+  {
+   "name": "Bill Boyd",
+   "chamber": "house",
+   "district": "Hillsborough 12",
+   "district_id": "512",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10347"
+  },
+  {
+   "name": "Jeanine Notter",
+   "chamber": "house",
+   "district": "Hillsborough 12",
+   "district_id": "512",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=376991"
+  },
+  {
+   "name": "Julie Miles",
+   "chamber": "house",
+   "district": "Hillsborough 12",
+   "district_id": "512",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11345"
+  },
+  {
+   "name": "Maureen Mooney",
+   "chamber": "house",
+   "district": "Hillsborough 12",
+   "district_id": "512",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=5772"
+  },
+  {
+   "name": "Nancy Murphy",
+   "chamber": "house",
+   "district": "Hillsborough 12",
+   "district_id": "512",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9089"
+  },
+  {
+   "name": "Rosemarie Rung",
+   "chamber": "house",
+   "district": "Hillsborough 12",
+   "district_id": "512",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9090"
+  },
+  {
+   "name": "Wendy Thomas",
+   "chamber": "house",
+   "district": "Hillsborough 12",
+   "district_id": "512",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9093"
+  },
+  {
+   "name": "Andrew Prout",
+   "chamber": "house",
+   "district": "Hillsborough 13",
+   "district_id": "513",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=408359"
+  },
+  {
+   "name": "Cathy Kenny",
+   "chamber": "house",
+   "district": "Hillsborough 13",
+   "district_id": "513",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10640"
+  },
+  {
+   "name": "Dillon Dumont",
+   "chamber": "house",
+   "district": "Hillsborough 13",
+   "district_id": "513",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11348"
+  },
+  {
+   "name": "Jeremy Slottje",
+   "chamber": "house",
+   "district": "Hillsborough 13",
+   "district_id": "513",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11349"
+  },
+  {
+   "name": "Jordan Ulery",
+   "chamber": "house",
+   "district": "Hillsborough 13",
+   "district_id": "513",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=376635"
+  },
+  {
+   "name": "Robert Wherry",
+   "chamber": "house",
+   "district": "Hillsborough 13",
+   "district_id": "513",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10641"
+  },
+  {
+   "name": "Ray Peeples",
+   "chamber": "house",
+   "district": "Hillsborough 14",
+   "district_id": "514",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11350"
+  },
+  {
+   "name": "Rich Lascelles",
+   "chamber": "house",
+   "district": "Hillsborough 14",
+   "district_id": "514",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=408331"
+  },
+  {
+   "name": "Mark McLean",
+   "chamber": "house",
+   "district": "Hillsborough 15",
+   "district_id": "515",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=377251"
+  },
+  {
+   "name": "Mark Proulx",
+   "chamber": "house",
+   "district": "Hillsborough 15",
+   "district_id": "515",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=377007"
+  },
+  {
+   "name": "Dan Bergeron",
+   "chamber": "house",
+   "district": "Hillsborough 16",
+   "district_id": "516",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11203"
+  },
+  {
+   "name": "Larry Gagne",
+   "chamber": "house",
+   "district": "Hillsborough 16",
+   "district_id": "516",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=573"
+  },
+  {
+   "name": "David Preece",
+   "chamber": "house",
+   "district": "Hillsborough 17",
+   "district_id": "517",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=2458"
+  },
+  {
+   "name": "Linda DiSilvestro",
+   "chamber": "house",
+   "district": "Hillsborough 17",
+   "district_id": "517",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=377091"
+  },
+  {
+   "name": "Jessica Grill",
+   "chamber": "house",
+   "district": "Hillsborough 18",
+   "district_id": "518",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10797"
+  },
+  {
+   "name": "Steve Kesselring",
+   "chamber": "house",
+   "district": "Hillsborough 18",
+   "district_id": "518",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11354"
+  },
+  {
+   "name": "Matt Drew",
+   "chamber": "house",
+   "district": "Hillsborough 19",
+   "district_id": "519",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11355"
+  },
+  {
+   "name": "Suzanne Chretien",
+   "chamber": "house",
+   "district": "Hillsborough 19",
+   "district_id": "519",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11204"
+  },
+  {
+   "name": "Brian Labrie",
+   "chamber": "house",
+   "district": "Hillsborough 2",
+   "district_id": "502",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11336"
+  },
+  {
+   "name": "Catherine Rombeau",
+   "chamber": "house",
+   "district": "Hillsborough 2",
+   "district_id": "502",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10407"
+  },
+  {
+   "name": "John Schneller",
+   "chamber": "house",
+   "district": "Hillsborough 2",
+   "district_id": "502",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=4027"
+  },
+  {
+   "name": "Kristin Noble",
+   "chamber": "house",
+   "district": "Hillsborough 2",
+   "district_id": "502",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10626"
+  },
+  {
+   "name": "Linda Gould",
+   "chamber": "house",
+   "district": "Hillsborough 2",
+   "district_id": "502",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=377299"
+  },
+  {
+   "name": "Loren Foxx",
+   "chamber": "house",
+   "district": "Hillsborough 2",
+   "district_id": "502",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10773"
+  },
+  {
+   "name": "Ted Gorski",
+   "chamber": "house",
+   "district": "Hillsborough 2",
+   "district_id": "502",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9898"
+  },
+  {
+   "name": "Alissandra Murray",
+   "chamber": "house",
+   "district": "Hillsborough 20",
+   "district_id": "520",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10799"
+  },
+  {
+   "name": "Pierre DuPont",
+   "chamber": "house",
+   "district": "Hillsborough 20",
+   "district_id": "520",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10644"
+  },
+  {
+   "name": "Christine Seibert",
+   "chamber": "house",
+   "district": "Hillsborough 21",
+   "district_id": "521",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9077"
+  },
+  {
+   "name": "Matt Wilhelm",
+   "chamber": "house",
+   "district": "Hillsborough 21",
+   "district_id": "521",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9134"
+  },
+  {
+   "name": "Nicole Leapley",
+   "chamber": "house",
+   "district": "Hillsborough 22",
+   "district_id": "522",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10800"
+  },
+  {
+   "name": "Patricia Cornell",
+   "chamber": "house",
+   "district": "Hillsborough 22",
+   "district_id": "522",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=377289"
+  },
+  {
+   "name": "Jean Jeudy",
+   "chamber": "house",
+   "district": "Hillsborough 23",
+   "district_id": "523",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=376657"
+  },
+  {
+   "name": "Mary Georges",
+   "chamber": "house",
+   "district": "Hillsborough 23",
+   "district_id": "523",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11206"
+  },
+  {
+   "name": "Chris Herbert",
+   "chamber": "house",
+   "district": "Hillsborough 24",
+   "district_id": "524",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=856"
+  },
+  {
+   "name": "Kathi Paquette",
+   "chamber": "house",
+   "district": "Hillsborough 25",
+   "district_id": "525",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10648"
+  },
+  {
+   "name": "Kathy Staub",
+   "chamber": "house",
+   "district": "Hillsborough 25",
+   "district_id": "525",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10801"
+  },
+  {
+   "name": "Brian Cole",
+   "chamber": "house",
+   "district": "Hillsborough 26",
+   "district_id": "526",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=7267"
+  },
+  {
+   "name": "Patrick Long",
+   "chamber": "house",
+   "district": "Hillsborough 26",
+   "district_id": "526",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11177"
+  },
+  {
+   "name": "Mary Murphy",
+   "chamber": "house",
+   "district": "Hillsborough 27",
+   "district_id": "527",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11360"
+  },
+  {
+   "name": "Keith Erf",
+   "chamber": "house",
+   "district": "Hillsborough 28",
+   "district_id": "528",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9416"
+  },
+  {
+   "name": "Travis Corcoran",
+   "chamber": "house",
+   "district": "Hillsborough 28",
+   "district_id": "528",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10666"
+  },
+  {
+   "name": "Henry Giasson",
+   "chamber": "house",
+   "district": "Hillsborough 29",
+   "district_id": "529",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11363"
+  },
+  {
+   "name": "Joe Alexander",
+   "chamber": "house",
+   "district": "Hillsborough 29",
+   "district_id": "529",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9165"
+  },
+  {
+   "name": "Sherri Reinfurt",
+   "chamber": "house",
+   "district": "Hillsborough 29",
+   "district_id": "529",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11364"
+  },
+  {
+   "name": "Fred Davis",
+   "chamber": "house",
+   "district": "Hillsborough 3",
+   "district_id": "503",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9109"
+  },
+  {
+   "name": "Marc Plamondon",
+   "chamber": "house",
+   "district": "Hillsborough 3",
+   "district_id": "503",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10998"
+  },
+  {
+   "name": "Paige Beauchemin",
+   "chamber": "house",
+   "district": "Hillsborough 3",
+   "district_id": "503",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11100"
+  },
+  {
+   "name": "Jim Creighton",
+   "chamber": "house",
+   "district": "Hillsborough 30",
+   "district_id": "530",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9917"
+  },
+  {
+   "name": "Jim Fedolfi",
+   "chamber": "house",
+   "district": "Hillsborough 30",
+   "district_id": "530",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=408299"
+  },
+  {
+   "name": "Riché Colcombe",
+   "chamber": "house",
+   "district": "Hillsborough 30",
+   "district_id": "530",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10099"
+  },
+  {
+   "name": "Molly Howard",
+   "chamber": "house",
+   "district": "Hillsborough 31",
+   "district_id": "531",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10810"
+  },
+  {
+   "name": "Diane Kelley",
+   "chamber": "house",
+   "district": "Hillsborough 32",
+   "district_id": "532",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9909"
+  },
+  {
+   "name": "Jim Kofalt",
+   "chamber": "house",
+   "district": "Hillsborough 32",
+   "district_id": "532",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9895"
+  },
+  {
+   "name": "Shane Sirois",
+   "chamber": "house",
+   "district": "Hillsborough 32",
+   "district_id": "532",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10653"
+  },
+  {
+   "name": "Jonah Wheeler",
+   "chamber": "house",
+   "district": "Hillsborough 33",
+   "district_id": "533",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10813"
+  },
+  {
+   "name": "Peter Leishman",
+   "chamber": "house",
+   "district": "Hillsborough 33",
+   "district_id": "533",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=376139"
+  },
+  {
+   "name": "Dan LeClerc",
+   "chamber": "house",
+   "district": "Hillsborough 34",
+   "district_id": "534",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10814"
+  },
+  {
+   "name": "Dan Veilleux",
+   "chamber": "house",
+   "district": "Hillsborough 34",
+   "district_id": "534",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9905"
+  },
+  {
+   "name": "Stephanie Grund",
+   "chamber": "house",
+   "district": "Hillsborough 34",
+   "district_id": "534",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11212"
+  },
+  {
+   "name": "Kat McGhee",
+   "chamber": "house",
+   "district": "Hillsborough 35",
+   "district_id": "535",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=6966"
+  },
+  {
+   "name": "Liz Barbour",
+   "chamber": "house",
+   "district": "Hillsborough 35",
+   "district_id": "535",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10659"
+  },
+  {
+   "name": "Diane Pauer",
+   "chamber": "house",
+   "district": "Hillsborough 36",
+   "district_id": "536",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9910"
+  },
+  {
+   "name": "John Suiter",
+   "chamber": "house",
+   "district": "Hillsborough 36",
+   "district_id": "536",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11369"
+  },
+  {
+   "name": "Megan Murray",
+   "chamber": "house",
+   "district": "Hillsborough 37",
+   "district_id": null,
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9095"
+  },
+  {
+   "name": "Kim Rice",
+   "chamber": "house",
+   "district": "Hillsborough 38",
+   "district_id": null,
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=863"
+  },
+  {
+   "name": "Ralph Boehm",
+   "chamber": "house",
+   "district": "Hillsborough 38",
+   "district_id": null,
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=502"
+  },
+  {
+   "name": "Mark Warden",
+   "chamber": "house",
+   "district": "Hillsborough 39",
+   "district_id": null,
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=662"
+  },
+  {
+   "name": "Linda Ryan",
+   "chamber": "house",
+   "district": "Hillsborough 4",
+   "district_id": "504",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10776"
+  },
+  {
+   "name": "Ray Newman",
+   "chamber": "house",
+   "district": "Hillsborough 4",
+   "district_id": "504",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9107"
+  },
+  {
+   "name": "Sue Newman",
+   "chamber": "house",
+   "district": "Hillsborough 4",
+   "district_id": "504",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=408537"
+  },
+  {
+   "name": "Erin Kerwin",
+   "chamber": "house",
+   "district": "Hillsborough 40",
+   "district_id": null,
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11218"
+  },
+  {
+   "name": "Mark MacKenzie",
+   "chamber": "house",
+   "district": "Hillsborough 40",
+   "district_id": null,
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=408516"
+  },
+  {
+   "name": "Trinidad Tellez",
+   "chamber": "house",
+   "district": "Hillsborough 40",
+   "district_id": null,
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10820"
+  },
+  {
+   "name": "Karen Hegner",
+   "chamber": "house",
+   "district": "Hillsborough 41",
+   "district_id": null,
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11221"
+  },
+  {
+   "name": "Lily Foss",
+   "chamber": "house",
+   "district": "Hillsborough 41",
+   "district_id": null,
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11219"
+  },
+  {
+   "name": "Gerry Griffin",
+   "chamber": "house",
+   "district": "Hillsborough 42",
+   "district_id": "542",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=8314"
+  },
+  {
+   "name": "Keith Ammon",
+   "chamber": "house",
+   "district": "Hillsborough 42",
+   "district_id": "542",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=836"
+  },
+  {
+   "name": "Lisa Post",
+   "chamber": "house",
+   "district": "Hillsborough 42",
+   "district_id": "542",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9896"
+  },
+  {
+   "name": "Gary Daniels",
+   "chamber": "house",
+   "district": "Hillsborough 43",
+   "district_id": "543",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=423"
+  },
+  {
+   "name": "Paul Dargie",
+   "chamber": "house",
+   "district": "Hillsborough 43",
+   "district_id": "543",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9097"
+  },
+  {
+   "name": "Peter Petrigno",
+   "chamber": "house",
+   "district": "Hillsborough 43",
+   "district_id": "543",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9099"
+  },
+  {
+   "name": "Vanessa Sheehan",
+   "chamber": "house",
+   "district": "Hillsborough 43",
+   "district_id": "543",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9907"
+  },
+  {
+   "name": "Lisa Mazur",
+   "chamber": "house",
+   "district": "Hillsborough 44",
+   "district_id": null,
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10667"
+  },
+  {
+   "name": "Ross Berry",
+   "chamber": "house",
+   "district": "Hillsborough 44",
+   "district_id": null,
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9919"
+  },
+  {
+   "name": "Jack Flanagan",
+   "chamber": "house",
+   "district": "Hillsborough 45",
+   "district_id": null,
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=623"
+  },
+  {
+   "name": "Dale Swanson",
+   "chamber": "house",
+   "district": "Hillsborough 5",
+   "district_id": "505",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11190"
+  },
+  {
+   "name": "Heather Raymond",
+   "chamber": "house",
+   "district": "Hillsborough 5",
+   "district_id": "505",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10779"
+  },
+  {
+   "name": "Susan Elberger",
+   "chamber": "house",
+   "district": "Hillsborough 5",
+   "district_id": "505",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10778"
+  },
+  {
+   "name": "Carry Spier",
+   "chamber": "house",
+   "district": "Hillsborough 6",
+   "district_id": "506",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10780"
+  },
+  {
+   "name": "Lee Ann Kluger",
+   "chamber": "house",
+   "district": "Hillsborough 6",
+   "district_id": "506",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11191"
+  },
+  {
+   "name": "Alicia Gregg",
+   "chamber": "house",
+   "district": "Hillsborough 7",
+   "district_id": "507",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10781"
+  },
+  {
+   "name": "Catherine Sofikitis",
+   "chamber": "house",
+   "district": "Hillsborough 7",
+   "district_id": "507",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=408546"
+  },
+  {
+   "name": "Lou Juris",
+   "chamber": "house",
+   "district": "Hillsborough 7",
+   "district_id": "507",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10782"
+  },
+  {
+   "name": "Christal Lloyd",
+   "chamber": "house",
+   "district": "Hillsborough 8",
+   "district_id": "508",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10783"
+  },
+  {
+   "name": "Efstathia Booras",
+   "chamber": "house",
+   "district": "Hillsborough 8",
+   "district_id": "508",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=679"
+  },
+  {
+   "name": "Kevin Scully",
+   "chamber": "house",
+   "district": "Hillsborough 8",
+   "district_id": "508",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=8351"
+  },
+  {
+   "name": "Bill Dolan",
+   "chamber": "house",
+   "district": "Hillsborough 9",
+   "district_id": "509",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10784"
+  },
+  {
+   "name": "Sanjeev Manohar",
+   "chamber": "house",
+   "district": "Hillsborough 9",
+   "district_id": "509",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11192"
+  },
+  {
+   "name": "Santosh Salvi",
+   "chamber": "house",
+   "district": "Hillsborough 9",
+   "district_id": "509",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11193"
+  },
+  {
+   "name": "Rick Devoid",
+   "chamber": "house",
+   "district": "Merrimack 1",
+   "district_id": "601",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10669"
+  },
+  {
+   "name": "John Leavitt",
+   "chamber": "house",
+   "district": "Merrimack 10",
+   "district_id": "610",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=8381"
+  },
+  {
+   "name": "Stephen Boyd",
+   "chamber": "house",
+   "district": "Merrimack 10",
+   "district_id": "610",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9929"
+  },
+  {
+   "name": "Thomas Walsh",
+   "chamber": "house",
+   "district": "Merrimack 10",
+   "district_id": "610",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=377187"
+  },
+  {
+   "name": "Yury Polozov",
+   "chamber": "house",
+   "district": "Merrimack 10",
+   "district_id": "610",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10676"
+  },
+  {
+   "name": "Matthew Pitaro",
+   "chamber": "house",
+   "district": "Merrimack 11",
+   "district_id": "611",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9928"
+  },
+  {
+   "name": "Brian Seaworth",
+   "chamber": "house",
+   "district": "Merrimack 12",
+   "district_id": "612",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=377023"
+  },
+  {
+   "name": "Peter Mehegan",
+   "chamber": "house",
+   "district": "Merrimack 12",
+   "district_id": "612",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11382"
+  },
+  {
+   "name": "Clayton Wood",
+   "chamber": "house",
+   "district": "Merrimack 13",
+   "district_id": "613",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10678"
+  },
+  {
+   "name": "Cy Aures",
+   "chamber": "house",
+   "district": "Merrimack 13",
+   "district_id": "613",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10677"
+  },
+  {
+   "name": "Dan McGuire",
+   "chamber": "house",
+   "district": "Merrimack 14",
+   "district_id": "614",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=376984"
+  },
+  {
+   "name": "Tracy Bricchi",
+   "chamber": "house",
+   "district": "Merrimack 15",
+   "district_id": "615",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11235"
+  },
+  {
+   "name": "Connie Lane",
+   "chamber": "house",
+   "district": "Merrimack 16",
+   "district_id": "616",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9156"
+  },
+  {
+   "name": "Beth Richards",
+   "chamber": "house",
+   "district": "Merrimack 17",
+   "district_id": "617",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=408564"
+  },
+  {
+   "name": "Jim MacKay",
+   "chamber": "house",
+   "district": "Merrimack 18",
+   "district_id": "618",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=376028"
+  },
+  {
+   "name": "Mary Jane Wallner",
+   "chamber": "house",
+   "district": "Merrimack 19",
+   "district_id": "619",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=368423"
+  },
+  {
+   "name": "Greg Hill",
+   "chamber": "house",
+   "district": "Merrimack 2",
+   "district_id": "602",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=943"
+  },
+  {
+   "name": "Eric Gallager",
+   "chamber": "house",
+   "district": "Merrimack 20",
+   "district_id": "620",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9926"
+  },
+  {
+   "name": "Timothy Soucy",
+   "chamber": "house",
+   "district": "Merrimack 21",
+   "district_id": "621",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=376869"
+  },
+  {
+   "name": "James Roesener",
+   "chamber": "house",
+   "district": "Merrimack 22",
+   "district_id": "622",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10840"
+  },
+  {
+   "name": "Merryl Gibbs",
+   "chamber": "house",
+   "district": "Merrimack 23",
+   "district_id": "623",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10843"
+  },
+  {
+   "name": "Matthew Hicks",
+   "chamber": "house",
+   "district": "Merrimack 24",
+   "district_id": "624",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10844"
+  },
+  {
+   "name": "James Thibault",
+   "chamber": "house",
+   "district": "Merrimack 25",
+   "district_id": null,
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10980"
+  },
+  {
+   "name": "Alvin See",
+   "chamber": "house",
+   "district": "Merrimack 26",
+   "district_id": null,
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10682"
+  },
+  {
+   "name": "Carol McGuire",
+   "chamber": "house",
+   "district": "Merrimack 27",
+   "district_id": null,
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=376841"
+  },
+  {
+   "name": "Ray Plante",
+   "chamber": "house",
+   "district": "Merrimack 27",
+   "district_id": null,
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10121"
+  },
+  {
+   "name": "Jim Snodgrass",
+   "chamber": "house",
+   "district": "Merrimack 28",
+   "district_id": null,
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11238"
+  },
+  {
+   "name": "Kris Schultz",
+   "chamber": "house",
+   "district": "Merrimack 29",
+   "district_id": null,
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=408808"
+  },
+  {
+   "name": "Bryan Morse",
+   "chamber": "house",
+   "district": "Merrimack 3",
+   "district_id": "603",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11378"
+  },
+  {
+   "name": "Ernesto Gonzalez",
+   "chamber": "house",
+   "district": "Merrimack 3",
+   "district_id": "603",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11377"
+  },
+  {
+   "name": "Gary Woods",
+   "chamber": "house",
+   "district": "Merrimack 30",
+   "district_id": null,
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9167"
+  },
+  {
+   "name": "Jose Cambrils",
+   "chamber": "house",
+   "district": "Merrimack 4",
+   "district_id": "604",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9925"
+  },
+  {
+   "name": "Mike Moffett",
+   "chamber": "house",
+   "district": "Merrimack 4",
+   "district_id": "604",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=7144"
+  },
+  {
+   "name": "Deborah Aylward",
+   "chamber": "house",
+   "district": "Merrimack 5",
+   "district_id": "605",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10670"
+  },
+  {
+   "name": "Louise Andrus",
+   "chamber": "house",
+   "district": "Merrimack 5",
+   "district_id": "605",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9920"
+  },
+  {
+   "name": "Tom Schamberg",
+   "chamber": "house",
+   "district": "Merrimack 6",
+   "district_id": "606",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=771"
+  },
+  {
+   "name": "Greg Sargent",
+   "chamber": "house",
+   "district": "Merrimack 7",
+   "district_id": "607",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10832"
+  },
+  {
+   "name": "Karen Ebel",
+   "chamber": "house",
+   "district": "Merrimack 7",
+   "district_id": "607",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=377093"
+  },
+  {
+   "name": "Eileen Kelly",
+   "chamber": "house",
+   "district": "Merrimack 8",
+   "district_id": "608",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9441"
+  },
+  {
+   "name": "Stephanie Payeur",
+   "chamber": "house",
+   "district": "Merrimack 8",
+   "district_id": "608",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10834"
+  },
+  {
+   "name": "Tony Caplan",
+   "chamber": "house",
+   "district": "Merrimack 8",
+   "district_id": "608",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9923"
+  },
+  {
+   "name": "David Luneau",
+   "chamber": "house",
+   "district": "Merrimack 9",
+   "district_id": "609",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=377307"
+  },
+  {
+   "name": "Eleana Colby",
+   "chamber": "house",
+   "district": "Merrimack 9",
+   "district_id": "609",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11230"
+  },
+  {
+   "name": "James Newsom",
+   "chamber": "house",
+   "district": "Merrimack 9",
+   "district_id": "609",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11232"
+  },
+  {
+   "name": "Muriel Hall",
+   "chamber": "house",
+   "district": "Merrimack 9",
+   "district_id": "609",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10352"
+  },
+  {
+   "name": "Jim Guzofski",
+   "chamber": "house",
+   "district": "Rockingham 1",
+   "district_id": "701",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11393"
+  },
+  {
+   "name": "Paul Tudor",
+   "chamber": "house",
+   "district": "Rockingham 1",
+   "district_id": "701",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9930"
+  },
+  {
+   "name": "Scott Bryer",
+   "chamber": "house",
+   "district": "Rockingham 1",
+   "district_id": "701",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11392"
+  },
+  {
+   "name": "Ellen Read",
+   "chamber": "house",
+   "district": "Rockingham 10",
+   "district_id": "710",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=408613"
+  },
+  {
+   "name": "Michael Cahill",
+   "chamber": "house",
+   "district": "Rockingham 10",
+   "district_id": "710",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=377079"
+  },
+  {
+   "name": "Toni Weinstein",
+   "chamber": "house",
+   "district": "Rockingham 10",
+   "district_id": "710",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11252"
+  },
+  {
+   "name": "Gaby Grossman",
+   "chamber": "house",
+   "district": "Rockingham 11",
+   "district_id": "711",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9218"
+  },
+  {
+   "name": "Julie Gilman",
+   "chamber": "house",
+   "district": "Rockingham 11",
+   "district_id": "711",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=408615"
+  },
+  {
+   "name": "Mark Paige",
+   "chamber": "house",
+   "district": "Rockingham 11",
+   "district_id": "711",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9942"
+  },
+  {
+   "name": "Allison Knab",
+   "chamber": "house",
+   "district": "Rockingham 12",
+   "district_id": "712",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10856"
+  },
+  {
+   "name": "Zoe Manos",
+   "chamber": "house",
+   "district": "Rockingham 12",
+   "district_id": "712",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10857"
+  },
+  {
+   "name": "Charlie Foote",
+   "chamber": "house",
+   "district": "Rockingham 13",
+   "district_id": "713",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10691"
+  },
+  {
+   "name": "David Love",
+   "chamber": "house",
+   "district": "Rockingham 13",
+   "district_id": "713",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=8407"
+  },
+  {
+   "name": "David Milz",
+   "chamber": "house",
+   "district": "Rockingham 13",
+   "district_id": "713",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=377147"
+  },
+  {
+   "name": "Erica Layon",
+   "chamber": "house",
+   "district": "Rockingham 13",
+   "district_id": "713",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9935"
+  },
+  {
+   "name": "Jodi Nelson",
+   "chamber": "house",
+   "district": "Rockingham 13",
+   "district_id": "713",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10440"
+  },
+  {
+   "name": "John Potucek",
+   "chamber": "house",
+   "district": "Rockingham 13",
+   "district_id": "713",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=377257"
+  },
+  {
+   "name": "Katherine Prudhomme-O'Brien",
+   "chamber": "house",
+   "district": "Rockingham 13",
+   "district_id": "713",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=377258"
+  },
+  {
+   "name": "Phyllis Katsakiores",
+   "chamber": "house",
+   "district": "Rockingham 13",
+   "district_id": "713",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=332247"
+  },
+  {
+   "name": "Richard Tripp",
+   "chamber": "house",
+   "district": "Rockingham 13",
+   "district_id": "713",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=8408"
+  },
+  {
+   "name": "Steve Pearson",
+   "chamber": "house",
+   "district": "Rockingham 13",
+   "district_id": "713",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9269"
+  },
+  {
+   "name": "Ken Weyler",
+   "chamber": "house",
+   "district": "Rockingham 14",
+   "district_id": "714",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=374470"
+  },
+  {
+   "name": "Pam Brown",
+   "chamber": "house",
+   "district": "Rockingham 14",
+   "district_id": "714",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11407"
+  },
+  {
+   "name": "Joe Guthrie",
+   "chamber": "house",
+   "district": "Rockingham 15",
+   "district_id": "715",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=376127"
+  },
+  {
+   "name": "Lilli Walsh",
+   "chamber": "house",
+   "district": "Rockingham 15",
+   "district_id": "715",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10692"
+  },
+  {
+   "name": "David Lundgren",
+   "chamber": "house",
+   "district": "Rockingham 16",
+   "district_id": "716",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=376972"
+  },
+  {
+   "name": "Doug Thomas",
+   "chamber": "house",
+   "district": "Rockingham 16",
+   "district_id": "716",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=377267"
+  },
+  {
+   "name": "Kristine Perez",
+   "chamber": "house",
+   "district": "Rockingham 16",
+   "district_id": "716",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10694"
+  },
+  {
+   "name": "Ron Dunn",
+   "chamber": "house",
+   "district": "Rockingham 16",
+   "district_id": "716",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10693"
+  },
+  {
+   "name": "Sherm Packard",
+   "chamber": "house",
+   "district": "Rockingham 16",
+   "district_id": "716",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=375453"
+  },
+  {
+   "name": "Tom Dolan",
+   "chamber": "house",
+   "district": "Rockingham 16",
+   "district_id": "716",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9268"
+  },
+  {
+   "name": "Wayne MacDonald",
+   "chamber": "house",
+   "district": "Rockingham 16",
+   "district_id": "716",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9951"
+  },
+  {
+   "name": "Bob Lynn",
+   "chamber": "house",
+   "district": "Rockingham 17",
+   "district_id": "717",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9937"
+  },
+  {
+   "name": "Charles McMahon",
+   "chamber": "house",
+   "district": "Rockingham 17",
+   "district_id": "717",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=376498"
+  },
+  {
+   "name": "Daniel Popovici-Muller",
+   "chamber": "house",
+   "district": "Rockingham 17",
+   "district_id": "717",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10697"
+  },
+  {
+   "name": "Katelyn Kuttab",
+   "chamber": "house",
+   "district": "Rockingham 17",
+   "district_id": "717",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10695"
+  },
+  {
+   "name": "Debra DeSimone",
+   "chamber": "house",
+   "district": "Rockingham 18",
+   "district_id": "718",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=376807"
+  },
+  {
+   "name": "Jay Markell",
+   "chamber": "house",
+   "district": "Rockingham 18",
+   "district_id": "718",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11413"
+  },
+  {
+   "name": "Susan Porcelli",
+   "chamber": "house",
+   "district": "Rockingham 19",
+   "district_id": "719",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10700"
+  },
+  {
+   "name": "Jason Osborne",
+   "chamber": "house",
+   "district": "Rockingham 2",
+   "district_id": "702",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=901"
+  },
+  {
+   "name": "Jim Spillane",
+   "chamber": "house",
+   "district": "Rockingham 2",
+   "district_id": "702",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=377264"
+  },
+  {
+   "name": "Kevin Verville",
+   "chamber": "house",
+   "district": "Rockingham 2",
+   "district_id": "702",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=408388"
+  },
+  {
+   "name": "Bob Harb",
+   "chamber": "house",
+   "district": "Rockingham 20",
+   "district_id": "720",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9293"
+  },
+  {
+   "name": "Charlie Melvin",
+   "chamber": "house",
+   "district": "Rockingham 20",
+   "district_id": "720",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=8419"
+  },
+  {
+   "name": "Jim Summers",
+   "chamber": "house",
+   "district": "Rockingham 20",
+   "district_id": "720",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9294"
+  },
+  {
+   "name": "Jennifer Mandelbaum",
+   "chamber": "house",
+   "district": "Rockingham 21",
+   "district_id": "721",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11135"
+  },
+  {
+   "name": "Jim Maggiore",
+   "chamber": "house",
+   "district": "Rockingham 23",
+   "district_id": "723",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9224"
+  },
+  {
+   "name": "Dennis Malloy",
+   "chamber": "house",
+   "district": "Rockingham 24",
+   "district_id": "724",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=377137"
+  },
+  {
+   "name": "Dennis Mannion",
+   "chamber": "house",
+   "district": "Rockingham 25",
+   "district_id": "725",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10705"
+  },
+  {
+   "name": "Joe Sweeney",
+   "chamber": "house",
+   "district": "Rockingham 25",
+   "district_id": "725",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=779"
+  },
+  {
+   "name": "John Janigian",
+   "chamber": "house",
+   "district": "Rockingham 25",
+   "district_id": "725",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=408412"
+  },
+  {
+   "name": "John Sytek",
+   "chamber": "house",
+   "district": "Rockingham 25",
+   "district_id": "725",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=375692"
+  },
+  {
+   "name": "Lorie Ball",
+   "chamber": "house",
+   "district": "Rockingham 25",
+   "district_id": "725",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10702"
+  },
+  {
+   "name": "Sue Vandecasteele",
+   "chamber": "house",
+   "district": "Rockingham 25",
+   "district_id": "725",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9938"
+  },
+  {
+   "name": "Tanya Donnelly",
+   "chamber": "house",
+   "district": "Rockingham 25",
+   "district_id": "725",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10704"
+  },
+  {
+   "name": "Valerie McDonnell",
+   "chamber": "house",
+   "district": "Rockingham 25",
+   "district_id": "725",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10706"
+  },
+  {
+   "name": "Buzz Scherr",
+   "chamber": "house",
+   "district": "Rockingham 26",
+   "district_id": "726",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11267"
+  },
+  {
+   "name": "Gerry Ward",
+   "chamber": "house",
+   "district": "Rockingham 27",
+   "district_id": "727",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=377188"
+  },
+  {
+   "name": "Carrie Sorensen",
+   "chamber": "house",
+   "district": "Rockingham 28",
+   "district_id": "728",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11268"
+  },
+  {
+   "name": "Chris Muns",
+   "chamber": "house",
+   "district": "Rockingham 29",
+   "district_id": "729",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=755"
+  },
+  {
+   "name": "Erica de Vries",
+   "chamber": "house",
+   "district": "Rockingham 29",
+   "district_id": "729",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10887"
+  },
+  {
+   "name": "Michael Edgar",
+   "chamber": "house",
+   "district": "Rockingham 29",
+   "district_id": "729",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=377778"
+  },
+  {
+   "name": "Nicholas Bridle",
+   "chamber": "house",
+   "district": "Rockingham 29",
+   "district_id": "729",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11419"
+  },
+  {
+   "name": "Mary Ford",
+   "chamber": "house",
+   "district": "Rockingham 3",
+   "district_id": "703",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11394"
+  },
+  {
+   "name": "Aboul Khan",
+   "chamber": "house",
+   "district": "Rockingham 30",
+   "district_id": "730",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=736"
+  },
+  {
+   "name": "Matt Sabourin dit Choinière",
+   "chamber": "house",
+   "district": "Rockingham 30",
+   "district_id": "730",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11420"
+  },
+  {
+   "name": "Jess Edwards",
+   "chamber": "house",
+   "district": "Rockingham 31",
+   "district_id": null,
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=408392"
+  },
+  {
+   "name": "Terry Roy",
+   "chamber": "house",
+   "district": "Rockingham 31",
+   "district_id": null,
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=408925"
+  },
+  {
+   "name": "Melissa Litchfield",
+   "chamber": "house",
+   "district": "Rockingham 32",
+   "district_id": null,
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9940"
+  },
+  {
+   "name": "Alexis Simpson",
+   "chamber": "house",
+   "district": "Rockingham 33",
+   "district_id": null,
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=904"
+  },
+  {
+   "name": "Mark Pearson",
+   "chamber": "house",
+   "district": "Rockingham 34",
+   "district_id": null,
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=408749"
+  },
+  {
+   "name": "Julius Soti",
+   "chamber": "house",
+   "district": "Rockingham 35",
+   "district_id": null,
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9936"
+  },
+  {
+   "name": "J.D. Bernardy",
+   "chamber": "house",
+   "district": "Rockingham 36",
+   "district_id": null,
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9941"
+  },
+  {
+   "name": "David Meuse",
+   "chamber": "house",
+   "district": "Rockingham 37",
+   "district_id": null,
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9226"
+  },
+  {
+   "name": "Peggy Balboni",
+   "chamber": "house",
+   "district": "Rockingham 38",
+   "district_id": null,
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10885"
+  },
+  {
+   "name": "Ned Raynolds",
+   "chamber": "house",
+   "district": "Rockingham 39",
+   "district_id": null,
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10886"
+  },
+  {
+   "name": "Brian Nadeau",
+   "chamber": "house",
+   "district": "Rockingham 4",
+   "district_id": "704",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11396"
+  },
+  {
+   "name": "Cindy Bennett",
+   "chamber": "house",
+   "district": "Rockingham 4",
+   "district_id": "704",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11395"
+  },
+  {
+   "name": "Mike Drago",
+   "chamber": "house",
+   "district": "Rockingham 4",
+   "district_id": "704",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10686"
+  },
+  {
+   "name": "Linda McGrath",
+   "chamber": "house",
+   "district": "Rockingham 40",
+   "district_id": null,
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11421"
+  },
+  {
+   "name": "Mark Vallone",
+   "chamber": "house",
+   "district": "Rockingham 5",
+   "district_id": "705",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9210"
+  },
+  {
+   "name": "Eric Turer",
+   "chamber": "house",
+   "district": "Rockingham 6",
+   "district_id": "706",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9999"
+  },
+  {
+   "name": "Larry Miner",
+   "chamber": "house",
+   "district": "Rockingham 7",
+   "district_id": "707",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11399"
+  },
+  {
+   "name": "Sayra DeVito",
+   "chamber": "house",
+   "district": "Rockingham 8",
+   "district_id": "708",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11401"
+  },
+  {
+   "name": "Donald Selby",
+   "chamber": "house",
+   "district": "Rockingham 9",
+   "district_id": "709",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11402"
+  },
+  {
+   "name": "Vicki Wilson",
+   "chamber": "house",
+   "district": "Rockingham 9",
+   "district_id": "709",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11403"
+  },
+  {
+   "name": "Robley Hall",
+   "chamber": "house",
+   "district": "Strafford 1",
+   "district_id": "801",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11423"
+  },
+  {
+   "name": "Sue DeLemus",
+   "chamber": "house",
+   "district": "Strafford 1",
+   "district_id": "801",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=947"
+  },
+  {
+   "name": "Loren Selig",
+   "chamber": "house",
+   "district": "Strafford 10",
+   "district_id": "810",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10896"
+  },
+  {
+   "name": "Marjorie Smith",
+   "chamber": "house",
+   "district": "Strafford 10",
+   "district_id": "810",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=376166"
+  },
+  {
+   "name": "Timothy Horrigan",
+   "chamber": "house",
+   "district": "Strafford 10",
+   "district_id": "810",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=376826"
+  },
+  {
+   "name": "Wayne Burton",
+   "chamber": "house",
+   "district": "Strafford 10",
+   "district_id": "810",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=974"
+  },
+  {
+   "name": "Erik Johnson",
+   "chamber": "house",
+   "district": "Strafford 11",
+   "district_id": "811",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11134"
+  },
+  {
+   "name": "Janet Wall",
+   "chamber": "house",
+   "district": "Strafford 11",
+   "district_id": "811",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=372557"
+  },
+  {
+   "name": "Tom Southworth",
+   "chamber": "house",
+   "district": "Strafford 11",
+   "district_id": "811",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=377316"
+  },
+  {
+   "name": "Billie Butler",
+   "chamber": "house",
+   "district": "Strafford 12",
+   "district_id": "812",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11524"
+  },
+  {
+   "name": "John Stone",
+   "chamber": "house",
+   "district": "Strafford 12",
+   "district_id": "812",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11284"
+  },
+  {
+   "name": "Myles England",
+   "chamber": "house",
+   "district": "Strafford 12",
+   "district_id": "812",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11281"
+  },
+  {
+   "name": "Wayne Pearson",
+   "chamber": "house",
+   "district": "Strafford 12",
+   "district_id": "812",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11283"
+  },
+  {
+   "name": "Peter Bixby",
+   "chamber": "house",
+   "district": "Strafford 13",
+   "district_id": "813",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=377070"
+  },
+  {
+   "name": "Peter Schmidt",
+   "chamber": "house",
+   "district": "Strafford 14",
+   "district_id": "814",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=376521"
+  },
+  {
+   "name": "Alice Wade",
+   "chamber": "house",
+   "district": "Strafford 15",
+   "district_id": "815",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11286"
+  },
+  {
+   "name": "Gary Gilmore",
+   "chamber": "house",
+   "district": "Strafford 16",
+   "district_id": "816",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=4998"
+  },
+  {
+   "name": "Jessica LaMontagne",
+   "chamber": "house",
+   "district": "Strafford 17",
+   "district_id": "817",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10900"
+  },
+  {
+   "name": "Mike Harrington",
+   "chamber": "house",
+   "district": "Strafford 18",
+   "district_id": null,
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=5122"
+  },
+  {
+   "name": "David Walker",
+   "chamber": "house",
+   "district": "Strafford 19",
+   "district_id": null,
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10716"
+  },
+  {
+   "name": "John Larochelle",
+   "chamber": "house",
+   "district": "Strafford 19",
+   "district_id": null,
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11288"
+  },
+  {
+   "name": "Kelley Potenza",
+   "chamber": "house",
+   "district": "Strafford 19",
+   "district_id": null,
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10726"
+  },
+  {
+   "name": "Claudine Burnham",
+   "chamber": "house",
+   "district": "Strafford 2",
+   "district_id": "802",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10713"
+  },
+  {
+   "name": "Glenn Bailey",
+   "chamber": "house",
+   "district": "Strafford 2",
+   "district_id": "802",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9946"
+  },
+  {
+   "name": "Michael Granger",
+   "chamber": "house",
+   "district": "Strafford 2",
+   "district_id": "802",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10714"
+  },
+  {
+   "name": "Allan Howland",
+   "chamber": "house",
+   "district": "Strafford 20",
+   "district_id": null,
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10903"
+  },
+  {
+   "name": "Geoff Smith",
+   "chamber": "house",
+   "district": "Strafford 21",
+   "district_id": null,
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10905"
+  },
+  {
+   "name": "Luz Bay",
+   "chamber": "house",
+   "district": "Strafford 21",
+   "district_id": null,
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10904"
+  },
+  {
+   "name": "Seth Miller",
+   "chamber": "house",
+   "district": "Strafford 21",
+   "district_id": null,
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11291"
+  },
+  {
+   "name": "Susan DeRoy",
+   "chamber": "house",
+   "district": "Strafford 3",
+   "district_id": "803",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11424"
+  },
+  {
+   "name": "Cassandra Levesque",
+   "chamber": "house",
+   "district": "Strafford 4",
+   "district_id": "804",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9425"
+  },
+  {
+   "name": "Heath Howard",
+   "chamber": "house",
+   "district": "Strafford 4",
+   "district_id": "804",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10004"
+  },
+  {
+   "name": "Len Turcotte",
+   "chamber": "house",
+   "district": "Strafford 4",
+   "district_id": "804",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=920"
+  },
+  {
+   "name": "Thomas Kaczynski",
+   "chamber": "house",
+   "district": "Strafford 5",
+   "district_id": "805",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=915"
+  },
+  {
+   "name": "Denise DeDe-Poulin",
+   "chamber": "house",
+   "district": "Strafford 6",
+   "district_id": "806",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11425"
+  },
+  {
+   "name": "Aidan Ankarberg",
+   "chamber": "house",
+   "district": "Strafford 7",
+   "district_id": "807",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9947"
+  },
+  {
+   "name": "Sam Farrington",
+   "chamber": "house",
+   "district": "Strafford 8",
+   "district_id": "808",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11426"
+  },
+  {
+   "name": "Amy Malone",
+   "chamber": "house",
+   "district": "Strafford 9",
+   "district_id": "809",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11278"
+  },
+  {
+   "name": "Brian Sullivan",
+   "chamber": "house",
+   "district": "Sullivan 1",
+   "district_id": "901",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=408813"
+  },
+  {
+   "name": "Bill Palmer",
+   "chamber": "house",
+   "district": "Sullivan 2",
+   "district_id": "902",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10906"
+  },
+  {
+   "name": "Skip Rollins",
+   "chamber": "house",
+   "district": "Sullivan 3",
+   "district_id": "903",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=377163"
+  },
+  {
+   "name": "Steven Smith",
+   "chamber": "house",
+   "district": "Sullivan 3",
+   "district_id": "903",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=377031"
+  },
+  {
+   "name": "Terry Spilsbury",
+   "chamber": "house",
+   "district": "Sullivan 3",
+   "district_id": "903",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9950"
+  },
+  {
+   "name": "Judy Aron",
+   "chamber": "house",
+   "district": "Sullivan 4",
+   "district_id": "904",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9429"
+  },
+  {
+   "name": "George Grant",
+   "chamber": "house",
+   "district": "Sullivan 5",
+   "district_id": "905",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10729"
+  },
+  {
+   "name": "Dale Girard",
+   "chamber": "house",
+   "district": "Sullivan 6",
+   "district_id": "906",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11293"
+  },
+  {
+   "name": "John Cloutier",
+   "chamber": "house",
+   "district": "Sullivan 6",
+   "district_id": "906",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?member=375829"
+  },
+  {
+   "name": "Wayne Hemingway",
+   "chamber": "house",
+   "district": "Sullivan 6",
+   "district_id": "906",
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11439"
+  },
+  {
+   "name": "Margaret Drye",
+   "chamber": "house",
+   "district": "Sullivan 7",
+   "district_id": null,
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=9284"
+  },
+  {
+   "name": "Hope Damon",
+   "chamber": "house",
+   "district": "Sullivan 8",
+   "district_id": null,
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=10910"
+  },
+  {
+   "name": "Michael Aron",
+   "chamber": "house",
+   "district": "Sullivan 8",
+   "district_id": null,
+   "official_page": "https://gc.nh.gov/house/members/member.aspx?pid=11442"
+  },
+  {
+   "name": "David Rochefort",
+   "chamber": "senate",
+   "district": "1",
+   "district_id": "001",
+   "official_page": "https://gc.nh.gov/senate/members/webpages/district01.aspx"
+  },
+  {
+   "name": "Tim Lang",
+   "chamber": "senate",
+   "district": "2",
+   "district_id": "002",
+   "official_page": "https://gc.nh.gov/senate/members/webpages/district02.aspx"
+  },
+  {
+   "name": "Mark McConkey",
+   "chamber": "senate",
+   "district": "3",
+   "district_id": "003",
+   "official_page": "https://gc.nh.gov/senate/members/webpages/district03.aspx"
+  },
+  {
+   "name": "David Watters",
+   "chamber": "senate",
+   "district": "4",
+   "district_id": "004",
+   "official_page": "https://gc.nh.gov/Senate/members/webpages/district04.aspx"
+  },
+  {
+   "name": "Sue Prentiss",
+   "chamber": "senate",
+   "district": "5",
+   "district_id": "005",
+   "official_page": "https://gc.nh.gov/Senate/members/webpages/district05.aspx"
+  },
+  {
+   "name": "James Gray",
+   "chamber": "senate",
+   "district": "6",
+   "district_id": "006",
+   "official_page": "https://gc.nh.gov/Senate/members/webpages/district06.aspx"
+  },
+  {
+   "name": "Dan Innis",
+   "chamber": "senate",
+   "district": "7",
+   "district_id": "007",
+   "official_page": "https://gc.nh.gov/senate/members/webpages/district07.aspx"
+  },
+  {
+   "name": "Ruth Ward",
+   "chamber": "senate",
+   "district": "8",
+   "district_id": "008",
+   "official_page": "https://gc.nh.gov/Senate/members/webpages/district08.aspx"
+  },
+  {
+   "name": "Denise Ricciardi",
+   "chamber": "senate",
+   "district": "9",
+   "district_id": "009",
+   "official_page": "https://gc.nh.gov/Senate/members/webpages/district09.aspx"
+  },
+  {
+   "name": "Donovan Fenton",
+   "chamber": "senate",
+   "district": "10",
+   "district_id": "010",
+   "official_page": "https://gc.nh.gov/senate/members/webpages/district10.aspx"
+  },
+  {
+   "name": "Tim McGough",
+   "chamber": "senate",
+   "district": "11",
+   "district_id": "011",
+   "official_page": "https://gc.nh.gov/senate/members/webpages/district11.aspx"
+  },
+  {
+   "name": "Kevin Avard",
+   "chamber": "senate",
+   "district": "12",
+   "district_id": "012",
+   "official_page": "https://gc.nh.gov/Senate/members/webpages/district12.aspx"
+  },
+  {
+   "name": "Cindy Rosenwald",
+   "chamber": "senate",
+   "district": "13",
+   "district_id": "013",
+   "official_page": "https://gc.nh.gov/senate/members/webpages/district13.aspx"
+  },
+  {
+   "name": "Sharon Carson",
+   "chamber": "senate",
+   "district": "14",
+   "district_id": "014",
+   "official_page": "https://gc.nh.gov/Senate/members/webpages/district14.aspx"
+  },
+  {
+   "name": "Tara Reardon",
+   "chamber": "senate",
+   "district": "15",
+   "district_id": "015",
+   "official_page": "https://gc.nh.gov/senate/members/webpages/district15.aspx"
+  },
+  {
+   "name": "Keith Murphy",
+   "chamber": "senate",
+   "district": "16",
+   "district_id": "016",
+   "official_page": "https://gc.nh.gov/senate/members/webpages/district16.aspx"
+  },
+  {
+   "name": "Howard Pearl",
+   "chamber": "senate",
+   "district": "17",
+   "district_id": "017",
+   "official_page": "https://gc.nh.gov/senate/members/webpages/district17.aspx"
+  },
+  {
+   "name": "Victoria Sullivan",
+   "chamber": "senate",
+   "district": "18",
+   "district_id": "018",
+   "official_page": "https://gc.nh.gov/senate/members/webpages/district18.aspx"
+  },
+  {
+   "name": "Regina Birdsell",
+   "chamber": "senate",
+   "district": "19",
+   "district_id": "019",
+   "official_page": "https://gc.nh.gov/senate/members/webpages/district19.aspx"
+  },
+  {
+   "name": "Pat Long",
+   "chamber": "senate",
+   "district": "20",
+   "district_id": "020",
+   "official_page": "https://gc.nh.gov/senate/members/webpages/district20.aspx"
+  },
+  {
+   "name": "Rebecca Perkins Kwoka",
+   "chamber": "senate",
+   "district": "21",
+   "district_id": "021",
+   "official_page": "https://gc.nh.gov/Senate/members/webpages/district21.aspx"
+  },
+  {
+   "name": "Daryl Abbas",
+   "chamber": "senate",
+   "district": "22",
+   "district_id": "022",
+   "official_page": "https://gc.nh.gov/senate/members/webpages/district22.aspx"
+  },
+  {
+   "name": "Bill Gannon",
+   "chamber": "senate",
+   "district": "23",
+   "district_id": "023",
+   "official_page": "https://gc.nh.gov/Senate/members/webpages/district23.aspx"
+  },
+  {
+   "name": "Debra Altschiller",
+   "chamber": "senate",
+   "district": "24",
+   "district_id": "024",
+   "official_page": "https://gc.nh.gov/senate/members/webpages/district24.aspx"
+  }
+ ]
+}

@@ -60,11 +60,11 @@ ABBR = {"01": "AL", "02": "AK", "04": "AZ", "05": "AR", "06": "CA", "08": "CO", 
 # The six P1 lever flags of cli/run.ts and their variants (model/src: COMMERCIAL_VARIANTS, LOT_SIZE_CAP_VARIANTS,
 # APPROVAL_CLOCK_VARIANTS, SINGLE_STAIR_VARIANTS, MANUFACTURED_VARIANTS, OFFICE_CONVERSION_VARIANTS); first = primary.
 LEVERS = {
-    "commercial_by_right_scenario": ("--commercial-by-right", ["tx", "fl", "sb6"]),
-    "lot_size_cap_scenario": ("--lot-size-cap", ["tx_sb15", "me_ld1829", "ks_sb418", "id_s1352"]),
+    "commercial_by_right_scenario": ("--commercial-by-right", ["fl", "sb6"]),  # D-444: tx withdrawn
+    "lot_size_cap_scenario": ("--lot-size-cap", ["me_ld1829", "ks_sb418"]),  # D-444: tx_sb15, id_s1352 withdrawn
     "approval_clock_scenario": ("--approval-clock", ["wy_hb2", "az_sb1353", "ks_sb418", "ga_sb447", "pa_sb1346"]),
-    "single_stair_scenario": ("--single-stair", ["mt_sb213", "nh_sb282", "co_hb1273", "tn_sb2834", "tx_sb2835", "id_h706"]),
-    "manufactured_housing_scenario": ("--manufactured", ["road301", "va_hb655", "id_h800", "ut_sb168"]),
+    "single_stair_scenario": ("--single-stair", ["mt_sb213", "nh_sb282", "co_hb1273", "tn_sb2834"]),  # D-444: tx_sb2835, id_h706 withdrawn
+    "manufactured_housing_scenario": ("--manufactured", ["road301", "va_hb655", "ut_sb168"]),  # D-444: id_h800 withdrawn
     "office_conversion_scenario": ("--office-conversion", ["market", "cap_pdcp", "budget_pdcp", "full_gap"]),
 }
 CYCLES = max(len(v) for _, v in LEVERS.values())

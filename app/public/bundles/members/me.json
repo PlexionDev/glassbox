@@ -1,0 +1,1325 @@
+{
+ "schema_version": 1,
+ "state": "ME",
+ "as_of": "2026-11-26",
+ "source": "Open States people repository (CC0 1.0), github.com/openstates/people",
+ "fields": "name, chamber, district; our district id where a district bundle exists; the member's page on an official site",
+ "members": [
+  {
+   "name": "Lucien Daigle",
+   "chamber": "house",
+   "district": "1",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/memberprofiles/Details/3106"
+  },
+  {
+   "name": "Roger Albert",
+   "chamber": "house",
+   "district": "2",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1454"
+  },
+  {
+   "name": "Mark Babin",
+   "chamber": "house",
+   "district": "3",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1455"
+  },
+  {
+   "name": "Timmy Guerrette",
+   "chamber": "house",
+   "district": "4",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1456"
+  },
+  {
+   "name": "Joseph Underwood",
+   "chamber": "house",
+   "district": "5",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1444"
+  },
+  {
+   "name": "Donald Ardell",
+   "chamber": "house",
+   "district": "6",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1457"
+  },
+  {
+   "name": "Gregg Swallow",
+   "chamber": "house",
+   "district": "7",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1381"
+  },
+  {
+   "name": "Tracy Quint",
+   "chamber": "house",
+   "district": "8",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1443"
+  },
+  {
+   "name": "Artie Mingo",
+   "chamber": "house",
+   "district": "9",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/3107"
+  },
+  {
+   "name": "Will Tuell",
+   "chamber": "house",
+   "district": "10",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/49"
+  },
+  {
+   "name": "Tiffany Strout",
+   "chamber": "house",
+   "district": "11",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1459"
+  },
+  {
+   "name": "Billy Bob Faulkingham",
+   "chamber": "house",
+   "district": "12",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1379"
+  },
+  {
+   "name": "Russ White",
+   "chamber": "house",
+   "district": "13",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/3108"
+  },
+  {
+   "name": "Gary Friedmann",
+   "chamber": "house",
+   "district": "14",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/3109"
+  },
+  {
+   "name": "Holly Eaton",
+   "chamber": "house",
+   "district": "15",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1461"
+  },
+  {
+   "name": "Nina Milliken",
+   "chamber": "house",
+   "district": "16",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1462"
+  },
+  {
+   "name": "Steve Bishop",
+   "chamber": "house",
+   "district": "17",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/memberprofiles/Details/3110"
+  },
+  {
+   "name": "Mathew McIntyre",
+   "chamber": "house",
+   "district": "18",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/3111"
+  },
+  {
+   "name": "Dick Campbell",
+   "chamber": "house",
+   "district": "19",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/21"
+  },
+  {
+   "name": "Dani O'Halloran",
+   "chamber": "house",
+   "district": "20",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/3112"
+  },
+  {
+   "name": "Ambureen Rana",
+   "chamber": "house",
+   "district": "21",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1464"
+  },
+  {
+   "name": "Laura Supica",
+   "chamber": "house",
+   "district": "22",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1438"
+  },
+  {
+   "name": "Amy Roeder",
+   "chamber": "house",
+   "district": "23",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1437"
+  },
+  {
+   "name": "Sean Faircloth",
+   "chamber": "house",
+   "district": "24",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/430"
+  },
+  {
+   "name": "Laurie Osher",
+   "chamber": "house",
+   "district": "25",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1436"
+  },
+  {
+   "name": "Jim Dill",
+   "chamber": "house",
+   "district": "26",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/253"
+  },
+  {
+   "name": "Gary Drinkwater",
+   "chamber": "house",
+   "district": "27",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1376"
+  },
+  {
+   "name": "Irene Gifford",
+   "chamber": "house",
+   "district": "28",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1465"
+  },
+  {
+   "name": "Nancy Theriault",
+   "chamber": "house",
+   "district": "29",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/MemberProfiles/Details/3142"
+  },
+  {
+   "name": "Jim White",
+   "chamber": "house",
+   "district": "30",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1466"
+  },
+  {
+   "name": "Chad Perkins",
+   "chamber": "house",
+   "district": "31",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1467"
+  },
+  {
+   "name": "Steven Foster",
+   "chamber": "house",
+   "district": "32",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1370"
+  },
+  {
+   "name": "Ken Fredette",
+   "chamber": "house",
+   "district": "33",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/65"
+  },
+  {
+   "name": "Abigail Griffin",
+   "chamber": "house",
+   "district": "34",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1369"
+  },
+  {
+   "name": "Jim Thorne",
+   "chamber": "house",
+   "district": "35",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1431"
+  },
+  {
+   "name": "Kim Haggan",
+   "chamber": "house",
+   "district": "36",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/3113"
+  },
+  {
+   "name": "Reagan Paul",
+   "chamber": "house",
+   "district": "37",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1496"
+  },
+  {
+   "name": "Ben Hymes",
+   "chamber": "house",
+   "district": "38",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1497"
+  },
+  {
+   "name": "Jan Dodge",
+   "chamber": "house",
+   "district": "39",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1366"
+  },
+  {
+   "name": "Mike Ray",
+   "chamber": "house",
+   "district": "40",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/3114"
+  },
+  {
+   "name": "Vicki Doudera",
+   "chamber": "house",
+   "district": "41",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1365"
+  },
+  {
+   "name": "Valli Geiger",
+   "chamber": "house",
+   "district": "42",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1430"
+  },
+  {
+   "name": "Ann Matlack",
+   "chamber": "house",
+   "district": "43",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1364"
+  },
+  {
+   "name": "Bill Pluecker",
+   "chamber": "house",
+   "district": "44",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1383"
+  },
+  {
+   "name": "Abden Simmons",
+   "chamber": "house",
+   "district": "45",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/144"
+  },
+  {
+   "name": "Lydia Crafts",
+   "chamber": "house",
+   "district": "46",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1429"
+  },
+  {
+   "name": "Wayne Farrin",
+   "chamber": "house",
+   "district": "47",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/3115"
+  },
+  {
+   "name": "Holly Stover",
+   "chamber": "house",
+   "district": "48",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1363"
+  },
+  {
+   "name": "Allison Hepler",
+   "chamber": "house",
+   "district": "49",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1353"
+  },
+  {
+   "name": "David Sinclair",
+   "chamber": "house",
+   "district": "50",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1508"
+  },
+  {
+   "name": "Rafael Macias",
+   "chamber": "house",
+   "district": "51",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/3116"
+  },
+  {
+   "name": "Sally Cluchey",
+   "chamber": "house",
+   "district": "52",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1501"
+  },
+  {
+   "name": "Michael Lemelin",
+   "chamber": "house",
+   "district": "53",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1428"
+  },
+  {
+   "name": "Karen Montell",
+   "chamber": "house",
+   "district": "54",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1502"
+  },
+  {
+   "name": "Dan Shagoury",
+   "chamber": "house",
+   "district": "55",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1503"
+  },
+  {
+   "name": "Randall Greenwood",
+   "chamber": "house",
+   "district": "56",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/208"
+  },
+  {
+   "name": "Tavis Hasenfus",
+   "chamber": "house",
+   "district": "57",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1427"
+  },
+  {
+   "name": "Sharon Frost",
+   "chamber": "house",
+   "district": "58",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/3117"
+  },
+  {
+   "name": "Dave Rollins",
+   "chamber": "house",
+   "district": "59",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/3118"
+  },
+  {
+   "name": "Bill Bridgeo",
+   "chamber": "house",
+   "district": "60",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1504"
+  },
+  {
+   "name": "Alicia Collins",
+   "chamber": "house",
+   "district": "61",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/3119"
+  },
+  {
+   "name": "Katrina Smith",
+   "chamber": "house",
+   "district": "62",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1505"
+  },
+  {
+   "name": "Paul Flynn",
+   "chamber": "house",
+   "district": "63",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/3120"
+  },
+  {
+   "name": "Flavia DeBrito",
+   "chamber": "house",
+   "district": "64",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/3121"
+  },
+  {
+   "name": "Cassie Julia",
+   "chamber": "house",
+   "district": "65",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/3122"
+  },
+  {
+   "name": "Bob Nutting",
+   "chamber": "house",
+   "district": "66",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/218"
+  },
+  {
+   "name": "Shelley Rudnicki",
+   "chamber": "house",
+   "district": "67",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1371"
+  },
+  {
+   "name": "Amanda Collamore",
+   "chamber": "house",
+   "district": "68",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1432"
+  },
+  {
+   "name": "Dean Cray",
+   "chamber": "house",
+   "district": "69",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/249"
+  },
+  {
+   "name": "Jennifer Poirier",
+   "chamber": "house",
+   "district": "70",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1433"
+  },
+  {
+   "name": "Jack Ducharme",
+   "chamber": "house",
+   "district": "71",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1434"
+  },
+  {
+   "name": "Liz Caruso",
+   "chamber": "house",
+   "district": "72",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/3123"
+  },
+  {
+   "name": "Mike Soboleski",
+   "chamber": "house",
+   "district": "73",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1482"
+  },
+  {
+   "name": "Randy Hall",
+   "chamber": "house",
+   "district": "74",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1375"
+  },
+  {
+   "name": "Steve Bunker",
+   "chamber": "house",
+   "district": "75",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/3124"
+  },
+  {
+   "name": "Sheila Lyman",
+   "chamber": "house",
+   "district": "76",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1424"
+  },
+  {
+   "name": "Tammy Schmersal-Burgess",
+   "chamber": "house",
+   "district": "77",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1483"
+  },
+  {
+   "name": "Rachel Henderson",
+   "chamber": "house",
+   "district": "78",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1484"
+  },
+  {
+   "name": "Mike Lance",
+   "chamber": "house",
+   "district": "79",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/3125"
+  },
+  {
+   "name": "Caldwell Jackson",
+   "chamber": "house",
+   "district": "80",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1485"
+  },
+  {
+   "name": "Peter Wood",
+   "chamber": "house",
+   "district": "81",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/3126"
+  },
+  {
+   "name": "Nate Wadsworth",
+   "chamber": "house",
+   "district": "82",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/46"
+  },
+  {
+   "name": "Marygrace Cimino",
+   "chamber": "house",
+   "district": "83",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/3127"
+  },
+  {
+   "name": "Mark Walker",
+   "chamber": "house",
+   "district": "84",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1487"
+  },
+  {
+   "name": "Kim Pomerleau",
+   "chamber": "house",
+   "district": "85",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1488"
+  },
+  {
+   "name": "Rolf Olsen",
+   "chamber": "house",
+   "district": "86",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/3128"
+  },
+  {
+   "name": "David Boyer",
+   "chamber": "house",
+   "district": "87",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1489"
+  },
+  {
+   "name": "Quentin Chapman",
+   "chamber": "house",
+   "district": "88",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/3129"
+  },
+  {
+   "name": "Adam Lee",
+   "chamber": "house",
+   "district": "89",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1491"
+  },
+  {
+   "name": "Laurel Libby",
+   "chamber": "house",
+   "district": "90",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1423"
+  },
+  {
+   "name": "Josh Morris",
+   "chamber": "house",
+   "district": "91",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1359"
+  },
+  {
+   "name": "Steve Wood",
+   "chamber": "house",
+   "district": "92",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/40"
+  },
+  {
+   "name": "Julie McCabe",
+   "chamber": "house",
+   "district": "93",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/3130"
+  },
+  {
+   "name": "Scott Harriman",
+   "chamber": "house",
+   "district": "94",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/MemberProfiles/Details/3141"
+  },
+  {
+   "name": "Mana Abdi",
+   "chamber": "house",
+   "district": "95",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1492"
+  },
+  {
+   "name": "Mike Lajoie",
+   "chamber": "house",
+   "district": "96",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/212"
+  },
+  {
+   "name": "Rick Mason",
+   "chamber": "house",
+   "district": "97",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/158"
+  },
+  {
+   "name": "Kilton Webb",
+   "chamber": "house",
+   "district": "98",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/3131"
+  },
+  {
+   "name": "Cheryl Golek",
+   "chamber": "house",
+   "district": "99",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1494"
+  },
+  {
+   "name": "Dan Ankeles",
+   "chamber": "house",
+   "district": "100",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1495"
+  },
+  {
+   "name": "Poppy Arford",
+   "chamber": "house",
+   "district": "101",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1421"
+  },
+  {
+   "name": "Melanie Sachs",
+   "chamber": "house",
+   "district": "102",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1420"
+  },
+  {
+   "name": "Art Bell",
+   "chamber": "house",
+   "district": "103",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1419"
+  },
+  {
+   "name": "Amy Arata",
+   "chamber": "house",
+   "district": "104",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1356"
+  },
+  {
+   "name": "Annie Graham",
+   "chamber": "house",
+   "district": "105",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/259"
+  },
+  {
+   "name": "Barbara Bagshaw",
+   "chamber": "house",
+   "district": "106",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1473"
+  },
+  {
+   "name": "Mark Cooper",
+   "chamber": "house",
+   "district": "107",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/3132"
+  },
+  {
+   "name": "Parnell Terry",
+   "chamber": "house",
+   "district": "108",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/3133"
+  },
+  {
+   "name": "Ellie Sato",
+   "chamber": "house",
+   "district": "109",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/3134"
+  },
+  {
+   "name": "Christina Mitchell",
+   "chamber": "house",
+   "district": "110",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/3135"
+  },
+  {
+   "name": "Amy Kuhn",
+   "chamber": "house",
+   "district": "111",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1474"
+  },
+  {
+   "name": "Ed Crockett",
+   "chamber": "house",
+   "district": "112",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1351"
+  },
+  {
+   "name": "Grayson Lookner",
+   "chamber": "house",
+   "district": "113",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1416"
+  },
+  {
+   "name": "Dylan Pugh",
+   "chamber": "house",
+   "district": "114",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/3136"
+  },
+  {
+   "name": "Michael Brennan",
+   "chamber": "house",
+   "district": "115",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1350"
+  },
+  {
+   "name": "Sam Zager",
+   "chamber": "house",
+   "district": "116",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1418"
+  },
+  {
+   "name": "Matt Moonen",
+   "chamber": "house",
+   "district": "117",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/118"
+  },
+  {
+   "name": "Yusuf Yusuf",
+   "chamber": "house",
+   "district": "118",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/3137"
+  },
+  {
+   "name": "Charles Skold",
+   "chamber": "house",
+   "district": "119",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1475"
+  },
+  {
+   "name": "Deqa Dhalac",
+   "chamber": "house",
+   "district": "120",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1476"
+  },
+  {
+   "name": "Christopher Kessler",
+   "chamber": "house",
+   "district": "121",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1384"
+  },
+  {
+   "name": "Matt Beck",
+   "chamber": "house",
+   "district": "122",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1509"
+  },
+  {
+   "name": "Michelle Boyer",
+   "chamber": "house",
+   "district": "123",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/3138"
+  },
+  {
+   "name": "Sophie Warren",
+   "chamber": "house",
+   "district": "124",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1413"
+  },
+  {
+   "name": "Kelly Murphy",
+   "chamber": "house",
+   "district": "125",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1477"
+  },
+  {
+   "name": "Drew Gattine",
+   "chamber": "house",
+   "district": "126",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/68"
+  },
+  {
+   "name": "Morgan Rielly",
+   "chamber": "house",
+   "district": "127",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1414"
+  },
+  {
+   "name": "Sue Salisbury",
+   "chamber": "house",
+   "district": "128",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1415"
+  },
+  {
+   "name": "Marshall Archer",
+   "chamber": "house",
+   "district": "129",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/3139"
+  },
+  {
+   "name": "Lynn Copeland",
+   "chamber": "house",
+   "district": "130",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1410"
+  },
+  {
+   "name": "Lori Gramlich",
+   "chamber": "house",
+   "district": "131",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1342"
+  },
+  {
+   "name": "Ryan Fecteau",
+   "chamber": "house",
+   "district": "132",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/63"
+  },
+  {
+   "name": "Marc Malon",
+   "chamber": "house",
+   "district": "133",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1478"
+  },
+  {
+   "name": "Traci Gere",
+   "chamber": "house",
+   "district": "134",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1408"
+  },
+  {
+   "name": "Dan Sayre",
+   "chamber": "house",
+   "district": "135",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1479"
+  },
+  {
+   "name": "John Eder",
+   "chamber": "house",
+   "district": "136",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/490"
+  },
+  {
+   "name": "Nathan Carlow",
+   "chamber": "house",
+   "district": "137",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1411"
+  },
+  {
+   "name": "Mark Blier",
+   "chamber": "house",
+   "district": "138",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1344"
+  },
+  {
+   "name": "Woody Woodsome",
+   "chamber": "house",
+   "district": "139",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1480"
+  },
+  {
+   "name": "Wayne Parry",
+   "chamber": "house",
+   "district": "140",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/124"
+  },
+  {
+   "name": "Lucas Lanigan",
+   "chamber": "house",
+   "district": "141",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1481"
+  },
+  {
+   "name": "Anne-Marie Mastraccio",
+   "chamber": "house",
+   "district": "142",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/111"
+  },
+  {
+   "name": "Ann Fredericks",
+   "chamber": "house",
+   "district": "143",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1468"
+  },
+  {
+   "name": "Jeff Adams",
+   "chamber": "house",
+   "district": "144",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1469"
+  },
+  {
+   "name": "Bob Foley",
+   "chamber": "house",
+   "district": "145",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/64"
+  },
+  {
+   "name": "Gerry Runte",
+   "chamber": "house",
+   "district": "146",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1470"
+  },
+  {
+   "name": "Holly Sargent",
+   "chamber": "house",
+   "district": "147",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1471"
+  },
+  {
+   "name": "Thomas Lavigne",
+   "chamber": "house",
+   "district": "148",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1472"
+  },
+  {
+   "name": "Tiffany Roberts",
+   "chamber": "house",
+   "district": "149",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1385"
+  },
+  {
+   "name": "Michele Meyer",
+   "chamber": "house",
+   "district": "150",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1337"
+  },
+  {
+   "name": "Kristi Mathieson",
+   "chamber": "house",
+   "district": "151",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1406"
+  },
+  {
+   "name": "Brian Reynolds",
+   "chamber": "house",
+   "district": "Houlton Band of Maliseet Indians",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/3140"
+  },
+  {
+   "name": "Aaron Dana",
+   "chamber": "house",
+   "district": "Passamaquoddy Tribe",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/house/house/MemberProfiles/Details/1507"
+  },
+  {
+   "name": "Sue Bernard",
+   "chamber": "senate",
+   "district": "1",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/DIstrict1"
+  },
+  {
+   "name": "Trey Stewart",
+   "chamber": "senate",
+   "district": "2",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/District2"
+  },
+  {
+   "name": "Brad Farrin",
+   "chamber": "senate",
+   "district": "3",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/District3"
+  },
+  {
+   "name": "Stacey Guerin",
+   "chamber": "senate",
+   "district": "4",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/District4"
+  },
+  {
+   "name": "Russell Black",
+   "chamber": "senate",
+   "district": "5",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/District5"
+  },
+  {
+   "name": "Marianne Moore",
+   "chamber": "senate",
+   "district": "6",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/District6"
+  },
+  {
+   "name": "Nicole Grohoski",
+   "chamber": "senate",
+   "district": "7",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/District7"
+  },
+  {
+   "name": "Mike Tipping",
+   "chamber": "senate",
+   "district": "8",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/District8"
+  },
+  {
+   "name": "Joe Baldacci",
+   "chamber": "senate",
+   "district": "9",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/District9"
+  },
+  {
+   "name": "David Haggan",
+   "chamber": "senate",
+   "district": "10",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/District10"
+  },
+  {
+   "name": "Chip Curry",
+   "chamber": "senate",
+   "district": "11",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/District11"
+  },
+  {
+   "name": "Pinny Beebe-Center",
+   "chamber": "senate",
+   "district": "12",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/District12"
+  },
+  {
+   "name": "Cameron Reny",
+   "chamber": "senate",
+   "district": "13",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/District13"
+  },
+  {
+   "name": "Craig Hickman",
+   "chamber": "senate",
+   "district": "14",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/District14"
+  },
+  {
+   "name": "Dick Bradstreet",
+   "chamber": "senate",
+   "district": "15",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/District15"
+  },
+  {
+   "name": "Scott Cyrway",
+   "chamber": "senate",
+   "district": "16",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/District16"
+  },
+  {
+   "name": "Jeff Timberlake",
+   "chamber": "senate",
+   "district": "17",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/District17"
+  },
+  {
+   "name": "Rick Bennett",
+   "chamber": "senate",
+   "district": "18",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/District18"
+  },
+  {
+   "name": "Joe Martin",
+   "chamber": "senate",
+   "district": "19",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/District19"
+  },
+  {
+   "name": "Bruce Bickford",
+   "chamber": "senate",
+   "district": "20",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/District20"
+  },
+  {
+   "name": "Peggy Rotundo",
+   "chamber": "senate",
+   "district": "21",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/District21"
+  },
+  {
+   "name": "Jim Libby",
+   "chamber": "senate",
+   "district": "22",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/District22"
+  },
+  {
+   "name": "Mattie Daughtry",
+   "chamber": "senate",
+   "district": "23",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/District23"
+  },
+  {
+   "name": "Denise Tepler",
+   "chamber": "senate",
+   "district": "24",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/District24"
+  },
+  {
+   "name": "Teresa Pierce",
+   "chamber": "senate",
+   "district": "25",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/District25"
+  },
+  {
+   "name": "Tim Nangle",
+   "chamber": "senate",
+   "district": "26",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/District26"
+  },
+  {
+   "name": "Jill Duson",
+   "chamber": "senate",
+   "district": "27",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/District27"
+  },
+  {
+   "name": "Rachel Talbot Ross",
+   "chamber": "senate",
+   "district": "28",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/District28"
+  },
+  {
+   "name": "Anne Carney",
+   "chamber": "senate",
+   "district": "29",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/District29"
+  },
+  {
+   "name": "Stacy Brenner",
+   "chamber": "senate",
+   "district": "30",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/District30"
+  },
+  {
+   "name": "Donna Bailey",
+   "chamber": "senate",
+   "district": "31",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/District31"
+  },
+  {
+   "name": "Henry Ingwersen",
+   "chamber": "senate",
+   "district": "32",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/District32"
+  },
+  {
+   "name": "Matt Harrington",
+   "chamber": "senate",
+   "district": "33",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/District33"
+  },
+  {
+   "name": "Joe Rafferty",
+   "chamber": "senate",
+   "district": "34",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/District34"
+  },
+  {
+   "name": "Mark Lawrence",
+   "chamber": "senate",
+   "district": "35",
+   "district_id": null,
+   "official_page": "https://legislature.maine.gov/District35"
+  }
+ ]
+}

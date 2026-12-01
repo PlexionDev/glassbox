@@ -1,0 +1,429 @@
+{
+ "schema_version": 1,
+ "state": "AK",
+ "as_of": "2026-11-26",
+ "source": "Open States people repository (CC0 1.0), github.com/openstates/people",
+ "fields": "name, chamber, district; our district id where a district bundle exists; the member's page on an official site",
+ "members": [
+  {
+   "name": "Jeremy Bynum",
+   "chamber": "house",
+   "district": "1",
+   "district_id": null,
+   "official_page": "https://www.akleg.gov/basis/Member/Detail/34?code=byn"
+  },
+  {
+   "name": "Rebecca Himschoot",
+   "chamber": "house",
+   "district": "2",
+   "district_id": null,
+   "official_page": "https://akhouse.org/rep-himschoot/"
+  },
+  {
+   "name": "Andi Story",
+   "chamber": "house",
+   "district": "3",
+   "district_id": null,
+   "official_page": "https://akhouse.org/rep-story/"
+  },
+  {
+   "name": "Sara Hannan",
+   "chamber": "house",
+   "district": "4",
+   "district_id": null,
+   "official_page": "https://akhouse.org/rep-hannan/"
+  },
+  {
+   "name": "Louise Stutes",
+   "chamber": "house",
+   "district": "5",
+   "district_id": null,
+   "official_page": "https://akhouse.org/rep_stutes"
+  },
+  {
+   "name": "Sarah Vance",
+   "chamber": "house",
+   "district": "6",
+   "district_id": null,
+   "official_page": "https://www.akleg.gov/basis/Member/Detail/31?code=van"
+  },
+  {
+   "name": "Justin Ruffridge",
+   "chamber": "house",
+   "district": "7",
+   "district_id": null,
+   "official_page": "https://www.akleg.gov/basis/Member/Detail/33?code=ruf"
+  },
+  {
+   "name": "Bill Elam",
+   "chamber": "house",
+   "district": "8",
+   "district_id": null,
+   "official_page": "https://www.akleg.gov/basis/Member/Detail/34?code=ela"
+  },
+  {
+   "name": "Ky Holland",
+   "chamber": "house",
+   "district": "9",
+   "district_id": null,
+   "official_page": "https://www.akleg.gov/basis/Member/Detail/34?code=hla"
+  },
+  {
+   "name": "Chuck Kopp",
+   "chamber": "house",
+   "district": "10",
+   "district_id": null,
+   "official_page": "https://www.akleg.gov/basis/Member/Detail/30?code=kop"
+  },
+  {
+   "name": "Julie Coulombe",
+   "chamber": "house",
+   "district": "11",
+   "district_id": null,
+   "official_page": "https://www.akleg.gov/basis/Member/Detail/33?code=cou"
+  },
+  {
+   "name": "Calvin Schrage",
+   "chamber": "house",
+   "district": "12",
+   "district_id": null,
+   "official_page": "https://akhouse.org/rep-schrage/"
+  },
+  {
+   "name": "Andy Josephson",
+   "chamber": "house",
+   "district": "13",
+   "district_id": null,
+   "official_page": "https://akhouse.org/rep_josephson/"
+  },
+  {
+   "name": "Alyse Galvin",
+   "chamber": "house",
+   "district": "14",
+   "district_id": null,
+   "official_page": "https://akhouse.org/rep-galvin/"
+  },
+  {
+   "name": "Mia Costello",
+   "chamber": "house",
+   "district": "15",
+   "district_id": null,
+   "official_page": "https://akleg.gov/legislator.php?id=cos"
+  },
+  {
+   "name": "Carolyn Hall",
+   "chamber": "house",
+   "district": "16",
+   "district_id": null,
+   "official_page": "https://www.akleg.gov/basis/Member/Detail/34?code=hll"
+  },
+  {
+   "name": "Zack Fields",
+   "chamber": "house",
+   "district": "17",
+   "district_id": null,
+   "official_page": "https://akhouse.org/rep-fields/"
+  },
+  {
+   "name": "David Nelson",
+   "chamber": "house",
+   "district": "18",
+   "district_id": null,
+   "official_page": "https://www.akleg.gov/basis/Member/Detail/32?code=ned"
+  },
+  {
+   "name": "Genevieve Mina",
+   "chamber": "house",
+   "district": "19",
+   "district_id": null,
+   "official_page": "https://akhouse.org/rep-mina/"
+  },
+  {
+   "name": "Andrew Gray",
+   "chamber": "house",
+   "district": "20",
+   "district_id": null,
+   "official_page": "https://akhouse.org/rep-gray/"
+  },
+  {
+   "name": "Donna Mears",
+   "chamber": "house",
+   "district": "21",
+   "district_id": null,
+   "official_page": "https://akhouse.org/rep-mears/"
+  },
+  {
+   "name": "Ted Eischeid",
+   "chamber": "house",
+   "district": "22",
+   "district_id": null,
+   "official_page": "https://www.akleg.gov/basis/Member/Detail/34?code=eis"
+  },
+  {
+   "name": "Jamie Allard",
+   "chamber": "house",
+   "district": "23",
+   "district_id": null,
+   "official_page": "https://www.akleg.gov/basis/Member/Detail/33?code=alr"
+  },
+  {
+   "name": "Dan Saddler",
+   "chamber": "house",
+   "district": "24",
+   "district_id": null,
+   "official_page": "https://www.akleg.gov/basis/Member/Detail/30?code=sad"
+  },
+  {
+   "name": "DeLena Johnson",
+   "chamber": "house",
+   "district": "25",
+   "district_id": null,
+   "official_page": "https://www.akleg.gov/basis/Member/Detail/30?code=jhs"
+  },
+  {
+   "name": "Steve St. Clair",
+   "chamber": "house",
+   "district": "26",
+   "district_id": null,
+   "official_page": "https://www.akleg.gov/basis/Member/Detail/34?code=stc"
+  },
+  {
+   "name": "Jubilee Underwood",
+   "chamber": "house",
+   "district": "27",
+   "district_id": null,
+   "official_page": "https://www.akleg.gov/basis/Member/Detail/34?code=und"
+  },
+  {
+   "name": "Elexie Moore",
+   "chamber": "house",
+   "district": "28",
+   "district_id": null,
+   "official_page": "https://www.akleg.gov/basis/Member/Detail/34?code=moo"
+  },
+  {
+   "name": "Garret Nelson",
+   "chamber": "house",
+   "district": "29",
+   "district_id": null,
+   "official_page": "https://www.akleg.gov/basis/Member/Detail/34?code=neg"
+  },
+  {
+   "name": "Kevin McCabe",
+   "chamber": "house",
+   "district": "30",
+   "district_id": null,
+   "official_page": "https://www.akleg.gov/basis/Member/Detail/32?code=mca"
+  },
+  {
+   "name": "Maxine Dibert",
+   "chamber": "house",
+   "district": "31",
+   "district_id": null,
+   "official_page": "https://akhouse.org/rep-dibert/"
+  },
+  {
+   "name": "Will Stapp",
+   "chamber": "house",
+   "district": "32",
+   "district_id": null,
+   "official_page": "https://www.akleg.gov/basis/Member/Detail/33?code=spp"
+  },
+  {
+   "name": "Mike Prax",
+   "chamber": "house",
+   "district": "33",
+   "district_id": null,
+   "official_page": "https://www.akleg.gov/basis/Member/Detail/32?code=pra"
+  },
+  {
+   "name": "Frank Tomaszewski",
+   "chamber": "house",
+   "district": "34",
+   "district_id": null,
+   "official_page": "https://www.akleg.gov/basis/Member/Detail/33?code=tmz"
+  },
+  {
+   "name": "Ashley Carrick",
+   "chamber": "house",
+   "district": "35",
+   "district_id": null,
+   "official_page": "https://akhouse.org/rep-carrick/"
+  },
+  {
+   "name": "Becky Schwanke",
+   "chamber": "house",
+   "district": "36",
+   "district_id": null,
+   "official_page": "https://www.akleg.gov/basis/Member/Detail/34?code=scw"
+  },
+  {
+   "name": "Bryce Edgmon",
+   "chamber": "house",
+   "district": "37",
+   "district_id": null,
+   "official_page": "https://www.akleg.gov/basis/Member/Detail/30?code=edg"
+  },
+  {
+   "name": "Nellie Jimmie",
+   "chamber": "house",
+   "district": "38",
+   "district_id": null,
+   "official_page": "https://www.akleg.gov/basis/Member/Detail/34?code=jim"
+  },
+  {
+   "name": "Neal Foster",
+   "chamber": "house",
+   "district": "39",
+   "district_id": null,
+   "official_page": "https://akleg.gov/legislator.php?id=fon"
+  },
+  {
+   "name": "Robyn Frier",
+   "chamber": "house",
+   "district": "40",
+   "district_id": null,
+   "official_page": "https://www.akleg.gov/basis/Member/Detail/34?code=bur"
+  },
+  {
+   "name": "Bert Stedman",
+   "chamber": "senate",
+   "district": "A",
+   "district_id": null,
+   "official_page": "https://alaskasenate.org/stedman/"
+  },
+  {
+   "name": "Jesse Kiehl",
+   "chamber": "senate",
+   "district": "B",
+   "district_id": null,
+   "official_page": "https://alaskasenate.org/kiehl/"
+  },
+  {
+   "name": "Gary Stevens",
+   "chamber": "senate",
+   "district": "C",
+   "district_id": null,
+   "official_page": "https://www.akleg.gov/basis/Member/Detail/30?code=stg"
+  },
+  {
+   "name": "Jesse Bjorkman",
+   "chamber": "senate",
+   "district": "D",
+   "district_id": null,
+   "official_page": "https://alaskasenate.org/bjorkman/"
+  },
+  {
+   "name": "Cathy Giessel",
+   "chamber": "senate",
+   "district": "E",
+   "district_id": null,
+   "official_page": "https://alaskasenate.org/giessel/"
+  },
+  {
+   "name": "James Kaufman",
+   "chamber": "senate",
+   "district": "F",
+   "district_id": null,
+   "official_page": "https://alaskasenate.org/kaufman/"
+  },
+  {
+   "name": "Elvi Gray-Jackson",
+   "chamber": "senate",
+   "district": "G",
+   "district_id": null,
+   "official_page": "https://alaskasenate.org/gray-jackson/"
+  },
+  {
+   "name": "Matt Claman",
+   "chamber": "senate",
+   "district": "H",
+   "district_id": null,
+   "official_page": "https://alaskasenate.org/matt-claman/"
+  },
+  {
+   "name": "Löki Tobin",
+   "chamber": "senate",
+   "district": "I",
+   "district_id": null,
+   "official_page": "https://alaskasenate.org/tobin/"
+  },
+  {
+   "name": "Forrest Dunbar",
+   "chamber": "senate",
+   "district": "J",
+   "district_id": null,
+   "official_page": "https://alaskasenate.org/dunbar/"
+  },
+  {
+   "name": "Bill Wielechowski",
+   "chamber": "senate",
+   "district": "K",
+   "district_id": null,
+   "official_page": "https://alaskasenate.org/wielechowski/"
+  },
+  {
+   "name": "Kelly Merrick",
+   "chamber": "senate",
+   "district": "L",
+   "district_id": null,
+   "official_page": "https://alaskasenate.org/merrick/"
+  },
+  {
+   "name": "Cathy Tilton",
+   "chamber": "senate",
+   "district": "M",
+   "district_id": null,
+   "official_page": "https://www.akleg.gov/basis/Member/Detail/30?code=tlt"
+  },
+  {
+   "name": "Rob Yundt",
+   "chamber": "senate",
+   "district": "N",
+   "district_id": null,
+   "official_page": "https://www.akleg.gov/basis/Member/Detail/34?code=yun"
+  },
+  {
+   "name": "George Rauscher",
+   "chamber": "senate",
+   "district": "O",
+   "district_id": null,
+   "official_page": "https://www.akleg.gov/basis/Member/Detail/30?code=rau"
+  },
+  {
+   "name": "Scott Kawasaki",
+   "chamber": "senate",
+   "district": "P",
+   "district_id": null,
+   "official_page": "https://alaskasenate.org/kawasaki/"
+  },
+  {
+   "name": "Robb Myers",
+   "chamber": "senate",
+   "district": "Q",
+   "district_id": null,
+   "official_page": "https://www.akleg.gov/basis/Member/Detail/32?code=mye"
+  },
+  {
+   "name": "Mike Cronk",
+   "chamber": "senate",
+   "district": "R",
+   "district_id": null,
+   "official_page": "https://www.akleg.gov/basis/Member/Detail/32?code=crn"
+  },
+  {
+   "name": "Lyman Hoffman",
+   "chamber": "senate",
+   "district": "S",
+   "district_id": null,
+   "official_page": "https://alaskasenate.org/hoffman/"
+  },
+  {
+   "name": "Donny Olson",
+   "chamber": "senate",
+   "district": "T",
+   "district_id": null,
+   "official_page": "https://alaskasenate.org/olson/"
+  }
+ ]
+}

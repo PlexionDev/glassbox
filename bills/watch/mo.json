@@ -1,0 +1,587 @@
+{
+ "schema_version": 1,
+ "state": "MO",
+ "state_name": "Missouri",
+ "checked_utc": "2026-11-29T17:36:47Z",
+ "check_date": "2026-11-29",
+ "verdict": "read",
+ "session": {
+  "name": "2026 Regular Session",
+  "ends": null,
+  "basis": "LegiScan's status codes decide enactment, vetoes and failure."
+ },
+ "rule": {
+  "file": "bills/watch/housing_rule.yaml",
+  "sha256": "4c3050099a2c8373f4500e1b8f3c85b95a6ce50e445bc5ece483503ce989551b",
+  "relevance_sha256": "a9d1fdc045eb5b2dd4ffed45f3e07c168fe2a04fdbb996a358538c895355b286",
+  "restamped": "listing terms and subjects unchanged from the rule file 4c3050099a2c this file was made under"
+ },
+ "access": {
+  "channel": "LegiScan API",
+  "reads": [
+   {
+    "url": "https://api.legiscan.com/?op=getMasterList&state=MO",
+    "accessed_utc": "2026-11-29T17:36:47Z",
+    "verdict": "read",
+    "bytes": 1504526,
+    "sha256": "d1dfa7afb901db0d0e4ae906ff94f4fc0365167722089c4a846feb22b6bbeeec"
+   }
+  ],
+  "session": "2026 Regular Session",
+  "earlier_channels": {
+   "recorded_refusal": "robots rules unreadable: https://revisor.mo.gov/robots.txt redirects to an HTML page (/main/Home.aspx), so nothing is downloaded",
+   "reads": [],
+   "open_states": {
+    "channel": "Open States API v3",
+    "reads": [
+     {
+      "url": "https://v3.openstates.org/jurisdictions/ocd-jurisdiction/country:us/state:mo/government?include=legislative_sessions",
+      "accessed_utc": "2026-11-29T17:36:47Z",
+      "verdict": "refused or error",
+      "reason": "HTTPError: HTTP Error 429: Too Many Requests"
+     }
+    ]
+   }
+  },
+  "source": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)"
+ },
+ "bills_in_record": 2899,
+ "bills": [
+  {
+   "id": "hb1715",
+   "number": "HB 1715",
+   "title": "Establishes tax incentives in relation to workforce and disaster recovery housing",
+   "plain_title": "Establishes tax incentives in relation to workforce and disaster recovery housing",
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Referred: Emerging Issues(H)",
+   "last_action_date": "2026-05-15",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/MO/bill/HB1715/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb1716",
+   "number": "HB 1716",
+   "title": "Creates an opportunity for entities to establish a workforce housing investment fund",
+   "plain_title": "Creates an opportunity for entities to establish a workforce housing investment fund",
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "HCS Reported Do Pass (H) - AYES: 13 NOES: 0 PRESENT: 1",
+   "last_action_date": "2026-03-03",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/MO/bill/HB1716/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb1791",
+   "number": "HB 1791",
+   "title": "Establishes building permit issuance deadlines",
+   "plain_title": "Establishes building permit issuance deadlines",
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "SCS Voted Do Pass (S)",
+   "last_action_date": "2026-05-07",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/MO/bill/HB1791/2026",
+   "text_url": null,
+   "matched": [
+    "title: building permits?"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb1851",
+   "number": "HB 1851",
+   "title": "Establishes the \"Building Permit Reform Act\"",
+   "plain_title": "Establishes the \"Building Permit Reform Act\"",
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Referred: Government Efficiency(H)",
+   "last_action_date": "2026-01-08",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/MO/bill/HB1851/2026",
+   "text_url": null,
+   "matched": [
+    "title: building permits?"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb2345",
+   "number": "HB 2345",
+   "title": "Authorizes tax credits for developing or renting housing for victims of domestic violence",
+   "plain_title": "Authorizes tax credits for developing or renting housing for victims of domestic violence",
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Referred: Emerging Issues(H)",
+   "last_action_date": "2026-05-15",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/MO/bill/HB2345/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb2454",
+   "number": "HB 2454",
+   "title": "Establishes provisions relating to discriminatory employment practices and discriminatory housing practices based on a person's private medical history or medical choices",
+   "plain_title": "Establishes provisions relating to discriminatory employment practices and discriminatory housing practices based on a person's private medical history or medical choices",
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Referred: Emerging Issues(H)",
+   "last_action_date": "2026-05-15",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/MO/bill/HB2454/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb2455",
+   "number": "HB 2455",
+   "title": "Modifies provisions relating to unlawful discriminatory practices and establishes the Missouri Fair Housing Act",
+   "plain_title": "Modifies provisions relating to unlawful discriminatory practices and establishes the Missouri Fair Housing Act",
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Referred: Emerging Issues(H)",
+   "last_action_date": "2026-05-15",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/MO/bill/HB2455/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb2491",
+   "number": "HB 2491",
+   "title": "Modifies provisions for senior housing subsidies",
+   "plain_title": "Modifies provisions for senior housing subsidies",
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Referred: Emerging Issues(H)",
+   "last_action_date": "2026-05-15",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/MO/bill/HB2491/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb2499",
+   "number": "HB 2499",
+   "title": "Establishes provisions relating to purpose-built student housing",
+   "plain_title": "Establishes provisions relating to purpose-built student housing",
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Referred: Emerging Issues(H)",
+   "last_action_date": "2026-05-15",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/MO/bill/HB2499/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb2599",
+   "number": "HB 2599",
+   "title": "Changes a user fee collected by recorders of deeds for the Missouri housing trust fund from three dollars to nine dollars",
+   "plain_title": "Changes a user fee collected by recorders of deeds for the Missouri housing trust fund from three dollars to nine dollars",
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Referred: Emerging Issues(H)",
+   "last_action_date": "2026-05-15",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/MO/bill/HB2599/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb2830",
+   "number": "HB 2830",
+   "title": "Changes a user fee collected by recorders of deeds for the Missouri housing trust fund from three dollars to nine dollars",
+   "plain_title": "Changes a user fee collected by recorders of deeds for the Missouri housing trust fund from three dollars to nine dollars",
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Placed Back on Formal Perfection Calendar (H)",
+   "last_action_date": "2026-04-29",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/MO/bill/HB2830/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb2847",
+   "number": "HB 2847",
+   "title": "Amends provisions governing changes made to local zoning regulations in certain home rule cities",
+   "plain_title": "Amends provisions governing changes made to local zoning regulations in certain home rule cities",
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Referred: Emerging Issues(H)",
+   "last_action_date": "2026-05-15",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/MO/bill/HB2847/2026",
+   "text_url": null,
+   "matched": [
+    "title: zoning"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb2898",
+   "number": "HB 2898",
+   "title": "Modifies provisions relating to boards of directors of newly established land bank agencies",
+   "plain_title": "Modifies provisions relating to boards of directors of newly established land bank agencies",
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Placed on Informal Calendar",
+   "last_action_date": "2026-05-07",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/MO/bill/HB2898/2026",
+   "text_url": null,
+   "matched": [
+    "title: land banks?"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb2991",
+   "number": "HB 2991",
+   "title": "Establishes provisions governing municipal regulation of certain mixed-use and multifamily residential development projects and conversion of certain commercial buildings to mixed-use and multifamily residential occupancy",
+   "plain_title": "Establishes provisions governing municipal regulation of certain mixed-use and multifamily residential development projects and conversion of certain commercial buildings to mixed-use and multifamily residential occupancy",
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Referred: Emerging Issues(H)",
+   "last_action_date": "2026-05-15",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/MO/bill/HB2991/2026",
+   "text_url": null,
+   "matched": [
+    "title: residential (?:construction|development|units?|building|zoning|parking|lots?)",
+    "title: multifamily"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb3089",
+   "number": "HB 3089",
+   "title": "Requires third-party home inspectors to identify building code standards in the home inspection report",
+   "plain_title": "Requires third-party home inspectors to identify building code standards in the home inspection report",
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Referred: Emerging Issues(H)",
+   "last_action_date": "2026-05-15",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/MO/bill/HB3089/2026",
+   "text_url": null,
+   "matched": [
+    "title: building codes?"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb3191",
+   "number": "HB 3191",
+   "title": "Precludes a covered institutional investor or affiliate entities from purchasing or acquiring single-family residential real estate property",
+   "plain_title": "Precludes a covered institutional investor or affiliate entities from purchasing or acquiring single-family residential real estate property",
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Referred: Emerging Issues(H)",
+   "last_action_date": "2026-05-15",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/MO/bill/HB3191/2026",
+   "text_url": null,
+   "matched": [
+    "title: single-family"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb3230",
+   "number": "HB 3230",
+   "title": "Creates new provisions for zoning regulations for manufactured housing",
+   "plain_title": "Creates new provisions for zoning regulations for manufactured housing",
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Placed Back on Formal Perfection Calendar (H)",
+   "last_action_date": "2026-05-07",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/MO/bill/HB3230/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing",
+    "title: zoning",
+    "title: manufactured (?:housing|homes?)"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb3466",
+   "number": "HB 3466",
+   "title": "Establishes the \"Missouri Building Codes Act\"",
+   "plain_title": "Establishes the \"Missouri Building Codes Act\"",
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Referred: Local Government(H)",
+   "last_action_date": "2026-04-13",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/MO/bill/HB3466/2026",
+   "text_url": null,
+   "matched": [
+    "title: building codes?"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb3523",
+   "number": "HB 3523",
+   "title": "Establishes a work program within the department of corrections to build single-family homes and other residential structures",
+   "plain_title": "Establishes a work program within the department of corrections to build single-family homes and other residential structures",
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Referred: Emerging Issues(H)",
+   "last_action_date": "2026-05-15",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/MO/bill/HB3523/2026",
+   "text_url": null,
+   "matched": [
+    "title: single-family"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb873",
+   "number": "SB 873",
+   "title": "Authorizes a tax credit for providing housing to victims of domestic violence",
+   "plain_title": "Authorizes a tax credit for providing housing to victims of domestic violence",
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Voted Do Pass S Progress and Development Committee",
+   "last_action_date": "2026-02-03",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/MO/bill/SB873/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb1105",
+   "number": "SB 1105",
+   "title": "Establishes the Rural Workforce Housing Investment Act",
+   "plain_title": "Establishes the Rural Workforce Housing Investment Act",
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Hearing Conducted S Economic and Workforce Development Committee",
+   "last_action_date": "2026-01-28",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/MO/bill/SB1105/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb1431",
+   "number": "SB 1431",
+   "title": "Establishes the \"Missouri Building Codes Act\"",
+   "plain_title": "Establishes the \"Missouri Building Codes Act\"",
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Second Read and Referred S General Laws Committee",
+   "last_action_date": "2026-02-05",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/MO/bill/SB1431/2026",
+   "text_url": null,
+   "matched": [
+    "title: building codes?"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb1556",
+   "number": "SB 1556",
+   "title": "Modifies provisions relating to land banks",
+   "plain_title": "Modifies provisions relating to land banks",
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Second Read and Referred S Local Government, Elections and Pensions Committee",
+   "last_action_date": "2026-02-05",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/MO/bill/SB1556/2026",
+   "text_url": null,
+   "matched": [
+    "title: land banks?"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb1774",
+   "number": "SB 1774",
+   "title": "Modifies provisions relating to manufactured housing",
+   "plain_title": "Modifies provisions relating to manufactured housing",
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Second Read and Referred S General Laws Committee",
+   "last_action_date": "2026-05-07",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/MO/bill/SB1774/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing",
+    "title: manufactured (?:housing|homes?)"
+   ],
+   "encoded": null,
+   "change": "first check",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  }
+ ],
+ "encoded_checks": [],
+ "summary": "24 housing bills in Missouri's current record under the written rule; 24 with no final action recorded (24 not reviewed by Glassbox).",
+ "last_read": "2026-11-29T17:36:47Z",
+ "source": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)"
+}

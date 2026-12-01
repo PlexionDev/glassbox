@@ -228,7 +228,12 @@ export const RECORD_NAMES: Record<string, { kind: RecordKind; name: string; file
   "D-431": d("held re-tuned missing-middle alternative rerun"),
   "D-432": d("plain words on screen"),
   "D-433": d("national map and plain record names"),
-  "D-438": d("submission documents in plain words, and no internal tags on screen"),
+  "D-436": d("site menu and links into the workspace"),
+  "D-437": d("the front door: the 3D map intro"),
+  "D-442": d("bill watch, your own scenario, your mapped bill and combined stacks"),
+  "D-443": d("one readable sources view for every figure"),
+  "D-444": d("transit homes by station area, withdrawn statute texts and one measure per assumption panel"),
+  "D-446": d("submission documents in plain words, and no internal tags on screen"),
   "E-043": e("recession stress path"),
   "E-053": e("ADU other-types variant"),
   "E-054": e("detached ADU benchmark refit"),
@@ -312,7 +317,7 @@ export function namedCodes(s: string | null | undefined): string | undefined {
 }
 
 /**
- * D-438: the six lever mechanisms of docs/POLICY-LEVER-CATALOG.md, which run method notes tag in parentheses ("Channel A (M2)"),
+ * D-446: the six lever mechanisms of docs/POLICY-LEVER-CATALOG.md, which run method notes tag in parentheses ("Channel A (M2)"),
  * named in words on screen. Nothing else in the note changes.
  */
 export const MECHANISMS: Record<string, string> = {

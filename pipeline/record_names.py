@@ -1,4 +1,4 @@
-"""Plain record names for the submission documents (D-438): no decision, experiment or Rules Gate code in their text.
+"""Plain record names for the submission documents (D-446): no decision, experiment or Rules Gate code in their text.
 
 What:   plain_refs(text) writes each decision code (D-123), experiment code (E-123) or Rules Gate rule (R14) in a string
         as the plain name of the record it points to: decision record "name", experiment record "name", test record

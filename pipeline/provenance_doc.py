@@ -7,7 +7,7 @@ What:   Writes the table of every source registered in pipeline/sources.yaml (th
 Why:    The provenance document must list every dataset the tool uses (Data Provenance template). Copying from the
         registry the pipeline itself reads keeps the document and the downloads from drifting apart; a test fails if
         the committed table differs from a fresh render. Decision, experiment and rule codes in a registry field are
-        written as the plain name of their record (pipeline/record_names.py, D-438).
+        written as the plain name of their record (pipeline/record_names.py, D-446).
 Inputs: pipeline/sources.yaml, docs/DATA_PROVENANCE.md.
 Output: docs/DATA_PROVENANCE.md (only the text between the markers changes).
 Usage:  uv run python -m pipeline.provenance_doc [--check]

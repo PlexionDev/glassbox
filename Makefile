@@ -74,7 +74,7 @@
 #                     (D-362); make test checks it
 # No API keys are needed for any target.
 
-.PHONY: bills-bundle lenses-runs lenses-f5 lenses-release-check dashboard-data lever-grid bill-combos hero-baselines fiscal-bundles state-bundles accuracy-bundle outputs-samples regeneration-record outputs asof-fresh prereg-fresh prereg-fresh-stage prereg-fresh-publish prereg-fresh-status prereg-fresh-dry-run bandwidth bulk-archives setup data data-live test test-law test-lenses lenses citation-check trap-citations law-data law-starter law-starter-nh law-loopholes law-preflight law-loopholes-nh law-reach law-health law-replicate law-repull law-diff app all rules-check validate final-accuracy freeze-regenerate freeze-regenerate-dry-run clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming eval-breakdowns noworse-proposal briefs briefs-runs briefs-pdf deliverable-pages deliverable-record turbo-t1 turbo-t2 turbo-t3 turbo-t3b turbo-t4 lenses-publish lenses-validate lenses-all-states eval-recompute eval-forecasts parta scoring-v4 e188-score e188-development e189-score e189-dry-run sbom sbom-lock fiscal-data fiscal
+.PHONY: bill-watch members state-channels bills-bundle lenses-runs lenses-f5 lenses-release-check dashboard-data lever-grid bill-combos hero-baselines fiscal-bundles state-bundles accuracy-bundle outputs-samples regeneration-record outputs asof-fresh prereg-fresh prereg-fresh-stage prereg-fresh-publish prereg-fresh-status prereg-fresh-dry-run bandwidth bulk-archives setup data data-live test test-law test-lenses lenses citation-check trap-citations law-data law-starter law-starter-nh law-loopholes law-preflight law-loopholes-nh law-reach law-health law-replicate law-repull law-diff app all rules-check validate final-accuracy freeze-regenerate freeze-regenerate-dry-run clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming eval-breakdowns noworse-proposal briefs briefs-runs briefs-pdf deliverable-pages deliverable-record turbo-t1 turbo-t2 turbo-t3 turbo-t3b turbo-t4 lenses-publish lenses-validate lenses-all-states eval-recompute eval-forecasts parta scoring-v4 e188-score e188-development e189-score e189-dry-run sbom sbom-lock fiscal-data fiscal
 
 # Optional local settings (never committed); nothing in them is required.
 -include .env
@@ -200,6 +200,28 @@ outputs:
 # Makefile names the law package, model code never does.
 bills-bundle:
 	node packages/law/src/cli.ts starter-variants --out app/public/bundles/pa/bills.json
+
+# Bill watch (D-442, bills/watch.py): each build state's official legislative record read through the source guard for
+# new or changed housing bills (written rule bills/watch/housing_rule.yaml) -> bills/watch/<state>.json and the bill
+# pickers' file app/public/bundles/bill_watch.json. Network; a few minutes (New Hampshire asks 11 s between requests).
+# Designed to run once a day (docs/ENCODING-A-BILL.md); no scheduled job is set up.
+# OFFLINE=1: no network and no key; the committed watch files stand, each state labelled with its check date.
+# With an Open States key in the Keychain (glassbox-openstates; README step 10), the states whose own sites refuse the
+# guard are read from Open States, a third party, labelled so on screen; every other state keeps its official channel.
+bill-watch:
+	@if [ "$(OFFLINE)" = "1" ]; then uv run --frozen python -m bills.watch run --offline; else \
+	  uv run --frozen python -m bills.watch run && \
+	  node app/scripts/map-watched-bills.ts && uv run --frozen python -m bills.watch app; fi
+
+# Legislators by district (D-442, bills/members.py): the Open States people repository (CC0) through the source guard,
+# then app/public/bundles/members/<st>.json. state-channels: each legislature's robots and recorded terms
+# (pipeline/law/state_channels.py) -> bills/watch/state_channels.json. Both network.
+members:
+	uv run --frozen python -m bills.members fetch
+	uv run --frozen python -m bills.members build
+
+state-channels:
+	uv run --frozen python -m pipeline.law.state_channels
 
 law-health:
 	node packages/law/src/cli.ts health

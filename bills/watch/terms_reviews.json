@@ -1,0 +1,208 @@
+{
+ "what": "Terms reviews of bill hosts (pipeline/law/state_channels.py review, D-442)",
+ "reviews": {
+  "KY": {
+   "hosts": [
+    "legislature.ky.gov",
+    "apps.legislature.ky.gov"
+   ],
+   "home": "https://legislature.ky.gov/",
+   "reviewed_utc": "2026-11-29T22:41:57+00:00",
+   "pages": [
+    {
+     "url": "https://legislature.ky.gov/LRC/Pages/Glossary-of-Legislative-Terms.aspx",
+     "sha256": "a1f39978b25c0d06c66a1ba821f01b6c60d86a1c7aff3684d53bbc324819ef63",
+     "chars": 24334,
+     "sentences": []
+    },
+    {
+     "url": "https://legislature.ky.gov/policies-security/Pages/Disclaimers.aspx",
+     "sha256": "797c3c9ee15f3ec7a276a3a4407d62635f99e17a1b263587b2e795f88032b637",
+     "chars": 6162,
+     "sentences": [
+      "Reference to any specific commercial product, process, or service by trade name, trademark, manufacturer, or otherwise does not constitute or imply its endorsement, recommendation, or favoring by the Legislative Research Commission."
+     ]
+    }
+   ],
+   "links_found": [
+    "https://legislature.ky.gov/LRC/Pages/Glossary-of-Legislative-Terms.aspx",
+    "https://legislature.ky.gov/policies-security/Pages/Disclaimers.aspx"
+   ]
+  },
+  "UT": {
+   "hosts": [
+    "le.utah.gov"
+   ],
+   "home": "https://le.utah.gov/",
+   "reviewed_utc": "2026-11-29T22:42:04+00:00",
+   "pages": [
+    {
+     "url": "https://le.utah.gov/documents/disclaimer.htm",
+     "sha256": "a24170f273ac559f5e51e88a08dad3068d9ca8d56f951c74f3f5fc4e019a6f83",
+     "chars": 13081,
+     "sentences": [
+      "Use of a legislative web site is subject to the following statement of terms of use.",
+      "A person or entity may not use any part of the information on a legislative web site for commercial purposes or publish the information for commercial gain without proper attribution of source.",
+      "No other sections of this statement of terms of use are applicable to external sites.",
+      "Copyright Limitations The Legislature makes no warranty that information on a legislative web site is free from copyright claims or other restrictions or limitations on free use or display.",
+      "Privacy The \"Utah State Legislature Web Site -- Privacy Policy\" is incorporated by reference into this statement of terms of use for a legislative web site.",
+      "Information that is automatically collected may be used to develop statistical analysis about the use of legislative websites so that the Legislature may continue to improve the design and access to online services.",
+      "The Legislature does not use the information automatically collected to ascertain personally identifiable information.",
+      "Except when specified, you do not have to provide personally identifiable information to visit or download information from a legislative website.",
+      "All records that are prepared, owned, received, or retained by a governmental entity that may be reproduced are considered public, unless they are private, controlled, or protected records as outlined under GRAMA or are records to which access is restricted according to court federal laws or regulations, state laws other than GRAMA, or court rules."
+     ]
+    }
+   ],
+   "links_found": [
+    "https://le.utah.gov/documents/disclaimer.htm"
+   ]
+  },
+  "AK": {
+   "hosts": [
+    "www.akleg.gov",
+    "akleg.gov"
+   ],
+   "home": "https://www.akleg.gov/",
+   "reviewed_utc": "2026-11-29T23:31:59+00:00",
+   "pages": [],
+   "home_error": "AccessRefused: https://www.akleg.gov/: refused by the AI-agent rule (H24, D-272): robots disallow ClaudeBot for 1 of 1 needed paths (e.g. /); robots disallow Claude-Web for 1 of 1 needed paths (e.g. /); robots disallow anthropic-ai for 1 of 1 needed paths"
+  },
+  "DE": {
+   "hosts": [
+    "legis.delaware.gov"
+   ],
+   "home": "https://legis.delaware.gov/",
+   "reviewed_utc": "2026-11-29T23:31:59+00:00",
+   "pages": [],
+   "home_error": "AccessRefused: https://legis.delaware.gov/robots.txt: robots unreadable (an HTML page)"
+  },
+  "HI": {
+   "hosts": [
+    "www.capitol.hawaii.gov",
+    "data.capitol.hawaii.gov"
+   ],
+   "home": "https://www.capitol.hawaii.gov/",
+   "reviewed_utc": "2026-11-29T23:32:02+00:00",
+   "pages": [],
+   "links_found": []
+  },
+  "ME": {
+   "hosts": [
+    "legislature.maine.gov"
+   ],
+   "home": "https://legislature.maine.gov/",
+   "reviewed_utc": "2026-11-29T23:32:04+00:00",
+   "pages": [],
+   "links_found": []
+  },
+  "NE": {
+   "hosts": [
+    "nebraskalegislature.gov"
+   ],
+   "home": "https://nebraskalegislature.gov/",
+   "reviewed_utc": "2026-11-29T23:32:06+00:00",
+   "pages": [
+    {
+     "url": "https://nebraskalegislature.gov/about/glossary.php",
+     "sha256": "e5a2e464072133b948f478d1d9efbeff90e43082454a0e8bc8a3af50217288a5",
+     "chars": 15311,
+     "sentences": []
+    },
+    {
+     "url": "https://nebraskalegislature.gov/contact/disclaimer.php",
+     "sha256": "0fab31297fc24e7e033fef899fd9c6a29d707fccfdb939864966eb3f48af5813",
+     "chars": 3294,
+     "sentences": []
+    }
+   ],
+   "links_found": [
+    "https://nebraskalegislature.gov/about/glossary.php",
+    "https://nebraskalegislature.gov/contact/disclaimer.php"
+   ]
+  },
+  "ND": {
+   "hosts": [
+    "ndlegis.gov",
+    "www.ndlegis.gov"
+   ],
+   "home": "https://ndlegis.gov/",
+   "reviewed_utc": "2026-11-29T23:32:13+00:00",
+   "pages": [
+    {
+     "url": "https://ndlegis.gov/disclaimer",
+     "sha256": "dcd361db7c3327f9a728f55d0da1d18302345d237b728967301eb0af0faf5511",
+     "chars": 7738,
+     "sentences": [
+      "For each visitor to our website, our web server automatically gathers and stores certain information.",
+      "The visitor's email address is not automatically collected."
+     ]
+    }
+   ],
+   "links_found": [
+    "https://ndlegis.gov/disclaimer"
+   ]
+  },
+  "RI": {
+   "hosts": [
+    "www.rilegislature.gov",
+    "webserver.rilegislature.gov",
+    "status.rilegislature.gov"
+   ],
+   "home": "https://www.rilegislature.gov/",
+   "reviewed_utc": "2026-11-29T23:32:17+00:00",
+   "pages": [],
+   "links_found": []
+  },
+  "SD": {
+   "hosts": [
+    "sdlegislature.gov",
+    "mylrc.sdlegislature.gov"
+   ],
+   "home": "https://sdlegislature.gov/",
+   "reviewed_utc": "2026-11-29T23:32:20+00:00",
+   "pages": [],
+   "links_found": []
+  },
+  "VT": {
+   "hosts": [
+    "legislature.vermont.gov"
+   ],
+   "home": "https://legislature.vermont.gov/",
+   "reviewed_utc": "2026-11-29T23:32:21+00:00",
+   "pages": [
+    {
+     "url": "https://legislature.vermont.gov/google-translate-disclaimer",
+     "sha256": "5e5d4d23c2842bf08dc298496763b6948d43f935afdd980ee984ce7b8c66b8cf",
+     "chars": 6648,
+     "sentences": [
+      "Developers Copyright 2026 State of Vermont."
+     ]
+    },
+    {
+     "url": "https://legislature.vermont.gov/home/site-resources/disclaimers",
+     "sha256": "d9eaa7dacf42ea2f3631eea2aea7bb8ef76a0098f77dc3130bdcae005fbef31c",
+     "chars": 9208,
+     "sentences": [
+      "Unauthorized Use Unauthorized attempts to upload information or change information on this site are strictly prohibited.",
+      "Developers Copyright 2026 State of Vermont."
+     ]
+    }
+   ],
+   "links_found": [
+    "https://legislature.vermont.gov/google-translate-disclaimer",
+    "https://legislature.vermont.gov/home/site-resources/disclaimers"
+   ]
+  },
+  "WY": {
+   "hosts": [
+    "wyoleg.gov",
+    "www.wyoleg.gov",
+    "web.wyoleg.gov"
+   ],
+   "home": "https://wyoleg.gov/",
+   "reviewed_utc": "2026-11-29T23:33:24+00:00",
+   "pages": [],
+   "links_found": []
+  }
+ }
+}

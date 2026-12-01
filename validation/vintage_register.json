@@ -16057,7 +16057,7 @@
    "url": "https://data.ca.gov/dataset/housing-element-annual-progress-report-apr-data-by-jurisdiction-and-year",
    "version": "Report years 2018–2025 (resource last modified 2026-10-13)",
    "access_date": "2026-10-15",
-   "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
+   "archive": "data/frozen (SHA-256 in data/frozen/manifest.json)",
    "release_date": "2026-10-13",
    "release_basis": "stated in the version string (pipeline/sources.yaml)"
   },

@@ -203,7 +203,7 @@ def _repo(path: Path, bare: bool = False, origin: str | None = None) -> Path:
 def test_stub_origin_problem_accepts_only_the_dry_runs_bare_repository(tmp_path, monkeypatch):
     import shutil
     import tempfile
-    # D-438: the temporary folder is pinned to one inside tmp_path, so the "outside" case below is outside it wherever the
+    # D-446: the temporary folder is pinned to one inside tmp_path, so the "outside" case below is outside it wherever the
     # checkout sits (a clone made inside the system temporary folder used to put ROOT/outputs inside it too).
     (tmp_path / "t").mkdir()
     monkeypatch.setattr(tempfile, "tempdir", str(tmp_path / "t"))

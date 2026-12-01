@@ -1,0 +1,744 @@
+{
+ "schema_version": 1,
+ "state": "ID",
+ "as_of": "2026-11-26",
+ "source": "Open States people repository (CC0 1.0), github.com/openstates/people",
+ "fields": "name, chamber, district; our district id where a district bundle exists; the member's page on an official site",
+ "members": [
+  {
+   "name": "Mike Moyle",
+   "chamber": "house",
+   "district": "10A",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id43/"
+  },
+  {
+   "name": "Bruce Skaug",
+   "chamber": "house",
+   "district": "10B",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id6708/"
+  },
+  {
+   "name": "Kent Marmon",
+   "chamber": "house",
+   "district": "11A",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2025/id9417/"
+  },
+  {
+   "name": "Lucas Cayler",
+   "chamber": "house",
+   "district": "11B",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2025/id9418/"
+  },
+  {
+   "name": "Jeff Cornilles",
+   "chamber": "house",
+   "district": "12A",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id7802/"
+  },
+  {
+   "name": "Jaron Crane",
+   "chamber": "house",
+   "district": "12B",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id7803/"
+  },
+  {
+   "name": "Brent Crane",
+   "chamber": "house",
+   "district": "13A",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id21/"
+  },
+  {
+   "name": "Steve Tanner",
+   "chamber": "house",
+   "district": "13B",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2025/id9419/"
+  },
+  {
+   "name": "Ted Hill",
+   "chamber": "house",
+   "district": "14A",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id7859/"
+  },
+  {
+   "name": "Josh Tanner",
+   "chamber": "house",
+   "district": "14B",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id7860/"
+  },
+  {
+   "name": "Steve Berch",
+   "chamber": "house",
+   "district": "15A",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id5368/"
+  },
+  {
+   "name": "Dori Healey",
+   "chamber": "house",
+   "district": "15B",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2024/id7861/"
+  },
+  {
+   "name": "Soñia Galaviz",
+   "chamber": "house",
+   "district": "16A",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id7862/"
+  },
+  {
+   "name": "Annie Henderson Haws",
+   "chamber": "house",
+   "district": "16B",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2026/id10055/"
+  },
+  {
+   "name": "John Gannon",
+   "chamber": "house",
+   "district": "17A",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id2144/"
+  },
+  {
+   "name": "Megan Egbert",
+   "chamber": "house",
+   "district": "17B",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2024/id9195/"
+  },
+  {
+   "name": "Ilana Rubel",
+   "chamber": "house",
+   "district": "18A",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id2888/"
+  },
+  {
+   "name": "Brooke Green",
+   "chamber": "house",
+   "district": "18B",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id5374/"
+  },
+  {
+   "name": "Monica Church",
+   "chamber": "house",
+   "district": "19A",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2025/id9422/"
+  },
+  {
+   "name": "Chris Mathias",
+   "chamber": "house",
+   "district": "19B",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2021/id6703/"
+  },
+  {
+   "name": "Mark Sauter",
+   "chamber": "house",
+   "district": "1A",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id7799/"
+  },
+  {
+   "name": "Cornel Rasor",
+   "chamber": "house",
+   "district": "1B",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2024/id9315/"
+  },
+  {
+   "name": "Joe Palmer",
+   "chamber": "house",
+   "district": "20A",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id749/"
+  },
+  {
+   "name": "James Holtzclaw",
+   "chamber": "house",
+   "district": "20B",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id2086/"
+  },
+  {
+   "name": "James Petzke",
+   "chamber": "house",
+   "district": "21A",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id7863/"
+  },
+  {
+   "name": "Jeff Ehlers",
+   "chamber": "house",
+   "district": "21B",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id7805/"
+  },
+  {
+   "name": "John Vander Woude",
+   "chamber": "house",
+   "district": "22A",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id67/"
+  },
+  {
+   "name": "Jason Monks",
+   "chamber": "house",
+   "district": "22B",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id2084/"
+  },
+  {
+   "name": "Chris Bruce",
+   "chamber": "house",
+   "district": "23A",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2025/id9423/"
+  },
+  {
+   "name": "Shawn Dygert",
+   "chamber": "house",
+   "district": "23B",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2025/id9424/"
+  },
+  {
+   "name": "Clint Hostetler",
+   "chamber": "house",
+   "district": "24A",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2025/id9425/"
+  },
+  {
+   "name": "Steve Miller",
+   "chamber": "house",
+   "district": "24B",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id2134/"
+  },
+  {
+   "name": "Don Hall",
+   "chamber": "house",
+   "district": "25A",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2026/id10355/"
+  },
+  {
+   "name": "David Leavitt",
+   "chamber": "house",
+   "district": "25B",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2025/id9426/"
+  },
+  {
+   "name": "Mike Pohanka",
+   "chamber": "house",
+   "district": "26A",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2025/id9427/"
+  },
+  {
+   "name": "Jack Nelsen",
+   "chamber": "house",
+   "district": "26B",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id7838/"
+  },
+  {
+   "name": "Doug Pickett",
+   "chamber": "house",
+   "district": "27A",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id7810/"
+  },
+  {
+   "name": "Clay Handy",
+   "chamber": "house",
+   "district": "27B",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id7811/"
+  },
+  {
+   "name": "Rick Cheatum",
+   "chamber": "house",
+   "district": "28A",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id7812/"
+  },
+  {
+   "name": "Dan Garner",
+   "chamber": "house",
+   "district": "28B",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id7813/"
+  },
+  {
+   "name": "Dustin Manwaring",
+   "chamber": "house",
+   "district": "29A",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id4277/"
+  },
+  {
+   "name": "Tanya Burgoyne",
+   "chamber": "house",
+   "district": "29B",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2025/id9428/"
+  },
+  {
+   "name": "Heather Scott",
+   "chamber": "house",
+   "district": "2A",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id3137/"
+  },
+  {
+   "name": "Dale Hawkins",
+   "chamber": "house",
+   "district": "2B",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id7855/"
+  },
+  {
+   "name": "David Cannon",
+   "chamber": "house",
+   "district": "30A",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id6699/"
+  },
+  {
+   "name": "Ben Fuhriman",
+   "chamber": "house",
+   "district": "30B",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2025/id9429/"
+  },
+  {
+   "name": "Jerald Raymond",
+   "chamber": "house",
+   "district": "31A",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id5382/"
+  },
+  {
+   "name": "Rod Furniss",
+   "chamber": "house",
+   "district": "31B",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id5372/"
+  },
+  {
+   "name": "Stephanie Mickelsen",
+   "chamber": "house",
+   "district": "32A",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id7814/"
+  },
+  {
+   "name": "Erin Bingham",
+   "chamber": "house",
+   "district": "32B",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2026/id10415/"
+  },
+  {
+   "name": "Barbara Ehardt",
+   "chamber": "house",
+   "district": "33A",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id4945/"
+  },
+  {
+   "name": "Marco Erickson",
+   "chamber": "house",
+   "district": "33B",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id6700/"
+  },
+  {
+   "name": "Jon Weber",
+   "chamber": "house",
+   "district": "34A",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id6709/"
+  },
+  {
+   "name": "Britt Raybould",
+   "chamber": "house",
+   "district": "34B",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id5381/"
+  },
+  {
+   "name": "Mike Veile",
+   "chamber": "house",
+   "district": "35A",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2026/id10155/"
+  },
+  {
+   "name": "Josh Wheeler",
+   "chamber": "house",
+   "district": "35B",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id7839/"
+  },
+  {
+   "name": "Vito Barbieri",
+   "chamber": "house",
+   "district": "3A",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id1171/"
+  },
+  {
+   "name": "Jordan Redman",
+   "chamber": "house",
+   "district": "3B",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id7800/"
+  },
+  {
+   "name": "Joe Alfieri",
+   "chamber": "house",
+   "district": "4A",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id7857/"
+  },
+  {
+   "name": "Elaine Price",
+   "chamber": "house",
+   "district": "4B",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id7856/"
+  },
+  {
+   "name": "Ron Mendive",
+   "chamber": "house",
+   "district": "5A",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2021/id2124/"
+  },
+  {
+   "name": "Tony Wisniewski",
+   "chamber": "house",
+   "district": "5B",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id5384/"
+  },
+  {
+   "name": "Lori McCann",
+   "chamber": "house",
+   "district": "6A",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2021/id6955/"
+  },
+  {
+   "name": "Brandon Mitchell",
+   "chamber": "house",
+   "district": "6B",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id6704/"
+  },
+  {
+   "name": "Kyle Harris",
+   "chamber": "house",
+   "district": "7A",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2025/id9415/"
+  },
+  {
+   "name": "Charlie Shepherd",
+   "chamber": "house",
+   "district": "7B",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id6707/"
+  },
+  {
+   "name": "Rob Beiswenger",
+   "chamber": "house",
+   "district": "8A",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2025/id9416/"
+  },
+  {
+   "name": "Faye Thompson",
+   "chamber": "house",
+   "district": "8B",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2025/id9420/"
+  },
+  {
+   "name": "John Shirts",
+   "chamber": "house",
+   "district": "9A",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2025/id9421/"
+  },
+  {
+   "name": "Judy Boyle",
+   "chamber": "house",
+   "district": "9B",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2024/id745/"
+  },
+  {
+   "name": "Jim Woodward",
+   "chamber": "senate",
+   "district": "1",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2021/id5347/"
+  },
+  {
+   "name": "Phil Hart",
+   "chamber": "senate",
+   "district": "2",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id26/"
+  },
+  {
+   "name": "Doug Okuniewicz",
+   "chamber": "senate",
+   "district": "3",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id6706/"
+  },
+  {
+   "name": "Ben Toews",
+   "chamber": "senate",
+   "district": "4",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id7795/"
+  },
+  {
+   "name": "Carl Bjerke",
+   "chamber": "senate",
+   "district": "5",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id7796/"
+  },
+  {
+   "name": "Dan Foreman",
+   "chamber": "senate",
+   "district": "6",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id4269/"
+  },
+  {
+   "name": "Cindy Carlson",
+   "chamber": "senate",
+   "district": "7",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id7776/"
+  },
+  {
+   "name": "Christy Zito",
+   "chamber": "senate",
+   "district": "8",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2021/id4281/"
+  },
+  {
+   "name": "Brandon Shippy",
+   "chamber": "senate",
+   "district": "9",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2024/id9215/"
+  },
+  {
+   "name": "Tammy Nichols",
+   "chamber": "senate",
+   "district": "10",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id5380/"
+  },
+  {
+   "name": "Camille Blaylock",
+   "chamber": "senate",
+   "district": "11",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2025/id9400/"
+  },
+  {
+   "name": "Ben Adams",
+   "chamber": "senate",
+   "district": "12",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id6685/"
+  },
+  {
+   "name": "Brian Lenney",
+   "chamber": "senate",
+   "district": "13",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id7778/"
+  },
+  {
+   "name": "Scott Grow",
+   "chamber": "senate",
+   "district": "14",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id5126/"
+  },
+  {
+   "name": "Codi Galloway",
+   "chamber": "senate",
+   "district": "15",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2021/id6702/"
+  },
+  {
+   "name": "Ali Rabe",
+   "chamber": "senate",
+   "district": "16",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id6687/"
+  },
+  {
+   "name": "Carrie Semmelroth",
+   "chamber": "senate",
+   "district": "17",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id7115/"
+  },
+  {
+   "name": "Janie Ward-Engelking",
+   "chamber": "senate",
+   "district": "18",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id2091/"
+  },
+  {
+   "name": "Melissa Wintrow",
+   "chamber": "senate",
+   "district": "19",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id3139/"
+  },
+  {
+   "name": "Josh Keyser",
+   "chamber": "senate",
+   "district": "20",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2025/id9395/"
+  },
+  {
+   "name": "Treg Bernt",
+   "chamber": "senate",
+   "district": "21",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id7797/"
+  },
+  {
+   "name": "Lori Den Hartog",
+   "chamber": "senate",
+   "district": "22",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id3124/"
+  },
+  {
+   "name": "Todd Lakey",
+   "chamber": "senate",
+   "district": "23",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id2132/"
+  },
+  {
+   "name": "Glenneda Zuiderveld",
+   "chamber": "senate",
+   "district": "24",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id7798/"
+  },
+  {
+   "name": "Josh Kohl",
+   "chamber": "senate",
+   "district": "25",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2025/id9401/"
+  },
+  {
+   "name": "Ron Taylor",
+   "chamber": "senate",
+   "district": "26",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id7836/"
+  },
+  {
+   "name": "Kelly Anthon",
+   "chamber": "senate",
+   "district": "27",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id3524/"
+  },
+  {
+   "name": "Jim Guthrie",
+   "chamber": "senate",
+   "district": "28",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id1179/"
+  },
+  {
+   "name": "James Ruchti",
+   "chamber": "senate",
+   "district": "29",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2024/id52/"
+  },
+  {
+   "name": "Julie VanOrden",
+   "chamber": "senate",
+   "district": "30",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id2129/"
+  },
+  {
+   "name": "Van Burtenshaw",
+   "chamber": "senate",
+   "district": "31",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id3140/"
+  },
+  {
+   "name": "Kevin Cook",
+   "chamber": "senate",
+   "district": "32",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id6686/"
+  },
+  {
+   "name": "Dave Lent",
+   "chamber": "senate",
+   "district": "33",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id5345/"
+  },
+  {
+   "name": "Doug Ricks",
+   "chamber": "senate",
+   "district": "34",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id5383/"
+  },
+  {
+   "name": "Mark Harris",
+   "chamber": "senate",
+   "district": "35",
+   "district_id": null,
+   "official_page": "https://legislature.idaho.gov/legislators/membership/2023/id3584/"
+  }
+ ]
+}

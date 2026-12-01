@@ -1,0 +1,33 @@
+{
+ "schema_version": 1,
+ "state": "NM",
+ "state_name": "New Mexico",
+ "checked_utc": "2026-11-29T19:34:56Z",
+ "check_date": "2026-11-29",
+ "verdict": "checked by hand",
+ "reason": "New Mexico's own site did not answer (not a refusal; asked again on the next run)",
+ "reason_plain": "New Mexico's own legislature site did not answer (not a refusal; it is asked again on every run), and no Open States key was available for this run",
+ "access": {
+  "official_retry": [
+   {
+    "host": "www.nmlegis.gov",
+    "robots_url": "https://www.nmlegis.gov/robots.txt",
+    "checked_utc": "2026-11-29T19:34:56Z",
+    "verdict": "refused",
+    "reason": "RobotsUnavailable: https://www.nmlegis.gov/robots.txt: robots unavailable (URLError); try again later (URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>)"
+   },
+   {
+    "host": "nmlegis.gov",
+    "robots_url": "https://nmlegis.gov/robots.txt",
+    "checked_utc": "2026-11-29T19:34:56Z",
+    "verdict": "refused",
+    "reason": "RobotsUnavailable: https://nmlegis.gov/robots.txt: robots unavailable (URLError); try again later (URLError: <urlopen error [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1081)>)"
+   }
+  ],
+  "reads": []
+ },
+ "bills": [],
+ "encoded_checks": [],
+ "last_read": null,
+ "summary": "New Mexico's official legislative record was not read: New Mexico's own legislature site did not answer (not a refusal; it is asked again on every run), and no Open States key was available for this run. Its bills are checked by hand; none is listed or guessed."
+}

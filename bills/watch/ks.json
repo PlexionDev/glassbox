@@ -1,0 +1,572 @@
+{
+ "schema_version": 1,
+ "state": "KS",
+ "state_name": "Kansas",
+ "checked_utc": "2026-11-27T15:16:45Z",
+ "check_date": "2026-11-27",
+ "verdict": "read",
+ "session": {
+  "name": "2025-2026 biennium",
+  "ends": null,
+  "basis": "Each bill's own measure state in the Legislature's API (dead, enacted or still open) decides, and a bill whose own last action reads 'Died in' a committee has ended whatever its measure state; the API's list of biennia shows whether a new biennium is open."
+ },
+ "rule": {
+  "file": "bills/watch/housing_rule.yaml",
+  "sha256": "4c3050099a2c8373f4500e1b8f3c85b95a6ce50e445bc5ece483503ce989551b",
+  "relevance_sha256": "a9d1fdc045eb5b2dd4ffed45f3e07c168fe2a04fdbb996a358538c895355b286",
+  "restamped": "listing terms and subjects unchanged from the rule file 4c3050099a2c this file was made under"
+ },
+ "access": {
+  "robots": {
+   "host": "www.kslegislature.gov",
+   "robots_url": "https://www.kslegislature.gov/robots.txt",
+   "checked_utc": "2026-11-27T15:16:45Z",
+   "verdict": "robots read",
+   "root_allowed": true
+  },
+  "reads": [
+   {
+    "url": "https://www.kslegislature.gov/api/v1/biennia/",
+    "accessed_utc": "2026-11-27T15:16:46Z",
+    "verdict": "read",
+    "bytes": 267,
+    "sha256": "7ddfb13de4ba331069462fa4580252165c136e86b3cfb905060b490e353ddcb6"
+   },
+   {
+    "url": "https://www.kslegislature.gov/api/v1/bill_status/?biennium=b2025_26&limit=200&offset=0",
+    "accessed_utc": "2026-11-27T15:16:50Z",
+    "verdict": "read",
+    "bytes": 965587,
+    "sha256": "1abad45799935214ddcb207256aa9ad5dac95acf26ee64f8f2e64e2adfc683d5"
+   },
+   {
+    "url": "https://www.kslegislature.gov/api/v1/bill_status/?biennium=b2025_26&limit=200&offset=200",
+    "accessed_utc": "2026-11-27T15:16:55Z",
+    "verdict": "read",
+    "bytes": 868719,
+    "sha256": "089a96acab4d246b6853cdb7099fb95ee4c7b563b41e54be111c978913bb33ab"
+   },
+   {
+    "url": "https://www.kslegislature.gov/api/v1/bill_status/?biennium=b2025_26&limit=200&offset=400",
+    "accessed_utc": "2026-11-27T15:17:00Z",
+    "verdict": "read",
+    "bytes": 894597,
+    "sha256": "14d83e3fb00c3ba45043315710b2323b59a75fcffc6440edfef6e4f4edc0091c"
+   },
+   {
+    "url": "https://www.kslegislature.gov/api/v1/bill_status/?biennium=b2025_26&limit=200&offset=600",
+    "accessed_utc": "2026-11-27T15:17:05Z",
+    "verdict": "read",
+    "bytes": 690623,
+    "sha256": "6ee901bf901cc0d857fa0a13b9578ab889625ddac291aa7a6278090a8e27669f"
+   },
+   {
+    "url": "https://www.kslegislature.gov/api/v1/bill_status/?biennium=b2025_26&limit=200&offset=800",
+    "accessed_utc": "2026-11-27T15:17:09Z",
+    "verdict": "read",
+    "bytes": 668356,
+    "sha256": "55f24bcded44c699e8ff8161ac5b6f68af536b699d46a9b7c993ff99289a1c24"
+   },
+   {
+    "url": "https://www.kslegislature.gov/api/v1/bill_status/?biennium=b2025_26&limit=200&offset=1000",
+    "accessed_utc": "2026-11-27T15:17:14Z",
+    "verdict": "read",
+    "bytes": 798818,
+    "sha256": "7b493396a109998758a3e14382412bbdf4b22b090fd87cb5e7e995491aac4efb"
+   },
+   {
+    "url": "https://www.kslegislature.gov/api/v1/bill_status/?biennium=b2025_26&limit=200&offset=1200",
+    "accessed_utc": "2026-11-27T15:17:19Z",
+    "verdict": "read",
+    "bytes": 783935,
+    "sha256": "15aa92660290e7ec9a40acf710b6f341a513455ab6430a4ad0920e9a35f10891"
+   },
+   {
+    "url": "https://www.kslegislature.gov/api/v1/bill_status/?biennium=b2025_26&limit=200&offset=1400",
+    "accessed_utc": "2026-11-27T15:17:23Z",
+    "verdict": "read",
+    "bytes": 251030,
+    "sha256": "da7045ba3cdb777d2b23fee987cda52f0a808b3c88f7e2d9d28b065592fdcfbf"
+   }
+  ],
+  "active_biennium": "b2025_26"
+ },
+ "bills_in_record": 1336,
+ "bills": [
+  {
+   "id": "hb2025",
+   "number": "HB 2025",
+   "title": "Repealing the three-mile extraterritorial planning and zoning authority for cities.",
+   "plain_title": "AN ACT concerning cities; relating to planning and zoning; eliminating the authority of a city to adopt planning and zoning regulations for land located outside of such city; amending K.S.A. 12-749 and repealing the existing section; also repealing K.S.A. 12-715b, 12-715c and 12-715d.",
+   "sponsor": "House Committee on Federal and State Affairs",
+   "chamber": "House",
+   "status": "Did not pass (dead / failed)",
+   "no_final_action": false,
+   "last_action": "Died in Committee",
+   "last_action_date": "2026-04-10",
+   "printers_numbers": [],
+   "official_url": "https://www.kslegislature.gov/li/b2025_26/measures/hb2025/",
+   "text_url": null,
+   "matched": [
+    "title: zoning"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26"
+  },
+  {
+   "id": "hb2088",
+   "number": "HB 2088",
+   "title": "Requiring local governments to meet specified deadlines for issuing building permits and requiring the department of health and environment to issue a response to an applicant's submitted notice of intent to discharge stormwater runoff from construction activities within 45 days of submission.",
+   "plain_title": "AN ACT concerning housing; enacting the fast-track permits act; requiring local governments to meet specified deadlines for issuing building permits for real estate development; requiring the secretary of health and environment to issue a decision within 45 days on an application for an authorization to discharge stormwater runoff from construction activities under the federal national pollutant discharge elimination system general permit or a rainfall erosivity waiver.",
+   "sponsor": "House Committee on Commerce, Labor and Economic Development",
+   "chamber": "House",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "Approved by Governor on Monday, April 7, 2025",
+   "last_action_date": "2025-04-10",
+   "printers_numbers": [],
+   "official_url": "https://www.kslegislature.gov/li/b2025_26/measures/hb2088/",
+   "text_url": null,
+   "matched": [
+    "title: housing",
+    "title: building permits?"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26"
+  },
+  {
+   "id": "hb2096",
+   "number": "HB 2096",
+   "title": "Providing for transferability of Kansas housing investor tax credits from the year that the credit was originally issued.",
+   "plain_title": "AN ACT concerning income taxation; relating to the Kansas housing investor tax credit; providing for transferability of credits from the year that the credit was originally issued; amending K.S.A. 2024 Supp. 79-32,313 and repealing the existing section.",
+   "sponsor": "House Committee on Taxation",
+   "chamber": "House",
+   "status": "Did not pass: died in Senate Committee",
+   "no_final_action": false,
+   "last_action": "Died in Senate Committee",
+   "last_action_date": "2026-04-10",
+   "printers_numbers": [],
+   "official_url": "https://www.kslegislature.gov/li/b2025_26/measures/hb2096/",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26"
+  },
+  {
+   "id": "hb2119",
+   "number": "HB 2119",
+   "title": "Discontinuing the Kansas affordable housing tax credit for qualified developments receiving a 4% federal tax credit.",
+   "plain_title": "AN ACT concerning taxation; relating to the Kansas affordable housing tax credit act; discontinuing such credit for qualified developments receiving a 4% federal tax credit; amending K.S.A. 2024 Supp. 79-32,306 and repealing the existing section.",
+   "sponsor": "House Committee on Commerce, Labor and Economic Development",
+   "chamber": "House",
+   "status": "Did not pass: died in Senate Committee",
+   "no_final_action": false,
+   "last_action": "Died in Senate Committee",
+   "last_action_date": "2026-04-10",
+   "printers_numbers": [],
+   "official_url": "https://www.kslegislature.gov/li/b2025_26/measures/hb2119/",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26"
+  },
+  {
+   "id": "hb2281",
+   "number": "HB 2281",
+   "title": "Establishing the Kanbucks program to authorize the state treasurer to invest in linked deposits with eligible financial institutions to provide linked deposit loans to eligible borrowers and abolishing the Kansas agricultural production, housing, extraordinary utility costs and economic recovery loan deposit programs and the city utility low-interest loan program.",
+   "plain_title": "AN ACT concerning public moneys; establishing the Kanbucks program; authorizing the state treasurer to invest in linked deposits with eligible financial institutions to provide linked deposit loans to eligible borrowers; abolishing the Kansas agricultural production loan deposit program, the Kansas housing loan deposit program, the extraordinary utility costs loan deposit program, the Kansas economic recovery loan deposit program and the city utility low-interest loan program; providing for the continuation of existing linked deposit loans; amending K.S.A. 2024 Supp. 75-4209 and 75-4237 and repealing the existing sections; also repealing K.S.A. 75-4268, 75-4269, 75-4270, 75-4271, 75-4272, 75-4273, 75-4274, 75-4275, 75-4276, 75-4277, 75-4278, 75-4279, 75-4280, 75-4281 and 75-4282 and K.S.A. 2024 Supp. 75-4283, 75-4284, 75-4285, 75-4286, 75-4287, 75-4288, 75-4289, 75-4290, 75-4291, 75-4292, 75-4293, 75-4294, 75-4295, 75-4296, 75-4297, 75-4298, 75-4299, 75-42,100, 75-42,101 and 75-42,102.",
+   "sponsor": "House Committee on Financial Institutions and Pensions",
+   "chamber": "House",
+   "status": "Did not pass (dead / failed)",
+   "no_final_action": false,
+   "last_action": "Died in Committee",
+   "last_action_date": "2026-04-10",
+   "printers_numbers": [],
+   "official_url": "https://www.kslegislature.gov/li/b2025_26/measures/hb2281/",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26"
+  },
+  {
+   "id": "hb2282",
+   "number": "HB 2282",
+   "title": "Providing that covenants, conditions or restrictions established between January 1, 1948, and December 31, 1958, that restrict the use of real property owned by state educational institutions for only single-family residence purposes and contain discriminatory provisions to restrict ownership or tenancy by race are against public policy and void.",
+   "plain_title": "AN ACT concerning real property; relating to covenants, conditions or restrictions; providing that certain covenants, conditions or restrictions on property owned by a state educational institution that restrict the use of real property to be only for single-family residence purposes or from being used for any purpose other than a single-family residence and contain discriminatory provisions to restrict ownership or tenancy by race are void.",
+   "sponsor": "House Committee on Financial Institutions and Pensions",
+   "chamber": "House",
+   "status": "Did not pass (dead / failed)",
+   "no_final_action": false,
+   "last_action": "Died in Committee",
+   "last_action_date": "2026-04-10",
+   "printers_numbers": [],
+   "official_url": "https://www.kslegislature.gov/li/b2025_26/measures/hb2282/",
+   "text_url": null,
+   "matched": [
+    "title: single-family"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26"
+  },
+  {
+   "id": "hb2289",
+   "number": "HB 2289",
+   "title": "Limiting and discontinuing the Kansas affordable housing tax credit and expanding transferability of Kansas housing investor tax credits.",
+   "plain_title": "AN ACT concerning taxation; relating to the Kansas affordable housing tax credit act; discontinuing such credit for qualified developments receiving a 4% federal tax credit; limiting the aggregate amount of such credit and discontinuing such credit after qualified allocation plan year 2028; relating to the Kansas housing investor tax credit; providing for transferability of credits from the year that the credit was originally issued; amending K.S.A. 2024 Supp. 79-32,306 and 79-32,313 and repealing the existing sections.",
+   "sponsor": "House Committee on Transportation",
+   "chamber": "House",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "Approved by Governor on Thursday, April 24, 2025",
+   "last_action_date": "2025-04-11",
+   "printers_numbers": [],
+   "official_url": "https://www.kslegislature.gov/li/b2025_26/measures/hb2289/",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26"
+  },
+  {
+   "id": "hb2328",
+   "number": "HB 2328",
+   "title": "Providing an exception to restrictions on prison-made housing units to allow the secretary of corrections to establish a program for delivering such units into designated areas.",
+   "plain_title": "AN ACT concerning the secretary of corrections; relating to the prison-made goods act; providing an exception to restrictions on prison-made housing units to allow the secretary of corrections to establish a program for delivering such units into designated areas; amending K.S.A. 75-5275a and repealing the existing section.",
+   "sponsor": "House Committee on Corrections and Juvenile Justice",
+   "chamber": "House",
+   "status": "Did not pass (dead / failed)",
+   "no_final_action": false,
+   "last_action": "Died in Committee",
+   "last_action_date": "2026-04-10",
+   "printers_numbers": [],
+   "official_url": "https://www.kslegislature.gov/li/b2025_26/measures/hb2328/",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26"
+  },
+  {
+   "id": "hb2394",
+   "number": "HB 2394",
+   "title": "Establishing the property tax use value for residential real property, real property used for commercial and industrial purposes and mobile homes used for residential purposes.",
+   "plain_title": "AN ACT concerning property taxation; relating to valuation of residential real property, real property used for commercial and industrial purposes and mobile homes used for residential purposes; establishing the tax use value; amending K.S.A. 79-1439 and repealing the existing section.",
+   "sponsor": "House Committee on Taxation",
+   "chamber": "House",
+   "status": "Did not pass (dead / failed)",
+   "no_final_action": false,
+   "last_action": "Died in Committee",
+   "last_action_date": "2026-04-10",
+   "printers_numbers": [],
+   "official_url": "https://www.kslegislature.gov/li/b2025_26/measures/hb2394/",
+   "text_url": null,
+   "matched": [
+    "title: mobile homes?"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26"
+  },
+  {
+   "id": "hb2619",
+   "number": "HB 2619",
+   "title": "Providing a sales tax exemption for sales of manufactured homes mobile homes and modular homes and materials and services used by a contractor when constructing or remodeling affordable housing for certain organizations.",
+   "plain_title": "AN ACT concerning sales taxation; relating to exemptions; providing a sales tax exemption for sales of manufactured homes, mobile homes or modular homes and sales of materials and services used by a contractor when constructing or remodeling affordable housing for certain not-for-profit organizations; amending K.S.A. 2025 Supp. 79-3606 and repealing the existing section.",
+   "sponsor": "House Committee on Taxation",
+   "chamber": "House",
+   "status": "Did not pass (dead / failed)",
+   "no_final_action": false,
+   "last_action": "Died in Committee",
+   "last_action_date": "2026-04-10",
+   "printers_numbers": [],
+   "official_url": "https://www.kslegislature.gov/li/b2025_26/measures/hb2619/",
+   "text_url": null,
+   "matched": [
+    "title: housing",
+    "title: manufactured (?:housing|homes?)",
+    "title: mobile homes?",
+    "title: modular (?:homes?|housing|construction)"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26"
+  },
+  {
+   "id": "hb2621",
+   "number": "HB 2621",
+   "title": "Providing a property tax exemption for real property owned by a not-for-profit organization and used to provide affordable housing.",
+   "plain_title": "AN ACT concerning property taxation; relating to exemptions; providing a property tax exemption for real property owned by certain not-for-profit organizations and used to provide affordable housing; amending K.S.A. 79-201 and repealing the existing section.",
+   "sponsor": "House Committee on Taxation",
+   "chamber": "House",
+   "status": "Did not pass (dead / failed)",
+   "no_final_action": false,
+   "last_action": "Died in Committee",
+   "last_action_date": "2026-04-10",
+   "printers_numbers": [],
+   "official_url": "https://www.kslegislature.gov/li/b2025_26/measures/hb2621/",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26"
+  },
+  {
+   "id": "hb2644",
+   "number": "HB 2644",
+   "title": "Requiring a county appraiser to adjust the value of personal property mobile homes, residential and commercial property upon final determination or obtain a fee simple appraisal if the appraised value exceeds 5% increase over five years.",
+   "plain_title": "AN ACT concerning property taxation; relating to valuations; requiring a county appraiser to adjust the value of personal property mobile homes, residential and commercial property upon a final determination of valuation appeal or obtain an independent fee simple appraisal if the appraised value exceeds a 5% increase each year for five years; amending K.S.A. 2025 Supp. 79-1460 and repealing the existing section.",
+   "sponsor": "House Committee on Taxation",
+   "chamber": "House",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "Approved by Governor on Monday, April 6, 2026",
+   "last_action_date": "2026-04-09",
+   "printers_numbers": [],
+   "official_url": "https://www.kslegislature.gov/li/b2025_26/measures/hb2644/",
+   "text_url": null,
+   "matched": [
+    "title: mobile homes?"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26"
+  },
+  {
+   "id": "hb2701",
+   "number": "HB 2701",
+   "title": "Permitting nonuniform zoning regulations within a zoning district.",
+   "plain_title": "AN ACT concerning housing; relating to zoning regulations; permitting nonuniform zoning regulations within a zoning district with respect to classes or kinds of buildings or land uses; amending K.S.A. 12-756 and repealing the existing section.",
+   "sponsor": "House Committee on Commerce, Labor and Economic Development",
+   "chamber": "House",
+   "status": "Did not pass (dead / failed)",
+   "no_final_action": false,
+   "last_action": "Died in Committee",
+   "last_action_date": "2026-04-10",
+   "printers_numbers": [],
+   "official_url": "https://www.kslegislature.gov/li/b2025_26/measures/hb2701/",
+   "text_url": null,
+   "matched": [
+    "title: housing",
+    "title: zoning"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26"
+  },
+  {
+   "id": "hb2739",
+   "number": "HB 2739",
+   "title": "Relating to housing code requirements, removing the definition of apartment houses from chapter 31 of the Kansas Statutes Annotated, providing requirements for adoption of the international fire code, 2024 edition, and providing that certain state accessibility standards are not applicable to moderate income housing program and Kansas investor tax credit housing act projects.",
+   "plain_title": "AN ACT concerning housing; relating to housing code requirements; modifying the applicability of design and construction standards and doorway and other interior accessibility requirements; providing certain such state specifications not applicable to moderate income housing program and Kansas investor tax credit housing act projects; relating to fire safety and prevention rules and regulations; removing the definition of apartment houses from chapter 31 of the Kansas Statutes Annotated; providing requirements for adoption of the international fire code, 2024 edition; amending K.S.A. 31-133, 31-134 and 58-1401 and repealing the existing sections; also repealing K.S.A. 31-132a.",
+   "sponsor": "House Committee on Commerce, Labor and Economic Development",
+   "chamber": "House",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "Approved by Governor on Tuesday, April 7, 2026",
+   "last_action_date": "2026-04-09",
+   "printers_numbers": [],
+   "official_url": "https://www.kslegislature.gov/li/b2025_26/measures/hb2739/",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26"
+  },
+  {
+   "id": "sb37",
+   "number": "SB 37",
+   "title": "Repealing the three-mile extraterritorial planning and zoning authority for cities.",
+   "plain_title": "AN ACT concerning cities; relating to planning and zoning; eliminating the authority of a city to adopt planning and zoning regulations for land located outside of such city; amending K.S.A. 12-749 and repealing the existing section; also repealing K.S.A. 12-715b, 12-715c and 12-715d.",
+   "sponsor": "Senate Committee on Federal and State Affairs",
+   "chamber": "Senate",
+   "status": "Did not pass (dead / failed)",
+   "no_final_action": false,
+   "last_action": "Died in Committee",
+   "last_action_date": "2026-04-10",
+   "printers_numbers": [],
+   "official_url": "https://www.kslegislature.gov/li/b2025_26/measures/sb37/",
+   "text_url": null,
+   "matched": [
+    "title: zoning"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26"
+  },
+  {
+   "id": "sb66",
+   "number": "SB 66",
+   "title": "Substitute for SB 66 by Committee on Local Government, Transparency and Ethics - Requiring annual filing of the statement of substantial interests by elected or appointed city or county officials, providing that officials of governmental subdivisions other than cities or counties file statements of substantial interests if any change in substantial interests occurred and requiring governmental officials with a substantial interest in a real estate development project to verbally disclose such interest prior to participating in any discussion, review or action on a proposed zoning change or permit.",
+   "plain_title": "AN ACT concerning state and local governmental ethics; relating to filing requirements of the statement of substantial interests; requiring annual filing by city or county elected or appointed officials; providing that elected or appointed officials of a governmental subdivision other than a city or county file statements of substantial interests if any change in substantial interests occurred; requiring governmental officials with a substantial interest in a real estate development project to verbally disclose such interest prior to first participating in any discussion, review or action on a proposed zoning change or permit; deleting a requirement that a person examining a state disclosure of financial interest shall disclose the person's name, address, occupation and phone number; amending K.S.A. 46-252 and 75-4302a and repealing the existing sections.",
+   "sponsor": "Senate Committee on Local Government, Transparency and Ethics",
+   "chamber": "Senate",
+   "status": "Did not pass: died in House Committee",
+   "no_final_action": false,
+   "last_action": "Died in House Committee",
+   "last_action_date": "2026-04-10",
+   "printers_numbers": [],
+   "official_url": "https://www.kslegislature.gov/li/b2025_26/measures/sb66/",
+   "text_url": null,
+   "matched": [
+    "title: zoning"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26"
+  },
+  {
+   "id": "sb72",
+   "number": "SB 72",
+   "title": "Providing for transferability of Kansas housing investor tax credits from the year that the credit was originally issued.",
+   "plain_title": "AN ACT concerning income taxation; relating to the Kansas housing investor tax credit; providing for transferability of credits from the year that the credit was originally issued; amending K.S.A. 2024 Supp. 79-32,313 and repealing the existing section.",
+   "sponsor": "Senate Committee on Assessment and Taxation",
+   "chamber": "Senate",
+   "status": "Did not pass (dead / failed)",
+   "no_final_action": false,
+   "last_action": "Died in Committee",
+   "last_action_date": "2026-04-10",
+   "printers_numbers": [],
+   "official_url": "https://www.kslegislature.gov/li/b2025_26/measures/sb72/",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26"
+  },
+  {
+   "id": "sb83",
+   "number": "SB 83",
+   "title": "Extending voter franchise in city elections to qualified electors living in areas subject to extraterritorial zoning or subdivision regulations.",
+   "plain_title": "AN ACT concerning cities; relating to city elections; extending voter franchise to qualified electors living in areas subject to extraterritorial zoning or subdivision regulations; amending K.S.A. 12-184b and repealing the existing section.",
+   "sponsor": "Senate Committee on Federal and State Affairs",
+   "chamber": "Senate",
+   "status": "Did not pass (dead / failed)",
+   "no_final_action": false,
+   "last_action": "Died in Committee",
+   "last_action_date": "2026-04-10",
+   "printers_numbers": [],
+   "official_url": "https://www.kslegislature.gov/li/b2025_26/measures/sb83/",
+   "text_url": null,
+   "matched": [
+    "title: zoning",
+    "title: subdivision (?:regulations?|ordinances?|plans?|review|approvals?)"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26"
+  },
+  {
+   "id": "sb112",
+   "number": "SB 112",
+   "title": "Prohibiting cities and counties from requiring land as part of a right-of-way as a condition for issuing a building permit unless the property owner consents and is paid fair compensation.",
+   "plain_title": "AN ACT concerning cities and counties; relating to the issuance of building permits; prohibiting cities and counties from requiring land as part of a right-of-way as a condition for issuing a building permit unless the property owner consents and is paid fair compensation.",
+   "sponsor": "Senate Committee on Local Government, Transparency and Ethics",
+   "chamber": "Senate",
+   "status": "Did not pass (dead / failed)",
+   "no_final_action": false,
+   "last_action": "Died in Committee",
+   "last_action_date": "2026-04-10",
+   "printers_numbers": [],
+   "official_url": "https://www.kslegislature.gov/li/b2025_26/measures/sb112/",
+   "text_url": null,
+   "matched": [
+    "title: building permits?"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26"
+  },
+  {
+   "id": "sb194",
+   "number": "SB 194",
+   "title": "Providing that covenants, conditions or restrictions established between January 1, 1948, and December 31, 1958, that restrict the use of real property owned by state educational institutions for only single-family residence purposes and contain discriminatory provisions to restrict ownership or tenancy by race are against public policy and therefore void.",
+   "plain_title": "AN ACT concerning real property; relating to covenants, conditions or restrictions; providing that certain covenants, conditions or restrictions on property owned by a state educational institution that restrict the use of real property to be only for single-family residence purposes or from being used for any purpose other than a single-family residence, and contain discriminatory provisions to restrict ownership or tenancy by race are void.",
+   "sponsor": "Senate Committee on Federal and State Affairs",
+   "chamber": "Senate",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "Approved by Governor on Wednesday, March 26, 2025",
+   "last_action_date": "2025-04-10",
+   "printers_numbers": [],
+   "official_url": "https://www.kslegislature.gov/li/b2025_26/measures/sb194/",
+   "text_url": null,
+   "matched": [
+    "title: single-family"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26"
+  },
+  {
+   "id": "sb418",
+   "number": "SB 418",
+   "title": "Enacting the by-right housing development act to provide a streamlined permit approval process for by-right housing developments, allowing third-party review of new residential construction development documents and inspection of improvements, requiring political subdivisions to allow certain building provisions for certain single-family residences of a certain size, excluding owner initiated rezoning to a single-family residential district from protest petition provisions and providing for all land within the corporate limits of a city that is zoned for any type of residential use to be considered zoned for single-family residential use.",
+   "plain_title": "AN ACT concerning housing; relating to new housing development; enacting the by-right housing development act providing a streamlined permit approval process for by-right housing developments; allowing for third-party review of new residential construction development documents and inspection of improvements; requiring political subdivisions to allow certain building provisions for certain single-family residences of a certain size; excluding owner initiated rezoning to a single-family residential district from protest petition provisions; providing for all land within the corporate limits of a city that is zoned for any type of residential use to be considered zoned for single-family residential use; amending K.S.A. 12-757 and 12-758 and repealing the existing sections.",
+   "sponsor": "Senator Rose, Senator Masterson",
+   "chamber": "Senate",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "Approved by Governor on Tuesday, April 7, 2026",
+   "last_action_date": "2026-04-09",
+   "printers_numbers": [],
+   "official_url": "https://www.kslegislature.gov/li/b2025_26/measures/sb418/",
+   "text_url": null,
+   "matched": [
+    "title: housing",
+    "title: residential (?:construction|development|units?|building|zoning|parking|lots?)",
+    "title: zoned",
+    "title: by-right",
+    "title: single-family"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-26"
+  }
+ ],
+ "encoded_checks": [],
+ "summary": "21 housing bills in Kansas's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox); 0 new or changed since the last check.",
+ "last_read": "2026-11-27T15:16:45Z"
+}

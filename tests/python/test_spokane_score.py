@@ -423,7 +423,7 @@ def test_the_registered_inputs_match_data_processed():
     if "inputs_pinned" not in reg:
         pytest.skip("the registration on this commit predates amendment 1 (D-419)")
     prov = S.ROOT / "data/processed/provenance.json"
-    if prov.is_file() and json.loads(prov.read_text()).get("mode") == "fixtures":  # D-438: live data only, said aloud
+    if prov.is_file() and json.loads(prov.read_text()).get("mode") == "fixtures":  # D-446: live data only, said aloud
         pytest.skip("data/processed holds fixture tables (make data FIXTURES=1); the registration pins the live tables' SHA-256, "
                     "so this check runs on live or mixed data (make data-live); the scorer itself still refuses any mismatch")
     assert S.inputs_problems(S.ROOT, reg) == []

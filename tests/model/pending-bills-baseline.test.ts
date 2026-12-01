@@ -1,5 +1,5 @@
 /**
- * D-438: pending bills never enter the current-law baseline. A current-law run on the committed offline samples gives the
+ * D-446: pending bills never enter the current-law baseline. A current-law run on the committed offline samples gives the
  * same figures (every block of the run file; only the run's identity may differ) when no pending bill definition is
  * present and when an extra one is added, as in the repository as it stands.
  *

@@ -33,7 +33,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          fetch-depth: 0 # tests read recorded commits (dry runs, earlier bundles); a shallow checkout lacks them (D-438)
+          fetch-depth: 0 # tests read recorded commits (dry runs, earlier bundles); a shallow checkout lacks them (D-446)
       - uses: astral-sh/setup-uv@v10.3.3
         with:
           version: "0.11.6"
@@ -54,7 +54,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          fetch-depth: 0 # tests read recorded commits (dry runs, earlier bundles); a shallow checkout lacks them (D-438)
+          fetch-depth: 0 # tests read recorded commits (dry runs, earlier bundles); a shallow checkout lacks them (D-446)
       - uses: astral-sh/setup-uv@v10.3.3
         with:
           version: "0.11.6"
@@ -133,7 +133,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          fetch-depth: 0 # tests read recorded commits (dry runs, earlier bundles); a shallow checkout lacks them (D-438)
+          fetch-depth: 0 # tests read recorded commits (dry runs, earlier bundles); a shallow checkout lacks them (D-446)
       - uses: astral-sh/setup-uv@v10.3.3
         with:
           version: "0.11.6"

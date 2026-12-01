@@ -1,0 +1,54 @@
+{
+ "schema_version": 1,
+ "state": "SC",
+ "state_name": "South Carolina",
+ "checked_utc": "2026-11-29T17:36:49Z",
+ "check_date": "2026-11-29",
+ "verdict": "read",
+ "session": {
+  "name": "126th General Assembly",
+  "ends": null,
+  "basis": "LegiScan's status codes decide enactment, vetoes and failure."
+ },
+ "rule": {
+  "file": "bills/watch/housing_rule.yaml",
+  "sha256": "4c3050099a2c8373f4500e1b8f3c85b95a6ce50e445bc5ece483503ce989551b",
+  "relevance_sha256": "a9d1fdc045eb5b2dd4ffed45f3e07c168fe2a04fdbb996a358538c895355b286",
+  "restamped": "listing terms and subjects unchanged from the rule file 4c3050099a2c this file was made under"
+ },
+ "access": {
+  "channel": "LegiScan API",
+  "reads": [
+   {
+    "url": "https://api.legiscan.com/?op=getMasterList&state=SC",
+    "accessed_utc": "2026-11-29T17:36:49Z",
+    "verdict": "read",
+    "bytes": 2934257,
+    "sha256": "824da99051527c60df2cbd707bd0ddae5b4a85700a385255fb373dfa9025658a"
+   }
+  ],
+  "session": "126th General Assembly",
+  "earlier_channels": {
+   "recorded_refusal": "terms unclear for this use: scstatehouse.gov's disclaimer says the information is \"intended for personal, not commercial, uses\"; a public open-source project is neither plainly personal nor commercial, so the conservative default applies and the South Carolina Code is not used until the reading is settled",
+   "reads": [],
+   "open_states": {
+    "channel": "Open States API v3",
+    "reads": [
+     {
+      "url": "https://v3.openstates.org/jurisdictions/ocd-jurisdiction/country:us/state:sc/government?include=legislative_sessions",
+      "accessed_utc": "2026-11-29T17:36:49Z",
+      "verdict": "refused or error",
+      "reason": "HTTPError: HTTP Error 429: Too Many Requests"
+     }
+    ]
+   }
+  },
+  "source": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)"
+ },
+ "bills_in_record": 0,
+ "bills": [],
+ "encoded_checks": [],
+ "summary": "0 housing bills in South Carolina's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox).",
+ "last_read": "2026-11-29T17:36:49Z",
+ "source": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)"
+}

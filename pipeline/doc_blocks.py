@@ -107,7 +107,7 @@ def md(segs, cell: bool = False) -> str:
 
 
 def named(segs: list) -> list:
-    """D-438: the same segments with each decision or experiment code written as its record's plain name (the
+    """D-446: the same segments with each decision or experiment code written as its record's plain name (the
     submission documents carry no code; pipeline/record_names.py)."""
     def one(x):
         if not (isinstance(x, Lit) and x.kind == "ref" and CODE.fullmatch(x.text)):
@@ -780,7 +780,7 @@ e188_registration = ma_e188
 
 
 def e188_disclosures(c: Ctx) -> str:
-    """The same text in docs/DISCLOSURES.md, with plain record names in place of the codes (D-438)."""
+    """The same text in docs/DISCLOSURES.md, with plain record names in place of the codes (D-446)."""
     f = _e188_checks_ok(c)
     core = e188_core(c)
     if core[0] != Lit("ref", "E-188"):
@@ -848,7 +848,7 @@ d345_weakness = d345_ranges
 
 
 def d345_disclosures(c: Ctx) -> str:
-    """The same sentence in docs/DISCLOSURES.md, with plain record names in place of the codes (D-438)."""
+    """The same sentence in docs/DISCLOSURES.md, with plain record names in place of the codes (D-446)."""
     segs = d345_segs(c)
     if segs[:6] != ["County ranges were briefly ", Lit("ref", "D-336"), " (", Lit("ref", "D-341"), "). ", Lit("ref", "E-189")]:
         raise SystemExit("d345_segs no longer opens as the Disclosures copy expects: rewrite d345_disclosures")

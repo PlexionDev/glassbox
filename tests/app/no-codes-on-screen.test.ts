@@ -26,7 +26,7 @@ const PUB = join(ROOT, "app", "public", "bundles");
 const J = (p: string) => JSON.parse(readFileSync(p, "utf8")) as unknown;
 // coordinator ruling after D-396: no D- or E- code on screen at all
 const D = /\b[DE]-\d{2,4}[a-z]?\b/;
-// D-438: nor an internal letter-and-number tag in parentheses, such as (T5), (W4), (N1), (K7), (L0) or (M2, M3): benchmark,
+// D-446: nor an internal letter-and-number tag in parentheses, such as (T5), (W4), (N1), (K7), (L0) or (M2, M3): benchmark,
 // plan, check, evidence, funnel-step and mechanism ids. The quantile labels P10 to P95 are words a reader is taught, not tags.
 const TAG = /\((?!P\d\d\b)[A-Z]\d{1,2}[a-z]?(?:\s*(?:,|;|and|to)\s*(?!P\d\d\b)[A-Z]\d{1,2}[a-z]?)*\s*[),;:]/;
 const clean = (where: string, s: string | null | undefined) => { if (s) { assert.doesNotMatch(s, D, `${where}: ${s}`); assert.doesNotMatch(s, TAG, `${where}: ${s}`); } };
@@ -94,7 +94,7 @@ test("component text: no decision code in JSX text or visible string props (sour
   }
 });
 
-// D-438: Show the math (components/ShowMath.tsx) shows the run's chain, sources and method notes through namedCodes, the
+// D-446: Show the math (components/ShowMath.tsx) shows the run's chain, sources and method notes through namedCodes, the
 // rules record through recordLabel; every state and every choice, every economy's derived steps, the separate lines' chains.
 test("Show the math shows no decision code and no internal tag, for every state and choice", () => {
   let n = 0;
@@ -178,8 +178,10 @@ test("sources views: every shipped string with a code reads without one once its
 });
 
 test("sources views: the panel shows named records, never the bare code list", () => {
+  // D-443: the panel opens the shared readable view; the records behind it are named there (lib/provenance.ts, recordLabel)
   const src = readFileSync(join(ROOT, "app", "src", "components", "workspace", "Sources.tsx"), "utf8");
-  assert.match(src, /namedCodes\(l\)/);
-  assert.match(src, /used\.map\(recordLabel\)/);
-  assert.doesNotMatch(src, /Codes used/);
+  assert.match(src, /<ProvenanceFor meta=\{meta\}/);
+  const lib = readFileSync(join(ROOT, "app", "lib", "provenance.ts"), "utf8");
+  assert.match(lib, /plainRecord\(recordLabel\(c\)\)/);
+  assert.doesNotMatch(src + lib, /Codes used/);
 });

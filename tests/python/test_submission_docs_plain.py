@@ -1,4 +1,4 @@
-"""D-438: the submission documents read in plain words: no decision, experiment or Rules Gate code, and no en or em dash.
+"""D-446: the submission documents read in plain words: no decision, experiment or Rules Gate code, and no en or em dash.
 
 Disclosures, Data Provenance and the README name each record instead of its number (pipeline/record_names.py, from
 app/lib/plain.ts RECORD_NAMES) and say once which file holds each kind of record. Comments, generated blocks and

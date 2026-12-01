@@ -15,7 +15,8 @@ summary: >-
 jurisdictions:
   - place: Texas
     measure: SB 840 (2025), by right in cities over 150,000 in counties over 300,000; no set-aside; cities may require at most 1 parking space per home
-    primary_text: {status: verified, register_id: TX-SB840-2025, verified_by: null}
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+    note: "Withdrawn (D-444): the primary text came only from a page the access gate refuses, so the register entry and this variant were withdrawn and the variant is not run."
   - place: Florida
     measure: Live Local Act, SB 102 (2023); 40% of homes affordable (≤ 120% AMI) for 30 years; administrative approval
     primary_text: {status: verified, register_id: FL-SB102-2023, verified_by: null}
@@ -47,8 +48,8 @@ jurisdictions:
     note: Not run (a capped conversion rule, not a commercial-zone rule).
   - place: New Hampshire
     measure: HB 631 (2025), reported multifamily on commercially zoned land from 2026-07-01
-    primary_text: {status: unverified, register_id: NH-HB631-2025, verified_by: null}
-    note: Register "unverified, secondary only"; not encoded as law. New Hampshire runs are what-if runs of the variants.
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+    note: "Withdrawn (D-444): the only source was a secondary page that is not an official text (a news reprint, a terms-limited research page or an unofficial bill tracker), so the register entry was withdrawn. Earlier note: Register \"unverified, secondary only\"; not encoded as law. New Hampshire runs are what-if runs of the variants."
 mechanisms:
   - mechanism: M1
     change: Commercial parcels become eligible for multifamily or mixed-use buildings; base = ACS homes × commercial parcels per 1,000 homes.
