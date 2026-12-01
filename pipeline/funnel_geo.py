@@ -1168,7 +1168,7 @@ def write_bundle(base: Base, run: dict, alt: dict, levers: list | None = None, o
         out: dict = {"reach": status}
         if bill == "tod" and not reached_run:
             from pipeline.withdrawn_inputs import RAIL_NOT_AVAILABLE, rail_missing
-            if rail_missing():  # Paul (2026-11-30): no station area while rail stops are missing: no figure, never 0
+            if rail_missing("42"):  # Paul (2026-11-30): no station area while rail stops are missing: no figure, never 0
                 out["not_available"] = RAIL_NOT_AVAILABLE
         if reached_run and bill == "middle":
             out["homes_per_lot"] = {"min": 2, "max": B.lever_homes.get("middle", MIDDLE_MAX_UNITS)}

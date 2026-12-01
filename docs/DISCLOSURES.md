@@ -575,3 +575,13 @@ Until the national map of rail stops can be read from an allowed source, a state
 
 A replacement rail stop source will be used only if it states an open licence, or the agency's published developer terms allow reuse without restrictions that conflict with the contest rules. An agency feed is not treated as federal public domain. Federal station datasets are being checked. Paul decides before any source is used.
 
+
+# Rail Stations From the National Transit Database Facility Inventory (December 1, 2026)
+
+Paul approved the Federal Transit Administration's National Transit Database Facility Inventory (2024 report year, published on data.transportation.gov; license "Public Domain U.S. Government") as the source for rail stop locations on December 1, 2026. It replaces the national map of rail stops that could no longer be read from an allowed source. Agency rail schedule feeds with no stated license stay out, under Paul's ruling of November 30.
+
+Only stations the inventory gives with map coordinates are used: 3,184 of its 4,126 rail station facilities nationally, and in Pennsylvania 344 of 363 (all 290 of SEPTA's and all 60 of Pittsburgh Regional Transit's stations). Stations listed by street address only stay missing; they are not placed on the map from their addresses. Where a state's estimate leaves some stations out, it says how many, and the range reads low near them.
+
+The transit estimate shows figures again wherever a state has rail stations with coordinates, Pennsylvania included. Colorado and Ohio have rail stations, but the inventory lists all of them by street address only: their estimates count frequent bus stops only and say so, and any state, county or district there with no station area at all reads "Not available yet: rail stop data missing", with no figure. A state with no rail station in the inventory is treated as before rail stops were withdrawn: frequent bus stops only, and a zero is a zero.
+
+The inventory lists station facilities, not every curbside stop, and has no route lines, so trolley stops that run in street traffic cannot be told apart from stations and every listed station counts; before, a few Philadelphia trolley lines' stops were left out. Each station is placed in the county of its nearest census tract.

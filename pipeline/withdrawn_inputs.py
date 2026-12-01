@@ -35,5 +35,15 @@ def withdrawn_tables() -> set[str]:
 RAIL_NOT_AVAILABLE = "Not available yet: rail stop data missing"
 
 
-def rail_missing() -> bool:
-    return "rail_stops" in withdrawn_tables()
+def rail_missing(state_fips: str, coverage: Path = ROOT / "data/processed/rail_station_coverage.parquet") -> bool:
+    """True when the state has no rail stops to count: the layer is withdrawn, or (D-447, the NTD Facility Inventory) the
+    inventory lists the state's rail stations by street address only, none with map coordinates (cli/run.ts
+    RAIL_ADDRESS_ONLY). A state the inventory lists no rail station for is not missing: a zero there is a zero."""
+    if "rail_stops" in withdrawn_tables():
+        return True
+    if not coverage.exists():
+        return False
+    import polars as pl
+
+    row = pl.read_parquet(coverage).filter(pl.col("state_fips") == state_fips)
+    return row.height > 0 and row["stations"][0] > 0 and row["with_coordinates"][0] == 0

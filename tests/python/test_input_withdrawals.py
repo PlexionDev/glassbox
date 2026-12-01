@@ -16,7 +16,7 @@ def test_withdrawals_apply_only_when_registered_as_applied_or_measured(monkeypat
     monkeypatch.delenv("GLASSBOX_D444_APPLY", raising=False)
     assert W.withdrawn_tables() == (set() if not REG["applied"] else {w["table"] for w in REG["withdrawn"] if "feeds" not in w})
     monkeypatch.setenv("GLASSBOX_D444_APPLY", "1")
-    assert W.withdrawn_tables() == {"flood_insurance_county", "hazard_flood_county", "laus_county_annual", "ppi_residential_inputs_annual", "rail_stops"}
+    assert W.withdrawn_tables() == {"flood_insurance_county", "hazard_flood_county", "laus_county_annual", "ppi_residential_inputs_annual"}  # D-447: rail_stops re-sourced (resolved_by_ruling)
 
 
 def test_every_withdrawal_states_its_replacement_and_what_moves():

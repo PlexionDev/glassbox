@@ -26,7 +26,7 @@ The code in this repository builds every input table from public sources (`pipel
 ### Summary of availability
 
 - [x] All data **are** publicly available (no keys, accounts or fees).
-- [x] Some data **cannot be fetched again by script**: four sources whose terms clear are now refused by the source guard (FEMA NRI, OpenFEMA NFIP, BTS rail stops, California HCD APR; decision record "terms-hunt rulings"), so a replicator gets their committed tables, not fresh copies; and the published runs record data mode "mixed" (their input tables were built over more than one pipeline pass, in more than one mode), so each table's checksum in a run's Reproduce block, not one mode, says what was used. Details in [data/README.md](data/README.md).
+- [x] Some data **cannot be fetched again by script**: three sources whose terms clear are now refused by the source guard (FEMA NRI, OpenFEMA NFIP, California HCD APR; decision record "terms-hunt rulings"; the BTS rail stops they once included were replaced by the NTD Facility Inventory on 2026-12-01), so a replicator gets their committed tables, not fresh copies; and the published runs record data mode "mixed" (their input tables were built over more than one pipeline pass, in more than one mode), so each table's checksum in a run's Reproduce block, not one mode, says what was used. Details in [data/README.md](data/README.md).
 - [ ] Some data **cannot be made** publicly available.
 - [ ] **No data can be made** publicly available.
 
@@ -36,7 +36,7 @@ Every source (publisher, URL, version, access date, license or terms, and cleani
 
 | Source | Terms | How Glassbox complies |
 | ------ | ----- | --------------------- |
-| U.S. DOT/BTS National Transit Map | CC-BY 3.0 US | Attribution in [NOTICE](NOTICE) and the app |
+| FTA National Transit Database Facility Inventory (rail stations) | Public Domain U.S. Government | Attribution in [NOTICE](NOTICE); stations with map coordinates only |
 | FEMA OpenFEMA (NFIP policies), FEMA National Risk Index | U.S. Government works with FEMA terms: "not endorsed by FEMA" notice, no re-identification, no reverse engineering of underlying data, deletion on request | County aggregates only; raw records never committed; `make purge-fema` ([docs/DISCLOSURES.md](docs/DISCLOSURES.md)) |
 | USDA Forest Service Research Data Archive (wildfire) | CC-BY | Citation in NOTICE |
 | California HCD Annual Progress Reports (data.ca.gov) | "No restrictions on public use"; written confirmation requested | County × year sums only |
@@ -104,7 +104,7 @@ Apache License 2.0 ([LICENSE](LICENSE)); third-party data attributions in [NOTIC
 
 1. `make setup`: install pinned dependencies and git hooks.
 2. `make data`: build every input table from the committed extracts (offline). For live data instead: `make data-live` (and optionally `make data-flood-national`).
-   Known limit (checked 2026-11-07, decision record "terms-hunt rulings"): four sources whose terms clear can no longer be fetched afresh by script, because the source guard now refuses them (FEMA NRI and OpenFEMA NFIP: fema.gov robots disallow an AI agent on those paths; BTS rail stops: robots answer HTTP 403; California HCD APR: data.ca.gov robots disallow its query path). `make data-live` marks each "limited (decision record "BLS documented data products only")" in `data/processed/provenance.json` and keeps its stored table, so outputs are unchanged; it does not work around the refusal. Details: [docs/DATA_PROVENANCE.md](docs/DATA_PROVENANCE.md), Known Limitations.
+   Known limit (checked 2026-11-07, decision record "terms-hunt rulings"): three sources whose terms clear can no longer be fetched afresh by script, because the source guard now refuses them (FEMA NRI and OpenFEMA NFIP: fema.gov robots disallow an AI agent on those paths; California HCD APR: data.ca.gov robots disallow its query path). Rail stops, once a fourth (BTS: robots answer HTTP 403), now come from the NTD Facility Inventory on data.transportation.gov. `make data-live` marks each "limited (decision record "BLS documented data products only")" in `data/processed/provenance.json` and keeps its stored table, so outputs are unchanged; it does not work around the refusal. Details: [docs/DATA_PROVENANCE.md](docs/DATA_PROVENANCE.md), Known Limitations.
 3. `make test`: Python and TypeScript suites, network disabled.
 4. `make dashboard-data`: every extract the web app and its generated outputs read, each remade from stored runs and committed records (none changes a model number). Run it before step 5 and before `make sensitivity` or `make briefs-runs`, from an `outputs/` folder with no `outputs/cache/sensitivity_*` files: the lever-grid, combined-bills and funnel runs are live-path runs that read the sensitivity panel from that cache only, and they were made without it, so a panel left there by a later step changes their files (their `sensitivity` block only; no figure moves; validation/freeze5/repro_diagnosis.md). The scripts set `GLASSBOX_GRID_KEY` for each run themselves.
    - `make lever-grid`: the stored lever runs (`app/scripts/lever-grid.ts`, needs the live tables of `make data-live`), then `app/public/bundles/pa/levers.json` (`app/scripts/build-levers.ts`; official settings must reproduce the published figures);

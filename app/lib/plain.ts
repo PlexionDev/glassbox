@@ -234,6 +234,7 @@ export const RECORD_NAMES: Record<string, { kind: RecordKind; name: string; file
   "D-443": d("one readable sources view for every figure"),
   "D-444": d("transit homes by station area, withdrawn statute texts and one measure per assumption panel"),
   "D-446": d("submission documents in plain words, and no internal tags on screen"),
+  "D-447": d("rail stations from the transit database facility inventory"),
   "E-043": e("recession stress path"),
   "E-053": e("ADU other-types variant"),
   "E-054": e("detached ADU benchmark refit"),
