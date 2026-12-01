@@ -90,6 +90,13 @@ def ls_get(op: str, params: dict, key, transport=None, counter: Path = COUNTER) 
         return None, row | {"verdict": "refused or error", "reason": redact(f"{type(e).__name__}: {str(e)[:300]}")}
 
 
+# Bill numbers as LegiScan publishes them, by the prefixes legislatures give their bills (not resolutions): HB and SB;
+# H and S (Rhode Island, South Carolina, Idaho, Vermont); A and S (New York, New Jersey); AB (Nevada, Wisconsin,
+# California); LD (Maine); LB (Nebraska); HF and SF (Iowa, Minnesota); B (the District of Columbia, as B26-0123).
+# Until 2026-12-01 only HB and SB were read, so states numbering bills otherwise listed none (first daily run).
+BILL_NUMBER = re.compile(r"(HB|SB|H|S|A|AB|LD|LB|HF|SF|B)(?:\d{2}-)?0*(\d+)")
+
+
 def parse_masterlist(d: dict, abbr: str) -> list[dict]:
     """The watch's record shape from a getMasterList answer (bills only; status as LegiScan publishes it)."""
     ml = d.get("masterlist") or {}
@@ -99,14 +106,17 @@ def parse_masterlist(d: dict, abbr: str) -> list[dict]:
         if k == "session" or not isinstance(b, dict):
             continue
         num = re.sub(r"\s+", "", (b.get("number") or "").upper())
-        m = re.fullmatch(r"(HB|SB)0*(\d+)", num)
+        m = BILL_NUMBER.fullmatch(num)
         if not m:  # resolutions and other measures are not listed
             continue
         num = f"{m.group(1)} {int(m.group(2))}"
         out.append({
             "id": re.sub(r"[^a-z0-9]", "", num.lower()), "number": num, "session_year": str(sess.get("session_name") or ""),
-            "title": re.sub(r"\s+", " ", b.get("title") or "").strip(), "plain_title": re.sub(r"\s+", " ", b.get("description") or "").strip() or None,
-            "sponsor": None, "chamber": "House" if num.startswith("H") else "Senate",
+            "title": re.sub(r"\s+", " ", b.get("title") or "").strip(), "plain_title": None,
+            # LegiScan's description is a long title in some states and a summary in others; the written rule reads
+            # titles only, so it is kept apart and never matched (coordinator, 2026-11-29; as Hawaii's summaries)
+            "summary": re.sub(r"\s+", " ", b.get("description") or "").strip() or None,
+            "sponsor": None, "chamber": {"H": "House", "S": "Senate", "A": "Assembly"}.get(num[0], "Legislature") if not num.startswith(("LD", "LB", "B ")) else "Legislature",
             "last_action": b.get("last_action"), "last_action_date": b.get("last_action_date"), "last_action_chamber": None,
             "printers_numbers": [], "final": {4: "enacted", 5: "vetoed", 6: "ended"}.get(b.get("status")),
             "subjects": [], "url": b.get("url"), "record_updated": b.get("status_date"),

@@ -2,8 +2,8 @@
  "schema_version": 1,
  "state": "MO",
  "state_name": "Missouri",
- "checked_utc": "2026-11-29T17:36:47Z",
- "check_date": "2026-11-29",
+ "checked_utc": "2026-12-01T06:17:38Z",
+ "check_date": "2026-12-01",
  "verdict": "read",
  "session": {
   "name": "2026 Regular Session",
@@ -12,16 +12,15 @@
  },
  "rule": {
   "file": "bills/watch/housing_rule.yaml",
-  "sha256": "4c3050099a2c8373f4500e1b8f3c85b95a6ce50e445bc5ece483503ce989551b",
-  "relevance_sha256": "a9d1fdc045eb5b2dd4ffed45f3e07c168fe2a04fdbb996a358538c895355b286",
-  "restamped": "listing terms and subjects unchanged from the rule file 4c3050099a2c this file was made under"
+  "sha256": "5041b5d0243071190d4dd0675b1e457c1b109d53849ed3ae199e1c73a7bd2682",
+  "relevance_sha256": "ca00db3b5186bcca546832228ba95e9776b8a08eec8cd457dc466c05a8fc84d6"
  },
  "access": {
   "channel": "LegiScan API",
   "reads": [
    {
     "url": "https://api.legiscan.com/?op=getMasterList&state=MO",
-    "accessed_utc": "2026-11-29T17:36:47Z",
+    "accessed_utc": "2026-12-01T06:17:38Z",
     "verdict": "read",
     "bytes": 1504526,
     "sha256": "d1dfa7afb901db0d0e4ae906ff94f4fc0365167722089c4a846feb22b6bbeeec"
@@ -36,7 +35,7 @@
     "reads": [
      {
       "url": "https://v3.openstates.org/jurisdictions/ocd-jurisdiction/country:us/state:mo/government?include=legislative_sessions",
-      "accessed_utc": "2026-11-29T17:36:47Z",
+      "accessed_utc": "2026-12-01T06:17:38Z",
       "verdict": "refused or error",
       "reason": "HTTPError: HTTP Error 429: Too Many Requests"
      }
@@ -51,7 +50,7 @@
    "id": "hb1715",
    "number": "HB 1715",
    "title": "Establishes tax incentives in relation to workforce and disaster recovery housing",
-   "plain_title": "Establishes tax incentives in relation to workforce and disaster recovery housing",
+   "plain_title": null,
    "sponsor": null,
    "chamber": "House",
    "status": "In the legislature",
@@ -65,7 +64,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -73,7 +72,7 @@
    "id": "hb1716",
    "number": "HB 1716",
    "title": "Creates an opportunity for entities to establish a workforce housing investment fund",
-   "plain_title": "Creates an opportunity for entities to establish a workforce housing investment fund",
+   "plain_title": null,
    "sponsor": null,
    "chamber": "House",
    "status": "In the legislature",
@@ -87,7 +86,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -95,7 +94,7 @@
    "id": "hb1791",
    "number": "HB 1791",
    "title": "Establishes building permit issuance deadlines",
-   "plain_title": "Establishes building permit issuance deadlines",
+   "plain_title": null,
    "sponsor": null,
    "chamber": "House",
    "status": "In the legislature",
@@ -109,7 +108,7 @@
     "title: building permits?"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -117,7 +116,7 @@
    "id": "hb1851",
    "number": "HB 1851",
    "title": "Establishes the \"Building Permit Reform Act\"",
-   "plain_title": "Establishes the \"Building Permit Reform Act\"",
+   "plain_title": null,
    "sponsor": null,
    "chamber": "House",
    "status": "In the legislature",
@@ -131,7 +130,7 @@
     "title: building permits?"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -139,7 +138,7 @@
    "id": "hb2345",
    "number": "HB 2345",
    "title": "Authorizes tax credits for developing or renting housing for victims of domestic violence",
-   "plain_title": "Authorizes tax credits for developing or renting housing for victims of domestic violence",
+   "plain_title": null,
    "sponsor": null,
    "chamber": "House",
    "status": "In the legislature",
@@ -153,7 +152,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -161,7 +160,7 @@
    "id": "hb2454",
    "number": "HB 2454",
    "title": "Establishes provisions relating to discriminatory employment practices and discriminatory housing practices based on a person's private medical history or medical choices",
-   "plain_title": "Establishes provisions relating to discriminatory employment practices and discriminatory housing practices based on a person's private medical history or medical choices",
+   "plain_title": null,
    "sponsor": null,
    "chamber": "House",
    "status": "In the legislature",
@@ -175,7 +174,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -183,7 +182,7 @@
    "id": "hb2455",
    "number": "HB 2455",
    "title": "Modifies provisions relating to unlawful discriminatory practices and establishes the Missouri Fair Housing Act",
-   "plain_title": "Modifies provisions relating to unlawful discriminatory practices and establishes the Missouri Fair Housing Act",
+   "plain_title": null,
    "sponsor": null,
    "chamber": "House",
    "status": "In the legislature",
@@ -197,7 +196,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -205,7 +204,7 @@
    "id": "hb2491",
    "number": "HB 2491",
    "title": "Modifies provisions for senior housing subsidies",
-   "plain_title": "Modifies provisions for senior housing subsidies",
+   "plain_title": null,
    "sponsor": null,
    "chamber": "House",
    "status": "In the legislature",
@@ -219,7 +218,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -227,7 +226,7 @@
    "id": "hb2499",
    "number": "HB 2499",
    "title": "Establishes provisions relating to purpose-built student housing",
-   "plain_title": "Establishes provisions relating to purpose-built student housing",
+   "plain_title": null,
    "sponsor": null,
    "chamber": "House",
    "status": "In the legislature",
@@ -241,7 +240,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -249,7 +248,7 @@
    "id": "hb2599",
    "number": "HB 2599",
    "title": "Changes a user fee collected by recorders of deeds for the Missouri housing trust fund from three dollars to nine dollars",
-   "plain_title": "Changes a user fee collected by recorders of deeds for the Missouri housing trust fund from three dollars to nine dollars",
+   "plain_title": null,
    "sponsor": null,
    "chamber": "House",
    "status": "In the legislature",
@@ -263,7 +262,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -271,7 +270,7 @@
    "id": "hb2830",
    "number": "HB 2830",
    "title": "Changes a user fee collected by recorders of deeds for the Missouri housing trust fund from three dollars to nine dollars",
-   "plain_title": "Changes a user fee collected by recorders of deeds for the Missouri housing trust fund from three dollars to nine dollars",
+   "plain_title": null,
    "sponsor": null,
    "chamber": "House",
    "status": "In the legislature",
@@ -285,7 +284,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -293,7 +292,7 @@
    "id": "hb2847",
    "number": "HB 2847",
    "title": "Amends provisions governing changes made to local zoning regulations in certain home rule cities",
-   "plain_title": "Amends provisions governing changes made to local zoning regulations in certain home rule cities",
+   "plain_title": null,
    "sponsor": null,
    "chamber": "House",
    "status": "In the legislature",
@@ -307,7 +306,7 @@
     "title: zoning"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -315,7 +314,7 @@
    "id": "hb2898",
    "number": "HB 2898",
    "title": "Modifies provisions relating to boards of directors of newly established land bank agencies",
-   "plain_title": "Modifies provisions relating to boards of directors of newly established land bank agencies",
+   "plain_title": null,
    "sponsor": null,
    "chamber": "House",
    "status": "In the legislature",
@@ -329,7 +328,7 @@
     "title: land banks?"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -337,7 +336,7 @@
    "id": "hb2991",
    "number": "HB 2991",
    "title": "Establishes provisions governing municipal regulation of certain mixed-use and multifamily residential development projects and conversion of certain commercial buildings to mixed-use and multifamily residential occupancy",
-   "plain_title": "Establishes provisions governing municipal regulation of certain mixed-use and multifamily residential development projects and conversion of certain commercial buildings to mixed-use and multifamily residential occupancy",
+   "plain_title": null,
    "sponsor": null,
    "chamber": "House",
    "status": "In the legislature",
@@ -352,7 +351,7 @@
     "title: multifamily"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -360,7 +359,7 @@
    "id": "hb3089",
    "number": "HB 3089",
    "title": "Requires third-party home inspectors to identify building code standards in the home inspection report",
-   "plain_title": "Requires third-party home inspectors to identify building code standards in the home inspection report",
+   "plain_title": null,
    "sponsor": null,
    "chamber": "House",
    "status": "In the legislature",
@@ -374,7 +373,7 @@
     "title: building codes?"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -382,7 +381,7 @@
    "id": "hb3191",
    "number": "HB 3191",
    "title": "Precludes a covered institutional investor or affiliate entities from purchasing or acquiring single-family residential real estate property",
-   "plain_title": "Precludes a covered institutional investor or affiliate entities from purchasing or acquiring single-family residential real estate property",
+   "plain_title": null,
    "sponsor": null,
    "chamber": "House",
    "status": "In the legislature",
@@ -396,7 +395,7 @@
     "title: single-family"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -404,7 +403,7 @@
    "id": "hb3230",
    "number": "HB 3230",
    "title": "Creates new provisions for zoning regulations for manufactured housing",
-   "plain_title": "Creates new provisions for zoning regulations for manufactured housing",
+   "plain_title": null,
    "sponsor": null,
    "chamber": "House",
    "status": "In the legislature",
@@ -420,7 +419,7 @@
     "title: manufactured (?:housing|homes?)"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -428,7 +427,7 @@
    "id": "hb3466",
    "number": "HB 3466",
    "title": "Establishes the \"Missouri Building Codes Act\"",
-   "plain_title": "Establishes the \"Missouri Building Codes Act\"",
+   "plain_title": null,
    "sponsor": null,
    "chamber": "House",
    "status": "In the legislature",
@@ -442,7 +441,7 @@
     "title: building codes?"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -450,7 +449,7 @@
    "id": "hb3523",
    "number": "HB 3523",
    "title": "Establishes a work program within the department of corrections to build single-family homes and other residential structures",
-   "plain_title": "Establishes a work program within the department of corrections to build single-family homes and other residential structures",
+   "plain_title": null,
    "sponsor": null,
    "chamber": "House",
    "status": "In the legislature",
@@ -464,7 +463,7 @@
     "title: single-family"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -472,7 +471,7 @@
    "id": "sb873",
    "number": "SB 873",
    "title": "Authorizes a tax credit for providing housing to victims of domestic violence",
-   "plain_title": "Authorizes a tax credit for providing housing to victims of domestic violence",
+   "plain_title": null,
    "sponsor": null,
    "chamber": "Senate",
    "status": "In the legislature",
@@ -486,7 +485,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -494,7 +493,7 @@
    "id": "sb1105",
    "number": "SB 1105",
    "title": "Establishes the Rural Workforce Housing Investment Act",
-   "plain_title": "Establishes the Rural Workforce Housing Investment Act",
+   "plain_title": null,
    "sponsor": null,
    "chamber": "Senate",
    "status": "In the legislature",
@@ -508,7 +507,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -516,7 +515,7 @@
    "id": "sb1431",
    "number": "SB 1431",
    "title": "Establishes the \"Missouri Building Codes Act\"",
-   "plain_title": "Establishes the \"Missouri Building Codes Act\"",
+   "plain_title": null,
    "sponsor": null,
    "chamber": "Senate",
    "status": "In the legislature",
@@ -530,7 +529,7 @@
     "title: building codes?"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -538,7 +537,7 @@
    "id": "sb1556",
    "number": "SB 1556",
    "title": "Modifies provisions relating to land banks",
-   "plain_title": "Modifies provisions relating to land banks",
+   "plain_title": null,
    "sponsor": null,
    "chamber": "Senate",
    "status": "In the legislature",
@@ -552,7 +551,7 @@
     "title: land banks?"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -560,7 +559,7 @@
    "id": "sb1774",
    "number": "SB 1774",
    "title": "Modifies provisions relating to manufactured housing",
-   "plain_title": "Modifies provisions relating to manufactured housing",
+   "plain_title": null,
    "sponsor": null,
    "chamber": "Senate",
    "status": "In the legislature",
@@ -575,13 +574,25 @@
     "title: manufactured (?:housing|homes?)"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   }
  ],
  "encoded_checks": [],
- "summary": "24 housing bills in Missouri's current record under the written rule; 24 with no final action recorded (24 not reviewed by Glassbox).",
- "last_read": "2026-11-29T17:36:47Z",
+ "summary": "24 housing bills in Missouri's current record under the written rule; 24 with no final action recorded (24 not reviewed by Glassbox); 0 new or changed since the last check.",
+ "last_read": "2026-12-01T06:17:38Z",
+ "rule_change": {
+  "before": 24,
+  "after": 24,
+  "terms": [
+   "security deposits?",
+   "rent stabilization"
+  ]
+ },
+ "description_check": {
+  "listed_with_description": 24,
+  "listed_title_only": 24
+ },
  "source": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)"
 }

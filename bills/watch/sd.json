@@ -2,8 +2,8 @@
  "schema_version": 1,
  "state": "SD",
  "state_name": "South Dakota",
- "checked_utc": "2026-11-29T23:37:34Z",
- "check_date": "2026-11-29",
+ "checked_utc": "2026-12-01T06:23:45Z",
+ "check_date": "2026-12-01",
  "verdict": "read",
  "session": {
   "name": "101st Session (2026)",
@@ -12,28 +12,28 @@
  },
  "rule": {
   "file": "bills/watch/housing_rule.yaml",
-  "sha256": "e08546ab98a17e6c72f8fd678574507b9d399c0a01c15783a5c6ff2a2b72ebc9",
-  "relevance_sha256": "a9d1fdc045eb5b2dd4ffed45f3e07c168fe2a04fdbb996a358538c895355b286"
+  "sha256": "5041b5d0243071190d4dd0675b1e457c1b109d53849ed3ae199e1c73a7bd2682",
+  "relevance_sha256": "ca00db3b5186bcca546832228ba95e9776b8a08eec8cd457dc466c05a8fc84d6"
  },
  "access": {
   "robots": {
    "host": "sdlegislature.gov",
    "robots_url": "https://sdlegislature.gov/robots.txt",
-   "checked_utc": "2026-11-29T23:37:34Z",
+   "checked_utc": "2026-12-01T06:23:45Z",
    "verdict": "robots read",
    "root_allowed": true
   },
   "reads": [
    {
     "url": "https://sdlegislature.gov/api/Sessions",
-    "accessed_utc": "2026-11-29T23:37:35Z",
+    "accessed_utc": "2026-12-01T06:23:46Z",
     "verdict": "read",
     "bytes": 14524,
     "sha256": "6984f6f790f983cc603cd37c01075f112f03a5cb6ab54fa58acc3163b17067b7"
    },
    {
     "url": "https://sdlegislature.gov/api/Bills/Session/71",
-    "accessed_utc": "2026-11-29T23:37:37Z",
+    "accessed_utc": "2026-12-01T06:23:48Z",
     "verdict": "read",
     "bytes": 337011,
     "sha256": "63f12c0986e80f79f8bb55a784b4f08017ef1aac740c2cd96f90b1506fce2b07"
@@ -67,7 +67,7 @@
     "title: single-family"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -90,7 +90,7 @@
     "title: manufactured (?:housing|homes?)"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -113,7 +113,7 @@
     "title: dwellings?"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -136,7 +136,7 @@
     "title: single-family"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -159,7 +159,7 @@
     "title: single-family"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -182,7 +182,7 @@
     "title: single-family"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -204,7 +204,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -226,7 +226,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -248,7 +248,7 @@
     "title: zoning"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -270,7 +270,7 @@
     "title: building codes?"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -293,7 +293,7 @@
     "title: single-family"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -315,7 +315,7 @@
     "title: zoning"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -337,7 +337,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -359,7 +359,7 @@
     "title: land banks?"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -382,13 +382,21 @@
     "title: single-family"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   }
  ],
  "encoded_checks": [],
- "summary": "15 housing bills in South Dakota's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox).",
- "last_read": "2026-11-29T23:37:34Z",
+ "summary": "15 housing bills in South Dakota's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox); 0 new or changed since the last check.",
+ "last_read": "2026-12-01T06:23:45Z",
+ "rule_change": {
+  "before": 15,
+  "after": 15,
+  "terms": [
+   "security deposits?",
+   "rent stabilization"
+  ]
+ },
  "source": "official"
 }

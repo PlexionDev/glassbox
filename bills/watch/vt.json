@@ -2,8 +2,8 @@
  "schema_version": 1,
  "state": "VT",
  "state_name": "Vermont",
- "checked_utc": "2026-11-30T02:01:19Z",
- "check_date": "2026-11-30",
+ "checked_utc": "2026-12-01T06:24:36Z",
+ "check_date": "2026-12-01",
  "verdict": "read",
  "session": {
   "name": "2025-2026 Regular Session",
@@ -12,28 +12,28 @@
  },
  "rule": {
   "file": "bills/watch/housing_rule.yaml",
-  "sha256": "799e8fd184fc67af4c6ac40d9df335416be672ec686dbb3912fb85d022839691",
-  "relevance_sha256": "a9d1fdc045eb5b2dd4ffed45f3e07c168fe2a04fdbb996a358538c895355b286"
+  "sha256": "5041b5d0243071190d4dd0675b1e457c1b109d53849ed3ae199e1c73a7bd2682",
+  "relevance_sha256": "ca00db3b5186bcca546832228ba95e9776b8a08eec8cd457dc466c05a8fc84d6"
  },
  "access": {
   "robots": {
    "host": "legislature.vermont.gov",
    "robots_url": "https://legislature.vermont.gov/robots.txt",
-   "checked_utc": "2026-11-30T02:01:19Z",
+   "checked_utc": "2026-12-01T06:24:36Z",
    "verdict": "robots read",
    "root_allowed": true
   },
   "reads": [
    {
     "url": "https://legislature.vermont.gov/bill/loadAllBillsByChamber/2026/H",
-    "accessed_utc": "2026-11-30T02:01:19Z",
+    "accessed_utc": "2026-12-01T06:24:36Z",
     "verdict": "read",
     "bytes": 388940,
     "sha256": "e6a5260d5b12c5e1a451c814691e0155e64d03bda2084da1a8c8e2acec3ab3ba"
    },
    {
     "url": "https://legislature.vermont.gov/bill/loadAllBillsByChamber/2026/S",
-    "accessed_utc": "2026-11-30T02:01:22Z",
+    "accessed_utc": "2026-12-01T06:24:39Z",
     "verdict": "read",
     "bytes": 134581,
     "sha256": "4cc84d137dced45fee75f835bcfc572376b9d0203d506f51dea73ede84f93fce"
@@ -61,7 +61,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-30"
   },
@@ -83,7 +83,7 @@
     "title: zoning"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-30"
   },
@@ -105,7 +105,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-30"
   },
@@ -128,7 +128,7 @@
     "title: land use"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-30"
   },
@@ -150,7 +150,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-30"
   },
@@ -172,7 +172,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-30"
   },
@@ -194,7 +194,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-30"
   },
@@ -216,7 +216,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-30"
   },
@@ -238,7 +238,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-30"
   },
@@ -260,7 +260,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-30"
   },
@@ -282,7 +282,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-30"
   },
@@ -305,7 +305,7 @@
     "title: land use"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-30"
   },
@@ -327,7 +327,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-30"
   },
@@ -349,7 +349,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-30"
   },
@@ -371,7 +371,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-30"
   },
@@ -393,7 +393,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-30"
   },
@@ -416,7 +416,7 @@
     "title: land use"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-30"
   },
@@ -438,7 +438,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-30"
   },
@@ -461,7 +461,7 @@
     "title: building codes?"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-30"
   },
@@ -483,7 +483,7 @@
     "title: land use"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-30"
   },
@@ -505,7 +505,7 @@
     "title: land use"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-30"
   },
@@ -527,7 +527,7 @@
     "title: dwellings?"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-30"
   },
@@ -549,7 +549,7 @@
     "title: manufactured (?:housing|homes?)"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-30"
   },
@@ -571,7 +571,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-30"
   },
@@ -593,7 +593,7 @@
     "title: zoning"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-30"
   },
@@ -615,7 +615,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-30"
   },
@@ -637,7 +637,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-30"
   },
@@ -659,7 +659,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-30"
   },
@@ -681,7 +681,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-30"
   },
@@ -703,7 +703,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-30"
   },
@@ -725,7 +725,7 @@
     "title: building codes?"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-30"
   },
@@ -747,7 +747,7 @@
     "title: mobile homes?"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-30"
   },
@@ -770,7 +770,7 @@
     "title: land use"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-30"
   },
@@ -792,7 +792,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-30"
   },
@@ -815,7 +815,7 @@
     "title: land use"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-30"
   },
@@ -837,7 +837,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-30"
   },
@@ -859,7 +859,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-30"
   },
@@ -882,7 +882,7 @@
     "title: land use"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-30"
   },
@@ -905,7 +905,7 @@
     "title: land use"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-30"
   },
@@ -927,13 +927,21 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-30"
   }
  ],
  "encoded_checks": [],
- "summary": "40 housing bills in Vermont's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox).",
- "last_read": "2026-11-30T02:01:19Z",
+ "summary": "40 housing bills in Vermont's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox); 0 new or changed since the last check.",
+ "last_read": "2026-12-01T06:24:36Z",
+ "rule_change": {
+  "before": 40,
+  "after": 40,
+  "terms": [
+   "security deposits?",
+   "rent stabilization"
+  ]
+ },
  "source": "official"
 }

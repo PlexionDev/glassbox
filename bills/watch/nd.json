@@ -2,31 +2,247 @@
  "schema_version": 1,
  "state": "ND",
  "state_name": "North Dakota",
- "checked_utc": "2026-11-30T02:49:10Z",
- "check_date": "2026-11-30",
- "verdict": "checked by hand",
- "reason": "North Dakota's own bill index was not read (HTTPError: HTTP Error 404: Not Found); asked again on the next run",
- "reason_plain": "North Dakota's own bill index was not readable under the project's access rules (it is asked again on every run), and no Open States key was available for this run",
+ "checked_utc": "2026-12-01T06:25:24Z",
+ "check_date": "2026-12-01",
+ "verdict": "read",
+ "session": {
+  "name": "69th Legislative Assembly",
+  "ends": null,
+  "basis": "LegiScan's status codes decide enactment, vetoes and failure."
+ },
+ "rule": {
+  "file": "bills/watch/housing_rule.yaml",
+  "sha256": "5041b5d0243071190d4dd0675b1e457c1b109d53849ed3ae199e1c73a7bd2682",
+  "relevance_sha256": "ca00db3b5186bcca546832228ba95e9776b8a08eec8cd457dc466c05a8fc84d6"
+ },
  "access": {
-  "robots": {
-   "host": "ndlegis.gov",
-   "robots_url": "https://ndlegis.gov/robots.txt",
-   "checked_utc": "2026-11-30T02:49:12Z",
-   "verdict": "robots read",
-   "root_allowed": true
-  },
-  "official_retry": [
+  "channel": "LegiScan API",
+  "reads": [
    {
-    "url": "https://ndlegis.gov/assembly/70-2027/regular/bill-index",
-    "accessed_utc": "2026-11-30T02:49:10Z",
-    "verdict": "refused or error",
-    "reason": "HTTPError: HTTP Error 404: Not Found"
+    "url": "https://api.legiscan.com/?op=getMasterList&state=ND",
+    "accessed_utc": "2026-12-01T06:25:27Z",
+    "verdict": "read",
+    "bytes": 733762,
+    "sha256": "5fb925e438766401e14953ed131b7465084ff69bf2fccbd4d88e958c8376b457"
    }
   ],
-  "reads": []
+  "session": "69th Legislative Assembly",
+  "earlier_channels": {
+   "robots": {
+    "host": "ndlegis.gov",
+    "robots_url": "https://ndlegis.gov/robots.txt",
+    "checked_utc": "2026-12-01T06:25:26Z",
+    "verdict": "robots read",
+    "root_allowed": true
+   },
+   "official_retry": [
+    {
+     "url": "https://ndlegis.gov/assembly/70-2027/regular/bill-index",
+     "accessed_utc": "2026-12-01T06:25:24Z",
+     "verdict": "refused or error",
+     "reason": "HTTPError: HTTP Error 404: Not Found"
+    }
+   ],
+   "reads": [],
+   "open_states": {
+    "channel": "Open States API v3",
+    "reads": [
+     {
+      "url": "https://v3.openstates.org/jurisdictions/ocd-jurisdiction/country:us/state:nd/government?include=legislative_sessions",
+      "accessed_utc": "2026-12-01T06:25:26Z",
+      "verdict": "refused or error",
+      "reason": "HTTPError: HTTP Error 429: Too Many Requests"
+     }
+    ]
+   }
+  },
+  "source": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)"
  },
- "bills": [],
+ "bills_in_record": 1020,
+ "bills": [
+  {
+   "id": "hb1362",
+   "number": "HB 1362",
+   "title": "A housing development loan fund; to provide an appropriation; to provide a continuing appropriation; to provide for a transfer; to provide an expiration date; and to declare an emergency.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Second reading, failed to pass, yeas 8 nays 85",
+   "last_action_date": "2025-02-12",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/ND/bill/HB1362/2025",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "sb2030",
+   "number": "SB 2030",
+   "title": "A BILL for an Act to provide an appropriation to the housing finance agency and the department of public instruction; to provide for a transfer; and to provide for a legislative management study.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Second reading, failed to pass, yeas 4 nays 43",
+   "last_action_date": "2025-02-24",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/ND/bill/SB2030/2025",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "sb2096",
+   "number": "SB 2096",
+   "title": "A BILL for an Act to provide an appropriation to the department of health and human services for regional acute psychiatric treatment and residential supportive housing services.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Second reading, failed to pass, yeas 14 nays 78",
+   "last_action_date": "2025-03-28",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/ND/bill/SB2096/2025",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "sb2174",
+   "number": "SB 2174",
+   "title": "The regulation of odors in an animal feeding operation and zoning authority over animal feeding operations in counties and townships; and to provide an effective date.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "Filed with Secretary Of State 04/03",
+   "last_action_date": "2025-04-04",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/ND/bill/SB2174/2025",
+   "text_url": null,
+   "matched": [
+    "title: zoning"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "sb2222",
+   "number": "SB 2222",
+   "title": "Definitions associated with assistance animals and disability documentation for a service or assistance animal in a rental dwelling; and to provide a penalty.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Second reading, failed to pass, yeas 1 nays 44",
+   "last_action_date": "2025-02-17",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/ND/bill/SB2222/2025",
+   "text_url": null,
+   "matched": [
+    "title: dwellings?"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "sb2225",
+   "number": "SB 2225",
+   "title": "A BILL for an Act to provide an appropriation to the department of commerce for a housing for opportunity, mobility, and empowerment program; to provide for a legislative management report; and to declare an emergency.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Second reading, failed to pass, yeas 20 nays 26",
+   "last_action_date": "2025-05-02",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/ND/bill/SB2225/2025",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "sb2317",
+   "number": "SB 2317",
+   "title": "The revocation of a transfer of township zoning authority.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Second reading, failed to pass, yeas 42 nays 49",
+   "last_action_date": "2025-03-25",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/ND/bill/SB2317/2025",
+   "text_url": null,
+   "matched": [
+    "title: zoning"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "sb2385",
+   "number": "SB 2385",
+   "title": "Licensure and regulation of mobile home parks; and to provide a penalty.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "Filed with Secretary Of State 04/23",
+   "last_action_date": "2025-04-24",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/ND/bill/SB2385/2025",
+   "text_url": null,
+   "matched": [
+    "title: mobile homes?"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  }
+ ],
  "encoded_checks": [],
- "last_read": null,
- "summary": "North Dakota's official legislative record was not read: North Dakota's own bill index was not readable under the project's access rules (it is asked again on every run), and no Open States key was available for this run. Its bills are checked by hand; none is listed or guessed."
+ "summary": "8 housing bills in North Dakota's current record under the written rule; 6 with no final action recorded (6 not reviewed by Glassbox); 8 new or changed since the last check.",
+ "last_read": "2026-12-01T06:25:24Z",
+ "description_check": {
+  "listed_with_description": 8,
+  "listed_title_only": 8
+ },
+ "source": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)"
 }

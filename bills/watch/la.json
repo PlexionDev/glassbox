@@ -2,8 +2,8 @@
  "schema_version": 1,
  "state": "LA",
  "state_name": "Louisiana",
- "checked_utc": "2026-11-29T21:08:42Z",
- "check_date": "2026-11-29",
+ "checked_utc": "2026-12-01T06:21:19Z",
+ "check_date": "2026-12-01",
  "verdict": "read",
  "session": {
   "name": "2026 Regular Session",
@@ -12,147 +12,147 @@
  },
  "rule": {
   "file": "bills/watch/housing_rule.yaml",
-  "sha256": "7e754e8293aecaeef5bb388cd41ef262392dbedd68a230dbf8f6c6dd8f341447",
-  "relevance_sha256": "a9d1fdc045eb5b2dd4ffed45f3e07c168fe2a04fdbb996a358538c895355b286"
+  "sha256": "5041b5d0243071190d4dd0675b1e457c1b109d53849ed3ae199e1c73a7bd2682",
+  "relevance_sha256": "ca00db3b5186bcca546832228ba95e9776b8a08eec8cd457dc466c05a8fc84d6"
  },
  "access": {
   "robots": {
    "host": "legis.la.gov",
    "robots_url": "https://legis.la.gov/robots.txt",
-   "checked_utc": "2026-11-29T21:08:42Z",
+   "checked_utc": "2026-12-01T06:21:19Z",
    "verdict": "robots read",
    "root_allowed": true
   },
   "reads": [
    {
     "url": "https://legis.la.gov/legis/BillSearchListQ.aspx?s=26RS&r=HB1*",
-    "accessed_utc": "2026-11-29T21:08:42Z",
+    "accessed_utc": "2026-12-01T06:21:20Z",
     "verdict": "read",
     "bytes": 1465783,
     "sha256": "2b65aa24d5682143dc7bc6c4b59b1a59479e10532cb3019a06e10dbb3c5ef64a"
    },
    {
     "url": "https://legis.la.gov/legis/BillSearchListQ.aspx?s=26RS&r=HB101*",
-    "accessed_utc": "2026-11-29T21:08:46Z",
+    "accessed_utc": "2026-12-01T06:21:23Z",
     "verdict": "read",
     "bytes": 1366547,
     "sha256": "264fc6315749c8791bbc03c363a0d8a2ec36ffe25086844808d8cac001e328bc"
    },
    {
     "url": "https://legis.la.gov/legis/BillSearchListQ.aspx?s=26RS&r=HB201*",
-    "accessed_utc": "2026-11-29T21:08:48Z",
+    "accessed_utc": "2026-12-01T06:21:26Z",
     "verdict": "read",
     "bytes": 1274407,
     "sha256": "5ac504b6f821af263c5596aae30029ea326bf31b9c480389ae3ea7e4499e6e64"
    },
    {
     "url": "https://legis.la.gov/legis/BillSearchListQ.aspx?s=26RS&r=HB301*",
-    "accessed_utc": "2026-11-29T21:08:51Z",
+    "accessed_utc": "2026-12-01T06:21:28Z",
     "verdict": "read",
     "bytes": 1175349,
     "sha256": "14c1491d5f4ac43a0bbf6b2c281a8b5c8e2de8c9f29178fd8761a0bbf4f6a142"
    },
    {
     "url": "https://legis.la.gov/legis/BillSearchListQ.aspx?s=26RS&r=HB401*",
-    "accessed_utc": "2026-11-29T21:08:53Z",
+    "accessed_utc": "2026-12-01T06:21:31Z",
     "verdict": "read",
     "bytes": 1081878,
     "sha256": "ca9765283d2272fa676b6599e166ae4ef54cb0a1cd4f4a00dfe134ee2c1f09a1"
    },
    {
     "url": "https://legis.la.gov/legis/BillSearchListQ.aspx?s=26RS&r=HB501*",
-    "accessed_utc": "2026-11-29T21:08:56Z",
+    "accessed_utc": "2026-12-01T06:21:33Z",
     "verdict": "read",
     "bytes": 980535,
     "sha256": "22ca188c796c3bebb4233c27826b727b26c954cf53fab07117b1bc1f6386e390"
    },
    {
     "url": "https://legis.la.gov/legis/BillSearchListQ.aspx?s=26RS&r=HB601*",
-    "accessed_utc": "2026-11-29T21:08:58Z",
+    "accessed_utc": "2026-12-01T06:21:36Z",
     "verdict": "read",
     "bytes": 881181,
     "sha256": "83a55898d82f9219b34d0f09bf55cc37d36322d9eec88a4d60eb9242f18a1571"
    },
    {
     "url": "https://legis.la.gov/legis/BillSearchListQ.aspx?s=26RS&r=HB701*",
-    "accessed_utc": "2026-11-29T21:09:00Z",
+    "accessed_utc": "2026-12-01T06:21:38Z",
     "verdict": "read",
     "bytes": 783510,
     "sha256": "9d9cdbae6a117b068f4393cdafeea4a2bf8d8eb77a63fc5d6c1d61d3027b2f5a"
    },
    {
     "url": "https://legis.la.gov/legis/BillSearchListQ.aspx?s=26RS&r=HB801*",
-    "accessed_utc": "2026-11-29T21:09:03Z",
+    "accessed_utc": "2026-12-01T06:21:40Z",
     "verdict": "read",
     "bytes": 685584,
     "sha256": "dc71233fa6498d36292f3d4a318d5b7561c67cb43ccb1243744a1ac71af3bf9d"
    },
    {
     "url": "https://legis.la.gov/legis/BillSearchListQ.aspx?s=26RS&r=HB901*",
-    "accessed_utc": "2026-11-29T21:09:05Z",
+    "accessed_utc": "2026-12-01T06:21:43Z",
     "verdict": "read",
     "bytes": 587908,
     "sha256": "7fda089059b021c4c1523a7ba9a24a7d7d08ddaecdc14b27a37a0f9263e3f7c5"
    },
    {
     "url": "https://legis.la.gov/legis/BillSearchListQ.aspx?s=26RS&r=HB1001*",
-    "accessed_utc": "2026-11-29T21:09:07Z",
+    "accessed_utc": "2026-12-01T06:21:45Z",
     "verdict": "read",
     "bytes": 494317,
     "sha256": "9b21576da131c837f49814b2d82d1ad7bd77cb864770144354eba2207fa88298"
    },
    {
     "url": "https://legis.la.gov/legis/BillSearchListQ.aspx?s=26RS&r=HB1101*",
-    "accessed_utc": "2026-11-29T21:09:10Z",
+    "accessed_utc": "2026-12-01T06:21:47Z",
     "verdict": "read",
     "bytes": 398006,
     "sha256": "769dc4c1fcacc9517bf4013d73409ba7c431fe5cdd8e09726e5b136b4f9672de"
    },
    {
     "url": "https://legis.la.gov/legis/BillSearchListQ.aspx?s=26RS&r=HB1201*",
-    "accessed_utc": "2026-11-29T21:09:12Z",
+    "accessed_utc": "2026-12-01T06:21:50Z",
     "verdict": "read",
     "bytes": 211259,
     "sha256": "7188bb15ae6e2b8f788112c6b4a1b7daa77d3e41089dab2668189ba3af7357ea"
    },
    {
     "url": "https://legis.la.gov/legis/BillSearchListQ.aspx?s=26RS&r=SB1*",
-    "accessed_utc": "2026-11-29T21:09:14Z",
+    "accessed_utc": "2026-12-01T06:21:52Z",
     "verdict": "read",
     "bytes": 735207,
     "sha256": "5cb1a031546fff7d6bb558f27483f5ba32efc2e5d44e111b90bfcda28265a04a"
    },
    {
     "url": "https://legis.la.gov/legis/BillSearchListQ.aspx?s=26RS&r=SB101*",
-    "accessed_utc": "2026-11-29T21:09:16Z",
+    "accessed_utc": "2026-12-01T06:21:54Z",
     "verdict": "read",
     "bytes": 640585,
     "sha256": "294c120012e6975f27126c8d03f11e9c53176ec5ccb083cd2f1a4324c7253bed"
    },
    {
     "url": "https://legis.la.gov/legis/BillSearchListQ.aspx?s=26RS&r=SB201*",
-    "accessed_utc": "2026-11-29T21:09:18Z",
+    "accessed_utc": "2026-12-01T06:21:57Z",
     "verdict": "read",
     "bytes": 543798,
     "sha256": "d875273bb2f8a79b82204ae3473dc28b7962e1ad61339d9204cb39c0077ac9d4"
    },
    {
     "url": "https://legis.la.gov/legis/BillSearchListQ.aspx?s=26RS&r=SB301*",
-    "accessed_utc": "2026-11-29T21:09:21Z",
+    "accessed_utc": "2026-12-01T06:21:59Z",
     "verdict": "read",
     "bytes": 452250,
     "sha256": "fa7695611a0f492a0bb09575aead8e20336cafc50cb660f0f5fe8ec80181f306"
    },
    {
     "url": "https://legis.la.gov/legis/BillSearchListQ.aspx?s=26RS&r=SB401*",
-    "accessed_utc": "2026-11-29T21:09:23Z",
+    "accessed_utc": "2026-12-01T06:22:01Z",
     "verdict": "read",
     "bytes": 354226,
     "sha256": "fa924d4313f46b55a89ae9036e84ff60a7fe44549adb0f4ae6bcf3d6dc74d01e"
    },
    {
     "url": "https://legis.la.gov/legis/BillSearchListQ.aspx?s=26RS&r=SB501*",
-    "accessed_utc": "2026-11-29T21:09:25Z",
+    "accessed_utc": "2026-12-01T06:22:03Z",
     "verdict": "read",
     "bytes": 108315,
     "sha256": "254fea64366fa73571391d6d4c12faba25c7d268b8ce71a63f7ee25ace2d62b2"
@@ -165,28 +165,6 @@
  },
  "bills_in_record": 1784,
  "bills": [
-  {
-   "id": "hb292",
-   "number": "HB 292",
-   "title": "HOUSING: Provides relative to the return of security deposits",
-   "plain_title": null,
-   "sponsor": "Boyd",
-   "chamber": "House",
-   "status": "Enacted",
-   "no_final_action": false,
-   "last_action": "Effective date: 08/01/2026.",
-   "last_action_date": "2026-05-11",
-   "printers_numbers": [],
-   "official_url": "https://legis.la.gov/legis/BillInfo.aspx?i=250012",
-   "text_url": null,
-   "matched": [
-    "title: housing"
-   ],
-   "encoded": null,
-   "change": "first check",
-   "changed_fields": [],
-   "first_seen": "2026-11-29"
-  },
   {
    "id": "hb387",
    "number": "HB 387",
@@ -205,7 +183,7 @@
     "title: building codes?"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -227,7 +205,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -249,7 +227,7 @@
     "title: building codes?"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -271,29 +249,7 @@
     "title: building codes?"
    ],
    "encoded": null,
-   "change": "first check",
-   "changed_fields": [],
-   "first_seen": "2026-11-29"
-  },
-  {
-   "id": "hb472",
-   "number": "HB 472",
-   "title": "HOUSING: Authorizes municipalities to implement rent stabilization",
-   "plain_title": null,
-   "sponsor": "Knox",
-   "chamber": "House",
-   "status": "Did not pass: the session ended",
-   "no_final_action": false,
-   "last_action": "Involuntarily deferred in committee.",
-   "last_action_date": "2026-05-05",
-   "printers_numbers": [],
-   "official_url": "https://legis.la.gov/legis/BillInfo.aspx?i=250297",
-   "text_url": null,
-   "matched": [
-    "title: housing"
-   ],
-   "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -315,7 +271,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -337,7 +293,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -359,7 +315,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -381,7 +337,7 @@
     "title: building codes?"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -403,7 +359,7 @@
     "title: building codes?"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -425,7 +381,7 @@
     "title: building codes?"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -447,7 +403,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -469,7 +425,7 @@
     "title: building codes?"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -491,7 +447,7 @@
     "title: building codes?"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -514,7 +470,7 @@
     "title: construction codes?"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -537,7 +493,7 @@
     "title: subdivision (?:regulations?|ordinances?|plans?|review|approvals?)"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -559,7 +515,7 @@
     "title: zoning"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -581,7 +537,7 @@
     "title: zoning"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -603,7 +559,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -627,7 +583,7 @@
     "title: building codes?"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -650,7 +606,7 @@
     "title: manufactured (?:housing|homes?)"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -672,7 +628,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -694,13 +650,21 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   }
  ],
  "encoded_checks": [],
- "summary": "24 housing bills in Louisiana's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox).",
- "last_read": "2026-11-29T21:08:42Z",
+ "summary": "22 housing bills in Louisiana's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox); 0 new or changed since the last check.",
+ "last_read": "2026-12-01T06:21:19Z",
+ "rule_change": {
+  "before": 24,
+  "after": 22,
+  "terms": [
+   "security deposits?",
+   "rent stabilization"
+  ]
+ },
  "source": "official"
 }

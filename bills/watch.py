@@ -989,6 +989,7 @@ def fetch_nc(rule: dict) -> tuple[list[dict] | None, dict, str | None]:
 
 
 FL_LIST = "https://www.flsenate.gov/Session/Bills/2027"
+NO_RETRY = False  # the daily run (bills/daily.py): a source that fails is logged and the run moves on, no second try
 FL_GAP_S = 10.0  # the Senate's site answered HTTP 429 to a single request; the watch keeps ten seconds between reads
 
 
@@ -1011,7 +1012,7 @@ def fetch_fl(rule: dict) -> tuple[list[dict] | None, dict, str | None]:
         except urllib.error.HTTPError as e:
             ra = (e.headers.get("Retry-After") if e.headers else None) or ""
             access["reads"].append(row | {"verdict": "refused or error", "reason": f"HTTP {e.code}", "retry_after": ra or None})
-            if attempt == 1 and e.code == 429 and ra.strip().isdigit() and int(ra) <= 300:
+            if attempt == 1 and not NO_RETRY and e.code == 429 and ra.strip().isdigit() and int(ra) <= 300:
                 time.sleep(int(ra) + 1)
                 continue
             return None, access, f"HTTP {e.code}" + (f" (Retry-After {ra})" if ra else "")
@@ -1587,7 +1588,9 @@ def fetch_openstates(abbr: str, key, budget: OsBudget, transport=None, raw_dir: 
     started = now_utc()
     base = {"jurisdiction": jid, "session": sess, "include": ["sponsorships", "actions", "sources", "versions"], "per_page": OS_PER_PAGE, "sort": "updated_desc"}
     if store["complete"]:
-        base["updated_since"] = store["updated_through"]
+        # Open States answered HTTP 400 to this update query on the first daily run (2026-12-01); the likely cause is
+        # the trailing Z on the stored stamp, so it is sent as a plain date and time (to be confirmed by the next run)
+        base["updated_since"] = (store["updated_through"] or "").rstrip("Z")
         page = 1
     else:
         page = store["next_page"]
@@ -1668,7 +1671,21 @@ def os_session_rule(rule: dict, abbr: str, access: dict) -> None:
                               "basis": "Open States lists the session and its end date from the state's own records; the bills' own actions decide enactment and vetoes."}
 
 
-def run(states: list[str], keyed: bool = True) -> None:
+RULE_CHANGE_2026_11_30 = ["security deposits?", "rent stabilization"]  # exclude terms added on the first daily run
+
+
+def _listed(rule: dict, abbr: str, records: list[dict], extra_text: bool = False, drop_excludes: list[str] | None = None) -> int:
+    """How many records the rule lists: as is; with each record's summary matched as well (the description check);
+    or with some exclude terms left out (the before count of a rule change)."""
+    r = rule if not drop_excludes else rule | {"exclude_terms": [t for t in rule["exclude_terms"] if t not in drop_excludes]}
+    n = 0
+    for x in records:
+        text = " ".join(t for t in (x["title"], x.get("plain_title"), x.get("summary") if extra_text else None) if t)
+        n += bool(relevance(r, abbr, text, x.get("subjects", [])))
+    return n
+
+
+def run(states: list[str], keyed: bool = True, log: list | None = None, keychain_only: bool = False) -> None:
     """With an Open States key (bills/keys.py, read at run time), the states whose own sites refuse the guard
     (OS_STATES) are read from Open States, and Florida from Open States only when its official list is not read;
     every other state keeps its official channel. Without a key nothing changes from the official-only run."""
@@ -1677,12 +1694,27 @@ def run(states: list[str], keyed: bool = True) -> None:
     os_key = ls_key = None
     if keyed:
         from bills.keys import get_key
-        os_key = get_key("openstates")
-        ls_key = get_key("legiscan")
+        os_key = get_key("openstates", env=not keychain_only)
+        ls_key = get_key("legiscan", env=not keychain_only)
         print("Open States key:", "found" if os_key else "none (official channels only)", flush=True)
         print("LegiScan key:", "found (backup and cross-check only)" if ls_key else "none", flush=True)
     budget = OsBudget()
     for abbr in states:
+        try:
+            _run_state(abbr, rule, enc, os_key, ls_key, budget, log)
+        except Exception as e:  # one source failing never stops the run: logged, recorded, the run moves on
+            from bills.keys import redact
+            reason = redact(f"{type(e).__name__}: {str(e)[:300]}")
+            previous = load_watch(abbr)
+            write_json(WATCH / f"{abbr}.json", hand_watch(abbr, now_utc(), {"error": reason}, reason, previous))
+            print(f"{abbr}: failed: {reason}", flush=True)
+            if log is not None:
+                log.append({"state": abbr, "verdict": "failed", "reason": reason})
+    write_json(APP_FILE, app_file())
+    print("wrote", APP_FILE.relative_to(ROOT))
+
+
+def _run_state(abbr: str, rule: dict, enc: dict, os_key, ls_key, budget, log: list | None) -> None:
         previous = load_watch(abbr)
         checked = now_utc()
         records, os_access = None, None
@@ -1712,6 +1744,11 @@ def run(states: list[str], keyed: bool = True) -> None:
         else:
             w = build_watch(abbr, records, rule, {"checked_utc": checked, "access": access}, previous, enc.get(abbr, {}))
             w["last_read"] = checked
+            if previous and previous.get("verdict") == "read" and (previous.get("rule") or {}).get("relevance_sha256") != w["rule"]["relevance_sha256"]:
+                w["rule_change"] = {"before": _listed(rule, abbr, records, drop_excludes=RULE_CHANGE_2026_11_30), "after": _listed(rule, abbr, records),
+                                    "terms": RULE_CHANGE_2026_11_30}
+            if access.get("channel") == "LegiScan API":
+                w["description_check"] = {"listed_with_description": _listed(rule, abbr, records, extra_text=True), "listed_title_only": _listed(rule, abbr, records)}
             w["source"] = access.get("source") or "official"
             if ls_key is not None and access.get("channel") == "Open States API v3":
                 w["cross_check"] = legiscan_cross_check(abbr, ls_key, rule, w)
@@ -1721,8 +1758,14 @@ def run(states: list[str], keyed: bool = True) -> None:
         for e in w.get("encoded_checks", []):
             if e.get("new_printers_number"):
                 print(f"  {e['bill']}: NEW PRINTER'S NUMBER {e['current_printers_number']} (encoded {e['encoded_printers_number']}); not re-encoded", flush=True)
-    write_json(APP_FILE, app_file())
-    print("wrote", APP_FILE.relative_to(ROOT))
+        if log is not None:
+            log.append({"state": abbr, "verdict": w["verdict"], "channel": w.get("source") if w["verdict"] == "read" else None,
+                        "reason": w.get("reason"), "bills": len(w.get("bills") or []),
+                        "open": sum(1 for b in w.get("bills") or [] if b.get("no_final_action")),
+                        "reads": len((w.get("access") or {}).get("reads") or []),
+                        "failed_reads": sum(1 for r in (w.get("access") or {}).get("reads") or [] if r.get("verdict") not in ("read",)),
+                        **({"rule_change": w["rule_change"]} if w.get("rule_change") else {}),
+                        **({"description_check": w["description_check"]} if w.get("description_check") else {})})
 
 
 # --------------------------------------------------------------------------- the app's file
@@ -1860,7 +1903,7 @@ def restamp() -> list[str]:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("cmd", choices=["run", "app", "check", "restamp"])
+    ap.add_argument("cmd", choices=["run", "app", "check", "restamp", "daily"])
     ap.add_argument("--state", action="append", choices=STATES)
     ap.add_argument("--offline", action="store_true", help="no network, no key: rebuild from the committed watch files")
     ap.add_argument("--no-keyed", action="store_true", help="official channels only, even with an Open States key")
@@ -1871,6 +1914,9 @@ def main(argv: list[str] | None = None) -> int:
         else:
             run(a.state or STATES, keyed=not a.no_keyed)
         return 0
+    if a.cmd == "daily":
+        from bills import daily
+        return daily.main()
     if a.cmd == "restamp":
         print("restamped:", ", ".join(restamp()) or "none")
         return 0

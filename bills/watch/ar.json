@@ -2,17 +2,56 @@
  "schema_version": 1,
  "state": "AR",
  "state_name": "Arkansas",
- "checked_utc": "2026-11-29T18:26:47Z",
- "check_date": "2026-11-29",
- "verdict": "checked by hand",
- "reason": "www.arkleg.state.ar.us: robots disallow ChatGPT agents, so the guard's AI-agent rule refuses every bill path (checked 2026-11-29)",
- "reason_plain": "the state's own legislature site refuses the project's access rules, and no Open States key was available for this run",
- "access": {
-  "recorded_refusal": "www.arkleg.state.ar.us: robots disallow ChatGPT agents, so the guard's AI-agent rule refuses every bill path (checked 2026-11-29)",
-  "reads": []
+ "checked_utc": "2026-12-01T06:18:36Z",
+ "check_date": "2026-12-01",
+ "verdict": "read",
+ "session": {
+  "name": "96th General Assembly (2027 Regular)",
+  "ends": null,
+  "basis": "LegiScan's status codes decide enactment, vetoes and failure."
  },
+ "rule": {
+  "file": "bills/watch/housing_rule.yaml",
+  "sha256": "5041b5d0243071190d4dd0675b1e457c1b109d53849ed3ae199e1c73a7bd2682",
+  "relevance_sha256": "ca00db3b5186bcca546832228ba95e9776b8a08eec8cd457dc466c05a8fc84d6"
+ },
+ "access": {
+  "channel": "LegiScan API",
+  "reads": [
+   {
+    "url": "https://api.legiscan.com/?op=getMasterList&state=AR",
+    "accessed_utc": "2026-12-01T06:18:36Z",
+    "verdict": "read",
+    "bytes": 10265,
+    "sha256": "a73e0bfb5570ef0b40de02d4c42f95a5d40eb4aa26a903f62c9d748111803ce4"
+   }
+  ],
+  "session": "96th General Assembly (2027 Regular)",
+  "earlier_channels": {
+   "recorded_refusal": "www.arkleg.state.ar.us: robots disallow ChatGPT agents, so the guard's AI-agent rule refuses every bill path (checked 2026-11-29)",
+   "reads": [],
+   "open_states": {
+    "channel": "Open States API v3",
+    "reads": [
+     {
+      "url": "https://v3.openstates.org/jurisdictions/ocd-jurisdiction/country:us/state:ar/government?include=legislative_sessions",
+      "accessed_utc": "2026-12-01T06:18:36Z",
+      "verdict": "refused or error",
+      "reason": "HTTPError: HTTP Error 429: Too Many Requests"
+     }
+    ]
+   }
+  },
+  "source": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)"
+ },
+ "bills_in_record": 18,
  "bills": [],
  "encoded_checks": [],
- "last_read": null,
- "summary": "Arkansas's official legislative record was not read: the state's own legislature site refuses the project's access rules, and no Open States key was available for this run. Its bills are checked by hand; none is listed or guessed."
+ "summary": "0 housing bills in Arkansas's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox); 0 new or changed since the last check.",
+ "last_read": "2026-12-01T06:18:36Z",
+ "description_check": {
+  "listed_with_description": 0,
+  "listed_title_only": 0
+ },
+ "source": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)"
 }

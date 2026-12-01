@@ -2,32 +2,71 @@
  "schema_version": 1,
  "state": "NE",
  "state_name": "Nebraska",
- "checked_utc": "2026-11-30T02:49:06Z",
- "check_date": "2026-11-30",
- "verdict": "checked by hand",
- "reason": "Nebraska's own site publishes no list of all bills (search forms only); asked again on the next run",
- "reason_plain": "Nebraska's own legislature site publishes no list of all bills (it is asked again on every run), and no Open States key was available for this run",
+ "checked_utc": "2026-12-01T06:25:15Z",
+ "check_date": "2026-12-01",
+ "verdict": "read",
+ "session": {
+  "name": "109th Legislature",
+  "ends": null,
+  "basis": "LegiScan's status codes decide enactment, vetoes and failure."
+ },
+ "rule": {
+  "file": "bills/watch/housing_rule.yaml",
+  "sha256": "5041b5d0243071190d4dd0675b1e457c1b109d53849ed3ae199e1c73a7bd2682",
+  "relevance_sha256": "ca00db3b5186bcca546832228ba95e9776b8a08eec8cd457dc466c05a8fc84d6"
+ },
  "access": {
-  "robots": {
-   "host": "nebraskalegislature.gov",
-   "robots_url": "https://nebraskalegislature.gov/robots.txt",
-   "checked_utc": "2026-11-30T02:49:10Z",
-   "verdict": "robots read",
-   "root_allowed": true
-  },
-  "official_retry": [
+  "channel": "LegiScan API",
+  "reads": [
    {
-    "url": "https://nebraskalegislature.gov/bills/",
-    "accessed_utc": "2026-11-30T02:49:06Z",
+    "url": "https://api.legiscan.com/?op=getMasterList&state=NE",
+    "accessed_utc": "2026-12-01T06:25:23Z",
     "verdict": "read",
-    "bytes": 80801,
-    "sha256": "abd49cdd5eb1f4f40b43def596fa8a5bb616a8bbcabf613bc9e8063503ea2bcc"
+    "bytes": 977344,
+    "sha256": "4d6718a8b4300c50ea88795b046d51fa12dd989ed2bed9e8513750d87d185b13"
    }
   ],
-  "reads": []
+  "session": "109th Legislature",
+  "earlier_channels": {
+   "robots": {
+    "host": "nebraskalegislature.gov",
+    "robots_url": "https://nebraskalegislature.gov/robots.txt",
+    "checked_utc": "2026-12-01T06:25:18Z",
+    "verdict": "robots read",
+    "root_allowed": true
+   },
+   "official_retry": [
+    {
+     "url": "https://nebraskalegislature.gov/bills/",
+     "accessed_utc": "2026-12-01T06:25:15Z",
+     "verdict": "read",
+     "bytes": 80831,
+     "sha256": "90294c15ba63bb4e86266022a7f6d369ed762ea44396f8a5b99554c5508f2db1"
+    }
+   ],
+   "reads": [],
+   "open_states": {
+    "channel": "Open States API v3",
+    "reads": [
+     {
+      "url": "https://v3.openstates.org/jurisdictions/ocd-jurisdiction/country:us/state:ne/government?include=legislative_sessions",
+      "accessed_utc": "2026-12-01T06:25:18Z",
+      "verdict": "refused or error",
+      "reason": "HTTPError: HTTP Error 429: Too Many Requests"
+     }
+    ]
+   }
+  },
+  "source": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)"
  },
+ "bills_in_record": 0,
  "bills": [],
  "encoded_checks": [],
- "last_read": null,
- "summary": "Nebraska's official legislative record was not read: Nebraska's own legislature site publishes no list of all bills (it is asked again on every run), and no Open States key was available for this run. Its bills are checked by hand; none is listed or guessed."
+ "summary": "0 housing bills in Nebraska's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox); 0 new or changed since the last check.",
+ "last_read": "2026-12-01T06:25:15Z",
+ "description_check": {
+  "listed_with_description": 0,
+  "listed_title_only": 0
+ },
+ "source": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)"
 }

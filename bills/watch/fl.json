@@ -2,48 +2,95 @@
  "schema_version": 1,
  "state": "FL",
  "state_name": "Florida",
- "checked_utc": "2026-11-27T15:17:30Z",
- "check_date": "2026-11-27",
+ "checked_utc": "2026-12-01T05:06:11Z",
+ "check_date": "2026-12-01",
  "verdict": "read",
  "session": {
-  "name": "2027 Regular Session (bills filed before it opens)",
-  "ends": null,
-  "basis": "Bills for the 2027 session are being filed; the record's own last action decides ('Chapter No.' or 'Approved by Governor' is enactment, 'Vetoed' a veto)."
+  "name": "2027 Regular Session",
+  "ends": "2027-04-30",
+  "basis": "Open States lists the session and its end date from the state's own records; the bills' own actions decide enactment and vetoes."
  },
  "rule": {
   "file": "bills/watch/housing_rule.yaml",
-  "sha256": "4c3050099a2c8373f4500e1b8f3c85b95a6ce50e445bc5ece483503ce989551b",
-  "relevance_sha256": "a9d1fdc045eb5b2dd4ffed45f3e07c168fe2a04fdbb996a358538c895355b286",
-  "restamped": "listing terms and subjects unchanged from the rule file 4c3050099a2c this file was made under"
+  "sha256": "5041b5d0243071190d4dd0675b1e457c1b109d53849ed3ae199e1c73a7bd2682",
+  "relevance_sha256": "ca00db3b5186bcca546832228ba95e9776b8a08eec8cd457dc466c05a8fc84d6"
  },
  "access": {
-  "robots": {
-   "host": "www.flsenate.gov",
-   "robots_url": "https://www.flsenate.gov/robots.txt",
-   "checked_utc": "2026-11-27T15:17:30Z",
-   "verdict": "robots read",
-   "root_allowed": true
-  },
+  "channel": "Open States API v3",
   "reads": [
    {
-    "url": "https://www.flsenate.gov/Session/Bills/2027",
-    "accessed_utc": "2026-11-27T15:17:30Z",
-    "verdict": "refused or error",
-    "reason": "HTTP 429",
-    "retry_after": "300"
+    "url": "https://v3.openstates.org/jurisdictions/ocd-jurisdiction/country:us/state:fl/government?include=legislative_sessions",
+    "accessed_utc": "2026-12-01T05:06:12Z",
+    "verdict": "read",
+    "bytes": 10408,
+    "sha256": "69e686c8dcd49c1b8e35e7db54829f9cbdf2eb6893b2b3ae5af68c9594a47cb3"
    },
    {
-    "url": "https://www.flsenate.gov/Session/Bills/2027",
-    "accessed_utc": "2026-11-27T15:22:32Z",
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Afl%2Fgovernment&session=2027&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=1",
+    "accessed_utc": "2026-12-01T05:06:20Z",
     "verdict": "read",
-    "bytes": 81803,
-    "sha256": "8489856e9faf4befb6a7c40dbc498e2ee1b828cea908b67696626fd1e6a89a87"
+    "bytes": 32054,
+    "sha256": "27d4ec543fd6bb5c4200c672873debb4e3145ed91caa3b33462b3d2b0689c81f"
    }
-  ]
+  ],
+  "session": "2027",
+  "session_info": {
+   "identifier": "2027",
+   "name": "2027 Regular Session",
+   "start_date": "2027-03-02",
+   "end_date": "2027-04-30"
+  },
+  "progress": {
+   "complete": true,
+   "bills": 17,
+   "next_page": 1
+  },
+  "official_channel": {
+   "robots": {
+    "host": "www.flsenate.gov",
+    "robots_url": "https://www.flsenate.gov/robots.txt",
+    "checked_utc": "2026-12-01T05:06:11Z",
+    "verdict": "robots read",
+    "root_allowed": true
+   },
+   "reads": [
+    {
+     "url": "https://www.flsenate.gov/Session/Bills/2027",
+     "accessed_utc": "2026-12-01T05:06:11Z",
+     "verdict": "refused or error",
+     "reason": "HTTP 429",
+     "retry_after": "300"
+    }
+   ]
+  },
+  "source": "Open States API v3 (openstates.org, a third party that gathers the records from the state's own site)"
  },
  "bills_in_record": 17,
  "bills": [],
  "encoded_checks": [],
  "summary": "0 housing bills in Florida's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox); 0 new or changed since the last check.",
- "last_read": "2026-11-27T15:17:30Z"
+ "last_read": "2026-12-01T05:06:11Z",
+ "rule_change": {
+  "before": 0,
+  "after": 0,
+  "terms": [
+   "security deposits?",
+   "rent stabilization"
+  ]
+ },
+ "source": "Open States API v3 (openstates.org, a third party that gathers the records from the state's own site)",
+ "cross_check": {
+  "source": "LegiScan (legiscan.com), data under CC BY 4.0",
+  "checked": "2026-12-01",
+  "verdict": "read",
+  "read": {
+   "url": "https://api.legiscan.com/?op=getMasterList&state=FL",
+   "accessed_utc": "2026-12-01T05:06:28Z",
+   "verdict": "read",
+   "bytes": 11643,
+   "sha256": "e683137c7e7227e7218723e81d18a1203c7bc8809e1d19e70c55409ed8da0812"
+  },
+  "notes": [],
+  "notes_total": 0
+ }
 }
