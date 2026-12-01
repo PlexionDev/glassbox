@@ -92,8 +92,9 @@ def take_stamp(today: str, stamp: Path | None = None) -> None:
 
 
 def _places() -> list[tuple[str, str]]:
-    J = json.loads((ROOT / "pipeline/law/jurisdictions.json").read_text())["jurisdictions"]
-    return sorted((j["abbr"].lower(), j["name"]) for j in J)
+    # the state channel log (bills/watch/state_channels.json) names all 50 states and DC
+    chans = json.loads((ROOT / "bills" / "watch" / "state_channels.json").read_text())["states"]
+    return sorted((st.lower(), r["name"]) for st, r in chans.items())
 
 
 def table_rows(log: list[dict] | None = None) -> list[dict]:
