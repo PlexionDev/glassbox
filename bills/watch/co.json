@@ -2,8 +2,8 @@
  "schema_version": 1,
  "state": "CO",
  "state_name": "Colorado",
- "checked_utc": "2026-11-27T15:58:56Z",
- "check_date": "2026-11-27",
+ "checked_utc": "2026-12-01T05:36:26Z",
+ "check_date": "2026-12-01",
  "verdict": "checked by hand",
  "reason": "the 2026 session's bills are all final and no list of 2027 bills is published yet; no adapter yet",
  "reason_plain": "Colorado's 2026 bills are all final and no list of 2027 bills is published yet, so no Colorado list is built yet",
@@ -11,7 +11,7 @@
   "robots": {
    "host": "leg.colorado.gov",
    "robots_url": "https://leg.colorado.gov/robots.txt",
-   "checked_utc": "2026-11-27T15:58:56Z",
+   "checked_utc": "2026-12-01T05:36:26Z",
    "verdict": "robots read",
    "root_allowed": true
   },

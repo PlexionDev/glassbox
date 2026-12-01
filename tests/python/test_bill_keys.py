@@ -129,7 +129,7 @@ def test_open_states_only_where_no_official_channel_is_allowed(key, monkeypatch)
     monkeypatch.setattr(watch, "FETCH", {s: (lambda rule, s=s: official.append(s) or (None, {"reads": []}, "test refusal")) for s in watch.STATES})
     monkeypatch.setattr(watch, "load_watch", lambda abbr: None)
     monkeypatch.setattr(watch, "app_file", lambda: {})
-    monkeypatch.setattr("bills.keys.get_key", lambda s: key)
+    monkeypatch.setattr("bills.keys.get_key", lambda s, **kw: key)
     backups = []
     monkeypatch.setattr(watch, "legiscan_backup", lambda abbr, k: backups.append(abbr) or (None, {"channel": "LegiScan API", "reads": []}))
     watch.run(["in", "ok", "oh", "az", "pa", "fl"], keyed=True)

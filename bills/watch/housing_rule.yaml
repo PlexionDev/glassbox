@@ -86,6 +86,9 @@ exclude_terms:
   - cannabis
   - human bodies
   - squatters?
+  # added 2026-11-30 (coordinator ruling): titles naming housing whose subject the stated scope leaves out
+  - security deposits?
+  - rent stabilization
 subjects:
   # New Hampshire: the General Court's subject code (dynamicdatadump/SubjectCodes.txt).
   nh: [ZAP]  # Zoning and Planning

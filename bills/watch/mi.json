@@ -2,8 +2,8 @@
  "schema_version": 1,
  "state": "MI",
  "state_name": "Michigan",
- "checked_utc": "2026-11-27T15:22:43Z",
- "check_date": "2026-11-27",
+ "checked_utc": "2026-12-01T05:06:38Z",
+ "check_date": "2026-12-01",
  "verdict": "read",
  "session": {
   "name": "2025-2026 session (103rd Legislature)",
@@ -12,25 +12,24 @@
  },
  "rule": {
   "file": "bills/watch/housing_rule.yaml",
-  "sha256": "4c3050099a2c8373f4500e1b8f3c85b95a6ce50e445bc5ece483503ce989551b",
-  "relevance_sha256": "98fea957eac187fd2f9d6bc78e02a2726acb307b1d5333f26bc9337d38c1d7a3",
-  "restamped": "listing terms and subjects unchanged from the rule file 4c3050099a2c this file was made under"
+  "sha256": "5041b5d0243071190d4dd0675b1e457c1b109d53849ed3ae199e1c73a7bd2682",
+  "relevance_sha256": "8bcc89585b688d895e9f7dd561ad62131f2e138907a7bee2ef4565b95255e0c0"
  },
  "access": {
   "robots": {
    "host": "www.legislature.mi.gov",
    "robots_url": "https://www.legislature.mi.gov/robots.txt",
-   "checked_utc": "2026-11-27T15:22:43Z",
+   "checked_utc": "2026-12-01T05:06:38Z",
    "verdict": "robots read",
    "root_allowed": true
   },
   "reads": [
    {
     "url": "https://www.legislature.mi.gov/Reports/BillSummary?sessionID=16&amendsLine=False",
-    "accessed_utc": "2026-11-27T15:22:43Z",
+    "accessed_utc": "2026-12-01T05:06:39Z",
     "verdict": "read",
-    "bytes": 372353,
-    "sha256": "cb8fa997b420a551ccf5c68356758a70ee332ba47b19d7bf45dd417151107bd3"
+    "bytes": 372354,
+    "sha256": "9a8d0405afc5a6a5e79aff4e84f59e3e10960e56c37c5165c6a93082507470d5"
    }
   ]
  },
@@ -3671,5 +3670,14 @@
  ],
  "encoded_checks": [],
  "summary": "122 housing bills in Michigan's current record under the written rule; 105 with no final action recorded (105 not reviewed by Glassbox); 0 new or changed since the last check.",
- "last_read": "2026-11-27T15:22:43Z"
+ "last_read": "2026-12-01T05:06:38Z",
+ "rule_change": {
+  "before": 122,
+  "after": 122,
+  "terms": [
+   "security deposits?",
+   "rent stabilization"
+  ]
+ },
+ "source": "official"
 }

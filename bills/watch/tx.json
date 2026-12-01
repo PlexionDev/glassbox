@@ -2,8 +2,8 @@
  "schema_version": 1,
  "state": "TX",
  "state_name": "Texas",
- "checked_utc": "2026-11-29T17:02:35Z",
- "check_date": "2026-11-29",
+ "checked_utc": "2026-12-01T05:38:39Z",
+ "check_date": "2026-12-01",
  "verdict": "read",
  "session": {
   "name": "90th Legislature (2027)",
@@ -12,600 +12,24 @@
  },
  "rule": {
   "file": "bills/watch/housing_rule.yaml",
-  "sha256": "4c3050099a2c8373f4500e1b8f3c85b95a6ce50e445bc5ece483503ce989551b",
-  "relevance_sha256": "a9d1fdc045eb5b2dd4ffed45f3e07c168fe2a04fdbb996a358538c895355b286",
-  "restamped": "listing terms and subjects unchanged from the rule file 4c3050099a2c this file was made under"
+  "sha256": "5041b5d0243071190d4dd0675b1e457c1b109d53849ed3ae199e1c73a7bd2682",
+  "relevance_sha256": "ca00db3b5186bcca546832228ba95e9776b8a08eec8cd457dc466c05a8fc84d6"
  },
  "access": {
   "channel": "Open States API v3",
   "reads": [
    {
     "url": "https://v3.openstates.org/jurisdictions/ocd-jurisdiction/country:us/state:tx/government?include=legislative_sessions",
-    "accessed_utc": "2026-11-29T17:02:35Z",
+    "accessed_utc": "2026-12-01T05:38:39Z",
     "verdict": "read",
     "bytes": 7256,
-    "sha256": "ab0851b4e19eb02b1b681d9e281841dab835f7c918fb639e4d8007822112223b"
+    "sha256": "b572656a3aa95a21c9ed5f0a04f5ca03fc467465118088f5bef19f956f1800fe"
    },
    {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=5",
-    "accessed_utc": "2026-11-29T17:02:42Z",
-    "verdict": "read",
-    "bytes": 44507,
-    "sha256": "ccd62319acb8aa130df3c9bc464a78a951f3f22042eaedf7fcdc6e98ba834840"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=6",
-    "accessed_utc": "2026-11-29T17:02:50Z",
-    "verdict": "read",
-    "bytes": 45622,
-    "sha256": "df9a37c5bc7bd5249eb50a992c246f96cf227f930f72beb3783fbb5d09fac6bd"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=7",
-    "accessed_utc": "2026-11-29T17:02:58Z",
-    "verdict": "read",
-    "bytes": 46586,
-    "sha256": "9548429b8c4cb0bb618f41f140b1ab006f1ad028b547649d3cb7e796a788efe1"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=8",
-    "accessed_utc": "2026-11-29T17:03:06Z",
-    "verdict": "read",
-    "bytes": 48992,
-    "sha256": "8848c72b9a95e136239b07a7e59d7cb704109ec86697187d3a48b306a1136884"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=9",
-    "accessed_utc": "2026-11-29T17:03:14Z",
-    "verdict": "read",
-    "bytes": 46438,
-    "sha256": "3c6e27c566d5f7710f2818571da96e4173b09ead32761e9d6efc71fd2b253631"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=10",
-    "accessed_utc": "2026-11-29T17:03:22Z",
-    "verdict": "read",
-    "bytes": 45847,
-    "sha256": "1923d1745147deee07440477068315247c265f70b6bc53414e676f4467dc1356"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=11",
-    "accessed_utc": "2026-11-29T17:03:30Z",
-    "verdict": "read",
-    "bytes": 45995,
-    "sha256": "146c1078d4dd20bfc3430cd477d99f2775db6fe775617f2857b59af2021bf057"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=12",
-    "accessed_utc": "2026-11-29T17:03:38Z",
-    "verdict": "read",
-    "bytes": 44044,
-    "sha256": "66ce40dc6bc884ed93ee908ef204b5b100eb9e83adbea57ad6b9f0a8d83939c5"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=13",
-    "accessed_utc": "2026-11-29T17:03:46Z",
-    "verdict": "read",
-    "bytes": 44419,
-    "sha256": "36f607ddeae78f82c574ee1e2b692cd8189a3da1ad08ef0d35f897aa3ab5e37a"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=14",
-    "accessed_utc": "2026-11-29T17:03:54Z",
-    "verdict": "read",
-    "bytes": 42774,
-    "sha256": "a9d200ba65957cc95fca97af08afe43fdafc53fe2cc3caa2faa9ba63a16bcbf2"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=15",
-    "accessed_utc": "2026-11-29T17:04:01Z",
-    "verdict": "read",
-    "bytes": 53384,
-    "sha256": "3bc293f199e7c1e5d9e4bc1819a258b787a8589b139490c4c368ae9a72e513a9"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=16",
-    "accessed_utc": "2026-11-29T17:04:09Z",
-    "verdict": "read",
-    "bytes": 45481,
-    "sha256": "b57bd63d147136ce854975c9db6393adb9a6e986db418045606e5f5820ec256b"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=17",
-    "accessed_utc": "2026-11-29T17:04:17Z",
-    "verdict": "read",
-    "bytes": 44647,
-    "sha256": "49e38f2a44233cebbc69d4b8ec6a91d69df5bd77136880e482d02aa2c65f31b8"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=18",
-    "accessed_utc": "2026-11-29T17:04:25Z",
-    "verdict": "read",
-    "bytes": 44837,
-    "sha256": "10d120e28bd68e1fd2d652bcbef18125d9ca6fa9033ed5842e8c83531b3e0829"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=19",
-    "accessed_utc": "2026-11-29T17:04:33Z",
-    "verdict": "read",
-    "bytes": 45137,
-    "sha256": "e398fadbfd42481380e412d80fa1c5968fdbf12e73c6fb6304fff610fe1a503f"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=20",
-    "accessed_utc": "2026-11-29T17:04:41Z",
-    "verdict": "read",
-    "bytes": 44946,
-    "sha256": "c64bda05cac711108537292f2c5e1683b240c53cde5d0246f21f660aaf8fb581"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=21",
-    "accessed_utc": "2026-11-29T17:04:49Z",
-    "verdict": "read",
-    "bytes": 45851,
-    "sha256": "ebd2297486fda81d6431adc64a9e5dfffe39cfe5731cadfbb1d781ca41d57bfa"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=22",
-    "accessed_utc": "2026-11-29T17:04:57Z",
-    "verdict": "read",
-    "bytes": 48301,
-    "sha256": "7981f1693707dd35ce49b91ef4b35d658ce97c2e03a9d6da36e0ce958eed9ad8"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=23",
-    "accessed_utc": "2026-11-29T17:05:04Z",
-    "verdict": "read",
-    "bytes": 47445,
-    "sha256": "24258019a73f9a7c50810a4e6114d080eb09a951b38211cbf21eaecab385416a"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=24",
-    "accessed_utc": "2026-11-29T17:05:12Z",
-    "verdict": "read",
-    "bytes": 45253,
-    "sha256": "8f8d278403e2321918b23fcefbb940d68f738dc4f0a42620e632b64beac53075"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=25",
-    "accessed_utc": "2026-11-29T17:05:20Z",
-    "verdict": "read",
-    "bytes": 48906,
-    "sha256": "55cf5b18cf1e0c1f14bbf2354ab636e0e5463ef2e1d14a5696b3173d979e4450"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=26",
-    "accessed_utc": "2026-11-29T17:05:28Z",
-    "verdict": "read",
-    "bytes": 48612,
-    "sha256": "fee5d312df4375fe0f18b793ed87ce1cfa67c01667f0f276c9706e8cfa50db95"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=27",
-    "accessed_utc": "2026-11-29T17:05:36Z",
-    "verdict": "read",
-    "bytes": 48675,
-    "sha256": "4688e7a1e2d60940b1e852c8aba2276c6aa9b9ad45de771ce2c7d47377abedb0"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=28",
-    "accessed_utc": "2026-11-29T17:05:44Z",
-    "verdict": "read",
-    "bytes": 46439,
-    "sha256": "a5c7eafc503844829cb6c2bcd17a9fda05b287f713d42e5bc111f2908ffa7008"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=29",
-    "accessed_utc": "2026-11-29T17:05:52Z",
-    "verdict": "read",
-    "bytes": 48119,
-    "sha256": "4df6cd869589ab9cdb45b02cf9f912c13accf69ab74fbbdc88b157c8f59eaa78"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=30",
-    "accessed_utc": "2026-11-29T17:06:00Z",
-    "verdict": "read",
-    "bytes": 47952,
-    "sha256": "9ad062ecd03cacb655579a60eebd2dfcee72561a029bd5980bedaf9f25b045e7"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=31",
-    "accessed_utc": "2026-11-29T17:06:08Z",
-    "verdict": "read",
-    "bytes": 43462,
-    "sha256": "68d9051e3778937aa605daac09f8d13cb2644a14f628f11148ea1cf6a24d50ee"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=32",
-    "accessed_utc": "2026-11-29T17:06:16Z",
-    "verdict": "read",
-    "bytes": 44480,
-    "sha256": "c2aa6967959e6ec3495b19e26051cb16595f082f994fb7bce1117cea065b4e86"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=33",
-    "accessed_utc": "2026-11-29T17:06:23Z",
-    "verdict": "read",
-    "bytes": 42840,
-    "sha256": "5aab7dc1628c0bae40c95b29f4f35e8715a9ea626a9eaa67b6572ed159894120"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=34",
-    "accessed_utc": "2026-11-29T17:06:31Z",
-    "verdict": "read",
-    "bytes": 44235,
-    "sha256": "21c610cd2c7c6b74616b4f34e3636e145d710e638782bdc37a224f5e13300ca9"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=35",
-    "accessed_utc": "2026-11-29T17:06:39Z",
-    "verdict": "read",
-    "bytes": 49676,
-    "sha256": "8e15d03d9c520cd47c24c1d1bbc01c0d8e6c8c821a9175f578523fce43d1f264"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=36",
-    "accessed_utc": "2026-11-29T17:06:47Z",
-    "verdict": "read",
-    "bytes": 44757,
-    "sha256": "b7c29b01cb87acff299757fb48fb48477d23b8972fd142431cc8d69a017fb9e7"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=37",
-    "accessed_utc": "2026-11-29T17:06:55Z",
-    "verdict": "read",
-    "bytes": 43386,
-    "sha256": "c8087b5ef72c31fc8d7ae323716bc134f3afc0ea648034686bd3f74b8f869aa5"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=38",
-    "accessed_utc": "2026-11-29T17:07:03Z",
-    "verdict": "read",
-    "bytes": 43280,
-    "sha256": "238f88253e8995c1f26d9ac73d4d90badd50a8ddf3afc7403520234bf460aefa"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=39",
-    "accessed_utc": "2026-11-29T17:07:11Z",
-    "verdict": "read",
-    "bytes": 42007,
-    "sha256": "6ff95b6beff5e6a300825a8dc30e18adc0699a4dd44b50193cf398d69fd6bd7c"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=40",
-    "accessed_utc": "2026-11-29T17:07:18Z",
-    "verdict": "read",
-    "bytes": 42000,
-    "sha256": "b6ca297fbea06faf85df35ddc8ae17f2b82e42d23496111759affc1de3bcbabc"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=41",
-    "accessed_utc": "2026-11-29T17:07:26Z",
-    "verdict": "read",
-    "bytes": 41572,
-    "sha256": "5fe4551fbd43f07961ca1cae74c00b1e437fa1ce3f2b67747f169d87f8f34864"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=42",
-    "accessed_utc": "2026-11-29T17:07:34Z",
-    "verdict": "read",
-    "bytes": 42727,
-    "sha256": "c7974ea98541d3cd274feaadf01186a3d04de3e84fca8a53dea217f06fbf8f2d"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=43",
-    "accessed_utc": "2026-11-29T17:07:42Z",
-    "verdict": "read",
-    "bytes": 41621,
-    "sha256": "28bc4b2c97c4a5903122616cb82e140d13902a75f38c8e3ff9d2f08f2953fa18"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=44",
-    "accessed_utc": "2026-11-29T17:07:50Z",
-    "verdict": "read",
-    "bytes": 42838,
-    "sha256": "6f67fb9d0a0ef0c71ef6810b73a310304ad926e15dc1a38daa720b51bf96f511"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=45",
-    "accessed_utc": "2026-11-29T17:07:58Z",
-    "verdict": "read",
-    "bytes": 43140,
-    "sha256": "491fe3d2a63f46fad95fc77c87109c3fbd8030b0a8a06e3a70a6be885ba2089f"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=46",
-    "accessed_utc": "2026-11-29T17:08:06Z",
-    "verdict": "read",
-    "bytes": 45932,
-    "sha256": "3bbd76134cc758c4a9af9d9ea36368b183ae52fd9cefc15fc5cdff2dc324c977"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=47",
-    "accessed_utc": "2026-11-29T17:08:13Z",
-    "verdict": "read",
-    "bytes": 44240,
-    "sha256": "b35aaebde5ba8829229cec0f4511f9405236b370c083cc89f68dbf281edc9939"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=48",
-    "accessed_utc": "2026-11-29T17:08:21Z",
-    "verdict": "read",
-    "bytes": 45111,
-    "sha256": "51c54ce73c8209e2b2e91850170d85e1c49e0117110dc56f3d2d5f6c08d4bd80"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=49",
-    "accessed_utc": "2026-11-29T17:08:29Z",
-    "verdict": "read",
-    "bytes": 44800,
-    "sha256": "f208f3c1f3f5d1a723bd266392dcb5bc0f6616209d7835900b5d42821ff98a2a"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=50",
-    "accessed_utc": "2026-11-29T17:08:37Z",
-    "verdict": "read",
-    "bytes": 43466,
-    "sha256": "cf2203b3adeadae480f112ce237bef79d5ed112299981d64f4802da9aea712c8"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=51",
-    "accessed_utc": "2026-11-29T17:08:45Z",
-    "verdict": "read",
-    "bytes": 44458,
-    "sha256": "ea9301ed112ebad589af5988ea67b7e583c2eeb4186e9ded9e3b61a3df66e50f"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=52",
-    "accessed_utc": "2026-11-29T17:08:53Z",
-    "verdict": "read",
-    "bytes": 46420,
-    "sha256": "bd4077f770c31aee67124b034eed6a09bfbef3ab6dade88a704247960e5eb5ad"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=53",
-    "accessed_utc": "2026-11-29T17:09:01Z",
-    "verdict": "read",
-    "bytes": 44331,
-    "sha256": "0b08695286a92c541a06c664f1d4a29c008532e06fa9f92e43501e51b308828c"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=54",
-    "accessed_utc": "2026-11-29T17:09:09Z",
-    "verdict": "read",
-    "bytes": 47268,
-    "sha256": "da62eb32667451e5ad929e9e719895b083a92cd2de4fa2b8f0a6ebc78e7b4f0c"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=55",
-    "accessed_utc": "2026-11-29T17:09:17Z",
-    "verdict": "read",
-    "bytes": 44184,
-    "sha256": "ff4ccc6e72e8522e3ccbac95f9619f62c5d7e524c1e76b2411830980d2d3a3d9"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=56",
-    "accessed_utc": "2026-11-29T17:09:25Z",
-    "verdict": "read",
-    "bytes": 47015,
-    "sha256": "a9f7b8bbb3b7192d2d8b6c946a235efbff7ad884f7979fbc6160ab5b3d0f42b5"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=57",
-    "accessed_utc": "2026-11-29T17:09:33Z",
-    "verdict": "read",
-    "bytes": 45081,
-    "sha256": "24357cb939274970d13a6d6ddb122e5ea36710e01a03fdb64262e82ee2f5e4d4"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=58",
-    "accessed_utc": "2026-11-29T17:09:40Z",
-    "verdict": "read",
-    "bytes": 42780,
-    "sha256": "665f665097d176e3945ec227f3b8e7d469eac23fc9855b13d8ad7461e8cbd149"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=59",
-    "accessed_utc": "2026-11-29T17:09:48Z",
-    "verdict": "read",
-    "bytes": 44994,
-    "sha256": "ab1c515ea581acf533b9dd3ab4cbf220db03e1cae8a061c71b7f3fb40299cd6c"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=60",
-    "accessed_utc": "2026-11-29T17:09:56Z",
-    "verdict": "read",
-    "bytes": 45652,
-    "sha256": "7c08f57c1a819f5b948405072680cdd696217e97bf415675b95942afa7fef5ea"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=61",
-    "accessed_utc": "2026-11-29T17:10:04Z",
-    "verdict": "read",
-    "bytes": 46484,
-    "sha256": "c6aeb6318e875c2b6fad2d822d7b6546b767763be27847a7e8a258964077685e"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=62",
-    "accessed_utc": "2026-11-29T17:10:12Z",
-    "verdict": "read",
-    "bytes": 45021,
-    "sha256": "b7563756550a5f588441eca1d0ce570c48b33185b08bc9f91df1f415d2e5feb5"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=63",
-    "accessed_utc": "2026-11-29T17:10:22Z",
-    "verdict": "read",
-    "bytes": 46006,
-    "sha256": "e1d89b0cd55f31efd9009ca88f3304c0cdf07c1bd930a854df17aa98af6e4675"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=64",
-    "accessed_utc": "2026-11-29T17:10:37Z",
-    "verdict": "read",
-    "bytes": 42376,
-    "sha256": "5c0d4ab1c36a0d814fd8cb15a9aa19cf4c43c4d5e697834e3d6f57357db4a73f"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=65",
-    "accessed_utc": "2026-11-29T17:10:50Z",
-    "verdict": "read",
-    "bytes": 47617,
-    "sha256": "66679198a7564704f97292a83787c4dc73b06be6ad55d5ac847b7cbfff9813fd"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=66",
-    "accessed_utc": "2026-11-29T17:10:57Z",
-    "verdict": "read",
-    "bytes": 44941,
-    "sha256": "7b1ab8b09a9f2857abf682c87c1496edbd45e878e95618145bd0ec10e47efc9d"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=67",
-    "accessed_utc": "2026-11-29T17:11:05Z",
-    "verdict": "read",
-    "bytes": 47318,
-    "sha256": "0209339a6f648772635a92801f6b1d02d9761109f25a17de81dd5a822cd9c4bf"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=68",
-    "accessed_utc": "2026-11-29T17:11:13Z",
-    "verdict": "read",
-    "bytes": 45249,
-    "sha256": "42ea84a1229fafce369913752fd18870cc4ec482542acdce1dd8c884952b6443"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=69",
-    "accessed_utc": "2026-11-29T17:11:21Z",
-    "verdict": "read",
-    "bytes": 45677,
-    "sha256": "60e1a75f8449bbcba30eb0b686cc1235223930c1b9e67841a12a66b77a7f2fc7"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=70",
-    "accessed_utc": "2026-11-29T17:11:29Z",
-    "verdict": "read",
-    "bytes": 44999,
-    "sha256": "5ff4c9ba16fe07bac492d8182c27709bc0d7ded5f9f09f6b68ffff3d4f2c91f6"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=71",
-    "accessed_utc": "2026-11-29T17:11:37Z",
-    "verdict": "read",
-    "bytes": 45729,
-    "sha256": "1785e0f2df3cb9a46ecd861adf288a6bad272716fa2fda413fb433611515d1c2"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=72",
-    "accessed_utc": "2026-11-29T17:11:44Z",
-    "verdict": "read",
-    "bytes": 45367,
-    "sha256": "20e242ea349cf11cd0f859865c3a677e169c183fc31886fd1c92f9fbf1d2f62c"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=73",
-    "accessed_utc": "2026-11-29T17:11:52Z",
-    "verdict": "read",
-    "bytes": 44605,
-    "sha256": "1b03f27c03c3c5af692a2ce3e8f70486b0744adbb4ba6aa317adbc7e705534c0"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=74",
-    "accessed_utc": "2026-11-29T17:12:00Z",
-    "verdict": "read",
-    "bytes": 45879,
-    "sha256": "1864bc07628365a953c7ff9dcebb2f8577875f4fe2f60a8acf20c872eb39f7bb"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=75",
-    "accessed_utc": "2026-11-29T17:12:08Z",
-    "verdict": "read",
-    "bytes": 47345,
-    "sha256": "4ff0604ede82d51e95286393ac704d1eca16c20f8abc94174bd634a60c74f79f"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=76",
-    "accessed_utc": "2026-11-29T17:12:17Z",
-    "verdict": "read",
-    "bytes": 44704,
-    "sha256": "099c1462f12e130be8ee662555fba634176826b15810fbb775bd6417dda0e9f5"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=77",
-    "accessed_utc": "2026-11-29T17:12:25Z",
-    "verdict": "read",
-    "bytes": 44927,
-    "sha256": "9d89c6abfd7bd414194753087219d278251dc6d95079336db56322485ab9e1d0"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=78",
-    "accessed_utc": "2026-11-29T17:12:33Z",
-    "verdict": "read",
-    "bytes": 45566,
-    "sha256": "7f77cdb26f80684129d3bdd0ff6d08a1a563a0d8e818f5e1f75606020a9f5657"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=79",
-    "accessed_utc": "2026-11-29T17:12:41Z",
-    "verdict": "read",
-    "bytes": 44106,
-    "sha256": "786fcdcd01ac65277d3287c35995c1bdedd2fceb01351ebf1dfe9de383b86711"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=80",
-    "accessed_utc": "2026-11-29T17:12:49Z",
-    "verdict": "read",
-    "bytes": 44753,
-    "sha256": "e3168cc07cd243e264366e7706e353b22570a9b50a106427426665081fa4d8bd"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=81",
-    "accessed_utc": "2026-11-29T17:12:57Z",
-    "verdict": "read",
-    "bytes": 49300,
-    "sha256": "165e3df37978115250fb010b9237e6dc53d46d714d2dd8979e1bb984c2d03954"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=82",
-    "accessed_utc": "2026-11-29T17:13:05Z",
-    "verdict": "read",
-    "bytes": 49016,
-    "sha256": "c34648cbf48566373ffa6df77fe20b6e290ad87a696c134945d16fcf4ce54dd0"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=83",
-    "accessed_utc": "2026-11-29T17:13:13Z",
-    "verdict": "read",
-    "bytes": 44844,
-    "sha256": "159372f95d7037638a114536e088c013b427975b2fd63151e74035111588e285"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=84",
-    "accessed_utc": "2026-11-29T17:13:20Z",
-    "verdict": "read",
-    "bytes": 45107,
-    "sha256": "b207bd8f49cf65b65013a7f5c372237b4057ef23c69a302fe60b45c4f23f034f"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=85",
-    "accessed_utc": "2026-11-29T17:13:28Z",
-    "verdict": "read",
-    "bytes": 44993,
-    "sha256": "33b6d2198ab81babe16e45aef118a8b856e2240bfc5b21337ba41629f92dcd97"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=86",
-    "accessed_utc": "2026-11-29T17:13:36Z",
-    "verdict": "read",
-    "bytes": 46039,
-    "sha256": "5545398cde1119259b126b01ad1ddb0b7a8503c34cd09b2bf641627f41722e23"
-   },
-   {
-    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&page=87",
-    "accessed_utc": "2026-11-29T17:13:44Z",
-    "verdict": "read",
-    "bytes": 40451,
-    "sha256": "78a2a369b0eb8939ed266de1510fb3da40c35792ce8ba7dc92a43519fcfa657d"
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&updated_since=2026-11-29T17%3A02%3A42Z&page=1",
+    "accessed_utc": "2026-12-01T05:38:47Z",
+    "verdict": "refused or error",
+    "reason": "HTTPError: HTTP Error 400: Bad Request"
    }
   ],
   "session": "90R",
@@ -642,10 +66,8 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "changed",
-   "changed_fields": [
-    "sponsor"
-   ],
+   "change": "unchanged",
+   "changed_fields": [],
    "first_seen": "2026-11-28"
   },
   {
@@ -666,10 +88,8 @@
     "title: manufactured (?:housing|homes?)"
    ],
    "encoded": null,
-   "change": "changed",
-   "changed_fields": [
-    "sponsor"
-   ],
+   "change": "unchanged",
+   "changed_fields": [],
    "first_seen": "2026-11-28"
   },
   {
@@ -690,10 +110,8 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "changed",
-   "changed_fields": [
-    "sponsor"
-   ],
+   "change": "unchanged",
+   "changed_fields": [],
    "first_seen": "2026-11-28"
   },
   {
@@ -714,10 +132,8 @@
     "title: subdivision (?:regulations?|ordinances?|plans?|review|approvals?)"
    ],
    "encoded": null,
-   "change": "changed",
-   "changed_fields": [
-    "sponsor"
-   ],
+   "change": "unchanged",
+   "changed_fields": [],
    "first_seen": "2026-11-28"
   },
   {
@@ -738,10 +154,8 @@
     "title: zoning"
    ],
    "encoded": null,
-   "change": "changed",
-   "changed_fields": [
-    "sponsor"
-   ],
+   "change": "unchanged",
+   "changed_fields": [],
    "first_seen": "2026-11-28"
   },
   {
@@ -762,10 +176,8 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "changed",
-   "changed_fields": [
-    "sponsor"
-   ],
+   "change": "unchanged",
+   "changed_fields": [],
    "first_seen": "2026-11-28"
   },
   {
@@ -786,10 +198,8 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "changed",
-   "changed_fields": [
-    "sponsor"
-   ],
+   "change": "unchanged",
+   "changed_fields": [],
    "first_seen": "2026-11-28"
   },
   {
@@ -810,10 +220,8 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "changed",
-   "changed_fields": [
-    "sponsor"
-   ],
+   "change": "unchanged",
+   "changed_fields": [],
    "first_seen": "2026-11-28"
   },
   {
@@ -834,10 +242,8 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "changed",
-   "changed_fields": [
-    "sponsor"
-   ],
+   "change": "unchanged",
+   "changed_fields": [],
    "first_seen": "2026-11-28"
   },
   {
@@ -858,10 +264,8 @@
     "title: land use"
    ],
    "encoded": null,
-   "change": "changed",
-   "changed_fields": [
-    "sponsor"
-   ],
+   "change": "unchanged",
+   "changed_fields": [],
    "first_seen": "2026-11-28"
   },
   {
@@ -882,10 +286,8 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "changed",
-   "changed_fields": [
-    "sponsor"
-   ],
+   "change": "unchanged",
+   "changed_fields": [],
    "first_seen": "2026-11-28"
   },
   {
@@ -906,10 +308,8 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "changed",
-   "changed_fields": [
-    "sponsor"
-   ],
+   "change": "unchanged",
+   "changed_fields": [],
    "first_seen": "2026-11-28"
   },
   {
@@ -930,10 +330,8 @@
     "title: building codes?"
    ],
    "encoded": null,
-   "change": "changed",
-   "changed_fields": [
-    "sponsor"
-   ],
+   "change": "unchanged",
+   "changed_fields": [],
    "first_seen": "2026-11-28"
   },
   {
@@ -954,10 +352,8 @@
     "title: building codes?"
    ],
    "encoded": null,
-   "change": "changed",
-   "changed_fields": [
-    "sponsor"
-   ],
+   "change": "unchanged",
+   "changed_fields": [],
    "first_seen": "2026-11-28"
   },
   {
@@ -978,10 +374,8 @@
     "title: single-family"
    ],
    "encoded": null,
-   "change": "changed",
-   "changed_fields": [
-    "sponsor"
-   ],
+   "change": "unchanged",
+   "changed_fields": [],
    "first_seen": "2026-11-28"
   },
   {
@@ -1002,10 +396,8 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "changed",
-   "changed_fields": [
-    "sponsor"
-   ],
+   "change": "unchanged",
+   "changed_fields": [],
    "first_seen": "2026-11-28"
   },
   {
@@ -1026,10 +418,8 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "changed",
-   "changed_fields": [
-    "sponsor"
-   ],
+   "change": "unchanged",
+   "changed_fields": [],
    "first_seen": "2026-11-28"
   },
   {
@@ -1050,10 +440,8 @@
     "title: single-family"
    ],
    "encoded": null,
-   "change": "changed",
-   "changed_fields": [
-    "sponsor"
-   ],
+   "change": "unchanged",
+   "changed_fields": [],
    "first_seen": "2026-11-28"
   },
   {
@@ -1074,10 +462,8 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "changed",
-   "changed_fields": [
-    "sponsor"
-   ],
+   "change": "unchanged",
+   "changed_fields": [],
    "first_seen": "2026-11-28"
   },
   {
@@ -1099,10 +485,8 @@
     "title: zoning"
    ],
    "encoded": null,
-   "change": "changed",
-   "changed_fields": [
-    "sponsor"
-   ],
+   "change": "unchanged",
+   "changed_fields": [],
    "first_seen": "2026-11-28"
   },
   {
@@ -1123,10 +507,8 @@
     "title: zoning"
    ],
    "encoded": null,
-   "change": "changed",
-   "changed_fields": [
-    "sponsor"
-   ],
+   "change": "unchanged",
+   "changed_fields": [],
    "first_seen": "2026-11-28"
   },
   {
@@ -1147,10 +529,8 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "changed",
-   "changed_fields": [
-    "sponsor"
-   ],
+   "change": "unchanged",
+   "changed_fields": [],
    "first_seen": "2026-11-28"
   },
   {
@@ -1171,10 +551,8 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "changed",
-   "changed_fields": [
-    "sponsor"
-   ],
+   "change": "unchanged",
+   "changed_fields": [],
    "first_seen": "2026-11-28"
   },
   {
@@ -1195,10 +573,8 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "changed",
-   "changed_fields": [
-    "sponsor"
-   ],
+   "change": "unchanged",
+   "changed_fields": [],
    "first_seen": "2026-11-28"
   },
   {
@@ -1219,10 +595,8 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "changed",
-   "changed_fields": [
-    "sponsor"
-   ],
+   "change": "unchanged",
+   "changed_fields": [],
    "first_seen": "2026-11-28"
   },
   {
@@ -1243,10 +617,8 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "changed",
-   "changed_fields": [
-    "sponsor"
-   ],
+   "change": "unchanged",
+   "changed_fields": [],
    "first_seen": "2026-11-28"
   },
   {
@@ -1267,10 +639,8 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "changed",
-   "changed_fields": [
-    "sponsor"
-   ],
+   "change": "unchanged",
+   "changed_fields": [],
    "first_seen": "2026-11-28"
   },
   {
@@ -1291,10 +661,8 @@
     "title: tiny (?:homes?|houses?)"
    ],
    "encoded": null,
-   "change": "changed",
-   "changed_fields": [
-    "sponsor"
-   ],
+   "change": "unchanged",
+   "changed_fields": [],
    "first_seen": "2026-11-28"
   },
   {
@@ -1315,10 +683,8 @@
     "title: zoning"
    ],
    "encoded": null,
-   "change": "changed",
-   "changed_fields": [
-    "sponsor"
-   ],
+   "change": "unchanged",
+   "changed_fields": [],
    "first_seen": "2026-11-28"
   },
   {
@@ -1339,10 +705,8 @@
     "title: subdivision (?:regulations?|ordinances?|plans?|review|approvals?)"
    ],
    "encoded": null,
-   "change": "changed",
-   "changed_fields": [
-    "sponsor"
-   ],
+   "change": "unchanged",
+   "changed_fields": [],
    "first_seen": "2026-11-28"
   },
   {
@@ -1363,10 +727,8 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "changed",
-   "changed_fields": [
-    "sponsor"
-   ],
+   "change": "unchanged",
+   "changed_fields": [],
    "first_seen": "2026-11-28"
   },
   {
@@ -1387,10 +749,8 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "changed",
-   "changed_fields": [
-    "sponsor"
-   ],
+   "change": "unchanged",
+   "changed_fields": [],
    "first_seen": "2026-11-28"
   },
   {
@@ -1411,10 +771,8 @@
     "title: land use"
    ],
    "encoded": null,
-   "change": "changed",
-   "changed_fields": [
-    "sponsor"
-   ],
+   "change": "unchanged",
+   "changed_fields": [],
    "first_seen": "2026-11-28"
   },
   {
@@ -1435,10 +793,8 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "changed",
-   "changed_fields": [
-    "sponsor"
-   ],
+   "change": "unchanged",
+   "changed_fields": [],
    "first_seen": "2026-11-28"
   },
   {
@@ -1459,27 +815,33 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "changed",
-   "changed_fields": [
-    "sponsor"
-   ],
+   "change": "unchanged",
+   "changed_fields": [],
    "first_seen": "2026-11-28"
   }
  ],
  "encoded_checks": [],
- "summary": "35 housing bills in Texas's current record under the written rule; 35 with no final action recorded (35 not reviewed by Glassbox); 35 new or changed since the last check.",
- "last_read": "2026-11-29T17:02:35Z",
+ "summary": "35 housing bills in Texas's current record under the written rule; 35 with no final action recorded (35 not reviewed by Glassbox); 0 new or changed since the last check.",
+ "last_read": "2026-12-01T05:38:39Z",
+ "rule_change": {
+  "before": 35,
+  "after": 35,
+  "terms": [
+   "security deposits?",
+   "rent stabilization"
+  ]
+ },
  "source": "Open States API v3 (openstates.org, a third party that gathers the records from the state's own site)",
  "cross_check": {
   "source": "LegiScan (legiscan.com), data under CC BY 4.0",
-  "checked": "2026-11-29",
+  "checked": "2026-12-01",
   "verdict": "read",
   "read": {
    "url": "https://api.legiscan.com/?op=getMasterList&state=TX",
-   "accessed_utc": "2026-11-29T17:13:52Z",
+   "accessed_utc": "2026-12-01T05:38:49Z",
    "verdict": "read",
-   "bytes": 912878,
-   "sha256": "ce5a5f2ab1e528ca775fd78c08b28065361b59f3c3e5a04c6efac7d0bf810ce6"
+   "bytes": 922610,
+   "sha256": "57ff3a7afe5437dec15cdedf7f53355d739636ec4ad09412992dc8c5f54a1051"
   },
   "notes": [],
   "notes_total": 0

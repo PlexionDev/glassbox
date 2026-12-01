@@ -56,7 +56,12 @@ test("bill watch: every state has a check date; new bills carry record text and 
   assert.equal(AUTO_LABEL, "Mapped automatically from the bill text");
   assert.equal(ADJUSTED_LABEL, "Mapped automatically, then adjusted by you");
   assert.equal(REVIEWED_LABEL, "Reviewed by Glassbox");
-  assert.ok(WATCH.states.PA!.new_bills.some((b) => b.mapping && b.mapping.proposals.some((p) => p.lever)), "some watched bill maps to a lever");
+  // The automatic mapping reaches the app file: a lever where a watched bill's text sets one (Pennsylvania's SB 1256
+  // until its session ended on November 30, 2026; the mapper's own rules are tested on fixed texts), and every
+  // mapped bill carries its proposals.
+  const mapped = Object.values(WATCH.states).flatMap((w) => w.new_bills).filter((b) => b.mapping);
+  assert.ok(mapped.length > 0, "watched bills carry the written rules' mapping");
+  for (const b of mapped) assert.ok(Array.isArray(b.mapping!.proposals), `${b.number}: proposals listed`);
 });
 
 test("bill watch: every encoded Pennsylvania bill shows its last action and the date its status was checked", () => {

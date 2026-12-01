@@ -2,8 +2,8 @@
  "schema_version": 1,
  "state": "PA",
  "state_name": "Pennsylvania",
- "checked_utc": "2026-11-27T15:15:38Z",
- "check_date": "2026-11-27",
+ "checked_utc": "2026-12-01T05:04:07Z",
+ "check_date": "2026-12-01",
  "verdict": "read",
  "session": {
   "name": "2025-2026 Regular Session",
@@ -12,27 +12,26 @@
  },
  "rule": {
   "file": "bills/watch/housing_rule.yaml",
-  "sha256": "4c3050099a2c8373f4500e1b8f3c85b95a6ce50e445bc5ece483503ce989551b",
-  "relevance_sha256": "5917490cb12d3d02106d922b45554c8b15ce08154c7cd771d6b429ab97cae181",
-  "restamped": "listing terms and subjects unchanged from the rule file 4c3050099a2c this file was made under"
+  "sha256": "5041b5d0243071190d4dd0675b1e457c1b109d53849ed3ae199e1c73a7bd2682",
+  "relevance_sha256": "7b258d97e3f9dff95f9a266324fd967daae274ba85d60a6f0093722ae8d9925a"
  },
  "access": {
   "robots": {
    "host": "www.palegis.us",
    "robots_url": "https://www.palegis.us/robots.txt",
-   "checked_utc": "2026-11-27T15:15:38Z",
+   "checked_utc": "2026-12-01T05:04:07Z",
    "verdict": "robots read",
    "root_allowed": true
   },
   "reads": [
    {
     "url": "https://www.palegis.us/data/file?documentType=BillHistoryData&session=2025_0",
-    "accessed_utc": "2026-11-27T15:15:38Z",
+    "accessed_utc": "2026-12-01T05:04:08Z",
     "verdict": "read",
-    "bytes": 1744238,
-    "sha256": "8c6e21b8c4335f6640be37d25c1b5dd68c2f9475b9c6b350e9b7fc3793056613",
+    "bytes": 1744246,
+    "sha256": "d06054dd8cc076eb58e239cdc78d8a40d8a24690f890d3849bcc40882c8e86a2",
     "xml_file": "PA-Bill-History-2025-RegularSession.xml",
-    "xml_sha256": "196698b63008dd2a1ad66c26848db6f9242af47da7ddaf6302e1dfe1152378a5"
+    "xml_sha256": "b78b3ca455be73418a4b8677fcdddba4787a451b86db356c56524292b2de9eec"
    }
   ]
  },
@@ -45,8 +44,8 @@
    "plain_title": "Student Bill of Rights for Off-Campus Housing",
    "sponsor": "Ciresi",
    "chamber": "House",
-   "status": "In the House",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, Jan. 8, 2025",
    "last_action_date": "2025-01-08",
    "printers_numbers": [
@@ -58,17 +57,11 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0024/PN0005",
-    "printers_number": "0005",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/hb24_PN0005.txt",
-    "sha256": "ddb3421b69627cecca1b3b73d4019fccbf2e20b7d3e2880869d852013edb08ff",
-    "chars": 3479
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "hb52",
@@ -77,8 +70,8 @@
    "plain_title": "Stop Habitat Loss (Previously HB840)",
    "sponsor": "Howard",
    "chamber": "House",
-   "status": "In the House",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to ENVIRONMENTAL AND NATURAL RESOURCE PROTECTION, Jan. 14, 2025",
    "last_action_date": "2025-01-14",
    "printers_numbers": [
@@ -92,17 +85,11 @@
     "subject: Pennsylvania Construction Code Act with title: building"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0052/PN0042",
-    "printers_number": "0042",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/hb52_PN0042.txt",
-    "sha256": "0ef8a9960bf04014edb8df2b3cebe12552a046d00176fa497ad2f9e52f07f11f",
-    "chars": 7873
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "hb283",
@@ -111,8 +98,8 @@
    "plain_title": "Family Land Preservation Act",
    "sponsor": "Maloney",
    "chamber": "House",
-   "status": "In the House",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to LOCAL GOVERNMENT, Jan. 23, 2025",
    "last_action_date": "2025-01-23",
    "printers_numbers": [
@@ -127,17 +114,11 @@
     "subject: Pennsylvania Municipalities Planning Code with title: development"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0283/PN0228",
-    "printers_number": "0228",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/hb283_PN0228.txt",
-    "sha256": "b551d4eafd1cd00f8348d574e25d03585bb92545686690942083717826614efe",
-    "chars": 3185
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "hb287",
@@ -146,8 +127,8 @@
    "plain_title": "SAFE Housing Trust Fund",
    "sponsor": "Briggs",
    "chamber": "House",
-   "status": "In the House",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, Jan. 23, 2025",
    "last_action_date": "2025-01-23",
    "printers_numbers": [
@@ -159,17 +140,11 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0287/PN0232",
-    "printers_number": "0232",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/hb287_PN0232.txt",
-    "sha256": "349b13f11f6735fd979edf821e925d6659dc40e3b5bfe9b48da7d4a697c9496a",
-    "chars": 11685
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "hb303",
@@ -178,8 +153,8 @@
    "plain_title": "Sales Tax Exemption for Affordable Housing Building Materials",
    "sponsor": "Prokopiak",
    "chamber": "House",
-   "status": "In the House",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to FINANCE, Jan. 23, 2025",
    "last_action_date": "2025-01-23",
    "printers_numbers": [
@@ -191,17 +166,11 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0303/PN0256",
-    "printers_number": "0256",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/hb303_PN0256.txt",
-    "sha256": "836e41847147e181cb4009752ac15fc3b740aa5a9b817fb92d4e6130280cd60e",
-    "chars": 1315
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "hb307",
@@ -210,8 +179,8 @@
    "plain_title": "Increasing the Width of Access Aisles for Accessible Parking Spaces",
    "sponsor": "Munroe",
    "chamber": "House",
-   "status": "In the House",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, Jan. 23, 2025",
    "last_action_date": "2025-01-23",
    "printers_numbers": [
@@ -224,17 +193,11 @@
     "subject: Pennsylvania Construction Code Act with title: construction"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0307/PN0260",
-    "printers_number": "0260",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/hb307_PN0260.txt",
-    "sha256": "0ff4dfb3bb66792575cf075ef038ffb4d97d6017b174548d15df5e245e2939d6",
-    "chars": 1602
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "hb358",
@@ -243,8 +206,8 @@
    "plain_title": "Requiring Elevators in Multi-Story Residential Buildings",
    "sponsor": "Munroe",
    "chamber": "House",
-   "status": "In the House",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, Jan. 27, 2025",
    "last_action_date": "2025-01-27",
    "printers_numbers": [
@@ -257,17 +220,11 @@
     "subject: Pennsylvania Construction Code Act with title: residential"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0358/PN0312",
-    "printers_number": "0312",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/hb358_PN0312.txt",
-    "sha256": "c1292ff05d1125b0f9a2905a7e23912b6ff89e9d30f97787a52ddd31b78021f8",
-    "chars": 2004
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "hb369",
@@ -301,8 +258,8 @@
    "plain_title": "Signage Requirements for Subdivision and Land Development",
    "sponsor": "Ciresi",
    "chamber": "House",
-   "status": "In the Senate",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to LOCAL GOVERNMENT, June 18, 2025",
    "last_action_date": "2025-06-18",
    "printers_numbers": [
@@ -317,17 +274,11 @@
     "subject: Pennsylvania Municipalities Planning Code with title: development"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0375/PN0331",
-    "printers_number": "0331",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/hb375_PN0331.txt",
-    "sha256": "5dee8273b418fef69e651cae5ad5bc6bf43723073d68cf2d209f5e8eeeaccb60",
-    "chars": 2929
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "hb516",
@@ -336,8 +287,8 @@
    "plain_title": "Campground Cabin Construction - Former HB 56",
    "sponsor": "Owlett",
    "chamber": "House",
-   "status": "In the House",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, Feb. 5, 2025",
    "last_action_date": "2025-02-05",
    "printers_numbers": [
@@ -350,17 +301,11 @@
     "subject: Pennsylvania Construction Code Act with title: construction"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0516/PN0509",
-    "printers_number": "0509",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/hb516_PN0509.txt",
-    "sha256": "8679952088d7d3ad7f386b825736e0bafa92ef966123fcd82c26db95340e1baf",
-    "chars": 2173
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "hb519",
@@ -369,8 +314,8 @@
    "plain_title": "Legislation to Create a Building Code Official \"Trainee\" Program (former House Bill 1047)",
    "sponsor": "Delozier",
    "chamber": "House",
-   "status": "In the House",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to LABOR AND INDUSTRY, Feb. 5, 2025",
    "last_action_date": "2025-02-05",
    "printers_numbers": [
@@ -384,17 +329,11 @@
     "subject: Pennsylvania Construction Code Act with title: building"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0519/PN0512",
-    "printers_number": "0512",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/hb519_PN0512.txt",
-    "sha256": "334601d00cf79effd026f51981d997537e632878f779273e2deaa3647104d8ca",
-    "chars": 2185
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "hb529",
@@ -403,8 +342,8 @@
    "plain_title": "Increasing Affordable Housing Availability",
    "sponsor": "Prokopiak",
    "chamber": "House",
-   "status": "In the House",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, Feb. 10, 2025",
    "last_action_date": "2025-02-10",
    "printers_numbers": [
@@ -417,17 +356,11 @@
     "title: zoning"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0529/PN0522",
-    "printers_number": "0522",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/hb529_PN0522.txt",
-    "sha256": "b5e7a5b5a8e44300f9990fdb6274ee9bd457d593a309c7fa103b8aaff121f26d",
-    "chars": 28590
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "hb570",
@@ -436,8 +369,8 @@
    "plain_title": "Affordable Housing for Working Families",
    "sponsor": "Carroll",
    "chamber": "House",
-   "status": "In the House",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, Feb. 12, 2025",
    "last_action_date": "2025-02-12",
    "printers_numbers": [
@@ -450,17 +383,11 @@
     "title: residential (?:construction|development|units?|building|zoning|parking|lots?)"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0570/PN0574",
-    "printers_number": "0574",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/hb570_PN0574.txt",
-    "sha256": "39f3c724883d18ff6b913feaee7152902e1ab4dcca242d72ff40fdfbd528486b",
-    "chars": 7256
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "hb600",
@@ -469,8 +396,8 @@
    "plain_title": "Protecting Homeowners – Registration of Housing Wholesalers",
    "sponsor": "Neilson",
    "chamber": "House",
-   "status": "In the House",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to PROFESSIONAL LICENSURE, Feb. 12, 2025",
    "last_action_date": "2025-02-12",
    "printers_numbers": [
@@ -482,17 +409,11 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0600/PN0608",
-    "printers_number": "0608",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/hb600_PN0608.txt",
-    "sha256": "16e8fe78b8ef91c00d5a496d1b0885493eb446ba8be6ef8897ad16174002940c",
-    "chars": 7209
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "hb609",
@@ -501,8 +422,8 @@
    "plain_title": "Protecting Homeowners from Defective or Faulty New Home Construction (Former HB 377)",
    "sponsor": "Isaacson",
    "chamber": "House",
-   "status": "In the House",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, Feb. 20, 2025",
    "last_action_date": "2025-02-20",
    "printers_numbers": [
@@ -514,17 +435,11 @@
     "title: homes? (?:builders?|building|construction)"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0609/PN0622",
-    "printers_number": "0622",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/hb609_PN0622.txt",
-    "sha256": "ab01f8f9157ee3454897a2f6e1dbb6ecb9ff1e516f8544a51c452801bf24ecc7",
-    "chars": 3891
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "hb611",
@@ -533,8 +448,8 @@
    "plain_title": "Deconstruction Standards, Certification and Training (Former HB 379)",
    "sponsor": "Isaacson",
    "chamber": "House",
-   "status": "In the House",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, Feb. 20, 2025",
    "last_action_date": "2025-02-20",
    "printers_numbers": [
@@ -547,17 +462,11 @@
     "subject: Pennsylvania Construction Code Act with title: construction"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0611/PN0624",
-    "printers_number": "0624",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/hb611_PN0624.txt",
-    "sha256": "12e7b3f52d56da3aa3484f04d4d4d6dc11fbbddebab3b11acaa2759acd3e734f",
-    "chars": 12365
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "hb614",
@@ -566,8 +475,8 @@
    "plain_title": "Increasing Access to Affordable Housing with the Shared Housing and Resource Exchange (SHARE) Program",
    "sponsor": "Khan",
    "chamber": "House",
-   "status": "In the House",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, Feb. 20, 2025",
    "last_action_date": "2025-02-20",
    "printers_numbers": [
@@ -579,17 +488,11 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0614/PN0627",
-    "printers_number": "0627",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/hb614_PN0627.txt",
-    "sha256": "94ee0cb5e3b52a57f4d1b38e76632eea3d6881f7a577ca98fded944e3e9b873c",
-    "chars": 3097
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "hb626",
@@ -598,8 +501,8 @@
    "plain_title": "Providing Building Permit Information Following a Sheriff's Sale (Former HB 382)",
    "sponsor": "Isaacson",
    "chamber": "House",
-   "status": "In the House",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, Feb. 20, 2025",
    "last_action_date": "2025-02-20",
    "printers_numbers": [
@@ -611,17 +514,11 @@
     "title: building permits?"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0626/PN0637",
-    "printers_number": "0637",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/hb626_PN0637.txt",
-    "sha256": "bbf5f8558bc6a5f80869e2858a54366b9a105fe95bb200bf32bee19d303b3402",
-    "chars": 4253
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "hb643",
@@ -630,8 +527,8 @@
    "plain_title": "Bringing More Affordable Housing to PA",
    "sponsor": "Dougherty",
    "chamber": "House",
-   "status": "In the Senate",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to URBAN AFFAIRS AND HOUSING, April 28, 2025",
    "last_action_date": "2025-04-28",
    "printers_numbers": [
@@ -643,17 +540,11 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0643/PN0619",
-    "printers_number": "0619",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/hb643_PN0619.txt",
-    "sha256": "d2f98d652366331371143c1a10d544ed4a1e5ec4ebf53d72e3f655db53f07a30",
-    "chars": 1403
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "hb711",
@@ -662,8 +553,8 @@
    "plain_title": "Exempting Community Homes for Adults with Disabilities from Discriminatory Sprinkler Requirements",
    "sponsor": "Delozier",
    "chamber": "House",
-   "status": "In the House",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Laid on the table, April 13, 2026",
    "last_action_date": "2026-04-13",
    "printers_numbers": [
@@ -677,17 +568,11 @@
     "subject: Pennsylvania Construction Code Act with title: construction"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0711/PN3171",
-    "printers_number": "3171",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/hb711_PN3171.txt",
-    "sha256": "bad605dd50dc646c782891c0c6e343d9973285dab71f871dbdfef8d982b8212d",
-    "chars": 3400
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "hb743",
@@ -696,8 +581,8 @@
    "plain_title": "Use It or Lose It: Giving Municipalities More Tools to Redevelop Blighted or Vacant Properties",
    "sponsor": "Salisbury",
    "chamber": "House",
-   "status": "In the Senate",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to URBAN AFFAIRS AND HOUSING, April 28, 2025",
    "last_action_date": "2025-04-28",
    "printers_numbers": [
@@ -709,17 +594,11 @@
     "title: land banks?"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0743/PN0766",
-    "printers_number": "0766",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/hb743_PN0766.txt",
-    "sha256": "cb7df0bbee1b66c137d7104879001ac58018938429ac4eb4ef8d942f2a5e3f72",
-    "chars": 4149
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "hb821",
@@ -728,8 +607,8 @@
    "plain_title": "Improving Pennsylvania Older Adults' Housing Choices Under Medicaid",
    "sponsor": "Khan",
    "chamber": "House",
-   "status": "In the House",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to HUMAN SERVICES, March 6, 2025",
    "last_action_date": "2025-03-06",
    "printers_numbers": [
@@ -741,17 +620,11 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0821/PN0849",
-    "printers_number": "0849",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/hb821_PN0849.txt",
-    "sha256": "c4146f46532b70b0f7f351130f33182faf50aecf3170e10b0126faa35feae60d",
-    "chars": 1117
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "hb841",
@@ -760,8 +633,8 @@
    "plain_title": "Assessing the Affordable Housing Development Potential of Surplus State-Owned Property",
    "sponsor": "Webster",
    "chamber": "House",
-   "status": "In the House",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to STATE GOVERNMENT, March 10, 2025",
    "last_action_date": "2025-03-10",
    "printers_numbers": [
@@ -773,17 +646,11 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0841/PN0871",
-    "printers_number": "0871",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/hb841_PN0871.txt",
-    "sha256": "c9a95dafc3b6889522d4466e5230959b62ac8a1ad4a52982197ff40a2eebf4de",
-    "chars": 4856
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "hb842",
@@ -792,8 +659,8 @@
    "plain_title": "Real Estate Transfer Tax Deduction for Affordable Housing",
    "sponsor": "Webster",
    "chamber": "House",
-   "status": "In the House",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, March 10, 2025",
    "last_action_date": "2025-03-10",
    "printers_numbers": [
@@ -805,17 +672,11 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0842/PN0872",
-    "printers_number": "0872",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/hb842_PN0872.txt",
-    "sha256": "48472ad7a8cd39abb83718ebb62833256b6cbe5d4f95c6b9bea771c029fb456e",
-    "chars": 2149
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "hb843",
@@ -824,8 +685,8 @@
    "plain_title": "Granting First-Right-of-Refusal for Residents of Manufactured Home Communities",
    "sponsor": "Webster",
    "chamber": "House",
-   "status": "In the House",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, March 10, 2025",
    "last_action_date": "2025-03-10",
    "printers_numbers": [
@@ -837,17 +698,11 @@
     "title: manufactured (?:housing|homes?)"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0843/PN0873",
-    "printers_number": "0873",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/hb843_PN0873.txt",
-    "sha256": "3bd831faf3290033f216831020f26cc916a8046f55ea716d54dc60c04dd6b18b",
-    "chars": 7534
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "hb844",
@@ -856,8 +711,8 @@
    "plain_title": "Incentives to Build Affordable Homes",
    "sponsor": "Webster",
    "chamber": "House",
-   "status": "In the House",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, March 10, 2025",
    "last_action_date": "2025-03-10",
    "printers_numbers": [
@@ -869,17 +724,11 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0844/PN0874",
-    "printers_number": "0874",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/hb844_PN0874.txt",
-    "sha256": "f18bea3c9c496a884b166d5989891ddfd41fd6326a550a40ef74ec3b4897c30b",
-    "chars": 6033
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "hb977",
@@ -888,8 +737,8 @@
    "plain_title": "Co-Sponsorship of Legislation to Permit Audio Recordings as an Alternative to Stenographers for Zoning Hearing Board Proceedings",
    "sponsor": "Kuzma",
    "chamber": "House",
-   "status": "In the House",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Laid on the table, May 7, 2025",
    "last_action_date": "2025-05-07",
    "printers_numbers": [
@@ -904,17 +753,11 @@
     "subject: Pennsylvania Municipalities Planning Code with title: permits?"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0977/PN1650",
-    "printers_number": "1650",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/hb977_PN1650.txt",
-    "sha256": "a4aa9f96767e79570589e9e89efe1ebc88aff1405ad30540629ab10635251f52",
-    "chars": 3202
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "hb1003",
@@ -923,8 +766,8 @@
    "plain_title": "VETERANS HOMELESSNESS",
    "sponsor": "Hill-Evans",
    "chamber": "House",
-   "status": "In the House",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, March 24, 2025",
    "last_action_date": "2025-03-24",
    "printers_numbers": [
@@ -936,17 +779,11 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1003/PN1090",
-    "printers_number": "1090",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/hb1003_PN1090.txt",
-    "sha256": "93f14e9134761cdd52746ca60680e2a4bb26912e1fcd268669041a2c23a0532c",
-    "chars": 6244
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "hb1037",
@@ -955,8 +792,8 @@
    "plain_title": "Uniform Construction Code Setback Requirements",
    "sponsor": "Irvin",
    "chamber": "House",
-   "status": "In the House",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Laid on the table, April 8, 2025",
    "last_action_date": "2025-04-08",
    "printers_numbers": [
@@ -972,17 +809,11 @@
     "subject: Pennsylvania Municipalities Planning Code with title: development"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1037/PN1121",
-    "printers_number": "1121",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/hb1037_PN1121.txt",
-    "sha256": "c2bbc3397d57afe2e70277adec03070b4f7070a9a732b9c2809ce335ae752057",
-    "chars": 2207
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "hb1147",
@@ -991,8 +822,8 @@
    "plain_title": "Residential Construction Protection Package",
    "sponsor": "Hohenstein",
    "chamber": "House",
-   "status": "In the House",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, April 4, 2025",
    "last_action_date": "2025-04-04",
    "printers_numbers": [
@@ -1006,17 +837,11 @@
     "subject: Pennsylvania Construction Code Act with title: residential"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1147/PN1268",
-    "printers_number": "1268",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/hb1147_PN1268.txt",
-    "sha256": "6a9e5a49d5b4257227338ab37471e515ba9dfc28ee5b9b1bb5739e2f57f0ebec",
-    "chars": 2274
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "hb1148",
@@ -1025,8 +850,8 @@
    "plain_title": "Residential Construction Protection Package",
    "sponsor": "Hohenstein",
    "chamber": "House",
-   "status": "In the House",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to JUDICIARY, April 4, 2025",
    "last_action_date": "2025-04-04",
    "printers_numbers": [
@@ -1038,17 +863,11 @@
     "title: residential (?:construction|development|units?|building|zoning|parking|lots?)"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1148/PN1269",
-    "printers_number": "1269",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/hb1148_PN1269.txt",
-    "sha256": "f7a425d6e06f6106655c7f9a62d0fe667f12f1a723b9fae62730c06e775b202f",
-    "chars": 2845
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "hb1149",
@@ -1057,8 +876,8 @@
    "plain_title": "Residential Construction Protection Package",
    "sponsor": "Hohenstein",
    "chamber": "House",
-   "status": "In the House",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, April 4, 2025",
    "last_action_date": "2025-04-04",
    "printers_numbers": [
@@ -1072,17 +891,11 @@
     "subject: Pennsylvania Construction Code Act with title: residential"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1149/PN1270",
-    "printers_number": "1270",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/hb1149_PN1270.txt",
-    "sha256": "cf57cbee1ab368d97b42f446871ea06ba563129fcab56d71168880b06db5da01",
-    "chars": 1110
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "hb1151",
@@ -1091,8 +904,8 @@
    "plain_title": "Residential Construction Protection Package",
    "sponsor": "Hohenstein",
    "chamber": "House",
-   "status": "In the House",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, April 4, 2025",
    "last_action_date": "2025-04-04",
    "printers_numbers": [
@@ -1104,17 +917,11 @@
     "title: residential (?:construction|development|units?|building|zoning|parking|lots?)"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1151/PN1271",
-    "printers_number": "1271",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/hb1151_PN1271.txt",
-    "sha256": "6447d7686e8d9812052b60aaf30281254d9549f4c955a75d20aca6012ed2283b",
-    "chars": 3830
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "hb1175",
@@ -1123,8 +930,8 @@
    "plain_title": "Ensuring Integral Parts of Religious Organizations Activities (former HB1921)",
    "sponsor": "Malagari",
    "chamber": "House",
-   "status": "In the House",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to LOCAL GOVERNMENT, April 9, 2025",
    "last_action_date": "2025-04-09",
    "printers_numbers": [
@@ -1136,17 +943,11 @@
     "title: land use"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1175/PN1312",
-    "printers_number": "1312",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/hb1175_PN1312.txt",
-    "sha256": "1ff9985fa33dca5080649daa5c7545e438531caba23e0865574f10434132d1fb",
-    "chars": 1919
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "hb1214",
@@ -1155,8 +956,8 @@
    "plain_title": "Tax Relief Through Abatements for Dwelling Construction and Improvement",
    "sponsor": "Solomon",
    "chamber": "House",
-   "status": "In the House",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Re-referred to LOCAL GOVERNMENT, Oct. 28, 2025",
    "last_action_date": "2025-10-28",
    "printers_numbers": [
@@ -1169,17 +970,11 @@
     "title: residential (?:construction|development|units?|building|zoning|parking|lots?)"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1214/PN1362",
-    "printers_number": "1362",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/hb1214_PN1362.txt",
-    "sha256": "810578c09593cfcbf316870140a4d6a4862c2c55b324dadf98e81fe0ad9fd6e0",
-    "chars": 1789
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "hb1250",
@@ -1188,8 +983,8 @@
    "plain_title": "Protecting Residents of Manufactured Home Communities",
    "sponsor": "Hanbidge",
    "chamber": "House",
-   "status": "In the Senate",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to URBAN AFFAIRS AND HOUSING, June 18, 2025",
    "last_action_date": "2025-06-18",
    "printers_numbers": [
@@ -1201,17 +996,11 @@
     "title: manufactured (?:housing|homes?)"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1250/PN1379",
-    "printers_number": "1379",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/hb1250_PN1379.txt",
-    "sha256": "6fed19732d5249ee6060756e6e7ed93ab6d1a97c9f8a90eed4729489b7cc7605",
-    "chars": 14945
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "hb1377",
@@ -1220,8 +1009,8 @@
    "plain_title": "Increasing Data Transparency of Common Interest Ownership Communities",
    "sponsor": "Brennan",
    "chamber": "House",
-   "status": "In the House",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, May 2, 2025",
    "last_action_date": "2025-05-02",
    "printers_numbers": [
@@ -1233,17 +1022,11 @@
     "title: building codes?"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1377/PN1574",
-    "printers_number": "1574",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/hb1377_PN1574.txt",
-    "sha256": "f6a144f243f7da771ec9cddefc8d0feef7d9743b18aef0f709989f9cef9b1688",
-    "chars": 8122
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "hb1459",
@@ -1252,8 +1035,8 @@
    "plain_title": "Multi-Family Housing in Areas Zoned for Office Space",
    "sponsor": "Siegel",
    "chamber": "House",
-   "status": "In the House",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to LOCAL GOVERNMENT, May 13, 2025",
    "last_action_date": "2025-05-13",
    "printers_numbers": [
@@ -1269,17 +1052,11 @@
     "title: multi-family"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1459/PN1712",
-    "printers_number": "1712",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/hb1459_PN1712.txt",
-    "sha256": "5f74311393cb3f02f2456f9c46ad679e94901caa66653568c3e0df0511c22a6d",
-    "chars": 3717
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "hb1532",
@@ -1288,8 +1065,8 @@
    "plain_title": "Expanding the Use and Scope of Specific Plans",
    "sponsor": "Freeman",
    "chamber": "House",
-   "status": "In the Senate",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to LOCAL GOVERNMENT, July 14, 2025",
    "last_action_date": "2025-07-14",
    "printers_numbers": [
@@ -1303,17 +1080,11 @@
     "subject: Pennsylvania Municipalities Planning Code with title: plans?"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1532/PN1904",
-    "printers_number": "1904",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/hb1532_PN1904.txt",
-    "sha256": "4e5d8b1d0250a7100141c825f46494179c63ea0cd111cd573b79db20da0eae8b",
-    "chars": 7012
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "hb1620",
@@ -1322,8 +1093,8 @@
    "plain_title": "2100 W. Girard Avenue Land Transfer",
    "sponsor": "K. Harris",
    "chamber": "House",
-   "status": "In the House",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Laid on the table, Sept. 8, 2026",
    "last_action_date": "2026-09-08",
    "printers_numbers": [
@@ -1335,17 +1106,11 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1620/PN1954",
-    "printers_number": "1954",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/hb1620_PN1954.txt",
-    "sha256": "4b7067ddb427a361a72b3c9de40499c1d560a1b7b4501263a172a1e186636a28",
-    "chars": 7934
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "hb1656",
@@ -1354,8 +1119,8 @@
    "plain_title": "Indoor Air Quality Improvement Act",
    "sponsor": "Benham",
    "chamber": "House",
-   "status": "In the House",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to HEALTH, June 25, 2025",
    "last_action_date": "2025-06-25",
    "printers_numbers": [
@@ -1367,17 +1132,11 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1656/PN2015",
-    "printers_number": "2015",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/hb1656_PN2015.txt",
-    "sha256": "a9462917cba9348d9fbbbae648e57c4b4ed9dbdeb7cdc031c2ce8a8d334a5316",
-    "chars": 3937
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "hb1696",
@@ -1386,8 +1145,8 @@
    "plain_title": "Lease with Guaranteed Purchase Option Home Ownership Program",
    "sponsor": "Freeman",
    "chamber": "House",
-   "status": "In the House",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, July 7, 2025",
    "last_action_date": "2025-07-07",
    "printers_numbers": [
@@ -1399,17 +1158,11 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1696/PN2086",
-    "printers_number": "2086",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/hb1696_PN2086.txt",
-    "sha256": "f966cf6da21fc5efeaca41b1dee5e2e318ceae455ee83645cdc406208b1e7a21",
-    "chars": 27259
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "hb1713",
@@ -1418,8 +1171,8 @@
    "plain_title": "Environmental Liability Exemption for Land Banks",
    "sponsor": "Freeman",
    "chamber": "House",
-   "status": "In the Senate",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Re-referred to APPROPRIATIONS, Oct. 19, 2026",
    "last_action_date": "2026-10-19",
    "printers_numbers": [
@@ -1431,17 +1184,11 @@
     "title: land banks?"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1713/PN2110",
-    "printers_number": "2110",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/hb1713_PN2110.txt",
-    "sha256": "5398731891678c79d8e58ea03627c92b68801dd74f73f913d275c5d00710ac93",
-    "chars": 2403
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "hb1764",
@@ -1450,8 +1197,8 @@
    "plain_title": "Time to Fight Back for Our Communities",
    "sponsor": "Madden",
    "chamber": "House",
-   "status": "In the House",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Laid on the table, Dec. 17, 2025",
    "last_action_date": "2025-12-17",
    "printers_numbers": [
@@ -1468,17 +1215,11 @@
     "subject: Pennsylvania Municipalities Planning Code with title: development"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1764/PN2717",
-    "printers_number": "2717",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/hb1764_PN2717.txt",
-    "sha256": "7849769eddc3f4a90356dae4ea4da2ba5b624cb20e8a8a930c07dfe9167cd67f",
-    "chars": 30320
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "hb2010",
@@ -1487,8 +1228,8 @@
    "plain_title": "Protecting New Family Homes by Requiring Fire Sprinklers",
    "sponsor": "Scott",
    "chamber": "House",
-   "status": "In the House",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, Nov. 6, 2025",
    "last_action_date": "2025-11-06",
    "printers_numbers": [
@@ -1501,17 +1242,11 @@
     "subject: Pennsylvania Construction Code Act with title: construction"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2010/PN2564",
-    "printers_number": "2564",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/hb2010_PN2564.txt",
-    "sha256": "f10982f718fcfa61e2e3bc379689db943d44a508c5a4488e446924128e401f8a",
-    "chars": 2486
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "hb2089",
@@ -1520,8 +1255,8 @@
    "plain_title": "Ending IT/Cybersecurity Waste and Provide Greater Oversight",
    "sponsor": "Sponsors Withdrawn",
    "chamber": "House",
-   "status": "In the House",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Corrective Reprint, Printer's No. 2725, Dec. 18, 2025",
    "last_action_date": "2025-12-18",
    "printers_numbers": [
@@ -1535,17 +1270,11 @@
     "subject: Pennsylvania Construction Code Act with title: construction"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2089/PN2725",
-    "printers_number": "2725",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/hb2089_PN2725.txt",
-    "sha256": "80eaed19c712b241e5e03f55c7f77bc5f7b735f0bd05df29b389ec027985458a",
-    "chars": 4938
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "hb2098",
@@ -1554,8 +1283,8 @@
    "plain_title": "Manufactured Housing Ombudsman",
    "sponsor": "Ciresi",
    "chamber": "House",
-   "status": "In the House",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, Dec. 11, 2025",
    "last_action_date": "2025-12-11",
    "printers_numbers": [
@@ -1568,17 +1297,11 @@
     "title: manufactured (?:housing|homes?)"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2098/PN2697",
-    "printers_number": "2697",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/hb2098_PN2697.txt",
-    "sha256": "5d11aa0fdfa23106c4892492a14162c6feb8495e2226a969ddbce44ecf6b1bf0",
-    "chars": 70519
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "hb2155",
@@ -1587,8 +1310,8 @@
    "plain_title": "Prohibiting Municipal Parking Minimums",
    "sponsor": "Scott",
    "chamber": "House",
-   "status": "In the House",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, Jan. 26, 2026",
    "last_action_date": "2026-01-26",
    "printers_numbers": [
@@ -1600,8 +1323,10 @@
     "title: parking (?:requirements?|minimums?|mandates?)"
    ],
    "encoded": "bills/definitions/hb2155.json",
-   "change": "unchanged",
-   "changed_fields": [],
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
    "first_seen": "2026-11-26"
   },
   {
@@ -1611,8 +1336,8 @@
    "plain_title": "Department of Housing and Community Development",
    "sponsor": "Scott",
    "chamber": "House",
-   "status": "In the House",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, Jan. 28, 2026",
    "last_action_date": "2026-01-28",
    "printers_numbers": [
@@ -1624,17 +1349,11 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2160/PN2803",
-    "printers_number": "2803",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/hb2160_PN2803.txt",
-    "sha256": "a218b2c195dc3ed083b5d978cfd9aeb3634da19a0f96fbebc0986318b3e060b6",
-    "chars": 13627
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "hb2185",
@@ -1643,8 +1362,8 @@
    "plain_title": "Duplex, Triplex and Quadplex Housing in Single-Family Designated Areas",
    "sponsor": "Inglis",
    "chamber": "House",
-   "status": "In the House",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to LOCAL GOVERNMENT, Feb. 2, 2026",
    "last_action_date": "2026-02-02",
    "printers_numbers": [
@@ -1660,8 +1379,10 @@
     "title: quadplex(?:es)?"
    ],
    "encoded": "bills/definitions/hb2185.json",
-   "change": "unchanged",
-   "changed_fields": [],
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
    "first_seen": "2026-11-26"
   },
   {
@@ -1671,8 +1392,8 @@
    "plain_title": "Removing Barriers to the Creation of Accessory Dwelling Units",
    "sponsor": "Inglis",
    "chamber": "House",
-   "status": "In the Senate",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to URBAN AFFAIRS AND HOUSING, June 5, 2026",
    "last_action_date": "2026-06-05",
    "printers_numbers": [
@@ -1689,8 +1410,10 @@
     "title: dwellings?"
    ],
    "encoded": "bills/definitions/hb2186.json",
-   "change": "unchanged",
-   "changed_fields": [],
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
    "first_seen": "2026-11-26"
   },
   {
@@ -1700,8 +1423,8 @@
    "plain_title": "Creation of a Housing Council",
    "sponsor": "Smith-Wade-El",
    "chamber": "House",
-   "status": "In the House",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, Feb. 3, 2026",
    "last_action_date": "2026-02-03",
    "printers_numbers": [
@@ -1713,17 +1436,11 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2192/PN2856",
-    "printers_number": "2856",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/hb2192_PN2856.txt",
-    "sha256": "6daa19f848414d2f0d9355fef4348f72b55434453573d8e85eeb9e2ee8850b5e",
-    "chars": 9431
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "hb2303",
@@ -1732,8 +1449,8 @@
    "plain_title": "Compliance Regulations for Short-Term Rentals",
    "sponsor": "Powell",
    "chamber": "House",
-   "status": "In the House",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to TOURISM, RECREATION AND ECONOMIC DEVELOPMENT, March 19, 2026",
    "last_action_date": "2026-03-19",
    "printers_numbers": [
@@ -1745,17 +1462,11 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2303/PN3026",
-    "printers_number": "3026",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/hb2303_PN3026.txt",
-    "sha256": "47f868c2ba3200cf5962dd2616de6c287595c5b4a95fc11869b1d2d32dd4dbbb",
-    "chars": 19544
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "hb2306",
@@ -1764,8 +1475,8 @@
    "plain_title": "Resolving Pennsylvania's Accessibility Code Dilemma",
    "sponsor": "Inglis",
    "chamber": "House",
-   "status": "In the House",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, March 23, 2026",
    "last_action_date": "2026-03-23",
    "printers_numbers": [
@@ -1778,17 +1489,11 @@
     "subject: Pennsylvania Construction Code Act with title: construction"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2306/PN3039",
-    "printers_number": "3039",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/hb2306_PN3039.txt",
-    "sha256": "bbcb49734efabeb3b17f59c450f7906c85ac905866c399fb20816c7c82e28760",
-    "chars": 13217
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "hb2367",
@@ -1797,8 +1502,8 @@
    "plain_title": "Authorizing the Use of RACP for Housing Development",
    "sponsor": "Boyd",
    "chamber": "House",
-   "status": "In the House",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Laid on the table, April 13, 2026",
    "last_action_date": "2026-04-13",
    "printers_numbers": [
@@ -1810,17 +1515,11 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2367/PN3148",
-    "printers_number": "3148",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/hb2367_PN3148.txt",
-    "sha256": "8bb4e3e87ef5e8c5098a9e8c304c1e6c09ec44c57e66833303977c30c576893b",
-    "chars": 2959
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "hb2391",
@@ -1829,8 +1528,8 @@
    "plain_title": "Housing Affordability Initiative: Lower Investment Costs for Real Estate Investors",
    "sponsor": "Conklin",
    "chamber": "House",
-   "status": "In the Senate",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "First consideration, Oct. 6, 2026",
    "last_action_date": "2026-10-06",
    "printers_numbers": [
@@ -1842,17 +1541,11 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2391/PN3211",
-    "printers_number": "3211",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/hb2391_PN3211.txt",
-    "sha256": "32d804b70ad9230c95165fc799e16b4deee7d059fd88300903316f7995052699",
-    "chars": 1969
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "hb2423",
@@ -1861,8 +1554,8 @@
    "plain_title": "Addressing Pennsylvania's Critical Housing Shortage",
    "sponsor": "Solomon",
    "chamber": "House",
-   "status": "In the House",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, April 18, 2026",
    "last_action_date": "2026-04-18",
    "printers_numbers": [
@@ -1874,17 +1567,11 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2423/PN3224",
-    "printers_number": "3224",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/hb2423_PN3224.txt",
-    "sha256": "4d799c6a720ab33dca96d4635af19805b10ef9b5c4a5ee4a098d2b78884fcf6e",
-    "chars": 8239
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "hb2428",
@@ -1893,8 +1580,8 @@
    "plain_title": "New Measures to Boost Housing Development in Pennsylvania",
    "sponsor": "Solomon",
    "chamber": "House",
-   "status": "In the House",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, April 21, 2026",
    "last_action_date": "2026-04-21",
    "printers_numbers": [
@@ -1909,17 +1596,11 @@
     "subject: Pennsylvania Construction Code Act with title: development"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2428/PN3234",
-    "printers_number": "3234",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/hb2428_PN3234.txt",
-    "sha256": "ced92716702276b80218bae0a8acc9236752fd3e7bcd71b9addca899095e5573",
-    "chars": 5210
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "hb2430",
@@ -1928,8 +1609,8 @@
    "plain_title": "Addressing Pennsylvania's Critical Housing Shortage",
    "sponsor": "Solomon",
    "chamber": "House",
-   "status": "In the House",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, April 21, 2026",
    "last_action_date": "2026-04-21",
    "printers_numbers": [
@@ -1941,17 +1622,11 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2430/PN3235",
-    "printers_number": "3235",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/hb2430_PN3235.txt",
-    "sha256": "156ad0f510b2825ff29249ba80eaa4a7c80798eb77a88dea216cd0a6f4053816",
-    "chars": 6866
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "hb2434",
@@ -1960,8 +1635,8 @@
    "plain_title": "Addressing Pennsylvania's Critical Housing Shortage",
    "sponsor": "Solomon",
    "chamber": "House",
-   "status": "In the House",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, April 21, 2026",
    "last_action_date": "2026-04-21",
    "printers_numbers": [
@@ -1976,17 +1651,11 @@
     "subject: Pennsylvania Municipalities Planning Code with title: planning"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2434/PN3239",
-    "printers_number": "3239",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/hb2434_PN3239.txt",
-    "sha256": "723a03b5fe4c700ff4ae42fa5efef496db57d68ba0787e3f1411c0ea9748cb69",
-    "chars": 6440
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "hb2445",
@@ -1995,8 +1664,8 @@
    "plain_title": "Addressing Pennsylvania's Critical Housing Shortage",
    "sponsor": "Solomon",
    "chamber": "House",
-   "status": "In the House",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, April 22, 2026",
    "last_action_date": "2026-04-22",
    "printers_numbers": [
@@ -2008,17 +1677,11 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2445/PN3255",
-    "printers_number": "3255",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/hb2445_PN3255.txt",
-    "sha256": "09836f279e8eca19d0be1e5f8136a1e5162d700be7ba90b0f9e69f94eccffeea",
-    "chars": 11296
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "hb2498",
@@ -2027,8 +1690,8 @@
    "plain_title": "Pressing Pause: Require a Review of Uniform Construction Code Standards and Recommendations to Lower Building Costs",
    "sponsor": "Heffley",
    "chamber": "House",
-   "status": "In the House",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, May 8, 2026",
    "last_action_date": "2026-05-08",
    "printers_numbers": [
@@ -2041,17 +1704,11 @@
     "subject: Pennsylvania Construction Code Act with title: building"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2498/PN3383",
-    "printers_number": "3383",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/hb2498_PN3383.txt",
-    "sha256": "4a36afe8be63cf46fe1e5e6f662f6d48c7a6a9d3a9f85456a132496bd411a7c9",
-    "chars": 8480
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "hb2504",
@@ -2060,8 +1717,8 @@
    "plain_title": "Removing a Government Obstacle to Housing Development",
    "sponsor": "Owlett",
    "chamber": "House",
-   "status": "In the House",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to ENVIRONMENTAL AND NATURAL RESOURCE PROTECTION, May 11, 2026",
    "last_action_date": "2026-05-11",
    "printers_numbers": [
@@ -2073,17 +1730,11 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2504/PN3390",
-    "printers_number": "3390",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/hb2504_PN3390.txt",
-    "sha256": "0c356595da481f210bade94d20bdb2c108e4d9faccd3b27c20fdac7d4b23a1ac",
-    "chars": 1741
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "hb2559",
@@ -2120,8 +1771,8 @@
    "plain_title": "Improve Municipal Zoning Enforcement Notices",
    "sponsor": "Davidson",
    "chamber": "House",
-   "status": "In the Senate",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to LOCAL GOVERNMENT, Oct. 14, 2026",
    "last_action_date": "2026-10-14",
    "printers_numbers": [
@@ -2135,17 +1786,11 @@
     "subject: Pennsylvania Municipalities Planning Code with title: planning"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2629/PN3589",
-    "printers_number": "3589",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/hb2629_PN3589.txt",
-    "sha256": "6cfdd053a9f75aaa669063d3e3976121fee9d85e51d396be1de716f0cb6947c8",
-    "chars": 1891
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "hb2651",
@@ -2154,8 +1799,8 @@
    "plain_title": "Lowering Electricity Bills by Keeping Energy Investment, Construction Jobs, and Affordable Power in Pennsylvania",
    "sponsor": "Steele",
    "chamber": "House",
-   "status": "In the House",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to LOCAL GOVERNMENT, June 22, 2026",
    "last_action_date": "2026-06-22",
    "printers_numbers": [
@@ -2171,17 +1816,11 @@
     "subject: Pennsylvania Municipalities Planning Code with title: development"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2651/PN3664",
-    "printers_number": "3664",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/hb2651_PN3664.txt",
-    "sha256": "39efcc52af005424d69404b2ea8cda350d7494de9285c41245661ed461dde359",
-    "chars": 26549
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "hb2663",
@@ -2190,8 +1829,8 @@
    "plain_title": "UCC and Building Permits",
    "sponsor": "Maloney",
    "chamber": "House",
-   "status": "In the House",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, June 24, 2026",
    "last_action_date": "2026-06-24",
    "printers_numbers": [
@@ -2205,17 +1844,11 @@
     "subject: Pennsylvania Construction Code Act with title: building"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2663/PN3698",
-    "printers_number": "3698",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/hb2663_PN3698.txt",
-    "sha256": "71d602d7f4137ab5cbfa09010fc41bb39f6601734c1a2c0ef3116cf1db47ae25",
-    "chars": 3378
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "hb2704",
@@ -2224,8 +1857,8 @@
    "plain_title": "Institutional Investors Buying Single-Family Homes",
    "sponsor": "Scott",
    "chamber": "House",
-   "status": "In the House",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, July 16, 2026",
    "last_action_date": "2026-07-16",
    "printers_numbers": [
@@ -2237,17 +1870,11 @@
     "title: single-family"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2704/PN3780",
-    "printers_number": "3780",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/hb2704_PN3780.txt",
-    "sha256": "9ed3e62086dd58c69873162d2ef4a5430e3cc92882104c13261ca83cd47ded15",
-    "chars": 28067
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "hb2781",
@@ -2256,8 +1883,8 @@
    "plain_title": "Homes for People, Not Corporations: Preserving Affordable Homeownership",
    "sponsor": "D. Williams",
    "chamber": "House",
-   "status": "In the House",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, Sept. 21, 2026",
    "last_action_date": "2026-09-21",
    "printers_numbers": [
@@ -2269,17 +1896,11 @@
     "title: single-family"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2781/PN3890",
-    "printers_number": "3890",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/hb2781_PN3890.txt",
-    "sha256": "81c032ba6516973b12513a00270ac5417df6ec0e4fd79f8f22a2b4bfa03dbec6",
-    "chars": 7628
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "sb34",
@@ -2288,8 +1909,8 @@
    "plain_title": "2100 W. Girard Avenue Land Transfer",
    "sponsor": "Street",
    "chamber": "Senate",
-   "status": "In the Senate",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to STATE GOVERNMENT, Jan. 22, 2025",
    "last_action_date": "2025-01-22",
    "printers_numbers": [
@@ -2301,17 +1922,11 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0034/PN0013",
-    "printers_number": "0013",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/sb34_PN0013.txt",
-    "sha256": "4b7067ddb427a361a72b3c9de40499c1d560a1b7b4501263a172a1e186636a28",
-    "chars": 7934
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "sb87",
@@ -2320,8 +1935,8 @@
    "plain_title": "Comprehensive Housing Commissioners Training",
    "sponsor": "Miller",
    "chamber": "Senate",
-   "status": "In the Senate",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to URBAN AFFAIRS AND HOUSING, Jan. 22, 2025",
    "last_action_date": "2025-01-22",
    "printers_numbers": [
@@ -2333,17 +1948,11 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0087/PN0043",
-    "printers_number": "0043",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/sb87_PN0043.txt",
-    "sha256": "0d89e44fd21d7635a07f0ae45c6e75000b13c6d171e639fc317db57bcc5720fb",
-    "chars": 5073
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "sb267",
@@ -2352,8 +1961,8 @@
    "plain_title": "Exempting Small Home Improvement Projects from the Building Code",
    "sponsor": "Brooks",
    "chamber": "Senate",
-   "status": "In the Senate",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to LABOR AND INDUSTRY, Feb. 20, 2025",
    "last_action_date": "2025-02-20",
    "printers_numbers": [
@@ -2367,17 +1976,11 @@
     "subject: Pennsylvania Construction Code Act with title: building"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0267/PN0220",
-    "printers_number": "0220",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/sb267_PN0220.txt",
-    "sha256": "3f9ba0817de8b8ad1b2a0d66ecdf7b07b18d9924c05fedeb9cb38079fa33b546",
-    "chars": 1618
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "sb294",
@@ -2386,8 +1989,8 @@
    "plain_title": "Expanding the use of the Redevelopment Assistance Capital Program (RACP) for Housing",
    "sponsor": "Hughes",
    "chamber": "Senate",
-   "status": "In the Senate",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to URBAN AFFAIRS AND HOUSING, May 1, 2026",
    "last_action_date": "2026-05-01",
    "printers_numbers": [
@@ -2399,17 +2002,11 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0294/PN1657",
-    "printers_number": "1657",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/sb294_PN1657.txt",
-    "sha256": "3ad2863ca252dad5aa5d5b90717da0f314d04f7526dd965701a9975ff4f16a55",
-    "chars": 2949
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "sb309",
@@ -2418,8 +2015,8 @@
    "plain_title": "Ensuring Competition in UCC Enforcement",
    "sponsor": "Laughlin",
    "chamber": "Senate",
-   "status": "In the Senate",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to LABOR AND INDUSTRY, Feb. 26, 2025",
    "last_action_date": "2025-02-26",
    "printers_numbers": [
@@ -2432,17 +2029,11 @@
     "subject: Pennsylvania Construction Code Act with title: construction"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0309/PN0245",
-    "printers_number": "0245",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/sb309_PN0245.txt",
-    "sha256": "b7d2e41f70afaa35642306f16c38162adef364da5b0bb1b44a1fad68aadb0e6c",
-    "chars": 8236
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "sb566",
@@ -2451,8 +2042,8 @@
    "plain_title": "Providing a Limited Exemption from the Uniform Construction Code for Agricultural Buildings Used for Special Events",
    "sponsor": "J. Ward",
    "chamber": "Senate",
-   "status": "In the Senate",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to LABOR AND INDUSTRY, April 4, 2025",
    "last_action_date": "2025-04-04",
    "printers_numbers": [
@@ -2465,17 +2056,11 @@
     "subject: Pennsylvania Construction Code Act with title: buildings"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0566/PN0556",
-    "printers_number": "0556",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/sb566_PN0556.txt",
-    "sha256": "d05a3445e19ffe58e1b483690d3887fd134ec19df12d70d22e8d0264652488c1",
-    "chars": 4617
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "sb609",
@@ -2484,8 +2069,8 @@
    "plain_title": "Optional Affordable Housing Trust Funds (Act 137) Enhancements",
    "sponsor": "Cappelletti",
    "chamber": "Senate",
-   "status": "In the Senate",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to URBAN AFFAIRS AND HOUSING, April 9, 2025",
    "last_action_date": "2025-04-09",
    "printers_numbers": [
@@ -2497,17 +2082,11 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0609/PN0615",
-    "printers_number": "0615",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/sb609_PN0615.txt",
-    "sha256": "f5f9974fb533fe39f74c6dc288b7ef3c280da17ecd3bcdff86bda74e8e833142",
-    "chars": 9897
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "sb646",
@@ -2516,8 +2095,8 @@
    "plain_title": "Creating the \"Survivor-centered, accessible, fair and empowering\" (SAFE) Housing Trust Fund",
    "sponsor": "Hughes",
    "chamber": "Senate",
-   "status": "In the Senate",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to URBAN AFFAIRS AND HOUSING, April 21, 2025",
    "last_action_date": "2025-04-21",
    "printers_numbers": [
@@ -2529,17 +2108,11 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0646/PN0658",
-    "printers_number": "0658",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/sb646_PN0658.txt",
-    "sha256": "f0c2c1c671f6afa8c2c1cc16351c6a52dd4d15b7bd7f0e6841565506609f0861",
-    "chars": 11582
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "sb657",
@@ -2548,8 +2121,8 @@
    "plain_title": "Removing regulatory barriers for housing and work opportunities for individuals with I/DD",
    "sponsor": "Coleman",
    "chamber": "Senate",
-   "status": "In the Senate",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to INTERGOVERNMENTAL OPERATIONS, May 12, 2025",
    "last_action_date": "2025-05-12",
    "printers_numbers": [
@@ -2561,17 +2134,11 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0657/PN0766",
-    "printers_number": "0766",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/sb657_PN0766.txt",
-    "sha256": "3e0804fc66f079f520f27f832e56c677fc659a83ad5d78250191655a582244d3",
-    "chars": 2245
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "sb673",
@@ -2580,8 +2147,8 @@
    "plain_title": "Public Database of Affordable Housing",
    "sponsor": "Hughes",
    "chamber": "Senate",
-   "status": "In the Senate",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to URBAN AFFAIRS AND HOUSING, April 28, 2025",
    "last_action_date": "2025-04-28",
    "printers_numbers": [
@@ -2593,17 +2160,11 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0673/PN0680",
-    "printers_number": "0680",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/sb673_PN0680.txt",
-    "sha256": "9295ce9e3bf374c3331681296544f118dd4d4889b27fbf3be6e46325ef8044f5",
-    "chars": 9441
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "sb745",
@@ -2612,8 +2173,8 @@
    "plain_title": "Manufactured Homeowner Equity Preservation Package",
    "sponsor": "Schwank",
    "chamber": "Senate",
-   "status": "In the Senate",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to URBAN AFFAIRS AND HOUSING, June 3, 2025",
    "last_action_date": "2025-06-03",
    "printers_numbers": [
@@ -2625,17 +2186,11 @@
     "title: manufactured (?:housing|homes?)"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0745/PN0872",
-    "printers_number": "0872",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/sb745_PN0872.txt",
-    "sha256": "1ccd93954e1682a044fe2d7eb8f71176553317efb8216be7e19d1978397bc6b8",
-    "chars": 18115
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "sb746",
@@ -2644,8 +2199,8 @@
    "plain_title": "Manufactured Homeowner Equity Preservation Package",
    "sponsor": "Schwank",
    "chamber": "Senate",
-   "status": "In the Senate",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Re-referred to APPROPRIATIONS, June 30, 2026",
    "last_action_date": "2026-06-30",
    "printers_numbers": [
@@ -2658,17 +2213,11 @@
     "title: manufactured (?:housing|homes?)"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0746/PN1793",
-    "printers_number": "1793",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/sb746_PN1793.txt",
-    "sha256": "09d4e5e29a28ecd783cec25df7793a9823bf7781011f418fc3e57329dd2b72bb",
-    "chars": 8675
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "sb854",
@@ -2677,8 +2226,8 @@
    "plain_title": "Adult Changing Stations",
    "sponsor": "Cappelletti",
    "chamber": "Senate",
-   "status": "In the Senate",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to LABOR AND INDUSTRY, June 18, 2025",
    "last_action_date": "2025-06-18",
    "printers_numbers": [
@@ -2691,17 +2240,11 @@
     "subject: Pennsylvania Construction Code Act with title: buildings"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0854/PN0955",
-    "printers_number": "0955",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/sb854_PN0955.txt",
-    "sha256": "0ddac86452a815a31f98ed6ea9870ad4732fe22c4d81e97ad33920fe75e4aa0d",
-    "chars": 4182
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "sb867",
@@ -2735,8 +2278,8 @@
    "plain_title": "Increasing Data Transparency of Common Interest Ownership Communities",
    "sponsor": "Argall",
    "chamber": "Senate",
-   "status": "In the Senate",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to LOCAL GOVERNMENT, July 15, 2025",
    "last_action_date": "2025-07-15",
    "printers_numbers": [
@@ -2748,17 +2291,11 @@
     "title: building codes?"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0920/PN1054",
-    "printers_number": "1054",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/sb920_PN1054.txt",
-    "sha256": "f6a144f243f7da771ec9cddefc8d0feef7d9743b18aef0f709989f9cef9b1688",
-    "chars": 8122
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "sb979",
@@ -2767,8 +2304,8 @@
    "plain_title": "Reinvestment in Housing Legislation",
    "sponsor": "Brown",
    "chamber": "Senate",
-   "status": "In the Senate",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Laid on the table (Pursuant to Senate Rule 9), March 24, 2026",
    "last_action_date": "2026-03-24",
    "printers_numbers": [
@@ -2780,17 +2317,11 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0979/PN1141",
-    "printers_number": "1141",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/sb979_PN1141.txt",
-    "sha256": "2e677306d181495c43a8b53de15359da5e2a11bc222c8682651b71fe15c5cfbc",
-    "chars": 1886
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "sb1239",
@@ -2799,8 +2330,8 @@
    "plain_title": "Cutting Red Tape to Expand Housing Options",
    "sponsor": "Coleman",
    "chamber": "Senate",
-   "status": "In the Senate",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to LOCAL GOVERNMENT, March 30, 2026",
    "last_action_date": "2026-03-30",
    "printers_numbers": [
@@ -2815,17 +2346,11 @@
     "subject: Pennsylvania Municipalities Planning Code with title: planning"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1239/PN1548",
-    "printers_number": "1548",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/sb1239_PN1548.txt",
-    "sha256": "b3416c2066209c539c2b5e672f45efe315fdf90425a8fe2155ecc52ac1bfb466",
-    "chars": 5123
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "sb1256",
@@ -2834,8 +2359,8 @@
    "plain_title": "Increasing the Number of Accessory Dwelling Units (ADUs)",
    "sponsor": "Collett",
    "chamber": "Senate",
-   "status": "In the Senate",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to URBAN AFFAIRS AND HOUSING, April 6, 2026",
    "last_action_date": "2026-04-06",
    "printers_numbers": [
@@ -2854,17 +2379,11 @@
     "subject: Pennsylvania Municipalities Planning Code with title: planning"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1256/PN1568",
-    "printers_number": "1568",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/sb1256_PN1568.txt",
-    "sha256": "6bcfc37d0725bbb7a65172ec0bd7b5344e9c900be27f41abde01d0838808aec4",
-    "chars": 12029
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "sb1279",
@@ -2873,8 +2392,8 @@
    "plain_title": "Home Ownership and Housing Development Regulatory Compliance Officer",
    "sponsor": "Phillips-Hill",
    "chamber": "Senate",
-   "status": "In the House",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, June 3, 2026",
    "last_action_date": "2026-06-03",
    "printers_numbers": [
@@ -2887,17 +2406,11 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1279/PN1756",
-    "printers_number": "1756",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/sb1279_PN1756.txt",
-    "sha256": "701877429997fa23a730512bf2afa658f8ff7cb263394095c275bab9654b6d71",
-    "chars": 7086
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "sb1281",
@@ -2906,8 +2419,8 @@
    "plain_title": "Lowering Housing Costs: Pre-Approved Housing Plans",
    "sponsor": "Rothman",
    "chamber": "Senate",
-   "status": "In the House",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, June 3, 2026",
    "last_action_date": "2026-06-03",
    "printers_numbers": [
@@ -2923,17 +2436,11 @@
     "subject: Pennsylvania Municipalities Planning Code with title: development"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1281/PN1760",
-    "printers_number": "1760",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/sb1281_PN1760.txt",
-    "sha256": "23607f9c32cb4b8840ce50aa915d018d7754c2628f8cb2f0d185ce807baf4306",
-    "chars": 5395
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "sb1287",
@@ -2969,8 +2476,8 @@
    "plain_title": "Lowering Housing Costs: Accessory Dwelling Unit Reform",
    "sponsor": "Rothman",
    "chamber": "Senate",
-   "status": "In the Senate",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Laid on the table (Pursuant to Senate Rule 9), Nov. 17, 2026",
    "last_action_date": "2026-11-17",
    "printers_numbers": [
@@ -2991,8 +2498,10 @@
     "subject: Pennsylvania Municipalities Planning Code with title: development"
    ],
    "encoded": "bills/definitions/sb1346.json",
-   "change": "unchanged",
-   "changed_fields": [],
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
    "first_seen": "2026-11-26"
   },
   {
@@ -3002,8 +2511,8 @@
    "plain_title": "Protecting Home-Based Businesses from Burdensome Regulation",
    "sponsor": "Rothman",
    "chamber": "Senate",
-   "status": "In the Senate",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to LOCAL GOVERNMENT, Sept. 24, 2026",
    "last_action_date": "2026-09-24",
    "printers_numbers": [
@@ -3017,17 +2526,11 @@
     "subject: Pennsylvania Municipalities Planning Code with title: planning"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1444/PN1951",
-    "printers_number": "1951",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/sb1444_PN1951.txt",
-    "sha256": "b361541278bd0baade9a42f3b41b56978c9f6d5b56da6103a47c53f5f8600063",
-    "chars": 4709
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   },
   {
    "id": "sb1446",
@@ -3036,8 +2539,8 @@
    "plain_title": "Protecting Residents of Manufactured Home Communities",
    "sponsor": "Santarsiero",
    "chamber": "Senate",
-   "status": "In the Senate",
-   "no_final_action": true,
+   "status": "Did not pass: the session ended",
+   "no_final_action": false,
    "last_action": "Referred to URBAN AFFAIRS AND HOUSING, Oct. 26, 2026",
    "last_action_date": "2026-10-26",
    "printers_numbers": [
@@ -3049,17 +2552,11 @@
     "title: manufactured (?:housing|homes?)"
    ],
    "encoded": null,
-   "change": "unchanged",
-   "changed_fields": [],
-   "first_seen": "2026-11-26",
-   "text": {
-    "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1446/PN2065",
-    "printers_number": "2065",
-    "verdict": "read",
-    "path": "data/raw/bills/watch/texts/pa/sb1446_PN2065.txt",
-    "sha256": "c5e6beed7add5607b016f8c570d7eab1e21a82bfdea350b15d19e21680f35da4",
-    "chars": 70520
-   }
+   "change": "changed",
+   "changed_fields": [
+    "status"
+   ],
+   "first_seen": "2026-11-26"
   }
  ],
  "encoded_checks": [
@@ -3074,7 +2571,7 @@
    "encoded_last_action": "Referred to House Housing and Community Development, Jan. 26, 2026",
    "last_action": "Referred to HOUSING AND COMMUNITY DEVELOPMENT, Jan. 26, 2026",
    "last_action_date": "2026-01-26",
-   "checked": "2026-11-27"
+   "checked": "2026-12-01"
   },
   {
    "bill": "hb2185",
@@ -3087,7 +2584,7 @@
    "encoded_last_action": "Referred to House Local Government, Feb. 2, 2026",
    "last_action": "Referred to LOCAL GOVERNMENT, Feb. 2, 2026",
    "last_action_date": "2026-02-02",
-   "checked": "2026-11-27"
+   "checked": "2026-12-01"
   },
   {
    "bill": "hb2186",
@@ -3100,7 +2597,7 @@
    "encoded_last_action": "In the Senate: referred to Urban Affairs and Housing, June 5, 2026",
    "last_action": "Referred to URBAN AFFAIRS AND HOUSING, June 5, 2026",
    "last_action_date": "2026-06-05",
-   "checked": "2026-11-27"
+   "checked": "2026-12-01"
   },
   {
    "bill": "sb1346",
@@ -3113,9 +2610,18 @@
    "encoded_last_action": "First consideration, July 12, 2026",
    "last_action": "Laid on the table (Pursuant to Senate Rule 9), Nov. 17, 2026",
    "last_action_date": "2026-11-17",
-   "checked": "2026-11-27"
+   "checked": "2026-12-01"
   }
  ],
- "summary": "93 housing bills in Pennsylvania's current record under the written rule; 89 with no final action recorded (85 not reviewed by Glassbox); 0 new or changed since the last check.",
- "last_read": "2026-11-27T15:15:38Z"
+ "summary": "93 housing bills in Pennsylvania's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox); 89 new or changed since the last check.",
+ "last_read": "2026-12-01T05:04:07Z",
+ "rule_change": {
+  "before": 93,
+  "after": 93,
+  "terms": [
+   "security deposits?",
+   "rent stabilization"
+  ]
+ },
+ "source": "official"
 }

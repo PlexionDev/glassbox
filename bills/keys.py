@@ -69,12 +69,13 @@ def _keychain(service: str) -> str | None:
     return v if r.returncode == 0 and v else None
 
 
-def get_key(service: str, *, keychain: bool = True) -> Key | None:
-    """The service's key (Keychain first, then the environment variable), or None when neither holds one."""
+def get_key(service: str, *, keychain: bool = True, env: bool = True) -> Key | None:
+    """The service's key (Keychain first, then the environment variable unless env is False, as for the daily run,
+    which takes keys from the Keychain only), or None when neither holds one."""
     if service not in SERVICES:
         raise KeyError(f"unknown keyed service {service!r}")
     v = _keychain(service) if keychain else None
-    if not v:
+    if not v and env:
         v = (os.environ.get(SERVICES[service]["env"]) or "").strip() or None
     return Key(service, v) if v else None
 

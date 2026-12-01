@@ -2,8 +2,8 @@
  "schema_version": 1,
  "state": "NJ",
  "state_name": "New Jersey",
- "checked_utc": "2026-11-29T17:36:42Z",
- "check_date": "2026-11-29",
+ "checked_utc": "2026-12-01T06:17:18Z",
+ "check_date": "2026-12-01",
  "verdict": "read",
  "session": {
   "name": "2026-2027 Regular Session",
@@ -12,19 +12,18 @@
  },
  "rule": {
   "file": "bills/watch/housing_rule.yaml",
-  "sha256": "4c3050099a2c8373f4500e1b8f3c85b95a6ce50e445bc5ece483503ce989551b",
-  "relevance_sha256": "a9d1fdc045eb5b2dd4ffed45f3e07c168fe2a04fdbb996a358538c895355b286",
-  "restamped": "listing terms and subjects unchanged from the rule file 4c3050099a2c this file was made under"
+  "sha256": "5041b5d0243071190d4dd0675b1e457c1b109d53849ed3ae199e1c73a7bd2682",
+  "relevance_sha256": "ca00db3b5186bcca546832228ba95e9776b8a08eec8cd457dc466c05a8fc84d6"
  },
  "access": {
   "channel": "LegiScan API",
   "reads": [
    {
     "url": "https://api.legiscan.com/?op=getMasterList&state=NJ",
-    "accessed_utc": "2026-11-29T17:36:42Z",
+    "accessed_utc": "2026-12-01T06:17:24Z",
     "verdict": "read",
-    "bytes": 6547334,
-    "sha256": "bdf0fa83573297ab126c99501f2dd48bdd2e06ef79222ac6f5e1780570e94320"
+    "bytes": 6567758,
+    "sha256": "a15c83898960003fed77f1d373a376fa35bd5e5b1225ee6cd0b19bfd361afb1e"
    }
   ],
   "session": "2026-2027 Regular Session",
@@ -36,7 +35,7 @@
     "reads": [
      {
       "url": "https://v3.openstates.org/jurisdictions/ocd-jurisdiction/country:us/state:nj/government?include=legislative_sessions",
-      "accessed_utc": "2026-11-29T17:36:42Z",
+      "accessed_utc": "2026-12-01T06:17:18Z",
       "verdict": "refused or error",
       "reason": "HTTPError: HTTP Error 429: Too Many Requests"
      }
@@ -48,7 +47,19 @@
  "bills_in_record": 0,
  "bills": [],
  "encoded_checks": [],
- "summary": "0 housing bills in New Jersey's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox).",
- "last_read": "2026-11-29T17:36:42Z",
+ "summary": "0 housing bills in New Jersey's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox); 0 new or changed since the last check.",
+ "last_read": "2026-12-01T06:17:18Z",
+ "rule_change": {
+  "before": 0,
+  "after": 0,
+  "terms": [
+   "security deposits?",
+   "rent stabilization"
+  ]
+ },
+ "description_check": {
+  "listed_with_description": 0,
+  "listed_title_only": 0
+ },
  "source": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)"
 }

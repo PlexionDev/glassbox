@@ -2,8 +2,8 @@
  "schema_version": 1,
  "state": "WV",
  "state_name": "West Virginia",
- "checked_utc": "2026-11-29T17:36:57Z",
- "check_date": "2026-11-29",
+ "checked_utc": "2026-12-01T06:17:54Z",
+ "check_date": "2026-12-01",
  "verdict": "read",
  "session": {
   "name": "2026 Regular Session",
@@ -12,16 +12,15 @@
  },
  "rule": {
   "file": "bills/watch/housing_rule.yaml",
-  "sha256": "4c3050099a2c8373f4500e1b8f3c85b95a6ce50e445bc5ece483503ce989551b",
-  "relevance_sha256": "a9d1fdc045eb5b2dd4ffed45f3e07c168fe2a04fdbb996a358538c895355b286",
-  "restamped": "listing terms and subjects unchanged from the rule file 4c3050099a2c this file was made under"
+  "sha256": "5041b5d0243071190d4dd0675b1e457c1b109d53849ed3ae199e1c73a7bd2682",
+  "relevance_sha256": "ca00db3b5186bcca546832228ba95e9776b8a08eec8cd457dc466c05a8fc84d6"
  },
  "access": {
   "channel": "LegiScan API",
   "reads": [
    {
     "url": "https://api.legiscan.com/?op=getMasterList&state=WV",
-    "accessed_utc": "2026-11-29T17:36:57Z",
+    "accessed_utc": "2026-12-01T06:17:54Z",
     "verdict": "read",
     "bytes": 1689319,
     "sha256": "a241a00a579d41a5a51c8c2bdbde40bc46d34f90ba1ddd6b7b512224e40fb61a"
@@ -36,7 +35,7 @@
     "reads": [
      {
       "url": "https://v3.openstates.org/jurisdictions/ocd-jurisdiction/country:us/state:wv/government?include=legislative_sessions",
-      "accessed_utc": "2026-11-29T17:36:57Z",
+      "accessed_utc": "2026-12-01T06:17:54Z",
       "verdict": "refused or error",
       "reason": "HTTPError: HTTP Error 429: Too Many Requests"
      }
@@ -51,7 +50,7 @@
    "id": "hb4495",
    "number": "HB 4495",
    "title": "To allow municipalities to regulate sober living housing in the cities",
-   "plain_title": "The purpose of this bill is to provide municipalities with the authority to regulate sober living housing within the cities, require that applications must be submitted and approved by the city prior to the facility commencing its operations, granting the municipalities the right to waive or require voluntary certification, and granting municipalities the right to require renewals and inspections of sober living facilities.",
+   "plain_title": null,
    "sponsor": null,
    "chamber": "House",
    "status": "In the legislature",
@@ -65,29 +64,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
-   "changed_fields": [],
-   "first_seen": "2026-11-29"
-  },
-  {
-   "id": "hb4573",
-   "number": "HB 4573",
-   "title": "Foster Youth Post-Secondary Transition Awareness Act",
-   "plain_title": "The purpose of this bill is to ensure West Virginia students with current or former foster care experience receive clear, consistent information about education, job training, housing, healthcare, and independent-living support before graduating high school.",
-   "sponsor": null,
-   "chamber": "House",
-   "status": "In the legislature",
-   "no_final_action": true,
-   "last_action": "Communicated to Senate",
-   "last_action_date": "2026-03-14",
-   "printers_numbers": [],
-   "official_url": "https://legiscan.com/WV/bill/HB4573/2026",
-   "text_url": null,
-   "matched": [
-    "title: housing"
-   ],
-   "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -95,7 +72,7 @@
    "id": "hb4702",
    "number": "HB 4702",
    "title": "Prohibiting municipal zoning regulations from imposing certain minimum lot sizes",
-   "plain_title": "The purpose of this bill is to remove minimum lot sizes from zoning ordinances.This section is new; therefore,",
+   "plain_title": null,
    "sponsor": null,
    "chamber": "House",
    "status": "In the legislature",
@@ -111,7 +88,7 @@
     "title: minimum lot"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -119,7 +96,7 @@
    "id": "hb4707",
    "number": "HB 4707",
    "title": "Modifying compulsory housing for hotels and motels",
-   "plain_title": "The purpose of this bill relates to hotel and motel housing vouchers programs; prohibiting city or town from requiring hotel or motel participation in housing voucher programs; prohibiting county from requiring hotel or motel participation in housing voucher programs; and prohibiting a housing authority from requiring hotel or motel participation in housing voucher programs.",
+   "plain_title": null,
    "sponsor": null,
    "chamber": "House",
    "status": "In the legislature",
@@ -133,7 +110,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -141,7 +118,7 @@
    "id": "hb4711",
    "number": "HB 4711",
    "title": "Accessory dwelling units",
-   "plain_title": "The purpose of this bill is to prohibit municipalities from adopting certain regulations in relation to accessory dwelling units.",
+   "plain_title": null,
    "sponsor": null,
    "chamber": "House",
    "status": "In the legislature",
@@ -158,7 +135,7 @@
     "title: dwellings?"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -166,7 +143,7 @@
    "id": "hb4726",
    "number": "HB 4726",
    "title": "Housing assistance for children aging out of foster care system",
-   "plain_title": "The purpose of this bill is to require the department prioritize housing applications for foster children who have turned 18 years of age and are transitioning from foster care.",
+   "plain_title": null,
    "sponsor": null,
    "chamber": "House",
    "status": "In the legislature",
@@ -180,7 +157,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -188,7 +165,7 @@
    "id": "hb4731",
    "number": "HB 4731",
    "title": "Relating to establishing the By-Right Housing Development Act to streamline the approval process for development when that proposed development meets all the rules for such development in",
-   "plain_title": "The purpose of this bill is to create a By-Right Development Act, which would establish a by-right housing development act to streamline the approval process for development when that proposed development meets all the rules for such development in a given community.",
+   "plain_title": null,
    "sponsor": null,
    "chamber": "House",
    "status": "In the legislature",
@@ -203,7 +180,7 @@
     "title: by-right"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -211,7 +188,7 @@
    "id": "hb4732",
    "number": "HB 4732",
    "title": "Relating to zoning ordinances",
-   "plain_title": "The purpose of this bill is to revise municipal zoning laws to allow for accessory dwelling units; require municipalities to adopt certain regulations in relation to accessory dwelling units; prohibit certain regulations in relation to accessory dwelling units; allow a municipality to charge a fee to review applications to create accessory dwelling units; and establish zoning regulation criteria and guidelines.",
+   "plain_title": null,
    "sponsor": null,
    "chamber": "House",
    "status": "In the legislature",
@@ -222,14 +199,10 @@
    "official_url": "https://legiscan.com/WV/bill/HB4732/2026",
    "text_url": null,
    "matched": [
-    "title: accessory dwelling units?",
-    "title: accessory dwellings?",
-    "title: dwelling units?",
-    "title: dwellings?",
     "title: zoning"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -237,7 +210,7 @@
    "id": "hb4754",
    "number": "HB 4754",
    "title": "Prohibiting municipal zoning regulations from imposing certain minimum lot sizes",
-   "plain_title": "The purpose of this bill is to remove minimum lot sizes from zoning ordinances.",
+   "plain_title": null,
    "sponsor": null,
    "chamber": "House",
    "status": "In the legislature",
@@ -253,7 +226,7 @@
     "title: minimum lot"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -261,7 +234,7 @@
    "id": "hb5009",
    "number": "HB 5009",
    "title": "Relating to zoning ordinances and their effects",
-   "plain_title": "The purpose of this bill relates to zoning ordinances and their effects; and defines the word \"use\" to mean \"domestic use, farming, or activities on the land from where water was drawn, and not extraction for transport to another jurisdiction via bottling, storage, pipeline or otherwise.\"",
+   "plain_title": null,
    "sponsor": null,
    "chamber": "House",
    "status": "In the legislature",
@@ -275,15 +248,37 @@
     "title: zoning"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb5251",
+   "number": "HB 5251",
+   "title": "Adding “sexual orientation” and “gender identity” to the categories covered by the Human Rights Act and WV Fair Housing Act",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "To House Government Organization",
+   "last_action_date": "2026-02-05",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/WV/bill/HB5251/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
   },
   {
    "id": "hb5255",
    "number": "HB 5255",
    "title": "Relating to consumer protection of new manufactured home warranties",
-   "plain_title": "The purpose of this bill is to place upon the manufacturers of manufactured homes the duty to meet their obligations and responsibilities under the terms of the express warranties extended to the consumers in this state. The bill provides consumers additional remedies to enforce the warranties.",
+   "plain_title": null,
    "sponsor": null,
    "chamber": "House",
    "status": "In the legislature",
@@ -297,30 +292,7 @@
     "title: manufactured (?:housing|homes?)"
    ],
    "encoded": null,
-   "change": "first check",
-   "changed_fields": [],
-   "first_seen": "2026-11-29"
-  },
-  {
-   "id": "hb5320",
-   "number": "HB 5320",
-   "title": "Welcome Act",
-   "plain_title": "The purpose of this bill is to address the housing shortage and encourage residential development by allowing a subdivision to retain its original tax classification until individual lots are sold.",
-   "sponsor": null,
-   "chamber": "House",
-   "status": "In the legislature",
-   "no_final_action": true,
-   "last_action": "To House Finance",
-   "last_action_date": "2026-02-09",
-   "printers_numbers": [],
-   "official_url": "https://legiscan.com/WV/bill/HB5320/2026",
-   "text_url": null,
-   "matched": [
-    "title: housing",
-    "title: residential (?:construction|development|units?|building|zoning|parking|lots?)"
-   ],
-   "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -328,7 +300,7 @@
    "id": "hb5329",
    "number": "HB 5329",
    "title": "Expand the usage of impact fees for county development",
-   "plain_title": "The purpose of this bill is to provide for the creation of an operational sinking fund for impact fees.",
+   "plain_title": null,
    "sponsor": null,
    "chamber": "House",
    "status": "In the legislature",
@@ -342,7 +314,7 @@
     "title: impact fees?"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -350,7 +322,7 @@
    "id": "hb5350",
    "number": "HB 5350",
    "title": "Exempting from sales and use tax materials and appliances used in the manufacture of certain manufactured homes.",
-   "plain_title": "The purpose of this bill is to exempt from sales and use tax materials and appliances used in the manufacture of certain manufactured homes designed for permanent affixation to a permanent foundation.",
+   "plain_title": null,
    "sponsor": null,
    "chamber": "House",
    "status": "In the legislature",
@@ -364,7 +336,7 @@
     "title: manufactured (?:housing|homes?)"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -372,7 +344,7 @@
    "id": "hb5389",
    "number": "HB 5389",
    "title": "Veterans Housing Redevelopment Tax Credit Act",
-   "plain_title": "The purpose of this bill is to incentivize the redevelopment of existing structures into permanent or transitional housing for homeless veterans through a transferable tax credit, without creating a new entitlement or ongoing state operating obligation.",
+   "plain_title": null,
    "sponsor": null,
    "chamber": "House",
    "status": "In the legislature",
@@ -386,51 +358,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
-   "changed_fields": [],
-   "first_seen": "2026-11-29"
-  },
-  {
-   "id": "hb5460",
-   "number": "HB 5460",
-   "title": "Construction Cost Relief Act",
-   "plain_title": "The purpose of this bill is to establish a tax rebate for new home construction.",
-   "sponsor": null,
-   "chamber": "House",
-   "status": "In the legislature",
-   "no_final_action": true,
-   "last_action": "To House Finance",
-   "last_action_date": "2026-02-12",
-   "printers_numbers": [],
-   "official_url": "https://legiscan.com/WV/bill/HB5460/2026",
-   "text_url": null,
-   "matched": [
-    "title: homes? (?:builders?|building|construction)"
-   ],
-   "encoded": null,
-   "change": "first check",
-   "changed_fields": [],
-   "first_seen": "2026-11-29"
-  },
-  {
-   "id": "hb5509",
-   "number": "HB 5509",
-   "title": "Mountain Homes Act",
-   "plain_title": "The purpose of this bill is to create the Mountain Homes Act and creating the Mountain Homes Fund to remove barriers to funding for home construction with the goal of promoting a sustainable quality of life for the state's workforce.",
-   "sponsor": null,
-   "chamber": "House",
-   "status": "In the legislature",
-   "no_final_action": true,
-   "last_action": "To House Energy and Public Works",
-   "last_action_date": "2026-02-13",
-   "printers_numbers": [],
-   "official_url": "https://legiscan.com/WV/bill/HB5509/2026",
-   "text_url": null,
-   "matched": [
-    "title: homes? (?:builders?|building|construction)"
-   ],
-   "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -438,7 +366,7 @@
    "id": "hb5534",
    "number": "HB 5534",
    "title": "To reduce all titled vehicle personal property taxation values, except for mobile homes, from a Class IV assessment valuation to a Class II",
-   "plain_title": "The purpose of this bill is to reduce all titled vehicle personal property taxation values, except for mobile homes, from a class iv assessment valuation to a class ii.",
+   "plain_title": null,
    "sponsor": null,
    "chamber": "House",
    "status": "In the legislature",
@@ -452,7 +380,7 @@
     "title: mobile homes?"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -460,7 +388,7 @@
    "id": "hb5630",
    "number": "HB 5630",
    "title": "Relating generally to providing notice for amendments to a zoning ordinance.",
-   "plain_title": "The purpose of this bill is to provide notice for amendments to a zoning ordinance.",
+   "plain_title": null,
    "sponsor": null,
    "chamber": "House",
    "status": "In the legislature",
@@ -474,7 +402,7 @@
     "title: zoning"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -482,7 +410,7 @@
    "id": "hb5635",
    "number": "HB 5635",
    "title": "To create the Coalfield Housing Revitalization Tax Credit Act.",
-   "plain_title": "The purpose of this bill is to create a tax credit for rehabilitation of vacant or dilapidated residential properties in coalfield counties.",
+   "plain_title": null,
    "sponsor": null,
    "chamber": "House",
    "status": "In the legislature",
@@ -496,51 +424,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
-   "changed_fields": [],
-   "first_seen": "2026-11-29"
-  },
-  {
-   "id": "sb62",
-   "number": "SB 62",
-   "title": "Recognizing authority of Agriculture Commissioner to intervene in matters that negatively affect agritourism",
-   "plain_title": "The purpose of this bill is to grant authority to the Department of Agriculture to preempt any Department of Environmental Protection, Fire Marshall, zoning laws, county, or municipality rules in for occasional agritourism activities so long as the activities adhere to the National Fire Protection Association's Life Safety Code for occupant safety.",
-   "sponsor": null,
-   "chamber": "Senate",
-   "status": "In the legislature",
-   "no_final_action": true,
-   "last_action": "To Government Organization",
-   "last_action_date": "2026-01-14",
-   "printers_numbers": [],
-   "official_url": "https://legiscan.com/WV/bill/SB62/2026",
-   "text_url": null,
-   "matched": [
-    "title: zoning"
-   ],
-   "encoded": null,
-   "change": "first check",
-   "changed_fields": [],
-   "first_seen": "2026-11-29"
-  },
-  {
-   "id": "sb242",
-   "number": "SB 242",
-   "title": "Requiring Division of Labor establish separate rules for residential or commercial plumbing",
-   "plain_title": "The purpose of this bill is to require the Commissioner of Labor to propose separate rules for plumbers who work in a residential dwelling or in a commercial building or facility.",
-   "sponsor": null,
-   "chamber": "Senate",
-   "status": "In the legislature",
-   "no_final_action": true,
-   "last_action": "To Government Organization",
-   "last_action_date": "2026-01-14",
-   "printers_numbers": [],
-   "official_url": "https://legiscan.com/WV/bill/SB242/2026",
-   "text_url": null,
-   "matched": [
-    "title: dwellings?"
-   ],
-   "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -548,7 +432,7 @@
    "id": "sb411",
    "number": "SB 411",
    "title": "West Virginia Land Use Association Registration Act",
-   "plain_title": "The purpose of this bill is to mandate registration of land use associations with the Secretary of State's office. The bill provides definitions, a statement of legislative purpose, and the required content of the registration form.",
+   "plain_title": null,
    "sponsor": null,
    "chamber": "Senate",
    "status": "In the legislature",
@@ -562,7 +446,7 @@
     "title: land use"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -570,7 +454,7 @@
    "id": "sb659",
    "number": "SB 659",
    "title": "Prohibiting certain restrictions on regulation of accessory dwelling units",
-   "plain_title": "The purpose of this bill is to prohibit municipalities from prohibiting certain restrictions on the regulation of accessory dwelling units.",
+   "plain_title": null,
    "sponsor": null,
    "chamber": "Senate",
    "status": "Enacted",
@@ -587,7 +471,7 @@
     "title: dwellings?"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -595,7 +479,7 @@
    "id": "sb869",
    "number": "SB 869",
    "title": "Creating WV Housing Stability Fund",
-   "plain_title": "The purpose of this bill is to create the West Virginia Housing Stability Fund. The bill authorizes the fund, to be administered by the Secretary of Human Services, for purposes of distributing grant funding to child welfare agencies, housing authorities, and qualifying nonprofit organizations. The bill provides for grant funding to be used to provide housing assistance vouchers and utility bill assistance payments to qualifying recipients.",
+   "plain_title": null,
    "sponsor": null,
    "chamber": "Senate",
    "status": "In the legislature",
@@ -609,7 +493,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -617,7 +501,7 @@
    "id": "sb1047",
    "number": "SB 1047",
    "title": "Establishing Community Well-Being, Recovery Housing, and Family Stabilization Act",
-   "plain_title": "The purpose of this bill is to establish the Community Well-Being, Recovery Housing, and Family Stabilization Act.",
+   "plain_title": null,
    "sponsor": null,
    "chamber": "Senate",
    "status": "In the legislature",
@@ -631,7 +515,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -639,7 +523,7 @@
    "id": "sb1072",
    "number": "SB 1072",
    "title": "Creating WV Land Use Association Division",
-   "plain_title": "The purpose of this bill relates to land use associations; provides a short title; defines terms; establishes construction of chapter; provides statement of purpose; requires liability insurance; creates West Virginia Land Use Association Division; mandates registration of land use associations with Secretary of State; setting fee for registration; and prescribe content of registration form.",
+   "plain_title": null,
    "sponsor": null,
    "chamber": "Senate",
    "status": "In the legislature",
@@ -653,13 +537,25 @@
     "title: land use"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   }
  ],
  "encoded_checks": [],
- "summary": "27 housing bills in West Virginia's current record under the written rule; 26 with no final action recorded (26 not reviewed by Glassbox).",
- "last_read": "2026-11-29T17:36:57Z",
+ "summary": "22 housing bills in West Virginia's current record under the written rule; 21 with no final action recorded (21 not reviewed by Glassbox); 1 new or changed since the last check.",
+ "last_read": "2026-12-01T06:17:54Z",
+ "rule_change": {
+  "before": 22,
+  "after": 22,
+  "terms": [
+   "security deposits?",
+   "rent stabilization"
+  ]
+ },
+ "description_check": {
+  "listed_with_description": 27,
+  "listed_title_only": 22
+ },
  "source": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)"
 }

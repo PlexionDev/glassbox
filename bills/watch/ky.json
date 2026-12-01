@@ -2,8 +2,8 @@
  "schema_version": 1,
  "state": "KY",
  "state_name": "Kentucky",
- "checked_utc": "2026-11-29T22:45:35Z",
- "check_date": "2026-11-29",
+ "checked_utc": "2026-12-01T06:22:51Z",
+ "check_date": "2026-12-01",
  "verdict": "read",
  "session": {
   "name": "2026 Regular Session",
@@ -12,28 +12,28 @@
  },
  "rule": {
   "file": "bills/watch/housing_rule.yaml",
-  "sha256": "c1feba04530f89fa6fe15bd4b5dd9714ace66903ab18855d4a675da361b67b29",
-  "relevance_sha256": "a9d1fdc045eb5b2dd4ffed45f3e07c168fe2a04fdbb996a358538c895355b286"
+  "sha256": "5041b5d0243071190d4dd0675b1e457c1b109d53849ed3ae199e1c73a7bd2682",
+  "relevance_sha256": "ca00db3b5186bcca546832228ba95e9776b8a08eec8cd457dc466c05a8fc84d6"
  },
  "access": {
   "robots": {
    "host": "apps.legislature.ky.gov",
    "robots_url": "https://apps.legislature.ky.gov/robots.txt",
-   "checked_utc": "2026-11-29T22:45:35Z",
+   "checked_utc": "2026-12-01T06:22:51Z",
    "verdict": "robots read",
    "root_allowed": true
   },
   "reads": [
    {
     "url": "https://apps.legislature.ky.gov/record/26rs/house_bills_title.html",
-    "accessed_utc": "2026-11-29T22:45:36Z",
+    "accessed_utc": "2026-12-01T06:22:51Z",
     "verdict": "read",
     "bytes": 339888,
     "sha256": "c6a91ea38246d0f6433664bed4cecc706a3e206144445fe4fc7ec0c43e1fd514"
    },
    {
     "url": "https://apps.legislature.ky.gov/record/26rs/senate_bills_title.html",
-    "accessed_utc": "2026-11-29T22:45:38Z",
+    "accessed_utc": "2026-12-01T06:22:54Z",
     "verdict": "read",
     "bytes": 139065,
     "sha256": "f02dc19696de09fb2e9e147817a485699b17a450f1efd7efd1b63c18bbccdeda"
@@ -60,7 +60,7 @@
     "title: single-family"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -82,7 +82,7 @@
     "title: zoning"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -104,7 +104,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -129,7 +129,7 @@
     "title: dwellings?"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -151,7 +151,7 @@
     "title: duplex(?:es)?"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -173,7 +173,7 @@
     "title: zoning"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -195,7 +195,7 @@
     "title: building codes?"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -217,7 +217,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -239,7 +239,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -261,7 +261,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -283,7 +283,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -305,7 +305,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -327,7 +327,7 @@
     "title: zoning"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -349,7 +349,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -371,7 +371,7 @@
     "title: land use"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -394,7 +394,7 @@
     "title: building permits?"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -416,7 +416,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -438,7 +438,7 @@
     "title: zoning"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -460,7 +460,7 @@
     "title: zoning"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -482,7 +482,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -504,7 +504,7 @@
     "title: zoning"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -526,7 +526,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -548,7 +548,7 @@
     "title: land use"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -570,7 +570,7 @@
     "title: residential (?:construction|development|units?|building|zoning|parking|lots?)"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -592,7 +592,7 @@
     "title: housing"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   },
@@ -614,13 +614,21 @@
     "title: zoning"
    ],
    "encoded": null,
-   "change": "first check",
+   "change": "unchanged",
    "changed_fields": [],
    "first_seen": "2026-11-29"
   }
  ],
  "encoded_checks": [],
- "summary": "26 housing bills in Kentucky's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox).",
- "last_read": "2026-11-29T22:45:35Z",
+ "summary": "26 housing bills in Kentucky's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox); 0 new or changed since the last check.",
+ "last_read": "2026-12-01T06:22:51Z",
+ "rule_change": {
+  "before": 26,
+  "after": 26,
+  "terms": [
+   "security deposits?",
+   "rent stabilization"
+  ]
+ },
  "source": "official"
 }
