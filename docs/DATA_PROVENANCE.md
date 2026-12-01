@@ -447,6 +447,82 @@ Model inputs are unchanged by these rules: a skipped download is the same bytes,
 
 - **data.bls.gov, 2026-10-19 18:16 UTC:** 8 requests, 1.2 MiB (`data/bandwidth/runs/20261019T181642Z-14233.json`): QCEW annual industry slices `cew/data/api/{1990,2000,2013,2024}/a/industry/{2361,238}.csv` (six returned 404; the two 2024 files were read in memory, never saved), while probing G2(b) before data.bls.gov/robots.txt was read. They fall within the D-217 list, but nothing was kept, so G2(b) re-fetches through the allowed path; nothing from the probe is used.
 
+## Statute register texts checked again with the access check (November 2026)
+
+The statute register's texts were saved with a plain download tool, outside the access check. Every address in the register was checked again with the current access check, reading only each site's robots file and fetching nothing else (validation/provenance_access_replay.json, made by pipeline/law/provenance_replay.py). The Texas texts on capitol.texas.gov (disallowed by its robots rules) and the Idaho texts on legislature.idaho.gov (limited under the AI-crawler rule when the law corpus read it) had no allowed official substitute, so their six entries, their saved copies and the variants built on them were removed (see Disclosures). 46 addresses pass; 47 others in 29 entries are refused and listed there, waiting for a ruling: 12 for a final reason and 35 because the site's terms were never reviewed.
+
+## Statute register: terms read and every address passing (November 2026 update)
+
+The statute register's texts were saved with a plain download tool, outside the access check. Every address in the register was checked again with the current access check, reading only each site's robots file (validation/provenance_access_replay.json, made by pipeline/law/provenance_replay.py), and every site whose terms had not been reviewed had its home page and terms pages read through the check (validation/provenance_terms_evidence.json, pipeline/law/terms_review.py). Sites that pass have their terms basis recorded in pipeline/access_extra.yaml. All 85 addresses now in the register pass; a test fails if any is refused. What was withdrawn or re-sourced is listed in the Disclosures.
+
+| Site | Reading | Basis |
+|---|---|---|
+| archive.legmt.gov | kept | Montana Legislature; the state portal disclaimer (mt.gov/discover/disclaimer) disclaims endorsement and accuracy only; no clause restricts automated access or reuse |
+| bills.nhliberty.org | not used | an unofficial bill tracker run by an advocacy group, not the publisher of the text; withdrawn (its entry, NH-HB631-2025, had no other source) |
+| dced.pa.gov | kept | Pennsylvania DCED; dced.pa.gov and pa.gov privacy policies: privacy and analytics terms; the permission clause covers content on the Commonwealth's social media pages; nothing restricts automated access or reuse of agency press releases |
+| downloads.leginfo.legislature.ca.gov | kept | California Legislative Counsel bulk files: a plain directory index with no terms page; the site's own terms page answers bots with HTTP 403 and is not read; official legislative text, a public record |
+| gov.georgia.gov | kept | Office of the Governor of Georgia; georgia.gov privacy and security page only; no clause restricts automated access or reuse |
+| kslegislature.gov | kept | Kansas Legislature; the terms basis recorded for its API and bill text in bills/pending_records.py (coordinator ruling, D-372) |
+| le.utah.gov | kept | Utah Legislature; its terms of use bar commercial use without proper attribution of source; nothing restricts automated access; used with attribution |
+| legacylis.virginia.gov | kept | Virginia Division of Legislative Automated Systems; privacy statement and a linked-site disclaimer only; it does not carry the 2026 Virginia text, so Virginia HB 655 is withdrawn |
+| www.boe.ca.gov | kept | California State Board of Equalization; its conditions of use: site information is in the public domain unless otherwise indicated |
+| www.flsenate.gov | kept | Florida Senate; no terms-of-use page (privacy statement only); official legislative text |
+| www.kslegislature.gov | kept | Kansas Legislature; as above |
+| www.pew.org | not used | The Pew Charitable Trusts; its terms allow personal, educational or news reporting use only and bar commercial use without a written agreement; withdrawn (PEW-COUNT-2025, MULTI-19STATES-DC-2022) |
+| www.ura.org | kept | Urban Redevelopment Authority of Pittsburgh, a public authority; no terms-of-use page (Right-to-Know and non-discrimination policies only) |
+| www.wyoleg.gov | kept | Wyoming Legislature; the same organisation as the law corpus source wy_leg (no terms-of-use page found) |
+
+## Release archive addresses checked again with the access check (report only, November 2026)
+
+Every address in the committed release archive records (validation/release_archive/, shards for sealed or no-inspection material not opened) was checked again with the current access check, using the robots rules already recorded and reading the robots file once for each site never read before; nothing was downloaded and nothing was removed (validation/provenance_access_replay_archive.json; each site's robots file as read is kept verbatim in outputs/provenance_robots/, not committed, with its SHA-256 in the record, as the statute register keeps its texts). Of 20,195 addresses, 19,186 pass; 757 are refused today: 600 by the AI-crawler rule (473 of them FEMA flood insurance policy files on fema.gov, the rest transit feeds), 55 by robots rules (53 FEMA flood map files), 52 because the robots file cannot be read (mostly federal rail stop files and transit feeds), 28 BLS files outside its documented data products (the frozen LAUS and PPI tables), 13 transit sites whose robots file redirects off the site, 6 Arizona pages at its 120-second crawl delay and 3 addresses without https; 252 could not be checked because the robots file did not answer (156 of them CDC life tables on ftp.cdc.gov). These were fetched when the check allowed them; what to do with each is for a ruling.
+
+## Release archive: refused sources resolved (November 2026, second update)
+
+The release archive was checked again after a fix to the access check's own TLS handling: robots files were read against the computer's system certificate store while downloads used the project's certificate bundle, so about 200 addresses on sites such as ftp.cdc.gov, apps.hud.gov and mapservices.pasda.psu.edu read as "robots unavailable" when they were in fact allowed. Every request now verifies against the same bundle (verification is never turned off). Three archive entries were fixture labels, not addresses, and are no longer counted. Of 20,192 addresses, 19,311 pass, 837 are refused and 44 did not answer on two tries (counted as refused). What happens to each refused source (validation/d444/input_withdrawals.json, written before any run that applies it):
+
+| Source | Refused | Allowed channel found | Outcome |
+|---|---|---|---|
+| FEMA flood insurance policies (OpenFEMA) | 473 on www.fema.gov (AI-crawler rule) | none: the API is on the same host, and FEMA's terms pages are there too | withdrawn: flood insurance from the stated fallback values, labelled assumed |
+| FEMA flood maps (NFHL) | 53 on hazards.fema.gov (robots rules) | none: msc.fema.gov allows robots but its terms are on www.fema.gov | withdrawn: no flood-zone land counted (assumed), no flood removal in the funnel |
+| BLS county labour force (LAUS) | 26 on www.bls.gov (BLS rule) | none: other BLS files are outside the one-time snapshot; FRED's terms bar storing its content | withdrawn: no labour-force term in demand (assumed) |
+| BLS producer prices, multifamily inputs | 2 on api.bls.gov (BLS rule) | none: the snapshot does not carry the series | withdrawn: the LIHTC line takes no price change (assumed) |
+| Transit feeds (GTFS) | 277 agency pages and files | two feeds whose stops are used are refused: Anchorage, Alaska, and Ocean City, Maryland | those two feeds' frequent stops withdrawn; no stops in Pennsylvania, New Hampshire, Indiana, Kansas or Oklahoma are affected |
+| National Transit Map rail stops | 17 on services.arcgis.com (robots file answers 403) | the USDOT hub hands back the same host; geo.dot.gov holds the current stops only as map tiles and a 2020 vintage as data | awaiting a ruling between withdrawing rail stops, the 2020 vintage, or agencies' own feeds |
+| California ADU permits (HCD) | 2 on data.ca.gov's API (robots rules) | the same table as a download on publish.data.ca.gov, robots allow | awaiting a ruling: the download holds record-level rows, which the source's recorded conditions exclude |
+| Law texts: Arizona, West Virginia, Alaska | 6, 30, 1 | Arizona: its 120-second pace is now honoured | no published figure reads them; West Virginia (no answer) and Alaska (AI-crawler rule) stay out of the law corpus |
+
+The archived copies are kept, not deleted, and marked (validation/d444/archive_marks.json). The withdrawals apply in the version 6 rerun; measured on Pennsylvania's current-law run (not published), statewide medians rise by 0.3% (transit) to 1.9% (missing middle): the labour-force term accounts for most of it (0.3% to 1.8%) and the flood withdrawal for at most 0.3%.
+
+
+## California ADU permits: one file under a narrow rule (Paul's ruling, November 30, 2026)
+
+The county and year counts of California's accessory dwelling unit permits came from a query to data.ca.gov's data API, which the site's robots rules now disallow. Paul ruled that the official agency data file may be read once per release when the agency's own page links it for download. The same California housing department data exists on data.ca.gov only in this dataset, whose license is listed as "License not specified" with rights "No restrictions on public use"; the department's other datasets there carry a public domain license but hold different data, so no explicitly licensed copy exists.
+
+| What | Value |
+|---|---|
+| Linking page | https://data.ca.gov/dataset/housing-element-annual-progress-report-apr-data-by-jurisdiction-and-year (read through the access check; a refusal there stays final) |
+| Download address | https://publish.data.ca.gov/dataset/81b0841f-2802-403e-b48e-2ef4b751f77c/resource/fe505d9b-8c36-42ba-ba30-08bc4f34e022/download/tablea2.csv |
+| File host | 83025b28472d6aa2bf5ae59f3724aa78.us.r2.cloudflarestorage.com (the portal's storage; its robots file cannot be read, so only the narrow rule reaches it, for this one file, by this one redirect) |
+| Terms | data.ca.gov: rights "No restrictions on public use", license not specified; used for county and year sums only |
+| Release read | 2026-11-27T16:54:42.561970 (once; validation/d444/narrow_fetches.json refuses a second fetch of the same release) |
+| File | 295,606,979 bytes, SHA-256 a9c491fcb13c1b29ab6cceeb3b0b4ab74e978bf1cb0a463f957b2207d54f9038 |
+| Kept | county and year sums only (data/frozen/hcd_apr_adu/); the file was streamed and summed in memory, no row was written anywhere |
+
+Compared with the table read from the API before, 12 of 418 county and year sums differ (validation/d444/ca_adu_reproduction.json); they are recorded as a finding and not adjusted. The new sums enter the model at the version 6 rerun.
+
+## Transit: the national rail stop layer is missing
+
+The national map of rail stops could not be read from an allowed source (its host's robots file answers with an error, the transportation department's hub hands back the same host, and the department's own server returned an error on every request for the 2020 copy). Paul ruled to keep the transit benchmark and say plainly what is missing. From the version 6 rerun the benchmark counts homes near frequent bus stops only and says so on screen. In Pennsylvania, whose two largest transit agencies' bus feeds stay out under their terms, that leaves no station areas at all, so the benchmark shows no added homes there and says it is a gap in the data. A replacement source is being researched and will be reported before any swap.
+
+
+## Transit stop feeds: what licence a replacement needs (Paul's ruling, November 30, 2026)
+
+Paul ruled that a rail stop feed with no stated licence is not accepted: federal public domain covers only work by federal employees, and the schedule feeds come from local and state agencies, not from the federal government. A replacement transit stop source is accepted only if it states an open licence, or the agency's published developer terms allow reuse without restrictions that conflict with the contest rules, and its terms page is recorded here before it is used. No feed is claimed as federal public domain because it is listed by the Federal Transit Administration. The federal government's own national station datasets are checked as well, as possible replacements. Nothing has been swapped in.
+
+Until rail stops are back, a state, county or district whose transit estimate would count no station area at all (as in Pennsylvania) shows "Not available yet: rail stop data missing" and no figure, on every screen, printed document and table; no total counts it as zero. Where frequent bus stops remain, the estimate is shown with the plain note that rail stations are left out.
+
+The existing frequent bus stop table still reads its feeds on the basis recorded in October (the provider's terms where it states them, and the Federal Transit Administration's public reporting requirement where it does not). That basis is not changed here; it is raised with Paul because his ruling's reasoning applies to it as well.
+
 # Restricted, Sensitive, or Personal Data
 
 None. Every dataset used is published aggregate statistics (county, state, region or agency level), count-only queries of parcel services, permit files read without personal fields, or official legislative text; none describes individuals, households or addresses, and no personal data is stored. The pipeline drops any owner-name or mailing-address column from every table (`pipeline/pii.py`, tested), because some parcel sources (e.g. Connecticut CAMA) publish them, and the Rules Gate (R5) scans committed fixtures for personal data. Census microdata (PUMS) are used only to write state aggregates. Restricted sources (the National Zoning Atlas, Mercatus data files, S&P, Moody's, ICE, NAHB, Google Maps, Mapbox GL v2 or later, and an AGPL-licensed tax-benefit package) are never used (Rules Gate R12).

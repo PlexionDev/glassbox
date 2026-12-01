@@ -209,6 +209,50 @@ hosts:
     used_by: "bills/watch.py (D-442 bill watch: the Wyoming Legislature's bill lists and API)"
     terms_basis: "No terms, disclaimer, legal or policy link on the home page (wyoleg.gov, read through the guard 2026-11-29; bills/watch/terms_reviews.json WY); official legislative records, public; no clause restricting automated access found; the home page is drawn by script, so its links may not all be in the HTML read"
 
+  # D-444 (2026-11-27): hosts the statute register (validation/statute_register.json, D-105) cites, each with its robots rules
+  # and terms read through the guard (pipeline/law/terms_review.py; validation/provenance_terms_evidence.json).
+  - host: archive.legmt.gov
+    used_by: validation/statute_register.json (statute texts, D-105; terms reviewed D-444)
+    terms_basis: "Montana Legislature session-law and publication files (same organisation as the law corpus source mt_leg); terms: the state portal disclaimer mt.gov/discover/disclaimer, read through the guard 2026-11-27: endorsement and accuracy disclaimer only, no clause restricts automated access or reuse; robots allow"
+  - host: dced.pa.gov
+    used_by: validation/statute_register.json (statute texts, D-105; terms reviewed D-444)
+    terms_basis: "Pennsylvania Department of Community and Economic Development (state agency newsroom); terms: dced.pa.gov/privacy-policy and pa.gov/privacy-policy, read through the guard 2026-11-27: privacy and analytics terms; the permission clause covers content on the Commonwealth's social media pages; no clause restricts automated access or reuse of agency press releases; robots allow"
+  - host: downloads.leginfo.legislature.ca.gov
+    used_by: validation/statute_register.json (statute texts, D-105; terms reviewed D-444)
+    terms_basis: "California Legislative Counsel bulk files (pubinfo); the host is a plain directory index with no terms page (read through the guard 2026-11-27); the site's own terms page on leginfo.legislature.ca.gov answers bots with HTTP 403 and is not read; official legislative text, a public record; robots allow"
+  - host: gov.georgia.gov
+    used_by: validation/statute_register.json (statute texts, D-105; terms reviewed D-444)
+    terms_basis: "Office of the Governor of Georgia, signed legislation; terms: georgia.gov/privacysecurity, read through the guard 2026-11-27: privacy and security terms only, no clause restricts automated access or reuse; robots allow"
+  - host: kslegislature.gov
+    used_by: validation/statute_register.json (statute texts, D-105; terms reviewed D-444)
+    terms_basis: "Kansas Legislature (the same site as www.kslegislature.gov); terms basis as recorded for www.kslegislature.gov in bills/pending_records.py (coordinator ruling, D-372); robots allow"
+  - host: www.kslegislature.gov
+    used_by: validation/statute_register.json (statute texts, D-105; terms reviewed D-444)
+    terms_basis: "Kansas Legislature bill text and status; terms basis recorded in bills/pending_records.py (coordinator ruling, D-372: the Legislature publishes its read-only API for researchers and downstream tools; the Kansas.gov portal terms cover the portal; bill text is official legislative text); home page re-read through the guard 2026-11-27; robots allow"
+  - host: le.utah.gov
+    used_by: validation/statute_register.json (statute texts, D-105; terms reviewed D-444)
+    terms_basis: "Utah Legislature; terms: le.utah.gov/documents/disclaimer.htm, read through the guard 2026-11-27: no commercial use or publication for commercial gain 'without proper attribution of source'; nothing restricts automated access; used with attribution; robots allow"
+  - host: www.boe.ca.gov
+    used_by: validation/statute_register.json (statute texts, D-105; terms reviewed D-444)
+    terms_basis: "California State Board of Equalization; terms: www.boe.ca.gov/info/conditofuse.htm, read through the guard 2026-11-27: 'information presented on this web site, unless otherwise indicated, is considered in the public domain'; seals and branding need permission; robots allow"
+  - host: www.flsenate.gov
+    used_by: validation/statute_register.json (statute texts, D-105; terms reviewed D-444)
+    terms_basis: "Florida Senate bill text and history; no terms-of-use page (the footer links only the privacy statement, www.flsenate.gov/About/Privacy, read through the guard 2026-11-27: privacy only); official legislative text, a public record; robots allow"
+  - host: www.ura.org
+    used_by: validation/statute_register.json (statute texts, D-105; terms reviewed D-444)
+    terms_basis: "Urban Redevelopment Authority of Pittsburgh (a public authority); no terms-of-use page linked from the home page (read through the guard 2026-11-27; the policy links are non-discrimination and Right-to-Know); public program pages; robots allow"
+  - host: www.wyoleg.gov
+    used_by: validation/statute_register.json (statute texts, D-105; terms reviewed D-444)
+    terms_basis: "Wyoming Legislature (the same organisation as the law corpus source wy_leg, wyoleg.gov: no terms-of-use page found); home page re-read through the guard 2026-11-27; robots allow"
+  - host: legacylis.virginia.gov
+    used_by: validation/statute_register.json (statute texts, D-105; terms reviewed D-444)
+    terms_basis: "Virginia Division of Legislative Automated Systems; terms: legacylis.virginia.gov/priv.htm, read through the guard 2026-11-27: privacy statement and a disclaimer about linked sites, no clause restricts automated access or reuse; robots allow"
+  - host: geo.dot.gov
+    used_by: "USDOT geospatial server: the National Transit Map stops layer (2020 vintage) for rail stops (D-444; awaiting the layer's return from a server error)"
+    terms_basis: "U.S. Department of Transportation. Federal agency data host with no terms page of its own: terms basis the usa.gov federal copyright page (www.usa.gov/government-copyright, read through the guard 2026-11-27, SHA-256 403641f7256f; coordinator ruling 2026-11-27): works of U.S. government officers and employees in their official duties are not subject to copyright. Exceptions it notes: content on federal sites may include material used with a right holder's permission, and trademarks, logos and images may be restricted; publicity and privacy rights may apply. Only the agency's own data is used; robots allow; USDOT's own policy pages on www.transportation.gov are refused by the guard (robots answer 403) and are not read"
+  - host: msc.fema.gov
+    used_by: "FEMA Map Service Center: National Flood Hazard Layer state or county files for flood-zone shares (D-444; admissible, not fetched: sizes not yet known)"
+    terms_basis: "Federal Emergency Management Agency. Federal agency data host with no terms page of its own: terms basis the usa.gov federal copyright page (www.usa.gov/government-copyright, read through the guard 2026-11-27, SHA-256 403641f7256f; coordinator ruling 2026-11-27): works of U.S. government officers and employees in their official duties are not subject to copyright. Exceptions it notes: content on federal sites may include material used with a right holder's permission, and trademarks, logos and images may be restricted; publicity and privacy rights may apply. Only the agency's own data is used; robots allow; FEMA's own terms pages on www.fema.gov are refused by the guard (the AI-crawler rule) and are not read"
 # Per-dataset terms rows (Part C parcel coverage audit, D-290 decision 3, approved D-297). Config only: the guard
 # reads the hosts list above, never this list, so a dataset row does not clear a host and a host basis does not
 # clear a dataset. Quotes are 15 words or fewer; staff names, emails and phone numbers on the pages are never copied.

@@ -167,6 +167,10 @@
           ],
           "description": "not_reached: every municipality part is outside the bill (U4; Unlocked is 0). uncertain: reach rests on a reading that is a question for counsel; other_reading then holds the second reading."
         },
+        "not_available": {
+          "type": "string",
+          "description": "Transit-oriented density only (Paul, 2026-11-30): while the rail stop layer is withdrawn and the area has no station area in the data, the reason shown in place of every figure (Not available yet: rail stop data missing); the stage figures are not shown."
+        },
         "homes_per_lot": {
           "type": "object",
           "required": [

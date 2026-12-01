@@ -1,0 +1,374 @@
+{
+ "decision": "D-444",
+ "what": "Replay every URL in the committed fetch provenance through the access gate (D-444).",
+ "replayed_at": "2026-11-27T12:49:55+00:00",
+ "user_agent": "Glassbox-pipeline/0.1 (open-source housing policy model; +https://glassbox.org)",
+ "scope": "statute",
+ "sources": [
+  "validation/statute_register.json"
+ ],
+ "counts": {
+  "allowed": 85,
+  "refused": 0,
+  "unavailable": 0
+ },
+ "refused": [],
+ "terms_reviews": {
+  "archive.legmt.gov": {
+   "reading": "pass",
+   "why": "Montana Legislature; the state portal disclaimer (mt.gov/discover/disclaimer) disclaims endorsement and accuracy only; no clause restricts automated access or reuse",
+   "reads": [
+    {
+     "url": "https://archive.legmt.gov/",
+     "read_at": "2026-11-27T06:15:36+00:00",
+     "verdict": "error"
+    },
+    {
+     "url": "https://mt.gov/discover/disclaimer",
+     "read_at": "2026-11-27T06:17:06+00:00",
+     "verdict": "read",
+     "sha256": "dc6262f3262ea2b168d930ecac000fa1cdcac38fe4ed9205a0fb27fd2b294373"
+    },
+    {
+     "url": "https://www.legmt.gov/",
+     "read_at": "2026-11-27T06:16:33+00:00",
+     "verdict": "read",
+     "sha256": "c8cfcde75797a1cfca5a8ecaa2d737db0b1c70f3335fabd6896200bf0ad45add"
+    }
+   ]
+  },
+  "bills.nhliberty.org": {
+   "reading": "fail",
+   "why": "an unofficial bill tracker run by an advocacy group, not the publisher of the text; withdrawn (its entry, NH-HB631-2025, had no other source)",
+   "reads": [
+    {
+     "url": "https://bills.nhliberty.org/",
+     "read_at": "2026-11-27T06:15:38+00:00",
+     "verdict": "read",
+     "sha256": "09305b74a585b124a9006c431cf37c6a5b75f97a4cf337fc470b1ee7de56c3fa"
+    }
+   ]
+  },
+  "dced.pa.gov": {
+   "reading": "pass",
+   "why": "Pennsylvania DCED; dced.pa.gov and pa.gov privacy policies: privacy and analytics terms; the permission clause covers content on the Commonwealth's social media pages; nothing restricts automated access or reuse of agency press releases",
+   "reads": [
+    {
+     "url": "https://dced.pa.gov/",
+     "read_at": "2026-11-27T06:15:40+00:00",
+     "verdict": "read",
+     "sha256": "066eb8e481cc7702d5539b4e99731219ffab80ca806beda6598cb66c821aa341"
+    },
+    {
+     "url": "https://dced.pa.gov/privacy-policy/",
+     "read_at": "2026-11-27T06:17:08+00:00",
+     "verdict": "read",
+     "sha256": "d7bf8a1aa3df84b02eee6f622a81406196b0c9e1c1d59355cbb071e4313a944c"
+    },
+    {
+     "url": "https://www.pa.gov/privacy-policy/",
+     "read_at": "2026-11-27T06:17:09+00:00",
+     "verdict": "read",
+     "sha256": "b05247ef647e5c0ef799e803de25a7eaa743d1e04a02e5e17ccbeb0c06d2dd3f"
+    }
+   ]
+  },
+  "downloads.leginfo.legislature.ca.gov": {
+   "reading": "pass",
+   "why": "California Legislative Counsel bulk files: a plain directory index with no terms page; the site's own terms page answers bots with HTTP 403 and is not read; official legislative text, a public record",
+   "reads": [
+    {
+     "url": "https://downloads.leginfo.legislature.ca.gov/",
+     "read_at": "2026-11-27T06:15:42+00:00",
+     "verdict": "read",
+     "sha256": "25fd6108fe4160afe08242380902fdfc8852e1af16418da053a1f1e6ddd0fc0e"
+    }
+   ]
+  },
+  "gov.georgia.gov": {
+   "reading": "pass",
+   "why": "Office of the Governor of Georgia; georgia.gov privacy and security page only; no clause restricts automated access or reuse",
+   "reads": [
+    {
+     "url": "https://georgia.gov/privacysecurity",
+     "read_at": "2026-11-27T06:17:11+00:00",
+     "verdict": "read",
+     "sha256": "c28dd6fe9d6fe76240e55f2c182dcecc99b3f360e000acabef5256f7058899ad"
+    },
+    {
+     "url": "https://gov.georgia.gov/",
+     "read_at": "2026-11-27T06:15:43+00:00",
+     "verdict": "read",
+     "sha256": "a6216bfe6ffd9e76d689d07464fbe5b757b78aa8d53e686d49dede4f4a758e4b"
+    }
+   ]
+  },
+  "kslegislature.gov": {
+   "reading": "pass",
+   "why": "Kansas Legislature; the terms basis recorded for its API and bill text in bills/pending_records.py (coordinator ruling, D-372)",
+   "reads": [
+    {
+     "url": "https://kslegislature.gov/",
+     "read_at": "2026-11-27T06:15:45+00:00",
+     "verdict": "read",
+     "sha256": "cb256bc71b55c2d954984d14e03a3f03f0b01695f0ccda2bba01c7f940e280eb"
+    }
+   ]
+  },
+  "le.utah.gov": {
+   "reading": "pass",
+   "why": "Utah Legislature; its terms of use bar commercial use without proper attribution of source; nothing restricts automated access; used with attribution",
+   "reads": [
+    {
+     "url": "https://le.utah.gov/",
+     "read_at": "2026-11-27T06:16:18+00:00",
+     "verdict": "read",
+     "sha256": "60b0a7ac7ba6d7a72a0c3df0f65c32b5f029f7f37bd016d28010b5def0550d92"
+    },
+    {
+     "url": "https://le.utah.gov/documents/disclaimer.htm",
+     "read_at": "2026-11-27T06:16:43+00:00",
+     "verdict": "read",
+     "sha256": "c24951b71999e43254946f43aa3e61fdb43a06248a572056967d3f6d27752717"
+    }
+   ]
+  },
+  "legacylis.virginia.gov": {
+   "reading": "pass",
+   "why": "Virginia Division of Legislative Automated Systems; privacy statement and a linked-site disclaimer only; it does not carry the 2026 Virginia text, so Virginia HB 655 is withdrawn",
+   "reads": [
+    {
+     "url": "https://legacylis.virginia.gov/",
+     "read_at": "2026-11-27T06:18:51+00:00",
+     "verdict": "read",
+     "sha256": "35a60f6f1a6d78881dffba64fa972d489a7ea68c78986f1f636b56eeca1d05e2"
+    },
+    {
+     "url": "https://legacylis.virginia.gov/cgi-bin/legp604.exe?000+cod+15.2-2290",
+     "read_at": "2026-11-27T06:19:10+00:00",
+     "verdict": "read",
+     "sha256": "5e0cb65a11acba7f36d93a2f5029aaf126dbdb966e2cb63b855954078a6c9e23"
+    },
+    {
+     "url": "https://legacylis.virginia.gov/cgi-bin/legp604.exe?261+sum+HB655",
+     "read_at": "2026-11-27T06:19:00+00:00",
+     "verdict": "read",
+     "sha256": "968e65b4d785e457fa9643dff2c85b45050aff85f3a451a7b9a8f3a0ef1ad460"
+    },
+    {
+     "url": "https://legacylis.virginia.gov/cgi-bin/legp604.exe?261+sum+HB655S1",
+     "read_at": "2026-11-27T06:19:11+00:00",
+     "verdict": "read",
+     "sha256": "968e65b4d785e457fa9643dff2c85b45050aff85f3a451a7b9a8f3a0ef1ad460"
+    },
+    {
+     "url": "https://legacylis.virginia.gov/priv.htm",
+     "read_at": "2026-11-27T06:18:59+00:00",
+     "verdict": "read",
+     "sha256": "95891fa782b5d8976c368748d7b81d18805dd0fd46de1a7ee3974675cf051433"
+    }
+   ]
+  },
+  "www.boe.ca.gov": {
+   "reading": "pass",
+   "why": "California State Board of Equalization; its conditions of use: site information is in the public domain unless otherwise indicated",
+   "reads": [
+    {
+     "url": "https://www.boe.ca.gov/",
+     "read_at": "2026-11-27T06:16:20+00:00",
+     "verdict": "read",
+     "sha256": "af57fe8c7ab7dfe9947bdc9863a73a4449394ce182f0656601cea8cfaf80e431"
+    },
+    {
+     "url": "https://www.boe.ca.gov/info/conditofuse.htm",
+     "read_at": "2026-11-27T06:16:53+00:00",
+     "verdict": "read",
+     "sha256": "1dcadb821781e4b11d310fa0c59bd123241968afc0571bcdb12bcb8486dea2da"
+    },
+    {
+     "url": "https://www.boe.ca.gov/info/disclaimer.htm",
+     "read_at": "2026-11-27T06:16:59+00:00",
+     "verdict": "read",
+     "sha256": "47cab1e0f887d97d050d80557d11086f400bff20d2329def02830a35ec6e00de"
+    }
+   ]
+  },
+  "www.flsenate.gov": {
+   "reading": "pass",
+   "why": "Florida Senate; no terms-of-use page (privacy statement only); official legislative text",
+   "reads": [
+    {
+     "url": "https://www.flsenate.gov/",
+     "read_at": "2026-11-27T06:16:23+00:00",
+     "verdict": "read",
+     "sha256": "95bba901cf10b5bcdb4cf896d387e426babad02c6427c00bfb51a87c3f2f2cbd"
+    },
+    {
+     "url": "https://www.flsenate.gov/About/Privacy",
+     "read_at": "2026-11-27T06:17:01+00:00",
+     "verdict": "read",
+     "sha256": "318f10a7b1782d0a38afb3ff771d45c5f58c0c4f851632c763885bc8dd61f05c"
+    }
+   ]
+  },
+  "www.kslegislature.gov": {
+   "reading": "pass",
+   "why": "Kansas Legislature; as above",
+   "reads": [
+    {
+     "url": "https://www.kslegislature.gov/",
+     "read_at": "2026-11-27T06:15:47+00:00",
+     "verdict": "read",
+     "sha256": "2cce403c18ca11808ed114eaad2799dfcaade6e0e6ffed13ba360880f14e14bc"
+    }
+   ]
+  },
+  "www.pew.org": {
+   "reading": "fail",
+   "why": "The Pew Charitable Trusts; its terms allow personal, educational or news reporting use only and bar commercial use without a written agreement; withdrawn (PEW-COUNT-2025, MULTI-19STATES-DC-2022)",
+   "reads": [
+    {
+     "url": "https://www.pew.org/",
+     "read_at": "2026-11-27T06:16:25+00:00",
+     "verdict": "read",
+     "sha256": "1e9da9eb4e00d6e9a99d84ebad4e3b113b50eac1fddc661ba3e5a6245cea9ac7"
+    },
+    {
+     "url": "https://www.pew.org/en/about/terms-and-conditions",
+     "read_at": "2026-11-27T06:17:03+00:00",
+     "verdict": "read",
+     "sha256": "b7154e7380e0f8ee98f5959b3556fa60897f20fa138cc3a211cbdf3b0fd9e721"
+    }
+   ]
+  },
+  "www.ura.org": {
+   "reading": "pass",
+   "why": "Urban Redevelopment Authority of Pittsburgh, a public authority; no terms-of-use page (Right-to-Know and non-discrimination policies only)",
+   "reads": [
+    {
+     "url": "https://www.ura.org/",
+     "read_at": "2026-11-27T06:16:26+00:00",
+     "verdict": "read",
+     "sha256": "57c6a84dd21d02ff75ae1d5df96fd715e4d1a666bde1112a03ed79f73767bd25"
+    },
+    {
+     "url": "https://www.ura.org/pages/right-to-know-policy",
+     "read_at": "2026-11-27T06:17:04+00:00",
+     "verdict": "read",
+     "sha256": "032d315b5a17914a52846355d58aa5e07e55cb5dbe580fea662ef3e25b10a1c2"
+    }
+   ]
+  },
+  "www.wyoleg.gov": {
+   "reading": "pass",
+   "why": "Wyoming Legislature; the same organisation as the law corpus source wy_leg (no terms-of-use page found)",
+   "reads": [
+    {
+     "url": "https://www.wyoleg.gov/",
+     "read_at": "2026-11-27T06:16:28+00:00",
+     "verdict": "read",
+     "sha256": "e6af9ef41d22e064a7d604141cb19246b066f4327076b0ad029025ea728b2cda"
+    }
+   ]
+  }
+ },
+ "rule": "strict (coordinator ruling 2026-11-27): no URL in the statute register may be refused or come from a host without a reviewed terms basis; a refused text is re-sourced from an allowed official host through the gate or withdrawn with any variant built on it. tests/python/test_provenance_access.py fails on any refused URL.",
+ "hosts": {
+  "https://archive.legmt.gov": {
+   "robots_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "robots": ""
+  },
+  "https://dced.pa.gov": {
+   "robots_sha256": "401293a0e909fa4b96953719d997bca9b284576a9b086917654df9b30c3211bc",
+   "robots": "# START YOAST BLOCK\r\n# ---------------------------\r\nUser-agent: *\r\nDisallow:\r\nCrawl-delay: 0\r\nSitemap: https://dced.pa.gov/sitemap_index.xml\r\n# ---------------------------\r\n# END YOAST BLOCK"
+  },
+  "https://downloads.leginfo.legislature.ca.gov": {
+   "robots_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "robots": ""
+  },
+  "https://gc.nh.gov": {
+   "robots_sha256": "c38abbc80072afa48184bc5b243b2625babf61e3d329c1c2c9d1d95ecfc93177",
+   "robots": "\ufeffUser-agent: AhrefsBot\r\nDisallow: /\r\n\r\nUser-agent: *\r\nCrawl-delay: 11"
+  },
+  "https://gov.georgia.gov": {
+   "robots_sha256": "1ec8e6c4fed3dc4f55da7a82412fc7bb6649941ba44ccc6b47ba7968604d1c1b",
+   "robots": "#\n# robots.txt\n#\n# This file is to prevent the crawling and indexing of certain parts\n# of your site by web crawlers and spiders run by sites like Yahoo!\n# and Google. By telling these \"robots\" where not to go on your site,\n# you save bandwidth and server resources.\n#\n# This file will be ignored unless it is at the root of your host:\n# Used:    http://example.com/robots.txt\n# Ignored: http://example.com/site/robots.txt\n#\n# For more information about the robots.txt standard, see:\n# http://www.robotstxt.org/robotstxt.html\n\nUser-agent: *\n# CSS, JS, Images\nAllow: /core/*.css$\nAllow: /core/*.css?\nAllow: /core/*.js$\nAllow: /core/*.js?\nAllow: /core/*.gif\nAllow: /core/*.jpg\nAllow: /core/*.jpeg\nAllow: /core/*.png\nAllow: /core/*.svg\nAllow: /profiles/*.css$\nAllow: /profiles/*.css?\nAllow: /profiles/*.js$\nAllow: /profiles/*.js?\nAllow: /profiles/*.gif\nAllow: /profiles/*.jpg\nAllow: /profiles/*.jpeg\nAllow: /profiles/*.png\nAllow: /profiles/*.svg\n# Directories\nDisallow: /core/\nDisallow: /profiles/\n# Files\nDisallow: /README.txt\nDisallow: /web.config\n# Paths (clean URLs)\nDisallow: /admin/\nDisallow: /comment/reply/\nDisallow: /filter/tips\nDisallow: /node/add/\n# ROOT-5791: Allow search pages to be crawled so X-Robots-Tag header can be read\n# Disallow: /search/\nDisallow: /user/register/\nDisallow: /user/password/\nDisallow: /user/login/\nDisallow: /user/logout/\n# Paths (no clean URLs)\nDisallow: /index.php/admin/\nDisallow: /index.php/comment/reply/\nDisallow: /index.php/filter/tips\nDisallow: /index.php/node/add/\nDisallow: /index.php/search/\nDisallow: /index.php/user/password/\nDisallow: /index.php/user/register/\nDisallow: /index.php/user/login/\nDisallow: /index.php/user/logout/\n"
+  },
+  "https://kslegislature.gov": {
+   "robots_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "robots": ""
+  },
+  "https://lawfilesext.leg.wa.gov": {
+   "robots_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "robots": ""
+  },
+  "https://le.utah.gov": {
+   "robots_sha256": "2a3e5d986359a072a80ff0b52911ce2d2c530ebd7c4da2de4e6975e4d7352dc4",
+   "robots": "# robots.txt for https://le.utah.gov/\r\n# Curated on pubngx for Google organic indexing (2026-11-23).\r\n# Expensive scrape hot-paths stay out of the sitemap; nginx rate limits remain.\r\n\r\nUser-agent: archive.org_bot\r\nCrawl-delay: 10\r\nDisallow: /templates/\r\nDisallow: /includes/\r\nDisallow: /lfa/cobi/t3$t/\r\nDisallow: /lfa/dashboard_dev/\r\nDisallow: /lfa/devTest/\r\nDisallow: /DynaBill/svotes.jsp\r\nDisallow: /av/floorArchive.jsp\r\nDisallow: /av/committeeArchive.jsp\r\nDisallow: /av/redirect.jsp\r\n\r\nUser-agent: Slurp\r\nCrawl-delay: 10\r\nDisallow: /templates/\r\nDisallow: /includes/\r\nDisallow: /lfa/cobi/t3$t/\r\nDisallow: /lfa/dashboard_dev/\r\nDisallow: /lfa/devTest/\r\nDisallow: /DynaBill/svotes.jsp\r\nDisallow: /av/floorArchive.jsp\r\nDisallow: /av/committeeArchive.jsp\r\nDisallow: /av/redirect.jsp\r\n\r\nUser-agent: *\r\nCrawl-delay: 10\r\nDisallow: /templates/\r\nDisallow: /includes/\r\nDisallow: /lfa/cobi/t3$t/\r\nDisallow: /lfa/dashboard_dev/\r\nDisallow: /lfa/devTest/\r\nDisallow: /DynaBill/svotes.jsp\r\nDisallow: /av/floorArchive.jsp\r\nDisallow: /av/committeeArchive.jsp\r\nDisallow: /av/redirect.jsp\r\n\r\nSitemap: https://le.utah.gov/sitemap.xml\r\n"
+  },
+  "https://leg.colorado.gov": {
+   "robots_sha256": "4193e9db31147814f2979ce79125b9386e0febb6bbe39fb7901aad9d84afd5b3",
+   "robots": "# Allow public content but keep privileged Rails and admin tooling endpoints out of search indexes.\nUser-agent: *\nDisallow: /admin/\nDisallow: /rails/\nDisallow: /active_storage/\nDisallow: /system/\nDisallow: /console/\nDisallow: /internal/\nDisallow: /sidekiq/\nDisallow: /cable/\n# Keep crawlers/scrapers off direct file downloads. These are large binary\n# responses with no indexable content of their own, and this traffic has been\n# a source of load on the app; revisit only if there's a specific, valid\n# reason to grant a particular crawler access. Blank lines are deliberately\n# avoided inside this block: legacy robots.txt parsers treat a blank line as\n# the end of the User-agent record and would ignore every rule after it.\nDisallow: /bill_amendments/*/download\nDisallow: /bill_files/*/download\nDisallow: /committee_report_files/*/download\nDisallow: /initiative_files/*/download\nDisallow: /laws/session-laws/*/download\nDisallow: /summary_attachments/\nDisallow: /summary_attachment/\nDisallow: /house/calendar\nDisallow: /house/journal\nDisallow: /house/ss\nDisallow: /senate/calendar\nDisallow: /senate/journal\nDisallow: /senate/ss\nAllow: /\n\n# Point crawlers to the canonical sitemap so they can discover public URLs faster.\n#Sitemap: https://leg.colorado.gov/sitemap.xml\n"
+  },
+  "https://legislature.maine.gov": {
+   "robots_sha256": "77b8e93a1e9a3052fa00422f121a650fa2a0c378ff632da0a89dd40ea537e62a",
+   "robots": "User-agent: *\nDisallow: /bills/default_ps.asp\nDisallow: /legis/bills/default_ps.asp\nDisallow: /bills/search_ps.asp\nDisallow: /legis/bills/search_ps.asp\nDisallow: /LawMakerWeb\nDisallow: /legis/LawMakerWeb\n\n"
+  },
+  "https://mca.legmt.gov": {
+   "robots_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "robots": ""
+  },
+  "https://www.azleg.gov": {
+   "robots_sha256": "f9317ac9b6563e48e308f91ea5bd4011ed499ada1ba2896855e8203b99085c80",
+   "robots": "User-agent: archive.org_bot\r\nCrawl-delay: 120\r\nDisallow:\r\nDisallow: /FormatForPrint.asp\r\nDisallow: /aspWebCalendar/\r\nDisallow: /aspwebcalendar/\r\nDisallow: /aspwebcalendar/calendar.asp\r\nDisallow: /xml/\r\nDisallow: /aspnet_client/\r\nDisallow: /search/oop/qfullhit.asp\r\nDisallow: /search/\r\nUser-agent: *\r\nCrawl-delay: 120\r\nDisallow: /FormatDocument.asp\r\nDisallow: /FormatForPrint.asp\r\nDisallow: /ExecutiveNominationsByNominee.asp\r\nDisallow: /DocumentsForBill.asp\r\nDisallow: /aspWebCalendar/\r\nDisallow: /aspwebcalendar/\r\nDisallow: /aspwebcalendar/calendar.asp\r\nDisallow: /xml/\r\nDisallow: /aspnet_client/\r\nDisallow: /search/oop/qfullhit.asp\r\nDisallow: /search/\r\nDisallow: /Wordpress/\r\nDisallow: /WordPress/\r\nDisallow: /wordpress/\r\nsitemap: http://www.azleg.gov/robotsitemap.xml\r\nDisallow: /azlegwp/\r\n"
+  },
+  "https://www.boe.ca.gov": {
+   "robots_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "robots": ""
+  },
+  "https://www.flsenate.gov": {
+   "robots_sha256": "0133a7a99ca7a48b8c47ed6a52d2c4c549e7f61c97fd16bd950c987464068796",
+   "robots": "\ufeffUser-agent: *\r\n\r\n# Admin and internal areas\r\nDisallow: /_Admin/\r\nDisallow: /elmah.axd/\r\nDisallow: /Elmah/\r\nDisallow: /ex/\r\nDisallow: /Error/\r\nDisallow: /Webcheck\r\n\r\n# API endpoints\r\nDisallow: /api/\r\nDisallow: /API/\r\n\r\n# Email functionality\r\nDisallow: /_Email\r\nDisallow: /Senators/*/email\r\nDisallow: /Offices/email/\r\n\r\n# Tracker functionality\r\nDisallow: /Tracker/Login\r\nDisallow: /Tracker/ManageAccount/\r\nDisallow: /Tracker/Signup\r\nDisallow: /Tracker/ChangeEmail\r\nDisallow: /Tracker/ResetPassword\r\nDisallow: /Tracker/RemoveAccount\r\n\r\n# Legacy redirects\r\nDisallow: /Legislators/index.cfm\r\nDisallow: /Public/GetFile.cfm\r\nDisallow: /SenateKids/\r\nDisallow: /Mail\r\n\r\n# Mobile Site\r\nDisallow: /MobileSite/\r\n\r\n\r\n# Allow search engines to crawl main content areas\r\nAllow: /About/\r\nAllow: /Committees/\r\nAllow: /Jobs/\r\nAllow: /Laws/\r\nAllow: /Media/\r\nAllow: /Offices/\r\nAllow: /Public/\r\nAllow: /Reference/\r\nAllow: /Search/\r\nAllow: /Senators/\r\nAllow: /Session/\r\n\r\nCrawl-delay: 10"
+  },
+  "https://www.govinfo.gov": {
+   "robots_sha256": "44c5698f1245cef059b8722b6108a87a128c61dbf4c25fbe11402952b805309c",
+   "robots": "#\n# robots.txt\n#\nUser-agent: *\n# CSS, JS, Images\nAllow: /core/*.css$\nAllow: /core/*.css?\nAllow: /core/*.js$\nAllow: /core/*.js?\nAllow: /core/*.gif\nAllow: /core/*.jpg\nAllow: /core/*.jpeg\nAllow: /core/*.png\nAllow: /core/*.svg\nAllow: /profiles/*.css$\nAllow: /profiles/*.css?\nAllow: /profiles/*.js$\nAllow: /profiles/*.js?\nAllow: /profiles/*.gif\nAllow: /profiles/*.jpg\nAllow: /profiles/*.jpeg\nAllow: /profiles/*.png\nAllow: /profiles/*.svg\n# Directories\nDisallow: /core/\nDisallow: /profiles/\n# Files\nDisallow: /README.md\nDisallow: /composer/Metapackage/README.txt\nDisallow: /composer/Plugin/ProjectMessage/README.md\nDisallow: /composer/Plugin/Scaffold/README.md\nDisallow: /composer/Plugin/VendorHardening/README.txt\nDisallow: /composer/Template/README.txt\nDisallow: /modules/README.txt\nDisallow: /sites/README.txt\nDisallow: /themes/README.txt\nDisallow: /web.config\n# Paths (clean URLs)\nDisallow: /admin/\nDisallow: /comment/reply/\nDisallow: /filter/tips\nDisallow: /node/add/\nDisallow: /search/\nDisallow: /user/register\nDisallow: /user/password\nDisallow: /user/login\nDisallow: /user/logout\nDisallow: /media/oembed\nDisallow: /*/media/oembed\n# Paths (no clean URLs)\nDisallow: /index.php/admin/\nDisallow: /index.php/comment/reply/\nDisallow: /index.php/filter/tips\nDisallow: /index.php/node/add/\nDisallow: /index.php/search/\nDisallow: /index.php/user/password\nDisallow: /index.php/user/register\nDisallow: /index.php/user/login\nDisallow: /index.php/user/logout\nDisallow: /index.php/media/oembed\nDisallow: /index.php/*/media/oembed\n\nDisallow: /app/search/*\n\nSitemap: https://www.govinfo.gov/sitemap/sitemap.xml\nSitemap: https://www.govinfo.gov/sitemap/BILLS_sitemap_index.xml\nSitemap: https://www.govinfo.gov/sitemap/BUDGET_sitemap_index.xml\nSitemap: https://www.govinfo.gov/sitemap/CCAL_sitemap_index.xml\nSitemap: https://www.govinfo.gov/sitemap/CDIR_sitemap_index.xml\nSitemap: https://www.govinfo.gov/sitemap/CDOC_sitemap_index.xml\nSitemap: https://www.govinfo.gov/sitemap/CFR_sitemap_index.xml\nSitemap: https://www.govinfo.gov/sitemap/CHRG_sitemap_index.xml\nSitemap: https://www.govinfo.gov/sitemap/CMR_sitemap_index.xml\nSitemap: https://www.govinfo.gov/sitemap/COMPS_sitemap_index.xml\nSitemap: https://www.govinfo.gov/sitemap/CPRT_sitemap_index.xml\nSitemap: https://www.govinfo.gov/sitemap/CRECB_sitemap_index.xml\nSitemap: https://www.govinfo.gov/sitemap/CREC_sitemap_index.xml\nSitemap: https://www.govinfo.gov/sitemap/CRI_sitemap_index.xml\nSitemap: https://www.govinfo.gov/sitemap/CRPT_sitemap_index.xml\nSitemap: https://www.govinfo.gov/sitemap/CZIC_sitemap_index.xml\nSitemap: https://www.govinfo.gov/sitemap/DCPD_sitemap_index.xml\nSitemap: https://www.govinfo.gov/sitemap/ECONI_sitemap_index.xml\nSitemap: https://www.govinfo.gov/sitemap/ERIC_sitemap_index.xml\nSitemap: https://www.govinfo.gov/sitemap/ERP_sitemap_index.xml\nSitemap: https://www.govinfo.gov/sitemap/FR_sitemap_index.xml\nSitemap: https://www.govinfo.gov/sitemap/GAOREPORTS_sitemap_index.xml\nSitemap: https://www.govinfo.gov/sitemap/GOVMAN_sitemap_index.xml\nSitemap: https://www.govinfo.gov/sitemap/GOVPUB_sitemap_index.xml\nSitemap: https://www.govinfo.gov/sitemap/GPO_sitemap_index.xml\nSitemap: https://www.govinfo.gov/sitemap/HJOURNAL_sitemap_index.xml\nSitemap: https://www.govinfo.gov/sitemap/HMAN_sitemap_index.xml\nSitemap: https://www.govinfo.gov/sitemap/HOB_sitemap_index.xml\nSitemap: https://www.govinfo.gov/sitemap/LSA_sitemap_index.xml\nSitemap: https://www.govinfo.gov/sitemap/PAI_sitemap_index.xml\nSitemap: https://www.govinfo.gov/sitemap/PLAW_sitemap_index.xml\nSitemap: https://www.govinfo.gov/sitemap/PPP_sitemap_index.xml\nSitemap: https://www.govinfo.gov/sitemap/SERIALSET_sitemap_index.xml\nSitemap: https://www.govinfo.gov/sitemap/SMAN_sitemap_index.xml\nSitemap: https://www.govinfo.gov/sitemap/STATUTE_sitemap_index.xml\nSitemap: https://www.govinfo.gov/sitemap/USCODE_sitemap_index.xml\nSitemap: https://www.govinfo.gov/sitemap/USCOURTS_sitemap_index.xml\nSitemap: https://www.govinfo.gov/sitemap/USREPORTS_sitemap_index.xml\nSitemap: https://www.govinfo.gov/sitemap/WCPD_sitemap_index.xml\n\n# Bulkdata sitemaps\nSitemap: https://www.govinfo.gov/sitemap/bulkdata/BILLSTATUS/sitemapindex.xml\nSitemap: https://www.govinfo.gov/sitemap/bulkdata/BILLSUM/sitemapindex.xml\nSitemap: https://www.govinfo.gov/sitemap/bulkdata/BILLS/sitemapindex.xml\nSitemap: https://www.govinfo.gov/sitemap/bulkdata/CBD/sitemapindex.xml\nSitemap: https://www.govinfo.gov/sitemap/bulkdata/CFR/sitemapindex.xml\nSitemap: https://www.govinfo.gov/sitemap/bulkdata/ECFR/sitemapindex.xml\nSitemap: https://www.govinfo.gov/sitemap/bulkdata/FR/sitemapindex.xml\nSitemap: https://www.govinfo.gov/sitemap/bulkdata/GOVMAN/sitemapindex.xml\nSitemap: https://www.govinfo.gov/sitemap/bulkdata/HMAN/sitemapindex.xml\nSitemap: https://www.govinfo.gov/sitemap/bulkdata/PAI/sitemapindex.xml\nSitemap: https://www.govinfo.gov/sitemap/bulkdata/PPP/sitemapindex.xml\nSitemap: https://www.govinfo.gov/sitemap/bulkdata/PLAW/sitemapindex.xml\nSitemap: https://www.govinfo.gov/sitemap/bulkdata/SCD/sitemapindex.xml\nSitemap: https://www.govinfo.gov/sitemap/bulkdata/STATUTE/sitemapindex.xml"
+  },
+  "https://www.irs.gov": {
+   "robots_sha256": "a847662017650507cb5ed22919ab668944eebb40abdd67da197a1bb3cf915b0b",
+   "robots": "#\r\n# robots.txt\r\n#\r\n# This file is to prevent the crawling and indexing of certain parts\r\n# of your site by web crawlers and spiders run by sites like Yahoo!\r\n# and Google. By telling these \"robots\" where not to go on your site,\r\n# you save bandwidth and server resources.\r\n#\r\n# This file will be ignored unless it is at the root of your host:\r\n# Used:    http://example.com/robots.txt\r\n# Ignored: http://example.com/site/robots.txt\r\n#\r\n# For more information about the robots.txt standard, see:\r\n# http://www.robotstxt.org/robotstxt.html\r\nSitemap: https://www.irs.gov/sitemap.xml\r\n\r\nUser-agent: *\r\n# CSS, JS, Images\r\nAllow: /core/*.css$\r\nAllow: /core/*.css?\r\nAllow: /core/*.js$\r\nAllow: /core/*.js?\r\nAllow: /core/*.gif\r\nAllow: /core/*.jpg\r\nAllow: /core/*.jpeg\r\nAllow: /core/*.png\r\nAllow: /core/*.svg\r\nAllow: /profiles/*.css$\r\nAllow: /profiles/*.css?\r\nAllow: /profiles/*.js$\r\nAllow: /profiles/*.js?\r\nAllow: /profiles/*.gif\r\nAllow: /profiles/*.jpg\r\nAllow: /profiles/*.jpeg\r\nAllow: /profiles/*.png\r\nAllow: /profiles/*.svg\r\n# Directories\r\nDisallow: /core/\r\nDisallow: /profiles/\r\n# Files\r\nDisallow: /README.txt\r\nDisallow: /web.config\r\n# Paths (clean URLs)\r\nDisallow: /admin/\r\nDisallow: /comment/reply/\r\nDisallow: /filter/tips\r\nDisallow: /node/add/\r\nDisallow: /search/\r\nDisallow: /*search=*\r\nDisallow: /user/register/\r\nDisallow: /user/password/\r\nDisallow: /user/login/\r\nDisallow: /user/logout/\r\nDisallow: /zh-hans/node/\r\nDisallow: /zh-hant/node/\r\nDisallow: /es/node/\r\nDisallow: /vi/node/\r\nDisallow: /ht/node/\r\nDisallow: /ru/node/\r\nDisallow: /ko/node/\r\nDisallow: /site-index-search\r\nDisallow: /*/site-index-search\r\nDisallow: /omnibar-search-results-json-v2\r\nDisallow: /*/omnibar-search-results-json-v2\r\nDisallow: /forms-pubs-search\r\nDisallow: /*/forms-pubs-search\r\nDisallow: /ita-index-search\r\nDisallow: /*/ita-index-search\r\nDisallow: /newsroom-index-search\r\nDisallow: /*/newsroom-index-search\r\nDisallow: /notices-index-search\r\nDisallow: /*/notices-index-search\r\nDisallow: /faq-index-search\r\nDisallow: /*/faq-index-search\r\nDisallow: /statistics-index-search\r\nDisallow: /*/statistics-index-search\r\nDisallow: /forms-pubs-accessible-search\r\nDisallow: /*/forms-pubs-accessible-search\r\nDisallow: /efile-index-taxpros-search\r\nDisallow: /*/efile-index-taxpros-search\r\nDisallow: /forms-pubs-prior-search\r\nDisallow: /*/forms-pubs-prior-search\r\nDisallow: /tax-pros-index-search\r\nDisallow: /*/tax-pros-index-search\r\nDisallow: /newsroom-index-search\r\nDisallow: /*/newsroom-index-search\r\nDisallow: /forms-pubs-all-search\r\nDisallow: /*/forms-pubs-all-search\r\nDisallow: /efile-index-taxpayer-search\r\nDisallow: /*/efile-index-taxpayer-search\r\nDisallow: /charities-non-profits/tax-exempt-organization-search\r\nDisallow: /*/charities-non-profits/tax-exempt-organization-search\r\nDisallow: /*/downloads/\r\nDisallow: /*/written-determinations\r\nDisallow: /*/applicable-federal-rates\r\nDisallow: /*/actions-on-decisions\r\nDisallow: /*/information-letters\r\nDisallow: /*/chief-counsel-notices\r\nDisallow: /*/draft-tax-forms\r\nDisallow: /*/forms-instructions-and-publications\r\nDisallow: /*/prior-year-forms-and-instructions\r\nDisallow: /*/internal-revenue-bulletins\r\nDisallow: /*/instructions-and-publications-xml-source-files\r\n# Paths (no clean URLs)\r\nDisallow: /index.php/zh-hans/node/\r\nDisallow: /index.php/zh-hant/node/\r\nDisallow: /index.php/es/node/\r\nDisallow: /index.php/vi/node/\r\nDisallow: /index.php/ht/node/\r\nDisallow: /index.php/ru/node/\r\nDisallow: /index.php/ko/node/\r\nDisallow: /index.php/admin/\r\nDisallow: /index.php/comment/reply/\r\nDisallow: /index.php/filter/tips\r\nDisallow: /index.php/node/add/\r\nDisallow: /index.php/search/\r\nDisallow: /index.php/user/password/\r\nDisallow: /index.php/user/register/\r\nDisallow: /index.php/user/login/\r\nDisallow: /index.php/user/logout/\r\nDisallow: /filing/free-file-fillable-forms/free-file-fillable-forms-support\r\nDisallow: /filing/free-file-fillable-forms/free-file-fillable-forms-support-2"
+  },
+  "https://www.kslegislature.gov": {
+   "robots_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "robots": ""
+  },
+  "https://www.leg.state.fl.us": {
+   "robots_sha256": "3b05c51a4308d53e9960e87d40cfbffe1d3ca3a466414f4ca2bf64ccfcfb39b1",
+   "robots": "# robots.txt for Online Sunshine\r\nUser-agent: Drifter\r\nDisallow: /\r\nUser-agent: *\r\nDisallow: /employees/\r\nUser-agent: SemrushBot\r\nDisallow: /"
+  },
+  "https://www.oregonlegislature.gov": {
+   "robots_sha256": "f64530030f4ebe29055fa82ebea52edab6b4c223b1325f0ea5308b170f075658",
+   "robots": "User-agent: *\r\n\r\nDisallow: /_layouts/\r\nDisallow: /_vti_bin/\r\nDisallow: /_catalogs/\r\n\r\n\n\nSitemap: https://www.oregonlegislature.gov:443/sitemap.xml\n"
+  },
+  "https://www.pa.gov": {
+   "robots_sha256": "6fe25adb562f53ebcd2d74445c21ea46fd8c895c812f20594b9223183a8a7174",
+   "robots": "#****************************************************************************\r\n# robots.txt\r\n#     : Robots, spiders, and search engines use this file to detmine which \r\n#       content they should *not* crawl while indexing your website.\r\n#     : This system is called \"The Robots Exclusion Standard.\"\r\n#     : It is strongly encouraged to use a robots.txt validator to check\r\n#       for valid syntax before any robots read it!\r\n#\r\n# Examples:\r\n#\r\n# Instruct all robots to stay out of the admin area.\r\n#     : User-agent: *\r\n#     : Disallow:   /admin/\r\n#\r\n# Restrict Google and MSN from indexing your images.\r\n#     : User-agent: Googlebot\r\n#     : Disallow:   /images/\r\n#     : User-agent: MSNBot\r\n#     : Disallow:   /images/\r\n#****************************************************************************\r\n\r\nUser-agent: *\r\nDisallow: /form/ksca-form/ksca.html\r\nDisallow: /content/dam/copapwp-pagov/en/dos/resources/voting-and-elections/directives-and-guidance/archived/\r\nDisallow: /content/dam/copapwp-pagov/en/dos/resources/voting-and-elections/voting-and-election-statistics/\r\n\r\nSitemap: https://www.pa.gov/en.sitemap.xml\r\nSitemap: https://www.pa.gov/content/dam/copapwp-pagov/en/seo/sitemap_images.xml"
+  },
+  "https://www.palegis.us": {
+   "robots_sha256": "7428b8dee10f5bd4168c00fd6b2537a5e8a8776e9474fcb407dc706eeed3e4ce",
+   "robots": "#Userway ADA Scanner\r\nUser-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_3) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/80.0.3987.132 Safari/537.36 UserWay/Scanner\r\nAllow: /legislation/bills/2023/*\r\nDisallow: /cfdocs/\r\nDisallow: /cfdocs/*.*\r\nDisallow: /legislation/bills/*\r\n\r\n"
+  },
+  "https://www.ura.org": {
+   "robots_sha256": "3e4648c59ecc56c6a718b9e24aa09261d36bb0b7ddad8d24fe26ff3297da4b6c",
+   "robots": "# See http://www.robotstxt.org/robotstxt.html for documentation on how to use the robots.txt file\n#\n# To ban all spiders from the entire site uncomment the next two lines:\n# User-agent: *\n# Disallow: /\n\n# Sitemap: http://website.com/sitemap.xml"
+  },
+  "https://www.wyoleg.gov": {
+   "robots_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "robots": ""
+  },
+  "https://wyoleg.gov": {
+   "robots_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "robots": ""
+  }
+ }
+}

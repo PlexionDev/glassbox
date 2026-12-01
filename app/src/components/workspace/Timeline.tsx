@@ -134,7 +134,7 @@ export function Timeline({ history, forecast, w, from, to, onZoom, policyLabel, 
             <strong>{fy[0]} to {fy[fy.length - 1]}, five-year totals</strong>
             <small>{economyNote ?? "Year by year: the runs report five-year totals only here."}</small>
             {!cur && <span>If nothing changes: {five ? `${formatCount(five[1])} (80% range ${formatCount(five[0])} to ${formatCount(five[2])})` : "no figure in the runs"}</span>}
-            {policyLabel && <span>Added under {policyLabel}: {unsure ? `${UNCERTAIN_REACH} (a question for counsel)` : forecast?.reached === false ? "0 (not reached)" : added ? `${formatCount(added[1])} (${formatCount(added[0])} to ${formatCount(added[2])})` : "no figure in the runs"}</span>}
+            {policyLabel && <span>Added under {policyLabel}: {forecast?.notAvailable ? forecast.notAvailable : unsure ? `${UNCERTAIN_REACH} (a question for counsel)` : forecast?.reached === false ? "0 (not reached)" : added ? `${formatCount(added[1])} (${formatCount(added[0])} to ${formatCount(added[2])})` : "no figure in the runs"}</span>}
           </div>
         );
       })()}
@@ -162,7 +162,7 @@ export function Timeline({ history, forecast, w, from, to, onZoom, policyLabel, 
             <small>{citeSource(w, forecast!.addedByYear)}/{fi}. Ranges from the simulated futures, draw by draw; medians do not add.</small>
           </>}
           {fi >= 0 && policyLabel && unsure && <span>{policyLabel}: {UNCERTAIN_REACH}. Glassbox reads the bill as not reaching {uncertainWhere ?? "this place"}; whether it does is a question for counsel.</span>}
-          {fi >= 0 && policyLabel && !unsure && forecast?.reached === false && <span>{policyLabel} does not reach this district: 0 added homes.</span>}
+          {fi >= 0 && policyLabel && !unsure && !forecast?.notAvailable && forecast?.reached === false && <span>{policyLabel} does not reach this district: 0 added homes.</span>}
           {fi >= 0 && !cur && <span>Year by year: the runs report five-year totals only here.</span>}
         </div>
       )}

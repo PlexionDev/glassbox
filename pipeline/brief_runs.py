@@ -40,8 +40,10 @@ PIN_DRAWS = 1000
 # Lever flags for the Pennsylvania lever run: one variant per P1 lever (each a what-if outside its own state, except the
 # federal chassis rule). The pa_sb1346 clock runs inside the SB 1346 bill run (it needs that bill's exclusions).
 LEVER_FLAGS = {
-    "commercial_by_right_scenario": ("--commercial-by-right", "tx", "assumptions/levers/commercial_by_right.yaml"),
-    "lot_size_cap_scenario": ("--lot-size-cap", "tx_sb15", "assumptions/levers/lot_size_caps.yaml"),
+    # D-444: the Texas variants are withdrawn (their texts came from pages the access gate refuses); Florida's Live Local
+    # and Kansas SB 418 stand in until the briefs are regenerated
+    "commercial_by_right_scenario": ("--commercial-by-right", "fl", "assumptions/levers/commercial_by_right.yaml"),
+    "lot_size_cap_scenario": ("--lot-size-cap", "ks_sb418", "assumptions/levers/lot_size_caps.yaml"),
     "approval_clock_scenario": ("--approval-clock", "wy_hb2", "assumptions/levers/approval_clocks.yaml"),
     "single_stair_scenario": ("--single-stair", "mt_sb213", "assumptions/levers/single_stair.yaml"),
     "manufactured_housing_scenario": ("--manufactured", "road301", "assumptions/levers/manufactured_housing.yaml"),

@@ -377,7 +377,9 @@ NUMBERS_SHA_C66453E4 = {  # D-406: re-pinned with OLD_NUMBERS_SHA at the freeze-
     # D-402 (after D-396): Pennsylvania gains the district blocks and the documented-fee scenario (every earlier number
     # unchanged, checked against the committed file before the rebuild: was 5050ec33...); Kansas gains its published
     # sales and income tax rates (item 15: was d12dbd82...)
-    "42": "3f95f89afe5c218df555dba94a97a4d64282dbccb3b15fb160e28294d160c008",  # district blocks in their own files (validation/fiscal/districts_42)
+    # D-444: transit homes split by station-area homes; Pennsylvania's district files and the parts identity gap moved
+    # (statewide figures unchanged; was 3f95f89a..., district blocks in their own files, validation/fiscal/districts_42)
+    "42": "2ca4538801bf4b06f4fa8955bd9e82c92f4378bb570e3ec096c47863c065e8fe",
     "18": "7b93b11fb51744b6be9d4b059e6343d9530b52b00095e66a3590bd085a896e9f",
     "20": "d414adb151c257b7dd8fe4a18acc75d2a96dd7c4200baefb4869c2fc1fa567ea",  # D-417: county sales tax from Publication KS-1700 (was 8c1d9c85..., Kansas income tax by both brackets after D-402)
 }

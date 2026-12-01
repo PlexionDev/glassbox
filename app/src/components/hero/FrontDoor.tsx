@@ -670,6 +670,7 @@ export function FrontDoor() {
           <p className="hero-flat-note" role="status">{flat}</p>
           <div className="hero-flat-cards">
             {card}
+            {choice?.not_available && <p className="hero-flat-note" role="status" data-not-available="figure">{choiceName(choice)}: {choice.not_available}</p>}
             <HeroPanel answer={answer} shown={!!answer} onHow={() => setHow(true)} onFind={null} findLabel="" ctx={ctx} coverage={coverageLine(scorecard)} />
           </div>
           <div className="hero-flat-map">
@@ -690,6 +691,7 @@ export function FrontDoor() {
           )}
           {card}
           <div className="hero-status" data-shown={!!status} aria-live="polite">{status ?? ""}</div>
+          {choice?.not_available && <p className="hero-flat-note" role="status" data-not-available="figure">{choiceName(choice)}: {choice.not_available}</p>}
           <HeroPanel answer={answer} shown={panelShown} onHow={() => setHow(true)} onFind={drawable ? () => setFind(true) : null} findLabel={`Find a ${levelLabel.one}`} ctx={ctx} coverage={coverageLine(scorecard)} />
           {sel !== "US" && (choice || levels.length > 0) && <div className="hero-dock">
             {picked && choice && pickedName && (

@@ -81,10 +81,18 @@ export interface OwnResult {
 const five = (b: LeverBlock): Q | null => (b.state.added_five_year.typical?.q as Q | undefined) ?? null;
 export function fromBlock(b: LeverBlock, geo: Geo, areaName: string): AreaFigure | null {
   const st = five(b);
+  if (b.not_available) return null; // Paul (2026-11-30): no figure (rail stop data missing); ownResult gives the reason
+  if (b.area_not_available && geo.kind !== "state" && geo.id && (geo.kind === "county" ? b.counties[geo.id] === null : b.districts[geo.kind]?.[geo.id]?.added === null)) return null;
   if (geo.kind === "county" && geo.id && b.counties[geo.id]) return { q: b.counties[geo.id]!.q as Q, level: "county", fallback: false, note: null };
-  if ((geo.kind === "house" || geo.kind === "senate") && geo.id && b.districts[geo.kind]?.[geo.id]) return { q: b.districts[geo.kind][geo.id]!.added.q as Q, level: geo.kind, fallback: false, note: null };
+  if ((geo.kind === "house" || geo.kind === "senate") && geo.id && b.districts[geo.kind]?.[geo.id]?.added) return { q: b.districts[geo.kind][geo.id]!.added!.q as Q, level: geo.kind, fallback: false, note: null };
   if (!st) return null;
   return { q: st, level: "state", fallback: geo.kind !== "state", note: geo.kind !== "state" ? `No figure is stored for ${areaName} under these settings; shown: the whole state.` : null };
+}
+/** Paul (2026-11-30): why a block has no figure for the area (rail stop data missing), or null. */
+export function blockReason(b: LeverBlock, geo: Geo): string | null {
+  if (b.not_available) return b.not_available;
+  if (!b.area_not_available || geo.kind === "state" || !geo.id) return null;
+  return (geo.kind === "county" ? b.counties[geo.id] === null : b.districts[geo.kind]?.[geo.id]?.added === null) ? b.area_not_available : null;
 }
 function fromEstimate(e: { state: Q; counties: Record<string, Q>; districts: Record<"house" | "senate", Record<string, Q>> }, geo: Geo, areaName: string): AreaFigure {
   if (geo.kind === "county" && geo.id && e.counties[geo.id]) return { q: e.counties[geo.id]!, level: "county", fallback: false, note: null };
@@ -111,9 +119,9 @@ export function ownResult(f: LeversFile, s: OwnState, geo: Geo, areaName: string
   const r = resolveLevers(f, b.policy, s.user);
   if (r.kind === "official") {
     const o = officialBlock(f, b.policy);
-    return { kind: "official", label: OFFICIAL_LABEL, how: "No lever is changed yet: this is the stored run at the starting settings. Change a lever to build your own scenario.", figure: o ? fromBlock(o.block, geo, areaName) : null, lines: [], run: o?.run ?? null, reason: null };
+    return { kind: "official", label: OFFICIAL_LABEL, how: "No lever is changed yet: this is the stored run at the starting settings. Change a lever to build your own scenario.", figure: o ? fromBlock(o.block, geo, areaName) : null, lines: [], run: o?.run ?? null, reason: o ? blockReason(o.block, geo) : null };
   }
-  if (r.kind === "exact") return { kind: "exact", label: OWN_LABEL, how: "A stored full model run at exactly your settings (an untested combination, so no confidence grade is given).", figure: fromBlock(r.block, geo, areaName), lines: [], run: r.run, reason: null };
+  if (r.kind === "exact") return { kind: "exact", label: OWN_LABEL, how: "A stored full model run at exactly your settings (an untested combination, so no confidence grade is given).", figure: fromBlock(r.block, geo, areaName), lines: [], run: r.run, reason: blockReason(r.block, geo) };
   if (r.kind === "approximate") return { kind: "approximate", label: `${OWN_LABEL} (approximate)`, how: "Between two stored full runs: a straight line between them, labelled approximate, with its error measured on runs left out of the grid.", figure: fromEstimate(r.estimate, geo, areaName), lines: [], run: null, reason: null };
   return { kind: "none", label: OWN_LABEL, how: "Outside the stored grid: no figure is shown.", figure: null, lines: [], run: null, reason: r.reason };
 }

@@ -276,7 +276,7 @@ const opt = JSON.parse(process.env.GB_TOD || "{}");
 const radius = opt.radius ?? val("assumptions/benchmarks.yaml", "tod_radius_miles"), maxDensity = val("assumptions/scenarios.yaml", "tod_exclude_tract_density_from");
 const tracts = (await read("tract_housing", ["tract", "geoid", "state_fips", "lat", "lon", "land_sqmi", "housing_units"])).filter((t) => t.state_fips === "42")
   .map((t) => ({ tract: t.tract, geoid: t.geoid, lat: t.lat, lon: t.lon, landSqmi: t.land_sqmi, housingUnits: t.housing_units ?? 0 }));
-const rail = (await read("rail_stops", ["lat", "lon", "street_running"])).filter((s) => !s.street_running);
+const rail = process.env.GB_NO_RAIL ? [] : (await read("rail_stops", ["lat", "lon", "street_running"])).filter((s) => !s.street_running);  // D-444: rail layer withdrawn
 const bus = opt.bus === null ? [] : (await read(opt.bus ?? "frequent_bus_stops", ["lat", "lon"])).map((b) => ({ lat: b.lat, lon: b.lon }));
 // the run's call, by county (the check) and with each tract as its own unit (the shares)
 const byCounty = stationAreas(tracts, rail, radius, maxDensity, bus);
@@ -434,6 +434,11 @@ class Base:
 
     # hazards ------------------------------------------------------------------
     def _flood(self) -> None:
+        from pipeline.withdrawn_inputs import withdrawn_tables
+        if "hazard_flood_county" in withdrawn_tables():  # D-444: flood map withdrawn; flood shares 0, step q4 removes nothing
+            self.flood = {c: {"share": 0.0, "map_coverage": 0.0, "basis": "flood map withdrawn (D-444): its source is refused by the access gate; no flood land counted (assumed)"}
+                          for c in self.block_table["county"].unique().to_list()}
+            return
         fl = {r["geoid"]: r for r in pl.read_parquet(FLOOD).filter(pl.col("geoid").str.starts_with("42")).iter_rows(named=True)}
         land = self.block_table.group_by("county").agg((pl.col("aland_m2") / (M_PER_DEG * M_PER_DEG * (pl.col("lat") * math.pi / 180).cos())).sum().alias("sqdeg"))
         self.flood = {}
@@ -467,12 +472,14 @@ class Base:
             ts = getattr(self, "tod_setting", None)  # D-414: a lever run's radius and stops; None: the benchmark's
             cache = OUT_DIR / ("tod_shares.json" if ts is None else f"tod_shares_{ts['radius']}_{ts['bus']}.json")
             bus = "frequent_bus_stops" if ts is None else ts["bus"]
-            key = {"script": hashlib.sha256(NODE_TOD.encode()).hexdigest(), **({} if ts is None else {"setting": ts}), **{f: sha(ROOT / f) for f in ("data/processed/tract_housing.parquet", "data/processed/rail_stops.parquet",
+            from pipeline.withdrawn_inputs import withdrawn_tables
+            no_rail = "rail_stops" in withdrawn_tables()  # D-444: the national rail stop layer withdrawn (bus stops only)
+            key = {"script": hashlib.sha256(NODE_TOD.encode()).hexdigest(), **({} if ts is None else {"setting": ts}), **({"no_rail": True} if no_rail else {}), **{f: sha(ROOT / f) for f in ("data/processed/tract_housing.parquet", "data/processed/rail_stops.parquet",
                    *([f"data/processed/{bus}.parquet"] if bus else []), "assumptions/benchmarks.yaml", "assumptions/scenarios.yaml", "model/src/tod.ts")}}
             if cache.exists() and json.loads(cache.read_text()).get("key") == key:
                 self._tod = json.loads(cache.read_text())["value"]
             else:
-                env = dict(os.environ, **({} if ts is None else {"GB_TOD": json.dumps(ts)}))
+                env = dict(os.environ, **({} if ts is None else {"GB_TOD": json.dumps(ts)}), **({"GB_NO_RAIL": "1"} if no_rail else {}))
                 res = subprocess.run(["node", "--input-type=module", "-e", NODE_TOD], capture_output=True, text=True, cwd=ROOT, check=True, env=env)
                 self._tod = json.loads(res.stdout)
                 cache.write_text(json.dumps({"key": key, "value": self._tod}))
@@ -1159,6 +1166,10 @@ def write_bundle(base: Base, run: dict, alt: dict, levers: list | None = None, o
             uncertain = any("question_for_counsel" in rm[part[g]["muni"]][bill] and rm[part[g]["muni"]][bill]["run"] != rm[part[g]["muni"]][bill]["alternative"] for g in ids)
         status = "uncertain" if uncertain else ("not_reached" if not reached_run else ("reached" if len(reached_run) == len(ids) else "partly_reached"))
         out: dict = {"reach": status}
+        if bill == "tod" and not reached_run:
+            from pipeline.withdrawn_inputs import RAIL_NOT_AVAILABLE, rail_missing
+            if rail_missing():  # Paul (2026-11-30): no station area while rail stops are missing: no figure, never 0
+                out["not_available"] = RAIL_NOT_AVAILABLE
         if reached_run and bill == "middle":
             out["homes_per_lot"] = {"min": 2, "max": B.lever_homes.get("middle", MIDDLE_MAX_UNITS)}
         elif reached_run and bill != "tod":  # TOD names no homes per lot (homes that fit at 4 stories, no unit cap)

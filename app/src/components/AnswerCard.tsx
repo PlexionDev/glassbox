@@ -67,6 +67,14 @@ export function AnswerCard({ answers, choice, economy, onShowMath }: { answers: 
   const parts = answerParts(answers, choice, economy);
   const run = answers.runs[choice.run]!;
   if (!parts) return <p className="notice">No result for {choice.label} under this economy in the run.</p>;
+  // Paul (2026-11-30): no figure, only the reason and the plain limits (no range, odds, median or 0).
+  if (choice.not_available) return (
+    <section className="answer" aria-labelledby="answer-title">
+      <h2 id="answer-title">{answers.state}: {choice.label}</h2>
+      <p className="answer-sentence" data-not-available="figure">{choice.not_available}</p>
+      {choice.limits.map((l, i) => <p key={i} className="answer-line">{plainCodes(l)}</p>)}
+    </section>
+  );
   const r = choice.conditions[economy]!;
   const mh = answers.context.manufactured_placed_five_year;
   const why = whyLine(choice);

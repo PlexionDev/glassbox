@@ -34,6 +34,8 @@ export interface FiscalBundle {
   _bundle: { about: string; decision: string; source: { path: string; sha256: string }; dropped: string[] };
   state_fips: string; state_name: string; what: string; decision: string; default_reading: string; built_by: string; draws: number; seed: number;
   cautions: string[]; not_available: string[]; formulas: Record<string, string>; parameters: FiscalParam[];
+  /** Paul (2026-11-30): benchmarks the run carries with no figure (rail stop data missing), and why; no fiscal figures. */
+  scenarios_not_available?: Record<string, string>;
   kinds: Record<string, string>; levels: Record<string, string>;
   closure: { what: string; method: string; tolerance_all_revenue_form: number; levels: Record<string, { gap_over_all_revenue: Record<string, number | boolean>; gap_over_property_tax: Record<string, number | string> }> };
   scenarios: Record<string, { key: string; label: string; homes_source: Record<string, string>; home_mix?: { rule?: string; statewide?: Record<string, number> }; state: Record<string, unknown>; counties: Record<string, Record<string, unknown>> }>;
@@ -188,7 +190,9 @@ export const districtFile = (abbr: string, key: string) => `app/public/bundles/$
 export function fiscalView(b: FiscalBundle | null, policy: string, geo: { kind: string; id: string | null }, stateName: string, areaName?: string, districts?: unknown): FiscalPick {
   if (!b) return { ok: false, why: `not worked out for ${stateName}: no public budget inputs are built for it` };
   const pick = scenarioFor(b, policy);
-  if (!pick) return { ok: false, why: unavailableWhy(policy) };
+  // Paul (2026-11-30): a benchmark the run publishes with no figure (rail stop data missing): its reason, never a 0
+  const naWhy = Object.entries(b.scenarios_not_available ?? {}).find(([k]) => k === ({ tod: "tod_benchmark" } as Record<string, string>)[policy] || k === policy)?.[1];
+  if (!pick) return { ok: false, why: naWhy ?? unavailableWhy(policy) };
   const s = b.scenarios[pick.key]!;
   const sp = `/scenarios/${esc(pick.key)}`;
   // D-402: a House or Senate district reads its own block, built draw by draw from the run's district parts

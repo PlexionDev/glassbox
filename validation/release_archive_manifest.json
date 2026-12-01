@@ -156,6 +156,7 @@
     "partc_parcels_ny": {"shards":["release_archive/partc_parcels_ny.json"],"releases":76,"files":76,"stored_bytes":1081958415,"undated":0,"first":"2026-10-26","last":"2026-10-26"},
     "partc_parcels_wi": {"shards":["release_archive/partc_parcels_wi.json"],"releases":2120,"files":2120,"stored_bytes":611121418,"undated":0,"first":"2026-10-26","last":"2026-10-26"},
     "pipeline.retrocast": {"shards":["release_archive/pipeline.retrocast.json"],"releases":10,"files":10,"stored_bytes":9403719,"undated":0,"first":"2026-10-22","last":"2026-10-22"},
+    "pipeline.source_access": {"shards":["release_archive/pipeline.source_access.json"],"releases":1,"files":1,"stored_bytes":89341,"undated":0,"first":"2026-11-30","last":"2026-11-30"},
     "pl2010_tx": {"shards":["release_archive/pl2010_tx.json"],"releases":1,"files":1,"stored_bytes":77616647,"undated":0,"first":"2026-10-16","last":"2026-10-16"},
     "pnnl_climate_zones_county": {"shards":["release_archive/pnnl_climate_zones_county.json"],"releases":1,"files":1,"stored_bytes":5202581,"undated":0,"first":"2026-10-15","last":"2026-10-15"},
     "ri_leg": {"shards":["release_archive/ri_leg.json"],"releases":59,"files":59,"stored_bytes":388650,"undated":0,"first":"2026-10-18","last":"2026-10-18"},
