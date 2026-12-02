@@ -345,8 +345,10 @@ def _numbers_sha(out: dict) -> str:
 OLD_NUMBERS_SHA = {  # D-406 (freeze-5 regeneration): re-pinned; the budgets read the regenerated runs (HB 2185 on its 602(d)
     # reading and Westmoreland's flood share in Pennsylvania; Indiana and Kansas now read the run their answer bundles show,
     # where freeze-3.3's budget inputs still held the freeze-3 run's scenario figures). Was 9e5ac7f3..., a49feab2..., 77e930d8...
-    "42": "127de54e9e1ff9248e3fa7cae5ebb23c8b3fb1ba0a95d2a41de9d8c88ee393e9",
-    "18": "677939f5413f3fb0bbc1a87e2d356bb11be7615f31fc4b93548cfc432bd4db81",
+    # D-447: rail stops from the NTD Facility Inventory; only the transit scenario's values move in Pennsylvania and Indiana
+    # (checked value by value against the committed files; was 127de54e..., 677939f5...)
+    "42": "8ac8e76294df7994499e979db8684a337be3d70a23afe0638acf2870e26e3951",
+    "18": "1f8a188f7c06f8a37afa30a7310548401e3688aa425e47ecbe34f403e43c5946",
     "20": "ffb6faaadea0c1630703ce1b6533c4ae8db9bbe889d544c26a05d350c1ec73a1",  # D-417: county sales tax from Publication KS-1700 (only county one-time amounts, their sums and parameter rows move; was 2c230deb...)
 }
 
@@ -379,8 +381,9 @@ NUMBERS_SHA_C66453E4 = {  # D-406: re-pinned with OLD_NUMBERS_SHA at the freeze-
     # sales and income tax rates (item 15: was d12dbd82...)
     # D-444: transit homes split by station-area homes; Pennsylvania's district files and the parts identity gap moved
     # (statewide figures unchanged; was 3f95f89a..., district blocks in their own files, validation/fiscal/districts_42)
-    "42": "2ca4538801bf4b06f4fa8955bd9e82c92f4378bb570e3ec096c47863c065e8fe",
-    "18": "7b93b11fb51744b6be9d4b059e6343d9530b52b00095e66a3590bd085a896e9f",
+    # D-447: only the transit scenario's values move in Pennsylvania and Indiana (was 2ca45388..., 7b93b11f...)
+    "42": "2885b2311986a9fce293bba95ddff21882bcf37838b1b2171387938b0f18c002",
+    "18": "fa97c9f8638ac4d372eb6d07aac442a3ad088e06e1cdaac1af8ed66a61c8106c",
     "20": "d414adb151c257b7dd8fe4a18acc75d2a96dd7c4200baefb4869c2fc1fa567ea",  # D-417: county sales tax from Publication KS-1700 (was 8c1d9c85..., Kansas income tax by both brackets after D-402)
 }
 
