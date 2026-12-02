@@ -78,7 +78,7 @@ SOURCE_CLASS: dict[str, tuple[str, str | None, str | None]] = {
     "openfema_nfip_policies": (SR, "2026-09-09", None), "treasury_fio_homeowners_zip": (SR, "2025-01-16", None), "fema_nfhl_county": (SR, "2026-10-15", None),
     "usgs_seismic_county": (SR, "2026-10-15", None), "usfs_wildfire_county": (SR, None, "2024-01-01"), "census_popproj_national": (SR, "2023-11-01", None),
     "nchs_state_life_tables": (SR, None, "2025-01-01"), "census_decennial_tenure_age": (SR, None, "2023-01-01"), "census_pl_occupancy": (SR, "2021-08-12", None),
-    "bts_ntm_rail_stops": (SR, "2026-03-09", None), "gtfs_frequent_stops": (SR, "2026-10-20", None), "census_tracts_2010": (SR, "2012-12-31", None),
+    "bts_ntm_rail_stops": (SR, "2026-03-09", None), "ntd_facility_rail_stations": (SR, "2026-02-24", None), "gtfs_frequent_stops": (SR, "2026-10-20", None), "census_tracts_2010": (SR, "2012-12-31", None),
     "census_counties_2010": (SR, "2012-12-31", None), "census_tiger_sld": (SR, None, "2026-01-01"), "census_sld_bef": (SR, "2026-08-27", None),
     "census_pl_blocks": (SR, "2021-08-12", None),
     "census_2000_national_age": (SR, "2002-12-31", None),  # SF1 2002 final national files (version string); year end, conservative
@@ -122,9 +122,18 @@ def _date_ok(s: str | None) -> bool:
     return bool(s) and bool(re.fullmatch(r"\d{4}-\d{2}-\d{2}", s))
 
 
+# D-447: sources taken out of pipeline/sources.yaml whose tables earlier as-of folders still hold (the retrocast as-of
+# rail_stops tables were cut from the National Transit Map layer); kept here as they were registered, so those cases'
+# labels do not move.
+RETIRED_SOURCES = [
+    {"id": "bts_ntm_rail_stops", "url": "https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/NTAD_National_Transit_Map_Stops/FeatureServer/0",
+     "version": "Compiled 2026-03-09 (quarterly maintenance); stop download_date recorded per row", "access_date": "2026-10-15"},
+]
+
+
 def source_inputs() -> dict[str, dict]:
     src = yaml.safe_load((ROOT / "pipeline/sources.yaml").read_text())
-    rows = src["sources"] if isinstance(src, dict) else src
+    rows = [*(src["sources"] if isinstance(src, dict) else src), *RETIRED_SOURCES]
     out = {}
     for s in rows:
         if s.get("parta_only") and s.get("disabled"):
@@ -264,6 +273,7 @@ FIX = {
     "source:hcd_apr_adu_county": "California rows only, but the ADU calibration reads them in every as-of run (cli/run.ts) and its level applies to these cases' counties; a fresh-case as-of run refuses this revised-history table (D-255)",
     "source:census_gazetteer_counties": "use the 2010 Gazetteer (census_counties_2010, released 2012), already in the repository",
     "source:bts_ntm_rail_stops": "drop stations opened after the as-of date (opening dates needed; TOD is not scored in either case)",
+    "source:ntd_facility_rail_stations": "drop stations opened after the as-of date (the inventory gives a year built or reconstructed, not an opening date; TOD is not scored in either case)",
     "source:fema_nfhl_county": "no archived as-of flood layer in the repository; hazard add-ons do not enter the scored 2-4 unit quantity's baseline",
     "source:usgs_seismic_county": "design values change rarely; an as-of ASCE 7-10 query would be needed",
     "source:pnnl_climate_zones_county": "IECC 2021 zones published 2022; use the IECC 2015 zone map for a strict build",

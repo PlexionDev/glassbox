@@ -1,0 +1,684 @@
+{
+ "schema_version": 1,
+ "state": "MS",
+ "state_name": "Mississippi",
+ "checked_utc": "2026-12-01T06:17:46Z",
+ "check_date": "2026-12-01",
+ "verdict": "read",
+ "session": {
+  "name": "2026 Regular Session",
+  "ends": null,
+  "basis": "LegiScan's status codes decide enactment, vetoes and failure."
+ },
+ "rule": {
+  "file": "bills/watch/housing_rule.yaml",
+  "sha256": "5041b5d0243071190d4dd0675b1e457c1b109d53849ed3ae199e1c73a7bd2682",
+  "relevance_sha256": "ca00db3b5186bcca546832228ba95e9776b8a08eec8cd457dc466c05a8fc84d6"
+ },
+ "access": {
+  "channel": "LegiScan API",
+  "reads": [
+   {
+    "url": "https://api.legiscan.com/?op=getMasterList&state=MS",
+    "accessed_utc": "2026-12-01T06:17:46Z",
+    "verdict": "read",
+    "bytes": 3750996,
+    "sha256": "b7bc07a9dbab6eeaf51c17173fedf7cde21722fee2f41e25d852ee3c06304061"
+   }
+  ],
+  "session": "2026 Regular Session",
+  "earlier_channels": {
+   "recorded_refusal": "TLS certificate not verifiable: www.legislature.ms.gov does not present a chain that verifies (unable to get local issuer certificate); its code is published through a private vendor's site, which is not used",
+   "reads": [],
+   "open_states": {
+    "channel": "Open States API v3",
+    "reads": [
+     {
+      "url": "https://v3.openstates.org/jurisdictions/ocd-jurisdiction/country:us/state:ms/government?include=legislative_sessions",
+      "accessed_utc": "2026-12-01T06:17:46Z",
+      "verdict": "refused or error",
+      "reason": "HTTPError: HTTP Error 429: Too Many Requests"
+     }
+    ]
+   }
+  },
+  "source": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)"
+ },
+ "bills_in_record": 3594,
+ "bills": [
+  {
+   "id": "hb89",
+   "number": "HB 89",
+   "title": "Mississippi Fair Housing Act; create.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "Did not pass",
+   "no_final_action": false,
+   "last_action": "Died In Committee",
+   "last_action_date": "2026-02-03",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/MS/bill/HB89/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "hb106",
+   "number": "HB 106",
+   "title": "Mississippi Special Needs Housing Steering Council; create.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "Did not pass",
+   "no_final_action": false,
+   "last_action": "Died In Committee",
+   "last_action_date": "2026-02-03",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/MS/bill/HB106/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb248",
+   "number": "HB 248",
+   "title": "Housing repair grant program; authorize issuance of bonds to provide funds for grants to low income individuals for home repairs.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "Did not pass",
+   "no_final_action": false,
+   "last_action": "Died In Committee",
+   "last_action_date": "2026-02-25",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/MS/bill/HB248/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb249",
+   "number": "HB 249",
+   "title": "Housing Loan Assistance Pilot Program; create and authorize issuance of bonds to provide funds for.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "Did not pass",
+   "no_final_action": false,
+   "last_action": "Died In Committee",
+   "last_action_date": "2026-02-25",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/MS/bill/HB249/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb727",
+   "number": "HB 727",
+   "title": "Land banks; authorize counties and municipalities to create to convert certain property to productive use.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "Did not pass",
+   "no_final_action": false,
+   "last_action": "Died In Committee",
+   "last_action_date": "2026-02-03",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/MS/bill/HB727/2026",
+   "text_url": null,
+   "matched": [
+    "title: land banks?"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb796",
+   "number": "HB 796",
+   "title": "Appropriation; Sharkey County for establishing a regional housing recovery strategy.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "Did not pass",
+   "no_final_action": false,
+   "last_action": "Died In Committee",
+   "last_action_date": "2026-02-25",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/MS/bill/HB796/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb823",
+   "number": "HB 823",
+   "title": "Housing of youth offenders in other states; authorize counties and municipalities to contract for under certain circumstances.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "Did not pass",
+   "no_final_action": false,
+   "last_action": "Died In Committee",
+   "last_action_date": "2026-02-03",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/MS/bill/HB823/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "hb906",
+   "number": "HB 906",
+   "title": "Bonds; authorize issuance for housing improvements at Alcorn State University.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "Did not pass",
+   "no_final_action": false,
+   "last_action": "Died In Committee",
+   "last_action_date": "2026-02-25",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/MS/bill/HB906/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb920",
+   "number": "HB 920",
+   "title": "Alcorn State University; authorize reclassification of property used as the president's dwelling to residential property.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "Did not pass",
+   "no_final_action": false,
+   "last_action": "Died In Committee",
+   "last_action_date": "2026-02-03",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/MS/bill/HB920/2026",
+   "text_url": null,
+   "matched": [
+    "title: dwellings?"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb984",
+   "number": "HB 984",
+   "title": "Notice of public hearing to change zoning regulations, restrictions and boundaries; revise time frame for.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "Did not pass",
+   "no_final_action": false,
+   "last_action": "Died In Committee",
+   "last_action_date": "2026-02-03",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/MS/bill/HB984/2026",
+   "text_url": null,
+   "matched": [
+    "title: zoning"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb1075",
+   "number": "HB 1075",
+   "title": "Housing Authorities; authorize pooling of liabilities with private developers for affordable housing.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "Did not pass",
+   "no_final_action": false,
+   "last_action": "Died On Calendar",
+   "last_action_date": "2026-03-11",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/MS/bill/HB1075/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb1091",
+   "number": "HB 1091",
+   "title": "Dwelling units, certain; require to have fuel gas sensor devices.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "Did not pass",
+   "no_final_action": false,
+   "last_action": "Died In Committee",
+   "last_action_date": "2026-02-03",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/MS/bill/HB1091/2026",
+   "text_url": null,
+   "matched": [
+    "title: dwelling units?",
+    "title: dwellings?"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb1193",
+   "number": "HB 1193",
+   "title": "Mississippi Employer-Assisted Housing Teacher Program; remove requirement that loan recipients must reside in county of employment.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "Did not pass",
+   "no_final_action": false,
+   "last_action": "Died In Committee",
+   "last_action_date": "2026-02-03",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/MS/bill/HB1193/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb1757",
+   "number": "HB 1757",
+   "title": "MS Land Bank Act; enact.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "Did not pass",
+   "no_final_action": false,
+   "last_action": "Died In Committee",
+   "last_action_date": "2026-02-03",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/MS/bill/HB1757/2026",
+   "text_url": null,
+   "matched": [
+    "title: land banks?"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb2159",
+   "number": "SB 2159",
+   "title": "General Fund; FY2027 appropriation to City of Canton for redevelopment of public housing units.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "Did not pass",
+   "no_final_action": false,
+   "last_action": "Died In Committee",
+   "last_action_date": "2026-02-25",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/MS/bill/SB2159/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb2253",
+   "number": "SB 2253",
+   "title": "Neighborhood Housing Rehabilitation Program; direct the Mississippi Home Corporation to establish using federal funds.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "Did not pass",
+   "no_final_action": false,
+   "last_action": "Died In Committee",
+   "last_action_date": "2026-02-03",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/MS/bill/SB2253/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb2257",
+   "number": "SB 2257",
+   "title": "Housing authorities; enable participation in mixed-finance projects and self-insurance pooling arrangements.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "Approved by Governor",
+   "last_action_date": "2026-03-16",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/MS/bill/SB2257/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb2421",
+   "number": "SB 2421",
+   "title": "Mississippi Fair Housing Act; enact.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "Did not pass",
+   "no_final_action": false,
+   "last_action": "Died In Committee",
+   "last_action_date": "2026-02-03",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/MS/bill/SB2421/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "sb2605",
+   "number": "SB 2605",
+   "title": "Registered sex offenders; prohibit from living in campus student housing.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "Did not pass",
+   "no_final_action": false,
+   "last_action": "Died In Committee",
+   "last_action_date": "2026-02-03",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/MS/bill/SB2605/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb2677",
+   "number": "SB 2677",
+   "title": "Mississippi Land Bank Act; local government transfer vacant and abandoned property to.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "Did not pass",
+   "no_final_action": false,
+   "last_action": "Died In Committee",
+   "last_action_date": "2026-02-03",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/MS/bill/SB2677/2026",
+   "text_url": null,
+   "matched": [
+    "title: land banks?"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb2679",
+   "number": "SB 2679",
+   "title": "Mississippi Land Bank Act; local government transfer vacant and abandoned property to.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "Did not pass",
+   "no_final_action": false,
+   "last_action": "Died In Committee",
+   "last_action_date": "2026-03-03",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/MS/bill/SB2679/2026",
+   "text_url": null,
+   "matched": [
+    "title: land banks?"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb2685",
+   "number": "SB 2685",
+   "title": "Mississippi Fair Housing Act; enact.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "Did not pass",
+   "no_final_action": false,
+   "last_action": "Died In Committee",
+   "last_action_date": "2026-02-03",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/MS/bill/SB2685/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "sb2758",
+   "number": "SB 2758",
+   "title": "MS Housing Infrastructure Support Program; create to provide grants and low-interest loans for certain public infrastructure improvements.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "Did not pass",
+   "no_final_action": false,
+   "last_action": "Died In Committee",
+   "last_action_date": "2026-02-03",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/MS/bill/SB2758/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb2853",
+   "number": "SB 2853",
+   "title": "Ad valorem tax; provide for attachment of manufactured or mobile home property when access is blocked.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "Did not pass",
+   "no_final_action": false,
+   "last_action": "Died In Committee",
+   "last_action_date": "2026-02-03",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/MS/bill/SB2853/2026",
+   "text_url": null,
+   "matched": [
+    "title: mobile homes?"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb2879",
+   "number": "SB 2879",
+   "title": "Ad valorem taxes on mobile homes; bring forward code sections related to.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "Did not pass",
+   "no_final_action": false,
+   "last_action": "Died In Committee",
+   "last_action_date": "2026-02-03",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/MS/bill/SB2879/2026",
+   "text_url": null,
+   "matched": [
+    "title: mobile homes?"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb2893",
+   "number": "SB 2893",
+   "title": "Land use/zoning changes by local governments; revise procedure and time limitations.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "Did not pass",
+   "no_final_action": false,
+   "last_action": "Died In Conference",
+   "last_action_date": "2026-03-30",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/MS/bill/SB2893/2026",
+   "text_url": null,
+   "matched": [
+    "title: zoning",
+    "title: land use"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb3033",
+   "number": "SB 3033",
+   "title": "Bonds; authorize issuance for housing improvements at Alcorn State University.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "Did not pass",
+   "no_final_action": false,
+   "last_action": "Died In Committee",
+   "last_action_date": "2026-02-25",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/MS/bill/SB3033/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb3046",
+   "number": "SB 3046",
+   "title": "Bonds; authorize to assist Canton Housing Authority in paying costs of redeveloping 100 public housing units.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "Did not pass",
+   "no_final_action": false,
+   "last_action": "Died In Committee",
+   "last_action_date": "2026-02-25",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/MS/bill/SB3046/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  }
+ ],
+ "encoded_checks": [],
+ "summary": "28 housing bills in Mississippi's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox); 4 new or changed since the last check.",
+ "last_read": "2026-12-01T06:17:46Z",
+ "rule_change": {
+  "before": 28,
+  "after": 28,
+  "terms": [
+   "security deposits?",
+   "rent stabilization"
+  ]
+ },
+ "description_check": {
+  "listed_with_description": 37,
+  "listed_title_only": 28
+ },
+ "source": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)"
+}

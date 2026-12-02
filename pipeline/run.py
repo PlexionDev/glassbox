@@ -150,6 +150,12 @@ def run(data_dir: Path, fixtures: bool, only: set[str] | None = None) -> dict:
         table.write_parquet(out, compression="snappy")
         print(f"  -> {out.relative_to(data_dir.parent) if data_dir.parent in out.parents else out}"
               f" ({table.height:,} rows)", flush=True)
+        # An adapter may write companion tables from the same files (the rail station coverage beside rail_stops).
+        extra = {}
+        for name, t in (adapter.extra_tables(raw_dir, source) if hasattr(adapter, "extra_tables") else {}).items():
+            t = drop_pii_columns(t)
+            t.write_parquet(out_dir / f"{name}.parquet", compression="snappy")
+            extra[name] = {"rows": t.height, "columns": t.columns, "output_sha256": sha256_of(out_dir / f"{name}.parquet")}
         provenance["sources"].append({
             "id": source["id"],
             "name": source["name"],
@@ -162,6 +168,7 @@ def run(data_dir: Path, fixtures: bool, only: set[str] | None = None) -> dict:
             "rows": table.height,
             "columns": table.columns,
             "output_sha256": sha256_of(out),
+            **({"extra_tables": extra} if extra else {}),
             **(adapter.provenance_extra(raw_dir) if hasattr(adapter, "provenance_extra") and not fixtures else {}),  # D-241: per-feed basis
         })
     prov_path = out_dir / "provenance.json"

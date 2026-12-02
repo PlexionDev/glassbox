@@ -3,61 +3,61 @@
  "built_with": "node app/scripts/combo-runs.ts --data-dir data/processed && node app/scripts/build-combos.ts (make bill-combos)",
  "runs": {
   "current": {
-   "run_id": "066fb9734cad",
+   "run_id": "819a7daaef01",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical",
-   "sha256": "97f8bb672ef5f491d425f6eb302ee77a75f9c34d01ad2f79ac67ebd7ee5d05a8",
+   "sha256": "bf8efb4aacdc62b8c2d2a92e0b9c85527596eb868b7ed727a38917a6572236d2",
    "lever_official_run": "official_current"
   },
   "hb2186": {
-   "run_id": "23240811e720",
+   "run_id": "805ced4a2ec1",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types",
-   "sha256": "b40399ee5c85f97e0c5ef0bba69e23bbf9928a801e96cc25a845d5e8d4e218b2",
+   "sha256": "891d0ef72b7140eaf00e739b439b7ae9a9016e7ea3e944f0757c02d0825479cf",
    "lever_official_run": "official_hb2186"
   },
   "sb1346": {
-   "run_id": "6b8c033edb6d",
+   "run_id": "81bedad6ceb5",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types",
-   "sha256": "63aca9b1b5f2eac1f0d2602978a05e47c9971aaefc07ef73af868316f9996908",
+   "sha256": "c740a2f244299198efaaeb7ed048ba4420f6ef6370be0b942dca821904b34c18",
    "lever_official_run": "official_sb1346"
   },
   "hb2185": {
-   "run_id": "adfc080e97de",
+   "run_id": "14c095a568ae",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market",
-   "sha256": "c6a339c42a2e27bca20b6fd5acd95eafc371c7c9dd7aefad2b4d60bba94c9a73",
+   "sha256": "9fb80780951c99aca73bf0cd489d31bae6916c777baec6c7efbfd66788675b18",
    "lever_official_run": "official_hb2185"
   }
  },
  "flag_off_identical": {
   "current": {
    "identical": true,
-   "run_id": "066fb9734cad",
-   "official_run_id": "066fb9734cad",
-   "sha256": "97f8bb672ef5f491d425f6eb302ee77a75f9c34d01ad2f79ac67ebd7ee5d05a8",
-   "lever_grid_sha256": "97f8bb672ef5f491d425f6eb302ee77a75f9c34d01ad2f79ac67ebd7ee5d05a8",
+   "run_id": "819a7daaef01",
+   "official_run_id": "819a7daaef01",
+   "sha256": "bf8efb4aacdc62b8c2d2a92e0b9c85527596eb868b7ed727a38917a6572236d2",
+   "lever_grid_sha256": "bf8efb4aacdc62b8c2d2a92e0b9c85527596eb868b7ed727a38917a6572236d2",
    "equals_lever_grid_file": true
   },
   "hb2186": {
    "identical": true,
-   "run_id": "23240811e720",
-   "official_run_id": "23240811e720",
-   "sha256": "b40399ee5c85f97e0c5ef0bba69e23bbf9928a801e96cc25a845d5e8d4e218b2",
-   "lever_grid_sha256": "b40399ee5c85f97e0c5ef0bba69e23bbf9928a801e96cc25a845d5e8d4e218b2",
+   "run_id": "805ced4a2ec1",
+   "official_run_id": "805ced4a2ec1",
+   "sha256": "891d0ef72b7140eaf00e739b439b7ae9a9016e7ea3e944f0757c02d0825479cf",
+   "lever_grid_sha256": "891d0ef72b7140eaf00e739b439b7ae9a9016e7ea3e944f0757c02d0825479cf",
    "equals_lever_grid_file": true
   },
   "sb1346": {
    "identical": true,
-   "run_id": "6b8c033edb6d",
-   "official_run_id": "6b8c033edb6d",
-   "sha256": "63aca9b1b5f2eac1f0d2602978a05e47c9971aaefc07ef73af868316f9996908",
-   "lever_grid_sha256": "63aca9b1b5f2eac1f0d2602978a05e47c9971aaefc07ef73af868316f9996908",
+   "run_id": "81bedad6ceb5",
+   "official_run_id": "81bedad6ceb5",
+   "sha256": "c740a2f244299198efaaeb7ed048ba4420f6ef6370be0b942dca821904b34c18",
+   "lever_grid_sha256": "c740a2f244299198efaaeb7ed048ba4420f6ef6370be0b942dca821904b34c18",
    "equals_lever_grid_file": true
   },
   "hb2185": {
    "identical": true,
-   "run_id": "adfc080e97de",
-   "official_run_id": "adfc080e97de",
-   "sha256": "c6a339c42a2e27bca20b6fd5acd95eafc371c7c9dd7aefad2b4d60bba94c9a73",
-   "lever_grid_sha256": "c6a339c42a2e27bca20b6fd5acd95eafc371c7c9dd7aefad2b4d60bba94c9a73",
+   "run_id": "14c095a568ae",
+   "official_run_id": "14c095a568ae",
+   "sha256": "9fb80780951c99aca73bf0cd489d31bae6916c777baec6c7efbfd66788675b18",
+   "lever_grid_sha256": "9fb80780951c99aca73bf0cd489d31bae6916c777baec6c7efbfd66788675b18",
    "equals_lever_grid_file": true
   }
  },
@@ -246,7 +246,7 @@
    "hb2185_middle_alone": 1.1237207365683171e-15
   }
  },
- "results_sha256": "d6ac1d5cf68457770f540ca0a75d3bdd2e8130800e4708ead0395bbac66eaca7",
+ "results_sha256": "326481d133ae8cd07089e68b25934c66c5cdfaa9dba045b1997f41afa40b9683",
  "combinations": [
   {
    "id": "hb2186+sb1346",

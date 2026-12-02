@@ -1,0 +1,408 @@
+{
+ "schema_version": 1,
+ "state": "OR",
+ "state_name": "Oregon",
+ "checked_utc": "2026-12-01T06:17:59Z",
+ "check_date": "2026-12-01",
+ "verdict": "read",
+ "session": {
+  "name": "2026 Regular Session",
+  "ends": "2026-03-08",
+  "basis": "The Oregon Legislature's own history records 'In committee upon adjournment' for bills left at the end of the 2026 session (the API's last actions are dated March 6, 2026); a chapter number is enactment and the record's veto flag a veto."
+ },
+ "rule": {
+  "file": "bills/watch/housing_rule.yaml",
+  "sha256": "5041b5d0243071190d4dd0675b1e457c1b109d53849ed3ae199e1c73a7bd2682",
+  "relevance_sha256": "ca00db3b5186bcca546832228ba95e9776b8a08eec8cd457dc466c05a8fc84d6"
+ },
+ "access": {
+  "robots": {
+   "host": "api.oregonlegislature.gov",
+   "robots_url": "https://api.oregonlegislature.gov/robots.txt",
+   "checked_utc": "2026-12-01T06:17:59Z",
+   "verdict": "robots read",
+   "root_allowed": true
+  },
+  "reads": [
+   {
+    "url": "https://api.oregonlegislature.gov/odata/odataservice.svc/Measures?$format=json&$filter=SessionKey%20eq%20%272026R1%27",
+    "accessed_utc": "2026-12-01T06:17:59Z",
+    "verdict": "read",
+    "bytes": 550444,
+    "sha256": "004751eeaa071f4bae22688ef2ccf22d1612058495a8ad9139343d85fb160eb8"
+   }
+  ]
+ },
+ "bills_in_record": 286,
+ "bills": [
+  {
+   "id": "hb4031",
+   "number": "HB 4031",
+   "title": "Relating to the siting of renewable energy facilities; and prescribing an effective date.",
+   "plain_title": "Exempts an energy facility from needing a site certificate from the Energy Facility Siting Council if the energy facility produces power from a renewable energy source, qualifies for certain federal renewable energy tax credits and is placed in service on or before December 31, 2030, or a date allowed by exception and a local land use application for the facility is submitted on or before December 31, 2028.",
+   "sponsor": "(at the request of House Interim Committee on Climate, Energy, and Environment for Representative John Lively)",
+   "chamber": "House",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "Chapter 12, (2026 Laws): Effective date June 5, 2026.",
+   "last_action_date": "2026-03-17",
+   "printers_numbers": [],
+   "official_url": "https://olis.oregonlegislature.gov/liz/2026R1/Measures/Overview/HB4031",
+   "text_url": null,
+   "matched": [
+    "title: land use"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb4035",
+   "number": "HB 4035",
+   "title": "Relating to land use; and declaring an emergency.",
+   "plain_title": "Expands eligibility for cities and Metro to amend their urban growth boundaries under a temporary program.",
+   "sponsor": "(at the request of House Interim Committee on Housing and Homelessness for Representative Pam Marsh)",
+   "chamber": "House",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "Chapter 31, (2026 Laws): Effective date March 31, 2026.",
+   "last_action_date": "2026-04-06",
+   "printers_numbers": [],
+   "official_url": "https://olis.oregonlegislature.gov/liz/2026R1/Measures/Overview/HB4035",
+   "text_url": null,
+   "matched": [
+    "title: land use"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb4036",
+   "number": "HB 4036",
+   "title": "Relating to affordable housing; and declaring an emergency.",
+   "plain_title": "Establishes the Housing Opportunity, Longevity and Durability Fund to deposit Article XI-Q bonds to be used by the Housing and Community Services Department to preserve affordable housing at risk of loss.",
+   "sponsor": "(at the request of House Interim Committee on Housing and Homelessness for Representative Pam Marsh)",
+   "chamber": "House",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "Chapter 107, (2026 Laws): Effective date April 7, 2026.",
+   "last_action_date": "2026-04-13",
+   "printers_numbers": [],
+   "official_url": "https://olis.oregonlegislature.gov/liz/2026R1/Measures/Overview/HB4036",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb4037",
+   "number": "HB 4037",
+   "title": "Relating to housing; and prescribing an effective date.",
+   "plain_title": "Adjusts certain terms of the revolving loan program for cities and counties to fund affordable housing projects.",
+   "sponsor": "(at the request of House Interim Committee on Housing and Homelessness for Representative Pam Marsh)",
+   "chamber": "House",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "Chapter 108, (2026 Laws): Effective date June 5, 2026.",
+   "last_action_date": "2026-04-13",
+   "printers_numbers": [],
+   "official_url": "https://olis.oregonlegislature.gov/liz/2026R1/Measures/Overview/HB4037",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb4082",
+   "number": "HB 4082",
+   "title": "Relating to housing for older persons; and prescribing an effective date.",
+   "plain_title": "Adds to a temporary UGB addition program an option for each city or Metro to also add to its urban growth boundary a site for manufactured dwellings, prefabricated structures or manufactured dwelling parks, or for housing that is predominantly for older persons and affordable for households with incomes not more than 120 percent of area median income.",
+   "sponsor": "(at the request of Governor Tina Kotek for Office of the Governor)",
+   "chamber": "House",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "Chapter 49, (2026 Laws): Effective date June 5, 2026.",
+   "last_action_date": "2026-04-06",
+   "printers_numbers": [],
+   "official_url": "https://olis.oregonlegislature.gov/liz/2026R1/Measures/Overview/HB4082",
+   "text_url": null,
+   "matched": [
+    "title: dwellings?",
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb4113",
+   "number": "HB 4113",
+   "title": "Relating to housing development opportunities conditioned upon land conservation.",
+   "plain_title": "Requires the Department of Land Conservation and Development to study housing development opportunities conditioned upon land conservation.",
+   "sponsor": null,
+   "chamber": "House",
+   "status": "Did not pass (in house committee)",
+   "no_final_action": false,
+   "last_action": "In committee upon adjournment.",
+   "last_action_date": "2026-03-06",
+   "printers_numbers": [],
+   "official_url": "https://olis.oregonlegislature.gov/liz/2026R1/Measures/Overview/HB4113",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb4128",
+   "number": "HB 4128",
+   "title": "Relating to sale of single-family residences.",
+   "plain_title": "Prohibits covered entities from purchasing, acquiring or offering to purchase or acquire a single-family residence unless the residence has been listed for sale to the general public for at least 90 days.",
+   "sponsor": null,
+   "chamber": "House",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "Chapter 64, (2026 Laws): Effective date January 1, 2027.",
+   "last_action_date": "2026-04-06",
+   "printers_numbers": [],
+   "official_url": "https://olis.oregonlegislature.gov/liz/2026R1/Measures/Overview/HB4128",
+   "text_url": null,
+   "matched": [
+    "title: single-family"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb4153",
+   "number": "HB 4153",
+   "title": "Relating to farm stores.",
+   "plain_title": "Allows counties to approve farm stores as nonfarm use on lands zoned for farm use.",
+   "sponsor": null,
+   "chamber": "House",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "Chapter 123, (2026 Laws): Effective date January 1, 2027.",
+   "last_action_date": "2026-04-13",
+   "printers_numbers": [],
+   "official_url": "https://olis.oregonlegislature.gov/liz/2026R1/Measures/Overview/HB4153",
+   "text_url": null,
+   "matched": [
+    "title: zoned"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb4170",
+   "number": "HB 4170",
+   "title": "Relating to housing.",
+   "plain_title": "Requires the Housing and Community Services Department to study housing.",
+   "sponsor": "(at the request of Representative Ben Bowman)",
+   "chamber": "House",
+   "status": "Did not pass (in house committee)",
+   "no_final_action": false,
+   "last_action": "In committee upon adjournment.",
+   "last_action_date": "2026-03-06",
+   "printers_numbers": [],
+   "official_url": "https://olis.oregonlegislature.gov/liz/2026R1/Measures/Overview/HB4170",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb1521",
+   "number": "SB 1521",
+   "title": "Relating to local requirements to develop affordable housing.",
+   "plain_title": "Prohibits cities and counties within the Portland MSA from enforcing requirements that developers provide affordable units in multiunit dwellings unless the city or county first calculates the developers' average expected losses due to providing affordable housing and the city or county offsets those losses.",
+   "sponsor": "(at the request of Senate Interim Committee on Housing and Development)",
+   "chamber": "Senate",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "Effective date, January 1, 2027.",
+   "last_action_date": "2026-04-06",
+   "printers_numbers": [],
+   "official_url": "https://olis.oregonlegislature.gov/liz/2026R1/Measures/Overview/SB1521",
+   "text_url": null,
+   "matched": [
+    "title: dwellings?",
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb1522",
+   "number": "SB 1522",
+   "title": "Relating to housing.",
+   "plain_title": "Requires the Housing and Community Services Department to study housing.",
+   "sponsor": "(at the request of Senate Interim Committee on Housing and Development)",
+   "chamber": "Senate",
+   "status": "Did not pass (in senate committee)",
+   "no_final_action": false,
+   "last_action": "In committee upon adjournment.",
+   "last_action_date": "2026-03-06",
+   "printers_numbers": [],
+   "official_url": "https://olis.oregonlegislature.gov/liz/2026R1/Measures/Overview/SB1522",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb1561",
+   "number": "SB 1561",
+   "title": "Relating to restoration of dwellings damaged by involuntary causes.",
+   "plain_title": "Requires local governments to approve restoration or replacement of dwellings rendered uninhabitable under an alternative process that is not a land use decision.",
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "Effective date, January 1, 2027.",
+   "last_action_date": "2026-04-06",
+   "printers_numbers": [],
+   "official_url": "https://olis.oregonlegislature.gov/liz/2026R1/Measures/Overview/SB1561",
+   "text_url": null,
+   "matched": [
+    "title: dwellings?",
+    "title: land use"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb1566",
+   "number": "SB 1566",
+   "title": "Relating to the prevailing rate of wage; prescribing an effective date.",
+   "plain_title": "Exempts certain projects for public works, primarily related to affordable housing, from the requirement to pay a prevailing rate of wage.",
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "Did not pass (in senate committee)",
+   "no_final_action": false,
+   "last_action": "In committee upon adjournment.",
+   "last_action_date": "2026-03-06",
+   "printers_numbers": [],
+   "official_url": "https://olis.oregonlegislature.gov/liz/2026R1/Measures/Overview/SB1566",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb1567",
+   "number": "SB 1567",
+   "title": "Relating to mixed income housing; and prescribing an effective date.",
+   "plain_title": "Authorizes the Housing and Community Services Department to fund mixed income housing.",
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "Effective date, June 5, 2026.",
+   "last_action_date": "2026-04-06",
+   "printers_numbers": [],
+   "official_url": "https://olis.oregonlegislature.gov/liz/2026R1/Measures/Overview/SB1567",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb1576",
+   "number": "SB 1576",
+   "title": "Relating to accessibility standards for housing; and prescribing an effective date.",
+   "plain_title": "Requires the Director of the Department of Consumer and Business Services to adopt rules to conform the state building code to accessibility requirements under the Fair Housing Act.",
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "Effective date, June 5, 2026.",
+   "last_action_date": "2026-04-06",
+   "printers_numbers": [],
+   "official_url": "https://olis.oregonlegislature.gov/liz/2026R1/Measures/Overview/SB1576",
+   "text_url": null,
+   "matched": [
+    "title: housing",
+    "title: building codes?"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb1578",
+   "number": "SB 1578",
+   "title": "Relating to rural residential development.",
+   "plain_title": "Allows counties with a population density of less than 30 people per square mile to rezone up to 50 acres to be divided and developed for residential dwellings of at least five units per acre.",
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "Did not pass (in senate committee)",
+   "no_final_action": false,
+   "last_action": "In committee upon adjournment.",
+   "last_action_date": "2026-03-06",
+   "printers_numbers": [],
+   "official_url": "https://olis.oregonlegislature.gov/liz/2026R1/Measures/Overview/SB1578",
+   "text_url": null,
+   "matched": [
+    "title: dwellings?",
+    "title: residential (?:construction|development|units?|building|zoning|parking|lots?)"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  }
+ ],
+ "encoded_checks": [],
+ "summary": "16 housing bills in Oregon's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox); 0 new or changed since the last check.",
+ "last_read": "2026-12-01T06:17:59Z",
+ "rule_change": {
+  "before": 16,
+  "after": 16,
+  "terms": [
+   "security deposits?",
+   "rent stabilization"
+  ]
+ },
+ "source": "official"
+}

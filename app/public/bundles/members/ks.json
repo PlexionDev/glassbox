@@ -1,0 +1,1164 @@
+{
+ "schema_version": 1,
+ "state": "KS",
+ "as_of": "2026-11-26",
+ "source": "Open States people repository (CC0 1.0), github.com/openstates/people",
+ "fields": "name, chamber, district; our district id where a district bundle exists; the member's page on an official site",
+ "members": [
+  {
+   "name": "Dale Helwig",
+   "chamber": "house",
+   "district": "1",
+   "district_id": "001",
+   "official_page": "https://kslegislature.gov/legislators/rep_helwig_dale_1/"
+  },
+  {
+   "name": "Ken Collins",
+   "chamber": "house",
+   "district": "2",
+   "district_id": "002",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_collins_kenneth_1/"
+  },
+  {
+   "name": "Chuck Smith",
+   "chamber": "house",
+   "district": "3",
+   "district_id": "003",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_smith_charles_1/"
+  },
+  {
+   "name": "Rick James",
+   "chamber": "house",
+   "district": "4",
+   "district_id": "004",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_james_ricky_1/"
+  },
+  {
+   "name": "Courtney Sappington",
+   "chamber": "house",
+   "district": "5",
+   "district_id": "005",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_sappington_courtney_1/"
+  },
+  {
+   "name": "Samantha Poetter Parshall",
+   "chamber": "house",
+   "district": "6",
+   "district_id": "006",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_poetter_samantha_1/"
+  },
+  {
+   "name": "Dan Goddard",
+   "chamber": "house",
+   "district": "7",
+   "district_id": "007",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_goddard_dan_1/"
+  },
+  {
+   "name": "Chris Croft",
+   "chamber": "house",
+   "district": "8",
+   "district_id": "008",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_croft_chris_1/"
+  },
+  {
+   "name": "Fred Gardner",
+   "chamber": "house",
+   "district": "9",
+   "district_id": "009",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_gardner_fred_1/"
+  },
+  {
+   "name": "Suzanne Wikle",
+   "chamber": "house",
+   "district": "10",
+   "district_id": "010",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_wikle_suzanne_1/"
+  },
+  {
+   "name": "Ron Bryce",
+   "chamber": "house",
+   "district": "11",
+   "district_id": "011",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_bryce_ron_1/"
+  },
+  {
+   "name": "Doug Blex",
+   "chamber": "house",
+   "district": "12",
+   "district_id": "012",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_blex_doug_1/"
+  },
+  {
+   "name": "Duane Droge",
+   "chamber": "house",
+   "district": "13",
+   "district_id": "013",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_droge_duane_1/"
+  },
+  {
+   "name": "Charlotte Esau",
+   "chamber": "house",
+   "district": "14",
+   "district_id": "014",
+   "official_page": "https://www.kslegislature.gov/b2025_26/legislators/rep_esau_charlotte_1/"
+  },
+  {
+   "name": "Lauren Bohi",
+   "chamber": "house",
+   "district": "15",
+   "district_id": "015",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_bohi_lauren_1/"
+  },
+  {
+   "name": "Linda Featherston",
+   "chamber": "house",
+   "district": "16",
+   "district_id": "016",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_featherston_linda_1/"
+  },
+  {
+   "name": "Jo Ella Hoye",
+   "chamber": "house",
+   "district": "17",
+   "district_id": "017",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_hoye_jo_ella_1/"
+  },
+  {
+   "name": "Cindy Neighbor",
+   "chamber": "house",
+   "district": "18",
+   "district_id": "018",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_neighbor_cindy_1/"
+  },
+  {
+   "name": "Stephanie Sawyer-Clayton",
+   "chamber": "house",
+   "district": "19",
+   "district_id": "019",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_clayton_stephanie_1/"
+  },
+  {
+   "name": "Mari-Lynn Poskin",
+   "chamber": "house",
+   "district": "20",
+   "district_id": "020",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_poskin_mari_lynn_1/"
+  },
+  {
+   "name": "Jerry Stogsdill",
+   "chamber": "house",
+   "district": "21",
+   "district_id": "021",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_stogsdill_jerry_1/"
+  },
+  {
+   "name": "Lindsay Vaughn",
+   "chamber": "house",
+   "district": "22",
+   "district_id": "022",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_vaughn_lindsay_1/"
+  },
+  {
+   "name": "Susan Ruiz",
+   "chamber": "house",
+   "district": "23",
+   "district_id": "023",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_ruiz_susan_1/"
+  },
+  {
+   "name": "Jarrod Ousley",
+   "chamber": "house",
+   "district": "24",
+   "district_id": "024",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_ousley_jarrod_1/"
+  },
+  {
+   "name": "Rui Xu",
+   "chamber": "house",
+   "district": "25",
+   "district_id": "025",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_xu_rui_1/"
+  },
+  {
+   "name": "Chip VanHouden",
+   "chamber": "house",
+   "district": "26",
+   "district_id": "026",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_vanhouden_charles_1/"
+  },
+  {
+   "name": "Sean Tarwater",
+   "chamber": "house",
+   "district": "27",
+   "district_id": "027",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_tarwater_sean_1/"
+  },
+  {
+   "name": "Carl Turner",
+   "chamber": "house",
+   "district": "28",
+   "district_id": "028",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_turner_carl_1/"
+  },
+  {
+   "name": "Heather Meyer",
+   "chamber": "house",
+   "district": "29",
+   "district_id": "029",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_meyer_heather_1/"
+  },
+  {
+   "name": "Laura Williams",
+   "chamber": "house",
+   "district": "30",
+   "district_id": "030",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_williams_laura_1/"
+  },
+  {
+   "name": "Louis Ruiz",
+   "chamber": "house",
+   "district": "31",
+   "district_id": "031",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_ruiz_louis_1/"
+  },
+  {
+   "name": "Pam Curtis",
+   "chamber": "house",
+   "district": "32",
+   "district_id": "032",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_curtis_pam_1/"
+  },
+  {
+   "name": "Carolyn Caiharr",
+   "chamber": "house",
+   "district": "33",
+   "district_id": "033",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_caiharr_carolyn_1/"
+  },
+  {
+   "name": "Val Winn",
+   "chamber": "house",
+   "district": "34",
+   "district_id": "034",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_winn_valdenia_1/"
+  },
+  {
+   "name": "Wanda Paige",
+   "chamber": "house",
+   "district": "35",
+   "district_id": "035",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_paige_wanda_1/"
+  },
+  {
+   "name": "Lynn Melton",
+   "chamber": "house",
+   "district": "36",
+   "district_id": "036",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_melton_lynn_1/"
+  },
+  {
+   "name": "Melissa Oropeza",
+   "chamber": "house",
+   "district": "37",
+   "district_id": "037",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_oropeza_melissa_1/"
+  },
+  {
+   "name": "Tim Johnson",
+   "chamber": "house",
+   "district": "38",
+   "district_id": "038",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_johnson_timothy_1/"
+  },
+  {
+   "name": "Angela Stiens",
+   "chamber": "house",
+   "district": "39",
+   "district_id": "039",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_stiens_angela_1/"
+  },
+  {
+   "name": "Dave Buehler",
+   "chamber": "house",
+   "district": "40",
+   "district_id": "040",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_buehler_david_1/"
+  },
+  {
+   "name": "Pat Proctor",
+   "chamber": "house",
+   "district": "41",
+   "district_id": "041",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_proctor_pat_1/"
+  },
+  {
+   "name": "Lance Neelly",
+   "chamber": "house",
+   "district": "42",
+   "district_id": "042",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_neelly_lance_1/"
+  },
+  {
+   "name": "Bill Sutton",
+   "chamber": "house",
+   "district": "43",
+   "district_id": "043",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_sutton_william_1/"
+  },
+  {
+   "name": "Barbara Ballard",
+   "chamber": "house",
+   "district": "44",
+   "district_id": "044",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_ballard_barbara_1/"
+  },
+  {
+   "name": "Mike Amyx",
+   "chamber": "house",
+   "district": "45",
+   "district_id": "045",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_amyx_mike_1/"
+  },
+  {
+   "name": "Brooklynne Mosley",
+   "chamber": "house",
+   "district": "46",
+   "district_id": "046",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_mosley_brooklynne_1/"
+  },
+  {
+   "name": "Ronald Ellis",
+   "chamber": "house",
+   "district": "47",
+   "district_id": "047",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_ellis_ronald_1/"
+  },
+  {
+   "name": "Dan Osman",
+   "chamber": "house",
+   "district": "48",
+   "district_id": "048",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_osman_dan_1/"
+  },
+  {
+   "name": "Nikki McDonald",
+   "chamber": "house",
+   "district": "49",
+   "district_id": "049",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_mcdonald_nikki_1/"
+  },
+  {
+   "name": "Kyle McNorton",
+   "chamber": "house",
+   "district": "50",
+   "district_id": "050",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_mcnorton_kyle_1/"
+  },
+  {
+   "name": "Megan Steele",
+   "chamber": "house",
+   "district": "51",
+   "district_id": "051",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_steele_megan_1/"
+  },
+  {
+   "name": "Jesse Borjon",
+   "chamber": "house",
+   "district": "52",
+   "district_id": "052",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_borjon_jesse_1/"
+  },
+  {
+   "name": "Kirk Haskins",
+   "chamber": "house",
+   "district": "53",
+   "district_id": "053",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_haskins_kirk_1/"
+  },
+  {
+   "name": "Ken Corbet",
+   "chamber": "house",
+   "district": "54",
+   "district_id": "054",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_corbet_ken_1/"
+  },
+  {
+   "name": "Tobias Schlingensiepen",
+   "chamber": "house",
+   "district": "55",
+   "district_id": "055",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_schlingensiepen_tobias_1/"
+  },
+  {
+   "name": "Virgil Weigel",
+   "chamber": "house",
+   "district": "56",
+   "district_id": "056",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_weigel_virgil_1/"
+  },
+  {
+   "name": "John Alcala",
+   "chamber": "house",
+   "district": "57",
+   "district_id": "057",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_alcala_john_1/"
+  },
+  {
+   "name": "Alexis Simmons",
+   "chamber": "house",
+   "district": "58",
+   "district_id": "058",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_simmons_alexis_1/"
+  },
+  {
+   "name": "Rebecca Schmoe",
+   "chamber": "house",
+   "district": "59",
+   "district_id": "059",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_schmoe_rebecca_1/"
+  },
+  {
+   "name": "Mark Schreiber",
+   "chamber": "house",
+   "district": "60",
+   "district_id": "060",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_schreiber_mark_1/"
+  },
+  {
+   "name": "Francis Awerkamp",
+   "chamber": "house",
+   "district": "61",
+   "district_id": "061",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_awerkamp_francis_1/"
+  },
+  {
+   "name": "Sean Willcott",
+   "chamber": "house",
+   "district": "62",
+   "district_id": "062",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_willcott_sean_1/"
+  },
+  {
+   "name": "Allen Reavis",
+   "chamber": "house",
+   "district": "63",
+   "district_id": "063",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_reavis_allen_1/"
+  },
+  {
+   "name": "Bill Bloom",
+   "chamber": "house",
+   "district": "64",
+   "district_id": "064",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_bloom_lewis_1/"
+  },
+  {
+   "name": "Shawn Chauncey",
+   "chamber": "house",
+   "district": "65",
+   "district_id": "065",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_chauncey_shawn_1/"
+  },
+  {
+   "name": "Sydney Carlin",
+   "chamber": "house",
+   "district": "66",
+   "district_id": "066",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_carlin_sydney_1/"
+  },
+  {
+   "name": "Angel Roeser",
+   "chamber": "house",
+   "district": "67",
+   "district_id": "067",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_roeser_angelina_1/"
+  },
+  {
+   "name": "Nate Butler",
+   "chamber": "house",
+   "district": "68",
+   "district_id": "068",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_butler_nathan_1/"
+  },
+  {
+   "name": "Clarke Sanders",
+   "chamber": "house",
+   "district": "69",
+   "district_id": "069",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_sanders_clarke_1/"
+  },
+  {
+   "name": "Greg Wilson",
+   "chamber": "house",
+   "district": "70",
+   "district_id": "070",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_wilson_greg_1/"
+  },
+  {
+   "name": "Steve Howe",
+   "chamber": "house",
+   "district": "71",
+   "district_id": "071",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_howe_steven_1/"
+  },
+  {
+   "name": "Avery Anderson",
+   "chamber": "house",
+   "district": "72",
+   "district_id": "072",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_anderson_avery_1/"
+  },
+  {
+   "name": "Rick Wilborn",
+   "chamber": "house",
+   "district": "73",
+   "district_id": "073",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_wilborn_rick_1/"
+  },
+  {
+   "name": "Mike King",
+   "chamber": "house",
+   "district": "74",
+   "district_id": "074",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_king_mike_1/"
+  },
+  {
+   "name": "Will Carpenter",
+   "chamber": "house",
+   "district": "75",
+   "district_id": "075",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_carpenter_will_1/"
+  },
+  {
+   "name": "Brad Barrett",
+   "chamber": "house",
+   "district": "76",
+   "district_id": "076",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_barrett_bradley_1/"
+  },
+  {
+   "name": "Kristey Williams",
+   "chamber": "house",
+   "district": "77",
+   "district_id": "077",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_williams_kristey_1/"
+  },
+  {
+   "name": "Robyn Essex",
+   "chamber": "house",
+   "district": "78",
+   "district_id": "078",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_essex_robyn_1/"
+  },
+  {
+   "name": "Web Roth",
+   "chamber": "house",
+   "district": "79",
+   "district_id": "079",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_roth_webster_1/"
+  },
+  {
+   "name": "Bill Rhiley",
+   "chamber": "house",
+   "district": "80",
+   "district_id": "080",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_rhiley_bill_1/"
+  },
+  {
+   "name": "Blake Carpenter",
+   "chamber": "house",
+   "district": "81",
+   "district_id": "081",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_carpenter_blake_1/"
+  },
+  {
+   "name": "Leah Howell",
+   "chamber": "house",
+   "district": "82",
+   "district_id": "082",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_howell_leah_1/"
+  },
+  {
+   "name": "Henry Helgerson",
+   "chamber": "house",
+   "district": "83",
+   "district_id": "083",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_helgerson_henry_1/"
+  },
+  {
+   "name": "Ford Carr",
+   "chamber": "house",
+   "district": "84",
+   "district_id": "084",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_carr_ford_1/"
+  },
+  {
+   "name": "Steve Brunk",
+   "chamber": "house",
+   "district": "85",
+   "district_id": "085",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_brunk_steve_1/"
+  },
+  {
+   "name": "Abi Boatman",
+   "chamber": "house",
+   "district": "86",
+   "district_id": "086",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_boatman_abi_1/"
+  },
+  {
+   "name": "Susan Estes",
+   "chamber": "house",
+   "district": "87",
+   "district_id": "087",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_estes_susan_2/"
+  },
+  {
+   "name": "Sandy Pickert",
+   "chamber": "house",
+   "district": "88",
+   "district_id": "088",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_pickert_sandy_1/"
+  },
+  {
+   "name": "K.C. Ohaebosim",
+   "chamber": "house",
+   "district": "89",
+   "district_id": "089",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_ohaebosim_kc_1/"
+  },
+  {
+   "name": "Steve Huebert",
+   "chamber": "house",
+   "district": "90",
+   "district_id": "090",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_huebert_steve_1/"
+  },
+  {
+   "name": "Emil Bergquist",
+   "chamber": "house",
+   "district": "91",
+   "district_id": "091",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_bergquist_emil_1/"
+  },
+  {
+   "name": "John Carmichael",
+   "chamber": "house",
+   "district": "92",
+   "district_id": "092",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_carmichael_john_1/"
+  },
+  {
+   "name": "Brian Bergkamp",
+   "chamber": "house",
+   "district": "93",
+   "district_id": "093",
+   "official_page": "https://kslegislature.gov/li/b2025_26/members/rep_bergkamp_brian_1/"
+  },
+  {
+   "name": "Leo Delperdang",
+   "chamber": "house",
+   "district": "94",
+   "district_id": "094",
+   "official_page": "https://kslegislature.gov/li/b2025_26/members/rep_delperdang_leo_1/"
+  },
+  {
+   "name": "Tom Sawyer",
+   "chamber": "house",
+   "district": "95",
+   "district_id": "095",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_sawyer_tom_1/"
+  },
+  {
+   "name": "Tom Kessler",
+   "chamber": "house",
+   "district": "96",
+   "district_id": "096",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_kessler_tom_1/"
+  },
+  {
+   "name": "Nick Hoheisel",
+   "chamber": "house",
+   "district": "97",
+   "district_id": "097",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_hoheisel_nick_1/"
+  },
+  {
+   "name": "Cyndi Howerton",
+   "chamber": "house",
+   "district": "98",
+   "district_id": "098",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_howerton_cyndi_1/"
+  },
+  {
+   "name": "Susan Humphries",
+   "chamber": "house",
+   "district": "99",
+   "district_id": "099",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_humphries_susan_1/"
+  },
+  {
+   "name": "Dan Hawkins",
+   "chamber": "house",
+   "district": "100",
+   "district_id": "100",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_hawkins_daniel_1/"
+  },
+  {
+   "name": "Joe Seiwert",
+   "chamber": "house",
+   "district": "101",
+   "district_id": "101",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_seiwert_joe_1/"
+  },
+  {
+   "name": "Kyler Sweely",
+   "chamber": "house",
+   "district": "102",
+   "district_id": "102",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_sweely_kyler_1/"
+  },
+  {
+   "name": "Angela Martinez",
+   "chamber": "house",
+   "district": "103",
+   "district_id": "103",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_martinez_angela_1/"
+  },
+  {
+   "name": "Paul Waggoner",
+   "chamber": "house",
+   "district": "104",
+   "district_id": "104",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_waggoner_paul_1/"
+  },
+  {
+   "name": "Jill Ward",
+   "chamber": "house",
+   "district": "105",
+   "district_id": "105",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_ward_jill_1/"
+  },
+  {
+   "name": "Lisa Moser",
+   "chamber": "house",
+   "district": "106",
+   "district_id": "106",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_moser_lisa_1/"
+  },
+  {
+   "name": "Dawn Wolf",
+   "chamber": "house",
+   "district": "107",
+   "district_id": "107",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_wolf_dawn_1/"
+  },
+  {
+   "name": "Brandon Woodard",
+   "chamber": "house",
+   "district": "108",
+   "district_id": "108",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_woodard_brandon_1/"
+  },
+  {
+   "name": "Troy Waymaster",
+   "chamber": "house",
+   "district": "109",
+   "district_id": "109",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_waymaster_troy_1/"
+  },
+  {
+   "name": "Ken Rahjes",
+   "chamber": "house",
+   "district": "110",
+   "district_id": "110",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_rahjes_ken_1/"
+  },
+  {
+   "name": "Barb Wasinger",
+   "chamber": "house",
+   "district": "111",
+   "district_id": "111",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_wasinger_barbara_1/"
+  },
+  {
+   "name": "Sherri Brantley",
+   "chamber": "house",
+   "district": "112",
+   "district_id": "112",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_brantley_sherri_1/"
+  },
+  {
+   "name": "Brett Fairchild",
+   "chamber": "house",
+   "district": "113",
+   "district_id": "113",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_fairchild_brett_1/"
+  },
+  {
+   "name": "Kevin Schwertfeger",
+   "chamber": "house",
+   "district": "114",
+   "district_id": "114",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_schwertfeger_kevin_1/"
+  },
+  {
+   "name": "Gary White",
+   "chamber": "house",
+   "district": "115",
+   "district_id": "115",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_white_gary_1/"
+  },
+  {
+   "name": "Kyle Hoffman",
+   "chamber": "house",
+   "district": "116",
+   "district_id": "116",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_hoffman_kyle_1/"
+  },
+  {
+   "name": "Adam Turk",
+   "chamber": "house",
+   "district": "117",
+   "district_id": "117",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_turk_adam_1/"
+  },
+  {
+   "name": "Jim Minnix",
+   "chamber": "house",
+   "district": "118",
+   "district_id": "118",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_minnix_jim_1/"
+  },
+  {
+   "name": "Jason Goetz",
+   "chamber": "house",
+   "district": "119",
+   "district_id": "119",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_goetz_jason_1/"
+  },
+  {
+   "name": "Adam Smith",
+   "chamber": "house",
+   "district": "120",
+   "district_id": "120",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_smith_adam_1/"
+  },
+  {
+   "name": "Mike Storm",
+   "chamber": "house",
+   "district": "121",
+   "district_id": "121",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_storm_mike_1/"
+  },
+  {
+   "name": "Lon Pishny",
+   "chamber": "house",
+   "district": "122",
+   "district_id": "122",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_pishny_lon_1/"
+  },
+  {
+   "name": "Bob Lewis",
+   "chamber": "house",
+   "district": "123",
+   "district_id": "123",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_lewis_bob_1/"
+  },
+  {
+   "name": "Marty Long",
+   "chamber": "house",
+   "district": "124",
+   "district_id": "124",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_long_martin_1/"
+  },
+  {
+   "name": "Shannon Francis",
+   "chamber": "house",
+   "district": "125",
+   "district_id": "125",
+   "official_page": "https://www.kslegislature.gov/legislators/rep_francis_shannon_1/"
+  },
+  {
+   "name": "Craig Bowser",
+   "chamber": "senate",
+   "district": "1",
+   "district_id": "001",
+   "official_page": "https://www.kslegislature.gov/li/b2025_26/members/sen_bowser_craig_1/"
+  },
+  {
+   "name": "Marci Francisco",
+   "chamber": "senate",
+   "district": "2",
+   "district_id": "002",
+   "official_page": "https://www.kslegislature.gov/li/b2025_26/members/sen_francisco_marci_1/"
+  },
+  {
+   "name": "Rick Kloos",
+   "chamber": "senate",
+   "district": "3",
+   "district_id": "003",
+   "official_page": "https://www.kslegislature.gov/li/b2025_26/members/sen_kloos_rick_1/"
+  },
+  {
+   "name": "David Haley",
+   "chamber": "senate",
+   "district": "4",
+   "district_id": "004",
+   "official_page": "https://www.kslegislature.gov/li/b2025_26/members/sen_haley_david_1/"
+  },
+  {
+   "name": "Jeff Klemp",
+   "chamber": "senate",
+   "district": "5",
+   "district_id": "005",
+   "official_page": "https://www.kslegislature.gov/li/b2025_26/members/sen_klemp_jeff_1/"
+  },
+  {
+   "name": "Pat Pettey",
+   "chamber": "senate",
+   "district": "6",
+   "district_id": "006",
+   "official_page": "https://www.kslegislature.gov/li/b2025_26/members/sen_pettey_pat_1/"
+  },
+  {
+   "name": "Ethan Corson",
+   "chamber": "senate",
+   "district": "7",
+   "district_id": "007",
+   "official_page": "https://www.kslegislature.gov/li/b2025_26/members/sen_corson_ethan_1/"
+  },
+  {
+   "name": "Cindy Holscher",
+   "chamber": "senate",
+   "district": "8",
+   "district_id": "008",
+   "official_page": "https://www.kslegislature.gov/li/b2025_26/members/sen_holscher_cindy_1/"
+  },
+  {
+   "name": "Beverly Gossage",
+   "chamber": "senate",
+   "district": "9",
+   "district_id": "009",
+   "official_page": "https://www.kslegislature.gov/li/b2025_26/members/sen_gossage_beverly_1/"
+  },
+  {
+   "name": "Mike Thompson",
+   "chamber": "senate",
+   "district": "10",
+   "district_id": "010",
+   "official_page": "https://www.kslegislature.gov/li/b2025_26/members/sen_thompson_mike_1/"
+  },
+  {
+   "name": "Kellie Warren",
+   "chamber": "senate",
+   "district": "11",
+   "district_id": "011",
+   "official_page": "https://www.kslegislature.gov/li/b2025_26/members/sen_warren_kellie_1/"
+  },
+  {
+   "name": "Caryn Tyson",
+   "chamber": "senate",
+   "district": "12",
+   "district_id": "012",
+   "official_page": "https://www.kslegislature.gov/li/b2025_26/members/sen_tyson_caryn_1/"
+  },
+  {
+   "name": "Tim Shallenburger",
+   "chamber": "senate",
+   "district": "13",
+   "district_id": "013",
+   "official_page": "https://www.kslegislature.gov/li/b2025_26/members/sen_shallenburger_tim_1/"
+  },
+  {
+   "name": "Mike Fagg",
+   "chamber": "senate",
+   "district": "14",
+   "district_id": "014",
+   "official_page": "https://www.kslegislature.gov/li/b2025_26/members/sen_fagg_michael_1/"
+  },
+  {
+   "name": "Virgil Peck",
+   "chamber": "senate",
+   "district": "15",
+   "district_id": "015",
+   "official_page": "https://www.kslegislature.gov/li/b2025_26/members/sen_peck_virgil_1/"
+  },
+  {
+   "name": "Ty Masterson",
+   "chamber": "senate",
+   "district": "16",
+   "district_id": "016",
+   "official_page": "https://www.kslegislature.gov/li/b2025_26/members/sen_masterson_ty_1/"
+  },
+  {
+   "name": "Mike Argabright",
+   "chamber": "senate",
+   "district": "17",
+   "district_id": "017",
+   "official_page": "https://www.kslegislature.gov/li/b2025_26/members/sen_argabright_mike_1/"
+  },
+  {
+   "name": "Kenny Titus",
+   "chamber": "senate",
+   "district": "18",
+   "district_id": "018",
+   "official_page": "https://www.kslegislature.gov/li/b2025_26/members/sen_titus_kenny_1/"
+  },
+  {
+   "name": "Patrick Schmidt",
+   "chamber": "senate",
+   "district": "19",
+   "district_id": "019",
+   "official_page": "https://www.kslegislature.gov/li/b2025_26/members/sen_schmidt_patrick_1/"
+  },
+  {
+   "name": "Brenda Dietrich",
+   "chamber": "senate",
+   "district": "20",
+   "district_id": "020",
+   "official_page": "https://www.kslegislature.gov/li/b2025_26/members/sen_dietrich_brenda_1/"
+  },
+  {
+   "name": "Dinah Sykes",
+   "chamber": "senate",
+   "district": "21",
+   "district_id": "021",
+   "official_page": "https://www.kslegislature.gov/li/b2025_26/members/sen_sykes_dinah_1/"
+  },
+  {
+   "name": "Brad Starnes",
+   "chamber": "senate",
+   "district": "22",
+   "district_id": "022",
+   "official_page": "https://starnes4senate.com/"
+  },
+  {
+   "name": "Adam Thomas",
+   "chamber": "senate",
+   "district": "23",
+   "district_id": "023",
+   "official_page": "https://www.kslegislature.gov/li/b2025_26/members/sen_thomas_adam_1/"
+  },
+  {
+   "name": "Scott Hill",
+   "chamber": "senate",
+   "district": "24",
+   "district_id": "024",
+   "official_page": "https://www.kslegislature.gov/li/b2025_26/members/sen_hill_scott_1/"
+  },
+  {
+   "name": "Silas Miller",
+   "chamber": "senate",
+   "district": "25",
+   "district_id": "025",
+   "official_page": "https://www.kslegislature.gov/li/b2025_26/members/rep_miller_silas_1/"
+  },
+  {
+   "name": "Chase Blasi",
+   "chamber": "senate",
+   "district": "26",
+   "district_id": "026",
+   "official_page": "https://www.kslegislature.gov/li/b2025_26/members/sen_blasi_chase_1/"
+  },
+  {
+   "name": "Joe Claeys",
+   "chamber": "senate",
+   "district": "27",
+   "district_id": "027",
+   "official_page": "https://www.kslegislature.gov/li/b2025_26/members/sen_claeys_joseph_1/"
+  },
+  {
+   "name": "Mike Petersen",
+   "chamber": "senate",
+   "district": "28",
+   "district_id": "028",
+   "official_page": "https://www.kslegislature.gov/li/b2025_26/members/sen_petersen_mike_1/"
+  },
+  {
+   "name": "Oletha Faust-Goudeau",
+   "chamber": "senate",
+   "district": "29",
+   "district_id": "029",
+   "official_page": "https://www.kslegislature.gov/li/b2025_26/members/sen_faust_goudeau_oletha_1/"
+  },
+  {
+   "name": "Renee Erickson",
+   "chamber": "senate",
+   "district": "30",
+   "district_id": "030",
+   "official_page": "https://www.kslegislature.gov/li/b2025_26/members/sen_erickson_renee_1/"
+  },
+  {
+   "name": "Stephen Owens",
+   "chamber": "senate",
+   "district": "31",
+   "district_id": "031",
+   "official_page": "https://www.kslegislature.gov/li/b2025_26/members/sen_owens_stephen_1/"
+  },
+  {
+   "name": "Larry Alley",
+   "chamber": "senate",
+   "district": "32",
+   "district_id": "032",
+   "official_page": "https://www.kslegislature.gov/li/b2025_26/members/sen_alley_larry_1/"
+  },
+  {
+   "name": "Tory Marie Blew",
+   "chamber": "senate",
+   "district": "33",
+   "district_id": "033",
+   "official_page": "https://www.kslegislature.gov/li/b2025_26/members/sen_blew_marie_1/"
+  },
+  {
+   "name": "Mike Murphy",
+   "chamber": "senate",
+   "district": "34",
+   "district_id": "034",
+   "official_page": "https://www.kslegislature.gov/li/b2025_26/members/sen_murphy_michael_1/"
+  },
+  {
+   "name": "T.J. Rose",
+   "chamber": "senate",
+   "district": "35",
+   "district_id": "035",
+   "official_page": "https://www.kslegislature.gov/li/b2025_26/members/sen_rose_tj_1/"
+  },
+  {
+   "name": "Elaine Bowers",
+   "chamber": "senate",
+   "district": "36",
+   "district_id": "036",
+   "official_page": "https://www.kslegislature.gov/li/b2025_26/members/sen_bowers_elaine_1/"
+  },
+  {
+   "name": "Doug Shane",
+   "chamber": "senate",
+   "district": "37",
+   "district_id": "037",
+   "official_page": "https://www.kslegislature.gov/li/b2025_26/members/sen_shane_doug_1/"
+  },
+  {
+   "name": "Ron Ryckman",
+   "chamber": "senate",
+   "district": "38",
+   "district_id": "038",
+   "official_page": "https://www.kslegislature.gov/li/b2025_26/members/sen_ryckman_ronald_1/"
+  },
+  {
+   "name": "Bill Clifford",
+   "chamber": "senate",
+   "district": "39",
+   "district_id": "039",
+   "official_page": "https://www.kslegislature.gov/li/b2025_26/members/sen_clifford_william_1/"
+  },
+  {
+   "name": "Rick Billinger",
+   "chamber": "senate",
+   "district": "40",
+   "district_id": "040",
+   "official_page": "https://www.kslegislature.gov/li/b2025_26/members/sen_billinger_rick_1/"
+  }
+ ]
+}

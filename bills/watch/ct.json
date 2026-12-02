@@ -1,0 +1,738 @@
+{
+ "schema_version": 1,
+ "state": "CT",
+ "state_name": "Connecticut",
+ "checked_utc": "2026-12-01T06:17:44Z",
+ "check_date": "2026-12-01",
+ "verdict": "read",
+ "session": {
+  "name": "2026 General Assembly",
+  "ends": null,
+  "basis": "LegiScan's status codes decide enactment, vetoes and failure."
+ },
+ "rule": {
+  "file": "bills/watch/housing_rule.yaml",
+  "sha256": "5041b5d0243071190d4dd0675b1e457c1b109d53849ed3ae199e1c73a7bd2682",
+  "relevance_sha256": "ca00db3b5186bcca546832228ba95e9776b8a08eec8cd457dc466c05a8fc84d6"
+ },
+ "access": {
+  "channel": "LegiScan API",
+  "reads": [
+   {
+    "url": "https://api.legiscan.com/?op=getMasterList&state=CT",
+    "accessed_utc": "2026-12-01T06:17:44Z",
+    "verdict": "read",
+    "bytes": 749623,
+    "sha256": "8602b109385a5b314fc4652584af8d6e2b12ade72c41cdb7f9f66f592646fc16"
+   }
+  ],
+  "session": "2026 General Assembly",
+  "earlier_channels": {
+   "recorded_refusal": "TLS certificate not verifiable: www.cga.ct.gov does not present a chain that verifies against the system trust store (unable to get local issuer certificate); TLS verification is never disabled",
+   "reads": [],
+   "open_states": {
+    "channel": "Open States API v3",
+    "reads": [
+     {
+      "url": "https://v3.openstates.org/jurisdictions/ocd-jurisdiction/country:us/state:ct/government?include=legislative_sessions",
+      "accessed_utc": "2026-12-01T06:17:44Z",
+      "verdict": "refused or error",
+      "reason": "HTTPError: HTTP Error 429: Too Many Requests"
+     }
+    ]
+   }
+  },
+  "source": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)"
+ },
+ "bills_in_record": 1107,
+ "bills": [
+  {
+   "id": "hb5162",
+   "number": "HB 5162",
+   "title": "An Act Amending An Authorization Of Bonds Of The State For A Grant-in-aid To The Connecticut Housing Finance Authority.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "File Number 89",
+   "last_action_date": "2026-03-19",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/CT/bill/HB05162/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb5199",
+   "number": "HB 5199",
+   "title": "An Act Concerning Reduced Medicaid Reimbursements For Multiple Home Health Visits To The Same Housing Facility.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Referred to Joint Committee on Human Services",
+   "last_action_date": "2026-02-11",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/CT/bill/HB05199/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb5202",
+   "number": "HB 5202",
+   "title": "An Act Concerning Funding For Emergency Housing.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Public Hearing 03/05",
+   "last_action_date": "2026-02-27",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/CT/bill/HB05202/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb5226",
+   "number": "HB 5226",
+   "title": "An Act Concerning Mobile Manufactured Homes And Mobile Manufactured Home Parks.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "File Number 741",
+   "last_action_date": "2026-04-29",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/CT/bill/HB05226/2026",
+   "text_url": null,
+   "matched": [
+    "title: manufactured (?:housing|homes?)"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb5261",
+   "number": "HB 5261",
+   "title": "An Act Permitting Municipalities To Prohibit Rent Increases In The Event Of Multiple State Building Code Violations.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Tabled for the Calendar, House",
+   "last_action_date": "2026-04-07",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/CT/bill/HB05261/2026",
+   "text_url": null,
+   "matched": [
+    "title: building codes?"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb5288",
+   "number": "HB 5288",
+   "title": "An Act Concerning Utility Connections For Accessory Dwelling Units.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "Signed by the Governor",
+   "last_action_date": "2026-05-07",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/CT/bill/HB05288/2026",
+   "text_url": null,
+   "matched": [
+    "title: accessory dwelling units?",
+    "title: accessory dwellings?",
+    "title: dwelling units?",
+    "title: dwellings?"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb5290",
+   "number": "HB 5290",
+   "title": "An Act Concerning Coastal Site Plan Reviews For Certain Single-family Residential Structures.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Public Hearing 02/27",
+   "last_action_date": "2026-02-20",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/CT/bill/HB05290/2026",
+   "text_url": null,
+   "matched": [
+    "title: single-family"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb5361",
+   "number": "HB 5361",
+   "title": "An Act Revising A Provision Concerning Housing.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "File Number 165",
+   "last_action_date": "2026-03-25",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/CT/bill/HB05361/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb5365",
+   "number": "HB 5365",
+   "title": "An Act Increasing Certain Housing Unit-equivalent Points.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "File Number 113",
+   "last_action_date": "2026-03-23",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/CT/bill/HB05365/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb5368",
+   "number": "HB 5368",
+   "title": "An Act Concerning Deeply Affordable Housing.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Public Hearing 03/03",
+   "last_action_date": "2026-02-27",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/CT/bill/HB05368/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb5369",
+   "number": "HB 5369",
+   "title": "An Act Establishing A Task Force On Affordable And Middle Housing.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "File Number 748",
+   "last_action_date": "2026-04-30",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/CT/bill/HB05369/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb5376",
+   "number": "HB 5376",
+   "title": "An Act Concerning Affordable Housing Applications.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Referred by House to Committee on Housing",
+   "last_action_date": "2026-04-07",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/CT/bill/HB05376/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb5391",
+   "number": "HB 5391",
+   "title": "An Act Concerning The Enforcement Of Zoning Regulations.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "Signed by the Governor",
+   "last_action_date": "2026-05-07",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/CT/bill/HB05391/2026",
+   "text_url": null,
+   "matched": [
+    "title: zoning"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb5396",
+   "number": "HB 5396",
+   "title": "An Act Concerning Affordable Housing Development On Certain Land Owned By A Religious Organization.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "File Number 264",
+   "last_action_date": "2026-03-31",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/CT/bill/HB05396/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb5401",
+   "number": "HB 5401",
+   "title": "An Act Concerning Revisions To The State Building Code, State Fire Prevention Code And Fire Safety Code.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "Signed by the Governor",
+   "last_action_date": "2026-05-26",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/CT/bill/HB05401/2026",
+   "text_url": null,
+   "matched": [
+    "title: building codes?"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb5410",
+   "number": "HB 5410",
+   "title": "An Act Providing Housing For Certain Impoverished Veterans.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Public Hearing 03/03",
+   "last_action_date": "2026-02-27",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/CT/bill/HB05410/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb5502",
+   "number": "HB 5502",
+   "title": "An Act Concerning Housing Development On Certain Lots Zoned For Industrial Use Or Previously Zoned For Residential Use.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "File Number 274",
+   "last_action_date": "2026-03-31",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/CT/bill/HB05502/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing",
+    "title: zoned"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb5507",
+   "number": "HB 5507",
+   "title": "An Act Promoting The Development Of Accessory Dwelling Units.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Tabled for the Calendar, House",
+   "last_action_date": "2026-04-15",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/CT/bill/HB05507/2026",
+   "text_url": null,
+   "matched": [
+    "title: accessory dwelling units?",
+    "title: accessory dwellings?",
+    "title: dwelling units?",
+    "title: dwellings?"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb123",
+   "number": "SB 123",
+   "title": "An Act Concerning Public Hearings For Certain Rate Increases At Assisted Living Facilities, Municipal Agents For Aging, Emergency Power Generator Requirements For Certain Multifamily Housing Projects, Personal Protective Equipment For Home Health Aide Employees, The Nursing Home Bed Moratorium And Nursing Home Resident Data.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "Signed by the Governor",
+   "last_action_date": "2026-05-27",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/CT/bill/SB00123/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing",
+    "title: multifamily"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb151",
+   "number": "SB 151",
+   "title": "An Act Prohibiting Certain Land Use And Zoning Limitations On Housing.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "File Number 171",
+   "last_action_date": "2026-03-25",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/CT/bill/SB00151/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing",
+    "title: zoning",
+    "title: land use"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb175",
+   "number": "SB 175",
+   "title": "An Act Authorizing Bonds Of The State For Student Housing At The Avery Point Campus Of The University Of Connecticut.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Referred to Joint Committee on Finance, Revenue and Bonding",
+   "last_action_date": "2026-02-11",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/CT/bill/SB00175/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb241",
+   "number": "SB 241",
+   "title": "An Act Concerning The Waterbury Land Bank.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Favorable Change of Reference, House to Committee on Finance, Revenue and Bonding",
+   "last_action_date": "2026-03-12",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/CT/bill/SB00241/2026",
+   "text_url": null,
+   "matched": [
+    "title: land banks?"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb255",
+   "number": "SB 255",
+   "title": "An Act Concerning The Certification Of Independent Inspectors And Inspection Firms To Perform State Building Code Inspections.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Public Hearing 02/24",
+   "last_action_date": "2026-02-20",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/CT/bill/SB00255/2026",
+   "text_url": null,
+   "matched": [
+    "title: building codes?"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb277",
+   "number": "SB 277",
+   "title": "An Act Implementing The Department Of Administrative Services' Recommendations Regarding The Code Official Career Pathway, The Fire Safety Code, Burn Injury Reports And State Building Code Provisions Relating To Accessibility.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "Signed by the Governor",
+   "last_action_date": "2026-06-04",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/CT/bill/SB00277/2026",
+   "text_url": null,
+   "matched": [
+    "title: building codes?"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb284",
+   "number": "SB 284",
+   "title": "An Act Concerning Emergency Power Generator Requirements For Certain Multifamily Housing Projects.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "File Number 77",
+   "last_action_date": "2026-03-19",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/CT/bill/SB00284/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing",
+    "title: multifamily"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb335",
+   "number": "SB 335",
+   "title": "An Act Concerning Utility Charges For Residential Dwelling Units.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "Signed by the Governor",
+   "last_action_date": "2026-06-04",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/CT/bill/SB00335/2026",
+   "text_url": null,
+   "matched": [
+    "title: dwelling units?",
+    "title: dwellings?"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "sb336",
+   "number": "SB 336",
+   "title": "An Act Concerning A Study Of Housing Policy.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "File Number 32",
+   "last_action_date": "2026-03-16",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/CT/bill/SB00336/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb338",
+   "number": "SB 338",
+   "title": "An Act Concerning Housing Unit-equivalent Points For Developments Subject To Litigation.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "File Number 208",
+   "last_action_date": "2026-03-26",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/CT/bill/SB00338/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb339",
+   "number": "SB 339",
+   "title": "An Act Allowing Long-term Rental Of Bedrooms In A Single-family Home As Of Right.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "House Calendar Number 463",
+   "last_action_date": "2026-04-16",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/CT/bill/SB00339/2026",
+   "text_url": null,
+   "matched": [
+    "title: single-family"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb401",
+   "number": "SB 401",
+   "title": "An Act Concerning A Bridge Program To Allow Access To Food, Housing And Health Care Benefits.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "House Calendar Number 486",
+   "last_action_date": "2026-04-22",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/CT/bill/SB00401/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  }
+ ],
+ "encoded_checks": [],
+ "summary": "30 housing bills in Connecticut's current record under the written rule; 24 with no final action recorded (24 not reviewed by Glassbox); 1 new or changed since the last check.",
+ "last_read": "2026-12-01T06:17:44Z",
+ "rule_change": {
+  "before": 30,
+  "after": 30,
+  "terms": [
+   "security deposits?",
+   "rent stabilization"
+  ]
+ },
+ "description_check": {
+  "listed_with_description": 46,
+  "listed_title_only": 30
+ },
+ "source": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)"
+}

@@ -20,11 +20,11 @@
   "verdicts": "labels only: no registered verdict, score or output changes"
  },
  "summary": {
-  "inputs_registered": 616,
+  "inputs_registered": 617,
   "inputs_used_by_tests": 396,
   "used_dated": 396,
   "used_undated": 0,
-  "registered_dated": 616,
+  "registered_dated": 617,
   "registered_undated": 0,
   "origins_and_cases": 60,
   "relabelled": 60,
@@ -16057,7 +16057,7 @@
    "url": "https://data.ca.gov/dataset/housing-element-annual-progress-report-apr-data-by-jurisdiction-and-year",
    "version": "Report years 2018–2025 (resource last modified 2026-10-13)",
    "access_date": "2026-10-15",
-   "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
+   "archive": "data/frozen (SHA-256 in data/frozen/manifest.json)",
    "release_date": "2026-10-13",
    "release_basis": "stated in the version string (pipeline/sources.yaml)"
   },
@@ -16105,6 +16105,17 @@
    "release_earliest": "2026-11-11",
    "release_latest": "2026-11-11",
    "release_basis": "earliest possible release: the day after the data period in the version string ends (the exact release date is not recorded in the repository)"
+  },
+  "source:ntd_facility_rail_stations": {
+   "id": "source:ntd_facility_rail_stations",
+   "kind": "time_series",
+   "class": "single_release",
+   "url": "https://data.transportation.gov/resource/xne5-u6c5.json",
+   "version": "2024 NTD Annual Data, Facility Inventory (report year 2024), as published on data.transportation.gov",
+   "access_date": "2026-12-01",
+   "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
+   "release_date": "2026-02-24",
+   "release_basis": "stated in the version string (pipeline/sources.yaml)"
   },
   "source:openfema_nfip_policies": {
    "id": "source:openfema_nfip_policies",

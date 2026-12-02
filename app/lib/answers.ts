@@ -144,12 +144,18 @@ export interface Choice {
   lenses?: { strip: string; bottleneck: string } | null;
   /** Five-year increment over current law, per economy present in the run. same_as_typical: the increment does not
    *  move with the economy (typical's result and grid are reused); stress_label: E-135's downturn stress path, where it applies. */
+  /** Paul (2026-11-30): the reason this choice has no figure ("Not available yet: rail stop data missing"), shown in
+   *  place of every number; null or absent when it has one. */
+  not_available?: string | null;
   conditions: Partial<Record<Economy, { five_year: Quant; baseline_five_year: Quant; same_as_typical?: boolean; stress_label?: string }>>;
   by_year: Quant[];
   separate_lines: SeparateLine[];
   assumptions: AssumptionRow[];
   /** When the panel was computed on a different basis than the headline (e.g. without a bill overlay), what that basis is. */
   sensitivity_basis: string | null;
+  /** D-444: the central figure of the sensitivity panel and the scenario it belongs to (the headline's, or for an
+   *  all-types ADU headline the detached ADUs' line, whose panel it is); absent in bundles built before D-444. */
+  sensitivity_measure?: { scenario: string; label: string; p50: number; same_as_headline: boolean } | null;
   /** The run's decisive-assumption panel: the median with that assumption pinned at listed values. */
   decisive: { assumption: string; why_decisive: string; pins: Record<string, number> } | null;
   math: { equation: string; steps: MathStep[]; notes: string[] };
@@ -409,12 +415,14 @@ export const partsText = (ps: Part[]): string => ps.map((p) => (typeof p === "st
 
 /** The guided answer in one sentence: range first, median, baseline in the same sentence, economy named. */
 export function answerParts(a: AnswersFile, c: Choice, e: Economy): Part[] | null {
+  const under = c.kind === "bill" ? `${a.state} ${c.label}` : `the ${lowerFirst(c.label)} in ${a.state}`;
+  const standIn = c.stand_in ? ` (${c.stand_in})` : "";
+  // Paul (2026-11-30): no figure at all, only the reason (never a 0 or a range).
+  if (c.not_available) return [`Additional homes under ${under}${standIn}: ${c.not_available}.`];
   const r = quantFor(c, e);
   if (!r) return null;
   const q = r.five_year;
   const what = c.cost_only ? "Additional homes likely to be permitted from the cost saving alone" : "Additional homes likely to be permitted";
-  const under = c.kind === "bill" ? `${a.state} ${c.label}` : `the ${lowerFirst(c.label)} in ${a.state}`;
-  const standIn = c.stand_in ? ` (${c.stand_in})` : "";
   return [
     `${what} over ${periodLabel(a.forecast_years)} under ${under}${standIn}, relative to current law: 80% range `,
     { figure: formatCount(q.p10), label: "low end of the 80% range (P10)" }, " to ", { figure: formatCount(q.p90), label: "high end of the 80% range (P90)" },
@@ -453,12 +461,23 @@ export function confidenceSentence(a: AnswersFile, c: Choice, e: Economy): strin
   return `Confidence: ${k.level}, the lowest of three grades (range width, data tier, checks against past reforms). ${lead}: ${weakest.join("; ")}.`;
 }
 
-/** The "why" line: the assumption with the largest swing in the precomputed panel. */
+/** D-444: the sensitivity panel's central figure and what it measures; the headline when the bundle predates the field. */
+export function sensitivityMeasure(c: Choice): { label: string; p50: number; sameAsHeadline: boolean } | null {
+  if (c.sensitivity_measure) return { label: c.sensitivity_measure.label, p50: c.sensitivity_measure.p50, sameAsHeadline: c.sensitivity_measure.same_as_headline };
+  const p50 = c.conditions.typical?.five_year.p50;
+  return p50 === undefined ? null : { label: c.label, p50, sameAsHeadline: true };
+}
+
+/** The "why" line: the assumption with the largest swing in the precomputed panel, stated on the panel's own measure
+ *  (D-444: for an all-types ADU headline the panel is the detached ADUs', so its median is the detached one). */
 export function whyLine(c: Choice): string | null {
   const top = [...c.assumptions].sort((x, y) => y.swing - x.swing)[0];
   if (!top) return c.decisive ? `Why: ${c.decisive.why_decisive}.` : null;
-  const basis = c.sensitivity_basis ? " (from a sensitivity panel computed without this bill's overlay)" : "";
-  return `Why: the median moves most with ${lowerFirst(top.label)} (${top.evidence}); with it at the low end of its range the median is ${formatCount(top.result_at_low)}, at the high end ${formatCount(top.result_at_high)}${basis}.`;
+  const k = sensitivityMeasure(c);
+  const of = k && !k.sameAsHeadline ? `for ${lowerFirst(k.label)}, part of the headline, the median (${formatCount(k.p50)})` : "the median";
+  // the panel's own basis note, where it was computed without this bill's overlay (SB 1346's municipal exclusions)
+  const basis = c.sensitivity_basis && /without/.test(c.sensitivity_basis) ? " (from a sensitivity panel computed without this bill's overlay)" : "";
+  return `Why: ${of} moves most with ${lowerFirst(top.label)} (${top.evidence}); with it at the low end of its range that median is ${formatCount(top.result_at_low)}, at the high end ${formatCount(top.result_at_high)}${basis}.`;
 }
 
 function lowerFirst(s: string): string {
@@ -507,6 +526,10 @@ export function parseAnswers(raw: unknown): AnswersFile {
   if (!o.runs || typeof o.runs !== "object") throw new Error("answers: no runs");
   for (const c of o.choices) {
     if (!o.runs[c.run]) throw new Error(`answers: choice ${c.id} names run ${c.run}, which is not listed`);
+    if (c.not_available) {
+      if (c.conditions && Object.keys(c.conditions).length) throw new Error(`answers: choice ${c.id} is not available but carries a result`);
+      continue;
+    }
     if (!c.conditions?.typical) throw new Error(`answers: choice ${c.id} has no typical-economy result`);
     const q = c.conditions.typical.five_year;
     if (!(q.p10 <= q.p50 && q.p50 <= q.p90)) throw new Error(`answers: choice ${c.id} has P10 > P50 or P50 > P90`);

@@ -21,9 +21,12 @@ from pipeline import source_access as A
 REFUSED = {
     "fema_nri_county": "www.fema.gov robots disallow an AI agent on the NRI download path",
     "openfema_nfip_policies": "www.fema.gov robots disallow an AI agent on the OpenFEMA path",
-    "bts_ntm_rail_stops": "services.arcgis.com and www.bts.gov answer robots with HTTP 403",
-    "hcd_apr_adu_county": "data.ca.gov robots disallow /api/ and /datastore/",
 }
+# D-447 (Paul, 2026-12-01): bts_ntm_rail_stops left this list and the registry: services.arcgis.com and www.bts.gov still
+# answer robots with HTTP 403, and rail stops now come from the NTD Facility Inventory (tests/python/test_ntd_rail_stations.py)
+# D-444 (Paul, 2026-11-30): hcd_apr_adu_county left this list: data.ca.gov's API is still refused, but the same Table A2
+# file is read once per release under the narrow rule (pipeline/source_access.py NARROW_FILES) and the county x year
+# sums are a frozen input (tests/python/test_ca_adu_narrow.py)
 
 
 def _table(source: dict) -> str:

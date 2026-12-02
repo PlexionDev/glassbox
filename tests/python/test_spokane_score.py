@@ -422,8 +422,34 @@ def test_the_registered_inputs_match_data_processed():
     reg = json.loads(reg_p.read_text())
     if "inputs_pinned" not in reg:
         pytest.skip("the registration on this commit predates amendment 1 (D-419)")
-    assert S.inputs_problems(S.ROOT, reg) == []
+    prov = S.ROOT / "data/processed/provenance.json"
+    if prov.is_file() and json.loads(prov.read_text()).get("mode") == "fixtures":  # D-446: live data only, said aloud
+        pytest.skip("data/processed holds fixture tables (make data FIXTURES=1); the registration pins the live tables' SHA-256, "
+                    "so this check runs on live or mixed data (make data-live); the scorer itself still refuses any mismatch")
+    # D-449: a pinned input may differ from the pin only when its live SHA-256 is exactly the one the supersession record
+    # lists for that path (an approved data change after the single scoring); any other drift fails. The scorer itself
+    # (pipeline/spokane_score.py inputs_problems) is unchanged and still refuses any input that is not the pin.
+    sup = json.loads((S.ROOT / "validation/e196_input_supersessions.json").read_text())
+    allowed = {x["path"]: x["new_sha256"] for x in sup["superseded"]}
+    pins = reg["inputs_pinned"]["files"]
+    assert set(allowed) <= set(pins) and all(x["pinned_sha256"] == pins[x["path"]] for x in sup["superseded"])
+    bad = [rel for rel, h in sorted(pins.items())
+           if not (S.ROOT / rel).is_file() or S.sha(S.ROOT / rel) not in {h, allowed.get(rel)}]
+    assert bad == [], f"pinned inputs that are neither the pin nor a recorded supersession: {bad}"
     assert {b["local"] for b in reg["scoring"]["branches"]} == {"f5/spokane", "f5/build"}
+
+
+def test_supersessions_leave_the_registration_and_the_score_alone():
+    """D-449: the record lists only pinned paths, with the registration's own pinned SHA-256; the registration still
+    matches its recorded hash; the score is not rescored."""
+    sup = json.loads((S.ROOT / "validation/e196_input_supersessions.json").read_text())
+    reg_p = S.ROOT / S.REGISTRATION
+    pins = json.loads(reg_p.read_text())["inputs_pinned"]["files"]
+    assert {x["path"] for x in sup["superseded"]} == {"data/processed/rail_stops.parquet", "data/processed/provenance.json"}
+    for x in sup["superseded"]:
+        assert x["pinned_sha256"] == pins[x["path"]] and x["new_sha256"] != x["pinned_sha256"] and "D-447" in x["reason"]
+    assert "not rescored" in sup["scoring"]
+    assert S.sha(reg_p) in (S.ROOT / S.REGISTRATION_SHA).read_text()
 
 
 # --------------------------------------------------------------------------------------------- D-420 review fixes

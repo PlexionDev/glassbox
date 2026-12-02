@@ -2,6 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { isWithdrawn, WITHDRAWN_VARIANTS } from "../../cli/withdrawn-variants.ts";
 import { parse } from "yaml";
 import {
   MANUFACTURED_VARIANTS, delayedRamp, pencilAfterCostRatio, pencilUplift, runManufactured, validateAssumptions,
@@ -114,6 +115,8 @@ test("statute terms: register ids exist with verdict verified or corrected; para
   const verdicts = new Map(reg.statutes.map((x) => [x.id, new Set(x.claims.map((c) => c.verdict))]));
   for (const [k, t] of Object.entries(MANUFACTURED_VARIANTS)) {
     for (const id of t.register) {
+      // D-444: a withdrawn variant's register entry is gone (its text came from a refused page) and the variant is not run
+      if (isWithdrawn("manufactured", k)) { assert.ok(!verdicts.has(id) && WITHDRAWN_VARIANTS.manufactured!.register.includes(id), `${k}: ${id}`); continue; }
       const v = verdicts.get(id);
       assert.ok(v, `${k}: ${id} not in the register`);
       assert.ok([...v].every((x) => x === "verified" || x === "corrected"), `${k}: ${id} verdicts ${[...v]}`);

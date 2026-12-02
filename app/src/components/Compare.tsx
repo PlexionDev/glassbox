@@ -79,6 +79,8 @@ export function Compare() {
           {chosen.length < 2 && <p className="notice">Pick at least two to compare.</p>}
           <section className="compare-grid" aria-label="Comparison">
             {chosen.map((c) => {
+              // Paul (2026-11-30): no figure, no bar: the reason only, and the bar scale ignores it.
+              if (c.not_available) return <article key={c.id} className="compare-card" aria-labelledby={`cmp-${c.id}`}><h2 id={`cmp-${c.id}`}>{c.label}</h2><p data-not-available="figure">{c.not_available}</p>{c.limits.map((l, i) => <p key={i} className="text-small">{plainCodes(l)}</p>)}</article>;
               const r = c.conditions[econ];
               if (!r) return <div key={c.id} className="compare-card"><h2>{c.label}</h2><p>No result under this economy.</p></div>;
               const k = confidenceLabel(answers, c, econ)!;

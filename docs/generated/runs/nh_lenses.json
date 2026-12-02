@@ -7,7 +7,7 @@
  "runs": [
   {
    "key": "nh",
-   "run_id": "03a33854dbee"
+   "run_id": "2d97e2389f80"
   }
  ],
  "note": "Calculated checks with documented thresholds over the model's and the law package's published outputs; Money and Builder on interim basis until the developer-choice layer is adopted; never a recommendation.",
@@ -2341,86 +2341,78 @@
     "districts": [
      {
       "chamber": "lower",
-      "reached": 15,
+      "reached": 8,
       "of": 164,
       "most_homes": [
        {
-        "district": "802",
+        "district": "810",
         "homes_p50": {
-         "value": 1,
+         "value": 20,
          "run": "nh",
-         "pointer": "/district_increments/lower/142/homes_added_five_year/tod_benchmark/homes_added_five_year/p50"
+         "pointer": "/district_increments/lower/150/homes_added_five_year/tod_benchmark/homes_added_five_year/p50"
         }
        },
        {
-        "district": "804",
+        "district": "711",
         "homes_p50": {
-         "value": 1,
+         "value": 12,
          "run": "nh",
-         "pointer": "/district_increments/lower/144/homes_added_five_year/tod_benchmark/homes_added_five_year/p50"
+         "pointer": "/district_increments/lower/121/homes_added_five_year/tod_benchmark/homes_added_five_year/p50"
         }
        },
        {
-        "district": "805",
+        "district": "814",
         "homes_p50": {
-         "value": 1,
+         "value": 11,
          "run": "nh",
-         "pointer": "/district_increments/lower/145/homes_added_five_year/tod_benchmark/homes_added_five_year/p50"
+         "pointer": "/district_increments/lower/154/homes_added_five_year/tod_benchmark/homes_added_five_year/p50"
         }
        },
        {
-        "district": "806",
+        "district": "815",
         "homes_p50": {
-         "value": 1,
+         "value": 9,
          "run": "nh",
-         "pointer": "/district_increments/lower/146/homes_added_five_year/tod_benchmark/homes_added_five_year/p50"
+         "pointer": "/district_increments/lower/155/homes_added_five_year/tod_benchmark/homes_added_five_year/p50"
         }
        },
        {
-        "district": "807",
+        "district": "813",
         "homes_p50": {
-         "value": 1,
+         "value": 3,
          "run": "nh",
-         "pointer": "/district_increments/lower/147/homes_added_five_year/tod_benchmark/homes_added_five_year/p50"
+         "pointer": "/district_increments/lower/153/homes_added_five_year/tod_benchmark/homes_added_five_year/p50"
         }
        }
       ]
      },
      {
       "chamber": "upper",
-      "reached": 4,
+      "reached": 3,
       "of": 24,
       "most_homes": [
        {
         "district": "004",
         "homes_p50": {
-         "value": 17,
+         "value": 27,
          "run": "nh",
          "pointer": "/district_increments/upper/3/homes_added_five_year/tod_benchmark/homes_added_five_year/p50"
         }
        },
        {
-        "district": "006",
-        "homes_p50": {
-         "value": 13,
-         "run": "nh",
-         "pointer": "/district_increments/upper/5/homes_added_five_year/tod_benchmark/homes_added_five_year/p50"
-        }
-       },
-       {
         "district": "021",
         "homes_p50": {
-         "value": 5,
+         "value": 21,
          "run": "nh",
          "pointer": "/district_increments/upper/20/homes_added_five_year/tod_benchmark/homes_added_five_year/p50"
         }
        },
        {
-        "district": "003",
+        "district": "024",
         "homes_p50": {
-         "value": 1,
+         "value": 12,
          "run": "nh",
-         "pointer": "/district_increments/upper/2/homes_added_five_year/tod_benchmark/homes_added_five_year/p50"
+         "pointer": "/district_increments/upper/23/homes_added_five_year/tod_benchmark/homes_added_five_year/p50"
         }
        }
       ]

@@ -9,6 +9,8 @@ import json
 import zipfile
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[2]
 spec = importlib.util.spec_from_file_location("e194", ROOT / "tools/e194_market_balance.py")
 m = importlib.util.module_from_spec(spec)
@@ -146,6 +148,17 @@ def test_no_lookahead_rates():
     assert "ACS 5-year 2015-2019" in reg["measure"]["vintages"]["national_rates"] and "2020-2024" not in reg["measure"]["headship_gap"]
 
 
+def _needs_live_tables(*rels: str) -> None:
+    """D-446: skip, with the reason printed, where data/processed holds no live copy of these tables (a clean checkout
+    builds only fixture tables); on live or mixed data every assertion runs."""
+    missing = [r for r in rels if not (ROOT / r).is_file()]
+    if missing:
+        pytest.skip(f"needs live data: {', '.join(missing)} not built on this checkout (make data-live); fixture mode does not build it")
+    prov = ROOT / "data/processed/provenance.json"
+    if prov.is_file() and json.loads(prov.read_text()).get("mode") == "fixtures":
+        pytest.skip(f"needs live data: data/processed holds fixture tables (make data FIXTURES=1), so {', '.join(rels)} cannot match the SHA-256 pinned from the live tables")
+
+
 def test_registration_and_pool_agree():
     reg = json.loads((ROOT / m.REGISTRATION).read_text())
     pool = json.loads((ROOT / m.POOL).read_text())
@@ -158,8 +171,9 @@ def test_registration_and_pool_agree():
     assert m.NATURAL_RENTAL_VACANCY == 0.05 and "0.05 x renter_units" in reg["measure"]["rental_vacancy_gap"]
     assert list(m.PERMIT_YEARS) == [2013, 2014, 2015, 2016, 2017] and "2013 to 2017" in reg["measure"]["flow"]
     assert "van Elteren" in reg["test"]["rule"] and "never red" in reg["pass_effect"]
-    assert reg["outcome"]["rent_parquet_sha256"] == m.sha(ROOT / m.RENT)
     assert "appended AI-USE-LOG rows" in reg["scoring"]["requires"]
     assert reg["app_sentence"] == m.APP_SENTENCE and reg["app_sentence_if_household_growth_also"] == m.APP_SENTENCE_IF_HOUSEHOLDS_ALSO
     assert reg["green_label"] == "demand ahead of homes added, across the range"
+    _needs_live_tables(m.RENT, m.PERMITS_TABLE)
+    assert reg["outcome"]["rent_parquet_sha256"] == m.sha(ROOT / m.RENT)
     assert reg["measure"]["permits_table_sha256"] == m.sha(ROOT / m.PERMITS_TABLE)

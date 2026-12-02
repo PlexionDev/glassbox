@@ -14,7 +14,8 @@ import { caseName } from "../../app/lib/accuracy.ts";
 import { areaPath, funnelView, type AreaKind, type FunnelArea, type FunnelIndex, type PencilsArea, type PencilsIndex } from "../../app/lib/funnel.ts";
 import { LEVER_GROUPS, OPT_DISTRICT_NOTE, OPT_SHARE_DEFINITION } from "../../app/lib/levers.ts";
 import { SAME_AS_TYPICAL_NOTE } from "../../app/lib/market.ts";
-import { PLANNING, RECORD_NAMES, codesIn, namedCodes, plainCodes, recordLabel } from "../../app/lib/plain.ts";
+import { MECHANISMS, PLANNING, RECORD_NAMES, codesIn, namedCodes, plainCodes, recordLabel } from "../../app/lib/plain.ts";
+import { derivedSteps, type AnswersFile, type MathStep } from "../../app/lib/answers.ts";
 import { BANNED_SOURCES } from "../../app/lib/outputs/banned.ts";
 import { E191_NOTE } from "../../app/lib/scope.ts";
 import type { PolicyId } from "../../app/lib/workspace.ts";
@@ -25,7 +26,10 @@ const PUB = join(ROOT, "app", "public", "bundles");
 const J = (p: string) => JSON.parse(readFileSync(p, "utf8")) as unknown;
 // coordinator ruling after D-396: no D- or E- code on screen at all
 const D = /\b[DE]-\d{2,4}[a-z]?\b/;
-const clean = (where: string, s: string | null | undefined) => { if (s) assert.doesNotMatch(s, D, `${where}: ${s}`); };
+// D-446: nor an internal letter-and-number tag in parentheses, such as (T5), (W4), (N1), (K7), (L0) or (M2, M3): benchmark,
+// plan, check, evidence, funnel-step and mechanism ids. The quantile labels P10 to P95 are words a reader is taught, not tags.
+const TAG = /\((?!P\d\d\b)[A-Z]\d{1,2}[a-z]?(?:\s*(?:,|;|and|to)\s*(?!P\d\d\b)[A-Z]\d{1,2}[a-z]?)*\s*[),;:]/;
+const clean = (where: string, s: string | null | undefined) => { if (s) { assert.doesNotMatch(s, D, `${where}: ${s}`); assert.doesNotMatch(s, TAG, `${where}: ${s}`); } };
 
 test("the funnel for every county, district and the state (and a sample of municipalities) shows no decision code", () => {
   const fi = J(join(PUB, "pa/funnel_geo/index.json")) as FunnelIndex;
@@ -88,6 +92,27 @@ test("component text: no decision code in JSX text or visible string props (sour
     // D-432: no planning reference in a visible string literal either (sentences: a space and a letter in them)
     for (const m of src.matchAll(/"([^"\n]*\s[^"\n]*)"|`([^`]*\s[^`]*)`/g)) { const t = m[1] ?? m[2] ?? ""; assert.doesNotMatch(t, PLANNING, `${f} string: ${t.slice(0, 160)}`); }
   }
+});
+
+// D-446: Show the math (components/ShowMath.tsx) shows the run's chain, sources and method notes through namedCodes, the
+// rules record through recordLabel; every state and every choice, every economy's derived steps, the separate lines' chains.
+test("Show the math shows no decision code and no internal tag, for every state and choice", () => {
+  let n = 0;
+  for (const st of ["pa", "nh", "ks", "ok", "in"]) {
+    const a = J(join(PUB, st, "answers.json")) as AnswersFile;
+    const w = (x: string) => `${st} Show the math: ${x}`;
+    clean(w("rules record"), recordLabel(a.display_rules.decision));
+    const steps = (where: string, ss: MathStep[]) => { for (const s of ss) { clean(w(where), s.label); clean(w(where), namedCodes(s.value)); clean(w(where), namedCodes(s.source ?? "")); n++; } };
+    for (const c of a.choices) {
+      clean(w(c.id), c.label); clean(w(c.id), c.stand_in); clean(w(c.id), namedCodes(c.math.equation));
+      steps(`${c.id} chain`, c.math.steps);
+      for (const e of ["typical", "expansion", "downturn"] as const) steps(`${c.id} odds`, derivedSteps(a, c, e));
+      for (const l of c.separate_lines) steps(`${c.id} ${l.id}`, (l as { steps?: MathStep[] }).steps ?? []);
+      for (const x of c.math.notes) clean(w(`${c.id} note`), namedCodes(x));
+    }
+  }
+  assert.ok(n > 500, `steps checked: ${n}`);
+  assert.equal(namedCodes("Channel A (M2): cost cut"), `Channel A (the "${MECHANISMS.M2}" mechanism): cost cut`);
 });
 
 // ---------------------------------------------------------------------------------------------------- D-433: sources views
@@ -153,8 +178,10 @@ test("sources views: every shipped string with a code reads without one once its
 });
 
 test("sources views: the panel shows named records, never the bare code list", () => {
+  // D-443: the panel opens the shared readable view; the records behind it are named there (lib/provenance.ts, recordLabel)
   const src = readFileSync(join(ROOT, "app", "src", "components", "workspace", "Sources.tsx"), "utf8");
-  assert.match(src, /namedCodes\(l\)/);
-  assert.match(src, /used\.map\(recordLabel\)/);
-  assert.doesNotMatch(src, /Codes used/);
+  assert.match(src, /<ProvenanceFor meta=\{meta\}/);
+  const lib = readFileSync(join(ROOT, "app", "lib", "provenance.ts"), "utf8");
+  assert.match(lib, /plainRecord\(recordLabel\(c\)\)/);
+  assert.doesNotMatch(src + lib, /Codes used/);
 });

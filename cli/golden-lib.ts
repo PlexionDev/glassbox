@@ -30,7 +30,7 @@ export function summary(r: Run): Record<string, number | string> {
   const s: Record<string, number | string> = {
     baseline_p50: r.baseline.five_year_total.p50, baseline_p10: r.baseline.five_year_total.p10, baseline_p90: r.baseline.five_year_total.p90,
   };
-  for (const sc of r.scenarios) s[`${sc.scenario}_five_year_p50`] = sc.increment_vs_baseline.five_year_total.p50;
+  for (const sc of r.scenarios) s[`${sc.scenario}_five_year_p50`] = sc.increment_vs_baseline.five_year_total?.p50 ?? null; // D-448: null when the run shows no figure
   if (r.value_gap?.net_homes_five_year?.total) s.net_homes_p50 = r.value_gap.net_homes_five_year.total.p50;
   // E-088: manufactured homes placed, a separate line (not in permit counts); new keys, existing ones unchanged.
   const mh = r.value_gap?.net_homes_five_year?.manufactured_homes_placed_not_in_permit_counts;

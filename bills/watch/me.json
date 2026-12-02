@@ -1,0 +1,57 @@
+{
+ "schema_version": 1,
+ "state": "ME",
+ "state_name": "Maine",
+ "checked_utc": "2026-12-01T06:25:14Z",
+ "check_date": "2026-12-01",
+ "verdict": "read",
+ "session": {
+  "name": "132nd Legislature",
+  "ends": null,
+  "basis": "LegiScan's status codes decide enactment, vetoes and failure."
+ },
+ "rule": {
+  "file": "bills/watch/housing_rule.yaml",
+  "sha256": "5041b5d0243071190d4dd0675b1e457c1b109d53849ed3ae199e1c73a7bd2682",
+  "relevance_sha256": "ca00db3b5186bcca546832228ba95e9776b8a08eec8cd457dc466c05a8fc84d6"
+ },
+ "access": {
+  "channel": "LegiScan API",
+  "reads": [
+   {
+    "url": "https://api.legiscan.com/?op=getMasterList&state=ME",
+    "accessed_utc": "2026-12-01T06:25:14Z",
+    "verdict": "read",
+    "bytes": 1286480,
+    "sha256": "4da84bc8c84a95b6c009d9dd4ca48592edf664afd70b59eb99b7a5bb8e96a58f"
+   }
+  ],
+  "session": "132nd Legislature",
+  "earlier_channels": {
+   "recorded_refusal": "legislature.maine.gov: the bill status system (LawMakerWeb) is disallowed by robots for the project User-Agent (checked 2026-11-29)",
+   "reads": [],
+   "open_states": {
+    "channel": "Open States API v3",
+    "reads": [
+     {
+      "url": "https://v3.openstates.org/jurisdictions/ocd-jurisdiction/country:us/state:me/government?include=legislative_sessions",
+      "accessed_utc": "2026-12-01T06:25:14Z",
+      "verdict": "refused or error",
+      "reason": "HTTPError: HTTP Error 429: Too Many Requests"
+     }
+    ]
+   }
+  },
+  "source": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)"
+ },
+ "bills_in_record": 0,
+ "bills": [],
+ "encoded_checks": [],
+ "summary": "0 housing bills in Maine's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox); 0 new or changed since the last check.",
+ "last_read": "2026-12-01T06:25:14Z",
+ "description_check": {
+  "listed_with_description": 0,
+  "listed_title_only": 0
+ },
+ "source": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)"
+}

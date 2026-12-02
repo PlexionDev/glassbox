@@ -17,6 +17,7 @@
 import { existsSync } from "node:fs";
 import { asyncBufferFromFile, parquetReadObjects } from "hyparquet";
 import { stateTrend, statePremiums, type HazardProfile, type InsuranceTrend } from "../model/index.ts";
+import { withdrawnTables } from "./withdrawn-inputs.ts";
 
 export const HAZARD_TABLES = [
   "hazard_flood_county",
@@ -38,7 +39,8 @@ const MIN_POLICIES = 10; // smaller cells are suppressed upstream; state rows fi
 export const missingHazardTables: string[] = [];
 
 async function read<T>(dir: string, table: string): Promise<T[]> {
-  if (!existsSync(`${dir}/${table}.parquet`)) {
+  // D-444: a withdrawn input (its source refused by the access gate, no allowed channel) is read as missing
+  if (!existsSync(`${dir}/${table}.parquet`) || withdrawnTables().has(table)) {
     if (!missingHazardTables.includes(table)) missingHazardTables.push(table);
     return [];
   }

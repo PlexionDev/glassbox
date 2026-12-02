@@ -22,6 +22,8 @@ export interface DistrictPlace { district: string; homes_p50: Num }
 export interface Impact {
   id: string; label: string;
   homes_added: RangeNum | null; homes_basis: string;
+  /** Paul (2026-11-30): the reason the run publishes no figure for this block (rail stop data missing); homes_added is null. */
+  not_available?: string;
   current_law_five_year: RangeNum | null;
   districts: { chamber: "lower" | "upper"; reached: number; of: number; most_homes: DistrictPlace[] }[] | null; districts_note: string;
   public_cost_per_added_home: { range: RangeNum; definition: string } | null; public_cost_note: string;
@@ -72,11 +74,13 @@ export function publicImpact(run: Doc, block: Block, lens: Result): Impact {
   const pmRange = pm ? rangeAt(run, block.run, `${bp}/public_money_per_home_induced`) : null;
   const limits = [get(run, `${bp}/limits`), ...(((get(run, `${bp}/notes`) as unknown[]) ?? []))].flatMap((x) => (Array.isArray(x) ? x : [x])).filter((x): x is string => typeof x === "string" && x.length > 0);
   for (const l of lens.lenses) if (l.basis !== "full") limits.push(`${l.name}: ${l.basis}.`);
+  const na = get(run, `${bp}/not_available`);
+  if (typeof na === "string") { homes = null; homes_basis = na; }
   return {
-    id: block.id, label: block.label, homes_added: homes, homes_basis,
+    id: block.id, label: block.label, homes_added: homes, homes_basis, ...(typeof na === "string" ? { not_available: na } : {}),
     current_law_five_year: rangeAt(run, block.run, "/baseline/five_year_total"),
-    districts: districts && districts.length ? districts : null,
-    districts_note: districts && districts.length ? "districts where the median adds at least one home; the five with the most homes are listed as places, not ranked for action" : "the run publishes no district split for this block",
+    districts: typeof na !== "string" && districts && districts.length ? districts : null,
+    districts_note: typeof na === "string" ? na : districts && districts.length ? "districts where the median adds at least one home; the five with the most homes are listed as places, not ranked for action" : "the run publishes no district split for this block",
     public_cost_per_added_home: pmRange ? { range: pmRange, definition: String(pm?.["definition"] ?? "") } : null,
     public_cost_note: pmRange ? "public money per home that needs some, as the run publishes it (USD)" : PUBLIC_COST_NOT_ESTIMATED,
     beneficiaries: null, beneficiaries_note: BENEFICIARIES_NOTE,

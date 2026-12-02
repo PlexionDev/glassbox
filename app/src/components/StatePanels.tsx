@@ -19,6 +19,7 @@ import { bustCoverage, parseDisplayFigures, type DisplayFiguresFile } from "../.
 import { BustCoverage } from "./workspace/RangeContext.tsx";
 import { namedCodes, plainCodes } from "../../lib/plain.ts";
 import { BaselineLawsPanel } from "./BaselineLawsPanel.tsx";
+import { FigureSources } from "./Provenance.tsx";
 
 /** The public-budget scenarios a state page offers (current law and the five benchmarks). */
 const FISCAL_CHOICES: { id: string; label: string }[] = [
@@ -88,6 +89,13 @@ export function StatePanels() {
           <h2 id="bp-title">Baseline panel: {p.state} under current law</h2>
           <p>If nothing changes, about <strong><Fig p={p} c={p.baseline.state.five_year} /></strong> are likely to be permitted in {p.state} over {years[0]} to {years[years.length - 1]} (typical economy). About one outcome in five falls outside the 80% range.</p>
           <BustCoverage line={bustCoverage(figs)} className="step-note" />
+          <FigureSources label="Show sources" meta={{
+            id: "baseline", topic: "baseline",
+            title: `${p.state}: homes likely permitted under current law`,
+            figure: `About ${rangeText(p.baseline.state.five_year)} likely permitted in ${p.state}, ${years[0]} to ${years[years.length - 1]}`,
+            what: "median and 80% range of homes likely permitted over five years under current law, typical economy",
+            lines: [citeText(p, p.baseline.state.five_year), `bundles/${p.abbr.toLowerCase()}/state_panel.json#/baseline/state/five_year`],
+          }} />
           <div className="table-wrap">
             <table className="data-table">
               <caption>Homes likely permitted per year, current law</caption>
@@ -159,11 +167,17 @@ export function StatePanels() {
           <BundleGate url={`${BASE}bundles/${p.abbr.toLowerCase()}/districts`}>{(b) => <DistrictMap bundle={b} />}</BundleGate>
         </section>
 
-        <details className="panel reproduce">
-          <summary>Sources: the runs behind this page</summary>
-          <ul>{Object.entries(p.runs).map(([k, r]) => <li key={k}>{k}: run {r.run_id}, model {r.model_code_sha256}, {r.path} (SHA-256 {r.sha256.slice(0, 16)}), command <code>{r.command}</code></li>)}</ul>
-          <p className="step-note">{p.about}</p>
-        </details>
+        <section className="panel reproduce" aria-labelledby="runs-title">
+          <h2 id="runs-title">Sources: the runs behind this page</h2>
+          <p className="step-note">{plainCodes(p.about)}</p>
+          <FigureSources label="Show the runs and their sources" meta={{
+            id: "runs", topic: "baseline",
+            title: `${p.state}: state page`,
+            figure: `The runs behind the ${p.state} page`,
+            what: "every figure on this page, read from these runs",
+            lines: Object.values(p.runs).map((r) => `run ${r.run_id} (${r.path})`).concat(`bundles/${p.abbr.toLowerCase()}/state_panel.json#/runs`),
+          }} />
+        </section>
       </>}
     </div>
   );

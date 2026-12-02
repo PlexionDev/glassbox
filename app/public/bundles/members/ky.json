@@ -1,0 +1,975 @@
+{
+ "schema_version": 1,
+ "state": "KY",
+ "as_of": "2026-11-26",
+ "source": "Open States people repository (CC0 1.0), github.com/openstates/people",
+ "fields": "name, chamber, district; our district id where a district bundle exists; the member's page on an official site",
+ "members": [
+  {
+   "name": "Steven Rudy",
+   "chamber": "house",
+   "district": "1",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=1"
+  },
+  {
+   "name": "Kim Holloway",
+   "chamber": "house",
+   "district": "2",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=2"
+  },
+  {
+   "name": "Randy Bridges",
+   "chamber": "house",
+   "district": "3",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=3"
+  },
+  {
+   "name": "Wade Williams",
+   "chamber": "house",
+   "district": "4",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=4"
+  },
+  {
+   "name": "Mary Beth Imes",
+   "chamber": "house",
+   "district": "5",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=5"
+  },
+  {
+   "name": "Chris Freeland",
+   "chamber": "house",
+   "district": "6",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=6"
+  },
+  {
+   "name": "Suzanne Miles",
+   "chamber": "house",
+   "district": "7",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=7"
+  },
+  {
+   "name": "Walker Thomas",
+   "chamber": "house",
+   "district": "8",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=8"
+  },
+  {
+   "name": "Myron Dossett",
+   "chamber": "house",
+   "district": "9",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=9"
+  },
+  {
+   "name": "Josh Calloway",
+   "chamber": "house",
+   "district": "10",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=10"
+  },
+  {
+   "name": "J.T. Payne",
+   "chamber": "house",
+   "district": "11",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=11"
+  },
+  {
+   "name": "Jim Gooch",
+   "chamber": "house",
+   "district": "12",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=12"
+  },
+  {
+   "name": "D.J. Johnson",
+   "chamber": "house",
+   "district": "13",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=13"
+  },
+  {
+   "name": "Scott Lewis",
+   "chamber": "house",
+   "district": "14",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=14"
+  },
+  {
+   "name": "Rebecca Raymer",
+   "chamber": "house",
+   "district": "15",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=15"
+  },
+  {
+   "name": "Jason Petrie",
+   "chamber": "house",
+   "district": "16",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=16"
+  },
+  {
+   "name": "Robert Duvall",
+   "chamber": "house",
+   "district": "17",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=17"
+  },
+  {
+   "name": "Samara Heavrin",
+   "chamber": "house",
+   "district": "18",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=18"
+  },
+  {
+   "name": "Michael Meredith",
+   "chamber": "house",
+   "district": "19",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=19"
+  },
+  {
+   "name": "Kevin Jackson",
+   "chamber": "house",
+   "district": "20",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=20"
+  },
+  {
+   "name": "Amy Neighbors",
+   "chamber": "house",
+   "district": "21",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=21"
+  },
+  {
+   "name": "Shawn McPherson",
+   "chamber": "house",
+   "district": "22",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=22"
+  },
+  {
+   "name": "Steve Riley",
+   "chamber": "house",
+   "district": "23",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=23"
+  },
+  {
+   "name": "Ryan Bivens",
+   "chamber": "house",
+   "district": "24",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=24"
+  },
+  {
+   "name": "Steve Bratcher",
+   "chamber": "house",
+   "district": "25",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=25"
+  },
+  {
+   "name": "Peyton Griffee",
+   "chamber": "house",
+   "district": "26",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=26"
+  },
+  {
+   "name": "Nancy Tate",
+   "chamber": "house",
+   "district": "27",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=27"
+  },
+  {
+   "name": "Jared Bauman",
+   "chamber": "house",
+   "district": "28",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=28"
+  },
+  {
+   "name": "Chris Lewis",
+   "chamber": "house",
+   "district": "29",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=29"
+  },
+  {
+   "name": "Daniel Grossberg",
+   "chamber": "house",
+   "district": "30",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=30"
+  },
+  {
+   "name": "Susan Witten",
+   "chamber": "house",
+   "district": "31",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=31"
+  },
+  {
+   "name": "Tina Bojanowski",
+   "chamber": "house",
+   "district": "32",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=32"
+  },
+  {
+   "name": "Jason Nemes",
+   "chamber": "house",
+   "district": "33",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=33"
+  },
+  {
+   "name": "Sarah Stalker",
+   "chamber": "house",
+   "district": "34",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=34"
+  },
+  {
+   "name": "Lisa Willner",
+   "chamber": "house",
+   "district": "35",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=35"
+  },
+  {
+   "name": "John Hodgson",
+   "chamber": "house",
+   "district": "36",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=36"
+  },
+  {
+   "name": "Emily Callaway",
+   "chamber": "house",
+   "district": "37",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=37"
+  },
+  {
+   "name": "Rachel Roarx",
+   "chamber": "house",
+   "district": "38",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=38"
+  },
+  {
+   "name": "Matt Lockett",
+   "chamber": "house",
+   "district": "39",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=39"
+  },
+  {
+   "name": "Nima Kulkarni",
+   "chamber": "house",
+   "district": "40",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=40"
+  },
+  {
+   "name": "Mary Lou Marzian",
+   "chamber": "house",
+   "district": "41",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=34"
+  },
+  {
+   "name": "Joshua Watkins",
+   "chamber": "house",
+   "district": "42",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=42"
+  },
+  {
+   "name": "Pamela Stevenson",
+   "chamber": "house",
+   "district": "43",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=43"
+  },
+  {
+   "name": "Beverly Chester-Burton",
+   "chamber": "house",
+   "district": "44",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=44"
+  },
+  {
+   "name": "Adam Moore",
+   "chamber": "house",
+   "district": "45",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=45"
+  },
+  {
+   "name": "Al Gentry",
+   "chamber": "house",
+   "district": "46",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=46"
+  },
+  {
+   "name": "Felicia Rabourn",
+   "chamber": "house",
+   "district": "47",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=47"
+  },
+  {
+   "name": "Ken Fleming",
+   "chamber": "house",
+   "district": "48",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=48"
+  },
+  {
+   "name": "Thomas Huff",
+   "chamber": "house",
+   "district": "49",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=49"
+  },
+  {
+   "name": "Candy Massaroni",
+   "chamber": "house",
+   "district": "50",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=50"
+  },
+  {
+   "name": "Sarge Pollock",
+   "chamber": "house",
+   "district": "51",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=51"
+  },
+  {
+   "name": "Ken Upchurch",
+   "chamber": "house",
+   "district": "52",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=52"
+  },
+  {
+   "name": "James Tipton",
+   "chamber": "house",
+   "district": "53",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=53"
+  },
+  {
+   "name": "Daniel Elliott",
+   "chamber": "house",
+   "district": "54",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=54"
+  },
+  {
+   "name": "Kim King",
+   "chamber": "house",
+   "district": "55",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=55"
+  },
+  {
+   "name": "Dan Fister",
+   "chamber": "house",
+   "district": "56",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=56"
+  },
+  {
+   "name": "Erika Hancock",
+   "chamber": "house",
+   "district": "57",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=57"
+  },
+  {
+   "name": "Jennifer Decker",
+   "chamber": "house",
+   "district": "58",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=58"
+  },
+  {
+   "name": "David Osborne",
+   "chamber": "house",
+   "district": "59",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=59"
+  },
+  {
+   "name": "Marianne Proctor",
+   "chamber": "house",
+   "district": "60",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=60"
+  },
+  {
+   "name": "Savannah Maddox",
+   "chamber": "house",
+   "district": "61",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=61"
+  },
+  {
+   "name": "Tony Hampton",
+   "chamber": "house",
+   "district": "62",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=62"
+  },
+  {
+   "name": "Kim Banta",
+   "chamber": "house",
+   "district": "63",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=63"
+  },
+  {
+   "name": "Kim Moser",
+   "chamber": "house",
+   "district": "64",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=64"
+  },
+  {
+   "name": "Stephanie Dietz",
+   "chamber": "house",
+   "district": "65",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=65"
+  },
+  {
+   "name": "T.J. Roberts",
+   "chamber": "house",
+   "district": "66",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=66"
+  },
+  {
+   "name": "Matt Lehman",
+   "chamber": "house",
+   "district": "67",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=67"
+  },
+  {
+   "name": "Mike Clines",
+   "chamber": "house",
+   "district": "68",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=68"
+  },
+  {
+   "name": "Steven Doan",
+   "chamber": "house",
+   "district": "69",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=69"
+  },
+  {
+   "name": "William Lawrence",
+   "chamber": "house",
+   "district": "70",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=70"
+  },
+  {
+   "name": "Josh Bray",
+   "chamber": "house",
+   "district": "71",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=71"
+  },
+  {
+   "name": "Matt Koch",
+   "chamber": "house",
+   "district": "72",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=72"
+  },
+  {
+   "name": "Ryan Dotson",
+   "chamber": "house",
+   "district": "73",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=73"
+  },
+  {
+   "name": "David Hale",
+   "chamber": "house",
+   "district": "74",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=74"
+  },
+  {
+   "name": "Lindsey Burke",
+   "chamber": "house",
+   "district": "75",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=75"
+  },
+  {
+   "name": "Anne Donworth",
+   "chamber": "house",
+   "district": "76",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=76"
+  },
+  {
+   "name": "George Brown",
+   "chamber": "house",
+   "district": "77",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=77"
+  },
+  {
+   "name": "Mark Hart",
+   "chamber": "house",
+   "district": "78",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=78"
+  },
+  {
+   "name": "Chad Aull",
+   "chamber": "house",
+   "district": "79",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=79"
+  },
+  {
+   "name": "David Meade",
+   "chamber": "house",
+   "district": "80",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=80"
+  },
+  {
+   "name": "Deanna Gordon",
+   "chamber": "house",
+   "district": "81",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=81"
+  },
+  {
+   "name": "Nick Wilson",
+   "chamber": "house",
+   "district": "82",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=82"
+  },
+  {
+   "name": "Josh Branscum",
+   "chamber": "house",
+   "district": "83",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=83"
+  },
+  {
+   "name": "Chris Fugate",
+   "chamber": "house",
+   "district": "84",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=84"
+  },
+  {
+   "name": "Shane Baker",
+   "chamber": "house",
+   "district": "85",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=85"
+  },
+  {
+   "name": "Tom Smith",
+   "chamber": "house",
+   "district": "86",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=86"
+  },
+  {
+   "name": "Adam Bowling",
+   "chamber": "house",
+   "district": "87",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=87"
+  },
+  {
+   "name": "Vanessa Grossl",
+   "chamber": "house",
+   "district": "88",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=88"
+  },
+  {
+   "name": "Timmy Truett",
+   "chamber": "house",
+   "district": "89",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=89"
+  },
+  {
+   "name": "Derek Lewis",
+   "chamber": "house",
+   "district": "90",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=90"
+  },
+  {
+   "name": "Bill Wesley",
+   "chamber": "house",
+   "district": "91",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=91"
+  },
+  {
+   "name": "John Blanton",
+   "chamber": "house",
+   "district": "92",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=92"
+  },
+  {
+   "name": "Adrielle Camuel",
+   "chamber": "house",
+   "district": "93",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=93"
+  },
+  {
+   "name": "Mitch Whitaker",
+   "chamber": "house",
+   "district": "94",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=94"
+  },
+  {
+   "name": "Ashley Laferty",
+   "chamber": "house",
+   "district": "95",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=95"
+  },
+  {
+   "name": "Patrick Flannery",
+   "chamber": "house",
+   "district": "96",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=96"
+  },
+  {
+   "name": "Bobby McCool",
+   "chamber": "house",
+   "district": "97",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=97"
+  },
+  {
+   "name": "Aaron Thompson",
+   "chamber": "house",
+   "district": "98",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=98"
+  },
+  {
+   "name": "Richard White",
+   "chamber": "house",
+   "district": "99",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=99"
+  },
+  {
+   "name": "Scott Sharp",
+   "chamber": "house",
+   "district": "100",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=100"
+  },
+  {
+   "name": "Jason Howell",
+   "chamber": "senate",
+   "district": "1",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=101"
+  },
+  {
+   "name": "Danny Carroll",
+   "chamber": "senate",
+   "district": "2",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=102"
+  },
+  {
+   "name": "Craig Richardson",
+   "chamber": "senate",
+   "district": "3",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=103"
+  },
+  {
+   "name": "Robby Mills",
+   "chamber": "senate",
+   "district": "4",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=104"
+  },
+  {
+   "name": "Steve Meredith",
+   "chamber": "senate",
+   "district": "5",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=105"
+  },
+  {
+   "name": "Lindsey Tichenor",
+   "chamber": "senate",
+   "district": "6",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=106"
+  },
+  {
+   "name": "Aaron Reed",
+   "chamber": "senate",
+   "district": "7",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=107"
+  },
+  {
+   "name": "Gary Boswell",
+   "chamber": "senate",
+   "district": "8",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=108"
+  },
+  {
+   "name": "David Givens",
+   "chamber": "senate",
+   "district": "9",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=109"
+  },
+  {
+   "name": "Matt Deneen",
+   "chamber": "senate",
+   "district": "10",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=110"
+  },
+  {
+   "name": "Steve Rawlings",
+   "chamber": "senate",
+   "district": "11",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=111"
+  },
+  {
+   "name": "Amanda Bledsoe",
+   "chamber": "senate",
+   "district": "12",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=112"
+  },
+  {
+   "name": "Reggie Thomas",
+   "chamber": "senate",
+   "district": "13",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=113"
+  },
+  {
+   "name": "Jimmy Higdon",
+   "chamber": "senate",
+   "district": "14",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=114"
+  },
+  {
+   "name": "Rick Girdler",
+   "chamber": "senate",
+   "district": "15",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=115"
+  },
+  {
+   "name": "Max Wise",
+   "chamber": "senate",
+   "district": "16",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=116"
+  },
+  {
+   "name": "Matt Nunn",
+   "chamber": "senate",
+   "district": "17",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=117"
+  },
+  {
+   "name": "Robin Webb",
+   "chamber": "senate",
+   "district": "18",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=118"
+  },
+  {
+   "name": "Cassie Armstrong",
+   "chamber": "senate",
+   "district": "19",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=119"
+  },
+  {
+   "name": "Gex Williams",
+   "chamber": "senate",
+   "district": "20",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=120"
+  },
+  {
+   "name": "Brandon Storm",
+   "chamber": "senate",
+   "district": "21",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=121"
+  },
+  {
+   "name": "Don Douglas",
+   "chamber": "senate",
+   "district": "22",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=122"
+  },
+  {
+   "name": "Chris McDaniel",
+   "chamber": "senate",
+   "district": "23",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=123"
+  },
+  {
+   "name": "Shelley Frommeyer",
+   "chamber": "senate",
+   "district": "24",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=124"
+  },
+  {
+   "name": "Robert Stivers",
+   "chamber": "senate",
+   "district": "25",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=125"
+  },
+  {
+   "name": "Karen Berg",
+   "chamber": "senate",
+   "district": "26",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=126"
+  },
+  {
+   "name": "Steve West",
+   "chamber": "senate",
+   "district": "27",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=127"
+  },
+  {
+   "name": "Greg Elkins",
+   "chamber": "senate",
+   "district": "28",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=128"
+  },
+  {
+   "name": "Scott Madon",
+   "chamber": "senate",
+   "district": "29",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=129"
+  },
+  {
+   "name": "Brandon Smith",
+   "chamber": "senate",
+   "district": "30",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=130"
+  },
+  {
+   "name": "Phillip Wheeler",
+   "chamber": "senate",
+   "district": "31",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=131"
+  },
+  {
+   "name": "Mike Wilson",
+   "chamber": "senate",
+   "district": "32",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=132"
+  },
+  {
+   "name": "Gerald Neal",
+   "chamber": "senate",
+   "district": "33",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=133"
+  },
+  {
+   "name": "Jared Carpenter",
+   "chamber": "senate",
+   "district": "34",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=134"
+  },
+  {
+   "name": "Keturah Herron",
+   "chamber": "senate",
+   "district": "35",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=135"
+  },
+  {
+   "name": "Julie Adams",
+   "chamber": "senate",
+   "district": "36",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=136"
+  },
+  {
+   "name": "Gary Clemons",
+   "chamber": "senate",
+   "district": "37",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=137"
+  },
+  {
+   "name": "Mike Nemes",
+   "chamber": "senate",
+   "district": "38",
+   "district_id": null,
+   "official_page": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=138"
+  }
+ ]
+}

@@ -238,6 +238,39 @@ def test_a_crawl_delay_beyond_what_a_run_can_honour_is_refused(monkeypatch):
         A.check("https://www2.census.gov/econ/x.txt")
 
 
+def test_a_long_crawl_delay_is_honoured_only_inside_the_waiting_block(monkeypatch, tmp_path):
+    """D-444: a 120 s Crawl-delay (Arizona's) is a rate, not a refusal: refused by default, allowed inside
+    honour_long_crawl_delay(), and every request to the host is then spaced by the full delay; above the cap it stays refused."""
+    from pipeline import bandwidth
+    monkeypatch.setattr(A, "_robots_text", lambda u: "User-agent: *\nCrawl-delay: 120\n")
+    monkeypatch.setattr(A, "_GATED", {"www.azleg.gov": "test basis"})
+    url = "https://www.azleg.gov/ars/9/00470-01.htm"
+    with pytest.raises(A.AccessRefused, match="Crawl-delay 120 s is longer than a run can honour \\(60 s"):
+        A.check(url)
+    with A.honour_long_crawl_delay():
+        assert A.check(url) == "test basis"
+        assert A.max_crawl_delay() == A.MAX_HONOURED_CRAWL_DELAY_S
+    assert A.max_crawl_delay() == A.MAX_CRAWL_DELAY_S  # the block ends: back to the run limit
+    with pytest.raises(A.AccessRefused):
+        A.check(url)
+    with pytest.raises(ValueError):
+        A.honour_long_crawl_delay(A.MAX_HONOURED_CRAWL_DELAY_S + 1)
+    bandwidth.configure(dict(bandwidth.DEFAULTS), tmp_path / "bw")
+    sleeps = []
+    monkeypatch.setattr(bandwidth.time, "sleep", lambda s: sleeps.append(s))
+    try:
+        m = bandwidth.meter()
+        for _ in range(2):
+            m.acquire(url)()
+        assert sleeps and 119.0 < sleeps[-1] <= 120.0
+    finally:
+        bandwidth._meter = None
+    monkeypatch.setattr(A, "_robots_text", lambda u: "User-agent: *\nCrawl-delay: 3600\n")
+    A._ROBOTS.clear()
+    with A.honour_long_crawl_delay(), pytest.raises(A.AccessRefused, match="Crawl-delay 3600"):
+        A.check(url)
+
+
 SNAP = "https://download.bls.gov/pub/time.series/cu/cu.data.1.AllItems"
 
 
@@ -377,3 +410,83 @@ def test_http_to_https_on_the_same_host_is_followed_but_not_a_downgrade(monkeypa
     _chain(monkeypatch, tmp_path, {"https://gis.ne.gov/robots.txt": "http://gis.ne.gov/robots.txt"})
     with pytest.raises(A.AccessRefused, match="not https"):
         A._robots_text("https://gis.ne.gov/robots.txt")
+
+
+def test_robots_reads_and_downloads_verify_tls_against_the_same_bundle(monkeypatch):
+    """D-444: robots.txt reads (follow_redirects=False) and urlopen() use the CA bundle download() uses, so a host whose
+    root is only in the bundle is not misread as 'robots unavailable'; verification stays on."""
+    import ssl
+    import urllib.request
+    ctx = ssl.create_default_context()
+    monkeypatch.setattr(http, "_ssl_context", lambda: ctx)
+    built = []
+    real = urllib.request.build_opener
+
+    def capture(*handlers):
+        built.append(handlers)
+        raise RuntimeError("stop before any request")
+    monkeypatch.setattr(urllib.request, "build_opener", capture)
+    monkeypatch.setattr(A, "is_robots_fetch", lambda u: True)
+    with pytest.raises(RuntimeError, match="stop before any request"):
+        http.open_url("https://example.test/robots.txt", timeout=5, follow_redirects=False)
+    https = [h for h in built[0] if isinstance(h, urllib.request.HTTPSHandler)]
+    assert https and https[0]._context is ctx and ctx.verify_mode == ssl.CERT_REQUIRED
+    monkeypatch.setattr(urllib.request, "build_opener", real)
+    assert any(isinstance(h, urllib.request.HTTPSHandler) for h in real(*http._https_handlers()).handlers)
+
+
+# ---------------------------------------------------------------- D-444 narrow rule (Paul, 2026-11-30)
+_R = A.NARROW_FILES["hcd_apr_table_a2"]
+_FILE = f"https://{_R['file_host']}{_R['file_path']}?X-Amz-Signature=abc"
+_PAGE = '<a href="' + _R["download_url"] + '">tablea2.csv</a> {"id":"' + _R["resource_id"] + '","last_modified":"2026-11-27T17:04:59"}'
+
+
+@pytest.fixture()
+def _narrow(monkeypatch, tmp_path):
+    """The linking page and the download URL pass robots; the storage host's robots file cannot be read (HTTP 400)."""
+    def robots(u):
+        if A.NARROW_FILES["hcd_apr_table_a2"]["file_host"] in u:
+            raise A.AccessRefused(f"{u}: robots unreadable (HTTP 400)")
+        return ""
+    monkeypatch.setattr(A, "_robots_text", robots)
+    monkeypatch.setattr(A, "_GATED", {"data.ca.gov": "test basis", "publish.data.ca.gov": "test basis"})
+    monkeypatch.setattr(A, "NARROW_LEDGER", tmp_path / "ledger.json")
+    yield
+    A.narrow_close("hcd_apr_table_a2")
+
+
+def test_narrow_rule_allows_only_its_file_reached_by_its_redirect_after_the_linking_page(_narrow):
+    with pytest.raises(A.AccessRefused):
+        A.check(_FILE)  # before the linking page is read (no terms basis of its own, robots unreadable)
+    assert A.narrow_open("hcd_apr_table_a2", fetch_page=lambda u: _PAGE) == "2026-11-27T17:04:59"
+    with pytest.raises(A.AccessRefused):
+        A.check(_FILE)  # not reached by the download URL's redirect
+    with A.redirect_from(_R["download_url"]):
+        assert A.check(_FILE).startswith("narrow rule hcd_apr_table_a2")
+        for other in (f"https://{_R['file_host']}/ckan-cdt-prod/ckan-cdt-prod/resources/other/tablea.csv",
+                      f"https://{_R['file_host']}/",
+                      f"https://other.r2.cloudflarestorage.com{_R['file_path']}",
+                      f"http://{_R['file_host']}{_R['file_path']}"):
+            with pytest.raises(A.AccessRefused):
+                A.check(other)
+    with A.redirect_from("https://publish.data.ca.gov/dataset/x/resource/y/download/tablea.csv"), pytest.raises(A.AccessRefused):
+        A.check(_FILE)  # a redirect from any other download URL
+    A.narrow_close("hcd_apr_table_a2")
+    with A.redirect_from(_R["download_url"]), pytest.raises(A.AccessRefused):
+        A.check(_FILE)  # the rule ends with its block
+
+
+def test_narrow_rule_keeps_a_refusal_on_the_linking_page_final(_narrow, monkeypatch):
+    monkeypatch.setattr(A, "_robots_text", lambda u: "User-agent: *\nDisallow: /dataset/\n")
+    with pytest.raises(A.AccessRefused, match="disallowed by"):
+        A.narrow_open("hcd_apr_table_a2", fetch_page=lambda u: _PAGE)
+    with A.redirect_from(_R["download_url"]), pytest.raises(A.AccessRefused):
+        A.check(_FILE)
+
+
+def test_narrow_rule_needs_the_link_and_allows_one_fetch_per_release(_narrow):
+    with pytest.raises(A.AccessRefused, match="not linked"):
+        A.narrow_open("hcd_apr_table_a2", fetch_page=lambda u: "<html>no link</html>")
+    A.NARROW_LEDGER.write_text('{"fetches": [{"rule": "hcd_apr_table_a2", "release": "2026-11-27T17:04:59"}]}')
+    with pytest.raises(A.AccessRefused, match="fetched once already"):
+        A.narrow_open("hcd_apr_table_a2", fetch_page=lambda u: _PAGE)

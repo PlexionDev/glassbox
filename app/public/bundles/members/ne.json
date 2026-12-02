@@ -1,0 +1,352 @@
+{
+ "schema_version": 1,
+ "state": "NE",
+ "as_of": "2026-11-26",
+ "source": "Open States people repository (CC0 1.0), github.com/openstates/people",
+ "fields": "name, chamber, district; our district id where a district bundle exists; the member's page on an official site",
+ "members": [
+  {
+   "name": "Bob Hallstrom",
+   "chamber": "unicameral",
+   "district": "1",
+   "district_id": null,
+   "official_page": "https://nebraskalegislature.gov/senators/landing-pages/index.php?District=1"
+  },
+  {
+   "name": "Rob Clements",
+   "chamber": "unicameral",
+   "district": "2",
+   "district_id": null,
+   "official_page": "https://nebraskalegislature.gov/senators/landing-pages/index.php?District=2"
+  },
+  {
+   "name": "Victor Rountree",
+   "chamber": "unicameral",
+   "district": "3",
+   "district_id": null,
+   "official_page": "https://nebraskalegislature.gov/senators/landing-pages/index.php?District=3"
+  },
+  {
+   "name": "Brad von Gillern",
+   "chamber": "unicameral",
+   "district": "4",
+   "district_id": null,
+   "official_page": "https://nebraskalegislature.gov/senators/landing-pages/index.php?District=4"
+  },
+  {
+   "name": "Margo Juarez",
+   "chamber": "unicameral",
+   "district": "5",
+   "district_id": null,
+   "official_page": "https://nebraskalegislature.gov/senators/landing-pages/index.php?District=5"
+  },
+  {
+   "name": "Machaela Cavanaugh",
+   "chamber": "unicameral",
+   "district": "6",
+   "district_id": null,
+   "official_page": "https://nebraskalegislature.gov/senators/landing-pages/index.php?District=6"
+  },
+  {
+   "name": "Dunixi Guereca",
+   "chamber": "unicameral",
+   "district": "7",
+   "district_id": null,
+   "official_page": "https://nebraskalegislature.gov/senators/landing-pages/index.php?District=7"
+  },
+  {
+   "name": "Megan Hunt",
+   "chamber": "unicameral",
+   "district": "8",
+   "district_id": null,
+   "official_page": "https://nebraskalegislature.gov/senators/landing-pages/index.php?District=8"
+  },
+  {
+   "name": "John Cavanaugh",
+   "chamber": "unicameral",
+   "district": "9",
+   "district_id": null,
+   "official_page": "https://nebraskalegislature.gov/senators/landing-pages/index.php?District=9"
+  },
+  {
+   "name": "Wendy DeBoer",
+   "chamber": "unicameral",
+   "district": "10",
+   "district_id": null,
+   "official_page": "https://nebraskalegislature.gov/senators/landing-pages/index.php?District=10"
+  },
+  {
+   "name": "Terrell McKinney",
+   "chamber": "unicameral",
+   "district": "11",
+   "district_id": null,
+   "official_page": "https://nebraskalegislature.gov/senators/landing-pages/index.php?District=11"
+  },
+  {
+   "name": "Merv Riepe",
+   "chamber": "unicameral",
+   "district": "12",
+   "district_id": null,
+   "official_page": "https://nebraskalegislature.gov/senators/landing-pages/index.php?District=12"
+  },
+  {
+   "name": "Ashlei Spivey",
+   "chamber": "unicameral",
+   "district": "13",
+   "district_id": null,
+   "official_page": "https://nebraskalegislature.gov/senators/landing-pages/index.php?District=13"
+  },
+  {
+   "name": "John Arch",
+   "chamber": "unicameral",
+   "district": "14",
+   "district_id": null,
+   "official_page": "https://nebraskalegislature.gov/senators/landing-pages/index.php?District=14"
+  },
+  {
+   "name": "Woody Wordekemper",
+   "chamber": "unicameral",
+   "district": "15",
+   "district_id": null,
+   "official_page": "https://nebraskalegislature.gov/senators/landing-pages/index.php?District=15"
+  },
+  {
+   "name": "Ben Hansen",
+   "chamber": "unicameral",
+   "district": "16",
+   "district_id": null,
+   "official_page": "https://nebraskalegislature.gov/senators/landing-pages/index.php?District=16"
+  },
+  {
+   "name": "Glen Meyer",
+   "chamber": "unicameral",
+   "district": "17",
+   "district_id": null,
+   "official_page": "https://nebraskalegislature.gov/senators/landing-pages/index.php?District=17"
+  },
+  {
+   "name": "Christy Armendariz",
+   "chamber": "unicameral",
+   "district": "18",
+   "district_id": null,
+   "official_page": "https://nebraskalegislature.gov/senators/landing-pages/index.php?District=18"
+  },
+  {
+   "name": "Robert Dover",
+   "chamber": "unicameral",
+   "district": "19",
+   "district_id": null,
+   "official_page": "https://nebraskalegislature.gov/senators/landing-pages/index.php?District=19"
+  },
+  {
+   "name": "John Fredrickson",
+   "chamber": "unicameral",
+   "district": "20",
+   "district_id": null,
+   "official_page": "https://nebraskalegislature.gov/senators/landing-pages/index.php?District=20"
+  },
+  {
+   "name": "Beau Ballard",
+   "chamber": "unicameral",
+   "district": "21",
+   "district_id": null,
+   "official_page": "https://nebraskalegislature.gov/senators/landing-pages/index.php?District=21"
+  },
+  {
+   "name": "Mike Moser",
+   "chamber": "unicameral",
+   "district": "22",
+   "district_id": null,
+   "official_page": "https://nebraskalegislature.gov/senators/landing-pages/index.php?District=22"
+  },
+  {
+   "name": "Jared Storm",
+   "chamber": "unicameral",
+   "district": "23",
+   "district_id": null,
+   "official_page": "https://nebraskalegislature.gov/senators/landing-pages/index.php?District=23"
+  },
+  {
+   "name": "Jana Hughes",
+   "chamber": "unicameral",
+   "district": "24",
+   "district_id": null,
+   "official_page": "https://nebraskalegislature.gov/senators/landing-pages/index.php?District=24"
+  },
+  {
+   "name": "Carolyn Bosn",
+   "chamber": "unicameral",
+   "district": "25",
+   "district_id": null,
+   "official_page": "https://nebraskalegislature.gov/senators/landing-pages/index.php?District=25"
+  },
+  {
+   "name": "George Dungan",
+   "chamber": "unicameral",
+   "district": "26",
+   "district_id": null,
+   "official_page": "https://nebraskalegislature.gov/senators/landing-pages/index.php?District=26"
+  },
+  {
+   "name": "Jason Prokop",
+   "chamber": "unicameral",
+   "district": "27",
+   "district_id": null,
+   "official_page": "https://nebraskalegislature.gov/senators/landing-pages/index.php?District=27"
+  },
+  {
+   "name": "Jane Raybould",
+   "chamber": "unicameral",
+   "district": "28",
+   "district_id": null,
+   "official_page": "https://nebraskalegislature.gov/senators/landing-pages/index.php?District=28"
+  },
+  {
+   "name": "Eliot Bostar",
+   "chamber": "unicameral",
+   "district": "29",
+   "district_id": null,
+   "official_page": "https://nebraskalegislature.gov/senators/landing-pages/index.php?District=29"
+  },
+  {
+   "name": "Myron Dorn",
+   "chamber": "unicameral",
+   "district": "30",
+   "district_id": null,
+   "official_page": "https://nebraskalegislature.gov/senators/landing-pages/index.php?District=30"
+  },
+  {
+   "name": "Kathleen Kauth",
+   "chamber": "unicameral",
+   "district": "31",
+   "district_id": null,
+   "official_page": "https://nebraskalegislature.gov/senators/landing-pages/index.php?District=31"
+  },
+  {
+   "name": "Tom Brandt",
+   "chamber": "unicameral",
+   "district": "32",
+   "district_id": null,
+   "official_page": "https://nebraskalegislature.gov/senators/landing-pages/index.php?District=32"
+  },
+  {
+   "name": "Dan Lonowski",
+   "chamber": "unicameral",
+   "district": "33",
+   "district_id": null,
+   "official_page": "https://nebraskalegislature.gov/senators/landing-pages/index.php?District=33"
+  },
+  {
+   "name": "Loren Lippincott",
+   "chamber": "unicameral",
+   "district": "34",
+   "district_id": null,
+   "official_page": "https://nebraskalegislature.gov/senators/landing-pages/index.php?District=34"
+  },
+  {
+   "name": "Dan Quick",
+   "chamber": "unicameral",
+   "district": "35",
+   "district_id": null,
+   "official_page": "https://nebraskalegislature.gov/senators/landing-pages/index.php?District=35"
+  },
+  {
+   "name": "Rick Holdcroft",
+   "chamber": "unicameral",
+   "district": "36",
+   "district_id": null,
+   "official_page": "https://nebraskalegislature.gov/senators/landing-pages/index.php?District=36"
+  },
+  {
+   "name": "Stan Clouse",
+   "chamber": "unicameral",
+   "district": "37",
+   "district_id": null,
+   "official_page": "https://nebraskalegislature.gov/senators/landing-pages/index.php?District=37"
+  },
+  {
+   "name": "Dave Murman",
+   "chamber": "unicameral",
+   "district": "38",
+   "district_id": null,
+   "official_page": "https://nebraskalegislature.gov/senators/landing-pages/index.php?District=38"
+  },
+  {
+   "name": "Tony Sorrentino",
+   "chamber": "unicameral",
+   "district": "39",
+   "district_id": null,
+   "official_page": "https://nebraskalegislature.gov/senators/landing-pages/index.php?District=39"
+  },
+  {
+   "name": "Barry DeKay",
+   "chamber": "unicameral",
+   "district": "40",
+   "district_id": null,
+   "official_page": "https://nebraskalegislature.gov/senators/landing-pages/index.php?District=40"
+  },
+  {
+   "name": "Fred Meyer",
+   "chamber": "unicameral",
+   "district": "41",
+   "district_id": null,
+   "official_page": "https://nebraskalegislature.gov/senators/landing-pages/index.php?District=41"
+  },
+  {
+   "name": "Mike Jacobson",
+   "chamber": "unicameral",
+   "district": "42",
+   "district_id": null,
+   "official_page": "https://nebraskalegislature.gov/senators/landing-pages/index.php?District=42"
+  },
+  {
+   "name": "Tanya Storer",
+   "chamber": "unicameral",
+   "district": "43",
+   "district_id": null,
+   "official_page": "https://nebraskalegislature.gov/senators/landing-pages/index.php?District=43"
+  },
+  {
+   "name": "Teresa Ibach",
+   "chamber": "unicameral",
+   "district": "44",
+   "district_id": null,
+   "official_page": "https://nebraskalegislature.gov/senators/landing-pages/index.php?District=44"
+  },
+  {
+   "name": "Rita Sanders",
+   "chamber": "unicameral",
+   "district": "45",
+   "district_id": null,
+   "official_page": "https://nebraskalegislature.gov/senators/landing-pages/index.php?District=45"
+  },
+  {
+   "name": "Danielle Conrad",
+   "chamber": "unicameral",
+   "district": "46",
+   "district_id": null,
+   "official_page": "https://nebraskalegislature.gov/senators/landing-pages/index.php?District=46"
+  },
+  {
+   "name": "Paul Strommen",
+   "chamber": "unicameral",
+   "district": "47",
+   "district_id": null,
+   "official_page": "https://nebraskalegislature.gov/senators/landing-pages/index.php?District=47"
+  },
+  {
+   "name": "Brian Hardin",
+   "chamber": "unicameral",
+   "district": "48",
+   "district_id": null,
+   "official_page": "https://nebraskalegislature.gov/senators/landing-pages/index.php?District=48"
+  },
+  {
+   "name": "Bob Andersen",
+   "chamber": "unicameral",
+   "district": "49",
+   "district_id": null,
+   "official_page": "https://nebraskalegislature.gov/senators/landing-pages/index.php?District=49"
+  }
+ ]
+}

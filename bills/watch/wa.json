@@ -1,0 +1,128 @@
+{
+ "schema_version": 1,
+ "state": "WA",
+ "state_name": "Washington",
+ "checked_utc": "2026-12-01T05:13:44Z",
+ "check_date": "2026-12-01",
+ "verdict": "read",
+ "session": {
+  "name": "2027-2028 Regular Session",
+  "ends": "2028-04-26",
+  "basis": "Open States lists the session and its end date from the state's own records; the bills' own actions decide enactment and vetoes."
+ },
+ "rule": {
+  "file": "bills/watch/housing_rule.yaml",
+  "sha256": "5041b5d0243071190d4dd0675b1e457c1b109d53849ed3ae199e1c73a7bd2682",
+  "relevance_sha256": "ca00db3b5186bcca546832228ba95e9776b8a08eec8cd457dc466c05a8fc84d6"
+ },
+ "access": {
+  "channel": "Open States API v3",
+  "reads": [
+   {
+    "url": "https://v3.openstates.org/jurisdictions/ocd-jurisdiction/country:us/state:wa/government?include=legislative_sessions",
+    "accessed_utc": "2026-12-01T05:13:44Z",
+    "verdict": "read",
+    "bytes": 2846,
+    "sha256": "6c1e0f6a967c9ccbf1056df6e349394d101c2f62ac35450dac5f7498b6883e7a"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Awa%2Fgovernment&session=2027-2028&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&updated_since=2026-11-28T04%3A09%3A15Z&page=1",
+    "accessed_utc": "2026-12-01T05:13:52Z",
+    "verdict": "refused or error",
+    "reason": "HTTPError: HTTP Error 400: Bad Request"
+   }
+  ],
+  "session": "2027-2028",
+  "session_info": {
+   "identifier": "2027-2028",
+   "name": "2027-2028 Regular Session",
+   "start_date": "2027-01-11",
+   "end_date": "2028-04-26"
+  },
+  "progress": {
+   "complete": true,
+   "bills": 0,
+   "next_page": 1
+  },
+  "source": "Open States API v3 (openstates.org, a third party that gathers the records from the state's own site)"
+ },
+ "bills_in_record": 0,
+ "bills": [],
+ "encoded_checks": [],
+ "summary": "0 housing bills in Washington's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox); 0 new or changed since the last check.",
+ "last_read": "2026-12-01T05:13:44Z",
+ "rule_change": {
+  "before": 0,
+  "after": 0,
+  "terms": [
+   "security deposits?",
+   "rent stabilization"
+  ]
+ },
+ "source": "Open States API v3 (openstates.org, a third party that gathers the records from the state's own site)",
+ "cross_check": {
+  "source": "LegiScan (legiscan.com), data under CC BY 4.0",
+  "checked": "2026-12-01",
+  "verdict": "read",
+  "read": {
+   "url": "https://api.legiscan.com/?op=getMasterList&state=WA",
+   "accessed_utc": "2026-12-01T05:13:52Z",
+   "verdict": "read",
+   "bytes": 1611326,
+   "sha256": "6127ba15668388cd41774970c7abe8b6dd941d451ae5405e23e9643ed3c7edd8"
+  },
+  "notes": [
+   "HB 1010: listed by LegiScan as a housing bill, not in the list shown",
+   "HB 1075: listed by LegiScan as a housing bill, not in the list shown",
+   "HB 1096: listed by LegiScan as a housing bill, not in the list shown",
+   "HB 1108: listed by LegiScan as a housing bill, not in the list shown",
+   "HB 1164: listed by LegiScan as a housing bill, not in the list shown",
+   "HB 1177: listed by LegiScan as a housing bill, not in the list shown",
+   "HB 1183: listed by LegiScan as a housing bill, not in the list shown",
+   "HB 1191: listed by LegiScan as a housing bill, not in the list shown",
+   "HB 1195: listed by LegiScan as a housing bill, not in the list shown",
+   "HB 1204: listed by LegiScan as a housing bill, not in the list shown",
+   "HB 1206: listed by LegiScan as a housing bill, not in the list shown",
+   "HB 1235: listed by LegiScan as a housing bill, not in the list shown",
+   "HB 1263: listed by LegiScan as a housing bill, not in the list shown",
+   "HB 1299: listed by LegiScan as a housing bill, not in the list shown",
+   "HB 1345: listed by LegiScan as a housing bill, not in the list shown",
+   "HB 1353: listed by LegiScan as a housing bill, not in the list shown",
+   "HB 1358: listed by LegiScan as a housing bill, not in the list shown",
+   "HB 1429: listed by LegiScan as a housing bill, not in the list shown",
+   "HB 1438: listed by LegiScan as a housing bill, not in the list shown",
+   "HB 1443: listed by LegiScan as a housing bill, not in the list shown",
+   "HB 1480: listed by LegiScan as a housing bill, not in the list shown",
+   "HB 1491: listed by LegiScan as a housing bill, not in the list shown",
+   "HB 1494: listed by LegiScan as a housing bill, not in the list shown",
+   "HB 1542: listed by LegiScan as a housing bill, not in the list shown",
+   "HB 1621: listed by LegiScan as a housing bill, not in the list shown",
+   "HB 1687: listed by LegiScan as a housing bill, not in the list shown",
+   "HB 1717: listed by LegiScan as a housing bill, not in the list shown",
+   "HB 1760: listed by LegiScan as a housing bill, not in the list shown",
+   "HB 1763: listed by LegiScan as a housing bill, not in the list shown",
+   "HB 1768: listed by LegiScan as a housing bill, not in the list shown",
+   "HB 1800: listed by LegiScan as a housing bill, not in the list shown",
+   "HB 1840: listed by LegiScan as a housing bill, not in the list shown",
+   "HB 1859: listed by LegiScan as a housing bill, not in the list shown",
+   "HB 1867: listed by LegiScan as a housing bill, not in the list shown",
+   "HB 2006: listed by LegiScan as a housing bill, not in the list shown",
+   "HB 2024: listed by LegiScan as a housing bill, not in the list shown",
+   "HB 2027: listed by LegiScan as a housing bill, not in the list shown",
+   "HB 2072: listed by LegiScan as a housing bill, not in the list shown",
+   "HB 2135: listed by LegiScan as a housing bill, not in the list shown",
+   "HB 2141: listed by LegiScan as a housing bill, not in the list shown",
+   "HB 2151: listed by LegiScan as a housing bill, not in the list shown",
+   "HB 2227: listed by LegiScan as a housing bill, not in the list shown",
+   "HB 2228: listed by LegiScan as a housing bill, not in the list shown",
+   "HB 2236: listed by LegiScan as a housing bill, not in the list shown",
+   "HB 2266: listed by LegiScan as a housing bill, not in the list shown",
+   "HB 2269: listed by LegiScan as a housing bill, not in the list shown",
+   "HB 2316: listed by LegiScan as a housing bill, not in the list shown",
+   "HB 2346: listed by LegiScan as a housing bill, not in the list shown",
+   "HB 2359: listed by LegiScan as a housing bill, not in the list shown",
+   "HB 2370: listed by LegiScan as a housing bill, not in the list shown"
+  ],
+  "notes_total": 119
+ }
+}

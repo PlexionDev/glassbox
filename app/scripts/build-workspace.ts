@@ -178,6 +178,15 @@ export function buildWorkspace(outputsDir: string) {
     const scen = c.scenario === "adu_all_types" ? "/adu_all_types_scenario" : `/scenarios/${(doc.scenarios as Json[]).findIndex((s) => s.scenario === c.scenario)}`;
     const ys = (e: Economy) => `${econ(e)}/scenarios/${c.scenario}`;
     const sameAsTypical = (e: Economy) => e === "typical" || c.conditions[e]?.same_as_typical === true;
+    // Paul (2026-11-30): a choice, county or district with no figure (rail stop data missing) carries its reason and no cites.
+    const naNull = (_: string) => Object.fromEntries(ECON.map((x) => [x, null])) as Record<Economy, null>;
+    const naCites = (why: string) => ({ added_five_year: naNull("five"), added_by_year: null, with_policy_by_year: null, with_policy_five_year: null, not_available: why });
+    if (c.not_available) {
+      (state.policy as Json)[id] = { added_by_year: naNull("y"), with_policy_by_year: naNull("w"), added_five_year: naNull("a"), with_policy_five_year: naNull("f"), not_available: c.not_available };
+      for (const ct of Object.values(counties)) (ct.policy as Json)[id] = naCites(c.not_available);
+      for (const ch of ["house", "senate"] as const) for (const d of Object.values(districts[ch]!)) (d.policy as Json)[id] = naCites(c.not_available);
+      continue;
+    }
     const st = {
       added_by_year: Object.fromEntries(ECON.map((e) => [e, cite(c.run, `${ys(e)}/added_by_year`)])),
       with_policy_by_year: Object.fromEntries(ECON.map((e) => [e, cite(c.run, `${ys(e)}/with_reform_by_year`)])),
@@ -195,6 +204,7 @@ export function buildWorkspace(outputsDir: string) {
     crow.forEach((k, i) => {
       const ct = counties[String(k.geoid)];
       if (!ct) throw new Error(`${id}: county ${String(k.geoid)} not in the current-law run`);
+      if (typeof k.not_available === "string") { (ct.policy as Json)[id] = naCites(k.not_available); return; }
       const q = cite(c.run, `${scen}/counties/${i}/five_year_total`);
       const j = ycb.findIndex((r) => r.geoid === k.geoid);
       const yp = `${Y}/counties/${j}/scenarios/${c.scenario}`;
@@ -210,8 +220,9 @@ export function buildWorkspace(outputsDir: string) {
     for (const [ch, side] of [["house", "lower"], ["senate", "upper"]] as const) {
       const ydb = pointer(doc, `${Y}/districts/${side}`) as Json[];
       ((doc.district_increments as Json)[side] as Json[]).forEach((d, i) => {
-        const h = ((d.homes_added_five_year as Json)?.[c.scenario]) as { reached: boolean } | undefined;
+        const h = ((d.homes_added_five_year as Json)?.[c.scenario]) as { reached: boolean; not_available?: string } | undefined;
         if (!h) return;
+        if (typeof h.not_available === "string") { (districts[ch]![String(d.district)]!.policy as Json)[id] = { ...naCites(h.not_available), reached: false }; return; }
         const q = cite(c.run, `/district_increments/${side}/${i}/homes_added_five_year/${c.scenario}/homes_added_five_year`);
         const j = ydb.findIndex((r) => r.district === d.district);
         const yp = `${Y}/districts/${side}/${j}/scenarios/${c.scenario}`;
@@ -236,6 +247,7 @@ export function buildWorkspace(outputsDir: string) {
     if (q[0] !== b.p10 || q[1] !== b.p50 || q[2] !== b.p90) throw new Error(`current law ${e}: differs from the bundle`);
     for (const id of WORKSPACE_BILLS) {
       const c = a.choices.find((x) => x.id === id)!;
+      if (c.not_available) { if (stt.policy[id]!.added_five_year[e]) throw new Error(`${id} ${e}: not available, yet the workspace carries a figure`); continue; }
       const want = c.conditions[e]!.five_year;
       const got = stt.policy[id]!.added_five_year[e]!.q as Q;
       if (got[0] !== want.p10 || got[1] !== want.p50 || got[2] !== want.p90) throw new Error(`${id} ${e}: added homes differ from the bundle`);

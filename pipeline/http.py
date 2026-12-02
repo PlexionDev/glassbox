@@ -85,13 +85,20 @@ class _CheckedRedirect(urllib.request.HTTPRedirectHandler):
         from pipeline import source_access
         same_host_robots = source_access.is_robots_fetch(newurl) and urlparse(newurl).hostname == urlparse(req.full_url).hostname
         if not same_host_robots:
-            with bandwidth.shared_slot():  # a robots read for the target uses this response's slot (D-272: no deadlock)
+            with bandwidth.shared_slot(), source_access.redirect_from(req.full_url):  # a robots read for the target uses this response's slot (D-272: no deadlock); the narrow rule (D-444) needs the redirect's origin
                 source_access.check(newurl)
         bandwidth.meter().gate(newurl, bandwidth.current_source())  # schedule, budget and run caps for the target too
         return super().redirect_request(req, fp, code, msg, hdrs, newurl)
 
 
-urllib.request.install_opener(urllib.request.build_opener(_CheckedRedirect()))  # urlopen() everywhere re-checks redirects
+def _https_handlers() -> list:
+    """D-444: TLS verified against the same CA bundle download() uses (_ssl_context), for every request, so a robots.txt
+    read and the file it allows trust the same roots; before, robots reads and urlopen() used the system store, and hosts
+    whose root is only in the bundle read as "robots unavailable". Verification is never turned off."""
+    ctx = _ssl_context()
+    return [urllib.request.HTTPSHandler(context=ctx)] if ctx is not None else []
+
+
 
 
 class _NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -117,7 +124,7 @@ def open_url(url: str, *, timeout: float, extra_headers: dict[str, str] | None =
         if follow_redirects and context is None:  # the installed opener carries _CheckedRedirect: redirects re-checked (D-217)
             resp = urllib.request.urlopen(req, timeout=timeout)  # noqa: S310 (callers pass fixed https URLs)
         else:
-            handlers = [_NoRedirect] if not follow_redirects else [urllib.request.HTTPSHandler(context=context), _CheckedRedirect()]
+            handlers = [*_https_handlers(), _NoRedirect] if not follow_redirects else [urllib.request.HTTPSHandler(context=context), _CheckedRedirect()]
             resp = urllib.request.build_opener(*handlers).open(req, timeout=timeout)
         return _Metered(resp, url, src, meter, release)
     except urllib.error.HTTPError:
@@ -430,3 +437,6 @@ def _archive(url: str, dest: Path, sha: str, src: str, last_modified: str | None
 
 def _now() -> str:
     return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+
+
+urllib.request.install_opener(urllib.request.build_opener(*_https_handlers(), _CheckedRedirect()))  # urlopen() everywhere re-checks redirects (D-217) and verifies against the bundle (D-444)

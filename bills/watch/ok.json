@@ -1,0 +1,77 @@
+{
+ "schema_version": 1,
+ "state": "OK",
+ "state_name": "Oklahoma",
+ "checked_utc": "2026-12-01T05:06:02Z",
+ "check_date": "2026-12-01",
+ "verdict": "read",
+ "session": {
+  "name": "2027 Regular Session",
+  "ends": "2027-05-28",
+  "basis": "Open States lists the session and its end date from the state's own records; the bills' own actions decide enactment and vetoes."
+ },
+ "rule": {
+  "file": "bills/watch/housing_rule.yaml",
+  "sha256": "5041b5d0243071190d4dd0675b1e457c1b109d53849ed3ae199e1c73a7bd2682",
+  "relevance_sha256": "ca00db3b5186bcca546832228ba95e9776b8a08eec8cd457dc466c05a8fc84d6"
+ },
+ "access": {
+  "channel": "Open States API v3",
+  "reads": [
+   {
+    "url": "https://v3.openstates.org/jurisdictions/ocd-jurisdiction/country:us/state:ok/government?include=legislative_sessions",
+    "accessed_utc": "2026-12-01T05:06:02Z",
+    "verdict": "read",
+    "bytes": 7544,
+    "sha256": "a53ff51b5da3af8da131c4632828240efabda801780b160155a4a78262600853"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Aok%2Fgovernment&session=2027&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&updated_since=2026-11-28T01%3A37%3A16Z&page=1",
+    "accessed_utc": "2026-12-01T05:06:10Z",
+    "verdict": "refused or error",
+    "reason": "HTTPError: HTTP Error 400: Bad Request"
+   }
+  ],
+  "session": "2027",
+  "session_info": {
+   "identifier": "2027",
+   "name": "2027 Regular Session",
+   "start_date": "2027-02-01",
+   "end_date": "2027-05-28"
+  },
+  "progress": {
+   "complete": true,
+   "bills": 10,
+   "next_page": 1
+  },
+  "source": "Open States API v3 (openstates.org, a third party that gathers the records from the state's own site)"
+ },
+ "bills_in_record": 9,
+ "bills": [],
+ "encoded_checks": [],
+ "summary": "0 housing bills in Oklahoma's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox); 0 new or changed since the last check.",
+ "last_read": "2026-12-01T05:06:02Z",
+ "rule_change": {
+  "before": 0,
+  "after": 0,
+  "terms": [
+   "security deposits?",
+   "rent stabilization"
+  ]
+ },
+ "source": "Open States API v3 (openstates.org, a third party that gathers the records from the state's own site)",
+ "cross_check": {
+  "source": "LegiScan (legiscan.com), data under CC BY 4.0",
+  "checked": "2026-12-01",
+  "verdict": "read",
+  "read": {
+   "url": "https://api.legiscan.com/?op=getMasterList&state=OK",
+   "accessed_utc": "2026-12-01T05:06:10Z",
+   "verdict": "read",
+   "bytes": 5882,
+   "sha256": "625e8fb15b079d2ba9b2073c5d0277ca1528f4a38f23f8c753c697ba96d24de2"
+  },
+  "notes": [],
+  "notes_total": 0
+ }
+}

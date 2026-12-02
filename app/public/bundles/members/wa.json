@@ -1,0 +1,1038 @@
+{
+ "schema_version": 1,
+ "state": "WA",
+ "as_of": "2026-11-26",
+ "source": "Open States people repository (CC0 1.0), github.com/openstates/people",
+ "fields": "name, chamber, district; our district id where a district bundle exists; the member's page on an official site",
+ "members": [
+  {
+   "name": "Davina Duerr",
+   "chamber": "house",
+   "district": "1",
+   "district_id": null,
+   "official_page": "https://housedemocrats.wa.gov/Duerr/"
+  },
+  {
+   "name": "Shelley Kloba",
+   "chamber": "house",
+   "district": "1",
+   "district_id": null,
+   "official_page": "https://housedemocrats.wa.gov/Kloba/"
+  },
+  {
+   "name": "Andrew Barkis",
+   "chamber": "house",
+   "district": "2",
+   "district_id": null,
+   "official_page": "https://AndrewBarkis.houserepublicans.wa.gov/"
+  },
+  {
+   "name": "Matt Marshall",
+   "chamber": "house",
+   "district": "2",
+   "district_id": null,
+   "official_page": "https://leg.wa.gov/legislators/member/matt-marshall"
+  },
+  {
+   "name": "Natasha Hill",
+   "chamber": "house",
+   "district": "3",
+   "district_id": null,
+   "official_page": "https://housedemocrats.wa.gov/hill/"
+  },
+  {
+   "name": "Timm Ormsby",
+   "chamber": "house",
+   "district": "3",
+   "district_id": null,
+   "official_page": "https://housedemocrats.wa.gov/legislators/Timm-Ormsby/"
+  },
+  {
+   "name": "Rob Chase",
+   "chamber": "house",
+   "district": "4",
+   "district_id": null,
+   "official_page": "https://leg.wa.gov/legislators/member/rob-chase"
+  },
+  {
+   "name": "Suzanne Schmidt",
+   "chamber": "house",
+   "district": "4",
+   "district_id": null,
+   "official_page": "https://leg.wa.gov/legislators/member/suzanne-schmidt"
+  },
+  {
+   "name": "Lisa Callan",
+   "chamber": "house",
+   "district": "5",
+   "district_id": null,
+   "official_page": "https://housedemocrats.wa.gov/Callan/"
+  },
+  {
+   "name": "Zach Hall",
+   "chamber": "house",
+   "district": "5",
+   "district_id": null,
+   "official_page": "https://housedemocrats.wa.gov/Hall/"
+  },
+  {
+   "name": "Jenny Graham",
+   "chamber": "house",
+   "district": "6",
+   "district_id": null,
+   "official_page": "https://houserepublicans.wa.gov/Jenny-Graham/"
+  },
+  {
+   "name": "Mike Volz",
+   "chamber": "house",
+   "district": "6",
+   "district_id": null,
+   "official_page": "https://houserepublicans.wa.gov/Mike-Volz/"
+  },
+  {
+   "name": "Andrew Engell",
+   "chamber": "house",
+   "district": "7",
+   "district_id": null,
+   "official_page": "https://andrewengell.houserepublicans.wa.gov/"
+  },
+  {
+   "name": "Hunter Abell",
+   "chamber": "house",
+   "district": "7",
+   "district_id": null,
+   "official_page": "https://hunterabell.houserepublicans.wa.gov/"
+  },
+  {
+   "name": "April Connors",
+   "chamber": "house",
+   "district": "8",
+   "district_id": null,
+   "official_page": "https://AprilConnors.houserepublicans.wa.gov/"
+  },
+  {
+   "name": "Stephanie Barnard",
+   "chamber": "house",
+   "district": "8",
+   "district_id": null,
+   "official_page": "https://leg.wa.gov/legislators/member/stephanie-barnard"
+  },
+  {
+   "name": "Joe Schmick",
+   "chamber": "house",
+   "district": "9",
+   "district_id": null,
+   "official_page": "https://houserepublicans.wa.gov/Joe-Schmick/"
+  },
+  {
+   "name": "Mary Dye",
+   "chamber": "house",
+   "district": "9",
+   "district_id": null,
+   "official_page": "https://houserepublicans.wa.gov/Mary-Dye/"
+  },
+  {
+   "name": "Clyde Shavers",
+   "chamber": "house",
+   "district": "10",
+   "district_id": null,
+   "official_page": "https://housedemocrats.wa.gov/Shavers/"
+  },
+  {
+   "name": "Dave Paul",
+   "chamber": "house",
+   "district": "10",
+   "district_id": null,
+   "official_page": "https://housedemocrats.wa.gov/legislators/Dave-Paul/"
+  },
+  {
+   "name": "David Hackney",
+   "chamber": "house",
+   "district": "11",
+   "district_id": null,
+   "official_page": "https://housedemocrats.wa.gov/Hackney/"
+  },
+  {
+   "name": "Steve Bergquist",
+   "chamber": "house",
+   "district": "11",
+   "district_id": null,
+   "official_page": "https://housedemocrats.wa.gov/Bergquist/"
+  },
+  {
+   "name": "Brian Burnett",
+   "chamber": "house",
+   "district": "12",
+   "district_id": null,
+   "official_page": "https://brianburnett.houserepublicans.wa.gov/"
+  },
+  {
+   "name": "Mike Steele",
+   "chamber": "house",
+   "district": "12",
+   "district_id": null,
+   "official_page": "https://houserepublicans.wa.gov/Mike-Steele/"
+  },
+  {
+   "name": "Alex Ybarra",
+   "chamber": "house",
+   "district": "13",
+   "district_id": null,
+   "official_page": "https://AlexYbarra.houserepublicans.wa.gov/"
+  },
+  {
+   "name": "Tom Dent",
+   "chamber": "house",
+   "district": "13",
+   "district_id": null,
+   "official_page": "https://houserepublicans.wa.gov/Tom-Dent/"
+  },
+  {
+   "name": "Deb Manjarrez",
+   "chamber": "house",
+   "district": "14",
+   "district_id": null,
+   "official_page": "https://debmanjarrez.houserepublicans.wa.gov/"
+  },
+  {
+   "name": "Gloria Mendoza",
+   "chamber": "house",
+   "district": "14",
+   "district_id": null,
+   "official_page": "https://gloriamendoza.houserepublicans.wa.gov/"
+  },
+  {
+   "name": "Chris Corry",
+   "chamber": "house",
+   "district": "15",
+   "district_id": null,
+   "official_page": "https://ChrisCorry.houserepublicans.wa.gov/"
+  },
+  {
+   "name": "Jeremie Dufault",
+   "chamber": "house",
+   "district": "15",
+   "district_id": null,
+   "official_page": "https://houserepublicans.wa.gov/Jeremie-Dufault/"
+  },
+  {
+   "name": "Mark Klicker",
+   "chamber": "house",
+   "district": "16",
+   "district_id": null,
+   "official_page": "https://leg.wa.gov/legislators/member/mark-klicker"
+  },
+  {
+   "name": "Skyler Rude",
+   "chamber": "house",
+   "district": "16",
+   "district_id": null,
+   "official_page": "https://houserepublicans.wa.gov/Skyler-Rude/"
+  },
+  {
+   "name": "Dave Stuebe",
+   "chamber": "house",
+   "district": "17",
+   "district_id": null,
+   "official_page": "https://davidstuebe.houserepublicans.wa.gov/"
+  },
+  {
+   "name": "Kevin Waters",
+   "chamber": "house",
+   "district": "17",
+   "district_id": null,
+   "official_page": "https://KevinWaters.houserepublicans.wa.gov/"
+  },
+  {
+   "name": "John Ley",
+   "chamber": "house",
+   "district": "18",
+   "district_id": null,
+   "official_page": "https://johnley.houserepublicans.wa.gov/"
+  },
+  {
+   "name": "Stephanie McClintock",
+   "chamber": "house",
+   "district": "18",
+   "district_id": null,
+   "official_page": "https://leg.wa.gov/legislators/member/stephanie-mcclintock"
+  },
+  {
+   "name": "Jim Walsh",
+   "chamber": "house",
+   "district": "19",
+   "district_id": null,
+   "official_page": "https://houserepublicans.wa.gov/Jim-Walsh/"
+  },
+  {
+   "name": "Joel McEntire",
+   "chamber": "house",
+   "district": "19",
+   "district_id": null,
+   "official_page": "https://JoelMcEntire.houserepublicans.wa.gov/"
+  },
+  {
+   "name": "Ed Orcutt",
+   "chamber": "house",
+   "district": "20",
+   "district_id": null,
+   "official_page": "https://EdOrcutt.houserepublicans.wa.gov/"
+  },
+  {
+   "name": "Peter Abbarno",
+   "chamber": "house",
+   "district": "20",
+   "district_id": null,
+   "official_page": "https://leg.wa.gov/legislators/member/peter-abbarno"
+  },
+  {
+   "name": "Lillian Ortiz-Self",
+   "chamber": "house",
+   "district": "21",
+   "district_id": null,
+   "official_page": "https://housedemocrats.wa.gov/legislators/Lillian-Ortiz-Self/"
+  },
+  {
+   "name": "Strom Peterson",
+   "chamber": "house",
+   "district": "21",
+   "district_id": null,
+   "official_page": "https://housedemocrats.wa.gov/legislators/Strom-Peterson/"
+  },
+  {
+   "name": "Beth Doglio",
+   "chamber": "house",
+   "district": "22",
+   "district_id": null,
+   "official_page": "https://housedemocrats.wa.gov/Doglio/"
+  },
+  {
+   "name": "Lisa Parshley",
+   "chamber": "house",
+   "district": "22",
+   "district_id": null,
+   "official_page": "https://housedemocrats.wa.gov/parshley/"
+  },
+  {
+   "name": "Greg Nance",
+   "chamber": "house",
+   "district": "23",
+   "district_id": null,
+   "official_page": "https://housedemocrats.wa.gov/Nance/"
+  },
+  {
+   "name": "Tarra Simmons",
+   "chamber": "house",
+   "district": "23",
+   "district_id": null,
+   "official_page": "https://housedemocrats.wa.gov/Simmons/"
+  },
+  {
+   "name": "Adam Bernbaum",
+   "chamber": "house",
+   "district": "24",
+   "district_id": null,
+   "official_page": "https://housedemocrats.wa.gov/bernbaum/"
+  },
+  {
+   "name": "Steve Tharinger",
+   "chamber": "house",
+   "district": "24",
+   "district_id": null,
+   "official_page": "https://housedemocrats.wa.gov/legislators/Steve-Tharinger/"
+  },
+  {
+   "name": "Cyndy Jacobsen",
+   "chamber": "house",
+   "district": "25",
+   "district_id": null,
+   "official_page": "https://CyndyJacobsen.houserepublicans.wa.gov/"
+  },
+  {
+   "name": "Michael Keaton",
+   "chamber": "house",
+   "district": "25",
+   "district_id": null,
+   "official_page": "https://leg.wa.gov/legislators/member/michael-keaton"
+  },
+  {
+   "name": "Adison Richards",
+   "chamber": "house",
+   "district": "26",
+   "district_id": null,
+   "official_page": "https://housedemocrats.wa.gov/richards/"
+  },
+  {
+   "name": "Michelle Valdez",
+   "chamber": "house",
+   "district": "26",
+   "district_id": null,
+   "official_page": "https://houserepublicans.wa.gov/Michelle-Caldier/"
+  },
+  {
+   "name": "Jake Fey",
+   "chamber": "house",
+   "district": "27",
+   "district_id": null,
+   "official_page": "https://housedemocrats.wa.gov/Fey/"
+  },
+  {
+   "name": "Laurie Jinkins",
+   "chamber": "house",
+   "district": "27",
+   "district_id": null,
+   "official_page": "https://housedemocrats.wa.gov/Jinkins/"
+  },
+  {
+   "name": "Dan Bronoske",
+   "chamber": "house",
+   "district": "28",
+   "district_id": null,
+   "official_page": "https://housedemocrats.wa.gov/Bronoske/"
+  },
+  {
+   "name": "Mari Leavitt",
+   "chamber": "house",
+   "district": "28",
+   "district_id": null,
+   "official_page": "https://housedemocrats.wa.gov/Leavitt/"
+  },
+  {
+   "name": "Melanie Morgan",
+   "chamber": "house",
+   "district": "29",
+   "district_id": null,
+   "official_page": "https://housedemocrats.wa.gov/legislators/Melanie-Morgan/"
+  },
+  {
+   "name": "Sharlett Mena",
+   "chamber": "house",
+   "district": "29",
+   "district_id": null,
+   "official_page": "https://housedemocrats.wa.gov/Mena/"
+  },
+  {
+   "name": "Jamila Taylor",
+   "chamber": "house",
+   "district": "30",
+   "district_id": null,
+   "official_page": "https://housedemocrats.wa.gov/Taylor/"
+  },
+  {
+   "name": "Kristine Reeves",
+   "chamber": "house",
+   "district": "30",
+   "district_id": null,
+   "official_page": "https://housedemocrats.wa.gov/legislators/Kristine-Reeves/"
+  },
+  {
+   "name": "Drew Stokesbary",
+   "chamber": "house",
+   "district": "31",
+   "district_id": null,
+   "official_page": "https://DrewStokesbary.houserepublicans.wa.gov/"
+  },
+  {
+   "name": "Josh Penner",
+   "chamber": "house",
+   "district": "31",
+   "district_id": null,
+   "official_page": "https://joshuapenner.houserepublicans.wa.gov/"
+  },
+  {
+   "name": "Cindy Ryu",
+   "chamber": "house",
+   "district": "32",
+   "district_id": null,
+   "official_page": "https://housedemocrats.wa.gov/legislators/Cindy-Ryu/"
+  },
+  {
+   "name": "Lauren Davis",
+   "chamber": "house",
+   "district": "32",
+   "district_id": null,
+   "official_page": "https://housedemocrats.wa.gov/davis/"
+  },
+  {
+   "name": "Edwin Obras",
+   "chamber": "house",
+   "district": "33",
+   "district_id": null,
+   "official_page": "https://housedemocrats.wa.gov/obras/"
+  },
+  {
+   "name": "Mia Gregerson",
+   "chamber": "house",
+   "district": "33",
+   "district_id": null,
+   "official_page": "https://housedemocrats.wa.gov/Gregerson/"
+  },
+  {
+   "name": "Brianna Thomas",
+   "chamber": "house",
+   "district": "34",
+   "district_id": null,
+   "official_page": "https://housedemocrats.wa.gov/thomas/"
+  },
+  {
+   "name": "Joe Fitzgibbon",
+   "chamber": "house",
+   "district": "34",
+   "district_id": null,
+   "official_page": "https://housedemocrats.wa.gov/Fitzgibbon/"
+  },
+  {
+   "name": "Dan Griffey",
+   "chamber": "house",
+   "district": "35",
+   "district_id": null,
+   "official_page": "https://DanGriffey.houserepublicans.wa.gov/"
+  },
+  {
+   "name": "Travis Couture",
+   "chamber": "house",
+   "district": "35",
+   "district_id": null,
+   "official_page": "https://leg.wa.gov/legislators/member/travis-couture"
+  },
+  {
+   "name": "Julia Reed",
+   "chamber": "house",
+   "district": "36",
+   "district_id": null,
+   "official_page": "https://housedemocrats.wa.gov/Reed/"
+  },
+  {
+   "name": "Liz Berry",
+   "chamber": "house",
+   "district": "36",
+   "district_id": null,
+   "official_page": "https://housedemocrats.wa.gov/Berry/"
+  },
+  {
+   "name": "Chipalo Street",
+   "chamber": "house",
+   "district": "37",
+   "district_id": null,
+   "official_page": "https://housedemocrats.wa.gov/Street/"
+  },
+  {
+   "name": "Sharon Tomiko Santos",
+   "chamber": "house",
+   "district": "37",
+   "district_id": null,
+   "official_page": "https://housedemocrats.wa.gov/legislators/Sharon-Tomiko-Santos/"
+  },
+  {
+   "name": "Julio Cortes",
+   "chamber": "house",
+   "district": "38",
+   "district_id": null,
+   "official_page": "https://housedemocrats.wa.gov/Cortes/"
+  },
+  {
+   "name": "Mary Fosse",
+   "chamber": "house",
+   "district": "38",
+   "district_id": null,
+   "official_page": "https://housedemocrats.wa.gov/Fosse/"
+  },
+  {
+   "name": "Carolyn Eslick",
+   "chamber": "house",
+   "district": "39",
+   "district_id": null,
+   "official_page": "https://CarolynEslick.houserepublicans.wa.gov/"
+  },
+  {
+   "name": "Sam Low",
+   "chamber": "house",
+   "district": "39",
+   "district_id": null,
+   "official_page": "https://leg.wa.gov/legislators/member/sam-low"
+  },
+  {
+   "name": "Alex Ramel",
+   "chamber": "house",
+   "district": "40",
+   "district_id": null,
+   "official_page": "https://housedemocrats.wa.gov/Ramel/"
+  },
+  {
+   "name": "Debra Lekanoff",
+   "chamber": "house",
+   "district": "40",
+   "district_id": null,
+   "official_page": "https://housedemocrats.wa.gov/legislators/Debra-Lekanoff/"
+  },
+  {
+   "name": "Janice Zahn",
+   "chamber": "house",
+   "district": "41",
+   "district_id": null,
+   "official_page": "https://housedemocrats.wa.gov/zahn/"
+  },
+  {
+   "name": "My-Linh Thai",
+   "chamber": "house",
+   "district": "41",
+   "district_id": null,
+   "official_page": "https://housedemocrats.wa.gov/legislators/My-Linh-Thai/"
+  },
+  {
+   "name": "Alicia Rule",
+   "chamber": "house",
+   "district": "42",
+   "district_id": null,
+   "official_page": "https://housedemocrats.wa.gov/Rule/"
+  },
+  {
+   "name": "Joe Timmons",
+   "chamber": "house",
+   "district": "42",
+   "district_id": null,
+   "official_page": "https://housedemocrats.wa.gov/Timmons/"
+  },
+  {
+   "name": "Nicole Macri",
+   "chamber": "house",
+   "district": "43",
+   "district_id": null,
+   "official_page": "https://housedemocrats.wa.gov/legislators/Nicole-Macri/"
+  },
+  {
+   "name": "Shaun Scott",
+   "chamber": "house",
+   "district": "43",
+   "district_id": null,
+   "official_page": "https://housedemocrats.wa.gov/scott/"
+  },
+  {
+   "name": "April Berg",
+   "chamber": "house",
+   "district": "44",
+   "district_id": null,
+   "official_page": "https://housedemocrats.wa.gov/Berg/"
+  },
+  {
+   "name": "Brandy Donaghy",
+   "chamber": "house",
+   "district": "44",
+   "district_id": null,
+   "official_page": "https://housedemocrats.wa.gov/Donaghy/"
+  },
+  {
+   "name": "Larry Springer",
+   "chamber": "house",
+   "district": "45",
+   "district_id": null,
+   "official_page": "https://housedemocrats.wa.gov/legislators/Larry-Springer/"
+  },
+  {
+   "name": "Roger Goodman",
+   "chamber": "house",
+   "district": "45",
+   "district_id": null,
+   "official_page": "https://housedemocrats.wa.gov/Goodman/"
+  },
+  {
+   "name": "Darya Farivar",
+   "chamber": "house",
+   "district": "46",
+   "district_id": null,
+   "official_page": "https://housedemocrats.wa.gov/Farivar/"
+  },
+  {
+   "name": "Gerry Pollet",
+   "chamber": "house",
+   "district": "46",
+   "district_id": null,
+   "official_page": "https://housedemocrats.wa.gov/legislators/Gerry-Pollet/"
+  },
+  {
+   "name": "Chris Stearns",
+   "chamber": "house",
+   "district": "47",
+   "district_id": null,
+   "official_page": "https://housedemocrats.wa.gov/Stearns/"
+  },
+  {
+   "name": "Debra Entenman",
+   "chamber": "house",
+   "district": "47",
+   "district_id": null,
+   "official_page": "https://housedemocrats.wa.gov/entenman/"
+  },
+  {
+   "name": "Amy Walen",
+   "chamber": "house",
+   "district": "48",
+   "district_id": null,
+   "official_page": "https://housedemocrats.wa.gov/legislators/Amy-Walen/"
+  },
+  {
+   "name": "Osman Salahuddin",
+   "chamber": "house",
+   "district": "48",
+   "district_id": null,
+   "official_page": "https://housedemocrats.wa.gov/salahuddin/"
+  },
+  {
+   "name": "Monica Stonier",
+   "chamber": "house",
+   "district": "49",
+   "district_id": null,
+   "official_page": "https://housedemocrats.wa.gov/legislators/Monica-Jurado-Stonier/"
+  },
+  {
+   "name": "Sharon Wylie",
+   "chamber": "house",
+   "district": "49",
+   "district_id": null,
+   "official_page": "https://housedemocrats.wa.gov/legislators/Sharon-Wylie/"
+  },
+  {
+   "name": "Derek Stanford",
+   "chamber": "senate",
+   "district": "1",
+   "district_id": null,
+   "official_page": "https://leg.wa.gov/legislators/member/derek-stanford"
+  },
+  {
+   "name": "Jim McCune",
+   "chamber": "senate",
+   "district": "2",
+   "district_id": null,
+   "official_page": "https://leg.wa.gov/legislators/member/jim-mccune"
+  },
+  {
+   "name": "Marcus Riccelli",
+   "chamber": "senate",
+   "district": "3",
+   "district_id": null,
+   "official_page": "https://leg.wa.gov/legislators/member/marcus-riccelli"
+  },
+  {
+   "name": "Leonard Christian",
+   "chamber": "senate",
+   "district": "4",
+   "district_id": null,
+   "official_page": "https://leg.wa.gov/legislators/member/leonard-christian"
+  },
+  {
+   "name": "Victoria Hunt",
+   "chamber": "senate",
+   "district": "5",
+   "district_id": null,
+   "official_page": "https://leg.wa.gov/legislators/member/victoria-hunt"
+  },
+  {
+   "name": "Jeff Holy",
+   "chamber": "senate",
+   "district": "6",
+   "district_id": null,
+   "official_page": "https://leg.wa.gov/legislators/member/jeff-holy"
+  },
+  {
+   "name": "Shelly Short",
+   "chamber": "senate",
+   "district": "7",
+   "district_id": null,
+   "official_page": "https://leg.wa.gov/legislators/member/shelly-short"
+  },
+  {
+   "name": "Matt Boehnke",
+   "chamber": "senate",
+   "district": "8",
+   "district_id": null,
+   "official_page": "https://houserepublicans.wa.gov/Matt-Boehnke/"
+  },
+  {
+   "name": "Mark Schoesler",
+   "chamber": "senate",
+   "district": "9",
+   "district_id": null,
+   "official_page": "https://leg.wa.gov/legislators/member/mark-schoesler"
+  },
+  {
+   "name": "Ron Muzzall",
+   "chamber": "senate",
+   "district": "10",
+   "district_id": null,
+   "official_page": "https://leg.wa.gov/legislators/member/ron-muzzall"
+  },
+  {
+   "name": "Bob Hasegawa",
+   "chamber": "senate",
+   "district": "11",
+   "district_id": null,
+   "official_page": "https://leg.wa.gov/legislators/member/bob-hasegawa"
+  },
+  {
+   "name": "Keith Goehner",
+   "chamber": "senate",
+   "district": "12",
+   "district_id": null,
+   "official_page": "https://houserepublicans.wa.gov/Keith-Goehner/"
+  },
+  {
+   "name": "Judy Warnick",
+   "chamber": "senate",
+   "district": "13",
+   "district_id": null,
+   "official_page": "https://leg.wa.gov/legislators/member/judy-warnick"
+  },
+  {
+   "name": "Curtis King",
+   "chamber": "senate",
+   "district": "14",
+   "district_id": null,
+   "official_page": "https://curtisking.us/"
+  },
+  {
+   "name": "Nikki Torres",
+   "chamber": "senate",
+   "district": "15",
+   "district_id": null,
+   "official_page": "https://leg.wa.gov/legislators/member/nikki-torres"
+  },
+  {
+   "name": "Perry Dozier",
+   "chamber": "senate",
+   "district": "16",
+   "district_id": null,
+   "official_page": "https://leg.wa.gov/legislators/member/perry-dozier"
+  },
+  {
+   "name": "Paul Harris",
+   "chamber": "senate",
+   "district": "17",
+   "district_id": null,
+   "official_page": "https://houserepublicans.wa.gov/Paul-Harris/"
+  },
+  {
+   "name": "Adrian Cortes",
+   "chamber": "senate",
+   "district": "18",
+   "district_id": null,
+   "official_page": "https://leg.wa.gov/legislators/member/adrian-cortes"
+  },
+  {
+   "name": "Jeff Wilson",
+   "chamber": "senate",
+   "district": "19",
+   "district_id": null,
+   "official_page": "https://leg.wa.gov/legislators/member/jeff-wilson"
+  },
+  {
+   "name": "John Braun",
+   "chamber": "senate",
+   "district": "20",
+   "district_id": null,
+   "official_page": "https://leg.wa.gov/legislators/member/john-braun"
+  },
+  {
+   "name": "Marko Liias",
+   "chamber": "senate",
+   "district": "21",
+   "district_id": null,
+   "official_page": "https://leg.wa.gov/legislators/member/marko-liias"
+  },
+  {
+   "name": "Jess Bateman",
+   "chamber": "senate",
+   "district": "22",
+   "district_id": null,
+   "official_page": "https://leg.wa.gov/legislators/member/17117"
+  },
+  {
+   "name": "Drew Hansen",
+   "chamber": "senate",
+   "district": "23",
+   "district_id": null,
+   "official_page": "https://housedemocrats.wa.gov/Hansen/"
+  },
+  {
+   "name": "Mike Chapman",
+   "chamber": "senate",
+   "district": "24",
+   "district_id": null,
+   "official_page": "https://leg.wa.gov/legislators/member/mike-chapman"
+  },
+  {
+   "name": "Chris Gildon",
+   "chamber": "senate",
+   "district": "25",
+   "district_id": null,
+   "official_page": "https://houserepublicans.wa.gov/Chris-Gildon/"
+  },
+  {
+   "name": "Deb Krishnadasan",
+   "chamber": "senate",
+   "district": "26",
+   "district_id": null,
+   "official_page": "https://leg.wa.gov/legislators/member/deborah-krishnadasan"
+  },
+  {
+   "name": "Yasmin Trudeau",
+   "chamber": "senate",
+   "district": "27",
+   "district_id": null,
+   "official_page": "https://leg.wa.gov/legislators/member/yasmin-trudeau"
+  },
+  {
+   "name": "T'wina Nobles",
+   "chamber": "senate",
+   "district": "28",
+   "district_id": null,
+   "official_page": "https://leg.wa.gov/legislators/member/t'wina-nobles"
+  },
+  {
+   "name": "Steve Conway",
+   "chamber": "senate",
+   "district": "29",
+   "district_id": null,
+   "official_page": "https://leg.wa.gov/legislators/member/steve-conway"
+  },
+  {
+   "name": "Claire Wilson",
+   "chamber": "senate",
+   "district": "30",
+   "district_id": null,
+   "official_page": "https://leg.wa.gov/legislators/member/claire-wilson"
+  },
+  {
+   "name": "Phil Fortunato",
+   "chamber": "senate",
+   "district": "31",
+   "district_id": null,
+   "official_page": "https://leg.wa.gov/legislators/member/phil-fortunato"
+  },
+  {
+   "name": "Jesse Salomon",
+   "chamber": "senate",
+   "district": "32",
+   "district_id": null,
+   "official_page": "https://leg.wa.gov/legislators/member/jesse-salomon"
+  },
+  {
+   "name": "Tina Orwall",
+   "chamber": "senate",
+   "district": "33",
+   "district_id": null,
+   "official_page": "https://leg.wa.gov/legislators/member/tina-orwall"
+  },
+  {
+   "name": "Emily Alvarado",
+   "chamber": "senate",
+   "district": "34",
+   "district_id": null,
+   "official_page": "https://leg.wa.gov/legislators/member/emily-alvarado"
+  },
+  {
+   "name": "Drew MacEwen",
+   "chamber": "senate",
+   "district": "35",
+   "district_id": null,
+   "official_page": "https://DrewMacEwen.houserepublicans.wa.gov/"
+  },
+  {
+   "name": "Noel Frame",
+   "chamber": "senate",
+   "district": "36",
+   "district_id": null,
+   "official_page": "https://leg.wa.gov/legislators/member/noel-frame"
+  },
+  {
+   "name": "Rebecca Saldaña",
+   "chamber": "senate",
+   "district": "37",
+   "district_id": null,
+   "official_page": "https://leg.wa.gov/legislators/member/rebecca-salda%C3%B1a"
+  },
+  {
+   "name": "June Robinson",
+   "chamber": "senate",
+   "district": "38",
+   "district_id": null,
+   "official_page": "https://housedemocrats.wa.gov/legislators/June-Robinson/"
+  },
+  {
+   "name": "Keith Wagoner",
+   "chamber": "senate",
+   "district": "39",
+   "district_id": null,
+   "official_page": "https://leg.wa.gov/legislators/member/keith-wagoner"
+  },
+  {
+   "name": "Liz Lovelett",
+   "chamber": "senate",
+   "district": "40",
+   "district_id": null,
+   "official_page": "https://leg.wa.gov/legislators/member/liz-lovelett"
+  },
+  {
+   "name": "Lisa Wellman",
+   "chamber": "senate",
+   "district": "41",
+   "district_id": null,
+   "official_page": "https://leg.wa.gov/legislators/member/lisa-wellman"
+  },
+  {
+   "name": "Sharon Shewmake",
+   "chamber": "senate",
+   "district": "42",
+   "district_id": null,
+   "official_page": "https://leg.wa.gov/legislators/member/sharon-shewmake"
+  },
+  {
+   "name": "Jamie Pedersen",
+   "chamber": "senate",
+   "district": "43",
+   "district_id": null,
+   "official_page": "https://leg.wa.gov/legislators/member/jamie-pedersen"
+  },
+  {
+   "name": "John Lovick",
+   "chamber": "senate",
+   "district": "44",
+   "district_id": null,
+   "official_page": "https://leg.wa.gov/legislators/member/john-lovick"
+  },
+  {
+   "name": "Manka Dhingra",
+   "chamber": "senate",
+   "district": "45",
+   "district_id": null,
+   "official_page": "https://leg.wa.gov/legislators/member/manka-dhingra"
+  },
+  {
+   "name": "Javier Valdez",
+   "chamber": "senate",
+   "district": "46",
+   "district_id": null,
+   "official_page": "https://leg.wa.gov/legislators/member/javier-valdez"
+  },
+  {
+   "name": "Claudia Kauffman",
+   "chamber": "senate",
+   "district": "47",
+   "district_id": null,
+   "official_page": "https://leg.wa.gov/legislators/member/claudia-kauffman"
+  },
+  {
+   "name": "Vandana Slatter",
+   "chamber": "senate",
+   "district": "48",
+   "district_id": null,
+   "official_page": "https://leg.wa.gov/legislators/member/vandana-slatter"
+  },
+  {
+   "name": "Annette Cleveland",
+   "chamber": "senate",
+   "district": "49",
+   "district_id": null,
+   "official_page": "https://leg.wa.gov/legislators/member/annette-cleveland"
+  }
+ ]
+}

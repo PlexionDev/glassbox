@@ -211,7 +211,7 @@ export function dataPanel(run: J, def: StateDef, ledger: J, catalog: J[], regist
     { id: "prices", input: "Home values, rents, property tax and insurance", available: "FHFA house price index, Census ACS values, rents and taxes paid, Treasury FIO insurance (public domain).",
       used: `${tax.length} counties with a value gap; each county's property tax rate is partly pooled with the state's (weight on its own rate stored per county).`,
       missing: "None at county level.", filled: "measured", how: "Measured; within-county land prices are not modelled (a stated limit)." },
-    { id: "transit", input: "Major transit stops (TOD)", available: "FTA National Transit Database and the BTS rail stop file (public domain and CC BY 3.0 US), frequent bus stops from agency GTFS where the terms allow.",
+    { id: "transit", input: "Major transit stops (TOD)", available: "FTA National Transit Database, its Facility Inventory for rail stations with map coordinates (public domain), frequent bus stops from agency GTFS where the terms allow.",
       used: "The national stop files.", missing: ledger.transit_gtfs === "restricted/blocked" ? "Agency GTFS feeds whose terms are not clear." : "None noted in the ledger.", filled: "measured", how: "Measured from the national files." },
     { id: "districts", input: "Legislative districts", available: "Census TIGER/Line 2026 House and Senate districts and 2020 block populations (public domain).",
       used: "Every district.", missing: "None.", filled: "measured", how: "County figures shared out by where people live (population-weighted crosswalk)." },
