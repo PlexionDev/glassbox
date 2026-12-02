@@ -69,7 +69,7 @@
     "p10": 120694,
     "p50": 138620,
     "p90": 169533,
-    "run_id": "cefc59635355",
+    "run_id": "c5abf58fb399",
     "command": "make setup && make data-live && node cli/run.ts --state 42"
    },
    "comparisons": [
@@ -126,7 +126,7 @@
     "p10": 148542,
     "p50": 166725,
     "p90": 198078,
-    "run_id": "cefc59635355",
+    "run_id": "c5abf58fb399",
     "command": "make setup && make data-live && node cli/run.ts --state 42"
    },
    "comparisons": [
@@ -159,7 +159,7 @@
     "p10": 2034,
     "p50": 3912,
     "p90": 6961,
-    "run_id": "cefc59635355",
+    "run_id": "c5abf58fb399",
     "command": "make setup && make data-live && node cli/run.ts --state 42"
    },
    "comparisons": [],
@@ -193,7 +193,7 @@
     "p10": 2882,
     "p50": 5608,
     "p90": 9390,
-    "run_id": "cefc59635355",
+    "run_id": "c5abf58fb399",
     "command": "make setup && make data-live && node cli/run.ts --state 42"
    },
    "comparisons": [],
@@ -227,7 +227,7 @@
     "p10": 802,
     "p50": 2272,
     "p90": 6000,
-    "run_id": "cefc59635355",
+    "run_id": "c5abf58fb399",
     "command": "make setup && make data-live && node cli/run.ts --state 42"
    },
    "comparisons": [],
@@ -258,10 +258,10 @@
    "glassbox": {
     "label": "TOD benchmark (density near major transit stops)",
     "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
-    "p10": 4126,
-    "p50": 11427,
-    "p90": 20532,
-    "run_id": "cefc59635355",
+    "p10": 3964,
+    "p50": 11080,
+    "p90": 19962,
+    "run_id": "c5abf58fb399",
     "command": "make setup && make data-live && node cli/run.ts --state 42"
    },
    "comparisons": [],
@@ -279,10 +279,10 @@
    "limit_23": null,
    "context": {
     "plan_added_production_five_year": 92500,
-    "share_of_plan_gap": 0.124,
+    "share_of_plan_gap": 0.12,
     "note": "Context only, not a benchmark: the increment as a share of the Housing Action Plan's +18,500 homes a year (92,500 per five years)."
    },
-   "golden_live_p50_at_build": 11921
+   "golden_live_p50_at_build": 11594
   },
   {
    "id": "PA-fee_benchmark",
@@ -295,7 +295,7 @@
     "p10": 4004,
     "p50": 7393,
     "p90": 14668,
-    "run_id": "cefc59635355",
+    "run_id": "c5abf58fb399",
     "command": "make setup && make data-live && node cli/run.ts --state 42"
    },
    "comparisons": [],
@@ -329,7 +329,7 @@
     "p10": 738,
     "p50": 1583,
     "p90": 3580,
-    "run_id": "cefc59635355",
+    "run_id": "c5abf58fb399",
     "command": "make setup && make data-live && node cli/run.ts --state 42"
    },
    "comparisons": [],
@@ -363,7 +363,7 @@
     "p10": 2034,
     "p50": 3912,
     "p90": 6961,
-    "run_id": "cefc59635355",
+    "run_id": "c5abf58fb399",
     "command": "make setup && make data-live && node cli/run.ts --state 42"
    },
    "comparisons": [
@@ -410,7 +410,7 @@
     "p10": 1974,
     "p50": 3807,
     "p90": 6769,
-    "run_id": "fd02f04f8c3f",
+    "run_id": "3ef2c5bfa496",
     "command": "make setup && make data-live && node cli/run.ts --state 42 --exclude-places 4260000:42101,4261000:42003"
    },
    "comparisons": [],
@@ -444,7 +444,7 @@
     "p10": 2698,
     "p50": 4758,
     "p90": 7694,
-    "run_id": "62c91a1f003a",
+    "run_id": "7e910ffa1cab",
     "command": "make setup && make data-live && node cli/run.ts --state 42 --set middle_max_units=4 --middle-parking market --reach-population hb2185"
    },
    "comparisons": [],
@@ -478,7 +478,7 @@
     "p10": 3365,
     "p50": 6051,
     "p90": 9887,
-    "run_id": "a2f84e0691fd",
+    "run_id": "c3684e4760d1",
     "command": "make setup && make data-live && node cli/run.ts --state 42 --set middle_max_units=4 --middle-parking market"
    },
    "comparisons": [],
@@ -512,7 +512,7 @@
     "p10": 802,
     "p50": 2272,
     "p90": 6000,
-    "run_id": "cefc59635355",
+    "run_id": "c5abf58fb399",
     "command": "make setup && make data-live && node cli/run.ts --state 42"
    },
    "comparisons": [],
@@ -546,7 +546,7 @@
     "p10": 21278,
     "p50": 26678,
     "p90": 37232,
-    "run_id": "03a33854dbee",
+    "run_id": "2d97e2389f80",
     "command": "make setup && make data-live && node cli/run.ts --state 33"
    },
    "comparisons": [
@@ -618,7 +618,7 @@
     "p10": 20526,
     "p50": 25942,
     "p90": 36487,
-    "run_id": "03a33854dbee",
+    "run_id": "2d97e2389f80",
     "command": "make setup && make data-live && node cli/run.ts --state 33"
    },
    "comparisons": [
@@ -651,7 +651,7 @@
     "p10": 11,
     "p50": 21,
     "p90": 43,
-    "run_id": "03a33854dbee",
+    "run_id": "2d97e2389f80",
     "command": "make setup && make data-live && node cli/run.ts --state 33"
    },
    "comparisons": [],
@@ -678,7 +678,7 @@
     "p10": 304,
     "p50": 685,
     "p90": 1281,
-    "run_id": "03a33854dbee",
+    "run_id": "2d97e2389f80",
     "command": "make setup && make data-live && node cli/run.ts --state 33"
    },
    "comparisons": [],
@@ -705,7 +705,7 @@
     "p10": 110,
     "p50": 301,
     "p90": 859,
-    "run_id": "03a33854dbee",
+    "run_id": "2d97e2389f80",
     "command": "make setup && make data-live && node cli/run.ts --state 33"
    },
    "comparisons": [],
@@ -732,7 +732,7 @@
     "p10": 19,
     "p50": 60,
     "p90": 115,
-    "run_id": "03a33854dbee",
+    "run_id": "2d97e2389f80",
     "command": "make setup && make data-live && node cli/run.ts --state 33"
    },
    "comparisons": [],
@@ -759,7 +759,7 @@
     "p10": 611,
     "p50": 1167,
     "p90": 2421,
-    "run_id": "03a33854dbee",
+    "run_id": "2d97e2389f80",
     "command": "make setup && make data-live && node cli/run.ts --state 33"
    },
    "comparisons": [],

@@ -31,7 +31,7 @@ import { assertAduTuningRows } from "./adu-lock.ts";
 import { parse as parseYaml } from "yaml";
 import { BASE_YEAR as DEMO_BASE_YEAR, DEMO_DRAWS, bedroomMismatch, countyDemographics, districtCountyShares, districtPyramids } from "./demographics-county.ts";
 import { isWithdrawn, WITHDRAWN_VARIANTS } from "./withdrawn-variants.ts";
-import { RAIL_NOT_AVAILABLE, railNoFigure, withdrawalsApplied, withdrawnFeeds, withdrawnTables, WITHDRAWALS_FILE } from "./withdrawn-inputs.ts";
+import { RAIL_NOT_AVAILABLE, railAddressOnly, railNoFigure, withdrawalsApplied, withdrawnFeeds, withdrawnTables, WITHDRAWALS_FILE } from "./withdrawn-inputs.ts";
 import { basisPlaces, districtIncrements, optOutOutsideShares, placeSplitShares, STATION_AREA_SCENARIOS, stationAreaShares, type E181County } from "./district-increments.ts";
 import { LedgerDump } from "./bill-package.ts";
 import { loadavg } from "node:os";
@@ -614,6 +614,13 @@ const DOWNTURN_STRESS_LABEL = "downturn includes the recession stress path (E-04
 const RAIL_MISSING_LIMIT = "Rail stations are missing: the national map of rail stops could not be read from an allowed source, so this estimate counts homes near frequent bus stops only. Homes near rail stations are left out, so the range reads low wherever rail service runs. A county with no frequent bus stops in the data shows no figure: Not available yet: rail stop data missing.";
 /** D-444, Paul (2026-11-30): where the state has no frequent bus stops in the data either, so nothing can be counted: no figure. */
 const RAIL_MISSING_NONE_LIMIT = `${RAIL_NOT_AVAILABLE}. The national map of rail stops could not be read from an allowed source, and this state has no frequent bus stops in the data, so no station areas can be counted and no figure is shown until rail stop data is back. That is a gap in the data, not a finding that homes near transit would not be added.`;
+/** D-447 (Paul, 2026-12-01): rail stops come from the NTD Facility Inventory; a state whose rail stations the inventory lists
+ *  by street address only (no map coordinates, never geocoded) has no rail stops, which reads like the withdrawn layer. */
+/** Paul's ruling (2026-11-30, "Pennsylvania and any state in the same position"; D-448): a state with rail whose stops are
+ *  all missing shows no transit figure at all, not a bus-only one, which would understate it. */
+const RAIL_ADDRESS_ONLY_NONE_LIMIT = `${RAIL_NOT_AVAILABLE}. The National Transit Database lists this state's rail stations by street address only, without map coordinates, so no rail station area can be counted. A figure from frequent bus stops alone would understate the estimate, so no figure is shown until rail stop data is back. That is a gap in the data, not a finding that homes near transit would not be added.`;
+/** D-447: where some of a state's rail stations are listed by address only, the plain line that says how many are left out. */
+const railPartialLimit = (addressOnly: number, stations: number) => `${addressOnly.toLocaleString("en-US")} of this state's ${stations.toLocaleString("en-US")} rail stations in the National Transit Database are listed by street address only, without map coordinates, so they are left out and the range reads low near them.`;
 const STRESS_APPLIES_TO = ["adu_benchmark", "adu_types_variant", "missing_middle_benchmark", "tod_benchmark (with its radius and definition variants)"] as const;
 // E-135 amendment 1 (D-173): opt-in lever increments that do not read the baseline also take it under downturn.
 const LEVER_STRESS_APPLIES_TO = ["commercial_by_right_scenario (every variant)", "manufactured_housing_scenario: chassis channel (road301; absorption)", "office_conversion_scenario (every variant and cross-check)"] as const;
@@ -1794,6 +1801,19 @@ async function main(): Promise<void> {
   // transit benchmark counts frequent bus stops only and says so in its limits
   const RAIL_WITHDRAWN = withdrawnTables().has("rail_stops");
   const allRailStops = RAIL_WITHDRAWN ? [] : await read<{ lat: number; lon: number; street_running: boolean }>("rail_stops", ["lat", "lon", "street_running"]);
+  // D-447 (Paul, 2026-12-01): the rail stops come from the NTD Facility Inventory, stations with map coordinates only. Its
+  // coverage table says, per state, how many rail stations the inventory lists and how many have coordinates. A state
+  // whose stations are all listed by street address only has none on the map: the transit figure is handled as while the
+  // layer was withdrawn (Paul, 2026-11-30). A state the inventory lists no rail station for keeps the behaviour from before
+  // the withdrawal (bus stops only, a zero is a zero).
+  const railCoverage = !RAIL_WITHDRAWN && !asOf && existsSync(`${DATA}/rail_station_coverage.parquet`)
+    ? (await read<{ state_fips: string | null; stations: number | bigint; with_coordinates: number | bigint }>("rail_station_coverage", ["state_fips", "stations", "with_coordinates"]))
+      .filter((r) => r.state_fips === stateFips).map((r) => ({ stations: Number(r.stations), withCoordinates: Number(r.with_coordinates) }))[0]
+    : undefined;
+  // D-448 (Paul's ruling of 2026-11-30 applied to any state in Pennsylvania's position): a state with rail whose stations
+  // all lack coordinates shows no transit figure anywhere (state, counties, districts, economies), bus stops or not.
+  const RAIL_ADDRESS_ONLY = railAddressOnly(railCoverage);
+  const RAIL_MISSING = RAIL_WITHDRAWN || RAIL_ADDRESS_ONLY;
   // D-239 (Paul 2026-10-20): major stops also include stops a bus route (BRT included) serves every 15 minutes or
   // better in both weekday peaks, from the GTFS feeds NTD reporters submit to FTA (D-241; table frequent_bus_stops, adapter
   // adapters/national/gtfs_frequent_stops.py; PRC 21155(b) service interval). Optional table: absent = rail only.
@@ -2565,17 +2585,18 @@ async function main(): Promise<void> {
   const parking = timed("parking", main.parking);
   const tod = timed("tod", () => main.tod());
   // Paul (2026-11-30): with the rail stop layer missing, a transit figure that is zero in every draw is not shown (railNoFigure).
-  const todNoFigure = railNoFigure(RAIL_WITHDRAWN, tod.state.total);
+  const todNa = (values: Parameters<typeof railNoFigure>[1]) => RAIL_ADDRESS_ONLY || railNoFigure(RAIL_MISSING, values);
+  const todNoFigure = todNa(tod.state.total);
   /** Paul (2026-11-30): the transit scenario as published while the rail stop layer is missing: the state, and each county
    *  whose figure is zero in every draw, read RAIL_NOT_AVAILABLE with null figures (no number, no range, no 0). */
   /** The same rule in the yearly block (yearly_outputs): a geography with no transit figure keeps no yearly numbers either. */
   type YSc = { scenarios?: Record<string, { reached?: boolean | null } | null> };
   const todYearly = <Y,>(y: Y): Y => {
-    if (!RAIL_WITHDRAWN || !y) return y;
+    if (!RAIL_MISSING || !y) return y;
     const put = <R extends YSc>(row: R, na: boolean): R => (row?.scenarios && "tod_benchmark" in row.scenarios && na
       ? { ...row, scenarios: { ...row.scenarios, tod_benchmark: { not_available: RAIL_NOT_AVAILABLE } } } : row);
     const o = y as unknown as { state: YSc; counties: (YSc & { geoid: string })[]; districts: unknown; economies: unknown };
-    const cNa = new Set(tod.counties.filter((c) => railNoFigure(true, c.total)).map((c) => c.geoid));
+    const cNa = new Set(tod.counties.filter((c) => RAIL_ADDRESS_ONLY || railNoFigure(true, c.total)).map((c) => c.geoid));
     const dists = o.districts && typeof o.districts === "object"
       ? Object.fromEntries(Object.entries(o.districts as Record<string, unknown>).map(([k, v]) => [k, Array.isArray(v)
         ? (v as YSc[]).map((r) => put(r, todNoFigure || r.scenarios?.tod_benchmark?.reached === false)) : v]))
@@ -2586,9 +2607,9 @@ async function main(): Promise<void> {
     return { ...o, state: put(o.state, todNoFigure), counties: o.counties.map((c) => put(c, cNa.has(c.geoid))), districts: dists, economies: econ } as unknown as Y;
   };
   const todPublish = <T extends Record<string, unknown>>(o: T): T => {
-    if (!RAIL_WITHDRAWN) return o;
+    if (!RAIL_MISSING) return o;
     const counties = (o.counties as { geoid: string; name: string }[]).map((c, i) =>
-      railNoFigure(true, tod.counties[i]!.total) ? { geoid: c.geoid, name: c.name, five_year_total: null, not_available: RAIL_NOT_AVAILABLE } : c);
+      RAIL_ADDRESS_ONLY || railNoFigure(true, tod.counties[i]!.total) ? { geoid: c.geoid, name: c.name, five_year_total: null, not_available: RAIL_NOT_AVAILABLE } : c);
     if (!todNoFigure) return { ...o, counties } as T;
     return { ...o, counties, not_available: RAIL_NOT_AVAILABLE, increment_vs_baseline: { by_year: null, five_year_total: null },
       station_area_homes: null, street_running_station_area_homes_excluded: null, market_factor_by_county: [],
@@ -2654,8 +2675,8 @@ async function main(): Promise<void> {
         level_shift_by_county_type: ECON!.f.conditions[c].shift_by_type,
         baseline_five_year: roundRange(b.state.total),
         // Paul (2026-11-30): a transit figure with no rail stop data and no station area is null, never 0, and no total counts it.
-        increments_five_year: Object.fromEntries(list.map((x) => [x.scenario, x.scenario === "tod_benchmark" && railNoFigure(RAIL_WITHDRAWN, x.state.total) ? null : roundRange(x.state.total)])),
-        with_reform_five_year: Object.fromEntries(list.map((x) => [x.scenario, x.scenario === "tod_benchmark" && railNoFigure(RAIL_WITHDRAWN, x.state.total) ? null : roundRange(wrRange(x))])),
+        increments_five_year: Object.fromEntries(list.map((x) => [x.scenario, x.scenario === "tod_benchmark" && todNa(x.state.total) ? null : roundRange(x.state.total)])),
+        with_reform_five_year: Object.fromEntries(list.map((x) => [x.scenario, x.scenario === "tod_benchmark" && todNa(x.state.total) ? null : roundRange(wrRange(x))])),
         ...(stressed ? { stress_path: { label: DOWNTURN_STRESS_LABEL, experiment: "E-135", decision: "D-173", applies_to: [...STRESS_APPLIES_TO, ...(aduAll ? ["adu_all_types"] : [])] } } : {}),
       };
     };
@@ -3446,6 +3467,7 @@ async function main(): Promise<void> {
     const h = createHash("sha256").update(BASELINE_METHOD).update(stateFips).update(texts).update(TRACKER_TEXT).update(String(seed));
     for (const f of readdirSync("model/src").filter((n) => n.endsWith(".ts")).sort()) h.update(readFileSync(`model/src/${f}`));
     for (const tb of [...TABLES, ...(asOf ? [] : ["frequent_bus_stops"])]) if (existsSync(`${DATA}/${tb}.parquet`)) h.update(readFileSync(`${DATA}/${tb}.parquet`));
+    if (railCoverage) h.update("rail_station_coverage:").update(readFileSync(`${DATA}/rail_station_coverage.parquet`)); // D-447
     if (successorRows.length) h.update("county_successors:").update(readFileSync("validation/county_successors.json")); // D-239
     if (existsSync(RANGE_ERRORS_PATH)) h.update(readFileSync(RANGE_ERRORS_PATH));
     if (ECON && ECONOMY !== "typical") h.update(`economy=${ECONOMY}|${readFileSync(ECON_FILE, "utf8")}`); // E-135: an expansion or downturn panel never stands in for production's (typical = production key)
@@ -3590,6 +3612,7 @@ async function main(): Promise<void> {
   for (const t of TABLES) if (!missingHazardTables.includes(t) && (!asOf || existsSync(`${DATA}/${t}.parquet`))) runId.update(readFileSync(`${DATA}/${t}.parquet`));
   if (asOf) for (const t of ASOF_TABLES) if (existsSync(`${DATA}/${t}.parquet`)) runId.update(`${t}:`).update(readFileSync(`${DATA}/${t}.parquet`));
   if (!asOf && !TOD_RAIL && existsSync(FREQ_TABLE)) runId.update("frequent_bus_stops:").update(readFileSync(FREQ_TABLE)); // D-239; D-378: the table actually read
+  if (railCoverage) runId.update("rail_station_coverage:").update(readFileSync(`${DATA}/rail_station_coverage.parquet`)); // D-447: decides the no-figure rule
   if (existsSync(RANGE_ERRORS_PATH)) runId.update(readFileSync(RANGE_ERRORS_PATH)); // shapes the baseline ranges (E-036)
   if (D336_ON) runId.update("d336:").update(readFileSync(D336_PATH)); // D-336 range layer (default for current county panels)
   if (values["baseline-anchor"]) runId.update(readFileSync(values["baseline-anchor"])); // E-105 what-if anchor settings
@@ -3826,7 +3849,7 @@ async function main(): Promise<void> {
   // Paul (2026-11-30): while the rail stop layer is missing, a district the transit scenario does not reach (zero in every
   // draw, so no station area in the data) reads RAIL_NOT_AVAILABLE with no figure, not 0 homes.
   type DiRow = { homes_added_five_year: Record<string, { reached: boolean; homes_added_five_year: unknown; not_available?: string }> };
-  const districtIncrementsOut = districtIncrementsBlock?.di && RAIL_WITHDRAWN
+  const districtIncrementsOut = districtIncrementsBlock?.di && RAIL_MISSING
     ? (() => {
       const di = districtIncrementsBlock.di as Record<string, unknown> & { lower?: DiRow[]; upper?: DiRow[] };
       const fix = (rows?: DiRow[]) => rows?.map((d) => {
@@ -4249,9 +4272,13 @@ async function main(): Promise<void> {
       todPublish({
         ...scenarioJson(tod), ...TOD_EVIDENCE,
         ...(RAIL_WITHDRAWN ? { rail_stops: "missing", limits: [todNoFigure ? RAIL_MISSING_NONE_LIMIT : RAIL_MISSING_LIMIT] } : {}),
+        ...(RAIL_ADDRESS_ONLY ? { rail_stops: "missing", limits: [RAIL_ADDRESS_ONLY_NONE_LIMIT] } : {}),
+        ...(railCoverage ? { rail_station_coverage: { source: "National Transit Database Facility Inventory, report year 2024", stations: railCoverage.stations, with_coordinates: railCoverage.withCoordinates,
+          address_only_left_out: railCoverage.stations - railCoverage.withCoordinates },
+          ...(!RAIL_ADDRESS_ONLY && railCoverage.withCoordinates < railCoverage.stations ? { limits: [railPartialLimit(railCoverage.stations - railCoverage.withCoordinates, railCoverage.stations)] } : {}) } : {}),
         major_transit_stop: (freqBusStops.length || existsSync(FREQ_TABLE)) && !TOD_RAIL
-          ? (F5_TOD && !TOD_RAIL ? "D-378 (tod_frequency): " : "") + "D-239: a rail (subway, commuter rail) or light-rail station (California PRC 21064.3; street-running trolley stops excluded), or a stop served by a bus route (BRT included) with a headway of " + (F5_TOD && !TOD_RAIL ? F5_TOD : "15") + " minutes or less in both weekday peaks (07:00-09:00 and 16:00-18:00; California PRC 21155(b) service interval), from the GTFS feeds NTD reporters submit to FTA (public domain under FTA's NTD requirement; only the weblinks FTA publishes, D-241; skipped links are listed by the adapter). Stations: U.S. DOT/BTS National Transit Map (CC-BY 3.0 US); bus: adapters/national/gtfs_frequent_stops.py"
-          : "California PRC 21064.3 style: rail (subway, commuter rail) and light-rail stations; street-running trolley stops and intersections of 15-minute bus routes qualify only by the frequency test, which awaits schedule data (excluded here). Stops: U.S. DOT/BTS National Transit Map (CC-BY 3.0 US)",
+          ? (F5_TOD && !TOD_RAIL ? "D-378 (tod_frequency): " : "") + "D-239: a rail (subway, commuter rail) or light-rail station (California PRC 21064.3; the station inventory has no route lines, so street-running trolley stops cannot be told apart and every listed station counts), or a stop served by a bus route (BRT included) with a headway of " + (F5_TOD && !TOD_RAIL ? F5_TOD : "15") + " minutes or less in both weekday peaks (07:00-09:00 and 16:00-18:00; California PRC 21155(b) service interval), from the GTFS feeds NTD reporters submit to FTA (public domain under FTA's NTD requirement; only the weblinks FTA publishes, D-241; skipped links are listed by the adapter). Stations: National Transit Database Facility Inventory, stations with map coordinates (FTA, public domain); bus: adapters/national/gtfs_frequent_stops.py"
+          : "California PRC 21064.3 style: rail (subway, commuter rail) and light-rail stations (every station the inventory lists with map coordinates); street-running trolley stops and intersections of 15-minute bus routes qualify only by the frequency test, which awaits schedule data (excluded here). Stations: National Transit Database Facility Inventory, stations with map coordinates (FTA, public domain)",
         ...(existsSync(FREQ_TABLE) && !asOf && !TOD_RAIL ? { frequent_bus_stops: { in_table: freqBusStops.length,
           feeds: [...new Set(freqBusStops.map((b) => `${b.feed_id}`))].length, table: F5_TOD ? `${FREQ_TABLE_NAME} (D-378)` : "frequent_bus_stops (D-239)" } } : {}),
         // D-378: the lever setting, its label and disclosure, away from the official 15 minutes only.

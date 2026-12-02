@@ -5,7 +5,7 @@
  "levers": {
   "commercial_by_right_scenario": {
    "flag": "--commercial-by-right",
-   "variant": "tx",
+   "variant": "fl",
    "parameters_file": "assumptions/levers/commercial_by_right.yaml",
    "headline_pointer": "/commercial_by_right_scenario/increment_vs_baseline/five_year_total",
    "statistic": "p50",
@@ -15,83 +15,71 @@
      "label": "Commercial parcels per 1,000 homes, Pennsylvania counties",
      "evidence": "derived",
      "low_value": 37.4499,
-     "result_at_low": 7457,
-     "run_id_low": "a347df4ba1b4",
+     "result_at_low": 7140,
+     "run_id_low": "7dd76d746410",
      "high_value": 76.4258,
-     "result_at_high": 15219,
-     "run_id_high": "c4b73c3f9ac8",
-     "swing": 7762
+     "result_at_high": 14571,
+     "run_id_high": "a680068dd209",
+     "swing": 7431
     },
     {
      "id": "cbr_fl_units_started",
      "label": "Live Local homes under construction in Florida, first 2.75 years",
      "evidence": "derived",
      "low_value": 8231.65,
-     "result_at_low": 8771,
-     "run_id_low": "276bd6d13f48",
+     "result_at_low": 8487,
+     "run_id_low": "f8fd51d084b4",
      "high_value": 12192.7,
-     "result_at_high": 12991,
-     "run_id_high": "af059fcb6c34",
-     "swing": 4220
+     "result_at_high": 12572,
+     "run_id_high": "0c12d567e2ed",
+     "swing": 4085
     },
     {
      "id": "cbr_substitution_share",
      "label": "Share of homes on commercial land that would have been built anyway (rezoning, PUD, variance)",
      "evidence": "judgment",
      "low_value": 0.17746,
-     "result_at_low": 12360,
-     "run_id_low": "3da9050e3d2e",
+     "result_at_low": 11855,
+     "run_id_low": "05afc526d566",
      "high_value": 0.4,
-     "result_at_high": 9016,
-     "run_id_high": "d91d644e82f2",
-     "swing": 3344
+     "result_at_high": 8648,
+     "run_id_high": "be59fb792743",
+     "swing": 3207
     },
     {
      "id": "cbr_ramp_years",
      "label": "Years for building on newly eligible commercial land to reach its mature rate",
      "evidence": "judgment",
      "low_value": 2.54772,
-     "result_at_low": 9568,
-     "run_id_low": "582039a2d079",
+     "result_at_low": 9178,
+     "run_id_low": "e15db0042ec4",
      "high_value": 4.2254,
-     "result_at_high": 11962,
-     "run_id_high": "8f4907019152",
-     "swing": 2394
+     "result_at_high": 11475,
+     "run_id_high": "18f3dfd35fe2",
+     "swing": 2297
     },
     {
      "id": "cbr_anchor_pencil_share",
      "label": "Share of mid-rise projects on commercial land that pencil in Florida under Live Local terms",
      "evidence": "judgment",
      "low_value": 0.38,
-     "result_at_low": 9982,
-     "run_id_low": "95393be7a68c",
+     "result_at_low": 9532,
+     "run_id_low": "86dfa3ff5bc1",
      "high_value": 0.62,
-     "result_at_high": 11271,
-     "run_id_high": "7f613a3b6a05",
-     "swing": 1289
-    },
-    {
-     "id": "cbr_setaside_rent_ratio",
-     "label": "Rent on set-aside homes (≤ 120% AMI) as a share of the market rent of a new mid-rise home",
-     "evidence": "judgment",
-     "low_value": 0.854772,
-     "result_at_low": 10914,
-     "run_id_low": "2a2388a1742b",
-     "high_value": 0.968377,
-     "result_at_high": 10326,
-     "run_id_high": "9f0f5c6b1a76",
-     "swing": 588
+     "result_at_high": 10905,
+     "run_id_high": "507a2577ca8f",
+     "swing": 1373
     },
     {
      "id": "cbr_commercial_parcels_per_1000_homes_other",
      "label": "Commercial parcels per 1,000 homes, states without a measured count (e.g. New Hampshire)",
      "evidence": "judgment",
      "low_value": 27.6491,
-     "result_at_low": 10599,
-     "run_id_low": "7d08d0f1bf5d",
+     "result_at_low": 10162,
+     "run_id_low": "8a7534564dc0",
      "high_value": 73.0911,
-     "result_at_high": 10599,
-     "run_id_high": "b998d14f9783",
+     "result_at_high": 10162,
+     "run_id_high": "114bd9ca42d7",
      "swing": 0
     },
     {
@@ -99,252 +87,182 @@
      "label": "Months to administrative approval for a by-right project on commercial land",
      "evidence": "judgment",
      "low_value": 1.54772,
-     "result_at_low": 10599,
-     "run_id_low": "c8df77dcd485",
+     "result_at_low": 10162,
+     "run_id_low": "14ee1bdb5e79",
      "high_value": 3.2254,
-     "result_at_high": 10599,
-     "run_id_high": "beeb2c00c013",
+     "result_at_high": 10162,
+     "run_id_high": "e710ae838a85",
+     "swing": 0
+    },
+    {
+     "id": "cbr_setaside_rent_ratio",
+     "label": "Rent on set-aside homes (≤ 120% AMI) as a share of the market rent of a new mid-rise home",
+     "evidence": "judgment",
+     "low_value": 0.854772,
+     "result_at_low": 10162,
+     "run_id_low": "a3eeb03b8725",
+     "high_value": 0.968377,
+     "result_at_high": 10162,
+     "run_id_high": "06c91b10e1f3",
      "swing": 0
     }
    ],
    "reference": {
-    "run_id": "a2a20d3158da",
-    "command": "make setup && make data-live && node cli/run.ts --state 42 --draws 1000 --commercial-by-right tx --sensitivity skip",
-    "value": 10599
+    "run_id": "b74f0bc888c3",
+    "command": "make setup && make data-live && node cli/run.ts --state 42 --draws 1000 --commercial-by-right fl --sensitivity skip",
+    "value": 10162
    }
   },
   "lot_size_cap_scenario": {
    "flag": "--lot-size-cap",
-   "variant": "tx_sb15",
+   "variant": "ks_sb418",
    "parameters_file": "assumptions/levers/lot_size_caps.yaml",
    "headline_pointer": "/lot_size_cap_scenario/increment_vs_baseline/five_year_total",
    "statistic": "p50",
    "pins": [
     {
+     "id": "lsc_split_rate_z",
+     "label": "Standard normal draw of the pooled split rate (shared by every county in a draw; E-099, E-102)",
+     "evidence": "derived",
+     "low_value": -1.28155,
+     "result_at_low": 573,
+     "run_id_low": "7aea5e9c66a5",
+     "high_value": 1.28155,
+     "result_at_high": 7781,
+     "run_id_high": "67b020220f37",
+     "swing": 7208
+    },
+    {
      "id": "lsc_lot_shrink_take",
      "label": "Share of the possible lot shrink builders take in covered new subdivisions (market demand for small lots)",
      "evidence": "judgment",
      "low_value": 0.195,
-     "result_at_low": 25,
-     "run_id_low": "a3ade8509b2a",
+     "result_at_low": 1062,
+     "run_id_low": "52f4b919e151",
      "high_value": 0.555,
-     "result_at_high": 73,
-     "run_id_high": "83bb0e0fc936",
-     "swing": 48
-    },
-    {
-     "id": "lsc_greenfield_share_of_1unit",
-     "label": "Share of new 1-unit homes built in new subdivisions on tracts large enough for the statutes (≥ 4-5 acres)",
-     "evidence": "judgment",
-     "low_value": 0.34,
-     "result_at_low": 31,
-     "run_id_low": "b8a5bb4bd6c2",
-     "high_value": 0.66,
-     "result_at_high": 61,
-     "run_id_high": "3c5b3b9afc09",
-     "swing": 30
+     "result_at_high": 1824,
+     "run_id_high": "884ef07d2032",
+     "swing": 762
     },
     {
      "id": "lsc_ramp_years",
      "label": "Years for building under the cap to reach its mature rate (both channels)",
      "evidence": "judgment",
      "low_value": 2.4,
-     "result_at_low": 55,
-     "run_id_low": "4f3b7f18872c",
+     "result_at_low": 1762,
+     "run_id_low": "d7e3ae0d2ad0",
      "high_value": 5.6,
-     "result_at_high": 35,
-     "run_id_high": "9da929a459ff",
-     "swing": 20
-    },
-    {
-     "id": "lsc_new_lot_sqft_now",
-     "label": "Typical lot of a new single-family home in a new subdivision today (before a cap)",
-     "evidence": "judgment",
-     "low_value": 7643.17,
-     "result_at_low": 40,
-     "run_id_low": "e5a9329ef4df",
-     "high_value": 12676.2,
-     "result_at_high": 51,
-     "run_id_high": "1b861cb4bdef",
-     "swing": 11
+     "result_at_high": 1113,
+     "run_id_high": "1b8e00356bb9",
+     "swing": 649
     },
     {
      "id": "lsc_binding_share",
      "label": "Share of large-enough sewered lots where the cap newly allows a split (local minimum above the cap; no deed restriction or HOA barring it)",
      "evidence": "judgment",
      "low_value": 0.3,
-     "result_at_low": 45,
-     "run_id_low": "cdf33e584f5f",
+     "result_at_low": 1167,
+     "run_id_low": "4f7463a64226",
      "high_value": 0.7,
-     "result_at_high": 45,
-     "run_id_high": "2f5e683eecb8",
-     "swing": 0
-    },
-    {
-     "id": "lsc_hard_cost_per_home",
-     "label": "Hard cost of one small-lot home (M2 pro forma; 1,400-2,000 sq ft townhouse or small detached home)",
-     "evidence": "judgment",
-     "low_value": 208983.0,
-     "result_at_low": 45,
-     "run_id_low": "a620cd3b33f1",
-     "high_value": 286534.0,
-     "result_at_high": 45,
-     "run_id_high": "089cb0ee7bf7",
-     "swing": 0
+     "result_at_high": 1768,
+     "run_id_high": "38d66de18311",
+     "swing": 601
     },
     {
      "id": "lsc_homes_per_split_lot",
      "label": "Homes on one split lot under a statewide cap (rounded per draw)",
      "evidence": "derived",
      "low_value": 2.38601,
-     "result_at_low": 45,
-     "run_id_low": "3da952000212",
+     "result_at_low": 1028,
+     "run_id_low": "1190fb73f356",
      "high_value": 3.2198,
-     "result_at_high": 45,
-     "run_id_high": "33ccd9b2344a",
-     "swing": 0
-    },
-    {
-     "id": "lsc_houston_homes_per_split_lot",
-     "label": "Homes on one split lot in Houston (the rate's lot yield; rounded per draw, at most 4; E-093)",
-     "evidence": "derived",
-     "low_value": 3.35588,
-     "result_at_low": 45,
-     "run_id_low": "55788c76668a",
-     "high_value": 4.1812,
-     "result_at_high": 45,
-     "run_id_high": "a2a0e941e44f",
-     "swing": 0
-    },
-    {
-     "id": "lsc_id_city_share_rural",
-     "label": "Share of a rural county's single-family building inside cities of more than 10,000 people (Idaho variant)",
-     "evidence": "judgment",
-     "low_value": 0.025,
-     "result_at_low": 45,
-     "run_id_low": "7ddf87cc1345",
-     "high_value": 0.225,
-     "result_at_high": 45,
-     "run_id_high": "0835e39d6576",
-     "swing": 0
-    },
-    {
-     "id": "lsc_id_city_share_suburban",
-     "label": "Share of a suburban county's single-family building inside cities of more than 10,000 people (Idaho variant)",
-     "evidence": "judgment",
-     "low_value": 0.35,
-     "result_at_low": 45,
-     "run_id_low": "198c6fe58fa7",
-     "high_value": 0.75,
-     "result_at_high": 45,
-     "run_id_high": "f7676c1205f0",
-     "swing": 0
-    },
-    {
-     "id": "lsc_id_city_share_urban",
-     "label": "Share of an urban county's single-family building inside cities of more than 10,000 people (Idaho variant)",
-     "evidence": "judgment",
-     "low_value": 0.865,
-     "result_at_low": 45,
-     "run_id_low": "4bcdd9fee9ff",
-     "high_value": 0.985,
-     "result_at_high": 45,
-     "run_id_high": "4e547faf6b09",
-     "swing": 0
-    },
-    {
-     "id": "lsc_ks_share_under_2500",
-     "label": "Share of new single-family homes under 2,500 sq ft of livable floor area (Kansas variant's size condition)",
-     "evidence": "judgment",
-     "low_value": 0.43,
-     "result_at_low": 45,
-     "run_id_low": "f1b162a956f2",
-     "high_value": 0.67,
-     "result_at_high": 45,
-     "run_id_high": "0c13db14d540",
-     "swing": 0
-    },
-    {
-     "id": "lsc_land_to_median_value",
-     "label": "Price of the house bought for a split relative to the county median home value (M2 pro forma)",
-     "evidence": "judgment",
-     "low_value": 0.85,
-     "result_at_low": 45,
-     "run_id_low": "b2ec74225fd7",
-     "high_value": 1.25,
-     "result_at_high": 45,
-     "run_id_high": "167ad6219776",
-     "swing": 0
-    },
-    {
-     "id": "lsc_me_growth_area_share",
-     "label": "Share of sewered single-family lots inside a designated growth area (Maine variant)",
-     "evidence": "judgment",
-     "low_value": 0.45,
-     "result_at_low": 45,
-     "run_id_low": "906c2489bc42",
-     "high_value": 0.85,
-     "result_at_high": 45,
-     "run_id_high": "36e4ed1772d4",
-     "swing": 0
-    },
-    {
-     "id": "lsc_sewered_share_rural",
-     "label": "Share of single-family lots on public sewer and water, rural counties",
-     "evidence": "judgment",
-     "low_value": 0.08,
-     "result_at_low": 45,
-     "run_id_low": "43b9aa567a67",
-     "high_value": 0.32,
-     "result_at_high": 45,
-     "run_id_high": "26d0edffa58b",
-     "swing": 0
+     "result_at_high": 1534,
+     "run_id_high": "6fa25c265158",
+     "swing": 506
     },
     {
      "id": "lsc_sewered_share_suburban",
      "label": "Share of single-family lots on public sewer and water, suburban counties",
      "evidence": "judgment",
      "low_value": 0.54,
-     "result_at_low": 45,
-     "run_id_low": "2b1ecf031079",
+     "result_at_low": 1188,
+     "run_id_low": "c21ae62a78f1",
      "high_value": 0.86,
-     "result_at_high": 45,
-     "run_id_high": "52bffc2fb852",
-     "swing": 0
+     "result_at_high": 1684,
+     "run_id_high": "259b1218de06",
+     "swing": 496
     },
     {
-     "id": "lsc_sewered_share_urban",
-     "label": "Share of single-family lots on public sewer and water, urban counties",
+     "id": "lsc_greenfield_share_of_1unit",
+     "label": "Share of new 1-unit homes built in new subdivisions on tracts large enough for the statutes (≥ 4-5 acres)",
      "evidence": "judgment",
-     "low_value": 0.865,
-     "result_at_low": 45,
-     "run_id_low": "86fb683b8a3c",
-     "high_value": 0.985,
-     "result_at_high": 45,
-     "run_id_high": "25a7c11bb79d",
-     "swing": 0
+     "low_value": 0.34,
+     "result_at_low": 1195,
+     "run_id_low": "c5358d231eab",
+     "high_value": 0.66,
+     "result_at_high": 1648,
+     "run_id_high": "1d9b86d0efa8",
+     "swing": 453
     },
     {
-     "id": "lsc_share_ge_all_rural",
-     "label": "Share of lots of at least 6,000 sq ft, rural counties (with the 10,000 and 20,000 sq ft shares at the same percentile, so they stay nested)",
+     "id": "lsc_ks_share_under_2500",
+     "label": "Share of new single-family homes under 2,500 sq ft of livable floor area (Kansas variant's size condition)",
+     "evidence": "judgment",
+     "low_value": 0.43,
+     "result_at_low": 1260,
+     "run_id_low": "35223abde2c8",
+     "high_value": 0.67,
+     "result_at_high": 1583,
+     "run_id_high": "e16fa91a9c9a",
+     "swing": 323
+    },
+    {
+     "id": "lsc_new_lot_sqft_now",
+     "label": "Typical lot of a new single-family home in a new subdivision today (before a cap)",
+     "evidence": "judgment",
+     "low_value": 7643.17,
+     "result_at_low": 1324,
+     "run_id_low": "b7f94094e891",
+     "high_value": 12676.2,
+     "result_at_high": 1508,
+     "run_id_high": "9629c255aed7",
+     "swing": 184
+    },
+    {
+     "id": "lsc_substitution_share",
+     "label": "Share of split-lot homes that would have been built under the old rules anyway (variances, cluster options)",
+     "evidence": "judgment",
+     "low_value": 0.104772,
+     "result_at_low": 1506,
+     "run_id_low": "b630d41bc75d",
+     "high_value": 0.27254,
+     "result_at_high": 1366,
+     "run_id_high": "e6f5c75ca777",
+     "swing": 140
+    },
+    {
+     "id": "lsc_sewered_share_rural",
+     "label": "Share of single-family lots on public sewer and water, rural counties",
+     "evidence": "judgment",
+     "low_value": 0.08,
+     "result_at_low": 1370,
+     "run_id_low": "48c553e25b8b",
+     "high_value": 0.32,
+     "result_at_high": 1493,
+     "run_id_high": "13e837d6cd02",
+     "swing": 123
+    },
+    {
+     "id": "lsc_houston_homes_per_split_lot",
+     "label": "Homes on one split lot in Houston (the rate's lot yield; rounded per draw, at most 4; E-093)",
      "evidence": "derived",
-     "low_value": 0.841827,
-     "low_values": {
-      "lsc_share_ge_6000_rural": 0.841827,
-      "lsc_share_ge_10000_rural": 0.611173,
-      "lsc_share_ge_20000_rural": 0.441078
-     },
-     "result_at_low": 45,
-     "run_id_low": "165977925048",
-     "high_value": 0.927975,
-     "high_values": {
-      "lsc_share_ge_6000_rural": 0.927975,
-      "lsc_share_ge_10000_rural": 0.826151,
-      "lsc_share_ge_20000_rural": 0.658007
-     },
-     "result_at_high": 45,
-     "run_id_high": "40eae41140d7",
-     "swing": 0
+     "low_value": 3.35588,
+     "result_at_low": 1514,
+     "run_id_low": "ad8eb30b01f1",
+     "high_value": 4.1812,
+     "result_at_high": 1426,
+     "run_id_high": "e55165af7400",
+     "swing": 88
     },
     {
      "id": "lsc_share_ge_all_suburban",
@@ -356,17 +274,65 @@
       "lsc_share_ge_10000_suburban": 0.578274,
       "lsc_share_ge_20000_suburban": 0.389644
      },
-     "result_at_low": 45,
-     "run_id_low": "46c35fd05af3",
+     "result_at_low": 1406,
+     "run_id_low": "885bee0592b5",
      "high_value": 0.915498,
      "high_values": {
       "lsc_share_ge_6000_suburban": 0.915498,
       "lsc_share_ge_10000_suburban": 0.787729,
       "lsc_share_ge_20000_suburban": 0.60304
      },
-     "result_at_high": 45,
-     "run_id_high": "074e6658e6b0",
-     "swing": 0
+     "result_at_high": 1465,
+     "run_id_high": "d7dfff7317a8",
+     "swing": 59
+    },
+    {
+     "id": "lsc_share_penciling_split",
+     "label": "Share of eligible lots where a split pencils at Houston's homes per lot (anchor for the M2 shift; judgment)",
+     "evidence": "judgment",
+     "low_value": 0.038,
+     "result_at_low": 1412,
+     "run_id_low": "c2344e88adb1",
+     "high_value": 0.182,
+     "result_at_high": 1447,
+     "run_id_high": "a4c7c1b56451",
+     "swing": 35
+    },
+    {
+     "id": "lsc_land_to_median_value",
+     "label": "Price of the house bought for a split relative to the county median home value (M2 pro forma)",
+     "evidence": "judgment",
+     "low_value": 0.85,
+     "result_at_low": 1448,
+     "run_id_low": "8272b7f9ba83",
+     "high_value": 1.25,
+     "result_at_high": 1414,
+     "run_id_high": "155db1758a07",
+     "swing": 34
+    },
+    {
+     "id": "lsc_sewered_share_urban",
+     "label": "Share of single-family lots on public sewer and water, urban counties",
+     "evidence": "judgment",
+     "low_value": 0.865,
+     "result_at_low": 1422,
+     "run_id_low": "12c8e7aba2eb",
+     "high_value": 0.985,
+     "result_at_high": 1448,
+     "run_id_high": "5b3f1a69e6f1",
+     "swing": 26
+    },
+    {
+     "id": "lsc_hard_cost_per_home",
+     "label": "Hard cost of one small-lot home (M2 pro forma; 1,400-2,000 sq ft townhouse or small detached home)",
+     "evidence": "judgment",
+     "low_value": 208983.0,
+     "result_at_low": 1417,
+     "run_id_low": "34e627cc8453",
+     "high_value": 286534.0,
+     "result_at_high": 1441,
+     "run_id_high": "ebbed4fe9f84",
+     "swing": 24
     },
     {
      "id": "lsc_share_ge_all_urban",
@@ -378,59 +344,93 @@
       "lsc_share_ge_10000_urban": 0.588304,
       "lsc_share_ge_20000_urban": 0.398589
      },
-     "result_at_low": 45,
-     "run_id_low": "8184ad0ed14d",
+     "result_at_low": 1424,
+     "run_id_low": "9d0b7c6f2814",
      "high_value": 0.921534,
      "high_values": {
       "lsc_share_ge_6000_urban": 0.921534,
       "lsc_share_ge_10000_urban": 0.803554,
       "lsc_share_ge_20000_urban": 0.618804
      },
-     "result_at_high": 45,
-     "run_id_high": "1609cc62257c",
-     "swing": 0
+     "result_at_high": 1435,
+     "run_id_high": "84f4fab29067",
+     "swing": 11
     },
     {
-     "id": "lsc_share_penciling_split",
-     "label": "Share of eligible lots where a split pencils at Houston's homes per lot (anchor for the M2 shift; judgment)",
-     "evidence": "judgment",
-     "low_value": 0.038,
-     "result_at_low": 45,
-     "run_id_low": "d6304017bdbf",
-     "high_value": 0.182,
-     "result_at_high": 45,
-     "run_id_high": "1d962947676d",
-     "swing": 0
-    },
-    {
-     "id": "lsc_split_rate_z",
-     "label": "Standard normal draw of the pooled split rate (shared by every county in a draw; E-099, E-102)",
+     "id": "lsc_share_ge_all_rural",
+     "label": "Share of lots of at least 6,000 sq ft, rural counties (with the 10,000 and 20,000 sq ft shares at the same percentile, so they stay nested)",
      "evidence": "derived",
-     "low_value": -1.28155,
-     "result_at_low": 45,
-     "run_id_low": "788cd63e0a4e",
-     "high_value": 1.28155,
-     "result_at_high": 45,
-     "run_id_high": "00e34a587b27",
+     "low_value": 0.841827,
+     "low_values": {
+      "lsc_share_ge_6000_rural": 0.841827,
+      "lsc_share_ge_10000_rural": 0.611173,
+      "lsc_share_ge_20000_rural": 0.441078
+     },
+     "result_at_low": 1429,
+     "run_id_low": "7a09763a7a34",
+     "high_value": 0.927975,
+     "high_values": {
+      "lsc_share_ge_6000_rural": 0.927975,
+      "lsc_share_ge_10000_rural": 0.826151,
+      "lsc_share_ge_20000_rural": 0.658007
+     },
+     "result_at_high": 1435,
+     "run_id_high": "ef8113735c30",
+     "swing": 6
+    },
+    {
+     "id": "lsc_id_city_share_rural",
+     "label": "Share of a rural county's single-family building inside cities of more than 10,000 people (Idaho variant)",
+     "evidence": "judgment",
+     "low_value": 0.025,
+     "result_at_low": 1433,
+     "run_id_low": "9c487d723197",
+     "high_value": 0.225,
+     "result_at_high": 1433,
+     "run_id_high": "7d5c0ec6602f",
      "swing": 0
     },
     {
-     "id": "lsc_substitution_share",
-     "label": "Share of split-lot homes that would have been built under the old rules anyway (variances, cluster options)",
+     "id": "lsc_id_city_share_suburban",
+     "label": "Share of a suburban county's single-family building inside cities of more than 10,000 people (Idaho variant)",
      "evidence": "judgment",
-     "low_value": 0.104772,
-     "result_at_low": 45,
-     "run_id_low": "756b05e8f934",
-     "high_value": 0.27254,
-     "result_at_high": 45,
-     "run_id_high": "2afc316d5c39",
+     "low_value": 0.35,
+     "result_at_low": 1433,
+     "run_id_low": "f9c20ac16c7a",
+     "high_value": 0.75,
+     "result_at_high": 1433,
+     "run_id_high": "023afc731a93",
+     "swing": 0
+    },
+    {
+     "id": "lsc_id_city_share_urban",
+     "label": "Share of an urban county's single-family building inside cities of more than 10,000 people (Idaho variant)",
+     "evidence": "judgment",
+     "low_value": 0.865,
+     "result_at_low": 1433,
+     "run_id_low": "998ab0e24f30",
+     "high_value": 0.985,
+     "result_at_high": 1433,
+     "run_id_high": "ec55e2e97adb",
+     "swing": 0
+    },
+    {
+     "id": "lsc_me_growth_area_share",
+     "label": "Share of sewered single-family lots inside a designated growth area (Maine variant)",
+     "evidence": "judgment",
+     "low_value": 0.45,
+     "result_at_low": 1433,
+     "run_id_low": "31ebce2a0ddd",
+     "high_value": 0.85,
+     "result_at_high": 1433,
+     "run_id_high": "d6010c36b437",
      "swing": 0
     }
    ],
    "reference": {
-    "run_id": "3a6bcd0d34e8",
-    "command": "make setup && make data-live && node cli/run.ts --state 42 --draws 1000 --lot-size-cap tx_sb15 --sensitivity skip",
-    "value": 45
+    "run_id": "613b3885f030",
+    "command": "make setup && make data-live && node cli/run.ts --state 42 --draws 1000 --lot-size-cap ks_sb418 --sensitivity skip",
+    "value": 1433
    }
   },
   "approval_clock_scenario": {
@@ -446,10 +446,10 @@
      "evidence": "judgment",
      "low_value": 0.015,
      "result_at_low": 339,
-     "run_id_low": "6d57cf24eb94",
+     "run_id_low": "74837183e8c6",
      "high_value": 0.135,
      "result_at_high": 1817,
-     "run_id_high": "bc7c6a0c5448",
+     "run_id_high": "1c5de7314171",
      "swing": 1478
     },
     {
@@ -458,10 +458,10 @@
      "evidence": "judgment",
      "low_value": 0.45,
      "result_at_low": 742,
-     "run_id_low": "14f72e4eb160",
+     "run_id_low": "2c211d056c5f",
      "high_value": 0.85,
      "result_at_high": 1272,
-     "run_id_high": "2854219a65fe",
+     "run_id_high": "cb66504413ad",
      "swing": 530
     },
     {
@@ -470,10 +470,10 @@
      "evidence": "derived",
      "low_value": 1.86603,
      "result_at_low": 811,
-     "run_id_low": "a97f1de617da",
+     "run_id_low": "8ca5df5a4280",
      "high_value": 4.67712,
      "result_at_high": 1172,
-     "run_id_high": "da565232abe1",
+     "run_id_high": "d35c37fd5c03",
      "swing": 361
     },
     {
@@ -482,10 +482,10 @@
      "evidence": "derived",
      "low_value": 0.71062,
      "result_at_low": 931,
-     "run_id_low": "b201db9af037",
+     "run_id_low": "53a8f6230162",
      "high_value": 0.795505,
      "result_at_high": 1042,
-     "run_id_high": "249e7dad4675",
+     "run_id_high": "e84da136f86d",
      "swing": 111
     },
     {
@@ -494,10 +494,10 @@
      "evidence": "derived",
      "low_value": 1.45652,
      "result_at_low": 935,
-     "run_id_low": "751cc95a7cfc",
+     "run_id_low": "a6db08a25fe0",
      "high_value": 1.84348,
      "result_at_high": 1040,
-     "run_id_high": "f8d03d40bff6",
+     "run_id_high": "c85b1b31ca1b",
      "swing": 105
     },
     {
@@ -506,10 +506,10 @@
      "evidence": "judgment",
      "low_value": 0.622474,
      "result_at_low": 946,
-     "run_id_low": "3738b9015020",
+     "run_id_low": "01d98cc03415",
      "high_value": 0.9,
      "result_at_high": 1008,
-     "run_id_high": "bdedee74d95e",
+     "run_id_high": "df6a8f5dc0d0",
      "swing": 62
     },
     {
@@ -518,10 +518,10 @@
      "evidence": "judgment",
      "low_value": 0.015,
      "result_at_low": 979,
-     "run_id_low": "2852b4ab7954",
+     "run_id_low": "f1f736a70585",
      "high_value": 0.135,
      "result_at_high": 979,
-     "run_id_high": "c01151471baf",
+     "run_id_high": "5ce45c13c360",
      "swing": 0
     },
     {
@@ -530,10 +530,10 @@
      "evidence": "judgment",
      "low_value": 0.195,
      "result_at_low": 979,
-     "run_id_low": "da38ed11387a",
+     "run_id_low": "0321c3f22ae5",
      "high_value": 0.555,
      "result_at_high": 979,
-     "run_id_high": "44a5cf67047f",
+     "run_id_high": "188ead562799",
      "swing": 0
     },
     {
@@ -542,10 +542,10 @@
      "evidence": "judgment",
      "low_value": 0.445,
      "result_at_low": 979,
-     "run_id_low": "5946826363e7",
+     "run_id_low": "c6520b4e099a",
      "high_value": 0.805,
      "result_at_high": 979,
-     "run_id_high": "9993c39ee85c",
+     "run_id_high": "7776eebe6ebd",
      "swing": 0
     },
     {
@@ -554,10 +554,10 @@
      "evidence": "judgment",
      "low_value": 0.03,
      "result_at_low": 979,
-     "run_id_low": "a85697fd247c",
+     "run_id_low": "bdedb4917434",
      "high_value": 0.27,
      "result_at_high": 979,
-     "run_id_high": "2567b3a4a0db",
+     "run_id_high": "9dc3843db951",
      "swing": 0
     },
     {
@@ -566,10 +566,10 @@
      "evidence": "judgment",
      "low_value": 0.24,
      "result_at_low": 979,
-     "run_id_low": "ecbc1338038a",
+     "run_id_low": "c4b66a3003f9",
      "high_value": 0.56,
      "result_at_high": 979,
-     "run_id_high": "2dccc9d3aada",
+     "run_id_high": "934f341ef413",
      "swing": 0
     },
     {
@@ -578,10 +578,10 @@
      "evidence": "judgment",
      "low_value": 0.35,
      "result_at_low": 979,
-     "run_id_low": "58b0c107fb83",
+     "run_id_low": "b3793183a716",
      "high_value": 0.75,
      "result_at_high": 979,
-     "run_id_high": "1562725bd98f",
+     "run_id_high": "32263b8ad731",
      "swing": 0
     },
     {
@@ -590,10 +590,10 @@
      "evidence": "judgment",
      "low_value": 0.36,
      "result_at_low": 979,
-     "run_id_low": "791557051ff7",
+     "run_id_low": "7e460f8f13b9",
      "high_value": 0.84,
      "result_at_high": 979,
-     "run_id_high": "67c64613ac39",
+     "run_id_high": "f97d4e0e09c4",
      "swing": 0
     },
     {
@@ -602,10 +602,10 @@
      "evidence": "judgment",
      "low_value": 0.1,
      "result_at_low": 979,
-     "run_id_low": "4181752a6ce2",
+     "run_id_low": "3bf47695c1d2",
      "high_value": 0.9,
      "result_at_high": 979,
-     "run_id_high": "75befcfec347",
+     "run_id_high": "b9770886860f",
      "swing": 0
     },
     {
@@ -614,10 +614,10 @@
      "evidence": "judgment",
      "low_value": 0.085,
      "result_at_low": 979,
-     "run_id_low": "b811927eed06",
+     "run_id_low": "988e1fa49642",
      "high_value": 0.365,
      "result_at_high": 979,
-     "run_id_high": "9a2abc579a10",
+     "run_id_high": "b46b3b56f1c7",
      "swing": 0
     },
     {
@@ -626,10 +626,10 @@
      "evidence": "judgment",
      "low_value": 1.54772,
      "result_at_low": 979,
-     "run_id_low": "57b5c4b03cfc",
+     "run_id_low": "ced8ded07617",
      "high_value": 3.2254,
      "result_at_high": 979,
-     "run_id_high": "83845f10690e",
+     "run_id_high": "192f31b04125",
      "swing": 0
     },
     {
@@ -638,10 +638,10 @@
      "evidence": "judgment",
      "low_value": 0.325,
      "result_at_low": 979,
-     "run_id_low": "09ec754bd3ac",
+     "run_id_low": "ae58597db399",
      "high_value": 0.925,
      "result_at_high": 979,
-     "run_id_high": "6e9899510f3e",
+     "run_id_high": "f93d579d7b65",
      "swing": 0
     },
     {
@@ -650,10 +650,10 @@
      "evidence": "judgment",
      "low_value": 0.04,
      "result_at_low": 979,
-     "run_id_low": "ff97f04c8808",
+     "run_id_low": "8802a1a9aa59",
      "high_value": 0.36,
      "result_at_high": 979,
-     "run_id_high": "1b08d3687f17",
+     "run_id_high": "e338eb4f97ae",
      "swing": 0
     },
     {
@@ -662,15 +662,15 @@
      "evidence": "judgment",
      "low_value": 0.334164,
      "result_at_low": 979,
-     "run_id_low": "f9d8e6e42d0a",
+     "run_id_low": "523ef7280379",
      "high_value": 0.665836,
      "result_at_high": 979,
-     "run_id_high": "c4c80d413dc3",
+     "run_id_high": "898c291c6164",
      "swing": 0
     }
    ],
    "reference": {
-    "run_id": "e2c0997e1c15",
+    "run_id": "87e384dbf580",
     "command": "make setup && make data-live && node cli/run.ts --state 42 --draws 1000 --approval-clock wy_hb2 --sensitivity skip",
     "value": 979
    }
@@ -688,10 +688,10 @@
      "evidence": "judgment",
      "low_value": 0.3,
      "result_at_low": 132,
-     "run_id_low": "569c01c709b5",
+     "run_id_low": "a012eef15c7c",
      "high_value": 0.577526,
      "result_at_high": 254,
-     "run_id_high": "95d9b37936e7",
+     "run_id_high": "227e8f67840e",
      "swing": 122
     },
     {
@@ -700,10 +700,10 @@
      "evidence": "sourced",
      "low_value": 0.067,
      "result_at_low": 130,
-     "run_id_low": "a91d4260bfeb",
+     "run_id_low": "fb0416206a83",
      "high_value": 0.123,
      "result_at_high": 244,
-     "run_id_high": "9180ad307f23",
+     "run_id_high": "7f0784586cda",
      "swing": 114
     },
     {
@@ -712,10 +712,10 @@
      "evidence": "derived",
      "low_value": 0.110432,
      "result_at_low": 140,
-     "run_id_low": "f4b552f68af6",
+     "run_id_low": "5ddfd44e76c8",
      "high_value": 0.19186,
      "result_at_high": 244,
-     "run_id_high": "d25a9e564f7b",
+     "run_id_high": "7bc4b33e021b",
      "swing": 104
     },
     {
@@ -724,10 +724,10 @@
      "evidence": "judgment",
      "low_value": 2.54772,
      "result_at_low": 203,
-     "run_id_low": "167849946d3e",
+     "run_id_low": "cca069f21888",
      "high_value": 4.2254,
      "result_at_high": 164,
-     "run_id_high": "fd5cfe826544",
+     "run_id_high": "92635b092533",
      "swing": 39
     },
     {
@@ -736,10 +736,10 @@
      "evidence": "judgment",
      "low_value": 0.02,
      "result_at_low": 189,
-     "run_id_low": "368f9ffeba1b",
+     "run_id_low": "95eef7209723",
      "high_value": 0.18,
      "result_at_high": 189,
-     "run_id_high": "9c424a377266",
+     "run_id_high": "509666481101",
      "swing": 0
     },
     {
@@ -748,10 +748,10 @@
      "evidence": "judgment",
      "low_value": 0.35,
      "result_at_low": 189,
-     "run_id_low": "ca4e8147a671",
+     "run_id_low": "49f36f96df0e",
      "high_value": 0.75,
      "result_at_high": 189,
-     "run_id_high": "9c5be6fddf16",
+     "run_id_high": "11729d0eb348",
      "swing": 0
     },
     {
@@ -760,10 +760,10 @@
      "evidence": "judgment",
      "low_value": 0.154881,
      "result_at_low": 189,
-     "run_id_low": "378f7815506e",
+     "run_id_low": "f3e3786c95fd",
      "high_value": 0.461256,
      "result_at_high": 189,
-     "run_id_high": "556b996c1b8e",
+     "run_id_high": "a3761e4f7a84",
      "swing": 0
     },
     {
@@ -772,10 +772,10 @@
      "evidence": "judgment",
      "low_value": 0.13,
      "result_at_low": 189,
-     "run_id_low": "829ab5c1b0fe",
+     "run_id_low": "ce90085a6d2a",
      "high_value": 0.37,
      "result_at_high": 189,
-     "run_id_high": "0d3a62f96ebf",
+     "run_id_high": "dbdc02bffb62",
      "swing": 0
     },
     {
@@ -784,10 +784,10 @@
      "evidence": "judgment",
      "low_value": 0.375,
      "result_at_low": 189,
-     "run_id_low": "8dbffa0bda62",
+     "run_id_low": "4e5be0744d37",
      "high_value": 0.575,
      "result_at_high": 189,
-     "run_id_high": "325b56cf2053",
+     "run_id_high": "841abed28a78",
      "swing": 0
     },
     {
@@ -796,10 +796,10 @@
      "evidence": "judgment",
      "low_value": 0.215,
      "result_at_low": 189,
-     "run_id_low": "b1fd617340fc",
+     "run_id_low": "cc0cb2b77f70",
      "high_value": 0.335,
      "result_at_high": 189,
-     "run_id_high": "9cc56183721f",
+     "run_id_high": "88420c7da880",
      "swing": 0
     },
     {
@@ -808,15 +808,15 @@
      "evidence": "judgment",
      "low_value": 0.0447214,
      "result_at_low": 189,
-     "run_id_low": "de371f2762af",
+     "run_id_low": "deb9a929855b",
      "high_value": 0.184808,
      "result_at_high": 189,
-     "run_id_high": "fc0b8a4940f2",
+     "run_id_high": "5b5e54887971",
      "swing": 0
     }
    ],
    "reference": {
-    "run_id": "49c6958095b5",
+    "run_id": "259c38ee051f",
     "command": "make setup && make data-live && node cli/run.ts --state 42 --draws 1000 --single-stair mt_sb213 --sensitivity skip",
     "value": 189
    }
@@ -834,10 +834,10 @@
      "evidence": "judgment",
      "low_value": 0.14083,
      "result_at_low": 6,
-     "run_id_low": "c4984584346b",
+     "run_id_low": "92a10804ff9d",
      "high_value": 0.451676,
      "result_at_high": 21,
-     "run_id_high": "bbd2516f2426",
+     "run_id_high": "df382b314d9f",
      "swing": 15
     },
     {
@@ -846,10 +846,10 @@
      "evidence": "judgment",
      "low_value": 2236.07,
      "result_at_low": 6,
-     "run_id_low": "d2a82173ef48",
+     "run_id_low": "b572c412f9a1",
      "high_value": 7763.93,
      "result_at_high": 20,
-     "run_id_high": "3183c716f27e",
+     "run_id_high": "c25bf71538ac",
      "swing": 14
     },
     {
@@ -858,10 +858,10 @@
      "evidence": "judgment",
      "low_value": 1.54772,
      "result_at_low": 18,
-     "run_id_low": "c3e636a69d7d",
+     "run_id_low": "9f661bb454c2",
      "high_value": 3.2254,
      "result_at_high": 6,
-     "run_id_high": "8181fe5a2671",
+     "run_id_high": "3cb64648d3fd",
      "swing": 12
     },
     {
@@ -870,10 +870,10 @@
      "evidence": "judgment",
      "low_value": 0.412019,
      "result_at_low": 8,
-     "run_id_low": "7c0fc40b754f",
+     "run_id_low": "9a8b3f14f70c",
      "high_value": 0.826795,
      "result_at_high": 16,
-     "run_id_high": "22b171b904e4",
+     "run_id_high": "44e5f134e12b",
      "swing": 8
     },
     {
@@ -882,10 +882,10 @@
      "evidence": "judgment",
      "low_value": 2.54772,
      "result_at_low": 15,
-     "run_id_low": "1036ecd14553",
+     "run_id_low": "9db46cfd9f48",
      "high_value": 4.2254,
      "result_at_high": 9,
-     "run_id_high": "eefae623d9b0",
+     "run_id_high": "364f71eadca8",
      "swing": 6
     },
     {
@@ -894,10 +894,10 @@
      "evidence": "judgment",
      "low_value": 0.132158,
      "result_at_low": 12,
-     "run_id_low": "9b2c8ea8931c",
+     "run_id_low": "6c83c69c2e31",
      "high_value": 0.38381,
      "result_at_high": 12,
-     "run_id_high": "fba2d8a658df",
+     "run_id_high": "62c7e424b3a8",
      "swing": 0
     },
     {
@@ -906,10 +906,10 @@
      "evidence": "judgment",
      "low_value": 0.334164,
      "result_at_low": 12,
-     "run_id_low": "2ac76c117634",
+     "run_id_low": "95eb91a6c077",
      "high_value": 0.665836,
      "result_at_high": 12,
-     "run_id_high": "2b0873599457",
+     "run_id_high": "99b8511f4159",
      "swing": 0
     },
     {
@@ -918,10 +918,10 @@
      "evidence": "judgment",
      "low_value": 0.334164,
      "result_at_low": 12,
-     "run_id_low": "66832f96ee3e",
+     "run_id_low": "cf556e6a7876",
      "high_value": 0.665836,
      "result_at_high": 12,
-     "run_id_high": "18675f74cd83",
+     "run_id_high": "a380cf7aff66",
      "swing": 0
     },
     {
@@ -930,10 +930,10 @@
      "evidence": "derived",
      "low_value": 0.486733,
      "result_at_low": 12,
-     "run_id_low": "c2d07084d764",
+     "run_id_low": "7c2415d32094",
      "high_value": 0.513267,
      "result_at_high": 12,
-     "run_id_high": "9e5edc1c9c5c",
+     "run_id_high": "ea0ee91ba1f8",
      "swing": 0
     },
     {
@@ -942,10 +942,10 @@
      "evidence": "judgment",
      "low_value": 0.0173205,
      "result_at_low": 12,
-     "run_id_low": "f88e8a35ce9f",
+     "run_id_low": "04c5188d8050",
      "high_value": 0.0735425,
      "result_at_high": 12,
-     "run_id_high": "6d1a3cc1fddb",
+     "run_id_high": "ec01c6bd40a3",
      "swing": 0
     },
     {
@@ -954,10 +954,10 @@
      "evidence": "judgment",
      "low_value": 0.0173205,
      "result_at_low": 12,
-     "run_id_low": "c23c414988dd",
+     "run_id_low": "fc16f0be74b2",
      "high_value": 0.0735425,
      "result_at_high": 12,
-     "run_id_high": "72bbb84083a1",
+     "run_id_high": "330ed4b467c3",
      "swing": 0
     },
     {
@@ -966,10 +966,10 @@
      "evidence": "derived",
      "low_value": 123932.0,
      "result_at_low": 12,
-     "run_id_low": "78e81c18b065",
+     "run_id_low": "7cccef252d57",
      "high_value": 126205.0,
      "result_at_high": 12,
-     "run_id_high": "836e2f014c95",
+     "run_id_high": "2bf942476be3",
      "swing": 0
     },
     {
@@ -978,10 +978,10 @@
      "evidence": "judgment",
      "low_value": 0.15,
      "result_at_low": 12,
-     "run_id_low": "92f4e9875bae",
+     "run_id_low": "b897278feaf0",
      "high_value": 0.288763,
      "result_at_high": 12,
-     "run_id_high": "b08129e687a5",
+     "run_id_high": "f013b928c9f2",
      "swing": 0
     },
     {
@@ -990,10 +990,10 @@
      "evidence": "judgment",
      "low_value": 0.334164,
      "result_at_low": 12,
-     "run_id_low": "23e0f38703fb",
+     "run_id_low": "30f7e19b5e59",
      "high_value": 0.665836,
      "result_at_high": 12,
-     "run_id_high": "f97fd9009fd4",
+     "run_id_high": "9c529f1c94a3",
      "swing": 0
     },
     {
@@ -1002,10 +1002,10 @@
      "evidence": "judgment",
      "low_value": 0.17746,
      "result_at_low": 12,
-     "run_id_low": "54d961747baa",
+     "run_id_low": "e178f247c7e7",
      "high_value": 0.4,
      "result_at_high": 12,
-     "run_id_high": "f5b0bbe098d1",
+     "run_id_high": "19564596f947",
      "swing": 0
     },
     {
@@ -1014,10 +1014,10 @@
      "evidence": "judgment",
      "low_value": 0.0547723,
      "result_at_low": 12,
-     "run_id_low": "bb8c1963d692",
+     "run_id_low": "ab77bb0a61be",
      "high_value": 0.22254,
      "result_at_high": 12,
-     "run_id_high": "b743c91645be",
+     "run_id_high": "82c05c84bcdb",
      "swing": 0
     },
     {
@@ -1026,10 +1026,10 @@
      "evidence": "judgment",
      "low_value": 0.1,
      "result_at_low": 12,
-     "run_id_low": "877927de8019",
+     "run_id_low": "bce0ed4ba30e",
      "high_value": 0.238763,
      "result_at_high": 12,
-     "run_id_high": "caf92d0318f5",
+     "run_id_high": "78555dedb478",
      "swing": 0
     },
     {
@@ -1038,10 +1038,10 @@
      "evidence": "judgment",
      "low_value": 0.01,
      "result_at_low": 12,
-     "run_id_low": "d018b4ea5c6e",
+     "run_id_low": "31e92dbbcfa5",
      "high_value": 0.0377526,
      "result_at_high": 12,
-     "run_id_high": "23020dc9a148",
+     "run_id_high": "ea0408eb2cdd",
      "swing": 0
     },
     {
@@ -1050,10 +1050,10 @@
      "evidence": "derived",
      "low_value": 0.0344721,
      "result_at_low": 12,
-     "run_id_low": "319e7fac3fbb",
+     "run_id_low": "bc01c758ea01",
      "high_value": 0.0455279,
      "result_at_high": 12,
-     "run_id_high": "6aa0c7a7ff62",
+     "run_id_high": "3fdb11446209",
      "swing": 0
     },
     {
@@ -1062,15 +1062,15 @@
      "evidence": "derived",
      "low_value": 0.00954772,
      "result_at_low": 12,
-     "run_id_low": "0f373285964a",
+     "run_id_low": "0be3ee223bd5",
      "high_value": 0.0112254,
      "result_at_high": 12,
-     "run_id_high": "c9619d74438e",
+     "run_id_high": "f84be0f621c8",
      "swing": 0
     }
    ],
    "reference": {
-    "run_id": "51857a55fa9c",
+    "run_id": "ef137ceefcda",
     "command": "make setup && make data-live && node cli/run.ts --state 42 --draws 1000 --manufactured road301 --sensitivity skip",
     "value": 12
    }
@@ -1088,10 +1088,10 @@
      "evidence": "derived",
      "low_value": 1816.48,
      "result_at_low": 0,
-     "run_id_low": "4ab24aa714a1",
+     "run_id_low": "698d12e89916",
      "high_value": 2311.1,
      "result_at_high": 208,
-     "run_id_high": "c058689bb274",
+     "run_id_high": "8fdf981374ca",
      "swing": 208
     },
     {
@@ -1100,10 +1100,10 @@
      "evidence": "judgment",
      "low_value": 0.002,
      "result_at_low": 206,
-     "run_id_low": "c1e86df379f5",
+     "run_id_low": "f51e2bc2c962",
      "high_value": 0.018,
      "result_at_high": 0,
-     "run_id_high": "375fae01f482",
+     "run_id_high": "31586846c1cf",
      "swing": 206
     },
     {
@@ -1112,10 +1112,10 @@
      "evidence": "derived",
      "low_value": 1017.08,
      "result_at_low": 203,
-     "run_id_low": "934b119b3a29",
+     "run_id_low": "e91751792189",
      "high_value": 1182.92,
      "result_at_high": 0,
-     "run_id_high": "800506aaff60",
+     "run_id_high": "9289d5052ac1",
      "swing": 203
     },
     {
@@ -1124,10 +1124,10 @@
      "evidence": "judgment",
      "low_value": 52.7,
      "result_at_low": 201,
-     "run_id_low": "3f0125f7ae7f",
+     "run_id_low": "b7853f3a2579",
      "high_value": 90.3,
      "result_at_high": 0,
-     "run_id_high": "28f70cfbc678",
+     "run_id_high": "221e60327585",
      "swing": 201
     },
     {
@@ -1136,10 +1136,10 @@
      "evidence": "judgment",
      "low_value": 0.057,
      "result_at_low": 117,
-     "run_id_low": "63404c2ee654",
+     "run_id_low": "a1af4e7a5c8e",
      "high_value": 0.113,
      "result_at_high": 28,
-     "run_id_high": "f11caa68d106",
+     "run_id_high": "0624c8d5524d",
      "swing": 89
     },
     {
@@ -1148,10 +1148,10 @@
      "evidence": "judgment",
      "low_value": 0.27746,
      "result_at_low": 51,
-     "run_id_low": "cd94f02dd844",
+     "run_id_low": "b7b32064eeec",
      "high_value": 0.5,
      "result_at_high": 92,
-     "run_id_high": "3c138c95d61a",
+     "run_id_high": "e89817d44623",
      "swing": 41
     },
     {
@@ -1160,10 +1160,10 @@
      "evidence": "judgment",
      "low_value": 188.0,
      "result_at_low": 93,
-     "run_id_low": "323172c8950a",
+     "run_id_low": "02b5272ab37d",
      "high_value": 212.0,
      "result_at_high": 53,
-     "run_id_high": "5c6fc91dc43a",
+     "run_id_high": "1284d1cb47e5",
      "swing": 40
     },
     {
@@ -1172,10 +1172,10 @@
      "evidence": "derived",
      "low_value": 47288.1,
      "result_at_low": 55,
-     "run_id_low": "1c80fcdfbe9a",
+     "run_id_low": "3d111317fef5",
      "high_value": 51939.8,
      "result_at_high": 82,
-     "run_id_high": "c5601187bc04",
+     "run_id_high": "eb977eb6f4bd",
      "swing": 27
     },
     {
@@ -1184,10 +1184,10 @@
      "evidence": "judgment",
      "low_value": 0.125,
      "result_at_low": 82,
-     "run_id_low": "e6c7c67c3c1f",
+     "run_id_low": "ef73abbfcfeb",
      "high_value": 0.325,
      "result_at_high": 63,
-     "run_id_high": "43bfe4ef73c1",
+     "run_id_high": "5b7875d7e50f",
      "swing": 19
     },
     {
@@ -1196,10 +1196,10 @@
      "evidence": "judgment",
      "low_value": 0.815,
      "result_at_low": 70,
-     "run_id_low": "ba137eec9a52",
+     "run_id_low": "4327c4eef803",
      "high_value": 0.935,
      "result_at_high": 70,
-     "run_id_high": "8e4d6bb45d02",
+     "run_id_high": "301af173eda4",
      "swing": 0
     },
     {
@@ -1208,10 +1208,10 @@
      "evidence": "judgment",
      "low_value": 0.34,
      "result_at_low": 70,
-     "run_id_low": "0dfa60bbb70e",
+     "run_id_low": "052070398c51",
      "high_value": 0.66,
      "result_at_high": 70,
-     "run_id_high": "cb5c5d3c51c3",
+     "run_id_high": "076496b404f3",
      "swing": 0
     },
     {
@@ -1220,10 +1220,10 @@
      "evidence": "derived",
      "low_value": 99.641,
      "result_at_low": 70,
-     "run_id_low": "8fd232ce4b2f",
+     "run_id_low": "1fedc5d18d2a",
      "high_value": 188.122,
      "result_at_high": 70,
-     "run_id_high": "abe0d5d744ff",
+     "run_id_high": "228abebde725",
      "swing": 0
     },
     {
@@ -1232,10 +1232,10 @@
      "evidence": "judgment",
      "low_value": 0.64,
      "result_at_low": 70,
-     "run_id_low": "e53f8bd15439",
+     "run_id_low": "ca32f75f1449",
      "high_value": 0.96,
      "result_at_high": 70,
-     "run_id_high": "f5220ebd8a29",
+     "run_id_high": "ca8d3913c80e",
      "swing": 0
     },
     {
@@ -1244,10 +1244,10 @@
      "evidence": "derived",
      "low_value": 26.446,
      "result_at_low": 70,
-     "run_id_low": "0a85ae44dfa4",
+     "run_id_low": "c57c5b737f15",
      "high_value": 27.214,
      "result_at_high": 70,
-     "run_id_high": "b7230ffaa21f",
+     "run_id_high": "290082967ecb",
      "swing": 0
     },
     {
@@ -1256,10 +1256,10 @@
      "evidence": "judgment",
      "low_value": 1.03,
      "result_at_low": 70,
-     "run_id_low": "6a2aab8fcf05",
+     "run_id_low": "8d273f42395f",
      "high_value": 1.27,
      "result_at_high": 70,
-     "run_id_high": "59ee683c4026",
+     "run_id_high": "bae72eaddb3c",
      "swing": 0
     },
     {
@@ -1268,10 +1268,10 @@
      "evidence": "judgment",
      "low_value": 0.815,
      "result_at_low": 70,
-     "run_id_low": "26514dacf963",
+     "run_id_low": "0ed72bb72ea5",
      "high_value": 0.935,
      "result_at_high": 70,
-     "run_id_high": "4553fd6b1cc7",
+     "run_id_high": "5d465b25510c",
      "swing": 0
     },
     {
@@ -1280,10 +1280,10 @@
      "evidence": "judgment",
      "low_value": 0.22,
      "result_at_low": 70,
-     "run_id_low": "4d7a56105eef",
+     "run_id_low": "6e20c1f764fc",
      "high_value": 0.38,
      "result_at_high": 70,
-     "run_id_high": "8411e0a46fb0",
+     "run_id_high": "36b0b245c9ba",
      "swing": 0
     },
     {
@@ -1292,10 +1292,10 @@
      "evidence": "judgment",
      "low_value": 0.01,
      "result_at_low": 70,
-     "run_id_low": "38acd6f9c597",
+     "run_id_low": "208c2d2bbe3b",
      "high_value": 0.09,
      "result_at_high": 70,
-     "run_id_high": "21700b8fc2b2",
+     "run_id_high": "684c0d6f2d5b",
      "swing": 0
     },
     {
@@ -1304,10 +1304,10 @@
      "evidence": "judgment",
      "low_value": 0.12,
      "result_at_low": 70,
-     "run_id_low": "4e7052ed7f2b",
+     "run_id_low": "9ddbe0bda27c",
      "high_value": 0.28,
      "result_at_high": 70,
-     "run_id_high": "c10df7e4d84f",
+     "run_id_high": "541c7cd4d05b",
      "swing": 0
     },
     {
@@ -1316,10 +1316,10 @@
      "evidence": "judgment",
      "low_value": 0.72,
      "result_at_low": 70,
-     "run_id_low": "76141edaac5e",
+     "run_id_low": "edf6e2705227",
      "high_value": 0.88,
      "result_at_high": 70,
-     "run_id_high": "fecf6391172c",
+     "run_id_high": "8791ec8b7e7c",
      "swing": 0
     },
     {
@@ -1328,10 +1328,10 @@
      "evidence": "judgment",
      "low_value": 0.048,
      "result_at_low": 70,
-     "run_id_low": "fb73c1aee161",
+     "run_id_low": "4ed6ec21ddc6",
      "high_value": 0.112,
      "result_at_high": 70,
-     "run_id_high": "031da159bc18",
+     "run_id_high": "6976e7a672eb",
      "swing": 0
     },
     {
@@ -1340,10 +1340,10 @@
      "evidence": "derived",
      "low_value": 119.904,
      "result_at_low": 70,
-     "run_id_low": "17fe8f0235a9",
+     "run_id_low": "c32b1452224c",
      "high_value": 184.652,
      "result_at_high": 70,
-     "run_id_high": "204b122db8da",
+     "run_id_high": "d14c442fae56",
      "swing": 0
     },
     {
@@ -1352,15 +1352,15 @@
      "evidence": "judgment",
      "low_value": 0.815,
      "result_at_low": 70,
-     "run_id_low": "9eb39d0f524c",
+     "run_id_low": "e3d78e238386",
      "high_value": 0.935,
      "result_at_high": 70,
-     "run_id_high": "e683630b802b",
+     "run_id_high": "eff020c93b21",
      "swing": 0
     }
    ],
    "reference": {
-    "run_id": "866dbc7f230a",
+    "run_id": "2ea1d6e473ad",
     "command": "make setup && make data-live && node cli/run.ts --state 42 --draws 1000 --office-conversion cap_pdcp --sensitivity skip",
     "value": 70
    }

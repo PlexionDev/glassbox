@@ -12,21 +12,21 @@
  "deliverables": {
   "overview": {
    "source": "docs/MODEL_ASSUMPTIONS_OVERVIEW.md",
-   "source_sha256": "69ff848331d4f1bca43a0cee1a1b846fa9513727731ca39c1555907931d3c036",
+   "source_sha256": "1579928c86c442fd7abafbd3daf9a8974b34325f3ea1222bd794ceefc1ac3fae",
    "pages": 22,
    "limit": 25,
    "within_limit": true
   },
   "comparison": {
    "source": "docs/generated/policy-scenario-comparison/comparison.html",
-   "source_sha256": "aee2cd849fb9ce763d52f0a5cc4db61fa5912ab8868ad4536d667d55188d29f2",
+   "source_sha256": "1b2938341e3678b65413d493bb431dbf8f818e379e594ada279960efbd95d971",
    "pages": 4,
    "limit": 4,
    "within_limit": true
   }
  },
  "anchored_numbers": {
-  "total": 1278926,
+  "total": 1279577,
   "files": 157,
   "pdfs": 81,
   "problems": 0,
@@ -35,8 +35,8 @@
    "combos_problems": 10563,
    "display_figures_problems": 12,
    "documents": 2378,
-   "fiscal_bundle_problems": 431200,
-   "generated": 32142,
+   "fiscal_bundle_problems": 431767,
+   "generated": 32226,
    "hero_problems": 756,
    "levers_problems": 529314,
    "market_bundle_problems": 736,

@@ -4,43 +4,19 @@
  "total": 3,
  "states": {
   "33": {
-   "status": "accepted (E-195)",
+   "status": "match",
    "report": "match",
-   "changed": {},
-   "seconds": 2.6
+   "seconds": 3.2
   },
   "42": {
-   "status": "accepted (E-195)",
-   "report": "accepted (E-195)",
-   "changed": {
-    "adu_benchmark_five_year_p50": [
-     3756,
-     3760
-    ],
-    "missing_middle_benchmark_five_year_p50": [
-     5654,
-     5658
-    ],
-    "parking_benchmark_five_year_p50": [
-     2305,
-     2306
-    ],
-    "fee_benchmark_five_year_p50": [
-     7333,
-     7334
-    ],
-    "fee_companion_documented_fees_five_year_p50": [
-     1594,
-     1595
-    ]
-   },
-   "seconds": 6.5
+   "status": "match",
+   "report": "match",
+   "seconds": 7.8
   },
   "44": {
-   "status": "accepted (E-195)",
+   "status": "match",
    "report": "match",
-   "changed": {},
-   "seconds": 1.2
+   "seconds": 1.5
   }
  }
 }

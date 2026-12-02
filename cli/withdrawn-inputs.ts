@@ -51,3 +51,10 @@ export function railNoFigure(railMissing: boolean, values: ArrayLike<number> | {
   const xs = "p50" in values ? [values.p10, values.p50, values.p90] : Array.from(values as ArrayLike<number>);
   return xs.every((x) => x === 0);
 }
+
+/** D-447/D-448: a state counts as "rail missing" when the NTD Facility Inventory lists rail stations for it and none has map
+ *  coordinates (its coverage row). Some stations by address only (Pennsylvania, 19 of 363) is a partial gap, not missing;
+ *  no row (no rail station listed) is not missing either. */
+export function railAddressOnly(coverage: { stations: number; withCoordinates: number } | undefined): boolean {
+  return !!coverage && coverage.stations > 0 && coverage.withCoordinates === 0;
+}

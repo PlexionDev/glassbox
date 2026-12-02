@@ -13805,12 +13805,11 @@
   },
   "rates": {}
  },
- "rates_built_by": "uv run --frozen python -m pipeline.fiscal_inputs --state 18 --rates-only",
  "rates_not_available": null,
  "run": {
   "extract": "docs/generated/runs/in.json",
-  "full_run_sha256": "4696f0380d0094e45c91f76b703629f757c3c01753ae79a4f6fcc84289bc4f78",
-  "run_id": "3950e33cb557"
+  "full_run_sha256": "24d5da517a6d15bbe90c422cddba83fda52f05ffc7aee2553309f2138f48ab70",
+  "run_id": "1378bcbe4ea1"
  },
  "run_scenarios": {
   "adu_benchmark": {
@@ -17182,17 +17181,17 @@
     },
     {
      "five_year_total": {
-      "p10": 20,
-      "p50": 82,
-      "p90": 169
+      "p10": 10,
+      "p50": 42,
+      "p90": 86
      },
      "geoid": "18089"
     },
     {
      "five_year_total": {
-      "p10": 4,
-      "p50": 35,
-      "p90": 96
+      "p10": 2,
+      "p50": 20,
+      "p90": 54
      },
      "geoid": "18091"
     },
@@ -17334,9 +17333,9 @@
     },
     {
      "five_year_total": {
-      "p10": 2,
-      "p50": 10,
-      "p90": 22
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
      },
      "geoid": "18127"
     },
@@ -17391,8 +17390,8 @@
     {
      "five_year_total": {
       "p10": 0,
-      "p50": 5,
-      "p90": 13
+      "p50": 0,
+      "p90": 0
      },
      "geoid": "18141"
     },
@@ -17567,25 +17566,25 @@
    ],
    "county_pointer": "/scenarios/3/counties",
    "five_year_total": {
-    "p05": 139,
-    "p10": 235,
-    "p15": 324,
-    "p20": 412,
-    "p25": 505,
-    "p30": 602,
-    "p35": 693,
-    "p40": 788,
-    "p45": 886,
-    "p50": 1007,
-    "p55": 1124,
-    "p60": 1238,
-    "p65": 1344,
-    "p70": 1457,
-    "p75": 1600,
-    "p80": 1762,
-    "p85": 1930,
-    "p90": 2151,
-    "p95": 2452
+    "p05": 130,
+    "p10": 219,
+    "p15": 302,
+    "p20": 385,
+    "p25": 472,
+    "p30": 562,
+    "p35": 646,
+    "p40": 734,
+    "p45": 825,
+    "p50": 938,
+    "p55": 1042,
+    "p60": 1150,
+    "p65": 1248,
+    "p70": 1355,
+    "p75": 1485,
+    "p80": 1632,
+    "p85": 1788,
+    "p90": 1991,
+    "p95": 2267
    },
    "pointer": "/scenarios/3/increment_vs_baseline/five_year_total"
   }

@@ -71,6 +71,6 @@ def test_fiscal_names_a_benchmark_with_no_figure_and_builds_no_budget_for_it(tmp
 
 def test_funnel_marks_a_transit_area_with_no_station_area_while_rail_is_missing():
     src = (ROOT / "pipeline/funnel_geo.py").read_text()
-    assert 'out["not_available"] = RAIL_NOT_AVAILABLE' in src and "rail_missing()" in src
+    assert 'out["not_available"] = RAIL_NOT_AVAILABLE' in src and 'rail_missing("42")' in src
     schema = json.loads((ROOT / "app/schemas/funnel-geo-area.schema.json").read_text())
     assert schema["$defs"]["block"]["properties"]["not_available"]["type"] == "string"

@@ -73,42 +73,6 @@
    "replacement": "none: those areas' frequent bus stops are withdrawn and the transit benchmark says so for them",
    "figures_that_move": "the transit benchmark in Alaska and Maryland only; no Pennsylvania, New Hampshire, Indiana, Kansas or Oklahoma figure",
    "refused": "the feed files of two agencies: gtfs.muni.org (Anchorage) and oceancitymd.gov (Ocean City), refused by the gate on the archive replay (robots rules or the AI-agent rule)"
-  },
-  {
-   "table": "rail_stops",
-   "source": "bts_ntm_rail_stops",
-   "refused": "17 URLs on services.arcgis.com: robots.txt answers HTTP 403 (unreadable, final)",
-   "channels_checked": [
-    "data-usdot.opendata.arcgis.com (the USDOT hub): its download hands back a services.arcgis.com file, the refused host",
-    "geo.dot.gov (USDOT's own server): robots allow, but the current National Transit Map stops are a vector tile service only; a feature layer exists for the August 2020 vintage",
-    "www.bts.gov: robots answers HTTP 403",
-    "geo.dot.gov 2020 layer: unavailable (server error on every request, including two row-count retries two hours apart)"
-   ],
-   "replacement": "none yet (Paul, 2026-11-30: 'keep it. Say plainly on screen what's missing and how that affects the range ... Tell me what you find before swapping it in'): the transit benchmark counts homes near frequent bus stops only, labelled on screen; a replacement source is researched and reported before any swap",
-   "on_screen": "the transit benchmark's limits carry the plain line cli/run.ts RAIL_MISSING_LIMIT",
-   "figures_that_move": "the transit benchmark everywhere (state, county, district, funnel): it loses every rail station's area and reads low wherever rail service runs, most of all in Philadelphia and Pittsburgh",
-   "usdot_2020_layer": {
-    "ruling": "coordinator 2026-11-27: use the 2020 USDOT feature layer on geo.dot.gov",
-    "terms_basis": "the usa.gov federal copyright page, recorded per host in pipeline/access_extra.yaml",
-    "availability": "unavailable",
-    "checks": [
-     {
-      "at": "2026-11-27T22:36Z to 22:39Z",
-      "response": "HTTP 200 with a server error body: 500, The connection attempt failed (layer description, row count and a two-row query)"
-     },
-     {
-      "at": "2026-11-28T00:41:45+00:00",
-      "request": "row count only",
-      "response": "{\"error\":{\"code\":500,\"message\":\"The connection attempt failed.\",\"details\":[]}}"
-     },
-     {
-      "at": "2026-11-28T02:43:37+00:00",
-      "request": "row count only",
-      "response": "{\"error\":{\"code\":500,\"message\":\"The connection attempt failed.\",\"details\":[]}}"
-     }
-    ]
-   },
-   "measured": "Pennsylvania current-law run with only this withdrawal applied (outputs/f6/measure_rail, not published): the transit benchmark falls from a median of 11,427 (80% range 4,126 to 20,532) to 0 in every draw, because Pennsylvania has no frequent bus stops in the data (SEPTA's and Pittsburgh Regional Transit's bus feeds stay out under their terms); its station-area homes fall from 865,140 to 0. No other scenario moves"
   }
  ],
  "not_resolved_here": [
@@ -156,6 +120,11 @@
    "revision": 5,
    "at": "2026-11-30T13:48:47+00:00",
    "note": "the rail withdrawal's measured effect added after the measurement run (revision 4 applied); the on-screen line now has a second form for a state with no station areas at all"
+  },
+  {
+   "revision": 6,
+   "at": "2026-12-01T22:40:00+00:00",
+   "note": "rail stops re-sourced from the NTD Facility Inventory under Paul's approval of 2026-12-01 (D-447): the rail_stops withdrawal moves to resolved_by_ruling with its entry kept; nothing else changes"
   }
  ],
  "resolved_by_ruling": [
@@ -165,6 +134,48 @@
    "ruling": "Paul, 2026-11-30: the narrow rule for one official agency data file linked from the agency's page, once per release (pipeline/source_access.py NARROW_FILES)",
    "explicit_license_check": "data.ca.gov holds this HCD data only in the dataset whose license is 'License not specified' (rights 'No restrictions on public use'); HCD's other data.ca.gov datasets (Other (Public Domain)) are different data, so no explicitly licensed copy exists",
    "result": "fetched once (validation/d444/narrow_fetches.json), summed in memory, kept as county x year sums (data/frozen/hcd_apr_adu/); compared with today's table: 12 of 418 county-years differ (validation/d444/ca_adu_reproduction.json), a finding, not adjusted"
+  },
+  {
+   "table": "rail_stops",
+   "source": "bts_ntm_rail_stops",
+   "ruling": "Paul, 2026-12-01: the National Transit Database Facility Inventory (data.transportation.gov dataset xne5-u6c5, license 'Public Domain U.S. Government', report year 2024) is the source for rail stop locations (D-447); agency rail schedule feeds with no stated license stay out (ruling of 2026-11-30)",
+   "result": "source ntd_facility_rail_stations (adapters/national/ntd_facility_rail_stations.py) builds rail_stops from the stations with map coordinates (3,184 of 4,126 rail station facilities nationally; Pennsylvania 344 of 363 by location) and rail_station_coverage per state; stations listed by street address only stay missing, never geocoded. A state whose stations are all address only (Colorado, Ohio) reads 'Not available yet: rail stop data missing' where its transit figure is zero in every draw (cli/run.ts RAIL_ADDRESS_ONLY); a state with no rail station in the inventory keeps the behaviour from before the withdrawal",
+   "withdrawn_entry_until_2026_12_01": {
+    "table": "rail_stops",
+    "source": "bts_ntm_rail_stops",
+    "refused": "17 URLs on services.arcgis.com: robots.txt answers HTTP 403 (unreadable, final)",
+    "channels_checked": [
+     "data-usdot.opendata.arcgis.com (the USDOT hub): its download hands back a services.arcgis.com file, the refused host",
+     "geo.dot.gov (USDOT's own server): robots allow, but the current National Transit Map stops are a vector tile service only; a feature layer exists for the August 2020 vintage",
+     "www.bts.gov: robots answers HTTP 403",
+     "geo.dot.gov 2020 layer: unavailable (server error on every request, including two row-count retries two hours apart)"
+    ],
+    "replacement": "none yet (Paul, 2026-11-30: 'keep it. Say plainly on screen what's missing and how that affects the range ... Tell me what you find before swapping it in'): the transit benchmark counts homes near frequent bus stops only, labelled on screen; a replacement source is researched and reported before any swap",
+    "on_screen": "the transit benchmark's limits carry the plain line cli/run.ts RAIL_MISSING_LIMIT",
+    "figures_that_move": "the transit benchmark everywhere (state, county, district, funnel): it loses every rail station's area and reads low wherever rail service runs, most of all in Philadelphia and Pittsburgh",
+    "usdot_2020_layer": {
+     "ruling": "coordinator 2026-11-27: use the 2020 USDOT feature layer on geo.dot.gov",
+     "terms_basis": "the usa.gov federal copyright page, recorded per host in pipeline/access_extra.yaml",
+     "availability": "unavailable",
+     "checks": [
+      {
+       "at": "2026-11-27T22:36Z to 22:39Z",
+       "response": "HTTP 200 with a server error body: 500, The connection attempt failed (layer description, row count and a two-row query)"
+      },
+      {
+       "at": "2026-11-28T00:41:45+00:00",
+       "request": "row count only",
+       "response": "{\"error\":{\"code\":500,\"message\":\"The connection attempt failed.\",\"details\":[]}}"
+      },
+      {
+       "at": "2026-11-28T02:43:37+00:00",
+       "request": "row count only",
+       "response": "{\"error\":{\"code\":500,\"message\":\"The connection attempt failed.\",\"details\":[]}}"
+      }
+     ]
+    },
+    "measured": "Pennsylvania current-law run with only this withdrawal applied (outputs/f6/measure_rail, not published): the transit benchmark falls from a median of 11,427 (80% range 4,126 to 20,532) to 0 in every draw, because Pennsylvania has no frequent bus stops in the data (SEPTA's and Pittsburgh Regional Transit's bus feeds stay out under their terms); its station-area homes fall from 865,140 to 0. No other scenario moves"
+   }
   }
  ]
 }
