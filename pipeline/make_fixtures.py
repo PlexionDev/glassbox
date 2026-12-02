@@ -162,14 +162,14 @@ DEMO_BOXES = {"42": (39.7, 42.3, -80.6, -74.6), "33": (42.6, 45.4, -72.6, -70.6)
 
 def rail_stops() -> None:
     """D-447: the NTD Facility Inventory rail stations inside the demo boxes, the demo states' stations listed by address
-    only, and Colorado's (a state whose stations are all address only), with the dataset's own description."""
+    only, and Colorado's and Ohio's (states whose stations are all address only), with the dataset's own description."""
     import json
     from adapters.national import ntd_facility_rail_stations as m
     src = RAW / "ntd_facility_rail_stations"
     inside = lambda xy: xy is not None and any(lo_lat <= xy[0] <= hi_lat and lo_lon <= xy[1] <= hi_lon  # noqa: E731
                                                 for lo_lat, hi_lat, lo_lon, hi_lon in DEMO_BOXES.values())
     rows = [r for r in json.loads((src / m.ROWS_FILE).read_text())
-            if inside(m.coordinates(r)) or (m.coordinates(r) is None and r.get("state") in {"PA", "NH", "RI", "CO"})]
+            if inside(m.coordinates(r)) or (m.coordinates(r) is None and r.get("state") in {"PA", "NH", "RI", "CO", "OH"})]
     write(OUT / "ntd_facility_rail_stations" / m.ROWS_FILE, json.dumps(rows, separators=(",", ":")))
     view = json.loads((src / m.VIEW_FILE).read_text())  # the fields the adapter reads (no contact details)
     write(OUT / "ntd_facility_rail_stations" / m.VIEW_FILE, json.dumps({k: view.get(k) for k in ("id", "name", "attribution", "license", "rowsUpdatedAt")}, indent=1))

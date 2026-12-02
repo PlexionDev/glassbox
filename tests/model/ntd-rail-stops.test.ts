@@ -13,7 +13,7 @@ import { spawnSync } from "node:child_process";
 import { cpSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { RAIL_NOT_AVAILABLE } from "../../cli/withdrawn-inputs.ts";
+import { RAIL_NOT_AVAILABLE, railAddressOnly } from "../../cli/withdrawn-inputs.ts";
 
 type Range = { p10: number; p50: number; p90: number } | null;
 type Tod = { scenario: string; not_available?: string; rail_stops?: string; limits?: string[]; station_area_homes: number | null;
@@ -30,7 +30,7 @@ function build(): string {
 }
 
 /** A copy of the fixture tables with Pennsylvania's rail stops removed and its coverage row rewritten (or dropped). */
-function variant(processed: string, name: string, pa: "address_only" | "no_rail"): string {
+function variant(processed: string, name: string, pa: "address_only" | "address_only_bus" | "no_rail"): string {
   const dir = join(root, name);
   cpSync(processed, dir, { recursive: true });
   const py = `
@@ -43,6 +43,12 @@ c = c.filter(pl.col("state_fips") != "42") if mode == "no_rail" else c.with_colu
     with_coordinates=pl.when(pl.col("state_fips") == "42").then(0).otherwise(pl.col("with_coordinates")),
     address_only=pl.when(pl.col("state_fips") == "42").then(pl.col("stations")).otherwise(pl.col("address_only")))
 c.write_parquet(f"{d}/rail_station_coverage.parquet", compression="snappy")
+if mode == "address_only_bus":  # frequent bus stops in Philadelphia: a bus-only figure exists but must not be shown
+    b = pl.read_parquet(f"{d}/frequent_bus_stops.parquet")
+    add = pl.DataFrame({"feed_id": [1, 1, 1], "ntd_id": ["30019"] * 3, "provider": ["test"] * 3, "state": ["PA"] * 3, "licence": ["test"] * 3,
+                        "stop_id": ["a", "b", "c"], "stop_name": ["a", "b", "c"], "lat": [39.9526, 39.9600, 39.9700], "lon": [-75.1652, -75.1500, -75.1400],
+                        "am_departures": [12, 12, 12], "pm_departures": [12, 12, 12], "service_date": ["20261001"] * 3}, schema=b.schema)
+    pl.concat([b, add]).write_parquet(f"{d}/frequent_bus_stops.parquet", compression="snappy")
 `;
   const r = spawnSync("uv", ["run", "--frozen", "python", "-c", py, dir, pa], { encoding: "utf8" });
   assert.equal(r.status, 0, r.stderr);
@@ -55,6 +61,17 @@ function tod(data: string, out: string): Tod {
   const run = JSON.parse(readFileSync(join(root, out, "run_42.json"), "utf8")) as { scenarios: Tod[] };
   return run.scenarios.find((s) => s.scenario === "tod_benchmark")!;
 }
+
+test("the rule: rail missing only when the inventory lists stations and none has coordinates (Colorado and Ohio in the samples)", () => {
+  assert.equal(railAddressOnly({ stations: 78, withCoordinates: 0 }), true);
+  assert.equal(railAddressOnly({ stations: 363, withCoordinates: 344 }), false, "Pennsylvania: a partial gap, figures kept");
+  assert.equal(railAddressOnly(undefined), false, "no rail station listed: not missing");
+  const rows = JSON.parse(readFileSync("data/sample/ntd_facility_rail_stations/xne5_rail_stations.json", "utf8")) as { state?: string; latitude?: string }[];
+  for (const st of ["CO", "OH"]) {
+    const mine = rows.filter((r) => r.state === st);
+    assert.ok(mine.length > 0 && mine.every((r) => r.latitude === undefined), `${st}: stations listed, none with coordinates`);
+  }
+});
 
 test("NTD rail stations: Pennsylvania shows transit figures; a state with stations by address only shows the reason; a state with no rail keeps a zero", { timeout: 300_000 }, () => {
   const processed = build();
@@ -78,6 +95,13 @@ test("NTD rail stations: Pennsylvania shows transit figures; a state with statio
   assert.ok(none.counties.every((c) => c.five_year_total === null && c.not_available === RAIL_NOT_AVAILABLE));
   const line = none.limits![0]!;
   assert.ok(line.startsWith(RAIL_NOT_AVAILABLE) && /street address only/.test(line), line);
+
+  // D-448: Paul's ruling covers any state in Pennsylvania's position: with frequent bus stops present, still no figure
+  const bus = tod(variant(processed, "address-only-bus", "address_only_bus"), "pa-address-only-bus");
+  assert.equal(bus.not_available, RAIL_NOT_AVAILABLE, "no bus-only figure in a state whose rail stops are all missing");
+  assert.equal(bus.increment_vs_baseline.five_year_total, null);
+  assert.equal(bus.station_area_homes, null);
+  assert.ok(bus.counties.every((c) => c.five_year_total === null && c.not_available === RAIL_NOT_AVAILABLE));
 
   const noRail = tod(variant(processed, "no-rail", "no_rail"), "pa-no-rail");
   assert.equal(noRail.not_available, undefined, "no rail system: the behaviour from before the withdrawal, no reason line");
