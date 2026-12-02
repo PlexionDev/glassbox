@@ -36479,10 +36479,10 @@
  "medians_note": "District medians do not add up to the county median: each draw splits the county's homes among its districts at random, so the parts add up draw by draw, but the middle of each part is not the middle of the whole.",
  "method": "each district's homes from each county part in each draw (the run's own split, E-181) times that county's per-home revenue and cost draws, paired by draw index (the first fiscal-draws run draws); P10, P50 and P90 across draws",
  "parts_source": {
-  "draws_file_sha256": "5cf0a5e0732862a61acb41baab7e546fcf0cb7130f761f47e66826f6367569b3",
+  "draws_file_sha256": "6178d094e4658ac3be41bca662f216397ac1efdbc57b02d9391d72cf66c0307c",
   "draws_used": 2000,
   "run": "official_current",
-  "run_id": "366b7d6f0e47",
+  "run_id": "819a7daaef01",
   "scenario": "baseline_homes_permitted"
  },
  "scenario": "current_law",
