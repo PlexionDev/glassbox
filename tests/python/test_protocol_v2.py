@@ -672,3 +672,17 @@ def test_evidence_checks_meet_their_own_rules_and_the_e194_pool_holds_no_sealed_
         (Path(d) / reg["test_set"]["pool_file"]).parent.mkdir(parents=True)
         (Path(d) / reg["test_set"]["pool_file"]).write_text(json.dumps(bad))
         assert any("sealed counties in the pool" in e for e in P.check_evidence_registration(tmp, Path(d)))
+
+
+def test_structural_kind_is_accepted_and_cannot_carry_a_score(tmp_path):
+    """D-439: kind "structural change, not a test" passes without a registration file but refuses anything that scores it."""
+    from pipeline import protocol_v2 as P
+    ok = {"id": "E-998", "registered": "2026-11-26", "kind": P.STRUCTURAL_KIND, "role": "structural", "decision": "keep"}
+    assert P.structural_problems(ok, tmp_path) == []
+    assert P.structural_problems({**ok, "role": "test"}, tmp_path)
+    assert P.structural_problems({**ok, "decision": "fail"}, tmp_path)
+    assert P.structural_problems({**ok, "registration": "validation/registrations/e998_registration.json"}, tmp_path)
+    assert P.structural_problems({k: v for k, v in ok.items() if k != "registered"}, tmp_path)
+    (tmp_path / "validation/accuracy/e998").mkdir(parents=True)
+    (tmp_path / "validation/accuracy/e998/result.json").write_text("{}")
+    assert any("result file" in x for x in P.structural_problems(ok, tmp_path))

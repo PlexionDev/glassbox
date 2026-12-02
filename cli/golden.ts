@@ -75,6 +75,7 @@ function main(): void {
   const results: Record<string, Result> = {};
   for (const st of STATES) {
     const t0 = Date.now();
+    // D-439: on fixture data cli/run.ts runs the trend alone (the samples hold none of the ledger levers' inputs).
     execFileSync("node", ["cli/run.ts", "--state", st, "--draws", DRAWS, "--sensitivity-draws", SENS_DRAWS, "--out-dir", OUT, "--data-dir", `${DATA_DIR}/processed`, "--sensitivity", "compute"], { stdio: "ignore" });
     const full = parseRun(st, readFileSync(`${OUT}/run_${st}.json`, "utf8"), "run output");
     const run = withoutReportOnly(full);

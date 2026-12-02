@@ -18,6 +18,7 @@ import { FISCAL_STATES, parseFiscal, scenarioFor, type FiscalBundle } from "../.
 import { bustCoverage, parseDisplayFigures, type DisplayFiguresFile } from "../../lib/displayFigures.ts";
 import { BustCoverage } from "./workspace/RangeContext.tsx";
 import { namedCodes, plainCodes } from "../../lib/plain.ts";
+import { BaselineLawsPanel } from "./BaselineLawsPanel.tsx";
 import { FigureSources } from "./Provenance.tsx";
 
 /** The public-budget scenarios a state page offers (current law and the five benchmarks). */
@@ -114,6 +115,7 @@ export function StatePanels() {
               <td>{l.in_trend}</td>
             </tr>)}</tbody>
           </table></div>}
+          <BaselineLawsPanel abbr={abbr} />
           <h3>Counties</h3>
           <div className="table-wrap"><table className="data-table">
             <caption>{allCounties ? `All ${counties.length} counties` : `The ${shown.length} counties with the most homes`}, five years, current law</caption>

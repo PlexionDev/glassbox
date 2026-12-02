@@ -6,43 +6,67 @@
   "12": {
    "status": "match",
    "report": "match",
-   "seconds": 15
+   "seconds": 15.3
   },
   "33": {
-   "status": "match",
-   "report": "match",
-   "seconds": 11.1
-  },
-  "39": {
-   "status": "accepted (D-448)",
-   "report": "accepted (D-448)",
+   "status": "accepted (E-198)",
+   "report": "accepted (E-198)",
    "changed": {
-    "tod_benchmark_five_year_p50": [
-     57,
-     null
+    "baseline_p50": [
+     26898,
+     28051
+    ],
+    "baseline_p10": [
+     21599,
+     22897
+    ],
+    "baseline_p90": [
+     39627,
+     40748
+    ],
+    "parking_benchmark_five_year_p50": [
+     321,
+     338
+    ],
+    "fee_benchmark_five_year_p50": [
+     1249,
+     1312
+    ],
+    "net_homes_p50": [
+     26196,
+     27297
+    ],
+    "net_homes_with_mh_placed_p50": [
+     27403,
+     28736
     ]
    },
-   "seconds": 16.1
+   "seconds": 11.4
+  },
+  "39": {
+   "status": "match",
+   "report": "match",
+   "seconds": 16.2
   },
   "42": {
    "status": "match",
    "report": "match",
-   "seconds": 16.7
+   "seconds": 16.8
   },
   "48": {
    "status": "match",
    "report": "match",
-   "seconds": 28.4
+   "seconds": 27.4
   },
   "53": {
    "status": "match",
    "report": "match",
-   "seconds": 12.9
+   "seconds": 13.2
   },
   "06": {
    "status": "match",
    "report": "match",
-   "seconds": 14.7
+   "seconds": 14.9
   }
  }
 }

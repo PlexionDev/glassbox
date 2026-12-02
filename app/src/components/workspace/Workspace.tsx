@@ -52,6 +52,7 @@ import { FiscalPanel } from "../FiscalPanel.tsx";
 import { parseFiscal, type FiscalBundle } from "../../../lib/fiscal.ts";
 import { nhTurnRows, paTurnRows, parseMarket, type MarketBundle } from "../../../lib/market.ts";
 import { MarketPanel } from "./MarketPanel.tsx";
+import { BaselineLawsPanel } from "../BaselineLawsPanel.tsx";
 import { BillWatchList, EncodedBillStatus } from "../BillWatchList.tsx";
 import { parseBillWatch, billTitle, type BillWatchFile } from "../../../lib/billWatch.ts";
 import { OwnScenario } from "../OwnScenario.tsx";
@@ -457,6 +458,7 @@ export function Workspace() {
           {backToOfficial}
           <RangesNote ranges={answers.ranges} />
           <BustCoverage line={bust} />
+          <BaselineLawsPanel abbr={st} />
           <p className="ws-note">Hover a figure for its exact source.</p>
           <PanelSources panel="five" figure={`${name}: next five years, ${period}`} topic={choice ? "reform" : "baseline"} lines={[
             st === "PA" ? `Published runs ${Object.values(ws.runs).map((r) => r.run_id).join(", ")} (model ${ws.model_code_sha256}${tagFor(ws.model_code_sha256) ? `: model version ${tagFor(ws.model_code_sha256)}` : ""}), their yearly figures (D-318); Census Building Permits Survey.` : `New Hampshire answer bundle (runs ${Object.values(nh.runs).map((r) => r.run_id).join(", ")}) and district bundle (run ${nhB.manifest.run_id}).`,

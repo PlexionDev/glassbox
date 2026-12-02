@@ -28,6 +28,7 @@ export * from "./src/lotSizeCap.ts";
 export * from "./src/rentPrice.ts";
 export * from "./src/approvalClock.ts";
 export * from "./src/singleStair.ts";
+export * from "./src/lawLedger.ts";
 export * from "./src/manufactured.ts";
 export * from "./src/placements.ts";
 export * from "./src/officeConversion.ts";

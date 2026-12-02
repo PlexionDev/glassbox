@@ -1,0 +1,1467 @@
+{
+ "schema_version": 1,
+ "decision": "D-439",
+ "what": "Statewide-reform register: for every state and each benchmark lever, whether the benchmark is already state law (official citation, effective date, whether the record was fetched). A benchmark that is already state law is shown as such instead of a number.",
+ "statuses": {
+  "state_law": "the benchmark's rule is state law",
+  "partial_state_law": "state law covers part of the benchmark (what differs is listed)",
+  "none_in_screen": "the ledger's screen found no such state law (its window is stated)",
+  "not_checked": "no ledger for this state yet"
+ },
+ "levers": [
+  "adu",
+  "missing_middle",
+  "tod",
+  "parking",
+  "fees"
+ ],
+ "states": {
+  "AL": {
+   "fips": "01",
+   "ledger": null,
+   "levers": {
+    "adu": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "missing_middle": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "tod": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "parking": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "fees": {
+     "status": "not_checked",
+     "fetched": false
+    }
+   },
+   "applied_laws": []
+  },
+  "AK": {
+   "fips": "02",
+   "ledger": null,
+   "levers": {
+    "adu": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "missing_middle": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "tod": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "parking": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "fees": {
+     "status": "not_checked",
+     "fetched": false
+    }
+   },
+   "applied_laws": []
+  },
+  "AZ": {
+   "fips": "04",
+   "ledger": null,
+   "levers": {
+    "adu": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "missing_middle": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "tod": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "parking": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "fees": {
+     "status": "not_checked",
+     "fetched": false
+    }
+   },
+   "applied_laws": []
+  },
+  "AR": {
+   "fips": "05",
+   "ledger": null,
+   "levers": {
+    "adu": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "missing_middle": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "tod": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "parking": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "fees": {
+     "status": "not_checked",
+     "fetched": false
+    }
+   },
+   "applied_laws": []
+  },
+  "CA": {
+   "fips": "06",
+   "ledger": null,
+   "levers": {
+    "adu": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "missing_middle": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "tod": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "parking": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "fees": {
+     "status": "not_checked",
+     "fetched": false
+    }
+   },
+   "applied_laws": []
+  },
+  "CO": {
+   "fips": "08",
+   "ledger": null,
+   "levers": {
+    "adu": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "missing_middle": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "tod": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "parking": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "fees": {
+     "status": "not_checked",
+     "fetched": false
+    }
+   },
+   "applied_laws": []
+  },
+  "CT": {
+   "fips": "09",
+   "ledger": null,
+   "levers": {
+    "adu": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "missing_middle": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "tod": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "parking": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "fees": {
+     "status": "not_checked",
+     "fetched": false
+    }
+   },
+   "applied_laws": []
+  },
+  "DE": {
+   "fips": "10",
+   "ledger": null,
+   "levers": {
+    "adu": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "missing_middle": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "tod": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "parking": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "fees": {
+     "status": "not_checked",
+     "fetched": false
+    }
+   },
+   "applied_laws": []
+  },
+  "DC": {
+   "fips": "11",
+   "ledger": null,
+   "levers": {
+    "adu": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "missing_middle": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "tod": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "parking": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "fees": {
+     "status": "not_checked",
+     "fetched": false
+    }
+   },
+   "applied_laws": []
+  },
+  "FL": {
+   "fips": "12",
+   "ledger": null,
+   "levers": {
+    "adu": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "missing_middle": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "tod": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "parking": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "fees": {
+     "status": "not_checked",
+     "fetched": false
+    }
+   },
+   "applied_laws": []
+  },
+  "GA": {
+   "fips": "13",
+   "ledger": null,
+   "levers": {
+    "adu": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "missing_middle": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "tod": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "parking": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "fees": {
+     "status": "not_checked",
+     "fetched": false
+    }
+   },
+   "applied_laws": []
+  },
+  "HI": {
+   "fips": "15",
+   "ledger": null,
+   "levers": {
+    "adu": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "missing_middle": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "tod": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "parking": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "fees": {
+     "status": "not_checked",
+     "fetched": false
+    }
+   },
+   "applied_laws": []
+  },
+  "ID": {
+   "fips": "16",
+   "ledger": null,
+   "levers": {
+    "adu": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "missing_middle": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "tod": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "parking": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "fees": {
+     "status": "not_checked",
+     "fetched": false
+    }
+   },
+   "applied_laws": []
+  },
+  "IL": {
+   "fips": "17",
+   "ledger": null,
+   "levers": {
+    "adu": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "missing_middle": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "tod": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "parking": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "fees": {
+     "status": "not_checked",
+     "fetched": false
+    }
+   },
+   "applied_laws": []
+  },
+  "IN": {
+   "fips": "18",
+   "ledger": null,
+   "levers": {
+    "adu": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "missing_middle": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "tod": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "parking": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "fees": {
+     "status": "not_checked",
+     "fetched": false
+    }
+   },
+   "applied_laws": []
+  },
+  "IA": {
+   "fips": "19",
+   "ledger": null,
+   "levers": {
+    "adu": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "missing_middle": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "tod": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "parking": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "fees": {
+     "status": "not_checked",
+     "fetched": false
+    }
+   },
+   "applied_laws": []
+  },
+  "KS": {
+   "fips": "20",
+   "ledger": "bills/ledger/ks.json",
+   "levers": {
+    "adu": {
+     "status": "none_in_screen",
+     "note": "Screen: the 2025 to 2026 biennium."
+    },
+    "missing_middle": {
+     "status": "none_in_screen",
+     "note": "Screen: the 2025 to 2026 biennium. SB 418 sets lot sizes, not homes per lot."
+    },
+    "tod": {
+     "status": "none_in_screen",
+     "note": "Screen: the 2025 to 2026 biennium."
+    },
+    "parking": {
+     "status": "none_in_screen",
+     "note": "Screen: the 2025 to 2026 biennium."
+    },
+    "fees": {
+     "status": "none_in_screen",
+     "note": "Screen: the 2025 to 2026 biennium."
+    }
+   },
+   "applied_laws": [
+    {
+     "id": "KS-SB418-2026",
+     "lever": "lot_size_cap",
+     "lever_flag": {
+      "flag": "lot-size-cap",
+      "value": "ks_sb418"
+     },
+     "status": "state_law",
+     "citation": "2026 Kan. Sess. Laws, SB 418 (enrolled); amends K.S.A. 12-757 and 12-758",
+     "effective_date": "2026",
+     "fetched": true,
+     "source_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/sb_418/sb418_enrolled.pdf"
+    },
+    {
+     "id": "KS-HB2088-2025",
+     "lever": "approval_clock",
+     "lever_flag": {
+      "flag": "approval-clock",
+      "value": "ks_sb418_hb2088"
+     },
+     "status": "state_law",
+     "citation": "2025 Kan. Sess. Laws, HB 2088 (enrolled), Sec. 3; with SB 418 (2026) New Sec. 1(c)(2)",
+     "effective_date": "2025",
+     "fetched": true,
+     "source_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2088/hb2088_enrolled.pdf"
+    }
+   ]
+  },
+  "KY": {
+   "fips": "21",
+   "ledger": null,
+   "levers": {
+    "adu": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "missing_middle": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "tod": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "parking": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "fees": {
+     "status": "not_checked",
+     "fetched": false
+    }
+   },
+   "applied_laws": []
+  },
+  "LA": {
+   "fips": "22",
+   "ledger": null,
+   "levers": {
+    "adu": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "missing_middle": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "tod": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "parking": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "fees": {
+     "status": "not_checked",
+     "fetched": false
+    }
+   },
+   "applied_laws": []
+  },
+  "ME": {
+   "fips": "23",
+   "ledger": null,
+   "levers": {
+    "adu": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "missing_middle": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "tod": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "parking": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "fees": {
+     "status": "not_checked",
+     "fetched": false
+    }
+   },
+   "applied_laws": []
+  },
+  "MD": {
+   "fips": "24",
+   "ledger": null,
+   "levers": {
+    "adu": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "missing_middle": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "tod": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "parking": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "fees": {
+     "status": "not_checked",
+     "fetched": false
+    }
+   },
+   "applied_laws": []
+  },
+  "MA": {
+   "fips": "25",
+   "ledger": null,
+   "levers": {
+    "adu": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "missing_middle": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "tod": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "parking": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "fees": {
+     "status": "not_checked",
+     "fetched": false
+    }
+   },
+   "applied_laws": []
+  },
+  "MI": {
+   "fips": "26",
+   "ledger": null,
+   "levers": {
+    "adu": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "missing_middle": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "tod": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "parking": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "fees": {
+     "status": "not_checked",
+     "fetched": false
+    }
+   },
+   "applied_laws": []
+  },
+  "MN": {
+   "fips": "27",
+   "ledger": null,
+   "levers": {
+    "adu": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "missing_middle": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "tod": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "parking": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "fees": {
+     "status": "not_checked",
+     "fetched": false
+    }
+   },
+   "applied_laws": []
+  },
+  "MS": {
+   "fips": "28",
+   "ledger": null,
+   "levers": {
+    "adu": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "missing_middle": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "tod": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "parking": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "fees": {
+     "status": "not_checked",
+     "fetched": false
+    }
+   },
+   "applied_laws": []
+  },
+  "MO": {
+   "fips": "29",
+   "ledger": null,
+   "levers": {
+    "adu": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "missing_middle": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "tod": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "parking": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "fees": {
+     "status": "not_checked",
+     "fetched": false
+    }
+   },
+   "applied_laws": []
+  },
+  "MT": {
+   "fips": "30",
+   "ledger": null,
+   "levers": {
+    "adu": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "missing_middle": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "tod": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "parking": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "fees": {
+     "status": "not_checked",
+     "fetched": false
+    }
+   },
+   "applied_laws": []
+  },
+  "NE": {
+   "fips": "31",
+   "ledger": null,
+   "levers": {
+    "adu": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "missing_middle": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "tod": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "parking": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "fees": {
+     "status": "not_checked",
+     "fetched": false
+    }
+   },
+   "applied_laws": []
+  },
+  "NV": {
+   "fips": "32",
+   "ledger": null,
+   "levers": {
+    "adu": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "missing_middle": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "tod": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "parking": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "fees": {
+     "status": "not_checked",
+     "fetched": false
+    }
+   },
+   "applied_laws": []
+  },
+  "NH": {
+   "fips": "33",
+   "ledger": "bills/ledger/nh.json",
+   "levers": {
+    "adu": {
+     "status": "state_law",
+     "ledger_id": "NH-RSA674-72-2016",
+     "differs": [
+      "Towns may require one added parking space (the benchmark adds none)",
+      "Towns may require the owner to live on site"
+     ],
+     "note": "One ADU, attached or detached, by right wherever single-family homes are allowed (as amended 2025).",
+     "citation": "RSA 674:71 to 674:73",
+     "effective_date": "2017-06-01",
+     "fetched": true,
+     "source_url": "https://gc.nh.gov/rsa/html/LXIV/674/674-mrg.htm"
+    },
+    "missing_middle": {
+     "status": "none_in_screen",
+     "note": "No statewide rule for two to six homes on single-family lots in chapter 674."
+    },
+    "tod": {
+     "status": "none_in_screen",
+     "note": "No statewide transit-area density rule in chapter 674."
+    },
+    "parking": {
+     "status": "partial_state_law",
+     "ledger_id": "NH-RSA674-16-VII",
+     "differs": [
+      "A cap of one space per home, not removal of minimums"
+     ],
+     "citation": "RSA 674:16, VII",
+     "effective_date": null,
+     "fetched": true,
+     "source_url": "https://gc.nh.gov/rsa/html/LXIV/674/674-mrg.htm"
+    },
+    "fees": {
+     "status": "none_in_screen",
+     "note": "RSA 674:21, V (impact fees) was amended in 2025 (ch. 58, eff. Aug. 1, 2025); the text in force sets rules for how fees are calculated, kept and refunded, not a cut in their amount, so no state law matches the benchmark. Which words the 2025 chapter changed is not identified from the text in force alone."
+    }
+   },
+   "applied_laws": [
+    {
+     "id": "NH-SB282-2025",
+     "lever": "single_stair",
+     "lever_flag": {
+      "flag": "single-stair",
+      "value": "nh_sb282"
+     },
+     "status": "state_law",
+     "citation": "RSA 155-A:2, XII",
+     "effective_date": "2025-07-15",
+     "fetched": true,
+     "source_url": "https://gc.nh.gov/rsa/html/XII/155-A/155-A-2.htm"
+    },
+    {
+     "id": "NH-RSA674-80-2025",
+     "lever": "commercial_by_right",
+     "lever_flag": {
+      "flag": "commercial-by-right",
+      "value": "nh_rsa674_80"
+     },
+     "status": "state_law",
+     "citation": "RSA 674:79 to 674:80",
+     "effective_date": "2026-07-01",
+     "fetched": true,
+     "source_url": "https://gc.nh.gov/rsa/html/LXIV/674/674-mrg.htm"
+    }
+   ]
+  },
+  "NJ": {
+   "fips": "34",
+   "ledger": null,
+   "levers": {
+    "adu": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "missing_middle": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "tod": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "parking": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "fees": {
+     "status": "not_checked",
+     "fetched": false
+    }
+   },
+   "applied_laws": []
+  },
+  "NM": {
+   "fips": "35",
+   "ledger": null,
+   "levers": {
+    "adu": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "missing_middle": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "tod": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "parking": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "fees": {
+     "status": "not_checked",
+     "fetched": false
+    }
+   },
+   "applied_laws": []
+  },
+  "NY": {
+   "fips": "36",
+   "ledger": null,
+   "levers": {
+    "adu": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "missing_middle": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "tod": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "parking": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "fees": {
+     "status": "not_checked",
+     "fetched": false
+    }
+   },
+   "applied_laws": []
+  },
+  "NC": {
+   "fips": "37",
+   "ledger": null,
+   "levers": {
+    "adu": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "missing_middle": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "tod": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "parking": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "fees": {
+     "status": "not_checked",
+     "fetched": false
+    }
+   },
+   "applied_laws": []
+  },
+  "ND": {
+   "fips": "38",
+   "ledger": null,
+   "levers": {
+    "adu": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "missing_middle": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "tod": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "parking": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "fees": {
+     "status": "not_checked",
+     "fetched": false
+    }
+   },
+   "applied_laws": []
+  },
+  "OH": {
+   "fips": "39",
+   "ledger": null,
+   "levers": {
+    "adu": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "missing_middle": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "tod": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "parking": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "fees": {
+     "status": "not_checked",
+     "fetched": false
+    }
+   },
+   "applied_laws": []
+  },
+  "OK": {
+   "fips": "40",
+   "ledger": null,
+   "levers": {
+    "adu": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "missing_middle": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "tod": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "parking": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "fees": {
+     "status": "not_checked",
+     "fetched": false
+    }
+   },
+   "applied_laws": []
+  },
+  "OR": {
+   "fips": "41",
+   "ledger": null,
+   "levers": {
+    "adu": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "missing_middle": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "tod": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "parking": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "fees": {
+     "status": "not_checked",
+     "fetched": false
+    }
+   },
+   "applied_laws": []
+  },
+  "PA": {
+   "fips": "42",
+   "ledger": "bills/ledger/pa.json",
+   "levers": {
+    "adu": {
+     "status": "none_in_screen",
+     "note": "No enacted statewide ADU law in the 2015 to 2026 screen; HB 2186 and SB 1346 are pending bills (scenarios)."
+    },
+    "missing_middle": {
+     "status": "none_in_screen",
+     "note": "No enacted statewide rule; HB 2185 is pending."
+    },
+    "tod": {
+     "status": "none_in_screen",
+     "note": "No enacted statewide transit-area density rule."
+    },
+    "parking": {
+     "status": "none_in_screen",
+     "note": "No enacted statewide limit on parking minimums; HB 2155 is pending."
+    },
+    "fees": {
+     "status": "none_in_screen",
+     "note": "No act of the 2015 to 2026 screen changes development fees; the planning code's 1990 limits on impact fees are older than the screen and in the permit history (the fee benchmark's Pennsylvania companion uses documented fees)."
+    }
+   },
+   "applied_laws": []
+  },
+  "RI": {
+   "fips": "44",
+   "ledger": null,
+   "levers": {
+    "adu": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "missing_middle": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "tod": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "parking": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "fees": {
+     "status": "not_checked",
+     "fetched": false
+    }
+   },
+   "applied_laws": []
+  },
+  "SC": {
+   "fips": "45",
+   "ledger": null,
+   "levers": {
+    "adu": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "missing_middle": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "tod": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "parking": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "fees": {
+     "status": "not_checked",
+     "fetched": false
+    }
+   },
+   "applied_laws": []
+  },
+  "SD": {
+   "fips": "46",
+   "ledger": null,
+   "levers": {
+    "adu": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "missing_middle": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "tod": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "parking": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "fees": {
+     "status": "not_checked",
+     "fetched": false
+    }
+   },
+   "applied_laws": []
+  },
+  "TN": {
+   "fips": "47",
+   "ledger": null,
+   "levers": {
+    "adu": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "missing_middle": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "tod": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "parking": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "fees": {
+     "status": "not_checked",
+     "fetched": false
+    }
+   },
+   "applied_laws": []
+  },
+  "TX": {
+   "fips": "48",
+   "ledger": null,
+   "levers": {
+    "adu": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "missing_middle": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "tod": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "parking": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "fees": {
+     "status": "not_checked",
+     "fetched": false
+    }
+   },
+   "applied_laws": []
+  },
+  "UT": {
+   "fips": "49",
+   "ledger": null,
+   "levers": {
+    "adu": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "missing_middle": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "tod": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "parking": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "fees": {
+     "status": "not_checked",
+     "fetched": false
+    }
+   },
+   "applied_laws": []
+  },
+  "VT": {
+   "fips": "50",
+   "ledger": null,
+   "levers": {
+    "adu": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "missing_middle": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "tod": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "parking": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "fees": {
+     "status": "not_checked",
+     "fetched": false
+    }
+   },
+   "applied_laws": []
+  },
+  "VA": {
+   "fips": "51",
+   "ledger": null,
+   "levers": {
+    "adu": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "missing_middle": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "tod": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "parking": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "fees": {
+     "status": "not_checked",
+     "fetched": false
+    }
+   },
+   "applied_laws": []
+  },
+  "WA": {
+   "fips": "53",
+   "ledger": null,
+   "levers": {
+    "adu": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "missing_middle": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "tod": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "parking": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "fees": {
+     "status": "not_checked",
+     "fetched": false
+    }
+   },
+   "applied_laws": []
+  },
+  "WV": {
+   "fips": "54",
+   "ledger": null,
+   "levers": {
+    "adu": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "missing_middle": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "tod": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "parking": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "fees": {
+     "status": "not_checked",
+     "fetched": false
+    }
+   },
+   "applied_laws": []
+  },
+  "WI": {
+   "fips": "55",
+   "ledger": null,
+   "levers": {
+    "adu": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "missing_middle": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "tod": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "parking": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "fees": {
+     "status": "not_checked",
+     "fetched": false
+    }
+   },
+   "applied_laws": []
+  },
+  "WY": {
+   "fips": "56",
+   "ledger": null,
+   "levers": {
+    "adu": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "missing_middle": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "tod": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "parking": {
+     "status": "not_checked",
+     "fetched": false
+    },
+    "fees": {
+     "status": "not_checked",
+     "fetched": false
+    }
+   },
+   "applied_laws": []
+  }
+ }
+}
