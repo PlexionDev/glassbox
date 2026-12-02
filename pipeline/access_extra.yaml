@@ -103,6 +103,156 @@ hosts:
     used_by: "E-192 second evidence set (North Carolina, fail path only): count queries on NC1Map_Parcels/MapServer/1"
     terms_basis: "NC OneMap terms page (www.nconemap.gov/pages/terms, item e60514c3b78542ef9902e3d7f7a671c1, read 2026-11-11): 'free and unrestricted use policy'; no written release required; robots checked by the guard 2026-11-11"
 
+  - host: v3.openstates.org
+    used_by: "bills/watch.py (D-442 bill watch, KEYED=1 only: Open States API v3 bill records, key in the X-API-KEY header from bills/keys.py)"
+    terms_basis: "Open States Terms of Service (open.pluralpolicy.com/tos/, effective 2021-09-15, read 2026-11-26 through the guard): no attribution required, no copyright claimed over the data, no stated restriction on redistributing derived lists; use may be limited and keys revoked; API documentation (docs.openstates.org/api-v3/, read 2026-11-26): a free key passed in the X-API-KEY header; no rate limit stated on the pages read (the watch keeps one request per 7 s, 450 a run); robots.txt read: no rules"
+  - host: codeload.github.com
+    used_by: "bills/members.py (D-442: the Open States people repository archive, github.com/openstates/people, current legislators by state and district)"
+    terms_basis: "Repository data under CC0 1.0 (LICENSE read 2026-11-26 through the guard at raw.githubusercontent.com/openstates/people/main/LICENSE, SHA-256 a2010f34...); GitHub serves public repository archives to anonymous clients; robots.txt read 2026-11-26: no rules. Contact fields (email, phone, address) and images are never kept"
+  - host: raw.githubusercontent.com
+    used_by: "bills/members.py (D-442: the openstates/people LICENSE file, read before the archive)"
+    terms_basis: "Public repository files served to anonymous clients; the repository's own licence (CC0 1.0) governs its data; robots.txt read 2026-11-26: no rules"
+  - host: www.legislature.mi.gov
+    used_by: "bills/watch.py (D-442 bill watch: Michigan bill list and bill status pages)"
+    terms_basis: "Michigan Legislature Automated Data Collection Policy (www.legislature.mi.gov/Home/AutomatedDataCollectionPolicy, read 2026-11-27 through the guard, SHA-256 f53f933d...): automated collection is permitted if it does not impact the site, at most one request per second; Acceptable Use Policy (read the same day): respect copyright and licences, do not hinder others; robots.txt read: no rules"
+  - host: legislature.mi.gov
+    used_by: "bills/watch.py (D-442 bill watch: the Legislature's bill update feed and LITWebServices)"
+    terms_basis: "as www.legislature.mi.gov above (the same Automated Data Collection Policy names these resources); robots.txt read: no rules"
+  - host: www.ncleg.gov
+    used_by: "bills/watch.py (D-442 bill watch: North Carolina General Assembly bill feeds listed on its Web Services page)"
+    terms_basis: "NCGA Disclaimer (www.ncleg.gov/Disclaimer, read 2026-11-27 through the guard, SHA-256 d662c47a...): the site is for 'research and use of legislative information'; information 'as is'; only photographs and graphics may be under copyright; the Web Services page (www.ncleg.gov/About/Webservices) offers the bill feeds for automated use; robots.txt read: Crawl-delay 2 s honoured"
+  - host: webservices.ncleg.gov
+    used_by: "bills/watch.py (D-442 bill watch: NCGA web services)"
+    terms_basis: "as www.ncleg.gov above (the same General Assembly; its Web Services page); robots.txt read: no rules"
+  - host: www.flsenate.gov
+    used_by: "bills/watch.py (D-442 bill watch: the Florida Senate's bill list and bill pages, which cover both chambers)"
+    terms_basis: "No terms-of-use page (home page and its About pages read 2026-11-27 through the guard: a privacy statement and a footer disclaimer that the information is unverified and the printed journals and bills are official); no clause restricts automated access or reuse; bill status records are public records; robots.txt read 2026-11-27: /api/ and account paths disallowed, bill pages allowed"
+  - host: malegislature.gov
+    used_by: "bills/watch.py (D-442 bill watch: the Massachusetts Legislature Public API, 'for use in obtaining all publicly available information')"
+    terms_basis: "Terms and Conditions (malegislature.gov/StateHouse/TermsAndConditions, read 2026-11-27 through the guard, SHA-256 ca042643...; named as the API's termsOfService in its OpenAPI description): use is agreement; photographs and videos may not be reproduced without consent; material the General Court copyrights (design, layout) only under fair use; bill numbers, titles and status are public records and facts; no clause restricts automated access; robots.txt read: empty Disallow"
+  - host: www.revisor.mn.gov
+    used_by: "bills/watch.py (D-442 bill watch: Minnesota bill list and bill status pages)"
+    terms_basis: "as reviewed for the law corpus (pipeline/law/sources.json mn_leg, 2026-10-18; re-checked 2026-11-27): no terms-of-use page; official legislative records; robots.txt read 2026-11-27: /bills/status_results.php and search results disallowed, bill pages allowed"
+  - host: leg.colorado.gov
+    used_by: "bills/watch.py (D-442 bill watch: Colorado bill list and bill pages)"
+    terms_basis: "as reviewed for the law corpus (pipeline/law/sources.json co_leg, 2026-10-18; re-checked 2026-11-27): no terms-of-use page, a privacy policy only; robots.txt read 2026-11-27: bill pages allowed, file downloads disallowed (not read)"
+  - host: docs.legis.wisconsin.gov
+    used_by: "bills/watch.py (D-442 bill watch: Wisconsin proposal lists and histories)"
+    terms_basis: "as reviewed for the law corpus (pipeline/law/sources.json wi_leg, 2026-10-18; re-checked 2026-11-27): no terms-of-use page; official legislative records; robots.txt read 2026-11-27: feeds and search disallowed (not read), proposal pages allowed"
+  - host: api.legiscan.com
+    used_by: "bills/legiscan.py (D-442: LegiScan API, backup and cross-check only where Open States has a gap; key in the URL, never stored)"
+    terms_basis: "Paul's ruling (2026-11-27): LegiScan's official API issued the project's key after automated use was described. Terms as given by Paul in his ruling of 2026-11-27 (legiscan.com refuses the guard, so its pages were not read through it): data under CC BY 4.0, credit shown on screen; one key; 10,000 queries a month (the watch stops at 9,000). robots.txt is not read for this host's API endpoint only (pipeline/source_access.py ROBOTS_EXEMPT_API, named exception)"
+  - host: api.oregonlegislature.gov
+    used_by: "bills/watch.py (D-442 bill watch: the Oregon Legislature's OData service, Measures and MeasureHistoryActions)"
+    terms_basis: "Oregon Legislature disclaimer (www.oregonlegislature.gov/Pages/disclaimer.aspx, as reviewed for the law corpus, pipeline/law/sources.json or_leg): information 'made available as a public service', no warranty, no clause restricting automated access or reuse; the OData service is published by the Legislature for public use; robots.txt read 2026-11-29: no rules"
+  - host: www.legis.iowa.gov
+    used_by: "bills/watch.py (D-442 bill watch: the Iowa Legislature's all-bills list and bill histories)"
+    terms_basis: "Iowa Legislature disclaimer (www.legis.iowa.gov/law/disclaimer, as reviewed for the law corpus, pipeline/law/sources.json ia_leg): reproduction limits concern an image only; nothing restricts automated access to or reuse of legislative records; robots.txt read 2026-11-29"
+  - host: legis.la.gov
+    used_by: "bills/watch.py (D-442 bill watch: the Louisiana Legislature's bill lists and each listed bill's history)"
+    terms_basis: "No terms-of-use page found among the home page's terms, disclaimer, legal and policy links (law corpus review, pipeline/law/sources.json la_leg, checked 2026-10-18); official legislative records, public; robots.txt answered HTTP 404 on 2026-11-29 (no rules)"
+  - host: apps.legislature.ky.gov
+    used_by: "bills/watch.py (D-442 bill watch: the Kentucky General Assembly's bill lists and each listed bill's page)"
+    terms_basis: "No terms-of-use page found among the home page's terms, disclaimer, legal and policy links (law corpus review, pipeline/law/sources.json ky_leg, checked 2026-10-18); official legislative records, public; robots.txt answered HTTP 404 on 2026-11-29 (no rules)"
+  - host: www.leg.state.nv.us
+    used_by: "bills/watch.py (D-442 bill watch: the Nevada Legislature's NELIS bill lists and each listed bill's overview)"
+    terms_basis: "No terms-of-use page found among the home page's terms, disclaimer, legal and policy links (law corpus review, pipeline/law/sources.json nv_leg, checked 2026-10-18); official legislative records, public; robots.txt read 2026-11-29 (reports and exhibit documents disallowed, not read)"
+  - host: legislature.ky.gov
+    used_by: "bills/watch.py (D-442 bill watch: the Kentucky General Assembly's bill lists and each listed bill's page)"
+    terms_basis: "Legislative Research Commission Disclaimers page (legislature.ky.gov/policies-security/Pages/Disclaimers.aspx, read through the guard 2026-11-29, visible-text SHA-256 797c3c9ee15f3ec7..., bills/watch/terms_reviews.json): no-endorsement and no-warranty statements; no clause restricting automated access or reuse of legislative records"
+  - host: le.utah.gov
+    used_by: "bills/watch.py (D-442 bill watch: the Utah Legislature's bill list and each listed bill's status page)"
+    terms_basis: "Utah Legislature terms of use (le.utah.gov/documents/disclaimer.htm, read through the guard 2026-11-29, visible-text SHA-256 a24170f273ac559f..., bills/watch/terms_reviews.json): information may not be used for commercial gain without proper attribution of source; legislative records are public under GRAMA; no clause restricting automated access; robots Crawl-delay 10 s honoured"
+  - host: www.capitol.hawaii.gov
+    used_by: "bills/watch.py (D-442 bill watch: the Hawaii State Legislature's bill status pages)"
+    terms_basis: "No terms, disclaimer, legal or policy link on the home page (www.capitol.hawaii.gov, read through the guard 2026-11-29; bills/watch/terms_reviews.json HI); official legislative records, public; no clause restricting automated access found"
+  - host: data.capitol.hawaii.gov
+    used_by: "bills/watch.py (D-442 bill watch: the Hawaii State Legislature's bill status pages)"
+    terms_basis: "No terms, disclaimer, legal or policy link on the home page (www.capitol.hawaii.gov, read through the guard 2026-11-29; bills/watch/terms_reviews.json HI); official legislative records, public; no clause restricting automated access found"
+  - host: legislature.maine.gov
+    used_by: "bills/watch.py (D-442 bill watch: the Maine Legislature's bill lists and status pages)"
+    terms_basis: "No terms, disclaimer, legal or policy link on the home page (legislature.maine.gov, read through the guard 2026-11-29; bills/watch/terms_reviews.json ME); official legislative records, public; no clause restricting automated access found"
+  - host: nebraskalegislature.gov
+    used_by: "bills/watch.py (D-442 bill watch: the Nebraska Legislature's bill lists and status pages)"
+    terms_basis: "Disclaimer page (nebraskalegislature.gov/contact/disclaimer.php, read through the guard 2026-11-29, visible-text SHA-256 0fab31297fc24e7e...; bills/watch/terms_reviews.json): no sentence on automated access, copying or reuse"
+  - host: ndlegis.gov
+    used_by: "bills/watch.py (D-442 bill watch: the North Dakota Legislative Assembly's bill lists and status pages)"
+    terms_basis: "Disclaimer page (ndlegis.gov/disclaimer, read through the guard 2026-11-29, visible-text SHA-256 dcd361db7c3327f9...; bills/watch/terms_reviews.json): visitor logging only; no clause restricting automated access or reuse"
+  - host: www.ndlegis.gov
+    used_by: "bills/watch.py (D-442 bill watch: the North Dakota Legislative Assembly's bill lists and status pages)"
+    terms_basis: "Disclaimer page (ndlegis.gov/disclaimer, read through the guard 2026-11-29, visible-text SHA-256 dcd361db7c3327f9...; bills/watch/terms_reviews.json): visitor logging only; no clause restricting automated access or reuse"
+  - host: www.rilegislature.gov
+    used_by: "bills/watch.py (D-442 bill watch: the Rhode Island General Assembly's bill status reports)"
+    terms_basis: "No terms, disclaimer, legal or policy link on the home page (www.rilegislature.gov, read through the guard 2026-11-29; bills/watch/terms_reviews.json RI); official legislative records, public; no clause restricting automated access found"
+  - host: webserver.rilegislature.gov
+    used_by: "bills/watch.py (D-442 bill watch: the Rhode Island General Assembly's bill status reports)"
+    terms_basis: "No terms, disclaimer, legal or policy link on the home page (www.rilegislature.gov, read through the guard 2026-11-29; bills/watch/terms_reviews.json RI); official legislative records, public; no clause restricting automated access found"
+  - host: status.rilegislature.gov
+    used_by: "bills/watch.py (D-442 bill watch: the Rhode Island General Assembly's bill status reports)"
+    terms_basis: "No terms, disclaimer, legal or policy link on the home page (www.rilegislature.gov, read through the guard 2026-11-29; bills/watch/terms_reviews.json RI); official legislative records, public; no clause restricting automated access found"
+  - host: sdlegislature.gov
+    used_by: "bills/watch.py (D-442 bill watch: the South Dakota Legislature's bill lists and API)"
+    terms_basis: "No terms, disclaimer, legal or policy link on the home page (sdlegislature.gov, read through the guard 2026-11-29; bills/watch/terms_reviews.json SD); official legislative records, public; no clause restricting automated access found; the home page is drawn by script, so its links may not all be in the HTML read"
+  - host: mylrc.sdlegislature.gov
+    used_by: "bills/watch.py (D-442 bill watch: the South Dakota Legislature's bill lists and API)"
+    terms_basis: "No terms, disclaimer, legal or policy link on the home page (sdlegislature.gov, read through the guard 2026-11-29; bills/watch/terms_reviews.json SD); official legislative records, public; no clause restricting automated access found; the home page is drawn by script, so its links may not all be in the HTML read"
+  - host: legislature.vermont.gov
+    used_by: "bills/watch.py (D-442 bill watch: the Vermont General Assembly's bill lists and status pages)"
+    terms_basis: "Disclaimers page (legislature.vermont.gov/home/site-resources/disclaimers, read through the guard 2026-11-29, visible-text SHA-256 d9eaa7dacf42ea2f...; bills/watch/terms_reviews.json): prohibits unauthorized attempts to upload or change information; nothing restricts reading or reuse"
+  - host: wyoleg.gov
+    used_by: "bills/watch.py (D-442 bill watch: the Wyoming Legislature's bill lists and API)"
+    terms_basis: "No terms, disclaimer, legal or policy link on the home page (wyoleg.gov, read through the guard 2026-11-29; bills/watch/terms_reviews.json WY); official legislative records, public; no clause restricting automated access found; the home page is drawn by script, so its links may not all be in the HTML read"
+  - host: www.wyoleg.gov
+    used_by: "bills/watch.py (D-442 bill watch: the Wyoming Legislature's bill lists and API)"
+    terms_basis: "No terms, disclaimer, legal or policy link on the home page (wyoleg.gov, read through the guard 2026-11-29; bills/watch/terms_reviews.json WY); official legislative records, public; no clause restricting automated access found; the home page is drawn by script, so its links may not all be in the HTML read"
+  - host: web.wyoleg.gov
+    used_by: "bills/watch.py (D-442 bill watch: the Wyoming Legislature's bill lists and API)"
+    terms_basis: "No terms, disclaimer, legal or policy link on the home page (wyoleg.gov, read through the guard 2026-11-29; bills/watch/terms_reviews.json WY); official legislative records, public; no clause restricting automated access found; the home page is drawn by script, so its links may not all be in the HTML read"
+
+  # D-444 (2026-11-27): hosts the statute register (validation/statute_register.json, D-105) cites, each with its robots rules
+  # and terms read through the guard (pipeline/law/terms_review.py; validation/provenance_terms_evidence.json).
+  - host: archive.legmt.gov
+    used_by: validation/statute_register.json (statute texts, D-105; terms reviewed D-444)
+    terms_basis: "Montana Legislature session-law and publication files (same organisation as the law corpus source mt_leg); terms: the state portal disclaimer mt.gov/discover/disclaimer, read through the guard 2026-11-27: endorsement and accuracy disclaimer only, no clause restricts automated access or reuse; robots allow"
+  - host: dced.pa.gov
+    used_by: validation/statute_register.json (statute texts, D-105; terms reviewed D-444)
+    terms_basis: "Pennsylvania Department of Community and Economic Development (state agency newsroom); terms: dced.pa.gov/privacy-policy and pa.gov/privacy-policy, read through the guard 2026-11-27: privacy and analytics terms; the permission clause covers content on the Commonwealth's social media pages; no clause restricts automated access or reuse of agency press releases; robots allow"
+  - host: downloads.leginfo.legislature.ca.gov
+    used_by: validation/statute_register.json (statute texts, D-105; terms reviewed D-444)
+    terms_basis: "California Legislative Counsel bulk files (pubinfo); the host is a plain directory index with no terms page (read through the guard 2026-11-27); the site's own terms page on leginfo.legislature.ca.gov answers bots with HTTP 403 and is not read; official legislative text, a public record; robots allow"
+  - host: gov.georgia.gov
+    used_by: validation/statute_register.json (statute texts, D-105; terms reviewed D-444)
+    terms_basis: "Office of the Governor of Georgia, signed legislation; terms: georgia.gov/privacysecurity, read through the guard 2026-11-27: privacy and security terms only, no clause restricts automated access or reuse; robots allow"
+  - host: kslegislature.gov
+    used_by: validation/statute_register.json (statute texts, D-105; terms reviewed D-444)
+    terms_basis: "Kansas Legislature (the same site as www.kslegislature.gov); terms basis as recorded for www.kslegislature.gov in bills/pending_records.py (coordinator ruling, D-372); robots allow"
+  - host: www.kslegislature.gov
+    used_by: validation/statute_register.json (statute texts, D-105; terms reviewed D-444)
+    terms_basis: "Kansas Legislature bill text and status; terms basis recorded in bills/pending_records.py (coordinator ruling, D-372: the Legislature publishes its read-only API for researchers and downstream tools; the Kansas.gov portal terms cover the portal; bill text is official legislative text); home page re-read through the guard 2026-11-27; robots allow"
+  - host: le.utah.gov
+    used_by: validation/statute_register.json (statute texts, D-105; terms reviewed D-444)
+    terms_basis: "Utah Legislature; terms: le.utah.gov/documents/disclaimer.htm, read through the guard 2026-11-27: no commercial use or publication for commercial gain 'without proper attribution of source'; nothing restricts automated access; used with attribution; robots allow"
+  - host: www.boe.ca.gov
+    used_by: validation/statute_register.json (statute texts, D-105; terms reviewed D-444)
+    terms_basis: "California State Board of Equalization; terms: www.boe.ca.gov/info/conditofuse.htm, read through the guard 2026-11-27: 'information presented on this web site, unless otherwise indicated, is considered in the public domain'; seals and branding need permission; robots allow"
+  - host: www.flsenate.gov
+    used_by: validation/statute_register.json (statute texts, D-105; terms reviewed D-444)
+    terms_basis: "Florida Senate bill text and history; no terms-of-use page (the footer links only the privacy statement, www.flsenate.gov/About/Privacy, read through the guard 2026-11-27: privacy only); official legislative text, a public record; robots allow"
+  - host: www.ura.org
+    used_by: validation/statute_register.json (statute texts, D-105; terms reviewed D-444)
+    terms_basis: "Urban Redevelopment Authority of Pittsburgh (a public authority); no terms-of-use page linked from the home page (read through the guard 2026-11-27; the policy links are non-discrimination and Right-to-Know); public program pages; robots allow"
+  - host: www.wyoleg.gov
+    used_by: validation/statute_register.json (statute texts, D-105; terms reviewed D-444)
+    terms_basis: "Wyoming Legislature (the same organisation as the law corpus source wy_leg, wyoleg.gov: no terms-of-use page found); home page re-read through the guard 2026-11-27; robots allow"
+  - host: legacylis.virginia.gov
+    used_by: validation/statute_register.json (statute texts, D-105; terms reviewed D-444)
+    terms_basis: "Virginia Division of Legislative Automated Systems; terms: legacylis.virginia.gov/priv.htm, read through the guard 2026-11-27: privacy statement and a disclaimer about linked sites, no clause restricts automated access or reuse; robots allow"
+  - host: geo.dot.gov
+    used_by: "USDOT geospatial server: the National Transit Map stops layer (2020 vintage) for rail stops (D-444; awaiting the layer's return from a server error)"
+    terms_basis: "U.S. Department of Transportation. Federal agency data host with no terms page of its own: terms basis the usa.gov federal copyright page (www.usa.gov/government-copyright, read through the guard 2026-11-27, SHA-256 403641f7256f; coordinator ruling 2026-11-27): works of U.S. government officers and employees in their official duties are not subject to copyright. Exceptions it notes: content on federal sites may include material used with a right holder's permission, and trademarks, logos and images may be restricted; publicity and privacy rights may apply. Only the agency's own data is used; robots allow; USDOT's own policy pages on www.transportation.gov are refused by the guard (robots answer 403) and are not read"
+  - host: msc.fema.gov
+    used_by: "FEMA Map Service Center: National Flood Hazard Layer state or county files for flood-zone shares (D-444; admissible, not fetched: sizes not yet known)"
+    terms_basis: "Federal Emergency Management Agency. Federal agency data host with no terms page of its own: terms basis the usa.gov federal copyright page (www.usa.gov/government-copyright, read through the guard 2026-11-27, SHA-256 403641f7256f; coordinator ruling 2026-11-27): works of U.S. government officers and employees in their official duties are not subject to copyright. Exceptions it notes: content on federal sites may include material used with a right holder's permission, and trademarks, logos and images may be restricted; publicity and privacy rights may apply. Only the agency's own data is used; robots allow; FEMA's own terms pages on www.fema.gov are refused by the guard (the AI-crawler rule) and are not read"
 # Per-dataset terms rows (Part C parcel coverage audit, D-290 decision 3, approved D-297). Config only: the guard
 # reads the hosts list above, never this list, so a dataset row does not clear a host and a host basis does not
 # clear a dataset. Quotes are 15 words or fewer; staff names, emails and phone numbers on the pages are never copied.

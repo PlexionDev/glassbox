@@ -40,6 +40,9 @@ data/*
 *.csv
 *.parquet
 *.xlsx
+# The bill watch's spreadsheet fixture is committed (D-442: a fixture left untracked by the line above failed a fresh
+# clone); data files live in data/sample/ under the Rules Gate's R4.
+!data/sample/bill_watch/*.xlsx
 *.sqlite
 *.db
 

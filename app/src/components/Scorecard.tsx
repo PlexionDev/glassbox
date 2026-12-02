@@ -10,6 +10,7 @@ import { fetchReader } from "../../lib/loader.ts";
 import { FILE_LABEL, figureText, parseScorecard, tally, type Anchor, type ScoreTest, type ScorecardFile } from "../../lib/scorecard.ts";
 import { namedCodes } from "../../lib/plain.ts";
 import { parseDisplayFigures, stateCoverage, type DisplayFiguresFile } from "../../lib/displayFigures.ts";
+import { FigureSources } from "./Provenance.tsx";
 
 const reader = fetchReader(`${import.meta.env.BASE_URL}bundles`);
 
@@ -66,6 +67,13 @@ function TestCard({ f, t }: { f: ScorecardFile; t: ScoreTest }) {
             : <span>The registration and its result will be listed here when the test is scored.</span>}
         </dd>
       </dl>
+      <FigureSources label="Show sources" meta={{
+        id: id, topic: "validation",
+        title: t.name,
+        figure: `${t.name}: ${t.result ? t.result.text : "waiting"}`,
+        what: t.status === "scored" ? "a test registered with its pass rule before it was scored, and scored once" : "a test registered before it was scored, not yet scored",
+        lines: [...(t.result ? [where(f, t.result)] : []), ...t.files.map((x) => x.path), `bundles/scorecard.json#/tests/${f.tests.indexOf(t)}`],
+      }} />
     </article>
   );
 }

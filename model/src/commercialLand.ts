@@ -31,7 +31,7 @@ import { ramp } from "./scenario.ts";
 import { range, type Range } from "./stats.ts";
 
 /** The statute variants (validation/statute_register.json). */
-export type CommercialVariant = "tx" | "fl" | "sb6";
+export type CommercialVariant = "tx" | "fl" | "sb6" | "nh_rsa674_80";
 
 export interface CommercialVariantTerms {
   label: string;
@@ -46,6 +46,8 @@ export const COMMERCIAL_VARIANTS: Record<CommercialVariant, CommercialVariantTer
   tx: { label: "Texas SB 840-style: by right, administrative approval, no set-aside", setAsideShare: 0, byRight: true, register: ["TX-SB840-2025"] },
   fl: { label: "Florida Live Local-style: by right, administrative approval, 40% of homes affordable (≤ 120% AMI) for 30 years", setAsideShare: 0.4, byRight: true, register: ["FL-SB102-2023", "FL-SB328-2024", "FL-SB1730-2025"] },
   sb6: { label: "California SB 6-style: housing an allowed use, but not by right (discretionary review remains)", setAsideShare: 0, byRight: false, register: ["CA-SB6-2022"] },
+  // D-439: New Hampshire's law, run only by its ledger (bills/ledger/nh.json): the by-right, no-set-aside terms.
+  nh_rsa674_80: { label: "New Hampshire RSA 674:79 to 80 (2025 ch. 201, as amended 2026 chs. 319 and 329): multi-family homes allowed on commercially zoned land, by right from September 13, 2026; no set-aside", setAsideShare: 0, byRight: true, register: ["NH-HB631-2025"] },
 };
 
 /** Florida's own terms: the anchor the borrowed rate was observed under (by right, 40% set-aside). */

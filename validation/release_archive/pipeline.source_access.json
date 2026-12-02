@@ -1,0 +1,7 @@
+{
+  "source_id": "pipeline.source_access",
+  "note": "terms_basis and release_label values starting '#' are keys of 'texts' in the index",
+  "releases": [
+    {"source_id":"pipeline.source_access","file":"data.ca.gov/dataset/housing-element-annual-progress-report-apr-data-by-jurisdiction-and-year","url":"https://data.ca.gov/dataset/housing-element-annual-progress-report-apr-data-by-jurisdiction-and-year","downloaded_at":"2026-11-30T13:45:13.869775+00:00","download_date":"2026-11-30","date_basis":"recorded at acquisition","archived_at":"2026-11-30T13:45:13.869884+00:00","sha256":"c2fe507f5590acb4a98f5e07f5c1a430135613ef7bb6e8b3b89289b51d37f186","bytes":89341,"archive_path":"pipeline.source_access/2026-11-30/data.ca.gov/dataset/housing-element-annual-progress-report-apr-data-by-jurisdiction-and-year","release_label":null,"publisher_last_modified":null,"terms_basis":"#178d05d9d3"}
+  ]
+}

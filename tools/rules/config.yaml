@@ -93,6 +93,7 @@ strategy_patterns:
   - '\brevenue model\b'
   - '\bletters? of (intent|support)\b'
   - '\beasescore\b'
+  - '\bready[-_ ]?permit\b'
   - '\burbanfootprint\b'
   - '\bgridics\b'
   - '\bmapcraft\b'

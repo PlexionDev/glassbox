@@ -116,7 +116,7 @@ export function buildLevers(outputsDir: string, opts: { checkPublished?: boolean
       const ys = (e: Economy) => `${econ(e)}/scenarios/${s}`;
       if (OWN_LINE.has(s)) {
         const state: LeverBlock["state"] = { added_by_year: {}, with_policy_by_year: {}, added_five_year: { typical: cite(r.id, `${sp}/increment_vs_baseline/five_year_total`) }, with_policy_five_year: {} };
-        const counties: Record<string, LeverCite> = {};
+        const counties: Record<string, LeverCite | null> = {};
         const cs = pointer(doc, `${sp}/counties`) as Json[] | undefined;
       if (!Array.isArray(cs)) throw new Error(`${r.id} ${s}: the run has no county list at ${sp}/counties`);
       cs.forEach((c, i) => { counties[String(c.geoid)] = cite(r.id, `${sp}/counties/${i}/five_year_total`)!; });
@@ -140,19 +140,24 @@ export function buildLevers(outputsDir: string, opts: { checkPublished?: boolean
       }
       const t = cite(r.id, `${sp}/increment_vs_baseline/five_year_total`);
       if (JSON.stringify(t?.q) !== JSON.stringify(state.added_five_year.typical?.q)) throw new Error(`${r.id} ${s}: typical economy differs from the main result`);
-      const counties: Record<string, LeverCite> = {};
+      const counties: Record<string, LeverCite | null> = {};
       const cs = pointer(doc, `${sp}/counties`) as Json[] | undefined;
       if (!Array.isArray(cs)) throw new Error(`${r.id} ${s}: the run has no county list at ${sp}/counties`);
-      cs.forEach((c, i) => { counties[String(c.geoid)] = cite(r.id, `${sp}/counties/${i}/five_year_total`)!; });
+      cs.forEach((c, i) => { counties[String(c.geoid)] = cite(r.id, `${sp}/counties/${i}/five_year_total`); });
       const districts: LeverBlock["districts"] = { house: {}, senate: {} };
       for (const [ch, side] of [["house", "lower"], ["senate", "upper"]] as const) {
         ((doc.district_increments as Json)[side] as Json[]).forEach((d, i) => {
           const h = (d.homes_added_five_year as Json)?.[s] as { reached: boolean } | undefined;
           if (!h) return;
-          districts[ch][String(d.district)] = { reached: h.reached, added: cite(r.id, `/district_increments/${side}/${i}/homes_added_five_year/${s}/homes_added_five_year`)! };
+          districts[ch][String(d.district)] = { reached: h.reached, added: cite(r.id, `/district_increments/${side}/${i}/homes_added_five_year/${s}/homes_added_five_year`) };
         });
       }
       const block: LeverBlock = { state, counties, districts };
+      // Paul (2026-11-30): rail stop data missing: the scenario's or the areas' reason travels with the block (no figure, never 0)
+      const scObj = pointer(doc, sp) as Json;
+      if (typeof scObj?.not_available === "string") block.not_available = scObj.not_available;
+      const areaNa = (cs as Json[]).find((c) => typeof c.not_available === "string")?.not_available;
+      if (typeof areaNa === "string") block.area_not_available = areaNa;
       const clock = cite(r.id, "/approval_clock_scenario/increment_vs_baseline/five_year_total");
       if (clock && s === "adu_all_types") block.approval_clock = clock;
       blocks[r.id]![s] = block;
@@ -270,7 +275,7 @@ export function emulatorError(f: Pick<LeversFile, "runs" | "blocks" | "held_out"
       const fq = full.state.added_five_year.typical!.q as Q;
       const eq = est.state as Q;
       const rel = fq.map((v, i) => v === 0 ? 0 : Math.round(((eq[i]! - v) / v) * 10000) / 10000) as Q;
-      const cabs = Object.entries(full.counties).map(([g, c]) => Math.abs((est.counties[g]?.[1] ?? 0) - (c.q as Q)[1]));
+      const cabs = Object.entries(full.counties).filter((x): x is [string, LeverCite] => !!x[1]).map(([g, c]) => Math.abs((est.counties[g]?.[1] ?? 0) - (c.q as Q)[1]));
       cabs.sort((x, y) => x - y);
       const e = (out[lever] ??= { lever, checks: [], max_abs_rel_error_state: [0, 0, 0] });
       const r1 = (v: number) => Math.round(v * 10) / 10;
@@ -281,7 +286,7 @@ export function emulatorError(f: Pick<LeversFile, "runs" | "blocks" | "held_out"
       // shows their straight line only when every held-out setting passes.
       const width = fq[2] - fq[0];
       const statePass = fq.every((v, i) => Math.abs(eq[i]! - v) <= 0.1 * width + 1e-9);
-      const countyPass = Object.entries(full.counties).every(([g, c]) => { const q = c.q as Q; return q[2] <= 10 || Math.abs((est.counties[g]?.[1] ?? 0) - q[1]) <= 0.2 * (q[2] - q[0]) + 1e-9; });
+      const countyPass = Object.entries(full.counties).every(([g, c]) => { if (!c) return true; const q = c.q as Q; return q[2] <= 10 || Math.abs((est.counties[g]?.[1] ?? 0) - q[1]) <= 0.2 * (q[2] - q[0]) + 1e-9; });
       if (f5) (e as { thresholds_pass?: boolean }).thresholds_pass = ((e as { thresholds_pass?: boolean }).thresholds_pass ?? true) && statePass && countyPass;
     }
   }

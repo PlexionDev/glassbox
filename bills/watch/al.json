@@ -1,0 +1,396 @@
+{
+ "schema_version": 1,
+ "state": "AL",
+ "state_name": "Alabama",
+ "checked_utc": "2026-12-01T06:17:42Z",
+ "check_date": "2026-12-01",
+ "verdict": "read",
+ "session": {
+  "name": "2026 Regular Session",
+  "ends": null,
+  "basis": "LegiScan's status codes decide enactment, vetoes and failure."
+ },
+ "rule": {
+  "file": "bills/watch/housing_rule.yaml",
+  "sha256": "5041b5d0243071190d4dd0675b1e457c1b109d53849ed3ae199e1c73a7bd2682",
+  "relevance_sha256": "ca00db3b5186bcca546832228ba95e9776b8a08eec8cd457dc466c05a8fc84d6"
+ },
+ "access": {
+  "channel": "LegiScan API",
+  "reads": [
+   {
+    "url": "https://api.legiscan.com/?op=getMasterList&state=AL",
+    "accessed_utc": "2026-12-01T06:17:42Z",
+    "verdict": "read",
+    "bytes": 743068,
+    "sha256": "1a67a7632c05d5efefca07c4679bc81ac483ef46db82d26a29705e87e1542292"
+   }
+  ],
+  "session": "2026 Regular Session",
+  "earlier_channels": {
+   "recorded_refusal": "robots rules unreadable: https://alison.legislature.state.al.us/robots.txt answers with an HTML page, so no path may be assumed allowed and nothing is downloaded",
+   "reads": [],
+   "open_states": {
+    "channel": "Open States API v3",
+    "reads": [
+     {
+      "url": "https://v3.openstates.org/jurisdictions/ocd-jurisdiction/country:us/state:al/government?include=legislative_sessions",
+      "accessed_utc": "2026-12-01T06:17:42Z",
+      "verdict": "refused or error",
+      "reason": "HTTPError: HTTP Error 429: Too Many Requests"
+     }
+    ]
+   }
+  },
+  "source": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)"
+ },
+ "bills_in_record": 1046,
+ "bills": [
+  {
+   "id": "hb119",
+   "number": "HB 119",
+   "title": "Fire protection fee; extend requirement to manufactured homes",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "Enacted",
+   "last_action_date": "2026-02-24",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/AL/bill/HB119/2026",
+   "text_url": null,
+   "matched": [
+    "title: manufactured (?:housing|homes?)"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb140",
+   "number": "HB 140",
+   "title": "County subdivisions; developer transfers to immediate family members, subdivision regulation exceptions limited to 24 months",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "Enacted",
+   "last_action_date": "2026-02-12",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/AL/bill/HB140/2026",
+   "text_url": null,
+   "matched": [
+    "title: subdivision (?:regulations?|ordinances?|plans?|review|approvals?)"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb401",
+   "number": "HB 401",
+   "title": "Relating to Alabama Housing Trust Fund; mortgage recording fee increase",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Pending House Ways and Means General Fund",
+   "last_action_date": "2026-02-05",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/AL/bill/HB401/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb402",
+   "number": "HB 402",
+   "title": "Local land bank authorities; shorten tax sale redemption period; restrictions on geographic scope; creation of multijurisdictional land banks by agreement; Governor's emergency authorization to create land bank",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Pending House Fiscal Responsibility",
+   "last_action_date": "2026-02-05",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/AL/bill/HB402/2026",
+   "text_url": null,
+   "matched": [
+    "title: land banks?"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb404",
+   "number": "HB 404",
+   "title": "Class 1 municipalities; authorization to establish community land trusts, affordable housing",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "Enacted",
+   "last_action_date": "2026-04-17",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/AL/bill/HB404/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb435",
+   "number": "HB 435",
+   "title": "Manufactured Homes; certificate of title for 1999 models and earlier, Alabama Department of Revenue authorized to issue titles upon request",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Carried Over",
+   "last_action_date": "2026-04-08",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/AL/bill/HB435/2026",
+   "text_url": null,
+   "matched": [
+    "title: manufactured (?:housing|homes?)"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb618",
+   "number": "HB 618",
+   "title": "Solar farms; certain county commissions authorized to establish zoning requirements, penalties for violations and appeal process provided",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Read for the Second Time and placed on the Calendar",
+   "last_action_date": "2026-03-17",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/AL/bill/HB618/2026",
+   "text_url": null,
+   "matched": [
+    "title: zoning"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb649",
+   "number": "HB 649",
+   "title": "Class 1 municipalities; creation of housing trust fund authorized",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Pending House Jefferson County Legislation",
+   "last_action_date": "2026-03-31",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/AL/bill/HB649/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb131",
+   "number": "SB 131",
+   "title": "County subdivisions; developer transfers to immediate family members, subdivision regulation exceptions limited to 24 months",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Read for the Second Time and placed on the Calendar",
+   "last_action_date": "2026-01-29",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/AL/bill/SB131/2026",
+   "text_url": null,
+   "matched": [
+    "title: subdivision (?:regulations?|ordinances?|plans?|review|approvals?)"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb204",
+   "number": "SB 204",
+   "title": "Local land bank authorities; shorten tax sale redemption period; restrictions on geographic scope; creation of multijurisdictional land banks by agreement; Governor's emergency authorization to create land bank",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Pending Senate Judiciary",
+   "last_action_date": "2026-01-21",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/AL/bill/SB204/2026",
+   "text_url": null,
+   "matched": [
+    "title: land banks?"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb215",
+   "number": "SB 215",
+   "title": "Home Builders Licensure Board; proof of liability insurance, signature and attestation requirements of required disclosures, further provided",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "Enacted",
+   "last_action_date": "2026-03-31",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/AL/bill/SB215/2026",
+   "text_url": null,
+   "matched": [
+    "title: homes? (?:builders?|building|construction)"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb244",
+   "number": "SB 244",
+   "title": "Relating to Alabama Housing Trust Fund; mortgage recording fee increase",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Pending Senate Finance and Taxation General Fund",
+   "last_action_date": "2026-02-03",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/AL/bill/SB244/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb282",
+   "number": "SB 282",
+   "title": "Manufactured Homes; certificate of title for 1999 models and earlier, Alabama Department of Revenue authorized to issue titles upon request",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "Enacted",
+   "last_action_date": "2026-04-17",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/AL/bill/SB282/2026",
+   "text_url": null,
+   "matched": [
+    "title: manufactured (?:housing|homes?)"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb307",
+   "number": "SB 307",
+   "title": "Class 1 municipalities; authorization to establish community land trusts, affordable housing",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Pending Senate Jefferson County Legislation",
+   "last_action_date": "0000-00-00",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/AL/bill/SB307/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb358",
+   "number": "SB 358",
+   "title": "Solar farms; certain county commissions authorized to establish zoning requirements",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Currently Indefinitely Postponed",
+   "last_action_date": "2026-04-07",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/AL/bill/SB358/2026",
+   "text_url": null,
+   "matched": [
+    "title: zoning"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  }
+ ],
+ "encoded_checks": [],
+ "summary": "15 housing bills in Alabama's current record under the written rule; 10 with no final action recorded (10 not reviewed by Glassbox); 0 new or changed since the last check.",
+ "last_read": "2026-12-01T06:17:42Z",
+ "rule_change": {
+  "before": 15,
+  "after": 15,
+  "terms": [
+   "security deposits?",
+   "rent stabilization"
+  ]
+ },
+ "description_check": {
+  "listed_with_description": 15,
+  "listed_title_only": 15
+ },
+ "source": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)"
+}

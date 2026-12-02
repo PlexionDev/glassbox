@@ -54,6 +54,38 @@ Repeated for the gates the repository itself can meet. The fresh-clone setup, te
 | 7 | SBOM | **Pass** | `make sbom` in the clean clone: CycloneDX for Python, root npm and app npm; `SBOM check: PASS`. GitHub's SPDX export waits for the dependency graph on the public repository. |
 | 8 | Dry run of the full gate checklist | **Pass** | `make rules-check` with every PDF printed (`make briefs-pdf`, which now prints the dashboard output samples too, D-371): R14 passes on all 81 PDFs; R16 passes after the briefing memo was cut to its stated two pages (coordinator ruling, D-371; it had printed at three). |
 
+## Re-check, 2026-11-26 (D-446)
+
+Gates 1, 2 and 7 on branch `f5/clean`, from a new `git clone --branch f5/clean` of the local integration repository (not from GitHub) into an empty scratch folder under the system temporary folder, run in an empty environment with the commands below. Machine as above (macOS 26.2, Apple silicon, uv 0.11.6, Node 24), shared with other work while it ran, so the timings are upper bounds. No setting, visibility or paid item was changed.
+
+First clone, tip 780aa11b (2026-11-27 00:31 to 01:11 UTC):
+
+| Step | Command | Result | Time |
+| --- | --- | --- | --- |
+| Setup | `env -i PATH=... HOME=... bash scripts/setup.sh` | exit 0 | 3 s (uv and npm caches warm) |
+| Tests | `env -i PATH=... HOME=... bash scripts/test.sh` | **exit 2**: Python 2,443 passed, 48 skipped (each with its printed reason), **1 failed**; the later suites did not start | 1,210 s |
+| Reproduce | `env -i PATH=... HOME=... make all FIXTURES=1` | **exit 2**: Python 2,445 passed, 46 skipped, the same 1 failed | 1,125 s |
+| Golden | `env -i PATH=... HOME=... make golden-ci` | exit 0: Pennsylvania, New Hampshire and Rhode Island match, report-only blocks match | 22 s |
+| SBOM | `make sbom` | `SBOM check: PASS` | 9 s |
+
+**Failure and fix.** `tests/python/test_f2_tools.py::test_stub_origin_problem_accepts_only_the_dry_runs_bare_repository` builds an "outside" bare repository under the checkout's `outputs/` and expects the stub guard (`tools/f2_room_counts.py stub_origin_problem`) to refuse it because it is not under the system temporary folder. A clone that itself sits under the temporary folder puts `outputs/` inside it, so the guard rightly accepted the folder and the test's premise failed. The guard is unchanged; the test now pins the temporary folder to one inside its own `tmp_path` and builds the outside case beside it, so it holds wherever the checkout sits.
+
+The same branch also fixes the red GitHub CI run on `f5/build` 3140f405f (run 45273092205; 8 failures in the test job, 7 in the reproduce job): the test and reproduce jobs check out the full history (`fetch-depth: 0`), the E-192 tool's truth-row refusal runs before it reads any data table, and the live-data checks of three tests skip with a printed reason on fixture data (D-446). The second clone below re-proves the gates after the fix.
+
+Second clone, tip 8026a0ab (2026-11-27 11:20 to 13:35 UTC), after the fix, the same commands:
+
+| Step | Result | Time |
+| --- | --- | --- |
+| Setup | exit 0 | 3 s |
+| Tests (`bash scripts/test.sh`) | **exit 0**: Python 2,444 passed, 48 skipped; model and app 875 passed, 22 skipped; law package 136 passed, 13 skipped; lens package 74 passed, 4 skipped; both typechecks and both package rule checks pass. Every skip prints its reason (inputs that are not committed: live tables, full data runs, the acquired law corpus) | 5,169 s (the Python suite 1,307 s; the machine was shared) |
+| Reproduce (`make all FIXTURES=1`) | **exit 0**: Python 2,446 passed, 46 skipped; the other suites as above | 2,914 s |
+| Golden (`make golden-ci`) | exit 0: all three states match | 17 s |
+| SBOM (`make sbom`) | `SBOM check: PASS` | 6 s |
+
+`make golden-ci` rewrites the timing fields of `validation/golden/status_fixtures.json` (timings only), as noted for gate 1. The temporary clone was deleted afterwards.
+
+**GitHub CI on `f5/clean` (not yet green, infrastructure).** Two manual runs (45917235059 on 780aa11b, 46008519939 on 8026a0ab) did not reach the tests: the SBOM job passed, and the test, reproduce and rules jobs ended with "The self-hosted runner lost communication with the server" while the shared machine ran at a load average near 110 with other work; runs on `f5/build` were cancelled or queued over the same hours. The fresh clones above run the same commands as the test and reproduce jobs; a CI run on an idle runner is still owed.
+
 ## Commands to repeat this dry run
 
 ```sh

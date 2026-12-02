@@ -1,10 +1,13 @@
 /**
  * Show the math: one click from a figure to its calculation chain, inputs, sources and vintages, and the
- * reproduce block, all read from the run JSON the bundle was built from.
+ * reproduce block, all read from the run JSON the bundle was built from. D-443: the inputs, their sources, the run,
+ * "Reproduce this", "Cite this" and "Raw data" are the shared readable sources view (Provenance.tsx).
  */
 import { useEffect, useRef } from "react";
-import { derivedSteps, type AnswersFile, type Choice, type Economy, type MathStep } from "../../lib/answers.ts";
+import { derivedSteps, periodLabel, type AnswersFile, type Choice, type Economy, type MathStep } from "../../lib/answers.ts";
 import { formatCount } from "../../lib/stats.ts";
+import { namedCodes, recordLabel } from "../../lib/plain.ts";
+import { ProvenanceFor } from "./Provenance.tsx";
 
 export interface MathFocus {
   choice: Choice;
@@ -21,8 +24,8 @@ function Steps({ steps }: { steps: MathStep[] }) {
     <ol className="math-steps">
       {steps.map((s) => (
         <li key={s.label}>
-          <strong>{s.label}:</strong> {s.value}
-          {s.source && <span className="math-step-source">Source: {s.source}</span>}
+          <strong>{s.label}:</strong> {namedCodes(s.value)}
+          {s.source && <span className="math-step-source">Source: {namedCodes(s.source)}</span>}
         </li>
       ))}
     </ol>
@@ -58,16 +61,14 @@ export function ShowMath({ answers, focus, onClose }: { answers: AnswersFile; fo
             </>
           )}
           <h3>Equation{focus.extra ? " (headline)" : ""}</h3>
-          <p className="math-equation">{c.math.equation}</p>
-          <h3>Calculation chain and inputs</h3>
-          <Steps steps={c.math.steps} />
+          <p className="math-equation">{namedCodes(c.math.equation)}</p>
           <h3>Odds and confidence (worked out on this page from the run's quantiles)</h3>
           <Steps steps={derivedSteps(answers, c, focus.economy ?? "typical")} />
-          <p className="text-note">The cutoffs are published under "About these labels" on this page (app/display_rules.json, {answers.display_rules.decision}).</p>
+          <p className="text-note">The cutoffs are published under "About these labels" on this page (app/display_rules.json, {recordLabel(answers.display_rules.decision)}).</p>
           {c.math.notes.length > 0 && (
             <details>
               <summary>Method notes from the run</summary>
-              <ul>{c.math.notes.map((n) => <li key={n} className="text-note">{n}</li>)}</ul>
+              <ul>{c.math.notes.map((n) => <li key={n} className="text-note">{namedCodes(n)}</li>)}</ul>
             </details>
           )}
           {c.top_counties.length > 0 && (
@@ -83,26 +84,18 @@ export function ShowMath({ answers, focus, onClose }: { answers: AnswersFile; fo
               </table>
             </div>
           )}
-          <h3>Sources and vintages</h3>
-          <div className="table-wrap">
-            <table className="data-table">
-              <thead><tr><th scope="col">Source</th><th scope="col">Vintage</th><th scope="col">Table SHA-256</th></tr></thead>
-              <tbody>
-                {run.data_versions.map((d) => (
-                  <tr key={d.source}><th scope="row">{d.source}</th><td>{d.version}</td><td className="mono">{d.table_sha256 ?? "not recorded"}</td></tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <h3>Reproduce</h3>
-          <dl className="def-list">
-            <dt>Run ID</dt><dd>{run.run_id}</dd>
-            <dt>Command</dt><dd className="mono">{run.command}</dd>
-            <dt>Model code</dt><dd className="mono">{run.model_code_sha256}</dd>
-            <dt>Assumption versions</dt><dd>{run.assumptions_versions.join(", ")}</dd>
-            <dt>Data mode</dt><dd>{run.data_mode}</dd>
-            <dt>Run file SHA-256</dt><dd className="mono">{run.run_json_sha256}</dd>
-          </dl>
+          <h3>Inputs, sources and how to cite</h3>
+          <ProvenanceFor headingLevel={4} meta={{
+            id: `math-${c.id}`,
+            title: `${c.label}, ${answers.state}`,
+            figure: `${focus.value}, the ${focus.label}`,
+            what: `median and 80% range of ${c.cost_only ? "added homes from the cost saving alone" : "added homes likely permitted"} over five years, ${periodLabel(answers.forecast_years)}, relative to current law, ${answers.state}`,
+            topic: c.kind === "bill" ? "bills" : "reform",
+            lines: [`published run ${run.run_id}`, `bundles/${answers.state_abbr.toLowerCase()}/answers.json#/choices/${answers.choices.indexOf(c)}/math`],
+            runIds: [run.run_id],
+            steps: [...(focus.extra?.steps ?? []), ...c.math.steps],
+            assumptions: c.assumptions,
+          }} />
         </>
       )}
     </dialog>

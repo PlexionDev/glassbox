@@ -1,0 +1,1325 @@
+{
+ "schema_version": 1,
+ "state": "MO",
+ "as_of": "2026-11-26",
+ "source": "Open States people repository (CC0 1.0), github.com/openstates/people",
+ "fields": "name, chamber, district; our district id where a district bundle exists; the member's page on an official site",
+ "members": [
+  {
+   "name": "Jeff Farnan",
+   "chamber": "house",
+   "district": "1",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=1"
+  },
+  {
+   "name": "Mazzie Christensen",
+   "chamber": "house",
+   "district": "2",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=002"
+  },
+  {
+   "name": "Danny Busick",
+   "chamber": "house",
+   "district": "3",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=003"
+  },
+  {
+   "name": "Greg Sharpe",
+   "chamber": "house",
+   "district": "4",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=004"
+  },
+  {
+   "name": "Louis Riggs",
+   "chamber": "house",
+   "district": "5",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=005"
+  },
+  {
+   "name": "Ed Lewis",
+   "chamber": "house",
+   "district": "6",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=006"
+  },
+  {
+   "name": "Peggy McGaugh",
+   "chamber": "house",
+   "district": "7",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=007"
+  },
+  {
+   "name": "Josh Hurlbert",
+   "chamber": "house",
+   "district": "8",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=008"
+  },
+  {
+   "name": "Dean VanSchoiack",
+   "chamber": "house",
+   "district": "9",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=9"
+  },
+  {
+   "name": "Bill Falkner",
+   "chamber": "house",
+   "district": "10",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/memberdetails.aspx?district=010"
+  },
+  {
+   "name": "Brenda Shields",
+   "chamber": "house",
+   "district": "11",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=011"
+  },
+  {
+   "name": "Mike Jones",
+   "chamber": "house",
+   "district": "12",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?&district=012"
+  },
+  {
+   "name": "Sean Pouche",
+   "chamber": "house",
+   "district": "13",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=013"
+  },
+  {
+   "name": "Ashley Aune",
+   "chamber": "house",
+   "district": "14",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=014"
+  },
+  {
+   "name": "Ken Jamison",
+   "chamber": "house",
+   "district": "15",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?&district=015"
+  },
+  {
+   "name": "Chris Brown",
+   "chamber": "house",
+   "district": "16",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=016"
+  },
+  {
+   "name": "Bill Allen",
+   "chamber": "house",
+   "district": "17",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/memberdetails.aspx?district=017"
+  },
+  {
+   "name": "Eric Woods",
+   "chamber": "house",
+   "district": "18",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=018"
+  },
+  {
+   "name": "Wick Thomas",
+   "chamber": "house",
+   "district": "19",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=019"
+  },
+  {
+   "name": "Mike Steinmeyer",
+   "chamber": "house",
+   "district": "20",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=020"
+  },
+  {
+   "name": "Will Jobe",
+   "chamber": "house",
+   "district": "21",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=021"
+  },
+  {
+   "name": "Yolanda Young",
+   "chamber": "house",
+   "district": "22",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=022"
+  },
+  {
+   "name": "Michael Johnson",
+   "chamber": "house",
+   "district": "23",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=023"
+  },
+  {
+   "name": "Emily Weber",
+   "chamber": "house",
+   "district": "24",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=024"
+  },
+  {
+   "name": "Pattie Mansur",
+   "chamber": "house",
+   "district": "25",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=025"
+  },
+  {
+   "name": "Tiffany Price",
+   "chamber": "house",
+   "district": "26",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?&district=026"
+  },
+  {
+   "name": "Melissa Douglas",
+   "chamber": "house",
+   "district": "27",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?&district=027"
+  },
+  {
+   "name": "Donna Barnes",
+   "chamber": "house",
+   "district": "28",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=028"
+  },
+  {
+   "name": "Jon Patterson",
+   "chamber": "house",
+   "district": "30",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=030"
+  },
+  {
+   "name": "Ron Fowler",
+   "chamber": "house",
+   "district": "31",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?&district=031"
+  },
+  {
+   "name": "Jeff Coleman",
+   "chamber": "house",
+   "district": "32",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=32"
+  },
+  {
+   "name": "Carolyn Caton",
+   "chamber": "house",
+   "district": "33",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=033"
+  },
+  {
+   "name": "Kemp Strickler",
+   "chamber": "house",
+   "district": "34",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=034"
+  },
+  {
+   "name": "Keri Ingle",
+   "chamber": "house",
+   "district": "35",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=35"
+  },
+  {
+   "name": "Anthony Ealy",
+   "chamber": "house",
+   "district": "36",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=36"
+  },
+  {
+   "name": "Mark Sharp",
+   "chamber": "house",
+   "district": "37",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=37"
+  },
+  {
+   "name": "Marty Jacobs",
+   "chamber": "house",
+   "district": "38",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?&district=038"
+  },
+  {
+   "name": "Mark Meirath",
+   "chamber": "house",
+   "district": "39",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?&district=039"
+  },
+  {
+   "name": "Chad Perkins",
+   "chamber": "house",
+   "district": "40",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?&district=40"
+  },
+  {
+   "name": "Doyle Justus",
+   "chamber": "house",
+   "district": "41",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=41"
+  },
+  {
+   "name": "Jeff Myers",
+   "chamber": "house",
+   "district": "42",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=42"
+  },
+  {
+   "name": "Kent Haden",
+   "chamber": "house",
+   "district": "43",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=43"
+  },
+  {
+   "name": "John Martin",
+   "chamber": "house",
+   "district": "44",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?&district=044"
+  },
+  {
+   "name": "Kathy Steinhoff",
+   "chamber": "house",
+   "district": "45",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=045"
+  },
+  {
+   "name": "David Smith",
+   "chamber": "house",
+   "district": "46",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=046"
+  },
+  {
+   "name": "Adrian Plank",
+   "chamber": "house",
+   "district": "47",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=047"
+  },
+  {
+   "name": "Tim Taylor",
+   "chamber": "house",
+   "district": "48",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=048"
+  },
+  {
+   "name": "Jim Schulte",
+   "chamber": "house",
+   "district": "49",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=049"
+  },
+  {
+   "name": "Gregg Bush",
+   "chamber": "house",
+   "district": "50",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=050"
+  },
+  {
+   "name": "Mark Nolte",
+   "chamber": "house",
+   "district": "51",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?&district=051"
+  },
+  {
+   "name": "Brad Pollitt",
+   "chamber": "house",
+   "district": "52",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=052"
+  },
+  {
+   "name": "Terry Thompson",
+   "chamber": "house",
+   "district": "53",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=053"
+  },
+  {
+   "name": "Brandon Phelps",
+   "chamber": "house",
+   "district": "54",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=054"
+  },
+  {
+   "name": "Bill Irwin",
+   "chamber": "house",
+   "district": "55",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=055"
+  },
+  {
+   "name": "Michael Davis",
+   "chamber": "house",
+   "district": "56",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=056"
+  },
+  {
+   "name": "Rodger Reedy",
+   "chamber": "house",
+   "district": "57",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=057"
+  },
+  {
+   "name": "Willard Haley",
+   "chamber": "house",
+   "district": "58",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=058"
+  },
+  {
+   "name": "Rudy Veit",
+   "chamber": "house",
+   "district": "59",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=059"
+  },
+  {
+   "name": "Dave Griffith",
+   "chamber": "house",
+   "district": "60",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=060"
+  },
+  {
+   "name": "Bruce Sassmann",
+   "chamber": "house",
+   "district": "61",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=061"
+  },
+  {
+   "name": "Sherri Gallick",
+   "chamber": "house",
+   "district": "62",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=062"
+  },
+  {
+   "name": "Tricia Byrnes",
+   "chamber": "house",
+   "district": "63",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=063"
+  },
+  {
+   "name": "Deanna Self",
+   "chamber": "house",
+   "district": "64",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?&district=064"
+  },
+  {
+   "name": "Wendy Hausman",
+   "chamber": "house",
+   "district": "65",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=065"
+  },
+  {
+   "name": "Marlene Terry",
+   "chamber": "house",
+   "district": "66",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=066"
+  },
+  {
+   "name": "Tonya Rush",
+   "chamber": "house",
+   "district": "67",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?&district=067"
+  },
+  {
+   "name": "Kem Smith",
+   "chamber": "house",
+   "district": "68",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=068"
+  },
+  {
+   "name": "Scott Miller",
+   "chamber": "house",
+   "district": "69",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=069"
+  },
+  {
+   "name": "Stephanie Boykin",
+   "chamber": "house",
+   "district": "70",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=070"
+  },
+  {
+   "name": "LaDonna Appelbaum",
+   "chamber": "house",
+   "district": "71",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=071"
+  },
+  {
+   "name": "Doug Clemens",
+   "chamber": "house",
+   "district": "72",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=072"
+  },
+  {
+   "name": "Raychel Proudie",
+   "chamber": "house",
+   "district": "73",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=073"
+  },
+  {
+   "name": "Marla Smith",
+   "chamber": "house",
+   "district": "74",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?&district=074"
+  },
+  {
+   "name": "Chanel Mosley",
+   "chamber": "house",
+   "district": "75",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?&district=075"
+  },
+  {
+   "name": "Marlon Anderson",
+   "chamber": "house",
+   "district": "76",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=076"
+  },
+  {
+   "name": "Kimberly-Ann Collins",
+   "chamber": "house",
+   "district": "77",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=077"
+  },
+  {
+   "name": "Marty Murray",
+   "chamber": "house",
+   "district": "78",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=078"
+  },
+  {
+   "name": "LaKeySha Bosley",
+   "chamber": "house",
+   "district": "79",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=079"
+  },
+  {
+   "name": "Lilly Fuchs",
+   "chamber": "house",
+   "district": "80",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=080"
+  },
+  {
+   "name": "Steve Butz",
+   "chamber": "house",
+   "district": "81",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=081"
+  },
+  {
+   "name": "Nick Kimble",
+   "chamber": "house",
+   "district": "82",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=082"
+  },
+  {
+   "name": "Ray Reed",
+   "chamber": "house",
+   "district": "83",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=083"
+  },
+  {
+   "name": "Del Taylor",
+   "chamber": "house",
+   "district": "84",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=084"
+  },
+  {
+   "name": "Yolonda Fountain-Henderson",
+   "chamber": "house",
+   "district": "85",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=085"
+  },
+  {
+   "name": "Jeff Hales",
+   "chamber": "house",
+   "district": "86",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?&district=086"
+  },
+  {
+   "name": "Connie Steinmetz",
+   "chamber": "house",
+   "district": "87",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=087"
+  },
+  {
+   "name": "Holly Jones",
+   "chamber": "house",
+   "district": "88",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=088"
+  },
+  {
+   "name": "George Hruza",
+   "chamber": "house",
+   "district": "89",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=089"
+  },
+  {
+   "name": "Mark Boyko",
+   "chamber": "house",
+   "district": "90",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=090"
+  },
+  {
+   "name": "Jo Doll",
+   "chamber": "house",
+   "district": "91",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=091"
+  },
+  {
+   "name": "Michael Burton",
+   "chamber": "house",
+   "district": "92",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=092"
+  },
+  {
+   "name": "Bridget Moore",
+   "chamber": "house",
+   "district": "93",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=093"
+  },
+  {
+   "name": "Jim Murphy",
+   "chamber": "house",
+   "district": "94",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=094"
+  },
+  {
+   "name": "Brad Christ",
+   "chamber": "house",
+   "district": "96",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=096"
+  },
+  {
+   "name": "David Casteel",
+   "chamber": "house",
+   "district": "97",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=097"
+  },
+  {
+   "name": "Jaclyn Zimmermann",
+   "chamber": "house",
+   "district": "98",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=098"
+  },
+  {
+   "name": "Philip Oehlerking",
+   "chamber": "house",
+   "district": "100",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=100"
+  },
+  {
+   "name": "Ben Keathley",
+   "chamber": "house",
+   "district": "101",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=101"
+  },
+  {
+   "name": "Richard West",
+   "chamber": "house",
+   "district": "102",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=102"
+  },
+  {
+   "name": "Dave Hinman",
+   "chamber": "house",
+   "district": "103",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?\\district=103"
+  },
+  {
+   "name": "Terri Violet",
+   "chamber": "house",
+   "district": "104",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=104"
+  },
+  {
+   "name": "Colin Wellenkamp",
+   "chamber": "house",
+   "district": "105",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=105"
+  },
+  {
+   "name": "Travis Wilson",
+   "chamber": "house",
+   "district": "106",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=106"
+  },
+  {
+   "name": "Mark Matthiesen",
+   "chamber": "house",
+   "district": "107",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=107"
+  },
+  {
+   "name": "Mike Costlow",
+   "chamber": "house",
+   "district": "108",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=108"
+  },
+  {
+   "name": "John Simmons",
+   "chamber": "house",
+   "district": "109",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=109"
+  },
+  {
+   "name": "Cecelie Williams",
+   "chamber": "house",
+   "district": "111",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=111"
+  },
+  {
+   "name": "Renee Reuter",
+   "chamber": "house",
+   "district": "112",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=112"
+  },
+  {
+   "name": "Phil Amato",
+   "chamber": "house",
+   "district": "113",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=113"
+  },
+  {
+   "name": "Bill Lucas",
+   "chamber": "house",
+   "district": "115",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?&district=115"
+  },
+  {
+   "name": "Dale Wright",
+   "chamber": "house",
+   "district": "116",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=116"
+  },
+  {
+   "name": "Becky Laubinger",
+   "chamber": "house",
+   "district": "117",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?&district=117"
+  },
+  {
+   "name": "Mike McGirl",
+   "chamber": "house",
+   "district": "118",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=118"
+  },
+  {
+   "name": "Brad Banderman",
+   "chamber": "house",
+   "district": "119",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=119"
+  },
+  {
+   "name": "John Hewkin",
+   "chamber": "house",
+   "district": "120",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=120"
+  },
+  {
+   "name": "Bill Hardwick",
+   "chamber": "house",
+   "district": "121",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=121"
+  },
+  {
+   "name": "Tara Peters",
+   "chamber": "house",
+   "district": "122",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=122"
+  },
+  {
+   "name": "Jeff Vernetti",
+   "chamber": "house",
+   "district": "123",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/memberdetails.aspx?district=123"
+  },
+  {
+   "name": "Don Mayhew",
+   "chamber": "house",
+   "district": "124",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=124"
+  },
+  {
+   "name": "Dane Diehl",
+   "chamber": "house",
+   "district": "125",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=125"
+  },
+  {
+   "name": "Jim Kalberloh",
+   "chamber": "house",
+   "district": "126",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=126"
+  },
+  {
+   "name": "Ann Kelley",
+   "chamber": "house",
+   "district": "127",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/memberdetails.aspx?district=127"
+  },
+  {
+   "name": "Chris Warwick",
+   "chamber": "house",
+   "district": "128",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/memberdetails.aspx?district=128"
+  },
+  {
+   "name": "John Black",
+   "chamber": "house",
+   "district": "129",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=129"
+  },
+  {
+   "name": "Bishop Davidson",
+   "chamber": "house",
+   "district": "130",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=130"
+  },
+  {
+   "name": "Bill Owen",
+   "chamber": "house",
+   "district": "131",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=131"
+  },
+  {
+   "name": "Jeremy Dean",
+   "chamber": "house",
+   "district": "132",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=132"
+  },
+  {
+   "name": "Melanie Stinnett",
+   "chamber": "house",
+   "district": "133",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=133"
+  },
+  {
+   "name": "Alex Riley",
+   "chamber": "house",
+   "district": "134",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=134"
+  },
+  {
+   "name": "Betsy Fogle",
+   "chamber": "house",
+   "district": "135",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/memberdetails.aspx?district=135"
+  },
+  {
+   "name": "Stephanie Hein",
+   "chamber": "house",
+   "district": "136",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=136"
+  },
+  {
+   "name": "Darin Chappell",
+   "chamber": "house",
+   "district": "137",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=137"
+  },
+  {
+   "name": "Burt Whaley",
+   "chamber": "house",
+   "district": "138",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=138"
+  },
+  {
+   "name": "Bob Titus",
+   "chamber": "house",
+   "district": "139",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=139"
+  },
+  {
+   "name": "Jamie Ray Gragg",
+   "chamber": "house",
+   "district": "140",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=140"
+  },
+  {
+   "name": "Melissa Schmidt",
+   "chamber": "house",
+   "district": "141",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=141"
+  },
+  {
+   "name": "Jeff Knight",
+   "chamber": "house",
+   "district": "142",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=142"
+  },
+  {
+   "name": "Bennie Cook",
+   "chamber": "house",
+   "district": "143",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=143"
+  },
+  {
+   "name": "Tony Harbison",
+   "chamber": "house",
+   "district": "144",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?&district=144"
+  },
+  {
+   "name": "Bryant Wolfin",
+   "chamber": "house",
+   "district": "145",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=145"
+  },
+  {
+   "name": "Barry Hovis",
+   "chamber": "house",
+   "district": "146",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=146"
+  },
+  {
+   "name": "John Voss",
+   "chamber": "house",
+   "district": "147",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=147"
+  },
+  {
+   "name": "David Dolan",
+   "chamber": "house",
+   "district": "148",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=148"
+  },
+  {
+   "name": "Cameron Parker",
+   "chamber": "house",
+   "district": "150",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=150"
+  },
+  {
+   "name": "Steve Jordan",
+   "chamber": "house",
+   "district": "151",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?&district=151"
+  },
+  {
+   "name": "Hardy Billington",
+   "chamber": "house",
+   "district": "152",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=152"
+  },
+  {
+   "name": "Keith Elliott",
+   "chamber": "house",
+   "district": "153",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=153"
+  },
+  {
+   "name": "Lisa Durnell",
+   "chamber": "house",
+   "district": "154",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?&district=154"
+  },
+  {
+   "name": "Matthew Overcast",
+   "chamber": "house",
+   "district": "155",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=155"
+  },
+  {
+   "name": "Brian Seitz",
+   "chamber": "house",
+   "district": "156",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=156"
+  },
+  {
+   "name": "Mitch Boggs",
+   "chamber": "house",
+   "district": "157",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=157"
+  },
+  {
+   "name": "Scott Cupps",
+   "chamber": "house",
+   "district": "158",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=158"
+  },
+  {
+   "name": "Lane Roberts",
+   "chamber": "house",
+   "district": "161",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=161"
+  },
+  {
+   "name": "Bob Bromley",
+   "chamber": "house",
+   "district": "162",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=162"
+  },
+  {
+   "name": "Cathy Loy",
+   "chamber": "house",
+   "district": "163",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=163"
+  },
+  {
+   "name": "Doug Beck",
+   "chamber": "senate",
+   "district": "1",
+   "district_id": null,
+   "official_page": "https://www.house.mo.gov/MemberDetails.aspx?district=92"
+  },
+  {
+   "name": "Nick Schroer",
+   "chamber": "senate",
+   "district": "2",
+   "district_id": null,
+   "official_page": "https://www.senate.mo.gov/Senators/Member?id=276"
+  },
+  {
+   "name": "Mike Henderson",
+   "chamber": "senate",
+   "district": "3",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=117"
+  },
+  {
+   "name": "Karla May",
+   "chamber": "senate",
+   "district": "4",
+   "district_id": null,
+   "official_page": "https://www.senate.mo.gov/Senators/Member?id=18"
+  },
+  {
+   "name": "Steve Roberts",
+   "chamber": "senate",
+   "district": "5",
+   "district_id": null,
+   "official_page": "https://www.senate.mo.gov/Senators/Member?id=26"
+  },
+  {
+   "name": "Mike Bernskoetter",
+   "chamber": "senate",
+   "district": "6",
+   "district_id": null,
+   "official_page": "https://www.senate.mo.gov/Senators/Member?id=4"
+  },
+  {
+   "name": "Patty Lewis",
+   "chamber": "senate",
+   "district": "7",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=025"
+  },
+  {
+   "name": "Mike Cierpiot",
+   "chamber": "senate",
+   "district": "8",
+   "district_id": null,
+   "official_page": "https://www.senate.mo.gov/Senators/Member?id=8"
+  },
+  {
+   "name": "Barbara Washington",
+   "chamber": "senate",
+   "district": "9",
+   "district_id": null,
+   "official_page": "https://www.house.mo.gov/MemberDetails.aspx?district=23"
+  },
+  {
+   "name": "Joe Nicola",
+   "chamber": "senate",
+   "district": "11",
+   "district_id": null,
+   "official_page": "https://www.senate.mo.gov/Senators/Member?id=6370"
+  },
+  {
+   "name": "Rusty Black",
+   "chamber": "senate",
+   "district": "12",
+   "district_id": null,
+   "official_page": "https://www.senate.mo.gov/Senators/Member?id=270"
+  },
+  {
+   "name": "Angela Mosley",
+   "chamber": "senate",
+   "district": "13",
+   "district_id": null,
+   "official_page": "https://www.senate.mo.gov/Senators/Member?id=20"
+  },
+  {
+   "name": "Brian Williams",
+   "chamber": "senate",
+   "district": "14",
+   "district_id": null,
+   "official_page": "https://www.senate.mo.gov/Senators/Member?id=34"
+  },
+  {
+   "name": "David Gregory",
+   "chamber": "senate",
+   "district": "15",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?year=2021&code=R&district=096"
+  },
+  {
+   "name": "Justin Brown",
+   "chamber": "senate",
+   "district": "16",
+   "district_id": null,
+   "official_page": "https://www.senate.mo.gov/Senators/Member?id=6"
+  },
+  {
+   "name": "Maggie Nurrenbern",
+   "chamber": "senate",
+   "district": "17",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=015"
+  },
+  {
+   "name": "Cindy O'Laughlin",
+   "chamber": "senate",
+   "district": "18",
+   "district_id": null,
+   "official_page": "https://www.senate.mo.gov/Senators/Member?id=21"
+  },
+  {
+   "name": "Stephen Webber",
+   "chamber": "senate",
+   "district": "19",
+   "district_id": null,
+   "official_page": "https://www.senate.mo.gov/Senators/Member?id=6373"
+  },
+  {
+   "name": "Curtis Trent",
+   "chamber": "senate",
+   "district": "20",
+   "district_id": null,
+   "official_page": "https://www.senate.mo.gov/Senators/Member/20"
+  },
+  {
+   "name": "Kurtis Gregory",
+   "chamber": "senate",
+   "district": "21",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?year=2021&code=R&district=051"
+  },
+  {
+   "name": "Mary Elizabeth Coleman",
+   "chamber": "senate",
+   "district": "22",
+   "district_id": null,
+   "official_page": "https://www.senate.mo.gov/Senators/Member?id=272"
+  },
+  {
+   "name": "Adam Schnelting",
+   "chamber": "senate",
+   "district": "23",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=069"
+  },
+  {
+   "name": "Tracy McCreery",
+   "chamber": "senate",
+   "district": "24",
+   "district_id": null,
+   "official_page": "https://www.senate.mo.gov/Senators/Member?id=277"
+  },
+  {
+   "name": "Jason Bean",
+   "chamber": "senate",
+   "district": "25",
+   "district_id": null,
+   "official_page": "https://www.senate.mo.gov/Senators/Member?id=2"
+  },
+  {
+   "name": "Ben Brown",
+   "chamber": "senate",
+   "district": "26",
+   "district_id": null,
+   "official_page": "https://www.senate.mo.gov/Senators/Member?id=271"
+  },
+  {
+   "name": "Jamie Burger",
+   "chamber": "senate",
+   "district": "27",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/MemberDetails.aspx?district=148"
+  },
+  {
+   "name": "Sandy Crawford",
+   "chamber": "senate",
+   "district": "28",
+   "district_id": null,
+   "official_page": "https://www.senate.mo.gov/Senators/Member?id=9"
+  },
+  {
+   "name": "Mike Moon",
+   "chamber": "senate",
+   "district": "29",
+   "district_id": null,
+   "official_page": "https://www.house.mo.gov/MemberDetails.aspx?district=157"
+  },
+  {
+   "name": "Lincoln Hough",
+   "chamber": "senate",
+   "district": "30",
+   "district_id": null,
+   "official_page": "https://www.senate.mo.gov/Senators/Member?id=15"
+  },
+  {
+   "name": "Rick Brattin",
+   "chamber": "senate",
+   "district": "31",
+   "district_id": null,
+   "official_page": "https://www.house.mo.gov/MemberDetails.aspx?district=55"
+  },
+  {
+   "name": "Jill Carter",
+   "chamber": "senate",
+   "district": "32",
+   "district_id": null,
+   "official_page": "https://www.senate.mo.gov/Senators/Member?id=273"
+  },
+  {
+   "name": "Brad Hudson",
+   "chamber": "senate",
+   "district": "33",
+   "district_id": null,
+   "official_page": "https://house.mo.gov/memberdetails.aspx?district=138"
+  },
+  {
+   "name": "Tony Luetkemeyer",
+   "chamber": "senate",
+   "district": "34",
+   "district_id": null,
+   "official_page": "https://www.senate.mo.gov/Senators/Member?id=17"
+  }
+ ]
+}

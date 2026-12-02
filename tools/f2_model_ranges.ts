@@ -60,6 +60,9 @@ type ErrRow = { class: "rural" | "suburban" | "urban"; error: number };
 const validation = JSON.parse(readFileSync("validation/eligible_lots_validation.json", "utf8"));
 const byClass = (e: ErrRow[]) => ({ rural: e.filter((x) => x.class === "rural").map((x) => x.error), suburban: e.filter((x) => x.class === "suburban").map((x) => x.error), urban: e.filter((x) => x.class === "urban").map((x) => x.error) });
 const truth = new Set(truthRows.map((t) => t.geoid));
+// D-446: the truth-row refusal runs before any data table is read, so it holds (and its test runs) on a checkout without
+// data/processed; the same check stays in the loop below.
+if (!DEV) for (const geoid of Object.values(sets).flat()) if (truth.has(geoid)) throw new Error(`f2 model ranges: ${geoid} has a truth row; an evidence county must not`);
 const special = param(elig, "eligible_special_case_factor").distribution as { type: "uniform"; min: number; max: number };
 const rc = [...validation.lot_room.coefficients, 0, 0].slice(0, 3) as [number, number, number];
 // No parcel input and no state pooling: pooling moves lot counts only, and room draws come first from the same stream.

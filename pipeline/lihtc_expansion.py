@@ -441,9 +441,12 @@ def main(argv: list[str] | None = None) -> int:
     print(f"check: {chk.get('result')} (observed {chk['observed_homes3_2018_2019']}, estimated {chk.get('estimated_with_increase')}, without {chk.get('estimated_without_increase')})")
     if a.check_only:
         return 0
-    ppi_ratio = load_ppi(Path(a.ppi))
+    from pipeline.withdrawn_inputs import withdrawn_tables
+    ppi_withdrawn = "ppi_residential_inputs_annual" in withdrawn_tables()  # D-444: refused source, ratio 1 (assumed)
+    ppi_ratio = 1.0 if ppi_withdrawn else load_ppi(Path(a.ppi))
     line = build_line(recs, pops, pop2025, ppi_ratio)
-    sources["bls_ppi"] = {"file": str(Path(a.ppi).relative_to(ROOT)) if Path(a.ppi).is_relative_to(ROOT) else a.ppi, "series": "ppi_res_inputs_multifamily", "years": [FIT_LINE[-1], 2025]}
+    sources["bls_ppi"] = ({"withdrawn": "D-444: the BLS API source is refused by the access gate; 2025 cost ratio 1 (assumed), validation/d444/input_withdrawals.json"} if ppi_withdrawn
+                          else {"file": str(Path(a.ppi).relative_to(ROOT)) if Path(a.ppi).is_relative_to(ROOT) else a.ppi, "series": "ppi_res_inputs_multifamily", "years": [FIT_LINE[-1], 2025]})
     OUT.write_text(json.dumps({"experiment": "E-116", "decision": "D-149", "label": "federal LIHTC expansion (current law from 2026)",
                                "retrieved": date.today().isoformat(), "sources": sources,
                                "method": "Added 9% credits (0.12/1.12 of each state's 2026 per-capita or small-state amount) ÷ ceiling credits per new-construction 9% home (HUD LIHTC database, allocation years 2011-2016 (complete through placed-in-service 2019), partially pooled by state, carried to 2025 by the multifamily input-price index, grown after at the fitted rate), placed in service by the database's allocation-to-placed-in-service lags; plus a judgment-ranged 4% bond-test component (recent bond-financed new-construction homes × triangular(0, 0.15, 0.5)). Gross of crowd-out.",

@@ -1,0 +1,388 @@
+{
+ "schema_version": 1,
+ "state": "DE",
+ "state_name": "Delaware",
+ "checked_utc": "2026-12-01T06:24:32Z",
+ "check_date": "2026-12-01",
+ "verdict": "read",
+ "session": {
+  "name": "153rd General Assembly",
+  "ends": null,
+  "basis": "LegiScan's status codes decide enactment, vetoes and failure."
+ },
+ "rule": {
+  "file": "bills/watch/housing_rule.yaml",
+  "sha256": "5041b5d0243071190d4dd0675b1e457c1b109d53849ed3ae199e1c73a7bd2682",
+  "relevance_sha256": "ca00db3b5186bcca546832228ba95e9776b8a08eec8cd457dc466c05a8fc84d6"
+ },
+ "access": {
+  "channel": "LegiScan API",
+  "reads": [
+   {
+    "url": "https://api.legiscan.com/?op=getMasterList&state=DE",
+    "accessed_utc": "2026-12-01T06:24:33Z",
+    "verdict": "read",
+    "bytes": 662124,
+    "sha256": "c2e2448f110b05d95acce7b5bf82ce7a4be4e922120a8309c768c8516e09248a"
+   }
+  ],
+  "session": "153rd General Assembly",
+  "earlier_channels": {
+   "recorded_refusal": "legis.delaware.gov answers its robots rules with an HTML page, unreadable under the guard (checked 2026-11-29)",
+   "reads": [],
+   "open_states": {
+    "channel": "Open States API v3",
+    "reads": [
+     {
+      "url": "https://v3.openstates.org/jurisdictions/ocd-jurisdiction/country:us/state:de/government?include=legislative_sessions",
+      "accessed_utc": "2026-12-01T06:24:32Z",
+      "verdict": "refused or error",
+      "reason": "HTTPError: HTTP Error 429: Too Many Requests"
+     }
+    ]
+   }
+  },
+  "source": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)"
+ },
+ "bills_in_record": 833,
+ "bills": [
+  {
+   "id": "hb30",
+   "number": "HB 30",
+   "title": "An Act To Amend Chapter 299, Volume 84 Of The Laws Of Delaware Relating To The&#13;&#10;affordable Housing Production Task Force.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "Signed by Governor",
+   "last_action_date": "2025-02-27",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/DE/bill/HB30/2025",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "hb39",
+   "number": "HB 39",
+   "title": "An Act To Amend Title 25 Of The Delaware Code Relating To Maintenance And Time Computation In Manufactured Home Communities.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Assigned to Housing & Land Use Committee in Senate",
+   "last_action_date": "2025-04-15",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/DE/bill/HB39/2025",
+   "text_url": null,
+   "matched": [
+    "title: manufactured (?:housing|homes?)"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "hb57",
+   "number": "HB 57",
+   "title": "An Act To Amend Titles 6 And 11 Of The Delaware Code Relating To Home Construction Contracts.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Tabled in Committee",
+   "last_action_date": "2025-04-15",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/DE/bill/HB57/2025",
+   "text_url": null,
+   "matched": [
+    "title: homes? (?:builders?|building|construction)"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "hb127",
+   "number": "HB 127",
+   "title": "An Act To Amend Title 24 Of The Delaware Code Relating To The Manufactured Home Installation Board.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "Signed by Governor",
+   "last_action_date": "2025-06-24",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/DE/bill/HB127/2025",
+   "text_url": null,
+   "matched": [
+    "title: manufactured (?:housing|homes?)"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "hb193",
+   "number": "HB 193",
+   "title": "An Act To Amend Title 25 Of The Delaware Code Relating To The Delaware Manufactured Home Relocation Trust Fund.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "Signed by Governor",
+   "last_action_date": "2025-09-03",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/DE/bill/HB193/2025",
+   "text_url": null,
+   "matched": [
+    "title: manufactured (?:housing|homes?)"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "hb450",
+   "number": "HB 450",
+   "title": "An Act To Amend Title 9, Title 17, Title 22, And Title 29 Of The Delaware Code Relating To Land Use.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "Signed by Governor",
+   "last_action_date": "2026-07-13",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/DE/bill/HB450/2025",
+   "text_url": null,
+   "matched": [
+    "title: land use"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "hb451",
+   "number": "HB 451",
+   "title": "An Act To Amend Title 6 Of The Delaware Code Relating To Fair Housing And Disparate Impact Liability.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Reported Out of Committee (Housing & Land Use) in Senate with 1 Favorable, 2 On Its Merits, 2 Unfavorable",
+   "last_action_date": "2026-06-24",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/DE/bill/HB451/2025",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "hb460",
+   "number": "HB 460",
+   "title": "An Act To Amend Title 9 Of The Delaware Code Relating To Building Permit Information.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "Signed by Governor",
+   "last_action_date": "2026-07-23",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/DE/bill/HB460/2025",
+   "text_url": null,
+   "matched": [
+    "title: building permits?"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "sb23",
+   "number": "SB 23",
+   "title": "An Act To Amend Title 9, Title 22, And Title 29 Of The Delaware Code Relating To Housing Supply And Housing Affordability.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "Signed by Governor",
+   "last_action_date": "2026-07-13",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/DE/bill/SB23/2025",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "sb56",
+   "number": "SB 56",
+   "title": "An Act To Amend Title 25 Of The Delaware Code Relating To Manufactured Home Title Transfers.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "Signed by Governor",
+   "last_action_date": "2025-09-03",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/DE/bill/SB56/2025",
+   "text_url": null,
+   "matched": [
+    "title: manufactured (?:housing|homes?)"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "sb87",
+   "number": "SB 87",
+   "title": "An Act To Amend Title 25 Of The Delaware Code Relating To Housing.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Reported Out of Committee (Housing & Land Use) in Senate with 5 Favorable",
+   "last_action_date": "2025-05-07",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/DE/bill/SB87/2025",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "sb144",
+   "number": "SB 144",
+   "title": "An Act To Amend Title 25 Of The Delaware Code Relating To The Delaware Manufactured Home Relocation Trust Fund.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "Signed by Governor",
+   "last_action_date": "2025-09-03",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/DE/bill/SB144/2025",
+   "text_url": null,
+   "matched": [
+    "title: manufactured (?:housing|homes?)"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "sb149",
+   "number": "SB 149",
+   "title": "An Act To Amend Title 9 And Title 14 Of The Delaware Code Relating To Payments In Lieu Of Taxes For Low-income Housing Tax Credit Properties.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Reported Out of Committee (Housing & Land Use) in Senate with 3 Favorable, 3 On Its Merits",
+   "last_action_date": "2025-05-21",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/DE/bill/SB149/2025",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "sb150",
+   "number": "SB 150",
+   "title": "An Act To Amend Title 31 Of The Delaware Code Relating To An Affordable Rental Housing Program Within The Housing Development Fund.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "Signed by Governor",
+   "last_action_date": "2025-09-03",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/DE/bill/SB150/2025",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "sb176",
+   "number": "SB 176",
+   "title": "An Act To Amend Title 9 Of The Delaware Code Relating To Building Permit Fees.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "Signed by Governor",
+   "last_action_date": "2025-09-03",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/DE/bill/SB176/2025",
+   "text_url": null,
+   "matched": [
+    "title: building permits?"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  }
+ ],
+ "encoded_checks": [],
+ "summary": "15 housing bills in Delaware's current record under the written rule; 5 with no final action recorded (5 not reviewed by Glassbox); 15 new or changed since the last check.",
+ "last_read": "2026-12-01T06:24:32Z",
+ "description_check": {
+  "listed_with_description": 15,
+  "listed_title_only": 15
+ },
+ "source": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)"
+}

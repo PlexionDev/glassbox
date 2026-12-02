@@ -1,0 +1,434 @@
+{
+ "schema_version": 1,
+ "what": "Bill and member channels by state (pipeline/law/state_channels.py, D-442)",
+ "surveyed": "2026-11-29",
+ "states": {
+  "AL": {
+   "name": "Alabama",
+   "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
+   "bills_channel": null,
+   "status": "refused",
+   "reason": "robots rules unreadable: https://alison.legislature.state.al.us/robots.txt answers with an HTML page, so no path may be assumed allowed and nothing is downloaded",
+   "reason_checked": "checked 2026-10-18",
+   "terms_recorded": false
+  },
+  "AK": {
+   "name": "Alaska",
+   "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
+   "bills_channel": null,
+   "status": "refused",
+   "reason": "www.akleg.gov: robots disallow ClaudeBot, Claude-Web and anthropic-ai for every path, so the guard's AI-agent rule refuses it (checked 2026-11-29)",
+   "terms_recorded": false
+  },
+  "AZ": {
+   "name": "Arizona",
+   "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
+   "bills_channel": null,
+   "status": "refused",
+   "reason": "www.azleg.gov asks Crawl-delay 120 s (the guard honours at most 60 s) and apps.azleg.gov disallows every path",
+   "terms_recorded": false
+  },
+  "AR": {
+   "name": "Arkansas",
+   "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
+   "bills_channel": null,
+   "status": "refused",
+   "reason": "www.arkleg.state.ar.us: robots disallow ChatGPT agents, so the guard's AI-agent rule refuses every bill path (checked 2026-11-29)",
+   "terms_recorded": false
+  },
+  "CA": {
+   "name": "California",
+   "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
+   "bills_channel": null,
+   "status": "refused",
+   "reason": "downloads.leginfo.legislature.ca.gov has no terms page and leginfo.legislature.ca.gov refuses its robots file (HTTP 403): terms not established",
+   "terms_recorded": false
+  },
+  "CO": {
+   "name": "Colorado",
+   "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
+   "bills_channel": null,
+   "status": "not established",
+   "reason": "leg.colorado.gov: the 2026 session's bills are all final and no 2027 list is published yet; no adapter yet",
+   "terms_recorded": true
+  },
+  "CT": {
+   "name": "Connecticut",
+   "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
+   "bills_channel": null,
+   "status": "refused",
+   "reason": "TLS certificate not verifiable: www.cga.ct.gov does not present a chain that verifies against the system trust store (unable to get local issuer certificate); TLS verification is never disabled",
+   "reason_checked": "checked 2026-10-18",
+   "terms_recorded": false
+  },
+  "DE": {
+   "name": "Delaware",
+   "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
+   "bills_channel": null,
+   "status": "refused",
+   "reason": "legis.delaware.gov answers its robots rules with an HTML page, unreadable under the guard (checked 2026-11-29)",
+   "terms_recorded": false
+  },
+  "DC": {
+   "name": "District of Columbia",
+   "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
+   "bills_channel": null,
+   "status": "refused",
+   "reason": "robots bar AI crawlers by name (ClaudeBot, GPTBot, CCBot, Google-Extended, Bytespider) and signal ai-train=no; this corpus is gathered by an AI-directed pipeline, so the D.C. Code is not downloaded",
+   "reason_checked": "pipeline/law/sources.json#dc_council (reviewed 2026-10-18)",
+   "terms_recorded": false
+  },
+  "FL": {
+   "name": "Florida",
+   "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
+   "bills_channel": "flsenate.gov bill list for the 2027 session (one Retry-After of up to 300 s honoured, then 10 s between reads)",
+   "status": "built",
+   "terms_recorded": true
+  },
+  "GA": {
+   "name": "Georgia",
+   "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
+   "bills_channel": null,
+   "status": "refused",
+   "reason": "robots rules unreadable: https://www.legis.ga.gov/robots.txt answers with an HTML page; the Official Code of Georgia Annotated is published through a private vendor's site, which is not used",
+   "reason_checked": "checked 2026-10-18",
+   "terms_recorded": false
+  },
+  "HI": {
+   "name": "Hawaii",
+   "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
+   "bills_channel": "www.capitol.hawaii.gov reports of all House and Senate bills for the year, with each bill's status line",
+   "status": "built",
+   "terms_recorded": true
+  },
+  "ID": {
+   "name": "Idaho",
+   "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
+   "bills_channel": null,
+   "status": "refused",
+   "reason": "AI-agent rule: legislature.idaho.gov's robots.txt disallows '/' for AI crawlers by name ('User-agent: PerplexityBot' / 'Disallow: /'; 'User-agent: Applebot' / 'Disallow: /', which also governs Applebot-Extended); this corpus is gathered by an AI-directed pipeline, so the Idaho Code is not used",
+   "reason_checked": "pipeline/law/sources.json#id_leg robots_quote (read 2026-10-18 by pipeline.law.jurisdictions ai-check)",
+   "terms_recorded": false
+  },
+  "IL": {
+   "name": "Illinois",
+   "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
+   "bills_channel": null,
+   "status": "refused",
+   "reason": "TLS certificate not verifiable: www.ilga.gov does not present a chain that verifies against the system trust store (unable to get local issuer certificate); TLS verification is never disabled",
+   "reason_checked": "checked 2026-10-18",
+   "terms_recorded": false
+  },
+  "IN": {
+   "name": "Indiana",
+   "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
+   "bills_channel": null,
+   "status": "refused",
+   "reason": "iga.in.gov robots rules are an HTML page; its API needs a key",
+   "terms_recorded": false
+  },
+  "IA": {
+   "name": "Iowa",
+   "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
+   "bills_channel": "www.legis.iowa.gov all-bills list for the 91st General Assembly, then each listed bill's history",
+   "status": "built",
+   "terms_recorded": true
+  },
+  "KS": {
+   "name": "Kansas",
+   "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
+   "bills_channel": "kslegislature.gov read-only API",
+   "status": "built",
+   "terms_recorded": true
+  },
+  "KY": {
+   "name": "Kentucky",
+   "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
+   "bills_channel": "apps.legislature.ky.gov Legislative Record House and Senate bill lists with titles, then each listed bill's page",
+   "status": "built",
+   "terms_recorded": true
+  },
+  "LA": {
+   "name": "Louisiana",
+   "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
+   "bills_channel": "legis.la.gov instrument lists for the session (100 from a starting number), then each listed bill's history",
+   "status": "built",
+   "terms_recorded": true
+  },
+  "ME": {
+   "name": "Maine",
+   "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
+   "bills_channel": null,
+   "status": "refused",
+   "reason": "legislature.maine.gov: the bill status system (LawMakerWeb) is disallowed by robots for the project User-Agent (checked 2026-11-29)",
+   "terms_recorded": false
+  },
+  "MD": {
+   "name": "Maryland",
+   "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
+   "host": "mgaleg.maryland.gov",
+   "robots": "refused: RobotsUnavailable: https://mgaleg.maryland.gov/robots.txt: robots unavailable (URLError); try again later",
+   "robots_checked": "2026-11-29",
+   "terms": {
+    "url": "none",
+    "checked": "2026-10-18",
+    "summary": "No terms-of-use page found among the home page's terms, disclaimer, legal and policy links (checked 2026-10-18; pages that were only privacy, accessibility or workplace policies do not govern reuse). Official statute text, a public record; quoted with citation."
+   },
+   "terms_recorded": true,
+   "bills_channel": null,
+   "status": "refused",
+   "reason": "refused: RobotsUnavailable: https://mgaleg.maryland.gov/robots.txt: robots unavailable (URLError); try again later"
+  },
+  "MA": {
+   "name": "Massachusetts",
+   "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
+   "bills_channel": "malegislature.gov Public API (document list, then each listed bill's record and history)",
+   "status": "built",
+   "terms_recorded": true
+  },
+  "MI": {
+   "name": "Michigan",
+   "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
+   "bills_channel": "legislature.mi.gov Bill Summary report (one .xlsx for the session), under its Automated Data Collection Policy",
+   "status": "built",
+   "terms_recorded": true
+  },
+  "MN": {
+   "name": "Minnesota",
+   "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
+   "bills_channel": null,
+   "status": "not established",
+   "reason": "www.revisor.mn.gov's bill list names bills only by number and its status search is disallowed by robots; titles need every bill page read; no adapter yet",
+   "terms_recorded": true
+  },
+  "MS": {
+   "name": "Mississippi",
+   "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
+   "bills_channel": null,
+   "status": "refused",
+   "reason": "TLS certificate not verifiable: www.legislature.ms.gov does not present a chain that verifies (unable to get local issuer certificate); its code is published through a private vendor's site, which is not used",
+   "reason_checked": "checked 2026-10-18",
+   "terms_recorded": false
+  },
+  "MO": {
+   "name": "Missouri",
+   "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
+   "bills_channel": null,
+   "status": "refused",
+   "reason": "robots rules unreadable: https://revisor.mo.gov/robots.txt redirects to an HTML page (/main/Home.aspx), so nothing is downloaded",
+   "reason_checked": "checked 2026-10-18",
+   "terms_recorded": false
+  },
+  "MT": {
+   "name": "Montana",
+   "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
+   "host": "mca.legmt.gov",
+   "robots": "robots read",
+   "robots_checked": "2026-11-29",
+   "terms": {
+    "url": "https://mt.gov/discover/disclaimer",
+    "checked": "2026-10-18",
+    "summary": "Disclaimer of endorsement and correctness (\"All critical information should be independently verified\"). No clause restricts automated access or reuse. Session-law chapter files on archive.legmt.gov were not found for 2023 (HTTP 404), so the codified sections are used."
+   },
+   "terms_recorded": true,
+   "bills_channel": null,
+   "status": "allowed, no adapter yet"
+  },
+  "NE": {
+   "name": "Nebraska",
+   "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
+   "bills_channel": null,
+   "status": "not established",
+   "reason": "nebraskalegislature.gov publishes bill lists only through search forms that return one bill or one introduction day at a time; no list of all bills found (checked 2026-11-29); asked first every run, Open States as a labelled gap fill",
+   "terms_recorded": false
+  },
+  "NV": {
+   "name": "Nevada",
+   "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
+   "bills_channel": "www.leg.state.nv.us NELIS bill list for the 84th (2027) Session, then each listed bill's overview (history)",
+   "status": "built",
+   "terms_recorded": true
+  },
+  "NH": {
+   "name": "New Hampshire",
+   "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
+   "bills_channel": "gc.nh.gov dynamic data files",
+   "status": "built",
+   "terms_recorded": true
+  },
+  "NJ": {
+   "name": "New Jersey",
+   "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
+   "bills_channel": null,
+   "status": "refused",
+   "reason": "robots rules unreadable: https://lis.njleg.state.nj.us/robots.txt answers with a redirect (HTTP 302) to another host (njleg.state.nj.us), which is not followed, so the statutes gateway is not used",
+   "reason_checked": "checked 2026-10-18",
+   "terms_recorded": false
+  },
+  "NM": {
+   "name": "New Mexico",
+   "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
+   "bills_channel": null,
+   "status": "not established",
+   "terms_recorded": false,
+   "reason": "www.nmlegis.gov did not answer (RobotsUnavailable); not a refusal, asked again each survey; Open States fills the gap meanwhile",
+   "robots_checked": "2026-11-29"
+  },
+  "NY": {
+   "name": "New York",
+   "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
+   "bills_channel": null,
+   "status": "refused",
+   "reason": "access refused: the official laws pages on www.nysenate.gov answer HTTP 403 to the project, and public.leginfo.state.ny.us did not answer; an account-keyed API is not used",
+   "reason_checked": "checked 2026-10-18",
+   "terms_recorded": false
+  },
+  "NC": {
+   "name": "North Carolina",
+   "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
+   "bills_channel": "ncleg.gov all-bills-by-last-action feed (listed on its Web Services page)",
+   "status": "built",
+   "terms_recorded": true
+  },
+  "ND": {
+   "name": "North Dakota",
+   "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
+   "bills_channel": null,
+   "status": "not established",
+   "reason": "ndlegis.gov's 69th Assembly bill index redirects to an http address, which the guard refuses (https only), and the 70th (2027) index is not published yet (HTTP 404, checked 2026-11-29); asked first every run, Open States as a labelled gap fill",
+   "terms_recorded": false
+  },
+  "OH": {
+   "name": "Ohio",
+   "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
+   "bills_channel": null,
+   "status": "refused",
+   "reason": "www.legislature.ohio.gov: the guard cannot verify its certificate (tried again 2026-11-27, still 'unable to get local issuer certificate'), so robots and terms were not read",
+   "terms_recorded": false
+  },
+  "OK": {
+   "name": "Oklahoma",
+   "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
+   "bills_channel": null,
+   "status": "refused",
+   "reason": "www.oklegislature.gov certificate not verifiable by the guard; no terms basis recorded",
+   "terms_recorded": false
+  },
+  "OR": {
+   "name": "Oregon",
+   "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
+   "bills_channel": "api.oregonlegislature.gov OData service (Measures, then each listed bill's history actions)",
+   "status": "built",
+   "terms_recorded": true
+  },
+  "PA": {
+   "name": "Pennsylvania",
+   "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
+   "bills_channel": "palegis.us Bill History data (ZIP of XML) and printed texts",
+   "status": "built",
+   "terms_recorded": true
+  },
+  "RI": {
+   "name": "Rhode Island",
+   "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
+   "bills_channel": null,
+   "status": "refused",
+   "reason": "status.rilegislature.gov, the bill status host, disallows the project User-Agent in its robots rules (checked 2026-11-29)",
+   "terms_recorded": false
+  },
+  "SC": {
+   "name": "South Carolina",
+   "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
+   "bills_channel": null,
+   "status": "refused",
+   "reason": "terms unclear for this use: scstatehouse.gov's disclaimer says the information is \"intended for personal, not commercial, uses\"; a public open-source project is neither plainly personal nor commercial, so the conservative default applies and the South Carolina Code is not used until the reading is settled",
+   "reason_checked": "https://www.scstatehouse.gov/disclaimer.php (reviewed 2026-10-18); pipeline/law/sources.json#sc_leg",
+   "terms_recorded": false
+  },
+  "SD": {
+   "name": "South Dakota",
+   "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
+   "bills_channel": "sdlegislature.gov API (the session marked current, its bill list, then each listed bill's action log)",
+   "status": "built",
+   "terms_recorded": true
+  },
+  "TN": {
+   "name": "Tennessee",
+   "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
+   "bills_channel": null,
+   "status": "refused",
+   "reason": "robots disallow: https://www.capitol.tn.gov/robots.txt ends with 'User-agent: *' / 'Disallow: /'; the Tennessee Code is published through a private vendor's site, which is not used",
+   "reason_checked": "checked 2026-10-18",
+   "terms_recorded": false
+  },
+  "TX": {
+   "name": "Texas",
+   "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
+   "bills_channel": null,
+   "status": "refused",
+   "reason": "ftp.legis.state.tx.us gives no https answer the guard accepts",
+   "terms_recorded": false
+  },
+  "UT": {
+   "name": "Utah",
+   "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
+   "bills_channel": null,
+   "status": "not established",
+   "reason": "le.utah.gov terms reviewed through the guard and recorded (2026-11-29, bills/watch/terms_reviews.json); the 2027 General Session list has no bills yet and the bill status pages read did not carry the session's own actions in their HTML, so no adapter yet",
+   "terms_recorded": false
+  },
+  "VT": {
+   "name": "Vermont",
+   "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
+   "bills_channel": "legislature.vermont.gov all-bills lists by chamber (title and act number; detailed status disallowed by robots, not read)",
+   "status": "built",
+   "terms_recorded": true
+  },
+  "VA": {
+   "name": "Virginia",
+   "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
+   "bills_channel": null,
+   "status": "refused",
+   "reason": "lis.virginia.gov answers its robots rules with an HTML page, and its document store's robots file answers HTTP 400 (checked 2026-11-29)",
+   "terms_recorded": false
+  },
+  "WA": {
+   "name": "Washington",
+   "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
+   "bills_channel": null,
+   "status": "refused",
+   "reason": "app.leg.wa.gov and wslwebservices.leg.wa.gov, which hold bill status, disallow every path in their robots rules",
+   "terms_recorded": false
+  },
+  "WV": {
+   "name": "West Virginia",
+   "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
+   "host": "code.wvlegislature.gov",
+   "robots": "refused: RobotsUnavailable: https://code.wvlegislature.gov/robots.txt: robots unavailable (URLError); try again later",
+   "robots_checked": "2026-11-29",
+   "terms": {
+    "url": "none",
+    "checked": "2026-10-18",
+    "summary": "No terms-of-use page found among the home page's terms, disclaimer, legal and policy links (checked 2026-10-18; pages that were only privacy, accessibility or workplace policies do not govern reuse). Official statute text, a public record; quoted with citation."
+   },
+   "terms_recorded": true,
+   "bills_channel": null,
+   "status": "refused",
+   "reason": "refused: RobotsUnavailable: https://code.wvlegislature.gov/robots.txt: robots unavailable (URLError); try again later"
+  },
+  "WI": {
+   "name": "Wisconsin",
+   "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
+   "bills_channel": "docs.legis.wisconsin.gov Assembly and Senate bill lists, then each listed bill's history page",
+   "status": "built",
+   "terms_recorded": true
+  },
+  "WY": {
+   "name": "Wyoming",
+   "members_channel": "Open States people repository (CC0 1.0), bills/members.py",
+   "bills_channel": "web.wyoleg.gov bill information service for the year (titles, last action and date, chapter)",
+   "status": "built",
+   "terms_recorded": true
+  }
+ }
+}

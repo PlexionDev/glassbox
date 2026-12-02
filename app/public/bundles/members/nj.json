@@ -1,0 +1,849 @@
+{
+ "schema_version": 1,
+ "state": "NJ",
+ "as_of": "2026-11-26",
+ "source": "Open States people repository (CC0 1.0), github.com/openstates/people",
+ "fields": "name, chamber, district; our district id where a district bundle exists; the member's page on an official site",
+ "members": [
+  {
+   "name": "Antwan McClellan",
+   "chamber": "house",
+   "district": "1",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/425/assemblyman-mcclellan"
+  },
+  {
+   "name": "Erik Simonsen",
+   "chamber": "house",
+   "district": "1",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/426/assemblyman-simonsen"
+  },
+  {
+   "name": "Don Guardian",
+   "chamber": "house",
+   "district": "2",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/437/assemblyman-guardian"
+  },
+  {
+   "name": "Maureen Rowan",
+   "chamber": "house",
+   "district": "2",
+   "district_id": null,
+   "official_page": "https://njleg.state.nj.us/legislative-roster/501/assemblywoman-rowan"
+  },
+  {
+   "name": "Dave Bailey",
+   "chamber": "house",
+   "district": "3",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/459/assemblyman-bailey"
+  },
+  {
+   "name": "Heather Simmons",
+   "chamber": "house",
+   "district": "3",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/460/assemblywoman-simmons"
+  },
+  {
+   "name": "Cody Miller",
+   "chamber": "house",
+   "district": "4",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/463/assemblyman-miller"
+  },
+  {
+   "name": "Dan Hutchison",
+   "chamber": "house",
+   "district": "4",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/462/assemblyman-hutchison"
+  },
+  {
+   "name": "Bill Moen",
+   "chamber": "house",
+   "district": "5",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/420/assemblyman-moen"
+  },
+  {
+   "name": "Bill Spearman",
+   "chamber": "house",
+   "district": "5",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/415/assemblyman-spearman"
+  },
+  {
+   "name": "Lou Greenwald",
+   "chamber": "house",
+   "district": "6",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/155/assemblyman-greenwald"
+  },
+  {
+   "name": "Melinda Kane",
+   "chamber": "house",
+   "district": "6",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/497/assemblywoman-kane"
+  },
+  {
+   "name": "Balvir Singh",
+   "chamber": "house",
+   "district": "7",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/500/assemblyman-singh"
+  },
+  {
+   "name": "Carol Murphy",
+   "chamber": "house",
+   "district": "7",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/397/assemblywoman-murphy"
+  },
+  {
+   "name": "Andrea Katz",
+   "chamber": "house",
+   "district": "8",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/496/assemblywoman-katz"
+  },
+  {
+   "name": "Anthony Angelozzi",
+   "chamber": "house",
+   "district": "8",
+   "district_id": null,
+   "official_page": "https://njleg.state.nj.us/legislative-roster/502/assemblyman-angelozzi"
+  },
+  {
+   "name": "Brian Rumpf",
+   "chamber": "house",
+   "district": "9",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/228/assemblyman-rumpf"
+  },
+  {
+   "name": "Greg Myhre",
+   "chamber": "house",
+   "district": "9",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/466/assemblyman-myhre"
+  },
+  {
+   "name": "Greg McGuckin",
+   "chamber": "house",
+   "district": "10",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/341/assemblyman-mcguckin"
+  },
+  {
+   "name": "Paul Kanitra",
+   "chamber": "house",
+   "district": "10",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/467/assemblyman-kanitra"
+  },
+  {
+   "name": "Luanne Peterpaul",
+   "chamber": "house",
+   "district": "11",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/469/assemblywoman-peterpaul"
+  },
+  {
+   "name": "Margie Donlon",
+   "chamber": "house",
+   "district": "11",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/468/assemblywoman-donlon"
+  },
+  {
+   "name": "Alex Sauickie",
+   "chamber": "house",
+   "district": "12",
+   "district_id": null,
+   "official_page": "https://njleg.state.nj.us/legislative-roster/454/assemblyman-sauickie"
+  },
+  {
+   "name": "Rob Clifton",
+   "chamber": "house",
+   "district": "12",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/342/assemblyman-clifton"
+  },
+  {
+   "name": "Gerry Scharfenberger",
+   "chamber": "house",
+   "district": "13",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/422/assemblyman-scharfenberger"
+  },
+  {
+   "name": "Vicky Flynn",
+   "chamber": "house",
+   "district": "13",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/446/assemblywoman-flynn"
+  },
+  {
+   "name": "Tennille McCoy",
+   "chamber": "house",
+   "district": "14",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/471/assemblywoman-mccoy"
+  },
+  {
+   "name": "Wayne DeAngelo",
+   "chamber": "house",
+   "district": "14",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/279/assemblyman-deangelo"
+  },
+  {
+   "name": "Anthony Verrelli",
+   "chamber": "house",
+   "district": "15",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/416/assemblyman-verrelli"
+  },
+  {
+   "name": "Verlina Reynolds-Jackson",
+   "chamber": "house",
+   "district": "15",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/409/assemblywoman-reynolds-jackson"
+  },
+  {
+   "name": "Mitchelle Drulis",
+   "chamber": "house",
+   "district": "16",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/472/assemblywoman-drulis"
+  },
+  {
+   "name": "Roy Freiman",
+   "chamber": "house",
+   "district": "16",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/400/assemblyman-freiman"
+  },
+  {
+   "name": "Joe Danielsen",
+   "chamber": "house",
+   "district": "17",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/370/assemblyman-danielsen"
+  },
+  {
+   "name": "Kevin Egan",
+   "chamber": "house",
+   "district": "17",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/495/assemblyman-egan"
+  },
+  {
+   "name": "Robert Karabinchak",
+   "chamber": "house",
+   "district": "18",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/388/assemblyman-karabinchak"
+  },
+  {
+   "name": "Sterley Stanley",
+   "chamber": "house",
+   "district": "18",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/429/assemblyman-stanley"
+  },
+  {
+   "name": "Craig Coughlin",
+   "chamber": "house",
+   "district": "19",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/319/assemblyman-coughlin"
+  },
+  {
+   "name": "Yvonne Lopez",
+   "chamber": "house",
+   "district": "19",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/401/assemblywoman-lopez"
+  },
+  {
+   "name": "Annette Quijano",
+   "chamber": "house",
+   "district": "20",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/309/assemblywoman-quijano"
+  },
+  {
+   "name": "Ed Rodriguez",
+   "chamber": "house",
+   "district": "20",
+   "district_id": null,
+   "official_page": "https://njleg.state.nj.us/legislative-roster/503/assemblyman-rodriguez"
+  },
+  {
+   "name": "Andrew Macurdy",
+   "chamber": "house",
+   "district": "21",
+   "district_id": null,
+   "official_page": "https://njleg.state.nj.us/legislative-roster/505/assemblyman-macurdy"
+  },
+  {
+   "name": "Vinnie Kearney",
+   "chamber": "house",
+   "district": "21",
+   "district_id": null,
+   "official_page": "https://njleg.state.nj.us/legislative-roster/504/assemblyman-kearney"
+  },
+  {
+   "name": "Jim Kennedy",
+   "chamber": "house",
+   "district": "22",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/381/assemblyman-kennedy"
+  },
+  {
+   "name": "Linda Carter",
+   "chamber": "house",
+   "district": "22",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/414/assemblywoman-carter"
+  },
+  {
+   "name": "Erik Peterson",
+   "chamber": "house",
+   "district": "23",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/320/assemblyman-peterson"
+  },
+  {
+   "name": "John DiMaio",
+   "chamber": "house",
+   "district": "23",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/313/assemblyman-dimaio"
+  },
+  {
+   "name": "Dawn Fantasia",
+   "chamber": "house",
+   "district": "24",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/474/assemblywoman-fantasia"
+  },
+  {
+   "name": "Mike Inganamort",
+   "chamber": "house",
+   "district": "24",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/475/assemblyman-inganamort"
+  },
+  {
+   "name": "Aura Dunn",
+   "chamber": "house",
+   "district": "25",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/428/assemblywoman-dunn"
+  },
+  {
+   "name": "Marisa Sweeney",
+   "chamber": "house",
+   "district": "25",
+   "district_id": null,
+   "official_page": "https://njleg.state.nj.us/legislative-roster/506/assemblywoman-sweeney"
+  },
+  {
+   "name": "Brian Bergen",
+   "chamber": "house",
+   "district": "26",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/423/assemblyman-bergen"
+  },
+  {
+   "name": "Jay Webber",
+   "chamber": "house",
+   "district": "26",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/283/assemblyman-webber"
+  },
+  {
+   "name": "Alixon Collazos-Gill",
+   "chamber": "house",
+   "district": "27",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/480/assemblywoman-collazos-gill"
+  },
+  {
+   "name": "Rosy Bagolie",
+   "chamber": "house",
+   "district": "27",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/479/assemblywoman-bagolie"
+  },
+  {
+   "name": "Chigozie Onyema",
+   "chamber": "house",
+   "district": "28",
+   "district_id": null,
+   "official_page": "https://njleg.state.nj.us/legislative-roster/507/assemblyman-onyema"
+  },
+  {
+   "name": "Cleopatra Tucker",
+   "chamber": "house",
+   "district": "28",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/285/assemblywoman-tucker"
+  },
+  {
+   "name": "Eliana Pintor Marin",
+   "chamber": "house",
+   "district": "29",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/362/assemblywoman-pintor-marin"
+  },
+  {
+   "name": "Shanique Speight",
+   "chamber": "house",
+   "district": "29",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/403/assemblywoman-speight"
+  },
+  {
+   "name": "Avi Schnall",
+   "chamber": "house",
+   "district": "30",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/482/assemblyman-schnall"
+  },
+  {
+   "name": "Sean Kean",
+   "chamber": "house",
+   "district": "30",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/333/assemblyman-kean"
+  },
+  {
+   "name": "Jerry Walker",
+   "chamber": "house",
+   "district": "31",
+   "district_id": null,
+   "official_page": "https://njleg.state.nj.us/legislative-roster/508/assemblyman-walker"
+  },
+  {
+   "name": "Will Sampson",
+   "chamber": "house",
+   "district": "31",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/451/assemblyman-sampson"
+  },
+  {
+   "name": "Katie Brennan",
+   "chamber": "house",
+   "district": "32",
+   "district_id": null,
+   "official_page": "https://njleg.state.nj.us/legislative-roster/510/assemblywoman-brennan"
+  },
+  {
+   "name": "Ravi Bhalla",
+   "chamber": "house",
+   "district": "32",
+   "district_id": null,
+   "official_page": "https://njleg.state.nj.us/legislative-roster/509/assemblyman-bhalla"
+  },
+  {
+   "name": "Gabe Rodriguez",
+   "chamber": "house",
+   "district": "33",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/489/assemblyman-rodriguez"
+  },
+  {
+   "name": "Larry Wainstein",
+   "chamber": "house",
+   "district": "33",
+   "district_id": null,
+   "official_page": "https://njleg.state.nj.us/legislative-roster/511/assemblyman-wainstein"
+  },
+  {
+   "name": "Carmen Morales",
+   "chamber": "house",
+   "district": "34",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/491/assemblywoman-morales"
+  },
+  {
+   "name": "Mike Venezia",
+   "chamber": "house",
+   "district": "34",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/492/assemblyman-venezia"
+  },
+  {
+   "name": "Al Abdelaziz",
+   "chamber": "house",
+   "district": "35",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/498/assemblyman-abdelaziz"
+  },
+  {
+   "name": "Kenyatta Stewart",
+   "chamber": "house",
+   "district": "35",
+   "district_id": null,
+   "official_page": "https://njleg.state.nj.us/legislative-roster/512/assemblyman-stewart"
+  },
+  {
+   "name": "Clinton Calabrese",
+   "chamber": "house",
+   "district": "36",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/408/assemblyman-calabrese"
+  },
+  {
+   "name": "Gary Schaer",
+   "chamber": "house",
+   "district": "36",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/258/assemblyman-schaer"
+  },
+  {
+   "name": "Ellen Park",
+   "chamber": "house",
+   "district": "37",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/453/assemblywoman-park"
+  },
+  {
+   "name": "Shama Haider",
+   "chamber": "house",
+   "district": "37",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/452/assemblywoman-haider"
+  },
+  {
+   "name": "Chris Tully",
+   "chamber": "house",
+   "district": "38",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/412/assemblyman-tully"
+  },
+  {
+   "name": "Lisa Swain",
+   "chamber": "house",
+   "district": "38",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/413/assemblywoman-swain"
+  },
+  {
+   "name": "Bob Auth",
+   "chamber": "house",
+   "district": "39",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/366/assemblyman-auth"
+  },
+  {
+   "name": "John Azzariti",
+   "chamber": "house",
+   "district": "39",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/493/assemblyman-azzariti"
+  },
+  {
+   "name": "Al Barlas",
+   "chamber": "house",
+   "district": "40",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/494/assemblyman-barlas"
+  },
+  {
+   "name": "Chris DePhillips",
+   "chamber": "house",
+   "district": "40",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/404/assemblyman-dephillips"
+  },
+  {
+   "name": "Mike Testa",
+   "chamber": "senate",
+   "district": "1",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/424/senator-testa"
+  },
+  {
+   "name": "Vince Polistina",
+   "chamber": "senate",
+   "district": "2",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/432/senator-polistina"
+  },
+  {
+   "name": "John Burzichelli",
+   "chamber": "senate",
+   "district": "3",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/api/legislatorData/legislatorBio/458"
+  },
+  {
+   "name": "Paul Moriarty",
+   "chamber": "senate",
+   "district": "4",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/250/assemblyman-moriarty"
+  },
+  {
+   "name": "Nilsa Cruz-Perez",
+   "chamber": "senate",
+   "district": "5",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/371/senator-cruz-perez"
+  },
+  {
+   "name": "Jim Beach",
+   "chamber": "senate",
+   "district": "6",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/310/senator-beach"
+  },
+  {
+   "name": "Troy Singleton",
+   "chamber": "senate",
+   "district": "7",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/395/senator-singleton"
+  },
+  {
+   "name": "Latham Tiver",
+   "chamber": "senate",
+   "district": "8",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/464/senator-tiver"
+  },
+  {
+   "name": "Carmen Amato",
+   "chamber": "senate",
+   "district": "9",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/465/senator-amato"
+  },
+  {
+   "name": "Jim Holzapfel",
+   "chamber": "senate",
+   "district": "10",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/334/senator-holzapfel"
+  },
+  {
+   "name": "Vin Gopal",
+   "chamber": "senate",
+   "district": "11",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/405/senator-gopal"
+  },
+  {
+   "name": "Owen Henry",
+   "chamber": "senate",
+   "district": "12",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/470/senator-henry"
+  },
+  {
+   "name": "Declan O'Scanlon",
+   "chamber": "senate",
+   "district": "13",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/394/senator-o'scanlon"
+  },
+  {
+   "name": "Linda Greenstein",
+   "chamber": "senate",
+   "district": "14",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/329/senator-greenstein"
+  },
+  {
+   "name": "Shirley Turner",
+   "chamber": "senate",
+   "district": "15",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/47/senator-turner"
+  },
+  {
+   "name": "Andrew Zwicker",
+   "chamber": "senate",
+   "district": "16",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/436/senator-zwicker"
+  },
+  {
+   "name": "Bob Smith",
+   "chamber": "senate",
+   "district": "17",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/53/senator-smith"
+  },
+  {
+   "name": "Patrick Diegnan",
+   "chamber": "senate",
+   "district": "18",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/387/senator-diegnan"
+  },
+  {
+   "name": "Joe Vitale",
+   "chamber": "senate",
+   "district": "19",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/175/senator-vitale"
+  },
+  {
+   "name": "Joe Cryan",
+   "chamber": "senate",
+   "district": "20",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/406/senator-cryan"
+  },
+  {
+   "name": "Jon Bramnick",
+   "chamber": "senate",
+   "district": "21",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/433/senator-bramnick"
+  },
+  {
+   "name": "Nick Scutari",
+   "chamber": "senate",
+   "district": "22",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/237/senator-scutari"
+  },
+  {
+   "name": "Doug Steinhardt",
+   "chamber": "senate",
+   "district": "23",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/456/senator-steinhardt"
+  },
+  {
+   "name": "Parker Space",
+   "chamber": "senate",
+   "district": "24",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/358/assemblyman-space"
+  },
+  {
+   "name": "Tony Bucco",
+   "chamber": "senate",
+   "district": "25",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/419/senator-bucco"
+  },
+  {
+   "name": "Joe Pennacchio",
+   "chamber": "senate",
+   "district": "26",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/305/senator-pennacchio"
+  },
+  {
+   "name": "John McKeon",
+   "chamber": "senate",
+   "district": "27",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/207/assemblyman-mckeon"
+  },
+  {
+   "name": "Renee Burgess",
+   "chamber": "senate",
+   "district": "28",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/455/senator-burgess"
+  },
+  {
+   "name": "Teresa Ruiz",
+   "chamber": "senate",
+   "district": "29",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/287/senator-ruiz"
+  },
+  {
+   "name": "Bob Singer",
+   "chamber": "senate",
+   "district": "30",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/93/senator-singer"
+  },
+  {
+   "name": "Angela McKnight",
+   "chamber": "senate",
+   "district": "31",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/383/assemblywoman-mcknight"
+  },
+  {
+   "name": "Raj Mukherji",
+   "chamber": "senate",
+   "district": "32",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/364/assemblyman-mukherji"
+  },
+  {
+   "name": "Brian Stack",
+   "chamber": "senate",
+   "district": "33",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/306/senator-stack"
+  },
+  {
+   "name": "Britnee Timberlake",
+   "chamber": "senate",
+   "district": "34",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/407/assemblywoman-timberlake"
+  },
+  {
+   "name": "Benjie Wimberly",
+   "chamber": "senate",
+   "district": "35",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/347/assemblyman-wimberly"
+  },
+  {
+   "name": "Paul Sarlo",
+   "chamber": "senate",
+   "district": "36",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/223/senator-sarlo"
+  },
+  {
+   "name": "Gordon Johnson",
+   "chamber": "senate",
+   "district": "37",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/434/senator-johnson"
+  },
+  {
+   "name": "Joe Lagana",
+   "chamber": "senate",
+   "district": "38",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/411/senator-lagana"
+  },
+  {
+   "name": "Holly Schepisi",
+   "chamber": "senate",
+   "district": "39",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/430/senator-schepisi"
+  },
+  {
+   "name": "Kristin Corrado",
+   "chamber": "senate",
+   "district": "40",
+   "district_id": null,
+   "official_page": "https://www.njleg.state.nj.us/legislative-roster/392/senator-corrado"
+  }
+ ]
+}

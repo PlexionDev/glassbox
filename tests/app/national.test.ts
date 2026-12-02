@@ -73,7 +73,7 @@ test("the page: plain SVG (no WebGL), keyboard and tap readings, a table with ev
   for (const k of ['role="option"', "aria-selected", "tabIndex", "onKeyDown", "ArrowRight", "Home", "End", "onClick", "<table", "<caption>", 'scope="col"', 'scope="row"', "data-path", "data-run", "r.path", "r.pointer", "r.runId", "nat-legend", 'aria-live="polite"'])
     assert.ok(c.includes(k), `NationalMap.tsx: ${k}`);
   assert.ok(readFileSync(join(APP, "src", "entries", "national.tsx"), "utf8").includes("<Shell>"), "the freeze footer and navigation come from Shell");
-  assert.match(readFileSync(join(APP, "src", "components", "Shell.tsx"), "utf8"), /\["national\/", "National map"\]/);
+  assert.match(readFileSync(join(APP, "src", "components", "siteLinks.ts"), "utf8"), /\["national\/", "National map"\]/); // D-436: the menu list moved out of Shell.tsx
   assert.match(readFileSync(join(APP, "vite.config.ts"), "utf8"), /national: resolve\(root, "national\/index\.html"\)/);
   assert.doesNotMatch(readFileSync(join(APP, "vite.config.ts"), "utf8"), /hero-prototype\/index\.html/, "the 3D motion study stays out of the build");
   assert.match(readFileSync(join(ROOT, "tools", "f5_live_check.ts"), "utf8"), /"\/national\/"/, "the live check opens the page");

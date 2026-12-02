@@ -355,8 +355,11 @@ def _run_all_checks() -> dict[str, list]:
         if (tod - base.eligible_lots_series(c)).max() > TOL:
             v["B3 TOD Unlocked lots above the lot base"].append(c)
     tod_share = base.tod()
-    if round(sum(tod_share["county_homes"].values())) != 865140 or abs(sum(tod_share["tract_homes"][t] * x for t, x in tod_share["share"].items()) - sum(tod_share["county_homes"].values())) > 1e-6:
-        v["B1 station-area homes differ from the run's (865,140)"].append("total")
+    # D-447: the published Pennsylvania run's own station-area homes (865,140 before the NTD rail stops; 845,896 after)
+    run_homes = next(x for x in json.loads((ROOT / "docs/generated/runs/pa.json").read_text())["scenarios"]
+                     if x["scenario"] == "tod_benchmark")["station_area_homes"]
+    if round(sum(tod_share["county_homes"].values())) != run_homes or abs(sum(tod_share["tract_homes"][t] * x for t, x in tod_share["share"].items()) - sum(tod_share["county_homes"].values())) > 1e-6:
+        v["B1 station-area homes differ from the run's"].append("total")
     for c, x in tod_share["county_homes"].items():
         mine = sum(tod_share["tract_homes"][t] * sh for t, sh in tod_share["share"].items() if t.startswith(c))
         if abs(mine - x) > 1e-6:
@@ -547,7 +550,7 @@ def test_adu_width_does_not_move_county_medians():
 
 @needs_inputs
 def test_benchmark_funnels_middle_and_tod(checks):
-    """B1 station-area homes equal the run's (865,140, county by county); B2 missing-middle Unlocked lots = the lot base
+    """B1 station-area homes equal the run's (its station_area_homes, 845,896 since D-447; county by county); B2 missing-middle Unlocked lots = the lot base
     x the single-family-only share in every draw; B3 TOD Unlocked lots never above the lot base, and 0 with the label
     outside every station area; B4 missing-middle Likely built <= Fits added homes in every county draw; and U2, F1 for
     both (collected with the bills)."""

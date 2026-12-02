@@ -1,0 +1,1357 @@
+{
+ "what": "Daily bill run log (bills/daily.py, D-442)",
+ "date": "2026-12-01",
+ "started_utc": "2026-12-01T05:04:07+00:00",
+ "finished_utc": "2026-12-01T06:25:29+00:00",
+ "checkout": "permit-f6watch",
+ "states": [
+  {
+   "state": "pa",
+   "verdict": "read",
+   "channel": "official",
+   "reason": null,
+   "bills": 93,
+   "open": 0,
+   "reads": 1,
+   "failed_reads": 0,
+   "rule_change": {
+    "before": 93,
+    "after": 93,
+    "terms": [
+     "security deposits?",
+     "rent stabilization"
+    ]
+   }
+  },
+  {
+   "state": "nh",
+   "verdict": "read",
+   "channel": "official",
+   "reason": null,
+   "bills": 83,
+   "open": 0,
+   "reads": 6,
+   "failed_reads": 0,
+   "rule_change": {
+    "before": 83,
+    "after": 83,
+    "terms": [
+     "security deposits?",
+     "rent stabilization"
+    ]
+   }
+  },
+  {
+   "state": "in",
+   "verdict": "read",
+   "channel": "Open States API v3 (openstates.org, a third party that gathers the records from the state's own site)",
+   "reason": null,
+   "bills": 0,
+   "open": 0,
+   "reads": 2,
+   "failed_reads": 1,
+   "rule_change": {
+    "before": 0,
+    "after": 0,
+    "terms": [
+     "security deposits?",
+     "rent stabilization"
+    ]
+   }
+  },
+  {
+   "state": "ks",
+   "verdict": "read",
+   "channel": "official",
+   "reason": null,
+   "bills": 21,
+   "open": 0,
+   "reads": 9,
+   "failed_reads": 0,
+   "rule_change": {
+    "before": 21,
+    "after": 21,
+    "terms": [
+     "security deposits?",
+     "rent stabilization"
+    ]
+   }
+  },
+  {
+   "state": "ok",
+   "verdict": "read",
+   "channel": "Open States API v3 (openstates.org, a third party that gathers the records from the state's own site)",
+   "reason": null,
+   "bills": 0,
+   "open": 0,
+   "reads": 2,
+   "failed_reads": 1,
+   "rule_change": {
+    "before": 0,
+    "after": 0,
+    "terms": [
+     "security deposits?",
+     "rent stabilization"
+    ]
+   }
+  },
+  {
+   "state": "fl",
+   "verdict": "read",
+   "channel": "Open States API v3 (openstates.org, a third party that gathers the records from the state's own site)",
+   "reason": null,
+   "bills": 0,
+   "open": 0,
+   "reads": 2,
+   "failed_reads": 0,
+   "rule_change": {
+    "before": 0,
+    "after": 0,
+    "terms": [
+     "security deposits?",
+     "rent stabilization"
+    ]
+   }
+  },
+  {
+   "state": "oh",
+   "verdict": "read",
+   "channel": "Open States API v3 (openstates.org, a third party that gathers the records from the state's own site)",
+   "reason": null,
+   "bills": 15,
+   "open": 15,
+   "reads": 2,
+   "failed_reads": 1,
+   "rule_change": {
+    "before": 15,
+    "after": 15,
+    "terms": [
+     "security deposits?",
+     "rent stabilization"
+    ]
+   }
+  },
+  {
+   "state": "mi",
+   "verdict": "read",
+   "channel": "official",
+   "reason": null,
+   "bills": 122,
+   "open": 105,
+   "reads": 1,
+   "failed_reads": 0,
+   "rule_change": {
+    "before": 122,
+    "after": 122,
+    "terms": [
+     "security deposits?",
+     "rent stabilization"
+    ]
+   }
+  },
+  {
+   "state": "nc",
+   "verdict": "read",
+   "channel": "official",
+   "reason": null,
+   "bills": 43,
+   "open": 43,
+   "reads": 1,
+   "failed_reads": 0,
+   "rule_change": {
+    "before": 43,
+    "after": 43,
+    "terms": [
+     "security deposits?",
+     "rent stabilization"
+    ]
+   }
+  },
+  {
+   "state": "az",
+   "verdict": "read",
+   "channel": "Open States API v3 (openstates.org, a third party that gathers the records from the state's own site)",
+   "reason": null,
+   "bills": 0,
+   "open": 0,
+   "reads": 2,
+   "failed_reads": 1,
+   "rule_change": {
+    "before": 0,
+    "after": 0,
+    "terms": [
+     "security deposits?",
+     "rent stabilization"
+    ]
+   }
+  },
+  {
+   "state": "wa",
+   "verdict": "read",
+   "channel": "Open States API v3 (openstates.org, a third party that gathers the records from the state's own site)",
+   "reason": null,
+   "bills": 0,
+   "open": 0,
+   "reads": 2,
+   "failed_reads": 1,
+   "rule_change": {
+    "before": 0,
+    "after": 0,
+    "terms": [
+     "security deposits?",
+     "rent stabilization"
+    ]
+   }
+  },
+  {
+   "state": "ma",
+   "verdict": "read",
+   "channel": "official",
+   "reason": null,
+   "bills": 265,
+   "open": 255,
+   "reads": 1,
+   "failed_reads": 0,
+   "rule_change": {
+    "before": 265,
+    "after": 265,
+    "terms": [
+     "security deposits?",
+     "rent stabilization"
+    ]
+   }
+  },
+  {
+   "state": "mn",
+   "verdict": "checked by hand",
+   "channel": null,
+   "reason": "the 2025-2026 session has adjourned and no 2027 list is published yet; the Revisor's bill list names bills only by number, and its status search is disallowed by robots",
+   "bills": 0,
+   "open": 0,
+   "reads": 0,
+   "failed_reads": 0
+  },
+  {
+   "state": "co",
+   "verdict": "checked by hand",
+   "channel": null,
+   "reason": "the 2026 session's bills are all final and no list of 2027 bills is published yet; no adapter yet",
+   "bills": 0,
+   "open": 0,
+   "reads": 0,
+   "failed_reads": 0
+  },
+  {
+   "state": "wi",
+   "verdict": "read",
+   "channel": "official",
+   "reason": null,
+   "bills": 57,
+   "open": 3,
+   "reads": 2,
+   "failed_reads": 0,
+   "rule_change": {
+    "before": 57,
+    "after": 57,
+    "terms": [
+     "security deposits?",
+     "rent stabilization"
+    ]
+   }
+  },
+  {
+   "state": "ca",
+   "verdict": "read",
+   "channel": "Open States API v3 (openstates.org, a third party that gathers the records from the state's own site)",
+   "reason": null,
+   "bills": 0,
+   "open": 0,
+   "reads": 2,
+   "failed_reads": 1,
+   "rule_change": {
+    "before": 0,
+    "after": 0,
+    "terms": [
+     "security deposits?",
+     "rent stabilization"
+    ]
+   }
+  },
+  {
+   "state": "tx",
+   "verdict": "read",
+   "channel": "Open States API v3 (openstates.org, a third party that gathers the records from the state's own site)",
+   "reason": null,
+   "bills": 35,
+   "open": 35,
+   "reads": 2,
+   "failed_reads": 1,
+   "rule_change": {
+    "before": 35,
+    "after": 35,
+    "terms": [
+     "security deposits?",
+     "rent stabilization"
+    ]
+   }
+  },
+  {
+   "state": "ny",
+   "verdict": "read",
+   "channel": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)",
+   "reason": null,
+   "bills": 0,
+   "open": 0,
+   "reads": 1,
+   "failed_reads": 0,
+   "rule_change": {
+    "before": 0,
+    "after": 0,
+    "terms": [
+     "security deposits?",
+     "rent stabilization"
+    ]
+   },
+   "description_check": {
+    "listed_with_description": 0,
+    "listed_title_only": 0
+   }
+  },
+  {
+   "state": "il",
+   "verdict": "read",
+   "channel": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)",
+   "reason": null,
+   "bills": 49,
+   "open": 46,
+   "reads": 1,
+   "failed_reads": 0,
+   "rule_change": {
+    "before": 49,
+    "after": 49,
+    "terms": [
+     "security deposits?",
+     "rent stabilization"
+    ]
+   },
+   "description_check": {
+    "listed_with_description": 241,
+    "listed_title_only": 49
+   }
+  },
+  {
+   "state": "ga",
+   "verdict": "read",
+   "channel": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)",
+   "reason": null,
+   "bills": 36,
+   "open": 32,
+   "reads": 1,
+   "failed_reads": 0,
+   "rule_change": {
+    "before": 36,
+    "after": 36,
+    "terms": [
+     "security deposits?",
+     "rent stabilization"
+    ]
+   },
+   "description_check": {
+    "listed_with_description": 50,
+    "listed_title_only": 36
+   }
+  },
+  {
+   "state": "nj",
+   "verdict": "read",
+   "channel": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)",
+   "reason": null,
+   "bills": 0,
+   "open": 0,
+   "reads": 1,
+   "failed_reads": 0,
+   "rule_change": {
+    "before": 0,
+    "after": 0,
+    "terms": [
+     "security deposits?",
+     "rent stabilization"
+    ]
+   },
+   "description_check": {
+    "listed_with_description": 0,
+    "listed_title_only": 0
+   }
+  },
+  {
+   "state": "tn",
+   "verdict": "read",
+   "channel": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)",
+   "reason": null,
+   "bills": 0,
+   "open": 0,
+   "reads": 1,
+   "failed_reads": 0,
+   "rule_change": {
+    "before": 0,
+    "after": 0,
+    "terms": [
+     "security deposits?",
+     "rent stabilization"
+    ]
+   },
+   "description_check": {
+    "listed_with_description": 0,
+    "listed_title_only": 0
+   }
+  },
+  {
+   "state": "md",
+   "verdict": "read",
+   "channel": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)",
+   "reason": null,
+   "bills": 67,
+   "open": 45,
+   "reads": 1,
+   "failed_reads": 0,
+   "rule_change": {
+    "before": 67,
+    "after": 67,
+    "terms": [
+     "security deposits?",
+     "rent stabilization"
+    ]
+   },
+   "description_check": {
+    "listed_with_description": 113,
+    "listed_title_only": 67
+   }
+  },
+  {
+   "state": "mo",
+   "verdict": "read",
+   "channel": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)",
+   "reason": null,
+   "bills": 24,
+   "open": 24,
+   "reads": 1,
+   "failed_reads": 0,
+   "rule_change": {
+    "before": 24,
+    "after": 24,
+    "terms": [
+     "security deposits?",
+     "rent stabilization"
+    ]
+   },
+   "description_check": {
+    "listed_with_description": 24,
+    "listed_title_only": 24
+   }
+  },
+  {
+   "state": "sc",
+   "verdict": "read",
+   "channel": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)",
+   "reason": null,
+   "bills": 0,
+   "open": 0,
+   "reads": 1,
+   "failed_reads": 0,
+   "rule_change": {
+    "before": 0,
+    "after": 0,
+    "terms": [
+     "security deposits?",
+     "rent stabilization"
+    ]
+   },
+   "description_check": {
+    "listed_with_description": 0,
+    "listed_title_only": 0
+   }
+  },
+  {
+   "state": "al",
+   "verdict": "read",
+   "channel": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)",
+   "reason": null,
+   "bills": 15,
+   "open": 10,
+   "reads": 1,
+   "failed_reads": 0,
+   "rule_change": {
+    "before": 15,
+    "after": 15,
+    "terms": [
+     "security deposits?",
+     "rent stabilization"
+    ]
+   },
+   "description_check": {
+    "listed_with_description": 15,
+    "listed_title_only": 15
+   }
+  },
+  {
+   "state": "ct",
+   "verdict": "read",
+   "channel": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)",
+   "reason": null,
+   "bills": 30,
+   "open": 24,
+   "reads": 1,
+   "failed_reads": 0,
+   "rule_change": {
+    "before": 30,
+    "after": 30,
+    "terms": [
+     "security deposits?",
+     "rent stabilization"
+    ]
+   },
+   "description_check": {
+    "listed_with_description": 46,
+    "listed_title_only": 30
+   }
+  },
+  {
+   "state": "ms",
+   "verdict": "read",
+   "channel": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)",
+   "reason": null,
+   "bills": 28,
+   "open": 0,
+   "reads": 1,
+   "failed_reads": 0,
+   "rule_change": {
+    "before": 28,
+    "after": 28,
+    "terms": [
+     "security deposits?",
+     "rent stabilization"
+    ]
+   },
+   "description_check": {
+    "listed_with_description": 37,
+    "listed_title_only": 28
+   }
+  },
+  {
+   "state": "id",
+   "verdict": "read",
+   "channel": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)",
+   "reason": null,
+   "bills": 0,
+   "open": 0,
+   "reads": 1,
+   "failed_reads": 0,
+   "rule_change": {
+    "before": 0,
+    "after": 0,
+    "terms": [
+     "security deposits?",
+     "rent stabilization"
+    ]
+   },
+   "description_check": {
+    "listed_with_description": 0,
+    "listed_title_only": 0
+   }
+  },
+  {
+   "state": "wv",
+   "verdict": "read",
+   "channel": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)",
+   "reason": null,
+   "bills": 22,
+   "open": 21,
+   "reads": 1,
+   "failed_reads": 0,
+   "rule_change": {
+    "before": 22,
+    "after": 22,
+    "terms": [
+     "security deposits?",
+     "rent stabilization"
+    ]
+   },
+   "description_check": {
+    "listed_with_description": 27,
+    "listed_title_only": 22
+   }
+  },
+  {
+   "state": "dc",
+   "verdict": "read",
+   "channel": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)",
+   "reason": null,
+   "bills": 0,
+   "open": 0,
+   "reads": 1,
+   "failed_reads": 0,
+   "rule_change": {
+    "before": 0,
+    "after": 0,
+    "terms": [
+     "security deposits?",
+     "rent stabilization"
+    ]
+   },
+   "description_check": {
+    "listed_with_description": 0,
+    "listed_title_only": 0
+   }
+  },
+  {
+   "state": "or",
+   "verdict": "read",
+   "channel": "official",
+   "reason": null,
+   "bills": 16,
+   "open": 0,
+   "reads": 1,
+   "failed_reads": 0,
+   "rule_change": {
+    "before": 16,
+    "after": 16,
+    "terms": [
+     "security deposits?",
+     "rent stabilization"
+    ]
+   }
+  },
+  {
+   "state": "ar",
+   "verdict": "read",
+   "channel": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)",
+   "reason": null,
+   "bills": 0,
+   "open": 0,
+   "reads": 1,
+   "failed_reads": 0,
+   "description_check": {
+    "listed_with_description": 0,
+    "listed_title_only": 0
+   }
+  },
+  {
+   "state": "nm",
+   "verdict": "read",
+   "channel": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)",
+   "reason": null,
+   "bills": 11,
+   "open": 10,
+   "reads": 1,
+   "failed_reads": 0,
+   "description_check": {
+    "listed_with_description": 11,
+    "listed_title_only": 11
+   }
+  },
+  {
+   "state": "va",
+   "verdict": "read",
+   "channel": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)",
+   "reason": null,
+   "bills": 24,
+   "open": 24,
+   "reads": 1,
+   "failed_reads": 0,
+   "description_check": {
+    "listed_with_description": 33,
+    "listed_title_only": 24
+   }
+  },
+  {
+   "state": "ia",
+   "verdict": "read",
+   "channel": "official",
+   "reason": null,
+   "bills": 48,
+   "open": 42,
+   "reads": 1,
+   "failed_reads": 0,
+   "rule_change": {
+    "before": 48,
+    "after": 48,
+    "terms": [
+     "security deposits?",
+     "rent stabilization"
+    ]
+   }
+  },
+  {
+   "state": "nv",
+   "verdict": "read",
+   "channel": "official",
+   "reason": null,
+   "bills": 4,
+   "open": 4,
+   "reads": 1,
+   "failed_reads": 0,
+   "rule_change": {
+    "before": 4,
+    "after": 4,
+    "terms": [
+     "security deposits?",
+     "rent stabilization"
+    ]
+   }
+  },
+  {
+   "state": "la",
+   "verdict": "read",
+   "channel": "official",
+   "reason": null,
+   "bills": 22,
+   "open": 0,
+   "reads": 19,
+   "failed_reads": 0,
+   "rule_change": {
+    "before": 24,
+    "after": 22,
+    "terms": [
+     "security deposits?",
+     "rent stabilization"
+    ]
+   }
+  },
+  {
+   "state": "ky",
+   "verdict": "read",
+   "channel": "official",
+   "reason": null,
+   "bills": 26,
+   "open": 0,
+   "reads": 2,
+   "failed_reads": 0,
+   "rule_change": {
+    "before": 26,
+    "after": 26,
+    "terms": [
+     "security deposits?",
+     "rent stabilization"
+    ]
+   }
+  },
+  {
+   "state": "sd",
+   "verdict": "read",
+   "channel": "official",
+   "reason": null,
+   "bills": 15,
+   "open": 0,
+   "reads": 2,
+   "failed_reads": 0,
+   "rule_change": {
+    "before": 15,
+    "after": 15,
+    "terms": [
+     "security deposits?",
+     "rent stabilization"
+    ]
+   }
+  },
+  {
+   "state": "hi",
+   "verdict": "read",
+   "channel": "official",
+   "reason": null,
+   "bills": 296,
+   "open": 0,
+   "reads": 2,
+   "failed_reads": 0,
+   "rule_change": {
+    "before": 296,
+    "after": 296,
+    "terms": [
+     "security deposits?",
+     "rent stabilization"
+    ]
+   }
+  },
+  {
+   "state": "ak",
+   "verdict": "read",
+   "channel": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)",
+   "reason": null,
+   "bills": 8,
+   "open": 5,
+   "reads": 1,
+   "failed_reads": 0,
+   "description_check": {
+    "listed_with_description": 11,
+    "listed_title_only": 8
+   }
+  },
+  {
+   "state": "de",
+   "verdict": "read",
+   "channel": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)",
+   "reason": null,
+   "bills": 15,
+   "open": 5,
+   "reads": 1,
+   "failed_reads": 0,
+   "description_check": {
+    "listed_with_description": 15,
+    "listed_title_only": 15
+   }
+  },
+  {
+   "state": "ri",
+   "verdict": "read",
+   "channel": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)",
+   "reason": null,
+   "bills": 0,
+   "open": 0,
+   "reads": 1,
+   "failed_reads": 0,
+   "description_check": {
+    "listed_with_description": 0,
+    "listed_title_only": 0
+   }
+  },
+  {
+   "state": "vt",
+   "verdict": "read",
+   "channel": "official",
+   "reason": null,
+   "bills": 40,
+   "open": 0,
+   "reads": 2,
+   "failed_reads": 0,
+   "rule_change": {
+    "before": 40,
+    "after": 40,
+    "terms": [
+     "security deposits?",
+     "rent stabilization"
+    ]
+   }
+  },
+  {
+   "state": "wy",
+   "verdict": "read",
+   "channel": "official",
+   "reason": null,
+   "bills": 10,
+   "open": 0,
+   "reads": 1,
+   "failed_reads": 0,
+   "rule_change": {
+    "before": 10,
+    "after": 10,
+    "terms": [
+     "security deposits?",
+     "rent stabilization"
+    ]
+   }
+  },
+  {
+   "state": "me",
+   "verdict": "read",
+   "channel": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)",
+   "reason": null,
+   "bills": 0,
+   "open": 0,
+   "reads": 1,
+   "failed_reads": 0,
+   "description_check": {
+    "listed_with_description": 0,
+    "listed_title_only": 0
+   }
+  },
+  {
+   "state": "ne",
+   "verdict": "read",
+   "channel": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)",
+   "reason": null,
+   "bills": 0,
+   "open": 0,
+   "reads": 1,
+   "failed_reads": 0,
+   "description_check": {
+    "listed_with_description": 0,
+    "listed_title_only": 0
+   }
+  },
+  {
+   "state": "nd",
+   "verdict": "read",
+   "channel": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)",
+   "reason": null,
+   "bills": 8,
+   "open": 6,
+   "reads": 1,
+   "failed_reads": 0,
+   "description_check": {
+    "listed_with_description": 8,
+    "listed_title_only": 8
+   }
+  }
+ ],
+ "steps": [
+  {
+   "step": "map watched bills",
+   "ok": true,
+   "detail": "n: AK 0, AL 0, AR 0, AZ 0, CA 0, CO 0, CT 0, DC 0, DE 0, FL 0, GA 0, HI 0, IA 0, ID 0, IL 0, IN 0, KS 0, KY 0, LA 0, MA 252, MD 0, ME 0, MI 105, MN 0, MO 0, MS 0, NC 43, ND 0, NE 0, NH 0, NJ 0, NM 0, NV 0, NY 0, OH 0, OK 0, OR 0, PA 0, RI 0, SC 0, SD 0, TN 0, TX 0, VA 0, VT 0, WA 0, WI 3, WV 0, WY 0"
+  }
+ ],
+ "legiscan_counter": {
+  "month": "2026-12",
+  "queries": 31,
+  "stop_at": 9000,
+  "monthly_limit": 10000
+ },
+ "table": [
+  {
+   "place": "Alaska",
+   "channel": "LegiScan backup (third party)",
+   "housing_bills": 8,
+   "new_since_last_run": 8,
+   "no_final_action": 5,
+   "still_open": "own site refused or has no list: www.akleg.gov: robots disallow ClaudeBot, Claude-Web and anthropic-ai for every path, so the guard's AI-agent rule refuses it (checked 2026-; Open States paging continues on later runs"
+  },
+  {
+   "place": "Alabama",
+   "channel": "LegiScan backup (third party)",
+   "housing_bills": 15,
+   "new_since_last_run": 0,
+   "no_final_action": 10,
+   "still_open": "own site refused or has no list: robots rules unreadable: https://alison.legislature.state.al.us/robots.txt answers with an HTML page, so no path may be assumed allowed and ; Open States paging continues on later runs"
+  },
+  {
+   "place": "Arkansas",
+   "channel": "LegiScan backup (third party)",
+   "housing_bills": 0,
+   "new_since_last_run": 0,
+   "no_final_action": 0,
+   "still_open": "own site refused or has no list: www.arkleg.state.ar.us: robots disallow ChatGPT agents, so the guard's AI-agent rule refuses every bill path (checked 2026-11-29); Open States paging continues on later runs"
+  },
+  {
+   "place": "Arizona",
+   "channel": "Open States (third party)",
+   "housing_bills": 0,
+   "new_since_last_run": 0,
+   "no_final_action": 0,
+   "still_open": "own site refused or has no list: www.azleg.gov asks Crawl-delay 120 s (the guard honours at most 60 s) and apps.azleg.gov disallows every path; 1 read(s) failed this run (logged)"
+  },
+  {
+   "place": "California",
+   "channel": "Open States (third party)",
+   "housing_bills": 0,
+   "new_since_last_run": 0,
+   "no_final_action": 0,
+   "still_open": "own site refused or has no list: downloads.leginfo.legislature.ca.gov has no terms page and leginfo.legislature.ca.gov refuses its robots file (HTTP 403): terms not establis; 1 read(s) failed this run (logged)"
+  },
+  {
+   "place": "Colorado",
+   "channel": "not established",
+   "housing_bills": null,
+   "no_final_action": null,
+   "still_open": "the 2026 session's bills are all final and no list of 2027 bills is published yet; no adapter yet"
+  },
+  {
+   "place": "Connecticut",
+   "channel": "LegiScan backup (third party)",
+   "housing_bills": 30,
+   "new_since_last_run": 1,
+   "no_final_action": 24,
+   "still_open": "own site refused or has no list: TLS certificate not verifiable: www.cga.ct.gov does not present a chain that verifies against the system trust store (unable to get local is; Open States paging continues on later runs"
+  },
+  {
+   "place": "District of Columbia",
+   "channel": "LegiScan backup (third party)",
+   "housing_bills": 0,
+   "new_since_last_run": 0,
+   "no_final_action": 0,
+   "still_open": "own site refused or has no list: robots bar AI crawlers by name (ClaudeBot, GPTBot, CCBot, Google-Extended, Bytespider) and signal ai-train=no; this corpus is gathered by an; Open States paging continues on later runs"
+  },
+  {
+   "place": "Delaware",
+   "channel": "LegiScan backup (third party)",
+   "housing_bills": 15,
+   "new_since_last_run": 15,
+   "no_final_action": 5,
+   "still_open": "own site refused or has no list: legis.delaware.gov answers its robots rules with an HTML page, unreadable under the guard (checked 2026-11-29); Open States paging continues on later runs"
+  },
+  {
+   "place": "Florida",
+   "channel": "Open States (third party)",
+   "housing_bills": 0,
+   "new_since_last_run": 0,
+   "no_final_action": 0,
+   "still_open": "own site refused or has no list: see the channel log"
+  },
+  {
+   "place": "Georgia",
+   "channel": "LegiScan backup (third party)",
+   "housing_bills": 36,
+   "new_since_last_run": 1,
+   "no_final_action": 32,
+   "still_open": "own site refused or has no list: robots rules unreadable: https://www.legis.ga.gov/robots.txt answers with an HTML page; the Official Code of Georgia Annotated is published ; Open States paging continues on later runs"
+  },
+  {
+   "place": "Hawaii",
+   "channel": "own site",
+   "housing_bills": 296,
+   "new_since_last_run": 0,
+   "no_final_action": 0,
+   "still_open": "nothing"
+  },
+  {
+   "place": "Iowa",
+   "channel": "own site",
+   "housing_bills": 48,
+   "new_since_last_run": 0,
+   "no_final_action": 42,
+   "still_open": "nothing"
+  },
+  {
+   "place": "Idaho",
+   "channel": "LegiScan backup (third party)",
+   "housing_bills": 0,
+   "new_since_last_run": 0,
+   "no_final_action": 0,
+   "still_open": "own site refused or has no list: AI-agent rule: legislature.idaho.gov's robots.txt disallows '/' for AI crawlers by name ('User-agent: PerplexityBot' / 'Disallow: /'; 'User-; Open States paging continues on later runs"
+  },
+  {
+   "place": "Illinois",
+   "channel": "LegiScan backup (third party)",
+   "housing_bills": 49,
+   "new_since_last_run": 11,
+   "no_final_action": 46,
+   "still_open": "own site refused or has no list: TLS certificate not verifiable: www.ilga.gov does not present a chain that verifies against the system trust store (unable to get local issu; Open States paging continues on later runs"
+  },
+  {
+   "place": "Indiana",
+   "channel": "Open States (third party)",
+   "housing_bills": 0,
+   "new_since_last_run": 0,
+   "no_final_action": 0,
+   "still_open": "own site refused or has no list: iga.in.gov robots rules are an HTML page; its API needs a key; 1 read(s) failed this run (logged)"
+  },
+  {
+   "place": "Kansas",
+   "channel": "own site",
+   "housing_bills": 21,
+   "new_since_last_run": 0,
+   "no_final_action": 0,
+   "still_open": "nothing"
+  },
+  {
+   "place": "Kentucky",
+   "channel": "own site",
+   "housing_bills": 26,
+   "new_since_last_run": 0,
+   "no_final_action": 0,
+   "still_open": "nothing"
+  },
+  {
+   "place": "Louisiana",
+   "channel": "own site",
+   "housing_bills": 22,
+   "new_since_last_run": 0,
+   "no_final_action": 0,
+   "still_open": "nothing"
+  },
+  {
+   "place": "Massachusetts",
+   "channel": "own site",
+   "housing_bills": 265,
+   "new_since_last_run": 0,
+   "no_final_action": 255,
+   "still_open": "nothing"
+  },
+  {
+   "place": "Maryland",
+   "channel": "LegiScan backup (third party)",
+   "housing_bills": 67,
+   "new_since_last_run": 1,
+   "no_final_action": 45,
+   "still_open": "own site refused or has no list: refused: RobotsUnavailable: https://mgaleg.maryland.gov/robots.txt: robots unavailable (URLError); try again later; Open States paging continues on later runs"
+  },
+  {
+   "place": "Maine",
+   "channel": "LegiScan backup (third party)",
+   "housing_bills": 0,
+   "new_since_last_run": 0,
+   "no_final_action": 0,
+   "still_open": "own site refused or has no list: legislature.maine.gov: the bill status system (LawMakerWeb) is disallowed by robots for the project User-Agent (checked 2026-11-29); Open States paging continues on later runs"
+  },
+  {
+   "place": "Michigan",
+   "channel": "own site",
+   "housing_bills": 122,
+   "new_since_last_run": 0,
+   "no_final_action": 105,
+   "still_open": "nothing"
+  },
+  {
+   "place": "Minnesota",
+   "channel": "not established",
+   "housing_bills": null,
+   "no_final_action": null,
+   "still_open": "the 2025-2026 session has adjourned and no 2027 list is published yet; the Revisor's bill list names bills only by number, and its status search is disallowed by robots"
+  },
+  {
+   "place": "Missouri",
+   "channel": "LegiScan backup (third party)",
+   "housing_bills": 24,
+   "new_since_last_run": 0,
+   "no_final_action": 24,
+   "still_open": "own site refused or has no list: robots rules unreadable: https://revisor.mo.gov/robots.txt redirects to an HTML page (/main/Home.aspx), so nothing is downloaded; Open States paging continues on later runs"
+  },
+  {
+   "place": "Mississippi",
+   "channel": "LegiScan backup (third party)",
+   "housing_bills": 28,
+   "new_since_last_run": 4,
+   "no_final_action": 0,
+   "still_open": "own site refused or has no list: TLS certificate not verifiable: www.legislature.ms.gov does not present a chain that verifies (unable to get local issuer certificate); its ; Open States paging continues on later runs"
+  },
+  {
+   "place": "Montana",
+   "channel": "excluded until its blind score",
+   "housing_bills": null,
+   "no_final_action": null,
+   "still_open": "excluded until its blind score"
+  },
+  {
+   "place": "North Carolina",
+   "channel": "own site",
+   "housing_bills": 43,
+   "new_since_last_run": 0,
+   "no_final_action": 43,
+   "still_open": "nothing"
+  },
+  {
+   "place": "North Dakota",
+   "channel": "LegiScan backup (third party)",
+   "housing_bills": 8,
+   "new_since_last_run": 8,
+   "no_final_action": 6,
+   "still_open": "own site refused or has no list: ndlegis.gov's 69th Assembly bill index redirects to an http address, which the guard refuses (https only), and the 70th (2027) index is not ; Open States paging continues on later runs"
+  },
+  {
+   "place": "Nebraska",
+   "channel": "LegiScan backup (third party)",
+   "housing_bills": 0,
+   "new_since_last_run": 0,
+   "no_final_action": 0,
+   "still_open": "own site refused or has no list: nebraskalegislature.gov publishes bill lists only through search forms that return one bill or one introduction day at a time; no list of al; Open States paging continues on later runs"
+  },
+  {
+   "place": "New Hampshire",
+   "channel": "own site",
+   "housing_bills": 83,
+   "new_since_last_run": 0,
+   "no_final_action": 0,
+   "still_open": "nothing"
+  },
+  {
+   "place": "New Jersey",
+   "channel": "LegiScan backup (third party)",
+   "housing_bills": 0,
+   "new_since_last_run": 0,
+   "no_final_action": 0,
+   "still_open": "own site refused or has no list: robots rules unreadable: https://lis.njleg.state.nj.us/robots.txt answers with a redirect (HTTP 302) to another host (njleg.state.nj.us), wh; Open States paging continues on later runs"
+  },
+  {
+   "place": "New Mexico",
+   "channel": "LegiScan backup (third party)",
+   "housing_bills": 11,
+   "new_since_last_run": 11,
+   "no_final_action": 10,
+   "still_open": "own site refused or has no list: www.nmlegis.gov did not answer (RobotsUnavailable); not a refusal, asked again each survey; Open States fills the gap meanwhile; Open States paging continues on later runs"
+  },
+  {
+   "place": "Nevada",
+   "channel": "own site",
+   "housing_bills": 4,
+   "new_since_last_run": 0,
+   "no_final_action": 4,
+   "still_open": "nothing"
+  },
+  {
+   "place": "New York",
+   "channel": "LegiScan backup (third party)",
+   "housing_bills": 0,
+   "new_since_last_run": 0,
+   "no_final_action": 0,
+   "still_open": "own site refused or has no list: access refused: the official laws pages on www.nysenate.gov answer HTTP 403 to the project, and public.leginfo.state.ny.us did not answer; a; Open States paging continues on later runs"
+  },
+  {
+   "place": "Ohio",
+   "channel": "Open States (third party)",
+   "housing_bills": 15,
+   "new_since_last_run": 0,
+   "no_final_action": 15,
+   "still_open": "own site refused or has no list: www.legislature.ohio.gov: the guard cannot verify its certificate (tried again 2026-11-27, still 'unable to get local issuer certificate'), ; 1 read(s) failed this run (logged)"
+  },
+  {
+   "place": "Oklahoma",
+   "channel": "Open States (third party)",
+   "housing_bills": 0,
+   "new_since_last_run": 0,
+   "no_final_action": 0,
+   "still_open": "own site refused or has no list: www.oklegislature.gov certificate not verifiable by the guard; no terms basis recorded; 1 read(s) failed this run (logged)"
+  },
+  {
+   "place": "Oregon",
+   "channel": "own site",
+   "housing_bills": 16,
+   "new_since_last_run": 0,
+   "no_final_action": 0,
+   "still_open": "nothing"
+  },
+  {
+   "place": "Pennsylvania",
+   "channel": "own site",
+   "housing_bills": 93,
+   "new_since_last_run": 0,
+   "no_final_action": 0,
+   "still_open": "nothing"
+  },
+  {
+   "place": "Rhode Island",
+   "channel": "LegiScan backup (third party)",
+   "housing_bills": 0,
+   "new_since_last_run": 0,
+   "no_final_action": 0,
+   "still_open": "own site refused or has no list: status.rilegislature.gov, the bill status host, disallows the project User-Agent in its robots rules (checked 2026-11-29); Open States paging continues on later runs"
+  },
+  {
+   "place": "South Carolina",
+   "channel": "LegiScan backup (third party)",
+   "housing_bills": 0,
+   "new_since_last_run": 0,
+   "no_final_action": 0,
+   "still_open": "own site refused or has no list: terms unclear for this use: scstatehouse.gov's disclaimer says the information is \"intended for personal, not commercial, uses\"; a public op; Open States paging continues on later runs"
+  },
+  {
+   "place": "South Dakota",
+   "channel": "own site",
+   "housing_bills": 15,
+   "new_since_last_run": 0,
+   "no_final_action": 0,
+   "still_open": "nothing"
+  },
+  {
+   "place": "Tennessee",
+   "channel": "LegiScan backup (third party)",
+   "housing_bills": 0,
+   "new_since_last_run": 0,
+   "no_final_action": 0,
+   "still_open": "own site refused or has no list: robots disallow: https://www.capitol.tn.gov/robots.txt ends with 'User-agent: *' / 'Disallow: /'; the Tennessee Code is published through a ; Open States paging continues on later runs"
+  },
+  {
+   "place": "Texas",
+   "channel": "Open States (third party)",
+   "housing_bills": 35,
+   "new_since_last_run": 0,
+   "no_final_action": 35,
+   "still_open": "own site refused or has no list: ftp.legis.state.tx.us gives no https answer the guard accepts; 1 read(s) failed this run (logged)"
+  },
+  {
+   "place": "Utah",
+   "channel": "not established",
+   "housing_bills": null,
+   "no_final_action": null,
+   "still_open": "le.utah.gov terms reviewed through the guard and recorded (2026-11-29, bills/watch/terms_reviews.json); the 2027 General Session list has no bills yet and the bill status pages read did not carry the session's own actions in their HTML, so no adapter yet"
+  },
+  {
+   "place": "Virginia",
+   "channel": "LegiScan backup (third party)",
+   "housing_bills": 24,
+   "new_since_last_run": 24,
+   "no_final_action": 24,
+   "still_open": "own site refused or has no list: lis.virginia.gov answers its robots rules with an HTML page, and its document store's robots file answers HTTP 400 (checked 2026-11-29); Open States paging continues on later runs"
+  },
+  {
+   "place": "Vermont",
+   "channel": "own site",
+   "housing_bills": 40,
+   "new_since_last_run": 0,
+   "no_final_action": 0,
+   "still_open": "nothing"
+  },
+  {
+   "place": "Washington",
+   "channel": "Open States (third party)",
+   "housing_bills": 0,
+   "new_since_last_run": 0,
+   "no_final_action": 0,
+   "still_open": "own site refused or has no list: app.leg.wa.gov and wslwebservices.leg.wa.gov, which hold bill status, disallow every path in their robots rules; 1 read(s) failed this run (logged)"
+  },
+  {
+   "place": "Wisconsin",
+   "channel": "own site",
+   "housing_bills": 57,
+   "new_since_last_run": 0,
+   "no_final_action": 3,
+   "still_open": "nothing"
+  },
+  {
+   "place": "West Virginia",
+   "channel": "LegiScan backup (third party)",
+   "housing_bills": 22,
+   "new_since_last_run": 1,
+   "no_final_action": 21,
+   "still_open": "own site refused or has no list: refused: RobotsUnavailable: https://code.wvlegislature.gov/robots.txt: robots unavailable (URLError); try again later; Open States paging continues on later runs"
+  },
+  {
+   "place": "Wyoming",
+   "channel": "own site",
+   "housing_bills": 10,
+   "new_since_last_run": 0,
+   "no_final_action": 0,
+   "still_open": "nothing"
+  }
+ ],
+ "table_rendered_again": "2026-12-01, from this run's own watch files and log with no network read, to add the new-since-last-run column (the run itself wrote the table without it)",
+ "failed_reads": [
+  {
+   "state": "in",
+   "url": "https://v3.openstates.org/bills",
+   "reason": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "state": "ok",
+   "url": "https://v3.openstates.org/bills",
+   "reason": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "state": "oh",
+   "url": "https://v3.openstates.org/bills",
+   "reason": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "state": "az",
+   "url": "https://v3.openstates.org/bills",
+   "reason": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "state": "wa",
+   "url": "https://v3.openstates.org/bills",
+   "reason": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "state": "ca",
+   "url": "https://v3.openstates.org/bills",
+   "reason": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "state": "tx",
+   "url": "https://v3.openstates.org/bills",
+   "reason": "HTTPError: HTTP Error 400: Bad Request"
+  }
+ ],
+ "known_issues": [
+  "Open States answered HTTP 400 to the update query (updated_since with a trailing Z) for the seven states read from complete stores (Indiana, Oklahoma, Ohio, Arizona, Washington, California, Texas); their bills come from the stores as last read in full; the likely cause, the trailing Z on the updated_since stamp, is removed from the next run (not yet confirmed)",
+  "LegiScan's master list parser read only HB and SB numbers, so places numbering bills otherwise (New York, New Jersey, South Carolina, Idaho, the District of Columbia, Maine, Nebraska, Rhode Island) listed none; the parser reads their prefixes from the next run",
+  "Open States' request cap (450 a run) went to New York's paging (7,874 bills read, page 395 next), so the states after it were read from LegiScan as the backup"
+ ]
+}

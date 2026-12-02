@@ -1,0 +1,235 @@
+{
+ "schema_version": 1,
+ "state": "AK",
+ "state_name": "Alaska",
+ "checked_utc": "2026-12-01T06:24:31Z",
+ "check_date": "2026-12-01",
+ "verdict": "read",
+ "session": {
+  "name": "34th Legislature",
+  "ends": null,
+  "basis": "LegiScan's status codes decide enactment, vetoes and failure."
+ },
+ "rule": {
+  "file": "bills/watch/housing_rule.yaml",
+  "sha256": "5041b5d0243071190d4dd0675b1e457c1b109d53849ed3ae199e1c73a7bd2682",
+  "relevance_sha256": "ca00db3b5186bcca546832228ba95e9776b8a08eec8cd457dc466c05a8fc84d6"
+ },
+ "access": {
+  "channel": "LegiScan API",
+  "reads": [
+   {
+    "url": "https://api.legiscan.com/?op=getMasterList&state=AK",
+    "accessed_utc": "2026-12-01T06:24:31Z",
+    "verdict": "read",
+    "bytes": 413672,
+    "sha256": "08d3d6f1b97c990e4125accb8b9bf94a637dd02ef2d988327a73ff6046932363"
+   }
+  ],
+  "session": "34th Legislature",
+  "earlier_channels": {
+   "recorded_refusal": "www.akleg.gov: robots disallow ClaudeBot, Claude-Web and anthropic-ai for every path, so the guard's AI-agent rule refuses it (checked 2026-11-29)",
+   "reads": [],
+   "open_states": {
+    "channel": "Open States API v3",
+    "reads": [
+     {
+      "url": "https://v3.openstates.org/jurisdictions/ocd-jurisdiction/country:us/state:ak/government?include=legislative_sessions",
+      "accessed_utc": "2026-12-01T06:24:31Z",
+      "verdict": "refused or error",
+      "reason": "HTTPError: HTTP Error 429: Too Many Requests"
+     }
+    ]
+   }
+  },
+  "source": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)"
+ },
+ "bills_in_record": 690,
+ "bills": [
+  {
+   "id": "hb80",
+   "number": "HB 80",
+   "title": "Residential Building Code",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "REFERRED TO LABOR & COMMERCE",
+   "last_action_date": "2025-01-31",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/AK/bill/HB80/2025",
+   "text_url": null,
+   "matched": [
+    "title: residential (?:construction|development|units?|building|zoning|parking|lots?)",
+    "title: building codes?"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "hb174",
+   "number": "HB 174",
+   "title": "Reaa Fund: Mt. Edgecumbe, Teacher Housing",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "Vetoed",
+   "no_final_action": false,
+   "last_action": "VETOED BY GOVERNOR 6/24/25",
+   "last_action_date": "2025-07-30",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/AK/bill/HB174/2025",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "hb184",
+   "number": "HB 184",
+   "title": "Aidea: Workforce Housing Dev.; Muni Tax",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "EFFECTIVE DATE(S) OF LAW 9/16/26",
+   "last_action_date": "2026-06-20",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/AK/bill/HB184/2025",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "hb230",
+   "number": "HB 230",
+   "title": "Mobile Home Park: Purchase Opp/limit Rent",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "REFERRED TO LABOR & COMMERCE",
+   "last_action_date": "2025-05-18",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/AK/bill/HB230/2025",
+   "text_url": null,
+   "matched": [
+    "title: mobile homes?"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "hb346",
+   "number": "HB 346",
+   "title": "Airports: Municipal Zoning, Buffers",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "REFERRED TO TRANSPORTATION",
+   "last_action_date": "2026-02-23",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/AK/bill/HB346/2025",
+   "text_url": null,
+   "matched": [
+    "title: zoning"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "sb14",
+   "number": "SB 14",
+   "title": "Aidea Finance Workforce Housing Develop.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "REFERRED TO FINANCE",
+   "last_action_date": "2025-02-07",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/AK/bill/SB14/2025",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "sb50",
+   "number": "SB 50",
+   "title": "Municipal Comprehensive Plans: Housing",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "EFFECTIVE DATE(S) OF LAW 10/14/25",
+   "last_action_date": "2025-07-30",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/AK/bill/SB50/2025",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "sb264",
+   "number": "SB 264",
+   "title": "Repealing Housing Funds & Accounts",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "REFERRED TO FINANCE",
+   "last_action_date": "2026-03-13",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/AK/bill/SB264/2025",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  }
+ ],
+ "encoded_checks": [],
+ "summary": "8 housing bills in Alaska's current record under the written rule; 5 with no final action recorded (5 not reviewed by Glassbox); 8 new or changed since the last check.",
+ "last_read": "2026-12-01T06:24:31Z",
+ "description_check": {
+  "listed_with_description": 11,
+  "listed_title_only": 8
+ },
+ "source": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)"
+}

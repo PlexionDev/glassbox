@@ -25,8 +25,10 @@
  * Balance:  each district's 2027–2031 balance under current law (the long-range block's district balance, central release
  *           speed) and with each scenario = that draw + the district's increment draw (the balance's reform term over
  *           2027–2031 is the scenario's increment), so with- and without-bill columns differ by exactly the increment.
- * Limits:   districts get county figures shared out by population: a county's homes are spread evenly over its people, not
- *           located where lots or transit are (no sub-county model); ACS and 2020 block shares differ slightly; districts
+ * Station:  D-444: transit-oriented homes (STATION_AREA_SCENARIOS) are shared out by station-area homes instead
+ *           (stationAreaShares), the funnel's basis, so a district with no station area gets none.
+ * Limits:   other scenarios' districts get county figures shared out by population: a county's homes are spread evenly over its people, not
+ *           located where lots are (no sub-county model); ACS and 2020 block shares differ slightly; districts
  *           are the current plans (TIGER 2026, D-081); city (--place) results are not split by district.
  */
 
@@ -238,6 +240,48 @@ export async function optOutOutsideShares(dir: string, rows: { place: string; co
 /** D-388: the allocation note in an opt-out run with E-181 adopted. */
 export const E181_OPT_OUT_NOTE = "E-181 spread not applied in counties with towns that opt out (what-if setting)";
 
+/** D-444: the scenarios whose county homes are shared out by station-area homes, not by where homes were built. */
+export const STATION_AREA_SCENARIOS = ["tod_benchmark"] as const;
+
+/** D-444: per chamber, county -> district -> the district's share of the county's station-area homes, the basis the
+ *  funnel uses (pipeline/funnel_geo.py part_station_share and pieces): each 2020 block counts its population times its
+ *  tract's station-area share (`tractShare`, from model/src/tod.ts stationAreas as the run calls it); each municipality
+ *  (county subdivision, from BLOCK_COUSUB_FILE where it covers the state; elsewhere each tract) is spread over its
+ *  districts by its 2020 population there. A district with no municipality near a station gets exactly 0. A county with
+ *  no station-area homes has no entry. */
+export async function stationAreaShares(dir: string, stateFips: string, tractShare: Map<string, number>, blockCousubFile = BLOCK_COUSUB_FILE): Promise<PlaceShares> {
+  const out: PlaceShares = { upper: new Map(), lower: new Map() };
+  const file = `${dir}/districts/sld_block_assignment.parquet`;
+  if (!existsSync(file)) return out;
+  type Row = { block: string; county: string; tract: string; pop: number | bigint; sldu_district: string | null; sldl_district: string | null };
+  const rows = ((await parquetReadObjects({ file: await asyncBufferFromFile(file), columns: ["block", "county", "tract", "pop", "sldu_district", "sldl_district"] })) as unknown as Row[])
+    .filter((r) => r.county.startsWith(stateFips));
+  const counties = [...new Set(rows.map((r) => r.county))].sort();
+  const byCousub = existsSync(blockCousubFile) && (await (async () => { const m = await blockCousubs(blockCousubFile, counties); return rows.every((r) => m.has(r.block)) ? m : undefined; })());
+  const unitOf = (r: Row) => (byCousub ? `${r.county}${byCousub.get(r.block)}` : r.tract);
+  const station = new Map<string, number>(), pop = new Map<string, number>();
+  for (const r of rows) {
+    const u = unitOf(r), p = Number(r.pop);
+    station.set(u, (station.get(u) ?? 0) + p * (tractShare.get(r.tract) ?? 0));
+    pop.set(u, (pop.get(u) ?? 0) + p);
+  }
+  for (const [ch, col] of [["upper", "sldu_district"], ["lower", "sldl_district"]] as const) {
+    const w = new Map<string, Map<string, number>>();
+    for (const r of rows) {
+      const d = r[col], u = unitOf(r), st = station.get(u)!, pu = pop.get(u)!;
+      if (!d || d === "ZZZ" || !(st > 0) || !(pu > 0)) continue;
+      const m = w.get(r.county) ?? w.set(r.county, new Map()).get(r.county)!;
+      m.set(d, (m.get(d) ?? 0) + (st * Number(r.pop)) / pu);
+    }
+    for (const [c, m] of w) {
+      const tot = [...m.values()].reduce((t, x) => t + x, 0);
+      if (!(tot > 0)) continue;
+      out[ch].set(c, new Map([...m].filter(([, x]) => x > 0).map(([d, x]) => [d, x / tot])));
+    }
+  }
+  return out;
+}
+
 /** `exclusionApplies`: the run's --exclude-places reach this scenario's county increment (all but TOD, D-093). */
 export interface ScenarioDraws { id: string; counties: { geoid: string }[]; countyYearDraws: Float64Array[][]; exclusionApplies: boolean }
 
@@ -262,7 +306,10 @@ export function districtIncrements(a: {
    *  components' masses are the reached homes outside and inside after the opt-out. E-181's spread is not applied in
    *  these counties (fixed block shares). */
   optOut?: OptOutAllocation;
+  /** D-444: scenarios shared out by station-area homes (stationAreaShares), fixed shares, no exclusion or E-181 spread. */
+  station?: { ids: readonly string[]; shares: PlaceShares };
 }): Record<string, unknown> {
+  const stationIds = new Set(a.station?.ids ?? []);
   const excludedCounties = new Set(a.exclude.map((e) => e.county));
   const splitCounties = new Set([...(a.split?.reach.keys() ?? [])]);
   for (const c of splitCounties) if (excludedCounties.has(c)) throw new Error(`district allocation: county ${c} has both excluded and reached basis places`);
@@ -331,6 +378,15 @@ export function districtIncrements(a: {
     const partsOf = (dIdx: number, applies: boolean, scenario?: string) => {
       const x = a.shares[ch][dIdx]!;
       const extra = countyless.map((g) => ({ county: g, share: distPop[dIdx]! / statePop }));
+      if (scenario !== undefined && stationIds.has(scenario)) {
+        // D-444: the district's share of each county's station-area homes; a county without station-area homes keeps
+        // its ACS parts (its increment is 0: the scenario adds homes only near stations)
+        const sm = a.station!.shares[ch];
+        const ps: { county: string; share: number }[] = [];
+        for (const [c, m] of sm) { const w = m.get(x.district); if (w !== undefined && w > 0) ps.push({ county: c, share: w }); }
+        for (const p of x.parts) if (!sm.has(p.county)) ps.push(p);
+        return [...ps, ...extra];
+      }
       if (!applies) return [...x.parts, ...extra];
       const ps = x.parts.filter((p) => !excludedCounties.has(p.county) && !splitCounties.has(p.county) && !optCounties.has(p.county));
       for (const c of excludedCounties) {
@@ -422,7 +478,7 @@ export function districtIncrements(a: {
     // E-172, E-176: random per-draw weights for each (scenario, district, county) part; absent = the fixed shares.
     const randomShare: Map<string, Float64Array>[] = a.scenarios.map((s, k) => {
       const m = new Map<string, Float64Array>();
-      if (!a.allocation) return m;
+      if (!a.allocation || stationIds.has(s.id)) return m; // D-444: station-area scenarios keep their fixed shares
       if (a.allocation.e181) return e181Shares(s, k);
       const byCounty = new Map<string, { di: number; share: number }[]>();
       a.shares[ch].forEach((_, di) => {
@@ -561,7 +617,8 @@ export function districtIncrements(a: {
       + "One basis for every run (D-229): in a county holding a place any bill run for the state excludes, a run that reaches the place splits the county's increment by the excluding run's reach share (single-family detached homes outside the places for lot-based scenarios, all homes otherwise; ACS B25024), sharing the outside part by 2020 population outside the places and the inside part by 2020 population inside them, so where increments are proportional to reach a bill reaching a superset of places shows no fewer homes in any district (ADU scenarios, whose local-law mix is renormalised over the reached towns, are checked on the real bill runs). "
       + "Percentiles are of the district's own draws. Balance 2027-2031: the district's current-law balance draw (long-range block, central release speed) plus the district's increment draw.",
     limits: [
-      "County figures shared out by population: homes are spread over a county's people, not placed where lots, transit or demand are (no sub-county model), so a district's figure is its population share of its counties' homes.",
+      ...(stationIds.size ? ["Transit-oriented homes are shared out by station-area homes: each district's share of its counties' homes near major stops, so a district with no station area gets none; the other scenarios' county figures are shared out by population or where homes were built, not placed where lots or demand are."]
+        : ["County figures shared out by population: homes are spread over a county's people, not placed where lots, transit or demand are (no sub-county model), so a district's figure is its population share of its counties' homes."]),
       "Shares come from ACS 2020-2024 county parts (and 2020 blocks in counties with an excluded place); the two bases differ slightly. In a county with an excluded place, the county figure is scaled by the housing stock outside the place (ACS B25024) and shared out by population outside it (2020 blocks).",
       "Districts are the current plans (Census TIGER 2026, D-081); a district's p10 and p90 are its own (not a sum of county percentiles); district medians do not add to the state median, but each draw adds to the state draw.",
       "City (--place) results are not split by district.",
@@ -582,6 +639,8 @@ export function districtIncrements(a: {
       method: "each county's five-year draws split over its district parts by Dirichlet weights with mean equal to the parts' shares and concentration kappa by county density class (validation/district_allocation.json: method of moments on where permits fell among each county's permit-issuing places, Census BPS place files 2010-2019); parts still add to the county draw by draw, so county and state figures are unchanged" } } : {}),
     ...(a.optOut ? { opt_out: { decision: "D-388", floor: a.optOut.floor, counties: [...optCounties].sort(), municipalities_parts: a.optOut.rows.length,
       method: "in counties with towns that opt out, the scenarios the exclusions reach are shared by 2020 block population outside the places the run leaves out, the opted-out towns' blocks counted at the floor share; in a county that also holds a reached basis place, the inside part keeps the basis places' own shares and the parts' masses are the reached homes outside and inside after the opt-out" } } : {}),
+    ...(stationIds.size ? { station_area_split: { decision: "D-444", scenarios: [...stationIds],
+      method: "each county's five-year draws times the district's share of the county's station-area homes: 2020 blocks' population times their tract's station-area share (model/src/tod.ts stationAreas, as the run calls it), each municipality (county subdivision; a tract where no block to county subdivision map covers the state) spread over its districts by 2020 population, the same basis as the funnel's unlocked homes (pipeline/funnel_geo.py); fixed shares, no within-county spread, so a district without a station area gets exactly 0" } } : {}),
     scenarios: a.scenarios.map((s) => s.id), excluded_places: a.exclude.map((e) => `${e.place}:${e.county}`), checks, lower: out.lower, upper: out.upper,
   };
 }

@@ -1,0 +1,1661 @@
+{
+ "schema_version": 1,
+ "state": "GA",
+ "as_of": "2026-11-26",
+ "source": "Open States people repository (CC0 1.0), github.com/openstates/people",
+ "fields": "name, chamber, district; our district id where a district bundle exists; the member's page on an official site",
+ "members": [
+  {
+   "name": "Mike Cameron",
+   "chamber": "house",
+   "district": "1",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house"
+  },
+  {
+   "name": "Steve Tarvin",
+   "chamber": "house",
+   "district": "2",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=849&Session=27"
+  },
+  {
+   "name": "Mitchell Horner",
+   "chamber": "house",
+   "district": "3",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house"
+  },
+  {
+   "name": "Kasey Carpenter",
+   "chamber": "house",
+   "district": "4",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=4911&Session=27"
+  },
+  {
+   "name": "Matt Barton",
+   "chamber": "house",
+   "district": "5",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=4966&Session=27"
+  },
+  {
+   "name": "Jason Ridley",
+   "chamber": "house",
+   "district": "6",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=4883&Session=27"
+  },
+  {
+   "name": "Johnny Chastain",
+   "chamber": "house",
+   "district": "7",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house"
+  },
+  {
+   "name": "Stan Gunter",
+   "chamber": "house",
+   "district": "8",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house"
+  },
+  {
+   "name": "Will Wade",
+   "chamber": "house",
+   "district": "9",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house"
+  },
+  {
+   "name": "Victor Anderson",
+   "chamber": "house",
+   "district": "10",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house"
+  },
+  {
+   "name": "Rick Jasperse",
+   "chamber": "house",
+   "district": "11",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=755&Session=27"
+  },
+  {
+   "name": "Eddie Lumsden",
+   "chamber": "house",
+   "district": "12",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=826&Session=27"
+  },
+  {
+   "name": "Katie Dempsey",
+   "chamber": "house",
+   "district": "13",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=92&Session=27"
+  },
+  {
+   "name": "Mitchell Scoggins",
+   "chamber": "house",
+   "district": "14",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=4964&Session=27"
+  },
+  {
+   "name": "Matthew Gambill",
+   "chamber": "house",
+   "district": "15",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=4934&Session=27"
+  },
+  {
+   "name": "Trey Kelley",
+   "chamber": "house",
+   "district": "16",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=825&Session=27"
+  },
+  {
+   "name": "Martin Momtahan",
+   "chamber": "house",
+   "district": "17",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=4935&Session=27"
+  },
+  {
+   "name": "Tyler Smith",
+   "chamber": "house",
+   "district": "18",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house"
+  },
+  {
+   "name": "Joseph Gullett",
+   "chamber": "house",
+   "district": "19",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=4936&Session=27"
+  },
+  {
+   "name": "Charlice Byrd",
+   "chamber": "house",
+   "district": "20",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house"
+  },
+  {
+   "name": "Brad Thomas",
+   "chamber": "house",
+   "district": "21",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house"
+  },
+  {
+   "name": "Jordan Ridley",
+   "chamber": "house",
+   "district": "22",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house"
+  },
+  {
+   "name": "Bill Fincher",
+   "chamber": "house",
+   "district": "23",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house/5092"
+  },
+  {
+   "name": "Carter Barrett",
+   "chamber": "house",
+   "district": "24",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house"
+  },
+  {
+   "name": "Todd Jones",
+   "chamber": "house",
+   "district": "25",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=4885&Session=27"
+  },
+  {
+   "name": "Lauren McDonald",
+   "chamber": "house",
+   "district": "26",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house"
+  },
+  {
+   "name": "Lee Hawkins",
+   "chamber": "house",
+   "district": "27",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=19&Session=27"
+  },
+  {
+   "name": "Brent Cox",
+   "chamber": "house",
+   "district": "28",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house"
+  },
+  {
+   "name": "Matt Dubnik",
+   "chamber": "house",
+   "district": "29",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=4886&Session=27"
+  },
+  {
+   "name": "Derrick McCollum",
+   "chamber": "house",
+   "district": "30",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house"
+  },
+  {
+   "name": "Emory Dunahoo",
+   "chamber": "house",
+   "district": "31",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=797&Session=27"
+  },
+  {
+   "name": "Chris Erwin",
+   "chamber": "house",
+   "district": "32",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=4965&Session=27"
+  },
+  {
+   "name": "Alan Powell",
+   "chamber": "house",
+   "district": "33",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=187&Session=27"
+  },
+  {
+   "name": "Devan Seabaugh",
+   "chamber": "house",
+   "district": "34",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house"
+  },
+  {
+   "name": "Lisa Campbell",
+   "chamber": "house",
+   "district": "35",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house"
+  },
+  {
+   "name": "Ginny Ehrhart",
+   "chamber": "house",
+   "district": "36",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=4937&Session=27"
+  },
+  {
+   "name": "Mary Frances Williams",
+   "chamber": "house",
+   "district": "37",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=4938&Session=27"
+  },
+  {
+   "name": "David Wilkerson",
+   "chamber": "house",
+   "district": "38",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=760&Session=27"
+  },
+  {
+   "name": "Terry Cummings",
+   "chamber": "house",
+   "district": "39",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house"
+  },
+  {
+   "name": "Kimberly New",
+   "chamber": "house",
+   "district": "40",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house"
+  },
+  {
+   "name": "Michael Smith",
+   "chamber": "house",
+   "district": "41",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=832&Session=27"
+  },
+  {
+   "name": "Gabriel Sanchez",
+   "chamber": "house",
+   "district": "42",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house/5068"
+  },
+  {
+   "name": "Solomon Adesanya",
+   "chamber": "house",
+   "district": "43",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house"
+  },
+  {
+   "name": "Don Parsons",
+   "chamber": "house",
+   "district": "44",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=184&Session=27"
+  },
+  {
+   "name": "Sharon Cooper",
+   "chamber": "house",
+   "district": "45",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=86&Session=27"
+  },
+  {
+   "name": "John Carson",
+   "chamber": "house",
+   "district": "46",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=795&Session=27"
+  },
+  {
+   "name": "Jan Jones",
+   "chamber": "house",
+   "district": "47",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=142&Session=27"
+  },
+  {
+   "name": "Scott Hilton",
+   "chamber": "house",
+   "district": "48",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house"
+  },
+  {
+   "name": "Chuck Martin",
+   "chamber": "house",
+   "district": "49",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=164&Session=27"
+  },
+  {
+   "name": "Michelle Au",
+   "chamber": "house",
+   "district": "50",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house"
+  },
+  {
+   "name": "Esther Panitch",
+   "chamber": "house",
+   "district": "51",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house"
+  },
+  {
+   "name": "Shea Roberts",
+   "chamber": "house",
+   "district": "52",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house"
+  },
+  {
+   "name": "Deborah Silcox",
+   "chamber": "house",
+   "district": "53",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=4887&Session=27"
+  },
+  {
+   "name": "Betsy Holland",
+   "chamber": "house",
+   "district": "54",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=4943&Session=27"
+  },
+  {
+   "name": "Inga Willis",
+   "chamber": "house",
+   "district": "55",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house"
+  },
+  {
+   "name": "Bryce Berry",
+   "chamber": "house",
+   "district": "56",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house/5069"
+  },
+  {
+   "name": "Stacey Evans",
+   "chamber": "house",
+   "district": "57",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=762&Session=25"
+  },
+  {
+   "name": "Park Cannon",
+   "chamber": "house",
+   "district": "58",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=4880&Session=27"
+  },
+  {
+   "name": "Phil Olaleye",
+   "chamber": "house",
+   "district": "59",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house"
+  },
+  {
+   "name": "Sheila Jones",
+   "chamber": "house",
+   "district": "60",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=143&Session=27"
+  },
+  {
+   "name": "Mekyah McQueen",
+   "chamber": "house",
+   "district": "61",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house/5070"
+  },
+  {
+   "name": "Tanya Miller",
+   "chamber": "house",
+   "district": "62",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house"
+  },
+  {
+   "name": "Kim Schofield",
+   "chamber": "house",
+   "district": "63",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=4916&Session=27"
+  },
+  {
+   "name": "Sylvia Wayfer",
+   "chamber": "house",
+   "district": "64",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house/5071"
+  },
+  {
+   "name": "Robert Dawson",
+   "chamber": "house",
+   "district": "65",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house/5072"
+  },
+  {
+   "name": "Kimberly Alexander",
+   "chamber": "house",
+   "district": "66",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=806&Session=27"
+  },
+  {
+   "name": "Lydia Glaize",
+   "chamber": "house",
+   "district": "67",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house"
+  },
+  {
+   "name": "Derrick Jackson",
+   "chamber": "house",
+   "district": "68",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house"
+  },
+  {
+   "name": "Debra Bazemore",
+   "chamber": "house",
+   "district": "69",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=4890&Session=27"
+  },
+  {
+   "name": "Lynn Smith",
+   "chamber": "house",
+   "district": "70",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=212&Session=27"
+  },
+  {
+   "name": "Jutt Howard",
+   "chamber": "house",
+   "district": "71",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house/5073"
+  },
+  {
+   "name": "David Huddleston",
+   "chamber": "house",
+   "district": "72",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house"
+  },
+  {
+   "name": "Josh Bonner",
+   "chamber": "house",
+   "district": "73",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=4893&Session=27"
+  },
+  {
+   "name": "Robert Flournoy",
+   "chamber": "house",
+   "district": "74",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house/5074"
+  },
+  {
+   "name": "Eric Bell",
+   "chamber": "house",
+   "district": "75",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house"
+  },
+  {
+   "name": "Sandra Scott",
+   "chamber": "house",
+   "district": "76",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=766&Session=27"
+  },
+  {
+   "name": "Rhonda Burnough",
+   "chamber": "house",
+   "district": "77",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=4895&Session=27"
+  },
+  {
+   "name": "Demetrius Douglas",
+   "chamber": "house",
+   "district": "78",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=817&Session=27"
+  },
+  {
+   "name": "Yasmin Neal",
+   "chamber": "house",
+   "district": "79",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house"
+  },
+  {
+   "name": "Long Tran",
+   "chamber": "house",
+   "district": "80",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house"
+  },
+  {
+   "name": "Noelle Kahaian",
+   "chamber": "house",
+   "district": "81",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house/5075"
+  },
+  {
+   "name": "Karen Mathiak",
+   "chamber": "house",
+   "district": "82",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=4894&Session=27"
+  },
+  {
+   "name": "Karen Lupton",
+   "chamber": "house",
+   "district": "83",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house"
+  },
+  {
+   "name": "Mary Margaret Oliver",
+   "chamber": "house",
+   "district": "84",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house"
+  },
+  {
+   "name": "Karla Drenner",
+   "chamber": "house",
+   "district": "85",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=95&Session=27"
+  },
+  {
+   "name": "Imani Barnes",
+   "chamber": "house",
+   "district": "86",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house"
+  },
+  {
+   "name": "Viola Davis",
+   "chamber": "house",
+   "district": "87",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=4947&Session=27"
+  },
+  {
+   "name": "Billy Mitchell",
+   "chamber": "house",
+   "district": "88",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=172&Session=27"
+  },
+  {
+   "name": "Omari Crawford",
+   "chamber": "house",
+   "district": "89",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house"
+  },
+  {
+   "name": "Saira Draper",
+   "chamber": "house",
+   "district": "90",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house"
+  },
+  {
+   "name": "Angela Moore",
+   "chamber": "house",
+   "district": "91",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house"
+  },
+  {
+   "name": "Rhonda Taylor",
+   "chamber": "house",
+   "district": "92",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house"
+  },
+  {
+   "name": "Doreen Carter",
+   "chamber": "house",
+   "district": "93",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=3877&Session=27"
+  },
+  {
+   "name": "Venola Mason",
+   "chamber": "house",
+   "district": "94",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house/5095"
+  },
+  {
+   "name": "Dar'shun Kendrick",
+   "chamber": "house",
+   "district": "95",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=770&Session=27"
+  },
+  {
+   "name": "Arlene Beckles",
+   "chamber": "house",
+   "district": "96",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house/5076"
+  },
+  {
+   "name": "Ruwa Romman",
+   "chamber": "house",
+   "district": "97",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house"
+  },
+  {
+   "name": "Marvin Lim",
+   "chamber": "house",
+   "district": "98",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house"
+  },
+  {
+   "name": "Matt Reeves",
+   "chamber": "house",
+   "district": "99",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house"
+  },
+  {
+   "name": "David Clark",
+   "chamber": "house",
+   "district": "100",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=867&Session=27"
+  },
+  {
+   "name": "Scott Holcomb",
+   "chamber": "house",
+   "district": "101",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=769&Session=27"
+  },
+  {
+   "name": "Gabe Okoye",
+   "chamber": "house",
+   "district": "102",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house"
+  },
+  {
+   "name": "Soo Hong",
+   "chamber": "house",
+   "district": "103",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house"
+  },
+  {
+   "name": "Chuck Efstration",
+   "chamber": "house",
+   "district": "104",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=846&Session=27"
+  },
+  {
+   "name": "Sandy Donatucci",
+   "chamber": "house",
+   "district": "105",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house/5077"
+  },
+  {
+   "name": "Akbar Ali",
+   "chamber": "house",
+   "district": "106",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house/5089"
+  },
+  {
+   "name": "Sam Park",
+   "chamber": "house",
+   "district": "107",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=4901&Session=27"
+  },
+  {
+   "name": "Jasmine Clark",
+   "chamber": "house",
+   "district": "108",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=4953&Session=27"
+  },
+  {
+   "name": "Dewey McClain",
+   "chamber": "house",
+   "district": "109",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=845&Session=27"
+  },
+  {
+   "name": "Segun Adeyina",
+   "chamber": "house",
+   "district": "110",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house"
+  },
+  {
+   "name": "Rey Martinez",
+   "chamber": "house",
+   "district": "111",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house"
+  },
+  {
+   "name": "Bruce Williamson",
+   "chamber": "house",
+   "district": "112",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=778&Session=27"
+  },
+  {
+   "name": "Sharon Henderson",
+   "chamber": "house",
+   "district": "113",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house"
+  },
+  {
+   "name": "Tim Fleming",
+   "chamber": "house",
+   "district": "114",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house"
+  },
+  {
+   "name": "Regina Lewis-Ward",
+   "chamber": "house",
+   "district": "115",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house"
+  },
+  {
+   "name": "El-Mahdi Holly",
+   "chamber": "house",
+   "district": "116",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=4954&Session=27"
+  },
+  {
+   "name": "Mary Ann Santos",
+   "chamber": "house",
+   "district": "117",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house/5078"
+  },
+  {
+   "name": "Clint Crowe",
+   "chamber": "house",
+   "district": "118",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house"
+  },
+  {
+   "name": "Holt Persinger",
+   "chamber": "house",
+   "district": "119",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house"
+  },
+  {
+   "name": "Houston Gaines",
+   "chamber": "house",
+   "district": "120",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=4955&Session=27"
+  },
+  {
+   "name": "Eric Gisler",
+   "chamber": "house",
+   "district": "121",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house/5091"
+  },
+  {
+   "name": "Spencer Frye",
+   "chamber": "house",
+   "district": "122",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=819&Session=27"
+  },
+  {
+   "name": "Rob Leverett",
+   "chamber": "house",
+   "district": "123",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house"
+  },
+  {
+   "name": "Trey Rhodes",
+   "chamber": "house",
+   "district": "124",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=876&Session=27"
+  },
+  {
+   "name": "Gary Richardson",
+   "chamber": "house",
+   "district": "125",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house/5063"
+  },
+  {
+   "name": "L.C. Myles",
+   "chamber": "house",
+   "district": "126",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house/5079"
+  },
+  {
+   "name": "Mark Newton",
+   "chamber": "house",
+   "district": "127",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=4902&Session=27"
+  },
+  {
+   "name": "Mack Jackson",
+   "chamber": "house",
+   "district": "128",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=738&Session=27"
+  },
+  {
+   "name": "Karlton Howard",
+   "chamber": "house",
+   "district": "129",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house"
+  },
+  {
+   "name": "Sheila Nelson",
+   "chamber": "house",
+   "district": "130",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=4903&Session=27"
+  },
+  {
+   "name": "Rob Clifton",
+   "chamber": "house",
+   "district": "131",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house/5080"
+  },
+  {
+   "name": "Brian Prince",
+   "chamber": "house",
+   "district": "132",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=847&Session=27"
+  },
+  {
+   "name": "Danny Mathis",
+   "chamber": "house",
+   "district": "133",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=4959&Session=27"
+  },
+  {
+   "name": "Robert Dickey",
+   "chamber": "house",
+   "district": "134",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=791&Session=27"
+  },
+  {
+   "name": "Beth Camp",
+   "chamber": "house",
+   "district": "135",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house"
+  },
+  {
+   "name": "David Jenkins",
+   "chamber": "house",
+   "district": "136",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house"
+  },
+  {
+   "name": "Debbie Buckner",
+   "chamber": "house",
+   "district": "137",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=71&Session=27"
+  },
+  {
+   "name": "Vance Smith",
+   "chamber": "house",
+   "district": "138",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=215&Session=27"
+  },
+  {
+   "name": "Carmen Rice",
+   "chamber": "house",
+   "district": "139",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house/5064"
+  },
+  {
+   "name": "Teddy Reese",
+   "chamber": "house",
+   "district": "140",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house"
+  },
+  {
+   "name": "Carolyn Hugley",
+   "chamber": "house",
+   "district": "141",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=133&Session=27"
+  },
+  {
+   "name": "Miriam Paris",
+   "chamber": "house",
+   "district": "142",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=794&Session=27"
+  },
+  {
+   "name": "Nissa Jones",
+   "chamber": "house",
+   "district": "143",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house/5081"
+  },
+  {
+   "name": "Dale Washburn",
+   "chamber": "house",
+   "district": "144",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=4958&Session=27"
+  },
+  {
+   "name": "Tangie Herring",
+   "chamber": "house",
+   "district": "145",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house/5082"
+  },
+  {
+   "name": "Shaw Blackmon",
+   "chamber": "house",
+   "district": "146",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=1878&Session=27"
+  },
+  {
+   "name": "Bethany Ballard",
+   "chamber": "house",
+   "district": "147",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house"
+  },
+  {
+   "name": "Noel Williams",
+   "chamber": "house",
+   "district": "148",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=4960&Session=27"
+  },
+  {
+   "name": "Floyd Griffin",
+   "chamber": "house",
+   "district": "149",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house/5083"
+  },
+  {
+   "name": "Patty Marie Stinson",
+   "chamber": "house",
+   "district": "150",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=811&Session=27"
+  },
+  {
+   "name": "Mike Cheokas",
+   "chamber": "house",
+   "district": "151",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=81&Session=27"
+  },
+  {
+   "name": "Bill Yearta",
+   "chamber": "house",
+   "district": "152",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=4969&Session=27"
+  },
+  {
+   "name": "David Sampson",
+   "chamber": "house",
+   "district": "153",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house"
+  },
+  {
+   "name": "Gerald Greene",
+   "chamber": "house",
+   "district": "154",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=115&Session=27"
+  },
+  {
+   "name": "Matt Hatchett",
+   "chamber": "house",
+   "district": "155",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=781&Session=27"
+  },
+  {
+   "name": "Leesa Hagan",
+   "chamber": "house",
+   "district": "156",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house"
+  },
+  {
+   "name": "Bill Werkheiser",
+   "chamber": "house",
+   "district": "157",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=863&Session=27"
+  },
+  {
+   "name": "Butch Parrish",
+   "chamber": "house",
+   "district": "158",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=183&Session=27"
+  },
+  {
+   "name": "Jon Burns",
+   "chamber": "house",
+   "district": "159",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=73&Session=27"
+  },
+  {
+   "name": "Lehman Franklin",
+   "chamber": "house",
+   "district": "160",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house"
+  },
+  {
+   "name": "Bill Hitchens",
+   "chamber": "house",
+   "district": "161",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=823&Session=27"
+  },
+  {
+   "name": "Carl Gilliard",
+   "chamber": "house",
+   "district": "162",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=4881&Session=27"
+  },
+  {
+   "name": "Anne Westbrook",
+   "chamber": "house",
+   "district": "163",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house"
+  },
+  {
+   "name": "Ron Stephens",
+   "chamber": "house",
+   "district": "164",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=219&Session=27"
+  },
+  {
+   "name": "Edna Jackson",
+   "chamber": "house",
+   "district": "165",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house"
+  },
+  {
+   "name": "Jesse Petrea",
+   "chamber": "house",
+   "district": "166",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=862&Session=27"
+  },
+  {
+   "name": "Buddy DeLoach",
+   "chamber": "house",
+   "district": "167",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house"
+  },
+  {
+   "name": "Al Williams",
+   "chamber": "house",
+   "district": "168",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=230&Session=27"
+  },
+  {
+   "name": "Angie O'Steen",
+   "chamber": "house",
+   "district": "169",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house/5084"
+  },
+  {
+   "name": "Jaclyn Ford",
+   "chamber": "house",
+   "district": "170",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house/5085"
+  },
+  {
+   "name": "Joe Campbell",
+   "chamber": "house",
+   "district": "171",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=4970&Session=27"
+  },
+  {
+   "name": "Chas Cannon",
+   "chamber": "house",
+   "district": "172",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house"
+  },
+  {
+   "name": "Darlene Taylor",
+   "chamber": "house",
+   "district": "173",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=786&Session=27"
+  },
+  {
+   "name": "John Corbett",
+   "chamber": "house",
+   "district": "174",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=859&Session=27"
+  },
+  {
+   "name": "John LaHood",
+   "chamber": "house",
+   "district": "175",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=4923&Session=27"
+  },
+  {
+   "name": "James Burchett",
+   "chamber": "house",
+   "district": "176",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=4967&Session=27"
+  },
+  {
+   "name": "Alvin Payton",
+   "chamber": "house",
+   "district": "177",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house/5096?session=1034"
+  },
+  {
+   "name": "Steven Meeks",
+   "chamber": "house",
+   "district": "178",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=4961&Session=27"
+  },
+  {
+   "name": "Rick Townsend",
+   "chamber": "house",
+   "district": "179",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house"
+  },
+  {
+   "name": "Steven Sainz",
+   "chamber": "house",
+   "district": "180",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=4962&Session=27"
+  },
+  {
+   "name": "Ben Watson",
+   "chamber": "senate",
+   "district": "1",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/senate"
+  },
+  {
+   "name": "Derek Mallow",
+   "chamber": "senate",
+   "district": "2",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/house/5007?session=1029"
+  },
+  {
+   "name": "Mike Hodges",
+   "chamber": "senate",
+   "district": "3",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/senate"
+  },
+  {
+   "name": "Billy Hickman",
+   "chamber": "senate",
+   "district": "4",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/senate"
+  },
+  {
+   "name": "Sheikh Rahman",
+   "chamber": "senate",
+   "district": "5",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/senate"
+  },
+  {
+   "name": "Matt Brass",
+   "chamber": "senate",
+   "district": "6",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/senate"
+  },
+  {
+   "name": "Adrienne White",
+   "chamber": "senate",
+   "district": "7",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/senate/5097"
+  },
+  {
+   "name": "Russ Goodman",
+   "chamber": "senate",
+   "district": "8",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/senate"
+  },
+  {
+   "name": "Nikki Merritt",
+   "chamber": "senate",
+   "district": "9",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/senate"
+  },
+  {
+   "name": "Emanuel Jones",
+   "chamber": "senate",
+   "district": "10",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/senate"
+  },
+  {
+   "name": "Sam Watson",
+   "chamber": "senate",
+   "district": "11",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=837&Session=27"
+  },
+  {
+   "name": "Freddie Sims",
+   "chamber": "senate",
+   "district": "12",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/senate"
+  },
+  {
+   "name": "Carden Summers",
+   "chamber": "senate",
+   "district": "13",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/senate"
+  },
+  {
+   "name": "Josh McLaurin",
+   "chamber": "senate",
+   "district": "14",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=4942&Session=27"
+  },
+  {
+   "name": "Ed Harbison",
+   "chamber": "senate",
+   "district": "15",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/senate"
+  },
+  {
+   "name": "Marty Harbin",
+   "chamber": "senate",
+   "district": "16",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/senate"
+  },
+  {
+   "name": "Gail Davenport",
+   "chamber": "senate",
+   "district": "17",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/senate"
+  },
+  {
+   "name": "Steven McNeel",
+   "chamber": "senate",
+   "district": "18",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/senate/5093"
+  },
+  {
+   "name": "Blake Tillery",
+   "chamber": "senate",
+   "district": "19",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/senate"
+  },
+  {
+   "name": "Larry Walker",
+   "chamber": "senate",
+   "district": "20",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/senate"
+  },
+  {
+   "name": "Jason Dickerson",
+   "chamber": "senate",
+   "district": "21",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/senate/5088"
+  },
+  {
+   "name": "Harold Jones",
+   "chamber": "senate",
+   "district": "22",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/senate"
+  },
+  {
+   "name": "Max Burns",
+   "chamber": "senate",
+   "district": "23",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/senate"
+  },
+  {
+   "name": "Lee Anderson",
+   "chamber": "senate",
+   "district": "24",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/senate"
+  },
+  {
+   "name": "Rick Williams",
+   "chamber": "senate",
+   "district": "25",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=4905&Session=27"
+  },
+  {
+   "name": "David Lucas",
+   "chamber": "senate",
+   "district": "26",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/senate"
+  },
+  {
+   "name": "Greg Dolezal",
+   "chamber": "senate",
+   "district": "27",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/senate"
+  },
+  {
+   "name": "Donzella James",
+   "chamber": "senate",
+   "district": "28",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/senate"
+  },
+  {
+   "name": "Randy Robertson",
+   "chamber": "senate",
+   "district": "29",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/senate"
+  },
+  {
+   "name": "Tim Bearden",
+   "chamber": "senate",
+   "district": "30",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/senate/62"
+  },
+  {
+   "name": "Jason Anavitarte",
+   "chamber": "senate",
+   "district": "31",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/senate"
+  },
+  {
+   "name": "Kay Kirkpatrick",
+   "chamber": "senate",
+   "district": "32",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/senate"
+  },
+  {
+   "name": "Doc Rhett",
+   "chamber": "senate",
+   "district": "33",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/senate"
+  },
+  {
+   "name": "Kenya Wicks",
+   "chamber": "senate",
+   "district": "34",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/senate/5065"
+  },
+  {
+   "name": "Jaha Howard",
+   "chamber": "senate",
+   "district": "35",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/senate/5090"
+  },
+  {
+   "name": "Nan Orrock",
+   "chamber": "senate",
+   "district": "36",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/senate"
+  },
+  {
+   "name": "Ed Setzler",
+   "chamber": "senate",
+   "district": "37",
+   "district_id": null,
+   "official_page": "https://www.house.ga.gov/Representatives/en-US/member.aspx?Member=203&Session=27"
+  },
+  {
+   "name": "RaShaun Kemp",
+   "chamber": "senate",
+   "district": "38",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/senate/5066"
+  },
+  {
+   "name": "Sonya Halpern",
+   "chamber": "senate",
+   "district": "39",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/senate"
+  },
+  {
+   "name": "Sally Harrell",
+   "chamber": "senate",
+   "district": "40",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/senate"
+  },
+  {
+   "name": "Kim Jackson",
+   "chamber": "senate",
+   "district": "41",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/senate"
+  },
+  {
+   "name": "Brian Strickland",
+   "chamber": "senate",
+   "district": "42",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/senate"
+  },
+  {
+   "name": "Tonya Anderson",
+   "chamber": "senate",
+   "district": "43",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/senate"
+  },
+  {
+   "name": "Elena Parent",
+   "chamber": "senate",
+   "district": "44",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/senate"
+  },
+  {
+   "name": "Clint Dixon",
+   "chamber": "senate",
+   "district": "45",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/senate"
+  },
+  {
+   "name": "Bill Cowsert",
+   "chamber": "senate",
+   "district": "46",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/senate"
+  },
+  {
+   "name": "Frank Ginn",
+   "chamber": "senate",
+   "district": "47",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/senate"
+  },
+  {
+   "name": "Shawn Still",
+   "chamber": "senate",
+   "district": "48",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/senate"
+  },
+  {
+   "name": "Drew Echols",
+   "chamber": "senate",
+   "district": "49",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/senate/5067"
+  },
+  {
+   "name": "Bo Hatchett",
+   "chamber": "senate",
+   "district": "50",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/senate"
+  },
+  {
+   "name": "Steve Gooch",
+   "chamber": "senate",
+   "district": "51",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/senate"
+  },
+  {
+   "name": "Chuck Hufstetler",
+   "chamber": "senate",
+   "district": "52",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/senate"
+  },
+  {
+   "name": "Lanny Thomas",
+   "chamber": "senate",
+   "district": "53",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/senate/5094"
+  },
+  {
+   "name": "Chuck Payne",
+   "chamber": "senate",
+   "district": "54",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/senate"
+  },
+  {
+   "name": "Randal Mangham",
+   "chamber": "senate",
+   "district": "55",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/senate/161"
+  },
+  {
+   "name": "John Albers",
+   "chamber": "senate",
+   "district": "56",
+   "district_id": null,
+   "official_page": "https://www.legis.ga.gov/members/senate"
+  }
+ ]
+}

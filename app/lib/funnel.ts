@@ -66,6 +66,8 @@ export interface LotsHomes { lots: Trio; homes: Trio; homes_gross?: Trio; note?:
 export interface F5Step { applies: boolean; why_not_applied?: string; share: Trio; removed: Trio; basis: Basis; county_rate: boolean; source: string }
 export interface F5Block {
   reach: "reached" | "partly_reached" | "not_reached" | "uncertain";
+  /** Paul (2026-11-30): transit-oriented density with no station area while rail stop data is missing: the reason, no figure. */
+  not_available?: string;
   homes_per_lot?: { min: number; max: number };
   unlocked: LotsHomes;
   fits: LotsHomes & { steps: Record<StepId, F5Step> };
@@ -228,6 +230,8 @@ export function funnelView(o: {
   if (!meta || !byBill) return { ok: false, message: `The funnel is computed bill by bill. Choose one of ${names} in the question bar to see it for ${o.area.name}.` };
   const key = byBill.settings[o.settingKey] ? o.settingKey : "official";
   const b = byBill.settings[key]!;
+  // Paul (2026-11-30): no station area while rail stop data is missing: the reason, no stage figures (never 0)
+  if (b.not_available) return { ok: false, message: `${b.not_available}.` };
   const notes: Note[] = [];
   const f = (p: string) => `${o.paths.funnel}#/bills/${bill}/settings/${key}${p}`;
   const say = (text: string, src: string | null = null) => notes.push({ text, src });

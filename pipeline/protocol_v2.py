@@ -1005,6 +1005,30 @@ def check_evidence_registration(reg: dict, root: Path = ROOT) -> list[str]:
     return errs
 
 
+STRUCTURAL_KIND = "structural change, not a test"
+
+
+def structural_problems(e: dict, root: Path = ROOT) -> list[str]:
+    """D-439: an experiment of kind "structural change, not a test" is registered (with its timestamps) but carries no
+    score: no validation or test role, no pass or fail decision, no score fields, no protocol registration and no result
+    file. Anything that would score it must be registered as a test of its own."""
+    errs = []
+    if not e.get("registered"):
+        errs.append("a structural change keeps its registration date (`registered`)")
+    if e.get("role") in ("validation", "test"):
+        errs.append(f"a structural change cannot have role {e['role']!r}")
+    if str(e.get("decision", "")).lower() in ("pass", "fail", "insufficient evidence", "reject"):
+        errs.append(f"a structural change carries no score (decision {e['decision']!r})")
+    for k in ("protocol", "registration", "registration_sha256", "score", "verdict", "result"):
+        if k in e:
+            errs.append(f"a structural change carries no score field ({k})")
+    n = str(e.get("id", ""))[2:]
+    for rp in (root / f"validation/accuracy/e{n}/result.json", root / f"validation/accuracy/e{n}_result.json"):
+        if rp.exists():
+            errs.append(f"a structural change has a result file ({rp.relative_to(root)})")
+    return errs
+
+
 def scan(root: Path = ROOT) -> list[str]:
     """Errors across the repository: every covered registration file and every v2 experiment entry."""
     p = load_protocol(root)
@@ -1022,6 +1046,9 @@ def scan(root: Path = ROOT) -> list[str]:
     for e in log["experiments"]:
         m = re.fullmatch(r"E-(\d+)", str(e.get("id", "")))
         if not m or int(m.group(1)) < first:
+            continue
+        if e.get("kind") == STRUCTURAL_KIND:  # D-439: a disclosed structural change, registered but never scored
+            errs += [f"{e['id']}: {x}" for x in structural_problems(e, root)]
             continue
         if not (e.get("registered") or e.get("role") in ("validation", "test")):
             continue

@@ -57,6 +57,7 @@ import sys
 from pathlib import Path
 
 from pipeline.briefs import Ctx, Lit, Src, e191_note, e191_plain, inline_md, mm_sensitivity, plain
+from pipeline.record_names import CODE, plain_refs
 
 ROOT = Path(__file__).resolve().parent.parent
 OVERVIEW = ROOT / "docs/MODEL_ASSUMPTIONS_OVERVIEW.md"
@@ -103,6 +104,17 @@ def ctx() -> Ctx:
 
 def md(segs, cell: bool = False) -> str:
     return inline_md(segs, "doc_blocks", cell)
+
+
+def named(segs: list) -> list:
+    """D-446: the same segments with each decision or experiment code written as its record's plain name (the
+    submission documents carry no code; pipeline/record_names.py)."""
+    def one(x):
+        if not (isinstance(x, Lit) and x.kind == "ref" and CODE.fullmatch(x.text)):
+            return x
+        n = plain_refs(x.text)
+        return Lit("ref", n) if re.search(r"\d", n) else n  # a name with digits stays a checked literal (tools/brief_check.py)
+    return [one(x) for x in segs]
 
 
 def pct(c: Ctx, src: str, p: str) -> list:
@@ -764,7 +776,17 @@ def ma_e188(c: Ctx) -> str:
     return md(e188_core(c) + e188_improved(c) + e188_ablations(c, f) + e188_readings(c) + e188_production(c))
 
 
-e188_registration = e188_disclosures = ma_e188
+e188_registration = ma_e188
+
+
+def e188_disclosures(c: Ctx) -> str:
+    """The same text in docs/DISCLOSURES.md, with plain record names in place of the codes (D-446)."""
+    f = _e188_checks_ok(c)
+    core = e188_core(c)
+    if core[0] != Lit("ref", "E-188"):
+        raise SystemExit("e188_core no longer opens with the experiment code: rewrite e188_disclosures")
+    core = ['The fourth model freeze check (test record "fourth model freeze, scored once")'] + core[1:]
+    return md(named(core + e188_improved(c) + e188_ablations(c, f) + e188_readings(c) + e188_production(c)))
 
 
 def e188_implementation(c: Ctx) -> str:
@@ -822,7 +844,17 @@ def d345_plain(c: Ctx) -> str:
             f"{100 * e.v('/county/arms/freeze3/coverage80'):.1f}%, also slightly wide.")
 
 
-d345_disclosures = d345_weakness = d345_ranges
+d345_weakness = d345_ranges
+
+
+def d345_disclosures(c: Ctx) -> str:
+    """The same sentence in docs/DISCLOSURES.md, with plain record names in place of the codes (D-446)."""
+    segs = d345_segs(c)
+    if segs[:6] != ["County ranges were briefly ", Lit("ref", "D-336"), " (", Lit("ref", "D-341"), "). ", Lit("ref", "E-189")]:
+        raise SystemExit("d345_segs no longer opens as the Disclosures copy expects: rewrite d345_disclosures")
+    return md(named(["County ranges were briefly those of the range layer (decision records \"range layer adopted for ranges only\" and "
+                     "\"range layer narrowed to county ranges\"). The county permits check (", Lit("ref", 'test record "2026 county permits check, scored once"'),
+                     ")"] + segs[6:]))
 
 
 # ------------------------------------------------------------------------------------------- range reliability (D-362)

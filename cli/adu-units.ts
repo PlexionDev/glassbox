@@ -14,6 +14,7 @@
  */
 
 import { readFileSync } from "node:fs";
+import { withdrawnTables } from "./withdrawn-inputs.ts";
 import { asyncBufferFromFile, parquetReadObjects } from "hyparquet";
 import { parse as parseYaml } from "yaml";
 import { assertAduTuningRows } from "./adu-lock.ts";
@@ -89,7 +90,7 @@ export async function loadAduUnits(D: number, where: string): Promise<{ units: U
   const FROM = 2019, TO = 2024;
   const emp = new Map((await read<{ geoid: string; year: number; employment: number | null }>("qcew_county_annual", ["geoid", "year", "employment"]))
     .filter((r) => Number(r.year) === FROM || Number(r.year) === TO).map((r) => [`${r.geoid}|${Number(r.year)}`, num(r.employment)]));
-  const laus = new Map((await read<{ geoid: string; year: number; labor_force: number | null }>("laus_county_annual", ["geoid", "year", "labor_force"]))
+  const laus = new Map((withdrawnTables().has("laus_county_annual") ? [] : await read<{ geoid: string; year: number; labor_force: number | null }>("laus_county_annual", ["geoid", "year", "labor_force"])) // D-444
     .filter((r) => Number(r.year) === FROM || Number(r.year) === TO).map((r) => [`${r.geoid}|${Number(r.year)}`, num(r.labor_force)]));
   const growth = (m: Map<string, number>, g: string) => { const a = m.get(`${g}|${FROM}`), b = m.get(`${g}|${TO}`); return a && b ? (b / a) ** (1 / (TO - FROM)) - 1 : 0; };
   const absorptionOf = (g: string): Float64Array => {

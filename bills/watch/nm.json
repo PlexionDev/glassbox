@@ -1,0 +1,319 @@
+{
+ "schema_version": 1,
+ "state": "NM",
+ "state_name": "New Mexico",
+ "checked_utc": "2026-12-01T06:18:37Z",
+ "check_date": "2026-12-01",
+ "verdict": "read",
+ "session": {
+  "name": "2026 Regular Session",
+  "ends": null,
+  "basis": "LegiScan's status codes decide enactment, vetoes and failure."
+ },
+ "rule": {
+  "file": "bills/watch/housing_rule.yaml",
+  "sha256": "5041b5d0243071190d4dd0675b1e457c1b109d53849ed3ae199e1c73a7bd2682",
+  "relevance_sha256": "ca00db3b5186bcca546832228ba95e9776b8a08eec8cd457dc466c05a8fc84d6"
+ },
+ "access": {
+  "channel": "LegiScan API",
+  "reads": [
+   {
+    "url": "https://api.legiscan.com/?op=getMasterList&state=NM",
+    "accessed_utc": "2026-12-01T06:18:38Z",
+    "verdict": "read",
+    "bytes": 294746,
+    "sha256": "1a441bef231458cb9a15d988f4d03be7009f2a8d353f05370cd112dd98b8df84"
+   }
+  ],
+  "session": "2026 Regular Session",
+  "earlier_channels": {
+   "official_retry": [
+    {
+     "host": "www.nmlegis.gov",
+     "robots_url": "https://www.nmlegis.gov/robots.txt",
+     "checked_utc": "2026-12-01T06:18:37Z",
+     "verdict": "robots read",
+     "root_allowed": true
+    },
+    {
+     "host": "nmlegis.gov",
+     "robots_url": "https://nmlegis.gov/robots.txt",
+     "checked_utc": "2026-12-01T06:18:37Z",
+     "verdict": "robots read",
+     "root_allowed": true
+    }
+   ],
+   "reads": [],
+   "open_states": {
+    "channel": "Open States API v3",
+    "reads": [
+     {
+      "url": "https://v3.openstates.org/jurisdictions/ocd-jurisdiction/country:us/state:nm/government?include=legislative_sessions",
+      "accessed_utc": "2026-12-01T06:18:38Z",
+      "verdict": "refused or error",
+      "reason": "HTTPError: HTTP Error 429: Too Many Requests"
+     }
+    ]
+   }
+  },
+  "source": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)"
+ },
+ "bills_in_record": 686,
+ "bills": [
+  {
+   "id": "hb17",
+   "number": "HB 17",
+   "title": "Accessory Dwelling Units In Certain Areas",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Action Postponed Indefinitely",
+   "last_action_date": "2026-01-26",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/NM/bill/HB17/2026",
+   "text_url": null,
+   "matched": [
+    "title: accessory dwelling units?",
+    "title: accessory dwellings?",
+    "title: dwelling units?",
+    "title: dwellings?"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "hb77",
+   "number": "HB 77",
+   "title": "Affordable Housing Revitalization Tax Credit",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Action Postponed Indefinitely",
+   "last_action_date": "2026-02-02",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/NM/bill/HB77/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "hb110",
+   "number": "HB 110",
+   "title": "Housing Development Data Reporting",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Action Postponed Indefinitely",
+   "last_action_date": "2026-02-03",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/NM/bill/HB110/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "hb138",
+   "number": "HB 138",
+   "title": "Zoning Lot Size Requirements",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Action Postponed Indefinitely",
+   "last_action_date": "2026-01-26",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/NM/bill/HB138/2026",
+   "text_url": null,
+   "matched": [
+    "title: zoning",
+    "title: lot sizes?"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "hb139",
+   "number": "HB 139",
+   "title": "Nm Housing Trust Fund",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Action Postponed Indefinitely",
+   "last_action_date": "2026-01-28",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/NM/bill/HB139/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "hb140",
+   "number": "HB 140",
+   "title": "Affordable Housing Act Oversight Duties",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Action Postponed Indefinitely",
+   "last_action_date": "2026-01-28",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/NM/bill/HB140/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "hb167",
+   "number": "HB 167",
+   "title": "Notice Of Sale Of Mobile Home Parks",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Action Postponed Indefinitely",
+   "last_action_date": "2026-01-26",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/NM/bill/HB167/2026",
+   "text_url": null,
+   "matched": [
+    "title: mobile homes?"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "hb274",
+   "number": "HB 274",
+   "title": "Nonconforming Mobile Home Park Lots",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Action Postponed Indefinitely",
+   "last_action_date": "2026-02-02",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/NM/bill/HB274/2026",
+   "text_url": null,
+   "matched": [
+    "title: mobile homes?"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "sb96",
+   "number": "SB 96",
+   "title": "Regulated Child Care Zoning Requirements",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "Signed by Governor - Chapter 62 - Mar. 10",
+   "last_action_date": "2026-03-10",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/NM/bill/SB96/2026",
+   "text_url": null,
+   "matched": [
+    "title: zoning"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "sb100",
+   "number": "SB 100",
+   "title": "Burglary Definition Of Dwelling",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Action Postponed Indefinitely",
+   "last_action_date": "2026-02-19",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/NM/bill/SB100/2026",
+   "text_url": null,
+   "matched": [
+    "title: dwellings?"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "sb144",
+   "number": "SB 144",
+   "title": "Repeal Special Zoning District Act",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Action Postponed Indefinitely",
+   "last_action_date": "2026-01-26",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/NM/bill/SB144/2026",
+   "text_url": null,
+   "matched": [
+    "title: zoning"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  }
+ ],
+ "encoded_checks": [],
+ "summary": "11 housing bills in New Mexico's current record under the written rule; 10 with no final action recorded (10 not reviewed by Glassbox); 11 new or changed since the last check.",
+ "last_read": "2026-12-01T06:18:37Z",
+ "description_check": {
+  "listed_with_description": 11,
+  "listed_title_only": 11
+ },
+ "source": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)"
+}

@@ -13,6 +13,8 @@ import { Fragment, useEffect, useMemo, useRef, useState, type KeyboardEvent } fr
 import { fetchReader } from "../../lib/loader.ts";
 import type { HeroBundle } from "../../lib/hero.ts";
 import { FREEZE } from "../../lib/freeze.ts";
+import { recordName } from "../../lib/provenance.ts";
+import { FigureSources } from "./Provenance.tsx";
 import { formatCount } from "../../lib/stats.ts";
 import { NATIONAL_CLASSES, SMALL_AREA, nationalRows, statePaths, yearsWords, type NationalRow, type StateShape } from "../../lib/national.ts";
 import { readParam, writeParams } from "./url.ts";
@@ -35,7 +37,14 @@ function Reading({ row, years }: { row: NationalRow; years: string }) {
       {row.hasPages
         ? <p><a href={`${BASE}?state=${row.abbr}`}>Bills and reforms for {row.name}</a>{" | "}<a href={`${BASE}states/?state=${row.abbr}`}>State data for {row.name}</a></p>
         : <p className="text-small">Bill and reform results are on this site for Pennsylvania, New Hampshire, Indiana, Kansas and Oklahoma; for {row.abbr === "DC" ? "the District of Columbia" : row.name} this map shows its current-law baseline.</p>}
-      <p className="text-small nat-src">Source: {row.path}#{row.pointer}, run {row.runId}.</p>
+      <p className="text-small nat-src" data-path={`${row.path}#${row.pointer}`}>Source: {recordName(row.path)}, run {row.runId}.</p>
+      <FigureSources key={row.abbr} label="Show sources" meta={{
+        id: `state-${row.abbr.toLowerCase()}`, topic: "national",
+        title: `${row.name}: homes likely permitted under current law`,
+        figure: `${row.name}: 80% range ${formatCount(row.p10)} to ${formatCount(row.p90)} homes, median ${formatCount(row.p50)}`,
+        what: `median and 80% range of homes likely permitted over five years under current law (${years}), no reform`,
+        lines: [`${row.path}#${row.pointer}`, `run ${row.runId}`],
+      }} />
     </>
   );
 }
@@ -174,7 +183,7 @@ export function NationalMap() {
                   <td className="nat-shade-col"><span className={`nat-swatch nat-c${r.cls}`} aria-hidden="true" /> {NATIONAL_CLASSES[r.cls]!.label}</td>
                 </tr>
                 <tr className={`nat-src-row${r.abbr === row.abbr ? " nat-row-sel" : ""}`}>
-                  <td colSpan={4} className="nat-src">Source for {r.name}: <span className="nat-path">{r.path}#{r.pointer}</span>, run {r.runId}</td>
+                  <td colSpan={4} className="nat-src" data-path={`${r.path}#${r.pointer}`}>Source for {r.name}: {recordName(r.path)}, run {r.runId}</td>
                 </tr>
               </Fragment>
             ))}
@@ -182,7 +191,7 @@ export function NationalMap() {
         </table>
       </div>
       <p className="text-note">Current law means no reform: each figure is the number of new homes the state's own published run{draws ? ` (${formatCount(draws)} simulated futures)` : ""} finds likely to be permitted over the five years without any bill, as its median and 80% range (a 1 in 10 chance of fewer than the low end, and a 1 in 10 chance of more than the high end). No national total is shown: each state's range comes from its own run, and ranges do not add up.</p>
-      <p className="text-note">Every figure is copied from its run file at the JSON Pointer shown, through the figures file bundles/hero.json, which records each run file's SHA-256. Boundaries: Census Bureau cartographic boundary files, 1:500,000 (public domain).</p>
+      <p className="text-note">Every figure is copied from its run file, through the figures file bundles/hero.json, which records each run file's SHA-256. Boundaries: Census Bureau cartographic boundary files, 1:500,000 (public domain).</p>
     </>
   );
 }

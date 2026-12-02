@@ -39,12 +39,8 @@
       "abbr": "NH",
       "name": "New Hampshire",
       "runs": {
-        "current": [],
-        "sb282": ["--single-stair", "nh_sb282"]
+        "current": []
       },
-      "extra_choices": [
-        { "id": "single_stair", "kind": "reform", "label": "Single-stair rule (SB 282, 2025)", "description": "Residential buildings up to four floors may have one stairway (RSA 155-A:2, XII). Headline counts the cost saving only.", "run": "sb282", "scenario": "single_stair_scenario", "cost_only": true }
-      ],
       "districts": { "run": "current", "shapes": "outputs/app-districts/nh", "scenarios": [ { "choice": "adu", "bill": "ADU benchmark" }, { "choice": "middle", "bill": "Missing-middle benchmark" } ] }
     },
     {"fips": "18", "abbr": "IN", "name": "Indiana", "runs": {"current": []}, "districts": {"run": "current", "shapes": "outputs/app-districts/in", "scenarios": [{"choice": "adu", "bill": "ADU benchmark"}, {"choice": "middle", "bill": "Missing-middle benchmark"}]}},

@@ -4,39 +4,111 @@
  "total": 7,
  "states": {
   "12": {
-   "status": "match",
-   "report": "match",
-   "seconds": 36.2
+   "status": "accepted (E-200)",
+   "report": "accepted (E-200)",
+   "changed": {
+    "missing_middle_benchmark_five_year_p50": [
+     25180,
+     16833
+    ],
+    "constraint_zoning": [
+     0,
+     18
+    ],
+    "constraint_none dominant": [
+     18,
+     0
+    ]
+   },
+   "seconds": 15.5
   },
   "33": {
-   "status": "match",
-   "report": "match",
-   "seconds": 15.3
+   "status": "accepted (E-200)",
+   "report": "accepted (E-200)",
+   "changed": {},
+   "seconds": 11.7
   },
   "39": {
-   "status": "match",
-   "report": "match",
-   "seconds": 41.8
+   "status": "accepted (E-200)",
+   "report": "accepted (E-200)",
+   "changed": {
+    "missing_middle_benchmark_five_year_p50": [
+     6025,
+     3991
+    ],
+    "constraint_zoning": [
+     0,
+     11
+    ],
+    "constraint_none dominant": [
+     11,
+     0
+    ]
+   },
+   "seconds": 16.3
   },
   "42": {
-   "status": "match",
-   "report": "match",
-   "seconds": 28.4
+   "status": "accepted (E-200)",
+   "report": "accepted (E-200)",
+   "changed": {},
+   "seconds": 17.6
   },
   "48": {
-   "status": "match",
-   "report": "match",
-   "seconds": 78.4
+   "status": "accepted (E-200)",
+   "report": "accepted (E-200)",
+   "changed": {
+    "missing_middle_benchmark_five_year_p50": [
+     33660,
+     20945
+    ],
+    "constraint_zoning": [
+     0,
+     44
+    ],
+    "constraint_none dominant": [
+     44,
+     0
+    ]
+   },
+   "seconds": 28.5
   },
   "53": {
-   "status": "match",
-   "report": "match",
-   "seconds": 27.9
+   "status": "accepted (E-200)",
+   "report": "accepted (E-200)",
+   "changed": {
+    "missing_middle_benchmark_five_year_p50": [
+     8288,
+     5347
+    ],
+    "constraint_zoning": [
+     0,
+     26
+    ],
+    "constraint_none dominant": [
+     26,
+     0
+    ]
+   },
+   "seconds": 13.2
   },
   "06": {
-   "status": "match",
-   "report": "match",
-   "seconds": 25.2
+   "status": "accepted (E-200)",
+   "report": "accepted (E-200)",
+   "changed": {
+    "missing_middle_benchmark_five_year_p50": [
+     60626,
+     38892
+    ],
+    "constraint_zoning": [
+     0,
+     38
+    ],
+    "constraint_none dominant": [
+     38,
+     0
+    ]
+   },
+   "seconds": 15.3
   }
  }
 }

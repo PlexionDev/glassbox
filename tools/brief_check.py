@@ -131,6 +131,8 @@ LITERALS: dict[str, object] = {
             "D-336", "E-189", "validation/d336/diagnostic.json", "limit 72", "pipeline/d336_ranges.py", "D-341",
             # D-345: the E-189 fallback (freeze-3 ranges restored)
             "D-345",
+            # D-446: a plain record name with digits in the Disclosures copy of the D-345 sentence
+            'test record "2026 county permits check, scored once"',
             # D-347: E-191 closed at its development gate (the note beside D-287)
             "E-191", "D-347",
             # D-362: range reliability, placebo power, the parking restatement, the Skill margin and the Overview's fiscal note
