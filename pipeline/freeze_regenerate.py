@@ -138,7 +138,13 @@ STEPS = (
     ["node", "app/scripts/build-hero-bundles.ts", "--outputs", "outputs"],
     ["node", "app/scripts/build-outputs.ts", "--sample"],  # docs/generated/outputs: the output samples quote run IDs and bundle hashes
     [sys.executable, "-m", "pipeline.briefs"],  # the PDFs (local, not committed) printed again from the remade pages, for R14
-    [sys.executable, "tools/brief_check.py"],  # R14 last, over every remade file
+    # D-452: the published bundles no step remade (found by the version 6 rerun), from committed records only, no network:
+    # the bill pickers' file and the legislator files (D-442) and the sources view (D-443), last as it reads the others
+    [sys.executable, "-m", "bills.watch", "run", "--offline"],
+    [sys.executable, "-m", "bills.watch", "app"],
+    [sys.executable, "-m", "bills.members", "build"],
+    ["node", "app/scripts/build-provenance.ts"],
+    [sys.executable, "tools/brief_check.py"],  # R14 last, over every remade file (main runs it after the restore guard)
 )
 
 
@@ -256,8 +262,10 @@ def main(run=subprocess.run, dry_run: bool = False, version_change: bool = False
         if (ROOT / d).exists():
             (PREVIOUS / d).parent.mkdir(parents=True, exist_ok=True)
             shutil.move(str(ROOT / d), str(PREVIOUS / d))
+    steps = version_change_steps(name=version_name)[:-1] if version_change else list(STEPS)
+    assert "tools/brief_check.py" in steps[-1]
     try:
-        for cmd in (version_change_steps(name=version_name)[:-1] if version_change else STEPS):
+        for cmd in steps[:-1]:
             run(cmd, cwd=ROOT, check=True)
     except BaseException:
         for d in STALE:
@@ -266,6 +274,9 @@ def main(run=subprocess.run, dry_run: bool = False, version_change: bool = False
                 (ROOT / d).parent.mkdir(parents=True, exist_ok=True)
                 shutil.move(str(PREVIOUS / d), str(ROOT / d))
         raise
+    # R14, the last step, over every remade file (D-452: after the run folders are complete, so a failure here keeps the
+    # remade runs for the fix and a rerun of this check; it still fails the regeneration)
+    run(steps[-1], cwd=ROOT, check=True)
     if version_change:
         # D-452: the check that replaces the two skipped ones. It runs after the run folders are complete, so a moved figure
         # with no reason fails the regeneration (non-zero exit) without discarding the remade runs: add the reason to
