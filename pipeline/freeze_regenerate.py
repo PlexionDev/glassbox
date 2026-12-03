@@ -92,6 +92,9 @@ STEPS = (
     # which no step made, so a fresh freeze worktree could not remake them; remade here from data/processed/districts.
     *([sys.executable, "-m", "districts.app_shapes", "--state", st] for st in ("PA", "NH", "IN", "KS", "OK")),
     BUNDLES,  # answers and districts for every state (the lens line is rewritten after the lens bundle, below)
+    # D-452: the yearly blocks the workspace cites (validation/yearly/pa_<run>_yearly_outputs.json, D-318, D-320), copied
+    # from the bundle runs just made, which carry yearly_outputs as their last field
+    ["node", "app/scripts/build-workspace.ts", "--extract-yearly", "outputs/app-runs"],
     ["node", "app/scripts/build-workspace.ts"],
     [sys.executable, "-m", "pipeline.funnel_runs"],  # outputs/funnel_geo/runs/<bill>/ from the grid's official runs
     ["node", "parta/l0.ts", "--draws", "5000", "--out", "outputs/funnel_geo/l0_draws.json"],
