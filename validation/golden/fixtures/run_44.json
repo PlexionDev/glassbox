@@ -3,14 +3,14 @@
  "mode": "fixtures",
  "draws": 300,
  "sensitivity_draws": 60,
- "sha256": "712e55cd5ec88950b721e3289c8e059d58f3540b54b569fdc308edf4e942f41d",
- "experiment": "D-447",
+ "sha256": "15f3d3bb66c4bed33771fb10477a35199e0335513c421b422adad5f6f16fd3b8",
+ "experiment": "E-200",
  "summary": {
   "baseline_p50": 8041,
   "baseline_p10": 6225,
   "baseline_p90": 10980,
   "adu_benchmark_five_year_p50": 510,
-  "missing_middle_benchmark_five_year_p50": 919,
+  "missing_middle_benchmark_five_year_p50": 574,
   "parking_benchmark_five_year_p50": 171,
   "tod_benchmark_five_year_p50": 440,
   "fee_benchmark_five_year_p50": 457,
@@ -20,8 +20,8 @@
   "constraint_seasonal / second-home market": 1,
   "constraint_value gap": 0,
   "constraint_demand": 0,
-  "constraint_zoning": 0,
-  "constraint_none dominant": 4,
+  "constraint_zoning": 4,
+  "constraint_none dominant": 0,
   "napkin_ok": "true"
  }
 }

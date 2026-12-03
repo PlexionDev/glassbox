@@ -57,6 +57,7 @@ SOURCE_PREFIXES = ("docs/generated/runs/", "bills/definitions/", "validation/exp
                    "validation/accuracy/e189_result.json",  # D-345: the E-189 result behind the freeze-3 fallback (limit 72, W11, disclosures)
                    "validation/accuracy/e191/dev_readings.json",  # D-347: the E-191 refit, stopped at its development gate (beside D-287)
                    "validation/accuracy/e196/result.json", "validation/accuracy/e196/forecast.json",  # D-428: the Spokane tuning case scored once (E-196)
+                   "validation/e200/",  # D-441: E-200 range scales, in-sample calibration and the Census-imputed permit flag (limits 100 to 102)
                    "validation/protocol_v2.json",  # D-303: the held-out episode count and minimum in limit 51
                    # D-352: the dashboard's generated outputs (docs/generated/outputs/) cite the committed app bundles,
                    # each checked here against its runs (workspace, history, places, levers, accuracy) or by its own

@@ -9,7 +9,8 @@ What:   validation/forecast_ledger.jsonl holds one JSON row per published foreca
         any committed version of the ledger (every commit that touched it, HEAD included) is not an unchanged prefix of
         the working file (rows were edited or removed). Where two lines of history each appended rows and were merged,
         a version may instead appear unchanged and in order with only rows from other committed versions among its
-        own (D-320).
+        own (D-320). A row may carry "replaces" (the run ID, file and SHA-256 of an earlier row it supersedes, and why;
+        D-450); the earlier row stays unchanged.
 Why:    A forecast can be checked against its outcome later only if what was published, and when, is fixed in a record
         that cannot be quietly rewritten. Git history already holds every run file; the ledger lists them in one place
         with their hashes, and history rewrites are refused (D-262).
@@ -146,9 +147,18 @@ def check(root: Path = ROOT) -> list[str]:
     keys = [(r["run_id"], r["sha256"]) for r in rows]
     if len(keys) != len(set(keys)):
         problems.append(f"{REL}: a row is repeated")
+    base = {"run_id", "file", "date", "sha256", "model_code_sha256"}
     for r in rows:
-        if set(r) != {"run_id", "file", "date", "sha256", "model_code_sha256"}:
+        # D-450: a row may also say which earlier row it replaces ("replaces": that row's run ID, file and SHA-256, and
+        # why); the earlier row stays in the ledger, unchanged, and must be present
+        if set(r) != base and set(r) != base | {"replaces"}:
             problems.append(f"{REL}: row {r.get('run_id')} has fields {sorted(r)}")
+        elif "replaces" in r:
+            rep = r["replaces"]
+            if not isinstance(rep, dict) or set(rep) != {"run_id", "file", "sha256", "reason"}:
+                problems.append(f"{REL}: row {r.get('run_id')} has a malformed replaces field")
+            elif (rep["run_id"], rep["sha256"]) not in set(keys) or rep["run_id"] == r["run_id"]:
+                problems.append(f"{REL}: row {r.get('run_id')} replaces a row that is not in the ledger")
     for p in published(root):
         if (p["run_id"], p["sha256"]) not in set(keys):
             problems.append(f"{p['file']} (run {p['run_id']}) is published but not in {REL}: run python -m pipeline.forecast_ledger append")

@@ -77,6 +77,28 @@ export function applyConditions(b: BaselineResult, mult: Float64Array[]): Baseli
     return { ...c, byYear: countyYearDraws[i]!.map(range), total: range(total) };
   });
   const state = { ...b.state, byYear: stateYear.map(range), total: range(stateTotalDraws) };
+  if (b.e200) {
+    // E-200 (D-441): the same multipliers on the widened draws; P50s from the conditioned freeze-5 draws, ends from the
+    // conditioned widened draws, the state's from its own widened draws (not the sum of the counties')
+    const a = b.e200;
+    if (!a.countyYearDraws) throw new Error("applyConditions: E-200 range draws need keepCountyYearDraws");
+    const altCY = a.countyYearDraws.map((cy) => cy.map((yd, h) => Float64Array.from(yd, (x, d) => x * mult[h]![d]!)));
+    const altSY = a.stateYearDraws.map((yd, h) => Float64Array.from(yd, (x, d) => x * mult[h]![d]!));
+    const altST = new Float64Array(D);
+    for (let h = 0; h < H; h++) for (let d = 0; d < D; d++) altST[d]! += altSY[h]![d]!;
+    const merged = counties.map((c, i) => {
+      const t = new Float64Array(D);
+      for (const yd of altCY[i]!) for (let d = 0; d < D; d++) t[d]! += yd[d]!;
+      return { ...c, byYear: c.byYear.map((r, h) => d336Range(r, range(altCY[i]![h]!))), total: d336Range(c.total, range(t)) };
+    });
+    return {
+      ...b, counties: merged,
+      state: { ...state, byYear: state.byYear.map((r, h) => d336Range(r, range(altSY[h]!))), total: d336Range(state.total, range(altST)) },
+      stateTotalDraws, countyYearDraws, countyTotalDraws: undefined,
+      e200: { stateTotalDraws: altST, stateYearDraws: altSY, countyYearDraws: altCY,
+        freeze3: { state: { byYear: state.byYear, total: state.total }, counties: counties.map((c) => ({ geoid: c.geoid, byYear: c.byYear, total: c.total })) } },
+    };
+  }
   if (!b.d336) return { ...b, counties, state, stateTotalDraws, countyYearDraws, countyTotalDraws: undefined };
   // D-336: the same multipliers on the range draws; county P50 from the conditioned freeze-3 draws, P10 and P90 from the
   // conditioned D-336 draws. D-341: the state ranges stay freeze-3's (the D-336 state sums are kept for diagnostics only).

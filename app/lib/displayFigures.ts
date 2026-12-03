@@ -11,6 +11,8 @@
  * Inputs/outputs: plain JSON values; no I/O.
  */
 
+import { stateCoverageText } from "./plain.ts";
+
 export interface DisplayFigure { src: string; ptr: string; rule: "int" | "sig2" | "pct"; dp?: number; text: string }
 export interface DisplayFiguresFile {
   schema_version: string; decision: string; about: string;
@@ -80,14 +82,28 @@ export function middleBand(q: [number, number, number], m: CensusMark, scaleMax 
   };
 }
 
+/** D-441: the state ranges' measured back-test coverage by window and pace (wording in app/lib/plain.ts); null until
+ *  the display bundle carries the figures. */
+export function stateCoverage(f: DisplayFiguresFile | null): { text: string; cites: string[] } | null {
+  const ids = ["state_fast_y1_5", "state_fast_y2_6", "state_other_y1_5", "state_other_y2_6"];
+  if (!f || !ids.every((id) => f.figures[id])) return null;
+  const share = (id: string) => { const m = /^(\d+(?:\.\d+)?)%$/.exec(f.figures[id]!.text.trim()); return m ? Number(m[1]) / 100 : null; };
+  return { text: stateCoverageText((id) => f.figures[id]!.text, share), cites: ids.map((id) => cite(f, id)) };
+}
+
 /** The bust-window coverage line beside a range (state ranges; county ranges in brackets). */
 export function bustCoverage(f: DisplayFiguresFile | null): { text: string; cites: string[] } | null {
   if (!f) return null;
   const ids = ["bust_state_y1_5", "bust_state_y2_6", "bust_county_y1_5", "bust_county_y2_6"];
   if (!ids.every((id) => f.figures[id])) return null;
+  // E-200 (D-441): with the widened ranges' in-sample figures in the bundle, the line says what the widening did
+  const wideIds = ["widened_state_y1_5", "widened_state_y2_6", "widened_county_y1_5", "widened_county_y2_6"];
+  const wide = wideIds.every((id) => f.figures[id]);
   const t = (id: string) => f.figures[id]!.text;
   return {
-    text: `In back-tests whose windows ran into a bust, state 80% ranges held ${t("bust_state_y1_5")} of outcomes over years one to five and ${t("bust_state_y2_6")} over years two to six (county ranges ${t("bust_county_y1_5")} and ${t("bust_county_y2_6")}), so in a period that runs into a bust these ranges are likely too narrow. On later start years the state ranges held more.`,
-    cites: ids.map((id) => cite(f, id)),
+    text: wide
+      ? `In back-tests whose windows ran into a bust, the earlier state 80% ranges held ${t("bust_state_y1_5")} of outcomes over years one to five and ${t("bust_state_y2_6")} over years two to six (county ranges ${t("bust_county_y1_5")} and ${t("bust_county_y2_6")}). The ranges shown are widened by rules fitted on those same back-tests, so on them they now hold ${t("widened_state_y1_5")} and ${t("widened_state_y2_6")} (county ${t("widened_county_y1_5")} and ${t("widened_county_y2_6")}); that is a fit to outcomes already seen, not a test. The ranges of the homes a reform adds are not checked against any real outcome.`
+      : `In back-tests whose windows ran into a bust, state 80% ranges held ${t("bust_state_y1_5")} of outcomes over years one to five and ${t("bust_state_y2_6")} over years two to six (county ranges ${t("bust_county_y1_5")} and ${t("bust_county_y2_6")}), so in a period that runs into a bust these ranges are likely too narrow. On later start years the state ranges held more.`,
+    cites: [...ids, ...(wide ? wideIds : [])].map((id) => cite(f, id)),
   };
 }

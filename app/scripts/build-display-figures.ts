@@ -25,6 +25,8 @@ export const SOURCES = {
   e074pa: "validation/experiments/e074/rerun/run_42.json",
   e074nh: "validation/experiments/e074/rerun/run_33.json",
   e188: "validation/accuracy/e188_result.json",
+  // E-200 (D-441): the same back-test rows after the widening (in-sample)
+  e200: "validation/e200/calibration.json",
 } as const;
 type Src = keyof typeof SOURCES;
 const SPEC: Record<string, { src: Src; ptr: string; rule: DisplayFigure["rule"]; dp?: number }> = {
@@ -42,6 +44,15 @@ const SPEC: Record<string, { src: Src; ptr: string; rule: DisplayFigure["rule"];
   bust_state_y2_6: { src: "e188", ptr: "/humming_criteria/y2_6/freeze3/1_calibration/state/coverage_80", rule: "pct", dp: 1 },
   bust_county_y1_5: { src: "e188", ptr: "/humming_criteria/y1_5/freeze3/1_calibration/county/coverage_80", rule: "pct", dp: 1 },
   bust_county_y2_6: { src: "e188", ptr: "/humming_criteria/y2_6/freeze3/1_calibration/county/coverage_80", rule: "pct", dp: 1 },
+  widened_state_y1_5: { src: "e200", ptr: "/windows/h1_5/state/in_sample_production/coverage_80_after", rule: "pct", dp: 1 },
+  widened_state_y2_6: { src: "e200", ptr: "/windows/h2_6/state/in_sample_production/coverage_80_after", rule: "pct", dp: 1 },
+  widened_county_y1_5: { src: "e200", ptr: "/windows/h1_5/county/in_sample_production/coverage_80_after", rule: "pct", dp: 1 },
+  widened_county_y2_6: { src: "e200", ptr: "/windows/h2_6/county/in_sample_production/coverage_80_after", rule: "pct", dp: 1 },
+  // D-441 (coordinator ruling 1): the state ranges' measured back-test coverage by window and the state's pace at the start
+  state_fast_y1_5: { src: "e200", ptr: "/windows/h1_5/state/by_cell/above/coverage_80_before", rule: "pct", dp: 1 },
+  state_fast_y2_6: { src: "e200", ptr: "/windows/h2_6/state/by_cell/above/coverage_80_before", rule: "pct", dp: 1 },
+  state_other_y1_5: { src: "e200", ptr: "/windows/h1_5/state/by_cell/all/coverage_80_before", rule: "pct", dp: 1 },
+  state_other_y2_6: { src: "e200", ptr: "/windows/h2_6/state/by_cell/all/coverage_80_before", rule: "pct", dp: 1 },
 };
 
 export function at(doc: unknown, ptr: string): unknown {

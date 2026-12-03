@@ -9,6 +9,7 @@ import { useEffect, useState } from "react";
 import { fetchReader } from "../../lib/loader.ts";
 import { FILE_LABEL, figureText, parseScorecard, tally, type Anchor, type ScoreTest, type ScorecardFile } from "../../lib/scorecard.ts";
 import { namedCodes } from "../../lib/plain.ts";
+import { parseDisplayFigures, stateCoverage, type DisplayFiguresFile } from "../../lib/displayFigures.ts";
 import { FigureSources } from "./Provenance.tsx";
 
 const reader = fetchReader(`${import.meta.env.BASE_URL}bundles`);
@@ -81,6 +82,10 @@ export function Scorecard() {
   const [f, setF] = useState<ScorecardFile | null>(null);
   const [err, setErr] = useState<string | null>(null);
   useEffect(() => { reader.json("scorecard.json").then((x) => setF(parseScorecard(x))).catch((e: unknown) => setErr(String(e))); }, []);
+  // D-441: how often the state ranges held the real count in back-tests that ran into a downturn (left out if not loaded)
+  const [figs, setFigs] = useState<DisplayFiguresFile | null>(null);
+  useEffect(() => { reader.json("display_figures.json").then((x) => setFigs(parseDisplayFigures(x))).catch(() => setFigs(null)); }, []);
+  const stateCov = stateCoverage(figs);
 
   if (err) return <div role="alert" className="panel panel-error"><h1>Test record</h1><p>The test record could not be loaded, so nothing is shown.</p></div>;
   if (!f) return <p aria-live="polite">Loading the test record.</p>;
@@ -94,6 +99,7 @@ export function Scorecard() {
       <p>For each test, the forecast and the rule for passing were committed to the project's code repository, with a fingerprint of the file, before the answer existed. The answer was then read and scored one time. No test was scored again, and a failed test stays on this page. Where a rule was changed before scoring, the change is stated with the test and in its files.</p>
       <p className="sc-tally" aria-live="polite">{n.scored} tests scored: {n.Pass} passed, {n.Fail} failed, {n["Not enough evidence"]} gave not enough evidence. {n.waiting} waiting for data.</p>
       <p className="sc-fresh">{f.fresh_cases.text}</p>
+      {stateCov && <p className="sc-fresh" data-state-coverage="1" title={namedCodes(stateCov.cites.join("; "))}>{stateCov.text}</p>}
       <details className="sc-how">
         <summary>How to read this page</summary>
         <ul>

@@ -4,69 +4,111 @@
  "total": 7,
  "states": {
   "12": {
-   "status": "match",
-   "report": "match",
-   "seconds": 15.3
-  },
-  "33": {
-   "status": "accepted (E-198)",
-   "report": "accepted (E-198)",
+   "status": "accepted (E-200)",
+   "report": "accepted (E-200)",
    "changed": {
-    "baseline_p50": [
-     26898,
-     28051
+    "missing_middle_benchmark_five_year_p50": [
+     25180,
+     16833
     ],
-    "baseline_p10": [
-     21599,
-     22897
+    "constraint_zoning": [
+     0,
+     18
     ],
-    "baseline_p90": [
-     39627,
-     40748
-    ],
-    "parking_benchmark_five_year_p50": [
-     321,
-     338
-    ],
-    "fee_benchmark_five_year_p50": [
-     1249,
-     1312
-    ],
-    "net_homes_p50": [
-     26196,
-     27297
-    ],
-    "net_homes_with_mh_placed_p50": [
-     27403,
-     28736
+    "constraint_none dominant": [
+     18,
+     0
     ]
    },
-   "seconds": 11.4
+   "seconds": 15.5
+  },
+  "33": {
+   "status": "accepted (E-200)",
+   "report": "accepted (E-200)",
+   "changed": {},
+   "seconds": 11.7
   },
   "39": {
-   "status": "match",
-   "report": "match",
-   "seconds": 16.2
+   "status": "accepted (E-200)",
+   "report": "accepted (E-200)",
+   "changed": {
+    "missing_middle_benchmark_five_year_p50": [
+     6025,
+     3991
+    ],
+    "constraint_zoning": [
+     0,
+     11
+    ],
+    "constraint_none dominant": [
+     11,
+     0
+    ]
+   },
+   "seconds": 16.3
   },
   "42": {
-   "status": "match",
-   "report": "match",
-   "seconds": 16.8
+   "status": "accepted (E-200)",
+   "report": "accepted (E-200)",
+   "changed": {},
+   "seconds": 17.6
   },
   "48": {
-   "status": "match",
-   "report": "match",
-   "seconds": 27.4
+   "status": "accepted (E-200)",
+   "report": "accepted (E-200)",
+   "changed": {
+    "missing_middle_benchmark_five_year_p50": [
+     33660,
+     20945
+    ],
+    "constraint_zoning": [
+     0,
+     44
+    ],
+    "constraint_none dominant": [
+     44,
+     0
+    ]
+   },
+   "seconds": 28.5
   },
   "53": {
-   "status": "match",
-   "report": "match",
+   "status": "accepted (E-200)",
+   "report": "accepted (E-200)",
+   "changed": {
+    "missing_middle_benchmark_five_year_p50": [
+     8288,
+     5347
+    ],
+    "constraint_zoning": [
+     0,
+     26
+    ],
+    "constraint_none dominant": [
+     26,
+     0
+    ]
+   },
    "seconds": 13.2
   },
   "06": {
-   "status": "match",
-   "report": "match",
-   "seconds": 14.9
+   "status": "accepted (E-200)",
+   "report": "accepted (E-200)",
+   "changed": {
+    "missing_middle_benchmark_five_year_p50": [
+     60626,
+     38892
+    ],
+    "constraint_zoning": [
+     0,
+     38
+    ],
+    "constraint_none dominant": [
+     38,
+     0
+    ]
+   },
+   "seconds": 15.3
   }
  }
 }

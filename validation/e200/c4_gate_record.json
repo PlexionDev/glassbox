@@ -1,0 +1,24 @@
+{
+ "experiment": "E-200",
+ "decision": "D-441",
+ "change": "C4_within_county_spread",
+ "what": "the record of the registered C4 gate's single score (validation/e200/c4_gate.json, written by cli/calibrate-sigma.ts GLASSBOX_SIGMA_COUNTY_SPREAD=gate after the gate was committed in 5d4237cf8)",
+ "gate_file": "validation/e200/c4_gate.json",
+ "gate_sha256": "b39b3c09cf47dda8099180b4925279632edf6690322d15641d2eb3ad7e6903fd",
+ "registration": "validation/registrations/e200_registration.json",
+ "registration_sha256": "e1b24d47aea72cfbbabc9bcf9b4b719c2478ea2468dd8306b49b8a30f60609d4",
+ "gate_committed_in": "5d4237cf84125342c3dea05ba78eff6ba5b6a18b",
+ "scored_utc": "2026-11-27T11:56:34Z",
+ "result": "FAIL",
+ "readings": {
+  "result": "FAIL",
+  "mean_abs_log_error_off": 0.6549,
+  "mean_abs_log_error_on": 0.6786,
+  "paired_difference": 0.0236,
+  "paired_se": 0.0252,
+  "margin": 0.02,
+  "county_years": 66,
+  "counties": 34
+ },
+ "effect": "C4 is closed, switched off: the statewide yield dispersion stays; the county spread is not used anywhere in the model (registration: otherwise yield_dispersion_county_spread = 0). Nothing is retuned on this result."
+}

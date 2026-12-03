@@ -30,7 +30,7 @@ import {
 } from "../../../lib/workspace.ts";
 import { evidenceLabels, f5SettingKey, leversQuery, loadLevers, overlayWorkspace, parseLevers, resolveLevers, resultLabel, type LeversFile, type Resolved, type Settings } from "../../../lib/levers.ts";
 import { MEDIANS_NOTE, answerLine, confidencePlain, workspaceCaveats } from "../../../lib/results.ts";
-import { bustCoverage, censusBasis, lowerEstimates, parseDisplayFigures, type DisplayFiguresFile } from "../../../lib/displayFigures.ts";
+import { bustCoverage, censusBasis, lowerEstimates, parseDisplayFigures, stateCoverage, type DisplayFiguresFile } from "../../../lib/displayFigures.ts";
 import { BustCoverage, LowerEstimates } from "./RangeContext.tsx";
 import { CaveatLine } from "./CaveatLine.tsx";
 import { DOC_KINDS } from "../../../lib/outputs/generate.ts";
@@ -289,6 +289,7 @@ export function Workspace() {
   });
   const lower = view.geo.kind === "state" && choice && !yours && isMiddle(view.policy) ? lowerEstimates(figs, st, view.policy) : null;
   const bust = bustCoverage(figs);
+  const stateCov = stateCoverage(figs); // D-441: the state ranges' measured back-test coverage
   const answerSrc = choice ? (st === "PA" ? citeSource(wsE, forecast?.addedFive ?? null) : src.results) : st === "PA" ? citeSource(wsE, forecast?.currentFive ?? null) : src.results;
   const conf = confidencePlain(answers, choice, view.economy, { state: view.geo.kind === "state", kind: resolved.kind });
 
@@ -398,6 +399,7 @@ export function Workspace() {
         <CaveatLine set={caveatsHere} where="answer" />
         <LowerEstimates rows={lower} range={addedQ ? `${formatCount(addedQ[0])} to ${formatCount(addedQ[2])}` : null} q={addedQ} mark={censusBasis(figs, st, view.policy)} src={answerSrc} />
         {(addedQ || (!choice && currentQ)) && !reach && <BustCoverage line={bust} />}
+        {(addedQ || (!choice && currentQ)) && !reach && <BustCoverage line={stateCov} />}
         <div className="ws-answer-meta">
           {badge}{backToOfficial}
           {conf && <p className="ws-conf">{conf}</p>}
@@ -458,6 +460,7 @@ export function Workspace() {
           {backToOfficial}
           <RangesNote ranges={answers.ranges} />
           <BustCoverage line={bust} />
+          <BustCoverage line={stateCov} />
           <BaselineLawsPanel abbr={st} />
           <p className="ws-note">Hover a figure for its exact source.</p>
           <PanelSources panel="five" figure={`${name}: next five years, ${period}`} topic={choice ? "reform" : "baseline"} lines={[

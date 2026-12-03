@@ -228,6 +228,8 @@ export const RECORD_NAMES: Record<string, { kind: RecordKind; name: string; file
   "D-431": d("held re-tuned missing-middle alternative rerun"),
   "D-432": d("plain words on screen"),
   "D-433": d("national map and plain record names"),
+  "D-441": d("ranges widened where back-tests that ran into a bust found them too narrow"),
+  "D-450": d("October forecast records rebuilt on model version 6"),
   "D-439": d("state laws already in the current-law path"),
   "D-436": d("site menu and links into the workspace"),
   "D-437": d("the front door: the 3D map intro"),
@@ -290,6 +292,7 @@ export const RECORD_NAMES: Record<string, { kind: RecordKind; name: string; file
   "E-194": t("Market lens balance against later rent growth, scored once"),
   "E-196": t("Spokane, scored once"),
   "E-197": t("October 2026 permits check, waiting", DEC),
+  "E-200": t("range widening calibrated on past back-tests, October 2026 check waiting", DEC),
   "E-198": e("state law ledgers in the current-law path (not a test)"),
   R1: { kind: "rule", name: "the Rules Gate's secret scan", file: "RULES-GATE.md" },
   R2: { kind: "rule", name: "the Rules Gate's dependency licence check", file: "RULES-GATE.md" },
@@ -371,3 +374,15 @@ export function plainCodes(s: string): string {
 export function hasCode(s: string): boolean {
   return /\b(?:[DE]-\d{2,3}[a-z]?|R1[0-9])\b|\bL[0-8]\b|freeze-3/.test(s) || PLANNING.test(s);
 }
+
+/**
+ * D-441 (coordinator ruling 1): the plain sentence on how often the state 80% ranges held the real count in back-tests
+ * whose windows ran into the 2006 to 2011 downturn, by window and by the state's building pace at the start. `fig` gives
+ * each figure's shown text and `share` its value (0 to 1) for the rounded phrase; the state ranges are not widened.
+ */
+export function stateCoverageText(fig: (id: string) => string, share: (id: string) => number | null): string {
+  const s = share("state_fast_y2_6");
+  const rough = s === null ? "" : s < 0.4 ? " (less than half the time)" : s <= 0.6 ? " (about half the time)" : s < 0.75 ? " (about two times in three)" : "";
+  return `How often the state ranges held the real count: in past back-tests whose five years ran into the 2006 to 2011 downturn, the state 80% range held it ${fig("state_fast_y1_5")} of the time over years one to five and ${fig("state_fast_y2_6")} over years two to six${rough} where the state had been building faster than its long-run pace, and ${fig("state_other_y1_5")} and ${fig("state_other_y2_6")} where it had not. When it missed, the real count was usually below the range. The state ranges are not widened for this: a widening fitted to those back-tests made the ranges too wide on other years, so it was not used.`;
+}
+
