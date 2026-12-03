@@ -11,6 +11,8 @@ Rule-based bill reader and bill definitions for the Pennsylvania bills (CLAUDE.m
 
 Status, sponsors and printer's numbers are as of 2026-10-16 from each bill's page on palegis.us (recorded in each definition).
 
+Model version 6 (D-440, E-199) adds two scenario inputs for the ADU bills, on the all-types headline: `--adu-attached-lots on` (rowhouse and twin lots as a second lot pool, with the ADU types they can hold; HB 2186 only, since SB 1346 reaches single-family detached lots) and `--adu-size-cap hb2186|sb1346` (the half-the-house size limit, by AHS house floor areas). Both live in `cli/adu-lots.ts` with their parameters in `assumptions/version6/adu_bill_lots.yaml`. The overlays above stay as published until the bill runs are rerun for version 6, because the committed results extract must come from each overlay's own command; the version 6 mapping is written beside the clauses it changes in `rules/hb2186.yaml` (eligible_lots, max_size_cap_floor) and `rules/sb1346.yaml` (max_size_cap_floor). With it, HB 2186's command becomes `node cli/run.ts --state 42 --adu-attached-lots on --adu-headline all_types --adu-size-cap hb2186` and SB 1346's `node cli/run.ts --state 42 --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --adu-size-cap sb1346`.
+
 ## Files
 
 | Path | What |

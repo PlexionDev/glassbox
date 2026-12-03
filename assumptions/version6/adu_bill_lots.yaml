@@ -1,0 +1,47 @@
+version: adu-bill-lots-v1
+# ADU bills on attached one-family lots and the half-the-house size limit (D-440, E-199; cli/adu-lots.ts).
+# Read ONLY when a run sets --adu-attached-lots or --adu-size-cap (the HB 2186 and SB 1346 bill runs); this sub-folder
+# is not loaded with assumptions/*.yaml, so no other run changes. Both values were set from their sources before any run
+# of the changed model; neither was chosen from a retrocast, an E-series result or any scored validation result.
+# The home shares these work with (floor area, basements, garages, lot size) are in assumptions/adu_lot_stock.json.
+parameters:
+  - id: adu_attached_lot_uptake_ratio
+    label: "ADU uptake on an attached one-family lot (rowhouse or twin), relative to a detached lot where the same type is possible"
+    value: 0.5
+    distribution: { type: triangular, min: 0.2, mode: 0.5, max: 1.0 }
+    units: ratio to the type's uptake level on detached lots
+    source: Judgment (no published count of ADUs built on rowhouse or twin lots was found under open terms)
+    citation: >-
+      None. The levels are fitted on California's ADU permits per detached lot where each type is possible (E-053,
+      E-054); no state or city with open permit records separates ADUs on attached lots. The only city with many such
+      lots in Pennsylvania, Philadelphia, has no usable permit data under the contest's terms (limit 73).
+    rationale: >-
+      A unit added to a home that shares a wall faces hurdles a detached house does not: a separate entrance on a
+      narrow lot, an emergency escape opening for a basement unit, and fire separation from the neighbour, so uptake
+      on the lots where a type is possible is put below the detached level, at half, with a range from a fifth (the
+      hurdles stop most) to the same level (they do not matter once the type is possible). Wide and labelled
+      judgment: it scales the attached-lot homes almost one for one.
+    evidence: judgment
+    last_reviewed: 2026-11-26
+
+  - id: adu_house_cap_town_share
+    label: "Share of municipalities that would tie an ADU size cap to the house's floor area at the lowest level a bill allows"
+    value: 0.24
+    distribution: { type: triangular, min: 0.08, mode: 0.24, max: 0.5 }
+    units: share of municipalities (applied as a share of lots)
+    source: >-
+      The Pennsylvania local implementation tracker (assumptions/local_implementation/42.json, D-109): of the 25
+      tracked municipalities whose ordinance allows an ADU (adopted or partial), 6 tie the ADU's size to the
+      house's floor area (McCandless, Silver Spring, Millcreek, Manheim, Allentown and Lower Merion; 40% to 50% of the
+      house, or half the other unit); counted from the tracker's size notes (tracker built 2026-10-17) before any run
+    citation: >-
+      Each municipality's ordinance as recorded in the tracker (official publications; source URLs in the tracker).
+    rationale: >-
+      Both bills let a municipality cap an ADU at no less than half the house (HB 2186 section 6305(2), SB 1346
+      section 603.2(f)); where the priced unit is larger, it may be ruled out. Towns that cap by house size today would
+      most likely keep a house-tied cap, raised to the bill's floor, so their share today is the central value. The
+      range covers the sample (6 of 25, a binomial standard error of about 0.09) and towns writing new ordinances from
+      model ordinances that use a share of the house (judgment). A lot so capped is taken out for that type: a smaller
+      unit is not priced there, so this lowers the bill's result somewhat more than the cap alone would.
+    evidence: derived
+    last_reviewed: 2026-11-26

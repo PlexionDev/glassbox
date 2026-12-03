@@ -2,7 +2,7 @@
   "what": "Release archive manifest (Paul, 2026-10-21): every raw file as fetched; bytes under data/archive/ (git-ignored). docs/RELEASE-ARCHIVE.md.",
   "release_fields": "source_id, file, url, downloaded_at (UTC; null when unknown), download_date, date_basis, archived_at, sha256, bytes, archive_path (under data/archive/), release_label (sources.yaml version), publisher_last_modified, terms_basis, checks (later dates the same bytes were fetched again: unchanged since download_date), note",
   "sources": {
-    "__main__": {"shards":["release_archive/__main__.json"],"releases":95,"files":88,"stored_bytes":105017036,"undated":0,"first":"2026-10-25","last":"2026-11-29"},
+    "__main__": {"shards":["release_archive/__main__.json"],"releases":97,"files":89,"stored_bytes":105266970,"undated":0,"first":"2026-10-25","last":"2026-11-29"},
     "acs_pums_1yr_insp": {"shards":["release_archive/acs_pums_1yr_insp.json"],"releases":3,"files":3,"stored_bytes":499519584,"undated":3,"first":"2026-10-21","last":"2026-10-21"},
     "ak_leg": {"shards":["release_archive/ak_leg.json"],"releases":1,"files":1,"stored_bytes":18525,"undated":0,"first":"2026-10-18","last":"2026-10-18"},
     "az_leg": {"shards":["release_archive/az_leg.json"],"releases":6,"files":6,"stored_bytes":32806,"undated":0,"first":"2026-10-18","last":"2026-10-18"},
@@ -141,7 +141,7 @@
     "parcel_truth_wa": {"shards":["release_archive/parcel_truth_wa.json"],"releases":1,"files":1,"stored_bytes":527446726,"undated":0,"first":"2026-11-09","last":"2026-11-09"},
     "parcel_truth_wi": {"shards":["release_archive/parcel_truth_wi.json"],"releases":1,"files":1,"stored_bytes":759926092,"undated":0,"first":"2026-11-09","last":"2026-11-09"},
     "parta_acs_tables": {"shards":["release_archive/parta_acs_tables.json"],"releases":5,"files":5,"stored_bytes":287194769,"undated":0,"first":"2026-11-05","last":"2026-11-05"},
-    "parta_ahs_puf": {"shards":["release_archive/parta_ahs_puf.json"],"releases":5,"files":5,"stored_bytes":809711842,"undated":0,"first":"2026-11-05","last":"2026-11-05"},
+    "parta_ahs_puf": {"shards":["release_archive/parta_ahs_puf.json"],"releases":6,"files":6,"stored_bytes":809940116,"undated":0,"first":"2026-11-05","last":"2026-11-27"},
     "parta_cbsa_2013": {"shards":["release_archive/parta_cbsa_2013.json"],"releases":1,"files":1,"stored_bytes":828626,"undated":0,"first":"2026-11-05","last":"2026-11-05"},
     "parta_census_1990_stf3a": {"shards":["release_archive/parta_census_1990_stf3a.json"],"releases":18,"files":18,"stored_bytes":133176285,"undated":0,"first":"2026-11-05","last":"2026-11-05"},
     "parta_census_1990_ua": {"shards":["release_archive/parta_census_1990_ua.json"],"releases":1,"files":1,"stored_bytes":648469,"undated":0,"first":"2026-11-05","last":"2026-11-05"},

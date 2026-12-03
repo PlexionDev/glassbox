@@ -1,8 +1,8 @@
 {
  "decision": "D-230",
  "what": "stated central value, distribution centre and exact draw median of every distributed parameter; assumptions unchanged",
- "n_parameters": 279,
- "n_draw_median_at_least_10pct_from_stated": 62,
+ "n_parameters": 281,
+ "n_draw_median_at_least_10pct_from_stated": 64,
  "parameters": [
   {
    "id": "dg_release_rate_65_74",
@@ -3072,6 +3072,28 @@
    "distribution_centre": 0.23,
    "draw_median": 0.240455,
    "shift_pct": 4.5
+  },
+  {
+   "id": "adu_attached_lot_uptake_ratio",
+   "file": "assumptions/version6/adu_bill_lots.yaml",
+   "label": "ADU uptake on an attached one-family lot (rowhouse or twin), relative to a detached lot where the same type is possible",
+   "units": "ratio to the type's uptake level on detached lots",
+   "distribution": "triangular",
+   "stated_central": 0.5,
+   "distribution_centre": 0.5,
+   "draw_median": 0.552786,
+   "shift_pct": 10.6
+  },
+  {
+   "id": "adu_house_cap_town_share",
+   "file": "assumptions/version6/adu_bill_lots.yaml",
+   "label": "Share of municipalities that would tie an ADU size cap to the house's floor area at the lowest level a bill allows",
+   "units": "share of municipalities (applied as a share of lots)",
+   "distribution": "triangular",
+   "stated_central": 0.24,
+   "distribution_centre": 0.24,
+   "draw_median": 0.266334,
+   "shift_pct": 11.0
   }
  ],
  "index": {
@@ -3353,6 +3375,8 @@
   "vg_buyer_income_position": 275,
   "vg_bps_share_of_structure_price": 276,
   "vg_lot_share_of_price": 277,
-  "vg_loss_share_of_vacant_exits": 278
+  "vg_loss_share_of_vacant_exits": 278,
+  "adu_attached_lot_uptake_ratio": 279,
+  "adu_house_cap_town_share": 280
  }
 }

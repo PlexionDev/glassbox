@@ -1,0 +1,325 @@
+{
+ "what": "Occupied one-family homes in the Middle Atlantic division (New York, New Jersey, Pennsylvania), detached and attached, by AHS geography: floor-area band shares and basement, garage and lot-size shares (weighted, pooled over five national public use files; replicate standard errors). Shares only; no record is stored.",
+ "decision": "D-440",
+ "experiment": "E-199",
+ "source": "American Housing Survey national public use files 2015, 2017, 2019, 2021 and 2023 (flat CSV), U.S. Census Bureau and HUD; public domain (pipeline/sources.yaml parta_ahs_puf)",
+ "codes_from": {
+  "url": "https://www2.census.gov/programs-surveys/ahs/2023/AHS%202023%20Value%20Labels%20Package.zip",
+  "sha256": "03e0d170728d81ccd12c942985b6c809fbeae123096f2bbe23ab6d7f33ab217d",
+  "read": "2026-11-26, through pipeline/source_access.py",
+  "used": "BLD 02 one-family detached, 03 one-family attached; UNITSIZE 1-9 size bands; FOUNDTYPE 1-2 basement (3, 4, 8 no basement; mobile-home codes and not reported left out); GARAGE 1 yes, 2 no; LOTSIZE 1 under 1/8 acre, 2-7 1/8 acre or more; INTSTATUS 1 occupied; DIVISION 2 Middle Atlantic; OMB13CBSA 37980 Philadelphia, 35620 New York (left out of other metro), 99998 and every other metro code other metro, 99999 not metro; no 38300 Pittsburgh row in the five files"
+ },
+ "floor_area_bands_sqft": [
+  [
+   0,
+   500
+  ],
+  [
+   500,
+   750
+  ],
+  [
+   750,
+   1000
+  ],
+  [
+   1000,
+   1500
+  ],
+  [
+   1500,
+   2000
+  ],
+  [
+   2000,
+   2500
+  ],
+  [
+   2500,
+   3000
+  ],
+  [
+   3000,
+   4000
+  ],
+  [
+   4000,
+   6000
+  ]
+ ],
+ "floor_area_note": "AHS UNITSIZE is the home's floor area as reported by the respondent; the top band (4,000 sq ft or more) is closed at 6,000 sq ft for interpolation, which no ADU size limit reaches.",
+ "county_geography_pa": {
+  "42001": "div_metro",
+  "42003": "div_metro",
+  "42005": "div_metro",
+  "42007": "div_metro",
+  "42009": "div_nonmetro",
+  "42011": "div_metro",
+  "42013": "div_metro",
+  "42015": "div_nonmetro",
+  "42017": "phl",
+  "42019": "div_metro",
+  "42021": "div_metro",
+  "42023": "div_nonmetro",
+  "42025": "div_metro",
+  "42027": "div_metro",
+  "42029": "phl",
+  "42031": "div_nonmetro",
+  "42033": "div_nonmetro",
+  "42035": "div_nonmetro",
+  "42037": "div_metro",
+  "42039": "div_nonmetro",
+  "42041": "div_metro",
+  "42043": "div_metro",
+  "42045": "phl",
+  "42047": "div_nonmetro",
+  "42049": "div_metro",
+  "42051": "div_metro",
+  "42053": "div_nonmetro",
+  "42055": "div_metro",
+  "42057": "div_nonmetro",
+  "42059": "div_nonmetro",
+  "42061": "div_nonmetro",
+  "42063": "div_nonmetro",
+  "42065": "div_nonmetro",
+  "42067": "div_nonmetro",
+  "42069": "div_metro",
+  "42071": "div_metro",
+  "42073": "div_nonmetro",
+  "42075": "div_metro",
+  "42077": "div_metro",
+  "42079": "div_metro",
+  "42081": "div_metro",
+  "42083": "div_nonmetro",
+  "42085": "div_metro",
+  "42087": "div_nonmetro",
+  "42089": "div_metro",
+  "42091": "phl",
+  "42093": "div_metro",
+  "42095": "div_metro",
+  "42097": "div_nonmetro",
+  "42099": "div_metro",
+  "42101": "phl",
+  "42103": "div_metro",
+  "42105": "div_nonmetro",
+  "42107": "div_nonmetro",
+  "42109": "div_nonmetro",
+  "42111": "div_nonmetro",
+  "42113": "div_nonmetro",
+  "42115": "div_nonmetro",
+  "42117": "div_nonmetro",
+  "42119": "div_nonmetro",
+  "42121": "div_nonmetro",
+  "42123": "div_nonmetro",
+  "42125": "div_metro",
+  "42127": "div_nonmetro",
+  "42129": "div_metro",
+  "42131": "div_metro",
+  "42133": "div_metro"
+ },
+ "geographies": {
+  "phl": {
+   "detached": {
+    "floor_area_band_shares": [
+     0.007546,
+     0.006759,
+     0.026875,
+     0.144891,
+     0.236361,
+     0.232838,
+     0.150372,
+     0.124609,
+     0.069748
+    ],
+    "floor_area_n": 3206,
+    "basement": {
+     "n": 3641,
+     "share": 0.774089,
+     "se": 0.012576
+    },
+    "garage": {
+     "n": 3636,
+     "share": 0.770533,
+     "se": 0.011429
+    },
+    "lot_ge_eighth_acre": {
+     "n": 3603,
+     "share": 0.884194,
+     "se": 0.00855
+    }
+   },
+   "attached": {
+    "floor_area_band_shares": [
+     0.028376,
+     0.019575,
+     0.092905,
+     0.377466,
+     0.235157,
+     0.13256,
+     0.064854,
+     0.020508,
+     0.028599
+    ],
+    "floor_area_n": 1734,
+    "basement": {
+     "n": 2421,
+     "share": 0.813856,
+     "se": 0.011591
+    },
+    "garage": {
+     "n": 2414,
+     "share": 0.393395,
+     "se": 0.015833
+    },
+    "lot_ge_eighth_acre": {
+     "n": 2219,
+     "share": 0.094283,
+     "se": 0.008809
+    }
+   }
+  },
+  "div_metro": {
+   "detached": {
+    "floor_area_band_shares": [
+     0.003438,
+     0.008247,
+     0.054412,
+     0.246209,
+     0.271964,
+     0.19494,
+     0.09718,
+     0.085367,
+     0.038243
+    ],
+    "floor_area_n": 3659,
+    "basement": {
+     "n": 4387,
+     "share": 0.89133,
+     "se": 0.0124
+    },
+    "garage": {
+     "n": 4385,
+     "share": 0.769207,
+     "se": 0.016893
+    },
+    "lot_ge_eighth_acre": {
+     "n": 4369,
+     "share": 0.852751,
+     "se": 0.015556
+    }
+   },
+   "attached": {
+    "floor_area_band_shares": [
+     0.0098,
+     0.029772,
+     0.085105,
+     0.377821,
+     0.314486,
+     0.119713,
+     0.044493,
+     0.01881,
+     0.0
+    ],
+    "floor_area_n": 477,
+    "basement": {
+     "n": 740,
+     "share": 0.734354,
+     "se": 0.0247
+    },
+    "garage": {
+     "n": 739,
+     "share": 0.508475,
+     "se": 0.030235
+    },
+    "lot_ge_eighth_acre": {
+     "n": 639,
+     "share": 0.327209,
+     "se": 0.035291
+    }
+   }
+  },
+  "div_nonmetro": {
+   "detached": {
+    "floor_area_band_shares": [
+     0.002924,
+     0.01782,
+     0.039982,
+     0.220309,
+     0.256868,
+     0.202229,
+     0.109622,
+     0.108618,
+     0.041628
+    ],
+    "floor_area_n": 1017,
+    "basement": {
+     "n": 1192,
+     "share": 0.860876,
+     "se": 0.017496
+    },
+    "garage": {
+     "n": 1192,
+     "share": 0.760614,
+     "se": 0.008518
+    },
+    "lot_ge_eighth_acre": {
+     "n": 1192,
+     "share": 0.944391,
+     "se": 0.007853
+    }
+   },
+   "attached": {
+    "floor_area_band_shares": [
+     0.0,
+     0.0,
+     0.067483,
+     0.259367,
+     0.18702,
+     0.294895,
+     0.053881,
+     0.137354,
+     0.0
+    ],
+    "floor_area_n": 20,
+    "basement": {
+     "n": 33,
+     "share": 0.689329,
+     "se": 0.092587
+    },
+    "garage": {
+     "n": 33,
+     "share": 0.550505,
+     "se": 0.124389
+    },
+    "lot_ge_eighth_acre": {
+     "n": 33,
+     "share": 0.690296,
+     "se": 0.139476
+    }
+   }
+  }
+ },
+ "years_by_geography": {
+  "phl": [
+   2015,
+   2017,
+   2019,
+   2021,
+   2023
+  ],
+  "div_metro": [
+   2015,
+   2017,
+   2019,
+   2021,
+   2023
+  ],
+  "div_nonmetro": [
+   2015,
+   2017,
+   2019,
+   2021,
+   2023
+  ]
+ }
+}
