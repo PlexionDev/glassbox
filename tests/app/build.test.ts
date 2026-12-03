@@ -18,8 +18,11 @@ test("static build writes the home, compare, chamber and map pages and the marke
   }
   // D-432: the national map prototype is not a finished page, so the build does not ship it
   assert.ok(!existsSync(join(APP, "dist", "hero-prototype", "index.html")), "dist/hero-prototype must not be built");
-  // D-437: the front door and the guided answer are built; no picture of old figures ships with them
+  // D-437: the 3D map and the guided answer are built; no picture of old figures ships with them. D-453: the guided
+  // answer is the home page again (also at /guided/) and the 3D map has its own page, /3d-map/
   assert.ok(existsSync(join(APP, "dist", "guided", "index.html")), "dist/guided must be built");
+  assert.ok(existsSync(join(APP, "dist", "3d-map", "index.html")), "dist/3d-map must be built");
+  assert.match(readFileSync(join(APP, "dist", "3d-map", "index.html"), "utf8"), /<title>3D map \| Glassbox Housing<\/title>/);
   assert.ok(!existsSync(join(APP, "dist", "hero", "hero-final.png")), "the static frame (figures baked into an image) must not ship");
   // D-432: no internal planning reference in the built pages' text or the data they show
   const files: [string, string][] = [];

@@ -1,7 +1,8 @@
-// The front door (/, D-437): the 3D map intro finished for release. Every figure it shows is read from a committed
-// bundle that the number checks cover; its on-screen text has no codes, banned words or dashes for any state, choice
-// and economy; "Full result" carries the state, policy and economy; WebGL failure and reduced motion are handled; old
-// guided-answer links still open the guided answer; the build ships the page and no "prototype".
+// The 3D map intro (D-437; at /3d-map/ since D-453, when the guided answer went back to being the home page): every
+// figure it shows is read from a committed bundle that the number checks cover; its on-screen text has no codes, banned
+// words or dashes for any state, choice and economy; "Full result" carries the state, policy and economy; WebGL failure
+// and reduced motion are handled; the home page is the guided answer again and links shared while the map was home
+// still open the map; its dark colours stay on its own page; the build ships the page and no "prototype".
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
@@ -111,23 +112,49 @@ test("reduced motion: no drift, flights or rising columns; transitions off", () 
   assert.match(read("app/src/theme/hero.css"), /@media \(prefers-reduced-motion: reduce\)/);
 });
 
-test("old guided-answer links (/?state=..&choice=..) open the guided answer, which has its own page and menu entry", () => {
+test("the home page is the guided answer again (D-453); /guided/ still opens it; the 3D map has its own page and menu entry", () => {
   const home = read("app/src/entries/home.tsx");
-  assert.match(home, /has\("choice"\)/);
-  assert.match(home, /location\.replace\(`\$\{BASE\}guided\/\$\{window\.location\.search\}/);
+  assert.match(home, /<GuidedAnswer \/>/);
+  assert.doesNotMatch(home, /FrontDoor|hero\.css/);
+  assert.match(read("app/index.html"), /src\/entries\/home\.tsx/);
+  // links shared while the map was the home page (/?state=..&bill=..) open the map's own page with their address
+  assert.match(home, /\["bill", "level", "area", "flat", "view"\]/);
+  assert.match(home, /location\.replace\(`\$\{BASE\}3d-map\/\$\{window\.location\.search\}/);
+  assert.match(home, /!q\.has\("choice"\)/, "a guided-answer link is never sent away");
   assert.match(read("app/src/entries/guided.tsx"), /<GuidedAnswer \/>/);
   assert.match(read("app/guided/index.html"), /src\/entries\/guided\.tsx/);
-  // the menu entry (Shell.tsx today; siteLinks.ts once the site menu list moves there, D-436)
-  const menu = read("app/src/components/Shell.tsx") + (existsSync(join(APP, "src", "components", "siteLinks.ts")) ? read("app/src/components/siteLinks.ts") : "");
-  assert.match(menu, /\["guided\/", "Guided answer"\]/);
   assert.match(read("app/vite.config.ts"), /guided: resolve\(root, "guided\/index.html"\)/);
+  const map = read("app/src/entries/map3d.tsx");
+  assert.match(map, /<FrontDoor \/>/);
+  assert.match(map, /import "\.\.\/theme\/hero\.css";/);
+  assert.match(read("app/3d-map/index.html"), /src\/entries\/map3d\.tsx/);
+  assert.match(read("app/vite.config.ts"), /map3d: resolve\(root, "3d-map\/index.html"\)/);
+  const menu = read("app/src/components/siteLinks.ts");
+  assert.match(menu, /\["", "Guided answer"\]/);
+  assert.match(menu, /\["3d-map\/", "3D map"\]/);
+});
+
+test("the 3D map's dark colours stay on its own page; the shared tokens keep the original light look (D-453)", () => {
+  const tokens = read("app/src/theme/tokens.css");
+  const dark = tokens.slice(tokens.indexOf("@media (prefers-color-scheme: dark)"));
+  assert.doesNotMatch(dark.slice(0, dark.indexOf("\n}\n")), /--hero-/, "no hero token is darkened for every page");
+  assert.doesNotMatch(tokens, /--hero-card-solid/);
+  assert.match(tokens, /--hero-terrain-dim: 1;/, "the map still reads its light terrain setting");
+  const hero = read("app/src/theme/hero.css");
+  assert.match(hero, /@media \(prefers-color-scheme: dark\) \{\n  :root \{[^}]*--hero-card: rgba\(18, 27, 41, 0\.94\);/);
+  // hero.css is loaded by the 3D map page only
+  for (const f of readdirSync(join(APP, "src", "entries"))) {
+    if (f === "map3d.tsx") continue;
+    assert.doesNotMatch(read(`app/src/entries/${f}`), /hero\.css/, f);
+  }
+  assert.doesNotMatch(read("app/src/theme/workspace.css") + read("app/src/theme/theme.css"), /hero\.css/);
 });
 
 test("no prototype ships: no route, title, entry or component name", () => {
   assert.ok(!existsSync(join(APP, "hero-prototype")), "app/hero-prototype is gone");
   assert.ok(!existsSync(join(APP, "src", "entries", "hero.tsx")));
   assert.doesNotMatch(read("app/vite.config.ts"), /hero-prototype\/index/);
-  for (const f of ["app/index.html", "app/guided/index.html", "app/src/entries/home.tsx", ...readdirSync(join(APP, "src", "components", "hero")).map((f) => `app/src/components/hero/${f}`)]) {
+  for (const f of ["app/index.html", "app/guided/index.html", "app/3d-map/index.html", "app/src/entries/home.tsx", "app/src/entries/map3d.tsx", ...readdirSync(join(APP, "src", "components", "hero")).map((f) => `app/src/components/hero/${f}`)]) {
     const s = read(f);
     assert.doesNotMatch(s.replace(/docs\/HERO-PROTOTYPE[\w-]*\.md/g, ""), /prototype/i, f);
   }
@@ -139,7 +166,7 @@ test("tagline, level reason, scoped lenses and budgets, combined bills: present 
   const tag = /export const TAGLINE = "([^"]+)"/.exec(read("app/src/components/tagline.ts"))?.[1] ?? "";
   assert.equal(tag, "Policy in plain sight"); // Paul's choice
   assert.match(src, /\{TAGLINE\}/);
-  assert.match(read("app/src/components/Shell.tsx"), /\{TAGLINE\}/, "the shared header carries it too");
+  assert.doesNotMatch(read("app/src/components/Shell.tsx"), /TAGLINE|site-tagline/, "the light site header shows the name alone, as before D-437 (D-453)");
   clean(tag, "tagline");
   assert.match(src, /Showing House districts, the areas legislators represent/);
   assert.match(src, /has no \$\{LEVELS\.find\(\(l\) => l\.id === levelAsked\)!\.one\} figures in the committed outputs/);
