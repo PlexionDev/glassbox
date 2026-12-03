@@ -13,7 +13,8 @@
  *           added  in reported year y, max(0, I(y) − S), element by element.
  *         A law fully ramped before the start years adds nothing; one still ramping adds only the rest of its ramp;
  *         one taking effect after them adds its own path. The ledger's laws are added to the trend (summed), and the
- *         baseline's ranges are recomputed from the summed draws (the D-336 county ends get the same lines).
+ *         baseline's ranges are recomputed from the summed draws; a range layer (the D-336 county ends, or the E-200
+ *         widened ends of model version 6) gets the same lines added to its draws, so its ends move with the path.
  *         A scenario on a lever an applied law already moved reports max(0, its increment − the law's increment)
  *         (the larger setting binds), so a bill's effect is the future with it minus the future without it, with the
  *         same ledger laws in both. Pending bills never reach this module (bills/law_ledger.py refuses them, and
@@ -109,19 +110,29 @@ export function withLawLines(trend: BaselineResult, lines: Float64Array[][][]): 
   const H = trend.years.length, D = trend.stateTotalDraws.length;
   const cy = addCY(cy0, lines);
   const sY = stateYears(cy, H, D);
-  const alt = trend.d336 ? (() => {
-    if (!trend.d336!.countyYearDraws) throw new Error("law lines: D-336 county draws missing");
-    const acy = addCY(trend.d336!.countyYearDraws, lines);
-    const aY = stateYears(acy, H, D);
-    return { ...trend.d336!, countyYearDraws: acy, stateYearDraws: aY, stateTotalDraws: totals(aY), countyTotalDraws: acy.map((c) => totals(c)) };
-  })() : undefined;
+  // A range layer (D-336 county ends, or the E-200 widened ends of model version 6) gets the same law lines added to its
+  // draws, so its ends move with the path; the medians stay the main draws' (D-341, D-441).
+  const lawState = stateYears(lines.reduce((acc, l) => addCY(acc, [l]), cy0.map((c) => c.map((y) => new Float64Array(y.length)))), H, D);
+  const layer = (rd: NonNullable<BaselineResult["d336"]>, needCounties: boolean) => {
+    if (needCounties && !rd.countyYearDraws) throw new Error("law lines: the range layer's county draws are missing");
+    const acy = rd.countyYearDraws ? addCY(rd.countyYearDraws, lines) : undefined;
+    const aY = rd.stateYearDraws.map((yd, h) => Float64Array.from(yd, (u, d) => u + lawState[h]![d]!));
+    return { ...rd, stateYearDraws: aY, stateTotalDraws: totals(aY), ...(acy ? { countyYearDraws: acy, countyTotalDraws: acy.map((c) => totals(c)) } : {}) };
+  };
+  const d336 = trend.d336 ? layer(trend.d336, true) : undefined;
+  const e200 = trend.e200 ? layer(trend.e200, true) : undefined;
+  const alt = d336 ?? e200;
   const counties = trend.counties.map((c, i) => {
     const byYear = cy[i]!.map(range), total = range(totals(cy[i]!));
     if (!alt) return { ...c, byYear, total };
-    return { ...c, byYear: byYear.map((r, h) => d336Range(r, range(alt.countyYearDraws[i]![h]!))), total: d336Range(total, range(alt.countyTotalDraws[i]!)) };
+    return { ...c, byYear: byYear.map((r, h) => d336Range(r, range(alt.countyYearDraws![i]![h]!))), total: d336Range(total, range(alt.countyTotalDraws![i]!)) };
   });
-  return { ...trend, counties, countyYearDraws: cy, stateTotalDraws: totals(sY), ...(trend.countyTotalDraws ? { countyTotalDraws: cy.map((c) => totals(c)) } : {}),
-    state: { ...trend.state, byYear: sY.map(range), total: range(totals(sY)) }, ...(alt ? { d336: alt } : {}) };
+  const sTot = totals(sY);
+  // D-341: with D-336 the state keeps the main draws' ranges; E-200 widens the state's own ends (D-441)
+  const state = e200 ? { byYear: sY.map((yd, h) => d336Range(range(yd), range(e200.stateYearDraws[h]!))), total: d336Range(range(sTot), range(e200.stateTotalDraws)) }
+    : { byYear: sY.map(range), total: range(sTot) };
+  return { ...trend, counties, countyYearDraws: cy, stateTotalDraws: sTot, ...(trend.countyTotalDraws ? { countyTotalDraws: cy.map((c) => totals(c)) } : {}),
+    state: { ...trend.state, ...state }, ...(d336 ? { d336 } : {}), ...(e200 ? { e200 } : {}) };
 }
 
 /** The ledger stamp: which laws, at which lever settings and dates, a run's current-law path carries. */

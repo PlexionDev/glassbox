@@ -205,7 +205,10 @@ def law_preflight(run=subprocess.run) -> None:
 VERSION_CHANGE_SKIPS = {"pipeline.reach_uncertain": ("--committed", "none"), "pipeline.hero_baselines": ("--published", "none")}
 
 
-def version_change_steps(steps=STEPS) -> list[list[str]]:
+def version_change_steps(steps=STEPS, name: str = "v6") -> list[list[str]]:
+    """STEPS with the two checks against the earlier model's files skipped, and the check that replaces them appended:
+    every published headline figure before and after, each moved figure with a reason, or the run fails
+    (pipeline/version_change_comparison.py -> validation/version_change/<name>_comparison.json; coordinator, 2026-12-03)."""
     out = []
     for cmd in steps:
         cmd = list(cmd)
@@ -213,10 +216,16 @@ def version_change_steps(steps=STEPS) -> list[list[str]]:
             if mod in cmd and flag in cmd:
                 cmd[cmd.index(flag) + 1] = val
         out.append(cmd)
+    out.append(comparison_step(name))
     return out
 
 
-def main(run=subprocess.run, dry_run: bool = False, version_change: bool = False) -> int:
+def comparison_step(name: str = "v6") -> list[str]:
+    return [sys.executable, "-m", "pipeline.version_change_comparison", "--name", name,
+            "--before", str((PREVIOUS / "docs/generated/runs").relative_to(ROOT))]
+
+
+def main(run=subprocess.run, dry_run: bool = False, version_change: bool = False, version_name: str = "v6") -> int:
     if dry_run:  # rehearsal without a tag (D-270): everything else as at the freeze
         if not tree_clean(ROOT):
             raise SystemExit("freeze-regenerate --dry-run: refused: tracked files differ from HEAD (commit or discard them)")
@@ -248,7 +257,7 @@ def main(run=subprocess.run, dry_run: bool = False, version_change: bool = False
             (PREVIOUS / d).parent.mkdir(parents=True, exist_ok=True)
             shutil.move(str(ROOT / d), str(PREVIOUS / d))
     try:
-        for cmd in (version_change_steps() if version_change else STEPS):
+        for cmd in (version_change_steps(name=version_name)[:-1] if version_change else STEPS):
             run(cmd, cwd=ROOT, check=True)
     except BaseException:
         for d in STALE:
@@ -257,6 +266,11 @@ def main(run=subprocess.run, dry_run: bool = False, version_change: bool = False
                 (ROOT / d).parent.mkdir(parents=True, exist_ok=True)
                 shutil.move(str(PREVIOUS / d), str(ROOT / d))
         raise
+    if version_change:
+        # D-452: the check that replaces the two skipped ones. It runs after the run folders are complete, so a moved figure
+        # with no reason fails the regeneration (non-zero exit) without discarding the remade runs: add the reason to
+        # validation/version_change/<name>_reasons.json and rerun this one step.
+        run(comparison_step(version_name), cwd=ROOT, check=True)
     res = {"decision": "D-229", "freeze_tag": tag, "commit": commit, **verify(model_code_hash(), ROOT, tag=tag, before=before)}
     record = RECORD
     if dry_run:
@@ -273,4 +287,5 @@ def main(run=subprocess.run, dry_run: bool = False, version_change: bool = False
 
 
 if __name__ == "__main__":
-    raise SystemExit(main(dry_run="--dry-run" in sys.argv[1:], version_change="--version-change" in sys.argv[1:]))
+    vc = next((x.split("=", 1)[1] if "=" in x else "v6" for x in sys.argv[1:] if x.startswith("--version-change")), None)
+    raise SystemExit(main(dry_run="--dry-run" in sys.argv[1:], version_change=vc is not None, version_name=vc or "v6"))

@@ -1,0 +1,12 @@
+{
+ "decision": "D-452",
+ "what": "Reasons for published headline figures that move from the freeze-5 published files to the model version 6 rerun (pipeline/version_change_comparison.py). Each rule names the merged decision that moves the figure; the first matching rule gives the reason. A moved figure no rule matches fails the regeneration.",
+ "rules": [
+  {"state": "ks", "figure": "current_law\\|p\\d0", "reason": "D-439: Kansas SB 418 and HB 2088 are inside the current-law path (law ledger, remaining ramp only)"},
+  {"state": "nh", "figure": "current_law\\|p\\d0", "reason": "D-439: New Hampshire's single-stair and commercial-land laws are inside the current-law path (law ledger, remaining ramp only)"},
+  {"state": "ks", "figure": "(parking_benchmark|fee_benchmark|fee_companion_documented_fees)\\|p\\d0", "reason": "D-439: these benchmarks act on current-law homes, which now include the Kansas ledger laws"},
+  {"state": "nh", "figure": "(parking_benchmark|fee_benchmark|fee_companion_documented_fees)\\|p\\d0", "reason": "D-439: these benchmarks act on current-law homes, which now include the New Hampshire ledger laws"},
+  {"state": "*", "figure": "current_law\\|p(10|90)", "reason": "D-441 (E-200): current-law ranges widened by the range scales; medians unchanged"},
+  {"state": "*", "figure": "adu_all_types_scenario\\|p\\d0", "reason": "D-440 (E-199): the ADU-types variant's conversion hazard scope (published bill overlay commands; attached lots and size caps are not in them)"}
+ ]
+}
