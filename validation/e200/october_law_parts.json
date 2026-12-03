@@ -1,0 +1,178 @@
+{
+ "decision": "D-451",
+ "what": "The size of the state law part the October 2026 check leaves out: for Pennsylvania, New Hampshire and Kansas, each applied ledger law's part of the current-law path in 2026 and 2027 (median and 80% range), from production runs whose five-year window starts in 2026, next to the trend alone (the path the October records carry). A model run, not an October value.",
+ "how": "node cli/run.ts --state <fips> --set horizon_start_year=2026 --sensitivity skip --no-long-range (production settings otherwise; the long-range reporting block is built for 2027 to 2031 only); figures copied from each run's baseline.by_year and baseline_laws (trend and laws by_year), years 2026 and 2027. Law parts are listed one by one: quantiles of separate laws do not add, so no total range is given; the current-law path is given beside the trend.",
+ "note": "The trend alone equals the state figures of the October records (validation/accuracy/e200/forecast_e200v6_*.json) in every state and year here.",
+ "states": {
+  "42": {
+   "name": "Pennsylvania",
+   "run_id": "262291eadfe1",
+   "run_json_sha256": "49e14b3de1c9d209b340591cb735d6fcfc694741d19309b08e70dcfc9df79a61",
+   "command": "make setup && make data-live && node cli/run.ts --state 42 --set horizon_start_year=2026 --no-long-range --sensitivity skip",
+   "years": [
+    2026,
+    2027
+   ],
+   "current_law_path": {
+    "2026": {
+     "p10": 23767,
+     "p50": 27938,
+     "p90": 34720
+    },
+    "2027": {
+     "p10": 23632,
+     "p50": 27606,
+     "p90": 34394
+    }
+   },
+   "trend_alone": {
+    "2026": {
+     "p10": 23767,
+     "p50": 27938,
+     "p90": 34720
+    },
+    "2027": {
+     "p10": 23632,
+     "p50": 27606,
+     "p90": 34394
+    }
+   },
+   "laws": [],
+   "applied_laws": 0
+  },
+  "33": {
+   "name": "New Hampshire",
+   "run_id": "ba868ae1f58b",
+   "run_json_sha256": "b1e2ce25c6f4b766ed9f4ab20d2896b5092b1470979b096cafdb059f2f65f536",
+   "command": "make setup && make data-live && node cli/run.ts --state 33 --set horizon_start_year=2026 --no-long-range --sensitivity skip",
+   "years": [
+    2026,
+    2027
+   ],
+   "current_law_path": {
+    "2026": {
+     "p10": 4206,
+     "p50": 5404,
+     "p90": 7624
+    },
+    "2027": {
+     "p10": 4320,
+     "p50": 5526,
+     "p90": 7715
+    }
+   },
+   "trend_alone": {
+    "2026": {
+     "p10": 4165,
+     "p50": 5358,
+     "p90": 7587
+    },
+    "2027": {
+     "p10": 4143,
+     "p50": 5334,
+     "p90": 7510
+    }
+   },
+   "laws": [
+    {
+     "id": "NH-SB282-2025",
+     "law": "Single-stair residential buildings up to 4 floors (2025 N.H. Laws ch. 257; SB 282 in the statute register)",
+     "effective_date": "2025-07-15",
+     "2026": {
+      "p10": 1,
+      "p50": 2,
+      "p90": 6
+     },
+     "2027": {
+      "p10": 1,
+      "p50": 3,
+      "p90": 8
+     }
+    },
+    {
+     "id": "NH-RSA674-80-2025",
+     "law": "Multi-family homes on commercially zoned land (2025 N.H. Laws ch. 201, as amended 2026 chs. 319 and 329)",
+     "effective_date": "2026-07-01",
+     "2026": {
+      "p10": 23,
+      "p50": 42,
+      "p90": 72
+     },
+     "2027": {
+      "p10": 89,
+      "p50": 165,
+      "p90": 285
+     }
+    }
+   ],
+   "applied_laws": 2
+  },
+  "20": {
+   "name": "Kansas",
+   "run_id": "476f5ba31bc9",
+   "run_json_sha256": "8ff72f72fc9e3748b1735392208e4c859f3cc5b70dac22d6ff3f68d42b0d8650",
+   "command": "make setup && make data-live && node cli/run.ts --state 20 --set horizon_start_year=2026 --no-long-range --sensitivity skip",
+   "years": [
+    2026,
+    2027
+   ],
+   "current_law_path": {
+    "2026": {
+     "p10": 8904,
+     "p50": 11126,
+     "p90": 15181
+    },
+    "2027": {
+     "p10": 8917,
+     "p50": 11126,
+     "p90": 15161
+    }
+   },
+   "trend_alone": {
+    "2026": {
+     "p10": 8797,
+     "p50": 10979,
+     "p90": 14982
+    },
+    "2027": {
+     "p10": 8712,
+     "p50": 10888,
+     "p90": 14842
+    }
+   },
+   "laws": [
+    {
+     "id": "KS-SB418-2026",
+     "law": "SB 418 (2026), the by-right housing development act",
+     "effective_date": "2026",
+     "2026": {
+      "p10": 4,
+      "p50": 14,
+      "p90": 66
+     },
+     "2027": {
+      "p10": 16,
+      "p50": 54,
+      "p90": 262
+     }
+    },
+    {
+     "id": "KS-HB2088-2025",
+     "law": "HB 2088 (2025), the fast-track permits act, with SB 418's 30-day clock",
+     "effective_date": "2025",
+     "2026": {
+      "p10": 26,
+      "p50": 87,
+      "p90": 238
+     },
+     "2027": {
+      "p10": 29,
+      "p50": 97,
+      "p90": 262
+     }
+    }
+   ],
+   "applied_laws": 2
+  }
+ }
+}
