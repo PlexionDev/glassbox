@@ -33,7 +33,9 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = "validation/accuracy/e189"
 LEDGER = "validation/forecast_ledger.jsonl"
 YEARS = ("2026", "2027")
-ARMS = ("freeze3", "d336", "e200_h1_5", "e200_h2_6")  # E-200 (D-441): the widened ranges, each window's scales
+ARMS = ("freeze3", "d336", "e200_h1_5", "e200_h2_6", "e200v6_h1_5", "e200v6_h2_6")  # E-200 (D-441): the widened ranges, each window's scales; e200v6_*: the same, rebuilt on model version 6 with the state
+# law ledgers (they replace the e200_* records, which were built before the ledgers merged; those lines stay in the ledger)
+REPLACES = {"e200v6_h1_5": "e200_h1_5", "e200v6_h2_6": "e200_h2_6"}
 STATES = ("01", "02", "04", "05", "06", "08", "09", "10", "11", "12", "13", "15", "16", "17", "18", "19", "20", "21", "22",
           "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41",
           "42", "44", "45", "46", "47", "48", "49", "50", "51", "53", "54", "55", "56")
@@ -96,6 +98,13 @@ def append_ledger(arm: str, root: Path = ROOT) -> dict:
     doc = json.loads(body)
     row = {"run_id": run_id(arm), "file": rel, "date": dt.datetime.now(dt.UTC).date().isoformat(),
            "sha256": hashlib.sha256(body).hexdigest(), "model_code_sha256": doc["model_code_sha256"][:16]}
+    if arm in REPLACES:  # names the earlier line it replaces (by run ID and file SHA-256); that line stays as it is
+        old = REPLACES[arm]
+        prev = [json.loads(ln) for ln in (root / LEDGER).read_text().splitlines() if ln.strip() and json.loads(ln).get("run_id") == run_id(old)]
+        if len(prev) != 1:
+            raise SystemExit(f"e189-forecasts: expected one ledger line for {run_id(old)} to replace, found {len(prev)}")
+        row["replaces"] = {"run_id": prev[0]["run_id"], "sha256": prev[0]["sha256"], "file": prev[0]["file"],
+                           "reason": "built before the state law ledgers merged (model version 6); replaced before any October 2026 value was read; only this record is scored"}
     led = root / LEDGER
     text = led.read_text() if led.exists() else ""
     for ln in text.splitlines():

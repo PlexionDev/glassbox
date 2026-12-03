@@ -80,6 +80,8 @@ Paul, 2026-10-17: Grand Rapids and Raleigh stay fresh cases, with the national-t
 
 **The California tuning gate runs through the standard locked-set guard (2026-11-27, decision record "ranges widened where back-tests that ran into a bust found them too narrow").** The model version 6 check of the county spread of project returns (the California hide-one-county gate, cli/calibrate-sigma.ts) runs through the same locked-set guard every production run uses (cli/adu-lock.ts): it reads the locked list only to exclude the locked California county-years from the tuning rows, and no value from it is used, printed or saved.
 
+**The first October 2026 forecast records of the range widening test were replaced (2026-12-02, decision record "October forecast records rebuilt on model version 6").** The first records were built before the state law ledgers merged. They were replaced before any October 2026 permit value was read, by records built on the merged model. Only the new records will be scored. The old lines stay in the forecast ledger, unchanged.
+
 # No-Inspection Rule: Washington, North Carolina, Michigan, Montana
 
 Records: decision record "the no-inspection rule (since lifted)".
