@@ -57,6 +57,7 @@ SOURCE_PREFIXES = ("docs/generated/runs/", "bills/definitions/", "validation/exp
                    "validation/accuracy/e189_result.json",  # D-345: the E-189 result behind the freeze-3 fallback (limit 72, W11, disclosures)
                    "validation/accuracy/e191/dev_readings.json",  # D-347: the E-191 refit, stopped at its development gate (beside D-287)
                    "validation/accuracy/e196/result.json", "validation/accuracy/e196/forecast.json",  # D-428: the Spokane tuning case scored once (E-196)
+                   "validation/e200/",  # D-441: E-200 range scales, in-sample calibration and the Census-imputed permit flag (limits 100 to 102)
                    "validation/protocol_v2.json",  # D-303: the held-out episode count and minimum in limit 51
                    # D-352: the dashboard's generated outputs (docs/generated/outputs/) cite the committed app bundles,
                    # each checked here against its runs (workspace, history, places, levers, accuracy) or by its own
@@ -130,6 +131,8 @@ LITERALS: dict[str, object] = {
             "D-336", "E-189", "validation/d336/diagnostic.json", "limit 72", "pipeline/d336_ranges.py", "D-341",
             # D-345: the E-189 fallback (freeze-3 ranges restored)
             "D-345",
+            # D-446: a plain record name with digits in the Disclosures copy of the D-345 sentence
+            'test record "2026 county permits check, scored once"',
             # D-347: E-191 closed at its development gate (the note beside D-287)
             "E-191", "D-347",
             # D-362: range reliability, placebo power, the parking restatement, the Skill margin and the Overview's fiscal note

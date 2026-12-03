@@ -6,7 +6,8 @@ What:   Writes the table of every source registered in pipeline/sources.yaml (th
         package itself, so model-side code never reads the law package; D-186.)
 Why:    The provenance document must list every dataset the tool uses (Data Provenance template). Copying from the
         registry the pipeline itself reads keeps the document and the downloads from drifting apart; a test fails if
-        the committed table differs from a fresh render.
+        the committed table differs from a fresh render. Decision, experiment and rule codes in a registry field are
+        written as the plain name of their record (pipeline/record_names.py, D-446).
 Inputs: pipeline/sources.yaml, docs/DATA_PROVENANCE.md.
 Output: docs/DATA_PROVENANCE.md (only the text between the markers changes).
 Usage:  uv run python -m pipeline.provenance_doc [--check]
@@ -20,6 +21,8 @@ import sys
 from pathlib import Path
 
 import yaml
+
+from pipeline.record_names import plain_refs
 
 ROOT = Path(__file__).resolve().parent.parent
 DOC = ROOT / "docs/DATA_PROVENANCE.md"
@@ -35,7 +38,7 @@ def plain_dashes(s: str) -> str:
 
 
 def cell(v) -> str:
-    return plain_dashes(" ".join(str(v if v is not None else "none").split())).replace("|", "\\|")
+    return plain_dashes(plain_refs(" ".join(str(v if v is not None else "none").split()))).replace("|", "\\|")
 
 
 def registry_table() -> str:

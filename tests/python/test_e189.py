@@ -438,3 +438,12 @@ def test_amendment_2_is_machinery_only_and_current():
         assert a1["registration_v2"][k] == REG[k], k
     assert [x["amendment"] for x in REG["amendments"]] == [1, 2]
     assert "never rescored" in REG["scoring"]["result_push_rule_amendment_2"]
+
+
+def test_ledger_replaces_rows_name_a_kept_row():
+    # D-450: the E-200 records rebuilt on model version 6 name the first records' rows, which stay in the ledger
+    rows = [json.loads(x) for x in (ROOT / "validation/forecast_ledger.jsonl").read_text().splitlines() if x.strip()]
+    keys = {(r["run_id"], r["sha256"]) for r in rows}
+    new = [r for r in rows if r["run_id"].startswith("e200-e200v6_")]
+    assert len(new) == 2 and all((r["replaces"]["run_id"], r["replaces"]["sha256"]) in keys for r in new)
+    assert all(r["model_code_sha256"] == "73d2bd9083e0c185" for r in new)

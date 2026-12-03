@@ -46,6 +46,11 @@ PY_ALLOW = {
     ("tests/python/test_bandwidth.py", "http.client"),
     # release archive tests: the same in-memory fake server (urllib's opener replaced); nothing connects
     ("tests/python/test_release_archive.py", "urllib.request"),
+    # D-444 TLS test: checks which CA context open_url hands urllib; build_opener is replaced with a function that raises
+    # before any request, so nothing connects (and sockets are blocked)
+    ("tests/python/test_source_access.py", "ssl"),
+    ("tests/python/test_source_access.py", "urllib.request"),
+    ("tests/python/test_source_access.py", "build_opener"),
 }
 # Third-party CLIs run by our Python code: (file, program) -> what it sends. Stated, not changed (not ours to modify).
 THIRD_PARTY = {

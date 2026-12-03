@@ -71,7 +71,7 @@ test("2. rent and home-value ranges are named in plain words, the same way every
 
 test("3. hero columns have one fixed footprint per level, whatever the figure", () => {
   for (const l of LEVELS) assert.ok(COLUMN_RADIUS_KM[l.id] > 0, l.id);
-  const src = read("app/src/components/hero/HeroPrototype.tsx");
+  const src = read("app/src/components/hero/FrontDoor.tsx");
   assert.match(src, /COLUMN_RADIUS_KM\[level\]/);
   assert.doesNotMatch(src, /columnRadiusKm\(/, "no footprint from the area's size");
   assert.match(scaleText(100, "median added homes"), /same footprint/);

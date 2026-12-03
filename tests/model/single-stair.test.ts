@@ -2,6 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { isWithdrawn, WITHDRAWN_VARIANTS } from "../../cli/withdrawn-variants.ts";
 import { parse } from "yaml";
 import {
   SINGLE_STAIR_VARIANTS, addedFloorsFactor, pencilAfterCostRatio, ramp, runSingleStair, singleStairEffect, storyReach,
@@ -106,6 +107,8 @@ test("statute terms: register ids exist with verdict verified; the ROAD Act is n
   const verdicts = new Map(reg.statutes.map((x) => [x.id, new Set(x.claims.map((c) => c.verdict))]));
   for (const [k, t] of Object.entries(SINGLE_STAIR_VARIANTS)) {
     for (const id of t.register) {
+      // D-444: a withdrawn variant's register entry is gone (its text came from a refused page) and the variant is not run
+      if (isWithdrawn("single-stair", k)) { assert.ok(!verdicts.has(id) && WITHDRAWN_VARIANTS["single-stair"]!.register.includes(id), `${k}: ${id}`); continue; }
       const v = verdicts.get(id);
       assert.ok(v, `${k}: ${id} not in the register`);
       assert.ok([...v].every((x) => x === "verified"), `${k}: ${id} verdicts ${[...v]}`);

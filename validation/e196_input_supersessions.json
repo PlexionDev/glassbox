@@ -1,0 +1,24 @@
+{
+ "what": "Inputs pinned by validation/registrations/e196_registration.json (Spokane, scored once) that a later approved data change replaced in data/processed. The registration, its recorded SHA-256 and the scored result are unchanged; this record only says which newer file replaced which pinned one, and why.",
+ "decision": "D-449",
+ "location": "outside validation/registrations/: this record registers no test, so it is not a registration",
+ "registration": "validation/registrations/e196_registration.json",
+ "registration_unchanged": "not edited: its SHA-256 is on record in validation/registrations/e196_registration.sha256",
+ "scoring": "The Spokane score was made once, on the pinned inputs, before this change. It is not rescored, and nothing here changes it. pipeline/spokane_score.py still refuses any input that differs from the pin.",
+ "superseded": [
+  {
+   "path": "data/processed/rail_stops.parquet",
+   "pinned_sha256": "d8d2df974e35d625f022fd03ce894b4a73dc121d3a1ab96d2c891cae09bece30",
+   "new_sha256": "5ea091fef0d881b93f93533989734ff0a70cc0f0340d818fb60150cc302121c3",
+   "reason": "D-447: Paul approved the NTD Facility Inventory as the source for rail stop locations on 2026-12-01; rail_stops is rebuilt from it (stations with map coordinates only)",
+   "at": "2026-12-01"
+  },
+  {
+   "path": "data/processed/provenance.json",
+   "pinned_sha256": "0ce7f72595f869b400713c947747b1701546a3e30f6f03181ef56b6defa7e16e",
+   "new_sha256": "05dae86eeddad0c99307bf8ca3c02b490b6525c56649e93c16c9a3a51e327140",
+   "reason": "D-447: the provenance record of data/processed gains the ntd_facility_rail_stations source (Paul's rail source approval of 2026-12-01) in place of bts_ntm_rail_stops",
+   "at": "2026-12-01"
+  }
+ ]
+}

@@ -7,23 +7,23 @@
  "runs": [
   {
    "key": "pa",
-   "run_id": "cefc59635355"
+   "run_id": "c5abf58fb399"
   },
   {
    "key": "pa_hb2186",
-   "run_id": "6d90385a85d8"
+   "run_id": "711900868685"
   },
   {
    "key": "pa_sb1346",
-   "run_id": "f48523315384"
+   "run_id": "9c9281ffad12"
   },
   {
    "key": "pa_hb2185",
-   "run_id": "62c91a1f003a"
+   "run_id": "7e910ffa1cab"
   },
   {
    "key": "pa_levers",
-   "run_id": "5f106fb9ffac"
+   "run_id": "820de5efa454"
   }
  ],
  "note": "Calculated checks with documented thresholds over the model's and the law package's published outputs; Money and Builder on interim basis until the developer-choice layer is adopted; never a recommendation.",
@@ -950,9 +950,9 @@
      "label": "Housing allowed by right on commercial land",
      "status": "partial",
      "effect": {
-      "p10": 6577,
-      "p50": 10781,
-      "p90": 17008,
+      "p10": 6244,
+      "p50": 10367,
+      "p90": 16431,
       "run": "pa_levers",
       "pointer": "/commercial_by_right_scenario/increment_vs_baseline/five_year_total",
       "label": "Commercial land by right"
@@ -1013,9 +1013,9 @@
      "label": "Statewide minimum-lot-size caps and starter homes",
      "status": "partial",
      "effect": {
-      "p10": 16,
-      "p50": 45,
-      "p90": 133,
+      "p10": 448,
+      "p50": 1504,
+      "p90": 8558,
       "run": "pa_levers",
       "pointer": "/lot_size_cap_scenario/increment_vs_baseline/five_year_total",
       "label": "Minimum lot size cap"
@@ -1090,9 +1090,9 @@
      "label": "Transit-oriented upzoning",
      "status": "modeled",
      "effect": {
-      "p10": 4126,
-      "p50": 11427,
-      "p90": 20532,
+      "p10": 3964,
+      "p50": 11080,
+      "p90": 19962,
       "run": "pa",
       "pointer": "/scenarios/3/increment_vs_baseline/five_year_total",
       "label": "Transit-area benchmark"
@@ -1884,7 +1884,7 @@
      "id": "site.lot_fit",
      "label": "Lots with room for the building type",
      "outcome": "green",
-     "value": 1.0048065406166473,
+     "value": 1.0041777993638241,
      "units": "ratio to the reference place",
      "lens_band": "At least 80% of the reference place's lot room.",
      "source": "Labeled judgment; the lot-room measure is the model's (D-042, D-046).",
@@ -1912,7 +1912,7 @@
      "id": "site.hazard_cost",
      "label": "Hazard cost add-on",
      "outcome": "green",
-     "value": 0.000056784532311437995,
+     "value": 0.000059773828756051834,
      "units": "share of hard cost",
      "lens_band": "Under 2% of hard cost.",
      "source": "Labeled judgment; the add-ons are the model's (assumptions/hazards.yaml).",
@@ -1929,7 +1929,7 @@
      "id": "site.hazard_insurance",
      "label": "Extra insurance per home",
      "outcome": "green",
-     "value": -52.49468733670092,
+     "value": -49.519745108598094,
      "units": "USD per home per year",
      "lens_band": "Under $500 a year.",
      "source": "Labeled judgment.",
@@ -1946,14 +1946,14 @@
      "id": "market.absorption",
      "label": "Share of added homes the market absorbs",
      "outcome": "green",
-     "value": 0.9830236892527434,
+     "value": 0.9824212888170886,
      "units": "share",
      "lens_band": "92% or more absorbed.",
      "source": "Red line: assumptions/value_gap.yaml vg_weak_demand_absorption (0.85, modeling judgment). Green line: labeled judgment.",
      "source_kind": "model assumption",
      "homes_share": {
-      "green": 0.947,
-      "yellow": 0.053,
+      "green": 0.944,
+      "yellow": 0.056,
       "red": 0
      },
      "mixed": false
@@ -1963,7 +1963,7 @@
      "id": "market.vacancy",
      "label": "Homes already empty and available",
      "outcome": "green",
-     "value": 0.026203962724264066,
+     "value": 0.026899299946149702,
      "units": "share",
      "lens_band": "At or below 4% (balanced or tight).",
      "source": "Green line: assumptions/scenarios.yaml demand_healthy_vacancy (0.04, modeling judgment). Context (rental homes only, evidence table K8): Gabriel, S.A. and Nothaft, F.E. (2001), Rental Housing Markets, the Incidence and Duration of Vacancy, and the Natural Vacancy Rate, Journal of Urban Economics 49(1):121–149; Rosen, K.T. and Smith, L.B. (1983), The Price-Adjustment Process for Rental Housing and the Natural Vacancy Rate, American Economic Review 73(4):779–786. Red line: labeled judgment.",
@@ -1992,7 +1992,7 @@
      "id": "market.vacancy_gap",
      "label": "Homes short of a healthy vacancy (cross-check)",
      "outcome": "shown for context, not colored",
-     "value": 0.01517084193540406,
+     "value": 0.014533964835776349,
      "units": "share of homes",
      "lens_band": null,
      "source": "assumptions/scenarios.yaml demand_healthy_vacancy; ACS 2020–2024 vacancy status (US Census Bureau).",
@@ -2053,7 +2053,7 @@
      "id": "money.dscr",
      "label": "Debt-service coverage at current rates",
      "outcome": "interim, likely understated",
-     "value": 0.4583625723039211,
+     "value": 0.4562544086082293,
      "units": "ratio",
      "lens_band": null,
      "source": "Red line = the most lenient published minimum found (Paul's ruling, 2026-10-20): HUD Mortgagee Letter 2025-03 (January 8, 2025) sets FHA 221(d)(4) market-rate new construction at 1.15 (previously 1.176), in its table row headed, quoted: \"Market Rate (or LIHTC w/o Rent Advantage)\", https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf (read 2026-10-21). Green line = the agency conventional minimum, which the federal banking agencies' credit risk retention rule sets as a debt coverage ratio of 1.25 or more for a qualifying multifamily property loan (five or more units), 12 CFR 43.17, https://www.govinfo.gov/content/pkg/CFR-2025-title12-vol1/xml/CFR-2025-title12-vol1-sec43-17.xml (read 2026-10-21). Freddie Mac Multifamily's Optigo Conventional Forwards snapshot (09/25) gives the same 1.25; that figure is stated in our own words, not quoted, and never fetched by script (D-250), https://mf.freddiemac.com/docs/product/conventional_forwards.pdf (figure first read 2026-10-20, before the ruling; see docs/DISCLOSURES.md).",
@@ -2064,7 +2064,7 @@
      "id": "money.ltv",
      "label": "Loan needed against appraised value",
      "outcome": "interim, likely understated",
-     "value": 0.5994883399773518,
+     "value": 0.5987445477335575,
      "units": "share of appraised value",
      "lens_band": null,
      "source": "Red line = the supervisory maximum for construction lending on multifamily property, 80% of value: the federal banking agencies' real estate lending guidelines, 12 CFR Part 34, Subpart D, Appendix A, https://www.govinfo.gov/content/pkg/CFR-2025-title12-vol1/xml/CFR-2025-title12-vol1-part34-subpartD-appA.xml (read 2026-10-21); the same table gives 85% for improved property, and the credit risk retention rule's own limit for qualifying commercial real estate loans is 65% (12 CFR 43.17), a different test. Freddie Mac Multifamily's Optigo Conventional Forwards snapshot (09/25) gives the same 80%; that figure is stated in our own words, not quoted, and never fetched by script (D-250), https://mf.freddiemac.com/docs/product/conventional_forwards.pdf (figure first read 2026-10-20, before the ruling; see docs/DISCLOSURES.md). FHA's market-rate 221(d)(4) limit is higher, 87% of cost (HUD Mortgagee Letter 2025-03, https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf, read 2026-10-21). The green line is max_ltv (judgment, below the maximums).",
@@ -2086,7 +2086,7 @@
      "id": "money.buyer_affordability",
      "label": "Can a local buyer finance it",
      "outcome": "interim, uncolored",
-     "value": 0.7558212999802275,
+     "value": 0.7447016370067456,
      "units": "ratio",
      "lens_band": null,
      "source": "Labeled judgment; the affordable price is the model's (assumptions/value_gap.yaml vg_front_end_dti: conventional 28%, HUD 30%, FHA 31%).",
@@ -2108,7 +2108,7 @@
      "id": "builder.margin",
      "label": "Return against the hurdle rate",
      "outcome": "interim, likely understated",
-     "value": -5.245391168563449,
+     "value": -5.257214078513271,
      "units": "percentage points",
      "lens_band": null,
      "source": "Labeled judgment (the margin above the hurdle). The hurdle itself is the model's (parameter required_return_premium).",
@@ -2119,7 +2119,7 @@
      "id": "builder.value_gap",
      "label": "Cost against value",
      "outcome": "interim, uncolored",
-     "value": -0.20068221336353076,
+     "value": -0.20167393635525688,
      "units": "share of value",
      "lens_band": null,
      "source": "Labeled judgment; the gap is the model's (D-061).",
@@ -2163,7 +2163,7 @@
      "id": "builder.capacity",
      "label": "Builder and labor capacity",
      "outcome": "interim, uncolored",
-     "value": 0.09040348101265823,
+     "value": 0.08765822784810126,
      "units": "share of the recent pace",
      "lens_band": null,
      "source": "Labeled judgment.",
@@ -2198,9 +2198,9 @@
      "label": "Housing allowed by right on commercial land",
      "status": "partial",
      "effect": {
-      "p10": 6577,
-      "p50": 10781,
-      "p90": 17008,
+      "p10": 6244,
+      "p50": 10367,
+      "p90": 16431,
       "run": "pa_levers",
       "pointer": "/commercial_by_right_scenario/increment_vs_baseline/five_year_total",
       "label": "Commercial land by right"
@@ -2261,9 +2261,9 @@
      "label": "Statewide minimum-lot-size caps and starter homes",
      "status": "partial",
      "effect": {
-      "p10": 16,
-      "p50": 45,
-      "p90": 133,
+      "p10": 448,
+      "p50": 1504,
+      "p90": 8558,
       "run": "pa_levers",
       "pointer": "/lot_size_cap_scenario/increment_vs_baseline/five_year_total",
       "label": "Minimum lot size cap"
@@ -2371,17 +2371,17 @@
     "label": "Transit-area benchmark",
     "homes_added": {
      "p10": {
-      "value": 4126,
+      "value": 3964,
       "run": "pa",
       "pointer": "/scenarios/3/increment_vs_baseline/five_year_total/p10"
      },
      "p50": {
-      "value": 11427,
+      "value": 11080,
       "run": "pa",
       "pointer": "/scenarios/3/increment_vs_baseline/five_year_total/p50"
      },
      "p90": {
-      "value": 20532,
+      "value": 19962,
       "run": "pa",
       "pointer": "/scenarios/3/increment_vs_baseline/five_year_total/p90"
      }
@@ -2407,68 +2407,68 @@
     "districts": [
      {
       "chamber": "lower",
-      "reached": 104,
+      "reached": 71,
       "of": 203,
       "most_homes": [
        {
-        "district": "191",
+        "district": "154",
         "homes_p50": {
-         "value": 189,
+         "value": 288,
          "run": "pa",
-         "pointer": "/district_increments/lower/190/homes_added_five_year/tod_benchmark/homes_added_five_year/p50"
+         "pointer": "/district_increments/lower/153/homes_added_five_year/tod_benchmark/homes_added_five_year/p50"
         }
        },
        {
-        "district": "160",
+        "district": "152",
         "homes_p50": {
-         "value": 176,
+         "value": 276,
          "run": "pa",
-         "pointer": "/district_increments/lower/159/homes_added_five_year/tod_benchmark/homes_added_five_year/p50"
+         "pointer": "/district_increments/lower/151/homes_added_five_year/tod_benchmark/homes_added_five_year/p50"
+        }
+       },
+       {
+        "district": "153",
+        "homes_p50": {
+         "value": 276,
+         "run": "pa",
+         "pointer": "/district_increments/lower/152/homes_added_five_year/tod_benchmark/homes_added_five_year/p50"
+        }
+       },
+       {
+        "district": "148",
+        "homes_p50": {
+         "value": 272,
+         "run": "pa",
+         "pointer": "/district_increments/lower/147/homes_added_five_year/tod_benchmark/homes_added_five_year/p50"
         }
        },
        {
         "district": "182",
         "homes_p50": {
-         "value": 165,
+         "value": 255,
          "run": "pa",
          "pointer": "/district_increments/lower/181/homes_added_five_year/tod_benchmark/homes_added_five_year/p50"
-        }
-       },
-       {
-        "district": "203",
-        "homes_p50": {
-         "value": 165,
-         "run": "pa",
-         "pointer": "/district_increments/lower/202/homes_added_five_year/tod_benchmark/homes_added_five_year/p50"
-        }
-       },
-       {
-        "district": "149",
-        "homes_p50": {
-         "value": 164,
-         "run": "pa",
-         "pointer": "/district_increments/lower/148/homes_added_five_year/tod_benchmark/homes_added_five_year/p50"
         }
        }
       ]
      },
      {
       "chamber": "upper",
-      "reached": 29,
+      "reached": 23,
       "of": 50,
       "most_homes": [
        {
-        "district": "007",
+        "district": "004",
         "homes_p50": {
-         "value": 716,
+         "value": 1150,
          "run": "pa",
-         "pointer": "/district_increments/upper/6/homes_added_five_year/tod_benchmark/homes_added_five_year/p50"
+         "pointer": "/district_increments/upper/3/homes_added_five_year/tod_benchmark/homes_added_five_year/p50"
         }
        },
        {
         "district": "005",
         "homes_p50": {
-         "value": 697,
+         "value": 1027,
          "run": "pa",
          "pointer": "/district_increments/upper/4/homes_added_five_year/tod_benchmark/homes_added_five_year/p50"
         }
@@ -2476,7 +2476,7 @@
        {
         "district": "003",
         "homes_p50": {
-         "value": 681,
+         "value": 1009,
          "run": "pa",
          "pointer": "/district_increments/upper/2/homes_added_five_year/tod_benchmark/homes_added_five_year/p50"
         }
@@ -2484,17 +2484,17 @@
        {
         "district": "002",
         "homes_p50": {
-         "value": 673,
+         "value": 996,
          "run": "pa",
          "pointer": "/district_increments/upper/1/homes_added_five_year/tod_benchmark/homes_added_five_year/p50"
         }
        },
        {
-        "district": "001",
+        "district": "007",
         "homes_p50": {
-         "value": 660,
+         "value": 991,
          "run": "pa",
-         "pointer": "/district_increments/upper/0/homes_added_five_year/tod_benchmark/homes_added_five_year/p50"
+         "pointer": "/district_increments/upper/6/homes_added_five_year/tod_benchmark/homes_added_five_year/p50"
         }
        }
       ]
@@ -2506,17 +2506,18 @@
     "beneficiaries": null,
     "beneficiaries_note": "not estimated in this version",
     "limits": [
+     "19 of this state's 363 rail stations in the National Transit Database are listed by street address only, without map coordinates, so they are left out and the range reads low near them.",
      "Money: interim basis.",
      "Builder: interim basis."
     ]
    },
    "market_diagnostic": {
-    "flow_p10": 95974,
-    "flow_p90": 153705,
+    "flow_p10": 95672,
+    "flow_p90": 153309,
     "d_low": 77046,
     "d_high": 200829,
-    "range_p10": -104855,
-    "range_p90": 76659,
+    "range_p10": -105157,
+    "range_p90": 76263,
     "gap_a": 118162,
     "note": "Not assessed: the household-formation measure failed its registered sanity check (26 of 92 low-vacancy counties showed shortage; the bar was 50%). Why: household formation in tight rental counties is not below the national rate (it is at or above it in 56% of the comparable development counties), so the measure cannot see county-level shortage (diagnosis: validation/lenses/market_d_diagnosis.json). The check stays not assessed through model-freeze-3."
    }
@@ -2910,9 +2911,9 @@
      "label": "Housing allowed by right on commercial land",
      "status": "partial",
      "effect": {
-      "p10": 6577,
-      "p50": 10781,
-      "p90": 17008,
+      "p10": 6244,
+      "p50": 10367,
+      "p90": 16431,
       "run": "pa_levers",
       "pointer": "/commercial_by_right_scenario/increment_vs_baseline/five_year_total",
       "label": "Commercial land by right"
@@ -2973,9 +2974,9 @@
      "label": "Statewide minimum-lot-size caps and starter homes",
      "status": "partial",
      "effect": {
-      "p10": 16,
-      "p50": 45,
-      "p90": 133,
+      "p10": 448,
+      "p50": 1504,
+      "p90": 8558,
       "run": "pa_levers",
       "pointer": "/lot_size_cap_scenario/increment_vs_baseline/five_year_total",
       "label": "Minimum lot size cap"
@@ -3057,9 +3058,9 @@
      "label": "Transit-oriented upzoning",
      "status": "modeled",
      "effect": {
-      "p10": 4126,
-      "p50": 11427,
-      "p90": 20532,
+      "p10": 3964,
+      "p50": 11080,
+      "p90": 19962,
       "run": "pa",
       "pointer": "/scenarios/3/increment_vs_baseline/five_year_total",
       "label": "Transit-area benchmark"
@@ -3629,9 +3630,9 @@
      "label": "Housing allowed by right on commercial land",
      "status": "partial",
      "effect": {
-      "p10": 6577,
-      "p50": 10781,
-      "p90": 17008,
+      "p10": 6244,
+      "p50": 10367,
+      "p90": 16431,
       "run": "pa_levers",
       "pointer": "/commercial_by_right_scenario/increment_vs_baseline/five_year_total",
       "label": "Commercial land by right"
@@ -3692,9 +3693,9 @@
      "label": "Statewide minimum-lot-size caps and starter homes",
      "status": "partial",
      "effect": {
-      "p10": 16,
-      "p50": 45,
-      "p90": 133,
+      "p10": 448,
+      "p50": 1504,
+      "p90": 8558,
       "run": "pa_levers",
       "pointer": "/lot_size_cap_scenario/increment_vs_baseline/five_year_total",
       "label": "Minimum lot size cap"
@@ -3776,9 +3777,9 @@
      "label": "Transit-oriented upzoning",
      "status": "modeled",
      "effect": {
-      "p10": 4126,
-      "p50": 11427,
-      "p90": 20532,
+      "p10": 3964,
+      "p50": 11080,
+      "p90": 19962,
       "run": "pa",
       "pointer": "/scenarios/3/increment_vs_baseline/five_year_total",
       "label": "Transit-area benchmark"
@@ -4396,9 +4397,9 @@
      "label": "Housing allowed by right on commercial land",
      "status": "partial",
      "effect": {
-      "p10": 6577,
-      "p50": 10781,
-      "p90": 17008,
+      "p10": 6244,
+      "p50": 10367,
+      "p90": 16431,
       "run": "pa_levers",
       "pointer": "/commercial_by_right_scenario/increment_vs_baseline/five_year_total",
       "label": "Commercial land by right"
@@ -4459,9 +4460,9 @@
      "label": "Statewide minimum-lot-size caps and starter homes",
      "status": "partial",
      "effect": {
-      "p10": 16,
-      "p50": 45,
-      "p90": 133,
+      "p10": 448,
+      "p50": 1504,
+      "p90": 8558,
       "run": "pa_levers",
       "pointer": "/lot_size_cap_scenario/increment_vs_baseline/five_year_total",
       "label": "Minimum lot size cap"
@@ -4543,9 +4544,9 @@
      "label": "Transit-oriented upzoning",
      "status": "modeled",
      "effect": {
-      "p10": 4126,
-      "p50": 11427,
-      "p90": 20532,
+      "p10": 3964,
+      "p50": 11080,
+      "p90": 19962,
       "run": "pa",
       "pointer": "/scenarios/3/increment_vs_baseline/five_year_total",
       "label": "Transit-area benchmark"
@@ -5156,9 +5157,9 @@
      "label": "Housing allowed by right on commercial land",
      "status": "partial",
      "effect": {
-      "p10": 6577,
-      "p50": 10781,
-      "p90": 17008,
+      "p10": 6244,
+      "p50": 10367,
+      "p90": 16431,
       "run": "pa_levers",
       "pointer": "/commercial_by_right_scenario/increment_vs_baseline/five_year_total",
       "label": "Commercial land by right"
@@ -5219,9 +5220,9 @@
      "label": "Statewide minimum-lot-size caps and starter homes",
      "status": "partial",
      "effect": {
-      "p10": 16,
-      "p50": 45,
-      "p90": 133,
+      "p10": 448,
+      "p50": 1504,
+      "p90": 8558,
       "run": "pa_levers",
       "pointer": "/lot_size_cap_scenario/increment_vs_baseline/five_year_total",
       "label": "Minimum lot size cap"
@@ -5303,9 +5304,9 @@
      "label": "Transit-oriented upzoning",
      "status": "modeled",
      "effect": {
-      "p10": 4126,
-      "p50": 11427,
-      "p90": 20532,
+      "p10": 3964,
+      "p50": 11080,
+      "p90": 19962,
       "run": "pa",
       "pointer": "/scenarios/3/increment_vs_baseline/five_year_total",
       "label": "Transit-area benchmark"
@@ -5915,9 +5916,9 @@
      "label": "Housing allowed by right on commercial land",
      "status": "partial",
      "effect": {
-      "p10": 6577,
-      "p50": 10781,
-      "p90": 17008,
+      "p10": 6244,
+      "p50": 10367,
+      "p90": 16431,
       "run": "pa_levers",
       "pointer": "/commercial_by_right_scenario/increment_vs_baseline/five_year_total",
       "label": "Commercial land by right"
@@ -5971,9 +5972,9 @@
      "label": "Statewide minimum-lot-size caps and starter homes",
      "status": "partial",
      "effect": {
-      "p10": 16,
-      "p50": 45,
-      "p90": 133,
+      "p10": 448,
+      "p50": 1504,
+      "p90": 8558,
       "run": "pa_levers",
       "pointer": "/lot_size_cap_scenario/increment_vs_baseline/five_year_total",
       "label": "Minimum lot size cap"
@@ -6027,9 +6028,9 @@
      "label": "Transit-oriented upzoning",
      "status": "modeled",
      "effect": {
-      "p10": 4126,
-      "p50": 11427,
-      "p90": 20532,
+      "p10": 3964,
+      "p50": 11080,
+      "p90": 19962,
       "run": "pa",
       "pointer": "/scenarios/3/increment_vs_baseline/five_year_total",
       "label": "Transit-area benchmark"
@@ -6285,7 +6286,7 @@
      "id": "site.lot_fit",
      "label": "Lots with room for the building type",
      "outcome": "green",
-     "value": 1.0111145995555075,
+     "value": 1.011121801680053,
      "units": "ratio to the reference place",
      "lens_band": "At least 80% of the reference place's lot room.",
      "source": "Labeled judgment; the lot-room measure is the model's (D-042, D-046).",
@@ -6313,7 +6314,7 @@
      "id": "site.hazard_cost",
      "label": "Hazard cost add-on",
      "outcome": "green",
-     "value": 0.0004121251508680293,
+     "value": 0.00040958626675663656,
      "units": "share of hard cost",
      "lens_band": "Under 2% of hard cost.",
      "source": "Labeled judgment; the add-ons are the model's (assumptions/hazards.yaml).",
@@ -6330,7 +6331,7 @@
      "id": "site.hazard_insurance",
      "label": "Extra insurance per home",
      "outcome": "green",
-     "value": -104.748398477393,
+     "value": -104.47265888706723,
      "units": "USD per home per year",
      "lens_band": "Under $500 a year.",
      "source": "Labeled judgment.",
@@ -6347,14 +6348,14 @@
      "id": "market.absorption",
      "label": "Share of added homes the market absorbs",
      "outcome": "green",
-     "value": 0.961819329681552,
+     "value": 0.962084579033658,
      "units": "share",
      "lens_band": "92% or more absorbed.",
      "source": "Red line: assumptions/value_gap.yaml vg_weak_demand_absorption (0.85, modeling judgment). Green line: labeled judgment.",
      "source_kind": "model assumption",
      "homes_share": {
-      "green": 0.816,
-      "yellow": 0.122,
+      "green": 0.817,
+      "yellow": 0.121,
       "red": 0.062
      },
      "mixed": false
@@ -6364,7 +6365,7 @@
      "id": "market.vacancy",
      "label": "Homes already empty and available",
      "outcome": "green",
-     "value": 0.02070804939188562,
+     "value": 0.02068601600925837,
      "units": "share",
      "lens_band": "At or below 4% (balanced or tight).",
      "source": "Green line: assumptions/scenarios.yaml demand_healthy_vacancy (0.04, modeling judgment). Context (rental homes only, evidence table K8): Gabriel, S.A. and Nothaft, F.E. (2001), Rental Housing Markets, the Incidence and Duration of Vacancy, and the Natural Vacancy Rate, Journal of Urban Economics 49(1):121–149; Rosen, K.T. and Smith, L.B. (1983), The Price-Adjustment Process for Rental Housing and the Natural Vacancy Rate, American Economic Review 73(4):779–786. Red line: labeled judgment.",
@@ -6393,7 +6394,7 @@
      "id": "market.vacancy_gap",
      "label": "Homes short of a healthy vacancy (cross-check)",
      "outcome": "shown for context, not colored",
-     "value": 0.020662187484151023,
+     "value": 0.020679836572923178,
      "units": "share of homes",
      "lens_band": null,
      "source": "assumptions/scenarios.yaml demand_healthy_vacancy; ACS 2020–2024 vacancy status (US Census Bureau).",
@@ -6448,7 +6449,7 @@
      "id": "money.dscr",
      "label": "Debt-service coverage at current rates",
      "outcome": "interim, likely understated",
-     "value": 0.4423925399693126,
+     "value": 0.4429308269057149,
      "units": "ratio",
      "lens_band": null,
      "source": "Red line = the most lenient published minimum found (Paul's ruling, 2026-10-20): HUD Mortgagee Letter 2025-03 (January 8, 2025) sets FHA 221(d)(4) market-rate new construction at 1.15 (previously 1.176), in its table row headed, quoted: \"Market Rate (or LIHTC w/o Rent Advantage)\", https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf (read 2026-10-21). Green line = the agency conventional minimum, which the federal banking agencies' credit risk retention rule sets as a debt coverage ratio of 1.25 or more for a qualifying multifamily property loan (five or more units), 12 CFR 43.17, https://www.govinfo.gov/content/pkg/CFR-2025-title12-vol1/xml/CFR-2025-title12-vol1-sec43-17.xml (read 2026-10-21). Freddie Mac Multifamily's Optigo Conventional Forwards snapshot (09/25) gives the same 1.25; that figure is stated in our own words, not quoted, and never fetched by script (D-250), https://mf.freddiemac.com/docs/product/conventional_forwards.pdf (figure first read 2026-10-20, before the ruling; see docs/DISCLOSURES.md).",
@@ -6459,7 +6460,7 @@
      "id": "money.ltv",
      "label": "Loan needed against appraised value",
      "outcome": "interim, likely understated",
-     "value": 0.7400503883576961,
+     "value": 0.7389610331034199,
      "units": "share of appraised value",
      "lens_band": null,
      "source": "Red line = the supervisory maximum for construction lending on multifamily property, 80% of value: the federal banking agencies' real estate lending guidelines, 12 CFR Part 34, Subpart D, Appendix A, https://www.govinfo.gov/content/pkg/CFR-2025-title12-vol1/xml/CFR-2025-title12-vol1-part34-subpartD-appA.xml (read 2026-10-21); the same table gives 85% for improved property, and the credit risk retention rule's own limit for qualifying commercial real estate loans is 65% (12 CFR 43.17), a different test. Freddie Mac Multifamily's Optigo Conventional Forwards snapshot (09/25) gives the same 80%; that figure is stated in our own words, not quoted, and never fetched by script (D-250), https://mf.freddiemac.com/docs/product/conventional_forwards.pdf (figure first read 2026-10-20, before the ruling; see docs/DISCLOSURES.md). FHA's market-rate 221(d)(4) limit is higher, 87% of cost (HUD Mortgagee Letter 2025-03, https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf, read 2026-10-21). The green line is max_ltv (judgment, below the maximums).",
@@ -6481,7 +6482,7 @@
      "id": "money.buyer_affordability",
      "label": "Can a local buyer finance it",
      "outcome": "interim, uncolored",
-     "value": 0.90716061391371,
+     "value": 0.9072754133975849,
      "units": "ratio",
      "lens_band": null,
      "source": "Labeled judgment; the affordable price is the model's (assumptions/value_gap.yaml vg_front_end_dti: conventional 28%, HUD 30%, FHA 31%).",
@@ -6503,7 +6504,7 @@
      "id": "builder.margin",
      "label": "Return against the hurdle rate",
      "outcome": "interim, likely understated",
-     "value": -5.49801318126357,
+     "value": -5.493943118892817,
      "units": "percentage points",
      "lens_band": null,
      "source": "Labeled judgment (the margin above the hurdle). The hurdle itself is the model's (parameter required_return_premium).",
@@ -6514,7 +6515,7 @@
      "id": "builder.value_gap",
      "label": "Cost against value",
      "outcome": "interim, uncolored",
-     "value": -0.013266377369945986,
+     "value": -0.014718753378862253,
      "units": "share of value",
      "lens_band": null,
      "source": "Labeled judgment; the gap is the model's (D-061).",
@@ -6558,7 +6559,7 @@
      "id": "builder.capacity",
      "label": "Builder and labor capacity",
      "outcome": "interim, uncolored",
-     "value": 0.08529272151898734,
+     "value": 0.08201740506329114,
      "units": "share of the recent pace",
      "lens_band": null,
      "source": "Labeled judgment.",
@@ -6649,9 +6650,9 @@
      "label": "Statewide minimum-lot-size caps and starter homes",
      "status": "partial",
      "effect": {
-      "p10": 16,
-      "p50": 45,
-      "p90": 133,
+      "p10": 448,
+      "p50": 1504,
+      "p90": 8558,
       "run": "pa_levers",
       "pointer": "/lot_size_cap_scenario/increment_vs_baseline/five_year_total",
       "label": "Minimum lot size cap"
@@ -6733,9 +6734,9 @@
      "label": "Transit-oriented upzoning",
      "status": "modeled",
      "effect": {
-      "p10": 4126,
-      "p50": 11427,
-      "p90": 20532,
+      "p10": 3964,
+      "p50": 11080,
+      "p90": 19962,
       "run": "pa",
       "pointer": "/scenarios/3/increment_vs_baseline/five_year_total",
       "label": "Transit-area benchmark"
@@ -6766,17 +6767,17 @@
     "label": "Commercial land by right",
     "homes_added": {
      "p10": {
-      "value": 6577,
+      "value": 6244,
       "run": "pa_levers",
       "pointer": "/commercial_by_right_scenario/increment_vs_baseline/five_year_total/p10"
      },
      "p50": {
-      "value": 10781,
+      "value": 10367,
       "run": "pa_levers",
       "pointer": "/commercial_by_right_scenario/increment_vs_baseline/five_year_total/p50"
      },
      "p90": {
-      "value": 17008,
+      "value": 16431,
       "run": "pa_levers",
       "pointer": "/commercial_by_right_scenario/increment_vs_baseline/five_year_total/p90"
      }
@@ -6816,7 +6817,7 @@
        {
         "district": "160",
         "homes_p50": {
-         "value": 75,
+         "value": 72,
          "run": "pa_levers",
          "pointer": "/district_increments/lower/159/homes_added_five_year/commercial_by_right_scenario/homes_added_five_year/p50"
         }
@@ -6824,7 +6825,7 @@
        {
         "district": "143",
         "homes_p50": {
-         "value": 73,
+         "value": 71,
          "run": "pa_levers",
          "pointer": "/district_increments/lower/142/homes_added_five_year/commercial_by_right_scenario/homes_added_five_year/p50"
         }
@@ -6832,7 +6833,7 @@
        {
         "district": "149",
         "homes_p50": {
-         "value": 72,
+         "value": 70,
          "run": "pa_levers",
          "pointer": "/district_increments/lower/148/homes_added_five_year/commercial_by_right_scenario/homes_added_five_year/p50"
         }
@@ -6840,7 +6841,7 @@
        {
         "district": "131",
         "homes_p50": {
-         "value": 71,
+         "value": 68,
          "run": "pa_levers",
          "pointer": "/district_increments/lower/130/homes_added_five_year/commercial_by_right_scenario/homes_added_five_year/p50"
         }
@@ -6853,25 +6854,25 @@
       "of": 50,
       "most_homes": [
        {
-        "district": "016",
-        "homes_p50": {
-         "value": 311,
-         "run": "pa_levers",
-         "pointer": "/district_increments/upper/15/homes_added_five_year/commercial_by_right_scenario/homes_added_five_year/p50"
-        }
-       },
-       {
         "district": "044",
         "homes_p50": {
-         "value": 307,
+         "value": 304,
          "run": "pa_levers",
          "pointer": "/district_increments/upper/43/homes_added_five_year/commercial_by_right_scenario/homes_added_five_year/p50"
         }
        },
        {
+        "district": "016",
+        "homes_p50": {
+         "value": 301,
+         "run": "pa_levers",
+         "pointer": "/district_increments/upper/15/homes_added_five_year/commercial_by_right_scenario/homes_added_five_year/p50"
+        }
+       },
+       {
         "district": "015",
         "homes_p50": {
-         "value": 285,
+         "value": 275,
          "run": "pa_levers",
          "pointer": "/district_increments/upper/14/homes_added_five_year/commercial_by_right_scenario/homes_added_five_year/p50"
         }
@@ -6879,7 +6880,7 @@
        {
         "district": "004",
         "homes_p50": {
-         "value": 276,
+         "value": 268,
          "run": "pa_levers",
          "pointer": "/district_increments/upper/3/homes_added_five_year/commercial_by_right_scenario/homes_added_five_year/p50"
         }
@@ -6887,7 +6888,7 @@
        {
         "district": "007",
         "homes_p50": {
-         "value": 267,
+         "value": 258,
          "run": "pa_levers",
          "pointer": "/district_increments/upper/6/homes_added_five_year/commercial_by_right_scenario/homes_added_five_year/p50"
         }
@@ -6902,7 +6903,7 @@
     "beneficiaries_note": "not estimated in this version",
     "limits": [
      "Not modeled: which parcels owners redevelop; TX SB 840's coverage limits (cities > 150,000 in counties > 300,000) and exclusions (heavy industrial, airports); ME LD 997 (units within existing buildings, from 2027-07-01); parking terms; Florida's separate property-tax exemption (s. 196.1978, in the anchor's observed rate, not transferred); SB 6's labor standards and denial risk; office-to-residential conversion (a separate lever).",
-     "Texas SB 840-style: by right, administrative approval, no set-aside; register TX-SB840-2025",
+     "Florida Live Local-style: by right, administrative approval, 40% of homes affordable (≤ 120% AMI) for 30 years; register FL-SB102-2023, FL-SB328-2024, FL-SB1730-2025",
      "Market: limited.",
      "Money: interim basis.",
      "Builder: interim basis."
@@ -6939,10 +6940,8 @@
      "label": "Market",
      "outcome": "green",
      "basis": "limited",
-     "fragile": true,
-     "fragile_on": [
-      "Homes already empty and available (green line) at 0.03"
-     ]
+     "fragile": false,
+     "fragile_on": []
     },
     {
      "lens": "money",
@@ -6987,7 +6986,7 @@
      "id": "site.lot_fit",
      "label": "Lots with room for the building type",
      "outcome": "green",
-     "value": 0.9760170457360884,
+     "value": 0.9904419202025864,
      "units": "ratio to the reference place",
      "lens_band": "At least 80% of the reference place's lot room.",
      "source": "Labeled judgment; the lot-room measure is the model's (D-042, D-046).",
@@ -7015,7 +7014,7 @@
      "id": "site.hazard_cost",
      "label": "Hazard cost add-on",
      "outcome": "green",
-     "value": -0.006785714285714292,
+     "value": -0.006519580419580425,
      "units": "share of hard cost",
      "lens_band": "Under 2% of hard cost.",
      "source": "Labeled judgment; the add-ons are the model's (assumptions/hazards.yaml).",
@@ -7032,7 +7031,7 @@
      "id": "site.hazard_insurance",
      "label": "Extra insurance per home",
      "outcome": "green",
-     "value": -133.83333333333334,
+     "value": -216.47202797202797,
      "units": "USD per home per year",
      "lens_band": "Under $500 a year.",
      "source": "Labeled judgment.",
@@ -7049,15 +7048,15 @@
      "id": "market.absorption",
      "label": "Share of added homes the market absorbs",
      "outcome": "green",
-     "value": 0.9445476190476191,
+     "value": 0.9513041958041958,
      "units": "share",
      "lens_band": "92% or more absorbed.",
      "source": "Red line: assumptions/value_gap.yaml vg_weak_demand_absorption (0.85, modeling judgment). Green line: labeled judgment.",
      "source_kind": "model assumption",
      "homes_share": {
-      "green": 0.595,
-      "yellow": 0.405,
-      "red": 0
+      "green": 0.756,
+      "yellow": 0.149,
+      "red": 0.095
      },
      "mixed": false
     },
@@ -7066,14 +7065,14 @@
      "id": "market.vacancy",
      "label": "Homes already empty and available",
      "outcome": "green",
-     "value": 0.03185476190476191,
+     "value": 0.018983566433566433,
      "units": "share",
      "lens_band": "At or below 4% (balanced or tight).",
      "source": "Green line: assumptions/scenarios.yaml demand_healthy_vacancy (0.04, modeling judgment). Context (rental homes only, evidence table K8): Gabriel, S.A. and Nothaft, F.E. (2001), Rental Housing Markets, the Incidence and Duration of Vacancy, and the Natural Vacancy Rate, Journal of Urban Economics 49(1):121–149; Rosen, K.T. and Smith, L.B. (1983), The Price-Adjustment Process for Rental Housing and the Natural Vacancy Rate, American Economic Review 73(4):779–786. Red line: labeled judgment.",
      "source_kind": "model assumption",
      "homes_share": {
-      "green": 1,
-      "yellow": 0,
+      "green": 0.985,
+      "yellow": 0.015,
       "red": 0
      },
      "mixed": false
@@ -7095,7 +7094,7 @@
      "id": "market.vacancy_gap",
      "label": "Homes short of a healthy vacancy (cross-check)",
      "outcome": "shown for context, not colored",
-     "value": 0.010239518923767404,
+     "value": 0.0223126490742943,
      "units": "share of homes",
      "lens_band": null,
      "source": "assumptions/scenarios.yaml demand_healthy_vacancy; ACS 2020–2024 vacancy status (US Census Bureau).",
@@ -7150,7 +7149,7 @@
      "id": "money.dscr",
      "label": "Debt-service coverage at current rates",
      "outcome": "interim, likely understated",
-     "value": 0.4125140837571622,
+     "value": 0.4250411977512115,
      "units": "ratio",
      "lens_band": null,
      "source": "Red line = the most lenient published minimum found (Paul's ruling, 2026-10-20): HUD Mortgagee Letter 2025-03 (January 8, 2025) sets FHA 221(d)(4) market-rate new construction at 1.15 (previously 1.176), in its table row headed, quoted: \"Market Rate (or LIHTC w/o Rent Advantage)\", https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf (read 2026-10-21). Green line = the agency conventional minimum, which the federal banking agencies' credit risk retention rule sets as a debt coverage ratio of 1.25 or more for a qualifying multifamily property loan (five or more units), 12 CFR 43.17, https://www.govinfo.gov/content/pkg/CFR-2025-title12-vol1/xml/CFR-2025-title12-vol1-sec43-17.xml (read 2026-10-21). Freddie Mac Multifamily's Optigo Conventional Forwards snapshot (09/25) gives the same 1.25; that figure is stated in our own words, not quoted, and never fetched by script (D-250), https://mf.freddiemac.com/docs/product/conventional_forwards.pdf (figure first read 2026-10-20, before the ruling; see docs/DISCLOSURES.md).",
@@ -7161,7 +7160,7 @@
      "id": "money.ltv",
      "label": "Loan needed against appraised value",
      "outcome": "interim, likely understated",
-     "value": 0.6707339159031362,
+     "value": 0.7857983437140205,
      "units": "share of appraised value",
      "lens_band": null,
      "source": "Red line = the supervisory maximum for construction lending on multifamily property, 80% of value: the federal banking agencies' real estate lending guidelines, 12 CFR Part 34, Subpart D, Appendix A, https://www.govinfo.gov/content/pkg/CFR-2025-title12-vol1/xml/CFR-2025-title12-vol1-part34-subpartD-appA.xml (read 2026-10-21); the same table gives 85% for improved property, and the credit risk retention rule's own limit for qualifying commercial real estate loans is 65% (12 CFR 43.17), a different test. Freddie Mac Multifamily's Optigo Conventional Forwards snapshot (09/25) gives the same 80%; that figure is stated in our own words, not quoted, and never fetched by script (D-250), https://mf.freddiemac.com/docs/product/conventional_forwards.pdf (figure first read 2026-10-20, before the ruling; see docs/DISCLOSURES.md). FHA's market-rate 221(d)(4) limit is higher, 87% of cost (HUD Mortgagee Letter 2025-03, https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf, read 2026-10-21). The green line is max_ltv (judgment, below the maximums).",
@@ -7183,7 +7182,7 @@
      "id": "money.buyer_affordability",
      "label": "Can a local buyer finance it",
      "outcome": "interim, uncolored",
-     "value": 0.7353488176901322,
+     "value": 0.9562020990744095,
      "units": "ratio",
      "lens_band": null,
      "source": "Labeled judgment; the affordable price is the model's (assumptions/value_gap.yaml vg_front_end_dti: conventional 28%, HUD 30%, FHA 31%).",
@@ -7205,7 +7204,7 @@
      "id": "builder.margin",
      "label": "Return against the hurdle rate",
      "outcome": "interim, likely understated",
-     "value": -5.517838505560833,
+     "value": -5.6405834013380725,
      "units": "percentage points",
      "lens_band": null,
      "source": "Labeled judgment (the margin above the hurdle). The hurdle itself is the model's (parameter required_return_premium).",
@@ -7216,7 +7215,7 @@
      "id": "builder.value_gap",
      "label": "Cost against value",
      "outcome": "interim, uncolored",
-     "value": -0.10568811212915165,
+     "value": 0.04772223863228553,
      "units": "share of value",
      "lens_band": null,
      "source": "Labeled judgment; the gap is the model's (D-061).",
@@ -7260,7 +7259,7 @@
      "id": "builder.capacity",
      "label": "Builder and labor capacity",
      "outcome": "interim, uncolored",
-     "value": 0.0003560126582278481,
+     "value": 0.01189873417721519,
      "units": "share of the recent pace",
      "lens_band": null,
      "source": "Labeled judgment.",
@@ -7295,9 +7294,9 @@
      "label": "Housing allowed by right on commercial land",
      "status": "partial",
      "effect": {
-      "p10": 6577,
-      "p50": 10781,
-      "p90": 17008,
+      "p10": 6244,
+      "p50": 10367,
+      "p90": 16431,
       "run": "pa_levers",
       "pointer": "/commercial_by_right_scenario/increment_vs_baseline/five_year_total",
       "label": "Commercial land by right"
@@ -7435,9 +7434,9 @@
      "label": "Transit-oriented upzoning",
      "status": "modeled",
      "effect": {
-      "p10": 4126,
-      "p50": 11427,
-      "p90": 20532,
+      "p10": 3964,
+      "p50": 11080,
+      "p90": 19962,
       "run": "pa",
       "pointer": "/scenarios/3/increment_vs_baseline/five_year_total",
       "label": "Transit-area benchmark"
@@ -7449,18 +7448,18 @@
     "lower": {
      "rules": 0,
      "site": 0,
-     "market": 0,
+     "market": 18,
      "money": 0,
      "builder": 0,
-     "none": 203
+     "none": 185
     },
     "upper": {
      "rules": 0,
      "site": 0,
-     "market": 0,
+     "market": 4,
      "money": 0,
      "builder": 0,
-     "none": 50
+     "none": 46
     }
    },
    "impact": {
@@ -7468,17 +7467,17 @@
     "label": "Minimum lot size cap",
     "homes_added": {
      "p10": {
-      "value": 16,
+      "value": 448,
       "run": "pa_levers",
       "pointer": "/lot_size_cap_scenario/increment_vs_baseline/five_year_total/p10"
      },
      "p50": {
-      "value": 45,
+      "value": 1504,
       "run": "pa_levers",
       "pointer": "/lot_size_cap_scenario/increment_vs_baseline/five_year_total/p50"
      },
      "p90": {
-      "value": 133,
+      "value": 8558,
       "run": "pa_levers",
       "pointer": "/lot_size_cap_scenario/increment_vs_baseline/five_year_total/p90"
      }
@@ -7504,53 +7503,94 @@
     "districts": [
      {
       "chamber": "lower",
-      "reached": 0,
+      "reached": 178,
       "of": 203,
-      "most_homes": []
+      "most_homes": [
+       {
+        "district": "008",
+        "homes_p50": {
+         "value": 19,
+         "run": "pa_levers",
+         "pointer": "/district_increments/lower/7/homes_added_five_year/lot_size_cap_scenario/homes_added_five_year/p50"
+        }
+       },
+       {
+        "district": "089",
+        "homes_p50": {
+         "value": 19,
+         "run": "pa_levers",
+         "pointer": "/district_increments/lower/88/homes_added_five_year/lot_size_cap_scenario/homes_added_five_year/p50"
+        }
+       },
+       {
+        "district": "122",
+        "homes_p50": {
+         "value": 18,
+         "run": "pa_levers",
+         "pointer": "/district_increments/lower/121/homes_added_five_year/lot_size_cap_scenario/homes_added_five_year/p50"
+        }
+       },
+       {
+        "district": "012",
+        "homes_p50": {
+         "value": 17,
+         "run": "pa_levers",
+         "pointer": "/district_increments/lower/11/homes_added_five_year/lot_size_cap_scenario/homes_added_five_year/p50"
+        }
+       },
+       {
+        "district": "017",
+        "homes_p50": {
+         "value": 16,
+         "run": "pa_levers",
+         "pointer": "/district_increments/lower/16/homes_added_five_year/lot_size_cap_scenario/homes_added_five_year/p50"
+        }
+       }
+      ]
      },
      {
       "chamber": "upper",
-      "reached": 12,
+      "reached": 50,
       "of": 50,
       "most_homes": [
        {
-        "district": "038",
+        "district": "033",
         "homes_p50": {
-         "value": 3,
+         "value": 76,
          "run": "pa_levers",
-         "pointer": "/district_increments/upper/37/homes_added_five_year/lot_size_cap_scenario/homes_added_five_year/p50"
+         "pointer": "/district_increments/upper/32/homes_added_five_year/lot_size_cap_scenario/homes_added_five_year/p50"
         }
        },
        {
-        "district": "037",
+        "district": "029",
         "homes_p50": {
-         "value": 2,
+         "value": 49,
          "run": "pa_levers",
-         "pointer": "/district_increments/upper/36/homes_added_five_year/lot_size_cap_scenario/homes_added_five_year/p50"
+         "pointer": "/district_increments/upper/28/homes_added_five_year/lot_size_cap_scenario/homes_added_five_year/p50"
         }
        },
        {
-        "district": "042",
+        "district": "031",
         "homes_p50": {
-         "value": 2,
+         "value": 48,
          "run": "pa_levers",
-         "pointer": "/district_increments/upper/41/homes_added_five_year/lot_size_cap_scenario/homes_added_five_year/p50"
+         "pointer": "/district_increments/upper/30/homes_added_five_year/lot_size_cap_scenario/homes_added_five_year/p50"
         }
        },
        {
-        "district": "043",
+        "district": "040",
         "homes_p50": {
-         "value": 2,
+         "value": 48,
          "run": "pa_levers",
-         "pointer": "/district_increments/upper/42/homes_added_five_year/lot_size_cap_scenario/homes_added_five_year/p50"
+         "pointer": "/district_increments/upper/39/homes_added_five_year/lot_size_cap_scenario/homes_added_five_year/p50"
         }
        },
        {
-        "district": "001",
+        "district": "021",
         "homes_p50": {
-         "value": 1,
+         "value": 46,
          "run": "pa_levers",
-         "pointer": "/district_increments/upper/0/homes_added_five_year/lot_size_cap_scenario/homes_added_five_year/p50"
+         "pointer": "/district_increments/upper/20/homes_added_five_year/lot_size_cap_scenario/homes_added_five_year/p50"
         }
        }
       ]
@@ -7563,7 +7603,7 @@
     "beneficiaries_note": "not estimated in this version",
     "limits": [
      "Not modeled: within-county land-price gradients (county FHFA land values; 781 counties without one, incl. Puerto Rico and Connecticut's planning regions, borrow from similar counties); counties far from the evidence places' range borrow broadly (priors near the log-mean of all 15 places, E-103); local minimum lot sizes (a binding-share judgment; no zoning-district data); deed restrictions and HOA covenants (in the binding share); Maine's 4 homes per sewered or growth-area lot (the missing-middle lever) and its unsewered growth-area 20,000 sq ft cap; TX SB 15's small-lot setback, parking and open-space caps and its airport and base exclusions; Idaho's infrastructure carve-outs; KS SB 418's deemed-approval clock; Maine's shoreland, Lewiston-Auburn watershed and coastal/flood-zone exceptions and its municipal application dates (July 2026 / 2027); a binding share for new subdivisions; lot size and sewer service treated as independent; place-level (city) results.",
-     "Texas SB 15-style: lots up to 3,000 sq ft on new unplatted tracts of 5+ acres zoned single-family, in cities over 150,000 in counties over 300,000; register TX-SB15-2025",
+     "Kansas SB 418 (by-right housing development act) New Sec. 3: 3,000 sq ft lots for new single-family homes under 2,500 sq ft, all political subdivisions; register KS-SB418-2026",
      "Market: limited.",
      "Money: interim basis.",
      "Builder: interim basis."
@@ -7954,9 +7994,9 @@
      "label": "Housing allowed by right on commercial land",
      "status": "partial",
      "effect": {
-      "p10": 6577,
-      "p50": 10781,
-      "p90": 17008,
+      "p10": 6244,
+      "p50": 10367,
+      "p90": 16431,
       "run": "pa_levers",
       "pointer": "/commercial_by_right_scenario/increment_vs_baseline/five_year_total",
       "label": "Commercial land by right"
@@ -8017,9 +8057,9 @@
      "label": "Statewide minimum-lot-size caps and starter homes",
      "status": "partial",
      "effect": {
-      "p10": 16,
-      "p50": 45,
-      "p90": 133,
+      "p10": 448,
+      "p50": 1504,
+      "p90": 8558,
       "run": "pa_levers",
       "pointer": "/lot_size_cap_scenario/increment_vs_baseline/five_year_total",
       "label": "Minimum lot size cap"
@@ -8094,9 +8134,9 @@
      "label": "Transit-oriented upzoning",
      "status": "modeled",
      "effect": {
-      "p10": 4126,
-      "p50": 11427,
-      "p90": 20532,
+      "p10": 3964,
+      "p50": 11080,
+      "p90": 19962,
       "run": "pa",
       "pointer": "/scenarios/3/increment_vs_baseline/five_year_total",
       "label": "Transit-area benchmark"
@@ -8656,9 +8696,9 @@
      "label": "Housing allowed by right on commercial land",
      "status": "partial",
      "effect": {
-      "p10": 6577,
-      "p50": 10781,
-      "p90": 17008,
+      "p10": 6244,
+      "p50": 10367,
+      "p90": 16431,
       "run": "pa_levers",
       "pointer": "/commercial_by_right_scenario/increment_vs_baseline/five_year_total",
       "label": "Commercial land by right"
@@ -8719,9 +8759,9 @@
      "label": "Statewide minimum-lot-size caps and starter homes",
      "status": "partial",
      "effect": {
-      "p10": 16,
-      "p50": 45,
-      "p90": 133,
+      "p10": 448,
+      "p50": 1504,
+      "p90": 8558,
       "run": "pa_levers",
       "pointer": "/lot_size_cap_scenario/increment_vs_baseline/five_year_total",
       "label": "Minimum lot size cap"
@@ -8796,9 +8836,9 @@
      "label": "Transit-oriented upzoning",
      "status": "modeled",
      "effect": {
-      "p10": 4126,
-      "p50": 11427,
-      "p90": 20532,
+      "p10": 3964,
+      "p50": 11080,
+      "p90": 19962,
       "run": "pa",
       "pointer": "/scenarios/3/increment_vs_baseline/five_year_total",
       "label": "Transit-area benchmark"
@@ -9325,9 +9365,9 @@
      "label": "Housing allowed by right on commercial land",
      "status": "partial",
      "effect": {
-      "p10": 6577,
-      "p50": 10781,
-      "p90": 17008,
+      "p10": 6244,
+      "p50": 10367,
+      "p90": 16431,
       "run": "pa_levers",
       "pointer": "/commercial_by_right_scenario/increment_vs_baseline/five_year_total",
       "label": "Commercial land by right"
@@ -9381,9 +9421,9 @@
      "label": "Statewide minimum-lot-size caps and starter homes",
      "status": "partial",
      "effect": {
-      "p10": 16,
-      "p50": 45,
-      "p90": 133,
+      "p10": 448,
+      "p50": 1504,
+      "p90": 8558,
       "run": "pa_levers",
       "pointer": "/lot_size_cap_scenario/increment_vs_baseline/five_year_total",
       "label": "Minimum lot size cap"
@@ -9465,9 +9505,9 @@
      "label": "Transit-oriented upzoning",
      "status": "modeled",
      "effect": {
-      "p10": 4126,
-      "p50": 11427,
-      "p90": 20532,
+      "p10": 3964,
+      "p50": 11080,
+      "p90": 19962,
       "run": "pa",
       "pointer": "/scenarios/3/increment_vs_baseline/five_year_total",
       "label": "Transit-area benchmark"
@@ -9954,9 +9994,9 @@
      "label": "Housing allowed by right on commercial land",
      "status": "partial",
      "effect": {
-      "p10": 6577,
-      "p50": 10781,
-      "p90": 17008,
+      "p10": 6244,
+      "p50": 10367,
+      "p90": 16431,
       "run": "pa_levers",
       "pointer": "/commercial_by_right_scenario/increment_vs_baseline/five_year_total",
       "label": "Commercial land by right"
@@ -10017,9 +10057,9 @@
      "label": "Statewide minimum-lot-size caps and starter homes",
      "status": "partial",
      "effect": {
-      "p10": 16,
-      "p50": 45,
-      "p90": 133,
+      "p10": 448,
+      "p50": 1504,
+      "p90": 8558,
       "run": "pa_levers",
       "pointer": "/lot_size_cap_scenario/increment_vs_baseline/five_year_total",
       "label": "Minimum lot size cap"
@@ -10101,9 +10141,9 @@
      "label": "Transit-oriented upzoning",
      "status": "modeled",
      "effect": {
-      "p10": 4126,
-      "p50": 11427,
-      "p90": 20532,
+      "p10": 3964,
+      "p50": 11080,
+      "p90": 19962,
       "run": "pa",
       "pointer": "/scenarios/3/increment_vs_baseline/five_year_total",
       "label": "Transit-area benchmark"

@@ -1,0 +1,57 @@
+{
+ "schema_version": 1,
+ "state": "RI",
+ "state_name": "Rhode Island",
+ "checked_utc": "2026-12-01T06:24:34Z",
+ "check_date": "2026-12-01",
+ "verdict": "read",
+ "session": {
+  "name": "2026 Regular Session",
+  "ends": null,
+  "basis": "LegiScan's status codes decide enactment, vetoes and failure."
+ },
+ "rule": {
+  "file": "bills/watch/housing_rule.yaml",
+  "sha256": "5041b5d0243071190d4dd0675b1e457c1b109d53849ed3ae199e1c73a7bd2682",
+  "relevance_sha256": "ca00db3b5186bcca546832228ba95e9776b8a08eec8cd457dc466c05a8fc84d6"
+ },
+ "access": {
+  "channel": "LegiScan API",
+  "reads": [
+   {
+    "url": "https://api.legiscan.com/?op=getMasterList&state=RI",
+    "accessed_utc": "2026-12-01T06:24:35Z",
+    "verdict": "read",
+    "bytes": 2104668,
+    "sha256": "5e2837b08cca9e55d85836ff8905624ea3def5009eeeacf1ac151c9a3435be5c"
+   }
+  ],
+  "session": "2026 Regular Session",
+  "earlier_channels": {
+   "recorded_refusal": "status.rilegislature.gov, the bill status host, disallows the project User-Agent in its robots rules (checked 2026-11-29)",
+   "reads": [],
+   "open_states": {
+    "channel": "Open States API v3",
+    "reads": [
+     {
+      "url": "https://v3.openstates.org/jurisdictions/ocd-jurisdiction/country:us/state:ri/government?include=legislative_sessions",
+      "accessed_utc": "2026-12-01T06:24:34Z",
+      "verdict": "refused or error",
+      "reason": "HTTPError: HTTP Error 429: Too Many Requests"
+     }
+    ]
+   }
+  },
+  "source": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)"
+ },
+ "bills_in_record": 0,
+ "bills": [],
+ "encoded_checks": [],
+ "summary": "0 housing bills in Rhode Island's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox); 0 new or changed since the last check.",
+ "last_read": "2026-12-01T06:24:34Z",
+ "description_check": {
+  "listed_with_description": 0,
+  "listed_title_only": 0
+ },
+ "source": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)"
+}

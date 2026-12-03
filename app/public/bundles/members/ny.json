@@ -1,0 +1,1493 @@
+{
+ "schema_version": 1,
+ "state": "NY",
+ "as_of": "2026-11-26",
+ "source": "Open States people repository (CC0 1.0), github.com/openstates/people",
+ "fields": "name, chamber, district; our district id where a district bundle exists; the member's page on an official site",
+ "members": [
+  {
+   "name": "Tommy John Schiavoni",
+   "chamber": "house",
+   "district": "1",
+   "district_id": null,
+   "official_page": "https://nyassembly.gov/mem/Tommy-John-Schiavoni"
+  },
+  {
+   "name": "Jodi Giglio",
+   "chamber": "house",
+   "district": "2",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/Jodi-Giglio"
+  },
+  {
+   "name": "Joe DeStefano",
+   "chamber": "house",
+   "district": "3",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Rebecca Kassay",
+   "chamber": "house",
+   "district": "4",
+   "district_id": null,
+   "official_page": "https://nyassembly.gov/mem/Rebecca-Kassay"
+  },
+  {
+   "name": "Doug Smith",
+   "chamber": "house",
+   "district": "5",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Phil Ramos",
+   "chamber": "house",
+   "district": "6",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Jarett Gandolfo",
+   "chamber": "house",
+   "district": "7",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/Jarett-Gandolfo"
+  },
+  {
+   "name": "Mike Fitzpatrick",
+   "chamber": "house",
+   "district": "8",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Michael Durso",
+   "chamber": "house",
+   "district": "9",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/Michael-Durso"
+  },
+  {
+   "name": "Steve Stern",
+   "chamber": "house",
+   "district": "10",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Kwani O'Pharrow",
+   "chamber": "house",
+   "district": "11",
+   "district_id": null,
+   "official_page": "https://nyassembly.gov/mem/Kwani-B-O'Pharrow"
+  },
+  {
+   "name": "Keith Brown",
+   "chamber": "house",
+   "district": "12",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/Keith-P-Brown"
+  },
+  {
+   "name": "Charles Lavine",
+   "chamber": "house",
+   "district": "13",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Dave McDonough",
+   "chamber": "house",
+   "district": "14",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Jake Blumencranz",
+   "chamber": "house",
+   "district": "15",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/Jake-Blumencranz"
+  },
+  {
+   "name": "Danny Norber",
+   "chamber": "house",
+   "district": "16",
+   "district_id": null,
+   "official_page": "https://nyassembly.gov/mem/Daniel-J-Norber"
+  },
+  {
+   "name": "John Mikulin",
+   "chamber": "house",
+   "district": "17",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Noah Burroughs",
+   "chamber": "house",
+   "district": "18",
+   "district_id": null,
+   "official_page": "https://nyassembly.gov/mem/Noah-Burroughs"
+  },
+  {
+   "name": "Ed Ra",
+   "chamber": "house",
+   "district": "19",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Ari Brown",
+   "chamber": "house",
+   "district": "20",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/Ari-Brown"
+  },
+  {
+   "name": "Judy Griffin",
+   "chamber": "house",
+   "district": "21",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Michaelle Solages",
+   "chamber": "house",
+   "district": "22",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Stacey Pheffer Amato",
+   "chamber": "house",
+   "district": "23",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "David Weprin",
+   "chamber": "house",
+   "district": "24",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Nily Rozic",
+   "chamber": "house",
+   "district": "25",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Ed Braunstein",
+   "chamber": "house",
+   "district": "26",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Sam Berger",
+   "chamber": "house",
+   "district": "27",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/Sam-Berger"
+  },
+  {
+   "name": "Andrew Hevesi",
+   "chamber": "house",
+   "district": "28",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Alicia Hyndman",
+   "chamber": "house",
+   "district": "29",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Steven Raga",
+   "chamber": "house",
+   "district": "30",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/Steven-Raga"
+  },
+  {
+   "name": "Khaleel Anderson",
+   "chamber": "house",
+   "district": "31",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/Khaleel-M-Anderson"
+  },
+  {
+   "name": "Vivian Cook",
+   "chamber": "house",
+   "district": "32",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Clyde Vanel",
+   "chamber": "house",
+   "district": "33",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Jessica González-Rojas",
+   "chamber": "house",
+   "district": "34",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/Jessica-Gonzalez-Rojas"
+  },
+  {
+   "name": "Larinda Hooks",
+   "chamber": "house",
+   "district": "35",
+   "district_id": null,
+   "official_page": "https://nyassembly.gov/mem/Larinda-C-Hooks"
+  },
+  {
+   "name": "Diana Moreno",
+   "chamber": "house",
+   "district": "36",
+   "district_id": null,
+   "official_page": "https://nyassembly.gov/mem/Diana-C-Moreno"
+  },
+  {
+   "name": "Claire Valdez",
+   "chamber": "house",
+   "district": "37",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/Claire-Valdez/"
+  },
+  {
+   "name": "Jenifer Rajkumar",
+   "chamber": "house",
+   "district": "38",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/Jenifer-Rajkumar"
+  },
+  {
+   "name": "Catalina Cruz",
+   "chamber": "house",
+   "district": "39",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Ron Kim",
+   "chamber": "house",
+   "district": "40",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Kalman Yeger",
+   "chamber": "house",
+   "district": "41",
+   "district_id": null,
+   "official_page": "https://nyassembly.gov/mem/Kalman-Yeger"
+  },
+  {
+   "name": "Rodneyse Bichotte Hermelyn",
+   "chamber": "house",
+   "district": "42",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Brian Cunningham",
+   "chamber": "house",
+   "district": "43",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/Brian-Cunningham"
+  },
+  {
+   "name": "Robert Carroll",
+   "chamber": "house",
+   "district": "44",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Misha Novakhov",
+   "chamber": "house",
+   "district": "45",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/Michael-Novakhov"
+  },
+  {
+   "name": "Alec Brook-Krasny",
+   "chamber": "house",
+   "district": "46",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/Alec-Brook-Krasny"
+  },
+  {
+   "name": "William Colton",
+   "chamber": "house",
+   "district": "47",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Simcha Eichenstein",
+   "chamber": "house",
+   "district": "48",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Lester Chang",
+   "chamber": "house",
+   "district": "49",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/Lester-Chang"
+  },
+  {
+   "name": "Emily Gallagher",
+   "chamber": "house",
+   "district": "50",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/Emily-Gallagher"
+  },
+  {
+   "name": "Marcela Mitaynes",
+   "chamber": "house",
+   "district": "51",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/Marcela-Mitaynes"
+  },
+  {
+   "name": "Jo Anne Simon",
+   "chamber": "house",
+   "district": "52",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Maritza Davila",
+   "chamber": "house",
+   "district": "53",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Erik Dilan",
+   "chamber": "house",
+   "district": "54",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Latrice Walker",
+   "chamber": "house",
+   "district": "55",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Stefani Zinerman",
+   "chamber": "house",
+   "district": "56",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/Stefani-Zinerman"
+  },
+  {
+   "name": "Phara Souffrant Forrest",
+   "chamber": "house",
+   "district": "57",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/Phara-Souffrant-Forrest"
+  },
+  {
+   "name": "Monique Chandler-Waterman",
+   "chamber": "house",
+   "district": "58",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/Monique-Chandler-Waterman"
+  },
+  {
+   "name": "Jaime Williams",
+   "chamber": "house",
+   "district": "59",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Nikki Lucas",
+   "chamber": "house",
+   "district": "60",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/Nikki-Lucas"
+  },
+  {
+   "name": "Charles Fall",
+   "chamber": "house",
+   "district": "61",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Mike Reilly",
+   "chamber": "house",
+   "district": "62",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Sam Pirozzolo",
+   "chamber": "house",
+   "district": "63",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/Sam-Pirozzolo"
+  },
+  {
+   "name": "Mike Tannousis",
+   "chamber": "house",
+   "district": "64",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/Michael-Tannousis"
+  },
+  {
+   "name": "Grace Lee",
+   "chamber": "house",
+   "district": "65",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/Grace-Lee"
+  },
+  {
+   "name": "Deborah Glick",
+   "chamber": "house",
+   "district": "66",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Linda Rosenthal",
+   "chamber": "house",
+   "district": "67",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Eddie Gibbs",
+   "chamber": "house",
+   "district": "68",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/Edward-Gibbs"
+  },
+  {
+   "name": "Micah Lasher",
+   "chamber": "house",
+   "district": "69",
+   "district_id": null,
+   "official_page": "https://nyassembly.gov/mem/Micah-C-Lasher"
+  },
+  {
+   "name": "Jordan Wright",
+   "chamber": "house",
+   "district": "70",
+   "district_id": null,
+   "official_page": "https://nyassembly.gov/mem/Jordan-J.G-Wright"
+  },
+  {
+   "name": "Al Taylor",
+   "chamber": "house",
+   "district": "71",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Manny De Los Santos",
+   "chamber": "house",
+   "district": "72",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/Manny-De-Los-Santos"
+  },
+  {
+   "name": "Alex Bores",
+   "chamber": "house",
+   "district": "73",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/Alex-Bores"
+  },
+  {
+   "name": "Keith Powers",
+   "chamber": "house",
+   "district": "74",
+   "district_id": null,
+   "official_page": "https://nyassembly.gov/mem/Keith-Powers"
+  },
+  {
+   "name": "Tony Simone",
+   "chamber": "house",
+   "district": "75",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/Tony-Simone"
+  },
+  {
+   "name": "Rebecca Seawright",
+   "chamber": "house",
+   "district": "76",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Landon Dais",
+   "chamber": "house",
+   "district": "77",
+   "district_id": null,
+   "official_page": "https://nyassembly.gov/mem/Landon-C-Dais/"
+  },
+  {
+   "name": "George Alvarez",
+   "chamber": "house",
+   "district": "78",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/George-Alvarez"
+  },
+  {
+   "name": "Chantel Jackson",
+   "chamber": "house",
+   "district": "79",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/Chantel-Jackson"
+  },
+  {
+   "name": "John Zaccaro",
+   "chamber": "house",
+   "district": "80",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/John-Zaccaro-Jr"
+  },
+  {
+   "name": "Jeffrey Dinowitz",
+   "chamber": "house",
+   "district": "81",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Michael Benedetto",
+   "chamber": "house",
+   "district": "82",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Carl Heastie",
+   "chamber": "house",
+   "district": "83",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Amanda Septimo",
+   "chamber": "house",
+   "district": "84",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/Amanda-Septimo"
+  },
+  {
+   "name": "Emérita Torres",
+   "chamber": "house",
+   "district": "85",
+   "district_id": null,
+   "official_page": "https://nyassembly.gov/mem/Emerita-Torres/"
+  },
+  {
+   "name": "Yudelka Tapia",
+   "chamber": "house",
+   "district": "86",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/Yudelka-Tapia"
+  },
+  {
+   "name": "Karines Reyes",
+   "chamber": "house",
+   "district": "87",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Amy Paulin",
+   "chamber": "house",
+   "district": "88",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Gary Pretlow",
+   "chamber": "house",
+   "district": "89",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Nader Sayegh",
+   "chamber": "house",
+   "district": "90",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Steve Otis",
+   "chamber": "house",
+   "district": "91",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "MaryJane Shimsky",
+   "chamber": "house",
+   "district": "92",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/MaryJane-Shimsky"
+  },
+  {
+   "name": "Chris Burdick",
+   "chamber": "house",
+   "district": "93",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/Chris-Burdick"
+  },
+  {
+   "name": "Matt Slater",
+   "chamber": "house",
+   "district": "94",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/Matt-Slater"
+  },
+  {
+   "name": "Dana Levenberg",
+   "chamber": "house",
+   "district": "95",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/Dana-Levenberg"
+  },
+  {
+   "name": "Pat Carroll",
+   "chamber": "house",
+   "district": "96",
+   "district_id": null,
+   "official_page": "https://nyassembly.gov/mem/Patrick-J-Carroll"
+  },
+  {
+   "name": "Aron Wieder",
+   "chamber": "house",
+   "district": "97",
+   "district_id": null,
+   "official_page": "https://nyassembly.gov/mem/Aron-Wieder"
+  },
+  {
+   "name": "Karl Brabenec",
+   "chamber": "house",
+   "district": "98",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Chris Eachus",
+   "chamber": "house",
+   "district": "99",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/Chris-Eachus"
+  },
+  {
+   "name": "Paula Kay",
+   "chamber": "house",
+   "district": "100",
+   "district_id": null,
+   "official_page": "https://nyassembly.gov/mem/Paula-Elaine-Kay"
+  },
+  {
+   "name": "Brian Maher",
+   "chamber": "house",
+   "district": "101",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/Brian-Maher"
+  },
+  {
+   "name": "Chris Tague",
+   "chamber": "house",
+   "district": "102",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Sarahana Shrestha",
+   "chamber": "house",
+   "district": "103",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/Sarahana-Shrestha"
+  },
+  {
+   "name": "Jonathan Jacobson",
+   "chamber": "house",
+   "district": "104",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Anil Beephan",
+   "chamber": "house",
+   "district": "105",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/Anil-Beephan-Jr"
+  },
+  {
+   "name": "Didi Barrett",
+   "chamber": "house",
+   "district": "106",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Scott Bendett",
+   "chamber": "house",
+   "district": "107",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/Scott-Bendett"
+  },
+  {
+   "name": "John McDonald",
+   "chamber": "house",
+   "district": "108",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Gabriella Romero",
+   "chamber": "house",
+   "district": "109",
+   "district_id": null,
+   "official_page": "https://nyassembly.gov/mem/Gabriella-A-Romero"
+  },
+  {
+   "name": "Phil Steck",
+   "chamber": "house",
+   "district": "110",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Angelo Santabarbara",
+   "chamber": "house",
+   "district": "111",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Mary Beth Walsh",
+   "chamber": "house",
+   "district": "112",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Carrie Woerner",
+   "chamber": "house",
+   "district": "113",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Matt Simpson",
+   "chamber": "house",
+   "district": "114",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/Matthew-Simpson"
+  },
+  {
+   "name": "Michael Cashman",
+   "chamber": "house",
+   "district": "115",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/Michael-Cashman/"
+  },
+  {
+   "name": "Scott Gray",
+   "chamber": "house",
+   "district": "116",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/Scott-Gray"
+  },
+  {
+   "name": "Ken Blankenbush",
+   "chamber": "house",
+   "district": "117",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Robert Smullen",
+   "chamber": "house",
+   "district": "118",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Marianne Buttenschon",
+   "chamber": "house",
+   "district": "119",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Will Barclay",
+   "chamber": "house",
+   "district": "120",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Joe Angelino",
+   "chamber": "house",
+   "district": "121",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/Joe-Angelino"
+  },
+  {
+   "name": "Brian Miller",
+   "chamber": "house",
+   "district": "122",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Donna Lupardo",
+   "chamber": "house",
+   "district": "123",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Chris Friend",
+   "chamber": "house",
+   "district": "124",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Anna Kelles",
+   "chamber": "house",
+   "district": "125",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/Anna-R-Kelles"
+  },
+  {
+   "name": "John Lemondes",
+   "chamber": "house",
+   "district": "126",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/John-Lemondes"
+  },
+  {
+   "name": "Al Stirpe",
+   "chamber": "house",
+   "district": "127",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Pamela Hunter",
+   "chamber": "house",
+   "district": "128",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Bill Magnarelli",
+   "chamber": "house",
+   "district": "129",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Brian Manktelow",
+   "chamber": "house",
+   "district": "130",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Jeff Gallahan",
+   "chamber": "house",
+   "district": "131",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/Jeff-Gallahan"
+  },
+  {
+   "name": "Phil Palmesano",
+   "chamber": "house",
+   "district": "132",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Andrea Bailey",
+   "chamber": "house",
+   "district": "133",
+   "district_id": null,
+   "official_page": "https://nyassembly.gov/mem/Andrea-K-Bailey"
+  },
+  {
+   "name": "Josh Jensen",
+   "chamber": "house",
+   "district": "134",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/Josh-Jensen"
+  },
+  {
+   "name": "Jen Lunsford",
+   "chamber": "house",
+   "district": "135",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/Jen-Lunsford"
+  },
+  {
+   "name": "Sarah Clark",
+   "chamber": "house",
+   "district": "136",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/Sarah-Clark"
+  },
+  {
+   "name": "Demond Meeks",
+   "chamber": "house",
+   "district": "137",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/Demond-Meeks"
+  },
+  {
+   "name": "Harry Bronson",
+   "chamber": "house",
+   "district": "138",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Steve Hawley",
+   "chamber": "house",
+   "district": "139",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Bill Conrad",
+   "chamber": "house",
+   "district": "140",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/William-Conrad"
+  },
+  {
+   "name": "Crystal Peoples-Stokes",
+   "chamber": "house",
+   "district": "141",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Pat Burke",
+   "chamber": "house",
+   "district": "142",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Pat Chludzinski",
+   "chamber": "house",
+   "district": "143",
+   "district_id": null,
+   "official_page": "https://nyassembly.gov/mem/Patrick-J-Chludzinski"
+  },
+  {
+   "name": "Paul Bologna",
+   "chamber": "house",
+   "district": "144",
+   "district_id": null,
+   "official_page": "https://nyassembly.gov/mem/Paul-A-Bologna"
+  },
+  {
+   "name": "Angelo Morinello",
+   "chamber": "house",
+   "district": "145",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Karen McMahon",
+   "chamber": "house",
+   "district": "146",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Dave DiPietro",
+   "chamber": "house",
+   "district": "147",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Joe Sempolinski",
+   "chamber": "house",
+   "district": "148",
+   "district_id": null,
+   "official_page": "https://nyassembly.gov/mem/Joe-Sempolinski"
+  },
+  {
+   "name": "Jon Rivera",
+   "chamber": "house",
+   "district": "149",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/Jonathan-Rivera"
+  },
+  {
+   "name": "Andrew Molitor",
+   "chamber": "house",
+   "district": "150",
+   "district_id": null,
+   "official_page": "https://nyassembly.gov/mem/Andrew-M-Molitor"
+  },
+  {
+   "name": "Tony Palumbo",
+   "chamber": "senate",
+   "district": "1",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Mario Mattera",
+   "chamber": "senate",
+   "district": "2",
+   "district_id": null,
+   "official_page": "https://www.nysenate.gov/senators-committees"
+  },
+  {
+   "name": "Dean Murray",
+   "chamber": "senate",
+   "district": "3",
+   "district_id": null,
+   "official_page": "https://www.nysenate.gov/senators/dean-murray"
+  },
+  {
+   "name": "Monica Martinez",
+   "chamber": "senate",
+   "district": "4",
+   "district_id": null,
+   "official_page": "https://www.nysenate.gov/senators/monica-r-martinez"
+  },
+  {
+   "name": "Steve Rhoads",
+   "chamber": "senate",
+   "district": "5",
+   "district_id": null,
+   "official_page": "https://www.nysenate.gov/senators/steven-d-rhoads"
+  },
+  {
+   "name": "Siela Bynoe",
+   "chamber": "senate",
+   "district": "6",
+   "district_id": null,
+   "official_page": "https://www.nysenate.gov/senators/siela-bynoe"
+  },
+  {
+   "name": "Jack Martins",
+   "chamber": "senate",
+   "district": "7",
+   "district_id": null,
+   "official_page": "https://www.nysenate.gov/senators/jack-m-martins"
+  },
+  {
+   "name": "Alexis Weik",
+   "chamber": "senate",
+   "district": "8",
+   "district_id": null,
+   "official_page": "https://www.nysenate.gov/senators-committees"
+  },
+  {
+   "name": "Patricia Canzoneri-Fitzpatrick",
+   "chamber": "senate",
+   "district": "9",
+   "district_id": null,
+   "official_page": "https://www.nysenate.gov/senators/patricia-canzoneri-fitzpatrick"
+  },
+  {
+   "name": "James Sanders",
+   "chamber": "senate",
+   "district": "10",
+   "district_id": null,
+   "official_page": "https://www.nysenate.gov/senators-committees"
+  },
+  {
+   "name": "Toby Stavisky",
+   "chamber": "senate",
+   "district": "11",
+   "district_id": null,
+   "official_page": "https://www.nysenate.gov/senators-committees"
+  },
+  {
+   "name": "Jessica Ramos",
+   "chamber": "senate",
+   "district": "13",
+   "district_id": null,
+   "official_page": "https://www.nysenate.gov/senators-committees"
+  },
+  {
+   "name": "Leroy Comrie",
+   "chamber": "senate",
+   "district": "14",
+   "district_id": null,
+   "official_page": "https://www.nysenate.gov/senators-committees"
+  },
+  {
+   "name": "Joe Addabbo",
+   "chamber": "senate",
+   "district": "15",
+   "district_id": null,
+   "official_page": "https://www.nysenate.gov/senators-committees"
+  },
+  {
+   "name": "John Liu",
+   "chamber": "senate",
+   "district": "16",
+   "district_id": null,
+   "official_page": "https://www.nysenate.gov/senators-committees"
+  },
+  {
+   "name": "Steve Chan",
+   "chamber": "senate",
+   "district": "17",
+   "district_id": null,
+   "official_page": "https://www.nysenate.gov/senators/stephen-t-chan"
+  },
+  {
+   "name": "Julia Salazar",
+   "chamber": "senate",
+   "district": "18",
+   "district_id": null,
+   "official_page": "https://www.nysenate.gov/senators-committees"
+  },
+  {
+   "name": "Roxanne Persaud",
+   "chamber": "senate",
+   "district": "19",
+   "district_id": null,
+   "official_page": "https://www.nysenate.gov/senators-committees"
+  },
+  {
+   "name": "Zellnor Myrie",
+   "chamber": "senate",
+   "district": "20",
+   "district_id": null,
+   "official_page": "https://www.nysenate.gov/senators-committees"
+  },
+  {
+   "name": "Kevin Parker",
+   "chamber": "senate",
+   "district": "21",
+   "district_id": null,
+   "official_page": "https://www.nysenate.gov/senators-committees"
+  },
+  {
+   "name": "Sam Sutton",
+   "chamber": "senate",
+   "district": "22",
+   "district_id": null,
+   "official_page": "https://www.nysenate.gov/senators/sam-sutton"
+  },
+  {
+   "name": "Jessica Scarcella-Spanton",
+   "chamber": "senate",
+   "district": "23",
+   "district_id": null,
+   "official_page": "https://www.nysenate.gov/senators/jessica-scarcella-spanton"
+  },
+  {
+   "name": "Andrew Lanza",
+   "chamber": "senate",
+   "district": "24",
+   "district_id": null,
+   "official_page": "https://www.nysenate.gov/senators-committees"
+  },
+  {
+   "name": "Jabari Brisport",
+   "chamber": "senate",
+   "district": "25",
+   "district_id": null,
+   "official_page": "https://www.nysenate.gov/senators-committees"
+  },
+  {
+   "name": "Andrew Gounardes",
+   "chamber": "senate",
+   "district": "26",
+   "district_id": null,
+   "official_page": "https://www.nysenate.gov/senators-committees"
+  },
+  {
+   "name": "Brian Kavanagh",
+   "chamber": "senate",
+   "district": "27",
+   "district_id": null,
+   "official_page": "https://www.nysenate.gov/senators-committees"
+  },
+  {
+   "name": "Liz Krueger",
+   "chamber": "senate",
+   "district": "28",
+   "district_id": null,
+   "official_page": "https://www.nysenate.gov/senators-committees"
+  },
+  {
+   "name": "Jose Serrano",
+   "chamber": "senate",
+   "district": "29",
+   "district_id": null,
+   "official_page": "https://www.nysenate.gov/senators-committees"
+  },
+  {
+   "name": "Cordell Cleare",
+   "chamber": "senate",
+   "district": "30",
+   "district_id": null,
+   "official_page": "https://www.nysenate.gov/senators-committees"
+  },
+  {
+   "name": "Robert Jackson",
+   "chamber": "senate",
+   "district": "31",
+   "district_id": null,
+   "official_page": "https://www.nysenate.gov/senators-committees"
+  },
+  {
+   "name": "Luis Sepúlveda",
+   "chamber": "senate",
+   "district": "32",
+   "district_id": null,
+   "official_page": "https://www.nysenate.gov/senators-committees"
+  },
+  {
+   "name": "Gustavo Rivera",
+   "chamber": "senate",
+   "district": "33",
+   "district_id": null,
+   "official_page": "https://www.nysenate.gov/senators-committees"
+  },
+  {
+   "name": "Nathalia Fernández",
+   "chamber": "senate",
+   "district": "34",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Andrea Stewart-Cousins",
+   "chamber": "senate",
+   "district": "35",
+   "district_id": null,
+   "official_page": "https://www.nysenate.gov/senators-committees"
+  },
+  {
+   "name": "Jamaal Bailey",
+   "chamber": "senate",
+   "district": "36",
+   "district_id": null,
+   "official_page": "https://www.nysenate.gov/senators-committees"
+  },
+  {
+   "name": "Shelley Mayer",
+   "chamber": "senate",
+   "district": "37",
+   "district_id": null,
+   "official_page": "https://www.nysenate.gov/senators-committees"
+  },
+  {
+   "name": "Bill Weber",
+   "chamber": "senate",
+   "district": "38",
+   "district_id": null,
+   "official_page": "https://www.nysenate.gov/senators/bill-weber"
+  },
+  {
+   "name": "Rob Rolison",
+   "chamber": "senate",
+   "district": "39",
+   "district_id": null,
+   "official_page": "https://www.nysenate.gov/senators/rob-rolison"
+  },
+  {
+   "name": "Pete Harckham",
+   "chamber": "senate",
+   "district": "40",
+   "district_id": null,
+   "official_page": "https://www.nysenate.gov/senators-committees"
+  },
+  {
+   "name": "Michelle Hinchey",
+   "chamber": "senate",
+   "district": "41",
+   "district_id": null,
+   "official_page": "https://www.nysenate.gov/senators-committees"
+  },
+  {
+   "name": "James Skoufis",
+   "chamber": "senate",
+   "district": "42",
+   "district_id": null,
+   "official_page": "https://www.nysenate.gov/senators-committees"
+  },
+  {
+   "name": "Jake Ashby",
+   "chamber": "senate",
+   "district": "43",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Jim Tedisco",
+   "chamber": "senate",
+   "district": "44",
+   "district_id": null,
+   "official_page": "https://www.nysenate.gov/senators-committees"
+  },
+  {
+   "name": "Dan Stec",
+   "chamber": "senate",
+   "district": "45",
+   "district_id": null,
+   "official_page": "https://www.nysenate.gov/senators-committees"
+  },
+  {
+   "name": "Pat Fahy",
+   "chamber": "senate",
+   "district": "46",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Erik Bottcher",
+   "chamber": "senate",
+   "district": "47",
+   "district_id": null,
+   "official_page": "https://www.nysenate.gov/senators/erik-bottcher"
+  },
+  {
+   "name": "Rachel May",
+   "chamber": "senate",
+   "district": "48",
+   "district_id": null,
+   "official_page": "https://www.nysenate.gov/senators-committees"
+  },
+  {
+   "name": "Mark Walczyk",
+   "chamber": "senate",
+   "district": "49",
+   "district_id": null,
+   "official_page": "https://assembly.state.ny.us/mem/?sh=email"
+  },
+  {
+   "name": "Chris Ryan",
+   "chamber": "senate",
+   "district": "50",
+   "district_id": null,
+   "official_page": "https://www.nysenate.gov/senators/christopher-j-ryan"
+  },
+  {
+   "name": "Peter Oberacker",
+   "chamber": "senate",
+   "district": "51",
+   "district_id": null,
+   "official_page": "https://www.nysenate.gov/senators-committees"
+  },
+  {
+   "name": "Lea Webb",
+   "chamber": "senate",
+   "district": "52",
+   "district_id": null,
+   "official_page": "https://www.nysenate.gov/senators/lea-webb"
+  },
+  {
+   "name": "Joe Griffo",
+   "chamber": "senate",
+   "district": "53",
+   "district_id": null,
+   "official_page": "https://www.nysenate.gov/senators-committees"
+  },
+  {
+   "name": "Pam Helming",
+   "chamber": "senate",
+   "district": "54",
+   "district_id": null,
+   "official_page": "https://www.nysenate.gov/senators-committees"
+  },
+  {
+   "name": "Samra Brouk",
+   "chamber": "senate",
+   "district": "55",
+   "district_id": null,
+   "official_page": "https://www.nysenate.gov/senators-committees"
+  },
+  {
+   "name": "Jeremy Cooney",
+   "chamber": "senate",
+   "district": "56",
+   "district_id": null,
+   "official_page": "https://www.nysenate.gov/senators-committees"
+  },
+  {
+   "name": "George Borrello",
+   "chamber": "senate",
+   "district": "57",
+   "district_id": null,
+   "official_page": "https://www.nysenate.gov/senators-committees"
+  },
+  {
+   "name": "Tom O'Mara",
+   "chamber": "senate",
+   "district": "58",
+   "district_id": null,
+   "official_page": "https://www.nysenate.gov/senators-committees"
+  },
+  {
+   "name": "Kristen Gonzalez",
+   "chamber": "senate",
+   "district": "59",
+   "district_id": null,
+   "official_page": "https://www.nysenate.gov/senators/kristen-gonzalez"
+  },
+  {
+   "name": "Patrick Gallivan",
+   "chamber": "senate",
+   "district": "60",
+   "district_id": null,
+   "official_page": "https://www.nysenate.gov/senators-committees"
+  },
+  {
+   "name": "Jeremy Zellner",
+   "chamber": "senate",
+   "district": "61",
+   "district_id": null,
+   "official_page": "https://www.nysenate.gov/senators/jeremy-j-zellner"
+  },
+  {
+   "name": "Rob Ortt",
+   "chamber": "senate",
+   "district": "62",
+   "district_id": null,
+   "official_page": "https://www.nysenate.gov/senators-committees"
+  },
+  {
+   "name": "April Baskin",
+   "chamber": "senate",
+   "district": "63",
+   "district_id": null,
+   "official_page": "https://www.nysenate.gov/senators/april-baskin"
+  }
+ ]
+}

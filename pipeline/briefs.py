@@ -1628,6 +1628,8 @@ def build(spec: Spec, sources: dict[str, Src], rels: dict[str, str]) -> tuple[Do
     r = "run"
     if spec.kind in ("reform", "bill"):
         i = scen_index(c, r, spec.scenario)
+        if c.s[r].has(ptr("scenarios", i, "not_available")):
+            return not_available_docs(c, spec, rels, i, st)
         base = (f"/{spec.headline_block}/increment_vs_baseline/five_year_total" if spec.headline_block
                 else ptr("scenarios", i, "increment_vs_baseline", "five_year_total"))
         noun, measure = "additional homes are likely to be permitted", "addition"
@@ -2060,6 +2062,26 @@ def lever_limits(c: Ctx, spec: Spec) -> list[list[Seg]]:
     return out
 
 
+def not_available_docs(c: Ctx, spec: Spec, rels: dict[str, str], i: int, st: str) -> tuple[Doc, Doc]:
+    """Paul (2026-11-30): a scenario the run publishes with no figure (rail stop data missing) gets its reason and its
+    limits, and no number, range, odds or 0 anywhere in the brief."""
+    r = "run"
+    title = [st, ": ", SCEN[spec.scenario]["title"], ", homes likely to be permitted relative to current law, ", *years(c)]
+    head = [SCEN[spec.scenario]["title"], f" in {st}: ", c.text(r, ptr("scenarios", i, "not_available")), "."]
+    lim_ptr = ptr("scenarios", i, "limits")
+    lims = [[c.text(r, f"{lim_ptr}/{j}")] for j in range(len(c.s[r].v(lim_ptr)))] if c.s[r].has(lim_ptr) else []
+    docs = []
+    for kind in ("brief", "full"):
+        d = Doc(title, rels, kind)
+        d.add("p", meta_line(c, spec), "meta")
+        d.add("p", head, "headline")
+        d.add("h2", ["Limits"])
+        d.add("ul", lims)
+        d.add("p", reproduce_line(c, "full.html"), "meta")
+        docs.append(d)
+    return docs[0], docs[1]
+
+
 def build_state(c: Ctx, spec: Spec, rels: dict[str, str]) -> tuple[Doc, Doc]:
     st = state_name(c)
     r = "run"
@@ -2073,6 +2095,10 @@ def build_state(c: Ctx, spec: Spec, rels: dict[str, str]) -> tuple[Doc, Doc]:
     for name in SCEN_ORDER:
         i = scen_index(c, r, name)
         t = ptr("scenarios", i, "increment_vs_baseline", "five_year_total")
+        if c.s[r].has(ptr("scenarios", i, "not_available")):  # Paul (2026-11-30): the reason, no figure and no 0
+            na = c.text(r, ptr("scenarios", i, "not_available"))
+            rows.append([[SCEN[name]["title"]], [na], ["not shown"], ["not shown"]])
+            continue
         rows.append([[SCEN[name]["title"]], c.rng(r, t), [c.n(r, t + "/p50")],
                      [c.n(r, t + "/p50", "pct_of", path2=b + "/p50", dp=1)]])
     table = ([["Reform, relative to current law"], ["Added homes, ", Lit("interval", "80%"), " range"], ["Central"], ["Share of current law"]], rows, {1, 2, 3})
@@ -2312,8 +2338,12 @@ def build_comparison(sources: dict[str, Src]) -> Doc:
     b = "/baseline/five_year_total"
     inc = {k: ptr("scenarios", scen_index(c, "run", k), "increment_vs_baseline", "five_year_total") for k in SCEN_ORDER}
     inc_nh = {k: ptr("scenarios", scen_index(c, "nh", k), "increment_vs_baseline", "five_year_total") for k in SCEN_ORDER}
-    order = sorted(SCEN_ORDER, key=lambda k: -c.s["run"].v(inc[k] + "/p50"))
-    order_nh = sorted(SCEN_ORDER, key=lambda k: -c.s["nh"].v(inc_nh[k] + "/p50"))
+    # Paul (2026-11-30): a benchmark a run publishes with no figure (rail stop data missing) is not ranked, summed or
+    # shown as 0: its row gives the reason
+    na = lambda src, k: c.s[src].has(ptr("scenarios", scen_index(c, src, k), "not_available"))  # noqa: E731
+    na_text = lambda src, k: c.text(src, ptr("scenarios", scen_index(c, src, k), "not_available"))  # noqa: E731
+    order = sorted([k for k in SCEN_ORDER if not na("run", k)], key=lambda k: -c.s["run"].v(inc[k] + "/p50"))
+    order_nh = sorted([k for k in SCEN_ORDER if not na("nh", k)], key=lambda k: -c.s["nh"].v(inc_nh[k] + "/p50"))
     name = lambda k: SCEN[k]["name"]
     span = {}
     for k in order:
@@ -2359,11 +2389,16 @@ def build_comparison(sources: dict[str, Src]) -> Doc:
     doc.add("p", ["Added homes relative to current law: ", Lit("interval", "80%"), " range (central); about one real outcome in five "
                   "falls outside such a range. Each reform runs alone on the same simulated futures, so results are not additive."])
     rows = []
-    for j, k in enumerate(order):
+    for j, k in enumerate(order + [k for k in SCEN_ORDER if na("run", k)]):
+        if na("run", k):
+            rows.append([[SCEN[k]["title"]], [na_text("run", k)],
+                         [na_text("nh", k)] if na("nh", k) else [*c.rng("nh", inc_nh[k]), " (", c.n("nh", inc_nh[k] + "/p50"), ")"],
+                         ["Not graded: no figure. ", PSC_NOTES[k]]])
+            continue
         rows.append([[SCEN[k]["title"]],
                      [*c.rng("run", inc[k]), " (", c.n("run", inc[k] + "/p50"), "; ",
                       c.n("run", inc[k] + "/p50", "pct_of", path2=b + "/p50", dp=1), " of current law)"],
-                     [*c.rng("nh", inc_nh[k]), " (", c.n("nh", inc_nh[k] + "/p50"), ")"],
+                     [na_text("nh", k)] if na("nh", k) else [*c.rng("nh", inc_nh[k]), " (", c.n("nh", inc_nh[k] + "/p50"), ")"],
                      [confidence(c, "run", inc[k], k).capitalize(), ". ",
                       *([*mm_caution(c), " ", *mm_alternative_row(c)] if k == "missing_middle_benchmark" else
                         [PSC_NOTES[k], " ", *fee_basis(c, "run", short=True)] if k == "fee_benchmark" else [PSC_NOTES[k]])]])

@@ -43,6 +43,7 @@ SOURCE_CLASS: dict[str, tuple[str, str | None, str | None]] = {
     # id: (class, release date if stated in the version string, earliest-possible date otherwise)
     "census_bps_county": (RT, None, None), "census_bps_county_1990s": (RT, None, None), "census_bps_place": (RT, None, None),
     "census_bps_state_e137": (RT, None, None), "census_bps_g1": (RT, None, None),
+    "census_bps_archive_annual": (RT, None, None),  # D-441: the E-200 calm check's public archive copies
     "treasury_daily_yields": (RT, None, None), "treasury_daily_yields_e137": (RT, None, None), "fed_sloos_credit": (RT, None, None),
     "census_acs5_asof": (AV, None, None), "census_popest_county_asof": (AV, None, None), "census_cbsa_delineation_asof": (AV, None, None),
     "census_acs5_headship_asof": (AV, None, None), "census_popest_components_asof": (AV, None, None), "irs_soi_state_migration_asof": (AV, None, None),
@@ -78,7 +79,7 @@ SOURCE_CLASS: dict[str, tuple[str, str | None, str | None]] = {
     "openfema_nfip_policies": (SR, "2026-09-09", None), "treasury_fio_homeowners_zip": (SR, "2025-01-16", None), "fema_nfhl_county": (SR, "2026-10-15", None),
     "usgs_seismic_county": (SR, "2026-10-15", None), "usfs_wildfire_county": (SR, None, "2024-01-01"), "census_popproj_national": (SR, "2023-11-01", None),
     "nchs_state_life_tables": (SR, None, "2025-01-01"), "census_decennial_tenure_age": (SR, None, "2023-01-01"), "census_pl_occupancy": (SR, "2021-08-12", None),
-    "bts_ntm_rail_stops": (SR, "2026-03-09", None), "gtfs_frequent_stops": (SR, "2026-10-20", None), "census_tracts_2010": (SR, "2012-12-31", None),
+    "bts_ntm_rail_stops": (SR, "2026-03-09", None), "ntd_facility_rail_stations": (SR, "2026-02-24", None), "gtfs_frequent_stops": (SR, "2026-10-20", None), "census_tracts_2010": (SR, "2012-12-31", None),
     "census_counties_2010": (SR, "2012-12-31", None), "census_tiger_sld": (SR, None, "2026-01-01"), "census_sld_bef": (SR, "2026-08-27", None),
     "census_pl_blocks": (SR, "2021-08-12", None),
     "census_2000_national_age": (SR, "2002-12-31", None),  # SF1 2002 final national files (version string); year end, conservative
@@ -122,28 +123,43 @@ def _date_ok(s: str | None) -> bool:
     return bool(s) and bool(re.fullmatch(r"\d{4}-\d{2}-\d{2}", s))
 
 
+# D-447: sources taken out of pipeline/sources.yaml whose tables earlier as-of folders still hold (the retrocast as-of
+# rail_stops tables were cut from the National Transit Map layer); kept here as they were registered, so those cases'
+# labels do not move.
+RETIRED_SOURCES = [
+    {"id": "bts_ntm_rail_stops", "url": "https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/NTAD_National_Transit_Map_Stops/FeatureServer/0",
+     "version": "Compiled 2026-03-09 (quarterly maintenance); stop download_date recorded per row", "access_date": "2026-10-15"},
+]
+
+
 def source_inputs() -> dict[str, dict]:
     src = yaml.safe_load((ROOT / "pipeline/sources.yaml").read_text())
-    rows = src["sources"] if isinstance(src, dict) else src
+    rows = [*(src["sources"] if isinstance(src, dict) else src), *RETIRED_SOURCES]
     out = {}
     for s in rows:
         if s.get("parta_only") and s.get("disabled"):
             continue  # D-319: a Part A source taken out of use has no vintage entry (nothing reads it)
-        cls, rel, lo = SOURCE_CLASS.get(s["id"], (None, None, None))
-        e = {"id": f"source:{s['id']}", "kind": "time_series", "class": cls, "url": s.get("url"), "version": s.get("version"),
-             "access_date": str(s.get("access_date")), "archive": "data/frozen (SHA-256 in data/frozen/manifest.json)" if s.get("frozen") else
-             "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)"}
-        if cls in (RT, AV):
-            e["release_rule"] = REAL_TIME_RULE if cls == RT else AS_OF_RULE
-        elif rel:
-            e["release_date"] = rel
-            e["release_basis"] = "stated in the version string (pipeline/sources.yaml)"
-        elif lo:
-            e["release_earliest"] = lo
-            e["release_latest"] = str(s.get("access_date"))
-            e["release_basis"] = EARLIEST_RULE
+        e = source_entry(s)
         out[e["id"]] = e
     return out
+
+
+def source_entry(s: dict) -> dict:
+    """One pipeline/sources.yaml row's vintage entry."""
+    cls, rel, lo = SOURCE_CLASS.get(s["id"], (None, None, None))
+    e = {"id": f"source:{s['id']}", "kind": "time_series", "class": cls, "url": s.get("url"), "version": s.get("version"),
+         "access_date": str(s.get("access_date")), "archive": "data/frozen (SHA-256 in data/frozen/manifest.json)" if s.get("frozen") else
+         "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)"}
+    if cls in (RT, AV):
+        e["release_rule"] = REAL_TIME_RULE if cls == RT else AS_OF_RULE
+    elif rel:
+        e["release_date"] = rel
+        e["release_basis"] = "stated in the version string (pipeline/sources.yaml)"
+    elif lo:
+        e["release_earliest"] = lo
+        e["release_latest"] = str(s.get("access_date"))
+        e["release_basis"] = EARLIEST_RULE
+    return e
 
 
 def param_inputs() -> dict[str, dict]:
@@ -264,6 +280,7 @@ FIX = {
     "source:hcd_apr_adu_county": "California rows only, but the ADU calibration reads them in every as-of run (cli/run.ts) and its level applies to these cases' counties; a fresh-case as-of run refuses this revised-history table (D-255)",
     "source:census_gazetteer_counties": "use the 2010 Gazetteer (census_counties_2010, released 2012), already in the repository",
     "source:bts_ntm_rail_stops": "drop stations opened after the as-of date (opening dates needed; TOD is not scored in either case)",
+    "source:ntd_facility_rail_stations": "drop stations opened after the as-of date (the inventory gives a year built or reconstructed, not an opening date; TOD is not scored in either case)",
     "source:fema_nfhl_county": "no archived as-of flood layer in the repository; hazard add-ons do not enter the scored 2-4 unit quantity's baseline",
     "source:usgs_seismic_county": "design values change rarely; an as-of ASCE 7-10 query would be needed",
     "source:pnnl_climate_zones_county": "IECC 2021 zones published 2022; use the IECC 2015 zone map for a strict build",
@@ -371,22 +388,27 @@ def build() -> dict:
     tests["humming"] = {"derived_from": ["backtest_loo", "backtest_rolling", "cycle_bias", "retrocasts"],
                         "note": "inherits the labels of the tests it reads (validation/eval_contract.json humming.forecasts)"}
 
-    # --- labels per origin
-    def judge(uses: list[str], info: str) -> dict:
-        st = {u: status_at(inputs[u], info) for u in uses}
-        bad = {u: s for u, s in st.items() if s != "strict"}
-        return {"label": STRICT if not bad else REVISED, "strict_eligible": not bad,
-                "counts": {k: sum(1 for s in st.values() if s == k) for k in ("strict", "late", "revised_current", "undated")},
-                "blocking": sorted(bad)}
+    return finalize(inputs, tests, fresh_cases(inputs))
 
+
+def judge(inputs: dict, uses: list[str], info: str) -> dict:
+    st = {u: status_at(inputs[u], info) for u in uses}
+    bad = {u: s for u, s in st.items() if s != "strict"}
+    return {"label": STRICT if not bad else REVISED, "strict_eligible": not bad,
+            "counts": {k: sum(1 for s in st.values() if s == k) for k in ("strict", "late", "revised_current", "undated")},
+            "blocking": sorted(bad)}
+
+
+def finalize(inputs: dict, tests: dict, fresh: dict) -> dict:
+    """Labels per origin, summary and the register document, from the inputs, the tests' uses and the fresh-case block."""
     for t, d in tests.items():
         if "origins" in d:
             for o in d["origins"]:
-                o.update(judge(d["uses"], o["information_date"]))
+                o.update(judge(inputs, d["uses"], o["information_date"]))
         for a in d.get("retrocast_arms", []):
-            a.update(judge(d["uses"], a["information_date"]))
+            a.update(judge(inputs, d["uses"], a["information_date"]))
         for c in d.get("cases", []):
-            c.update(judge(c["uses"], c["information_date"]))
+            c.update(judge(inputs, c["uses"], c["information_date"]))
     used = sorted({u for d in tests.values() for u in d.get("uses", [])} | {u for c in tests["retrocasts"]["cases"] for u in c["uses"]})
     origin_rows = [o for d in tests.values() for o in [*d.get("origins", []), *d.get("retrocast_arms", []), *d.get("cases", [])]]
     blockers: dict[str, int] = {}
@@ -410,14 +432,84 @@ def build() -> dict:
                     "origins_and_cases": len(origin_rows), "relabelled": sum(1 for o in origin_rows if o["label"] == REVISED),
                     "strict": sum(1 for o in origin_rows if o["label"] == STRICT),
                     "most_frequent_blockers": sorted(blockers.items(), key=lambda kv: (-kv[1], kv[0]))[:25]},
-        "tests": tests, "fresh_cases": fresh_cases(inputs), "inputs": dict(sorted(inputs.items())),
+        "tests": tests, "fresh_cases": fresh, "inputs": dict(sorted(inputs.items())),
     }
+
+
+
+
+# --- append-only mode (D-441): new top-level assumption entries, written from the committed register and assumptions/
+# alone. No retrocast, prereg, overlay, case or as-of archive file is opened: the tests' uses, the overlay ids already in
+# the register (param:<case>:<id>) and the fresh cases' block are taken from the committed register. An id that did not
+# exist when a sealed overlay was frozen cannot be in that overlay, so a new id is never overlaid. `--check` (the full
+# rebuild, unchanged) is the proof that the append equals a fresh build.
+BACKTESTS = ("backtest_loo", "backtest_rolling", "cycle_bias")
+T1_FILES = ["assumptions/scenarios.yaml", "assumptions/benchmarks.yaml", "assumptions/value_gap.yaml", "assumptions/levers/approval_clocks.yaml",
+            "turbo/assumptions/t1_judgment.yaml", "turbo/assumptions/t2_judgment.yaml"]
+
+
+def append_params(reg: dict, ids: list[str]) -> dict:
+    inputs = dict(reg["inputs"])
+    top = sorted(str(p.relative_to(ROOT)) for p in (ROOT / "assumptions").glob("*.yaml"))
+    found: dict[str, tuple[str, dict]] = {}
+    for f in top:
+        for p in (yaml.safe_load((ROOT / f).read_text()) or {}).get("parameters") or []:
+            if p["id"] in ids:
+                found[p["id"]] = (f, p)
+    src_ids = [i.removeprefix("source:") for i in ids if i.startswith("source:")]
+    ids = [i for i in ids if not i.startswith("source:")]
+    if src_ids:
+        doc = yaml.safe_load((ROOT / "pipeline/sources.yaml").read_text())
+        rows = {r["id"]: r for r in (doc["sources"] if isinstance(doc, dict) else doc)}
+        for i in src_ids:
+            if i not in rows:
+                raise SystemExit(f"--add source:{i}: not in pipeline/sources.yaml")
+            if f"source:{i}" in inputs:
+                raise SystemExit(f"--add source:{i}: already registered")
+            inputs[f"source:{i}"] = source_entry(rows[i])
+    for i in ids:
+        if i not in found:
+            raise SystemExit(f"--add {i}: not a parameter of a top-level assumptions/*.yaml file")
+        if f"param:{i}" in inputs:
+            raise SystemExit(f"--add {i}: already registered")
+        inputs[f"param:{i}"] = param_entry(found[i][1], found[i][0])
+    tests = reg["tests"]
+    new = {f"param:{i}" for i in ids}
+    baseline = yaml_ids("assumptions/baseline.yaml")
+    old_baseline = [x for x in baseline if x not in new]
+    for t in BACKTESTS:
+        u = tests[t]["uses"]
+        if u[len(u) - len(old_baseline):] != old_baseline:
+            raise SystemExit(f"--add: {t} uses do not end with assumptions/baseline.yaml's ids; run a full build instead")
+        tests[t]["uses"] = u[: len(u) - len(old_baseline)] + baseline
+    t1 = set(yaml_ids(*T1_FILES))
+    for t in ("t3_e174", "t3b_e178"):
+        tests[t]["uses"] = sorted(set(tests[t]["uses"]) | (new & t1))
+    for c in tests["retrocasts"]["cases"]:
+        c["uses"] = sorted(set(c["uses"]) | {x for x in new if f"param:{c['case']}:{x.removeprefix('param:')}" not in inputs})
+    fresh = reg["fresh_cases"]
+    for c in fresh.values():
+        st = [status_at(inputs[x], c["as_of_date"]) for x in sorted(new) if inputs[x]["kind"] != "setting"]
+        b = c["parameters"]["production_yaml_not_overlaid"]
+        b["n"] += len(st)
+        b["as_published"] += st.count("strict")
+        b["revised_history"] += len(st) - st.count("strict")
+    return finalize(inputs, tests, fresh)
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true", help="fail if the committed register differs from a fresh build")
+    ap.add_argument("--add", nargs="+", metavar="ID", help="append these new top-level assumption ids to the committed register "
+                    "without a full build (no retrocast, prereg or overlay file is opened)")
     a = ap.parse_args()
+    if a.add:
+        if a.check:
+            raise SystemExit("--add and --check are separate steps")
+        text = json.dumps(append_params(json.loads(OUT.read_text()), a.add), indent=1, ensure_ascii=False) + "\n"
+        OUT.write_text(text)
+        print(json.dumps({k: v for k, v in json.loads(text)["summary"].items() if k != "most_frequent_blockers"}))
+        return 0
     text = json.dumps(build(), indent=1, ensure_ascii=False) + "\n"
     if a.check:
         if OUT.read_text() != text:

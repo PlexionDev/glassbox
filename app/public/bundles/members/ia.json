@@ -1,0 +1,1045 @@
+{
+ "schema_version": 1,
+ "state": "IA",
+ "as_of": "2026-11-26",
+ "source": "Open States people repository (CC0 1.0), github.com/openstates/people",
+ "fields": "name, chamber, district; our district id where a district bundle exists; the member's page on an official site",
+ "members": [
+  {
+   "name": "J.D. Scholten",
+   "chamber": "house",
+   "district": "1",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=90&personID=33963"
+  },
+  {
+   "name": "Bob Henderson",
+   "chamber": "house",
+   "district": "2",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator/newsletter?id=33964&ga=90"
+  },
+  {
+   "name": "Tom Jeneary",
+   "chamber": "house",
+   "district": "3",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator/newsletter?id=27018&ga=90"
+  },
+  {
+   "name": "Skyler Wheeler",
+   "chamber": "house",
+   "district": "4",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator/newsletter?id=18040&ga=89"
+  },
+  {
+   "name": "Zach Dieken",
+   "chamber": "house",
+   "district": "5",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator/newsletter?id=33965&ga=90"
+  },
+  {
+   "name": "Megan Jones",
+   "chamber": "house",
+   "district": "6",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator/newsletter?id=10747&ga=89"
+  },
+  {
+   "name": "Wendy Larson",
+   "chamber": "house",
+   "district": "7",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?personID=39538"
+  },
+  {
+   "name": "Ann Meyer",
+   "chamber": "house",
+   "district": "8",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator/newsletter?id=27019&ga=90"
+  },
+  {
+   "name": "Henry Stone",
+   "chamber": "house",
+   "district": "9",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=89&personID=30645"
+  },
+  {
+   "name": "John Wills",
+   "chamber": "house",
+   "district": "10",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator/newsletter?id=13794&ga=90"
+  },
+  {
+   "name": "Craig Williams",
+   "chamber": "house",
+   "district": "11",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=89&personID=30545"
+  },
+  {
+   "name": "Steven Holt",
+   "chamber": "house",
+   "district": "12",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=88&personID=14802"
+  },
+  {
+   "name": "Travis Sitzmann",
+   "chamber": "house",
+   "district": "13",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=37378"
+  },
+  {
+   "name": "Jacob Bossman",
+   "chamber": "house",
+   "district": "14",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator/newsletter?id=25497&ga=90"
+  },
+  {
+   "name": "Matt Windschitl",
+   "chamber": "house",
+   "district": "15",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=88&personID=6282"
+  },
+  {
+   "name": "David Sieck",
+   "chamber": "house",
+   "district": "16",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator/newsletter?id=15920&ga=89"
+  },
+  {
+   "name": "Devon Wood",
+   "chamber": "house",
+   "district": "17",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator/newsletter?id=33968&ga=90"
+  },
+  {
+   "name": "Tom Moore",
+   "chamber": "house",
+   "district": "18",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=88&personID=17112"
+  },
+  {
+   "name": "Brent Siegrist",
+   "chamber": "house",
+   "district": "19",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator/newsletter?id=30646&ga=90"
+  },
+  {
+   "name": "Josh Turek",
+   "chamber": "house",
+   "district": "20",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=90&personID=33969"
+  },
+  {
+   "name": "Brooke Boden",
+   "chamber": "house",
+   "district": "21",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=89&personID=30648"
+  },
+  {
+   "name": "Samantha Fett",
+   "chamber": "house",
+   "district": "22",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=37379"
+  },
+  {
+   "name": "Bubba Sorensen",
+   "chamber": "house",
+   "district": "23",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?personID=27020"
+  },
+  {
+   "name": "Sam Wengryn",
+   "chamber": "house",
+   "district": "24",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=37380"
+  },
+  {
+   "name": "Hans Wilz",
+   "chamber": "house",
+   "district": "25",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator/newsletter?id=33970&ga=90"
+  },
+  {
+   "name": "Austin Harris",
+   "chamber": "house",
+   "district": "26",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator/newsletter?id=33971&ga=90"
+  },
+  {
+   "name": "Kenan Judge",
+   "chamber": "house",
+   "district": "27",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=88&personID=27027"
+  },
+  {
+   "name": "David Young",
+   "chamber": "house",
+   "district": "28",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator/newsletter?id=33972&ga=90"
+  },
+  {
+   "name": "Brian Meyer",
+   "chamber": "house",
+   "district": "29",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator/newsletter?id=6377&ga=89"
+  },
+  {
+   "name": "Megan Srinivas",
+   "chamber": "house",
+   "district": "30",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=90&personID=33973"
+  },
+  {
+   "name": "Mary Madison",
+   "chamber": "house",
+   "district": "31",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator/newsletter?id=33974&ga=90"
+  },
+  {
+   "name": "Jennifer Konfrst",
+   "chamber": "house",
+   "district": "32",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?personID=27026"
+  },
+  {
+   "name": "Ruth Ann Gaines",
+   "chamber": "house",
+   "district": "33",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=88&personID=9413"
+  },
+  {
+   "name": "Rob Johnson",
+   "chamber": "house",
+   "district": "34",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=37381"
+  },
+  {
+   "name": "Sean Bagniewski",
+   "chamber": "house",
+   "district": "35",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=90&personID=33975"
+  },
+  {
+   "name": "Austin Baeth",
+   "chamber": "house",
+   "district": "36",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=90&personID=33976"
+  },
+  {
+   "name": "Barb Kniff McCulla",
+   "chamber": "house",
+   "district": "37",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator/newsletter?id=33977&ga=90"
+  },
+  {
+   "name": "Rick Olson",
+   "chamber": "house",
+   "district": "39",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator/newsletter?id=776&ga=89"
+  },
+  {
+   "name": "Bill Gustoff",
+   "chamber": "house",
+   "district": "40",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator/newsletter?id=33978&ga=90"
+  },
+  {
+   "name": "Ryan Weldon",
+   "chamber": "house",
+   "district": "41",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=37382"
+  },
+  {
+   "name": "Heather Matson",
+   "chamber": "house",
+   "district": "42",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=90&personID=27023"
+  },
+  {
+   "name": "Eddie Andrews",
+   "chamber": "house",
+   "district": "43",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator/newsletter?id=30650&ga=90"
+  },
+  {
+   "name": "Larry McBurney",
+   "chamber": "house",
+   "district": "44",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=37383"
+  },
+  {
+   "name": "Brian Lohse",
+   "chamber": "house",
+   "district": "45",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?personID=27022"
+  },
+  {
+   "name": "Dan Gehlbach",
+   "chamber": "house",
+   "district": "46",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator/newsletter?id=33980&ga=90"
+  },
+  {
+   "name": "Carter Nordman",
+   "chamber": "house",
+   "district": "47",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator/newsletter?id=30647&ga=90"
+  },
+  {
+   "name": "Chad Behn",
+   "chamber": "house",
+   "district": "48",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=37384"
+  },
+  {
+   "name": "Beth Wessel-Kroeschell",
+   "chamber": "house",
+   "district": "49",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=88&personID=774"
+  },
+  {
+   "name": "Ross Wilburn",
+   "chamber": "house",
+   "district": "50",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?personID=28701"
+  },
+  {
+   "name": "Brett Barker",
+   "chamber": "house",
+   "district": "51",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=37386"
+  },
+  {
+   "name": "David Blom",
+   "chamber": "house",
+   "district": "52",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=25125"
+  },
+  {
+   "name": "Dean Fisher",
+   "chamber": "house",
+   "district": "53",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator/newsletter?id=10755&ga=89"
+  },
+  {
+   "name": "Josh Meggers",
+   "chamber": "house",
+   "district": "54",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator/newsletter?id=33981&ga=90"
+  },
+  {
+   "name": "Shannon Latham",
+   "chamber": "house",
+   "district": "55",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?personID=30651"
+  },
+  {
+   "name": "Mark Thompson",
+   "chamber": "house",
+   "district": "56",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator/newsletter?id=33982&ga=90"
+  },
+  {
+   "name": "Pat Grassley",
+   "chamber": "house",
+   "district": "57",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=88&personID=6277"
+  },
+  {
+   "name": "Charley Thomson",
+   "chamber": "house",
+   "district": "58",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator/newsletter?id=33983&ga=90"
+  },
+  {
+   "name": "Christian Hermanson",
+   "chamber": "house",
+   "district": "59",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=37387"
+  },
+  {
+   "name": "Jane Bloomingdale",
+   "chamber": "house",
+   "district": "60",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator/newsletter?id=18043&ga=90"
+  },
+  {
+   "name": "Timi Brown-Powers",
+   "chamber": "house",
+   "district": "61",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=88&personID=14805"
+  },
+  {
+   "name": "Jerome Amos",
+   "chamber": "house",
+   "district": "62",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=90&personID=6174"
+  },
+  {
+   "name": "Michael Bergan",
+   "chamber": "house",
+   "district": "63",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=88&personID=18044"
+  },
+  {
+   "name": "Jason Gearhart",
+   "chamber": "house",
+   "district": "64",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=37388"
+  },
+  {
+   "name": "Shannon Lundgren",
+   "chamber": "house",
+   "district": "65",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?personID=18046"
+  },
+  {
+   "name": "Steve Bradley",
+   "chamber": "house",
+   "district": "66",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator/newsletter?id=30652&ga=90"
+  },
+  {
+   "name": "Craig Johnson",
+   "chamber": "house",
+   "district": "67",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=88&personID=18075"
+  },
+  {
+   "name": "Chad Ingels",
+   "chamber": "house",
+   "district": "68",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=89&personID=30653"
+  },
+  {
+   "name": "Tom Determann",
+   "chamber": "house",
+   "district": "69",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator/newsletter?id=33984&ga=90"
+  },
+  {
+   "name": "Norlin Mommsen",
+   "chamber": "house",
+   "district": "70",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator/newsletter?id=14810&ga=90"
+  },
+  {
+   "name": "Lindsay James",
+   "chamber": "house",
+   "district": "71",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?personID=27039"
+  },
+  {
+   "name": "Jennifer Smith",
+   "chamber": "house",
+   "district": "72",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=37389"
+  },
+  {
+   "name": "Elizabeth Wilson",
+   "chamber": "house",
+   "district": "73",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=90&personID=33985"
+  },
+  {
+   "name": "Eric Gjerde",
+   "chamber": "house",
+   "district": "74",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?personID=30659"
+  },
+  {
+   "name": "Bob Kressig",
+   "chamber": "house",
+   "district": "75",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?personID=781"
+  },
+  {
+   "name": "Derek Wulf",
+   "chamber": "house",
+   "district": "76",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator/newsletter?id=33986&ga=90"
+  },
+  {
+   "name": "Jeff Cooling",
+   "chamber": "house",
+   "district": "77",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=90&personID=33987"
+  },
+  {
+   "name": "Angel Ramirez",
+   "chamber": "house",
+   "district": "78",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?personID=6145"
+  },
+  {
+   "name": "Tracy Ehlert",
+   "chamber": "house",
+   "district": "79",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=88&personID=27032"
+  },
+  {
+   "name": "Aime Wichtendahl",
+   "chamber": "house",
+   "district": "80",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=37390"
+  },
+  {
+   "name": "Dan Gosa",
+   "chamber": "house",
+   "district": "81",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=37391"
+  },
+  {
+   "name": "Bobby Kaufmann",
+   "chamber": "house",
+   "district": "82",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator/newsletter?id=10756&ga=90"
+  },
+  {
+   "name": "Cindy Golding",
+   "chamber": "house",
+   "district": "83",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator/newsletter?id=33990&ga=90"
+  },
+  {
+   "name": "Tom Gerhold",
+   "chamber": "house",
+   "district": "84",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator/newsletter?id=27033&ga=89"
+  },
+  {
+   "name": "Amy Nielsen",
+   "chamber": "house",
+   "district": "85",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?personID=18050"
+  },
+  {
+   "name": "Dave Jacoby",
+   "chamber": "house",
+   "district": "86",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?personID=320"
+  },
+  {
+   "name": "Jeff Shipley",
+   "chamber": "house",
+   "district": "87",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator/newsletter?id=27036&ga=90"
+  },
+  {
+   "name": "Helena Hayes",
+   "chamber": "house",
+   "district": "88",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator/newsletter?id=33991&ga=90"
+  },
+  {
+   "name": "Elinor Levin",
+   "chamber": "house",
+   "district": "89",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=90&personID=33992"
+  },
+  {
+   "name": "Adam Zabner",
+   "chamber": "house",
+   "district": "90",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=90&personID=33993"
+  },
+  {
+   "name": "Judd Lawler",
+   "chamber": "house",
+   "district": "91",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=37392"
+  },
+  {
+   "name": "Heather Hora",
+   "chamber": "house",
+   "district": "92",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator/newsletter?id=33995&ga=90"
+  },
+  {
+   "name": "Gary Mohr",
+   "chamber": "house",
+   "district": "93",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=88&personID=18038"
+  },
+  {
+   "name": "Mike Vondran",
+   "chamber": "house",
+   "district": "94",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator/newsletter?id=33996&ga=90"
+  },
+  {
+   "name": "Taylor Collins",
+   "chamber": "house",
+   "district": "95",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator/newsletter?id=27618&ga=90"
+  },
+  {
+   "name": "Mark Cisneros",
+   "chamber": "house",
+   "district": "96",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=89&personID=30656"
+  },
+  {
+   "name": "Ken Croken",
+   "chamber": "house",
+   "district": "97",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=90&personID=33997"
+  },
+  {
+   "name": "Monica Kurth",
+   "chamber": "house",
+   "district": "98",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=88&personID=18614"
+  },
+  {
+   "name": "Matt Rinker",
+   "chamber": "house",
+   "district": "99",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator/newsletter?id=33998&ga=90"
+  },
+  {
+   "name": "Blaine Watkins",
+   "chamber": "house",
+   "district": "100",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=28966"
+  },
+  {
+   "name": "Catelin Drey",
+   "chamber": "senate",
+   "district": "1",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?personID=39183"
+  },
+  {
+   "name": "Jeff Taylor",
+   "chamber": "senate",
+   "district": "2",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=89&personID=30544"
+  },
+  {
+   "name": "Lynn Evans",
+   "chamber": "senate",
+   "district": "3",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=90&personID=34008"
+  },
+  {
+   "name": "Tim Kraayenbrink",
+   "chamber": "senate",
+   "district": "4",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=88&personID=14812"
+  },
+  {
+   "name": "Dave Rowley",
+   "chamber": "senate",
+   "district": "5",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=89&personID=32458"
+  },
+  {
+   "name": "Jason Schultz",
+   "chamber": "senate",
+   "district": "6",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=88&personID=6588"
+  },
+  {
+   "name": "Kevin Alons",
+   "chamber": "senate",
+   "district": "7",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=90&personID=33999"
+  },
+  {
+   "name": "Mark Costello",
+   "chamber": "senate",
+   "district": "8",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=88&personID=10749"
+  },
+  {
+   "name": "Tom Shipley",
+   "chamber": "senate",
+   "district": "9",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=88&personID=14814"
+  },
+  {
+   "name": "Dan Dawson",
+   "chamber": "senate",
+   "district": "10",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=88&personID=18072"
+  },
+  {
+   "name": "Amy Sinclair",
+   "chamber": "senate",
+   "district": "12",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=88&personID=10729"
+  },
+  {
+   "name": "Cherielynn Westrich",
+   "chamber": "senate",
+   "district": "13",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=90&personID=30654"
+  },
+  {
+   "name": "Sarah Garriott",
+   "chamber": "senate",
+   "district": "14",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=89&personID=30551"
+  },
+  {
+   "name": "Tony Bisignano",
+   "chamber": "senate",
+   "district": "15",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=88&personID=906"
+  },
+  {
+   "name": "Renee Hardman",
+   "chamber": "senate",
+   "district": "16",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?personID=39593"
+  },
+  {
+   "name": "Izaah Knox",
+   "chamber": "senate",
+   "district": "17",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=90&personID=34010"
+  },
+  {
+   "name": "Janet Petersen",
+   "chamber": "senate",
+   "district": "18",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=88&personID=72"
+  },
+  {
+   "name": "Ken Rozenboom",
+   "chamber": "senate",
+   "district": "19",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=88&personID=10731"
+  },
+  {
+   "name": "Mike Pike",
+   "chamber": "senate",
+   "district": "20",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=37458"
+  },
+  {
+   "name": "Mike Bousselot",
+   "chamber": "senate",
+   "district": "21",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=89&personID=32076"
+  },
+  {
+   "name": "Matt Blake",
+   "chamber": "senate",
+   "district": "22",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=37460"
+  },
+  {
+   "name": "Jack Whitver",
+   "chamber": "senate",
+   "district": "23",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=88&personID=9768"
+  },
+  {
+   "name": "Jesse Green",
+   "chamber": "senate",
+   "district": "24",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=89&personID=30546"
+  },
+  {
+   "name": "Herman Quirmbach",
+   "chamber": "senate",
+   "district": "25",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?personID=161"
+  },
+  {
+   "name": "Kara Warme",
+   "chamber": "senate",
+   "district": "26",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=37462"
+  },
+  {
+   "name": "Annette Sweeney",
+   "chamber": "senate",
+   "district": "27",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=88&personID=6585"
+  },
+  {
+   "name": "Dennis Guth",
+   "chamber": "senate",
+   "district": "28",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?personID=10726"
+  },
+  {
+   "name": "Sandy Salmon",
+   "chamber": "senate",
+   "district": "29",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=88&personID=10754"
+  },
+  {
+   "name": "Doug Campbell",
+   "chamber": "senate",
+   "district": "30",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=37463"
+  },
+  {
+   "name": "Bill Dotzler",
+   "chamber": "senate",
+   "district": "31",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=88&personID=157"
+  },
+  {
+   "name": "Mike Klimesh",
+   "chamber": "senate",
+   "district": "32",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=89&personID=30547"
+  },
+  {
+   "name": "Carrie Koelker",
+   "chamber": "senate",
+   "district": "33",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=88&personID=27001"
+  },
+  {
+   "name": "Dan Zumbach",
+   "chamber": "senate",
+   "district": "34",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=88&personID=10733"
+  },
+  {
+   "name": "Mike Zimmer",
+   "chamber": "senate",
+   "district": "35",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?personID=37960"
+  },
+  {
+   "name": "Tom Townsend",
+   "chamber": "senate",
+   "district": "36",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=37465"
+  },
+  {
+   "name": "Molly Donahue",
+   "chamber": "senate",
+   "district": "37",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=88&personID=27031"
+  },
+  {
+   "name": "Dave Sires",
+   "chamber": "senate",
+   "district": "38",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=37464"
+  },
+  {
+   "name": "Liz Bennett",
+   "chamber": "senate",
+   "district": "39",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=88&personID=14806"
+  },
+  {
+   "name": "Art Staed",
+   "chamber": "senate",
+   "district": "40",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=88&personID=10743"
+  },
+  {
+   "name": "Kerry Gruenhagen",
+   "chamber": "senate",
+   "district": "41",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=90&personID=34009"
+  },
+  {
+   "name": "Charlie McClintock",
+   "chamber": "senate",
+   "district": "42",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=89&personID=30657"
+  },
+  {
+   "name": "Zach Wahls",
+   "chamber": "senate",
+   "district": "43",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=88&personID=27002"
+  },
+  {
+   "name": "Adrian Dickey",
+   "chamber": "senate",
+   "district": "44",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=89&personID=31094"
+  },
+  {
+   "name": "Janice Weiner",
+   "chamber": "senate",
+   "district": "45",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=90&personID=34011"
+  },
+  {
+   "name": "Dawn Driscoll",
+   "chamber": "senate",
+   "district": "46",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?personID=30548"
+  },
+  {
+   "name": "Scott Webster",
+   "chamber": "senate",
+   "district": "47",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=90&personID=13574"
+  },
+  {
+   "name": "Mark Lofgren",
+   "chamber": "senate",
+   "district": "48",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=88&personID=9406"
+  },
+  {
+   "name": "Cindy Winckler",
+   "chamber": "senate",
+   "district": "49",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=90&personID=44"
+  },
+  {
+   "name": "Jeff Reichman",
+   "chamber": "senate",
+   "district": "50",
+   "district_id": null,
+   "official_page": "https://www.legis.iowa.gov/legislators/legislator?ga=89&personID=30549"
+  }
+ ]
+}

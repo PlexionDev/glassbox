@@ -1,0 +1,598 @@
+{
+ "schema_version": 1,
+ "state": "VA",
+ "state_name": "Virginia",
+ "checked_utc": "2026-12-01T06:18:39Z",
+ "check_date": "2026-12-01",
+ "verdict": "read",
+ "session": {
+  "name": "2027 Regular Session",
+  "ends": null,
+  "basis": "LegiScan's status codes decide enactment, vetoes and failure."
+ },
+ "rule": {
+  "file": "bills/watch/housing_rule.yaml",
+  "sha256": "5041b5d0243071190d4dd0675b1e457c1b109d53849ed3ae199e1c73a7bd2682",
+  "relevance_sha256": "ca00db3b5186bcca546832228ba95e9776b8a08eec8cd457dc466c05a8fc84d6"
+ },
+ "access": {
+  "channel": "LegiScan API",
+  "reads": [
+   {
+    "url": "https://api.legiscan.com/?op=getMasterList&state=VA",
+    "accessed_utc": "2026-12-01T06:18:43Z",
+    "verdict": "read",
+    "bytes": 551114,
+    "sha256": "0421e8683dbf5d98f680c68e95054f598c35f9a564b90ad132b6f655f5abb438"
+   }
+  ],
+  "session": "2027 Regular Session",
+  "earlier_channels": {
+   "recorded_refusal": "lis.virginia.gov answers its robots rules with an HTML page, and its document store's robots file answers HTTP 400 (checked 2026-11-29)",
+   "reads": [],
+   "open_states": {
+    "channel": "Open States API v3",
+    "reads": [
+     {
+      "url": "https://v3.openstates.org/jurisdictions/ocd-jurisdiction/country:us/state:va/government?include=legislative_sessions",
+      "accessed_utc": "2026-12-01T06:18:39Z",
+      "verdict": "refused or error",
+      "reason": "HTTPError: HTTP Error 429: Too Many Requests"
+     }
+    ]
+   }
+  },
+  "source": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)"
+ },
+ "bills_in_record": 461,
+ "bills": [
+  {
+   "id": "hb35",
+   "number": "HB 35",
+   "title": "Restorative housing and isolated confinement; restrictions on use.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Continued from last session",
+   "last_action_date": "2026-07-21",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/VA/bill/HB35/2027",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "hb42",
+   "number": "HB 42",
+   "title": "Posting of building permit; identification of mechanics' lien agent.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Left in Committee Courts of Justice",
+   "last_action_date": "2026-11-17",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/VA/bill/HB42/2027",
+   "text_url": null,
+   "matched": [
+    "title: building permits?"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "hb143",
+   "number": "HB 143",
+   "title": "Surplus real property; prioritization of disposition for affordable and middle-income housing.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Left in Committee General Laws",
+   "last_action_date": "2026-11-17",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/VA/bill/HB143/2027",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "hb183",
+   "number": "HB 183",
+   "title": "First-time home buyer savings plan; townhouses, principal limits.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Continued from last session",
+   "last_action_date": "2026-07-21",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/VA/bill/HB183/2027",
+   "text_url": null,
+   "matched": [
+    "title: townhouses?"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "hb197",
+   "number": "HB 197",
+   "title": "Zoning appeals, board of; appellate jurisdiction upon appeal from the circuit court.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Left in Committee Courts of Justice",
+   "last_action_date": "2026-11-17",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/VA/bill/HB197/2027",
+   "text_url": null,
+   "matched": [
+    "title: zoning"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "hb314",
+   "number": "HB 314",
+   "title": "Uniform Statewide Building Code; homeowners who live off grid.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Left in Committee General Laws",
+   "last_action_date": "2026-11-17",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/VA/bill/HB314/2027",
+   "text_url": null,
+   "matched": [
+    "title: building codes?"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "hb370",
+   "number": "HB 370",
+   "title": "Industrial/commercial use facilities; local authority on requiring water consumption in zoning ordinance.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Left in Committee Counties, Cities and Towns",
+   "last_action_date": "2026-11-17",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/VA/bill/HB370/2027",
+   "text_url": null,
+   "matched": [
+    "title: zoning"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "hb377",
+   "number": "HB 377",
+   "title": "Uniform Statewide Building Code; amendments, energy efficiency and conservation.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Left in Committee General Laws",
+   "last_action_date": "2026-11-17",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/VA/bill/HB377/2027",
+   "text_url": null,
+   "matched": [
+    "title: building codes?"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "hb419",
+   "number": "HB 419",
+   "title": "Approval of land use applications; residential development.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Left in Committee Counties, Cities and Towns",
+   "last_action_date": "2026-11-17",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/VA/bill/HB419/2027",
+   "text_url": null,
+   "matched": [
+    "title: residential (?:construction|development|units?|building|zoning|parking|lots?)",
+    "title: land use"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "hb447",
+   "number": "HB 447",
+   "title": "Local government or board of zoning appeals land use decisions; third-party standing requirements.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Left in Committee Courts of Justice",
+   "last_action_date": "2026-11-17",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/VA/bill/HB447/2027",
+   "text_url": null,
+   "matched": [
+    "title: zoning",
+    "title: land use"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "hb464",
+   "number": "HB 464",
+   "title": "Housing and Community Development, Department of; powers and duties of director.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Left in Committee General Laws",
+   "last_action_date": "2026-11-17",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/VA/bill/HB464/2027",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "hb509",
+   "number": "HB 509",
+   "title": "Zoning; agricultural operations, rental of accessory dwellings.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Left in Committee Counties, Cities and Towns",
+   "last_action_date": "2026-11-17",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/VA/bill/HB509/2027",
+   "text_url": null,
+   "matched": [
+    "title: accessory dwellings?",
+    "title: dwellings?",
+    "title: zoning"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "hb611",
+   "number": "HB 611",
+   "title": "Zoning; development and use of accessory dwelling units.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Left in Committee Counties, Cities and Towns",
+   "last_action_date": "2026-11-17",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/VA/bill/HB611/2027",
+   "text_url": null,
+   "matched": [
+    "title: accessory dwelling units?",
+    "title: accessory dwellings?",
+    "title: dwelling units?",
+    "title: dwellings?",
+    "title: zoning"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "hb922",
+   "number": "HB 922",
+   "title": "County manager plan of government; affordable dwelling unit ordinance.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Left in Committee Counties, Cities and Towns",
+   "last_action_date": "2026-11-17",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/VA/bill/HB922/2027",
+   "text_url": null,
+   "matched": [
+    "title: dwelling units?",
+    "title: dwellings?"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "hb946",
+   "number": "HB 946",
+   "title": "Income tax, state; affordable rental housing tax credit.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Left in Committee Finance",
+   "last_action_date": "2026-11-17",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/VA/bill/HB946/2027",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "hb1021",
+   "number": "HB 1021",
+   "title": "Affordable housing; development of an assisted living facility.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Left in Committee Counties, Cities and Towns",
+   "last_action_date": "2026-11-17",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/VA/bill/HB1021/2027",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "hb1058",
+   "number": "HB 1058",
+   "title": "Industrial development authorities; housing allowed in certain localities.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Left in Committee Counties, Cities and Towns",
+   "last_action_date": "2026-11-17",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/VA/bill/HB1058/2027",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "hb1112",
+   "number": "HB 1112",
+   "title": "Zoning; high-energy users, local authority.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Left in Committee Counties, Cities and Towns",
+   "last_action_date": "2026-11-17",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/VA/bill/HB1112/2027",
+   "text_url": null,
+   "matched": [
+    "title: zoning"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "hb1430",
+   "number": "HB 1430",
+   "title": "Residential development; authorizes any locality to impose impact fees.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Left in Committee Counties, Cities and Towns",
+   "last_action_date": "2026-11-17",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/VA/bill/HB1430/2027",
+   "text_url": null,
+   "matched": [
+    "title: residential (?:construction|development|units?|building|zoning|parking|lots?)",
+    "title: impact fees?"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "hb1509",
+   "number": "HB 1509",
+   "title": "Uniform Statewide Building Code; regulations superseded, exceptions, interpretations, report.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Left in Committee General Laws",
+   "last_action_date": "2026-11-17",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/VA/bill/HB1509/2027",
+   "text_url": null,
+   "matched": [
+    "title: building codes?"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "sb116",
+   "number": "SB 116",
+   "title": "Zoning; special exceptions for City of Portsmouth.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Left in Committee Counties, Cities and Towns",
+   "last_action_date": "2026-11-17",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/VA/bill/SB116/2027",
+   "text_url": null,
+   "matched": [
+    "title: zoning"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "sb296",
+   "number": "SB 296",
+   "title": "County manager plan of government; affordable dwelling unit ordinance.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Left in Committee Counties, Cities and Towns",
+   "last_action_date": "2026-11-17",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/VA/bill/SB296/2027",
+   "text_url": null,
+   "matched": [
+    "title: dwelling units?",
+    "title: dwellings?"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "sb629",
+   "number": "SB 629",
+   "title": "First-time home buyer savings plan; townhouses, principal limits.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Continued from last session",
+   "last_action_date": "2026-07-21",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/VA/bill/SB629/2027",
+   "text_url": null,
+   "matched": [
+    "title: townhouses?"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "sb717",
+   "number": "SB 717",
+   "title": "Transit-oriented housing overlay districts; definitions, ordinances, report, sunset.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Left in Committee Counties, Cities and Towns",
+   "last_action_date": "2026-11-17",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/VA/bill/SB717/2027",
+   "text_url": null,
+   "matched": [
+    "title: housing",
+    "title: transit-oriented"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  }
+ ],
+ "encoded_checks": [],
+ "summary": "24 housing bills in Virginia's current record under the written rule; 24 with no final action recorded (24 not reviewed by Glassbox); 24 new or changed since the last check.",
+ "last_read": "2026-12-01T06:18:39Z",
+ "description_check": {
+  "listed_with_description": 33,
+  "listed_title_only": 24
+ },
+ "source": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)"
+}

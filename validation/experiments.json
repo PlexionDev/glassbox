@@ -7019,6 +7019,50 @@
    "closed": "2026-11-17"
   },
   {
+   "id": "E-198",
+   "date": "2026-11-26",
+   "stage": "Model version 6, checklist N1: enacted state housing law inside the current-law path (D-439)",
+   "role": "structural",
+   "title": "Law ledgers for Pennsylvania, New Hampshire and Kansas, and each applied law carried inside the current-law path through the lever the scenarios use",
+   "hypothesis": "Not a test: a disclosed structural change with no accuracy claim. Rule fixed before any run: an enacted law on a lever the model runs is applied inside the current-law path when it took effect on or after 2025-01-01 (the first day of the last permit year); it adds that lever's increment (the same scenario flag and code a scenario uses, on the same simulated futures) from its effective date: nothing in reported years before it, the share of the year in force in the year it takes effect, the full increment after. A law in force before 2025-01-01 is carried by the permit history the path is fitted to. Pending bills never enter the ledger or the path. A bill's or scenario's effect is the future with it minus the future without it, with the same ledger laws in both; where the bill acts on a lever an applied law already moved, its effect is the larger of the two settings minus the law's, county by county, year by year and draw by draw (never below zero).",
+   "change": "bills/law_ledger.py and bills/ledger/<pa,nh,ks>.json (ledgers from official records through the source guard); model/src/lawLedger.ts (effective-date shares, the law lines added to the path, the with-minus-without effect and its guards); cli/run.ts applies the ledger of the run's state (--baseline-laws ledger, the default; none for the trend alone); app bundle builder and panel for what is already in the baseline.",
+   "decisions": "D-439",
+   "expected": "Structural checks only, enforced by tests: (S1) a state whose ledger applies no law gives every figure of the run without the ledger; (S2) the current-law path with the ledger equals the trend plus the sum of the applied law lines, county by county, year by year and draw by draw; (S3) a law adds nothing in reported years before its effective date; (S4) a scenario's effect is the same with the ledger and without it where it neither reads current-law homes nor shares a lever with an applied law; (S5) a pending bill is refused by the ledger and by the run; a scenario flag naming a lever setting the ledger already applies is refused; (S6) as-of runs (retrocasts) and place runs never apply a ledger.",
+   "rule": "No accuracy claim. Comparing the path with the ledger against permits already seen (2025 and earlier) is not a valid test: those years were used to fit the path and the applied laws took effect at the end of them or after. No unseen check is registered: the Kansas and New Hampshire permits of 2026 and later are not yet published, and the applied lines are expected to be small against the year-to-year spread of permits, so such a check would have no power. The change is disclosed in the Model and Assumptions Overview and beside the baseline; nothing is tuned on any result.",
+   "before": {},
+   "after": {
+    "structural checks": "S1 to S8 pass (tests/model/law-ledger.test.ts, tests/app/baseline-laws.test.ts, tests/python/test_law_ledger.py)",
+    "live goldens": "New Hampshire only (its two applied laws; its parking and fee benchmarks read current-law homes); every other golden state matches",
+    "Pennsylvania": "no ledger law enters the path; its current-law figures are unchanged"
+   },
+   "decision": "keep",
+   "note": "Accepted as a disclosed structural change, no accuracy claim (registered and amended before any run with a ledger). The law parts are not validated against outcomes; the validation plan stays registered until 8 eligible held-out episodes exist. Demo figures are not published figures; the integration pass reruns the published runs. Registered before any run with a ledger (commit 2042fa1a3), amended before any run (2c80ecd91, e8aebbd47). Kind: a structural change, not a test, so it carries no protocol v2 registration file and no score; pipeline/protocol_v2.py accepts that kind explicitly and refuses any score on it.",
+   "amendments": [
+    {
+     "date": "2026-11-26",
+     "by": "coordinator review finding (D-439), before any run with a ledger",
+     "replaces": "the applied-from rule in the hypothesis (a law applied in full when it took effect on or after 2025-01-01)",
+     "rule": "Ramp rule. The current-law path carries forward the start level, the mean of the last three permit years (2023 to 2025, start_level_years in assumptions/baseline.yaml), so a law in force during those years is partly in it already. For each ledger law on a lever the model runs, the lever's own increment by reported year, L[0..4] (county by county and draw by draw, as a scenario with that flag gives it), is read as the law's path by years in force: in calendar year y the law's own increment is I(y) = share of y in force x L[min(4, y - effective year)] (0 before the effective year). The start level already shows S = the mean of I(y) over the three start years. The path adds max(0, I(y) - S) in each reported year, element by element. So a law fully ramped before the start window adds nothing; one still ramping adds only its remaining ramp; one taking effect after 2025 adds its own path from its effective date. Treatment: in_history when the effective year is at most 2019 (fully ramped through the window, so the rule adds exactly zero and no run is needed); applied otherwise, when its lever is one the model runs; not_modelled otherwise, with the reason.",
+     "added_checks": "(S7) a law effective before the start window with a flat lever path adds nothing; one still ramping adds only L[4] minus its start-window mean; (S8) a law effective after the window adds I(y) unchanged.",
+     "commit": "2c80ecd91"
+    },
+    {
+     "date": "2026-11-26",
+     "by": "coordinator ruling (Paul delegated the call), before any run with a ledger",
+     "rule": "Ledger laws go inside the current-law path (the do-nothing line includes laws already passed, even those not yet in effect), under the ramp rule above, with three conditions: (a) the path is always reported decomposed, the trend part plus each law's part, so a reader can see and remove each law; (b) a law enters the path only if its ledger entry states its reach, whether it is a mandate or an opt-in, its effective date and its official source; a law missing any of these is a separate labelled line, never inside; an opt-in law is a separate line too, since its reach depends on local choices the ledger does not record; (c) the law parts are not validated against outcomes, and this is said on screen and in the documents.",
+     "validation_plan": "What would validate the law parts: protocol v2's minimum of 8 held-out reform episodes with post-reform permit years outside every fitted back-test window, scored once against the path with and without each law's part. Candidates as ledgers grow: Kansas SB 418 lot sizes and the HB 2088 and SB 418 clocks, New Hampshire single-stair buildings and multi-family homes on commercial land (their 2027 and later permits, not yet published), and the applied laws of other states' ledgers in the 51-state rollout. Not scheduled; registered when 8 eligible episodes exist.",
+     "commit": "e8aebbd47"
+    }
+   ],
+   "closed": "2026-11-26",
+   "registered": "2026-11-26",
+   "kind": "structural change, not a test",
+   "registered_commit": {
+    "commit": "2042fa1a3",
+    "committed": "2026-11-26T13:43:32-05:00"
+   }
+  },
+  {
    "id": "E-199",
    "date": "2026-11-26",
    "stage": "Model version 6: ADU bills on attached single-family lots, house floor area and the ADU-types variant's inputs (D-440)",
@@ -7073,6 +7117,29 @@
      }
     }
    ]
+  },
+  {
+   "id": "E-200",
+   "date": "2026-11-26",
+   "stage": "Model version 6: ranges that hold (win plan N5; D-441)",
+   "title": "Baseline ranges calibrated on the back-test windows that ran into a bust, a range for assumed zoning shares, a flag for Census-imputed permits and county yield dispersion from the within-county spread of rents and values",
+   "hypothesis": "Freeze-5's state 80% ranges held 64.4% and 48.9% of outcomes on the E-188 confirmation windows (years 1 to 5 and 2 to 6) and county ranges 74.1% and 70.2%. Ranges widened by side-specific split-conformal scales by level, window and the state's regime at the origin hold about 80% on those rows (in-sample by construction) and stay within 70% to 90% on unseen October 2026 permits.",
+   "role": "test",
+   "change": "C1 range scales (switch range_model_e200), C2 assumed zoning range, C3 imputed-permit flag (report only), C4 county yield dispersion (switch yield_dispersion_county_spread)",
+   "decisions": "D-441",
+   "expected": "In-sample coverage near 80% on the calibration rows (descriptive only); the October 2026 state reading consistent with 70% to 90%.",
+   "rule": "Scales fixed by the registered rule (amendment 1) before any was computed. Checks: in-sample coverage and WIS (descriptive); block-out (fit 1995 to 2000, score 2001 to 2004, and the reverse; the only out-of-sample estimate before October); calm-period state rows 2016, 2018, 2019; each failing cell or level falls back to scale 1. Judge: E-197's October 2026 scorer applied once by the coordinator to E-200's committed 2026 forecast on the published years 2 to 6 scales; C1 stays unless state 80% coverage reads inconsistent with 70% to 90% or WIS is worse; then production returns to the freeze-5 ranges (range_model_e200 = 0) and the failure is disclosed. C4 gated on California's hide-one-county check, on against off. Nothing is retuned on the result.",
+   "registered": "2026-11-26",
+   "protocol": "validation/protocol_v2.json",
+   "registration": "validation/registrations/e200_registration.json",
+   "registration_sha256": "e1b24d47aea72cfbbabc9bcf9b4b719c2478ea2468dd8306b49b8a30f60609d4",
+   "before": {
+    "state 80% coverage, years 1 to 5 / 2 to 6 (E-188 confirmation rows)": "64.4% / 48.9%",
+    "county": "74.1% / 70.2%"
+   },
+   "after": {},
+   "decision": "pending",
+   "note": "Registered as a draft before fitting: G-F (dry run) and G-G (review) are the coordinator's, who scores the judge once. The calibration rows were already scored and read; coverage on them after calibration is in-sample, never an out-of-sample pass. C4 gate scored once (2026-11-27): FAIL, the county spread of project returns made California's hide-one-county miss worse by more than the registered margin, so C4 is closed and off (validation/e200/c4_gate_record.json). C1 still waits for the October 2026 check."
   }
  ]
 }

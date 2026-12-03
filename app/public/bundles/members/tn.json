@@ -1,0 +1,926 @@
+{
+ "schema_version": 1,
+ "state": "TN",
+ "as_of": "2026-11-26",
+ "source": "Open States people repository (CC0 1.0), github.com/openstates/people",
+ "fields": "name, chamber, district; our district id where a district bundle exists; the member's page on an official site",
+ "members": [
+  {
+   "name": "John Crawford",
+   "chamber": "house",
+   "district": "1",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H1"
+  },
+  {
+   "name": "Bud Hulsey",
+   "chamber": "house",
+   "district": "2",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H2"
+  },
+  {
+   "name": "Timothy Hill",
+   "chamber": "house",
+   "district": "3",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H3"
+  },
+  {
+   "name": "Renea Jones",
+   "chamber": "house",
+   "district": "4",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H4"
+  },
+  {
+   "name": "David Hawk",
+   "chamber": "house",
+   "district": "5",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H5"
+  },
+  {
+   "name": "Tim Hicks",
+   "chamber": "house",
+   "district": "6",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H6"
+  },
+  {
+   "name": "Becky Jo Alexander",
+   "chamber": "house",
+   "district": "7",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H7"
+  },
+  {
+   "name": "Jerome Moon",
+   "chamber": "house",
+   "district": "8",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H8"
+  },
+  {
+   "name": "Gary Hicks",
+   "chamber": "house",
+   "district": "9",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H9"
+  },
+  {
+   "name": "Rick Eldridge",
+   "chamber": "house",
+   "district": "10",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H10"
+  },
+  {
+   "name": "Jeremy Faison",
+   "chamber": "house",
+   "district": "11",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H11"
+  },
+  {
+   "name": "Fred Atchley",
+   "chamber": "house",
+   "district": "12",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H12&ga=114"
+  },
+  {
+   "name": "Robert Stevens",
+   "chamber": "house",
+   "district": "13",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H13"
+  },
+  {
+   "name": "Jason Zachary",
+   "chamber": "house",
+   "district": "14",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H14"
+  },
+  {
+   "name": "Sam McKenzie",
+   "chamber": "house",
+   "district": "15",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H15"
+  },
+  {
+   "name": "Michele Carringer",
+   "chamber": "house",
+   "district": "16",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H16"
+  },
+  {
+   "name": "Andrew Farmer",
+   "chamber": "house",
+   "district": "17",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H17"
+  },
+  {
+   "name": "Elaine Davis",
+   "chamber": "house",
+   "district": "18",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H18"
+  },
+  {
+   "name": "Dave Wright",
+   "chamber": "house",
+   "district": "19",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H19"
+  },
+  {
+   "name": "Tommy Stinnett",
+   "chamber": "house",
+   "district": "20",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H20"
+  },
+  {
+   "name": "Lowell Russell",
+   "chamber": "house",
+   "district": "21",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H21"
+  },
+  {
+   "name": "Dan Howell",
+   "chamber": "house",
+   "district": "22",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H22"
+  },
+  {
+   "name": "Mark Cochran",
+   "chamber": "house",
+   "district": "23",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H23"
+  },
+  {
+   "name": "Kevin Raper",
+   "chamber": "house",
+   "district": "24",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H24"
+  },
+  {
+   "name": "Cameron Sexton",
+   "chamber": "house",
+   "district": "25",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H25"
+  },
+  {
+   "name": "Greg Martin",
+   "chamber": "house",
+   "district": "26",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H26"
+  },
+  {
+   "name": "Michele Reneau",
+   "chamber": "house",
+   "district": "27",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H27&ga=114"
+  },
+  {
+   "name": "Yusuf Hakeem",
+   "chamber": "house",
+   "district": "28",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H28"
+  },
+  {
+   "name": "Greg Vital",
+   "chamber": "house",
+   "district": "29",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H29"
+  },
+  {
+   "name": "Esther Helton-Haynes",
+   "chamber": "house",
+   "district": "30",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H30"
+  },
+  {
+   "name": "Ron Travis",
+   "chamber": "house",
+   "district": "31",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H31"
+  },
+  {
+   "name": "Monty Fritts",
+   "chamber": "house",
+   "district": "32",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H32"
+  },
+  {
+   "name": "Rick Scarbrough",
+   "chamber": "house",
+   "district": "33",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H33"
+  },
+  {
+   "name": "Tim Rudd",
+   "chamber": "house",
+   "district": "34",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H34"
+  },
+  {
+   "name": "William Slater",
+   "chamber": "house",
+   "district": "35",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H35"
+  },
+  {
+   "name": "Dennis Powers",
+   "chamber": "house",
+   "district": "36",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H36"
+  },
+  {
+   "name": "Charlie Baum",
+   "chamber": "house",
+   "district": "37",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H37"
+  },
+  {
+   "name": "Kelly Keisling",
+   "chamber": "house",
+   "district": "38",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H38"
+  },
+  {
+   "name": "Iris Rudder",
+   "chamber": "house",
+   "district": "39",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H39"
+  },
+  {
+   "name": "Michael Hale",
+   "chamber": "house",
+   "district": "40",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H40"
+  },
+  {
+   "name": "Ed Butler",
+   "chamber": "house",
+   "district": "41",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H41"
+  },
+  {
+   "name": "Ryan Williams",
+   "chamber": "house",
+   "district": "42",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H42"
+  },
+  {
+   "name": "Paul Sherrell",
+   "chamber": "house",
+   "district": "43",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H43"
+  },
+  {
+   "name": "William Lamberth",
+   "chamber": "house",
+   "district": "44",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H44"
+  },
+  {
+   "name": "Johnny Garrett",
+   "chamber": "house",
+   "district": "45",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H45"
+  },
+  {
+   "name": "Clark Boyd",
+   "chamber": "house",
+   "district": "46",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H46"
+  },
+  {
+   "name": "Rush Bricken",
+   "chamber": "house",
+   "district": "47",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H47"
+  },
+  {
+   "name": "Bryan Terry",
+   "chamber": "house",
+   "district": "48",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H48"
+  },
+  {
+   "name": "Mike Sparks",
+   "chamber": "house",
+   "district": "49",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H49"
+  },
+  {
+   "name": "Bo Mitchell",
+   "chamber": "house",
+   "district": "50",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H50"
+  },
+  {
+   "name": "Aftyn Behn",
+   "chamber": "house",
+   "district": "51",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H51"
+  },
+  {
+   "name": "Justin Jones",
+   "chamber": "house",
+   "district": "52",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H52"
+  },
+  {
+   "name": "Jason Powell",
+   "chamber": "house",
+   "district": "53",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H53"
+  },
+  {
+   "name": "Vincent Dixie",
+   "chamber": "house",
+   "district": "54",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H54"
+  },
+  {
+   "name": "John Clemmons",
+   "chamber": "house",
+   "district": "55",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H55"
+  },
+  {
+   "name": "Bob Freeman",
+   "chamber": "house",
+   "district": "56",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H56"
+  },
+  {
+   "name": "Susan Lynn",
+   "chamber": "house",
+   "district": "57",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H57"
+  },
+  {
+   "name": "Harold Love",
+   "chamber": "house",
+   "district": "58",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H58"
+  },
+  {
+   "name": "Caleb Hemmer",
+   "chamber": "house",
+   "district": "59",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H59"
+  },
+  {
+   "name": "Shaundelle Brooks",
+   "chamber": "house",
+   "district": "60",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H60"
+  },
+  {
+   "name": "Gino Bulso",
+   "chamber": "house",
+   "district": "61",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H61"
+  },
+  {
+   "name": "Pat Marsh",
+   "chamber": "house",
+   "district": "62",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H62"
+  },
+  {
+   "name": "Jake McCalmon",
+   "chamber": "house",
+   "district": "63",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H63"
+  },
+  {
+   "name": "Scott Cepicky",
+   "chamber": "house",
+   "district": "64",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H64"
+  },
+  {
+   "name": "Lee Reeves",
+   "chamber": "house",
+   "district": "65",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H65&ga=114"
+  },
+  {
+   "name": "Doc Kumar",
+   "chamber": "house",
+   "district": "66",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H66"
+  },
+  {
+   "name": "Ronnie Glynn",
+   "chamber": "house",
+   "district": "67",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H67"
+  },
+  {
+   "name": "Aron Maberry",
+   "chamber": "house",
+   "district": "68",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H68"
+  },
+  {
+   "name": "Jody Barrett",
+   "chamber": "house",
+   "district": "69",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H69"
+  },
+  {
+   "name": "Clay Doggett",
+   "chamber": "house",
+   "district": "70",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H70"
+  },
+  {
+   "name": "Kip Capley",
+   "chamber": "house",
+   "district": "71",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H71"
+  },
+  {
+   "name": "Kirk Haston",
+   "chamber": "house",
+   "district": "72",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H72"
+  },
+  {
+   "name": "Chris Todd",
+   "chamber": "house",
+   "district": "73",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H73"
+  },
+  {
+   "name": "Jay Reedy",
+   "chamber": "house",
+   "district": "74",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H74"
+  },
+  {
+   "name": "Michael Lankford",
+   "chamber": "house",
+   "district": "75",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H75"
+  },
+  {
+   "name": "Tandy Darby",
+   "chamber": "house",
+   "district": "76",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H76"
+  },
+  {
+   "name": "Rusty Grills",
+   "chamber": "house",
+   "district": "77",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H77"
+  },
+  {
+   "name": "Mary Littleton",
+   "chamber": "house",
+   "district": "78",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H78"
+  },
+  {
+   "name": "Brock Martin",
+   "chamber": "house",
+   "district": "79",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H79"
+  },
+  {
+   "name": "Johnny Shaw",
+   "chamber": "house",
+   "district": "80",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H80"
+  },
+  {
+   "name": null,
+   "chamber": "house",
+   "district": "81",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H81"
+  },
+  {
+   "name": "Chris Hurt",
+   "chamber": "house",
+   "district": "82",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H82"
+  },
+  {
+   "name": "Mark White",
+   "chamber": "house",
+   "district": "83",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H83"
+  },
+  {
+   "name": "Jesse Chism",
+   "chamber": "house",
+   "district": "85",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H85"
+  },
+  {
+   "name": "Justin Pearson",
+   "chamber": "house",
+   "district": "86",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H86"
+  },
+  {
+   "name": "Karen Camper",
+   "chamber": "house",
+   "district": "87",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H87"
+  },
+  {
+   "name": "Larry Miller",
+   "chamber": "house",
+   "district": "88",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H88"
+  },
+  {
+   "name": "Justin Lafferty",
+   "chamber": "house",
+   "district": "89",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H89"
+  },
+  {
+   "name": "Gloria Johnson",
+   "chamber": "house",
+   "district": "90",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H90"
+  },
+  {
+   "name": "Torrey Harris",
+   "chamber": "house",
+   "district": "91",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H91"
+  },
+  {
+   "name": "Todd Warner",
+   "chamber": "house",
+   "district": "92",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H92"
+  },
+  {
+   "name": "T.J. Hardaway",
+   "chamber": "house",
+   "district": "93",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/LegislatorInfo/Member?district=H93"
+  },
+  {
+   "name": "Ron Gant",
+   "chamber": "house",
+   "district": "94",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H94"
+  },
+  {
+   "name": "Kevin Vaughan",
+   "chamber": "house",
+   "district": "95",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H95"
+  },
+  {
+   "name": "Gabby Salinas",
+   "chamber": "house",
+   "district": "96",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H96&ga=114"
+  },
+  {
+   "name": "John Gillespie",
+   "chamber": "house",
+   "district": "97",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H97"
+  },
+  {
+   "name": "Antonio Parkinson",
+   "chamber": "house",
+   "district": "98",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H98"
+  },
+  {
+   "name": "Tom Leatherwood",
+   "chamber": "house",
+   "district": "99",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H99"
+  },
+  {
+   "name": "Adam Lowe",
+   "chamber": "senate",
+   "district": "1",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=S1"
+  },
+  {
+   "name": "Tom Hatcher",
+   "chamber": "senate",
+   "district": "2",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=S2&ga=114"
+  },
+  {
+   "name": "Rusty Crowe",
+   "chamber": "senate",
+   "district": "3",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=S3"
+  },
+  {
+   "name": "Bobby Harshbarger",
+   "chamber": "senate",
+   "district": "4",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=S4"
+  },
+  {
+   "name": "Randy McNally",
+   "chamber": "senate",
+   "district": "5",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=S5"
+  },
+  {
+   "name": "Becky Massey",
+   "chamber": "senate",
+   "district": "6",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=S6"
+  },
+  {
+   "name": "Richard Briggs",
+   "chamber": "senate",
+   "district": "7",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=S7"
+  },
+  {
+   "name": "Jessie Seal",
+   "chamber": "senate",
+   "district": "8",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=S8&ga=114"
+  },
+  {
+   "name": "Steve Southerland",
+   "chamber": "senate",
+   "district": "9",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=S9"
+  },
+  {
+   "name": "Todd Gardenhire",
+   "chamber": "senate",
+   "district": "10",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=S10"
+  },
+  {
+   "name": "Bo Watson",
+   "chamber": "senate",
+   "district": "11",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=S11"
+  },
+  {
+   "name": "Ken Yager",
+   "chamber": "senate",
+   "district": "12",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=S12"
+  },
+  {
+   "name": "Dawn White",
+   "chamber": "senate",
+   "district": "13",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=S13"
+  },
+  {
+   "name": "Shane Reeves",
+   "chamber": "senate",
+   "district": "14",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=S14"
+  },
+  {
+   "name": "Paul Bailey",
+   "chamber": "senate",
+   "district": "15",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=S15"
+  },
+  {
+   "name": "Janice Bowling",
+   "chamber": "senate",
+   "district": "16",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=S16"
+  },
+  {
+   "name": "Mark Pody",
+   "chamber": "senate",
+   "district": "17",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=S17"
+  },
+  {
+   "name": "Ferrell Haile",
+   "chamber": "senate",
+   "district": "18",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=S18"
+  },
+  {
+   "name": "Charlane Oliver",
+   "chamber": "senate",
+   "district": "19",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=S19"
+  },
+  {
+   "name": "Heidi Campbell",
+   "chamber": "senate",
+   "district": "20",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=S20"
+  },
+  {
+   "name": "Jeff Yarbro",
+   "chamber": "senate",
+   "district": "21",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=S21"
+  },
+  {
+   "name": "Bill Powers",
+   "chamber": "senate",
+   "district": "22",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=S22"
+  },
+  {
+   "name": "Kerry Roberts",
+   "chamber": "senate",
+   "district": "23",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=S23"
+  },
+  {
+   "name": "John Stevens",
+   "chamber": "senate",
+   "district": "24",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=S24"
+  },
+  {
+   "name": "Ed Jackson",
+   "chamber": "senate",
+   "district": "25",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=S25"
+  },
+  {
+   "name": "Page Walley",
+   "chamber": "senate",
+   "district": "26",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=S26"
+  },
+  {
+   "name": "Jack Johnson",
+   "chamber": "senate",
+   "district": "27",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=S27"
+  },
+  {
+   "name": "Joey Hensley",
+   "chamber": "senate",
+   "district": "28",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=S28"
+  },
+  {
+   "name": "Raumesh Akbari",
+   "chamber": "senate",
+   "district": "29",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=S29"
+  },
+  {
+   "name": "Sara Kyle",
+   "chamber": "senate",
+   "district": "30",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=S30"
+  },
+  {
+   "name": "Brent Taylor",
+   "chamber": "senate",
+   "district": "31",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=S31"
+  },
+  {
+   "name": "Paul Rose",
+   "chamber": "senate",
+   "district": "32",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=S32"
+  },
+  {
+   "name": "London Lamar",
+   "chamber": "senate",
+   "district": "33",
+   "district_id": null,
+   "official_page": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=S33"
+  }
+ ]
+}

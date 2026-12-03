@@ -1,0 +1,561 @@
+{
+ "schema_version": 1,
+ "state": "WV",
+ "state_name": "West Virginia",
+ "checked_utc": "2026-12-01T06:17:54Z",
+ "check_date": "2026-12-01",
+ "verdict": "read",
+ "session": {
+  "name": "2026 Regular Session",
+  "ends": null,
+  "basis": "LegiScan's status codes decide enactment, vetoes and failure."
+ },
+ "rule": {
+  "file": "bills/watch/housing_rule.yaml",
+  "sha256": "5041b5d0243071190d4dd0675b1e457c1b109d53849ed3ae199e1c73a7bd2682",
+  "relevance_sha256": "ca00db3b5186bcca546832228ba95e9776b8a08eec8cd457dc466c05a8fc84d6"
+ },
+ "access": {
+  "channel": "LegiScan API",
+  "reads": [
+   {
+    "url": "https://api.legiscan.com/?op=getMasterList&state=WV",
+    "accessed_utc": "2026-12-01T06:17:54Z",
+    "verdict": "read",
+    "bytes": 1689319,
+    "sha256": "a241a00a579d41a5a51c8c2bdbde40bc46d34f90ba1ddd6b7b512224e40fb61a"
+   }
+  ],
+  "session": "2026 Regular Session",
+  "earlier_channels": {
+   "recorded_refusal": "refused: RobotsUnavailable: https://code.wvlegislature.gov/robots.txt: robots unavailable (URLError); try again later",
+   "reads": [],
+   "open_states": {
+    "channel": "Open States API v3",
+    "reads": [
+     {
+      "url": "https://v3.openstates.org/jurisdictions/ocd-jurisdiction/country:us/state:wv/government?include=legislative_sessions",
+      "accessed_utc": "2026-12-01T06:17:54Z",
+      "verdict": "refused or error",
+      "reason": "HTTPError: HTTP Error 429: Too Many Requests"
+     }
+    ]
+   }
+  },
+  "source": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)"
+ },
+ "bills_in_record": 2777,
+ "bills": [
+  {
+   "id": "hb4495",
+   "number": "HB 4495",
+   "title": "To allow municipalities to regulate sober living housing in the cities",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "To House Health and Human Resources",
+   "last_action_date": "2026-01-19",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/WV/bill/HB4495/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb4702",
+   "number": "HB 4702",
+   "title": "Prohibiting municipal zoning regulations from imposing certain minimum lot sizes",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "To House Local Governments",
+   "last_action_date": "2026-01-23",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/WV/bill/HB4702/2026",
+   "text_url": null,
+   "matched": [
+    "title: zoning",
+    "title: lot sizes?",
+    "title: minimum lot"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb4707",
+   "number": "HB 4707",
+   "title": "Modifying compulsory housing for hotels and motels",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "To House Government Organization",
+   "last_action_date": "2026-01-21",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/WV/bill/HB4707/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb4711",
+   "number": "HB 4711",
+   "title": "Accessory dwelling units",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "To House Government Organization",
+   "last_action_date": "2026-01-21",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/WV/bill/HB4711/2026",
+   "text_url": null,
+   "matched": [
+    "title: accessory dwelling units?",
+    "title: accessory dwellings?",
+    "title: dwelling units?",
+    "title: dwellings?"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb4726",
+   "number": "HB 4726",
+   "title": "Housing assistance for children aging out of foster care system",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "To House Health and Human Resources",
+   "last_action_date": "2026-01-22",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/WV/bill/HB4726/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb4731",
+   "number": "HB 4731",
+   "title": "Relating to establishing the By-Right Housing Development Act to streamline the approval process for development when that proposed development meets all the rules for such development in",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "To House Government Organization",
+   "last_action_date": "2026-01-22",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/WV/bill/HB4731/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing",
+    "title: by-right"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb4732",
+   "number": "HB 4732",
+   "title": "Relating to zoning ordinances",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "To House Government Organization",
+   "last_action_date": "2026-01-22",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/WV/bill/HB4732/2026",
+   "text_url": null,
+   "matched": [
+    "title: zoning"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb4754",
+   "number": "HB 4754",
+   "title": "Prohibiting municipal zoning regulations from imposing certain minimum lot sizes",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "To House Government Organization",
+   "last_action_date": "2026-01-22",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/WV/bill/HB4754/2026",
+   "text_url": null,
+   "matched": [
+    "title: zoning",
+    "title: lot sizes?",
+    "title: minimum lot"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb5009",
+   "number": "HB 5009",
+   "title": "Relating to zoning ordinances and their effects",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "To House Government Organization",
+   "last_action_date": "2026-01-30",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/WV/bill/HB5009/2026",
+   "text_url": null,
+   "matched": [
+    "title: zoning"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb5251",
+   "number": "HB 5251",
+   "title": "Adding “sexual orientation” and “gender identity” to the categories covered by the Human Rights Act and WV Fair Housing Act",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "To House Government Organization",
+   "last_action_date": "2026-02-05",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/WV/bill/HB5251/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "hb5255",
+   "number": "HB 5255",
+   "title": "Relating to consumer protection of new manufactured home warranties",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "To House Judiciary",
+   "last_action_date": "2026-02-05",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/WV/bill/HB5255/2026",
+   "text_url": null,
+   "matched": [
+    "title: manufactured (?:housing|homes?)"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb5329",
+   "number": "HB 5329",
+   "title": "Expand the usage of impact fees for county development",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "To House Finance",
+   "last_action_date": "2026-02-09",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/WV/bill/HB5329/2026",
+   "text_url": null,
+   "matched": [
+    "title: impact fees?"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb5350",
+   "number": "HB 5350",
+   "title": "Exempting from sales and use tax materials and appliances used in the manufacture of certain manufactured homes.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "To House Finance",
+   "last_action_date": "2026-02-09",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/WV/bill/HB5350/2026",
+   "text_url": null,
+   "matched": [
+    "title: manufactured (?:housing|homes?)"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb5389",
+   "number": "HB 5389",
+   "title": "Veterans Housing Redevelopment Tax Credit Act",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "To House Finance",
+   "last_action_date": "2026-02-10",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/WV/bill/HB5389/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb5534",
+   "number": "HB 5534",
+   "title": "To reduce all titled vehicle personal property taxation values, except for mobile homes, from a Class IV assessment valuation to a Class II",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "To House Finance",
+   "last_action_date": "2026-02-16",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/WV/bill/HB5534/2026",
+   "text_url": null,
+   "matched": [
+    "title: mobile homes?"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb5630",
+   "number": "HB 5630",
+   "title": "Relating generally to providing notice for amendments to a zoning ordinance.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "To Judiciary",
+   "last_action_date": "2026-02-27",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/WV/bill/HB5630/2026",
+   "text_url": null,
+   "matched": [
+    "title: zoning"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb5635",
+   "number": "HB 5635",
+   "title": "To create the Coalfield Housing Revitalization Tax Credit Act.",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "To House Finance",
+   "last_action_date": "2026-02-17",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/WV/bill/HB5635/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb411",
+   "number": "SB 411",
+   "title": "West Virginia Land Use Association Registration Act",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "To Judiciary",
+   "last_action_date": "2026-01-15",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/WV/bill/SB411/2026",
+   "text_url": null,
+   "matched": [
+    "title: land use"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb659",
+   "number": "SB 659",
+   "title": "Prohibiting certain restrictions on regulation of accessory dwelling units",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "Approved by Governor 3/14/2026",
+   "last_action_date": "2026-03-14",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/WV/bill/SB659/2026",
+   "text_url": null,
+   "matched": [
+    "title: accessory dwelling units?",
+    "title: accessory dwellings?",
+    "title: dwelling units?",
+    "title: dwellings?"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb869",
+   "number": "SB 869",
+   "title": "Creating WV Housing Stability Fund",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "To Health and Human Resources",
+   "last_action_date": "2026-02-09",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/WV/bill/SB869/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb1047",
+   "number": "SB 1047",
+   "title": "Establishing Community Well-Being, Recovery Housing, and Family Stabilization Act",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "To Health and Human Resources",
+   "last_action_date": "2026-02-21",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/WV/bill/SB1047/2026",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb1072",
+   "number": "SB 1072",
+   "title": "Creating WV Land Use Association Division",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "To Judiciary",
+   "last_action_date": "2026-02-23",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/WV/bill/SB1072/2026",
+   "text_url": null,
+   "matched": [
+    "title: land use"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  }
+ ],
+ "encoded_checks": [],
+ "summary": "22 housing bills in West Virginia's current record under the written rule; 21 with no final action recorded (21 not reviewed by Glassbox); 1 new or changed since the last check.",
+ "last_read": "2026-12-01T06:17:54Z",
+ "rule_change": {
+  "before": 22,
+  "after": 22,
+  "terms": [
+   "security deposits?",
+   "rent stabilization"
+  ]
+ },
+ "description_check": {
+  "listed_with_description": 27,
+  "listed_title_only": 22
+ },
+ "source": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)"
+}

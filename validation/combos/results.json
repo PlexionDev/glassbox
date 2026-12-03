@@ -3,10 +3,10 @@
  "about": "Combined pending bills: statewide and county figures of every combination (app/scripts/build-combos.ts from cli/bill-package.ts); P10, P50, P90 of the draws, rounded.",
  "model_code_sha256": "641528e1316813cf",
  "runs": {
-  "current": "066fb9734cad",
-  "hb2186": "23240811e720",
-  "sb1346": "6b8c033edb6d",
-  "hb2185": "adfc080e97de"
+  "current": "819a7daaef01",
+  "hb2186": "805ced4a2ec1",
+  "sb1346": "81bedad6ceb5",
+  "hb2185": "14c095a568ae"
  },
  "hb2186+sb1346": {
   "typical": {

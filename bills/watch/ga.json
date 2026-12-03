@@ -1,0 +1,863 @@
+{
+ "schema_version": 1,
+ "state": "GA",
+ "state_name": "Georgia",
+ "checked_utc": "2026-12-01T06:17:14Z",
+ "check_date": "2026-12-01",
+ "verdict": "read",
+ "session": {
+  "name": "2025-2026 Regular Session",
+  "ends": null,
+  "basis": "LegiScan's status codes decide enactment, vetoes and failure."
+ },
+ "rule": {
+  "file": "bills/watch/housing_rule.yaml",
+  "sha256": "5041b5d0243071190d4dd0675b1e457c1b109d53849ed3ae199e1c73a7bd2682",
+  "relevance_sha256": "ca00db3b5186bcca546832228ba95e9776b8a08eec8cd457dc466c05a8fc84d6"
+ },
+ "access": {
+  "channel": "LegiScan API",
+  "reads": [
+   {
+    "url": "https://api.legiscan.com/?op=getMasterList&state=GA",
+    "accessed_utc": "2026-12-01T06:17:14Z",
+    "verdict": "read",
+    "bytes": 3678461,
+    "sha256": "d33b75f5e3a732a35f51c74f5e8dcc42dcd2c1e282a524de9bd03c746f08caeb"
+   }
+  ],
+  "session": "2025-2026 Regular Session",
+  "earlier_channels": {
+   "recorded_refusal": "robots rules unreadable: https://www.legis.ga.gov/robots.txt answers with an HTML page; the Official Code of Georgia Annotated is published through a private vendor's site, which is not used",
+   "reads": [],
+   "open_states": {
+    "channel": "Open States API v3",
+    "reads": [
+     {
+      "url": "https://v3.openstates.org/jurisdictions/ocd-jurisdiction/country:us/state:ga/government?include=legislative_sessions",
+      "accessed_utc": "2026-12-01T06:17:14Z",
+      "verdict": "refused or error",
+      "reason": "HTTPError: HTTP Error 429: Too Many Requests"
+     }
+    ]
+   }
+  },
+  "source": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)"
+ },
+ "bills_in_record": 2241,
+ "bills": [
+  {
+   "id": "hb134",
+   "number": "HB 134",
+   "title": "Sales and use tax; manufactured homes; revise and expand exemption",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "Effective Date 2026-07-01",
+   "last_action_date": "2026-05-06",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/GA/bill/HB134/2025",
+   "text_url": null,
+   "matched": [
+    "title: manufactured (?:housing|homes?)"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb159",
+   "number": "HB 159",
+   "title": "Georgia Housing and Finance Authority; increase outstanding bond limit",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "Effective Date 2025-05-13",
+   "last_action_date": "2025-05-13",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/GA/bill/HB159/2025",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb248",
+   "number": "HB 248",
+   "title": "Income tax; tax credit for certain expenses incurred by taxpayers for certain geothermal machinery installations at residential dwellings; provide",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Senate Tabled",
+   "last_action_date": "2026-03-31",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/GA/bill/HB248/2025",
+   "text_url": null,
+   "matched": [
+    "title: dwellings?"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb318",
+   "number": "HB 318",
+   "title": "Appeal and error; appeal of superior court decisions on zoning decisions of counties and municipal corporations; provide",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "House Withdrawn, Recommitted",
+   "last_action_date": "2025-04-04",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/GA/bill/HB318/2025",
+   "text_url": null,
+   "matched": [
+    "title: zoning"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb374",
+   "number": "HB 374",
+   "title": "Local government; residential rental property; establish housing management databases",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "House Withdrawn, Recommitted",
+   "last_action_date": "2025-04-04",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/GA/bill/HB374/2025",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb377",
+   "number": "HB 377",
+   "title": "Buildings and housing; manufactured homes; provisions",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Senate Passed/Adopted By Substitute",
+   "last_action_date": "2026-03-03",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/GA/bill/HB377/2025",
+   "text_url": null,
+   "matched": [
+    "title: housing",
+    "title: manufactured (?:housing|homes?)"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb400",
+   "number": "HB 400",
+   "title": "Community Housing Options Increase Cost Efficiency (CHOICE) Act; enact",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "House Committee Favorably Reported By Substitute",
+   "last_action_date": "2026-02-26",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/GA/bill/HB400/2025",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb614",
+   "number": "HB 614",
+   "title": "Local government; prohibit use or ignition of consumer fireworks in proximity to certain facilities housing equines; authorize",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "Effective Date 2025-07-01",
+   "last_action_date": "2025-05-14",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/GA/bill/HB614/2025",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb616",
+   "number": "HB 616",
+   "title": "Income tax; depreciation for single-family residential rental property; revise a deduction",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "House Second Readers",
+   "last_action_date": "2025-02-27",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/GA/bill/HB616/2025",
+   "text_url": null,
+   "matched": [
+    "title: single-family"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb656",
+   "number": "HB 656",
+   "title": "Local government; authorize assessment of development impact fees for public facilities produced through agreements between developers and governmental entities",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "House Second Readers",
+   "last_action_date": "2025-02-28",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/GA/bill/HB656/2025",
+   "text_url": null,
+   "matched": [
+    "title: impact fees?"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb683",
+   "number": "HB 683",
+   "title": "Buildings and housing; residential fire sprinkler requirements; provisions",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "House Second Readers",
+   "last_action_date": "2025-03-04",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/GA/bill/HB683/2025",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb689",
+   "number": "HB 689",
+   "title": "Housing; establish a homelessness prevention program",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Senate Tabled",
+   "last_action_date": "2026-03-31",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/GA/bill/HB689/2025",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb715",
+   "number": "HB 715",
+   "title": "Fair and Future Ready Housing Act; enact",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "House Second Readers",
+   "last_action_date": "2025-03-06",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/GA/bill/HB715/2025",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb812",
+   "number": "HB 812",
+   "title": "Buildings and housing; revise process by which a local governing body may propose amendments to state minimum standard codes",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "House Withdrawn, Recommitted",
+   "last_action_date": "2026-03-06",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/GA/bill/HB812/2025",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb1017",
+   "number": "HB 1017",
+   "title": "Property; prohibit certain business enterprises from purchasing or acquiring an interest in a single-family residential property",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "House Second Readers",
+   "last_action_date": "2026-01-29",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/GA/bill/HB1017/2025",
+   "text_url": null,
+   "matched": [
+    "title: single-family"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb1052",
+   "number": "HB 1052",
+   "title": "Student Housing Affordability Act; enact",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "House Second Readers",
+   "last_action_date": "2026-01-29",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/GA/bill/HB1052/2025",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb1132",
+   "number": "HB 1132",
+   "title": "Sales and use tax; exempt materials used in construction, renovation, and rehabilitation of affordable housing by purely public charities",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Senate Tabled",
+   "last_action_date": "2026-03-31",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/GA/bill/HB1132/2025",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb1162",
+   "number": "HB 1162",
+   "title": "Corporations; require corporations and limited liability companies and their subsidiaries to provide certain information to the Secretary of State if they own a certain number of multifamily residences",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "House Second Readers",
+   "last_action_date": "2026-02-04",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/GA/bill/HB1162/2025",
+   "text_url": null,
+   "matched": [
+    "title: multifamily"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb1166",
+   "number": "HB 1166",
+   "title": "Local government; zoning decisions shall not affect or be required for certain residential dwellings of 400 square feet or fewer; provide",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Senate Read Second Time",
+   "last_action_date": "2026-03-27",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/GA/bill/HB1166/2025",
+   "text_url": null,
+   "matched": [
+    "title: dwellings?",
+    "title: zoning"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb1177",
+   "number": "HB 1177",
+   "title": "Development authorities; certain affordable housing uses of property qualify as projects; provide",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "House Committee Favorably Reported By Substitute",
+   "last_action_date": "2026-03-03",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/GA/bill/HB1177/2025",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb1180",
+   "number": "HB 1180",
+   "title": "Georgia Housing and Finance Authority; eliminate outstanding bond limit",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "House Withdrawn, Recommitted",
+   "last_action_date": "2026-02-19",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/GA/bill/HB1180/2025",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb1233",
+   "number": "HB 1233",
+   "title": "Local government; waive development impact fees for certain projects related to development of affordable or workforce housing; authorize",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "House Second Readers",
+   "last_action_date": "2026-02-10",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/GA/bill/HB1233/2025",
+   "text_url": null,
+   "matched": [
+    "title: housing",
+    "title: impact fees?"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb1388",
+   "number": "HB 1388",
+   "title": "Buildings; traffic impact analysis required to obtain a building permit be completed within 36 months of the project's substantial completion; require",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "House Second Readers",
+   "last_action_date": "2026-02-24",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/GA/bill/HB1388/2025",
+   "text_url": null,
+   "matched": [
+    "title: building permits?"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb1430",
+   "number": "HB 1430",
+   "title": "Community Health, Department of; license supportive senior housing communities; provide",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "House Second Readers",
+   "last_action_date": "2026-02-26",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/GA/bill/HB1430/2025",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb1509",
+   "number": "HB 1509",
+   "title": "Local government; zoning procedures; operation of immigration detention centers; require special use permits",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "House Second Readers",
+   "last_action_date": "2026-03-09",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/GA/bill/HB1509/2025",
+   "text_url": null,
+   "matched": [
+    "title: zoning"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb1585",
+   "number": "HB 1585",
+   "title": "Income tax; donations to nonprofit corporations that provide housing to cancer care patients; provide credit",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "House Second Readers",
+   "last_action_date": "2026-03-23",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/GA/bill/HB1585/2025",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "hb1597",
+   "number": "HB 1597",
+   "title": "Georgia Dream Expansion and Housing Affordability Act of 2026; enact",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "House Second Readers",
+   "last_action_date": "2026-03-27",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/GA/bill/HB1597/2025",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb38",
+   "number": "SB 38",
+   "title": "Development Impact Fees; provide for education",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Senate Read and Referred",
+   "last_action_date": "2025-01-29",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/GA/bill/SB38/2025",
+   "text_url": null,
+   "matched": [
+    "title: impact fees?"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb119",
+   "number": "SB 119",
+   "title": "Manufactured or Mobile Homes; limited exceptions to circumstances under which a manufactured home shall become real property; provide",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "Enacted",
+   "no_final_action": false,
+   "last_action": "Effective Date 2025-07-01",
+   "last_action_date": "2025-05-14",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/GA/bill/SB119/2025",
+   "text_url": null,
+   "matched": [
+    "title: manufactured (?:housing|homes?)",
+    "title: mobile homes?"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb257",
+   "number": "SB 257",
+   "title": "Department of Human Services; adopt and implement affordable family housing assistance programs; authorize local governments",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Senate Read and Referred",
+   "last_action_date": "2025-02-27",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/GA/bill/SB257/2025",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb374",
+   "number": "SB 374",
+   "title": "Buildings; local fire ordinances requiring fire sprinklers in certain multifamily dwellings; authorize",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Senate Read and Referred",
+   "last_action_date": "2025-04-04",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/GA/bill/SB374/2025",
+   "text_url": null,
+   "matched": [
+    "title: dwellings?",
+    "title: multifamily"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb429",
+   "number": "SB 429",
+   "title": "\"Housing for Heroes Act\"; enact",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Senate Read and Referred",
+   "last_action_date": "2026-01-28",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/GA/bill/SB429/2025",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "new",
+   "changed_fields": [],
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "sb463",
+   "number": "SB 463",
+   "title": "Specialized Land Transactions; business enterprises or business enterprises controlled by natural born persons from owning an interest in more than 500 single-family residential properties; prohibit",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "House Committee Favorably Reported By Substitute",
+   "last_action_date": "2026-03-27",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/GA/bill/SB463/2025",
+   "text_url": null,
+   "matched": [
+    "title: single-family"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb508",
+   "number": "SB 508",
+   "title": "\"Community Housing Options Increase Efficiency (CHOICE) Act\"; enact",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Senate Read and Referred",
+   "last_action_date": "2026-02-17",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/GA/bill/SB508/2025",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb576",
+   "number": "SB 576",
+   "title": "Ad Valorem Taxation; assessment of tangible real property used for community housing provider properties; provide",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Senate Read Second Time",
+   "last_action_date": "2026-03-04",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/GA/bill/SB576/2025",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "sb593",
+   "number": "SB 593",
+   "title": "Development Impact Fees; disclosure of impact fees upon transfer of ownership; provide",
+   "plain_title": null,
+   "sponsor": null,
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "House Committee Favorably Reported",
+   "last_action_date": "2026-03-19",
+   "printers_numbers": [],
+   "official_url": "https://legiscan.com/GA/bill/SB593/2025",
+   "text_url": null,
+   "matched": [
+    "title: impact fees?"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-29"
+  }
+ ],
+ "encoded_checks": [],
+ "summary": "36 housing bills in Georgia's current record under the written rule; 32 with no final action recorded (32 not reviewed by Glassbox); 1 new or changed since the last check.",
+ "last_read": "2026-12-01T06:17:14Z",
+ "rule_change": {
+  "before": 36,
+  "after": 36,
+  "terms": [
+   "security deposits?",
+   "rent stabilization"
+  ]
+ },
+ "description_check": {
+  "listed_with_description": 50,
+  "listed_title_only": 36
+ },
+ "source": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)"
+}

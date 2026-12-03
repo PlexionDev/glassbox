@@ -1,0 +1,25 @@
+{
+ "schema_version": 1,
+ "state": "MN",
+ "state_name": "Minnesota",
+ "checked_utc": "2026-12-01T05:36:26Z",
+ "check_date": "2026-12-01",
+ "verdict": "checked by hand",
+ "reason": "the 2025-2026 session has adjourned and no 2027 list is published yet; the Revisor's bill list names bills only by number, and its status search is disallowed by robots",
+ "reason_plain": "Minnesota's 2025-2026 session has adjourned and the 2027 bill lists are not published yet; the Revisor's list names bills only by number and its status search is closed to automated access",
+ "access": {
+  "robots": {
+   "host": "www.revisor.mn.gov",
+   "robots_url": "https://www.revisor.mn.gov/robots.txt",
+   "checked_utc": "2026-12-01T05:36:26Z",
+   "verdict": "robots read",
+   "root_allowed": true
+  },
+  "reads": [],
+  "note": "the 2025-2026 session has adjourned and no 2027 list is published yet; the Revisor's bill list names bills only by number, and its status search is disallowed by robots"
+ },
+ "bills": [],
+ "encoded_checks": [],
+ "last_read": null,
+ "summary": "Minnesota's official legislative record was not read: Minnesota's 2025-2026 session has adjourned and the 2027 bill lists are not published yet; the Revisor's list names bills only by number and its status search is closed to automated access. Its bills are checked by hand; none is listed or guessed."
+}

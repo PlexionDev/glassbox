@@ -21,7 +21,7 @@
  * Data mode rule (stated on screen, decided before the runs were read): "full data" when at least half of the state's
  *       counties have eligible lots measured from open parcel counts; otherwise "thin data" (N4).
  * Run:  node app/scripts/build-state-panels.ts [--only KS,OK]   (after build-bundles.ts --run and the law runs below)
- *       Law run (Kansas SB 418 and HB 2088, D-375): node cli/run.ts --state 20 --economy typical --lot-size-cap ks_sb418 --approval-clock ks_sb418_hb2088 --out-dir outputs/app-runs/ks-law
+ *       Kansas law lines (D-439): read from the current run's baseline_laws block (the separate D-375 law run is no longer made)
  */
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -45,18 +45,12 @@ export const STATES: StateDef[] = [
   // D-375 (review): Kansas's clock laws as one line (HB 2088's 60-day deemed approval of every single-family building permit,
   // SB 418's 30-day by-right deemed approval and New Sec. 2's opt-in review, each home credited the larger uplift), then
   // HB 2088 alone (prior law) and what SB 418's clocks add over it. The parts are not added to each other or to the path.
-  { abbr: "KS", fips: "20", name: "Kansas", lawRuns: [{ key: "law", flags: ["--lot-size-cap", "ks_sb418", "--approval-clock", "ks_sb418_hb2088"], lines: [
-    { register_id: "KS-SB418-2026", clause: "New Sec. 3: 3,000 sq ft lots for new single-family homes under 2,500 sq ft", block: "lot_size_cap_scenario" },
-    { register_id: "KS-HB2088-2025", also_register_id: "KS-SB418-2026", law: "HB 2088 (2025) and SB 418 (2026) together", clause: "Permit clocks of both acts: HB 2088's 60-day deemed approval of every single-family building permit and SB 418's 30-day deemed approval of by-right applications; a home both reach is credited the larger effect. SB 418's opt-in third-party review substitutes a reviewer and decides nothing, so it adds nothing here", block: "approval_clock_scenario",
-      in_trend: "HB 2088 took effect on publication in the 2025 statute book (date not retrieved), so the last permit year (2025) may carry a few months of it; SB 418 was enacted in 2026, after the last permit year. The line is shown on its own and never added to the path. Which act governs a permit both reach is a question for counsel." },
-    { register_id: "KS-HB2088-2025", clause: "Sec. 3: 60-day deemed approval of single-family building permits, alone (the prior law SB 418 is measured against; part of the line above, not added to it)", block: "approval_clock_scenario", ptr: "/approval_clock_scenario/prior_law_alone/five_year_total",
-      in_trend: "Took effect on publication in the 2025 statute book (date not retrieved), so the last permit year (2025) may carry a few months of it; shown as its own line and never added to the path." },
-    { register_id: "KS-SB418-2026", clause: "New Sec. 1(c)(2): what SB 418's 30-day deemed approval adds over HB 2088 alone, on the by-right applications where it has the larger effect (part of the line above, not added to it)", block: "approval_clock_scenario", ptr: "/approval_clock_scenario/increment_over_prior_law/five_year_total",
-      effect_label: "Added homes over HB 2088 alone (five years, typical economy)",
-      in_trend: "SB 418 was enacted in 2026, after the last permit year (2025), so the path does not carry it; HB 2088, the law it is measured against, took effect on publication in the 2025 statute book (date not retrieved). Shown as its own line and never added to the path." },
-  ] }] },
+  // D-439 (model version 6): Kansas's SB 418 and HB 2088 are inside the current-law path (bills/ledger/ks.json), read from
+  // the current run's baseline_laws block; the separate law run (D-353, D-375) is no longer made (its flags are refused).
+  { abbr: "KS", fips: "20", name: "Kansas", lawRuns: [] },
   { abbr: "OK", fips: "40", name: "Oklahoma", lawRuns: [] },
-  { abbr: "NH", fips: "33", name: "New Hampshire", lawRuns: [], bundleLaws: [{ register_id: "NH-SB282-2025", clause: "single-stair rule for residential buildings up to four floors", choice: "single_stair" }] },
+  // D-439: New Hampshire's single-stair law is inside the current-law path (bills/ledger/nh.json), so it is no longer a bundle line.
+  { abbr: "NH", fips: "33", name: "New Hampshire", lawRuns: [] },
 ];
 export const FULL_DATA_SHARE = 0.5;
 /** The parking assumption every state's run reads (assumptions/scenarios.yaml): a Pennsylvania judgment range. */
@@ -217,7 +211,7 @@ export function dataPanel(run: J, def: StateDef, ledger: J, catalog: J[], regist
     { id: "prices", input: "Home values, rents, property tax and insurance", available: "FHFA house price index, Census ACS values, rents and taxes paid, Treasury FIO insurance (public domain).",
       used: `${tax.length} counties with a value gap; each county's property tax rate is partly pooled with the state's (weight on its own rate stored per county).`,
       missing: "None at county level.", filled: "measured", how: "Measured; within-county land prices are not modelled (a stated limit)." },
-    { id: "transit", input: "Major transit stops (TOD)", available: "FTA National Transit Database and the BTS rail stop file (public domain and CC BY 3.0 US), frequent bus stops from agency GTFS where the terms allow.",
+    { id: "transit", input: "Major transit stops (TOD)", available: "FTA National Transit Database, its Facility Inventory for rail stations with map coordinates (public domain), frequent bus stops from agency GTFS where the terms allow.",
       used: "The national stop files.", missing: ledger.transit_gtfs === "restricted/blocked" ? "Agency GTFS feeds whose terms are not clear." : "None noted in the ledger.", filled: "measured", how: "Measured from the national files." },
     { id: "districts", input: "Legislative districts", available: "Census TIGER/Line 2026 House and Senate districts and 2020 block populations (public domain).",
       used: "Every district.", missing: "None.", filled: "measured", how: "County figures shared out by where people live (population-weighted crosswalk)." },
@@ -262,6 +256,12 @@ function lawLines(def: StateDef, runs: Record<string, { doc: J }>, answers: J, r
       ...(REACH_NOTES[l.register_id] && !out.some((o) => o.reach === REACH_NOTES[l.register_id]) ? { reach: REACH_NOTES[l.register_id] } : {}),
       in_trend: l.in_trend ?? "Enacted in 2026, after the last permit year (2025), so the trend path does not carry it yet; shown as its own line and never added to the path. Each clause is a separate estimate on the same futures; the two are not added." });
   }
+  // D-439: the ledger laws inside the current-law path, each with its part of the path (the run's baseline_laws block).
+  const ledgerPath = join(ROOT, "bills/ledger", `${def.abbr.toLowerCase()}.json`);
+  const ledgerIds = new Set(existsSync(ledgerPath) ? (JSON.parse(readFileSync(ledgerPath, "utf8")).laws as J[]).flatMap((l) => [l.id, l.register_id].filter(Boolean)) : []);
+  ((current.baseline_laws?.laws ?? []) as J[]).forEach((l, i) => out.push({ law: plain(String(l.law)), citation: plain(String(l.citation)), status: `enacted; in force ${plain(String(l.effective_date))}`,
+    effect_label: "Its part of the current-law path over five years", effect: cite(current, "current", `/baseline_laws/laws/${i}/five_year_total`),
+    in_trend: "Inside the path: only the part of its ramp-up the 2023 to 2025 permits do not already show. Not checked against observed permits." }));
   for (const b of def.bundleLaws ?? []) {
     const r = reg(b.register_id);
     const i = (answers.choices as J[]).findIndex((c) => c.id === b.choice);
@@ -271,7 +271,7 @@ function lawLines(def: StateDef, runs: Record<string, { doc: J }>, answers: J, r
       effect_label: "Added homes over five years from the cost saving (typical economy)", effect: { file: `bundles/${def.abbr.toLowerCase()}/answers.json`, ptr: `/choices/${i}/conditions/typical/five_year`, q: [q.p10, q.p50, q.p90] },
       in_trend: "Took effect in 2025, too late to show in the fitted trend; shown as its own line and never added to the path." });
   }
-  for (const r of register.filter((x) => x.jurisdiction === def.abbr && !out.some((o) => o.law.startsWith(`${x.bill} `)) && !(adu >= 0 && /674:7[1-3]/.test(String(x.codified_at)))))
+  for (const r of register.filter((x) => x.jurisdiction === def.abbr && !ledgerIds.has(x.id) && !out.some((o) => o.law.startsWith(`${x.bill} `)) && !(adu >= 0 && /674:7[1-3]/.test(String(x.codified_at)))))
     out.push({ law: `${r.bill} (${r.session})`, citation: plain(String(r.codified_at)), status: `${r.status}; effective ${plain(String(r.effective_date))}`, effect_label: "Effect", effect: null,
       in_trend: "No stored run for this law, so no effect figure is shown." });
   return out;
@@ -302,7 +302,7 @@ export function buildPanel(def: StateDef, runs: Record<string, { doc: J; path: s
     zoning_note: plain(zoningNote(z, def.name)),
     baseline: baselinePanel(current, "current"),
     laws: laws.length ? laws : [],
-    laws_note: laws.length ? "Laws enacted before the last permit year are already in the permit history the path is fitted to; later laws are their own lines." : `No state housing law for ${def.name} is in the statute register, so no law line is shown. The path is the state's permit trend through 2025 and carries the laws in force in those years only implicitly.`,
+    laws_note: laws.length ? (current.baseline_laws ? "The current-law path includes the state laws in its ledger that are statewide mandates, adding only the part of each law's ramp-up the 2023 to 2025 permits do not already show; other laws are their own lines. The law parts have not been checked against observed permits." : "Laws enacted before the last permit year are already in the permit history the path is fitted to; later laws are their own lines.") : `No state housing law for ${def.name} is in the statute register, so no law line is shown. The path is the state's permit trend through 2025 and carries the laws in force in those years only implicitly.`,
     data_panel: dataPanel(current, def, ledger, catalog, register, cc),
     ranges_note: `Thin-data mode widens ranges only through the model's existing mechanisms: borrowed eligible lots carry the observed errors of the national estimate (wider than a measured count), and ${zoningAssumed ? "assumed zoning (the share set to one) carries no error at all, so it adds no width; borrowed zoning, where used, carries the borrowing errors" : "borrowed zoning carries the borrowing errors"}. The current-law path's range comes from the same back-test errors in every state; data thinness does not widen it (that would be a model change, not made: the model is frozen).`,
   };

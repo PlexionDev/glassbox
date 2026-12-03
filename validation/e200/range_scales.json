@@ -1,0 +1,222 @@
+{
+ "experiment": "E-200",
+ "decision": "D-441",
+ "label": "in-sample: these rows set the scales; coverage after calibration describes the fit and is not an out-of-sample test",
+ "registration_sha256": "e1b24d47aea72cfbbabc9bcf9b4b719c2478ea2468dd8306b49b8a30f60609d4",
+ "mapping": "log1p: x' = (m + 1) exp(L log((x + 1) / (m + 1))) - 1, L_lo below the median, L_hi above",
+ "cells_rule": "state: level x window (h1_5, h2_6) x regime (above, normal). county: level x window x regime x group, group = small (as-of five-year total under 20 homes, size band 1), urban (county type urban, band 2 or more) or other. A cell with fewer than 60 rows (the D-327 regime floor) takes, in order, its pooled cell without the regime (county: level x window x group), then level x window (every row, rows with no regime included). A production state with no regime at the origin (Washington, North Carolina, Michigan, Montana) takes the cell without the regime. Production counties take their state's regime, county type (pipeline county type rule) and size band from the as-of five-year total.",
+ "production_window": {
+  "report_start_minus_last_data_year": {
+   "1": "h1_5",
+   "2": "h2_6"
+  }
+ },
+ "scales": {
+  "h1_5": {
+   "state": {
+    "above": {
+     "lo": 1.0,
+     "hi": 1.0,
+     "rows": 212,
+     "fitted_lo": 2.7956121367993467,
+     "fitted_hi": 1.0,
+     "set_to_1": [
+      "block-out check failed at this level and window",
+      "calm-period check failed for this cell"
+     ]
+    },
+    "all": {
+     "lo": 1.0,
+     "hi": 1.0,
+     "rows": 270,
+     "fitted_lo": 2.4979799965906837,
+     "fitted_hi": 1.0,
+     "set_to_1": [
+      "block-out check failed at this level and window",
+      "calm-period check failed for this cell"
+     ]
+    }
+   },
+   "county": {
+    "other|above": {
+     "lo": 1.074337315006489,
+     "hi": 1.0,
+     "rows": 12429
+    },
+    "other": {
+     "lo": 1.0519499976166542,
+     "hi": 1.0348184438934698,
+     "rows": 13698
+    },
+    "all": {
+     "lo": 1.1515189499583132,
+     "hi": 1.276396297702629,
+     "rows": 15893
+    },
+    "small|above": {
+     "lo": 2.2232231254028934,
+     "hi": 3.0,
+     "rows": 1617
+    },
+    "small": {
+     "lo": 2.2200095655041796,
+     "hi": 3.0,
+     "rows": 1750
+    },
+    "other|normal": {
+     "lo": 1.0,
+     "hi": 1.3085465865030417,
+     "rows": 1269
+    },
+    "urban|normal": {
+     "lo": 1.0,
+     "hi": 1.3650498854777793,
+     "rows": 78
+    },
+    "urban": {
+     "lo": 1.0869128181202785,
+     "hi": 1.1395933964534226,
+     "rows": 445
+    },
+    "urban|above": {
+     "lo": 1.1530336545881734,
+     "hi": 1.1339462334607946,
+     "rows": 367
+    },
+    "small|normal": {
+     "lo": 2.2480208991128796,
+     "hi": 3.0,
+     "rows": 133
+    }
+   }
+  },
+  "h2_6": {
+   "state": {
+    "above": {
+     "lo": 1.0,
+     "hi": 1.0,
+     "rows": 181,
+     "fitted_lo": 3.0,
+     "fitted_hi": 1.0,
+     "set_to_1": [
+      "block-out check failed at this level and window",
+      "calm-period check failed for this cell"
+     ]
+    },
+    "all": {
+     "lo": 1.0,
+     "hi": 1.0,
+     "rows": 225,
+     "fitted_lo": 3.0,
+     "fitted_hi": 1.0,
+     "set_to_1": [
+      "block-out check failed at this level and window",
+      "calm-period check failed for this cell"
+     ]
+    }
+   },
+   "county": {
+    "other|above": {
+     "lo": 1.3382445618821346,
+     "hi": 1.0,
+     "rows": 10485
+    },
+    "other": {
+     "lo": 1.327994285047729,
+     "hi": 1.0,
+     "rows": 11394
+    },
+    "all": {
+     "lo": 1.4054061470410486,
+     "hi": 1.2456792641101473,
+     "rows": 13246
+    },
+    "small|above": {
+     "lo": 2.0724733229851373,
+     "hi": 3.0,
+     "rows": 1358
+    },
+    "small": {
+     "lo": 2.0736688140939377,
+     "hi": 3.0,
+     "rows": 1481
+    },
+    "other|normal": {
+     "lo": 1.1707887871091398,
+     "hi": 1.288081171358036,
+     "rows": 909
+    },
+    "urban": {
+     "lo": 1.4990335460698536,
+     "hi": 1.1162308468037074,
+     "rows": 371
+    },
+    "urban|above": {
+     "lo": 1.5884616184374112,
+     "hi": 1.1842547185085601,
+     "rows": 319
+    },
+    "small|normal": {
+     "lo": 2.171866067697166,
+     "hi": 3.0,
+     "rows": 123
+    }
+   }
+  }
+ },
+ "state_regime_at_origin": {
+  "01": "above",
+  "02": "normal",
+  "04": "above",
+  "05": "above",
+  "06": "normal",
+  "08": "above",
+  "09": "normal",
+  "10": "above",
+  "11": "above",
+  "12": "above",
+  "13": "above",
+  "15": "normal",
+  "16": "above",
+  "17": "normal",
+  "18": "above",
+  "19": "above",
+  "20": "normal",
+  "21": "above",
+  "22": "normal",
+  "23": "above",
+  "24": "normal",
+  "25": "normal",
+  "26": null,
+  "27": "normal",
+  "28": "normal",
+  "29": "normal",
+  "30": null,
+  "31": "above",
+  "32": "normal",
+  "33": "normal",
+  "34": "above",
+  "35": "normal",
+  "36": "above",
+  "37": null,
+  "38": "normal",
+  "39": "normal",
+  "40": "above",
+  "41": "normal",
+  "42": "normal",
+  "44": "normal",
+  "45": "above",
+  "46": "above",
+  "47": "above",
+  "48": "above",
+  "49": "above",
+  "50": "normal",
+  "51": "normal",
+  "53": null,
+  "54": "above",
+  "55": "normal",
+  "56": "normal"
+ },
+ "regime_origin": 2025,
+ "regime_source": "validation/baseline_range_errors_d336.json state_regime_at_origin (pipeline/e188_pools.py state_regime)"
+}

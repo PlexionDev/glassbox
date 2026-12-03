@@ -1,0 +1,72 @@
+state: Pennsylvania
+state_fips: "42"
+as_of: "2026-11-26"
+screen:
+  window: "Every act year from 2015 to 2026 (the span of the 15-year fit window and the years since), Acts on General Legislation, palegis.us act lists"
+  title_screen: "Act names matching the pattern in bills/law_ledger.py PA_SCREEN (planning code, construction code, zoning, housing, dwelling, manufactured, impact fee, parking, subdivision, land bank, tax credit, Title 53 municipalities, fiscal, tax reform and administrative code omnibus acts, and others); each screened act's printed text was read and searched by hand for the model's levers"
+  result: "No act of the window changes the reach of ADUs, missing middle, transit-area density, parking minimums, development fees, lot sizes, approval clocks, single-stair buildings or housing on commercial land. Two acts create state housing tax credits (the model's housing tax credit lever is built but not adopted, limit 34). Pending bills (HB 2186, SB 1346, HB 2185, HB 2155) are scenarios, never ledger laws."
+access_reading: "palegis.us robots rules and Legal Notices read through the guard before any act list; every act list and text read through it; no refusal."
+laws:
+  - id: PA-ACT-2025-45-XVI-W.1
+    reach: "the state credit program (statewide)"
+    mandate: mandate
+    law: "Act 45 of 2025 (Fiscal Code omnibus amendments), Article XVI-W.1, Affordable Housing Tax Credit"
+    citation: "Act of Nov. 12, 2025, P.L. 156, No. 45, Article XVI-W.1 (72 P.S., Fiscal Code)"
+    session_law: "Act 2025-45"
+    status: enacted
+    enacted: "2025-11-12"
+    effective_date: "2025-11-12"
+    effective_basis: "Section 52(2): the remainder of the act, including Article XVI-W.1, takes effect immediately"
+    levers: [housing_tax_credit]
+    treatment: not_modelled
+    text: "2025-45"
+    excerpt_pages: [1, 20, 21, 22, 70]  # only the title page, the article and the effective-date section are committed
+    excerpt_total_pages: 70
+    reading: "Creates a state affordable housing tax credit program run by the Pennsylvania Housing Finance Agency for qualified low-income housing projects."
+    reason: "The model's housing tax credit line is built but not adopted (limit 34: the federal project data could not convert credits to homes), so the current-law path carries none of this credit. Likely bias: current law under for subsidized homes from 2026."
+    bias: under
+    quotes:
+      - {what: "the credit", quote: "This article establishes the affordable housing tax credit,"}
+      - {what: "effective date", quote: "(2) The remainder of this act shall take effect"}
+  - id: PA-ACT-2020-107-XIX-G
+    reach: "the state credit program (statewide)"
+    mandate: mandate
+    law: "Act 107 of 2020 (Tax Reform Code), Article XIX-G, Pennsylvania Housing Tax Credit"
+    citation: "Act of Nov. 3, 2020, P.L. 1074, No. 107, Article XIX-G (72 P.S., Tax Reform Code of 1971)"
+    session_law: "Act 2020-107"
+    status: enacted
+    enacted: "2020-11-03"
+    effective_date: "2020-11-03"
+    effective_basis: "Section 5: the act takes effect immediately"
+    levers: [housing_tax_credit]
+    treatment: not_modelled
+    text: "2020-107"
+    reading: "Creates the Pennsylvania Housing Tax Credit for low-income housing developments that receive the federal credit."
+    reason: "In force since 2020, so the 2023 to 2025 start years carry most of what it produces; any ramp-up left is not added because the housing tax credit line is not adopted (limit 34). Likely bias: current law under, small."
+    bias: under
+    quotes:
+      - {what: "the credit", quote: "This article establishes the Pennsylvania Housing Tax Credit."}
+      - {what: "effective date", quote: "Section 5. This act shall take effect immediately."}
+register_in_history:
+  - register_id: PA-MPC604-1968
+    reach: "every municipality that zones (statewide)"
+    mandate: mandate
+    law: "Manufactured and modular homes may not be excluded by a zoning ordinance (MPC section 604(4))"
+    effective_basis: "In force for decades (statute register, current text read 2026-10-17)"
+    levers: [manufactured_housing]
+    reading: "Zoning ordinances must provide for manufactured housing; the rule predates the permit history."
+    reason: "In force long before the start years, so the permit history carries it (and manufactured homes are outside the permit measure)."
+  - register_id: PA-HPTC-1971-XVIIH
+    reach: "the state credit program (statewide)"
+    mandate: mandate
+    law: "Pennsylvania historic preservation tax credit (Tax Reform Code Article XVII-H)"
+    effective_basis: "In force (statute register; the 20 million dollar limit applies to fiscal years after 2024-06-30)"
+    levers: [office_conversion]
+    reading: "A state credit for rehabilitating historic buildings, one of the office conversion lever's layers."
+    reason: "In force before the start years, so the permit history carries what it produced; the office conversion lever uses it as a layer only when that lever is run."
+benchmark_register:
+  adu: {status: none_in_screen, note: "No enacted statewide ADU law in the 2015 to 2026 screen; HB 2186 and SB 1346 are pending bills (scenarios)."}
+  missing_middle: {status: none_in_screen, note: "No enacted statewide rule; HB 2185 is pending."}
+  tod: {status: none_in_screen, note: "No enacted statewide transit-area density rule."}
+  parking: {status: none_in_screen, note: "No enacted statewide limit on parking minimums; HB 2155 is pending."}
+  fees: {status: none_in_screen, note: "No act of the 2015 to 2026 screen changes development fees; the planning code's 1990 limits on impact fees are older than the screen and in the permit history (the fee benchmark's Pennsylvania companion uses documented fees)."}

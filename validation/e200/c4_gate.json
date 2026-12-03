@@ -1,0 +1,679 @@
+{
+ "experiment": "E-200",
+ "decision": "D-441",
+ "change": "C4_within_county_spread",
+ "label": "California hide-one-county check of sigma, C4 on against off (the registered gate); tuning rows only, scored once",
+ "rule": "on stays only if mean |log error| per county-year is not higher than off's by more than 0.02 and not by more than 2 SE of the paired difference",
+ "county_years": 66,
+ "counties": 34,
+ "mean_abs_log_error_off": 0.6549,
+ "mean_abs_log_error_on": 0.6786,
+ "paired_difference": 0.0236,
+ "paired_se": 0.0252,
+ "worse": true,
+ "pass": false,
+ "r_listed_for": 66,
+ "s_bar": 0.3032,
+ "rows": [
+  {
+   "county": "Alameda",
+   "year": 2022,
+   "r": 0.9649,
+   "actual": 1002,
+   "estimated_off": 3090.64,
+   "estimated_on": 3120.4,
+   "log_error_off": -1.126,
+   "log_error_on": -1.1356
+  },
+  {
+   "county": "Alameda",
+   "year": 2023,
+   "r": 0.9649,
+   "actual": 856,
+   "estimated_off": 2624.48,
+   "estimated_on": 2670.26,
+   "log_error_off": -1.12,
+   "log_error_on": -1.1373
+  },
+  {
+   "county": "Amador",
+   "year": 2022,
+   "r": 0.5688,
+   "actual": 7,
+   "estimated_off": 17.99,
+   "estimated_on": 17.29,
+   "log_error_off": -0.9023,
+   "log_error_on": -0.864
+  },
+  {
+   "county": "Amador",
+   "year": 2023,
+   "r": 0.5688,
+   "actual": 10,
+   "estimated_off": 13.96,
+   "estimated_on": 11.15,
+   "log_error_off": -0.3203,
+   "log_error_on": -0.1041
+  },
+  {
+   "county": "Butte",
+   "year": 2022,
+   "r": 0.8458,
+   "actual": 81,
+   "estimated_off": 99.71,
+   "estimated_on": 96.25,
+   "log_error_off": -0.2066,
+   "log_error_on": -0.1715
+  },
+  {
+   "county": "Butte",
+   "year": 2023,
+   "r": 0.8458,
+   "actual": 58,
+   "estimated_off": 82.08,
+   "estimated_on": 78.25,
+   "log_error_off": -0.3447,
+   "log_error_on": -0.2972
+  },
+  {
+   "county": "Calaveras",
+   "year": 2022,
+   "r": 0.5988,
+   "actual": 13,
+   "estimated_off": 19.13,
+   "estimated_on": 14.56,
+   "log_error_off": -0.3742,
+   "log_error_on": -0.1094
+  },
+  {
+   "county": "Calaveras",
+   "year": 2023,
+   "r": 0.5988,
+   "actual": 9,
+   "estimated_off": 13.96,
+   "estimated_on": 8.34,
+   "log_error_off": -0.4203,
+   "log_error_on": 0.0724
+  },
+  {
+   "county": "Colusa",
+   "year": 2022,
+   "r": 0.5,
+   "actual": 2,
+   "estimated_off": 2.94,
+   "estimated_on": 1.16,
+   "log_error_off": -0.3185,
+   "log_error_on": 0.4077
+  },
+  {
+   "county": "Colusa",
+   "year": 2023,
+   "r": 0.5,
+   "actual": 2,
+   "estimated_off": 2.01,
+   "estimated_on": 0.45,
+   "log_error_off": -0.0052,
+   "log_error_on": 0.965
+  },
+  {
+   "county": "Contra Costa",
+   "year": 2022,
+   "r": 1.1577,
+   "actual": 467,
+   "estimated_off": 1799.32,
+   "estimated_on": 1718.68,
+   "log_error_off": -1.348,
+   "log_error_on": -1.3022
+  },
+  {
+   "county": "Contra Costa",
+   "year": 2023,
+   "r": 1.1577,
+   "actual": 572,
+   "estimated_off": 1539.48,
+   "estimated_on": 1507.71,
+   "log_error_off": -0.9895,
+   "log_error_on": -0.9687
+  },
+  {
+   "county": "Del Norte",
+   "year": 2022,
+   "r": 0.5778,
+   "actual": 11,
+   "estimated_off": 2.7,
+   "estimated_on": 1.65,
+   "log_error_off": 1.2777,
+   "log_error_on": 1.6761
+  },
+  {
+   "county": "Del Norte",
+   "year": 2023,
+   "r": 0.5778,
+   "actual": 16,
+   "estimated_off": 1.89,
+   "estimated_on": 0.82,
+   "log_error_off": 1.9304,
+   "log_error_on": 2.5292
+  },
+  {
+   "county": "El Dorado",
+   "year": 2022,
+   "r": 0.9347,
+   "actual": 71,
+   "estimated_off": 79.53,
+   "estimated_on": 87.37,
+   "log_error_off": -0.1127,
+   "log_error_on": -0.2062
+  },
+  {
+   "county": "El Dorado",
+   "year": 2023,
+   "r": 0.9347,
+   "actual": 92,
+   "estimated_off": 55.58,
+   "estimated_on": 62.51,
+   "log_error_off": 0.5005,
+   "log_error_on": 0.384
+  },
+  {
+   "county": "Humboldt",
+   "year": 2022,
+   "r": 0.679,
+   "actual": 63,
+   "estimated_off": 58.79,
+   "estimated_on": 64.94,
+   "log_error_off": 0.0685,
+   "log_error_on": -0.0301
+  },
+  {
+   "county": "Humboldt",
+   "year": 2023,
+   "r": 0.679,
+   "actual": 84,
+   "estimated_off": 48.47,
+   "estimated_on": 50.53,
+   "log_error_off": 0.5456,
+   "log_error_on": 0.5043
+  },
+  {
+   "county": "Kings",
+   "year": 2022,
+   "r": 0.7981,
+   "actual": 9,
+   "estimated_off": 21.11,
+   "estimated_on": 18.05,
+   "log_error_off": -0.8218,
+   "log_error_on": -0.6691
+  },
+  {
+   "county": "Kings",
+   "year": 2023,
+   "r": 0.7981,
+   "actual": 5,
+   "estimated_off": 15.41,
+   "estimated_on": 12.38,
+   "log_error_off": -1.062,
+   "log_error_on": -0.8506
+  },
+  {
+   "county": "Lassen",
+   "year": 2023,
+   "r": 0.7125,
+   "actual": 3,
+   "estimated_off": 1.61,
+   "estimated_on": 1.11,
+   "log_error_off": 0.505,
+   "log_error_on": 0.7785
+  },
+  {
+   "county": "Los Angeles",
+   "year": 2022,
+   "r": 1.104,
+   "actual": 11934,
+   "estimated_off": 5186.43,
+   "estimated_on": 5155.15,
+   "log_error_off": 0.8333,
+   "log_error_on": 0.8393
+  },
+  {
+   "county": "Los Angeles",
+   "year": 2023,
+   "r": 1.104,
+   "actual": 12248,
+   "estimated_off": 4779.35,
+   "estimated_on": 4791.45,
+   "log_error_off": 0.941,
+   "log_error_on": 0.9385
+  },
+  {
+   "county": "Mariposa",
+   "year": 2022,
+   "r": 0.6287,
+   "actual": 9,
+   "estimated_off": 10.2,
+   "estimated_on": 11.77,
+   "log_error_off": -0.1192,
+   "log_error_on": -0.2562
+  },
+  {
+   "county": "Mariposa",
+   "year": 2023,
+   "r": 0.6287,
+   "actual": 4,
+   "estimated_off": 8.78,
+   "estimated_on": 9.8,
+   "log_error_off": -0.7237,
+   "log_error_on": -0.8277
+  },
+  {
+   "county": "Mono",
+   "year": 2022,
+   "r": 0.9777,
+   "actual": 5,
+   "estimated_off": 11.64,
+   "estimated_on": 12.21,
+   "log_error_off": -0.7921,
+   "log_error_on": -0.8376
+  },
+  {
+   "county": "Mono",
+   "year": 2023,
+   "r": 0.9777,
+   "actual": 3,
+   "estimated_off": 8.94,
+   "estimated_on": 9.64,
+   "log_error_off": -0.9924,
+   "log_error_on": -1.0641
+  },
+  {
+   "county": "Napa",
+   "year": 2022,
+   "r": 0.9227,
+   "actual": 85,
+   "estimated_off": 119.54,
+   "estimated_on": 123.02,
+   "log_error_off": -0.3393,
+   "log_error_on": -0.3679
+  },
+  {
+   "county": "Napa",
+   "year": 2023,
+   "r": 0.9227,
+   "actual": 103,
+   "estimated_off": 90.03,
+   "estimated_on": 93.3,
+   "log_error_off": 0.1339,
+   "log_error_on": 0.0984
+  },
+  {
+   "county": "Nevada",
+   "year": 2022,
+   "r": 0.9678,
+   "actual": 38,
+   "estimated_off": 38.43,
+   "estimated_on": 43.48,
+   "log_error_off": -0.011,
+   "log_error_on": -0.1331
+  },
+  {
+   "county": "Nevada",
+   "year": 2023,
+   "r": 0.9678,
+   "actual": 55,
+   "estimated_off": 26.42,
+   "estimated_on": 31.22,
+   "log_error_off": 0.7234,
+   "log_error_on": 0.5596
+  },
+  {
+   "county": "Placer",
+   "year": 2022,
+   "r": 0.8519,
+   "actual": 167,
+   "estimated_off": 448.91,
+   "estimated_on": 460.94,
+   "log_error_off": -0.987,
+   "log_error_on": -1.0134
+  },
+  {
+   "county": "Placer",
+   "year": 2023,
+   "r": 0.8519,
+   "actual": 163,
+   "estimated_off": 362.49,
+   "estimated_on": 368.29,
+   "log_error_off": -0.7976,
+   "log_error_on": -0.8134
+  },
+  {
+   "county": "Plumas",
+   "year": 2022,
+   "r": 0.8414,
+   "actual": 4,
+   "estimated_off": 14.44,
+   "estimated_on": 15.28,
+   "log_error_off": -1.2003,
+   "log_error_on": -1.255
+  },
+  {
+   "county": "Plumas",
+   "year": 2023,
+   "r": 0.8414,
+   "actual": 2,
+   "estimated_off": 12.15,
+   "estimated_on": 12.72,
+   "log_error_off": -1.6212,
+   "log_error_on": -1.6656
+  },
+  {
+   "county": "Riverside",
+   "year": 2022,
+   "r": 1.1552,
+   "actual": 601,
+   "estimated_off": 1747.62,
+   "estimated_on": 1731.24,
+   "log_error_off": -1.0669,
+   "log_error_on": -1.0575
+  },
+  {
+   "county": "Riverside",
+   "year": 2023,
+   "r": 1.1552,
+   "actual": 988,
+   "estimated_off": 1434.97,
+   "estimated_on": 1480.24,
+   "log_error_off": -0.3731,
+   "log_error_on": -0.4041
+  },
+  {
+   "county": "Sacramento",
+   "year": 2022,
+   "r": 0.8683,
+   "actual": 452,
+   "estimated_off": 887.48,
+   "estimated_on": 908.63,
+   "log_error_off": -0.6742,
+   "log_error_on": -0.6977
+  },
+  {
+   "county": "Sacramento",
+   "year": 2023,
+   "r": 0.8683,
+   "actual": 479,
+   "estimated_off": 719.66,
+   "estimated_on": 731.33,
+   "log_error_off": -0.4067,
+   "log_error_on": -0.4228
+  },
+  {
+   "county": "San Benito",
+   "year": 2022,
+   "r": 0.7237,
+   "actual": 45,
+   "estimated_off": 55.25,
+   "estimated_on": 58.3,
+   "log_error_off": -0.2031,
+   "log_error_on": -0.2564
+  },
+  {
+   "county": "San Benito",
+   "year": 2023,
+   "r": 0.7237,
+   "actual": 35,
+   "estimated_off": 44.71,
+   "estimated_on": 44.9,
+   "log_error_off": -0.2419,
+   "log_error_on": -0.2459
+  },
+  {
+   "county": "San Diego",
+   "year": 2022,
+   "r": 1.0648,
+   "actual": 2038,
+   "estimated_off": 3619.19,
+   "estimated_on": 3538.99,
+   "log_error_off": -0.5742,
+   "log_error_on": -0.5518
+  },
+  {
+   "county": "San Diego",
+   "year": 2023,
+   "r": 1.0648,
+   "actual": 3374,
+   "estimated_off": 3088.57,
+   "estimated_on": 3077.12,
+   "log_error_off": 0.0884,
+   "log_error_on": 0.0921
+  },
+  {
+   "county": "San Francisco",
+   "year": 2022,
+   "r": 0.9966,
+   "actual": 342,
+   "estimated_off": 342.08,
+   "estimated_on": 387.15,
+   "log_error_off": -0.0002,
+   "log_error_on": -0.1238
+  },
+  {
+   "county": "San Francisco",
+   "year": 2023,
+   "r": 0.9966,
+   "actual": 290,
+   "estimated_off": 232.48,
+   "estimated_on": 282.25,
+   "log_error_off": 0.2206,
+   "log_error_on": 0.027
+  },
+  {
+   "county": "San Joaquin",
+   "year": 2022,
+   "r": 1.0471,
+   "actual": 248,
+   "estimated_off": 294.75,
+   "estimated_on": 316.91,
+   "log_error_off": -0.1724,
+   "log_error_on": -0.2448
+  },
+  {
+   "county": "San Joaquin",
+   "year": 2023,
+   "r": 1.0471,
+   "actual": 160,
+   "estimated_off": 226.29,
+   "estimated_on": 254.95,
+   "log_error_off": -0.3457,
+   "log_error_on": -0.4647
+  },
+  {
+   "county": "San Mateo",
+   "year": 2022,
+   "r": 0.8487,
+   "actual": 731,
+   "estimated_off": 576.11,
+   "estimated_on": 525.06,
+   "log_error_off": 0.2379,
+   "log_error_on": 0.3306
+  },
+  {
+   "county": "San Mateo",
+   "year": 2023,
+   "r": 0.8487,
+   "actual": 671,
+   "estimated_off": 329.62,
+   "estimated_on": 275.46,
+   "log_error_off": 0.71,
+   "log_error_on": 0.8893
+  },
+  {
+   "county": "Santa Barbara",
+   "year": 2022,
+   "r": 1.2826,
+   "actual": 791,
+   "estimated_off": 320.41,
+   "estimated_on": 327.26,
+   "log_error_off": 0.9028,
+   "log_error_on": 0.8817
+  },
+  {
+   "county": "Santa Barbara",
+   "year": 2023,
+   "r": 1.2826,
+   "actual": 770,
+   "estimated_off": 251.89,
+   "estimated_on": 279.19,
+   "log_error_off": 1.1161,
+   "log_error_on": 1.0133
+  },
+  {
+   "county": "Shasta",
+   "year": 2022,
+   "r": 0.833,
+   "actual": 36,
+   "estimated_off": 26.05,
+   "estimated_on": 25.37,
+   "log_error_off": 0.3183,
+   "log_error_on": 0.3443
+  },
+  {
+   "county": "Shasta",
+   "year": 2023,
+   "r": 0.833,
+   "actual": 39,
+   "estimated_off": 18.67,
+   "estimated_on": 17.54,
+   "log_error_off": 0.7231,
+   "log_error_on": 0.7837
+  },
+  {
+   "county": "Sonoma",
+   "year": 2022,
+   "r": 0.9277,
+   "actual": 322,
+   "estimated_off": 712.34,
+   "estimated_on": 724.97,
+   "log_error_off": -0.7932,
+   "log_error_on": -0.8107
+  },
+  {
+   "county": "Sonoma",
+   "year": 2023,
+   "r": 0.9277,
+   "actual": 328,
+   "estimated_off": 605.57,
+   "estimated_on": 618.21,
+   "log_error_off": -0.6125,
+   "log_error_on": -0.6331
+  },
+  {
+   "county": "Sutter",
+   "year": 2022,
+   "r": 0.6637,
+   "actual": 5,
+   "estimated_off": 12.15,
+   "estimated_on": 8.02,
+   "log_error_off": -0.8333,
+   "log_error_on": -0.4376
+  },
+  {
+   "county": "Sutter",
+   "year": 2023,
+   "r": 0.6637,
+   "actual": 13,
+   "estimated_off": 8.31,
+   "estimated_on": 4.33,
+   "log_error_off": 0.4262,
+   "log_error_on": 1.0281
+  },
+  {
+   "county": "Tehama",
+   "year": 2022,
+   "r": 0.5849,
+   "actual": 6,
+   "estimated_off": 17.33,
+   "estimated_on": 18.77,
+   "log_error_off": -1.0092,
+   "log_error_on": -1.0867
+  },
+  {
+   "county": "Tehama",
+   "year": 2023,
+   "r": 0.5849,
+   "actual": 6,
+   "estimated_off": 14.07,
+   "estimated_on": 13.66,
+   "log_error_off": -0.8072,
+   "log_error_on": -0.7787
+  },
+  {
+   "county": "Trinity",
+   "year": 2022,
+   "r": 0.5923,
+   "actual": 7,
+   "estimated_off": 6.14,
+   "estimated_on": 7.06,
+   "log_error_off": 0.1224,
+   "log_error_on": -0.0078
+  },
+  {
+   "county": "Tulare",
+   "year": 2022,
+   "r": 0.8178,
+   "actual": 57,
+   "estimated_off": 97.1,
+   "estimated_on": 96.62,
+   "log_error_off": -0.529,
+   "log_error_on": -0.5241
+  },
+  {
+   "county": "Tulare",
+   "year": 2023,
+   "r": 0.8178,
+   "actual": 78,
+   "estimated_off": 74.76,
+   "estimated_on": 71.99,
+   "log_error_off": 0.0421,
+   "log_error_on": 0.0796
+  },
+  {
+   "county": "Tuolumne",
+   "year": 2022,
+   "r": 0.5853,
+   "actual": 2,
+   "estimated_off": 23.66,
+   "estimated_on": 20.54,
+   "log_error_off": -2.2685,
+   "log_error_on": -2.1302
+  },
+  {
+   "county": "Tuolumne",
+   "year": 2023,
+   "r": 0.5853,
+   "actual": 3,
+   "estimated_off": 17.91,
+   "estimated_on": 12.6,
+   "log_error_off": -1.6601,
+   "log_error_on": -1.32
+  },
+  {
+   "county": "Yolo",
+   "year": 2022,
+   "r": 1.1407,
+   "actual": 56,
+   "estimated_off": 120.15,
+   "estimated_on": 120.03,
+   "log_error_off": -0.7587,
+   "log_error_on": -0.7577
+  },
+  {
+   "county": "Yolo",
+   "year": 2023,
+   "r": 1.1407,
+   "actual": 59,
+   "estimated_off": 94.91,
+   "estimated_on": 100.33,
+   "log_error_off": -0.4722,
+   "log_error_on": -0.5275
+  }
+ ]
+}

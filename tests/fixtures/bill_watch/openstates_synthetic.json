@@ -1,0 +1,25 @@
+{
+ "about": "SYNTHETIC test records in the shape of Open States API v3 (v3.openstates.org/openapi.json, read 2026-11-26). Written for the tests; not real bills.",
+ "jurisdiction": {"id": "ocd-jurisdiction/country:us/state:pa/government", "name": "Pennsylvania",
+  "legislative_sessions": [{"identifier": "2023-2024", "start_date": "2023-01-03"}, {"identifier": "2025-2026", "start_date": "2025-01-07"}]},
+ "pages": [
+  {"results": [
+   {"id": "ocd-bill/test-1", "session": "2025-2026", "identifier": "HB 9001", "title": "Test bill allowing accessory dwelling units by right", "classification": ["bill"],
+    "from_organization": {"classification": "lower"}, "subject": [], "latest_action_date": "2026-11-20T00:00:00+00:00", "latest_action_description": "Referred to HOUSING",
+    "updated_at": "2026-11-20", "openstates_url": "https://openstates.org/pa/bills/2025-2026/HB9001/",
+    "sponsorships": [{"name": "Test Sponsor", "primary": true}, {"name": "Other", "primary": false}],
+    "actions": [{"date": "2026-11-20", "description": "Referred to HOUSING", "classification": ["referral-committee"], "order": 1}],
+    "sources": [{"url": "https://www.palegis.us/legislation/bills/2025/hb9001"}],
+    "versions": [{"links": [{"url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB9001/PN9999"}]}]},
+   {"id": "ocd-bill/test-2", "session": "2025-2026", "identifier": "HR 5", "title": "Test resolution on housing", "classification": ["resolution"],
+    "from_organization": {"classification": "lower"}, "latest_action_date": "2026-01-01", "latest_action_description": "Adopted"}
+  ], "pagination": {"page": 1, "max_page": 2, "per_page": 20, "total_items": 3}},
+  {"results": [
+   {"id": "ocd-bill/test-3", "session": "2025-2026", "identifier": "SB 9002", "title": "Test bill on zoning for duplexes", "classification": ["bill"],
+    "from_organization": {"classification": "upper"}, "latest_action_date": "2026-06-01", "latest_action_description": "Approved by the Governor",
+    "sponsorships": [{"name": "Senate Sponsor", "primary": true}],
+    "actions": [{"date": "2026-06-01", "description": "Approved by the Governor", "classification": ["executive-signature"], "order": 4}],
+    "sources": [{"url": "https://www.palegis.us/legislation/bills/2025/sb9002"}], "versions": []}
+  ], "pagination": {"page": 2, "max_page": 2, "per_page": 20, "total_items": 3}}
+ ]
+}

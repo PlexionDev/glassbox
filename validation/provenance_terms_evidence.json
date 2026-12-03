@@ -1,0 +1,367 @@
+{
+ "decision": "D-444",
+ "what": "Terms reads for the statute register's hosts (D-444).",
+ "reads": [
+  {
+   "host": "archive.legmt.gov",
+   "url": "https://archive.legmt.gov/",
+   "read_at": "2026-11-27T06:15:36+00:00",
+   "verdict": "error",
+   "why": "AccessRefused: https://www.legmt.gov/: host www.legmt.gov has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)"
+  },
+  {
+   "host": "bills.nhliberty.org",
+   "url": "https://bills.nhliberty.org/",
+   "read_at": "2026-11-27T06:15:38+00:00",
+   "verdict": "read",
+   "bytes": 2810,
+   "sha256": "09305b74a585b124a9006c431cf37c6a5b75f97a4cf337fc470b1ee7de56c3fa",
+   "text_sha256": "e61059f2441e98f86a55ae3f2136cc917c2c4acfba4793bfcd247e0d20129232"
+  },
+  {
+   "host": "data-usdot.opendata.arcgis.com",
+   "url": "https://data-usdot.opendata.arcgis.com/",
+   "read_at": "2026-11-27T15:46:22+00:00",
+   "verdict": "read",
+   "bytes": 51228,
+   "sha256": "60f9ca5d926d38f306a9489fc2af597e7287b73752e43d104969445a39d5aefd",
+   "text_sha256": "cd9617546d2193f3b3d4ebfa27b2cb19aa9173453a7557fef2629f0732f8e385"
+  },
+  {
+   "host": "data-usdot.opendata.arcgis.com",
+   "url": "https://data-usdot.opendata.arcgis.com/api/search/v1/collections/all/items?q=National%20Transit%20Map%20Stops&limit=5",
+   "read_at": "2026-11-27T15:53:46+00:00",
+   "verdict": "read",
+   "bytes": 21893,
+   "sha256": "8bdbcf2c0cfdb9f6e3aa71c486fc455665be2e98aabe29067a40ec50202afe02",
+   "text_sha256": "8bdbcf2c0cfdb9f6e3aa71c486fc455665be2e98aabe29067a40ec50202afe02"
+  },
+  {
+   "host": "dced.pa.gov",
+   "url": "https://dced.pa.gov/",
+   "read_at": "2026-11-27T06:15:40+00:00",
+   "verdict": "read",
+   "bytes": 204752,
+   "sha256": "066eb8e481cc7702d5539b4e99731219ffab80ca806beda6598cb66c821aa341",
+   "text_sha256": "f79baea5dcf1e8c0fee1dcc2d94aef2706d93396170284b8077e53e44124ca3a"
+  },
+  {
+   "host": "dced.pa.gov",
+   "url": "https://dced.pa.gov/privacy-policy/",
+   "read_at": "2026-11-27T06:17:08+00:00",
+   "verdict": "read",
+   "bytes": 162844,
+   "sha256": "d7bf8a1aa3df84b02eee6f622a81406196b0c9e1c1d59355cbb071e4313a944c",
+   "text_sha256": "4ca4dcc27b77615e343caea65312a3975e1bb1d8d5235a8ce5909670ed156338"
+  },
+  {
+   "host": "dced.pa.gov",
+   "url": "https://www.pa.gov/privacy-policy/",
+   "read_at": "2026-11-27T06:17:09+00:00",
+   "verdict": "read",
+   "bytes": 101372,
+   "sha256": "b05247ef647e5c0ef799e803de25a7eaa743d1e04a02e5e17ccbeb0c06d2dd3f",
+   "text_sha256": "8015163b3c78fcdaf6fc23793cd6bd0bb675792012c697be5489b039b311fc9b"
+  },
+  {
+   "host": "downloads.leginfo.legislature.ca.gov",
+   "url": "https://downloads.leginfo.legislature.ca.gov/",
+   "read_at": "2026-11-27T06:15:42+00:00",
+   "verdict": "read",
+   "bytes": 8519,
+   "sha256": "25fd6108fe4160afe08242380902fdfc8852e1af16418da053a1f1e6ddd0fc0e",
+   "text_sha256": "9c1ba87adf6dcc48340857a78e703b35184d65f90dddc241a280c4ca1d06b550"
+  },
+  {
+   "host": "fred.stlouisfed.org",
+   "url": "https://fred.stlouisfed.org/",
+   "read_at": "2026-11-27T15:46:23+00:00",
+   "verdict": "read",
+   "bytes": 59273,
+   "sha256": "d9c336afa9dd328ac267c719e9e493825fc397c8fff74750d30734bee946b7fa",
+   "text_sha256": "b3d948ba9a334202fe9101226ed6d9064680ebc27b7529d21f1f48a289238770"
+  },
+  {
+   "host": "fred.stlouisfed.org",
+   "url": "https://fred.stlouisfed.org/legal/",
+   "read_at": "2026-11-27T15:47:06+00:00",
+   "verdict": "read",
+   "bytes": 132201,
+   "sha256": "b5460261568821d48e774196a90c4eec674a44dace8c9b70594f5e9f1745d2ce",
+   "text_sha256": "12a3d05848c62c9290a7846934666a8a0c3c7eaa6a8cae42181e721886143889"
+  },
+  {
+   "host": "geo.dot.gov",
+   "url": "https://geo.dot.gov/",
+   "read_at": "2026-11-27T22:36:22+00:00",
+   "verdict": "read",
+   "bytes": 703,
+   "sha256": "557b5e9015b4963a130c7039e077b3ec0306d401b6ee13d631721d5d969d2917",
+   "text_sha256": "02c1791148fddc196125db29cdd39f9ad78dba1e8ed5998560da96c4767eb1d6"
+  },
+  {
+   "host": "geo.dot.gov",
+   "url": "https://www.transportation.gov/disclaimer",
+   "read_at": "2026-11-27T22:38:25+00:00",
+   "verdict": "refused",
+   "why": "https://www.transportation.gov/robots.txt: robots unreadable (HTTP 403)"
+  },
+  {
+   "host": "geo.dot.gov",
+   "url": "https://www.transportation.gov/web-policies",
+   "read_at": "2026-11-27T22:38:25+00:00",
+   "verdict": "refused",
+   "why": "https://www.transportation.gov/robots.txt: robots unreadable (HTTP 403)"
+  },
+  {
+   "host": "geo.dot.gov",
+   "url": "https://www.usa.gov/government-copyright",
+   "read_at": "2026-11-27T22:38:38+00:00",
+   "verdict": "read",
+   "bytes": 40560,
+   "sha256": "403641f7256f0a9b93e6818b8e189a294d1518a50b5b29e32dbeb024be002c5a",
+   "text_sha256": "74316602f67e4a1e97a66bb15fcad7ddaeda693cfe3de3eff4ddcdf30cfd7903"
+  },
+  {
+   "host": "geo.dot.gov",
+   "url": "https://www.usa.gov/government-works",
+   "read_at": "2026-11-27T22:38:31+00:00",
+   "verdict": "read",
+   "bytes": 521,
+   "sha256": "b5128fd8bd0fbcb642b2cc21647a3352bfeea66030abe6221084b41db2cc1c71",
+   "text_sha256": "d305612cc311b08d508739039fd6b6b4a1bc77014aea38c3cca78090146e6e6a"
+  },
+  {
+   "host": "gov.georgia.gov",
+   "url": "https://georgia.gov/privacysecurity",
+   "read_at": "2026-11-27T06:17:11+00:00",
+   "verdict": "read",
+   "bytes": 74597,
+   "sha256": "c28dd6fe9d6fe76240e55f2c182dcecc99b3f360e000acabef5256f7058899ad",
+   "text_sha256": "253a9f57702872ca57171d1316877349200fba9ab38d510d37276913fe8cad54"
+  },
+  {
+   "host": "gov.georgia.gov",
+   "url": "https://gov.georgia.gov/",
+   "read_at": "2026-11-27T06:15:43+00:00",
+   "verdict": "read",
+   "bytes": 103365,
+   "sha256": "a6216bfe6ffd9e76d689d07464fbe5b757b78aa8d53e686d49dede4f4a758e4b",
+   "text_sha256": "4f82c5e7eb41314711a208114a460acefabea029463e934ee413ce72500a49b3"
+  },
+  {
+   "host": "kslegislature.gov",
+   "url": "https://kslegislature.gov/",
+   "read_at": "2026-11-27T06:15:45+00:00",
+   "verdict": "read",
+   "bytes": 51760,
+   "sha256": "cb256bc71b55c2d954984d14e03a3f03f0b01695f0ccda2bba01c7f940e280eb",
+   "text_sha256": "9b8f2328521d451f28175c2e3ae6cd595ee1a2ecb3a428138fe79930258f57f7"
+  },
+  {
+   "host": "le.utah.gov",
+   "url": "https://le.utah.gov/",
+   "read_at": "2026-11-27T06:16:18+00:00",
+   "verdict": "read",
+   "bytes": 58614,
+   "sha256": "60b0a7ac7ba6d7a72a0c3df0f65c32b5f029f7f37bd016d28010b5def0550d92",
+   "text_sha256": "25037de7f960ea1d8103507b876ca878118ae881d6f2e44fe779c9f3c17c1c5a"
+  },
+  {
+   "host": "le.utah.gov",
+   "url": "https://le.utah.gov/documents/disclaimer.htm",
+   "read_at": "2026-11-27T06:16:43+00:00",
+   "verdict": "read",
+   "bytes": 38251,
+   "sha256": "c24951b71999e43254946f43aa3e61fdb43a06248a572056967d3f6d27752717",
+   "text_sha256": "65f66b2e476ed679e855e01db0a74f48dccfb1d443a9bdee4f2ac673868a8e3a"
+  },
+  {
+   "host": "legacylis.virginia.gov",
+   "url": "https://legacylis.virginia.gov/",
+   "read_at": "2026-11-27T06:18:51+00:00",
+   "verdict": "read",
+   "bytes": 8828,
+   "sha256": "35a60f6f1a6d78881dffba64fa972d489a7ea68c78986f1f636b56eeca1d05e2",
+   "text_sha256": "1a29e9e5d6fedc311194964efe9c048cc364a8e4112e1efd2a01f1a541db1095"
+  },
+  {
+   "host": "legacylis.virginia.gov",
+   "url": "https://legacylis.virginia.gov/cgi-bin/legp604.exe?000+cod+15.2-2290",
+   "read_at": "2026-11-27T06:19:10+00:00",
+   "verdict": "read",
+   "bytes": 782,
+   "sha256": "5e0cb65a11acba7f36d93a2f5029aaf126dbdb966e2cb63b855954078a6c9e23",
+   "text_sha256": "d7d862e8fc140313d0808e7465bd016d00e718077e2263b1ae82ccd0176f46fb"
+  },
+  {
+   "host": "legacylis.virginia.gov",
+   "url": "https://legacylis.virginia.gov/cgi-bin/legp604.exe?261+sum+HB655",
+   "read_at": "2026-11-27T06:19:00+00:00",
+   "verdict": "read",
+   "bytes": 883,
+   "sha256": "968e65b4d785e457fa9643dff2c85b45050aff85f3a451a7b9a8f3a0ef1ad460",
+   "text_sha256": "5540f683d58a1812de633381827b3a657d2db84339f3f2a962fbb1e36398b717"
+  },
+  {
+   "host": "legacylis.virginia.gov",
+   "url": "https://legacylis.virginia.gov/cgi-bin/legp604.exe?261+sum+HB655S1",
+   "read_at": "2026-11-27T06:19:11+00:00",
+   "verdict": "read",
+   "bytes": 883,
+   "sha256": "968e65b4d785e457fa9643dff2c85b45050aff85f3a451a7b9a8f3a0ef1ad460",
+   "text_sha256": "5540f683d58a1812de633381827b3a657d2db84339f3f2a962fbb1e36398b717"
+  },
+  {
+   "host": "legacylis.virginia.gov",
+   "url": "https://legacylis.virginia.gov/priv.htm",
+   "read_at": "2026-11-27T06:18:59+00:00",
+   "verdict": "read",
+   "bytes": 15408,
+   "sha256": "95891fa782b5d8976c368748d7b81d18805dd0fd46de1a7ee3974675cf051433",
+   "text_sha256": "dcdeeae4016688da20f965ebee744fc9424c7dce6d151b77f8f8120ccbef6fa8"
+  },
+  {
+   "host": "lis.virginia.gov",
+   "url": "https://lis.virginia.gov/",
+   "read_at": "2026-11-27T06:18:52+00:00",
+   "verdict": "refused",
+   "why": "https://lis.virginia.gov/robots.txt: robots unreadable (an HTML page)"
+  },
+  {
+   "host": "msc.fema.gov",
+   "url": "https://msc.fema.gov/",
+   "read_at": "2026-11-27T15:46:20+00:00",
+   "verdict": "read",
+   "bytes": 36662,
+   "sha256": "afcb262f2bd86ca2b81c4e2b5f8636117c42d52a0ac035a3e3dc76af6c0d1295",
+   "text_sha256": "d5faa0d3b8d6b65a3271031bfdd51ebfbd5b5bd23c2c2c5980db0bc8609d1d77"
+  },
+  {
+   "host": "www.boe.ca.gov",
+   "url": "https://www.boe.ca.gov/",
+   "read_at": "2026-11-27T06:16:20+00:00",
+   "verdict": "read",
+   "bytes": 37491,
+   "sha256": "af57fe8c7ab7dfe9947bdc9863a73a4449394ce182f0656601cea8cfaf80e431",
+   "text_sha256": "b374e7fb50b57c2e776077470a6fda5a4f819ae96aac491f25e0d49361c70669"
+  },
+  {
+   "host": "www.boe.ca.gov",
+   "url": "https://www.boe.ca.gov/info/conditofuse.htm",
+   "read_at": "2026-11-27T06:16:53+00:00",
+   "verdict": "read",
+   "bytes": 46407,
+   "sha256": "1dcadb821781e4b11d310fa0c59bd123241968afc0571bcdb12bcb8486dea2da",
+   "text_sha256": "b71f1efb53f98f3c65fe7088b390be75c85125e485d66e8ea5ac53875d4bed75"
+  },
+  {
+   "host": "www.boe.ca.gov",
+   "url": "https://www.boe.ca.gov/info/disclaimer.htm",
+   "read_at": "2026-11-27T06:16:59+00:00",
+   "verdict": "read",
+   "bytes": 29923,
+   "sha256": "47cab1e0f887d97d050d80557d11086f400bff20d2329def02830a35ec6e00de",
+   "text_sha256": "60c23c29a415ae1685331f694880b58780a3719ae0aae0221a6820054898e68a"
+  },
+  {
+   "host": "www.flsenate.gov",
+   "url": "https://www.flsenate.gov/",
+   "read_at": "2026-11-27T06:16:23+00:00",
+   "verdict": "read",
+   "bytes": 51348,
+   "sha256": "95bba901cf10b5bcdb4cf896d387e426babad02c6427c00bfb51a87c3f2f2cbd",
+   "text_sha256": "58a922c5e9361c4f395bb5263b4e872ae0090c686ac064823a568eef0516d447"
+  },
+  {
+   "host": "www.flsenate.gov",
+   "url": "https://www.flsenate.gov/About/Privacy",
+   "read_at": "2026-11-27T06:17:01+00:00",
+   "verdict": "read",
+   "bytes": 51153,
+   "sha256": "318f10a7b1782d0a38afb3ff771d45c5f58c0c4f851632c763885bc8dd61f05c",
+   "text_sha256": "904a2d23d3b4f5ffd3eb42934700cbc7c24813a6564b8d2a3de8de7bc05cf881"
+  },
+  {
+   "host": "www.hcd.ca.gov",
+   "url": "https://www.hcd.ca.gov/planning-and-community-development/annual-progress-reports",
+   "read_at": "2026-11-27T22:38:17+00:00",
+   "verdict": "read",
+   "bytes": 112010,
+   "sha256": "1d99309e03e417b6a07b595f3f98f26a682955588ea9bd40ef8d670dae2a984b",
+   "text_sha256": "99067a1abbe5e3c89af98008a9ebe40e526494c090e9ab8a47029ff929822116"
+  },
+  {
+   "host": "www.kslegislature.gov",
+   "url": "https://www.kslegislature.gov/",
+   "read_at": "2026-11-27T06:15:47+00:00",
+   "verdict": "read",
+   "bytes": 51764,
+   "sha256": "2cce403c18ca11808ed114eaad2799dfcaade6e0e6ffed13ba360880f14e14bc",
+   "text_sha256": "9b8f2328521d451f28175c2e3ae6cd595ee1a2ecb3a428138fe79930258f57f7"
+  },
+  {
+   "host": "www.legmt.gov",
+   "url": "https://mt.gov/discover/disclaimer",
+   "read_at": "2026-11-27T06:17:06+00:00",
+   "verdict": "read",
+   "bytes": 48895,
+   "sha256": "dc6262f3262ea2b168d930ecac000fa1cdcac38fe4ed9205a0fb27fd2b294373",
+   "text_sha256": "4b75436cd5f64c1c5f7a295fc685875c964a8b7e727f87acd71b179e58b596a0"
+  },
+  {
+   "host": "www.legmt.gov",
+   "url": "https://www.legmt.gov/",
+   "read_at": "2026-11-27T06:16:33+00:00",
+   "verdict": "read",
+   "bytes": 2070624,
+   "sha256": "c8cfcde75797a1cfca5a8ecaa2d737db0b1c70f3335fabd6896200bf0ad45add",
+   "text_sha256": "d984ec528b8fe2acddcbdb8bb893629571001396c62ba7fefbd168c6adaf18ff"
+  },
+  {
+   "host": "www.pew.org",
+   "url": "https://www.pew.org/",
+   "read_at": "2026-11-27T06:16:25+00:00",
+   "verdict": "read",
+   "bytes": 264254,
+   "sha256": "1e9da9eb4e00d6e9a99d84ebad4e3b113b50eac1fddc661ba3e5a6245cea9ac7",
+   "text_sha256": "4b57e7be9b6641c298207bc5c579604fa14f02ec5070e60a3d81829ae12648e7"
+  },
+  {
+   "host": "www.pew.org",
+   "url": "https://www.pew.org/en/about/terms-and-conditions",
+   "read_at": "2026-11-27T06:17:03+00:00",
+   "verdict": "read",
+   "bytes": 185870,
+   "sha256": "b7154e7380e0f8ee98f5959b3556fa60897f20fa138cc3a211cbdf3b0fd9e721",
+   "text_sha256": "37deb76d3bebb2f112e62ce81e2358aea2105bc3479444ff1e07e42095b12997"
+  },
+  {
+   "host": "www.ura.org",
+   "url": "https://www.ura.org/",
+   "read_at": "2026-11-27T06:16:26+00:00",
+   "verdict": "read",
+   "bytes": 60400,
+   "sha256": "57c6a84dd21d02ff75ae1d5df96fd715e4d1a666bde1112a03ed79f73767bd25",
+   "text_sha256": "25aad7edb11897c3d84c8347bd6012d06e80aa28eacd8be6059105202f3a99b6"
+  },
+  {
+   "host": "www.ura.org",
+   "url": "https://www.ura.org/pages/right-to-know-policy",
+   "read_at": "2026-11-27T06:17:04+00:00",
+   "verdict": "read",
+   "bytes": 38708,
+   "sha256": "032d315b5a17914a52846355d58aa5e07e55cb5dbe580fea662ef3e25b10a1c2",
+   "text_sha256": "9ed2cc168b943bc362b14a20b627cb7469acee4f8c5931ac718145485674b39a"
+  },
+  {
+   "host": "www.wyoleg.gov",
+   "url": "https://www.wyoleg.gov/",
+   "read_at": "2026-11-27T06:16:28+00:00",
+   "verdict": "read",
+   "bytes": 12046,
+   "sha256": "e6af9ef41d22e064a7d604141cb19246b066f4327076b0ad029025ea728b2cda",
+   "text_sha256": "09a3faeee0be89f2d5950ad9613de32b02bac6233fe53ac91333178ba40bf448"
+  }
+ ]
+}

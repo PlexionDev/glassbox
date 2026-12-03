@@ -1,0 +1,996 @@
+{
+ "schema_version": 1,
+ "state": "LA",
+ "as_of": "2026-11-26",
+ "source": "Open States people repository (CC0 1.0), github.com/openstates/people",
+ "fields": "name, chamber, district; our district id where a district bundle exists; the member's page on an official site",
+ "members": [
+  {
+   "name": "Danny McCormick",
+   "chamber": "house",
+   "district": "1",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=1"
+  },
+  {
+   "name": "Steven Jackson",
+   "chamber": "house",
+   "district": "2",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members?ID=2"
+  },
+  {
+   "name": "Tammy Phelps",
+   "chamber": "house",
+   "district": "3",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=3"
+  },
+  {
+   "name": "Joy Walters",
+   "chamber": "house",
+   "district": "4",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members?ID=4"
+  },
+  {
+   "name": "Dennis Bamburg",
+   "chamber": "house",
+   "district": "5",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members?ID=5"
+  },
+  {
+   "name": "Michael Melerine",
+   "chamber": "house",
+   "district": "6",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members?ID=6"
+  },
+  {
+   "name": "Larry Bagley",
+   "chamber": "house",
+   "district": "7",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=7"
+  },
+  {
+   "name": "Raymond Crews",
+   "chamber": "house",
+   "district": "8",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=8"
+  },
+  {
+   "name": "Dodie Horton",
+   "chamber": "house",
+   "district": "9",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=9"
+  },
+  {
+   "name": "Wayne McMahen",
+   "chamber": "house",
+   "district": "10",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=10"
+  },
+  {
+   "name": "Rashid Young",
+   "chamber": "house",
+   "district": "11",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members?ID=11"
+  },
+  {
+   "name": "Chris Turner",
+   "chamber": "house",
+   "district": "12",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=12"
+  },
+  {
+   "name": "Jack McFarland",
+   "chamber": "house",
+   "district": "13",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=13"
+  },
+  {
+   "name": "Michael Echols",
+   "chamber": "house",
+   "district": "14",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=14"
+  },
+  {
+   "name": "Foy Gadberry",
+   "chamber": "house",
+   "district": "15",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=15"
+  },
+  {
+   "name": "Adrian Fisher",
+   "chamber": "house",
+   "district": "16",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=16"
+  },
+  {
+   "name": "Pat Moore",
+   "chamber": "house",
+   "district": "17",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=17"
+  },
+  {
+   "name": "Jeremy LaCombe",
+   "chamber": "house",
+   "district": "18",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=18"
+  },
+  {
+   "name": "Francis Thompson",
+   "chamber": "house",
+   "district": "19",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=19"
+  },
+  {
+   "name": "Neil Riser",
+   "chamber": "house",
+   "district": "20",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=20"
+  },
+  {
+   "name": "Travis Johnson",
+   "chamber": "house",
+   "district": "21",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=21"
+  },
+  {
+   "name": "Gabe Firment",
+   "chamber": "house",
+   "district": "22",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=22"
+  },
+  {
+   "name": "Shaun Mena",
+   "chamber": "house",
+   "district": "23",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members?ID=23"
+  },
+  {
+   "name": "Rodney Schamerhorn",
+   "chamber": "house",
+   "district": "24",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=24"
+  },
+  {
+   "name": "Jason DeWitt",
+   "chamber": "house",
+   "district": "25",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members?ID=25"
+  },
+  {
+   "name": "Ed Larvadain",
+   "chamber": "house",
+   "district": "26",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=26"
+  },
+  {
+   "name": "Mike Johnson",
+   "chamber": "house",
+   "district": "27",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=27"
+  },
+  {
+   "name": "Daryl Deshotel",
+   "chamber": "house",
+   "district": "28",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=28"
+  },
+  {
+   "name": "Edmond Jordan",
+   "chamber": "house",
+   "district": "29",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=29"
+  },
+  {
+   "name": "Chuck Owen",
+   "chamber": "house",
+   "district": "30",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=30"
+  },
+  {
+   "name": "Troy Hebert",
+   "chamber": "house",
+   "district": "31",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members?ID=31"
+  },
+  {
+   "name": "Dewith Carrier",
+   "chamber": "house",
+   "district": "32",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=32"
+  },
+  {
+   "name": "Les Farnum",
+   "chamber": "house",
+   "district": "33",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=33"
+  },
+  {
+   "name": "Wilford Carter",
+   "chamber": "house",
+   "district": "34",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=34"
+  },
+  {
+   "name": "Brett Geymann",
+   "chamber": "house",
+   "district": "35",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=35"
+  },
+  {
+   "name": "Phil Tarver",
+   "chamber": "house",
+   "district": "36",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=36"
+  },
+  {
+   "name": "Skip Broussard",
+   "chamber": "house",
+   "district": "37",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members?ID=37"
+  },
+  {
+   "name": "Rhonda Butler",
+   "chamber": "house",
+   "district": "38",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=38"
+  },
+  {
+   "name": "Doyle Boudreaux",
+   "chamber": "house",
+   "district": "39",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/h_reps/members?ID=39"
+  },
+  {
+   "name": "Dustin Miller",
+   "chamber": "house",
+   "district": "40",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=40"
+  },
+  {
+   "name": "Phillip DeVillier",
+   "chamber": "house",
+   "district": "41",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=41"
+  },
+  {
+   "name": "Chance Henry",
+   "chamber": "house",
+   "district": "42",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members?ID=42"
+  },
+  {
+   "name": "Josh Carlson",
+   "chamber": "house",
+   "district": "43",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members?ID=43"
+  },
+  {
+   "name": "Tehmi Chassion",
+   "chamber": "house",
+   "district": "44",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members?ID=44"
+  },
+  {
+   "name": "Annie Spell",
+   "chamber": "house",
+   "district": "45",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members?ID=45"
+  },
+  {
+   "name": "Chad Boyer",
+   "chamber": "house",
+   "district": "46",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members?ID=46"
+  },
+  {
+   "name": "Ryan Bourriaque",
+   "chamber": "house",
+   "district": "47",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=47"
+  },
+  {
+   "name": "Beau Beaullieu",
+   "chamber": "house",
+   "district": "48",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=48"
+  },
+  {
+   "name": "Jacob Landry",
+   "chamber": "house",
+   "district": "49",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members?ID=49"
+  },
+  {
+   "name": "Vinney St. Blanc",
+   "chamber": "house",
+   "district": "50",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=50"
+  },
+  {
+   "name": "Beryl Amedée",
+   "chamber": "house",
+   "district": "51",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=51"
+  },
+  {
+   "name": "Jerome Zeringue",
+   "chamber": "house",
+   "district": "52",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=52"
+  },
+  {
+   "name": "Jessica Domangue",
+   "chamber": "house",
+   "district": "53",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members?ID=53"
+  },
+  {
+   "name": "Joe Orgeron",
+   "chamber": "house",
+   "district": "54",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=54"
+  },
+  {
+   "name": "Bryan Fontenot",
+   "chamber": "house",
+   "district": "55",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=55"
+  },
+  {
+   "name": "Beth Billings",
+   "chamber": "house",
+   "district": "56",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members?ID=56"
+  },
+  {
+   "name": "Sylvia Taylor",
+   "chamber": "house",
+   "district": "57",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members?ID=57"
+  },
+  {
+   "name": "Ken Brass",
+   "chamber": "house",
+   "district": "58",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=58"
+  },
+  {
+   "name": "Tony Bacala",
+   "chamber": "house",
+   "district": "59",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=59"
+  },
+  {
+   "name": "Chasity Martinez",
+   "chamber": "house",
+   "district": "60",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members?ID=60"
+  },
+  {
+   "name": "Denise Marcelle",
+   "chamber": "house",
+   "district": "61",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=61"
+  },
+  {
+   "name": "Roy Adams",
+   "chamber": "house",
+   "district": "62",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=62"
+  },
+  {
+   "name": "Barbara Carpenter",
+   "chamber": "house",
+   "district": "63",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=63"
+  },
+  {
+   "name": "Kellee Hennessy",
+   "chamber": "house",
+   "district": "64",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members?ID=64"
+  },
+  {
+   "name": "Lauren Ventrella",
+   "chamber": "house",
+   "district": "65",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members?ID=65"
+  },
+  {
+   "name": "Emily Chenevert",
+   "chamber": "house",
+   "district": "66",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members?ID=66"
+  },
+  {
+   "name": "Terry Landry",
+   "chamber": "house",
+   "district": "67",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members?ID=67"
+  },
+  {
+   "name": "Dixon McMakin",
+   "chamber": "house",
+   "district": "68",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members?ID=68"
+  },
+  {
+   "name": "Paul Sawyer",
+   "chamber": "house",
+   "district": "69",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members?ID=69"
+  },
+  {
+   "name": "Barbara Freiberg",
+   "chamber": "house",
+   "district": "70",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=70"
+  },
+  {
+   "name": "Roger Wilder",
+   "chamber": "house",
+   "district": "71",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members?ID=71"
+  },
+  {
+   "name": "Robby Carter",
+   "chamber": "house",
+   "district": "72",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=72"
+  },
+  {
+   "name": "Kim Coates",
+   "chamber": "house",
+   "district": "73",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members?ID=73"
+  },
+  {
+   "name": "Peter Egan",
+   "chamber": "house",
+   "district": "74",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members?ID=74"
+  },
+  {
+   "name": "John Wyble",
+   "chamber": "house",
+   "district": "75",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members?ID=75"
+  },
+  {
+   "name": "Stephanie Berault",
+   "chamber": "house",
+   "district": "76",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members?ID=76"
+  },
+  {
+   "name": "John Illg",
+   "chamber": "house",
+   "district": "78",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=78"
+  },
+  {
+   "name": "Debbie Villio",
+   "chamber": "house",
+   "district": "79",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=79"
+  },
+  {
+   "name": "Polly Thomas",
+   "chamber": "house",
+   "district": "80",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=80"
+  },
+  {
+   "name": "Jeff Wiley",
+   "chamber": "house",
+   "district": "81",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members?ID=81"
+  },
+  {
+   "name": "Laurie Schlegel",
+   "chamber": "house",
+   "district": "82",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=82"
+  },
+  {
+   "name": "Kyle Green",
+   "chamber": "house",
+   "district": "83",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=83"
+  },
+  {
+   "name": "Tim Kerner",
+   "chamber": "house",
+   "district": "84",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=84"
+  },
+  {
+   "name": "Vincent Cox",
+   "chamber": "house",
+   "district": "85",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members?ID=85"
+  },
+  {
+   "name": "Nicky Muscarello",
+   "chamber": "house",
+   "district": "86",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=86"
+  },
+  {
+   "name": "Rodney Lyons",
+   "chamber": "house",
+   "district": "87",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=87"
+  },
+  {
+   "name": "Kathy Edmonston",
+   "chamber": "house",
+   "district": "88",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=88"
+  },
+  {
+   "name": "Kim Carver",
+   "chamber": "house",
+   "district": "89",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members?ID=89"
+  },
+  {
+   "name": "Brian Glorioso",
+   "chamber": "house",
+   "district": "90",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members?ID=90"
+  },
+  {
+   "name": "Mandie Landry",
+   "chamber": "house",
+   "district": "91",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=91"
+  },
+  {
+   "name": "Alonzo Knox",
+   "chamber": "house",
+   "district": "93",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=93"
+  },
+  {
+   "name": "Stephanie Hilferty",
+   "chamber": "house",
+   "district": "94",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=94"
+  },
+  {
+   "name": "Shane Mack",
+   "chamber": "house",
+   "district": "95",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=95"
+  },
+  {
+   "name": "Marcus Bryant",
+   "chamber": "house",
+   "district": "96",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=96"
+  },
+  {
+   "name": "Ed Murray",
+   "chamber": "house",
+   "district": "97",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members?ID=97"
+  },
+  {
+   "name": "Aimee Freeman",
+   "chamber": "house",
+   "district": "98",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=98"
+  },
+  {
+   "name": "Candace Newell",
+   "chamber": "house",
+   "district": "99",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=99"
+  },
+  {
+   "name": "Dana Henry",
+   "chamber": "house",
+   "district": "100",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members?ID=100"
+  },
+  {
+   "name": "Vanessa LaFleur",
+   "chamber": "house",
+   "district": "101",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=101"
+  },
+  {
+   "name": "Delisha Boyd",
+   "chamber": "house",
+   "district": "102",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=102"
+  },
+  {
+   "name": "Mike Bayham",
+   "chamber": "house",
+   "district": "103",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members?ID=103"
+  },
+  {
+   "name": "Jay Gallé",
+   "chamber": "house",
+   "district": "104",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members?ID=104"
+  },
+  {
+   "name": "Jacob Braud",
+   "chamber": "house",
+   "district": "105",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members?ID=105"
+  },
+  {
+   "name": "Bob Owen",
+   "chamber": "senate",
+   "district": "1",
+   "district_id": null,
+   "official_page": "https://senate.la.gov/smembers?ID=1"
+  },
+  {
+   "name": "Ed Price",
+   "chamber": "senate",
+   "district": "2",
+   "district_id": null,
+   "official_page": "https://senate.la.gov/smembers.aspx?ID=2"
+  },
+  {
+   "name": "Sidney Barthelemy",
+   "chamber": "senate",
+   "district": "3",
+   "district_id": null,
+   "official_page": "https://senate.la.gov/smembers?ID=3"
+  },
+  {
+   "name": "Jimmy Harris",
+   "chamber": "senate",
+   "district": "4",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=99"
+  },
+  {
+   "name": "Royce Duplessis",
+   "chamber": "senate",
+   "district": "5",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=93"
+  },
+  {
+   "name": "Rick Edmonds",
+   "chamber": "senate",
+   "district": "6",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=66"
+  },
+  {
+   "name": "Gary Carter",
+   "chamber": "senate",
+   "district": "7",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=102"
+  },
+  {
+   "name": "Patrick Connick",
+   "chamber": "senate",
+   "district": "8",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=84"
+  },
+  {
+   "name": "Cameron Henry",
+   "chamber": "senate",
+   "district": "9",
+   "district_id": null,
+   "official_page": "https://senate.la.gov/smembers.aspx?ID=9"
+  },
+  {
+   "name": "Kirk Talbot",
+   "chamber": "senate",
+   "district": "10",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=78"
+  },
+  {
+   "name": "Patrick McMath",
+   "chamber": "senate",
+   "district": "11",
+   "district_id": null,
+   "official_page": "https://senate.la.gov/smembers.aspx?ID=11"
+  },
+  {
+   "name": "Beth Mizell",
+   "chamber": "senate",
+   "district": "12",
+   "district_id": null,
+   "official_page": "https://senate.la.gov/smembers.aspx?ID=12"
+  },
+  {
+   "name": "Valarie Hodges",
+   "chamber": "senate",
+   "district": "13",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=64"
+  },
+  {
+   "name": "Regina Barrow",
+   "chamber": "senate",
+   "district": "15",
+   "district_id": null,
+   "official_page": "https://senate.la.gov/smembers.aspx?ID=15"
+  },
+  {
+   "name": "Franklin Foil",
+   "chamber": "senate",
+   "district": "16",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=70"
+  },
+  {
+   "name": "Caleb Kleinpeter",
+   "chamber": "senate",
+   "district": "17",
+   "district_id": null,
+   "official_page": "https://senate.la.gov/smembers.aspx?ID=17"
+  },
+  {
+   "name": "Eddie Lambert",
+   "chamber": "senate",
+   "district": "18",
+   "district_id": null,
+   "official_page": "https://senate.la.gov/smembers.aspx?ID=18"
+  },
+  {
+   "name": "Greg Miller",
+   "chamber": "senate",
+   "district": "19",
+   "district_id": null,
+   "official_page": "https://senate.la.gov/smembers?ID=19"
+  },
+  {
+   "name": "Mike Fési",
+   "chamber": "senate",
+   "district": "20",
+   "district_id": null,
+   "official_page": "https://senate.la.gov/smembers.aspx?ID=20"
+  },
+  {
+   "name": "Robert Allain",
+   "chamber": "senate",
+   "district": "21",
+   "district_id": null,
+   "official_page": "https://senate.la.gov/smembers.aspx?ID=21"
+  },
+  {
+   "name": "Blake Miguez",
+   "chamber": "senate",
+   "district": "22",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=49"
+  },
+  {
+   "name": "Brach Myers",
+   "chamber": "senate",
+   "district": "23",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members?ID=45"
+  },
+  {
+   "name": "Gerald Boudreaux",
+   "chamber": "senate",
+   "district": "24",
+   "district_id": null,
+   "official_page": "https://senate.la.gov/smembers.aspx?ID=24"
+  },
+  {
+   "name": "Mark Abraham",
+   "chamber": "senate",
+   "district": "25",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=36"
+  },
+  {
+   "name": "Bob Hensgens",
+   "chamber": "senate",
+   "district": "26",
+   "district_id": null,
+   "official_page": "https://senate.la.gov/smembers.aspx?ID=26"
+  },
+  {
+   "name": "Jeremy Stine",
+   "chamber": "senate",
+   "district": "27",
+   "district_id": null,
+   "official_page": "https://senate.la.gov/smembers.aspx?ID=27"
+  },
+  {
+   "name": "Heather Cloud",
+   "chamber": "senate",
+   "district": "28",
+   "district_id": null,
+   "official_page": "https://senate.la.gov/smembers.aspx?ID=28"
+  },
+  {
+   "name": "Jay Luneau",
+   "chamber": "senate",
+   "district": "29",
+   "district_id": null,
+   "official_page": "https://senate.la.gov/smembers.aspx?ID=29"
+  },
+  {
+   "name": "Mike Reese",
+   "chamber": "senate",
+   "district": "30",
+   "district_id": null,
+   "official_page": "https://senate.la.gov/smembers.aspx?ID=30"
+  },
+  {
+   "name": "Alan Seabaugh",
+   "chamber": "senate",
+   "district": "31",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=5"
+  },
+  {
+   "name": "Glen Womack",
+   "chamber": "senate",
+   "district": "32",
+   "district_id": null,
+   "official_page": "https://senate.la.gov/smembers.aspx?ID=32"
+  },
+  {
+   "name": "Stewart Cathey",
+   "chamber": "senate",
+   "district": "33",
+   "district_id": null,
+   "official_page": "https://senate.la.gov/smembers.aspx?ID=33"
+  },
+  {
+   "name": "Katrina Jackson-Andrews",
+   "chamber": "senate",
+   "district": "34",
+   "district_id": null,
+   "official_page": "https://senate.la.gov/smembers.aspx?ID=34"
+  },
+  {
+   "name": "Jay Morris",
+   "chamber": "senate",
+   "district": "35",
+   "district_id": null,
+   "official_page": "https://house.louisiana.gov/H_Reps/members.aspx?ID=14"
+  },
+  {
+   "name": "Adam Bass",
+   "chamber": "senate",
+   "district": "36",
+   "district_id": null,
+   "official_page": "https://senate.la.gov/smembers?ID=36"
+  },
+  {
+   "name": "Bill Wheat",
+   "chamber": "senate",
+   "district": "37",
+   "district_id": null,
+   "official_page": "https://senate.la.gov/smembers?ID=37"
+  },
+  {
+   "name": "Thomas Pressly",
+   "chamber": "senate",
+   "district": "38",
+   "district_id": null,
+   "official_page": "https://senate.la.gov/smembers?ID=38"
+  },
+  {
+   "name": "Sam Jenkins",
+   "chamber": "senate",
+   "district": "39",
+   "district_id": null,
+   "official_page": "https://senate.la.gov/smembers?ID=39"
+  }
+ ]
+}

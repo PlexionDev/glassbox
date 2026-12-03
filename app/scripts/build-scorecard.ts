@@ -38,6 +38,9 @@ export const SOURCES = {
   e196reg: "validation/registrations/e196_registration.json",
   e196fc: "validation/accuracy/e196/forecast.json",
   register: "validation/experiments.json",
+  // D-441: the C4 gate (county spread of project returns), scored once on the California tuning counties
+  c4: "validation/e200/c4_gate_record.json",
+  c4reg: "validation/registrations/e200_registration.json",
 } as const;
 type Src = keyof typeof SOURCES;
 
@@ -55,6 +58,20 @@ const CARD_FILE: [ScoreFile["role"], string] = ["record", SOURCES.card];
 
 // Newest result first; the waiting test last. Copy holds no figures: every number on the page is an anchored part.
 export const SPEC: Spec[] = [
+  {
+    key: "E-200", name: "County spread of project returns: California counties held out one at a time",
+    asked: "Does letting the spread of project returns vary by county, using the spread of rents and home values across each county's neighborhoods, estimate California counties' ADU permits better than one statewide spread?",
+    status: "scored", result: ["c4", "/readings/result"],
+    figures: [
+      { label: "County years compared", template: "{0} ({1} counties)", parts: [["c4", "/readings/county_years", "int"], ["c4", "/readings/counties", "int"]] },
+      { label: "Typical size of the miss, one statewide spread against a spread by county (lower is better)", template: "{0} against {1}", parts: [["c4", "/readings/mean_abs_log_error_off", "dp2"], ["c4", "/readings/mean_abs_log_error_on", "dp2"]] },
+    ],
+    explain: { label: "Why it failed", template: "With a spread by county the typical miss grew from {0} to {1}, by more than the {2} the rule written in advance allows.", parts: [["c4", "/readings/mean_abs_log_error_off", "dp2"], ["c4", "/readings/mean_abs_log_error_on", "dp2"], ["c4", "/readings/margin", "dp2"]] },
+    takeaway: "The model keeps one spread of project returns for every county in a state; the county version is not used.",
+    caveat: "Checked on California's tuning counties only, which earlier fits had already used.",
+    fixed: ["c4reg", "/registered"], read: ["c4", "/scored_utc"], fingerprint: ["c4", "/registration_sha256"],
+    files: [["result", SOURCES.c4], ["registration", SOURCES.c4reg]],
+  },
   {
     key: "E-196", name: "Spokane, Washington: homes in two to four unit buildings after the city's rule change",
     asked: "Before any outcome was read, how many homes in buildings of two to four units would Spokane permit after it allowed them on lots zoned for single homes?",

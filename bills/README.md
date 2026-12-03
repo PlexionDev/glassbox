@@ -70,3 +70,17 @@ As of 2026-11-10: Kansas has nothing pending (the 2025-2026 biennium has ended; 
 uv run python -m bills.pending_records check    # lists match the readings, status extracts and hashed texts
 uv run python -m bills.pending_records fetch    # network: re-read the records through the guard, then `build`
 ```
+
+## Bill watch (D-442)
+
+`watch.py` checks each build state's official legislative record for new or changed housing bills, through the source
+guard only, and writes `watch/<state>.json` (number, title, prime sponsor, chamber, status, last action and date,
+official link, the rule terms matched, whether a definition exists, and what changed since the last check) plus the
+bill pickers' file `app/public/bundles/bill_watch.json`. Housing relevance is the written rule `watch/housing_rule.yaml`.
+A state whose record the guard refuses is "checked by hand", with the reason. Each encoded bill's printer's number is
+compared with the record; a new one is flagged, never re-encoded here. How to encode a new bill: `docs/ENCODING-A-BILL.md`.
+
+```sh
+make bill-watch                                  # network: every state, a few minutes; designed to run once a day
+uv run python -m bills.watch check               # offline: watch files follow the current rule; the app file matches
+```

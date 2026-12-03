@@ -991,40 +991,6 @@ sources:
       Values BLS marks "N.A." are kept as nulls: seven Louisiana parishes in 2005-2006 (Hurricane
       Katrina) and all 78 Puerto Rico municipios in 2020. Includes Puerto Rico (state FIPS 72).
 
-  - id: bts_ntm_rail_stops
-    name: National Transit Map — rail stops (light rail/trolley, subway, commuter rail)
-    publisher: U.S. DOT Bureau of Transportation Statistics (NTAD), from GTFS submitted by NTD reporters
-    adapter: adapters.national.bts_ntm_stops
-    url: https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/NTAD_National_Transit_Map_Stops/FeatureServer/0
-    files: "ntm_rail_stops_NN.json — REST query pages of 2,000; ntm_light_rail_routes.json — route type 0 lines (NTM Routes layer, same terms)"
-    fetch:
-      pages: 8
-    # Light-rail/trolley routes that run in mixed street traffic with curbside stops (D-053):
-    # their stops count as major transit stops only under the frequent-bus test.
-    # SEPTA: city trolleys T1–T5 (subway-surface) and G1 (Girard); D1/D2 (Media/Sharon Hill) run
-    # largely on reserved track and stay stations. Pittsburgh's light rail (Red/Blue/Silver) stays stations.
-    street_running_routes:
-      "30019": [T1, T2, T3, T4, T5, G1]
-    license: Creative Commons Attribution 3.0 United States (CC-BY-3.0 US); agency GTFS submitted to the NTD enters the public domain (FTA)
-    license_status: conditional-documented
-    conditions: >-
-      Attribute "U.S. DOT Bureau of Transportation Statistics, National Transit
-      Map" in the app, Disclosures and NOTICE. Agency names are used as data
-      labels only, never as brand marks.
-    terms_url: https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/NTAD_National_Transit_Map_Agencies/FeatureServer/0
-    version: "Compiled 2026-03-09 (quarterly maintenance); stop download_date recorded per row"
-    access_date: 2026-10-15
-    access_method: api_no_key
-    cleaning: >-
-      Keeps stops whose GTFS route types include 0, 1 or 2 (trolleybus 11 and
-      funicular 7 excluded); one stop per agency per ~50 m to merge platforms.
-    limitations: >-
-      Locations and modes only — no service frequency, so frequent-bus "major
-      stops", street-running trolley stops that would pass the frequency test,
-      and Pittsburgh's busways are not yet included (D-053); street-running
-      routes are listed for the demo states only; agencies that do not report
-      to the NTD are missing.
-
   - id: gtfs_frequent_stops
     name: Frequent bus and BRT stops (15-minute peak headways) from the GTFS feeds NTD reporters submit to FTA
     publisher: Federal Transit Administration, National Transit Database (GTFS weblinks); feeds by the reporting transit agencies
@@ -1073,12 +1039,60 @@ sources:
       Uses tract internal points, not shapes: a tract's homes near a station
       are approximated from its area and distance (D-050).
 
+  - id: ntd_facility_rail_stations
+    name: National Transit Database Facility Inventory, rail passenger stations with map coordinates (2024 report year)
+    publisher: Federal Transit Administration (U.S. DOT), National Transit Database
+    adapter: adapters.national.ntd_facility_rail_stations
+    # Paul approved this inventory as the source for rail stop locations on 2026-12-01 (D-447); it replaces the
+    # National Transit Map layer the access gate refuses (D-444). Dataset page: https://data.transportation.gov/d/xne5-u6c5
+    url: https://data.transportation.gov/resource/xne5-u6c5.json
+    dataset_page: https://data.transportation.gov/Public-Transportation/2024-NTD-Annual-Data-Facility-Inventory/xne5-u6c5
+    api_host: data.transportation.gov
+    files: "xne5_rail_stations.json (Socrata API query, no key: the station facility types below with a rail primary mode); xne5_view.json (the dataset's own description: name, license, attribution)"
+    fetch:
+      report_year: 2024
+      # The same codes the 2026-11-30 research used: the five passenger station facility types ...
+      facility_types:
+        - At-Grade Fixed Guideway Station
+        - Elevated Fixed Guideway Station
+        - Exclusive Platform Station
+        - Simple At-Grade Platform Station
+        - Underground Fixed Guideway Station
+      # ... and the NTD rail mode codes: light rail, heavy rail, commuter rail, streetcar rail, hybrid rail, monorail or
+      # automated guideway, cable car, inclined plane, Alaska Railroad, aerial tramway.
+      rail_modes: {LR: light rail, HR: heavy rail, CR: commuter rail, SR: streetcar rail, YR: hybrid rail, MG: monorail or automated guideway, CC: cable car, IP: inclined plane, AR: Alaska Railroad, TR: aerial tramway}
+    license: Public Domain U.S. Government
+    license_status: ok
+    terms_url: https://www.usa.gov/government-works
+    version: "2024 NTD Annual Data, Facility Inventory (report year 2024), as published on data.transportation.gov"
+    access_date: 2026-12-01
+    access_method: api_no_key
+    cleaning: >-
+      Keeps facilities of the five station types whose primary mode is a rail mode. A station with a latitude and
+      longitude becomes a rail stop, placed in the county of its nearest census tract internal point (table
+      tract_housing); platforms or sections of one station within about 50 m are one stop. Stations given by street
+      address only are counted per state in table rail_station_coverage and left missing, never geocoded. The license
+      on the dataset page is checked against this entry at every build.
+    limitations: >-
+      Station facilities that agencies report to the NTD, not every stop: a station reported by street address only is
+      missing (about one in four nationally), and an agency that does not report facilities is missing. The inventory
+      has no route lines, so street-running trolley stops cannot be told apart from stations (D-053): every listed
+      station counts. County by nearest tract internal point, so a station at a county line can fall in the
+      neighbouring county.
+
   - id: hcd_apr_adu_county
     name: California HCD Housing Element Annual Progress Reports — ADU permits by county and year (aggregates)
     publisher: California Department of Housing and Community Development
     adapter: adapters.national.hcd_apr_adu
+    frozen: data/frozen/hcd_apr_adu/ca_adu_county_year.parquet  # D-444: the narrow-rule fetch's county x year sums
     url: https://data.ca.gov/dataset/housing-element-annual-progress-report-apr-data-by-jurisdiction-and-year
     files: "hcd_apr_adu_county_year.json — CKAN datastore_search_sql aggregate (Table A2)"
+    # D-444 (Paul, 2026-11-30): data.ca.gov's robots rules now disallow /api/; the same Table A2 file is read once per
+    # release under the narrow rule (pipeline/source_access.py NARROW_FILES) and summed in memory (adapter narrow_fetch)
+    fetch:
+      linking_page: https://data.ca.gov/dataset/housing-element-annual-progress-report-apr-data-by-jurisdiction-and-year
+      download_url: https://publish.data.ca.gov/dataset/81b0841f-2802-403e-b48e-2ef4b751f77c/resource/fe505d9b-8c36-42ba-ba30-08bc4f34e022/download/tablea2.csv
+      narrow_rule: hcd_apr_table_a2
     license: "No restrictions on public use (data.ca.gov); written confirmation requested"
     license_status: conditional-documented
     conditions: >-
@@ -1284,6 +1298,29 @@ sources:
       April year-to-date files are taken as public by 1 June of their year (2017–2024 April files were posted 18–26 May);
       the 2025 April file was posted 25 June 2025 and is not used for the 2024 start year. Monthly year-to-date figures
       are preliminary and differ from the annual totals.
+
+  - id: census_bps_archive_annual
+    name: Building Permits Survey, state annual files 1980 to 1999 and county annual files 1990 to 1999, from the Census archive, for the E-200 calm-period check
+    publisher: U.S. Census Bureau
+    adapter: pipeline.e200_bps_archive
+    retrocast_only: true
+    url: https://www2.census.gov/econ/bps/
+    files: "State/st{YYYY}a.txt (1980 to 1999); County/co{YYYY}a.txt (1990 to 1999)"
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "Files as posted on www2.census.gov (posting times 2016-09-30 on the directory listings), accessed 2026-11-26; URL, bytes, SHA-256 and posting time per file in validation/e200/bps_archive_check.json"
+    access_date: 2026-11-26
+    access_method: http_download
+    cleaning: >-
+      Units = 1 + 2 + 3 to 4 + 5 or more unit structures (imputed columns). The registered ratio_1993 state series
+      (pipeline/e188_pools.py ratio_splice) is built from these files and the county table read through the seal guard,
+      for the state regime at the 2016, 2018 and 2019 origins only. Fetched by `python -m pipeline.e200_bps_archive fetch`
+      into data/raw/bps_archive/ (git-ignored; release archive source id bps_archive). Every file's SHA-256 equals the copy
+      E-188 recorded (validation/accuracy/e188_inputs.json); Paul, 2026-11-26: the official public archive, not a sealed copy.
+    limitations: >-
+      Files posted before mid-2016 were all re-posted on 2016-09-30, so their first release date is not on the listing.
+      Used for regime labels only, never as an outcome.
 
   - id: census_bps_g1
     name: Building Permits Survey — state monthly files 1988 on, county monthly files 2000 on, state and county annual files, and the BPS methodology and ASCII documentation, for G1

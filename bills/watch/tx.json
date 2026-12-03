@@ -1,0 +1,849 @@
+{
+ "schema_version": 1,
+ "state": "TX",
+ "state_name": "Texas",
+ "checked_utc": "2026-12-01T05:38:39Z",
+ "check_date": "2026-12-01",
+ "verdict": "read",
+ "session": {
+  "name": "90th Legislature (2027)",
+  "ends": "2027-05-31",
+  "basis": "Open States lists the session and its end date from the state's own records; the bills' own actions decide enactment and vetoes."
+ },
+ "rule": {
+  "file": "bills/watch/housing_rule.yaml",
+  "sha256": "5041b5d0243071190d4dd0675b1e457c1b109d53849ed3ae199e1c73a7bd2682",
+  "relevance_sha256": "ca00db3b5186bcca546832228ba95e9776b8a08eec8cd457dc466c05a8fc84d6"
+ },
+ "access": {
+  "channel": "Open States API v3",
+  "reads": [
+   {
+    "url": "https://v3.openstates.org/jurisdictions/ocd-jurisdiction/country:us/state:tx/government?include=legislative_sessions",
+    "accessed_utc": "2026-12-01T05:38:39Z",
+    "verdict": "read",
+    "bytes": 7256,
+    "sha256": "b572656a3aa95a21c9ed5f0a04f5ca03fc467465118088f5bef19f956f1800fe"
+   },
+   {
+    "url": "https://v3.openstates.org/bills?jurisdiction=ocd-jurisdiction%2Fcountry%3Aus%2Fstate%3Atx%2Fgovernment&session=90R&include=sponsorships&include=actions&include=sources&include=versions&per_page=20&sort=updated_desc&updated_since=2026-11-29T17%3A02%3A42Z&page=1",
+    "accessed_utc": "2026-12-01T05:38:47Z",
+    "verdict": "refused or error",
+    "reason": "HTTPError: HTTP Error 400: Bad Request"
+   }
+  ],
+  "session": "90R",
+  "session_info": {
+   "identifier": "90R",
+   "name": "90th Legislature (2027)",
+   "start_date": "2027-01-12",
+   "end_date": "2027-05-31"
+  },
+  "progress": {
+   "complete": true,
+   "bills": 1738,
+   "next_page": 1
+  },
+  "source": "Open States API v3 (openstates.org, a third party that gathers the records from the state's own site)"
+ },
+ "bills_in_record": 1625,
+ "bills": [
+  {
+   "id": "hb120",
+   "number": "HB 120",
+   "title": "Relating to transitional support services and housing resources for foster youth transitioning to independent living.",
+   "plain_title": null,
+   "sponsor": "Garcia Hernandez, Cassandra",
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Filed",
+   "last_action_date": "2026-11-09",
+   "printers_numbers": [],
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB120",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-28"
+  },
+  {
+   "id": "hb121",
+   "number": "HB 121",
+   "title": "Relating to the establishment of a down payment assistance grant program for veterans purchasing manufactured homes and the dedication of certain sales and use tax revenue to finance that program.",
+   "plain_title": null,
+   "sponsor": "Cortez",
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Filed",
+   "last_action_date": "2026-11-09",
+   "printers_numbers": [],
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB121",
+   "text_url": null,
+   "matched": [
+    "title: manufactured (?:housing|homes?)"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-28"
+  },
+  {
+   "id": "hb153",
+   "number": "HB 153",
+   "title": "Relating to the creation of the criminal offense of trespass in a facility housing an animal and to restitution for property damage resulting from that offense.",
+   "plain_title": null,
+   "sponsor": "Gervin-Hawkins",
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Filed",
+   "last_action_date": "2026-11-09",
+   "printers_numbers": [],
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB153",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-28"
+  },
+  {
+   "id": "hb189",
+   "number": "HB 189",
+   "title": "Relating to the regulation of subdivisions and approval of subdivision plans or plats.",
+   "plain_title": null,
+   "sponsor": "Isaac",
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Filed",
+   "last_action_date": "2026-11-09",
+   "printers_numbers": [],
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB189",
+   "text_url": null,
+   "matched": [
+    "title: subdivision (?:regulations?|ordinances?|plans?|review|approvals?)"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-28"
+  },
+  {
+   "id": "hb327",
+   "number": "HB 327",
+   "title": "Relating to the permitting of concrete batch plants located in an area of a municipality not subject to zoning regulations.",
+   "plain_title": null,
+   "sponsor": "Ward Johnson",
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Filed",
+   "last_action_date": "2026-11-09",
+   "printers_numbers": [],
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB327",
+   "text_url": null,
+   "matched": [
+    "title: zoning"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-28"
+  },
+  {
+   "id": "hb338",
+   "number": "HB 338",
+   "title": "Relating to reimbursement of infrastructure costs incurred by a developer of attainable housing developments by certain municipalities and counties.",
+   "plain_title": null,
+   "sponsor": "Raymond",
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Filed",
+   "last_action_date": "2026-11-09",
+   "printers_numbers": [],
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB338",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-28"
+  },
+  {
+   "id": "hb366",
+   "number": "HB 366",
+   "title": "Relating to municipal permitting requirements for certain development projects supported with low income housing tax credit allocations.",
+   "plain_title": null,
+   "sponsor": "Garcia Hernandez, Cassandra",
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Filed",
+   "last_action_date": "2026-11-09",
+   "printers_numbers": [],
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB366",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-28"
+  },
+  {
+   "id": "hb434",
+   "number": "HB 434",
+   "title": "Relating to the creation of a task force to evaluate the housing needs of senior citizens who are lesbian, gay, bisexual, transgender, queer, or questioning.",
+   "plain_title": null,
+   "sponsor": "Garcia, Josey",
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Filed",
+   "last_action_date": "2026-11-09",
+   "printers_numbers": [],
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB434",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-28"
+  },
+  {
+   "id": "hb521",
+   "number": "HB 521",
+   "title": "Relating to the establishment of the housing Texas fund to be administered by the Texas Department of Housing and Community Affairs.",
+   "plain_title": null,
+   "sponsor": "Bucy",
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Filed",
+   "last_action_date": "2026-11-09",
+   "printers_numbers": [],
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB521",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-28"
+  },
+  {
+   "id": "hb587",
+   "number": "HB 587",
+   "title": "Relating to the authority of a county to regulate the construction of certain industrial and offensive land use facilities.",
+   "plain_title": null,
+   "sponsor": "Money",
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Filed",
+   "last_action_date": "2026-11-09",
+   "printers_numbers": [],
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB587",
+   "text_url": null,
+   "matched": [
+    "title: land use"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-28"
+  },
+  {
+   "id": "hb751",
+   "number": "HB 751",
+   "title": "Relating to the issuance by the Texas Department of Housing and Community Affairs of certain federal forms for purposes of allocating low income housing tax credits; authorizing an administrative penalty.",
+   "plain_title": null,
+   "sponsor": "Campos",
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Filed",
+   "last_action_date": "2026-11-09",
+   "printers_numbers": [],
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB751",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-28"
+  },
+  {
+   "id": "hb755",
+   "number": "HB 755",
+   "title": "Relating to the imposition of a county housing first initiatives fee in certain counties.",
+   "plain_title": null,
+   "sponsor": "Campos",
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Filed",
+   "last_action_date": "2026-11-09",
+   "printers_numbers": [],
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB755",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-28"
+  },
+  {
+   "id": "hb801",
+   "number": "HB 801",
+   "title": "Relating to building codes applicable in the unincorporated areas of a county; authorizing a fee.",
+   "plain_title": null,
+   "sponsor": "Reynolds",
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Filed",
+   "last_action_date": "2026-11-09",
+   "printers_numbers": [],
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB801",
+   "text_url": null,
+   "matched": [
+    "title: building codes?"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-28"
+  },
+  {
+   "id": "hb802",
+   "number": "HB 802",
+   "title": "Relating to the residential and commercial building codes of municipalities.",
+   "plain_title": null,
+   "sponsor": "Reynolds",
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Filed",
+   "last_action_date": "2026-11-09",
+   "printers_numbers": [],
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB802",
+   "text_url": null,
+   "matched": [
+    "title: building codes?"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-28"
+  },
+  {
+   "id": "hb878",
+   "number": "HB 878",
+   "title": "Relating to the acquisition of single-family homes in this state by corporate owners for use as rental property, the attribution of ownership among persons under common control, and the registration of those owners; providing a civil penalty.",
+   "plain_title": null,
+   "sponsor": "Perez, Vincent",
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Filed",
+   "last_action_date": "2026-11-09",
+   "printers_numbers": [],
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB878",
+   "text_url": null,
+   "matched": [
+    "title: single-family"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-28"
+  },
+  {
+   "id": "hb921",
+   "number": "HB 921",
+   "title": "Relating to a prohibition on the allocation of low income housing tax credits for developments located in certain school districts.",
+   "plain_title": null,
+   "sponsor": "Dorazio",
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Filed",
+   "last_action_date": "2026-11-09",
+   "printers_numbers": [],
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB921",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-28"
+  },
+  {
+   "id": "hb1012",
+   "number": "HB 1012",
+   "title": "Relating to the administration by the Texas Department of Housing and Community Affairs of a homeless housing and services program for youth and young adults.",
+   "plain_title": null,
+   "sponsor": "Rose",
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Filed",
+   "last_action_date": "2026-11-10",
+   "printers_numbers": [],
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB1012",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-28"
+  },
+  {
+   "id": "hb1073",
+   "number": "HB 1073",
+   "title": "Relating to restrictions on the acquisition of single-family residential property by insurance companies and other institutional investors; providing a civil penalty.",
+   "plain_title": null,
+   "sponsor": "Mizani",
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Filed",
+   "last_action_date": "2026-11-10",
+   "printers_numbers": [],
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB1073",
+   "text_url": null,
+   "matched": [
+    "title: single-family"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-28"
+  },
+  {
+   "id": "hb1101",
+   "number": "HB 1101",
+   "title": "Relating to the evaluation of applications for certain financial assistance administered by the Texas Department of Housing and Community Affairs.",
+   "plain_title": null,
+   "sponsor": "Bernal",
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Filed",
+   "last_action_date": "2026-11-12",
+   "printers_numbers": [],
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB1101",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-28"
+  },
+  {
+   "id": "hb1102",
+   "number": "HB 1102",
+   "title": "Relating to an exemption from certain zoning requirements for developments receiving certain financial assistance administered by the Texas Department of Housing and Community Affairs.",
+   "plain_title": null,
+   "sponsor": "Bernal",
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Filed",
+   "last_action_date": "2026-11-12",
+   "printers_numbers": [],
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB1102",
+   "text_url": null,
+   "matched": [
+    "title: housing",
+    "title: zoning"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-28"
+  },
+  {
+   "id": "hb1137",
+   "number": "HB 1137",
+   "title": "Relating to the permitting of concrete batch plants located in an area of a municipality not subject to zoning regulations.",
+   "plain_title": null,
+   "sponsor": "Ward Johnson",
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Filed",
+   "last_action_date": "2026-11-12",
+   "printers_numbers": [],
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB1137",
+   "text_url": null,
+   "matched": [
+    "title: zoning"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-28"
+  },
+  {
+   "id": "hb1154",
+   "number": "HB 1154",
+   "title": "Relating to the payment of an emergency award for relocation or housing rental expenses under the Crime Victims' Compensation Act.",
+   "plain_title": null,
+   "sponsor": "Manuel",
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Filed",
+   "last_action_date": "2026-11-13",
+   "printers_numbers": [],
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB1154",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-28"
+  },
+  {
+   "id": "hb1256",
+   "number": "HB 1256",
+   "title": "Relating to informing certain housing assistance applicants about the availability of certain public assistance programs.",
+   "plain_title": null,
+   "sponsor": "Lalani",
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Filed",
+   "last_action_date": "2026-11-19",
+   "printers_numbers": [],
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB1256",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-28"
+  },
+  {
+   "id": "hb1280",
+   "number": "HB 1280",
+   "title": "Relating to a grant program for municipal pedestrian infrastructure administered by the Texas Department of Housing and Community Affairs.",
+   "plain_title": null,
+   "sponsor": "Gervin-Hawkins",
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Filed",
+   "last_action_date": "2026-11-23",
+   "printers_numbers": [],
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB1280",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-28"
+  },
+  {
+   "id": "hb1281",
+   "number": "HB 1281",
+   "title": "Relating to a grant program for neighborhood organization pedestrian infrastructure administered by the Texas Department of Housing and Community Affairs.",
+   "plain_title": null,
+   "sponsor": "Gervin-Hawkins",
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Filed",
+   "last_action_date": "2026-11-23",
+   "printers_numbers": [],
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB1281",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-28"
+  },
+  {
+   "id": "hb1286",
+   "number": "HB 1286",
+   "title": "Relating to a study on mold contamination in housing developments supported by financial assistance administered by the Texas Department of Housing and Community Affairs.",
+   "plain_title": null,
+   "sponsor": "Gervin-Hawkins",
+   "chamber": "House",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Filed",
+   "last_action_date": "2026-11-24",
+   "printers_numbers": [],
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB1286",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-28"
+  },
+  {
+   "id": "sb129",
+   "number": "SB 129",
+   "title": "Relating to a study by the Texas Higher Education Coordinating Board regarding housing insecurity and instability experienced by students enrolled at public institutions of higher education.",
+   "plain_title": null,
+   "sponsor": "Menéndez",
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Filed",
+   "last_action_date": "2026-11-09",
+   "printers_numbers": [],
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=SB129",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-28"
+  },
+  {
+   "id": "sb179",
+   "number": "SB 179",
+   "title": "Relating to the applicability of certain laws to tiny homes and tiny home communities.",
+   "plain_title": null,
+   "sponsor": "Hagenbuch",
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Filed",
+   "last_action_date": "2026-11-09",
+   "printers_numbers": [],
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=SB179",
+   "text_url": null,
+   "matched": [
+    "title: tiny (?:homes?|houses?)"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-28"
+  },
+  {
+   "id": "sb206",
+   "number": "SB 206",
+   "title": "Relating to payments made by municipalities in connection with nonconforming land uses after the adoption of or change to a zoning regulation or boundary.",
+   "plain_title": null,
+   "sponsor": "West",
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Filed",
+   "last_action_date": "2026-11-09",
+   "printers_numbers": [],
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=SB206",
+   "text_url": null,
+   "matched": [
+    "title: zoning"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-28"
+  },
+  {
+   "id": "sb263",
+   "number": "SB 263",
+   "title": "Relating to the regulation of subdivisions and approval of subdivision plans or plats.",
+   "plain_title": null,
+   "sponsor": "Perry",
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Filed",
+   "last_action_date": "2026-11-09",
+   "printers_numbers": [],
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=SB263",
+   "text_url": null,
+   "matched": [
+    "title: subdivision (?:regulations?|ordinances?|plans?|review|approvals?)"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-28"
+  },
+  {
+   "id": "sb275",
+   "number": "SB 275",
+   "title": "Relating to the allocation of low income housing tax credits.",
+   "plain_title": null,
+   "sponsor": "Blanco",
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Filed",
+   "last_action_date": "2026-11-09",
+   "printers_numbers": [],
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=SB275",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-28"
+  },
+  {
+   "id": "sb317",
+   "number": "SB 317",
+   "title": "Relating to required generators or other power sources for certain housing developments that receive an allocation of low income housing tax credits.",
+   "plain_title": null,
+   "sponsor": "Miles",
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Filed",
+   "last_action_date": "2026-11-10",
+   "printers_numbers": [],
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=SB317",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-28"
+  },
+  {
+   "id": "sb339",
+   "number": "SB 339",
+   "title": "Relating to the authority of a county to regulate land use in certain areas in and around hydrologically sensitive areas.",
+   "plain_title": null,
+   "sponsor": "Campbell",
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Filed",
+   "last_action_date": "2026-11-12",
+   "printers_numbers": [],
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=SB339",
+   "text_url": null,
+   "matched": [
+    "title: land use"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-28"
+  },
+  {
+   "id": "sb351",
+   "number": "SB 351",
+   "title": "Relating to required water pressure boosters for certain housing developments that receive an allocation of low income housing tax credits.",
+   "plain_title": null,
+   "sponsor": "Miles",
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Filed",
+   "last_action_date": "2026-11-12",
+   "printers_numbers": [],
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=SB351",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-28"
+  },
+  {
+   "id": "sb441",
+   "number": "SB 441",
+   "title": "Relating to limitations and prohibitions on certain roadway projects and to a prohibition on the distribution of affordable housing funds to local governments that implement certain prohibited roadway projects.",
+   "plain_title": null,
+   "sponsor": "Hall",
+   "chamber": "Senate",
+   "status": "In the legislature",
+   "no_final_action": true,
+   "last_action": "Filed",
+   "last_action_date": "2026-11-19",
+   "printers_numbers": [],
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=SB441",
+   "text_url": null,
+   "matched": [
+    "title: housing"
+   ],
+   "encoded": null,
+   "change": "unchanged",
+   "changed_fields": [],
+   "first_seen": "2026-11-28"
+  }
+ ],
+ "encoded_checks": [],
+ "summary": "35 housing bills in Texas's current record under the written rule; 35 with no final action recorded (35 not reviewed by Glassbox); 0 new or changed since the last check.",
+ "last_read": "2026-12-01T05:38:39Z",
+ "rule_change": {
+  "before": 35,
+  "after": 35,
+  "terms": [
+   "security deposits?",
+   "rent stabilization"
+  ]
+ },
+ "source": "Open States API v3 (openstates.org, a third party that gathers the records from the state's own site)",
+ "cross_check": {
+  "source": "LegiScan (legiscan.com), data under CC BY 4.0",
+  "checked": "2026-12-01",
+  "verdict": "read",
+  "read": {
+   "url": "https://api.legiscan.com/?op=getMasterList&state=TX",
+   "accessed_utc": "2026-12-01T05:38:49Z",
+   "verdict": "read",
+   "bytes": 922610,
+   "sha256": "57ff3a7afe5437dec15cdedf7f53355d739636ec4ad09412992dc8c5f54a1051"
+  },
+  "notes": [],
+  "notes_total": 0
+ }
+}

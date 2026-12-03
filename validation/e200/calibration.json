@@ -1,0 +1,1528 @@
+{
+ "experiment": "E-200",
+ "decision": "D-441",
+ "label": "in-sample: these rows set the scales; coverage after calibration describes the fit and is not an out-of-sample test",
+ "registration_sha256": "e1b24d47aea72cfbbabc9bcf9b4b719c2478ea2468dd8306b49b8a30f60609d4",
+ "rule": "split-conformal per side: in a cell of n rows, L_side = the k-th smallest s_side with k = ceil((n + 1) x 0.9) (the largest if k > n), then L = min(3, max(1, L)). Floor 1: ranges are only ever widened, never narrowed. Cap 3 (G-D). Each side targets nine outcomes in ten on its own side, so the 80% range targets eight in ten.",
+ "cells": "state: level x window (h1_5, h2_6) x regime (above, normal). county: level x window x regime x group, group = small (as-of five-year total under 20 homes, size band 1), urban (county type urban, band 2 or more) or other. A cell with fewer than 60 rows (the D-327 regime floor) takes, in order, its pooled cell without the regime (county: level x window x group), then level x window (every row, rows with no regime included). A production state with no regime at the origin (Washington, North Carolina, Michigan, Montana) takes the cell without the regime. Production counties take their state's regime, county type (pipeline county type rule) and size band from the as-of five-year total.",
+ "windows": {
+  "h1_5": {
+   "rows_file_sha256": "ecaee485391ed8ee08fff0797430e21edd1198f270b5fc861725dd7882e54af0",
+   "origins": [
+    1995,
+    1996,
+    1997,
+    1998,
+    1999,
+    2000,
+    2001,
+    2002,
+    2003,
+    2004
+   ],
+   "state": {
+    "rows": 270,
+    "rows_zero_width_left_out": 0,
+    "in_sample_fitted": {
+     "rows": 270,
+     "states": 45,
+     "coverage_80_before": 0.6444,
+     "coverage_80_after": 0.8444,
+     "share_below_before": 0.2815,
+     "share_below_after": 0.0815,
+     "wis_before": 0.1425,
+     "wis_after": 0.1367,
+     "wis_difference": -0.0058,
+     "wis_difference_se_state_clustered": 0.0043,
+     "worse_on_wis": false,
+     "worse_on_band_distance": false,
+     "no_worse": true
+    },
+    "in_sample_production": {
+     "rows": 270,
+     "states": 45,
+     "coverage_80_before": 0.6444,
+     "coverage_80_after": 0.6444,
+     "share_below_before": 0.2815,
+     "share_below_after": 0.2815,
+     "wis_before": 0.1425,
+     "wis_after": 0.1425,
+     "wis_difference": 0.0,
+     "wis_difference_se_state_clustered": 0.0,
+     "worse_on_wis": false,
+     "worse_on_band_distance": false,
+     "no_worse": true
+    },
+    "by_cell": {
+     "above": {
+      "rows": 212,
+      "states": 42,
+      "coverage_80_before": 0.6274,
+      "coverage_80_after": 0.6274,
+      "share_below_before": 0.316,
+      "share_below_after": 0.316,
+      "wis_before": 0.1466,
+      "wis_after": 0.1466,
+      "wis_difference": 0.0,
+      "wis_difference_se_state_clustered": 0.0,
+      "worse_on_wis": false,
+      "worse_on_band_distance": false,
+      "no_worse": true
+     },
+     "all": {
+      "rows": 58,
+      "states": 16,
+      "coverage_80_before": 0.7069,
+      "coverage_80_after": 0.7069,
+      "share_below_before": 0.1552,
+      "share_below_after": 0.1552,
+      "wis_before": 0.1276,
+      "wis_after": 0.1276,
+      "wis_difference": 0.0,
+      "wis_difference_se_state_clustered": 0.0,
+      "worse_on_wis": false,
+      "worse_on_band_distance": false,
+      "no_worse": true
+     }
+    },
+    "by_origin": {
+     "1999": {
+      "rows": 45,
+      "states": 45,
+      "coverage_80_before": 0.8667,
+      "coverage_80_after": 0.8667,
+      "share_below_before": 0.0667,
+      "share_below_after": 0.0667,
+      "wis_before": 0.0734,
+      "wis_after": 0.0734,
+      "wis_difference": 0.0,
+      "wis_difference_se_state_clustered": 0.0,
+      "worse_on_wis": false,
+      "worse_on_band_distance": false,
+      "no_worse": true
+     },
+     "2000": {
+      "rows": 45,
+      "states": 45,
+      "coverage_80_before": 0.8889,
+      "coverage_80_after": 0.8889,
+      "share_below_before": 0.0444,
+      "share_below_after": 0.0444,
+      "wis_before": 0.0838,
+      "wis_after": 0.0838,
+      "wis_difference": 0.0,
+      "wis_difference_se_state_clustered": 0.0,
+      "worse_on_wis": false,
+      "worse_on_band_distance": false,
+      "no_worse": true
+     },
+     "2001": {
+      "rows": 45,
+      "states": 45,
+      "coverage_80_before": 0.7556,
+      "coverage_80_after": 0.7556,
+      "share_below_before": 0.1111,
+      "share_below_after": 0.1111,
+      "wis_before": 0.1021,
+      "wis_after": 0.1021,
+      "wis_difference": 0.0,
+      "wis_difference_se_state_clustered": 0.0,
+      "worse_on_wis": false,
+      "worse_on_band_distance": false,
+      "no_worse": true
+     },
+     "2002": {
+      "rows": 45,
+      "states": 45,
+      "coverage_80_before": 0.6889,
+      "coverage_80_after": 0.6889,
+      "share_below_before": 0.1556,
+      "share_below_after": 0.1556,
+      "wis_before": 0.1104,
+      "wis_after": 0.1104,
+      "wis_difference": 0.0,
+      "wis_difference_se_state_clustered": 0.0,
+      "worse_on_wis": false,
+      "worse_on_band_distance": false,
+      "no_worse": true
+     },
+     "2003": {
+      "rows": 45,
+      "states": 45,
+      "coverage_80_before": 0.5333,
+      "coverage_80_after": 0.5333,
+      "share_below_before": 0.4444,
+      "share_below_after": 0.4444,
+      "wis_before": 0.1477,
+      "wis_after": 0.1477,
+      "wis_difference": 0.0,
+      "wis_difference_se_state_clustered": 0.0,
+      "worse_on_wis": false,
+      "worse_on_band_distance": false,
+      "no_worse": true
+     },
+     "2004": {
+      "rows": 45,
+      "states": 45,
+      "coverage_80_before": 0.1333,
+      "coverage_80_after": 0.1333,
+      "share_below_before": 0.8667,
+      "share_below_after": 0.8667,
+      "wis_before": 0.3374,
+      "wis_after": 0.3374,
+      "wis_difference": 0.0,
+      "wis_difference_se_state_clustered": 0.0,
+      "worse_on_wis": false,
+      "worse_on_band_distance": false,
+      "no_worse": true
+     }
+    },
+    "scales_fitted": {
+     "above": {
+      "lo": 2.7956121367993467,
+      "hi": 1.0,
+      "rows": 212
+     },
+     "all": {
+      "lo": 2.4979799965906837,
+      "hi": 1.0,
+      "rows": 270
+     }
+    },
+    "scales_production": {
+     "above": {
+      "lo": 1.0,
+      "hi": 1.0,
+      "rows": 212,
+      "fitted_lo": 2.7956121367993467,
+      "fitted_hi": 1.0,
+      "set_to_1": [
+       "block-out check failed at this level and window",
+       "calm-period check failed for this cell"
+      ]
+     },
+     "all": {
+      "lo": 1.0,
+      "hi": 1.0,
+      "rows": 270,
+      "fitted_lo": 2.4979799965906837,
+      "fitted_hi": 1.0,
+      "set_to_1": [
+       "block-out check failed at this level and window",
+       "calm-period check failed for this cell"
+      ]
+     }
+    }
+   },
+   "county": {
+    "rows": 15893,
+    "rows_zero_width_left_out": 69,
+    "in_sample_fitted": {
+     "rows": 15893,
+     "states": 45,
+     "coverage_80_before": 0.7415,
+     "coverage_80_after": 0.7961,
+     "share_below_before": 0.1207,
+     "share_below_after": 0.0974,
+     "wis_before": 0.3423,
+     "wis_after": 0.3328,
+     "wis_difference": -0.0095,
+     "wis_difference_se_state_clustered": 0.0019,
+     "worse_on_wis": false,
+     "worse_on_band_distance": false,
+     "no_worse": true
+    },
+    "in_sample_production": {
+     "rows": 15893,
+     "states": 45,
+     "coverage_80_before": 0.7415,
+     "coverage_80_after": 0.7961,
+     "share_below_before": 0.1207,
+     "share_below_after": 0.0974,
+     "wis_before": 0.3423,
+     "wis_after": 0.3328,
+     "wis_difference": -0.0095,
+     "wis_difference_se_state_clustered": 0.0019,
+     "worse_on_wis": false,
+     "worse_on_band_distance": false,
+     "no_worse": true
+    },
+    "by_cell": {
+     "other|above": {
+      "rows": 12429,
+      "states": 42,
+      "coverage_80_before": 0.7895,
+      "coverage_80_after": 0.8007,
+      "share_below_before": 0.1111,
+      "share_below_after": 0.0999,
+      "wis_before": 0.2889,
+      "wis_after": 0.2889,
+      "wis_difference": -0.0,
+      "wis_difference_se_state_clustered": 0.0002,
+      "worse_on_wis": false,
+      "worse_on_band_distance": false,
+      "no_worse": true
+     },
+     "other": {
+      "rows": 0
+     },
+     "all": {
+      "rows": 0
+     },
+     "small|above": {
+      "rows": 1617,
+      "states": 30,
+      "coverage_80_before": 0.3834,
+      "coverage_80_after": 0.7378,
+      "share_below_before": 0.2257,
+      "share_below_after": 0.0989,
+      "wis_before": 0.7825,
+      "wis_after": 0.7001,
+      "wis_difference": -0.0824,
+      "wis_difference_se_state_clustered": 0.0091,
+      "worse_on_wis": false,
+      "worse_on_band_distance": false,
+      "no_worse": true
+     },
+     "small": {
+      "rows": 0
+     },
+     "other|normal": {
+      "rows": 1269,
+      "states": 16,
+      "coverage_80_before": 0.7533,
+      "coverage_80_after": 0.8243,
+      "share_below_before": 0.0764,
+      "share_below_after": 0.0764,
+      "wis_before": 0.2931,
+      "wis_after": 0.2871,
+      "wis_difference": -0.006,
+      "wis_difference_se_state_clustered": 0.0029,
+      "worse_on_wis": false,
+      "worse_on_band_distance": false,
+      "no_worse": true
+     },
+     "urban|normal": {
+      "rows": 78,
+      "states": 8,
+      "coverage_80_before": 0.8333,
+      "coverage_80_after": 0.8974,
+      "share_below_before": 0.0256,
+      "share_below_after": 0.0256,
+      "wis_before": 0.2446,
+      "wis_after": 0.2442,
+      "wis_difference": -0.0004,
+      "wis_difference_se_state_clustered": 0.0061,
+      "worse_on_wis": false,
+      "worse_on_band_distance": false,
+      "no_worse": true
+     },
+     "urban": {
+      "rows": 0
+     },
+     "urban|above": {
+      "rows": 367,
+      "states": 19,
+      "coverage_80_before": 0.7602,
+      "coverage_80_after": 0.8093,
+      "share_below_before": 0.1253,
+      "share_below_after": 0.0954,
+      "wis_before": 0.277,
+      "wis_after": 0.2763,
+      "wis_difference": -0.0007,
+      "wis_difference_se_state_clustered": 0.0019,
+      "worse_on_wis": false,
+      "worse_on_band_distance": false,
+      "no_worse": true
+     },
+     "small|normal": {
+      "rows": 133,
+      "states": 5,
+      "coverage_80_before": 0.391,
+      "coverage_80_after": 0.7068,
+      "share_below_before": 0.2105,
+      "share_below_after": 0.0902,
+      "wis_before": 0.6893,
+      "wis_after": 0.6216,
+      "wis_difference": -0.0677,
+      "wis_difference_se_state_clustered": 0.0149,
+      "worse_on_wis": false,
+      "worse_on_band_distance": false,
+      "no_worse": true
+     }
+    },
+    "by_origin": {
+     "1999": {
+      "rows": 2646,
+      "states": 45,
+      "coverage_80_before": 0.7842,
+      "coverage_80_after": 0.8356,
+      "share_below_before": 0.1077,
+      "share_below_after": 0.085,
+      "wis_before": 0.3221,
+      "wis_after": 0.316,
+      "wis_difference": -0.0061,
+      "wis_difference_se_state_clustered": 0.0014,
+      "worse_on_wis": false,
+      "worse_on_band_distance": false,
+      "no_worse": true
+     },
+     "2000": {
+      "rows": 2649,
+      "states": 45,
+      "coverage_80_before": 0.758,
+      "coverage_80_after": 0.8075,
+      "share_below_before": 0.0978,
+      "share_below_after": 0.0797,
+      "wis_before": 0.33,
+      "wis_after": 0.3209,
+      "wis_difference": -0.0091,
+      "wis_difference_se_state_clustered": 0.0022,
+      "worse_on_wis": false,
+      "worse_on_band_distance": false,
+      "no_worse": true
+     },
+     "2001": {
+      "rows": 2648,
+      "states": 45,
+      "coverage_80_before": 0.7436,
+      "coverage_80_after": 0.7976,
+      "share_below_before": 0.0853,
+      "share_below_after": 0.0676,
+      "wis_before": 0.3456,
+      "wis_after": 0.3352,
+      "wis_difference": -0.0104,
+      "wis_difference_se_state_clustered": 0.0027,
+      "worse_on_wis": false,
+      "worse_on_band_distance": false,
+      "no_worse": true
+     },
+     "2002": {
+      "rows": 2648,
+      "states": 45,
+      "coverage_80_before": 0.7387,
+      "coverage_80_after": 0.7953,
+      "share_below_before": 0.0865,
+      "share_below_after": 0.0657,
+      "wis_before": 0.3387,
+      "wis_after": 0.3293,
+      "wis_difference": -0.0093,
+      "wis_difference_se_state_clustered": 0.0024,
+      "worse_on_wis": false,
+      "worse_on_band_distance": false,
+      "no_worse": true
+     },
+     "2003": {
+      "rows": 2650,
+      "states": 45,
+      "coverage_80_before": 0.7415,
+      "coverage_80_after": 0.7943,
+      "share_below_before": 0.1196,
+      "share_below_after": 0.0947,
+      "wis_before": 0.3473,
+      "wis_after": 0.3377,
+      "wis_difference": -0.0097,
+      "wis_difference_se_state_clustered": 0.002,
+      "worse_on_wis": false,
+      "worse_on_band_distance": false,
+      "no_worse": true
+     },
+     "2004": {
+      "rows": 2652,
+      "states": 45,
+      "coverage_80_before": 0.6833,
+      "coverage_80_after": 0.7462,
+      "share_below_before": 0.2274,
+      "share_below_after": 0.1916,
+      "wis_before": 0.37,
+      "wis_after": 0.3578,
+      "wis_difference": -0.0122,
+      "wis_difference_se_state_clustered": 0.0026,
+      "worse_on_wis": false,
+      "worse_on_band_distance": false,
+      "no_worse": true
+     }
+    },
+    "scales_fitted": {
+     "other|above": {
+      "lo": 1.074337315006489,
+      "hi": 1.0,
+      "rows": 12429
+     },
+     "other": {
+      "lo": 1.0519499976166542,
+      "hi": 1.0348184438934698,
+      "rows": 13698
+     },
+     "all": {
+      "lo": 1.1515189499583132,
+      "hi": 1.276396297702629,
+      "rows": 15893
+     },
+     "small|above": {
+      "lo": 2.2232231254028934,
+      "hi": 3.0,
+      "rows": 1617
+     },
+     "small": {
+      "lo": 2.2200095655041796,
+      "hi": 3.0,
+      "rows": 1750
+     },
+     "other|normal": {
+      "lo": 1.0,
+      "hi": 1.3085465865030417,
+      "rows": 1269
+     },
+     "urban|normal": {
+      "lo": 1.0,
+      "hi": 1.3650498854777793,
+      "rows": 78
+     },
+     "urban": {
+      "lo": 1.0869128181202785,
+      "hi": 1.1395933964534226,
+      "rows": 445
+     },
+     "urban|above": {
+      "lo": 1.1530336545881734,
+      "hi": 1.1339462334607946,
+      "rows": 367
+     },
+     "small|normal": {
+      "lo": 2.2480208991128796,
+      "hi": 3.0,
+      "rows": 133
+     }
+    },
+    "scales_production": {
+     "other|above": {
+      "lo": 1.074337315006489,
+      "hi": 1.0,
+      "rows": 12429
+     },
+     "other": {
+      "lo": 1.0519499976166542,
+      "hi": 1.0348184438934698,
+      "rows": 13698
+     },
+     "all": {
+      "lo": 1.1515189499583132,
+      "hi": 1.276396297702629,
+      "rows": 15893
+     },
+     "small|above": {
+      "lo": 2.2232231254028934,
+      "hi": 3.0,
+      "rows": 1617
+     },
+     "small": {
+      "lo": 2.2200095655041796,
+      "hi": 3.0,
+      "rows": 1750
+     },
+     "other|normal": {
+      "lo": 1.0,
+      "hi": 1.3085465865030417,
+      "rows": 1269
+     },
+     "urban|normal": {
+      "lo": 1.0,
+      "hi": 1.3650498854777793,
+      "rows": 78
+     },
+     "urban": {
+      "lo": 1.0869128181202785,
+      "hi": 1.1395933964534226,
+      "rows": 445
+     },
+     "urban|above": {
+      "lo": 1.1530336545881734,
+      "hi": 1.1339462334607946,
+      "rows": 367
+     },
+     "small|normal": {
+      "lo": 2.2480208991128796,
+      "hi": 3.0,
+      "rows": 133
+     }
+    }
+   }
+  },
+  "h2_6": {
+   "rows_file_sha256": "043914229446b45efa186fbb0641e4bc8abbd0a1384206768d196e545bf16ab5",
+   "origins": [
+    1995,
+    1996,
+    1997,
+    1998,
+    1999,
+    2000,
+    2001,
+    2002,
+    2003,
+    2004
+   ],
+   "state": {
+    "rows": 225,
+    "rows_zero_width_left_out": 0,
+    "in_sample_fitted": {
+     "rows": 225,
+     "states": 45,
+     "coverage_80_before": 0.4889,
+     "coverage_80_after": 0.76,
+     "share_below_before": 0.4622,
+     "share_below_after": 0.1911,
+     "wis_before": 0.2425,
+     "wis_after": 0.2044,
+     "wis_difference": -0.0381,
+     "wis_difference_se_state_clustered": 0.0065,
+     "worse_on_wis": false,
+     "worse_on_band_distance": false,
+     "no_worse": true
+    },
+    "in_sample_production": {
+     "rows": 225,
+     "states": 45,
+     "coverage_80_before": 0.4889,
+     "coverage_80_after": 0.4889,
+     "share_below_before": 0.4622,
+     "share_below_after": 0.4622,
+     "wis_before": 0.2425,
+     "wis_after": 0.2425,
+     "wis_difference": 0.0,
+     "wis_difference_se_state_clustered": 0.0,
+     "worse_on_wis": false,
+     "worse_on_band_distance": false,
+     "no_worse": true
+    },
+    "by_cell": {
+     "above": {
+      "rows": 181,
+      "states": 42,
+      "coverage_80_before": 0.4696,
+      "coverage_80_after": 0.4696,
+      "share_below_before": 0.4862,
+      "share_below_after": 0.4862,
+      "wis_before": 0.2541,
+      "wis_after": 0.2541,
+      "wis_difference": 0.0,
+      "wis_difference_se_state_clustered": 0.0,
+      "worse_on_wis": false,
+      "worse_on_band_distance": false,
+      "no_worse": true
+     },
+     "all": {
+      "rows": 44,
+      "states": 13,
+      "coverage_80_before": 0.5682,
+      "coverage_80_after": 0.5682,
+      "share_below_before": 0.3636,
+      "share_below_after": 0.3636,
+      "wis_before": 0.1945,
+      "wis_after": 0.1945,
+      "wis_difference": 0.0,
+      "wis_difference_se_state_clustered": 0.0,
+      "worse_on_wis": false,
+      "worse_on_band_distance": false,
+      "no_worse": true
+     }
+    },
+    "by_origin": {
+     "2000": {
+      "rows": 45,
+      "states": 45,
+      "coverage_80_before": 0.8222,
+      "coverage_80_after": 0.8222,
+      "share_below_before": 0.1111,
+      "share_below_after": 0.1111,
+      "wis_before": 0.1018,
+      "wis_after": 0.1018,
+      "wis_difference": 0.0,
+      "wis_difference_se_state_clustered": 0.0,
+      "worse_on_wis": false,
+      "worse_on_band_distance": false,
+      "no_worse": true
+     },
+     "2001": {
+      "rows": 45,
+      "states": 45,
+      "coverage_80_before": 0.6889,
+      "coverage_80_after": 0.6889,
+      "share_below_before": 0.1778,
+      "share_below_after": 0.1778,
+      "wis_before": 0.1159,
+      "wis_after": 0.1159,
+      "wis_difference": 0.0,
+      "wis_difference_se_state_clustered": 0.0,
+      "worse_on_wis": false,
+      "worse_on_band_distance": false,
+      "no_worse": true
+     },
+     "2002": {
+      "rows": 45,
+      "states": 45,
+      "coverage_80_before": 0.6,
+      "coverage_80_after": 0.6,
+      "share_below_before": 0.3556,
+      "share_below_after": 0.3556,
+      "wis_before": 0.1442,
+      "wis_after": 0.1442,
+      "wis_difference": 0.0,
+      "wis_difference_se_state_clustered": 0.0,
+      "worse_on_wis": false,
+      "worse_on_band_distance": false,
+      "no_worse": true
+     },
+     "2003": {
+      "rows": 45,
+      "states": 45,
+      "coverage_80_before": 0.2889,
+      "coverage_80_after": 0.2889,
+      "share_below_before": 0.7111,
+      "share_below_after": 0.7111,
+      "wis_before": 0.2823,
+      "wis_after": 0.2823,
+      "wis_difference": 0.0,
+      "wis_difference_se_state_clustered": 0.0,
+      "worse_on_wis": false,
+      "worse_on_band_distance": false,
+      "no_worse": true
+     },
+     "2004": {
+      "rows": 45,
+      "states": 45,
+      "coverage_80_before": 0.0444,
+      "coverage_80_after": 0.0444,
+      "share_below_before": 0.9556,
+      "share_below_after": 0.9556,
+      "wis_before": 0.5682,
+      "wis_after": 0.5682,
+      "wis_difference": 0.0,
+      "wis_difference_se_state_clustered": 0.0,
+      "worse_on_wis": false,
+      "worse_on_band_distance": false,
+      "no_worse": true
+     }
+    },
+    "scales_fitted": {
+     "above": {
+      "lo": 3.0,
+      "hi": 1.0,
+      "rows": 181
+     },
+     "all": {
+      "lo": 3.0,
+      "hi": 1.0,
+      "rows": 225
+     }
+    },
+    "scales_production": {
+     "above": {
+      "lo": 1.0,
+      "hi": 1.0,
+      "rows": 181,
+      "fitted_lo": 3.0,
+      "fitted_hi": 1.0,
+      "set_to_1": [
+       "block-out check failed at this level and window",
+       "calm-period check failed for this cell"
+      ]
+     },
+     "all": {
+      "lo": 1.0,
+      "hi": 1.0,
+      "rows": 225,
+      "fitted_lo": 3.0,
+      "fitted_hi": 1.0,
+      "set_to_1": [
+       "block-out check failed at this level and window",
+       "calm-period check failed for this cell"
+      ]
+     }
+    }
+   },
+   "county": {
+    "rows": 13246,
+    "rows_zero_width_left_out": 54,
+    "in_sample_fitted": {
+     "rows": 13246,
+     "states": 45,
+     "coverage_80_before": 0.7021,
+     "coverage_80_after": 0.7987,
+     "share_below_before": 0.1662,
+     "share_below_after": 0.0992,
+     "wis_before": 0.3951,
+     "wis_after": 0.3817,
+     "wis_difference": -0.0134,
+     "wis_difference_se_state_clustered": 0.0023,
+     "worse_on_wis": false,
+     "worse_on_band_distance": false,
+     "no_worse": true
+    },
+    "in_sample_production": {
+     "rows": 13246,
+     "states": 45,
+     "coverage_80_before": 0.7021,
+     "coverage_80_after": 0.7987,
+     "share_below_before": 0.1662,
+     "share_below_after": 0.0992,
+     "wis_before": 0.3951,
+     "wis_after": 0.3817,
+     "wis_difference": -0.0134,
+     "wis_difference_se_state_clustered": 0.0023,
+     "worse_on_wis": false,
+     "worse_on_band_distance": false,
+     "no_worse": true
+    },
+    "by_cell": {
+     "other|above": {
+      "rows": 10485,
+      "states": 42,
+      "coverage_80_before": 0.7462,
+      "coverage_80_after": 0.8073,
+      "share_below_before": 0.161,
+      "share_below_after": 0.0999,
+      "wis_before": 0.3415,
+      "wis_after": 0.3379,
+      "wis_difference": -0.0037,
+      "wis_difference_se_state_clustered": 0.0013,
+      "worse_on_wis": false,
+      "worse_on_band_distance": false,
+      "no_worse": true
+     },
+     "other": {
+      "rows": 0
+     },
+     "all": {
+      "rows": 0
+     },
+     "small|above": {
+      "rows": 1358,
+      "states": 29,
+      "coverage_80_before": 0.3932,
+      "coverage_80_after": 0.732,
+      "share_below_before": 0.2165,
+      "share_below_after": 0.0987,
+      "wis_before": 0.8186,
+      "wis_after": 0.729,
+      "wis_difference": -0.0895,
+      "wis_difference_se_state_clustered": 0.0102,
+      "worse_on_wis": false,
+      "worse_on_band_distance": false,
+      "no_worse": true
+     },
+     "small": {
+      "rows": 0
+     },
+     "other|normal": {
+      "rows": 909,
+      "states": 13,
+      "coverage_80_before": 0.7063,
+      "coverage_80_after": 0.802,
+      "share_below_before": 0.1276,
+      "share_below_after": 0.099,
+      "wis_before": 0.3401,
+      "wis_after": 0.3357,
+      "wis_difference": -0.0044,
+      "wis_difference_se_state_clustered": 0.0025,
+      "worse_on_wis": false,
+      "worse_on_band_distance": false,
+      "no_worse": true
+     },
+     "urban": {
+      "rows": 52,
+      "states": 6,
+      "coverage_80_before": 0.8462,
+      "coverage_80_after": 0.9038,
+      "share_below_before": 0.0577,
+      "share_below_after": 0.0192,
+      "wis_before": 0.2624,
+      "wis_after": 0.2779,
+      "wis_difference": 0.0155,
+      "wis_difference_se_state_clustered": 0.0069,
+      "worse_on_wis": true,
+      "worse_on_band_distance": false,
+      "no_worse": false
+     },
+     "urban|above": {
+      "rows": 319,
+      "states": 19,
+      "coverage_80_before": 0.6614,
+      "coverage_80_after": 0.8056,
+      "share_below_before": 0.2288,
+      "share_below_after": 0.0972,
+      "wis_before": 0.3775,
+      "wis_after": 0.3689,
+      "wis_difference": -0.0086,
+      "wis_difference_se_state_clustered": 0.0052,
+      "worse_on_wis": false,
+      "worse_on_band_distance": false,
+      "no_worse": true
+     },
+     "small|normal": {
+      "rows": 123,
+      "states": 5,
+      "coverage_80_before": 0.3659,
+      "coverage_80_after": 0.7073,
+      "share_below_before": 0.2276,
+      "share_below_after": 0.0894,
+      "wis_before": 0.7953,
+      "wis_after": 0.6969,
+      "wis_difference": -0.0984,
+      "wis_difference_se_state_clustered": 0.0197,
+      "worse_on_wis": false,
+      "worse_on_band_distance": false,
+      "no_worse": true
+     }
+    },
+    "by_origin": {
+     "2000": {
+      "rows": 2648,
+      "states": 45,
+      "coverage_80_before": 0.7564,
+      "coverage_80_after": 0.8285,
+      "share_below_before": 0.0944,
+      "share_below_after": 0.0525,
+      "wis_before": 0.3616,
+      "wis_after": 0.3557,
+      "wis_difference": -0.0059,
+      "wis_difference_se_state_clustered": 0.0031,
+      "worse_on_wis": false,
+      "worse_on_band_distance": false,
+      "no_worse": true
+     },
+     "2001": {
+      "rows": 2648,
+      "states": 45,
+      "coverage_80_before": 0.736,
+      "coverage_80_after": 0.8123,
+      "share_below_before": 0.094,
+      "share_below_after": 0.054,
+      "wis_before": 0.3714,
+      "wis_after": 0.3648,
+      "wis_difference": -0.0067,
+      "wis_difference_se_state_clustered": 0.0029,
+      "worse_on_wis": false,
+      "worse_on_band_distance": false,
+      "no_worse": true
+     },
+     "2002": {
+      "rows": 2648,
+      "states": 45,
+      "coverage_80_before": 0.736,
+      "coverage_80_after": 0.8218,
+      "share_below_before": 0.1167,
+      "share_below_after": 0.0634,
+      "wis_before": 0.3673,
+      "wis_after": 0.3592,
+      "wis_difference": -0.0081,
+      "wis_difference_se_state_clustered": 0.0025,
+      "worse_on_wis": false,
+      "worse_on_band_distance": false,
+      "no_worse": true
+     },
+     "2003": {
+      "rows": 2650,
+      "states": 45,
+      "coverage_80_before": 0.6902,
+      "coverage_80_after": 0.797,
+      "share_below_before": 0.194,
+      "share_below_after": 0.1121,
+      "wis_before": 0.3977,
+      "wis_after": 0.382,
+      "wis_difference": -0.0157,
+      "wis_difference_se_state_clustered": 0.0025,
+      "worse_on_wis": false,
+      "worse_on_band_distance": false,
+      "no_worse": true
+     },
+     "2004": {
+      "rows": 2652,
+      "states": 45,
+      "coverage_80_before": 0.592,
+      "coverage_80_after": 0.7338,
+      "share_below_before": 0.3318,
+      "share_below_after": 0.2138,
+      "wis_before": 0.4775,
+      "wis_after": 0.4466,
+      "wis_difference": -0.0309,
+      "wis_difference_se_state_clustered": 0.0025,
+      "worse_on_wis": false,
+      "worse_on_band_distance": false,
+      "no_worse": true
+     }
+    },
+    "scales_fitted": {
+     "other|above": {
+      "lo": 1.3382445618821346,
+      "hi": 1.0,
+      "rows": 10485
+     },
+     "other": {
+      "lo": 1.327994285047729,
+      "hi": 1.0,
+      "rows": 11394
+     },
+     "all": {
+      "lo": 1.4054061470410486,
+      "hi": 1.2456792641101473,
+      "rows": 13246
+     },
+     "small|above": {
+      "lo": 2.0724733229851373,
+      "hi": 3.0,
+      "rows": 1358
+     },
+     "small": {
+      "lo": 2.0736688140939377,
+      "hi": 3.0,
+      "rows": 1481
+     },
+     "other|normal": {
+      "lo": 1.1707887871091398,
+      "hi": 1.288081171358036,
+      "rows": 909
+     },
+     "urban": {
+      "lo": 1.4990335460698536,
+      "hi": 1.1162308468037074,
+      "rows": 371
+     },
+     "urban|above": {
+      "lo": 1.5884616184374112,
+      "hi": 1.1842547185085601,
+      "rows": 319
+     },
+     "small|normal": {
+      "lo": 2.171866067697166,
+      "hi": 3.0,
+      "rows": 123
+     }
+    },
+    "scales_production": {
+     "other|above": {
+      "lo": 1.3382445618821346,
+      "hi": 1.0,
+      "rows": 10485
+     },
+     "other": {
+      "lo": 1.327994285047729,
+      "hi": 1.0,
+      "rows": 11394
+     },
+     "all": {
+      "lo": 1.4054061470410486,
+      "hi": 1.2456792641101473,
+      "rows": 13246
+     },
+     "small|above": {
+      "lo": 2.0724733229851373,
+      "hi": 3.0,
+      "rows": 1358
+     },
+     "small": {
+      "lo": 2.0736688140939377,
+      "hi": 3.0,
+      "rows": 1481
+     },
+     "other|normal": {
+      "lo": 1.1707887871091398,
+      "hi": 1.288081171358036,
+      "rows": 909
+     },
+     "urban": {
+      "lo": 1.4990335460698536,
+      "hi": 1.1162308468037074,
+      "rows": 371
+     },
+     "urban|above": {
+      "lo": 1.5884616184374112,
+      "hi": 1.1842547185085601,
+      "rows": 319
+     },
+     "small|normal": {
+      "lo": 2.171866067697166,
+      "hi": 3.0,
+      "rows": 123
+     }
+    }
+   }
+  }
+ },
+ "block_out": {
+  "label": "the only out-of-sample estimate available before the October check scores; still on rows read before (E-188, D-336), so not blind",
+  "h1_5": {
+   "state": {
+    "fit_1995_2000_score_2001_2004": {
+     "scales": {
+      "above": {
+       "lo": 1.0,
+       "hi": 1.0,
+       "rows": 65
+      },
+      "all": {
+       "lo": 1.0,
+       "hi": 1.0,
+       "rows": 90
+      }
+     },
+     "rows": 180,
+     "states": 45,
+     "coverage_80_before": 0.5278,
+     "coverage_80_after": 0.5278,
+     "share_below_before": 0.3944,
+     "share_below_after": 0.3944,
+     "wis_before": 0.1744,
+     "wis_after": 0.1744,
+     "wis_difference": 0.0,
+     "wis_difference_se_state_clustered": 0.0,
+     "worse_on_wis": false,
+     "worse_on_band_distance": false,
+     "no_worse": true
+    },
+    "fit_2001_2004_score_1995_2000": {
+     "scales": {
+      "above": {
+       "lo": 3.0,
+       "hi": 1.0,
+       "rows": 147
+      },
+      "all": {
+       "lo": 3.0,
+       "hi": 1.0,
+       "rows": 180
+      }
+     },
+     "rows": 90,
+     "states": 45,
+     "coverage_80_before": 0.8778,
+     "coverage_80_after": 0.9333,
+     "share_below_before": 0.0556,
+     "share_below_after": 0.0,
+     "wis_before": 0.0786,
+     "wis_after": 0.1058,
+     "wis_difference": 0.0272,
+     "wis_difference_se_state_clustered": 0.0028,
+     "worse_on_wis": true,
+     "worse_on_band_distance": true,
+     "no_worse": false
+    },
+    "passes": false
+   },
+   "county": {
+    "fit_1995_2000_score_2001_2004": {
+     "scales": {
+      "other|above": {
+       "lo": 1.0,
+       "hi": 1.0,
+       "rows": 3999
+      },
+      "other": {
+       "lo": 1.0,
+       "hi": 1.0072016263059491,
+       "rows": 4598
+      },
+      "all": {
+       "lo": 1.0279107687593751,
+       "hi": 1.1632698705595548,
+       "rows": 5295
+      },
+      "small|above": {
+       "lo": 2.437298232286976,
+       "hi": 3.0,
+       "rows": 508
+      },
+      "small": {
+       "lo": 2.430239973512721,
+       "hi": 3.0,
+       "rows": 549
+      },
+      "other|normal": {
+       "lo": 1.0,
+       "hi": 1.3056063045501607,
+       "rows": 599
+      },
+      "urban": {
+       "lo": 1.0,
+       "hi": 1.169702969796077,
+       "rows": 148
+      },
+      "urban|above": {
+       "lo": 1.0,
+       "hi": 1.1427783032564498,
+       "rows": 111
+      }
+     },
+     "rows": 10598,
+     "states": 45,
+     "coverage_80_before": 0.7267,
+     "coverage_80_after": 0.7766,
+     "share_below_before": 0.1297,
+     "share_below_after": 0.1115,
+     "wis_before": 0.3504,
+     "wis_after": 0.3405,
+     "wis_difference": -0.0099,
+     "wis_difference_se_state_clustered": 0.0022,
+     "worse_on_wis": false,
+     "worse_on_band_distance": false,
+     "no_worse": true
+    },
+    "fit_2001_2004_score_1995_2000": {
+     "scales": {
+      "other|above": {
+       "lo": 1.1266170510721583,
+       "hi": 1.0229250541700388,
+       "rows": 8430
+      },
+      "other": {
+       "lo": 1.119042079876685,
+       "hi": 1.0542464086712833,
+       "rows": 9100
+      },
+      "all": {
+       "lo": 1.2024384322219133,
+       "hi": 1.3445214568918802,
+       "rows": 10598
+      },
+      "small|above": {
+       "lo": 2.1312712181944153,
+       "hi": 3.0,
+       "rows": 1109
+      },
+      "small": {
+       "lo": 2.132904292984149,
+       "hi": 3.0,
+       "rows": 1201
+      },
+      "other|normal": {
+       "lo": 1.0348197396167031,
+       "hi": 1.3177434908481875,
+       "rows": 670
+      },
+      "urban": {
+       "lo": 1.3285111098932256,
+       "hi": 1.1339462334607946,
+       "rows": 297
+      },
+      "urban|above": {
+       "lo": 1.369148873986028,
+       "hi": 1.1339462334607946,
+       "rows": 256
+      },
+      "small|normal": {
+       "lo": 2.1929163422139513,
+       "hi": 3.0,
+       "rows": 92
+      }
+     },
+     "rows": 5295,
+     "states": 45,
+     "coverage_80_before": 0.7711,
+     "coverage_80_after": 0.8276,
+     "share_below_before": 0.1027,
+     "share_below_after": 0.0797,
+     "wis_before": 0.3261,
+     "wis_after": 0.3194,
+     "wis_difference": -0.0067,
+     "wis_difference_se_state_clustered": 0.0018,
+     "worse_on_wis": false,
+     "worse_on_band_distance": false,
+     "no_worse": true
+    },
+    "passes": true
+   }
+  },
+  "h2_6": {
+   "state": {
+    "fit_1995_2000_score_2001_2004": {
+     "scales": {
+      "all": {
+       "lo": 1.1594949532047383,
+       "hi": 1.0,
+       "rows": 45
+      }
+     },
+     "rows": 180,
+     "states": 45,
+     "coverage_80_before": 0.4056,
+     "coverage_80_after": 0.4444,
+     "share_below_before": 0.55,
+     "share_below_after": 0.5111,
+     "wis_before": 0.2776,
+     "wis_after": 0.2706,
+     "wis_difference": -0.007,
+     "wis_difference_se_state_clustered": 0.0007,
+     "worse_on_wis": false,
+     "worse_on_band_distance": false,
+     "no_worse": true
+    },
+    "fit_2001_2004_score_1995_2000": {
+     "scales": {
+      "above": {
+       "lo": 3.0,
+       "hi": 1.0,
+       "rows": 147
+      },
+      "all": {
+       "lo": 3.0,
+       "hi": 1.0,
+       "rows": 180
+      }
+     },
+     "rows": 45,
+     "states": 45,
+     "coverage_80_before": 0.8222,
+     "coverage_80_after": 0.9333,
+     "share_below_before": 0.1111,
+     "share_below_after": 0.0,
+     "wis_before": 0.1018,
+     "wis_after": 0.1278,
+     "wis_difference": 0.026,
+     "wis_difference_se_state_clustered": 0.005,
+     "worse_on_wis": true,
+     "worse_on_band_distance": true,
+     "no_worse": false
+    },
+    "passes": false
+   },
+   "county": {
+    "fit_1995_2000_score_2001_2004": {
+     "scales": {
+      "other|above": {
+       "lo": 1.0,
+       "hi": 1.050439389263241,
+       "rows": 2055
+      },
+      "other": {
+       "lo": 1.0,
+       "hi": 1.0801620606322981,
+       "rows": 2294
+      },
+      "all": {
+       "lo": 1.0,
+       "hi": 1.3390925264802345,
+       "rows": 2648
+      },
+      "small|above": {
+       "lo": 2.1524264804509112,
+       "hi": 3.0,
+       "rows": 249
+      },
+      "small": {
+       "lo": 2.1551214446766522,
+       "hi": 3.0,
+       "rows": 280
+      },
+      "other|normal": {
+       "lo": 1.0,
+       "hi": 1.4146941991973323,
+       "rows": 239
+      },
+      "urban": {
+       "lo": 1.0,
+       "hi": 1.2414860531815362,
+       "rows": 74
+      },
+      "urban|above": {
+       "lo": 1.0,
+       "hi": 1.2414860531815362,
+       "rows": 63
+      }
+     },
+     "rows": 10598,
+     "states": 45,
+     "coverage_80_before": 0.6885,
+     "coverage_80_after": 0.741,
+     "share_below_before": 0.1842,
+     "share_below_after": 0.1681,
+     "wis_before": 0.4035,
+     "wis_after": 0.3937,
+     "wis_difference": -0.0098,
+     "wis_difference_se_state_clustered": 0.0024,
+     "worse_on_wis": false,
+     "worse_on_band_distance": false,
+     "no_worse": true
+    },
+    "fit_2001_2004_score_1995_2000": {
+     "scales": {
+      "other|above": {
+       "lo": 1.4318800603578503,
+       "hi": 1.0,
+       "rows": 8430
+      },
+      "other": {
+       "lo": 1.4231287885205717,
+       "hi": 1.0,
+       "rows": 9100
+      },
+      "all": {
+       "lo": 1.5037027799704363,
+       "hi": 1.2320357597347287,
+       "rows": 10598
+      },
+      "small|above": {
+       "lo": 2.0468338131143966,
+       "hi": 3.0,
+       "rows": 1109
+      },
+      "small": {
+       "lo": 2.049815981678951,
+       "hi": 3.0,
+       "rows": 1201
+      },
+      "other|normal": {
+       "lo": 1.2953378986066482,
+       "hi": 1.227624224942885,
+       "rows": 670
+      },
+      "urban": {
+       "lo": 1.696182300316735,
+       "hi": 1.1162308468037074,
+       "rows": 297
+      },
+      "urban|above": {
+       "lo": 1.766247260417695,
+       "hi": 1.2061876727316725,
+       "rows": 256
+      },
+      "small|normal": {
+       "lo": 2.1677969688251255,
+       "hi": 3.0,
+       "rows": 92
+      }
+     },
+     "rows": 2648,
+     "states": 45,
+     "coverage_80_before": 0.7564,
+     "coverage_80_after": 0.8308,
+     "share_below_before": 0.0944,
+     "share_below_after": 0.0491,
+     "wis_before": 0.3616,
+     "wis_after": 0.3581,
+     "wis_difference": -0.0035,
+     "wis_difference_se_state_clustered": 0.0033,
+     "worse_on_wis": false,
+     "worse_on_band_distance": false,
+     "no_worse": true
+    },
+    "passes": true
+   }
+  }
+ },
+ "calm_period": {
+  "label": "rows already seen (criterion one of docs/HUMMING.md); a guard against over-widening calm periods, not a test",
+  "status": "run on the Census Building Permits Survey archive's public copies (data/raw/bps_archive, pipeline/e200_bps_archive.py; every file's SHA-256 equal to the copy E-188 recorded, validation/e200/bps_archive_check.json), under Paul's ruling of 2026-11-26 to keep the sealed folder sealed and use the official public archive",
+  "h1_5": {
+   "rows": 138,
+   "regimes": {
+    "above": 38,
+    "normal": 100,
+    "None": 0
+   },
+   "all_rows": {
+    "rows": 138,
+    "states": 46,
+    "coverage_80_before": 0.9348,
+    "coverage_80_after": 0.971,
+    "share_below_before": 0.0435,
+    "share_below_after": 0.0072,
+    "wis_before": 0.088,
+    "wis_after": 0.1108,
+    "wis_difference": 0.0228,
+    "wis_difference_se_state_clustered": 0.0027,
+    "worse_on_wis": true,
+    "worse_on_band_distance": true,
+    "no_worse": false
+   },
+   "by_cell": {
+    "above": {
+     "rows": 38,
+     "states": 16,
+     "coverage_80_before": 0.8947,
+     "coverage_80_after": 0.9737,
+     "share_below_before": 0.1053,
+     "share_below_after": 0.0263,
+     "wis_before": 0.1061,
+     "wis_after": 0.123,
+     "wis_difference": 0.0169,
+     "wis_difference_se_state_clustered": 0.0101,
+     "worse_on_wis": false,
+     "worse_on_band_distance": true,
+     "no_worse": false
+    },
+    "all": {
+     "rows": 100,
+     "states": 36,
+     "coverage_80_before": 0.95,
+     "coverage_80_after": 0.97,
+     "share_below_before": 0.02,
+     "share_below_after": 0.0,
+     "wis_before": 0.0811,
+     "wis_after": 0.1061,
+     "wis_difference": 0.025,
+     "wis_difference_se_state_clustered": 0.0015,
+     "worse_on_wis": true,
+     "worse_on_band_distance": true,
+     "no_worse": false
+    }
+   }
+  },
+  "h2_6": {
+   "rows": 138,
+   "regimes": {
+    "above": 38,
+    "normal": 100,
+    "None": 0
+   },
+   "all_rows": {
+    "rows": 138,
+    "states": 46,
+    "coverage_80_before": 0.9348,
+    "coverage_80_after": 0.971,
+    "share_below_before": 0.0435,
+    "share_below_after": 0.0072,
+    "wis_before": 0.088,
+    "wis_after": 0.1175,
+    "wis_difference": 0.0295,
+    "wis_difference_se_state_clustered": 0.0031,
+    "worse_on_wis": true,
+    "worse_on_band_distance": true,
+    "no_worse": false
+   },
+   "by_cell": {
+    "above": {
+     "rows": 38,
+     "states": 16,
+     "coverage_80_before": 0.8947,
+     "coverage_80_after": 0.9737,
+     "share_below_before": 0.1053,
+     "share_below_after": 0.0263,
+     "wis_before": 0.1061,
+     "wis_after": 0.1252,
+     "wis_difference": 0.0191,
+     "wis_difference_se_state_clustered": 0.0113,
+     "worse_on_wis": false,
+     "worse_on_band_distance": true,
+     "no_worse": false
+    },
+    "all": {
+     "rows": 100,
+     "states": 36,
+     "coverage_80_before": 0.95,
+     "coverage_80_after": 0.97,
+     "share_below_before": 0.02,
+     "share_below_after": 0.0,
+     "wis_before": 0.0811,
+     "wis_after": 0.1146,
+     "wis_difference": 0.0334,
+     "wis_difference_se_state_clustered": 0.002,
+     "worse_on_wis": true,
+     "worse_on_band_distance": true,
+     "no_worse": false
+    }
+   }
+  }
+ },
+ "access_note": "2026-11-26 17:49:02 EST, before the coordinator's pause: one run of `uv run --frozen python -m pipeline.e200_ranges calibrate` in ~/Projects/permit-f6r-dev (a scratch worktree of f6/ranges at 6e4b67a94) read the E-137 build's raw files (state files st1980a-st1989a and county files co1990a-co1999a) through a symlink, each SHA-256-checked against validation/accuracy/e188_inputs.json, via pipeline.e188_pools.state_series, for the calm check. The values were used only in memory to set regime labels; nothing was printed or committed, and that run's two output files were discarded. This file comes from a rerun in the lane tree, the calm check reading only the Census archive copies."
+}

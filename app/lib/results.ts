@@ -24,7 +24,7 @@ export type Reach = "not_reached" | "uncertain" | null;
 export const OUTSIDE_RANGE = "about one outcome in five falls outside it";
 const rangePhrase = (q: Q) => `with an 80% range of ${formatCount(q[0])} to ${formatCount(q[2])} (${OUTSIDE_RANGE})`;
 
-export function answerLine(o: { policy: string | null; based?: string | null; q: Q | null; current: Q | null; area: string; period: string; kind: ResultKind; economy: Economy; reason?: string | null; reach?: Reach; uncertainWhere?: string | null }): string {
+export function answerLine(o: { policy: string | null; based?: string | null; q: Q | null; current: Q | null; area: string; period: string; kind: ResultKind; economy: Economy; reason?: string | null; notAvailable?: string | null; reach?: Reach; uncertainWhere?: string | null }): string {
   const econ = o.economy === "typical" ? "" : ` under ${o.economy === "expansion" ? "an expansion" : "a downturn"}`;
   if (!o.policy) {
     return o.current
@@ -32,6 +32,8 @@ export function answerLine(o: { policy: string | null; based?: string | null; q:
       : `If nothing changes: the runs report no five-year path for ${o.area}.`;
   }
   const who = o.kind === "official" ? o.policy : `Your policy, based on ${o.based ?? o.policy},`;
+  // Paul (2026-11-30): no figure, only the reason (rail stop data missing), never 0 or a range
+  if (o.notAvailable) return `${o.policy}, added homes in ${o.area}: ${o.notAvailable}.`;
   if (o.reach === "uncertain") return `${o.policy} in ${o.area}: uncertain reach. Glassbox reads the bill as not reaching ${o.uncertainWhere ?? "this place"}, so it counts no added homes here; whether the bill reaches them is a question for counsel.`;
   if (o.reach === "not_reached") return `${o.policy} does not reach ${o.area}: no added homes in any simulated future, so there is no range.`;
   if (!o.q) return `${who} added homes in ${o.area}: no figure${o.reason ? ` (${o.reason})` : " in the runs for this area"}.`;
@@ -108,8 +110,9 @@ export const UNIFORM_NOTE = "Places differ here because of their lots, size and 
 export const MIDDLE_WHY_NOTE = "For missing middle, the share of projects that pay is used only relative to Portland: the figure is Portland's observed rate, scaled by each county's share of projects that pay compared with Portland's. On their own, no small multi-home building (two to four homes) clears the return hurdle in any Pennsylvania county, so the figure does not mean that such buildings pay off there.";
 
 /** The three-part story (Section 8.3): only figures that exist; the rest is marked. */
-export function storyLines(o: { policy: string | null; lotsText: string | null; built: Q | null; area: string; kind: ResultKind; allowed?: string | null; mechanism?: string | null }): string[] {
+export function storyLines(o: { policy: string | null; lotsText: string | null; built: Q | null; area: string; kind: ResultKind; allowed?: string | null; mechanism?: string | null; notAvailable?: string | null }): string[] {
   if (!o.policy) return ["Choose a policy to see its story."];
+  if (o.notAvailable) return [`${o.policy} in ${o.area}: ${o.notAvailable}.`];
   // inventory item 7: a fee or parking policy changes costs, not which lots allow homes
   const one = o.allowed ? `Homes ${o.policy} allows in ${o.area}: ${o.allowed}.`
     : o.mechanism === "fees" || o.mechanism === "parking" ? `${o.policy} changes what a home costs to build, not which lots allow homes, so it unlocks no lots of its own in ${o.area}.`

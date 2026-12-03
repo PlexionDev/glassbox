@@ -1,8 +1,8 @@
 {
  "_extract": {
   "what": "current-law baseline of the published production run for the hero prototype's national view (pipeline/hero_baselines.py, Paul 2026-10-25); same JSON Pointers as the full run",
-  "full_run_bytes": 6471423,
-  "full_run_sha256": "4352c0f9f87f4f6575d7764cf499aaca2497a587e547d427a683e2e91f20251c",
+  "full_run_bytes": 6471954,
+  "full_run_sha256": "d79633a46d6fd540eefaf381b20928dafe7bebfe5b71f6fa40e9a04f91d17473",
   "remake": "node cli/run.ts --state 06 --sensitivity skip (model-freeze-3 medians and ranges; D-345)"
  },
  "baseline": {
@@ -180,6 +180,12 @@
     "table_sha256": "30b032404e983b5211bf55903353cf05ae861b36a8244a58581e295210a231ed"
    },
    {
+    "source": "ntd_facility_rail_stations",
+    "version": "2024 NTD Annual Data, Facility Inventory (report year 2024), as published on data.transportation.gov",
+    "fetched_at": "2026-12-01T22:34:36+00:00",
+    "table_sha256": "5ea091fef0d881b93f93533989734ff0a70cc0f0340d818fb60150cc302121c3"
+   },
+   {
     "source": "openfema_nfip_policies",
     "version": "OpenFEMA NfipPolicies v3 (v2 retired 2026-10-15); data set refreshed 2026-09-09 (monthly); policy terms effective 2025-09-01 to 2026-08-31",
     "fetched_at": "2026-10-15T18:31:48+00:00",
@@ -225,6 +231,6 @@
   },
   "note": "Live downloads can change when publishers revise data; the table checksums show whether yours match."
  },
- "run_id": "62233d80030f",
+ "run_id": "a0a6eeae16ef",
  "state_fips": "06"
 }
