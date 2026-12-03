@@ -4,34 +4,18 @@
  "total": 3,
  "states": {
   "33": {
-   "status": "accepted (E-200)",
+   "status": "match",
    "report": "match",
-   "changed": {},
    "seconds": 3.5
   },
   "42": {
-   "status": "accepted (E-200)",
-   "report": "accepted (E-200)",
-   "changed": {},
+   "status": "match",
+   "report": "match",
    "seconds": 8.5
   },
   "44": {
-   "status": "accepted (E-200)",
-   "report": "accepted (E-200)",
-   "changed": {
-    "missing_middle_benchmark_five_year_p50": [
-     919,
-     574
-    ],
-    "constraint_zoning": [
-     0,
-     4
-    ],
-    "constraint_none dominant": [
-     4,
-     0
-    ]
-   },
+   "status": "match",
+   "report": "match",
    "seconds": 1.6
   }
  }
