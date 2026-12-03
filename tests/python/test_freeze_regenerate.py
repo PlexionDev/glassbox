@@ -294,3 +294,16 @@ def test_hero_baselines_are_checked_against_the_moved_aside_extracts():
     record reads the same in a rebuild from nothing as in place."""
     step = next(c for c in G.STEPS if "pipeline.hero_baselines" in c)
     assert (G.ROOT / step[step.index("--published") + 1]) == G.PREVIOUS / "docs/generated/runs"
+
+
+def test_version_change_skips_only_the_two_reproduction_checks():
+    """D-452: --version-change replaces only the reach file's and the hero baselines' comparison with the earlier model's
+    published files; every other step is the same command."""
+    from pipeline import freeze_regenerate as F
+    vc = F.version_change_steps()
+    assert len(vc) == len(F.STEPS)
+    changed = [(a, b) for a, b in zip(F.STEPS, vc) if list(a) != b]
+    assert len(changed) == 2
+    assert any("pipeline.reach_uncertain" in b and b[b.index("--committed") + 1] == "none" for _, b in changed)
+    assert any("pipeline.hero_baselines" in b and b[b.index("--published") + 1] == "none" for _, b in changed)
+    assert not any("ks_sb418" in c for cmd in F.STEPS for c in cmd)

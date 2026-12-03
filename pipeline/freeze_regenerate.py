@@ -120,8 +120,10 @@ STEPS = (
     [sys.executable, "-m", "pipeline.doc_blocks"],  # D-234: the hand-written documents' generated blocks, run IDs included
     ["env", "GLASSBOX_REQUIRE_BILL_RUNS=1", "node", "--test", "tests/model/district-increments.test.ts"],
     # the state panels (make state-bundles), the next funnel, history, display figures, accuracy, market, bills
-    ["node", "cli/run.ts", "--state", "20", "--economy", "typical", "--lot-size-cap", "ks_sb418", "--approval-clock", "ks_sb418_hb2088", "--out-dir", "outputs/app-runs/ks-law"],
+    # D-439 (model version 6): Kansas's SB 418 and HB 2088 are inside the current-law path (bills/ledger/ks.json); the panel
+    # reads them from the current run's baseline_laws block, and cli/run.ts refuses the separate law run's flags.
     ["node", "app/scripts/build-state-panels.ts"],  # every state's panel (New Hampshire's too)
+    ["node", "app/scripts/build-baseline-laws.ts"],  # D-439: what is already in the baseline, for each state with a law ledger
     ["node", "app/scripts/build-next-funnel.ts"],
     [sys.executable, "-m", "pipeline.workspace_history"],
     ["node", "app/scripts/build-display-figures.ts"],
@@ -194,7 +196,24 @@ def law_preflight(run=subprocess.run) -> None:
                          "the source guard), then rerun")
 
 
-def main(run=subprocess.run, dry_run: bool = False) -> int:
+# D-439 (model version 6, Paul's approval): with --version-change the two reproduction checks against the moved-aside
+# published files (the HB 2185 reach file and the hero baselines) are skipped, since those files are the earlier model's;
+# every other step and check is unchanged. Use only for an approved model version change.
+VERSION_CHANGE_SKIPS = {"pipeline.reach_uncertain": ("--committed", "none"), "pipeline.hero_baselines": ("--published", "none")}
+
+
+def version_change_steps(steps=STEPS) -> list[list[str]]:
+    out = []
+    for cmd in steps:
+        cmd = list(cmd)
+        for mod, (flag, val) in VERSION_CHANGE_SKIPS.items():
+            if mod in cmd and flag in cmd:
+                cmd[cmd.index(flag) + 1] = val
+        out.append(cmd)
+    return out
+
+
+def main(run=subprocess.run, dry_run: bool = False, version_change: bool = False) -> int:
     if dry_run:  # rehearsal without a tag (D-270): everything else as at the freeze
         if not tree_clean(ROOT):
             raise SystemExit("freeze-regenerate --dry-run: refused: tracked files differ from HEAD (commit or discard them)")
@@ -226,7 +245,7 @@ def main(run=subprocess.run, dry_run: bool = False) -> int:
             (PREVIOUS / d).parent.mkdir(parents=True, exist_ok=True)
             shutil.move(str(ROOT / d), str(PREVIOUS / d))
     try:
-        for cmd in STEPS:
+        for cmd in (version_change_steps() if version_change else STEPS):
             run(cmd, cwd=ROOT, check=True)
     except BaseException:
         for d in STALE:
@@ -251,4 +270,4 @@ def main(run=subprocess.run, dry_run: bool = False) -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main(dry_run="--dry-run" in sys.argv[1:]))
+    raise SystemExit(main(dry_run="--dry-run" in sys.argv[1:], version_change="--version-change" in sys.argv[1:]))
