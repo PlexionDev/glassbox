@@ -142,7 +142,8 @@ test("the 3D map's dark colours stay on its own page; the shared tokens keep the
   assert.match(tokens, /color-scheme: light;/);
   assert.match(read("app/src/theme/three-d-map-dark.css"), /@media \(prefers-color-scheme: dark\)/);
   assert.match(read("app/src/entries/map3d.tsx"), /import "\.\.\/theme\/three-d-map-dark\.css";/);
-  assert.doesNotMatch(read("app/src/theme/outputs-doc.css"), /prefers-color-scheme/);
+  assert.doesNotMatch(read("app/src/theme/outputs-doc.css"), /prefers-color-scheme|data-theme/, "the documents have no dark version");
+  assert.match(read("app/src/theme/outputs-doc.css"), /color-scheme: light;/);
   assert.doesNotMatch(tokens, /--hero-card-solid/);
   assert.match(tokens, /--hero-terrain-dim: 1;/, "the map still reads its light terrain setting");
   const hero = read("app/src/theme/hero.css");
