@@ -136,8 +136,13 @@ test("the home page is the guided answer again (D-453); /guided/ still opens it;
 
 test("the 3D map's dark colours stay on its own page; the shared tokens keep the original light look (D-453)", () => {
   const tokens = read("app/src/theme/tokens.css");
-  const dark = tokens.slice(tokens.indexOf("@media (prefers-color-scheme: dark)"));
-  assert.doesNotMatch(dark.slice(0, dark.indexOf("\n}\n")), /--hero-/, "no hero token is darkened for every page");
+  // D-454: the shared tokens have no dark block at all (the light site is always light); the 3D map's dark values for
+  // them are in three-d-map-dark.css, loaded by that page alone
+  assert.doesNotMatch(tokens, /prefers-color-scheme/, "no token is darkened for every page");
+  assert.match(tokens, /color-scheme: light;/);
+  assert.match(read("app/src/theme/three-d-map-dark.css"), /@media \(prefers-color-scheme: dark\)/);
+  assert.match(read("app/src/entries/map3d.tsx"), /import "\.\.\/theme\/three-d-map-dark\.css";/);
+  assert.doesNotMatch(read("app/src/theme/outputs-doc.css"), /prefers-color-scheme/);
   assert.doesNotMatch(tokens, /--hero-card-solid/);
   assert.match(tokens, /--hero-terrain-dim: 1;/, "the map still reads its light terrain setting");
   const hero = read("app/src/theme/hero.css");
@@ -145,7 +150,7 @@ test("the 3D map's dark colours stay on its own page; the shared tokens keep the
   // hero.css is loaded by the 3D map page only
   for (const f of readdirSync(join(APP, "src", "entries"))) {
     if (f === "map3d.tsx") continue;
-    assert.doesNotMatch(read(`app/src/entries/${f}`), /hero\.css/, f);
+    assert.doesNotMatch(read(`app/src/entries/${f}`), /hero\.css|three-d-map-dark\.css/, f);
   }
   assert.doesNotMatch(read("app/src/theme/workspace.css") + read("app/src/theme/theme.css"), /hero\.css/);
 });

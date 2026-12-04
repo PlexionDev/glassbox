@@ -1,0 +1,49 @@
+/*
+ * The 3D map page's dark values for the shared tokens (/3d-map/ only, imported by src/entries/map3d.tsx). D-454 (Paul,
+ * 2026-12-04): the light site is always light, so these left tokens.css; the 3D map keeps its look unchanged (its own
+ * --hero-* dark set is in hero.css). Moved word for word.
+ */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-fg: #ececec;
+    --color-bg: #161616;
+    --color-muted: #b3b3b3;
+    --color-line: #444444;
+    --color-surface: #222222;
+    --color-surface-strong: #2e2e2e;
+    --color-accent: #dddddd;
+    --color-focus: #ffffff;
+    --color-notice-bg: #2a2a2a;
+    --color-notice-fg: #ececec;
+    --color-error: #ff9c9c;
+    --nat-line: #8b96a5;
+    --nat-sel: #f0a12c;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --pv-ink: #ecf1f8;
+    --pv-ink-soft: #c3cedb;
+    --pv-muted: #9aa8b8;
+    --pv-line: #3a4656;
+    --pv-card: #1b2230;
+    --pv-well: #141a25;
+    --pv-accent: #8fb0ff;
+    --pv-accent-soft: #24324d;
+    --pv-code-bg: #0b0f16;
+    --pv-code-fg: #dfe8f5;
+    --pv-measured: #7fd6a4;
+    --pv-measured-bg: #173326;
+    --pv-estimated: #a9c2ff;
+    --pv-estimated-bg: #1d2a46;
+    --pv-borrowed: #f2c46b;
+    --pv-borrowed-bg: #3a2c10;
+    --pv-assumed: #f5a585;
+    --pv-assumed-bg: #3d2117;
+    --pv-rule: #c9d3df;
+    --pv-rule-bg: #2a3341;
+    --pv-result: #ecf1f8;
+    --pv-result-bg: #2a3341;
+  }
+}

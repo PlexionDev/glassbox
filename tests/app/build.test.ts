@@ -23,6 +23,18 @@ test("static build writes the home, compare, chamber and map pages and the marke
   assert.ok(existsSync(join(APP, "dist", "guided", "index.html")), "dist/guided must be built");
   assert.ok(existsSync(join(APP, "dist", "3d-map", "index.html")), "dist/3d-map must be built");
   assert.match(readFileSync(join(APP, "dist", "3d-map", "index.html"), "utf8"), /<title>3D map \| Glassbox Housing<\/title>/);
+  // D-454 (Paul, 2026-12-04): the light site is always light. No stylesheet or script a light page loads carries a
+  // prefers-color-scheme: dark block (none may change its colours), and its tokens say color-scheme: light. The 3D map
+  // keeps its dark values on its own page.
+  const assets = (page: string) => [...readFileSync(join(APP, "dist", page), "utf8").matchAll(/(?:href|src)="[^"]*?(assets\/[^"]+\.(?:css|js))"/g)].map((m) => m[1]!);
+  const darkIn = (page: string) => assets(page).filter((a) => /prefers-color-scheme:\s*dark/.test(readFileSync(join(APP, "dist", a), "utf8")));
+  for (const page of ["index.html", "guided/index.html", "compare/index.html", "chamber/index.html", "map/index.html", "national/index.html", "states/index.html", "scorecard/index.html", "outputs/index.html", "workspace/index.html"]) {
+    const css = assets(page).filter((a) => a.endsWith(".css"));
+    assert.ok(css.length > 0, `${page}: no stylesheet found`);
+    assert.deepEqual(darkIn(page), [], `${page}: a dark colour-scheme block ships with a light page`);
+    assert.ok(css.some((a) => /color-scheme:\s*light/.test(readFileSync(join(APP, "dist", a), "utf8"))), `${page}: color-scheme: light`);
+  }
+  assert.ok(darkIn("3d-map/index.html").length > 0, "the 3D map keeps its own dark values");
   assert.ok(!existsSync(join(APP, "dist", "hero", "hero-final.png")), "the static frame (figures baked into an image) must not ship");
   // D-432: no internal planning reference in the built pages' text or the data they show
   const files: [string, string][] = [];
