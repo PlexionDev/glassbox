@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import { readParam, stateQuery } from "./url.ts";
 import { freezeLabel } from "../../lib/freeze.ts";
-import { TAGLINE } from "./tagline.ts";
 import { SITE_LINKS } from "./siteLinks.ts";
 
 const BASE = import.meta.env.BASE_URL;
@@ -14,7 +13,6 @@ export function Shell({ children }: { children: ReactNode }) {
       <a className="skip-link" href="#main">Skip to content</a>
       <header className="site-nav">
         <a href={BASE} className="site-brand">Glassbox Housing</a>
-        <span className="site-tagline">{TAGLINE}</span>
         <nav aria-label="Main" className="site-nav-links">
           {SITE_LINKS.map(([path, label]) => (
             <a key={path} href={`${BASE}${path}${q}`} aria-current={window.location.pathname === `${BASE}${path}` ? "page" : undefined}>{label}</a>

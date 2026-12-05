@@ -4,6 +4,9 @@
  * this file and theme.css. See app/README.md, "Swapping the theme".
  */
 :root {
+  /* D-454 (Paul, 2026-12-04): the site is always light, whatever the system setting; dark mode is a future design task.
+   * The 3D map page keeps its own dark values (three-d-map-dark.css and hero.css, loaded by that page alone). */
+  color-scheme: light;
   --color-fg: #1a1a1a;
   --color-bg: #ffffff;
   --color-muted: #4d4d4d;
@@ -41,8 +44,9 @@
   --page-width: 1100px;
 }
 /*
- * Front door tokens (the 3D map intro at /, D-437; docs/HERO-PROTOTYPE.md): matched to the target frame
- * docs/glassbox_static_hero.png (cool light surfaces, cobalt accent, navy primary, white cards), with a dark set below.
+ * 3D map tokens (the 3D map intro at /3d-map/; docs/HERO-PROTOTYPE.md): matched to the target frame
+ * docs/glassbox_static_hero.png (cool light surfaces, cobalt accent, navy primary, white cards). The workspace and the
+ * Public budgets panels share these light values in both colour schemes; the 3D map's own dark set is in hero.css (D-453).
  * Map: NLCD land cover in the natural palette of terrain-palette.json with USGS shaded relief, painted under these
  * flat colours' boundaries (docs/HERO-PROTOTYPE-SOURCES.md); --hero-land is the fallback when the images are absent.
  */
@@ -55,7 +59,6 @@
   --hero-line: #dbe3ec;
   --hero-card: rgba(255, 255, 255, 0.95);
   --hero-card-soft: rgba(255, 255, 255, 0.86);
-  --hero-card-solid: #ffffff; /* D-436: menus that open over other cards */
   --hero-card-shadow: 0 18px 48px rgba(15, 27, 45, 0.16), 0 2px 6px rgba(15, 27, 45, 0.06);
   --hero-radius-card: 22px;
   --hero-radius-control: 12px;
@@ -137,59 +140,6 @@
   --nat-label-on-dark: #ffffff;
   --nat-sel: #b35300;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-fg: #ececec;
-    --color-bg: #161616;
-    --color-muted: #b3b3b3;
-    --color-line: #444444;
-    --color-surface: #222222;
-    --color-surface-strong: #2e2e2e;
-    --color-accent: #dddddd;
-    --color-focus: #ffffff;
-    --color-notice-bg: #2a2a2a;
-    --color-notice-fg: #ececec;
-    --color-error: #ff9c9c;
-    --nat-line: #8b96a5;
-    --nat-sel: #f0a12c;
-    /* front door (D-437): navy cards and a night map; the terrain images are dimmed, the columns stay bright */
-    --hero-ink: #e8eef6;
-    --hero-ink-soft: #c3cfdd;
-    --hero-muted: #9fb0c3;
-    --hero-line: #2f3f55;
-    --hero-card: rgba(18, 27, 41, 0.94);
-    --hero-card-soft: rgba(18, 27, 41, 0.84);
-    --hero-card-shadow: 0 18px 48px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.3);
-    --hero-cobalt: #7aa2ff;
-    --hero-cobalt-soft: #1f3460;
-    --hero-cobalt-track: #34507f;
-    --hero-primary: #e8eef6;
-    --hero-primary-fg: #0f1b2d;
-    --hero-focus-ring: #9dbbff;
-    --hero-badge-high-bg: #12391f;
-    --hero-badge-high-fg: #9be3b4;
-    --hero-badge-medium-bg: #3b2c0c;
-    --hero-badge-medium-fg: #f5cf86;
-    --hero-badge-low-bg: #461a14;
-    --hero-badge-low-fg: #ffb4a8;
-    --hero-page: #0d1522;
-    --hero-terrain-dim: 0.62;
-    --hero-water: #10233a;
-    --hero-land: #3c4d3a;
-    --hero-land-dim: #2a3530;
-    --hero-land-focus: #4c6346;
-    --hero-veil: #0b1320;
-    --hero-state-line: #93a8bf;
-    --hero-county-line: #b7c6d6;
-    --hero-inset-frame: #6f8aa3;
-    --hero-tint: #7aa2ff;
-    --hero-not-reached: #6b7682;
-    --hero-col-accessory: #7aa2ff;
-    --hero-col-middle: #f5b54a;
-    --hero-col-baseline: #c9d6e6;
-    --hero-col-light: #f7fbff;
-  }
-}
 
 /*
  * Sources view (D-443, components/Provenance.tsx; provenance.css): one cobalt accent for links and actions, and one
@@ -220,30 +170,4 @@
   --pv-result: #0f1b2d;
   --pv-result-bg: #e9edf3;
   --pv-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --pv-ink: #ecf1f8;
-    --pv-ink-soft: #c3cedb;
-    --pv-muted: #9aa8b8;
-    --pv-line: #3a4656;
-    --pv-card: #1b2230;
-    --pv-well: #141a25;
-    --pv-accent: #8fb0ff;
-    --pv-accent-soft: #24324d;
-    --pv-code-bg: #0b0f16;
-    --pv-code-fg: #dfe8f5;
-    --pv-measured: #7fd6a4;
-    --pv-measured-bg: #173326;
-    --pv-estimated: #a9c2ff;
-    --pv-estimated-bg: #1d2a46;
-    --pv-borrowed: #f2c46b;
-    --pv-borrowed-bg: #3a2c10;
-    --pv-assumed: #f5a585;
-    --pv-assumed-bg: #3d2117;
-    --pv-rule: #c9d3df;
-    --pv-rule-bg: #2a3341;
-    --pv-result: #ecf1f8;
-    --pv-result-bg: #2a3341;
-  }
 }

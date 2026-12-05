@@ -45,7 +45,7 @@ import { ScopePanel } from "./ScopePanel.tsx";
 import { LeverPanel } from "./LeverPanel.tsx";
 import { Results, type CompareSide } from "./Results.tsx";
 import { GlobalSourcesToggle, PanelSources, SourcesContext } from "./Sources.tsx";
-import { sourcesHash } from "../url.ts";
+import { sourcesHash, stateQuery } from "../url.ts";
 import { areasFor, statesOf, type GFC, type WsGeo } from "./WorkspaceMap.tsx";
 import { RangesNote } from "../RangesNote.tsx";
 import { FiscalPanel } from "../FiscalPanel.tsx";
@@ -62,7 +62,7 @@ import { DistrictMembers, useMembers } from "../DistrictMembers.tsx";
 import { mappedLabel } from "../../../lib/billMapper.ts";
 import { useCombos } from "../CombinedPanel.tsx";
 import { ownQuery, parseOwn, type OwnState } from "../../../lib/ownScenario.ts";
-import { SiteMenu } from "./SiteMenu.tsx";
+import { SITE_LINKS } from "../siteLinks.ts";
 
 const BASE = import.meta.env.BASE_URL;
 const ECONOMIES: Economy[] = ["typical", "expansion", "downturn"];
@@ -340,8 +340,14 @@ export function Workspace() {
     <div className="ws">
       <a className="skip-link" href="#ws-answer">Skip to the answer</a>
       <a className="skip-link" href="#ws-place-search">Skip to the place list</a>
+      {/* D-453: plain links to the rest of the site, in the page's light style (the D-436 site menu is gone) */}
+      <nav className="ws-site-links" aria-label="Main">
+        {SITE_LINKS.map(([path, label]) => (
+          <a key={path} href={`${BASE}${path}${stateQuery(st)}`} aria-current={path === "workspace/" ? "page" : undefined}>{label}</a>
+        ))}
+      </nav>
       <header className="ws-bar" aria-label="Question">
-        <SiteMenu state={st} />
+        <a className="ws-logo" href={`${BASE}${stateQuery(st)}`} aria-label="Glassbox Housing home" />
         <label className="ws-field"><span>State</span>
           <select value={st} onChange={(e) => switchState(e.target.value as StateAbbr)}>
             {WORKSPACE_STATES.map((s) => <option key={s.abbr} value={s.abbr}>{s.name}</option>)}
