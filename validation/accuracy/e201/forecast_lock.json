@@ -1,0 +1,19 @@
+{
+ "experiment": "E-201",
+ "status": "waiting: locked at the product freeze",
+ "what": "The lock record of the Montana forward test (validation/registrations/e201_registration.json, forecast.fingerprint). At the product freeze, `uv run --frozen python -m pipeline.montana_score forecast` writes the forecast file and fills this record: the forecast file's SHA-256, the freeze tag and commit, the run IDs, the lock date and the forecast's P10, P50 and P90. Until then every field below is empty, and the scorer refuses.",
+ "locked_date": null,
+ "locked_utc": null,
+ "forecast_file": "validation/accuracy/e201/forecast.json",
+ "forecast_sha256": null,
+ "registration": "validation/registrations/e201_registration.json",
+ "registration_sha256": null,
+ "freeze": {
+  "tag": null,
+  "commit": null
+ },
+ "run_ids": null,
+ "model_code_sha256": null,
+ "primary_with_law_five_year": null,
+ "no_law_published_five_year": null
+}

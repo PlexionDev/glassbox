@@ -41,6 +41,9 @@ export const SOURCES = {
   // D-441: the C4 gate (county spread of project returns), scored once on the California tuning counties
   c4: "validation/e200/c4_gate_record.json",
   c4reg: "validation/registrations/e200_registration.json",
+  // Paul's ruling M1 (2026-12-10): the Montana reserve registered as a forward test of the frozen version
+  e201reg: "validation/registrations/e201_registration.json",
+  e201lock: "validation/accuracy/e201/forecast_lock.json",
 } as const;
 type Src = keyof typeof SOURCES;
 
@@ -55,6 +58,8 @@ interface Spec {
 
 const BLIND = "/fresh_cases/cases";
 const CARD_FILE: [ScoreFile["role"], string] = ["record", SOURCES.card];
+/** The Montana forward test's row in the experiments register: its registration fingerprint is anchored there. */
+const E201_ROW = (JSON.parse(readFileSync(join(ROOT, SOURCES.register), "utf8")) as { experiments: { id: string }[] }).experiments.findIndex((e) => e.id === "E-201");
 
 // Newest result first; the waiting test last. Copy holds no figures: every number on the page is an anchored part.
 export const SPEC: Spec[] = [
@@ -166,7 +171,7 @@ export const SPEC: Spec[] = [
       { label: "Actual permits divided by the model's estimate", template: "{0}, registered band {1} to {2}", parts: [["card", "/locked_test_set/adu_uptake/result", "quote", 0, "0.688"], ["card", "/locked_test_set/adu_uptake/rule", "quote", 0, "0.5"], ["card", "/locked_test_set/adu_uptake/rule", "quote", 0, "2.0"]] },
     ],
     takeaway: "ADU estimates passed but ran high, so ADU results may lean high.",
-    fixed_note: "Before the held back counts were opened", read_note: "Scored once when the model was frozen; the published record stores no date",
+    fixed_note: "Before the held back counts were opened", read: ["card", "/locked_test_set/scored_on"],
     files: [CARD_FILE],
   },
   {
@@ -217,6 +222,22 @@ export const SPEC: Spec[] = [
     status: "waiting", figures: [],
     takeaway: "Waiting for the October figures. The result will be shown here, pass or fail.",
     files: [["registration", "validation/registrations/e197_registration.json"]],
+  },
+  {
+    key: "E-201", name: "Montana: the frozen model's five year forecast with and without its duplex and backyard home laws",
+    asked: "Will the homes Montana actually permits over five years fall inside the frozen model's forecast range with its duplex law, and above its middle forecast without the laws?",
+    status: "waiting",
+    figures: [
+      { label: "Years forecast", template: "{0} to {1}, homes permitted in all building types", parts: [["e201reg", "/window/years/0", "year"], ["e201reg", "/window/years/1", "year"]] },
+      { label: "Why Montana was held in reserve", template: "Both laws were to take effect on {0}, but a court order blocked them until {1}. By the newest published permit counts the laws had been in force for about one full year, too short to judge a five year forecast, so Montana's results were kept sealed as an unseen test for the version of the model that goes to legislators.", parts: [["e201reg", "/plain/held_in_reserve", "quote", 0, "January 1, 2024"], ["e201reg", "/plain/held_in_reserve", "quote", 0, "September 3, 2024"]] },
+      { label: "Pass bar, fixed before any outcome exists", template: "Pass if the actual count falls inside the forecast's 80% range with the duplex law and is above the middle forecast without the laws; fail if it falls below that range, or above it by more than the most the backyard home law adds in the model; above the range within that allowance, or inside it but not above that middle forecast, is not enough evidence, because both laws are in force but the model cannot run them together. A separate check asks whether the count falls inside the 80% range with neither law.", parts: [] },
+      { label: "Can be scored from", template: "{0}, once the Census Bureau has published its yearly permit counts for the last year", parts: [["e201reg", "/plain/when_scorable", "quote", 0, "June 1, 2032"]] },
+      { label: "Forecast fingerprint and lock date", template: "Empty until the forecast is locked at the product freeze, before the code goes public", parts: [] },
+    ],
+    takeaway: "Registered and waiting for data. The forecast is locked at the product freeze; the result will be shown here, pass or fail.",
+    caveat: "One state over one stretch of years: a pass shows the forecast was consistent with what happened, not the size of the laws' effect.",
+    fingerprint: ["register", `/experiments/${E201_ROW}/registration_sha256`],
+    files: [["registration", SOURCES.e201reg], ["forecast", SOURCES.e201lock]],
   },
 ];
 

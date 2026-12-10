@@ -1,0 +1,362 @@
+{
+ "status": "DRAFT under the R20 lint only until the coordinator completes G-F (the dry run of the scoring path) and G-G (the review record of the scoring commit); both are completed later by amendment and change no other field. Everything else is fixed and registered now (M1's fail side amended on the coordinator's review before the first commit), before any outcome exists: the measures, the window, the data source, the forecast commands, the pass bars and what counts as inconclusive. Committed and pushed on f6/montana with its SHA-256 recorded beside it (validation/registrations/e201_registration.sha256) and in the experiment log. A draft is never scored (pipeline/scoring_unlock.py refuses a draft)",
+ "protocol": "validation/protocol_v2.json",
+ "protocol_version": "2.4",
+ "protocol_sha256": "6e9db91f369c2efc4aeeb0ccc21320462832d71636f646debb4d4002be4845d2",
+ "experiment": "E-201",
+ "registered": "2026-12-10",
+ "decision": "D-4xx (Montana lane)",
+ "ruling": {
+  "by": "Paul",
+  "date": "2026-12-10",
+  "text": "\"Montana: M1. Register the frozen version's Montana forecast and push it before going public, with its fingerprint recorded in the repo and the test record. Write the scoring plan with its pass bar now, so it's registered before any outcome exists. State in the documents and test record why Montana was held in reserve, when the forecast was locked, and when it will be scorable.\"",
+  "earlier": "D-073 (Montana held in reserve: litigation cut the treatment window too short to score), D-374 (Montana stays sealed for the version that goes to legislators)"
+ },
+ "title": "E-201: the Montana reserve registered as a forward test of the frozen product version: Montana's statewide homes permitted in 2027 to 2031 against the frozen version's five-year forecast with and without its two 2023 housing laws (SB 323, duplexes; SB 528, ADUs)",
+ "label": "historical_forecast",
+ "label_note": "a forward forecast: no realized path is supplied and no outcome of the window exists at registration; protocol v2 has no separate label for a forward test, and a historical forecast is the label that supplies no path",
+ "supplied_paths": [],
+ "vintage_label": "strict",
+ "vintage_note": "the frozen product version's own production run on the data it ships with (permits through 2025); nothing is revised after the fact, because the outcome years are all later than any data the run reads",
+ "blind_test": "P9",
+ "blind_test_note": "protocol v2 section 11 lets only a P9 blind test of the model freeze hold a sealed episode. The two Montana reserve cases (montana_sb323_duplexes_2023, montana_sb528_adu_2023) are sealed and their outcomes unopened (D-073, D-374); this registration scores the frozen product version on years none of which has been published",
+ "gate": "report_only",
+ "gate_note": "one state and one five-year window are below every protocol v2 minimum, so the v2 readings are reported beside and the registered pass bars below are the verdicts, as for Spokane (E-196) and the fresh cases (D-083, D-281)",
+ "scoreboards": [
+  "A"
+ ],
+ "gating": [],
+ "candidate": "the frozen product version's five-year Montana forecast with SB 323 (duplexes) through the missing-middle lever at duplex terms: the current-law path plus the lever's added homes, draw by draw (forecast.commands, run 2)",
+ "benchmark": "the frozen product version's own no-law path for Montana (its current-law baseline, which carries neither law as a lever) on the same draws; and, reported beside, the same path plus SB 528 through the ADU lever",
+ "plain": {
+  "held_in_reserve": "Montana passed two housing laws in 2023: one lets owners build duplexes where single homes are allowed, the other lets them add a backyard home (an ADU). Both were to take effect on January 1, 2024, but a court order blocked them before that day, and the state's highest court lifted it on September 3, 2024. By the newest permit counts the Census Bureau has published, the laws had been in force for about one full year, too short to judge a five-year forecast. So Montana's results were kept sealed and set aside as an unseen test for the version of the model that goes to legislators.",
+  "what_is_forecast": "Homes permitted in Montana in 2027 to 2031, all building types, with and without the two laws, from the frozen version of the model.",
+  "pass_bar": "It passes if the actual count falls inside the forecast's 80% range with the duplex law and is above the middle forecast without the laws. It fails if the count is below that range, or above it by more than the most the backyard home law adds in the model. Above the range but within that allowance there is not enough evidence, because both laws are in force but the model cannot run them together. Inside the range but not above the middle forecast without the laws is also not enough evidence. A second, separate check asks whether the count falls inside the model's 80% range with neither law.",
+  "when_scorable": "It can be scored from June 1, 2032, once the Census Bureau has published its yearly permit counts for 2031.",
+  "lock": "The forecast is locked at the product freeze: its file and fingerprint are added to the test record then, before the code goes public."
+ },
+ "case": {
+  "source_of_facts": "docs/DECISIONS.md only (D-073, D-374) and the open records named here (docs/DISCLOSURES.md: 'the reserved blind duplex and ADU cases for Montana'; validation/protocol_v2.json reform_episode_catalog: montana_sb323_duplexes_2023 and montana_sb528_adu_2023, reform year 2023, sealed). No sealed file was opened, listed, hashed or searched to write this registration, and no Montana permit figure was read or fetched",
+  "laws": [
+   {
+    "id": "montana_sb323_duplexes_2023",
+    "law": "SB 323 (2023 Mont. Laws ch. 445)",
+    "what": "duplexes (open record: the reserved duplex case)",
+    "lever": "missing middle at duplex terms (middle_max_units = 2; middle_min_units stays 2)"
+   },
+   {
+    "id": "montana_sb528_adu_2023",
+    "law": "SB 528 (2023 Mont. Laws ch. 502)",
+    "what": "accessory dwelling units (open record: the reserved ADU case)",
+    "lever": "the ADU benchmark lever on production settings"
+   }
+  ],
+  "statute_effective_date": "2024-01-01",
+  "injunction": "Gallatin County preliminary injunction, MAID v. State, DV-23-1248, 2023-12-29, blocking both laws before their effective date",
+  "enforceable_from": "2024-09-03",
+  "enforceable_note": "the Montana Supreme Court reversed the injunction on 2024-09-03 (2024 MT 200), and 2026 MT 53 (2026-03-17) left both laws in force. The remittitur date is unverified (D-073), so the laws are taken as enforceable from about September 2024. Years are counted from that date, not from the statutory date 2024-01-01 (rejected in D-073: the laws were enjoined)",
+  "reach_note": "SB 323 applies only in cities above a population threshold, not on every lot in the state (coordinator, 2026-12-10; the place-by-place reach is a case fact held in the sealed case record and is not read here). The frozen version runs the missing-middle lever on all of Montana's eligible lots, because reach by place size exists only for Pennsylvania (cli/run.ts --reach-population), so running SB 323 statewide overstates its reach and the duplex arm leans high. The ADU lever likewise runs wherever Montana has eligible lots. Stated now, not adjusted"
+ },
+ "window": {
+  "years": [
+   2027,
+   2031
+  ],
+  "rule": "the outcome window lies wholly after the latest year any published data covers today. On 2026-12-10 the Building Permits Survey has published annual files through 2025 and monthly year-to-date files for 2026, so the first year with no published figure is 2027",
+  "why_these_years": "2027 to 2031 is the frozen version's own five-year forecast window (production runs report 2027 to 2031; 2026 is a bridge year simulated and not reported). So the score is of the five-year forecast the product publishes, not of a shorter ramp window, which D-073 rejected scoring as if it were the five-year forecast",
+  "counted_from_enforceability": "counted from enforceability (about September 2024; the first full calendar year in force is 2025), 2027 to 2031 are the third to the seventh years the laws are in force. The statutory date is not used",
+  "d073_window": "D-073 named 2025 to 2026 as a possible scoring window. That window is not used: 2025 is already published (though sealed and unread) and 2026 is published month by month, so outcomes exist, and two years is the ramp window D-073 itself rejects as a five-year score",
+  "data_source": "U.S. Census Bureau, Building Permits Survey, annual state files st2027a.txt to st2031a.txt (https://www2.census.gov/econ/bps/State/st{YYYY}a.txt), the Montana row (FIPS state 30), estimates with imputation",
+  "last_year_release": "the 2031 annual file, expected in the Census Bureau's annual release in spring 2032 (annual files usually post in May)",
+  "scorable_from": "2032-06-01",
+  "scorable_rule": "the first day of the month after the usual release, the project's public-date rule for Building Permits Survey annual files (D-072: BPS county files public from June). The scorer refuses before this date and until all five annual state files are posted",
+  "not_posted_rule": "if all five files are not posted by 2033-06-01, the test ends INSUFFICIENT EVIDENCE (data not published), recorded once",
+  "no_interim_score": "no reading of any year of the window is taken before the score: no partial-window or monthly look, so the score is taken once on the full five years"
+ },
+ "forecast": {
+  "version": "the frozen product version: the model version the coordinator tags at the product freeze for legislators (the tag and its commit are written into the lock record at phase 2; D-374 keeps Montana sealed for that version)",
+  "commands": [
+   "1. GLASSBOX_ARCHIVE=0 node cli/run.ts --state 30 --out-dir outputs/e201/production   (the production run: no-law path, ADU lever, missing-middle benchmark)",
+   "2. GLASSBOX_ARCHIVE=0 node cli/run.ts --state 30 --set middle_max_units=2 --out-dir outputs/e201/duplex   (the same run with the missing-middle lever at duplex terms, SB 323's form)",
+   "3. uv run --frozen python -m pipeline.montana_score forecast --production outputs/e201/production/run_30.json --duplex outputs/e201/duplex/run_30.json --freeze-tag <tag>   (writes the forecast file and the lock record, prints the forecast file's SHA-256)"
+  ],
+  "checkout": "a clean checkout at the freeze tag, packages installed from package-lock.json and app/package-lock.json (npm ci) and Python from uv.lock (uv run --frozen), data/processed as shipped with the freeze",
+  "pairing_check": "the forecast step refuses unless both runs are Montana (30), report 2027 to 2031, carry the same model code hash, and have identical no-law paths (published five-year range and by-year paths), so the two with-law arms share one no-law path draw for draw; and unless the duplex run's settings show middle_max_units=2 and the production run overrides nothing",
+  "quantities": {
+   "no_law": "two readings of the same no-law path, production run: published = baseline.five_year_total (P10, P50, P90 and quantiles: the current-law range the product shows, M2 judges it); paired = yearly_outputs.state.current_law.five_year_from_years and by_year (the path summed from its by-year draws, on which each with-law arm is built draw by draw; its median N50 is M1's direction mark). Where a range layer widens the published range, the two differ at P10 and P90",
+   "with_sb323_duplex": "yearly_outputs.state.scenarios.missing_middle_benchmark.with_reform_five_year_from_years and with_reform_by_year, and the added homes (scenarios[missing_middle_benchmark].increment_vs_baseline), duplex run",
+   "with_sb528_adu": "yearly_outputs.state.scenarios.adu_benchmark.with_reform_five_year_from_years and with_reform_by_year, and the added homes, production run",
+   "both_laws": "not formed. The frozen version reports each lever against the same no-law path; adding two levers on one path needs the combined-bills step extended (D-442: not done), so no both-laws range exists in the frozen version and none is made for this test. Each law is its own arm (guard G-B)"
+  },
+  "files": {
+   "forecast": "validation/accuracy/e201/forecast.json",
+   "lock_record": "validation/accuracy/e201/forecast_lock.json"
+  },
+  "fingerprint": "phase 2 writes the forecast file, computes its SHA-256 (sha256sum validation/accuracy/e201/forecast.json) and stores it, with the freeze tag and commit, the run IDs, the lock date (UTC) and the forecast's P10, P50 and P90, in the lock record validation/accuracy/e201/forecast_lock.json, which the test record shows as 'locked at the product freeze'. This registration file is not edited at phase 2, so its own SHA-256 stays the one recorded today; the lock record binds this registration's SHA-256. Both are committed and pushed before the repository goes public, and the coordinator emails Paul the pre-registration note (hash, branch, push time, path, P10, P50, P90, SHA-256)",
+  "forecast_values": "not stated in this registration: the frozen version does not exist yet. They are fixed by the frozen version, the commands above and its shipped data, and are written to the forecast file at the freeze, before any outcome year is published"
+ },
+ "measures": {
+  "outcome": "Y = Montana's housing units authorized by building permits in 2027, 2028, 2029, 2030 and 2031 summed, all building types (Building Permits Survey units in 1-unit, 2-unit, 3 and 4 unit and 5 or more unit buildings), estimates with imputation, from the five annual state files as posted when the score is run",
+  "M1_primary": {
+   "name": "the duplex law arm",
+   "forecast": "with_sb323_duplex: the with-law five-year 80% range (W10 to W90, with_reform_five_year_from_years P10 and P90) and the paired no-law median N50 (current_law.five_year_from_years P50); and A90, the SB 528 arm's added homes, five-year P90 (scenarios[adu_benchmark].increment_vs_baseline.five_year_total.p90, production run)",
+   "pass": "PASS if W10 <= Y <= W90 AND Y > N50 (inside the with-law 80% range and above the middle forecast without the laws: the direction of the effect). Unchanged",
+   "fail": "FAIL if Y < W10, or if Y > U = W90 + A90",
+   "inconclusive": "INSUFFICIENT EVIDENCE if (a) W90 < Y <= U: above the with-SB 323 range but within the combined upper bound, because both laws are in force, so Y holds the ADU law's homes too, while the frozen version cannot model SB 528 together with SB 323 (no both-laws path, D-442), and A90 is the most the ADU arm adds at its own P90; or (b) W10 <= Y <= W90 and Y <= N50 (the range holds but the direction is not shown); or (c) the SB 323 lever's added homes have a five-year median of zero (no direction to test)",
+   "why_primary": "duplexes are new buildings the survey counts (2-unit buildings), while ADUs have no class of their own in the survey and reach it only where a local office reports them as new 1-unit homes",
+   "upper_bound": "U = W90 + A90: the with-SB 323 P90 plus the SB 528 arm's added-homes P90. Both are whole numbers read from the forecast file; U is their sum, computed by the scorer and recorded in the result",
+   "bound_note": "adding two P90s gives a wider upper bound than the P90 of the two laws drawn together would be, so the bound leans toward INSUFFICIENT EVIDENCE rather than FAIL above the range; stated now, fixed now. Amended before commit on the coordinator's review (2026-12-10), before any outcome exists"
+  },
+  "M2_state_baseline": {
+   "name": "five-year state coverage of the no-law path",
+   "pass": "PASS if N10 <= Y <= N90, the published no-law five-year 80% range (baseline.five_year_total)",
+   "fail": "FAIL otherwise",
+   "note": "a separate measure with its own verdict, never combined with M1 (guard G-B). The no-law path is what the product publishes as Montana's current-law range, so M2 is a coverage test of the published current-law range for one state over one five-year window"
+  },
+  "reported_not_deciding": [
+   "the SB 528 arm: whether Y is inside with_sb528_adu's 80% range, and its log distance outside; same readings as M1, no verdict of its own (its added-homes P90 enters M1 only through the upper bound U)",
+   "log errors ln((Y + 1) / (median + 1)) for each path",
+   "by year: each year's actual against each path's by-year 80% range (G-A)",
+   "units by building type (1, 2, 3 and 4, 5 or more) and the reported-only units, as published; no forecast by type exists, so these are a record only",
+   "the protocol v2 weighted interval score on log(units + 1) for each path, from P10, P50 and P90 (report only)"
+  ],
+  "rounding": "the forecast's quantiles are the run file's whole numbers; Y is the sum of the five posted totals; comparisons are on those whole numbers, inclusive at P10 and P90",
+  "what_the_score_can_show": [
+   "whether Montana's actual permits over 2027 to 2031 land inside the frozen version's published five-year range, with the duplex law and without either law",
+   "whether the actual lies above the no-law middle, in the direction the laws are forecast to push"
+  ],
+  "what_it_cannot_show": [
+   "it does not measure the laws' effect: the outcome with no laws is never observed, and in the model the laws add few homes against the spread of a statewide five-year total, so the with-law and no-law ranges overlap; a pass is consistency, not proof of an effect",
+   "the with-law arms start the levers' ramp in 2027, the first forecast year, while the laws have been in force since about September 2024; and the production no-law path starts from the 2023 to 2025 permit level, which already holds whatever the laws did in 2024 and 2025 (docs/DISCLOSURES.md: the production forecast sums every county-year). So the arms may count part of the early effect twice or start the ramp late; stated now, not adjusted",
+   "SB 323 applies only in cities above a population threshold, but its lever runs on all of Montana's eligible lots (case.reach_note), so the duplex arm overstates the law's reach and leans high; the ADU lever likewise runs statewide",
+   "one state and one five-year window: below every protocol v2 minimum, so it calibrates no range and changes no setting",
+   "the two laws are in force together but the frozen version cannot run them on one path (D-442), so the outcome holds both laws' homes while the primary arm holds SB 323's alone; above the SB 323 range, M1 allows the SB 528 arm's added-homes P90 before calling a FAIL (M1_primary.upper_bound)"
+  ]
+ },
+ "test_set": {
+  "outcome": "Census BPS housing units authorized, all building types, State of Montana (30), 2027 to 2031 summed",
+  "origins": [
+   2025
+  ],
+  "horizon_years": 5,
+  "last_outcome_year": 2031,
+  "rows": 1,
+  "state_fips": [
+   "30"
+  ],
+  "groups": {},
+  "note": "one state, one five-year window; the origin is the last data year the frozen version reads (2025)"
+ },
+ "holdout": {
+  "unit": "reform_episode",
+  "states": [],
+  "counties": [],
+  "episodes": [
+   {
+    "id": "montana_sb323_duplexes_2023",
+    "states": [
+     "30"
+    ],
+    "reform_year": 2023,
+    "post_years": [
+     2027,
+     2028,
+     2029,
+     2030,
+     2031
+    ],
+    "status": "sealed",
+    "market": "state"
+   },
+   {
+    "id": "montana_sb528_adu_2023",
+    "states": [
+     "30"
+    ],
+    "reform_year": 2023,
+    "post_years": [
+     2027,
+     2028,
+     2029,
+     2030,
+     2031
+    ],
+    "status": "sealed",
+    "market": "state"
+   }
+  ],
+  "rule": "no Montana outcome is read, fetched or printed before the score; the reserve seals stay as they are (D-073, D-284, D-374); the outcome years 2027 to 2031 do not exist at registration"
+ },
+ "margins": {},
+ "noninferiority": [],
+ "seed": 20261014,
+ "seed_note": "the production seed (assumptions/baseline.yaml seed) and production draws; no other random step",
+ "development": {
+  "episodes": [],
+  "states": [],
+  "note": "no development reading is taken on Montana. Guard G-E cites readings already published for the same two levers on other cases: the missing-middle lever on Spokane (E-196, freeze-5, a tuning case) and the ADU lever on Vermont and Utah (the register v2 episodes scored at model-freeze-3, validation/revision1/frozen_episode_scores.json)"
+ },
+ "place_specific_exceptions": [
+  {
+   "category": "statute_scope",
+   "what": "middle_max_units = 2 in run 2: SB 323 is the duplex case (open record), so the missing-middle lever is run at duplex terms; a case fact, not a model setting (D-253). Nothing else is overridden"
+  },
+  {
+   "category": "sealing",
+   "what": "at scoring only, after the shared unlock: the five annual state files are read in memory (never written; release archive off) and only the Montana row (FIPS 30) is parsed; every other row is discarded unread. A sealing exception for the Montana reserve is recorded by decision at the score"
+  }
+ ],
+ "pass_effect": "none on the model: no model value is chosen from this score (D-374). A pass is published as a forward-test pass of one state; a fail or not enough evidence is published as it falls",
+ "fail_path": "a FAIL is published as it falls (test record, the Model and Assumptions limits, docs/DISCLOSURES.md); the product is not retuned or rescored on Montana; any change it prompts is registered fresh and checked on other unseen evidence",
+ "scoring": {
+  "command": "uv run --frozen python -m pipeline.montana_score score",
+  "registration_sha256_record": "validation/registrations/e201_registration.sha256",
+  "unlock": "validation/accuracy/e201_scoring_unlock.json",
+  "unlock_call": "pipeline.scoring_unlock.require_scoring_unlock('validation/accuracy/e201_scoring_unlock.json', experiment='E-201', allowed_after=pipeline.montana_score.ALLOWED_AFTER), called first, before any date check, file read or fetch",
+  "result": "validation/accuracy/e201/result.json",
+  "steps": [
+   "1. the shared scoring unlock (G-F dry-run commit, G-G review record, the scoring branches below, a clean tree, a registration that is not a draft and passes the lint); else refuse, nothing read",
+   "2. this registration's SHA-256 equals the recorded value; the lock record exists, binds this registration's SHA-256, and names the forecast file's SHA-256, which equals the committed forecast file's; else refuse, nothing read",
+   "3. the date is on or after scorable_from (2032-06-01) and no result exists now or in git history; else refuse, nothing read",
+   "4. the five annual state files fetched only through pipeline.source_access and pipeline.http (fetch_bytes, release archive off), held in memory; each recorded with URL, UTC time, bytes and SHA-256; only the Montana row parsed. A file not posted refuses (the score waits); a server refusal page refuses",
+   "5. the pass bars of measures M1 and M2 and the report-only readings; the result written. The operator commits and pushes it; it is never rerun or rescored"
+  ],
+  "branches": [
+   {
+    "local": "montana-score",
+    "upstream": "origin/montana-score"
+   }
+  ],
+  "branch_rule": "D-419: the shared unlock checks the local branch and its upstream against these pairs and refuses main and phase3/cross-validation outright",
+  "never_reads": "the scorer never opens validation/locked_test_set.json, validation/sealed_county_years.json, validation/retrocasts/, validation/fresh_adu/, data/asof/, data/raw_asof/ or any sealed case file (tests/python/test_montana_score.py checks its source)",
+  "review_record": {
+   "path": "validation/reviews/<scoring_commit>.json",
+   "fields": "commit, reviewer, date, findings, verdict 'cleared for scoring' (uv run --frozen python -m pipeline.scoring_unlock review-fields <commit>)"
+  }
+ },
+ "guards": {
+  "G-A": {
+   "per_phase": {
+    "metrics": [
+     "with_law_log_distance_outside_80",
+     "log_ratio_actual_to_no_law_median",
+     "no_law_log_distance_outside_80"
+    ],
+    "unit": "period",
+    "units": [
+     "2027-2031",
+     "2027",
+     "2028",
+     "2029",
+     "2030",
+     "2031"
+    ],
+    "phases": {
+     "enforcement_years_3_to_7": [
+      "2027-2031",
+      "2027",
+      "2028",
+      "2029",
+      "2030",
+      "2031"
+     ]
+    },
+    "margins": {
+     "with_law_log_distance_outside_80": 0,
+     "log_ratio_actual_to_no_law_median": 0,
+     "no_law_log_distance_outside_80": 0
+    }
+   },
+   "note": "the five-year total decides; each year is read against its by-year range as well (G-A). The cycle phase of 2027 to 2031 cannot be known at registration, so the one phase is named by the laws' years in force. Margins: a distance outside the 80% range passes only at 0 (inside); the log ratio to the no-law median passes only above 0. A pooled pass with a failing year raises the G-A flag, answered in writing in validation/accuracy/e201/result_ga_response.json"
+  },
+  "G-B": {
+   "arms": [
+    {
+     "id": "no_law_path",
+     "changes": []
+    },
+    {
+     "id": "with_sb323_duplex",
+     "changes": [
+      "C1_sb323_duplex_lever"
+     ]
+    },
+    {
+     "id": "with_sb528_adu",
+     "changes": [
+      "C2_sb528_adu_lever"
+     ]
+    }
+   ],
+   "change_gates": {},
+   "note": "each law is its own arm against the same no-law path; nothing is bundled and no both-laws arm is formed (forecast.quantities.both_laws). M1 judges the SB 323 arm; M2 judges the no-law path on its own; the SB 528 arm is reported"
+  },
+  "G-C": {
+   "primary_arm": "with_sb323_duplex",
+   "fallback_arm": "no_law_path",
+   "fallback_effect": "the fallback names the reference, not a switch: no model value is chosen from this score (D-374), so on a FAIL the product stays as frozen and the result is published"
+  },
+  "G-D": {
+   "coefficients": [],
+   "none_reason": "no coefficient is set, estimated or changed: the frozen version's production settings are used unchanged, with one statute-scope setting (middle_max_units = 2, a case fact), and the scored window 2027 to 2031 is the five-year horizon the levers and ranges were built for"
+  },
+  "G-E": {
+   "component_audit": [
+    {
+     "component": "C1_sb323_duplex_lever",
+     "phase": "enforcement_years_3_to_7",
+     "readings": {
+      "with_law_log_distance_outside_80": 0.0,
+      "log_ratio_actual_to_no_law_median": 1.3443,
+      "no_law_log_distance_outside_80": 0.0
+     },
+     "detail": {
+      "case": "Spokane (spokane_boca_2022), the missing-middle lever at freeze-5, city homes in 2 to 4 unit buildings, 2023 to 2025; a tuning case, scored once (E-196)",
+      "source": "validation/accuracy/e196/result.json and forecast.json: with-reform 80% range 106 to 700, actual 302 (inside); no-reform median 78, so ln(303 / 79) = 1.3443; no-reform range 15 to 552 (inside)",
+      "warning": "the case failed its own rule because the with-reform range was wider than the no-reform range; here both bars are range and direction checks, which that case would have passed. The other city cases of the lever (Raleigh, Grand Rapids, at freeze-3) ran high: the lever likely runs high (Model and Assumptions limit 66)"
+     }
+    },
+    {
+     "component": "C2_sb528_adu_lever",
+     "phase": "enforcement_years_3_to_7",
+     "readings": {
+      "with_law_log_distance_outside_80": 0.0,
+      "log_ratio_actual_to_no_law_median": 0.0329,
+      "no_law_log_distance_outside_80": 0.0
+     },
+     "detail": {
+      "case": "Vermont Act 179 (vt_act179_2020), a statewide ADU law, the ADU lever at model-freeze-3 on production settings, state homes permitted 2021 to 2025 (register v2 episode, scored once)",
+      "source": "validation/revision1/frozen_episode_scores.json: with-law 80% range 8,461 to 20,026, actual 12,126 (inside); no-law median 11,734, so ln(12,127 / 11,735) = 0.0329; no-law range 8,292 to 19,853 (inside)",
+      "other_reading": "Utah HB 82 (ut_hb82_2021), same file, state, 2022 to 2025: actual 107,787 below both ranges; with-law distance outside 0.0448, log ratio to the no-law median -0.2972, no-law distance outside 0.0225. The state-level warning recorded now: a statewide total can fall below both ranges in a slowdown, and the direction bar can then fail whatever the laws did"
+     }
+    }
+   ]
+  },
+  "G-F": {
+   "dry_run_commit": null,
+   "dataset": "to be completed by the coordinator before scoring: synthetic run files and synthetic annual state files in the Building Permits Survey layout, every row but a synthetic Montana row carrying poison, run through pipeline.montana_score in a throwaway clone with its own bare remote",
+   "steps": [
+    "commit",
+    "push",
+    "gitleaks",
+    "branch_tracking",
+    "unlock"
+   ],
+   "status": "to be completed later (amendment): the dry-run commit is recorded here before scoring; until then this file is a draft and the unlock refuses"
+  },
+  "G-G": {
+   "review_record": "validation/reviews/<commit>.json",
+   "required": true,
+   "status": "to be completed later: the coordinator writes the review record of the scoring commit after an independent review"
+  }
+ },
+ "adequacy": {
+  "protocol_sha256": "6e9db91f369c2efc4aeeb0ccc21320462832d71636f646debb4d4002be4845d2",
+  "independent_periods": 1,
+  "macro_episodes_touched": [
+   "M2022"
+  ],
+  "components": [],
+  "pass_possible": null
+ }
+}

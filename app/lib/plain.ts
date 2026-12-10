@@ -299,6 +299,7 @@ export const RECORD_NAMES: Record<string, { kind: RecordKind; name: string; file
   "E-199": e("ADU bills on attached lots, house size and ADU-types inputs (not a test)"),
   "E-200": t("range widening calibrated on past back-tests, October 2026 check waiting", DEC),
   "E-198": e("state law ledgers in the current-law path (not a test)"),
+  "E-201": t("Montana forward test, waiting for data"),
   R1: { kind: "rule", name: "the Rules Gate's secret scan", file: "RULES-GATE.md" },
   R2: { kind: "rule", name: "the Rules Gate's dependency licence check", file: "RULES-GATE.md" },
   R5: { kind: "rule", name: "the Rules Gate's personal-data check", file: "RULES-GATE.md" },

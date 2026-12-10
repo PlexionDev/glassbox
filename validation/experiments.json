@@ -7140,6 +7140,26 @@
    "after": {},
    "decision": "pending",
    "note": "Registered as a draft before fitting: G-F (dry run) and G-G (review) are the coordinator's, who scores the judge once. The calibration rows were already scored and read; coverage on them after calibration is in-sample, never an out-of-sample pass. C4 gate scored once (2026-11-27): FAIL, the county spread of project returns made California's hide-one-county miss worse by more than the registered margin, so C4 is closed and off (validation/e200/c4_gate_record.json). C1 still waits for the October 2026 check."
+  },
+  {
+   "id": "E-201",
+   "date": "2026-12-10",
+   "stage": "Montana reserve: forward test of the frozen product version (Paul's ruling M1; D-073, D-374)",
+   "title": "Montana's statewide homes permitted in 2027 to 2031 against the frozen version's five-year forecast with and without SB 323 (duplexes) and SB 528 (ADUs)",
+   "hypothesis": "The frozen product version's five-year Montana forecast covers the actual 2027 to 2031 permit total: inside the 80% range with the duplex law, and above the middle forecast without the laws.",
+   "role": "test",
+   "change": "None to the model. Arms: the no-law path; with SB 323 (the missing-middle lever at duplex terms, middle_max_units = 2); with SB 528 (the ADU lever, reported only). No both-laws arm (D-442).",
+   "decisions": "D-4xx (Montana lane)",
+   "expected": "Registered before any outcome exists; no expectation is tuned to any result.",
+   "rule": "M1 (primary): PASS if the actual 2027 to 2031 total is inside the with-SB 323 80% range and above the no-law median; FAIL if below that range, or above U = with-SB 323 P90 + the SB 528 arm's added-homes P90; INSUFFICIENT EVIDENCE if above the range but within U (both laws are in force but cannot be run together in the frozen version), if inside but not above the no-law median, or if the files are not posted by 2033-06-01. M2 (separate): the published no-law 80% range covers the actual, PASS or FAIL. Scorable from 2032-06-01 (Census BPS annual state files 2027 to 2031). Scored once.",
+   "registered": "2026-12-10",
+   "protocol": "validation/protocol_v2.json",
+   "registration": "validation/registrations/e201_registration.json",
+   "registration_sha256": "ca81913ec37dd64b79fe37df6154515a5f00f4cb035d6a588a7d2910ee15b3f3",
+   "before": {},
+   "after": {},
+   "decision": "pending",
+   "note": "Registered as a draft: G-F (dry run) and G-G (review) are the coordinator's, completed later. The forecast itself is locked at the product freeze (phase 2): its file and SHA-256 go into validation/accuracy/e201/forecast_lock.json, pushed before the repository goes public. No Montana outcome was read or fetched."
   }
  ]
 }

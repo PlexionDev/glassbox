@@ -613,6 +613,8 @@
   "other_families": "reported accuracy figures, no pass/fail registered (eligible lots, lot room, sibling zoning, fees, demand)",
   "e106": "not run: its out-of-state inputs are not available under cleared terms; California's ADU ranges stay as frozen (D-283)",
   "freeze_tag": "model-freeze-3",
+  "scored_on": "2026-10-24",
+  "scored_on_source": "D-282 (2026-10-24): the locked test set and the locked ADU set were scored once at model-freeze-3; the date is the decision's",
   "decisions": "D-282, D-283",
   "source": "validation/final_accuracy.json"
  },
