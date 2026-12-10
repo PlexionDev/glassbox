@@ -12,6 +12,7 @@ import type { GeoJSONSource, Map as MlMap, MapLayerMouseEvent } from "maplibre-g
 import type { GeoKind } from "../../../lib/workspace.ts";
 import type { MapLevel, StateAbbr } from "../../../lib/scope.ts";
 import { choroColors, heroMapColors } from "../../theme/map-colors.ts";
+import { labelCanvas } from "../mapA11y.ts";
 
 type GFC = { type: "FeatureCollection"; features: { type: "Feature"; properties: Record<string, unknown>; geometry: { type: string; coordinates: unknown } }[] };
 export type WsGeo = { land: GFC; mask: GFC; counties: GFC; districts: { house: GFC; senate: GFC } };
@@ -82,7 +83,7 @@ export function WorkspaceMap({ geo, areas, level, focus, selId, classes, onPick,
           ],
         } as never,
       });
-      m.on("load", () => { if (!dead) { map.current = m; ready.current = true; m.resize(); sync(true); } });
+      m.on("load", () => { if (!dead) { map.current = m; ready.current = true; labelCanvas(m); m.resize(); sync(true); } });
       // the card's width settles after the first layout (and changes with the window): keep the canvas in step
       const ro = new ResizeObserver(() => { if (!dead) { m.resize(); if (ready.current) sync(true); } });
       ro.observe(el.current);
@@ -118,5 +119,5 @@ export function WorkspaceMap({ geo, areas, level, focus, selId, classes, onPick,
   };
   useEffect(() => sync(), [areas, level, focus, selId, classes]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  return <div ref={el} className="ws-map" role="img" aria-label={label} />;
+  return <div ref={el} className="ws-map" role="group" aria-label={label} />;
 }

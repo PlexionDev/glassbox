@@ -352,3 +352,7 @@ html { scroll-padding-top: 150px; }
 .dm-list { list-style: none; padding: 0; margin: 4px 0; display: flex; flex-wrap: wrap; gap: 8px 18px; }
 .dm-item { display: flex; align-items: center; gap: 8px; }
 .dm-avatar { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 999px; background: var(--hero-cobalt-soft); color: var(--hero-ink); font-size: 12px; font-weight: 600; flex: none; }
+.dm-title { margin: 8px 0 2px; font-size: 15px; }
+/* a11y lane (docs/ACCESSIBILITY-CHECK.md): text for screen readers only (the workspace does not load theme.css) */
+.visually-hidden { position: absolute; left: 0; top: 0; width: 1px; height: 1px; padding: 0; margin: -1px; border: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.maplibregl-canvas:focus-visible { outline: 3px solid var(--hero-focus-ring); outline-offset: -3px; }

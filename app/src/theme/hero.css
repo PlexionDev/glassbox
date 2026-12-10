@@ -21,6 +21,7 @@
     --hero-card-shadow: 0 18px 48px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.3);
     --hero-cobalt: #7aa2ff;
     --hero-cobalt-soft: #1f3460;
+    --hero-cobalt-text: #7aa2ff;
     --hero-cobalt-track: #34507f;
     --hero-primary: #e8eef6;
     --hero-primary-fg: #0f1b2d;
@@ -124,7 +125,7 @@
 .hero-range-head small { display: block; font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--hero-ink-soft); }
 .hero-range-svg { display: block; width: 100%; height: auto; overflow: visible; margin-top: 4px; }
 .hero-range-pill-row { position: relative; height: 34px; margin: 4px 0 6px; }
-.hero-range-pill { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; background: var(--hero-cobalt-soft); color: var(--hero-cobalt); font-size: 14px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; border-radius: 999px; padding: 5px 14px; }
+.hero-range-pill { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; background: var(--hero-cobalt-soft); color: var(--hero-cobalt-text); font-size: 14px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; border-radius: 999px; padding: 5px 14px; }
 .hero-range-svg .r-track { stroke: var(--hero-cobalt-track); stroke-width: 9; stroke-linecap: round; }
 .hero-range-svg .r-mid { stroke: var(--hero-cobalt); stroke-width: 9; opacity: 0.55; }
 .hero-range-svg .r-end { fill: var(--hero-ink); }
@@ -148,7 +149,7 @@
 .hero-toggle { display: flex; align-items: center; padding: 6px; gap: 2px; border-radius: 999px; }
 .hero-toggle button { font: inherit; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--hero-ink-soft); background: transparent;
   border: 0; border-radius: 999px; padding: 9px 12px; cursor: pointer; flex: 1; white-space: nowrap; }
-.hero-toggle button[aria-checked="true"] { background: var(--hero-primary); color: var(--hero-primary-fg); }
+.hero-toggle button[aria-pressed="true"] { background: var(--hero-primary); color: var(--hero-primary-fg); }
 .hero-toggle button:disabled { opacity: 0.45; cursor: not-allowed; }
 .hero-legend { padding: 18px 20px 18px; background: var(--hero-card-soft); }
 .hero-legend-title { font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--hero-ink-soft); margin: 0 0 10px; }
@@ -250,7 +251,7 @@
 .hero-more ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
 .hero-more p { margin: 4px 0 0; }
 .hero-more-note { font-size: 13px; color: var(--hero-muted); }
-.hero-more-badge { text-transform: none; letter-spacing: 0; font-weight: 600; background: var(--hero-cobalt-soft); color: var(--hero-cobalt); border-radius: 999px; padding: 1px 8px; margin-left: 6px; }
+.hero-more-badge { text-transform: none; letter-spacing: 0; font-weight: 600; background: var(--hero-cobalt-soft); color: var(--hero-cobalt-text); border-radius: 999px; padding: 1px 8px; margin-left: 6px; }
 
 /* Area reading (a county or district picked on the map or from Find a district) */
 .hero-area { padding: 16px 18px; font-variant-numeric: tabular-nums; }
@@ -289,3 +290,5 @@
   .hero-stage[data-first="answer"] .hero-panel { order: -1; }
   .hero-dock-us { position: relative; bottom: 0; }
 }
+/* a11y lane (docs/ACCESSIBILITY-CHECK.md): the focusable map canvas shows its focus inside its own edge */
+.hero .maplibregl-canvas:focus-visible { outline: 3px solid var(--hero-focus-ring); outline-offset: -4px; }
