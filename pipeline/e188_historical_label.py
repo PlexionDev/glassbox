@@ -3,7 +3,7 @@
 What:   loads the committed E-188 confirmation result and adds three keys, nothing else: run_id (the first 12 hex of the
         SHA-256 over the file's own run block in canonical JSON, the 12-hex run ID length of cli/run.ts), historical: true,
         and a reproduce block (the model version in force when it was scored, the SHA-256 of model/src/*.ts at the recorded
-        git_head, first 16 hex as in packages/law/model-pin.json, the original commit, git_head, the bootstrap seed, and a
+        git_head, first 16 hex as cli/run.ts writes model_code_sha256, the original commit, git_head, the bootstrap seed, and a
         plain note saying why it is not reproduced). Every other key keeps its value and order; the file is written in the
         scorer's own format (json.dumps, indent 1), so dropping the three keys gives the scored bytes back.
 Why:    the result is cited by on-screen figures but carried no run ID of its own. It cannot be rerun: E-188 was scored
