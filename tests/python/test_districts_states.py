@@ -90,3 +90,22 @@ def test_crosswalk_county_shares_sum_to_one_for_every_covered_state():
          .group_by("state_fips", "chamber", "target_geoid").agg(s=pl.col("share_of_target").sum()).collect())
     assert set(x["state_fips"].unique()) == fips
     assert float((x["s"] - 1).abs().max()) < 1e-9
+
+
+@pytest.mark.parametrize("st", COVERED)
+def test_county_shapes_cover_every_county_within_budget(st):
+    from districts.county_shapes import BUDGET_BYTES as COUNTY_BUDGET
+    p = SHAPES / st.lower() / "counties.json"
+    if not p.exists():
+        pytest.skip("run `uv run python -m districts.county_shapes --all` first (needs the Census county file on disk)")
+    fc = json.loads(p.read_text())
+    fips = INDEX["states"][st]["fips"]
+    ids = [f["properties"]["geoid"] for f in fc["features"]]
+    assert ids and len(ids) == len(set(ids)) and all(i.startswith(fips) and len(i) == 5 for i in ids), st
+    assert all(f["geometry"]["coordinates"] and f["properties"]["name"] for f in fc["features"]), st
+    assert p.stat().st_size <= COUNTY_BUDGET, st
+    if (FULL / "sld_crosswalk.parquet").exists() and st != "CT":  # CT: 2024 planning regions against 2020 counties
+        cw = set(pl.scan_parquet(FULL / "sld_crosswalk.parquet")
+                 .filter((pl.col("state_fips") == fips) & (pl.col("target_type") == "county"))
+                 .select("target_geoid").unique().collect()["target_geoid"])
+        assert set(ids) == cw, st
