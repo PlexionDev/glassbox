@@ -76,6 +76,8 @@ export function Compare() {
               ))}
             </div>
           </fieldset>
+          {/* a11y lane (docs/ACCESSIBILITY-CHECK.md): a pick or an unpick is announced, with what is now compared */}
+          <p className="visually-hidden" role="status">{chosen.length < 2 ? `${chosen.length} picked. Pick at least two to compare.` : `Comparing ${chosen.map((c) => c.label).join(", ")}.`}</p>
           {chosen.length < 2 && <p className="notice">Pick at least two to compare.</p>}
           <section className="compare-grid" aria-label="Comparison">
             {chosen.map((c) => {

@@ -99,7 +99,7 @@ export function Timeline({ history, forecast, w, from, to, onZoom, policyLabel, 
         </div>
       </div>
       <svg width={width} height={H} className="ws-chart" role="img"
-        aria-label={`Homes permitted per year, ${from} to ${to}: permit history by building type and, for ${fy[0]} to ${fy[fy.length - 1]}, ${cur ? "the current-law path" : "the five-year current-law total"}${policyLabel ? (pol ? ` and the path with ${policyLabel}` : ` and the five-year added homes under ${policyLabel}`) : ""}. Drag across the chart to zoom. The numbers are in the table below.`}
+        aria-label={`Homes permitted per year, ${from} to ${to}: permit history by building type and, for ${fy[0]} to ${fy[fy.length - 1]}, ${cur ? "the current-law path" : "the five-year current-law total"}${policyLabel ? (pol ? ` and the path with ${policyLabel}` : ` and the five-year added homes under ${policyLabel}`) : ""}. Drag across the chart, or use the range buttons above it, to zoom. The numbers are in the table below.`}
         onPointerMove={onMove} onPointerLeave={() => { setHover(null); setDrag(null); }}
         onPointerDown={(e) => { const r = e.currentTarget.getBoundingClientRect(); const yr = yearAt(e.clientX - r.left); setDrag([yr, yr]); }}
         onPointerUp={onUp} onDoubleClick={() => onZoom(presets[0]![1], presets[0]![2])}>

@@ -37,6 +37,8 @@ import { HeroPanel, RangeGraphic, type PanelContext } from "./HeroPanel.tsx";
 import { Budgets, Lenses } from "./HeroMore.tsx";
 import { FindDialog, HowDialog } from "./HeroDialogs.tsx";
 import { FREEZE } from "../../../lib/freeze.ts";
+import { DistrictMembers, useMembersRecord } from "../DistrictMembers.tsx";
+import { labelCanvas } from "../mapA11y.ts";
 
 const BASE = import.meta.env.BASE_URL;
 export { TAGLINE } from "../tagline.ts";
@@ -262,6 +264,8 @@ export function FrontDoor() {
   const ctx: PanelContext | null = choice && answers ? { state: sel, stateName: answers.state, choice, economy: econ } : null;
   const pickedName = picked ? (areas?.figures.get(picked)?.name ?? String(areaGeo[level].features.find((f) => String(f.properties.id) === picked)?.properties.name ?? "")) : "";
   const pickedFig = picked ? areas?.figures.get(picked) ?? null : null;
+  // a11y lane (docs/ACCESSIBILITY-CHECK.md): the member(s) for a picked House or Senate district, from the committed Open States record
+  const membersRec = useMembersRecord(pages && level !== "counties" ? sel : null);
 
   // ---------------------------------------------------------------- map creation (3D only)
   useEffect(() => {
@@ -324,6 +328,7 @@ export function FrontDoor() {
         window.clearTimeout(timer);
         // Reduced motion: no map transitions either (the sequence already jumps to its final state).
         if (reduced()) for (const l of m.getStyle().layers) for (const k of Object.keys((l as { paint?: object }).paint ?? {})) if (k.endsWith("-transition")) m.setPaintProperty(l.id, k as never, { duration: 0, delay: 0 } as never);
+        labelCanvas(m);
         map.current = m; setMapReady(true);
         performance.mark("glassbox-map-ready"); // for the first-paint measurement (D-437); nothing is sent anywhere
       });
@@ -679,11 +684,11 @@ export function FrontDoor() {
         </div>
       ) : (
         <div className="hero-stage" data-first={readParam("bill") ? "answer" : "map"}>
-          <div ref={el} className="hero-map" role="img"
+          <div ref={el} className="hero-map" role="group"
             aria-label={sel === "US" ? "Map of the United States with a column for each state's current-law five-year path." : `Map of ${stateName}${choice && drawable ? ` ${levelLabel.label.toLowerCase()} with columns for the median added homes under ${choiceName(choice)}. Find a district lists every area with its figure` : ""}.`} />
           {!mapReady && <p className="hero-loading" aria-hidden="true">Loading the map</p>}
           {tip && (
-            <div ref={placeTip(tip)} className={`hero-tip${tip.pinned ? " hero-tip-pinned" : ""}`} role="status">
+            <div ref={placeTip(tip)} className={`hero-tip${tip.pinned ? " hero-tip-pinned" : ""}`} role={tip.pinned ? "status" : undefined} aria-hidden={tip.pinned ? undefined : true}>
               <strong>{tip.title}</strong>
               {tip.lines.map((l) => <span key={l}>{l}<br /></span>)}
               {tip.pinned && <button type="button" className="hero-tip-close" onClick={() => setTip(null)} aria-label={`Close the reading for ${tip.title}`}>Close</button>}
@@ -703,6 +708,7 @@ export function FrontDoor() {
                 {pickedFig?.q && <p className="hero-area-figure">About <strong>{formatCount(pickedFig.q.p50)} added homes</strong> over five years, between {formatCount(pickedFig.q.p10)} and {formatCount(pickedFig.q.p90)} (80% range){econ !== "typical" ? `, under a ${econ} economy` : ""}.</p>}
                 {pickedFig?.q && <RangeGraphic a={{ q: pickedFig.q, mid: null }} />}
               {pickedFig?.byType?.map((t) => <p key={t.label}>{t.label}: median {formatCount(t.q.p50)}, 80% range {formatCount(t.q.p10)} to {formatCount(t.q.p90)}.</p>)}
+              {level !== "counties" && <DistrictMembers f={membersRec === "failed" ? null : membersRec} failed={membersRec === "failed"} chamber={level} districtId={picked} districtName={pickedName} heading={level === "house" ? "Represented in the House by" : "Represented in the Senate by"} />}
                 {pickedFig && !pickedFig.q && choice.reach_note && <p className="hero-area-src">{plain(choice.reach_note)}</p>}
               {level !== "counties" && pickedFig?.q && <p className="hero-area-src">District figures share each county's homes out to its districts by population, as if the counties move together: exact for medians in that case, wider than the true range otherwise.</p>}
                 {areas?.source && <p className="hero-area-src">From {areas.source}{pickedFig?.pointer ? `; row ${pickedFig.pointer}` : ""}.</p>}
@@ -716,9 +722,9 @@ export function FrontDoor() {
               </section>
             )}
             <ViewToggle topDown={topDown} onChange={setTopDown} />
-            {levels.length > 1 && <div className="hero-toggle hero-card" role="radiogroup" aria-label="Areas">
+            {levels.length > 1 && <div className="hero-toggle hero-card" role="group" aria-label="Areas">
               {LEVELS.filter((l) => levels.includes(l.id)).map((l) => (
-                <button key={l.id} type="button" role="radio" aria-checked={level === l.id} disabled={!!choice && withFigures.length > 0 && !withFigures.includes(l.id)} onClick={() => { setLevel(l.id); setPicked(null); }}>{l.label}</button>
+                <button key={l.id} type="button" aria-pressed={level === l.id} disabled={!!choice && withFigures.length > 0 && !withFigures.includes(l.id)} onClick={() => { setLevel(l.id); setPicked(null); }}>{l.label}</button>
               ))}
             </div>}
             <div className="hero-legend hero-card">
@@ -759,9 +765,9 @@ const statePadding = () => (wide() ? { top: 150, bottom: 90, left: 160, right: p
 /** 3D or top down: the same figures; top down has no angle, so heights are not foreshortened and nothing overlaps. */
 function ViewToggle({ topDown, onChange }: { topDown: boolean; onChange: (v: boolean) => void }) {
   return (
-    <div className="hero-toggle hero-card" role="radiogroup" aria-label="View">
-      <button type="button" role="radio" aria-checked={!topDown} onClick={() => onChange(false)}>3D columns</button>
-      <button type="button" role="radio" aria-checked={topDown} onClick={() => onChange(true)}>Top down, shaded</button>
+    <div className="hero-toggle hero-card" role="group" aria-label="View">
+      <button type="button" aria-pressed={!topDown} onClick={() => onChange(false)}>3D columns</button>
+      <button type="button" aria-pressed={topDown} onClick={() => onChange(true)}>Top down, shaded</button>
     </div>
   );
 }

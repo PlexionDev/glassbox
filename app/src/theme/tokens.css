@@ -55,7 +55,8 @@
   --hero-font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
   --hero-ink: #0f1b2d;
   --hero-ink-soft: #33465c;
-  --hero-muted: #5d6e82;
+  /* a11y lane (docs/ACCESSIBILITY-CHECK.md): was #5d6e82, 4.45:1 on the grey panels of the workspace; AA needs 4.5:1 */
+  --hero-muted: #536377;
   --hero-line: #dbe3ec;
   --hero-card: rgba(255, 255, 255, 0.95);
   --hero-card-soft: rgba(255, 255, 255, 0.86);
@@ -64,6 +65,8 @@
   --hero-radius-control: 12px;
   --hero-cobalt: #2f63e6;
   --hero-cobalt-soft: #dfe8fd;
+  /* a11y lane (docs/ACCESSIBILITY-CHECK.md): cobalt text on the soft cobalt chip; #2f63e6 there was 4.2:1, under WCAG AA's 4.5:1 */
+  --hero-cobalt-text: #2552c8;
   --hero-cobalt-track: #b9cdf8;
   --hero-primary: #0f1b2d;
   --hero-primary-fg: #ffffff;

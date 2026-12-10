@@ -132,7 +132,7 @@ export function OutputsPage() {
   return (
     <div className="out-page">
       {toolbar}
-      <div className="out-actions" aria-label="Save and print">
+      <div className="out-actions" role="group" aria-label="Save and print">
         <button type="button" onClick={() => window.print()}>Print or save as PDF</button>
         <button type="button" onClick={() => save(`${file}.html`, new Blob([docHtml(d, docCss)], { type: "text/html" }))}>Download HTML</button>
         {csvs.map((f) => <button key={f.name} type="button" onClick={() => save(`${file}-${f.name}`, new Blob([f.csv], { type: "text/csv" }))}>CSV: {f.name.replace(/\.csv$/, "").replace(/-/g, " ")}</button>)}

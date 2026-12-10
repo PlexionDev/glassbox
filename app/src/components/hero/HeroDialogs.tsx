@@ -77,6 +77,8 @@ export function FindDialog({ open, onClose, areas, names, onPick, levelLabel, ti
   open: boolean; onClose: () => void; areas: AreaSet | null; names: { id: string; name: string }[]; onPick: (id: string) => void; levelLabel: string; title: string;
 }) {
   const ref = useDialog(open, onClose);
+  const input = useRef<HTMLInputElement>(null);
+  useEffect(() => { if (open) input.current?.focus(); }, [open]);
   const [q, setQ] = useState("");
   const list = useMemo(() => {
     const s = q.trim().toLowerCase();
@@ -89,8 +91,10 @@ export function FindDialog({ open, onClose, areas, names, onPick, levelLabel, ti
         <h2 id="find-title">{title}</h2>
         <p>{levelLabel}, with each one's median added homes. Choose one to centre the map on it and read its range.</p>
         <label className="visually-hidden" htmlFor="find-q">Search by name or number</label>
-        <input id="find-q" className="hero-find-input" type="search" placeholder="Name or number" value={q} onChange={(e) => setQ(e.target.value)} />
-        <ul className="hero-find-list">
+        {/* a11y lane (docs/ACCESSIBILITY-CHECK.md): the dialog opens in the search box, so typing filters at once (a space typed on the Close button closed it) */}
+        <input id="find-q" className="hero-find-input" type="search" placeholder="Name or number" value={q} onChange={(e) => setQ(e.target.value)} ref={input} aria-controls="find-list" />
+        <p className="visually-hidden" role="status">{list.length} {list.length === 1 ? "match" : "matches"}</p>
+        <ul className="hero-find-list" id="find-list">
           {list.map((n) => {
             const f = areas?.figures.get(n.id);
             const fig = f ? (f.q ? `median ${formatCount(f.q.p50)}, 80% range ${formatCount(f.q.p10)} to ${formatCount(f.q.p90)}` : "not reached: 0 homes") : "no figure";

@@ -165,7 +165,7 @@ export function StatePanels() {
         <section aria-labelledby="map-title">
           <h2 id="map-title">District map: {p.state}</h2>
           <p className="step-note">Shaded by the added homes under a benchmark, by district (the state's district bundle). <a href={`${BASE}map/?state=${p.abbr}`}>Open the full district map</a>.</p>
-          <BundleGate url={`${BASE}bundles/${p.abbr.toLowerCase()}/districts`}>{(b) => <DistrictMap bundle={b} />}</BundleGate>
+          <BundleGate url={`${BASE}bundles/${p.abbr.toLowerCase()}/districts`}>{(b) => <DistrictMap bundle={b} stateAbbr={p.abbr} />}</BundleGate>
         </section>
 
         <section className="panel reproduce" aria-labelledby="runs-title">
