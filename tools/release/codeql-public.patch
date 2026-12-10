@@ -1,0 +1,23 @@
+diff --git a/.github/workflows/codeql.yml b/.github/workflows/codeql.yml
+index 6e0c6db5e..8c5f86c75 100644
+--- a/.github/workflows/codeql.yml
++++ b/.github/workflows/codeql.yml
+@@ -23,13 +23,12 @@
+ 
+ name: CodeQL
+ 
+-# DISABLED while the repository is private (D-120): manual runs only, and the workflow is also disabled in
+-# GitHub. Before submission, once the repo is public: restore the push / pull_request / schedule triggers
+-# below, re-enable the workflow, and confirm a passing run (CLAUDE.md §17 checklist).
+-#   push: { branches: ["**"] }
+-#   pull_request:
+-#   schedule: [{ cron: "0 6 * * 1" }]   # weekly, Mondays 06:00 UTC
++# ON since the repository went public: code scanning is free on public repositories (it is a paid add-on on
++# private ones, which is why the triggers stayed off until then; D-120). Every push, every pull request, weekly.
+ on:
++  push: { branches: ["**"] }
++  pull_request:
++  schedule: [{ cron: "0 6 * * 1" }]   # weekly, Mondays 06:00 UTC
+   workflow_dispatch:
+ 
+ jobs:
