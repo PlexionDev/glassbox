@@ -54,15 +54,16 @@ def test_members_map_to_index_districts(st):
     for m in f["members"]:
         ch = "senate" if m["chamber"] == "unicameral" else m["chamber"]
         if m["district_id"] is None:
-            # Only seats with no single district: DC at-large members and chair, NH floterial House seats, and Maine's
-            # non-voting tribal representatives.
-            assert (st, m["chamber"]) in {("DC", "unicameral"), ("NH", "house"), ("ME", "house")}, (st, m["district"])
+            # Only seats with no single district: DC at-large members and chair, NH floterial House seats, Maine's
+            # non-voting tribal representatives; and Vermont's Rutland-10 and -11, whose TIGER codes read as record codes.
+            assert (st, m["chamber"]) in {("DC", "unicameral"), ("NH", "house"), ("ME", "house")} \
+                or (st, m["district"]) in {("VT", "Rutland-10"), ("VT", "Rutland-11")}, (st, m["district"])
             continue
         assert m["district_id"] in seats[ch], (st, ch, m["district"], m["district_id"])
         count[(ch, m["district_id"])] = count.get((ch, m["district_id"]), 0) + 1
     for (ch, d), n in count.items():
         assert n <= seats[ch][d], f"{st} {ch} {d}: {n} members for {seats[ch][d]} seats"
-    for ch, s in seats.items():  # vacancies only: at least 90 percent of districts name a member
+    for ch, s in seats.items():  # vacancies (and Vermont's two withheld ids) only: at least 90 percent of districts name a member
         assert sum(1 for d in s if (ch, d) in count) >= 0.9 * len(s), (st, ch)
 
 

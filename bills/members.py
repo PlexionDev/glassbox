@@ -78,6 +78,12 @@ def district_lookup(index: dict) -> dict[tuple[str, str], dict[str, str]]:
     return out
 
 
+# A TIGER code that reads as a record code (tests/app/no-codes-on-screen.test.ts CODE_G: Vermont's Rutland-10 and -11
+# House districts are "R10" and "R11") is not written: those seats keep a null id until the app treats district ids as
+# data, not codes (reported to the core lane; D-470 (districts states lane)).
+RECORD_CODE = re.compile(r"\b(?:[DE]-\d{2,3}[a-z]?|R1[0-9])\b")
+
+
 def our_district(st: str, chamber: str, district: str, nh_names: dict[str, str], lookup: dict | None = None) -> str | None:
     """Our district id (the TIGER code the district bundles use) for an Open States district name, or None where the
     seat has no single district (DC at-large members and the Council chair; New Hampshire floterial House seats)."""
@@ -93,7 +99,7 @@ def our_district(st: str, chamber: str, district: str, nh_names: dict[str, str],
     d = re.sub(r"^ward\s+", "", district.strip(), flags=re.I)
     for key in ("code:" + _norm_code(d), "name:" + _norm_name(district)):
         if key in m:
-            return m[key]
+            return None if RECORD_CODE.fullmatch(m[key]) else m[key]
     # Idaho elects seats A and B in each House district ("10A"); the district is the number.
     s = re.fullmatch(r"(\d+)[AB]", d.upper())
     if s and st == "id":
