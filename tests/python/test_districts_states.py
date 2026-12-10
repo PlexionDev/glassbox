@@ -1,0 +1,92 @@
+"""District inputs for every covered state and DC (districts states lane): the committed district index matches the
+seat table, every members file maps to real district ids, and (where the local build exists) each state's app shapes
+cover every district within the size budget and the crosswalk shares add to 1. No network. Montana is sealed: skipped."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import polars as pl
+import pytest
+
+from bills import members
+from districts.app_shapes import BUDGET_BYTES
+from districts.build import load_seats
+from districts.district_index import load
+
+ROOT = Path(__file__).resolve().parents[2]
+INDEX = load()
+SEATS = load_seats()
+COVERED = sorted(INDEX["states"])
+SHAPES = ROOT / "outputs" / "app-districts"
+FULL = ROOT / "data" / "processed" / "districts"
+
+
+def test_index_covers_every_state_and_dc_but_montana():
+    assert len(COVERED) == 50 and "MT" not in COVERED and "DC" in COVERED
+    for st in COVERED:
+        ch = set(INDEX["states"][st]["chambers"])
+        assert ch == ({"senate"} if st in ("NE", "DC") else {"house", "senate"}), st
+    assert INDEX["states"]["NE"]["chambers"]["senate"]["label"] == "Legislature (one chamber)"
+    assert INDEX["states"]["DC"]["chambers"]["senate"]["label"] == "Council ward"
+
+
+@pytest.mark.parametrize("st", COVERED)
+def test_index_seats_match_seat_table(st):
+    s = INDEX["states"][st]
+    ent = SEATS["states"][s["fips"]]
+    for ch, key in (("house", "sldl"), ("senate", "sldu")):
+        if ch not in s["chambers"]:
+            continue
+        ds = s["chambers"][ch]["districts"]
+        assert len(ds) == ent[key]["districts"], (st, ch)
+        assert sum(d[2] for d in ds) + int(ent[key].get("floterial_seats", 0)) == ent[key]["seats"], (st, ch)
+        assert len({d[0] for d in ds}) == len(ds), (st, ch)
+
+
+@pytest.mark.parametrize("st", COVERED)
+def test_members_map_to_index_districts(st):
+    f = json.loads((members.OUT / f"{st.lower()}.json").read_text())
+    chambers = INDEX["states"][st]["chambers"]
+    seats = {ch: {d[0]: d[2] for d in c["districts"]} for ch, c in chambers.items()}
+    count: dict[tuple[str, str], int] = {}
+    for m in f["members"]:
+        ch = "senate" if m["chamber"] == "unicameral" else m["chamber"]
+        if m["district_id"] is None:
+            # Only seats with no single district: DC at-large members and chair, NH floterial House seats, and Maine's
+            # non-voting tribal representatives.
+            assert (st, m["chamber"]) in {("DC", "unicameral"), ("NH", "house"), ("ME", "house")}, (st, m["district"])
+            continue
+        assert m["district_id"] in seats[ch], (st, ch, m["district"], m["district_id"])
+        count[(ch, m["district_id"])] = count.get((ch, m["district_id"]), 0) + 1
+    for (ch, d), n in count.items():
+        assert n <= seats[ch][d], f"{st} {ch} {d}: {n} members for {seats[ch][d]} seats"
+    for ch, s in seats.items():  # vacancies only: at least 90 percent of districts name a member
+        assert sum(1 for d in s if (ch, d) in count) >= 0.9 * len(s), (st, ch)
+
+
+@pytest.mark.parametrize("st", COVERED)
+def test_app_shapes_cover_every_district_within_budget(st):
+    d = SHAPES / st.lower()
+    if not (d / "shapes.json").exists():
+        pytest.skip("run `uv run python -m districts.app_shapes --all` first (needs make districts)")
+    shapes = json.loads((d / "shapes.json").read_text())
+    rows = json.loads((d / "districts.json").read_text())
+    for ch, c in INDEX["states"][st]["chambers"].items():
+        want = {x[0] for x in c["districts"]}
+        assert {f["properties"]["district"] for f in shapes["features"] if f["properties"]["chamber"] == ch} == want, (st, ch)
+        assert {r["district"] for r in rows if r["chamber"] == ch} == want, (st, ch)
+        assert {r["chamber_label"] for r in rows if r["chamber"] == ch} == {c["label"]}, (st, ch)
+    assert (d / "shapes.json").stat().st_size <= BUDGET_BYTES, st
+    assert all(f["geometry"]["coordinates"] for f in shapes["features"]), st
+
+
+@pytest.mark.skipif(not (FULL / "sld_crosswalk.parquet").exists(), reason="run `make districts` first (large download)")
+def test_crosswalk_county_shares_sum_to_one_for_every_covered_state():
+    fips = {s["fips"] for s in INDEX["states"].values()}
+    x = (pl.scan_parquet(FULL / "sld_crosswalk.parquet")
+         .filter(pl.col("state_fips").is_in(fips) & (pl.col("target_type") == "county"))
+         .group_by("state_fips", "chamber", "target_geoid").agg(s=pl.col("share_of_target").sum()).collect())
+    assert set(x["state_fips"].unique()) == fips
+    assert float((x["s"] - 1).abs().max()) < 1e-9

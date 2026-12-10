@@ -4,7 +4,7 @@ What:   fetch (network) reads the repository's LICENSE and then its archive (cod
         pipeline/source_access.py and pipeline/http.py; the archive is kept git-ignored under data/raw/bills/members/ with
         its SHA-256. build (no network) reads each state's data/<st>/legislature/*.yml and writes
         app/public/bundles/members/<st>.json: for every current seat holder, the name, chamber, the district as
-        Open States names it (no party: the neutrality rule, D-228), our district id where the state has a district bundle (PA, NH, IN, KS, OK), and a link to
+        Open States names it (no party: the neutrality rule, D-228), our district id for every state and DC (the TIGER code in districts/district_index.json; D-4xx districts states lane), and a link to
         the member's page on the state's official site where the record gives one. Only the fields CLAUDE.md section 2
         allows for legislators are kept: no email, phone, address, birth date, gender or image (an initials avatar is
         drawn from the name on screen). Nebraska has one chamber (Open States role type "legislature").
@@ -53,18 +53,56 @@ def official_link(links: list[dict]) -> str | None:
     return None
 
 
-def our_district(st: str, chamber: str, district: str, nh_names: dict[str, str]) -> str | None:
-    """Our district id (the district bundles' 3-digit ids) where a state has a bundle."""
-    if st not in BUNDLE_STATES or chamber == "unicameral":
-        return None
+def _norm_code(c: str) -> str:
+    """TIGER and Open States code forms alike: upper case, no leading zeros ("01A" and "1A" -> "1A", "00A" -> "A")."""
+    return re.sub(r"^0+(?=.)", "", c.strip().upper())
+
+
+def _norm_name(n: str) -> str:
+    n = n.lower().replace("&", " and ")
+    n = re.sub(r"\b(north|south)(east|west)\b", r"\1 \2", n)  # Vermont: "Chittenden Southeast" = "South East"
+    n = re.sub(r"\b(state house|state senate|state legislative|senatorial|assembly|legislative \((house|senate)\)|delegate|district|and)\b", " ", n)
+    return " ".join(re.sub(r"[^a-z0-9]+", " ", n).split())
+
+
+def district_lookup(index: dict) -> dict[tuple[str, str], dict[str, str]]:
+    """(state, app chamber) -> Open States form -> our district id, from districts/district_index.json."""
+    out: dict[tuple[str, str], dict[str, str]] = {}
+    for usps, st in index["states"].items():
+        for ch, c in st["chambers"].items():
+            m: dict[str, str] = {}
+            for code, name, _seats in c["districts"]:
+                m.setdefault("name:" + _norm_name(name), code)
+                m["code:" + _norm_code(code)] = code
+            out[(usps.lower(), ch)] = m
+    return out
+
+
+def our_district(st: str, chamber: str, district: str, nh_names: dict[str, str], lookup: dict | None = None) -> str | None:
+    """Our district id (the TIGER code the district bundles use) for an Open States district name, or None where the
+    seat has no single district (DC at-large members and the Council chair; New Hampshire floterial House seats)."""
     if st == "nh" and chamber == "house":
         m = re.fullmatch(r"(.+?)\s+(\d+)", district.strip())
         return nh_names.get(f"{m.group(1)} {int(m.group(2)):02d}") if m else None
-    return f"{int(district):03d}" if district.strip().isdigit() else None
+    if lookup is None:  # no index: the bundle states' plain numbered districts only
+        if st not in BUNDLE_STATES or chamber == "unicameral":
+            return None
+        return f"{int(district):03d}" if district.strip().isdigit() else None
+    # Nebraska's single chamber and DC's Council wards are coded as SLDU.
+    m = lookup.get((st, "senate" if chamber == "unicameral" else chamber), {})
+    d = re.sub(r"^ward\s+", "", district.strip(), flags=re.I)
+    for key in ("code:" + _norm_code(d), "name:" + _norm_name(district)):
+        if key in m:
+            return m[key]
+    # Idaho elects seats A and B in each House district ("10A"); the district is the number.
+    s = re.fullmatch(r"(\d+)[AB]", d.upper())
+    if s and st == "id":
+        return m.get("code:" + _norm_code(s.group(1)))
+    return None
 
 
 def current_role(person: dict, st: str, today: str) -> dict | None:
-    jur = f"ocd-jurisdiction/country:us/state:{st}/government"
+    jur = "ocd-jurisdiction/country:us/district:dc/government" if st == "dc" else f"ocd-jurisdiction/country:us/state:{st}/government"
     for r in person.get("roles") or []:
         if r.get("jurisdiction") == jur and r.get("type") in CHAMBER and (not r.get("end_date") or str(r["end_date"]) >= today) \
                 and (not r.get("start_date") or str(r["start_date"]) <= today):
@@ -93,6 +131,8 @@ def build(archive: bytes, today: str, as_of: str) -> dict[str, dict]:
     """state -> members file, from the archive bytes (pure: no network, no clock)."""
     nh = nh_house_names()
     held = _held_back()
+    from districts.district_index import load
+    lookup = district_lookup(load())
     files: dict[str, list[dict]] = {}
     with tarfile.open(fileobj=io.BytesIO(archive), mode="r:gz") as t:
         for m in t.getmembers():
@@ -110,13 +150,13 @@ def build(archive: bytes, today: str, as_of: str) -> dict[str, dict]:
             d = str(r.get("district") or "").strip()
             files.setdefault(st, []).append({
                 "name": None if any(p.search(person.get("name") or "") for p in held) else person.get("name"), "chamber": ch, "district": d,
-                "district_id": our_district(st, ch, d, nh), "official_page": official_link(person.get("links") or []),
+                "district_id": our_district(st, ch, d, nh, lookup), "official_page": official_link(person.get("links") or []),
             })
     out = {}
     for st, rows in sorted(files.items()):
         rows.sort(key=lambda x: (x["chamber"], int(x["district"]) if x["district"].isdigit() else 10**6, x["district"], x["name"] or ""))
         out[st] = {"schema_version": 1, "state": st.upper(), "as_of": as_of, "source": "Open States people repository (CC0 1.0), github.com/openstates/people",
-                   "fields": "name, chamber, district; our district id where a district bundle exists; the member's page on an official site",
+                   "fields": "name, chamber, district; our district id (TIGER code; null for a seat with no single district); the member's page on an official site",
                    "members": rows}
     return out
 

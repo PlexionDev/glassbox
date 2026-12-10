@@ -3,769 +3,769 @@
  "state": "NM",
  "as_of": "2026-11-26",
  "source": "Open States people repository (CC0 1.0), github.com/openstates/people",
- "fields": "name, chamber, district; our district id where a district bundle exists; the member's page on an official site",
+ "fields": "name, chamber, district; our district id (TIGER code; null for a seat with no single district); the member's page on an official site",
  "members": [
   {
    "name": "Rod Montoya",
    "chamber": "house",
    "district": "1",
-   "district_id": null,
+   "district_id": "001",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HMONR"
   },
   {
    "name": "Mark Duncan",
    "chamber": "house",
    "district": "2",
-   "district_id": null,
+   "district_id": "002",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HDUNC"
   },
   {
    "name": "Bill Hall",
    "chamber": "house",
    "district": "3",
-   "district_id": null,
+   "district_id": "003",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HHABI"
   },
   {
    "name": "Joseph Hernandez",
    "chamber": "house",
    "district": "4",
-   "district_id": null,
+   "district_id": "004",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HHEJO"
   },
   {
    "name": "Wonda Johnson",
    "chamber": "house",
    "district": "5",
-   "district_id": null,
+   "district_id": "005",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HJOHD"
   },
   {
    "name": "Martha Garcia",
    "chamber": "house",
    "district": "6",
-   "district_id": null,
+   "district_id": "006",
    "official_page": "https://www.nmlegis.gov/members/Legislator?SponCode=HGAMA"
   },
   {
    "name": "Tanya Moya",
    "chamber": "house",
    "district": "7",
-   "district_id": null,
+   "district_id": "007",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HMIRA"
   },
   {
    "name": "Brian Baca",
    "chamber": "house",
    "district": "8",
-   "district_id": null,
+   "district_id": "008",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HBACB"
   },
   {
    "name": "Patty Lundstrom",
    "chamber": "house",
    "district": "9",
-   "district_id": null,
+   "district_id": "009",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HLUND"
   },
   {
    "name": "Andrés Romero",
    "chamber": "house",
    "district": "10",
-   "district_id": null,
+   "district_id": "010",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HROMA"
   },
   {
    "name": "Javier Martínez",
    "chamber": "house",
    "district": "11",
-   "district_id": null,
+   "district_id": "011",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HMARJ"
   },
   {
    "name": "Art De La Cruz",
    "chamber": "house",
    "district": "12",
-   "district_id": null,
+   "district_id": "012",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HDELA"
   },
   {
    "name": "Pat Roybal Caballero",
    "chamber": "house",
    "district": "13",
-   "district_id": null,
+   "district_id": "013",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HROYB"
   },
   {
    "name": "Miguel García",
    "chamber": "house",
    "district": "14",
-   "district_id": null,
+   "district_id": "014",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HGAMP"
   },
   {
    "name": "Day Hochman-Vigil",
    "chamber": "house",
    "district": "15",
-   "district_id": null,
+   "district_id": "015",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HHOCH"
   },
   {
    "name": "Yanira Gurrola",
    "chamber": "house",
    "district": "16",
-   "district_id": null,
+   "district_id": "016",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HGURR"
   },
   {
    "name": "Cynthia Borrego",
    "chamber": "house",
    "district": "17",
-   "district_id": null,
+   "district_id": "017",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HBORR"
   },
   {
    "name": "Marianna Anaya",
    "chamber": "house",
    "district": "18",
-   "district_id": null,
+   "district_id": "018",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HANMA"
   },
   {
    "name": "Janelle Anyanonu",
    "chamber": "house",
    "district": "19",
-   "district_id": null,
+   "district_id": "019",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HANYA"
   },
   {
    "name": "Meredith Dixon",
    "chamber": "house",
    "district": "20",
-   "district_id": null,
+   "district_id": "020",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HDIXO"
   },
   {
    "name": "Debbie Sariñana",
    "chamber": "house",
    "district": "21",
-   "district_id": null,
+   "district_id": "021",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HSARI"
   },
   {
    "name": "Stefani Lord",
    "chamber": "house",
    "district": "22",
-   "district_id": null,
+   "district_id": "022",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HLORD"
   },
   {
    "name": "Alan Martinez",
    "chamber": "house",
    "district": "23",
-   "district_id": null,
+   "district_id": "023",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HMAAL"
   },
   {
    "name": "Liz Thomson",
    "chamber": "house",
    "district": "24",
-   "district_id": null,
+   "district_id": "024",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HTHOE"
   },
   {
    "name": "Cristina Parajón",
    "chamber": "house",
    "district": "25",
-   "district_id": null,
+   "district_id": "025",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HPARA"
   },
   {
    "name": "Eleanor Chávez",
    "chamber": "house",
    "district": "26",
-   "district_id": null,
+   "district_id": "026",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HCHAL"
   },
   {
    "name": "Marian Matthews",
    "chamber": "house",
    "district": "27",
-   "district_id": null,
+   "district_id": "027",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HMATT"
   },
   {
    "name": "Pamelya Herndon",
    "chamber": "house",
    "district": "28",
-   "district_id": null,
+   "district_id": "028",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HHEPA"
   },
   {
    "name": "Joy Garratt",
    "chamber": "house",
    "district": "29",
-   "district_id": null,
+   "district_id": "029",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HGARR"
   },
   {
    "name": "Diane Torres-Velásquez",
    "chamber": "house",
    "district": "30",
-   "district_id": null,
+   "district_id": "030",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HTOLE"
   },
   {
    "name": "Nicole Chavez",
    "chamber": "house",
    "district": "31",
-   "district_id": null,
+   "district_id": "031",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HCHNI"
   },
   {
    "name": "Jenifer Jones",
    "chamber": "house",
    "district": "32",
-   "district_id": null,
+   "district_id": "032",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HJONJ"
   },
   {
    "name": "Micaela Cadena",
    "chamber": "house",
    "district": "33",
-   "district_id": null,
+   "district_id": "033",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HCADA"
   },
   {
    "name": "Ray Lara",
    "chamber": "house",
    "district": "34",
-   "district_id": null,
+   "district_id": "034",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HLARA"
   },
   {
    "name": "Angelica Rubio",
    "chamber": "house",
    "district": "35",
-   "district_id": null,
+   "district_id": "035",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HRUBI"
   },
   {
    "name": "Nathan Small",
    "chamber": "house",
    "district": "36",
-   "district_id": null,
+   "district_id": "036",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HSMAL"
   },
   {
    "name": "Rebecca Dow",
    "chamber": "house",
    "district": "38",
-   "district_id": null,
+   "district_id": "038",
    "official_page": "https://www.nmlegis.gov/Members/Former_Legislator?SponCode=HDOWR"
   },
   {
    "name": "Luis Terrazas",
    "chamber": "house",
    "district": "39",
-   "district_id": null,
+   "district_id": "039",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HTERR"
   },
   {
    "name": "Joseph Sanchez",
    "chamber": "house",
    "district": "40",
-   "district_id": null,
+   "district_id": "040",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HSAJO"
   },
   {
    "name": "Kristina Ortez",
    "chamber": "house",
    "district": "42",
-   "district_id": null,
+   "district_id": "042",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HORTE"
   },
   {
    "name": "Chris Chandler",
    "chamber": "house",
    "district": "43",
-   "district_id": null,
+   "district_id": "043",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HCHAN"
   },
   {
    "name": "Kathleen Cates",
    "chamber": "house",
    "district": "44",
-   "district_id": null,
+   "district_id": "044",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HCATE"
   },
   {
    "name": "Linda Serrato",
    "chamber": "house",
    "district": "45",
-   "district_id": null,
+   "district_id": "045",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HSERR"
   },
   {
    "name": "Andrea Romero",
    "chamber": "house",
    "district": "46",
-   "district_id": null,
+   "district_id": "046",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HROAN"
   },
   {
    "name": "Reena Szczepanski",
    "chamber": "house",
    "district": "47",
-   "district_id": null,
+   "district_id": "047",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HSCZE"
   },
   {
    "name": "Tara Luján",
    "chamber": "house",
    "district": "48",
-   "district_id": null,
+   "district_id": "048",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HLUTA"
   },
   {
    "name": "Gail Armstrong",
    "chamber": "house",
    "district": "49",
-   "district_id": null,
+   "district_id": "049",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HARMG"
   },
   {
    "name": "Matthew McQueen",
    "chamber": "house",
    "district": "50",
-   "district_id": null,
+   "district_id": "050",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HMCQU"
   },
   {
    "name": "John Block",
    "chamber": "house",
    "district": "51",
-   "district_id": null,
+   "district_id": "051",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HBLOC"
   },
   {
    "name": "Doreen Gallegos",
    "chamber": "house",
    "district": "52",
-   "district_id": null,
+   "district_id": "052",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HGADO"
   },
   {
    "name": "Sarah Silva",
    "chamber": "house",
    "district": "53",
-   "district_id": null,
+   "district_id": "053",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HSISA"
   },
   {
    "name": "Jon Henry",
    "chamber": "house",
    "district": "54",
-   "district_id": null,
+   "district_id": "054",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HHENR"
   },
   {
    "name": "Cathrynn Brown",
    "chamber": "house",
    "district": "55",
-   "district_id": null,
+   "district_id": "055",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HBROW"
   },
   {
    "name": "Harlan Vincent",
    "chamber": "house",
    "district": "56",
-   "district_id": null,
+   "district_id": "056",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HVINC"
   },
   {
    "name": "Catherine Cullen",
    "chamber": "house",
    "district": "57",
-   "district_id": null,
+   "district_id": "057",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HCUCA"
   },
   {
    "name": "Angelita Mejia",
    "chamber": "house",
    "district": "58",
-   "district_id": null,
+   "district_id": "058",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HMEAN"
   },
   {
    "name": "Mark Murphy",
    "chamber": "house",
    "district": "59",
-   "district_id": null,
+   "district_id": "059",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HMURP"
   },
   {
    "name": "Josh Hernandez",
    "chamber": "house",
    "district": "60",
-   "district_id": null,
+   "district_id": "060",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HHERN"
   },
   {
    "name": "Randy Pettigrew",
    "chamber": "house",
    "district": "61",
-   "district_id": null,
+   "district_id": "061",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HPETT"
   },
   {
    "name": "Elaine Sena Cortez",
    "chamber": "house",
    "district": "62",
-   "district_id": null,
+   "district_id": "062",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HSEEL"
   },
   {
    "name": "Martin Zamora",
    "chamber": "house",
    "district": "63",
-   "district_id": null,
+   "district_id": "063",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HZAMO"
   },
   {
    "name": "Derrick Lente",
    "chamber": "house",
    "district": "65",
-   "district_id": null,
+   "district_id": "065",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HLENT"
   },
   {
    "name": "Jimmy Mason",
    "chamber": "house",
    "district": "66",
-   "district_id": null,
+   "district_id": "066",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HMASO"
   },
   {
    "name": "Jack Chatfield",
    "chamber": "house",
    "district": "67",
-   "district_id": null,
+   "district_id": "067",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HCHAT"
   },
   {
    "name": "Charlotte Little",
    "chamber": "house",
    "district": "68",
-   "district_id": null,
+   "district_id": "068",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HLITC"
   },
   {
    "name": "Paulene Abeyta",
    "chamber": "house",
    "district": "69",
-   "district_id": null,
+   "district_id": "069",
    "official_page": "https://www.nmlegis.gov/members/Legislator?SponCode=HABMI"
   },
   {
    "name": "Anita Gonzales",
    "chamber": "house",
    "district": "70",
-   "district_id": null,
+   "district_id": "070",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HGOAN"
   },
   {
    "name": "Bill Sharer",
    "chamber": "senate",
    "district": "1",
-   "district_id": null,
+   "district_id": "001",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=SSHAR"
   },
   {
    "name": "Steve Lanier",
    "chamber": "senate",
    "district": "2",
-   "district_id": null,
+   "district_id": "002",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=SLANI"
   },
   {
    "name": "Shannon Pinto",
    "chamber": "senate",
    "district": "3",
-   "district_id": null,
+   "district_id": "003",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=SPINS"
   },
   {
    "name": "George Muñoz",
    "chamber": "senate",
    "district": "4",
-   "district_id": null,
+   "district_id": "004",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=SMUNO"
   },
   {
    "name": "Leo Jaramillo",
    "chamber": "senate",
    "district": "5",
-   "district_id": null,
+   "district_id": "005",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=SJARA"
   },
   {
    "name": "Bobby Gonzales",
    "chamber": "senate",
    "district": "6",
-   "district_id": null,
+   "district_id": "006",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=SGONZ"
   },
   {
    "name": "Pat Woods",
    "chamber": "senate",
    "district": "7",
-   "district_id": null,
+   "district_id": "007",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=SWOOD"
   },
   {
    "name": "Pete Campos",
    "chamber": "senate",
    "district": "8",
-   "district_id": null,
+   "district_id": "008",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=SCAMP"
   },
   {
    "name": "Cindy Nava",
    "chamber": "senate",
    "district": "9",
-   "district_id": null,
+   "district_id": "009",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=SNACI"
   },
   {
    "name": "Katy Duhigg",
    "chamber": "senate",
    "district": "10",
-   "district_id": null,
+   "district_id": "010",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=SDUHI"
   },
   {
    "name": "Linda López",
    "chamber": "senate",
    "district": "11",
-   "district_id": null,
+   "district_id": "011",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=SLOPE"
   },
   {
    "name": "Jay Block",
    "chamber": "senate",
    "district": "12",
-   "district_id": null,
+   "district_id": "012",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=SBLOC"
   },
   {
    "name": "Debbie O'Malley",
    "chamber": "senate",
    "district": "13",
-   "district_id": null,
+   "district_id": "013",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=SOMAL"
   },
   {
    "name": "Michael Padilla",
    "chamber": "senate",
    "district": "14",
-   "district_id": null,
+   "district_id": "014",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=SPADI"
   },
   {
    "name": "Heather Berghmans",
    "chamber": "senate",
    "district": "15",
-   "district_id": null,
+   "district_id": "015",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=SBERG"
   },
   {
    "name": "Antoinette Sedillo Lopez",
    "chamber": "senate",
    "district": "16",
-   "district_id": null,
+   "district_id": "016",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=SSEDI"
   },
   {
    "name": "Mimi Stewart",
    "chamber": "senate",
    "district": "17",
-   "district_id": null,
+   "district_id": "017",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=SSTEW"
   },
   {
    "name": "Natalie Figueroa",
    "chamber": "senate",
    "district": "18",
-   "district_id": null,
+   "district_id": "018",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HFIGU"
   },
   {
    "name": "Ant Thornton",
    "chamber": "senate",
    "district": "19",
-   "district_id": null,
+   "district_id": "019",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=STHOR"
   },
   {
    "name": "Martin Hickey",
    "chamber": "senate",
    "district": "20",
-   "district_id": null,
+   "district_id": "020",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=SHICK"
   },
   {
    "name": "Nicole Tobiassen",
    "chamber": "senate",
    "district": "21",
-   "district_id": null,
+   "district_id": "021",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=STOBI"
   },
   {
    "name": "Benny Shendo",
    "chamber": "senate",
    "district": "22",
-   "district_id": null,
+   "district_id": "022",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=SSHEN"
   },
   {
    "name": "Harold Pope",
    "chamber": "senate",
    "district": "23",
-   "district_id": null,
+   "district_id": "023",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=SPOPE"
   },
   {
    "name": "Linda Trujillo",
    "chamber": "senate",
    "district": "24",
-   "district_id": null,
+   "district_id": "024",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HTRUL"
   },
   {
    "name": "Peter Wirth",
    "chamber": "senate",
    "district": "25",
-   "district_id": null,
+   "district_id": "025",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=SWIRT"
   },
   {
    "name": "Moe Maestas",
    "chamber": "senate",
    "district": "26",
-   "district_id": null,
+   "district_id": "026",
    "official_page": "https://nmlegis.gov/Members/Legislator?SponCode=smaem"
   },
   {
    "name": "Pat Boone",
    "chamber": "senate",
    "district": "27",
-   "district_id": null,
+   "district_id": "027",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=SBOON"
   },
   {
    "name": "Gabriel Ramos",
    "chamber": "senate",
    "district": "28",
-   "district_id": null,
+   "district_id": "028",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=SRAMO"
   },
   {
    "name": "Joshua Sanchez",
    "chamber": "senate",
    "district": "29",
-   "district_id": null,
+   "district_id": "029",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=SSANJ"
   },
   {
    "name": "Angel Charley",
    "chamber": "senate",
    "district": "30",
-   "district_id": null,
+   "district_id": "030",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=SCHAR"
   },
   {
    "name": "Joe Cervantes",
    "chamber": "senate",
    "district": "31",
-   "district_id": null,
+   "district_id": "031",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=SCERV"
   },
   {
    "name": "Candy Ezzell",
    "chamber": "senate",
    "district": "32",
-   "district_id": null,
+   "district_id": "032",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HEZZE"
   },
   {
    "name": "Rex Wilson",
    "chamber": "senate",
    "district": "33",
-   "district_id": null,
+   "district_id": "033",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=SWIRE"
   },
   {
    "name": "Jim Townsend",
    "chamber": "senate",
    "district": "34",
-   "district_id": null,
+   "district_id": "034",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HTOWJ"
   },
   {
    "name": "Crystal Brantley",
    "chamber": "senate",
    "district": "35",
-   "district_id": null,
+   "district_id": "035",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=SBRAC"
   },
   {
    "name": "Jeff Steinborn",
    "chamber": "senate",
    "district": "36",
-   "district_id": null,
+   "district_id": "036",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=SSTEI"
   },
   {
    "name": "Bill Soules",
    "chamber": "senate",
    "district": "37",
-   "district_id": null,
+   "district_id": "037",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=SSOUL"
   },
   {
    "name": "Carrie Hamblen",
    "chamber": "senate",
    "district": "38",
-   "district_id": null,
+   "district_id": "038",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=SHAMB"
   },
   {
    "name": "Liz Stefanics",
    "chamber": "senate",
    "district": "39",
-   "district_id": null,
+   "district_id": "039",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=SSTEF"
   },
   {
    "name": "Craig Brandt",
    "chamber": "senate",
    "district": "40",
-   "district_id": null,
+   "district_id": "040",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=SBRAN"
   },
   {
    "name": "David Gallegos",
    "chamber": "senate",
    "district": "41",
-   "district_id": null,
+   "district_id": "041",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HGADV"
   },
   {
    "name": "Larry Scott",
    "chamber": "senate",
    "district": "42",
-   "district_id": null,
+   "district_id": "042",
    "official_page": "https://www.nmlegis.gov/Members/Legislator?SponCode=HSCOT"
   }
  ]
