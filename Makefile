@@ -72,9 +72,15 @@
 #   make outputs-samples  the R14-checked output samples in docs/generated/outputs, then a check that they are current (D-352)
 #   make regeneration-record  validation/regeneration_record.json: published run hashes, model code hash, the freeze-3.3 tag (pending until cut at the merge; D-363)
 #                     (D-362); make test checks it
+#   make judges-site  the judges' public copy of the tool: static build -> outputs/judges-site/ (plain files, no sign-in
+#                     service), then a scan that fails on local paths, emails other than the two bot addresses, keys or
+#                     tokens and test-site references (tools/judges_site_scan.py). Builds only; uploads nothing.
+#   make release-gate  the go-public checks in one command, with a pass/fail table (tools/release_gate.sh): license,
+#                     Dependabot and CodeQL configs, full-history gitleaks, Semgrep, OSV-Scanner, SBOM, the judges' copy
+#                     scan, and a fresh clone with make setup and make test. SEALED_EXCLUSIONS=0 after the freeze scoring.
 # No API keys are needed for any target.
 
-.PHONY: bill-watch members state-channels bills-bundle lenses-runs lenses-f5 lenses-release-check dashboard-data lever-grid bill-combos hero-baselines fiscal-bundles state-bundles accuracy-bundle outputs-samples regeneration-record outputs asof-fresh prereg-fresh prereg-fresh-stage prereg-fresh-publish prereg-fresh-status prereg-fresh-dry-run bandwidth bulk-archives setup data data-live test test-law test-lenses lenses citation-check trap-citations law-data law-starter law-starter-nh law-loopholes law-preflight law-loopholes-nh law-reach law-health law-replicate law-repull law-diff app all rules-check validate final-accuracy freeze-regenerate freeze-regenerate-dry-run clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming eval-breakdowns noworse-proposal briefs briefs-runs briefs-pdf deliverable-pages deliverable-record turbo-t1 turbo-t2 turbo-t3 turbo-t3b turbo-t4 lenses-publish lenses-validate lenses-all-states eval-recompute eval-forecasts parta scoring-v4 e188-score e188-development e189-score e189-dry-run sbom sbom-lock fiscal-data fiscal
+.PHONY: judges-site release-gate bill-watch members state-channels bills-bundle lenses-runs lenses-f5 lenses-release-check dashboard-data lever-grid bill-combos hero-baselines fiscal-bundles state-bundles accuracy-bundle outputs-samples regeneration-record outputs asof-fresh prereg-fresh prereg-fresh-stage prereg-fresh-publish prereg-fresh-status prereg-fresh-dry-run bandwidth bulk-archives setup data data-live test test-law test-lenses lenses citation-check trap-citations law-data law-starter law-starter-nh law-loopholes law-preflight law-loopholes-nh law-reach law-health law-replicate law-repull law-diff app all rules-check validate final-accuracy freeze-regenerate freeze-regenerate-dry-run clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming eval-breakdowns noworse-proposal briefs briefs-runs briefs-pdf deliverable-pages deliverable-record turbo-t1 turbo-t2 turbo-t3 turbo-t3b turbo-t4 lenses-publish lenses-validate lenses-all-states eval-recompute eval-forecasts parta scoring-v4 e188-score e188-development e189-score e189-dry-run sbom sbom-lock fiscal-data fiscal
 
 # Optional local settings (never committed); nothing in them is required.
 -include .env
@@ -82,6 +88,14 @@
 # Fixture mode by default: setup and tests reproduce in minutes; `make data-live` for live data.
 FIXTURES ?= 1
 PIPELINE_FLAGS := $(if $(filter 1,$(FIXTURES)),--fixtures,)
+
+# Judges' public copy and the go-public gate. Neither publishes, uploads or deploys anything.
+judges-site:
+	bash tools/judges_site.sh
+
+SEALED_EXCLUSIONS ?= 1
+release-gate:
+	SEALED_EXCLUSIONS=$(SEALED_EXCLUSIONS) bash tools/release_gate.sh
 
 setup:
 	uv sync --frozen

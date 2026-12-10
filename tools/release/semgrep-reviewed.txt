@@ -1,0 +1,3 @@
+districts/profile.py:dangerous-subprocess-use-tainted-env-args
+pipeline/eval_breakdowns.py:dangerous-subprocess-use-tainted-env-args
+pipeline/funnel_geo.py:dangerous-os-exec-tainted-env-args
