@@ -56,7 +56,7 @@ import { BaselineLawsPanel } from "../BaselineLawsPanel.tsx";
 import { BillWatchList, EncodedBillStatus } from "../BillWatchList.tsx";
 import { parseBillWatch, billTitle, type BillWatchFile } from "../../../lib/billWatch.ts";
 import { OwnScenario } from "../OwnScenario.tsx";
-import { BillUpload, type MappedBill } from "../BillUpload.tsx";
+import { BillUpload, ClauseReading, UploadAvailability, partsForFigure, type MappedBill } from "../BillUpload.tsx";
 import { ScenarioStack } from "../ScenarioStack.tsx";
 import { DistrictMembers, useMembers } from "../DistrictMembers.tsx";
 import { mappedLabel } from "../../../lib/billMapper.ts";
@@ -138,6 +138,14 @@ export function Workspace() {
   // D-442: your own scenario (kept in the address) and your mapped bill (kept in this browser only)
   const [own, setOwn] = useState<OwnState | null>(() => parseOwn(window.location.search));
   const [mapped, setMapped] = useState<MappedBill | null>(null);
+  // upload lane: upload=1 (the link from other states) opens "Map a bill's text" and scrolls to it
+  const [uploadOpen] = useState(() => new URLSearchParams(window.location.search).get("upload") === "1");
+  const [uploadScrolled, setUploadScrolled] = useState(false);
+  useEffect(() => {
+    if (!uploadOpen || uploadScrolled) return;
+    const el = document.getElementById("ws-upload");
+    if (el) { el.scrollIntoView(); setUploadScrolled(true); }
+  });
   const st = rawView.state as StateAbbr;
   useEffect(() => setMembersState(st), [st]);
   const [level, setLevel] = useState<MapLevel>(() => readLevel(st, rawView.geo.kind));
@@ -499,13 +507,23 @@ export function Workspace() {
               <summary className="ws-h3">Build your own scenario</summary>
               <OwnScenario f={lv} state={own} onChange={setOwn} geo={view.geo} areaName={name} />
             </details>
-            <details className="ws-own-part" open={!!mapped}>
+            <details className="ws-own-part" id="ws-upload" open={!!mapped || uploadOpen}>
               <summary className="ws-h3">Map a bill's text</summary>
               <BillUpload f={lv} geo={view.geo} areaName={name} value={mapped} onChange={setMapped} onOpen={(x) => { setOwn(x); document.getElementById("ws-own")?.scrollIntoView(); }} />
             </details>
             <details className="ws-own-part">
               <summary className="ws-h3">Combine bills</summary>
-              <ScenarioStack combos={combos} f={lv} own={own} mapped={mapped?.parts ?? []} mappedLabel={mapped ? mappedLabel(mapped.edits) : undefined} geo={view.geo} areaName={name} />
+              <ScenarioStack combos={combos} f={lv} own={own} mapped={partsForFigure(mapped, lv)} mappedBlocked={!!mapped && partsForFigure(mapped, lv).length === 0} mappedLabel={mapped ? mappedLabel(mapped.edits) : undefined} geo={view.geo} areaName={name} />
+            </details>
+          </section>
+        )}
+        {st !== "PA" && (
+          <section className="ws-card ws-own" id="ws-upload" aria-labelledby="ws-upload-title" data-upload-elsewhere={st}>
+            <h2 id="ws-upload-title" className="ws-h2">Test your own bill</h2>
+            <UploadAvailability base={BASE} stateName={name} />
+            <details className="ws-own-part">
+              <summary className="ws-h3">Read a bill's clauses (no figure)</summary>
+              <ClauseReading stateName={name} />
             </details>
           </section>
         )}

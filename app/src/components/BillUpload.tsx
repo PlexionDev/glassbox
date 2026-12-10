@@ -6,63 +6,120 @@
  * the bill's reach and clauses. Every setting can be changed or dropped; after any change the label reads "Mapped
  * automatically, then adjusted by you". Clauses no rule matches are listed as not modelled. Uploaded text stays in
  * this browser (read with the File API, never sent anywhere).
+ *
+ * Upload lane (Paul's ruling): no figure shows while any clause is not modelled (even one), while any setting in use
+ * lies outside what the lever or the stored grid holds (flagged beside the lever with the quote and the supported
+ * range, never clamped), or while two clauses set one lever differently (both quotes side by side until the user picks
+ * one, which turns the label to adjusted). Testing your own bill is for Pennsylvania: UploadAvailability says so in
+ * other states, with a link to Pennsylvania's upload, and ClauseReading runs the same written rules there with no
+ * figure. No benchmark figure ever stands in for an uploaded bill.
  */
 import { useState } from "react";
 import { LEVER_GROUPS, settingText, type LeversFile } from "../../lib/levers.ts";
-import { AUTO_NOTE, mapBill, mappedLabel, partsOf, type Mapping } from "../../lib/billMapper.ts";
+import { AUTO_NOTE, CONTRADICTION_LINE, NOT_MODELLED_LINE, OUT_OF_RANGE_LINE, figureAllowed, figureGate, mapBill, mappedLabel, partsOf, valueOf, type Edits, type Mapping } from "../../lib/billMapper.ts";
 import { baseOf, ownResult, type OwnState } from "../../lib/ownScenario.ts";
 import type { Geo } from "../../lib/workspace.ts";
 import { ResultBox } from "./OwnScenario.tsx";
 
-export type Edits = Record<string, string | number | false>;
+export type { Edits };
 export interface MappedBill { name: string; mapping: Mapping; edits: Edits; parts: OwnState[] }
 
-/** The mapped levers (editable), the clauses not modelled, and the result of each part, for any bill text. */
-export function MappedBillView({ f, mapping, edits, onEdits, geo, areaName, onOpen, idPrefix }: {
-  f: LeversFile | null; mapping: Mapping; edits: Edits; onEdits: (e: Edits) => void; geo: Geo; areaName: string; onOpen?: (s: OwnState) => void; idPrefix: string;
+/** Paul's ruling (option C), word for word on screen. */
+export const PA_ONLY_LINE = "Testing your own bill is available for Pennsylvania, our full-depth state.";
+export const CLAUSES_ONLY_NOTE = "Results need Pennsylvania's full lever set, which this state does not have yet.";
+/** The Pennsylvania upload: the workspace for Pennsylvania with "Map a bill's text" open. */
+export const paUploadHref = (base: string = import.meta.env.BASE_URL): string => `${base}workspace/?state=PA&upload=1`;
+
+/** The mapped bill's parts only when a figure may show (Combine bills uses this, so a blocked bill adds no figure there). */
+export function partsForFigure(m: MappedBill | null, f: LeversFile | null): OwnState[] {
+  return m && figureGate(m.mapping, m.edits, f).show ? m.parts : [];
+}
+
+/**
+ * The mapped levers (editable), the clauses not modelled, any out-of-range setting and contradiction, and the result of
+ * each part when a figure may show. clausesOnly (states other than Pennsylvania): the clauses and levers found, never a figure.
+ */
+export function MappedBillView({ f, mapping, edits, onEdits, geo, areaName, onOpen, idPrefix, clausesOnly = false }: {
+  f: LeversFile | null; mapping: Mapping; edits: Edits; onEdits: (e: Edits) => void; geo: Geo; areaName: string; onOpen?: (s: OwnState) => void; idPrefix: string; clausesOnly?: boolean;
 }) {
   const label = mappedLabel(edits);
+  const gate = figureGate(mapping, edits, f);
   const parts = partsOf(mapping, edits);
-  const results = f ? parts.map((p) => ({ p, r: ownResult(f, p, geo, areaName) })) : [];
+  const results = f && figureAllowed(f, gate, clausesOnly) ? parts.map((p) => ({ p, r: ownResult(f, p, geo, areaName) })) : [];
   const set = (id: string, v: string | number | false) => onEdits({ ...edits, [id]: v });
   const levers = mapping.proposals.filter((p) => p.lever || p.note);
+  const flagOf = (id: string) => gate.outOfRange.find((x) => x.id === id);
   return (
-    <div className="upl-view" data-mapped-label={Object.keys(edits).length ? "adjusted" : "auto"}>
+    <div className="upl-view" data-mapped-label={Object.keys(edits).length ? "adjusted" : "auto"} data-figure={results.length ? "shown" : "none"}>
       <p className="ws-badge ws-badge-yours" data-auto-label="1">{label}</p>
-      <p className="ws-note">{AUTO_NOTE} Written keyword and clause rules read {mapping.clauseCount === 1 ? "one clause" : `${mapping.clauseCount} clauses`}; each setting below shows the words it came from, and you can change or drop it.</p>
+      <p className="ws-note">{AUTO_NOTE} Written keyword and clause rules read {mapping.clauseCount === 1 ? "one clause" : `${mapping.clauseCount} clauses`}; each setting below shows the words it came from{clausesOnly ? "" : ", and you can change or drop it"}.</p>
+      {clausesOnly && <p className="ws-caveat" data-clauses-only="1">{CLAUSES_ONLY_NOTE} No figure is shown.</p>}
       {mapping.proposals.every((p) => !p.lever) && <p className="ws-caveat" data-no-lever="1">The written rules found no lever the model supports in this text, so no figure is shown.</p>}
       {levers.length > 0 && (
         <ul className="upl-list">
           {levers.map((p) => {
             const d = p.lever ? LEVER_GROUPS.find((x) => x.control?.lever === p.lever) : null;
             const e = edits[p.id];
-            const v = e === undefined ? p.value : e;
+            const v = valueOf(p, edits);
+            const shown = v === false || v === null ? p.value : v;
+            const flag = flagOf(p.id);
             const id = `${idPrefix}-${p.id}`;
+            const text = flag && !flag.byYou ? flag.said : settingText(p.lever!, shown);
             return (
               <li key={p.id} className="upl-prop" data-proposal={p.rule}>
                 {d ? <>
-                  <label><input type="checkbox" checked={e !== false} onChange={(ev) => set(p.id, ev.target.checked ? (p.value ?? "") : false)} /> <span id={id}>{d.label}</span>: {settingText(p.lever!, v === false ? p.value : v)}</label>
-                  {d.control?.kind === "choice" && e !== false && (
-                    <select aria-labelledby={id} value={String(v)} onChange={(ev) => set(p.id, ev.target.value)}>
-                      {d.control.options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+                  {clausesOnly
+                    ? <span><span id={id}>{d.label}</span>: {text}</span>
+                    : <label><input type="checkbox" checked={e !== false} onChange={(ev) => set(p.id, ev.target.checked ? (p.value ?? "") : false)} /> <span id={id}>{d.label}</span>: {text}</label>}
+                  {!clausesOnly && d.control?.kind === "choice" && e !== false && (
+                    <select aria-labelledby={id} value={String(shown)} onChange={(ev) => set(p.id, ev.target.value)}>
+                      {flag && <option value={String(shown)} disabled>{text} (not a setting the model holds)</option>}
+                      {d.control.options.filter((o) => !o.only).map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
                     </select>
                   )}
-                  {d.control?.kind === "slider" && e !== false && (
-                    <input type="number" aria-labelledby={id} min={d.control.min} max={d.control.max} step={d.control.step} value={Number(v)} onChange={(ev) => set(p.id, Number(ev.target.value))} />
+                  {!clausesOnly && d.control?.kind === "slider" && e !== false && (
+                    <input type="number" aria-labelledby={id} min={d.control.min} max={d.control.max} step={d.control.step} value={Number(shown)} onChange={(ev) => set(p.id, Number(ev.target.value))} />
                   )}
                 </> : <span>No change needed: {p.note}</span>}
                 <q className="upl-quote">{p.quote}</q>
+                {flag && (
+                  <p className="ws-caveat" role="status" data-out-of-range={p.lever}>
+                    Outside what the model holds: {flag.byYou ? "your setting is" : "the bill sets"} {flag.said}. Supported: {flag.range}. The value is not changed to fit.
+                  </p>
+                )}
               </li>
             );
           })}
         </ul>
       )}
+      {gate.contradictions.map((c) => (
+        <div key={c.lever} className="ws-caveat upl-contra" role="group" aria-label={`Contradiction: ${c.label}`} data-contradiction={c.lever}>
+          <p><strong>Contradiction:</strong> two clauses set {c.label.toLowerCase()} differently.{clausesOnly ? "" : " Pick the one the bill means."}</p>
+          <div className="upl-pair">
+            {c.sides.map((s) => (
+              <div key={s.id} className="upl-side" data-side={s.id}>
+                <q className="upl-quote">{s.quote}</q>
+                <p className="upl-side-set">{s.setting}</p>
+                {!clausesOnly && <button type="button" className="ws-more" data-pick={s.id}
+                  onClick={() => onEdits({ ...edits, ...Object.fromEntries(c.sides.filter((o) => o.id !== s.id).map((o) => [o.id, false])) })}>Use this one</button>}
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
       {mapping.notModelledTotal > 0 && (
-        <details className="ws-table" data-not-modelled-clauses="1">
+        <details className="ws-table" data-not-modelled-clauses="1" open>
           <summary>Not modelled: {mapping.notModelledTotal === 1 ? "one clause" : `${mapping.notModelledTotal} clauses`}</summary>
           <ul className="upl-list">{mapping.notModelled.map((n, i) => <li key={i}><q className="upl-quote">{n.quote}</q> <span className="ws-note">Not modelled: {n.why}.</span></li>)}</ul>
           {mapping.notModelled.length < mapping.notModelledTotal && <p className="ws-note">The rest are in the official text.</p>}
         </details>
+      )}
+      {!clausesOnly && !gate.noLever && !gate.show && (
+        <div role="status" data-no-figure="1">
+          {gate.notModelled > 0 && <p className="ws-caveat" data-no-figure-why="not-modelled">{NOT_MODELLED_LINE}</p>}
+          {gate.outOfRange.length > 0 && <p className="ws-caveat" data-no-figure-why="out-of-range">{OUT_OF_RANGE_LINE}</p>}
+          {gate.contradictions.length > 0 && <p className="ws-caveat" data-no-figure-why="contradiction">{CONTRADICTION_LINE}</p>}
+        </div>
       )}
       {results.map(({ p, r }) => (
         <div key={p.base} className="upl-part" data-mapped-part={p.base}>
@@ -77,14 +134,10 @@ export function MappedBillView({ f, mapping, edits, onEdits, geo, areaName, onOp
   );
 }
 
-export function BillUpload({ f, geo, areaName, value, onChange, onOpen }: { f: LeversFile | null; geo: Geo; areaName: string; value: MappedBill | null; onChange: (m: MappedBill | null) => void; onOpen?: (s: OwnState) => void }) {
+/** The paste box and file loader, shared by Pennsylvania's upload and the clause-only reading elsewhere. */
+function BillInput({ onText, hasValue, onClear }: { onText: (t: string, name: string) => void; hasValue: boolean; onClear: () => void }) {
   const [text, setText] = useState("");
   const [msg, setMsg] = useState<string | null>(null);
-  const read = (t: string, n: string) => {
-    if (!t.trim()) { onChange(null); return; }
-    const mapping = mapBill(t);
-    onChange({ name: n, mapping, edits: {}, parts: partsOf(mapping, {}) });
-  };
   const onFile = (file: File | undefined) => {
     if (!file) return;
     if (/\.pdf$/i.test(file.name) || file.type === "application/pdf") {
@@ -92,23 +145,60 @@ export function BillUpload({ f, geo, areaName, value, onChange, onOpen }: { f: L
       return;
     }
     setMsg(null);
-    void file.text().then((t) => { setText(t); read(t, file.name.replace(/\.[^.]+$/, "")); });
+    void file.text().then((t) => { setText(t); onText(t, file.name.replace(/\.[^.]+$/, "")); });
   };
+  return <>
+    <label className="upl-field"><span>Bill text</span>
+      <textarea rows={6} value={text} onChange={(e) => { setText(e.target.value); onText(e.target.value, "Your bill"); }} data-upload-text="1" />
+    </label>
+    <div className="own-actions">
+      <label className="ws-more upl-file">Load a text file<input type="file" accept=".txt,text/plain,.pdf,application/pdf" onChange={(e) => onFile(e.target.files?.[0])} /></label>
+      {hasValue && <button type="button" className="ws-more ws-reset" onClick={() => { onClear(); setText(""); }}>Clear</button>}
+    </div>
+    {msg && <p role="status" className="ws-caveat">{msg}</p>}
+  </>;
+}
+
+export function BillUpload({ f, geo, areaName, value, onChange, onOpen }: { f: LeversFile | null; geo: Geo; areaName: string; value: MappedBill | null; onChange: (m: MappedBill | null) => void; onOpen?: (s: OwnState) => void }) {
+  const read = (t: string, n: string) => {
+    if (!t.trim()) { onChange(null); return; }
+    const mapping = mapBill(t);
+    onChange({ name: n, mapping, edits: {}, parts: partsOf(mapping, {}) });
+  };
+  const open = value && figureGate(value.mapping, value.edits, f).show ? onOpen : undefined;
   return (
     <div className="upl" data-bill-upload="1">
       <p className="ws-note">Paste a bill's text or load a text file. It stays in this browser and is never sent anywhere. The same written rules used for every bill Glassbox has not reviewed map it to levers at once.</p>
-      <label className="upl-field"><span>Bill text</span>
-        <textarea rows={6} value={text} onChange={(e) => { setText(e.target.value); read(e.target.value, "Your bill"); }} data-upload-text="1" />
-      </label>
-      <div className="own-actions">
-        <label className="ws-more upl-file">Load a text file<input type="file" accept=".txt,text/plain,.pdf,application/pdf" onChange={(e) => onFile(e.target.files?.[0])} /></label>
-        {value && <button type="button" className="ws-more ws-reset" onClick={() => { onChange(null); setText(""); }}>Clear</button>}
-      </div>
-      {msg && <p role="status" className="ws-caveat">{msg}</p>}
+      <BillInput onText={read} hasValue={!!value} onClear={() => onChange(null)} />
       {value && (
-        <MappedBillView f={f} mapping={value.mapping} edits={value.edits} geo={geo} areaName={areaName} onOpen={onOpen} idPrefix="upl"
+        <MappedBillView f={f} mapping={value.mapping} edits={value.edits} geo={geo} areaName={areaName} onOpen={open} idPrefix="upl"
           onEdits={(edits) => onChange({ ...value, edits, parts: partsOf(value.mapping, edits) })} />
       )}
+    </div>
+  );
+}
+
+/**
+ * Option C for a state other than Pennsylvania (Paul's ruling): the line, word for word, with a link to Pennsylvania's
+ * upload. Mountable anywhere (the map page can mount it where "test your own bill" would be). Never a figure.
+ */
+export function UploadAvailability({ base = import.meta.env.BASE_URL, stateName }: { base?: string; stateName?: string }) {
+  return (
+    <p className="ws-note upl-avail" data-upload-availability="1" data-state={stateName ?? ""}>
+      {PA_ONLY_LINE} <a href={paUploadHref(base)} data-upload-link="PA">Map a bill's text in Pennsylvania</a>
+    </p>
+  );
+}
+
+/** Other states: the same written rules on pasted text, showing the clauses and levers found and never a figure. */
+export function ClauseReading({ stateName }: { stateName: string }) {
+  const [m, setM] = useState<Mapping | null>(null);
+  const noGeo: Geo = { kind: "state", id: null };
+  return (
+    <div className="upl" data-clause-reading="1">
+      <p className="ws-note">You can still paste a bill's text to see which clauses the written rules find in it and which levers they would set. It stays in this browser and is never sent anywhere. {CLAUSES_ONLY_NOTE}</p>
+      <BillInput onText={(t) => setM(t.trim() ? mapBill(t) : null)} hasValue={!!m} onClear={() => setM(null)} />
+      {m && <MappedBillView f={null} mapping={m} edits={{}} onEdits={() => undefined} geo={noGeo} areaName={stateName} idPrefix="cr" clausesOnly />}
     </div>
   );
 }

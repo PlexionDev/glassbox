@@ -1,0 +1,154 @@
+// Upload lane (Paul's ruling): in Pennsylvania a pasted bill shows no figure while any clause is not modelled, any
+// setting lies outside what the lever or the stored grid holds, or two clauses set one lever differently; a clean bill's
+// figure is unchanged. Other states show the Pennsylvania-only line with a link, and never a figure. No network: the
+// shipped lever file (app/public/bundles/pa) and fixture texts written for these tests (tests/fixtures/bill_mapper).
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { test } from "node:test";
+import { joinLevers, type LeversFile } from "../../app/lib/levers.ts";
+import { ownResult } from "../../app/lib/ownScenario.ts";
+import {
+  ADJUSTED_LABEL, AUTO_LABEL, CONTRADICTION_LINE, NOT_MODELLED_LINE, OUT_OF_RANGE_LINE, figureAllowed, figureGate, leverHolds, mapBill, mappedLabel, partsOf, rangeText,
+} from "../../app/lib/billMapper.ts";
+import { parse } from "yaml";
+
+const ROOT = join(import.meta.dirname, "..", "..");
+const PUB = join(ROOT, "app", "public", "bundles");
+const J = (p: string) => JSON.parse(readFileSync(p, "utf8")) as unknown;
+const head = J(join(PUB, "pa", "levers.json")) as LeversFile & { block_files: string[] };
+const F: LeversFile = joinLevers(head, head.block_files.map((p) => J(join(PUB, "pa", p)) as { blocks: LeversFile["blocks"] }));
+const FIX = (n: string) => readFileSync(join(ROOT, "tests", "fixtures", "bill_mapper", n), "utf8");
+const CLEAN = FIX("clean_test_bill.txt");
+const STATE = { kind: "state" as const, id: null };
+const SRC = (...p: string[]) => readFileSync(join(ROOT, "app", "src", "components", ...p), "utf8");
+const cfg = parse(readFileSync(join(ROOT, "tools", "rules", "config.yaml"), "utf8")) as { banned_copy_patterns: string[]; banned_copy_case_sensitive: string[] };
+const BANNED = [...cfg.banned_copy_patterns.map((p) => new RegExp(p, "i")), ...cfg.banned_copy_case_sensitive.map((p) => new RegExp(p))];
+function clean(s: string) {
+  assert.doesNotMatch(s, /\b[DER]-\d{2,4}[a-z]?\b/, s);
+  assert.doesNotMatch(s, /[–—]/, s);
+  for (const b of BANNED) assert.doesNotMatch(s, b, s);
+}
+
+test("upload gate: a clean bill still shows its figure, the same parts and results as before the gate", () => {
+  const m = mapBill(CLEAN);
+  assert.equal(m.notModelledTotal, 0);
+  const g = figureGate(m, {}, F);
+  assert.ok(g.show, "a clean bill shows its figure");
+  assert.deepEqual(g.outOfRange, []);
+  assert.deepEqual(g.contradictions, []);
+  assert.ok(figureAllowed(F, g, false));
+  // the parts are what the written rules always gave for this text, and each reads a stored figure
+  assert.deepEqual(partsOf(m, {}), [
+    { base: "middle", user: { homes_per_lot: 4, max_stories: "3" } },
+    { base: "parking", user: { parking_per_home: "1" } },
+    { base: "fees", user: { fee_cut: 0.4 } },
+  ]);
+  const fee = ownResult(F, partsOf(m, {}).find((p) => p.base === "fees")!, STATE, "Pennsylvania");
+  assert.equal(fee.kind, "exact");
+  assert.ok(fee.figure);
+});
+
+test("upload gate: one clause not modelled means no figure, strictly, with the plain line", () => {
+  const m = mapBill(`${CLEAN}\nSection 5. The municipality shall report the number of permits issued each year to the department.`);
+  assert.equal(m.notModelledTotal, 1);
+  const g = figureGate(m, {}, F);
+  assert.equal(g.show, false);
+  assert.equal(g.notModelled, 1);
+  assert.equal(figureAllowed(F, g, false), false);
+  // editing or dropping settings does not lift it while the clause stays in the mapping (no dismissal)
+  const all = Object.fromEntries(m.proposals.map((p) => [p.id, false as const]));
+  assert.equal(figureGate(m, all, F).show, false);
+  assert.equal(NOT_MODELLED_LINE, "No figure is shown because part of this bill is not modelled; a figure for only the parts we read would understate or overstate the bill.");
+  // the existing fixtures with unmatched clauses show no figure either
+  for (const n of ["adu_test_bill.txt", "middle_test_bill.txt"]) assert.equal(figureGate(mapBill(FIX(n)), {}, F).show, false, n);
+});
+
+test("upload gate: an out-of-range value is flagged beside its lever with the quote and the range, never clamped, and no figure shows", () => {
+  const m = mapBill("Section 1. Accessory dwelling units. A municipality shall allow one accessory dwelling unit per lot on every lot with a single-family dwelling. Section 2. A municipality may not require accessory dwelling units of at least 1,500 square feet.");
+  const p = m.proposals.find((x) => x.lever === "adu_min_size")!;
+  assert.equal(p.value, 1500, "kept as read");
+  assert.equal(p.said, "1,500 square feet");
+  const g = figureGate(m, {}, F);
+  assert.equal(g.show, false);
+  assert.equal(g.outOfRange.length, 1);
+  const flag = g.outOfRange[0]!;
+  assert.equal(flag.lever, "adu_min_size");
+  assert.equal(flag.quote, p.quote);
+  assert.match(flag.range, /^400 sq ft to 1000 sq ft$/);
+  assert.equal(flag.said, "1,500 square feet");
+  // never clamped into a setting
+  assert.equal(partsOf(m, {})[0]!.user.adu_min_size, undefined);
+  // a setting the user types outside the range is flagged as theirs; back inside the range, the figure may show
+  const one = m.proposals.find((x) => x.lever === "adu_per_lot")!;
+  const byYou = figureGate(m, { [p.id]: 50, [one.id]: "1" }, F);
+  assert.equal(byYou.outOfRange[0]!.byYou, true);
+  assert.equal(byYou.show, false);
+  assert.equal(figureGate(m, { [p.id]: 800 }, F).show, true);
+  assert.equal(mappedLabel({ [p.id]: 800 }), ADJUSTED_LABEL);
+  // a choice lever: a lot size the lever has no setting for
+  const lot = mapBill("Section 1. A municipality may not require a minimum lot size of more than 7,500 square feet.");
+  const lg = figureGate(lot, {}, F);
+  assert.equal(lg.outOfRange[0]?.lever, "min_lot_size");
+  assert.match(lg.outOfRange[0]!.range, /^one of: No cap \(current law\), 3,000 sq ft, 5,000 sq ft or 10,000 sq ft$/);
+  assert.equal(lg.show, false);
+  // a slider's stored grid narrows the range: a value inside the control but past the last stored run is out of range
+  assert.ok(leverHolds("fee_cut", 0.4, F));
+  assert.equal(leverHolds("fee_cut", 1.2, F), false);
+  for (const s of [OUT_OF_RANGE_LINE, rangeText("adu_min_size", F), rangeText("min_lot_size", F), rangeText("setbacks", F)]) clean(s);
+});
+
+test("upload gate: two clauses with different lot sizes are a contradiction; no figure until the user picks one", () => {
+  const m = mapBill("Section 1. A municipality may not require a minimum lot size of more than 5,000 square feet. Section 2. A municipality may not require a minimum lot size of more than 10,000 square feet.");
+  assert.equal(m.notModelledTotal, 0);
+  const g = figureGate(m, {}, F);
+  assert.equal(g.show, false);
+  assert.equal(g.contradictions.length, 1);
+  const c = g.contradictions[0]!;
+  assert.equal(c.lever, "min_lot_size");
+  assert.equal(c.sides.length, 2);
+  assert.deepEqual(c.sides.map((s) => s.setting), ["5,000 sq ft", "10,000 sq ft"]);
+  for (const s of c.sides) assert.ok(m.proposals.some((p) => p.quote === s.quote));
+  // picking one drops the other: the figure shows and the label says the user adjusted it
+  const pick = { [c.sides[1]!.id]: false as const };
+  const after = figureGate(m, pick, F);
+  assert.equal(after.show, true);
+  assert.equal(mappedLabel({}), AUTO_LABEL);
+  assert.equal(mappedLabel(pick), ADJUSTED_LABEL);
+  assert.deepEqual(partsOf(m, pick), [{ base: "lots", user: { min_lot_size: "5000" } }]);
+  // parking required for each home and no parking minimum, for the same use
+  const park = mapBill("Section 1. A municipality may not require more than one parking space per dwelling unit. Section 2. A municipality may not require minimum off-street parking for any dwelling.");
+  const pg = figureGate(park, {}, F);
+  assert.equal(pg.contradictions[0]?.lever, "parking_per_home");
+  assert.equal(pg.show, false);
+  clean(CONTRADICTION_LINE);
+  // homes per lot is not a contradiction: duplexes and fourplexes together allow four homes
+  const homes = mapBill("Section 1. A duplex shall be a permitted use on any lot zoned for a single-family dwelling. Section 2. A quadplex shall be a permitted use on any lot zoned for a single-family dwelling.");
+  assert.deepEqual(figureGate(homes, {}, F).contradictions, []);
+});
+
+test("other states: the Pennsylvania-only line with a link, the clause-only reading, and never a figure", () => {
+  const up = SRC("BillUpload.tsx");
+  assert.ok(up.includes('export const PA_ONLY_LINE = "Testing your own bill is available for Pennsylvania, our full-depth state.";'));
+  assert.ok(up.includes('export const CLAUSES_ONLY_NOTE = "Results need Pennsylvania\'s full lever set, which this state does not have yet.";'));
+  assert.match(up, /paUploadHref = [^\n]*`\$\{base\}workspace\/\?state=PA&upload=1`/);
+  // the clause-only reading passes no lever file and the clause-only flag, so no result box can render
+  const reading = up.slice(up.indexOf("export function ClauseReading"));
+  assert.match(reading, /<MappedBillView f=\{null\}.*clausesOnly \/>/);
+  assert.doesNotMatch(reading, /ResultBox|ownResult|FigureLine/);
+  const avail = up.slice(up.indexOf("export function UploadAvailability"), up.indexOf("export function ClauseReading"));
+  assert.doesNotMatch(avail, /ResultBox|ownResult|FigureLine|figure=/);
+  // the gate: even a clean bill renders no figure without Pennsylvania's lever file or in a clause-only reading
+  const g = figureGate(mapBill(CLEAN), {}, null);
+  assert.equal(figureAllowed(null, g, true), false);
+  assert.equal(figureAllowed(F, figureGate(mapBill(CLEAN), {}, F), true), false);
+  // the workspace: the upload with figures only in Pennsylvania; elsewhere the line and the clause-only reading
+  const ws = SRC("workspace", "Workspace.tsx");
+  const other = ws.slice(ws.indexOf('{st !== "PA" && ('), ws.indexOf('<section className="ws-card ws-res"'));
+  assert.match(other, /<UploadAvailability /);
+  assert.match(other, /<ClauseReading /);
+  assert.doesNotMatch(other, /BillUpload|ResultBox|OwnScenario|ScenarioStack/);
+  assert.match(ws, /\{st === "PA" && \(\s*<section className="ws-card ws-own" id="ws-own"/);
+  // Combine bills takes a pasted bill's parts only when its figure may show
+  assert.match(ws, /mapped=\{partsForFigure\(mapped, lv\)\}/);
+});

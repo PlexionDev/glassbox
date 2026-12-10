@@ -13,7 +13,7 @@ import type { Geo } from "../../lib/workspace.ts";
 import { FigureLine } from "./OwnScenario.tsx";
 import { formatCount } from "../../lib/stats.ts";
 
-export function ScenarioStack({ combos, f, own, mapped, mappedLabel, geo, areaName }: { combos: CombosFile | null; f: LeversFile | null; own: OwnState | null; mapped: OwnState[]; mappedLabel?: string; geo: Geo; areaName: string }) {
+export function ScenarioStack({ combos, f, own, mapped, mappedBlocked = false, mappedLabel, geo, areaName }: { combos: CombosFile | null; f: LeversFile | null; own: OwnState | null; mapped: OwnState[]; /** upload lane: a pasted bill that shows no figure (not modelled, out of range or contradictory) */ mappedBlocked?: boolean; mappedLabel?: string; geo: Geo; areaName: string }) {
   const [bills, setBills] = useState<ComboBill[]>([]);
   const [useOwn, setUseOwn] = useState(false);
   const [useMapped, setUseMapped] = useState(false);
@@ -26,7 +26,7 @@ export function ScenarioStack({ combos, f, own, mapped, mappedLabel, geo, areaNa
         <legend className="ws-h3">Stack</legend>
         {COMBO_BILLS.map((b) => <label key={b}><input type="checkbox" checked={bills.includes(b)} onChange={() => toggle(b)} /> {BILL_LABEL[b]}</label>)}
         <label><input type="checkbox" checked={useOwn} disabled={!own} onChange={(e) => setUseOwn(e.target.checked)} /> Your own scenario{own ? "" : " (build one first)"}</label>
-        <label><input type="checkbox" checked={useMapped} disabled={mapped.length === 0} onChange={(e) => setUseMapped(e.target.checked)} /> Your pasted bill{mapped.length ? "" : " (paste one first)"}</label>
+        <label><input type="checkbox" checked={useMapped} disabled={mapped.length === 0} onChange={(e) => setUseMapped(e.target.checked)} /> Your pasted bill{mapped.length ? "" : mappedBlocked ? " (no figure: see Map a bill's text)" : " (paste one first)"}</label>
       </fieldset>
       {v.items.length === 0 && <p className="ws-note">Pick two or more to see each alone, combined, and the interaction.</p>}
       {v.items.map((it) => (
