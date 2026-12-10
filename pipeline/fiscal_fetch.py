@@ -23,6 +23,7 @@ import sys
 from pathlib import Path
 
 from pipeline import bandwidth, http
+from pipeline.fiscal_states import COVERED, USPS, check_not_sealed
 from pipeline.source_access import AccessRefused
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -33,7 +34,8 @@ PUMS = f"{W2}/programs-surveys/acs/data/pums/2024/5-Year/"
 PAGOV = "https://www.pa.gov"
 BPS_YEARS = (2020, 2021, 2022, 2023, 2024)
 INCOME_BASIS_STATES = {"20", "40"}  # states whose income tax has brackets: the county income basis is read for them
-USPS = {"42": "pa", "33": "nh", "44": "ri", "09": "ct", "18": "in", "20": "ks", "40": "ok"}
+# D-460 (fiscal states lane): USPS and the covered states come from pipeline/fiscal_states.py (Montana is sealed and
+# left out); every covered state gets the national files and its ACS PUMS pair.
 
 # State-specific files: (source id, url, file name).
 STATE_FILES: dict[str, list[tuple[str, str, str]]] = {
@@ -94,9 +96,15 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--state", default="42")
     ap.add_argument("--only", default=None)
+    ap.add_argument("--pums-only", action="store_true", help="D-460: only the state's ACS PUMS pair (the national files are shared)")
     a = ap.parse_args()
+    check_not_sealed(a.state)
+    if a.state not in COVERED:
+        raise SystemExit(f"state {a.state}: not covered")
     refused = []
     for sid, url, name in planned(a.state):
+        if a.pums_only and sid != "fiscal_acs_pums":
+            continue
         if a.only and sid != a.only:
             continue
         try:
