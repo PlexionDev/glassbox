@@ -675,14 +675,22 @@ def test_score_refuses_when_the_result_or_confirmation_outputs_exist(tmp_path, m
 E188_RESULT_SHA256 = "0280172181cbffc8625269fb6cf4bf393b7471af31e4564d4e715a6c6c69a4d4"  # committed unedited at 9c611fd6 (D-332)
 
 
+def _scored_sha256(raw: bytes) -> str:
+    """D-455: the result as scored, without the historical label's three keys (pipeline/e188_historical_label.py), in the
+    scorer's own format; equal to E188_RESULT_SHA256 when no scored value was touched."""
+    from pipeline import e188_historical_label as L
+    d = {k: v for k, v in json.loads(raw).items() if k not in L.NEW_KEYS}
+    return hashlib.sha256((json.dumps(d, indent=1) + "\n").encode()).hexdigest()
+
+
 def test_the_real_checkout_holds_the_one_result_and_refuses_any_rerun():
     """Post-score invariant (D-332; replaces the pre-score check that no unlock, marker or result existed): E-188 was scored
     once; the result is the committed one, byte for byte; the unlock, the start marker and the recovery records are
     committed and unmodified; and the scorer refuses any rerun, before anything is moved, written or computed."""
     from pipeline import e188_score as S
-    assert hashlib.sha256((ROOT / S.RESULT).read_bytes()).hexdigest() == E188_RESULT_SHA256
+    assert _scored_sha256((ROOT / S.RESULT).read_bytes()) == E188_RESULT_SHA256
     committed = subprocess.run(["git", "-C", str(ROOT), "show", f"HEAD:{S.RESULT}"], capture_output=True, check=True).stdout
-    assert hashlib.sha256(committed).hexdigest() == E188_RESULT_SHA256
+    assert _scored_sha256(committed) == E188_RESULT_SHA256
     for rel in (S.RESULT, U.UNLOCK, S.STARTED, S.RECOVERY):
         assert subprocess.run(["git", "-C", str(ROOT), "ls-files", "--error-unmatch", rel], capture_output=True).returncode == 0, f"{rel} is not committed"
         assert subprocess.run(["git", "-C", str(ROOT), "diff", "--quiet", "HEAD", "--", rel]).returncode == 0, f"{rel} differs from the commit"
@@ -699,7 +707,12 @@ def test_the_real_checkout_holds_the_one_result_and_refuses_any_rerun():
         S.confirmation_preflight(ROOT)
     p = subprocess.run(["uv", "run", "--frozen", "python", "-m", "pipeline.e188_score"], cwd=ROOT, capture_output=True, text=True)
     assert p.returncode != 0 and "e188-score: refused" in p.stderr
-    assert hashlib.sha256((ROOT / S.RESULT).read_bytes()).hexdigest() == E188_RESULT_SHA256
+    assert _scored_sha256((ROOT / S.RESULT).read_bytes()) == E188_RESULT_SHA256
+    # D-455: labelled historical, never as model version 6, and the label is stable (a second labelling changes nothing)
+    from pipeline import e188_historical_label as L
+    assert res["historical"] is True and "not a model version 6 result" in res["reproduce"]["not_reproducible"]
+    assert res["reproduce"]["git_head"] == res["run"]["git_head"] and res["reproduce"]["seed"] == res["bootstrap"]["seed"]
+    assert L.label(res) == res
 
 
 # ------------------------------------------------------------------------------------------- state series splice (fix 5)
