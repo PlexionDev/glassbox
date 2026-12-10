@@ -29,6 +29,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadMaskedStates } from "./no-inspection-check.ts";
+import { CHAMBER_NOTES } from "../lib/coverage.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 type J = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
@@ -40,7 +41,9 @@ export interface Count { n: number; of: number; ptr: string; field: string; valu
 interface LawRun { key: string; flags: string[]; lines: { register_id: string; clause: string; block: string; ptr?: string; in_trend?: string; law?: string; also_register_id?: string; effect_label?: string }[] }
 interface StateDef { abbr: string; fips: string; name: string; lawRuns: LawRun[]; bundleLaws?: { register_id: string; clause: string; choice: string }[] }
 
-export const STATES: StateDef[] = [
+/** States with their own law runs or notes; every other state in app/bundles.config.json (except Pennsylvania, whose
+ *  data panels are its workspace) gets a plain entry (D-460 (states lane)). */
+export const SPECIAL_STATES: StateDef[] = [
   { abbr: "IN", fips: "18", name: "Indiana", lawRuns: [] },
   // D-375 (review): Kansas's clock laws as one line (HB 2088's 60-day deemed approval of every single-family building permit,
   // SB 418's 30-day by-right deemed approval and New Sec. 2's opt-in review, each home credited the larger uplift), then
@@ -52,6 +55,14 @@ export const STATES: StateDef[] = [
   // D-439: New Hampshire's single-stair law is inside the current-law path (bills/ledger/nh.json), so it is no longer a bundle line.
   { abbr: "NH", fips: "33", name: "New Hampshire", lawRuns: [] },
 ];
+/** Every state the panel builder covers: the configured states but Pennsylvania, held-back and masked states refused later. */
+export function panelStates(root = ROOT): StateDef[] {
+  const cfg = JSON.parse(readFileSync(join(root, "app", "bundles.config.json"), "utf8")) as { states: { abbr: string; fips: string; name: string }[] };
+  return cfg.states.filter((s) => s.abbr !== "PA").map((s) => SPECIAL_STATES.find((x) => x.abbr === s.abbr) ?? { abbr: s.abbr, fips: s.fips, name: s.name, lawRuns: [] });
+}
+export const STATES: StateDef[] = panelStates();
+/** The state ADU law a run's ADU comparison point stands for (only New Hampshire's runs carry one today). */
+export const ADU_LAW_CITATIONS: Record<string, string> = { NH: "RSA 674:71 to 73 (2016 law as amended by HB 577, 2025)" };
 export const FULL_DATA_SHARE = 0.5;
 /** The parking assumption every state's run reads (assumptions/scenarios.yaml): a Pennsylvania judgment range. */
 export const PARKING_ASSUMPTION = "parking_spaces_required_per_unit";
@@ -214,7 +225,7 @@ export function dataPanel(run: J, def: StateDef, ledger: J, catalog: J[], regist
     { id: "transit", input: "Major transit stops (TOD)", available: "FTA National Transit Database, its Facility Inventory for rail stations with map coordinates (public domain), frequent bus stops from agency GTFS where the terms allow.",
       used: "The national stop files.", missing: ledger.transit_gtfs === "restricted/blocked" ? "Agency GTFS feeds whose terms are not clear." : "None noted in the ledger.", filled: "measured", how: "Measured from the national files." },
     { id: "districts", input: "Legislative districts", available: "Census TIGER/Line 2026 House and Senate districts and 2020 block populations (public domain).",
-      used: "Every district.", missing: "None.", filled: "measured", how: "County figures shared out by where people live (population-weighted crosswalk)." },
+      used: CHAMBER_NOTES[def.abbr]?.chambers.length === 0 ? "None." : "Every district.", missing: CHAMBER_NOTES[def.abbr]?.note ?? "None.", filled: CHAMBER_NOTES[def.abbr]?.chambers.length === 0 ? "not filled" : "measured", how: CHAMBER_NOTES[def.abbr]?.chambers.length === 0 ? "Not filled: figures are for the whole jurisdiction." : "County figures shared out by where people live (population-weighted crosswalk)." },
     { id: "state_sources", input: "The state's own open data (State Data Availability Ledger)",
       available: `Ledger tier ${ledger.overall_tier} (parcels ${ledger.parcels_tier}, zoning ${ledger.zoning_tier}, land use ${ledger.land_use_tier}); usable: ${usable.map((c) => c.id).join(", ") || "none"}.`,
       used: usable.some((c) => c.data_type === "parcels") && lots.n ? "Parcel counts (eligible lots)." : "None: national data only.",
@@ -242,7 +253,8 @@ function lawLines(def: StateDef, runs: Record<string, { doc: J }>, answers: J, r
   const reg = (id: string) => register.find((r) => r.id === id) ?? (() => { throw new Error(`${def.abbr}: ${id} not in the statute register`); })();
   const out: J[] = [];
   const adu = (current.scenarios as J[]).findIndex((s) => s.scenario === "adu_benchmark" && s.current_law_alone_five_year);
-  if (adu >= 0) out.push({ law: "State ADU law in force", citation: "RSA 674:71 to 73 (2016 law as amended by HB 577, 2025)", status: "in force since 2017",
+  if (adu >= 0 && !ADU_LAW_CITATIONS[def.abbr]) throw new Error(`${def.abbr}: the run carries a current-law ADU comparison point but no citation is recorded (ADU_LAW_CITATIONS)`);
+  if (adu >= 0) out.push({ law: "State ADU law in force", citation: ADU_LAW_CITATIONS[def.abbr]!, status: "in force since 2017",
     effect_label: "ADUs this law alone produces over five years (the ADU benchmark's comparison point)", effect: cite(current, "current", `/scenarios/${adu}/current_law_alone_five_year`),
     in_trend: "In force before the last permit year, so its homes are already in the permit history the path is fitted to." });
   for (const lr of def.lawRuns) for (const l of lr.lines) {

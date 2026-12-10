@@ -13,6 +13,7 @@
  */
 import type { HeroBundle } from "./hero.ts";
 import { formatCount } from "./stats.ts";
+import type { Coverage, CoverageIndex } from "./coverage.ts";
 
 /** Lower bounds of classes 1 to 4 (class 0 is everything below the first). Fixed: they do not follow the data. */
 export const NATIONAL_BREAKS = [25_000, 50_000, 100_000, 250_000] as const;
@@ -32,7 +33,8 @@ export function classOf(median: number): number {
   return k;
 }
 
-/** States with their own pages in the app (answers, chamber, map and state data). */
+/** States with their own pages in the app (answers, chamber, map and state data) before the states rollout; pages that
+ *  load bundles/index.json use its list instead (nationalRows' index argument, lib/coverage.ts statesWithPages). */
 export const STATES_WITH_PAGES = ["PA", "NH", "IN", "KS", "OK"] as const;
 
 export interface NationalRow {
@@ -40,16 +42,19 @@ export interface NationalRow {
   /** run file, run ID, JSON Pointer of the five-year total (the p10, p50 and p90 sit under it) */
   path: string; runId: string; pointer: string; sha256: string; draws: number;
   hasPages: boolean;
+  /** D-460 (states lane): the state's coverage label from bundles/index.json, or why it has none (not covered). */
+  coverage?: Coverage | null; notCovered?: string | null;
 }
 
-export function nationalRows(h: HeroBundle): NationalRow[] {
+export function nationalRows(h: HeroBundle, index?: CoverageIndex | null): NationalRow[] {
   return h.baselines.map((b) => {
     const r = h.runs[b.run];
     if (!r) throw new Error(`hero.json: no run record ${b.run} for ${b.abbr}`);
     return {
       abbr: b.abbr, name: b.name, p10: b.p10, p50: b.p50, p90: b.p90, cls: classOf(b.p50),
       path: r.path, runId: r.run_id, pointer: b.pointer, sha256: r.sha256, draws: r.draws,
-      hasPages: (STATES_WITH_PAGES as readonly string[]).includes(b.abbr),
+      hasPages: index ? index.states.some((s) => s.abbr === b.abbr) : (STATES_WITH_PAGES as readonly string[]).includes(b.abbr),
+      ...(index ? { coverage: index.states.find((s) => s.abbr === b.abbr)?.coverage ?? null, notCovered: index.not_covered?.find((s) => s.abbr === b.abbr)?.reason ?? null } : {}),
     };
   }).sort((a, b) => a.name.localeCompare(b.name));
 }

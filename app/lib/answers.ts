@@ -227,9 +227,8 @@ export interface AnswersFile {
   districts: string | null;
 }
 
-export interface StateIndex {
-  states: { abbr: string; name: string; fips: string; folder: string; districts: boolean }[];
-}
+/** bundles/index.json; coverage and not_covered (D-460 (states lane)) come from app/lib/coverage.ts. */
+export type { CoverageIndex as StateIndex } from "./coverage.ts";
 
 // ---------------------------------------------------------------- helpers
 

@@ -27,9 +27,10 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, 
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { Chamber, DistrictDetail, ScenarioDef, Summary } from "../lib/contract.ts";
-import { ECONOMIES, dataGrade, validationGrade, type AnswersFile, type AssumptionRow, type Choice, type DisplayRules, type Economy, type LeverRow, type MathStep, type Quant, type RetrocastRow, type RunRef, type SeparateLine, type StateIndex } from "../lib/answers.ts";
+import { ECONOMIES, dataGrade, validationGrade, type AnswersFile, type AssumptionRow, type Choice, type DisplayRules, type Economy, type LeverRow, type MathStep, type Quant, type RetrocastRow, type RunRef, type SeparateLine } from "../lib/answers.ts";
 import { type RunDistrict, type RunWithLongRange } from "./long-range-lib.ts";
 import { loadMaskedStates } from "./no-inspection-check.ts";
+import { buildIndex } from "./build-index.ts";
 import { CODE_PATHS, freezeTagAtHead, treeClean } from "../../cli/freeze-tag.ts";
 import { range } from "../../model/src/stats.ts";
 import { LENS_NAMES, OUTCOME_WORDS, type LensArea } from "../lib/funnel.ts";
@@ -64,6 +65,8 @@ export interface BundlesConfig {
   run_flags?: string[];
   /** Odds and confidence display rules (D-174). */
   display_rules: string;
+  /** D-460 (states lane): states held back with an on-screen label (Montana, a sealed test until after the product freeze). */
+  held_back?: { fips: string; abbr: string; name: string; label: string }[];
 }
 
 /** Inputs to the confidence label that are not in the run: the display rules, the ledger tier and the humming report. */
@@ -92,6 +95,8 @@ export function planStates(cfg: BundlesConfig, masked: { fips: string; abbr: str
     if (!/^\d{2}$/.test(s.fips) || !s.abbr || !s.name) throw new Error(`bundles config: state entries need fips (2 digits), abbr and name`);
     if (seen.has(s.fips)) throw new Error(`bundles config: ${s.abbr} is listed twice`);
     seen.add(s.fips);
+    const h = (cfg.held_back ?? []).find((x) => x.fips === s.fips || x.abbr === s.abbr);
+    if (h) throw new Error(`bundles config lists ${h.name}, which is held back (${h.label}): its bundle cannot be built`);
     const m = masked.find((x) => x.fips === s.fips || x.abbr === s.abbr);
     if (m) throw new Error(`bundles config lists ${m.name}, a no-inspection state (D-157, validation/no_inspection.json): its bundle cannot be built until the rule is lifted`);
   }
@@ -581,6 +586,7 @@ export function districtFigures(run: AnyRec, scenario: string): { districts: Rec
   const detail = { house: {}, senate: {} } as Record<Chamber, Record<string, DistrictDetail>>;
   let perDraw = true;
   for (const [runCh, appCh] of [["upper", "senate"], ["lower", "house"]] as const) {
+    if (di[runCh].length === 0) continue; // D-460: a one-chamber legislature (Nebraska): no districts, nothing to check
     perDraw &&= di.checks.districts_sum_to_state_per_draw[`${runCh}:${scenario}`] === true;
     di[runCh].forEach((d, i) => {
       const h = d.homes_added_five_year[scenario];
@@ -736,6 +742,12 @@ export function buildDistricts(s: StateConfig, runs: Record<string, { run: AnyRe
     not_assessed: [NOT_ASSESSED_BALANCE],
     ...(differences.length ? { differences: differences.map(({ districts: _d, ...x }) => x) } : {}),
   };
+  // D-460 (states lane): a one-chamber legislature (Nebraska) has no districts in the run's other chamber; that chamber is
+  // left out and the manifest declares the bundle unicameral (lib/loader.ts checks exactly one chamber)
+  for (const ch of ["house", "senate"] as const) if (Object.keys(districts[ch]).length === 0) { delete (districts as Partial<typeof districts>)[ch]; delete (detail as Partial<typeof detail>)[ch]; }
+  const chambers = Object.keys(districts);
+  if (chambers.length === 0) throw new Error(`${s.abbr}: the run has no districts in either chamber`);
+  if (chambers.length === 1) (manifest as Record<string, unknown>).unicameral = true;
   return { manifest, draws: { mode: "summaries", state_total, districts, detail, per_draw_check: { run_id: [...runIds].join(", "), passed: perDraw, source: "/district_increments/checks/districts_sum_to_state_per_draw" },
     ...(differences.length ? { differences: Object.fromEntries(differences.map((x) => [x.id, x.districts])) } : {}) } };
 }
@@ -766,7 +778,6 @@ function main(): void {
   const created = process.env.GLASSBOX_BUILD_DATE ?? new Date().toISOString().slice(0, 10);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(created)) throw new Error(`GLASSBOX_BUILD_DATE ${created}: use YYYY-MM-DD`);
   const outRoot = join(ROOT, cfg.out_dir);
-  const index: StateIndex = { states: [] };
   for (const s of states) {
     const runs: Record<string, { run: AnyRec; json: string }> = {};
     for (const [key, own] of Object.entries(runsFor(s))) {
@@ -806,7 +817,14 @@ function main(): void {
       const sd = s.districts.shapes ? join(ROOT, s.districts.shapes) : null;
       const haveShapes = !!sd && existsSync(join(sd, "shapes.json")) && existsSync(join(sd, "districts.json")) && existsSync(join(sd, "county_shares.json"));
       if (sd && !haveShapes) console.warn(`${s.abbr}: no district shapes in ${s.districts.shapes} (make districts, then uv run python -m districts.app_shapes --state ${s.abbr}); the map page will say so`);
-      const shapes = haveShapes ? { dir: sd!, countyShares: (JSON.parse(readFileSync(join(sd!, "county_shares.json"), "utf8")) as { chambers: Record<Chamber, Record<string, Record<string, number>>> }).chambers } : null;
+      let shapes = haveShapes ? { dir: sd!, countyShares: (JSON.parse(readFileSync(join(sd!, "county_shares.json"), "utf8")) as { chambers: Record<Chamber, Record<string, Record<string, number>>> }).chambers } : null;
+      // D-460 (states lane): with --drop-mismatched-shapes, shapes whose crosswalk is over the limit are left out (the state
+      // reads partial: no district shapes) instead of stopping the whole rollout; they are never published.
+      if (shapes && args.includes("--drop-mismatched-shapes")) {
+        const lr = (runs[s.districts.run]!.run.long_range_context?.districts) as Record<"upper" | "lower", RunDistrict[]> | undefined;
+        const g = lr ? shareGap(lr, shapes.countyShares) : null;
+        if (g && g.max > SHARE_GAP_LIMIT) { console.warn(`${s.abbr}: district shapes left out: the crosswalk differs from the run's shares by ${(100 * g.max).toFixed(1)} share points (${g.at})`); shapes = null; }
+      }
       const drawsFor = (key: string): DistrictDrawsDoc | null => {
         const f = join(runFolder(cfg, s, key), `district_draws_${s.fips}.json`);
         return existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) as DistrictDrawsDoc : null;
@@ -826,10 +844,10 @@ function main(): void {
       if (existsSync(join(dir, name))) renameSync(join(dir, name), join(final, name));
     }
     rmSync(dir, { recursive: true, force: true });
-    index.states.push({ abbr: s.abbr, name: s.name, fips: s.fips, folder, districts: !!s.districts });
     console.log(`${s.abbr}: ${answers.choices.length} choices, runs ${Object.values(answers.runs).map((r) => r.run_id).join(", ")}${s.districts ? ", district bundle" : ""}`);
   }
-  if (!only) writeFileSync(join(outRoot, "index.json"), JSON.stringify(index) + "\n");
+  // D-460 (states lane): the index lists every state with an answer bundle, with its coverage label from its folder's files
+  writeFileSync(join(outRoot, "index.json"), JSON.stringify(buildIndex(ROOT)) + "\n");
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) main();
