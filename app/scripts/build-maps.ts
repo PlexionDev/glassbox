@@ -2,7 +2,7 @@
  * Builds app/public/bundles/<abbr>/map.json (contract: app/lib/mapfile.ts, docs/MAP-FILE.md) for each configured state
  * with an answer bundle (D-460 (states lane); Paul: "also all states need counties/house/senate districts").
  *
- * What: Counties layer: shapes from outputs/app-maps/counties/<abbr>.json (pipeline/map_counties.py), figures from the
+ * What: Counties layer: shapes from outputs/app-districts/<abbr>/counties.json (districts lane), figures from the
  *       current run: current law at /baseline/counties/<i>/five_year_total, each benchmark at
  *       /scenarios/<k>/counties/<i>/five_year_total (the run's own county percentiles). House and Senate layers: shapes
  *       from the state's district bundle (bundles/<abbr>/districts/shapes.json, the crosswalk-checked copy), figures from
@@ -52,22 +52,30 @@ export function buildMap(abbr: string, created: string, root = ROOT, log: (s: st
   const layers: MapFile["layers"] = {};
   const missing: MapFile["missing"] = {};
 
-  // Counties
-  const cf = join(root, "outputs/app-maps/counties", `${folder}.json`);
+  // Counties: the districts lane's simplified county shapes (outputs/app-districts/<abbr>/counties.json, Census 1:500,000
+  // county file, true coordinates), matched to the run's county codes. Where most run counties have no shape (Connecticut:
+  // the 2024 file has planning regions, the runs use the former counties) the layer is left out with that reason.
+  const cf = join(root, "outputs/app-districts", folder, "counties.json");
   if (existsSync(cf)) {
-    const shapes = JSON.parse(readFileSync(cf, "utf8")) as { tolerance_degrees: number; counties: { geoid: string; name: string; polygons: number[][][][] }[] };
+    const shapes = JSON.parse(readFileSync(cf, "utf8")) as { features: { properties: { geoid: string; name: string }; geometry: J }[] };
+    const meta = existsSync(join(root, "outputs/app-districts", folder, "meta_counties.json")) ? JSON.parse(readFileSync(join(root, "outputs/app-districts", folder, "meta_counties.json"), "utf8")) as J : {};
     const src: MapLayer["src"] = { current: { run: "current", array: "/baseline/counties", key: "geoid", field: "five_year_total" } };
     for (const c of choices.slice(1)) {
       const run = (answers.choices as J[]).find((x) => x.id === c.id)!.run as string;
       const i = (runs[run]!.scenarios as J[]).findIndex((x) => x.scenario === c.scenario);
       if (i >= 0 && Array.isArray(runs[run]!.scenarios[i].counties)) src[c.id] = { run, array: `/scenarios/${i}/counties`, key: "geoid", field: "five_year_total" };
     }
-    const features: MapFeature[] = shapes.counties.map((s) => ({ id: s.geoid, name: s.name,
-      polygons: s.polygons.map((p) => p.map((r) => encodeRing(r, SCALE)).filter((r) => r.length >= 6)).filter((p) => p.length),
-      fig: Object.fromEntries(Object.entries(src).map(([cid, x]) => [cid, tri(((at(runs[x.run]!, x.array) as unknown as J[]) ?? []).find((r) => r[x.key] === s.geoid)?.[x.field])])) }));
-    const unfitted = features.filter((f) => f.fig.current === null).length;
-    layers.counties = { label: "Counties", shapes: "Census cartographic boundary counties 1:500,000, 2024 (public domain), simplified (pipeline/map_counties.py)", tolerance_degrees: shapes.tolerance_degrees, src, features,
-      ...(unfitted ? { note: `${unfitted} ${unfitted === 1 ? "county has" : "counties have"} no figure: not fitted by the model (a year missing from the permit history, or no permit rows).` } : {}) };
+    const runCounties = new Set([...(cur.baseline.counties as J[]), ...((cur.excluded_counties ?? []) as J[])].map((c) => String(c.geoid)));
+    const matched = shapes.features.filter((f) => runCounties.has(f.properties.geoid)).length;
+    if (matched < 0.5 * runCounties.size) {
+      missing.counties = `The county shapes (Census 2024) use different county codes from the model's runs (${matched} of ${runCounties.size} match)${abbr === "CT" ? ": Connecticut's 2024 file has its nine planning regions, while the permit data and the runs use its eight former counties" : ""}, so the county layer is not drawn; county figures are in the state data page.`;
+    } else {
+      const features: MapFeature[] = shapes.features.map((s) => ({ id: s.properties.geoid, name: s.properties.name, polygons: polys(s.geometry),
+        fig: Object.fromEntries(Object.entries(src).map(([cid, x]) => [cid, tri(((at(runs[x.run]!, x.array) as unknown as J[]) ?? []).find((r) => r[x.key] === s.properties.geoid)?.[x.field])])) }));
+      const unfitted = features.filter((f) => f.fig.current === null).length;
+      layers.counties = { label: "Counties", shapes: `${meta.source ?? "Census cartographic boundary file 2024, counties 1:500,000"} (public domain), simplified`, tolerance_degrees: Number(meta.tolerance_degrees ?? 0), src, features,
+        ...(unfitted ? { note: `${unfitted} ${unfitted === 1 ? "county has" : "counties have"} no figure: not fitted by the model (a year missing from the permit history, or no permit rows).` } : {}) };
+    }
   } else missing.counties = "County shapes are not built for this state yet.";
 
   // House and Senate
@@ -91,7 +99,9 @@ export function buildMap(abbr: string, created: string, root = ROOT, log: (s: st
         return [cid, cid === "current" ? tri(v) : v ? (v.reached && v.homes_added_five_year ? tri(v.homes_added_five_year) : [0, 0, 0]) : null];
       })) }));
     if (!features.length) { missing[ch] = "No district shapes for this chamber."; continue; }
-    layers[ch] = { label: ch === "house" ? "House districts" : "Senate districts", shapes: "Census TIGER/Line 2026 state legislative districts (public domain), simplified (make districts; districts.app_shapes)", tolerance_degrees: 0.004, src, features,
+    const dj = join(dir, "districts", "districts.json");
+    const lab = existsSync(dj) ? (JSON.parse(readFileSync(dj, "utf8")) as J[]).find((x) => x.chamber === ch)?.chamber_label as string | undefined : undefined;
+    layers[ch] = { label: lab ? `${lab} districts`.replace(/\(one chamber\) districts$/, "districts (one chamber)") : ch === "house" ? "House districts" : "Senate districts", shapes: "Census TIGER/Line 2026 state legislative districts (public domain), simplified (make districts; districts.app_shapes)", tolerance_degrees: 0.004, src, features,
       ...(CHAMBER_NOTES[abbr]?.note ? { note: CHAMBER_NOTES[abbr]!.note } : {}) };
   }
   const m: MapFile = { schema: MAP_SCHEMA, state: String(answers.state), abbr, fips, created, years: cur.forecast_years, economy: "typical", unit: "homes", scale: SCALE,

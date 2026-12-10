@@ -242,6 +242,7 @@ export const RECORD_NAMES: Record<string, { kind: RecordKind; name: string; file
   "D-447": d("rail stations from the transit database facility inventory"),
   "D-453": d("the guided answer back as the home page and the 3D map on its own page"),
   "D-454": d("the site always light, whatever the system setting"),
+  "D-460": d("every other state and the District of Columbia on the site, with coverage labels and map files"),
   "E-043": e("recession stress path"),
   "E-053": e("ADU other-types variant"),
   "E-054": e("detached ADU benchmark refit"),
@@ -337,6 +338,14 @@ export const MECHANISMS: Record<string, string> = {
 const MECH_TAG = /\((M[1-6])\)/g;
 export function namedMechanisms(s: string): string {
   return s.replace(MECH_TAG, (_, m: string) => `(the "${MECHANISMS[m]}" mechanism)`);
+}
+
+/** D-460 (states lane): a district id that looks like a Rules Gate code (Vermont's Rutland districts: R and a number from ten up)
+ *  is an id, not a code. In a bundle's JSON text, the value of a "district" or "id" field, or an object key, that is
+ *  exactly such an id is removed before codes are looked for; free text is never exempted. */
+export const DISTRICT_ID_FIELDS = /"(?:district|id|district_id)":"(R1[0-9])"|"(R1[0-9])":\{/g;
+export function withoutDistrictIds(jsonText: string): string {
+  return jsonText.replace(DISTRICT_ID_FIELDS, (m) => m.replace(/R1[0-9]/, "district-id"));
 }
 
 export function codesIn(s: string): string[] {

@@ -2,7 +2,7 @@
 
 One small file per state with the map's Counties, House districts and Senate districts layers: simplified shapes and
 each area's figures. Pennsylvania uses the same file as every other state. Contract in code: app/lib/mapfile.ts
-(types, decoder and schema check); builder: app/scripts/build-maps.ts; county shapes: pipeline/map_counties.py;
+(types, decoder and schema check); builder: app/scripts/build-maps.ts; county shapes: the districts lane's outputs/app-districts/<state>/counties.json (Census 1:500,000 county file);
 district shapes: the state's district bundle (bundles/<state>/districts/shapes.json, from make districts and
 districts.app_shapes). Schema test: tests/app/mapfile.test.ts.
 
@@ -57,5 +57,5 @@ turn a layer into GeoJSON with p10, p50 and p90 properties for one choice.
 
 ## Size
 
-Counties are simplified at 0.004 degrees and districts at the district bundle's tolerance, then quantised: trial files
+Shapes are simplified by the districts lane, then quantised here: trial files
 are 3 KB (DC) to about 290 KB (Pennsylvania).

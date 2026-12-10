@@ -553,13 +553,11 @@ states-runs:
 states-rollout: states-runs
 	node app/scripts/build-bundles.ts --only $(ROLLOUT_STATES) --drop-mismatched-shapes
 	node app/scripts/build-state-panels.ts --only $(ROLLOUT_STATES)
-	uv run --frozen python -m pipeline.map_counties $(ROLLOUT_STATES)
 	node app/scripts/build-maps.ts --only $(ROLLOUT_STATES)
 	node app/scripts/build-index.ts
 
 # D-460 (states lane): the per-state map files (docs/MAP-FILE.md) for every state with an answer bundle, PA included
 state-maps:
-	uv run --frozen python -m pipeline.map_counties
 	node app/scripts/build-maps.ts
 
 accuracy-bundle:

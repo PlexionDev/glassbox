@@ -10,8 +10,18 @@ export interface MembersFile { schema_version: number; state: string; as_of: str
 
 export function membersFor(f: MembersFile | null, chamber: "house" | "senate", districtId: string | null): Member[] {
   if (!f || !districtId) return [];
-  return f.members.filter((m) => m.district_id === districtId && m.chamber === chamber);
+  // D-460 (states lane): Nebraska's one chamber is recorded as "unicameral" and shown as the Senate; where its record has
+  // no district id of ours, its plain district number is matched to the three-digit id the district bundles use
+  const ch = (m: Member) => (m.chamber === "unicameral" ? "senate" : m.chamber);
+  const id = (m: Member) => m.district_id ?? (m.chamber === "unicameral" && /^\d+$/.test(String(m.district ?? "")) ? String(m.district).padStart(3, "0") : null);
+  return f.members.filter((m) => id(m) === districtId && ch(m) === chamber);
 }
+/** D-460: members elected at large (the District of Columbia's council chair and at-large members: no district id),
+ *  shown as "at large" in the District's readings. */
+export function atLargeMembers(f: MembersFile | null): Member[] {
+  return f ? f.members.filter((m) => m.district_id === null && (m.district == null || /large|chair/i.test(String(m.district)))) : [];
+}
+export const AT_LARGE = "at large";
 export function initials(name: string): string {
   const parts = name.replace(/[.,]/g, " ").split(/\s+/).filter((p) => p && !/^(jr|sr|ii|iii|iv)$/i.test(p));
   return ((parts[0]?.[0] ?? "") + (parts.length > 1 ? parts[parts.length - 1]![0] : "")).toUpperCase();
