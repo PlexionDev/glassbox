@@ -2273,20 +2273,30 @@
      "mapping": {
       "printers_number": "2026-HIB-5583",
       "clause_count": 8,
-      "not_modelled_total": 2,
-      "proposals": [],
-      "not_modelled": [
+      "not_modelled_total": 0,
+      "proposals": [
        {
-        "clause": 1,
+        "id": "adu_setback-1",
+        "rule": "adu_setback",
+        "base": "adu",
+        "lever": "setbacks",
+        "value": "15_ft",
         "quote": "minimum setback requirement for a dwelling or outbuilding of more than 15 feet from",
-        "why": "a 15 foot limit is not a setting the lever offers (local rules, 4 feet, none)"
+        "note": null,
+        "said": "a 15 foot limit"
        },
        {
-        "clause": 2,
+        "id": "adu_setback-2",
+        "rule": "adu_setback",
+        "base": "adu",
+        "lever": "setbacks",
+        "value": "25_ft",
         "quote": "may impose a setback requirement of not more than 25 feet from any of",
-        "why": "a 25 foot limit is not a setting the lever offers (local rules, 4 feet, none)"
+        "note": null,
+        "said": "a 25 foot limit"
        }
-      ]
+      ],
+      "not_modelled": []
      }
     },
     {
@@ -26723,8 +26733,19 @@
      "mapping": {
       "printers_number": "text",
       "clause_count": 72,
-      "not_modelled_total": 18,
-      "proposals": [],
+      "not_modelled_total": 16,
+      "proposals": [
+       {
+        "id": "adu_setback-18",
+        "rule": "adu_setback",
+        "base": "adu",
+        "lever": "setbacks",
+        "value": "35_ft",
+        "quote": "shoreland setback area unless the expansion would extend more than 35 feet above grade",
+        "note": null,
+        "said": "a 35 foot limit"
+       }
+      ],
       "not_modelled": [
        {
         "clause": 9,
@@ -26757,11 +26778,6 @@
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        },
        {
-        "clause": 18,
-        "quote": "shoreland setback area unless the expansion would extend more than 35 feet above grade",
-        "why": "a 35 foot limit is not a setting the lever offers (local rules, 4 feet, none)"
-       },
-       {
         "clause": 26,
         "quote": "AB1070,3,2 3 59.692 (1k) (a) (intro.) The department may not impair the interest of",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
@@ -26775,11 +26791,6 @@
         "clause": 37,
         "quote": "(ag), (b) , and (bm), requires 11 any approval or imposes any fee or",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
-       },
-       {
-        "clause": 43,
-        "quote": "setback area by operation of a 21 variance granted before July 13, 2015, unless",
-        "why": "a 35 foot limit is not a setting the lever offers (local rules, 4 feet, none)"
        },
        {
         "clause": 50,

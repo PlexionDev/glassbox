@@ -2,7 +2,7 @@
  "about": "Watched bills mapped by the same written rules as an uploaded bill (app/scripts/map-watched-bills.ts, D-442).",
  "mapper": {
   "file": "app/lib/billMapper.ts",
-  "sha256": "57446bf12b671a7e2cacc43ead78ac9a7498114db86d056ff56a8132571c4af3"
+  "sha256": "0db43317d36f6598eb0a1fb1c9e3e5d0b3066f7893114c8986c212e1446ee810"
  },
  "bills": {
   "AK": {},
@@ -13710,20 +13710,30 @@
     "text_sha256": "338d5ed856333cc9675954c6e693643bfcd5c98c201c8da21e9363e2f096f1c7",
     "printers_number": "2026-HIB-5583",
     "clause_count": 8,
-    "proposals": [],
-    "not_modelled": [
+    "proposals": [
      {
-      "clause": 1,
+      "id": "adu_setback-1",
+      "rule": "adu_setback",
+      "base": "adu",
+      "lever": "setbacks",
+      "value": "15_ft",
       "quote": "minimum setback requirement for a dwelling or outbuilding of more than 15 feet from",
-      "why": "a 15 foot limit is not a setting the lever offers (local rules, 4 feet, none)"
+      "note": null,
+      "said": "a 15 foot limit"
      },
      {
-      "clause": 2,
+      "id": "adu_setback-2",
+      "rule": "adu_setback",
+      "base": "adu",
+      "lever": "setbacks",
+      "value": "25_ft",
       "quote": "may impose a setback requirement of not more than 25 feet from any of",
-      "why": "a 25 foot limit is not a setting the lever offers (local rules, 4 feet, none)"
+      "note": null,
+      "said": "a 25 foot limit"
      }
     ],
-    "not_modelled_total": 2
+    "not_modelled": [],
+    "not_modelled_total": 0
    },
    "hb5584": {
     "text_sha256": "8e2684dea7a44d0452e76a3b61e28d4a95745cb84d9e9c498907c48d3aa2340b",
@@ -20980,7 +20990,18 @@
     "text_sha256": "b9945a50295c0cc234fccc83f8fddeea5c08c0a1faf6cd24aef34bf39299e965",
     "printers_number": "text",
     "clause_count": 72,
-    "proposals": [],
+    "proposals": [
+     {
+      "id": "adu_setback-18",
+      "rule": "adu_setback",
+      "base": "adu",
+      "lever": "setbacks",
+      "value": "35_ft",
+      "quote": "shoreland setback area unless the expansion would extend more than 35 feet above grade",
+      "note": null,
+      "said": "a 35 foot limit"
+     }
+    ],
     "not_modelled": [
      {
       "clause": 9,
@@ -21013,11 +21034,6 @@
       "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
      },
      {
-      "clause": 18,
-      "quote": "shoreland setback area unless the expansion would extend more than 35 feet above grade",
-      "why": "a 35 foot limit is not a setting the lever offers (local rules, 4 feet, none)"
-     },
-     {
       "clause": 26,
       "quote": "AB1070,3,2 3 59.692 (1k) (a) (intro.) The department may not impair the interest of",
       "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
@@ -21031,11 +21047,6 @@
       "clause": 37,
       "quote": "(ag), (b) , and (bm), requires 11 any approval or imposes any fee or",
       "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
-     },
-     {
-      "clause": 43,
-      "quote": "setback area by operation of a 21 variance granted before July 13, 2015, unless",
-      "why": "a 35 foot limit is not a setting the lever offers (local rules, 4 feet, none)"
      },
      {
       "clause": 50,
@@ -21073,7 +21084,7 @@
       "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
      }
     ],
-    "not_modelled_total": 18
+    "not_modelled_total": 16
    },
    "ab1096": {
     "text_sha256": "cde8c5e63efce68603d314b0da051c17c22999e39469118357466b8401541b8f",
