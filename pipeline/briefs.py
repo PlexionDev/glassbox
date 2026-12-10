@@ -748,11 +748,16 @@ def headline(c: Ctx, r: str, base: str, subject: list[Seg], noun: str = "additio
             " ", *subject, " (", Lit("interval", "80%"), " range; central estimate ", c.n(r, base + "/p50"), ")."]
 
 
+# D-456 (Paul, 2026-12-10, option c): the bust-year widening is left out of model version 6; this plain line replaces its
+# range label in every brief, in the same place
+DOWNTURN_NOTE = "Downturn ranges are not widened for past bust years: that step was left out because its script touched sealed test data."
+
+
 def reproduce_line(c: Ctx, full_href: str | None) -> list[Seg]:
     # D-336: a labelled range layer's label (and its sum note) goes with every range, read from the run (baseline.ranges);
     # D-345: production runs use freeze-3's ranges everywhere (one range model) and carry no ranges block, so no label
     g = c.s["run"].data.get("baseline", {}).get("ranges")
-    lab: list[Seg] = ([c.n("run", "/baseline/ranges/label", "str"), " "] if g else []) + ([c.n("run", "/baseline/ranges/sum_note", "str"), " "] if g and "sum_note" in g else [])
+    lab: list[Seg] = ([c.n("run", "/baseline/ranges/label", "str"), " "] if g else [DOWNTURN_NOTE, " "]) + ([c.n("run", "/baseline/ranges/sum_note", "str"), " "] if g and "sum_note" in g else [])
     segs: list[Seg] = [*lab, "Reproduce: run ", c.n("run", "/run_id", "str", code=True), ", model code ",
                        c.n("run", "/reproduce/model_code_sha256", "str", code=True), ": ",
                        c.n("run", "/reproduce/command", "str", code=True), "."]
@@ -1607,8 +1612,7 @@ def method_tested() -> list[tuple]:
 
 def editable() -> list[tuple]:
     # D-270 (R16): the same facts in fewer words
-    return [("p", ["Editable assumptions: every parameter (value, range, source, evidence label) is in assumptions/; pin one with "
-                   "--set <id>=<value> on the command above and rerun (the run ID changes)."])]
+    return [("p", ["Editable assumptions: every parameter and its source is in assumptions/; pin one with --set <id>=<value>, rerun."])]
 
 
 def subject_phrase(c: Ctx, spec: Spec) -> list[Seg]:

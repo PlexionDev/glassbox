@@ -82,7 +82,7 @@ export function Scorecard() {
   const [f, setF] = useState<ScorecardFile | null>(null);
   const [err, setErr] = useState<string | null>(null);
   useEffect(() => { reader.json("scorecard.json").then((x) => setF(parseScorecard(x))).catch((e: unknown) => setErr(String(e))); }, []);
-  // D-441: how often the state ranges held the real count in back-tests that ran into a downturn (left out if not loaded)
+  // D-456: the plain line that the bust-year widening is left out of model version 6 (left out if not loaded)
   const [figs, setFigs] = useState<DisplayFiguresFile | null>(null);
   useEffect(() => { reader.json("display_figures.json").then((x) => setFigs(parseDisplayFigures(x))).catch(() => setFigs(null)); }, []);
   const stateCov = stateCoverage(figs);

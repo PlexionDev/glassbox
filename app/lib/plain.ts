@@ -232,6 +232,7 @@ export const RECORD_NAMES: Record<string, { kind: RecordKind; name: string; file
   "D-441": d("ranges widened where back-tests that ran into a bust found them too narrow"),
   "D-450": d("October forecast records rebuilt on model version 6"),
   "D-451": d("October check without the state law ledgers"),
+  "D-456": d("bust-year widening left out of model version 6"),
   "D-439": d("state laws already in the current-law path"),
   "D-436": d("site menu and links into the workspace"),
   "D-437": d("the front door: the 3D map intro"),
@@ -378,14 +379,7 @@ export function hasCode(s: string): boolean {
   return /\b(?:[DE]-\d{2,3}[a-z]?|R1[0-9])\b|\bL[0-8]\b|freeze-3/.test(s) || PLANNING.test(s);
 }
 
-/**
- * D-441 (coordinator ruling 1): the plain sentence on how often the state 80% ranges held the real count in back-tests
- * whose windows ran into the 2006 to 2011 downturn, by window and by the state's building pace at the start. `fig` gives
- * each figure's shown text and `share` its value (0 to 1) for the rounded phrase; the state ranges are not widened.
- */
-export function stateCoverageText(fig: (id: string) => string, share: (id: string) => number | null): string {
-  const s = share("state_fast_y2_6");
-  const rough = s === null ? "" : s < 0.4 ? " (less than half the time)" : s <= 0.6 ? " (about half the time)" : s < 0.75 ? " (about two times in three)" : "";
-  return `How often the state ranges held the real count: in past back-tests whose five years ran into the 2006 to 2011 downturn, the state 80% range held it ${fig("state_fast_y1_5")} of the time over years one to five and ${fig("state_fast_y2_6")} over years two to six${rough} where the state had been building faster than its long-run pace, and ${fig("state_other_y1_5")} and ${fig("state_other_y2_6")} where it had not. When it missed, the real count was usually below the range. The state ranges are not widened for this: a widening fitted to those back-tests made the ranges too wide on other years, so it was not used.`;
-}
+/** D-456 (Paul, 2026-12-10, option c): the plain line beside the ranges, on screen and in every brief, that the bust-year
+ *  widening is left out of model version 6 (pipeline/briefs.py DOWNTURN_NOTE carries the same words). */
+export const DOWNTURN_NOTE = "Downturn ranges are not widened for past bust years: that step was left out because its script touched sealed test data.";
 

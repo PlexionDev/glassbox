@@ -9,7 +9,7 @@
 
 **Who this is for:** legislators, legislative staff, state housing agencies and analysts. Plain-language summaries come first in each section; technical detail follows.
 
-**How to read a number:** every result is an **80% range** (P10 to P90) with a middle estimate (P50). About 1 in 5 real outcomes should fall outside an 80% range if the model's structure is right; the ranges are parametric only, so more may fall outside (limit 53). Every result is **relative to current law**, over **five years, 2027 to 2031**, and counts **homes authorized by building permits**.
+**How to read a number:** every result is an **80% range** (P10 to P90) with a middle estimate (P50). About 1 in 5 real outcomes should fall outside an 80% range if the model's structure is right; the ranges are parametric only, so more may fall outside (limit 53). Downturn ranges are not widened for past bust years: that step was left out because its script touched sealed test data (limit 100). Every result is **relative to current law**, over **five years, 2027 to 2031**, and counts **homes authorized by building permits**.
 
 ---
 

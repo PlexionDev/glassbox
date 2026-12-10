@@ -288,8 +288,8 @@ Assumption files: <span class="n" data-src="run" data-path="/assumptions_version
 
 ## Reproduce and edit
 
-Reproduce: run <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">9c9281ffad12</span></code>, model code <code><span class="n" data-src="run" data-path="/reproduce/model_code_sha256" data-rule="str">641528e1316813cf</span></code>: <code><span class="n" data-src="run" data-path="/reproduce/command" data-rule="str">make setup &amp;&amp; make data-live &amp;&amp; node cli/run.ts --state 42 --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types</span></code>.
+Downturn ranges are not widened for past bust years: that step was left out because its script touched sealed test data. Reproduce: run <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">9c9281ffad12</span></code>, model code <code><span class="n" data-src="run" data-path="/reproduce/model_code_sha256" data-rule="str">641528e1316813cf</span></code>: <code><span class="n" data-src="run" data-path="/reproduce/command" data-rule="str">make setup &amp;&amp; make data-live &amp;&amp; node cli/run.ts --state 42 --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types</span></code>.
 
 Data mode: <span class="n" data-src="run" data-path="/reproduce/data_mode" data-rule="str">mixed</span>. <span class="n" data-src="run" data-path="/reproduce/note" data-rule="str">Live downloads can change when publishers revise data; the table checksums show whether yours match.</span>
 
-Editable assumptions: every parameter (value, range, source, evidence label) is in assumptions/; pin one with --set &lt;id&gt;=&lt;value&gt; on the command above and rerun (the run ID changes).
+Editable assumptions: every parameter and its source is in assumptions/; pin one with --set &lt;id&gt;=&lt;value&gt;, rerun.
