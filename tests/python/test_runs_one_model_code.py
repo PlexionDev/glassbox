@@ -49,7 +49,10 @@ def test_cited_runs_carry_the_current_model_code(rel):
         p = ROOT / src
         if not src.endswith(".json") or not p.exists():
             continue
-        code = _model_code(json.loads(p.read_text()))
+        data = json.loads(p.read_text())
+        if data.get("historical") is True:  # D-455: a record labelled historical names its own earlier model code on purpose
+            continue
+        code = _model_code(data)
         if code is not None and not CURRENT.startswith(code[:12]):
             bad.append(f"{name} -> {src} ({code})")
     assert not bad, f"{rel} cites runs from another model code: {bad}"
