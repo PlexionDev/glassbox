@@ -7,8 +7,8 @@ What:   dry-run     clones HEAD three times into throwaway folders, each sparse 
                     with its own bare remote and the branch montana-score tracking origin/montana-score (the
                     registration's scoring.branches). In each clone the whole scoring path runs on synthetic inputs:
                     check; score refused with no unlock; a dry-run copy of the registration (G-F filled, not a draft);
-                    forecast on two synthetic run files and a local freeze tag; commit through the hooks (Rules Gate
-                    with gitleaks, the R20 lint, R11) and push; score refused before the unlock exists; a placeholder
+                    forecast on two synthetic run files and a local freeze tag; the test record bundle rebuilt;
+                    commit through the hooks (Rules Gate with gitleaks, the R20 lint, R11) and push; score refused before the unlock exists; a placeholder
                     review record and the unlock committed and pushed; the shared unlock valid, and refused on an
                     untracked file; the real score refused before 2032-06-01; then stub-score; the result committed and
                     pushed; a second score refused. The three clones end PASS, FAIL and INSUFFICIENT EVIDENCE on three
@@ -47,6 +47,7 @@ PREFIX = "e201-dry-run-"
 COPY_STATUS = "DRY RUN COPY in a throwaway clone (never in the repository): G-F filled for the dry run only"
 FREEZE_TAG = "e201-dry-run-freeze"  # a local tag in the throwaway clone only; never pushed
 RUN_DIR = "outputs/e201/dry_run"  # git-ignored
+SCORECARD, SCORECARD_BUILD = "app/public/bundles/scorecard.json", "app/scripts/build-scorecard.ts"  # cites the registration and lock
 # never checked out in the clone (sparse); none is read, listed or hashed
 SPARSE = ("/*", "!/validation/retrocasts/", "!/validation/locked_test_set.json", "!/validation/sealed_county_years.json",
           "!/validation/fresh_adu/", "!/data/asof/", "!/data/raw_asof/", "!/data/partc_parcels/")
@@ -241,8 +242,13 @@ def _one(root: Path, head: str, tmp: Path, case: str, reg_text: str) -> list[dic
          and lock.get("registration_sha256") == M.recorded_registration_sha(clone) and lock.get("freeze", {}).get("commit") == head,
          f.stdout + f.stderr)
 
+    b = subprocess.run(["node", SCORECARD_BUILD], cwd=clone, capture_output=True, text=True, env=env)
+    rebuilt = [x for x in _git(clone, "diff", "--name-only").stdout.split() if x not in (M.REGISTRATION, M.REGISTRATION_SHA, M.LOCK)]
+    step("the test record bundle rebuilt on the copy and the lock record (the R14 number check binds their SHA-256)",
+         b.returncode == 0 and rebuilt == [SCORECARD], b.stdout + b.stderr + " changed=" + ",".join(rebuilt))
+
     log_row("registration copy, synthetic forecast and lock")
-    c = commit([M.REGISTRATION, M.REGISTRATION_SHA, M.FORECAST, M.LOCK, "docs/AI-USE-LOG.md"],
+    c = commit([M.REGISTRATION, M.REGISTRATION_SHA, M.FORECAST, M.LOCK, SCORECARD, "docs/AI-USE-LOG.md"],
                "E-201 dry run: registration copy, synthetic forecast and lock record")
     out = c.stdout + c.stderr
     step("commit through the hooks: Rules Gate with gitleaks (R1), the R20 lint of the non-draft copy, R11",
