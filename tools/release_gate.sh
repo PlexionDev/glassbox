@@ -135,7 +135,7 @@ if ! skip 8 "8. Fresh clone: make setup, make test"; then
      && (cd "$TMP/glassbox" && make setup && make test) >>"$OUT/fresh-clone.log" 2>&1; then
     OK=1; else OK=0; fi
   MIN=$(( ($(date +%s) - START) / 60 ))
-  SUM=$(grep -E "^=+ .*(passed|failed).* =+$|^ℹ (pass|fail) " "$OUT/fresh-clone.log" | sed -E 's/^=+ //; s/ =+$//; s/^ℹ //' | tr '\n' ';' | sed 's/;$//; s/;/; /g')
+  SUM=$(grep -E "^(=+ )?[0-9]+ (passed|failed)|^ℹ (pass|fail) " "$OUT/fresh-clone.log" | sed -E 's/^=+ //; s/ =+$//; s/ in [0-9.]+s.*$//; s/^ℹ //' | tr '\n' ';' | sed 's/;$//; s/;/; /g')
   [ "$OK" = 1 ] && row "8. Fresh clone: make setup, make test" PASS "${MIN} min; $SUM" \
                 || row "8. Fresh clone: make setup, make test" FAIL "${MIN} min; ${SUM:-no test summary}; $OUT/fresh-clone.log"
 fi
