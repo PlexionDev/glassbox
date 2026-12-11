@@ -2,33 +2,25 @@
 <!-- Numbers in <span class="n"> anchors are checked against the file they cite by the Rules Gate (R14, tools/brief_check.py); regenerate them, never type them. -->
 # Model & Assumptions Overview
 
-> **Glassbox's Model & Assumptions Overview is [MODEL_ASSUMPTIONS_OVERVIEW.md](MODEL_ASSUMPTIONS_OVERVIEW.md)**: it fills in the sections of this template for a policymaker and prints at most 25 single-spaced pages (`make deliverable-pages` prints and counts it). This file keeps the organizers' template text below and is the Overview's technical companion: the full numbered register of limits ("limit N" in every Glassbox document), the stated central values beside the medians of their draws, the policy levers not modelled, the bill provisions clause by clause, and the stress and economic-condition notes. Every range in this file is an 80% range unless it says otherwise: about one real outcome in five should fall outside it, and more may (limit 53).
-
-This is a required deliverable. It is the single most important document for the Transparency & Explainability criterion (30% of scoring). Write it so a policymaker with no technical background can understand what your tool does, what it assumes, and what it cannot tell them.
-
-Replace every [bracketed prompt] with your content. Keep it concise; clarity beats length.
+> **Glassbox's Model & Assumptions Overview is [MODEL_ASSUMPTIONS_OVERVIEW.md](MODEL_ASSUMPTIONS_OVERVIEW.md)**: it fills in the sections of this template for a policymaker and prints at most 25 single-spaced pages (`make deliverable-pages` prints and counts it). This file is the Overview's technical companion: the full numbered register of limits ("limit N" in every Glassbox document), the stated central values beside the medians of their draws, the policy levers not modelled, the bill provisions clause by clause, and the stress and economic-condition notes. Every range in this file is an 80% range unless it says otherwise. In back-tests the baseline's 80% ranges held about four outcomes in five; the ranges for the homes a reform adds have not been checked against outcomes and are likely too narrow (limit 53).
 
 # Purpose and Scope
 
-[What question does this tool answer, for whom, and over what geography? Which of the five benchmark scenarios does it address (at least three are required)? State plainly what is in scope and what is out of scope.]
+Glassbox estimates how many more homes are likely to be permitted over five years (2027 to 2031) if a state housing reform passes, compared with current law, with a range for every result. It addresses all five benchmark scenarios. The full statement of purpose, scope, the states covered and what is out of scope is in the Overview, section 1; what the tool does not estimate is under "Limitations and Known Edge Cases" below.
 
 # Core Assumptions and Their Rationale
 
-[List the assumptions your model makes and why each is reasonable. Be explicit about behavioral, economic, and land-use assumptions. Where you chose a parameter value, say where it came from.]
+Every assumption, with its range, label, rationale and literature check, is in the Overview's "Key assumptions" table (section 2); the numbered limits below say where each is simpler than the real world and which way that likely moves the results.
 
 **Literature vs Glassbox.** For the key parameters, every credible published estimate found, how they combine, and where Glassbox's range sits against them are shown in [EVIDENCE-BASE.md](EVIDENCE-BASE.md) (W1, D-106). Each key parameter in assumptions/*.yaml carries an `evidence_table` pointer to its table.
 
-| Assumption | Value / choice | Rationale | Source |
-| ---------- | -------------- | --------- | ------ |
-| [e.g., share of eligible parcels that redevelop] | [value] | [why] | [citation] |
-
 # Data Sources and Cleaning Steps
 
-[Summarize the datasets you used and how you prepared them. Full provenance and licensing go in DATA_PROVENANCE.md; summarize here and link to it.]
+The datasets, their licences and how each was prepared are summarized in the Overview, section 3; full provenance and licensing are in [DATA_PROVENANCE.md](DATA_PROVENANCE.md).
 
 # Methodological Approach
 
-[Explain how the tool works: the equations, logic flows, or rules; how a scenario changes the inputs; and how outputs are produced. Diagrams or pseudocode are welcome. Someone should be able to follow the reasoning from input to output.]
+The method, from inputs to outputs, with its equations, is in the Overview, section 4 (the baseline, the added homes from a reform, each benchmark, the bills, uncertainty and the levers).
 
 # Limitations and Known Edge Cases
 
@@ -470,7 +462,7 @@ ADU, missing-middle and TOD increments do not read the baseline: they are the sa
 
 # Sensitivity Notes
 
-[Which inputs move the results the most? Show what happens when key assumptions change. Ranges and sensitivity analysis are preferred over single-point claims.]
+Which inputs move each result most, and what each result is at the low and high setting of its decisive input, are in the Overview, section 6, and the Policy Scenario Comparison ("Which Assumptions Matter Most"); the stated central values beside the medians of their draws are listed above.
 
 # Intended Users and Appropriate Use Cases
 

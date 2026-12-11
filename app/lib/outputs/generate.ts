@@ -40,7 +40,7 @@ export interface BillsFile {
   /** The Municipalities Planning Code sections the law package's snapshot holds (the scans of the act read only these). */
   mpc_snapshot?: { sections: string[]; sections_text: string; count: number; note: string };
   /** D-428: each tracked bill's printer's number and last recorded action, from the law package's snapshot. */
-  bill_status?: Record<string, { bill: string; version: string; last_action: string; as_of: string }>;
+  bill_status?: Record<string, { bill: string; version: string; last_action: string; outcome?: string; as_of: string }>;
 }
 export interface Bundles {
   ws: WorkspaceFile; hist: HistoryFile; ans: AnswersFile; acc: AccuracyFile; lv: LeversFile; bills: BillsFile;
@@ -817,6 +817,8 @@ function billStatusBlocks(c: Ctx): Block[] {
   const st = name ? c.b.bills.bill_status?.[name] : undefined;
   if (!name || !st) return [];
   const bp = `/bill_status/${esc(name)}`;
+  // Paul's ruling of 2026-12-10: a bill that died says so first, in the record's exact words (bill_status.<bill>.outcome)
+  if (st.outcome) return [p("Status: ", c.r.q("bills", `${bp}/outcome`), ".")];
   return [p("Printer's number ", c.r.q("bills", `${bp}/version`), "; last action: ", c.r.q("bills", `${bp}/last_action`), ".")];
 }
 /** D-428: an ADU bill's memo names the Senate ADU bill and its official statewide figure (the side-by-side is in the report). */

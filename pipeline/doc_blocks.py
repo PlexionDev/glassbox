@@ -200,8 +200,8 @@ def overview_coverage(c: Ctx) -> str:
     names: list = []
     for j, i in enumerate(others):
         names += [", " if 0 < j < len(others) - 1 else (" and " if j else ""), c.text("idx", f"/states/{i}/name")]
-    return md(["**Coverage.** ", c.text("idx", f"/states/{pa}/name"), " is covered in full depth: its pending bills, every county, municipality and "
-               "House and Senate district, and the funnel, lenses and public budgets. ", *names, " are working states: statewide and district "
+    return md(["**Coverage.** ", c.text("idx", f"/states/{pa}/name"), " is covered in full depth: its four bills (each ", Lit("status", "died at the end of the 2025 to 2026 session; analyzed as a proposal"),
+               "), every county, municipality and House and Senate district, and the funnel, lenses and public budgets. ", *names, " are working states: statewide and district "
                "results for the benchmark reforms, without bill-level depth. Other states are being added in turn. "
                "[Placeholder for the lead: confirm this list against app/public/bundles/index.json "
                "at the product freeze, then delete this bracket.]"])

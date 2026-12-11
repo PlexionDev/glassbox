@@ -60,3 +60,17 @@ The app, the other generators (state and bill briefs still call the old label fu
 | 14 | Overview figures printed to the unit | Overview headline table and 4.5 bill table round to two significant figures, as the comparison does; exact values stay in the run files |
 | 15 | Definitions: by right, detached only, parking and lot size | Missing middle "by right"; ADU "semi-detached not counted, so it leans low"; missing middle's parking and smallest-lot clause pointing to limit 13 |
 | 16 | Uptake anchors observed in particular market cycles | One sentence in overview 4.3, pointing to limit 32 |
+
+## Judging panel follow-up (same lane, same day)
+
+| Item | Fix | Where |
+| ---- | --- | ----- |
+| 1. Comparison not plain | Run identifiers moved to the Overview; plain-language pass with a check that fails if a replaced phrase is missing | pipeline/briefs.py (psc_plain, PSC_LABEL_PLAIN) |
+| 2. Transit definition and table disagree | Both say rail stations only (no bus stops) | pipeline/briefs.py; Overview section 1 and 4.4 |
+| 3. Levers called live | Overview says results come from precomputed runs; the browser does not rerun the model | Overview 4.8 |
+| 4. Template prompts in the Model and Assumptions document | Removed; pointers to the Overview sections instead | docs/MODEL_AND_ASSUMPTIONS.md |
+| 5. App text | Neutral judgment wording; no "widened by and"; publisher and licence for the two replaced sources; no developer file in the equation; commands and record paths behind closed toggles; no double negative in the bill watch line | app/scripts/build-provenance.ts, app/scripts/build-bundles.ts, bundles, ChamberView.tsx, ShowMath.tsx, app/lib/billWatch.ts, bills/watch.py |
+| 6. Bill status | All four Pennsylvania bills did not pass; the 2025-2026 session ended on November 30, 2026 (official record read 2026-12-01) | bills/rules, bills/definitions, app/public/bundles/pa/bills.json, Comparison, Overview |
+| 7. Plan after the contest | Short paragraph of what is in place, nothing promised beyond it | Overview section 9 |
+| 8. Oklahoma card quotes PA and NH figures | Labelled on every state other than Pennsylvania and New Hampshire | app/scripts/build-bundles.ts; in, ks, ok answers.json |
+| Fee-response figure printed three ways | Waiting for the labels lane's answer | not changed here |

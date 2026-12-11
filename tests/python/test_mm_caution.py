@@ -13,6 +13,13 @@ from pipeline import briefs
 
 ROOT = Path(__file__).resolve().parents[2]
 CAUTION = "Likely high: missing-middle results likely run high. In the Portland retrocast the central estimate ("
+
+
+def pscp(s: str) -> str:
+    """The comparison's plain-language pass (pipeline/briefs.py PSC_PLAIN, judging panel) applied to an expected phrase."""
+    for a, b in briefs.PSC_PLAIN:
+        s = s.replace(a, b)
+    return s
 GEN = ROOT / "docs/generated"
 
 
@@ -36,8 +43,11 @@ def test_psc_missing_middle_and_hb2185_rows_carry_the_caution():
     mm = [ln for ln in rows if "Missing-middle benchmark" in ln and "of current law" in ln]
     hb = [ln for ln in rows if ln.startswith("| HB 2185 |")]
     assert mm and hb
-    for ln in mm + hb:
-        assert CAUTION in ln, ln[:80]
+    # Paul's ruling of 2026-12-10: the scenarios table's missing-middle row opens with his label; the bill row keeps the caution
+    for ln in mm:
+        assert "Tests show the model runs high for this kind of reform. Treat the figure as an upper end; the real effect is likely lower." in ln, ln[:80]
+    for ln in hb:
+        assert pscp(CAUTION) in ln, ln[:80]
 
 
 def test_app_answers_carry_the_generated_caution():
@@ -91,7 +101,7 @@ def test_missing_middle_briefs_drop_the_odds_and_show_the_alternative():
     # D-4xx (docs lane): the missing-middle row points below the table, where the full-width paragraph shows both states'
     # alternatives (so the row fits its page); D-228 review: both alternatives are shown
     mm_row = next(x for x in rows if "Missing-middle benchmark" in x and "of current law" in x)
-    assert "Lower estimates below the table." in mm_row, mm_row
+    assert "Lower estimates below." in mm_row, mm_row
     para = next(p for p in psc.split("\n\n") if p.startswith("Missing middle and HB 2185."))
     assert ALT.replace("E-074, ", "") in para and "(New Hampshire: about " in para, para
 
@@ -144,8 +154,8 @@ def test_alternative_and_census_basis_say_which_model_version():
             assert "Census-basis uptake rate" in text, f"{spec}/{stem}"
             assert "rerun on the current model version (the Census-basis figures were worked out on an earlier one)" in text, f"{spec}/{stem}"
     psc = plain((ROOT / "docs/POLICY_SCENARIO_COMPARISON.md").read_text())
-    assert "on the current model version (the Census-basis figures are from an earlier one)" in psc
-    assert "homes on the current model version (the Census-basis figure is from an earlier one)" in psc
+    assert pscp("on the current model version (the Census-basis figures are from an earlier one)") in psc
+    assert pscp("homes on the current model version (the Census-basis figure is from an earlier one)") in psc
     alt = json.loads((ROOT / "app/display_rules.json").read_text())["confidence"]["validation"]["mechanisms"]["missing_middle"]["alternative_estimate"]
     for fips in ("42", "33"):
         assert "rerun on the current model version (the Census-basis figure was worked out on an earlier one)" in alt[fips]
@@ -186,7 +196,7 @@ def test_sensitivity_note_is_beside_every_missing_middle_and_hb2185_result():
     # freeze-5: the comparison's text carries no decision or experiment codes, so its note reads "Sensitivity:"; the two
     # submission documents say "fresh and held-out tests" (economist review finding 12: Spokane was a tuning case)
     doc_note = note.replace(" (D-287)", "").replace("blind tests show", "fresh and held-out tests show")
-    assert "Missing middle and HB 2185. " + doc_note in plain((ROOT / "docs/POLICY_SCENARIO_COMPARISON.md").read_text())
+    assert "Missing middle and HB 2185. " + pscp(doc_note) in plain((ROOT / "docs/POLICY_SCENARIO_COMPARISON.md").read_text())
     hb = [ln for ln in plain((ROOT / "docs/POLICY_SCENARIO_COMPARISON.md").read_text()).splitlines() if ln.startswith("| HB 2185 |")]
     assert hb and all("Sensitivity: near 1,300" in ln for ln in hb)
     # D-426: the Overview's text carries no decision or experiment codes either (pipeline/doc_blocks.py without_codes)

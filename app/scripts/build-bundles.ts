@@ -247,7 +247,21 @@ function runRef(run: AnyRec, json: string): RunRef {
   };
 }
 
-const EQUATION = "Added homes = Σ over building types k of Eligible lots × P(project pencils) × Uptake × Homes per project × Demand absorption × Capacity limit − Homes built anyway (CLAUDE.md §4.3)";
+// Paul's ruling of 2026-12-10: a Pennsylvania bill that died at the session's end is never called pending; the run
+// labels (model code, unchanged) still say "pending", so the bundle text is rewritten to the ruling's exact words
+const DIED = "died at the end of the 2025 to 2026 session; analyzed as a proposal";
+const DEAD_BILL_TEXT: [string, string][] = [
+  ["is a pending bill, not law", `${DIED}, not law`],
+  ["(PN 1747, pending, not law)", `(PN 1747; ${DIED}, not law)`],
+];
+export function deadBills(json: string): string {
+  for (const [a, b] of DEAD_BILL_TEXT) json = json.split(a).join(b);
+  return json;
+}
+
+const SENS_OTHER_STATE = "Shown for comparison; these figures are for Pennsylvania and New Hampshire, the two states this check was run on, not this state. ";
+
+const EQUATION = "Added homes = Σ over building types k of Eligible lots × P(project pencils) × Uptake × Homes per project × Demand absorption × Capacity limit − Homes built anyway (the method in the Model and Assumptions Overview)";
 
 function mathFor(run: AnyRec, sc: AnyRec, c: ChoiceConfig): Choice["math"] {
   const steps: MathStep[] = [];
@@ -478,7 +492,8 @@ export function buildAnswers(cfg: BundlesConfig, s: StateConfig, runs: Record<st
       // D-228 (Paul, C1): the held E-074 alternative estimate for this state, shown in place of the odds lines.
       alternative_estimate: (labels.rules.confidence.validation.mechanisms[mechanism] as { alternative_estimate?: Record<string, string> } | undefined)?.alternative_estimate?.[s.fips] ?? null,
       // D-287 (Paul, 2026-10-24): the Census-basis sensitivity note beside missing-middle and HB 2185 results.
-      sensitivity_note: (labels.rules.confidence.validation.mechanisms[mechanism] as { sensitivity_note?: string } | undefined)?.sensitivity_note ?? null,
+      // D-4xx (docs lane, judging panel): the note's figures are Pennsylvania's and New Hampshire's; any other state's card labels them so
+      sensitivity_note: ((n) => n && !["42", "33"].includes(s.fips) ? `${SENS_OTHER_STATE}${n}` : n)((labels.rules.confidence.validation.mechanisms[mechanism] as { sensitivity_note?: string } | undefined)?.sensitivity_note ?? null),
       // D-228 (Paul, 2026-10-19): beside the HB 2185 headline, the share from municipalities where its reach is uncertain
       // (docs/generated/runs/pa_hb2185_reach_uncertain.json, made by pipeline/reach_uncertain.py).
       lenses: lensesFor(s.abbr, c),
@@ -757,7 +772,7 @@ function main(): void {
       const a = JSON.parse(readFileSync(f, "utf8")) as AnswersFile;
       const byId = new Map(choicesFor(cfg, s).map((c) => [c.id, c]));
       for (const c of a.choices) { const cc = byId.get(c.id); if (!cc) throw new Error(`${s.abbr}: choice ${c.id} is not in the config`); c.lenses = lensesFor(s.abbr, cc); }
-      writeFileSync(f, JSON.stringify(a) + "\n");
+      writeFileSync(f, deadBills(JSON.stringify(a)) + "\n");
       console.log(`${s.abbr}: lens lines rewritten in ${f}`);
     }
     return;
@@ -801,7 +816,7 @@ function main(): void {
       return g ? JSON.stringify({ decision: g.decision, label: g.label, ...(g.sum_note ? { sum_note: g.sum_note } : {}) }) : "none"; }))];
     if (layers.length !== 1) throw new Error(`${s.abbr}: the runs behind the bundle use different range layers (${layers.join(" / ")})`);
     if (layers[0] !== "none") answers.ranges = JSON.parse(layers[0]!) as { decision: string; label: string; sum_note?: string };
-    writeFileSync(join(dir, "answers.json"), JSON.stringify(answers) + "\n");
+    writeFileSync(join(dir, "answers.json"), deadBills(JSON.stringify(answers)) + "\n");
     if (s.districts) {
       const sd = s.districts.shapes ? join(ROOT, s.districts.shapes) : null;
       const haveShapes = !!sd && existsSync(join(sd, "shapes.json")) && existsSync(join(sd, "districts.json")) && existsSync(join(sd, "county_shares.json"));

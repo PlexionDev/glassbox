@@ -51,6 +51,11 @@ export function buildProvenance(): ProvenanceFile {
     };
     sources[id] = Object.fromEntries(Object.entries(row).filter(([, v]) => v !== undefined)) as RegistrySource;
   }
+  // D-4xx (docs lane, judging panel): the published runs still name two sources the registry has since replaced (the
+  // Federal Reserve's H.15 yields, replaced by Treasury's own CSVs; the BTS National Transit Map stops, replaced by the
+  // NTD Facility Inventory, D-447). Their records as the registry held them when those runs were made, so the sources
+  // view names the publisher and licence instead of "not recorded".
+  for (const [id, rec] of Object.entries(RETIRED_SOURCES)) if (!sources[id]) sources[id] = rec;
 
   const data: DataVersionRecord[] = [];
   const dataKey = new Map<string, number>();
@@ -204,15 +209,44 @@ export function buildProvenance(): ProvenanceFile {
   return noCodesDeep(stripPlanningDeep(plainDeep(doc)));
 }
 
+const RETIRED_SOURCES: Record<string, RegistrySource> = {
+  fed_h15_treasury: {
+    dataset: "Selected Interest Rates (H.15), Treasury constant-maturity yields, daily (the source the published runs read; since replaced by Treasury's own yield files)",
+    publisher: "Board of Governors of the Federal Reserve System", table: "h15_treasury_daily.csv", vintage: "Daily series from 1962; refreshed each business day",
+    accessed: "2026-10-14", licence: "Public domain (U.S. Government work)", url: "https://www.federalreserve.gov/releases/h15/",
+    terms_url: "https://www.federalreserve.gov/disclaimer.htm",
+  },
+  bts_ntm_rail_stops: {
+    dataset: "National Transit Map, rail stops (light rail, subway, commuter rail) (the source the published runs read; since replaced by the National Transit Database Facility Inventory)",
+    publisher: "U.S. DOT Bureau of Transportation Statistics (National Transportation Atlas Database), from GTFS submitted by transit agencies",
+    table: "ntm_rail_stops_NN.json, query pages of 2,000 stops", vintage: "Compiled 2026-03-09 (quarterly maintenance)", accessed: "2026-10-15",
+    licence: "Creative Commons Attribution 3.0 United States (CC BY 3.0 US); agency GTFS submitted to the National Transit Database is public domain",
+    url: "https://www.bts.gov/geospatial/national-transit-map",
+  },
+};
+
 /**
  * Decision, experiment and rule codes left out of the copied text (the views show plain words; each record's own file
  * keeps its codes), with the brackets and separators they leave behind tidied. File paths and figures are untouched.
  */
 const CODE = /\b(?:[DE]-\d{2,3}[a-z]?|R1[0-9])\b/g;
+// D-4xx (docs lane, judging panel): wording the sources view shows legislators. A person's name is not a source: the
+// judgment is described as the project's recorded judgment, still labelled judgment; the removed evidence is described
+// neutrally. Each rewrite must match (tests/app/provenance.test.ts checks the bundle carries none of the old wording).
+const DISPLAY_REWRITES: [RegExp, string][] = [
+  [/\(([^()]*?),?\s*Paul's decisions\)/g, "($1, recorded project decisions)"],
+  [/\bsince [DE]-\d{2,3}[a-z]?\s+the\b/g, "now the"],
+  [/\(Paul,\s*/g, "(project judgment, "],
+  [/\(Paul\)/g, "(project judgment)"],
+  [/reports\s+that were never committed, with no source URL recorded and terms never cleared;/g,
+    "reports whose source addresses and terms of use could not be documented;"],
+];
+const DANGLING_BY = /\s+by\s+(?:[DE]-\d{2,3}[a-z]?)(?:\s*(?:,|and)\s*(?:[DE]-\d{2,3}[a-z]?))*(?=[\s;,.)]|$)/g;
 function noCodes(s: string): string {
+  for (const [re, to] of DISPLAY_REWRITES) s = s.replace(re, to);
   if (!CODE.test(s)) return s;
   CODE.lastIndex = 0;
-  let t = s.replace(/\b(?:see|per)\s+(?=(?:[DE]-\d{2,3}|R1\d)\b)/g, "").replace(CODE, "");
+  let t = s.replace(DANGLING_BY, "").replace(/\b(?:see|per)\s+(?=(?:[DE]-\d{2,3}|R1\d)\b)/g, "").replace(CODE, "");
   for (let i = 0; i < 3; i++) {
     t = t.replace(/\(\s*(?:and|,|;|\s)*\)/g, "").replace(/\(\s*[,;]\s*/g, "(").replace(/\s*[,;]\s*\)/g, ")")
       .replace(/,\s*,/g, ",").replace(/;\s*;/g, ";").replace(/\s+([,;:.])/g, "$1").replace(/ {2,}/g, " ");
