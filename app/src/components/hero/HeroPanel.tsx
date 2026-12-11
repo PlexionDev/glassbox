@@ -9,7 +9,8 @@ import type { Choice, Economy } from "../../../lib/answers.ts";
 import { Budgets, Lenses } from "./HeroMore.tsx";
 import { HeroCombine } from "./HeroCombine.tsx";
 
-export type PanelContext = { state: string; stateName: string; choice: Choice; economy: Economy };
+/** fiscalFolder: the bundle folder of the state's public budgets, from the site index (null: none). */
+export type PanelContext = { state: string; stateName: string; choice: Choice; economy: Economy; fiscalFolder?: string | null };
 
 /** Lenses, separate lines and the rents and values benchmark, folded under the answer so the card stays short. */
 function More({ m, ctx }: { m: HeroAnswer["more"]; ctx: PanelContext | null }) {
@@ -130,7 +131,7 @@ export function HeroPanel({ answer, shown, onHow, onFind, findLabel, ctx, covera
           {a.driver && <p className="hero-driver">{a.driver}</p>}
           <More m={a.more} ctx={ctx} />
           {ctx && <HeroCombine state={ctx.state} billId={ctx.choice.id} economy={ctx.economy} />}
-          {ctx && <Budgets state={ctx.state} stateName={ctx.stateName} scope={{ kind: "state", id: ctx.state, name: ctx.stateName }} choice={ctx.choice} economy={ctx.economy} />}
+          {ctx && <Budgets state={ctx.state} fiscalFolder={ctx.fiscalFolder} stateName={ctx.stateName} scope={{ kind: "state", id: ctx.state, name: ctx.stateName }} choice={ctx.choice} economy={ctx.economy} />}
         </>
       )}
     </section>

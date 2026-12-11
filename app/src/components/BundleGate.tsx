@@ -11,6 +11,15 @@ import { tagFor } from "../../lib/freeze.ts";
 import { NotCovered, askedState, type Covered } from "./NotCovered.tsx";
 import { useStateIndex } from "./useAnswers.ts";
 
+/** D-460 (states lane): why the named state has no district bundle (no districts, held back, or not built), or null. */
+export function noDistrictsReason(index: import("../../lib/coverage.ts").CoverageIndex | null, abbr: string): string | null {
+  if (!index) return null;
+  const s = index.states.find((x) => x.abbr === abbr);
+  if (s) return s.districts ? null : s.coverage?.districts_note ?? `${s.name} has no district figures on this site yet.`;
+  const n = index.not_covered?.find((x) => x.abbr === abbr);
+  return n ? `${n.name}: ${n.reason}` : null;
+}
+
 /** D-271: the district bundle of the state named in the page address (?state=NH), Pennsylvania when none is named
  *  (built by app/scripts/build-bundles.ts); the synthetic fixture stays for tests. */
 export const BUNDLE_URL = `${import.meta.env.BASE_URL}bundles/${stateFolder(readParam("state"))}/districts`;
@@ -54,7 +63,8 @@ export function BundleGate({ children, url = BUNDLE_URL, page = "The district ma
 
   if (known === false || missing) {
     const here = typeof window === "undefined" ? "" : window.location.pathname;
-    return <NotCovered abbr={abbr} page={page} covered={covered.filter((c) => c.abbr !== abbr)} hrefFor={(a) => `${here}?state=${a}`} h1={!stateAbbr} />;
+    const why = noDistrictsReason(index, abbr);
+    return <NotCovered abbr={abbr} page={page} covered={covered.filter((c) => c.abbr !== abbr)} hrefFor={(a) => `${here}?state=${a}`} h1={!stateAbbr}>{why && <p data-no-districts={abbr}>{why}</p>}</NotCovered>;
   }
   if (error) {
     return (

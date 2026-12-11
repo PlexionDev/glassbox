@@ -37,7 +37,9 @@ import {
 } from "../../../lib/hero.ts";
 import { membersFor } from "../../../lib/members.ts";
 import { heroMapColors } from "../../theme/map-colors.ts";
-import { useAnswers } from "../useAnswers.ts";
+import { useAnswers, useStateIndex } from "../useAnswers.ts";
+import { fiscalFolderOf, statesWithPages } from "../../../lib/coverage.ts";
+import { FISCAL_STATES } from "../../../lib/fiscal.ts";
 import { readParam, stateQuery, writeParams } from "../url.ts";
 import { NationalMap } from "../NationalMap.tsx";
 import { HeroPanel, RangeGraphic, type PanelContext } from "./HeroPanel.tsx";
@@ -48,7 +50,7 @@ import { ZeroReason } from "./ZeroReason.tsx";
 import { diedLine, leadFirst, scenarioLabel } from "./rulings.ts";
 import { UploadAvailability, paUploadHref } from "../BillUpload.tsx";
 import { FREEZE } from "../../../lib/freeze.ts";
-import { DistrictMembers, useMembersRecord } from "../DistrictMembers.tsx";
+import { DistrictMembers, StateMembers, useMembersRecord } from "../DistrictMembers.tsx";
 import { labelCanvas } from "../mapA11y.ts";
 import { SITE_LINKS } from "../siteLinks.ts";
 import { fieldMax, heatField, heatGrid, heatSurface, putSurface, registerHeatProtocol, reliefColor, tileUrl, type HeatGrid } from "./heatSurface.ts";
@@ -224,11 +226,13 @@ export function FrontDoor() {
   }, [flat]);
 
   // ---------------------------------------------------------------- the chosen state and its figures
-  const rows = useMemo(() => (hero ? nationalRows(hero) : []), [hero]);
+  const { index: stateIndex } = useStateIndex();
+  const rows = useMemo(() => (hero ? nationalRows(hero, stateIndex) : []), [hero, stateIndex]);
   const row = rows.find((r) => r.abbr === sel) ?? null;
   useEffect(() => { if (hero && sel !== "US" && !row) setSel("US"); }, [hero, sel, row]);
   const years = hero ? yearsWords(hero.forecast_years) : "";
-  const pages = sel !== "US" && hasPages(sel);
+  // the states with their own pages come from the site index (bundles/index.json); the fixed list only until it is read
+  const pages = sel !== "US" && (stateIndex ? statesWithPages(stateIndex).includes(sel) : hasPages(sel));
   const { answers: answersRaw } = useAnswers(pages ? sel.toLowerCase() : null);
   const answers: AnswersFile | null = answersRaw && answersRaw.state_abbr === sel ? answersRaw : null;
   const choices: Choice[] = answers?.choices ?? [];
@@ -255,11 +259,12 @@ export function FrontDoor() {
   // front lane: any other state's county and district shapes, from its own map file, loaded only when it is chosen
   const [stateMap, setStateMap] = useState<{ abbr: string; layers: StateLayers | null } | null>(null);
   useEffect(() => {
-    if (sel === "US" || sel === "PA") return;
+    if (sel === "US" || sel === "PA" || !geo) return;
     let live = true;
-    void loadStateMap(sel, BASE).then((layers) => live && setStateMap({ abbr: sel, layers }));
+    // Alaska and Hawaii are moved into the national map's insets, as their outlines in hero/geo.json are
+    void loadStateMap(sel, BASE, geo.insets).then((layers) => live && setStateMap({ abbr: sel, layers }));
     return () => { live = false; };
-  }, [sel]);
+  }, [sel, geo]);
   const extra = stateMap?.abbr === sel ? stateMap.layers : null;
   // judging panel: Find a district by county or town name (Pennsylvania), read when Find first opens
   const [munis, setMunis] = useState<Muni[] | null>(null);
@@ -302,8 +307,11 @@ export function FrontDoor() {
   const expected: Level[] = sel === "US" ? [] : NO_DISTRICTS.has(sel) ? [] : UNICAMERAL.has(sel) ? ["counties", "senate"] : ["counties", "house", "senate"];
   const notYetLabels = expected.filter((l) => !levels.includes(l)).map((l) => levelTabLabel(sel, l, LEVELS.find((x) => x.id === l)!.label));
   const loadingMap = sel !== "US" && sel !== "PA" && stateMap?.abbr !== sel;
+  // the map file's own reason for each layer it does not have (docs/MAP-FILE.md "missing")
+  const missingReasons = [...new Set(expected.filter((l) => !levels.includes(l)).map((l) => extra?.missing?.[l]).filter((x): x is string => !!x))];
   const notYet = NO_DISTRICTS.has(sel) ? "The District of Columbia has no state legislative districts or counties to map; the card gives its answer."
     : loadingMap || !notYetLabels.length ? null
+    : missingReasons.length ? missingReasons.join(" ")
     : `${notYetLabels.length === expected.length ? "County and district maps" : notYetLabels.join(" and ")}: not yet for this state.`;
   const levelAsked: Level = levels.includes(levelWanted) ? levelWanted : levels.includes("house") ? "house" : levels[0] ?? "house";
   const points = useMemo(() => {
@@ -341,11 +349,12 @@ export function FrontDoor() {
       ? `No ${levelLabel.one}'s median is above 0 homes for ${choiceName(choice)}, so the map stays flat; the statewide answer is in the card and Find a ${levelLabel.one} lists every range.`
       : null);
   const full = fullResult(BASE, sel, choice, econ);
-  const ctx: PanelContext | null = choice && answers ? { state: sel, stateName: answers.state, choice, economy: econ } : null;
+  const ctx: PanelContext | null = choice && answers ? { state: sel, stateName: answers.state, choice, economy: econ, fiscalFolder: stateIndex ? fiscalFolderOf(sel, stateIndex, FISCAL_STATES) : undefined } : null;
   const pickedName = picked ? (areas?.figures.get(picked)?.name ?? String(areaGeo[level].features.find((f) => String(f.properties.id) === picked)?.properties.name ?? "")) : "";
   const pickedFig = picked ? areas?.figures.get(picked) ?? null : null;
   // a11y lane (docs/ACCESSIBILITY-CHECK.md): the member(s) for a picked House or Senate district, from the committed Open States record
-  const membersRec = useMembersRecord(pages && level !== "counties" ? sel : null);
+  // the District of Columbia has no district map, so its council is listed for the whole District
+  const membersRec = useMembersRecord((pages && level !== "counties") || NO_DISTRICTS.has(sel) ? sel : null);
 
   // ---------------------------------------------------------------- map creation (3D only)
   useEffect(() => {
@@ -726,8 +735,8 @@ export function FrontDoor() {
   const findNames = areaGeo[level].features.map((f) => ({ id: String(f.properties.id), name: String(f.properties.name) })).sort((a, b) => a.name.localeCompare(b.name, "en", { numeric: true }));
 
   // ---------------------------------------------------------------- render
-  const withPages = rows.filter((r) => r.abbr !== "DC" && hasPages(r.abbr));
-  const pathOnly = rows.filter((r) => !hasPages(r.abbr));
+  const withPages = rows.filter((r) => r.abbr !== "DC" && r.hasPages);
+  const pathOnly = rows.filter((r) => !r.hasPages);
   const nameOf = (r: NationalRow) => (r.abbr === "DC" ? "District of Columbia" : r.name);
   const stateName = row ? nameOf(row) : "";
   const pickerNote = sel === "US" ? "Choose a state first" : pages ? null : `No bill or reform results for ${stateName}`;
@@ -845,7 +854,7 @@ export function FrontDoor() {
                 {areas?.source && <p className="hero-area-src">From {areas.source}{pickedFig?.pointer ? `; row ${pickedFig.pointer}` : ""}.</p>}
                 <p className="hero-area-src">The card on the right stays statewide ({stateName}); the figures above are for {pickedName}.</p>
                 {ctx && <details className="hero-more"><summary>Five lenses for {pickedName}</summary><Lenses state={sel} scope={{ kind: level === "counties" ? "county" : level, id: picked, name: pickedName }} choice={choice} /></details>}
-                {ctx && <Budgets state={sel} stateName={stateName} scope={{ kind: level === "counties" ? "county" : level, id: picked, name: pickedName }} choice={choice} economy={econ} />}
+                {ctx && <Budgets state={sel} fiscalFolder={ctx.fiscalFolder} stateName={stateName} scope={{ kind: level === "counties" ? "county" : level, id: picked, name: pickedName }} choice={choice} economy={econ} />}
                 <div className="hero-area-actions">
                   <button type="button" className="hero-btn hero-btn-cobalt" onClick={() => setHow(true)}>How was this made?</button>
                   <button type="button" className="hero-btn hero-btn-ghost" onClick={() => setPicked(null)}>Close</button>
@@ -864,6 +873,7 @@ export function FrontDoor() {
                 : !choice && pages ? <p className="hero-legend-line">Choose a bill or reform to raise the map by its added homes.</p>
                 : !choice && levels.length ? <p className="hero-legend-line">Point at an area for its name; the card gives the statewide answer.</p> : null}
               {notYet && <p className="hero-legend-note" data-not-yet={sel}>{notYet}</p>}
+              {NO_DISTRICTS.has(sel) && membersRec && membersRec !== "failed" && <StateMembers f={membersRec} noDistrictMap heading={`Represented on the Council of the ${stateName.replace(/^the /i, "")} by`} />}
               {levelWhy && <p className="hero-legend-why">{levelWhy}</p>}
               {areaNote && <p className="hero-legend-note">{areaNote}</p>}
               {missingLevels.map((g) => <p key={g} className="hero-legend-note">{g.replace(/; the statewide answer is shown.*$/, ".")}</p>)}

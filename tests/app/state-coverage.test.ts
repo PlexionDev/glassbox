@@ -77,7 +77,7 @@ test("every page, for an uncovered state (NJ): the availability panel, not an er
   // state data: the panel until a state is chosen, not a silent Kansas
   const sp = read("app/src/components/StatePanels.tsx");
   assert.match(sp, /\{away && <NotCovered abbr=\{away\} page="The state data page"/);
-  assert.match(sp, /onChange=\{\(e\) => \{ setAway\(null\); setAbbr\(e\.target\.value\); \}\}/);
+  assert.match(sp, /const away = index && !entry \? abbr : null;/);
   // the 3D map and the national map draw every state (current-law path), so they need no panel
   assert.match(read("app/src/components/hero/FrontDoor.tsx"), /No bill or reform results for /);
 });
@@ -123,7 +123,7 @@ test("state map file: counties, House and Senate read with their ids and names; 
 
 test("the map loads only the chosen state's file, hides tabs it has no shapes for and says which are not yet built", () => {
   const src = read("app/src/components/hero/FrontDoor.tsx");
-  assert.match(src, /if \(sel === "US" \|\| sel === "PA"\) return;\s*let live = true;\s*void loadStateMap\(sel, BASE\)/, "no file on the United States view; Pennsylvania keeps hero/geo.json");
+  assert.match(src, /if \(sel === "US" \|\| sel === "PA" \|\| !geo\) return;\s*let live = true;[\s\S]{0,200}?void loadStateMap\(sel, BASE, geo\.insets\)/, "no file on the United States view; Pennsylvania keeps hero/geo.json");
   assert.match(src, /\(\["counties", "house", "senate"\] as const\)\.filter\(\(l\) => areaGeo\[l\]\.features\.length > 0\)/);
   assert.match(src, /: not yet for this state\./);
   assert.match(src, /title = areaLabel\(level, raw, id, sel\)/, "hover names on the loaded layers");

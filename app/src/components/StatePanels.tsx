@@ -8,7 +8,8 @@
 import { useEffect, useState } from "react";
 import { fetchReader } from "../../lib/loader.ts";
 import { formatCount } from "../../lib/stats.ts";
-import { NOT_AVAILABLE, PANEL_STATES, citeText, filledClass, parseStatePanel, rangeText, rankedCounties, type StatePanelFile } from "../../lib/statePanel.ts";
+import { coverageText, fiscalFolderOf, hasStatePanel, menuName } from "../../lib/coverage.ts";
+import { NOT_AVAILABLE, citeText, filledClass, parseStatePanel, rangeText, rankedCounties, type StatePanelFile } from "../../lib/statePanel.ts";
 import { BundleGate } from "./BundleGate.tsx";
 import { NotCovered } from "./NotCovered.tsx";
 import { DistrictMap } from "./DistrictMap.tsx";
@@ -37,12 +38,15 @@ function Fig({ p, c }: { p: StatePanelFile; c: StatePanelFile["baseline"]["state
 
 export function StatePanels() {
   const { index, error: indexError } = useStateIndex();
-  const states = (index?.states ?? []).filter((s) => (PANEL_STATES as readonly string[]).includes(s.abbr));
+  // D-460 (states lane): every listed state with a state data panel, from the index (not a fixed list)
+  const states = (index?.states ?? []).filter(hasStatePanel);
   const asked = readParam("state")?.toUpperCase() ?? null;
-  const [abbr, setAbbr] = useState<string>(asked && (PANEL_STATES as readonly string[]).includes(asked) ? asked : "KS");
+  const [abbr, setAbbr] = useState<string>(asked && /^[A-Z]{2}$/.test(asked) && asked !== "PA" ? asked : "KS");
+  const entry = index?.states.find((s) => s.abbr === abbr) ?? null;
+  const fiscalFolder = fiscalFolderOf(abbr, index, FISCAL_STATES);
   // front lane: a state this page does not have (Pennsylvania's figures are in the workspace) gets the availability
-  // panel until another state is chosen, instead of silently showing Kansas
-  const [away, setAway] = useState<string | null>(() => (asked && /^[A-Z]{2}$/.test(asked) && asked !== "PA" && !(PANEL_STATES as readonly string[]).includes(asked) ? asked : null));
+  // panel until another state is chosen, instead of a failed load
+  const away = index && !entry ? abbr : null;
   const [panel, setPanel] = useState<StatePanelFile | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [chamber, setChamber] = useState<"house" | "senate">("house");
@@ -56,10 +60,10 @@ export function StatePanels() {
   useEffect(() => {
     let live = true;
     setFiscal(null); setFiscalErr(null);
-    const f = FISCAL_STATES[abbr];
+    const f = fiscalFolder;
     if (f) reader.json(`${f}/fiscal.json`).then((x) => live && setFiscal(parseFiscal(x))).catch((e: unknown) => live && setFiscalErr(String(e)));
     return () => { live = false; };
-  }, [abbr]);
+  }, [abbr, fiscalFolder]);
   useEffect(() => {
     let live = true;
     setPanel(null); setErr(null);
@@ -70,7 +74,8 @@ export function StatePanels() {
   const p = panel;
   const counties = p ? rankedCounties(p) : [];
   const shown = allCounties ? counties : counties.slice(0, 10);
-  const dists = p ? p.baseline.districts[chamber] : [];
+  const only = entry?.coverage?.chambers.length === 1 ? entry.coverage.chambers[0] as "house" | "senate" : null; // Nebraska: one chamber
+  const dists = p ? p.baseline.districts[only ?? chamber] : [];
   const years = p?.baseline.years ?? [];
 
   return (
@@ -79,12 +84,13 @@ export function StatePanels() {
       <p className="landing-lede">For each state beyond Pennsylvania: how many homes are likely to be permitted over the next five years under current law, which state laws are already in that path, and which data the estimate rests on: measured in the state, borrowed from other places, or assumed.</p>
       {indexError && <p role="alert" className="panel panel-error">The state list could not be loaded: {indexError}</p>}
       <label className="field">State{" "}
-        <select value={away ?? abbr} onChange={(e) => { setAway(null); setAbbr(e.target.value); }} aria-label="State">
+        <select value={abbr} onChange={(e) => setAbbr(e.target.value)} aria-label="State">
           {away && <option value={away} disabled>Choose a state</option>}
-          {states.map((s) => <option key={s.abbr} value={s.abbr}>{s.name}</option>)}
+          {states.map((s) => <option key={s.abbr} value={s.abbr}>{menuName(s)}</option>)}
         </select>
       </label>
-      {away && <NotCovered abbr={away} page="The state data page" covered={states.map((s) => ({ abbr: s.abbr, name: s.name }))} hrefFor={(a) => `${BASE}states/?state=${a}`} stateData={false} />}
+      {entry?.coverage && <p className="step-note" data-coverage={entry.coverage.level}>Coverage: {coverageText(entry.coverage)}</p>}
+      {away && <NotCovered abbr={away} page="The state data page" covered={states.map((s) => ({ abbr: s.abbr, name: s.name }))} hrefFor={(a) => `${BASE}states/?state=${a}`} stateData={false}>{index?.not_covered?.find((x) => x.abbr === away) && <p data-coverage="not yet">{index.not_covered.find((x) => x.abbr === away)!.reason}</p>}</NotCovered>}
       {!away && err && <p role="alert" className="panel panel-error">This state's panel could not be loaded: {err}</p>}
       {!away && !p && !err && <p aria-live="polite">Loading the state panel.</p>}
       {!away && p && <>
@@ -132,25 +138,26 @@ export function StatePanels() {
           <button type="button" className="ws-more" onClick={() => setAllCounties((x) => !x)}>{allCounties ? "Show the top 10" : `Show all ${counties.length} counties`}</button>
           <h3>Legislative districts</h3>
           <label className="field">Chamber{" "}
-            <select value={chamber} onChange={(e) => setChamber(e.target.value as "house" | "senate")}><option value="house">House</option><option value="senate">Senate</option></select>
+            <select value={only ?? chamber} onChange={(e) => setChamber(e.target.value as "house" | "senate")}>{entry?.coverage?.chambers.length !== 1 && <option value="house">House</option>}<option value="senate">Senate</option></select>
           </label>
-          {dists.length ? <details><summary>{dists.length} {chamber === "house" ? "House" : "Senate"} districts, five years, current law</summary>
+          {dists.length ? <details><summary>{dists.length} {(only ?? chamber) === "house" ? "House" : "Senate"} districts, five years, current law</summary>
             <div className="table-wrap"><table className="data-table">
               <thead><tr><th scope="col">District</th><th scope="col" className="num">P10</th><th scope="col" className="num">Median</th><th scope="col" className="num">P90</th></tr></thead>
               <tbody>{dists.map((d) => <tr key={d.district} title={namedCodes(citeText(p, d.five_year))}><th scope="row">{Number(d.district) || d.district}</th><td className="num">{formatCount(d.five_year.q[0])}</td><td className="num">{formatCount(d.five_year.q[1])}</td><td className="num">{formatCount(d.five_year.q[2])}</td></tr>)}</tbody>
-            </table></div></details> : <p className="na">Districts: {NOT_AVAILABLE}</p>}
+            </table></div></details> : <p className="na">Districts: {entry?.coverage?.districts_note ?? NOT_AVAILABLE}</p>}
+          {dists.length > 0 && entry?.coverage?.districts_note && <p className="step-note">{entry.coverage.districts_note}</p>}
           <p className="step-note">{p.baseline.note}</p>
         </section>
 
         <section className="panel" aria-labelledby="fp-title" id="fiscal-panel">
           <h2 id="fp-title">Public budgets: {p.state}</h2>
-          {FISCAL_STATES[p.abbr] ? <>
+          {fiscalFolder ? <>
             <label className="field">Policy{" "}
               <select value={fiscalPolicy} onChange={(e) => setFiscalPolicy(e.target.value)} aria-label="Policy for public budgets">
                 {FISCAL_CHOICES.filter((c) => !fiscal || scenarioFor(fiscal, c.id)).map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}
               </select>
             </label>
-            {(fiscal || fiscalErr) ? <FiscalPanel b={fiscal} file={`app/public/bundles/${FISCAL_STATES[p.abbr]}/fiscal.json`} stateName={p.state} policy={fiscalPolicy} geo={{ kind: "state", id: null }} yours={false} economy="typical" loadError={fiscalErr} />
+            {(fiscal || fiscalErr) ? <FiscalPanel b={fiscal} file={`app/public/bundles/${fiscalFolder}/fiscal.json`} stateName={p.state} policy={fiscalPolicy} geo={{ kind: "state", id: null }} yours={false} economy="typical" loadError={fiscalErr} />
               : <p aria-live="polite">Loading the public budgets.</p>}
           </> : <FiscalPanel b={null} file="" stateName={p.state} policy="current" geo={{ kind: "state", id: null }} yours={false} economy="typical" />}
         </section>

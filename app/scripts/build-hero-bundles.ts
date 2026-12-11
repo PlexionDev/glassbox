@@ -35,6 +35,8 @@ import { assertNoMaskedBundles } from "./no-inspection-check.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const OUT = join(ROOT, "app", "public", "bundles", "hero.json");
+/** States whose figures are sealed and never shown (FIPS 30, Montana). */
+export const SEALED_STATES = new Set(["MT"]);
 export const LIVE_DRAWS = 1000;
 const BILLS = ["hb2186", "sb1346", "hb2185"] as const;
 /** Census state codes (the all-states run files are named by them). */
@@ -97,6 +99,8 @@ export async function buildHero(outputsDir: string): Promise<HeroBundle> {
   const baselines: HeroBaseline[] = [], missing: HeroBundle["baselines_missing"] = [];
   let years: number[] = [];
   for (const s of geo.land.features.map((f) => f.properties).sort((a, b) => a.abbr.localeCompare(b.abbr))) {
+    // Montana is sealed (the no-inspection rule): no file of it is opened and no row of it is written, by its key
+    if (SEALED_STATES.has(s.abbr)) continue;
     const ptr = "/baseline/five_year_total";
     // A state with a published production run (committed run extract and answer bundle) shows that: one number per state.
     const pub = `docs/generated/runs/${s.abbr.toLowerCase()}.json`;

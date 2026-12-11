@@ -53,7 +53,9 @@ test("D-287: the sensitivity note is beside HB 2185 as committed, its record cod
 });
 
 test("hero extract: compact records with run IDs and hashes; bill runs are the committed bundle's own runs", () => {
-  assert.equal(run.baselines.length, 51);
+  // 50 states and DC less Montana, which is sealed (front lane, states core lane's request)
+  assert.equal(run.baselines.length, 50);
+  assert.ok(!run.baselines.some((b) => b.abbr === "MT"));
   assert.deepEqual(run.baselines_missing, []);
   for (const b of run.baselines) { assert.ok(b.p10 <= b.p50 && b.p50 <= b.p90, b.abbr); assert.equal(run.runs[b.run]!.draws, existsSync(join(ROOT, "docs", "generated", "runs", `${b.abbr.toLowerCase()}.json`)) ? 5000 : 1000); assert.match(run.runs[b.run]!.sha256, /^[0-9a-f]{64}$/); }
   assert.equal(run.baselines.find((b) => b.abbr === "PA")!.p50, a.context.baseline_five_year.p50);

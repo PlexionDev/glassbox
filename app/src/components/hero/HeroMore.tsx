@@ -68,10 +68,11 @@ export function Lenses({ state, scope, choice }: { state: string; scope: Scope; 
 }
 
 /** Public budgets for the scope, loaded when the section is first opened. */
-export function Budgets({ state, stateName, scope, choice, economy }: { state: string; stateName: string; scope: Scope; choice: Choice; economy: Economy }) {
+export function Budgets({ state, stateName, scope, choice, economy, fiscalFolder }: { state: string; stateName: string; scope: Scope; choice: Choice; economy: Economy; fiscalFolder?: string | null }) {
   const [open, setOpen] = useState(false);
   const [b, setB] = useState<{ state: string; bundle: FiscalBundle | null; error: string | null } | null>(null);
-  const folder = FISCAL_STATES[state];
+  // front lane: the folder comes from the site index (fiscalFolderOf); the fixed list only before the index is read
+  const folder = fiscalFolder !== undefined ? fiscalFolder : FISCAL_STATES[state];
   useEffect(() => {
     if (!open || !folder || b?.state === state) return;
     let live = true;

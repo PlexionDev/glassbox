@@ -12,6 +12,7 @@ import { ShowMath, type MathFocus } from "./ShowMath.tsx";
 import { readParam, writeParams } from "./url.ts";
 import { useAnswers, useStateIndex } from "./useAnswers.ts";
 import { NotCovered } from "./NotCovered.tsx";
+import { menuName } from "../../lib/coverage.ts";
 import { censusBasis } from "../../lib/displayFigures.ts";
 import { MiddleRange, useDisplayFigures } from "./workspace/RangeContext.tsx";
 
@@ -51,7 +52,7 @@ export function Compare() {
       <div className="controls">
         <label>State{" "}
           <select value={stateAbbr} onChange={(e) => { setStateAbbr(e.target.value); setPicks([]); }}>
-            {index?.states.map((s) => <option key={s.abbr} value={s.abbr}>{s.name}</option>)}
+            {index?.states.map((s) => <option key={s.abbr} value={s.abbr}>{menuName(s)}</option>)}
             {unknownState && <option value={stateAbbr} disabled>Pick a state</option>}
           </select>
         </label>
