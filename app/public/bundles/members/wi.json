@@ -3,930 +3,930 @@
  "state": "WI",
  "as_of": "2026-11-26",
  "source": "Open States people repository (CC0 1.0), github.com/openstates/people",
- "fields": "name, chamber, district; our district id where a district bundle exists; the member's page on an official site",
+ "fields": "name, chamber, district; our district id (TIGER code; null for a seat with no single district); the member's page on an official site",
  "members": [
   {
    "name": "Joel Kitchens",
    "chamber": "house",
    "district": "1",
-   "district_id": null,
+   "district_id": "001",
    "official_page": "https://docs.legis.wisconsin.gov/2017/legislators/assembly/1572"
   },
   {
    "name": "Shae Sortwell",
    "chamber": "house",
    "district": "2",
-   "district_id": null,
+   "district_id": "002",
    "official_page": "https://docs.legis.wisconsin.gov/2019/legislators/assembly/1932"
   },
   {
    "name": "Ron Tusler",
    "chamber": "house",
    "district": "3",
-   "district_id": null,
+   "district_id": "003",
    "official_page": "https://docs.legis.wisconsin.gov/2017/legislators/assembly/1632"
   },
   {
    "name": "David Steffen",
    "chamber": "house",
    "district": "4",
-   "district_id": null,
+   "district_id": "004",
    "official_page": "https://docs.legis.wisconsin.gov/2017/legislators/assembly/1614"
   },
   {
    "name": "Joy Goeben",
    "chamber": "house",
    "district": "5",
-   "district_id": null,
+   "district_id": "005",
    "official_page": "https://docs.legis.wisconsin.gov/2023/legislators/assembly/2542"
   },
   {
    "name": "Elijah Behnke",
    "chamber": "house",
    "district": "6",
-   "district_id": null,
+   "district_id": "006",
    "official_page": "https://docs.legis.wisconsin.gov/2021/legislators/assembly/2396"
   },
   {
    "name": "Karen Kirsch",
    "chamber": "house",
    "district": "7",
-   "district_id": null,
+   "district_id": "007",
    "official_page": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2878"
   },
   {
    "name": "Sylvia Ortiz-Velez",
    "chamber": "house",
    "district": "8",
-   "district_id": null,
+   "district_id": "008",
    "official_page": "https://docs.legis.wisconsin.gov/2021/legislators/assembly/2262"
   },
   {
    "name": "Priscilla Prado",
    "chamber": "house",
    "district": "9",
-   "district_id": null,
+   "district_id": "009",
    "official_page": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2879"
   },
   {
    "name": "Darrin Madison",
    "chamber": "house",
    "district": "10",
-   "district_id": null,
+   "district_id": "010",
    "official_page": "https://docs.legis.wisconsin.gov/2023/legislators/assembly/2536"
   },
   {
    "name": "Sequanna Taylor",
    "chamber": "house",
    "district": "11",
-   "district_id": null,
+   "district_id": "011",
    "official_page": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2880"
   },
   {
    "name": "Russell Goodwin",
    "chamber": "house",
    "district": "12",
-   "district_id": null,
+   "district_id": "012",
    "official_page": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2906"
   },
   {
    "name": "Robyn Vining",
    "chamber": "house",
    "district": "13",
-   "district_id": null,
+   "district_id": "013",
    "official_page": "https://docs.legis.wisconsin.gov/2019/legislators/assembly/1945"
   },
   {
    "name": "Angelito Tenorio",
    "chamber": "house",
    "district": "14",
-   "district_id": null,
+   "district_id": "014",
    "official_page": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2881"
   },
   {
    "name": "Adam Neylon",
    "chamber": "house",
    "district": "15",
-   "district_id": null,
+   "district_id": "015",
    "official_page": "https://docs.legis.wisconsin.gov/2017/legislators/assembly/1592"
   },
   {
    "name": "Kalan Haywood",
    "chamber": "house",
    "district": "16",
-   "district_id": null,
+   "district_id": "016",
    "official_page": "https://docs.legis.wisconsin.gov/2019/legislators/assembly/1929"
   },
   {
    "name": "Supreme Moore Omokunde",
    "chamber": "house",
    "district": "17",
-   "district_id": null,
+   "district_id": "017",
    "official_page": "https://docs.legis.wisconsin.gov/2021/legislators/assembly/2265"
   },
   {
    "name": "Margaret Arney",
    "chamber": "house",
    "district": "18",
-   "district_id": null,
+   "district_id": "018",
    "official_page": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2882"
   },
   {
    "name": "Ryan Clancy",
    "chamber": "house",
    "district": "19",
-   "district_id": null,
+   "district_id": "019",
    "official_page": "https://docs.legis.wisconsin.gov/2023/legislators/assembly/2538"
   },
   {
    "name": "Christine Sinicki",
    "chamber": "house",
    "district": "20",
-   "district_id": null,
+   "district_id": "020",
    "official_page": "https://docs.legis.wisconsin.gov/2017/legislators/assembly/1610"
   },
   {
    "name": "Jessie Rodriguez",
    "chamber": "house",
    "district": "21",
-   "district_id": null,
+   "district_id": "021",
    "official_page": "https://docs.legis.wisconsin.gov/2017/legislators/assembly/1604"
   },
   {
    "name": "Paul Melotik",
    "chamber": "house",
    "district": "22",
-   "district_id": null,
+   "district_id": "022",
    "official_page": "https://docs.legis.wisconsin.gov/2023/legislators/assembly/2690"
   },
   {
    "name": "Deb Andraca",
    "chamber": "house",
    "district": "23",
-   "district_id": null,
+   "district_id": "023",
    "official_page": "https://docs.legis.wisconsin.gov/2021/legislators/assembly/2266"
   },
   {
    "name": "Dan Knodl",
    "chamber": "house",
    "district": "24",
-   "district_id": null,
+   "district_id": "024",
    "official_page": "https://docs.legis.wisconsin.gov/2017/legislators/assembly/1574"
   },
   {
    "name": "Paul Tittl",
    "chamber": "house",
    "district": "25",
-   "district_id": null,
+   "district_id": "025",
    "official_page": "https://docs.legis.wisconsin.gov/2017/legislators/assembly/1622"
   },
   {
    "name": "Joe Sheehan",
    "chamber": "house",
    "district": "26",
-   "district_id": null,
+   "district_id": "026",
    "official_page": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2883"
   },
   {
    "name": "Lindee Brill",
    "chamber": "house",
    "district": "27",
-   "district_id": null,
+   "district_id": "027",
    "official_page": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2884"
   },
   {
    "name": "Rob Kreibich",
    "chamber": "house",
    "district": "28",
-   "district_id": null,
+   "district_id": "028",
    "official_page": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2885"
   },
   {
    "name": "Treig Pronschinske",
    "chamber": "house",
    "district": "29",
-   "district_id": null,
+   "district_id": "029",
    "official_page": "https://docs.legis.wisconsin.gov/2017/legislators/assembly/1642"
   },
   {
    "name": "Shannon Zimmerman",
    "chamber": "house",
    "district": "30",
-   "district_id": null,
+   "district_id": "030",
    "official_page": "https://docs.legis.wisconsin.gov/2017/legislators/assembly/1636"
   },
   {
    "name": "Tyler August",
    "chamber": "house",
    "district": "31",
-   "district_id": null,
+   "district_id": "031",
    "official_page": "https://docs.legis.wisconsin.gov/2017/legislators/assembly/1534"
   },
   {
    "name": "Amanda Nedweski",
    "chamber": "house",
    "district": "32",
-   "district_id": null,
+   "district_id": "032",
    "official_page": "https://docs.legis.wisconsin.gov/2023/legislators/assembly/2551"
   },
   {
    "name": "Robin Vos",
    "chamber": "house",
    "district": "33",
-   "district_id": null,
+   "district_id": "033",
    "official_page": "https://docs.legis.wisconsin.gov/2017/legislators/assembly/1626"
   },
   {
    "name": "Rob Swearingen",
    "chamber": "house",
    "district": "34",
-   "district_id": null,
+   "district_id": "034",
    "official_page": "https://docs.legis.wisconsin.gov/2017/legislators/assembly/1618"
   },
   {
    "name": "Calvin Callahan",
    "chamber": "house",
    "district": "35",
-   "district_id": null,
+   "district_id": "035",
    "official_page": "https://docs.legis.wisconsin.gov/2021/legislators/assembly/2260"
   },
   {
    "name": "Jeff Mursau",
    "chamber": "house",
    "district": "36",
-   "district_id": null,
+   "district_id": "036",
    "official_page": "https://docs.legis.wisconsin.gov/2017/legislators/assembly/1589"
   },
   {
    "name": "Mark Born",
    "chamber": "house",
    "district": "37",
-   "district_id": null,
+   "district_id": "037",
    "official_page": "https://docs.legis.wisconsin.gov/2017/legislators/assembly/1541"
   },
   {
    "name": "Will Penterman",
    "chamber": "house",
    "district": "38",
-   "district_id": null,
+   "district_id": "038",
    "official_page": "https://docs.legis.wisconsin.gov/2021/legislators/assembly/2398"
   },
   {
    "name": "Alex Dallman",
    "chamber": "house",
    "district": "39",
-   "district_id": null,
+   "district_id": "039",
    "official_page": "https://docs.legis.wisconsin.gov/2021/legislators/assembly/2256"
   },
   {
    "name": "Karen DeSanto",
    "chamber": "house",
    "district": "40",
-   "district_id": null,
+   "district_id": "040",
    "official_page": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2886"
   },
   {
    "name": "Tony Kurtz",
    "chamber": "house",
    "district": "41",
-   "district_id": null,
+   "district_id": "041",
    "official_page": "https://docs.legis.wisconsin.gov/2019/legislators/assembly/1935"
   },
   {
    "name": "Maureen McCarville",
    "chamber": "house",
    "district": "42",
-   "district_id": null,
+   "district_id": "042",
    "official_page": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2887"
   },
   {
    "name": "Brienne Brown",
    "chamber": "house",
    "district": "43",
-   "district_id": null,
+   "district_id": "043",
    "official_page": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2888"
   },
   {
    "name": "Ann Roe",
    "chamber": "house",
    "district": "44",
-   "district_id": null,
+   "district_id": "044",
    "official_page": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2889"
   },
   {
    "name": "Clint Anderson",
    "chamber": "house",
    "district": "45",
-   "district_id": null,
+   "district_id": "045",
    "official_page": "https://docs.legis.wisconsin.gov/2023/legislators/assembly/2559"
   },
   {
    "name": "Joan Fitzgerald",
    "chamber": "house",
    "district": "46",
-   "district_id": null,
+   "district_id": "046",
    "official_page": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2890"
   },
   {
    "name": "Randy Udell",
    "chamber": "house",
    "district": "47",
-   "district_id": null,
+   "district_id": "047",
    "official_page": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2891"
   },
   {
    "name": "Andrew Hysell",
    "chamber": "house",
    "district": "48",
-   "district_id": null,
+   "district_id": "048",
    "official_page": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2892"
   },
   {
    "name": "Travis Tranel",
    "chamber": "house",
    "district": "49",
-   "district_id": null,
+   "district_id": "049",
    "official_page": "https://docs.legis.wisconsin.gov/2017/legislators/assembly/1623"
   },
   {
    "name": "Jenna Jacobson",
    "chamber": "house",
    "district": "50",
-   "district_id": null,
+   "district_id": "050",
    "official_page": "https://docs.legis.wisconsin.gov/2023/legislators/assembly/2545"
   },
   {
    "name": "Todd Novak",
    "chamber": "house",
    "district": "51",
-   "district_id": null,
+   "district_id": "051",
    "official_page": "https://docs.legis.wisconsin.gov/2017/legislators/assembly/1593"
   },
   {
    "name": "Lee Snodgrass",
    "chamber": "house",
    "district": "52",
-   "district_id": null,
+   "district_id": "052",
    "official_page": "https://docs.legis.wisconsin.gov/2021/legislators/assembly/2267"
   },
   {
    "name": "Dean Kaufert",
    "chamber": "house",
    "district": "53",
-   "district_id": null,
+   "district_id": "053",
    "official_page": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2852"
   },
   {
    "name": "Lori Palmeri",
    "chamber": "house",
    "district": "54",
-   "district_id": null,
+   "district_id": "054",
    "official_page": "https://docs.legis.wisconsin.gov/2023/legislators/assembly/2547"
   },
   {
    "name": "Gus Gustafson",
    "chamber": "house",
    "district": "55",
-   "district_id": null,
+   "district_id": "055",
    "official_page": "https://docs.legis.wisconsin.gov/2023/legislators/assembly/2550"
   },
   {
    "name": "Dave Murphy",
    "chamber": "house",
    "district": "56",
-   "district_id": null,
+   "district_id": "056",
    "official_page": "https://docs.legis.wisconsin.gov/2017/legislators/assembly/1588"
   },
   {
    "name": "Kevin Petersen",
    "chamber": "house",
    "district": "57",
-   "district_id": null,
+   "district_id": "057",
    "official_page": "https://docs.legis.wisconsin.gov/2017/legislators/assembly/1598"
   },
   {
    "name": "Rick Gundrum",
    "chamber": "house",
    "district": "58",
-   "district_id": null,
+   "district_id": "058",
    "official_page": "https://docs.legis.wisconsin.gov/2017/legislators/assembly/1780"
   },
   {
    "name": "Rob Brooks",
    "chamber": "house",
    "district": "59",
-   "district_id": null,
+   "district_id": "059",
    "official_page": "https://docs.legis.wisconsin.gov/2017/legislators/assembly/1545"
   },
   {
    "name": "Jerry O'Connor",
    "chamber": "house",
    "district": "60",
-   "district_id": null,
+   "district_id": "060",
    "official_page": "https://docs.legis.wisconsin.gov/2023/legislators/assembly/2549"
   },
   {
    "name": "Bob Donovan",
    "chamber": "house",
    "district": "61",
-   "district_id": null,
+   "district_id": "061",
    "official_page": "https://docs.legis.wisconsin.gov/2023/legislators/assembly/2555"
   },
   {
    "name": "Angelina Cruz",
    "chamber": "house",
    "district": "62",
-   "district_id": null,
+   "district_id": "062",
    "official_page": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2893"
   },
   {
    "name": "Bob Wittke",
    "chamber": "house",
    "district": "63",
-   "district_id": null,
+   "district_id": "063",
    "official_page": "https://docs.legis.wisconsin.gov/2019/legislators/assembly/1936"
   },
   {
    "name": "Tip McGuire",
    "chamber": "house",
    "district": "64",
-   "district_id": null,
+   "district_id": "064",
    "official_page": "https://docs.legis.wisconsin.gov/2019/legislators/assembly/2075"
   },
   {
    "name": "Ben DeSmidt",
    "chamber": "house",
    "district": "65",
-   "district_id": null,
+   "district_id": "065",
    "official_page": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2894"
   },
   {
    "name": "Greta Neubauer",
    "chamber": "house",
    "district": "66",
-   "district_id": null,
+   "district_id": "066",
    "official_page": "https://docs.legis.wisconsin.gov/2017/legislators/assembly/1782"
   },
   {
    "name": "Dave Armstrong",
    "chamber": "house",
    "district": "67",
-   "district_id": null,
+   "district_id": "067",
    "official_page": "https://docs.legis.wisconsin.gov/2021/legislators/assembly/2268"
   },
   {
    "name": "Rob Summerfield",
    "chamber": "house",
    "district": "68",
-   "district_id": null,
+   "district_id": "068",
    "official_page": "https://docs.legis.wisconsin.gov/2017/legislators/assembly/1639"
   },
   {
    "name": "Karen Hurd",
    "chamber": "house",
    "district": "69",
-   "district_id": null,
+   "district_id": "069",
    "official_page": "https://docs.legis.wisconsin.gov/2023/legislators/assembly/2552"
   },
   {
    "name": "Nancy VanderMeer",
    "chamber": "house",
    "district": "70",
-   "district_id": null,
+   "district_id": "070",
    "official_page": "https://docs.legis.wisconsin.gov/2017/legislators/assembly/1624"
   },
   {
    "name": "Vinnie Miresse",
    "chamber": "house",
    "district": "71",
-   "district_id": null,
+   "district_id": "071",
    "official_page": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2895"
   },
   {
    "name": "Scott Krug",
    "chamber": "house",
    "district": "72",
-   "district_id": null,
+   "district_id": "072",
    "official_page": "https://docs.legis.wisconsin.gov/2017/legislators/assembly/1579"
   },
   {
    "name": "Angela Stroud",
    "chamber": "house",
    "district": "73",
-   "district_id": null,
+   "district_id": "073",
    "official_page": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2896"
   },
   {
    "name": "Chanz Green",
    "chamber": "house",
    "district": "74",
-   "district_id": null,
+   "district_id": "074",
    "official_page": "https://docs.legis.wisconsin.gov/2023/legislators/assembly/2558"
   },
   {
    "name": "Duke Tucker",
    "chamber": "house",
    "district": "75",
-   "district_id": null,
+   "district_id": "075",
    "official_page": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2897"
   },
   {
    "name": "Francesca Hong",
    "chamber": "house",
    "district": "76",
-   "district_id": null,
+   "district_id": "076",
    "official_page": "https://docs.legis.wisconsin.gov/2021/legislators/assembly/2261"
   },
   {
    "name": "Renuka Mayadev",
    "chamber": "house",
    "district": "77",
-   "district_id": null,
+   "district_id": "077",
    "official_page": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2898"
   },
   {
    "name": "Shelia Stubbs",
    "chamber": "house",
    "district": "78",
-   "district_id": null,
+   "district_id": "078",
    "official_page": "https://docs.legis.wisconsin.gov/2019/legislators/assembly/1931"
   },
   {
    "name": "Lisa Subeck",
    "chamber": "house",
    "district": "79",
-   "district_id": null,
+   "district_id": "079",
    "official_page": "https://docs.legis.wisconsin.gov/2017/legislators/assembly/1617"
   },
   {
    "name": "Mike Bare",
    "chamber": "house",
    "district": "80",
-   "district_id": null,
+   "district_id": "080",
    "official_page": "https://docs.legis.wisconsin.gov/2023/legislators/assembly/2554"
   },
   {
    "name": "Alex Joers",
    "chamber": "house",
    "district": "81",
-   "district_id": null,
+   "district_id": "081",
    "official_page": "https://docs.legis.wisconsin.gov/2023/legislators/assembly/2553"
   },
   {
    "name": "Scott Allen",
    "chamber": "house",
    "district": "82",
-   "district_id": null,
+   "district_id": "082",
    "official_page": "https://docs.legis.wisconsin.gov/2017/legislators/assembly/1533"
   },
   {
    "name": "Dave Maxey",
    "chamber": "house",
    "district": "83",
-   "district_id": null,
+   "district_id": "083",
    "official_page": "https://docs.legis.wisconsin.gov/2023/legislators/assembly/2537"
   },
   {
    "name": "Chuck Wichgers",
    "chamber": "house",
    "district": "84",
-   "district_id": null,
+   "district_id": "084",
    "official_page": "https://docs.legis.wisconsin.gov/2017/legislators/assembly/1640"
   },
   {
    "name": "Pat Snyder",
    "chamber": "house",
    "district": "85",
-   "district_id": null,
+   "district_id": "085",
    "official_page": "https://docs.legis.wisconsin.gov/2017/legislators/assembly/1641"
   },
   {
    "name": "John Spiros",
    "chamber": "house",
    "district": "86",
-   "district_id": null,
+   "district_id": "086",
    "official_page": "https://docs.legis.wisconsin.gov/2017/legislators/assembly/1612"
   },
   {
    "name": "Brent Jacobson",
    "chamber": "house",
    "district": "87",
-   "district_id": null,
+   "district_id": "087",
    "official_page": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2899"
   },
   {
    "name": "Ben Franklin",
    "chamber": "house",
    "district": "88",
-   "district_id": null,
+   "district_id": "088",
    "official_page": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2900"
   },
   {
    "name": "Ryan Spaude",
    "chamber": "house",
    "district": "89",
-   "district_id": null,
+   "district_id": "089",
    "official_page": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2901"
   },
   {
    "name": "Amaad Rivera-Wagner",
    "chamber": "house",
    "district": "90",
-   "district_id": null,
+   "district_id": "090",
    "official_page": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2902"
   },
   {
    "name": "Jodi Emerson",
    "chamber": "house",
    "district": "91",
-   "district_id": null,
+   "district_id": "091",
    "official_page": "https://docs.legis.wisconsin.gov/2019/legislators/assembly/1939"
   },
   {
    "name": "Clint Moses",
    "chamber": "house",
    "district": "92",
-   "district_id": null,
+   "district_id": "092",
    "official_page": "https://docs.legis.wisconsin.gov/2021/legislators/assembly/2253"
   },
   {
    "name": "Christian Phelps",
    "chamber": "house",
    "district": "93",
-   "district_id": null,
+   "district_id": "093",
    "official_page": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2903"
   },
   {
    "name": "Steve Doyle",
    "chamber": "house",
    "district": "94",
-   "district_id": null,
+   "district_id": "094",
    "official_page": "https://docs.legis.wisconsin.gov/2017/legislators/assembly/1551"
   },
   {
    "name": "Jill Billings",
    "chamber": "house",
    "district": "95",
-   "district_id": null,
+   "district_id": "095",
    "official_page": "https://docs.legis.wisconsin.gov/2017/legislators/assembly/1540"
   },
   {
    "name": "Tara Johnson",
    "chamber": "house",
    "district": "96",
-   "district_id": null,
+   "district_id": "096",
    "official_page": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2904"
   },
   {
    "name": "Cindi Duchow",
    "chamber": "house",
    "district": "97",
-   "district_id": null,
+   "district_id": "097",
    "official_page": "https://docs.legis.wisconsin.gov/2017/legislators/assembly/1552"
   },
   {
    "name": "Jim Piwowarczyk",
    "chamber": "house",
    "district": "98",
-   "district_id": null,
+   "district_id": "098",
    "official_page": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2905"
   },
   {
    "name": "Barbara Dittrich",
    "chamber": "house",
    "district": "99",
-   "district_id": null,
+   "district_id": "099",
    "official_page": "https://docs.legis.wisconsin.gov/2019/legislators/assembly/1934"
   },
   {
    "name": "André Jacque",
    "chamber": "senate",
    "district": "1",
-   "district_id": null,
+   "district_id": "001",
    "official_page": "https://docs.legis.wisconsin.gov/2019/legislators/senate/1941"
   },
   {
    "name": "Eric Wimberger",
    "chamber": "senate",
    "district": "2",
-   "district_id": null,
+   "district_id": "002",
    "official_page": "https://docs.legis.wisconsin.gov/2021/legislators/senate/2246"
   },
   {
    "name": "Tim Carpenter",
    "chamber": "senate",
    "district": "3",
-   "district_id": null,
+   "district_id": "003",
    "official_page": "https://docs.legis.wisconsin.gov/2017/legislators/senate/1501"
   },
   {
    "name": "Dora Drake",
    "chamber": "senate",
    "district": "4",
-   "district_id": null,
+   "district_id": "004",
    "official_page": "https://docs.legis.wisconsin.gov/2021/legislators/assembly/2263"
   },
   {
    "name": "Rob Hutton",
    "chamber": "senate",
    "district": "5",
-   "district_id": null,
+   "district_id": "005",
    "official_page": "https://docs.legis.wisconsin.gov/2017/legislators/assembly/1562"
   },
   {
    "name": "LaTonya Johnson",
    "chamber": "senate",
    "district": "6",
-   "district_id": null,
+   "district_id": "006",
    "official_page": "https://docs.legis.wisconsin.gov/2017/legislators/senate/1643"
   },
   {
    "name": "Chris Larson",
    "chamber": "senate",
    "district": "7",
-   "district_id": null,
+   "district_id": "007",
    "official_page": "https://docs.legis.wisconsin.gov/2017/legislators/senate/1511"
   },
   {
    "name": "Jodi Habush Sinykin",
    "chamber": "senate",
    "district": "8",
-   "district_id": null,
+   "district_id": "008",
    "official_page": "https://docs.legis.wisconsin.gov/2025/legislators/senate/2839"
   },
   {
    "name": "Devin LeMahieu",
    "chamber": "senate",
    "district": "9",
-   "district_id": null,
+   "district_id": "009",
    "official_page": "https://devinforsenate.com/"
   },
   {
    "name": "Rob Stafsholt",
    "chamber": "senate",
    "district": "10",
-   "district_id": null,
+   "district_id": "010",
    "official_page": "https://docs.legis.wisconsin.gov/2017/legislators/assembly/1635"
   },
   {
    "name": "Steve Nass",
    "chamber": "senate",
    "district": "11",
-   "district_id": null,
+   "district_id": "011",
    "official_page": "https://docs.legis.wisconsin.gov/2017/legislators/senate/1519"
   },
   {
    "name": "Mary Felzkowski",
    "chamber": "senate",
    "district": "12",
-   "district_id": null,
+   "district_id": "012",
    "official_page": "https://docs.legis.wisconsin.gov/2017/legislators/assembly/1549"
   },
   {
    "name": "John Jagler",
    "chamber": "senate",
    "district": "13",
-   "district_id": null,
+   "district_id": "013",
    "official_page": "https://docs.legis.wisconsin.gov/2017/legislators/assembly/1564"
   },
   {
    "name": "Sarah Keyeski",
    "chamber": "senate",
    "district": "14",
-   "district_id": null,
+   "district_id": "014",
    "official_page": "https://docs.legis.wisconsin.gov/2025/legislators/senate/2840"
   },
   {
    "name": "Mark Spreitzer",
    "chamber": "senate",
    "district": "15",
-   "district_id": null,
+   "district_id": "015",
    "official_page": "https://docs.legis.wisconsin.gov/2017/legislators/assembly/1613"
   },
   {
    "name": "Melissa Ratcliff",
    "chamber": "senate",
    "district": "16",
-   "district_id": null,
+   "district_id": "016",
    "official_page": "https://docs.legis.wisconsin.gov/2023/legislators/assembly/2546"
   },
   {
    "name": "Howard Marklein",
    "chamber": "senate",
    "district": "17",
-   "district_id": null,
+   "district_id": "017",
    "official_page": "https://docs.legis.wisconsin.gov/2017/legislators/senate/1516"
   },
   {
    "name": "Kristin Dassler-Alfheim",
    "chamber": "senate",
    "district": "18",
-   "district_id": null,
+   "district_id": "018",
    "official_page": "https://docs.legis.wisconsin.gov/2025/legislators/senate/2841"
   },
   {
    "name": "Rachael Cabral-Guevara",
    "chamber": "senate",
    "district": "19",
-   "district_id": null,
+   "district_id": "019",
    "official_page": "https://docs.legis.wisconsin.gov/2021/legislators/assembly/2254"
   },
   {
    "name": "Dan Feyen",
    "chamber": "senate",
    "district": "20",
-   "district_id": null,
+   "district_id": "020",
    "official_page": "https://docs.legis.wisconsin.gov/2017/legislators/senate/1644"
   },
   {
    "name": "Van Wanggaard",
    "chamber": "senate",
    "district": "21",
-   "district_id": null,
+   "district_id": "021",
    "official_page": "https://docs.legis.wisconsin.gov/2017/legislators/senate/1531"
   },
   {
    "name": "Bob Wirch",
    "chamber": "senate",
    "district": "22",
-   "district_id": null,
+   "district_id": "022",
    "official_page": "https://docs.legis.wisconsin.gov/2017/legislators/senate/1532"
   },
   {
    "name": "Jesse James",
    "chamber": "senate",
    "district": "23",
-   "district_id": null,
+   "district_id": "023",
    "official_page": "https://docs.legis.wisconsin.gov/2019/legislators/assembly/1937"
   },
   {
    "name": "Patrick Testin",
    "chamber": "senate",
    "district": "24",
-   "district_id": null,
+   "district_id": "024",
    "official_page": "https://docs.legis.wisconsin.gov/2017/legislators/senate/1645"
   },
   {
    "name": "Romaine Quinn",
    "chamber": "senate",
    "district": "25",
-   "district_id": null,
+   "district_id": "025",
    "official_page": "https://docs.legis.wisconsin.gov/2017/legislators/assembly/1601"
   },
   {
    "name": "Kelda Roys",
    "chamber": "senate",
    "district": "26",
-   "district_id": null,
+   "district_id": "026",
    "official_page": "https://docs.legis.wisconsin.gov/2021/legislators/senate/2252"
   },
   {
    "name": "Dianne Hesselbein",
    "chamber": "senate",
    "district": "27",
-   "district_id": null,
+   "district_id": "027",
    "official_page": "https://docs.legis.wisconsin.gov/2017/legislators/assembly/1559"
   },
   {
    "name": "Julian Bradley",
    "chamber": "senate",
    "district": "28",
-   "district_id": null,
+   "district_id": "028",
    "official_page": "https://docs.legis.wisconsin.gov/2021/legislators/senate/2245"
   },
   {
    "name": "Cory Tomczyk",
    "chamber": "senate",
    "district": "29",
-   "district_id": null,
+   "district_id": "029",
    "official_page": "https://docs.legis.wisconsin.gov/2023/legislators/senate/2567"
   },
   {
    "name": "Jamie Wall",
    "chamber": "senate",
    "district": "30",
-   "district_id": null,
+   "district_id": "030",
    "official_page": "https://docs.legis.wisconsin.gov/2025/legislators/senate/2842"
   },
   {
    "name": "Jeff Smith",
    "chamber": "senate",
    "district": "31",
-   "district_id": null,
+   "district_id": "031",
    "official_page": "https://docs.legis.wisconsin.gov/2019/legislators/senate/1944"
   },
   {
    "name": "Brad Pfaff",
    "chamber": "senate",
    "district": "32",
-   "district_id": null,
+   "district_id": "032",
    "official_page": "https://docs.legis.wisconsin.gov/2021/legislators/senate/2247"
   },
   {
    "name": "Chris Kapenga",
    "chamber": "senate",
    "district": "33",
-   "district_id": null,
+   "district_id": "033",
    "official_page": "https://docs.legis.wisconsin.gov/2017/legislators/senate/1510"
   }
  ]

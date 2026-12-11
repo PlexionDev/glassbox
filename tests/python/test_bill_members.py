@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[2]
 def test_members_files_keep_allowed_fields_only():
     assert members.check() == []
     files = sorted(members.OUT.glob("*.json"))
-    assert len(files) == 49 and "mt" not in {p.stem for p in files}  # Montana waits for its blind score
+    assert len(files) == 50 and "mt" not in {p.stem for p in files} and "dc" in {p.stem for p in files}  # Montana stays sealed
     for p in files:
         t = p.read_text()
         assert not re.search(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z]{2,}", t), p  # no email
@@ -31,7 +31,7 @@ def test_bundle_states_map_to_our_district_ids():
     pa = json.loads((members.OUT / "pa.json").read_text())
     assert all(re.fullmatch(r"\d{3}", m["district_id"]) for m in pa["members"])
     ne = json.loads((members.OUT / "ne.json").read_text())
-    assert {m["chamber"] for m in ne["members"]} == {"unicameral"} and all(m["district_id"] is None for m in ne["members"])
+    assert {m["chamber"] for m in ne["members"]} == {"unicameral"} and all(re.fullmatch(r"\d{3}", m["district_id"]) for m in ne["members"])
 
 
 def test_district_mapping_rules():

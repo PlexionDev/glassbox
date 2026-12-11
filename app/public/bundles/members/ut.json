@@ -3,727 +3,727 @@
  "state": "UT",
  "as_of": "2026-11-26",
  "source": "Open States people repository (CC0 1.0), github.com/openstates/people",
- "fields": "name, chamber, district; our district id where a district bundle exists; the member's page on an official site",
+ "fields": "name, chamber, district; our district id (TIGER code; null for a seat with no single district); the member's page on an official site",
  "members": [
   {
    "name": "Tom Peterson",
    "chamber": "house",
    "district": "1",
-   "district_id": null,
+   "district_id": "001",
    "official_page": "https://house.utah.gov/rep/PETERT/"
   },
   {
    "name": "Mike Petersen",
    "chamber": "house",
    "district": "2",
-   "district_id": null,
+   "district_id": "002",
    "official_page": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1415376"
   },
   {
    "name": "Jason Thompson",
    "chamber": "house",
    "district": "3",
-   "district_id": null,
+   "district_id": "003",
    "official_page": "https://house.utleg.gov/rep/THOMJA/"
   },
   {
    "name": "Tiara Auxier",
    "chamber": "house",
    "district": "4",
-   "district_id": null,
+   "district_id": "004",
    "official_page": "https://house.utleg.gov/rep/AUXIET/"
   },
   {
    "name": "Casey Snider",
    "chamber": "house",
    "district": "5",
-   "district_id": null,
+   "district_id": "005",
    "official_page": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1414881"
   },
   {
    "name": "Rob Bishop",
    "chamber": "house",
    "district": "6",
-   "district_id": null,
+   "district_id": "006",
    "official_page": "https://house.utleg.gov/rep/BISHORW/"
   },
   {
    "name": "Ryan Wilcox",
    "chamber": "house",
    "district": "7",
-   "district_id": null,
+   "district_id": "007",
    "official_page": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1415472"
   },
   {
    "name": "Jason Kyle",
    "chamber": "house",
    "district": "8",
-   "district_id": null,
+   "district_id": "008",
    "official_page": "https://house.utah.gov/rep/KYLEJB/"
   },
   {
    "name": "Jake Sawyer",
    "chamber": "house",
    "district": "9",
-   "district_id": null,
+   "district_id": "009",
    "official_page": "https://house.utleg.gov/rep/SAWYEJ/"
   },
   {
    "name": "Jill Koford",
    "chamber": "house",
    "district": "10",
-   "district_id": null,
+   "district_id": "010",
    "official_page": "https://house.utleg.gov/rep/KOFORJ/"
   },
   {
    "name": "Katy Hall",
    "chamber": "house",
    "district": "11",
-   "district_id": null,
+   "district_id": "011",
    "official_page": "https://house.utah.gov/rep/HALLK/"
   },
   {
    "name": "Mike Schultz",
    "chamber": "house",
    "district": "12",
-   "district_id": null,
+   "district_id": "012",
    "official_page": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1412688"
   },
   {
    "name": "Karen Peterson",
    "chamber": "house",
    "district": "13",
-   "district_id": null,
+   "district_id": "013",
    "official_page": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1415760"
   },
   {
    "name": "Karianne Lisonbee",
    "chamber": "house",
    "district": "14",
-   "district_id": null,
+   "district_id": "014",
    "official_page": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1414516"
   },
   {
    "name": "Ariel Defay",
    "chamber": "house",
    "district": "15",
-   "district_id": null,
+   "district_id": "015",
    "official_page": "https://house.utah.gov/rep/DEFAYA/"
   },
   {
    "name": "Stewart Barlow",
    "chamber": "house",
    "district": "17",
-   "district_id": null,
+   "district_id": "017",
    "official_page": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1411299"
   },
   {
    "name": "Paul Cutler",
    "chamber": "house",
    "district": "18",
-   "district_id": null,
+   "district_id": "018",
    "official_page": "https://house.utah.gov/rep/CUTLEP/"
   },
   {
    "name": "Ray Ward",
    "chamber": "house",
    "district": "19",
-   "district_id": null,
+   "district_id": "019",
    "official_page": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1412633"
   },
   {
    "name": "Melissa Ballard",
    "chamber": "house",
    "district": "20",
-   "district_id": null,
+   "district_id": "020",
    "official_page": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1415006"
   },
   {
    "name": "Sandra Hollins",
    "chamber": "house",
    "district": "21",
-   "district_id": null,
+   "district_id": "021",
    "official_page": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1412641"
   },
   {
    "name": "Jen Dailey-Provost",
    "chamber": "house",
    "district": "22",
-   "district_id": null,
+   "district_id": "022",
    "official_page": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1414811"
   },
   {
    "name": "Hoang Nguyen",
    "chamber": "house",
    "district": "23",
-   "district_id": null,
+   "district_id": "023",
    "official_page": "https://house.utleg.gov/rep/NGUYEH/"
   },
   {
    "name": "Grant Miller",
    "chamber": "house",
    "district": "24",
-   "district_id": null,
+   "district_id": "024",
    "official_page": "https://house.utleg.gov/rep/MILLGR/"
   },
   {
    "name": "Angela Romero",
    "chamber": "house",
    "district": "25",
-   "district_id": null,
+   "district_id": "025",
    "official_page": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1411502"
   },
   {
    "name": "Matt MacPherson",
    "chamber": "house",
    "district": "26",
-   "district_id": null,
+   "district_id": "026",
    "official_page": "https://house.utah.gov/rep/MACPHM/"
   },
   {
    "name": "Anthony Loubet",
    "chamber": "house",
    "district": "27",
-   "district_id": null,
+   "district_id": "027",
    "official_page": "https://house.utah.gov/rep/LOUBEA/"
   },
   {
    "name": "Nicholeen Peck",
    "chamber": "house",
    "district": "28",
-   "district_id": null,
+   "district_id": "028",
    "official_page": "https://house.utleg.gov/rep/PECKNI/"
   },
   {
    "name": "Bridger Bolinder",
    "chamber": "house",
    "district": "29",
-   "district_id": null,
+   "district_id": "029",
    "official_page": "https://house.utah.gov/rep/BOLINB/"
   },
   {
    "name": "Jake Fitisemanu",
    "chamber": "house",
    "district": "30",
-   "district_id": null,
+   "district_id": "030",
    "official_page": "https://house.utleg.gov/rep/FITISJ/"
   },
   {
    "name": "Verona Mauga",
    "chamber": "house",
    "district": "31",
-   "district_id": null,
+   "district_id": "031",
    "official_page": "https://house.utleg.gov/rep/MAUGAV/"
   },
   {
    "name": "Sahara Hayes",
    "chamber": "house",
    "district": "32",
-   "district_id": null,
+   "district_id": "032",
    "official_page": "https://house.utah.gov/rep/HAYESS/"
   },
   {
    "name": "Doug Owens",
    "chamber": "house",
    "district": "33",
-   "district_id": null,
+   "district_id": "033",
    "official_page": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1415426"
   },
   {
    "name": "Carol Moss",
    "chamber": "house",
    "district": "34",
-   "district_id": null,
+   "district_id": "034",
    "official_page": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1248"
   },
   {
    "name": "Rosalba Dominguez",
    "chamber": "house",
    "district": "35",
-   "district_id": null,
+   "district_id": "035",
    "official_page": "https://house.utleg.gov/rep/DOMINR/"
   },
   {
    "name": "Jim Dunnigan",
    "chamber": "house",
    "district": "36",
-   "district_id": null,
+   "district_id": "036",
    "official_page": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1389"
   },
   {
    "name": "Ashlee Matthews",
    "chamber": "house",
    "district": "37",
-   "district_id": null,
+   "district_id": "037",
    "official_page": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1415432"
   },
   {
    "name": "Cheryl Acton",
    "chamber": "house",
    "district": "38",
-   "district_id": null,
+   "district_id": "038",
    "official_page": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1414828"
   },
   {
    "name": "Ken Ivory",
    "chamber": "house",
    "district": "39",
-   "district_id": null,
+   "district_id": "039",
    "official_page": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1409302"
   },
   {
    "name": "Andrew Stoddard",
    "chamber": "house",
    "district": "40",
-   "district_id": null,
+   "district_id": "040",
    "official_page": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1415014"
   },
   {
    "name": "John Arthur",
    "chamber": "house",
    "district": "41",
-   "district_id": null,
+   "district_id": "041",
    "official_page": "https://house.utleg.gov/rep/ARTHUJ/"
   },
   {
    "name": "Clint Okerlund",
    "chamber": "house",
    "district": "42",
-   "district_id": null,
+   "district_id": "042",
    "official_page": "https://house.utleg.gov/rep/OKERLC/"
   },
   {
    "name": "Steve Eliason",
    "chamber": "house",
    "district": "43",
-   "district_id": null,
+   "district_id": "043",
    "official_page": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1409528"
   },
   {
    "name": "Jordan Teuscher",
    "chamber": "house",
    "district": "44",
-   "district_id": null,
+   "district_id": "044",
    "official_page": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1415423"
   },
   {
    "name": "Tracy Miller",
    "chamber": "house",
    "district": "45",
-   "district_id": null,
+   "district_id": "045",
    "official_page": "https://house.utleg.gov/rep/MILLET/"
   },
   {
    "name": "Cal Roberts",
    "chamber": "house",
    "district": "46",
-   "district_id": null,
+   "district_id": "046",
    "official_page": "https://house.utleg.gov/rep/ROBERC/"
   },
   {
    "name": "Mark Strong",
    "chamber": "house",
    "district": "47",
-   "district_id": null,
+   "district_id": "047",
    "official_page": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1415024"
   },
   {
    "name": "Doug Fiefia",
    "chamber": "house",
    "district": "48",
-   "district_id": null,
+   "district_id": "048",
    "official_page": "https://house.utleg.gov/rep/FIEFID/"
   },
   {
    "name": "Candice Pierucci",
    "chamber": "house",
    "district": "49",
-   "district_id": null,
+   "district_id": "049",
    "official_page": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1415318"
   },
   {
    "name": "Stephanie Gricius",
    "chamber": "house",
    "district": "50",
-   "district_id": null,
+   "district_id": "050",
    "official_page": "https://house.utah.gov/rep/GRICIS/"
   },
   {
    "name": "Leah Hansen",
    "chamber": "house",
    "district": "51",
-   "district_id": null,
+   "district_id": "051",
    "official_page": "https://house.utleg.gov/rep/LHANSEN/"
   },
   {
    "name": "Cory Maloy",
    "chamber": "house",
    "district": "52",
-   "district_id": null,
+   "district_id": "052",
    "official_page": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1414486"
   },
   {
    "name": "Kay Christofferson",
    "chamber": "house",
    "district": "53",
-   "district_id": null,
+   "district_id": "053",
    "official_page": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1411621"
   },
   {
    "name": "Kristen Chevrier",
    "chamber": "house",
    "district": "54",
-   "district_id": null,
+   "district_id": "054",
    "official_page": "https://house.utleg.gov/rep/CHEVRK/"
   },
   {
    "name": "Jon Hawkins",
    "chamber": "house",
    "district": "55",
-   "district_id": null,
+   "district_id": "055",
    "official_page": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1414969"
   },
   {
    "name": "Val Peterson",
    "chamber": "house",
    "district": "56",
-   "district_id": null,
+   "district_id": "056",
    "official_page": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1409531"
   },
   {
    "name": "Nelson Abbott",
    "chamber": "house",
    "district": "57",
-   "district_id": null,
+   "district_id": "057",
    "official_page": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1415393"
   },
   {
    "name": "Dave Shallenberger",
    "chamber": "house",
    "district": "58",
-   "district_id": null,
+   "district_id": "058",
    "official_page": "https://house.utleg.gov/rep/SHALLD/"
   },
   {
    "name": "Mike Kohler",
    "chamber": "house",
    "district": "59",
-   "district_id": null,
+   "district_id": "059",
    "official_page": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1415490"
   },
   {
    "name": "Grant Pace",
    "chamber": "house",
    "district": "60",
-   "district_id": null,
+   "district_id": "060",
    "official_page": "https://house.utleg.gov/rep/PACEG/"
   },
   {
    "name": "Lisa Shepherd",
    "chamber": "house",
    "district": "61",
-   "district_id": null,
+   "district_id": "061",
    "official_page": "https://house.utleg.gov/rep/SHEPHL/"
   },
   {
    "name": "Norm Thurston",
    "chamber": "house",
    "district": "62",
-   "district_id": null,
+   "district_id": "062",
    "official_page": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1412615"
   },
   {
    "name": "Stephen Whyte",
    "chamber": "house",
    "district": "63",
-   "district_id": null,
+   "district_id": "063",
    "official_page": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1415754"
   },
   {
    "name": "Jackie Larson",
    "chamber": "house",
    "district": "64",
-   "district_id": null,
+   "district_id": "064",
    "official_page": "https://house.utleg.gov/rep/LARSOJ/"
   },
   {
    "name": "Doug Welton",
    "chamber": "house",
    "district": "65",
-   "district_id": null,
+   "district_id": "065",
    "official_page": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1415458"
   },
   {
    "name": "Troy Shelley",
    "chamber": "house",
    "district": "66",
-   "district_id": null,
+   "district_id": "066",
    "official_page": "https://house.utleg.gov/rep/SHELLT/"
   },
   {
    "name": "Christine Watkins",
    "chamber": "house",
    "district": "67",
-   "district_id": null,
+   "district_id": "067",
    "official_page": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/2078"
   },
   {
    "name": "Scott Chew",
    "chamber": "house",
    "district": "68",
-   "district_id": null,
+   "district_id": "068",
    "official_page": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1412742"
   },
   {
    "name": "Logan Monson",
    "chamber": "house",
    "district": "69",
-   "district_id": null,
+   "district_id": "069",
    "official_page": "https://house.utleg.gov/rep/MONSOL/"
   },
   {
    "name": "Carl Albrecht",
    "chamber": "house",
    "district": "70",
-   "district_id": null,
+   "district_id": "070",
    "official_page": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1414402"
   },
   {
    "name": "Rex Shipp",
    "chamber": "house",
    "district": "71",
-   "district_id": null,
+   "district_id": "071",
    "official_page": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1414994"
   },
   {
    "name": "Joseph Elison",
    "chamber": "house",
    "district": "72",
-   "district_id": null,
+   "district_id": "072",
    "official_page": "https://house.utah.gov/rep/ELISOJ/"
   },
   {
    "name": "Colin Jack",
    "chamber": "house",
    "district": "73",
-   "district_id": null,
+   "district_id": "073",
    "official_page": "https://house.utah.gov/rep/JACKC/"
   },
   {
    "name": "Neil Walter",
    "chamber": "house",
    "district": "74",
-   "district_id": null,
+   "district_id": "074",
    "official_page": "https://house.utah.gov/rep/WALTER/"
   },
   {
    "name": "Walt Brooks",
    "chamber": "house",
    "district": "75",
-   "district_id": null,
+   "district_id": "075",
    "official_page": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1414382"
   },
   {
    "name": "Scott Sandall",
    "chamber": "senate",
    "district": "1",
-   "district_id": null,
+   "district_id": "001",
    "official_page": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1412644"
   },
   {
    "name": "Chris Wilson",
    "chamber": "senate",
    "district": "2",
-   "district_id": null,
+   "district_id": "002",
    "official_page": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1415396"
   },
   {
    "name": "John Johnson",
    "chamber": "senate",
    "district": "3",
-   "district_id": null,
+   "district_id": "003",
    "official_page": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1415473"
   },
   {
    "name": "Cal Musselman",
    "chamber": "senate",
    "district": "4",
-   "district_id": null,
+   "district_id": "004",
    "official_page": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1415056"
   },
   {
    "name": "Ann Millner",
    "chamber": "senate",
    "district": "5",
-   "district_id": null,
+   "district_id": "005",
    "official_page": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1412594"
   },
   {
    "name": "Jerry Stevenson",
    "chamber": "senate",
    "district": "6",
-   "district_id": null,
+   "district_id": "006",
    "official_page": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1409402"
   },
   {
    "name": "Stuart Adams",
    "chamber": "senate",
    "district": "7",
-   "district_id": null,
+   "district_id": "007",
    "official_page": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1408736"
   },
   {
    "name": "Todd Weiler",
    "chamber": "senate",
    "district": "8",
-   "district_id": null,
+   "district_id": "008",
    "official_page": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1411361"
   },
   {
    "name": "Jen Plumb",
    "chamber": "senate",
    "district": "9",
-   "district_id": null,
+   "district_id": "009",
    "official_page": "https://le.utah.gov/asp/billsintro/SenResults.asp?Listbox2=PLUMBJ"
   },
   {
    "name": "Luz Escamilla",
    "chamber": "senate",
    "district": "10",
-   "district_id": null,
+   "district_id": "010",
    "official_page": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1875"
   },
   {
    "name": "Emily Buss",
    "chamber": "senate",
    "district": "11",
-   "district_id": null,
+   "district_id": "011",
    "official_page": "https://senate.utah.gov/sen/BUSSEM/"
   },
   {
    "name": "Karen Kwan",
    "chamber": "senate",
    "district": "12",
-   "district_id": null,
+   "district_id": "012",
    "official_page": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1412727"
   },
   {
    "name": "Nate Blouin",
    "chamber": "senate",
    "district": "13",
-   "district_id": null,
+   "district_id": "013",
    "official_page": "https://le.utah.gov/asp/billsintro/SenResults.asp?Listbox2=BLOUIN"
   },
   {
    "name": "Stephanie Pitcher",
    "chamber": "senate",
    "district": "14",
-   "district_id": null,
+   "district_id": "014",
    "official_page": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1414982"
   },
   {
    "name": "Kathleen Riebe",
    "chamber": "senate",
    "district": "15",
-   "district_id": null,
+   "district_id": "015",
    "official_page": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1414459"
   },
   {
    "name": "Wayne Harper",
    "chamber": "senate",
    "district": "16",
-   "district_id": null,
+   "district_id": "016",
    "official_page": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1070"
   },
   {
    "name": "Lincoln Fillmore",
    "chamber": "senate",
    "district": "17",
-   "district_id": null,
+   "district_id": "017",
    "official_page": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1413349"
   },
   {
    "name": "Dan McCay",
    "chamber": "senate",
    "district": "18",
-   "district_id": null,
+   "district_id": "018",
    "official_page": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1411368"
   },
   {
    "name": "Kirk Cullimore",
    "chamber": "senate",
    "district": "19",
-   "district_id": null,
+   "district_id": "019",
    "official_page": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1415051"
   },
   {
    "name": "Ron Winterton",
    "chamber": "senate",
    "district": "20",
-   "district_id": null,
+   "district_id": "020",
    "official_page": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1414932"
   },
   {
    "name": "Brady Brammer",
    "chamber": "senate",
    "district": "21",
-   "district_id": null,
+   "district_id": "021",
    "official_page": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1415048"
   },
   {
    "name": "Heidi Balderree",
    "chamber": "senate",
    "district": "22",
-   "district_id": null,
+   "district_id": "022",
    "official_page": "https://le.utah.gov/asp/billsintro/SenResults.asp?Listbox2=BALDEH"
   },
   {
    "name": "Keith Grover",
    "chamber": "senate",
    "district": "23",
-   "district_id": null,
+   "district_id": "023",
    "official_page": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1913"
   },
   {
    "name": "Keven Stratton",
    "chamber": "senate",
    "district": "24",
-   "district_id": null,
+   "district_id": "024",
    "official_page": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1413031"
   },
   {
    "name": "Mike McKell",
    "chamber": "senate",
    "district": "25",
-   "district_id": null,
+   "district_id": "025",
    "official_page": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1411332"
   },
   {
    "name": "David Hinkins",
    "chamber": "senate",
    "district": "26",
-   "district_id": null,
+   "district_id": "026",
    "official_page": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/2095"
   },
   {
    "name": "Derrin Owens",
    "chamber": "senate",
    "district": "27",
-   "district_id": null,
+   "district_id": "027",
    "official_page": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1414375"
   },
   {
    "name": "Evan Vickers",
    "chamber": "senate",
    "district": "28",
-   "district_id": null,
+   "district_id": "028",
    "official_page": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/2085"
   },
   {
    "name": "Don Ipson",
    "chamber": "senate",
    "district": "29",
-   "district_id": null,
+   "district_id": "029",
    "official_page": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/2052"
   }
  ]

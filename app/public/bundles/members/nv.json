@@ -3,447 +3,447 @@
  "state": "NV",
  "as_of": "2026-11-26",
  "source": "Open States people repository (CC0 1.0), github.com/openstates/people",
- "fields": "name, chamber, district; our district id where a district bundle exists; the member's page on an official site",
+ "fields": "name, chamber, district; our district id (TIGER code; null for a seat with no single district); the member's page on an official site",
  "members": [
   {
    "name": "Alexis Esparza",
    "chamber": "house",
    "district": "1",
-   "district_id": null,
+   "district_id": "001",
    "official_page": "https://www.leg.state.nv.us/App/Legislator/A/Assembly/Current/1"
   },
   {
    "name": "Kamilah Bywaters",
    "chamber": "house",
    "district": "2",
-   "district_id": null,
+   "district_id": "002",
    "official_page": "https://www.leg.state.nv.us/App/Legislator/A/Assembly/Current/2"
   },
   {
    "name": "Selena Torres-Fossett",
    "chamber": "house",
    "district": "3",
-   "district_id": null,
+   "district_id": "003",
    "official_page": "https://www.leg.state.nv.us/App/Legislator/A/api/81st2021/Legislator?id=359"
   },
   {
    "name": "Eileen Eady",
    "chamber": "house",
    "district": "4",
-   "district_id": null,
+   "district_id": "004",
    "official_page": "https://www.leg.state.nv.us/App/Legislator/A/Assembly/Current/4"
   },
   {
    "name": "Brittney Miller",
    "chamber": "house",
    "district": "5",
-   "district_id": null,
+   "district_id": "005",
    "official_page": "https://www.leg.state.nv.us/App/Legislator/A/api/81st2021/Legislator?id=304"
   },
   {
    "name": "Jovan Jackson",
    "chamber": "house",
    "district": "6",
-   "district_id": null,
+   "district_id": "006",
    "official_page": "https://www.leg.state.nv.us/App/Legislator/A/Assembly/Current/6"
   },
   {
    "name": "C.H. Miller",
    "chamber": "house",
    "district": "7",
-   "district_id": null,
+   "district_id": "007",
    "official_page": "https://www.leg.state.nv.us/App/Legislator/A/Assembly/Current/7"
   },
   {
    "name": "Duy Nguyen",
    "chamber": "house",
    "district": "8",
-   "district_id": null,
+   "district_id": "008",
    "official_page": "https://www.leg.state.nv.us/App/Legislator/A/Assembly/Current/8"
   },
   {
    "name": "Ryan Hampton",
    "chamber": "house",
    "district": "9",
-   "district_id": null,
+   "district_id": "009",
    "official_page": "https://www.leg.state.nv.us/App/Legislator/A/Assembly/Current/9"
   },
   {
    "name": "Venise Karris",
    "chamber": "house",
    "district": "10",
-   "district_id": null,
+   "district_id": "010",
    "official_page": "https://www.leg.state.nv.us/App/Legislator/A/Assembly/Current/10"
   },
   {
    "name": "Cinthia Moore",
    "chamber": "house",
    "district": "11",
-   "district_id": null,
+   "district_id": "011",
    "official_page": "https://www.leg.state.nv.us/App/Legislator/A/Assembly/Current/11"
   },
   {
    "name": "Max Carter",
    "chamber": "house",
    "district": "12",
-   "district_id": null,
+   "district_id": "012",
    "official_page": "https://www.leg.state.nv.us/App/Legislator/A/Assembly/Current/12"
   },
   {
    "name": "Dan Andrews",
    "chamber": "house",
    "district": "13",
-   "district_id": null,
+   "district_id": "013",
    "official_page": "https://www.leg.state.nv.us/App/Legislator/A/Assembly/Current/13"
   },
   {
    "name": "Erica Mosca",
    "chamber": "house",
    "district": "14",
-   "district_id": null,
+   "district_id": "014",
    "official_page": "https://www.leg.state.nv.us/App/Legislator/A/Assembly/Current/14"
   },
   {
    "name": "Miguel Dávila",
    "chamber": "house",
    "district": "15",
-   "district_id": null,
+   "district_id": "015",
    "official_page": "https://www.leg.state.nv.us/App/Legislator/A/Assembly/Current/15"
   },
   {
    "name": "Cecelia González",
    "chamber": "house",
    "district": "16",
-   "district_id": null,
+   "district_id": "016",
    "official_page": "https://www.leg.state.nv.us/App/Legislator/A/api/81st2021/Legislator?id=378"
   },
   {
    "name": "Linda Hunt",
    "chamber": "house",
    "district": "17",
-   "district_id": null,
+   "district_id": "017",
    "official_page": "https://www.leg.state.nv.us/App/Legislator/A/Assembly/Current/17"
   },
   {
    "name": "Venicia Considine",
    "chamber": "house",
    "district": "18",
-   "district_id": null,
+   "district_id": "018",
    "official_page": "https://www.leg.state.nv.us/App/Legislator/A/api/81st2021/Legislator?id=380"
   },
   {
    "name": "Jason Patchett",
    "chamber": "house",
    "district": "19",
-   "district_id": null,
+   "district_id": "019",
    "official_page": "https://www.leg.state.nv.us/App/Legislator/A/Assembly/Current/19"
   },
   {
    "name": "David Orentlicher",
    "chamber": "house",
    "district": "20",
-   "district_id": null,
+   "district_id": "020",
    "official_page": "https://www.leg.state.nv.us/App/Legislator/A/api/81st2021/Legislator?id=377"
   },
   {
    "name": "Elaine Marzola",
    "chamber": "house",
    "district": "21",
-   "district_id": null,
+   "district_id": "021",
    "official_page": "https://www.leg.state.nv.us/App/Legislator/A/api/81st2021/Legislator?id=376"
   },
   {
    "name": "Shenea Booth",
    "chamber": "house",
    "district": "22",
-   "district_id": null,
+   "district_id": "022",
    "official_page": "https://www.leg.state.nv.us/App/Legislator/A/Assembly/Current/22"
   },
   {
    "name": "Denise Fanning",
    "chamber": "house",
    "district": "23",
-   "district_id": null,
+   "district_id": "023",
    "official_page": "https://www.leg.state.nv.us/App/Legislator/A/Assembly/Current/23"
   },
   {
    "name": "Erica Roth",
    "chamber": "house",
    "district": "24",
-   "district_id": null,
+   "district_id": "024",
    "official_page": "https://www.leg.state.nv.us/App/Legislator/A/Assembly/Current/24"
   },
   {
    "name": "Selena La Rue Hatch",
    "chamber": "house",
    "district": "25",
-   "district_id": null,
+   "district_id": "025",
    "official_page": "https://www.leg.state.nv.us/App/Legislator/A/Assembly/Current/25"
   },
   {
    "name": "Rich DeLong",
    "chamber": "house",
    "district": "26",
-   "district_id": null,
+   "district_id": "026",
    "official_page": "https://www.leg.state.nv.us/App/Legislator/A/Assembly/Current/26"
   },
   {
    "name": "Heather Goulding",
    "chamber": "house",
    "district": "27",
-   "district_id": null,
+   "district_id": "027",
    "official_page": "https://www.leg.state.nv.us/App/Legislator/A/Assembly/Current/27"
   },
   {
    "name": "Reuben D'Silva",
    "chamber": "house",
    "district": "28",
-   "district_id": null,
+   "district_id": "028",
    "official_page": "https://www.leg.state.nv.us/App/Legislator/A/Assembly/Current/28"
   },
   {
    "name": "Alex Pereszlenyi",
    "chamber": "house",
    "district": "29",
-   "district_id": null,
+   "district_id": "029",
    "official_page": "https://www.leg.state.nv.us/App/Legislator/A/Assembly/Current/29"
   },
   {
    "name": "Natha Anderson",
    "chamber": "house",
    "district": "30",
-   "district_id": null,
+   "district_id": "030",
    "official_page": "https://www.leg.state.nv.us/App/Legislator/A/api/81st2021/Legislator?id=375"
   },
   {
    "name": "Jill Dickman",
    "chamber": "house",
    "district": "31",
-   "district_id": null,
+   "district_id": "031",
    "official_page": "https://www.leg.state.nv.us/App/Legislator/A/api/81st2021/Legislator?id=277"
   },
   {
    "name": "Alexis Hansen",
    "chamber": "house",
    "district": "32",
-   "district_id": null,
+   "district_id": "032",
    "official_page": "https://www.leg.state.nv.us/App/Legislator/A/api/81st2021/Legislator?id=366"
   },
   {
    "name": "Bert Gurr",
    "chamber": "house",
    "district": "33",
-   "district_id": null,
+   "district_id": "033",
    "official_page": "https://www.leg.state.nv.us/App/Legislator/A/Assembly/Current/33"
   },
   {
    "name": "Hanadi Nadeem",
    "chamber": "house",
    "district": "34",
-   "district_id": null,
+   "district_id": "034",
    "official_page": "https://www.leg.state.nv.us/App/Legislator/A/Assembly/Current/34"
   },
   {
    "name": "Joe Spica",
    "chamber": "house",
    "district": "35",
-   "district_id": null,
+   "district_id": "035",
    "official_page": "https://www.leg.state.nv.us/App/Legislator/A/Assembly/Current/35"
   },
   {
    "name": "Greg Hafen",
    "chamber": "house",
    "district": "36",
-   "district_id": null,
+   "district_id": "036",
    "official_page": "https://www.leg.state.nv.us/App/Legislator/A/api/81st2021/Legislator?id=371"
   },
   {
    "name": "Shea Backus",
    "chamber": "house",
    "district": "37",
-   "district_id": null,
+   "district_id": "037",
    "official_page": "https://www.leg.state.nv.us/App/Legislator/A/Assembly/Current/37"
   },
   {
    "name": "Gregory Koenig",
    "chamber": "house",
    "district": "38",
-   "district_id": null,
+   "district_id": "038",
    "official_page": "https://www.leg.state.nv.us/App/Legislator/A/Assembly/Current/38"
   },
   {
    "name": "Blayne Osborn",
    "chamber": "house",
    "district": "39",
-   "district_id": null,
+   "district_id": "039",
    "official_page": "https://www.leg.state.nv.us/App/Legislator/A/Assembly/36th2025Special/39"
   },
   {
    "name": "Julie Butler",
    "chamber": "house",
    "district": "40",
-   "district_id": null,
+   "district_id": "040",
    "official_page": "https://www.leg.state.nv.us/App/Legislator/A/Assembly/Current/40"
   },
   {
    "name": "Vinny Spotleson",
    "chamber": "house",
    "district": "41",
-   "district_id": null,
+   "district_id": "041",
    "official_page": "https://www.leg.state.nv.us/App/Legislator/A/Assembly/Current/41"
   },
   {
    "name": "Tracy Brown-May",
    "chamber": "house",
    "district": "42",
-   "district_id": null,
+   "district_id": "042",
    "official_page": "https://www.leg.state.nv.us/App/Legislator/A/Assembly/Current/42"
   },
   {
    "name": "Shelly Crawford",
    "chamber": "senate",
    "district": "1",
-   "district_id": null,
+   "district_id": "001",
    "official_page": "https://www.leg.state.nv.us/App/Legislator/A/Senate/Current/1"
   },
   {
    "name": "Edgar Flores",
    "chamber": "senate",
    "district": "2",
-   "district_id": null,
+   "district_id": "002",
    "official_page": "https://www.leg.state.nv.us/App/Legislator/A/api/81st2021/Legislator?id=273"
   },
   {
    "name": "Rochelle Nguyen",
    "chamber": "senate",
    "district": "3",
-   "district_id": null,
+   "district_id": "003",
    "official_page": "https://www.leg.state.nv.us/App/Legislator/A/api/81st2021/Legislator?id=372"
   },
   {
    "name": "Dina Neal",
    "chamber": "senate",
    "district": "4",
-   "district_id": null,
+   "district_id": "004",
    "official_page": "https://www.leg.state.nv.us/App/Legislator/A/api/81st2021/Legislator?id=129"
   },
   {
    "name": "Carrie Buck",
    "chamber": "senate",
    "district": "5",
-   "district_id": null,
+   "district_id": "005",
    "official_page": "https://www.leg.state.nv.us/App/Legislator/A/api/81st2021/Legislator?id=387"
   },
   {
    "name": "Nicole Cannizzaro",
    "chamber": "senate",
    "district": "6",
-   "district_id": null,
+   "district_id": "006",
    "official_page": "https://www.leg.state.nv.us/App/Legislator/A/api/81st2021/Legislator?id=347"
   },
   {
    "name": "Roberta Lange",
    "chamber": "senate",
    "district": "7",
-   "district_id": null,
+   "district_id": "007",
    "official_page": "https://www.leg.state.nv.us/App/Legislator/A/api/81st2021/Legislator?id=383"
   },
   {
    "name": "Marilyn Dondero Loop",
    "chamber": "senate",
    "district": "8",
-   "district_id": null,
+   "district_id": "008",
    "official_page": "https://www.leg.state.nv.us/App/Legislator/A/api/81st2021/Legislator?id=92"
   },
   {
    "name": "Melanie Scheible",
    "chamber": "senate",
    "district": "9",
-   "district_id": null,
+   "district_id": "009",
    "official_page": "https://www.leg.state.nv.us/App/Legislator/A/api/81st2021/Legislator?id=358"
   },
   {
    "name": "Fabian Doñate",
    "chamber": "senate",
    "district": "10",
-   "district_id": null,
+   "district_id": "010",
    "official_page": "https://www.leg.state.nv.us/App/Legislator/A/Senate/Current/10"
   },
   {
    "name": "Lori Rogich",
    "chamber": "senate",
    "district": "11",
-   "district_id": null,
+   "district_id": "011",
    "official_page": "https://www.leg.state.nv.us/App/Legislator/A/Senate/Current/11"
   },
   {
    "name": "Julie Pazina",
    "chamber": "senate",
    "district": "12",
-   "district_id": null,
+   "district_id": "012",
    "official_page": "https://www.leg.state.nv.us/App/Legislator/A/Senate/Current/12"
   },
   {
    "name": "Skip Daly",
    "chamber": "senate",
    "district": "13",
-   "district_id": null,
+   "district_id": "013",
    "official_page": "https://www.leg.state.nv.us/App/Legislator/A/Senate/Current/13"
   },
   {
    "name": "Ira Hansen",
    "chamber": "senate",
    "district": "14",
-   "district_id": null,
+   "district_id": "014",
    "official_page": "https://www.leg.state.nv.us/App/Legislator/A/api/81st2021/Legislator?id=157"
   },
   {
    "name": "Angie Taylor",
    "chamber": "senate",
    "district": "15",
-   "district_id": null,
+   "district_id": "015",
    "official_page": "https://www.leg.state.nv.us/App/Legislator/A/Assembly/Current/27"
   },
   {
    "name": "Lisa Krasner",
    "chamber": "senate",
    "district": "16",
-   "district_id": null,
+   "district_id": "016",
    "official_page": "https://www.leg.state.nv.us/App/Legislator/A/api/81st2021/Legislator?id=327"
   },
   {
    "name": "Robin Titus",
    "chamber": "senate",
    "district": "17",
-   "district_id": null,
+   "district_id": "017",
    "official_page": "https://www.leg.state.nv.us/App/Legislator/A/api/81st2021/Legislator?id=281"
   },
   {
    "name": "John Steinbeck",
    "chamber": "senate",
    "district": "18",
-   "district_id": null,
+   "district_id": "018",
    "official_page": "https://www.leg.state.nv.us/App/Legislator/A/Senate/Current/18"
   },
   {
    "name": "John Ellison",
    "chamber": "senate",
    "district": "19",
-   "district_id": null,
+   "district_id": "019",
    "official_page": "https://www.leg.state.nv.us/App/Legislator/A/api/81st2021/Legislator?id=159"
   },
   {
    "name": "Danielle Gallant",
    "chamber": "senate",
    "district": "20",
-   "district_id": null,
+   "district_id": "020",
    "official_page": "https://www.leg.state.nv.us/App/Legislator/A/Assembly/Current/23"
   },
   {
    "name": "James Ohrenschall",
    "chamber": "senate",
    "district": "21",
-   "district_id": null,
+   "district_id": "021",
    "official_page": "https://www.leg.state.nv.us/App/Legislator/A/api/81st2021/Legislator?id=67"
   }
  ]

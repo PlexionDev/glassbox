@@ -19,6 +19,8 @@ Method: Simplification keeps shared borders identical in neighbouring districts,
         node (islands, enclosed districts) are fixed at their lowest and highest vertex. Coordinates are
         rounded to 4 decimals (about 10 m). Display only: not for legal boundary use.
 Usage:  uv run python -m districts.app_shapes --state PA [--tolerance 0.0005] [--data-dir data] [--out-dir DIR]
+        uv run python -m districts.app_shapes --all [--budget 400000]   (every covered state and DC, Montana sealed;
+        each state at the smallest tolerance whose shapes.json fits the budget; D-4xx districts states lane)
 Refuses a state listed in validation/no_inspection.json (D-157). PA and NH have district bundles today; only
 PA is configured (app/bundles.config.json).
 Source: U.S. Census Bureau TIGER/Line 2026 SLDU/SLDL and the 2026 SLD block equivalency files (public domain).
@@ -38,6 +40,16 @@ ROOT = Path(__file__).resolve().parent.parent
 NO_INSPECTION = ROOT / "validation/no_inspection.json"
 CHAMBER = {"sldl": "house", "sldu": "senate"}
 DECIMALS = 4
+# Montana keeps its reserve seal (D-284): no app shapes are built for it here (districts states lane).
+SEALED = {"MT", "30"}
+# Display name of each chamber (districts.json "chamber_label"). Nebraska has one chamber, coded as SLDU; DC has no
+# legislature: TIGER codes its 8 Council wards as SLDU, so DC shows wards (and statewide figures), never a House.
+LOWER_LABEL = {"CA": "Assembly", "NV": "Assembly", "NY": "Assembly", "WI": "Assembly", "NJ": "General Assembly",
+               "MD": "House of Delegates", "VA": "House of Delegates", "WV": "House of Delegates"}
+UPPER_LABEL = {"NE": "Legislature (one chamber)", "DC": "Council ward"}
+# Size budget for --all: the smallest tolerance (degrees) whose shapes.json fits the budget and keeps every district.
+TOLERANCES = (0.0005, 0.001, 0.002, 0.004, 0.006)
+BUDGET_BYTES = 400_000
 
 Pt = tuple[float, float]
 
@@ -168,14 +180,14 @@ def masked_states() -> set[str]:
 
 def build(abbr: str, data_dir: Path, out_dir: Path, tol: float) -> dict:
     abbr = abbr.upper()
-    if abbr in masked_states():
+    if abbr in SEALED or abbr in masked_states():
         raise SystemExit(f"{abbr} is a no-inspection state (D-157, validation/no_inspection.json): refused")
     src = data_dir / "processed" / "districts"
     d = pl.read_parquet(src / "sld_districts.parquet").filter((pl.col("usps") == abbr) & ~pl.col("is_unassigned"))
     if d.is_empty():
         raise SystemExit(f"{abbr}: no districts in {src} (run: make districts, or uv run python -m districts.build --states {abbr})")
     fips = d["state_fips"][0]
-    if fips in masked_states():
+    if fips in SEALED or fips in masked_states():
         raise SystemExit(f"state {abbr} is a no-inspection state (D-157): refused")
     out_dir.mkdir(parents=True, exist_ok=True)
     features, rows, stats = [], [], {}
@@ -192,7 +204,9 @@ def build(abbr: str, data_dir: Path, out_dir: Path, tol: float) -> dict:
                 raise SystemExit(f"{abbr} {app_ch} {r['district']}: no polygon left after simplification (lower --tolerance)")
             features.append({"type": "Feature", "properties": {"district": r["district"], "chamber": app_ch, "name": r["name"]},
                              "geometry": {"type": "MultiPolygon", "coordinates": [[[list(p) for p in ring] for ring in poly] for poly in polys]}})
-            rows.append({"district": r["district"], "chamber": app_ch, "name": r["name"], "seats": r["seats"], "population": r["pop_2020"]})
+            label = LOWER_LABEL.get(abbr, "House") if app_ch == "house" else UPPER_LABEL.get(abbr, "Senate")
+            rows.append({"district": r["district"], "chamber": app_ch, "chamber_label": label, "name": r["name"], "seats": r["seats"],
+                         "population": r["pop_2020"]})
     shapes = {"type": "FeatureCollection", "features": features}
     (out_dir / "shapes.json").write_text(json.dumps(shapes, separators=(",", ":")) + "\n")
     (out_dir / "districts.json").write_text(json.dumps(rows, separators=(",", ":")) + "\n")
@@ -208,7 +222,8 @@ def build(abbr: str, data_dir: Path, out_dir: Path, tol: float) -> dict:
         "source_manifest_generated_at": manifest.get("generated_at"),
         "chambers": shares,
     }, separators=(",", ":")) + "\n")
-    meta = {"state": abbr, "tolerance_degrees": tol, "decimals": DECIMALS, "stats": stats,
+    labels = {r["chamber"]: r["chamber_label"] for r in rows}
+    meta = {"state": abbr, "tolerance_degrees": tol, "chambers": labels, "decimals": DECIMALS, "stats": stats,
             "shapes_bytes": (out_dir / "shapes.json").stat().st_size,
             "source": "TIGER/Line 2026 SLDU/SLDL via data/processed/districts (D-081)",
             "outputs_sha256": {o["file"]: o["sha256"] for o in manifest.get("outputs", [])}}
@@ -216,13 +231,50 @@ def build(abbr: str, data_dir: Path, out_dir: Path, tol: float) -> dict:
     return meta
 
 
+def covered_states(data_dir: Path) -> list[str]:
+    """Every state and DC in the districts build, less Montana (sealed) and any no-inspection state."""
+    d = pl.scan_parquet(data_dir / "processed" / "districts" / "sld_districts.parquet").select("usps", "state_fips").unique().collect()
+    masked = SEALED | masked_states()
+    return sorted(u for u, f in d.iter_rows() if u not in masked and f not in masked)
+
+
+def build_within_budget(abbr: str, data_dir: Path, out_dir: Path, budget: int = BUDGET_BYTES) -> dict:
+    """The smallest tolerance in TOLERANCES whose shapes fit the budget with every district kept; the coarsest that
+    keeps every district if none fits (recorded in meta.json as over_budget)."""
+    meta = None
+    for tol in TOLERANCES:
+        try:
+            meta = build(abbr, data_dir, out_dir, tol)
+        except SystemExit as e:  # a district collapsed at this tolerance: keep the last good one
+            if meta is None or "no polygon left" not in str(e):
+                raise
+            meta = build(abbr, data_dir, out_dir, prev)
+            break
+        prev = tol
+        if meta["shapes_bytes"] <= budget:
+            break
+    meta["budget_bytes"] = budget
+    meta["over_budget"] = meta["shapes_bytes"] > budget
+    (out_dir / "meta.json").write_text(json.dumps(meta, indent=1) + "\n")
+    return meta
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--state", required=True, help="USPS code, e.g. PA")
+    g = ap.add_mutually_exclusive_group(required=True)
+    g.add_argument("--state", help="USPS code, e.g. PA")
+    g.add_argument("--all", action="store_true", help="every covered state and DC (Montana sealed), each within the size budget")
+    ap.add_argument("--budget", type=int, default=BUDGET_BYTES, help="--all: shapes.json budget in bytes")
     ap.add_argument("--tolerance", type=float, default=0.0005, help="Douglas-Peucker tolerance in degrees (default 0.0005, about 50 m)")
     ap.add_argument("--data-dir", type=Path, default=ROOT / "data")
     ap.add_argument("--out-dir", type=Path, default=None)
     args = ap.parse_args()
+    if args.all:
+        base = args.out_dir or ROOT / "outputs" / "app-districts"
+        for st in covered_states(args.data_dir):
+            m = build_within_budget(st, args.data_dir, base / st.lower(), args.budget)
+            print(f"{st} tol {m['tolerance_degrees']} {m['shapes_bytes']:>8} bytes {m['chambers']}{' OVER BUDGET' if m['over_budget'] else ''}", flush=True)
+        return 0
     out = args.out_dir or ROOT / "outputs" / "app-districts" / args.state.lower()
     meta = build(args.state, args.data_dir, out, args.tolerance)
     print(json.dumps(meta, indent=1))

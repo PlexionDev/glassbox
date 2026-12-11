@@ -3,657 +3,657 @@
  "state": "WY",
  "as_of": "2026-11-26",
  "source": "Open States people repository (CC0 1.0), github.com/openstates/people",
- "fields": "name, chamber, district; our district id where a district bundle exists; the member's page on an official site",
+ "fields": "name, chamber, district; our district id (TIGER code; null for a seat with no single district); the member's page on an official site",
  "members": [
   {
    "name": "Chip Neiman",
    "chamber": "house",
    "district": "1",
-   "district_id": null,
+   "district_id": "001",
    "official_page": "https://www.wyoleg.gov/Legislators/2023/H/2070"
   },
   {
    "name": "J.D. Williams",
    "chamber": "house",
    "district": "2",
-   "district_id": null,
+   "district_id": "002",
    "official_page": "https://www.jdforstatehouse.com/"
   },
   {
    "name": "Abby Angelos",
    "chamber": "house",
    "district": "3",
-   "district_id": null,
+   "district_id": "003",
    "official_page": "https://www.wyoleg.gov/Legislators/2023/H/2091"
   },
   {
    "name": "Jeremy Haroldson",
    "chamber": "house",
    "district": "4",
-   "district_id": null,
+   "district_id": "004",
    "official_page": "https://www.wyoleg.gov/Legislators/2023/H/2071"
   },
   {
    "name": "Scott Smith",
    "chamber": "house",
    "district": "5",
-   "district_id": null,
+   "district_id": "005",
    "official_page": "https://www.wyoleg.gov/Legislators/2023/H/2093"
   },
   {
    "name": "Tomi Strock",
    "chamber": "house",
    "district": "6",
-   "district_id": null,
+   "district_id": "006",
    "official_page": "https://www.wyoleg.gov/Legislators/2023/H/2094"
   },
   {
    "name": "Bob Nicholas",
    "chamber": "house",
    "district": "7",
-   "district_id": null,
+   "district_id": "007",
    "official_page": "https://www.wyoleg.gov/Legislators/2023/H/1980"
   },
   {
    "name": "Steve Johnson",
    "chamber": "house",
    "district": "8",
-   "district_id": null,
+   "district_id": "008",
    "official_page": "https://wyoleg.gov/Legislators/2025/H/2118"
   },
   {
    "name": "Landon Brown",
    "chamber": "house",
    "district": "9",
-   "district_id": null,
+   "district_id": "009",
    "official_page": "https://www.wyoleg.gov/Legislators/2023/H/2034"
   },
   {
    "name": "Justin Fornstrom",
    "chamber": "house",
    "district": "10",
-   "district_id": null,
+   "district_id": "010",
    "official_page": "https://www.wyoleg.gov/Legislators/2025/H/2146"
   },
   {
    "name": "Jacob Wasserburger",
    "chamber": "house",
    "district": "11",
-   "district_id": null,
+   "district_id": "011",
    "official_page": "https://wyoleg.gov/Legislators/2025/H/2139"
   },
   {
    "name": "Clarence Styvar",
    "chamber": "house",
    "district": "12",
-   "district_id": null,
+   "district_id": "012",
    "official_page": "https://www.wyoleg.gov/Legislators/2023/H/2051"
   },
   {
    "name": "Ken Chestek",
    "chamber": "house",
    "district": "13",
-   "district_id": null,
+   "district_id": "013",
    "official_page": "https://www.wyoleg.gov/Legislators/2023/H/2095"
   },
   {
    "name": "Trey Sherwood",
    "chamber": "house",
    "district": "14",
-   "district_id": null,
+   "district_id": "014",
    "official_page": "https://www.wyoleg.gov/Legislators/2023/H/2072"
   },
   {
    "name": "Pam Thayer",
    "chamber": "house",
    "district": "15",
-   "district_id": null,
+   "district_id": "015",
    "official_page": "https://www.wyoleg.gov/Legislators/2025/H/2119"
   },
   {
    "name": "Mike Yin",
    "chamber": "house",
    "district": "16",
-   "district_id": null,
+   "district_id": "016",
    "official_page": "https://www.wyoleg.gov/Legislators/2023/H/2054"
   },
   {
    "name": "J.T. Larson",
    "chamber": "house",
    "district": "17",
-   "district_id": null,
+   "district_id": "017",
    "official_page": "https://www.wyoleg.gov/Legislators/2023/H/2096"
   },
   {
    "name": "Scott Heiner",
    "chamber": "house",
    "district": "18",
-   "district_id": null,
+   "district_id": "018",
    "official_page": "https://www.wyoleg.gov/Legislators/2023/H/2074"
   },
   {
    "name": "Joe Webb",
    "chamber": "house",
    "district": "19",
-   "district_id": null,
+   "district_id": "019",
    "official_page": "https://wyoleg.gov/Legislators/2025/H/2120"
   },
   {
    "name": "Mike Schmid",
    "chamber": "house",
    "district": "20",
-   "district_id": null,
+   "district_id": "020",
    "official_page": "https://wyoleg.gov/Legislators/2025/H/2121"
   },
   {
    "name": "McKay Erickson",
    "chamber": "house",
    "district": "21",
-   "district_id": null,
+   "district_id": "021",
    "official_page": "https://wyoleg.gov/Legislators/2025/R/2122"
   },
   {
    "name": "Andrew Byron",
    "chamber": "house",
    "district": "22",
-   "district_id": null,
+   "district_id": "022",
    "official_page": "https://www.wyoleg.gov/Legislators/2023/H/2099"
   },
   {
    "name": "Liz Storer",
    "chamber": "house",
    "district": "23",
-   "district_id": null,
+   "district_id": "023",
    "official_page": "https://www.wyoleg.gov/Legislators/2023/H/2100"
   },
   {
    "name": "Nina Webber",
    "chamber": "house",
    "district": "24",
-   "district_id": null,
+   "district_id": "024",
    "official_page": "https://wyoleg.gov/Legislators/2025/H/2123"
   },
   {
    "name": "Paul Hoeft",
    "chamber": "house",
    "district": "25",
-   "district_id": null,
+   "district_id": "025",
    "official_page": "https://wyoleg.gov/Legislators/2025/H/2124"
   },
   {
    "name": "Dalton Banks",
    "chamber": "house",
    "district": "26",
-   "district_id": null,
+   "district_id": "026",
    "official_page": "https://www.wyoleg.gov/Legislators/2023/H/2101"
   },
   {
    "name": "Martha Lawley",
    "chamber": "house",
    "district": "27",
-   "district_id": null,
+   "district_id": "027",
    "official_page": "https://www.wyoleg.gov/Legislators/2023/H/2102"
   },
   {
    "name": "John Winter",
    "chamber": "house",
    "district": "28",
-   "district_id": null,
+   "district_id": "028",
    "official_page": "https://www.wyoleg.gov/Legislators/2023/H/2056"
   },
   {
    "name": "Ken Pendergraft",
    "chamber": "house",
    "district": "29",
-   "district_id": null,
+   "district_id": "029",
    "official_page": "https://www.wyoleg.gov/Legislators/2023/H/2103"
   },
   {
    "name": "Tom Kelly",
    "chamber": "house",
    "district": "30",
-   "district_id": null,
+   "district_id": "030",
    "official_page": "https://wyoleg.gov/Legislators/2025/H/2125"
   },
   {
    "name": "John Bear",
    "chamber": "house",
    "district": "31",
-   "district_id": null,
+   "district_id": "031",
    "official_page": "https://www.wyoleg.gov/Legislators/2023/H/2075"
   },
   {
    "name": "Ken Clouston",
    "chamber": "house",
    "district": "32",
-   "district_id": null,
+   "district_id": "032",
    "official_page": "https://www.wyoleg.gov/Legislators/2023/H/2104"
   },
   {
    "name": "Ivan Posey",
    "chamber": "house",
    "district": "33",
-   "district_id": null,
+   "district_id": "033",
    "official_page": "https://wyoleg.gov/Legislators/2025/H/2141"
   },
   {
    "name": "Pepper Ottman",
    "chamber": "house",
    "district": "34",
-   "district_id": null,
+   "district_id": "034",
    "official_page": "https://www.wyoleg.gov/Legislators/2023/H/2076"
   },
   {
    "name": "Tony Locke",
    "chamber": "house",
    "district": "35",
-   "district_id": null,
+   "district_id": "035",
    "official_page": "https://www.wyoleg.gov/Legislators/2023/H/2106"
   },
   {
    "name": "Art Washut",
    "chamber": "house",
    "district": "36",
-   "district_id": null,
+   "district_id": "036",
    "official_page": "https://www.wyoleg.gov/Legislators/2023/H/2058"
   },
   {
    "name": "Steve Harshman",
    "chamber": "house",
    "district": "37",
-   "district_id": null,
+   "district_id": "037",
    "official_page": "https://www.wyoleg.gov/Legislators/2023/H/717"
   },
   {
    "name": "Jayme Lien",
    "chamber": "house",
    "district": "38",
-   "district_id": null,
+   "district_id": "038",
    "official_page": "https://wyoleg.gov/Legislators/2025/H/2126"
   },
   {
    "name": "Cody Wylie",
    "chamber": "house",
    "district": "39",
-   "district_id": null,
+   "district_id": "039",
    "official_page": "https://www.wyoleg.gov/Legislators/2023/H/2107"
   },
   {
    "name": "Marilyn Connolly",
    "chamber": "house",
    "district": "40",
-   "district_id": null,
+   "district_id": "040",
    "official_page": "https://wyoleg.gov/Legislators/2025/H/2127"
   },
   {
    "name": "Gary Brown",
    "chamber": "house",
    "district": "41",
-   "district_id": null,
+   "district_id": "041",
    "official_page": "https://wyoleg.gov/Legislators/2025/H/2140"
   },
   {
    "name": "Rob Geringer",
    "chamber": "house",
    "district": "42",
-   "district_id": null,
+   "district_id": "042",
    "official_page": "https://wyoleg.gov/Legislators/2025/H/2142"
   },
   {
    "name": "Ann Lucas",
    "chamber": "house",
    "district": "43",
-   "district_id": null,
+   "district_id": "043",
    "official_page": "https://www.wyoleg.gov/Legislators/2025/H/2128"
   },
   {
    "name": "Lee Filer",
    "chamber": "house",
    "district": "44",
-   "district_id": null,
+   "district_id": "044",
    "official_page": "https://legisweb.state.wy.us/LegislatorSummary/LegDetail.aspx?LegID=1990"
   },
   {
    "name": "Karlee Provenza",
    "chamber": "house",
    "district": "45",
-   "district_id": null,
+   "district_id": "045",
    "official_page": "https://www.wyoleg.gov/Legislators/2023/H/2080"
   },
   {
    "name": "Ocean Andrew",
    "chamber": "house",
    "district": "46",
-   "district_id": null,
+   "district_id": "046",
    "official_page": "https://www.wyoleg.gov/Legislators/2023/H/2081"
   },
   {
    "name": "Bob Davis",
    "chamber": "house",
    "district": "47",
-   "district_id": null,
+   "district_id": "047",
    "official_page": "https://www.wyoleg.gov/Legislators/2023/H/2110"
   },
   {
    "name": "Darin McCann",
    "chamber": "house",
    "district": "48",
-   "district_id": null,
+   "district_id": "048",
    "official_page": "https://wyoleg.gov/Legislators/2025/H/2130"
   },
   {
    "name": "Bob Wharff",
    "chamber": "house",
    "district": "49",
-   "district_id": null,
+   "district_id": "049",
    "official_page": "https://wyoleg.gov/Legislators/2021/R/2082"
   },
   {
    "name": "Rachel Rodriguez-Williams",
    "chamber": "house",
    "district": "50",
-   "district_id": null,
+   "district_id": "050",
    "official_page": "https://www.wyoleg.gov/Legislators/2023/H/2083"
   },
   {
    "name": "Laurie Bratten",
    "chamber": "house",
    "district": "51",
-   "district_id": null,
+   "district_id": "051",
    "official_page": "https://wyoleg.gov/Legislators/2025/H/2131"
   },
   {
    "name": "Reuben Tarver",
    "chamber": "house",
    "district": "52",
-   "district_id": null,
+   "district_id": "052",
    "official_page": "https://www.wyoleg.gov/Legislators/2023/H/2112"
   },
   {
    "name": "Chris Knapp",
    "chamber": "house",
    "district": "53",
-   "district_id": null,
+   "district_id": "053",
    "official_page": "https://www.wyoleg.gov/Legislators/2023/H/2086"
   },
   {
    "name": "Lloyd Larsen",
    "chamber": "house",
    "district": "54",
-   "district_id": null,
+   "district_id": "054",
    "official_page": "https://www.wyoleg.gov/Legislators/2023/H/1988"
   },
   {
    "name": "Joel Guggenmos",
    "chamber": "house",
    "district": "55",
-   "district_id": null,
+   "district_id": "055",
    "official_page": "https://wyoleg.gov/Legislators/2025/H/2132"
   },
   {
    "name": "Elissa Campbell",
    "chamber": "house",
    "district": "56",
-   "district_id": null,
+   "district_id": "056",
    "official_page": "https://wyoleg.gov/Legislators/2025/H/2133"
   },
   {
    "name": "Julie Jarvis",
    "chamber": "house",
    "district": "57",
-   "district_id": null,
+   "district_id": "057",
    "official_page": "https://wyoleg.gov/Legislators/2025/H/2134"
   },
   {
    "name": "Bill Allemand",
    "chamber": "house",
    "district": "58",
-   "district_id": null,
+   "district_id": "058",
    "official_page": "https://www.wyoleg.gov/Legislators/2023/H/2114"
   },
   {
    "name": "J.R. Riggins",
    "chamber": "house",
    "district": "59",
-   "district_id": null,
+   "district_id": "059",
    "official_page": "https://wyoleg.gov/Legislators/2025/H/2135"
   },
   {
    "name": "Marlene Brady",
    "chamber": "house",
    "district": "60",
-   "district_id": null,
+   "district_id": "060",
    "official_page": "https://wyoleg.gov/Legislators/2025/H/2143"
   },
   {
    "name": "Daniel Singh",
    "chamber": "house",
    "district": "61",
-   "district_id": null,
+   "district_id": "061",
    "official_page": "https://www.wyoleg.gov/Legislators/2023/H/2116"
   },
   {
    "name": "Kevin Campbell",
    "chamber": "house",
    "district": "62",
-   "district_id": null,
+   "district_id": "062",
    "official_page": "https://wyoleg.gov/Legislators/2025/H/2136"
   },
   {
    "name": "Ogden Driskill",
    "chamber": "senate",
    "district": "1",
-   "district_id": null,
+   "district_id": "001",
    "official_page": "https://www.wyoleg.gov/Legislators/2023/S/1972"
   },
   {
    "name": "Brian Boner",
    "chamber": "senate",
    "district": "2",
-   "district_id": null,
+   "district_id": "002",
    "official_page": "https://www.wyoleg.gov/Legislators/2023/S/2021"
   },
   {
    "name": "Cheri Steinmetz",
    "chamber": "senate",
    "district": "3",
-   "district_id": null,
+   "district_id": "003",
    "official_page": "https://www.wyoleg.gov/Legislators/2023/S/2011"
   },
   {
    "name": "Tara Nethercott",
    "chamber": "senate",
    "district": "4",
-   "district_id": null,
+   "district_id": "004",
    "official_page": "https://www.wyoleg.gov/Legislators/2023/S/2029"
   },
   {
    "name": "Lynn Hutchings",
    "chamber": "senate",
    "district": "5",
-   "district_id": null,
+   "district_id": "005",
    "official_page": "https://www.hutchingsforsenate.com/"
   },
   {
    "name": "Taft Love",
    "chamber": "senate",
    "district": "6",
-   "district_id": null,
+   "district_id": "006",
    "official_page": "https://wyoleg.gov/Legislators/2026/R/2145"
   },
   {
    "name": "Stephan Pappas",
    "chamber": "senate",
    "district": "7",
-   "district_id": null,
+   "district_id": "007",
    "official_page": "https://www.wyoleg.gov/Legislators/2023/S/2008"
   },
   {
    "name": "Jared Olsen",
    "chamber": "senate",
    "district": "8",
-   "district_id": null,
+   "district_id": "008",
    "official_page": "https://www.wyoleg.gov/Legislators/2023/H/2035"
   },
   {
    "name": "Chris Rothfuss",
    "chamber": "senate",
    "district": "9",
-   "district_id": null,
+   "district_id": "009",
    "official_page": "https://www.wyoleg.gov/Legislators/2023/S/1971"
   },
   {
    "name": "Gary Crum",
    "chamber": "senate",
    "district": "10",
-   "district_id": null,
+   "district_id": "010",
    "official_page": "https://wyoleg.gov/Legislators/2025/S/2144"
   },
   {
    "name": "Larry Hicks",
    "chamber": "senate",
    "district": "11",
-   "district_id": null,
+   "district_id": "011",
    "official_page": "https://www.wyoleg.gov/Legislators/2023/S/1963"
   },
   {
    "name": "John Kolb",
    "chamber": "senate",
    "district": "12",
-   "district_id": null,
+   "district_id": "012",
    "official_page": "https://www.wyoleg.gov/Legislators/2023/S/2066"
   },
   {
    "name": "Stacy Jones",
    "chamber": "senate",
    "district": "13",
-   "district_id": null,
+   "district_id": "013",
    "official_page": "https://www.wyoleg.gov/Legislators/2023/S/2088"
   },
   {
    "name": "Laura Pearson",
    "chamber": "senate",
    "district": "14",
-   "district_id": null,
+   "district_id": "014",
    "official_page": "https://wyoleg.gov/Legislators/2025/R/2138"
   },
   {
    "name": "Wendy Schuler",
    "chamber": "senate",
    "district": "15",
-   "district_id": null,
+   "district_id": "015",
    "official_page": "https://www.wyoleg.gov/Legislators/2023/S/2062"
   },
   {
    "name": "Dan Dockstader",
    "chamber": "senate",
    "district": "16",
-   "district_id": null,
+   "district_id": "016",
    "official_page": "https://www.wyoleg.gov/Legislators/2023/S/1048"
   },
   {
    "name": "Mike Gierau",
    "chamber": "senate",
    "district": "17",
-   "district_id": null,
+   "district_id": "017",
    "official_page": "https://www.wyoleg.gov/Legislators/2023/S/2027"
   },
   {
    "name": "Tim French",
    "chamber": "senate",
    "district": "18",
-   "district_id": null,
+   "district_id": "018",
    "official_page": "https://www.wyoleg.gov/Legislators/2023/S/2067"
   },
   {
    "name": "Dan Laursen",
    "chamber": "senate",
    "district": "19",
-   "district_id": null,
+   "district_id": "019",
    "official_page": "https://www.wyoleg.gov/Legislators/2023/S/2006"
   },
   {
    "name": "Ed Cooper",
    "chamber": "senate",
    "district": "20",
-   "district_id": null,
+   "district_id": "020",
    "official_page": "https://www.wyoleg.gov/Legislators/2023/S/2068"
   },
   {
    "name": "Bo Biteman",
    "chamber": "senate",
    "district": "21",
-   "district_id": null,
+   "district_id": "021",
    "official_page": "https://www.wyoleg.gov/Legislators/2018/H/2044"
   },
   {
    "name": "Barry Crago",
    "chamber": "senate",
    "district": "22",
-   "district_id": null,
+   "district_id": "022",
    "official_page": "https://www.wyoleg.gov/Legislators/2023/H/2078"
   },
   {
    "name": "Eric Barlow",
    "chamber": "senate",
    "district": "23",
-   "district_id": null,
+   "district_id": "023",
    "official_page": "https://www.wyoleg.gov/Legislators/2023/S/1995"
   },
   {
    "name": "Troy McKeown",
    "chamber": "senate",
    "district": "24",
-   "district_id": null,
+   "district_id": "024",
    "official_page": "https://www.wyoleg.gov/Legislators/2023/S/2069"
   },
   {
    "name": "Cale Case",
    "chamber": "senate",
    "district": "25",
-   "district_id": null,
+   "district_id": "025",
    "official_page": "https://www.wyoleg.gov/Legislators/2023/S/945"
   },
   {
    "name": "Tim Salazar",
    "chamber": "senate",
    "district": "26",
-   "district_id": null,
+   "district_id": "026",
    "official_page": "https://www.wyoleg.gov/Legislators/2023/S/2028"
   },
   {
    "name": "Bill Landen",
    "chamber": "senate",
    "district": "27",
-   "district_id": null,
+   "district_id": "027",
    "official_page": "https://www.wyoleg.gov/Legislators/2023/S/434"
   },
   {
    "name": "Jim Anderson",
    "chamber": "senate",
    "district": "28",
-   "district_id": null,
+   "district_id": "028",
    "official_page": "https://www.wyoleg.gov/Legislators/2023/S/1985"
   },
   {
    "name": "Bob Ide",
    "chamber": "senate",
    "district": "29",
-   "district_id": null,
+   "district_id": "029",
    "official_page": "https://www.wyoleg.gov/Legislators/2023/S/2089"
   },
   {
    "name": "Charles Scott",
    "chamber": "senate",
    "district": "30",
-   "district_id": null,
+   "district_id": "030",
    "official_page": "https://www.wyoleg.gov/Legislators/2023/S/294"
   },
   {
    "name": "Evie Brennan",
    "chamber": "senate",
    "district": "31",
-   "district_id": null,
+   "district_id": "031",
    "official_page": "https://www.wyoleg.gov/Legislators/2023/S/2090"
   }
  ]
