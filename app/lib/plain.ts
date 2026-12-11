@@ -245,7 +245,7 @@ export const RECORD_NAMES: Record<string, { kind: RecordKind; name: string; file
   "D-453": d("the guided answer back as the home page and the 3D map on its own page"),
   "D-460": d("offline reproduce route, committed figure quantiles and check commands that leave the tree clean; every other state and the District of Columbia on the site, with coverage labels and map files"),
   "D-454": d("the site always light, whatever the system setting"),
-  "D-461": d("district shares of each county from the 2020 census blocks"),
+  "D-461": d("district figures split by the 2020 census blocks, with the ACS district estimates shown as a cross-check"),
   "D-480": d("what is known about a result in three lines, replacing the confidence label"),
   "D-519": d("3D map shows each area's added homes; one wording for how district figures are made"),
   "E-043": e("recession stress path"),

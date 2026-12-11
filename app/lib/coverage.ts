@@ -26,6 +26,8 @@ export interface Coverage {
   /** Chambers with district figures; districts_note says why a chamber is absent (DC, Nebraska). */
   chambers: string[];
   districts_note: string | null;
+  /** D-461 (states lane): a share cross-check over the limit, in plain words; shown in the coverage text. */
+  share_note?: string | null;
   /** Each missing piece in plain words (empty when complete). */
   missing: string[];
 }
@@ -169,6 +171,30 @@ export interface FolderFacts {
   shapes: boolean;
   fiscal: boolean;
   statePanel: boolean;
+  /** D-461 (states lane): the district manifest's share_check (absent in bundles published before it). */
+  shareCheck?: ShareCheckFacts | null;
+}
+
+/** The district manifest's record of how counties were split to districts and the two cross-checks (build-bundles.ts). */
+export interface ShareCheckFacts {
+  split: string;
+  cross_check: { sources: string; max_points: number; at: string; over_limit: boolean } | null;
+  figures_vs_shapes: { max_points: number; at: string; over_limit: boolean } | null;
+  limit_points: number;
+}
+
+/**
+ * D-461 (states lane; lead decision 2026-12-10): how district figures were split, and any cross-check gap over the
+ * limit, in plain words. A district bundle published before the share check says it was split by the ACS district
+ * estimates, the method before the 2020 census block split. Never a refusal: the gap is shown, not hidden.
+ */
+export function districtMethodNote(districts: boolean, sc: ShareCheckFacts | null | undefined): string | null {
+  if (!districts) return null;
+  if (!sc) return "District figures here were split from counties by the ACS district population estimates, the method used when this state was published; a split by the 2020 census blocks replaces it when the state is next rebuilt.";
+  const out: string[] = [];
+  if (sc.cross_check?.over_limit) out.push(`Cross-check: the ACS district estimates and the 2020 census blocks place each county's people in districts differently, by up to ${sc.cross_check.max_points} share points (${sc.cross_check.at}); the figures use the ${sc.split}.`);
+  if (sc.figures_vs_shapes?.over_limit) out.push(`The district figures (split by the ${sc.split}) and the drawn district shapes differ by up to ${sc.figures_vs_shapes.max_points} share points (${sc.figures_vs_shapes.at}).`);
+  return out.length ? out.join(" ") : null;
 }
 
 export function coverageOf(f: FolderFacts): Coverage {
@@ -198,13 +224,17 @@ export function coverageOf(f: FolderFacts): Coverage {
   // A missing benchmark alone (three or more present) keeps a state complete only when every other piece is there.
   const blocking = missing.filter((m) => !/ benchmark: no figure /.test(m));
   const level: CoverageLevel = blocking.length ? "partial" : "complete";
-  return { level, label: LEVEL_LABEL[level], scenarios: { with_figures: withFigures, missing: absent }, chambers: need.filter((c) => have.includes(c)), districts_note: note, missing };
+  const method = districtMethodNote(have.length > 0, f.shareCheck);
+  const districtsNote = [note, method].filter(Boolean).join(" ") || null;
+  const shareNote = f.shareCheck && method ? method : null;
+  return { level, label: LEVEL_LABEL[level], scenarios: { with_figures: withFigures, missing: absent }, chambers: need.filter((c) => have.includes(c)), districts_note: districtsNote, ...(shareNote ? { share_note: shareNote } : {}), missing };
 }
 
 /** "Complete", or "Partial: no public budgets panel; ..." for a hover or a reading panel. */
 export function coverageText(c: Coverage | undefined | null): string {
   if (!c) return LEVEL_LABEL["not yet"];
-  return c.missing.length ? `${c.label}: ${c.missing.map((m) => m.replace(/\.$/, "")).join("; ")}.` : `${c.label}: current-law path, ${c.scenarios.with_figures.length} of 5 benchmarks, district figures${c.chambers.length ? "" : " (none: see the note)"}, public budgets and state data.`;
+  const base = c.missing.length ? `${c.label}: ${c.missing.map((m) => m.replace(/\.$/, "")).join("; ")}.` : `${c.label}: current-law path, ${c.scenarios.with_figures.length} of 5 benchmarks, district figures${c.chambers.length ? "" : " (none: see the note)"}, public budgets and state data.`;
+  return c.share_note ? `${base} ${c.share_note}` : base;
 }
 
 /** The abbreviations of states with their own pages (an answer bundle), from the index. */
