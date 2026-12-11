@@ -1,4 +1,4 @@
-// D-456 (Paul, 2026-12-10, option c): the bust-year widening is left out of model version 6. No display figure comes from
+// D-458 (Paul, 2026-12-10, option c): the bust-year widening is left out of model version 6. No display figure comes from
 // validation/e200/, and one plain line, the same on screen and in every brief, says the step was left out and why.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";

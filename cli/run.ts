@@ -4628,7 +4628,9 @@ async function main(): Promise<void> {
     ],
     rent_price_effects: rentPriceOut,
     long_range_context: longRangeOut,
-    ...(districtIncrementsOut ? { district_increments: districtIncrementsOut } : {}),
+    // D-461: the district shares of each county come from the 2020 block crosswalk where the data has it (every real
+    // run); the committed fixture data has none and keeps the ACS county parts (the bundle builder labels the method)
+    ...(districtIncrementsOut ? { district_increments: { ...(districtIncrementsOut as object), share_source: existsSync(`${DATA}/districts/sld_block_assignment.parquet`) ? "2020 census block crosswalk" : "ACS county parts (no block assignment in this data)" } } : {}),
     ...(economyOut ? { economy_conditions: economyOut } : {}),
     ...(SLK ? { stress_scenario: {
       id: "high_lockin", label: "stress scenario, not a forecast", fitted: false, setting: SLK.level, decision: "D-165",

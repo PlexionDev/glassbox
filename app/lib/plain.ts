@@ -232,7 +232,7 @@ export const RECORD_NAMES: Record<string, { kind: RecordKind; name: string; file
   "D-441": d("ranges widened where back-tests that ran into a bust found them too narrow"),
   "D-450": d("October forecast records rebuilt on model version 6"),
   "D-451": d("October check without the state law ledgers"),
-  "D-456": d("bust-year widening left out of model version 6"),
+  "D-458": d("bust-year widening left out of model version 6"),
   "D-439": d("state laws already in the current-law path"),
   "D-436": d("site menu and links into the workspace"),
   "D-437": d("the front door: the 3D map intro"),
@@ -379,7 +379,7 @@ export function hasCode(s: string): boolean {
   return /\b(?:[DE]-\d{2,3}[a-z]?|R1[0-9])\b|\bL[0-8]\b|freeze-3/.test(s) || PLANNING.test(s);
 }
 
-/** D-456 (Paul, 2026-12-10, option c): the plain line beside the ranges, on screen and in every brief, that the bust-year
+/** D-458 (Paul, 2026-12-10, option c): the plain line beside the ranges, on screen and in every brief, that the bust-year
  *  widening is left out of model version 6 (pipeline/briefs.py DOWNTURN_NOTE carries the same words). */
 export const DOWNTURN_NOTE = "Downturn ranges are not widened for past bust years: that step was left out because its script touched sealed test data.";
 

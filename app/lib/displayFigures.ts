@@ -82,7 +82,7 @@ export function middleBand(q: [number, number, number], m: CensusMark, scaleMax 
   };
 }
 
-/** D-456: the plain line beside the ranges that the bust-year widening is left out of model version 6 (wording in
+/** D-458: the plain line beside the ranges that the bust-year widening is left out of model version 6 (wording in
  *  app/lib/plain.ts); null when the display bundle fails to load, like the other lines beside a range. */
 export function stateCoverage(f: DisplayFiguresFile | null): { text: string; cites: string[] } | null {
   return f ? { text: DOWNTURN_NOTE, cites: [] } : null;

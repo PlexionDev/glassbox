@@ -121,7 +121,7 @@ parameters:
     value: 0
     distribution: { type: fixed }
     units: switch (1 or 0)
-    source: "docs/DECISIONS.md D-441, D-456; validation/registrations/e200_registration.json; validation/e200/range_scales.json, validation/e200/calibration.json"
+    source: "docs/DECISIONS.md D-441, D-458; validation/registrations/e200_registration.json; validation/e200/range_scales.json, validation/e200/calibration.json"
     citation: >-
       On the E-188 confirmation back-test rows (origins 1995 to 2004, windows that ran into the 2006 to 2011 bust) freeze-3's
       80% ranges, which freeze-5 publishes unchanged, held 64.4% and 48.9% of state outcomes and 74.1% and 70.2% of county
@@ -130,7 +130,7 @@ parameters:
       1 (D-441, model version 6): side scales by level, window, the state's regime at the origin and county group, fitted
       by the registered split-conformal rule on those rows (in-sample: rows already seen), with a block-out check that set
       every state scale to 1 (it failed at state level) and kept the county scales; medians unchanged. Judged once on
-      unseen October 2026 permits (E-200); on an inconsistent reading the switch returns to 0. 0 (D-456, Paul, 2026-12-10, option c): model version 6 ships without the widening, because the script that fitted the scales opened the sealed county-year list (seal rules only, contents never viewed); the scale files stay in validation/e200/, not used.
+      unseen October 2026 permits (E-200); on an inconsistent reading the switch returns to 0. 0 (D-458, Paul, 2026-12-10, option c): model version 6 ships without the widening, because the script that fitted the scales opened the sealed county-year list (seal rules only, contents never viewed); the scale files stay in validation/e200/, not used.
     last_reviewed: 2026-12-10
 
   - id: range_model_d336

@@ -748,7 +748,7 @@ def headline(c: Ctx, r: str, base: str, subject: list[Seg], noun: str = "additio
             " ", *subject, " (", Lit("interval", "80%"), " range; central estimate ", c.n(r, base + "/p50"), ")."]
 
 
-# D-456 (Paul, 2026-12-10, option c): the bust-year widening is left out of model version 6; this plain line replaces its
+# D-458 (Paul, 2026-12-10, option c): the bust-year widening is left out of model version 6; this plain line replaces its
 # range label in every brief, in the same place
 DOWNTURN_NOTE = "Downturn ranges are not widened for past bust years: that step was left out because its script touched sealed test data."
 
@@ -1306,12 +1306,11 @@ def k1_note(c: Ctx, short: bool = False) -> list[Seg]:
 
 
 def parking_cost_note(c: Ctx) -> list[Seg]:
-    """D-273 (Paul, 2026-10-22: disclose, not re-centre): the parking headline reflects the median of the cost-per-space draws,
-    about twice the stated central cost (limit 55)."""
+    """D-273, D-459 (Paul, 2026-12-10: fix the mismatch at the source): the cost-per-space draws now centre on the stated
+    central cost, so the note says what that cost assumes (limit 55)."""
     b = f"/parameters/{c.s['med'].v('/index')['parking_cost_per_space']}"
-    return ["The parking result reflects cost-per-space draws whose median, $", c.n("med", b + "/draw_median", "sig2"), ", is about twice the "
-            "stated central cost of a space, $", c.n("med", b + "/stated_central", "sig2"), "; at the stated central cost the result would be "
-            "much smaller. Disclosed, not re-centred (Model and Assumptions ", Lit("ref", "limit 55"), ")."]
+    return ["The parking result uses a central cost of $", c.n("med", b + "/draw_median", "sig2"), " a space, mostly surface parking; "
+            "the share of structured parking is a judgment no cited study measures for Pennsylvania (Model and Assumptions ", Lit("ref", "limit 55"), ")."]
 
 
 COST_CHANGE = ("parking_benchmark", "fee_benchmark", "approval_clock_scenario", "single_stair_scenario",
@@ -2480,11 +2479,8 @@ def build_comparison(sources: dict[str, Src]) -> Doc:
          "Raleigh, Grand Rapids and Spokane each failed. In Spokane, scored once against the frozen model, both ranges held the actual (", c.n("e196", "/readings/actual", "int"), ") and the reform middle (",
          c.n("e196f", "/forecast_80pct/p50", "int"), ") was closer than the no-reform middle (", c.n("e196f", "/benchmarks/no_reform_baseline_median/value", "int"),
          "), but its range scored worse than the no-reform range."],
-        ["Ranges are parametric only, so uncertainty outside the model's structure is not in them (", Lit("ref", "limit 53"), "). "
-         "Parking's effective central cost is $", c.n("med", f"/parameters/{c.s['med'].v('/index')['parking_cost_per_space']}/draw_median", "int"),
-         " a space (the median of its draws), about twice the stated $",
-         c.n("med", f"/parameters/{c.s['med'].v('/index')['parking_cost_per_space']}/stated_central", "int"), " (", Lit("ref", "limit 55"),
-         "); disclosed, not re-centred."],
+        # D-459: the parking cost mismatch is fixed at the source (Paul, 2026-12-10), so its sentence is gone
+        ["Ranges are parametric only, so uncertainty outside the model's structure is not in them (", Lit("ref", "limit 53"), ")."],
         # D-270: the literature-benchmark caveat and the ADU county-detail limit are in the TOD and ADU full briefs; D-426
         # (11pt, one-inch margins): the pointer to them, and the per-area pointer below, are left to the full briefs and the app
         ["Displacement, who lives in the new homes and where building moves from are not estimated. Public budgets are "

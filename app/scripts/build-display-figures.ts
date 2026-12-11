@@ -25,7 +25,7 @@ export const SOURCES = {
   e074pa: "validation/experiments/e074/rerun/run_42.json",
   e074nh: "validation/experiments/e074/rerun/run_33.json",
   e188: "validation/accuracy/e188_result.json",
-  // D-456: no figure from validation/e200/ (the bust-year widening is left out of model version 6)
+  // D-458: no figure from validation/e200/ (the bust-year widening is left out of model version 6)
 } as const;
 type Src = keyof typeof SOURCES;
 const SPEC: Record<string, { src: Src; ptr: string; rule: DisplayFigure["rule"]; dp?: number }> = {
