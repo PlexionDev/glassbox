@@ -829,7 +829,7 @@ function senateAduLine(c: Ctx): Block[] {
   return [p("The Senate ADU bill, ", ...bills("SB 1346"), ", in its official run: ", ...(q ? [q[1], " homes statewide (", I80, " range ", q[0], " to ", q[2], ")"] : [NA]),
     ", over the same five years, relative to current law. It is read as not reaching Philadelphia and Pittsburgh; the district report sets the two bills side by side.")];
 }
-const TRACKED_NAMES: Partial<Record<PolicyId, string>> = { hb2185: "HB 2185", hb2186: "HB 2186", sb1346: "SB 1346" };
+const TRACKED_NAMES: Partial<Record<PolicyId, string>> = { hb2185: "HB 2185", hb2186: "HB 2186", sb1346: "SB 1346", hb2155: "HB 2155" };
 
 // ---------------------------------------------------------------- 3. plain-language summary
 

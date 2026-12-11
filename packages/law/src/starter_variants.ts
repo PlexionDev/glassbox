@@ -102,15 +102,21 @@ export function starterVariants(build: Build, snaps: Snap[]): Record<string, unk
 /** D-428: each tracked bill's printer's number and last recorded action, as the snapshot's bill records hold them, for the
  *  briefing memo's status line; as_of is the snapshot's date. */
 export const TRACKED = ["HB 2185", "HB 2186", "SB 1346"];
+/** Tracked bills the snapshot holds no record for (HB 2155, the parking-minimums bill): their status comes from the committed
+ *  bill definition (bills/definitions/<bill>.json, the official record read by the bill watch). */
+export const FROM_DEFINITION = ["HB 2155"];
 type BillStatus = { bill: string; version: string; last_action: string; outcome?: string; as_of: string };
 const REPO = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 /** Paul's ruling of 2026-12-10: a bill that died is said so in the record's exact words. The outcome is copied from the
  *  committed bill definition (bills/definitions/<bill>.json status.outcome, read from the official record by the bill
  *  watch); the version, last action and date stay the snapshot's. */
-export function billOutcome(number: string): string | undefined {
+type Definition = { printers_number?: string | number; status?: { as_of?: string; last_action?: string; outcome?: string } };
+function definition(number: string): Definition | undefined {
   const f = join(REPO, "bills", "definitions", `${number.replace(/\s+/g, "").toLowerCase()}.json`);
-  if (!existsSync(f)) return undefined;
-  const o = (JSON.parse(readFileSync(f, "utf8")) as { status?: { outcome?: string } }).status?.outcome;
+  return existsSync(f) ? (JSON.parse(readFileSync(f, "utf8")) as Definition) : undefined;
+}
+export function billOutcome(number: string): string | undefined {
+  const o = definition(number)?.status?.outcome;
   return typeof o === "string" && o ? o : undefined;
 }
 export function billStatus(snap: Snap | undefined): Record<string, BillStatus> {
@@ -119,6 +125,12 @@ export function billStatus(snap: Snap | undefined): Record<string, BillStatus> {
     const last = r.status_history?.at(-1);
     const outcome = billOutcome(r.number);
     if (TRACKED.includes(r.number) && last) out[r.number] = { bill: r.number, version: last.version, last_action: last.action, ...(outcome ? { outcome } : {}), as_of: snap!.snapshot_date };
+  }
+  for (const number of FROM_DEFINITION) {
+    const d = definition(number);
+    if (out[number] || !d?.status?.last_action || !d.status.as_of || d.printers_number === undefined) continue;
+    const outcome = billOutcome(number);
+    out[number] = { bill: number, version: `PN ${d.printers_number}`, last_action: d.status.last_action, ...(outcome ? { outcome } : {}), as_of: d.status.as_of };
   }
   return out;
 }

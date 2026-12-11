@@ -166,3 +166,14 @@ def test_no_document_calls_the_dead_bills_pending():
     for bill in ("HB 2186", "SB 1346", "HB 2185", "HB 2155"):
         row = next(ln for ln in claude.splitlines() if ln.startswith(f"| **{bill}**"))
         assert "died at the end of the 2025 to 2026 session; analyzed as a proposal" in row, bill
+
+
+def test_every_dead_bill_has_its_outcome_in_the_data():
+    """Paul's ruling of 2026-12-10: the status is data the app reads. All four bills carry the outcome in their definitions
+    and in the app's bills bundle (built by node packages/law/src/cli.ts starter-variants)."""
+    died = "died at the end of the 2025 to 2026 session; analyzed as a proposal"
+    status = json.loads((ROOT / "app/public/bundles/pa/bills.json").read_text())["bill_status"]
+    for bill in ("HB 2186", "SB 1346", "HB 2185", "HB 2155"):
+        assert status.get(bill, {}).get("outcome") == died, f"bills.json: {bill}"
+        d = json.loads((ROOT / "bills/definitions" / f"{bill.replace(' ', '').lower()}.json").read_text())
+        assert d["status"].get("outcome") == died, f"definition: {bill}"
