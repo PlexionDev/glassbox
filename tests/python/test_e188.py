@@ -693,6 +693,16 @@ def test_the_real_checkout_holds_the_one_result_and_refuses_any_rerun():
     assert _scored_sha256(committed) == E188_RESULT_SHA256
     for rel in (S.RESULT, U.UNLOCK, S.STARTED, S.RECOVERY):
         assert subprocess.run(["git", "-C", str(ROOT), "ls-files", "--error-unmatch", rel], capture_output=True).returncode == 0, f"{rel} is not committed"
+        if rel == S.RESULT:
+            # D-455 follow-up: the result may differ from HEAD only by the historical label (a merge tests the labelled file
+            # against the pre-merge commit). The scored content of both equals the pinned one, and no other key differs.
+            from pipeline import e188_historical_label as L
+            work = (ROOT / rel).read_bytes()
+            assert _scored_sha256(work) == _scored_sha256(committed) == E188_RESULT_SHA256, f"{rel}: scored content differs from the commit"
+            a, b = json.loads(work), json.loads(committed)
+            changed = {k for k in set(a) | set(b) if a.get(k, None) != b.get(k, None) or (k in a) != (k in b)}
+            assert changed <= set(L.NEW_KEYS), f"{rel}: keys other than the historical label differ from the commit: {sorted(changed - set(L.NEW_KEYS))}"
+            continue
         assert subprocess.run(["git", "-C", str(ROOT), "diff", "--quiet", "HEAD", "--", rel]).returncode == 0, f"{rel} differs from the commit"
     res = json.loads((ROOT / S.RESULT).read_text())
     assert res["experiment"] == "E-188" and res["mode"] == "confirmation" and res["verdict"] == "FAIL"
