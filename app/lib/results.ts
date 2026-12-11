@@ -11,7 +11,7 @@
  * Inputs/outputs: plain values; no I/O.
  */
 import type { AnswersFile, Choice, Economy } from "./answers.ts";
-import { AREA_NOTE, YOURS_NOTE, baselineFacts, factLines, knownFacts, type KnownFactsView } from "./knownFacts.ts";
+import { AREA_NOTE, YOURS_NOTE, baselineFacts, factLines, knownFacts, type Backtests, type KnownFactsView } from "./knownFacts.ts";
 import { plainCodes } from "./plain.ts";
 import { formatCount } from "./stats.ts";
 
@@ -21,7 +21,8 @@ export type ResultKind = "official" | "exact" | "approximate" | "none";
 /** How a figure reads where a bill reaches no home: settled ("not reached") or a reading that is a question for counsel. */
 export type Reach = "not_reached" | "uncertain" | null;
 /** The range in the answer sentence: always named an 80% range, with the share of outcomes expected outside it. */
-export const OUTSIDE_RANGE = "about one outcome in five falls outside it";
+/** D-480 (judging panel): what the 80% range is, without promising how often real outcomes fall in it (the track-record line says that). */
+export const OUTSIDE_RANGE = "four in every five of the model's simulated futures fall inside it";
 const rangePhrase = (q: Q) => `with an 80% range of ${formatCount(q[0])} to ${formatCount(q[2])} (${OUTSIDE_RANGE})`;
 
 export function answerLine(o: { policy: string | null; based?: string | null; q: Q | null; current: Q | null; area: string; period: string; kind: ResultKind; economy: Economy; reason?: string | null; notAvailable?: string | null; reach?: Reach; uncertainWhere?: string | null }): string {
@@ -47,12 +48,15 @@ export function answerLine(o: { policy: string | null; based?: string | null; q:
  * coverage where the page has the figure); a note for an area below the state or for your own settings. `range` is the
  * range the page shows beside it (the bundle's own range when absent); `facts` is null when there is nothing to say.
  */
-export function knownPlain(a: AnswersFile, c: Choice | null, e: Economy, o: { state: boolean; kind: ResultKind; range?: Q | null; coverage?: string | null }): { facts: KnownFactsView | null; note: string | null } {
+export function knownPlain(a: AnswersFile, c: Choice | null, e: Economy, o: { state: boolean; county?: boolean; kind: ResultKind; range?: Q | null; backtests?: Backtests | null }): { facts: KnownFactsView | null; note: string | null } {
+  const bt = o.backtests ?? null;
   if (c && o.kind !== "official") return { facts: null, note: YOURS_NOTE };
+  // a county's current-law range was back-tested as a county range; other areas below the state were not
+  if (!c && o.county && o.range) return { facts: baselineFacts({ p10: o.range[0], p90: o.range[2] }, bt, "county"), note: null };
   if (!o.state) return { facts: null, note: c || o.range ? AREA_NOTE : null };
-  if (!c) return { facts: o.range ? baselineFacts({ p10: o.range[0], p90: o.range[2] }, o.coverage ?? null) : null, note: null };
+  if (!c) return { facts: o.range ? baselineFacts({ p10: o.range[0], p90: o.range[2] }, bt) : null, note: null };
   if (c.not_available) return { facts: null, note: null };
-  const k = knownFacts(a, c, e);
+  const k = knownFacts(a, c, e, { backtests: bt });
   if (!k) return { facts: null, note: null };
   return { facts: o.range ? factLines({ p10: o.range[0], p90: o.range[2] }, k.lines[1]!.text, k.lines[2]!.text) : k, note: null };
 }

@@ -31,8 +31,10 @@ import {
 import { evidenceLabels, f5SettingKey, leversQuery, loadLevers, overlayWorkspace, parseLevers, resolveLevers, resultLabel, type LeversFile, type Resolved, type Settings } from "../../../lib/levers.ts";
 import { MEDIANS_NOTE, answerLine, knownPlain, workspaceCaveats } from "../../../lib/results.ts";
 import { KnownFacts } from "../KnownFacts.tsx";
-import { baselineCoverage, bustCoverage, censusBasis, lowerEstimates, parseDisplayFigures, stateCoverage, type DisplayFiguresFile } from "../../../lib/displayFigures.ts";
-import { BustCoverage, LowerEstimates } from "./RangeContext.tsx";
+import { backtests, bustCoverage, censusBasis, lowerEstimates, parseDisplayFigures, stateCoverage, type DisplayFiguresFile } from "../../../lib/displayFigures.ts";
+import { BustCoverage, LowerEstimates, useLockedAdu } from "./RangeContext.tsx";
+import { ResultLabel } from "../ResultLabel.tsx";
+import { SCENARIO_NOTE, isDemoted, resultLabel as plainLabel } from "../../../lib/resultLabels.ts";
 import { CaveatLine } from "./CaveatLine.tsx";
 import { DOC_KINDS } from "../../../lib/outputs/generate.ts";
 import { namedCodes, plainCodes } from "../../../lib/plain.ts";
@@ -109,6 +111,7 @@ export function Workspace() {
   const [market, setMarket] = useState<MarketBundle | null>(null);
   const [marketErr, setMarketErr] = useState<string | null>(null);
   const [figs, setFigs] = useState<DisplayFiguresFile | null>(null);
+  const adu = useLockedAdu();
   const [allSources, setAllSources] = useState(false);
   // D-442: the bill watch (bills/watch.py) for the Policy picker; if it fails to load, the picker shows no watch line
   const [watch, setWatch] = useState<BillWatchFile | null>(null);
@@ -293,7 +296,8 @@ export function Workspace() {
   const stateCov = stateCoverage(figs); // D-441: the state ranges' measured back-test coverage
   const answerSrc = choice ? (st === "PA" ? citeSource(wsE, forecast?.addedFive ?? null) : src.results) : st === "PA" ? citeSource(wsE, forecast?.currentFive ?? null) : src.results;
   // D-480: what is known (range, data, track record) in place of the withdrawn confidence label
-  const knownLines = !na && !reach && (choice ? addedQ : currentQ) ? knownPlain(answers, choice, view.economy, { state: view.geo.kind === "state", kind: resolved.kind, range: choice ? addedQ : currentQ, coverage: view.economy === "typical" ? baselineCoverage(figs) : null }) : null;
+  const demoted = !!choice && isDemoted(choice);
+  const knownLines = !na && !reach && (choice ? addedQ : currentQ) ? knownPlain(answers, choice, view.economy, { state: view.geo.kind === "state", county: view.geo.kind === "county", kind: resolved.kind, range: choice ? addedQ : currentQ, backtests: backtests(figs) }) : null;
 
   // ------------------------------------------------ results inputs
   const lots = (() => {
@@ -406,7 +410,17 @@ export function Workspace() {
       </section>
 
       <section className={`ws-card ws-answer ${yours ? "ws-answer-yours" : ""}`} id="ws-answer" aria-labelledby="ws-answer-title">
-        <h1 id="ws-answer-title" className="ws-h1 ws-answer-line" aria-live="polite" aria-atomic="true"><span className="ws-fig" title={namedCodes(answerSrc)} data-src={answerSrc}>{answer}</span></h1>
+        {/* Paul (2026-12-10): missing middle, fees, parking and transit leave the headline: the heading names the scenario,
+            the plain label comes before any number, and the figure follows as a scenario line */}
+        {demoted ? <>
+          <h1 id="ws-answer-title" className="ws-h1">Scenario: {choice!.label}</h1>
+          <ResultLabel label={plainLabel(choice!, adu)} />
+          <p className="answer-scenario" data-scenario="true">{SCENARIO_NOTE}</p>
+          <p className="ws-answer-scenario" aria-live="polite" aria-atomic="true"><span className="ws-fig" title={namedCodes(answerSrc)} data-src={answerSrc}>{answer}</span></p>
+        </> : <>
+          {choice && <ResultLabel label={plainLabel(choice, adu)} />}
+          <h1 id="ws-answer-title" className="ws-h1 ws-answer-line" aria-live="polite" aria-atomic="true"><span className="ws-fig" title={namedCodes(answerSrc)} data-src={answerSrc}>{answer}</span></h1>
+        </>}
         <CaveatLine set={caveatsHere} where="answer" />
         <LowerEstimates rows={lower} range={addedQ ? `${formatCount(addedQ[0])} to ${formatCount(addedQ[2])}` : null} q={addedQ} mark={censusBasis(figs, st, view.policy)} src={answerSrc} />
         {(addedQ || (!choice && currentQ)) && !reach && <BustCoverage line={bust} />}

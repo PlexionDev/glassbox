@@ -11,9 +11,11 @@ import { comboFor } from "../../lib/combos.ts";
 import { ShowMath, type MathFocus } from "./ShowMath.tsx";
 import { readParam, writeParams } from "./url.ts";
 import { useAnswers, useStateIndex } from "./useAnswers.ts";
-import { censusBasis } from "../../lib/displayFigures.ts";
-import { MiddleRange, useDisplayFigures } from "./workspace/RangeContext.tsx";
-import { knownFacts } from "../../lib/knownFacts.ts";
+import { backtests, censusBasis } from "../../lib/displayFigures.ts";
+import { MiddleRange, useDisplayFigures, useLockedAdu } from "./workspace/RangeContext.tsx";
+import { knownFacts, plainLimit } from "../../lib/knownFacts.ts";
+import { resultLabel } from "../../lib/resultLabels.ts";
+import { ResultLabel } from "./ResultLabel.tsx";
 import { KnownFacts } from "./KnownFacts.tsx";
 
 const MAX = 4;
@@ -28,6 +30,7 @@ export function Compare() {
   const { answers, error } = useAnswers(folder);
   const combos = useCombos(folder);
   const figs = useDisplayFigures();
+  const adu = useLockedAdu();
 
   // Default picks: the first two bills, or the first two choices.
   useEffect(() => {
@@ -92,6 +95,7 @@ export function Compare() {
               return (
                 <article key={c.id} className="compare-card" aria-labelledby={`cmp-${c.id}`}>
                   <h2 id={`cmp-${c.id}`}>{c.label}</h2>
+                  <ResultLabel label={resultLabel(c, adu)} className="text-small" />
                   {c.stand_in && <p><span className="badge badge-stand-in">{c.stand_in}</span></p>}
                   <p className="text-small">{c.description}</p>
                   <RangeBar lo={r.five_year.p10} mid={r.five_year.p50} hi={r.five_year.p90} max={max} wide />
@@ -104,7 +108,7 @@ export function Compare() {
                   {c.sensitivity_note && <p className="text-small answer-caution">{plainCodes(c.sensitivity_note)}</p>}
                   {c.back_tested === false && <p className="text-small">No odds: this result's method has not been back-tested on past reforms.</p>}
                   {showsOdds(c) && <p className="text-small">Chance it adds any homes: {formatChance(o.any)}. Chance it clears the meaningful threshold (at least {formatCount(o.threshold)} homes, {pct}% of the {formatCount(o.baseline_median)} likely under current law): {formatChance(o.meaningful)}.</p>}
-                  <KnownFacts facts={knownFacts(answers, c, econ)} className="text-small" onAbout={openAboutLabels} />
+                  <KnownFacts facts={knownFacts(answers, c, econ, { backtests: backtests(figs) })} className="text-small" onAbout={openAboutLabels} />
                   {zoningLine(c) && <p className="text-small" data-zoning="borrowed">{zoningLine(c)}</p>}
                   {c.separate_lines.map((l) => <p key={l.id} className="text-small separate-line">{l.in_headline ? (econ !== "typical" ? "Part of the typical-economy figure" : "Included") : "Separate line, not added"}: {l.label}: <RangeText q={l.five_year} choice={c} what={l.label} onShowMath={openMath} steps={l.steps} /> added homes, relative to current law.</p>)}
                   <p className="text-small">{whyLine(c) ?? "No precomputed sensitivity panel for this reform."}</p>
@@ -130,7 +134,7 @@ export function Compare() {
           <AboutLabels answers={answers} />
           <details className="panel">
             <summary>Limits</summary>
-            <ul className="limits-list">{answers.limits.map((l) => <li key={l}>{l}</li>)}</ul>
+            <ul className="limits-list">{answers.limits.map((l) => <li key={l}>{plainLimit(l)}</li>)}</ul>
           </details>
           <ShowMath answers={answers} focus={math} onClose={() => setMath(null)} />
         </>

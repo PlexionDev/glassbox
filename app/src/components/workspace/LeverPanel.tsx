@@ -10,12 +10,13 @@
  */
 import { formatCount } from "../../../lib/stats.ts";
 import {
-  LEVER_GROUPS, OPT_DISTRICT_NOTE, OPT_SHARE_DEFINITION, POLICY_LEVERS, SEPARATE_LINES, commandFor, effectiveSettings, ledger, optOutShareExample, optOutView, separateLines, settingText,
+  LEVER_GROUPS, OPT_DISTRICT_NOTE, OPT_SHARE_DEFINITION, POLICY_LEVERS, SEPARATE_LINES, commandFor, effectiveSettings, ledger, leverEvidence, optOutShareExample, optOutView, separateLines, settingText,
   type LeverId, type LeversFile, type Resolved, type Settings,
 } from "../../../lib/levers.ts";
 import type { Geo, PolicyId } from "../../../lib/workspace.ts";
 import { useState } from "react";
 import { PanelSources } from "./Sources.tsx";
+import { useDisplayFigures } from "./RangeContext.tsx";
 
 const pct1 = (x: number) => `${(Math.abs(x) * 100).toFixed(1)}%`;
 
@@ -24,6 +25,7 @@ export function LeverPanel({ f, policy, policyLabel, user, onChange, onReset, re
   resolved: Resolved; areaName: string; available: boolean; geo: Geo;
 }) {
   const [full, setFull] = useState(false);
+  const figs = useDisplayFigures(); // D-480: figures a lever's evidence quotes (the fee response, from the published run)
   const p = POLICY_LEVERS[policy];
   const eff = effectiveSettings(policy, user);
   const changes = ledger(policy, user);
@@ -64,7 +66,7 @@ export function LeverPanel({ f, policy, policyLabel, user, onChange, onReset, re
                     : <div role="radiogroup" aria-labelledby={`lv-${d.id}`} className="ws-lever-choices">
                       {c.options.filter((o) => !o.only || o.only.includes(policy)).map((o) => <label key={o.value}><input type="radio" name={`lv-${d.id}`} value={o.value} checked={v === o.value} onChange={() => set(c.lever, o.value)} /> {o.label}</label>)}
                     </div>}
-                  <p className="ws-note">{d.plain} Official: {settingText(c.lever, off)} ({d.source}). Evidence: {d.evidence}.</p>
+                  <p className="ws-note">{d.plain} Official: {settingText(c.lever, off)} ({d.source}). Evidence: {leverEvidence(d, figs)}.</p>
                   {d.caveat && <p className="ws-caveat" data-lever-caveat={c.lever}>{d.caveat}</p>}
                   {c.lever === "opt_out_share" && example && <p className="ws-caveat" data-opt-share-note="1">{OPT_SHARE_DEFINITION} For example, at a 25% share the statewide fee result falls by {example.map((x) => `${Math.round(x.low * 100)}% to ${Math.round(x.high * 100)}%${x.scenario === "fee_benchmark" ? "" : " for parking"}`).join(" and ")} (both opt-out forms, three choices of towns).</p>}
                 </div>
@@ -113,7 +115,7 @@ export function LeverPanel({ f, policy, policyLabel, user, onChange, onReset, re
                 <div role="radiogroup" aria-labelledby={`lv-${d.id}`} className="ws-lever-choices">
                   {c.options.map((o) => <label key={o.value}><input type="radio" name={`lv-${d.id}`} value={o.value} checked={v === o.value} onChange={() => set(c.lever, o.value)} /> {o.label}</label>)}
                 </div>
-                <p className="ws-note">{d.plain} Official: {settingText(c.lever, p?.official[c.lever])} ({d.source}). Evidence: {d.evidence}.</p>
+                <p className="ws-note">{d.plain} Official: {settingText(c.lever, p?.official[c.lever])} ({d.source}). Evidence: {leverEvidence(d, figs)}.</p>
                 {d.caveat && <p className="ws-caveat" data-lever-caveat={c.lever}>{d.caveat}</p>}
               </div>
             );
@@ -133,7 +135,7 @@ export function LeverPanel({ f, policy, policyLabel, user, onChange, onReset, re
               {LEVER_GROUPS.filter((d) => d.group === g).map((d) => (
                 <li key={d.id} data-lever-status={d.status}>
                   <strong>{d.label}</strong> <span className={`ws-chip ${d.status === "live" ? "ws-chip-live" : "ws-chip-later"}`}>{d.status === "live" ? `live${d.control && !own.has(d.control.lever) ? " for other policies" : ""}` : "planned"}</span>
-                  <span className="ws-note"> {d.plain} Official: {d.source}. Evidence: {d.evidence}.{d.why ? ` Why it is not live: ${d.why}` : ""}</span>
+                  <span className="ws-note"> {d.plain} Official: {d.source}. Evidence: {leverEvidence(d, figs)}.{d.why ? ` Why it is not live: ${d.why}` : ""}</span>
                 </li>
               ))}
             </ul>

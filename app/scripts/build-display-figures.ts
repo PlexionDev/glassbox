@@ -25,6 +25,11 @@ export const SOURCES = {
   e074pa: "validation/experiments/e074/rerun/run_42.json",
   e074nh: "validation/experiments/e074/rerun/run_33.json",
   e188: "validation/accuracy/e188_result.json",
+  // D-480 (coordinator, judging panel): what the back-tests measured for each level of range, beside every range
+  hum: "validation/humming.json",
+  // D-480 (coordinator): the fee benchmark's implied construction response per 1% cost cut, as the published run states it
+  run: "docs/generated/runs/pa.json",
+  e189: "validation/accuracy/e189_result.json",
   // E-200 (D-441): the same back-test rows after the widening (in-sample)
   e200: "validation/e200/calibration.json",
 } as const;
@@ -44,6 +49,17 @@ const SPEC: Record<string, { src: Src; ptr: string; rule: DisplayFigure["rule"];
   bust_state_y2_6: { src: "e188", ptr: "/humming_criteria/y2_6/freeze3/1_calibration/state/coverage_80", rule: "pct", dp: 1 },
   bust_county_y1_5: { src: "e188", ptr: "/humming_criteria/y1_5/freeze3/1_calibration/county/coverage_80", rule: "pct", dp: 1 },
   bust_county_y2_6: { src: "e188", ptr: "/humming_criteria/y2_6/freeze3/1_calibration/county/coverage_80", rule: "pct", dp: 1 },
+  // D-480: the measured hit rate of the published ranges by level, from committed, published validation results: state and
+  // county five-year ranges on the rolling-origin back-test (humming criterion 1, the gating rows), counties that permit
+  // fewer than 20 homes in the five years before (E-188 size band 1, years one to five) and counties so far this year (E-189)
+  state_all_5y: { src: "hum", ptr: "/criteria/0/rows/12/coverage_80", rule: "pct", dp: 1 },
+  county_all_5y: { src: "hum", ptr: "/criteria/0/rows/0/coverage_80", rule: "pct", dp: 1 },
+  county_small_y1_5: { src: "e188", ptr: "/by_size_band/y1_5/1/freeze3/coverage_80", rule: "pct", dp: 1 },
+  county_this_year: { src: "e189", ptr: "/county/arms/freeze3/coverage80", rule: "pct", dp: 1 },
+  // D-480: the published figure is the median over the draws (D-230), with its 80% range; the lever panel reads these
+  fee_response_p10: { src: "run", ptr: "/scenarios/4/implied_output_response_per_1pct_cost_cut/p10", rule: "dp2", dp: 2 },
+  fee_response_p50: { src: "run", ptr: "/scenarios/4/implied_output_response_per_1pct_cost_cut/p50", rule: "dp2", dp: 2 },
+  fee_response_p90: { src: "run", ptr: "/scenarios/4/implied_output_response_per_1pct_cost_cut/p90", rule: "dp2", dp: 2 },
   widened_state_y1_5: { src: "e200", ptr: "/windows/h1_5/state/in_sample_production/coverage_80_after", rule: "pct", dp: 1 },
   widened_state_y2_6: { src: "e200", ptr: "/windows/h2_6/state/in_sample_production/coverage_80_after", rule: "pct", dp: 1 },
   widened_county_y1_5: { src: "e200", ptr: "/windows/h1_5/county/in_sample_production/coverage_80_after", rule: "pct", dp: 1 },
@@ -66,6 +82,7 @@ export function at(doc: unknown, ptr: string): unknown {
 /** The shown text under a rule: a whole number with separators, two significant figures, or a percent with dp decimals. */
 export function shown(v: number, rule: DisplayFigure["rule"], dp = 0): string {
   if (rule === "int") return Math.round(v).toLocaleString("en-US");
+  if (rule === "dp2") return v.toFixed(2);
   if (rule === "sig2") { const p = 10 ** (Math.floor(Math.log10(Math.abs(v))) - 1); return (Math.round(v / p) * p).toLocaleString("en-US"); }
   return `${(100 * v).toFixed(dp)}%`;
 }
@@ -82,7 +99,7 @@ export function buildDisplayFigures(): DisplayFiguresFile {
   for (const [id, s] of Object.entries(SPEC)) {
     const v = at(docs[s.src], s.ptr);
     if (typeof v !== "number") throw new Error(`${id}: ${s.ptr} is not a number`);
-    figures[id] = { src: s.src, ptr: s.ptr, rule: s.rule, ...(s.dp !== undefined ? { dp: s.dp } : {}), text: shown(v, s.rule, s.dp) };
+    figures[id] = { src: s.src, ptr: s.ptr, rule: s.rule, ...(s.dp !== undefined ? { dp: s.dp } : {}), text: shown(v, s.rule, s.dp), value: v };
   }
   return {
     schema_version: "0.1", decision: "D-360",
@@ -91,8 +108,15 @@ export function buildDisplayFigures(): DisplayFiguresFile {
   };
 }
 
+/** The widened (E-200) figures are written only with the widened ranges they describe, which the published bundles do not carry yet. */
+export const WIDENED_ONLY = /^(?:widened_|state_fast_|state_other_)/;
+
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const doc = buildDisplayFigures();
+  if (!process.argv.includes("--widened")) {
+    for (const id of Object.keys(doc.figures)) if (WIDENED_ONLY.test(id)) delete doc.figures[id];
+    delete doc.sources["e200"];
+  }
   writeFileSync(join(ROOT, "app", "public", "bundles", "display_figures.json"), JSON.stringify(doc) + "\n");
   console.log(`wrote app/public/bundles/display_figures.json: ${Object.keys(doc.figures).length} figures`);
 }

@@ -11,10 +11,12 @@ import { fetchReader } from "../../lib/loader.ts";
 import { lensView, type LensArea, type LensIndex, type LensPick } from "../../lib/funnel.ts";
 import { decodeLensArea } from "../../lib/lensFormat.ts";
 import type { PolicyId } from "../../lib/workspace.ts";
-import { baselineCoverage, censusBasis } from "../../lib/displayFigures.ts";
-import { baselineFacts, knownFacts } from "../../lib/knownFacts.ts";
+import { backtests, censusBasis } from "../../lib/displayFigures.ts";
+import { baselineFacts, knownFacts, plainLimit } from "../../lib/knownFacts.ts";
 import { KnownFacts } from "./KnownFacts.tsx";
-import { MiddleRange, useDisplayFigures } from "./workspace/RangeContext.tsx";
+import { MiddleRange, useDisplayFigures, useLockedAdu } from "./workspace/RangeContext.tsx";
+import { ResultLabel } from "./ResultLabel.tsx";
+import { SCENARIO_NOTE, isDemoted, resultLabel } from "../../lib/resultLabels.ts";
 
 /**
  * Lane L item 2 (D-397): the guided answer's Five Lenses read the state's lens file (bundles/pa/lenses/state/42.json,
@@ -67,6 +69,7 @@ export function openAboutLabels(): void {
 
 export function AnswerCard({ answers, choice, economy, onShowMath }: { answers: AnswersFile; choice: Choice; economy: Economy; onShowMath: OpenMath }) {
   const figs = useDisplayFigures();
+  const adu = useLockedAdu();
   const parts = answerParts(answers, choice, economy);
   const run = answers.runs[choice.run]!;
   if (!parts) return <p className="notice">No result for {choice.label} under this economy in the run.</p>;
@@ -87,7 +90,10 @@ export function AnswerCard({ answers, choice, economy, onShowMath }: { answers: 
     <section className="answer" aria-labelledby="answer-title">
       <h2 id="answer-title">{answers.state}: {choice.label}{choice.stand_in && <> <span className="badge badge-stand-in">{choice.stand_in}</span></>}</h2>
       <div aria-live="polite">
-        <p className="answer-sentence"><Parts parts={parts} choice={choice} onShowMath={onShowMath} /></p>
+        {/* Paul (2026-12-10): the plain label comes before any number; a demoted result is a scenario, not the headline */}
+        <ResultLabel label={resultLabel(choice, adu)} />
+        {isDemoted(choice) && <p className="answer-scenario" data-scenario="true">{SCENARIO_NOTE}</p>}
+        <p className={isDemoted(choice) ? "answer-line" : "answer-sentence"}><Parts parts={parts} choice={choice} onShowMath={onShowMath} /></p>
         {choice.headline_caution && <p className="answer-line answer-caution">{plainCodes(choice.headline_caution)}</p>}
         {choice.alternative_estimate && <p className="answer-line">{plainCodes(choice.alternative_estimate)}</p>}
         {choice.sensitivity_note && <p className="answer-line answer-caution">{plainCodes(choice.sensitivity_note)}</p>}
@@ -98,7 +104,7 @@ export function AnswerCard({ answers, choice, economy, onShowMath }: { answers: 
         {o && <p className="answer-line">{o.meaningful}</p>}
         {choice.back_tested === false && <p className="answer-line text-small">No odds are given for this result: its method has not been back-tested on past reforms, so only the range is shown.</p>}
         <RangesNote ranges={answers.ranges} />
-        <KnownFacts facts={knownFacts(answers, choice, economy)} onAbout={openAboutLabels} />
+        <KnownFacts facts={knownFacts(answers, choice, economy, { backtests: backtests(figs) })} onAbout={openAboutLabels} />
         {zoningLine(choice) && <p className="answer-line text-small" data-zoning="borrowed">{zoningLine(choice)}</p>}
         <StateLenses state={answers.state_abbr} policy={choice.id} />
       </div>
@@ -121,7 +127,7 @@ export function AnswerCard({ answers, choice, economy, onShowMath }: { answers: 
         </p>
       )}
       <p className="text-note">Current law (the baseline) for comparison: <RangeText q={r.baseline_five_year} choice={choice} what="homes likely permitted under current law" onShowMath={onShowMath} /> homes permitted over the same years.</p>
-      <KnownFacts facts={baselineFacts(r.baseline_five_year, economy === "typical" ? baselineCoverage(figs) : null)} className="known-facts-baseline" />
+      <KnownFacts facts={baselineFacts(r.baseline_five_year, backtests(figs))} className="known-facts-baseline" />
 
       {choice.literature && (
         <div className="literature-benchmark" role="note" aria-label="Literature benchmark">
@@ -140,7 +146,7 @@ export function AnswerCard({ answers, choice, economy, onShowMath }: { answers: 
       <details>
         <summary>Limits</summary>
         <ul className="limits-list">
-          {answers.limits.map((l) => <li key={l}>{plainCodes(l)}</li>)}
+          {answers.limits.map((l) => <li key={l}>{plainCodes(plainLimit(l))}</li>)}
           {choice.limits.map((l) => <li key={l} className="text-note">{plainCodes(l)}</li>)}
         </ul>
       </details>

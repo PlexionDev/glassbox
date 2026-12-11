@@ -23,8 +23,18 @@ export type FactKey = keyof typeof FACT_LABELS;
 export interface FactLine { key: FactKey; label: string; text: string }
 export interface KnownFactsView { lines: FactLine[] }
 
-/** The chance an 80% range holds the outcome, in the words Paul approved. */
-export const RANGE_CHANCE = "4 in 5 chance";
+/**
+ * What the 80% range is, in words: a statement about the model's own simulated futures, not a promise about real
+ * outcomes. How often such ranges really held the outcome is the track record's (the measured back-test hit rate by
+ * level; coordinator ruling from the judging panel, 2026-12-10, which replaced Paul's first wording, "4 in 5 chance").
+ */
+export const RANGE_CHANCE = "in four of every five of the model's simulated futures";
+
+/** The measured back-test hit rates of the published ranges, by level, as shown (app/lib/displayFigures.ts backtests()). */
+export interface Backtests {
+  state: { all: string; bust1: string; bust2: string };
+  county: { all: string; bust1: string; small: string; year: string };
+}
 
 // ---------------------------------------------------------------- wording (the rules app/display_rules.json publishes)
 
@@ -52,7 +62,9 @@ export const ZONING_WORDS = {
 /** Track record lines. {n} is a count in words, {cases} the retrocasts' labels, {against} those that went the other way. */
 export const TRACK_WORDS = {
   baseline: "Back-tested against past permit history.",
-  baseline_coverage: "Back-tested against past permit history: in back-tests that ran into a bust, the state 80% range held the real count {coverage} of the time over years one to five.",
+  baseline_state: "Back-tested against past permit history: state ranges held the real count {all} of the time, but only {bust1} over years one to five and {bust2} over years two to six when those years ran into a bust.",
+  baseline_county: "Back-tested against past permit history: county ranges held the real count {all} of the time, {bust1} when the years ran into a bust, {small} for counties that permit fewer than twenty homes in five years, and {year} so far this year.",
+  reform_range: "The range of added homes has no back-test of its own; the state current-law ranges it rests on held the real count {all} of the time, but only {bust1} and {bust2} when the years ran into a bust.",
   none: "Not yet tested against a past reform of this kind.",
   lever_confirmed: "Not yet tested against a past reform of this kind; its rule passed a check on cases it was not fitted to.",
   lever_unconfirmed: "Not yet tested against a past reform of this kind, and its rule has not passed a check on cases it was not fitted to.",
@@ -62,16 +74,24 @@ export const TRACK_WORDS = {
   open: "Checked against {n} past reforms{cases}; results not yet conclusive.",
   against: "Checked against {n} past reforms{cases}; in {k}{against} the change seen went the other way from the model's{tentative}.",
 } as const;
+/**
+ * The bundles' general limit on what a range is (written by app/scripts/build-bundles.ts) promised a hit rate ("about one
+ * outcome in five falls outside it"); it is shown in these words instead (no digit, so the documents quote it plainly).
+ */
+export const OLD_RANGE_LIMIT = "Each range is the 10th to 90th percentile of the simulated futures: about one outcome in five falls outside it.";
+export const RANGE_LIMIT = "Each range spans four in five of the model's simulated futures, not a promised hit rate; the track record says how often such ranges held.";
+export const plainLimit = (s: string): string => (s.trim() === OLD_RANGE_LIMIT ? RANGE_LIMIT : s);
+
 /** Said where a figure has no graded inputs of its own. */
 export const AREA_NOTE = "What is known is stated for the statewide result; this area's figure is a share of it.";
 export const YOURS_NOTE = "Your settings are an untested combination: not checked against past reforms or past permit history.";
 
 /** What the three lines are, in plain words ("About these labels" prints it; app/display_rules.json known_facts.plain). */
-export const KNOWN_PLAIN = "Beside each result, three short lines say what is known about it: the range it likely falls in, the data it is built on, and its track record against what really happened. They replace the single high, medium or low label shown before, which said little about why. They are display rules, not model outputs: they read the run's own range, the State Data Availability Ledger and the committed validation results, and change no number. Where a result is known to lean one way, such as missing middle running high, that warning is shown beside it as well.";
+export const KNOWN_PLAIN = "Beside each result, three short lines say what is known about it: the range of the model's simulated futures, the data it is built on, and its track record against what really happened, including how often ranges like it held the real count in back-tests. They replace the single high, medium or low label shown before, which said little about why. They are display rules, not model outputs: they read the run's own range, the State Data Availability Ledger and the committed validation results, and change no number. Where a result is known to lean one way, such as missing middle running high, that warning is shown beside it as well.";
 
 /** Every wording rule, in order: which line, when it applies, and the sentence (app/display_rules.json known_facts.wording). */
 export const WORDING_RULES: { line: FactKey; when: string; text: string }[] = [
-  { line: "range", when: "Every result: the low and high ends of its 80% range (the 10th and 90th percentiles of the simulated futures)", text: "Likely between {low} and {high} (4 in 5 chance)." },
+  { line: "range", when: "Every result: the low and high ends of its 80% range (the 10th and 90th percentiles of the simulated futures); how often such ranges held the real count is in the track record", text: `Between {low} and {high} ${RANGE_CHANCE}.` },
   { line: "data", when: "Current-law baseline", text: "Built on each county's own permit history (Census building permits)." },
   { line: "data", when: "ADU, missing-middle and transit-oriented results, with lot counts from county parcel records in every county the model fits", text: LOT_WORDS.all },
   { line: "data", when: "The same, in at least half of the counties", text: LOT_WORDS.most },
@@ -85,8 +105,10 @@ export const WORDING_RULES: { line: FactKey; when: string; text: string }[] = [
   { line: "data", when: "Added for missing middle where the single-family-only zoning share is borrowed from similar places in more than half of the counties", text: ZONING_WORDS.borrowed },
   { line: "data", when: "Added for missing middle where that share is assumed in more than half of the counties", text: ZONING_WORDS.assumed_most },
   { line: "data", when: "Added for missing middle where that share is assumed in some counties", text: ZONING_WORDS.assumed_some },
-  { line: "track", when: "Current-law baseline", text: TRACK_WORDS.baseline },
-  { line: "track", when: "Current-law baseline, typical economy, where the page has the back-test figure", text: TRACK_WORDS.baseline_coverage },
+  { line: "track", when: "Current-law baseline, where the page has no back-test figures", text: TRACK_WORDS.baseline },
+  { line: "track", when: "Current-law baseline for a state: the measured hit rate of state ranges on the rolling-origin back-test (validation/humming.json criterion 1) and in back-tests that ran into a bust (validation/accuracy/e188_result.json)", text: TRACK_WORDS.baseline_state },
+  { line: "track", when: "Current-law baseline for a county: the same for county ranges, for counties that permit few homes (the same file) and so far this year (validation/accuracy/e189_result.json)", text: TRACK_WORDS.baseline_county },
+  { line: "track", when: "Added after every bill or reform line below, where the page has the back-test figures", text: TRACK_WORDS.reform_range },
   { line: "track", when: "No past reform of this kind has been re-run (validation/humming.json, criterion 5)", text: TRACK_WORDS.none },
   { line: "track", when: "A policy lever with no past reform, whose check on cases it was not fitted to is confirmed (criterion 8)", text: TRACK_WORDS.lever_confirmed },
   { line: "track", when: "The same, not confirmed", text: TRACK_WORDS.lever_unconfirmed },
@@ -103,9 +125,9 @@ export function countWord(n: number): string {
 }
 const fill = (t: string, v: Record<string, string>) => t.replace(/\{(\w+)\}/g, (_, k: string) => v[k] ?? "");
 
-/** "Likely between 4,583 and 14,160 (4 in 5 chance)." */
+/** "Between 4,583 and 14,160 in four of every five of the model's simulated futures." */
 export function rangeFact(q: Pick<Quant, "p10" | "p90">): string {
-  return `Likely between ${formatCount(q.p10)} and ${formatCount(q.p90)} (${RANGE_CHANCE}).`;
+  return `Between ${formatCount(q.p10)} and ${formatCount(q.p90)} ${RANGE_CHANCE}.`;
 }
 
 /** The data-tier grade's inputs: the ledger tier, the counties with lot counts from county parcel records, zoning. */
@@ -135,14 +157,26 @@ export function dataFact(d: DataFacts): string {
 
 /** The validation grade's inputs (or the baseline's back-test). Case names are the retrocast labels as published. */
 export type TrackFacts =
-  | { kind: "baseline"; coverage: string | null }
+  | { kind: "baseline"; level: "state" | "county" }
   | { kind: "none" }
   | { kind: "lever"; confirmed: boolean }
   | { kind: "retrocasts"; cases: string[]; conclusive: number; against: string[]; againstConclusive: boolean };
-/** names: false leaves the case labels out (the generated documents, whose template text holds no digit). */
-export function trackFact(t: TrackFacts, o: { names?: boolean } = {}): string {
-  const names = o.names !== false;
-  if (t.kind === "baseline") return t.coverage ? fill(TRACK_WORDS.baseline_coverage, { coverage: t.coverage }) : TRACK_WORDS.baseline;
+export interface TrackOptions {
+  /** false leaves the case labels out (the generated documents, whose template text holds no digit). */
+  names?: boolean;
+  /** The measured back-test hit rates; with them the baseline states its own, and a reform the state ranges' it rests on. */
+  backtests?: Backtests | null;
+}
+export function trackFact(t: TrackFacts, o: TrackOptions = {}): string {
+  const bt = o.backtests ?? null;
+  if (t.kind === "baseline") {
+    if (!bt) return TRACK_WORDS.baseline;
+    return t.level === "county" ? fill(TRACK_WORDS.baseline_county, bt.county) : fill(TRACK_WORDS.baseline_state, bt.state);
+  }
+  const s = reformTrack(t, o.names !== false);
+  return bt ? `${s} ${fill(TRACK_WORDS.reform_range, bt.state)}` : s;
+}
+function reformTrack(t: Exclude<TrackFacts, { kind: "baseline" }>, names: boolean): string {
   if (t.kind === "none") return TRACK_WORDS.none;
   if (t.kind === "lever") return t.confirmed ? TRACK_WORDS.lever_confirmed : TRACK_WORDS.lever_unconfirmed;
   const n = t.cases.length;
@@ -214,7 +248,7 @@ export function trackFacts(a: AnswersFile, c: Choice): TrackFacts {
 }
 
 /** The three lines for a bill or reform under one economy; null where the run has no result (or no figure at all). */
-export function knownFacts(a: AnswersFile, c: Choice, e: Economy, o: { names?: boolean } = {}): KnownFactsView | null {
+export function knownFacts(a: AnswersFile, c: Choice, e: Economy, o: TrackOptions = {}): KnownFactsView | null {
   if (c.not_available) return null;
   const r = c.conditions[e];
   if (!r) return null;
@@ -223,9 +257,14 @@ export function knownFacts(a: AnswersFile, c: Choice, e: Economy, o: { names?: b
 
 /** Data line for the current-law baseline: it rests on each county's own permit history (Census building permits). */
 export const BASELINE_DATA = "Built on each county's own permit history (Census building permits).";
-/** The three lines for the current-law baseline; coverage is the generated back-test figure, where the page has it. */
-export function baselineFacts(q: Pick<Quant, "p10" | "p90">, coverage: string | null = null): KnownFactsView {
-  return factLines(q, BASELINE_DATA, trackFact({ kind: "baseline", coverage }));
+/** The three lines for the current-law baseline of a state or a county, with the measured back-test hit rates where the page has them. */
+export function baselineFacts(q: Pick<Quant, "p10" | "p90">, backtests: Backtests | null = null, level: "state" | "county" = "state"): KnownFactsView {
+  return factLines(q, BASELINE_DATA, trackFact({ kind: "baseline", level }, { backtests }));
+}
+
+/** A wording template split at its {placeholders}, for the generated documents (which anchor each figure). */
+export function templateParts(t: string): (string | { key: string })[] {
+  return t.split(/(\{\w+\})/).filter(Boolean).map((x) => (/^\{\w+\}$/.test(x) ? { key: x.slice(1, -1) } : x));
 }
 
 /** The stored grade reasons for the details view, with the grade words taken out (no high, medium or low label). */

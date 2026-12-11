@@ -75,23 +75,23 @@
   },
   "known_facts": {
     "decision": "D-480",
-    "plain": "Beside each result, three short lines say what is known about it: the range it likely falls in, the data it is built on, and its track record against what really happened. They replace the single high, medium or low label shown before, which said little about why. They are display rules, not model outputs: they read the run's own range, the State Data Availability Ledger and the committed validation results, and change no number. Where a result is known to lean one way, such as missing middle running high, that warning is shown beside it as well.",
+    "plain": "Beside each result, three short lines say what is known about it: the range of the model's simulated futures, the data it is built on, and its track record against what really happened, including how often ranges like it held the real count in back-tests. They replace the single high, medium or low label shown before, which said little about why. They are display rules, not model outputs: they read the run's own range, the State Data Availability Ledger and the committed validation results, and change no number. Where a result is known to lean one way, such as missing middle running high, that warning is shown beside it as well.",
     "labels": {
       "range": "Range",
       "data": "Data",
       "track": "Track record"
     },
-    "range_chance": "4 in 5 chance",
+    "range_chance": "in four of every five of the model's simulated futures",
     "sources": {
-      "range": "the result's 80% range (P10 to P90) as the run wrote it",
+      "range": "the result's 80% range (P10 to P90) as the run wrote it: four in every five of the model's simulated futures, not a promised hit rate",
       "data": "confidence.data: the ledger tier (data-catalog/coverage-matrix.json) and, for reforms that count eligible lots, the counties whose lot counts come from county parcel records (run JSON eligible_lots.counties[].confidence high) and the zoning share's basis",
-      "track": "confidence.validation: the retrocasts for this kind of reform (validation/humming.json criterion 5, retrocast_labels) or the lever's out-of-sample check (criterion 8); for the current-law baseline, its back-test (display_figures.json bust_state_y1_5)"
+      "track": "confidence.validation: the retrocasts for this kind of reform (validation/humming.json criterion 5, retrocast_labels) or the lever's out-of-sample check (criterion 8); and, beside every range, the measured back-test hit rate of the published ranges for its level, read from bundles/display_figures.json (state_all_5y and county_all_5y: validation/humming.json criterion 1, gating five-year rows; bust_state_y1_5, bust_state_y2_6, bust_county_y1_5 and county_small_y1_5: validation/accuracy/e188_result.json; county_this_year: validation/accuracy/e189_result.json)"
     },
     "wording": [
       {
         "line": "range",
-        "when": "Every result: the low and high ends of its 80% range (the 10th and 90th percentiles of the simulated futures)",
-        "text": "Likely between {low} and {high} (4 in 5 chance)."
+        "when": "Every result: the low and high ends of its 80% range (the 10th and 90th percentiles of the simulated futures); how often such ranges held the real count is in the track record",
+        "text": "Between {low} and {high} in four of every five of the model's simulated futures."
       },
       {
         "line": "data",
@@ -160,13 +160,23 @@
       },
       {
         "line": "track",
-        "when": "Current-law baseline",
+        "when": "Current-law baseline, where the page has no back-test figures",
         "text": "Back-tested against past permit history."
       },
       {
         "line": "track",
-        "when": "Current-law baseline, typical economy, where the page has the back-test figure",
-        "text": "Back-tested against past permit history: in back-tests that ran into a bust, the state 80% range held the real count {coverage} of the time over years one to five."
+        "when": "Current-law baseline for a state: the measured hit rate of state ranges on the rolling-origin back-test (validation/humming.json criterion 1) and in back-tests that ran into a bust (validation/accuracy/e188_result.json)",
+        "text": "Back-tested against past permit history: state ranges held the real count {all} of the time, but only {bust1} over years one to five and {bust2} over years two to six when those years ran into a bust."
+      },
+      {
+        "line": "track",
+        "when": "Current-law baseline for a county: the same for county ranges, for counties that permit few homes (the same file) and so far this year (validation/accuracy/e189_result.json)",
+        "text": "Back-tested against past permit history: county ranges held the real count {all} of the time, {bust1} when the years ran into a bust, {small} for counties that permit fewer than twenty homes in five years, and {year} so far this year."
+      },
+      {
+        "line": "track",
+        "when": "Added after every bill or reform line below, where the page has the back-test figures",
+        "text": "The range of added homes has no back-test of its own; the state current-law ranges it rests on held the real count {all} of the time, but only {bust1} and {bust2} when the years ran into a bust."
       },
       {
         "line": "track",
@@ -201,5 +211,31 @@
     ],
     "area_note": "What is known is stated for the statewide result; this area's figure is a share of it.",
     "yours_note": "Your settings are an untested combination: not checked against past reforms or past permit history."
+  },
+  "result_labels": {
+    "decision": "D-480",
+    "ruling": "Paul's rulings of 2026-12-10, after the judging panel: missing middle, the fee response, parking and transit leave the headline slot and any ranking of effects, stay fully shown as scenarios, and each carries a plain-words label before the number; the ADU bills lead, with a likely-high label from the held-back ADU test; transit is never ranked as the largest effect, anywhere.",
+    "demoted": [
+      "missing_middle",
+      "fees",
+      "parking",
+      "tod"
+    ],
+    "labels": {
+      "missing_middle": "Tests show the model runs high for this kind of reform. Treat the figure as an upper end; the real effect is likely lower.",
+      "fees": "Shown as a scenario only: the model's response to a fee cut fails its check against published studies.",
+      "parking": "Shown as a scenario only: no past reform to test against; the one direct US study found no effect.",
+      "tod": "Shown as a scenario only: no past reform to test against; the one direct US study found no effect."
+    },
+    "required_words": {
+      "missing_middle": "Tests show the model runs high for this kind of reform. Treat the figure as an upper end; the real effect is likely lower.",
+      "fees": "fails its check against published studies",
+      "parking": "no past reform to test against; the one direct US study found no effect",
+      "tod": "no past reform to test against; the one direct US study found no effect"
+    },
+    "scenario_note": "A scenario, not a headline result: its change against current law, drivers, sensitivity and limits are all shown.",
+    "adu_label": "Likely high: in the held-back ADU test, actual permits came in at about {ratio} times the estimate, inside the registered band of {low} to {high}.",
+    "adu_record": "validation/calibration_card.json#/locked_test_set/adu_uptake (copied into app/public/bundles/accuracy.json, item locked_adu): the ratio is observed ÷ estimated in its result text, rounded to two decimals; the band is its rule's registered interval",
+    "code": "app/lib/resultLabels.ts (isDemoted, headlineEligible, resultLabel, rankEffects, leadChoice, lockedAdu); app/src/components/ResultLabel.tsx"
   }
 }

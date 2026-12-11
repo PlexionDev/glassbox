@@ -2191,7 +2191,9 @@ PSC_RELS = {"run": f"{RUNS}/pa.json", "nh": f"{RUNS}/nh.json", "hb2186": f"{RUNS
             "card": CARD, "power": POWER, "k1": K1, "e166": E166, "e074pa": E074["42"], "e074nh": E074["33"], "reach": REACH, "med": MED, "rev1": REV1,
             "e191": E191, "combos": COMBOS_CHECKS,
             # D-426: the Spokane result (E-196, scored once) in "What the Tool Cannot Say"
-            "e196": "validation/accuracy/e196/result.json", "e196f": "validation/accuracy/e196/forecast.json"}
+            "e196": "validation/accuracy/e196/result.json", "e196f": "validation/accuracy/e196/forecast.json",
+            # D-480 (judging panel): the measured hit rate of the state ranges, beside the ranges
+            "hum": "validation/humming.json", "e188": "validation/accuracy/e188_result.json"}
 # The track record follows the app's published display rules (D-174, worded as D-480) and the committed validation results;
 # it is read here as words, not numbers.
 DISPLAY_RULES = "app/display_rules.json"
@@ -2387,8 +2389,15 @@ def build_comparison(sources: dict[str, Src]) -> Doc:
     doc.add("p", defs + ["."])
 
     doc.add("h2", ["Ranking of Results"])
-    doc.add("p", ["Added homes relative to current law: ", Lit("interval", "80%"), " range (central); about one real outcome in five "
-                  "falls outside such a range. Each reform runs alone on the same simulated futures, so results are not additive."])
+    # D-480 (judging panel): the range is the simulated futures', not a promised hit rate; the measured one sits beside it
+    c1 = next(j for j, x in enumerate(c.s["hum"].v("/criteria")) if x["id"] == 1)
+    srow = next(j for j, r in enumerate(c.s["hum"].v(f"/criteria/{c1}/rows"))
+                if r["level"] == "state" and r["horizon"] == "five-year total" and r["breakdown"] == "all" and r.get("gating"))
+    bust = "/humming_criteria/{}/freeze3/1_calibration/state/coverage_80"
+    doc.add("p", ["Added homes relative to current law: ", Lit("interval", "80%"), " range of the simulated futures (central). Real state "
+                  "counts fell inside such ranges ", c.n("hum", f"/criteria/{c1}/rows/{srow}/coverage_80", "pct", dp=1), " of the time in back-tests, ",
+                  c.n("e188", bust.format("y2_6"), "pct", dp=1), " to ", c.n("e188", bust.format("y1_5"), "pct", dp=1),
+                  " in busts. Reforms run alone; results are not additive."])
     rows = []
     for j, k in enumerate(order + [k for k in SCEN_ORDER if na("run", k)]):
         if na("run", k):

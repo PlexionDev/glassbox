@@ -405,7 +405,7 @@ export function answerParts(a: AnswersFile, c: Choice, e: Economy): Part[] | nul
     `${what} over ${periodLabel(a.forecast_years)} under ${under}${standIn}, relative to current law: 80% range `,
     { figure: formatCount(q.p10), label: "low end of the 80% range (P10)" }, " to ", { figure: formatCount(q.p90), label: "high end of the 80% range (P90)" },
     ", median ", { figure: formatCount(q.p50), label: "median (P50)" },
-    `, under ${ECONOMY_LABEL[e].toLowerCase()} economic conditions (about one outcome in five falls outside the 80% range).`,
+    `, under ${ECONOMY_LABEL[e].toLowerCase()} economic conditions (the 80% range: four in every five of the model's simulated futures fall inside it).`,
   ];
 }
 

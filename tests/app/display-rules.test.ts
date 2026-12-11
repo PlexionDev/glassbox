@@ -88,5 +88,5 @@ test("the methods text publishes the same rules as the committed config", () => 
   const at = doc.indexOf("**How to read the odds and the range, data and track-record lines**");
   assert.ok(at > 0, "section present");
   const sec = doc.slice(at, at + 9000);
-  for (const s of ["1% of the homes likely to be permitted under current law", "4 in 5 chance", "T1", "T2", "T3", "T4", "app/display_rules.json", "no longer shown"]) assert.ok(sec.includes(s), s);
+  for (const s of ["1% of the homes likely to be permitted under current law", "four of every five of the model's simulated futures", "94.0%", "39.1%", "T1", "T2", "T3", "T4", "app/display_rules.json", "no longer shown"]) assert.ok(sec.includes(s), s);
 });

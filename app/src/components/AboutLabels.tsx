@@ -7,10 +7,13 @@ import { plainCodes } from "../../lib/plain.ts";
 import { showsOdds, thresholdText, type AnswersFile, type Choice, type Economy } from "../../lib/answers.ts";
 import { FACT_LABELS, KNOWN_PLAIN, WORDING_RULES, knownFacts, plainReason } from "../../lib/knownFacts.ts";
 import { KnownFacts } from "./KnownFacts.tsx";
+import { backtests } from "../../lib/displayFigures.ts";
+import { useDisplayFigures } from "./workspace/RangeContext.tsx";
 
 export function AboutLabels({ answers, choice, economy }: { answers: AnswersFile; choice?: Choice; economy?: Economy }) {
   const r = answers.display_rules;
-  const k = choice && economy ? knownFacts(answers, choice, economy) : null;
+  const figs = useDisplayFigures();
+  const k = choice && economy ? knownFacts(answers, choice, economy, { backtests: backtests(figs) }) : null;
   const t = choice && economy && showsOdds(choice) ? thresholdText(answers, choice, economy) : null;
   return (
     <details className="panel about-labels" id="about-labels">

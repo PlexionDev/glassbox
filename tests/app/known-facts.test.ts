@@ -10,12 +10,19 @@ import { test } from "node:test";
 import { derivedSteps, parseAnswers, zoningLine, type AnswersFile } from "../../app/lib/answers.ts";
 import {
   AREA_NOTE, BASELINE_DATA, FACT_LABELS, KNOWN_PLAIN, LOT_WORDS, RANGE_CHANCE, TIER_WORDS, TRACK_WORDS, WORDING_RULES, YOURS_NOTE, ZONING_WORDS,
+  OLD_RANGE_LIMIT, RANGE_LIMIT, plainLimit, type Backtests,
   baselineFacts, countWord, dataFact, dataFacts, knownFacts, plainReason, rangeFact, trackFact, trackFacts,
 } from "../../app/lib/knownFacts.ts";
 import { knownPlain } from "../../app/lib/results.ts";
 import { heroAnswer } from "../../app/lib/hero.ts";
 import { panelPlain, type StatePanelFile } from "../../app/lib/statePanel.ts";
 import { BANNED_SOURCES } from "../../app/lib/outputs/banned.ts";
+import { BACKTEST_IDS, backtests, parseDisplayFigures } from "../../app/lib/displayFigures.ts";
+import { FEE_RESPONSE_IDS, LEVER_GROUPS, leverEvidence } from "../../app/lib/levers.ts";
+import { buildDisplayFigures } from "../../app/scripts/build-display-figures.ts";
+import { checkDoc, docHtml } from "../../app/lib/outputs/doc.ts";
+import { generate, makeCtx } from "../../app/lib/outputs/generate.ts";
+import { bundles, CSS } from "../../app/scripts/build-outputs.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const PUB = join(ROOT, "app", "public", "bundles");
@@ -36,9 +43,9 @@ const plainText = (where: string, s: string) => {
 
 // ---------------------------------------------------------------- wording branches
 
-test("range line: the 80% range as 'likely between', with the 4 in 5 chance", () => {
-  assert.equal(rangeFact({ p10: 4583, p90: 14160 }), "Likely between 4,583 and 14,160 (4 in 5 chance).");
-  assert.equal(RANGE_CHANCE, "4 in 5 chance");
+test("range line: the 80% range as a statement about the simulated futures, not a promised hit rate", () => {
+  assert.equal(rangeFact({ p10: 4583, p90: 14160 }), "Between 4,583 and 14,160 in four of every five of the model's simulated futures.");
+  assert.equal(RANGE_CHANCE, "in four of every five of the model's simulated futures");
 });
 
 test("data line: each ledger tier, worded as the ledger defines it, for reforms that count no lots", () => {
@@ -65,9 +72,13 @@ test("data line: the zoning share, borrowed or assumed, is added for missing mid
   assert.equal(dataFact({ tier: "T2", lots: { parcel: 6, of: 10 }, zoning: { kind: "assumed", n: 0, of: 10 } }), LOT_WORDS.most);
 });
 
-test("track record: the baseline's back-test, with its coverage figure where the page has it", () => {
-  assert.equal(trackFact({ kind: "baseline", coverage: null }), "Back-tested against past permit history.");
-  assert.equal(trackFact({ kind: "baseline", coverage: "64.4%" }), "Back-tested against past permit history: in back-tests that ran into a bust, the state 80% range held the real count 64.4% of the time over years one to five.");
+const BT: Backtests = { state: { all: "94.0%", bust1: "64.4%", bust2: "48.9%" }, county: { all: "78.0%", bust1: "74.1%", small: "39.1%", year: "91.0%" } };
+test("track record: the baseline's measured back-test hit rate, by level", () => {
+  assert.equal(trackFact({ kind: "baseline", level: "state" }), "Back-tested against past permit history.");
+  assert.equal(trackFact({ kind: "baseline", level: "state" }, { backtests: BT }), "Back-tested against past permit history: state ranges held the real count 94.0% of the time, but only 64.4% over years one to five and 48.9% over years two to six when those years ran into a bust.");
+  assert.equal(trackFact({ kind: "baseline", level: "county" }, { backtests: BT }), "Back-tested against past permit history: county ranges held the real count 78.0% of the time, 74.1% when the years ran into a bust, 39.1% for counties that permit fewer than twenty homes in five years, and 91.0% so far this year.");
+  // a reform's line adds what the state ranges it rests on measured, and says its own range has no back-test
+  assert.equal(trackFact({ kind: "none" }, { backtests: BT }), `${TRACK_WORDS.none} The range of added homes has no back-test of its own; the state current-law ranges it rests on held the real count 94.0% of the time, but only 64.4% and 48.9% when the years ran into a bust.`);
 });
 
 test("track record: no past reform, and a lever's own check", () => {
@@ -94,16 +105,20 @@ test("track record: past reforms re-run, not yet conclusive, matched, or against
 });
 
 test("the three lines and the notes for areas and your own settings", () => {
-  const b = baselineFacts({ p10: 120694, p90: 169533 }, "64.4%");
+  const b = baselineFacts({ p10: 120694, p90: 169533 }, BT);
   assert.deepEqual(b.lines.map((l) => l.label), [FACT_LABELS.range, FACT_LABELS.data, FACT_LABELS.track]);
-  assert.equal(b.lines[0]!.text, "Likely between 120,694 and 169,533 (4 in 5 chance).");
+  assert.equal(b.lines[0]!.text, "Between 120,694 and 169,533 in four of every five of the model's simulated futures.");
+  assert.match(b.lines[2]!.text, /state ranges held the real count 94\.0%/);
   assert.equal(b.lines[1]!.text, BASELINE_DATA);
   const pa = bundle("pa");
   const hb = pa.choices.find((c) => c.id === "hb2186")!;
   assert.deepEqual(knownPlain(pa, hb, "typical", { state: false, kind: "official", range: [1, 2, 3] }), { facts: null, note: AREA_NOTE });
   assert.deepEqual(knownPlain(pa, hb, "typical", { state: true, kind: "exact", range: [1, 2, 3] }), { facts: null, note: YOURS_NOTE });
-  assert.equal(knownPlain(pa, hb, "typical", { state: true, kind: "official", range: [10, 20, 30] }).facts!.lines[0]!.text, "Likely between 10 and 30 (4 in 5 chance).");
+  assert.equal(knownPlain(pa, hb, "typical", { state: true, kind: "official", range: [10, 20, 30] }).facts!.lines[0]!.text, "Between 10 and 30 in four of every five of the model's simulated futures.");
   assert.equal(knownPlain(pa, null, "typical", { state: true, kind: "official", range: [10, 20, 30] }).facts!.lines[2]!.text, TRACK_WORDS.baseline);
+  // a county's current-law range was back-tested as a county range; a district's was not
+  assert.match(knownPlain(pa, null, "typical", { state: false, county: true, kind: "official", range: [10, 20, 30], backtests: BT }).facts!.lines[2]!.text, /county ranges held the real count 78\.0%/);
+  assert.deepEqual(knownPlain(pa, null, "typical", { state: false, kind: "official", range: [10, 20, 30], backtests: BT }), { facts: null, note: AREA_NOTE });
 });
 
 // ---------------------------------------------------------------- the shipped bundles
@@ -206,4 +221,87 @@ test("no generated brief or output sample carries the withdrawn label", () => {
     const text = readFileSync(f, "utf8").replace(/<[^>]+>/g, " ");
     noLabel(f.slice(ROOT.length + 1), text);
   }
+});
+
+// ---------------------------------------------------------------- measured hit rates (judging panel, D-480)
+
+const FIGS = parseDisplayFigures(J(join(PUB, "display_figures.json")));
+const ptrGet = (doc: unknown, ptr: string) => ptr.split("/").slice(1).reduce((x: any, t) => x[t.replace(/~1/g, "/").replace(/~0/g, "~")], doc);
+
+test("the measured hit rates come from committed, published validation results, as the figures file states them", () => {
+  const bt = backtests(FIGS)!;
+  assert.ok(bt, "the figures file carries every back-test figure");
+  const want: Record<string, [string, string, string]> = {
+    state_all_5y: ["validation/humming.json", "/criteria/0/rows/12/coverage_80", "94.0%"],
+    county_all_5y: ["validation/humming.json", "/criteria/0/rows/0/coverage_80", "78.0%"],
+    bust_state_y1_5: ["validation/accuracy/e188_result.json", "/humming_criteria/y1_5/freeze3/1_calibration/state/coverage_80", "64.4%"],
+    bust_state_y2_6: ["validation/accuracy/e188_result.json", "/humming_criteria/y2_6/freeze3/1_calibration/state/coverage_80", "48.9%"],
+    bust_county_y1_5: ["validation/accuracy/e188_result.json", "/humming_criteria/y1_5/freeze3/1_calibration/county/coverage_80", "74.1%"],
+    county_small_y1_5: ["validation/accuracy/e188_result.json", "/by_size_band/y1_5/1/freeze3/coverage_80", "39.1%"],
+    county_this_year: ["validation/accuracy/e189_result.json", "/county/arms/freeze3/coverage80", "91.0%"],
+  };
+  for (const [id, [path, ptr, text]] of Object.entries(want)) {
+    const f = FIGS.figures[id]!;
+    assert.equal(FIGS.sources[f.src]!.path, path, id);
+    assert.equal(f.ptr, ptr, id);
+    assert.equal(f.text, text, id);
+    const v = ptrGet(J(join(ROOT, path)), ptr) as number;
+    assert.equal(f.value, v, `${id}: the value the documents anchor on is the source's`);
+    assert.equal(`${(100 * v).toFixed(1)}%`, text);
+  }
+  // the humming rows the pointers name are the gating five-year rows of each level
+  const rows = (J(join(ROOT, "validation/humming.json")) as any).criteria[0].rows;
+  assert.equal((J(join(ROOT, "validation/humming.json")) as any).criteria[0].id, 1);
+  for (const [i, level] of [[0, "county"], [12, "state"]] as const) {
+    assert.deepEqual([rows[i].level, rows[i].horizon, rows[i].breakdown, rows[i].gating], [level, "five-year total", "all", true]);
+  }
+  // every id backtests() reads is in the file, and the file is what the builder writes (the widened figures left out)
+  for (const lv of Object.values(BACKTEST_IDS)) for (const id of Object.values(lv)) assert.ok(FIGS.figures[id], id);
+  const built = buildDisplayFigures();
+  for (const [id, f] of Object.entries(FIGS.figures)) assert.deepEqual(f, built.figures[id], id);
+  assert.equal(backtests({ ...FIGS, figures: { ...FIGS.figures, widened_state_y1_5: FIGS.figures.bust_state_y1_5! } }), null, "not shown beside widened ranges");
+});
+
+test("no wording promises that real outcomes fall in the range four times in five", () => {
+  const PROMISE = /one (?:outcome|chance) in five (?:it )?falls? outside|\b4 in 5 chance\b|about one in five falls outside/i;
+  const files = [...walk(join(ROOT, "app", "src"), /\.tsx?$/), ...walk(join(ROOT, "app", "lib"), /\.ts$/)];
+  for (const f of files) {
+    const src = code(f).replace(OLD_RANGE_LIMIT, "");
+    assert.doesNotMatch(src, PROMISE, f.slice(ROOT.length + 1));
+  }
+  for (const f of [...walk(join(ROOT, "docs", "generated", "outputs"), /\.(?:html|md)$/)]) assert.doesNotMatch(readFileSync(f, "utf8").replace(/<[^>]+>/g, " "), PROMISE, f.slice(ROOT.length + 1));
+  assert.equal(plainLimit(OLD_RANGE_LIMIT), RANGE_LIMIT);
+  assert.equal(plainLimit("Other limit."), "Other limit.");
+  plainText("range limit", RANGE_LIMIT);
+  assert.doesNotMatch(RANGE_LIMIT, /\d/, "quoted plainly in the documents");
+});
+
+test("the generated documents give each range the hit rate measured for its level, anchored on the figures file", () => {
+  const memo = readFileSync(join(ROOT, "docs/generated/outputs/pa-hb2186-state/memo.html"), "utf8");
+  for (const id of ["state_all_5y", "bust_state_y1_5", "bust_state_y2_6"]) assert.ok(memo.includes(`data-src="figs" data-path="/figures/${id}/value"`), id);
+  const geo = { kind: "county", id: "42003" } as const;
+  const c = makeCtx(bundles(geo), { geo, policy: "current", economy: "typical", user: {} });
+  const d = generate(c, "memo");
+  assert.deepEqual(checkDoc(d, c.r, { yours: false }), [], "every figure is anchored and matches its source");
+  const county = docHtml(d, CSS);
+  for (const id of Object.values(BACKTEST_IDS.county)) assert.ok(county.includes(`data-path="/figures/${id}/value"`), id);
+  assert.match(county.replace(/<[^>]+>/g, ""), /county ranges held the real count 78\.0% of the time/);
+  assert.match(memo, /glassbox-sources" content="[^"]*display_figures\.json/);
+});
+
+test("the fee response is read from the published run, never typed: one figure everywhere", () => {
+  const run = J(join(ROOT, "docs/generated/runs/pa.json")) as any;
+  const r = run.scenarios[4];
+  assert.equal(r.scenario, "fee_benchmark");
+  const q = r.implied_output_response_per_1pct_cost_cut;
+  const [m, lo, hi] = FEE_RESPONSE_IDS.map((id) => FIGS.figures[id]!);
+  assert.deepEqual([m!.value, lo!.value, hi!.value], [q.p50, q.p10, q.p90]);
+  assert.deepEqual([m!.text, lo!.text, hi!.text], [q.p50, q.p10, q.p90].map((v: number) => v.toFixed(2)));
+  const fee = LEVER_GROUPS.find((d) => d.id === "fee_amount")!;
+  assert.ok(fee.evidence.includes("{fee_response}"), "the lever's text holds no typed figure");
+  assert.equal(leverEvidence(fee, FIGS), fee.evidence.replace("{fee_response}", `median ${q.p50.toFixed(2)}% more homes per 1% cut, 80% range ${q.p10.toFixed(2)} to ${q.p90.toFixed(2)}, in the published run`));
+  assert.doesNotMatch(leverEvidence(fee, null), /\{|\d\.\d\d,/);
+  const src = readFileSync(join(ROOT, "app/lib/levers.ts"), "utf8");
+  assert.doesNotMatch(src, /about 1\.6\b/, "the hard-coded response is gone");
+  plainText("fee evidence", leverEvidence(fee, FIGS));
 });

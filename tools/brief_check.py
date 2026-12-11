@@ -88,7 +88,7 @@ PDF_SOURCES = "docs/generated/pdf_sources.json"
 
 # Literal kinds: text that contains digits but is not a model number. Each kind is a closed list or a narrow pattern.
 LITERALS: dict[str, object] = {
-    "interval": {"80%", "50%", "4 in 5"},  # D-362: the 50% range level beside the 80% one; D-480: "4 in 5 chance" (the 80% range in words)
+    "interval": {"80%", "50%"},  # D-362: the 50% range level beside the 80% one in the range-reliability disclosure
     "quantile": {"P05", "P10", "P50", "P90", "P95"},
     # Benchmark definitions fixed by the challenge (docs/CHALLENGE_SPEC.md), and the Treasury maturity.
     "def": {"600 sq ft", "2 to 6", "3 stories", "$50,000", "50%", "10-year",
@@ -1828,7 +1828,10 @@ def accuracy_problems(root: Path) -> tuple[list[str], int]:
 # --------------------------------------------------------------------------- display figures (R14 extension, D-360)
 DISPLAY_FIGURES = "app/public/bundles/display_figures.json"
 DISPLAY_FIGURE_SOURCES = ("validation/revision1/sensitivity.json", "validation/experiments/e074/rerun/run_42.json",  # D-431: E-074 rerun
-                          "validation/experiments/e074/rerun/run_33.json", "validation/accuracy/e188_result.json")
+                          "validation/experiments/e074/rerun/run_33.json", "validation/accuracy/e188_result.json",
+                          # D-480: the measured hit rate of the ranges by level (humming criterion 1; E-189 this year)
+                          "validation/humming.json", "validation/accuracy/e189_result.json",
+                          "docs/generated/runs/pa.json")  # D-480: the fee benchmark's implied response, as published
 
 
 def display_figures_problems(root: Path) -> tuple[list[str], int]:
@@ -1865,6 +1868,8 @@ def display_figures_problems(root: Path) -> tuple[list[str], int]:
             probs.append(f"{DISPLAY_FIGURES}: {fid}: pointer {fig['ptr']} not found")
             continue
         err = check_rule(fig.get("rule", ""), fig.get("text", ""), v, pointer=fig["ptr"], dp=int(fig.get("dp", 0)))
+        if not err and "value" in fig and fig["value"] != v:
+            err = f"value {fig['value']!r} is not the source's {v!r}"
         if err:
             probs.append(f"{DISPLAY_FIGURES}: {fid}: {err}")
         n += 1

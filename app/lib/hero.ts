@@ -10,7 +10,8 @@
  * Inputs/outputs: plain JSON values; no I/O.
  */
 import { literatureText, quantFor, type AnswersFile, type Choice, type Economy, type Quant } from "./answers.ts";
-import { knownFacts, type KnownFactsView } from "./knownFacts.ts";
+import { knownFacts, type Backtests, type KnownFactsView } from "./knownFacts.ts";
+import { headlineEligible, resultLabel, type LockedAdu, type ResultLabel } from "./resultLabels.ts";
 import type { Bundle, Chamber } from "./contract.ts";
 import { formatCount } from "./stats.ts";
 import { plainCodes } from "./plain.ts";
@@ -193,6 +194,10 @@ export interface HeroAnswer {
   confidence: string | null;
   /** D-480: what is known, in three short lines (range, data, track record), for components/KnownFacts.tsx. */
   known: KnownFactsView | null;
+  /** Paul's rulings of 2026-12-10: the plain label shown before the number (components/ResultLabel.tsx), and whether
+   *  this result may take a headline slot at all (false for missing middle, fees, parking and transit: a scenario). */
+  label: ResultLabel | null;
+  headline: boolean;
   lead: string;
   median: string;
   tail: string;
@@ -234,7 +239,9 @@ function moreFor(a: AnswersFile, c: Choice, e: Economy): HeroAnswer["more"] {
   };
 }
 
-export function heroAnswer(a: AnswersFile, c: Choice, e: Economy): HeroAnswer | null {
+/** backtests: the measured back-test hit rates (displayFigures.ts backtests()), for the track-record line; optional. */
+/** adu: the held-back ADU test (resultLabels.ts lockedAdu over bundles/accuracy.json), for the ADU "likely high" label. */
+export function heroAnswer(a: AnswersFile, c: Choice, e: Economy, backtests: Backtests | null = null, adu: LockedAdu | null = null): HeroAnswer | null {
   const r = quantFor(c, e);
   if (!r) return null;
   const q = r.five_year;
@@ -253,7 +260,9 @@ export function heroAnswer(a: AnswersFile, c: Choice, e: Economy): HeroAnswer | 
   return {
     context: `${a.state} · ${choiceName(c)}`,
     confidence: null,
-    known: knownFacts(a, c, e),
+    known: knownFacts(a, c, e, { backtests }),
+    label: resultLabel(c, adu),
+    headline: headlineEligible(c),
     lead: `${c.kind === "bill" ? billName(c) : `The ${/^[A-Z][a-z]/.test(c.label) ? c.label[0]!.toLowerCase() + c.label.slice(1) : c.label}`} would likely add about `,
     median: `${formatCount(q.p50)} homes`,
     tail: " over five years, between ",
