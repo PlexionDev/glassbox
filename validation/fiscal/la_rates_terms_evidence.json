@@ -1,0 +1,49 @@
+{
+ "what": "RATES_LA reads (pipeline/terms_hunt.py); bodies in outputs/fiscal_terms/raw/<sha256>.bin",
+ "reads": {
+  "fiscal_la_tax_rates": [
+   {
+    "url": "https://revenue.louisiana.gov/",
+    "accessed_utc": "2026-12-10T23:36:26Z",
+    "verdict": "read",
+    "bytes": 88198,
+    "sha256": "d131936ab80c6490d9629e2f17ba7dcd5313e80e049a331502f0f376d9931393"
+   },
+   {
+    "url": "https://revenue.louisiana.gov/terms/",
+    "accessed_utc": "2026-12-10T23:36:38Z",
+    "verdict": "read",
+    "bytes": 62065,
+    "sha256": "cb88f07417312c31b779279a2d9eccd419556f8413240dc18e6789678f3df301"
+   },
+   {
+    "url": "https://revenue.louisiana.gov/privacy/",
+    "accessed_utc": "2026-12-10T23:36:42Z",
+    "verdict": "read",
+    "bytes": 66509,
+    "sha256": "f6c6c4d8fdbdd57e7e122a93524f5e242c639ee87de0d3f686160c8103517a30"
+   },
+   {
+    "url": "https://legis.la.gov/",
+    "accessed_utc": "2026-12-10T23:36:58Z",
+    "verdict": "read",
+    "bytes": 492,
+    "sha256": "128b078f32bb3602fe807a73da7a87202a745157b720a114b6336ed83d655f27"
+   },
+   {
+    "url": "https://legis.la.gov/legis/home.aspx",
+    "accessed_utc": "2026-12-10T23:37:10Z",
+    "verdict": "read",
+    "bytes": 90449,
+    "sha256": "666c2ea5b17ad0cfabbee7749e4ebca112b8ad61a8d1c9c21b32749e5bf21f65"
+   },
+   {
+    "url": "https://legis.la.gov/legis/Disclaimer.aspx",
+    "accessed_utc": "2026-12-10T23:37:18Z",
+    "verdict": "read",
+    "bytes": 15899,
+    "sha256": "bddf0ecdebe578d47c45d9ff30611c96d4c31a74ef72d07b2dd9f55be3a66f66"
+   }
+  ]
+ }
+}

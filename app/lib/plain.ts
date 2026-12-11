@@ -232,6 +232,7 @@ export const RECORD_NAMES: Record<string, { kind: RecordKind; name: string; file
   "D-441": d("ranges widened where back-tests that ran into a bust found them too narrow"),
   "D-450": d("October forecast records rebuilt on model version 6"),
   "D-451": d("October check without the state law ledgers"),
+  "D-455": d("older accuracy confirmation labelled a historical record"),
   "D-439": d("state laws already in the current-law path"),
   "D-436": d("site menu and links into the workspace"),
   "D-437": d("the front door: the 3D map intro"),

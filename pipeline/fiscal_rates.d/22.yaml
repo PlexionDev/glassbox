@@ -1,0 +1,74 @@
+fips: "22"
+usps: la
+status: partial
+status_reason: Sales and income tax rates read from the Louisiana Revised Statutes; the Department of Revenue site is not read because its terms prohibit reproduction, and no page read states whether a state transfer tax applies.
+evidence: validation/fiscal/la_rates_terms_evidence.json
+source:
+  id: fiscal_la_tax_rates
+  name: Louisiana Revised Statutes, Title 47 (individual income tax rate and standard deduction, state sales and use tax levies) for the fiscal calculation
+  publisher: State of Louisiana, Louisiana State Legislature
+  fiscal_only: true
+  url: https://legis.la.gov/Legis/Law.aspx?d=101946
+  files: "Official Louisiana Revised Statutes pages, as listed in pipeline/fiscal_rates.d/22.yaml pages"
+  license: Official statute text, a public record; statutory tax rates are facts of law (R.S. 47:32, 47:294, 47:302, 47:321, 47:321.1, 47:331), stated with citation
+  license_status: conditional-documented
+  conditions: >-
+    The Louisiana Legislature disclaimer says its information is made available as an informational public service,
+    with no warranty, and sets no restriction on reading, automated access or reuse; only the statutory rates are
+    used, each cited to its section (validation/fiscal/la_rates_terms_evidence.json). The Department of Revenue site
+    is not read, because its terms prohibit reproduction other than under a copyright notice.
+  terms_url: https://legis.la.gov/legis/Disclaimer.aspx
+  version: "Pages as read 2026-12-10"
+  access_date: 2026-12-10
+  access_method: http_download
+  cleaning: >-
+    Rates read from the pages (the state sales tax as the sum of the four levies in R.S. 47:302, 321, 321.1 and 331) and checked in code against the stated text (pipeline/fiscal_rates.d/22.yaml).
+  limitations: >-
+    Parish, city and district sales tax rates are not read; contractor treatment of building materials is not read;
+    the 2026 inflation adjusted standard deduction is not read (the 2025 amount is used); no state transfer tax is
+    read (the constitution bars new ones after November 30, 2011).
+pages:
+  - {url: "https://legis.la.gov/Legis/Law.aspx?d=101946", file: "rs_47-32.html"}
+  - {url: "https://legis.la.gov/Legis/Law.aspx?d=101761", file: "rs_47-294.html"}
+  - {url: "https://legis.la.gov/Legis/Law.aspx?d=101816", file: "rs_47-302.html"}
+  - {url: "https://legis.la.gov/Legis/Law.aspx?d=101952", file: "rs_47-321.html"}
+  - {url: "https://legis.la.gov/Legis/Law.aspx?d=102001", file: "rs_47-331.html"}
+  - {url: "https://legis.la.gov/Legis/Law.aspx?d=1017779", file: "rs_47-321-1.html"}
+  - {url: "https://legis.la.gov/Legis/Law.aspx?d=765125", file: "const_7-2-3.html"}
+rates_entry:
+  name: Louisiana
+  rates:
+    personal_income_tax:
+      value: null
+      label: estimated
+      why_estimated: The flat 3 percent rate and the 2025 standard deduction are statutory; the household the rate is worked out for (the county median household income, married couples filing jointly and other households singly, no dependents, standard deduction) is an assumption, applied to construction wages. Louisiana has no personal exemption apart from the standard deduction, so the exemption is 0. The deduction is the 2025 amount; the statute raises it each year from 2026 with prices, and that raise is not read, so the rate leans slightly high.
+      source: "fiscal_la_tax_rates (Louisiana Revised Statutes 47:32, rates of tax, and 47:294, standard deduction)"
+      page: rs_47-32.html
+      must_contain: "The tax to be assessed, levied, collected, and paid upon the taxable income of an individual shall be computed at the rate of three percent on net income."
+      also:
+        rs_47-294.html: ["For tax year 2025, the amount of the standard deduction shall be as follows: (1) Single Individual and Married-Separate $12,500.00 (2) Married-Joint Return, a Qualified Surviving 200% of the dollar amount Spouse, and Head of Household provided for Single Individuals", "Beginning January 1, 2026, and thereafter, the amount of the standard deduction provided in Subsection A of this Section shall be adjusted annually"]
+      citation: R.S. 47:32(A) (flat rate of 3 percent) and 47:294 (standard deduction), as amended by Acts 2024, 3rd Ex. Sess., No. 11
+      brackets:
+        single: [[null, 0.03]]
+        joint: [[null, 0.03]]
+      standard_deduction: {single: 12500, joint: 25000}
+      exemption: {single: 0, joint: 0}
+      income_basis: ACS 2020-2024 5-year B19013 (median household income) and B11001 (married-couple share of households), county
+      screen_note: Uses the 2025 standard deduction; the yearly raise with prices from 2026 is not counted.
+    sales_use_tax_state:
+      value: 0.05
+      label: measured
+      source: "fiscal_la_tax_rates (Louisiana Revised Statutes 47:302, 47:321, 47:321.1 and 47:331, the four state sales and use tax levies)"
+      page: rs_47-302.html
+      must_contain: "(1) At the rate of two percent of the sales price of each item or article of tangible personal property or digital product when sold at retail in this state"
+      also:
+        rs_47-321.html: "(1) At the rate of one percent of the sales price of each item or article of tangible personal property or digital product when sold at retail in this state"
+        rs_47-331.html: "(1) At the rate of one percent of the sales price of each item or article of tangible personal property or digital product when sold at retail in this state"
+        rs_47-321-1.html: ["at the rate of forty-five hundredths of one percent of the sales price of each item or article of tangible personal property", "Beginning January 1, 2025, through December 31, 2029, in addition to the tax levied in Subparagraph (a) of this Paragraph, there is hereby levied an additional tax of fifty-five hundredths of one percent of the sales price", "Beginning January 1, 2030, there is hereby levied a tax of seventy-five hundredths of one percent of the sales price"]
+      citation: R.S. 47:302(A) (2 percent), 47:321(A) (1 percent), 47:321.1(A) (0.45 percent plus 0.55 percent from 2025 through 2029) and 47:331(A) (1 percent)
+      note: The state rate is the sum of four levies, 5 percent through 2029; from 2030 the statute sets 4.75 percent, which is not used. Applied to building materials as for the other states; Louisiana guidance on how contractors are taxed on materials was not read. Parish and city sales taxes are not added.
+      screen_note: Uses the 5 percent state rate in force through 2029; the drop to 4.75 percent in 2030 is not counted.
+  levies_none: {}
+  not_read:
+    local_sales_tax: Parish, city and district sales tax rates are not read in this pass, so local sales tax on materials is not counted.
+    realty_transfer_tax_state: Whether Louisiana taxes real estate transfers is not read from a page that says so; the state constitution bars any new state or local tax on the sale of immovable property after November 30, 2011, and the Department of Revenue site is not read because its terms prohibit reproduction, so no transfer tax on resales is counted.

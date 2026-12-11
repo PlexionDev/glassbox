@@ -1,0 +1,81 @@
+fips: "31"
+usps: ne
+status: complete
+status_reason: Sales tax, income tax rates and the documentary stamp tax read from the Nebraska Revised Statutes; the yearly inflation adjusted brackets and deductions are not read, because the Department of Revenue site bars automated access.
+evidence: validation/fiscal/ne_rates_terms_evidence.json
+source:
+  id: fiscal_ne_tax_rates
+  name: Nebraska Revised Statutes sections 77-2701.02 (sales tax rate), 77-2715.03 (income tax rates and brackets), 77-2716.01 (standard deduction) and 76-901 (documentary stamp tax), for the fiscal calculation
+  publisher: State of Nebraska, Legislature
+  fiscal_only: true
+  url: https://nebraskalegislature.gov/laws/browse-statutes.php
+  files: "Official Nebraska Revised Statutes pages (HTML) on nebraskalegislature.gov, as listed in pipeline/fiscal_rates.d/31.yaml pages"
+  license: Official statute text, a public record; statutory tax rates are facts of law (Neb. Rev. Stat. 77-2701.02, 77-2715.03, 76-901), stated with citation
+  license_status: conditional-documented
+  conditions: >-
+    The Legislature's Disclaimer page disclaims warranty and points to the printed publication for legal matters; no
+    clause restricts reading, reuse or automated access. Only statutory rates are used, each cited
+    (validation/fiscal/ne_rates_terms_evidence.json). The Department of Revenue site (revenue.nebraska.gov) is not
+    read: its footer links the Nebraska.gov Policies, which bar robots and scrapers without written permission and
+    allow personal, non-commercial use only.
+  terms_url: https://nebraskalegislature.gov/contact/disclaimer.php
+  version: "Pages as read 2026-12-10"
+  access_date: 2026-12-10
+  access_method: http_download
+  cleaning: >-
+    Rates read from the statute pages and checked in code against the stated text (pipeline/fiscal_rates.d/31.yaml).
+  limitations: >-
+    The Department of Revenue site is not read (its linked policies bar automated access), so the yearly inflation
+    adjusted brackets and standard deduction it publishes are not used.
+access:
+  - host: nebraskalegislature.gov
+    used_by: pipeline/fiscal_fetch.py (D-460 follow-up; Nebraska Revised Statutes tax rate sections for the fiscal calculation)
+    terms_basis: "Nebraska Legislature Disclaimer page (nebraskalegislature.gov/contact/disclaimer.php, read 2026-12-10 through the guard, validation/fiscal/ne_rates_terms_evidence.json): no warranty; no clause restricts reading, reuse or automated access; only statutory tax rates (facts of law) are used, each cited to its section; robots.txt checked by the guard"
+pages:
+  - {url: "https://nebraskalegislature.gov/laws/statutes.php?statute=77-2701.02", file: "77-2701.02.html"}
+  - {url: "https://nebraskalegislature.gov/laws/statutes.php?statute=77-2715.03", file: "77-2715.03.html"}
+  - {url: "https://nebraskalegislature.gov/laws/statutes.php?statute=77-2716.01", file: "77-2716.01.html"}
+  - {url: "https://nebraskalegislature.gov/laws/statutes.php?statute=76-901", file: "76-901.html"}
+rates_entry:
+  name: Nebraska
+  rates:
+    personal_income_tax:
+      value: null
+      label: estimated
+      why_estimated: The rates and the base brackets and standard deduction are statutory; the statute has them adjusted each year for inflation by the Tax Commissioner, whose published amounts are on the Department of Revenue site, which bars automated access, so the unadjusted statute amounts are used and the rate leans high. Nebraska gives a personal exemption credit, not a deduction, so 0 is used and the rate leans high. The household the rate is worked out for (the county median household income, married couples filing jointly and other households singly, no dependents, standard deduction) is an assumption, applied to construction wages.
+      source: fiscal_ne_tax_rates (Nebraska Revised Statutes 77-2715.03, brackets and rates; 77-2716.01, standard deduction)
+      page: 77-2715.03.html
+      must_contain:
+        - "1 $0-2,999 $0-5,999 $0-5,599 $0-2,999 $0-499 2.46% 2 $3,000- $6,000- $5,600- $3,000- $500- 17,999 35,999 28,799 17,999 4,699 3.51% 3 $18,000- $36,000- $28,800- $18,000- $4,700- Rate 28,999 57,999 42,999 28,999 15,149 Three 4 $29,000 $58,000 $43,000 $29,000 $15,150 Rate and Over and Over and Over and Over and Over Four"
+        - "(ii) 4.55% for taxable years beginning or deemed to begin on or after January 1, 2026, and before January 1, 2027; and (iii) 3.99% for taxable years beginning or deemed to begin on or after January 1, 2027."
+        - "(v) 4.55% for taxable years beginning or deemed to begin on or after January 1, 2026, and before January 1, 2027; and (vi) 3.99% for taxable years beginning or deemed to begin on or after January 1, 2027."
+      also:
+        77-2716.01.html: ["The standard deduction shall be the smaller of the federal standard deduction actually allowed or (i) six thousand seven hundred fifty dollars for single taxpayers", "The standard deduction for married filing jointly taxpayers or qualifying widows or widowers shall be double the standard deduction for single taxpayers"]
+      citation: Neb. Rev. Stat. 77-2715.03(2) (brackets and rates for 2026) and 77-2716.01(3) (standard deduction)
+      brackets:
+        single: [[3000, 0.0246], [18000, 0.0351], [29000, 0.0455], [null, 0.0455]]
+        joint: [[6000, 0.0246], [36000, 0.0351], [58000, 0.0455], [null, 0.0455]]
+      standard_deduction: {single: 6750, joint: 13500}
+      exemption: {single: 0, joint: 0}
+      income_basis: ACS 2020-2024 5-year B19013 (median household income) and B11001 (married-couple share of households), county
+      screen_note: Uses the 2026 rates (top rate 4.55 percent) with the statute's base brackets and standard deduction before inflation adjustment; the 3.99 percent top rate in law from 2027 is not counted, so the rate leans high.
+    sales_use_tax_state:
+      value: 0.055
+      label: measured
+      source: fiscal_ne_tax_rates (Nebraska Revised Statutes 77-2701.02, sales tax rate)
+      page: 77-2701.02.html
+      must_contain: "(7) Commencing October 1, 2025, the rate of the sales tax levied pursuant to section 77-2703 shall be five and one-half percent."
+      citation: Neb. Rev. Stat. 77-2701.02(7)
+      note: Applied to building materials as for the other states; Nebraska guidance on how contractors are taxed on materials was not read; local sales taxes are not added.
+    realty_transfer_tax_state:
+      value: 0.00332
+      label: measured
+      source: fiscal_ne_tax_rates (Nebraska Revised Statutes 76-901, documentary stamp tax)
+      page: 76-901.html
+      must_contain: "at the rate of three dollars and thirty-two cents for each one thousand dollars value or fraction thereof for transfers before January 1, 2032"
+      citation: Neb. Rev. Stat. 76-901 (as amended by Laws 2026, LB1067)
+      note: $3.32 for each $1,000 of value, paid by the seller, for transfers before 2032. How the tax is shared between the state and the counties is not read, so all of it is shown as state revenue.
+  levies_none: {}
+  not_read:
+    local_sales_tax: City and county sales tax rates are not read in this pass, so local sales tax on materials is not counted.
+    realty_transfer_tax_local: How the documentary stamp tax is shared with counties is not read in this pass, so no local share is counted.

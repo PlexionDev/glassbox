@@ -1,0 +1,13 @@
+fips: "02"
+usps: ak
+status: refused
+status_reason: Every official Alaska host tried refuses the guard (Department of Revenue tax site by robots, Department of Commerce site with an unreadable robots file, the Legislature's statute site by its rule on automated agents, and the Department of Revenue main site could not be reached for its robots file), so no rate or levies none statement is read.
+evidence: validation/fiscal/ak_rates_terms_evidence.json
+rates_entry:
+  name: Alaska
+  rates: {}
+  not_read:
+    _all: Alaska's tax rates are not read, because the Department of Revenue tax site, the Department of Commerce site and the Legislature's statute site all refuse automated access.
+    sales_use_tax_state: Whether Alaska levies a state sales tax is not read, because the official sites that would say so refuse automated access, so no sales tax on materials is counted.
+    personal_income_tax: Whether Alaska taxes wages is not read, because the official sites that would say so refuse automated access, so no income tax on construction wages is counted.
+    realty_transfer_tax_state: Whether Alaska taxes real estate transfers is not read, because the official sites that would say so refuse automated access, so no transfer tax on resales is counted.

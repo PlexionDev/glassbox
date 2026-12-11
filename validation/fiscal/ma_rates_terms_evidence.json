@@ -1,0 +1,44 @@
+{
+ "what": "RATES_MA reads (pipeline/terms_hunt.py); bodies in outputs/fiscal_terms/raw/<sha256>.bin",
+ "reads": {
+  "fiscal_ma_tax_rates": [
+   {
+    "url": "https://www.mass.gov/massgov-terms-of-use",
+    "accessed_utc": "2026-12-10T23:30:51Z",
+    "verdict": "refused by guard",
+    "reason": "https://www.mass.gov/robots.txt: robots unreadable (HTTP 403)"
+   },
+   {
+    "url": "https://www.mass.gov/massgov-site-policies",
+    "accessed_utc": "2026-12-10T23:30:52Z",
+    "verdict": "refused by guard",
+    "reason": "https://www.mass.gov/robots.txt: robots unreadable (HTTP 403)"
+   },
+   {
+    "url": "https://www.mass.gov/info-details/tax-rates",
+    "accessed_utc": "2026-12-10T23:30:52Z",
+    "verdict": "refused by guard",
+    "reason": "https://www.mass.gov/robots.txt: robots unreadable (HTTP 403)"
+   },
+   {
+    "url": "https://malegislature.gov/StateHouse/TermsAndConditions",
+    "accessed_utc": "2026-12-10T23:31:05Z",
+    "verdict": "read",
+    "bytes": 72731,
+    "sha256": "59ddebb9186b0b1f4a14d257497c658e9fc8d46c7e77f4374d9df40e24c3d552"
+   },
+   {
+    "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter64H/Section2",
+    "accessed_utc": "2026-12-10T23:31:12Z",
+    "guard_basis": "access_extra.yaml:bills/watch.py (D-442 bill watch: the Massachusetts Legislature Public API, 'for use in obtaining all publicly available information') (Terms and Conditions (malegislature.gov/StateHouse/TermsAndConditions, read 2026-11-27 through the guard, SHA-256 ca042643...; named as the API's ",
+    "verdict": "guard allows (check only; no data read)"
+   },
+   {
+    "url": "https://budget.digital.mass.gov/govbudget/fy27/tax-expenditure-budget/personal-income-tax/introduction",
+    "accessed_utc": "2026-12-10T23:32:48Z",
+    "verdict": "refused by guard",
+    "reason": "https://budget.digital.mass.gov/robots.txt: robots unreadable (HTTP 403)"
+   }
+  ]
+ }
+}

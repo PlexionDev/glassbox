@@ -1,0 +1,58 @@
+fips: "46"
+usps: sd
+status: partial
+status_reason: Sales tax read and no income tax confirmed from Department of Revenue pages; the real estate transfer fee rate is not stated on the pages read.
+evidence: validation/fiscal/sd_rates_terms_evidence.json
+source:
+  id: fiscal_sd_tax_rates
+  name: South Dakota Department of Revenue tax pages (state sales and use tax, individual taxes, real estate transfer fee) for the fiscal calculation
+  publisher: State of South Dakota, Department of Revenue
+  fiscal_only: true
+  url: https://dor.sd.gov/
+  files: "South Dakota Department of Revenue pages, as listed in pipeline/fiscal_rates.d/46.yaml pages"
+  license: Public government record; statutory tax rates are facts of law (SDCL 10-45-2, 43-4-21), stated with citation
+  license_status: conditional-documented
+  conditions: >-
+    The State of South Dakota Online Disclaimer (the statewide disclaimer for State websites, read at
+    public.sd.gov/disclaim.aspx because sd.gov serves it only to browsers running scripts) says anyone may view, copy or
+    distribute information on the State's website for personal or informational use without owing an obligation to the
+    State, and sets no restriction on reading or automated access; the State Online Privacy Policy linked from the
+    Department of Revenue footer sets none either; only the published statutory rates are used, each cited to its page
+    and statute (validation/fiscal/sd_rates_terms_evidence.json).
+  terms_url: https://public.sd.gov/disclaim.aspx
+  version: "Pages as read 2026-12-10"
+  access_date: 2026-12-10
+  access_method: http_download
+  cleaning: >-
+    Rates read from the pages and checked in code against the stated text (pipeline/fiscal_rates.d/46.yaml).
+  limitations: >-
+    City sales taxes, the county gross receipts tax, the contractors excise tax and the real estate transfer fee rate are not read.
+access:
+  - host: dor.sd.gov
+    used_by: pipeline/fiscal_fetch.py (D-460 follow-up; South Dakota Department of Revenue tax rate pages for the fiscal calculation)
+    terms_basis: "State of South Dakota Online Disclaimer and Limitation of Liability (public.sd.gov/disclaim.aspx, the statewide disclaimer, read 2026-12-10 through the guard, validation/fiscal/sd_rates_terms_evidence.json): 'Anyone may view, copy or distribute information found on the State's website for personal or informational use without owing an obligation to the State'; no clause restricts reading or automated access; only statutory tax rates (facts of law) are used, each cited to its page and statute; robots.txt checked by the guard"
+pages:
+  - {url: "https://dor.sd.gov/businesses/taxes/sales-use-tax/", file: "sales-use-tax.html"}
+  - {url: "https://dor.sd.gov/individuals/taxes/", file: "individual-taxes.html"}
+rates_entry:
+  name: South Dakota
+  rates:
+    sales_use_tax_state:
+      value: 0.042
+      label: measured
+      source: fiscal_sd_tax_rates (South Dakota Department of Revenue, Sales and Use Tax page)
+      page: sales-use-tax.html
+      must_contain: "The state sales and use tax rate is 4.2%."
+      citation: SDCL 10-45-2 (sales tax) and 10-46-2 (use tax)
+      note: Applied to building materials as for the other states; South Dakota guidance on how contractors are taxed on materials, and the contractors excise tax on construction receipts, were not read. City sales taxes and the county gross receipts tax are not added.
+      screen_note: Uses the state rate the Department of Revenue states now (4.2 percent); any change in the rate set by law for later years is not counted.
+  levies_none:
+    personal_income_tax:
+      why: South Dakota levies no state income tax, as its Department of Revenue states, so no income tax on construction wages is counted.
+      source: fiscal_sd_tax_rates (South Dakota Department of Revenue, Individual Taxes page)
+      page: individual-taxes.html
+      must_contain: "Income Tax South Dakota is one of seven states that does not impose a state income tax."
+      citation: South Dakota Codified Laws, Title 10 (no individual income tax is levied)
+  not_read:
+    local_sales_tax: City sales tax rates and the county gross receipts tax are not read in this pass, so local sales tax on materials is not counted.
+    realty_transfer_tax_state: South Dakota's real estate transfer fee is not read, because the Department of Revenue pages read do not state its rate and the terms of the Legislature's statute site could not be read (its disclaimer page shows only to browsers running scripts), so transfer fees on resales are not counted.

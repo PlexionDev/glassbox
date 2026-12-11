@@ -1,0 +1,87 @@
+fips: "34"
+usps: nj
+status: partial
+status_reason: Sales and use tax and income tax are read from the Division of Taxation; the realty transfer fee is graduated by price and is not read as a single rate.
+evidence: validation/fiscal/nj_rates_terms_evidence.json
+source:
+  id: fiscal_nj_tax_rates
+  name: New Jersey Division of Taxation pages (state sales and use tax, gross income tax rate schedules and exemptions) for the fiscal calculation
+  publisher: State of New Jersey, Department of the Treasury, Division of Taxation
+  fiscal_only: true
+  url: https://www.nj.gov/treasury/taxation/
+  files: "New Jersey Division of Taxation pages, as listed in pipeline/fiscal_rates.d/34.yaml pages"
+  license: Public government record; statutory tax rates are facts of law (N.J.S.A. 54:32B-3, 54A:2-1, 54A:3-1), stated with citation
+  license_status: conditional-documented
+  conditions: >-
+    The State of New Jersey Legal Statement and Disclaimers page says anyone may view, copy or distribute State
+    information found on the site without obligation to the State, unless a particular item states a restriction; no
+    clause restricts reading or automated access; only the published statutory rates are used, each cited to its page
+    and statute (validation/fiscal/nj_rates_terms_evidence.json).
+  terms_url: https://www.nj.gov/nj/legal.shtml
+  version: "Pages as read 2026-12-10"
+  access_date: 2026-12-10
+  access_method: http_download
+  cleaning: >-
+    Rates read from the pages and checked in code against the stated text (pipeline/fiscal_rates.d/34.yaml).
+  limitations: >-
+    The realty transfer fee (graduated by price, split between the State and the county) is not read as a single rate,
+    so transfer tax on resales is not counted; reduced sales tax rates in Urban Enterprise Zones are not read.
+access:
+  - host: www.nj.gov
+    used_by: pipeline/fiscal_fetch.py (D-460 follow-up; New Jersey Division of Taxation tax rate pages for the fiscal calculation)
+    terms_basis: "State of New Jersey Legal Statement and Disclaimers page (www.nj.gov/nj/legal.shtml, read 2026-12-10 through the guard, validation/fiscal/nj_rates_terms_evidence.json): 'anyone may view, copy or distribute State information found here without obligation to the State'; no clause restricts reading or automated access; only statutory tax rates (facts of law) are used, each cited to its page and statute; robots.txt checked by the guard"
+pages:
+  - {url: "https://www.nj.gov/treasury/taxation/salestax.shtml", file: "salestax.html"}
+  - {url: "https://www.nj.gov/treasury/taxation/pdf/current/1040i.pdf", file: "1040i.pdf"}
+rates_entry:
+  name: New Jersey
+  rates:
+    personal_income_tax:
+      value: null
+      label: estimated
+      why_estimated: The brackets and exemptions are statutory, as published in the 2026 Form NJ-1040 booklet; New Jersey allows no standard deduction (the booklet's tax computation has none), so it is set at zero. The household the rate is worked out for (the county median household income, married couples filing jointly and other households singly, no dependents, regular exemptions only) is an assumption, applied to construction wages.
+      source: fiscal_nj_tax_rates (New Jersey Division of Taxation, 2026 Form NJ-1040 booklet, Tax Rate Schedules and Line 6 Regular Exemptions)
+      page: 1040i.pdf
+      must_contain:
+        - "New Jersey Tax Rate Schedules 2026 FILING STATUS: Single Table A"
+        - ".014 = – $ 0 = $ 20,000 $ 35,000"
+        - ".0175 = – $ 70.00 = $ 35,000 $ 40,000"
+        - ".035 = – $ 682.50 = $ 40,000 $ 75,000"
+        - ".05525 = – $ 1,492.50 = $ 75,000 $ 500,000"
+        - ".0637 = – $ 2,126.25 = $ 500,000 $ 1,000,000"
+        - ".0897 = – $ 15,126.25 = $ 1,000,000 and over"
+        - ".1075 = – $ 32,926.25 ="
+        - "FILING STATUS: Married/CU couple, filing joint return Table B"
+        - ".014 = – $ 0 = $ 20,000 $ 50,000"
+        - ".0175 = – $ 70.00 = $ 50,000 $ 70,000"
+        - ".0245 = – $ 420.00 = $ 70,000 $ 80,000"
+        - ".035 = – $ 1,154.50 = $ 80,000 $ 150,000"
+        - ".05525 = – $ 2,775.00 = $ 150,000 $ 500,000"
+        - ".0637 = – $ 4,042.50 = $ 500,000 $ 1,000,000"
+        - ".0897 = – $ 17,042.50 = $ 1,000,000 and over"
+        - ".1075 = – $ 34,842.50 ="
+        - "Line 6 – Regular Exemptions You can claim a $1,000 exemption for yourself and your spouse/CU partner (if filing a joint return)"
+      citation: N.J.S.A. 54A:2-1 (rates and brackets) and 54A:3-1 (exemptions), as published in the 2026 Form NJ-1040 booklet
+      brackets:
+        single: [[20000, 0.014], [35000, 0.0175], [40000, 0.035], [75000, 0.05525], [500000, 0.0637], [1000000, 0.0897], [null, 0.1075]]
+        joint: [[20000, 0.014], [50000, 0.0175], [70000, 0.0245], [80000, 0.035], [150000, 0.05525], [500000, 0.0637], [1000000, 0.0897], [null, 0.1075]]
+      standard_deduction: {single: 0, joint: 0}
+      exemption: {single: 1000, joint: 2000}
+      income_basis: ACS 2020-2024 5-year B19013 (median household income) and B11001 (married-couple share of households), county
+    sales_use_tax_state:
+      value: 0.06625
+      label: measured
+      source: fiscal_nj_tax_rates (New Jersey Division of Taxation, Sales and Use Tax Rates and Boundaries page)
+      page: salestax.html
+      must_contain: ["New Jersey has a single rate sales tax for the entire State.", "Sales Tax is to be charged at the rate of 6.625% on January 1, 2018."]
+      citation: N.J.S.A. 54:32B-3
+      note: Applied to building materials as for the other states; New Jersey guidance on how contractors are taxed on materials was not read. The reduced rate in Urban Enterprise Zones is not applied.
+  levies_none:
+    local_sales_tax:
+      why: New Jersey has a single rate sales tax for the entire State, so no county or city sales tax applies to building materials.
+      source: fiscal_nj_tax_rates (New Jersey Division of Taxation, Sales and Use Tax Rates and Boundaries page)
+      page: salestax.html
+      must_contain: "New Jersey has a single rate sales tax for the entire State."
+      citation: N.J.S.A. 54:32B-3
+  not_read:
+    realty_transfer_tax_state: New Jersey's realty transfer fee is charged in steps that rise with the price and is shared between the State and the county, so no single rate is read in this pass and transfer tax on resales is not counted.
