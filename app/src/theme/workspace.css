@@ -361,3 +361,10 @@ html { scroll-padding-top: 150px; }
 .ws .panel-availability { background: #ffffff; background-image: none; box-shadow: none; line-height: 1.5; border: 1px solid var(--hero-line, #d8dee6); border-radius: 16px; padding: 20px 24px; margin: 16px 0; max-width: 820px; }
 .ws .panel-availability h1, .ws .panel-availability h2 { font-size: 1.2rem; margin: 0 0 8px; }
 .ws .panel-availability p { margin: 8px 0; }
+/* upload lane: contradictions side by side; the Pennsylvania-only line in other states */
+.upl-contra { display: grid; gap: 6px; }
+.upl-contra p { margin: 0; }
+.upl-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.upl-side { background: var(--hero-card); border: 1px solid var(--hero-line); border-radius: 8px; padding: 8px 10px; display: grid; gap: 6px; align-content: start; }
+.upl-side-set { font-weight: 600; color: var(--hero-ink); }
+.upl-avail a { font-weight: 600; }

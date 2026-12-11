@@ -296,3 +296,6 @@
 .hero-bill-status { font-size: 13px; line-height: 1.45; color: var(--hero-ink-soft); border-left: 3px solid var(--hero-line); padding: 2px 0 2px 10px; margin: 8px 0 0; }
 .hero-sentence.hero-sentence-scenario { font-size: 16px; line-height: 1.45; font-weight: 500; color: var(--hero-ink-soft); }
 .hero-sentence.hero-sentence-scenario .hero-median { color: inherit; font-weight: 600; }
+/* upload lane's mount point for states other than Pennsylvania: its one line, sized for the control card */
+.hero-upload-avail { max-width: 260px; align-self: center; }
+.hero-upload-avail .upl-avail { font-size: 12px; line-height: 1.35; color: var(--hero-ink-soft); margin: 0; }

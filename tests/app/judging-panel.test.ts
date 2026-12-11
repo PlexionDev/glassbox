@@ -12,10 +12,13 @@ const read = (p: string) => readFileSync(join(ROOT, p), "utf8");
 
 test("1. Test your bill text: on the front page's control card, opening the workspace's bill-text section for Pennsylvania", () => {
   const fd = read("app/src/components/hero/FrontDoor.tsx");
-  assert.match(fd, /href=\{`\$\{BASE\}workspace\/\?state=PA#test-bill`\}>Test your bill text<\/a>/);
+  assert.match(fd, /href=\{paUploadHref\(BASE\)\}>Test your bill text<\/a>/);
+  assert.match(fd, /<UploadAvailability base=\{BASE\} stateName=\{stateName\} \/>/);
+  assert.match(read("app/src/components/BillUpload.tsx"), /workspace\/\?state=PA&upload=1/);
   const ws = read("app/src/components/workspace/Workspace.tsx");
   assert.match(ws, /useState\(\(\) => window\.location\.hash === "#test-bill"\)/);
-  assert.match(ws, /<details className="ws-own-part" id="test-bill" open=\{!!mapped \|\| testBill\}>/);
+  assert.match(ws, /useState\(uploadOpen \|\| testBill\)/);
+  assert.match(ws, /if \(!\(testBill \|\| uploadOpen\) \|\| !ready\) return;/);
   assert.match(ws, /querySelector<HTMLTextAreaElement>\("textarea"\)\?\.focus/);
 });
 

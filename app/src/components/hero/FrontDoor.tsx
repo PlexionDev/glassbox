@@ -46,6 +46,7 @@ import { FindDialog, HowDialog, type FindPlaces } from "./HeroDialogs.tsx";
 import { parseMunis, type Muni } from "./findPlaces.ts";
 import { ZeroReason } from "./ZeroReason.tsx";
 import { diedLine, leadFirst, scenarioLabel } from "./rulings.ts";
+import { UploadAvailability, paUploadHref } from "../BillUpload.tsx";
 import { FREEZE } from "../../../lib/freeze.ts";
 import { DistrictMembers, useMembersRecord } from "../DistrictMembers.tsx";
 import { labelCanvas } from "../mapA11y.ts";
@@ -790,8 +791,10 @@ export function FrontDoor() {
         <div className="hero-topbar-actions">
           <a className="hero-btn hero-btn-primary" href={full.href} aria-describedby="hero-full-note">Full result</a>
           <span className="visually-hidden" id="hero-full-note">{full.note}</span>
-          {/* judging panel: the bill-text check, one tap from the front page (Pennsylvania's levers read it) */}
-          {(sel === "US" || sel === "PA") && <a className="hero-btn hero-btn-ghost hero-test-bill" href={`${BASE}workspace/?state=PA#test-bill`}>Test your bill text</a>}
+          {/* judging panel: the bill-text check, one tap from the front page; the upload lane's mount point: Pennsylvania
+              (and the national view) links to the upload, other states say it is Pennsylvania only */}
+          {(sel === "US" || sel === "PA") && <a className="hero-btn hero-btn-ghost hero-test-bill" href={paUploadHref(BASE)}>Test your bill text</a>}
+          {sel !== "US" && sel !== "PA" && <div className="hero-upload-avail"><UploadAvailability base={BASE} stateName={stateName} /></div>}
           <MoreLinks onOpen={endHold} />
         </div>
       </div>

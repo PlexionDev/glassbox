@@ -2,7 +2,7 @@
  "about": "Watched bills mapped by the same written rules as an uploaded bill (app/scripts/map-watched-bills.ts, D-442).",
  "mapper": {
   "file": "app/lib/billMapper.ts",
-  "sha256": "57446bf12b671a7e2cacc43ead78ac9a7498114db86d056ff56a8132571c4af3"
+  "sha256": "44ba2b057d6fc992d94afc2cd47663bc75a24010150a75528265646f43bfc138"
  },
  "bills": {
   "AK": {},
@@ -1189,28 +1189,25 @@
     "clause_count": 4,
     "proposals": [
      {
-      "id": "adu_any-0",
+      "id": "adu_any-1",
       "rule": "adu_any",
       "base": "adu",
       "lever": null,
       "value": null,
-      "quote": "or structures for a single accessory dwelling unit, or the rental thereof, in a",
+      "quote": "owner occupancy of either the accessory dwelling unit or the principal dwelling unit under",
       "note": null
-     },
-     {
-      "id": "adu_parking-1",
-      "rule": "adu_parking",
-      "base": "adu",
-      "lever": null,
-      "value": null,
-      "quote": "1 additional parking space shall be required for an accessory dwelling unit; and provided",
-      "note": "already the model's setting: every ADU run requires no parking for an ADU"
      }
     ],
     "not_modelled": [
      {
       "clause": 0,
       "quote": "Section 3 of said chapter 40A, as so appearing in the 2024 Official Edition,",
+      "why": "a ban or a limit on ADUs: the model's levers only widen what is allowed, so this clause is not modelled",
+      "conflicts": "adu"
+     },
+     {
+      "clause": 1,
+      "quote": "Any city or town may, by local option, require owner occupancy of either the",
       "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
      },
      {
@@ -1219,7 +1216,7 @@
       "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
      }
     ],
-    "not_modelled_total": 2
+    "not_modelled_total": 3
    },
    "h1485": {
     "text_sha256": "af9dc6f2e70af876682145d583bb2bf6ee87449e9d9d498d9235f34d3017249b",
@@ -1403,9 +1400,14 @@
       "clause": 5,
       "quote": "Notwithstanding any general or special law to the contrary, a city or town may",
       "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+     },
+     {
+      "clause": 6,
+      "quote": "A city or town may incentivize hosted parking of movable tiny houses with tax",
+      "why": "a parking clause the written rules cannot classify as a requirement, a cap or a repeal"
      }
     ],
-    "not_modelled_total": 6
+    "not_modelled_total": 7
    },
    "h1497": {
     "text_sha256": "d654203f0a6752d4b9f125b813d95414f5129119c78b280308534687137de5f5",
@@ -3915,9 +3917,14 @@
       "clause": 31,
       "quote": "Corridors, toilet rooms, kitchenettes and break rooms shall not otherwise be considered employee work",
       "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+     },
+     {
+      "clause": 34,
+      "quote": "Said section 13A of said chapter 22, as so appearing, is hereby further amended",
+      "why": "a parking clause the written rules cannot classify as a requirement, a cap or a repeal"
      }
     ],
-    "not_modelled_total": 15
+    "not_modelled_total": 16
    },
    "h2894": {
     "text_sha256": "7a78d3999c671ed8048c3605e80a6e7e60ba2b30e6e1b119ac790b2479a3da1b",
@@ -4902,6 +4909,11 @@
     "proposals": [],
     "not_modelled": [
      {
+      "clause": 0,
+      "quote": "Notwithstanding any general or special law to the contrary, the commissioner of the division",
+      "why": "a parking clause the written rules cannot classify as a requirement, a cap or a repeal"
+     },
+     {
       "clause": 3,
       "quote": "The consideration to be paid to the commonwealth for the conveyance authorized in section",
       "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
@@ -4937,7 +4949,7 @@
       "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
      }
     ],
-    "not_modelled_total": 7
+    "not_modelled_total": 8
    },
    "h3439": {
     "text_sha256": "61e558e04a47d15d39af01fde46cdfe0b82455b818907423ea6a4d5131f0e182",
@@ -5894,29 +5906,30 @@
     "clause_count": 4,
     "proposals": [
      {
-      "id": "adu_any-0",
+      "id": "adu_owner-1",
+      "rule": "adu_owner",
+      "base": "adu",
+      "lever": "owner_occupancy",
+      "value": "barred",
+      "quote": "unit under this paragraph shall not require owner occupancy of either the accessory dwelling",
+      "note": null
+     },
+     {
+      "id": "adu_any-1",
       "rule": "adu_any",
       "base": "adu",
       "lever": null,
       "value": null,
-      "quote": "or structures for a single accessory dwelling unit, or the rental thereof, in a",
+      "quote": "land or structures for an accessory dwelling unit under this paragraph shall not require",
       "note": null
-     },
-     {
-      "id": "adu_parking-1",
-      "rule": "adu_parking",
-      "base": "adu",
-      "lever": null,
-      "value": null,
-      "quote": "1 additional parking space shall be required for an accessory dwelling unit; provided further,",
-      "note": "already the model's setting: every ADU run requires no parking for an ADU"
      }
     ],
     "not_modelled": [
      {
       "clause": 0,
       "quote": "Section 3 of chapter 40A of the General Laws, as amended by section 8",
-      "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+      "why": "a ban or a limit on ADUs: the model's levers only widen what is allowed, so this clause is not modelled",
+      "conflicts": "adu"
      },
      {
       "clause": 2,
@@ -5939,15 +5952,6 @@
       "value": null,
       "quote": "land or structures for an accessory dwelling unit under this paragraph shall require owner",
       "note": null
-     },
-     {
-      "id": "adu_parking-2",
-      "rule": "adu_parking",
-      "base": "adu",
-      "lever": null,
-      "value": null,
-      "quote": "additional parking spaces, if any, shall be required for an accessory dwelling unit.",
-      "note": "already the model's setting: every ADU run requires no parking for an ADU"
      }
     ],
     "not_modelled": [
@@ -5955,9 +5959,15 @@
       "clause": 1,
       "quote": "Said fifth paragraph of said section 3 of said chapter 40A, as so appearing,",
       "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+     },
+     {
+      "clause": 2,
+      "quote": "A municipality may decide how many additional parking spaces, if any, shall be required",
+      "why": "a parking requirement for ADUs: every ADU run assumes no parking is required, so a clause that requires spaces is not modelled",
+      "conflicts": "adu_parking"
      }
     ],
-    "not_modelled_total": 1
+    "not_modelled_total": 2
    },
    "h4024": {
     "text_sha256": "57712d02323021ecbd96efce38329d6743736ca2dc9f280b3316fe9f20f1a337",
@@ -6155,7 +6165,8 @@
      {
       "clause": 0,
       "quote": "Section 3 of chapter 40A of the General Laws, as most recently amended by",
-      "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+      "why": "a ban or a limit on the homes allowed: the model's levers only widen what is allowed, so this clause is not modelled",
+      "conflicts": "middle"
      }
     ],
     "not_modelled_total": 1
@@ -6238,7 +6249,8 @@
      {
       "clause": 19,
       "quote": "(8) a statement that discrimination based on race, color or national origin is prohibited",
-      "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+      "why": "a ban or a limit on ADUs: the model's levers only widen what is allowed, so this clause is not modelled",
+      "conflicts": "adu"
      },
      {
       "clause": 20,
@@ -6928,9 +6940,14 @@
       "clause": 5,
       "quote": "Notwithstanding any general or special law to the contrary, a city or town may",
       "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+     },
+     {
+      "clause": 6,
+      "quote": "A city or town may incentivize hosted parking of movable tiny houses with tax",
+      "why": "a parking clause the written rules cannot classify as a requirement, a cap or a repeal"
      }
     ],
-    "not_modelled_total": 6
+    "not_modelled_total": 7
    },
    "h4743": {
     "text_sha256": "5d662e3a423772de1a9d214953743669fba07857d8fc468996c96e46583390c2",
@@ -7318,26 +7335,7 @@
     "text_sha256": "93fbb031ef4b9f3c77df1d04794c8c380143bf3090cab18032cd131f1907bb4e",
     "printers_number": "record",
     "clause_count": 36,
-    "proposals": [
-     {
-      "id": "tod_radius-17",
-      "rule": "tod_radius",
-      "base": "tod",
-      "lever": "tod_radius",
-      "value": 0.5,
-      "quote": "0.5 miles from a commuter rail station, subway station, ferry terminal or bus station,",
-      "note": null
-     },
-     {
-      "id": "adu_any-34",
-      "rule": "adu_any",
-      "base": "adu",
-      "lever": null,
-      "value": null,
-      "quote": "or structures for a single accessory dwelling unit”:- \"Provided further that no zoning ordinance",
-      "note": null
-     }
-    ],
+    "proposals": [],
     "not_modelled": [
      {
       "clause": 6,
@@ -7368,6 +7366,12 @@
       "clause": 14,
       "quote": "Section 20 of Chapter 186 of the General Laws, as appearing in the 2022",
       "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+     },
+     {
+      "clause": 17,
+      "quote": "(a) Any zoning regulations adopted pursuant to Chapter 40A that allows mixed-use development or",
+      "why": "a parking requirement: the parking levers only lower or remove minimums, so a clause that requires spaces is not modelled",
+      "conflicts": "parking"
      },
      {
       "clause": 20,
@@ -7412,10 +7416,11 @@
      {
       "clause": 34,
       "quote": "Section 3 of Chapter 40A is hereby amended by adding the following sentence to",
-      "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+      "why": "a ban or a limit on ADUs: the model's levers only widen what is allowed, so this clause is not modelled",
+      "conflicts": "adu"
      }
     ],
-    "not_modelled_total": 15
+    "not_modelled_total": 16
    },
    "h5447": {
     "text_sha256": "efb1577c1e4d217b4b08b30f281b816d222d258c5a57baa55fe87961cf4fc66a",
@@ -10482,9 +10487,14 @@
       "clause": 5,
       "quote": "Notwithstanding any general or special law to the contrary, a city or town may",
       "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+     },
+     {
+      "clause": 6,
+      "quote": "A city or town may incentivize hosted parking of movable tiny houses with tax",
+      "why": "a parking clause the written rules cannot classify as a requirement, a cap or a repeal"
      }
     ],
-    "not_modelled_total": 6
+    "not_modelled_total": 7
    },
    "s1524": {
     "text_sha256": "9d42667460c009d051563c7f3f597054e6aaee64c883c3371c1c6b2097ff2fef",
@@ -13032,6 +13042,21 @@
       "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
      },
      {
+      "clause": 128,
+      "quote": "(ff) \"Infrastructure improvements\" means a street, road, sidewalk, parking facility, pedestrian mall, alley, bridge,",
+      "why": "parking rules for one area (near transit or within a distance): the parking levers apply statewide, and the transit lever is homes near stops, not parking alone"
+     },
+     {
+      "clause": 130,
+      "quote": "( i ) Underground parking.",
+      "why": "a parking clause the written rules cannot classify as a requirement, a cap or a repeal"
+     },
+     {
+      "clause": 131,
+      "quote": "( ii ) Multilevel parking structures.",
+      "why": "a parking clause the written rules cannot classify as a requirement, a cap or a repeal"
+     },
+     {
       "clause": 139,
       "quote": "The state tax commission shall prescribe the method for calculating the initial taxable value",
       "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
@@ -13085,24 +13110,9 @@
       "clause": 233,
       "quote": "(A) That the owner or developer of the eligible property shall require each employer",
       "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
-     },
-     {
-      "clause": 236,
-      "quote": "Under this safe harbor method, the Michigan strategic fund shall establish a safe harbor",
-      "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
-     },
-     {
-      "clause": 237,
-      "quote": "The Michigan strategic fund shall establish the safe harbor amount for an eligible property",
-      "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
-     },
-     {
-      "clause": 245,
-      "quote": "(1) The governing body and Michigan strategic fund shall determine whether to approve a",
-      "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
      }
     ],
-    "not_modelled_total": 81
+    "not_modelled_total": 84
    },
    "hb5144": {
     "text_sha256": "475c260479a12769b6bb28da8e3ec17e5641fe775fa962f64144f4057f3283be",
@@ -13702,28 +13712,43 @@
       "clause": 2,
       "quote": "A zoning ordinance must not do either of the following:",
       "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+     },
+     {
+      "clause": 3,
+      "quote": "(a) Subject to requirements of and the regulations promulgated under the Americans with disabilities",
+      "why": "a parking clause the written rules cannot classify as a requirement, a cap or a repeal"
      }
     ],
-    "not_modelled_total": 1
+    "not_modelled_total": 2
    },
    "hb5583": {
     "text_sha256": "338d5ed856333cc9675954c6e693643bfcd5c98c201c8da21e9363e2f096f1c7",
     "printers_number": "2026-HIB-5583",
     "clause_count": 8,
-    "proposals": [],
-    "not_modelled": [
+    "proposals": [
      {
-      "clause": 1,
+      "id": "adu_setback-1",
+      "rule": "adu_setback",
+      "base": "adu",
+      "lever": "setbacks",
+      "value": "15_ft",
       "quote": "minimum setback requirement for a dwelling or outbuilding of more than 15 feet from",
-      "why": "a 15 foot limit is not a setting the lever offers (local rules, 4 feet, none)"
+      "note": null,
+      "said": "a 15 foot limit"
      },
      {
-      "clause": 2,
+      "id": "adu_setback-2",
+      "rule": "adu_setback",
+      "base": "adu",
+      "lever": "setbacks",
+      "value": "25_ft",
       "quote": "may impose a setback requirement of not more than 25 feet from any of",
-      "why": "a 25 foot limit is not a setting the lever offers (local rules, 4 feet, none)"
+      "note": null,
+      "said": "a 25 foot limit"
      }
     ],
-    "not_modelled_total": 2
+    "not_modelled": [],
+    "not_modelled_total": 0
    },
    "hb5584": {
     "text_sha256": "8e2684dea7a44d0452e76a3b61e28d4a95745cb84d9e9c498907c48d3aa2340b",
@@ -13752,12 +13777,17 @@
       "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
      },
      {
+      "clause": 35,
+      "quote": "(a) Subject to requirements of the Americans with disabilities act of 1990, Public Law",
+      "why": "a parking clause the written rules cannot classify as a requirement, a cap or a repeal"
+     },
+     {
       "clause": 38,
       "quote": "However, such requirements must not be adopted for the purpose of, or have the",
       "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
      }
     ],
-    "not_modelled_total": 3
+    "not_modelled_total": 4
    },
    "hb5585": {
     "text_sha256": "28410667a2806d742946fc3b5ce9e4bfdf9556df1b56e5d09cc32550385f9e01",
@@ -13772,15 +13802,6 @@
       "value": null,
       "quote": "(a) \"Accessory dwelling unit\" or \"ADU\" means a secondary dwelling unit, whether constructed on-site",
       "note": null
-     },
-     {
-      "id": "adu_parking-46",
-      "rule": "adu_parking",
-      "base": "adu",
-      "lever": null,
-      "value": null,
-      "quote": "(b) An accessory dwelling unit is not subject to a parking space requirement or",
-      "note": "already the model's setting: every ADU run requires no parking for an ADU"
      }
     ],
     "not_modelled": [
@@ -13800,12 +13821,17 @@
       "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
      },
      {
+      "clause": 46,
+      "quote": "(b) An accessory dwelling unit is not subject to a parking space requirement or",
+      "why": "a parking clause the written rules cannot classify as a requirement, a cap or a repeal"
+     },
+     {
       "clause": 48,
       "quote": "(4) A zoning ordinance must not do either of the following:",
       "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
      }
     ],
-    "not_modelled_total": 4
+    "not_modelled_total": 5
    },
    "hb5597": {
     "text_sha256": "e4d7b276730ea3c3faaa67e8651c3c84954fd45f477c8f23ce0bec78dd2db7c0",
@@ -13942,6 +13968,12 @@
       "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
      },
      {
+      "clause": 50,
+      "quote": "( i ) Eliminate or reduce parking requirements so not more than 1.5 parking",
+      "why": "a parking requirement: the parking levers only lower or remove minimums, so a clause that requires spaces is not modelled",
+      "conflicts": "parking"
+     },
+     {
       "clause": 65,
       "quote": "( i ) For a period of not less than 10 years following the",
       "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
@@ -14055,14 +14087,9 @@
       "clause": 98,
       "quote": "(3) If MSHDA approves an application, MSHDA shall enter into a written agreement with",
       "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
-     },
-     {
-      "clause": 100,
-      "quote": "(2) MSHDA shall grant certification under subsection (1) if MSHDA determines that the local",
-      "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
      }
     ],
-    "not_modelled_total": 118
+    "not_modelled_total": 119
    },
    "hb5661": {
     "text_sha256": "f14b24fd34a19da84724c8bb8de8b784546d5e3afb3939a9452e36c8e082e514",
@@ -14293,6 +14320,11 @@
       "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
      },
      {
+      "clause": 18,
+      "quote": "(f) Meets regulations, if any, requiring a group child care home operator to provide",
+      "why": "a parking clause the written rules cannot classify as a requirement, a cap or a repeal"
+     },
+     {
       "clause": 21,
       "quote": "(7) This section does not prohibit a local unit of government from inspecting a",
       "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
@@ -14313,7 +14345,7 @@
       "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
      }
     ],
-    "not_modelled_total": 6
+    "not_modelled_total": 7
    },
    "hb5784": {
     "text_sha256": "70a053dc530678868ada35f19a1ed2b07070423d6fd8ebbb99fcbacf20d1bd2c",
@@ -16569,6 +16601,11 @@
     "proposals": [],
     "not_modelled": [
      {
+      "clause": 4,
+      "quote": "(c) \"Casino\" means a casino regulated by this state under the Michigan Gaming Control",
+      "why": "a parking clause the written rules cannot classify as a requirement, a cap or a repeal"
+     },
+     {
       "clause": 14,
       "quote": "Beginning on the effective date of the economic development fair competition and free enterprise",
       "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
@@ -16669,7 +16706,7 @@
       "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
      }
     ],
-    "not_modelled_total": 20
+    "not_modelled_total": 21
    },
    "sb658": {
     "text_sha256": "d82998b3bf79fef2c62056fe8eb20b6e6a16178a75037fe6662d805d2b941415",
@@ -18360,7 +18397,8 @@
      {
       "clause": 73,
       "quote": "Credit reporting agencies are prohibited from collecting, storing, reporting, or using to determine a",
-      "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+      "why": "a ban or a limit on the homes allowed: the model's levers only widen what is allowed, so this clause is not modelled",
+      "conflicts": "middle"
      },
      {
       "clause": 80,
@@ -18403,6 +18441,11 @@
       "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
      },
      {
+      "clause": 107,
+      "quote": "(f) If a tenant elects to have that tenant 's rental payments reported to",
+      "why": "a dollar cap on fees: the fee lever is a percent cut of today's fees, and what a dollar cap cuts depends on each town's fees, which the written rules cannot read"
+     },
+     {
       "clause": 108,
       "quote": "The payment or nonpayment of this fee by the tenant shall not be reported",
       "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
@@ -18416,14 +18459,9 @@
       "clause": 110,
       "quote": "(1) The failure to pay the fee shall not be cause for termination of",
       "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
-     },
-     {
-      "clause": 111,
-      "quote": "(2) The landlord shall not deduct the unpaid fee from the tenant 's security",
-      "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
      }
     ],
-    "not_modelled_total": 34
+    "not_modelled_total": 35
    },
    "hb458": {
     "text_sha256": "0e67a27f7788e60ce86a5bd9ac299fe13252020e2e88a6b35269a8d47a2fdd35",
@@ -18723,6 +18761,15 @@
     "clause_count": 69,
     "proposals": [
      {
+      "id": "fee_waive-6",
+      "rule": "fee_waive",
+      "base": "fees",
+      "lever": "fee_cut",
+      "value": 1,
+      "quote": "other sources of revenue to waive construction-related fees for the construction of low- or",
+      "note": null
+     },
+     {
       "id": "adu_any-8",
       "rule": "adu_any",
       "base": "adu",
@@ -18799,15 +18846,6 @@
       "value": null,
       "quote": "THE CONSTRUCTION OR SITING OF ACCESSORY DWELLING UNITS.",
       "note": null
-     },
-     {
-      "id": "adu_parking-9",
-      "rule": "adu_parking",
-      "base": "adu",
-      "lever": null,
-      "value": null,
-      "quote": "parking requirements or other parking restrictions, including imposition of additional parking requirements where an",
-      "note": "already the model's setting: every ADU run requires no parking for an ADU"
      }
     ],
     "not_modelled": [
@@ -18819,7 +18857,8 @@
      {
       "clause": 5,
       "quote": "Nothing in this section shall prohibit a local government from permitting accessory dwelling units",
-      "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+      "why": "a ban or a limit on ADUs: the model's levers only widen what is allowed, so this clause is not modelled",
+      "conflicts": "adu"
      },
      {
       "clause": 6,
@@ -18830,6 +18869,11 @@
       "clause": 7,
       "quote": "(1) Prohibit the use of the primary single-family detached dwelling and the accessory dwelling",
       "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+     },
+     {
+      "clause": 9,
+      "quote": "(3) Establish minimum parking requirements or other parking restrictions, including imposition of additional parking",
+      "why": "a parking clause the written rules cannot classify as a requirement, a cap or a repeal"
      },
      {
       "clause": 10,
@@ -18857,7 +18901,7 @@
       "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
      }
     ],
-    "not_modelled_total": 9
+    "not_modelled_total": 10
    },
    "hb914": {
     "text_sha256": "04eb3396fce72ff16f0ff4001b55d07a1c40fc64c249f110470a35ec2c480c2e",
@@ -18901,6 +18945,11 @@
       "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
      },
      {
+      "clause": 22,
+      "quote": "(2) The total parking requirement for nonresidential space on the site does not exceed",
+      "why": "a parking clause the written rules cannot classify as a requirement, a cap or a repeal"
+     },
+     {
       "clause": 24,
       "quote": "(d) If the development project is located in an area not zoned for residential",
       "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
@@ -18913,10 +18962,11 @@
      {
       "clause": 26,
       "quote": "(e) The proposed development shall provide off -street parking of up to one space",
-      "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+      "why": "a parking requirement: the parking levers only lower or remove minimums, so a clause that requires spaces is not modelled",
+      "conflicts": "parking"
      }
     ],
-    "not_modelled_total": 10
+    "not_modelled_total": 11
    },
    "hb1042": {
     "text_sha256": "8b931531669ee48cee060525096bc1a0d56e9bceff0203a27782f0ea32598f70",
@@ -19054,6 +19104,11 @@
       "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
      },
      {
+      "clause": 14,
+      "quote": "(2) Require a or otherwise establish a minimum size, placement, configuration, allocation, location, or",
+      "why": "a parking clause the written rules cannot classify as a requirement, a cap or a repeal"
+     },
+     {
       "clause": 22,
       "quote": "(b) The North Carolina Housing Finance Agency shall establish and administer the Municipal Housing",
       "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
@@ -19147,14 +19202,9 @@
       "clause": 104,
       "quote": "(d) Report. – Before February 15 of each year, the Agency shall report to",
       "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
-     },
-     {
-      "clause": 107,
-      "quote": "The State Controller shall transfer the sum of forty million dollars ($40,000,000) in nonrecurring",
-      "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
      }
     ],
-    "not_modelled_total": 25
+    "not_modelled_total": 26
    },
    "hb1069": {
     "text_sha256": "ec53676cbccfae42d82de608b3a7dc97aba94af7730a32eb70fc25b8638bf11c",
@@ -19465,6 +19515,11 @@
       "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
      },
      {
+      "clause": 21,
+      "quote": "The conditions contained in a special use permit issued by the Board of Aldermen",
+      "why": "a parking clause the written rules cannot classify as a requirement, a cap or a repeal"
+     },
+     {
       "clause": 24,
       "quote": "For the purpose of promoting the health, safety, morals and the general welfare of",
       "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
@@ -19495,7 +19550,7 @@
       "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
      }
     ],
-    "not_modelled_total": 14
+    "not_modelled_total": 15
    },
    "sb134": {
     "text_sha256": "63e9a1a83b3d1b501b6208deebe2143e7684d07d28090d548538894bf12f230e",
@@ -19572,6 +19627,11 @@
       "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
      },
      {
+      "clause": 21,
+      "quote": "The conditions contained in a special use permit issued by the Board of Aldermen",
+      "why": "a parking clause the written rules cannot classify as a requirement, a cap or a repeal"
+     },
+     {
       "clause": 24,
       "quote": "For the purpose of promoting the health, safety, morals and the general welfare of",
       "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
@@ -19602,7 +19662,7 @@
       "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
      }
     ],
-    "not_modelled_total": 14
+    "not_modelled_total": 15
    },
    "sb200": {
     "text_sha256": "0949b742f61b2b456da2232042a9ca81683e697d1b93c85026b75c2f84034cab",
@@ -19714,6 +19774,11 @@
       "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
      },
      {
+      "clause": 84,
+      "quote": "(2) Require a or otherwise specify the size, configuration, allocation, or number of parking",
+      "why": "a parking clause the written rules cannot classify as a requirement, a cap or a repeal"
+     },
+     {
       "clause": 88,
       "quote": "This subdivision shall not be construed to expand, diminish, or alter the Department of",
       "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
@@ -19737,14 +19802,9 @@
       "clause": 95,
       "quote": "(e) For purposes of this section, the term \"public road\" shall mean any road,",
       "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
-     },
-     {
-      "clause": 97,
-      "quote": "(a) A Except as expressly permitted by Chapter 160D of the General Statutes, a",
-      "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
      }
     ],
-    "not_modelled_total": 114
+    "not_modelled_total": 115
    },
    "sb237": {
     "text_sha256": "0cf95c6c29062712d86cae8e7441614d1b2ee3cd878e0f769ebb88e2082cd694",
@@ -20013,15 +20073,6 @@
       "value": null,
       "quote": "THE CONSTRUCTION OR SITING OF ACCESSORY DWELLING UNITS.",
       "note": null
-     },
-     {
-      "id": "adu_parking-9",
-      "rule": "adu_parking",
-      "base": "adu",
-      "lever": null,
-      "value": null,
-      "quote": "parking requirements or other parking restrictions, including imposition of additional parking requirements where an",
-      "note": "already the model's setting: every ADU run requires no parking for an ADU"
      }
     ],
     "not_modelled": [
@@ -20033,7 +20084,8 @@
      {
       "clause": 5,
       "quote": "Nothing in this section shall prohibit a local government from permitting accessory dwelling units",
-      "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+      "why": "a ban or a limit on ADUs: the model's levers only widen what is allowed, so this clause is not modelled",
+      "conflicts": "adu"
      },
      {
       "clause": 6,
@@ -20044,6 +20096,11 @@
       "clause": 7,
       "quote": "(1) Prohibit the use of the primary single-family detached dwelling and the accessory dwelling",
       "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+     },
+     {
+      "clause": 9,
+      "quote": "(3) Establish minimum parking requirements or other parking restrictions, including imposition of additional parking",
+      "why": "a parking clause the written rules cannot classify as a requirement, a cap or a repeal"
      },
      {
       "clause": 10,
@@ -20071,13 +20128,22 @@
       "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
      }
     ],
-    "not_modelled_total": 9
+    "not_modelled_total": 10
    },
    "sb497": {
     "text_sha256": "c613c603077cd7fda6c33cb2065f36c94d64ff32369ea36cdea8d95465585cce",
     "printers_number": "S497v1",
     "clause_count": 41,
     "proposals": [
+     {
+      "id": "fee_waive-36",
+      "rule": "fee_waive",
+      "base": "fees",
+      "lever": "fee_cut",
+      "value": 1,
+      "quote": "regulations that include waivers or deferrals of system development fees, dedication of recreation areas",
+      "note": null
+     },
      {
       "id": "adu_any-39",
       "rule": "adu_any",
@@ -20125,13 +20191,13 @@
       "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
      },
      {
-      "clause": 34,
-      "quote": "This subdivision shall not apply to stormwater control regulations adopted under G.S.",
-      "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+      "clause": 28,
+      "quote": "(4) Restrict the ability of the owner to determine the size and location of",
+      "why": "a parking clause the written rules cannot classify as a requirement, a cap or a repeal"
      },
      {
-      "clause": 36,
-      "quote": "(e) In adopting regulations or amending a comprehensive plan in accordance with this section,",
+      "clause": 34,
+      "quote": "This subdivision shall not apply to stormwater control regulations adopted under G.S.",
       "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
      },
      {
@@ -20303,7 +20369,7 @@
       "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
      }
     ],
-    "not_modelled_total": 224
+    "not_modelled_total": 225
    },
    "sb688": {
     "text_sha256": "9db5ad2eb64676569d8ba6d6bdd6117cf99d621d5b10f40d87e8d69e6e87b497",
@@ -20345,6 +20411,11 @@
       "clause": 36,
       "quote": "(c) A zoning or other development regulation shall not do any of the following:",
       "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+     },
+     {
+      "clause": 38,
+      "quote": "(2) Require a parking space to be larger than 9 feet wide by 20",
+      "why": "a parking clause the written rules cannot classify as a requirement, a cap or a repeal"
      },
      {
       "clause": 44,
@@ -20430,14 +20501,9 @@
       "clause": 86,
       "quote": "(b) In any action in which any county commissioner, alderman, councilman, or other local",
       "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
-     },
-     {
-      "clause": 88,
-      "quote": "A commissioner, alderman, councilman, or other local elected official shall not be personally liable",
-      "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
      }
     ],
-    "not_modelled_total": 28
+    "not_modelled_total": 29
    },
    "sb736": {
     "text_sha256": "e4e78f70e16537b7e8307de71b719a1b90eefd1c781e20dfdd6e2d4bf3d149fd",
@@ -20692,6 +20758,11 @@
       "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
      },
      {
+      "clause": 21,
+      "quote": "The conditions contained in a special use permit issued by the Board of Aldermen",
+      "why": "a parking clause the written rules cannot classify as a requirement, a cap or a repeal"
+     },
+     {
       "clause": 24,
       "quote": "For the purpose of promoting the health, safety, morals and the general welfare of",
       "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
@@ -20722,7 +20793,7 @@
       "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
      }
     ],
-    "not_modelled_total": 14
+    "not_modelled_total": 15
    },
    "sb998": {
     "text_sha256": "688d26a56212ff882ab7a315672d6bd241948ddc2e096ca5b2e75dd985323e63",
@@ -20980,7 +21051,18 @@
     "text_sha256": "b9945a50295c0cc234fccc83f8fddeea5c08c0a1faf6cd24aef34bf39299e965",
     "printers_number": "text",
     "clause_count": 72,
-    "proposals": [],
+    "proposals": [
+     {
+      "id": "adu_setback-18",
+      "rule": "adu_setback",
+      "base": "adu",
+      "lever": "setbacks",
+      "value": "35_ft",
+      "quote": "shoreland setback area unless the expansion would extend more than 35 feet above grade",
+      "note": null,
+      "said": "a 35 foot limit"
+     }
+    ],
     "not_modelled": [
      {
       "clause": 9,
@@ -21013,11 +21095,6 @@
       "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
      },
      {
-      "clause": 18,
-      "quote": "shoreland setback area unless the expansion would extend more than 35 feet above grade",
-      "why": "a 35 foot limit is not a setting the lever offers (local rules, 4 feet, none)"
-     },
-     {
       "clause": 26,
       "quote": "AB1070,3,2 3 59.692 (1k) (a) (intro.) The department may not impair the interest of",
       "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
@@ -21031,11 +21108,6 @@
       "clause": 37,
       "quote": "(ag), (b) , and (bm), requires 11 any approval or imposes any fee or",
       "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
-     },
-     {
-      "clause": 43,
-      "quote": "setback area by operation of a 21 variance granted before July 13, 2015, unless",
-      "why": "a 35 foot limit is not a setting the lever offers (local rules, 4 feet, none)"
      },
      {
       "clause": 50,
@@ -21073,7 +21145,7 @@
       "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
      }
     ],
-    "not_modelled_total": 18
+    "not_modelled_total": 16
    },
    "ab1096": {
     "text_sha256": "cde8c5e63efce68603d314b0da051c17c22999e39469118357466b8401541b8f",
@@ -21251,12 +21323,12 @@
       "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
      },
      {
-      "clause": 93,
-      "quote": "Each community owner shall develop a plan 6 for evacuating the community residents and",
-      "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+      "clause": 84,
+      "quote": "The cost of regular maintenance and repair of all roads, sidewalks, parking 14 pads,",
+      "why": "a parking clause the written rules cannot classify as a requirement, a cap or a repeal"
      }
     ],
-    "not_modelled_total": 26
+    "not_modelled_total": 27
    }
   },
   "WV": {},

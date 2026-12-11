@@ -65,6 +65,18 @@ export function gridValues(f: Pick<LeversFile, "runs">, lever: LeverId): string[
   return [...vals].sort((a, b) => a - b).filter((v) => v >= c.min - 1e-9 && v <= c.max + 1e-9).map((v) => c.format(v));
 }
 
+/** Upload lane: the lowest and highest setting with a stored full run, for a slider lever (null for a choice or no runs). */
+export function gridRange(f: Pick<LeversFile, "runs">, lever: LeverId): [number, number] | null {
+  const d = LEVER_GROUPS.find((x) => x.control?.lever === lever);
+  if (d?.control?.kind !== "slider") return null;
+  const vals: number[] = [];
+  for (const r of Object.values(f.runs)) {
+    const v = (r.settings as Record<string, unknown>)[lever] ?? (F5_OFFICIAL as Record<string, unknown>)[lever];
+    if (typeof v === "number") vals.push(v);
+  }
+  return vals.length ? [Math.min(...vals), Math.max(...vals)] : null;
+}
+
 export interface AreaFigure { q: Q; level: "state" | "county" | "house" | "senate"; fallback: boolean; note: string | null }
 export interface OwnResult {
   kind: Resolved["kind"] | "lines";

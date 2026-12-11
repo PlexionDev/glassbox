@@ -56,7 +56,7 @@ import { BaselineLawsPanel } from "../BaselineLawsPanel.tsx";
 import { BillWatchList, EncodedBillStatus } from "../BillWatchList.tsx";
 import { parseBillWatch, billTitle, type BillWatchFile } from "../../../lib/billWatch.ts";
 import { OwnScenario } from "../OwnScenario.tsx";
-import { BillUpload, type MappedBill } from "../BillUpload.tsx";
+import { BillUpload, ClauseReading, UploadAvailability, partsForFigure, type MappedBill } from "../BillUpload.tsx";
 import { ScenarioStack } from "../ScenarioStack.tsx";
 import { DistrictMembers, useMembers } from "../DistrictMembers.tsx";
 import { mappedLabel } from "../../../lib/billMapper.ts";
@@ -169,14 +169,25 @@ function WorkspaceView() {
   }, []);
   const lastYear = ws ? ws.forecast_years[ws.forecast_years.length - 1]! : 2031;
   const [rawView, setView] = useState<View>(() => parseView(window.location.search, 2031));
-  // front lane (judging panel): "Test your bill text" on the map opens /workspace/?state=PA#test-bill; the section is
-  // opened, scrolled to and its text box focused once the workspace has loaded
+  // front lane (judging panel): "Test your bill text" on the map opens /workspace/?state=PA&upload=1 (paUploadHref, the
+  // upload lane's address; #test-bill from earlier links does the same); the section is opened, scrolled to and its
+  // text box focused once the workspace has loaded
   const [testBill] = useState(() => window.location.hash === "#test-bill");
   const [user, setUser] = useState<Settings>(() => parseLevers(window.location.search));
   const [cmp, setCmp] = useState<string>(() => new URLSearchParams(window.location.search).get("cmp") ?? "");
   // D-442: your own scenario (kept in the address) and your mapped bill (kept in this browser only)
   const [own, setOwn] = useState<OwnState | null>(() => parseOwn(window.location.search));
   const [mapped, setMapped] = useState<MappedBill | null>(null);
+  // upload lane: upload=1 (the link from other states) opens "Map a bill's text" and scrolls to it
+  const [uploadOpen] = useState(() => new URLSearchParams(window.location.search).get("upload") === "1");
+  const [uploadScrolled, setUploadScrolled] = useState(false);
+  // the section stays open once opened: clearing the text does not collapse it (only the user's own toggle does)
+  const [uploadShown, setUploadShown] = useState(uploadOpen || testBill);
+  useEffect(() => {
+    if (!uploadOpen || uploadScrolled) return;
+    const el = document.getElementById("ws-upload");
+    if (el) { el.scrollIntoView(); setUploadScrolled(true); }
+  });
   const st = rawView.state as StateAbbr;
   useEffect(() => setMembersState(st), [st]);
   const [level, setLevel] = useState<MapLevel>(() => readLevel(st, rawView.geo.kind));
@@ -214,14 +225,14 @@ function WorkspaceView() {
 
   const ready = !!(pa.answers && nhA.answers && answers && hist && ws && geo && hero && nhB && lv && acc);
   useEffect(() => {
-    if (!testBill || !ready) return;
+    if (!(testBill || uploadOpen) || !ready) return;
     const t = window.setTimeout(() => {
-      const d = document.getElementById("test-bill");
+      const d = document.getElementById("ws-upload");
       d?.scrollIntoView({ block: "start" });
       d?.querySelector<HTMLTextAreaElement>("textarea")?.focus({ preventScroll: true });
     }, 50);
     return () => window.clearTimeout(t);
-  }, [testBill, ready]);
+  }, [testBill, uploadOpen, ready]);
   if (err) return <main className="ws"><p role="alert" className="ws-note">The workspace could not load its files: {err}</p></main>;
   if (!pa.answers || !nhA.answers || !answers || !hist || !ws || !geo || !hero || !nhB || !lv || !acc) return <main className="ws"><p aria-live="polite" className="ws-note">Loading the workspace.</p></main>;
 
@@ -548,13 +559,23 @@ function WorkspaceView() {
               <summary className="ws-h3">Build your own scenario</summary>
               <OwnScenario f={lv} state={own} onChange={setOwn} geo={view.geo} areaName={name} />
             </details>
-            <details className="ws-own-part" id="test-bill" open={!!mapped || testBill}>
+            <details className="ws-own-part" id="ws-upload" open={uploadShown || !!mapped} onToggle={(e) => setUploadShown(e.currentTarget.open)}>
               <summary className="ws-h3">Map a bill's text</summary>
               <BillUpload f={lv} geo={view.geo} areaName={name} value={mapped} onChange={setMapped} onOpen={(x) => { setOwn(x); document.getElementById("ws-own")?.scrollIntoView(); }} />
             </details>
             <details className="ws-own-part">
               <summary className="ws-h3">Combine bills</summary>
-              <ScenarioStack combos={combos} f={lv} own={own} mapped={mapped?.parts ?? []} mappedLabel={mapped ? mappedLabel(mapped.edits) : undefined} geo={view.geo} areaName={name} />
+              <ScenarioStack combos={combos} f={lv} own={own} mapped={partsForFigure(mapped, lv)} mappedBlocked={!!mapped && partsForFigure(mapped, lv).length === 0} mappedLabel={mapped ? mappedLabel(mapped.edits) : undefined} geo={view.geo} areaName={name} />
+            </details>
+          </section>
+        )}
+        {st !== "PA" && (
+          <section className="ws-card ws-own" id="ws-upload" aria-labelledby="ws-upload-title" data-upload-elsewhere={st}>
+            <h2 id="ws-upload-title" className="ws-h2">Test your own bill</h2>
+            <UploadAvailability base={BASE} stateName={name} />
+            <details className="ws-own-part">
+              <summary className="ws-h3">Read a bill's clauses (no figure)</summary>
+              <ClauseReading stateName={name} />
             </details>
           </section>
         )}
