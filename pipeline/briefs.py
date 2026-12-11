@@ -2541,7 +2541,7 @@ def build_comparison(sources: dict[str, Src]) -> Doc:
     det = "/adu_all_types_scenario/parts_on_shared_lots/detached/five_year_total"
     hb, sb = c.text("bill_hb2186", "/bill"), c.text("bill_sb1346", "/bill")
     pair = combo_guard(c)
-    doc.add("p", ["The ADU bills lead. ", hb, " would add ", *c.rng("hb2186", adu), " homes over five years relative to current law "
+    doc.add("p", ["The ADU bills lead. ", hb, " would add ", *c.rng("hb2186", adu), " homes "
                   "(central ", c.n("hb2186", adu + "/p50"), ") and ", sb, " ", *c.rng("sb1346", adu), " (central ",
                   c.n("sb1346", adu + "/p50"), "); passing both adds little beyond either one, because in the model they reach mostly "
                   "the same lots. ", *adu_high(c), " Four other results, missing middle, the development fee, parking and "
@@ -2549,12 +2549,11 @@ def build_comparison(sources: dict[str, Src]) -> Doc:
 
     doc.add("h2", ["Scenarios Addressed"])
     mh = "/value_gap/net_homes_five_year/manufactured_homes_placed_not_in_permit_counts/five_year"
-    doc.add("p", ["The baseline and all five benchmarks, statewide, ", *years(c), ", in Pennsylvania (with its four bills from the session that has just ended) and New "
+    doc.add("p", ["The baseline and all five benchmarks, statewide, ", *years(c), ", in Pennsylvania (with its four bills) and New "
                   "Hampshire. Under current law, ",
                   *c.rng("run", b), " homes are likely to be permitted in Pennsylvania (central ", c.n("run", b + "/p50"), ") and ",
                   *c.rng("nh", b), " in New Hampshire (central ", c.n("nh", b + "/p50"), "), ", Lit("interval", "80%"), " ranges. "
-                  "Manufactured homes placed (Pennsylvania ", *c.rng("run", mh), ", central ", c.n("run", mh + "/p50"),
-                  ") are a separate line, never in permit counts or any figure here.",
+                  "Manufactured homes placed are a separate line (Overview), never in permit counts or any figure here.",
                   *([" ", c.n("run", "/baseline/ranges/label", "str")] if "ranges" in c.s["run"].data.get("baseline", {}) else [])])  # D-336 label if a run carries one (none since D-345)
     defs: list[Seg] = ["The five benchmarks: "]
     for j, k in enumerate(SCEN_ORDER):  # D-426: one paragraph, not a list, at one-inch margins
@@ -2563,7 +2562,7 @@ def build_comparison(sources: dict[str, Src]) -> Doc:
 
     doc.add("h2", ["Ranking of Results"])
     # D-4xx (docs lane, economist review finding 5): the one-in-five reading holds for the baseline back-tests only
-    doc.add("p", ["The ADU result leads: its uptake is the one checked against actual permits on a locked set. Range: likely between the two figures, a four in five chance (central in "
+    doc.add("p", ["Range: likely between the two figures, a four in five chance (central in "
                   "brackets); in back-tests the baseline's ranges held about four outcomes in five; reform ranges are not checked "
                   "against outcomes and are likely too narrow. Each reform runs alone, so results do not add."])
     nh_cell = lambda k: [na_text("nh", k)] if na("nh", k) else [*c.rng("nh", inc_nh[k]), " (", c.n("nh", inc_nh[k] + "/p50"), ")"]  # noqa: E731
@@ -2571,7 +2570,7 @@ def build_comparison(sources: dict[str, Src]) -> Doc:
         *c.rng("run", inc[k]), " (", c.n("run", inc[k] + "/p50"), "; ", c.n("run", inc[k] + "/p50", "pct_of", path2=b + "/p50", dp=1), " of current law)"]
     doc.add("table", [["Headline result"], ["Pennsylvania"], ["New Hampshire"], ["Data and track record (Pennsylvania); note"]],
             [[[SCEN[PSC_LEAD]["title"]], pa_cell(PSC_LEAD), nh_cell(PSC_LEAD),
-              [*psc_facts(PSC_LEAD), " Likely high (above). ", PSC_NOTES[PSC_LEAD]]]])
+              [*psc_facts(PSC_LEAD), " Likely high (above)."]]])
     doc.add("h3", ["Other benchmark scenarios (not ranked; read the label first)"])
     rows = []
     for k in shown[1:]:
@@ -2613,8 +2612,8 @@ def build_comparison(sources: dict[str, Src]) -> Doc:
                                              "and Pittsburgh (", Lit("ref", "Title 53"), " reading, not a court decision; whether the cities' charters "
                                              "yield is a question for counsel)"],
          adu_cell("hb2186")],
-        [[c.text("bill_sb1346", "/bill")], ["ADU by right; leaves out Philadelphia and Pittsburgh (the planning law does not name their city classes; "
-                                             "whether home rule brings them in is a question for counsel); its deemed-approval clause is a separate line (below)"],
+        [[c.text("bill_sb1346", "/bill")], ["ADU by right; leaves out Philadelphia and Pittsburgh (",
+                                             c.text("dur", sb1346_reading(c, "dur")), "); its deemed-approval clause is a separate line (below)"],
          adu_cell("sb1346")],
         [[c.text("bill_hb2185", "/bill")], ["Duplexes to quadplexes by right on single-family lots in towns above the bill's population or "
                                              "density tiers, no parking minimums for them; tiers read by whole town (low where a district is denser "
