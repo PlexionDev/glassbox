@@ -132,8 +132,14 @@ test("Pennsylvania: the lines for the baseline, HB 2186, HB 2185 and the parking
   assert.deepEqual(by("hb2155").slice(1), [TIER_WORDS.T3, TRACK_WORDS.none]);
   assert.deepEqual(by("fees").slice(1), [TIER_WORDS.T3, TRACK_WORDS.none]);
   // the specific "likely high" warnings stay where they were earned (missing middle), and nowhere else
-  for (const c of pa.choices) assert.equal(!!c.headline_caution, c.mechanism === "missing_middle", c.id);
-  assert.match(pa.choices.find((c) => c.id === "hb2185")!.headline_caution!, /^Likely high/);
+  // D-480 (Paul, 2026-12-10): the display rules give missing middle, fees, parking and transit their label as the caution;
+  // a bundle built before that still carries only the missing-middle caution (tests/app/result-labels.test.ts checks the rules)
+  const caution = pa.display_rules.confidence.validation.mechanisms as Record<string, { headline_caution?: string }>;
+  for (const c of pa.choices) {
+    if (c.headline_caution && c.mechanism !== "missing_middle") assert.equal(c.headline_caution, caution[c.mechanism]?.headline_caution, c.id);
+    if (c.mechanism === "missing_middle") assert.ok(c.headline_caution, c.id);
+    if (!["missing_middle", "fees", "parking", "tod"].includes(c.mechanism)) assert.equal(c.headline_caution ?? null, null, c.id);
+  }
 });
 
 test("every state and choice: three lines read back from the bundle's grades, in plain words", () => {

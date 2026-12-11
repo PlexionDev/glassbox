@@ -11,7 +11,7 @@
  */
 import { literatureText, quantFor, type AnswersFile, type Choice, type Economy, type Quant } from "./answers.ts";
 import { knownFacts, type Backtests, type KnownFactsView } from "./knownFacts.ts";
-import { headlineEligible, resultLabel, type LockedAdu, type ResultLabel } from "./resultLabels.ts";
+import { headlineEligible, repeatsLabel, resultLabel, type LockedAdu, type ResultLabel } from "./resultLabels.ts";
 import type { Bundle, Chamber } from "./contract.ts";
 import { formatCount } from "./stats.ts";
 import { plainCodes } from "./plain.ts";
@@ -249,7 +249,7 @@ export function heroAnswer(a: AnswersFile, c: Choice, e: Economy, backtests: Bac
   const qs = q.quantiles;
   const caveats: string[] = [];
   if (a.ranges) caveats.push(a.ranges.sum_note ? `${a.ranges.label} ${a.ranges.sum_note}` : a.ranges.label); // D-336, D-341
-  if (c.headline_caution) caveats.push(plain(c.headline_caution));
+  if (c.headline_caution && !repeatsLabel(c.headline_caution, resultLabel(c, adu))) caveats.push(plain(c.headline_caution));
   if (c.sensitivity_note) caveats.push(plain(c.sensitivity_note)); // D-287: as committed, its record code removed on screen
   if (c.reach_note) caveats.push(plain(c.reach_note));
   const stress = c.conditions[e]?.stress_label;

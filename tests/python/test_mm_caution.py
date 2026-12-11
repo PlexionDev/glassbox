@@ -44,18 +44,24 @@ def test_app_answers_carry_the_generated_caution():
     card = json.loads((ROOT / "validation/calibration_card.json").read_text())
     text = briefs.mm_caution_plain(card)
     assert text.startswith(CAUTION)
+    # D-480 (Paul, 2026-12-10): the app's missing-middle caution is now his label, shown before the number; the Portland
+    # caution stays in the briefs and the comparison above. A bundle built before the ruling still carries the Portland
+    # caution; one built after carries the label. Either way every missing-middle result carries one of the two.
     rules = json.loads((ROOT / "app/display_rules.json").read_text())
-    assert rules["confidence"]["validation"]["mechanisms"]["missing_middle"]["headline_caution"] == text
+    label = rules["result_labels"]["labels"]["missing_middle"]
+    assert rules["confidence"]["validation"]["mechanisms"]["missing_middle"]["headline_caution"] == label
+    assert "Treat the figure as an upper end" in label
     for st in ("pa", "nh"):
         answers = json.loads((ROOT / f"app/public/bundles/{st}/answers.json").read_text())
+        built = answers["display_rules"]["confidence"]["validation"]["mechanisms"]["missing_middle"]["headline_caution"]
+        assert built in (text, label), st
         mm = [c for c in answers["choices"] if c["mechanism"] == "missing_middle"]
         assert mm, st
         for c in mm:
-            assert c.get("headline_caution") == text, (st, c["id"])
+            assert c.get("headline_caution") == built, (st, c["id"])
         for c in answers["choices"]:
-            if c["mechanism"] != "missing_middle":
+            if c["mechanism"] not in ("missing_middle", "fees", "parking", "tod"):
                 assert c.get("headline_caution") is None, (st, c["id"])
-        assert answers["display_rules"]["confidence"]["validation"]["mechanisms"]["missing_middle"]["headline_caution"] == text
 
 
 def test_starter_appendix_interface_carries_the_caution():

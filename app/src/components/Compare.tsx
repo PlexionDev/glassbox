@@ -14,7 +14,7 @@ import { useAnswers, useStateIndex } from "./useAnswers.ts";
 import { backtests, censusBasis } from "../../lib/displayFigures.ts";
 import { MiddleRange, useDisplayFigures, useLockedAdu } from "./workspace/RangeContext.tsx";
 import { knownFacts, plainLimit } from "../../lib/knownFacts.ts";
-import { resultLabel } from "../../lib/resultLabels.ts";
+import { repeatsLabel, resultLabel } from "../../lib/resultLabels.ts";
 import { ResultLabel } from "./ResultLabel.tsx";
 import { KnownFacts } from "./KnownFacts.tsx";
 
@@ -101,7 +101,7 @@ export function Compare() {
                   <RangeBar lo={r.five_year.p10} mid={r.five_year.p50} hi={r.five_year.p90} max={max} wide />
                   {c.mechanism === "missing_middle" && <MiddleRange scaleMax={max} q={[r.five_year.p10, r.five_year.p50, r.five_year.p90]} mark={censusBasis(figs, answers.state_abbr, c.id)} src={`bundles/${answers.state_abbr.toLowerCase()}/answers.json#/choices/${answers.choices.indexOf(c)}/conditions/${econ}/five_year`} />}
                   <p><RangeText q={r.five_year} choice={c} what={`${c.label}, added homes ${periodLabel(answers.forecast_years)}`} onShowMath={openMath} /> added homes{c.cost_only ? " (cost saving only)" : ""}, relative to current law.</p>
-                  {c.headline_caution && <p className="text-small answer-caution">{plainCodes(c.headline_caution)}</p>}
+                  {c.headline_caution && !repeatsLabel(c.headline_caution, resultLabel(c, adu)) && <p className="text-small answer-caution">{plainCodes(c.headline_caution)}</p>}
                   {c.reach_note && <p className="text-small">{plainCodes(c.reach_note)}</p>}
                   {c.mechanism === "tod" && <p className="text-small answer-caution" data-caveat="tod-land">{TOD_LAND_PRICE}</p>}
                   {c.alternative_estimate && <p className="text-small">{plainCodes(c.alternative_estimate)}</p>}

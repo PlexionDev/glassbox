@@ -10,7 +10,7 @@ import { test } from "node:test";
 import { parseAnswers } from "../../app/lib/answers.ts";
 import { heroAnswer } from "../../app/lib/hero.ts";
 import {
-  DEMOTED, REQUIRED_WORDS, RESULT_LABELS, SCENARIO_NOTE, aduLikelyHigh, headlineEligible, isDemoted, leadChoice, lockedAdu, rankEffects, resultLabel,
+  DEMOTED, REQUIRED_WORDS, RESULT_LABELS, SCENARIO_NOTE, aduLikelyHigh, repeatsLabel, headlineEligible, isDemoted, leadChoice, lockedAdu, rankEffects, resultLabel,
 } from "../../app/lib/resultLabels.ts";
 import { BANNED_SOURCES } from "../../app/lib/outputs/banned.ts";
 
@@ -30,7 +30,10 @@ const plain = (where: string, s: string) => {
 test("Paul's label wording: missing middle verbatim, the others containing his quoted words", () => {
   assert.equal(RESULT_LABELS.missing_middle, "Tests show the model runs high for this kind of reform. Treat the figure as an upper end; the real effect is likely lower.");
   assert.ok(RESULT_LABELS.fees.includes("fails its check against published studies"));
-  for (const k of ["parking", "tod"] as const) assert.ok(RESULT_LABELS[k].includes("no past reform to test against; the one direct US study found no effect"), k);
+  assert.ok(RESULT_LABELS.tod.includes("no past reform to test against; the one direct US study found no effect"));
+  // parking: only "no past reform to test against"; the study clause is about transit and Paul has not confirmed parking's wording
+  assert.ok(RESULT_LABELS.parking.includes("no past reform to test against"));
+  assert.doesNotMatch(RESULT_LABELS.parking, /study/);
   for (const k of DEMOTED) { assert.ok(RESULT_LABELS[k].includes(REQUIRED_WORDS[k]), k); plain(k, RESULT_LABELS[k]); }
   plain("scenario note", SCENARIO_NOTE);
   assert.deepEqual([...DEMOTED].sort(), ["fees", "missing_middle", "parking", "tod"]);
@@ -43,6 +46,16 @@ test("the published label data (app/display_rules.json result_labels) is the dat
   assert.deepEqual(r.required_words, REQUIRED_WORDS);
   assert.equal(r.scenario_note, SCENARIO_NOTE);
   assert.equal(r.adu_label.replace("{ratio}", "0.69").replace("{low}", "0.5").replace("{high}", "2.0"), aduLikelyHigh({ ratio: "0.69", low: "0.5", high: "2.0", cite: "" }));
+});
+
+test("the labels are each kind's headline_caution in the display rules, which the bundle build copies into its results", () => {
+  const m = J("app/display_rules.json").confidence.validation.mechanisms;
+  for (const k of DEMOTED) assert.equal(m[k].headline_caution, RESULT_LABELS[k], k);
+  assert.ok(m.missing_middle.headline_caution.includes("Treat the figure as an upper end"));
+  for (const k of Object.keys(m)) if (!(DEMOTED as readonly string[]).includes(k)) assert.equal(m[k].headline_caution, undefined, k);
+  // once a bundle carries the label as its caution, the screen shows it once, as the label
+  for (const k of DEMOTED) assert.ok(repeatsLabel(m[k].headline_caution, resultLabel({ mechanism: k })), k);
+  assert.equal(repeatsLabel("Likely high: missing-middle results likely run high.", resultLabel({ mechanism: "missing_middle" })), false);
 });
 
 test("the ADU likely-high label takes 0.69 and the band from the committed test record, as copied into the accuracy bundle", () => {

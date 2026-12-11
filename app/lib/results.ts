@@ -82,7 +82,8 @@ export const STAND_IN_SHORT = "Stand-in: these figures come from another scenari
 export function caveatSet(c: Choice | null, e: Economy, extra: string[] = []): CaveatSet | null {
   const full = caveats(c, e, extra);
   if (!c || !full.length) return null;
-  const middle = c.mechanism === "missing_middle" || !!c.headline_caution || !!c.sensitivity_note;
+  // the missing-middle caution only: since D-480 fees, parking and transit carry a headline_caution too (their label)
+  const middle = c.mechanism === "missing_middle" || !!c.sensitivity_note;
   const short = middle ? MIDDLE_SHORT : c.conditions[e]?.stress_label ? STRESS_SHORT : c.stand_in ? STAND_IN_SHORT
     : full.length === 1 && full[0]!.length <= 120 && !/\d/.test(full[0]!) ? full[0]! : "Caveats apply to this figure.";
   return { short, full };
@@ -104,7 +105,7 @@ export function workspaceCaveats(c: Choice | null, e: Economy, o: { reachNote?: 
   const extra = [...(o.extra ?? []), ...(mm ? [APPROVAL_NOTE, TEARDOWN_NOTE] : []), ...(c.mechanism === "tod" ? [TOD_NOTE] : []), ...(o.reachNote ? [o.reachNote] : [])];
   const set = caveatSet(c, e, extra);
   if (!set) return null;
-  const middle = mm || !!c.headline_caution || !!c.sensitivity_note;
+  const middle = mm || !!c.sensitivity_note;
   const short = middle ? MIDDLE_SHORT : c.conditions[e]?.stress_label ? STRESS_SHORT : c.mechanism === "tod" ? TOD_SHORT : o.reachNote ? REACH_SHORT : set.short;
   return { short, full: set.full };
 }

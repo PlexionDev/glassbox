@@ -22,24 +22,31 @@ import type { Choice } from "./answers.ts";
 export const DEMOTED = ["missing_middle", "fees", "parking", "tod"] as const;
 export type Demoted = (typeof DEMOTED)[number];
 
-/** Rule 1's labels. Missing middle is Paul's sentence verbatim; the others contain his quoted words verbatim. */
+/**
+ * Rule 1's labels. Missing middle is Paul's sentence verbatim; fees and transit contain his quoted words verbatim. Parking
+ * carries only "no past reform to test against": the study clause is about transit, and Paul has not confirmed the parking
+ * wording (coordinator, 2026-12-10). The same text is each mechanism's headline_caution in app/display_rules.json
+ * (confidence.validation.mechanisms), which the bundle build copies into every result of that kind.
+ */
 export const RESULT_LABELS: Record<Demoted, string> = {
   missing_middle: "Tests show the model runs high for this kind of reform. Treat the figure as an upper end; the real effect is likely lower.",
   fees: "Shown as a scenario only: the model's response to a fee cut fails its check against published studies.",
-  parking: "Shown as a scenario only: no past reform to test against; the one direct US study found no effect.",
+  parking: "Shown as a scenario only: no past reform to test against.",
   tod: "Shown as a scenario only: no past reform to test against; the one direct US study found no effect.",
 };
 /** The words each label must contain (Paul's quoted wording). */
 export const REQUIRED_WORDS: Record<Demoted, string> = {
   missing_middle: RESULT_LABELS.missing_middle,
   fees: "fails its check against published studies",
-  parking: "no past reform to test against; the one direct US study found no effect",
+  parking: "no past reform to test against",
   tod: "no past reform to test against; the one direct US study found no effect",
 };
 /** Said beside a demoted result's figure, so it reads as a scenario, not a headline. */
 export const SCENARIO_NOTE = "A scenario, not a headline result: its change against current law, drivers, sensitivity and limits are all shown.";
 
 type Kind = Pick<Choice, "mechanism">;
+/** A stored caution that only repeats the result's label (once the bundles carry the labels): shown once, as the label. */
+export const repeatsLabel = (caution: string | null | undefined, label: ResultLabel | null): boolean => !!caution && !!label && caution.trim() === label.text;
 export const isDemoted = (c: Kind): boolean => (DEMOTED as readonly string[]).includes(c.mechanism);
 /** May this result take a headline slot (the lead answer, a hero figure, a "biggest effect" line)? */
 export const headlineEligible = (c: Kind & Partial<Pick<Choice, "not_available">>): boolean => !isDemoted(c) && !c.not_available;

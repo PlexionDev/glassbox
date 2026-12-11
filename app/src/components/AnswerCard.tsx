@@ -16,7 +16,7 @@ import { baselineFacts, knownFacts, plainLimit } from "../../lib/knownFacts.ts";
 import { KnownFacts } from "./KnownFacts.tsx";
 import { MiddleRange, useDisplayFigures, useLockedAdu } from "./workspace/RangeContext.tsx";
 import { ResultLabel } from "./ResultLabel.tsx";
-import { SCENARIO_NOTE, isDemoted, resultLabel } from "../../lib/resultLabels.ts";
+import { SCENARIO_NOTE, isDemoted, repeatsLabel, resultLabel } from "../../lib/resultLabels.ts";
 
 /**
  * Lane L item 2 (D-397): the guided answer's Five Lenses read the state's lens file (bundles/pa/lenses/state/42.json,
@@ -94,7 +94,7 @@ export function AnswerCard({ answers, choice, economy, onShowMath }: { answers: 
         <ResultLabel label={resultLabel(choice, adu)} />
         {isDemoted(choice) && <p className="answer-scenario" data-scenario="true">{SCENARIO_NOTE}</p>}
         <p className={isDemoted(choice) ? "answer-line" : "answer-sentence"}><Parts parts={parts} choice={choice} onShowMath={onShowMath} /></p>
-        {choice.headline_caution && <p className="answer-line answer-caution">{plainCodes(choice.headline_caution)}</p>}
+        {choice.headline_caution && !repeatsLabel(choice.headline_caution, resultLabel(choice, adu)) && <p className="answer-line answer-caution">{plainCodes(choice.headline_caution)}</p>}
         {choice.alternative_estimate && <p className="answer-line">{plainCodes(choice.alternative_estimate)}</p>}
         {choice.sensitivity_note && <p className="answer-line answer-caution">{plainCodes(choice.sensitivity_note)}</p>}
         {choice.mechanism === "missing_middle" && <MiddleRange q={[r.five_year.p10, r.five_year.p50, r.five_year.p90]} mark={censusBasis(figs, answers.state_abbr, choice.id)} src={`bundles/${answers.state_abbr.toLowerCase()}/answers.json#/choices/${answers.choices.indexOf(choice)}/conditions/${economy}/five_year`} />}
