@@ -1,21 +1,21 @@
 {
  "experiment": "E-201",
- "decision": "D-497",
+ "decision": "D-499",
  "result": "pass",
- "commit": "88b74db9dd48a0db4cfcbe5e23fb84426a5c0841",
- "ran_utc": "2026-12-11T03:04:58Z",
+ "commit": "63a4a5e76be5b0eb73ae68c09f4d75366dec4efd",
+ "ran_utc": "2026-12-11T04:13:20Z",
  "what": "pipeline/montana_dry_run.py dry-run (guard G-F): the E-201 lock and scoring path end to end in seven sparse throwaway clones of this commit, each with its own bare remote and montana-score tracking origin/montana-score: check, the registration copy committed and tagged, the lock (refused on an unclean tree, then written and committed through the hooks, then refused a second time), the shared unlock, the date refusal, the score on synthetic annual state files, the result committed and pushed, a second score refused; one case per verdict branch, not posted included",
- "registration_sha256_at_commit": "bbf1935461dbc50ed97b1fab9f5f6d96aee6ceaa86c0c8ea458f30dfe2d1557d",
+ "registration_sha256_at_commit": "831b80dced8ee7fb3e905dbf74cb01f44c0bf4c3f33533fad7a80fa63b512171",
  "synthetic_inputs": "validation/accuracy/e201/dry_run/synthetic_inputs.json",
  "synthetic_sha256": "c7a634317bd5e3d330fe337686857b39fe1fa81510dca647cb1c41b6e0750636",
  "code_sha256": [
   {
    "path": "pipeline/montana_score.py",
-   "sha256": "87579c6ad90e316a4c57d10840dca3962bca4f2638f78667d4e82b6d4780b12c"
+   "sha256": "4fcd2132c57a2da6c8f75b17ae84272cb87fe6582aef6531433ec3a70fa07742"
   },
   {
    "path": "pipeline/montana_dry_run.py",
-   "sha256": "cf6aadf094754f559dd19aa9bd1f904144459af553a0e77f19b6cbf3c733ab5f"
+   "sha256": "8505c6d875a8dd584c1b74a84d0c459e26049a465992f7ac96658282578f7f29"
   },
   {
    "path": "pipeline/scoring_unlock.py",
@@ -188,9 +188,9 @@
     "detail": "lock refused, nothing written:\n  the tree is not clean at the freeze tag\n"
    },
    {
-    "step": "lock: forecast, run copies, data manifest and lock record (freeze tag and commit, model code, run, data and code SHA-256) written, the bundle rebuilt, all staged together",
+    "step": "lock: forecast, run copies, data manifest and lock record (freeze tag and commit, model code, run, data and code SHA-256; the run copies gzip-compressed with both SHA-256s) written, the bundle rebuilt, all staged together",
     "ok": true,
-    "detail": "cbb823aee91e6d994752f8d3e30d978c4055cbc38628fb5a6e677021856e87cb  validation/accuracy/e201/forecast.json\n staged=app/public/bundles/scorecard.json,validation/accuracy/e201/data_manifest.json,validation/accuracy/e201/forecast.json,validation/accuracy/e201/forecast_lock.json,validation/accuracy/e201/runs/duplex_run_30.json,validation/accuracy/e201/runs/production_run_30.json"
+    "detail": "cbb823aee91e6d994752f8d3e30d978c4055cbc38628fb5a6e677021856e87cb  validation/accuracy/e201/forecast.json\n staged=app/public/bundles/scorecard.json,validation/accuracy/e201/data_manifest.json,validation/accuracy/e201/forecast.json,validation/accuracy/e201/forecast_lock.json,validation/accuracy/e201/runs/duplex_run_30.json.gz,validation/accuracy/e201/runs/production_run_30.json.gz"
    },
    {
     "step": "the lock commit through the hooks: Rules Gate with gitleaks (R1), R14, R20, R11",
@@ -204,7 +204,7 @@
    {
     "step": "a second lock is refused (locked once, never overwritten); nothing written",
     "ok": true,
-    "detail": "lock refused, nothing written:\n  a lock already exists (now or in git history): the forecast is locked once and never overwritten\n  HEAD feaadc70dcd6 is not the freeze tag's commit fae83f57115e: lock from a checkout at the tag\n"
+    "detail": "lock refused, nothing written:\n  a lock already exists (now or in git history): the forecast is locked once and never overwritten\n  HEAD 865dcc66dea5 is not the freeze tag's commit fb5cfc8b38b1: lock from a checkout at the tag\n"
    },
    {
     "step": "score refused before the unlock and review record exist; nothing read",
@@ -297,9 +297,9 @@
     "detail": "lock refused, nothing written:\n  the tree is not clean at the freeze tag\n"
    },
    {
-    "step": "lock: forecast, run copies, data manifest and lock record (freeze tag and commit, model code, run, data and code SHA-256) written, the bundle rebuilt, all staged together",
+    "step": "lock: forecast, run copies, data manifest and lock record (freeze tag and commit, model code, run, data and code SHA-256; the run copies gzip-compressed with both SHA-256s) written, the bundle rebuilt, all staged together",
     "ok": true,
-    "detail": "cbb823aee91e6d994752f8d3e30d978c4055cbc38628fb5a6e677021856e87cb  validation/accuracy/e201/forecast.json\n staged=app/public/bundles/scorecard.json,validation/accuracy/e201/data_manifest.json,validation/accuracy/e201/forecast.json,validation/accuracy/e201/forecast_lock.json,validation/accuracy/e201/runs/duplex_run_30.json,validation/accuracy/e201/runs/production_run_30.json"
+    "detail": "cbb823aee91e6d994752f8d3e30d978c4055cbc38628fb5a6e677021856e87cb  validation/accuracy/e201/forecast.json\n staged=app/public/bundles/scorecard.json,validation/accuracy/e201/data_manifest.json,validation/accuracy/e201/forecast.json,validation/accuracy/e201/forecast_lock.json,validation/accuracy/e201/runs/duplex_run_30.json.gz,validation/accuracy/e201/runs/production_run_30.json.gz"
    },
    {
     "step": "the lock commit through the hooks: Rules Gate with gitleaks (R1), R14, R20, R11",
@@ -313,7 +313,7 @@
    {
     "step": "a second lock is refused (locked once, never overwritten); nothing written",
     "ok": true,
-    "detail": "lock refused, nothing written:\n  a lock already exists (now or in git history): the forecast is locked once and never overwritten\n  HEAD a5c3b809685f is not the freeze tag's commit f78a1091b309: lock from a checkout at the tag\n"
+    "detail": "lock refused, nothing written:\n  a lock already exists (now or in git history): the forecast is locked once and never overwritten\n  HEAD 40f159cafbec is not the freeze tag's commit 31c2aadde6a1: lock from a checkout at the tag\n"
    },
    {
     "step": "score refused before the unlock and review record exist; nothing read",
@@ -406,9 +406,9 @@
     "detail": "lock refused, nothing written:\n  the tree is not clean at the freeze tag\n"
    },
    {
-    "step": "lock: forecast, run copies, data manifest and lock record (freeze tag and commit, model code, run, data and code SHA-256) written, the bundle rebuilt, all staged together",
+    "step": "lock: forecast, run copies, data manifest and lock record (freeze tag and commit, model code, run, data and code SHA-256; the run copies gzip-compressed with both SHA-256s) written, the bundle rebuilt, all staged together",
     "ok": true,
-    "detail": "cbb823aee91e6d994752f8d3e30d978c4055cbc38628fb5a6e677021856e87cb  validation/accuracy/e201/forecast.json\n staged=app/public/bundles/scorecard.json,validation/accuracy/e201/data_manifest.json,validation/accuracy/e201/forecast.json,validation/accuracy/e201/forecast_lock.json,validation/accuracy/e201/runs/duplex_run_30.json,validation/accuracy/e201/runs/production_run_30.json"
+    "detail": "cbb823aee91e6d994752f8d3e30d978c4055cbc38628fb5a6e677021856e87cb  validation/accuracy/e201/forecast.json\n staged=app/public/bundles/scorecard.json,validation/accuracy/e201/data_manifest.json,validation/accuracy/e201/forecast.json,validation/accuracy/e201/forecast_lock.json,validation/accuracy/e201/runs/duplex_run_30.json.gz,validation/accuracy/e201/runs/production_run_30.json.gz"
    },
    {
     "step": "the lock commit through the hooks: Rules Gate with gitleaks (R1), R14, R20, R11",
@@ -422,7 +422,7 @@
    {
     "step": "a second lock is refused (locked once, never overwritten); nothing written",
     "ok": true,
-    "detail": "lock refused, nothing written:\n  a lock already exists (now or in git history): the forecast is locked once and never overwritten\n  HEAD e84509a9b540 is not the freeze tag's commit 49d2b30815db: lock from a checkout at the tag\n"
+    "detail": "lock refused, nothing written:\n  a lock already exists (now or in git history): the forecast is locked once and never overwritten\n  HEAD 8535906668c5 is not the freeze tag's commit f05f9db1d5f4: lock from a checkout at the tag\n"
    },
    {
     "step": "score refused before the unlock and review record exist; nothing read",
@@ -515,9 +515,9 @@
     "detail": "lock refused, nothing written:\n  the tree is not clean at the freeze tag\n"
    },
    {
-    "step": "lock: forecast, run copies, data manifest and lock record (freeze tag and commit, model code, run, data and code SHA-256) written, the bundle rebuilt, all staged together",
+    "step": "lock: forecast, run copies, data manifest and lock record (freeze tag and commit, model code, run, data and code SHA-256; the run copies gzip-compressed with both SHA-256s) written, the bundle rebuilt, all staged together",
     "ok": true,
-    "detail": "cbb823aee91e6d994752f8d3e30d978c4055cbc38628fb5a6e677021856e87cb  validation/accuracy/e201/forecast.json\n staged=app/public/bundles/scorecard.json,validation/accuracy/e201/data_manifest.json,validation/accuracy/e201/forecast.json,validation/accuracy/e201/forecast_lock.json,validation/accuracy/e201/runs/duplex_run_30.json,validation/accuracy/e201/runs/production_run_30.json"
+    "detail": "cbb823aee91e6d994752f8d3e30d978c4055cbc38628fb5a6e677021856e87cb  validation/accuracy/e201/forecast.json\n staged=app/public/bundles/scorecard.json,validation/accuracy/e201/data_manifest.json,validation/accuracy/e201/forecast.json,validation/accuracy/e201/forecast_lock.json,validation/accuracy/e201/runs/duplex_run_30.json.gz,validation/accuracy/e201/runs/production_run_30.json.gz"
    },
    {
     "step": "the lock commit through the hooks: Rules Gate with gitleaks (R1), R14, R20, R11",
@@ -531,7 +531,7 @@
    {
     "step": "a second lock is refused (locked once, never overwritten); nothing written",
     "ok": true,
-    "detail": "lock refused, nothing written:\n  a lock already exists (now or in git history): the forecast is locked once and never overwritten\n  HEAD a0cc189fe4e8 is not the freeze tag's commit 7a4e74587489: lock from a checkout at the tag\n"
+    "detail": "lock refused, nothing written:\n  a lock already exists (now or in git history): the forecast is locked once and never overwritten\n  HEAD eb6fc023b82b is not the freeze tag's commit 99855814e96c: lock from a checkout at the tag\n"
    },
    {
     "step": "score refused before the unlock and review record exist; nothing read",
@@ -624,9 +624,9 @@
     "detail": "lock refused, nothing written:\n  the tree is not clean at the freeze tag\n"
    },
    {
-    "step": "lock: forecast, run copies, data manifest and lock record (freeze tag and commit, model code, run, data and code SHA-256) written, the bundle rebuilt, all staged together",
+    "step": "lock: forecast, run copies, data manifest and lock record (freeze tag and commit, model code, run, data and code SHA-256; the run copies gzip-compressed with both SHA-256s) written, the bundle rebuilt, all staged together",
     "ok": true,
-    "detail": "cbb823aee91e6d994752f8d3e30d978c4055cbc38628fb5a6e677021856e87cb  validation/accuracy/e201/forecast.json\n staged=app/public/bundles/scorecard.json,validation/accuracy/e201/data_manifest.json,validation/accuracy/e201/forecast.json,validation/accuracy/e201/forecast_lock.json,validation/accuracy/e201/runs/duplex_run_30.json,validation/accuracy/e201/runs/production_run_30.json"
+    "detail": "cbb823aee91e6d994752f8d3e30d978c4055cbc38628fb5a6e677021856e87cb  validation/accuracy/e201/forecast.json\n staged=app/public/bundles/scorecard.json,validation/accuracy/e201/data_manifest.json,validation/accuracy/e201/forecast.json,validation/accuracy/e201/forecast_lock.json,validation/accuracy/e201/runs/duplex_run_30.json.gz,validation/accuracy/e201/runs/production_run_30.json.gz"
    },
    {
     "step": "the lock commit through the hooks: Rules Gate with gitleaks (R1), R14, R20, R11",
@@ -640,7 +640,7 @@
    {
     "step": "a second lock is refused (locked once, never overwritten); nothing written",
     "ok": true,
-    "detail": "lock refused, nothing written:\n  a lock already exists (now or in git history): the forecast is locked once and never overwritten\n  HEAD cd1843365f62 is not the freeze tag's commit 2c0c95ee0b4e: lock from a checkout at the tag\n"
+    "detail": "lock refused, nothing written:\n  a lock already exists (now or in git history): the forecast is locked once and never overwritten\n  HEAD 5256594df95b is not the freeze tag's commit b1dbabba6eb7: lock from a checkout at the tag\n"
    },
    {
     "step": "score refused before the unlock and review record exist; nothing read",
@@ -733,9 +733,9 @@
     "detail": "lock refused, nothing written:\n  the tree is not clean at the freeze tag\n"
    },
    {
-    "step": "lock: forecast, run copies, data manifest and lock record (freeze tag and commit, model code, run, data and code SHA-256) written, the bundle rebuilt, all staged together",
+    "step": "lock: forecast, run copies, data manifest and lock record (freeze tag and commit, model code, run, data and code SHA-256; the run copies gzip-compressed with both SHA-256s) written, the bundle rebuilt, all staged together",
     "ok": true,
-    "detail": "3052ee0b1c3e1201c654fcc67228d4b50ab5ff658d145ce41c702c02c581d2ef  validation/accuracy/e201/forecast.json\n staged=app/public/bundles/scorecard.json,validation/accuracy/e201/data_manifest.json,validation/accuracy/e201/forecast.json,validation/accuracy/e201/forecast_lock.json,validation/accuracy/e201/runs/duplex_run_30.json,validation/accuracy/e201/runs/production_run_30.json"
+    "detail": "3052ee0b1c3e1201c654fcc67228d4b50ab5ff658d145ce41c702c02c581d2ef  validation/accuracy/e201/forecast.json\n staged=app/public/bundles/scorecard.json,validation/accuracy/e201/data_manifest.json,validation/accuracy/e201/forecast.json,validation/accuracy/e201/forecast_lock.json,validation/accuracy/e201/runs/duplex_run_30.json.gz,validation/accuracy/e201/runs/production_run_30.json.gz"
    },
    {
     "step": "the lock commit through the hooks: Rules Gate with gitleaks (R1), R14, R20, R11",
@@ -749,7 +749,7 @@
    {
     "step": "a second lock is refused (locked once, never overwritten); nothing written",
     "ok": true,
-    "detail": "lock refused, nothing written:\n  a lock already exists (now or in git history): the forecast is locked once and never overwritten\n  HEAD 9eca01d69071 is not the freeze tag's commit 22b530c2fea1: lock from a checkout at the tag\n"
+    "detail": "lock refused, nothing written:\n  a lock already exists (now or in git history): the forecast is locked once and never overwritten\n  HEAD 64c0eccff659 is not the freeze tag's commit 13bed5bcdd24: lock from a checkout at the tag\n"
    },
    {
     "step": "score refused before the unlock and review record exist; nothing read",
@@ -842,9 +842,9 @@
     "detail": "lock refused, nothing written:\n  the tree is not clean at the freeze tag\n"
    },
    {
-    "step": "lock: forecast, run copies, data manifest and lock record (freeze tag and commit, model code, run, data and code SHA-256) written, the bundle rebuilt, all staged together",
+    "step": "lock: forecast, run copies, data manifest and lock record (freeze tag and commit, model code, run, data and code SHA-256; the run copies gzip-compressed with both SHA-256s) written, the bundle rebuilt, all staged together",
     "ok": true,
-    "detail": "cbb823aee91e6d994752f8d3e30d978c4055cbc38628fb5a6e677021856e87cb  validation/accuracy/e201/forecast.json\n staged=app/public/bundles/scorecard.json,validation/accuracy/e201/data_manifest.json,validation/accuracy/e201/forecast.json,validation/accuracy/e201/forecast_lock.json,validation/accuracy/e201/runs/duplex_run_30.json,validation/accuracy/e201/runs/production_run_30.json"
+    "detail": "cbb823aee91e6d994752f8d3e30d978c4055cbc38628fb5a6e677021856e87cb  validation/accuracy/e201/forecast.json\n staged=app/public/bundles/scorecard.json,validation/accuracy/e201/data_manifest.json,validation/accuracy/e201/forecast.json,validation/accuracy/e201/forecast_lock.json,validation/accuracy/e201/runs/duplex_run_30.json.gz,validation/accuracy/e201/runs/production_run_30.json.gz"
    },
    {
     "step": "the lock commit through the hooks: Rules Gate with gitleaks (R1), R14, R20, R11",
@@ -858,7 +858,7 @@
    {
     "step": "a second lock is refused (locked once, never overwritten); nothing written",
     "ok": true,
-    "detail": "lock refused, nothing written:\n  a lock already exists (now or in git history): the forecast is locked once and never overwritten\n  HEAD 44d6f8699f85 is not the freeze tag's commit 5ed993b9a758: lock from a checkout at the tag\n"
+    "detail": "lock refused, nothing written:\n  a lock already exists (now or in git history): the forecast is locked once and never overwritten\n  HEAD ed6e76e92bf4 is not the freeze tag's commit dc9b07592362: lock from a checkout at the tag\n"
    },
    {
     "step": "score refused before the unlock and review record exist; nothing read",
