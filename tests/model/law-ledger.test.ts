@@ -85,3 +85,21 @@ test("the committed ledgers' applied laws pass the guard", () => {
     assertLedgerLaws(d.laws.filter((l) => l.treatment === "applied"));
   }
 });
+
+test("an E-200 range layer gets the law lines too: ends from the widened draws plus the lines, median from the path (D-452)", () => {
+  const b = trend();
+  const wide = (k: number) => b.countyYearDraws!.map((c) => c.map((y) => Float64Array.from(y, (u) => u * k)));
+  const acy = wide(1.5);
+  const aY = acy[0]!.map((y) => Float64Array.from(y));
+  const aT = Float64Array.from({ length: D }, (_, d) => aY.reduce((t, y) => t + y[d]!, 0));
+  const withLayer: BaselineResult = { ...b, e200: { stateTotalDraws: aT, stateYearDraws: aY, countyYearDraws: acy, countyTotalDraws: [aT],
+    freeze3: { state: b.state, counties: [] } } };
+  const l = path([10, 10, 10, 10, 10]);
+  const w = withLawLines(withLayer, [l]);
+  assert.equal(w.e200!.stateTotalDraws[0], aT[0]! + 50);
+  assert.equal(w.state.total.p10, range(w.e200!.stateTotalDraws).p10);
+  assert.equal(w.state.total.p90, range(w.e200!.stateTotalDraws).p90);
+  assert.equal(w.state.total.p50, range(w.stateTotalDraws).p50);
+  assert.equal(w.counties[0]!.total.p90, range(w.e200!.countyTotalDraws![0]!).p90);
+  assert.throws(() => withLawLines({ ...withLayer, e200: { ...withLayer.e200!, countyYearDraws: undefined } }, [l]), /county draws are missing/);
+});

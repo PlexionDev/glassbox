@@ -347,9 +347,12 @@ OLD_NUMBERS_SHA = {  # D-406 (freeze-5 regeneration): re-pinned; the budgets rea
     # where freeze-3.3's budget inputs still held the freeze-3 run's scenario figures). Was 9e5ac7f3..., a49feab2..., 77e930d8...
     # D-447: rail stops from the NTD Facility Inventory; only the transit scenario's values move in Pennsylvania and Indiana
     # (checked value by value against the committed files; was 127de54e..., 677939f5...)
-    "42": "8ac8e76294df7994499e979db8684a337be3d70a23afe0638acf2870e26e3951",
-    "18": "1f8a188f7c06f8a37afa30a7310548401e3688aa425e47ecbe34f403e43c5946",
-    "20": "ffb6faaadea0c1630703ce1b6533c4ae8db9bbe889d544c26a05d350c1ec73a1",  # D-417: county sales tax from Publication KS-1700 (only county one-time amounts, their sums and parameter rows move; was 2c230deb...)
+    # D-452 (model version 6 rerun): re-pinned; the budgets read the remade runs and inputs. Only scenarios whose homes moved
+    # change (PA missing middle, parking, HB 2185, HB 2186, SB 1346; IN missing middle and parking; KS current law, fee,
+    # missing middle and parking). Was 8ac8e762..., 1f8a188f..., ffb6faaa... and 2885b231..., fa97c9f8..., d414adb1...
+    "42": "7c44f60679fe552d4bd16e1259f00bdcc5c6dba7b5e8ee58485a3724a033b61d",
+    "18": "b924d2248d3c62f1df995c578cffbbe6e4214f0d51fe1bc72b87126564ff7a23",
+    "20": "a03a8d09b2db9752c75699c463f40e517a3e68d045260ec42cef27093bdf6bb5",  # D-417: county sales tax from Publication KS-1700 (only county one-time amounts, their sums and parameter rows move; was 2c230deb...)
 }
 
 
@@ -382,9 +385,12 @@ NUMBERS_SHA_C66453E4 = {  # D-406: re-pinned with OLD_NUMBERS_SHA at the freeze-
     # D-444: transit homes split by station-area homes; Pennsylvania's district files and the parts identity gap moved
     # (statewide figures unchanged; was 3f95f89a..., district blocks in their own files, validation/fiscal/districts_42)
     # D-447: only the transit scenario's values move in Pennsylvania and Indiana (was 2ca45388..., 7b93b11f...)
-    "42": "2885b2311986a9fce293bba95ddff21882bcf37838b1b2171387938b0f18c002",
-    "18": "fa97c9f8638ac4d372eb6d07aac442a3ad088e06e1cdaac1af8ed66a61c8106c",
-    "20": "d414adb151c257b7dd8fe4a18acc75d2a96dd7c4200baefb4869c2fc1fa567ea",  # D-417: county sales tax from Publication KS-1700 (was 8c1d9c85..., Kansas income tax by both brackets after D-402)
+    # D-452 (model version 6 rerun): re-pinned; the budgets read the remade runs and inputs. Only scenarios whose homes moved
+    # change (PA missing middle, parking, HB 2185, HB 2186, SB 1346; IN missing middle and parking; KS current law, fee,
+    # missing middle and parking). Was 8ac8e762..., 1f8a188f..., ffb6faaa... and 2885b231..., fa97c9f8..., d414adb1...
+    "42": "4d5eb0bde4c51bc3815dc0c812b0781b60b9866880416d71e76039c0c84dd038",
+    "18": "621e7226ecbd941837904027dc7d0369d7d3b6bfce350f7c55f808f5fc2298f5",
+    "20": "e6a30e2bf851054b8164cc85fdd6ffba63534013776ad90e85f84d7924a27448",  # D-417: county sales tax from Publication KS-1700 (was 8c1d9c85..., Kansas income tax by both brackets after D-402)
 }
 
 

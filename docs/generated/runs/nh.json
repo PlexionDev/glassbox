@@ -11,38 +11,38 @@
  "baseline": {
   "by_year": [
    {
-    "p10": 4159,
-    "p50": 5351,
-    "p90": 7539
+    "p10": 4346,
+    "p50": 5543,
+    "p90": 7698
    },
    {
-    "p10": 4143,
-    "p50": 5339,
-    "p90": 7484
+    "p10": 4390,
+    "p50": 5607,
+    "p90": 7755
    },
    {
-    "p10": 4157,
-    "p50": 5327,
-    "p90": 7597
+    "p10": 4431,
+    "p50": 5637,
+    "p90": 7947
    },
    {
-    "p10": 4160,
-    "p50": 5345,
-    "p90": 7610
+    "p10": 4442,
+    "p50": 5657,
+    "p90": 7875
    },
    {
-    "p10": 4155,
-    "p50": 5352,
-    "p90": 7594
+    "p10": 4435,
+    "p50": 5655,
+    "p90": 7915
    }
   ],
   "five_year_total": {
-   "p10": 21278,
-   "p50": 26678,
-   "p90": 37232,
+   "p10": 22543,
+   "p50": 28052,
+   "p90": 38574,
    "quantiles": {
-    "p05": 20052,
-    "p95": 45187
+    "p05": 21267,
+    "p95": 46606
    }
   },
   "recent_annual_mean": 4850
@@ -82,7 +82,7 @@
   },
   "command": "make setup && make data-live && node cli/run.ts --state 33",
   "panel_flags": "[[\"allow-rail-only-tod\",false],[\"fresh-without-adu\",false],[\"lihtc-line\",false],[\"middle-parking\",\"required\"],[\"overlay\",\"overlay.yaml\"],[\"place-components\",\"missing_middle,parking\"],[\"sobol-n\",\"1024\"],[\"sobol-n-max\",\"16384\"],[\"state\",\"33\"],[\"without-placements-line\",false]]",
-  "model_code_sha256": "641528e1316813cf",
+  "model_code_sha256": "f8f9e6babeabb1b4",
   "assumptions_versions": [
    "baseline-v1",
    "benchmarks-v0",
@@ -90,7 +90,8 @@
    "eligibility-v5",
    "hazards-v1",
    "scenarios-v1",
-   "value-gap-v1"
+   "value-gap-v1",
+   "lever-commercial-by-right-v1"
   ],
   "data_mode": "mixed",
   "data_versions": [
@@ -284,7 +285,7 @@
   },
   "note": "Live downloads can change when publishers revise data; the table checksums show whether yours match."
  },
- "run_id": "2d97e2389f80",
+ "run_id": "34b316278dd0",
  "scenarios": [
   {
    "increment_vs_baseline": {
@@ -299,9 +300,9 @@
   {
    "increment_vs_baseline": {
     "five_year_total": {
-     "p10": 304,
-     "p50": 685,
-     "p90": 1281
+     "p10": 319,
+     "p50": 715,
+     "p90": 1331
     }
    },
    "scenario": "missing_middle_benchmark"
@@ -309,9 +310,9 @@
   {
    "increment_vs_baseline": {
     "five_year_total": {
-     "p10": 110,
-     "p50": 301,
-     "p90": 859
+     "p10": 68,
+     "p50": 212,
+     "p90": 865
     }
    },
    "scenario": "parking_benchmark"
@@ -329,9 +330,9 @@
   {
    "increment_vs_baseline": {
     "five_year_total": {
-     "p10": 611,
-     "p50": 1167,
-     "p90": 2421
+     "p10": 651,
+     "p50": 1229,
+     "p90": 2508
     }
    },
    "scenario": "fee_benchmark"
@@ -384,7 +385,7 @@
     "p50": 26633
    }
   ],
-  "cache": "outputs/cache/sensitivity_33_04a72786ed6fe0de.json",
+  "cache": "outputs/cache/sensitivity_33_d5f996ad309994ef.json",
   "computed_for": "[[\"allow-rail-only-tod\",false],[\"fresh-without-adu\",false],[\"lihtc-line\",false],[\"middle-parking\",\"required\"],[\"overlay\",\"overlay.yaml\"],[\"place-components\",\"missing_middle,parking\"],[\"sobol-n\",\"1024\"],[\"sobol-n-max\",\"16384\"],[\"state\",\"33\"],[\"without-placements-line\",false]]"
  },
  "state_fips": "33",
@@ -402,13 +403,13 @@
     }
    },
    "new_permitted": {
-    "p10": 21278,
-    "p90": 37232
+    "p10": 22543,
+    "p90": 38574
    },
    "total": {
-    "p10": 20526,
-    "p50": 25942,
-    "p90": 36487
+    "p10": 21800,
+    "p50": 27306,
+    "p90": 37852
    },
    "vacant_returned_net": {
     "p10": -811,
@@ -418,8 +419,8 @@
  },
  "_extract": {
   "what": "fields of the full run that the generated briefs read (pipeline/briefs.py --extract); same JSON Pointers as the full run",
-  "full_run_bytes": 6630275,
-  "full_run_sha256": "198cac828d10d5685d060daeca0fb3b07fce9b951c5c3e1ba871e43fede84b89",
+  "full_run_bytes": 6644312,
+  "full_run_sha256": "f2e8c9f7bf289a880c373a746859cc0b6424232608c5cdcf55abd52c9cfc314c",
   "remake": "make briefs-runs"
  }
 }

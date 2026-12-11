@@ -15,6 +15,7 @@
  *         drawn, so earlier outputs are unchanged); rates capped at RELEASE_RATE_CAP (pipeline/release_backtest.py).
  */
 
+import { existsSync } from "node:fs";
 import { asyncBufferFromFile, parquetMetadataAsync, parquetReadObjects } from "hyparquet";
 import { AGES, households as householdsOf, project, releases, residualMigration, type AgeBand, type CohortInputs, type Draws, type Population } from "../model/index.ts";
 import { get, makeRng, sample, streamSeed } from "../model/index.ts";
@@ -270,12 +271,53 @@ export async function districtPyramids(dir: string, stateFips: string, counties:
 }
 
 /**
- * District shares of each county (E-094 long-range block): each state legislative district's ACS 2020–2024 population
- * (B01001 total) in each of its county parts (summary levels 612 upper / 622 lower), divided by the sum over that
- * county's parts in the same chamber, so a county's shares add to 1 and districts add to the state. Census "ZZZ" areas
- * (not in any district) are left out, as in districtPyramids. The same county parts as the district pyramids.
+ * District shares of each county (E-094 long-range block): each state legislative district's 2020 Census population in
+ * each county, from the 2020 block assignment the district runs already use (districts/sld_block_assignment.parquet;
+ * D-081, D-229, D-381), divided by the county's 2020 population, so a county's shares add to 1 and districts add to the
+ * state. D-461 (lead decision): these were the ACS county parts at summary levels 612 and 622, which follow the district
+ * lines of the ACS geography; where a state redrew its lines afterwards they described the old plan (gaps against the
+ * block counts up to 100 points in Mississippi). Blocks in no district ("ZZZ", or none for a chamber a state does not
+ * have) are left out. Where the data has no block assignment (the committed fixture data), the ACS county parts are
+ * used as before (acsCountyShares), and the run says so (district_increments.share_source).
  */
 export async function districtCountyShares(dir: string, stateFips: string): Promise<Record<"upper" | "lower", { district: string; parts: { county: string; share: number; pop: number }[] }[]>> {
+  const out = { upper: [], lower: [] } as Record<"upper" | "lower", { district: string; parts: { county: string; share: number; pop: number }[] }[]>;
+  const path = `${dir}/districts/sld_block_assignment.parquet`;
+  if (!existsSync(path)) return acsCountyShares(dir, stateFips);
+  const file = await asyncBufferFromFile(path);
+  const meta = await parquetMetadataAsync(file);
+  const bi = meta.schema.slice(1).findIndex((s) => s.name === "block");
+  type Row = { block: string; county: string; pop: number | bigint; sldu_district: string | null; sldl_district: string | null };
+  const rows: Row[] = [];
+  let start = 0;
+  for (const g of meta.row_groups) {
+    const n = Number(g.num_rows);
+    const st = bi >= 0 ? g.columns[bi]?.meta_data?.statistics : undefined;
+    const min = st?.min_value ?? st?.min, max = st?.max_value ?? st?.max;
+    const hit = min === undefined || max === undefined || (String(max) >= stateFips && String(min) <= `${stateFips}~`);
+    if (hit) for (const r of (await parquetReadObjects({ file, columns: ["block", "county", "pop", "sldu_district", "sldl_district"], rowStart: start, rowEnd: start + n })) as unknown as Row[]) if (r.block.startsWith(stateFips)) rows.push(r);
+    start += n;
+  }
+  for (const [chamber, col] of [["upper", "sldu_district"], ["lower", "sldl_district"]] as const) {
+    // the county's people in some district of this chamber (the denominator), so its shares add to 1
+    const acc = new Map<string, Map<string, number>>(), countyPop = new Map<string, number>();
+    for (const r of rows) {
+      const d = r[col];
+      if (!d || d === "ZZZ") continue;
+      const m = acc.get(d) ?? acc.set(d, new Map()).get(d)!;
+      m.set(r.county, (m.get(r.county) ?? 0) + Number(r.pop));
+      countyPop.set(r.county, (countyPop.get(r.county) ?? 0) + Number(r.pop));
+    }
+    out[chamber] = [...acc.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([district, m]) => ({
+      district, parts: [...m.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([county, pop]) => ({ county, share: countyPop.get(county)! > 0 ? pop / countyPop.get(county)! : 0, pop })),
+    }));
+  }
+  return out;
+}
+
+/** The ACS county parts (summary levels 612 upper / 622 lower), the shares before D-461; used only where the data has no
+ *  block assignment (the committed fixture data). */
+async function acsCountyShares(dir: string, stateFips: string): Promise<Record<"upper" | "lower", { district: string; parts: { county: string; share: number; pop: number }[] }[]>> {
   const rows = (await readGeoidRange<{ geoid: string; sumlev: string; table: string; label: string; estimate: number | null }>(dir, "acs5_households_age", ["geoid", "sumlev", "table", "label", "estimate"], "612", "622~"))
     .filter((r) => r.table === "b01001" && r.label === "total" && (r.sumlev === "612" || r.sumlev === "622") && r.geoid.slice(9, 11) === stateFips);
   const out = { upper: [], lower: [] } as Record<"upper" | "lower", { district: string; parts: { county: string; share: number; pop: number }[] }[]>;

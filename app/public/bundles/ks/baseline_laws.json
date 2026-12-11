@@ -1,0 +1,185 @@
+{
+ "schema_version": 1,
+ "decision": "D-439",
+ "experiment": "E-198",
+ "state": "KS",
+ "state_fips": "20",
+ "runs": {
+  "current": {
+   "path": "outputs/app-runs/ks-current/run_20.json",
+   "run_id": "9ce21cedf42a",
+   "run_json_sha256": "ce7fb12a40a7a1afd9af7c7f4df92daa2082991b133e3d72f7cdc0ddf9fa8ba6"
+  }
+ },
+ "ledger": {
+  "path": "bills/ledger/ks.json",
+  "sha256": "5f36673e348c1016b2edb6530c3a5e272295a553e475a478830e62fdc3b98323",
+  "as_of": "2026-11-26",
+  "screen": "The 2025 to 2026 biennium, every measure (the Legislature's bill status API), read for the pending-bill list (D-372)"
+ },
+ "rule": "The current-law path carries forward the average of the last three permit years, 2023 to 2025, so a law already in force then is partly in it. For each law on a lever the model runs, the path adds only the part of the law's own yearly path, counted from its effective date, that those three years do not already show. A law in force since 2019 or earlier is fully in them and adds nothing. A law that took effect later adds what remains of its ramp-up. Only a statewide mandate with a stated reach, effective date and official source goes inside; any other law is shown as its own line. The path is always shown as the trend plus each law's part, so each law can be seen and removed. The law parts have not been checked against observed permits. Pending bills are never in the ledger.",
+ "not_validated": "The law parts have not been checked against observed permits: no held-out reform episodes are yet available to test them.",
+ "path": {
+  "label": "Current-law path, five years",
+  "five_year": {
+   "run": "current",
+   "ptr": "/baseline/five_year_total",
+   "q": [
+    45620,
+    56263,
+    75552
+   ]
+  }
+ },
+ "trend": {
+  "label": "Trend part (the permit history carried forward)",
+  "five_year": {
+   "run": "current",
+   "ptr": "/baseline_laws/trend/five_year_total",
+   "q": [
+    44332,
+    54647,
+    73544
+   ]
+  }
+ },
+ "laws": [
+  {
+   "id": "KS-SB418-2026",
+   "law": "SB 418 (2026), the by-right housing development act",
+   "citation": "2026 Kan. Sess. Laws, SB 418 (enrolled); amends K.S.A. 12-757 and 12-758",
+   "effective": "2026",
+   "effective_basis": "Sec. 7: in force on publication in the 2026 statute book; the day was not retrieved, so the model counts it in force for half of 2026 (the first reported year is 2027, which it fully covers either way)",
+   "reach": "every city and county with zoning or subdivision rules in Kansas (statewide)",
+   "mandate": "mandate",
+   "placement": "Already state law: inside the current-law path (only the part of its ramp-up the 2023 to 2025 permits do not already show), never added again as a scenario",
+   "treatment": "applied",
+   "reading": "Local rules must allow a 3,000 square foot lot for new homes under 2,500 square feet; complete by-right applications are deemed approved unless denied within 30 days.",
+   "reason": null,
+   "source_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/sb_418/sb418_enrolled.pdf",
+   "part": {
+    "run": "current",
+    "ptr": "/baseline_laws/laws/0/five_year_total",
+    "q": [
+     138,
+     429,
+     1979
+    ]
+   }
+  },
+  {
+   "id": "KS-HB2088-2025",
+   "law": "HB 2088 (2025), the fast-track permits act, with SB 418's 30-day clock",
+   "citation": "2025 Kan. Sess. Laws, HB 2088 (enrolled), Sec. 3; with SB 418 (2026) New Sec. 1(c)(2)",
+   "effective": "2025",
+   "effective_basis": "Sec. 5: in force on publication in the 2025 statute book; the day was not retrieved, so the model counts it in force for half of 2025, one of the three start years",
+   "reach": "every local government that issues building permits for single-family homes in Kansas (statewide)",
+   "mandate": "mandate",
+   "placement": "Already state law: inside the current-law path (only the part of its ramp-up the 2023 to 2025 permits do not already show), never added again as a scenario",
+   "treatment": "applied",
+   "reading": "A complete building permit application for a single-family home is deemed approved unless decided within 60 days; run together with SB 418's 30-day by-right clock, a home both reach credited the larger effect (D-375).",
+   "reason": null,
+   "source_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2088/hb2088_enrolled.pdf",
+   "part": {
+    "run": "current",
+    "ptr": "/baseline_laws/laws/1/five_year_total",
+    "q": [
+     144,
+     489,
+     1316
+    ]
+   }
+  },
+  {
+   "id": "KS-HB2289-2025",
+   "law": "HB 2289 (2025), Kansas affordable housing tax credit changes",
+   "citation": "2025 Kan. Sess. Laws, HB 2289 (enrolled), Sec. 1, K.S.A. 79-32,306",
+   "effective": "2025",
+   "effective_basis": "Sec. 4: in force on publication in the 2025 statute book (day not retrieved)",
+   "reach": "the state credit program (statewide)",
+   "mandate": "mandate",
+   "placement": "Shown as its own line; not inside the path",
+   "treatment": "not_modelled",
+   "reading": "Stops the state credit for developments with a 4% federal credit, caps it for the 2026 to 2028 plans and ends it after 2028.",
+   "reason": "The model's housing tax credit line is built but not adopted (limit 34), so the path carries none of it. Likely bias: unknown (a cut and a cap on an existing credit).",
+   "source_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2289/hb2289_enrolled.pdf",
+   "part": null
+  },
+  {
+   "id": "KS-HB2596-2026",
+   "law": "HB 2596 (2026), factory-built homes at the Hutchinson correctional facility",
+   "citation": "2026 Kan. Sess. Laws, HB 2596 (enrolled), Sec. 1, K.S.A. 75-5275a",
+   "effective": "2026",
+   "effective_basis": "Sec. 3: in force on publication in the Kansas register (day not retrieved)",
+   "reach": "one correctional facility (Hutchinson)",
+   "mandate": "opt-in",
+   "placement": "Shown as its own line; not inside the path",
+   "treatment": "not_modelled",
+   "reading": "Lets the secretary of corrections contract for manufactured or modular home production at a prison, a pilot.",
+   "reason": "A state production pilot, not a zoning or cost rule; the manufactured housing lever models zoning parity and the chassis rule, and manufactured homes are outside the permit measure. Likely bias: under, small.",
+   "source_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2596/hb2596_enrolled.pdf",
+   "part": null
+  }
+ ],
+ "already_state_law": [
+  {
+   "id": "KS-SB418-2026",
+   "lever": "lot_size_cap",
+   "label": "Already state law: 2026 Kan. Sess. Laws, SB 418 (enrolled); amends K.S.A. 12-757 and 12-758",
+   "effective": "2026"
+  },
+  {
+   "id": "KS-HB2088-2025",
+   "lever": "approval_clock",
+   "label": "Already state law: 2025 Kan. Sess. Laws, HB 2088 (enrolled), Sec. 3; with SB 418 (2026) New Sec. 1(c)(2)",
+   "effective": "2025"
+  }
+ ],
+ "benchmarks": {
+  "adu": {
+   "status": "none_in_screen",
+   "label": "Not state law (none found)",
+   "differs": [],
+   "note": "Screen: the 2025 to 2026 biennium.",
+   "citation": null,
+   "effective": null,
+   "fetched": false
+  },
+  "missing_middle": {
+   "status": "none_in_screen",
+   "label": "Not state law (none found)",
+   "differs": [],
+   "note": "Screen: the 2025 to 2026 biennium. SB 418 sets lot sizes, not homes per lot.",
+   "citation": null,
+   "effective": null,
+   "fetched": false
+  },
+  "tod": {
+   "status": "none_in_screen",
+   "label": "Not state law (none found)",
+   "differs": [],
+   "note": "Screen: the 2025 to 2026 biennium.",
+   "citation": null,
+   "effective": null,
+   "fetched": false
+  },
+  "parking": {
+   "status": "none_in_screen",
+   "label": "Not state law (none found)",
+   "differs": [],
+   "note": "Screen: the 2025 to 2026 biennium.",
+   "citation": null,
+   "effective": null,
+   "fetched": false
+  },
+  "fees": {
+   "status": "none_in_screen",
+   "label": "Not state law (none found)",
+   "differs": [],
+   "note": "Screen: the 2025 to 2026 biennium.",
+   "citation": null,
+   "effective": null,
+   "fetched": false
+  }
+ }
+}

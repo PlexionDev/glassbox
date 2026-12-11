@@ -608,9 +608,9 @@ parameters:
   - id: parking_cost_per_space
     label: Cost to build one parking space (mix of surface and structured)
     value: 10000
-    distribution: { type: triangular, min: 5000, mode: 10000, max: 52000 }
+    distribution: { type: two_piece_uniform, min: 5000, median: 10000, max: 52000 }
     units: USD per space
-    source: BAE Urban Economics for the Portland Housing Bureau (2024); Seattle study assumption; maximum from Schwartz (2026, UCLA ITS), above-ground structured average (E-073, W1 K2)
+    source: BAE Urban Economics for the Portland Housing Bureau (2024); Seattle study assumption; maximum from Schwartz (2026, UCLA ITS), above-ground structured average (E-073, W1 K2); D-459 (stated central and draw median made to agree)
     citation: >-
       BAE 2024: surface ≈ $5,000/space ($100,000 for 20 spaces), podium and
       high-rise ≈ $60,000/space; Gabbe, Pierce & Clowers (2020) assume $30,000
@@ -629,10 +629,22 @@ parameters:
       the precast-garage hard-cost median, before). That average is pulled up
       by high-cost cities (Portland $99,000) and includes no Pennsylvania
       city, so it is a maximum, not a typical value. Land taken by surface
-      lots is not counted (conservative).
+      lots is not counted (conservative). D-459 (Paul's ruling of 2026-12-10:
+      "This is a mismatch to fix at the source, not a label issue"): the
+      triangular range (mode 10,000) put the median of the draws, which the
+      results use, at about 20,600, twice the stated central, so the draws,
+      not the stated value, were wrong: they carried a far larger structured
+      share than the surface-or-tuck-under mix this rationale states. The
+      draws are now half below and half above the stated central (two-piece
+      uniform, D-384), keeping the sourced minimum (surface, BAE 2024) and
+      maximum (structured, Schwartz 2026), so the median of the draws is the
+      stated 10,000: on the cited costs about four spaces in five at surface
+      cost and one in five at a structured cost near the cited structured
+      median. No cited study measures that mix for Pennsylvania; it is the
+      recorded judgment above, chosen without reference to any result.
     evidence: derived
     evidence_table: validation/evidence/k02_parking_cost.json
-    last_reviewed: 2026-10-17
+    last_reviewed: 2026-12-10
 
   - id: parking_share_dropped
     label: Share of required spaces developers stop building when minimums are removed

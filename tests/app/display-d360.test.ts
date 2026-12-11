@@ -77,7 +77,8 @@ test("workspace caveats: approval, teardowns, transit lean and reach beside the 
   assert.ok(adu.full.includes(REACH_READINGS.hb2186!.note));
   // the generated documents call caveatSet, which stays as it was
   assert.ok(!caveatSet(choice("hb2185"), "typical")!.full.includes(APPROVAL_NOTE));
-  assert.equal(caveatSet(choice("tod"), "typical"), null);
+  // D-480 gave transit its label as headline_caution, so its stored caveats are that label alone (D-463)
+  assert.deepEqual(caveatSet(choice("tod"), "typical")!.full, [choice("tod").headline_caution]);
 });
 
 test("the missing-middle why line matches the limit that no small multi-home building pays off (the legacy Pencils line is removed, D-395)", () => {

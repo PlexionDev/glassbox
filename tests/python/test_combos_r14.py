@@ -88,8 +88,8 @@ def test_bundle_anchors_to_the_committed_results_file(tmp_path, monkeypatch):
     raw = (ROOT / "validation/combos/results.json").read_bytes()
     res = json.loads(raw)
     assert doc["results"] == {"path": "validation/combos/results.json", "sha256": hashlib.sha256(raw).hexdigest(), "bytes": len(raw),
-                              "model_code_sha256": "641528e1316813cf"}
-    assert res["model_code_sha256"] == doc["model_code_sha256"] == "641528e1316813cf"
+                              "model_code_sha256": "f8f9e6babeabb1b4"}  # model version 6 (D-452)
+    assert res["model_code_sha256"] == doc["model_code_sha256"] == "f8f9e6babeabb1b4"
     assert len(raw) < 5_000_000
     # every combined and interaction figure is the results file's at its pointer
     n = 0

@@ -2,519 +2,570 @@
  "decision": "Paul, 2026-10-25: re-run the other 49 states' current-law baselines at 5,000 draws at model-freeze-3 and publish them",
  "method": "Monte Carlo standard error of the median from each run's percentile grid, SE = (P55 - P45) / (0.2 sqrt(n)); flag when |median(5,000) - median(1,000)| > 3 x sqrt(SE5^2 + SE1^2); both runs share the seed, so the bound is conservative",
  "freeze_tag": "model-freeze-3",
- "model_code_sha256": "641528e1316813cf",
+ "model_code_sha256": "f8f9e6babeabb1b4",
  "freeze3_model_code_sha256": "d986c6a7b92e24af",
  "ranges": "D-345: freeze-3 medians and ranges, county and state alike (the E-189 fallback; the D-336 county layer is not published)",
  "states": [
   {
    "abbr": "AK",
-   "run_id": "2fd657128d89",
+   "run_id": "449af0f5a13e",
    "median_5000": 5383,
    "compared": false,
    "flagged": false,
    "relative_difference": null,
    "z": null,
-   "full_run_sha256": "13209d92dac545836e1fb4d6dba6a9875778a63fc86fa5e791510e44bd14ad59"
+   "full_run_sha256": "c0d0acdf81b80c314c9503d0eabada0325d5ebb3c3440a36aa00241dd1ec9de8",
+   "published_reproduced": null
   },
   {
    "abbr": "AL",
-   "run_id": "6e4ee5832521",
+   "run_id": "b3c825240845",
    "median_5000": 110256,
    "compared": false,
    "flagged": false,
    "relative_difference": null,
    "z": null,
-   "full_run_sha256": "b4a21866e7bac80fdb4b851de4760125eb8bf8da9cd32b7cb9724f779a0eac9d"
+   "full_run_sha256": "47942568c564c68da0cb6b9785ee8d862c8642572af5046c42dad0afeca5029a",
+   "published_reproduced": null
   },
   {
    "abbr": "AR",
-   "run_id": "d4663d91051b",
+   "run_id": "3ac317ab11a9",
    "median_5000": 77258,
    "compared": false,
    "flagged": false,
    "relative_difference": null,
    "z": null,
-   "full_run_sha256": "7b1d0e52844553fe62a11a5f4e444d9a5155695c8887efbb96308943c317b325"
+   "full_run_sha256": "b333bdf6280de92572d04428228cdc2abb5abf6dc81a195687217a65203612ae",
+   "published_reproduced": null
   },
   {
    "abbr": "AZ",
-   "run_id": "3e7030028777",
+   "run_id": "89558eb940c7",
    "median_5000": 310652,
    "compared": false,
    "flagged": false,
    "relative_difference": null,
    "z": null,
-   "full_run_sha256": "d2fc142baaa4c11f3e599a227ffd6e69bed4b030d190a758706db6002e06a5e4"
+   "full_run_sha256": "0365a93cfcf703600f2674dd1d0f0d42611413ce02e4d7e2df15150bb3619b29",
+   "published_reproduced": null
   },
   {
    "abbr": "CA",
-   "run_id": "a0a6eeae16ef",
+   "run_id": "78ff3535df5a",
    "median_5000": 589273,
    "compared": false,
    "flagged": false,
    "relative_difference": null,
    "z": null,
-   "full_run_sha256": "d79633a46d6fd540eefaf381b20928dafe7bebfe5b71f6fa40e9a04f91d17473"
+   "full_run_sha256": "5d7008ccfd10f01aa65ae23b6fc67f622173f4fdb58f05e54421e63cfad01f8f",
+   "published_reproduced": null
   },
   {
    "abbr": "CO",
-   "run_id": "76ebfec0d0b0",
+   "run_id": "4426acd5937d",
    "median_5000": 199946,
    "compared": false,
    "flagged": false,
    "relative_difference": null,
    "z": null,
-   "full_run_sha256": "57ad780304acae4f27c1dfb7fa8a2148a5c4d8a8ace1c88050944857673f0fab"
+   "full_run_sha256": "2844cebb487b5ee794d4e9a088059233597425a46063809e4f58919401458fa6",
+   "published_reproduced": null
   },
   {
    "abbr": "CT",
-   "run_id": "89fcfeccf030",
+   "run_id": "061f4adabc0c",
    "median_5000": 34182,
    "compared": false,
    "flagged": false,
    "relative_difference": null,
    "z": null,
-   "full_run_sha256": "57062cf0bf1f022065ff736d157bcf6ad698f6bace857817b19cd55cc0fc9e25"
+   "full_run_sha256": "b56ff35693520fdc6c4f538267ce8a03da759ff3345ef0b59aadd09fe56d83a5",
+   "published_reproduced": null
   },
   {
    "abbr": "DC",
-   "run_id": "0e892b6cd33a",
+   "run_id": "391b25673826",
    "median_5000": 10425,
    "compared": false,
    "flagged": false,
    "relative_difference": null,
    "z": null,
-   "full_run_sha256": "79a6f48da103245eb0193717075dbd646a87989ee915e5ef1b5734715ad741ae"
+   "full_run_sha256": "d12fcfab6cdaeb6977a127c3af448739ef4759663d0e8b94e5901c7d815c0c0b",
+   "published_reproduced": null
   },
   {
    "abbr": "DE",
-   "run_id": "e223c05dd7b0",
+   "run_id": "806c4da13804",
    "median_5000": 32948,
    "compared": false,
    "flagged": false,
    "relative_difference": null,
    "z": null,
-   "full_run_sha256": "658ce8555bd62acb14cb773c6565bf6afc1bec6c653b5f6c63f1e51753e4b530"
+   "full_run_sha256": "e4df0030d18f323e53b3c628193f93c4382c4f773bd4da885b2c5c18ca613335",
+   "published_reproduced": null
   },
   {
    "abbr": "FL",
-   "run_id": "b9c4371cea61",
+   "run_id": "ba9dc626cd31",
    "median_5000": 989245,
    "compared": false,
    "flagged": false,
    "relative_difference": null,
    "z": null,
-   "full_run_sha256": "9a68319ddd0a554c9a32c0517abbe161c2dd7f42b87bd88b0cfdc6d749fead2c"
+   "full_run_sha256": "2a896353227ec412283df06791b0d41739ac32f3f26c6bd572cd21a3fc467462",
+   "published_reproduced": null
   },
   {
    "abbr": "GA",
-   "run_id": "1e8729481d33",
+   "run_id": "6c9a83edff03",
    "median_5000": 367080,
    "compared": false,
    "flagged": false,
    "relative_difference": null,
    "z": null,
-   "full_run_sha256": "28410b8b2c737d9841d1a80a5fd5e4f3ed8e23ce9b1ac2ca9b01659b4242c591"
+   "full_run_sha256": "b8dfc4d6ef6a5bb53f40758b638bd191f8489e787e7b4322f470338368673c10",
+   "published_reproduced": null
   },
   {
    "abbr": "HI",
-   "run_id": "abd5e58f1953",
+   "run_id": "6612fa7fbbaa",
    "median_5000": 20366,
    "compared": false,
    "flagged": false,
    "relative_difference": null,
    "z": null,
-   "full_run_sha256": "01ef4165d55280c6a35601362ddfe168257d35fe160a225438cf9135145c962d"
+   "full_run_sha256": "743f770706212bbe83b26adb1b38988e9f5b699d4c1576a29779091d0721a559",
+   "published_reproduced": null
   },
   {
    "abbr": "IA",
-   "run_id": "6729875a8374",
+   "run_id": "cde3fc34941e",
    "median_5000": 72866,
    "compared": false,
    "flagged": false,
    "relative_difference": null,
    "z": null,
-   "full_run_sha256": "0267f698a6218413362a7476e4080061c1fae372529ac0b3f8666e28041182b6"
+   "full_run_sha256": "079d6b9475520e9b8333b38fb99103a6abf10463c3c272952f15cf8ac9ae7222",
+   "published_reproduced": null
   },
   {
    "abbr": "ID",
-   "run_id": "c80590a73827",
+   "run_id": "3a8e63e44cfb",
    "median_5000": 103819,
    "compared": false,
    "flagged": false,
    "relative_difference": null,
    "z": null,
-   "full_run_sha256": "93f385fbafbc7b38c0145103570e2bfcb2cbac913807bbd1c21b1472d5b13ea8"
+   "full_run_sha256": "560ba229926348b29adf56116cc7c4d2e3d41e5ea708503193929ead4d40f2ca",
+   "published_reproduced": null
   },
   {
    "abbr": "IL",
-   "run_id": "b4d20798e741",
+   "run_id": "8256de1000b1",
    "median_5000": 102076,
    "compared": false,
    "flagged": false,
    "relative_difference": null,
    "z": null,
-   "full_run_sha256": "e8096bd8ce644d596c14f40d41b1b0971e848fdcc7a546a21c447280ebe45ed2"
+   "full_run_sha256": "cda1e7b3d4f47dd2ccc1c05918b93ae729494f33ff1cab7b43bfff373083b3e5",
+   "published_reproduced": null
   },
   {
    "abbr": "IN",
-   "run_id": "1378bcbe4ea1",
+   "run_id": "893a0e14c4c0",
    "median_5000": 156538,
    "compared": false,
    "flagged": false,
    "relative_difference": null,
    "z": null,
-   "full_run_sha256": "24d5da517a6d15bbe90c422cddba83fda52f05ffc7aee2553309f2138f48ab70"
+   "full_run_sha256": "c90df7d8344152aca572fe4ad2b922f8d99f8a1caef528d0647c49dfb7a0ae59",
+   "published_reproduced": null
   },
   {
    "abbr": "KS",
-   "run_id": "284a04520eb1",
-   "median_5000": 54647,
+   "run_id": "d3eea93b9852",
+   "median_5000": 56263,
    "compared": false,
    "flagged": false,
    "relative_difference": null,
    "z": null,
-   "full_run_sha256": "0deda71b81b8a7199faaab8f8434902ada0875f9734ec48520c5a1345ca35153"
+   "full_run_sha256": "eb932f5ee3491e033a20377c1e98fa47fa7ba719a5ad610e1c2170baf5a10d64",
+   "published_reproduced": null
   },
   {
    "abbr": "KY",
-   "run_id": "aaecf9e18038",
+   "run_id": "05ee82cd5dff",
    "median_5000": 87502,
    "compared": false,
    "flagged": false,
    "relative_difference": null,
    "z": null,
-   "full_run_sha256": "2e4dd992bbdba5dbca7147a4cae59292b26a677b622d51a3c345041329ad5477"
+   "full_run_sha256": "9b0d42a8f0bb7bd2358b5790c674c0a7514baed3b7de10684b4352a8e1e7f604",
+   "published_reproduced": null
   },
   {
    "abbr": "LA",
-   "run_id": "a958f6999fdf",
+   "run_id": "3fb584067a84",
    "median_5000": 81089,
    "compared": false,
    "flagged": false,
    "relative_difference": null,
    "z": null,
-   "full_run_sha256": "98d652ba9557af35fdc7e07d751c261f0790438ea391f4e69ae5da51cb8597e5"
+   "full_run_sha256": "a52bab01be335cee18671ec0fc54a2834fb1d6cea64222ed15d82468e19510f1",
+   "published_reproduced": null
   },
   {
    "abbr": "MA",
-   "run_id": "584f5596dd90",
+   "run_id": "fba3ce3b50a8",
    "median_5000": 70700,
    "compared": false,
    "flagged": false,
    "relative_difference": null,
    "z": null,
-   "full_run_sha256": "4b48055320660b1095e8ef71305f32b72224bc4f9e98392bf134b09c88d3146c"
+   "full_run_sha256": "7575c7b49f5749bfe16cadcd47e31c57959f19c4ebb7ef1578048d689392408b",
+   "published_reproduced": null
   },
   {
    "abbr": "MD",
-   "run_id": "308cb7134e0f",
+   "run_id": "6558c8551d6e",
    "median_5000": 87668,
    "compared": false,
    "flagged": false,
    "relative_difference": null,
    "z": null,
-   "full_run_sha256": "c40d70faa00f66507af3d6e43a873363a004c6b1c49a4f12f0ce565528880e9d"
+   "full_run_sha256": "2df86341e8f6a824501eec7f3c92ee44cddc424f5d9a54ccc79f6bacb1943833",
+   "published_reproduced": null
   },
   {
    "abbr": "ME",
-   "run_id": "a4ec28482881",
+   "run_id": "819545ece526",
    "median_5000": 36488,
    "compared": false,
    "flagged": false,
    "relative_difference": null,
    "z": null,
-   "full_run_sha256": "88b0fcdb1d0027b604cf8f104e1bdd8812a9f08ca76d17691d525efe7d3da88c"
+   "full_run_sha256": "72f7c5c7c6b6a3890316d1f3dbd6e5957ea1842db61283a8098bad1b2c09f9d9",
+   "published_reproduced": null
   },
   {
    "abbr": "MI",
-   "run_id": "2e682df2ab30",
+   "run_id": "e77580fea03a",
    "median_5000": 125566,
    "compared": false,
    "flagged": false,
    "relative_difference": null,
    "z": null,
-   "full_run_sha256": "f4f3cd974cc7fffd1be39bbf4f87f08a8d13a9ef066a32e5124a3254a3e56894"
+   "full_run_sha256": "56dc498766d22ece7837ee574be76e4837f5f2833ba78c2d9a24c292a00b35c6",
+   "published_reproduced": null
   },
   {
    "abbr": "MN",
-   "run_id": "f0bf23ae3edb",
+   "run_id": "47873e3c896e",
    "median_5000": 130657,
    "compared": false,
    "flagged": false,
    "relative_difference": null,
    "z": null,
-   "full_run_sha256": "0a296bba6315b928b83f7312d43f611f4cb4b680dfd2b9499b60722090ddcd37"
+   "full_run_sha256": "603230ef8cb0da04a6a1d1c3c194edbaceafc64962db107027319c17ad77593c",
+   "published_reproduced": null
   },
   {
    "abbr": "MO",
-   "run_id": "26c345f1b73b",
+   "run_id": "f217d7468ef7",
    "median_5000": 101829,
    "compared": false,
    "flagged": false,
    "relative_difference": null,
    "z": null,
-   "full_run_sha256": "8e30b6431808253e28b7665d641fbbb695a47ec155b3d0b52c14b8ffd5244a70"
+   "full_run_sha256": "427098b246865db259b1f2975d7e3b19f2bf7fcf0c1df5a1dd1fc4e49d068b08",
+   "published_reproduced": null
   },
   {
    "abbr": "MS",
-   "run_id": "a4154e98f1e0",
+   "run_id": "0839b3fdb448",
    "median_5000": 45685,
    "compared": false,
    "flagged": false,
    "relative_difference": null,
    "z": null,
-   "full_run_sha256": "cc24a7c86666744ef5ccd4aa897332a51c1f02d3a54b23b906eb278795158fa9"
+   "full_run_sha256": "9d5ee5f451ed704adab22213e786597bcfc9c23837249ff5fd668eb28191408a",
+   "published_reproduced": null
   },
   {
    "abbr": "MT",
-   "run_id": "e32c9b180887",
+   "run_id": "1112d09c1abc",
    "median_5000": 28863,
    "compared": false,
    "flagged": false,
    "relative_difference": null,
    "z": null,
-   "full_run_sha256": "db1cff8252e0c8d3ddb8540e4fd566b8de3d10dea8b99a7f62270d31e663dd81"
+   "full_run_sha256": "085777024d9b4771cc8c98cae213cc4c7fae2dcfc877686f00c25da0043dac47",
+   "published_reproduced": null
   },
   {
    "abbr": "NC",
-   "run_id": "af492889ec85",
+   "run_id": "828991ad1017",
    "median_5000": 518453,
    "compared": false,
    "flagged": false,
    "relative_difference": null,
    "z": null,
-   "full_run_sha256": "4fbb62a7d573a97c4409c24f5fcc875bbb029701b8212a1689b4cf28513e7686"
+   "full_run_sha256": "4d3781148dc174790493ec248841b3eed21a1a5072dc4efa1c6ab397dd880b17",
+   "published_reproduced": null
   },
   {
    "abbr": "ND",
-   "run_id": "d2debbec3e5b",
+   "run_id": "1ec5c101ad15",
    "median_5000": 13925,
    "compared": false,
    "flagged": false,
    "relative_difference": null,
    "z": null,
-   "full_run_sha256": "003091dd1407042c20d2bd860d5b9f015f584c38b5c903cc594638cbdcdd3e1d"
+   "full_run_sha256": "c2005036bda4b2b51c8993c37dfcbea2cb8903ed827ab9f80fa5ef92cad53a7c",
+   "published_reproduced": null
   },
   {
    "abbr": "NE",
-   "run_id": "2ca0959337af",
+   "run_id": "038c65456d85",
    "median_5000": 56043,
    "compared": false,
    "flagged": false,
    "relative_difference": null,
    "z": null,
-   "full_run_sha256": "b199260a4d81445345a1dbd815f726d445a1bc6bbde48a574945123b07fc52ed"
+   "full_run_sha256": "f09a7295f4d02e0e02dfb119ac42c38b6a05014c6725546f1f0349e59246d93a",
+   "published_reproduced": null
   },
   {
    "abbr": "NH",
-   "run_id": "2d97e2389f80",
-   "median_5000": 26678,
+   "run_id": "34b316278dd0",
+   "median_5000": 28052,
    "compared": false,
    "flagged": false,
    "relative_difference": null,
    "z": null,
-   "full_run_sha256": "085ba5e97c7313c2690775d060a32e313f960641e3fd8daa694437605a43b4a6"
+   "full_run_sha256": "6fd76bce9a960aee2ee6916e966200320c549bdcf68b3d4b670fd61c3cfc3eb2",
+   "published_reproduced": null
   },
   {
    "abbr": "NJ",
-   "run_id": "945224acff06",
+   "run_id": "3413851232df",
    "median_5000": 171165,
    "compared": false,
    "flagged": false,
    "relative_difference": null,
    "z": null,
-   "full_run_sha256": "8b379e7a47adaed6fbb5de3a75fe82557b141e751eb37c94ee9eebe1696f2c09"
+   "full_run_sha256": "59f025caa36f50eb3b7af98fdd62e76e8fc5e5ae37e9af1a51a449d2f2c55f23",
+   "published_reproduced": null
   },
   {
    "abbr": "NM",
-   "run_id": "6a64785fc7a0",
+   "run_id": "e96e46288349",
    "median_5000": 45435,
    "compared": false,
    "flagged": false,
    "relative_difference": null,
    "z": null,
-   "full_run_sha256": "e6a52e38a0877e7e5c7a359e0ebf8dac9fc47fe3774af6a2ae4efc8d379425fb"
+   "full_run_sha256": "5bf20e19f283505b3eca183c1ad0168eb85eb07b40fde94b56475c2c167fb58e",
+   "published_reproduced": null
   },
   {
    "abbr": "NV",
-   "run_id": "1fa4d7b6f724",
+   "run_id": "63e756357d8e",
    "median_5000": 100032,
    "compared": false,
    "flagged": false,
    "relative_difference": null,
    "z": null,
-   "full_run_sha256": "6c58095a3471bcc0bd40e8753de505f04ab1f69ebe62b540e090c5b4c2516872"
+   "full_run_sha256": "7051a38a94bc77e937485b842662afaf1e933e0fc8f32cb9221a73417da9d3b5",
+   "published_reproduced": null
   },
   {
    "abbr": "NY",
-   "run_id": "5d2d798e5c66",
+   "run_id": "65527fe53629",
    "median_5000": 247175,
    "compared": false,
    "flagged": false,
    "relative_difference": null,
    "z": null,
-   "full_run_sha256": "2735ddf2f0ee718813054b41e0711bfc793fe1a778959cd8a06fc258582f3316"
+   "full_run_sha256": "c25ceb6a30facbf91400f22760acda06c004210532173713118a7fd813968017",
+   "published_reproduced": null
   },
   {
    "abbr": "OH",
-   "run_id": "bf3b51e40898",
+   "run_id": "b1a4b5271583",
    "median_5000": 171020,
    "compared": false,
    "flagged": false,
    "relative_difference": null,
    "z": null,
-   "full_run_sha256": "28a8fc2903d8a9389d94699345db2d9ac1d96a9e1096d7efbeb8b7786f6c5782"
+   "full_run_sha256": "8b890d6b1612d16fdaa210f4ce2dc84f84d07dcc18b3bdc53a041e1bbab5058f",
+   "published_reproduced": null
   },
   {
    "abbr": "OK",
-   "run_id": "3fba4c596528",
+   "run_id": "d4f011cdeec5",
    "median_5000": 79978,
    "compared": false,
    "flagged": false,
    "relative_difference": null,
    "z": null,
-   "full_run_sha256": "38a531965de7430a5ccdaaf7f0d2accb716e027029f1f3dc9a8cf7fcb9b81389"
+   "full_run_sha256": "6196cf810d15d26686f68f76be6a96ea56e4571978beb665ec8fcf4c5bfe0794",
+   "published_reproduced": null
   },
   {
    "abbr": "OR",
-   "run_id": "20c56c909a66",
+   "run_id": "371af5c10463",
    "median_5000": 90862,
    "compared": false,
    "flagged": false,
    "relative_difference": null,
    "z": null,
-   "full_run_sha256": "871ea5029f1c681b7db8175e074e34b286d837458b2e1624d0e74fce62b9fab4"
+   "full_run_sha256": "dc2baec889c7ed33324c81b5ec91ea7ffc23b0d932e34485c369db2e5ba8fbc7",
+   "published_reproduced": null
   },
   {
    "abbr": "PA",
-   "run_id": "c5abf58fb399",
+   "run_id": "24a8465808ea",
    "median_5000": 138620,
    "compared": false,
    "flagged": false,
    "relative_difference": null,
    "z": null,
-   "full_run_sha256": "2887f35c0fad68f9d57260f12dadbadd5e3f96d74fa532fdd01d21d7c3f838ac"
+   "full_run_sha256": "1019bc31b68999b94e27108dfc24b22ab0ffda36ecf892de521ab87e0daa4cb5",
+   "published_reproduced": null
   },
   {
    "abbr": "RI",
-   "run_id": "8b33bfa952e9",
+   "run_id": "7ca5f9be3f3d",
    "median_5000": 8050,
    "compared": false,
    "flagged": false,
    "relative_difference": null,
    "z": null,
-   "full_run_sha256": "b4a522399fcba14ccff02618cff90b819199df38b3ebc0fe1369855c0d40f13f"
+   "full_run_sha256": "649e4f1849dc637568efa49148ab680f9d53d2df023449f26e95f864557998dc",
+   "published_reproduced": null
   },
   {
    "abbr": "SC",
-   "run_id": "465d85363b58",
+   "run_id": "2ff19810b560",
    "median_5000": 250201,
    "compared": false,
    "flagged": false,
    "relative_difference": null,
    "z": null,
-   "full_run_sha256": "dcc7f15cc4399b67367083858d81c1ee4ad76f7cdddcd7bc9dae21cef47dc982"
+   "full_run_sha256": "e443937a89aa22237052afabf2cf9e651bc8941f2fc132add70dff7a1f77cece",
+   "published_reproduced": null
   },
   {
    "abbr": "SD",
-   "run_id": "92991b70da72",
+   "run_id": "7099c5631ca1",
    "median_5000": 35833,
    "compared": false,
    "flagged": false,
    "relative_difference": null,
    "z": null,
-   "full_run_sha256": "a7b5d36b3ef497f7c63c1d8025785a71e88f3abd221899a1a2b350e07b08e144"
+   "full_run_sha256": "f0d9b0bf8132a8a9e0f5219bf5376a7af8a37b5a469feaee4c2a1280c720c943",
+   "published_reproduced": null
   },
   {
    "abbr": "TN",
-   "run_id": "6cf975e92feb",
+   "run_id": "7988cf5a9fb7",
    "median_5000": 253720,
    "compared": false,
    "flagged": false,
    "relative_difference": null,
    "z": null,
-   "full_run_sha256": "722b52b25b7da8cd52349e77ecfb9d7b3b1df90a2aac5c2bbd34e00e2c370d65"
+   "full_run_sha256": "8e60b6e22a4211d2c2550b94d089686a64b6badecc6b3ce38f5e0cc401aa428e",
+   "published_reproduced": null
   },
   {
    "abbr": "TX",
-   "run_id": "35133897f5bb",
+   "run_id": "198f5faa7055",
    "median_5000": 1229938,
    "compared": false,
    "flagged": false,
    "relative_difference": null,
    "z": null,
-   "full_run_sha256": "3f60e864edd5da2997b43ba5edd2abd71a40b4465dc8c65863403a254b571c54"
+   "full_run_sha256": "28a3740cae05c1ae9d93203d7c447aa998beb3bc60652a2e2d7f0814ecf2fcd8",
+   "published_reproduced": null
   },
   {
    "abbr": "UT",
-   "run_id": "9a104524a080",
+   "run_id": "8f0906c11346",
    "median_5000": 141748,
    "compared": false,
    "flagged": false,
    "relative_difference": null,
    "z": null,
-   "full_run_sha256": "954b6263960b964c52e7df60ec102e2edc42eac57c3b37602b9a712272208763"
+   "full_run_sha256": "1503a2d77c61d0784fb27f34d9f2882ee90a99f142ac6e97aee557e0c04a97c7",
+   "published_reproduced": null
   },
   {
    "abbr": "VA",
-   "run_id": "70e10f06679c",
+   "run_id": "aa6bd60da5ee",
    "median_5000": 202160,
    "compared": false,
    "flagged": false,
    "relative_difference": null,
    "z": null,
-   "full_run_sha256": "08a2eca308b587a2a6917a14ba58ff36dfb075054f25dd7e5333d867a313c87e"
+   "full_run_sha256": "c36a03674746e71301f1400073b3e641d88b44f810ad41e8ed24cc6eee1bdf55",
+   "published_reproduced": null
   },
   {
    "abbr": "VT",
-   "run_id": "78d2de5a0eba",
+   "run_id": "5b96cfdbc658",
    "median_5000": 14322,
    "compared": false,
    "flagged": false,
    "relative_difference": null,
    "z": null,
-   "full_run_sha256": "228c2b80418a944123dd5fc24dbb4a699e1e03ce983b1294977906101e259863"
+   "full_run_sha256": "469944775f20743c7140f684b06484b78d11c913f3bb73069aa14d66200b4050",
+   "published_reproduced": null
   },
   {
    "abbr": "WA",
-   "run_id": "4982c891773d",
+   "run_id": "b468d3c71a27",
    "median_5000": 205251,
    "compared": false,
    "flagged": false,
    "relative_difference": null,
    "z": null,
-   "full_run_sha256": "0c54f686e02fe7079b04abb99b00303394e9f93a8db67551d016e383ffabb0e7"
+   "full_run_sha256": "ecc5a12b0ee06342792b1e76820c46241a5e2da2a1d29822d76f34d526d0c40e",
+   "published_reproduced": null
   },
   {
    "abbr": "WI",
-   "run_id": "2a4e2572405f",
+   "run_id": "176c008b1ffc",
    "median_5000": 139129,
    "compared": false,
    "flagged": false,
    "relative_difference": null,
    "z": null,
-   "full_run_sha256": "1a004b1bd106c94936ef1f9da5757cec7895bd6cdc4cc81e02e74626dcc82363"
+   "full_run_sha256": "ea06f39c255a324af2a77a56464f3a21b7177db9d6ab1b2404bd43c4023dd40a",
+   "published_reproduced": null
   },
   {
    "abbr": "WV",
-   "run_id": "f99c4a3573b5",
+   "run_id": "4f776cc69482",
    "median_5000": 22790,
    "compared": false,
    "flagged": false,
    "relative_difference": null,
    "z": null,
-   "full_run_sha256": "4037c9879e17fb186f1dc0087d55a5b998f05be3b124c7deb365c22bab090b0e"
+   "full_run_sha256": "19644cb2b2e8118daa9648002727eaf95bf06bffdb80e90e959305e7f513c629",
+   "published_reproduced": null
   },
   {
    "abbr": "WY",
-   "run_id": "8a45443c7c89",
+   "run_id": "1150c28e898a",
    "median_5000": 12074,
    "compared": false,
    "flagged": false,
    "relative_difference": null,
    "z": null,
-   "full_run_sha256": "b10de8372ba5812b3e266e0d880f1c599da463766c925b931f9c8a526d444da8"
+   "full_run_sha256": "13dd269a283c91be5d3034471aad15fed714a0ead42e7e20ba67baa32da03dff",
+   "published_reproduced": null
   }
  ]
 }

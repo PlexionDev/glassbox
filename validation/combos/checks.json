@@ -3,61 +3,61 @@
  "built_with": "node app/scripts/combo-runs.ts --data-dir data/processed && node app/scripts/build-combos.ts (make bill-combos)",
  "runs": {
   "current": {
-   "run_id": "819a7daaef01",
+   "run_id": "0c9d4fae515a",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical",
-   "sha256": "bf8efb4aacdc62b8c2d2a92e0b9c85527596eb868b7ed727a38917a6572236d2",
+   "sha256": "25aac77775b5fa41aa94166ba17890f4db653e8869924ef4c548c1029ab62e10",
    "lever_official_run": "official_current"
   },
   "hb2186": {
-   "run_id": "805ced4a2ec1",
+   "run_id": "427bb443d4de",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types",
-   "sha256": "891d0ef72b7140eaf00e739b439b7ae9a9016e7ea3e944f0757c02d0825479cf",
+   "sha256": "f13d924d9b7500db7079660fce7d04a79a483d8453c27bc91d8c5ae531faeb71",
    "lever_official_run": "official_hb2186"
   },
   "sb1346": {
-   "run_id": "81bedad6ceb5",
+   "run_id": "cecca15c718d",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types",
-   "sha256": "c740a2f244299198efaaeb7ed048ba4420f6ef6370be0b942dca821904b34c18",
+   "sha256": "afba58730035fca69cdb1f8eff48ae09deb0b9163e7a83744bacc7a134eef631",
    "lever_official_run": "official_sb1346"
   },
   "hb2185": {
-   "run_id": "14c095a568ae",
+   "run_id": "8766ba205297",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market",
-   "sha256": "9fb80780951c99aca73bf0cd489d31bae6916c777baec6c7efbfd66788675b18",
+   "sha256": "f2ac6c10136d93994fea7b75f26a82dc745f983c43afa04ca5094cd5b3305900",
    "lever_official_run": "official_hb2185"
   }
  },
  "flag_off_identical": {
   "current": {
    "identical": true,
-   "run_id": "819a7daaef01",
-   "official_run_id": "819a7daaef01",
-   "sha256": "bf8efb4aacdc62b8c2d2a92e0b9c85527596eb868b7ed727a38917a6572236d2",
-   "lever_grid_sha256": "bf8efb4aacdc62b8c2d2a92e0b9c85527596eb868b7ed727a38917a6572236d2",
+   "run_id": "0c9d4fae515a",
+   "official_run_id": "0c9d4fae515a",
+   "sha256": "25aac77775b5fa41aa94166ba17890f4db653e8869924ef4c548c1029ab62e10",
+   "lever_grid_sha256": "25aac77775b5fa41aa94166ba17890f4db653e8869924ef4c548c1029ab62e10",
    "equals_lever_grid_file": true
   },
   "hb2186": {
    "identical": true,
-   "run_id": "805ced4a2ec1",
-   "official_run_id": "805ced4a2ec1",
-   "sha256": "891d0ef72b7140eaf00e739b439b7ae9a9016e7ea3e944f0757c02d0825479cf",
-   "lever_grid_sha256": "891d0ef72b7140eaf00e739b439b7ae9a9016e7ea3e944f0757c02d0825479cf",
+   "run_id": "427bb443d4de",
+   "official_run_id": "427bb443d4de",
+   "sha256": "f13d924d9b7500db7079660fce7d04a79a483d8453c27bc91d8c5ae531faeb71",
+   "lever_grid_sha256": "f13d924d9b7500db7079660fce7d04a79a483d8453c27bc91d8c5ae531faeb71",
    "equals_lever_grid_file": true
   },
   "sb1346": {
    "identical": true,
-   "run_id": "81bedad6ceb5",
-   "official_run_id": "81bedad6ceb5",
-   "sha256": "c740a2f244299198efaaeb7ed048ba4420f6ef6370be0b942dca821904b34c18",
-   "lever_grid_sha256": "c740a2f244299198efaaeb7ed048ba4420f6ef6370be0b942dca821904b34c18",
+   "run_id": "cecca15c718d",
+   "official_run_id": "cecca15c718d",
+   "sha256": "afba58730035fca69cdb1f8eff48ae09deb0b9163e7a83744bacc7a134eef631",
+   "lever_grid_sha256": "afba58730035fca69cdb1f8eff48ae09deb0b9163e7a83744bacc7a134eef631",
    "equals_lever_grid_file": true
   },
   "hb2185": {
    "identical": true,
-   "run_id": "14c095a568ae",
-   "official_run_id": "14c095a568ae",
-   "sha256": "9fb80780951c99aca73bf0cd489d31bae6916c777baec6c7efbfd66788675b18",
-   "lever_grid_sha256": "9fb80780951c99aca73bf0cd489d31bae6916c777baec6c7efbfd66788675b18",
+   "run_id": "8766ba205297",
+   "official_run_id": "8766ba205297",
+   "sha256": "f2ac6c10136d93994fea7b75f26a82dc745f983c43afa04ca5094cd5b3305900",
+   "lever_grid_sha256": "f2ac6c10136d93994fea7b75f26a82dc745f983c43afa04ca5094cd5b3305900",
    "equals_lever_grid_file": true
   }
  },
@@ -69,157 +69,157 @@
  "single_bill_combinations": {
   "hb2186|typical": {
    "combined": {
-    "p10": 4583,
-    "p50": 8248,
-    "p90": 14160
+    "p10": 4563,
+    "p50": 8232,
+    "p90": 14143
    },
    "published": {
-    "p10": 4583,
-    "p50": 8248,
-    "p90": 14160
+    "p10": 4563,
+    "p50": 8232,
+    "p90": 14143
    },
    "interaction_max_abs": 0
   },
   "hb2186|expansion": {
    "combined": {
-    "p10": 4583,
-    "p50": 8248,
-    "p90": 14160
+    "p10": 4563,
+    "p50": 8232,
+    "p90": 14143
    },
    "published": {
-    "p10": 4583,
-    "p50": 8248,
-    "p90": 14160
+    "p10": 4563,
+    "p50": 8232,
+    "p90": 14143
    },
    "interaction_max_abs": 0
   },
   "hb2186|downturn": {
    "combined": {
-    "p10": 3455,
-    "p50": 6459,
-    "p90": 11442
+    "p10": 3441,
+    "p50": 6440,
+    "p90": 11411
    },
    "published": {
-    "p10": 3455,
-    "p50": 6459,
-    "p90": 11442
+    "p10": 3441,
+    "p50": 6440,
+    "p90": 11411
    },
    "interaction_max_abs": 0
   },
   "sb1346|typical": {
    "combined": {
-    "p10": 4444,
-    "p50": 8013,
-    "p90": 13751
+    "p10": 4428,
+    "p50": 7993,
+    "p90": 13725
    },
    "published": {
-    "p10": 4444,
-    "p50": 8013,
-    "p90": 13751
+    "p10": 4428,
+    "p50": 7993,
+    "p90": 13725
    },
    "interaction_max_abs": 0
   },
   "sb1346|expansion": {
    "combined": {
-    "p10": 4444,
-    "p50": 8013,
-    "p90": 13751
+    "p10": 4428,
+    "p50": 7993,
+    "p90": 13725
    },
    "published": {
-    "p10": 4444,
-    "p50": 8013,
-    "p90": 13751
+    "p10": 4428,
+    "p50": 7993,
+    "p90": 13725
    },
    "interaction_max_abs": 0
   },
   "sb1346|downturn": {
    "combined": {
-    "p10": 3351,
-    "p50": 6270,
-    "p90": 11104
+    "p10": 3344,
+    "p50": 6254,
+    "p90": 11075
    },
    "published": {
-    "p10": 3351,
-    "p50": 6270,
-    "p90": 11104
+    "p10": 3344,
+    "p50": 6254,
+    "p90": 11075
    },
    "interaction_max_abs": 0
   },
   "hb2185|typical": {
    "combined": {
-    "p10": 2698,
-    "p50": 4758,
-    "p90": 7694
+    "p10": 2770,
+    "p50": 4904,
+    "p90": 7902
    },
    "published": {
-    "p10": 2698,
-    "p50": 4758,
-    "p90": 7694
+    "p10": 2770,
+    "p50": 4904,
+    "p90": 7902
    },
    "interaction_max_abs": 0
   },
   "hb2185|expansion": {
    "combined": {
-    "p10": 2698,
-    "p50": 4758,
-    "p90": 7694
+    "p10": 2770,
+    "p50": 4904,
+    "p90": 7902
    },
    "published": {
-    "p10": 2698,
-    "p50": 4758,
-    "p90": 7694
+    "p10": 2770,
+    "p50": 4904,
+    "p90": 7902
    },
    "interaction_max_abs": 0
   },
   "hb2185|downturn": {
    "combined": {
-    "p10": 1165,
-    "p50": 2733,
-    "p90": 5026
+    "p10": 1240,
+    "p50": 2826,
+    "p90": 5140
    },
    "published": {
-    "p10": 1165,
-    "p50": 2733,
-    "p90": 5026
+    "p10": 1240,
+    "p50": 2826,
+    "p90": 5140
    },
    "interaction_max_abs": 0
   },
   "hb2155|typical": {
    "combined": {
-    "p10": 802,
-    "p50": 2272,
-    "p90": 6000
+    "p10": 471,
+    "p50": 1532,
+    "p90": 5912
    },
    "published": {
-    "p10": 802,
-    "p50": 2272,
-    "p90": 6000
+    "p10": 471,
+    "p50": 1532,
+    "p90": 5912
    },
    "interaction_max_abs": 0
   },
   "hb2155|expansion": {
    "combined": {
-    "p10": 1046,
-    "p50": 3014,
-    "p90": 7986
+    "p10": 621,
+    "p50": 2015,
+    "p90": 7677
    },
    "published": {
-    "p10": 1046,
-    "p50": 3014,
-    "p90": 7986
+    "p10": 621,
+    "p50": 2015,
+    "p90": 7677
    },
    "interaction_max_abs": 0
   },
   "hb2155|downturn": {
    "combined": {
-    "p10": 457,
-    "p50": 1320,
-    "p90": 3577
+    "p10": 272,
+    "p50": 888,
+    "p90": 3398
    },
    "published": {
-    "p10": 457,
-    "p50": 1320,
-    "p90": 3577
+    "p10": 272,
+    "p50": 888,
+    "p90": 3398
    },
    "interaction_max_abs": 0
   }
@@ -232,21 +232,21 @@
  "null_recovery_max_relative_difference": {
   "typical": {
    "hb2186_adu_alone": 0,
-   "sb1346_adu_alone": 4.470813546687607e-16,
-   "hb2185_middle_alone": 1.1164699209152023e-15
+   "sb1346_adu_alone": 4.449416561745125e-16,
+   "hb2185_middle_alone": 1.1144085288474669e-15
   },
   "expansion": {
    "hb2186_adu_alone": 0,
-   "sb1346_adu_alone": 4.470813546687607e-16,
-   "hb2185_middle_alone": 1.1164699209152023e-15
+   "sb1346_adu_alone": 4.449416561745125e-16,
+   "hb2185_middle_alone": 1.1144085288474669e-15
   },
   "downturn": {
    "hb2186_adu_alone": 0,
-   "sb1346_adu_alone": 4.711388511188472e-16,
-   "hb2185_middle_alone": 1.1237207365683171e-15
+   "sb1346_adu_alone": 4.825002246786676e-16,
+   "hb2185_middle_alone": 1.2229298109044109e-15
   }
  },
- "results_sha256": "326481d133ae8cd07089e68b25934c66c5cdfaa9dba045b1997f41afa40b9683",
+ "results_sha256": "a534c04b0e64041d65c2af5cd29c2ffe32ad85dd1b3bd57bc74976c76a0c2e54",
  "combinations": [
   {
    "id": "hb2186+sb1346",
@@ -260,32 +260,32 @@
    },
    "typical": {
     "combined": {
-     "p10": 4583,
-     "p50": 8248,
-     "p90": 14160
+     "p10": 4563,
+     "p50": 8232,
+     "p90": 14143
     },
     "interaction": {
-     "p10": -13751,
-     "p50": -8013,
-     "p90": -4444
+     "p10": -13725,
+     "p50": -7993,
+     "p90": -4428
     },
     "alone": {
      "hb2186": {
-      "p10": 4583,
-      "p50": 8248,
-      "p90": 14160
+      "p10": 4563,
+      "p50": 8232,
+      "p90": 14143
      },
      "sb1346": {
-      "p10": 4444,
-      "p50": 8013,
-      "p90": 13751
+      "p10": 4428,
+      "p50": 7993,
+      "p90": 13725
      }
     },
     "levers": {
      "adu": {
-      "p10": 4583,
-      "p50": 8248,
-      "p90": 14160
+      "p10": 4563,
+      "p50": 8232,
+      "p90": 14143
      }
     },
     "clock": {
@@ -296,32 +296,32 @@
    },
    "expansion": {
     "combined": {
-     "p10": 4583,
-     "p50": 8248,
-     "p90": 14160
+     "p10": 4563,
+     "p50": 8232,
+     "p90": 14143
     },
     "interaction": {
-     "p10": -13751,
-     "p50": -8013,
-     "p90": -4444
+     "p10": -13725,
+     "p50": -7993,
+     "p90": -4428
     },
     "alone": {
      "hb2186": {
-      "p10": 4583,
-      "p50": 8248,
-      "p90": 14160
+      "p10": 4563,
+      "p50": 8232,
+      "p90": 14143
      },
      "sb1346": {
-      "p10": 4444,
-      "p50": 8013,
-      "p90": 13751
+      "p10": 4428,
+      "p50": 7993,
+      "p90": 13725
      }
     },
     "levers": {
      "adu": {
-      "p10": 4583,
-      "p50": 8248,
-      "p90": 14160
+      "p10": 4563,
+      "p50": 8232,
+      "p90": 14143
      }
     },
     "clock": {
@@ -332,32 +332,32 @@
    },
    "downturn": {
     "combined": {
-     "p10": 3455,
-     "p50": 6459,
-     "p90": 11442
+     "p10": 3441,
+     "p50": 6440,
+     "p90": 11411
     },
     "interaction": {
-     "p10": -11104,
-     "p50": -6270,
-     "p90": -3351
+     "p10": -11075,
+     "p50": -6254,
+     "p90": -3344
     },
     "alone": {
      "hb2186": {
-      "p10": 3455,
-      "p50": 6459,
-      "p90": 11442
+      "p10": 3441,
+      "p50": 6440,
+      "p90": 11411
      },
      "sb1346": {
-      "p10": 3351,
-      "p50": 6270,
-      "p90": 11104
+      "p10": 3344,
+      "p50": 6254,
+      "p90": 11075
      }
     },
     "levers": {
      "adu": {
-      "p10": 3455,
-      "p50": 6459,
-      "p90": 11442
+      "p10": 3441,
+      "p50": 6440,
+      "p90": 11411
      }
     },
     "clock": {
@@ -388,87 +388,87 @@
     "combined_not_above_sum_max": 0,
     "county_draws_combined_below_sum": 334998,
     "county_draws": 335000,
-    "interaction_identity_max_abs": 2.546585164964199e-11,
+    "interaction_identity_max_abs": 3.637978807091713e-11,
     "ledger": true,
     "overlap_lots_state_median": 1607952.9490136977
    },
    "typical": {
     "combined": {
-     "p10": 8495,
-     "p50": 13357,
-     "p90": 19999
+     "p10": 8648,
+     "p50": 13484,
+     "p90": 20159
     },
     "interaction": {
-     "p10": -27,
+     "p10": -28,
      "p50": -13,
      "p90": -6
     },
     "alone": {
      "hb2186": {
-      "p10": 4583,
-      "p50": 8248,
-      "p90": 14160
+      "p10": 4563,
+      "p50": 8232,
+      "p90": 14143
      },
      "hb2185": {
-      "p10": 2698,
-      "p50": 4758,
-      "p90": 7694
+      "p10": 2770,
+      "p50": 4904,
+      "p90": 7902
      }
     },
     "levers": {
      "adu": {
-      "p10": 4581,
-      "p50": 8244,
-      "p90": 14151
+      "p10": 4561,
+      "p50": 8229,
+      "p90": 14136
      },
      "missing_middle": {
-      "p10": 2696,
-      "p50": 4747,
-      "p90": 7674
+      "p10": 2762,
+      "p50": 4892,
+      "p90": 7886
      }
     }
    },
    "expansion": {
     "combined": {
-     "p10": 8495,
-     "p50": 13357,
-     "p90": 19999
+     "p10": 8648,
+     "p50": 13484,
+     "p90": 20159
     },
     "interaction": {
-     "p10": -27,
+     "p10": -28,
      "p50": -13,
      "p90": -6
     },
     "alone": {
      "hb2186": {
-      "p10": 4583,
-      "p50": 8248,
-      "p90": 14160
+      "p10": 4563,
+      "p50": 8232,
+      "p90": 14143
      },
      "hb2185": {
-      "p10": 2698,
-      "p50": 4758,
-      "p90": 7694
+      "p10": 2770,
+      "p50": 4904,
+      "p90": 7902
      }
     },
     "levers": {
      "adu": {
-      "p10": 4581,
-      "p50": 8244,
-      "p90": 14151
+      "p10": 4561,
+      "p50": 8229,
+      "p90": 14136
      },
      "missing_middle": {
-      "p10": 2696,
-      "p50": 4747,
-      "p90": 7674
+      "p10": 2762,
+      "p50": 4892,
+      "p90": 7886
      }
     }
    },
    "downturn": {
     "combined": {
-     "p10": 5312,
-     "p50": 9484,
-     "p90": 15257
+     "p10": 5379,
+     "p50": 9577,
+     "p90": 15317
     },
     "interaction": {
      "p10": -15,
@@ -477,26 +477,26 @@
     },
     "alone": {
      "hb2186": {
-      "p10": 3455,
-      "p50": 6459,
-      "p90": 11442
+      "p10": 3441,
+      "p50": 6440,
+      "p90": 11411
      },
      "hb2185": {
-      "p10": 1165,
-      "p50": 2733,
-      "p90": 5026
+      "p10": 1240,
+      "p50": 2826,
+      "p90": 5140
      }
     },
     "levers": {
      "adu": {
-      "p10": 3454,
-      "p50": 6457,
-      "p90": 11437
+      "p10": 3439,
+      "p50": 6438,
+      "p90": 11407
      },
      "missing_middle": {
-      "p10": 1164,
-      "p50": 2728,
-      "p90": 5015
+      "p10": 1239,
+      "p50": 2822,
+      "p90": 5131
      }
     }
    },
@@ -504,13 +504,13 @@
     "combined_not_above_sum_max": 0,
     "county_draws_combined_below_sum": 334998,
     "county_draws": 335000,
-    "interaction_identity_max_abs": 2.546585164964199e-11,
+    "interaction_identity_max_abs": 3.637978807091713e-11,
     "ledger": true,
     "overlap_lots_state_median": 1607952.9490136977
    },
    "checks_downturn": {
     "combined_not_above_sum_max": 0,
-    "county_draws_combined_below_sum": 334953,
+    "county_draws_combined_below_sum": 334955,
     "county_draws": 335000,
     "interaction_identity_max_abs": 2.546585164964199e-11,
     "ledger": true,
@@ -530,9 +530,9 @@
    },
    "typical": {
     "combined": {
-     "p10": 8357,
-     "p50": 13104,
-     "p90": 19610
+     "p10": 8499,
+     "p50": 13212,
+     "p90": 19778
     },
     "interaction": {
      "p10": -27,
@@ -541,26 +541,26 @@
     },
     "alone": {
      "sb1346": {
-      "p10": 4444,
-      "p50": 8013,
-      "p90": 13751
+      "p10": 4428,
+      "p50": 7993,
+      "p90": 13725
      },
      "hb2185": {
-      "p10": 2698,
-      "p50": 4758,
-      "p90": 7694
+      "p10": 2770,
+      "p50": 4904,
+      "p90": 7902
      }
     },
     "levers": {
      "adu": {
-      "p10": 4442,
-      "p50": 8009,
-      "p90": 13746
+      "p10": 4426,
+      "p50": 7989,
+      "p90": 13720
      },
      "missing_middle": {
-      "p10": 2696,
-      "p50": 4747,
-      "p90": 7676
+      "p10": 2763,
+      "p50": 4892,
+      "p90": 7886
      }
     },
     "clock": {
@@ -571,9 +571,9 @@
    },
    "expansion": {
     "combined": {
-     "p10": 8357,
-     "p50": 13104,
-     "p90": 19610
+     "p10": 8499,
+     "p50": 13212,
+     "p90": 19778
     },
     "interaction": {
      "p10": -27,
@@ -582,26 +582,26 @@
     },
     "alone": {
      "sb1346": {
-      "p10": 4444,
-      "p50": 8013,
-      "p90": 13751
+      "p10": 4428,
+      "p50": 7993,
+      "p90": 13725
      },
      "hb2185": {
-      "p10": 2698,
-      "p50": 4758,
-      "p90": 7694
+      "p10": 2770,
+      "p50": 4904,
+      "p90": 7902
      }
     },
     "levers": {
      "adu": {
-      "p10": 4442,
-      "p50": 8009,
-      "p90": 13746
+      "p10": 4426,
+      "p50": 7989,
+      "p90": 13720
      },
      "missing_middle": {
-      "p10": 2696,
-      "p50": 4747,
-      "p90": 7676
+      "p10": 2763,
+      "p50": 4892,
+      "p90": 7886
      }
     },
     "clock": {
@@ -612,37 +612,37 @@
    },
    "downturn": {
     "combined": {
-     "p10": 5212,
-     "p50": 9309,
-     "p90": 14933
+     "p10": 5293,
+     "p50": 9394,
+     "p90": 15003
     },
     "interaction": {
-     "p10": -14,
+     "p10": -15,
      "p50": -6,
      "p90": -2
     },
     "alone": {
      "sb1346": {
-      "p10": 3351,
-      "p50": 6270,
-      "p90": 11104
+      "p10": 3344,
+      "p50": 6254,
+      "p90": 11075
      },
      "hb2185": {
-      "p10": 1165,
-      "p50": 2733,
-      "p90": 5026
+      "p10": 1240,
+      "p50": 2826,
+      "p90": 5140
      }
     },
     "levers": {
      "adu": {
-      "p10": 3350,
-      "p50": 6268,
-      "p90": 11100
+      "p10": 3344,
+      "p50": 6252,
+      "p90": 11070
      },
      "missing_middle": {
-      "p10": 1164,
-      "p50": 2728,
-      "p90": 5015
+      "p10": 1239,
+      "p50": 2822,
+      "p90": 5131
      }
     },
     "clock": {
@@ -660,10 +660,10 @@
     "overlap_lots_state_median": 1543922.4870967078
    },
    "checks_downturn": {
-    "combined_not_above_sum_max": 2.2737367544323206e-13,
-    "county_draws_combined_below_sum": 329953,
+    "combined_not_above_sum_max": 1.7053025658242404e-13,
+    "county_draws_combined_below_sum": 329955,
     "county_draws": 335000,
-    "interaction_identity_max_abs": 2.1827872842550278e-11,
+    "interaction_identity_max_abs": 2.546585164964199e-11,
     "ledger": true,
     "overlap_lots_state_median": 1543922.4870967078
    }
@@ -675,48 +675,48 @@
     "combined_not_above_sum_max": 0,
     "county_draws_combined_below_sum": 335000,
     "county_draws": 335000,
-    "interaction_identity_max_abs": 5.820766091346741e-11,
+    "interaction_identity_max_abs": 4.3655745685100555e-11,
     "ledger": true,
     "overlap_lots_state_median": 1607952.9490136977
    },
    "typical": {
     "combined": {
-     "p10": 8495,
-     "p50": 13357,
-     "p90": 19999
+     "p10": 8648,
+     "p50": 13484,
+     "p90": 20159
     },
     "interaction": {
-     "p10": -13771,
-     "p50": -8026,
-     "p90": -4452
+     "p10": -13751,
+     "p50": -8005,
+     "p90": -4434
     },
     "alone": {
      "hb2186": {
-      "p10": 4583,
-      "p50": 8248,
-      "p90": 14160
+      "p10": 4563,
+      "p50": 8232,
+      "p90": 14143
      },
      "sb1346": {
-      "p10": 4444,
-      "p50": 8013,
-      "p90": 13751
+      "p10": 4428,
+      "p50": 7993,
+      "p90": 13725
      },
      "hb2185": {
-      "p10": 2698,
-      "p50": 4758,
-      "p90": 7694
+      "p10": 2770,
+      "p50": 4904,
+      "p90": 7902
      }
     },
     "levers": {
      "adu": {
-      "p10": 4581,
-      "p50": 8244,
-      "p90": 14151
+      "p10": 4561,
+      "p50": 8229,
+      "p90": 14136
      },
      "missing_middle": {
-      "p10": 2696,
-      "p50": 4747,
-      "p90": 7674
+      "p10": 2762,
+      "p50": 4892,
+      "p90": 7886
      }
     },
     "clock": {
@@ -727,42 +727,42 @@
    },
    "expansion": {
     "combined": {
-     "p10": 8495,
-     "p50": 13357,
-     "p90": 19999
+     "p10": 8648,
+     "p50": 13484,
+     "p90": 20159
     },
     "interaction": {
-     "p10": -13771,
-     "p50": -8026,
-     "p90": -4452
+     "p10": -13751,
+     "p50": -8005,
+     "p90": -4434
     },
     "alone": {
      "hb2186": {
-      "p10": 4583,
-      "p50": 8248,
-      "p90": 14160
+      "p10": 4563,
+      "p50": 8232,
+      "p90": 14143
      },
      "sb1346": {
-      "p10": 4444,
-      "p50": 8013,
-      "p90": 13751
+      "p10": 4428,
+      "p50": 7993,
+      "p90": 13725
      },
      "hb2185": {
-      "p10": 2698,
-      "p50": 4758,
-      "p90": 7694
+      "p10": 2770,
+      "p50": 4904,
+      "p90": 7902
      }
     },
     "levers": {
      "adu": {
-      "p10": 4581,
-      "p50": 8244,
-      "p90": 14151
+      "p10": 4561,
+      "p50": 8229,
+      "p90": 14136
      },
      "missing_middle": {
-      "p10": 2696,
-      "p50": 4747,
-      "p90": 7674
+      "p10": 2762,
+      "p50": 4892,
+      "p90": 7886
      }
     },
     "clock": {
@@ -773,42 +773,42 @@
    },
    "downturn": {
     "combined": {
-     "p10": 5312,
-     "p50": 9484,
-     "p90": 15257
+     "p10": 5379,
+     "p50": 9577,
+     "p90": 15317
     },
     "interaction": {
-     "p10": -11122,
-     "p50": -6275,
-     "p90": -3357
+     "p10": -11093,
+     "p50": -6260,
+     "p90": -3347
     },
     "alone": {
      "hb2186": {
-      "p10": 3455,
-      "p50": 6459,
-      "p90": 11442
+      "p10": 3441,
+      "p50": 6440,
+      "p90": 11411
      },
      "sb1346": {
-      "p10": 3351,
-      "p50": 6270,
-      "p90": 11104
+      "p10": 3344,
+      "p50": 6254,
+      "p90": 11075
      },
      "hb2185": {
-      "p10": 1165,
-      "p50": 2733,
-      "p90": 5026
+      "p10": 1240,
+      "p50": 2826,
+      "p90": 5140
      }
     },
     "levers": {
      "adu": {
-      "p10": 3454,
-      "p50": 6457,
-      "p90": 11437
+      "p10": 3439,
+      "p50": 6438,
+      "p90": 11407
      },
      "missing_middle": {
-      "p10": 1164,
-      "p50": 2728,
-      "p90": 5015
+      "p10": 1239,
+      "p50": 2822,
+      "p90": 5131
      }
     },
     "clock": {
@@ -821,7 +821,7 @@
     "combined_not_above_sum_max": 0,
     "county_draws_combined_below_sum": 335000,
     "county_draws": 335000,
-    "interaction_identity_max_abs": 5.820766091346741e-11,
+    "interaction_identity_max_abs": 4.3655745685100555e-11,
     "ledger": true,
     "overlap_lots_state_median": 1607952.9490136977
    },
@@ -829,7 +829,7 @@
     "combined_not_above_sum_max": 0,
     "county_draws_combined_below_sum": 335000,
     "county_draws": 335000,
-    "interaction_identity_max_abs": 4.729372449219227e-11,
+    "interaction_identity_max_abs": 3.637978807091713e-11,
     "ledger": true,
     "overlap_lots_state_median": 1607952.9490136977
    }
@@ -838,17 +838,17 @@
    "id": "hb2186+hb2155",
    "shared_lots": false,
    "checks_typical": {
-    "combined_not_above_sum_max": 2.9103830456733704e-11,
+    "combined_not_above_sum_max": 5.820766091346741e-11,
     "county_draws_combined_below_sum": 0,
     "county_draws": 335000,
-    "interaction_identity_max_abs": 4.0745362639427185e-10,
+    "interaction_identity_max_abs": 1.7462298274040222e-10,
     "ledger": false
    },
    "typical": {
     "combined": {
-     "p10": 7008,
-     "p50": 11278,
-     "p90": 17899
+     "p10": 6341,
+     "p50": 10740,
+     "p90": 17530
     },
     "interaction": {
      "p10": 0,
@@ -857,34 +857,34 @@
     },
     "alone": {
      "hb2186": {
-      "p10": 4583,
-      "p50": 8248,
-      "p90": 14160
+      "p10": 4563,
+      "p50": 8232,
+      "p90": 14143
      },
      "hb2155": {
-      "p10": 802,
-      "p50": 2272,
-      "p90": 6000
+      "p10": 471,
+      "p50": 1532,
+      "p90": 5912
      }
     },
     "levers": {
      "adu": {
-      "p10": 4583,
-      "p50": 8248,
-      "p90": 14160
+      "p10": 4563,
+      "p50": 8232,
+      "p90": 14143
      },
      "parking": {
-      "p10": 802,
-      "p50": 2272,
-      "p90": 6000
+      "p10": 471,
+      "p50": 1532,
+      "p90": 5912
      }
     }
    },
    "expansion": {
     "combined": {
-     "p10": 7511,
-     "p50": 12169,
-     "p90": 19246
+     "p10": 6713,
+     "p50": 11377,
+     "p90": 18751
     },
     "interaction": {
      "p10": 0,
@@ -893,34 +893,34 @@
     },
     "alone": {
      "hb2186": {
-      "p10": 4583,
-      "p50": 8248,
-      "p90": 14160
+      "p10": 4563,
+      "p50": 8232,
+      "p90": 14143
      },
      "hb2155": {
-      "p10": 1046,
-      "p50": 3014,
-      "p90": 7986
+      "p10": 621,
+      "p50": 2015,
+      "p90": 7677
      }
     },
     "levers": {
      "adu": {
-      "p10": 4583,
-      "p50": 8248,
-      "p90": 14160
+      "p10": 4563,
+      "p50": 8232,
+      "p90": 14143
      },
      "parking": {
-      "p10": 1046,
-      "p50": 3014,
-      "p90": 7986
+      "p10": 621,
+      "p50": 2015,
+      "p90": 7677
      }
     }
    },
    "downturn": {
     "combined": {
-     "p10": 5029,
-     "p50": 8323,
-     "p90": 13481
+     "p10": 4596,
+     "p50": 7984,
+     "p90": 13176
     },
     "interaction": {
      "p10": 0,
@@ -929,41 +929,41 @@
     },
     "alone": {
      "hb2186": {
-      "p10": 3455,
-      "p50": 6459,
-      "p90": 11442
+      "p10": 3441,
+      "p50": 6440,
+      "p90": 11411
      },
      "hb2155": {
-      "p10": 457,
-      "p50": 1320,
-      "p90": 3577
+      "p10": 272,
+      "p50": 888,
+      "p90": 3398
      }
     },
     "levers": {
      "adu": {
-      "p10": 3455,
-      "p50": 6459,
-      "p90": 11442
+      "p10": 3441,
+      "p50": 6440,
+      "p90": 11411
      },
      "parking": {
-      "p10": 457,
-      "p50": 1320,
-      "p90": 3577
+      "p10": 272,
+      "p50": 888,
+      "p90": 3398
      }
     }
    },
    "checks_expansion": {
-    "combined_not_above_sum_max": 1.1641532182693481e-10,
+    "combined_not_above_sum_max": 5.820766091346741e-11,
     "county_draws_combined_below_sum": 0,
     "county_draws": 335000,
-    "interaction_identity_max_abs": 2.0372681319713593e-10,
+    "interaction_identity_max_abs": 1.1641532182693481e-10,
     "ledger": false
    },
    "checks_downturn": {
     "combined_not_above_sum_max": 3.637978807091713e-12,
     "county_draws_combined_below_sum": 0,
     "county_draws": 335000,
-    "interaction_identity_max_abs": 2.1827872842550278e-11,
+    "interaction_identity_max_abs": 4.729372449219227e-11,
     "ledger": false
    }
   },
@@ -974,14 +974,14 @@
     "combined_not_above_sum_max": 2.9103830456733704e-11,
     "county_draws_combined_below_sum": 0,
     "county_draws": 335000,
-    "interaction_identity_max_abs": 4.656612873077393e-10,
+    "interaction_identity_max_abs": 1.4551915228366852e-10,
     "ledger": false
    },
    "typical": {
     "combined": {
-     "p10": 6824,
-     "p50": 11034,
-     "p90": 17493
+     "p10": 6191,
+     "p50": 10482,
+     "p90": 17133
     },
     "interaction": {
      "p10": 0,
@@ -990,26 +990,26 @@
     },
     "alone": {
      "sb1346": {
-      "p10": 4444,
-      "p50": 8013,
-      "p90": 13751
+      "p10": 4428,
+      "p50": 7993,
+      "p90": 13725
      },
      "hb2155": {
-      "p10": 802,
-      "p50": 2272,
-      "p90": 6000
+      "p10": 471,
+      "p50": 1532,
+      "p90": 5912
      }
     },
     "levers": {
      "adu": {
-      "p10": 4444,
-      "p50": 8013,
-      "p90": 13751
+      "p10": 4428,
+      "p50": 7993,
+      "p90": 13725
      },
      "parking": {
-      "p10": 802,
-      "p50": 2272,
-      "p90": 6000
+      "p10": 471,
+      "p50": 1532,
+      "p90": 5912
      }
     },
     "clock": {
@@ -1020,9 +1020,9 @@
    },
    "expansion": {
     "combined": {
-     "p10": 7333,
-     "p50": 11908,
-     "p90": 18852
+     "p10": 6550,
+     "p50": 11127,
+     "p90": 18388
     },
     "interaction": {
      "p10": 0,
@@ -1031,26 +1031,26 @@
     },
     "alone": {
      "sb1346": {
-      "p10": 4444,
-      "p50": 8013,
-      "p90": 13751
+      "p10": 4428,
+      "p50": 7993,
+      "p90": 13725
      },
      "hb2155": {
-      "p10": 1046,
-      "p50": 3014,
-      "p90": 7986
+      "p10": 621,
+      "p50": 2015,
+      "p90": 7677
      }
     },
     "levers": {
      "adu": {
-      "p10": 4444,
-      "p50": 8013,
-      "p90": 13751
+      "p10": 4428,
+      "p50": 7993,
+      "p90": 13725
      },
      "parking": {
-      "p10": 1046,
-      "p50": 3014,
-      "p90": 7986
+      "p10": 621,
+      "p50": 2015,
+      "p90": 7677
      }
     },
     "clock": {
@@ -1061,9 +1061,9 @@
    },
    "downturn": {
     "combined": {
-     "p10": 4933,
-     "p50": 8097,
-     "p90": 13154
+     "p10": 4480,
+     "p50": 7778,
+     "p90": 12861
     },
     "interaction": {
      "p10": 0,
@@ -1072,26 +1072,26 @@
     },
     "alone": {
      "sb1346": {
-      "p10": 3351,
-      "p50": 6270,
-      "p90": 11104
+      "p10": 3344,
+      "p50": 6254,
+      "p90": 11075
      },
      "hb2155": {
-      "p10": 457,
-      "p50": 1320,
-      "p90": 3577
+      "p10": 272,
+      "p50": 888,
+      "p90": 3398
      }
     },
     "levers": {
      "adu": {
-      "p10": 3351,
-      "p50": 6270,
-      "p90": 11104
+      "p10": 3344,
+      "p50": 6254,
+      "p90": 11075
      },
      "parking": {
-      "p10": 457,
-      "p50": 1320,
-      "p90": 3577
+      "p10": 272,
+      "p50": 888,
+      "p90": 3398
      }
     },
     "clock": {
@@ -1104,14 +1104,14 @@
     "combined_not_above_sum_max": 2.9103830456733704e-11,
     "county_draws_combined_below_sum": 0,
     "county_draws": 335000,
-    "interaction_identity_max_abs": 2.0372681319713593e-10,
+    "interaction_identity_max_abs": 1.1641532182693481e-10,
     "ledger": false
    },
    "checks_downturn": {
-    "combined_not_above_sum_max": 3.637978807091713e-12,
+    "combined_not_above_sum_max": 1.8189894035458565e-12,
     "county_draws_combined_below_sum": 0,
     "county_draws": 335000,
-    "interaction_identity_max_abs": 2.1827872842550278e-11,
+    "interaction_identity_max_abs": 4.001776687800884e-11,
     "ledger": false
    }
   },
@@ -1119,50 +1119,50 @@
    "id": "hb2186+sb1346+hb2155",
    "shared_lots": false,
    "checks_typical": {
-    "combined_not_above_sum_max": 2.9103830456733704e-11,
+    "combined_not_above_sum_max": 5.820766091346741e-11,
     "county_draws_combined_below_sum": 330000,
     "county_draws": 335000,
-    "interaction_identity_max_abs": 4.656612873077393e-10,
+    "interaction_identity_max_abs": 1.7462298274040222e-10,
     "ledger": false
    },
    "typical": {
     "combined": {
-     "p10": 7008,
-     "p50": 11278,
-     "p90": 17899
+     "p10": 6341,
+     "p50": 10740,
+     "p90": 17530
     },
     "interaction": {
-     "p10": -13751,
-     "p50": -8013,
-     "p90": -4444
+     "p10": -13725,
+     "p50": -7993,
+     "p90": -4428
     },
     "alone": {
      "hb2186": {
-      "p10": 4583,
-      "p50": 8248,
-      "p90": 14160
+      "p10": 4563,
+      "p50": 8232,
+      "p90": 14143
      },
      "sb1346": {
-      "p10": 4444,
-      "p50": 8013,
-      "p90": 13751
+      "p10": 4428,
+      "p50": 7993,
+      "p90": 13725
      },
      "hb2155": {
-      "p10": 802,
-      "p50": 2272,
-      "p90": 6000
+      "p10": 471,
+      "p50": 1532,
+      "p90": 5912
      }
     },
     "levers": {
      "adu": {
-      "p10": 4583,
-      "p50": 8248,
-      "p90": 14160
+      "p10": 4563,
+      "p50": 8232,
+      "p90": 14143
      },
      "parking": {
-      "p10": 802,
-      "p50": 2272,
-      "p90": 6000
+      "p10": 471,
+      "p50": 1532,
+      "p90": 5912
      }
     },
     "clock": {
@@ -1173,42 +1173,42 @@
    },
    "expansion": {
     "combined": {
-     "p10": 7511,
-     "p50": 12169,
-     "p90": 19246
+     "p10": 6713,
+     "p50": 11377,
+     "p90": 18751
     },
     "interaction": {
-     "p10": -13751,
-     "p50": -8013,
-     "p90": -4444
+     "p10": -13725,
+     "p50": -7993,
+     "p90": -4428
     },
     "alone": {
      "hb2186": {
-      "p10": 4583,
-      "p50": 8248,
-      "p90": 14160
+      "p10": 4563,
+      "p50": 8232,
+      "p90": 14143
      },
      "sb1346": {
-      "p10": 4444,
-      "p50": 8013,
-      "p90": 13751
+      "p10": 4428,
+      "p50": 7993,
+      "p90": 13725
      },
      "hb2155": {
-      "p10": 1046,
-      "p50": 3014,
-      "p90": 7986
+      "p10": 621,
+      "p50": 2015,
+      "p90": 7677
      }
     },
     "levers": {
      "adu": {
-      "p10": 4583,
-      "p50": 8248,
-      "p90": 14160
+      "p10": 4563,
+      "p50": 8232,
+      "p90": 14143
      },
      "parking": {
-      "p10": 1046,
-      "p50": 3014,
-      "p90": 7986
+      "p10": 621,
+      "p50": 2015,
+      "p90": 7677
      }
     },
     "clock": {
@@ -1219,42 +1219,42 @@
    },
    "downturn": {
     "combined": {
-     "p10": 5029,
-     "p50": 8323,
-     "p90": 13481
+     "p10": 4596,
+     "p50": 7984,
+     "p90": 13176
     },
     "interaction": {
-     "p10": -11104,
-     "p50": -6270,
-     "p90": -3351
+     "p10": -11075,
+     "p50": -6254,
+     "p90": -3344
     },
     "alone": {
      "hb2186": {
-      "p10": 3455,
-      "p50": 6459,
-      "p90": 11442
+      "p10": 3441,
+      "p50": 6440,
+      "p90": 11411
      },
      "sb1346": {
-      "p10": 3351,
-      "p50": 6270,
-      "p90": 11104
+      "p10": 3344,
+      "p50": 6254,
+      "p90": 11075
      },
      "hb2155": {
-      "p10": 457,
-      "p50": 1320,
-      "p90": 3577
+      "p10": 272,
+      "p50": 888,
+      "p90": 3398
      }
     },
     "levers": {
      "adu": {
-      "p10": 3455,
-      "p50": 6459,
-      "p90": 11442
+      "p10": 3441,
+      "p50": 6440,
+      "p90": 11411
      },
      "parking": {
-      "p10": 457,
-      "p50": 1320,
-      "p90": 3577
+      "p10": 272,
+      "p50": 888,
+      "p90": 3398
      }
     },
     "clock": {
@@ -1264,17 +1264,17 @@
     }
    },
    "checks_expansion": {
-    "combined_not_above_sum_max": 1.1641532182693481e-10,
+    "combined_not_above_sum_max": 5.820766091346741e-11,
     "county_draws_combined_below_sum": 330000,
     "county_draws": 335000,
-    "interaction_identity_max_abs": 2.0372681319713593e-10,
+    "interaction_identity_max_abs": 1.1641532182693481e-10,
     "ledger": false
    },
    "checks_downturn": {
     "combined_not_above_sum_max": 3.637978807091713e-12,
     "county_draws_combined_below_sum": 330000,
     "county_draws": 335000,
-    "interaction_identity_max_abs": 2.9103830456733704e-11,
+    "interaction_identity_max_abs": 4.3655745685100555e-11,
     "ledger": false
    }
   },
@@ -1285,14 +1285,14 @@
     "combined_not_above_sum_max": 5.820766091346741e-11,
     "county_draws_combined_below_sum": 0,
     "county_draws": 335000,
-    "interaction_identity_max_abs": 1.1641532182693481e-10,
+    "interaction_identity_max_abs": 2.3283064365386963e-10,
     "ledger": false
    },
    "typical": {
     "combined": {
-     "p10": 5135,
-     "p50": 7635,
-     "p90": 11235
+     "p10": 4696,
+     "p50": 7272,
+     "p90": 11029
     },
     "interaction": {
      "p10": 0,
@@ -1301,34 +1301,34 @@
     },
     "alone": {
      "hb2185": {
-      "p10": 2698,
-      "p50": 4758,
-      "p90": 7694
+      "p10": 2770,
+      "p50": 4904,
+      "p90": 7902
      },
      "hb2155": {
-      "p10": 802,
-      "p50": 2272,
-      "p90": 6000
+      "p10": 471,
+      "p50": 1532,
+      "p90": 5912
      }
     },
     "levers": {
      "missing_middle": {
-      "p10": 2698,
-      "p50": 4758,
-      "p90": 7694
+      "p10": 2770,
+      "p50": 4904,
+      "p90": 7902
      },
      "parking": {
-      "p10": 802,
-      "p50": 2272,
-      "p90": 6000
+      "p10": 471,
+      "p50": 1532,
+      "p90": 5912
      }
     }
    },
    "expansion": {
     "combined": {
-     "p10": 5603,
-     "p50": 8422,
-     "p90": 12743
+     "p10": 5028,
+     "p50": 7858,
+     "p90": 12440
     },
     "interaction": {
      "p10": 0,
@@ -1337,34 +1337,34 @@
     },
     "alone": {
      "hb2185": {
-      "p10": 2698,
-      "p50": 4758,
-      "p90": 7694
+      "p10": 2770,
+      "p50": 4904,
+      "p90": 7902
      },
      "hb2155": {
-      "p10": 1046,
-      "p50": 3014,
-      "p90": 7986
+      "p10": 621,
+      "p50": 2015,
+      "p90": 7677
      }
     },
     "levers": {
      "missing_middle": {
-      "p10": 2698,
-      "p50": 4758,
-      "p90": 7694
+      "p10": 2770,
+      "p50": 4904,
+      "p90": 7902
      },
      "parking": {
-      "p10": 1046,
-      "p50": 3014,
-      "p90": 7986
+      "p10": 621,
+      "p50": 2015,
+      "p90": 7677
      }
     }
    },
    "downturn": {
     "combined": {
-     "p10": 2884,
-     "p50": 4483,
-     "p90": 6845
+     "p10": 2564,
+     "p50": 4267,
+     "p90": 6771
     },
     "interaction": {
      "p10": 0,
@@ -1373,31 +1373,31 @@
     },
     "alone": {
      "hb2185": {
-      "p10": 1165,
-      "p50": 2733,
-      "p90": 5026
+      "p10": 1240,
+      "p50": 2826,
+      "p90": 5140
      },
      "hb2155": {
-      "p10": 457,
-      "p50": 1320,
-      "p90": 3577
+      "p10": 272,
+      "p50": 888,
+      "p90": 3398
      }
     },
     "levers": {
      "missing_middle": {
-      "p10": 1165,
-      "p50": 2733,
-      "p90": 5026
+      "p10": 1240,
+      "p50": 2826,
+      "p90": 5140
      },
      "parking": {
-      "p10": 457,
-      "p50": 1320,
-      "p90": 3577
+      "p10": 272,
+      "p50": 888,
+      "p90": 3398
      }
     }
    },
    "checks_expansion": {
-    "combined_not_above_sum_max": 1.4551915228366852e-11,
+    "combined_not_above_sum_max": 2.9103830456733704e-11,
     "county_draws_combined_below_sum": 0,
     "county_draws": 335000,
     "interaction_identity_max_abs": 1.1641532182693481e-10,
@@ -1407,7 +1407,7 @@
     "combined_not_above_sum_max": 7.275957614183426e-12,
     "county_draws_combined_below_sum": 0,
     "county_draws": 335000,
-    "interaction_identity_max_abs": 8.003553375601768e-11,
+    "interaction_identity_max_abs": 6.548361852765083e-11,
     "ledger": false
    }
   },
@@ -1418,107 +1418,107 @@
     "combined_not_above_sum_max": 0,
     "county_draws_combined_below_sum": 334998,
     "county_draws": 335000,
-    "interaction_identity_max_abs": 1.7462298274040222e-10,
+    "interaction_identity_max_abs": 1.4551915228366852e-10,
     "ledger": true,
     "overlap_lots_state_median": 1607952.9490136977
    },
    "typical": {
     "combined": {
-     "p10": 11540,
-     "p50": 16405,
-     "p90": 23220
+     "p10": 10977,
+     "p50": 16050,
+     "p90": 23049
     },
     "interaction": {
-     "p10": -27,
+     "p10": -28,
      "p50": -13,
      "p90": -6
     },
     "alone": {
      "hb2186": {
-      "p10": 4583,
-      "p50": 8248,
-      "p90": 14160
+      "p10": 4563,
+      "p50": 8232,
+      "p90": 14143
      },
      "hb2185": {
-      "p10": 2698,
-      "p50": 4758,
-      "p90": 7694
+      "p10": 2770,
+      "p50": 4904,
+      "p90": 7902
      },
      "hb2155": {
-      "p10": 802,
-      "p50": 2272,
-      "p90": 6000
+      "p10": 471,
+      "p50": 1532,
+      "p90": 5912
      }
     },
     "levers": {
      "adu": {
-      "p10": 4581,
-      "p50": 8244,
-      "p90": 14151
+      "p10": 4561,
+      "p50": 8229,
+      "p90": 14136
      },
      "missing_middle": {
-      "p10": 2696,
-      "p50": 4747,
-      "p90": 7674
+      "p10": 2762,
+      "p50": 4892,
+      "p90": 7886
      },
      "parking": {
-      "p10": 802,
-      "p50": 2272,
-      "p90": 6000
+      "p10": 471,
+      "p50": 1532,
+      "p90": 5912
      }
     }
    },
    "expansion": {
     "combined": {
-     "p10": 12214,
-     "p50": 17313,
-     "p90": 24380
+     "p10": 11468,
+     "p50": 16769,
+     "p90": 24015
     },
     "interaction": {
-     "p10": -27,
+     "p10": -28,
      "p50": -13,
      "p90": -6
     },
     "alone": {
      "hb2186": {
-      "p10": 4583,
-      "p50": 8248,
-      "p90": 14160
+      "p10": 4563,
+      "p50": 8232,
+      "p90": 14143
      },
      "hb2185": {
-      "p10": 2698,
-      "p50": 4758,
-      "p90": 7694
+      "p10": 2770,
+      "p50": 4904,
+      "p90": 7902
      },
      "hb2155": {
-      "p10": 1046,
-      "p50": 3014,
-      "p90": 7986
+      "p10": 621,
+      "p50": 2015,
+      "p90": 7677
      }
     },
     "levers": {
      "adu": {
-      "p10": 4581,
-      "p50": 8244,
-      "p90": 14151
+      "p10": 4561,
+      "p50": 8229,
+      "p90": 14136
      },
      "missing_middle": {
-      "p10": 2696,
-      "p50": 4747,
-      "p90": 7674
+      "p10": 2762,
+      "p50": 4892,
+      "p90": 7886
      },
      "parking": {
-      "p10": 1046,
-      "p50": 3014,
-      "p90": 7986
+      "p10": 621,
+      "p50": 2015,
+      "p90": 7677
      }
     }
    },
    "downturn": {
     "combined": {
-     "p10": 7391,
-     "p50": 11286,
-     "p90": 17012
+     "p10": 7016,
+     "p50": 11129,
+     "p90": 16846
     },
     "interaction": {
      "p10": -15,
@@ -1527,36 +1527,36 @@
     },
     "alone": {
      "hb2186": {
-      "p10": 3455,
-      "p50": 6459,
-      "p90": 11442
+      "p10": 3441,
+      "p50": 6440,
+      "p90": 11411
      },
      "hb2185": {
-      "p10": 1165,
-      "p50": 2733,
-      "p90": 5026
+      "p10": 1240,
+      "p50": 2826,
+      "p90": 5140
      },
      "hb2155": {
-      "p10": 457,
-      "p50": 1320,
-      "p90": 3577
+      "p10": 272,
+      "p50": 888,
+      "p90": 3398
      }
     },
     "levers": {
      "adu": {
-      "p10": 3454,
-      "p50": 6457,
-      "p90": 11437
+      "p10": 3439,
+      "p50": 6438,
+      "p90": 11407
      },
      "missing_middle": {
-      "p10": 1164,
-      "p50": 2728,
-      "p90": 5015
+      "p10": 1239,
+      "p50": 2822,
+      "p90": 5131
      },
      "parking": {
-      "p10": 457,
-      "p50": 1320,
-      "p90": 3577
+      "p10": 272,
+      "p50": 888,
+      "p90": 3398
      }
     }
    },
@@ -1564,15 +1564,15 @@
     "combined_not_above_sum_max": 0,
     "county_draws_combined_below_sum": 334998,
     "county_draws": 335000,
-    "interaction_identity_max_abs": 1.3096723705530167e-10,
+    "interaction_identity_max_abs": 1.1641532182693481e-10,
     "ledger": true,
     "overlap_lots_state_median": 1607952.9490136977
    },
    "checks_downturn": {
     "combined_not_above_sum_max": 0,
-    "county_draws_combined_below_sum": 334953,
+    "county_draws_combined_below_sum": 334955,
     "county_draws": 335000,
-    "interaction_identity_max_abs": 5.820766091346741e-11,
+    "interaction_identity_max_abs": 2.9103830456733704e-11,
     "ledger": true,
     "overlap_lots_state_median": 1607952.9490136977
    }
@@ -1581,7 +1581,7 @@
    "id": "sb1346+hb2185+hb2155",
    "shared_lots": true,
    "checks_typical": {
-    "combined_not_above_sum_max": 2.9103830456733704e-11,
+    "combined_not_above_sum_max": 1.4551915228366852e-11,
     "county_draws_combined_below_sum": 329998,
     "county_draws": 335000,
     "interaction_identity_max_abs": 1.4551915228366852e-10,
@@ -1590,9 +1590,9 @@
    },
    "typical": {
     "combined": {
-     "p10": 11393,
-     "p50": 16161,
-     "p90": 22825
+     "p10": 10853,
+     "p50": 15807,
+     "p90": 22605
     },
     "interaction": {
      "p10": -27,
@@ -1601,36 +1601,36 @@
     },
     "alone": {
      "sb1346": {
-      "p10": 4444,
-      "p50": 8013,
-      "p90": 13751
+      "p10": 4428,
+      "p50": 7993,
+      "p90": 13725
      },
      "hb2185": {
-      "p10": 2698,
-      "p50": 4758,
-      "p90": 7694
+      "p10": 2770,
+      "p50": 4904,
+      "p90": 7902
      },
      "hb2155": {
-      "p10": 802,
-      "p50": 2272,
-      "p90": 6000
+      "p10": 471,
+      "p50": 1532,
+      "p90": 5912
      }
     },
     "levers": {
      "adu": {
-      "p10": 4442,
-      "p50": 8009,
-      "p90": 13746
+      "p10": 4426,
+      "p50": 7989,
+      "p90": 13720
      },
      "missing_middle": {
-      "p10": 2696,
-      "p50": 4747,
-      "p90": 7676
+      "p10": 2763,
+      "p50": 4892,
+      "p90": 7886
      },
      "parking": {
-      "p10": 802,
-      "p50": 2272,
-      "p90": 6000
+      "p10": 471,
+      "p50": 1532,
+      "p90": 5912
      }
     },
     "clock": {
@@ -1641,9 +1641,9 @@
    },
    "expansion": {
     "combined": {
-     "p10": 12032,
-     "p50": 17049,
-     "p90": 24017
+     "p10": 11328,
+     "p50": 16538,
+     "p90": 23650
     },
     "interaction": {
      "p10": -27,
@@ -1652,36 +1652,36 @@
     },
     "alone": {
      "sb1346": {
-      "p10": 4444,
-      "p50": 8013,
-      "p90": 13751
+      "p10": 4428,
+      "p50": 7993,
+      "p90": 13725
      },
      "hb2185": {
-      "p10": 2698,
-      "p50": 4758,
-      "p90": 7694
+      "p10": 2770,
+      "p50": 4904,
+      "p90": 7902
      },
      "hb2155": {
-      "p10": 1046,
-      "p50": 3014,
-      "p90": 7986
+      "p10": 621,
+      "p50": 2015,
+      "p90": 7677
      }
     },
     "levers": {
      "adu": {
-      "p10": 4442,
-      "p50": 8009,
-      "p90": 13746
+      "p10": 4426,
+      "p50": 7989,
+      "p90": 13720
      },
      "missing_middle": {
-      "p10": 2696,
-      "p50": 4747,
-      "p90": 7676
+      "p10": 2763,
+      "p50": 4892,
+      "p90": 7886
      },
      "parking": {
-      "p10": 1046,
-      "p50": 3014,
-      "p90": 7986
+      "p10": 621,
+      "p50": 2015,
+      "p90": 7677
      }
     },
     "clock": {
@@ -1692,47 +1692,47 @@
    },
    "downturn": {
     "combined": {
-     "p10": 7278,
-     "p50": 11107,
-     "p90": 16716
+     "p10": 6901,
+     "p50": 10905,
+     "p90": 16541
     },
     "interaction": {
-     "p10": -14,
+     "p10": -15,
      "p50": -6,
      "p90": -2
     },
     "alone": {
      "sb1346": {
-      "p10": 3351,
-      "p50": 6270,
-      "p90": 11104
+      "p10": 3344,
+      "p50": 6254,
+      "p90": 11075
      },
      "hb2185": {
-      "p10": 1165,
-      "p50": 2733,
-      "p90": 5026
+      "p10": 1240,
+      "p50": 2826,
+      "p90": 5140
      },
      "hb2155": {
-      "p10": 457,
-      "p50": 1320,
-      "p90": 3577
+      "p10": 272,
+      "p50": 888,
+      "p90": 3398
      }
     },
     "levers": {
      "adu": {
-      "p10": 3350,
-      "p50": 6268,
-      "p90": 11100
+      "p10": 3344,
+      "p50": 6252,
+      "p90": 11070
      },
      "missing_middle": {
-      "p10": 1164,
-      "p50": 2728,
-      "p90": 5015
+      "p10": 1239,
+      "p50": 2822,
+      "p90": 5131
      },
      "parking": {
-      "p10": 457,
-      "p50": 1320,
-      "p90": 3577
+      "p10": 272,
+      "p50": 888,
+      "p90": 3398
      }
     },
     "clock": {
@@ -1745,15 +1745,15 @@
     "combined_not_above_sum_max": 1.4551915228366852e-11,
     "county_draws_combined_below_sum": 329998,
     "county_draws": 335000,
-    "interaction_identity_max_abs": 1.4551915228366852e-10,
+    "interaction_identity_max_abs": 1.1641532182693481e-10,
     "ledger": true,
     "overlap_lots_state_median": 1543922.4870967078
    },
    "checks_downturn": {
     "combined_not_above_sum_max": 7.275957614183426e-12,
-    "county_draws_combined_below_sum": 329953,
+    "county_draws_combined_below_sum": 329955,
     "county_draws": 335000,
-    "interaction_identity_max_abs": 5.820766091346741e-11,
+    "interaction_identity_max_abs": 2.546585164964199e-11,
     "ledger": true,
     "overlap_lots_state_median": 1543922.4870967078
    }
@@ -1765,58 +1765,58 @@
     "combined_not_above_sum_max": 0,
     "county_draws_combined_below_sum": 335000,
     "county_draws": 335000,
-    "interaction_identity_max_abs": 1.7462298274040222e-10,
+    "interaction_identity_max_abs": 1.4551915228366852e-10,
     "ledger": true,
     "overlap_lots_state_median": 1607952.9490136977
    },
    "typical": {
     "combined": {
-     "p10": 11540,
-     "p50": 16405,
-     "p90": 23220
+     "p10": 10977,
+     "p50": 16050,
+     "p90": 23049
     },
     "interaction": {
-     "p10": -13771,
-     "p50": -8026,
-     "p90": -4452
+     "p10": -13751,
+     "p50": -8005,
+     "p90": -4434
     },
     "alone": {
      "hb2186": {
-      "p10": 4583,
-      "p50": 8248,
-      "p90": 14160
+      "p10": 4563,
+      "p50": 8232,
+      "p90": 14143
      },
      "sb1346": {
-      "p10": 4444,
-      "p50": 8013,
-      "p90": 13751
+      "p10": 4428,
+      "p50": 7993,
+      "p90": 13725
      },
      "hb2185": {
-      "p10": 2698,
-      "p50": 4758,
-      "p90": 7694
+      "p10": 2770,
+      "p50": 4904,
+      "p90": 7902
      },
      "hb2155": {
-      "p10": 802,
-      "p50": 2272,
-      "p90": 6000
+      "p10": 471,
+      "p50": 1532,
+      "p90": 5912
      }
     },
     "levers": {
      "adu": {
-      "p10": 4581,
-      "p50": 8244,
-      "p90": 14151
+      "p10": 4561,
+      "p50": 8229,
+      "p90": 14136
      },
      "missing_middle": {
-      "p10": 2696,
-      "p50": 4747,
-      "p90": 7674
+      "p10": 2762,
+      "p50": 4892,
+      "p90": 7886
      },
      "parking": {
-      "p10": 802,
-      "p50": 2272,
-      "p90": 6000
+      "p10": 471,
+      "p50": 1532,
+      "p90": 5912
      }
     },
     "clock": {
@@ -1827,52 +1827,52 @@
    },
    "expansion": {
     "combined": {
-     "p10": 12214,
-     "p50": 17313,
-     "p90": 24380
+     "p10": 11468,
+     "p50": 16769,
+     "p90": 24015
     },
     "interaction": {
-     "p10": -13771,
-     "p50": -8026,
-     "p90": -4452
+     "p10": -13751,
+     "p50": -8005,
+     "p90": -4434
     },
     "alone": {
      "hb2186": {
-      "p10": 4583,
-      "p50": 8248,
-      "p90": 14160
+      "p10": 4563,
+      "p50": 8232,
+      "p90": 14143
      },
      "sb1346": {
-      "p10": 4444,
-      "p50": 8013,
-      "p90": 13751
+      "p10": 4428,
+      "p50": 7993,
+      "p90": 13725
      },
      "hb2185": {
-      "p10": 2698,
-      "p50": 4758,
-      "p90": 7694
+      "p10": 2770,
+      "p50": 4904,
+      "p90": 7902
      },
      "hb2155": {
-      "p10": 1046,
-      "p50": 3014,
-      "p90": 7986
+      "p10": 621,
+      "p50": 2015,
+      "p90": 7677
      }
     },
     "levers": {
      "adu": {
-      "p10": 4581,
-      "p50": 8244,
-      "p90": 14151
+      "p10": 4561,
+      "p50": 8229,
+      "p90": 14136
      },
      "missing_middle": {
-      "p10": 2696,
-      "p50": 4747,
-      "p90": 7674
+      "p10": 2762,
+      "p50": 4892,
+      "p90": 7886
      },
      "parking": {
-      "p10": 1046,
-      "p50": 3014,
-      "p90": 7986
+      "p10": 621,
+      "p50": 2015,
+      "p90": 7677
      }
     },
     "clock": {
@@ -1883,52 +1883,52 @@
    },
    "downturn": {
     "combined": {
-     "p10": 7391,
-     "p50": 11286,
-     "p90": 17012
+     "p10": 7016,
+     "p50": 11129,
+     "p90": 16846
     },
     "interaction": {
-     "p10": -11122,
-     "p50": -6275,
-     "p90": -3357
+     "p10": -11093,
+     "p50": -6260,
+     "p90": -3347
     },
     "alone": {
      "hb2186": {
-      "p10": 3455,
-      "p50": 6459,
-      "p90": 11442
+      "p10": 3441,
+      "p50": 6440,
+      "p90": 11411
      },
      "sb1346": {
-      "p10": 3351,
-      "p50": 6270,
-      "p90": 11104
+      "p10": 3344,
+      "p50": 6254,
+      "p90": 11075
      },
      "hb2185": {
-      "p10": 1165,
-      "p50": 2733,
-      "p90": 5026
+      "p10": 1240,
+      "p50": 2826,
+      "p90": 5140
      },
      "hb2155": {
-      "p10": 457,
-      "p50": 1320,
-      "p90": 3577
+      "p10": 272,
+      "p50": 888,
+      "p90": 3398
      }
     },
     "levers": {
      "adu": {
-      "p10": 3454,
-      "p50": 6457,
-      "p90": 11437
+      "p10": 3439,
+      "p50": 6438,
+      "p90": 11407
      },
      "missing_middle": {
-      "p10": 1164,
-      "p50": 2728,
-      "p90": 5015
+      "p10": 1239,
+      "p50": 2822,
+      "p90": 5131
      },
      "parking": {
-      "p10": 457,
-      "p50": 1320,
-      "p90": 3577
+      "p10": 272,
+      "p50": 888,
+      "p90": 3398
      }
     },
     "clock": {
@@ -1941,7 +1941,7 @@
     "combined_not_above_sum_max": 0,
     "county_draws_combined_below_sum": 335000,
     "county_draws": 335000,
-    "interaction_identity_max_abs": 1.3096723705530167e-10,
+    "interaction_identity_max_abs": 1.1641532182693481e-10,
     "ledger": true,
     "overlap_lots_state_median": 1607952.9490136977
    },
@@ -1949,7 +1949,7 @@
     "combined_not_above_sum_max": 0,
     "county_draws_combined_below_sum": 335000,
     "county_draws": 335000,
-    "interaction_identity_max_abs": 5.820766091346741e-11,
+    "interaction_identity_max_abs": 4.3655745685100555e-11,
     "ledger": true,
     "overlap_lots_state_median": 1607952.9490136977
    }

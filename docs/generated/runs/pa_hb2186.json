@@ -14,9 +14,9 @@
     "geoid": "42003",
     "name": "Allegheny County",
     "five_year_total": {
-     "p10": 210,
-     "p50": 594,
-     "p90": 1613
+     "p10": 209,
+     "p50": 591,
+     "p90": 1609
     }
    },
    {
@@ -33,7 +33,7 @@
     "name": "Beaver County",
     "five_year_total": {
      "p10": 8,
-     "p50": 23,
+     "p50": 22,
      "p90": 59
     }
    },
@@ -51,8 +51,8 @@
     "name": "Berks County",
     "five_year_total": {
      "p10": 100,
-     "p50": 264,
-     "p90": 663
+     "p50": 263,
+     "p90": 662
     }
    },
    {
@@ -61,7 +61,7 @@
     "five_year_total": {
      "p10": 11,
      "p50": 34,
-     "p90": 107
+     "p90": 106
     }
    },
    {
@@ -70,7 +70,7 @@
     "five_year_total": {
      "p10": 4,
      "p50": 11,
-     "p90": 30
+     "p90": 29
     }
    },
    {
@@ -78,8 +78,8 @@
     "name": "Bucks County",
     "five_year_total": {
      "p10": 490,
-     "p50": 1253,
-     "p90": 3153
+     "p50": 1251,
+     "p90": 3148
     }
    },
    {
@@ -123,7 +123,7 @@
     "name": "Centre County",
     "five_year_total": {
      "p10": 24,
-     "p50": 62,
+     "p50": 61,
      "p90": 155
     }
    },
@@ -132,15 +132,15 @@
     "name": "Chester County",
     "five_year_total": {
      "p10": 221,
-     "p50": 574,
-     "p90": 1543
+     "p50": 573,
+     "p90": 1541
     }
    },
    {
     "geoid": "42031",
     "name": "Clarion County",
     "five_year_total": {
-     "p10": 2,
+     "p10": 1,
      "p50": 4,
      "p90": 12
     }
@@ -159,7 +159,7 @@
     "name": "Clinton County",
     "five_year_total": {
      "p10": 2,
-     "p50": 7,
+     "p50": 6,
      "p90": 17
     }
    },
@@ -169,7 +169,7 @@
     "five_year_total": {
      "p10": 5,
      "p50": 14,
-     "p90": 37
+     "p90": 36
     }
    },
    {
@@ -185,18 +185,18 @@
     "geoid": "42041",
     "name": "Cumberland County",
     "five_year_total": {
-     "p10": 98,
+     "p10": 97,
      "p50": 252,
-     "p90": 630
+     "p90": 629
     }
    },
    {
     "geoid": "42043",
     "name": "Dauphin County",
     "five_year_total": {
-     "p10": 71,
+     "p10": 70,
      "p50": 183,
-     "p90": 461
+     "p90": 460
     }
    },
    {
@@ -204,8 +204,8 @@
     "name": "Delaware County",
     "five_year_total": {
      "p10": 135,
-     "p50": 362,
-     "p90": 909
+     "p50": 361,
+     "p90": 907
     }
    },
    {
@@ -249,8 +249,8 @@
     "name": "Franklin County",
     "five_year_total": {
      "p10": 19,
-     "p50": 49,
-     "p90": 125
+     "p50": 48,
+     "p90": 124
     }
    },
    {
@@ -321,8 +321,8 @@
     "name": "Lancaster County",
     "five_year_total": {
      "p10": 79,
-     "p50": 199,
-     "p90": 499
+     "p50": 198,
+     "p90": 498
     }
    },
    {
@@ -331,7 +331,7 @@
     "five_year_total": {
      "p10": 2,
      "p50": 8,
-     "p90": 22
+     "p90": 21
     }
    },
    {
@@ -347,9 +347,9 @@
     "geoid": "42077",
     "name": "Lehigh County",
     "five_year_total": {
-     "p10": 99,
+     "p10": 98,
      "p50": 254,
-     "p90": 627
+     "p90": 626
     }
    },
    {
@@ -358,7 +358,7 @@
     "five_year_total": {
      "p10": 20,
      "p50": 53,
-     "p90": 136
+     "p90": 135
     }
    },
    {
@@ -410,9 +410,9 @@
     "geoid": "42091",
     "name": "Montgomery County",
     "five_year_total": {
-     "p10": 560,
-     "p50": 1413,
-     "p90": 3499
+     "p10": 558,
+     "p50": 1409,
+     "p90": 3494
     }
    },
    {
@@ -429,8 +429,8 @@
     "name": "Northampton County",
     "five_year_total": {
      "p10": 125,
-     "p50": 324,
-     "p90": 807
+     "p50": 323,
+     "p90": 805
     }
    },
    {
@@ -457,7 +457,7 @@
     "five_year_total": {
      "p10": 15,
      "p50": 70,
-     "p90": 223
+     "p90": 222
     }
    },
    {
@@ -502,7 +502,7 @@
     "five_year_total": {
      "p10": 2,
      "p50": 7,
-     "p90": 22
+     "p90": 21
     }
    },
    {
@@ -565,7 +565,7 @@
     "five_year_total": {
      "p10": 16,
      "p50": 48,
-     "p90": 126
+     "p90": 125
     }
    },
    {
@@ -608,38 +608,38 @@
   "increment_vs_baseline": {
    "by_year": [
     {
-     "p10": 325,
-     "p50": 625,
-     "p90": 1200
+     "p10": 324,
+     "p50": 623,
+     "p90": 1198
     },
     {
-     "p10": 650,
-     "p50": 1249,
-     "p90": 2396
+     "p10": 648,
+     "p50": 1246,
+     "p90": 2392
     },
     {
-     "p10": 967,
-     "p50": 1803,
-     "p90": 3231
+     "p10": 965,
+     "p50": 1800,
+     "p90": 3225
     },
     {
-     "p10": 1213,
-     "p50": 2176,
-     "p90": 3636
+     "p10": 1211,
+     "p50": 2173,
+     "p90": 3628
     },
     {
-     "p10": 1355,
-     "p50": 2369,
-     "p90": 3843
+     "p10": 1352,
+     "p50": 2364,
+     "p90": 3836
     }
    ],
    "five_year_total": {
-    "p10": 4583,
-    "p50": 8248,
-    "p90": 14160,
+    "p10": 4563,
+    "p50": 8232,
+    "p90": 14143,
     "quantiles": {
-     "p05": 3871,
-     "p95": 16080
+     "p05": 3855,
+     "p95": 16051
     }
    }
   },
@@ -660,16 +660,16 @@
    },
    "garage_conversion": {
     "five_year_total": {
-     "p10": 1254,
-     "p50": 2315,
-     "p90": 4067
+     "p10": 1245,
+     "p50": 2303,
+     "p90": 4049
     }
    },
    "interior_conversion_or_junior_adu": {
     "five_year_total": {
-     "p10": 505,
-     "p50": 939,
-     "p90": 1689
+     "p10": 502,
+     "p50": 935,
+     "p90": 1681
     }
    }
   }
@@ -839,7 +839,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 8
+       "p50": 7
       },
       "reached": true
      }
@@ -881,8 +881,8 @@
      "adu_all_types": {
       "homes_added_five_year": {
        "p10": 16,
-       "p50": 98,
-       "p90": 338
+       "p50": 97,
+       "p90": 337
       },
       "reached": true
      },
@@ -919,7 +919,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 23
+       "p50": 22
       },
       "reached": true
      }
@@ -1001,8 +1001,8 @@
      "adu_all_types": {
       "homes_added_five_year": {
        "p10": 20,
-       "p50": 116,
-       "p90": 410
+       "p50": 115,
+       "p90": 409
       },
       "reached": true
      },
@@ -1032,7 +1032,7 @@
       "homes_added_five_year": {
        "p10": 14,
        "p50": 95,
-       "p90": 342
+       "p90": 341
       },
       "reached": true
      },
@@ -1059,7 +1059,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 16
+       "p50": 15
       },
       "reached": true
      }
@@ -1159,7 +1159,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 12
+       "p50": 11
       },
       "reached": true
      }
@@ -1179,7 +1179,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 16
+       "p50": 15
       },
       "reached": true
      }
@@ -1259,7 +1259,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 62
+       "p50": 61
       },
       "reached": true
      }
@@ -1869,7 +1869,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 5
+       "p50": 4
       },
       "reached": true
      }
@@ -1919,7 +1919,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 7
+       "p50": 6
       },
       "reached": true
      }
@@ -2109,7 +2109,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 55
+       "p50": 54
       },
       "reached": true
      }
@@ -2119,7 +2119,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 41
+       "p50": 40
       },
       "reached": true
      }
@@ -2141,7 +2141,7 @@
      "adu_all_types": {
       "homes_added_five_year": {
        "p10": 18,
-       "p50": 108,
+       "p50": 107,
        "p90": 387
       },
       "reached": true
@@ -2162,7 +2162,7 @@
       "homes_added_five_year": {
        "p10": 15,
        "p50": 93,
-       "p90": 339
+       "p90": 338
       },
       "reached": true
      },
@@ -2181,8 +2181,8 @@
      "adu_all_types": {
       "homes_added_five_year": {
        "p10": 26,
-       "p50": 144,
-       "p90": 518
+       "p50": 143,
+       "p90": 517
       },
       "reached": true
      },
@@ -2202,7 +2202,7 @@
       "homes_added_five_year": {
        "p10": 16,
        "p50": 98,
-       "p90": 358
+       "p90": 357
       },
       "reached": true
      },
@@ -2219,7 +2219,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 76
+       "p50": 75
       },
       "reached": true
      }
@@ -2262,7 +2262,7 @@
       "homes_added_five_year": {
        "p10": 22,
        "p50": 125,
-       "p90": 449
+       "p90": 448
       },
       "reached": true
      },
@@ -2389,7 +2389,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 71
+       "p50": 70
       },
       "reached": true
      }
@@ -2459,7 +2459,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 47
+       "p50": 46
       },
       "reached": true
      }
@@ -2572,7 +2572,7 @@
       "homes_added_five_year": {
        "p10": 16,
        "p50": 100,
-       "p90": 365
+       "p90": 364
       },
       "reached": true
      },
@@ -2729,7 +2729,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 40
+       "p50": 39
       },
       "reached": true
      }
@@ -2902,8 +2902,8 @@
      "adu_all_types": {
       "homes_added_five_year": {
        "p10": 114,
-       "p50": 451,
-       "p90": 1350
+       "p50": 450,
+       "p90": 1348
       },
       "reached": true
      },
@@ -2942,8 +2942,8 @@
      "adu_all_types": {
       "homes_added_five_year": {
        "p10": 70,
-       "p50": 231,
-       "p90": 603
+       "p50": 230,
+       "p90": 602
       },
       "reached": true
      },
@@ -2962,8 +2962,8 @@
      "adu_all_types": {
       "homes_added_five_year": {
        "p10": 119,
-       "p50": 459,
-       "p90": 1406
+       "p50": 458,
+       "p90": 1405
       },
       "reached": true
      },
@@ -2991,9 +2991,9 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p10": 83,
-       "p50": 353,
-       "p90": 1108
+       "p10": 82,
+       "p50": 352,
+       "p90": 1105
       },
       "reached": true
      },
@@ -3043,7 +3043,7 @@
       "homes_added_five_year": {
        "p10": 135,
        "p50": 382,
-       "p90": 959
+       "p90": 958
       },
       "reached": true
      },
@@ -3062,8 +3062,8 @@
      "adu_all_types": {
       "homes_added_five_year": {
        "p10": 101,
-       "p50": 355,
-       "p90": 1037
+       "p50": 354,
+       "p90": 1035
       },
       "reached": true
      },
@@ -3082,8 +3082,8 @@
      "adu_all_types": {
       "homes_added_five_year": {
        "p10": 87,
-       "p50": 253,
-       "p90": 657
+       "p50": 252,
+       "p90": 656
       },
       "reached": true
      },
@@ -3151,9 +3151,9 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p10": 90,
-       "p50": 305,
-       "p90": 900
+       "p10": 89,
+       "p50": 304,
+       "p90": 899
       },
       "reached": true
      },
@@ -3170,7 +3170,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 64
+       "p50": 63
       },
       "reached": true
      }
@@ -3190,7 +3190,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 57
+       "p50": 56
       },
       "reached": true
      }
@@ -3220,7 +3220,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 63
+       "p50": 62
       },
       "reached": true
      }
@@ -3262,8 +3262,8 @@
      "adu_all_types": {
       "homes_added_five_year": {
        "p10": 80,
-       "p50": 220,
-       "p90": 549
+       "p50": 219,
+       "p90": 547
       },
       "reached": true
      },
@@ -3300,7 +3300,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 108
+       "p50": 107
       },
       "reached": true
      }
@@ -3310,7 +3310,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 130
+       "p50": 129
       },
       "reached": true
      }
@@ -3371,9 +3371,9 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p10": 123,
-       "p50": 360,
-       "p90": 949
+       "p10": 122,
+       "p50": 359,
+       "p90": 948
       },
       "reached": true
      },
@@ -3420,7 +3420,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 149
+       "p50": 148
       },
       "reached": true
      }
@@ -3462,7 +3462,7 @@
   },
   "command": "make setup && make data-live && node cli/run.ts --state 42 --adu-headline all_types",
   "panel_flags": "[[\"adu-headline\",\"all_types\"],[\"allow-rail-only-tod\",false],[\"fresh-without-adu\",false],[\"lihtc-line\",false],[\"middle-parking\",\"required\"],[\"overlay\",\"overlay.yaml\"],[\"place-components\",\"missing_middle,parking\"],[\"sobol-n\",\"1024\"],[\"sobol-n-max\",\"16384\"],[\"state\",\"42\"],[\"without-placements-line\",false]]",
-  "model_code_sha256": "641528e1316813cf",
+  "model_code_sha256": "f8f9e6babeabb1b4",
   "district_basis_places": [
    "4260000:42101",
    "4261000:42003"
@@ -3668,7 +3668,7 @@
   },
   "note": "Live downloads can change when publishers revise data; the table checksums show whether yours match."
  },
- "run_id": "711900868685",
+ "run_id": "aba0c344a062",
  "scenarios": [
   {
    "current_law_alone_five_year": {
@@ -3708,15 +3708,15 @@
    "scenario": "adu_benchmark",
    "side_by_side": {
     "all_adu_types_five_year_total": {
-     "p10": 4588,
-     "p50": 8264,
-     "p90": 14227
+     "p10": 4568,
+     "p50": 8248,
+     "p90": 14214
     }
    }
   }
  ],
  "sensitivity": {
-  "cache": "outputs/cache/sensitivity_42_9a1caa6bb84676d7.json",
+  "cache": "outputs/cache/sensitivity_42_5e2b20833fdf823f.json",
   "computed_for": "[[\"adu-headline\",\"all_types\"],[\"allow-rail-only-tod\",false],[\"fresh-without-adu\",false],[\"lihtc-line\",false],[\"middle-parking\",\"required\"],[\"overlay\",\"overlay.yaml\"],[\"place-components\",\"missing_middle,parking\"],[\"sobol-n\",\"1024\"],[\"sobol-n-max\",\"16384\"],[\"state\",\"42\"],[\"without-placements-line\",false]]",
   "scenarios": {
    "adu": {
@@ -4062,8 +4062,8 @@
  },
  "_extract": {
   "what": "fields of the full run that the generated briefs read (pipeline/briefs.py --extract); same JSON Pointers as the full run",
-  "full_run_bytes": 13260466,
-  "full_run_sha256": "ef6545fc21b8a7e8265f3748600a4ec23665b7e509de8634ae9b54dd573110be",
+  "full_run_bytes": 13266678,
+  "full_run_sha256": "599e6ca46a96fb62722af532d90b59fc700848101041707d7e0111e5a52bb377",
   "remake": "make briefs-runs"
  }
 }
