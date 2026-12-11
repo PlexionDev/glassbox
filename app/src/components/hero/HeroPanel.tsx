@@ -2,6 +2,7 @@
  *  and cleaner): the headline sentence, the 80% range drawn under it, one line on what the figure is, the two buttons
  *  (How was this made? and Find a district, only where the map draws areas), then the simulated futures, the comparison
  *  and years, the economy, caveats, the biggest driver and More. Every figure as before; text from lib/hero.ts. */
+import type { ReactNode } from "react";
 import { formatCount } from "../../../lib/stats.ts";
 import { ONE_SIGNED, type HeroAnswer } from "../../../lib/hero.ts";
 import type { Choice, Economy } from "../../../lib/answers.ts";
@@ -81,7 +82,11 @@ function FutureDots({ q }: { q: HeroAnswer["q"] }) {
   );
 }
 
-export function HeroPanel({ answer, shown, onHow, onFind, findLabel, ctx, coverage }: { answer: HeroAnswer | null; shown: boolean; onHow: () => void; onFind: (() => void) | null; findLabel: string; ctx: PanelContext | null; coverage?: string | null }) {
+/**
+ * `knownFacts`: the mount point for the labels lane's KnownFacts component, which replaces the confidence pill. When
+ * it is given, it is drawn where the pill was (data-slot="known-facts"); until then the pill stays.
+ */
+export function HeroPanel({ answer, shown, onHow, onFind, findLabel, ctx, coverage, knownFacts }: { answer: HeroAnswer | null; shown: boolean; onHow: () => void; onFind: (() => void) | null; findLabel: string; ctx: PanelContext | null; coverage?: string | null; knownFacts?: ReactNode }) {
   const a = answer;
   return (
     <section className="hero-panel hero-card" data-shown={shown && !!a} aria-live="polite" aria-labelledby="hero-answer">
@@ -89,7 +94,9 @@ export function HeroPanel({ answer, shown, onHow, onFind, findLabel, ctx, covera
         <>
           <div className="hero-panel-head">
             <p className="hero-context">{a.context}</p>
-            {a.confidence && <span className={`hero-badge hero-badge-${a.confidence.split(" ")[0]!.toLowerCase()}`}>{a.confidence}</span>}
+            {knownFacts
+              ? <div className="hero-known-facts" data-slot="known-facts">{knownFacts}</div>
+              : a.confidence && <span className={`hero-badge hero-badge-${a.confidence.split(" ")[0]!.toLowerCase()}`}>{a.confidence}</span>}
           </div>
           <h2 id="hero-answer" className="hero-sentence">
             {a.lead}<span className="hero-median">{a.median}</span>{a.tail}{a.low} and {a.high}.

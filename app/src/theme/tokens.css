@@ -20,11 +20,12 @@
   --color-error: #6b0000;
   --color-map-bg: #ffffff;
   --color-map-line: #333333;
-  --map-ramp-0: #f2f2f2;
-  --map-ramp-1: #cccccc;
-  --map-ramp-2: #999999;
-  --map-ramp-3: #666666;
-  --map-ramp-4: #333333;
+  /* front lane (judging panel: the district map was pale grey): the heat ramp of the home map, light to dark red */
+  --map-ramp-0: #fff1c9;
+  --map-ramp-1: #fdc77a;
+  --map-ramp-2: #f4894a;
+  --map-ramp-3: #d24a2c;
+  --map-ramp-4: #8f2620;
 
   --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: ui-monospace, Menlo, Consolas, monospace;

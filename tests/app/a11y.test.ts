@@ -123,7 +123,7 @@ test("Find a district opens in its search box (a space typed on the Close button
   const s = src("src", "components", "hero", "HeroDialogs.tsx");
   assert.match(s, /useEffect\(\(\) => \{ if \(open\) input\.current\?\.focus\(\); \}, \[open\]\);/);
   assert.match(s, /ref=\{input\} aria-controls="find-list"/);
-  assert.match(s, /role="status">\{list\.length\}/);
+  assert.match(s, /role="status">\{list\.length/);
 });
 
 test("status changes that matter are announced", () => {

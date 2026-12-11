@@ -55,9 +55,9 @@ export function parseStateMap(abbr: string, raw: unknown): StateLayers {
 }
 
 /** The chosen state's layers, or null when its file is not on the site yet (or cannot be read). */
-export async function loadStateMap(abbr: string): Promise<StateLayers | null> {
+export async function loadStateMap(abbr: string, base: string): Promise<StateLayers | null> {
   try {
-    return parseStateMap(abbr, await fetchReader(`${import.meta.env.BASE_URL}bundles/${abbr.toLowerCase()}`).json(STATE_MAP_FILE));
+    return parseStateMap(abbr, await fetchReader(`${base}bundles/${abbr.toLowerCase()}`).json(STATE_MAP_FILE));
   } catch (e) {
     if (!(e instanceof MissingFileError)) console.warn(`The map file for ${abbr} could not be read.`);
     return null;

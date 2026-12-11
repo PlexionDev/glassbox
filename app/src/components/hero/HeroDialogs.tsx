@@ -3,6 +3,7 @@
  *  centres the map on it and pins its reading). Native <dialog>. D-443: "How was this made?" shows the shared readable
  *  sources view (Provenance.tsx) for the choice: its calculation chain and assumptions as inputs, their sources, the run,
  *  the command and a citation. */
+import { matchPlaces, type Muni } from "./findPlaces.ts";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { periodLabel, type AnswersFile, type Choice, type Economy } from "../../../lib/answers.ts";
 import { ProvenanceFor } from "../Provenance.tsx";
@@ -73,8 +74,14 @@ export function HowDialog({ open, onClose, answers, choice, economy, areas, full
   );
 }
 
-export function FindDialog({ open, onClose, areas, names, onPick, levelLabel, title }: {
-  open: boolean; onClose: () => void; areas: AreaSet | null; names: { id: string; name: string }[]; onPick: (id: string) => void; levelLabel: string; title: string;
+export type FindPlaces = {
+  counties: { id: string; name: string }[]; munis: Muni[];
+  /** the tab: a place lists its House or Senate districts, or on the Counties tab its county */
+  level: "counties" | "house" | "senate"; one: string;
+};
+
+export function FindDialog({ open, onClose, areas, names, onPick, levelLabel, title, places }: {
+  open: boolean; onClose: () => void; areas: AreaSet | null; names: { id: string; name: string }[]; onPick: (id: string) => void; levelLabel: string; title: string; places?: FindPlaces | null;
 }) {
   const ref = useDialog(open, onClose);
   const input = useRef<HTMLInputElement>(null);
@@ -84,20 +91,39 @@ export function FindDialog({ open, onClose, areas, names, onPick, levelLabel, ti
     const s = q.trim().toLowerCase();
     return names.filter((n) => !s || n.name.toLowerCase().includes(s) || n.id === s.padStart(3, "0"));
   }, [names, q]);
+  const hits = useMemo(() => (places ? matchPlaces(q, places.counties, places.munis) : []), [places, q]);
+  const nameOf = useMemo(() => new Map(names.map((n) => [n.id, n.name])), [names]);
   return (
     <dialog ref={ref} className="hero-dialog" aria-labelledby="find-title">
       <div className="hero-dialog-body">
         <button type="button" className="hero-btn hero-btn-ghost hero-dialog-close" onClick={onClose}>Close</button>
         <h2 id="find-title">{title}</h2>
-        <p>{levelLabel}, with each one's median added homes. Choose one to centre the map on it and read its range.</p>
-        <label className="visually-hidden" htmlFor="find-q">Search by name or number</label>
+        <p>{areas ? `${levelLabel}, with each one's median added homes. Choose one to centre the map on it and read its range.` : `${levelLabel}. Choose one to centre the map on it.`}{places ? " Type a county or town to see the districts that cover it." : ""}</p>
+        <label className="visually-hidden" htmlFor="find-q">{places ? "Search by name, number, county or municipality" : "Search by name or number"}</label>
         {/* a11y lane (docs/ACCESSIBILITY-CHECK.md): the dialog opens in the search box, so typing filters at once (a space typed on the Close button closed it) */}
-        <input id="find-q" className="hero-find-input" type="search" placeholder="Name or number" value={q} onChange={(e) => setQ(e.target.value)} ref={input} aria-controls="find-list" />
-        <p className="visually-hidden" role="status">{list.length} {list.length === 1 ? "match" : "matches"}</p>
+        <input id="find-q" className="hero-find-input" type="search" placeholder={places ? "Name, number, county or town" : "Name or number"} value={q} onChange={(e) => setQ(e.target.value)} ref={input} aria-controls="find-list" />
+        <p className="visually-hidden" role="status">{list.length + hits.length} {list.length + hits.length === 1 ? "match" : "matches"}</p>
+        {places && hits.length > 0 && (
+          <div className="hero-find-places" data-find-places="1">
+            {hits.map((h) => {
+              const ids = places.level === "counties" ? [h.county] : places.level === "house" ? h.house : h.senate;
+              return (
+                <section key={h.key} className="hero-find-place">
+                  <h3>{h.name}</h3>
+                  <p className="hero-meta">{places.level === "counties"
+                    ? (h.kind === "county" ? "This county:" : `${h.name} is in ${h.countyName}:`)
+                    : ids.length ? `${places.one[0]!.toUpperCase()}${places.one.slice(1)}${ids.length > 1 ? "s" : ""} covering ${h.kind === "municipality" ? `${h.name} (${h.countyName})` : h.name}:`
+                    : `No ${places.one} is listed for ${h.name}.`}</p>
+                  <ul className="hero-find-chips">{ids.map((id) => <li key={id}><button type="button" onClick={() => { onPick(id); onClose(); }}>{nameOf.get(id) ?? id}</button></li>)}</ul>
+                </section>
+              );
+            })}
+          </div>
+        )}
         <ul className="hero-find-list" id="find-list">
           {list.map((n) => {
             const f = areas?.figures.get(n.id);
-            const fig = f ? (f.q ? `median ${formatCount(f.q.p50)}, 80% range ${formatCount(f.q.p10)} to ${formatCount(f.q.p90)}` : "not reached: 0 homes") : "no figure";
+            const fig = !areas ? "" : f ? (f.q ? `median ${formatCount(f.q.p50)}, 80% range ${formatCount(f.q.p10)} to ${formatCount(f.q.p90)}` : "not reached: 0 homes") : "no figure";
             return <li key={n.id}><button type="button" onClick={() => { onPick(n.id); onClose(); }}>{n.name}<span>{fig}</span></button></li>;
           })}
         </ul>

@@ -169,6 +169,9 @@ function WorkspaceView() {
   }, []);
   const lastYear = ws ? ws.forecast_years[ws.forecast_years.length - 1]! : 2031;
   const [rawView, setView] = useState<View>(() => parseView(window.location.search, 2031));
+  // front lane (judging panel): "Test your bill text" on the map opens /workspace/?state=PA#test-bill; the section is
+  // opened, scrolled to and its text box focused once the workspace has loaded
+  const [testBill] = useState(() => window.location.hash === "#test-bill");
   const [user, setUser] = useState<Settings>(() => parseLevers(window.location.search));
   const [cmp, setCmp] = useState<string>(() => new URLSearchParams(window.location.search).get("cmp") ?? "");
   // D-442: your own scenario (kept in the address) and your mapped bill (kept in this browser only)
@@ -209,6 +212,16 @@ function WorkspaceView() {
   // D-392: the freeze-5 funnel, Pencils and lens bundles for the area in scope (the legacy funnel shows while they are absent)
   const f5 = useF5(rawView.state === "PA" ? rawView.geo : null);
 
+  const ready = !!(pa.answers && nhA.answers && answers && hist && ws && geo && hero && nhB && lv && acc);
+  useEffect(() => {
+    if (!testBill || !ready) return;
+    const t = window.setTimeout(() => {
+      const d = document.getElementById("test-bill");
+      d?.scrollIntoView({ block: "start" });
+      d?.querySelector<HTMLTextAreaElement>("textarea")?.focus({ preventScroll: true });
+    }, 50);
+    return () => window.clearTimeout(t);
+  }, [testBill, ready]);
   if (err) return <main className="ws"><p role="alert" className="ws-note">The workspace could not load its files: {err}</p></main>;
   if (!pa.answers || !nhA.answers || !answers || !hist || !ws || !geo || !hero || !nhB || !lv || !acc) return <main className="ws"><p aria-live="polite" className="ws-note">Loading the workspace.</p></main>;
 
@@ -535,7 +548,7 @@ function WorkspaceView() {
               <summary className="ws-h3">Build your own scenario</summary>
               <OwnScenario f={lv} state={own} onChange={setOwn} geo={view.geo} areaName={name} />
             </details>
-            <details className="ws-own-part" open={!!mapped}>
+            <details className="ws-own-part" id="test-bill" open={!!mapped || testBill}>
               <summary className="ws-h3">Map a bill's text</summary>
               <BillUpload f={lv} geo={view.geo} areaName={name} value={mapped} onChange={setMapped} onOpen={(x) => { setOwn(x); document.getElementById("ws-own")?.scrollIntoView(); }} />
             </details>

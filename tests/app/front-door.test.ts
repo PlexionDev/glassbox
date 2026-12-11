@@ -106,7 +106,7 @@ test("load sequence: the United States first with Pennsylvania in the State menu
   assert.match(src, /useState\(\(\) => !readParam\("state"\) && !readParam\("bill"\)\)/, "the hold only without a state or bill in the address");
   assert.match(src, /const menuState = holding && sel === "US" \? HOME_STATE : sel;/);
   assert.match(src, /state: sel === "US" \? null : sel/, "state=PA is written only once the map is in Pennsylvania");
-  for (const where of ["const choose = (abbr: string) => { endHold();", "onChange={(e) => { endHold(); setChoiceId", "onChange={(e) => { endHold(); setEconomy", "onClick={() => { endHold(); setLevel", "const touched = () => { stopDrift(); endHold(); };"]) assert.ok(src.includes(where), where);
+  for (const where of ["const choose = (abbr: string) => { endHold(); autoBill.current = false;", "onChange={(e) => { endHold(); autoBill.current = false; setChoiceId", "onChange={(e) => { endHold(); setEconomy", "onClick={() => { endHold(); setLevel", "const touched = () => { stopDrift(); endHold(); };"]) assert.ok(src.includes(where), where);
 });
 
 test("hover: the area under the pointer is outlined and named (state, county, House or Senate district), for the mouse only", () => {
@@ -235,4 +235,10 @@ test("zooming out stops at the whole country: no world copies, bounds around Nor
   assert.match(src, /m\.on\("resize", \(\) => limitZoomOut\(m, el\.current\)\);/);
   assert.match(src, /sky: \{ "sky-color": c\.mapBg/);
   assert.match(read("app/src/theme/hero.css"), /^\.hero \{[^}]*background: var\(--hero-map-bg\); \}/m);
+});
+
+test("the reading panel has a mount point for the labels lane's KnownFacts, drawn where the confidence pill was", () => {
+  const src = read("app/src/components/hero/HeroPanel.tsx");
+  assert.match(src, /knownFacts\?: ReactNode/);
+  assert.match(src, /<div className="hero-known-facts" data-slot="known-facts">\{knownFacts\}<\/div>/);
 });

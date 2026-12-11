@@ -279,3 +279,14 @@
 }
 /* a11y lane (docs/ACCESSIBILITY-CHECK.md): the focusable map canvas shows its focus inside its own edge */
 .hero .maplibregl-canvas:focus-visible { outline: 3px solid var(--hero-focus-ring); outline-offset: -4px; }
+.hero-known-facts { flex: 0 0 auto; }
+
+/* judging panel: Find by place name, the bill-text entry point */
+.hero-find-btn { align-self: flex-start; margin: 0 0 8px; height: 34px; font-size: 13px; }
+.hero-find-places { border-bottom: 1px solid var(--hero-line); margin: 8px 0 4px; padding-bottom: 8px; }
+.hero-find-place h3 { font-size: 15px; margin: 10px 0 2px; }
+.hero-find-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 6px 0; }
+.hero-find-chips button { font: inherit; font-size: 13px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--hero-line); background: #ffffff; color: var(--hero-ink); cursor: pointer; }
+.hero-find-chips button:hover, .hero-find-chips button:focus-visible { border-color: var(--hero-cobalt); }
+.hero-test-bill { white-space: nowrap; }
+.hero-area-why { font-size: 13px; color: var(--hero-ink-soft); margin: 6px 0; }

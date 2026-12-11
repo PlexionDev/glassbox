@@ -123,7 +123,7 @@ test("state map file: counties, House and Senate read with their ids and names; 
 
 test("the map loads only the chosen state's file, hides tabs it has no shapes for and says which are not yet built", () => {
   const src = read("app/src/components/hero/FrontDoor.tsx");
-  assert.match(src, /if \(sel === "US" \|\| sel === "PA"\) return;\s*let live = true;\s*void loadStateMap\(sel\)/, "no file on the United States view; Pennsylvania keeps hero/geo.json");
+  assert.match(src, /if \(sel === "US" \|\| sel === "PA"\) return;\s*let live = true;\s*void loadStateMap\(sel, BASE\)/, "no file on the United States view; Pennsylvania keeps hero/geo.json");
   assert.match(src, /\(\["counties", "house", "senate"\] as const\)\.filter\(\(l\) => areaGeo\[l\]\.features\.length > 0\)/);
   assert.match(src, /: not yet for this state\./);
   assert.match(src, /title = areaLabel\(level, raw, id, sel\)/, "hover names on the loaded layers");
