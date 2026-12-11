@@ -357,3 +357,10 @@ html { scroll-padding-top: 150px; }
 /* a11y lane (docs/ACCESSIBILITY-CHECK.md): text for screen readers only (the workspace does not load theme.css) */
 .visually-hidden { position: absolute; left: 0; top: 0; width: 1px; height: 1px; padding: 0; margin: -1px; border: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .maplibregl-canvas:focus-visible { outline: 3px solid var(--hero-focus-ring); outline-offset: -3px; }
+/* upload lane: contradictions side by side; the Pennsylvania-only line in other states */
+.upl-contra { display: grid; gap: 6px; }
+.upl-contra p { margin: 0; }
+.upl-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.upl-side { background: var(--hero-card); border: 1px solid var(--hero-line); border-radius: 8px; padding: 8px 10px; display: grid; gap: 6px; align-content: start; }
+.upl-side-set { font-weight: 600; color: var(--hero-ink); }
+.upl-avail a { font-weight: 600; }
