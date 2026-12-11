@@ -34,17 +34,33 @@ access:
 pages:
   - {url: "https://content.leg.colorado.gov/agencies/legislative-council-staff/individual-income-tax%C2%A0", file: "individual-income-tax.html"}
   - {url: "https://content.leg.colorado.gov/agencies/legislative-council-staff/sales-and-use-taxes%C2%A0", file: "sales-and-use-tax.html"}
+  - {url: "https://www.irs.gov/irb/2026-48_irb", file: "irb_2026-48.html"}
 rates_entry:
   name: Colorado
   rates:
     personal_income_tax:
-      value: 0.044
-      label: measured
-      source: fiscal_co_tax_rates (Colorado Legislative Council Staff, Online Tax Handbook, Individual Income Tax page)
+      # flat rate with the federal standard deduction taken off, done the Kansas way: the effective rate for each county
+      # is worked out in pipeline/fiscal.py from the county's median household income (ACS B19013) and married-couple share (B11001)
+      value: null
+      label: estimated
+      why_estimated: The flat rate is statutory and the federal standard deduction is the amount the Internal Revenue Service publishes for 2027, the latest year it publishes; Colorado taxes federal taxable income, so that deduction is taken off and there is no personal exemption. The household the rate is worked out for (the county median household income, married couples filing jointly and other households singly, no dependents, standard deduction) is an assumption, applied to construction wages.
+      source: fiscal_co_tax_rates (Colorado Legislative Council Staff, Online Tax Handbook, Individual Income Tax page; Internal Revenue Bulletin 2026-48, Rev. Proc. 2026-35, standard deduction for 2027)
       page: individual-income-tax.html
       must_contain: ["Federal taxable income serves as the base for Colorado income tax.", "a “flat” tax rate of 4.40 percent is applied to federal taxable income after adjusting for state additions and subtractions"]
-      citation: C.R.S. 39-22-104
-      note: The flat rate is applied to construction wages; Colorado taxes federal taxable income, so the federal standard deduction is not taken off and the amount leans high, and any temporary rate cut in a year when state revenue is over its limit is not counted.
+      also:
+        irb_2026-48.html:
+          - "Rev. Proc. 2026-35, page 988. This revenue procedure sets forth inflation-adjusted items for 2027"
+          - "For taxable years beginning in 2027, the standard deduction amounts under § 63(c)(2) are as follows:"
+          - "Married Individuals Filing Joint Returns and Surviving Spouses (§ 1(j)(2)(A)) $33,200"
+          - "Unmarried Individuals (other than Surviving Spouses and Heads of Households) (§ 1(j)(2)(C)) $16,600"
+      citation: C.R.S. 39-22-104 (rate on federal taxable income); federal standard deduction for 2027 under 26 U.S.C. 63(c), Rev. Proc. 2026-35 section .15
+      brackets:
+        single: [[null, 0.044]]
+        joint: [[null, 0.044]]
+      standard_deduction: {single: 16600, joint: 33200}
+      exemption: {single: 0, joint: 0}
+      income_basis: ACS 2020-2024 5-year B19013 (median household income) and B11001 (married-couple share of households), county
+      screen_note: Uses the 4.40 percent rate after the federal standard deduction for 2027; any temporary rate cut in a year when state revenue is over its limit is not counted.
     sales_use_tax_state:
       value: 0.029
       label: measured

@@ -21743,12 +21743,671 @@
    "source": "fiscal_ga_tax_rates"
   },
   {
+   "bytes": 5218740,
+   "file": "it511_2025.pdf",
+   "sha256": "ae43633e68ca423609607b0f93b1ebcd6056bce06ffb91829c448292e48a693f",
+   "source": "fiscal_ga_tax_rates"
+  },
+  {
    "bytes": 118276,
    "file": "tax-rates.html",
    "sha256": "126c55a4c4b14be3a3d7616ec418351c11790aca56c37ba6ecb2dbcc46f50a49",
    "source": "fiscal_ga_tax_rates"
+  },
+  {
+   "bytes": 17917916,
+   "file": "acsdt5y2024-b19013.dat",
+   "sha256": "b25a176b0e6c339b6f3a2a0d3d8446bf06f5f080b4395993ec9a8313efb1c229",
+   "source": "fiscal_acs5_values"
+  },
+  {
+   "bytes": 45827971,
+   "file": "acsdt5y2024-b11001.dat",
+   "sha256": "77200c3d9c0d99773bc7f78208bc96f25170e5d4d175a5de320620b478ceaff5",
+   "source": "fiscal_acs5_values"
   }
  ],
+ "income_basis": {
+  "counties": {
+   "13001": {
+    "married_couple_share": 0.5183,
+    "median_household_income": 46651.0
+   },
+   "13003": {
+    "married_couple_share": 0.5326,
+    "median_household_income": 42347.0
+   },
+   "13005": {
+    "married_couple_share": 0.4565,
+    "median_household_income": 44694.0
+   },
+   "13007": {
+    "married_couple_share": 0.4386,
+    "median_household_income": 46012.0
+   },
+   "13009": {
+    "married_couple_share": 0.3746,
+    "median_household_income": 54403.0
+   },
+   "13011": {
+    "married_couple_share": 0.5961,
+    "median_household_income": 77063.0
+   },
+   "13013": {
+    "married_couple_share": 0.5459,
+    "median_household_income": 80653.0
+   },
+   "13015": {
+    "married_couple_share": 0.5637,
+    "median_household_income": 82243.0
+   },
+   "13017": {
+    "married_couple_share": 0.4126,
+    "median_household_income": 41758.0
+   },
+   "13019": {
+    "married_couple_share": 0.5225,
+    "median_household_income": 52876.0
+   },
+   "13021": {
+    "married_couple_share": 0.3367,
+    "median_household_income": 51234.0
+   },
+   "13023": {
+    "married_couple_share": 0.5189,
+    "median_household_income": 62008.0
+   },
+   "13025": {
+    "married_couple_share": 0.517,
+    "median_household_income": 58239.0
+   },
+   "13027": {
+    "married_couple_share": 0.4171,
+    "median_household_income": 46807.0
+   },
+   "13029": {
+    "married_couple_share": 0.6112,
+    "median_household_income": 103408.0
+   },
+   "13031": {
+    "married_couple_share": 0.3714,
+    "median_household_income": 58810.0
+   },
+   "13033": {
+    "married_couple_share": 0.433,
+    "median_household_income": 53014.0
+   },
+   "13035": {
+    "married_couple_share": 0.5011,
+    "median_household_income": 69241.0
+   },
+   "13037": {
+    "married_couple_share": 0.361,
+    "median_household_income": 46940.0
+   },
+   "13039": {
+    "married_couple_share": 0.5155,
+    "median_household_income": 74378.0
+   },
+   "13043": {
+    "married_couple_share": 0.5007,
+    "median_household_income": 49581.0
+   },
+   "13045": {
+    "married_couple_share": 0.5153,
+    "median_household_income": 73714.0
+   },
+   "13047": {
+    "married_couple_share": 0.5437,
+    "median_household_income": 74639.0
+   },
+   "13049": {
+    "married_couple_share": 0.3898,
+    "median_household_income": 61276.0
+   },
+   "13051": {
+    "married_couple_share": 0.3956,
+    "median_household_income": 71097.0
+   },
+   "13053": {
+    "married_couple_share": 0.5429,
+    "median_household_income": 61042.0
+   },
+   "13055": {
+    "married_couple_share": 0.4107,
+    "median_household_income": 50285.0
+   },
+   "13057": {
+    "married_couple_share": 0.6098,
+    "median_household_income": 108115.0
+   },
+   "13059": {
+    "married_couple_share": 0.2881,
+    "median_household_income": 53625.0
+   },
+   "13061": {
+    "married_couple_share": 0.2981,
+    "median_household_income": 49147.0
+   },
+   "13063": {
+    "married_couple_share": 0.3205,
+    "median_household_income": 59806.0
+   },
+   "13065": {
+    "married_couple_share": 0.5033,
+    "median_household_income": 45847.0
+   },
+   "13067": {
+    "married_couple_share": 0.4929,
+    "median_household_income": 102738.0
+   },
+   "13069": {
+    "married_couple_share": 0.4237,
+    "median_household_income": 50683.0
+   },
+   "13071": {
+    "married_couple_share": 0.3953,
+    "median_household_income": 49341.0
+   },
+   "13073": {
+    "married_couple_share": 0.5739,
+    "median_household_income": 95592.0
+   },
+   "13075": {
+    "married_couple_share": 0.473,
+    "median_household_income": 53651.0
+   },
+   "13077": {
+    "married_couple_share": 0.5808,
+    "median_household_income": 95548.0
+   },
+   "13079": {
+    "married_couple_share": 0.5582,
+    "median_household_income": 67116.0
+   },
+   "13081": {
+    "married_couple_share": 0.3928,
+    "median_household_income": 45105.0
+   },
+   "13083": {
+    "married_couple_share": 0.5732,
+    "median_household_income": 64568.0
+   },
+   "13085": {
+    "married_couple_share": 0.5901,
+    "median_household_income": 92991.0
+   },
+   "13087": {
+    "married_couple_share": 0.3876,
+    "median_household_income": 53317.0
+   },
+   "13089": {
+    "married_couple_share": 0.3701,
+    "median_household_income": 80644.0
+   },
+   "13091": {
+    "married_couple_share": 0.4512,
+    "median_household_income": 51587.0
+   },
+   "13093": {
+    "married_couple_share": 0.4284,
+    "median_household_income": 60987.0
+   },
+   "13095": {
+    "married_couple_share": 0.2653,
+    "median_household_income": 49044.0
+   },
+   "13097": {
+    "married_couple_share": 0.4796,
+    "median_household_income": 82984.0
+   },
+   "13099": {
+    "married_couple_share": 0.3721,
+    "median_household_income": 54083.0
+   },
+   "13101": {
+    "married_couple_share": 0.6332,
+    "median_household_income": 59489.0
+   },
+   "13103": {
+    "married_couple_share": 0.575,
+    "median_household_income": 88438.0
+   },
+   "13105": {
+    "married_couple_share": 0.4563,
+    "median_household_income": 58450.0
+   },
+   "13107": {
+    "married_couple_share": 0.4205,
+    "median_household_income": 52772.0
+   },
+   "13109": {
+    "married_couple_share": 0.4366,
+    "median_household_income": 53259.0
+   },
+   "13111": {
+    "married_couple_share": 0.5321,
+    "median_household_income": 57073.0
+   },
+   "13113": {
+    "married_couple_share": 0.6142,
+    "median_household_income": 111978.0
+   },
+   "13115": {
+    "married_couple_share": 0.4772,
+    "median_household_income": 65565.0
+   },
+   "13117": {
+    "married_couple_share": 0.7054,
+    "median_household_income": 143784.0
+   },
+   "13119": {
+    "married_couple_share": 0.4928,
+    "median_household_income": 53046.0
+   },
+   "13121": {
+    "married_couple_share": 0.3536,
+    "median_household_income": 95292.0
+   },
+   "13123": {
+    "married_couple_share": 0.5726,
+    "median_household_income": 74499.0
+   },
+   "13125": {
+    "married_couple_share": 0.5405,
+    "median_household_income": 54934.0
+   },
+   "13127": {
+    "married_couple_share": 0.4596,
+    "median_household_income": 69799.0
+   },
+   "13129": {
+    "married_couple_share": 0.5349,
+    "median_household_income": 63650.0
+   },
+   "13131": {
+    "married_couple_share": 0.43,
+    "median_household_income": 58980.0
+   },
+   "13133": {
+    "married_couple_share": 0.5385,
+    "median_household_income": 86272.0
+   },
+   "13135": {
+    "married_couple_share": 0.5365,
+    "median_household_income": 87890.0
+   },
+   "13137": {
+    "married_couple_share": 0.5754,
+    "median_household_income": 67309.0
+   },
+   "13139": {
+    "married_couple_share": 0.5459,
+    "median_household_income": 80901.0
+   },
+   "13141": {
+    "married_couple_share": 0.4377,
+    "median_household_income": 40082.0
+   },
+   "13143": {
+    "married_couple_share": 0.6086,
+    "median_household_income": 72127.0
+   },
+   "13145": {
+    "married_couple_share": 0.634,
+    "median_household_income": 97302.0
+   },
+   "13147": {
+    "married_couple_share": 0.4928,
+    "median_household_income": 59385.0
+   },
+   "13149": {
+    "married_couple_share": 0.5145,
+    "median_household_income": 65868.0
+   },
+   "13151": {
+    "married_couple_share": 0.4906,
+    "median_household_income": 83146.0
+   },
+   "13153": {
+    "married_couple_share": 0.4857,
+    "median_household_income": 80698.0
+   },
+   "13155": {
+    "married_couple_share": 0.4726,
+    "median_household_income": 51384.0
+   },
+   "13157": {
+    "married_couple_share": 0.6517,
+    "median_household_income": 89544.0
+   },
+   "13159": {
+    "married_couple_share": 0.5013,
+    "median_household_income": 60134.0
+   },
+   "13161": {
+    "married_couple_share": 0.4406,
+    "median_household_income": 40283.0
+   },
+   "13163": {
+    "married_couple_share": 0.4347,
+    "median_household_income": 53014.0
+   },
+   "13165": {
+    "married_couple_share": 0.4652,
+    "median_household_income": 44389.0
+   },
+   "13167": {
+    "married_couple_share": 0.41,
+    "median_household_income": 51028.0
+   },
+   "13169": {
+    "married_couple_share": 0.5566,
+    "median_household_income": 75500.0
+   },
+   "13171": {
+    "married_couple_share": 0.4433,
+    "median_household_income": 67062.0
+   },
+   "13173": {
+    "married_couple_share": 0.5449,
+    "median_household_income": 47186.0
+   },
+   "13175": {
+    "married_couple_share": 0.441,
+    "median_household_income": 55010.0
+   },
+   "13177": {
+    "married_couple_share": 0.5854,
+    "median_household_income": 89168.0
+   },
+   "13179": {
+    "married_couple_share": 0.4504,
+    "median_household_income": 60456.0
+   },
+   "13181": {
+    "married_couple_share": 0.5429,
+    "median_household_income": 56907.0
+   },
+   "13183": {
+    "married_couple_share": 0.5273,
+    "median_household_income": 68808.0
+   },
+   "13185": {
+    "married_couple_share": 0.4191,
+    "median_household_income": 58541.0
+   },
+   "13187": {
+    "married_couple_share": 0.577,
+    "median_household_income": 77448.0
+   },
+   "13189": {
+    "married_couple_share": 0.4483,
+    "median_household_income": 56733.0
+   },
+   "13191": {
+    "married_couple_share": 0.465,
+    "median_household_income": 50273.0
+   },
+   "13193": {
+    "married_couple_share": 0.309,
+    "median_household_income": 41031.0
+   },
+   "13195": {
+    "married_couple_share": 0.5069,
+    "median_household_income": 61963.0
+   },
+   "13197": {
+    "married_couple_share": 0.501,
+    "median_household_income": 51667.0
+   },
+   "13199": {
+    "married_couple_share": 0.4544,
+    "median_household_income": 57340.0
+   },
+   "13201": {
+    "married_couple_share": 0.405,
+    "median_household_income": 51425.0
+   },
+   "13205": {
+    "married_couple_share": 0.3869,
+    "median_household_income": 57613.0
+   },
+   "13207": {
+    "married_couple_share": 0.6111,
+    "median_household_income": 83183.0
+   },
+   "13209": {
+    "married_couple_share": 0.5097,
+    "median_household_income": 51941.0
+   },
+   "13211": {
+    "married_couple_share": 0.5784,
+    "median_household_income": 78111.0
+   },
+   "13213": {
+    "married_couple_share": 0.5483,
+    "median_household_income": 69253.0
+   },
+   "13215": {
+    "married_couple_share": 0.355,
+    "median_household_income": 58073.0
+   },
+   "13217": {
+    "married_couple_share": 0.4977,
+    "median_household_income": 77179.0
+   },
+   "13219": {
+    "married_couple_share": 0.7224,
+    "median_household_income": 121217.0
+   },
+   "13221": {
+    "married_couple_share": 0.5311,
+    "median_household_income": 75034.0
+   },
+   "13223": {
+    "married_couple_share": 0.6153,
+    "median_household_income": 98031.0
+   },
+   "13225": {
+    "married_couple_share": 0.4441,
+    "median_household_income": 71293.0
+   },
+   "13227": {
+    "married_couple_share": 0.6086,
+    "median_household_income": 78930.0
+   },
+   "13229": {
+    "married_couple_share": 0.5563,
+    "median_household_income": 60517.0
+   },
+   "13231": {
+    "married_couple_share": 0.5856,
+    "median_household_income": 86719.0
+   },
+   "13233": {
+    "married_couple_share": 0.495,
+    "median_household_income": 58515.0
+   },
+   "13235": {
+    "married_couple_share": 0.4199,
+    "median_household_income": 50406.0
+   },
+   "13237": {
+    "married_couple_share": 0.5191,
+    "median_household_income": 72096.0
+   },
+   "13239": {
+    "married_couple_share": 0.3561,
+    "median_household_income": 40179.0
+   },
+   "13241": {
+    "married_couple_share": 0.5527,
+    "median_household_income": 67493.0
+   },
+   "13243": {
+    "married_couple_share": 0.2388,
+    "median_household_income": 28380.0
+   },
+   "13245": {
+    "married_couple_share": 0.3055,
+    "median_household_income": 55637.0
+   },
+   "13247": {
+    "married_couple_share": 0.4285,
+    "median_household_income": 77247.0
+   },
+   "13249": {
+    "married_couple_share": 0.5717,
+    "median_household_income": 56875.0
+   },
+   "13251": {
+    "married_couple_share": 0.4574,
+    "median_household_income": 52792.0
+   },
+   "13253": {
+    "married_couple_share": 0.4261,
+    "median_household_income": 49495.0
+   },
+   "13255": {
+    "married_couple_share": 0.4154,
+    "median_household_income": 62071.0
+   },
+   "13257": {
+    "married_couple_share": 0.4291,
+    "median_household_income": 54754.0
+   },
+   "13259": {
+    "married_couple_share": 0.2784,
+    "median_household_income": 33250.0
+   },
+   "13261": {
+    "married_couple_share": 0.3576,
+    "median_household_income": 42653.0
+   },
+   "13263": {
+    "married_couple_share": 0.3899,
+    "median_household_income": 41597.0
+   },
+   "13265": {
+    "married_couple_share": 0.3503,
+    "median_household_income": 52500.0
+   },
+   "13267": {
+    "married_couple_share": 0.4381,
+    "median_household_income": 50747.0
+   },
+   "13269": {
+    "married_couple_share": 0.3687,
+    "median_household_income": 41788.0
+   },
+   "13271": {
+    "married_couple_share": 0.4124,
+    "median_household_income": 50929.0
+   },
+   "13273": {
+    "married_couple_share": 0.3973,
+    "median_household_income": 46171.0
+   },
+   "13275": {
+    "married_couple_share": 0.4277,
+    "median_household_income": 60736.0
+   },
+   "13277": {
+    "married_couple_share": 0.4381,
+    "median_household_income": 53255.0
+   },
+   "13279": {
+    "married_couple_share": 0.4474,
+    "median_household_income": 52621.0
+   },
+   "13281": {
+    "married_couple_share": 0.5464,
+    "median_household_income": 59135.0
+   },
+   "13283": {
+    "married_couple_share": 0.4551,
+    "median_household_income": 55518.0
+   },
+   "13285": {
+    "married_couple_share": 0.4284,
+    "median_household_income": 56776.0
+   },
+   "13287": {
+    "married_couple_share": 0.3678,
+    "median_household_income": 36799.0
+   },
+   "13289": {
+    "married_couple_share": 0.474,
+    "median_household_income": 56324.0
+   },
+   "13291": {
+    "married_couple_share": 0.6038,
+    "median_household_income": 66176.0
+   },
+   "13293": {
+    "married_couple_share": 0.4309,
+    "median_household_income": 55429.0
+   },
+   "13295": {
+    "married_couple_share": 0.5241,
+    "median_household_income": 59469.0
+   },
+   "13297": {
+    "married_couple_share": 0.5703,
+    "median_household_income": 84945.0
+   },
+   "13299": {
+    "married_couple_share": 0.3709,
+    "median_household_income": 47448.0
+   },
+   "13301": {
+    "married_couple_share": 0.382,
+    "median_household_income": 44289.0
+   },
+   "13303": {
+    "married_couple_share": 0.3881,
+    "median_household_income": 46023.0
+   },
+   "13305": {
+    "married_couple_share": 0.4499,
+    "median_household_income": 53427.0
+   },
+   "13307": {
+    "married_couple_share": 0.4413,
+    "median_household_income": 46792.0
+   },
+   "13309": {
+    "married_couple_share": 0.4031,
+    "median_household_income": 40539.0
+   },
+   "13311": {
+    "married_couple_share": 0.6,
+    "median_household_income": 70666.0
+   },
+   "13313": {
+    "married_couple_share": 0.5029,
+    "median_household_income": 67070.0
+   },
+   "13315": {
+    "married_couple_share": 0.4633,
+    "median_household_income": 54138.0
+   },
+   "13317": {
+    "married_couple_share": 0.4142,
+    "median_household_income": 52043.0
+   },
+   "13319": {
+    "married_couple_share": 0.3717,
+    "median_household_income": 45465.0
+   },
+   "13321": {
+    "married_couple_share": 0.4477,
+    "median_household_income": 58694.0
+   }
+  },
+  "source": "ACS 2020-2024 5-year, tables B19013 and B11001 (fiscal_acs5_values)"
+ },
  "rates": {
   "local_sales_tax": {},
   "local_transfer_tax_split": null,
@@ -21758,11 +22417,35 @@
   },
   "rates": {
    "personal_income_tax": {
-    "citation": "O.C.G.A. 48-7-20 (rate), as published by the Department of Revenue for tax year 2026",
-    "label": "measured",
-    "screen_note": "Uses the 2026 flat rate of 4.99 percent on all wages; the standard deduction is not taken off and any lower rate set for later years is not counted, so the figure leans high.",
-    "source": "fiscal_ga_tax_rates (Georgia Department of Revenue, Important Tax Updates page, 2026 Income Tax Changes)",
-    "value": 0.0499
+    "brackets": {
+     "joint": [
+      [
+       null,
+       0.0499
+      ]
+     ],
+     "single": [
+      [
+       null,
+       0.0499
+      ]
+     ]
+    },
+    "citation": "O.C.G.A. 48-7-20 (rate), standard deduction as published by the Department of Revenue for tax year 2026; exemption for dependents only as stated in the 2025 IT-511 booklet",
+    "exemption": {
+     "joint": 0,
+     "single": 0
+    },
+    "income_basis": "ACS 2020-2024 5-year B19013 (median household income) and B11001 (married-couple share of households), county",
+    "label": "estimated",
+    "screen_note": "Uses the 2026 flat rate of 4.99 percent after the 2026 standard deduction; any lower rate set for later years is not counted, so the figure leans high.",
+    "source": "fiscal_ga_tax_rates (Georgia Department of Revenue, Important Tax Updates page, 2026 Income Tax Changes; 2025 IT-511 Individual Income Tax booklet, dependent exemption)",
+    "standard_deduction": {
+     "joint": 30000,
+     "single": 15000
+    },
+    "value": null,
+    "why_estimated": "The flat rate and the standard deductions are the Department of Revenue's published 2026 figures, and Georgia allows no personal exemption for the taxpayer or spouse, only one for dependents; the household the rate is worked out for (the county median household income, married couples filing jointly and other households singly, no dependents, standard deduction) is an assumption, applied to construction wages."
    },
    "sales_use_tax_state": {
     "citation": "O.C.G.A. 48-8-30",
@@ -21795,6 +22478,8 @@
   "fiscal_acs5_values": {
    "access_date": "2026-11-08",
    "files": {
+    "acsdt5y2024-b11001.dat": "2026-11-11",
+    "acsdt5y2024-b19013.dat": "2026-11-11",
     "acsdt5y2024-b25077.dat": "2026-11-11",
     "acsdt5y2024-b25103.dat": "2026-11-11",
     "acsdt5y2024-b25107.dat": "2026-11-11"
@@ -21868,6 +22553,7 @@
    "access_date": "2026-12-10",
    "files": {
     "important-tax-updates.html": "2026-12-10",
+    "it511_2025.pdf": "2026-12-11",
     "tax-rates.html": "2026-12-10"
    },
    "license": "Public government record; statutory tax rates are facts of law (O.C.G.A. 48-8-30, 48-7-20, 48-6-1), stated with citation",

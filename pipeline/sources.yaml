@@ -2667,8 +2667,9 @@ sources:
     access_date: 2026-12-10
     access_method: http_download
     cleaning: Rates read from the statute pages and checked in code against the stated text (pipeline/fiscal_rates.d/26.yaml).
-    limitations: City income taxes are not read; the Department of Treasury's yearly figures (the rate as determined for each
-      tax year and the inflation adjusted personal exemption) are not read, because its site refuses automated access.
+    limitations: City income taxes are not read; the Department of Treasury's yearly figures are not read, because its site
+      refuses automated access, so the personal exemption is the 2025 amount stated in the Legislature's Taxpayer's Guide (www.legislature.mi.gov/publications/TaxpayerGuide.pdf)
+      and any rate the Treasury sets for a later year is not read.
 
   - id: fiscal_mn_tax_rates
     name: Minnesota Department of Revenue tax pages (state sales and use tax, individual income tax brackets and standard deduction,

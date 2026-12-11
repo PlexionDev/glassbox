@@ -34,16 +34,36 @@ pages:
   - {url: "https://revenue.iowa.gov/press-release/2025-10-21/idr-announces-2026-individual-income-tax-and-interest-rates", file: "press_2026_rates.html"}
   - {url: "https://revenue.iowa.gov/iowa-sales-and-use-tax-guide", file: "sales_use_tax_guide.html"}
   - {url: "https://www.legis.iowa.gov/docs/code/2026/428A.html", file: "code_428A.html"}
+  - {url: "https://www.irs.gov/irb/2026-48_irb", file: "irb_2026-48.html"}
+  - {url: "https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax/1040-expanded-instructions/federal-taxable-income", file: "ia1040_federal_taxable_income.html"}
 rates_entry:
   name: Iowa
   rates:
     personal_income_tax:
-      value: 0.038
-      label: measured
-      source: "fiscal_ia_tax_rates (Iowa Department of Revenue, press release of 2025-10-21, 2026 individual income tax rate)"
+      # flat rate with the federal standard deduction taken off, done the Kansas way: the effective rate for each county
+      # is worked out in pipeline/fiscal.py from the county's median household income (ACS B19013) and married-couple share (B11001)
+      value: null
+      label: estimated
+      why_estimated: The flat rate is statutory and the federal standard deduction is the amount the Internal Revenue Service publishes for 2027, the latest year it publishes; Iowa starts from federal taxable income, so that deduction is taken off. Iowa's personal exemption is a tax credit, not a deduction, and is not counted, so the rate leans slightly high. The household the rate is worked out for (the county median household income, married couples filing jointly and other households singly, no dependents, standard deduction) is an assumption, applied to construction wages.
+      source: "fiscal_ia_tax_rates (Iowa Department of Revenue, press release of 2025-10-21, 2026 individual income tax rate; IA 1040 instructions, Line 2, Federal Taxable Income; Internal Revenue Bulletin 2026-48, Rev. Proc. 2026-35, standard deduction for 2027)"
       page: press_2026_rates.html
       must_contain: ["Iowa law provides for a flat tax rate of 3.8 percent.", "In 2026, all levels of taxable individual income will be subject to this rate."]
-      citation: Iowa Code 422.5A, as amended by 2024 Iowa Acts, Senate File 2442 (flat rate of 3.8 percent from tax year 2025)
+      also:
+        irb_2026-48.html:
+          - "Rev. Proc. 2026-35, page 988. This revenue procedure sets forth inflation-adjusted items for 2027"
+          - "For taxable years beginning in 2027, the standard deduction amounts under § 63(c)(2) are as follows:"
+          - "Married Individuals Filing Joint Returns and Surviving Spouses (§ 1(j)(2)(A)) $33,200"
+          - "Unmarried Individuals (other than Surviving Spouses and Heads of Households) (§ 1(j)(2)(C)) $16,600"
+        ia1040_federal_taxable_income.html:
+          - "Line 02: Federal Taxable Income"
+          - "Enter your federal taxable income as reported on federal 1040, line 15."
+      citation: Iowa Code 422.5A, as amended by 2024 Iowa Acts, Senate File 2442 (flat rate of 3.8 percent from tax year 2025); IA 1040 line 2 (federal taxable income); federal standard deduction for 2027 under 26 U.S.C. 63(c), Rev. Proc. 2026-35 section .15
+      brackets:
+        single: [[null, 0.038]]
+        joint: [[null, 0.038]]
+      standard_deduction: {single: 16600, joint: 33200}
+      exemption: {single: 0, joint: 0}
+      income_basis: ACS 2020-2024 5-year B19013 (median household income) and B11001 (married-couple share of households), county
     sales_use_tax_state:
       value: 0.06
       label: measured

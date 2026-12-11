@@ -34,19 +34,33 @@ pages:
   - {url: "https://dor.georgia.gov/taxes/important-tax-updates", file: "important-tax-updates.html"}
   - {url: "https://dor.georgia.gov/tax-rates", file: "tax-rates.html"}
   - {url: "https://dor.georgia.gov/real-estate-transfer-tax", file: "real-estate-transfer-tax.html"}
+  - {url: "https://dor.georgia.gov/document/document/2025-it-511-individual-income-tax-booklet/download", file: "it511_2025.pdf"}
 rates_entry:
   name: Georgia
   rates:
     personal_income_tax:
-      value: 0.0499
-      label: measured
-      source: fiscal_ga_tax_rates (Georgia Department of Revenue, Important Tax Updates page, 2026 Income Tax Changes)
+      # flat rate with the standard deduction taken off, done the Kansas way: the effective rate for each county is worked
+      # out in pipeline/fiscal.py from the county's median household income (ACS B19013) and married-couple share (B11001)
+      value: null
+      label: estimated
+      why_estimated: The flat rate and the standard deductions are the Department of Revenue's published 2026 figures, and Georgia allows no personal exemption for the taxpayer or spouse, only one for dependents; the household the rate is worked out for (the county median household income, married couples filing jointly and other households singly, no dependents, standard deduction) is an assumption, applied to construction wages.
+      source: fiscal_ga_tax_rates (Georgia Department of Revenue, Important Tax Updates page, 2026 Income Tax Changes; 2025 IT-511 Individual Income Tax booklet, dependent exemption)
       page: important-tax-updates.html
       must_contain:
         - "2026 Income Tax Changes The Georgia income tax rate has been reduced to a flat rate of 4.99%."
         - "The Georgia standard deduction has been increased to $15,000 for single taxpayers, heads of households, and married taxpayers filing separately, or $30,000 for married taxpayers filing jointly"
-      citation: O.C.G.A. 48-7-20 (rate), as published by the Department of Revenue for tax year 2026
-      screen_note: Uses the 2026 flat rate of 4.99 percent on all wages; the standard deduction is not taken off and any lower rate set for later years is not counted, so the figure leans high.
+      also:
+        it511_2025.pdf:
+          - "Do not include yourself, your spouse, and/or dependent unborn children."
+          - "Lines 14: Dependent Exemption Multiply the number of dependents on Line 7c by $4,000 and enter the total."
+      citation: O.C.G.A. 48-7-20 (rate), standard deduction as published by the Department of Revenue for tax year 2026; exemption for dependents only as stated in the 2025 IT-511 booklet
+      brackets:
+        single: [[null, 0.0499]]
+        joint: [[null, 0.0499]]
+      standard_deduction: {single: 15000, joint: 30000}
+      exemption: {single: 0, joint: 0}
+      income_basis: ACS 2020-2024 5-year B19013 (median household income) and B11001 (married-couple share of households), county
+      screen_note: Uses the 2026 flat rate of 4.99 percent after the 2026 standard deduction; any lower rate set for later years is not counted, so the figure leans high.
     sales_use_tax_state:
       value: 0.04
       label: measured

@@ -8971,12 +8971,291 @@
    "source": "fiscal_co_tax_rates"
   },
   {
+   "bytes": 890965,
+   "file": "irb_2026-48.html",
+   "sha256": "64a7377957ae503b5e50a6c3c56590b0ffab5c5b654b7f1fd99abad8dbc9a4af",
+   "source": "fiscal_co_tax_rates"
+  },
+  {
    "bytes": 55313,
    "file": "sales-and-use-tax.html",
    "sha256": "6923a77e7e4f12da90eb38122b740566a5e359267512d8138b4688c950bc5612",
    "source": "fiscal_co_tax_rates"
+  },
+  {
+   "bytes": 17917916,
+   "file": "acsdt5y2024-b19013.dat",
+   "sha256": "b25a176b0e6c339b6f3a2a0d3d8446bf06f5f080b4395993ec9a8313efb1c229",
+   "source": "fiscal_acs5_values"
+  },
+  {
+   "bytes": 45827971,
+   "file": "acsdt5y2024-b11001.dat",
+   "sha256": "77200c3d9c0d99773bc7f78208bc96f25170e5d4d175a5de320620b478ceaff5",
+   "source": "fiscal_acs5_values"
   }
  ],
+ "income_basis": {
+  "counties": {
+   "08001": {
+    "married_couple_share": 0.4946,
+    "median_household_income": 94571.0
+   },
+   "08003": {
+    "married_couple_share": 0.3867,
+    "median_household_income": 55397.0
+   },
+   "08005": {
+    "married_couple_share": 0.4839,
+    "median_household_income": 101087.0
+   },
+   "08007": {
+    "married_couple_share": 0.6394,
+    "median_household_income": 83065.0
+   },
+   "08009": {
+    "married_couple_share": 0.4285,
+    "median_household_income": 46215.0
+   },
+   "08011": {
+    "married_couple_share": 0.424,
+    "median_household_income": 50179.0
+   },
+   "08013": {
+    "married_couple_share": 0.4418,
+    "median_household_income": 103994.0
+   },
+   "08014": {
+    "married_couple_share": 0.5052,
+    "median_household_income": 123874.0
+   },
+   "08015": {
+    "married_couple_share": 0.5462,
+    "median_household_income": 84132.0
+   },
+   "08017": {
+    "married_couple_share": 0.5962,
+    "median_household_income": 70865.0
+   },
+   "08019": {
+    "married_couple_share": 0.4757,
+    "median_household_income": 94577.0
+   },
+   "08021": {
+    "married_couple_share": 0.4861,
+    "median_household_income": 50978.0
+   },
+   "08023": {
+    "married_couple_share": 0.4361,
+    "median_household_income": 36861.0
+   },
+   "08025": {
+    "married_couple_share": 0.445,
+    "median_household_income": 48826.0
+   },
+   "08027": {
+    "married_couple_share": 0.5037,
+    "median_household_income": 72674.0
+   },
+   "08029": {
+    "married_couple_share": 0.4688,
+    "median_household_income": 57774.0
+   },
+   "08031": {
+    "married_couple_share": 0.3322,
+    "median_household_income": 94718.0
+   },
+   "08033": {
+    "married_couple_share": 0.6635,
+    "median_household_income": 64907.0
+   },
+   "08035": {
+    "married_couple_share": 0.6414,
+    "median_household_income": 149594.0
+   },
+   "08037": {
+    "married_couple_share": 0.505,
+    "median_household_income": 104096.0
+   },
+   "08039": {
+    "married_couple_share": 0.7079,
+    "median_household_income": 132685.0
+   },
+   "08041": {
+    "married_couple_share": 0.5249,
+    "median_household_income": 90363.0
+   },
+   "08043": {
+    "married_couple_share": 0.4731,
+    "median_household_income": 62664.0
+   },
+   "08045": {
+    "married_couple_share": 0.5288,
+    "median_household_income": 91131.0
+   },
+   "08047": {
+    "married_couple_share": 0.4276,
+    "median_household_income": 95361.0
+   },
+   "08049": {
+    "married_couple_share": 0.5058,
+    "median_household_income": 88612.0
+   },
+   "08051": {
+    "married_couple_share": 0.4521,
+    "median_household_income": 84527.0
+   },
+   "08053": {
+    "married_couple_share": 0.5793,
+    "median_household_income": 75972.0
+   },
+   "08055": {
+    "married_couple_share": 0.4526,
+    "median_household_income": 52526.0
+   },
+   "08057": {
+    "married_couple_share": 0.5532,
+    "median_household_income": 47667.0
+   },
+   "08059": {
+    "married_couple_share": 0.4995,
+    "median_household_income": 110656.0
+   },
+   "08061": {
+    "married_couple_share": 0.5231,
+    "median_household_income": 58618.0
+   },
+   "08063": {
+    "married_couple_share": 0.538,
+    "median_household_income": 70259.0
+   },
+   "08065": {
+    "married_couple_share": 0.4185,
+    "median_household_income": 96575.0
+   },
+   "08067": {
+    "married_couple_share": 0.516,
+    "median_household_income": 86056.0
+   },
+   "08069": {
+    "married_couple_share": 0.4932,
+    "median_household_income": 93765.0
+   },
+   "08071": {
+    "married_couple_share": 0.4276,
+    "median_household_income": 52074.0
+   },
+   "08073": {
+    "married_couple_share": 0.4992,
+    "median_household_income": 62861.0
+   },
+   "08075": {
+    "married_couple_share": 0.4138,
+    "median_household_income": 51829.0
+   },
+   "08077": {
+    "married_couple_share": 0.4708,
+    "median_household_income": 73658.0
+   },
+   "08079": {
+    "married_couple_share": 0.5648,
+    "median_household_income": 56250.0
+   },
+   "08081": {
+    "married_couple_share": 0.515,
+    "median_household_income": 73849.0
+   },
+   "08083": {
+    "married_couple_share": 0.4944,
+    "median_household_income": 65244.0
+   },
+   "08085": {
+    "married_couple_share": 0.5045,
+    "median_household_income": 72120.0
+   },
+   "08087": {
+    "married_couple_share": 0.5,
+    "median_household_income": 73278.0
+   },
+   "08089": {
+    "married_couple_share": 0.4275,
+    "median_household_income": 54037.0
+   },
+   "08091": {
+    "married_couple_share": 0.5837,
+    "median_household_income": 91020.0
+   },
+   "08093": {
+    "married_couple_share": 0.6041,
+    "median_household_income": 103670.0
+   },
+   "08095": {
+    "married_couple_share": 0.5005,
+    "median_household_income": 64674.0
+   },
+   "08097": {
+    "married_couple_share": 0.4205,
+    "median_household_income": 102645.0
+   },
+   "08099": {
+    "married_couple_share": 0.5301,
+    "median_household_income": 53508.0
+   },
+   "08101": {
+    "married_couple_share": 0.4275,
+    "median_household_income": 64010.0
+   },
+   "08103": {
+    "married_couple_share": 0.5316,
+    "median_household_income": 65473.0
+   },
+   "08105": {
+    "married_couple_share": 0.4843,
+    "median_household_income": 64411.0
+   },
+   "08107": {
+    "married_couple_share": 0.5796,
+    "median_household_income": 106489.0
+   },
+   "08109": {
+    "married_couple_share": 0.3845,
+    "median_household_income": 50082.0
+   },
+   "08111": {
+    "married_couple_share": 0.5013,
+    "median_household_income": 77824.0
+   },
+   "08113": {
+    "married_couple_share": 0.3795,
+    "median_household_income": 79024.0
+   },
+   "08115": {
+    "married_couple_share": 0.4746,
+    "median_household_income": 52386.0
+   },
+   "08117": {
+    "married_couple_share": 0.4526,
+    "median_household_income": 109773.0
+   },
+   "08119": {
+    "married_couple_share": 0.5761,
+    "median_household_income": 85361.0
+   },
+   "08121": {
+    "married_couple_share": 0.544,
+    "median_household_income": 67167.0
+   },
+   "08123": {
+    "married_couple_share": 0.5755,
+    "median_household_income": 97097.0
+   },
+   "08125": {
+    "married_couple_share": 0.5358,
+    "median_household_income": 60545.0
+   }
+  },
+  "source": "ACS 2020-2024 5-year, tables B19013 and B11001 (fiscal_acs5_values)"
+ },
  "rates": {
   "local_sales_tax": {},
   "local_transfer_tax_split": null,
@@ -8986,11 +9265,35 @@
   },
   "rates": {
    "personal_income_tax": {
-    "citation": "C.R.S. 39-22-104",
-    "label": "measured",
-    "note": "The flat rate is applied to construction wages; Colorado taxes federal taxable income, so the federal standard deduction is not taken off and the amount leans high, and any temporary rate cut in a year when state revenue is over its limit is not counted.",
-    "source": "fiscal_co_tax_rates (Colorado Legislative Council Staff, Online Tax Handbook, Individual Income Tax page)",
-    "value": 0.044
+    "brackets": {
+     "joint": [
+      [
+       null,
+       0.044
+      ]
+     ],
+     "single": [
+      [
+       null,
+       0.044
+      ]
+     ]
+    },
+    "citation": "C.R.S. 39-22-104 (rate on federal taxable income); federal standard deduction for 2027 under 26 U.S.C. 63(c), Rev. Proc. 2026-35 section .15",
+    "exemption": {
+     "joint": 0,
+     "single": 0
+    },
+    "income_basis": "ACS 2020-2024 5-year B19013 (median household income) and B11001 (married-couple share of households), county",
+    "label": "estimated",
+    "screen_note": "Uses the 4.40 percent rate after the federal standard deduction for 2027; any temporary rate cut in a year when state revenue is over its limit is not counted.",
+    "source": "fiscal_co_tax_rates (Colorado Legislative Council Staff, Online Tax Handbook, Individual Income Tax page; Internal Revenue Bulletin 2026-48, Rev. Proc. 2026-35, standard deduction for 2027)",
+    "standard_deduction": {
+     "joint": 33200,
+     "single": 16600
+    },
+    "value": null,
+    "why_estimated": "The flat rate is statutory and the federal standard deduction is the amount the Internal Revenue Service publishes for 2027, the latest year it publishes; Colorado taxes federal taxable income, so that deduction is taken off and there is no personal exemption. The household the rate is worked out for (the county median household income, married couples filing jointly and other households singly, no dependents, standard deduction) is an assumption, applied to construction wages."
    },
    "sales_use_tax_state": {
     "citation": "C.R.S. 39-26-106",
@@ -9023,6 +9326,8 @@
   "fiscal_acs5_values": {
    "access_date": "2026-11-08",
    "files": {
+    "acsdt5y2024-b11001.dat": "2026-11-11",
+    "acsdt5y2024-b19013.dat": "2026-11-11",
     "acsdt5y2024-b25077.dat": "2026-11-11",
     "acsdt5y2024-b25103.dat": "2026-11-11",
     "acsdt5y2024-b25107.dat": "2026-11-11"
@@ -9084,6 +9389,7 @@
    "access_date": "2026-12-10",
    "files": {
     "individual-income-tax.html": "2026-12-10",
+    "irb_2026-48.html": "2026-12-11",
     "sales-and-use-tax.html": "2026-12-10"
    },
    "license": "Public government record; statutory tax rates are facts of law (C.R.S. 39-22-104, 39-26-106), stated with citation",

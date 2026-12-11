@@ -13561,6 +13561,12 @@
    "source": "fiscal_nc_tax_rates"
   },
   {
+   "bytes": 50524,
+   "file": "GS_105-153.5.html",
+   "sha256": "f1a24c9f7aa3af6225491b88f08e75d10a471c74642bee63d2966f79ffbbf44f",
+   "source": "fiscal_nc_tax_rates"
+  },
+  {
    "bytes": 17821,
    "file": "GS_105-164.4.html",
    "sha256": "dbdb58f3fbe322687f75d269bae66f2960faa579aa55e2d7c4706d9b645da68c",
@@ -13571,8 +13577,425 @@
    "file": "GS_105-228.30.html",
    "sha256": "0b233146035452aff36d23ff45f7032b8b07c31671003c0ea0d0e045b8dc184c",
    "source": "fiscal_nc_tax_rates"
+  },
+  {
+   "bytes": 17917916,
+   "file": "acsdt5y2024-b19013.dat",
+   "sha256": "b25a176b0e6c339b6f3a2a0d3d8446bf06f5f080b4395993ec9a8313efb1c229",
+   "source": "fiscal_acs5_values"
+  },
+  {
+   "bytes": 45827971,
+   "file": "acsdt5y2024-b11001.dat",
+   "sha256": "77200c3d9c0d99773bc7f78208bc96f25170e5d4d175a5de320620b478ceaff5",
+   "source": "fiscal_acs5_values"
   }
  ],
+ "income_basis": {
+  "counties": {
+   "37001": {
+    "married_couple_share": 0.4598,
+    "median_household_income": 65651.0
+   },
+   "37003": {
+    "married_couple_share": 0.5293,
+    "median_household_income": 65354.0
+   },
+   "37005": {
+    "married_couple_share": 0.5536,
+    "median_household_income": 47172.0
+   },
+   "37007": {
+    "married_couple_share": 0.3365,
+    "median_household_income": 47302.0
+   },
+   "37009": {
+    "married_couple_share": 0.5376,
+    "median_household_income": 56866.0
+   },
+   "37011": {
+    "married_couple_share": 0.5354,
+    "median_household_income": 61428.0
+   },
+   "37013": {
+    "married_couple_share": 0.4854,
+    "median_household_income": 58357.0
+   },
+   "37015": {
+    "married_couple_share": 0.4526,
+    "median_household_income": 48750.0
+   },
+   "37017": {
+    "married_couple_share": 0.4286,
+    "median_household_income": 42422.0
+   },
+   "37019": {
+    "married_couple_share": 0.5703,
+    "median_household_income": 77024.0
+   },
+   "37021": {
+    "married_couple_share": 0.476,
+    "median_household_income": 74436.0
+   },
+   "37023": {
+    "married_couple_share": 0.4887,
+    "median_household_income": 58592.0
+   },
+   "37025": {
+    "married_couple_share": 0.5625,
+    "median_household_income": 89005.0
+   },
+   "37027": {
+    "married_couple_share": 0.4559,
+    "median_household_income": 56425.0
+   },
+   "37029": {
+    "married_couple_share": 0.6018,
+    "median_household_income": 91078.0
+   },
+   "37031": {
+    "married_couple_share": 0.5219,
+    "median_household_income": 72322.0
+   },
+   "37033": {
+    "married_couple_share": 0.4801,
+    "median_household_income": 59755.0
+   },
+   "37035": {
+    "married_couple_share": 0.4982,
+    "median_household_income": 67864.0
+   },
+   "37037": {
+    "married_couple_share": 0.584,
+    "median_household_income": 94317.0
+   },
+   "37039": {
+    "married_couple_share": 0.5066,
+    "median_household_income": 53628.0
+   },
+   "37041": {
+    "married_couple_share": 0.4742,
+    "median_household_income": 53864.0
+   },
+   "37043": {
+    "married_couple_share": 0.4944,
+    "median_household_income": 56971.0
+   },
+   "37045": {
+    "married_couple_share": 0.4711,
+    "median_household_income": 58534.0
+   },
+   "37047": {
+    "married_couple_share": 0.4204,
+    "median_household_income": 49442.0
+   },
+   "37049": {
+    "married_couple_share": 0.4715,
+    "median_household_income": 65873.0
+   },
+   "37051": {
+    "married_couple_share": 0.4111,
+    "median_household_income": 61291.0
+   },
+   "37053": {
+    "married_couple_share": 0.6124,
+    "median_household_income": 93511.0
+   },
+   "37055": {
+    "married_couple_share": 0.5059,
+    "median_household_income": 88994.0
+   },
+   "37057": {
+    "married_couple_share": 0.5021,
+    "median_household_income": 64172.0
+   },
+   "37059": {
+    "married_couple_share": 0.5541,
+    "median_household_income": 75057.0
+   },
+   "37061": {
+    "married_couple_share": 0.477,
+    "median_household_income": 55148.0
+   },
+   "37063": {
+    "married_couple_share": 0.3911,
+    "median_household_income": 82316.0
+   },
+   "37065": {
+    "married_couple_share": 0.3628,
+    "median_household_income": 51265.0
+   },
+   "37067": {
+    "married_couple_share": 0.4334,
+    "median_household_income": 67165.0
+   },
+   "37069": {
+    "married_couple_share": 0.5459,
+    "median_household_income": 74240.0
+   },
+   "37071": {
+    "married_couple_share": 0.4498,
+    "median_household_income": 67478.0
+   },
+   "37073": {
+    "married_couple_share": 0.5243,
+    "median_household_income": 66333.0
+   },
+   "37075": {
+    "married_couple_share": 0.4974,
+    "median_household_income": 49684.0
+   },
+   "37077": {
+    "married_couple_share": 0.5132,
+    "median_household_income": 71111.0
+   },
+   "37079": {
+    "married_couple_share": 0.3995,
+    "median_household_income": 53244.0
+   },
+   "37081": {
+    "married_couple_share": 0.4198,
+    "median_household_income": 68642.0
+   },
+   "37083": {
+    "married_couple_share": 0.3636,
+    "median_household_income": 45590.0
+   },
+   "37085": {
+    "married_couple_share": 0.5238,
+    "median_household_income": 71287.0
+   },
+   "37087": {
+    "married_couple_share": 0.5081,
+    "median_household_income": 61912.0
+   },
+   "37089": {
+    "married_couple_share": 0.5387,
+    "median_household_income": 68187.0
+   },
+   "37091": {
+    "married_couple_share": 0.4059,
+    "median_household_income": 45537.0
+   },
+   "37093": {
+    "married_couple_share": 0.4651,
+    "median_household_income": 64912.0
+   },
+   "37095": {
+    "married_couple_share": 0.4033,
+    "median_household_income": 53713.0
+   },
+   "37097": {
+    "married_couple_share": 0.5409,
+    "median_household_income": 81419.0
+   },
+   "37099": {
+    "married_couple_share": 0.4194,
+    "median_household_income": 55815.0
+   },
+   "37101": {
+    "married_couple_share": 0.5678,
+    "median_household_income": 83384.0
+   },
+   "37103": {
+    "married_couple_share": 0.4718,
+    "median_household_income": 59641.0
+   },
+   "37105": {
+    "married_couple_share": 0.4739,
+    "median_household_income": 65387.0
+   },
+   "37107": {
+    "married_couple_share": 0.3493,
+    "median_household_income": 45143.0
+   },
+   "37109": {
+    "married_couple_share": 0.5778,
+    "median_household_income": 80016.0
+   },
+   "37111": {
+    "married_couple_share": 0.5066,
+    "median_household_income": 57168.0
+   },
+   "37113": {
+    "married_couple_share": 0.4967,
+    "median_household_income": 59061.0
+   },
+   "37115": {
+    "married_couple_share": 0.5229,
+    "median_household_income": 58531.0
+   },
+   "37117": {
+    "married_couple_share": 0.4252,
+    "median_household_income": 48578.0
+   },
+   "37119": {
+    "married_couple_share": 0.4122,
+    "median_household_income": 87005.0
+   },
+   "37121": {
+    "married_couple_share": 0.4987,
+    "median_household_income": 57602.0
+   },
+   "37123": {
+    "married_couple_share": 0.513,
+    "median_household_income": 57766.0
+   },
+   "37125": {
+    "married_couple_share": 0.5413,
+    "median_household_income": 86080.0
+   },
+   "37127": {
+    "married_couple_share": 0.4141,
+    "median_household_income": 62426.0
+   },
+   "37129": {
+    "married_couple_share": 0.4256,
+    "median_household_income": 75166.0
+   },
+   "37131": {
+    "married_couple_share": 0.3692,
+    "median_household_income": 50086.0
+   },
+   "37133": {
+    "married_couple_share": 0.5481,
+    "median_household_income": 68148.0
+   },
+   "37135": {
+    "married_couple_share": 0.4789,
+    "median_household_income": 90089.0
+   },
+   "37137": {
+    "married_couple_share": 0.461,
+    "median_household_income": 59717.0
+   },
+   "37139": {
+    "married_couple_share": 0.4775,
+    "median_household_income": 66589.0
+   },
+   "37141": {
+    "married_couple_share": 0.5433,
+    "median_household_income": 80396.0
+   },
+   "37143": {
+    "married_couple_share": 0.554,
+    "median_household_income": 67917.0
+   },
+   "37145": {
+    "married_couple_share": 0.477,
+    "median_household_income": 63300.0
+   },
+   "37147": {
+    "married_couple_share": 0.3429,
+    "median_household_income": 58188.0
+   },
+   "37149": {
+    "married_couple_share": 0.5299,
+    "median_household_income": 67758.0
+   },
+   "37151": {
+    "married_couple_share": 0.502,
+    "median_household_income": 61022.0
+   },
+   "37153": {
+    "married_couple_share": 0.3903,
+    "median_household_income": 44883.0
+   },
+   "37155": {
+    "married_couple_share": 0.363,
+    "median_household_income": 41978.0
+   },
+   "37157": {
+    "married_couple_share": 0.4556,
+    "median_household_income": 57053.0
+   },
+   "37159": {
+    "married_couple_share": 0.4826,
+    "median_household_income": 65725.0
+   },
+   "37161": {
+    "married_couple_share": 0.4564,
+    "median_household_income": 51410.0
+   },
+   "37163": {
+    "married_couple_share": 0.4809,
+    "median_household_income": 52432.0
+   },
+   "37165": {
+    "married_couple_share": 0.3671,
+    "median_household_income": 45730.0
+   },
+   "37167": {
+    "married_couple_share": 0.4835,
+    "median_household_income": 60704.0
+   },
+   "37169": {
+    "married_couple_share": 0.4887,
+    "median_household_income": 62969.0
+   },
+   "37171": {
+    "married_couple_share": 0.4878,
+    "median_household_income": 55656.0
+   },
+   "37173": {
+    "married_couple_share": 0.4525,
+    "median_household_income": 52349.0
+   },
+   "37175": {
+    "married_couple_share": 0.5025,
+    "median_household_income": 66184.0
+   },
+   "37177": {
+    "married_couple_share": 0.4602,
+    "median_household_income": 41685.0
+   },
+   "37179": {
+    "married_couple_share": 0.6547,
+    "median_household_income": 102900.0
+   },
+   "37181": {
+    "married_couple_share": 0.3601,
+    "median_household_income": 50465.0
+   },
+   "37183": {
+    "married_couple_share": 0.5103,
+    "median_household_income": 105768.0
+   },
+   "37185": {
+    "married_couple_share": 0.3866,
+    "median_household_income": 50638.0
+   },
+   "37187": {
+    "married_couple_share": 0.3917,
+    "median_household_income": 41813.0
+   },
+   "37189": {
+    "married_couple_share": 0.4157,
+    "median_household_income": 51693.0
+   },
+   "37191": {
+    "married_couple_share": 0.4539,
+    "median_household_income": 59733.0
+   },
+   "37193": {
+    "married_couple_share": 0.5099,
+    "median_household_income": 51721.0
+   },
+   "37195": {
+    "married_couple_share": 0.4358,
+    "median_household_income": 56423.0
+   },
+   "37197": {
+    "married_couple_share": 0.5477,
+    "median_household_income": 62932.0
+   },
+   "37199": {
+    "married_couple_share": 0.5686,
+    "median_household_income": 58709.0
+   }
+  },
+  "source": "ACS 2020-2024 5-year, tables B19013 and B11001 (fiscal_acs5_values)"
+ },
  "rates": {
   "local_sales_tax": {},
   "local_transfer_tax_split": null,
@@ -13582,11 +14005,35 @@
   },
   "rates": {
    "personal_income_tax": {
-    "citation": "G.S. 105-153.7(a) (3.99 percent for taxable years beginning after 2025) and (a1) (rate reduction trigger)",
-    "label": "measured",
-    "screen_note": "Uses 3.99 percent, the flat rate the statute sets for years after 2025, on all wages; the standard deduction is not taken off, and a lower rate for 2027 or later, if General Fund revenue passes the statute's trigger amounts, is not counted, so the figure leans high.",
-    "source": "fiscal_nc_tax_rates (North Carolina General Assembly, G.S. 105-153.7, individual income tax imposed)",
-    "value": 0.0399
+    "brackets": {
+     "joint": [
+      [
+       null,
+       0.0399
+      ]
+     ],
+     "single": [
+      [
+       null,
+       0.0399
+      ]
+     ]
+    },
+    "citation": "G.S. 105-153.7(a) (3.99 percent for taxable years beginning after 2025) and (a1) (rate reduction trigger); G.S. 105-153.5(a)(1) (standard deduction amount)",
+    "exemption": {
+     "joint": 0,
+     "single": 0
+    },
+    "income_basis": "ACS 2020-2024 5-year B19013 (median household income) and B11001 (married-couple share of households), county",
+    "label": "estimated",
+    "screen_note": "Uses 3.99 percent, the flat rate the statute sets for years after 2025, after the standard deduction; a lower rate for 2027 or later, if General Fund revenue passes the statute's trigger amounts, is not counted, so the figure leans high.",
+    "source": "fiscal_nc_tax_rates (North Carolina General Assembly, G.S. 105-153.7, individual income tax imposed; G.S. 105-153.5, standard deduction amount)",
+    "standard_deduction": {
+     "joint": 25500,
+     "single": 12750
+    },
+    "value": null,
+    "why_estimated": "The flat rate and the standard deductions are statutory, and North Carolina has no personal exemption; the household the rate is worked out for (the county median household income, married couples filing jointly and other households singly, no dependents, standard deduction) is an assumption, applied to construction wages."
    },
    "realty_transfer_tax_state": {
     "citation": "G.S. 105-228.30(a) (rate) and (b) (half to the county general fund, half to the State General Fund)",
@@ -13627,6 +14074,8 @@
   "fiscal_acs5_values": {
    "access_date": "2026-11-08",
    "files": {
+    "acsdt5y2024-b11001.dat": "2026-11-11",
+    "acsdt5y2024-b19013.dat": "2026-11-11",
     "acsdt5y2024-b25077.dat": "2026-11-11",
     "acsdt5y2024-b25103.dat": "2026-11-11",
     "acsdt5y2024-b25107.dat": "2026-11-11"
@@ -13699,6 +14148,7 @@
   "fiscal_nc_tax_rates": {
    "access_date": "2026-12-10",
    "files": {
+    "GS_105-153.5.html": "2026-12-10",
     "GS_105-153.7.html": "2026-12-10",
     "GS_105-164.4.html": "2026-12-10",
     "GS_105-228.30.html": "2026-12-10"

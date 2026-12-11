@@ -11883,6 +11883,18 @@
    "source": "fiscal_mi_tax_rates"
   },
   {
+   "bytes": 76992,
+   "file": "mcl-206-30.html",
+   "sha256": "5d43940e1eb71bd041d59c4b8dfbe22c1c6ff22f783ae38fe53db46a57351851",
+   "source": "fiscal_mi_tax_rates"
+  },
+  {
+   "bytes": 1493732,
+   "file": "TaxpayerGuide.pdf",
+   "sha256": "53dcad11a5276c0c16bbe4dc02e3435f3e4ee3c3043b2ae224ebd76b49c4e3d2",
+   "source": "fiscal_mi_tax_rates"
+  },
+  {
    "bytes": 22669,
    "file": "mcl-205-52.html",
    "sha256": "77231a7d17a8c2a0522d45d892a55fe3609b2f4aed49f6db775bd703b2b2a482",
@@ -11899,8 +11911,357 @@
    "file": "mcl-207-525.html",
    "sha256": "3ddfd092a333fa1d4e53a703fc117df618d94fd46d6c63cf239392d592b39068",
    "source": "fiscal_mi_tax_rates"
+  },
+  {
+   "bytes": 17917916,
+   "file": "acsdt5y2024-b19013.dat",
+   "sha256": "b25a176b0e6c339b6f3a2a0d3d8446bf06f5f080b4395993ec9a8313efb1c229",
+   "source": "fiscal_acs5_values"
+  },
+  {
+   "bytes": 45827971,
+   "file": "acsdt5y2024-b11001.dat",
+   "sha256": "77200c3d9c0d99773bc7f78208bc96f25170e5d4d175a5de320620b478ceaff5",
+   "source": "fiscal_acs5_values"
   }
  ],
+ "income_basis": {
+  "counties": {
+   "26001": {
+    "married_couple_share": 0.5056,
+    "median_household_income": 54993.0
+   },
+   "26003": {
+    "married_couple_share": 0.5565,
+    "median_household_income": 61286.0
+   },
+   "26005": {
+    "married_couple_share": 0.5792,
+    "median_household_income": 83283.0
+   },
+   "26007": {
+    "married_couple_share": 0.4367,
+    "median_household_income": 53950.0
+   },
+   "26009": {
+    "married_couple_share": 0.5488,
+    "median_household_income": 72054.0
+   },
+   "26011": {
+    "married_couple_share": 0.5017,
+    "median_household_income": 58811.0
+   },
+   "26013": {
+    "married_couple_share": 0.4999,
+    "median_household_income": 55327.0
+   },
+   "26015": {
+    "married_couple_share": 0.5625,
+    "median_household_income": 77500.0
+   },
+   "26017": {
+    "married_couple_share": 0.4416,
+    "median_household_income": 61763.0
+   },
+   "26019": {
+    "married_couple_share": 0.5645,
+    "median_household_income": 74834.0
+   },
+   "26021": {
+    "married_couple_share": 0.462,
+    "median_household_income": 65425.0
+   },
+   "26023": {
+    "married_couple_share": 0.472,
+    "median_household_income": 63724.0
+   },
+   "26025": {
+    "married_couple_share": 0.4265,
+    "median_household_income": 63177.0
+   },
+   "26027": {
+    "married_couple_share": 0.5171,
+    "median_household_income": 70443.0
+   },
+   "26029": {
+    "married_couple_share": 0.529,
+    "median_household_income": 76531.0
+   },
+   "26031": {
+    "married_couple_share": 0.5023,
+    "median_household_income": 62875.0
+   },
+   "26033": {
+    "married_couple_share": 0.4535,
+    "median_household_income": 62217.0
+   },
+   "26035": {
+    "married_couple_share": 0.4849,
+    "median_household_income": 49384.0
+   },
+   "26037": {
+    "married_couple_share": 0.533,
+    "median_household_income": 88210.0
+   },
+   "26039": {
+    "married_couple_share": 0.4559,
+    "median_household_income": 60392.0
+   },
+   "26041": {
+    "married_couple_share": 0.518,
+    "median_household_income": 57809.0
+   },
+   "26043": {
+    "married_couple_share": 0.4934,
+    "median_household_income": 65156.0
+   },
+   "26045": {
+    "married_couple_share": 0.4984,
+    "median_household_income": 79597.0
+   },
+   "26047": {
+    "married_couple_share": 0.5367,
+    "median_household_income": 78112.0
+   },
+   "26049": {
+    "married_couple_share": 0.4082,
+    "median_household_income": 62281.0
+   },
+   "26051": {
+    "married_couple_share": 0.534,
+    "median_household_income": 55349.0
+   },
+   "26053": {
+    "married_couple_share": 0.4345,
+    "median_household_income": 52732.0
+   },
+   "26055": {
+    "married_couple_share": 0.4967,
+    "median_household_income": 81647.0
+   },
+   "26057": {
+    "married_couple_share": 0.5032,
+    "median_household_income": 63556.0
+   },
+   "26059": {
+    "married_couple_share": 0.5176,
+    "median_household_income": 64242.0
+   },
+   "26061": {
+    "married_couple_share": 0.454,
+    "median_household_income": 58899.0
+   },
+   "26063": {
+    "married_couple_share": 0.4871,
+    "median_household_income": 58870.0
+   },
+   "26065": {
+    "married_couple_share": 0.3789,
+    "median_household_income": 65526.0
+   },
+   "26067": {
+    "married_couple_share": 0.5142,
+    "median_household_income": 75611.0
+   },
+   "26069": {
+    "married_couple_share": 0.4437,
+    "median_household_income": 50066.0
+   },
+   "26071": {
+    "married_couple_share": 0.4413,
+    "median_household_income": 55940.0
+   },
+   "26073": {
+    "married_couple_share": 0.3894,
+    "median_household_income": 55237.0
+   },
+   "26075": {
+    "married_couple_share": 0.4562,
+    "median_household_income": 66073.0
+   },
+   "26077": {
+    "married_couple_share": 0.4373,
+    "median_household_income": 72532.0
+   },
+   "26079": {
+    "married_couple_share": 0.4892,
+    "median_household_income": 68578.0
+   },
+   "26081": {
+    "married_couple_share": 0.5002,
+    "median_household_income": 82631.0
+   },
+   "26083": {
+    "married_couple_share": 0.4916,
+    "median_household_income": 52583.0
+   },
+   "26085": {
+    "married_couple_share": 0.4486,
+    "median_household_income": 50805.0
+   },
+   "26087": {
+    "married_couple_share": 0.5662,
+    "median_household_income": 77306.0
+   },
+   "26089": {
+    "married_couple_share": 0.6269,
+    "median_household_income": 99422.0
+   },
+   "26091": {
+    "married_couple_share": 0.5078,
+    "median_household_income": 70518.0
+   },
+   "26093": {
+    "married_couple_share": 0.6112,
+    "median_household_income": 103039.0
+   },
+   "26095": {
+    "married_couple_share": 0.453,
+    "median_household_income": 54893.0
+   },
+   "26097": {
+    "married_couple_share": 0.4866,
+    "median_household_income": 63909.0
+   },
+   "26099": {
+    "married_couple_share": 0.458,
+    "median_household_income": 77837.0
+   },
+   "26101": {
+    "married_couple_share": 0.4981,
+    "median_household_income": 63516.0
+   },
+   "26103": {
+    "married_couple_share": 0.473,
+    "median_household_income": 65429.0
+   },
+   "26105": {
+    "married_couple_share": 0.5104,
+    "median_household_income": 64748.0
+   },
+   "26107": {
+    "married_couple_share": 0.4578,
+    "median_household_income": 60951.0
+   },
+   "26109": {
+    "married_couple_share": 0.4616,
+    "median_household_income": 56435.0
+   },
+   "26111": {
+    "married_couple_share": 0.5298,
+    "median_household_income": 77705.0
+   },
+   "26113": {
+    "married_couple_share": 0.5652,
+    "median_household_income": 66194.0
+   },
+   "26115": {
+    "married_couple_share": 0.5054,
+    "median_household_income": 77335.0
+   },
+   "26117": {
+    "married_couple_share": 0.5216,
+    "median_household_income": 67344.0
+   },
+   "26119": {
+    "married_couple_share": 0.4576,
+    "median_household_income": 49756.0
+   },
+   "26121": {
+    "married_couple_share": 0.4721,
+    "median_household_income": 65024.0
+   },
+   "26123": {
+    "married_couple_share": 0.54,
+    "median_household_income": 63304.0
+   },
+   "26125": {
+    "married_couple_share": 0.4862,
+    "median_household_income": 97760.0
+   },
+   "26127": {
+    "married_couple_share": 0.5397,
+    "median_household_income": 62417.0
+   },
+   "26129": {
+    "married_couple_share": 0.4931,
+    "median_household_income": 54666.0
+   },
+   "26131": {
+    "married_couple_share": 0.4862,
+    "median_household_income": 54398.0
+   },
+   "26133": {
+    "married_couple_share": 0.5283,
+    "median_household_income": 58267.0
+   },
+   "26135": {
+    "married_couple_share": 0.4945,
+    "median_household_income": 49515.0
+   },
+   "26137": {
+    "married_couple_share": 0.5106,
+    "median_household_income": 68183.0
+   },
+   "26139": {
+    "married_couple_share": 0.5943,
+    "median_household_income": 90502.0
+   },
+   "26141": {
+    "married_couple_share": 0.5053,
+    "median_household_income": 59321.0
+   },
+   "26143": {
+    "married_couple_share": 0.4717,
+    "median_household_income": 55246.0
+   },
+   "26145": {
+    "married_couple_share": 0.4181,
+    "median_household_income": 60622.0
+   },
+   "26147": {
+    "married_couple_share": 0.4981,
+    "median_household_income": 71270.0
+   },
+   "26149": {
+    "married_couple_share": 0.4888,
+    "median_household_income": 66425.0
+   },
+   "26151": {
+    "married_couple_share": 0.4965,
+    "median_household_income": 58863.0
+   },
+   "26153": {
+    "married_couple_share": 0.4722,
+    "median_household_income": 56782.0
+   },
+   "26155": {
+    "married_couple_share": 0.4936,
+    "median_household_income": 67404.0
+   },
+   "26157": {
+    "married_couple_share": 0.508,
+    "median_household_income": 63811.0
+   },
+   "26159": {
+    "married_couple_share": 0.4995,
+    "median_household_income": 68114.0
+   },
+   "26161": {
+    "married_couple_share": 0.4403,
+    "median_household_income": 89180.0
+   },
+   "26163": {
+    "married_couple_share": 0.3612,
+    "median_household_income": 60539.0
+   },
+   "26165": {
+    "married_couple_share": 0.4862,
+    "median_household_income": 61085.0
+   }
+  },
+  "source": "ACS 2020-2024 5-year, tables B19013 and B11001 (fiscal_acs5_values)"
+ },
  "rates": {
   "local_sales_tax": {},
   "local_transfer_tax_split": null,
@@ -11911,12 +12272,35 @@
   },
   "rates": {
    "personal_income_tax": {
-    "citation": "MCL 206.51(1)(b)",
-    "label": "measured",
-    "note": "A flat rate on taxable income; the personal exemption (adjusted each year for inflation by the Department of Treasury) is not deducted, because the yearly amount is not stated in the statute and the Treasury site refuses automated access, so the amount leans high.",
-    "screen_note": "Uses the 4.25 percent rate in the statute; a reduction the statute allows in a year when state revenue grows faster than inflation is not counted.",
-    "source": "fiscal_mi_tax_rates (Michigan Compiled Laws, section 206.51, Income Tax Act of 1967)",
-    "value": 0.0425
+    "brackets": {
+     "joint": [
+      [
+       null,
+       0.0425
+      ]
+     ],
+     "single": [
+      [
+       null,
+       0.0425
+      ]
+     ]
+    },
+    "citation": "MCL 206.51(1)(b) (rate); MCL 206.30(2) and (7) (personal exemption, adjusted for inflation), amount for tax year 2025 as stated in the Michigan Legislature's Taxpayer's Guide",
+    "exemption": {
+     "joint": 11600,
+     "single": 5800
+    },
+    "income_basis": "ACS 2020-2024 5-year B19013 (median household income) and B11001 (married-couple share of households), county",
+    "label": "estimated",
+    "screen_note": "Uses the 4.25 percent rate in the statute after the 2025 personal exemption, the latest amount read; the higher amount for later years after inflation is not counted, and a rate reduction the statute allows in a year when state revenue grows faster than inflation is not counted.",
+    "source": "fiscal_mi_tax_rates (Michigan Compiled Laws, sections 206.51 and 206.30, Income Tax Act of 1967; Michigan Legislature, Taxpayer's Guide for the 2025 tax year)",
+    "standard_deduction": {
+     "joint": 0,
+     "single": 0
+    },
+    "value": null,
+    "why_estimated": "The flat rate is statutory and the personal exemption is the amount the Legislature's Taxpayer's Guide states for tax year 2025, one for each taxpayer, so two on a joint return; Michigan has no standard deduction for workers. The household the rate is worked out for (the county median household income, married couples filing jointly and other households singly, no dependents) is an assumption, applied to construction wages."
    },
    "realty_transfer_tax_state": {
     "citation": "MCL 207.525(1)",
@@ -11956,6 +12340,8 @@
   "fiscal_acs5_values": {
    "access_date": "2026-11-08",
    "files": {
+    "acsdt5y2024-b11001.dat": "2026-11-11",
+    "acsdt5y2024-b19013.dat": "2026-11-11",
     "acsdt5y2024-b25077.dat": "2026-11-11",
     "acsdt5y2024-b25103.dat": "2026-11-11",
     "acsdt5y2024-b25107.dat": "2026-11-11"
@@ -12028,8 +12414,10 @@
   "fiscal_mi_tax_rates": {
    "access_date": "2026-12-10",
    "files": {
+    "TaxpayerGuide.pdf": "2026-12-11",
     "mcl-205-52.html": "2026-12-10",
     "mcl-205-93.html": "2026-12-10",
+    "mcl-206-30.html": "2026-12-11",
     "mcl-206-51.html": "2026-12-10",
     "mcl-207-525.html": "2026-12-10"
    },

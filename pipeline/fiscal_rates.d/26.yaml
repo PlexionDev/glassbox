@@ -24,8 +24,9 @@ source:
   cleaning: >-
     Rates read from the statute pages and checked in code against the stated text (pipeline/fiscal_rates.d/26.yaml).
   limitations: >-
-    City income taxes are not read; the Department of Treasury's yearly figures (the rate as determined for each tax
-    year and the inflation adjusted personal exemption) are not read, because its site refuses automated access.
+    City income taxes are not read; the Department of Treasury's yearly figures are not read, because its site refuses
+    automated access, so the personal exemption is the 2025 amount stated in the Legislature's Taxpayer's Guide
+    (www.legislature.mi.gov/publications/TaxpayerGuide.pdf) and any rate the Treasury sets for a later year is not read.
 access:
   - host: legislature.mi.gov
     used_by: pipeline/fiscal_fetch.py (D-460 follow-up; Michigan Compiled Laws tax sections for the fiscal calculation)
@@ -36,18 +37,34 @@ pages:
   - {url: "https://legislature.mi.gov/Laws/MCL?objectName=mcl-206-51", file: "mcl-206-51.html"}
   - {url: "https://legislature.mi.gov/Laws/MCL?objectName=mcl-207-504", file: "mcl-207-504.html"}
   - {url: "https://legislature.mi.gov/Laws/MCL?objectName=mcl-207-525", file: "mcl-207-525.html"}
+  - {url: "https://legislature.mi.gov/Laws/MCL?objectName=mcl-206-30", file: "mcl-206-30.html"}
+  - {url: "https://www.legislature.mi.gov/publications/TaxpayerGuide.pdf", file: "TaxpayerGuide.pdf"}
 rates_entry:
   name: Michigan
   rates:
     personal_income_tax:
-      value: 0.0425
-      label: measured
-      source: fiscal_mi_tax_rates (Michigan Compiled Laws, section 206.51, Income Tax Act of 1967)
+      # flat rate with the personal exemption taken off, done the Kansas way: the effective rate for each county is worked
+      # out in pipeline/fiscal.py from the county's median household income (ACS B19013) and married-couple share (B11001)
+      value: null
+      label: estimated
+      why_estimated: The flat rate is statutory and the personal exemption is the amount the Legislature's Taxpayer's Guide states for tax year 2025, one for each taxpayer, so two on a joint return; Michigan has no standard deduction for workers. The household the rate is worked out for (the county median household income, married couples filing jointly and other households singly, no dependents) is an assumption, applied to construction wages.
+      source: fiscal_mi_tax_rates (Michigan Compiled Laws, sections 206.51 and 206.30, Income Tax Act of 1967; Michigan Legislature, Taxpayer's Guide for the 2025 tax year)
       page: mcl-206-51.html
       must_contain: ["Except as otherwise provided under subdivision (c), on and after October 1, 2012, 4.25%.", "For each tax year beginning on and after January 1, 2023, if the percentage increase in the total general fund/general purpose revenue"]
-      citation: MCL 206.51(1)(b)
-      note: A flat rate on taxable income; the personal exemption (adjusted each year for inflation by the Department of Treasury) is not deducted, because the yearly amount is not stated in the statute and the Treasury site refuses automated access, so the amount leans high.
-      screen_note: Uses the 4.25 percent rate in the statute; a reduction the statute allows in a year when state revenue grows faster than inflation is not counted.
+      also:
+        mcl-206-30.html:
+          - "a personal exemption of $3,700.00 multiplied by the number of personal and dependency exemptions shall be subtracted in the calculation that determines taxable income."
+          - "(a) Each taxpayer may claim 1 personal exemption."
+        TaxpayerGuide.pdf:
+          - "For the 2025 income tax returns, the individual income tax rate for Michigan taxpayers is 4.25 percent, and the personal exemption is $5,800 for each taxpayer and dependent."
+      citation: MCL 206.51(1)(b) (rate); MCL 206.30(2) and (7) (personal exemption, adjusted for inflation), amount for tax year 2025 as stated in the Michigan Legislature's Taxpayer's Guide
+      brackets:
+        single: [[null, 0.0425]]
+        joint: [[null, 0.0425]]
+      standard_deduction: {single: 0, joint: 0}
+      exemption: {single: 5800, joint: 11600}
+      income_basis: ACS 2020-2024 5-year B19013 (median household income) and B11001 (married-couple share of households), county
+      screen_note: Uses the 4.25 percent rate in the statute after the 2025 personal exemption, the latest amount read; the higher amount for later years after inflation is not counted, and a rate reduction the statute allows in a year when state revenue grows faster than inflation is not counted.
     sales_use_tax_state:
       value: 0.06
       label: measured

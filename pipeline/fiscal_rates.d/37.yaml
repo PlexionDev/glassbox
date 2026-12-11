@@ -40,16 +40,28 @@ rates_entry:
   name: North Carolina
   rates:
     personal_income_tax:
-      value: 0.0399
-      label: measured
-      source: fiscal_nc_tax_rates (North Carolina General Assembly, G.S. 105-153.7, individual income tax imposed)
+      # flat rate with the standard deduction taken off, done the Kansas way: the effective rate for each county is worked
+      # out in pipeline/fiscal.py from the county's median household income (ACS B19013) and married-couple share (B11001)
+      value: null
+      label: estimated
+      why_estimated: The flat rate and the standard deductions are statutory, and North Carolina has no personal exemption; the household the rate is worked out for (the county median household income, married couples filing jointly and other households singly, no dependents, standard deduction) is an assumption, applied to construction wages.
+      source: fiscal_nc_tax_rates (North Carolina General Assembly, G.S. 105-153.7, individual income tax imposed; G.S. 105-153.5, standard deduction amount)
       page: GS_105-153.7.html
       must_contain:
         - "Individual income tax imposed."
         - "In 2025 4.25% After 2025 3.99%."
         - "Rate Reduction Trigger."
-      citation: G.S. 105-153.7(a) (3.99 percent for taxable years beginning after 2025) and (a1) (rate reduction trigger)
-      screen_note: Uses 3.99 percent, the flat rate the statute sets for years after 2025, on all wages; the standard deduction is not taken off, and a lower rate for 2027 or later, if General Fund revenue passes the statute's trigger amounts, is not counted, so the figure leans high.
+      also:
+        GS_105-153.5.html:
+          - "Filing Status Standard Deduction Married, filing jointly/surviving spouse $25,500 Head of Household 19,125 Single 12,750"
+      citation: G.S. 105-153.7(a) (3.99 percent for taxable years beginning after 2025) and (a1) (rate reduction trigger); G.S. 105-153.5(a)(1) (standard deduction amount)
+      brackets:
+        single: [[null, 0.0399]]
+        joint: [[null, 0.0399]]
+      standard_deduction: {single: 12750, joint: 25500}
+      exemption: {single: 0, joint: 0}
+      income_basis: ACS 2020-2024 5-year B19013 (median household income) and B11001 (married-couple share of households), county
+      screen_note: Uses 3.99 percent, the flat rate the statute sets for years after 2025, after the standard deduction; a lower rate for 2027 or later, if General Fund revenue passes the statute's trigger amounts, is not counted, so the figure leans high.
     sales_use_tax_state:
       value: 0.0475
       label: measured

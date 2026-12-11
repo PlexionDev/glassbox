@@ -34,17 +34,31 @@ pages:
   - {url: "https://revenue.ky.gov/Business/Sales-Use-Tax/Pages/default.aspx", file: "sales_use_tax.html"}
   - {url: "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=56339", file: "krs_141-020.pdf"}
   - {url: "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=43160", file: "krs_142-050.pdf"}
+  - {url: "https://revenue.ky.gov/News/Pages/Kentucky-DOR-Announces-2026-Standard-Deduction.aspx", file: "std_deduction_2026.html"}
 rates_entry:
   name: Kentucky
   rates:
     personal_income_tax:
-      value: 0.035
-      label: measured
-      source: "fiscal_ky_tax_rates (Kentucky Revised Statutes 141.020, official text from the Legislative Research Commission)"
+      # flat rate with the standard deduction taken off, done the Kansas way: the effective rate for each county is worked
+      # out in pipeline/fiscal.py from the county's median household income (ACS B19013) and married-couple share (B11001)
+      value: null
+      label: estimated
+      why_estimated: The flat rate is statutory and the standard deduction is the Department of Revenue's published 2026 amount; Kentucky has no personal exemption deduction. One deduction is taken for a married couple, although a couple filing separately on a combined return may take it for each spouse, so for couples the rate leans slightly high. The household the rate is worked out for (the county median household income, married couples filing jointly and other households singly, no dependents, standard deduction) is an assumption, applied to construction wages.
+      source: "fiscal_ky_tax_rates (Kentucky Revised Statutes 141.020, official text from the Legislative Research Commission; Kentucky Department of Revenue, 2026 standard deduction announcement)"
       page: krs_141-020.pdf
       must_contain: ["(f) For taxable years beginning on or after January 1, 2026, the tax shall be three and one-half percent (3.5%) of net income.", "(g) 1. For taxable years beginning on or after January 1, 2027, the income tax rate may be reduced according to the annual process"]
-      citation: KRS 141.020(2)(f)
-      screen_note: Uses the 3.5 percent rate the statute sets from 2026; any further cut from 2027 under the statute's yearly review is not counted.
+      also:
+        std_deduction_2026.html:
+          - "the Kentucky Department of Revenue calculates the individual standard deduction in accordance with KRS 141.081."
+          - "After adjusting for inflation, the standard deduction for 2026 is $3,360, an increase of $90."
+      citation: KRS 141.020(2)(f) (rate); KRS 141.081 (standard deduction), 2026 amount as announced by the Department of Revenue on September 4, 2025
+      brackets:
+        single: [[null, 0.035]]
+        joint: [[null, 0.035]]
+      standard_deduction: {single: 3360, joint: 3360}
+      exemption: {single: 0, joint: 0}
+      income_basis: ACS 2020-2024 5-year B19013 (median household income) and B11001 (married-couple share of households), county
+      screen_note: Uses the 3.5 percent rate the statute sets from 2026 after the 2026 standard deduction; any further cut from 2027 under the statute's yearly review is not counted.
     sales_use_tax_state:
       value: 0.06
       label: measured
