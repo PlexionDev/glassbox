@@ -178,12 +178,14 @@ def test_sensitivity_note_is_beside_every_missing_middle_and_hb2185_result():
     for spec, near in (("pa-current-law", "PA missing middle near 2,100 and HB 2185 near 1,300"), ("nh-current-law", "New Hampshire missing middle near 270")):
         text = plain((GEN / spec / "brief.md").read_text())
         assert "Sensitivity: blind tests show these estimates likely run high" in text and near in text and SENS_TAIL in text, spec
-    # freeze-5: the comparison's text carries no decision or experiment codes, so its note reads "Sensitivity:"
-    assert note.replace(" (D-287)", "") in plain((ROOT / "docs/POLICY_SCENARIO_COMPARISON.md").read_text())
+    # freeze-5: the comparison's text carries no decision or experiment codes, so its note reads "Sensitivity:"; the two
+    # submission documents say "fresh and held-out tests" (economist review finding 12: Spokane was a tuning case)
+    doc_note = note.replace(" (D-287)", "").replace("blind tests show", "fresh and held-out tests show")
+    assert "Missing middle and HB 2185. " + doc_note in plain((ROOT / "docs/POLICY_SCENARIO_COMPARISON.md").read_text())
     hb = [ln for ln in plain((ROOT / "docs/POLICY_SCENARIO_COMPARISON.md").read_text()).splitlines() if ln.startswith("| HB 2185 |")]
     assert hb and all("Sensitivity: near 1,300" in ln for ln in hb)
     # D-426: the Overview's text carries no decision or experiment codes either (pipeline/doc_blocks.py without_codes)
-    assert note.replace(" (D-287)", "") in plain((ROOT / "docs/MODEL_ASSUMPTIONS_OVERVIEW.md").read_text())
+    assert doc_note in plain((ROOT / "docs/MODEL_ASSUMPTIONS_OVERVIEW.md").read_text())
     assert SENS[0].upper() + SENS[1:] in (ROOT / "docs/MODEL_AND_ASSUMPTIONS.md").read_text()
     rules = json.loads((ROOT / "app/display_rules.json").read_text())["confidence"]["validation"]["mechanisms"]
     assert rules["missing_middle"]["sensitivity_note"] == note

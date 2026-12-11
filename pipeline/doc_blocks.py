@@ -56,7 +56,7 @@ import re
 import sys
 from pathlib import Path
 
-from pipeline.briefs import Ctx, Lit, Src, e191_note, e191_plain, inline_md, mm_sensitivity, plain
+from pipeline.briefs import Ctx, Lit, Src, e191_note, e191_plain, inline_md, mm_sensitivity, mm_sensitivity_doc, plain
 from pipeline.record_names import CODE, plain_refs
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -69,7 +69,8 @@ F4IMP = ROOT / "docs/FREEZE-4-IMPLEMENTATION.md"
 DISCLOSURES = ROOT / "docs/DISCLOSURES.md"
 WEAKNESSES = ROOT / "docs/WEAKNESSES.md"
 CARD = ROOT / "validation/calibration_card.json"
-SOURCES = {"hum": "validation/humming.json", "card": "validation/calibration_card.json", "sobol": "validation/sensitivity_sobol.json",
+SOURCES = {"idx": "app/public/bundles/index.json",  # D-4xx (docs lane): the coverage paragraph
+           "hum": "validation/humming.json", "card": "validation/calibration_card.json", "sobol": "validation/sensitivity_sobol.json",
            # D-234: the published runs whose IDs the Overview quotes (remade by make freeze-regenerate)
            "run": "docs/generated/runs/pa.json", "nh": "docs/generated/runs/nh.json", "hb2186": "docs/generated/runs/pa_hb2186.json",
            "sb1346": "docs/generated/runs/pa_sb1346.json", "hb2185": "docs/generated/runs/pa_hb2185.json", "levers": "docs/generated/runs/pa_levers.json",
@@ -189,9 +190,28 @@ def overview_read(c: Ctx) -> str:
                " of county outcomes inside on the origin-safe start years, back-tested on revised historical data)."])
 
 
+def overview_coverage(c: Ctx) -> str:
+    """D-4xx (docs lane): which states the published tool covers, from the app's bundle index (app/public/bundles/index.json).
+    Pennsylvania is the full-depth state; every other state in the index is listed as working. The lead confirms the list
+    against the index at the product freeze (the placeholder sentence below says so until then)."""
+    states = c.s["idx"].v("/states")
+    pa = next(i for i, s in enumerate(states) if s["fips"] == "42")
+    others = [i for i, s in enumerate(states) if s["fips"] != "42"]
+    names: list = []
+    for j, i in enumerate(others):
+        names += [", " if 0 < j < len(others) - 1 else (" and " if j else ""), c.text("idx", f"/states/{i}/name")]
+    return md(["**Coverage.** ", c.text("idx", f"/states/{pa}/name"), " is covered in full depth: its pending bills, every county, municipality and "
+               "House and Senate district, and the funnel, lenses and public budgets. ", *names, " are working states: statewide and district "
+               "results for the benchmark reforms, without bill-level depth. Other states are being added in turn. "
+               "[Placeholder for the lead: confirm this list against app/public/bundles/index.json "
+               "at the product freeze, then delete this bracket.]"])
+
+
 def overview_mm_sensitivity(c: Ctx) -> str:
     """D-287 (Paul, 2026-10-24): the Census-basis sensitivity note beside the missing-middle and HB 2185 results."""
-    return md(["**Missing middle and ", Lit("ref", "HB 2185"), ".** ", *mm_sensitivity(c), " ", *e191_note(c)])
+    # D-4xx (docs lane, economist review finding 12): "fresh and held-out tests", as in the Policy Scenario Comparison
+    segs = mm_sensitivity_doc(c)[3:]
+    return md(["**Missing middle and ", Lit("ref", "HB 2185"), ".** ", *segs, " ", *e191_note(c)])
 
 
 def ma_e191(c: Ctx) -> str:
@@ -986,9 +1006,10 @@ def ma_placebo_power(c: Ctx) -> str:
 def ma_parking_restated(c: Ctx) -> str:
     """Limit 55 and the share-of-the-old-minimum structure, restated together (no model change)."""
     i = next(j for j, p in enumerate(c.s["med"].v("/parameters")) if p["id"] == "parking_cost_per_space")
-    return md(["The cost per parking space has a stated centre of ", c.n("med", f"/parameters/{i}/stated_central", "int"), " dollars, but the median of its draws, "
-               "which the parking results reflect, is about ", c.n("med", f"/parameters/{i}/draw_median", "sig2"), " dollars (", Lit("ref", "limit 55"),
-               "). After a repeal the spaces still built are a share of the old minimum (spaces required times one minus the share dropped; ",
+    # Paul (2026-12-10): $10,000 is the peak of the range (its most likely value), not its centre
+    return md(["The cost per parking space has a most likely value of ", c.n("med", f"/parameters/{i}/stated_central", "int"), " dollars (the peak of its range); "
+               "because the range runs up toward structured-parking costs, the middle of its draws is about ", c.n("med", f"/parameters/{i}/draw_median", "sig2"),
+               " dollars, and that is what the parking results reflect (", Lit("ref", "limit 55"), "). After a repeal the spaces still built are a share of the old minimum (spaces required times one minus the share dropped; ",
                Lit("ref", "limit 10"), " and ", Lit("ref", "limit 11"), "), not a level set by demand, so a stricter old minimum leaves more spaces built after "
                "the repeal and can make the repeal worth less in the missing-middle path. Both are disclosed, not changed: the model is frozen."])
 
@@ -1095,7 +1116,8 @@ def e196_weakness(c: Ctx) -> str:
 
 
 BLOCKS = {OVERVIEW: {**{name: run_id_block(src) for name, src in RUN_ID_BLOCKS.items()}, "overview_humming": overview_humming, "overview_range": overview_range, "overview_read": overview_read,
-                     "overview_sobol": overview_sobol, "overview_mm_sensitivity": overview_mm_sensitivity, "overview_fiscal": overview_fiscal},
+                     "overview_sobol": overview_sobol, "overview_mm_sensitivity": overview_mm_sensitivity, "overview_fiscal": overview_fiscal,
+                     "overview_coverage": overview_coverage},
           MA: {"ma_retrocasts": ma_retrocasts, "ma_terms_limit": ma_terms_limit, "ma_builder_g0": ma_builder_g0, "ma_e188": ma_e188, "ma_d345": d345_ranges, "ma_e191": ma_e191,
                "ma_reliability": ma_reliability, "ma_placebo_power": ma_placebo_power, "ma_parking_restated": ma_parking_restated, "ma_e196": ma_e196},
           PARTA: {"parta_terms": parta_terms},

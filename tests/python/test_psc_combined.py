@@ -32,7 +32,7 @@ def test_comparison_carries_the_combined_bills_subsection():
     md = PSC.read_text()
     sources = json.loads(re.match(r"<!-- glassbox-sources: (.*?) -->\n", md).group(1))
     assert sources["combos"] == "validation/combos/checks.json"
-    head = next(line for line in md.splitlines() if line.startswith("**Relative to current law"))
+    head = next(line for line in md.splitlines() if line.startswith("**None of the five"))  # the robust finding leads (economist review finding 3)
     assert "together adds little beyond passing either one, because in the model they reach mostly the same lots" in head
     part = md.split("### Passing bills together", 1)[1].split("\n## ", 1)[0]
     base = f"/combinations/{_index('hb2186+sb1346')}/typical/combined"

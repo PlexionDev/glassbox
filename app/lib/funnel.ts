@@ -7,7 +7,7 @@
  *         - Pencils: app/public/bundles/pa/pencils/ (lane P). The modelled stage shows only when the index records a
  *           pass with its pass record (coordinator ruling 4); otherwise the pre-declared observed measure stands in
  *           its place under OBSERVED_LABEL, and the modelled figures are never read;
- *         - Likely built: the stored run (workspace.json cite where the area has one, else the area file's copy);
+ *         - Likely permitted: the stored run (workspace.json cite where the area has one, else the area file's copy);
  *         - the Five Lenses per area: app/public/bundles/pa/lenses/ (lane L).
  *       The schemas are app/schemas/*.schema.json; the wiring note for the lanes is docs/f5-wiring/APP.md. funnelView and
  *       lensView turn the stored figures into every string the funnel and lens panels show (tests/app/f5-funnel.test.ts
@@ -215,7 +215,7 @@ export function funnelView(o: {
   index: FunnelIndex; area: FunnelArea; pIndex: PencilsIndex; pArea: PencilsArea; policy: PolicyId; settingKey: string;
   /** The user changed a lever (an exact stored run, a straight-line estimate or no stored run). */
   changed?: boolean;
-  /** Likely built from the workspace extract (state, county, districts); the area file's copy otherwise. */
+  /** Likely permitted from the workspace extract (state, county, districts); the area file's copy otherwise. */
   built?: { q: Q; src: string } | null;
   paths: { funnel: string; pencils: string };
 }): FunnelViewPick {
@@ -298,7 +298,7 @@ export function funnelView(o: {
         `Unlocked, Fits and its steps: bundles/pa/${o.paths.funnel.replace(/^.*funnel_geo/, "funnel_geo")} (run ${o.index.run.run_id}, ${o.index.run.path}, SHA-256 ${o.index.run.sha256}; ${formatCount(o.index.draws)} draws, seed ${o.index.seed}; ${o.index.decision})`,
         pm ? `Pencils: bundles/pa/${o.paths.pencils.replace(/^.*pencils/, "pencils")}, modelled (${o.pIndex.registration}, tranche ${o.pIndex.tranche}; pass record ${o.pIndex.pass_record!.path}, SHA-256 ${o.pIndex.pass_record!.sha256})`
           : `Pencils stand-in: bundles/pa/${o.paths.pencils.replace(/^.*pencils/, "pencils")}, observed (${o.pIndex.observed.source}); the modelled figures are not read (${o.pIndex.registration}: ${pencilsPassed(o.pIndex) ? "no modelled block for this area and setting" : "not passed"})`,
-        `Likely built: ${built.src}`,
+        `Likely permitted: ${built.src}`,
       ],
     },
   };
