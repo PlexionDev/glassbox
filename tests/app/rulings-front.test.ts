@@ -82,3 +82,10 @@ test("a bill that died: the line is the documents lane's outcome in bills.json, 
   const hp = read("app/src/components/hero/HeroPanel.tsx");
   assert.ok(hp.indexOf("data-bill-status") < hp.indexOf('<h2 id="hero-answer"'), "the status line before the number");
 });
+
+test("the bundle check does not mistake the ruling's own words for a ranking of transit", async () => {
+  const { ranksTransitLargest } = await import("../../app/lib/rulings.ts");
+  assert.equal(ranksTransitLargest("transit is never ranked as the largest effect, anywhere."), false);
+  assert.equal(ranksTransitLargest("Transit is the largest effect of the five."), true);
+  assert.equal(ranksTransitLargest("The largest effect is near transit stations."), true);
+});
