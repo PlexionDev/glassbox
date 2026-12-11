@@ -91,8 +91,17 @@ interface Out { out: string | number; said: string }
 interface Nm { nm: string }
 const choice = (lever: LeverId, v: string, said: string): string | Out => (LEVER_GROUPS.find((d) => d.control?.lever === lever)?.control as { options?: { value: string }[] } | undefined)?.options?.some((o) => o.value === v) ? v : { out: v, said };
 
+/** The base of a timing note: no starting point, never a part. */
+export const TIMING_BASE = "timing";
+export const EFFECTIVE_NOTE = "Set by the bill, not modelled: when the act takes effect. As for the bills Glassbox encoded, the stored runs start the change at once; a later start lowers the five-year figure somewhat.";
+
 /** The written rules, applied to every clause in order. */
 export const MAP_RULES: Rule[] = [
+  // a pure effective-date clause and nothing else: set by the bill, not modelled, shown as a note (as in the encoded bills'
+  // tables); it does not block the figure. Any other content in the clause keeps it strict.
+  { id: "effective_date", base: TIMING_BASE, lever: null, stop: true,
+    re: /^(?:section\s+\d+\.\s*)?this act shall take effect\s+(?:immediately|in\s+[\w-]+(?:\s+\(\d+\))?\s+(?:days?|months?|years?)|[\w-]+(?:\s+\(\d+\))?\s+(?:days?|months?|years?)\s+after\s+(?:final\s+)?enactment|upon\s+(?:final\s+)?enactment|(?:on\s+)?(?:january|february|march|april|may|june|july|august|september|october|november|december)\s+\d{1,2},\s+\d{4})\.?$/i,
+    note: EFFECTIVE_NOTE, read: () => null },
   // only a clause that bars requiring parking for an ADU (a clause that requires spaces is caught before the rules run)
   { id: "adu_parking", base: "adu", lever: null, stop: true, re: /\b(?:may not|shall not|cannot|must not)\s+(?:require|impose|mandate|enforce)\b[^.;]*\bparking\b[^.;]*\baccessory dwelling units?\b|\baccessory dwelling units?\b[^.;]*\b(?:no|without)\s+(?:off-street\s+)?parking\b[^.;]*\b(?:required|requirement)\b/i,
     note: "already the model's setting: every ADU run requires no parking for an ADU", read: () => null },
@@ -237,6 +246,7 @@ export function mapBill(text: string): Mapping {
 export function partsOf(m: Pick<Mapping, "proposals">, edits: Record<string, string | number | false>): OwnState[] {
   const by = new Map<string, Settings>();
   for (const p of m.proposals) {
+    if (p.base === TIMING_BASE) continue;
     const v = edits[p.id] ?? p.value;
     if (v === false) continue;
     // a value the lever does not hold is never clamped into a setting: figureGate flags it and no figure shows

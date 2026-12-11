@@ -12,6 +12,7 @@ import {
   ADJUSTED_LABEL, AUTO_LABEL, CONTRADICTION_LINE, NOT_MODELLED_LINE, OUT_OF_RANGE_LINE, figureAllowed, figureGate, leverHolds, mapBill, mappedLabel, partsOf, rangeText, sameLabel, sameNote, sameStored,
 } from "../../app/lib/billMapper.ts";
 import { parse } from "yaml";
+import { billNumbersIn, matchStoredBill, normalizeBillText, sameBillLine, sha256Hex, type BillTextsFile } from "../../app/lib/billText.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const PUB = join(ROOT, "app", "public", "bundles");
@@ -282,3 +283,60 @@ test("Paul's ruling: a stored bill's figure never stands in for pasted text; a b
   assert.equal(partsForFigureOf(ban).length, 0);
 });
 const partsForFigureOf = (m: ReturnType<typeof mapBill>) => (figureGate(m, {}, F).show ? partsOf(m, {}) : []);
+
+// ---------------------------------------------------------------- lead decisions: same-bill exception, effective dates
+const TEXTS = J(join(PUB, "pa", "bill_texts.json")) as BillTextsFile;
+const SOURCE = (n: string) => readFileSync(join(ROOT, "bills", "sources", n), "utf8");
+
+test("same bill: the reviewed answer only for the bill's own text and number; one word changed or the wrong number, no figure", async () => {
+  // the shipped hashes are the stored texts' (no stale file)
+  for (const b of TEXTS.bills) assert.equal(await sha256Hex(normalizeBillText(readFileSync(join(ROOT, b.source), "utf8"))), b.sha256, b.number);
+  assert.deepEqual(TEXTS.bills.map((b) => b.number), ["HB 2186", "SB 1346", "HB 2185", "HB 2155"]);
+  const body = SOURCE("HB2186_PN3373.txt").replace(/\bp\d+ l\d+: ?/g, "");
+  // exact: the bill's text as pasted (page and line tags gone), headed by its number
+  const exact = await matchStoredBill(`HOUSE BILL No. 2186 Printer's No. 3373\n${body}`, TEXTS);
+  assert.equal(exact?.policy, "hb2186");
+  assert.equal(sameBillLine(exact!.number), "This is HB 2186's text; this is its reviewed answer.");
+  assert.equal((await matchStoredBill(`HB 2186\n${SOURCE("HB2186_PN3373.txt")}`, TEXTS))?.number, "HB 2186", "the source file itself, tags and all");
+  // one word changed: no match, so the no-figure rule holds
+  const changed = body.replace(/\bresidential living unit\b/, "residential sleeping unit");
+  assert.notEqual(changed, body);
+  assert.equal(await matchStoredBill(`House Bill 2186\n${changed}`, TEXTS), null);
+  // the right number with the wrong text; the right text with the wrong number; the text with no number
+  assert.equal(await matchStoredBill(`House Bill 2186\n${SOURCE("HB2155_PN2789.txt")}`, TEXTS), null);
+  assert.equal(await matchStoredBill(`House Bill 2155\n${body}`, TEXTS), null);
+  assert.equal(await matchStoredBill(body, TEXTS), null);
+  assert.deepEqual(billNumbersIn("HOUSE BILL No. 2186; see also S.B. 1346 and HB2155"), ["HB 2186", "SB 1346", "HB 2155"]);
+  // the mapping alone still shows no figure for that text: the reviewed answer is the only figure, from the bill's answer
+  const g = figureGate(mapBill(body), {}, F);
+  assert.equal(g.show, false);
+  // the four reviewer texts match no stored bill
+  for (const n of ["judge_adu", "judge_contradict", "judge_mixed", "judge_offtopic"]) assert.equal(await matchStoredBill(FIX(`${n}.txt`), TEXTS), null, n);
+  // the workspace shows the bill's own answer and status line for a match, never the mapped settings' run
+  const ws = SRC("workspace", "Workspace.tsx");
+  assert.match(ws, /reviewed=\{\(p\) => <>[\s\S]*forecastFor\(ws, view\.geo, p as PolicyId, view\.economy\)\?\.addedFive[\s\S]*<EncodedBillStatus watch=\{watch\} state="PA" bill=\{p\} \/>/);
+});
+
+test("effective dates: a pure timing clause is a note and does not block; anything more in it stays strict", () => {
+  for (const t of ["This act shall take effect in 60 days.", "This act shall take effect immediately.", "This act shall take effect in one year.",
+    "This act shall take effect 180 days after final enactment.", "This act shall take effect January 1, 2027.", "This act shall take effect in sixty (60) days."]) {
+    const m = mapBill(`${CLEAN}\nSection 5. ${t}`);
+    assert.equal(m.notModelledTotal, 0, t);
+    assert.ok(m.proposals.some((p) => p.rule === "effective_date"), t);
+    assert.ok(figureGate(m, {}, F).show, t);
+    assert.deepEqual(partsOf(m, {}), partsOf(mapBill(CLEAN), {}), t);
+  }
+  for (const t of ["This act shall take effect in 60 days, except that section 2 shall apply only to cities of the first class.",
+    "This act shall take effect in 60 days and shall expire in 2030.", "Sections 1 and 2 shall take effect in 60 days."]) {
+    const m = mapBill(`${CLEAN}\nSection 5. ${t}`);
+    assert.equal(m.notModelledTotal, 1, t);
+    assert.equal(figureGate(m, {}, F).show, false, t);
+  }
+  const p = mapBill("Section 2. This act shall take effect in 60 days.").proposals[0]!;
+  assert.match(p.note!, /^Set by the bill, not modelled: when the act takes effect\./);
+  clean(p.note!);
+  // the judge's ADU draft: its effective date is now a note, and the draft still shows no figure
+  const adu = mapBill(FIX("judge_adu.txt"));
+  assert.ok(adu.proposals.some((x) => x.rule === "effective_date"));
+  assert.equal(figureGate(adu, {}, F).show, false);
+});

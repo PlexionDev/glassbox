@@ -165,7 +165,9 @@ test("map a bill's text: proposals from written rules with quotes under fifteen 
     assert.ok(flat.includes(p.quote), `quote found in the text: ${p.quote}`);
   }
   assert.ok(m.proposals.some((p) => p.rule === "adu_parking" && p.note), "ADU parking: already the model's setting");
-  assert.deepEqual(m.notModelled.map((n) => n.quote).sort(), ["(f) Each accessory dwelling unit shall have a separate entrance.", "This act shall take effect in 60 days."]);
+  // upload lane follow-up: a pure effective-date clause is a note ("set by the bill, not modelled"), as in the encoded bills
+  assert.deepEqual(m.notModelled.map((n) => n.quote).sort(), ["(f) Each accessory dwelling unit shall have a separate entrance."]);
+  assert.ok(m.proposals.some((p) => p.rule === "effective_date" && p.note && p.quote === "This act shall take effect in 60 days."));
   assert.deepEqual(partsOf(m, {}), [{ base: "adu", user: { adu_per_lot: "1", owner_occupancy: "barred", setbacks: "bill_4ft", adu_clock: "on" } }]);
   // the user drops the deadline and keeps one ADU per lot: an official setting, so the stored run at the starting point
   const ids = Object.fromEntries(m.proposals.map((p) => [p.rule, p.id]));

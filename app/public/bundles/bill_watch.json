@@ -12470,8 +12470,18 @@
      "mapping": {
       "printers_number": "record",
       "clause_count": 49,
-      "not_modelled_total": 27,
-      "proposals": [],
+      "not_modelled_total": 26,
+      "proposals": [
+       {
+        "id": "effective_date-48",
+        "rule": "effective_date",
+        "base": "timing",
+        "lever": null,
+        "value": null,
+        "quote": "This act shall take effect on January 1, 2026.",
+        "note": "Set by the bill, not modelled: when the act takes effect. As for the bills Glassbox encoded, the stored runs start the change at once; a later start lowers the five-year figure somewhat."
+       }
+      ],
       "not_modelled": [
        {
         "clause": 1,
@@ -16589,8 +16599,18 @@
      "mapping": {
       "printers_number": "record",
       "clause_count": 49,
-      "not_modelled_total": 27,
-      "proposals": [],
+      "not_modelled_total": 26,
+      "proposals": [
+       {
+        "id": "effective_date-48",
+        "rule": "effective_date",
+        "base": "timing",
+        "lever": null,
+        "value": null,
+        "quote": "This act shall take effect on January 1, 2026.",
+        "note": "Set by the bill, not modelled: when the act takes effect. As for the bills Glassbox encoded, the stored runs start the change at once; a later start lowers the five-year figure somewhat."
+       }
+      ],
       "not_modelled": [
        {
         "clause": 1,
@@ -17355,8 +17375,18 @@
      "mapping": {
       "printers_number": "record",
       "clause_count": 32,
-      "not_modelled_total": 23,
-      "proposals": [],
+      "not_modelled_total": 22,
+      "proposals": [
+       {
+        "id": "effective_date-31",
+        "rule": "effective_date",
+        "base": "timing",
+        "lever": null,
+        "value": null,
+        "quote": "This act shall take effect on January 1, 2026.",
+        "note": "Set by the bill, not modelled: when the act takes effect. As for the bills Glassbox encoded, the stored runs start the change at once; a later start lowers the five-year figure somewhat."
+       }
+      ],
       "not_modelled": [
        {
         "clause": 0,
@@ -17466,11 +17496,6 @@
        {
         "clause": 29,
         "quote": "The spending plan shall be posted to a publicly accessible website in a machine",
-        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
-       },
-       {
-        "clause": 31,
-        "quote": "This act shall take effect on January 1, 2026.",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        }
       ]
@@ -25181,8 +25206,18 @@
      "mapping": {
       "printers_number": "record",
       "clause_count": 32,
-      "not_modelled_total": 23,
-      "proposals": [],
+      "not_modelled_total": 22,
+      "proposals": [
+       {
+        "id": "effective_date-31",
+        "rule": "effective_date",
+        "base": "timing",
+        "lever": null,
+        "value": null,
+        "quote": "This act shall take effect on January 1, 2026.",
+        "note": "Set by the bill, not modelled: when the act takes effect. As for the bills Glassbox encoded, the stored runs start the change at once; a later start lowers the five-year figure somewhat."
+       }
+      ],
       "not_modelled": [
        {
         "clause": 0,
@@ -25292,11 +25327,6 @@
        {
         "clause": 29,
         "quote": "The spending plan shall be posted to a publicly accessible website in a machine",
-        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
-       },
-       {
-        "clause": 31,
-        "quote": "This act shall take effect on January 1, 2026.",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        }
       ]
@@ -25461,8 +25491,18 @@
      "mapping": {
       "printers_number": "record",
       "clause_count": 19,
-      "not_modelled_total": 11,
-      "proposals": [],
+      "not_modelled_total": 10,
+      "proposals": [
+       {
+        "id": "effective_date-18",
+        "rule": "effective_date",
+        "base": "timing",
+        "lever": null,
+        "value": null,
+        "quote": "This act shall take effect on January 1, 2026.",
+        "note": "Set by the bill, not modelled: when the act takes effect. As for the bills Glassbox encoded, the stored runs start the change at once; a later start lowers the five-year figure somewhat."
+       }
+      ],
       "not_modelled": [
        {
         "clause": 0,
@@ -25512,11 +25552,6 @@
        {
         "clause": 16,
         "quote": "The spending plan shall be posted to a publicly accessible website in a machine",
-        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
-       },
-       {
-        "clause": 18,
-        "quote": "This act shall take effect on January 1, 2026.",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        }
       ]
