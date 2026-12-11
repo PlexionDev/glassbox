@@ -99,5 +99,7 @@ export function sourceLine(w: StateWatch): string {
 export function watchHeading(w: StateWatch): string {
   if (w.verdict === "checked by hand") return `${w.name}: checked by hand. The official record was not read: ${w.reason ?? "refused under the project's access rules"}. No bill is listed or guessed.`;
   const n = w.new_bills.length;
-  return `${w.name}, ${w.session ?? "current session"}: ${n === 0 ? "no housing bill" : n === 1 ? "one housing bill" : `${n} housing bills`} in the official record with no final action and not reviewed by Glassbox. Checked ${longDate(w.checked)}.`;
+  // D-4xx (docs lane, judging panel): one plain statement, no double negative
+  const waiting = n === 0 ? "no pending housing bill is waiting for Glassbox to read it" : n === 1 ? "one pending housing bill is waiting for Glassbox to read it" : `${n} pending housing bills are waiting for Glassbox to read them`;
+  return `${w.name}, ${w.session ?? "current session"}: ${waiting}. Checked ${longDate(w.checked)}.`;
 }

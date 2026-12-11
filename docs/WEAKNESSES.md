@@ -131,7 +131,7 @@ The county range layer also changed three times on data already seen (D-336, D-3
 
 ## W16. The Pencils model did not pass its development readings, so the funnel's third stage is observed, not estimated: HIGH (found 2026-11-11; E-193, D-399)
 **Today:** the modelled Pencils stage (whether a small building pays on the lots that fit) ranked place-years no better than chance in its one development round, below the past share of small buildings and below place size, and no method error, data correction or published evidence was found to change it. E-193 stays a registered, unscored draft. The funnel shows where small buildings were permitted in 2021 to 2025 (observed), and Money and Builder in the Five Lenses are limited to buyer affordability, the value gap and builder capacity (Model and Assumptions limits 92 and 93).
-**Likely objection:** "Your funnel jumps from 'fits' to 'likely built' without the step that matters: does the building pay?"
+**Likely objection:** "Your funnel jumps from 'fits' to 'likely permitted' without the step that matters: does the building pay?"
 **Fix:** a rebuilt Pencils layer, registered fresh, scored on place-years whose outcomes nobody has read, against the past share and size as benchmarks.
 **Fixed when:** a registered Pencils model passes on fresh place-years and the funnel shows it with its record.
 

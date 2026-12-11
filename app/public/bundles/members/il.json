@@ -3,1245 +3,1245 @@
  "state": "IL",
  "as_of": "2026-11-26",
  "source": "Open States people repository (CC0 1.0), github.com/openstates/people",
- "fields": "name, chamber, district; our district id where a district bundle exists; the member's page on an official site",
+ "fields": "name, chamber, district; our district id (TIGER code; null for a seat with no single district); the member's page on an official site",
  "members": [
   {
    "name": "Aarón Ortíz",
    "chamber": "house",
    "district": "1",
-   "district_id": null,
+   "district_id": "001",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2752"
   },
   {
    "name": "Lisa Hernandez",
    "chamber": "house",
    "district": "2",
-   "district_id": null,
+   "district_id": "002",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2568"
   },
   {
    "name": "Eva-Dina Delgado",
    "chamber": "house",
    "district": "3",
-   "district_id": null,
+   "district_id": "003",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2775"
   },
   {
    "name": "Lilian Jiménez",
    "chamber": "house",
    "district": "4",
-   "district_id": null,
+   "district_id": "004",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=103&MemberID=3226"
   },
   {
    "name": "Kimberly Du Buclet",
    "chamber": "house",
    "district": "5",
-   "district_id": null,
+   "district_id": "005",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=103&MemberID=3252"
   },
   {
    "name": "Sonya Harper",
    "chamber": "house",
    "district": "6",
-   "district_id": null,
+   "district_id": "006",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2670"
   },
   {
    "name": "Chris Welch",
    "chamber": "house",
    "district": "7",
-   "district_id": null,
+   "district_id": "007",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=103&MemberID=3071"
   },
   {
    "name": "La Shawn Ford",
    "chamber": "house",
    "district": "8",
-   "district_id": null,
+   "district_id": "008",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2567"
   },
   {
    "name": "Yolonda Morris",
    "chamber": "house",
    "district": "9",
-   "district_id": null,
+   "district_id": "009",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=103&MemberID=3255"
   },
   {
    "name": "Omar Williams",
    "chamber": "house",
    "district": "10",
-   "district_id": null,
+   "district_id": "010",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2768"
   },
   {
    "name": "Ann Williams",
    "chamber": "house",
    "district": "11",
-   "district_id": null,
+   "district_id": "011",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2595"
   },
   {
    "name": "Margaret Croke",
    "chamber": "house",
    "district": "12",
-   "district_id": null,
+   "district_id": "012",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=102&MemberID=2986"
   },
   {
    "name": "Hoan Huynh",
    "chamber": "house",
    "district": "13",
-   "district_id": null,
+   "district_id": "013",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=103&MemberID=3227"
   },
   {
    "name": "Kelly Cassidy",
    "chamber": "house",
    "district": "14",
-   "district_id": null,
+   "district_id": "014",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2601"
   },
   {
    "name": "Michael Kelly",
    "chamber": "house",
    "district": "15",
-   "district_id": null,
+   "district_id": "015",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=102&MemberID=3013"
   },
   {
    "name": "Kevin Olickal",
    "chamber": "house",
    "district": "16",
-   "district_id": null,
+   "district_id": "016",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=103&MemberID=3228"
   },
   {
    "name": "Jen Gong-Gershowitz",
    "chamber": "house",
    "district": "17",
-   "district_id": null,
+   "district_id": "017",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2744"
   },
   {
    "name": "Robyn Gabel",
    "chamber": "house",
    "district": "18",
-   "district_id": null,
+   "district_id": "018",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2583"
   },
   {
    "name": "Lindsey LaPointe",
    "chamber": "house",
    "district": "19",
-   "district_id": null,
+   "district_id": "019",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2771"
   },
   {
    "name": "Brad Stephens",
    "chamber": "house",
    "district": "20",
-   "district_id": null,
+   "district_id": "020",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2770"
   },
   {
    "name": "Abdelnasser Rashid",
    "chamber": "house",
    "district": "21",
-   "district_id": null,
+   "district_id": "021",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=103&MemberID=3229"
   },
   {
    "name": "Angie Guerrero-Cuellar",
    "chamber": "house",
    "district": "22",
-   "district_id": null,
+   "district_id": "022",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=102&MemberID=3011"
   },
   {
    "name": "Edgar González",
    "chamber": "house",
    "district": "23",
-   "district_id": null,
+   "district_id": "023",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2776"
   },
   {
    "name": "Theresa Mah",
    "chamber": "house",
    "district": "24",
-   "district_id": null,
+   "district_id": "024",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2687"
   },
   {
    "name": "Curtis Tarver",
    "chamber": "house",
    "district": "25",
-   "district_id": null,
+   "district_id": "025",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2748"
   },
   {
    "name": "Kam Buckner",
    "chamber": "house",
    "district": "26",
-   "district_id": null,
+   "district_id": "026",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2765"
   },
   {
    "name": "Justin Slaughter",
    "chamber": "house",
    "district": "27",
-   "district_id": null,
+   "district_id": "027",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2682"
   },
   {
    "name": "Bob Rita",
    "chamber": "house",
    "district": "28",
-   "district_id": null,
+   "district_id": "028",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2547"
   },
   {
    "name": "Thaddeus Jones",
    "chamber": "house",
    "district": "29",
-   "district_id": null,
+   "district_id": "029",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2591"
   },
   {
    "name": "Will Davis",
    "chamber": "house",
    "district": "30",
-   "district_id": null,
+   "district_id": "030",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2544"
   },
   {
    "name": "Mike Crawford",
    "chamber": "house",
    "district": "31",
-   "district_id": null,
+   "district_id": "031",
    "official_page": "https://www.ilga.gov/House/Members/Details/3452"
   },
   {
    "name": "Lisa Davis",
    "chamber": "house",
    "district": "32",
-   "district_id": null,
+   "district_id": "032",
    "official_page": "https://www.ilga.gov/House/Members/Details/3458"
   },
   {
    "name": "Marcus Evans",
    "chamber": "house",
    "district": "33",
-   "district_id": null,
+   "district_id": "033",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2604"
   },
   {
    "name": "Nick Smith",
    "chamber": "house",
    "district": "34",
-   "district_id": null,
+   "district_id": "034",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2704"
   },
   {
    "name": "Mary Gill",
    "chamber": "house",
    "district": "35",
-   "district_id": null,
+   "district_id": "035",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=103&MemberID=3251"
   },
   {
    "name": "Rick Ryan",
    "chamber": "house",
    "district": "36",
-   "district_id": null,
+   "district_id": "036",
    "official_page": "https://www.ilga.gov/House/Members/Details/3457"
   },
   {
    "name": "Patrick Sheehan",
    "chamber": "house",
    "district": "37",
-   "district_id": null,
+   "district_id": "037",
    "official_page": "https://www.ilga.gov/House/Members/Details/3448"
   },
   {
    "name": "Debbie Meyers-Martin",
    "chamber": "house",
    "district": "38",
-   "district_id": null,
+   "district_id": "038",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2741"
   },
   {
    "name": "Will Guzzardi",
    "chamber": "house",
    "district": "39",
-   "district_id": null,
+   "district_id": "039",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2662"
   },
   {
    "name": "Jaime Andrade",
    "chamber": "house",
    "district": "40",
-   "district_id": null,
+   "district_id": "040",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2645"
   },
   {
    "name": "Janet Yang Rohr",
    "chamber": "house",
    "district": "41",
-   "district_id": null,
+   "district_id": "041",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=102&MemberID=2993"
   },
   {
    "name": "Margaret DeLaRosa",
    "chamber": "house",
    "district": "42",
-   "district_id": null,
+   "district_id": "042",
    "official_page": "https://www.ilga.gov/House/Members/Details/3461"
   },
   {
    "name": "Anna Moeller",
    "chamber": "house",
    "district": "43",
-   "district_id": null,
+   "district_id": "043",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2647"
   },
   {
    "name": "Fred Crespo",
    "chamber": "house",
    "district": "44",
-   "district_id": null,
+   "district_id": "044",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2569"
   },
   {
    "name": "Marti Deuter",
    "chamber": "house",
    "district": "45",
-   "district_id": null,
+   "district_id": "045",
    "official_page": "https://www.ilga.gov/House/Members/Details/3455"
   },
   {
    "name": "Diane Blair-Sherlock",
    "chamber": "house",
    "district": "46",
-   "district_id": null,
+   "district_id": "046",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=103&MemberID=3234"
   },
   {
    "name": "Amy Grant",
    "chamber": "house",
    "district": "47",
-   "district_id": null,
+   "district_id": "047",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2754"
   },
   {
    "name": "Jennifer Sanalitro",
    "chamber": "house",
    "district": "48",
-   "district_id": null,
+   "district_id": "048",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=103&MemberID=3231"
   },
   {
    "name": "Maura Hirschauer",
    "chamber": "house",
    "district": "49",
-   "district_id": null,
+   "district_id": "049",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=102&MemberID=2995"
   },
   {
    "name": "Barbara Hernandez",
    "chamber": "house",
    "district": "50",
-   "district_id": null,
+   "district_id": "050",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2766"
   },
   {
    "name": "Nabeela Syed",
    "chamber": "house",
    "district": "51",
-   "district_id": null,
+   "district_id": "051",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=103&MemberID=3232"
   },
   {
    "name": "Marty McLaughlin",
    "chamber": "house",
    "district": "52",
-   "district_id": null,
+   "district_id": "052",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=102&MemberID=2997"
   },
   {
    "name": "Nicolle Grasse",
    "chamber": "house",
    "district": "53",
-   "district_id": null,
+   "district_id": "053",
    "official_page": "https://www.ilga.gov/House/Members/Details/3450"
   },
   {
    "name": "Mary Beth Canty",
    "chamber": "house",
    "district": "54",
-   "district_id": null,
+   "district_id": "054",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=103&MemberID=3233"
   },
   {
    "name": "Justin Cochran",
    "chamber": "house",
    "district": "55",
-   "district_id": null,
+   "district_id": "055",
    "official_page": "https://www.ilga.gov/House/Members/Details/3462"
   },
   {
    "name": "Michelle Mussman",
    "chamber": "house",
    "district": "56",
-   "district_id": null,
+   "district_id": "056",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2593"
   },
   {
    "name": "Tracy Katz Muhl",
    "chamber": "house",
    "district": "57",
-   "district_id": null,
+   "district_id": "057",
    "official_page": "https://www.ilga.gov/House/Members/Details/3447"
   },
   {
    "name": "Bob Morgan",
    "chamber": "house",
    "district": "58",
-   "district_id": null,
+   "district_id": "058",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2745"
   },
   {
    "name": "Dan Didech",
    "chamber": "house",
    "district": "59",
-   "district_id": null,
+   "district_id": "059",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2737"
   },
   {
    "name": "Rita Mayfield",
    "chamber": "house",
    "district": "60",
-   "district_id": null,
+   "district_id": "060",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2585"
   },
   {
    "name": "Joyce Mason",
    "chamber": "house",
    "district": "61",
-   "district_id": null,
+   "district_id": "061",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2751"
   },
   {
    "name": "Laura Faver Dias",
    "chamber": "house",
    "district": "62",
-   "district_id": null,
+   "district_id": "062",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=103&MemberID=3235"
   },
   {
    "name": "Steve Reick",
    "chamber": "house",
    "district": "63",
-   "district_id": null,
+   "district_id": "063",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2690"
   },
   {
    "name": "Tom Weber",
    "chamber": "house",
    "district": "64",
-   "district_id": null,
+   "district_id": "064",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2755"
   },
   {
    "name": "Dan Ugaste",
    "chamber": "house",
    "district": "65",
-   "district_id": null,
+   "district_id": "065",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2753"
   },
   {
    "name": "Suzanne Ness",
    "chamber": "house",
    "district": "66",
-   "district_id": null,
+   "district_id": "066",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=102&MemberID=3005"
   },
   {
    "name": "Maurice West",
    "chamber": "house",
    "district": "67",
-   "district_id": null,
+   "district_id": "067",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2736"
   },
   {
    "name": "Dave Vella",
    "chamber": "house",
    "district": "68",
-   "district_id": null,
+   "district_id": "068",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=102&MemberID=2998"
   },
   {
    "name": "Joe Sosnowski",
    "chamber": "house",
    "district": "69",
-   "district_id": null,
+   "district_id": "069",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2594"
   },
   {
    "name": "Jeff Keicher",
    "chamber": "house",
    "district": "70",
-   "district_id": null,
+   "district_id": "070",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2706"
   },
   {
    "name": "Dan Swanson",
    "chamber": "house",
    "district": "71",
-   "district_id": null,
+   "district_id": "071",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2696"
   },
   {
    "name": "Gregg Johnson",
    "chamber": "house",
    "district": "72",
-   "district_id": null,
+   "district_id": "072",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=103&MemberID=3236"
   },
   {
    "name": "Ryan Spain",
    "chamber": "house",
    "district": "73",
-   "district_id": null,
+   "district_id": "073",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2693"
   },
   {
    "name": "Brad Fritts",
    "chamber": "house",
    "district": "74",
-   "district_id": null,
+   "district_id": "074",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=103&MemberID=3237"
   },
   {
    "name": "Jed Davis",
    "chamber": "house",
    "district": "75",
-   "district_id": null,
+   "district_id": "075",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=103&MemberID=3223"
   },
   {
    "name": "Murri Briel",
    "chamber": "house",
    "district": "76",
-   "district_id": null,
+   "district_id": "076",
    "official_page": "https://www.ilga.gov/House/Members/Details/3451"
   },
   {
    "name": "Norma Hernandez",
    "chamber": "house",
    "district": "77",
-   "district_id": null,
+   "district_id": "077",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=103&MemberID=3224"
   },
   {
    "name": "Camille Lilly",
    "chamber": "house",
    "district": "78",
-   "district_id": null,
+   "district_id": "078",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2584"
   },
   {
    "name": "Jackie Haas",
    "chamber": "house",
    "district": "79",
-   "district_id": null,
+   "district_id": "079",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=102&MemberID=2981"
   },
   {
    "name": "Anthony DeLuca",
    "chamber": "house",
    "district": "80",
-   "district_id": null,
+   "district_id": "080",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2581"
   },
   {
    "name": "Anne Stava",
    "chamber": "house",
    "district": "81",
-   "district_id": null,
+   "district_id": "081",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2740"
   },
   {
    "name": "Nicole La Ha",
    "chamber": "house",
    "district": "82",
-   "district_id": null,
+   "district_id": "082",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=103&MemberID=3256"
   },
   {
    "name": "Matt Hanson",
    "chamber": "house",
    "district": "83",
-   "district_id": null,
+   "district_id": "083",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=103&MemberID=3225"
   },
   {
    "name": "Stephanie Kifowit",
    "chamber": "house",
    "district": "84",
-   "district_id": null,
+   "district_id": "084",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2637"
   },
   {
    "name": "Dee Avelar",
    "chamber": "house",
    "district": "85",
-   "district_id": null,
+   "district_id": "085",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=102&MemberID=2999"
   },
   {
    "name": "Larry Walsh",
    "chamber": "house",
    "district": "86",
-   "district_id": null,
+   "district_id": "086",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2605"
   },
   {
    "name": "Bill Hauter",
    "chamber": "house",
    "district": "87",
-   "district_id": null,
+   "district_id": "087",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=103&MemberID=3238"
   },
   {
    "name": "Regan Deering",
    "chamber": "house",
    "district": "88",
-   "district_id": null,
+   "district_id": "088",
    "official_page": "https://www.ilga.gov/House/Members/Details/3454"
   },
   {
    "name": "Tony McCombie",
    "chamber": "house",
    "district": "89",
-   "district_id": null,
+   "district_id": "089",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2688"
   },
   {
    "name": "John Cabello",
    "chamber": "house",
    "district": "90",
-   "district_id": null,
+   "district_id": "090",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2607"
   },
   {
    "name": "Sharon Chung",
    "chamber": "house",
    "district": "91",
-   "district_id": null,
+   "district_id": "091",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=103&MemberID=3240"
   },
   {
    "name": "Jehan Gordon-Booth",
    "chamber": "house",
    "district": "92",
-   "district_id": null,
+   "district_id": "092",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2576"
   },
   {
    "name": "Travis Weaver",
    "chamber": "house",
    "district": "93",
-   "district_id": null,
+   "district_id": "093",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=103&MemberID=3244"
   },
   {
    "name": "Norine Hammond",
    "chamber": "house",
    "district": "94",
-   "district_id": null,
+   "district_id": "094",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2597"
   },
   {
    "name": "Mike Coffey",
    "chamber": "house",
    "district": "95",
-   "district_id": null,
+   "district_id": "095",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=103&MemberID=3246"
   },
   {
    "name": "Sue Scherer",
    "chamber": "house",
    "district": "96",
-   "district_id": null,
+   "district_id": "096",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2640"
   },
   {
    "name": "Jessica Dixon Heitman",
    "chamber": "house",
    "district": "97",
-   "district_id": null,
+   "district_id": "097",
    "official_page": "https://www.ilga.gov/House/Members/Details/3465"
   },
   {
    "name": "Natalie Manley",
    "chamber": "house",
    "district": "98",
-   "district_id": null,
+   "district_id": "098",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2639"
   },
   {
    "name": "Kyle Moore",
    "chamber": "house",
    "district": "99",
-   "district_id": null,
+   "district_id": "099",
    "official_page": "https://www.ilga.gov/House/Members/Details/3456"
   },
   {
    "name": "C.D. Davidsmeyer",
    "chamber": "house",
    "district": "100",
-   "district_id": null,
+   "district_id": "100",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2641"
   },
   {
    "name": "Chris Miller",
    "chamber": "house",
    "district": "101",
-   "district_id": null,
+   "district_id": "101",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2758"
   },
   {
    "name": "Adam Niemerg",
    "chamber": "house",
    "district": "102",
-   "district_id": null,
+   "district_id": "102",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=102&MemberID=3001"
   },
   {
    "name": "Carol Ammons",
    "chamber": "house",
    "district": "103",
-   "district_id": null,
+   "district_id": "103",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2651"
   },
   {
    "name": "Brandun Schweizer",
    "chamber": "house",
    "district": "104",
-   "district_id": null,
+   "district_id": "104",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=103&MemberID=3257"
   },
   {
    "name": "Dennis Tipsword",
    "chamber": "house",
    "district": "105",
-   "district_id": null,
+   "district_id": "105",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=103&MemberID=3242"
   },
   {
    "name": "Jason Bunting",
    "chamber": "house",
    "district": "106",
-   "district_id": null,
+   "district_id": "106",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=103&MemberID=3250"
   },
   {
    "name": "Brad Halbrook",
    "chamber": "house",
    "district": "107",
-   "district_id": null,
+   "district_id": "107",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2697"
   },
   {
    "name": "Wayne Rosenthal",
    "chamber": "house",
    "district": "108",
-   "district_id": null,
+   "district_id": "108",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=103&MemberID=3243"
   },
   {
    "name": "Charlie Meier",
    "chamber": "house",
    "district": "109",
-   "district_id": null,
+   "district_id": "109",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2642"
   },
   {
    "name": "Blaine Wilhour",
    "chamber": "house",
    "district": "110",
-   "district_id": null,
+   "district_id": "110",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2761"
   },
   {
    "name": "Amy Elik",
    "chamber": "house",
    "district": "111",
-   "district_id": null,
+   "district_id": "111",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=102&MemberID=3002"
   },
   {
    "name": "Katie Stuart",
    "chamber": "house",
    "district": "112",
-   "district_id": null,
+   "district_id": "112",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2695"
   },
   {
    "name": "Jay Hoffman",
    "chamber": "house",
    "district": "113",
-   "district_id": null,
+   "district_id": "113",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2643"
   },
   {
    "name": "Kevin Schmidt",
    "chamber": "house",
    "district": "114",
-   "district_id": null,
+   "district_id": "114",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=103&MemberID=3245"
   },
   {
    "name": "David Friess",
    "chamber": "house",
    "district": "115",
-   "district_id": null,
+   "district_id": "115",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=102&MemberID=3004"
   },
   {
    "name": "Dave Severin",
    "chamber": "house",
    "district": "116",
-   "district_id": null,
+   "district_id": "116",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2691"
   },
   {
    "name": "Patrick Windhorst",
    "chamber": "house",
    "district": "117",
-   "district_id": null,
+   "district_id": "117",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2760"
   },
   {
    "name": "Scott Doody",
    "chamber": "house",
    "district": "118",
-   "district_id": null,
+   "district_id": "118",
    "official_page": "https://www.ilga.gov/House/Members/Details/3464"
   },
   {
    "name": "Javier Cervantes",
    "chamber": "senate",
    "district": "1",
-   "district_id": null,
+   "district_id": "001",
    "official_page": "https://ilga.gov/senate/Senator.asp?GA=103&MemberID=3206"
   },
   {
    "name": "Omar Aquino",
    "chamber": "senate",
    "district": "2",
-   "district_id": null,
+   "district_id": "002",
    "official_page": "https://ilga.gov/senate/Senator.asp?GA=101&MemberID=2673"
   },
   {
    "name": "Mattie Hunter",
    "chamber": "senate",
    "district": "3",
-   "district_id": null,
+   "district_id": "003",
    "official_page": "https://ilga.gov/senate/Senator.asp?GA=101&MemberID=2554"
   },
   {
    "name": "Kimberly Lightford",
    "chamber": "senate",
    "district": "4",
-   "district_id": null,
+   "district_id": "004",
    "official_page": "https://ilga.gov/senate/Senator.asp?GA=101&MemberID=2535"
   },
   {
    "name": "Lakesia Collins",
    "chamber": "senate",
    "district": "5",
-   "district_id": null,
+   "district_id": "005",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=102&MemberID=2979"
   },
   {
    "name": "Sara Feigenholtz",
    "chamber": "senate",
    "district": "6",
-   "district_id": null,
+   "district_id": "006",
    "official_page": "https://ilga.gov/senate/Senator.asp?GA=101&MemberID=2778"
   },
   {
    "name": "Mike Simmons-Gessesse",
    "chamber": "senate",
    "district": "7",
-   "district_id": null,
+   "district_id": "007",
    "official_page": "https://ilga.gov/senate/Senator.asp?GA=102&MemberID=3008"
   },
   {
    "name": "Ram Villivalam",
    "chamber": "senate",
    "district": "8",
-   "district_id": null,
+   "district_id": "008",
    "official_page": "https://ilga.gov/senate/Senator.asp?GA=101&MemberID=2731"
   },
   {
    "name": "Laura Fine",
    "chamber": "senate",
    "district": "9",
-   "district_id": null,
+   "district_id": "009",
    "official_page": "https://ilga.gov/senate/Senator.asp?GA=101&MemberID=2724"
   },
   {
    "name": "Rob Martwick",
    "chamber": "senate",
    "district": "10",
-   "district_id": null,
+   "district_id": "010",
    "official_page": "https://ilga.gov/senate/Senator.asp?GA=101&MemberID=2769"
   },
   {
    "name": "Mike Porfirio",
    "chamber": "senate",
    "district": "11",
-   "district_id": null,
+   "district_id": "011",
    "official_page": "https://ilga.gov/senate/Senator.asp?GA=103&MemberID=3208"
   },
   {
    "name": "Celina Villanueva",
    "chamber": "senate",
    "district": "12",
-   "district_id": null,
+   "district_id": "012",
    "official_page": "https://ilga.gov/senate/Senator.asp?GA=101&MemberID=2777"
   },
   {
    "name": "Robert Peters",
    "chamber": "senate",
    "district": "13",
-   "district_id": null,
+   "district_id": "013",
    "official_page": "https://ilga.gov/senate/Senator.asp?GA=101&MemberID=2729"
   },
   {
    "name": "Emil Jones",
    "chamber": "senate",
    "district": "14",
-   "district_id": null,
+   "district_id": "014",
    "official_page": "https://ilga.gov/senate/Senator.asp?GA=101&MemberID=2579"
   },
   {
    "name": "Napoleon Harris",
    "chamber": "senate",
    "district": "15",
-   "district_id": null,
+   "district_id": "015",
    "official_page": "https://ilga.gov/senate/Senator.asp?GA=101&MemberID=2615"
   },
   {
    "name": "Willie Preston",
    "chamber": "senate",
    "district": "16",
-   "district_id": null,
+   "district_id": "016",
    "official_page": "https://ilga.gov/senate/Senator.asp?GA=103&MemberID=3209"
   },
   {
    "name": "Elgie Sims",
    "chamber": "senate",
    "district": "17",
-   "district_id": null,
+   "district_id": "017",
    "official_page": "https://ilga.gov/senate/Senator.asp?GA=101&MemberID=2703"
   },
   {
    "name": "Bill Cunningham",
    "chamber": "senate",
    "district": "18",
-   "district_id": null,
+   "district_id": "018",
    "official_page": "https://ilga.gov/senate/Senator.asp?GA=101&MemberID=2614"
   },
   {
    "name": "Mike Hastings",
    "chamber": "senate",
    "district": "19",
-   "district_id": null,
+   "district_id": "019",
    "official_page": "https://ilga.gov/senate/Senator.asp?GA=101&MemberID=2616"
   },
   {
    "name": "Graciela Guzmán",
    "chamber": "senate",
    "district": "20",
-   "district_id": null,
+   "district_id": "020",
    "official_page": "https://www.ilga.gov/Senate/Members/Details/3442"
   },
   {
    "name": "Laura Ellman",
    "chamber": "senate",
    "district": "21",
-   "district_id": null,
+   "district_id": "021",
    "official_page": "https://ilga.gov/senate/Senator.asp?GA=101&MemberID=2725"
   },
   {
    "name": "Cristina Castro",
    "chamber": "senate",
    "district": "22",
-   "district_id": null,
+   "district_id": "022",
    "official_page": "https://ilga.gov/senate/Senator.asp?GA=101&MemberID=2677"
   },
   {
    "name": "Suzy Glowiak Hilton",
    "chamber": "senate",
    "district": "23",
-   "district_id": null,
+   "district_id": "023",
    "official_page": "https://ilga.gov/senate/Senator.asp?GA=101&MemberID=2727"
   },
   {
    "name": "Seth Lewis",
    "chamber": "senate",
    "district": "24",
-   "district_id": null,
+   "district_id": "024",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=102&MemberID=2994"
   },
   {
    "name": "Karina Villa",
    "chamber": "senate",
    "district": "25",
-   "district_id": null,
+   "district_id": "025",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2742"
   },
   {
    "name": "Darby Hills",
    "chamber": "senate",
    "district": "26",
-   "district_id": null,
+   "district_id": "026",
    "official_page": "https://www.ilga.gov/Senate/Members/Details/3460"
   },
   {
    "name": "Mark Walker",
    "chamber": "senate",
    "district": "27",
-   "district_id": null,
+   "district_id": "027",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2743"
   },
   {
    "name": "Laura Murphy",
    "chamber": "senate",
    "district": "28",
-   "district_id": null,
+   "district_id": "028",
    "official_page": "https://ilga.gov/senate/Senator.asp?GA=101&MemberID=2668"
   },
   {
    "name": "Julie Morrison",
    "chamber": "senate",
    "district": "29",
-   "district_id": null,
+   "district_id": "029",
    "official_page": "https://ilga.gov/senate/Senator.asp?GA=101&MemberID=2619"
   },
   {
    "name": "Adriane Johnson",
    "chamber": "senate",
    "district": "30",
-   "district_id": null,
+   "district_id": "030",
    "official_page": "https://ilga.gov/senate/Senator.asp?GA=102&MemberID=2980"
   },
   {
    "name": "Mary Edly-Allen",
    "chamber": "senate",
    "district": "31",
-   "district_id": null,
+   "district_id": "031",
    "official_page": "https://ilga.gov/senate/Senator.asp?GA=103&MemberID=3212"
   },
   {
    "name": "Craig Wilcox",
    "chamber": "senate",
    "district": "32",
-   "district_id": null,
+   "district_id": "032",
    "official_page": "https://ilga.gov/senate/Senator.asp?GA=101&MemberID=2711"
   },
   {
    "name": "Don DeWitte",
    "chamber": "senate",
    "district": "33",
-   "district_id": null,
+   "district_id": "033",
    "official_page": "https://ilga.gov/senate/Senator.asp?GA=101&MemberID=2709"
   },
   {
    "name": "Steve Stadelman",
    "chamber": "senate",
    "district": "34",
-   "district_id": null,
+   "district_id": "034",
    "official_page": "https://ilga.gov/senate/Senator.asp?GA=101&MemberID=2622"
   },
   {
    "name": "Dave Syverson",
    "chamber": "senate",
    "district": "35",
-   "district_id": null,
+   "district_id": "035",
    "official_page": "https://ilga.gov/senate/Senator.asp?GA=101&MemberID=2540"
   },
   {
    "name": "Mike Halpin",
    "chamber": "senate",
    "district": "36",
-   "district_id": null,
+   "district_id": "036",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2685"
   },
   {
    "name": "Li Arellano",
    "chamber": "senate",
    "district": "37",
-   "district_id": null,
+   "district_id": "037",
    "official_page": "https://www.ilga.gov/Senate/Members/Details/3383"
   },
   {
    "name": "Sue Rezin",
    "chamber": "senate",
    "district": "38",
-   "district_id": null,
+   "district_id": "038",
    "official_page": "https://ilga.gov/senate/Senator.asp?GA=101&MemberID=2588"
   },
   {
    "name": "Don Harmon",
    "chamber": "senate",
    "district": "39",
-   "district_id": null,
+   "district_id": "039",
    "official_page": "https://ilga.gov/senate/Senator.asp?GA=101&MemberID=2551"
   },
   {
    "name": "Patrick Joyce",
    "chamber": "senate",
    "district": "40",
-   "district_id": null,
+   "district_id": "040",
    "official_page": "https://ilga.gov/senate/Senator.asp?GA=101&MemberID=2774"
   },
   {
    "name": "John Curran",
    "chamber": "senate",
    "district": "41",
-   "district_id": null,
+   "district_id": "041",
    "official_page": "https://ilga.gov/senate/Senator.asp?GA=101&MemberID=2699"
   },
   {
    "name": "Linda Holmes",
    "chamber": "senate",
    "district": "42",
-   "district_id": null,
+   "district_id": "042",
    "official_page": "https://ilga.gov/senate/Senator.asp?GA=101&MemberID=2564"
   },
   {
    "name": "Rachel Ventura",
    "chamber": "senate",
    "district": "43",
-   "district_id": null,
+   "district_id": "043",
    "official_page": "https://ilga.gov/senate/Senator.asp?GA=103&MemberID=3214"
   },
   {
    "name": "Sally Turner",
    "chamber": "senate",
    "district": "44",
-   "district_id": null,
+   "district_id": "044",
    "official_page": "https://ilga.gov/senate/Senator.asp?GA=102&MemberID=3007"
   },
   {
    "name": "Andrew Chesney",
    "chamber": "senate",
    "district": "45",
-   "district_id": null,
+   "district_id": "045",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=103&MemberID=3157"
   },
   {
    "name": "Dave Koehler",
    "chamber": "senate",
    "district": "46",
-   "district_id": null,
+   "district_id": "046",
    "official_page": "https://ilga.gov/senate/Senator.asp?GA=101&MemberID=2565"
   },
   {
    "name": "Neil Anderson",
    "chamber": "senate",
    "district": "47",
-   "district_id": null,
+   "district_id": "047",
    "official_page": "https://ilga.gov/senate/Senator.asp?GA=101&MemberID=2664"
   },
   {
    "name": "Doris Turner",
    "chamber": "senate",
    "district": "48",
-   "district_id": null,
+   "district_id": "048",
    "official_page": "https://ilga.gov/senate/Senator.asp?GA=102&MemberID=3009"
   },
   {
    "name": "Meg Loughran Cappel",
    "chamber": "senate",
    "district": "49",
-   "district_id": null,
+   "district_id": "049",
    "official_page": "https://ilga.gov/senate/Senator.asp?GA=102&MemberID=2982"
   },
   {
    "name": "Jil Tracy",
    "chamber": "senate",
    "district": "50",
-   "district_id": null,
+   "district_id": "050",
    "official_page": "https://ilga.gov/senate/Senator.asp?GA=101&MemberID=2680"
   },
   {
    "name": "Chapin Rose",
    "chamber": "senate",
    "district": "51",
-   "district_id": null,
+   "district_id": "051",
    "official_page": "https://ilga.gov/senate/Senator.asp?GA=101&MemberID=2621"
   },
   {
    "name": "Paul Faraci",
    "chamber": "senate",
    "district": "52",
-   "district_id": null,
+   "district_id": "052",
    "official_page": "https://ilga.gov/senate/Senator.asp?GA=103&MemberID=3221"
   },
   {
    "name": "Chris Balkema",
    "chamber": "senate",
    "district": "53",
-   "district_id": null,
+   "district_id": "053",
    "official_page": "https://www.ilga.gov/Senate/Members/Details/3413"
   },
   {
    "name": "Steve McClure",
    "chamber": "senate",
    "district": "54",
-   "district_id": null,
+   "district_id": "054",
    "official_page": "https://ilga.gov/senate/Senator.asp?GA=101&MemberID=2728"
   },
   {
    "name": "Jason Plummer",
    "chamber": "senate",
    "district": "55",
-   "district_id": null,
+   "district_id": "055",
    "official_page": "https://ilga.gov/senate/Senator.asp?GA=101&MemberID=2730"
   },
   {
    "name": "Erica Harriss",
    "chamber": "senate",
    "district": "56",
-   "district_id": null,
+   "district_id": "056",
    "official_page": "https://ilga.gov/senate/Senator.asp?GA=103&MemberID=3216"
   },
   {
    "name": "Christopher Belt",
    "chamber": "senate",
    "district": "57",
-   "district_id": null,
+   "district_id": "057",
    "official_page": "https://ilga.gov/senate/Senator.asp?GA=101&MemberID=2721"
   },
   {
    "name": "Terri Bryant",
    "chamber": "senate",
    "district": "58",
-   "district_id": null,
+   "district_id": "058",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=101&MemberID=2656"
   },
   {
    "name": "Paul Jacobs",
    "chamber": "senate",
    "district": "59",
-   "district_id": null,
+   "district_id": "059",
    "official_page": "https://ilga.gov/house/Rep.asp?GA=102&MemberID=3003"
   }
  ]

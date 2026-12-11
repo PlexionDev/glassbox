@@ -3,706 +3,706 @@
  "state": "CO",
  "as_of": "2026-11-26",
  "source": "Open States people repository (CC0 1.0), github.com/openstates/people",
- "fields": "name, chamber, district; our district id where a district bundle exists; the member's page on an official site",
+ "fields": "name, chamber, district; our district id (TIGER code; null for a seat with no single district); the member's page on an official site",
  "members": [
   {
    "name": "Javier Mabrey",
    "chamber": "house",
    "district": "1",
-   "district_id": null,
+   "district_id": "001",
    "official_page": "https://leg.colorado.gov/legislators/javier-mabrey"
   },
   {
    "name": "Steven Woodrow",
    "chamber": "house",
    "district": "2",
-   "district_id": null,
+   "district_id": "002",
    "official_page": "https://leg.colorado.gov/legislators/steven-woodrow"
   },
   {
    "name": "Meg Froelich",
    "chamber": "house",
    "district": "3",
-   "district_id": null,
+   "district_id": "003",
    "official_page": "https://leg.colorado.gov/legislators/meg-froelich"
   },
   {
    "name": "Cecelia Espenoza",
    "chamber": "house",
    "district": "4",
-   "district_id": null,
+   "district_id": "004",
    "official_page": "https://leg.colorado.gov/legislators/cecelia-espenoza"
   },
   {
    "name": "Alex Valdez",
    "chamber": "house",
    "district": "5",
-   "district_id": null,
+   "district_id": "005",
    "official_page": "https://leg.colorado.gov/legislators/alex-valdez"
   },
   {
    "name": "Sean Camacho",
    "chamber": "house",
    "district": "6",
-   "district_id": null,
+   "district_id": "006",
    "official_page": "https://leg.colorado.gov/legislators/sean-camacho"
   },
   {
    "name": "Jennifer Bacon",
    "chamber": "house",
    "district": "7",
-   "district_id": null,
+   "district_id": "007",
    "official_page": "https://leg.colorado.gov/legislators/jennifer-bacon"
   },
   {
    "name": "Lindsay Gilchrist",
    "chamber": "house",
    "district": "8",
-   "district_id": null,
+   "district_id": "008",
    "official_page": "https://leg.colorado.gov/legislators/lindsay-gilchrist"
   },
   {
    "name": "Emily Sirota",
    "chamber": "house",
    "district": "9",
-   "district_id": null,
+   "district_id": "009",
    "official_page": "https://leg.colorado.gov/legislators/emily-sirota"
   },
   {
    "name": "Junie Joseph",
    "chamber": "house",
    "district": "10",
-   "district_id": null,
+   "district_id": "010",
    "official_page": "https://leg.colorado.gov/legislators/junie-joseph"
   },
   {
    "name": "Karen McCormick",
    "chamber": "house",
    "district": "11",
-   "district_id": null,
+   "district_id": "011",
    "official_page": "https://leg.colorado.gov/legislators/karen-mccormick"
   },
   {
    "name": "Kyle Brown",
    "chamber": "house",
    "district": "12",
-   "district_id": null,
+   "district_id": "012",
    "official_page": "https://leg.colorado.gov/legislators/kyle-brown"
   },
   {
    "name": "Julie McCluskie",
    "chamber": "house",
    "district": "13",
-   "district_id": null,
+   "district_id": "013",
    "official_page": "https://leg.colorado.gov/legislators/julie-mccluskie"
   },
   {
    "name": "Ava Flanell",
    "chamber": "house",
    "district": "14",
-   "district_id": null,
+   "district_id": "014",
    "official_page": "https://leg.colorado.gov/legislators/ava-flanell"
   },
   {
    "name": "Scott Bottoms",
    "chamber": "house",
    "district": "15",
-   "district_id": null,
+   "district_id": "015",
    "official_page": "https://leg.colorado.gov/legislators/scott-bottoms"
   },
   {
    "name": "Rebecca Keltie",
    "chamber": "house",
    "district": "16",
-   "district_id": null,
+   "district_id": "016",
    "official_page": "https://leg.colorado.gov/legislators/rebecca-keltie"
   },
   {
    "name": "Regina English",
    "chamber": "house",
    "district": "17",
-   "district_id": null,
+   "district_id": "017",
    "official_page": "https://leg.colorado.gov/legislators/regina-english"
   },
   {
    "name": "Amy Paschal",
    "chamber": "house",
    "district": "18",
-   "district_id": null,
+   "district_id": "018",
    "official_page": "https://leg.colorado.gov/legislators/amy-paschal"
   },
   {
    "name": "Dan Woog",
    "chamber": "house",
    "district": "19",
-   "district_id": null,
+   "district_id": "019",
    "official_page": "https://leg.colorado.gov/legislators/dan-woog"
   },
   {
    "name": "Jarvis Caldwell",
    "chamber": "house",
    "district": "20",
-   "district_id": null,
+   "district_id": "020",
    "official_page": "https://leg.colorado.gov/legislators/jarvis-caldwell"
   },
   {
    "name": "Mary Bradfield",
    "chamber": "house",
    "district": "21",
-   "district_id": null,
+   "district_id": "021",
    "official_page": "https://leg.colorado.gov/legislators/mary-bradfield"
   },
   {
    "name": "Ken DeGraaf",
    "chamber": "house",
    "district": "22",
-   "district_id": null,
+   "district_id": "022",
    "official_page": "https://leg.colorado.gov/legislators/ken-degraaf"
   },
   {
    "name": "Monica Duran",
    "chamber": "house",
    "district": "23",
-   "district_id": null,
+   "district_id": "023",
    "official_page": "https://leg.colorado.gov/legislators/monica-duran"
   },
   {
    "name": "Lisa Feret",
    "chamber": "house",
    "district": "24",
-   "district_id": null,
+   "district_id": "024",
    "official_page": "https://leg.colorado.gov/legislators/lisa-feret"
   },
   {
    "name": "Tammy Story",
    "chamber": "house",
    "district": "25",
-   "district_id": null,
+   "district_id": "025",
    "official_page": "https://leg.colorado.gov/legislators/tammy-story"
   },
   {
    "name": "Meghan Lukens",
    "chamber": "house",
    "district": "26",
-   "district_id": null,
+   "district_id": "026",
    "official_page": "https://leg.colorado.gov/legislators/meghan-lukens"
   },
   {
    "name": "Brianna Titone",
    "chamber": "house",
    "district": "27",
-   "district_id": null,
+   "district_id": "027",
    "official_page": "https://leg.colorado.gov/legislators/brianna-titone"
   },
   {
    "name": "Sheila Lieder",
    "chamber": "house",
    "district": "28",
-   "district_id": null,
+   "district_id": "028",
    "official_page": "https://leg.colorado.gov/legislators/sheila-lieder"
   },
   {
    "name": "Lori Goldstein",
    "chamber": "house",
    "district": "29",
-   "district_id": null,
+   "district_id": "029",
    "official_page": "https://leg.colorado.gov/legislators/lori-goldstein"
   },
   {
    "name": "Rebekah Stewart",
    "chamber": "house",
    "district": "30",
-   "district_id": null,
+   "district_id": "030",
    "official_page": "https://leg.colorado.gov/legislators/rebekah-stewart"
   },
   {
    "name": "Jacque Phillips",
    "chamber": "house",
    "district": "31",
-   "district_id": null,
+   "district_id": "031",
    "official_page": "https://leg.colorado.gov/legislators/jacque-phillips"
   },
   {
    "name": "María González",
    "chamber": "house",
    "district": "32",
-   "district_id": null,
+   "district_id": "032",
    "official_page": "https://leg.colorado.gov/legislators/maria-gonzalez"
   },
   {
    "name": "Kenny Nguyen",
    "chamber": "house",
    "district": "33",
-   "district_id": null,
+   "district_id": "033",
    "official_page": "https://leg.colorado.gov/legislators/kenny-nguyen"
   },
   {
    "name": "Jenny Willford",
    "chamber": "house",
    "district": "34",
-   "district_id": null,
+   "district_id": "034",
    "official_page": "https://leg.colorado.gov/legislators/jenny-willford"
   },
   {
    "name": "Lorena García",
    "chamber": "house",
    "district": "35",
-   "district_id": null,
+   "district_id": "035",
    "official_page": "https://leg.colorado.gov/legislators/lorena-garcia"
   },
   {
    "name": "Michael Carter",
    "chamber": "house",
    "district": "36",
-   "district_id": null,
+   "district_id": "036",
    "official_page": "https://leg.colorado.gov/legislators/michael-carter"
   },
   {
    "name": "Chad Clifford",
    "chamber": "house",
    "district": "37",
-   "district_id": null,
+   "district_id": "037",
    "official_page": "https://leg.colorado.gov/legislators/chad-clifford"
   },
   {
    "name": "Gretchen Rydin",
    "chamber": "house",
    "district": "38",
-   "district_id": null,
+   "district_id": "038",
    "official_page": "https://leg.colorado.gov/legislators/gretchen-rydin"
   },
   {
    "name": "Brandi Bradley",
    "chamber": "house",
    "district": "39",
-   "district_id": null,
+   "district_id": "039",
    "official_page": "https://leg.colorado.gov/legislators/brandi-bradley"
   },
   {
    "name": "Naquetta Ricks",
    "chamber": "house",
    "district": "40",
-   "district_id": null,
+   "district_id": "040",
    "official_page": "https://leg.colorado.gov/legislators/naquetta-ricks"
   },
   {
    "name": "Jamie Jackson",
    "chamber": "house",
    "district": "41",
-   "district_id": null,
+   "district_id": "041",
    "official_page": "https://leg.colorado.gov/legislators/jamie-jackson"
   },
   {
    "name": "Mandy Lindsay",
    "chamber": "house",
    "district": "42",
-   "district_id": null,
+   "district_id": "042",
    "official_page": "https://leg.colorado.gov/legislators/mandy-lindsay"
   },
   {
    "name": "Bob Marshall",
    "chamber": "house",
    "district": "43",
-   "district_id": null,
+   "district_id": "043",
    "official_page": "https://leg.colorado.gov/legislators/bob-marshall"
   },
   {
    "name": "Tony Hartsook",
    "chamber": "house",
    "district": "44",
-   "district_id": null,
+   "district_id": "044",
    "official_page": "https://leg.colorado.gov/legislators/anthony-hartsook"
   },
   {
    "name": "Max Brooks",
    "chamber": "house",
    "district": "45",
-   "district_id": null,
+   "district_id": "045",
    "official_page": "https://leg.colorado.gov/legislators/max-brooks"
   },
   {
    "name": "Tisha Mauro",
    "chamber": "house",
    "district": "46",
-   "district_id": null,
+   "district_id": "046",
    "official_page": "https://leg.colorado.gov/legislators/tisha-mauro"
   },
   {
    "name": "Ty Winter",
    "chamber": "house",
    "district": "47",
-   "district_id": null,
+   "district_id": "047",
    "official_page": "https://leg.colorado.gov/legislators/ty-winter"
   },
   {
    "name": "Carlos Barron",
    "chamber": "house",
    "district": "48",
-   "district_id": null,
+   "district_id": "048",
    "official_page": "https://leg.colorado.gov/legislators/carlos-barron"
   },
   {
    "name": "Lesley Smith",
    "chamber": "house",
    "district": "49",
-   "district_id": null,
+   "district_id": "049",
    "official_page": "https://leg.colorado.gov/legislators/lesley-smith"
   },
   {
    "name": "Ryan Gonzalez",
    "chamber": "house",
    "district": "50",
-   "district_id": null,
+   "district_id": "050",
    "official_page": "https://leg.colorado.gov/legislators/ryan-gonzalez"
   },
   {
    "name": "Ron Weinberg",
    "chamber": "house",
    "district": "51",
-   "district_id": null,
+   "district_id": "051",
    "official_page": "https://leg.colorado.gov/legislators/ron-weinberg"
   },
   {
    "name": "Yara Zokaie",
    "chamber": "house",
    "district": "52",
-   "district_id": null,
+   "district_id": "052",
    "official_page": "https://leg.colorado.gov/legislators/yara-zokaie"
   },
   {
    "name": "Andy Boesenecker",
    "chamber": "house",
    "district": "53",
-   "district_id": null,
+   "district_id": "053",
    "official_page": "https://leg.colorado.gov/legislators/andrew-boesenecker"
   },
   {
    "name": "Matt Soper",
    "chamber": "house",
    "district": "54",
-   "district_id": null,
+   "district_id": "054",
    "official_page": "https://leg.colorado.gov/legislators/matt-soper"
   },
   {
    "name": "Rick Taggart",
    "chamber": "house",
    "district": "55",
-   "district_id": null,
+   "district_id": "055",
    "official_page": "https://leg.colorado.gov/legislators/rick-taggart"
   },
   {
    "name": "Chris Richardson",
    "chamber": "house",
    "district": "56",
-   "district_id": null,
+   "district_id": "056",
    "official_page": "https://leg.colorado.gov/legislators/chris-richardson"
   },
   {
    "name": "Elizabeth Velasco",
    "chamber": "house",
    "district": "57",
-   "district_id": null,
+   "district_id": "057",
    "official_page": "https://leg.colorado.gov/legislators/elizabeth-velasco"
   },
   {
    "name": "Larry Suckla",
    "chamber": "house",
    "district": "58",
-   "district_id": null,
+   "district_id": "058",
    "official_page": "https://leg.colorado.gov/legislators/larry-don-suckla"
   },
   {
    "name": "Katie Stewart",
    "chamber": "house",
    "district": "59",
-   "district_id": null,
+   "district_id": "059",
    "official_page": "https://leg.colorado.gov/legislators/katie-stewart"
   },
   {
    "name": "Stephanie Luck",
    "chamber": "house",
    "district": "60",
-   "district_id": null,
+   "district_id": "060",
    "official_page": "https://leg.colorado.gov/legislators/stephanie-luck"
   },
   {
    "name": "Eliza Hamrick",
    "chamber": "house",
    "district": "61",
-   "district_id": null,
+   "district_id": "061",
    "official_page": "https://leg.colorado.gov/legislators/eliza-hamrick"
   },
   {
    "name": "Matt Martinez",
    "chamber": "house",
    "district": "62",
-   "district_id": null,
+   "district_id": "062",
    "official_page": "https://leg.colorado.gov/legislators/matthew-martinez"
   },
   {
    "name": "Dusty Johnson",
    "chamber": "house",
    "district": "63",
-   "district_id": null,
+   "district_id": "063",
    "official_page": "https://leg.colorado.gov/legislators/dusty-johnson"
   },
   {
    "name": "Scott Slaugh",
    "chamber": "house",
    "district": "64",
-   "district_id": null,
+   "district_id": "064",
    "official_page": "https://leg.colorado.gov/legislators/scott-slaugh"
   },
   {
    "name": "Lori Garcia Sander",
    "chamber": "house",
    "district": "65",
-   "district_id": null,
+   "district_id": "065",
    "official_page": "https://leg.colorado.gov/legislators/lori-garcia-sander"
   },
   {
    "name": "Byron Pelton",
    "chamber": "senate",
    "district": "1",
-   "district_id": null,
+   "district_id": "001",
    "official_page": "https://leg.colorado.gov/legislators/byron-pelton"
   },
   {
    "name": "Lisa Frizell",
    "chamber": "senate",
    "district": "2",
-   "district_id": null,
+   "district_id": "002",
    "official_page": "https://leg.colorado.gov/legislators/lisa-frizell"
   },
   {
    "name": "Nick Hinrichsen",
    "chamber": "senate",
    "district": "3",
-   "district_id": null,
+   "district_id": "003",
    "official_page": "https://leg.colorado.gov/legislators/nick-hinrichsen"
   },
   {
    "name": "Mark Baisley",
    "chamber": "senate",
    "district": "4",
-   "district_id": null,
+   "district_id": "004",
    "official_page": "https://leg.colorado.gov/legislators/mark-baisley"
   },
   {
    "name": "Marc Catlin",
    "chamber": "senate",
    "district": "5",
-   "district_id": null,
+   "district_id": "005",
    "official_page": "https://leg.colorado.gov/legislators/marc-catlin"
   },
   {
    "name": "Cleave Simpson",
    "chamber": "senate",
    "district": "6",
-   "district_id": null,
+   "district_id": "006",
    "official_page": "https://leg.colorado.gov/legislators/cleave-simpson"
   },
   {
    "name": "Janice Rich",
    "chamber": "senate",
    "district": "7",
-   "district_id": null,
+   "district_id": "007",
    "official_page": "https://leg.colorado.gov/legislators/janice-rich"
   },
   {
    "name": "Dylan Roberts",
    "chamber": "senate",
    "district": "8",
-   "district_id": null,
+   "district_id": "008",
    "official_page": "https://leg.colorado.gov/legislators/dylan-roberts"
   },
   {
    "name": "Lynda Zamora Wilson",
    "chamber": "senate",
    "district": "9",
-   "district_id": null,
+   "district_id": "009",
    "official_page": "https://leg.colorado.gov/legislators/lynda-zamora-wilson"
   },
   {
    "name": "Larry Liston",
    "chamber": "senate",
    "district": "10",
-   "district_id": null,
+   "district_id": "010",
    "official_page": "https://leg.colorado.gov/legislators/larry-liston"
   },
   {
    "name": "Tony Exum",
    "chamber": "senate",
    "district": "11",
-   "district_id": null,
+   "district_id": "011",
    "official_page": "https://leg.colorado.gov/legislators/tony-exum"
   },
   {
    "name": "Marc Snyder",
    "chamber": "senate",
    "district": "12",
-   "district_id": null,
+   "district_id": "012",
    "official_page": "https://leg.colorado.gov/legislators/marc-snyder"
   },
   {
    "name": "Scott Bright",
    "chamber": "senate",
    "district": "13",
-   "district_id": null,
+   "district_id": "013",
    "official_page": "https://leg.colorado.gov/legislators/scott-bright"
   },
   {
    "name": "Cathy Kipp",
    "chamber": "senate",
    "district": "14",
-   "district_id": null,
+   "district_id": "014",
    "official_page": "https://leg.colorado.gov/legislators/cathy-kipp"
   },
   {
    "name": "Janice Marchman",
    "chamber": "senate",
    "district": "15",
-   "district_id": null,
+   "district_id": "015",
    "official_page": "https://leg.colorado.gov/legislators/janice-marchman"
   },
   {
    "name": "Chris Kolker",
    "chamber": "senate",
    "district": "16",
-   "district_id": null,
+   "district_id": "016",
    "official_page": "https://leg.colorado.gov/legislators/chris-kolker"
   },
   {
    "name": "Katie Wallace",
    "chamber": "senate",
    "district": "17",
-   "district_id": null,
+   "district_id": "017",
    "official_page": "https://leg.colorado.gov/legislators/katie-wallace"
   },
   {
    "name": "Judy Amabile",
    "chamber": "senate",
    "district": "18",
-   "district_id": null,
+   "district_id": "018",
    "official_page": "https://leg.colorado.gov/legislators/judy-amabile"
   },
   {
    "name": "Lindsey Daugherty",
    "chamber": "senate",
    "district": "19",
-   "district_id": null,
+   "district_id": "019",
    "official_page": "https://leg.colorado.gov/legislators/lindsey-daugherty"
   },
   {
    "name": "Lisa Cutter",
    "chamber": "senate",
    "district": "20",
-   "district_id": null,
+   "district_id": "020",
    "official_page": "https://leg.colorado.gov/legislators/lisa-cutter"
   },
   {
    "name": "Adrienne Benavidez",
    "chamber": "senate",
    "district": "21",
-   "district_id": null,
+   "district_id": "021",
    "official_page": "https://leg.colorado.gov/legislators/adrienne-benavidez"
   },
   {
    "name": "Jessie Danielson",
    "chamber": "senate",
    "district": "22",
-   "district_id": null,
+   "district_id": "022",
    "official_page": "https://leg.colorado.gov/legislators/jessie-danielson"
   },
   {
    "name": "Barbara Kirkmeyer",
    "chamber": "senate",
    "district": "23",
-   "district_id": null,
+   "district_id": "023",
    "official_page": "https://leg.colorado.gov/legislators/barbara-kirkmeyer"
   },
   {
    "name": "Kyle Mullica",
    "chamber": "senate",
    "district": "24",
-   "district_id": null,
+   "district_id": "024",
    "official_page": "https://leg.colorado.gov/legislators/kyle-mullica"
   },
   {
    "name": "William Lindstedt",
    "chamber": "senate",
    "district": "25",
-   "district_id": null,
+   "district_id": "025",
    "official_page": "https://leg.colorado.gov/legislators/william-lindstedt"
   },
   {
    "name": "Jeff Bridges",
    "chamber": "senate",
    "district": "26",
-   "district_id": null,
+   "district_id": "026",
    "official_page": "https://leg.colorado.gov/legislators/jeff-bridges"
   },
   {
    "name": "Tom Sullivan",
    "chamber": "senate",
    "district": "27",
-   "district_id": null,
+   "district_id": "027",
    "official_page": "https://leg.colorado.gov/legislators/tom-sullivan"
   },
   {
    "name": "Mike Weissman",
    "chamber": "senate",
    "district": "28",
-   "district_id": null,
+   "district_id": "028",
    "official_page": "https://leg.colorado.gov/legislators/mike-weissman"
   },
   {
    "name": "Iman Jodeh",
    "chamber": "senate",
    "district": "29",
-   "district_id": null,
+   "district_id": "029",
    "official_page": "https://leg.colorado.gov/legislators/iman-jodeh"
   },
   {
    "name": "John Carson",
    "chamber": "senate",
    "district": "30",
-   "district_id": null,
+   "district_id": "030",
    "official_page": "https://leg.colorado.gov/legislators/john-carson"
   },
   {
    "name": "Matt Ball",
    "chamber": "senate",
    "district": "31",
-   "district_id": null,
+   "district_id": "031",
    "official_page": "https://leg.colorado.gov/legislators/matt-ball"
   },
   {
    "name": "Robert Rodriguez",
    "chamber": "senate",
    "district": "32",
-   "district_id": null,
+   "district_id": "032",
    "official_page": "https://leg.colorado.gov/legislators/robert-rodriguez"
   },
   {
    "name": "James Coleman",
    "chamber": "senate",
    "district": "33",
-   "district_id": null,
+   "district_id": "033",
    "official_page": "https://leg.colorado.gov/legislators/james-coleman"
   },
   {
    "name": "Julie Gonzales",
    "chamber": "senate",
    "district": "34",
-   "district_id": null,
+   "district_id": "034",
    "official_page": "https://leg.colorado.gov/legislators/julie-gonzales"
   },
   {
    "name": "Rod Pelton",
    "chamber": "senate",
    "district": "35",
-   "district_id": null,
+   "district_id": "035",
    "official_page": "https://leg.colorado.gov/legislators/rod-pelton"
   }
  ]

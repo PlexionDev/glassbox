@@ -1,0 +1,100 @@
+{
+ "schema_version": 1,
+ "state": "DC",
+ "as_of": "2026-11-26",
+ "source": "Open States people repository (CC0 1.0), github.com/openstates/people",
+ "fields": "name, chamber, district; our district id (TIGER code; null for a seat with no single district); the member's page on an official site",
+ "members": [
+  {
+   "name": "Anita Bonds",
+   "chamber": "unicameral",
+   "district": "At-Large",
+   "district_id": null,
+   "official_page": "https://dccouncil.gov/council/anita-bonds/"
+  },
+  {
+   "name": "Christina Henderson",
+   "chamber": "unicameral",
+   "district": "At-Large",
+   "district_id": null,
+   "official_page": "https://dccouncil.gov/council/at-large-councilmember-christina-henderson/"
+  },
+  {
+   "name": "Elissa Silverman",
+   "chamber": "unicameral",
+   "district": "At-Large",
+   "district_id": null,
+   "official_page": "https://dccouncil.gov/council/elissa-silverman/"
+  },
+  {
+   "name": "Robert White",
+   "chamber": "unicameral",
+   "district": "At-Large",
+   "district_id": null,
+   "official_page": "https://dccouncil.gov/council/councilmember-robert-c-white-jr/"
+  },
+  {
+   "name": "Phil Mendelson",
+   "chamber": "unicameral",
+   "district": "Chairman",
+   "district_id": null,
+   "official_page": "https://dccouncil.gov/council/phil-mendelson/"
+  },
+  {
+   "name": "Brianne Nadeau",
+   "chamber": "unicameral",
+   "district": "Ward 1",
+   "district_id": "001",
+   "official_page": "https://dccouncil.gov/council/brianne-nadeau/"
+  },
+  {
+   "name": "Brooke Pinto",
+   "chamber": "unicameral",
+   "district": "Ward 2",
+   "district_id": "002",
+   "official_page": "https://dccouncil.gov/council/ward-2-councilmember-brooke-pinto/"
+  },
+  {
+   "name": "Matt Frumin",
+   "chamber": "unicameral",
+   "district": "Ward 3",
+   "district_id": "003",
+   "official_page": "https://dccouncil.gov/council/ward-3-councilmember-matthew-frumin/"
+  },
+  {
+   "name": "Janeese Lewis George",
+   "chamber": "unicameral",
+   "district": "Ward 4",
+   "district_id": "004",
+   "official_page": "https://dccouncil.gov/council/ward-4-councilmember-janeese-lewis-george/"
+  },
+  {
+   "name": "Zachary Parker",
+   "chamber": "unicameral",
+   "district": "Ward 5",
+   "district_id": "005",
+   "official_page": "https://dccouncil.gov/council/ward-5-councilmember-zachary-parker/"
+  },
+  {
+   "name": "Charles Allen",
+   "chamber": "unicameral",
+   "district": "Ward 6",
+   "district_id": "006",
+   "official_page": "https://dccouncil.gov/council/councilmember-allen/"
+  },
+  {
+   "name": "Wendell Felder",
+   "chamber": "unicameral",
+   "district": "Ward 7",
+   "district_id": "007",
+   "official_page": "https://dccouncil.gov/council/ward-7-councilmember-wendell-felder/"
+  },
+  {
+   "name": "Trayon White",
+   "chamber": "unicameral",
+   "district": "Ward 8",
+   "district_id": "008",
+   "official_page": "https://dccouncil.gov/council/councilmember-trayon-white-sr/"
+  }
+ ]
+}

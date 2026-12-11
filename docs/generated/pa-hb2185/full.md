@@ -3,7 +3,7 @@
 
 # Pennsylvania <span class="n" data-src="bill" data-path="/bill" data-rule="str">HB 2185</span>: homes likely to be permitted relative to current law, <span class="n" data-src="run" data-path="/forecast_years/0" data-rule="exact">2027</span> to <span class="n" data-src="run" data-path="/forecast_years/4" data-rule="exact">2031</span>
 
-Bill brief · Glassbox · run <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">7e910ffa1cab</span></code> · outcome: <span class="n" data-src="run" data-path="/outcome" data-rule="str">housing units authorized by building permits for new construction (Census BPS); scenarios are relative to current law; the all-ADU-types figures also count garage and interior conversions and junior ADUs, which BPS does not</span> · bill status as of <span class="n" data-src="bill" data-path="/status/as_of" data-rule="str">2026-10-16</span>: <span class="n" data-src="bill" data-path="/status/last_action" data-rule="str">Referred to House Local Government, Feb. 2, 2026</span>
+Bill brief · Glassbox · run <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">7e910ffa1cab</span></code> · outcome: <span class="n" data-src="run" data-path="/outcome" data-rule="str">housing units authorized by building permits for new construction (Census BPS); scenarios are relative to current law; the all-ADU-types figures also count garage and interior conversions and junior ADUs, which BPS does not</span> · bill status as of <span class="n" data-src="bill" data-path="/status/as_of" data-rule="str">2026-12-01</span>: <span class="n" data-src="bill" data-path="/status/outcome" data-rule="str">died at the end of the 2025 to 2026 session; analyzed as a proposal</span>
 
 ## Bottom line
 
@@ -25,7 +25,7 @@ Economic conditions: typical. The <span class="k" data-lit="def">10-year</span> 
 
 - Bill: <span class="n" data-src="bill" data-path="/bill" data-rule="str">HB 2185</span>, <span class="n" data-src="bill" data-path="/title" data-rule="str">Amends Title 53 (Municipalities Generally): adds Chapter 6, Special Provisions Relating to Ordinances (duplex, triplex and quadplex housing)</span>.
 - Prime sponsor: <span class="n" data-src="bill" data-path="/prime_sponsor" data-rule="str">Rep. John Inglis (House District 38)</span>; printer's number <span class="n" data-src="bill" data-path="/printers_number" data-rule="exact">2,841</span>; <span class="n" data-src="bill" data-path="/session" data-rule="str">2025-2026 Regular Session</span>.
-- Status as of <span class="n" data-src="bill" data-path="/status/as_of" data-rule="str">2026-10-16</span>: <span class="n" data-src="bill" data-path="/status/last_action" data-rule="str">Referred to House Local Government, Feb. 2, 2026</span> ([official bill page](https://www.palegis.us/legislation/bills/2025/hb2185)).
+- Status as of <span class="n" data-src="bill" data-path="/status/as_of" data-rule="str">2026-12-01</span>: <span class="n" data-src="bill" data-path="/status/outcome" data-rule="str">died at the end of the 2025 to 2026 session; analyzed as a proposal</span> ([official bill page](https://www.palegis.us/legislation/bills/2025/hb2185)).
 - How the run reads it: <span class="n" data-src="bill" data-path="/overlay/note" data-rule="str">HB 2185 runs as the missing-middle benchmark capped at four homes per building (--set middle_max_units=4; the benchmark allows up to six), with parking minimums removed (--middle-parking market), on its own section 602(d) reach (--reach-population hb2185, freeze-5): duplexes from 5,000 residents, triplexes from 10,000 and quadplexes from 20,000, or a density above 300, 400 or 500 residents per square mile, read by whole municipality from 2020 census population and Census land area. A zoning district denser than its municipality is not seen, so the run reads low where such districts exist (shown as a sensitivity up to half of the excluded lots).</span>
 
 ### Clauses and how the model uses each
@@ -311,4 +311,4 @@ Reproduce: run <code><span class="n" data-src="run" data-path="/run_id" data-rul
 
 Data mode: <span class="n" data-src="run" data-path="/reproduce/data_mode" data-rule="str">mixed</span>. <span class="n" data-src="run" data-path="/reproduce/note" data-rule="str">Live downloads can change when publishers revise data; the table checksums show whether yours match.</span>
 
-Editable assumptions: every parameter (value, range, source, evidence label) is in assumptions/; pin one with --set &lt;id&gt;=&lt;value&gt; on the command above and rerun (the run ID changes).
+Editable assumptions: each in assumptions/ with its range, source and evidence label; pin one with --set &lt;id&gt;=&lt;value&gt; and rerun (the run ID changes).
