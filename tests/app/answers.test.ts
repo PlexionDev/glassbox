@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
-import { answerSentence, chanceAbove, confidenceLabel, confidenceSentence, derivedSteps, formatChance, oddsSentences, oddsThreshold, parseAnswers, showsOdds, whyLine, type AnswersFile, type Quant } from "../../app/lib/answers.ts";
+import { answerSentence, chanceAbove, derivedSteps, formatChance, oddsSentences, oddsThreshold, parseAnswers, showsOdds, whyLine, type AnswersFile, type Quant } from "../../app/lib/answers.ts";
+import { knownFacts } from "../../app/lib/knownFacts.ts";
 
 const BUNDLES = join(import.meta.dirname, "..", "..", "app", "public", "bundles");
 const grid: Quant = { p10: 20, p50: 50, p90: 80, quantiles: Object.fromEntries(Array.from({ length: 19 }, (_, i) => [`p${String((i + 1) * 5).padStart(2, "0")}`, (i + 1) * 5])) };
@@ -34,11 +35,12 @@ for (const st of ["pa", "nh"]) {
       assert.equal(o === null, !showsOdds(c));
       if (o) assert.match(o.any, /^Chance it adds any homes \(more than zero over \d{4} to \d{4}, relative to current law\): (about|over|under) \d+%\.$/);
       if (o) assert.match(o.meaningful, /^Chance it clears the meaningful threshold: (about|over|under) \d+%\. The threshold is at least [\d,]+ more homes over \d{4} to \d{4} than under current law, which is 1% of the [\d,]+ homes likely to be permitted under current law, or about 5% of one average year's permits\.$/);
-      assert.match(confidenceSentence(a, c, "typical")!, /^Confidence: (high|medium|low), the lowest of three grades/);
-      assert.equal(confidenceLabel(a, c, "typical")!.inputs.length, 3);
+      // D-480: what is known, in three lines, in place of the withdrawn confidence label
+      const k = knownFacts(a, c, "typical");
+      assert.deepEqual(k?.lines.map((l) => l.label), ["Range", "Data", "Track record"]);
       // D-228 (Paul, C1): missing-middle choices carry the held alternative estimate and no odds steps in Show the math.
       const steps = derivedSteps(a, c, "typical");
-      assert.equal(steps.length, showsOdds(c) ? 7 : 4);
+      assert.equal(steps.length, showsOdds(c) ? 5 : 2);
       if (!showsOdds(c)) assert.ok(!steps.some((x) => /chance|threshold/i.test(x.label)));
       for (const e of ["expansion", "downturn"] as const) if (c.conditions[e] && showsOdds(c)) assert.ok(oddsSentences(a, c, e)!.meaningful.includes(`in ${e === "expansion" ? "an" : "a"} ${e} economy`));
       assert.match(a.runs[c.run]!.command, /node cli\/run\.ts --state \d\d/);

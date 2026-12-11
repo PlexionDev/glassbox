@@ -88,7 +88,7 @@ PDF_SOURCES = "docs/generated/pdf_sources.json"
 
 # Literal kinds: text that contains digits but is not a model number. Each kind is a closed list or a narrow pattern.
 LITERALS: dict[str, object] = {
-    "interval": {"80%", "50%"},  # D-362: the 50% range level beside the 80% one in the range-reliability disclosure
+    "interval": {"80%", "50%", "4 in 5"},  # D-362: the 50% range level beside the 80% one; D-480: "4 in 5 chance" (the 80% range in words)
     "quantile": {"P05", "P10", "P50", "P90", "P95"},
     # Benchmark definitions fixed by the challenge (docs/CHALLENGE_SPEC.md), and the Treasury maturity.
     "def": {"600 sq ft", "2 to 6", "3 stories", "$50,000", "50%", "10-year",

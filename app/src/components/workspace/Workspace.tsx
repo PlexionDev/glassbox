@@ -29,8 +29,9 @@ import {
   type Cite, type Geo, type GeoKind, type HistoryFile, type PolicyId, type Q, type View, type WorkspaceFile,
 } from "../../../lib/workspace.ts";
 import { evidenceLabels, f5SettingKey, leversQuery, loadLevers, overlayWorkspace, parseLevers, resolveLevers, resultLabel, type LeversFile, type Resolved, type Settings } from "../../../lib/levers.ts";
-import { MEDIANS_NOTE, answerLine, confidencePlain, workspaceCaveats } from "../../../lib/results.ts";
-import { bustCoverage, censusBasis, lowerEstimates, parseDisplayFigures, stateCoverage, type DisplayFiguresFile } from "../../../lib/displayFigures.ts";
+import { MEDIANS_NOTE, answerLine, knownPlain, workspaceCaveats } from "../../../lib/results.ts";
+import { KnownFacts } from "../KnownFacts.tsx";
+import { baselineCoverage, bustCoverage, censusBasis, lowerEstimates, parseDisplayFigures, stateCoverage, type DisplayFiguresFile } from "../../../lib/displayFigures.ts";
 import { BustCoverage, LowerEstimates } from "./RangeContext.tsx";
 import { CaveatLine } from "./CaveatLine.tsx";
 import { DOC_KINDS } from "../../../lib/outputs/generate.ts";
@@ -291,7 +292,8 @@ export function Workspace() {
   const bust = bustCoverage(figs);
   const stateCov = stateCoverage(figs); // D-441: the state ranges' measured back-test coverage
   const answerSrc = choice ? (st === "PA" ? citeSource(wsE, forecast?.addedFive ?? null) : src.results) : st === "PA" ? citeSource(wsE, forecast?.currentFive ?? null) : src.results;
-  const conf = confidencePlain(answers, choice, view.economy, { state: view.geo.kind === "state", kind: resolved.kind });
+  // D-480: what is known (range, data, track record) in place of the withdrawn confidence label
+  const knownLines = !na && !reach && (choice ? addedQ : currentQ) ? knownPlain(answers, choice, view.economy, { state: view.geo.kind === "state", kind: resolved.kind, range: choice ? addedQ : currentQ, coverage: view.economy === "typical" ? baselineCoverage(figs) : null }) : null;
 
   // ------------------------------------------------ results inputs
   const lots = (() => {
@@ -411,11 +413,11 @@ export function Workspace() {
         {(addedQ || (!choice && currentQ)) && !reach && <BustCoverage line={stateCov} />}
         <div className="ws-answer-meta">
           {badge}{backToOfficial}
-          {conf && <p className="ws-conf">{conf}</p>}
-          {conf && choice && view.geo.kind === "state" && !yours && zoningLine(choice) && <p className="ws-conf" data-zoning="borrowed">{zoningLine(choice)}</p>}
+          {knownLines && <KnownFacts facts={knownLines.facts} note={knownLines.note} className="ws-conf" />}
+          {knownLines?.facts && choice && view.geo.kind === "state" && !yours && zoningLine(choice) && <p className="ws-conf" data-zoning="borrowed">{zoningLine(choice)}</p>}
         </div>
         {districtNote && <p className="ws-note">{districtNote}</p>}
-        <PanelSources panel="answer" steps={choice && view.geo.kind === "state" && !yours ? choice.math.steps : undefined} assumptions={choice && view.geo.kind === "state" && !yours ? choice.assumptions : undefined} figure={typeof answer === "string" ? answer : undefined} title={`${name}: ${policyLabel ?? "current law"}`} topic={choice ? "reform" : "baseline"} what={choice ? `median and 80% range of added homes likely permitted over five years (${period}), relative to current law, ${ECONOMY_LABEL[view.economy].toLowerCase()} economy` : `median and 80% range of homes likely permitted over five years (${period}) under current law, ${ECONOMY_LABEL[view.economy].toLowerCase()} economy`} lines={[answerSrc ? `Figure: ${answerSrc}` : null, choice ? `Confidence: display rules in bundles/${st.toLowerCase()}/answers.json#/display_rules` : null]} codes={[...(choice?.sensitivity_note ? ["D-287"] : []), ...(isMiddle(view.policy) ? ["E-191", "D-347"] : []), ...(district && st === "PA" ? ["E-181"] : [])]} />
+        <PanelSources panel="answer" steps={choice && view.geo.kind === "state" && !yours ? choice.math.steps : undefined} assumptions={choice && view.geo.kind === "state" && !yours ? choice.assumptions : undefined} figure={typeof answer === "string" ? answer : undefined} title={`${name}: ${policyLabel ?? "current law"}`} topic={choice ? "reform" : "baseline"} what={choice ? `median and 80% range of added homes likely permitted over five years (${period}), relative to current law, ${ECONOMY_LABEL[view.economy].toLowerCase()} economy` : `median and 80% range of homes likely permitted over five years (${period}) under current law, ${ECONOMY_LABEL[view.economy].toLowerCase()} economy`} lines={[answerSrc ? `Figure: ${answerSrc}` : null, choice ? `What is known: wording rules in app/display_rules.json (known_facts); grades in bundles/${st.toLowerCase()}/answers.json#/choices` : null]} codes={[...(choice?.sensitivity_note ? ["D-287"] : []), ...(isMiddle(view.policy) ? ["E-191", "D-347"] : []), ...(district && st === "PA" ? ["E-181"] : [])]} />
       </section>
 
       <section className="ws-card ws-market" id="ws-market" aria-labelledby="ws-market-title">

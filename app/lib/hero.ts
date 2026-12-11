@@ -9,7 +9,8 @@
  *       level or an economy, the hero shows nothing there and says so (AreaSet.gap).
  * Inputs/outputs: plain JSON values; no I/O.
  */
-import { confidenceLabel, literatureText, quantFor, type AnswersFile, type Choice, type Economy, type Quant } from "./answers.ts";
+import { literatureText, quantFor, type AnswersFile, type Choice, type Economy, type Quant } from "./answers.ts";
+import { knownFacts, type KnownFactsView } from "./knownFacts.ts";
 import type { Bundle, Chamber } from "./contract.ts";
 import { formatCount } from "./stats.ts";
 import { plainCodes } from "./plain.ts";
@@ -187,7 +188,11 @@ export function fullResult(base: string, state: string, c: Choice | null, e: Eco
 
 export interface HeroAnswer {
   context: string;
+  /** D-480: always null. The single "low / medium / high confidence" badge is withdrawn; `known` replaces it. Kept so
+   *  a panel built before D-480 shows no badge (it renders the badge only when this is set). */
   confidence: string | null;
+  /** D-480: what is known, in three short lines (range, data, track record), for components/KnownFacts.tsx. */
+  known: KnownFactsView | null;
   lead: string;
   median: string;
   tail: string;
@@ -233,7 +238,6 @@ export function heroAnswer(a: AnswersFile, c: Choice, e: Economy): HeroAnswer | 
   const r = quantFor(c, e);
   if (!r) return null;
   const q = r.five_year;
-  const k = confidenceLabel(a, c, e);
   const years = a.forecast_years;
   const qs = q.quantiles;
   const caveats: string[] = [];
@@ -248,7 +252,8 @@ export function heroAnswer(a: AnswersFile, c: Choice, e: Economy): HeroAnswer | 
   const driver = top ? `Biggest driver of the range: ${plain(top.label)}${c.sensitivity_basis ? " (from the detached ADU panel)" : ""}.` : null;
   return {
     context: `${a.state} · ${choiceName(c)}`,
-    confidence: k ? `${k.level[0]!.toUpperCase()}${k.level.slice(1)} confidence` : null,
+    confidence: null,
+    known: knownFacts(a, c, e),
     lead: `${c.kind === "bill" ? billName(c) : `The ${/^[A-Z][a-z]/.test(c.label) ? c.label[0]!.toLowerCase() + c.label.slice(1) : c.label}`} would likely add about `,
     median: `${formatCount(q.p50)} homes`,
     tail: " over five years, between ",

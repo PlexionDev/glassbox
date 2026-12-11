@@ -121,7 +121,7 @@ export function ownResult(f: LeversFile, s: OwnState, geo: Geo, areaName: string
     const o = officialBlock(f, b.policy);
     return { kind: "official", label: OFFICIAL_LABEL, how: "No lever is changed yet: this is the stored run at the starting settings. Change a lever to build your own scenario.", figure: o ? fromBlock(o.block, geo, areaName) : null, lines: [], run: o?.run ?? null, reason: o ? blockReason(o.block, geo) : null };
   }
-  if (r.kind === "exact") return { kind: "exact", label: OWN_LABEL, how: "A stored full model run at exactly your settings (an untested combination, so no confidence grade is given).", figure: fromBlock(r.block, geo, areaName), lines: [], run: r.run, reason: blockReason(r.block, geo) };
+  if (r.kind === "exact") return { kind: "exact", label: OWN_LABEL, how: "A stored full model run at exactly your settings (an untested combination, not checked against past reforms).", figure: fromBlock(r.block, geo, areaName), lines: [], run: r.run, reason: blockReason(r.block, geo) };
   if (r.kind === "approximate") return { kind: "approximate", label: `${OWN_LABEL} (approximate)`, how: "Between two stored full runs: a straight line between them, labelled approximate, with its error measured on runs left out of the grid.", figure: fromEstimate(r.estimate, geo, areaName), lines: [], run: null, reason: null };
   return { kind: "none", label: OWN_LABEL, how: "Outside the stored grid: no figure is shown.", figure: null, lines: [], run: null, reason: r.reason };
 }

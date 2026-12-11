@@ -1,5 +1,5 @@
 {
-  "about": "Display rules for the odds and confidence labels the app shows next to every result (D-174, Paul's ruling 2026-10-18). They are presentation rules, not model outputs: they read the run's own quantiles, the State Data Availability Ledger and the committed validation results, and change no number. app/scripts/build-bundles.ts copies this file into every state bundle, and the app's 'About these labels' panel prints it. Unit tests: tests/app/display-rules.test.ts. Methods: docs/MODEL_AND_ASSUMPTIONS.md, Intended Users and Appropriate Use Cases, 'How to read the odds and confidence labels'.",
+  "about": "Display rules for the odds the app shows next to every result (D-174, Paul's ruling 2026-10-18), the data-tier and validation grades the bundle builder stores for each bill or reform, and the wording of the three lines that say what is known about a result: range, data and track record (known_facts, D-480, Paul's ruling 2026-12-10, which replaced the single high, medium or low label). They are presentation rules, not model outputs: they read the run's own quantiles, the State Data Availability Ledger and the committed validation results, and change no number. app/scripts/build-bundles.ts copies this file into every state bundle, and the app's 'About these labels' panel prints it. Unit tests: tests/app/display-rules.test.ts, tests/app/known-facts.test.ts. Methods: docs/MODEL_AND_ASSUMPTIONS.md, Intended Users and Appropriate Use Cases, 'How to read the odds and the range, data and track-record lines'.",
   "decision": "D-174",
   "odds": {
     "any": {
@@ -16,8 +16,8 @@
   },
   "confidence": {
     "levels": ["high", "medium", "low"],
-    "combine": "lowest",
-    "combine_plain": "The label is the lowest of three grades: how wide the range is, how good the state's data are, and whether this kind of reform has passed checks against past reforms. One weak input is enough to lower it; a narrow range alone never makes a result high.",
+    "combine": "not shown",
+    "combine_plain": "No combined label is shown (D-480, Paul's ruling 2026-12-10, reversing the lowest-of-three label of D-174). The data-tier and validation grades are kept as inputs and worded plainly by known_facts; the range is shown as itself.",
     "range": {
       "label": "Range width",
       "plain": "the high end of the 80% range divided by its low end",
@@ -72,5 +72,134 @@
         "single_stair_scenario": "single_stair"
       }
     }
+  },
+  "known_facts": {
+    "decision": "D-480",
+    "plain": "Beside each result, three short lines say what is known about it: the range it likely falls in, the data it is built on, and its track record against what really happened. They replace the single high, medium or low label shown before, which said little about why. They are display rules, not model outputs: they read the run's own range, the State Data Availability Ledger and the committed validation results, and change no number. Where a result is known to lean one way, such as missing middle running high, that warning is shown beside it as well.",
+    "labels": {
+      "range": "Range",
+      "data": "Data",
+      "track": "Track record"
+    },
+    "range_chance": "4 in 5 chance",
+    "sources": {
+      "range": "the result's 80% range (P10 to P90) as the run wrote it",
+      "data": "confidence.data: the ledger tier (data-catalog/coverage-matrix.json) and, for reforms that count eligible lots, the counties whose lot counts come from county parcel records (run JSON eligible_lots.counties[].confidence high) and the zoning share's basis",
+      "track": "confidence.validation: the retrocasts for this kind of reform (validation/humming.json criterion 5, retrocast_labels) or the lever's out-of-sample check (criterion 8); for the current-law baseline, its back-test (display_figures.json bust_state_y1_5)"
+    },
+    "wording": [
+      {
+        "line": "range",
+        "when": "Every result: the low and high ends of its 80% range (the 10th and 90th percentiles of the simulated futures)",
+        "text": "Likely between {low} and {high} (4 in 5 chance)."
+      },
+      {
+        "line": "data",
+        "when": "Current-law baseline",
+        "text": "Built on each county's own permit history (Census building permits)."
+      },
+      {
+        "line": "data",
+        "when": "ADU, missing-middle and transit-oriented results, with lot counts from county parcel records in every county the model fits",
+        "text": "Built on county parcel data in every county."
+      },
+      {
+        "line": "data",
+        "when": "The same, in at least half of the counties",
+        "text": "Built on county parcel data in most counties; estimated from Census housing counts in the rest."
+      },
+      {
+        "line": "data",
+        "when": "The same, in fewer than half but at least one",
+        "text": "Built mostly on statewide averages; county parcel data in only a few counties."
+      },
+      {
+        "line": "data",
+        "when": "The same, in none",
+        "text": "Built on statewide averages: lot counts are estimated from Census housing counts, not county parcel data."
+      },
+      {
+        "line": "data",
+        "when": "Parking, fee and single-stair results, State Data Availability Ledger tier T1",
+        "text": "Built on statewide parcel and zoning maps."
+      },
+      {
+        "line": "data",
+        "when": "The same, ledger tier T2",
+        "text": "Built on statewide parcel or land-use maps; no statewide zoning map."
+      },
+      {
+        "line": "data",
+        "when": "The same, ledger tier T3",
+        "text": "Built on county parcel data where counties publish it; no statewide map."
+      },
+      {
+        "line": "data",
+        "when": "The same, ledger tier T4",
+        "text": "Built on national data and statewide averages; no usable state parcel data."
+      },
+      {
+        "line": "data",
+        "when": "The same, ledger tier R (restricted)",
+        "text": "Built on national data and statewide averages; the state's own parcel data are restricted."
+      },
+      {
+        "line": "data",
+        "when": "Added for missing middle where the single-family-only zoning share is borrowed from similar places in more than half of the counties",
+        "text": "The single-family zoning share is borrowed from similar places, not measured."
+      },
+      {
+        "line": "data",
+        "when": "Added for missing middle where that share is assumed in more than half of the counties",
+        "text": "Single-family zoning is assumed, not measured, in most counties."
+      },
+      {
+        "line": "data",
+        "when": "Added for missing middle where that share is assumed in some counties",
+        "text": "Single-family zoning is assumed, not measured, in some counties."
+      },
+      {
+        "line": "track",
+        "when": "Current-law baseline",
+        "text": "Back-tested against past permit history."
+      },
+      {
+        "line": "track",
+        "when": "Current-law baseline, typical economy, where the page has the back-test figure",
+        "text": "Back-tested against past permit history: in back-tests that ran into a bust, the state 80% range held the real count {coverage} of the time over years one to five."
+      },
+      {
+        "line": "track",
+        "when": "No past reform of this kind has been re-run (validation/humming.json, criterion 5)",
+        "text": "Not yet tested against a past reform of this kind."
+      },
+      {
+        "line": "track",
+        "when": "A policy lever with no past reform, whose check on cases it was not fitted to is confirmed (criterion 8)",
+        "text": "Not yet tested against a past reform of this kind; its rule passed a check on cases it was not fitted to."
+      },
+      {
+        "line": "track",
+        "when": "The same, not confirmed",
+        "text": "Not yet tested against a past reform of this kind, and its rule has not passed a check on cases it was not fitted to."
+      },
+      {
+        "line": "track",
+        "when": "Past reforms re-run, all matching the model's direction, none conclusive",
+        "text": "Checked against {n} past reforms{cases}; results not yet conclusive."
+      },
+      {
+        "line": "track",
+        "when": "Past reforms re-run, at least one conclusively matching the model's direction and none against it",
+        "text": "Checked against {n} past reforms{cases} and matched their direction{conclusive}."
+      },
+      {
+        "line": "track",
+        "when": "Past reforms re-run, at least one where the change seen went the other way",
+        "text": "Checked against {n} past reforms{cases}; in {k}{against} the change seen went the other way from the model's{tentative}."
+      }
+    ],
+    "area_note": "What is known is stated for the statewide result; this area's figure is a share of it.",
+    "yours_note": "Your settings are an untested combination: not checked against past reforms or past permit history."
   }
 }

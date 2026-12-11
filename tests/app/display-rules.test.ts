@@ -1,10 +1,12 @@
-// Odds and confidence display rules (app/display_rules.json, D-174): the published cutoffs, how the three
-// confidence inputs combine, and that the methods text states the same cutoffs as the committed config.
+// Odds and grade display rules (app/display_rules.json, D-174): the published cutoffs, the data-tier and validation
+// grades the bundle builder stores, and that the methods text states the same rules as the committed config. D-480 (Paul,
+// 2026-12-10): no combined high, medium or low label is shown; the grades are worded by lib/knownFacts.ts
+// (tests/app/known-facts.test.ts).
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
-import { chanceAbove, confidenceLabel, dataGrade, lowestGrade, odds, rangeGrade, thresholdText, validationGrade, type AnswersFile, type Choice, type DisplayRules, type Quant, type RetrocastRow } from "../../app/lib/answers.ts";
+import { chanceAbove, dataGrade, lowestGrade, odds, thresholdText, validationGrade, type AnswersFile, type Choice, type DisplayRules, type Quant, type RetrocastRow } from "../../app/lib/answers.ts";
 import { ledgerTier, loadLabelInputs, type BundlesConfig } from "../../app/scripts/build-bundles.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
@@ -12,21 +14,10 @@ const rules = JSON.parse(readFileSync(join(ROOT, "app", "display_rules.json"), "
 const cfg = JSON.parse(readFileSync(join(ROOT, "app", "bundles.config.json"), "utf8")) as BundlesConfig;
 const q = (p10: number, p50: number, p90: number): Quant => ({ p10, p50, p90 });
 
-test("published cutoffs: range width 1.5 and 3, threshold 1% of current law, lowest of three", () => {
-  assert.equal(rules.confidence.range.high_max_ratio, 1.5);
-  assert.equal(rules.confidence.range.medium_max_ratio, 3);
+test("published rules: threshold 1% of current law; no combined label (D-480)", () => {
   assert.equal(rules.odds.meaningful.share_of_current_law, 0.01);
-  assert.equal(rules.confidence.combine, "lowest");
+  assert.equal(rules.confidence.combine, "not shown");
   assert.deepEqual(rules.confidence.levels, ["high", "medium", "low"]);
-});
-
-test("range grade at and around each cutoff", () => {
-  assert.equal(rangeGrade(rules, q(100, 120, 150)).grade, "high");
-  assert.equal(rangeGrade(rules, q(100, 120, 151)).grade, "medium");
-  assert.equal(rangeGrade(rules, q(100, 200, 300)).grade, "medium");
-  assert.equal(rangeGrade(rules, q(100, 200, 301)).grade, "low");
-  assert.equal(rangeGrade(rules, q(0, 2, 5)).grade, "low");
-  assert.equal(rangeGrade(rules, q(-3, 2, 5)).ratio, null);
 });
 
 test("data grade: ledger tier, lowered by eligible-lot confidence only for reforms that count eligible lots", () => {
@@ -57,7 +48,7 @@ test("validation grade: against = low; all agreeing, none conclusive = medium; c
   assert.throws(() => validationGrade(rules, "unknown_kind", [], []), /no validation entry/);
 });
 
-test("the label is the lowest grade; one weak input lowers it", () => {
+test("the data grade takes the lower of its parts; odds read the run's grid", () => {
   assert.equal(lowestGrade(["high", "high", "high"]), "high");
   assert.equal(lowestGrade(["high", "medium", "high"]), "medium");
   assert.equal(lowestGrade(["high", "medium", "low"]), "low");
@@ -66,10 +57,6 @@ test("the label is the lowest grade; one weak input lowers it", () => {
     conditions: { typical: { five_year: five, baseline_five_year: q(900, 1000, 1100) } },
     confidence_inputs: { data: { grade: data, reason: "d" }, validation: { grade: validation, reason: "v" } },
   }) as unknown as Choice;
-  assert.equal(confidenceLabel(a, c("high", "high", q(100, 120, 140)), "typical")!.level, "high");
-  assert.equal(confidenceLabel(a, c("high", "medium", q(100, 120, 140)), "typical")!.level, "medium");
-  assert.equal(confidenceLabel(a, c("high", "high", q(10, 120, 140)), "typical")!.level, "low");
-  assert.equal(confidenceLabel(a, c("high", "high", q(10, 120, 140)), "expansion"), null);
   // Odds: any homes = above zero; meaningful = above 1% of the current-law median (here 10).
   const grid: Quant = { ...q(5, 12, 30), quantiles: { p05: -2, p10: 5, p50: 12, p90: 30, p95: 40 } };
   const o = odds(a, c("high", "high", grid), "typical")!;
@@ -95,9 +82,11 @@ test("every configured choice maps to a mechanism with a validation entry; the i
   assert.throws(() => ledgerTier([], "PA"), /no row for PA/);
 });
 
-test("the methods text publishes the same cutoffs as the committed config", () => {
+test("the methods text publishes the same rules as the committed config", () => {
   const doc = readFileSync(join(ROOT, "docs", "MODEL_AND_ASSUMPTIONS.md"), "utf8");
-  const sec = doc.slice(doc.indexOf("**How to read the odds and confidence labels"));
-  assert.ok(sec.length > 100, "section present");
-  for (const s of ["1% of the homes likely to be permitted under current law", "up to 1.5 times", "up to 3 times", "the lowest of three grades", "T1 or T2", "T3", "T4 or R", "app/display_rules.json"]) assert.ok(sec.includes(s), s);
+  assert.ok(!doc.includes("How to read the odds and confidence labels"), "the section is renamed (D-480)");
+  const at = doc.indexOf("**How to read the odds and the range, data and track-record lines**");
+  assert.ok(at > 0, "section present");
+  const sec = doc.slice(at, at + 9000);
+  for (const s of ["1% of the homes likely to be permitted under current law", "4 in 5 chance", "T1", "T2", "T3", "T4", "app/display_rules.json", "no longer shown"]) assert.ok(sec.includes(s), s);
 });

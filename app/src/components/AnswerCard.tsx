@@ -1,6 +1,7 @@
-/** The guided answer: one sentence with range, odds and confidence, a "why" line, separate lines, limits and reproduce. */
+/** The guided answer: one sentence with range and odds, what is known (range, data, track record: D-480), a "why" line,
+ *  separate lines, limits and reproduce. */
 import type { AnswersFile, Choice, Economy, MathStep, Part, Quant } from "../../lib/answers.ts";
-import { ECONOMY_LABEL, answerParts, confidenceSentence, literatureText, TOD_LAND_PRICE, oddsSentences, periodLabel, whyLine, zoningLine } from "../../lib/answers.ts";
+import { ECONOMY_LABEL, answerParts, literatureText, TOD_LAND_PRICE, oddsSentences, periodLabel, whyLine, zoningLine } from "../../lib/answers.ts";
 import { formatCount } from "../../lib/stats.ts";
 import { RangesNote } from "./RangesNote.tsx";
 import { FigureSources } from "./Provenance.tsx";
@@ -10,7 +11,9 @@ import { fetchReader } from "../../lib/loader.ts";
 import { lensView, type LensArea, type LensIndex, type LensPick } from "../../lib/funnel.ts";
 import { decodeLensArea } from "../../lib/lensFormat.ts";
 import type { PolicyId } from "../../lib/workspace.ts";
-import { censusBasis } from "../../lib/displayFigures.ts";
+import { baselineCoverage, censusBasis } from "../../lib/displayFigures.ts";
+import { baselineFacts, knownFacts } from "../../lib/knownFacts.ts";
+import { KnownFacts } from "./KnownFacts.tsx";
 import { MiddleRange, useDisplayFigures } from "./workspace/RangeContext.tsx";
 
 /**
@@ -95,14 +98,14 @@ export function AnswerCard({ answers, choice, economy, onShowMath }: { answers: 
         {o && <p className="answer-line">{o.meaningful}</p>}
         {choice.back_tested === false && <p className="answer-line text-small">No odds are given for this result: its method has not been back-tested on past reforms, so only the range is shown.</p>}
         <RangesNote ranges={answers.ranges} />
-        <p className="answer-line">{plainCodes(confidenceSentence(answers, choice, economy) ?? "")} <a href="#about-labels" className="text-small" onClick={openAboutLabels}>About these labels</a></p>
-        {zoningLine(choice) && <p className="answer-line" data-zoning="borrowed">{zoningLine(choice)}</p>}
+        <KnownFacts facts={knownFacts(answers, choice, economy)} onAbout={openAboutLabels} />
+        {zoningLine(choice) && <p className="answer-line text-small" data-zoning="borrowed">{zoningLine(choice)}</p>}
         <StateLenses state={answers.state_abbr} policy={choice.id} />
       </div>
       {r.stress_label && <p className="text-note">Under {ECONOMY_LABEL[economy].toLowerCase()} conditions: {plainCodes(r.stress_label)}.</p>}
       {typicalOnly && (r.same_as_typical
         ? <p className="text-note">This reform's added homes do not depend on current-law homes, so its range is the same under every economy; only the current-law comparison and the meaningful threshold{o ? " (and so its chance)" : ""} move. The year-by-year path, counties, assumptions panel, separate lines and literature benchmark below are from the typical economy.</p>
-        : <p className="text-note">Under {ECONOMY_LABEL[economy].toLowerCase()} conditions the five-year statewide range, the current-law comparison,{o ? " the odds" : ""} and the confidence label change; the year-by-year path, counties, assumptions panel, separate lines and literature benchmark below are from the typical economy. Statewide ranges under expansion and downturn were not checked against the back-test and are likely too narrow.</p>)}
+        : <p className="text-note">Under {ECONOMY_LABEL[economy].toLowerCase()} conditions the five-year statewide range, the current-law comparison,{o ? " the odds" : ""} and the range line change; the year-by-year path, counties, assumptions panel, separate lines and literature benchmark below are from the typical economy. Statewide ranges under expansion and downturn were not checked against the back-test and are likely too narrow.</p>)}
       {why && <p className="answer-why">{why}</p>}
       {choice.cost_only && <p className="text-note">Cost-only headline: counts homes that pencil because of the cost saving; the site-feasibility effect is reported on its own line below and not added.</p>}
 
@@ -118,6 +121,7 @@ export function AnswerCard({ answers, choice, economy, onShowMath }: { answers: 
         </p>
       )}
       <p className="text-note">Current law (the baseline) for comparison: <RangeText q={r.baseline_five_year} choice={choice} what="homes likely permitted under current law" onShowMath={onShowMath} /> homes permitted over the same years.</p>
+      <KnownFacts facts={baselineFacts(r.baseline_five_year, economy === "typical" ? baselineCoverage(figs) : null)} className="known-facts-baseline" />
 
       {choice.literature && (
         <div className="literature-benchmark" role="note" aria-label="Literature benchmark">

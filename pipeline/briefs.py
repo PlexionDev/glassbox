@@ -2192,8 +2192,8 @@ PSC_RELS = {"run": f"{RUNS}/pa.json", "nh": f"{RUNS}/nh.json", "hb2186": f"{RUNS
             "e191": E191, "combos": COMBOS_CHECKS,
             # D-426: the Spokane result (E-196, scored once) in "What the Tool Cannot Say"
             "e196": "validation/accuracy/e196/result.json", "e196f": "validation/accuracy/e196/forecast.json"}
-# Confidence labels follow the app's published display rules (D-174) and the committed validation results; they are read
-# here as words, not numbers.
+# The track record follows the app's published display rules (D-174, worded as D-480) and the committed validation results;
+# it is read here as words, not numbers.
 DISPLAY_RULES = "app/display_rules.json"
 HUMMING = "validation/humming.json"
 ORDINALS = ["First", "Second", "Third", "Fourth", "Fifth"]
@@ -2275,36 +2275,37 @@ def psc_strip_codes(doc: Doc) -> Doc:
     return doc
 
 
-def confidence(c: Ctx, r: str, base: str, scenario: str) -> str:
-    """The app's confidence label (D-174): the lowest of three grades. Range width and the past-reform check are computed
-    here; the data-tier grade is needed only when both are above low, which is not templated."""
-    rules = load_json(ROOT / DISPLAY_RULES)["confidence"]
-    rank = {lv: k for k, lv in enumerate(rules["levels"])}  # high 0, medium 1, low 2
-    p10, p90 = c.s[r].v(base + "/p10"), c.s[r].v(base + "/p90")
-    rg = rules["range"]
-    grades: list[tuple[str, str]] = []
-    if p10 <= 0 or p90 / p10 > rg["medium_max_ratio"]:
-        grades.append(("low", "wide range"))
-    elif p90 / p10 > rg["high_max_ratio"]:
-        grades.append(("medium", "moderate range"))
-    else:
-        grades.append(("high", "narrow range"))
-    val = rules["validation"]
-    cases = set(val["mechanisms"][val["scenario_mechanism"][scenario]]["retrocasts"])
+COUNT_WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"]
+
+
+def track_record(scenario: str) -> str:
+    """D-480 (Paul, 2026-12-10): the result's track record in plain words, in place of the withdrawn confidence label
+    (D-174's lowest of three grades). The same wording as the app's track-record line (app/lib/knownFacts.ts trackFact,
+    with the case names left out so the text holds no digit), read from the retrocasts listed for this kind of reform in
+    app/display_rules.json and their verdicts in validation/humming.json criterion 5."""
+    val = load_json(ROOT / DISPLAY_RULES)["confidence"]["validation"]
+    mech = val["mechanisms"][val["scenario_mechanism"][scenario]]
+    cases = mech["retrocasts"]
     c5 = next(x for x in load_json(ROOT / HUMMING)["criteria"] if x["id"] == 5)
-    rows = [x for x in c5["retrocasts"] if x["case"] in cases]
+    rows = [x for x in c5["retrocasts"] if x["case"] in set(cases)]
+    if len(rows) != len(cases):
+        raise BriefError(f"{scenario}: a listed retrocast is missing from {HUMMING}")
     if not rows:
-        grades.append(("low", "no past reform of this kind scored"))
-    elif not all(x["agrees_descriptively"] for x in rows):
-        grades.append(("low", "a past reform went against the model's direction"))
-    elif any(x["conclusive"] for x in rows):
-        grades.append(("high", "a conclusive past-reform check"))
-    else:
-        grades.append(("medium", "past reforms agree in direction, none conclusive"))
-    worst = max(rank[g] for g, _ in grades)
-    if worst < rank["low"]:
-        raise BriefError(f"{scenario}: confidence above low needs the data-tier grade (data-catalog ledger), not templated here")
-    return "low (" + "; ".join(why for g, why in grades if rank[g] == worst) + ")"
+        if mech.get("lever_file"):
+            raise BriefError(f"{scenario}: a lever's track record is not templated here")
+        return "Not yet tested against a past reform of this kind."
+    n = COUNT_WORDS[len(rows)]
+    against = [x for x in rows if not x["agrees_descriptively"]]
+    if against:
+        tentative = "" if any(x["conclusive"] for x in against) else ", though not conclusively"
+        return (f"Checked against {n} past reforms; in {COUNT_WORDS[len(against)]} the change seen went the other way "
+                f"from the model's{tentative}.")
+    k = sum(1 for x in rows if x["conclusive"])
+    if k:
+        if len(rows) == 1:
+            return "Checked against a past reform and matched its direction."
+        return f"Checked against {n} past reforms and matched their direction" + (f", conclusively in {COUNT_WORDS[k]}." if k < len(rows) else ".")
+    return "Checked against a past reform; result not yet conclusive." if len(rows) == 1 else f"Checked against {n} past reforms; results not yet conclusive."
 
 
 def combo_ptr(c: Ctx, cid: str) -> str:
@@ -2399,16 +2400,17 @@ def build_comparison(sources: dict[str, Src]) -> Doc:
                      [*c.rng("run", inc[k]), " (", c.n("run", inc[k] + "/p50"), "; ",
                       c.n("run", inc[k] + "/p50", "pct_of", path2=b + "/p50", dp=1), " of current law)"],
                      [na_text("nh", k)] if na("nh", k) else [*c.rng("nh", inc_nh[k]), " (", c.n("nh", inc_nh[k] + "/p50"), ")"],
-                     [confidence(c, "run", inc[k], k).capitalize(), ". ",
+                     [track_record(k), " ",
                       *([*mm_caution(c), " ", *mm_alternative_row(c)] if k == "missing_middle_benchmark" else
                         [PSC_NOTES[k], " ", *fee_basis(c, "run", short=True)] if k == "fee_benchmark" else [PSC_NOTES[k]])]])
-    # D-426: confidence and note share one column, so the note wraps less at one-inch margins
-    doc.add("table", [["Benchmark (ranked by Pennsylvania central)"], ["Pennsylvania"], ["New Hampshire"], ["Confidence (Pennsylvania) and note"]], rows)
+    # D-426: the track record and the note share one column, so the note wraps less at one-inch margins (D-480: the track
+    # record replaces the withdrawn confidence label)
+    doc.add("table", [["Benchmark (ranked by Pennsylvania central)"], ["Pennsylvania"], ["New Hampshire"], ["Track record and note"]], rows)
     doc.add("p", mm_sensitivity(c))  # D-287: full width (R16); D-426: the E-191 refit note is in the Overview and the briefs
     doc.add("p", ["" + (
         "New Hampshire's order is the same." if order_nh == order else
         "New Hampshire: " + ", ".join(name(k).removeprefix("the ").removesuffix(" benchmark") for k in order_nh) + ".")
-        + " Confidence: the lowest of the range-width, data and past-reform grades."])
+        + " Track record: whether this kind of reform has been re-run on past reforms, and how it did."])
     doc.add("p", ["Note on the parking and fee results. ", *understatement_note(c), " ", *over_side_note(True)])
     doc.add("p", k1_note(c, short=True))
     # D-271 (A5): the comparison's paragraphs are trimmed to meet its page limit at the earlier type size; D-369: each

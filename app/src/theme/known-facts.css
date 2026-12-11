@@ -1,0 +1,8 @@
+/* What is known about a result (D-480): three short lines, range, data and track record (components/KnownFacts.tsx).
+ * Loaded by theme.css and workspace.css. */
+.known-facts { margin: var(--space-2) 0; }
+.known-facts-list { margin: 0; display: grid; gap: var(--space-1); }
+.known-fact { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.known-fact dt { font-weight: 600; margin: 0; }
+.known-fact dd { margin: 0; }
+.known-facts-note, .known-facts-about { margin: var(--space-1) 0 0; font-size: var(--font-size-small); color: var(--color-muted); }

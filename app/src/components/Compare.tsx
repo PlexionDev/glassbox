@@ -1,6 +1,6 @@
 /** Scenario comparison: two to four bills or reforms side by side, each a range relative to current law. */
 import { useEffect, useMemo, useState } from "react";
-import { CYCLE_BIAS, ECONOMIES, ECONOMY_FRAMING, ECONOMY_LABEL, confidenceLabel, formatChance, odds, periodLabel, showsOdds, reproduceLine, whyLine, zoningLine, TOD_LAND_PRICE, type Choice, type Economy } from "../../lib/answers.ts";
+import { CYCLE_BIAS, ECONOMIES, ECONOMY_FRAMING, ECONOMY_LABEL, formatChance, odds, periodLabel, showsOdds, reproduceLine, whyLine, zoningLine, TOD_LAND_PRICE, type Choice, type Economy } from "../../lib/answers.ts";
 import { plainCodes } from "../../lib/plain.ts";
 import { formatCount } from "../../lib/stats.ts";
 import { AboutLabels } from "./AboutLabels.tsx";
@@ -13,6 +13,8 @@ import { readParam, writeParams } from "./url.ts";
 import { useAnswers, useStateIndex } from "./useAnswers.ts";
 import { censusBasis } from "../../lib/displayFigures.ts";
 import { MiddleRange, useDisplayFigures } from "./workspace/RangeContext.tsx";
+import { knownFacts } from "../../lib/knownFacts.ts";
+import { KnownFacts } from "./KnownFacts.tsx";
 
 const MAX = 4;
 
@@ -85,7 +87,6 @@ export function Compare() {
               if (c.not_available) return <article key={c.id} className="compare-card" aria-labelledby={`cmp-${c.id}`}><h2 id={`cmp-${c.id}`}>{c.label}</h2><p data-not-available="figure">{c.not_available}</p>{c.limits.map((l, i) => <p key={i} className="text-small">{plainCodes(l)}</p>)}</article>;
               const r = c.conditions[econ];
               if (!r) return <div key={c.id} className="compare-card"><h2>{c.label}</h2><p>No result under this economy.</p></div>;
-              const k = confidenceLabel(answers, c, econ)!;
               const o = odds(answers, c, econ)!;
               const pct = Math.round(answers.display_rules.odds.meaningful.share_of_current_law * 1000) / 10;
               return (
@@ -103,7 +104,7 @@ export function Compare() {
                   {c.sensitivity_note && <p className="text-small answer-caution">{plainCodes(c.sensitivity_note)}</p>}
                   {c.back_tested === false && <p className="text-small">No odds: this result's method has not been back-tested on past reforms.</p>}
                   {showsOdds(c) && <p className="text-small">Chance it adds any homes: {formatChance(o.any)}. Chance it clears the meaningful threshold (at least {formatCount(o.threshold)} homes, {pct}% of the {formatCount(o.baseline_median)} likely under current law): {formatChance(o.meaningful)}.</p>}
-                  <p className="text-small">Confidence: {k.level} (lowest of range width {k.inputs[0]!.grade}, data tier {k.inputs[1]!.grade}, checks against past reforms {k.inputs[2]!.grade}). <a href="#about-labels" onClick={openAboutLabels}>About these labels</a></p>
+                  <KnownFacts facts={knownFacts(answers, c, econ)} className="text-small" onAbout={openAboutLabels} />
                   {zoningLine(c) && <p className="text-small" data-zoning="borrowed">{zoningLine(c)}</p>}
                   {c.separate_lines.map((l) => <p key={l.id} className="text-small separate-line">{l.in_headline ? (econ !== "typical" ? "Part of the typical-economy figure" : "Included") : "Separate line, not added"}: {l.label}: <RangeText q={l.five_year} choice={c} what={l.label} onShowMath={openMath} steps={l.steps} /> added homes, relative to current law.</p>)}
                   <p className="text-small">{whyLine(c) ?? "No precomputed sensitivity panel for this reform."}</p>

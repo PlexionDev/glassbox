@@ -185,7 +185,7 @@ export function dataPanel(run: J, def: StateDef, ledger: J, catalog: J[], regist
       used: zOwn.n ? `${zOwn.n} counties from their own open layer.` : zSib.n ? `${zSib.n} counties drawn from same-state sibling places.` : "None.",
       counts: { measured: zOwn, borrowed: zSib, assumed: zNone },
       missing: zOwn.n === zRows.length ? "None." : `A county zoning layer for ${zRows.length - zOwn.n} counties.`, filled: filled(zOwn.n, zSib.n, zNone.n),
-      how: zNone.n ? "Assumed: with no sibling zoning data in the state, every single-family lot is treated as restricted (the model's documented fallback), which is the upper end for what the reform can change." : zSib.n ? "Borrowed from same-state sibling places, with the errors seen when zoning is borrowed (Pennsylvania and Washington tuning places) as the range; low confidence." : "Measured." },
+      how: zNone.n ? "Assumed: with no sibling zoning data in the state, every single-family lot is treated as restricted (the model's documented fallback), which is the upper end for what the reform can change." : zSib.n ? "Borrowed from same-state sibling places, with the errors seen when zoning is borrowed (Pennsylvania and Washington tuning places) as the range; a rough figure." : "Measured." },
     { id: "fees", input: "Local development fees",
       available: feesMissing ? "No documented local fee schedules in the repository for this state's towns." : "Documented local fee schedules.",
       used: "The contest fee benchmark ($50,000 per home cut by half) needs no local data; the documented-fee companion " + (feesMissing ? "is not estimated." : "is estimated."),
@@ -296,7 +296,7 @@ export function buildPanel(def: StateDef, runs: Record<string, { doc: J; path: s
       // D-432: what the count counts, in plain words (the fitted counties, not the state's full county count)
       counted: `${ofCounties(lots.n, cc, def.name)} ${lots.n === 1 ? "has" : "have"} eligible lots measured from open parcel counts. ${coverageSentence(cc, def.name)}`,
       counties: cc,
-      confidence: mode === "thin" ? "Low confidence for every lot-based scenario: lots, lot room and zoning are borrowed or assumed (labelled in the data panel)."
+      confidence: mode === "thin" ? "Every lot-based scenario is built on statewide averages: lots, lot room and zoning are borrowed or assumed (labelled in the data panel)."
         : zoningAssumed ? "Lot counts are measured for most counties, but zoning is assumed, not measured (the single-family-only share is set to one), parking minimums use Pennsylvania judgment values, and uptake is borrowed from other places (each labelled in the data panel). Parcel counts also include lots that cannot be built on (no slope, wetland or flood test)."
         : "Lot inputs measured for most counties; uptake is still borrowed from other places (labelled)." },
     zoning_note: plain(zoningNote(z, def.name)),

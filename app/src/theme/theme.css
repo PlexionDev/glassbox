@@ -5,6 +5,7 @@
 @import "./tokens.css";
 @import "./fiscal.css";
 @import "./provenance.css";
+@import "./known-facts.css";
 
 * { box-sizing: border-box; }
 body { margin: 0; font-family: var(--font-body); font-size: var(--font-size-base); line-height: var(--line-height); color: var(--color-fg); background: var(--color-bg); }
@@ -224,3 +225,4 @@ select { font: inherit; padding: 2px var(--space-1); max-width: 100%; }
 .dm .ws-note { font-size: var(--font-size-small); color: var(--color-muted); margin: var(--space-1) 0; }
 /* a11y lane (docs/ACCESSIBILITY-CHECK.md): the focusable map canvas shows its focus inside its own edge (the map box clips anything outside) */
 .maplibregl-canvas:focus-visible { outline: 3px solid var(--color-focus); outline-offset: -3px; }
+

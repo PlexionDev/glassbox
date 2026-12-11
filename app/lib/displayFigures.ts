@@ -91,6 +91,16 @@ export function stateCoverage(f: DisplayFiguresFile | null): { text: string; cit
   return { text: stateCoverageText((id) => f.figures[id]!.text, share), cites: ids.map((id) => cite(f, id)) };
 }
 
+/**
+ * D-480: the back-test figure the current-law baseline's track-record line quotes: how often the state 80% ranges held
+ * the real count over years one to five in back-tests that ran into a bust. Null when the file lacks it, or when it
+ * carries the widened ranges' figures (then the figure is the earlier, unwidened ranges', and is not the shown ranges').
+ */
+export function baselineCoverage(f: DisplayFiguresFile | null): string | null {
+  if (!f || f.figures["widened_state_y1_5"]) return null;
+  return f.figures["bust_state_y1_5"]?.text ?? null;
+}
+
 /** The bust-window coverage line beside a range (state ranges; county ranges in brackets). */
 export function bustCoverage(f: DisplayFiguresFile | null): { text: string; cites: string[] } | null {
   if (!f) return null;

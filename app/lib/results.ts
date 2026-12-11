@@ -1,6 +1,6 @@
 /**
- * Results in words (docs/GLASSBOX-DASHBOARD-SPEC.md Section 8; Phase F): the answer sentence, confidence in plain
- * words, the three-part story and the Five Lenses, for the area and policy in scope.
+ * Results in words (docs/GLASSBOX-DASHBOARD-SPEC.md Section 8; Phase F): the answer sentence, what is known about
+ * it (range, data, track record; lib/knownFacts.ts, D-480), the three-part story and the Five Lenses, for the area and policy in scope.
  *
  * What: sentences assembled from stored figures only (each P10, P50, P90 as read; formatCount adds the thousands
  *       separator). Where the freeze-5 funnel and lens bundles are in the build (D-392), the workspace shows their
@@ -11,7 +11,7 @@
  * Inputs/outputs: plain values; no I/O.
  */
 import type { AnswersFile, Choice, Economy } from "./answers.ts";
-import { confidenceLabel } from "./answers.ts";
+import { AREA_NOTE, YOURS_NOTE, baselineFacts, factLines, knownFacts, type KnownFactsView } from "./knownFacts.ts";
 import { plainCodes } from "./plain.ts";
 import { formatCount } from "./stats.ts";
 
@@ -41,17 +41,21 @@ export function answerLine(o: { policy: string | null; based?: string | null; q:
   return `${who} would likely add ${about} ${formatCount(o.q[1])} homes in ${o.area} over five years (${o.period}), relative to current law${econ}, ${rangePhrase(o.q)}.`;
 }
 
-/** Confidence in plain words: graded for the statewide official result only (the display rules, D-174). */
-export function confidencePlain(a: AnswersFile, c: Choice | null, e: Economy, o: { state: boolean; kind: ResultKind }): string {
-  if (!c) return "";
-  if (o.kind !== "official") return "Confidence: not graded. Your settings are an untested combination.";
-  if (!o.state) return "Confidence is graded for the statewide result; this area's figure is a share of it.";
-  const k = confidenceLabel(a, c, e);
-  if (!k) return "Confidence: not rated for this economy (the confidence inputs are for the typical economy).";
-  const weakest = k.inputs.filter((x) => x.grade === k.level).map((x) => PLAIN_INPUT[x.input]);
-  return `Confidence: ${k.level}. It is the lowest of three checks (how wide the range is, how good the data are, and how past reforms came out); ${weakest.join(" and ")} ${weakest.length > 1 ? "set" : "sets"} it.`;
+/**
+ * What is known about the result in scope (D-480, replacing the single confidence label of D-174): the three lines for
+ * the statewide official result (a bill or reform, or with no policy the current-law baseline with its back-test
+ * coverage where the page has the figure); a note for an area below the state or for your own settings. `range` is the
+ * range the page shows beside it (the bundle's own range when absent); `facts` is null when there is nothing to say.
+ */
+export function knownPlain(a: AnswersFile, c: Choice | null, e: Economy, o: { state: boolean; kind: ResultKind; range?: Q | null; coverage?: string | null }): { facts: KnownFactsView | null; note: string | null } {
+  if (c && o.kind !== "official") return { facts: null, note: YOURS_NOTE };
+  if (!o.state) return { facts: null, note: c || o.range ? AREA_NOTE : null };
+  if (!c) return { facts: o.range ? baselineFacts({ p10: o.range[0], p90: o.range[2] }, o.coverage ?? null) : null, note: null };
+  if (c.not_available) return { facts: null, note: null };
+  const k = knownFacts(a, c, e);
+  if (!k) return { facts: null, note: null };
+  return { facts: o.range ? factLines({ p10: o.range[0], p90: o.range[2] }, k.lines[1]!.text, k.lines[2]!.text) : k, note: null };
 }
-const PLAIN_INPUT = { range: "the range width", data: "the data", validation: "the checks against past reforms" } as const;
 
 /** Caveats beside the number, in plain words (the codes stay in the sources view). */
 export function caveats(c: Choice | null, e: Economy, extra: string[] = []): string[] {
