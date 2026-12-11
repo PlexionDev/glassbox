@@ -1808,6 +1808,10 @@ def app_file() -> dict:
                 "proposals": [p | {"quote": screen(p["quote"], rules)} for p in m["proposals"]],
                 "not_modelled": [n | {"quote": screen(n["quote"], rules)} for n in m["not_modelled"]]}
 
+    def outcome_of(e: dict) -> str | None:
+        d = json.loads((ROOT / e["definition"]).read_text()) if e.get("definition") else {}
+        return (d.get("status") or {}).get("outcome")
+
     def text_state(b: dict) -> str:
         t = b.get("text") or {}
         return "read" if t.get("verdict") == "read" else "refused" if t else "none"
@@ -1828,7 +1832,9 @@ def app_file() -> dict:
                           for b in w["bills"] if b["no_final_action"] and not b["encoded"]],
             "encoded": [{"bill": e["bill"], "last_action": screen(e.get("last_action"), rules), "last_action_date": e.get("last_action_date"),
                          "checked": e.get("checked") or w["check_date"], "new_printers_number": e.get("new_printers_number", False),
-                         "current_printers_number": e.get("current_printers_number"), "encoded_printers_number": e.get("encoded_printers_number")}
+                         "current_printers_number": e.get("current_printers_number"), "encoded_printers_number": e.get("encoded_printers_number"),
+                         # Paul's ruling of 2026-12-10: a bill that died is said so in the definition's exact words (status.outcome)
+                         "outcome": outcome_of(e)}
                         for e in w["encoded_checks"] if e.get("found")],
             "ended_count": sum(1 for b in w["bills"] if not b["no_final_action"] and not b["encoded"]),
         }
