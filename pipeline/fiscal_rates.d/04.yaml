@@ -1,0 +1,13 @@
+fips: "04"
+usps: az
+status: refused
+status_reason: The Arizona Department of Revenue site's robots file refuses automated readers, and the Legislature's statute site asks for a 120 second wait between requests, longer than a run can honour.
+evidence: validation/fiscal/az_rates_terms_evidence.json
+rates_entry:
+  name: Arizona
+  rates: {}
+  not_read:
+    _all: Arizona's tax rates are not read, because the Department of Revenue site's robots file refuses automated readers and the Legislature's statute site asks for a wait between requests longer than a run can honour.
+    sales_use_tax_state: Arizona's transaction privilege and use tax rate is not read, because the Department of Revenue site refuses automated readers and the Legislature's statute site could not be read within its request limit, so sales tax on materials is not counted.
+    personal_income_tax: Arizona's income tax rate is not read, because the Department of Revenue site refuses automated readers and the Legislature's statute site could not be read within its request limit, so income tax on construction wages is not counted.
+    realty_transfer_tax_state: Whether Arizona taxes real estate transfers is not read, because the Department of Revenue site refuses automated readers and the Legislature's statute site could not be read within its request limit, so no transfer tax on resales is counted.

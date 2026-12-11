@@ -1,0 +1,88 @@
+{
+ "what": "RATES_TX reads (pipeline/terms_hunt.py); bodies in outputs/fiscal_terms/raw/<sha256>.bin",
+ "reads": {
+  "fiscal_tx_tax_rates": [
+   {
+    "url": "https://comptroller.texas.gov/about/policies/",
+    "accessed_utc": "2026-12-10T23:30:55Z",
+    "verdict": "read",
+    "bytes": 78852,
+    "sha256": "d925001719b5b3ce7710f69a51e02b1bf25cd09522744da1817a3dd8bfee85c1"
+   },
+   {
+    "url": "https://comptroller.texas.gov/about/policies/links.php",
+    "accessed_utc": "2026-12-10T23:31:01Z",
+    "verdict": "read",
+    "bytes": 81787,
+    "sha256": "629de50987e4d5fb7cc692d7cd335ef738d90cdfc62c235016c93909f63bcf75"
+   },
+   {
+    "url": "https://comptroller.texas.gov/about/policies/privacy.php",
+    "accessed_utc": "2026-12-10T23:31:07Z",
+    "verdict": "read",
+    "bytes": 107183,
+    "sha256": "a7352d2cf1906d07f92ebe24d407b34af2aeeaa9fd2accec27305fe8eb4276ab"
+   },
+   {
+    "url": "https://comptroller.texas.gov/taxes/sales/",
+    "accessed_utc": "2026-12-10T23:31:16Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://capitol.texas.gov/Resources/Policies.aspx",
+    "accessed_utc": "2026-12-10T23:31:49Z",
+    "verdict": "read",
+    "bytes": 14377,
+    "sha256": "97a63628e53105fbda603a6fb77ce7c870797fbc553df763e54ce7391ce36a95"
+   },
+   {
+    "url": "https://www.statutes.capitol.texas.gov/information",
+    "accessed_utc": "2026-12-10T23:31:55Z",
+    "verdict": "refused by guard",
+    "reason": "https://www.statutes.capitol.texas.gov/robots.txt: robots unreadable (an HTML page)"
+   },
+   {
+    "url": "https://statutes.capitol.texas.gov/Docs/CN/htm/CN.8.htm",
+    "accessed_utc": "2026-12-10T23:31:56Z",
+    "verdict": "refused by guard",
+    "reason": "https://statutes.capitol.texas.gov/robots.txt: robots unreadable (an HTML page)"
+   },
+   {
+    "url": "https://statutes.capitol.texas.gov/Docs/CN/htm/CN.8.htm",
+    "accessed_utc": "2026-12-10T23:31:57Z",
+    "verdict": "refused by guard",
+    "reason": "https://statutes.capitol.texas.gov/robots.txt: robots unreadable (an HTML page)"
+   },
+   {
+    "url": "https://tcss.legis.texas.gov/resources/CN/htm/CN.8.htm",
+    "accessed_utc": "2026-12-10T23:33:03Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://tcss.legis.texas.gov/",
+    "accessed_utc": "2026-12-10T23:33:08Z",
+    "verdict": "error",
+    "reason": "HTTPError: HTTP Error 404: Not Found"
+   },
+   {
+    "url": "https://tlc.texas.gov/docs/legref/TxConst.pdf",
+    "accessed_utc": "2026-12-10T23:33:22Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://capitol.texas.gov/Resources/privacypolicy.aspx",
+    "accessed_utc": "2026-12-10T23:33:24Z",
+    "verdict": "read",
+    "bytes": 18505,
+    "sha256": "d63ccac006ef3b8edd3442e7264fd69493d4a37f6785c1a806583cf7867b382a"
+   },
+   {
+    "url": "https://tlc.texas.gov/",
+    "accessed_utc": "2026-12-10T23:33:27Z",
+    "verdict": "read",
+    "bytes": 19208,
+    "sha256": "e29ca4a6df291be9a1e5946b821c6daa88a6f04c506959efd5fea60f4e1c23cf"
+   }
+  ]
+ }
+}

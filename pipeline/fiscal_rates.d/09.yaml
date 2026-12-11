@@ -1,0 +1,96 @@
+fips: "09"
+usps: ct
+status: partial
+status_reason: Sales and use tax, income tax brackets and the state conveyance tax are read; the town conveyance tax is not.
+evidence: validation/fiscal/ct_rates_terms_evidence.json
+source:
+  id: fiscal_ct_tax_rates
+  name: Connecticut Department of Revenue Services tax pages (state sales and use tax, income tax calculation schedule, real estate conveyance tax) for the fiscal calculation
+  publisher: State of Connecticut, Department of Revenue Services
+  fiscal_only: true
+  url: https://portal.ct.gov/drs
+  files: "Connecticut Department of Revenue Services pages, as listed in pipeline/fiscal_rates.d/09.yaml pages"
+  license: Public government record; statutory tax rates are facts of law (C.G.S. 12-408, 12-700, 12-494), stated with citation
+  license_status: conditional-documented
+  conditions: >-
+    The State of Connecticut website Disclaimer page (portal.ct.gov/policies/disclaimer) disclaims warranties and
+    liability and asks for permission only to reproduce the state arms and seal and the CT.gov logo; it sets no
+    restriction on reading, automated access or reuse of the information. Only the published statutory rates are used,
+    each cited to its page and statute (validation/fiscal/ct_rates_terms_evidence.json).
+  terms_url: https://portal.ct.gov/policies/disclaimer
+  version: "Pages as read 2026-12-10"
+  access_date: 2026-12-10
+  access_method: http_download
+  cleaning: >-
+    Rates read from the pages and checked in code against the stated text (pipeline/fiscal_rates.d/09.yaml).
+  limitations: >-
+    The town share of the real estate conveyance tax is not read (not stated on the pages read; the General Assembly
+    statute site's robots file could not be reached). Connecticut has no local sales tax. The income tax phase outs,
+    recapture and personal tax credit are not modelled.
+access:
+  - host: portal.ct.gov
+    used_by: pipeline/fiscal_fetch.py (D-460 follow-up; Connecticut Department of Revenue Services tax rate pages for the fiscal calculation)
+    terms_basis: "State of Connecticut website Disclaimer page (portal.ct.gov/policies/disclaimer, read 2026-12-10 through the guard, validation/fiscal/ct_rates_terms_evidence.json): the State 'strongly believes in the free exchange of ideas'; permission is asked only to reproduce the state arms and seal and the CT.gov logo; no clause restricts reading or automated access; only statutory tax rates (facts of law) are used, each cited to its page and statute; robots.txt checked by the guard"
+pages:
+  - {url: "https://portal.ct.gov/drs/sales-tax/tax-information", file: "sales-tax.html"}
+  - {url: "https://portal.ct.gov/drs/legislative-summaries/2019-legislative-updates/real-estate-conveyance-tax-change", file: "conveyance-2019.html"}
+  - {url: "https://portal.ct.gov/-/media/drs/forms/2025/income/ct-1040-tcs_1225.pdf", file: "ct-1040-tcs_1225.pdf"}
+rates_entry:
+  name: Connecticut
+  rates:
+    personal_income_tax:
+      value: null
+      label: estimated
+      why_estimated: The brackets are the Department of Revenue Services' published 2025 figures; the household the rate is worked out for (the county median household income, married couples filing jointly and other households singly, no dependents) is an assumption, applied to construction wages. Connecticut has no standard deduction; its personal exemption is phased out to zero above $44,000 of income for a single filer and $71,000 for a joint filer, so it is set to zero, which leans high for lower income households. The 2 percent rate phase out, the tax recapture and the personal tax credit are not modelled; the first two lean the rate low and the credit leans it high for lower income households.
+      source: fiscal_ct_tax_rates (Connecticut Department of Revenue Services, Form CT-1040 TCS, 2025 Tax Calculation Schedule, Tables A and B)
+      page: ct-1040-tcs_1225.pdf
+      must_contain:
+        - "Table B - Initial Tax Calculation for 2025 Taxable Year"
+        - "$200 plus 4.5% of the excess over $10,000"
+        - "$2,000 plus 5.5% of the excess over $50,000"
+        - "$4,750 plus 6.0% of the excess over $100,000"
+        - "$10,750 plus 6.5% of the excess over $200,000"
+        - "$14,000 plus 6.9% of the excess over $250,000"
+        - "$31,250 plus 6.99% of the excess over $500,000"
+        - "$400 plus 4.5% of the excess over $20,000"
+        - "$4,000 plus 5.5% of the excess over $100,000"
+        - "$9,500 plus 6.0% of the excess over $200,000"
+        - "$21,500 plus 6.5% of the excess over $400,000"
+        - "$28,000 plus 6.9% of the excess over $500,000"
+        - "$62,500 plus 6.99% of the excess over $1,000,000"
+        - "Table A - Personal Exemptions for 2025 Taxable Year"
+        - "$71,000 and up $ 0"
+      citation: C.G.S. 12-700 (rates and brackets), as published by the Department of Revenue Services for taxable year 2025 (Form CT-1040 TCS, Rev. 12/25); personal exemption C.G.S. 12-702
+      brackets:
+        single: [[10000, 0.02], [50000, 0.045], [100000, 0.055], [200000, 0.06], [250000, 0.065], [500000, 0.069], [null, 0.0699]]
+        joint: [[20000, 0.02], [100000, 0.045], [200000, 0.055], [400000, 0.06], [500000, 0.065], [1000000, 0.069], [null, 0.0699]]
+      standard_deduction: {single: 0, joint: 0}
+      exemption: {single: 0, joint: 0}
+      income_basis: ACS 2020-2024 5-year B19013 (median household income) and B11001 (married-couple share of households), county
+      screen_note: Uses the latest schedule the Department of Revenue Services publishes (2025); any later rate change is not counted.
+    sales_use_tax_state:
+      value: 0.0635
+      label: measured
+      source: fiscal_ct_tax_rates (Connecticut Department of Revenue Services, Sales and Use Tax Information page)
+      page: sales-tax.html
+      must_contain: "The sales tax rate of 6.35% applies to the retail sale, lease, or rental of most goods"
+      citation: C.G.S. 12-408 (sales tax) and 12-411 (use tax)
+      note: Applied to building materials as for the other states; Connecticut guidance on how contractors are taxed on materials was not read. Connecticut has no local sales taxes.
+    realty_transfer_tax_state:
+      value: 0.0075
+      label: measured
+      source: fiscal_ct_tax_rates (Connecticut Department of Revenue Services, Real Estate Conveyance Tax Changes page)
+      page: conveyance-2019.html
+      must_contain:
+        - "The marginal tax brackets for residential real property are as follows: Up to and including $800,000: 0.75% $800,000.01 to $2,500,000: 1.25% Over $2,500,000: 2.25%"
+      citation: C.G.S. 12-494(a) (state real estate conveyance tax, residential property)
+      note: The state rate on the part of a home's price up to $800,000; the parts above are taxed at 1.25 and 2.25 percent, so the tax on homes over $800,000 leans low.
+  levies_none:
+    local_sales_tax:
+      why: Connecticut cities and towns levy no sales tax; the Department of Revenue Services says no local sales taxes are added to the state rate.
+      source: fiscal_ct_tax_rates (Connecticut Department of Revenue Services, Sales and Use Tax Information page)
+      page: sales-tax.html
+      must_contain: "There are no additional sales taxes imposed by local jurisdictions in Connecticut."
+      citation: C.G.S. chapter 219 (sales and use taxes, a state tax only)
+  not_read:
+    realty_transfer_tax_local: The town real estate conveyance tax rate is not stated on the Department of Revenue Services pages read, and the General Assembly's statute site could not be read (its robots file could not be reached), so the town conveyance tax on resales is not counted.

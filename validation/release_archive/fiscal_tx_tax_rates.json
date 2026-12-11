@@ -1,0 +1,9 @@
+{
+  "source_id": "fiscal_tx_tax_rates",
+  "note": "terms_basis and release_label values starting '#' are keys of 'texts' in the index",
+  "releases": [
+    {"source_id":"fiscal_tx_tax_rates","file":"96-1774.pdf","url":"https://comptroller.texas.gov/transparency/revenue/docs/96-1774.pdf","downloaded_at":"2026-12-10T23:32:38.909852+00:00","download_date":"2026-12-10","date_basis":"recorded at acquisition","archived_at":"2026-12-10T23:32:38.909888+00:00","sha256":"b2205ab0debeeee3bf9b221b3d22f31e29cb7a335972854869cd4d0d25df7a90","bytes":1279053,"archive_path":"fiscal_tx_tax_rates/2026-12-10/96-1774.pdf","release_label":"#1f0bd53d25","publisher_last_modified":"Thu, 08 Jan 2026 17:02:15 GMT","terms_basis":"#8dc9ee4cd2","checks":[]},
+    {"source_id":"fiscal_tx_tax_rates","file":"TxConst.pdf","url":"https://tlc.texas.gov/docs/legref/TxConst.pdf","downloaded_at":"2026-12-10T23:33:55.591008+00:00","download_date":"2026-12-10","date_basis":"recorded at acquisition","archived_at":"2026-12-10T23:33:55.591039+00:00","sha256":"2cbc36d37808fdb9488cd15de971c850a9a366e3bc9f0a925ca8d9b4e3601ce4","bytes":3086158,"archive_path":"fiscal_tx_tax_rates/2026-12-10/TxConst.pdf","release_label":"#1f0bd53d25","publisher_last_modified":"Fri, 30 Jan 2026 16:14:00 GMT","terms_basis":"#111372f843"},
+    {"source_id":"fiscal_tx_tax_rates","file":"sales.html","url":"https://comptroller.texas.gov/taxes/sales/","downloaded_at":"2026-12-10T23:32:36.409709+00:00","download_date":"2026-12-10","date_basis":"recorded at acquisition","archived_at":"2026-12-10T23:32:36.409813+00:00","sha256":"be9a3d5b09909e89707a1effedee7debf9cc07c7bdd19fffba0ea5ebff2fedde","bytes":88577,"archive_path":"fiscal_tx_tax_rates/2026-12-10/sales.html","release_label":"#1f0bd53d25","publisher_last_modified":null,"terms_basis":"#8dc9ee4cd2","checks":[]}
+  ]
+}

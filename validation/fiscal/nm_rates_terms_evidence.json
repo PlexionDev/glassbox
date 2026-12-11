@@ -1,0 +1,57 @@
+{
+ "what": "RATES_NM reads (pipeline/terms_hunt.py); bodies in outputs/fiscal_terms/raw/<sha256>.bin",
+ "reads": {
+  "fiscal_nm_tax_rates": [
+   {
+    "url": "https://www.tax.newmexico.gov/individuals/personal-income-tax-information-overview/",
+    "accessed_utc": "2026-12-10T23:34:46Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://realfile.tax.newmexico.gov/2025pit-1-ins.pdf",
+    "accessed_utc": "2026-12-10T23:34:47Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://www.tax.newmexico.gov/?p=124",
+    "accessed_utc": "2026-12-10T23:34:50Z",
+    "verdict": "read",
+    "bytes": 550155,
+    "sha256": "e1866cc0469594833b26cbeba05f129d8fabc094129c691b87685ad5f83758e9"
+   },
+   {
+    "url": "https://www.tax.newmexico.gov/site-policies/",
+    "accessed_utc": "2026-12-10T23:34:55Z",
+    "verdict": "read",
+    "bytes": 550155,
+    "sha256": "e1866cc0469594833b26cbeba05f129d8fabc094129c691b87685ad5f83758e9"
+   },
+   {
+    "url": "https://www.tax.newmexico.gov/privacy-security/",
+    "accessed_utc": "2026-12-10T23:34:58Z",
+    "verdict": "read",
+    "bytes": 511744,
+    "sha256": "6a159c830379294ac64b0454a120ac9d3f5a896865f1c3687df018ca235607cb"
+   },
+   {
+    "url": "https://realfile.tax.newmexico.gov/",
+    "accessed_utc": "2026-12-10T23:35:02Z",
+    "verdict": "read",
+    "bytes": 699,
+    "sha256": "1a4270eccb1e7e18f9730b41d5e87b9e1ff8d2cedbc5a4fade04f68dc85abd3b"
+   },
+   {
+    "url": "https://www.nmlegis.gov/Sessions/24%20Regular/final/HB0252.pdf",
+    "accessed_utc": "2026-12-10T23:39:11Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://www.nmlegis.gov/PrivacyPolicy",
+    "accessed_utc": "2026-12-10T23:39:23Z",
+    "verdict": "read",
+    "bytes": 34870,
+    "sha256": "358313123494dcc37ae53e316467318be600ac7c3135e37c0486a9bb8a2400d7"
+   }
+  ]
+ }
+}

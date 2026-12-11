@@ -1,0 +1,40 @@
+{
+ "what": "RATES_MN reads (pipeline/terms_hunt.py); bodies in outputs/fiscal_terms/raw/<sha256>.bin",
+ "reads": {
+  "fiscal_mn_tax_rates": [
+   {
+    "url": "https://www.revenue.state.mn.us/",
+    "accessed_utc": "2026-12-10T23:33:59Z",
+    "verdict": "read",
+    "bytes": 72790,
+    "sha256": "13727d4d306ba61ced9965a95c4715d012c92132e994e263f9e5e4cefe12ce15"
+   },
+   {
+    "url": "https://www.revenue.state.mn.us/use-information",
+    "accessed_utc": "2026-12-10T23:34:08Z",
+    "verdict": "read",
+    "bytes": 71986,
+    "sha256": "6f2387329e347d2e836e1eb653492f56d53f88c08f972c7c3ba3140aa114c229"
+   },
+   {
+    "url": "https://www.revenue.state.mn.us/privacy-and-security",
+    "accessed_utc": "2026-12-10T23:34:12Z",
+    "verdict": "read",
+    "bytes": 65474,
+    "sha256": "1f43a46f0aedabcbb10a39db48f9f506b28d01f4c3e732944aebc88490dc0a84"
+   },
+   {
+    "url": "https://www.revenue.state.mn.us/link-policy",
+    "accessed_utc": "2026-12-10T23:34:14Z",
+    "verdict": "read",
+    "bytes": 56582,
+    "sha256": "3500010da8a1d5899ea3d24fa21f59bf4eed379a6ae483cc35157e67f724f8d5"
+   },
+   {
+    "url": "https://www.revenue.state.mn.us/mndor-pp/21641",
+    "accessed_utc": "2026-12-10T23:34:18Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   }
+  ]
+ }
+}

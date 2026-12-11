@@ -1,0 +1,10294 @@
+{
+ "adu_cost": {
+  "adu_all_in_cost_per_sqft_ca": {
+   "distribution": {
+    "max": 330,
+    "min": 250,
+    "mode": 305,
+    "type": "triangular"
+   },
+   "evidence": "sourced",
+   "source": "assumptions/scenarios.yaml",
+   "value": 305
+  },
+  "adu_min_size_sqft": {
+   "distribution": {
+    "type": "fixed"
+   },
+   "evidence": "rule",
+   "source": "assumptions/benchmarks.yaml",
+   "value": 600
+  },
+  "adu_types_cost_ratio_attached": {
+   "distribution": {
+    "max": 1.0,
+    "min": 0.7,
+    "mode": 0.83,
+    "type": "triangular"
+   },
+   "evidence": "derived",
+   "source": "assumptions/scenarios.yaml",
+   "value": 0.83
+  },
+  "adu_types_cost_ratio_garage": {
+   "distribution": {
+    "max": 0.85,
+    "min": 0.45,
+    "mode": 0.63,
+    "type": "triangular"
+   },
+   "evidence": "derived",
+   "source": "assumptions/scenarios.yaml",
+   "value": 0.63
+  },
+  "adu_types_cost_ratio_interior": {
+   "distribution": {
+    "max": 0.8,
+    "min": 0.4,
+    "mode": 0.58,
+    "type": "triangular"
+   },
+   "evidence": "derived",
+   "source": "assumptions/scenarios.yaml",
+   "value": 0.58
+  }
+ },
+ "bps_years": [
+  2020,
+  2021,
+  2022,
+  2023,
+  2024
+ ],
+ "built_by": "uv run --frozen python -m pipeline.fiscal_inputs --state 01 --public-only",
+ "cautions": [
+  "Census of Governments figures: the U.S. Census Bureau is the source of the original data only; it has not sanctioned, conducted or reviewed this analysis.",
+  "The Census Bureau has not reviewed the individual unit data as separate time series, so caution must be exercised in their use and interpretation.",
+  "These data may contain high levels of non-sampling error (coverage, nonresponse, interpretation, recording and processing)."
+ ],
+ "counties": {
+  "01001": {
+   "acs": {
+    "b25077": {
+     "est": 207200.0,
+     "se": 4408.510638297872
+    },
+    "b25103": {
+     "est": 627.0,
+     "se": 21.88449848024316
+    },
+    "b25107": {
+     "est": 422400.0,
+     "se": 20074.164133738603
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      332,
+      105453108
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2021": {
+     "sf": [
+      277,
+      91285887
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2022": {
+     "sf": [
+      210,
+      67761868
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2023": {
+     "sf": [
+      260,
+      91554102
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2024": {
+     "sf": [
+      221,
+      82537210
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_issued": 485000,
+    "county_debt_retired": 1220000,
+    "county_general_revenue": 27641000,
+    "county_general_spending": 22399000,
+    "county_intergovernmental_revenue": 16148000,
+    "county_property_tax": 6499000,
+    "county_variable_spending": 12945000,
+    "municipality_debt_issued": 4965000,
+    "municipality_debt_retired": 16011000,
+    "municipality_general_revenue": 67241000,
+    "municipality_general_spending": 54200000,
+    "municipality_intergovernmental_revenue": 6484000,
+    "municipality_property_tax": 3359000,
+    "municipality_variable_spending": 17891000,
+    "population": 56145,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_issued": 34428000,
+    "school_district_debt_retired": 1790000,
+    "school_district_general_revenue": 111646000,
+    "school_district_general_spending": 102843000,
+    "school_district_intergovernmental_revenue": 98272000,
+    "school_district_property_tax": 9277000
+   },
+   "jobs": 12749,
+   "school": {
+    "current_spending": 103191000,
+    "federal_revenue": 20576000,
+    "local_revenue": 29961000,
+    "pupils": 9202,
+    "revenue": 125791000,
+    "state_revenue": 75254000
+   }
+  },
+  "01003": {
+   "acs": {
+    "b25077": {
+     "est": 316900.0,
+     "se": 4387.234042553191
+    },
+    "b25103": {
+     "est": 960.0,
+     "se": 20.06079027355623
+    },
+    "b25107": {
+     "est": 393700.0,
+     "se": 12655.927051671732
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      3395,
+      817322441
+     ],
+     "u2": [
+      14,
+      2220389
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      205,
+      35095317
+     ]
+    },
+    "2021": {
+     "sf": [
+      3315,
+      817671698
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      390,
+      26651706
+     ]
+    },
+    "2022": {
+     "sf": [
+      3141,
+      915168768
+     ],
+     "u2": [
+      32,
+      5113700
+     ],
+     "u34": [
+      4,
+      784685
+     ],
+     "u5": [
+      240,
+      18851000
+     ]
+    },
+    "2023": {
+     "sf": [
+      3316,
+      1025068820
+     ],
+     "u2": [
+      16,
+      2437900
+     ],
+     "u34": [
+      16,
+      3482480
+     ],
+     "u5": [
+      1015,
+      138604202
+     ]
+    },
+    "2024": {
+     "sf": [
+      3394,
+      1101017641
+     ],
+     "u2": [
+      8,
+      1037436
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      481,
+      121592707
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_issued": 47377000,
+    "county_debt_retired": 36230000,
+    "county_general_revenue": 179109000,
+    "county_general_spending": 152057000,
+    "county_intergovernmental_revenue": 28368000,
+    "county_property_tax": 46264000,
+    "county_variable_spending": 77501000,
+    "municipality_debt_issued": 117298000,
+    "municipality_debt_retired": 127028000,
+    "municipality_general_revenue": 611504000,
+    "municipality_general_spending": 513166000,
+    "municipality_intergovernmental_revenue": 57717000,
+    "municipality_property_tax": 28965000,
+    "municipality_variable_spending": 126100000,
+    "population": 229287,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_issued": 5900000,
+    "school_district_debt_retired": 41748000,
+    "school_district_general_revenue": 567164000,
+    "school_district_general_spending": 484256000,
+    "school_district_intergovernmental_revenue": 466599000,
+    "school_district_property_tax": 72961000
+   },
+   "jobs": 72022,
+   "school": {
+    "current_spending": 445307000,
+    "federal_revenue": 51259000,
+    "local_revenue": 301089000,
+    "pupils": 33967,
+    "revenue": 589931000,
+    "state_revenue": 237583000
+   }
+  },
+  "01005": {
+   "acs": {
+    "b25077": {
+     "est": 112900.0,
+     "se": 7411.550151975684
+    },
+    "b25103": {
+     "est": 462.0,
+     "se": 37.08206686930091
+    },
+    "b25107": {
+     "est": 157500.0,
+     "se": 55430.39513677811
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      10,
+      2535500
+     ],
+     "u2": [
+      2,
+      345000
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2021": {
+     "sf": [
+      12,
+      3017200
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2022": {
+     "sf": [
+      20,
+      6878600
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2023": {
+     "sf": [
+      24,
+      6591400
+     ],
+     "u2": [
+      40,
+      3552700
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2024": {
+     "sf": [
+      14,
+      3902500
+     ],
+     "u2": [
+      20,
+      8541800
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_retired": 633000,
+    "county_general_revenue": 12830000,
+    "county_general_spending": 9609000,
+    "county_intergovernmental_revenue": 3935000,
+    "county_property_tax": 2688000,
+    "county_transfer_tax": 224000,
+    "county_variable_spending": 5114000,
+    "municipality_debt_issued": 9293000,
+    "municipality_debt_retired": 1544000,
+    "municipality_general_revenue": 28399000,
+    "municipality_general_spending": 25081000,
+    "municipality_intergovernmental_revenue": 4550000,
+    "municipality_property_tax": 1150000,
+    "municipality_variable_spending": 12508000,
+    "population": 24589,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_retired": 402000,
+    "school_district_general_revenue": 81865000,
+    "school_district_general_spending": 76734000,
+    "school_district_intergovernmental_revenue": 75108000,
+    "school_district_property_tax": 4761000
+   },
+   "jobs": 6301,
+   "school": {
+    "current_spending": 75659000,
+    "federal_revenue": 21670000,
+    "local_revenue": 10759000,
+    "pupils": 7004,
+    "revenue": 88842000,
+    "state_revenue": 56413000
+   }
+  },
+  "01007": {
+   "acs": {
+    "b25077": {
+     "est": 145700.0,
+     "se": 8040.121580547112
+    },
+    "b25103": {
+     "est": 298.0,
+     "se": 21.88449848024316
+    },
+    "b25107": {
+     "est": 264500.0,
+     "se": 95908.81458966565
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      37,
+      9632000
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2021": {
+     "sf": [
+      10,
+      2585000
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2022": {
+     "sf": [
+      9,
+      3225000
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2023": {
+     "sf": [
+      4,
+      1648215
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2024": {
+     "sf": [
+      16,
+      2190000
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_retired": 486000,
+    "county_general_revenue": 6604000,
+    "county_general_spending": 11663000,
+    "county_intergovernmental_revenue": 1541000,
+    "county_property_tax": 2499000,
+    "county_variable_spending": 9192000,
+    "municipality_debt_issued": 575000,
+    "municipality_debt_retired": 566000,
+    "municipality_general_revenue": 11364000,
+    "municipality_general_spending": 7344000,
+    "municipality_intergovernmental_revenue": 1868000,
+    "municipality_property_tax": 279000,
+    "municipality_variable_spending": 2203000,
+    "population": 22136,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_retired": 917000,
+    "school_district_general_revenue": 47810000,
+    "school_district_general_spending": 52857000,
+    "school_district_intergovernmental_revenue": 42835000,
+    "school_district_property_tax": 2223000
+   },
+   "jobs": 4159,
+   "school": {
+    "current_spending": 42075000,
+    "federal_revenue": 10850000,
+    "local_revenue": 9666000,
+    "pupils": 3098,
+    "revenue": 47882000,
+    "state_revenue": 27366000
+   }
+  },
+  "01009": {
+   "acs": {
+    "b25077": {
+     "est": 175200.0,
+     "se": 4568.38905775076
+    },
+    "b25103": {
+     "est": 523.0,
+     "se": 19.45288753799392
+    },
+    "b25107": {
+     "est": 230700.0,
+     "se": 34003.03951367781
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      23,
+      3325710
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2021": {
+     "sf": [
+      24,
+      4096860
+     ],
+     "u2": [
+      2,
+      223215
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2022": {
+     "sf": [
+      20,
+      3607255
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2023": {
+     "sf": [
+      16,
+      2771381
+     ],
+     "u2": [
+      4,
+      225000
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2024": {
+     "sf": [
+      17,
+      4117999
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_retired": 545000,
+    "county_general_revenue": 17469000,
+    "county_general_spending": 13191000,
+    "county_intergovernmental_revenue": 4679000,
+    "county_property_tax": 7849000,
+    "county_variable_spending": 9051000,
+    "municipality_debt_issued": 14850000,
+    "municipality_debt_retired": 8750000,
+    "municipality_general_revenue": 25714000,
+    "municipality_general_spending": 17966000,
+    "municipality_intergovernmental_revenue": 2566000,
+    "municipality_property_tax": 409000,
+    "municipality_variable_spending": 8089000,
+    "population": 57879,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_retired": 1920000,
+    "school_district_general_revenue": 123682000,
+    "school_district_general_spending": 116090000,
+    "school_district_intergovernmental_revenue": 109352000,
+    "school_district_property_tax": 5549000
+   },
+   "jobs": 7402,
+   "school": {
+    "current_spending": 105955000,
+    "federal_revenue": 20690000,
+    "local_revenue": 27568000,
+    "pupils": 9201,
+    "revenue": 134263000,
+    "state_revenue": 86005000
+   }
+  },
+  "01011": {
+   "acs": {
+    "b25077": {
+     "est": 81700.0,
+     "se": 10756.231003039513
+    },
+    "b25103": {
+     "est": 332.0,
+     "se": 56.53495440729483
+    },
+    "b25107": null
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      0,
+      0
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2021": {
+     "sf": [
+      0,
+      0
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2022": {
+     "sf": [
+      0,
+      0
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2023": {
+     "sf": [
+      0,
+      0
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2024": {
+     "sf": [
+      0,
+      0
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_retired": 242000,
+    "county_general_revenue": 8038000,
+    "county_general_spending": 7406000,
+    "county_intergovernmental_revenue": 3940000,
+    "county_property_tax": 2084000,
+    "county_variable_spending": 5064000,
+    "municipality_debt_retired": 26000,
+    "municipality_general_revenue": 655000,
+    "municipality_general_spending": 548000,
+    "municipality_property_tax": 397000,
+    "municipality_variable_spending": 342000,
+    "population": 9976,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_retired": 426000,
+    "school_district_general_revenue": 23205000,
+    "school_district_general_spending": 22334000,
+    "school_district_intergovernmental_revenue": 20452000,
+    "school_district_property_tax": 2040000
+   },
+   "jobs": 1629,
+   "school": {
+    "current_spending": 21282000,
+    "federal_revenue": 10604000,
+    "local_revenue": 3602000,
+    "pupils": 1397,
+    "revenue": 29030000,
+    "state_revenue": 14824000
+   }
+  },
+  "01013": {
+   "acs": {
+    "b25077": {
+     "est": 99800.0,
+     "se": 4825.531914893617
+    },
+    "b25103": {
+     "est": 362.0,
+     "se": 17.02127659574468
+    },
+    "b25107": null
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      2,
+      454965
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2021": {
+     "sf": [
+      3,
+      1019429
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2022": {
+     "sf": [
+      1,
+      323000
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2023": {
+     "sf": [
+      18,
+      1641200
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2024": {
+     "sf": [
+      4,
+      1089400
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      4,
+      400000
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_retired": 877000,
+    "county_general_revenue": 10953000,
+    "county_general_spending": 12380000,
+    "county_intergovernmental_revenue": 3628000,
+    "county_property_tax": 3538000,
+    "county_transfer_tax": 54000,
+    "county_variable_spending": 8505000,
+    "municipality_debt_issued": 7980000,
+    "municipality_debt_retired": 5628000,
+    "municipality_general_revenue": 17927000,
+    "municipality_general_spending": 17641000,
+    "municipality_intergovernmental_revenue": 757000,
+    "municipality_property_tax": 1796000,
+    "municipality_variable_spending": 7779000,
+    "population": 19504,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_retired": 1996000,
+    "school_district_general_revenue": 42300000,
+    "school_district_general_spending": 40078000,
+    "school_district_intergovernmental_revenue": 35528000,
+    "school_district_property_tax": 3226000
+   },
+   "jobs": 5646,
+   "school": {
+    "current_spending": 36771000,
+    "federal_revenue": 13076000,
+    "local_revenue": 10349000,
+    "pupils": 2900,
+    "revenue": 50473000,
+    "state_revenue": 27048000
+   }
+  },
+  "01015": {
+   "acs": {
+    "b25077": {
+     "est": 156600.0,
+     "se": 3545.288753799392
+    },
+    "b25103": {
+     "est": 653.0,
+     "se": 16.41337386018237
+    },
+    "b25107": {
+     "est": 267000.0,
+     "se": 26523.40425531915
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      102,
+      14985032
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2021": {
+     "sf": [
+      68,
+      10514942
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2022": {
+     "sf": [
+      76,
+      12430207
+     ],
+     "u2": [
+      2,
+      125000
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2023": {
+     "sf": [
+      62,
+      12137902
+     ],
+     "u2": [
+      2,
+      100000
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2024": {
+     "sf": [
+      126,
+      18243956
+     ],
+     "u2": [
+      12,
+      1095000
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_issued": 5130000,
+    "county_debt_retired": 945000,
+    "county_general_revenue": 62711000,
+    "county_general_spending": 45763000,
+    "county_intergovernmental_revenue": 22208000,
+    "county_property_tax": 13131000,
+    "county_variable_spending": 32397000,
+    "municipality_debt_issued": 27270000,
+    "municipality_debt_retired": 33702000,
+    "municipality_general_revenue": 161218000,
+    "municipality_general_spending": 163099000,
+    "municipality_intergovernmental_revenue": 10941000,
+    "municipality_property_tax": 10994000,
+    "municipality_variable_spending": 65413000,
+    "population": 113469,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_issued": 7170000,
+    "school_district_debt_retired": 4145000,
+    "school_district_general_revenue": 240975000,
+    "school_district_general_spending": 232196000,
+    "school_district_intergovernmental_revenue": 203227000,
+    "school_district_property_tax": 27121000
+   },
+   "jobs": 34577,
+   "school": {
+    "current_spending": 119846000,
+    "federal_revenue": 31127000,
+    "local_revenue": 45393000,
+    "pupils": 8978,
+    "revenue": 149004000,
+    "state_revenue": 72484000
+   }
+  },
+  "01017": {
+   "acs": {
+    "b25077": {
+     "est": 135800.0,
+     "se": 10320.9726443769
+    },
+    "b25103": {
+     "est": 523.0,
+     "se": 25.53191489361702
+    },
+    "b25107": {
+     "est": 331400.0,
+     "se": 39224.31610942249
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      19,
+      1995000
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2021": {
+     "sf": [
+      9,
+      1289000
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2022": {
+     "sf": [
+      25,
+      3633279
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2023": {
+     "sf": [
+      29,
+      4232302
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2024": {
+     "sf": [
+      38,
+      6235548
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    }
+   },
+   "cog": {
+    "county_general_revenue": 10647000,
+    "county_general_spending": 3229000,
+    "county_intergovernmental_revenue": 2196000,
+    "county_property_tax": 4789000,
+    "county_variable_spending": 2163000,
+    "municipality_debt_issued": 11568000,
+    "municipality_debt_retired": 10222000,
+    "municipality_general_revenue": 36314000,
+    "municipality_general_spending": 22530000,
+    "municipality_intergovernmental_revenue": 5510000,
+    "municipality_property_tax": 574000,
+    "municipality_variable_spending": 9470000,
+    "population": 32865,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_retired": 1064000,
+    "school_district_general_revenue": 62125000,
+    "school_district_general_spending": 58780000,
+    "school_district_intergovernmental_revenue": 51989000,
+    "school_district_property_tax": 6166000
+   },
+   "jobs": 7897,
+   "school": {
+    "current_spending": 53099000,
+    "federal_revenue": 15524000,
+    "local_revenue": 14790000,
+    "pupils": 4121,
+    "revenue": 65806000,
+    "state_revenue": 35492000
+   }
+  },
+  "01019": {
+   "acs": {
+    "b25077": {
+     "est": 179700.0,
+     "se": 9400.607902735563
+    },
+    "b25103": {
+     "est": 688.0,
+     "se": 33.43465045592705
+    },
+    "b25107": {
+     "est": 232100.0,
+     "se": 29352.58358662614
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      29,
+      4735834
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2021": {
+     "sf": [
+      24,
+      3633000
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2022": {
+     "sf": [
+      55,
+      5584600
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2023": {
+     "sf": [
+      11,
+      2215200
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2024": {
+     "sf": [
+      39,
+      4954300
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_retired": 753000,
+    "county_general_revenue": 33701000,
+    "county_general_spending": 30883000,
+    "county_intergovernmental_revenue": 5856000,
+    "county_property_tax": 3885000,
+    "county_variable_spending": 27334000,
+    "municipality_debt_retired": 195000,
+    "municipality_general_revenue": 7553000,
+    "municipality_general_spending": 6340000,
+    "municipality_intergovernmental_revenue": 153000,
+    "municipality_property_tax": 572000,
+    "municipality_variable_spending": 3872000,
+    "population": 26294,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_issued": 10221000,
+    "school_district_debt_retired": 1555000,
+    "school_district_general_revenue": 53952000,
+    "school_district_general_spending": 53496000,
+    "school_district_intergovernmental_revenue": 43363000,
+    "school_district_property_tax": 6857000
+   },
+   "jobs": 4338,
+   "school": {
+    "current_spending": 51213000,
+    "federal_revenue": 9695000,
+    "local_revenue": 16687000,
+    "pupils": 3886,
+    "revenue": 64369000,
+    "state_revenue": 37987000
+   }
+  },
+  "01021": {
+   "acs": {
+    "b25077": {
+     "est": 161300.0,
+     "se": 6118.541033434651
+    },
+    "b25103": {
+     "est": 537.0,
+     "se": 28.57142857142857
+    },
+    "b25107": {
+     "est": 265400.0,
+     "se": 51795.744680851065
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      41,
+      6011287
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2021": {
+     "sf": [
+      156,
+      24618805
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2022": {
+     "sf": [
+      163,
+      34041170
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2023": {
+     "sf": [
+      24,
+      6624346
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2024": {
+     "sf": [
+      25,
+      5472412
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_issued": 339000,
+    "county_debt_retired": 548000,
+    "county_general_revenue": 28523000,
+    "county_general_spending": 26289000,
+    "county_intergovernmental_revenue": 11807000,
+    "county_property_tax": 8303000,
+    "county_variable_spending": 18554000,
+    "municipality_debt_issued": 147000,
+    "municipality_debt_retired": 1510000,
+    "municipality_general_revenue": 25789000,
+    "municipality_general_spending": 21379000,
+    "municipality_intergovernmental_revenue": 212000,
+    "municipality_property_tax": 1371000,
+    "municipality_variable_spending": 8393000,
+    "population": 44397,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_retired": 1797000,
+    "school_district_general_revenue": 96304000,
+    "school_district_general_spending": 89646000,
+    "school_district_intergovernmental_revenue": 85515000,
+    "school_district_property_tax": 5568000
+   },
+   "jobs": 7784,
+   "school": {
+    "current_spending": 82110000,
+    "federal_revenue": 17509000,
+    "local_revenue": 18696000,
+    "pupils": 7858,
+    "revenue": 102619000,
+    "state_revenue": 66414000
+   }
+  },
+  "01023": {
+   "acs": {
+    "b25077": {
+     "est": 123400.0,
+     "se": 11623.100303951367
+    },
+    "b25103": {
+     "est": 207.0,
+     "se": 26.747720364741642
+    },
+    "b25107": null
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      1,
+      209076
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2021": {
+     "sf": [
+      0,
+      0
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2022": {
+     "sf": [
+      0,
+      0
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2023": {
+     "sf": [
+      0,
+      0
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2024": {
+     "sf": [
+      0,
+      0
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_retired": 611000,
+    "county_general_revenue": 8475000,
+    "county_general_spending": 9996000,
+    "county_intergovernmental_revenue": 3043000,
+    "county_property_tax": 2342000,
+    "county_variable_spending": 6949000,
+    "municipality_debt_issued": 476000,
+    "municipality_debt_retired": 251000,
+    "municipality_general_revenue": 6152000,
+    "municipality_general_spending": 8234000,
+    "municipality_intergovernmental_revenue": 1124000,
+    "municipality_property_tax": 92000,
+    "municipality_variable_spending": 2009000,
+    "population": 12418,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_retired": 1409000,
+    "school_district_general_revenue": 20102000,
+    "school_district_general_spending": 18744000,
+    "school_district_intergovernmental_revenue": 14160000,
+    "school_district_property_tax": 5058000
+   },
+   "jobs": 2683,
+   "school": {
+    "current_spending": 18552000,
+    "federal_revenue": 5994000,
+    "local_revenue": 7896000,
+    "pupils": 1097,
+    "revenue": 21769000,
+    "state_revenue": 7879000
+   }
+  },
+  "01025": {
+   "acs": {
+    "b25077": {
+     "est": 121700.0,
+     "se": 5308.206686930092
+    },
+    "b25103": {
+     "est": 396.0,
+     "se": 21.88449848024316
+    },
+    "b25107": {
+     "est": 295500.0,
+     "se": 31000.607902735563
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      10,
+      430000
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2021": {
+     "sf": [
+      1,
+      132820
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2022": {
+     "sf": [
+      2,
+      570229
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2023": {
+     "sf": [
+      7,
+      2002180
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2024": {
+     "sf": [
+      10,
+      2166000
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_retired": 314000,
+    "county_general_revenue": 16605000,
+    "county_general_spending": 13887000,
+    "county_intergovernmental_revenue": 4663000,
+    "county_property_tax": 3704000,
+    "county_variable_spending": 6134000,
+    "municipality_debt_issued": 6571000,
+    "municipality_debt_retired": 10816000,
+    "municipality_general_revenue": 50202000,
+    "municipality_general_spending": 50708000,
+    "municipality_intergovernmental_revenue": 6663000,
+    "municipality_property_tax": 770000,
+    "municipality_variable_spending": 12874000,
+    "population": 23291,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_issued": 1970000,
+    "school_district_debt_retired": 1593000,
+    "school_district_general_revenue": 56896000,
+    "school_district_general_spending": 57178000,
+    "school_district_intergovernmental_revenue": 46722000,
+    "school_district_property_tax": 5948000
+   },
+   "jobs": 6615,
+   "school": {
+    "current_spending": 46143000,
+    "federal_revenue": 13727000,
+    "local_revenue": 12342000,
+    "pupils": 3227,
+    "revenue": 55455000,
+    "state_revenue": 29386000
+   }
+  },
+  "01027": {
+   "acs": {
+    "b25077": {
+     "est": 156700.0,
+     "se": 10809.726443768997
+    },
+    "b25103": {
+     "est": 331.0,
+     "se": 25.53191489361702
+    },
+    "b25107": {
+     "est": 304900.0,
+     "se": 177378.72340425532
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      3,
+      375000
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2021": {
+     "sf": [
+      5,
+      832000
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2022": {
+     "sf": [
+      19,
+      2342433
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2023": {
+     "sf": [
+      6,
+      722867
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2024": {
+     "sf": [
+      9,
+      1015364
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_retired": 284000,
+    "county_general_revenue": 7799000,
+    "county_general_spending": 6999000,
+    "county_intergovernmental_revenue": 3738000,
+    "county_property_tax": 2019000,
+    "county_variable_spending": 3884000,
+    "municipality_debt_retired": 133000,
+    "municipality_general_revenue": 5669000,
+    "municipality_general_spending": 4408000,
+    "municipality_intergovernmental_revenue": 977000,
+    "municipality_property_tax": 283000,
+    "municipality_variable_spending": 2539000,
+    "population": 13112,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_retired": 672000,
+    "school_district_general_revenue": 23509000,
+    "school_district_general_spending": 21384000,
+    "school_district_intergovernmental_revenue": 20742000,
+    "school_district_property_tax": 1536000
+   },
+   "jobs": 3666,
+   "school": {
+    "current_spending": 21054000,
+    "federal_revenue": 5786000,
+    "local_revenue": 3933000,
+    "pupils": 1784,
+    "revenue": 28252000,
+    "state_revenue": 18533000
+   }
+  },
+  "01029": {
+   "acs": {
+    "b25077": {
+     "est": 165600.0,
+     "se": 8160.48632218845
+    },
+    "b25103": {
+     "est": 486.0,
+     "se": 48.02431610942249
+    },
+    "b25107": {
+     "est": 311700.0,
+     "se": 78703.34346504559
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      1,
+      170000
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2021": {
+     "sf": [
+      1,
+      170000
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2022": {
+     "sf": [
+      1,
+      170000
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2023": {
+     "sf": [
+      6,
+      1718600
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2024": {
+     "sf": [
+      5,
+      1260700
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_retired": 190000,
+    "county_general_revenue": 13087000,
+    "county_general_spending": 11587000,
+    "county_intergovernmental_revenue": 7473000,
+    "county_property_tax": 1816000,
+    "county_variable_spending": 6060000,
+    "municipality_debt_retired": 470000,
+    "municipality_general_revenue": 4392000,
+    "municipality_general_spending": 3610000,
+    "municipality_intergovernmental_revenue": 388000,
+    "municipality_property_tax": 576000,
+    "municipality_variable_spending": 2268000,
+    "population": 14967,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_retired": 837000,
+    "school_district_general_revenue": 33398000,
+    "school_district_general_spending": 31654000,
+    "school_district_intergovernmental_revenue": 28732000,
+    "school_district_property_tax": 2592000
+   },
+   "jobs": 2022,
+   "school": {
+    "current_spending": 31886000,
+    "federal_revenue": 5948000,
+    "local_revenue": 6564000,
+    "pupils": 2507,
+    "revenue": 35101000,
+    "state_revenue": 22589000
+   }
+  },
+  "01031": {
+   "acs": {
+    "b25077": {
+     "est": 188600.0,
+     "se": 4453.495440729484
+    },
+    "b25103": {
+     "est": 677.0,
+     "se": 20.06079027355623
+    },
+    "b25107": {
+     "est": 412100.0,
+     "se": 34929.48328267477
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      167,
+      31351648
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      102,
+      5917600
+     ]
+    },
+    "2021": {
+     "sf": [
+      177,
+      43811701
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2022": {
+     "sf": [
+      164,
+      42913900
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2023": {
+     "sf": [
+      131,
+      27310730
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2024": {
+     "sf": [
+      133,
+      31742220
+     ],
+     "u2": [
+      2,
+      220000
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      11,
+      1780000
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_issued": 1728000,
+    "county_debt_retired": 5691000,
+    "county_general_revenue": 29366000,
+    "county_general_spending": 37109000,
+    "county_intergovernmental_revenue": 2673000,
+    "county_property_tax": 9235000,
+    "county_variable_spending": 13083000,
+    "municipality_debt_issued": 100795000,
+    "municipality_debt_retired": 46547000,
+    "municipality_general_revenue": 65600000,
+    "municipality_general_spending": 48684000,
+    "municipality_intergovernmental_revenue": 6882000,
+    "municipality_property_tax": 2772000,
+    "municipality_variable_spending": 16822000,
+    "population": 53230,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_issued": 2097000,
+    "school_district_debt_retired": 1176000,
+    "school_district_general_revenue": 131042000,
+    "school_district_general_spending": 123786000,
+    "school_district_intergovernmental_revenue": 113536000,
+    "school_district_property_tax": 9098000
+   },
+   "jobs": 15245,
+   "school": {
+    "current_spending": 120284000,
+    "federal_revenue": 23141000,
+    "local_revenue": 35427000,
+    "pupils": 10182,
+    "revenue": 144875000,
+    "state_revenue": 86307000
+   }
+  },
+  "01033": {
+   "acs": {
+    "b25077": {
+     "est": 171000.0,
+     "se": 3842.553191489362
+    },
+    "b25103": {
+     "est": 678.0,
+     "se": 23.10030395136778
+    },
+    "b25107": {
+     "est": 339500.0,
+     "se": 87019.45288753799
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      197,
+      23947558
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2021": {
+     "sf": [
+      221,
+      26947948
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2022": {
+     "sf": [
+      98,
+      12772950
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2023": {
+     "sf": [
+      84,
+      11937896
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2024": {
+     "sf": [
+      94,
+      12538300
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_retired": 517000,
+    "county_general_revenue": 27359000,
+    "county_general_spending": 26559000,
+    "county_intergovernmental_revenue": 9250000,
+    "county_property_tax": 7172000,
+    "county_variable_spending": 14407000,
+    "municipality_debt_retired": 4107000,
+    "municipality_general_revenue": 168022000,
+    "municipality_general_spending": 108247000,
+    "municipality_intergovernmental_revenue": 13434000,
+    "municipality_property_tax": 8621000,
+    "municipality_variable_spending": 23433000,
+    "population": 55411,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_retired": 1777000,
+    "school_district_general_revenue": 117050000,
+    "school_district_general_spending": 114885000,
+    "school_district_intergovernmental_revenue": 92312000,
+    "school_district_property_tax": 14854000
+   },
+   "jobs": 23237,
+   "school": {
+    "current_spending": 110573000,
+    "federal_revenue": 18672000,
+    "local_revenue": 42549000,
+    "pupils": 8073,
+    "revenue": 126904000,
+    "state_revenue": 65683000
+   }
+  },
+  "01035": {
+   "acs": {
+    "b25077": {
+     "est": 105300.0,
+     "se": 6669.908814589666
+    },
+    "b25103": {
+     "est": 331.0,
+     "se": 24.3161094224924
+    },
+    "b25107": null
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      11,
+      154000
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2021": {
+     "sf": [
+      0,
+      0
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2022": {
+     "sf": [
+      0,
+      0
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2023": {
+     "sf": [
+      1,
+      149500
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2024": {
+     "sf": [
+      1,
+      149500
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    }
+   },
+   "cog": {
+    "county_general_revenue": 7605000,
+    "county_general_spending": 6070000,
+    "county_property_tax": 2220000,
+    "county_variable_spending": 3887000,
+    "municipality_debt_retired": 661000,
+    "municipality_general_revenue": 13884000,
+    "municipality_general_spending": 10625000,
+    "municipality_intergovernmental_revenue": 192000,
+    "municipality_property_tax": 571000,
+    "municipality_variable_spending": 2125000,
+    "population": 11851,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_general_revenue": 26177000,
+    "school_district_general_spending": 23060000,
+    "school_district_intergovernmental_revenue": 23677000,
+    "school_district_property_tax": 1632000
+   },
+   "jobs": 2412,
+   "school": {
+    "current_spending": 25380000,
+    "federal_revenue": 7181000,
+    "local_revenue": 5228000,
+    "pupils": 1487,
+    "revenue": 28195000,
+    "state_revenue": 15786000
+   }
+  },
+  "01037": {
+   "acs": {
+    "b25077": {
+     "est": 115500.0,
+     "se": 9161.094224924012
+    },
+    "b25103": {
+     "est": 315.0,
+     "se": 21.27659574468085
+    },
+    "b25107": {
+     "est": 83300.0,
+     "se": 41974.46808510638
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      0,
+      0
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2021": {
+     "sf": [
+      0,
+      0
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2022": {
+     "sf": [
+      0,
+      0
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2023": {
+     "sf": [
+      0,
+      0
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2024": {
+     "sf": [
+      0,
+      0
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_retired": 242000,
+    "county_general_revenue": 6030000,
+    "county_general_spending": 6573000,
+    "county_intergovernmental_revenue": 2934000,
+    "county_property_tax": 1841000,
+    "county_variable_spending": 4560000,
+    "municipality_general_revenue": 531000,
+    "municipality_general_spending": 48000,
+    "municipality_property_tax": 49000,
+    "municipality_variable_spending": 18000,
+    "population": 10650,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_retired": 459000,
+    "school_district_general_revenue": 16221000,
+    "school_district_general_spending": 15154000,
+    "school_district_intergovernmental_revenue": 11670000,
+    "school_district_property_tax": 2073000
+   },
+   "jobs": 1341,
+   "school": {
+    "current_spending": 12282000,
+    "federal_revenue": 2953000,
+    "local_revenue": 3790000,
+    "pupils": 805,
+    "revenue": 15256000,
+    "state_revenue": 8513000
+   }
+  },
+  "01039": {
+   "acs": {
+    "b25077": {
+     "est": 152100.0,
+     "se": 5497.26443768997
+    },
+    "b25103": {
+     "est": 397.0,
+     "se": 16.41337386018237
+    },
+    "b25107": {
+     "est": 171700.0,
+     "se": 46338.6018237082
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      7,
+      1088000
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2021": {
+     "sf": [
+      5,
+      1319000
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2022": {
+     "sf": [
+      15,
+      3456275
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2023": {
+     "sf": [
+      10,
+      2524268
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2024": {
+     "sf": [
+      14,
+      3305055
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_retired": 1751000,
+    "county_general_revenue": 24297000,
+    "county_general_spending": 28635000,
+    "county_intergovernmental_revenue": 8731000,
+    "county_property_tax": 6711000,
+    "county_variable_spending": 19910000,
+    "municipality_debt_issued": 1176000,
+    "municipality_debt_retired": 3600000,
+    "municipality_general_revenue": 81288000,
+    "municipality_general_spending": 77264000,
+    "municipality_intergovernmental_revenue": 2913000,
+    "municipality_property_tax": 2989000,
+    "municipality_variable_spending": 16151000,
+    "population": 36930,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_retired": 1390000,
+    "school_district_general_revenue": 89911000,
+    "school_district_general_spending": 83148000,
+    "school_district_intergovernmental_revenue": 78919000,
+    "school_district_property_tax": 4254000
+   },
+   "jobs": 9841,
+   "school": {
+    "current_spending": 173157000,
+    "federal_revenue": 39176000,
+    "local_revenue": 53069000,
+    "pupils": 14290,
+    "revenue": 216325000,
+    "state_revenue": 124080000
+   }
+  },
+  "01041": {
+   "acs": {
+    "b25077": {
+     "est": 114000.0,
+     "se": 9530.091185410334
+    },
+    "b25103": {
+     "est": 369.0,
+     "se": 26.13981762917933
+    },
+    "b25107": {
+     "est": 149300.0,
+     "se": 53512.462006079026
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      5,
+      905000
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2021": {
+     "sf": [
+      0,
+      0
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2022": {
+     "sf": [
+      1,
+      500000
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2023": {
+     "sf": [
+      2,
+      289000
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2024": {
+     "sf": [
+      2,
+      470000
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_retired": 1413000,
+    "county_general_revenue": 11913000,
+    "county_general_spending": 8631000,
+    "county_intergovernmental_revenue": 4637000,
+    "county_property_tax": 2855000,
+    "county_variable_spending": 6600000,
+    "municipality_general_revenue": 12186000,
+    "municipality_general_spending": 5578000,
+    "municipality_intergovernmental_revenue": 128000,
+    "municipality_property_tax": 29000,
+    "municipality_variable_spending": 1073000,
+    "population": 13681,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_retired": 370000,
+    "school_district_general_revenue": 30423000,
+    "school_district_general_spending": 27865000,
+    "school_district_intergovernmental_revenue": 26640000,
+    "school_district_property_tax": 1957000
+   },
+   "jobs": 2862,
+   "school": {
+    "current_spending": 28346000,
+    "federal_revenue": 7096000,
+    "local_revenue": 6562000,
+    "pupils": 2240,
+    "revenue": 34502000,
+    "state_revenue": 20844000
+   }
+  },
+  "01043": {
+   "acs": {
+    "b25077": {
+     "est": 199100.0,
+     "se": 5913.069908814589
+    },
+    "b25103": {
+     "est": 516.0,
+     "se": 19.45288753799392
+    },
+    "b25107": {
+     "est": 297400.0,
+     "se": 43271.73252279635
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      143,
+      26319547
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      3,
+      148000
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2021": {
+     "sf": [
+      191,
+      38135608
+     ],
+     "u2": [
+      20,
+      1385000
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2022": {
+     "sf": [
+      286,
+      54167903
+     ],
+     "u2": [
+      24,
+      1670000
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2023": {
+     "sf": [
+      172,
+      37815862
+     ],
+     "u2": [
+      16,
+      1367000
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      16,
+      4100000
+     ]
+    },
+    "2024": {
+     "sf": [
+      165,
+      36210755
+     ],
+     "u2": [
+      12,
+      1224000
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_issued": 390000,
+    "county_debt_retired": 3091000,
+    "county_general_revenue": 80004000,
+    "county_general_spending": 75074000,
+    "county_intergovernmental_revenue": 15171000,
+    "county_property_tax": 11484000,
+    "county_variable_spending": 42793000,
+    "municipality_debt_retired": 59139000,
+    "municipality_general_revenue": 132437000,
+    "municipality_general_spending": 119267000,
+    "municipality_intergovernmental_revenue": 10917000,
+    "municipality_property_tax": 6130000,
+    "municipality_variable_spending": 32324000,
+    "population": 84515,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_issued": 58712000,
+    "school_district_debt_retired": 3758000,
+    "school_district_general_revenue": 186710000,
+    "school_district_general_spending": 185714000,
+    "school_district_intergovernmental_revenue": 159106000,
+    "school_district_property_tax": 14675000
+   },
+   "jobs": 27591,
+   "school": {
+    "current_spending": 157750000,
+    "federal_revenue": 25370000,
+    "local_revenue": 69589000,
+    "pupils": 13072,
+    "revenue": 206093000,
+    "state_revenue": 111134000
+   }
+  },
+  "01045": {
+   "acs": {
+    "b25077": {
+     "est": 143500.0,
+     "se": 6925.835866261398
+    },
+    "b25103": {
+     "est": 457.0,
+     "se": 20.06079027355623
+    },
+    "b25107": {
+     "est": 166100.0,
+     "se": 44885.71428571428
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      39,
+      5728602
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2021": {
+     "sf": [
+      40,
+      6652448
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2022": {
+     "sf": [
+      30,
+      4250776
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2023": {
+     "sf": [
+      45,
+      6564365
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      4,
+      137000
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2024": {
+     "sf": [
+      39,
+      5327745
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_retired": 258000,
+    "county_general_revenue": 15680000,
+    "county_general_spending": 15514000,
+    "county_intergovernmental_revenue": 6228000,
+    "county_property_tax": 5421000,
+    "county_transfer_tax": 126000,
+    "county_variable_spending": 10222000,
+    "municipality_debt_issued": 1319000,
+    "municipality_debt_retired": 2626000,
+    "municipality_general_revenue": 39143000,
+    "municipality_general_spending": 35642000,
+    "municipality_intergovernmental_revenue": 2766000,
+    "municipality_property_tax": 1406000,
+    "municipality_variable_spending": 13258000,
+    "population": 48959,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_retired": 1115000,
+    "school_district_general_revenue": 94310000,
+    "school_district_general_spending": 88070000,
+    "school_district_intergovernmental_revenue": 83581000,
+    "school_district_property_tax": 5675000
+   },
+   "jobs": 8328,
+   "school": {
+    "current_spending": 82000000,
+    "federal_revenue": 17896000,
+    "local_revenue": 21335000,
+    "pupils": 6478,
+    "revenue": 96804000,
+    "state_revenue": 57573000
+   }
+  },
+  "01047": {
+   "acs": {
+    "b25077": {
+     "est": 94600.0,
+     "se": 3271.7325227963524
+    },
+    "b25103": {
+     "est": 392.0,
+     "se": 24.3161094224924
+    },
+    "b25107": {
+     "est": 98600.0,
+     "se": 36148.328267477205
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      20,
+      2868371
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2021": {
+     "sf": [
+      21,
+      3006010
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2022": {
+     "sf": [
+      21,
+      3232958
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2023": {
+     "sf": [
+      8,
+      998940
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2024": {
+     "sf": [
+      6,
+      587120
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    }
+   },
+   "cog": {
+    "county_general_revenue": 26742000,
+    "county_general_spending": 44100000,
+    "county_intergovernmental_revenue": 12421000,
+    "county_property_tax": 1212000,
+    "county_variable_spending": 15191000,
+    "municipality_debt_retired": 1835000,
+    "municipality_general_revenue": 22704000,
+    "municipality_general_spending": 19565000,
+    "municipality_intergovernmental_revenue": 1503000,
+    "municipality_property_tax": 2191000,
+    "municipality_variable_spending": 10906000,
+    "population": 36098,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_retired": 784000,
+    "school_district_general_revenue": 40350000,
+    "school_district_general_spending": 37650000,
+    "school_district_intergovernmental_revenue": 35214000,
+    "school_district_property_tax": 3742000
+   },
+   "jobs": 9170,
+   "school": {
+    "current_spending": 81163000,
+    "federal_revenue": 39762000,
+    "local_revenue": 15782000,
+    "pupils": 5075,
+    "revenue": 103303000,
+    "state_revenue": 47759000
+   }
+  },
+  "01049": {
+   "acs": {
+    "b25077": {
+     "est": 152700.0,
+     "se": 3579.9392097264436
+    },
+    "b25103": {
+     "est": 496.0,
+     "se": 13.373860182370821
+    },
+    "b25107": {
+     "est": 213900.0,
+     "se": 31336.77811550152
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      78,
+      7359868
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2021": {
+     "sf": [
+      71,
+      8558400
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2022": {
+     "sf": [
+      60,
+      8716898
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2023": {
+     "sf": [
+      57,
+      11364472
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      3,
+      376625
+     ],
+     "u5": [
+      55,
+      4000000
+     ]
+    },
+    "2024": {
+     "sf": [
+      39,
+      7212479
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_issued": 12715000,
+    "county_debt_retired": 8675000,
+    "county_general_revenue": 30574000,
+    "county_general_spending": 28625000,
+    "county_intergovernmental_revenue": 18747000,
+    "county_property_tax": 5080000,
+    "county_variable_spending": 18561000,
+    "municipality_debt_issued": 7798000,
+    "municipality_debt_retired": 4435000,
+    "municipality_general_revenue": 59308000,
+    "municipality_general_spending": 42478000,
+    "municipality_intergovernmental_revenue": 3356000,
+    "municipality_property_tax": 6107000,
+    "municipality_variable_spending": 19633000,
+    "population": 71658,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_retired": 1436000,
+    "school_district_general_revenue": 155004000,
+    "school_district_general_spending": 154908000,
+    "school_district_intergovernmental_revenue": 134032000,
+    "school_district_property_tax": 10590000
+   },
+   "jobs": 20004,
+   "school": {
+    "current_spending": 149025000,
+    "federal_revenue": 40322000,
+    "local_revenue": 36859000,
+    "pupils": 12232,
+    "revenue": 186632000,
+    "state_revenue": 109451000
+   }
+  },
+  "01051": {
+   "acs": {
+    "b25077": {
+     "est": 223900.0,
+     "se": 4350.759878419452
+    },
+    "b25103": {
+     "est": 610.0,
+     "se": 21.88449848024316
+    },
+    "b25107": {
+     "est": 299600.0,
+     "se": 26986.62613981763
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      153,
+      25415926
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2021": {
+     "sf": [
+      136,
+      26017417
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2022": {
+     "sf": [
+      87,
+      18883521
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2023": {
+     "sf": [
+      93,
+      22434377
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2024": {
+     "sf": [
+      107,
+      26067643
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_retired": 2048000,
+    "county_general_revenue": 39544000,
+    "county_general_spending": 30639000,
+    "county_intergovernmental_revenue": 13642000,
+    "county_property_tax": 9436000,
+    "county_variable_spending": 19383000,
+    "municipality_debt_retired": 605000,
+    "municipality_general_revenue": 31637000,
+    "municipality_general_spending": 14583000,
+    "municipality_intergovernmental_revenue": 2384000,
+    "municipality_property_tax": 581000,
+    "municipality_variable_spending": 9994000,
+    "population": 82158,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_retired": 1723000,
+    "school_district_general_revenue": 162787000,
+    "school_district_general_spending": 189407000,
+    "school_district_intergovernmental_revenue": 138835000,
+    "school_district_property_tax": 12208000
+   },
+   "jobs": 15513,
+   "school": {
+    "current_spending": 151254000,
+    "federal_revenue": 25442000,
+    "local_revenue": 46535000,
+    "pupils": 13507,
+    "revenue": 176184000,
+    "state_revenue": 104207000
+   }
+  },
+  "01053": {
+   "acs": {
+    "b25077": {
+     "est": 136500.0,
+     "se": 6399.392097264437
+    },
+    "b25103": {
+     "est": 530.0,
+     "se": 31.61094224924012
+    },
+    "b25107": null
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      9,
+      1426046
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2021": {
+     "sf": [
+      10,
+      1445752
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2022": {
+     "sf": [
+      22,
+      3461630
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2023": {
+     "sf": [
+      21,
+      3405999
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2024": {
+     "sf": [
+      30,
+      4911173
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      5,
+      950000
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_retired": 365000,
+    "county_general_revenue": 19510000,
+    "county_general_spending": 18606000,
+    "county_intergovernmental_revenue": 3106000,
+    "county_property_tax": 5746000,
+    "county_variable_spending": 10594000,
+    "municipality_debt_issued": 6228000,
+    "municipality_debt_retired": 6992000,
+    "municipality_general_revenue": 62127000,
+    "municipality_general_spending": 60883000,
+    "municipality_intergovernmental_revenue": 4587000,
+    "municipality_property_tax": 2751000,
+    "municipality_variable_spending": 13920000,
+    "population": 36281,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_issued": 1000000,
+    "school_district_debt_retired": 2716000,
+    "school_district_general_revenue": 87753000,
+    "school_district_general_spending": 77016000,
+    "school_district_intergovernmental_revenue": 66061000,
+    "school_district_property_tax": 9253000
+   },
+   "jobs": 9975,
+   "school": {
+    "current_spending": 77072000,
+    "federal_revenue": 16343000,
+    "local_revenue": 21872000,
+    "pupils": 5432,
+    "revenue": 83275000,
+    "state_revenue": 45060000
+   }
+  },
+  "01055": {
+   "acs": {
+    "b25077": {
+     "est": 167100.0,
+     "se": 3001.823708206687
+    },
+    "b25103": {
+     "est": 645.0,
+     "se": 18.84498480243161
+    },
+    "b25107": {
+     "est": 357000.0,
+     "se": 30917.933130699086
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      113,
+      13932769
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2021": {
+     "sf": [
+      138,
+      21535810
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      4,
+      358052
+     ],
+     "u5": [
+      46,
+      6879180
+     ]
+    },
+    "2022": {
+     "sf": [
+      157,
+      29476156
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2023": {
+     "sf": [
+      106,
+      18863408
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2024": {
+     "sf": [
+      117,
+      23103658
+     ],
+     "u2": [
+      2,
+      266240
+     ],
+     "u34": [
+      14,
+      15522894
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_retired": 2137000,
+    "county_general_revenue": 54175000,
+    "county_general_spending": 49548000,
+    "county_intergovernmental_revenue": 22354000,
+    "county_property_tax": 12375000,
+    "county_variable_spending": 31744000,
+    "municipality_debt_issued": 843000,
+    "municipality_debt_retired": 6833000,
+    "municipality_general_revenue": 117288000,
+    "municipality_general_spending": 103362000,
+    "municipality_intergovernmental_revenue": 6904000,
+    "municipality_property_tax": 5338000,
+    "municipality_variable_spending": 44601000,
+    "population": 102371,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_retired": 6186000,
+    "school_district_general_revenue": 203447000,
+    "school_district_general_spending": 198022000,
+    "school_district_intergovernmental_revenue": 175576000,
+    "school_district_property_tax": 18019000
+   },
+   "jobs": 28155,
+   "school": {
+    "current_spending": 182327000,
+    "federal_revenue": 43541000,
+    "local_revenue": 40727000,
+    "pupils": 15179,
+    "revenue": 208313000,
+    "state_revenue": 124045000
+   }
+  },
+  "01057": {
+   "acs": {
+    "b25077": {
+     "est": 125900.0,
+     "se": 9012.158054711246
+    },
+    "b25103": {
+     "est": 355.0,
+     "se": 17.02127659574468
+    },
+    "b25107": {
+     "est": 120300.0,
+     "se": 16463.82978723404
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      0,
+      0
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2021": {
+     "sf": [
+      0,
+      0
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2022": {
+     "sf": [
+      0,
+      0
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2023": {
+     "sf": [
+      0,
+      0
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2024": {
+     "sf": [
+      0,
+      0
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    }
+   },
+   "cog": {
+    "county_general_revenue": 26000,
+    "county_general_spending": 170000,
+    "county_variable_spending": 143000,
+    "municipality_debt_retired": 866000,
+    "municipality_general_revenue": 12190000,
+    "municipality_general_spending": 7634000,
+    "municipality_intergovernmental_revenue": 1000000,
+    "municipality_property_tax": 382000,
+    "municipality_variable_spending": 3160000,
+    "population": 16241,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_retired": 191000,
+    "school_district_general_revenue": 29656000,
+    "school_district_general_spending": 28481000,
+    "school_district_intergovernmental_revenue": 25945000,
+    "school_district_property_tax": 1826000
+   },
+   "jobs": 3269,
+   "school": {
+    "current_spending": 29035000,
+    "federal_revenue": 9404000,
+    "local_revenue": 6915000,
+    "pupils": 2163,
+    "revenue": 35443000,
+    "state_revenue": 19124000
+   }
+  },
+  "01059": {
+   "acs": {
+    "b25077": {
+     "est": 136000.0,
+     "se": 8768.996960486322
+    },
+    "b25103": {
+     "est": 433.0,
+     "se": 29.179331306990882
+    },
+    "b25107": null
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      16,
+      2083000
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      4,
+      125000
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2021": {
+     "sf": [
+      14,
+      1532000
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      4,
+      125000
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2022": {
+     "sf": [
+      14,
+      1832000
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2023": {
+     "sf": [
+      17,
+      3011167
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2024": {
+     "sf": [
+      13,
+      1829176
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_retired": 599000,
+    "county_general_revenue": 19826000,
+    "county_general_spending": 12378000,
+    "county_intergovernmental_revenue": 11259000,
+    "county_property_tax": 4511000,
+    "county_variable_spending": 7603000,
+    "municipality_debt_issued": 2560000,
+    "municipality_debt_retired": 5940000,
+    "municipality_general_revenue": 51800000,
+    "municipality_general_spending": 49027000,
+    "municipality_intergovernmental_revenue": 1909000,
+    "municipality_property_tax": 2433000,
+    "municipality_variable_spending": 10197000,
+    "population": 31507,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_retired": 2129000,
+    "school_district_general_revenue": 90037000,
+    "school_district_general_spending": 91141000,
+    "school_district_intergovernmental_revenue": 79079000,
+    "school_district_property_tax": 3141000
+   },
+   "jobs": 11039,
+   "school": {
+    "current_spending": 82046000,
+    "federal_revenue": 17760000,
+    "local_revenue": 20870000,
+    "pupils": 6251,
+    "revenue": 93379000,
+    "state_revenue": 54749000
+   }
+  },
+  "01061": {
+   "acs": {
+    "b25077": {
+     "est": 130700.0,
+     "se": 7331.914893617021
+    },
+    "b25103": {
+     "est": 447.0,
+     "se": 26.13981762917933
+    },
+    "b25107": {
+     "est": 191200.0,
+     "se": 34689.36170212766
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      22,
+      3642543
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2021": {
+     "sf": [
+      21,
+      3294160
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2022": {
+     "sf": [
+      35,
+      4744120
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2023": {
+     "sf": [
+      22,
+      3404918
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      4,
+      190000
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2024": {
+     "sf": [
+      22,
+      3411984
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      4,
+      350000
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    }
+   },
+   "cog": {
+    "county_general_revenue": 9465000,
+    "county_general_spending": 11856000,
+    "county_intergovernmental_revenue": 1537000,
+    "county_property_tax": 6848000,
+    "county_variable_spending": 8324000,
+    "municipality_debt_retired": 431000,
+    "municipality_general_revenue": 16042000,
+    "municipality_general_spending": 16352000,
+    "municipality_intergovernmental_revenue": 942000,
+    "municipality_property_tax": 669000,
+    "municipality_variable_spending": 4010000,
+    "population": 26411,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_retired": 793000,
+    "school_district_general_revenue": 57589000,
+    "school_district_general_spending": 54934000,
+    "school_district_intergovernmental_revenue": 50903000,
+    "school_district_property_tax": 2326000
+   },
+   "jobs": 4098,
+   "school": {
+    "current_spending": 50714000,
+    "federal_revenue": 15482000,
+    "local_revenue": 11135000,
+    "pupils": 4036,
+    "revenue": 63976000,
+    "state_revenue": 37359000
+   }
+  },
+  "01063": {
+   "acs": {
+    "b25077": {
+     "est": 81200.0,
+     "se": 14110.030395136779
+    },
+    "b25103": {
+     "est": 444.0,
+     "se": 88.14589665653496
+    },
+    "b25107": {
+     "est": 23000.0,
+     "se": 9355.01519756839
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      8,
+      834665
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2021": {
+     "sf": [
+      9,
+      938998
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2022": {
+     "sf": [
+      2,
+      547408
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2023": {
+     "sf": [
+      10,
+      2550408
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2024": {
+     "sf": [
+      2,
+      720641
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    }
+   },
+   "cog": {
+    "county_general_revenue": 3137000,
+    "county_general_spending": 3186000,
+    "county_intergovernmental_revenue": 721000,
+    "county_property_tax": 86000,
+    "county_variable_spending": 1534000,
+    "municipality_debt_retired": 3000,
+    "municipality_general_revenue": 2264000,
+    "municipality_general_spending": 2644000,
+    "municipality_property_tax": 86000,
+    "municipality_variable_spending": 483000,
+    "population": 7990,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_retired": 330000,
+    "school_district_general_revenue": 19165000,
+    "school_district_general_spending": 16979000,
+    "school_district_intergovernmental_revenue": 14233000,
+    "school_district_property_tax": 3109000
+   },
+   "jobs": 1502,
+   "school": {
+    "current_spending": 17488000,
+    "federal_revenue": 6896000,
+    "local_revenue": 6226000,
+    "pupils": 913,
+    "revenue": 21710000,
+    "state_revenue": 8588000
+   }
+  },
+  "01065": {
+   "acs": {
+    "b25077": {
+     "est": 127600.0,
+     "se": 12434.04255319149
+    },
+    "b25103": {
+     "est": 406.0,
+     "se": 34.04255319148936
+    },
+    "b25107": {
+     "est": 271800.0,
+     "se": 85737.38601823708
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      31,
+      5137257
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2021": {
+     "sf": [
+      119,
+      12771900
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2022": {
+     "sf": [
+      112,
+      12449210
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2023": {
+     "sf": [
+      26,
+      3377000
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2024": {
+     "sf": [
+      11,
+      2040006
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_retired": 324000,
+    "county_general_revenue": 9858000,
+    "county_general_spending": 9249000,
+    "county_intergovernmental_revenue": 2252000,
+    "county_property_tax": 2176000,
+    "county_variable_spending": 5225000,
+    "municipality_general_revenue": 7049000,
+    "municipality_general_spending": 4668000,
+    "municipality_intergovernmental_revenue": 1295000,
+    "municipality_property_tax": 310000,
+    "municipality_variable_spending": 2302000,
+    "population": 14670,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_retired": 1198000,
+    "school_district_general_revenue": 31681000,
+    "school_district_general_spending": 29211000,
+    "school_district_intergovernmental_revenue": 28255000,
+    "school_district_property_tax": 1811000
+   },
+   "jobs": 1904,
+   "school": {
+    "current_spending": 30216000,
+    "federal_revenue": 8535000,
+    "local_revenue": 6920000,
+    "pupils": 2318,
+    "revenue": 35401000,
+    "state_revenue": 19946000
+   }
+  },
+  "01067": {
+   "acs": {
+    "b25077": {
+     "est": 161000.0,
+     "se": 7241.945288753799
+    },
+    "b25103": {
+     "est": 553.0,
+     "se": 37.68996960486322
+    },
+    "b25107": {
+     "est": 471800.0,
+     "se": 55641.9452887538
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      65,
+      11418471
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2021": {
+     "sf": [
+      40,
+      7967117
+     ],
+     "u2": [
+      2,
+      165000
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2022": {
+     "sf": [
+      26,
+      8208550
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2023": {
+     "sf": [
+      29,
+      8479001
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2024": {
+     "sf": [
+      70,
+      14009492
+     ],
+     "u2": [
+      2,
+      250000
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_retired": 56000,
+    "county_general_revenue": 9649000,
+    "county_general_spending": 8270000,
+    "county_property_tax": 2078000,
+    "county_variable_spending": 4728000,
+    "municipality_debt_retired": 1248000,
+    "municipality_general_revenue": 9056000,
+    "municipality_general_spending": 8821000,
+    "municipality_intergovernmental_revenue": 1295000,
+    "municipality_property_tax": 431000,
+    "municipality_variable_spending": 4006000,
+    "population": 17223,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_retired": 1450000,
+    "school_district_general_revenue": 33137000,
+    "school_district_general_spending": 31411000,
+    "school_district_intergovernmental_revenue": 28652000,
+    "school_district_property_tax": 2430000
+   },
+   "jobs": 4087,
+   "school": {
+    "current_spending": 31358000,
+    "federal_revenue": 6859000,
+    "local_revenue": 7144000,
+    "pupils": 2530,
+    "revenue": 35353000,
+    "state_revenue": 21350000
+   }
+  },
+  "01069": {
+   "acs": {
+    "b25077": {
+     "est": 183300.0,
+     "se": 2229.7872340425533
+    },
+    "b25103": {
+     "est": 562.0,
+     "se": 8.51063829787234
+    },
+    "b25107": {
+     "est": 307500.0,
+     "se": 21165.957446808512
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      401,
+      102337719
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2021": {
+     "sf": [
+      431,
+      118572449
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2022": {
+     "sf": [
+      423,
+      113026572
+     ],
+     "u2": [
+      10,
+      865513
+     ],
+     "u34": [
+      4,
+      478556
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2023": {
+     "sf": [
+      391,
+      110689274
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      12,
+      1716333
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2024": {
+     "sf": [
+      359,
+      107926824
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      8,
+      1156146
+     ],
+     "u5": [
+      96,
+      8160000
+     ]
+    }
+   },
+   "cog": {
+    "county_general_revenue": 61798000,
+    "county_general_spending": 51959000,
+    "county_intergovernmental_revenue": 22316000,
+    "county_property_tax": 17510000,
+    "county_variable_spending": 33192000,
+    "municipality_debt_issued": 5865000,
+    "municipality_debt_retired": 8917000,
+    "municipality_general_revenue": 261231000,
+    "municipality_general_spending": 209062000,
+    "municipality_intergovernmental_revenue": 15375000,
+    "municipality_property_tax": 4396000,
+    "municipality_variable_spending": 52924000,
+    "population": 106580,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_issued": 8160000,
+    "school_district_debt_retired": 5028000,
+    "school_district_general_revenue": 206873000,
+    "school_district_general_spending": 198661000,
+    "school_district_intergovernmental_revenue": 181016000,
+    "school_district_property_tax": 16786000
+   },
+   "jobs": 44694,
+   "school": {
+    "current_spending": 189739000,
+    "federal_revenue": 45445000,
+    "local_revenue": 52154000,
+    "pupils": 15137,
+    "revenue": 216090000,
+    "state_revenue": 118491000
+   }
+  },
+  "01071": {
+   "acs": {
+    "b25077": {
+     "est": 159500.0,
+     "se": 4280.243161094225
+    },
+    "b25103": {
+     "est": 480.0,
+     "se": 17.62917933130699
+    },
+    "b25107": {
+     "est": 169400.0,
+     "se": 75054.7112462006
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      46,
+      11539217
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2021": {
+     "sf": [
+      40,
+      13087576
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2022": {
+     "sf": [
+      47,
+      14292147
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2023": {
+     "sf": [
+      43,
+      13333741
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2024": {
+     "sf": [
+      53,
+      15600703
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_retired": 139000,
+    "county_general_revenue": 21080000,
+    "county_general_spending": 21166000,
+    "county_intergovernmental_revenue": 5725000,
+    "county_property_tax": 4269000,
+    "county_variable_spending": 14125000,
+    "municipality_debt_retired": 23490000,
+    "municipality_general_revenue": 83029000,
+    "municipality_general_spending": 74420000,
+    "municipality_intergovernmental_revenue": 1415000,
+    "municipality_property_tax": 3546000,
+    "municipality_variable_spending": 12092000,
+    "population": 51582,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_issued": 13003000,
+    "school_district_debt_retired": 3246000,
+    "school_district_general_revenue": 108234000,
+    "school_district_general_spending": 114077000,
+    "school_district_intergovernmental_revenue": 90422000,
+    "school_district_property_tax": 9164000
+   },
+   "jobs": 13444,
+   "school": {
+    "current_spending": 98790000,
+    "federal_revenue": 21977000,
+    "local_revenue": 34492000,
+    "pupils": 7616,
+    "revenue": 123116000,
+    "state_revenue": 66647000
+   }
+  },
+  "01073": {
+   "acs": {
+    "b25077": {
+     "est": 240000.0,
+     "se": 3026.747720364742
+    },
+    "b25103": {
+     "est": 1409.0,
+     "se": 21.27659574468085
+    },
+    "b25107": {
+     "est": 443100.0,
+     "se": 30390.273556231004
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      1537,
+      507245014
+     ],
+     "u2": [
+      24,
+      3213159
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      307,
+      31215007
+     ]
+    },
+    "2021": {
+     "sf": [
+      1572,
+      496731453
+     ],
+     "u2": [
+      2,
+      2600000
+     ],
+     "u34": [
+      3,
+      300000
+     ],
+     "u5": [
+      544,
+      43665559
+     ]
+    },
+    "2022": {
+     "sf": [
+      1517,
+      535063594
+     ],
+     "u2": [
+      62,
+      10949523
+     ],
+     "u34": [
+      46,
+      6912052
+     ],
+     "u5": [
+      992,
+      185049420
+     ]
+    },
+    "2023": {
+     "sf": [
+      1602,
+      557927840
+     ],
+     "u2": [
+      18,
+      10641497
+     ],
+     "u34": [
+      4,
+      646000
+     ],
+     "u5": [
+      324,
+      51303090
+     ]
+    },
+    "2024": {
+     "sf": [
+      1536,
+      541002565
+     ],
+     "u2": [
+      22,
+      11347922
+     ],
+     "u34": [
+      3,
+      450786
+     ],
+     "u5": [
+      556,
+      104774507
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_issued": 77685000,
+    "county_debt_retired": 4227000,
+    "county_general_revenue": 837822000,
+    "county_general_spending": 497385000,
+    "county_intergovernmental_revenue": 93517000,
+    "county_property_tax": 146371000,
+    "county_variable_spending": 209918000,
+    "municipality_debt_issued": 605647000,
+    "municipality_debt_retired": 563494000,
+    "municipality_general_revenue": 1694189000,
+    "municipality_general_spending": 1448232000,
+    "municipality_intergovernmental_revenue": 151882000,
+    "municipality_property_tax": 183702000,
+    "municipality_variable_spending": 582021000,
+    "population": 655342,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_retired": 24234000,
+    "school_district_general_revenue": 1488117000,
+    "school_district_general_spending": 1455295000,
+    "school_district_intergovernmental_revenue": 963062000,
+    "school_district_property_tax": 443166000
+   },
+   "jobs": 341042,
+   "school": {
+    "current_spending": 1418968000,
+    "federal_revenue": 261834000,
+    "local_revenue": 667332000,
+    "pupils": 100813,
+    "revenue": 1688192000,
+    "state_revenue": 759026000
+   }
+  },
+  "01075": {
+   "acs": {
+    "b25077": {
+     "est": 114000.0,
+     "se": 4468.085106382979
+    },
+    "b25103": {
+     "est": 274.0,
+     "se": 28.57142857142857
+    },
+    "b25107": null
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      0,
+      0
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2021": {
+     "sf": [
+      0,
+      0
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2022": {
+     "sf": [
+      0,
+      0
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2023": {
+     "sf": [
+      0,
+      0
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2024": {
+     "sf": [
+      0,
+      0
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_retired": 298000,
+    "county_general_revenue": 8238000,
+    "county_general_spending": 7617000,
+    "county_intergovernmental_revenue": 3933000,
+    "county_property_tax": 2403000,
+    "county_variable_spending": 3985000,
+    "municipality_debt_retired": 807000,
+    "municipality_general_revenue": 16458000,
+    "municipality_general_spending": 13628000,
+    "municipality_intergovernmental_revenue": 305000,
+    "municipality_property_tax": 1007000,
+    "municipality_variable_spending": 3548000,
+    "population": 13764,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_issued": 1090000,
+    "school_district_debt_retired": 532000,
+    "school_district_general_revenue": 28529000,
+    "school_district_general_spending": 27071000,
+    "school_district_intergovernmental_revenue": 24488000,
+    "school_district_property_tax": 1681000
+   },
+   "jobs": 3201,
+   "school": {
+    "current_spending": 26420000,
+    "federal_revenue": 4572000,
+    "local_revenue": 5950000,
+    "pupils": 2201,
+    "revenue": 31267000,
+    "state_revenue": 20745000
+   }
+  },
+  "01077": {
+   "acs": {
+    "b25077": {
+     "est": 200300.0,
+     "se": 5088.753799392097
+    },
+    "b25103": {
+     "est": 757.0,
+     "se": 23.70820668693009
+    },
+    "b25107": {
+     "est": 355400.0,
+     "se": 30405.47112462006
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      99,
+      12660583
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2021": {
+     "sf": [
+      110,
+      13298016
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      28,
+      2321428
+     ]
+    },
+    "2022": {
+     "sf": [
+      106,
+      12834606
+     ],
+     "u2": [
+      44,
+      1760000
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      26,
+      1898000
+     ]
+    },
+    "2023": {
+     "sf": [
+      87,
+      9395959
+     ],
+     "u2": [
+      10,
+      850000
+     ],
+     "u34": [
+      20,
+      7443244
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2024": {
+     "sf": [
+      95,
+      11108018
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      72,
+      17254001
+     ]
+    }
+   },
+   "cog": {
+    "county_general_revenue": 41922000,
+    "county_general_spending": 36744000,
+    "county_intergovernmental_revenue": 16691000,
+    "county_property_tax": 11892000,
+    "county_variable_spending": 21759000,
+    "municipality_debt_issued": 60659000,
+    "municipality_debt_retired": 9908000,
+    "municipality_general_revenue": 262225000,
+    "municipality_general_spending": 214274000,
+    "municipality_intergovernmental_revenue": 12475000,
+    "municipality_property_tax": 8030000,
+    "municipality_variable_spending": 34797000,
+    "population": 93368,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_issued": 23832000,
+    "school_district_debt_retired": 2662000,
+    "school_district_general_revenue": 177058000,
+    "school_district_general_spending": 172045000,
+    "school_district_intergovernmental_revenue": 140620000,
+    "school_district_property_tax": 25365000
+   },
+   "jobs": 27193,
+   "school": {
+    "current_spending": 165805000,
+    "federal_revenue": 29162000,
+    "local_revenue": 64812000,
+    "pupils": 12725,
+    "revenue": 199612000,
+    "state_revenue": 105638000
+   }
+  },
+  "01079": {
+   "acs": {
+    "b25077": {
+     "est": 172300.0,
+     "se": 7908.206686930091
+    },
+    "b25103": {
+     "est": 497.0,
+     "se": 21.88449848024316
+    },
+    "b25107": {
+     "est": 199300.0,
+     "se": 80681.45896656535
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      6,
+      1398774
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2021": {
+     "sf": [
+      13,
+      1591702
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2022": {
+     "sf": [
+      11,
+      1346825
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2023": {
+     "sf": [
+      2,
+      283797
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2024": {
+     "sf": [
+      5,
+      1437942
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_retired": 290000,
+    "county_general_revenue": 7220000,
+    "county_general_spending": 15456000,
+    "county_intergovernmental_revenue": 1170000,
+    "county_property_tax": 2336000,
+    "county_variable_spending": 4021000,
+    "municipality_debt_retired": 708000,
+    "municipality_general_revenue": 19132000,
+    "municipality_general_spending": 15647000,
+    "municipality_intergovernmental_revenue": 1298000,
+    "municipality_property_tax": 496000,
+    "municipality_variable_spending": 4516000,
+    "population": 32857,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_retired": 2049000,
+    "school_district_general_revenue": 67827000,
+    "school_district_general_spending": 67642000,
+    "school_district_intergovernmental_revenue": 57915000,
+    "school_district_property_tax": 2862000
+   },
+   "jobs": 3567,
+   "school": {
+    "current_spending": 62870000,
+    "federal_revenue": 15155000,
+    "local_revenue": 16695000,
+    "pupils": 4698,
+    "revenue": 76792000,
+    "state_revenue": 44942000
+   }
+  },
+  "01081": {
+   "acs": {
+    "b25077": {
+     "est": 262200.0,
+     "se": 4155.015197568389
+    },
+    "b25103": {
+     "est": 1252.0,
+     "se": 15.80547112462006
+    },
+    "b25107": {
+     "est": 381400.0,
+     "se": 16437.0820668693
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      1316,
+      355549489
+     ],
+     "u2": [
+      18,
+      3391057
+     ],
+     "u34": [
+      18,
+      3982280
+     ],
+     "u5": [
+      869,
+      126024813
+     ]
+    },
+    "2021": {
+     "sf": [
+      1487,
+      412302954
+     ],
+     "u2": [
+      42,
+      8377982
+     ],
+     "u34": [
+      28,
+      3216046
+     ],
+     "u5": [
+      294,
+      37517210
+     ]
+    },
+    "2022": {
+     "sf": [
+      1127,
+      301059459
+     ],
+     "u2": [
+      28,
+      4275816
+     ],
+     "u34": [
+      7,
+      900000
+     ],
+     "u5": [
+      1030,
+      167556671
+     ]
+    },
+    "2023": {
+     "sf": [
+      1359,
+      390969898
+     ],
+     "u2": [
+      30,
+      2912088
+     ],
+     "u34": [
+      9,
+      3748650
+     ],
+     "u5": [
+      5,
+      1100000
+     ]
+    },
+    "2024": {
+     "sf": [
+      1716,
+      415563271
+     ],
+     "u2": [
+      48,
+      4997483
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      113,
+      14474191
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_retired": 2265000,
+    "county_general_revenue": 55877000,
+    "county_general_spending": 52376000,
+    "county_intergovernmental_revenue": 16656000,
+    "county_property_tax": 22687000,
+    "county_transfer_tax": 1104000,
+    "county_variable_spending": 27810000,
+    "municipality_debt_retired": 75720000,
+    "municipality_general_revenue": 344403000,
+    "municipality_general_spending": 288478000,
+    "municipality_intergovernmental_revenue": 14763000,
+    "municipality_property_tax": 48627000,
+    "municipality_variable_spending": 68432000,
+    "population": 166831,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_retired": 12941000,
+    "school_district_general_revenue": 360262000,
+    "school_district_general_spending": 325621000,
+    "school_district_intergovernmental_revenue": 287215000,
+    "school_district_property_tax": 56552000
+   },
+   "jobs": 51454,
+   "school": {
+    "current_spending": 293963000,
+    "federal_revenue": 42499000,
+    "local_revenue": 160954000,
+    "pupils": 23852,
+    "revenue": 389756000,
+    "state_revenue": 186303000
+   }
+  },
+  "01083": {
+   "acs": {
+    "b25077": {
+     "est": 281000.0,
+     "se": 5916.109422492401
+    },
+    "b25103": {
+     "est": 900.0,
+     "se": 31.61094224924012
+    },
+    "b25107": {
+     "est": 416500.0,
+     "se": 24911.246200607904
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      376,
+      85430934
+     ],
+     "u2": [
+      2,
+      162000
+     ],
+     "u34": [
+      15,
+      4353000
+     ],
+     "u5": [
+      30,
+      1800000
+     ]
+    },
+    "2021": {
+     "sf": [
+      473,
+      129608090
+     ],
+     "u2": [
+      6,
+      486000
+     ],
+     "u34": [
+      26,
+      2407160
+     ],
+     "u5": [
+      126,
+      7853555
+     ]
+    },
+    "2022": {
+     "sf": [
+      477,
+      128146026
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      371,
+      47110843
+     ]
+    },
+    "2023": {
+     "sf": [
+      491,
+      137416180
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2024": {
+     "sf": [
+      494,
+      141622198
+     ],
+     "u2": [
+      2,
+      299400
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_retired": 1465000,
+    "county_general_revenue": 51009000,
+    "county_general_spending": 34132000,
+    "county_intergovernmental_revenue": 19963000,
+    "county_property_tax": 17057000,
+    "county_variable_spending": 24036000,
+    "municipality_debt_retired": 26513000,
+    "municipality_general_revenue": 192369000,
+    "municipality_general_spending": 187377000,
+    "municipality_intergovernmental_revenue": 2440000,
+    "municipality_property_tax": 5279000,
+    "municipality_variable_spending": 17600000,
+    "population": 102228,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_retired": 7965000,
+    "school_district_general_revenue": 240076000,
+    "school_district_general_spending": 205955000,
+    "school_district_intergovernmental_revenue": 216792000,
+    "school_district_property_tax": 10981000
+   },
+   "jobs": 28343,
+   "school": {
+    "current_spending": 202807000,
+    "federal_revenue": 26347000,
+    "local_revenue": 79394000,
+    "pupils": 20727,
+    "revenue": 275386000,
+    "state_revenue": 169645000
+   }
+  },
+  "01085": {
+   "acs": {
+    "b25077": {
+     "est": 86300.0,
+     "se": 6637.689969604863
+    },
+    "b25103": {
+     "est": 337.0,
+     "se": 29.78723404255319
+    },
+    "b25107": null
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      0,
+      0
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2021": {
+     "sf": [
+      0,
+      0
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2022": {
+     "sf": [
+      0,
+      0
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2023": {
+     "sf": [
+      0,
+      0
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2024": {
+     "sf": [
+      2,
+      555400
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    }
+   },
+   "cog": {
+    "county_general_revenue": 9338000,
+    "county_general_spending": 14319000,
+    "county_intergovernmental_revenue": 2627000,
+    "county_property_tax": 3253000,
+    "county_variable_spending": 9756000,
+    "municipality_debt_issued": 99000,
+    "municipality_debt_retired": 137000,
+    "municipality_general_revenue": 6844000,
+    "municipality_general_spending": 5174000,
+    "municipality_intergovernmental_revenue": 244000,
+    "municipality_property_tax": 489000,
+    "municipality_variable_spending": 1209000,
+    "population": 9641,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_issued": 2517000,
+    "school_district_debt_retired": 3644000,
+    "school_district_general_revenue": 26931000,
+    "school_district_general_spending": 29131000,
+    "school_district_intergovernmental_revenue": 23813000,
+    "school_district_property_tax": 2054000
+   },
+   "jobs": 1776,
+   "school": {
+    "current_spending": 27258000,
+    "federal_revenue": 15709000,
+    "local_revenue": 7623000,
+    "pupils": 1176,
+    "revenue": 35746000,
+    "state_revenue": 12414000
+   }
+  },
+  "01087": {
+   "acs": {
+    "b25077": {
+     "est": 102000.0,
+     "se": 5486.322188449848
+    },
+    "b25103": {
+     "est": 509.0,
+     "se": 26.13981762917933
+    },
+    "b25107": {
+     "est": 75300.0,
+     "se": 33633.43465045593
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      5,
+      1084647
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2021": {
+     "sf": [
+      10,
+      1998403
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2022": {
+     "sf": [
+      0,
+      0
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2023": {
+     "sf": [
+      7,
+      2996541
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2024": {
+     "sf": [
+      6,
+      2553786
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_retired": 190000,
+    "county_general_revenue": 13030000,
+    "county_general_spending": 14051000,
+    "county_intergovernmental_revenue": 4542000,
+    "county_property_tax": 2126000,
+    "county_variable_spending": 6875000,
+    "municipality_debt_issued": 8280000,
+    "municipality_debt_retired": 6997000,
+    "municipality_general_revenue": 17365000,
+    "municipality_general_spending": 14523000,
+    "municipality_intergovernmental_revenue": 1686000,
+    "municipality_property_tax": 415000,
+    "municipality_variable_spending": 4629000,
+    "population": 17895,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_issued": 6095000,
+    "school_district_debt_retired": 6847000,
+    "school_district_general_revenue": 36398000,
+    "school_district_general_spending": 34650000,
+    "school_district_intergovernmental_revenue": 29576000,
+    "school_district_property_tax": 5106000
+   },
+   "jobs": 4658,
+   "school": {
+    "current_spending": 31502000,
+    "federal_revenue": 10080000,
+    "local_revenue": 9210000,
+    "pupils": 1790,
+    "revenue": 36484000,
+    "state_revenue": 17194000
+   }
+  },
+  "01089": {
+   "acs": {
+    "b25077": {
+     "est": 299200.0,
+     "se": 3361.702127659574
+    },
+    "b25103": {
+     "est": 1185.0,
+     "se": 19.45288753799392
+    },
+    "b25107": {
+     "est": 386400.0,
+     "se": 9427.963525835867
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      3834,
+      691823604
+     ],
+     "u2": [
+      24,
+      2022660
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      60,
+      7004200
+     ]
+    },
+    "2021": {
+     "sf": [
+      3757,
+      709127053
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      1784,
+      220226673
+     ]
+    },
+    "2022": {
+     "sf": [
+      3140,
+      614557812
+     ],
+     "u2": [
+      2,
+      220000
+     ],
+     "u34": [
+      4,
+      510000
+     ],
+     "u5": [
+      41,
+      13901095
+     ]
+    },
+    "2023": {
+     "sf": [
+      3417,
+      676442569
+     ],
+     "u2": [
+      90,
+      14324819
+     ],
+     "u34": [
+      4,
+      510000
+     ],
+     "u5": [
+      1938,
+      304302154
+     ]
+    },
+    "2024": {
+     "sf": [
+      3478,
+      842734673
+     ],
+     "u2": [
+      46,
+      9390870
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      1186,
+      130191367
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_retired": 845000,
+    "county_general_revenue": 192268000,
+    "county_general_spending": 171403000,
+    "county_intergovernmental_revenue": 43912000,
+    "county_property_tax": 61708000,
+    "county_variable_spending": 89640000,
+    "municipality_debt_issued": 260227000,
+    "municipality_debt_retired": 258541000,
+    "municipality_general_revenue": 1370039000,
+    "municipality_general_spending": 1255348000,
+    "municipality_intergovernmental_revenue": 56183000,
+    "municipality_property_tax": 88549000,
+    "municipality_variable_spending": 176884000,
+    "population": 379453,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_issued": 90000,
+    "school_district_debt_retired": 34245000,
+    "school_district_general_revenue": 816232000,
+    "school_district_general_spending": 713483000,
+    "school_district_intergovernmental_revenue": 614716000,
+    "school_district_property_tax": 155790000
+   },
+   "jobs": 191024,
+   "school": {
+    "current_spending": 681499000,
+    "federal_revenue": 103331000,
+    "local_revenue": 391502000,
+    "pupils": 56800,
+    "revenue": 937728000,
+    "state_revenue": 442895000
+   }
+  },
+  "01091": {
+   "acs": {
+    "b25077": {
+     "est": 107400.0,
+     "se": 6518.541033434651
+    },
+    "b25103": {
+     "est": 409.0,
+     "se": 47.41641337386018
+    },
+    "b25107": {
+     "est": 110100.0,
+     "se": 5579.939209726444
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      1,
+      50000
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2021": {
+     "sf": [
+      0,
+      0
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2022": {
+     "sf": [
+      0,
+      0
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2023": {
+     "sf": [
+      0,
+      0
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2024": {
+     "sf": [
+      0,
+      0
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    }
+   },
+   "cog": {
+    "county_general_revenue": 8453000,
+    "county_general_spending": 4940000,
+    "county_intergovernmental_revenue": 1780000,
+    "county_property_tax": 3520000,
+    "county_transfer_tax": 92000,
+    "county_variable_spending": 3380000,
+    "municipality_debt_issued": 5010000,
+    "municipality_debt_retired": 6917000,
+    "municipality_general_revenue": 23020000,
+    "municipality_general_spending": 21595000,
+    "municipality_intergovernmental_revenue": 1486000,
+    "municipality_property_tax": 1707000,
+    "municipality_variable_spending": 7352000,
+    "population": 18733,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_retired": 797000,
+    "school_district_general_revenue": 53094000,
+    "school_district_general_spending": 50117000,
+    "school_district_intergovernmental_revenue": 45662000,
+    "school_district_property_tax": 4476000
+   },
+   "jobs": 5995,
+   "school": {
+    "current_spending": 49284000,
+    "federal_revenue": 12781000,
+    "local_revenue": 15420000,
+    "pupils": 3451,
+    "revenue": 59594000,
+    "state_revenue": 31393000
+   }
+  },
+  "01093": {
+   "acs": {
+    "b25077": {
+     "est": 106600.0,
+     "se": 5680.243161094225
+    },
+    "b25103": {
+     "est": 301.0,
+     "se": 17.02127659574468
+    },
+    "b25107": {
+     "est": 156300.0,
+     "se": 63598.176291793316
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      5,
+      1045379
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2021": {
+     "sf": [
+      3,
+      652500
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2022": {
+     "sf": [
+      4,
+      809651
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      42,
+      7478988
+     ]
+    },
+    "2023": {
+     "sf": [
+      1,
+      253217
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2024": {
+     "sf": [
+      1,
+      302641
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_retired": 1062000,
+    "county_general_revenue": 3701000,
+    "county_property_tax": 1441000,
+    "municipality_debt_retired": 986000,
+    "municipality_general_revenue": 27863000,
+    "municipality_general_spending": 28355000,
+    "municipality_intergovernmental_revenue": 1559000,
+    "municipality_property_tax": 1560000,
+    "municipality_variable_spending": 5802000,
+    "population": 29703,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_retired": 372000,
+    "school_district_general_revenue": 60307000,
+    "school_district_general_spending": 55934000,
+    "school_district_intergovernmental_revenue": 51673000,
+    "school_district_property_tax": 4022000
+   },
+   "jobs": 7761,
+   "school": {
+    "current_spending": 57188000,
+    "federal_revenue": 10441000,
+    "local_revenue": 14269000,
+    "pupils": 4584,
+    "revenue": 68491000,
+    "state_revenue": 43781000
+   }
+  },
+  "01095": {
+   "acs": {
+    "b25077": {
+     "est": 201500.0,
+     "se": 4947.720364741641
+    },
+    "b25103": {
+     "est": 733.0,
+     "se": 20.06079027355623
+    },
+    "b25107": {
+     "est": 253500.0,
+     "se": 37401.823708206684
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      165,
+      30620545
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      8,
+      350000
+     ]
+    },
+    "2021": {
+     "sf": [
+      154,
+      33423926
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2022": {
+     "sf": [
+      188,
+      43614631
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2023": {
+     "sf": [
+      126,
+      36855720
+     ],
+     "u2": [
+      2,
+      80000
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      20,
+      6191555
+     ]
+    },
+    "2024": {
+     "sf": [
+      161,
+      37877337
+     ],
+     "u2": [
+      2,
+      200000
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_retired": 725000,
+    "county_general_revenue": 28361000,
+    "county_general_spending": 33897000,
+    "county_intergovernmental_revenue": 10612000,
+    "county_property_tax": 11649000,
+    "county_variable_spending": 17967000,
+    "municipality_debt_issued": 18115000,
+    "municipality_debt_retired": 33184000,
+    "municipality_general_revenue": 201940000,
+    "municipality_general_spending": 231095000,
+    "municipality_intergovernmental_revenue": 7541000,
+    "municipality_property_tax": 11156000,
+    "municipality_variable_spending": 32782000,
+    "population": 96990,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_issued": 1245000,
+    "school_district_debt_retired": 7059000,
+    "school_district_general_revenue": 259453000,
+    "school_district_general_spending": 247830000,
+    "school_district_intergovernmental_revenue": 216790000,
+    "school_district_property_tax": 24841000
+   },
+   "jobs": 36646,
+   "school": {
+    "current_spending": 228220000,
+    "federal_revenue": 51217000,
+    "local_revenue": 79397000,
+    "pupils": 18826,
+    "revenue": 286283000,
+    "state_revenue": 155669000
+   }
+  },
+  "01097": {
+   "acs": {
+    "b25077": {
+     "est": 190700.0,
+     "se": 2241.9452887537996
+    },
+    "b25103": {
+     "est": 888.0,
+     "se": 12.1580547112462
+    },
+    "b25107": {
+     "est": 293400.0,
+     "se": 17703.951367781156
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      934,
+      195558617
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2021": {
+     "sf": [
+      970,
+      219748678
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      52,
+      7280000
+     ]
+    },
+    "2022": {
+     "sf": [
+      738,
+      181987259
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      12,
+      1365000
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2023": {
+     "sf": [
+      851,
+      226539063
+     ],
+     "u2": [
+      2,
+      122570
+     ],
+     "u34": [
+      8,
+      900000
+     ],
+     "u5": [
+      56,
+      13610976
+     ]
+    },
+    "2024": {
+     "sf": [
+      1377,
+      370224123
+     ],
+     "u2": [
+      2,
+      202000
+     ],
+     "u34": [
+      72,
+      6430682
+     ],
+     "u5": [
+      264,
+      37500000
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_issued": 111270000,
+    "county_debt_retired": 72680000,
+    "county_general_revenue": 252495000,
+    "county_general_spending": 236850000,
+    "county_intergovernmental_revenue": 44266000,
+    "county_property_tax": 89776000,
+    "county_variable_spending": 149033000,
+    "municipality_debt_issued": 16034000,
+    "municipality_debt_retired": 29548000,
+    "municipality_general_revenue": 672701000,
+    "municipality_general_spending": 525737000,
+    "municipality_intergovernmental_revenue": 36429000,
+    "municipality_property_tax": 38741000,
+    "municipality_variable_spending": 173530000,
+    "population": 412716,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_issued": 189812000,
+    "school_district_debt_retired": 101076000,
+    "school_district_general_revenue": 852414000,
+    "school_district_general_spending": 789538000,
+    "school_district_intergovernmental_revenue": 654350000,
+    "school_district_property_tax": 154114000
+   },
+   "jobs": 157810,
+   "school": {
+    "current_spending": 773094000,
+    "federal_revenue": 202676000,
+    "local_revenue": 237598000,
+    "pupils": 59489,
+    "revenue": 893739000,
+    "state_revenue": 453465000
+   }
+  },
+  "01099": {
+   "acs": {
+    "b25077": {
+     "est": 120600.0,
+     "se": 6558.054711246201
+    },
+    "b25103": {
+     "est": 381.0,
+     "se": 25.53191489361702
+    },
+    "b25107": null
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      2,
+      324850
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2021": {
+     "sf": [
+      0,
+      0
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2022": {
+     "sf": [
+      5,
+      1752000
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2023": {
+     "sf": [
+      4,
+      1028420
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      48,
+      11000000
+     ]
+    },
+    "2024": {
+     "sf": [
+      2,
+      607505
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      45,
+      10312497
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_issued": 1749000,
+    "county_debt_retired": 2189000,
+    "county_general_revenue": 9398000,
+    "county_general_spending": 9112000,
+    "county_intergovernmental_revenue": 4379000,
+    "county_property_tax": 2214000,
+    "county_variable_spending": 95000,
+    "municipality_debt_retired": 142000,
+    "municipality_general_revenue": 11876000,
+    "municipality_general_spending": 8424000,
+    "municipality_intergovernmental_revenue": 607000,
+    "municipality_property_tax": 871000,
+    "municipality_variable_spending": 3183000,
+    "population": 20459,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_retired": 414000,
+    "school_district_general_revenue": 41848000,
+    "school_district_general_spending": 41472000,
+    "school_district_intergovernmental_revenue": 35932000,
+    "school_district_property_tax": 3396000
+   },
+   "jobs": 5195,
+   "school": {
+    "current_spending": 41142000,
+    "federal_revenue": 11484000,
+    "local_revenue": 9159000,
+    "pupils": 3077,
+    "revenue": 47808000,
+    "state_revenue": 27165000
+   }
+  },
+  "01101": {
+   "acs": {
+    "b25077": {
+     "est": 171900.0,
+     "se": 2683.2826747720364
+    },
+    "b25103": {
+     "est": 702.0,
+     "se": 19.45288753799392
+    },
+    "b25107": {
+     "est": 430900.0,
+     "se": 23005.47112462006
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      481,
+      91465999
+     ],
+     "u2": [
+      4,
+      180000
+     ],
+     "u34": [
+      4,
+      369600
+     ],
+     "u5": [
+      5,
+      420000
+     ]
+    },
+    "2021": {
+     "sf": [
+      580,
+      127797600
+     ],
+     "u2": [
+      2,
+      121000
+     ],
+     "u34": [
+      19,
+      1677600
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2022": {
+     "sf": [
+      496,
+      113993517
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      4,
+      100000
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2023": {
+     "sf": [
+      387,
+      88633828
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      104,
+      16920000
+     ]
+    },
+    "2024": {
+     "sf": [
+      421,
+      103363221
+     ],
+     "u2": [
+      2,
+      270000
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      37,
+      4591154
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_issued": 27195000,
+    "county_debt_retired": 9418000,
+    "county_general_revenue": 129900000,
+    "county_general_spending": 96714000,
+    "county_intergovernmental_revenue": 25050000,
+    "county_property_tax": 25301000,
+    "county_variable_spending": 59039000,
+    "municipality_debt_issued": 181042000,
+    "municipality_debt_retired": 139543000,
+    "municipality_general_revenue": 423465000,
+    "municipality_general_spending": 310699000,
+    "municipality_intergovernmental_revenue": 43077000,
+    "municipality_property_tax": 36746000,
+    "municipality_variable_spending": 125481000,
+    "population": 224639,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_issued": 2275000,
+    "school_district_debt_retired": 3204000,
+    "school_district_general_revenue": 412939000,
+    "school_district_general_spending": 387895000,
+    "school_district_intergovernmental_revenue": 367073000,
+    "school_district_property_tax": 34104000
+   },
+   "jobs": 103653,
+   "school": {
+    "current_spending": 377994000,
+    "federal_revenue": 135463000,
+    "local_revenue": 93924000,
+    "pupils": 29516,
+    "revenue": 473450000,
+    "state_revenue": 244063000
+   }
+  },
+  "01103": {
+   "acs": {
+    "b25077": {
+     "est": 212000.0,
+     "se": 4008.5106382978724
+    },
+    "b25103": {
+     "est": 718.0,
+     "se": 20.06079027355623
+    },
+    "b25107": {
+     "est": 337400.0,
+     "se": 48235.86626139817
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      210,
+      44930838
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      8,
+      800000
+     ]
+    },
+    "2021": {
+     "sf": [
+      213,
+      57593012
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2022": {
+     "sf": [
+      264,
+      73741545
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      4,
+      180000
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2023": {
+     "sf": [
+      305,
+      77464356
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      12,
+      540000
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2024": {
+     "sf": [
+      229,
+      50212495
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_issued": 377000,
+    "county_debt_retired": 2075000,
+    "county_general_revenue": 56875000,
+    "county_general_spending": 54257000,
+    "county_intergovernmental_revenue": 14997000,
+    "county_property_tax": 24380000,
+    "county_variable_spending": 36444000,
+    "municipality_debt_issued": 51910000,
+    "municipality_debt_retired": 12851000,
+    "municipality_general_revenue": 317894000,
+    "municipality_general_spending": 274838000,
+    "municipality_intergovernmental_revenue": 14623000,
+    "municipality_property_tax": 17183000,
+    "municipality_variable_spending": 54725000,
+    "population": 119883,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_issued": 31869000,
+    "school_district_debt_retired": 7650000,
+    "school_district_general_revenue": 294783000,
+    "school_district_general_spending": 288028000,
+    "school_district_intergovernmental_revenue": 236805000,
+    "school_district_property_tax": 39355000
+   },
+   "jobs": 47947,
+   "school": {
+    "current_spending": 268298000,
+    "federal_revenue": 39853000,
+    "local_revenue": 146543000,
+    "pupils": 20074,
+    "revenue": 350343000,
+    "state_revenue": 163947000
+   }
+  },
+  "01105": {
+   "acs": {
+    "b25077": {
+     "est": 86400.0,
+     "se": 4942.857142857143
+    },
+    "b25103": {
+     "est": 281.0,
+     "se": 69.30091185410335
+    },
+    "b25107": {
+     "est": 159100.0,
+     "se": 15640.121580547113
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      0,
+      0
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2021": {
+     "sf": [
+      0,
+      0
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2022": {
+     "sf": [
+      0,
+      0
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2023": {
+     "sf": [
+      0,
+      0
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2024": {
+     "sf": [
+      0,
+      0
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_retired": 1113000,
+    "county_general_revenue": 4083000,
+    "county_general_spending": 6047000,
+    "county_intergovernmental_revenue": 433000,
+    "county_property_tax": 1747000,
+    "county_variable_spending": 3939000,
+    "municipality_debt_retired": 2350000,
+    "municipality_general_revenue": 3565000,
+    "municipality_general_spending": 1946000,
+    "municipality_intergovernmental_revenue": 660000,
+    "municipality_variable_spending": 887000,
+    "population": 8687,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_retired": 438000,
+    "school_district_general_revenue": 19793000,
+    "school_district_general_spending": 18648000,
+    "school_district_intergovernmental_revenue": 17523000,
+    "school_district_property_tax": 1620000
+   },
+   "jobs": 1560,
+   "school": {
+    "current_spending": 19805000,
+    "federal_revenue": 7735000,
+    "local_revenue": 3541000,
+    "pupils": 935,
+    "revenue": 21749000,
+    "state_revenue": 10473000
+   }
+  },
+  "01107": {
+   "acs": {
+    "b25077": {
+     "est": 123900.0,
+     "se": 10365.349544072948
+    },
+    "b25103": {
+     "est": 364.0,
+     "se": 16.41337386018237
+    },
+    "b25107": {
+     "est": 37500.0,
+     "se": 768.9969604863222
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      7,
+      898000
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2021": {
+     "sf": [
+      7,
+      861000
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2022": {
+     "sf": [
+      6,
+      738000
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2023": {
+     "sf": [
+      3,
+      455000
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2024": {
+     "sf": [
+      5,
+      930000
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_retired": 317000,
+    "county_general_revenue": 11290000,
+    "county_general_spending": 11394000,
+    "county_intergovernmental_revenue": 5538000,
+    "county_property_tax": 3161000,
+    "county_transfer_tax": 1000,
+    "county_variable_spending": 6788000,
+    "municipality_debt_retired": 21000,
+    "municipality_general_revenue": 6015000,
+    "municipality_general_spending": 5571000,
+    "municipality_intergovernmental_revenue": 728000,
+    "municipality_property_tax": 1228000,
+    "municipality_variable_spending": 1557000,
+    "population": 19793,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_issued": 471000,
+    "school_district_debt_retired": 489000,
+    "school_district_general_revenue": 34487000,
+    "school_district_general_spending": 33223000,
+    "school_district_intergovernmental_revenue": 30415000,
+    "school_district_property_tax": 2061000
+   },
+   "jobs": 2546,
+   "school": {
+    "current_spending": 31549000,
+    "federal_revenue": 7125000,
+    "local_revenue": 6997000,
+    "pupils": 2373,
+    "revenue": 35871000,
+    "state_revenue": 21749000
+   }
+  },
+  "01109": {
+   "acs": {
+    "b25077": {
+     "est": 157600.0,
+     "se": 6412.765957446808
+    },
+    "b25103": {
+     "est": 424.0,
+     "se": 37.68996960486322
+    },
+    "b25107": {
+     "est": 219200.0,
+     "se": 38266.26139817629
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      64,
+      10037441
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2021": {
+     "sf": [
+      81,
+      14632621
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2022": {
+     "sf": [
+      58,
+      12007780
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2023": {
+     "sf": [
+      55,
+      10342090
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2024": {
+     "sf": [
+      43,
+      11146761
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_retired": 745000,
+    "county_general_revenue": 13177000,
+    "county_general_spending": 15020000,
+    "county_intergovernmental_revenue": 4359000,
+    "county_property_tax": 5587000,
+    "county_variable_spending": 6604000,
+    "municipality_debt_issued": 72149000,
+    "municipality_debt_retired": 54951000,
+    "municipality_general_revenue": 124970000,
+    "municipality_general_spending": 106939000,
+    "municipality_intergovernmental_revenue": 6444000,
+    "municipality_property_tax": 2102000,
+    "municipality_variable_spending": 14713000,
+    "population": 32966,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_retired": 1355000,
+    "school_district_general_revenue": 63402000,
+    "school_district_general_spending": 63374000,
+    "school_district_intergovernmental_revenue": 56108000,
+    "school_district_property_tax": 4337000
+   },
+   "jobs": 13062,
+   "school": {
+    "current_spending": 54401000,
+    "federal_revenue": 16188000,
+    "local_revenue": 18345000,
+    "pupils": 3918,
+    "revenue": 66294000,
+    "state_revenue": 31761000
+   }
+  },
+  "01111": {
+   "acs": {
+    "b25077": {
+     "est": 181600.0,
+     "se": 11704.559270516716
+    },
+    "b25103": {
+     "est": 452.0,
+     "se": 34.04255319148936
+    },
+    "b25107": {
+     "est": 169900.0,
+     "se": 28285.106382978724
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      0,
+      0
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2021": {
+     "sf": [
+      0,
+      0
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2022": {
+     "sf": [
+      0,
+      0
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2023": {
+     "sf": [
+      0,
+      0
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2024": {
+     "sf": [
+      0,
+      0
+     ],
+     "u2": [
+      2,
+      249820
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_retired": 599000,
+    "county_general_revenue": 7247000,
+    "county_general_spending": 9944000,
+    "county_intergovernmental_revenue": 3289000,
+    "county_property_tax": 3085000,
+    "county_variable_spending": 4268000,
+    "municipality_debt_retired": 2128000,
+    "municipality_general_revenue": 11146000,
+    "municipality_general_spending": 9928000,
+    "municipality_intergovernmental_revenue": 58000,
+    "municipality_property_tax": 1058000,
+    "municipality_variable_spending": 4231000,
+    "population": 22920,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_retired": 786000,
+    "school_district_general_revenue": 48999000,
+    "school_district_general_spending": 45255000,
+    "school_district_intergovernmental_revenue": 41594000,
+    "school_district_property_tax": 4022000
+   },
+   "jobs": 3865,
+   "school": {
+    "current_spending": 43319000,
+    "federal_revenue": 10324000,
+    "local_revenue": 11243000,
+    "pupils": 3537,
+    "revenue": 51726000,
+    "state_revenue": 30159000
+   }
+  },
+  "01113": {
+   "acs": {
+    "b25077": {
+     "est": 165700.0,
+     "se": 6414.589665653495
+    },
+    "b25103": {
+     "est": 629.0,
+     "se": 35.86626139817629
+    },
+    "b25107": {
+     "est": 262400.0,
+     "se": 16873.55623100304
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      138,
+      24688037
+     ],
+     "u2": [
+      12,
+      670739
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      72,
+      10250347
+     ]
+    },
+    "2021": {
+     "sf": [
+      172,
+      26641203
+     ],
+     "u2": [
+      14,
+      795879
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2022": {
+     "sf": [
+      167,
+      29284428
+     ],
+     "u2": [
+      10,
+      687865
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      158,
+      19750220
+     ]
+    },
+    "2023": {
+     "sf": [
+      159,
+      28116478
+     ],
+     "u2": [
+      6,
+      378324
+     ],
+     "u34": [
+      4,
+      400698
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2024": {
+     "sf": [
+      171,
+      50373681
+     ],
+     "u2": [
+      12,
+      1135438
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_retired": 2145000,
+    "county_general_revenue": 24803000,
+    "county_general_spending": 13610000,
+    "county_intergovernmental_revenue": 8727000,
+    "county_property_tax": 7531000,
+    "county_variable_spending": 9266000,
+    "municipality_debt_retired": 5161000,
+    "municipality_general_revenue": 65444000,
+    "municipality_general_spending": 47550000,
+    "municipality_intergovernmental_revenue": 3087000,
+    "municipality_property_tax": 11855000,
+    "municipality_variable_spending": 19340000,
+    "population": 58237,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_retired": 2853000,
+    "school_district_general_revenue": 153512000,
+    "school_district_general_spending": 147786000,
+    "school_district_intergovernmental_revenue": 131664000,
+    "school_district_property_tax": 16299000
+   },
+   "jobs": 11055,
+   "school": {
+    "current_spending": 133561000,
+    "federal_revenue": 33008000,
+    "local_revenue": 33952000,
+    "pupils": 10913,
+    "revenue": 162317000,
+    "state_revenue": 95357000
+   }
+  },
+  "01115": {
+   "acs": {
+    "b25077": {
+     "est": 226300.0,
+     "se": 3921.5805471124618
+    },
+    "b25103": {
+     "est": 724.0,
+     "se": 17.62917933130699
+    },
+    "b25107": {
+     "est": 285700.0,
+     "se": 16900.30395136778
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      391,
+      63974968
+     ],
+     "u2": [
+      2,
+      175000
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2021": {
+     "sf": [
+      517,
+      100737537
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2022": {
+     "sf": [
+      415,
+      100608589
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2023": {
+     "sf": [
+      479,
+      149945524
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2024": {
+     "sf": [
+      543,
+      132246612
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_retired": 1595000,
+    "county_general_revenue": 48434000,
+    "county_general_spending": 39807000,
+    "county_intergovernmental_revenue": 3317000,
+    "county_property_tax": 20291000,
+    "county_variable_spending": 7234000,
+    "municipality_debt_issued": 10000000,
+    "municipality_debt_retired": 13172000,
+    "municipality_general_revenue": 68272000,
+    "municipality_general_spending": 50913000,
+    "municipality_intergovernmental_revenue": 4603000,
+    "municipality_property_tax": 2950000,
+    "municipality_variable_spending": 23410000,
+    "population": 90739,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_issued": 25298000,
+    "school_district_debt_retired": 3995000,
+    "school_district_general_revenue": 169652000,
+    "school_district_general_spending": 162916000,
+    "school_district_intergovernmental_revenue": 143459000,
+    "school_district_property_tax": 13747000
+   },
+   "jobs": 18213,
+   "school": {
+    "current_spending": 153769000,
+    "federal_revenue": 25999000,
+    "local_revenue": 50598000,
+    "pupils": 13904,
+    "revenue": 188878000,
+    "state_revenue": 112281000
+   }
+  },
+  "01117": {
+   "acs": {
+    "b25077": {
+     "est": 326100.0,
+     "se": 3508.206686930091
+    },
+    "b25103": {
+     "est": 1423.0,
+     "se": 17.02127659574468
+    },
+    "b25107": {
+     "est": 461100.0,
+     "se": 21854.711246200608
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      1483,
+      411821277
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2021": {
+     "sf": [
+      1154,
+      376307608
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2022": {
+     "sf": [
+      921,
+      307349691
+     ],
+     "u2": [
+      2,
+      160000
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2023": {
+     "sf": [
+      917,
+      268072346
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2024": {
+     "sf": [
+      990,
+      267814125
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_retired": 4262000,
+    "county_general_revenue": 113821000,
+    "county_general_spending": 124369000,
+    "county_intergovernmental_revenue": 27108000,
+    "county_property_tax": 32341000,
+    "county_variable_spending": 65863000,
+    "municipality_debt_issued": 34369000,
+    "municipality_debt_retired": 30809000,
+    "municipality_general_revenue": 228054000,
+    "municipality_general_spending": 222564000,
+    "municipality_intergovernmental_revenue": 7847000,
+    "municipality_property_tax": 17583000,
+    "municipality_variable_spending": 87893000,
+    "population": 221428,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_retired": 19436000,
+    "school_district_general_revenue": 449546000,
+    "school_district_general_spending": 413883000,
+    "school_district_intergovernmental_revenue": 308625000,
+    "school_district_property_tax": 103802000
+   },
+   "jobs": 87718,
+   "school": {
+    "current_spending": 393327000,
+    "federal_revenue": 39987000,
+    "local_revenue": 198718000,
+    "pupils": 31029,
+    "revenue": 495362000,
+    "state_revenue": 256657000
+   }
+  },
+  "01119": {
+   "acs": {
+    "b25077": {
+     "est": 82600.0,
+     "se": 5965.95744680851
+    },
+    "b25103": {
+     "est": 359.0,
+     "se": 17.02127659574468
+    },
+    "b25107": null
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      3,
+      330000
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2021": {
+     "sf": [
+      4,
+      440000
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2022": {
+     "sf": [
+      3,
+      1283000
+     ],
+     "u2": [
+      2,
+      200000
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2023": {
+     "sf": [
+      4,
+      1305000
+     ],
+     "u2": [
+      2,
+      232432
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2024": {
+     "sf": [
+      5,
+      1513203
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_retired": 351000,
+    "county_general_revenue": 8630000,
+    "county_general_spending": 8408000,
+    "county_intergovernmental_revenue": 2535000,
+    "county_property_tax": 2026000,
+    "county_variable_spending": 4827000,
+    "municipality_debt_retired": 1304000,
+    "municipality_general_revenue": 23677000,
+    "municipality_general_spending": 21045000,
+    "municipality_intergovernmental_revenue": 605000,
+    "municipality_property_tax": 1702000,
+    "municipality_variable_spending": 6011000,
+    "population": 12225,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "jobs": 2597,
+   "school": {
+    "current_spending": 19340000,
+    "federal_revenue": 5686000,
+    "local_revenue": 5526000,
+    "pupils": 1006,
+    "revenue": 23021000,
+    "state_revenue": 11809000
+   }
+  },
+  "01121": {
+   "acs": {
+    "b25077": {
+     "est": 149200.0,
+     "se": 6411.550151975684
+    },
+    "b25103": {
+     "est": 544.0,
+     "se": 16.41337386018237
+    },
+    "b25107": {
+     "est": 200600.0,
+     "se": 25634.042553191488
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      119,
+      18844986
+     ],
+     "u2": [
+      6,
+      115000
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2021": {
+     "sf": [
+      116,
+      19594848
+     ],
+     "u2": [
+      2,
+      38333
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2022": {
+     "sf": [
+      143,
+      24723132
+     ],
+     "u2": [
+      6,
+      363634
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2023": {
+     "sf": [
+      171,
+      29931882
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2024": {
+     "sf": [
+      181,
+      35970466
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      14,
+      1913368
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_issued": 12310000,
+    "county_debt_retired": 14550000,
+    "county_general_revenue": 43038000,
+    "county_general_spending": 26245000,
+    "county_intergovernmental_revenue": 13948000,
+    "county_property_tax": 12493000,
+    "county_variable_spending": 19008000,
+    "municipality_debt_issued": 43600000,
+    "municipality_debt_retired": 26097000,
+    "municipality_general_revenue": 113049000,
+    "municipality_general_spending": 87562000,
+    "municipality_intergovernmental_revenue": 4711000,
+    "municipality_property_tax": 6115000,
+    "municipality_variable_spending": 26454000,
+    "population": 79985,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_issued": 917000,
+    "school_district_debt_retired": 5570000,
+    "school_district_general_revenue": 154229000,
+    "school_district_general_spending": 144998000,
+    "school_district_intergovernmental_revenue": 124991000,
+    "school_district_property_tax": 21086000
+   },
+   "jobs": 28466,
+   "school": {
+    "current_spending": 138294000,
+    "federal_revenue": 27812000,
+    "local_revenue": 44405000,
+    "pupils": 10889,
+    "revenue": 159995000,
+    "state_revenue": 87778000
+   }
+  },
+  "01123": {
+   "acs": {
+    "b25077": {
+     "est": 158500.0,
+     "se": 7959.270516717325
+    },
+    "b25103": {
+     "est": 481.0,
+     "se": 26.747720364741642
+    },
+    "b25107": {
+     "est": 287200.0,
+     "se": 121026.74772036474
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      167,
+      68576105
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2021": {
+     "sf": [
+      223,
+      105333594
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      56,
+      7698062
+     ]
+    },
+    "2022": {
+     "sf": [
+      182,
+      93186799
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2023": {
+     "sf": [
+      219,
+      142374161
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2024": {
+     "sf": [
+      216,
+      142120736
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_retired": 1055000,
+    "county_general_revenue": 10831000,
+    "county_general_spending": 6398000,
+    "county_intergovernmental_revenue": 2478000,
+    "county_property_tax": 6603000,
+    "county_variable_spending": 5169000,
+    "municipality_debt_retired": 161000,
+    "municipality_general_revenue": 58412000,
+    "municipality_general_spending": 59600000,
+    "municipality_intergovernmental_revenue": 2845000,
+    "municipality_property_tax": 1721000,
+    "municipality_variable_spending": 14063000,
+    "population": 40133,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_issued": 25367000,
+    "school_district_debt_retired": 2467000,
+    "school_district_general_revenue": 84005000,
+    "school_district_general_spending": 89556000,
+    "school_district_intergovernmental_revenue": 68977000,
+    "school_district_property_tax": 10838000
+   },
+   "jobs": 10554,
+   "school": {
+    "current_spending": 74256000,
+    "federal_revenue": 17516000,
+    "local_revenue": 32654000,
+    "pupils": 5690,
+    "revenue": 96439000,
+    "state_revenue": 46269000
+   }
+  },
+  "01125": {
+   "acs": {
+    "b25077": {
+     "est": 248700.0,
+     "se": 3781.7629179331307
+    },
+    "b25103": {
+     "est": 795.0,
+     "se": 16.41337386018237
+    },
+    "b25107": {
+     "est": 338700.0,
+     "se": 36594.52887537994
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      610,
+      150714175
+     ],
+     "u2": [
+      6,
+      1424874
+     ],
+     "u34": [
+      148,
+      9786247
+     ],
+     "u5": [
+      459,
+      83018307
+     ]
+    },
+    "2021": {
+     "sf": [
+      636,
+      172605653
+     ],
+     "u2": [
+      6,
+      1424874
+     ],
+     "u34": [
+      115,
+      8665249
+     ],
+     "u5": [
+      604,
+      100065066
+     ]
+    },
+    "2022": {
+     "sf": [
+      594,
+      172336615
+     ],
+     "u2": [
+      4,
+      834833
+     ],
+     "u34": [
+      54,
+      8230598
+     ],
+     "u5": [
+      271,
+      41676624
+     ]
+    },
+    "2023": {
+     "sf": [
+      536,
+      164715306
+     ],
+     "u2": [
+      30,
+      2559847
+     ],
+     "u34": [
+      29,
+      3314694
+     ],
+     "u5": [
+      61,
+      9381084
+     ]
+    },
+    "2024": {
+     "sf": [
+      510,
+      154771758
+     ],
+     "u2": [
+      16,
+      1612010
+     ],
+     "u34": [
+      36,
+      6548287
+     ],
+     "u5": [
+      69,
+      10611388
+     ]
+    }
+   },
+   "cog": {
+    "county_general_revenue": 119036000,
+    "county_general_spending": 115961000,
+    "county_intergovernmental_revenue": 27158000,
+    "county_property_tax": 36596000,
+    "county_variable_spending": 65871000,
+    "municipality_debt_issued": 77905000,
+    "municipality_debt_retired": 12177000,
+    "municipality_general_revenue": 314546000,
+    "municipality_general_spending": 303825000,
+    "municipality_intergovernmental_revenue": 73098000,
+    "municipality_property_tax": 24576000,
+    "municipality_variable_spending": 134491000,
+    "population": 210758,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_issued": 81505000,
+    "school_district_debt_retired": 10132000,
+    "school_district_general_revenue": 427423000,
+    "school_district_general_spending": 399103000,
+    "school_district_intergovernmental_revenue": 347066000,
+    "school_district_property_tax": 55771000
+   },
+   "jobs": 84004,
+   "school": {
+    "current_spending": 383405000,
+    "federal_revenue": 66335000,
+    "local_revenue": 147292000,
+    "pupils": 30563,
+    "revenue": 445747000,
+    "state_revenue": 232120000
+   }
+  },
+  "01127": {
+   "acs": {
+    "b25077": {
+     "est": 135900.0,
+     "se": 6021.276595744681
+    },
+    "b25103": {
+     "est": 356.0,
+     "se": 12.76595744680851
+    },
+    "b25107": {
+     "est": 135100.0,
+     "se": 13379.331306990882
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      53,
+      8740353
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2021": {
+     "sf": [
+      38,
+      6161342
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2022": {
+     "sf": [
+      53,
+      9975000
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2023": {
+     "sf": [
+      60,
+      10167904
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2024": {
+     "sf": [
+      38,
+      10089618
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_retired": 1090000,
+    "county_general_revenue": 34913000,
+    "county_general_spending": 23191000,
+    "county_intergovernmental_revenue": 21678000,
+    "county_property_tax": 9613000,
+    "county_variable_spending": 12546000,
+    "municipality_debt_retired": 3010000,
+    "municipality_general_revenue": 86369000,
+    "municipality_general_spending": 54677000,
+    "municipality_intergovernmental_revenue": 1825000,
+    "municipality_property_tax": 4928000,
+    "municipality_variable_spending": 18429000,
+    "population": 63143,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_retired": 2674000,
+    "school_district_general_revenue": 140903000,
+    "school_district_general_spending": 132955000,
+    "school_district_intergovernmental_revenue": 125719000,
+    "school_district_property_tax": 7369000
+   },
+   "jobs": 14399,
+   "school": {
+    "current_spending": 125273000,
+    "federal_revenue": 25257000,
+    "local_revenue": 39969000,
+    "pupils": 9958,
+    "revenue": 148809000,
+    "state_revenue": 83583000
+   }
+  },
+  "01129": {
+   "acs": {
+    "b25077": {
+     "est": 159700.0,
+     "se": 7260.790273556231
+    },
+    "b25103": {
+     "est": 365.0,
+     "se": 23.10030395136778
+    },
+    "b25107": {
+     "est": 217900.0,
+     "se": 39933.13069908814
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      3,
+      535000
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2021": {
+     "sf": [
+      0,
+      0
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2022": {
+     "sf": [
+      0,
+      0
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2023": {
+     "sf": [
+      0,
+      0
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2024": {
+     "sf": [
+      2,
+      1050000
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_retired": 758000,
+    "county_general_revenue": 19590000,
+    "county_general_spending": 13394000,
+    "county_intergovernmental_revenue": 4881000,
+    "county_property_tax": 3411000,
+    "county_variable_spending": 6283000,
+    "municipality_debt_issued": 54000,
+    "municipality_debt_retired": 416000,
+    "municipality_general_revenue": 8515000,
+    "municipality_general_spending": 6648000,
+    "municipality_intergovernmental_revenue": 89000,
+    "municipality_property_tax": 556000,
+    "municipality_variable_spending": 1530000,
+    "population": 15976,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_retired": 263000,
+    "school_district_general_revenue": 32861000,
+    "school_district_general_spending": 31264000,
+    "school_district_intergovernmental_revenue": 25595000,
+    "school_district_property_tax": 4692000
+   },
+   "jobs": 5038,
+   "school": {
+    "current_spending": 32185000,
+    "federal_revenue": 6179000,
+    "local_revenue": 9137000,
+    "pupils": 2530,
+    "revenue": 36127000,
+    "state_revenue": 20811000
+   }
+  },
+  "01131": {
+   "acs": {
+    "b25077": {
+     "est": 98800.0,
+     "se": 8882.674772036475
+    },
+    "b25103": {
+     "est": 319.0,
+     "se": 29.78723404255319
+    },
+    "b25107": {
+     "est": 64800.0,
+     "se": 17668.08510638298
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      1,
+      50000
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2021": {
+     "sf": [
+      0,
+      0
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2022": {
+     "sf": [
+      2,
+      950000
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2023": {
+     "sf": [
+      5,
+      943000
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2024": {
+     "sf": [
+      0,
+      0
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_issued": 329000,
+    "county_debt_retired": 368000,
+    "county_general_revenue": 8908000,
+    "county_general_spending": 5357000,
+    "county_intergovernmental_revenue": 2244000,
+    "county_property_tax": 3413000,
+    "county_transfer_tax": 43000,
+    "county_variable_spending": 2062000,
+    "municipality_debt_retired": 97000,
+    "municipality_general_revenue": 5594000,
+    "municipality_general_spending": 6221000,
+    "municipality_intergovernmental_revenue": 548000,
+    "municipality_property_tax": 206000,
+    "municipality_variable_spending": 2066000,
+    "population": 10206,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_issued": 450000,
+    "school_district_debt_retired": 1291000,
+    "school_district_general_revenue": 25797000,
+    "school_district_general_spending": 24170000,
+    "school_district_intergovernmental_revenue": 22475000,
+    "school_district_property_tax": 1606000
+   },
+   "jobs": 1882,
+   "school": {
+    "current_spending": 23445000,
+    "federal_revenue": 10399000,
+    "local_revenue": 6378000,
+    "pupils": 1240,
+    "revenue": 31584000,
+    "state_revenue": 14807000
+   }
+  },
+  "01133": {
+   "acs": {
+    "b25077": {
+     "est": 118900.0,
+     "se": 6207.294832826748
+    },
+    "b25103": {
+     "est": 380.0,
+     "se": 18.237082066869302
+    },
+    "b25107": {
+     "est": 183300.0,
+     "se": 65413.37386018237
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      5,
+      587500
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2021": {
+     "sf": [
+      0,
+      0
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2022": {
+     "sf": [
+      2,
+      445000
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2023": {
+     "sf": [
+      0,
+      0
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2024": {
+     "sf": [
+      1,
+      25000
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_issued": 425000,
+    "county_debt_retired": 733000,
+    "county_general_revenue": 20183000,
+    "county_general_spending": 12668000,
+    "county_intergovernmental_revenue": 9843000,
+    "county_property_tax": 3540000,
+    "county_transfer_tax": 182000,
+    "county_variable_spending": 6874000,
+    "municipality_debt_retired": 482000,
+    "municipality_general_revenue": 14715000,
+    "municipality_general_spending": 10269000,
+    "municipality_intergovernmental_revenue": 608000,
+    "municipality_property_tax": 1142000,
+    "municipality_variable_spending": 4487000,
+    "population": 23508,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_retired": 1490000,
+    "school_district_general_revenue": 57065000,
+    "school_district_general_spending": 56180000,
+    "school_district_intergovernmental_revenue": 47709000,
+    "school_district_property_tax": 4601000
+   },
+   "jobs": 6213,
+   "school": {
+    "current_spending": 54903000,
+    "federal_revenue": 11441000,
+    "local_revenue": 20951000,
+    "pupils": 3946,
+    "revenue": 69214000,
+    "state_revenue": 36822000
+   }
+  },
+  "01999": {
+   "acs": {},
+   "bps": null,
+   "cog": null,
+   "jobs": 77028,
+   "school": null
+  }
+ },
+ "decision": "D-460 (fiscal states lane)",
+ "files": [
+  {
+   "bytes": 18496426,
+   "file": "acsdt5y2024-b25077.dat",
+   "sha256": "89eb2153764a2330b23959d8bbc29b3a8f3016f087b990f2a8ea0d5096d9a816",
+   "source": "fiscal_acs5_values"
+  },
+  {
+   "bytes": 15291783,
+   "file": "acsdt5y2024-b25103.dat",
+   "sha256": "ba3a7cd0955d1d94d8e34632ba9e5e41780a97d4820fa7c534d23da7dfe2e1c8",
+   "source": "fiscal_acs5_values"
+  },
+  {
+   "bytes": 60658106,
+   "file": "acsdt5y2024-b25107.dat",
+   "sha256": "97e0ad8d74f9b825d72dc01c2c152791b526793ee94da67b1f9449908c9147e4",
+   "source": "fiscal_acs5_values"
+  },
+  {
+   "bytes": 369908,
+   "file": "co2020a.txt",
+   "sha256": "04efba6d3ffecd19340dece9d76d01343f8b97647617c79422c04e227e2d7293",
+   "source": "fiscal_bps_valuation"
+  },
+  {
+   "bytes": 10432,
+   "file": "st2020a.txt",
+   "sha256": "446533087cb10997e488f081d05a2f04179468a04bd543316c0167763965cfd4",
+   "source": "fiscal_bps_valuation"
+  },
+  {
+   "bytes": 372012,
+   "file": "co2021a.txt",
+   "sha256": "ce2c9aa7b7c036ddbc99d6dc398ddf71e4a0ad0fc2782db883b559ca264f14b6",
+   "source": "fiscal_bps_valuation"
+  },
+  {
+   "bytes": 10616,
+   "file": "st2021a.txt",
+   "sha256": "82fea768a93c91a702c91727d8dea64d2573f835dc9858b11d0e63a4092c524b",
+   "source": "fiscal_bps_valuation"
+  },
+  {
+   "bytes": 374937,
+   "file": "co2022a.txt",
+   "sha256": "0a88c16861ede81b04f8785e1c626e772510f33f1de9452f7592d86d308e2b5c",
+   "source": "fiscal_bps_valuation"
+  },
+  {
+   "bytes": 10731,
+   "file": "st2022a.txt",
+   "sha256": "c973dde1f227de2c825ac0ce20b604979291080c7a1f70e9c953bf5a13980790",
+   "source": "fiscal_bps_valuation"
+  },
+  {
+   "bytes": 374707,
+   "file": "co2023a.txt",
+   "sha256": "fab11d759e905ff61838b8dfa41c0f2082e150cad07a20c65ddd620a007aa158",
+   "source": "fiscal_bps_valuation"
+  },
+  {
+   "bytes": 10676,
+   "file": "st2023a.txt",
+   "sha256": "c3915919cc2b58ccb2be6c9e6000f064236aeaa9d032f9352d60c0f484b4a583",
+   "source": "fiscal_bps_valuation"
+  },
+  {
+   "bytes": 375214,
+   "file": "co2024a.txt",
+   "sha256": "a64c2dd19be96c469763c10d637575a584ef16a6878f451bba80c847bcafc8c6",
+   "source": "fiscal_bps_valuation"
+  },
+  {
+   "bytes": 10681,
+   "file": "st2024a.txt",
+   "sha256": "8dd34fb3bc362a0d6c1e6832161432dd833aff9be49ebebc128335635c59e7d0",
+   "source": "fiscal_bps_valuation"
+  },
+  {
+   "bytes": 9719280,
+   "file": "2022_Individual_Unit_File.zip",
+   "sha256": "c8de889f6b3320d3be347e3880607346d6440eda82705b26db2fa410fe6e83a5",
+   "source": "fiscal_cog_finance_2022"
+  },
+  {
+   "bytes": 8679168,
+   "file": "elsec23.txt",
+   "sha256": "db51c7cef12fbe388b231dc498d73a93549174c8783772462c4bd474c879afd0",
+   "source": "fiscal_school_finance_2023"
+  },
+  {
+   "bytes": 12919520,
+   "file": "cbp23co.zip",
+   "sha256": "e9539e96ceb91608ad44ab1cfc651d7c1ff9b88bddfe7a8ff64134ccde6e9603",
+   "source": "fiscal_cbp_jobs"
+  },
+  {
+   "bytes": 15576572,
+   "file": "csv_hal.zip",
+   "sha256": "db245f42d9f87e5a3ace9ed296eb66d9d1dd8d9dfb2ada4636d29e00159adad4",
+   "source": "fiscal_acs_pums"
+  },
+  {
+   "bytes": 34404076,
+   "file": "csv_pal.zip",
+   "sha256": "3f992848280da50573378195ae194bccf10a730aa2611c62ae817fc3e4a2aae8",
+   "source": "fiscal_acs_pums"
+  },
+  {
+   "bytes": 486485,
+   "file": "EC2223BASIC.zip",
+   "sha256": "a6e36d8584616ac18009ecf6b6473b5df3bd3b3c6ef24fc2b6037f7e6f9e9e4e",
+   "source": "census_econ_census_construction"
+  },
+  {
+   "bytes": 304441,
+   "file": "income-tax-rate-faq.html",
+   "sha256": "1e201e52f37fa3c356aff0094721cb6a0336babd12504c6bb5cae18433324908",
+   "source": "fiscal_al_tax_rates"
+  },
+  {
+   "bytes": 231021,
+   "file": "income-tax-filing-information.html",
+   "sha256": "3baf55b621e63aa27cb1e396d8276b1be1be2faddc19cbde0935b8e5ca711238",
+   "source": "fiscal_al_tax_rates"
+  },
+  {
+   "bytes": 78624,
+   "file": "25stddeduction40.pdf",
+   "sha256": "7739358471308fee80d3e2efc905b3077230f81e9e25b7bb229bc9e4da80e7e4",
+   "source": "fiscal_al_tax_rates"
+  },
+  {
+   "bytes": 297422,
+   "file": "state-sales-use-tax-rates.html",
+   "sha256": "658d66624b006f6cb5af3495d04963461226235180d89d55096ae56d9b6e4a1e",
+   "source": "fiscal_al_tax_rates"
+  },
+  {
+   "bytes": 273107,
+   "file": "recordation-tax.html",
+   "sha256": "75612102add0206b2a654273c8da3ba945d692965e3b4b92825747a7609cc573",
+   "source": "fiscal_al_tax_rates"
+  },
+  {
+   "bytes": 17917916,
+   "file": "acsdt5y2024-b19013.dat",
+   "sha256": "b25a176b0e6c339b6f3a2a0d3d8446bf06f5f080b4395993ec9a8313efb1c229",
+   "source": "fiscal_acs5_values"
+  },
+  {
+   "bytes": 45827971,
+   "file": "acsdt5y2024-b11001.dat",
+   "sha256": "77200c3d9c0d99773bc7f78208bc96f25170e5d4d175a5de320620b478ceaff5",
+   "source": "fiscal_acs5_values"
+  }
+ ],
+ "income_basis": {
+  "counties": {
+   "01001": {
+    "married_couple_share": 0.52,
+    "median_household_income": 72481.0
+   },
+   "01003": {
+    "married_couple_share": 0.5688,
+    "median_household_income": 78775.0
+   },
+   "01005": {
+    "married_couple_share": 0.3772,
+    "median_household_income": 46042.0
+   },
+   "01007": {
+    "married_couple_share": 0.531,
+    "median_household_income": 52541.0
+   },
+   "01009": {
+    "married_couple_share": 0.544,
+    "median_household_income": 64190.0
+   },
+   "01011": {
+    "married_couple_share": 0.3045,
+    "median_household_income": 31310.0
+   },
+   "01013": {
+    "married_couple_share": 0.395,
+    "median_household_income": 44755.0
+   },
+   "01015": {
+    "married_couple_share": 0.4178,
+    "median_household_income": 55029.0
+   },
+   "01017": {
+    "married_couple_share": 0.4294,
+    "median_household_income": 49656.0
+   },
+   "01019": {
+    "married_couple_share": 0.5104,
+    "median_household_income": 53863.0
+   },
+   "01021": {
+    "married_couple_share": 0.5178,
+    "median_household_income": 65603.0
+   },
+   "01023": {
+    "married_couple_share": 0.4721,
+    "median_household_income": 47813.0
+   },
+   "01025": {
+    "married_couple_share": 0.4437,
+    "median_household_income": 49249.0
+   },
+   "01027": {
+    "married_couple_share": 0.5538,
+    "median_household_income": 55250.0
+   },
+   "01029": {
+    "married_couple_share": 0.5087,
+    "median_household_income": 55345.0
+   },
+   "01031": {
+    "married_couple_share": 0.4897,
+    "median_household_income": 68353.0
+   },
+   "01033": {
+    "married_couple_share": 0.4397,
+    "median_household_income": 60628.0
+   },
+   "01035": {
+    "married_couple_share": 0.4064,
+    "median_household_income": 41327.0
+   },
+   "01037": {
+    "married_couple_share": 0.4341,
+    "median_household_income": 57355.0
+   },
+   "01039": {
+    "married_couple_share": 0.4949,
+    "median_household_income": 52456.0
+   },
+   "01041": {
+    "married_couple_share": 0.4309,
+    "median_household_income": 48560.0
+   },
+   "01043": {
+    "married_couple_share": 0.5473,
+    "median_household_income": 62656.0
+   },
+   "01045": {
+    "married_couple_share": 0.4243,
+    "median_household_income": 54963.0
+   },
+   "01047": {
+    "married_couple_share": 0.3058,
+    "median_household_income": 35627.0
+   },
+   "01049": {
+    "married_couple_share": 0.5382,
+    "median_household_income": 51204.0
+   },
+   "01051": {
+    "married_couple_share": 0.5173,
+    "median_household_income": 78243.0
+   },
+   "01053": {
+    "married_couple_share": 0.4325,
+    "median_household_income": 48225.0
+   },
+   "01055": {
+    "married_couple_share": 0.4725,
+    "median_household_income": 54563.0
+   },
+   "01057": {
+    "married_couple_share": 0.5223,
+    "median_household_income": 49488.0
+   },
+   "01059": {
+    "married_couple_share": 0.5208,
+    "median_household_income": 53338.0
+   },
+   "01061": {
+    "married_couple_share": 0.5031,
+    "median_household_income": 52771.0
+   },
+   "01063": {
+    "married_couple_share": 0.2924,
+    "median_household_income": 29200.0
+   },
+   "01065": {
+    "married_couple_share": 0.3261,
+    "median_household_income": 39250.0
+   },
+   "01067": {
+    "married_couple_share": 0.5127,
+    "median_household_income": 59931.0
+   },
+   "01069": {
+    "married_couple_share": 0.4408,
+    "median_household_income": 58626.0
+   },
+   "01071": {
+    "married_couple_share": 0.4848,
+    "median_household_income": 51908.0
+   },
+   "01073": {
+    "married_couple_share": 0.3964,
+    "median_household_income": 66388.0
+   },
+   "01075": {
+    "married_couple_share": 0.5311,
+    "median_household_income": 50000.0
+   },
+   "01077": {
+    "married_couple_share": 0.4798,
+    "median_household_income": 62649.0
+   },
+   "01079": {
+    "married_couple_share": 0.5342,
+    "median_household_income": 66071.0
+   },
+   "01081": {
+    "married_couple_share": 0.4566,
+    "median_household_income": 65824.0
+   },
+   "01083": {
+    "married_couple_share": 0.5481,
+    "median_household_income": 83629.0
+   },
+   "01085": {
+    "married_couple_share": 0.3532,
+    "median_household_income": 37052.0
+   },
+   "01087": {
+    "married_couple_share": 0.2768,
+    "median_household_income": 43707.0
+   },
+   "01089": {
+    "married_couple_share": 0.4696,
+    "median_household_income": 86499.0
+   },
+   "01091": {
+    "married_couple_share": 0.3635,
+    "median_household_income": 43825.0
+   },
+   "01093": {
+    "married_couple_share": 0.4872,
+    "median_household_income": 50088.0
+   },
+   "01095": {
+    "married_couple_share": 0.5087,
+    "median_household_income": 62571.0
+   },
+   "01097": {
+    "married_couple_share": 0.4192,
+    "median_household_income": 58880.0
+   },
+   "01099": {
+    "married_couple_share": 0.4422,
+    "median_household_income": 42292.0
+   },
+   "01101": {
+    "married_couple_share": 0.3415,
+    "median_household_income": 59386.0
+   },
+   "01103": {
+    "married_couple_share": 0.4752,
+    "median_household_income": 68845.0
+   },
+   "01105": {
+    "married_couple_share": 0.3657,
+    "median_household_income": 37654.0
+   },
+   "01107": {
+    "married_couple_share": 0.4225,
+    "median_household_income": 46274.0
+   },
+   "01109": {
+    "married_couple_share": 0.3778,
+    "median_household_income": 48677.0
+   },
+   "01111": {
+    "married_couple_share": 0.5023,
+    "median_household_income": 52338.0
+   },
+   "01113": {
+    "married_couple_share": 0.4086,
+    "median_household_income": 51197.0
+   },
+   "01115": {
+    "married_couple_share": 0.5518,
+    "median_household_income": 77463.0
+   },
+   "01117": {
+    "married_couple_share": 0.6016,
+    "median_household_income": 97961.0
+   },
+   "01119": {
+    "married_couple_share": 0.3431,
+    "median_household_income": 33310.0
+   },
+   "01121": {
+    "married_couple_share": 0.4444,
+    "median_household_income": 57776.0
+   },
+   "01123": {
+    "married_couple_share": 0.4463,
+    "median_household_income": 59356.0
+   },
+   "01125": {
+    "married_couple_share": 0.4402,
+    "median_household_income": 66231.0
+   },
+   "01127": {
+    "married_couple_share": 0.4789,
+    "median_household_income": 56509.0
+   },
+   "01129": {
+    "married_couple_share": 0.592,
+    "median_household_income": 61042.0
+   },
+   "01131": {
+    "married_couple_share": 0.321,
+    "median_household_income": 40640.0
+   },
+   "01133": {
+    "married_couple_share": 0.5705,
+    "median_household_income": 57256.0
+   }
+  },
+  "source": "ACS 2020-2024 5-year, tables B19013 and B11001 (fiscal_acs5_values)"
+ },
+ "rates": {
+  "local_sales_tax": {},
+  "local_transfer_tax_split": null,
+  "not_read": {
+   "local_income_tax": "Local occupational taxes on wages (levied by some Alabama cities and counties) are not read in this pass, so local tax on construction wages is not counted.",
+   "local_sales_tax": "County and city sales tax rates are not read in this pass, so local sales tax on materials is not counted."
+  },
+  "rates": {
+   "personal_income_tax": {
+    "brackets": {
+     "joint": [
+      [
+       1000,
+       0.02
+      ],
+      [
+       6000,
+       0.04
+      ],
+      [
+       null,
+       0.05
+      ]
+     ],
+     "single": [
+      [
+       500,
+       0.02
+      ],
+      [
+       3000,
+       0.04
+      ],
+      [
+       null,
+       0.05
+      ]
+     ]
+    },
+    "citation": "Code of Alabama 1975, 40-18-5 (rates and brackets), 40-18-15 (standard deduction) and 40-18-19 (personal exemption), as published by the Alabama Department of Revenue",
+    "exemption": {
+     "joint": 3000,
+     "single": 1500
+    },
+    "income_basis": "ACS 2020-2024 5-year B19013 (median household income) and B11001 (married-couple share of households), county",
+    "label": "estimated",
+    "source": "fiscal_al_tax_rates (Alabama Department of Revenue, income tax rate page, filing information page and 2025 Form 40 standard deduction chart)",
+    "standard_deduction": {
+     "joint": 5000,
+     "single": 2500
+    },
+    "value": null,
+    "why_estimated": "The brackets, standard deductions and exemptions are statutory, as published by the Alabama Department of Revenue; the household the rate is worked out for (the county median household income, married couples filing jointly and other households singly, no dependents, standard deduction) is an assumption, applied to construction wages. The standard deduction used is the amount for adjusted gross income of $35,500 and above (it is larger below that), and the deduction Alabama allows for federal income tax paid is not applied, so the rate leans high."
+   },
+   "realty_transfer_tax_state": {
+    "citation": "Code of Alabama 1975, 40-22-1",
+    "label": "estimated",
+    "note": "The county third of the deed tax is not counted, because this calculation does not yet carry a county transfer tax.",
+    "source": "fiscal_al_tax_rates (Alabama Department of Revenue, Recordation Tax page)",
+    "value": 0.00066667,
+    "why_estimated": "The deed tax is $0.50 per $500 of value (0.1 percent); two thirds of it goes to the State General Fund and one third to the county, so the state share is two thirds of 0.1 percent."
+   },
+   "sales_use_tax_state": {
+    "citation": "Code of Alabama 1975, 40-23-2 and 40-23-61",
+    "label": "measured",
+    "note": "Applied to building materials as for the other states; Alabama guidance on how contractors are taxed on materials was not read. County and city sales taxes are not added.",
+    "source": "fiscal_al_tax_rates (Alabama Department of Revenue, State Sales, Use, Rental and Lodgings Tax Rates page)",
+    "value": 0.04
+   }
+  }
+ },
+ "rates_not_available": null,
+ "reproduce": {
+  "build": "uv run --frozen python -m pipeline.fiscal_inputs --state 01 --public-only",
+  "check": "each file's SHA-256 under files; pipeline/fiscal_fetch.py re-downloads through the source guard (pipeline/source_access.py, pipeline/http.py)",
+  "fetch": "uv run --frozen python -m pipeline.fiscal_fetch --state 01"
+ },
+ "sources": {
+  "census_econ_census_construction": {
+   "access_date": "2026-10-26",
+   "files": {
+    "EC2223BASIC.zip": "2026-11-14"
+   },
+   "license": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+   "name": "Economic Census, construction sector basic statistics (2017 and 2022), for the general-contractor overhead and profit share of residential building",
+   "publisher": "U.S. Census Bureau",
+   "terms_url": "https://www.census.gov/about/policies/open-gov/open-data.html",
+   "url": "https://www2.census.gov/programs-surveys/economic-census/data/",
+   "version": "2017 and 2022 Economic Census, sector 23 basic statistics"
+  },
+  "fiscal_acs5_values": {
+   "access_date": "2026-11-08",
+   "files": {
+    "acsdt5y2024-b11001.dat": "2026-11-11",
+    "acsdt5y2024-b19013.dat": "2026-11-11",
+    "acsdt5y2024-b25077.dat": "2026-11-11",
+    "acsdt5y2024-b25103.dat": "2026-11-11",
+    "acsdt5y2024-b25107.dat": "2026-11-11"
+   },
+   "license": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+   "name": "American Community Survey 5-year, B25077 median value, B25103 median real estate taxes and B25107 median value by year built, with margins of error, for the ranges of new-home values and tax rates",
+   "publisher": "U.S. Census Bureau",
+   "terms_url": "https://www.census.gov/about/policies/open-gov/open-data.html",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/",
+   "version": "ACS 2020-2024 5-year estimates, table-based Summary File"
+  },
+  "fiscal_acs_pums": {
+   "access_date": "2026-11-08",
+   "files": {
+    "csv_hal.zip": "2026-12-10",
+    "csv_pal.zip": "2026-12-10"
+   },
+   "license": "Public domain (U.S. Government work, 17 U.S.C. 105); PUMS protects confidentiality by design, only aggregates are published here",
+   "name": "ACS 2020-2024 5-year PUMS, housing and person files by state, for people and public-school pupils per home by building type and the yearly owner turnover rate",
+   "publisher": "U.S. Census Bureau",
+   "terms_url": "https://www.census.gov/about/policies/open-gov/open-data.html",
+   "url": "https://www2.census.gov/programs-surveys/acs/data/pums/",
+   "version": "ACS 2020-2024 5-year PUMS"
+  },
+  "fiscal_al_tax_rates": {
+   "access_date": "2026-12-10",
+   "files": {
+    "25stddeduction40.pdf": "2026-12-10",
+    "income-tax-filing-information.html": "2026-12-10",
+    "income-tax-rate-faq.html": "2026-12-10",
+    "recordation-tax.html": "2026-12-10",
+    "state-sales-use-tax-rates.html": "2026-12-10"
+   },
+   "license": "Public government record; statutory tax rates are facts of law (Code of Alabama 1975, 40-23-2, 40-18-5, 40-18-15, 40-18-19, 40-22-1), stated with citation",
+   "name": "Alabama Department of Revenue pages (state sales and use tax, individual income tax rates, standard deduction and exemptions, deed tax) for the fiscal calculation",
+   "publisher": "State of Alabama, Department of Revenue",
+   "terms_url": "https://www.revenue.alabama.gov/disclaimer/",
+   "url": "https://www.revenue.alabama.gov/",
+   "version": "Pages as read 2026-12-10"
+  },
+  "fiscal_bps_valuation": {
+   "access_date": "2026-11-08",
+   "files": {
+    "co2020a.txt": "2026-11-14",
+    "co2021a.txt": "2026-11-14",
+    "co2022a.txt": "2026-11-14",
+    "co2023a.txt": "2026-11-14",
+    "co2024a.txt": "2026-11-14",
+    "st2020a.txt": "2026-11-14",
+    "st2021a.txt": "2026-11-14",
+    "st2022a.txt": "2026-11-14",
+    "st2023a.txt": "2026-11-14",
+    "st2024a.txt": "2026-11-14"
+   },
+   "license": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+   "name": "Building Permits Survey, county and state annual files 2020-2024, for construction value per home by building size and the mix of new homes",
+   "publisher": "U.S. Census Bureau",
+   "terms_url": "https://www.census.gov/about/policies/open-gov/open-data.html",
+   "url": "https://www2.census.gov/econ/bps/",
+   "version": "Annual files, survey years 2020-2024"
+  },
+  "fiscal_cbp_jobs": {
+   "access_date": "2026-11-08",
+   "files": {
+    "cbp23co.zip": "2026-11-14"
+   },
+   "license": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+   "name": "County Business Patterns 2023, county file, for jobs per county (the residential share of local spending, residents over residents plus jobs)",
+   "publisher": "U.S. Census Bureau",
+   "terms_url": "https://www.census.gov/about/policies/open-gov/open-data.html",
+   "url": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/",
+   "version": "CBP 2023"
+  },
+  "fiscal_cog_finance_2022": {
+   "access_date": "2026-11-08",
+   "files": {
+    "2022_Individual_Unit_File.zip": "2026-11-14"
+   },
+   "license": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+   "name": "2022 Census of Governments, Finance, Individual Unit File (each government's revenue and spending by item code), for per-resident service costs and property tax shares by level of government",
+   "publisher": "U.S. Census Bureau",
+   "terms_url": "https://www.census.gov/about/policies/open-gov/open-data.html",
+   "url": "https://www2.census.gov/programs-surveys/gov-finances/tables/2022/",
+   "version": "2022 Census of Governments: Finance, individual unit file as posted 2026-08-04 (data file dated 2026-07-15)"
+  },
+  "fiscal_school_finance_2023": {
+   "access_date": "2026-11-08",
+   "files": {
+    "elsec23.txt": "2026-11-11"
+   },
+   "license": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+   "name": "Annual Survey of School System Finances, fiscal year 2023, individual unit file (elsec23.txt), for spending per pupil and the state and local shares of school revenue",
+   "publisher": "U.S. Census Bureau",
+   "terms_url": "https://www.census.gov/about/policies/open-gov/open-data.html",
+   "url": "https://www2.census.gov/programs-surveys/school-finances/tables/2023/secondary-education-finance/",
+   "version": "FY 2023 (school year 2022-23)"
+  }
+ },
+ "state": {
+  "bps": {
+   "2020": {
+    "sf": [
+     17551,
+     4024112000
+    ],
+    "u2": [
+     114,
+     13920000
+    ],
+    "u34": [
+     192,
+     18764000
+    ],
+    "u5": [
+     2125,
+     301896000
+    ]
+   },
+   "2021": {
+    "sf": [
+     17879,
+     4323650000
+    ],
+    "u2": [
+     98,
+     15617000
+    ],
+    "u34": [
+     199,
+     16749000
+    ],
+    "u5": [
+     3924,
+     460158000
+    ]
+   },
+   "2022": {
+    "sf": [
+     15961,
+     4154464000
+    ],
+    "u2": [
+     228,
+     27226000
+    ],
+    "u34": [
+     139,
+     19461000
+    ],
+    "u5": [
+     3171,
+     503273000
+    ]
+   },
+   "2023": {
+    "sf": [
+     16298,
+     4460009000
+    ],
+    "u2": [
+     268,
+     39784000
+    ],
+    "u34": [
+     129,
+     23406000
+    ],
+    "u5": [
+     3642,
+     560513000
+    ]
+   },
+   "2024": {
+    "sf": [
+     17423,
+     4858585000
+    ],
+    "u2": [
+     212,
+     42339000
+    ],
+    "u34": [
+     141,
+     30859000
+    ],
+    "u5": [
+     2949,
+     464105000
+    ]
+   }
+  },
+  "bps_california": {
+   "2020": {
+    "sf": [
+     59043,
+     16507110000
+    ],
+    "u2": [
+     2140,
+     403077000
+    ],
+    "u34": [
+     1677,
+     327938000
+    ],
+    "u5": [
+     43215,
+     8184995000
+    ]
+   },
+   "2021": {
+    "sf": [
+     65890,
+     18779857000
+    ],
+    "u2": [
+     2408,
+     531442000
+    ],
+    "u34": [
+     1631,
+     353962000
+    ],
+    "u5": [
+     49507,
+     9059617000
+    ]
+   },
+   "2022": {
+    "sf": [
+     63628,
+     18519075000
+    ],
+    "u2": [
+     2602,
+     524570000
+    ],
+    "u34": [
+     1778,
+     371251000
+    ],
+    "u5": [
+     52772,
+     9606382000
+    ]
+   },
+   "2023": {
+    "sf": [
+     58534,
+     17917089000
+    ],
+    "u2": [
+     2458,
+     513578000
+    ],
+    "u34": [
+     1444,
+     396185000
+    ],
+    "u5": [
+     49324,
+     9036498000
+    ]
+   },
+   "2024": {
+    "sf": [
+     61143,
+     19271917000
+    ],
+    "u2": [
+     3232,
+     597746000
+    ],
+    "u34": [
+     1085,
+     259672000
+    ],
+    "u5": [
+     36085,
+     6668228000
+    ]
+   }
+  },
+  "cog": {
+   "population": 4921532
+  },
+  "econ_census": {
+   "mf": {
+    "materials_share": {
+     "high": 0.50787,
+     "low": 0.34011
+    },
+    "naics": "236116",
+    "subcontracted_share": 0.51218,
+    "wage_share": {
+     "high": 0.11539,
+     "low": 0.02558
+    }
+   },
+   "remodel": {
+    "materials_share": {
+     "high": 0.46359,
+     "low": 0.40126
+    },
+    "naics": "236118",
+    "subcontracted_share": 0.19029,
+    "wage_share": {
+     "high": 0.14175,
+     "low": 0.10838
+    }
+   },
+   "sf": {
+    "materials_share": {
+     "high": 0.49597,
+     "low": 0.40825
+    },
+    "naics": "236115",
+    "subcontracted_share": 0.26781,
+    "wage_share": {
+     "high": 0.11036,
+     "low": 0.0634
+    }
+   },
+   "trades_materials_share": 0.32753,
+   "trades_wage_share": 0.17535
+  },
+  "pums": {
+   "adu_proxy": {
+    "homes_weighted": 50327,
+    "persons_per_home": {
+     "est": 1.42897,
+     "se": 0.01972
+    },
+    "pupils_per_home": {
+     "est": 0.07276,
+     "se": 0.00737
+    },
+    "sample_homes": 2505,
+    "vacant_share": {
+     "est": 0.22509,
+     "se": 0.00913
+    }
+   },
+   "all_homes": {
+    "homes_weighted": 1997245,
+    "persons_per_home": {
+     "est": 2.34718,
+     "se": 0.00578
+    },
+    "pupils_per_home": {
+     "est": 0.35107,
+     "se": 0.00183
+    },
+    "sample_homes": 100683
+   },
+   "mf": {
+    "homes_weighted": 36498,
+    "persons_per_home": {
+     "est": 1.64557,
+     "se": 0.03498
+    },
+    "pupils_per_home": {
+     "est": 0.13006,
+     "se": 0.01932
+    },
+    "sample_homes": 1164,
+    "vacant_share": {
+     "est": 0.20949,
+     "se": 0.01195
+    }
+   },
+   "mm": {
+    "homes_weighted": 10405,
+    "persons_per_home": {
+     "est": 1.9432,
+     "se": 0.08525
+    },
+    "pupils_per_home": {
+     "est": 0.24411,
+     "se": 0.04241
+    },
+    "sample_homes": 364,
+    "vacant_share": {
+     "est": 0.14186,
+     "se": 0.02493
+    }
+   },
+   "movers_into_homes_built_2020_on_from_another_state": {
+    "est": 0.26922,
+    "se": 0.02998
+   },
+   "owner_turnover_per_year": {
+    "est": 0.05756,
+    "se": 0.00111
+   },
+   "renter_turnover_per_year": {
+    "est": 0.26922,
+    "se": 0.00387
+   },
+   "sf": {
+    "homes_weighted": 185917,
+    "persons_per_home": {
+     "est": 2.75785,
+     "se": 0.01928
+    },
+    "pupils_per_home": {
+     "est": 0.49166,
+     "se": 0.01217
+    },
+    "sample_homes": 8642,
+    "vacant_share": {
+     "est": 0.07422,
+     "se": 0.00379
+    }
+   }
+  },
+  "pums_not_available": null
+ },
+ "state_fips": "01",
+ "state_name": "Alabama",
+ "what": "Inputs of the fiscal calculation that do not depend on the model run (D-460): aggregates only, every block names its source files with SHA-256. The run's fields (new-home value, effective tax rate, fees, current-law and scenario homes) are added by pipeline/fiscal_inputs.py when the state's published run exists."
+}
