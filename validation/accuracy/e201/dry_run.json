@@ -1,21 +1,21 @@
 {
  "experiment": "E-201",
- "decision": "D-494",
+ "decision": "D-497",
  "result": "pass",
- "commit": "fc4761c3893aed9eee2ef62ecfbd8d80a70e310e",
- "ran_utc": "2026-12-11T01:42:30Z",
+ "commit": "88b74db9dd48a0db4cfcbe5e23fb84426a5c0841",
+ "ran_utc": "2026-12-11T03:04:58Z",
  "what": "pipeline/montana_dry_run.py dry-run (guard G-F): the E-201 lock and scoring path end to end in seven sparse throwaway clones of this commit, each with its own bare remote and montana-score tracking origin/montana-score: check, the registration copy committed and tagged, the lock (refused on an unclean tree, then written and committed through the hooks, then refused a second time), the shared unlock, the date refusal, the score on synthetic annual state files, the result committed and pushed, a second score refused; one case per verdict branch, not posted included",
- "registration_sha256_at_commit": "3de9f6e4af28a567a6ec326aac338d2092c544780f5a2dbc2b8bc0768e192eb6",
+ "registration_sha256_at_commit": "bbf1935461dbc50ed97b1fab9f5f6d96aee6ceaa86c0c8ea458f30dfe2d1557d",
  "synthetic_inputs": "validation/accuracy/e201/dry_run/synthetic_inputs.json",
  "synthetic_sha256": "c7a634317bd5e3d330fe337686857b39fe1fa81510dca647cb1c41b6e0750636",
  "code_sha256": [
   {
    "path": "pipeline/montana_score.py",
-   "sha256": "da742ee1aa8b24fbf204e424beaa6bfaf492f45d09f214afc92b6c328951803c"
+   "sha256": "87579c6ad90e316a4c57d10840dca3962bca4f2638f78667d4e82b6d4780b12c"
   },
   {
    "path": "pipeline/montana_dry_run.py",
-   "sha256": "e3c6fcdaf4ae394ea9d28f38e50c0ca76a7a16813b1d1a6b5cb0a70be4049136"
+   "sha256": "cf6aadf094754f559dd19aa9bd1f904144459af553a0e77f19b6cbf3c733ab5f"
   },
   {
    "path": "pipeline/scoring_unlock.py",
@@ -23,7 +23,7 @@
   },
   {
    "path": "tools/prereg_lint.py",
-   "sha256": "a2028757e5e98dc6886cb3da3f746f76383996e60553b7cb3bc62fbf1ca2a04a"
+   "sha256": "b6230d3194fa68d899002dda0ba13808ac3f8426a40481c95ea81b73a478072a"
   },
   {
    "path": "pipeline/http.py",
@@ -173,6 +173,16 @@
     "detail": "     \nPASS  R18  No API keys required                      \nPASS  R19  Copy guide: no banned words               \nPASS  R20  Registrations carry test guards G-A to G-G\n            1 registrations linted, 0 grandfathered (before D-338)\n\nRules Gate: all applicable checks passed\nno-inspection rule lifted (D-284): nothing to scan\nPASS  R11  AI-use log updated\n\nRules Gate: all applicable checks passed\n"
    },
    {
+    "step": "the lock refuses when a pinned scoring file differs from the G-F record's SHA-256; nothing written",
+    "ok": true,
+    "detail": "lock refused, nothing written:\n  pinned scoring code differs from the code the G-F dry run ran (rerun G-F and amend the registration before the freeze tag): pipeline/bandwidth.py\n"
+   },
+   {
+    "step": "the matching G-F record commits through the hooks and pushes; the freeze tag moves to it (clone only)",
+    "ok": true,
+    "detail": "     \nPASS  R18  No API keys required                      \nPASS  R19  Copy guide: no banned words               \nPASS  R20  Registrations carry test guards G-A to G-G\n            0 registrations linted, 0 grandfathered (before D-338)\n\nRules Gate: all applicable checks passed\nno-inspection rule lifted (D-284): nothing to scan\nPASS  R11  AI-use log updated\n\nRules Gate: all applicable checks passed\n"
+   },
+   {
     "step": "the lock refuses an unclean tree at the freeze tag; nothing written",
     "ok": true,
     "detail": "lock refused, nothing written:\n  the tree is not clean at the freeze tag\n"
@@ -194,7 +204,7 @@
    {
     "step": "a second lock is refused (locked once, never overwritten); nothing written",
     "ok": true,
-    "detail": "lock refused, nothing written:\n  a lock already exists (now or in git history): the forecast is locked once and never overwritten\n  HEAD 0f386fd4dd34 is not the freeze tag's commit 336915a776f7: lock from a checkout at the tag\n"
+    "detail": "lock refused, nothing written:\n  a lock already exists (now or in git history): the forecast is locked once and never overwritten\n  HEAD feaadc70dcd6 is not the freeze tag's commit fae83f57115e: lock from a checkout at the tag\n"
    },
    {
     "step": "score refused before the unlock and review record exist; nothing read",
@@ -272,6 +282,16 @@
     "detail": "     \nPASS  R18  No API keys required                      \nPASS  R19  Copy guide: no banned words               \nPASS  R20  Registrations carry test guards G-A to G-G\n            1 registrations linted, 0 grandfathered (before D-338)\n\nRules Gate: all applicable checks passed\nno-inspection rule lifted (D-284): nothing to scan\nPASS  R11  AI-use log updated\n\nRules Gate: all applicable checks passed\n"
    },
    {
+    "step": "the lock refuses when a pinned scoring file differs from the G-F record's SHA-256; nothing written",
+    "ok": true,
+    "detail": "lock refused, nothing written:\n  pinned scoring code differs from the code the G-F dry run ran (rerun G-F and amend the registration before the freeze tag): pipeline/bandwidth.py\n"
+   },
+   {
+    "step": "the matching G-F record commits through the hooks and pushes; the freeze tag moves to it (clone only)",
+    "ok": true,
+    "detail": "     \nPASS  R18  No API keys required                      \nPASS  R19  Copy guide: no banned words               \nPASS  R20  Registrations carry test guards G-A to G-G\n            0 registrations linted, 0 grandfathered (before D-338)\n\nRules Gate: all applicable checks passed\nno-inspection rule lifted (D-284): nothing to scan\nPASS  R11  AI-use log updated\n\nRules Gate: all applicable checks passed\n"
+   },
+   {
     "step": "the lock refuses an unclean tree at the freeze tag; nothing written",
     "ok": true,
     "detail": "lock refused, nothing written:\n  the tree is not clean at the freeze tag\n"
@@ -293,7 +313,7 @@
    {
     "step": "a second lock is refused (locked once, never overwritten); nothing written",
     "ok": true,
-    "detail": "lock refused, nothing written:\n  a lock already exists (now or in git history): the forecast is locked once and never overwritten\n  HEAD b215adb09a2f is not the freeze tag's commit f346f3625600: lock from a checkout at the tag\n"
+    "detail": "lock refused, nothing written:\n  a lock already exists (now or in git history): the forecast is locked once and never overwritten\n  HEAD a5c3b809685f is not the freeze tag's commit f78a1091b309: lock from a checkout at the tag\n"
    },
    {
     "step": "score refused before the unlock and review record exist; nothing read",
@@ -371,6 +391,16 @@
     "detail": "     \nPASS  R18  No API keys required                      \nPASS  R19  Copy guide: no banned words               \nPASS  R20  Registrations carry test guards G-A to G-G\n            1 registrations linted, 0 grandfathered (before D-338)\n\nRules Gate: all applicable checks passed\nno-inspection rule lifted (D-284): nothing to scan\nPASS  R11  AI-use log updated\n\nRules Gate: all applicable checks passed\n"
    },
    {
+    "step": "the lock refuses when a pinned scoring file differs from the G-F record's SHA-256; nothing written",
+    "ok": true,
+    "detail": "lock refused, nothing written:\n  pinned scoring code differs from the code the G-F dry run ran (rerun G-F and amend the registration before the freeze tag): pipeline/bandwidth.py\n"
+   },
+   {
+    "step": "the matching G-F record commits through the hooks and pushes; the freeze tag moves to it (clone only)",
+    "ok": true,
+    "detail": "     \nPASS  R18  No API keys required                      \nPASS  R19  Copy guide: no banned words               \nPASS  R20  Registrations carry test guards G-A to G-G\n            0 registrations linted, 0 grandfathered (before D-338)\n\nRules Gate: all applicable checks passed\nno-inspection rule lifted (D-284): nothing to scan\nPASS  R11  AI-use log updated\n\nRules Gate: all applicable checks passed\n"
+   },
+   {
     "step": "the lock refuses an unclean tree at the freeze tag; nothing written",
     "ok": true,
     "detail": "lock refused, nothing written:\n  the tree is not clean at the freeze tag\n"
@@ -392,7 +422,7 @@
    {
     "step": "a second lock is refused (locked once, never overwritten); nothing written",
     "ok": true,
-    "detail": "lock refused, nothing written:\n  a lock already exists (now or in git history): the forecast is locked once and never overwritten\n  HEAD f925831be94d is not the freeze tag's commit b1bed1140013: lock from a checkout at the tag\n"
+    "detail": "lock refused, nothing written:\n  a lock already exists (now or in git history): the forecast is locked once and never overwritten\n  HEAD e84509a9b540 is not the freeze tag's commit 49d2b30815db: lock from a checkout at the tag\n"
    },
    {
     "step": "score refused before the unlock and review record exist; nothing read",
@@ -470,6 +500,16 @@
     "detail": "     \nPASS  R18  No API keys required                      \nPASS  R19  Copy guide: no banned words               \nPASS  R20  Registrations carry test guards G-A to G-G\n            1 registrations linted, 0 grandfathered (before D-338)\n\nRules Gate: all applicable checks passed\nno-inspection rule lifted (D-284): nothing to scan\nPASS  R11  AI-use log updated\n\nRules Gate: all applicable checks passed\n"
    },
    {
+    "step": "the lock refuses when a pinned scoring file differs from the G-F record's SHA-256; nothing written",
+    "ok": true,
+    "detail": "lock refused, nothing written:\n  pinned scoring code differs from the code the G-F dry run ran (rerun G-F and amend the registration before the freeze tag): pipeline/bandwidth.py\n"
+   },
+   {
+    "step": "the matching G-F record commits through the hooks and pushes; the freeze tag moves to it (clone only)",
+    "ok": true,
+    "detail": "     \nPASS  R18  No API keys required                      \nPASS  R19  Copy guide: no banned words               \nPASS  R20  Registrations carry test guards G-A to G-G\n            0 registrations linted, 0 grandfathered (before D-338)\n\nRules Gate: all applicable checks passed\nno-inspection rule lifted (D-284): nothing to scan\nPASS  R11  AI-use log updated\n\nRules Gate: all applicable checks passed\n"
+   },
+   {
     "step": "the lock refuses an unclean tree at the freeze tag; nothing written",
     "ok": true,
     "detail": "lock refused, nothing written:\n  the tree is not clean at the freeze tag\n"
@@ -491,7 +531,7 @@
    {
     "step": "a second lock is refused (locked once, never overwritten); nothing written",
     "ok": true,
-    "detail": "lock refused, nothing written:\n  a lock already exists (now or in git history): the forecast is locked once and never overwritten\n  HEAD 053095a57ec8 is not the freeze tag's commit 35a5c3b96b25: lock from a checkout at the tag\n"
+    "detail": "lock refused, nothing written:\n  a lock already exists (now or in git history): the forecast is locked once and never overwritten\n  HEAD a0cc189fe4e8 is not the freeze tag's commit 7a4e74587489: lock from a checkout at the tag\n"
    },
    {
     "step": "score refused before the unlock and review record exist; nothing read",
@@ -569,6 +609,16 @@
     "detail": "     \nPASS  R18  No API keys required                      \nPASS  R19  Copy guide: no banned words               \nPASS  R20  Registrations carry test guards G-A to G-G\n            1 registrations linted, 0 grandfathered (before D-338)\n\nRules Gate: all applicable checks passed\nno-inspection rule lifted (D-284): nothing to scan\nPASS  R11  AI-use log updated\n\nRules Gate: all applicable checks passed\n"
    },
    {
+    "step": "the lock refuses when a pinned scoring file differs from the G-F record's SHA-256; nothing written",
+    "ok": true,
+    "detail": "lock refused, nothing written:\n  pinned scoring code differs from the code the G-F dry run ran (rerun G-F and amend the registration before the freeze tag): pipeline/bandwidth.py\n"
+   },
+   {
+    "step": "the matching G-F record commits through the hooks and pushes; the freeze tag moves to it (clone only)",
+    "ok": true,
+    "detail": "     \nPASS  R18  No API keys required                      \nPASS  R19  Copy guide: no banned words               \nPASS  R20  Registrations carry test guards G-A to G-G\n            0 registrations linted, 0 grandfathered (before D-338)\n\nRules Gate: all applicable checks passed\nno-inspection rule lifted (D-284): nothing to scan\nPASS  R11  AI-use log updated\n\nRules Gate: all applicable checks passed\n"
+   },
+   {
     "step": "the lock refuses an unclean tree at the freeze tag; nothing written",
     "ok": true,
     "detail": "lock refused, nothing written:\n  the tree is not clean at the freeze tag\n"
@@ -590,7 +640,7 @@
    {
     "step": "a second lock is refused (locked once, never overwritten); nothing written",
     "ok": true,
-    "detail": "lock refused, nothing written:\n  a lock already exists (now or in git history): the forecast is locked once and never overwritten\n  HEAD 165b631861e4 is not the freeze tag's commit da3a773cd8a8: lock from a checkout at the tag\n"
+    "detail": "lock refused, nothing written:\n  a lock already exists (now or in git history): the forecast is locked once and never overwritten\n  HEAD cd1843365f62 is not the freeze tag's commit 2c0c95ee0b4e: lock from a checkout at the tag\n"
    },
    {
     "step": "score refused before the unlock and review record exist; nothing read",
@@ -668,6 +718,16 @@
     "detail": "     \nPASS  R18  No API keys required                      \nPASS  R19  Copy guide: no banned words               \nPASS  R20  Registrations carry test guards G-A to G-G\n            1 registrations linted, 0 grandfathered (before D-338)\n\nRules Gate: all applicable checks passed\nno-inspection rule lifted (D-284): nothing to scan\nPASS  R11  AI-use log updated\n\nRules Gate: all applicable checks passed\n"
    },
    {
+    "step": "the lock refuses when a pinned scoring file differs from the G-F record's SHA-256; nothing written",
+    "ok": true,
+    "detail": "lock refused, nothing written:\n  pinned scoring code differs from the code the G-F dry run ran (rerun G-F and amend the registration before the freeze tag): pipeline/bandwidth.py\n"
+   },
+   {
+    "step": "the matching G-F record commits through the hooks and pushes; the freeze tag moves to it (clone only)",
+    "ok": true,
+    "detail": "     \nPASS  R18  No API keys required                      \nPASS  R19  Copy guide: no banned words               \nPASS  R20  Registrations carry test guards G-A to G-G\n            0 registrations linted, 0 grandfathered (before D-338)\n\nRules Gate: all applicable checks passed\nno-inspection rule lifted (D-284): nothing to scan\nPASS  R11  AI-use log updated\n\nRules Gate: all applicable checks passed\n"
+   },
+   {
     "step": "the lock refuses an unclean tree at the freeze tag; nothing written",
     "ok": true,
     "detail": "lock refused, nothing written:\n  the tree is not clean at the freeze tag\n"
@@ -689,7 +749,7 @@
    {
     "step": "a second lock is refused (locked once, never overwritten); nothing written",
     "ok": true,
-    "detail": "lock refused, nothing written:\n  a lock already exists (now or in git history): the forecast is locked once and never overwritten\n  HEAD c61147dccb30 is not the freeze tag's commit 0846bd069823: lock from a checkout at the tag\n"
+    "detail": "lock refused, nothing written:\n  a lock already exists (now or in git history): the forecast is locked once and never overwritten\n  HEAD 9eca01d69071 is not the freeze tag's commit 22b530c2fea1: lock from a checkout at the tag\n"
    },
    {
     "step": "score refused before the unlock and review record exist; nothing read",
@@ -767,6 +827,16 @@
     "detail": "     \nPASS  R18  No API keys required                      \nPASS  R19  Copy guide: no banned words               \nPASS  R20  Registrations carry test guards G-A to G-G\n            1 registrations linted, 0 grandfathered (before D-338)\n\nRules Gate: all applicable checks passed\nno-inspection rule lifted (D-284): nothing to scan\nPASS  R11  AI-use log updated\n\nRules Gate: all applicable checks passed\n"
    },
    {
+    "step": "the lock refuses when a pinned scoring file differs from the G-F record's SHA-256; nothing written",
+    "ok": true,
+    "detail": "lock refused, nothing written:\n  pinned scoring code differs from the code the G-F dry run ran (rerun G-F and amend the registration before the freeze tag): pipeline/bandwidth.py\n"
+   },
+   {
+    "step": "the matching G-F record commits through the hooks and pushes; the freeze tag moves to it (clone only)",
+    "ok": true,
+    "detail": "     \nPASS  R18  No API keys required                      \nPASS  R19  Copy guide: no banned words               \nPASS  R20  Registrations carry test guards G-A to G-G\n            0 registrations linted, 0 grandfathered (before D-338)\n\nRules Gate: all applicable checks passed\nno-inspection rule lifted (D-284): nothing to scan\nPASS  R11  AI-use log updated\n\nRules Gate: all applicable checks passed\n"
+   },
+   {
     "step": "the lock refuses an unclean tree at the freeze tag; nothing written",
     "ok": true,
     "detail": "lock refused, nothing written:\n  the tree is not clean at the freeze tag\n"
@@ -788,7 +858,7 @@
    {
     "step": "a second lock is refused (locked once, never overwritten); nothing written",
     "ok": true,
-    "detail": "lock refused, nothing written:\n  a lock already exists (now or in git history): the forecast is locked once and never overwritten\n  HEAD dab335060d82 is not the freeze tag's commit 615ed836737f: lock from a checkout at the tag\n"
+    "detail": "lock refused, nothing written:\n  a lock already exists (now or in git history): the forecast is locked once and never overwritten\n  HEAD 44d6f8699f85 is not the freeze tag's commit 5ed993b9a758: lock from a checkout at the tag\n"
    },
    {
     "step": "score refused before the unlock and review record exist; nothing read",
