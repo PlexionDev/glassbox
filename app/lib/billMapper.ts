@@ -294,7 +294,11 @@ export interface Contradiction {
   /** false for a ban or a requirement against what other clauses allow: picking cannot lift it (the ban is not modelled) */
   pickable: boolean;
 }
-export interface FigureGate { show: boolean; notModelled: number; outOfRange: RangeFlag[]; contradictions: Contradiction[]; noLever: boolean }
+export interface FigureGate {
+  show: boolean; notModelled: number; outOfRange: RangeFlag[]; contradictions: Contradiction[]; noLever: boolean;
+  /** Paul's ruling: a stored bill's figure never stands in for a pasted text. Parts whose settings match a stored bill or benchmark, by name. */
+  sameAs: string[];
+}
 export const NOT_MODELLED_LINE = "No figure is shown because part of this bill is not modelled; a figure for only the parts we read would understate or overstate the bill.";
 export const OUT_OF_RANGE_LINE = "No figure is shown while a setting lies outside what the model holds. Change it to a supported setting, or drop it.";
 export const CONTRADICTION_LINE = "No figure is shown until you pick one: two clauses set the same lever differently.";
@@ -340,7 +344,9 @@ export function figureGate(m: Mapping, edits: Edits, f?: Pick<LeversFile, "runs"
     ] });
   }
   const noLever = live.length === 0;
-  return { show: !noLever && m.notModelledTotal === 0 && outOfRange.length === 0 && contradictions.length === 0, notModelled: m.notModelledTotal, outOfRange, contradictions, noLever };
+  const sameAs = [...new Set(partsOf(m, edits).map(sameStored).filter((x): x is string => !!x))];
+  return { show: !noLever && m.notModelledTotal === 0 && outOfRange.length === 0 && contradictions.length === 0 && sameAs.length === 0,
+    notModelled: m.notModelledTotal, outOfRange, contradictions, noLever, sameAs };
 }
 /** Whether the mapped bill's view renders any figure: only with Pennsylvania's lever file, an open gate, and never in a clause-only reading (other states). */
 export const figureAllowed = (f: unknown, g: FigureGate, clausesOnly: boolean): boolean => !!f && g.show && !clausesOnly;
@@ -369,3 +375,7 @@ export function sameStored(part: OwnState): string | null {
   return null;
 }
 export const sameLabel = (name: string): string => `same settings as ${name}`;
+/** Paul's ruling, word for word for a bill: the clause reading shows, never that bill's figure. */
+export const sameNote = (name: string): string => /^(?:HB|SB) \d+$/.test(name)
+  ? `These settings match ${name}'s; see that bill's answer.`
+  : `These settings match ${name}; see that benchmark's answer.`;

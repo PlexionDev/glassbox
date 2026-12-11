@@ -16,7 +16,7 @@
  */
 import { useState } from "react";
 import { LEVER_GROUPS, settingText, type LeversFile } from "../../lib/levers.ts";
-import { AUTO_NOTE, CONTRADICTION_LINE, NOT_MODELLED_LINE, OUT_OF_RANGE_LINE, figureAllowed, figureGate, mapBill, mappedLabel, partsOf, sameLabel, sameStored, valueOf, type Edits, type Mapping } from "../../lib/billMapper.ts";
+import { AUTO_NOTE, CONTRADICTION_LINE, NOT_MODELLED_LINE, OUT_OF_RANGE_LINE, figureAllowed, figureGate, mapBill, mappedLabel, partsOf, sameNote, valueOf, type Edits, type Mapping } from "../../lib/billMapper.ts";
 import { baseOf, ownResult, type OwnState } from "../../lib/ownScenario.ts";
 import type { Geo } from "../../lib/workspace.ts";
 import { ResultBox } from "./OwnScenario.tsx";
@@ -118,6 +118,7 @@ export function MappedBillView({ f, mapping, edits, onEdits, geo, areaName, onOp
         <div role="status" data-no-figure="1">
           {gate.notModelled > 0 && <p className="ws-caveat" data-no-figure-why="not-modelled">{NOT_MODELLED_LINE}</p>}
           {gate.outOfRange.length > 0 && <p className="ws-caveat" data-no-figure-why="out-of-range">{OUT_OF_RANGE_LINE}</p>}
+          {gate.sameAs.map((n) => <p key={n} className="ws-caveat" data-no-figure-why="same-as" data-same-as={n}>{sameNote(n)} No figure is shown here: a stored bill's figure never stands in for pasted text.</p>)}
           {gate.contradictions.some((c) => c.pickable) && <p className="ws-caveat" data-no-figure-why="contradiction">{CONTRADICTION_LINE}</p>}
           {gate.contradictions.some((c) => !c.pickable) && <p className="ws-caveat" data-no-figure-why="conflict">No figure is shown because one part of this bill bans, limits or requires against what another part allows.</p>}
         </div>
@@ -125,9 +126,8 @@ export function MappedBillView({ f, mapping, edits, onEdits, geo, areaName, onOp
       {results.map(({ p, r }) => (
         <div key={p.base} className="upl-part" data-mapped-part={p.base}>
           <h4 className="ws-h4">{baseOf(p.base).label}</h4>
-          {sameStored(p) && <p className="ws-caveat" data-same-as={sameStored(p)!}>The settings found are the {sameLabel(sameStored(p)!)}: this is that stored run, not a reading of anything else in your text.</p>}
-          <ResultBox r={r} labelOverride={`${r.kind === "approximate" ? `${label} (approximate)` : label}${sameStored(p) ? `; ${sameLabel(sameStored(p)!)}` : ""}`}
-            howOverride={r.kind === "official" ? `The settings found match the starting point (${baseOf(p.base).starts}), so this is that stored run.` : undefined} />
+          <ResultBox r={r} labelOverride={r.kind === "approximate" ? `${label} (approximate)` : label}
+            />
           {onOpen && <button type="button" className="ws-more" onClick={() => onOpen(p)} data-open-own={p.base}>Adjust these settings in Build your own scenario</button>}
         </div>
       ))}

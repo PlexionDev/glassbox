@@ -9,7 +9,7 @@ import { test } from "node:test";
 import { joinLevers, type LeversFile } from "../../app/lib/levers.ts";
 import { ownResult } from "../../app/lib/ownScenario.ts";
 import {
-  ADJUSTED_LABEL, AUTO_LABEL, CONTRADICTION_LINE, NOT_MODELLED_LINE, OUT_OF_RANGE_LINE, figureAllowed, figureGate, leverHolds, mapBill, mappedLabel, partsOf, rangeText, sameLabel, sameStored,
+  ADJUSTED_LABEL, AUTO_LABEL, CONTRADICTION_LINE, NOT_MODELLED_LINE, OUT_OF_RANGE_LINE, figureAllowed, figureGate, leverHolds, mapBill, mappedLabel, partsOf, rangeText, sameLabel, sameNote, sameStored,
 } from "../../app/lib/billMapper.ts";
 import { parse } from "yaml";
 
@@ -251,3 +251,34 @@ test("a mapping equal to a stored bill's settings says so", () => {
   assert.match(SRC("workspace", "Workspace.tsx"), /id="ws-upload" open=\{uploadShown \|\| !!mapped\} onToggle=/);
   assert.match(SRC("BillUpload.tsx"), /PDF files cannot be read here, so this file was not loaded\. Open the bill's PDF, select all of its text, copy it, and paste it into the Bill text box above\./);
 });
+
+test("Paul's ruling: a stored bill's figure never stands in for pasted text; a ban blocks every figure", () => {
+  // settings that merely coincide with HB 2186's: the clause reading, no figure, and the note
+  const one = mapBill("Section 1. A municipality shall allow one accessory dwelling unit per lot on every lot with a single-family dwelling.");
+  const g = figureGate(one, {}, F);
+  assert.deepEqual(g.sameAs, ["HB 2186"]);
+  assert.equal(g.show, false);
+  assert.equal(figureAllowed(F, g, false), false);
+  assert.equal(sameNote("HB 2186"), "These settings match HB 2186's; see that bill's answer.");
+  // a fee cut equal to the contest's benchmark: no figure either
+  assert.deepEqual(figureGate(mapBill("Section 1. A municipality shall reduce its impact fees by 50 percent."), {}, F).sameAs, ["the contest's fee benchmark"]);
+  // the four judge texts: no figure; the two ADU texts would have equalled HB 2186's stored run
+  const expect: Record<string, { sameAs: string[]; ban: boolean }> = {
+    judge_adu: { sameAs: ["HB 2186"], ban: false }, judge_contradict: { sameAs: ["HB 2186"], ban: true },
+    judge_mixed: { sameAs: ["the contest's fee benchmark"], ban: false }, judge_offtopic: { sameAs: [], ban: false },
+  };
+  for (const [n, e] of Object.entries(expect)) {
+    const m = mapBill(FIX(`${n}.txt`));
+    const jg = figureGate(m, {}, F);
+    assert.equal(jg.show, false, n);
+    assert.deepEqual(jg.sameAs, e.sameAs, n);
+    assert.equal(m.notModelled.some((x) => /a ban or a limit/.test(x.why)), e.ban, n);
+    // even with every setting the user can change dropped or changed, nothing lifts a ban
+    if (e.ban) for (const edits of [{}, Object.fromEntries(m.proposals.map((p) => [p.id, false as const]))]) assert.equal(figureGate(m, edits, F).show, false, n);
+  }
+  // any ban blocks every figure, even beside a clean, in-range clause
+  const ban = mapBill(`${CLEAN}\nSection 5. Accessory dwelling units are prohibited.`);
+  assert.equal(figureGate(ban, {}, F).show, false);
+  assert.equal(partsForFigureOf(ban).length, 0);
+});
+const partsForFigureOf = (m: ReturnType<typeof mapBill>) => (figureGate(m, {}, F).show ? partsOf(m, {}) : []);
