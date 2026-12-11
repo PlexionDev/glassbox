@@ -23,6 +23,9 @@ Usage:  node cli/baseline-backtest.ts --origins 2010,2011,2012,2013,2014,2016,20
           data/asof/ca_adu_2017/permits_county_annual.parquet --exclude-sealed --calibrate-from
           validation/baseline_backtest.json --loo --rows yes --out outputs/g0/bt_rows.json
         [GLASSBOX_RAW_DIR=<data/raw elsewhere>] uv run python -m pipeline.g0_bps_reporting
+        uv run --frozen python -m pipeline.g0_bps_reporting imputed [--last-data-year 2025]
+          E-200 C3 (D-441; here since D-462): validation/e200/imputed_permits.json, each county's imputed share of its
+          last three data years' units from the same parse (sealed county-years dropped first), flagged above 5%.
 """
 
 from __future__ import annotations
@@ -226,5 +229,65 @@ def main() -> int:
     return 0
 
 
+# ---- E-200 C3: imputed permits (D-441; moved here from pipeline/e200_ranges.py by D-462, unchanged) --------------------
+IMPUTED_OUT = ROOT / "validation/e200/imputed_permits.json"
+
+
+def county_year(year: int) -> dict[str, tuple[float, float]]:
+    """{geoid: (estimated units, reported-only units)} through parse, which drops Connecticut, the four left-out states and
+    sealed county-years (pipeline/sealed.py is_sealed) before any value is read."""
+    return {r["geoid"]: (float(r["units_estimated"]), float(r["units_reported"])) for r in parse(RAW / f"co{year}a.txt")}
+
+
+def imputed(last: int) -> int:
+    """Each county's imputed share of its anchor-year permits (the last three data years), flagged above 5%, and each
+    state's point level (5 x mean of the last three years) on estimates and on reported-only units. Report only: no model
+    value changes. Writes validation/e200/imputed_permits.json (read by cli/run.ts as a flag)."""
+    import hashlib
+    years = [last - 2, last - 1, last]
+    tabs = {y: county_year(y) for y in years}
+    by_state: dict = defaultdict(lambda: {"est": 0.0, "rep": 0.0, "counties": 0, "flagged": 0})
+    counties = {}
+    for g in sorted(set().union(*[t.keys() for t in tabs.values()])):
+        st_ = g[:2]
+        if st_ in MASKED:
+            continue
+        e = sum(tabs[y].get(g, (0, 0))[0] for y in years)
+        r = sum(tabs[y].get(g, (0, 0))[1] for y in years)
+        share = (1 - r / e) if e > 0 else 0.0
+        flag = share > LOW_IMPUTATION
+        counties[g] = {"est_units_3y": round(e), "reported_units_3y": round(r), "imputed_share": round(share, 4), "flag": flag}
+        b = by_state[st_]
+        b["est"] += e
+        b["rep"] += r
+        b["counties"] += 1
+        b["flagged"] += int(flag)
+    states = {}
+    for st_, b in sorted(by_state.items()):
+        lev_e, lev_r = 5 * b["est"] / 3, 5 * b["rep"] / 3
+        states[st_] = {"counties": b["counties"], "counties_flagged": b["flagged"],
+                       "imputed_share_of_anchor_units": round(1 - b["rep"] / b["est"], 4) if b["est"] > 0 else None,
+                       "point_level_estimates": round(lev_e), "point_level_reported_only": round(lev_r),
+                       "change_if_imputed_left_out": round(lev_r / lev_e - 1, 4) if lev_e > 0 else None}
+    out = {"experiment": "E-200", "decision": "D-441", "change": "C3_imputed_permits", "role": "report only: no model value changes",
+           "anchor_years": years, "flag_rule": f"imputed share of the county's anchor-year units above {LOW_IMPUTATION:.0%} (E-155 threshold)",
+           "imputed_share": "1 - reported only / estimates with imputation, units of all sizes, summed over the anchor years",
+           "test": "each state's freeze-5 point level (5 x mean of the last three years) on estimates against the same on reported-only units; the change is the most the anchor could move if every imputed unit were left out",
+           "why_no_widening": "E-155 (D-206; validation/g0/e155_bps_stable_subset.json, imputation-only split): counties with little imputation had no lower back-test error in any size band, so no rule-based widening follows from imputation",
+           "left_out": "Washington, North Carolina, Michigan, Montana; sealed county-years; Connecticut planning regions have no county reported column (absent from the county files' current codes)",
+           "sources": {str(y): {"file": f"data/raw/census_bps_county/co{y}a.txt", "sha256": hashlib.sha256((RAW / f"co{y}a.txt").read_bytes()).hexdigest()} for y in years},
+           "national": {"counties": len(counties), "counties_flagged": sum(c["flag"] for c in counties.values()),
+                        "imputed_share_of_anchor_units": round(1 - sum(c["reported_units_3y"] for c in counties.values()) / max(1, sum(c["est_units_3y"] for c in counties.values())), 4)},
+           "states": states, "counties": counties}
+    IMPUTED_OUT.parent.mkdir(parents=True, exist_ok=True)
+    IMPUTED_OUT.write_text(json.dumps(out, indent=1) + "\n")
+    print(json.dumps({"national": out["national"], **{k: states[k] for k in ("42", "33", "20", "40", "18") if k in states}}, indent=1))
+    return 0
+
+
 if __name__ == "__main__":
+    import sys
+    if sys.argv[1:2] == ["imputed"]:  # D-462: E-200 C3, the imputed-permit flags (validation/e200/imputed_permits.json)
+        _last = int(sys.argv[sys.argv.index("--last-data-year") + 1]) if "--last-data-year" in sys.argv else 2025
+        raise SystemExit(imputed(_last))
     raise SystemExit(main())
