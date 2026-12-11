@@ -3,1196 +3,1196 @@
  "state": "NC",
  "as_of": "2026-11-26",
  "source": "Open States people repository (CC0 1.0), github.com/openstates/people",
- "fields": "name, chamber, district; our district id where a district bundle exists; the member's page on an official site",
+ "fields": "name, chamber, district; our district id (TIGER code; null for a seat with no single district); the member's page on an official site",
  "members": [
   {
    "name": "Ed Goodwin",
    "chamber": "house",
    "district": "1",
-   "district_id": null,
+   "district_id": "001",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/744"
   },
   {
    "name": "Ray Jeffers",
    "chamber": "house",
    "district": "2",
-   "district_id": null,
+   "district_id": "002",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/805"
   },
   {
    "name": "Steve Tyson",
    "chamber": "house",
    "district": "3",
-   "district_id": null,
+   "district_id": "003",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/774"
   },
   {
    "name": "Jimmy Dixon",
    "chamber": "house",
    "district": "4",
-   "district_id": null,
+   "district_id": "004",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/613"
   },
   {
    "name": "Bill Ward",
    "chamber": "house",
    "district": "5",
-   "district_id": null,
+   "district_id": "005",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/816"
   },
   {
    "name": "Joe Pike",
    "chamber": "house",
    "district": "6",
-   "district_id": null,
+   "district_id": "006",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/808"
   },
   {
    "name": "Matthew Winslow",
    "chamber": "house",
    "district": "7",
-   "district_id": null,
+   "district_id": "007",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/776"
   },
   {
    "name": "Gloristine Brown",
    "chamber": "house",
    "district": "8",
-   "district_id": null,
+   "district_id": "008",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/794"
   },
   {
    "name": "Tim Reeder",
    "chamber": "house",
    "district": "9",
-   "district_id": null,
+   "district_id": "009",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/811"
   },
   {
    "name": "John Bell",
    "chamber": "house",
    "district": "10",
-   "district_id": null,
+   "district_id": "010",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/661"
   },
   {
    "name": "Allison Dahle",
    "chamber": "house",
    "district": "11",
-   "district_id": null,
+   "district_id": "011",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/740"
   },
   {
    "name": "Chris Humphrey",
    "chamber": "house",
    "district": "12",
-   "district_id": null,
+   "district_id": "012",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/747"
   },
   {
    "name": "Celeste Cairns",
    "chamber": "house",
    "district": "13",
-   "district_id": null,
+   "district_id": "013",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/797"
   },
   {
    "name": "Wyatt Gable",
    "chamber": "house",
    "district": "14",
-   "district_id": null,
+   "district_id": "014",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/837"
   },
   {
    "name": "Phil Shepard",
    "chamber": "house",
    "district": "15",
-   "district_id": null,
+   "district_id": "015",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/628"
   },
   {
    "name": "Carson Smith",
    "chamber": "house",
    "district": "16",
-   "district_id": null,
+   "district_id": "016",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/755"
   },
   {
    "name": "Frank Iler",
    "chamber": "house",
    "district": "17",
-   "district_id": null,
+   "district_id": "017",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/598"
   },
   {
    "name": "Deb Butler",
    "chamber": "house",
    "district": "18",
-   "district_id": null,
+   "district_id": "018",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/730"
   },
   {
    "name": "Charlie Miller",
    "chamber": "house",
    "district": "19",
-   "district_id": null,
+   "district_id": "019",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/778"
   },
   {
    "name": "Ted Davis",
    "chamber": "house",
    "district": "20",
-   "district_id": null,
+   "district_id": "020",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/637"
   },
   {
    "name": "Ya Liu",
    "chamber": "house",
    "district": "21",
-   "district_id": null,
+   "district_id": "021",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/806"
   },
   {
    "name": "William Brisson",
    "chamber": "house",
    "district": "22",
-   "district_id": null,
+   "district_id": "022",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/558"
   },
   {
    "name": "Shelly Willingham",
    "chamber": "house",
    "district": "23",
-   "district_id": null,
+   "district_id": "023",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/700"
   },
   {
    "name": "Dante Pittman",
    "chamber": "house",
    "district": "24",
-   "district_id": null,
+   "district_id": "024",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/839"
   },
   {
    "name": "Allen Chesser",
    "chamber": "house",
    "district": "25",
-   "district_id": null,
+   "district_id": "025",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/799"
   },
   {
    "name": "Donna White",
    "chamber": "house",
    "district": "26",
-   "district_id": null,
+   "district_id": "026",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/728"
   },
   {
    "name": "Rodney Pierce",
    "chamber": "house",
    "district": "27",
-   "district_id": null,
+   "district_id": "027",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/838"
   },
   {
    "name": "Larry Strickland",
    "chamber": "house",
    "district": "28",
-   "district_id": null,
+   "district_id": "028",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/727"
   },
   {
    "name": "Vernetta Alston",
    "chamber": "house",
    "district": "29",
-   "district_id": null,
+   "district_id": "029",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/765"
   },
   {
    "name": "Marcia Morey",
    "chamber": "house",
    "district": "30",
-   "district_id": null,
+   "district_id": "030",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/732"
   },
   {
    "name": "Zack Hawkins",
    "chamber": "house",
    "district": "31",
-   "district_id": null,
+   "district_id": "031",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/742"
   },
   {
    "name": "Bryan Cohn",
    "chamber": "house",
    "district": "32",
-   "district_id": null,
+   "district_id": "032",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/827"
   },
   {
    "name": "Monika Johnson-Hostler",
    "chamber": "house",
    "district": "33",
-   "district_id": null,
+   "district_id": "033",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/834"
   },
   {
    "name": "Tim Longest",
    "chamber": "house",
    "district": "34",
-   "district_id": null,
+   "district_id": "034",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/818"
   },
   {
    "name": "Mike Schietzelt",
    "chamber": "house",
    "district": "35",
-   "district_id": null,
+   "district_id": "035",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/840"
   },
   {
    "name": "Julie von Haefen",
    "chamber": "house",
    "district": "36",
-   "district_id": null,
+   "district_id": "036",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/758"
   },
   {
    "name": "Erin Paré",
    "chamber": "house",
    "district": "37",
-   "district_id": null,
+   "district_id": "037",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/770"
   },
   {
    "name": "Abe Jones",
    "chamber": "house",
    "district": "38",
-   "district_id": null,
+   "district_id": "038",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/780"
   },
   {
    "name": "James Roberson",
    "chamber": "house",
    "district": "39",
-   "district_id": null,
+   "district_id": "039",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/786"
   },
   {
    "name": "Phil Rubin",
    "chamber": "house",
    "district": "40",
-   "district_id": null,
+   "district_id": "040",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/844"
   },
   {
    "name": "Maria Cervania",
    "chamber": "house",
    "district": "41",
-   "district_id": null,
+   "district_id": "041",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/798"
   },
   {
    "name": "Mike Colvin",
    "chamber": "house",
    "district": "42",
-   "district_id": null,
+   "district_id": "042",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/831"
   },
   {
    "name": "Diane Wheatley",
    "chamber": "house",
    "district": "43",
-   "district_id": null,
+   "district_id": "043",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/785"
   },
   {
    "name": "Charles Smith",
    "chamber": "house",
    "district": "44",
-   "district_id": null,
+   "district_id": "044",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/813"
   },
   {
    "name": "Frances Jackson",
    "chamber": "house",
    "district": "45",
-   "district_id": null,
+   "district_id": "045",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/803"
   },
   {
    "name": "Brenden Jones",
    "chamber": "house",
    "district": "46",
-   "district_id": null,
+   "district_id": "046",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/723"
   },
   {
    "name": "John Lowery",
    "chamber": "house",
    "district": "47",
-   "district_id": null,
+   "district_id": "047",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/1001"
   },
   {
    "name": "Garland Pierce",
    "chamber": "house",
    "district": "48",
-   "district_id": null,
+   "district_id": "048",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/497"
   },
   {
    "name": "Cynthia Ball",
    "chamber": "house",
    "district": "49",
-   "district_id": null,
+   "district_id": "049",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/711"
   },
   {
    "name": "Renée Price",
    "chamber": "house",
    "district": "50",
-   "district_id": null,
+   "district_id": "050",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/810"
   },
   {
    "name": "John Sauls",
    "chamber": "house",
    "district": "51",
-   "district_id": null,
+   "district_id": "051",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/393"
   },
   {
    "name": "Ben Moss",
    "chamber": "house",
    "district": "52",
-   "district_id": null,
+   "district_id": "052",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/784"
   },
   {
    "name": "Howard Penny",
    "chamber": "house",
    "district": "53",
-   "district_id": null,
+   "district_id": "053",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/768"
   },
   {
    "name": "Robert Reives",
    "chamber": "house",
    "district": "54",
-   "district_id": null,
+   "district_id": "054",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/684"
   },
   {
    "name": "Mark Brody",
    "chamber": "house",
    "district": "55",
-   "district_id": null,
+   "district_id": "055",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/663"
   },
   {
    "name": "Allen Buansi",
    "chamber": "house",
    "district": "56",
-   "district_id": null,
+   "district_id": "056",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/790"
   },
   {
    "name": "Tracy Clark",
    "chamber": "house",
    "district": "57",
-   "district_id": null,
+   "district_id": "057",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/822"
   },
   {
    "name": "Amos Quick",
    "chamber": "house",
    "district": "58",
-   "district_id": null,
+   "district_id": "058",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/725"
   },
   {
    "name": "Alan Branson",
    "chamber": "house",
    "district": "59",
-   "district_id": null,
+   "district_id": "059",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/821"
   },
   {
    "name": "Amanda Cook",
    "chamber": "house",
    "district": "60",
-   "district_id": null,
+   "district_id": "060",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/1002"
   },
   {
    "name": "Pricey Harrison",
    "chamber": "house",
    "district": "61",
-   "district_id": null,
+   "district_id": "061",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/504"
   },
   {
    "name": "John Blust",
    "chamber": "house",
    "district": "62",
-   "district_id": null,
+   "district_id": "062",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/234"
   },
   {
    "name": "Stephen Ross",
    "chamber": "house",
    "district": "63",
-   "district_id": null,
+   "district_id": "063",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/812"
   },
   {
    "name": "Dennis Riddell",
    "chamber": "house",
    "district": "64",
-   "district_id": null,
+   "district_id": "064",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/665"
   },
   {
    "name": "Reece Pyrtle",
    "chamber": "house",
    "district": "65",
-   "district_id": null,
+   "district_id": "065",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/787"
   },
   {
    "name": "Sarah Crawford",
    "chamber": "house",
    "district": "66",
-   "district_id": null,
+   "district_id": "066",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/800"
   },
   {
    "name": "Cody Huneycutt",
    "chamber": "house",
    "district": "67",
-   "district_id": null,
+   "district_id": "067",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/833"
   },
   {
    "name": "David Willis",
    "chamber": "house",
    "district": "68",
-   "district_id": null,
+   "district_id": "068",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/779"
   },
   {
    "name": "Dean Arp",
    "chamber": "house",
    "district": "69",
-   "district_id": null,
+   "district_id": "069",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/640"
   },
   {
    "name": "Brian Biggs",
    "chamber": "house",
    "district": "70",
-   "district_id": null,
+   "district_id": "070",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/793"
   },
   {
    "name": "Kanika Brown",
    "chamber": "house",
    "district": "71",
-   "district_id": null,
+   "district_id": "071",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/795"
   },
   {
    "name": "Amber Baker",
    "chamber": "house",
    "district": "72",
-   "district_id": null,
+   "district_id": "072",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/782"
   },
   {
    "name": "Jonathan Almond",
    "chamber": "house",
    "district": "73",
-   "district_id": null,
+   "district_id": "073",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/843"
   },
   {
    "name": "Jeff Zenger",
    "chamber": "house",
    "district": "74",
-   "district_id": null,
+   "district_id": "074",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/775"
   },
   {
    "name": "Donny Lambeth",
    "chamber": "house",
    "district": "75",
-   "district_id": null,
+   "district_id": "075",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/646"
   },
   {
    "name": "Harry Warren",
    "chamber": "house",
    "district": "76",
-   "district_id": null,
+   "district_id": "076",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/630"
   },
   {
    "name": "Julia Howard",
    "chamber": "house",
    "district": "77",
-   "district_id": null,
+   "district_id": "077",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/53"
   },
   {
    "name": "Neal Jackson",
    "chamber": "house",
    "district": "78",
-   "district_id": null,
+   "district_id": "078",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/804"
   },
   {
    "name": "Keith Kidwell",
    "chamber": "house",
    "district": "79",
-   "district_id": null,
+   "district_id": "079",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/749"
   },
   {
    "name": "Sam Watford",
    "chamber": "house",
    "district": "80",
-   "district_id": null,
+   "district_id": "080",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/687"
   },
   {
    "name": "Larry Potts",
    "chamber": "house",
    "district": "81",
-   "district_id": null,
+   "district_id": "081",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/724"
   },
   {
    "name": "Brian Echevarria",
    "chamber": "house",
    "district": "82",
-   "district_id": null,
+   "district_id": "082",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/828"
   },
   {
    "name": "Grant Campbell",
    "chamber": "house",
    "district": "83",
-   "district_id": null,
+   "district_id": "083",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/830"
   },
   {
    "name": "Jeff McNeely",
    "chamber": "house",
    "district": "84",
-   "district_id": null,
+   "district_id": "084",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/761"
   },
   {
    "name": "Dudley Greene",
    "chamber": "house",
    "district": "85",
-   "district_id": null,
+   "district_id": "085",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/777"
   },
   {
    "name": "Hugh Blackwell",
    "chamber": "house",
    "district": "86",
-   "district_id": null,
+   "district_id": "086",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/580"
   },
   {
    "name": "Destin Hall",
    "chamber": "house",
    "district": "87",
-   "district_id": null,
+   "district_id": "087",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/719"
   },
   {
    "name": "Mary Belk",
    "chamber": "house",
    "district": "88",
-   "district_id": null,
+   "district_id": "088",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/713"
   },
   {
    "name": "Mitchell Setzer",
    "chamber": "house",
    "district": "89",
-   "district_id": null,
+   "district_id": "089",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/149"
   },
   {
    "name": "Dan Kiger",
    "chamber": "house",
    "district": "90",
-   "district_id": null,
+   "district_id": "090",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/1004"
   },
   {
    "name": "Kyle Hall",
    "chamber": "house",
    "district": "91",
-   "district_id": null,
+   "district_id": "091",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/704"
   },
   {
    "name": "Terry Brown",
    "chamber": "house",
    "district": "92",
-   "district_id": null,
+   "district_id": "092",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/783"
   },
   {
    "name": "Ray Pickett",
    "chamber": "house",
    "district": "93",
-   "district_id": null,
+   "district_id": "093",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/772"
   },
   {
    "name": "Blair Eddins",
    "chamber": "house",
    "district": "94",
-   "district_id": null,
+   "district_id": "094",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/825"
   },
   {
    "name": "Todd Carver",
    "chamber": "house",
    "district": "95",
-   "district_id": null,
+   "district_id": "095",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/842"
   },
   {
    "name": "Jay Adams",
    "chamber": "house",
    "district": "96",
-   "district_id": null,
+   "district_id": "096",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/697"
   },
   {
    "name": "Heather Rhyne",
    "chamber": "house",
    "district": "97",
-   "district_id": null,
+   "district_id": "097",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/823"
   },
   {
    "name": "Beth Gardner Helfrich",
    "chamber": "house",
    "district": "98",
-   "district_id": null,
+   "district_id": "098",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/832"
   },
   {
    "name": "Nasif Majeed",
    "chamber": "house",
    "district": "99",
-   "district_id": null,
+   "district_id": "099",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/752"
   },
   {
    "name": "Julia Greenfield",
    "chamber": "house",
    "district": "100",
-   "district_id": null,
+   "district_id": "100",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/829"
   },
   {
    "name": "Carolyn Logan",
    "chamber": "house",
    "district": "101",
-   "district_id": null,
+   "district_id": "101",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/750"
   },
   {
    "name": "Becky Carney",
    "chamber": "house",
    "district": "102",
-   "district_id": null,
+   "district_id": "102",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/322"
   },
   {
    "name": "Laura Budd",
    "chamber": "house",
    "district": "103",
-   "district_id": null,
+   "district_id": "103",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/796"
   },
   {
    "name": "Brandon Lofton",
    "chamber": "house",
    "district": "104",
-   "district_id": null,
+   "district_id": "104",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/751"
   },
   {
    "name": "Tricia Cotham",
    "chamber": "house",
    "district": "105",
-   "district_id": null,
+   "district_id": "105",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/817"
   },
   {
    "name": "Carla Cunningham",
    "chamber": "house",
    "district": "106",
-   "district_id": null,
+   "district_id": "106",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/642"
   },
   {
    "name": "Aisha Dew",
    "chamber": "house",
    "district": "107",
-   "district_id": null,
+   "district_id": "107",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/836"
   },
   {
    "name": "John Torbett",
    "chamber": "house",
    "district": "108",
-   "district_id": null,
+   "district_id": "108",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/606"
   },
   {
    "name": "Donnie Loftis",
    "chamber": "house",
    "district": "109",
-   "district_id": null,
+   "district_id": "109",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/788"
   },
   {
    "name": "Kelly Hastings",
    "chamber": "house",
    "district": "110",
-   "district_id": null,
+   "district_id": "110",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/618"
   },
   {
    "name": "Paul Scott",
    "chamber": "house",
    "district": "111",
-   "district_id": null,
+   "district_id": "111",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/841"
   },
   {
    "name": "Jordan Lopez",
    "chamber": "house",
    "district": "112",
-   "district_id": null,
+   "district_id": "112",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/835"
   },
   {
    "name": "Jake Johnson",
    "chamber": "house",
    "district": "113",
-   "district_id": null,
+   "district_id": "113",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/762"
   },
   {
    "name": "Eric Ager",
    "chamber": "house",
    "district": "114",
-   "district_id": null,
+   "district_id": "114",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/819"
   },
   {
    "name": "Lindsey Prather",
    "chamber": "house",
    "district": "115",
-   "district_id": null,
+   "district_id": "115",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/809"
   },
   {
    "name": "Brian Turner",
    "chamber": "house",
    "district": "116",
-   "district_id": null,
+   "district_id": "116",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/696"
   },
   {
    "name": "Jennifer Balkcom",
    "chamber": "house",
    "district": "117",
-   "district_id": null,
+   "district_id": "117",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/820"
   },
   {
    "name": "Mark Pless",
    "chamber": "house",
    "district": "118",
-   "district_id": null,
+   "district_id": "118",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/773"
   },
   {
    "name": "Anna Ferguson",
    "chamber": "house",
    "district": "119",
-   "district_id": null,
+   "district_id": "119",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/1003"
   },
   {
    "name": "Karl Gillespie",
    "chamber": "house",
    "district": "120",
-   "district_id": null,
+   "district_id": "120",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/771"
   },
   {
    "name": "Jerry Tillett",
    "chamber": "senate",
    "district": "1",
-   "district_id": null,
+   "district_id": "001",
    "official_page": "https://www.ncleg.gov/Members/Biography/S/1003"
   },
   {
    "name": "Norman Sanderson",
    "chamber": "senate",
    "district": "2",
-   "district_id": null,
+   "district_id": "002",
    "official_page": "https://www.ncleg.gov/Members/Biography/S/375"
   },
   {
    "name": "Bob Brinson",
    "chamber": "senate",
    "district": "3",
-   "district_id": null,
+   "district_id": "003",
    "official_page": "https://www.ncleg.gov/Members/Biography/S/448"
   },
   {
    "name": "Buck Newton",
    "chamber": "senate",
    "district": "4",
-   "district_id": null,
+   "district_id": "004",
    "official_page": "https://www.ncga.state.nc.us/gascripts/members/viewMember.pl?sChamber=Senate&nUserID=362"
   },
   {
    "name": "Kandie Smith",
    "chamber": "senate",
    "district": "5",
-   "district_id": null,
+   "district_id": "005",
    "official_page": "https://www.ncleg.gov/Members/Biography/S/447"
   },
   {
    "name": "Michael Lazzara",
    "chamber": "senate",
    "district": "6",
-   "district_id": null,
+   "district_id": "006",
    "official_page": "https://www.ncleg.gov/Members/Biography/S/426"
   },
   {
    "name": "Michael Lee",
    "chamber": "senate",
    "district": "7",
-   "district_id": null,
+   "district_id": "007",
    "official_page": "https://www.ncleg.gov/Members/Biography/S/387"
   },
   {
    "name": "Bill Rabon",
    "chamber": "senate",
    "district": "8",
-   "district_id": null,
+   "district_id": "008",
    "official_page": "https://www.ncleg.gov/Members/Biography/S/303"
   },
   {
    "name": "Brent Jackson",
    "chamber": "senate",
    "district": "9",
-   "district_id": null,
+   "district_id": "009",
    "official_page": "https://www.ncleg.gov/Members/Biography/S/281"
   },
   {
    "name": "Benton Sawrey",
    "chamber": "senate",
    "district": "10",
-   "district_id": null,
+   "district_id": "010",
    "official_page": "https://www.ncleg.gov/Members/Biography/S/445"
   },
   {
    "name": "Lisa Barnes",
    "chamber": "senate",
    "district": "11",
-   "district_id": null,
+   "district_id": "011",
    "official_page": "https://www.ncleg.gov/Members/Biography/S/427"
   },
   {
    "name": "Jim Burgin",
    "chamber": "senate",
    "district": "12",
-   "district_id": null,
+   "district_id": "012",
    "official_page": "https://www.ncleg.gov/Members/Biography/S/412"
   },
   {
    "name": "Lisa Grafstein",
    "chamber": "senate",
    "district": "13",
-   "district_id": null,
+   "district_id": "013",
    "official_page": "https://www.ncleg.gov/Members/Biography/S/439"
   },
   {
    "name": "Dan Blue",
    "chamber": "senate",
    "district": "14",
-   "district_id": null,
+   "district_id": "014",
    "official_page": "https://www.ncleg.gov/Members/Biography/S/268"
   },
   {
    "name": "Jay Chaudhuri",
    "chamber": "senate",
    "district": "15",
-   "district_id": null,
+   "district_id": "015",
    "official_page": "https://www.ncleg.gov/Members/Biography/S/395"
   },
   {
    "name": "Gale Adcock",
    "chamber": "senate",
    "district": "16",
-   "district_id": null,
+   "district_id": "016",
    "official_page": "https://www.ncleg.gov/Members/Biography/S/436"
   },
   {
    "name": "Sydney Batch",
    "chamber": "senate",
    "district": "17",
-   "district_id": null,
+   "district_id": "017",
    "official_page": "https://www.ncleg.gov/Members/Biography/S/434"
   },
   {
    "name": "Haseeb Fatmi",
    "chamber": "senate",
    "district": "18",
-   "district_id": null,
+   "district_id": "018",
    "official_page": "https://www.ncleg.gov/Members/Biography/S/1002"
   },
   {
    "name": "Val Applewhite",
    "chamber": "senate",
    "district": "19",
-   "district_id": null,
+   "district_id": "019",
    "official_page": "https://www.ncleg.gov/Members/Biography/S/440"
   },
   {
    "name": "Natalie Murdock",
    "chamber": "senate",
    "district": "20",
-   "district_id": null,
+   "district_id": "020",
    "official_page": "https://www.ncleg.gov/Members/Biography/S/422"
   },
   {
    "name": "Tom McInnis",
    "chamber": "senate",
    "district": "21",
-   "district_id": null,
+   "district_id": "021",
    "official_page": "https://www.ncleg.gov/Members/Biography/S/389"
   },
   {
    "name": "Sophia Chitlik",
    "chamber": "senate",
    "district": "22",
-   "district_id": null,
+   "district_id": "022",
    "official_page": "https://www.ncleg.gov/Members/Biography/S/449"
   },
   {
    "name": "Jonah Garson",
    "chamber": "senate",
    "district": "23",
-   "district_id": null,
+   "district_id": "023",
    "official_page": "https://www.ncleg.gov/Members/Biography/S/1001"
   },
   {
    "name": "Danny Britt",
    "chamber": "senate",
    "district": "24",
-   "district_id": null,
+   "district_id": "024",
    "official_page": "https://www.ncleg.gov/Members/Biography/S/399"
   },
   {
    "name": "Amy Galey",
    "chamber": "senate",
    "district": "25",
-   "district_id": null,
+   "district_id": "025",
    "official_page": "https://www.ncleg.gov/Members/Biography/S/429"
   },
   {
    "name": "Phil Berger",
    "chamber": "senate",
    "district": "26",
-   "district_id": null,
+   "district_id": "026",
    "official_page": "https://www.ncleg.gov/Members/Biography/S/64"
   },
   {
    "name": "Michael Garrett",
    "chamber": "senate",
    "district": "27",
-   "district_id": null,
+   "district_id": "027",
    "official_page": "https://www.ncleg.gov/Members/Biography/S/414"
   },
   {
    "name": "Gladys Robinson",
    "chamber": "senate",
    "district": "28",
-   "district_id": null,
+   "district_id": "028",
    "official_page": "https://www.ncleg.gov/Members/Biography/S/364"
   },
   {
    "name": "Dave Craven",
    "chamber": "senate",
    "district": "29",
-   "district_id": null,
+   "district_id": "029",
    "official_page": "https://www.ncleg.gov/Members/Biography/S/423"
   },
   {
    "name": "Steve Jarvis",
    "chamber": "senate",
    "district": "30",
-   "district_id": null,
+   "district_id": "030",
    "official_page": "https://www.ncleg.gov/Members/Biography/S/430"
   },
   {
    "name": "Dana Jones",
    "chamber": "senate",
    "district": "31",
-   "district_id": null,
+   "district_id": "031",
    "official_page": "https://www.ncleg.gov/Members/Biography/S/449"
   },
   {
    "name": "Paul Lowe",
    "chamber": "senate",
    "district": "32",
-   "district_id": null,
+   "district_id": "032",
    "official_page": "https://www.ncleg.gov/Members/Biography/S/394"
   },
   {
    "name": "Carl Ford",
    "chamber": "senate",
    "district": "33",
-   "district_id": null,
+   "district_id": "033",
    "official_page": "https://www.ncleg.gov/Members/Biography/S/410"
   },
   {
    "name": "Chris Measmer",
    "chamber": "senate",
    "district": "34",
-   "district_id": null,
+   "district_id": "034",
    "official_page": "https://www.ncleg.gov/Members/Biography/S/455"
   },
   {
    "name": "Todd Johnson",
    "chamber": "senate",
    "district": "35",
-   "district_id": null,
+   "district_id": "035",
    "official_page": "https://www.ncleg.gov/Members/Biography/S/406"
   },
   {
    "name": "Eddie Settle",
    "chamber": "senate",
    "district": "36",
-   "district_id": null,
+   "district_id": "036",
    "official_page": "https://www.ncleg.gov/Members/Biography/S/446"
   },
   {
    "name": "Vickie Sawyer",
    "chamber": "senate",
    "district": "37",
-   "district_id": null,
+   "district_id": "037",
    "official_page": "https://www.ncleg.gov/Members/Biography/S/405"
   },
   {
    "name": "Mujtaba Mohammed",
    "chamber": "senate",
    "district": "38",
-   "district_id": null,
+   "district_id": "038",
    "official_page": "https://www.ncleg.gov/Members/Biography/S/417"
   },
   {
    "name": "DeAndrea Salvador",
    "chamber": "senate",
    "district": "39",
-   "district_id": null,
+   "district_id": "039",
    "official_page": "https://www.ncleg.gov/Members/Biography/S/431"
   },
   {
    "name": "Joyce Waddell",
    "chamber": "senate",
    "district": "40",
-   "district_id": null,
+   "district_id": "040",
    "official_page": "https://www.ncleg.gov/Members/Biography/S/393"
   },
   {
    "name": "Caleb Theodros",
    "chamber": "senate",
    "district": "41",
-   "district_id": null,
+   "district_id": "041",
    "official_page": "https://www.ncleg.gov/Members/Biography/S/451"
   },
   {
    "name": "Woodson Bradley",
    "chamber": "senate",
    "district": "42",
-   "district_id": null,
+   "district_id": "042",
    "official_page": "https://www.ncleg.gov/Members/Biography/S/454"
   },
   {
    "name": "Brad Overcash",
    "chamber": "senate",
    "district": "43",
-   "district_id": null,
+   "district_id": "043",
    "official_page": "https://www.ncleg.gov/Members/Biography/S/444"
   },
   {
    "name": "Ted Alexander",
    "chamber": "senate",
    "district": "44",
-   "district_id": null,
+   "district_id": "044",
    "official_page": "https://www.ncleg.gov/Members/Biography/S/416"
   },
   {
    "name": "Mark Hollo",
    "chamber": "senate",
    "district": "45",
-   "district_id": null,
+   "district_id": "045",
    "official_page": "https://www.ncga.state.nc.us/gascripts/members/viewMember.pl?sChamber=House&nUserID=619"
   },
   {
    "name": "Warren Daniel",
    "chamber": "senate",
    "district": "46",
-   "district_id": null,
+   "district_id": "046",
    "official_page": "https://www.ncleg.gov/Members/Biography/S/295"
   },
   {
    "name": "Ralph Hise",
    "chamber": "senate",
    "district": "47",
-   "district_id": null,
+   "district_id": "047",
    "official_page": "https://www.ncleg.gov/Members/Biography/S/298"
   },
   {
    "name": "Tim Moffitt",
    "chamber": "senate",
    "district": "48",
-   "district_id": null,
+   "district_id": "048",
    "official_page": "https://www.ncleg.gov/Members/Biography/H/623"
   },
   {
    "name": "Julie Mayfield",
    "chamber": "senate",
    "district": "49",
-   "district_id": null,
+   "district_id": "049",
    "official_page": "https://www.ncleg.gov/Members/Biography/S/432"
   },
   {
    "name": "Kevin Corbin",
    "chamber": "senate",
    "district": "50",
-   "district_id": null,
+   "district_id": "050",
    "official_page": "https://www.ncleg.gov/Members/Biography/S/433"
   }
  ]

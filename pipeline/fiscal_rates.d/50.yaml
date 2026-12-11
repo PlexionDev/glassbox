@@ -1,0 +1,76 @@
+fips: "50"
+usps: vt
+status: partial
+status_reason: Sales and income tax read from the statutes; the property transfer tax is tiered by price and use, so no single rate is recorded.
+evidence: validation/fiscal/vt_rates_terms_evidence.json
+source:
+  id: fiscal_vt_tax_rates
+  name: Vermont Statutes Online, Title 32 (Taxation and Finance) sections on the sales and use tax, the income tax and the property transfer tax, for the fiscal calculation
+  publisher: State of Vermont, General Assembly (Office of Legislative Council)
+  fiscal_only: true
+  url: https://legislature.vermont.gov/statutes/title/32
+  files: "Vermont Statutes Online section pages, as listed in pipeline/fiscal_rates.d/50.yaml pages"
+  license: Public government record; statutory tax rates are facts of law (32 V.S.A.), stated with citation
+  license_status: conditional-documented
+  conditions: >-
+    The General Assembly's Disclaimers page says the site is provided as a public service and prohibits only
+    unauthorized attempts to upload or change information; it sets no restriction on reading, automated access or
+    reuse. The Department of Taxes site (tax.vermont.gov) and vermont.gov refuse automated access by robots, so they
+    are not read. Only statutory rates are used, each cited (validation/fiscal/vt_rates_terms_evidence.json).
+  terms_url: https://legislature.vermont.gov/home/site-resources/disclaimers
+  version: "Pages as read 2026-12-10"
+  access_date: 2026-12-10
+  access_method: http_download
+  cleaning: >-
+    Rates read from the statute pages and checked in code against the stated text (pipeline/fiscal_rates.d/50.yaml).
+  limitations: >-
+    The income tax brackets, standard deduction and personal exemption are the statute base amounts; the yearly
+    inflation adjustments are published only by the Department of Taxes, whose site refuses automated access. Local
+    option sales taxes and the tiered property transfer tax are not read.
+access:
+  - host: legislature.vermont.gov
+    used_by: pipeline/fiscal_fetch.py (D-460 follow-up; Vermont Statutes Online, Title 32 tax rate sections for the fiscal calculation)
+    terms_basis: "Vermont General Assembly Disclaimers page (legislature.vermont.gov/home/site-resources/disclaimers, read 2026-12-10 through the guard, validation/fiscal/vt_rates_terms_evidence.json): 'The website is provided as a public service'; only 'Unauthorized attempts to upload information or change information' are prohibited; no clause restricts reading or automated access; only statutory tax rates (facts of law) are used, each cited; robots.txt checked by the guard"
+pages:
+  - {url: "https://legislature.vermont.gov/statutes/section/32/233/09771", file: "32-9771.html"}
+  - {url: "https://legislature.vermont.gov/statutes/section/32/151/05822", file: "32-5822.html"}
+  - {url: "https://legislature.vermont.gov/statutes/section/32/151/05811", file: "32-5811.html"}
+rates_entry:
+  name: Vermont
+  rates:
+    personal_income_tax:
+      value: null
+      label: estimated
+      why_estimated: The brackets, standard deductions and personal exemptions are the amounts written in the statute; the law raises them each year for inflation, and the current figures are published only on the Department of Taxes site, which refuses automated access, so the statute amounts are used and the rate leans high. The household the rate is worked out for (the county median household income, married couples filing jointly and other households singly, no dependents, standard deduction) is an assumption, applied to construction wages. The minimum tax for incomes over $150,000 is not counted.
+      source: fiscal_vt_tax_rates (Vermont Statutes Online, 32 V.S.A. 5822, tax rate tables; 32 V.S.A. 5811(21), standard deduction and personal exemption)
+      page: 32-5822.html
+      must_contain:
+        - "(1) Married individuals filing joint returns and surviving spouses: If taxable income is: The tax is: Not over $64,600.00 3.35% of taxable income Over $64,600.00 but $2,164.00 plus 6.6% of not over $156,150.00 the amount of taxable income over $64,600.00 Over $156,150.00 but $8,206.00 plus 7.6% not over $237,950.00 of the amount of taxable income over $156,150.00 Over $237,950.00 $14,423.00 plus 8.75% of the amount of taxable income over $237,950.00"
+        - "(3) Unmarried individuals (other than surviving spouse or head of household): If taxable income is: The tax is: Not over $38,700.00 3.35% of taxable income Over $38,700.00 but $1,296.00 plus 6.6% of not over $93,700.00 the amount of taxable income over $38,700.00 Over $93,700.00 but $4,926.00 plus 7.6% not over $195,450.00 of the amount of taxable income over $93,700.00 Over $195,450.00 $12,659.00 plus 8.75% of the amount of taxable income over $195,450.00"
+        - "shall be adjusted annually for inflation by the Commissioner of Taxes using the Consumer Price Index adjustment percentage"
+      also:
+        32-5811.html:
+          - "a personal exemption of $4,150.00 per person for the taxpayer"
+          - "or married filing separate returns, $6,000.00;"
+          - "is married filing joint return or surviving spouse, $12,000.00;"
+          - "shall be adjusted annually for inflation by the Commissioner of Taxes beginning with taxable year 2018"
+      citation: 32 V.S.A. 5822(a) (rates and brackets) and 5822(b)(2) (inflation adjustment); 32 V.S.A. 5811(21)(C) and (D) (standard deduction and personal exemption, adjusted for inflation from 2018)
+      brackets:
+        single: [[38700, 0.0335], [93700, 0.066], [195450, 0.076], [null, 0.0875]]
+        joint: [[64600, 0.0335], [156150, 0.066], [237950, 0.076], [null, 0.0875]]
+      standard_deduction: {single: 6000, joint: 12000}
+      exemption: {single: 4150, joint: 8300}
+      income_basis: ACS 2020-2024 5-year B19013 (median household income) and B11001 (married-couple share of households), county
+      screen_note: Uses the bracket and deduction amounts written in the statute, before the yearly inflation increases, so the income tax on wages leans high.
+    sales_use_tax_state:
+      value: 0.06
+      label: measured
+      source: fiscal_vt_tax_rates (Vermont Statutes Online, 32 V.S.A. 9771, imposition of sales tax)
+      page: 32-9771.html
+      must_contain: "The tax shall be paid at the rate of six percent of the sales price charged for"
+      citation: 32 V.S.A. 9771
+      note: Applied to building materials as for the other states; Vermont guidance on how contractors are taxed on materials was not read. Local option sales taxes are not added.
+  levies_none: {}
+  not_read:
+    local_sales_tax: Local option sales tax rates (charged by some towns) are not read in this pass, so local sales tax on materials is not counted.
+    realty_transfer_tax_state: Vermont's property transfer tax depends on the price and on whether the buyer will live in the home (0.5 percent of the first $200,000 of a principal residence and 1.25 percent above that, more for homes not lived in by the buyer, plus a clean water surcharge), and the calculation takes a single rate, so transfer tax on resales is not counted.

@@ -1,0 +1,96 @@
+fips: "44"
+usps: ri
+status: complete
+status_reason: The sales and use tax rate, the 2026 income tax schedule, standard deduction and exemption, and the real estate conveyance tax with its state and city or town shares are read from Division of Taxation pages.
+evidence: validation/fiscal/ri_rates_terms_evidence.json
+source:
+  id: fiscal_ri_tax_rates
+  name: Rhode Island Division of Taxation tax pages and advisories (sales and use tax, personal income tax, real estate conveyance tax) for the fiscal calculation
+  publisher: State of Rhode Island, Department of Revenue, Division of Taxation
+  fiscal_only: true
+  url: https://tax.ri.gov/
+  files: "Rhode Island Division of Taxation pages and advisories, as listed in pipeline/fiscal_rates.d/44.yaml pages"
+  license: Public government record; statutory tax rates are facts of law (R.I. Gen. Laws 44-18-18, 44-30-2.6 and 44-25-1), stated with citation
+  license_status: conditional-documented
+  conditions: >-
+    The State of Rhode Island policies linked from the Division's site say the compiled information on the state's site
+    is public information and may be distributed or copied (credit requested), and that the site is provided as a
+    public service for viewing and retrieving information; no clause restricts reading or automated access; only the
+    published statutory rates are used, each cited to its page and statute
+    (validation/fiscal/ri_rates_terms_evidence.json).
+  terms_url: https://www.ri.gov/policies/copyright/
+  version: "Pages as read 2026-12-10"
+  access_date: 2026-12-10
+  access_method: http_download
+  cleaning: >-
+    Rates read from the pages and checked in code against the stated text (pipeline/fiscal_rates.d/44.yaml).
+  limitations: >-
+    The local share of the real estate conveyance tax kept by cities and towns is not split out where not stated;
+    Rhode Island has no local sales tax read here.
+access:
+  - host: tax.ri.gov
+    used_by: pipeline/fiscal_fetch.py (D-460 follow-up; Rhode Island Division of Taxation tax rate pages and advisories for the fiscal calculation)
+    terms_basis: "State of Rhode Island policies linked from the Division of Taxation site footer (www.ri.gov/policies/copyright/ and www.ri.gov/policies/disclaimer/, read 2026-12-10 through the guard, validation/fiscal/ri_rates_terms_evidence.json): 'The compiled information presented on this WWW site is considered public information and may be distributed or copied'; the site is 'provided as a public service'; no clause restricts reading or automated access; only statutory tax rates (facts of law) are used, each cited to its page and statute; robots.txt checked by the guard"
+pages:
+  - {url: "https://tax.ri.gov/tax-sections/sales-excise-taxes/sales-use-tax", file: "sales-use-tax.html"}
+  - {url: "https://tax.ri.gov/tax-sections/sales-excise-taxes/real-estate-conveyance-tax", file: "real-estate-conveyance-tax.html"}
+  - {url: "https://tax.ri.gov/sites/g/files/xkgbur541/files/2026-01/ADV_2026_01_Conveyance_Tax_adjustment.pdf", file: "ADV_2026_01_Conveyance_Tax_adjustment.pdf"}
+  - {url: "https://tax.ri.gov/sites/g/files/xkgbur541/files/2025-11/ADV_2025_22_Inflation_Adjustments.pdf", file: "ADV_2025_22_Inflation_Adjustments.pdf"}
+  - {url: "https://tax.ri.gov/sites/g/files/xkgbur541/files/2025-08/ADV_2025_13_Conveyance_tax_increase.pdf", file: "ADV_2025_13_Conveyance_tax_increase.pdf"}
+rates_entry:
+  name: Rhode Island
+  rates:
+    personal_income_tax:
+      value: null
+      label: estimated
+      why_estimated: The brackets, standard deductions and exemptions are the Division of Taxation's published amounts for tax year 2026, set by statute and indexed for inflation; Rhode Island uses one rate schedule for every filing status. The household the rate is worked out for (the county median household income, married couples filing jointly and other households singly, no dependents, standard deduction, one exemption each for single filers and two for couples) is an assumption, applied to construction wages. Later yearly inflation changes are not counted.
+      source: fiscal_ri_tax_rates (Rhode Island Division of Taxation, Advisory 2025-22, Inflation-adjusted amounts set for Tax Year 2026)
+      page: ADV_2025_22_Inflation_Adjustments.pdf
+      must_contain:
+        - "Inflation-adjusted amounts set for Tax Year 2026"
+        - "Filing status 2025 2026 Single $10,900 $11,200 Married filing jointly* $21,800 $22,400"
+        - "Rhode Island personal and dependency exemption amounts by Tax Year 2025 2026 $5,100 $5,250"
+        - "Uniform tax rate schedule for Tax Year 2026 (Personal Income Tax) Taxable income: Over But not over Pay + percent on excess of the amount over $ 0 $ 82,050 $ -- 3.75% $ 0 82,050 186,450 3,076.88 4.75% 82,050 186,450 8,035.88 5.99% 186,450"
+      citation: R.I. Gen. Laws 44-30-2.6 (rate schedule, standard deduction and exemption amounts, indexed), as published by the Division of Taxation for tax year 2026
+      brackets:
+        single: [[82050, 0.0375], [186450, 0.0475], [null, 0.0599]]
+        joint: [[82050, 0.0375], [186450, 0.0475], [null, 0.0599]]
+      standard_deduction: {single: 11200, joint: 22400}
+      exemption: {single: 5250, joint: 10500}
+      income_basis: ACS 2020-2024 5-year B19013 (median household income) and B11001 (married-couple share of households), county
+    sales_use_tax_state:
+      value: 0.07
+      label: measured
+      source: fiscal_ri_tax_rates (Rhode Island Division of Taxation, Sales and Use Tax page)
+      page: sales-use-tax.html
+      must_contain: ["The sales tax is imposed upon the retailer at the rate of 7% of the gross receipts from taxable sales.", "Use tax is imposed at 7% on the storage, use, or consumption"]
+      citation: R.I. Gen. Laws 44-18-18 (sales tax) and 44-18-20 (use tax)
+      note: Applied to building materials as for the other states; Rhode Island guidance on how contractors are taxed on materials was not read. Rhode Island cities and towns levy no general sales tax read here.
+    realty_transfer_tax_state:
+      value: 0.0029
+      label: measured
+      source: fiscal_ri_tax_rates (Rhode Island Division of Taxation, Advisory 2025-13, Real Estate Conveyance Tax Increases as of October 1, 2025; Real Estate Conveyance Tax page)
+      page: ADV_2025_13_Conveyance_tax_increase.pdf
+      must_contain:
+        - "As of October 1, 2025, the Tier 1 rate will increase from $2.30 to $3.75."
+        - "Distribution of the real estate conveyance tax Fund On or before September 30, 2025 On and after October 1, 2025 Tier 1: Distressed community relief $ 0.30 $ 0.50 Housing Resource and Homelessness $ 0.30 $ 0.50 State Revenue $ 0.60 $ 0.95 City/Town Revenue $ 1.10 $ 1.80"
+      also:
+        real-estate-conveyance-tax.html: ["The tax is three dollars and seventy-five cents ($3.75) for each $500 (or fraction thereof), for the amount of consideration paid"]
+      citation: R.I. Gen. Laws 44-25-1 (rate and distribution), as amended by the State Fiscal Year 2026 budget, effective October 1, 2025
+      note: Of the $3.75 per $500 charged on every sale, $0.95 is state revenue and $0.50 goes to the state's housing resource and homelessness fund, $1.45 in all; the $0.50 for distressed community relief, paid out to certain cities and towns, is not counted, nor is the extra tier on homes sold for more than $824,000.
+    realty_transfer_tax_local:
+      value: 0.0036
+      label: measured
+      source: fiscal_ri_tax_rates (Rhode Island Division of Taxation, Advisory 2025-13, distribution of the real estate conveyance tax)
+      page: ADV_2025_13_Conveyance_tax_increase.pdf
+      must_contain: ["State Revenue $ 0.60 $ 0.95 City/Town Revenue $ 1.10 $ 1.80"]
+      citation: R.I. Gen. Laws 44-25-1 (city or town share of the tax)
+      note: The city or town keeps $1.80 of the $3.75 per $500 charged on every sale.
+  local_transfer_tax_split:
+    municipality: 1.0
+    school_district: 0.0
+    label: assumed
+    why: The city or town share of the conveyance tax goes to the city or town; Rhode Island schools are mostly run and paid for by the cities and towns, so none of it is shown under school districts.
+  levies_none: {}
+  not_read:
+    local_sales_tax: Whether any Rhode Island city or town levies its own sales tax is not stated on the pages read, so no local sales tax on materials is counted.

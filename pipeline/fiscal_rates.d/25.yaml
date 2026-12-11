@@ -1,0 +1,84 @@
+fips: "25"
+usps: ma
+status: complete
+status_reason: Sales tax and deeds excise read from the General Laws; the income tax is worked out from the statute floor rate and exemption caps, because the Department of Revenue site refuses automated reading.
+evidence: validation/fiscal/ma_rates_terms_evidence.json
+source:
+  id: fiscal_ma_tax_rates
+  name: Massachusetts General Laws, chapters 62 (income tax), 64H (sales tax) and 64D (deeds excise), for the fiscal calculation
+  publisher: Commonwealth of Massachusetts, General Court
+  fiscal_only: true
+  url: https://malegislature.gov/Laws/GeneralLaws
+  files: "Official General Laws pages (HTML) on malegislature.gov, as listed in pipeline/fiscal_rates.d/25.yaml pages"
+  license: Official statute text, a public record; statutory tax rates are facts of law (M.G.L. c. 62 s. 4, c. 64H s. 2, c. 64D s. 1), stated with citation
+  license_status: conditional-documented
+  conditions: >-
+    The General Court Terms and Conditions page forbids reproducing photographs and video without consent and allows
+    material the General Court copyrights (design, layout) only under fair use; no clause restricts reading or
+    automated access. Only the statutory rates in the General Laws text are used, each cited
+    (validation/fiscal/ma_rates_terms_evidence.json). The Department of Revenue site (www.mass.gov) is not read: its
+    robots file answers HTTP 403.
+  terms_url: https://malegislature.gov/StateHouse/TermsAndConditions
+  version: "Pages as read 2026-12-10"
+  access_date: 2026-12-10
+  access_method: http_download
+  cleaning: >-
+    Rates read from the statute pages and checked in code against the stated text (pipeline/fiscal_rates.d/25.yaml).
+  limitations: >-
+    The Department of Revenue site is not read (robots file refused), so published guidance on contractors and
+    yearly amounts is not used; only statute text is. The wage income tax uses the statute floor rate (5 percent) and
+    the capped personal exemptions, since the yearly figures are stated by the Department of Revenue. The deeds excise
+    is read from c. 64D s. 1 only; any surcharge set elsewhere and any county share are not read.
+access:
+  - host: malegislature.gov
+    used_by: pipeline/fiscal_fetch.py (D-460 follow-up; Massachusetts General Laws tax rate sections for the fiscal calculation)
+    terms_basis: "General Court Terms and Conditions (malegislature.gov/StateHouse/TermsAndConditions, read 2026-12-10 through the guard, validation/fiscal/ma_rates_terms_evidence.json): photographs and video not to be reproduced without consent; material the General Court copyrights (design, layout) only under fair use; no clause restricts reading or automated access; only statutory tax rates (facts of law) are used, each cited to its section; robots.txt checked by the guard"
+pages:
+  - {url: "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter62/Section4", file: "c62_s4.html"}
+  - {url: "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter64H/Section2", file: "c64h_s2.html"}
+  - {url: "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter64D/Section1", file: "c64d_s1.html"}
+  - {url: "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter62/Section3", file: "c62_s3.html"}
+rates_entry:
+  name: Massachusetts
+  rates:
+    personal_income_tax:
+      value: null
+      label: estimated
+      why_estimated: The statute taxes wage income (Part B) at 5.3 percent, stepping down each year to a floor of 5 percent, and caps the personal exemption at $4,400 single and $8,800 joint; the yearly rate and exemption are stated by the Department of Revenue, whose site refuses automated reading, so the floor rate and the capped exemptions are used, and if the yearly figures differ the rate here leans low. Massachusetts has no standard deduction, so 0 is used. The household the rate is worked out for (the county median household income, married couples filing jointly and other households singly, no dependents) is an assumption, applied to construction wages. The added 4 percent on income over $1,000,000 does not reach a median household and is not counted.
+      source: fiscal_ma_tax_rates (Massachusetts General Laws, chapter 62 section 4, rates; chapter 62 section 3, personal exemptions)
+      page: c62_s4.html
+      must_contain:
+        - "(b) Part B taxable income shall be taxed at the rate of 5.3 per cent for tax years beginning on or after January 1, 2002."
+        - "Part B taxable income shall be taxed at a rate of not less than 5 per cent."
+      also:
+        c62_s3.html: ["The personal exemption shall not exceed $4,400.", "The personal exemption shall not exceed $8,800."]
+      citation: M.G.L. c. 62 s. 4(b) (Part B rate and its 5 percent floor); M.G.L. c. 62 s. 3(B)(b) (personal exemption caps)
+      brackets:
+        single: [[null, 0.05]]
+        joint: [[null, 0.05]]
+      standard_deduction: {single: 0, joint: 0}
+      exemption: {single: 4400, joint: 8800}
+      income_basis: ACS 2020-2024 5-year B19013 (median household income) and B11001 (married-couple share of households), county
+      screen_note: Uses the statute floor rate of 5 percent and the capped exemptions; the yearly figures the Department of Revenue states are not read.
+    sales_use_tax_state:
+      value: 0.0625
+      label: measured
+      source: fiscal_ma_tax_rates (Massachusetts General Laws, chapter 64H section 2)
+      page: c64h_s2.html
+      must_contain: "at the rate of 6.25 per cent of the gross receipts of the vendor from all such sales of such property or services"
+      citation: M.G.L. c. 64H s. 2
+      note: Applied to building materials as for the other states; Massachusetts guidance on how contractors are taxed on materials was not read; local sales taxes are not added.
+    realty_transfer_tax_state:
+      value: 0.004
+      label: measured
+      source: fiscal_ma_tax_rates (Massachusetts General Laws, chapter 64D section 1, deeds excise)
+      page: c64d_s1.html
+      must_contain:
+        - "exceeds one hundred dollars and does not exceed five hundred dollars, two dollars; and for each additional five hundred dollars or fractional part thereof, two dollars"
+        - "in Barnstable county, the excise tax herein specified shall be one dollar and fifty cents for each five hundred dollars"
+      citation: M.G.L. c. 64D s. 1
+      note: $2 for each $500 of the price, 0.4 percent; in Barnstable County the section sets $1.50 for each $500, so the amount there leans high. Any surcharge set outside this section is not read, so the amount elsewhere may lean low.
+  levies_none: {}
+  not_read:
+    local_sales_tax: City and town local option taxes are not read in this pass, so any local tax on materials is not counted.
+    realty_transfer_tax_local: Any county or town share of the deeds excise, and local transfer fees, are not read in this pass, so none is counted.

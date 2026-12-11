@@ -1,0 +1,17 @@
+# Virginia: no rate is read. Checked through the guard 2026-12-10 (validation/fiscal/va_rates_terms_evidence.json):
+# the Department of Taxation site (www.tax.virginia.gov) refuses by robots under the AI-agent rule on its disclaimer and
+# rate pages; the General Assembly's code site (law.lis.virginia.gov) refuses the same way, and its terms page host
+# (lis.virginia.gov) serves an HTML page as its robots file, which the guard treats as unreadable. Each refusal is final.
+fips: "51"
+usps: va
+status: refused
+status_reason: The tax department site and the General Assembly code site both refuse automated access by their robots files.
+evidence: validation/fiscal/va_rates_terms_evidence.json
+rates_entry:
+  name: Virginia
+  rates: {}
+  not_read:
+    _all: Virginia's tax rates are not read, because the Department of Taxation site and the General Assembly's code site both refuse automated access.
+    sales_use_tax_state: Virginia's sales and use tax rate is not read, because the Department of Taxation site and the General Assembly's code site both refuse automated access, so sales tax on materials is not counted.
+    personal_income_tax: Virginia's income tax rates are not read, because the Department of Taxation site and the General Assembly's code site both refuse automated access, so income tax on construction wages is not counted.
+    realty_transfer_tax_state: Virginia's recordation and grantor taxes are not read, because the Department of Taxation site and the General Assembly's code site both refuse automated access, so transfer tax on resales is not counted.

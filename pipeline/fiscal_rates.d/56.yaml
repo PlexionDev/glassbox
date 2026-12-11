@@ -1,0 +1,71 @@
+fips: "56"
+usps: wy
+status: complete
+status_reason: Sales tax read from the Wyoming Statutes; no income tax and no real estate transfer tax, each said so from the statute text.
+evidence: validation/fiscal/wy_rates_terms_evidence.json
+source:
+  id: fiscal_wy_tax_rates
+  name: Wyoming Statutes Title 39 (Taxation and Revenue), as published by the Wyoming Legislature, for the fiscal calculation
+  publisher: State of Wyoming, Legislature (Legislative Service Office)
+  fiscal_only: true
+  url: https://wyoleg.gov/statutes/compress/title39.pdf
+  files: "Wyoming Statutes Title 39, as listed in pipeline/fiscal_rates.d/56.yaml pages"
+  license: Public government record; statutory tax rates are facts of law (W.S. Title 39), stated with citation
+  license_status: conditional-documented
+  conditions: >-
+    The Legislature's site posts no terms of use (its host is already recorded for the bill watch, with no clause
+    restricting automated access found) and its robots file allows the statute files. The Department of Revenue site
+    (revenue.wyo.gov) posts no terms, disclaimer or policy page at all, so it is not read. Only statutory rates are used,
+    each cited (validation/fiscal/wy_rates_terms_evidence.json).
+  terms_url: https://wyoleg.gov/
+  version: "Pages as read 2026-12-10"
+  access_date: 2026-12-10
+  access_method: http_download
+  cleaning: >-
+    Rates read from the statute text and checked in code against the stated text (pipeline/fiscal_rates.d/56.yaml).
+  limitations: >-
+    Only the rates in pipeline/fiscal_rates.d/56.yaml rates_entry are read; every other tax line is listed there under
+    not_read with its reason.
+access:
+  - host: wyoleg.gov
+    used_by: pipeline/fiscal_fetch.py (D-460 follow-up; Wyoming Statutes Title 39 for the fiscal calculation)
+    terms_basis: "already recorded for the bill watch: no terms, disclaimer, legal or policy page; official legislative records; no clause restricting automated access found; robots.txt checked by the guard 2026-12-10 (validation/fiscal/wy_rates_terms_evidence.json)"
+pages:
+  - {url: "https://wyoleg.gov/statutes/compress/title39.pdf", file: "title39.pdf"}
+rates_entry:
+  name: Wyoming
+  rates:
+    sales_use_tax_state:
+      value: 0.04
+      label: measured
+      source: fiscal_wy_tax_rates (Wyoming Statutes 39-15-104, taxation rate)
+      page: title39.pdf
+      must_contain:
+        - "39-15-104. Taxation rate. (a) Except as provided by W.S. 39-15-105 there is levied and shall be paid by the purchaser on all sales and purchases an excise tax of three percent (3%)"
+        - "there is imposed an additional excise tax of one percent (1%) which shall be administered as if the tax rate under subsection (a) of this section was increased from three percent (3%) to four percent (4%)."
+      citation: W.S. 39-15-104(a) and (b)
+      note: Applied to building materials as for the other states; Wyoming guidance on how contractors are taxed on materials was not read. The state shares part of this revenue with counties, cities and towns (W.S. 39-15-111), which is not split out here. County sales taxes are not added.
+  levies_none:
+    personal_income_tax:
+      why: Wyoming levies no income tax; its statutes on taxation hold no income tax (the old income tax chapter is repealed), and the state reserves the field so no local government may tax wages either.
+      source: fiscal_wy_tax_rates (Wyoming Statutes Title 39, chapters 7 and 12)
+      page: title39.pdf
+      must_contain:
+        - "CHAPTER 7 - INCOME TAXES 39-7-101. Repealed By Laws 1998, ch. 5, § 4."
+        - "CHAPTER 12 - INCOME TAX 39-12-101. Preemption by state. The state of Wyoming does hereby preempt for itself the field of imposing and levying income taxes, earning taxes, or any other form of tax based on wages or other income and no county, city, town or other political subdivision shall have the right to impose, levy or collect such taxes. CHAPTER 13"
+      citation: W.S. 39-7-101 (repealed 1998); W.S. 39-12-101 (state preemption of income taxes)
+    local_income_tax:
+      why: No county, city or town in Wyoming may tax wages or other income, because the state reserves that field to itself and levies no such tax.
+      source: fiscal_wy_tax_rates (Wyoming Statutes 39-12-101)
+      page: title39.pdf
+      must_contain: "no county, city, town or other political subdivision shall have the right to impose, levy or collect such taxes"
+      citation: W.S. 39-12-101
+    realty_transfer_tax_state:
+      why: Wyoming levies no real estate transfer tax; its statutes on taxation (Title 39) contain no tax or fee on transferring real estate.
+      source: fiscal_wy_tax_rates (Wyoming Statutes Title 39, Taxation and Revenue)
+      page: title39.pdf
+      must_contain: ["TITLE 39 - TAXATION AND REVENUE CHAPTER 1 - GENERAL PROVISIONS", "CHAPTER 15 - SALES AND USE TAX", "CHAPTER 23 - TAX UPON PRODUCTION OF ELECTRICITY FROM NUCLEAR REACTORS"]
+      must_not_match: "(?i)(real estate|real property|realty) transfer|transfer tax|transfer fee|documentary stamp|conveyance tax"
+      citation: W.S. Title 39, chapters 1 to 23
+  not_read:
+    local_sales_tax: County sales tax rates are not read in this pass, so local sales tax on materials is not counted.

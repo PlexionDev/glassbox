@@ -1667,8 +1667,8 @@ def method_tested() -> list[tuple]:
 
 def editable() -> list[tuple]:
     # D-270 (R16): the same facts in fewer words
-    return [("p", ["Editable assumptions: every parameter (value, range, source, evidence label) is in assumptions/; pin one with "
-                   "--set <id>=<value> on the command above and rerun (the run ID changes)."])]
+    return [("p", ["Editable assumptions: each in assumptions/ with its range, source and evidence label; pin one with "
+                   "--set <id>=<value> and rerun (the run ID changes)."])]
 
 
 def subject_phrase(c: Ctx, spec: Spec) -> list[Seg]:
@@ -2021,8 +2021,7 @@ def what_is_modelled(c: Ctx, spec: Spec, doc: Doc, i: int | None) -> None:
                    ["Prime sponsor: ", c.text(b, "/prime_sponsor"), "; printer's number ", c.n(b, "/printers_number", "exact"),
                     "; ", c.text(b, "/session"), "."],
                    ["Status as of ", c.text(b, "/status/as_of"), ": ",
-                    *([c.text(b, "/status/outcome"), "; last action: "] if "outcome" in (c.s[b].v("/status") or {}) else []),
-                    c.text(b, "/status/last_action"), " (",
+                    c.text(b, "/status/outcome") if "outcome" in (c.s[b].v("/status") or {}) else c.text(b, "/status/last_action"), " (",
                     Link("official bill page", c.s[b].v("/source/bill_page_url")), ")."],
                    ["How the run reads it: ", c.text(b, "/overlay/note")]])
     kinds = {"default": "the benchmark's default value", "structural": "built into the scenario", "set": "sets a parameter",

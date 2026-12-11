@@ -1,0 +1,51 @@
+{
+ "what": "RATES_IA reads (pipeline/terms_hunt.py); bodies in outputs/fiscal_terms/raw/<sha256>.bin",
+ "reads": {
+  "fiscal_ia_tax_rates": [
+   {
+    "url": "https://revenue.iowa.gov/",
+    "accessed_utc": "2026-12-10T23:30:54Z",
+    "verdict": "read",
+    "bytes": 182877,
+    "sha256": "e6a52b870419602dd98819ad8f23555a3243b2a80041016546e94d7633399a55"
+   },
+   {
+    "url": "https://www.iowa.gov/policies",
+    "accessed_utc": "2026-12-10T23:31:02Z",
+    "verdict": "read",
+    "bytes": 170434,
+    "sha256": "5f931760e98aac7c8b1807dd4c8809cf663945986004845735b53e4135ff55f1"
+   },
+   {
+    "url": "https://revenue.iowa.gov/press-release/2025-10-21/idr-announces-2026-individual-income-tax-and-interest-rates",
+    "accessed_utc": "2026-12-10T23:31:35Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://revenue.iowa.gov/iowa-sales-and-use-tax-guide",
+    "accessed_utc": "2026-12-10T23:31:36Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://www.legis.iowa.gov/docs/code/2026/428A.html",
+    "accessed_utc": "2026-12-10T23:31:36Z",
+    "guard_basis": "access_extra.yaml:bills/watch.py (D-442 bill watch: the Iowa Legislature's all-bills list and bill histories) (Iowa Legislature disclaimer (www.legis.iowa.gov/law/disclaimer, as reviewed for the law corpus, pipeline/law/sources.json ia_leg): reproduction limits concern an image only; nothing restric",
+    "verdict": "guard allows (check only; no data read)"
+   },
+   {
+    "url": "https://www.legis.iowa.gov/",
+    "accessed_utc": "2026-12-10T23:31:37Z",
+    "verdict": "read",
+    "bytes": 23612,
+    "sha256": "6fad2b7e6af972563586f17f91397afe9e89433fa5b97a3ad588aab5aeed2785"
+   },
+   {
+    "url": "https://www.legis.iowa.gov/law/disclaimer",
+    "accessed_utc": "2026-12-10T23:31:49Z",
+    "verdict": "read",
+    "bytes": 19043,
+    "sha256": "0cab839fbff58b51ffdf93c3134ce837ee77d016fc3a13cae2e4f2e431536285"
+   }
+  ]
+ }
+}

@@ -3,979 +3,979 @@
  "state": "VA",
  "as_of": "2026-11-26",
  "source": "Open States people repository (CC0 1.0), github.com/openstates/people",
- "fields": "name, chamber, district; our district id where a district bundle exists; the member's page on an official site",
+ "fields": "name, chamber, district; our district id (TIGER code; null for a seat with no single district); the member's page on an official site",
  "members": [
   {
    "name": "Patrick Hope",
    "chamber": "house",
    "district": "1",
-   "district_id": null,
+   "district_id": "001",
    "official_page": "https://house.vga.virginia.gov/members/H0219"
   },
   {
    "name": "Adele McClure",
    "chamber": "house",
    "district": "2",
-   "district_id": null,
+   "district_id": "002",
    "official_page": "https://house.vga.virginia.gov/members/H0375"
   },
   {
    "name": "Alfonso Lopez",
    "chamber": "house",
    "district": "3",
-   "district_id": null,
+   "district_id": "003",
    "official_page": "https://house.vga.virginia.gov/members/H0239"
   },
   {
    "name": "Charniele Herring",
    "chamber": "house",
    "district": "4",
-   "district_id": null,
+   "district_id": "004",
    "official_page": "https://house.vga.virginia.gov/members/H0208"
   },
   {
    "name": "Kirk McPike",
    "chamber": "house",
    "district": "5",
-   "district_id": null,
+   "district_id": "005",
    "official_page": "https://house.vga.virginia.gov/members/H0406"
   },
   {
    "name": "Rip Sullivan",
    "chamber": "house",
    "district": "6",
-   "district_id": null,
+   "district_id": "006",
    "official_page": "https://house.vga.virginia.gov/members/H0269"
   },
   {
    "name": "Karen Keys-Gamarra",
    "chamber": "house",
    "district": "7",
-   "district_id": null,
+   "district_id": "007",
    "official_page": "https://house.vga.virginia.gov/members/H0370"
   },
   {
    "name": "Irene Shin",
    "chamber": "house",
    "district": "8",
-   "district_id": null,
+   "district_id": "008",
    "official_page": "https://house.vga.virginia.gov/members/H0344"
   },
   {
    "name": "Karrie Delaney",
    "chamber": "house",
    "district": "9",
-   "district_id": null,
+   "district_id": "009",
    "official_page": "https://house.vga.virginia.gov/members/H0294"
   },
   {
    "name": "Dan Helmer",
    "chamber": "house",
    "district": "10",
-   "district_id": null,
+   "district_id": "010",
    "official_page": "https://house.vga.virginia.gov/members/H0317"
   },
   {
    "name": "Gretchen Bulova",
    "chamber": "house",
    "district": "11",
-   "district_id": null,
+   "district_id": "011",
    "official_page": "https://house.vga.virginia.gov/members/H0403"
   },
   {
    "name": "Holly Seibold",
    "chamber": "house",
    "district": "12",
-   "district_id": null,
+   "district_id": "012",
    "official_page": "https://house.vga.virginia.gov/members/H0351"
   },
   {
    "name": "Marcus Simon",
    "chamber": "house",
    "district": "13",
-   "district_id": null,
+   "district_id": "013",
    "official_page": "https://house.vga.virginia.gov/members/H0264"
   },
   {
    "name": "Vivian Watts",
    "chamber": "house",
    "district": "14",
-   "district_id": null,
+   "district_id": "014",
    "official_page": "https://house.vga.virginia.gov/members/H0108"
   },
   {
    "name": "Laura Jane Cohen",
    "chamber": "house",
    "district": "15",
-   "district_id": null,
+   "district_id": "015",
    "official_page": "https://house.vga.virginia.gov/members/H0355"
   },
   {
    "name": "Paul Krizek",
    "chamber": "house",
    "district": "16",
-   "district_id": null,
+   "district_id": "016",
    "official_page": "https://house.vga.virginia.gov/members/H0281"
   },
   {
    "name": "Garrett McGuire",
    "chamber": "house",
    "district": "17",
-   "district_id": null,
+   "district_id": "017",
    "official_page": "https://house.vga.virginia.gov/members/H0405"
   },
   {
    "name": "Kathy Tran",
    "chamber": "house",
    "district": "18",
-   "district_id": null,
+   "district_id": "018",
    "official_page": "https://house.vga.virginia.gov/members/H0305"
   },
   {
    "name": "J.R. Henson",
    "chamber": "house",
    "district": "19",
-   "district_id": null,
+   "district_id": "019",
    "official_page": "https://house.vga.virginia.gov/members/H0365"
   },
   {
    "name": "Josh Thomas",
    "chamber": "house",
    "district": "21",
-   "district_id": null,
+   "district_id": "021",
    "official_page": "https://house.vga.virginia.gov/members/H0382"
   },
   {
    "name": "Liz Guzmán",
    "chamber": "house",
    "district": "22",
-   "district_id": null,
+   "district_id": "022",
    "official_page": "https://house.vga.virginia.gov/members/H0297"
   },
   {
    "name": "Margaret Franklin",
    "chamber": "house",
    "district": "23",
-   "district_id": null,
+   "district_id": "023",
    "official_page": "https://house.vga.virginia.gov/members/H0404"
   },
   {
    "name": "Luke Torian",
    "chamber": "house",
    "district": "24",
-   "district_id": null,
+   "district_id": "024",
    "official_page": "https://house.vga.virginia.gov/members/H0227"
   },
   {
    "name": "Briana Sewell",
    "chamber": "house",
    "district": "25",
-   "district_id": null,
+   "district_id": "025",
    "official_page": "https://house.vga.virginia.gov/members/H0343"
   },
   {
    "name": "J.J. Singh",
    "chamber": "house",
    "district": "26",
-   "district_id": null,
+   "district_id": "026",
    "official_page": "https://house.vga.virginia.gov/members/H0385"
   },
   {
    "name": "Atoosa Reaser",
    "chamber": "house",
    "district": "27",
-   "district_id": null,
+   "district_id": "027",
    "official_page": "https://house.vga.virginia.gov/members/H0380"
   },
   {
    "name": "David Reid",
    "chamber": "house",
    "district": "28",
-   "district_id": null,
+   "district_id": "028",
    "official_page": "https://house.vga.virginia.gov/members/H0301"
   },
   {
    "name": "Marty Martinez",
    "chamber": "house",
    "district": "29",
-   "district_id": null,
+   "district_id": "029",
    "official_page": "https://house.vga.virginia.gov/members/H0374"
   },
   {
    "name": "John McAuliff",
    "chamber": "house",
    "district": "30",
-   "district_id": null,
+   "district_id": "030",
    "official_page": "https://house.vga.virginia.gov/members/H0395"
   },
   {
    "name": "Delores Oates",
    "chamber": "house",
    "district": "31",
-   "district_id": null,
+   "district_id": "031",
    "official_page": "https://house.vga.virginia.gov/members/H0377"
   },
   {
    "name": "Bill Wiley",
    "chamber": "house",
    "district": "32",
-   "district_id": null,
+   "district_id": "032",
    "official_page": "https://house.vga.virginia.gov/members/H0329"
   },
   {
    "name": "Justin Pence",
    "chamber": "house",
    "district": "33",
-   "district_id": null,
+   "district_id": "033",
    "official_page": "https://house.vga.virginia.gov/members/H0398"
   },
   {
    "name": "Tony Wilt",
    "chamber": "house",
    "district": "34",
-   "district_id": null,
+   "district_id": "034",
    "official_page": "https://house.vga.virginia.gov/members/H0231"
   },
   {
    "name": "Chris Runion",
    "chamber": "house",
    "district": "35",
-   "district_id": null,
+   "district_id": "035",
    "official_page": "https://house.vga.virginia.gov/members/H0321"
   },
   {
    "name": "Ellen McLaughlin",
    "chamber": "house",
    "district": "36",
-   "district_id": null,
+   "district_id": "036",
    "official_page": "https://house.vga.virginia.gov/members/H0350"
   },
   {
    "name": "Terry Austin",
    "chamber": "house",
    "district": "37",
-   "district_id": null,
+   "district_id": "037",
    "official_page": "https://house.vga.virginia.gov/members/H0253"
   },
   {
    "name": "Sam Rasoul",
    "chamber": "house",
    "district": "38",
-   "district_id": null,
+   "district_id": "038",
    "official_page": "https://house.vga.virginia.gov/members/H0266"
   },
   {
    "name": "Will Davis",
    "chamber": "house",
    "district": "39",
-   "district_id": null,
+   "district_id": "039",
    "official_page": "https://house.vga.virginia.gov/members/H0357"
   },
   {
    "name": "Joe McNamara",
    "chamber": "house",
    "district": "40",
-   "district_id": null,
+   "district_id": "040",
    "official_page": "https://house.vga.virginia.gov/members/H0308"
   },
   {
    "name": "Lily Franklin",
    "chamber": "house",
    "district": "41",
-   "district_id": null,
+   "district_id": "041",
    "official_page": "https://house.vga.virginia.gov/members/H0393"
   },
   {
    "name": "Jason Ballard",
    "chamber": "house",
    "district": "42",
-   "district_id": null,
+   "district_id": "042",
    "official_page": "https://house.vga.virginia.gov/members/H0333"
   },
   {
    "name": "Will Morefield",
    "chamber": "house",
    "district": "43",
-   "district_id": null,
+   "district_id": "043",
    "official_page": "https://house.vga.virginia.gov/members/H0224"
   },
   {
    "name": "Israel O'Quinn",
    "chamber": "house",
    "district": "44",
-   "district_id": null,
+   "district_id": "044",
    "official_page": "https://house.vga.virginia.gov/members/H0242"
   },
   {
    "name": "Terry Kilgore",
    "chamber": "house",
    "district": "45",
-   "district_id": null,
+   "district_id": "045",
    "official_page": "https://house.vga.virginia.gov/members/H0056"
   },
   {
    "name": "Mitchell Cornett",
    "chamber": "house",
    "district": "46",
-   "district_id": null,
+   "district_id": "046",
    "official_page": "https://house.vga.virginia.gov/members/H0390"
   },
   {
    "name": "Wren Williams",
    "chamber": "house",
    "district": "47",
-   "district_id": null,
+   "district_id": "047",
    "official_page": "https://house.vga.virginia.gov/members/H0348"
   },
   {
    "name": "Eric Phillips",
    "chamber": "house",
    "district": "48",
-   "district_id": null,
+   "district_id": "048",
    "official_page": "https://house.vga.virginia.gov/members/H0384"
   },
   {
    "name": "Madison Whittle",
    "chamber": "house",
    "district": "49",
-   "district_id": null,
+   "district_id": "049",
    "official_page": "https://house.vga.virginia.gov/members/H0401"
   },
   {
    "name": "Tommy Wright",
    "chamber": "house",
    "district": "50",
-   "district_id": null,
+   "district_id": "050",
    "official_page": "https://house.vga.virginia.gov/members/H0136"
   },
   {
    "name": "Eric Zehr",
    "chamber": "house",
    "district": "51",
-   "district_id": null,
+   "district_id": "051",
    "official_page": "https://house.vga.virginia.gov/members/H0383"
   },
   {
    "name": "Wendell Walker",
    "chamber": "house",
    "district": "52",
-   "district_id": null,
+   "district_id": "052",
    "official_page": "https://house.vga.virginia.gov/members/H0325"
   },
   {
    "name": "Tim Griffin",
    "chamber": "house",
    "district": "53",
-   "district_id": null,
+   "district_id": "053",
    "official_page": "https://house.vga.virginia.gov/members/H0364"
   },
   {
    "name": "Katrina Callsen",
    "chamber": "house",
    "district": "54",
-   "district_id": null,
+   "district_id": "054",
    "official_page": "https://house.vga.virginia.gov/members/H0354"
   },
   {
    "name": "Amy Laufer",
    "chamber": "house",
    "district": "55",
-   "district_id": null,
+   "district_id": "055",
    "official_page": "https://house.vga.virginia.gov/members/H0371"
   },
   {
    "name": "Tom Garrett",
    "chamber": "house",
    "district": "56",
-   "district_id": null,
+   "district_id": "056",
    "official_page": "https://house.vga.virginia.gov/members/H0362"
   },
   {
    "name": "May Nivar",
    "chamber": "house",
    "district": "57",
-   "district_id": null,
+   "district_id": "057",
    "official_page": "https://house.vga.virginia.gov/members/H0397"
   },
   {
    "name": "Rod Willett",
    "chamber": "house",
    "district": "58",
-   "district_id": null,
+   "district_id": "058",
    "official_page": "https://house.vga.virginia.gov/members/H0327"
   },
   {
    "name": "Buddy Fowler",
    "chamber": "house",
    "district": "59",
-   "district_id": null,
+   "district_id": "059",
    "official_page": "https://house.vga.virginia.gov/members/H0259"
   },
   {
    "name": "Scott Wyatt",
    "chamber": "house",
    "district": "60",
-   "district_id": null,
+   "district_id": "060",
    "official_page": "https://house.vga.virginia.gov/members/H0328"
   },
   {
    "name": "Mike Webert",
    "chamber": "house",
    "district": "61",
-   "district_id": null,
+   "district_id": "061",
    "official_page": "https://house.vga.virginia.gov/members/H0247"
   },
   {
    "name": "Karen Hamilton",
    "chamber": "house",
    "district": "62",
-   "district_id": null,
+   "district_id": "062",
    "official_page": "https://house.vga.virginia.gov/members/H0394"
   },
   {
    "name": "Phil Scott",
    "chamber": "house",
    "district": "63",
-   "district_id": null,
+   "district_id": "063",
    "official_page": "https://house.vga.virginia.gov/members/H0342"
   },
   {
    "name": "Stacey Carroll",
    "chamber": "house",
    "district": "64",
-   "district_id": null,
+   "district_id": "064",
    "official_page": "https://house.vga.virginia.gov/members/H0388"
   },
   {
    "name": "Josh Cole",
    "chamber": "house",
    "district": "65",
-   "district_id": null,
+   "district_id": "065",
    "official_page": "https://house.vga.virginia.gov/members/H0314"
   },
   {
    "name": "Nicole Cole",
    "chamber": "house",
    "district": "66",
-   "district_id": null,
+   "district_id": "066",
    "official_page": "https://house.vga.virginia.gov/members/H0389"
   },
   {
    "name": "Hillary Pugh Kent",
    "chamber": "house",
    "district": "67",
-   "district_id": null,
+   "district_id": "067",
    "official_page": "https://house.vga.virginia.gov/members/H0369"
   },
   {
    "name": "Keith Hodges",
    "chamber": "house",
    "district": "68",
-   "district_id": null,
+   "district_id": "068",
    "official_page": "https://house.vga.virginia.gov/members/H0238"
   },
   {
    "name": "Mark Downey",
    "chamber": "house",
    "district": "69",
-   "district_id": null,
+   "district_id": "069",
    "official_page": "https://house.vga.virginia.gov/members/H0392"
   },
   {
    "name": "Shelly Simonds",
    "chamber": "house",
    "district": "70",
-   "district_id": null,
+   "district_id": "070",
    "official_page": "https://house.vga.virginia.gov/members/H0323"
   },
   {
    "name": "Jessica Anderson",
    "chamber": "house",
    "district": "71",
-   "district_id": null,
+   "district_id": "071",
    "official_page": "https://house.vga.virginia.gov/members/H0386"
   },
   {
    "name": "Lee Ware",
    "chamber": "house",
    "district": "72",
-   "district_id": null,
+   "district_id": "072",
    "official_page": "https://house.vga.virginia.gov/members/H0124"
   },
   {
    "name": "Leslie Mehta",
    "chamber": "house",
    "district": "73",
-   "district_id": null,
+   "district_id": "073",
    "official_page": "https://house.vga.virginia.gov/members/H0396"
   },
   {
    "name": "Mike Cherry",
    "chamber": "house",
    "district": "74",
-   "district_id": null,
+   "district_id": "074",
    "official_page": "https://house.vga.virginia.gov/members/H0335"
   },
   {
    "name": "Lindsey Dougherty",
    "chamber": "house",
    "district": "75",
-   "district_id": null,
+   "district_id": "075",
    "official_page": "https://house.vga.virginia.gov/members/H0391"
   },
   {
    "name": "Debra Gardner",
    "chamber": "house",
    "district": "76",
-   "district_id": null,
+   "district_id": "076",
    "official_page": "https://house.vga.virginia.gov/members/H0361"
   },
   {
    "name": "Charlie Schmidt",
    "chamber": "house",
    "district": "77",
-   "district_id": null,
+   "district_id": "077",
    "official_page": "https://house.vga.virginia.gov/members/H0402"
   },
   {
    "name": "Betsy Carr",
    "chamber": "house",
    "district": "78",
-   "district_id": null,
+   "district_id": "078",
    "official_page": "https://house.vga.virginia.gov/members/H0212"
   },
   {
    "name": "Rae Cousins",
    "chamber": "house",
    "district": "79",
-   "district_id": null,
+   "district_id": "079",
    "official_page": "https://house.vga.virginia.gov/members/H0356"
   },
   {
    "name": "Destiny LeVere Bolling",
    "chamber": "house",
    "district": "80",
-   "district_id": null,
+   "district_id": "080",
    "official_page": "https://house.vga.virginia.gov/members/H0372"
   },
   {
    "name": "Delores McQuinn",
    "chamber": "house",
    "district": "81",
-   "district_id": null,
+   "district_id": "081",
    "official_page": "https://house.vga.virginia.gov/members/H0207"
   },
   {
    "name": "Kim Adams",
    "chamber": "house",
    "district": "82",
-   "district_id": null,
+   "district_id": "082",
    "official_page": "https://house.vga.virginia.gov/members/H0399"
   },
   {
    "name": "Otto Wachsmann",
    "chamber": "house",
    "district": "83",
-   "district_id": null,
+   "district_id": "083",
    "official_page": "https://house.vga.virginia.gov/members/H0347"
   },
   {
    "name": "Nadarius Clark",
    "chamber": "house",
    "district": "84",
-   "district_id": null,
+   "district_id": "084",
    "official_page": "https://house.vga.virginia.gov/members/H0336"
   },
   {
    "name": "Cia Price",
    "chamber": "house",
    "district": "85",
-   "district_id": null,
+   "district_id": "085",
    "official_page": "https://house.vga.virginia.gov/members/H0284"
   },
   {
    "name": "Virgil Thornton",
    "chamber": "house",
    "district": "86",
-   "district_id": null,
+   "district_id": "086",
    "official_page": "https://house.vga.virginia.gov/members/H0400"
   },
   {
    "name": "Jeion Ward",
    "chamber": "house",
    "district": "87",
-   "district_id": null,
+   "district_id": "087",
    "official_page": "https://house.vga.virginia.gov/members/H0173"
   },
   {
    "name": "Don Scott",
    "chamber": "house",
    "district": "88",
-   "district_id": null,
+   "district_id": "088",
    "official_page": "https://house.vga.virginia.gov/members/H0322"
   },
   {
    "name": "Kacey Carnegie",
    "chamber": "house",
    "district": "89",
-   "district_id": null,
+   "district_id": "089",
    "official_page": "https://house.vga.virginia.gov/members/H0387"
   },
   {
    "name": "Jay Leftwich",
    "chamber": "house",
    "district": "90",
-   "district_id": null,
+   "district_id": "090",
    "official_page": "https://house.vga.virginia.gov/members/H0262"
   },
   {
    "name": "Cliff Hayes",
    "chamber": "house",
    "district": "91",
-   "district_id": null,
+   "district_id": "091",
    "official_page": "https://house.vga.virginia.gov/members/H0285"
   },
   {
    "name": "Bonita Anthony",
    "chamber": "house",
    "district": "92",
-   "district_id": null,
+   "district_id": "092",
    "official_page": "https://house.vga.virginia.gov/members/H0353"
   },
   {
    "name": "Jackie Glass",
    "chamber": "house",
    "district": "93",
-   "district_id": null,
+   "district_id": "093",
    "official_page": "https://house.vga.virginia.gov/members/H0349"
   },
   {
    "name": "Phil Hernandez",
    "chamber": "house",
    "district": "94",
-   "district_id": null,
+   "district_id": "094",
    "official_page": "https://house.vga.virginia.gov/members/H0366"
   },
   {
    "name": "Alex Askew",
    "chamber": "house",
    "district": "95",
-   "district_id": null,
+   "district_id": "095",
    "official_page": "https://house.vga.virginia.gov/members/H0311"
   },
   {
    "name": "Kelly Fowler",
    "chamber": "house",
    "district": "96",
-   "district_id": null,
+   "district_id": "096",
    "official_page": "https://house.vga.virginia.gov/members/H0295"
   },
   {
    "name": "Michael Feggans",
    "chamber": "house",
    "district": "97",
-   "district_id": null,
+   "district_id": "097",
    "official_page": "https://house.vga.virginia.gov/members/H0360"
   },
   {
    "name": "Andrew Rice",
    "chamber": "house",
    "district": "98",
-   "district_id": null,
+   "district_id": "098",
    "official_page": "https://house.vga.virginia.gov/members/H0407"
   },
   {
    "name": "Anne Ferrell Tata",
    "chamber": "house",
    "district": "99",
-   "district_id": null,
+   "district_id": "099",
    "official_page": "https://house.vga.virginia.gov/members/H0345"
   },
   {
    "name": "Rob Bloxom",
    "chamber": "house",
    "district": "100",
-   "district_id": null,
+   "district_id": "100",
    "official_page": "https://house.vga.virginia.gov/members/H0267"
   },
   {
    "name": "Timmy French",
    "chamber": "senate",
    "district": "1",
-   "district_id": null,
+   "district_id": "001",
    "official_page": "https://apps.senate.virginia.gov/Senator/memberpage.php?id=S121"
   },
   {
    "name": "Mark Obenshain",
    "chamber": "senate",
    "district": "2",
-   "district_id": null,
+   "district_id": "002",
    "official_page": "https://apps.senate.virginia.gov/Senator/memberpage.php?id=S68"
   },
   {
    "name": "Chris Head",
    "chamber": "senate",
    "district": "3",
-   "district_id": null,
+   "district_id": "003",
    "official_page": "https://apps.senate.virginia.gov/Senator/memberpage.php?id=S122"
   },
   {
    "name": "David Suetterlein",
    "chamber": "senate",
    "district": "4",
-   "district_id": null,
+   "district_id": "004",
    "official_page": "https://apps.senate.virginia.gov/Senator/memberpage.php?id=S101"
   },
   {
    "name": "Travis Hackworth",
    "chamber": "senate",
    "district": "5",
-   "district_id": null,
+   "district_id": "005",
    "official_page": "https://apps.senate.virginia.gov/Senator/memberpage.php?id=S112"
   },
   {
    "name": "Todd Pillion",
    "chamber": "senate",
    "district": "6",
-   "district_id": null,
+   "district_id": "006",
    "official_page": "https://apps.senate.virginia.gov/Senator/memberpage.php?id=S111"
   },
   {
    "name": "Bill Stanley",
    "chamber": "senate",
    "district": "7",
-   "district_id": null,
+   "district_id": "007",
    "official_page": "https://apps.senate.virginia.gov/Senator/memberpage.php?id=S82"
   },
   {
    "name": "Mark Peake",
    "chamber": "senate",
    "district": "8",
-   "district_id": null,
+   "district_id": "008",
    "official_page": "https://apps.senate.virginia.gov/Senator/memberpage.php?id=S105"
   },
   {
    "name": "Tammy Mulchi",
    "chamber": "senate",
    "district": "9",
-   "district_id": null,
+   "district_id": "009",
    "official_page": "https://apps.senate.virginia.gov/Senator/memberpage.php?id=S131"
   },
   {
    "name": "Luther Cifers",
    "chamber": "senate",
    "district": "10",
-   "district_id": null,
+   "district_id": "010",
    "official_page": "https://apps.senate.virginia.gov/Senator/memberpage.php?id=S132"
   },
   {
    "name": "Creigh Deeds",
    "chamber": "senate",
    "district": "11",
-   "district_id": null,
+   "district_id": "011",
    "official_page": "https://apps.senate.virginia.gov/Senator/memberpage.php?id=S62"
   },
   {
    "name": "Glen Sturtevant",
    "chamber": "senate",
    "district": "12",
-   "district_id": null,
+   "district_id": "012",
    "official_page": "https://apps.senate.virginia.gov/Senator/memberpage.php?id=S99"
   },
   {
    "name": "Lashrecse Aird",
    "chamber": "senate",
    "district": "13",
-   "district_id": null,
+   "district_id": "013",
    "official_page": "https://apps.senate.virginia.gov/Senator/memberpage.php?id=S115"
   },
   {
    "name": "Lamont Bagby",
    "chamber": "senate",
    "district": "14",
-   "district_id": null,
+   "district_id": "014",
    "official_page": "https://apps.senate.virginia.gov/Senator/memberpage.php?id=S114"
   },
   {
    "name": "Mike Jones",
    "chamber": "senate",
    "district": "15",
-   "district_id": null,
+   "district_id": "015",
    "official_page": "https://apps.senate.virginia.gov/Senator/memberpage.php?id=S134"
   },
   {
    "name": "Schuyler VanValkenburg",
    "chamber": "senate",
    "district": "16",
-   "district_id": null,
+   "district_id": "016",
    "official_page": "https://apps.senate.virginia.gov/Senator/memberpage.php?id=S129"
   },
   {
    "name": "Emily Jordan",
    "chamber": "senate",
    "district": "17",
-   "district_id": null,
+   "district_id": "017",
    "official_page": "https://apps.senate.virginia.gov/Senator/memberpage.php?id=S116"
   },
   {
    "name": "Louise Lucas",
    "chamber": "senate",
    "district": "18",
-   "district_id": null,
+   "district_id": "018",
    "official_page": "https://apps.senate.virginia.gov/Senator/memberpage.php?id=S19"
   },
   {
    "name": "Christie Craig",
    "chamber": "senate",
    "district": "19",
-   "district_id": null,
+   "district_id": "019",
    "official_page": "https://apps.senate.virginia.gov/Senator/memberpage.php?id=S118"
   },
   {
    "name": "Bill DeSteph",
    "chamber": "senate",
    "district": "20",
-   "district_id": null,
+   "district_id": "020",
    "official_page": "https://apps.senate.virginia.gov/Senator/memberpage.php?id=S96"
   },
   {
    "name": "Angelia Graves",
    "chamber": "senate",
    "district": "21",
-   "district_id": null,
+   "district_id": "021",
    "official_page": "https://apps.senate.virginia.gov/Senator/memberpage.php?id=S130"
   },
   {
    "name": "Aaron Rouse",
    "chamber": "senate",
    "district": "22",
-   "district_id": null,
+   "district_id": "022",
    "official_page": "https://apps.senate.virginia.gov/Senator/memberpage.php?id=S113"
   },
   {
    "name": "Mamie Locke",
    "chamber": "senate",
    "district": "23",
-   "district_id": null,
+   "district_id": "023",
    "official_page": "https://apps.senate.virginia.gov/Senator/memberpage.php?id=S67"
   },
   {
    "name": "Danny Diggs",
    "chamber": "senate",
    "district": "24",
-   "district_id": null,
+   "district_id": "024",
    "official_page": "https://apps.senate.virginia.gov/Senator/memberpage.php?id=S119"
   },
   {
    "name": "Richard Stuart",
    "chamber": "senate",
    "district": "25",
-   "district_id": null,
+   "district_id": "025",
    "official_page": "https://apps.senate.virginia.gov/Senator/memberpage.php?id=S78"
   },
   {
    "name": "Ryan McDougle",
    "chamber": "senate",
    "district": "26",
-   "district_id": null,
+   "district_id": "026",
    "official_page": "https://apps.senate.virginia.gov/Senator/memberpage.php?id=S69"
   },
   {
    "name": "Tara Durant",
    "chamber": "senate",
    "district": "27",
-   "district_id": null,
+   "district_id": "027",
    "official_page": "https://apps.senate.virginia.gov/Senator/memberpage.php?id=S120"
   },
   {
    "name": "Bryce Reeves",
    "chamber": "senate",
    "district": "28",
-   "district_id": null,
+   "district_id": "028",
    "official_page": "https://apps.senate.virginia.gov/Senator/memberpage.php?id=S88"
   },
   {
    "name": "Jeremy McPike",
    "chamber": "senate",
    "district": "29",
-   "district_id": null,
+   "district_id": "029",
    "official_page": "https://apps.senate.virginia.gov/Senator/memberpage.php?id=S98"
   },
   {
    "name": "Danica Roem",
    "chamber": "senate",
    "district": "30",
-   "district_id": null,
+   "district_id": "030",
    "official_page": "https://apps.senate.virginia.gov/Senator/memberpage.php?id=S126"
   },
   {
    "name": "Russet Perry",
    "chamber": "senate",
    "district": "31",
-   "district_id": null,
+   "district_id": "031",
    "official_page": "https://apps.senate.virginia.gov/Senator/memberpage.php?id=S125"
   },
   {
    "name": "Kannan Srinivasan",
    "chamber": "senate",
    "district": "32",
-   "district_id": null,
+   "district_id": "032",
    "official_page": "https://apps.senate.virginia.gov/Senator/memberpage.php?id=S133"
   },
   {
    "name": "Jennifer Carroll Foy",
    "chamber": "senate",
    "district": "33",
-   "district_id": null,
+   "district_id": "033",
    "official_page": "https://apps.senate.virginia.gov/Senator/memberpage.php?id=S117"
   },
   {
    "name": "Scott Surovell",
    "chamber": "senate",
    "district": "34",
-   "district_id": null,
+   "district_id": "034",
    "official_page": "https://apps.senate.virginia.gov/Senator/memberpage.php?id=S100"
   },
   {
    "name": "Dave Marsden",
    "chamber": "senate",
    "district": "35",
-   "district_id": null,
+   "district_id": "035",
    "official_page": "https://apps.senate.virginia.gov/Senator/memberpage.php?id=S80"
   },
   {
    "name": "Stella Pekarsky",
    "chamber": "senate",
    "district": "36",
-   "district_id": null,
+   "district_id": "036",
    "official_page": "https://apps.senate.virginia.gov/Senator/memberpage.php?id=S124"
   },
   {
    "name": "Saddam Salim",
    "chamber": "senate",
    "district": "37",
-   "district_id": null,
+   "district_id": "037",
    "official_page": "https://apps.senate.virginia.gov/Senator/memberpage.php?id=S127"
   },
   {
    "name": "Jennifer Boysko",
    "chamber": "senate",
    "district": "38",
-   "district_id": null,
+   "district_id": "038",
    "official_page": "https://apps.senate.virginia.gov/Senator/memberpage.php?id=S106"
   },
   {
    "name": "Elizabeth Bennett-Parker",
    "chamber": "senate",
    "district": "39",
-   "district_id": null,
+   "district_id": "039",
    "official_page": "https://lis.virginia.gov/cgi-bin/legp604.exe?221+mbr+H334"
   },
   {
    "name": "Barbara Favola",
    "chamber": "senate",
    "district": "40",
-   "district_id": null,
+   "district_id": "040",
    "official_page": "https://apps.senate.virginia.gov/Senator/memberpage.php?id=S86"
   }
  ]

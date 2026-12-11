@@ -1,0 +1,49 @@
+{
+ "what": "RATES_TN reads (pipeline/terms_hunt.py); bodies in outputs/fiscal_terms/raw/<sha256>.bin",
+ "reads": {
+  "fiscal_tn_tax_rates": [
+   {
+    "url": "https://www.tn.gov/web-policies.html",
+    "accessed_utc": "2026-12-10T23:33:58Z",
+    "verdict": "refused by guard",
+    "reason": "https://www.tn.gov/robots.txt: robots unreadable (HTTP 403)"
+   },
+   {
+    "url": "https://www.tn.gov/web-policies/linking-policy.html",
+    "accessed_utc": "2026-12-10T23:33:58Z",
+    "verdict": "refused by guard",
+    "reason": "https://www.tn.gov/robots.txt: robots unreadable (HTTP 403)"
+   },
+   {
+    "url": "https://www.tn.gov/web-policies/disclaimer.html",
+    "accessed_utc": "2026-12-10T23:33:58Z",
+    "verdict": "refused by guard",
+    "reason": "https://www.tn.gov/robots.txt: robots unreadable (HTTP 403)"
+   },
+   {
+    "url": "https://www.tn.gov/web-policies/privacy-statement.html",
+    "accessed_utc": "2026-12-10T23:33:58Z",
+    "verdict": "refused by guard",
+    "reason": "https://www.tn.gov/robots.txt: robots unreadable (HTTP 403)"
+   },
+   {
+    "url": "https://www.tn.gov/revenue/taxes/sales-and-use-tax.html",
+    "accessed_utc": "2026-12-10T23:33:58Z",
+    "verdict": "refused by guard",
+    "reason": "https://www.tn.gov/robots.txt: robots unreadable (HTTP 403)"
+   },
+   {
+    "url": "https://revenue.support.tn.gov/hc/en-us/articles/360057241552-REC-1-Recordation-Tax-Overview",
+    "accessed_utc": "2026-12-10T23:34:03Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://revenue.support.tn.gov/hc/en-us",
+    "accessed_utc": "2026-12-10T23:34:14Z",
+    "verdict": "read",
+    "bytes": 138463,
+    "sha256": "dde98fd8991413a353532800b1ee42de120f3c3d59174736659289aa0bc4a37c"
+   }
+  ]
+ }
+}
