@@ -7385,15 +7385,324 @@
    "file": "EC2223BASIC.zip",
    "sha256": "a6e36d8584616ac18009ecf6b6473b5df3bd3b3c6ef24fc2b6037f7e6f9e9e4e",
    "source": "census_econ_census_construction"
+  },
+  {
+   "bytes": 171137,
+   "file": "individual-income-tax.html",
+   "sha256": "34bfd5405752802379ce36c96e7b711a2b57b8723d2f4b2e8d0d09cb8491acfa",
+   "source": "fiscal_nd_tax_rates"
+  },
+  {
+   "bytes": 8129465,
+   "file": "2025-individual-income-tax-booklet.pdf",
+   "sha256": "cea20eda0416339cdd2b049c67c772ca62665eafe2f0384795204c4197b4d75b",
+   "source": "fiscal_nd_tax_rates"
+  },
+  {
+   "bytes": 205473,
+   "file": "sales-and-use-tax.html",
+   "sha256": "bdf77ce7c0957a5a39ce07dc05256c2620a9d5a675c6702335f3107ea7c0b864",
+   "source": "fiscal_nd_tax_rates"
+  },
+  {
+   "bytes": 278603,
+   "file": "contractors-1.pdf",
+   "sha256": "e23896e9dbe0d1fc1c3cb52a90e836a79a1c633af334b6716b207a157cc15561",
+   "source": "fiscal_nd_tax_rates"
+  },
+  {
+   "bytes": 17917916,
+   "file": "acsdt5y2024-b19013.dat",
+   "sha256": "b25a176b0e6c339b6f3a2a0d3d8446bf06f5f080b4395993ec9a8313efb1c229",
+   "source": "fiscal_acs5_values"
+  },
+  {
+   "bytes": 45827971,
+   "file": "acsdt5y2024-b11001.dat",
+   "sha256": "77200c3d9c0d99773bc7f78208bc96f25170e5d4d175a5de320620b478ceaff5",
+   "source": "fiscal_acs5_values"
   }
  ],
+ "income_basis": {
+  "counties": {
+   "38001": {
+    "married_couple_share": 0.4359,
+    "median_household_income": 62500.0
+   },
+   "38003": {
+    "married_couple_share": 0.4497,
+    "median_household_income": 68038.0
+   },
+   "38005": {
+    "married_couple_share": 0.3896,
+    "median_household_income": 64033.0
+   },
+   "38007": {
+    "married_couple_share": 0.6511,
+    "median_household_income": 86806.0
+   },
+   "38009": {
+    "married_couple_share": 0.5464,
+    "median_household_income": 85000.0
+   },
+   "38011": {
+    "married_couple_share": 0.44,
+    "median_household_income": 72109.0
+   },
+   "38013": {
+    "married_couple_share": 0.5398,
+    "median_household_income": 91591.0
+   },
+   "38015": {
+    "married_couple_share": 0.4843,
+    "median_household_income": 86851.0
+   },
+   "38017": {
+    "married_couple_share": 0.4134,
+    "median_household_income": 75555.0
+   },
+   "38019": {
+    "married_couple_share": 0.5282,
+    "median_household_income": 69531.0
+   },
+   "38021": {
+    "married_couple_share": 0.5525,
+    "median_household_income": 68654.0
+   },
+   "38023": {
+    "married_couple_share": 0.5207,
+    "median_household_income": 91852.0
+   },
+   "38025": {
+    "married_couple_share": 0.529,
+    "median_household_income": 97689.0
+   },
+   "38027": {
+    "married_couple_share": 0.4084,
+    "median_household_income": 50850.0
+   },
+   "38029": {
+    "married_couple_share": 0.5249,
+    "median_household_income": 66538.0
+   },
+   "38031": {
+    "married_couple_share": 0.5402,
+    "median_household_income": 87831.0
+   },
+   "38033": {
+    "married_couple_share": 0.6123,
+    "median_household_income": 68021.0
+   },
+   "38035": {
+    "married_couple_share": 0.3815,
+    "median_household_income": 68075.0
+   },
+   "38037": {
+    "married_couple_share": 0.5411,
+    "median_household_income": 57875.0
+   },
+   "38039": {
+    "married_couple_share": 0.4768,
+    "median_household_income": 61711.0
+   },
+   "38041": {
+    "married_couple_share": 0.4912,
+    "median_household_income": 73026.0
+   },
+   "38043": {
+    "married_couple_share": 0.4615,
+    "median_household_income": 65610.0
+   },
+   "38045": {
+    "married_couple_share": 0.5874,
+    "median_household_income": 80664.0
+   },
+   "38047": {
+    "married_couple_share": 0.6075,
+    "median_household_income": 62750.0
+   },
+   "38049": {
+    "married_couple_share": 0.5521,
+    "median_household_income": 80733.0
+   },
+   "38051": {
+    "married_couple_share": 0.4833,
+    "median_household_income": 64419.0
+   },
+   "38053": {
+    "married_couple_share": 0.4921,
+    "median_household_income": 93404.0
+   },
+   "38055": {
+    "married_couple_share": 0.5753,
+    "median_household_income": 83583.0
+   },
+   "38057": {
+    "married_couple_share": 0.5735,
+    "median_household_income": 80946.0
+   },
+   "38059": {
+    "married_couple_share": 0.5123,
+    "median_household_income": 79382.0
+   },
+   "38061": {
+    "married_couple_share": 0.4573,
+    "median_household_income": 80717.0
+   },
+   "38063": {
+    "married_couple_share": 0.5389,
+    "median_household_income": 67193.0
+   },
+   "38065": {
+    "married_couple_share": 0.6676,
+    "median_household_income": 77240.0
+   },
+   "38067": {
+    "married_couple_share": 0.4941,
+    "median_household_income": 68393.0
+   },
+   "38069": {
+    "married_couple_share": 0.5108,
+    "median_household_income": 59365.0
+   },
+   "38071": {
+    "married_couple_share": 0.397,
+    "median_household_income": 61006.0
+   },
+   "38073": {
+    "married_couple_share": 0.5032,
+    "median_household_income": 75736.0
+   },
+   "38075": {
+    "married_couple_share": 0.548,
+    "median_household_income": 74301.0
+   },
+   "38077": {
+    "married_couple_share": 0.4811,
+    "median_household_income": 75432.0
+   },
+   "38079": {
+    "married_couple_share": 0.3616,
+    "median_household_income": 59517.0
+   },
+   "38081": {
+    "married_couple_share": 0.4837,
+    "median_household_income": 77946.0
+   },
+   "38083": {
+    "married_couple_share": 0.477,
+    "median_household_income": 62639.0
+   },
+   "38085": {
+    "married_couple_share": 0.277,
+    "median_household_income": 42083.0
+   },
+   "38087": {
+    "married_couple_share": 0.5294,
+    "median_household_income": 71250.0
+   },
+   "38089": {
+    "married_couple_share": 0.4762,
+    "median_household_income": 84449.0
+   },
+   "38091": {
+    "married_couple_share": 0.6067,
+    "median_household_income": 77500.0
+   },
+   "38093": {
+    "married_couple_share": 0.422,
+    "median_household_income": 61856.0
+   },
+   "38095": {
+    "married_couple_share": 0.5137,
+    "median_household_income": 67350.0
+   },
+   "38097": {
+    "married_couple_share": 0.5482,
+    "median_household_income": 87004.0
+   },
+   "38099": {
+    "married_couple_share": 0.5136,
+    "median_household_income": 71944.0
+   },
+   "38101": {
+    "married_couple_share": 0.4776,
+    "median_household_income": 78238.0
+   },
+   "38103": {
+    "married_couple_share": 0.4896,
+    "median_household_income": 66114.0
+   },
+   "38105": {
+    "married_couple_share": 0.48,
+    "median_household_income": 85595.0
+   }
+  },
+  "source": "ACS 2020-2024 5-year, tables B19013 and B11001 (fiscal_acs5_values)"
+ },
  "rates": {
   "local_sales_tax": {},
   "local_transfer_tax_split": null,
   "not_read": {
-   "_all": "North Dakota's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard."
+   "local_sales_tax": "City and county sales tax rates are not read in this pass, so local sales tax on materials is not counted.",
+   "realty_transfer_tax_state": "Whether North Dakota taxes real estate transfers is not stated on any page read, so no transfer tax on resales is counted."
   },
-  "rates": {}
+  "rates": {
+   "personal_income_tax": {
+    "brackets": {
+     "joint": [
+      [
+       80975,
+       0.0
+      ],
+      [
+       298075,
+       0.0195
+      ],
+      [
+       null,
+       0.025
+      ]
+     ],
+     "single": [
+      [
+       48475,
+       0.0
+      ],
+      [
+       244825,
+       0.0195
+      ],
+      [
+       null,
+       0.025
+      ]
+     ]
+    },
+    "citation": "N.D.C.C. 57-38-30.3 (rates and brackets), as published by the Office of State Tax Commissioner for tax year 2025; federal taxable income as the starting point as stated in the 2025 Individual Income Tax booklet",
+    "exemption": {
+     "joint": 0,
+     "single": 0
+    },
+    "income_basis": "ACS 2020-2024 5-year B19013 (median household income) and B11001 (married-couple share of households), county",
+    "label": "estimated",
+    "screen_note": "Uses the latest schedule the North Dakota Office of State Tax Commissioner publishes (2025); any later change is not counted.",
+    "source": "fiscal_nd_tax_rates (North Dakota Office of State Tax Commissioner, Individual Income Tax page, 2025 tax rates; 2025 Individual Income Tax booklet)",
+    "standard_deduction": {
+     "joint": 0,
+     "single": 0
+    },
+    "value": null,
+    "why_estimated": "The brackets are the Office of State Tax Commissioner's published 2025 figures; the household the rate is worked out for (the county median household income, married couples filing jointly and other households singly, no dependents) is an assumption, applied to construction wages. North Dakota starts from federal taxable income, so the federal standard deduction applies, but no page read states its amount, so it is taken as 0 and the rate leans high. The 2025 schedule is the latest the Office publishes; any later change for the model's years is not read."
+   },
+   "sales_use_tax_state": {
+    "citation": "N.D.C.C. 57-39.2-02.1 (sales tax) and chapter 57-40.2 (use tax); contractors are the final consumers of materials installed into real property, as stated in the Office's contractors guideline",
+    "label": "measured",
+    "note": "Applied to building materials; the Office's guideline says contractors are the final consumers of the materials they install and pay sales or use tax on them. City and county sales taxes are not added.",
+    "source": "fiscal_nd_tax_rates (North Dakota Office of State Tax Commissioner, Sales and Use Tax page; Sales Tax Contractors guideline)",
+    "value": 0.05
+   }
+  }
  },
  "rates_not_available": null,
  "reproduce": {
@@ -7417,6 +7726,8 @@
   "fiscal_acs5_values": {
    "access_date": "2026-11-08",
    "files": {
+    "acsdt5y2024-b11001.dat": "2026-11-11",
+    "acsdt5y2024-b19013.dat": "2026-11-11",
     "acsdt5y2024-b25077.dat": "2026-11-11",
     "acsdt5y2024-b25103.dat": "2026-11-11",
     "acsdt5y2024-b25107.dat": "2026-11-11"
@@ -7485,6 +7796,21 @@
    "terms_url": "https://www.census.gov/about/policies/open-gov/open-data.html",
    "url": "https://www2.census.gov/programs-surveys/gov-finances/tables/2022/",
    "version": "2022 Census of Governments: Finance, individual unit file as posted 2026-08-04 (data file dated 2026-07-15)"
+  },
+  "fiscal_nd_tax_rates": {
+   "access_date": "2026-12-10",
+   "files": {
+    "2025-individual-income-tax-booklet.pdf": "2026-12-10",
+    "contractors-1.pdf": "2026-12-10",
+    "individual-income-tax.html": "2026-12-10",
+    "sales-and-use-tax.html": "2026-12-10"
+   },
+   "license": "Public government record; statutory tax rates are facts of law (N.D.C.C. 57-39.2-02.1 and 57-38-30.3), stated with citation",
+   "name": "North Dakota Office of State Tax Commissioner tax pages and publications (sales and use tax, individual income tax) for the fiscal calculation",
+   "publisher": "State of North Dakota, Office of State Tax Commissioner",
+   "terms_url": "https://www.tax.nd.gov/disclaimer",
+   "url": "https://www.tax.nd.gov/",
+   "version": "Pages as read 2026-12-10"
   },
   "fiscal_school_finance_2023": {
    "access_date": "2026-11-08",

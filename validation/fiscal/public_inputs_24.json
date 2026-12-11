@@ -3417,15 +3417,278 @@
    "file": "EC2223BASIC.zip",
    "sha256": "a6e36d8584616ac18009ecf6b6473b5df3bd3b3c6ef24fc2b6037f7e6f9e9e4e",
    "source": "census_econ_census_construction"
+  },
+  {
+   "bytes": 72264,
+   "file": "gtg_10-105.html",
+   "sha256": "41133489448279dc6629dc4032b31b6c259a3390576a62b8918c32a6775a4bdf",
+   "source": "fiscal_md_tax_rates"
+  },
+  {
+   "bytes": 64780,
+   "file": "gtg_10-217.html",
+   "sha256": "5964d1da92c7c49dd02420173fd0ead1002fb567ef584a5db51d7bc83f3e9a8d",
+   "source": "fiscal_md_tax_rates"
+  },
+  {
+   "bytes": 66330,
+   "file": "gtg_10-211.html",
+   "sha256": "83ba3578abf10a1a8e5f6f7bcee4014202a0c4e2d00e8d8142e5000ed0babfbb",
+   "source": "fiscal_md_tax_rates"
+  },
+  {
+   "bytes": 81684,
+   "file": "gtg_11-104.html",
+   "sha256": "430e4157a13cda79033895915e587f0e3b02470b1895f750e37ae7bf33d41350",
+   "source": "fiscal_md_tax_rates"
+  },
+  {
+   "bytes": 66991,
+   "file": "gtp_13-203.html",
+   "sha256": "d544b5d6fcf0707e60427c24fcfd86b7c62cd84697329c5b574af1f2ba80669f",
+   "source": "fiscal_md_tax_rates"
+  },
+  {
+   "bytes": 17917916,
+   "file": "acsdt5y2024-b19013.dat",
+   "sha256": "b25a176b0e6c339b6f3a2a0d3d8446bf06f5f080b4395993ec9a8313efb1c229",
+   "source": "fiscal_acs5_values"
+  },
+  {
+   "bytes": 45827971,
+   "file": "acsdt5y2024-b11001.dat",
+   "sha256": "77200c3d9c0d99773bc7f78208bc96f25170e5d4d175a5de320620b478ceaff5",
+   "source": "fiscal_acs5_values"
   }
  ],
+ "income_basis": {
+  "counties": {
+   "24001": {
+    "married_couple_share": 0.4129,
+    "median_household_income": 59603.0
+   },
+   "24003": {
+    "married_couple_share": 0.5243,
+    "median_household_income": 124911.0
+   },
+   "24005": {
+    "married_couple_share": 0.4371,
+    "median_household_income": 91768.0
+   },
+   "24009": {
+    "married_couple_share": 0.6153,
+    "median_household_income": 133922.0
+   },
+   "24011": {
+    "married_couple_share": 0.4572,
+    "median_household_income": 68457.0
+   },
+   "24013": {
+    "married_couple_share": 0.6152,
+    "median_household_income": 118211.0
+   },
+   "24015": {
+    "married_couple_share": 0.5181,
+    "median_household_income": 92007.0
+   },
+   "24017": {
+    "married_couple_share": 0.5159,
+    "median_household_income": 122816.0
+   },
+   "24019": {
+    "married_couple_share": 0.4192,
+    "median_household_income": 61839.0
+   },
+   "24021": {
+    "married_couple_share": 0.566,
+    "median_household_income": 122002.0
+   },
+   "24023": {
+    "married_couple_share": 0.5217,
+    "median_household_income": 67688.0
+   },
+   "24025": {
+    "married_couple_share": 0.5495,
+    "median_household_income": 112265.0
+   },
+   "24027": {
+    "married_couple_share": 0.5831,
+    "median_household_income": 149763.0
+   },
+   "24029": {
+    "married_couple_share": 0.4305,
+    "median_household_income": 80147.0
+   },
+   "24031": {
+    "married_couple_share": 0.5244,
+    "median_household_income": 132450.0
+   },
+   "24033": {
+    "married_couple_share": 0.3793,
+    "median_household_income": 101798.0
+   },
+   "24035": {
+    "married_couple_share": 0.5886,
+    "median_household_income": 112826.0
+   },
+   "24037": {
+    "married_couple_share": 0.538,
+    "median_household_income": 119446.0
+   },
+   "24039": {
+    "married_couple_share": 0.4221,
+    "median_household_income": 64943.0
+   },
+   "24041": {
+    "married_couple_share": 0.4736,
+    "median_household_income": 84811.0
+   },
+   "24043": {
+    "married_couple_share": 0.4593,
+    "median_household_income": 77747.0
+   },
+   "24045": {
+    "married_couple_share": 0.43,
+    "median_household_income": 76210.0
+   },
+   "24047": {
+    "married_couple_share": 0.4894,
+    "median_household_income": 81745.0
+   },
+   "24510": {
+    "married_couple_share": 0.2259,
+    "median_household_income": 62177.0
+   }
+  },
+  "source": "ACS 2020-2024 5-year, tables B19013 and B11001 (fiscal_acs5_values)"
+ },
  "rates": {
   "local_sales_tax": {},
   "local_transfer_tax_split": null,
   "not_read": {
-   "_all": "Maryland's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard."
+   "local_income_tax": "Each Maryland county (and Baltimore City) sets its own local income tax rate, collected with the state tax; those rates are published by the Comptroller, whose site refuses the guard, so local income tax on construction wages is not counted.",
+   "local_sales_tax": "Whether any county or city sales tax applies in Maryland is not read from a page that says so, so no local sales tax on materials is counted.",
+   "realty_transfer_tax_local": "County transfer taxes and the recordation tax (set county by county) are not read in this pass, so local transfer and recordation tax on resales is not counted."
   },
-  "rates": {}
+  "rates": {
+   "personal_income_tax": {
+    "brackets": {
+     "joint": [
+      [
+       1000,
+       0.02
+      ],
+      [
+       2000,
+       0.03
+      ],
+      [
+       3000,
+       0.04
+      ],
+      [
+       150000,
+       0.0475
+      ],
+      [
+       175000,
+       0.05
+      ],
+      [
+       225000,
+       0.0525
+      ],
+      [
+       300000,
+       0.055
+      ],
+      [
+       600000,
+       0.0575
+      ],
+      [
+       1200000,
+       0.0625
+      ],
+      [
+       null,
+       0.065
+      ]
+     ],
+     "single": [
+      [
+       1000,
+       0.02
+      ],
+      [
+       2000,
+       0.03
+      ],
+      [
+       3000,
+       0.04
+      ],
+      [
+       100000,
+       0.0475
+      ],
+      [
+       125000,
+       0.05
+      ],
+      [
+       150000,
+       0.0525
+      ],
+      [
+       250000,
+       0.055
+      ],
+      [
+       500000,
+       0.0575
+      ],
+      [
+       1000000,
+       0.0625
+      ],
+      [
+       null,
+       0.065
+      ]
+     ]
+    },
+    "citation": "Md. Code, Tax General 10-105(a) (rates and brackets), 10-217(b) (standard deduction) and 10-211(b) (exemption of $3,200 for the taxpayer and for the spouse on a joint return)",
+    "exemption": {
+     "joint": 6400,
+     "single": 3200
+    },
+    "income_basis": "ACS 2020-2024 5-year B19013 (median household income) and B11001 (married-couple share of households), county",
+    "label": "estimated",
+    "screen_note": "Uses the standard deduction as written in the statute, without the yearly raise with prices from 2026.",
+    "source": "fiscal_md_tax_rates (Annotated Code of Maryland, Tax General 10-105, 10-211 and 10-217)",
+    "standard_deduction": {
+     "joint": 6700,
+     "single": 3350
+    },
+    "value": null,
+    "why_estimated": "The brackets, standard deductions and exemptions are statutory; the household the rate is worked out for (the county median household income, married couples filing jointly and other households singly, no dependents, standard deduction) is an assumption, applied to construction wages. The standard deduction is the amount written in the statute; the statute raises it with prices for tax years after 2025 and the raised amount, set by the Comptroller, is not read, so the rate leans slightly high. The exemption is not reduced for incomes above $100,000 (single) or $150,000 (joint) as the statute does, so the rate leans slightly low for counties with high incomes."
+   },
+   "realty_transfer_tax_state": {
+    "citation": "Md. Code, Tax Property 13-203(a) (0.5 percent) and 13-203(b) (0.25 percent for a first-time Maryland home buyer)",
+    "label": "measured",
+    "note": "The state transfer tax of 0.5 percent of the price is used for every resale; the reduced 0.25 percent rate for first-time Maryland home buyers is not counted, so this line leans slightly high.",
+    "source": "fiscal_md_tax_rates (Annotated Code of Maryland, Tax Property 13-203)",
+    "value": 0.005
+   },
+   "sales_use_tax_state": {
+    "citation": "Md. Code, Tax General 11-104(a) (6 cents for each dollar of taxable price)",
+    "label": "measured",
+    "note": "Applied to building materials as for the other states; Maryland guidance on how contractors are taxed on materials was not read. Maryland counties and cities levy no general sales tax, but no page read says so.",
+    "source": "fiscal_md_tax_rates (Annotated Code of Maryland, Tax General 11-104)",
+    "value": 0.06
+   }
+  }
  },
  "rates_not_available": null,
  "reproduce": {
@@ -3449,6 +3712,8 @@
   "fiscal_acs5_values": {
    "access_date": "2026-11-08",
    "files": {
+    "acsdt5y2024-b11001.dat": "2026-11-11",
+    "acsdt5y2024-b19013.dat": "2026-11-11",
     "acsdt5y2024-b25077.dat": "2026-11-11",
     "acsdt5y2024-b25103.dat": "2026-11-11",
     "acsdt5y2024-b25107.dat": "2026-11-11"
@@ -3517,6 +3782,22 @@
    "terms_url": "https://www.census.gov/about/policies/open-gov/open-data.html",
    "url": "https://www2.census.gov/programs-surveys/gov-finances/tables/2022/",
    "version": "2022 Census of Governments: Finance, individual unit file as posted 2026-08-04 (data file dated 2026-07-15)"
+  },
+  "fiscal_md_tax_rates": {
+   "access_date": "2026-12-10",
+   "files": {
+    "gtg_10-105.html": "2026-12-10",
+    "gtg_10-211.html": "2026-12-10",
+    "gtg_10-217.html": "2026-12-10",
+    "gtg_11-104.html": "2026-12-10",
+    "gtp_13-203.html": "2026-12-10"
+   },
+   "license": "Official statute text, a public record; statutory tax rates are facts of law (Md. Code, Tax General 10-105, 11-104; Tax Property 13-203), stated with citation",
+   "name": "Annotated Code of Maryland, Tax General and Tax Property articles (individual income tax, sales and use tax, state transfer tax) for the fiscal calculation",
+   "publisher": "State of Maryland, General Assembly, Department of Legislative Services",
+   "terms_url": "https://mgaleg.maryland.gov/mgawebsite/Information/Text/privacy_notice",
+   "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtg&section=10-105&enactments=false",
+   "version": "Pages as read 2026-12-10"
   },
   "fiscal_school_finance_2023": {
    "access_date": "2026-11-08",

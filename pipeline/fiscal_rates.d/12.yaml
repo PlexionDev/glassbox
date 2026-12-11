@@ -1,0 +1,81 @@
+fips: "12"
+usps: fl
+status: complete
+status_reason: Sales tax and deed tax rates read from the 2026 Florida Statutes and no wage income tax said so from the Florida Constitution, all on the Florida Senate site; the Department of Revenue site is not used because its terms restrict copying.
+evidence: validation/fiscal/fl_rates_terms_evidence.json
+source:
+  id: fiscal_fl_tax_rates
+  name: Florida Statutes (sales and use tax, documentary stamp tax) and the Florida Constitution (no income tax on natural persons), as published by the Florida Senate, for the fiscal calculation
+  publisher: State of Florida, Florida Senate
+  fiscal_only: true
+  url: https://www.flsenate.gov/Laws/Statutes
+  files: "Official Florida Statutes and Constitution pages (HTML) on www.flsenate.gov, as listed in pipeline/fiscal_rates.d/12.yaml pages"
+  license: Official statute and constitution text, a public record; statutory tax rates are facts of law (s. 212.05, s. 201.02, Fla. Stat.; Art. VII, s. 5, Fla. Const.), stated with citation
+  license_status: conditional-documented
+  conditions: >-
+    The Florida Senate site has no terms of use page; its footer links only a privacy statement (read through the
+    guard), and no clause restricts reading, automated access or reuse; the host is already recorded on that basis
+    for statute texts. The Department of Revenue site (floridarevenue.com) is not used: its Conditions of Use say no
+    material may be copied, reproduced or republished, which is final for that host. Only statutory rates are used,
+    each cited (validation/fiscal/fl_rates_terms_evidence.json).
+  terms_url: https://www.flsenate.gov/About/Privacy
+  version: "Pages as read 2026-12-10"
+  access_date: 2026-12-10
+  access_method: http_download
+  cleaning: >-
+    Rates read from the pages and checked in code against the stated text (pipeline/fiscal_rates.d/12.yaml).
+  limitations: >-
+    County discretionary sales surtaxes are not read. Miami-Dade County's lower deed rate and its surtax are not
+    applied. Department of Revenue guidance (contractor treatment of materials) is not read, because that site's
+    terms restrict copying.
+access:
+  - host: www.flsenate.gov
+    used_by: pipeline/fiscal_fetch.py (D-460 follow-up; Florida Statutes and Constitution pages for the fiscal calculation)
+    terms_basis: "No terms-of-use page; the footer links only the privacy statement (www.flsenate.gov/About/Privacy, read 2026-12-10 through the guard, validation/fiscal/fl_rates_terms_evidence.json); no clause restricts reading, automated access or reuse; official statute text, a public record; only statutory tax rates (facts of law) are used, each cited; robots.txt checked by the guard"
+pages:
+  - {url: "https://www.flsenate.gov/Laws/Statutes/2026/212.05", file: "212.05.html"}
+  - {url: "https://www.flsenate.gov/Laws/Statutes/2026/201.02", file: "201.02.html"}
+  - {url: "https://www.flsenate.gov/Laws/Constitution", file: "constitution.html"}
+rates_entry:
+  name: Florida
+  rates:
+    sales_use_tax_state:
+      value: 0.06
+      label: measured
+      source: fiscal_fl_tax_rates (Florida Senate, 2026 Florida Statutes, s. 212.05)
+      page: 212.05.html
+      must_contain:
+        - "Chapter 212 Section 05 - 2026 Florida Statutes"
+        - "At the rate of 6 percent of the sales price of each item or article of tangible personal property when sold at retail in this state"
+        - "At the rate of 6 percent of the cost price of each item or article of tangible personal property when the same is not sold but is used, consumed, distributed, or stored for use or consumption in this state"
+      citation: s. 212.05(1)(a) and (b), Florida Statutes (2026)
+      note: Applied to building materials as for the other states; Florida guidance on how contractors are taxed on materials was not read. County discretionary sales surtaxes are not added.
+    realty_transfer_tax_state:
+      value: 0.007
+      label: measured
+      source: fiscal_fl_tax_rates (Florida Senate, 2026 Florida Statutes, s. 201.02, tax on deeds)
+      page: 201.02.html
+      must_contain:
+        - "Chapter 201 Section 02 - 2026 Florida Statutes"
+        - "on each $100 of the consideration therefor the tax shall be 70 cents."
+      citation: s. 201.02(1)(a), Florida Statutes (2026)
+      note: The documentary stamp tax on deeds, 70 cents per $100 of the price, is a state tax; the extra surtax Miami-Dade County may levy on some deeds is not read or added.
+  levies_none:
+    personal_income_tax:
+      why: Florida levies no income tax on wages; its constitution bars a state tax on the income of residents beyond what may be credited against a federal tax, and no such tax is levied.
+      source: fiscal_fl_tax_rates (Florida Senate, The Florida Constitution, Article VII, Section 5)
+      page: constitution.html
+      must_contain:
+        - "The Florida Constitution - The Florida Senate"
+        - "(a) NATURAL PERSONS. No tax upon estates or inheritances or upon the income of natural persons who are residents or citizens of the state shall be levied by the state, or under its authority"
+      citation: Art. VII, s. 5(a), Florida Constitution
+    local_income_tax:
+      why: Florida has no local income tax; its constitution bars a tax on the income of residents levied by the state or under its authority.
+      source: fiscal_fl_tax_rates (Florida Senate, The Florida Constitution, Article VII, Section 5)
+      page: constitution.html
+      must_contain:
+        - "(a) NATURAL PERSONS. No tax upon estates or inheritances or upon the income of natural persons who are residents or citizens of the state shall be levied by the state, or under its authority"
+      citation: Art. VII, s. 5(a), Florida Constitution
+  not_read:
+    local_sales_tax: County discretionary sales surtax rates are not read in this pass, so local sales tax on materials is not counted.
+    realty_transfer_tax_local: The discretionary surtax on deeds that Miami-Dade County may levy is not read, so no local transfer tax on resales is counted.

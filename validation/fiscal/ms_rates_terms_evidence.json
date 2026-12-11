@@ -1,0 +1,45 @@
+{
+ "what": "RATES_MS reads (pipeline/terms_hunt.py); bodies in outputs/fiscal_terms/raw/<sha256>.bin",
+ "reads": {
+  "fiscal_ms_tax_rates": [
+   {
+    "url": "https://www.dor.ms.gov/internet-security-policy",
+    "accessed_utc": "2026-12-10T23:35:36Z",
+    "verdict": "read",
+    "bytes": 141580,
+    "sha256": "63239e70f0a708b5f8b6a4730b15ec4381c9eb0d7f12f7db249b959856fd67da"
+   },
+   {
+    "url": "https://www.dor.ms.gov/general-information",
+    "accessed_utc": "2026-12-10T23:35:40Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://legislature.ms.gov/disclaimer",
+    "accessed_utc": "2026-12-10T23:35:54Z",
+    "verdict": "read",
+    "bytes": 34255,
+    "sha256": "93b285cce2936ca4c0d0dbf20a4c6dcdf4e4748052bbf73af1da0647ccf754d9"
+   },
+   {
+    "url": "https://legislature.ms.gov/privacy-policy/",
+    "accessed_utc": "2026-12-10T23:35:59Z",
+    "verdict": "read",
+    "bytes": 34999,
+    "sha256": "a5663970f3c6be6a9fe166500c70f533667cb6b76cf5644cbfc4b45d770a227c"
+   },
+   {
+    "url": "https://billstatus.ls.state.ms.us/2025/pdf/history/HB/HB0001.xml",
+    "accessed_utc": "2026-12-10T23:36:04Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://legislature.ms.gov/terms-and-conditions/",
+    "accessed_utc": "2026-12-10T23:36:13Z",
+    "verdict": "read",
+    "bytes": 36192,
+    "sha256": "f22ef2247d839c51ab60955f6f05cb1938463c50acc58004439cf23e7de3d221"
+   }
+  ]
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "what": "RATES_MO reads (pipeline/terms_hunt.py); bodies in outputs/fiscal_terms/raw/<sha256>.bin",
+ "reads": {
+  "fiscal_mo_tax_rates": [
+   {
+    "url": "https://dor.mo.gov/",
+    "accessed_utc": "2026-12-10T23:38:27Z",
+    "verdict": "read",
+    "bytes": 62622,
+    "sha256": "f3366f3194fae8a7d134f0efa27c3c22a918a6574c64dfd7bed6daf09542b84e"
+   },
+   {
+    "url": "https://www.mo.gov/privacy-policy/",
+    "accessed_utc": "2026-12-10T23:38:37Z",
+    "verdict": "refused by guard",
+    "reason": "https://mo.gov/privacy-policy/: host mo.gov has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)"
+   },
+   {
+    "url": "https://mo.gov/data-policy",
+    "accessed_utc": "2026-12-10T23:38:39Z",
+    "verdict": "read",
+    "bytes": 35848,
+    "sha256": "6714800ed5291178639e59747d857131dfef3b4082140ddbeb2f220855abb41d"
+   },
+   {
+    "url": "https://dor.mo.gov/taxation/individual/tax-types/income/year-changes/",
+    "accessed_utc": "2026-12-10T23:38:44Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://mo.gov/privacy-policy/",
+    "accessed_utc": "2026-12-10T23:38:49Z",
+    "verdict": "read",
+    "bytes": 38181,
+    "sha256": "12928066b6eef7c9eedea6f0e3957ed14e43893e44be2c8640a2797a4d7b64df"
+   }
+  ]
+ }
+}

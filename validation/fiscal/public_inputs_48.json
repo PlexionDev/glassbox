@@ -32153,15 +32153,59 @@
    "file": "EC2223BASIC.zip",
    "sha256": "a6e36d8584616ac18009ecf6b6473b5df3bd3b3c6ef24fc2b6037f7e6f9e9e4e",
    "source": "census_econ_census_construction"
+  },
+  {
+   "bytes": 88577,
+   "file": "sales.html",
+   "sha256": "be9a3d5b09909e89707a1effedee7debf9cc07c7bdd19fffba0ea5ebff2fedde",
+   "source": "fiscal_tx_tax_rates"
+  },
+  {
+   "bytes": 1279053,
+   "file": "96-1774.pdf",
+   "sha256": "b2205ab0debeeee3bf9b221b3d22f31e29cb7a335972854869cd4d0d25df7a90",
+   "source": "fiscal_tx_tax_rates"
+  },
+  {
+   "bytes": 3086158,
+   "file": "TxConst.pdf",
+   "sha256": "2cbc36d37808fdb9488cd15de971c850a9a366e3bc9f0a925ca8d9b4e3601ce4",
+   "source": "fiscal_tx_tax_rates"
   }
  ],
  "rates": {
+  "levies_none": {
+   "local_income_tax": {
+    "citation": "Texas Constitution Article VIII, Section 24-a; A Field Guide to the Taxes of Texas (Comptroller publication 96-1774, December 2025)",
+    "source": "fiscal_tx_tax_rates (Texas Comptroller, A Field Guide to the Taxes of Texas, December 2025)",
+    "why": "Texas has no local income tax; the Comptroller says Texans pay federal income taxes but not state or local income taxes."
+   },
+   "personal_income_tax": {
+    "citation": "Texas Constitution Article VIII, Section 24-a (added November 5, 2019)",
+    "source": "fiscal_tx_tax_rates (Texas Legislative Council, Texas Constitution reference text, Article VIII; Texas Comptroller, A Field Guide to the Taxes of Texas, December 2025)",
+    "why": "Texas levies no income tax on wages; its constitution bars a tax on the net incomes of individuals, and the Comptroller says Texans pay federal income taxes but not state or local income taxes."
+   },
+   "realty_transfer_tax_state": {
+    "citation": "Texas Constitution Article VIII, Section 29 (added November 3, 2015)",
+    "source": "fiscal_tx_tax_rates (Texas Legislative Council, Texas Constitution reference text, Article VIII)",
+    "why": "Texas levies no real estate transfer tax; its constitution bars any law enacted after January 1, 2016 that taxes a transfer of fee simple title to real property, and the Comptroller's field guide of state taxes lists none."
+   }
+  },
   "local_sales_tax": {},
   "local_transfer_tax_split": null,
   "not_read": {
-   "_all": "Texas' tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard."
+   "local_sales_tax": "County and city sales tax rates are not read in this pass, so local sales tax on materials is not counted.",
+   "realty_transfer_tax_local": "Local charges on deeds are not read in this pass; the constitution bars new transfer taxes on real property, so no local transfer tax on resales is counted."
   },
-  "rates": {}
+  "rates": {
+   "sales_use_tax_state": {
+    "citation": "Texas Tax Code 151.051",
+    "label": "measured",
+    "note": "Applied to building materials as for the other states; Texas guidance on how contractors are taxed on materials was not read. Local sales taxes (up to 2 percent more) are not added.",
+    "source": "fiscal_tx_tax_rates (Texas Comptroller of Public Accounts, Sales and Use Tax page; A Field Guide to the Taxes of Texas, December 2025)",
+    "value": 0.0625
+   }
+  }
  },
  "rates_not_available": null,
  "reproduce": {
@@ -32265,6 +32309,20 @@
    "terms_url": "https://www.census.gov/about/policies/open-gov/open-data.html",
    "url": "https://www2.census.gov/programs-surveys/school-finances/tables/2023/secondary-education-finance/",
    "version": "FY 2023 (school year 2022-23)"
+  },
+  "fiscal_tx_tax_rates": {
+   "access_date": "2026-12-10",
+   "files": {
+    "96-1774.pdf": "2026-12-10",
+    "TxConst.pdf": "2026-12-10",
+    "sales.html": "2026-12-10"
+   },
+   "license": "Public government record; statutory tax rates are facts of law (Texas Tax Code 151.051), stated with citation",
+   "name": "Texas Comptroller of Public Accounts tax pages and publications (state sales and use tax; taxes Texas levies) for the fiscal calculation",
+   "publisher": "State of Texas, Comptroller of Public Accounts",
+   "terms_url": "https://comptroller.texas.gov/about/policies/privacy.php",
+   "url": "https://comptroller.texas.gov/taxes/sales/",
+   "version": "Pages as read 2026-12-10"
   }
  },
  "state": {

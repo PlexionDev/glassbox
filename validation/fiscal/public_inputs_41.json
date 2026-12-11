@@ -5002,15 +5002,270 @@
    "file": "EC2223BASIC.zip",
    "sha256": "a6e36d8584616ac18009ecf6b6473b5df3bd3b3c6ef24fc2b6037f7e6f9e9e4e",
    "source": "census_econ_census_construction"
+  },
+  {
+   "bytes": 7117439,
+   "file": "publication-or-17_101-431_2025.pdf",
+   "sha256": "3ccfb6b46d9e221cefa0f3f867d0799bb53192005486b90446d9205f2b9cc7f6",
+   "source": "fiscal_or_tax_rates"
+  },
+  {
+   "bytes": 83184,
+   "file": "sales-tax.html",
+   "sha256": "34eee39288d45f29914a82f22aa7810756f1e9b297401c3178c4fadf2340ae23",
+   "source": "fiscal_or_tax_rates"
+  },
+  {
+   "bytes": 573805,
+   "file": "oregon-taxes-summary-150-800-401.pdf",
+   "sha256": "6fc48f61c9e556271f9a3dced1f4d163ebc078a1b161d9441add3cd6d2980cee",
+   "source": "fiscal_or_tax_rates"
+  },
+  {
+   "bytes": 647103,
+   "file": "OrConst.html",
+   "sha256": "2beb701eb30222df26702ccae032edb543df755a74ba63fecc16ee45f6b24e6d",
+   "source": "fiscal_or_tax_rates"
+  },
+  {
+   "bytes": 17917916,
+   "file": "acsdt5y2024-b19013.dat",
+   "sha256": "b25a176b0e6c339b6f3a2a0d3d8446bf06f5f080b4395993ec9a8313efb1c229",
+   "source": "fiscal_acs5_values"
+  },
+  {
+   "bytes": 45827971,
+   "file": "acsdt5y2024-b11001.dat",
+   "sha256": "77200c3d9c0d99773bc7f78208bc96f25170e5d4d175a5de320620b478ceaff5",
+   "source": "fiscal_acs5_values"
   }
  ],
+ "income_basis": {
+  "counties": {
+   "41001": {
+    "married_couple_share": 0.4793,
+    "median_household_income": 60936.0
+   },
+   "41003": {
+    "married_couple_share": 0.4189,
+    "median_household_income": 77702.0
+   },
+   "41005": {
+    "married_couple_share": 0.5505,
+    "median_household_income": 103517.0
+   },
+   "41007": {
+    "married_couple_share": 0.4262,
+    "median_household_income": 71822.0
+   },
+   "41009": {
+    "married_couple_share": 0.5341,
+    "median_household_income": 87458.0
+   },
+   "41011": {
+    "married_couple_share": 0.4433,
+    "median_household_income": 62143.0
+   },
+   "41013": {
+    "married_couple_share": 0.5351,
+    "median_household_income": 81965.0
+   },
+   "41015": {
+    "married_couple_share": 0.4591,
+    "median_household_income": 62244.0
+   },
+   "41017": {
+    "married_couple_share": 0.5246,
+    "median_household_income": 92758.0
+   },
+   "41019": {
+    "married_couple_share": 0.4685,
+    "median_household_income": 61310.0
+   },
+   "41021": {
+    "married_couple_share": 0.4343,
+    "median_household_income": 66917.0
+   },
+   "41023": {
+    "married_couple_share": 0.4884,
+    "median_household_income": 59450.0
+   },
+   "41025": {
+    "married_couple_share": 0.52,
+    "median_household_income": 55208.0
+   },
+   "41027": {
+    "married_couple_share": 0.5078,
+    "median_household_income": 88947.0
+   },
+   "41029": {
+    "married_couple_share": 0.4809,
+    "median_household_income": 73999.0
+   },
+   "41031": {
+    "married_couple_share": 0.5017,
+    "median_household_income": 76260.0
+   },
+   "41033": {
+    "married_couple_share": 0.4706,
+    "median_household_income": 60098.0
+   },
+   "41035": {
+    "married_couple_share": 0.4537,
+    "median_household_income": 58830.0
+   },
+   "41037": {
+    "married_couple_share": 0.5006,
+    "median_household_income": 62787.0
+   },
+   "41039": {
+    "married_couple_share": 0.4293,
+    "median_household_income": 71544.0
+   },
+   "41041": {
+    "married_couple_share": 0.4261,
+    "median_household_income": 63165.0
+   },
+   "41043": {
+    "married_couple_share": 0.5083,
+    "median_household_income": 76329.0
+   },
+   "41045": {
+    "married_couple_share": 0.4507,
+    "median_household_income": 54519.0
+   },
+   "41047": {
+    "married_couple_share": 0.4804,
+    "median_household_income": 77351.0
+   },
+   "41049": {
+    "married_couple_share": 0.519,
+    "median_household_income": 75448.0
+   },
+   "41051": {
+    "married_couple_share": 0.3706,
+    "median_household_income": 88766.0
+   },
+   "41053": {
+    "married_couple_share": 0.5084,
+    "median_household_income": 85118.0
+   },
+   "41055": {
+    "married_couple_share": 0.4789,
+    "median_household_income": 60161.0
+   },
+   "41057": {
+    "married_couple_share": 0.4757,
+    "median_household_income": 69105.0
+   },
+   "41059": {
+    "married_couple_share": 0.4865,
+    "median_household_income": 67728.0
+   },
+   "41061": {
+    "married_couple_share": 0.4903,
+    "median_household_income": 65661.0
+   },
+   "41063": {
+    "married_couple_share": 0.4972,
+    "median_household_income": 67112.0
+   },
+   "41065": {
+    "married_couple_share": 0.453,
+    "median_household_income": 64175.0
+   },
+   "41067": {
+    "married_couple_share": 0.5162,
+    "median_household_income": 107772.0
+   },
+   "41069": {
+    "married_couple_share": 0.5164,
+    "median_household_income": 55284.0
+   },
+   "41071": {
+    "married_couple_share": 0.5398,
+    "median_household_income": 90063.0
+   }
+  },
+  "source": "ACS 2020-2024 5-year, tables B19013 and B11001 (fiscal_acs5_values)"
+ },
  "rates": {
+  "levies_none": {
+   "realty_transfer_tax_state": {
+    "citation": "Oregon Constitution, Article IX, Section 15 (adopted by the people November 6, 2012)",
+    "source": "fiscal_or_tax_rates (Oregon State Legislature, Oregon Constitution, Article IX, Section 15)",
+    "why": "Oregon's constitution bars the state, and any city, county or district, from taxing the transfer of real property, except a tax already in effect on December 31, 2009, so no state transfer tax is counted."
+   },
+   "sales_use_tax_state": {
+    "citation": "Oregon Revised Statutes (no general sales or use tax chapter), as stated by the Department of Revenue",
+    "source": "fiscal_or_tax_rates (Oregon Department of Revenue, Sales Tax in Oregon page; A Summary of Oregon Taxes)",
+    "why": "Oregon levies no general sales or use tax, as the Department of Revenue says, so no sales tax falls on building materials."
+   }
+  },
   "local_sales_tax": {},
   "local_transfer_tax_split": null,
   "not_read": {
-   "_all": "Oregon's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard."
+   "local_income_tax": "Local income and payroll taxes (in the Portland area and transit districts) are not read in this pass, so local income tax on construction wages is not counted.",
+   "local_sales_tax": "Whether any Oregon city or county levies a general sales tax is not stated on the pages read, so no local sales tax on materials is counted.",
+   "realty_transfer_tax_local": "Local real property transfer taxes kept by the constitution's exception for taxes in effect at the end of 2009 are not read by county, so local transfer tax on resales is not counted."
   },
-  "rates": {}
+  "rates": {
+   "personal_income_tax": {
+    "brackets": {
+     "joint": [
+      [
+       8800,
+       0.0475
+      ],
+      [
+       22200,
+       0.0675
+      ],
+      [
+       250000,
+       0.0875
+      ],
+      [
+       null,
+       0.099
+      ]
+     ],
+     "single": [
+      [
+       4400,
+       0.0475
+      ],
+      [
+       11100,
+       0.0675
+      ],
+      [
+       125000,
+       0.0875
+      ],
+      [
+       null,
+       0.099
+      ]
+     ]
+    },
+    "citation": "ORS 316.037 (rates and brackets, indexed), ORS 316.695 (standard deduction) and ORS 316.085 (exemption credit), as published by the Department of Revenue for tax year 2025",
+    "exemption": {
+     "joint": 0,
+     "single": 0
+    },
+    "income_basis": "ACS 2020-2024 5-year B19013 (median household income) and B11001 (married-couple share of households), county",
+    "label": "estimated",
+    "screen_note": "Uses the latest schedule the Oregon Department of Revenue publishes (2025); any later change is not counted.",
+    "source": "fiscal_or_tax_rates (Oregon Department of Revenue, 2025 Publication OR-17, Oregon Individual Income Tax Guide, tax years 2022 to 2025 table)",
+    "standard_deduction": {
+     "joint": 5670,
+     "single": 2835
+    },
+    "value": null,
+    "why_estimated": "The brackets and standard deductions are the Oregon Department of Revenue's published 2025 figures; the household the rate is worked out for (the county median household income, married couples filing jointly and other households singly, no dependents, standard deduction) is an assumption, applied to construction wages. Oregon gives a personal exemption as a credit ($256 each in 2025) and lets filers subtract part of their federal income tax (up to $8,500); neither is counted, so the rate leans high. The 2025 schedule is the latest the Department publishes; any later change for the model's years is not read."
+   }
+  }
  },
  "rates_not_available": null,
  "reproduce": {
@@ -5034,6 +5289,8 @@
   "fiscal_acs5_values": {
    "access_date": "2026-11-08",
    "files": {
+    "acsdt5y2024-b11001.dat": "2026-11-11",
+    "acsdt5y2024-b19013.dat": "2026-11-11",
     "acsdt5y2024-b25077.dat": "2026-11-11",
     "acsdt5y2024-b25103.dat": "2026-11-11",
     "acsdt5y2024-b25107.dat": "2026-11-11"
@@ -5102,6 +5359,21 @@
    "terms_url": "https://www.census.gov/about/policies/open-gov/open-data.html",
    "url": "https://www2.census.gov/programs-surveys/gov-finances/tables/2022/",
    "version": "2022 Census of Governments: Finance, individual unit file as posted 2026-08-04 (data file dated 2026-07-15)"
+  },
+  "fiscal_or_tax_rates": {
+   "access_date": "2026-12-10",
+   "files": {
+    "OrConst.html": "2026-12-10",
+    "oregon-taxes-summary-150-800-401.pdf": "2026-12-10",
+    "publication-or-17_101-431_2025.pdf": "2026-12-10",
+    "sales-tax.html": "2026-12-10"
+   },
+   "license": "Public government record; statutory tax rates are facts of law (ORS 316.037), stated with citation",
+   "name": "Oregon Department of Revenue tax pages and publications (personal income tax, sales tax, summary of Oregon taxes) for the fiscal calculation",
+   "publisher": "State of Oregon, Department of Revenue",
+   "terms_url": "https://www.oregon.gov/Pages/Terms-and-Conditions.aspx",
+   "url": "https://www.oregon.gov/dor/",
+   "version": "Pages as read 2026-12-10"
   },
   "fiscal_school_finance_2023": {
    "access_date": "2026-11-08",

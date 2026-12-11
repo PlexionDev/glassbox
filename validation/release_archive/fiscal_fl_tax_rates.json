@@ -1,0 +1,9 @@
+{
+  "source_id": "fiscal_fl_tax_rates",
+  "note": "terms_basis and release_label values starting '#' are keys of 'texts' in the index",
+  "releases": [
+    {"source_id":"fiscal_fl_tax_rates","file":"201.02.html","url":"https://www.flsenate.gov/Laws/Statutes/2026/201.02","downloaded_at":"2026-12-10T23:36:24.435310+00:00","download_date":"2026-12-10","date_basis":"recorded at acquisition","archived_at":"2026-12-10T23:36:24.435345+00:00","sha256":"b9aaf21eb84584536eb2e5288c5c74d6d5b30895b954bf20c54646dd514c95a1","bytes":61055,"archive_path":"fiscal_fl_tax_rates/2026-12-10/201.02.html","release_label":"#1f0bd53d25","publisher_last_modified":null,"terms_basis":"#8bd55f6e65"},
+    {"source_id":"fiscal_fl_tax_rates","file":"212.05.html","url":"https://www.flsenate.gov/Laws/Statutes/2026/212.05","downloaded_at":"2026-12-10T23:36:20.254864+00:00","download_date":"2026-12-10","date_basis":"recorded at acquisition","archived_at":"2026-12-10T23:36:20.254978+00:00","sha256":"0c8af7da5faa5875b0682ddd6bfd448bb69a8f3a6e21708812d35588b8c8bd3c","bytes":90862,"archive_path":"fiscal_fl_tax_rates/2026-12-10/212.05.html","release_label":"#1f0bd53d25","publisher_last_modified":null,"terms_basis":"#8bd55f6e65"},
+    {"source_id":"fiscal_fl_tax_rates","file":"constitution.html","url":"https://www.flsenate.gov/Laws/Constitution","downloaded_at":"2026-12-10T23:36:30.065801+00:00","download_date":"2026-12-10","date_basis":"recorded at acquisition","archived_at":"2026-12-10T23:36:30.065828+00:00","sha256":"ebb4897382baaaf220962045c12e8eafeba78946cde50b4d3ce435329623d675","bytes":632327,"archive_path":"fiscal_fl_tax_rates/2026-12-10/constitution.html","release_label":"#1f0bd53d25","publisher_last_modified":null,"terms_basis":"#8bd55f6e65"}
+  ]
+}

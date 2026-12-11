@@ -82,20 +82,37 @@ def planned(state: str) -> list[tuple[str, str, str]]:
            ("fiscal_cbp_jobs", f"{W2}/programs-surveys/cbp/datasets/2023/cbp23co.zip", "cbp23co.zip"),
            ("census_econ_census_construction", f"{W2}/programs-surveys/economic-census/data/2022/sector23/EC2223BASIC.zip", "EC2223BASIC.zip")]
     out += [("fiscal_acs5_values", f"{ACS}acsdt5y2024-{t}.dat", f"acsdt5y2024-{t}.dat") for t in ("b25077", "b25103", "b25107")]
-    if state in INCOME_BASIS_STATES:  # Kansas income tax brackets (after D-402): median household income and household type
+    if state in INCOME_BASIS_STATES or has_brackets(state):  # Kansas income tax brackets (after D-402): median household income and household type
         out += [("fiscal_acs5_values", f"{ACS}acsdt5y2024-{t}.dat", f"acsdt5y2024-{t}.dat") for t in ("b19013", "b11001")]
     out += [("fiscal_bps_valuation", f"{W2}/econ/bps/County/co{y}a.txt", f"co{y}a.txt") for y in BPS_YEARS]
     out += [("fiscal_bps_valuation", f"{W2}/econ/bps/State/st{y}a.txt", f"st{y}a.txt") for y in BPS_YEARS]
     if st := USPS.get(state):
         out += [("fiscal_acs_pums", f"{PUMS}csv_h{st}.zip", f"csv_h{st}.zip"), ("fiscal_acs_pums", f"{PUMS}csv_p{st}.zip", f"csv_p{st}.zip")]
-    out += STATE_FILES.get(state, [])
+    out += STATE_FILES.get(state, []) or fragment_pages(state)
     return out
+
+
+def fragment_pages(state: str) -> list[tuple[str, str, str]]:
+    """D-460 follow-up: the rate pages listed in pipeline/fiscal_rates.d/<fips>.yaml (source id, url, file name)."""
+    import yaml
+    p = ROOT / "pipeline" / "fiscal_rates.d" / f"{state}.yaml"
+    if not p.is_file():
+        return []
+    d = yaml.safe_load(p.read_text())
+    return [(d["source"]["id"], pg["url"], pg["file"]) for pg in d.get("pages") or []]
+
+
+def has_brackets(state: str) -> bool:
+    import yaml
+    p = ROOT / "pipeline" / "fiscal_rates.d" / f"{state}.yaml"
+    return p.is_file() and any("brackets" in r for r in ((yaml.safe_load(p.read_text())["rates_entry"].get("rates")) or {}).values())
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--state", default="42")
     ap.add_argument("--only", default=None)
+    ap.add_argument("--rates-only", action="store_true", help="D-460 follow-up: only the state's tax rate pages")
     ap.add_argument("--pums-only", action="store_true", help="D-460: only the state's ACS PUMS pair (the national files are shared)")
     a = ap.parse_args()
     check_not_sealed(a.state)
@@ -104,6 +121,8 @@ def main() -> int:
     refused = []
     for sid, url, name in planned(a.state):
         if a.pums_only and sid != "fiscal_acs_pums":
+            continue
+        if a.rates_only and not sid.endswith("_tax_rates"):
             continue
         if a.only and sid != a.only:
             continue

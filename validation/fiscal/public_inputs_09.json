@@ -1393,15 +1393,187 @@
    "file": "EC2223BASIC.zip",
    "sha256": "a6e36d8584616ac18009ecf6b6473b5df3bd3b3c6ef24fc2b6037f7e6f9e9e4e",
    "source": "census_econ_census_construction"
+  },
+  {
+   "bytes": 282954,
+   "file": "ct-1040-tcs_1225.pdf",
+   "sha256": "d09ac1fdea41cfb0b2ac6fcac88046096d47c1632e2d09b5d7253d7d206503bb",
+   "source": "fiscal_ct_tax_rates"
+  },
+  {
+   "bytes": 40760,
+   "file": "sales-tax.html",
+   "sha256": "44a3b0815fa3df21bc90f1c8283f3b8ea04948b10564f0fb1890a46658840fbc",
+   "source": "fiscal_ct_tax_rates"
+  },
+  {
+   "bytes": 29284,
+   "file": "conveyance-2019.html",
+   "sha256": "857f023604930a27b9b48985b409f74e0723917e6e3aa59f06a6790356784fea",
+   "source": "fiscal_ct_tax_rates"
+  },
+  {
+   "bytes": 17917916,
+   "file": "acsdt5y2024-b19013.dat",
+   "sha256": "b25a176b0e6c339b6f3a2a0d3d8446bf06f5f080b4395993ec9a8313efb1c229",
+   "source": "fiscal_acs5_values"
+  },
+  {
+   "bytes": 45827971,
+   "file": "acsdt5y2024-b11001.dat",
+   "sha256": "77200c3d9c0d99773bc7f78208bc96f25170e5d4d175a5de320620b478ceaff5",
+   "source": "fiscal_acs5_values"
   }
  ],
+ "income_basis": {
+  "counties": {
+   "09110": {
+    "married_couple_share": 0.4486,
+    "median_household_income": 93394.0
+   },
+   "09120": {
+    "married_couple_share": 0.4634,
+    "median_household_income": 89667.0
+   },
+   "09130": {
+    "married_couple_share": 0.5031,
+    "median_household_income": 104428.0
+   },
+   "09140": {
+    "married_couple_share": 0.4594,
+    "median_household_income": 86191.0
+   },
+   "09150": {
+    "married_couple_share": 0.4929,
+    "median_household_income": 90589.0
+   },
+   "09160": {
+    "married_couple_share": 0.4988,
+    "median_household_income": 93551.0
+   },
+   "09170": {
+    "married_couple_share": 0.4211,
+    "median_household_income": 88197.0
+   },
+   "09180": {
+    "married_couple_share": 0.4409,
+    "median_household_income": 86586.0
+   },
+   "09190": {
+    "married_couple_share": 0.5359,
+    "median_household_income": 128188.0
+   }
+  },
+  "source": "ACS 2020-2024 5-year, tables B19013 and B11001 (fiscal_acs5_values)"
+ },
  "rates": {
+  "levies_none": {
+   "local_sales_tax": {
+    "citation": "C.G.S. chapter 219 (sales and use taxes, a state tax only)",
+    "source": "fiscal_ct_tax_rates (Connecticut Department of Revenue Services, Sales and Use Tax Information page)",
+    "why": "Connecticut cities and towns levy no sales tax; the Department of Revenue Services says no local sales taxes are added to the state rate."
+   }
+  },
   "local_sales_tax": {},
   "local_transfer_tax_split": null,
   "not_read": {
-   "_all": "Connecticut's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard."
+   "realty_transfer_tax_local": "The town real estate conveyance tax rate is not stated on the Department of Revenue Services pages read, and the General Assembly's statute site could not be read (its robots file could not be reached), so the town conveyance tax on resales is not counted."
   },
-  "rates": {}
+  "rates": {
+   "personal_income_tax": {
+    "brackets": {
+     "joint": [
+      [
+       20000,
+       0.02
+      ],
+      [
+       100000,
+       0.045
+      ],
+      [
+       200000,
+       0.055
+      ],
+      [
+       400000,
+       0.06
+      ],
+      [
+       500000,
+       0.065
+      ],
+      [
+       1000000,
+       0.069
+      ],
+      [
+       null,
+       0.0699
+      ]
+     ],
+     "single": [
+      [
+       10000,
+       0.02
+      ],
+      [
+       50000,
+       0.045
+      ],
+      [
+       100000,
+       0.055
+      ],
+      [
+       200000,
+       0.06
+      ],
+      [
+       250000,
+       0.065
+      ],
+      [
+       500000,
+       0.069
+      ],
+      [
+       null,
+       0.0699
+      ]
+     ]
+    },
+    "citation": "C.G.S. 12-700 (rates and brackets), as published by the Department of Revenue Services for taxable year 2025 (Form CT-1040 TCS, Rev. 12/25); personal exemption C.G.S. 12-702",
+    "exemption": {
+     "joint": 0,
+     "single": 0
+    },
+    "income_basis": "ACS 2020-2024 5-year B19013 (median household income) and B11001 (married-couple share of households), county",
+    "label": "estimated",
+    "screen_note": "Uses the latest schedule the Department of Revenue Services publishes (2025); any later rate change is not counted.",
+    "source": "fiscal_ct_tax_rates (Connecticut Department of Revenue Services, Form CT-1040 TCS, 2025 Tax Calculation Schedule, Tables A and B)",
+    "standard_deduction": {
+     "joint": 0,
+     "single": 0
+    },
+    "value": null,
+    "why_estimated": "The brackets are the Department of Revenue Services' published 2025 figures; the household the rate is worked out for (the county median household income, married couples filing jointly and other households singly, no dependents) is an assumption, applied to construction wages. Connecticut has no standard deduction; its personal exemption is phased out to zero above $44,000 of income for a single filer and $71,000 for a joint filer, so it is set to zero, which leans high for lower income households. The 2 percent rate phase out, the tax recapture and the personal tax credit are not modelled; the first two lean the rate low and the credit leans it high for lower income households."
+   },
+   "realty_transfer_tax_state": {
+    "citation": "C.G.S. 12-494(a) (state real estate conveyance tax, residential property)",
+    "label": "measured",
+    "note": "The state rate on the part of a home's price up to $800,000; the parts above are taxed at 1.25 and 2.25 percent, so the tax on homes over $800,000 leans low.",
+    "source": "fiscal_ct_tax_rates (Connecticut Department of Revenue Services, Real Estate Conveyance Tax Changes page)",
+    "value": 0.0075
+   },
+   "sales_use_tax_state": {
+    "citation": "C.G.S. 12-408 (sales tax) and 12-411 (use tax)",
+    "label": "measured",
+    "note": "Applied to building materials as for the other states; Connecticut guidance on how contractors are taxed on materials was not read. Connecticut has no local sales taxes.",
+    "source": "fiscal_ct_tax_rates (Connecticut Department of Revenue Services, Sales and Use Tax Information page)",
+    "value": 0.0635
+   }
+  }
  },
  "rates_not_available": null,
  "reproduce": {
@@ -1425,6 +1597,8 @@
   "fiscal_acs5_values": {
    "access_date": "2026-11-08",
    "files": {
+    "acsdt5y2024-b11001.dat": "2026-11-11",
+    "acsdt5y2024-b19013.dat": "2026-11-11",
     "acsdt5y2024-b25077.dat": "2026-11-11",
     "acsdt5y2024-b25103.dat": "2026-11-11",
     "acsdt5y2024-b25107.dat": "2026-11-11"
@@ -1493,6 +1667,20 @@
    "terms_url": "https://www.census.gov/about/policies/open-gov/open-data.html",
    "url": "https://www2.census.gov/programs-surveys/gov-finances/tables/2022/",
    "version": "2022 Census of Governments: Finance, individual unit file as posted 2026-08-04 (data file dated 2026-07-15)"
+  },
+  "fiscal_ct_tax_rates": {
+   "access_date": "2026-12-10",
+   "files": {
+    "conveyance-2019.html": "2026-12-10",
+    "ct-1040-tcs_1225.pdf": "2026-12-10",
+    "sales-tax.html": "2026-12-10"
+   },
+   "license": "Public government record; statutory tax rates are facts of law (C.G.S. 12-408, 12-700, 12-494), stated with citation",
+   "name": "Connecticut Department of Revenue Services tax pages (state sales and use tax, income tax calculation schedule, real estate conveyance tax) for the fiscal calculation",
+   "publisher": "State of Connecticut, Department of Revenue Services",
+   "terms_url": "https://portal.ct.gov/policies/disclaimer",
+   "url": "https://portal.ct.gov/drs",
+   "version": "Pages as read 2026-12-10"
   },
   "fiscal_school_finance_2023": {
    "access_date": "2026-11-08",

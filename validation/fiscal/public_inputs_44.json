@@ -856,15 +856,149 @@
    "file": "EC2223BASIC.zip",
    "sha256": "a6e36d8584616ac18009ecf6b6473b5df3bd3b3c6ef24fc2b6037f7e6f9e9e4e",
    "source": "census_econ_census_construction"
+  },
+  {
+   "bytes": 374548,
+   "file": "ADV_2025_22_Inflation_Adjustments.pdf",
+   "sha256": "755bc7584a6c67ba01b57da27056cd0283dcc9501d9131e7b55217decfac6eef",
+   "source": "fiscal_ri_tax_rates"
+  },
+  {
+   "bytes": 148888,
+   "file": "sales-use-tax.html",
+   "sha256": "7b2438cd2109d12561a54fef9c478fadd710a5b9fb0fb42f65bda7fb327c3c10",
+   "source": "fiscal_ri_tax_rates"
+  },
+  {
+   "bytes": 334105,
+   "file": "ADV_2025_13_Conveyance_tax_increase.pdf",
+   "sha256": "7d634f308d8c486a6707fbfa0cd0129eb287c28a5912fca2a07fadc1ff7a080c",
+   "source": "fiscal_ri_tax_rates"
+  },
+  {
+   "bytes": 147734,
+   "file": "real-estate-conveyance-tax.html",
+   "sha256": "2e90d0abf86311ea62917be4b25c74bd054b726f46f41a0c300da0913058734d",
+   "source": "fiscal_ri_tax_rates"
+  },
+  {
+   "bytes": 17917916,
+   "file": "acsdt5y2024-b19013.dat",
+   "sha256": "b25a176b0e6c339b6f3a2a0d3d8446bf06f5f080b4395993ec9a8313efb1c229",
+   "source": "fiscal_acs5_values"
+  },
+  {
+   "bytes": 45827971,
+   "file": "acsdt5y2024-b11001.dat",
+   "sha256": "77200c3d9c0d99773bc7f78208bc96f25170e5d4d175a5de320620b478ceaff5",
+   "source": "fiscal_acs5_values"
   }
  ],
+ "income_basis": {
+  "counties": {
+   "44001": {
+    "married_couple_share": 0.5115,
+    "median_household_income": 114490.0
+   },
+   "44003": {
+    "married_couple_share": 0.4613,
+    "median_household_income": 94345.0
+   },
+   "44005": {
+    "married_couple_share": 0.479,
+    "median_household_income": 103514.0
+   },
+   "44007": {
+    "married_couple_share": 0.3973,
+    "median_household_income": 78787.0
+   },
+   "44009": {
+    "married_couple_share": 0.5325,
+    "median_household_income": 106638.0
+   }
+  },
+  "source": "ACS 2020-2024 5-year, tables B19013 and B11001 (fiscal_acs5_values)"
+ },
  "rates": {
   "local_sales_tax": {},
-  "local_transfer_tax_split": null,
-  "not_read": {
-   "_all": "Rhode Island's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard."
+  "local_transfer_tax_split": {
+   "label": "assumed",
+   "municipality": 1.0,
+   "school_district": 0.0,
+   "why": "The city or town share of the conveyance tax goes to the city or town; Rhode Island schools are mostly run and paid for by the cities and towns, so none of it is shown under school districts."
   },
-  "rates": {}
+  "not_read": {
+   "local_sales_tax": "Whether any Rhode Island city or town levies its own sales tax is not stated on the pages read, so no local sales tax on materials is counted."
+  },
+  "rates": {
+   "personal_income_tax": {
+    "brackets": {
+     "joint": [
+      [
+       82050,
+       0.0375
+      ],
+      [
+       186450,
+       0.0475
+      ],
+      [
+       null,
+       0.0599
+      ]
+     ],
+     "single": [
+      [
+       82050,
+       0.0375
+      ],
+      [
+       186450,
+       0.0475
+      ],
+      [
+       null,
+       0.0599
+      ]
+     ]
+    },
+    "citation": "R.I. Gen. Laws 44-30-2.6 (rate schedule, standard deduction and exemption amounts, indexed), as published by the Division of Taxation for tax year 2026",
+    "exemption": {
+     "joint": 10500,
+     "single": 5250
+    },
+    "income_basis": "ACS 2020-2024 5-year B19013 (median household income) and B11001 (married-couple share of households), county",
+    "label": "estimated",
+    "source": "fiscal_ri_tax_rates (Rhode Island Division of Taxation, Advisory 2025-22, Inflation-adjusted amounts set for Tax Year 2026)",
+    "standard_deduction": {
+     "joint": 22400,
+     "single": 11200
+    },
+    "value": null,
+    "why_estimated": "The brackets, standard deductions and exemptions are the Division of Taxation's published amounts for tax year 2026, set by statute and indexed for inflation; Rhode Island uses one rate schedule for every filing status. The household the rate is worked out for (the county median household income, married couples filing jointly and other households singly, no dependents, standard deduction, one exemption each for single filers and two for couples) is an assumption, applied to construction wages. Later yearly inflation changes are not counted."
+   },
+   "realty_transfer_tax_local": {
+    "citation": "R.I. Gen. Laws 44-25-1 (city or town share of the tax)",
+    "label": "measured",
+    "note": "The city or town keeps $1.80 of the $3.75 per $500 charged on every sale.",
+    "source": "fiscal_ri_tax_rates (Rhode Island Division of Taxation, Advisory 2025-13, distribution of the real estate conveyance tax)",
+    "value": 0.0036
+   },
+   "realty_transfer_tax_state": {
+    "citation": "R.I. Gen. Laws 44-25-1 (rate and distribution), as amended by the State Fiscal Year 2026 budget, effective October 1, 2025",
+    "label": "measured",
+    "note": "Of the $3.75 per $500 charged on every sale, $0.95 is state revenue and $0.50 goes to the state's housing resource and homelessness fund, $1.45 in all; the $0.50 for distressed community relief, paid out to certain cities and towns, is not counted, nor is the extra tier on homes sold for more than $824,000.",
+    "source": "fiscal_ri_tax_rates (Rhode Island Division of Taxation, Advisory 2025-13, Real Estate Conveyance Tax Increases as of October 1, 2025; Real Estate Conveyance Tax page)",
+    "value": 0.0029
+   },
+   "sales_use_tax_state": {
+    "citation": "R.I. Gen. Laws 44-18-18 (sales tax) and 44-18-20 (use tax)",
+    "label": "measured",
+    "note": "Applied to building materials as for the other states; Rhode Island guidance on how contractors are taxed on materials was not read. Rhode Island cities and towns levy no general sales tax read here.",
+    "source": "fiscal_ri_tax_rates (Rhode Island Division of Taxation, Sales and Use Tax page)",
+    "value": 0.07
+   }
+  }
  },
  "rates_not_available": null,
  "reproduce": {
@@ -888,6 +1022,8 @@
   "fiscal_acs5_values": {
    "access_date": "2026-11-08",
    "files": {
+    "acsdt5y2024-b11001.dat": "2026-11-11",
+    "acsdt5y2024-b19013.dat": "2026-11-11",
     "acsdt5y2024-b25077.dat": "2026-11-11",
     "acsdt5y2024-b25103.dat": "2026-11-11",
     "acsdt5y2024-b25107.dat": "2026-11-11"
@@ -956,6 +1092,21 @@
    "terms_url": "https://www.census.gov/about/policies/open-gov/open-data.html",
    "url": "https://www2.census.gov/programs-surveys/gov-finances/tables/2022/",
    "version": "2022 Census of Governments: Finance, individual unit file as posted 2026-08-04 (data file dated 2026-07-15)"
+  },
+  "fiscal_ri_tax_rates": {
+   "access_date": "2026-12-10",
+   "files": {
+    "ADV_2025_13_Conveyance_tax_increase.pdf": "2026-12-10",
+    "ADV_2025_22_Inflation_Adjustments.pdf": "2026-12-10",
+    "real-estate-conveyance-tax.html": "2026-12-10",
+    "sales-use-tax.html": "2026-12-10"
+   },
+   "license": "Public government record; statutory tax rates are facts of law (R.I. Gen. Laws 44-18-18, 44-30-2.6 and 44-25-1), stated with citation",
+   "name": "Rhode Island Division of Taxation tax pages and advisories (sales and use tax, personal income tax, real estate conveyance tax) for the fiscal calculation",
+   "publisher": "State of Rhode Island, Department of Revenue, Division of Taxation",
+   "terms_url": "https://www.ri.gov/policies/copyright/",
+   "url": "https://tax.ri.gov/",
+   "version": "Pages as read 2026-12-10"
   },
   "fiscal_school_finance_2023": {
    "access_date": "2026-11-08",

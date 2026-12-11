@@ -3570,15 +3570,260 @@
    "file": "EC2223BASIC.zip",
    "sha256": "a6e36d8584616ac18009ecf6b6473b5df3bd3b3c6ef24fc2b6037f7e6f9e9e4e",
    "source": "census_econ_census_construction"
+  },
+  {
+   "bytes": 226219,
+   "file": "HB0252.pdf",
+   "sha256": "4d494485bd03db1613d02d70e6eea548b3f2249059bf8fe3c1029aee740dee45",
+   "source": "fiscal_nm_tax_rates"
+  },
+  {
+   "bytes": 656680,
+   "file": "2025pit-1-ins.pdf",
+   "sha256": "7d578286a047513ef579659b3683cca5818e21e64448e6b442ae217dce27067a",
+   "source": "fiscal_nm_tax_rates"
+  },
+  {
+   "bytes": 810315,
+   "file": "FYI-105.pdf",
+   "sha256": "007290de0f6525e48c569087f2d2e8c3ca0ff1b4224ef5a1cb2ae05d8403b374",
+   "source": "fiscal_nm_tax_rates"
+  },
+  {
+   "bytes": 17917916,
+   "file": "acsdt5y2024-b19013.dat",
+   "sha256": "b25a176b0e6c339b6f3a2a0d3d8446bf06f5f080b4395993ec9a8313efb1c229",
+   "source": "fiscal_acs5_values"
+  },
+  {
+   "bytes": 45827971,
+   "file": "acsdt5y2024-b11001.dat",
+   "sha256": "77200c3d9c0d99773bc7f78208bc96f25170e5d4d175a5de320620b478ceaff5",
+   "source": "fiscal_acs5_values"
   }
  ],
+ "income_basis": {
+  "counties": {
+   "35001": {
+    "married_couple_share": 0.3673,
+    "median_household_income": 69473.0
+   },
+   "35003": {
+    "married_couple_share": 0.5528,
+    "median_household_income": 49864.0
+   },
+   "35005": {
+    "married_couple_share": 0.4089,
+    "median_household_income": 52938.0
+   },
+   "35006": {
+    "married_couple_share": 0.403,
+    "median_household_income": 50759.0
+   },
+   "35007": {
+    "married_couple_share": 0.367,
+    "median_household_income": 53554.0
+   },
+   "35009": {
+    "married_couple_share": 0.4653,
+    "median_household_income": 57309.0
+   },
+   "35011": {
+    "married_couple_share": 0.25
+   },
+   "35013": {
+    "married_couple_share": 0.4068,
+    "median_household_income": 56848.0
+   },
+   "35015": {
+    "married_couple_share": 0.4846,
+    "median_household_income": 78426.0
+   },
+   "35017": {
+    "married_couple_share": 0.4046,
+    "median_household_income": 44958.0
+   },
+   "35019": {
+    "married_couple_share": 0.4362,
+    "median_household_income": 42750.0
+   },
+   "35021": {
+    "married_couple_share": 0.4615,
+    "median_household_income": 48553.0
+   },
+   "35023": {
+    "married_couple_share": 0.4276,
+    "median_household_income": 48882.0
+   },
+   "35025": {
+    "married_couple_share": 0.4754,
+    "median_household_income": 68015.0
+   },
+   "35027": {
+    "married_couple_share": 0.449,
+    "median_household_income": 53303.0
+   },
+   "35028": {
+    "married_couple_share": 0.5383,
+    "median_household_income": 147139.0
+   },
+   "35029": {
+    "married_couple_share": 0.3839,
+    "median_household_income": 36419.0
+   },
+   "35031": {
+    "married_couple_share": 0.2815,
+    "median_household_income": 47668.0
+   },
+   "35033": {
+    "married_couple_share": 0.407,
+    "median_household_income": 53663.0
+   },
+   "35035": {
+    "married_couple_share": 0.4435,
+    "median_household_income": 55876.0
+   },
+   "35037": {
+    "married_couple_share": 0.3871,
+    "median_household_income": 41946.0
+   },
+   "35039": {
+    "married_couple_share": 0.3845,
+    "median_household_income": 57155.0
+   },
+   "35041": {
+    "married_couple_share": 0.4095,
+    "median_household_income": 52685.0
+   },
+   "35043": {
+    "married_couple_share": 0.5215,
+    "median_household_income": 86636.0
+   },
+   "35045": {
+    "married_couple_share": 0.4274,
+    "median_household_income": 55872.0
+   },
+   "35047": {
+    "married_couple_share": 0.3695,
+    "median_household_income": 49431.0
+   },
+   "35049": {
+    "married_couple_share": 0.4293,
+    "median_household_income": 79071.0
+   },
+   "35051": {
+    "married_couple_share": 0.3862,
+    "median_household_income": 41600.0
+   },
+   "35053": {
+    "married_couple_share": 0.3543,
+    "median_household_income": 36570.0
+   },
+   "35055": {
+    "married_couple_share": 0.3616,
+    "median_household_income": 58950.0
+   },
+   "35057": {
+    "married_couple_share": 0.4795,
+    "median_household_income": 57842.0
+   },
+   "35059": {
+    "married_couple_share": 0.3894,
+    "median_household_income": 46694.0
+   },
+   "35061": {
+    "married_couple_share": 0.4756,
+    "median_household_income": 58933.0
+   }
+  },
+  "source": "ACS 2020-2024 5-year, tables B19013 and B11001 (fiscal_acs5_values)"
+ },
  "rates": {
   "local_sales_tax": {},
   "local_transfer_tax_split": null,
   "not_read": {
-   "_all": "New Mexico's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard."
+   "local_sales_tax": "County and municipal gross receipts tax rates are not read in this pass, so local gross receipts tax on materials is not counted.",
+   "realty_transfer_tax_state": "Whether New Mexico taxes real estate transfers is not stated on any page read, so no transfer tax on resales is counted."
   },
-  "rates": {}
+  "rates": {
+   "personal_income_tax": {
+    "brackets": {
+     "joint": [
+      [
+       8000,
+       0.015
+      ],
+      [
+       25000,
+       0.032
+      ],
+      [
+       50000,
+       0.043
+      ],
+      [
+       100000,
+       0.047
+      ],
+      [
+       315000,
+       0.049
+      ],
+      [
+       null,
+       0.059
+      ]
+     ],
+     "single": [
+      [
+       5500,
+       0.015
+      ],
+      [
+       16500,
+       0.032
+      ],
+      [
+       33500,
+       0.043
+      ],
+      [
+       66500,
+       0.047
+      ],
+      [
+       210000,
+       0.049
+      ],
+      [
+       null,
+       0.059
+      ]
+     ]
+    },
+    "citation": "NMSA 1978 7-2-7 as amended by Laws 2024, House Bill 252, Section 5 (rates and brackets for taxable years from January 1, 2025); federal standard deduction and the low and middle income exemption as stated in the 2025 PIT-1 instructions",
+    "exemption": {
+     "joint": 0,
+     "single": 0
+    },
+    "income_basis": "ACS 2020-2024 5-year B19013 (median household income) and B11001 (married-couple share of households), county",
+    "label": "estimated",
+    "source": "fiscal_nm_tax_rates (New Mexico Legislature, House Bill 252 of 2024 as enacted, Section 5, NMSA 1978 7-2-7; Taxation and Revenue Department, 2025 PIT-1 instructions)",
+    "standard_deduction": {
+     "joint": 0,
+     "single": 0
+    },
+    "value": null,
+    "why_estimated": "The brackets are statutory (House Bill 252 of 2024, for taxable years from 2025 on); the household the rate is worked out for (the county median household income, married couples filing jointly and other households singly, no dependents) is an assumption, applied to construction wages. New Mexico starts from federal income and allows the federal standard deduction, whose amount no page read states, and a low and middle income exemption only below set income limits, so both are taken as 0 and the rate leans high. Any later change in law for the model's years is not read."
+   },
+   "sales_use_tax_state": {
+    "citation": "Gross Receipts and Compensating Tax Act, NMSA 1978 chapter 7, article 9 (state rate 4.875 percent for gross receipts and compensating tax), as stated in FYI-105",
+    "label": "measured",
+    "note": "New Mexico's gross receipts tax at the state rate, applied to building materials as for the other states; New Mexico taxes the receipts of the business doing the work, and its treatment of contractors (who may buy materials for resale on a certificate and pay tax on the whole job) was not read, so the amount here leans low. County and city gross receipts taxes are not added.",
+    "source": "fiscal_nm_tax_rates (New Mexico Taxation and Revenue Department, FYI-105 Gross Receipts and Compensating Taxes, An Overview, July 1, 2025 to June 30, 2026)",
+    "value": 0.04875
+   }
+  }
  },
  "rates_not_available": null,
  "reproduce": {
@@ -3602,6 +3847,8 @@
   "fiscal_acs5_values": {
    "access_date": "2026-11-08",
    "files": {
+    "acsdt5y2024-b11001.dat": "2026-11-11",
+    "acsdt5y2024-b19013.dat": "2026-11-11",
     "acsdt5y2024-b25077.dat": "2026-11-11",
     "acsdt5y2024-b25103.dat": "2026-11-11",
     "acsdt5y2024-b25107.dat": "2026-11-11"
@@ -3670,6 +3917,20 @@
    "terms_url": "https://www.census.gov/about/policies/open-gov/open-data.html",
    "url": "https://www2.census.gov/programs-surveys/gov-finances/tables/2022/",
    "version": "2022 Census of Governments: Finance, individual unit file as posted 2026-08-04 (data file dated 2026-07-15)"
+  },
+  "fiscal_nm_tax_rates": {
+   "access_date": "2026-12-10",
+   "files": {
+    "2025pit-1-ins.pdf": "2026-12-10",
+    "FYI-105.pdf": "2026-12-10",
+    "HB0252.pdf": "2026-12-10"
+   },
+   "license": "Public government record; statutory tax rates are facts of law (NMSA 1978 chapter 7, article 9, gross receipts and compensating tax, and section 7-2-7), stated with citation",
+   "name": "New Mexico Taxation and Revenue Department tax pages and publications (gross receipts tax, personal income tax) for the fiscal calculation",
+   "publisher": "State of New Mexico, Taxation and Revenue Department",
+   "terms_url": "https://www.tax.newmexico.gov/site-policies/",
+   "url": "https://www.tax.newmexico.gov/",
+   "version": "Pages as read 2026-12-10"
   },
   "fiscal_school_finance_2023": {
    "access_date": "2026-11-08",

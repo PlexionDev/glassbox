@@ -14683,15 +14683,61 @@
    "file": "EC2223BASIC.zip",
    "sha256": "a6e36d8584616ac18009ecf6b6473b5df3bd3b3c6ef24fc2b6037f7e6f9e9e4e",
    "source": "census_econ_census_construction"
+  },
+  {
+   "bytes": 98890,
+   "file": "krs_141-020.pdf",
+   "sha256": "ba8f7b25f40ff55012f8e1713d4b4b58fcee9ac5a14b116e7b77c9c6a27b6777",
+   "source": "fiscal_ky_tax_rates"
+  },
+  {
+   "bytes": 104636,
+   "file": "sales_use_tax.html",
+   "sha256": "e4858698456ae0f4d9f772de954b447457eb7c0501ec56c9d70a8560f3f6acdd",
+   "source": "fiscal_ky_tax_rates"
+  },
+  {
+   "bytes": 122238,
+   "file": "krs_142-050.pdf",
+   "sha256": "9d53632e17fc42789aa16888107879677f35494dfd540f6b72bf5dbf2a7b9e50",
+   "source": "fiscal_ky_tax_rates"
   }
  ],
  "rates": {
+  "levies_none": {
+   "local_sales_tax": {
+    "citation": "KRS chapter 139",
+    "source": "fiscal_ky_tax_rates (Kentucky Department of Revenue, Sales and Use Tax page)",
+    "why": "Kentucky has no local sales and use taxes, as the Department of Revenue states, so no county or city sales tax applies to building materials."
+   },
+   "realty_transfer_tax_state": {
+    "citation": "KRS 142.050(2) and (4)",
+    "source": "fiscal_ky_tax_rates (Kentucky Revised Statutes 142.050, official text from the Legislative Research Commission)",
+    "why": "The state keeps none of Kentucky's real estate transfer tax; the county clerk keeps 5 percent as a collection fee and the rest goes to the county general fund."
+   }
+  },
   "local_sales_tax": {},
   "local_transfer_tax_split": null,
   "not_read": {
-   "_all": "Kentucky's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard."
+   "local_income_tax": "Kentucky city, county and school occupational license taxes on wages (set place by place) are not read in this pass, so local income tax on construction wages is not counted.",
+   "realty_transfer_tax_local": "Kentucky's real estate transfer tax (50 cents per 500 dollars of value, 0.1 percent of the price) goes to the county general fund; that county revenue is not counted, because the run has no county line for transfer tax."
   },
-  "rates": {}
+  "rates": {
+   "personal_income_tax": {
+    "citation": "KRS 141.020(2)(f)",
+    "label": "measured",
+    "screen_note": "Uses the 3.5 percent rate the statute sets from 2026; any further cut from 2027 under the statute's yearly review is not counted.",
+    "source": "fiscal_ky_tax_rates (Kentucky Revised Statutes 141.020, official text from the Legislative Research Commission)",
+    "value": 0.035
+   },
+   "sales_use_tax_state": {
+    "citation": "KRS 139.200 (sales tax) and 139.310 (use tax)",
+    "label": "measured",
+    "note": "Applied to building materials as for the other states; Kentucky guidance on how contractors are taxed on materials was not read. Kentucky has no local sales tax.",
+    "source": "fiscal_ky_tax_rates (Kentucky Department of Revenue, Sales and Use Tax page)",
+    "value": 0.06
+   }
+  }
  },
  "rates_not_available": null,
  "reproduce": {
@@ -14783,6 +14829,20 @@
    "terms_url": "https://www.census.gov/about/policies/open-gov/open-data.html",
    "url": "https://www2.census.gov/programs-surveys/gov-finances/tables/2022/",
    "version": "2022 Census of Governments: Finance, individual unit file as posted 2026-08-04 (data file dated 2026-07-15)"
+  },
+  "fiscal_ky_tax_rates": {
+   "access_date": "2026-12-10",
+   "files": {
+    "krs_141-020.pdf": "2026-12-10",
+    "krs_142-050.pdf": "2026-12-10",
+    "sales_use_tax.html": "2026-12-10"
+   },
+   "license": "Public government record; statutory tax rates are facts of law (KRS 139.200, 141.020, 142.050), stated with citation",
+   "name": "Kentucky Department of Revenue sales and use tax page and Kentucky Revised Statutes (income tax rate, real estate transfer tax) for the fiscal calculation",
+   "publisher": "Commonwealth of Kentucky, Department of Revenue; Kentucky General Assembly, Legislative Research Commission",
+   "terms_url": "https://kentucky.gov/policies/Pages/default.aspx",
+   "url": "https://revenue.ky.gov/Business/Sales-Use-Tax/Pages/default.aspx",
+   "version": "Pages as read 2026-12-10"
   },
   "fiscal_school_finance_2023": {
    "access_date": "2026-11-08",

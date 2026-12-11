@@ -1,0 +1,71 @@
+fips: "21"
+usps: ky
+status: complete
+status_reason: Sales, income and transfer tax rates read from the Kentucky Department of Revenue and the Kentucky Revised Statutes.
+evidence: validation/fiscal/ky_rates_terms_evidence.json
+source:
+  id: fiscal_ky_tax_rates
+  name: Kentucky Department of Revenue sales and use tax page and Kentucky Revised Statutes (income tax rate, real estate transfer tax) for the fiscal calculation
+  publisher: Commonwealth of Kentucky, Department of Revenue; Kentucky General Assembly, Legislative Research Commission
+  fiscal_only: true
+  url: https://revenue.ky.gov/Business/Sales-Use-Tax/Pages/default.aspx
+  files: "Kentucky Department of Revenue pages and Kentucky Revised Statutes pages, as listed in pipeline/fiscal_rates.d/21.yaml pages"
+  license: Public government record; statutory tax rates are facts of law (KRS 139.200, 141.020, 142.050), stated with citation
+  license_status: conditional-documented
+  conditions: >-
+    The Kentucky.gov policies and external link disclaimer pages (linked from every Department of Revenue page) set
+    no restriction on reading, automated access or reuse (a copyright agent notice and a no warranty statement only);
+    the statute pages are official legislative records; only the published statutory rates are used, each cited to
+    its page and statute (validation/fiscal/ky_rates_terms_evidence.json).
+  terms_url: https://kentucky.gov/policies/Pages/default.aspx
+  version: "Pages as read 2026-12-10"
+  access_date: 2026-12-10
+  access_method: http_download
+  cleaning: >-
+    Rates read from the pages and checked in code against the stated text (pipeline/fiscal_rates.d/21.yaml).
+  limitations: >-
+    Local occupational license taxes on wages (city, county and school) are not read; contractor treatment of
+    building materials is not read.
+access:
+  - host: revenue.ky.gov
+    used_by: pipeline/fiscal_fetch.py (D-460 follow-up; Kentucky Department of Revenue tax rate pages for the fiscal calculation)
+    terms_basis: "Kentucky.gov Privacy and Security policies page and External Link Disclaimer Statement (kentucky.gov/policies/Pages/default.aspx and Disclaimer.aspx, linked from the revenue.ky.gov footer, read 2026-12-10 through the guard, validation/fiscal/ky_rates_terms_evidence.json): a copyright agent notice and 'All critical information should be independently verified'; no clause restricts reading or automated access; only statutory tax rates (facts of law) are used, each cited to its page and statute; robots.txt checked by the guard"
+pages:
+  - {url: "https://revenue.ky.gov/Business/Sales-Use-Tax/Pages/default.aspx", file: "sales_use_tax.html"}
+  - {url: "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=56339", file: "krs_141-020.pdf"}
+  - {url: "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=43160", file: "krs_142-050.pdf"}
+rates_entry:
+  name: Kentucky
+  rates:
+    personal_income_tax:
+      value: 0.035
+      label: measured
+      source: "fiscal_ky_tax_rates (Kentucky Revised Statutes 141.020, official text from the Legislative Research Commission)"
+      page: krs_141-020.pdf
+      must_contain: ["(f) For taxable years beginning on or after January 1, 2026, the tax shall be three and one-half percent (3.5%) of net income.", "(g) 1. For taxable years beginning on or after January 1, 2027, the income tax rate may be reduced according to the annual process"]
+      citation: KRS 141.020(2)(f)
+      screen_note: Uses the 3.5 percent rate the statute sets from 2026; any further cut from 2027 under the statute's yearly review is not counted.
+    sales_use_tax_state:
+      value: 0.06
+      label: measured
+      source: "fiscal_ky_tax_rates (Kentucky Department of Revenue, Sales and Use Tax page)"
+      page: sales_use_tax.html
+      must_contain: "Kentucky Sales and Use Tax is imposed at the rate of 6 percent of gross receipts or purchase price."
+      citation: KRS 139.200 (sales tax) and 139.310 (use tax)
+      note: Applied to building materials as for the other states; Kentucky guidance on how contractors are taxed on materials was not read. Kentucky has no local sales tax.
+  levies_none:
+    local_sales_tax:
+      why: Kentucky has no local sales and use taxes, as the Department of Revenue states, so no county or city sales tax applies to building materials.
+      source: "fiscal_ky_tax_rates (Kentucky Department of Revenue, Sales and Use Tax page)"
+      page: sales_use_tax.html
+      must_contain: "There are no local sales and use taxes in Kentucky."
+      citation: KRS chapter 139
+    realty_transfer_tax_state:
+      why: The state keeps none of Kentucky's real estate transfer tax; the county clerk keeps 5 percent as a collection fee and the rest goes to the county general fund.
+      source: "fiscal_ky_tax_rates (Kentucky Revised Statutes 142.050, official text from the Legislative Research Commission)"
+      page: krs_142-050.pdf
+      must_contain: ["(2) A tax upon the grantor named in the deed shall be imposed at the rate of fifty cents ($0.50) for each $500 of value", "The county clerk shall retain five percent (5%) as his fee for collection and remit the balance every three (3) months to the county treasurer, who shall deposit the money in the county general fund."]
+      citation: KRS 142.050(2) and (4)
+  not_read:
+    realty_transfer_tax_local: Kentucky's real estate transfer tax (50 cents per 500 dollars of value, 0.1 percent of the price) goes to the county general fund; that county revenue is not counted, because the run has no county line for transfer tax.
+    local_income_tax: Kentucky city, county and school occupational license taxes on wages (set place by place) are not read in this pass, so local income tax on construction wages is not counted.

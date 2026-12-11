@@ -1,0 +1,13 @@
+fips: "47"
+usps: tn
+status: refused
+status_reason: The robots file of www.tn.gov, which holds the Department of Revenue pages and the state web policies, cannot be read (HTTP 403), and the Department's help center posts no terms of use of its own.
+evidence: validation/fiscal/tn_rates_terms_evidence.json
+rates_entry:
+  name: Tennessee
+  rates: {}
+  not_read:
+    _all: Tennessee's tax rates are not read, because the state site that holds the Department of Revenue pages refuses to serve its robots file to automated readers, and the Department's help center posts no terms of use.
+    sales_use_tax_state: Tennessee's sales and use tax rate is not read, because the Department of Revenue site refuses automated readers and its help center posts no terms of use, so sales tax on materials is not counted.
+    personal_income_tax: Whether Tennessee taxes wage income is not read, because the Department of Revenue site refuses automated readers and its help center posts no terms of use, so no income tax on construction wages is counted.
+    realty_transfer_tax_state: Tennessee's realty transfer tax rate is not read, because the Department of Revenue site refuses automated readers and its help center posts no terms of use, so no transfer tax on resales is counted.

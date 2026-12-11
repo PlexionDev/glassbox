@@ -13553,15 +13553,57 @@
    "file": "EC2223BASIC.zip",
    "sha256": "a6e36d8584616ac18009ecf6b6473b5df3bd3b3c6ef24fc2b6037f7e6f9e9e4e",
    "source": "census_econ_census_construction"
+  },
+  {
+   "bytes": 4668,
+   "file": "GS_105-153.7.html",
+   "sha256": "32b3852efdedb19b585193c53e5f3c4fe5941301ca9d49f3c75977437d52ecfe",
+   "source": "fiscal_nc_tax_rates"
+  },
+  {
+   "bytes": 17821,
+   "file": "GS_105-164.4.html",
+   "sha256": "dbdb58f3fbe322687f75d269bae66f2960faa579aa55e2d7c4706d9b645da68c",
+   "source": "fiscal_nc_tax_rates"
+  },
+  {
+   "bytes": 3075,
+   "file": "GS_105-228.30.html",
+   "sha256": "0b233146035452aff36d23ff45f7032b8b07c31671003c0ea0d0e045b8dc184c",
+   "source": "fiscal_nc_tax_rates"
   }
  ],
  "rates": {
   "local_sales_tax": {},
   "local_transfer_tax_split": null,
   "not_read": {
-   "_all": "North Carolina's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard."
+   "local_sales_tax": "County sales tax rates are not read in this pass, so local sales tax on materials is not counted.",
+   "realty_transfer_tax_local": "The half of the deed excise tax that each county keeps (0.1 percent of the price) is not counted, because the calculation has no county line for transfer tax, so county revenue from resales leans low; local land transfer taxes in the few counties that have them are not read."
   },
-  "rates": {}
+  "rates": {
+   "personal_income_tax": {
+    "citation": "G.S. 105-153.7(a) (3.99 percent for taxable years beginning after 2025) and (a1) (rate reduction trigger)",
+    "label": "measured",
+    "screen_note": "Uses 3.99 percent, the flat rate the statute sets for years after 2025, on all wages; the standard deduction is not taken off, and a lower rate for 2027 or later, if General Fund revenue passes the statute's trigger amounts, is not counted, so the figure leans high.",
+    "source": "fiscal_nc_tax_rates (North Carolina General Assembly, G.S. 105-153.7, individual income tax imposed)",
+    "value": 0.0399
+   },
+   "realty_transfer_tax_state": {
+    "citation": "G.S. 105-228.30(a) (rate) and (b) (half to the county general fund, half to the State General Fund)",
+    "label": "estimated",
+    "note": "The state's half of the deed excise tax; the county's half is not counted.",
+    "source": "fiscal_nc_tax_rates (North Carolina General Assembly, G.S. 105-228.30, excise tax on conveyances)",
+    "value": 0.001,
+    "why_estimated": "The statute sets the excise tax on deeds at $1.00 per $500 of the price (0.2 percent), paid by the seller; the county keeps half and sends the other half, less refunds and a collection allowance of up to 2 percent, to the state, so the state's half, 0.1 percent of the price, is used and leans slightly high."
+   },
+   "sales_use_tax_state": {
+    "citation": "G.S. 105-164.4(a)",
+    "label": "measured",
+    "note": "Applied to building materials as for the other states; North Carolina guidance on how contractors are taxed on materials was not read. County sales taxes are not added.",
+    "source": "fiscal_nc_tax_rates (North Carolina General Assembly, G.S. 105-164.4, tax imposed on retailers)",
+    "value": 0.0475
+   }
+  }
  },
  "rates_not_available": null,
  "reproduce": {
@@ -13653,6 +13695,20 @@
    "terms_url": "https://www.census.gov/about/policies/open-gov/open-data.html",
    "url": "https://www2.census.gov/programs-surveys/gov-finances/tables/2022/",
    "version": "2022 Census of Governments: Finance, individual unit file as posted 2026-08-04 (data file dated 2026-07-15)"
+  },
+  "fiscal_nc_tax_rates": {
+   "access_date": "2026-12-10",
+   "files": {
+    "GS_105-153.7.html": "2026-12-10",
+    "GS_105-164.4.html": "2026-12-10",
+    "GS_105-228.30.html": "2026-12-10"
+   },
+   "license": "Statute text, a public record; statutory tax rates are facts of law (G.S. 105-153.7, 105-153.5, 105-164.4, 105-228.30), stated with citation",
+   "name": "North Carolina General Statutes, Chapter 105 (individual income tax rate and standard deduction, sales and use tax rate, excise tax on conveyances), as published by the General Assembly, for the fiscal calculation",
+   "publisher": "State of North Carolina, General Assembly",
+   "terms_url": "https://www.ncleg.gov/Disclaimer",
+   "url": "https://www.ncleg.gov/Laws/GeneralStatuteSections/Chapter105",
+   "version": "Pages as read 2026-12-10"
   },
   "fiscal_school_finance_2023": {
    "access_date": "2026-11-08",

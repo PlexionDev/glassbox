@@ -13957,7 +13957,10 @@
   "local_sales_tax": {},
   "local_transfer_tax_split": null,
   "not_read": {
-   "_all": "Illinois' tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard."
+   "_all": "Illinois' tax rates are not read, because the Department of Revenue site refuses automated access and the General Assembly's statute site could not be reached to check its robots rules.",
+   "personal_income_tax": "Illinois' income tax rate is not read, because the Department of Revenue site refuses automated access and the General Assembly's statute site could not be reached, so income tax on construction wages is not counted.",
+   "realty_transfer_tax_state": "Illinois' real estate transfer tax is not read, because the Department of Revenue site refuses automated access and the General Assembly's statute site could not be reached, so transfer tax on resales is not counted.",
+   "sales_use_tax_state": "Illinois' sales and use tax rate is not read, because the Department of Revenue site refuses automated access and the General Assembly's statute site could not be reached, so sales tax on materials is not counted."
   },
   "rates": {}
  },

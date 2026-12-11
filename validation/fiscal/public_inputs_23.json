@@ -2507,15 +2507,195 @@
    "file": "EC2223BASIC.zip",
    "sha256": "a6e36d8584616ac18009ecf6b6473b5df3bd3b3c6ef24fc2b6037f7e6f9e9e4e",
    "source": "census_econ_census_construction"
+  },
+  {
+   "bytes": 66286,
+   "file": "mrs_36-5111.html",
+   "sha256": "8b7085e57296b73490d121853f3cf8828609ee08b48fc39c818474c5a402d25e",
+   "source": "fiscal_me_tax_rates"
+  },
+  {
+   "bytes": 19831,
+   "file": "mrs_36-5124-C.html",
+   "sha256": "493dbc9552bbe6b58b1183bf0e8ebc03f0f4f3aeaba8cbfc3ac6e2cb6678c6a7",
+   "source": "fiscal_me_tax_rates"
+  },
+  {
+   "bytes": 14160,
+   "file": "mrs_36-5126-A.html",
+   "sha256": "36cc44e4202ee60d470b71fc5896f6f7b7317233f358fdb3bb5d054563ce49b9",
+   "source": "fiscal_me_tax_rates"
+  },
+  {
+   "bytes": 27062,
+   "file": "mrs_36-1811.html",
+   "sha256": "124707f048fdbb2f8d549b03383dafdcbbeafe1f998ff14210819cee6b9d9adf",
+   "source": "fiscal_me_tax_rates"
+  },
+  {
+   "bytes": 13763,
+   "file": "mrs_36-4641-A.html",
+   "sha256": "ec82d8bc178c2c0c23efab03d7e37f9b8c475025c12f27fcfd4fba86145dcf17",
+   "source": "fiscal_me_tax_rates"
+  },
+  {
+   "bytes": 45477,
+   "file": "mrs_36-4641-B.html",
+   "sha256": "f6038180a61f02499cfa3f9182cd1c08f6c873ae87b736a11054ce7d45df356b",
+   "source": "fiscal_me_tax_rates"
+  },
+  {
+   "bytes": 17917916,
+   "file": "acsdt5y2024-b19013.dat",
+   "sha256": "b25a176b0e6c339b6f3a2a0d3d8446bf06f5f080b4395993ec9a8313efb1c229",
+   "source": "fiscal_acs5_values"
+  },
+  {
+   "bytes": 45827971,
+   "file": "acsdt5y2024-b11001.dat",
+   "sha256": "77200c3d9c0d99773bc7f78208bc96f25170e5d4d175a5de320620b478ceaff5",
+   "source": "fiscal_acs5_values"
   }
  ],
+ "income_basis": {
+  "counties": {
+   "23001": {
+    "married_couple_share": 0.4592,
+    "median_household_income": 67873.0
+   },
+   "23003": {
+    "married_couple_share": 0.4773,
+    "median_household_income": 56700.0
+   },
+   "23005": {
+    "married_couple_share": 0.4812,
+    "median_household_income": 95677.0
+   },
+   "23007": {
+    "married_couple_share": 0.4689,
+    "median_household_income": 58675.0
+   },
+   "23009": {
+    "married_couple_share": 0.4773,
+    "median_household_income": 72744.0
+   },
+   "23011": {
+    "married_couple_share": 0.4434,
+    "median_household_income": 69077.0
+   },
+   "23013": {
+    "married_couple_share": 0.48,
+    "median_household_income": 74096.0
+   },
+   "23015": {
+    "married_couple_share": 0.4976,
+    "median_household_income": 76875.0
+   },
+   "23017": {
+    "married_couple_share": 0.4814,
+    "median_household_income": 60173.0
+   },
+   "23019": {
+    "married_couple_share": 0.4658,
+    "median_household_income": 66356.0
+   },
+   "23021": {
+    "married_couple_share": 0.4774,
+    "median_household_income": 61345.0
+   },
+   "23023": {
+    "married_couple_share": 0.5195,
+    "median_household_income": 87806.0
+   },
+   "23025": {
+    "married_couple_share": 0.4704,
+    "median_household_income": 58179.0
+   },
+   "23027": {
+    "married_couple_share": 0.4952,
+    "median_household_income": 72782.0
+   },
+   "23029": {
+    "married_couple_share": 0.4524,
+    "median_household_income": 56024.0
+   },
+   "23031": {
+    "married_couple_share": 0.5188,
+    "median_household_income": 88333.0
+   }
+  },
+  "source": "ACS 2020-2024 5-year, tables B19013 and B11001 (fiscal_acs5_values)"
+ },
  "rates": {
   "local_sales_tax": {},
   "local_transfer_tax_split": null,
   "not_read": {
-   "_all": "Maine's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard."
+   "local_sales_tax": "Whether any local sales tax applies in Maine is not read from a page that says so, so no local sales tax on materials is counted.",
+   "realty_transfer_tax_local": "The county keeps 10 percent of Maine's real estate transfer tax (about 0.044 percent of the price); that county share is not counted, because the run has no county line for transfer tax."
   },
-  "rates": {}
+  "rates": {
+   "personal_income_tax": {
+    "brackets": {
+     "joint": [
+      [
+       42100,
+       0.058
+      ],
+      [
+       100000,
+       0.0675
+      ],
+      [
+       null,
+       0.0715
+      ]
+     ],
+     "single": [
+      [
+       21050,
+       0.058
+      ],
+      [
+       50000,
+       0.0675
+      ],
+      [
+       null,
+       0.0715
+      ]
+     ]
+    },
+    "citation": "36 MRSA 5111, subsections 1-F and 3-F (rates and brackets), 5124-C, subsection 1-C (2026 standard deduction) and 5126-A (personal exemption); yearly price adjustments under 36 MRSA 5403 not read",
+    "exemption": {
+     "joint": 8300,
+     "single": 4150
+    },
+    "income_basis": "ACS 2020-2024 5-year B19013 (median household income) and B11001 (married-couple share of households), county",
+    "label": "estimated",
+    "screen_note": "Uses the bracket and exemption amounts as written in the statute, without the yearly raise with prices, so the rate leans high; the 2026 standard deduction is used for every year.",
+    "source": "fiscal_me_tax_rates (Maine Revised Statutes, Title 36, sections 5111, 5124-C and 5126-A)",
+    "standard_deduction": {
+     "joint": 31400,
+     "single": 15700
+    },
+    "value": null,
+    "why_estimated": "The rates, the brackets as written in the statute for tax years from 2017, the 2026 standard deduction and the personal exemption are statutory; the household the rate is worked out for (the county median household income, married couples filing jointly and other households singly, no dependents, standard deduction) is an assumption, applied to construction wages. The statute raises the bracket amounts and the exemption each year with prices, and those raised amounts are published only by Maine Revenue Services, whose site refuses the guard, so the bracket and exemption amounts are the unraised ones and the rate leans high."
+   },
+   "realty_transfer_tax_state": {
+    "citation": "36 MRSA 4641-A, subsection 1 (rate, half on each party) and 4641-B, subsection 3 (90 percent to the state, 10 percent kept for the county)",
+    "label": "estimated",
+    "note": "The tax is $2.20 per $500 of value, 0.44 percent of the price, half from the seller and half from the buyer; the state's 90 percent share, about 0.396 percent of the price, is the figure used (the state keeps 90.8 percent in fiscal years 2025-26 and 2026-27). The extra rate on value above $1,000,000 is not counted.",
+    "source": "fiscal_me_tax_rates (Maine Revised Statutes, Title 36, sections 4641-A and 4641-B)",
+    "value": 0.00396
+   },
+   "sales_use_tax_state": {
+    "citation": "36 MRSA 1811, subsection 1, paragraph D (use tax at the same rate, 36 MRSA 1861)",
+    "label": "measured",
+    "note": "Applied to building materials as for the other states; Maine guidance on how contractors are taxed on materials was not read.",
+    "source": "fiscal_me_tax_rates (Maine Revised Statutes, Title 36, section 1811)",
+    "value": 0.055
+   }
+  }
  },
  "rates_not_available": null,
  "reproduce": {
@@ -2539,6 +2719,8 @@
   "fiscal_acs5_values": {
    "access_date": "2026-11-08",
    "files": {
+    "acsdt5y2024-b11001.dat": "2026-11-11",
+    "acsdt5y2024-b19013.dat": "2026-11-11",
     "acsdt5y2024-b25077.dat": "2026-11-11",
     "acsdt5y2024-b25103.dat": "2026-11-11",
     "acsdt5y2024-b25107.dat": "2026-11-11"
@@ -2607,6 +2789,23 @@
    "terms_url": "https://www.census.gov/about/policies/open-gov/open-data.html",
    "url": "https://www2.census.gov/programs-surveys/gov-finances/tables/2022/",
    "version": "2022 Census of Governments: Finance, individual unit file as posted 2026-08-04 (data file dated 2026-07-15)"
+  },
+  "fiscal_me_tax_rates": {
+   "access_date": "2026-12-10",
+   "files": {
+    "mrs_36-1811.html": "2026-12-10",
+    "mrs_36-4641-A.html": "2026-12-10",
+    "mrs_36-4641-B.html": "2026-12-10",
+    "mrs_36-5111.html": "2026-12-10",
+    "mrs_36-5124-C.html": "2026-12-10",
+    "mrs_36-5126-A.html": "2026-12-10"
+   },
+   "license": "Official statute text, a public record; statutory tax rates are facts of law (36 MRSA 1811, 4641-A, 4641-B, 5111, 5124-C, 5126-A), stated with citation",
+   "name": "Maine Revised Statutes, Title 36 (sales and use tax, real estate transfer tax, individual income tax) for the fiscal calculation",
+   "publisher": "State of Maine, Maine Legislature",
+   "terms_url": "https://legislature.maine.gov/",
+   "url": "https://legislature.maine.gov/statutes/36/title36sec1811.html",
+   "version": "Pages as read 2026-12-10"
   },
   "fiscal_school_finance_2023": {
    "access_date": "2026-11-08",

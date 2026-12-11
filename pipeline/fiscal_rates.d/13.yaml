@@ -1,0 +1,61 @@
+fips: "13"
+usps: ga
+status: partial
+status_reason: Sales and income tax rates read from the Department of Revenue; the real estate transfer tax rate is published but how it is shared among the state, counties and cities is not read, so it is left out.
+evidence: validation/fiscal/ga_rates_terms_evidence.json
+source:
+  id: fiscal_ga_tax_rates
+  name: Georgia Department of Revenue tax pages (state sales and use tax, individual income tax, real estate transfer tax) for the fiscal calculation
+  publisher: State of Georgia, Department of Revenue
+  fiscal_only: true
+  url: https://dor.georgia.gov/tax-rates
+  files: "Georgia Department of Revenue pages, as listed in pipeline/fiscal_rates.d/13.yaml pages"
+  license: Public government record; statutory tax rates are facts of law (O.C.G.A. 48-8-30, 48-7-20, 48-6-1), stated with citation
+  license_status: conditional-documented
+  conditions: >-
+    The Department of Revenue site has no terms of use page; its footer links only the Georgia.gov Privacy and
+    Security statement (read through the guard), which covers what the site collects about visitors and sets no
+    restriction on reading, automated access or reuse. Only statutory rates are used, each cited
+    (validation/fiscal/ga_rates_terms_evidence.json).
+  terms_url: https://georgia.gov/privacy-and-security
+  version: "Pages as read 2026-12-10"
+  access_date: 2026-12-10
+  access_method: http_download
+  cleaning: >-
+    Rates read from the pages and checked in code against the stated text (pipeline/fiscal_rates.d/13.yaml).
+  limitations: >-
+    County and city sales tax rates are not read. The real estate transfer tax rate is read, but its distribution
+    among the state, counties and cities (O.C.G.A. 48-6-4) is not, so it is not counted.
+access:
+  - host: dor.georgia.gov
+    used_by: pipeline/fiscal_fetch.py (D-460 follow-up; Georgia Department of Revenue tax rate pages for the fiscal calculation)
+    terms_basis: "No terms-of-use page; the Department of Revenue footer links only the Georgia.gov Privacy and Security statement (georgia.gov/privacy-and-security, read 2026-12-10 through the guard, validation/fiscal/ga_rates_terms_evidence.json), which 'applies to Georgia.gov websites that link to it in the footer' and covers only what is collected from visitors; no clause restricts reading, automated access or reuse; only statutory tax rates (facts of law) are used, each cited to its page and statute; robots.txt checked by the guard"
+pages:
+  - {url: "https://dor.georgia.gov/taxes/important-tax-updates", file: "important-tax-updates.html"}
+  - {url: "https://dor.georgia.gov/tax-rates", file: "tax-rates.html"}
+  - {url: "https://dor.georgia.gov/real-estate-transfer-tax", file: "real-estate-transfer-tax.html"}
+rates_entry:
+  name: Georgia
+  rates:
+    personal_income_tax:
+      value: 0.0499
+      label: measured
+      source: fiscal_ga_tax_rates (Georgia Department of Revenue, Important Tax Updates page, 2026 Income Tax Changes)
+      page: important-tax-updates.html
+      must_contain:
+        - "2026 Income Tax Changes The Georgia income tax rate has been reduced to a flat rate of 4.99%."
+        - "The Georgia standard deduction has been increased to $15,000 for single taxpayers, heads of households, and married taxpayers filing separately, or $30,000 for married taxpayers filing jointly"
+      citation: O.C.G.A. 48-7-20 (rate), as published by the Department of Revenue for tax year 2026
+      screen_note: Uses the 2026 flat rate of 4.99 percent on all wages; the standard deduction is not taken off and any lower rate set for later years is not counted, so the figure leans high.
+    sales_use_tax_state:
+      value: 0.04
+      label: measured
+      source: fiscal_ga_tax_rates (Georgia Department of Revenue, Tax Rates page)
+      page: tax-rates.html
+      must_contain: "state sales tax at the statewide rate of 4%"
+      citation: O.C.G.A. 48-8-30
+      note: Applied to building materials as for the other states; Georgia guidance on how contractors are taxed on materials was not read. County and city sales taxes are not added.
+  levies_none: {}
+  not_read:
+    local_sales_tax: County and city sales tax rates are published in the Department of Revenue's quarterly rate charts but are not read in this pass, so local sales tax on materials is not counted.
+    realty_transfer_tax_state: Georgia's real estate transfer tax is $1 for the first $1,000 of the price and 10 cents for each $100 more, but its proceeds are shared among the state, counties and cities in a way not read in this pass, so transfer tax on resales is not counted.

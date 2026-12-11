@@ -7584,15 +7584,354 @@
    "file": "EC2223BASIC.zip",
    "sha256": "a6e36d8584616ac18009ecf6b6473b5df3bd3b3c6ef24fc2b6037f7e6f9e9e4e",
    "source": "census_econ_census_construction"
+  },
+  {
+   "bytes": 42394,
+   "file": "wvc-11-21-4j.html",
+   "sha256": "607365a165904e7d28fea964d3499222561da88473bcf5d5967f6f1aac31475f",
+   "source": "fiscal_wv_tax_rates"
+  },
+  {
+   "bytes": 43092,
+   "file": "wvc-11-21-16.html",
+   "sha256": "60595d7a399cfdda504a666d5b648428fc0e7a1045fb9cad0160a89e3c9141d8",
+   "source": "fiscal_wv_tax_rates"
+  },
+  {
+   "bytes": 51284,
+   "file": "wvc-11-15-3.html",
+   "sha256": "57232d30a782910fba6d91eadd6da619ba7dc3b79891b29db1f52941337e7f13",
+   "source": "fiscal_wv_tax_rates"
+  },
+  {
+   "bytes": 56263,
+   "file": "wvc-11-22-2.html",
+   "sha256": "3712dab35bc5c169e78195adc27357b9608249f57120834cc0010008944c585f",
+   "source": "fiscal_wv_tax_rates"
+  },
+  {
+   "bytes": 17917916,
+   "file": "acsdt5y2024-b19013.dat",
+   "sha256": "b25a176b0e6c339b6f3a2a0d3d8446bf06f5f080b4395993ec9a8313efb1c229",
+   "source": "fiscal_acs5_values"
+  },
+  {
+   "bytes": 45827971,
+   "file": "acsdt5y2024-b11001.dat",
+   "sha256": "77200c3d9c0d99773bc7f78208bc96f25170e5d4d175a5de320620b478ceaff5",
+   "source": "fiscal_acs5_values"
   }
  ],
+ "income_basis": {
+  "counties": {
+   "54001": {
+    "married_couple_share": 0.4685,
+    "median_household_income": 51394.0
+   },
+   "54003": {
+    "married_couple_share": 0.4637,
+    "median_household_income": 80815.0
+   },
+   "54005": {
+    "married_couple_share": 0.5044,
+    "median_household_income": 57093.0
+   },
+   "54007": {
+    "married_couple_share": 0.5326,
+    "median_household_income": 50331.0
+   },
+   "54009": {
+    "married_couple_share": 0.4134,
+    "median_household_income": 54316.0
+   },
+   "54011": {
+    "married_couple_share": 0.4089,
+    "median_household_income": 55832.0
+   },
+   "54013": {
+    "married_couple_share": 0.5117,
+    "median_household_income": 43980.0
+   },
+   "54015": {
+    "married_couple_share": 0.4956,
+    "median_household_income": 42318.0
+   },
+   "54017": {
+    "married_couple_share": 0.5987,
+    "median_household_income": 57401.0
+   },
+   "54019": {
+    "married_couple_share": 0.5043,
+    "median_household_income": 53194.0
+   },
+   "54021": {
+    "married_couple_share": 0.4343,
+    "median_household_income": 47981.0
+   },
+   "54023": {
+    "married_couple_share": 0.5497,
+    "median_household_income": 62361.0
+   },
+   "54025": {
+    "married_couple_share": 0.4343,
+    "median_household_income": 48218.0
+   },
+   "54027": {
+    "married_couple_share": 0.5034,
+    "median_household_income": 63116.0
+   },
+   "54029": {
+    "married_couple_share": 0.4364,
+    "median_household_income": 61466.0
+   },
+   "54031": {
+    "married_couple_share": 0.3996,
+    "median_household_income": 49272.0
+   },
+   "54033": {
+    "married_couple_share": 0.444,
+    "median_household_income": 60377.0
+   },
+   "54035": {
+    "married_couple_share": 0.5051,
+    "median_household_income": 58845.0
+   },
+   "54037": {
+    "married_couple_share": 0.5236,
+    "median_household_income": 98806.0
+   },
+   "54039": {
+    "married_couple_share": 0.4223,
+    "median_household_income": 60943.0
+   },
+   "54041": {
+    "married_couple_share": 0.5044,
+    "median_household_income": 56477.0
+   },
+   "54043": {
+    "married_couple_share": 0.502,
+    "median_household_income": 46205.0
+   },
+   "54045": {
+    "married_couple_share": 0.4987,
+    "median_household_income": 49723.0
+   },
+   "54047": {
+    "married_couple_share": 0.4203,
+    "median_household_income": 31559.0
+   },
+   "54049": {
+    "married_couple_share": 0.4808,
+    "median_household_income": 67370.0
+   },
+   "54051": {
+    "married_couple_share": 0.5109,
+    "median_household_income": 59169.0
+   },
+   "54053": {
+    "married_couple_share": 0.5519,
+    "median_household_income": 49761.0
+   },
+   "54055": {
+    "married_couple_share": 0.4446,
+    "median_household_income": 53210.0
+   },
+   "54057": {
+    "married_couple_share": 0.53,
+    "median_household_income": 69375.0
+   },
+   "54059": {
+    "married_couple_share": 0.4858,
+    "median_household_income": 38119.0
+   },
+   "54061": {
+    "married_couple_share": 0.3929,
+    "median_household_income": 65346.0
+   },
+   "54063": {
+    "married_couple_share": 0.5339,
+    "median_household_income": 56750.0
+   },
+   "54065": {
+    "married_couple_share": 0.5253,
+    "median_household_income": 72179.0
+   },
+   "54067": {
+    "married_couple_share": 0.5125,
+    "median_household_income": 54639.0
+   },
+   "54069": {
+    "married_couple_share": 0.4111,
+    "median_household_income": 57094.0
+   },
+   "54071": {
+    "married_couple_share": 0.5824,
+    "median_household_income": 64931.0
+   },
+   "54073": {
+    "married_couple_share": 0.5294,
+    "median_household_income": 60932.0
+   },
+   "54075": {
+    "married_couple_share": 0.4561,
+    "median_household_income": 42119.0
+   },
+   "54077": {
+    "married_couple_share": 0.5403,
+    "median_household_income": 61880.0
+   },
+   "54079": {
+    "married_couple_share": 0.5593,
+    "median_household_income": 79527.0
+   },
+   "54081": {
+    "married_couple_share": 0.4645,
+    "median_household_income": 52150.0
+   },
+   "54083": {
+    "married_couple_share": 0.4828,
+    "median_household_income": 52757.0
+   },
+   "54085": {
+    "married_couple_share": 0.5258,
+    "median_household_income": 50582.0
+   },
+   "54087": {
+    "married_couple_share": 0.4518,
+    "median_household_income": 45778.0
+   },
+   "54089": {
+    "married_couple_share": 0.3835,
+    "median_household_income": 40699.0
+   },
+   "54091": {
+    "married_couple_share": 0.4786,
+    "median_household_income": 57795.0
+   },
+   "54093": {
+    "married_couple_share": 0.5077,
+    "median_household_income": 53358.0
+   },
+   "54095": {
+    "married_couple_share": 0.4976,
+    "median_household_income": 63693.0
+   },
+   "54097": {
+    "married_couple_share": 0.4814,
+    "median_household_income": 54338.0
+   },
+   "54099": {
+    "married_couple_share": 0.5177,
+    "median_household_income": 58878.0
+   },
+   "54101": {
+    "married_couple_share": 0.5043,
+    "median_household_income": 43839.0
+   },
+   "54103": {
+    "married_couple_share": 0.4775,
+    "median_household_income": 56836.0
+   },
+   "54105": {
+    "married_couple_share": 0.5561,
+    "median_household_income": 49867.0
+   },
+   "54107": {
+    "married_couple_share": 0.4572,
+    "median_household_income": 57810.0
+   },
+   "54109": {
+    "married_couple_share": 0.5395,
+    "median_household_income": 48440.0
+   }
+  },
+  "source": "ACS 2020-2024 5-year, tables B19013 and B11001 (fiscal_acs5_values)"
+ },
  "rates": {
+  "levies_none": {
+   "realty_transfer_tax_state": {
+    "citation": "W. Va. Code 11-22-2(a)",
+    "source": "fiscal_wv_tax_rates (West Virginia Code 11-22-2, excise tax on the privilege of transferring real property)",
+    "why": "West Virginia's excise tax on transferring real estate ($1.10 for each $500 of value) has been a county tax kept by the county since July 1, 2025, so no state transfer tax is counted."
+   }
+  },
   "local_sales_tax": {},
   "local_transfer_tax_split": null,
   "not_read": {
-   "_all": "West Virginia's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard."
+   "local_sales_tax": "Municipal sales tax rates are not read in this pass, so local sales tax on materials is not counted.",
+   "realty_transfer_tax_local": "West Virginia's county transfer taxes (at least $1.65 for each $500 of value, more where a county has raised its share) go to the county, and the calculation counts local transfer tax only for municipalities and school districts, so county transfer tax on resales is not counted."
   },
-  "rates": {}
+  "rates": {
+   "personal_income_tax": {
+    "brackets": {
+     "joint": [
+      [
+       10000,
+       0.0211
+      ],
+      [
+       25000,
+       0.0281
+      ],
+      [
+       40000,
+       0.0316
+      ],
+      [
+       60000,
+       0.0422
+      ],
+      [
+       null,
+       0.0458
+      ]
+     ],
+     "single": [
+      [
+       10000,
+       0.0211
+      ],
+      [
+       25000,
+       0.0281
+      ],
+      [
+       40000,
+       0.0316
+      ],
+      [
+       60000,
+       0.0422
+      ],
+      [
+       null,
+       0.0458
+      ]
+     ]
+    },
+    "citation": "W. Va. Code 11-21-4j(a) (rates and brackets, the same table for single and joint returns); 11-21-16(a) (personal exemption of $2,000 each)",
+    "exemption": {
+     "joint": 4000,
+     "single": 2000
+    },
+    "income_basis": "ACS 2020-2024 5-year B19013 (median household income) and B11001 (married-couple share of households), county",
+    "label": "estimated",
+    "source": "fiscal_wv_tax_rates (West Virginia Code 11-21-4j, rate of tax for taxable years from January 1, 2026; 11-21-16, personal exemptions)",
+    "standard_deduction": {
+     "joint": 0,
+     "single": 0
+    },
+    "value": null,
+    "why_estimated": "The brackets and personal exemptions are statutory; West Virginia has no standard deduction, so none is taken. The household the rate is worked out for (the county median household income, married couples filing jointly and other households singly, no dependents) is an assumption, applied to construction wages. Further rate cuts that the law triggers from revenue in later years are not counted."
+   },
+   "sales_use_tax_state": {
+    "citation": "W. Va. Code 11-15-3(b)",
+    "label": "measured",
+    "note": "Applied to building materials as for the other states; West Virginia guidance on how contractors are taxed on materials was not read. Municipal sales taxes are not added.",
+    "source": "fiscal_wv_tax_rates (West Virginia Code 11-15-3, consumers sales and service tax)",
+    "value": 0.06
+   }
+  }
  },
  "rates_not_available": null,
  "reproduce": {
@@ -7616,6 +7955,8 @@
   "fiscal_acs5_values": {
    "access_date": "2026-11-08",
    "files": {
+    "acsdt5y2024-b11001.dat": "2026-11-11",
+    "acsdt5y2024-b19013.dat": "2026-11-11",
     "acsdt5y2024-b25077.dat": "2026-11-11",
     "acsdt5y2024-b25103.dat": "2026-11-11",
     "acsdt5y2024-b25107.dat": "2026-11-11"
@@ -7696,6 +8037,21 @@
    "terms_url": "https://www.census.gov/about/policies/open-gov/open-data.html",
    "url": "https://www2.census.gov/programs-surveys/school-finances/tables/2023/secondary-education-finance/",
    "version": "FY 2023 (school year 2022-23)"
+  },
+  "fiscal_wv_tax_rates": {
+   "access_date": "2026-12-10",
+   "files": {
+    "wvc-11-15-3.html": "2026-12-10",
+    "wvc-11-21-16.html": "2026-12-10",
+    "wvc-11-21-4j.html": "2026-12-10",
+    "wvc-11-22-2.html": "2026-12-10"
+   },
+   "license": "Public government record; statutory tax rates are facts of law (W. Va. Code chapter 11), stated with citation",
+   "name": "West Virginia Tax Division tax pages and West Virginia Code sections (sales and use tax, personal income tax, real estate transfer excise tax) for the fiscal calculation",
+   "publisher": "State of West Virginia, Department of Revenue, Tax Division; West Virginia Legislature",
+   "terms_url": "https://tax.wv.gov/About/Privacy/Pages/Privacy.aspx",
+   "url": "https://tax.wv.gov/",
+   "version": "Pages as read 2026-12-10"
   }
  },
  "state": {

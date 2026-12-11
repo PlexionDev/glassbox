@@ -1,0 +1,26 @@
+{
+ "what": "RATES_ME reads (pipeline/terms_hunt.py); bodies in outputs/fiscal_terms/raw/<sha256>.bin",
+ "reads": {
+  "fiscal_me_tax_rates": [
+   {
+    "url": "https://www.maine.gov/revenue/",
+    "accessed_utc": "2026-12-10T23:40:30Z",
+    "verdict": "refused by guard",
+    "reason": "https://www.maine.gov/robots.txt: robots unreadable (HTTP 403)"
+   },
+   {
+    "url": "https://legislature.maine.gov/",
+    "accessed_utc": "2026-12-10T23:40:37Z",
+    "verdict": "read",
+    "bytes": 38481,
+    "sha256": "a37b81bc159e4112cb4836144e3ae469cb4c31ffeb24cf89254c8b7eb8d7eb3b"
+   },
+   {
+    "url": "https://legislature.maine.gov/statutes/36/title36sec5111.html",
+    "accessed_utc": "2026-12-10T23:40:42Z",
+    "guard_basis": "access_extra.yaml:bills/watch.py (D-442 bill watch: the Maine Legislature's bill lists and status pages) (No terms, disclaimer, legal or policy link on the home page (legislature.maine.gov, read through the guard 2026-11-29; bills/watch/terms_reviews.json ME); official legislative records, public; n",
+    "verdict": "guard allows (check only; no data read)"
+   }
+  ]
+ }
+}

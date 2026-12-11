@@ -3574,7 +3574,10 @@
   "local_sales_tax": {},
   "local_transfer_tax_split": null,
   "not_read": {
-   "_all": "Alaska's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard."
+   "_all": "Alaska's tax rates are not read, because the Department of Revenue tax site, the Department of Commerce site and the Legislature's statute site all refuse automated access.",
+   "personal_income_tax": "Whether Alaska taxes wages is not read, because the official sites that would say so refuse automated access, so no income tax on construction wages is counted.",
+   "realty_transfer_tax_state": "Whether Alaska taxes real estate transfers is not read, because the official sites that would say so refuse automated access, so no transfer tax on resales is counted.",
+   "sales_use_tax_state": "Whether Alaska levies a state sales tax is not read, because the official sites that would say so refuse automated access, so no sales tax on materials is counted."
   },
   "rates": {}
  },

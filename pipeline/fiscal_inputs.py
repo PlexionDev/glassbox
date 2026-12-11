@@ -476,8 +476,20 @@ def county_sales_table(fips: str, t: dict, sid: str, names: dict[str, str]) -> t
     return out, unmatched
 
 
+RATES_DIR = ROOT / "pipeline/fiscal_rates.d"
+
+
+def rate_spec(fips: str) -> dict | None:
+    """The state's published-rate entry: pipeline/fiscal_rates.d/<fips>.yaml where a state's rates have been read
+    (D-460 follow-up: one file per state, with its pages and registry entries), else pipeline/fiscal_rates.yaml."""
+    frag = RATES_DIR / f"{fips}.yaml"
+    if frag.is_file():
+        return yaml.safe_load(frag.read_text())["rates_entry"]
+    return (yaml.safe_load((ROOT / "pipeline/fiscal_rates.yaml").read_text())["states"] or {}).get(fips)
+
+
 def rates(fips: str, county_names: dict[str, str] | None = None) -> tuple[dict | None, list[dict]]:
-    spec = (yaml.safe_load((ROOT / "pipeline/fiscal_rates.yaml").read_text())["states"] or {}).get(fips)
+    spec = rate_spec(fips)
     if not spec:
         return None, []
     sid = "fiscal_pa_tax_rates" if fips == "42" else f"fiscal_{USPS.get(fips, fips)}_tax_rates"

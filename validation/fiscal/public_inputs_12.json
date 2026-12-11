@@ -9570,15 +9570,61 @@
    "file": "EC2223BASIC.zip",
    "sha256": "a6e36d8584616ac18009ecf6b6473b5df3bd3b3c6ef24fc2b6037f7e6f9e9e4e",
    "source": "census_econ_census_construction"
+  },
+  {
+   "bytes": 90862,
+   "file": "212.05.html",
+   "sha256": "0c8af7da5faa5875b0682ddd6bfd448bb69a8f3a6e21708812d35588b8c8bd3c",
+   "source": "fiscal_fl_tax_rates"
+  },
+  {
+   "bytes": 61055,
+   "file": "201.02.html",
+   "sha256": "b9aaf21eb84584536eb2e5288c5c74d6d5b30895b954bf20c54646dd514c95a1",
+   "source": "fiscal_fl_tax_rates"
+  },
+  {
+   "bytes": 632327,
+   "file": "constitution.html",
+   "sha256": "ebb4897382baaaf220962045c12e8eafeba78946cde50b4d3ce435329623d675",
+   "source": "fiscal_fl_tax_rates"
   }
  ],
  "rates": {
+  "levies_none": {
+   "local_income_tax": {
+    "citation": "Art. VII, s. 5(a), Florida Constitution",
+    "source": "fiscal_fl_tax_rates (Florida Senate, The Florida Constitution, Article VII, Section 5)",
+    "why": "Florida has no local income tax; its constitution bars a tax on the income of residents levied by the state or under its authority."
+   },
+   "personal_income_tax": {
+    "citation": "Art. VII, s. 5(a), Florida Constitution",
+    "source": "fiscal_fl_tax_rates (Florida Senate, The Florida Constitution, Article VII, Section 5)",
+    "why": "Florida levies no income tax on wages; its constitution bars a state tax on the income of residents beyond what may be credited against a federal tax, and no such tax is levied."
+   }
+  },
   "local_sales_tax": {},
   "local_transfer_tax_split": null,
   "not_read": {
-   "_all": "Florida's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard."
+   "local_sales_tax": "County discretionary sales surtax rates are not read in this pass, so local sales tax on materials is not counted.",
+   "realty_transfer_tax_local": "The discretionary surtax on deeds that Miami-Dade County may levy is not read, so no local transfer tax on resales is counted."
   },
-  "rates": {}
+  "rates": {
+   "realty_transfer_tax_state": {
+    "citation": "s. 201.02(1)(a), Florida Statutes (2026)",
+    "label": "measured",
+    "note": "The documentary stamp tax on deeds, 70 cents per $100 of the price, is a state tax; the extra surtax Miami-Dade County may levy on some deeds is not read or added.",
+    "source": "fiscal_fl_tax_rates (Florida Senate, 2026 Florida Statutes, s. 201.02, tax on deeds)",
+    "value": 0.007
+   },
+   "sales_use_tax_state": {
+    "citation": "s. 212.05(1)(a) and (b), Florida Statutes (2026)",
+    "label": "measured",
+    "note": "Applied to building materials as for the other states; Florida guidance on how contractors are taxed on materials was not read. County discretionary sales surtaxes are not added.",
+    "source": "fiscal_fl_tax_rates (Florida Senate, 2026 Florida Statutes, s. 212.05)",
+    "value": 0.06
+   }
+  }
  },
  "rates_not_available": null,
  "reproduce": {
@@ -9670,6 +9716,20 @@
    "terms_url": "https://www.census.gov/about/policies/open-gov/open-data.html",
    "url": "https://www2.census.gov/programs-surveys/gov-finances/tables/2022/",
    "version": "2022 Census of Governments: Finance, individual unit file as posted 2026-08-04 (data file dated 2026-07-15)"
+  },
+  "fiscal_fl_tax_rates": {
+   "access_date": "2026-12-10",
+   "files": {
+    "201.02.html": "2026-12-10",
+    "212.05.html": "2026-12-10",
+    "constitution.html": "2026-12-10"
+   },
+   "license": "Official statute and constitution text, a public record; statutory tax rates are facts of law (s. 212.05, s. 201.02, Fla. Stat.; Art. VII, s. 5, Fla. Const.), stated with citation",
+   "name": "Florida Statutes (sales and use tax, documentary stamp tax) and the Florida Constitution (no income tax on natural persons), as published by the Florida Senate, for the fiscal calculation",
+   "publisher": "State of Florida, Florida Senate",
+   "terms_url": "https://www.flsenate.gov/About/Privacy",
+   "url": "https://www.flsenate.gov/Laws/Statutes",
+   "version": "Pages as read 2026-12-10"
   },
   "fiscal_school_finance_2023": {
    "access_date": "2026-11-08",

@@ -18,6 +18,12 @@ from pipeline import fiscal_states as FS
 ROOT = Path(__file__).resolve().parents[2]
 FISCAL = ROOT / "validation/fiscal"
 PUBLIC = sorted(FISCAL.glob("public_inputs_*.json"))
+FRAGS = ROOT / "pipeline/fiscal_rates.d"
+FRAG_FILES = sorted(FRAGS.glob("*.yaml"))
+SCREEN_KEYS = ("why", "note", "screen_note", "why_estimated")
+# the project's banned copy words (tools/rules/config.yaml R19), matched even inside other words, plus dashes and codes
+_WORDS = yaml.safe_load((ROOT / "tools/rules/config.yaml").read_text())["banned_copy_patterns"]
+BANNED = re.compile("|".join([w.replace("\\b", "") for w in _WORDS] + ["[\u2013\u2014]", r"\b[DER]-\d"]), re.I)
 REQUIRED = ("what", "decision", "state_fips", "state_name", "built_by", "bps_years", "counties", "state", "rates", "adu_cost",
             "files", "sources", "reproduce", "cautions")
 
@@ -60,10 +66,11 @@ def test_bundle_builder_lists_the_same_new_states():
 
 
 def test_every_covered_state_has_a_rates_entry_with_rates_or_reasons():
+    from pipeline.fiscal_inputs import rate_spec
     states = yaml.safe_load((ROOT / "pipeline/fiscal_rates.yaml").read_text())["states"]
-    assert "30" not in states
+    assert "30" not in states and not (FRAGS / "30.yaml").exists()
     for f in FS.COVERED:
-        e = states.get(f)
+        e = rate_spec(f)
         assert e, f"{f}: no entry in pipeline/fiscal_rates.yaml"
         assert e["name"] == FS.NAMES[f]
         assert e.get("rates") or e.get("not_read") or e.get("levies_none"), f"{f}: neither a rate nor a reason"
@@ -109,3 +116,47 @@ def test_public_inputs_hold_no_model_run_field():
         assert "run" not in d and "run_scenarios" not in d
         for c in d["counties"].values():
             assert not {"market_value_new_home", "property_tax_rate", "fee_per_home", "current_law_homes_five_year"} & set(c)
+
+
+def _screen_texts(entry: dict):
+    for r in (entry.get("rates") or {}).values():
+        yield from (r[k] for k in SCREEN_KEYS if isinstance(r.get(k), str))
+    for r in (entry.get("levies_none") or {}).values():
+        yield r["why"]
+    yield from (v for v in (entry.get("not_read") or {}).values() if isinstance(v, str))
+
+
+@pytest.mark.parametrize("path", FRAG_FILES, ids=[p.stem for p in FRAG_FILES])
+def test_rate_fragment_is_registered_evidenced_and_plain(path):
+    """D-460 follow-up: each state read through the guard has its terms evidence, its sources.yaml entry, an
+    access_extra.yaml entry for every host it fetches, every rate tied to page text, and plain screen text; a refused
+    or unclear state has no registry entry and a reason for every line."""
+    d = yaml.safe_load(path.read_text())
+    f = d["fips"]
+    assert path.stem == f and f in FS.NEW and d["usps"] == FS.USPS[f]
+    assert d["status"] in ("complete", "partial", "refused", "unclear_terms") and d["status_reason"]
+    assert (ROOT / d["evidence"]).is_file() and d["evidence"] == f"validation/fiscal/{d['usps']}_rates_terms_evidence.json"
+    e = d["rates_entry"]
+    assert e["name"] == FS.NAMES[f]
+    for t in _screen_texts(e):
+        assert not BANNED.search(t), f"{f}: screen text {t[:60]!r}"
+    sid = f"fiscal_{d['usps']}_tax_rates"
+    reg = {s["id"]: s for s in yaml.safe_load((ROOT / "pipeline/sources.yaml").read_text())["sources"]}
+    if d["status"] in ("refused", "unclear_terms"):
+        assert not e.get("rates") and e["not_read"].get("_all")
+        assert "source" not in d and sid not in reg
+        return
+    assert d["source"]["id"] == sid and reg[sid]["license_status"] in ("ok", "conditional-documented")
+    hosts = {h["host"] for h in yaml.safe_load((ROOT / "pipeline/access_extra.yaml").read_text())["hosts"]}
+    from urllib.parse import urlparse
+    files = set()
+    for pg in d["pages"]:
+        assert urlparse(pg["url"]).scheme == "https"
+        assert urlparse(pg["url"]).hostname in hosts or any(urlparse(pg["url"]).hostname in s.get("url", "") for s in reg.values())
+        files.add(pg["file"])
+    for k, r in (e.get("rates") or {}).items():
+        assert r["page"] in files and r["must_contain"], f"{f} {k}"
+        assert r["label"] in ("measured", "estimated", "assumed")
+        assert r.get("value") is not None or "brackets" in r
+    for k, r in (e.get("levies_none") or {}).items():
+        assert r["page"] in files and r["must_contain"], f"{f} {k}"

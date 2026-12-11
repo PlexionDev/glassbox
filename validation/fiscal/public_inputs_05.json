@@ -10302,15 +10302,434 @@
    "file": "EC2223BASIC.zip",
    "sha256": "a6e36d8584616ac18009ecf6b6473b5df3bd3b3c6ef24fc2b6037f7e6f9e9e4e",
    "source": "census_econ_census_construction"
+  },
+  {
+   "bytes": 183620,
+   "file": "2025_TaxBrackets.pdf",
+   "sha256": "a54fb139ba2b997b5545217474a0558c94e943f62f5d089c81299a81e30c9f02",
+   "source": "fiscal_ar_tax_rates"
+  },
+  {
+   "bytes": 3684963,
+   "file": "2025_AR1000F_and_AR1000NR_Instructions.pdf",
+   "sha256": "9f24e23cfcfcc35633b288253f6d7e89ec7384f836010619798c105fddbf4857",
+   "source": "fiscal_ar_tax_rates"
+  },
+  {
+   "bytes": 156843,
+   "file": "state-sales-use-tax-rates.html",
+   "sha256": "55efb8702be010582fe533c58f2422b4b009a6f9069783ba17e578010d83337f",
+   "source": "fiscal_ar_tax_rates"
+  },
+  {
+   "bytes": 160478,
+   "file": "real-property-transfer.html",
+   "sha256": "955581bb3d5548e41318ac8a71886a2da1db39ae1217c0aee7d1a81d660c7b60",
+   "source": "fiscal_ar_tax_rates"
+  },
+  {
+   "bytes": 17917916,
+   "file": "acsdt5y2024-b19013.dat",
+   "sha256": "b25a176b0e6c339b6f3a2a0d3d8446bf06f5f080b4395993ec9a8313efb1c229",
+   "source": "fiscal_acs5_values"
+  },
+  {
+   "bytes": 45827971,
+   "file": "acsdt5y2024-b11001.dat",
+   "sha256": "77200c3d9c0d99773bc7f78208bc96f25170e5d4d175a5de320620b478ceaff5",
+   "source": "fiscal_acs5_values"
   }
  ],
+ "income_basis": {
+  "counties": {
+   "05001": {
+    "married_couple_share": 0.4559,
+    "median_household_income": 53164.0
+   },
+   "05003": {
+    "married_couple_share": 0.4625,
+    "median_household_income": 44266.0
+   },
+   "05005": {
+    "married_couple_share": 0.4723,
+    "median_household_income": 48452.0
+   },
+   "05007": {
+    "married_couple_share": 0.5882,
+    "median_household_income": 93506.0
+   },
+   "05009": {
+    "married_couple_share": 0.5379,
+    "median_household_income": 55143.0
+   },
+   "05011": {
+    "married_couple_share": 0.3803,
+    "median_household_income": 41476.0
+   },
+   "05013": {
+    "married_couple_share": 0.5095,
+    "median_household_income": 66809.0
+   },
+   "05015": {
+    "married_couple_share": 0.5046,
+    "median_household_income": 54230.0
+   },
+   "05017": {
+    "married_couple_share": 0.3458,
+    "median_household_income": 39045.0
+   },
+   "05019": {
+    "married_couple_share": 0.4334,
+    "median_household_income": 52034.0
+   },
+   "05021": {
+    "married_couple_share": 0.4669,
+    "median_household_income": 51481.0
+   },
+   "05023": {
+    "married_couple_share": 0.5105,
+    "median_household_income": 55798.0
+   },
+   "05025": {
+    "married_couple_share": 0.5281,
+    "median_household_income": 54794.0
+   },
+   "05027": {
+    "married_couple_share": 0.4264,
+    "median_household_income": 55334.0
+   },
+   "05029": {
+    "married_couple_share": 0.4803,
+    "median_household_income": 54187.0
+   },
+   "05031": {
+    "married_couple_share": 0.4571,
+    "median_household_income": 59548.0
+   },
+   "05033": {
+    "married_couple_share": 0.5441,
+    "median_household_income": 64132.0
+   },
+   "05035": {
+    "married_couple_share": 0.3447,
+    "median_household_income": 55358.0
+   },
+   "05037": {
+    "married_couple_share": 0.4512,
+    "median_household_income": 50863.0
+   },
+   "05039": {
+    "married_couple_share": 0.4394,
+    "median_household_income": 42500.0
+   },
+   "05041": {
+    "married_couple_share": 0.364,
+    "median_household_income": 37662.0
+   },
+   "05043": {
+    "married_couple_share": 0.3798,
+    "median_household_income": 42824.0
+   },
+   "05045": {
+    "married_couple_share": 0.5034,
+    "median_household_income": 67289.0
+   },
+   "05047": {
+    "married_couple_share": 0.5026,
+    "median_household_income": 55886.0
+   },
+   "05049": {
+    "married_couple_share": 0.4776,
+    "median_household_income": 42241.0
+   },
+   "05051": {
+    "married_couple_share": 0.4359,
+    "median_household_income": 57181.0
+   },
+   "05053": {
+    "married_couple_share": 0.5163,
+    "median_household_income": 71549.0
+   },
+   "05055": {
+    "married_couple_share": 0.4858,
+    "median_household_income": 57839.0
+   },
+   "05057": {
+    "married_couple_share": 0.453,
+    "median_household_income": 46787.0
+   },
+   "05059": {
+    "married_couple_share": 0.5339,
+    "median_household_income": 55405.0
+   },
+   "05061": {
+    "married_couple_share": 0.4308,
+    "median_household_income": 45603.0
+   },
+   "05063": {
+    "married_couple_share": 0.5344,
+    "median_household_income": 56609.0
+   },
+   "05065": {
+    "married_couple_share": 0.4578,
+    "median_household_income": 49405.0
+   },
+   "05067": {
+    "married_couple_share": 0.4238,
+    "median_household_income": 44218.0
+   },
+   "05069": {
+    "married_couple_share": 0.362,
+    "median_household_income": 51096.0
+   },
+   "05071": {
+    "married_couple_share": 0.4927,
+    "median_household_income": 45995.0
+   },
+   "05073": {
+    "married_couple_share": 0.4424,
+    "median_household_income": 41278.0
+   },
+   "05075": {
+    "married_couple_share": 0.4927,
+    "median_household_income": 44882.0
+   },
+   "05077": {
+    "married_couple_share": 0.303,
+    "median_household_income": 34375.0
+   },
+   "05079": {
+    "married_couple_share": 0.4827,
+    "median_household_income": 51778.0
+   },
+   "05081": {
+    "married_couple_share": 0.4438,
+    "median_household_income": 53344.0
+   },
+   "05083": {
+    "married_couple_share": 0.5314,
+    "median_household_income": 58555.0
+   },
+   "05085": {
+    "married_couple_share": 0.5311,
+    "median_household_income": 72828.0
+   },
+   "05087": {
+    "married_couple_share": 0.5972,
+    "median_household_income": 56798.0
+   },
+   "05089": {
+    "married_couple_share": 0.5485,
+    "median_household_income": 48619.0
+   },
+   "05091": {
+    "married_couple_share": 0.3775,
+    "median_household_income": 48836.0
+   },
+   "05093": {
+    "married_couple_share": 0.3931,
+    "median_household_income": 52548.0
+   },
+   "05095": {
+    "married_couple_share": 0.3556,
+    "median_household_income": 43214.0
+   },
+   "05097": {
+    "married_couple_share": 0.5384,
+    "median_household_income": 48906.0
+   },
+   "05099": {
+    "married_couple_share": 0.386,
+    "median_household_income": 53886.0
+   },
+   "05101": {
+    "married_couple_share": 0.6055,
+    "median_household_income": 48986.0
+   },
+   "05103": {
+    "married_couple_share": 0.4031,
+    "median_household_income": 49268.0
+   },
+   "05105": {
+    "married_couple_share": 0.5278,
+    "median_household_income": 55764.0
+   },
+   "05107": {
+    "married_couple_share": 0.2929,
+    "median_household_income": 40134.0
+   },
+   "05109": {
+    "married_couple_share": 0.522,
+    "median_household_income": 49269.0
+   },
+   "05111": {
+    "married_couple_share": 0.4323,
+    "median_household_income": 46707.0
+   },
+   "05113": {
+    "married_couple_share": 0.5284,
+    "median_household_income": 49191.0
+   },
+   "05115": {
+    "married_couple_share": 0.5002,
+    "median_household_income": 57344.0
+   },
+   "05117": {
+    "married_couple_share": 0.4969,
+    "median_household_income": 51646.0
+   },
+   "05119": {
+    "married_couple_share": 0.3821,
+    "median_household_income": 62873.0
+   },
+   "05121": {
+    "married_couple_share": 0.5011,
+    "median_household_income": 50911.0
+   },
+   "05123": {
+    "married_couple_share": 0.3416,
+    "median_household_income": 42574.0
+   },
+   "05125": {
+    "married_couple_share": 0.5641,
+    "median_household_income": 79046.0
+   },
+   "05127": {
+    "married_couple_share": 0.4951,
+    "median_household_income": 43270.0
+   },
+   "05129": {
+    "married_couple_share": 0.5346,
+    "median_household_income": 44426.0
+   },
+   "05131": {
+    "married_couple_share": 0.468,
+    "median_household_income": 57790.0
+   },
+   "05133": {
+    "married_couple_share": 0.4612,
+    "median_household_income": 53527.0
+   },
+   "05135": {
+    "married_couple_share": 0.5146,
+    "median_household_income": 44637.0
+   },
+   "05137": {
+    "married_couple_share": 0.4128,
+    "median_household_income": 40943.0
+   },
+   "05139": {
+    "married_couple_share": 0.4142,
+    "median_household_income": 55259.0
+   },
+   "05141": {
+    "married_couple_share": 0.4825,
+    "median_household_income": 50354.0
+   },
+   "05143": {
+    "married_couple_share": 0.4606,
+    "median_household_income": 70639.0
+   },
+   "05145": {
+    "married_couple_share": 0.5068,
+    "median_household_income": 55249.0
+   },
+   "05147": {
+    "married_couple_share": 0.403,
+    "median_household_income": 48158.0
+   },
+   "05149": {
+    "married_couple_share": 0.4901,
+    "median_household_income": 55934.0
+   }
+  },
+  "source": "ACS 2020-2024 5-year, tables B19013 and B11001 (fiscal_acs5_values)"
+ },
  "rates": {
   "local_sales_tax": {},
   "local_transfer_tax_split": null,
   "not_read": {
-   "_all": "Arkansas' tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard."
+   "local_sales_tax": "County and city sales tax rates are not read in this pass, so local sales tax on materials is not counted."
   },
-  "rates": {}
+  "rates": {
+   "personal_income_tax": {
+    "brackets": {
+     "joint": [
+      [
+       5600,
+       0.0
+      ],
+      [
+       11200,
+       0.02
+      ],
+      [
+       16000,
+       0.03
+      ],
+      [
+       26400,
+       0.034
+      ],
+      [
+       null,
+       0.039
+      ]
+     ],
+     "single": [
+      [
+       5600,
+       0.0
+      ],
+      [
+       11200,
+       0.02
+      ],
+      [
+       16000,
+       0.03
+      ],
+      [
+       26400,
+       0.034
+      ],
+      [
+       null,
+       0.039
+      ]
+     ]
+    },
+    "citation": "Ark. Code Ann. 26-51-201 (rates and indexed brackets), as published by the Department of Finance and Administration for tax year 2025; standard deduction and personal tax credits as stated in the 2025 AR1000F and AR1000NR Instructions",
+    "exemption": {
+     "joint": 0,
+     "single": 0
+    },
+    "income_basis": "ACS 2020-2024 5-year B19013 (median household income) and B11001 (married-couple share of households), county",
+    "label": "estimated",
+    "screen_note": "Uses the latest brackets the Department of Finance and Administration publishes (2025); any later indexing or rate change is not counted.",
+    "source": "fiscal_ar_tax_rates (Arkansas Department of Finance and Administration, 2025 Indexed Tax Brackets; 2025 AR1000F and AR1000NR Instructions, standard deduction and personal tax credits)",
+    "standard_deduction": {
+     "joint": 4940,
+     "single": 2470
+    },
+    "value": null,
+    "why_estimated": "The brackets and standard deductions are the Department of Finance and Administration's published 2025 figures; the household the rate is worked out for (the county median household income, married couples filing jointly and other households singly, no dependents, standard deduction) is an assumption, applied to construction wages. Arkansas uses one bracket table for every filing status; it gives a personal tax credit of $29 a person rather than an exemption, so the exemption is set at zero and the credit is not applied, and the small extra tax on net income above $94,700 is left out; married couples who split their incomes on one return are not modeled."
+   },
+   "realty_transfer_tax_state": {
+    "citation": "Ark. Code Ann. 26-60-105",
+    "label": "measured",
+    "note": "$3.30 per $1,000 of the price, 0.33 percent, counted as state revenue.",
+    "source": "fiscal_ar_tax_rates (Arkansas Department of Finance and Administration, Real Property Transfer Tax page)",
+    "value": 0.0033
+   },
+   "sales_use_tax_state": {
+    "citation": "Ark. Code Ann. 26-52-301 and 26-53-106",
+    "label": "measured",
+    "note": "Applied to building materials as for the other states; Arkansas guidance on how contractors are taxed on materials was not read. County and city sales taxes are not added.",
+    "source": "fiscal_ar_tax_rates (Arkansas Department of Finance and Administration, State Sales and Use Tax Rates page)",
+    "value": 0.065
+   }
+  }
  },
  "rates_not_available": null,
  "reproduce": {
@@ -10334,6 +10753,8 @@
   "fiscal_acs5_values": {
    "access_date": "2026-11-08",
    "files": {
+    "acsdt5y2024-b11001.dat": "2026-11-11",
+    "acsdt5y2024-b19013.dat": "2026-11-11",
     "acsdt5y2024-b25077.dat": "2026-11-11",
     "acsdt5y2024-b25103.dat": "2026-11-11",
     "acsdt5y2024-b25107.dat": "2026-11-11"
@@ -10357,6 +10778,21 @@
    "terms_url": "https://www.census.gov/about/policies/open-gov/open-data.html",
    "url": "https://www2.census.gov/programs-surveys/acs/data/pums/",
    "version": "ACS 2020-2024 5-year PUMS"
+  },
+  "fiscal_ar_tax_rates": {
+   "access_date": "2026-12-10",
+   "files": {
+    "2025_AR1000F_and_AR1000NR_Instructions.pdf": "2026-12-10",
+    "2025_TaxBrackets.pdf": "2026-12-10",
+    "real-property-transfer.html": "2026-12-10",
+    "state-sales-use-tax-rates.html": "2026-12-10"
+   },
+   "license": "Public government record; statutory tax rates are facts of law (Ark. Code Ann. 26-52-301, 26-51-201, 26-60-105), stated with citation",
+   "name": "Arkansas Department of Finance and Administration pages (state sales and use tax, individual income tax tables and instructions, real property transfer tax) for the fiscal calculation",
+   "publisher": "State of Arkansas, Department of Finance and Administration",
+   "terms_url": "https://portal.arkansas.gov/acceptable-use/",
+   "url": "https://www.dfa.arkansas.gov/",
+   "version": "Pages as read 2026-12-10"
   },
   "fiscal_bps_valuation": {
    "access_date": "2026-11-08",

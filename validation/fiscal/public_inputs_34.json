@@ -3119,15 +3119,225 @@
    "file": "EC2223BASIC.zip",
    "sha256": "a6e36d8584616ac18009ecf6b6473b5df3bd3b3c6ef24fc2b6037f7e6f9e9e4e",
    "source": "census_econ_census_construction"
+  },
+  {
+   "bytes": 1122723,
+   "file": "1040i.pdf",
+   "sha256": "e7128095ef267599c4b09904b1824d1601e4174cc4b3a4519ad60141d3d95dc4",
+   "source": "fiscal_nj_tax_rates"
+  },
+  {
+   "bytes": 50109,
+   "file": "salestax.html",
+   "sha256": "b6d21277152b28a163f8ad860ac27075c17c2cbf5ddc268ee125447d52125650",
+   "source": "fiscal_nj_tax_rates"
+  },
+  {
+   "bytes": 17917916,
+   "file": "acsdt5y2024-b19013.dat",
+   "sha256": "b25a176b0e6c339b6f3a2a0d3d8446bf06f5f080b4395993ec9a8313efb1c229",
+   "source": "fiscal_acs5_values"
+  },
+  {
+   "bytes": 45827971,
+   "file": "acsdt5y2024-b11001.dat",
+   "sha256": "77200c3d9c0d99773bc7f78208bc96f25170e5d4d175a5de320620b478ceaff5",
+   "source": "fiscal_acs5_values"
   }
  ],
+ "income_basis": {
+  "counties": {
+   "34001": {
+    "married_couple_share": 0.4482,
+    "median_household_income": 78050.0
+   },
+   "34003": {
+    "married_couple_share": 0.5555,
+    "median_household_income": 124884.0
+   },
+   "34005": {
+    "married_couple_share": 0.521,
+    "median_household_income": 108111.0
+   },
+   "34007": {
+    "married_couple_share": 0.4352,
+    "median_household_income": 88755.0
+   },
+   "34009": {
+    "married_couple_share": 0.5156,
+    "median_household_income": 91128.0
+   },
+   "34011": {
+    "married_couple_share": 0.4419,
+    "median_household_income": 67436.0
+   },
+   "34013": {
+    "married_couple_share": 0.3965,
+    "median_household_income": 80789.0
+   },
+   "34015": {
+    "married_couple_share": 0.5248,
+    "median_household_income": 105115.0
+   },
+   "34017": {
+    "married_couple_share": 0.3818,
+    "median_household_income": 91795.0
+   },
+   "34019": {
+    "married_couple_share": 0.6166,
+    "median_household_income": 141715.0
+   },
+   "34021": {
+    "married_couple_share": 0.4631,
+    "median_household_income": 100645.0
+   },
+   "34023": {
+    "married_couple_share": 0.5458,
+    "median_household_income": 111549.0
+   },
+   "34025": {
+    "married_couple_share": 0.5485,
+    "median_household_income": 124845.0
+   },
+   "34027": {
+    "married_couple_share": 0.5903,
+    "median_household_income": 137326.0
+   },
+   "34029": {
+    "married_couple_share": 0.5294,
+    "median_household_income": 89863.0
+   },
+   "34031": {
+    "married_couple_share": 0.4614,
+    "median_household_income": 87522.0
+   },
+   "34033": {
+    "married_couple_share": 0.449,
+    "median_household_income": 79960.0
+   },
+   "34035": {
+    "married_couple_share": 0.5777,
+    "median_household_income": 140374.0
+   },
+   "34037": {
+    "married_couple_share": 0.5497,
+    "median_household_income": 116186.0
+   },
+   "34039": {
+    "married_couple_share": 0.4944,
+    "median_household_income": 103202.0
+   },
+   "34041": {
+    "married_couple_share": 0.5131,
+    "median_household_income": 100869.0
+   }
+  },
+  "source": "ACS 2020-2024 5-year, tables B19013 and B11001 (fiscal_acs5_values)"
+ },
  "rates": {
+  "levies_none": {
+   "local_sales_tax": {
+    "citation": "N.J.S.A. 54:32B-3",
+    "source": "fiscal_nj_tax_rates (New Jersey Division of Taxation, Sales and Use Tax Rates and Boundaries page)",
+    "why": "New Jersey has a single rate sales tax for the entire State, so no county or city sales tax applies to building materials."
+   }
+  },
   "local_sales_tax": {},
   "local_transfer_tax_split": null,
   "not_read": {
-   "_all": "New Jersey's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard."
+   "realty_transfer_tax_state": "New Jersey's realty transfer fee is charged in steps that rise with the price and is shared between the State and the county, so no single rate is read in this pass and transfer tax on resales is not counted."
   },
-  "rates": {}
+  "rates": {
+   "personal_income_tax": {
+    "brackets": {
+     "joint": [
+      [
+       20000,
+       0.014
+      ],
+      [
+       50000,
+       0.0175
+      ],
+      [
+       70000,
+       0.0245
+      ],
+      [
+       80000,
+       0.035
+      ],
+      [
+       150000,
+       0.05525
+      ],
+      [
+       500000,
+       0.0637
+      ],
+      [
+       1000000,
+       0.0897
+      ],
+      [
+       null,
+       0.1075
+      ]
+     ],
+     "single": [
+      [
+       20000,
+       0.014
+      ],
+      [
+       35000,
+       0.0175
+      ],
+      [
+       40000,
+       0.035
+      ],
+      [
+       75000,
+       0.05525
+      ],
+      [
+       500000,
+       0.0637
+      ],
+      [
+       1000000,
+       0.0897
+      ],
+      [
+       null,
+       0.1075
+      ]
+     ]
+    },
+    "citation": "N.J.S.A. 54A:2-1 (rates and brackets) and 54A:3-1 (exemptions), as published in the 2026 Form NJ-1040 booklet",
+    "exemption": {
+     "joint": 2000,
+     "single": 1000
+    },
+    "income_basis": "ACS 2020-2024 5-year B19013 (median household income) and B11001 (married-couple share of households), county",
+    "label": "estimated",
+    "source": "fiscal_nj_tax_rates (New Jersey Division of Taxation, 2026 Form NJ-1040 booklet, Tax Rate Schedules and Line 6 Regular Exemptions)",
+    "standard_deduction": {
+     "joint": 0,
+     "single": 0
+    },
+    "value": null,
+    "why_estimated": "The brackets and exemptions are statutory, as published in the 2026 Form NJ-1040 booklet; New Jersey allows no standard deduction (the booklet's tax computation has none), so it is set at zero. The household the rate is worked out for (the county median household income, married couples filing jointly and other households singly, no dependents, regular exemptions only) is an assumption, applied to construction wages."
+   },
+   "sales_use_tax_state": {
+    "citation": "N.J.S.A. 54:32B-3",
+    "label": "measured",
+    "note": "Applied to building materials as for the other states; New Jersey guidance on how contractors are taxed on materials was not read. The reduced rate in Urban Enterprise Zones is not applied.",
+    "source": "fiscal_nj_tax_rates (New Jersey Division of Taxation, Sales and Use Tax Rates and Boundaries page)",
+    "value": 0.06625
+   }
+  }
  },
  "rates_not_available": null,
  "reproduce": {
@@ -3151,6 +3361,8 @@
   "fiscal_acs5_values": {
    "access_date": "2026-11-08",
    "files": {
+    "acsdt5y2024-b11001.dat": "2026-11-11",
+    "acsdt5y2024-b19013.dat": "2026-11-11",
     "acsdt5y2024-b25077.dat": "2026-11-11",
     "acsdt5y2024-b25103.dat": "2026-11-11",
     "acsdt5y2024-b25107.dat": "2026-11-11"
@@ -3219,6 +3431,19 @@
    "terms_url": "https://www.census.gov/about/policies/open-gov/open-data.html",
    "url": "https://www2.census.gov/programs-surveys/gov-finances/tables/2022/",
    "version": "2022 Census of Governments: Finance, individual unit file as posted 2026-08-04 (data file dated 2026-07-15)"
+  },
+  "fiscal_nj_tax_rates": {
+   "access_date": "2026-12-10",
+   "files": {
+    "1040i.pdf": "2026-12-10",
+    "salestax.html": "2026-12-10"
+   },
+   "license": "Public government record; statutory tax rates are facts of law (N.J.S.A. 54:32B-3, 54A:2-1, 54A:3-1), stated with citation",
+   "name": "New Jersey Division of Taxation pages (state sales and use tax, gross income tax rate schedules and exemptions) for the fiscal calculation",
+   "publisher": "State of New Jersey, Department of the Treasury, Division of Taxation",
+   "terms_url": "https://www.nj.gov/nj/legal.shtml",
+   "url": "https://www.nj.gov/treasury/taxation/",
+   "version": "Pages as read 2026-12-10"
   },
   "fiscal_school_finance_2023": {
    "access_date": "2026-11-08",

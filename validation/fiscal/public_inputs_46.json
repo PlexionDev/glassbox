@@ -8947,15 +8947,44 @@
    "file": "EC2223BASIC.zip",
    "sha256": "a6e36d8584616ac18009ecf6b6473b5df3bd3b3c6ef24fc2b6037f7e6f9e9e4e",
    "source": "census_econ_census_construction"
+  },
+  {
+   "bytes": 290168,
+   "file": "sales-use-tax.html",
+   "sha256": "8fe5fcbf95b45e4074bc509e940489a4a68b68842f5d88fa4628f3ed1a12bfd1",
+   "source": "fiscal_sd_tax_rates"
+  },
+  {
+   "bytes": 120875,
+   "file": "individual-taxes.html",
+   "sha256": "1108ad6110d691039129b7513bb0f8b94096c106a73e05ae7f55999d6358598e",
+   "source": "fiscal_sd_tax_rates"
   }
  ],
  "rates": {
+  "levies_none": {
+   "personal_income_tax": {
+    "citation": "South Dakota Codified Laws, Title 10 (no individual income tax is levied)",
+    "source": "fiscal_sd_tax_rates (South Dakota Department of Revenue, Individual Taxes page)",
+    "why": "South Dakota levies no state income tax, as its Department of Revenue states, so no income tax on construction wages is counted."
+   }
+  },
   "local_sales_tax": {},
   "local_transfer_tax_split": null,
   "not_read": {
-   "_all": "South Dakota's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard."
+   "local_sales_tax": "City sales tax rates and the county gross receipts tax are not read in this pass, so local sales tax on materials is not counted.",
+   "realty_transfer_tax_state": "South Dakota's real estate transfer fee is not read, because the Department of Revenue pages read do not state its rate and the terms of the Legislature's statute site could not be read (its disclaimer page shows only to browsers running scripts), so transfer fees on resales are not counted."
   },
-  "rates": {}
+  "rates": {
+   "sales_use_tax_state": {
+    "citation": "SDCL 10-45-2 (sales tax) and 10-46-2 (use tax)",
+    "label": "measured",
+    "note": "Applied to building materials as for the other states; South Dakota guidance on how contractors are taxed on materials, and the contractors excise tax on construction receipts, were not read. City sales taxes and the county gross receipts tax are not added.",
+    "screen_note": "Uses the state rate the Department of Revenue states now (4.2 percent); any change in the rate set by law for later years is not counted.",
+    "source": "fiscal_sd_tax_rates (South Dakota Department of Revenue, Sales and Use Tax page)",
+    "value": 0.042
+   }
+  }
  },
  "rates_not_available": null,
  "reproduce": {
@@ -9059,6 +9088,19 @@
    "terms_url": "https://www.census.gov/about/policies/open-gov/open-data.html",
    "url": "https://www2.census.gov/programs-surveys/school-finances/tables/2023/secondary-education-finance/",
    "version": "FY 2023 (school year 2022-23)"
+  },
+  "fiscal_sd_tax_rates": {
+   "access_date": "2026-12-10",
+   "files": {
+    "individual-taxes.html": "2026-12-10",
+    "sales-use-tax.html": "2026-12-10"
+   },
+   "license": "Public government record; statutory tax rates are facts of law (SDCL 10-45-2, 43-4-21), stated with citation",
+   "name": "South Dakota Department of Revenue tax pages (state sales and use tax, individual taxes, real estate transfer fee) for the fiscal calculation",
+   "publisher": "State of South Dakota, Department of Revenue",
+   "terms_url": "https://public.sd.gov/disclaim.aspx",
+   "url": "https://dor.sd.gov/",
+   "version": "Pages as read 2026-12-10"
   }
  },
  "state": {

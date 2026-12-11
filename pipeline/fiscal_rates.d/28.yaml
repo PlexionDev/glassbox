@@ -1,0 +1,77 @@
+fips: "28"
+usps: ms
+status: partial
+status_reason: Sales tax and income tax rates read from the enacted 2025 House Bill 1; the transfer tax and the income tax deductions and exemptions are not read, because the Department of Revenue site restricts reuse and the code is published privately.
+evidence: validation/fiscal/ms_rates_terms_evidence.json
+source:
+  id: fiscal_ms_tax_rates
+  name: Mississippi Legislature, 2025 Regular Session House Bill 1 as sent to the Governor and approved (amending Miss. Code 27-7-5, income tax rates, and 27-65-17, sales tax rates), for the fiscal calculation
+  publisher: State of Mississippi, Legislature
+  fiscal_only: true
+  url: https://billstatus.ls.state.ms.us/documents/2025/html/HB/0001-0099/HB0001SG.htm
+  files: "Mississippi Legislature enrolled bill text (HTML), as listed in pipeline/fiscal_rates.d/28.yaml pages"
+  license: Official enacted bill text, a public record; statutory tax rates are facts of law (Miss. Code 27-7-5, 27-65-17), stated with citation
+  license_status: conditional-documented
+  conditions: >-
+    The Legislature's Disclaimer page disclaims liability for errors and states no restriction on reading, reuse or
+    automated access; its Terms and Conditions page holds only placeholder text. Only the statutory rates in the
+    enacted bill text are used, each cited (validation/fiscal/ms_rates_terms_evidence.json). The Department of
+    Revenue site (www.dor.ms.gov) is not read: its policy page says use of its reports and data without consent
+    violates its rights.
+  terms_url: https://legislature.ms.gov/disclaimer
+  version: "Pages as read 2026-12-10"
+  access_date: 2026-12-10
+  access_method: http_download
+  cleaning: >-
+    Rates read from the enacted bill text and checked in code against the stated text (pipeline/fiscal_rates.d/28.yaml).
+  limitations: >-
+    The Department of Revenue site is not read (its terms restrict reuse), and the consolidated Mississippi Code is
+    published by a private company, so only the enacted bill text is used.
+access:
+  - host: billstatus.ls.state.ms.us
+    used_by: pipeline/fiscal_fetch.py (D-460 follow-up; Mississippi Legislature enacted bill text for the fiscal calculation)
+    terms_basis: "Mississippi Legislature Disclaimer page (legislature.ms.gov/disclaimer, read 2026-12-10 through the guard, validation/fiscal/ms_rates_terms_evidence.json): information 'is provided as a service to the Internet community'; no clause restricts reading, reuse or automated access; the Terms and Conditions page holds only placeholder text; only statutory tax rates (facts of law) are used, each cited to the enacted bill and code section; robots.txt checked by the guard"
+pages:
+  - {url: "https://billstatus.ls.state.ms.us/documents/2025/html/HB/0001-0099/HB0001SG.htm", file: "hb1_2025_sg.htm"}
+  - {url: "https://billstatus.ls.state.ms.us/2025/pdf/history/HB/HB0001.xml", file: "hb1_2025_history.xml"}
+rates_entry:
+  name: Mississippi
+  rates:
+    personal_income_tax:
+      value: null
+      label: estimated
+      why_estimated: The rates are statutory (Miss. Code 27-7-5 as amended by 2025 House Bill 1, approved by the Governor); the standard deduction and personal exemptions are set in other code sections that are not read (the Department of Revenue site restricts reuse of its data and the code is published by a private company), so 0 is used for both and the rate leans high. The household the rate is worked out for (the county median household income, married couples filing jointly and other households singly, no dependents) is an assumption, applied to construction wages.
+      source: fiscal_ms_tax_rates (Mississippi Legislature, 2025 House Bill 1 as sent to the Governor, Section 1 amending Miss. Code 27-7-5)
+      page: hb1_2025_sg.htm
+      must_contain:
+        - "House Bill 1 (As Sent to Governor)"
+        - "there shall be no tax levied on the first Five Thousand Dollars ($5,000.00) of taxable income"
+        - "For calendar year 2023 and all calendar years thereafter, there shall be no tax levied under subparagraph (ii) of paragraph (a) of this subsection on the taxable income of individuals in excess of Five Thousand Dollars ($5,000.00) up to and including Ten Thousand Dollars ($10,000.00)"
+        - "For calendar year 2026 * * * and all calendar years thereafter , on such taxable income, the rate shall be four percent (4%)"
+        - "For calendar year 2027, on such taxable income, the rate shall be three and three-quarters percent (3.75%)"
+        - "For calendar year 2030 and all calendar years thereafter, except as otherwise provided in Section 2 of this act, on such taxable income, the rate shall be three percent (3%)."
+      also:
+        hb1_2025_history.xml: ["03/27 Approved by Governor"]
+      citation: Miss. Code 27-7-5(1) as amended by 2025 Miss. Laws House Bill 1, Section 1 (approved March 27, 2025)
+      brackets:
+        single: [[10000, 0.0], [null, 0.04]]
+        joint: [[10000, 0.0], [null, 0.04]]
+      standard_deduction: {single: 0, joint: 0}
+      exemption: {single: 0, joint: 0}
+      income_basis: ACS 2020-2024 5-year B19013 (median household income) and B11001 (married-couple share of households), county
+      screen_note: Uses the 2026 rate of 4 percent on taxable income over $10,000; the cuts set in law for later years (3.75 percent in 2027 down to 3 percent from 2030) are not counted, so the rate leans high in those years.
+    sales_use_tax_state:
+      value: 0.07
+      label: measured
+      source: fiscal_ms_tax_rates (Mississippi Legislature, 2025 House Bill 1 as sent to the Governor, Section 3 amending Miss. Code 27-65-17)
+      page: hb1_2025_sg.htm
+      must_contain: "there is hereby levied, assessed and shall be collected a tax equal to seven percent (7%) of the gross proceeds of the retail sales of the business."
+      also:
+        hb1_2025_history.xml: ["03/27 Approved by Governor"]
+      citation: Miss. Code 27-65-17(1)(a) as amended by 2025 Miss. Laws House Bill 1, Section 3
+      note: Applied to building materials as for the other states; Mississippi's separate tax on construction contracts and its treatment of contractors' materials were not read; local sales taxes are not added.
+  levies_none: {}
+  not_read:
+    local_sales_tax: City and county sales tax rates are not read in this pass, so local sales tax on materials is not counted.
+    realty_transfer_tax_state: Whether Mississippi taxes real estate transfers is not read, because the Department of Revenue site restricts reuse of its data and the code is published by a private company, so no transfer tax on resales is counted.
+    construction_contract_tax: Mississippi's tax on construction contracts is not read in this pass, so it is not counted.

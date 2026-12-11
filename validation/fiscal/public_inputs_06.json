@@ -8368,15 +8368,31 @@
    "file": "EC2223BASIC.zip",
    "sha256": "a6e36d8584616ac18009ecf6b6473b5df3bd3b3c6ef24fc2b6037f7e6f9e9e4e",
    "source": "census_econ_census_construction"
+  },
+  {
+   "bytes": 31725,
+   "file": "sut-rates-description.html",
+   "sha256": "c23d6a6eebf489150879ac687f30c9dc936dafc1aa6bfc6fa9cbee5679574fc6",
+   "source": "fiscal_ca_tax_rates"
   }
  ],
  "rates": {
   "local_sales_tax": {},
   "local_transfer_tax_split": null,
   "not_read": {
-   "_all": "California's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard."
+   "local_sales_tax": "The 1.25 percent local share of the statewide rate (city or county operations and county transportation funds) and district sales tax rates are not counted in this pass, so local sales tax on materials is not counted.",
+   "personal_income_tax": "California's income tax rates are not read, because the Franchise Tax Board site refuses automated access and the Legislative Counsel's code site answers automated requests with a refusal, so income tax on construction wages is not counted.",
+   "realty_transfer_tax_state": "California's documentary transfer tax is a county and city tax set in the Revenue and Taxation Code, which is not read because the Legislative Counsel's code site answers automated requests with a refusal, so transfer tax on resales is not counted."
   },
-  "rates": {}
+  "rates": {
+   "sales_use_tax_state": {
+    "citation": "Revenue and Taxation Code 6051, 6051.2, 6051.3, 6051.15, 6201, 6201.2, 6201.3, 6201.15; California Constitution Article XIII, Section 35",
+    "label": "measured",
+    "note": "The 6 percent the page lists under the state (3.6875, 0.25, 0.50, 0.50 and 1.0625 percent), including the parts the state passes to the local public safety and local revenue funds. Applied to building materials as for the other states; California guidance on how contractors are taxed on materials was not read. The 1.25 percent local share of the statewide rate and district taxes are not added.",
+    "source": "fiscal_ca_tax_rates (California Department of Tax and Fee Administration, Detailed Description of the Sales and Use Tax Rate page)",
+    "value": 0.06
+   }
+  }
  },
  "rates_not_available": null,
  "reproduce": {
@@ -8444,6 +8460,18 @@
    "terms_url": "https://www.census.gov/about/policies/open-gov/open-data.html",
    "url": "https://www2.census.gov/econ/bps/",
    "version": "Annual files, survey years 2020-2024"
+  },
+  "fiscal_ca_tax_rates": {
+   "access_date": "2026-12-10",
+   "files": {
+    "sut-rates-description.html": "2026-12-10"
+   },
+   "license": "Public government record; statutory tax rates are facts of law (Revenue and Taxation Code 6051, 6201), stated with citation",
+   "name": "California Department of Tax and Fee Administration sales and use tax rate pages for the fiscal calculation",
+   "publisher": "State of California, Department of Tax and Fee Administration",
+   "terms_url": "https://cdtfa.ca.gov/use.htm",
+   "url": "https://cdtfa.ca.gov/taxes-and-fees/sut-rates-description.htm",
+   "version": "Pages as read 2026-12-10"
   },
   "fiscal_cbp_jobs": {
    "access_date": "2026-11-08",

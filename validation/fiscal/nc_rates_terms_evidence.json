@@ -1,0 +1,52 @@
+{
+ "what": "RATES_NC reads (pipeline/terms_hunt.py); bodies in outputs/fiscal_terms/raw/<sha256>.bin",
+ "reads": {
+  "fiscal_nc_tax_rates": [
+   {
+    "url": "https://www.ncdor.gov/termsandconditions",
+    "accessed_utc": "2026-12-10T23:40:18Z",
+    "verdict": "read",
+    "bytes": 76879,
+    "sha256": "743195cf9be0b514e0ffa44a374a4a3dfdcfa7448b669d9dbec75716e53be075"
+   },
+   {
+    "url": "https://nc.gov/disclaimer-terms-use",
+    "accessed_utc": "2026-12-10T23:40:22Z",
+    "verdict": "refused by guard",
+    "reason": "https://www.nc.gov/disclaimer-terms-use: host www.nc.gov has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)"
+   },
+   {
+    "url": "https://www.ncdor.gov/web-application-usage-terms-and-conditions",
+    "accessed_utc": "2026-12-10T23:40:23Z",
+    "verdict": "read",
+    "bytes": 76879,
+    "sha256": "743195cf9be0b514e0ffa44a374a4a3dfdcfa7448b669d9dbec75716e53be075"
+   },
+   {
+    "url": "https://www.ncdor.gov/taxes-forms/individual-income-tax",
+    "accessed_utc": "2026-12-10T23:40:24Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://www.nc.gov/disclaimer-terms-use",
+    "accessed_utc": "2026-12-10T23:40:29Z",
+    "verdict": "read",
+    "bytes": 52751,
+    "sha256": "2ad744a4c704c8bdb5b7d441770d37f9b6203112a0e290e61e12b0987a2cfc76"
+   },
+   {
+    "url": "https://www.ncleg.gov/Disclaimer",
+    "accessed_utc": "2026-12-10T23:40:46Z",
+    "verdict": "read",
+    "bytes": 38417,
+    "sha256": "d662c47a0b77515f6bd09d49a53423e778bce007dbcca250406a0dd7def0d876"
+   },
+   {
+    "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_105/GS_105-153.7.html",
+    "accessed_utc": "2026-12-10T23:40:50Z",
+    "guard_basis": "access_extra.yaml:bills/watch.py (D-442 bill watch: North Carolina General Assembly bill feeds listed on its Web Services page) (NCGA Disclaimer (www.ncleg.gov/Disclaimer, read 2026-11-27 through the guard, SHA-256 d662c47a...): the site is for 'research and use of legislative information'; informat",
+    "verdict": "guard allows (check only; no data read)"
+   }
+  ]
+ }
+}

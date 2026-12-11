@@ -2062,15 +2062,159 @@
    "file": "EC2223BASIC.zip",
    "sha256": "a6e36d8584616ac18009ecf6b6473b5df3bd3b3c6ef24fc2b6037f7e6f9e9e4e",
    "source": "census_econ_census_construction"
+  },
+  {
+   "bytes": 77567,
+   "file": "c62_s4.html",
+   "sha256": "f4273c8d069bfe143c4e8e93b1a52be5e4c1fb12b7af543d971197e52c632ec6",
+   "source": "fiscal_ma_tax_rates"
+  },
+  {
+   "bytes": 95056,
+   "file": "c62_s3.html",
+   "sha256": "549fa3e4b1cc5455cca279853e64fab615fc11e586d10958fdbe690fac8fe326",
+   "source": "fiscal_ma_tax_rates"
+  },
+  {
+   "bytes": 73740,
+   "file": "c64h_s2.html",
+   "sha256": "ddab8fed8f534d16d19591e914236af16c9b4d352075d1908ace5e2b965e0c85",
+   "source": "fiscal_ma_tax_rates"
+  },
+  {
+   "bytes": 74931,
+   "file": "c64d_s1.html",
+   "sha256": "4bd0898c251a2b35a348e8e9708ba7f0536bedea9ec492b880618fd03ffd5c8e",
+   "source": "fiscal_ma_tax_rates"
+  },
+  {
+   "bytes": 17917916,
+   "file": "acsdt5y2024-b19013.dat",
+   "sha256": "b25a176b0e6c339b6f3a2a0d3d8446bf06f5f080b4395993ec9a8313efb1c229",
+   "source": "fiscal_acs5_values"
+  },
+  {
+   "bytes": 45827971,
+   "file": "acsdt5y2024-b11001.dat",
+   "sha256": "77200c3d9c0d99773bc7f78208bc96f25170e5d4d175a5de320620b478ceaff5",
+   "source": "fiscal_acs5_values"
   }
  ],
+ "income_basis": {
+  "counties": {
+   "25001": {
+    "married_couple_share": 0.4899,
+    "median_household_income": 95241.0
+   },
+   "25003": {
+    "married_couple_share": 0.4172,
+    "median_household_income": 76013.0
+   },
+   "25005": {
+    "married_couple_share": 0.442,
+    "median_household_income": 85625.0
+   },
+   "25007": {
+    "married_couple_share": 0.5207,
+    "median_household_income": 125786.0
+   },
+   "25009": {
+    "married_couple_share": 0.475,
+    "median_household_income": 101883.0
+   },
+   "25011": {
+    "married_couple_share": 0.4365,
+    "median_household_income": 74907.0
+   },
+   "25013": {
+    "married_couple_share": 0.3986,
+    "median_household_income": 71306.0
+   },
+   "25015": {
+    "married_couple_share": 0.4471,
+    "median_household_income": 87001.0
+   },
+   "25017": {
+    "married_couple_share": 0.5,
+    "median_household_income": 130847.0
+   },
+   "25019": {
+    "married_couple_share": 0.587,
+    "median_household_income": 139688.0
+   },
+   "25021": {
+    "married_couple_share": 0.5194,
+    "median_household_income": 130739.0
+   },
+   "25023": {
+    "married_couple_share": 0.5314,
+    "median_household_income": 114201.0
+   },
+   "25025": {
+    "married_couple_share": 0.2892,
+    "median_household_income": 95631.0
+   },
+   "25027": {
+    "married_couple_share": 0.4769,
+    "median_household_income": 95939.0
+   }
+  },
+  "source": "ACS 2020-2024 5-year, tables B19013 and B11001 (fiscal_acs5_values)"
+ },
  "rates": {
   "local_sales_tax": {},
   "local_transfer_tax_split": null,
   "not_read": {
-   "_all": "Massachusetts' tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard."
+   "local_sales_tax": "City and town local option taxes are not read in this pass, so any local tax on materials is not counted.",
+   "realty_transfer_tax_local": "Any county or town share of the deeds excise, and local transfer fees, are not read in this pass, so none is counted."
   },
-  "rates": {}
+  "rates": {
+   "personal_income_tax": {
+    "brackets": {
+     "joint": [
+      [
+       null,
+       0.05
+      ]
+     ],
+     "single": [
+      [
+       null,
+       0.05
+      ]
+     ]
+    },
+    "citation": "M.G.L. c. 62 s. 4(b) (Part B rate and its 5 percent floor); M.G.L. c. 62 s. 3(B)(b) (personal exemption caps)",
+    "exemption": {
+     "joint": 8800,
+     "single": 4400
+    },
+    "income_basis": "ACS 2020-2024 5-year B19013 (median household income) and B11001 (married-couple share of households), county",
+    "label": "estimated",
+    "screen_note": "Uses the statute floor rate of 5 percent and the capped exemptions; the yearly figures the Department of Revenue states are not read.",
+    "source": "fiscal_ma_tax_rates (Massachusetts General Laws, chapter 62 section 4, rates; chapter 62 section 3, personal exemptions)",
+    "standard_deduction": {
+     "joint": 0,
+     "single": 0
+    },
+    "value": null,
+    "why_estimated": "The statute taxes wage income (Part B) at 5.3 percent, stepping down each year to a floor of 5 percent, and caps the personal exemption at $4,400 single and $8,800 joint; the yearly rate and exemption are stated by the Department of Revenue, whose site refuses automated reading, so the floor rate and the capped exemptions are used, and if the yearly figures differ the rate here leans low. Massachusetts has no standard deduction, so 0 is used. The household the rate is worked out for (the county median household income, married couples filing jointly and other households singly, no dependents) is an assumption, applied to construction wages. The added 4 percent on income over $1,000,000 does not reach a median household and is not counted."
+   },
+   "realty_transfer_tax_state": {
+    "citation": "M.G.L. c. 64D s. 1",
+    "label": "measured",
+    "note": "$2 for each $500 of the price, 0.4 percent; in Barnstable County the section sets $1.50 for each $500, so the amount there leans high. Any surcharge set outside this section is not read, so the amount elsewhere may lean low.",
+    "source": "fiscal_ma_tax_rates (Massachusetts General Laws, chapter 64D section 1, deeds excise)",
+    "value": 0.004
+   },
+   "sales_use_tax_state": {
+    "citation": "M.G.L. c. 64H s. 2",
+    "label": "measured",
+    "note": "Applied to building materials as for the other states; Massachusetts guidance on how contractors are taxed on materials was not read; local sales taxes are not added.",
+    "source": "fiscal_ma_tax_rates (Massachusetts General Laws, chapter 64H section 2)",
+    "value": 0.0625
+   }
+  }
  },
  "rates_not_available": null,
  "reproduce": {
@@ -2094,6 +2238,8 @@
   "fiscal_acs5_values": {
    "access_date": "2026-11-08",
    "files": {
+    "acsdt5y2024-b11001.dat": "2026-11-11",
+    "acsdt5y2024-b19013.dat": "2026-11-11",
     "acsdt5y2024-b25077.dat": "2026-11-11",
     "acsdt5y2024-b25103.dat": "2026-11-11",
     "acsdt5y2024-b25107.dat": "2026-11-11"
@@ -2162,6 +2308,21 @@
    "terms_url": "https://www.census.gov/about/policies/open-gov/open-data.html",
    "url": "https://www2.census.gov/programs-surveys/gov-finances/tables/2022/",
    "version": "2022 Census of Governments: Finance, individual unit file as posted 2026-08-04 (data file dated 2026-07-15)"
+  },
+  "fiscal_ma_tax_rates": {
+   "access_date": "2026-12-10",
+   "files": {
+    "c62_s3.html": "2026-12-10",
+    "c62_s4.html": "2026-12-10",
+    "c64d_s1.html": "2026-12-10",
+    "c64h_s2.html": "2026-12-10"
+   },
+   "license": "Official statute text, a public record; statutory tax rates are facts of law (M.G.L. c. 62 s. 4, c. 64H s. 2, c. 64D s. 1), stated with citation",
+   "name": "Massachusetts General Laws, chapters 62 (income tax), 64H (sales tax) and 64D (deeds excise), for the fiscal calculation",
+   "publisher": "Commonwealth of Massachusetts, General Court",
+   "terms_url": "https://malegislature.gov/StateHouse/TermsAndConditions",
+   "url": "https://malegislature.gov/Laws/GeneralLaws",
+   "version": "Pages as read 2026-12-10"
   },
   "fiscal_school_finance_2023": {
    "access_date": "2026-11-08",

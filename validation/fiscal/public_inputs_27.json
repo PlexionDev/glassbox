@@ -12365,15 +12365,469 @@
    "file": "EC2223BASIC.zip",
    "sha256": "a6e36d8584616ac18009ecf6b6473b5df3bd3b3c6ef24fc2b6037f7e6f9e9e4e",
    "source": "census_econ_census_construction"
+  },
+  {
+   "bytes": 11787,
+   "file": "inflation-2026.html",
+   "sha256": "674295dd26a7d86125a4d9967ddad32f2ae7b7037a0f4c217a9f2135ed24d75f",
+   "source": "fiscal_mn_tax_rates"
+  },
+  {
+   "bytes": 67668,
+   "file": "sales-taxes-and-rates.html",
+   "sha256": "380eba6377ee7d4e68d7b74476ab41a851c33202a68dccf33f47b5fe490c0684",
+   "source": "fiscal_mn_tax_rates"
+  },
+  {
+   "bytes": 8697,
+   "file": "deed-tax-rate.html",
+   "sha256": "5e09ccc32666930ff00e719285fceef6f9c50dfa1087080909470467026ec6f1",
+   "source": "fiscal_mn_tax_rates"
+  },
+  {
+   "bytes": 17917916,
+   "file": "acsdt5y2024-b19013.dat",
+   "sha256": "b25a176b0e6c339b6f3a2a0d3d8446bf06f5f080b4395993ec9a8313efb1c229",
+   "source": "fiscal_acs5_values"
+  },
+  {
+   "bytes": 45827971,
+   "file": "acsdt5y2024-b11001.dat",
+   "sha256": "77200c3d9c0d99773bc7f78208bc96f25170e5d4d175a5de320620b478ceaff5",
+   "source": "fiscal_acs5_values"
   }
  ],
+ "income_basis": {
+  "counties": {
+   "27001": {
+    "married_couple_share": 0.5084,
+    "median_household_income": 60833.0
+   },
+   "27003": {
+    "married_couple_share": 0.5391,
+    "median_household_income": 101869.0
+   },
+   "27005": {
+    "married_couple_share": 0.5139,
+    "median_household_income": 71388.0
+   },
+   "27007": {
+    "married_couple_share": 0.4291,
+    "median_household_income": 68975.0
+   },
+   "27009": {
+    "married_couple_share": 0.4601,
+    "median_household_income": 74410.0
+   },
+   "27011": {
+    "married_couple_share": 0.5599,
+    "median_household_income": 70400.0
+   },
+   "27013": {
+    "married_couple_share": 0.4267,
+    "median_household_income": 74477.0
+   },
+   "27015": {
+    "married_couple_share": 0.4868,
+    "median_household_income": 69378.0
+   },
+   "27017": {
+    "married_couple_share": 0.4965,
+    "median_household_income": 80573.0
+   },
+   "27019": {
+    "married_couple_share": 0.6068,
+    "median_household_income": 125946.0
+   },
+   "27021": {
+    "married_couple_share": 0.5325,
+    "median_household_income": 68874.0
+   },
+   "27023": {
+    "married_couple_share": 0.4696,
+    "median_household_income": 71458.0
+   },
+   "27025": {
+    "married_couple_share": 0.5941,
+    "median_household_income": 99400.0
+   },
+   "27027": {
+    "married_couple_share": 0.4737,
+    "median_household_income": 81172.0
+   },
+   "27029": {
+    "married_couple_share": 0.5085,
+    "median_household_income": 64475.0
+   },
+   "27031": {
+    "married_couple_share": 0.4782,
+    "median_household_income": 72638.0
+   },
+   "27033": {
+    "married_couple_share": 0.5162,
+    "median_household_income": 72941.0
+   },
+   "27035": {
+    "married_couple_share": 0.507,
+    "median_household_income": 72589.0
+   },
+   "27037": {
+    "married_couple_share": 0.5367,
+    "median_household_income": 106318.0
+   },
+   "27039": {
+    "married_couple_share": 0.5828,
+    "median_household_income": 95739.0
+   },
+   "27041": {
+    "married_couple_share": 0.5242,
+    "median_household_income": 79043.0
+   },
+   "27043": {
+    "married_couple_share": 0.4652,
+    "median_household_income": 66815.0
+   },
+   "27045": {
+    "married_couple_share": 0.5635,
+    "median_household_income": 77512.0
+   },
+   "27047": {
+    "married_couple_share": 0.4628,
+    "median_household_income": 71023.0
+   },
+   "27049": {
+    "married_couple_share": 0.5125,
+    "median_household_income": 84171.0
+   },
+   "27051": {
+    "married_couple_share": 0.5137,
+    "median_household_income": 73917.0
+   },
+   "27053": {
+    "married_couple_share": 0.4276,
+    "median_household_income": 97653.0
+   },
+   "27055": {
+    "married_couple_share": 0.5422,
+    "median_household_income": 79825.0
+   },
+   "27057": {
+    "married_couple_share": 0.5505,
+    "median_household_income": 71995.0
+   },
+   "27059": {
+    "married_couple_share": 0.5268,
+    "median_household_income": 87440.0
+   },
+   "27061": {
+    "married_couple_share": 0.532,
+    "median_household_income": 68603.0
+   },
+   "27063": {
+    "married_couple_share": 0.4894,
+    "median_household_income": 75743.0
+   },
+   "27065": {
+    "married_couple_share": 0.5195,
+    "median_household_income": 71460.0
+   },
+   "27067": {
+    "married_couple_share": 0.528,
+    "median_household_income": 76592.0
+   },
+   "27069": {
+    "married_couple_share": 0.5693,
+    "median_household_income": 76100.0
+   },
+   "27071": {
+    "married_couple_share": 0.4234,
+    "median_household_income": 66940.0
+   },
+   "27073": {
+    "married_couple_share": 0.5376,
+    "median_household_income": 74432.0
+   },
+   "27075": {
+    "married_couple_share": 0.5111,
+    "median_household_income": 75541.0
+   },
+   "27077": {
+    "married_couple_share": 0.4854,
+    "median_household_income": 77546.0
+   },
+   "27079": {
+    "married_couple_share": 0.583,
+    "median_household_income": 94968.0
+   },
+   "27081": {
+    "married_couple_share": 0.546,
+    "median_household_income": 69694.0
+   },
+   "27083": {
+    "married_couple_share": 0.498,
+    "median_household_income": 75303.0
+   },
+   "27085": {
+    "married_couple_share": 0.5048,
+    "median_household_income": 80084.0
+   },
+   "27087": {
+    "married_couple_share": 0.3894,
+    "median_household_income": 59441.0
+   },
+   "27089": {
+    "married_couple_share": 0.5186,
+    "median_household_income": 72543.0
+   },
+   "27091": {
+    "married_couple_share": 0.4502,
+    "median_household_income": 59507.0
+   },
+   "27093": {
+    "married_couple_share": 0.552,
+    "median_household_income": 75446.0
+   },
+   "27095": {
+    "married_couple_share": 0.5052,
+    "median_household_income": 72729.0
+   },
+   "27097": {
+    "married_couple_share": 0.5054,
+    "median_household_income": 69446.0
+   },
+   "27099": {
+    "married_couple_share": 0.5213,
+    "median_household_income": 73074.0
+   },
+   "27101": {
+    "married_couple_share": 0.5411,
+    "median_household_income": 74033.0
+   },
+   "27103": {
+    "married_couple_share": 0.4977,
+    "median_household_income": 79756.0
+   },
+   "27105": {
+    "married_couple_share": 0.46,
+    "median_household_income": 66101.0
+   },
+   "27107": {
+    "married_couple_share": 0.4937,
+    "median_household_income": 72260.0
+   },
+   "27109": {
+    "married_couple_share": 0.5116,
+    "median_household_income": 95406.0
+   },
+   "27111": {
+    "married_couple_share": 0.5528,
+    "median_household_income": 72255.0
+   },
+   "27113": {
+    "married_couple_share": 0.4683,
+    "median_household_income": 77325.0
+   },
+   "27115": {
+    "married_couple_share": 0.5004,
+    "median_household_income": 71146.0
+   },
+   "27117": {
+    "married_couple_share": 0.5037,
+    "median_household_income": 69628.0
+   },
+   "27119": {
+    "married_couple_share": 0.5119,
+    "median_household_income": 73107.0
+   },
+   "27121": {
+    "married_couple_share": 0.571,
+    "median_household_income": 76220.0
+   },
+   "27123": {
+    "married_couple_share": 0.3941,
+    "median_household_income": 81568.0
+   },
+   "27125": {
+    "married_couple_share": 0.5218,
+    "median_household_income": 77188.0
+   },
+   "27127": {
+    "married_couple_share": 0.4996,
+    "median_household_income": 67866.0
+   },
+   "27129": {
+    "married_couple_share": 0.4998,
+    "median_household_income": 70625.0
+   },
+   "27131": {
+    "married_couple_share": 0.5068,
+    "median_household_income": 83181.0
+   },
+   "27133": {
+    "married_couple_share": 0.5554,
+    "median_household_income": 71295.0
+   },
+   "27135": {
+    "married_couple_share": 0.5311,
+    "median_household_income": 74474.0
+   },
+   "27137": {
+    "married_couple_share": 0.4301,
+    "median_household_income": 70069.0
+   },
+   "27139": {
+    "married_couple_share": 0.6121,
+    "median_household_income": 119314.0
+   },
+   "27141": {
+    "married_couple_share": 0.5866,
+    "median_household_income": 105466.0
+   },
+   "27143": {
+    "married_couple_share": 0.5336,
+    "median_household_income": 77634.0
+   },
+   "27145": {
+    "married_couple_share": 0.4898,
+    "median_household_income": 77066.0
+   },
+   "27147": {
+    "married_couple_share": 0.5336,
+    "median_household_income": 84196.0
+   },
+   "27149": {
+    "married_couple_share": 0.5161,
+    "median_household_income": 75733.0
+   },
+   "27151": {
+    "married_couple_share": 0.4615,
+    "median_household_income": 60412.0
+   },
+   "27153": {
+    "married_couple_share": 0.5406,
+    "median_household_income": 67662.0
+   },
+   "27155": {
+    "married_couple_share": 0.4805,
+    "median_household_income": 62989.0
+   },
+   "27157": {
+    "married_couple_share": 0.5848,
+    "median_household_income": 82007.0
+   },
+   "27159": {
+    "married_couple_share": 0.4465,
+    "median_household_income": 61467.0
+   },
+   "27161": {
+    "married_couple_share": 0.5441,
+    "median_household_income": 76261.0
+   },
+   "27163": {
+    "married_couple_share": 0.567,
+    "median_household_income": 115345.0
+   },
+   "27165": {
+    "married_couple_share": 0.5051,
+    "median_household_income": 71699.0
+   },
+   "27167": {
+    "married_couple_share": 0.5002,
+    "median_household_income": 71410.0
+   },
+   "27169": {
+    "married_couple_share": 0.4398,
+    "median_household_income": 70744.0
+   },
+   "27171": {
+    "married_couple_share": 0.596,
+    "median_household_income": 107209.0
+   },
+   "27173": {
+    "married_couple_share": 0.5403,
+    "median_household_income": 74000.0
+   }
+  },
+  "source": "ACS 2020-2024 5-year, tables B19013 and B11001 (fiscal_acs5_values)"
+ },
  "rates": {
   "local_sales_tax": {},
   "local_transfer_tax_split": null,
   "not_read": {
-   "_all": "Minnesota's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard."
+   "local_sales_tax": "County and city sales tax rates are not read in this pass, so local sales tax on materials is not counted.",
+   "realty_transfer_tax_local": "The Hennepin and Ramsey county Environmental Response Fund tax (0.01 percent) is not counted as a local line in this pass."
   },
-  "rates": {}
+  "rates": {
+   "personal_income_tax": {
+    "brackets": {
+     "joint": [
+      [
+       48700,
+       0.0535
+      ],
+      [
+       193480,
+       0.068
+      ],
+      [
+       337930,
+       0.0785
+      ],
+      [
+       null,
+       0.0985
+      ]
+     ],
+     "single": [
+      [
+       33310,
+       0.0535
+      ],
+      [
+       109430,
+       0.068
+      ],
+      [
+       203150,
+       0.0785
+      ],
+      [
+       null,
+       0.0985
+      ]
+     ]
+    },
+    "citation": "Minn. Stat. 290.06, subd. 2c (rates and brackets, adjusted yearly for inflation), as published by the Department of Revenue for tax year 2026; standard deduction under Minn. Stat. 290.0123",
+    "exemption": {
+     "joint": 0,
+     "single": 0
+    },
+    "income_basis": "ACS 2020-2024 5-year B19013 (median household income) and B11001 (married-couple share of households), county",
+    "label": "estimated",
+    "screen_note": "Uses the 2026 brackets the Department of Revenue publishes; later yearly inflation changes are not counted.",
+    "source": "fiscal_mn_tax_rates (Minnesota Department of Revenue, 2026 income tax brackets, standard deduction and dependent exemption amounts)",
+    "standard_deduction": {
+     "joint": 30600,
+     "single": 15300
+    },
+    "value": null,
+    "why_estimated": "The brackets and standard deductions are the Department of Revenue's published 2026 figures; Minnesota has no personal exemption for the filer (only a dependent exemption), so 0 is used and the rate leans high for households with dependents. The household the rate is worked out for (the county median household income, married couples filing jointly and other households singly, no dependents, standard deduction) is an assumption, applied to construction wages."
+   },
+   "realty_transfer_tax_state": {
+    "citation": "Minn. Stat. 287.21",
+    "label": "measured",
+    "note": "0.33 percent of the net price in every county; the added 0.01 percent in Hennepin and Ramsey counties is a county tax and is not counted, so the amount there leans low. The share of the deed tax a county keeps is not read, so all of it is shown as state revenue.",
+    "source": "fiscal_mn_tax_rates (Minnesota Department of Revenue, Deed Tax Rate page)",
+    "value": 0.0033
+   },
+   "sales_use_tax_state": {
+    "citation": "Minn. Stat. 297A.62, subd. 1 and 1a",
+    "label": "measured",
+    "note": "Applied to building materials as for the other states; Minnesota guidance on how contractors are taxed on materials was not read; local sales taxes are not added.",
+    "source": "fiscal_mn_tax_rates (Minnesota Department of Revenue, Sales and Use Tax, Taxes and Rates page)",
+    "value": 0.06875
+   }
+  }
  },
  "rates_not_available": null,
  "reproduce": {
@@ -12397,6 +12851,8 @@
   "fiscal_acs5_values": {
    "access_date": "2026-11-08",
    "files": {
+    "acsdt5y2024-b11001.dat": "2026-11-11",
+    "acsdt5y2024-b19013.dat": "2026-11-11",
     "acsdt5y2024-b25077.dat": "2026-11-11",
     "acsdt5y2024-b25103.dat": "2026-11-11",
     "acsdt5y2024-b25107.dat": "2026-11-11"
@@ -12465,6 +12921,20 @@
    "terms_url": "https://www.census.gov/about/policies/open-gov/open-data.html",
    "url": "https://www2.census.gov/programs-surveys/gov-finances/tables/2022/",
    "version": "2022 Census of Governments: Finance, individual unit file as posted 2026-08-04 (data file dated 2026-07-15)"
+  },
+  "fiscal_mn_tax_rates": {
+   "access_date": "2026-12-10",
+   "files": {
+    "deed-tax-rate.html": "2026-12-10",
+    "inflation-2026.html": "2026-12-10",
+    "sales-taxes-and-rates.html": "2026-12-10"
+   },
+   "license": "Public government record; statutory tax rates are facts of law (Minn. Stat. 297A.62, 290.06, 287.21), stated with citation",
+   "name": "Minnesota Department of Revenue tax pages (state sales and use tax, individual income tax brackets and standard deduction, deed tax) for the fiscal calculation",
+   "publisher": "State of Minnesota, Department of Revenue",
+   "terms_url": "https://www.revenue.state.mn.us/use-information",
+   "url": "https://www.revenue.state.mn.us/",
+   "version": "Pages as read 2026-12-10"
   },
   "fiscal_school_finance_2023": {
    "access_date": "2026-11-08",

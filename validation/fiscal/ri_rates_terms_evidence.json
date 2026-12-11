@@ -1,0 +1,42 @@
+{
+ "what": "RATES_RI reads (pipeline/terms_hunt.py); bodies in outputs/fiscal_terms/raw/<sha256>.bin",
+ "reads": {
+  "fiscal_ri_tax_rates": [
+   {
+    "url": "https://tax.ri.gov/",
+    "accessed_utc": "2026-12-10T23:50:08Z",
+    "verdict": "read",
+    "bytes": 91774,
+    "sha256": "698377fec7f13352f03285bd5990fdd21ea7ec19b5fe6cbf22b7d09f185b8a5c"
+   },
+   {
+    "url": "https://www.ri.gov/policies/",
+    "accessed_utc": "2026-12-10T23:50:16Z",
+    "verdict": "read",
+    "bytes": 22552,
+    "sha256": "4a90d86a6faf703f79f6c578233f882fb7684a32405e167d886682cef30b8651"
+   },
+   {
+    "url": "https://www.ri.gov/policies/copyright/",
+    "accessed_utc": "2026-12-10T23:50:29Z",
+    "verdict": "read",
+    "bytes": 23462,
+    "sha256": "f14f02a6fc929f387f07ce8ddc83b7ee7d53e4b01dfd7ddcd93a216d518ca31b"
+   },
+   {
+    "url": "https://www.ri.gov/policies/disclaimer/",
+    "accessed_utc": "2026-12-10T23:50:33Z",
+    "verdict": "read",
+    "bytes": 23574,
+    "sha256": "fbe7b399dee0df4fb3993a4beb0fc61a02d0aac16ae7ebd900dc1742b6175621"
+   },
+   {
+    "url": "https://www.ri.gov/policies/legal/",
+    "accessed_utc": "2026-12-10T23:50:34Z",
+    "verdict": "read",
+    "bytes": 25547,
+    "sha256": "db0b8a815e8e4e01fc47f958e25c3c68ecaa28dedb4458527eef7ef7b5b2e20e"
+   }
+  ]
+ }
+}

@@ -3333,15 +3333,46 @@
    "file": "EC2223BASIC.zip",
    "sha256": "a6e36d8584616ac18009ecf6b6473b5df3bd3b3c6ef24fc2b6037f7e6f9e9e4e",
    "source": "census_econ_census_construction"
+  },
+  {
+   "bytes": 994252,
+   "file": "title39.pdf",
+   "sha256": "f5d0b10433ddd2e7b135e3f53a87496f0bd705dcd1981807a70478a6ce338ede",
+   "source": "fiscal_wy_tax_rates"
   }
  ],
  "rates": {
+  "levies_none": {
+   "local_income_tax": {
+    "citation": "W.S. 39-12-101",
+    "source": "fiscal_wy_tax_rates (Wyoming Statutes 39-12-101)",
+    "why": "No county, city or town in Wyoming may tax wages or other income, because the state reserves that field to itself and levies no such tax."
+   },
+   "personal_income_tax": {
+    "citation": "W.S. 39-7-101 (repealed 1998); W.S. 39-12-101 (state preemption of income taxes)",
+    "source": "fiscal_wy_tax_rates (Wyoming Statutes Title 39, chapters 7 and 12)",
+    "why": "Wyoming levies no income tax; its statutes on taxation hold no income tax (the old income tax chapter is repealed), and the state reserves the field so no local government may tax wages either."
+   },
+   "realty_transfer_tax_state": {
+    "citation": "W.S. Title 39, chapters 1 to 23",
+    "source": "fiscal_wy_tax_rates (Wyoming Statutes Title 39, Taxation and Revenue)",
+    "why": "Wyoming levies no real estate transfer tax; its statutes on taxation (Title 39) contain no tax or fee on transferring real estate."
+   }
+  },
   "local_sales_tax": {},
   "local_transfer_tax_split": null,
   "not_read": {
-   "_all": "Wyoming's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard."
+   "local_sales_tax": "County sales tax rates are not read in this pass, so local sales tax on materials is not counted."
   },
-  "rates": {}
+  "rates": {
+   "sales_use_tax_state": {
+    "citation": "W.S. 39-15-104(a) and (b)",
+    "label": "measured",
+    "note": "Applied to building materials as for the other states; Wyoming guidance on how contractors are taxed on materials was not read. The state shares part of this revenue with counties, cities and towns (W.S. 39-15-111), which is not split out here. County sales taxes are not added.",
+    "source": "fiscal_wy_tax_rates (Wyoming Statutes 39-15-104, taxation rate)",
+    "value": 0.04
+   }
+  }
  },
  "rates_not_available": null,
  "reproduce": {
@@ -3445,6 +3476,18 @@
    "terms_url": "https://www.census.gov/about/policies/open-gov/open-data.html",
    "url": "https://www2.census.gov/programs-surveys/school-finances/tables/2023/secondary-education-finance/",
    "version": "FY 2023 (school year 2022-23)"
+  },
+  "fiscal_wy_tax_rates": {
+   "access_date": "2026-12-10",
+   "files": {
+    "title39.pdf": "2026-12-10"
+   },
+   "license": "Public government record; statutory tax rates are facts of law (W.S. Title 39), stated with citation",
+   "name": "Wyoming Statutes Title 39 (Taxation and Revenue), as published by the Wyoming Legislature, for the fiscal calculation",
+   "publisher": "State of Wyoming, Legislature (Legislative Service Office)",
+   "terms_url": "https://wyoleg.gov/",
+   "url": "https://wyoleg.gov/statutes/compress/title39.pdf",
+   "version": "Pages as read 2026-12-10"
   }
  },
  "state": {

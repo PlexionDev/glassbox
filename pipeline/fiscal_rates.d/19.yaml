@@ -1,0 +1,70 @@
+fips: "19"
+usps: ia
+status: complete
+status_reason: Sales, income and transfer tax rates read from the Iowa Department of Revenue and the Iowa Code.
+evidence: validation/fiscal/ia_rates_terms_evidence.json
+source:
+  id: fiscal_ia_tax_rates
+  name: Iowa Department of Revenue tax pages (state sales and use tax, individual income tax rate) and Iowa Code chapter 428A (real estate transfer tax) for the fiscal calculation
+  publisher: State of Iowa, Department of Revenue; Iowa General Assembly
+  fiscal_only: true
+  url: https://revenue.iowa.gov/iowa-sales-and-use-tax-guide
+  files: "Iowa Department of Revenue pages and the Iowa Code chapter 428A page, as listed in pipeline/fiscal_rates.d/19.yaml pages"
+  license: Public government record; statutory tax rates are facts of law (Iowa Code 422.5A, 423.2, 428A.1), stated with citation
+  license_status: conditional-documented
+  conditions: >-
+    The State of Iowa website policies (www.iowa.gov/policies, linked from every Department of Revenue page) give
+    information as is, without warranty, and set no restriction on reading, automated access or reuse; the Iowa
+    Legislature disclaimer gives legislative information as is; only the published statutory rates are used, each
+    cited to its page and statute (validation/fiscal/ia_rates_terms_evidence.json).
+  terms_url: https://www.iowa.gov/policies
+  version: "Pages as read 2026-12-10"
+  access_date: 2026-12-10
+  access_method: http_download
+  cleaning: >-
+    Rates read from the pages and checked in code against the stated text (pipeline/fiscal_rates.d/19.yaml).
+  limitations: >-
+    Local option sales tax rates (city and county) are not read; contractor treatment of building materials is not
+    read; school district income surtaxes on wages are not read.
+access:
+  - host: revenue.iowa.gov
+    used_by: pipeline/fiscal_fetch.py (D-460 follow-up; Iowa Department of Revenue tax rate pages for the fiscal calculation)
+    terms_basis: "State of Iowa website policies (www.iowa.gov/policies, linked from the revenue.iowa.gov footer, read 2026-12-10 through the guard, validation/fiscal/ia_rates_terms_evidence.json): information 'is provided as is without warranty of any kind'; no clause restricts reading or automated access; only statutory tax rates (facts of law) are used, each cited to its page and statute; robots.txt checked by the guard"
+pages:
+  - {url: "https://revenue.iowa.gov/press-release/2025-10-21/idr-announces-2026-individual-income-tax-and-interest-rates", file: "press_2026_rates.html"}
+  - {url: "https://revenue.iowa.gov/iowa-sales-and-use-tax-guide", file: "sales_use_tax_guide.html"}
+  - {url: "https://www.legis.iowa.gov/docs/code/2026/428A.html", file: "code_428A.html"}
+rates_entry:
+  name: Iowa
+  rates:
+    personal_income_tax:
+      value: 0.038
+      label: measured
+      source: "fiscal_ia_tax_rates (Iowa Department of Revenue, press release of 2025-10-21, 2026 individual income tax rate)"
+      page: press_2026_rates.html
+      must_contain: ["Iowa law provides for a flat tax rate of 3.8 percent.", "In 2026, all levels of taxable individual income will be subject to this rate."]
+      citation: Iowa Code 422.5A, as amended by 2024 Iowa Acts, Senate File 2442 (flat rate of 3.8 percent from tax year 2025)
+    sales_use_tax_state:
+      value: 0.06
+      label: measured
+      source: "fiscal_ia_tax_rates (Iowa Department of Revenue, Iowa Sales and Use Tax Guide)"
+      page: sales_use_tax_guide.html
+      must_contain: ["Iowa law imposes both a sales tax and a use tax. The rate for both is 6%", "The state sales tax and use tax rates are the same. The rate is 6%."]
+      citation: Iowa Code 423.2 (sales tax) and 423.5 (use tax)
+      note: Applied to building materials as for the other states; Iowa guidance on how contractors are taxed on materials (the Iowa Contractors Guide) was not read. Local option sales taxes are not added.
+    realty_transfer_tax_state:
+      value: 0.001324
+      label: estimated
+      source: "fiscal_ia_tax_rates (Iowa Code chapter 428A, Real Estate Transfer Tax, 2026 Code)"
+      page: code_428A.html
+      must_contain:
+        - "the tax is eighty cents for each five hundred dollars or fractional part of five hundred dollars in excess of five hundred dollars"
+        - "remit to the department of revenue eighty-two and three-fourths percent of the receipts from the real estate transfer tax"
+        - "The county recorder shall deposit the remaining seventeen and one-fourth percent of the receipts in the county general fund."
+      citation: Iowa Code 428A.1 (rate of 80 cents per 500 dollars above the first 500 dollars) and 428A.8 (82.75 percent remitted to the state, 17.25 percent kept by the county)
+      note: The tax is 80 cents per 500 dollars of price above the first 500 dollars, 0.16 percent; the state's share is 82.75 percent of it, about 0.1324 percent of the price, which is the figure used. The county's 17.25 percent share is not counted, and the first 500 dollars exempt is ignored, a negligible amount on a home.
+  levies_none: {}
+  not_read:
+    local_sales_tax: Local option sales tax rates (1 percent in most cities and counties, set place by place) are not read in this pass, so local sales tax on materials is not counted.
+    realty_transfer_tax_local: The county keeps 17.25 percent of the Iowa real estate transfer tax for its general fund (about 0.0276 percent of the price); that county share is not counted, because the run has no county line for transfer tax.
+    local_income_tax: Iowa school district income surtaxes (a percent of state income tax, set district by district) are not read in this pass, so local income tax on construction wages is not counted.

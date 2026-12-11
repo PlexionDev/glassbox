@@ -11875,15 +11875,64 @@
    "file": "EC2223BASIC.zip",
    "sha256": "a6e36d8584616ac18009ecf6b6473b5df3bd3b3c6ef24fc2b6037f7e6f9e9e4e",
    "source": "census_econ_census_construction"
+  },
+  {
+   "bytes": 33127,
+   "file": "mcl-206-51.html",
+   "sha256": "bc03445460a986a5d3493c8d0943eadc3b65bf50aff79b5422bf9f75b22b278c",
+   "source": "fiscal_mi_tax_rates"
+  },
+  {
+   "bytes": 22669,
+   "file": "mcl-205-52.html",
+   "sha256": "77231a7d17a8c2a0522d45d892a55fe3609b2f4aed49f6db775bd703b2b2a482",
+   "source": "fiscal_mi_tax_rates"
+  },
+  {
+   "bytes": 40795,
+   "file": "mcl-205-93.html",
+   "sha256": "1d6e6864ec7559b1d179bd7a465a7c3a15e3e387d717fbd102576db36196bb02",
+   "source": "fiscal_mi_tax_rates"
+  },
+  {
+   "bytes": 20583,
+   "file": "mcl-207-525.html",
+   "sha256": "3ddfd092a333fa1d4e53a703fc117df618d94fd46d6c63cf239392d592b39068",
+   "source": "fiscal_mi_tax_rates"
   }
  ],
  "rates": {
   "local_sales_tax": {},
   "local_transfer_tax_split": null,
   "not_read": {
-   "_all": "Michigan's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard."
+   "local_income_tax": "City income taxes (levied by some Michigan cities) are not read in this pass, so local income tax on construction wages is not counted.",
+   "local_sales_tax": "Whether any county or city sales tax applies in Michigan is not read from a checked page in this pass, so local sales tax on materials is not counted.",
+   "realty_transfer_tax_local": "The county real estate transfer tax (55 cents per $500 of value, more in a county of 2,000,000 people or more, MCL 207.504) goes to the county, which this calculation does not yet carry as a transfer tax level, so it is not counted."
   },
-  "rates": {}
+  "rates": {
+   "personal_income_tax": {
+    "citation": "MCL 206.51(1)(b)",
+    "label": "measured",
+    "note": "A flat rate on taxable income; the personal exemption (adjusted each year for inflation by the Department of Treasury) is not deducted, because the yearly amount is not stated in the statute and the Treasury site refuses automated access, so the amount leans high.",
+    "screen_note": "Uses the 4.25 percent rate in the statute; a reduction the statute allows in a year when state revenue grows faster than inflation is not counted.",
+    "source": "fiscal_mi_tax_rates (Michigan Compiled Laws, section 206.51, Income Tax Act of 1967)",
+    "value": 0.0425
+   },
+   "realty_transfer_tax_state": {
+    "citation": "MCL 207.525(1)",
+    "label": "measured",
+    "note": "$3.75 per $500 of value, 0.75 percent, paid by the seller; all of it is state revenue.",
+    "source": "fiscal_mi_tax_rates (Michigan Compiled Laws, section 207.525, State Real Estate Transfer Tax Act)",
+    "value": 0.0075
+   },
+   "sales_use_tax_state": {
+    "citation": "MCL 205.52(1) (sales tax) and 205.93(1) (use tax)",
+    "label": "measured",
+    "note": "Applied to building materials as for the other states; Michigan guidance on how contractors are taxed on materials was not read. Local sales taxes are not added.",
+    "source": "fiscal_mi_tax_rates (Michigan Compiled Laws, sections 205.52 and 205.93, General Sales Tax Act and Use Tax Act)",
+    "value": 0.06
+   }
+  }
  },
  "rates_not_available": null,
  "reproduce": {
@@ -11975,6 +12024,21 @@
    "terms_url": "https://www.census.gov/about/policies/open-gov/open-data.html",
    "url": "https://www2.census.gov/programs-surveys/gov-finances/tables/2022/",
    "version": "2022 Census of Governments: Finance, individual unit file as posted 2026-08-04 (data file dated 2026-07-15)"
+  },
+  "fiscal_mi_tax_rates": {
+   "access_date": "2026-12-10",
+   "files": {
+    "mcl-205-52.html": "2026-12-10",
+    "mcl-205-93.html": "2026-12-10",
+    "mcl-206-51.html": "2026-12-10",
+    "mcl-207-525.html": "2026-12-10"
+   },
+   "license": "Official statute text, a public record; statutory tax rates are facts of law (MCL 205.52, 205.93, 206.51, 207.504, 207.525), stated with citation",
+   "name": "Michigan Compiled Laws sections on the general sales tax, use tax, income tax and real estate transfer taxes, for the fiscal calculation",
+   "publisher": "State of Michigan, Legislature (Legislative Service Bureau)",
+   "terms_url": "https://legislature.mi.gov/Home/AutomatedDataCollectionPolicy",
+   "url": "https://legislature.mi.gov/Laws/MCL?objectName=mcl-206-51",
+   "version": "Pages as read 2026-12-10"
   },
   "fiscal_school_finance_2023": {
    "access_date": "2026-11-08",

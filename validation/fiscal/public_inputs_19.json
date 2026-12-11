@@ -13921,15 +13921,56 @@
    "file": "EC2223BASIC.zip",
    "sha256": "a6e36d8584616ac18009ecf6b6473b5df3bd3b3c6ef24fc2b6037f7e6f9e9e4e",
    "source": "census_econ_census_construction"
+  },
+  {
+   "bytes": 303216,
+   "file": "press_2026_rates.html",
+   "sha256": "c6f80d3dee916aa111973741de02c1972c5314ad605eb07f2e991d4402cb0017",
+   "source": "fiscal_ia_tax_rates"
+  },
+  {
+   "bytes": 263888,
+   "file": "sales_use_tax_guide.html",
+   "sha256": "0e5c813ce91115590dfc03c8d55937343b7337c492f2b26f555c4a3fb36477cd",
+   "source": "fiscal_ia_tax_rates"
+  },
+  {
+   "bytes": 319771,
+   "file": "code_428A.html",
+   "sha256": "7fd3ce870d1a16a7b9d3149f38b6c4b5975907626c1bf88d457183a59a1d9ebd",
+   "source": "fiscal_ia_tax_rates"
   }
  ],
  "rates": {
   "local_sales_tax": {},
   "local_transfer_tax_split": null,
   "not_read": {
-   "_all": "Iowa's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard."
+   "local_income_tax": "Iowa school district income surtaxes (a percent of state income tax, set district by district) are not read in this pass, so local income tax on construction wages is not counted.",
+   "local_sales_tax": "Local option sales tax rates (1 percent in most cities and counties, set place by place) are not read in this pass, so local sales tax on materials is not counted.",
+   "realty_transfer_tax_local": "The county keeps 17.25 percent of the Iowa real estate transfer tax for its general fund (about 0.0276 percent of the price); that county share is not counted, because the run has no county line for transfer tax."
   },
-  "rates": {}
+  "rates": {
+   "personal_income_tax": {
+    "citation": "Iowa Code 422.5A, as amended by 2024 Iowa Acts, Senate File 2442 (flat rate of 3.8 percent from tax year 2025)",
+    "label": "measured",
+    "source": "fiscal_ia_tax_rates (Iowa Department of Revenue, press release of 2025-10-21, 2026 individual income tax rate)",
+    "value": 0.038
+   },
+   "realty_transfer_tax_state": {
+    "citation": "Iowa Code 428A.1 (rate of 80 cents per 500 dollars above the first 500 dollars) and 428A.8 (82.75 percent remitted to the state, 17.25 percent kept by the county)",
+    "label": "estimated",
+    "note": "The tax is 80 cents per 500 dollars of price above the first 500 dollars, 0.16 percent; the state's share is 82.75 percent of it, about 0.1324 percent of the price, which is the figure used. The county's 17.25 percent share is not counted, and the first 500 dollars exempt is ignored, a negligible amount on a home.",
+    "source": "fiscal_ia_tax_rates (Iowa Code chapter 428A, Real Estate Transfer Tax, 2026 Code)",
+    "value": 0.001324
+   },
+   "sales_use_tax_state": {
+    "citation": "Iowa Code 423.2 (sales tax) and 423.5 (use tax)",
+    "label": "measured",
+    "note": "Applied to building materials as for the other states; Iowa guidance on how contractors are taxed on materials (the Iowa Contractors Guide) was not read. Local option sales taxes are not added.",
+    "source": "fiscal_ia_tax_rates (Iowa Department of Revenue, Iowa Sales and Use Tax Guide)",
+    "value": 0.06
+   }
+  }
  },
  "rates_not_available": null,
  "reproduce": {
@@ -14021,6 +14062,20 @@
    "terms_url": "https://www.census.gov/about/policies/open-gov/open-data.html",
    "url": "https://www2.census.gov/programs-surveys/gov-finances/tables/2022/",
    "version": "2022 Census of Governments: Finance, individual unit file as posted 2026-08-04 (data file dated 2026-07-15)"
+  },
+  "fiscal_ia_tax_rates": {
+   "access_date": "2026-12-10",
+   "files": {
+    "code_428A.html": "2026-12-10",
+    "press_2026_rates.html": "2026-12-10",
+    "sales_use_tax_guide.html": "2026-12-10"
+   },
+   "license": "Public government record; statutory tax rates are facts of law (Iowa Code 422.5A, 423.2, 428A.1), stated with citation",
+   "name": "Iowa Department of Revenue tax pages (state sales and use tax, individual income tax rate) and Iowa Code chapter 428A (real estate transfer tax) for the fiscal calculation",
+   "publisher": "State of Iowa, Department of Revenue; Iowa General Assembly",
+   "terms_url": "https://www.iowa.gov/policies",
+   "url": "https://revenue.iowa.gov/iowa-sales-and-use-tax-guide",
+   "version": "Pages as read 2026-12-10"
   },
   "fiscal_school_finance_2023": {
    "access_date": "2026-11-08",

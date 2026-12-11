@@ -1,0 +1,8 @@
+{
+  "source_id": "fiscal_co_tax_rates",
+  "note": "terms_basis and release_label values starting '#' are keys of 'texts' in the index",
+  "releases": [
+    {"source_id":"fiscal_co_tax_rates","file":"individual-income-tax.html","url":"https://content.leg.colorado.gov/agencies/legislative-council-staff/individual-income-tax%C2%A0","downloaded_at":"2026-12-10T23:38:02.639832+00:00","download_date":"2026-12-10","date_basis":"recorded at acquisition","archived_at":"2026-12-10T23:38:02.639934+00:00","sha256":"81269fc01ad5023f89b4ca56f892214de933d461513f5b6ddef5fb662c7d7426","bytes":61717,"archive_path":"fiscal_co_tax_rates/2026-12-10/individual-income-tax.html","release_label":"#1f0bd53d25","publisher_last_modified":"Thu, 10 Dec 2026 22:57:22 GMT","terms_basis":"#2890f105ae","checks":[]},
+    {"source_id":"fiscal_co_tax_rates","file":"sales-and-use-tax.html","url":"https://content.leg.colorado.gov/agencies/legislative-council-staff/sales-and-use-taxes%C2%A0","downloaded_at":"2026-12-10T23:38:23.837021+00:00","download_date":"2026-12-10","date_basis":"recorded at acquisition","archived_at":"2026-12-10T23:38:23.837054+00:00","sha256":"6923a77e7e4f12da90eb38122b740566a5e359267512d8138b4688c950bc5612","bytes":55313,"archive_path":"fiscal_co_tax_rates/2026-12-10/sales-and-use-tax.html","release_label":"#1f0bd53d25","publisher_last_modified":"Thu, 10 Dec 2026 23:13:46 GMT","terms_basis":"#2890f105ae"}
+  ]
+}

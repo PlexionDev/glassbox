@@ -2108,15 +2108,170 @@
    "file": "EC2223BASIC.zip",
    "sha256": "a6e36d8584616ac18009ecf6b6473b5df3bd3b3c6ef24fc2b6037f7e6f9e9e4e",
    "source": "census_econ_census_construction"
+  },
+  {
+   "bytes": 76086,
+   "file": "32-5822.html",
+   "sha256": "8e98c42289a421b9a628cb19b3866d2340b45a50953fd4498fa731a8d98559d8",
+   "source": "fiscal_vt_tax_rates"
+  },
+  {
+   "bytes": 114221,
+   "file": "32-5811.html",
+   "sha256": "8b295969e9e7b8a9676c2c68d09fd3d80f5723f84363e192ee35ca441f0a0d34",
+   "source": "fiscal_vt_tax_rates"
+  },
+  {
+   "bytes": 62253,
+   "file": "32-9771.html",
+   "sha256": "1eb51b0676b872fce319d03a224be31b5ea4379428c64ed2bffbfc1d116f717e",
+   "source": "fiscal_vt_tax_rates"
+  },
+  {
+   "bytes": 17917916,
+   "file": "acsdt5y2024-b19013.dat",
+   "sha256": "b25a176b0e6c339b6f3a2a0d3d8446bf06f5f080b4395993ec9a8313efb1c229",
+   "source": "fiscal_acs5_values"
+  },
+  {
+   "bytes": 45827971,
+   "file": "acsdt5y2024-b11001.dat",
+   "sha256": "77200c3d9c0d99773bc7f78208bc96f25170e5d4d175a5de320620b478ceaff5",
+   "source": "fiscal_acs5_values"
   }
  ],
+ "income_basis": {
+  "counties": {
+   "50001": {
+    "married_couple_share": 0.5061,
+    "median_household_income": 89639.0
+   },
+   "50003": {
+    "married_couple_share": 0.4631,
+    "median_household_income": 73325.0
+   },
+   "50005": {
+    "married_couple_share": 0.4709,
+    "median_household_income": 69970.0
+   },
+   "50007": {
+    "married_couple_share": 0.4363,
+    "median_household_income": 96759.0
+   },
+   "50009": {
+    "married_couple_share": 0.4555,
+    "median_household_income": 59294.0
+   },
+   "50011": {
+    "married_couple_share": 0.5191,
+    "median_household_income": 81313.0
+   },
+   "50013": {
+    "married_couple_share": 0.5468,
+    "median_household_income": 97396.0
+   },
+   "50015": {
+    "married_couple_share": 0.4524,
+    "median_household_income": 74908.0
+   },
+   "50017": {
+    "married_couple_share": 0.491,
+    "median_household_income": 82232.0
+   },
+   "50019": {
+    "married_couple_share": 0.4867,
+    "median_household_income": 70103.0
+   },
+   "50021": {
+    "married_couple_share": 0.458,
+    "median_household_income": 68616.0
+   },
+   "50023": {
+    "married_couple_share": 0.4574,
+    "median_household_income": 83449.0
+   },
+   "50025": {
+    "married_couple_share": 0.4208,
+    "median_household_income": 72217.0
+   },
+   "50027": {
+    "married_couple_share": 0.4934,
+    "median_household_income": 77594.0
+   }
+  },
+  "source": "ACS 2020-2024 5-year, tables B19013 and B11001 (fiscal_acs5_values)"
+ },
  "rates": {
   "local_sales_tax": {},
   "local_transfer_tax_split": null,
   "not_read": {
-   "_all": "Vermont's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard."
+   "local_sales_tax": "Local option sales tax rates (charged by some towns) are not read in this pass, so local sales tax on materials is not counted.",
+   "realty_transfer_tax_state": "Vermont's property transfer tax depends on the price and on whether the buyer will live in the home (0.5 percent of the first $200,000 of a principal residence and 1.25 percent above that, more for homes not lived in by the buyer, plus a clean water surcharge), and the calculation takes a single rate, so transfer tax on resales is not counted."
   },
-  "rates": {}
+  "rates": {
+   "personal_income_tax": {
+    "brackets": {
+     "joint": [
+      [
+       64600,
+       0.0335
+      ],
+      [
+       156150,
+       0.066
+      ],
+      [
+       237950,
+       0.076
+      ],
+      [
+       null,
+       0.0875
+      ]
+     ],
+     "single": [
+      [
+       38700,
+       0.0335
+      ],
+      [
+       93700,
+       0.066
+      ],
+      [
+       195450,
+       0.076
+      ],
+      [
+       null,
+       0.0875
+      ]
+     ]
+    },
+    "citation": "32 V.S.A. 5822(a) (rates and brackets) and 5822(b)(2) (inflation adjustment); 32 V.S.A. 5811(21)(C) and (D) (standard deduction and personal exemption, adjusted for inflation from 2018)",
+    "exemption": {
+     "joint": 8300,
+     "single": 4150
+    },
+    "income_basis": "ACS 2020-2024 5-year B19013 (median household income) and B11001 (married-couple share of households), county",
+    "label": "estimated",
+    "screen_note": "Uses the bracket and deduction amounts written in the statute, before the yearly inflation increases, so the income tax on wages leans high.",
+    "source": "fiscal_vt_tax_rates (Vermont Statutes Online, 32 V.S.A. 5822, tax rate tables; 32 V.S.A. 5811(21), standard deduction and personal exemption)",
+    "standard_deduction": {
+     "joint": 12000,
+     "single": 6000
+    },
+    "value": null,
+    "why_estimated": "The brackets, standard deductions and personal exemptions are the amounts written in the statute; the law raises them each year for inflation, and the current figures are published only on the Department of Taxes site, which refuses automated access, so the statute amounts are used and the rate leans high. The household the rate is worked out for (the county median household income, married couples filing jointly and other households singly, no dependents, standard deduction) is an assumption, applied to construction wages. The minimum tax for incomes over $150,000 is not counted."
+   },
+   "sales_use_tax_state": {
+    "citation": "32 V.S.A. 9771",
+    "label": "measured",
+    "note": "Applied to building materials as for the other states; Vermont guidance on how contractors are taxed on materials was not read. Local option sales taxes are not added.",
+    "source": "fiscal_vt_tax_rates (Vermont Statutes Online, 32 V.S.A. 9771, imposition of sales tax)",
+    "value": 0.06
+   }
+  }
  },
  "rates_not_available": null,
  "reproduce": {
@@ -2140,6 +2295,8 @@
   "fiscal_acs5_values": {
    "access_date": "2026-11-08",
    "files": {
+    "acsdt5y2024-b11001.dat": "2026-11-11",
+    "acsdt5y2024-b19013.dat": "2026-11-11",
     "acsdt5y2024-b25077.dat": "2026-11-11",
     "acsdt5y2024-b25103.dat": "2026-11-11",
     "acsdt5y2024-b25107.dat": "2026-11-11"
@@ -2220,6 +2377,20 @@
    "terms_url": "https://www.census.gov/about/policies/open-gov/open-data.html",
    "url": "https://www2.census.gov/programs-surveys/school-finances/tables/2023/secondary-education-finance/",
    "version": "FY 2023 (school year 2022-23)"
+  },
+  "fiscal_vt_tax_rates": {
+   "access_date": "2026-12-10",
+   "files": {
+    "32-5811.html": "2026-12-10",
+    "32-5822.html": "2026-12-10",
+    "32-9771.html": "2026-12-10"
+   },
+   "license": "Public government record; statutory tax rates are facts of law (32 V.S.A.), stated with citation",
+   "name": "Vermont Statutes Online, Title 32 (Taxation and Finance) sections on the sales and use tax, the income tax and the property transfer tax, for the fiscal calculation",
+   "publisher": "State of Vermont, General Assembly (Office of Legislative Council)",
+   "terms_url": "https://legislature.vermont.gov/home/site-resources/disclaimers",
+   "url": "https://legislature.vermont.gov/statutes/title/32",
+   "version": "Pages as read 2026-12-10"
   }
  },
  "state": {

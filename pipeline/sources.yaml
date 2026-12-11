@@ -2453,3 +2453,807 @@ sources:
       National only (regional months' supply is not published in this table). The latest months are first estimates and
       are revised in later releases. Shown as context only; no estimate reads it and Glassbox never maps it to an
       economy.
+
+  - id: fiscal_nj_tax_rates
+    name: New Jersey Division of Taxation pages (state sales and use tax, gross income tax rate schedules and exemptions) for
+      the fiscal calculation
+    publisher: State of New Jersey, Department of the Treasury, Division of Taxation
+    fiscal_only: true
+    url: https://www.nj.gov/treasury/taxation/
+    files: New Jersey Division of Taxation pages, as listed in pipeline/fiscal_rates.d/34.yaml pages
+    license: Public government record; statutory tax rates are facts of law (N.J.S.A. 54:32B-3, 54A:2-1, 54A:3-1), stated with
+      citation
+    license_status: conditional-documented
+    conditions: The State of New Jersey Legal Statement and Disclaimers page says anyone may view, copy or distribute State
+      information found on the site without obligation to the State, unless a particular item states a restriction; no clause
+      restricts reading or automated access; only the published statutory rates are used, each cited to its page and statute
+      (validation/fiscal/nj_rates_terms_evidence.json).
+    terms_url: https://www.nj.gov/nj/legal.shtml
+    version: Pages as read 2026-12-10
+    access_date: 2026-12-10
+    access_method: http_download
+    cleaning: Rates read from the pages and checked in code against the stated text (pipeline/fiscal_rates.d/34.yaml).
+    limitations: The realty transfer fee (graduated by price, split between the State and the county) is not read as a single
+      rate, so transfer tax on resales is not counted; reduced sales tax rates in Urban Enterprise Zones are not read.
+
+  - id: fiscal_ma_tax_rates
+    name: Massachusetts General Laws, chapters 62 (income tax), 64H (sales tax) and 64D (deeds excise), for the fiscal calculation
+    publisher: Commonwealth of Massachusetts, General Court
+    fiscal_only: true
+    url: https://malegislature.gov/Laws/GeneralLaws
+    files: Official General Laws pages (HTML) on malegislature.gov, as listed in pipeline/fiscal_rates.d/25.yaml pages
+    license: Official statute text, a public record; statutory tax rates are facts of law (M.G.L. c. 62 s. 4, c. 64H s. 2, c.
+      64D s. 1), stated with citation
+    license_status: conditional-documented
+    conditions: 'The General Court Terms and Conditions page forbids reproducing photographs and video without consent and allows
+      material the General Court copyrights (design, layout) only under fair use; no clause restricts reading or automated access.
+      Only the statutory rates in the General Laws text are used, each cited (validation/fiscal/ma_rates_terms_evidence.json).
+      The Department of Revenue site (www.mass.gov) is not read: its robots file answers HTTP 403.'
+    terms_url: https://malegislature.gov/StateHouse/TermsAndConditions
+    version: Pages as read 2026-12-10
+    access_date: 2026-12-10
+    access_method: http_download
+    cleaning: Rates read from the statute pages and checked in code against the stated text (pipeline/fiscal_rates.d/25.yaml).
+    limitations: The Department of Revenue site is not read (robots file refused), so published guidance on contractors and
+      yearly amounts is not used; only statute text is. The wage income tax uses the statute floor rate (5 percent) and the
+      capped personal exemptions, since the yearly figures are stated by the Department of Revenue. The deeds excise is read
+      from c. 64D s. 1 only; any surcharge set elsewhere and any county share are not read.
+
+  - id: fiscal_ia_tax_rates
+    name: Iowa Department of Revenue tax pages (state sales and use tax, individual income tax rate) and Iowa Code chapter 428A
+      (real estate transfer tax) for the fiscal calculation
+    publisher: State of Iowa, Department of Revenue; Iowa General Assembly
+    fiscal_only: true
+    url: https://revenue.iowa.gov/iowa-sales-and-use-tax-guide
+    files: Iowa Department of Revenue pages and the Iowa Code chapter 428A page, as listed in pipeline/fiscal_rates.d/19.yaml
+      pages
+    license: Public government record; statutory tax rates are facts of law (Iowa Code 422.5A, 423.2, 428A.1), stated with citation
+    license_status: conditional-documented
+    conditions: The State of Iowa website policies (www.iowa.gov/policies, linked from every Department of Revenue page) give
+      information as is, without warranty, and set no restriction on reading, automated access or reuse; the Iowa Legislature
+      disclaimer gives legislative information as is; only the published statutory rates are used, each cited to its page and
+      statute (validation/fiscal/ia_rates_terms_evidence.json).
+    terms_url: https://www.iowa.gov/policies
+    version: Pages as read 2026-12-10
+    access_date: 2026-12-10
+    access_method: http_download
+    cleaning: Rates read from the pages and checked in code against the stated text (pipeline/fiscal_rates.d/19.yaml).
+    limitations: Local option sales tax rates (city and county) are not read; contractor treatment of building materials is
+      not read; school district income surtaxes on wages are not read.
+
+  - id: fiscal_tx_tax_rates
+    name: Texas Comptroller of Public Accounts tax pages and publications (state sales and use tax; taxes Texas levies) for
+      the fiscal calculation
+    publisher: State of Texas, Comptroller of Public Accounts
+    fiscal_only: true
+    url: https://comptroller.texas.gov/taxes/sales/
+    files: Texas Comptroller of Public Accounts pages and publications, as listed in pipeline/fiscal_rates.d/48.yaml pages
+    license: Public government record; statutory tax rates are facts of law (Texas Tax Code 151.051), stated with citation
+    license_status: conditional-documented
+    conditions: The Comptroller's Privacy and Security Policy says information on its sites is public domain and may be copied
+      and used as permitted by law, except pictures, official symbols and registered marks; the Link Policy disclaims warranties
+      and sets no restriction on reading or automated access. Only the published statutory rates are used, each cited to its
+      page and statute (validation/fiscal/tx_rates_terms_evidence.json).
+    terms_url: https://comptroller.texas.gov/about/policies/privacy.php
+    version: Pages as read 2026-12-10
+    access_date: 2026-12-10
+    access_method: http_download
+    cleaning: Rates read from the pages and checked in code against the stated text (pipeline/fiscal_rates.d/48.yaml).
+    limitations: Local sales tax rates are not read. The Texas statute site (statutes.capitol.texas.gov) refuses the guard (its
+      robots file is an HTML page), so the constitution is read from the Texas Legislative Council's reference text (tlc.texas.gov,
+      amendments through November 4, 2025) and the Tax Code is not read directly.
+
+  - id: fiscal_nv_tax_rates
+    name: Nevada Department of Taxation tax pages (sales and use tax, real property transfer tax, income tax) for the fiscal
+      calculation
+    publisher: State of Nevada, Department of Taxation
+    fiscal_only: true
+    url: https://tax.nv.gov/
+    files: Nevada Department of Taxation pages, as listed in pipeline/fiscal_rates.d/32.yaml pages
+    license: Public government record; statutory tax rates are facts of law (NRS chapters 372, 374 and 375), stated with citation
+    license_status: conditional-documented
+    conditions: The site posts no terms of use page; its privacy policy page (tax.nv.gov/privacy-policy) covers comments and
+      cookies only and sets no restriction on reading, reuse or automated access, and the footer carries a copyright notice
+      of the Department; only the published statutory rates are used, each cited to its page and statute (validation/fiscal/nv_rates_terms_evidence.json).
+    terms_url: https://tax.nv.gov/privacy-policy
+    version: Pages as read 2026-12-10
+    access_date: 2026-12-10
+    access_method: http_download
+    cleaning: Rates read from the pages and checked in code against the stated text (pipeline/fiscal_rates.d/32.yaml).
+    limitations: County and city sales tax rates and the county parts of the real property transfer tax that differ by county
+      are not read; Nevada levies no income tax on wages.
+
+  - id: fiscal_ct_tax_rates
+    name: Connecticut Department of Revenue Services tax pages (state sales and use tax, income tax calculation schedule, real
+      estate conveyance tax) for the fiscal calculation
+    publisher: State of Connecticut, Department of Revenue Services
+    fiscal_only: true
+    url: https://portal.ct.gov/drs
+    files: Connecticut Department of Revenue Services pages, as listed in pipeline/fiscal_rates.d/09.yaml pages
+    license: Public government record; statutory tax rates are facts of law (C.G.S. 12-408, 12-700, 12-494), stated with citation
+    license_status: conditional-documented
+    conditions: The State of Connecticut website Disclaimer page (portal.ct.gov/policies/disclaimer) disclaims warranties and
+      liability and asks for permission only to reproduce the state arms and seal and the CT.gov logo; it sets no restriction
+      on reading, automated access or reuse of the information. Only the published statutory rates are used, each cited to its
+      page and statute (validation/fiscal/ct_rates_terms_evidence.json).
+    terms_url: https://portal.ct.gov/policies/disclaimer
+    version: Pages as read 2026-12-10
+    access_date: 2026-12-10
+    access_method: http_download
+    cleaning: Rates read from the pages and checked in code against the stated text (pipeline/fiscal_rates.d/09.yaml).
+    limitations: The town share of the real estate conveyance tax is not read (not stated on the pages read; the General Assembly
+      statute site's robots file could not be reached). Connecticut has no local sales tax. The income tax phase outs, recapture
+      and personal tax credit are not modelled.
+
+  - id: fiscal_wa_tax_rates
+    name: Washington Department of Revenue tax pages (retail sales tax, income tax, real estate excise tax) for the fiscal calculation
+    publisher: State of Washington, Department of Revenue
+    fiscal_only: true
+    url: https://dor.wa.gov/taxes-rates/retail-sales-tax
+    files: Washington Department of Revenue pages, as listed in pipeline/fiscal_rates.d/53.yaml pages
+    license: Public government record; statutory tax rates are facts of law (RCW 82.08.020, RCW 82.45.060), stated with citation
+    license_status: conditional-documented
+    conditions: The Website terms and conditions (Website privacy notice page) set no restriction on reading or automated access;
+      its copyright clause says the site may hold content copyrighted by others and recommends asking the Webmaster before using
+      content, so only the published statutory rates (facts of law) are used, each cited to its page and statute (validation/fiscal/wa_rates_terms_evidence.json).
+    terms_url: https://dor.wa.gov/contact/your-privacy/website-privacy-notice
+    version: Pages as read 2026-12-10
+    access_date: 2026-12-10
+    access_method: http_download
+    cleaning: Rates read from the pages and checked in code against the stated text (pipeline/fiscal_rates.d/53.yaml).
+    limitations: Local sales tax rates and local real estate excise tax rates are not read; the state real estate excise tax
+      is graduated by sale price, so no single rate is recorded; contractor treatment of materials is not read.
+
+  - id: fiscal_sd_tax_rates
+    name: South Dakota Department of Revenue tax pages (state sales and use tax, individual taxes, real estate transfer fee)
+      for the fiscal calculation
+    publisher: State of South Dakota, Department of Revenue
+    fiscal_only: true
+    url: https://dor.sd.gov/
+    files: South Dakota Department of Revenue pages, as listed in pipeline/fiscal_rates.d/46.yaml pages
+    license: Public government record; statutory tax rates are facts of law (SDCL 10-45-2, 43-4-21), stated with citation
+    license_status: conditional-documented
+    conditions: The State of South Dakota Online Disclaimer (the statewide disclaimer for State websites, read at public.sd.gov/disclaim.aspx
+      because sd.gov serves it only to browsers running scripts) says anyone may view, copy or distribute information on the
+      State's website for personal or informational use without owing an obligation to the State, and sets no restriction on
+      reading or automated access; the State Online Privacy Policy linked from the Department of Revenue footer sets none either;
+      only the published statutory rates are used, each cited to its page and statute (validation/fiscal/sd_rates_terms_evidence.json).
+    terms_url: https://public.sd.gov/disclaim.aspx
+    version: Pages as read 2026-12-10
+    access_date: 2026-12-10
+    access_method: http_download
+    cleaning: Rates read from the pages and checked in code against the stated text (pipeline/fiscal_rates.d/46.yaml).
+    limitations: City sales taxes, the county gross receipts tax, the contractors excise tax and the real estate transfer fee
+      rate are not read.
+
+  - id: fiscal_oh_tax_rates
+    name: Ohio Revised Code sections on sales and use tax, personal income tax and real property conveyance fees (codes.ohio.gov),
+      for the fiscal calculation
+    publisher: State of Ohio, General Assembly (Legislative Service Commission, Ohio Laws site)
+    fiscal_only: true
+    url: https://codes.ohio.gov/ohio-revised-code
+    files: Ohio Revised Code section pages (HTML), as listed in pipeline/fiscal_rates.d/39.yaml pages
+    license: Official statute text, a public record; statutory tax rates are facts of law (R.C. 5739.02, 5747.02), stated with
+      citation
+    license_status: conditional-documented
+    conditions: The Ohio Laws disclaimer page asks users to hold the General Assembly harmless and forbids use of the service
+      for unlawful activity; it sets no restriction on reading, automated access or reuse. Only statutory rates are used, each
+      cited to its section (validation/fiscal/oh_rates_terms_evidence.json). The Department of Taxation site (tax.ohio.gov)
+      answered every request from the guard with HTTP 404, so none of its pages is read.
+    terms_url: https://codes.ohio.gov/legal/disclaimer
+    version: Pages as read 2026-12-10
+    access_date: 2026-12-10
+    access_method: http_download
+    cleaning: Rates read from the statute pages and checked in code against the stated text (pipeline/fiscal_rates.d/39.yaml).
+    limitations: County and transit authority sales tax rates, municipal and school district income taxes and county conveyance
+      fees are not read.
+
+  - id: fiscal_mi_tax_rates
+    name: Michigan Compiled Laws sections on the general sales tax, use tax, income tax and real estate transfer taxes, for
+      the fiscal calculation
+    publisher: State of Michigan, Legislature (Legislative Service Bureau)
+    fiscal_only: true
+    url: https://legislature.mi.gov/Laws/MCL?objectName=mcl-206-51
+    files: Michigan Compiled Laws section pages, as listed in pipeline/fiscal_rates.d/26.yaml pages
+    license: Official statute text, a public record; statutory tax rates are facts of law (MCL 205.52, 205.93, 206.51, 207.504,
+      207.525), stated with citation
+    license_status: conditional-documented
+    conditions: The Michigan Legislature's Automated Data Collection Policy permits automated collection that does not impact
+      the site, at most one request per second; its Acceptable Use Policy asks users to respect copyright and licences and not
+      hinder others. Only statutory rates are used, each cited to its section (validation/fiscal/mi_rates_terms_evidence.json).
+      The Department of Treasury site (michigan.gov) refuses the guard (robots file unreadable, HTTP 403) and is not read.
+    terms_url: https://legislature.mi.gov/Home/AutomatedDataCollectionPolicy
+    version: Pages as read 2026-12-10
+    access_date: 2026-12-10
+    access_method: http_download
+    cleaning: Rates read from the statute pages and checked in code against the stated text (pipeline/fiscal_rates.d/26.yaml).
+    limitations: City income taxes are not read; the Department of Treasury's yearly figures (the rate as determined for each
+      tax year and the inflation adjusted personal exemption) are not read, because its site refuses automated access.
+
+  - id: fiscal_mn_tax_rates
+    name: Minnesota Department of Revenue tax pages (state sales and use tax, individual income tax brackets and standard deduction,
+      deed tax) for the fiscal calculation
+    publisher: State of Minnesota, Department of Revenue
+    fiscal_only: true
+    url: https://www.revenue.state.mn.us/
+    files: Minnesota Department of Revenue pages, as listed in pipeline/fiscal_rates.d/27.yaml pages
+    license: Public government record; statutory tax rates are facts of law (Minn. Stat. 297A.62, 290.06, 287.21), stated with
+      citation
+    license_status: conditional-documented
+    conditions: The Use of Information page is a data practices notice (a right to see all public data); neither it nor the
+      Privacy and Security or Link Policy pages restricts reading, reuse or automated access. Only the published statutory rates
+      are used, each cited (validation/fiscal/mn_rates_terms_evidence.json).
+    terms_url: https://www.revenue.state.mn.us/use-information
+    version: Pages as read 2026-12-10
+    access_date: 2026-12-10
+    access_method: http_download
+    cleaning: Rates read from the pages and checked in code against the stated text (pipeline/fiscal_rates.d/27.yaml).
+    limitations: Local sales tax rates and the Hennepin and Ramsey county deed tax add-on are not read.
+
+  - id: fiscal_ky_tax_rates
+    name: Kentucky Department of Revenue sales and use tax page and Kentucky Revised Statutes (income tax rate, real estate
+      transfer tax) for the fiscal calculation
+    publisher: Commonwealth of Kentucky, Department of Revenue; Kentucky General Assembly, Legislative Research Commission
+    fiscal_only: true
+    url: https://revenue.ky.gov/Business/Sales-Use-Tax/Pages/default.aspx
+    files: Kentucky Department of Revenue pages and Kentucky Revised Statutes pages, as listed in pipeline/fiscal_rates.d/21.yaml
+      pages
+    license: Public government record; statutory tax rates are facts of law (KRS 139.200, 141.020, 142.050), stated with citation
+    license_status: conditional-documented
+    conditions: The Kentucky.gov policies and external link disclaimer pages (linked from every Department of Revenue page)
+      set no restriction on reading, automated access or reuse (a copyright agent notice and a no warranty statement only);
+      the statute pages are official legislative records; only the published statutory rates are used, each cited to its page
+      and statute (validation/fiscal/ky_rates_terms_evidence.json).
+    terms_url: https://kentucky.gov/policies/Pages/default.aspx
+    version: Pages as read 2026-12-10
+    access_date: 2026-12-10
+    access_method: http_download
+    cleaning: Rates read from the pages and checked in code against the stated text (pipeline/fiscal_rates.d/21.yaml).
+    limitations: Local occupational license taxes on wages (city, county and school) are not read; contractor treatment of building
+      materials is not read.
+
+  - id: fiscal_nm_tax_rates
+    name: New Mexico Taxation and Revenue Department tax pages and publications (gross receipts tax, personal income tax) for
+      the fiscal calculation
+    publisher: State of New Mexico, Taxation and Revenue Department
+    fiscal_only: true
+    url: https://www.tax.newmexico.gov/
+    files: New Mexico Taxation and Revenue Department pages and publications, as listed in pipeline/fiscal_rates.d/35.yaml pages
+    license: Public government record; statutory tax rates are facts of law (NMSA 1978 chapter 7, article 9, gross receipts
+      and compensating tax, and section 7-2-7), stated with citation
+    license_status: conditional-documented
+    conditions: The Site Policies page sets limits only on linking (no framing, no presenting the content as one's own, no implied
+      endorsement) and the Privacy and Security page's disclaimer says the content is general information that statute overrides;
+      no clause restricts reading, quoting or automated access; only the published statutory rates are used, each cited to its
+      page and statute (validation/fiscal/nm_rates_terms_evidence.json).
+    terms_url: https://www.tax.newmexico.gov/site-policies/
+    version: Pages as read 2026-12-10
+    access_date: 2026-12-10
+    access_method: http_download
+    cleaning: Rates read from the pages and checked in code against the stated text (pipeline/fiscal_rates.d/35.yaml).
+    limitations: County and municipal gross receipts tax rates are not read; gross receipts tax is applied to building materials
+      only, though New Mexico taxes the contractor's whole receipts.
+
+  - id: fiscal_fl_tax_rates
+    name: Florida Statutes (sales and use tax, documentary stamp tax) and the Florida Constitution (no income tax on natural
+      persons), as published by the Florida Senate, for the fiscal calculation
+    publisher: State of Florida, Florida Senate
+    fiscal_only: true
+    url: https://www.flsenate.gov/Laws/Statutes
+    files: Official Florida Statutes and Constitution pages (HTML) on www.flsenate.gov, as listed in pipeline/fiscal_rates.d/12.yaml
+      pages
+    license: Official statute and constitution text, a public record; statutory tax rates are facts of law (s. 212.05, s. 201.02,
+      Fla. Stat.; Art. VII, s. 5, Fla. Const.), stated with citation
+    license_status: conditional-documented
+    conditions: 'The Florida Senate site has no terms of use page; its footer links only a privacy statement (read through the
+      guard), and no clause restricts reading, automated access or reuse; the host is already recorded on that basis for statute
+      texts. The Department of Revenue site (floridarevenue.com) is not used: its Conditions of Use say no material may be copied,
+      reproduced or republished, which is final for that host. Only statutory rates are used, each cited (validation/fiscal/fl_rates_terms_evidence.json).'
+    terms_url: https://www.flsenate.gov/About/Privacy
+    version: Pages as read 2026-12-10
+    access_date: 2026-12-10
+    access_method: http_download
+    cleaning: Rates read from the pages and checked in code against the stated text (pipeline/fiscal_rates.d/12.yaml).
+    limitations: County discretionary sales surtaxes are not read. Miami-Dade County's lower deed rate and its surtax are not
+      applied. Department of Revenue guidance (contractor treatment of materials) is not read, because that site's terms restrict
+      copying.
+
+  - id: fiscal_vt_tax_rates
+    name: Vermont Statutes Online, Title 32 (Taxation and Finance) sections on the sales and use tax, the income tax and the
+      property transfer tax, for the fiscal calculation
+    publisher: State of Vermont, General Assembly (Office of Legislative Council)
+    fiscal_only: true
+    url: https://legislature.vermont.gov/statutes/title/32
+    files: Vermont Statutes Online section pages, as listed in pipeline/fiscal_rates.d/50.yaml pages
+    license: Public government record; statutory tax rates are facts of law (32 V.S.A.), stated with citation
+    license_status: conditional-documented
+    conditions: The General Assembly's Disclaimers page says the site is provided as a public service and prohibits only unauthorized
+      attempts to upload or change information; it sets no restriction on reading, automated access or reuse. The Department
+      of Taxes site (tax.vermont.gov) and vermont.gov refuse automated access by robots, so they are not read. Only statutory
+      rates are used, each cited (validation/fiscal/vt_rates_terms_evidence.json).
+    terms_url: https://legislature.vermont.gov/home/site-resources/disclaimers
+    version: Pages as read 2026-12-10
+    access_date: 2026-12-10
+    access_method: http_download
+    cleaning: Rates read from the statute pages and checked in code against the stated text (pipeline/fiscal_rates.d/50.yaml).
+    limitations: The income tax brackets, standard deduction and personal exemption are the statute base amounts; the yearly
+      inflation adjustments are published only by the Department of Taxes, whose site refuses automated access. Local option
+      sales taxes and the tiered property transfer tax are not read.
+
+  - id: fiscal_ms_tax_rates
+    name: Mississippi Legislature, 2025 Regular Session House Bill 1 as sent to the Governor and approved (amending Miss. Code
+      27-7-5, income tax rates, and 27-65-17, sales tax rates), for the fiscal calculation
+    publisher: State of Mississippi, Legislature
+    fiscal_only: true
+    url: https://billstatus.ls.state.ms.us/documents/2025/html/HB/0001-0099/HB0001SG.htm
+    files: Mississippi Legislature enrolled bill text (HTML), as listed in pipeline/fiscal_rates.d/28.yaml pages
+    license: Official enacted bill text, a public record; statutory tax rates are facts of law (Miss. Code 27-7-5, 27-65-17),
+      stated with citation
+    license_status: conditional-documented
+    conditions: 'The Legislature''s Disclaimer page disclaims liability for errors and states no restriction on reading, reuse
+      or automated access; its Terms and Conditions page holds only placeholder text. Only the statutory rates in the enacted
+      bill text are used, each cited (validation/fiscal/ms_rates_terms_evidence.json). The Department of Revenue site (www.dor.ms.gov)
+      is not read: its policy page says use of its reports and data without consent violates its rights.'
+    terms_url: https://legislature.ms.gov/disclaimer
+    version: Pages as read 2026-12-10
+    access_date: 2026-12-10
+    access_method: http_download
+    cleaning: Rates read from the enacted bill text and checked in code against the stated text (pipeline/fiscal_rates.d/28.yaml).
+    limitations: The Department of Revenue site is not read (its terms restrict reuse), and the consolidated Mississippi Code
+      is published by a private company, so only the enacted bill text is used.
+
+  - id: fiscal_ut_tax_rates
+    name: Utah Code sections on individual income tax and sales and use tax rates (le.utah.gov), for the fiscal calculation
+    publisher: State of Utah, Legislature (Office of Legislative Research and General Counsel)
+    fiscal_only: true
+    url: https://le.utah.gov/xcode/Title59/59.html
+    files: Utah Code pages (HTML), as listed in pipeline/fiscal_rates.d/49.yaml pages
+    license: Official statute text, a public record; statutory tax rates are facts of law (Utah Code 59-10-104, 59-12-103),
+      stated with citation
+    license_status: conditional-documented
+    conditions: The Utah Legislature terms of use let anyone view, copy or distribute the information and bar commercial use
+      or publication for commercial gain only without proper attribution of source; nothing restricts automated access. Only
+      statutory rates are used, each cited to its section (validation/fiscal/ut_rates_terms_evidence.json).
+    terms_url: https://le.utah.gov/documents/disclaimer.htm
+    version: Pages as read 2026-12-10
+    access_date: 2026-12-10
+    access_method: http_download
+    cleaning: Rates read from the statute pages and checked in code against the stated text (pipeline/fiscal_rates.d/49.yaml).
+    limitations: Local sales tax rates are not read; the Tax Commission's income tax site (incometax.utah.gov) refuses the guard
+      by robots, so its published figures are not read.
+
+  - id: fiscal_de_tax_rates
+    name: Delaware Code, Title 30 (State Taxes), chapters 11 (personal income tax) and 54 (realty transfer tax), and the Delaware
+      Division of Revenue gross receipts tax page, for the fiscal calculation
+    publisher: State of Delaware, Division of Legislative Services (Delaware Code) and Department of Finance, Division of Revenue
+    fiscal_only: true
+    url: https://delcode.delaware.gov/
+    files: Delaware Code and Division of Revenue pages, as listed in pipeline/fiscal_rates.d/10.yaml pages
+    license: Public government record; statutory tax rates are facts of law (30 Del. C. 1102, 1108, 1110, 5402), stated with
+      citation
+    license_status: conditional-documented
+    conditions: The Delaware Code site (delcode.delaware.gov) states that its code is an official version of the State of Delaware
+      statutory code and carries a disclaimer of warranty and liability only; the Delaware.gov privacy policy, the only policy
+      page linked from the Division of Revenue site, covers what visitors submit and sets no restriction on reading, automated
+      access or reuse. Only the statutory rates are used, each cited to its page and statute (validation/fiscal/de_rates_terms_evidence.json).
+    terms_url: https://delcode.delaware.gov/
+    version: Pages as read 2026-12-10 (Delaware Code as of October 1, 2026)
+    access_date: 2026-12-10
+    access_method: http_download
+    cleaning: Rates read from the pages and checked in code against the stated text (pipeline/fiscal_rates.d/10.yaml).
+    limitations: Local realty transfer taxes (set by each county and town) are not read; the state share is. Delaware levies
+      no sales tax at any level. The personal income tax credit ($110 for each exemption) and local wage taxes are not counted.
+
+  - id: fiscal_co_tax_rates
+    name: Colorado General Assembly, Legislative Council Staff pages on state taxes (individual income tax, sales and use tax)
+      for the fiscal calculation
+    publisher: State of Colorado, General Assembly, Legislative Council Staff
+    fiscal_only: true
+    url: https://content.leg.colorado.gov/agencies/legislative-council-staff/individual-income-tax%C2%A0
+    files: Colorado General Assembly Legislative Council Staff pages, as listed in pipeline/fiscal_rates.d/08.yaml pages
+    license: Public government record; statutory tax rates are facts of law (C.R.S. 39-22-104, 39-26-106), stated with citation
+    license_status: conditional-documented
+    conditions: The Department of Revenue site (tax.colorado.gov) refused the guard (HTTP 403), so the General Assembly's site
+      is read instead. Its footer has a privacy policy and disclaimer only (the Terms of Use link leads nowhere); they set no
+      restriction on reading, automated access or reuse and say the documents are an informational service, not an official
+      record; only the published statutory rates are used, each cited to its page and statute (validation/fiscal/co_rates_terms_evidence.json).
+    terms_url: https://content.leg.colorado.gov/privacy-policy
+    version: Pages as read 2026-12-10
+    access_date: 2026-12-10
+    access_method: http_download
+    cleaning: Rates read from the pages and checked in code against the stated text (pipeline/fiscal_rates.d/08.yaml).
+    limitations: The Department of Revenue site refuses automated access, so its pages are not read; local sales taxes and the
+      documentary fee on real estate transfers are not read; contractor treatment of materials is not read.
+
+  - id: fiscal_al_tax_rates
+    name: Alabama Department of Revenue pages (state sales and use tax, individual income tax rates, standard deduction and
+      exemptions, deed tax) for the fiscal calculation
+    publisher: State of Alabama, Department of Revenue
+    fiscal_only: true
+    url: https://www.revenue.alabama.gov/
+    files: Alabama Department of Revenue pages, as listed in pipeline/fiscal_rates.d/01.yaml pages
+    license: Public government record; statutory tax rates are facts of law (Code of Alabama 1975, 40-23-2, 40-18-5, 40-18-15,
+      40-18-19, 40-22-1), stated with citation
+    license_status: conditional-documented
+    conditions: The Department of Revenue disclaimer page says the site is provided for general guidance and is not an authoritative
+      statement of law; it sets no restriction on reading, reuse or automated access. The Alabama.gov privacy policy notes the
+      right to inspect and copy public writings (Code of Alabama 36-12-40). Only the published statutory rates are used, each
+      cited to its page and statute (validation/fiscal/al_rates_terms_evidence.json).
+    terms_url: https://www.revenue.alabama.gov/disclaimer/
+    version: Pages as read 2026-12-10
+    access_date: 2026-12-10
+    access_method: http_download
+    cleaning: Rates read from the pages and checked in code against the stated text (pipeline/fiscal_rates.d/01.yaml).
+    limitations: County and city sales taxes and local occupational taxes are not read; the deduction for federal income tax
+      paid is not applied; the county third of the deed tax is not counted.
+
+  - id: fiscal_ca_tax_rates
+    name: California Department of Tax and Fee Administration sales and use tax rate pages for the fiscal calculation
+    publisher: State of California, Department of Tax and Fee Administration
+    fiscal_only: true
+    url: https://cdtfa.ca.gov/taxes-and-fees/sut-rates-description.htm
+    files: California Department of Tax and Fee Administration pages, as listed in pipeline/fiscal_rates.d/06.yaml pages
+    license: Public government record; statutory tax rates are facts of law (Revenue and Taxation Code 6051, 6201), stated with
+      citation
+    license_status: conditional-documented
+    conditions: The Conditions of Use page says information on the site, unless otherwise indicated, is considered in the public
+      domain and may be distributed or copied as permitted by law; photographs, seals and branding need permission; no clause
+      restricts reading or automated access. Only the published statutory rates are used, each cited to its page and statute
+      (validation/fiscal/ca_rates_terms_evidence.json).
+    terms_url: https://cdtfa.ca.gov/use.htm
+    version: Pages as read 2026-12-10
+    access_date: 2026-12-10
+    access_method: http_download
+    cleaning: Rates read from the pages and checked in code against the stated text (pipeline/fiscal_rates.d/06.yaml).
+    limitations: Only the state share of the sales and use tax is read. The Franchise Tax Board site (income tax rates) refuses
+      the guard (its robots file answers HTTP 403), and the Legislative Counsel's code site answers HTTP 403, so the income
+      tax and the documentary transfer tax are not read.
+
+  - id: fiscal_mo_tax_rates
+    name: Missouri Department of Revenue tax pages (state sales and use tax, individual income tax rates and standard deduction)
+      for the fiscal calculation
+    publisher: State of Missouri, Department of Revenue
+    fiscal_only: true
+    url: https://dor.mo.gov/
+    files: Missouri Department of Revenue pages, as listed in pipeline/fiscal_rates.d/29.yaml pages
+    license: Public government record; statutory tax rates are facts of law (RSMo 144.020, 143.011), stated with citation
+    license_status: conditional-documented
+    conditions: The Department of Revenue site links the State of Missouri Privacy Policy and Data Policy; neither restricts
+      reading, reuse or automated access. The Data Policy asks applications using its data to say the data came from the State
+      of Missouri and is given without warranty. Only the published statutory rates are used, each cited (validation/fiscal/mo_rates_terms_evidence.json).
+    terms_url: https://mo.gov/data-policy
+    version: Pages as read 2026-12-10
+    access_date: 2026-12-10
+    access_method: http_download
+    cleaning: Rates read from the pages and checked in code against the stated text (pipeline/fiscal_rates.d/29.yaml).
+    limitations: Local sales tax rates, the Kansas City and St. Louis earnings taxes and any real estate transfer charge are
+      not read.
+
+  - id: fiscal_la_tax_rates
+    name: Louisiana Revised Statutes, Title 47 (individual income tax rate and standard deduction, state sales and use tax levies)
+      for the fiscal calculation
+    publisher: State of Louisiana, Louisiana State Legislature
+    fiscal_only: true
+    url: https://legis.la.gov/Legis/Law.aspx?d=101946
+    files: Official Louisiana Revised Statutes pages, as listed in pipeline/fiscal_rates.d/22.yaml pages
+    license: Official statute text, a public record; statutory tax rates are facts of law (R.S. 47:32, 47:294, 47:302, 47:321,
+      47:321.1, 47:331), stated with citation
+    license_status: conditional-documented
+    conditions: The Louisiana Legislature disclaimer says its information is made available as an informational public service,
+      with no warranty, and sets no restriction on reading, automated access or reuse; only the statutory rates are used, each
+      cited to its section (validation/fiscal/la_rates_terms_evidence.json). The Department of Revenue site is not read, because
+      its terms prohibit reproduction other than under a copyright notice.
+    terms_url: https://legis.la.gov/legis/Disclaimer.aspx
+    version: Pages as read 2026-12-10
+    access_date: 2026-12-10
+    access_method: http_download
+    cleaning: Rates read from the pages (the state sales tax as the sum of the four levies in R.S. 47:302, 321, 321.1 and 331)
+      and checked in code against the stated text (pipeline/fiscal_rates.d/22.yaml).
+    limitations: Parish, city and district sales tax rates are not read; contractor treatment of building materials is not read;
+      the 2026 inflation adjusted standard deduction is not read (the 2025 amount is used); no state transfer tax is read (the
+      constitution bars new ones after November 30, 2011).
+
+  - id: fiscal_nc_tax_rates
+    name: North Carolina General Statutes, Chapter 105 (individual income tax rate and standard deduction, sales and use tax
+      rate, excise tax on conveyances), as published by the General Assembly, for the fiscal calculation
+    publisher: State of North Carolina, General Assembly
+    fiscal_only: true
+    url: https://www.ncleg.gov/Laws/GeneralStatuteSections/Chapter105
+    files: Official General Statutes section pages (HTML) on www.ncleg.gov, as listed in pipeline/fiscal_rates.d/37.yaml pages
+    license: Statute text, a public record; statutory tax rates are facts of law (G.S. 105-153.7, 105-153.5, 105-164.4, 105-228.30),
+      stated with citation
+    license_status: conditional-documented
+    conditions: 'The General Assembly''s Disclaimer says the site is for access to and research and use of legislative information,
+      presented as is; only photographs and graphics may be under copyright; no clause restricts reading or automated access,
+      and the host is already recorded on that basis. The Department of Revenue site (ncdor.gov) is not used: it carries the
+      State''s Disclaimer and Terms of Use, which allow copying only for non-commercial use. Only statutory rates are used,
+      each cited (validation/fiscal/nc_rates_terms_evidence.json).'
+    terms_url: https://www.ncleg.gov/Disclaimer
+    version: Pages as read 2026-12-10
+    access_date: 2026-12-10
+    access_method: http_download
+    cleaning: Rates read from the pages and checked in code against the stated text (pipeline/fiscal_rates.d/37.yaml).
+    limitations: Local sales tax rates are not read. Department of Revenue guidance is not read, because that site's terms allow
+      non-commercial copying only.
+
+  - id: fiscal_wv_tax_rates
+    name: West Virginia Tax Division tax pages and West Virginia Code sections (sales and use tax, personal income tax, real
+      estate transfer excise tax) for the fiscal calculation
+    publisher: State of West Virginia, Department of Revenue, Tax Division; West Virginia Legislature
+    fiscal_only: true
+    url: https://tax.wv.gov/
+    files: West Virginia Tax Division pages and West Virginia Code sections, as listed in pipeline/fiscal_rates.d/54.yaml pages
+    license: Public government record; statutory tax rates are facts of law (W. Va. Code chapter 11), stated with citation
+    license_status: conditional-documented
+    conditions: The Tax Division's Privacy Information page (its information disclaimer) says information on its websites is
+      intended to provide the public with convenient access to public information, and the Legislature's Terms of Use and Disclaimer
+      page says its site is intended to provide immediate access to public information; neither restricts reading, automated
+      access or reuse. Only statutory rates are used, each cited (validation/fiscal/wv_rates_terms_evidence.json).
+    terms_url: https://tax.wv.gov/About/Privacy/Pages/Privacy.aspx
+    version: Pages as read 2026-12-10
+    access_date: 2026-12-10
+    access_method: http_download
+    cleaning: Rates read from the pages and checked in code against the stated text (pipeline/fiscal_rates.d/54.yaml).
+    limitations: Only the rates in pipeline/fiscal_rates.d/54.yaml rates_entry are read; every other tax line is listed there
+      under not_read with its reason.
+
+  - id: fiscal_ar_tax_rates
+    name: Arkansas Department of Finance and Administration pages (state sales and use tax, individual income tax tables and
+      instructions, real property transfer tax) for the fiscal calculation
+    publisher: State of Arkansas, Department of Finance and Administration
+    fiscal_only: true
+    url: https://www.dfa.arkansas.gov/
+    files: Arkansas Department of Finance and Administration pages, as listed in pipeline/fiscal_rates.d/05.yaml pages
+    license: Public government record; statutory tax rates are facts of law (Ark. Code Ann. 26-52-301, 26-51-201, 26-60-105),
+      stated with citation
+    license_status: conditional-documented
+    conditions: The Arkansas.gov Acceptable Use page, which the Department's site links as its policy, sets no restriction on
+      reading, reuse or automated access; it asks that pages not be framed or presented as one's own and that no endorsement
+      be implied. The Department's pages carry a copyright line, so only the published statutory rates are used, each cited
+      to its page and statute (validation/fiscal/ar_rates_terms_evidence.json).
+    terms_url: https://portal.arkansas.gov/acceptable-use/
+    version: Pages as read 2026-12-10
+    access_date: 2026-12-10
+    access_method: http_download
+    cleaning: Rates read from the pages and checked in code against the stated text (pipeline/fiscal_rates.d/05.yaml).
+    limitations: County and city sales taxes are not read; the personal tax credit is not applied.
+
+  - id: fiscal_dc_tax_rates
+    name: District of Columbia Office of Tax and Revenue pages (income tax rates, October 1, 2026 tax changes notice, Recorder
+      of Deeds questions and answers) for the fiscal calculation
+    publisher: District of Columbia, Office of the Chief Financial Officer, Office of Tax and Revenue
+    fiscal_only: true
+    url: https://otr.cfo.dc.gov/
+    files: Office of Tax and Revenue pages, as listed in pipeline/fiscal_rates.d/11.yaml pages
+    license: Content licensed under Creative Commons Attribution 3.0 (DC.gov Terms and Conditions of Use); statutory tax rates
+      are facts of law (D.C. Code 47-1806.03, 47-2002, 42-1103, 47-903), stated with citation
+    license_status: conditional-documented
+    conditions: The DC.gov Terms and Conditions of Use (dc.gov/page/terms-and-conditions-use, linked from every Office of Tax
+      and Revenue page) license site content under Creative Commons Attribution 3.0 and ask that the site be used only for lawful
+      purposes; no clause restricts reading or automated access. Only the published statutory rates are used, each cited to
+      its page and statute, with attribution to the Office of Tax and Revenue (validation/fiscal/dc_rates_terms_evidence.json).
+    terms_url: https://dc.gov/page/terms-and-conditions-use
+    version: Pages as read 2026-12-10
+    access_date: 2026-12-10
+    access_method: http_download
+    cleaning: Rates read from the pages and checked in code against the stated text (pipeline/fiscal_rates.d/11.yaml).
+    limitations: The District has no county or city level below it, so no local tax is added. The sales tax rate used is the
+      one in force from October 1, 2027 (7 percent; 6 percent before then). The recordation and transfer taxes are taken at
+      the rate for homes of $400,000 or more. Income tax credits are not counted.
+
+  - id: fiscal_ne_tax_rates
+    name: Nebraska Revised Statutes sections 77-2701.02 (sales tax rate), 77-2715.03 (income tax rates and brackets), 77-2716.01
+      (standard deduction) and 76-901 (documentary stamp tax), for the fiscal calculation
+    publisher: State of Nebraska, Legislature
+    fiscal_only: true
+    url: https://nebraskalegislature.gov/laws/browse-statutes.php
+    files: Official Nebraska Revised Statutes pages (HTML) on nebraskalegislature.gov, as listed in pipeline/fiscal_rates.d/31.yaml
+      pages
+    license: Official statute text, a public record; statutory tax rates are facts of law (Neb. Rev. Stat. 77-2701.02, 77-2715.03,
+      76-901), stated with citation
+    license_status: conditional-documented
+    conditions: 'The Legislature''s Disclaimer page disclaims warranty and points to the printed publication for legal matters;
+      no clause restricts reading, reuse or automated access. Only statutory rates are used, each cited (validation/fiscal/ne_rates_terms_evidence.json).
+      The Department of Revenue site (revenue.nebraska.gov) is not read: its footer links the Nebraska.gov Policies, which bar
+      robots and scrapers without written permission and allow personal, non-commercial use only.'
+    terms_url: https://nebraskalegislature.gov/contact/disclaimer.php
+    version: Pages as read 2026-12-10
+    access_date: 2026-12-10
+    access_method: http_download
+    cleaning: Rates read from the statute pages and checked in code against the stated text (pipeline/fiscal_rates.d/31.yaml).
+    limitations: The Department of Revenue site is not read (its linked policies bar automated access), so the yearly inflation
+      adjusted brackets and standard deduction it publishes are not used.
+
+  - id: fiscal_me_tax_rates
+    name: Maine Revised Statutes, Title 36 (sales and use tax, real estate transfer tax, individual income tax) for the fiscal
+      calculation
+    publisher: State of Maine, Maine Legislature
+    fiscal_only: true
+    url: https://legislature.maine.gov/statutes/36/title36sec1811.html
+    files: Official Maine Revised Statutes pages, as listed in pipeline/fiscal_rates.d/23.yaml pages
+    license: Official statute text, a public record; statutory tax rates are facts of law (36 MRSA 1811, 4641-A, 4641-B, 5111,
+      5124-C, 5126-A), stated with citation
+    license_status: conditional-documented
+    conditions: The Maine Legislature site has no terms, disclaimer, legal or policy link on its home page (read through the
+      guard 2026-12-10) and sets no restriction on reading, automated access or reuse; the statute pages are official legislative
+      records; only the statutory rates are used, each cited to its section (validation/fiscal/me_rates_terms_evidence.json).
+      The Maine Revenue Services site (www.maine.gov) is not read, because its robots file answers HTTP 403.
+    terms_url: https://legislature.maine.gov/
+    version: Pages as read 2026-12-10
+    access_date: 2026-12-10
+    access_method: http_download
+    cleaning: Rates read from the pages and checked in code against the stated text (pipeline/fiscal_rates.d/23.yaml).
+    limitations: The income tax brackets and personal exemption are the statute's base amounts, without the yearly inflation
+      adjustments Maine Revenue Services publishes (its site refuses the guard); local sales taxes do not exist in Maine but
+      this is not read; the county share of the transfer tax and contractor treatment of materials are not read.
+
+  - id: fiscal_ga_tax_rates
+    name: Georgia Department of Revenue tax pages (state sales and use tax, individual income tax, real estate transfer tax)
+      for the fiscal calculation
+    publisher: State of Georgia, Department of Revenue
+    fiscal_only: true
+    url: https://dor.georgia.gov/tax-rates
+    files: Georgia Department of Revenue pages, as listed in pipeline/fiscal_rates.d/13.yaml pages
+    license: Public government record; statutory tax rates are facts of law (O.C.G.A. 48-8-30, 48-7-20, 48-6-1), stated with
+      citation
+    license_status: conditional-documented
+    conditions: The Department of Revenue site has no terms of use page; its footer links only the Georgia.gov Privacy and Security
+      statement (read through the guard), which covers what the site collects about visitors and sets no restriction on reading,
+      automated access or reuse. Only statutory rates are used, each cited (validation/fiscal/ga_rates_terms_evidence.json).
+    terms_url: https://georgia.gov/privacy-and-security
+    version: Pages as read 2026-12-10
+    access_date: 2026-12-10
+    access_method: http_download
+    cleaning: Rates read from the pages and checked in code against the stated text (pipeline/fiscal_rates.d/13.yaml).
+    limitations: County and city sales tax rates are not read. The real estate transfer tax rate is read, but its distribution
+      among the state, counties and cities (O.C.G.A. 48-6-4) is not, so it is not counted.
+
+  - id: fiscal_nd_tax_rates
+    name: North Dakota Office of State Tax Commissioner tax pages and publications (sales and use tax, individual income tax)
+      for the fiscal calculation
+    publisher: State of North Dakota, Office of State Tax Commissioner
+    fiscal_only: true
+    url: https://www.tax.nd.gov/
+    files: North Dakota Office of State Tax Commissioner pages and publications, as listed in pipeline/fiscal_rates.d/38.yaml
+      pages
+    license: Public government record; statutory tax rates are facts of law (N.D.C.C. 57-39.2-02.1 and 57-38-30.3), stated with
+      citation
+    license_status: conditional-documented
+    conditions: The Disclaimer page says information may be incorrect or not current and is relied on at the user's own risk,
+      that the official copy is kept in the Commissioner's files, and that links are not endorsements; it sets no restriction
+      on reading, reuse or automated access, and the footer carries a copyright notice of the Office; only the published statutory
+      rates are used, each cited to its page and statute (validation/fiscal/nd_rates_terms_evidence.json).
+    terms_url: https://www.tax.nd.gov/disclaimer
+    version: Pages as read 2026-12-10
+    access_date: 2026-12-10
+    access_method: http_download
+    cleaning: Rates read from the pages and checked in code against the stated text (pipeline/fiscal_rates.d/38.yaml).
+    limitations: City and county sales tax rates are not read.
+
+  - id: fiscal_md_tax_rates
+    name: Annotated Code of Maryland, Tax General and Tax Property articles (individual income tax, sales and use tax, state
+      transfer tax) for the fiscal calculation
+    publisher: State of Maryland, General Assembly, Department of Legislative Services
+    fiscal_only: true
+    url: https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtg&section=10-105&enactments=false
+    files: Official Annotated Code of Maryland pages, as listed in pipeline/fiscal_rates.d/24.yaml pages
+    license: Official statute text, a public record; statutory tax rates are facts of law (Md. Code, Tax General 10-105, 11-104;
+      Tax Property 13-203), stated with citation
+    license_status: conditional-documented
+    conditions: The Maryland General Assembly site has no terms of use page among its home page links (its privacy notice sets
+      no restriction on reading, automated access or reuse, and it offers open legislative data downloads); the statute pages
+      are official legislative records; only the statutory rates are used, each cited to its section (validation/fiscal/md_rates_terms_evidence.json).
+      The Comptroller's site (www.marylandtaxes.gov) refuses the guard (its robots file redirects to another domain).
+    terms_url: https://mgaleg.maryland.gov/mgawebsite/Information/Text/privacy_notice
+    version: Pages as read 2026-12-10
+    access_date: 2026-12-10
+    access_method: http_download
+    cleaning: Rates read from the pages and checked in code against the stated text (pipeline/fiscal_rates.d/24.yaml).
+    limitations: County income tax rates, county transfer and recordation taxes and contractor treatment of building materials
+      are not read; see pipeline/fiscal_rates.d/24.yaml not_read for each.
+
+  - id: fiscal_wi_tax_rates
+    name: Wisconsin Statutes (docs.legis.wisconsin.gov), sections on the income tax, the sales and use tax and the real estate
+      transfer fee, for the fiscal calculation
+    publisher: State of Wisconsin, Legislative Reference Bureau
+    fiscal_only: true
+    url: https://docs.legis.wisconsin.gov/statutes/statutes
+    files: Wisconsin Statutes section pages, as listed in pipeline/fiscal_rates.d/55.yaml pages
+    license: Public government record; statutory tax rates are facts of law (Wis. Stat. chapters 71 and 77), stated with citation
+    license_status: conditional-documented
+    conditions: 'The Legislature''s statute site posts no terms of use (its host is already recorded for the law corpus and
+      the bill watch) and its robots file allows the statute pages. The Department of Revenue site is not read: its Legal Notices,
+      Disclaimers and Terms of Use page limits its material to noncommercial use of the general public and asks for permission
+      for uses outside fair use. Only statutory rates are used, each cited (validation/fiscal/wi_rates_terms_evidence.json).'
+    terms_url: https://www.revenue.wi.gov/Pages/HTML/disclaim.aspx
+    version: Pages as read 2026-12-10
+    access_date: 2026-12-10
+    access_method: http_download
+    cleaning: Rates read from the statute pages and checked in code against the stated text (pipeline/fiscal_rates.d/55.yaml).
+    limitations: Only the rates in pipeline/fiscal_rates.d/55.yaml rates_entry are read; every other tax line is listed there
+      under not_read with its reason.
+
+  - id: fiscal_or_tax_rates
+    name: Oregon Department of Revenue tax pages and publications (personal income tax, sales tax, summary of Oregon taxes)
+      for the fiscal calculation
+    publisher: State of Oregon, Department of Revenue
+    fiscal_only: true
+    url: https://www.oregon.gov/dor/
+    files: Oregon Department of Revenue pages and publications, as listed in pipeline/fiscal_rates.d/41.yaml pages
+    license: Public government record; statutory tax rates are facts of law (ORS 316.037), stated with citation
+    license_status: conditional-documented
+    conditions: The State of Oregon Terms and Conditions, which govern Oregon.gov and its executive agencies' sites, provide
+      the content as is without warranty and forbid unauthorized attempts to upload or change information; no clause restricts
+      reading, quoting or automated access; only the published statutory rates are used, each cited to its page and statute
+      (validation/fiscal/or_rates_terms_evidence.json).
+    terms_url: https://www.oregon.gov/Pages/Terms-and-Conditions.aspx
+    version: Pages as read 2026-12-10
+    access_date: 2026-12-10
+    access_method: http_download
+    cleaning: Rates read from the pages and checked in code against the stated text (pipeline/fiscal_rates.d/41.yaml).
+    limitations: Local income taxes (transit and county taxes) and local real estate transfer taxes are not read; Oregon levies
+      no general sales tax.
+
+  - id: fiscal_id_tax_rates
+    name: Idaho State Tax Commission pages (individual income tax rate schedule, 2025 Form 40, sales and use tax basics guide)
+      for the fiscal calculation
+    publisher: State of Idaho, Idaho State Tax Commission
+    fiscal_only: true
+    url: https://tax.idaho.gov/
+    files: Idaho State Tax Commission pages, as listed in pipeline/fiscal_rates.d/16.yaml pages
+    license: Public government record; statutory tax rates are facts of law (Idaho Code 63-3024, 63-3619, 63-3621), stated with
+      citation
+    license_status: conditional-documented
+    conditions: The Idaho State Tax Commission privacy policy and the Idaho.gov privacy policy and legal notices (linked from
+      every Tax Commission page) cover what visitors submit, trademarks and copyright complaints; no clause restricts reading,
+      automated access or reuse of public information. Only the published statutory rates are used, each cited to its page and
+      statute (validation/fiscal/id_rates_terms_evidence.json).
+    terms_url: https://idaho.gov/about-us/legal-notices/
+    version: Pages as read 2026-12-10
+    access_date: 2026-12-10
+    access_method: http_download
+    cleaning: Rates read from the pages and checked in code against the stated text (pipeline/fiscal_rates.d/16.yaml).
+    limitations: Local option sales taxes (resort cities) are not read. Whether Idaho taxes real estate transfers is not stated
+      on the pages read. The income tax schedule is the latest published (2025); income tax credits (the grocery credit among
+      them) are not counted.
+
+  - id: fiscal_wy_tax_rates
+    name: Wyoming Statutes Title 39 (Taxation and Revenue), as published by the Wyoming Legislature, for the fiscal calculation
+    publisher: State of Wyoming, Legislature (Legislative Service Office)
+    fiscal_only: true
+    url: https://wyoleg.gov/statutes/compress/title39.pdf
+    files: Wyoming Statutes Title 39, as listed in pipeline/fiscal_rates.d/56.yaml pages
+    license: Public government record; statutory tax rates are facts of law (W.S. Title 39), stated with citation
+    license_status: conditional-documented
+    conditions: The Legislature's site posts no terms of use (its host is already recorded for the bill watch, with no clause
+      restricting automated access found) and its robots file allows the statute files. The Department of Revenue site (revenue.wyo.gov)
+      posts no terms, disclaimer or policy page at all, so it is not read. Only statutory rates are used, each cited (validation/fiscal/wy_rates_terms_evidence.json).
+    terms_url: https://wyoleg.gov/
+    version: Pages as read 2026-12-10
+    access_date: 2026-12-10
+    access_method: http_download
+    cleaning: Rates read from the statute text and checked in code against the stated text (pipeline/fiscal_rates.d/56.yaml).
+    limitations: Only the rates in pipeline/fiscal_rates.d/56.yaml rates_entry are read; every other tax line is listed there
+      under not_read with its reason.
+
+  - id: fiscal_ri_tax_rates
+    name: Rhode Island Division of Taxation tax pages and advisories (sales and use tax, personal income tax, real estate conveyance
+      tax) for the fiscal calculation
+    publisher: State of Rhode Island, Department of Revenue, Division of Taxation
+    fiscal_only: true
+    url: https://tax.ri.gov/
+    files: Rhode Island Division of Taxation pages and advisories, as listed in pipeline/fiscal_rates.d/44.yaml pages
+    license: Public government record; statutory tax rates are facts of law (R.I. Gen. Laws 44-18-18, 44-30-2.6 and 44-25-1),
+      stated with citation
+    license_status: conditional-documented
+    conditions: The State of Rhode Island policies linked from the Division's site say the compiled information on the state's
+      site is public information and may be distributed or copied (credit requested), and that the site is provided as a public
+      service for viewing and retrieving information; no clause restricts reading or automated access; only the published statutory
+      rates are used, each cited to its page and statute (validation/fiscal/ri_rates_terms_evidence.json).
+    terms_url: https://www.ri.gov/policies/copyright/
+    version: Pages as read 2026-12-10
+    access_date: 2026-12-10
+    access_method: http_download
+    cleaning: Rates read from the pages and checked in code against the stated text (pipeline/fiscal_rates.d/44.yaml).
+    limitations: The local share of the real estate conveyance tax kept by cities and towns is not split out where not stated;
+      Rhode Island has no local sales tax read here.

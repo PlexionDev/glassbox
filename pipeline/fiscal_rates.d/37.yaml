@@ -1,0 +1,75 @@
+fips: "37"
+usps: nc
+status: complete
+status_reason: Income tax, sales tax and deed excise tax rates read from the General Statutes on the General Assembly site; the Department of Revenue site is not used because its terms allow non-commercial copying only.
+evidence: validation/fiscal/nc_rates_terms_evidence.json
+source:
+  id: fiscal_nc_tax_rates
+  name: North Carolina General Statutes, Chapter 105 (individual income tax rate and standard deduction, sales and use tax rate, excise tax on conveyances), as published by the General Assembly, for the fiscal calculation
+  publisher: State of North Carolina, General Assembly
+  fiscal_only: true
+  url: https://www.ncleg.gov/Laws/GeneralStatuteSections/Chapter105
+  files: "Official General Statutes section pages (HTML) on www.ncleg.gov, as listed in pipeline/fiscal_rates.d/37.yaml pages"
+  license: Statute text, a public record; statutory tax rates are facts of law (G.S. 105-153.7, 105-153.5, 105-164.4, 105-228.30), stated with citation
+  license_status: conditional-documented
+  conditions: >-
+    The General Assembly's Disclaimer says the site is for access to and research and use of legislative information,
+    presented as is; only photographs and graphics may be under copyright; no clause restricts reading or automated
+    access, and the host is already recorded on that basis. The Department of Revenue site (ncdor.gov) is not used:
+    it carries the State's Disclaimer and Terms of Use, which allow copying only for non-commercial use. Only
+    statutory rates are used, each cited (validation/fiscal/nc_rates_terms_evidence.json).
+  terms_url: https://www.ncleg.gov/Disclaimer
+  version: "Pages as read 2026-12-10"
+  access_date: 2026-12-10
+  access_method: http_download
+  cleaning: >-
+    Rates read from the pages and checked in code against the stated text (pipeline/fiscal_rates.d/37.yaml).
+  limitations: >-
+    Local sales tax rates are not read. Department of Revenue guidance is not read, because that site's terms allow
+    non-commercial copying only.
+access:
+  - host: www.ncleg.gov
+    used_by: pipeline/fiscal_fetch.py (D-460 follow-up; North Carolina General Statutes sections for the fiscal calculation)
+    terms_basis: "NCGA Disclaimer (www.ncleg.gov/Disclaimer, read 2026-12-10 through the guard, validation/fiscal/nc_rates_terms_evidence.json): the site is for 'research and use of legislative information'; information 'as is'; only photographs and graphics may be under copyright; no clause restricts reading or automated access; only statutory tax rates (facts of law) are used, each cited; robots.txt checked by the guard"
+pages:
+  - {url: "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_105/GS_105-153.7.html", file: "GS_105-153.7.html"}
+  - {url: "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_105/GS_105-153.5.html", file: "GS_105-153.5.html"}
+  - {url: "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_105/GS_105-164.4.html", file: "GS_105-164.4.html"}
+  - {url: "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_105/GS_105-228.30.html", file: "GS_105-228.30.html"}
+rates_entry:
+  name: North Carolina
+  rates:
+    personal_income_tax:
+      value: 0.0399
+      label: measured
+      source: fiscal_nc_tax_rates (North Carolina General Assembly, G.S. 105-153.7, individual income tax imposed)
+      page: GS_105-153.7.html
+      must_contain:
+        - "Individual income tax imposed."
+        - "In 2025 4.25% After 2025 3.99%."
+        - "Rate Reduction Trigger."
+      citation: G.S. 105-153.7(a) (3.99 percent for taxable years beginning after 2025) and (a1) (rate reduction trigger)
+      screen_note: Uses 3.99 percent, the flat rate the statute sets for years after 2025, on all wages; the standard deduction is not taken off, and a lower rate for 2027 or later, if General Fund revenue passes the statute's trigger amounts, is not counted, so the figure leans high.
+    sales_use_tax_state:
+      value: 0.0475
+      label: measured
+      source: fiscal_nc_tax_rates (North Carolina General Assembly, G.S. 105-164.4, tax imposed on retailers)
+      page: GS_105-164.4.html
+      must_contain: "The general rate of tax is four and three-quarters percent (4.75%)."
+      citation: G.S. 105-164.4(a)
+      note: Applied to building materials as for the other states; North Carolina guidance on how contractors are taxed on materials was not read. County sales taxes are not added.
+    realty_transfer_tax_state:
+      value: 0.001
+      label: estimated
+      why_estimated: The statute sets the excise tax on deeds at $1.00 per $500 of the price (0.2 percent), paid by the seller; the county keeps half and sends the other half, less refunds and a collection allowance of up to 2 percent, to the state, so the state's half, 0.1 percent of the price, is used and leans slightly high.
+      source: fiscal_nc_tax_rates (North Carolina General Assembly, G.S. 105-228.30, excise tax on conveyances)
+      page: GS_105-228.30.html
+      must_contain:
+        - "The tax rate is one dollar ($1.00) on each five hundred dollars ($500.00) or fractional part thereof of the consideration or value of the interest conveyed."
+        - "The finance officer of each county must credit one-half of the proceeds to the county's general fund and remit the remaining one-half of the proceeds, less taxes refunded and the county's allowance for administrative expenses, to the Department of Revenue on a monthly basis."
+      citation: G.S. 105-228.30(a) (rate) and (b) (half to the county general fund, half to the State General Fund)
+      note: The state's half of the deed excise tax; the county's half is not counted.
+  levies_none: {}
+  not_read:
+    local_sales_tax: County sales tax rates are not read in this pass, so local sales tax on materials is not counted.
+    realty_transfer_tax_local: The half of the deed excise tax that each county keeps (0.1 percent of the price) is not counted, because the calculation has no county line for transfer tax, so county revenue from resales leans low; local land transfer taxes in the few counties that have them are not read.

@@ -1,0 +1,59 @@
+fips: "08"
+usps: co
+status: partial
+status_reason: Income tax and sales tax are read from the Legislature's staff tax handbook; the Department of Revenue site refuses automated access, and the documentary fee on real estate transfers is not read.
+evidence: validation/fiscal/co_rates_terms_evidence.json
+source:
+  id: fiscal_co_tax_rates
+  name: Colorado General Assembly, Legislative Council Staff pages on state taxes (individual income tax, sales and use tax) for the fiscal calculation
+  publisher: State of Colorado, General Assembly, Legislative Council Staff
+  fiscal_only: true
+  url: https://content.leg.colorado.gov/agencies/legislative-council-staff/individual-income-tax%C2%A0
+  files: "Colorado General Assembly Legislative Council Staff pages, as listed in pipeline/fiscal_rates.d/08.yaml pages"
+  license: Public government record; statutory tax rates are facts of law (C.R.S. 39-22-104, 39-26-106), stated with citation
+  license_status: conditional-documented
+  conditions: >-
+    The Department of Revenue site (tax.colorado.gov) refused the guard (HTTP 403), so the General Assembly's site is
+    read instead. Its footer has a privacy policy and disclaimer only (the Terms of Use link leads nowhere); they set no
+    restriction on reading, automated access or reuse and say the documents are an informational service, not an
+    official record; only the published statutory rates are used, each cited to its page and statute
+    (validation/fiscal/co_rates_terms_evidence.json).
+  terms_url: https://content.leg.colorado.gov/privacy-policy
+  version: "Pages as read 2026-12-10"
+  access_date: 2026-12-10
+  access_method: http_download
+  cleaning: >-
+    Rates read from the pages and checked in code against the stated text (pipeline/fiscal_rates.d/08.yaml).
+  limitations: >-
+    The Department of Revenue site refuses automated access, so its pages are not read; local sales taxes and the
+    documentary fee on real estate transfers are not read; contractor treatment of materials is not read.
+access:
+  - host: content.leg.colorado.gov
+    used_by: pipeline/fiscal_fetch.py (D-460 follow-up; Colorado Legislative Council Staff tax pages for the fiscal calculation)
+    terms_basis: "Colorado General Assembly Privacy Policy and Disclaimer (content.leg.colorado.gov/privacy-policy, read 2026-12-10 through the guard, validation/fiscal/co_rates_terms_evidence.json): documents are 'prepared as an informational service only'; the footer Terms of Use link leads nowhere; no clause restricts reading, automated access or reuse; only statutory tax rates (facts of law) are used, each cited to its page and statute; robots.txt checked by the guard"
+pages:
+  - {url: "https://content.leg.colorado.gov/agencies/legislative-council-staff/individual-income-tax%C2%A0", file: "individual-income-tax.html"}
+  - {url: "https://content.leg.colorado.gov/agencies/legislative-council-staff/sales-and-use-taxes%C2%A0", file: "sales-and-use-tax.html"}
+rates_entry:
+  name: Colorado
+  rates:
+    personal_income_tax:
+      value: 0.044
+      label: measured
+      source: fiscal_co_tax_rates (Colorado Legislative Council Staff, Online Tax Handbook, Individual Income Tax page)
+      page: individual-income-tax.html
+      must_contain: ["Federal taxable income serves as the base for Colorado income tax.", "a “flat” tax rate of 4.40 percent is applied to federal taxable income after adjusting for state additions and subtractions"]
+      citation: C.R.S. 39-22-104
+      note: The flat rate is applied to construction wages; Colorado taxes federal taxable income, so the federal standard deduction is not taken off and the amount leans high, and any temporary rate cut in a year when state revenue is over its limit is not counted.
+    sales_use_tax_state:
+      value: 0.029
+      label: measured
+      source: fiscal_co_tax_rates (Colorado Legislative Council Staff, Online Tax Handbook, Sales and Use Taxes page)
+      page: sales-and-use-tax.html
+      must_contain: ["Both the sales tax and the use tax are assessed at a rate of 2.9 percent."]
+      citation: C.R.S. 39-26-106
+      note: Applied to building materials as for the other states; Colorado guidance on how contractors are taxed on materials was not read. Local sales taxes are not added.
+  levies_none: {}
+  not_read:
+    local_sales_tax: County, city and special district sales tax rates are not read in this pass, so local sales tax on materials is not counted.
+    realty_transfer_tax_state: Colorado's documentary fee on real estate transfers is not read, because the Department of Revenue site refuses automated access and the Legislature's tax handbook pages read do not state it, so transfer tax on resales is not counted.

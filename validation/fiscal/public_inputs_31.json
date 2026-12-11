@@ -12570,15 +12570,499 @@
    "file": "EC2223BASIC.zip",
    "sha256": "a6e36d8584616ac18009ecf6b6473b5df3bd3b3c6ef24fc2b6037f7e6f9e9e4e",
    "source": "census_econ_census_construction"
+  },
+  {
+   "bytes": 30216,
+   "file": "77-2715.03.html",
+   "sha256": "f8cb351d8fb7b336ccddc1b617227376477a84cd1bfc444058678e6b7123b917",
+   "source": "fiscal_ne_tax_rates"
+  },
+  {
+   "bytes": 31215,
+   "file": "77-2716.01.html",
+   "sha256": "d81dee2666cdd14dad742464457e3fdd1c731af9610e30b7260466cbc21fc760",
+   "source": "fiscal_ne_tax_rates"
+  },
+  {
+   "bytes": 24975,
+   "file": "77-2701.02.html",
+   "sha256": "b5e70d24d1e7852ad354b5fb2cf742d913ed83836fc4b01c0d9abb30bc941c0f",
+   "source": "fiscal_ne_tax_rates"
+  },
+  {
+   "bytes": 23682,
+   "file": "76-901.html",
+   "sha256": "bdf43d87a21a0db7adc493c6d8bf57e7a5786b7604e7f234c2277558e77d7b3d",
+   "source": "fiscal_ne_tax_rates"
+  },
+  {
+   "bytes": 17917916,
+   "file": "acsdt5y2024-b19013.dat",
+   "sha256": "b25a176b0e6c339b6f3a2a0d3d8446bf06f5f080b4395993ec9a8313efb1c229",
+   "source": "fiscal_acs5_values"
+  },
+  {
+   "bytes": 45827971,
+   "file": "acsdt5y2024-b11001.dat",
+   "sha256": "77200c3d9c0d99773bc7f78208bc96f25170e5d4d175a5de320620b478ceaff5",
+   "source": "fiscal_acs5_values"
   }
  ],
+ "income_basis": {
+  "counties": {
+   "31001": {
+    "married_couple_share": 0.4795,
+    "median_household_income": 68365.0
+   },
+   "31003": {
+    "married_couple_share": 0.5425,
+    "median_household_income": 66105.0
+   },
+   "31005": {
+    "married_couple_share": 0.5676,
+    "median_household_income": 76250.0
+   },
+   "31007": {
+    "married_couple_share": 0.6885,
+    "median_household_income": 78839.0
+   },
+   "31009": {
+    "married_couple_share": 0.7208,
+    "median_household_income": 69583.0
+   },
+   "31011": {
+    "married_couple_share": 0.6189,
+    "median_household_income": 74947.0
+   },
+   "31013": {
+    "married_couple_share": 0.5492,
+    "median_household_income": 68892.0
+   },
+   "31015": {
+    "married_couple_share": 0.5806,
+    "median_household_income": 67045.0
+   },
+   "31017": {
+    "married_couple_share": 0.4839,
+    "median_household_income": 54676.0
+   },
+   "31019": {
+    "married_couple_share": 0.4658,
+    "median_household_income": 75911.0
+   },
+   "31021": {
+    "married_couple_share": 0.523,
+    "median_household_income": 63685.0
+   },
+   "31023": {
+    "married_couple_share": 0.559,
+    "median_household_income": 79268.0
+   },
+   "31025": {
+    "married_couple_share": 0.5833,
+    "median_household_income": 91836.0
+   },
+   "31027": {
+    "married_couple_share": 0.6005,
+    "median_household_income": 73578.0
+   },
+   "31029": {
+    "married_couple_share": 0.5813,
+    "median_household_income": 68173.0
+   },
+   "31031": {
+    "married_couple_share": 0.4957,
+    "median_household_income": 66270.0
+   },
+   "31033": {
+    "married_couple_share": 0.4559,
+    "median_household_income": 60348.0
+   },
+   "31035": {
+    "married_couple_share": 0.5715,
+    "median_household_income": 78986.0
+   },
+   "31037": {
+    "married_couple_share": 0.5174,
+    "median_household_income": 82530.0
+   },
+   "31039": {
+    "married_couple_share": 0.5424,
+    "median_household_income": 71104.0
+   },
+   "31041": {
+    "married_couple_share": 0.5384,
+    "median_household_income": 67906.0
+   },
+   "31043": {
+    "married_couple_share": 0.4947,
+    "median_household_income": 70329.0
+   },
+   "31045": {
+    "married_couple_share": 0.4457,
+    "median_household_income": 56280.0
+   },
+   "31047": {
+    "married_couple_share": 0.5241,
+    "median_household_income": 69880.0
+   },
+   "31049": {
+    "married_couple_share": 0.5424,
+    "median_household_income": 70096.0
+   },
+   "31051": {
+    "married_couple_share": 0.5046,
+    "median_household_income": 72454.0
+   },
+   "31053": {
+    "married_couple_share": 0.492,
+    "median_household_income": 74329.0
+   },
+   "31055": {
+    "married_couple_share": 0.4419,
+    "median_household_income": 80391.0
+   },
+   "31057": {
+    "married_couple_share": 0.4891,
+    "median_household_income": 58922.0
+   },
+   "31059": {
+    "married_couple_share": 0.5308,
+    "median_household_income": 76295.0
+   },
+   "31061": {
+    "married_couple_share": 0.4903,
+    "median_household_income": 60195.0
+   },
+   "31063": {
+    "married_couple_share": 0.5717,
+    "median_household_income": 70132.0
+   },
+   "31065": {
+    "married_couple_share": 0.5398,
+    "median_household_income": 61048.0
+   },
+   "31067": {
+    "married_couple_share": 0.4883,
+    "median_household_income": 67247.0
+   },
+   "31069": {
+    "married_couple_share": 0.4277,
+    "median_household_income": 41882.0
+   },
+   "31071": {
+    "married_couple_share": 0.6705,
+    "median_household_income": 62804.0
+   },
+   "31073": {
+    "married_couple_share": 0.6555,
+    "median_household_income": 77500.0
+   },
+   "31075": {
+    "married_couple_share": 0.4859,
+    "median_household_income": 70147.0
+   },
+   "31077": {
+    "married_couple_share": 0.5334,
+    "median_household_income": 63929.0
+   },
+   "31079": {
+    "married_couple_share": 0.4757,
+    "median_household_income": 69251.0
+   },
+   "31081": {
+    "married_couple_share": 0.6714,
+    "median_household_income": 83994.0
+   },
+   "31083": {
+    "married_couple_share": 0.584,
+    "median_household_income": 70625.0
+   },
+   "31085": {
+    "married_couple_share": 0.6313,
+    "median_household_income": 69250.0
+   },
+   "31087": {
+    "married_couple_share": 0.5212,
+    "median_household_income": 51567.0
+   },
+   "31089": {
+    "married_couple_share": 0.5121,
+    "median_household_income": 68513.0
+   },
+   "31091": {
+    "married_couple_share": 0.3609,
+    "median_household_income": 49464.0
+   },
+   "31093": {
+    "married_couple_share": 0.5735,
+    "median_household_income": 76767.0
+   },
+   "31095": {
+    "married_couple_share": 0.5029,
+    "median_household_income": 59044.0
+   },
+   "31097": {
+    "married_couple_share": 0.4883,
+    "median_household_income": 57632.0
+   },
+   "31099": {
+    "married_couple_share": 0.5679,
+    "median_household_income": 78631.0
+   },
+   "31101": {
+    "married_couple_share": 0.5169,
+    "median_household_income": 60645.0
+   },
+   "31103": {
+    "married_couple_share": 0.6093,
+    "median_household_income": 64000.0
+   },
+   "31105": {
+    "married_couple_share": 0.4365,
+    "median_household_income": 56712.0
+   },
+   "31107": {
+    "married_couple_share": 0.5313,
+    "median_household_income": 64636.0
+   },
+   "31109": {
+    "married_couple_share": 0.4531,
+    "median_household_income": 74793.0
+   },
+   "31111": {
+    "married_couple_share": 0.4451,
+    "median_household_income": 65148.0
+   },
+   "31113": {
+    "married_couple_share": 0.6957,
+    "median_household_income": 74271.0
+   },
+   "31115": {
+    "married_couple_share": 0.5533,
+    "median_household_income": 71667.0
+   },
+   "31117": {
+    "married_couple_share": 0.6321,
+    "median_household_income": 58684.0
+   },
+   "31119": {
+    "married_couple_share": 0.4702,
+    "median_household_income": 63128.0
+   },
+   "31121": {
+    "married_couple_share": 0.5535,
+    "median_household_income": 68354.0
+   },
+   "31123": {
+    "married_couple_share": 0.4745,
+    "median_household_income": 58500.0
+   },
+   "31125": {
+    "married_couple_share": 0.5179,
+    "median_household_income": 65179.0
+   },
+   "31127": {
+    "married_couple_share": 0.424,
+    "median_household_income": 60924.0
+   },
+   "31129": {
+    "married_couple_share": 0.5737,
+    "median_household_income": 73976.0
+   },
+   "31131": {
+    "married_couple_share": 0.525,
+    "median_household_income": 82188.0
+   },
+   "31133": {
+    "married_couple_share": 0.4908,
+    "median_household_income": 62188.0
+   },
+   "31135": {
+    "married_couple_share": 0.5831,
+    "median_household_income": 72778.0
+   },
+   "31137": {
+    "married_couple_share": 0.5066,
+    "median_household_income": 68919.0
+   },
+   "31139": {
+    "married_couple_share": 0.6446,
+    "median_household_income": 72357.0
+   },
+   "31141": {
+    "married_couple_share": 0.499,
+    "median_household_income": 71552.0
+   },
+   "31143": {
+    "married_couple_share": 0.5818,
+    "median_household_income": 69768.0
+   },
+   "31145": {
+    "married_couple_share": 0.4905,
+    "median_household_income": 63697.0
+   },
+   "31147": {
+    "married_couple_share": 0.4958,
+    "median_household_income": 60108.0
+   },
+   "31149": {
+    "married_couple_share": 0.6,
+    "median_household_income": 58125.0
+   },
+   "31151": {
+    "married_couple_share": 0.5503,
+    "median_household_income": 79910.0
+   },
+   "31153": {
+    "married_couple_share": 0.5727,
+    "median_household_income": 103321.0
+   },
+   "31155": {
+    "married_couple_share": 0.5921,
+    "median_household_income": 94066.0
+   },
+   "31157": {
+    "married_couple_share": 0.4472,
+    "median_household_income": 63614.0
+   },
+   "31159": {
+    "married_couple_share": 0.5943,
+    "median_household_income": 82444.0
+   },
+   "31161": {
+    "married_couple_share": 0.5664,
+    "median_household_income": 60121.0
+   },
+   "31163": {
+    "married_couple_share": 0.5057,
+    "median_household_income": 63578.0
+   },
+   "31165": {
+    "married_couple_share": 0.5816,
+    "median_household_income": 53929.0
+   },
+   "31167": {
+    "married_couple_share": 0.5763,
+    "median_household_income": 80687.0
+   },
+   "31169": {
+    "married_couple_share": 0.5458,
+    "median_household_income": 66213.0
+   },
+   "31171": {
+    "married_couple_share": 0.5757,
+    "median_household_income": 65000.0
+   },
+   "31173": {
+    "married_couple_share": 0.4784,
+    "median_household_income": 69177.0
+   },
+   "31175": {
+    "married_couple_share": 0.5468,
+    "median_household_income": 61852.0
+   },
+   "31177": {
+    "married_couple_share": 0.6054,
+    "median_household_income": 94396.0
+   },
+   "31179": {
+    "married_couple_share": 0.5201,
+    "median_household_income": 66215.0
+   },
+   "31181": {
+    "married_couple_share": 0.5479,
+    "median_household_income": 64347.0
+   },
+   "31183": {
+    "married_couple_share": 0.585,
+    "median_household_income": 70250.0
+   },
+   "31185": {
+    "married_couple_share": 0.5114,
+    "median_household_income": 77757.0
+   }
+  },
+  "source": "ACS 2020-2024 5-year, tables B19013 and B11001 (fiscal_acs5_values)"
+ },
  "rates": {
   "local_sales_tax": {},
   "local_transfer_tax_split": null,
   "not_read": {
-   "_all": "Nebraska's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard."
+   "local_sales_tax": "City and county sales tax rates are not read in this pass, so local sales tax on materials is not counted.",
+   "realty_transfer_tax_local": "How the documentary stamp tax is shared with counties is not read in this pass, so no local share is counted."
   },
-  "rates": {}
+  "rates": {
+   "personal_income_tax": {
+    "brackets": {
+     "joint": [
+      [
+       6000,
+       0.0246
+      ],
+      [
+       36000,
+       0.0351
+      ],
+      [
+       58000,
+       0.0455
+      ],
+      [
+       null,
+       0.0455
+      ]
+     ],
+     "single": [
+      [
+       3000,
+       0.0246
+      ],
+      [
+       18000,
+       0.0351
+      ],
+      [
+       29000,
+       0.0455
+      ],
+      [
+       null,
+       0.0455
+      ]
+     ]
+    },
+    "citation": "Neb. Rev. Stat. 77-2715.03(2) (brackets and rates for 2026) and 77-2716.01(3) (standard deduction)",
+    "exemption": {
+     "joint": 0,
+     "single": 0
+    },
+    "income_basis": "ACS 2020-2024 5-year B19013 (median household income) and B11001 (married-couple share of households), county",
+    "label": "estimated",
+    "screen_note": "Uses the 2026 rates (top rate 4.55 percent) with the statute's base brackets and standard deduction before inflation adjustment; the 3.99 percent top rate in law from 2027 is not counted, so the rate leans high.",
+    "source": "fiscal_ne_tax_rates (Nebraska Revised Statutes 77-2715.03, brackets and rates; 77-2716.01, standard deduction)",
+    "standard_deduction": {
+     "joint": 13500,
+     "single": 6750
+    },
+    "value": null,
+    "why_estimated": "The rates and the base brackets and standard deduction are statutory; the statute has them adjusted each year for inflation by the Tax Commissioner, whose published amounts are on the Department of Revenue site, which bars automated access, so the unadjusted statute amounts are used and the rate leans high. Nebraska gives a personal exemption credit, not a deduction, so 0 is used and the rate leans high. The household the rate is worked out for (the county median household income, married couples filing jointly and other households singly, no dependents, standard deduction) is an assumption, applied to construction wages."
+   },
+   "realty_transfer_tax_state": {
+    "citation": "Neb. Rev. Stat. 76-901 (as amended by Laws 2026, LB1067)",
+    "label": "measured",
+    "note": "$3.32 for each $1,000 of value, paid by the seller, for transfers before 2032. How the tax is shared between the state and the counties is not read, so all of it is shown as state revenue.",
+    "source": "fiscal_ne_tax_rates (Nebraska Revised Statutes 76-901, documentary stamp tax)",
+    "value": 0.00332
+   },
+   "sales_use_tax_state": {
+    "citation": "Neb. Rev. Stat. 77-2701.02(7)",
+    "label": "measured",
+    "note": "Applied to building materials as for the other states; Nebraska guidance on how contractors are taxed on materials was not read; local sales taxes are not added.",
+    "source": "fiscal_ne_tax_rates (Nebraska Revised Statutes 77-2701.02, sales tax rate)",
+    "value": 0.055
+   }
+  }
  },
  "rates_not_available": null,
  "reproduce": {
@@ -12602,6 +13086,8 @@
   "fiscal_acs5_values": {
    "access_date": "2026-11-08",
    "files": {
+    "acsdt5y2024-b11001.dat": "2026-11-11",
+    "acsdt5y2024-b19013.dat": "2026-11-11",
     "acsdt5y2024-b25077.dat": "2026-11-11",
     "acsdt5y2024-b25103.dat": "2026-11-11",
     "acsdt5y2024-b25107.dat": "2026-11-11"
@@ -12670,6 +13156,21 @@
    "terms_url": "https://www.census.gov/about/policies/open-gov/open-data.html",
    "url": "https://www2.census.gov/programs-surveys/gov-finances/tables/2022/",
    "version": "2022 Census of Governments: Finance, individual unit file as posted 2026-08-04 (data file dated 2026-07-15)"
+  },
+  "fiscal_ne_tax_rates": {
+   "access_date": "2026-12-10",
+   "files": {
+    "76-901.html": "2026-12-10",
+    "77-2701.02.html": "2026-12-10",
+    "77-2715.03.html": "2026-12-10",
+    "77-2716.01.html": "2026-12-10"
+   },
+   "license": "Official statute text, a public record; statutory tax rates are facts of law (Neb. Rev. Stat. 77-2701.02, 77-2715.03, 76-901), stated with citation",
+   "name": "Nebraska Revised Statutes sections 77-2701.02 (sales tax rate), 77-2715.03 (income tax rates and brackets), 77-2716.01 (standard deduction) and 76-901 (documentary stamp tax), for the fiscal calculation",
+   "publisher": "State of Nebraska, Legislature",
+   "terms_url": "https://nebraskalegislature.gov/contact/disclaimer.php",
+   "url": "https://nebraskalegislature.gov/laws/browse-statutes.php",
+   "version": "Pages as read 2026-12-10"
   },
   "fiscal_school_finance_2023": {
    "access_date": "2026-11-08",

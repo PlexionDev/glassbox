@@ -8986,15 +8986,365 @@
    "file": "EC2223BASIC.zip",
    "sha256": "a6e36d8584616ac18009ecf6b6473b5df3bd3b3c6ef24fc2b6037f7e6f9e9e4e",
    "source": "census_econ_census_construction"
+  },
+  {
+   "bytes": 25571,
+   "file": "rs_47-32.html",
+   "sha256": "8a528ffa01c1ff4db366b97867e022b048687d9278d9359cad419c9466497752",
+   "source": "fiscal_la_tax_rates"
+  },
+  {
+   "bytes": 29497,
+   "file": "rs_47-294.html",
+   "sha256": "77a6efb12aafbd7dc58e2df8d938b068f67ab032434a06d25d2e7e24d95d55cc",
+   "source": "fiscal_la_tax_rates"
+  },
+  {
+   "bytes": 83851,
+   "file": "rs_47-302.html",
+   "sha256": "49a62cd8dae955006900c02f28195aa21ef76173cbe2af9cbcadf6cd7a8c6881",
+   "source": "fiscal_la_tax_rates"
+  },
+  {
+   "bytes": 40823,
+   "file": "rs_47-321.html",
+   "sha256": "3d6e7191d2a0a0a2c9b9bf0c501abcc5b0ede8fc0bf15a03fa8599a48e3264ce",
+   "source": "fiscal_la_tax_rates"
+  },
+  {
+   "bytes": 45738,
+   "file": "rs_47-331.html",
+   "sha256": "ffc60b233b2715067c21d62a538d91190f07800ff6b1718137704f024c859ac0",
+   "source": "fiscal_la_tax_rates"
+  },
+  {
+   "bytes": 56527,
+   "file": "rs_47-321-1.html",
+   "sha256": "9c0b48073f8b967b8c0ff4212e3b049680929e880ff9b027e0974c25af527aff",
+   "source": "fiscal_la_tax_rates"
+  },
+  {
+   "bytes": 17917916,
+   "file": "acsdt5y2024-b19013.dat",
+   "sha256": "b25a176b0e6c339b6f3a2a0d3d8446bf06f5f080b4395993ec9a8313efb1c229",
+   "source": "fiscal_acs5_values"
+  },
+  {
+   "bytes": 45827971,
+   "file": "acsdt5y2024-b11001.dat",
+   "sha256": "77200c3d9c0d99773bc7f78208bc96f25170e5d4d175a5de320620b478ceaff5",
+   "source": "fiscal_acs5_values"
   }
  ],
+ "income_basis": {
+  "counties": {
+   "22001": {
+    "married_couple_share": 0.4535,
+    "median_household_income": 45562.0
+   },
+   "22003": {
+    "married_couple_share": 0.4377,
+    "median_household_income": 46469.0
+   },
+   "22005": {
+    "married_couple_share": 0.5527,
+    "median_household_income": 91549.0
+   },
+   "22007": {
+    "married_couple_share": 0.4845,
+    "median_household_income": 51423.0
+   },
+   "22009": {
+    "married_couple_share": 0.3764,
+    "median_household_income": 39325.0
+   },
+   "22011": {
+    "married_couple_share": 0.5121,
+    "median_household_income": 65944.0
+   },
+   "22013": {
+    "married_couple_share": 0.3531,
+    "median_household_income": 35011.0
+   },
+   "22015": {
+    "married_couple_share": 0.4468,
+    "median_household_income": 69617.0
+   },
+   "22017": {
+    "married_couple_share": 0.34,
+    "median_household_income": 50705.0
+   },
+   "22019": {
+    "married_couple_share": 0.4691,
+    "median_household_income": 67564.0
+   },
+   "22021": {
+    "married_couple_share": 0.4018,
+    "median_household_income": 47028.0
+   },
+   "22023": {
+    "married_couple_share": 0.6358,
+    "median_household_income": 75278.0
+   },
+   "22025": {
+    "married_couple_share": 0.4652,
+    "median_household_income": 50275.0
+   },
+   "22027": {
+    "married_couple_share": 0.3556,
+    "median_household_income": 32831.0
+   },
+   "22029": {
+    "married_couple_share": 0.3947,
+    "median_household_income": 39943.0
+   },
+   "22031": {
+    "married_couple_share": 0.4455,
+    "median_household_income": 48578.0
+   },
+   "22033": {
+    "married_couple_share": 0.3704,
+    "median_household_income": 63071.0
+   },
+   "22035": {
+    "married_couple_share": 0.2946,
+    "median_household_income": 33341.0
+   },
+   "22037": {
+    "married_couple_share": 0.4801,
+    "median_household_income": 73085.0
+   },
+   "22039": {
+    "married_couple_share": 0.4347,
+    "median_household_income": 41915.0
+   },
+   "22041": {
+    "married_couple_share": 0.4582,
+    "median_household_income": 47020.0
+   },
+   "22043": {
+    "married_couple_share": 0.4798,
+    "median_household_income": 64016.0
+   },
+   "22045": {
+    "married_couple_share": 0.4236,
+    "median_household_income": 56961.0
+   },
+   "22047": {
+    "married_couple_share": 0.3626,
+    "median_household_income": 54000.0
+   },
+   "22049": {
+    "married_couple_share": 0.4345,
+    "median_household_income": 44925.0
+   },
+   "22051": {
+    "married_couple_share": 0.3886,
+    "median_household_income": 65252.0
+   },
+   "22053": {
+    "married_couple_share": 0.4978,
+    "median_household_income": 57341.0
+   },
+   "22055": {
+    "married_couple_share": 0.4479,
+    "median_household_income": 67451.0
+   },
+   "22057": {
+    "married_couple_share": 0.5046,
+    "median_household_income": 63135.0
+   },
+   "22059": {
+    "married_couple_share": 0.5114,
+    "median_household_income": 68497.0
+   },
+   "22061": {
+    "married_couple_share": 0.3643,
+    "median_household_income": 39172.0
+   },
+   "22063": {
+    "married_couple_share": 0.524,
+    "median_household_income": 80122.0
+   },
+   "22065": {
+    "married_couple_share": 0.3452,
+    "median_household_income": 35456.0
+   },
+   "22067": {
+    "married_couple_share": 0.383,
+    "median_household_income": 39454.0
+   },
+   "22069": {
+    "married_couple_share": 0.361,
+    "median_household_income": 46292.0
+   },
+   "22071": {
+    "married_couple_share": 0.2772,
+    "median_household_income": 56631.0
+   },
+   "22073": {
+    "married_couple_share": 0.3985,
+    "median_household_income": 54688.0
+   },
+   "22075": {
+    "married_couple_share": 0.584,
+    "median_household_income": 86315.0
+   },
+   "22077": {
+    "married_couple_share": 0.4382,
+    "median_household_income": 65961.0
+   },
+   "22079": {
+    "married_couple_share": 0.4084,
+    "median_household_income": 54967.0
+   },
+   "22081": {
+    "married_couple_share": 0.4706,
+    "median_household_income": 49167.0
+   },
+   "22083": {
+    "married_couple_share": 0.4968,
+    "median_household_income": 53544.0
+   },
+   "22085": {
+    "married_couple_share": 0.4697,
+    "median_household_income": 50329.0
+   },
+   "22087": {
+    "married_couple_share": 0.3776,
+    "median_household_income": 58651.0
+   },
+   "22089": {
+    "married_couple_share": 0.5263,
+    "median_household_income": 80897.0
+   },
+   "22091": {
+    "married_couple_share": 0.3,
+    "median_household_income": 41934.0
+   },
+   "22093": {
+    "married_couple_share": 0.4891,
+    "median_household_income": 65531.0
+   },
+   "22095": {
+    "married_couple_share": 0.4135,
+    "median_household_income": 66630.0
+   },
+   "22097": {
+    "married_couple_share": 0.3828,
+    "median_household_income": 44462.0
+   },
+   "22099": {
+    "married_couple_share": 0.4612,
+    "median_household_income": 55960.0
+   },
+   "22101": {
+    "married_couple_share": 0.4064,
+    "median_household_income": 52576.0
+   },
+   "22103": {
+    "married_couple_share": 0.5184,
+    "median_household_income": 81202.0
+   },
+   "22105": {
+    "married_couple_share": 0.4141,
+    "median_household_income": 56760.0
+   },
+   "22107": {
+    "married_couple_share": 0.3264,
+    "median_household_income": 36615.0
+   },
+   "22109": {
+    "married_couple_share": 0.4593,
+    "median_household_income": 64836.0
+   },
+   "22111": {
+    "married_couple_share": 0.462,
+    "median_household_income": 42885.0
+   },
+   "22113": {
+    "married_couple_share": 0.4558,
+    "median_household_income": 55707.0
+   },
+   "22115": {
+    "married_couple_share": 0.5157,
+    "median_household_income": 57270.0
+   },
+   "22117": {
+    "married_couple_share": 0.3827,
+    "median_household_income": 45380.0
+   },
+   "22119": {
+    "married_couple_share": 0.4307,
+    "median_household_income": 41182.0
+   },
+   "22121": {
+    "married_couple_share": 0.4523,
+    "median_household_income": 87299.0
+   },
+   "22123": {
+    "married_couple_share": 0.4649,
+    "median_household_income": 49134.0
+   },
+   "22125": {
+    "married_couple_share": 0.5045,
+    "median_household_income": 77452.0
+   },
+   "22127": {
+    "married_couple_share": 0.3925,
+    "median_household_income": 48871.0
+   }
+  },
+  "source": "ACS 2020-2024 5-year, tables B19013 and B11001 (fiscal_acs5_values)"
+ },
  "rates": {
   "local_sales_tax": {},
   "local_transfer_tax_split": null,
   "not_read": {
-   "_all": "Louisiana's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard."
+   "local_sales_tax": "Parish, city and district sales tax rates are not read in this pass, so local sales tax on materials is not counted.",
+   "realty_transfer_tax_state": "Whether Louisiana taxes real estate transfers is not read from a page that says so; the state constitution bars any new state or local tax on the sale of immovable property after November 30, 2011, and the Department of Revenue site is not read because its terms prohibit reproduction, so no transfer tax on resales is counted."
   },
-  "rates": {}
+  "rates": {
+   "personal_income_tax": {
+    "brackets": {
+     "joint": [
+      [
+       null,
+       0.03
+      ]
+     ],
+     "single": [
+      [
+       null,
+       0.03
+      ]
+     ]
+    },
+    "citation": "R.S. 47:32(A) (flat rate of 3 percent) and 47:294 (standard deduction), as amended by Acts 2024, 3rd Ex. Sess., No. 11",
+    "exemption": {
+     "joint": 0,
+     "single": 0
+    },
+    "income_basis": "ACS 2020-2024 5-year B19013 (median household income) and B11001 (married-couple share of households), county",
+    "label": "estimated",
+    "screen_note": "Uses the 2025 standard deduction; the yearly raise with prices from 2026 is not counted.",
+    "source": "fiscal_la_tax_rates (Louisiana Revised Statutes 47:32, rates of tax, and 47:294, standard deduction)",
+    "standard_deduction": {
+     "joint": 25000,
+     "single": 12500
+    },
+    "value": null,
+    "why_estimated": "The flat 3 percent rate and the 2025 standard deduction are statutory; the household the rate is worked out for (the county median household income, married couples filing jointly and other households singly, no dependents, standard deduction) is an assumption, applied to construction wages. Louisiana has no personal exemption apart from the standard deduction, so the exemption is 0. The deduction is the 2025 amount; the statute raises it each year from 2026 with prices, and that raise is not read, so the rate leans slightly high."
+   },
+   "sales_use_tax_state": {
+    "citation": "R.S. 47:302(A) (2 percent), 47:321(A) (1 percent), 47:321.1(A) (0.45 percent plus 0.55 percent from 2025 through 2029) and 47:331(A) (1 percent)",
+    "label": "measured",
+    "note": "The state rate is the sum of four levies, 5 percent through 2029; from 2030 the statute sets 4.75 percent, which is not used. Applied to building materials as for the other states; Louisiana guidance on how contractors are taxed on materials was not read. Parish and city sales taxes are not added.",
+    "screen_note": "Uses the 5 percent state rate in force through 2029; the drop to 4.75 percent in 2030 is not counted.",
+    "source": "fiscal_la_tax_rates (Louisiana Revised Statutes 47:302, 47:321, 47:321.1 and 47:331, the four state sales and use tax levies)",
+    "value": 0.05
+   }
+  }
  },
  "rates_not_available": null,
  "reproduce": {
@@ -9018,6 +9368,8 @@
   "fiscal_acs5_values": {
    "access_date": "2026-11-08",
    "files": {
+    "acsdt5y2024-b11001.dat": "2026-11-11",
+    "acsdt5y2024-b19013.dat": "2026-11-11",
     "acsdt5y2024-b25077.dat": "2026-11-11",
     "acsdt5y2024-b25103.dat": "2026-11-11",
     "acsdt5y2024-b25107.dat": "2026-11-11"
@@ -9086,6 +9438,23 @@
    "terms_url": "https://www.census.gov/about/policies/open-gov/open-data.html",
    "url": "https://www2.census.gov/programs-surveys/gov-finances/tables/2022/",
    "version": "2022 Census of Governments: Finance, individual unit file as posted 2026-08-04 (data file dated 2026-07-15)"
+  },
+  "fiscal_la_tax_rates": {
+   "access_date": "2026-12-10",
+   "files": {
+    "rs_47-294.html": "2026-12-10",
+    "rs_47-302.html": "2026-12-10",
+    "rs_47-32.html": "2026-12-10",
+    "rs_47-321-1.html": "2026-12-10",
+    "rs_47-321.html": "2026-12-10",
+    "rs_47-331.html": "2026-12-10"
+   },
+   "license": "Official statute text, a public record; statutory tax rates are facts of law (R.S. 47:32, 47:294, 47:302, 47:321, 47:321.1, 47:331), stated with citation",
+   "name": "Louisiana Revised Statutes, Title 47 (individual income tax rate and standard deduction, state sales and use tax levies) for the fiscal calculation",
+   "publisher": "State of Louisiana, Louisiana State Legislature",
+   "terms_url": "https://legis.la.gov/legis/Disclaimer.aspx",
+   "url": "https://legis.la.gov/Legis/Law.aspx?d=101946",
+   "version": "Pages as read 2026-12-10"
   },
   "fiscal_school_finance_2023": {
    "access_date": "2026-11-08",

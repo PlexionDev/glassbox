@@ -8963,15 +8963,43 @@
    "file": "EC2223BASIC.zip",
    "sha256": "a6e36d8584616ac18009ecf6b6473b5df3bd3b3c6ef24fc2b6037f7e6f9e9e4e",
    "source": "census_econ_census_construction"
+  },
+  {
+   "bytes": 61717,
+   "file": "individual-income-tax.html",
+   "sha256": "81269fc01ad5023f89b4ca56f892214de933d461513f5b6ddef5fb662c7d7426",
+   "source": "fiscal_co_tax_rates"
+  },
+  {
+   "bytes": 55313,
+   "file": "sales-and-use-tax.html",
+   "sha256": "6923a77e7e4f12da90eb38122b740566a5e359267512d8138b4688c950bc5612",
+   "source": "fiscal_co_tax_rates"
   }
  ],
  "rates": {
   "local_sales_tax": {},
   "local_transfer_tax_split": null,
   "not_read": {
-   "_all": "Colorado's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard."
+   "local_sales_tax": "County, city and special district sales tax rates are not read in this pass, so local sales tax on materials is not counted.",
+   "realty_transfer_tax_state": "Colorado's documentary fee on real estate transfers is not read, because the Department of Revenue site refuses automated access and the Legislature's tax handbook pages read do not state it, so transfer tax on resales is not counted."
   },
-  "rates": {}
+  "rates": {
+   "personal_income_tax": {
+    "citation": "C.R.S. 39-22-104",
+    "label": "measured",
+    "note": "The flat rate is applied to construction wages; Colorado taxes federal taxable income, so the federal standard deduction is not taken off and the amount leans high, and any temporary rate cut in a year when state revenue is over its limit is not counted.",
+    "source": "fiscal_co_tax_rates (Colorado Legislative Council Staff, Online Tax Handbook, Individual Income Tax page)",
+    "value": 0.044
+   },
+   "sales_use_tax_state": {
+    "citation": "C.R.S. 39-26-106",
+    "label": "measured",
+    "note": "Applied to building materials as for the other states; Colorado guidance on how contractors are taxed on materials was not read. Local sales taxes are not added.",
+    "source": "fiscal_co_tax_rates (Colorado Legislative Council Staff, Online Tax Handbook, Sales and Use Taxes page)",
+    "value": 0.029
+   }
+  }
  },
  "rates_not_available": null,
  "reproduce": {
@@ -9051,6 +9079,19 @@
    "terms_url": "https://www.census.gov/about/policies/open-gov/open-data.html",
    "url": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/",
    "version": "CBP 2023"
+  },
+  "fiscal_co_tax_rates": {
+   "access_date": "2026-12-10",
+   "files": {
+    "individual-income-tax.html": "2026-12-10",
+    "sales-and-use-tax.html": "2026-12-10"
+   },
+   "license": "Public government record; statutory tax rates are facts of law (C.R.S. 39-22-104, 39-26-106), stated with citation",
+   "name": "Colorado General Assembly, Legislative Council Staff pages on state taxes (individual income tax, sales and use tax) for the fiscal calculation",
+   "publisher": "State of Colorado, General Assembly, Legislative Council Staff",
+   "terms_url": "https://content.leg.colorado.gov/privacy-policy",
+   "url": "https://content.leg.colorado.gov/agencies/legislative-council-staff/individual-income-tax%C2%A0",
+   "version": "Pages as read 2026-12-10"
   },
   "fiscal_cog_finance_2022": {
    "access_date": "2026-11-08",

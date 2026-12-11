@@ -12425,15 +12425,469 @@
    "file": "EC2223BASIC.zip",
    "sha256": "a6e36d8584616ac18009ecf6b6473b5df3bd3b3c6ef24fc2b6037f7e6f9e9e4e",
    "source": "census_econ_census_construction"
+  },
+  {
+   "bytes": 25886,
+   "file": "section-5747.02.html",
+   "sha256": "36700182663f28bc5797ac4ff2db7b15d203b18f826e81be5f970f7d987b208f",
+   "source": "fiscal_oh_tax_rates"
+  },
+  {
+   "bytes": 18396,
+   "file": "section-5747.025.html",
+   "sha256": "9eba07cc9c58742990e8e55b84e7b3e0906cd8733eec4e5d16af86f8393c40d8",
+   "source": "fiscal_oh_tax_rates"
+  },
+  {
+   "bytes": 72971,
+   "file": "section-5739.02.html",
+   "sha256": "22b620cfd27d692beb30f44f515857d8550f5966510b9cefbc0a71bc62508c32",
+   "source": "fiscal_oh_tax_rates"
+  },
+  {
+   "bytes": 31097,
+   "file": "section-319.54.html",
+   "sha256": "38be052d5b5c4a6d5eaceeabbab097d3ff4ddfb8334d49ac53c02ec71b678fc3",
+   "source": "fiscal_oh_tax_rates"
+  },
+  {
+   "bytes": 18763,
+   "file": "section-322.02.html",
+   "sha256": "5c64f7f5a87634b3402b69796220d85f08e066ff1411f4d2aa75f4912e2a5c17",
+   "source": "fiscal_oh_tax_rates"
+  },
+  {
+   "bytes": 17917916,
+   "file": "acsdt5y2024-b19013.dat",
+   "sha256": "b25a176b0e6c339b6f3a2a0d3d8446bf06f5f080b4395993ec9a8313efb1c229",
+   "source": "fiscal_acs5_values"
+  },
+  {
+   "bytes": 45827971,
+   "file": "acsdt5y2024-b11001.dat",
+   "sha256": "77200c3d9c0d99773bc7f78208bc96f25170e5d4d175a5de320620b478ceaff5",
+   "source": "fiscal_acs5_values"
   }
  ],
+ "income_basis": {
+  "counties": {
+   "39001": {
+    "married_couple_share": 0.5316,
+    "median_household_income": 50264.0
+   },
+   "39003": {
+    "married_couple_share": 0.4289,
+    "median_household_income": 64038.0
+   },
+   "39005": {
+    "married_couple_share": 0.5138,
+    "median_household_income": 69860.0
+   },
+   "39007": {
+    "married_couple_share": 0.4456,
+    "median_household_income": 57728.0
+   },
+   "39009": {
+    "married_couple_share": 0.4091,
+    "median_household_income": 56001.0
+   },
+   "39011": {
+    "married_couple_share": 0.5376,
+    "median_household_income": 78660.0
+   },
+   "39013": {
+    "married_couple_share": 0.4516,
+    "median_household_income": 57017.0
+   },
+   "39015": {
+    "married_couple_share": 0.5083,
+    "median_household_income": 71270.0
+   },
+   "39017": {
+    "married_couple_share": 0.5001,
+    "median_household_income": 81590.0
+   },
+   "39019": {
+    "married_couple_share": 0.4919,
+    "median_household_income": 64835.0
+   },
+   "39021": {
+    "married_couple_share": 0.5291,
+    "median_household_income": 75556.0
+   },
+   "39023": {
+    "married_couple_share": 0.4336,
+    "median_household_income": 63132.0
+   },
+   "39025": {
+    "married_couple_share": 0.5095,
+    "median_household_income": 85510.0
+   },
+   "39027": {
+    "married_couple_share": 0.499,
+    "median_household_income": 70407.0
+   },
+   "39029": {
+    "married_couple_share": 0.4497,
+    "median_household_income": 58180.0
+   },
+   "39031": {
+    "married_couple_share": 0.4869,
+    "median_household_income": 55577.0
+   },
+   "39033": {
+    "married_couple_share": 0.475,
+    "median_household_income": 58044.0
+   },
+   "39035": {
+    "married_couple_share": 0.341,
+    "median_household_income": 64468.0
+   },
+   "39037": {
+    "married_couple_share": 0.5121,
+    "median_household_income": 64486.0
+   },
+   "39039": {
+    "married_couple_share": 0.5227,
+    "median_household_income": 73064.0
+   },
+   "39041": {
+    "married_couple_share": 0.6352,
+    "median_household_income": 133540.0
+   },
+   "39043": {
+    "married_couple_share": 0.4437,
+    "median_household_income": 71993.0
+   },
+   "39045": {
+    "married_couple_share": 0.5611,
+    "median_household_income": 90966.0
+   },
+   "39047": {
+    "married_couple_share": 0.4774,
+    "median_household_income": 63275.0
+   },
+   "39049": {
+    "married_couple_share": 0.3811,
+    "median_household_income": 75176.0
+   },
+   "39051": {
+    "married_couple_share": 0.5447,
+    "median_household_income": 72864.0
+   },
+   "39053": {
+    "married_couple_share": 0.5189,
+    "median_household_income": 56830.0
+   },
+   "39055": {
+    "married_couple_share": 0.6329,
+    "median_household_income": 107860.0
+   },
+   "39057": {
+    "married_couple_share": 0.514,
+    "median_household_income": 87309.0
+   },
+   "39059": {
+    "married_couple_share": 0.4551,
+    "median_household_income": 58478.0
+   },
+   "39061": {
+    "married_couple_share": 0.3868,
+    "median_household_income": 72470.0
+   },
+   "39063": {
+    "married_couple_share": 0.4805,
+    "median_household_income": 73141.0
+   },
+   "39065": {
+    "married_couple_share": 0.5168,
+    "median_household_income": 62484.0
+   },
+   "39067": {
+    "married_couple_share": 0.4551,
+    "median_household_income": 54414.0
+   },
+   "39069": {
+    "married_couple_share": 0.5025,
+    "median_household_income": 80099.0
+   },
+   "39071": {
+    "married_couple_share": 0.5137,
+    "median_household_income": 65785.0
+   },
+   "39073": {
+    "married_couple_share": 0.5112,
+    "median_household_income": 62960.0
+   },
+   "39075": {
+    "married_couple_share": 0.7115,
+    "median_household_income": 76140.0
+   },
+   "39077": {
+    "married_couple_share": 0.4633,
+    "median_household_income": 67878.0
+   },
+   "39079": {
+    "married_couple_share": 0.4891,
+    "median_household_income": 57106.0
+   },
+   "39081": {
+    "married_couple_share": 0.4414,
+    "median_household_income": 59055.0
+   },
+   "39083": {
+    "married_couple_share": 0.5512,
+    "median_household_income": 73878.0
+   },
+   "39085": {
+    "married_couple_share": 0.4613,
+    "median_household_income": 80925.0
+   },
+   "39087": {
+    "married_couple_share": 0.4676,
+    "median_household_income": 58325.0
+   },
+   "39089": {
+    "married_couple_share": 0.537,
+    "median_household_income": 84426.0
+   },
+   "39091": {
+    "married_couple_share": 0.4899,
+    "median_household_income": 71551.0
+   },
+   "39093": {
+    "married_couple_share": 0.4642,
+    "median_household_income": 73347.0
+   },
+   "39095": {
+    "married_couple_share": 0.3681,
+    "median_household_income": 62224.0
+   },
+   "39097": {
+    "married_couple_share": 0.521,
+    "median_household_income": 87045.0
+   },
+   "39099": {
+    "married_couple_share": 0.3957,
+    "median_household_income": 56942.0
+   },
+   "39101": {
+    "married_couple_share": 0.4425,
+    "median_household_income": 59371.0
+   },
+   "39103": {
+    "married_couple_share": 0.5763,
+    "median_household_income": 94968.0
+   },
+   "39105": {
+    "married_couple_share": 0.4288,
+    "median_household_income": 46873.0
+   },
+   "39107": {
+    "married_couple_share": 0.5654,
+    "median_household_income": 76782.0
+   },
+   "39109": {
+    "married_couple_share": 0.5279,
+    "median_household_income": 76817.0
+   },
+   "39111": {
+    "married_couple_share": 0.5289,
+    "median_household_income": 60134.0
+   },
+   "39113": {
+    "married_couple_share": 0.3878,
+    "median_household_income": 66139.0
+   },
+   "39115": {
+    "married_couple_share": 0.5451,
+    "median_household_income": 59351.0
+   },
+   "39117": {
+    "married_couple_share": 0.5768,
+    "median_household_income": 75283.0
+   },
+   "39119": {
+    "married_couple_share": 0.433,
+    "median_household_income": 60780.0
+   },
+   "39121": {
+    "married_couple_share": 0.538,
+    "median_household_income": 56098.0
+   },
+   "39123": {
+    "married_couple_share": 0.4921,
+    "median_household_income": 76101.0
+   },
+   "39125": {
+    "married_couple_share": 0.4996,
+    "median_household_income": 67731.0
+   },
+   "39127": {
+    "married_couple_share": 0.5403,
+    "median_household_income": 67460.0
+   },
+   "39129": {
+    "married_couple_share": 0.5244,
+    "median_household_income": 74040.0
+   },
+   "39131": {
+    "married_couple_share": 0.4718,
+    "median_household_income": 52736.0
+   },
+   "39133": {
+    "married_couple_share": 0.4649,
+    "median_household_income": 75766.0
+   },
+   "39135": {
+    "married_couple_share": 0.5161,
+    "median_household_income": 69223.0
+   },
+   "39137": {
+    "married_couple_share": 0.6373,
+    "median_household_income": 84928.0
+   },
+   "39139": {
+    "married_couple_share": 0.4425,
+    "median_household_income": 59509.0
+   },
+   "39141": {
+    "married_couple_share": 0.4433,
+    "median_household_income": 61303.0
+   },
+   "39143": {
+    "married_couple_share": 0.4634,
+    "median_household_income": 62295.0
+   },
+   "39145": {
+    "married_couple_share": 0.4526,
+    "median_household_income": 50609.0
+   },
+   "39147": {
+    "married_couple_share": 0.4628,
+    "median_household_income": 66025.0
+   },
+   "39149": {
+    "married_couple_share": 0.5384,
+    "median_household_income": 73978.0
+   },
+   "39151": {
+    "married_couple_share": 0.4474,
+    "median_household_income": 67934.0
+   },
+   "39153": {
+    "married_couple_share": 0.4275,
+    "median_household_income": 71622.0
+   },
+   "39155": {
+    "married_couple_share": 0.4193,
+    "median_household_income": 56435.0
+   },
+   "39157": {
+    "married_couple_share": 0.4887,
+    "median_household_income": 65044.0
+   },
+   "39159": {
+    "married_couple_share": 0.6059,
+    "median_household_income": 112322.0
+   },
+   "39161": {
+    "married_couple_share": 0.5152,
+    "median_household_income": 67917.0
+   },
+   "39163": {
+    "married_couple_share": 0.5518,
+    "median_household_income": 55336.0
+   },
+   "39165": {
+    "married_couple_share": 0.6231,
+    "median_household_income": 110132.0
+   },
+   "39167": {
+    "married_couple_share": 0.4943,
+    "median_household_income": 63603.0
+   },
+   "39169": {
+    "married_couple_share": 0.5615,
+    "median_household_income": 73574.0
+   },
+   "39171": {
+    "married_couple_share": 0.457,
+    "median_household_income": 61048.0
+   },
+   "39173": {
+    "married_couple_share": 0.448,
+    "median_household_income": 74216.0
+   },
+   "39175": {
+    "married_couple_share": 0.5272,
+    "median_household_income": 69768.0
+   }
+  },
+  "source": "ACS 2020-2024 5-year, tables B19013 and B11001 (fiscal_acs5_values)"
+ },
  "rates": {
+  "levies_none": {
+   "realty_transfer_tax_state": {
+    "citation": "R.C. 319.54(G)(3) (conveyance fee, county general fund); R.C. 322.02(A) (county real property transfer tax)",
+    "source": "fiscal_oh_tax_rates (Ohio Revised Code 319.54, County auditor fees; 322.02, Real property transfer tax)",
+    "why": "Ohio levies no state tax on real estate transfers; the conveyance fee of 10 cents per $100 of value is collected by the county auditor for the county general fund, and any real property transfer tax is levied by the county."
+   }
+  },
   "local_sales_tax": {},
   "local_transfer_tax_split": null,
   "not_read": {
-   "_all": "Ohio's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard."
+   "local_income_tax": "Ohio city, village and school district income taxes are not read in this pass, so local income tax on construction wages is not counted.",
+   "local_sales_tax": "County and transit authority sales tax rates are not read in this pass, so local sales tax on materials is not counted.",
+   "realty_transfer_tax_local": "Ohio's transfer charges are county revenue (a 10 cents per $100 conveyance fee everywhere and a county transfer tax of up to 30 cents per $100 that each county sets), and county rates are not read in this pass, so transfer charges on resales are not counted."
   },
-  "rates": {}
+  "rates": {
+   "personal_income_tax": {
+    "brackets": {
+     "joint": [
+      [
+       26050,
+       0.0127448
+      ],
+      [
+       null,
+       0.0275
+      ]
+     ],
+     "single": [
+      [
+       26050,
+       0.0127448
+      ],
+      [
+       null,
+       0.0275
+      ]
+     ]
+    },
+    "citation": "R.C. 5747.02(A)(3)(c) (rates and income amount for taxable years beginning in 2026 and after); R.C. 5747.025(A)(2) (personal exemption)",
+    "exemption": {
+     "joint": 4200,
+     "single": 2100
+    },
+    "income_basis": "ACS 2020-2024 5-year B19013 (median household income) and B11001 (married-couple share of households), county",
+    "label": "estimated",
+    "source": "fiscal_oh_tax_rates (Ohio Revised Code 5747.02, Tax rates; 5747.025, Personal exemptions)",
+    "standard_deduction": {
+     "joint": 0,
+     "single": 0
+    },
+    "value": null,
+    "why_estimated": "The rates and the income amount are statutory for tax years 2026 on; the household the rate is worked out for (the county median household income, married couples filing jointly and other households singly, no dependents) is an assumption, applied to construction wages. Ohio has no standard deduction, so none is taken. The personal exemption is the statute's amount for incomes over $40,000 up to $80,000 ($2,100 a person); the yearly inflation adjustments to the exemption and to the $26,050 amount, the joint filing credit and the exemption credit are set by the Department of Taxation, whose site could not be read, so they are left out and the rate leans slightly high. The law taxes nothing when income after exemptions is $26,050 or less; the schedule here taxes that first $26,050 at 1.27448 percent in every case, which matches the law for any household above that amount."
+   },
+   "sales_use_tax_state": {
+    "citation": "R.C. 5739.02(A)(1)",
+    "label": "measured",
+    "note": "Applied to building materials as for the other states; Ohio rules on how contractors are taxed on materials were not read. County and transit authority sales taxes are not added.",
+    "source": "fiscal_oh_tax_rates (Ohio Revised Code 5739.02, Levy of sales tax)",
+    "value": 0.0575
+   }
+  }
  },
  "rates_not_available": null,
  "reproduce": {
@@ -12457,6 +12911,8 @@
   "fiscal_acs5_values": {
    "access_date": "2026-11-08",
    "files": {
+    "acsdt5y2024-b11001.dat": "2026-11-11",
+    "acsdt5y2024-b19013.dat": "2026-11-11",
     "acsdt5y2024-b25077.dat": "2026-11-11",
     "acsdt5y2024-b25103.dat": "2026-11-11",
     "acsdt5y2024-b25107.dat": "2026-11-11"
@@ -12525,6 +12981,22 @@
    "terms_url": "https://www.census.gov/about/policies/open-gov/open-data.html",
    "url": "https://www2.census.gov/programs-surveys/gov-finances/tables/2022/",
    "version": "2022 Census of Governments: Finance, individual unit file as posted 2026-08-04 (data file dated 2026-07-15)"
+  },
+  "fiscal_oh_tax_rates": {
+   "access_date": "2026-12-10",
+   "files": {
+    "section-319.54.html": "2026-12-10",
+    "section-322.02.html": "2026-12-10",
+    "section-5739.02.html": "2026-12-10",
+    "section-5747.02.html": "2026-12-10",
+    "section-5747.025.html": "2026-12-10"
+   },
+   "license": "Official statute text, a public record; statutory tax rates are facts of law (R.C. 5739.02, 5747.02), stated with citation",
+   "name": "Ohio Revised Code sections on sales and use tax, personal income tax and real property conveyance fees (codes.ohio.gov), for the fiscal calculation",
+   "publisher": "State of Ohio, General Assembly (Legislative Service Commission, Ohio Laws site)",
+   "terms_url": "https://codes.ohio.gov/legal/disclaimer",
+   "url": "https://codes.ohio.gov/ohio-revised-code",
+   "version": "Pages as read 2026-12-10"
   },
   "fiscal_school_finance_2023": {
    "access_date": "2026-11-08",

@@ -17427,7 +17427,10 @@
   "local_sales_tax": {},
   "local_transfer_tax_split": null,
   "not_read": {
-   "_all": "Virginia's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard."
+   "_all": "Virginia's tax rates are not read, because the Department of Taxation site and the General Assembly's code site both refuse automated access.",
+   "personal_income_tax": "Virginia's income tax rates are not read, because the Department of Taxation site and the General Assembly's code site both refuse automated access, so income tax on construction wages is not counted.",
+   "realty_transfer_tax_state": "Virginia's recordation and grantor taxes are not read, because the Department of Taxation site and the General Assembly's code site both refuse automated access, so transfer tax on resales is not counted.",
+   "sales_use_tax_state": "Virginia's sales and use tax rate is not read, because the Department of Taxation site and the General Assembly's code site both refuse automated access, so sales tax on materials is not counted."
   },
   "rates": {}
  },

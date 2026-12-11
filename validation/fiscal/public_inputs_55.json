@@ -10352,15 +10352,428 @@
    "file": "EC2223BASIC.zip",
    "sha256": "a6e36d8584616ac18009ecf6b6473b5df3bd3b3c6ef24fc2b6037f7e6f9e9e4e",
    "source": "census_econ_census_construction"
+  },
+  {
+   "bytes": 109003,
+   "file": "wis-71-06.html",
+   "sha256": "281824aa35e05ae55c21161b632e00128c7c9ae74b9cb877116b7b3dda4b7c33",
+   "source": "fiscal_wi_tax_rates"
+  },
+  {
+   "bytes": 108456,
+   "file": "wis-71-05-23.html",
+   "sha256": "f2ea577f7872f480fa6220d6b9ade560f841c43957b5f852bbf6708cf31a37fc",
+   "source": "fiscal_wi_tax_rates"
+  },
+  {
+   "bytes": 109351,
+   "file": "wis-71-05-22.html",
+   "sha256": "1e4e40d570002862a4014b02b5623117af4d5ef4a61a3f0b430443040b1ca00f",
+   "source": "fiscal_wi_tax_rates"
+  },
+  {
+   "bytes": 91580,
+   "file": "wis-77-52.html",
+   "sha256": "fda900a802a429794c4472ef1cd32fc5fbf96133132290dd1da7269bee028023",
+   "source": "fiscal_wi_tax_rates"
+  },
+  {
+   "bytes": 98669,
+   "file": "wis-77-22.html",
+   "sha256": "ec874d0a5fcb2824efa1cabcc926b3f528d4184de5efa13756e24e52e5a972dd",
+   "source": "fiscal_wi_tax_rates"
+  },
+  {
+   "bytes": 97799,
+   "file": "wis-77-24.html",
+   "sha256": "e5c18126eb11bd4afe0204129129f9b180cae7288b7ece5b1c2b26517a043729",
+   "source": "fiscal_wi_tax_rates"
+  },
+  {
+   "bytes": 17917916,
+   "file": "acsdt5y2024-b19013.dat",
+   "sha256": "b25a176b0e6c339b6f3a2a0d3d8446bf06f5f080b4395993ec9a8313efb1c229",
+   "source": "fiscal_acs5_values"
+  },
+  {
+   "bytes": 45827971,
+   "file": "acsdt5y2024-b11001.dat",
+   "sha256": "77200c3d9c0d99773bc7f78208bc96f25170e5d4d175a5de320620b478ceaff5",
+   "source": "fiscal_acs5_values"
   }
  ],
+ "income_basis": {
+  "counties": {
+   "55001": {
+    "married_couple_share": 0.4999,
+    "median_household_income": 59442.0
+   },
+   "55003": {
+    "married_couple_share": 0.4476,
+    "median_household_income": 62462.0
+   },
+   "55005": {
+    "married_couple_share": 0.5204,
+    "median_household_income": 65933.0
+   },
+   "55007": {
+    "married_couple_share": 0.5557,
+    "median_household_income": 71151.0
+   },
+   "55009": {
+    "married_couple_share": 0.4665,
+    "median_household_income": 79649.0
+   },
+   "55011": {
+    "married_couple_share": 0.5007,
+    "median_household_income": 70479.0
+   },
+   "55013": {
+    "married_couple_share": 0.5134,
+    "median_household_income": 62819.0
+   },
+   "55015": {
+    "married_couple_share": 0.5855,
+    "median_household_income": 88810.0
+   },
+   "55017": {
+    "married_couple_share": 0.5104,
+    "median_household_income": 74680.0
+   },
+   "55019": {
+    "married_couple_share": 0.5639,
+    "median_household_income": 67400.0
+   },
+   "55021": {
+    "married_couple_share": 0.5219,
+    "median_household_income": 85351.0
+   },
+   "55023": {
+    "married_couple_share": 0.4896,
+    "median_household_income": 64094.0
+   },
+   "55025": {
+    "married_couple_share": 0.4289,
+    "median_household_income": 89975.0
+   },
+   "55027": {
+    "married_couple_share": 0.495,
+    "median_household_income": 75929.0
+   },
+   "55029": {
+    "married_couple_share": 0.5372,
+    "median_household_income": 74795.0
+   },
+   "55031": {
+    "married_couple_share": 0.4487,
+    "median_household_income": 75099.0
+   },
+   "55033": {
+    "married_couple_share": 0.4812,
+    "median_household_income": 74824.0
+   },
+   "55035": {
+    "married_couple_share": 0.4518,
+    "median_household_income": 74546.0
+   },
+   "55037": {
+    "married_couple_share": 0.5016,
+    "median_household_income": 61086.0
+   },
+   "55039": {
+    "married_couple_share": 0.4944,
+    "median_household_income": 74275.0
+   },
+   "55041": {
+    "married_couple_share": 0.5045,
+    "median_household_income": 61071.0
+   },
+   "55043": {
+    "married_couple_share": 0.5038,
+    "median_household_income": 66858.0
+   },
+   "55045": {
+    "married_couple_share": 0.4965,
+    "median_household_income": 82852.0
+   },
+   "55047": {
+    "married_couple_share": 0.4976,
+    "median_household_income": 68196.0
+   },
+   "55049": {
+    "married_couple_share": 0.5175,
+    "median_household_income": 82182.0
+   },
+   "55051": {
+    "married_couple_share": 0.4789,
+    "median_household_income": 60625.0
+   },
+   "55053": {
+    "married_couple_share": 0.5087,
+    "median_household_income": 68110.0
+   },
+   "55055": {
+    "married_couple_share": 0.5002,
+    "median_household_income": 83750.0
+   },
+   "55057": {
+    "married_couple_share": 0.4796,
+    "median_household_income": 67270.0
+   },
+   "55059": {
+    "married_couple_share": 0.4683,
+    "median_household_income": 81239.0
+   },
+   "55061": {
+    "married_couple_share": 0.5921,
+    "median_household_income": 82725.0
+   },
+   "55063": {
+    "married_couple_share": 0.4321,
+    "median_household_income": 73013.0
+   },
+   "55065": {
+    "married_couple_share": 0.5274,
+    "median_household_income": 76462.0
+   },
+   "55067": {
+    "married_couple_share": 0.4863,
+    "median_household_income": 55878.0
+   },
+   "55069": {
+    "married_couple_share": 0.4871,
+    "median_household_income": 68164.0
+   },
+   "55071": {
+    "married_couple_share": 0.4964,
+    "median_household_income": 69148.0
+   },
+   "55073": {
+    "married_couple_share": 0.5128,
+    "median_household_income": 77884.0
+   },
+   "55075": {
+    "married_couple_share": 0.5048,
+    "median_household_income": 63809.0
+   },
+   "55077": {
+    "married_couple_share": 0.5128,
+    "median_household_income": 65681.0
+   },
+   "55078": {
+    "married_couple_share": 0.3915,
+    "median_household_income": 62108.0
+   },
+   "55079": {
+    "married_couple_share": 0.3245,
+    "median_household_income": 64435.0
+   },
+   "55081": {
+    "married_couple_share": 0.5,
+    "median_household_income": 69467.0
+   },
+   "55083": {
+    "married_couple_share": 0.5596,
+    "median_household_income": 75049.0
+   },
+   "55085": {
+    "married_couple_share": 0.5227,
+    "median_household_income": 69371.0
+   },
+   "55087": {
+    "married_couple_share": 0.5268,
+    "median_household_income": 85069.0
+   },
+   "55089": {
+    "married_couple_share": 0.5595,
+    "median_household_income": 96996.0
+   },
+   "55091": {
+    "married_couple_share": 0.5781,
+    "median_household_income": 75256.0
+   },
+   "55093": {
+    "married_couple_share": 0.5423,
+    "median_household_income": 92109.0
+   },
+   "55095": {
+    "married_couple_share": 0.5375,
+    "median_household_income": 77219.0
+   },
+   "55097": {
+    "married_couple_share": 0.4819,
+    "median_household_income": 76070.0
+   },
+   "55099": {
+    "married_couple_share": 0.4807,
+    "median_household_income": 60546.0
+   },
+   "55101": {
+    "married_couple_share": 0.4581,
+    "median_household_income": 78096.0
+   },
+   "55103": {
+    "married_couple_share": 0.5052,
+    "median_household_income": 66420.0
+   },
+   "55105": {
+    "married_couple_share": 0.4717,
+    "median_household_income": 75673.0
+   },
+   "55107": {
+    "married_couple_share": 0.4938,
+    "median_household_income": 59944.0
+   },
+   "55109": {
+    "married_couple_share": 0.5748,
+    "median_household_income": 103046.0
+   },
+   "55111": {
+    "married_couple_share": 0.5091,
+    "median_household_income": 79541.0
+   },
+   "55113": {
+    "married_couple_share": 0.458,
+    "median_household_income": 60801.0
+   },
+   "55115": {
+    "married_couple_share": 0.5169,
+    "median_household_income": 66479.0
+   },
+   "55117": {
+    "married_couple_share": 0.4835,
+    "median_household_income": 73094.0
+   },
+   "55119": {
+    "married_couple_share": 0.5372,
+    "median_household_income": 69350.0
+   },
+   "55121": {
+    "married_couple_share": 0.5034,
+    "median_household_income": 76313.0
+   },
+   "55123": {
+    "married_couple_share": 0.5437,
+    "median_household_income": 71893.0
+   },
+   "55125": {
+    "married_couple_share": 0.5148,
+    "median_household_income": 68431.0
+   },
+   "55127": {
+    "married_couple_share": 0.5008,
+    "median_household_income": 80520.0
+   },
+   "55129": {
+    "married_couple_share": 0.5304,
+    "median_household_income": 63441.0
+   },
+   "55131": {
+    "married_couple_share": 0.5647,
+    "median_household_income": 96359.0
+   },
+   "55133": {
+    "married_couple_share": 0.5701,
+    "median_household_income": 106076.0
+   },
+   "55135": {
+    "married_couple_share": 0.5067,
+    "median_household_income": 72830.0
+   },
+   "55137": {
+    "married_couple_share": 0.511,
+    "median_household_income": 67107.0
+   },
+   "55139": {
+    "married_couple_share": 0.4438,
+    "median_household_income": 74925.0
+   },
+   "55141": {
+    "married_couple_share": 0.4733,
+    "median_household_income": 67989.0
+   }
+  },
+  "source": "ACS 2020-2024 5-year, tables B19013 and B11001 (fiscal_acs5_values)"
+ },
  "rates": {
   "local_sales_tax": {},
   "local_transfer_tax_split": null,
   "not_read": {
-   "_all": "Wisconsin's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard."
+   "local_sales_tax": "County and city sales tax rates are not read in this pass, so local sales tax on materials is not counted.",
+   "realty_transfer_tax_local": "The county keeps 20 percent of Wisconsin's real estate transfer fee (0.06 percent of the price), and the calculation counts local transfer tax only for municipalities and school districts, so the county share is not counted."
   },
-  "rates": {}
+  "rates": {
+   "personal_income_tax": {
+    "brackets": {
+     "joint": [
+      [
+       19580,
+       0.035
+      ],
+      [
+       67300,
+       0.044
+      ],
+      [
+       431060,
+       0.053
+      ],
+      [
+       null,
+       0.0765
+      ]
+     ],
+     "single": [
+      [
+       14680,
+       0.035
+      ],
+      [
+       50480,
+       0.044
+      ],
+      [
+       323290,
+       0.053
+      ],
+      [
+       null,
+       0.0765
+      ]
+     ]
+    },
+    "citation": "Wis. Stat. 71.06(1r) and (2)(k) (rates and brackets for taxable years after 2024); 71.05(23)(b) (personal exemption of $700 each); 71.05(22)(dp) and (dt) (standard deduction, shrinking with income and indexed)",
+    "exemption": {
+     "joint": 1400,
+     "single": 700
+    },
+    "income_basis": "ACS 2020-2024 5-year B19013 (median household income) and B11001 (married-couple share of households), county",
+    "label": "estimated",
+    "screen_note": "No standard deduction is taken, because Wisconsin's shrinking standard deduction tables were not read, so the income tax on wages leans high.",
+    "source": "fiscal_wi_tax_rates (Wisconsin Statutes 71.06(1r) and (2)(k), rates for taxable years after 2024; 71.05(23), personal exemptions; 71.05(22), standard deduction)",
+    "standard_deduction": {
+     "joint": 0,
+     "single": 0
+    },
+    "value": null,
+    "why_estimated": "The brackets and personal exemptions are statutory. Wisconsin's standard deduction shrinks as income rises and its amounts are raised each year for inflation in tables published by the Department of Revenue, whose site is not read, so no standard deduction is taken and the rate leans high. The household the rate is worked out for (the county median household income, married couples filing jointly and other households singly, no dependents) is an assumption, applied to construction wages."
+   },
+   "realty_transfer_tax_state": {
+    "citation": "Wis. Stat. 77.22(1) (rate) and 77.24 (20 percent kept by the county)",
+    "label": "estimated",
+    "note": "The state's 80 percent share of the fee; the county's 20 percent share is not counted.",
+    "source": "fiscal_wi_tax_rates (Wisconsin Statutes 77.22, real estate transfer fee; 77.24, division of fee)",
+    "value": 0.0024,
+    "why_estimated": "The fee is 30 cents for each $100 of value (0.3 percent of the price), and the county keeps 20 percent of it, so the state's share is 0.24 percent of the price; both figures are statutory."
+   },
+   "sales_use_tax_state": {
+    "citation": "Wis. Stat. 77.52(1)(a)",
+    "label": "measured",
+    "note": "Applied to building materials as for the other states; Wisconsin guidance on how contractors are taxed on materials was not read. County and city sales taxes are not added.",
+    "source": "fiscal_wi_tax_rates (Wisconsin Statutes 77.52, imposition of retail sales tax)",
+    "value": 0.05
+   }
+  }
  },
  "rates_not_available": null,
  "reproduce": {
@@ -10384,6 +10797,8 @@
   "fiscal_acs5_values": {
    "access_date": "2026-11-08",
    "files": {
+    "acsdt5y2024-b11001.dat": "2026-11-11",
+    "acsdt5y2024-b19013.dat": "2026-11-11",
     "acsdt5y2024-b25077.dat": "2026-11-11",
     "acsdt5y2024-b25103.dat": "2026-11-11",
     "acsdt5y2024-b25107.dat": "2026-11-11"
@@ -10464,6 +10879,23 @@
    "terms_url": "https://www.census.gov/about/policies/open-gov/open-data.html",
    "url": "https://www2.census.gov/programs-surveys/school-finances/tables/2023/secondary-education-finance/",
    "version": "FY 2023 (school year 2022-23)"
+  },
+  "fiscal_wi_tax_rates": {
+   "access_date": "2026-12-10",
+   "files": {
+    "wis-71-05-22.html": "2026-12-10",
+    "wis-71-05-23.html": "2026-12-10",
+    "wis-71-06.html": "2026-12-10",
+    "wis-77-22.html": "2026-12-10",
+    "wis-77-24.html": "2026-12-10",
+    "wis-77-52.html": "2026-12-10"
+   },
+   "license": "Public government record; statutory tax rates are facts of law (Wis. Stat. chapters 71 and 77), stated with citation",
+   "name": "Wisconsin Statutes (docs.legis.wisconsin.gov), sections on the income tax, the sales and use tax and the real estate transfer fee, for the fiscal calculation",
+   "publisher": "State of Wisconsin, Legislative Reference Bureau",
+   "terms_url": "https://www.revenue.wi.gov/Pages/HTML/disclaim.aspx",
+   "url": "https://docs.legis.wisconsin.gov/statutes/statutes",
+   "version": "Pages as read 2026-12-10"
   }
  },
  "state": {

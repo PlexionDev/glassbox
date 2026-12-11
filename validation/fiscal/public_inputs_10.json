@@ -618,15 +618,167 @@
    "file": "EC2223BASIC.zip",
    "sha256": "a6e36d8584616ac18009ecf6b6473b5df3bd3b3c6ef24fc2b6037f7e6f9e9e4e",
    "source": "census_econ_census_construction"
+  },
+  {
+   "bytes": 35889,
+   "file": "title30_c011_sc01.html",
+   "sha256": "bebaed1a53af65fbd189b72a50f90a6879b60a9a37ad42a329309731f2abe2cc",
+   "source": "fiscal_de_tax_rates"
+  },
+  {
+   "bytes": 61275,
+   "file": "title30_c011_sc02.html",
+   "sha256": "7a336a49f12f9deb685a088634974c34df460487e553b6c4f4f84ed0a3bd62f5",
+   "source": "fiscal_de_tax_rates"
+  },
+  {
+   "bytes": 52293,
+   "file": "title30_c054_sc01.html",
+   "sha256": "663a851c46e4c117e11ced2fa8a18625447d29cd5647538f13078839b5901d8b",
+   "source": "fiscal_de_tax_rates"
+  },
+  {
+   "bytes": 104769,
+   "file": "gross-receipts.html",
+   "sha256": "c5385642a41d8b736705b701fa9812d4cb828e0b1f014dbc677b24c5615e3032",
+   "source": "fiscal_de_tax_rates"
+  },
+  {
+   "bytes": 17917916,
+   "file": "acsdt5y2024-b19013.dat",
+   "sha256": "b25a176b0e6c339b6f3a2a0d3d8446bf06f5f080b4395993ec9a8313efb1c229",
+   "source": "fiscal_acs5_values"
+  },
+  {
+   "bytes": 45827971,
+   "file": "acsdt5y2024-b11001.dat",
+   "sha256": "77200c3d9c0d99773bc7f78208bc96f25170e5d4d175a5de320620b478ceaff5",
+   "source": "fiscal_acs5_values"
   }
  ],
+ "income_basis": {
+  "counties": {
+   "10001": {
+    "married_couple_share": 0.4775,
+    "median_household_income": 74477.0
+   },
+   "10003": {
+    "married_couple_share": 0.4432,
+    "median_household_income": 91166.0
+   },
+   "10005": {
+    "married_couple_share": 0.5308,
+    "median_household_income": 81497.0
+   }
+  },
+  "source": "ACS 2020-2024 5-year, tables B19013 and B11001 (fiscal_acs5_values)"
+ },
  "rates": {
+  "levies_none": {
+   "local_sales_tax": {
+    "citation": "Delaware Division of Revenue, Doing Business in Delaware, Step 4",
+    "source": "fiscal_de_tax_rates (Delaware Division of Revenue, Doing Business in Delaware, Step 4, gross receipts taxes)",
+    "why": "Delaware counties and towns levy no sales tax, as the Division of Revenue states."
+   },
+   "sales_use_tax_state": {
+    "citation": "Delaware Division of Revenue, Doing Business in Delaware, Step 4 (gross receipts taxes)",
+    "source": "fiscal_de_tax_rates (Delaware Division of Revenue, Doing Business in Delaware, Step 4, gross receipts taxes)",
+    "why": "Delaware levies no state sales tax; it taxes the gross receipts of sellers instead, which is not a tax on the buyer of building materials and is not counted here."
+   }
+  },
   "local_sales_tax": {},
   "local_transfer_tax_split": null,
   "not_read": {
-   "_all": "Delaware's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard."
+   "local_income_tax": "Local taxes on wages, where a Delaware city levies one, are not read, so local income tax on construction wages is not counted.",
+   "realty_transfer_tax_local": "County and town realty transfer tax rates (up to 1.5 percent, set by each county and town) are not read place by place, so the local transfer tax on resales is not counted."
   },
-  "rates": {}
+  "rates": {
+   "personal_income_tax": {
+    "brackets": {
+     "joint": [
+      [
+       2000,
+       0.0
+      ],
+      [
+       5000,
+       0.022
+      ],
+      [
+       10000,
+       0.039
+      ],
+      [
+       20000,
+       0.048
+      ],
+      [
+       25000,
+       0.052
+      ],
+      [
+       60000,
+       0.0555
+      ],
+      [
+       null,
+       0.066
+      ]
+     ],
+     "single": [
+      [
+       2000,
+       0.0
+      ],
+      [
+       5000,
+       0.022
+      ],
+      [
+       10000,
+       0.039
+      ],
+      [
+       20000,
+       0.048
+      ],
+      [
+       25000,
+       0.052
+      ],
+      [
+       60000,
+       0.0555
+      ],
+      [
+       null,
+       0.066
+      ]
+     ]
+    },
+    "citation": "30 Del. C. 1102(a)(14) (rates and brackets, the same for every filing status), 1108(a)(3) (standard deduction) and 1110(b) (personal credit)",
+    "exemption": {
+     "joint": 0,
+     "single": 0
+    },
+    "income_basis": "ACS 2020-2024 5-year B19013 (median household income) and B11001 (married-couple share of households), county",
+    "label": "estimated",
+    "source": "fiscal_de_tax_rates (Delaware Code, Title 30, chapter 11, subchapters I and II, sections 1102, 1108 and 1110)",
+    "standard_deduction": {
+     "joint": 6500,
+     "single": 3250
+    },
+    "value": null,
+    "why_estimated": "The brackets and standard deductions are statutory and current (the Delaware Code as of October 1, 2026); the household the rate is worked out for (the county median household income, married couples filing jointly and other households singly, no dependents, standard deduction) is an assumption, applied to construction wages. Delaware gives a personal credit of $110 for each exemption instead of a deduction, which is not counted, so the rate leans high."
+   },
+   "realty_transfer_tax_state": {
+    "citation": "30 Del. C. 5402(a)",
+    "label": "measured",
+    "note": "The state rate is 2.5 percent where the county or town levies the full 1.5 percent local tax and 3 percent where it does not; 2.5 percent is used everywhere, so places without the full local tax lean low by 0.5 percent of the price. The first time buyer reduction is not counted.",
+    "source": "fiscal_de_tax_rates (Delaware Code, Title 30, chapter 54, section 5402)",
+    "value": 0.025
+   }
+  }
  },
  "rates_not_available": null,
  "reproduce": {
@@ -650,6 +802,8 @@
   "fiscal_acs5_values": {
    "access_date": "2026-11-08",
    "files": {
+    "acsdt5y2024-b11001.dat": "2026-11-11",
+    "acsdt5y2024-b19013.dat": "2026-11-11",
     "acsdt5y2024-b25077.dat": "2026-11-11",
     "acsdt5y2024-b25103.dat": "2026-11-11",
     "acsdt5y2024-b25107.dat": "2026-11-11"
@@ -718,6 +872,21 @@
    "terms_url": "https://www.census.gov/about/policies/open-gov/open-data.html",
    "url": "https://www2.census.gov/programs-surveys/gov-finances/tables/2022/",
    "version": "2022 Census of Governments: Finance, individual unit file as posted 2026-08-04 (data file dated 2026-07-15)"
+  },
+  "fiscal_de_tax_rates": {
+   "access_date": "2026-12-10",
+   "files": {
+    "gross-receipts.html": "2026-12-10",
+    "title30_c011_sc01.html": "2026-12-10",
+    "title30_c011_sc02.html": "2026-12-10",
+    "title30_c054_sc01.html": "2026-12-10"
+   },
+   "license": "Public government record; statutory tax rates are facts of law (30 Del. C. 1102, 1108, 1110, 5402), stated with citation",
+   "name": "Delaware Code, Title 30 (State Taxes), chapters 11 (personal income tax) and 54 (realty transfer tax), and the Delaware Division of Revenue gross receipts tax page, for the fiscal calculation",
+   "publisher": "State of Delaware, Division of Legislative Services (Delaware Code) and Department of Finance, Division of Revenue",
+   "terms_url": "https://delcode.delaware.gov/",
+   "url": "https://delcode.delaware.gov/",
+   "version": "Pages as read 2026-12-10 (Delaware Code as of October 1, 2026)"
   },
   "fiscal_school_finance_2023": {
    "access_date": "2026-11-08",

@@ -12736,7 +12736,10 @@
   "local_sales_tax": {},
   "local_transfer_tax_split": null,
   "not_read": {
-   "_all": "Tennessee's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard."
+   "_all": "Tennessee's tax rates are not read, because the state site that holds the Department of Revenue pages refuses to serve its robots file to automated readers, and the Department's help center posts no terms of use.",
+   "personal_income_tax": "Whether Tennessee taxes wage income is not read, because the Department of Revenue site refuses automated readers and its help center posts no terms of use, so no income tax on construction wages is counted.",
+   "realty_transfer_tax_state": "Tennessee's realty transfer tax rate is not read, because the Department of Revenue site refuses automated readers and its help center posts no terms of use, so no transfer tax on resales is counted.",
+   "sales_use_tax_state": "Tennessee's sales and use tax rate is not read, because the Department of Revenue site refuses automated readers and its help center posts no terms of use, so sales tax on materials is not counted."
   },
   "rates": {}
  },

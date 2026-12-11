@@ -1,0 +1,77 @@
+{
+ "what": "RATES_DE reads (pipeline/terms_hunt.py); bodies in outputs/fiscal_terms/raw/<sha256>.bin",
+ "reads": {
+  "fiscal_de_tax_rates": [
+   {
+    "url": "https://revenue.delaware.gov/",
+    "accessed_utc": "2026-12-10T23:35:28Z",
+    "verdict": "read",
+    "bytes": 120345,
+    "sha256": "01fc5ca20745679deb78f8caf91118b12a16fd8e86232a4f82daab0ac36e54a3"
+   },
+   {
+    "url": "https://delaware.gov/privacy-policy/",
+    "accessed_utc": "2026-12-10T23:35:35Z",
+    "verdict": "read",
+    "bytes": 55139,
+    "sha256": "f97bd04072871ac83ad3486cfc0b8cad5b057f1bc58363b0d46c175c291a0444"
+   },
+   {
+    "url": "https://revenue.delaware.gov/doing-business-in-delaware/step-4-gross-receipts-taxes",
+    "accessed_utc": "2026-12-10T23:36:10Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://delcode.delaware.gov/title30/c011/sc01/index.html",
+    "accessed_utc": "2026-12-10T23:36:11Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://revenuefiles.delaware.gov/2023/RTT-TAX_2021-02_Instructions.pdf",
+    "accessed_utc": "2026-12-10T23:36:12Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://legis.delaware.gov/Footer/Disclaimer",
+    "accessed_utc": "2026-12-10T23:36:17Z",
+    "verdict": "refused by guard",
+    "reason": "https://legis.delaware.gov/robots.txt: robots unreadable (an HTML page)"
+   },
+   {
+    "url": "https://delcode.delaware.gov/",
+    "accessed_utc": "2026-12-10T23:36:20Z",
+    "verdict": "read",
+    "bytes": 20946,
+    "sha256": "d93ea9b1eee1d473b49914c787fcbd453a65590cf9f61bcc5f521af067f2dccb"
+   },
+   {
+    "url": "https://delcode.delaware.gov/title30/c011/sc01/index.html",
+    "accessed_utc": "2026-12-10T23:36:49Z",
+    "verdict": "read",
+    "bytes": 35889,
+    "sha256": "bebaed1a53af65fbd189b72a50f90a6879b60a9a37ad42a329309731f2abe2cc"
+   },
+   {
+    "url": "https://delcode.delaware.gov/title30/c011/sc02/index.html",
+    "accessed_utc": "2026-12-10T23:36:54Z",
+    "verdict": "read",
+    "bytes": 61275,
+    "sha256": "7a336a49f12f9deb685a088634974c34df460487e553b6c4f4f84ed0a3bd62f5"
+   },
+   {
+    "url": "https://delcode.delaware.gov/title30/c054/sc01/index.html",
+    "accessed_utc": "2026-12-10T23:36:56Z",
+    "verdict": "read",
+    "bytes": 52293,
+    "sha256": "663a851c46e4c117e11ced2fa8a18625447d29cd5647538f13078839b5901d8b"
+   },
+   {
+    "url": "https://revenue.delaware.gov/doing-business-in-delaware/step-4-gross-receipts-taxes",
+    "accessed_utc": "2026-12-10T23:37:00Z",
+    "verdict": "read",
+    "bytes": 104769,
+    "sha256": "c5385642a41d8b736705b701fa9812d4cb828e0b1f014dbc677b24c5615e3032"
+   }
+  ]
+ }
+}

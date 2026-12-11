@@ -8728,7 +8728,11 @@
   "local_sales_tax": {},
   "local_transfer_tax_split": null,
   "not_read": {
-   "_all": "New York's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard."
+   "_all": "New York's tax rates are not read, because the Department of Taxation and Finance site says its material may not be reproduced or used without written permission, and the Senate's statute site refuses automated access.",
+   "local_income_tax": "New York City and Yonkers income taxes are not read, for the same reason, so local income tax on construction wages is not counted.",
+   "personal_income_tax": "New York's income tax rates are not read, because the Department of Taxation and Finance site forbids reuse without written permission and the Senate's statute site refuses automated access, so income tax on construction wages is not counted.",
+   "realty_transfer_tax_state": "New York's real estate transfer tax is not read, because the Department of Taxation and Finance site forbids reuse without written permission and the Senate's statute site refuses automated access, so transfer tax on resales is not counted.",
+   "sales_use_tax_state": "New York's sales and use tax rate is not read, because the Department of Taxation and Finance site forbids reuse without written permission and the Senate's statute site refuses automated access, so sales tax on materials is not counted."
   },
   "rates": {}
  },

@@ -9458,15 +9458,393 @@
    "file": "EC2223BASIC.zip",
    "sha256": "a6e36d8584616ac18009ecf6b6473b5df3bd3b3c6ef24fc2b6037f7e6f9e9e4e",
    "source": "census_econ_census_construction"
+  },
+  {
+   "bytes": 304441,
+   "file": "income-tax-rate-faq.html",
+   "sha256": "1e201e52f37fa3c356aff0094721cb6a0336babd12504c6bb5cae18433324908",
+   "source": "fiscal_al_tax_rates"
+  },
+  {
+   "bytes": 231021,
+   "file": "income-tax-filing-information.html",
+   "sha256": "3baf55b621e63aa27cb1e396d8276b1be1be2faddc19cbde0935b8e5ca711238",
+   "source": "fiscal_al_tax_rates"
+  },
+  {
+   "bytes": 78624,
+   "file": "25stddeduction40.pdf",
+   "sha256": "7739358471308fee80d3e2efc905b3077230f81e9e25b7bb229bc9e4da80e7e4",
+   "source": "fiscal_al_tax_rates"
+  },
+  {
+   "bytes": 297422,
+   "file": "state-sales-use-tax-rates.html",
+   "sha256": "658d66624b006f6cb5af3495d04963461226235180d89d55096ae56d9b6e4a1e",
+   "source": "fiscal_al_tax_rates"
+  },
+  {
+   "bytes": 273107,
+   "file": "recordation-tax.html",
+   "sha256": "75612102add0206b2a654273c8da3ba945d692965e3b4b92825747a7609cc573",
+   "source": "fiscal_al_tax_rates"
+  },
+  {
+   "bytes": 17917916,
+   "file": "acsdt5y2024-b19013.dat",
+   "sha256": "b25a176b0e6c339b6f3a2a0d3d8446bf06f5f080b4395993ec9a8313efb1c229",
+   "source": "fiscal_acs5_values"
+  },
+  {
+   "bytes": 45827971,
+   "file": "acsdt5y2024-b11001.dat",
+   "sha256": "77200c3d9c0d99773bc7f78208bc96f25170e5d4d175a5de320620b478ceaff5",
+   "source": "fiscal_acs5_values"
   }
  ],
+ "income_basis": {
+  "counties": {
+   "01001": {
+    "married_couple_share": 0.52,
+    "median_household_income": 72481.0
+   },
+   "01003": {
+    "married_couple_share": 0.5688,
+    "median_household_income": 78775.0
+   },
+   "01005": {
+    "married_couple_share": 0.3772,
+    "median_household_income": 46042.0
+   },
+   "01007": {
+    "married_couple_share": 0.531,
+    "median_household_income": 52541.0
+   },
+   "01009": {
+    "married_couple_share": 0.544,
+    "median_household_income": 64190.0
+   },
+   "01011": {
+    "married_couple_share": 0.3045,
+    "median_household_income": 31310.0
+   },
+   "01013": {
+    "married_couple_share": 0.395,
+    "median_household_income": 44755.0
+   },
+   "01015": {
+    "married_couple_share": 0.4178,
+    "median_household_income": 55029.0
+   },
+   "01017": {
+    "married_couple_share": 0.4294,
+    "median_household_income": 49656.0
+   },
+   "01019": {
+    "married_couple_share": 0.5104,
+    "median_household_income": 53863.0
+   },
+   "01021": {
+    "married_couple_share": 0.5178,
+    "median_household_income": 65603.0
+   },
+   "01023": {
+    "married_couple_share": 0.4721,
+    "median_household_income": 47813.0
+   },
+   "01025": {
+    "married_couple_share": 0.4437,
+    "median_household_income": 49249.0
+   },
+   "01027": {
+    "married_couple_share": 0.5538,
+    "median_household_income": 55250.0
+   },
+   "01029": {
+    "married_couple_share": 0.5087,
+    "median_household_income": 55345.0
+   },
+   "01031": {
+    "married_couple_share": 0.4897,
+    "median_household_income": 68353.0
+   },
+   "01033": {
+    "married_couple_share": 0.4397,
+    "median_household_income": 60628.0
+   },
+   "01035": {
+    "married_couple_share": 0.4064,
+    "median_household_income": 41327.0
+   },
+   "01037": {
+    "married_couple_share": 0.4341,
+    "median_household_income": 57355.0
+   },
+   "01039": {
+    "married_couple_share": 0.4949,
+    "median_household_income": 52456.0
+   },
+   "01041": {
+    "married_couple_share": 0.4309,
+    "median_household_income": 48560.0
+   },
+   "01043": {
+    "married_couple_share": 0.5473,
+    "median_household_income": 62656.0
+   },
+   "01045": {
+    "married_couple_share": 0.4243,
+    "median_household_income": 54963.0
+   },
+   "01047": {
+    "married_couple_share": 0.3058,
+    "median_household_income": 35627.0
+   },
+   "01049": {
+    "married_couple_share": 0.5382,
+    "median_household_income": 51204.0
+   },
+   "01051": {
+    "married_couple_share": 0.5173,
+    "median_household_income": 78243.0
+   },
+   "01053": {
+    "married_couple_share": 0.4325,
+    "median_household_income": 48225.0
+   },
+   "01055": {
+    "married_couple_share": 0.4725,
+    "median_household_income": 54563.0
+   },
+   "01057": {
+    "married_couple_share": 0.5223,
+    "median_household_income": 49488.0
+   },
+   "01059": {
+    "married_couple_share": 0.5208,
+    "median_household_income": 53338.0
+   },
+   "01061": {
+    "married_couple_share": 0.5031,
+    "median_household_income": 52771.0
+   },
+   "01063": {
+    "married_couple_share": 0.2924,
+    "median_household_income": 29200.0
+   },
+   "01065": {
+    "married_couple_share": 0.3261,
+    "median_household_income": 39250.0
+   },
+   "01067": {
+    "married_couple_share": 0.5127,
+    "median_household_income": 59931.0
+   },
+   "01069": {
+    "married_couple_share": 0.4408,
+    "median_household_income": 58626.0
+   },
+   "01071": {
+    "married_couple_share": 0.4848,
+    "median_household_income": 51908.0
+   },
+   "01073": {
+    "married_couple_share": 0.3964,
+    "median_household_income": 66388.0
+   },
+   "01075": {
+    "married_couple_share": 0.5311,
+    "median_household_income": 50000.0
+   },
+   "01077": {
+    "married_couple_share": 0.4798,
+    "median_household_income": 62649.0
+   },
+   "01079": {
+    "married_couple_share": 0.5342,
+    "median_household_income": 66071.0
+   },
+   "01081": {
+    "married_couple_share": 0.4566,
+    "median_household_income": 65824.0
+   },
+   "01083": {
+    "married_couple_share": 0.5481,
+    "median_household_income": 83629.0
+   },
+   "01085": {
+    "married_couple_share": 0.3532,
+    "median_household_income": 37052.0
+   },
+   "01087": {
+    "married_couple_share": 0.2768,
+    "median_household_income": 43707.0
+   },
+   "01089": {
+    "married_couple_share": 0.4696,
+    "median_household_income": 86499.0
+   },
+   "01091": {
+    "married_couple_share": 0.3635,
+    "median_household_income": 43825.0
+   },
+   "01093": {
+    "married_couple_share": 0.4872,
+    "median_household_income": 50088.0
+   },
+   "01095": {
+    "married_couple_share": 0.5087,
+    "median_household_income": 62571.0
+   },
+   "01097": {
+    "married_couple_share": 0.4192,
+    "median_household_income": 58880.0
+   },
+   "01099": {
+    "married_couple_share": 0.4422,
+    "median_household_income": 42292.0
+   },
+   "01101": {
+    "married_couple_share": 0.3415,
+    "median_household_income": 59386.0
+   },
+   "01103": {
+    "married_couple_share": 0.4752,
+    "median_household_income": 68845.0
+   },
+   "01105": {
+    "married_couple_share": 0.3657,
+    "median_household_income": 37654.0
+   },
+   "01107": {
+    "married_couple_share": 0.4225,
+    "median_household_income": 46274.0
+   },
+   "01109": {
+    "married_couple_share": 0.3778,
+    "median_household_income": 48677.0
+   },
+   "01111": {
+    "married_couple_share": 0.5023,
+    "median_household_income": 52338.0
+   },
+   "01113": {
+    "married_couple_share": 0.4086,
+    "median_household_income": 51197.0
+   },
+   "01115": {
+    "married_couple_share": 0.5518,
+    "median_household_income": 77463.0
+   },
+   "01117": {
+    "married_couple_share": 0.6016,
+    "median_household_income": 97961.0
+   },
+   "01119": {
+    "married_couple_share": 0.3431,
+    "median_household_income": 33310.0
+   },
+   "01121": {
+    "married_couple_share": 0.4444,
+    "median_household_income": 57776.0
+   },
+   "01123": {
+    "married_couple_share": 0.4463,
+    "median_household_income": 59356.0
+   },
+   "01125": {
+    "married_couple_share": 0.4402,
+    "median_household_income": 66231.0
+   },
+   "01127": {
+    "married_couple_share": 0.4789,
+    "median_household_income": 56509.0
+   },
+   "01129": {
+    "married_couple_share": 0.592,
+    "median_household_income": 61042.0
+   },
+   "01131": {
+    "married_couple_share": 0.321,
+    "median_household_income": 40640.0
+   },
+   "01133": {
+    "married_couple_share": 0.5705,
+    "median_household_income": 57256.0
+   }
+  },
+  "source": "ACS 2020-2024 5-year, tables B19013 and B11001 (fiscal_acs5_values)"
+ },
  "rates": {
   "local_sales_tax": {},
   "local_transfer_tax_split": null,
   "not_read": {
-   "_all": "Alabama's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard."
+   "local_income_tax": "Local occupational taxes on wages (levied by some Alabama cities and counties) are not read in this pass, so local tax on construction wages is not counted.",
+   "local_sales_tax": "County and city sales tax rates are not read in this pass, so local sales tax on materials is not counted."
   },
-  "rates": {}
+  "rates": {
+   "personal_income_tax": {
+    "brackets": {
+     "joint": [
+      [
+       1000,
+       0.02
+      ],
+      [
+       6000,
+       0.04
+      ],
+      [
+       null,
+       0.05
+      ]
+     ],
+     "single": [
+      [
+       500,
+       0.02
+      ],
+      [
+       3000,
+       0.04
+      ],
+      [
+       null,
+       0.05
+      ]
+     ]
+    },
+    "citation": "Code of Alabama 1975, 40-18-5 (rates and brackets), 40-18-15 (standard deduction) and 40-18-19 (personal exemption), as published by the Alabama Department of Revenue",
+    "exemption": {
+     "joint": 3000,
+     "single": 1500
+    },
+    "income_basis": "ACS 2020-2024 5-year B19013 (median household income) and B11001 (married-couple share of households), county",
+    "label": "estimated",
+    "source": "fiscal_al_tax_rates (Alabama Department of Revenue, income tax rate page, filing information page and 2025 Form 40 standard deduction chart)",
+    "standard_deduction": {
+     "joint": 5000,
+     "single": 2500
+    },
+    "value": null,
+    "why_estimated": "The brackets, standard deductions and exemptions are statutory, as published by the Alabama Department of Revenue; the household the rate is worked out for (the county median household income, married couples filing jointly and other households singly, no dependents, standard deduction) is an assumption, applied to construction wages. The standard deduction used is the amount for adjusted gross income of $35,500 and above (it is larger below that), and the deduction Alabama allows for federal income tax paid is not applied, so the rate leans high."
+   },
+   "realty_transfer_tax_state": {
+    "citation": "Code of Alabama 1975, 40-22-1",
+    "label": "estimated",
+    "note": "The county third of the deed tax is not counted, because this calculation does not yet carry a county transfer tax.",
+    "source": "fiscal_al_tax_rates (Alabama Department of Revenue, Recordation Tax page)",
+    "value": 0.00066667,
+    "why_estimated": "The deed tax is $0.50 per $500 of value (0.1 percent); two thirds of it goes to the State General Fund and one third to the county, so the state share is two thirds of 0.1 percent."
+   },
+   "sales_use_tax_state": {
+    "citation": "Code of Alabama 1975, 40-23-2 and 40-23-61",
+    "label": "measured",
+    "note": "Applied to building materials as for the other states; Alabama guidance on how contractors are taxed on materials was not read. County and city sales taxes are not added.",
+    "source": "fiscal_al_tax_rates (Alabama Department of Revenue, State Sales, Use, Rental and Lodgings Tax Rates page)",
+    "value": 0.04
+   }
+  }
  },
  "rates_not_available": null,
  "reproduce": {
@@ -9490,6 +9868,8 @@
   "fiscal_acs5_values": {
    "access_date": "2026-11-08",
    "files": {
+    "acsdt5y2024-b11001.dat": "2026-11-11",
+    "acsdt5y2024-b19013.dat": "2026-11-11",
     "acsdt5y2024-b25077.dat": "2026-11-11",
     "acsdt5y2024-b25103.dat": "2026-11-11",
     "acsdt5y2024-b25107.dat": "2026-11-11"
@@ -9513,6 +9893,22 @@
    "terms_url": "https://www.census.gov/about/policies/open-gov/open-data.html",
    "url": "https://www2.census.gov/programs-surveys/acs/data/pums/",
    "version": "ACS 2020-2024 5-year PUMS"
+  },
+  "fiscal_al_tax_rates": {
+   "access_date": "2026-12-10",
+   "files": {
+    "25stddeduction40.pdf": "2026-12-10",
+    "income-tax-filing-information.html": "2026-12-10",
+    "income-tax-rate-faq.html": "2026-12-10",
+    "recordation-tax.html": "2026-12-10",
+    "state-sales-use-tax-rates.html": "2026-12-10"
+   },
+   "license": "Public government record; statutory tax rates are facts of law (Code of Alabama 1975, 40-23-2, 40-18-5, 40-18-15, 40-18-19, 40-22-1), stated with citation",
+   "name": "Alabama Department of Revenue pages (state sales and use tax, individual income tax rates, standard deduction and exemptions, deed tax) for the fiscal calculation",
+   "publisher": "State of Alabama, Department of Revenue",
+   "terms_url": "https://www.revenue.alabama.gov/disclaimer/",
+   "url": "https://www.revenue.alabama.gov/",
+   "version": "Pages as read 2026-12-10"
   },
   "fiscal_bps_valuation": {
    "access_date": "2026-11-08",

@@ -1,0 +1,26 @@
+{
+ "what": "RATES_WA reads (pipeline/terms_hunt.py); bodies in outputs/fiscal_terms/raw/<sha256>.bin",
+ "reads": {
+  "fiscal_wa_tax_rates": [
+   {
+    "url": "https://dor.wa.gov/contact/your-privacy/website-privacy-notice",
+    "accessed_utc": "2026-12-10T23:31:48Z",
+    "verdict": "read",
+    "bytes": 75989,
+    "sha256": "e17e1fe7f07f0201aef8c1c4f71db8e0672f42d353bbc0000675a26f17a0b381"
+   },
+   {
+    "url": "https://dor.wa.gov/contact/your-privacy",
+    "accessed_utc": "2026-12-10T23:31:52Z",
+    "verdict": "read",
+    "bytes": 58580,
+    "sha256": "6129ce180d6b4586ff71a23e457056562000d3a6b195d8be4ec7ecfc0038ac85"
+   },
+   {
+    "url": "https://dor.wa.gov/taxes-rates/other-taxes/real-estate-excise-tax",
+    "accessed_utc": "2026-12-10T23:31:56Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   }
+  ]
+ }
+}

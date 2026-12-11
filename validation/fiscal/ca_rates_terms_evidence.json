@@ -1,0 +1,74 @@
+{
+ "what": "RATES_CA reads (pipeline/terms_hunt.py); bodies in outputs/fiscal_terms/raw/<sha256>.bin",
+ "reads": {
+  "fiscal_ca_tax_rates": [
+   {
+    "url": "https://www.ftb.ca.gov/your-rights/disclaimer.html",
+    "accessed_utc": "2026-12-10T23:37:39Z",
+    "verdict": "refused by guard",
+    "reason": "https://www.ftb.ca.gov/robots.txt: robots unreadable (HTTP 403)"
+   },
+   {
+    "url": "https://www.cdtfa.ca.gov/privacy.htm",
+    "accessed_utc": "2026-12-10T23:37:39Z",
+    "verdict": "refused by guard",
+    "reason": "https://cdtfa.ca.gov/privacy.htm: host cdtfa.ca.gov has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)"
+   },
+   {
+    "url": "https://www.cdtfa.ca.gov/",
+    "accessed_utc": "2026-12-10T23:37:41Z",
+    "verdict": "refused by guard",
+    "reason": "https://cdtfa.ca.gov/: host cdtfa.ca.gov has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)"
+   },
+   {
+    "url": "https://www.ftb.ca.gov/file/personal/tax-calculator-tables-rates.asp",
+    "accessed_utc": "2026-12-10T23:37:42Z",
+    "verdict": "refused by guard",
+    "reason": "https://www.ftb.ca.gov/robots.txt: robots unreadable (HTTP 403)"
+   },
+   {
+    "url": "https://www.cdtfa.ca.gov/taxes-and-fees/sales-use-tax-rates.htm",
+    "accessed_utc": "2026-12-10T23:37:42Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://cdtfa.ca.gov/privacy.htm",
+    "accessed_utc": "2026-12-10T23:37:46Z",
+    "verdict": "read",
+    "bytes": 37886,
+    "sha256": "345ee1399a3b85af4f6511a99bc1e2c70c5127be58feaea15e7634e2618bccab"
+   },
+   {
+    "url": "https://cdtfa.ca.gov/",
+    "accessed_utc": "2026-12-10T23:37:50Z",
+    "verdict": "read",
+    "bytes": 41705,
+    "sha256": "c846a757fc68c9ab350193eaa36517560e5db56bf0f2bd1d8e24ad342c6f6265"
+   },
+   {
+    "url": "https://cdtfa.ca.gov/taxes-and-fees/sales-use-tax-rates.htm",
+    "accessed_utc": "2026-12-10T23:37:54Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://cdtfa.ca.gov/use.htm",
+    "accessed_utc": "2026-12-10T23:38:05Z",
+    "verdict": "read",
+    "bytes": 46337,
+    "sha256": "073d0f09b0d69f9adc06a57280d85a7fb888fd2e0d57e41607a3c7ae3dd4393e"
+   },
+   {
+    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=11911",
+    "accessed_utc": "2026-12-10T23:39:59Z",
+    "verdict": "refused by guard",
+    "reason": "https://leginfo.legislature.ca.gov/robots.txt: robots unreadable (HTTP 403)"
+   },
+   {
+    "url": "https://leginfo.legislature.ca.gov/faces/home.xhtml",
+    "accessed_utc": "2026-12-10T23:40:00Z",
+    "verdict": "refused by guard",
+    "reason": "https://leginfo.legislature.ca.gov/robots.txt: robots unreadable (HTTP 403)"
+   }
+  ]
+ }
+}

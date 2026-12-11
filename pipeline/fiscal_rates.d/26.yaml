@@ -1,0 +1,72 @@
+fips: "26"
+usps: mi
+status: complete
+status_reason: Sales and use, income and state real estate transfer tax rates read from the Michigan Compiled Laws on the Legislature site; the Department of Treasury site refuses the guard (robots file unreadable, HTTP 403).
+evidence: validation/fiscal/mi_rates_terms_evidence.json
+source:
+  id: fiscal_mi_tax_rates
+  name: Michigan Compiled Laws sections on the general sales tax, use tax, income tax and real estate transfer taxes, for the fiscal calculation
+  publisher: State of Michigan, Legislature (Legislative Service Bureau)
+  fiscal_only: true
+  url: https://legislature.mi.gov/Laws/MCL?objectName=mcl-206-51
+  files: "Michigan Compiled Laws section pages, as listed in pipeline/fiscal_rates.d/26.yaml pages"
+  license: Official statute text, a public record; statutory tax rates are facts of law (MCL 205.52, 205.93, 206.51, 207.504, 207.525), stated with citation
+  license_status: conditional-documented
+  conditions: >-
+    The Michigan Legislature's Automated Data Collection Policy permits automated collection that does not impact the
+    site, at most one request per second; its Acceptable Use Policy asks users to respect copyright and licences and not
+    hinder others. Only statutory rates are used, each cited to its section (validation/fiscal/mi_rates_terms_evidence.json).
+    The Department of Treasury site (michigan.gov) refuses the guard (robots file unreadable, HTTP 403) and is not read.
+  terms_url: https://legislature.mi.gov/Home/AutomatedDataCollectionPolicy
+  version: "Pages as read 2026-12-10"
+  access_date: 2026-12-10
+  access_method: http_download
+  cleaning: >-
+    Rates read from the statute pages and checked in code against the stated text (pipeline/fiscal_rates.d/26.yaml).
+  limitations: >-
+    City income taxes are not read; the Department of Treasury's yearly figures (the rate as determined for each tax
+    year and the inflation adjusted personal exemption) are not read, because its site refuses automated access.
+access:
+  - host: legislature.mi.gov
+    used_by: pipeline/fiscal_fetch.py (D-460 follow-up; Michigan Compiled Laws tax sections for the fiscal calculation)
+    terms_basis: "Michigan Legislature Automated Data Collection Policy (legislature.mi.gov/Home/AutomatedDataCollectionPolicy, read 2026-12-10 through the guard, validation/fiscal/mi_rates_terms_evidence.json): 'Automated collection of data from the Michigan Legislature Website is permitted'; at most one request per second; only statutory tax rates (facts of law) are used, each cited to its section; robots.txt checked by the guard"
+pages:
+  - {url: "https://legislature.mi.gov/Laws/MCL?objectName=mcl-205-52", file: "mcl-205-52.html"}
+  - {url: "https://legislature.mi.gov/Laws/MCL?objectName=mcl-205-93", file: "mcl-205-93.html"}
+  - {url: "https://legislature.mi.gov/Laws/MCL?objectName=mcl-206-51", file: "mcl-206-51.html"}
+  - {url: "https://legislature.mi.gov/Laws/MCL?objectName=mcl-207-504", file: "mcl-207-504.html"}
+  - {url: "https://legislature.mi.gov/Laws/MCL?objectName=mcl-207-525", file: "mcl-207-525.html"}
+rates_entry:
+  name: Michigan
+  rates:
+    personal_income_tax:
+      value: 0.0425
+      label: measured
+      source: fiscal_mi_tax_rates (Michigan Compiled Laws, section 206.51, Income Tax Act of 1967)
+      page: mcl-206-51.html
+      must_contain: ["Except as otherwise provided under subdivision (c), on and after October 1, 2012, 4.25%.", "For each tax year beginning on and after January 1, 2023, if the percentage increase in the total general fund/general purpose revenue"]
+      citation: MCL 206.51(1)(b)
+      note: A flat rate on taxable income; the personal exemption (adjusted each year for inflation by the Department of Treasury) is not deducted, because the yearly amount is not stated in the statute and the Treasury site refuses automated access, so the amount leans high.
+      screen_note: Uses the 4.25 percent rate in the statute; a reduction the statute allows in a year when state revenue grows faster than inflation is not counted.
+    sales_use_tax_state:
+      value: 0.06
+      label: measured
+      source: fiscal_mi_tax_rates (Michigan Compiled Laws, sections 205.52 and 205.93, General Sales Tax Act and Use Tax Act)
+      page: mcl-205-52.html
+      must_contain: "an annual tax for the privilege of engaging in that business equal to 6% of the gross proceeds of the business"
+      also: {mcl-205-93.html: "at a total combined rate equal to 6% of the price of the property or services"}
+      citation: MCL 205.52(1) (sales tax) and 205.93(1) (use tax)
+      note: Applied to building materials as for the other states; Michigan guidance on how contractors are taxed on materials was not read. Local sales taxes are not added.
+    realty_transfer_tax_state:
+      value: 0.0075
+      label: measured
+      source: fiscal_mi_tax_rates (Michigan Compiled Laws, section 207.525, State Real Estate Transfer Tax Act)
+      page: mcl-207-525.html
+      must_contain: "is levied at the rate of $3.75 for each $500.00 or fraction of $500.00 of the total value of the property being transferred"
+      citation: MCL 207.525(1)
+      note: $3.75 per $500 of value, 0.75 percent, paid by the seller; all of it is state revenue.
+  levies_none: {}
+  not_read:
+    local_sales_tax: Whether any county or city sales tax applies in Michigan is not read from a checked page in this pass, so local sales tax on materials is not counted.
+    local_income_tax: City income taxes (levied by some Michigan cities) are not read in this pass, so local income tax on construction wages is not counted.
+    realty_transfer_tax_local: The county real estate transfer tax (55 cents per $500 of value, more in a county of 2,000,000 people or more, MCL 207.504) goes to the county, which this calculation does not yet carry as a transfer tax level, so it is not counted.

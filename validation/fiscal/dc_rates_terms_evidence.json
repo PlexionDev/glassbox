@@ -1,0 +1,102 @@
+{
+ "what": "RATES_DC reads (pipeline/terms_hunt.py); bodies in outputs/fiscal_terms/raw/<sha256>.bin",
+ "reads": {
+  "fiscal_dc_tax_rates": [
+   {
+    "url": "https://otr.cfo.dc.gov/",
+    "accessed_utc": "2026-12-10T23:39:22Z",
+    "verdict": "read",
+    "bytes": 147843,
+    "sha256": "e800bbefeaa4b48ac7ddd8e2f7abd03ef15a46447fd6b5a9b9801dfeda19d6bb"
+   },
+   {
+    "url": "https://dc.gov/page/terms-and-conditions-use",
+    "accessed_utc": "2026-12-10T23:39:32Z",
+    "verdict": "read",
+    "bytes": 73980,
+    "sha256": "ff41f555e6bd52702279e419dc631a3244f1a9d2d76c3d6e9edd4c68629213f1"
+   },
+   {
+    "url": "https://dc.gov/page/privacy-and-security",
+    "accessed_utc": "2026-12-10T23:39:37Z",
+    "verdict": "read",
+    "bytes": 70561,
+    "sha256": "d8180c43a4795bd1e805275db63337cc1e255b501cf6ab3c8240058cb0689175"
+   },
+   {
+    "url": "https://otr.cfo.dc.gov/page/sales-and-use-taxes",
+    "accessed_utc": "2026-12-10T23:40:05Z",
+    "verdict": "error",
+    "reason": "HTTPError: HTTP Error 404: Not Found"
+   },
+   {
+    "url": "https://otr.cfo.dc.gov/page/dc-individual-and-fiduciary-income-tax-rates",
+    "accessed_utc": "2026-12-10T23:40:07Z",
+    "verdict": "read",
+    "bytes": 98845,
+    "sha256": "e948473e77fdb05660cc0aba5e93d660e50e687d356b8178b0add1161626652c"
+   },
+   {
+    "url": "https://otr.cfo.dc.gov/page/real-property-recordation-and-transfer-taxes",
+    "accessed_utc": "2026-12-10T23:40:11Z",
+    "verdict": "error",
+    "reason": "HTTPError: HTTP Error 404: Not Found"
+   },
+   {
+    "url": "https://cfo.dc.gov/page/tax-rates-and-revenues-sales-and-use-taxes-alcoholic-beverage-taxes-and-tobacco-taxes",
+    "accessed_utc": "2026-12-10T23:40:12Z",
+    "verdict": "error",
+    "reason": "HTTPError: HTTP Error 403: Forbidden"
+   },
+   {
+    "url": "https://otr.cfo.dc.gov/node/1794936",
+    "accessed_utc": "2026-12-10T23:40:28Z",
+    "verdict": "read",
+    "bytes": 119386,
+    "sha256": "f33e786b21b9b05f1d32a166a9d07e406fe6ebbdd5a275ecdf73019ba64ab711"
+   },
+   {
+    "url": "https://otr.cfo.dc.gov/page/sales-tax-information-tax-law-and-guidance",
+    "accessed_utc": "2026-12-10T23:40:31Z",
+    "verdict": "read",
+    "bytes": 98782,
+    "sha256": "303c708765ee9e6f960e1e3e6e50111bf49a0c4044495398bb5e0b93d0fbfcc2"
+   },
+   {
+    "url": "https://otr.cfo.dc.gov/node/383832",
+    "accessed_utc": "2026-12-10T23:40:34Z",
+    "verdict": "read",
+    "bytes": 110148,
+    "sha256": "ef5abebe3bffd291e23d81f0b5994877b5bc3c106b68fb8b57495416941ac0f3"
+   },
+   {
+    "url": "https://otr.cfo.dc.gov/page/rod-faqs",
+    "accessed_utc": "2026-12-10T23:40:55Z",
+    "verdict": "read",
+    "bytes": 109525,
+    "sha256": "de6b09ccd9821543d638d5d93d20caea6dfc8f68d6b90332688d8340c111fdb4"
+   },
+   {
+    "url": "https://otr.cfo.dc.gov/node/1794781",
+    "accessed_utc": "2026-12-10T23:41:01Z",
+    "verdict": "read",
+    "bytes": 109525,
+    "sha256": "e72792cb38af73dcb5ad91953f3ad30ae905d43a5fd1cf7ea17cb02fbd2d1b55"
+   },
+   {
+    "url": "https://otr.cfo.dc.gov/page/taxable-and-non-taxable-services",
+    "accessed_utc": "2026-12-10T23:41:04Z",
+    "verdict": "read",
+    "bytes": 110148,
+    "sha256": "279578e5e270837bef01e5fc8e6baa4c7d379a8d414c1c004df932c1d9822f3f"
+   },
+   {
+    "url": "https://otr.cfo.dc.gov/release/notice-oct-1-2026-tax-changes",
+    "accessed_utc": "2026-12-10T23:41:27Z",
+    "verdict": "read",
+    "bytes": 106937,
+    "sha256": "66d79482de2a720f6c016458dede90966addcef9155e7a6318eac30b93de5d51"
+   }
+  ]
+ }
+}

@@ -6198,15 +6198,274 @@
    "file": "EC2223BASIC.zip",
    "sha256": "a6e36d8584616ac18009ecf6b6473b5df3bd3b3c6ef24fc2b6037f7e6f9e9e4e",
    "source": "census_econ_census_construction"
+  },
+  {
+   "bytes": 291585,
+   "file": "income-tax-rate-schedule.html",
+   "sha256": "48dbc7be8dd9ff258d4bec231ac13eab604f2a7f2fb4babc068ee385a0544496",
+   "source": "fiscal_id_tax_rates"
+  },
+  {
+   "bytes": 863846,
+   "file": "form40_2025.pdf",
+   "sha256": "3b6c5eebad4bdc1c0eef4df2dcc476cd756e019817bc7d13dc01b096b8895a9e",
+   "source": "fiscal_id_tax_rates"
+  },
+  {
+   "bytes": 289206,
+   "file": "sales-use-online-guide.html",
+   "sha256": "0cd11e90ed13507c2d4217273406589fb8fb5a833b2c057619dc9e121ebb5469",
+   "source": "fiscal_id_tax_rates"
+  },
+  {
+   "bytes": 17917916,
+   "file": "acsdt5y2024-b19013.dat",
+   "sha256": "b25a176b0e6c339b6f3a2a0d3d8446bf06f5f080b4395993ec9a8313efb1c229",
+   "source": "fiscal_acs5_values"
+  },
+  {
+   "bytes": 45827971,
+   "file": "acsdt5y2024-b11001.dat",
+   "sha256": "77200c3d9c0d99773bc7f78208bc96f25170e5d4d175a5de320620b478ceaff5",
+   "source": "fiscal_acs5_values"
   }
  ],
+ "income_basis": {
+  "counties": {
+   "16001": {
+    "married_couple_share": 0.5329,
+    "median_household_income": 91502.0
+   },
+   "16003": {
+    "married_couple_share": 0.5693,
+    "median_household_income": 61808.0
+   },
+   "16005": {
+    "married_couple_share": 0.4981,
+    "median_household_income": 66499.0
+   },
+   "16007": {
+    "married_couple_share": 0.6273,
+    "median_household_income": 75260.0
+   },
+   "16009": {
+    "married_couple_share": 0.5425,
+    "median_household_income": 59794.0
+   },
+   "16011": {
+    "married_couple_share": 0.6092,
+    "median_household_income": 77878.0
+   },
+   "16013": {
+    "married_couple_share": 0.5499,
+    "median_household_income": 92566.0
+   },
+   "16015": {
+    "married_couple_share": 0.6195,
+    "median_household_income": 78774.0
+   },
+   "16017": {
+    "married_couple_share": 0.5775,
+    "median_household_income": 66979.0
+   },
+   "16019": {
+    "married_couple_share": 0.5499,
+    "median_household_income": 79068.0
+   },
+   "16021": {
+    "married_couple_share": 0.5807,
+    "median_household_income": 67237.0
+   },
+   "16023": {
+    "married_couple_share": 0.4828,
+    "median_household_income": 53015.0
+   },
+   "16025": {
+    "married_couple_share": 0.5432,
+    "median_household_income": 57955.0
+   },
+   "16027": {
+    "married_couple_share": 0.5703,
+    "median_household_income": 76488.0
+   },
+   "16029": {
+    "married_couple_share": 0.5934,
+    "median_household_income": 68782.0
+   },
+   "16031": {
+    "married_couple_share": 0.6033,
+    "median_household_income": 70830.0
+   },
+   "16033": {
+    "married_couple_share": 0.491,
+    "median_household_income": 55208.0
+   },
+   "16035": {
+    "married_couple_share": 0.5498,
+    "median_household_income": 60000.0
+   },
+   "16037": {
+    "married_couple_share": 0.5816,
+    "median_household_income": 67574.0
+   },
+   "16039": {
+    "married_couple_share": 0.4899,
+    "median_household_income": 65359.0
+   },
+   "16041": {
+    "married_couple_share": 0.7287,
+    "median_household_income": 71950.0
+   },
+   "16043": {
+    "married_couple_share": 0.6463,
+    "median_household_income": 72683.0
+   },
+   "16045": {
+    "married_couple_share": 0.5708,
+    "median_household_income": 64605.0
+   },
+   "16047": {
+    "married_couple_share": 0.5128,
+    "median_household_income": 63559.0
+   },
+   "16049": {
+    "married_couple_share": 0.5598,
+    "median_household_income": 66325.0
+   },
+   "16051": {
+    "married_couple_share": 0.7172,
+    "median_household_income": 86679.0
+   },
+   "16053": {
+    "married_couple_share": 0.5802,
+    "median_household_income": 71724.0
+   },
+   "16055": {
+    "married_couple_share": 0.5645,
+    "median_household_income": 81861.0
+   },
+   "16057": {
+    "married_couple_share": 0.4692,
+    "median_household_income": 65424.0
+   },
+   "16059": {
+    "married_couple_share": 0.4855,
+    "median_household_income": 53202.0
+   },
+   "16061": {
+    "married_couple_share": 0.5203,
+    "median_household_income": 51615.0
+   },
+   "16063": {
+    "married_couple_share": 0.6071,
+    "median_household_income": 71453.0
+   },
+   "16065": {
+    "married_couple_share": 0.6637,
+    "median_household_income": 60160.0
+   },
+   "16067": {
+    "married_couple_share": 0.5368,
+    "median_household_income": 70377.0
+   },
+   "16069": {
+    "married_couple_share": 0.4708,
+    "median_household_income": 72599.0
+   },
+   "16071": {
+    "married_couple_share": 0.6366,
+    "median_household_income": 74954.0
+   },
+   "16073": {
+    "married_couple_share": 0.5752,
+    "median_household_income": 64406.0
+   },
+   "16075": {
+    "married_couple_share": 0.5933,
+    "median_household_income": 67673.0
+   },
+   "16077": {
+    "married_couple_share": 0.6032,
+    "median_household_income": 61146.0
+   },
+   "16079": {
+    "married_couple_share": 0.4296,
+    "median_household_income": 55527.0
+   },
+   "16081": {
+    "married_couple_share": 0.5084,
+    "median_household_income": 99805.0
+   },
+   "16083": {
+    "married_couple_share": 0.5313,
+    "median_household_income": 67409.0
+   },
+   "16085": {
+    "married_couple_share": 0.5996,
+    "median_household_income": 76078.0
+   },
+   "16087": {
+    "married_couple_share": 0.52,
+    "median_household_income": 54000.0
+   }
+  },
+  "source": "ACS 2020-2024 5-year, tables B19013 and B11001 (fiscal_acs5_values)"
+ },
  "rates": {
   "local_sales_tax": {},
   "local_transfer_tax_split": null,
   "not_read": {
-   "_all": "Idaho's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard."
+   "local_sales_tax": "Local option sales taxes, which some Idaho resort cities levy, are not read, so local sales tax on materials is not counted.",
+   "realty_transfer_tax_state": "Whether Idaho taxes real estate transfers is not stated on the State Tax Commission pages read, so no transfer tax on resales is counted."
   },
-  "rates": {}
+  "rates": {
+   "personal_income_tax": {
+    "brackets": {
+     "joint": [
+      [
+       9622,
+       0.0
+      ],
+      [
+       null,
+       0.053
+      ]
+     ],
+     "single": [
+      [
+       4811,
+       0.0
+      ],
+      [
+       null,
+       0.053
+      ]
+     ]
+    },
+    "citation": "Idaho Code 63-3024 (rate), as published by the Idaho State Tax Commission for tax year 2025; standard deduction as stated on the 2025 Form 40",
+    "exemption": {
+     "joint": 0,
+     "single": 0
+    },
+    "income_basis": "ACS 2020-2024 5-year B19013 (median household income) and B11001 (married-couple share of households), county",
+    "label": "estimated",
+    "screen_note": "Uses the latest schedule the Idaho State Tax Commission publishes (2025); any later rate change is not counted.",
+    "source": "fiscal_id_tax_rates (Idaho State Tax Commission, Individual Income Tax Rate Schedule page; 2025 Form 40, standard deduction)",
+    "standard_deduction": {
+     "joint": 31500,
+     "single": 15750
+    },
+    "value": null,
+    "why_estimated": "The rate schedule and standard deductions are the Idaho State Tax Commission's published 2025 figures (a single 5.3 percent rate above a zero rate band); the household the rate is worked out for (the county median household income, married couples filing jointly and other households singly, no dependents, standard deduction) is an assumption, applied to construction wages. Idaho has no personal exemption. Income tax credits, the grocery credit among them, are not counted, so the rate leans high. The 2025 schedule is the latest the Tax Commission publishes; any later change in law for the model's years is not read."
+   },
+   "sales_use_tax_state": {
+    "citation": "Idaho Code 63-3619 (sales tax) and 63-3621 (use tax)",
+    "label": "measured",
+    "note": "Applied to building materials as for the other states; Idaho guidance on how contractors are taxed on materials was not read. Local option sales taxes are not added.",
+    "source": "fiscal_id_tax_rates (Idaho State Tax Commission, Sales and Use Taxes Basics Guide)",
+    "value": 0.06
+   }
+  }
  },
  "rates_not_available": null,
  "reproduce": {
@@ -6230,6 +6489,8 @@
   "fiscal_acs5_values": {
    "access_date": "2026-11-08",
    "files": {
+    "acsdt5y2024-b11001.dat": "2026-11-11",
+    "acsdt5y2024-b19013.dat": "2026-11-11",
     "acsdt5y2024-b25077.dat": "2026-11-11",
     "acsdt5y2024-b25103.dat": "2026-11-11",
     "acsdt5y2024-b25107.dat": "2026-11-11"
@@ -6298,6 +6559,20 @@
    "terms_url": "https://www.census.gov/about/policies/open-gov/open-data.html",
    "url": "https://www2.census.gov/programs-surveys/gov-finances/tables/2022/",
    "version": "2022 Census of Governments: Finance, individual unit file as posted 2026-08-04 (data file dated 2026-07-15)"
+  },
+  "fiscal_id_tax_rates": {
+   "access_date": "2026-12-10",
+   "files": {
+    "form40_2025.pdf": "2026-12-10",
+    "income-tax-rate-schedule.html": "2026-12-10",
+    "sales-use-online-guide.html": "2026-12-10"
+   },
+   "license": "Public government record; statutory tax rates are facts of law (Idaho Code 63-3024, 63-3619, 63-3621), stated with citation",
+   "name": "Idaho State Tax Commission pages (individual income tax rate schedule, 2025 Form 40, sales and use tax basics guide) for the fiscal calculation",
+   "publisher": "State of Idaho, Idaho State Tax Commission",
+   "terms_url": "https://idaho.gov/about-us/legal-notices/",
+   "url": "https://tax.idaho.gov/",
+   "version": "Pages as read 2026-12-10"
   },
   "fiscal_school_finance_2023": {
    "access_date": "2026-11-08",

@@ -312,15 +312,150 @@
    "file": "EC2223BASIC.zip",
    "sha256": "a6e36d8584616ac18009ecf6b6473b5df3bd3b3c6ef24fc2b6037f7e6f9e9e4e",
    "source": "census_econ_census_construction"
+  },
+  {
+   "bytes": 98845,
+   "file": "income-tax-rates.html",
+   "sha256": "e6f77f6c6c646525ecf1b67d018cfa9651f2e8826e484298ff2acfa674b3e530",
+   "source": "fiscal_dc_tax_rates"
+  },
+  {
+   "bytes": 106937,
+   "file": "notice-oct-1-2026-tax-changes.html",
+   "sha256": "8e00ff8df0b9e03a99cb2b1d540747a8c22c63b83b36e4237d81419aac1addaa",
+   "source": "fiscal_dc_tax_rates"
+  },
+  {
+   "bytes": 109525,
+   "file": "rod-faqs.html",
+   "sha256": "1e98cc1f6fba4c8e9e946f881dc1b15f59e92d5aa0afed9b39abc6d6fd750fbd",
+   "source": "fiscal_dc_tax_rates"
+  },
+  {
+   "bytes": 17917916,
+   "file": "acsdt5y2024-b19013.dat",
+   "sha256": "b25a176b0e6c339b6f3a2a0d3d8446bf06f5f080b4395993ec9a8313efb1c229",
+   "source": "fiscal_acs5_values"
+  },
+  {
+   "bytes": 45827971,
+   "file": "acsdt5y2024-b11001.dat",
+   "sha256": "77200c3d9c0d99773bc7f78208bc96f25170e5d4d175a5de320620b478ceaff5",
+   "source": "fiscal_acs5_values"
   }
  ],
+ "income_basis": {
+  "counties": {
+   "11001": {
+    "married_couple_share": 0.2471,
+    "median_household_income": 109870.0
+   }
+  },
+  "source": "ACS 2020-2024 5-year, tables B19013 and B11001 (fiscal_acs5_values)"
+ },
  "rates": {
   "local_sales_tax": {},
   "local_transfer_tax_split": null,
   "not_read": {
-   "_all": "District of Columbia's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard."
+   "local_income_tax": "The District of Columbia has no county or city level below it, so no local income tax is added; the District's own income tax is counted.",
+   "local_sales_tax": "The District of Columbia has no county or city level below it, so no local sales tax is added; the District's own rate is counted as the state rate.",
+   "realty_transfer_tax_local": "The District of Columbia has no county or city level below it; its deed recordation and transfer taxes are counted once, as the District's tax."
   },
-  "rates": {}
+  "rates": {
+   "personal_income_tax": {
+    "brackets": {
+     "joint": [
+      [
+       10000,
+       0.04
+      ],
+      [
+       40000,
+       0.06
+      ],
+      [
+       60000,
+       0.065
+      ],
+      [
+       250000,
+       0.085
+      ],
+      [
+       500000,
+       0.0925
+      ],
+      [
+       1000000,
+       0.0975
+      ],
+      [
+       null,
+       0.1075
+      ]
+     ],
+     "single": [
+      [
+       10000,
+       0.04
+      ],
+      [
+       40000,
+       0.06
+      ],
+      [
+       60000,
+       0.065
+      ],
+      [
+       250000,
+       0.085
+      ],
+      [
+       500000,
+       0.0925
+      ],
+      [
+       1000000,
+       0.0975
+      ],
+      [
+       null,
+       0.1075
+      ]
+     ]
+    },
+    "citation": "D.C. Code 47-1806.03 (rates, tax years after 2021), as published by the Office of Tax and Revenue; standard deduction for tax years 2026 to 2029 as stated in the Office of Tax and Revenue notice of October 1, 2026 tax changes",
+    "exemption": {
+     "joint": 0,
+     "single": 0
+    },
+    "income_basis": "ACS 2020-2024 5-year B19013 (median household income) and B11001 (married-couple share of households), county",
+    "label": "estimated",
+    "source": "fiscal_dc_tax_rates (District of Columbia Office of Tax and Revenue, Individual and Fiduciary Income Tax Rates page; Notice of October 1, 2026 tax changes, standard deduction)",
+    "standard_deduction": {
+     "joint": 30000,
+     "single": 15000
+    },
+    "value": null,
+    "why_estimated": "The brackets and the 2026 standard deduction are the Office of Tax and Revenue's published figures (the brackets are the same for every filing status); the household the rate is worked out for (the county median household income, married couples filing jointly and other households singly, no dependents, standard deduction) is an assumption, applied to construction wages. No personal exemption is counted. Income tax credits are not counted, so the rate leans high for lower income households."
+   },
+   "realty_transfer_tax_state": {
+    "citation": "D.C. Code 42-1103 (deed recordation tax) and 47-903 (deed transfer tax)",
+    "label": "measured",
+    "note": "The deed recordation tax and the deed transfer tax, each 1.45 percent of the price for homes of $400,000 or more, 2.9 percent in all; homes under $400,000 pay 1.1 percent each, so the tax on them leans high. The first time buyer reduced recordation rate is not counted.",
+    "source": "fiscal_dc_tax_rates (District of Columbia Office of Tax and Revenue, Recorder of Deeds questions and answers)",
+    "value": 0.029
+   },
+   "sales_use_tax_state": {
+    "citation": "D.C. Code 47-2002 (sales tax) and 47-2202 (use tax), as published by the Office of Tax and Revenue",
+    "label": "measured",
+    "note": "The 7 percent rate in force from October 1, 2027 is used, as it covers most of the model's years; before then the rate is 6 percent, so the first year leans high. Applied to building materials as for the other states; District guidance on how contractors are taxed on materials was not read. The District has no local sales tax below it.",
+    "screen_note": "Uses the 7 percent rate in force from October 1, 2027; until then the rate is 6 percent.",
+    "source": "fiscal_dc_tax_rates (District of Columbia Office of Tax and Revenue, Notice of October 1, 2026 tax changes)",
+    "value": 0.07
+   }
+  }
  },
  "rates_not_available": null,
  "reproduce": {
@@ -344,6 +479,8 @@
   "fiscal_acs5_values": {
    "access_date": "2026-11-08",
    "files": {
+    "acsdt5y2024-b11001.dat": "2026-11-11",
+    "acsdt5y2024-b19013.dat": "2026-11-11",
     "acsdt5y2024-b25077.dat": "2026-11-11",
     "acsdt5y2024-b25103.dat": "2026-11-11",
     "acsdt5y2024-b25107.dat": "2026-11-11"
@@ -412,6 +549,20 @@
    "terms_url": "https://www.census.gov/about/policies/open-gov/open-data.html",
    "url": "https://www2.census.gov/programs-surveys/gov-finances/tables/2022/",
    "version": "2022 Census of Governments: Finance, individual unit file as posted 2026-08-04 (data file dated 2026-07-15)"
+  },
+  "fiscal_dc_tax_rates": {
+   "access_date": "2026-12-10",
+   "files": {
+    "income-tax-rates.html": "2026-12-10",
+    "notice-oct-1-2026-tax-changes.html": "2026-12-10",
+    "rod-faqs.html": "2026-12-10"
+   },
+   "license": "Content licensed under Creative Commons Attribution 3.0 (DC.gov Terms and Conditions of Use); statutory tax rates are facts of law (D.C. Code 47-1806.03, 47-2002, 42-1103, 47-903), stated with citation",
+   "name": "District of Columbia Office of Tax and Revenue pages (income tax rates, October 1, 2026 tax changes notice, Recorder of Deeds questions and answers) for the fiscal calculation",
+   "publisher": "District of Columbia, Office of the Chief Financial Officer, Office of Tax and Revenue",
+   "terms_url": "https://dc.gov/page/terms-and-conditions-use",
+   "url": "https://otr.cfo.dc.gov/",
+   "version": "Pages as read 2026-12-10"
   },
   "fiscal_school_finance_2023": {
    "access_date": "2026-11-08",

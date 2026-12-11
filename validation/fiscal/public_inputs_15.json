@@ -694,7 +694,11 @@
   "local_sales_tax": {},
   "local_transfer_tax_split": null,
   "not_read": {
-   "_all": "Hawaii's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard."
+   "_all": "Hawaii's tax rates are not read, because the State of Hawaii Terms of Use, which cover every official hawaii.gov site including the Department of Taxation and the Legislature, forbid access by any automated means.",
+   "local_sales_tax": "Hawaii's county surcharges on the general excise tax are not read, because the State of Hawaii Terms of Use forbid automated access to its sites, so local tax on materials is not counted.",
+   "personal_income_tax": "Hawaii's income tax rates are not read, because the State of Hawaii Terms of Use forbid automated access to its sites, so income tax on construction wages is not counted.",
+   "realty_transfer_tax_state": "Hawaii's conveyance tax rates are not read, because the State of Hawaii Terms of Use forbid automated access to its sites, so transfer tax on resales is not counted.",
+   "sales_use_tax_state": "Hawaii's general excise and use tax rate is not read, because the State of Hawaii Terms of Use forbid automated access to its sites, so tax on materials is not counted."
   },
   "rates": {}
  },
