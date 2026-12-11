@@ -287,7 +287,7 @@ def _one(root: Path, head: str, tmp: Path, case: str, reg_text: str) -> list[dic
          "code SHA-256) written, the bundle rebuilt, all staged together",
          f.returncode == 0 and fsha and f.stdout.startswith(fsha) and lock.get("forecast_sha256") == fsha
          and lock.get("freeze", {}).get("commit") == freeze and lock.get("model_code_sha256") == code
-         and lock.get("data_processed", {}).get("files", 0) > 0 and set(lock.get("code_sha256", {})) == set(M.PINNED_CODE)
+         and lock.get("data_processed", {}).get("files", 0) > 0 and {d["path"] for d in lock.get("code_sha256", [])} == set(M.PINNED_CODE)
          and staged == sorted([*M.LOCKED_FILES, M.SCORECARD]), f.stdout + f.stderr + " staged=" + ",".join(staged))
 
     log_row("synthetic lock")
@@ -400,7 +400,7 @@ def dry_run(root: Path, keep: bool = False) -> dict:
                 "a second score refused; one case per verdict branch, not posted included",
         "registration_sha256_at_commit": sha_bytes(reg_text.encode()),
         "synthetic_inputs": SYNTHETIC, "synthetic_sha256": sha_bytes(syn),
-        "code_sha256": {rel: sha_bytes(_git(root, "show", f"{head}:{rel}").stdout.encode()) for rel in M.PINNED_CODE},
+        "code_sha256": [{"path": rel, "sha256": sha_bytes(_git(root, "show", f"{head}:{rel}").stdout.encode())} for rel in M.PINNED_CODE],
         "verdicts": {k: {"expected": {"M1": CASES[k]["M1"], "M2": CASES[k]["M2"], "total": CASES[k]["total"]},
                          "got": v[-1]["readings"]} for k, v in cases.items()},
         "outcomes_read": "synthetic only: five in-memory annual state files per case, every row but the synthetic Montana "

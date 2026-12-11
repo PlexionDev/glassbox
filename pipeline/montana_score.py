@@ -145,8 +145,10 @@ def data_manifest(root: Path) -> dict:
     return {"dir": DATA_DIR, "files": files}
 
 
-def code_hashes(root: Path) -> dict[str, str]:
-    return {rel: sha(root / rel) for rel in PINNED_CODE}
+def code_hashes(root: Path) -> list[dict]:
+    """The pinned scoring-path files and their SHA-256, as a list of {path, sha256} (a path such as
+    pipeline/source_access.py keyed straight to a 64-hex value reads as an API key to gitleaks, D-333)."""
+    return [{"path": rel, "sha256": sha(root / rel)} for rel in PINNED_CODE]
 
 
 def _registration_scope(root: Path, reg: dict) -> str:
@@ -258,7 +260,7 @@ def build_forecast(prod: dict, duplex: dict) -> dict:
 
 def lock_record(forecast_bytes: bytes, fc: dict, *, registration_sha256: str, freeze_tag: str, freeze_commit: str,
                 locked_utc: str, run_sha256: dict[str, str], manifest_sha256: str, manifest_files: int,
-                code_sha256: dict[str, str]) -> dict:
+                code_sha256: list[dict]) -> dict:
     """The lock record phase 2 writes: the fingerprint of the forecast file, and everything it binds."""
     a = fc["with_sb323_duplex"]["with_law_five_year"]
     return {
@@ -600,7 +602,7 @@ def provenance_problems(root: Path, lock: dict) -> list[str]:
     dp = lock.get("data_processed") or {}
     if not (root / DATA_MANIFEST).is_file() or sha(root / DATA_MANIFEST) != dp.get("manifest_sha256"):
         out.append(f"{DATA_MANIFEST} is missing or not the data manifest the lock recorded")
-    pinned = lock.get("code_sha256") or {}
+    pinned = {d.get("path"): d.get("sha256") for d in (lock.get("code_sha256") or []) if isinstance(d, dict)}
     if set(pinned) != set(PINNED_CODE):
         out.append("the lock does not pin the registered scoring code files")
     for rel, want in pinned.items():

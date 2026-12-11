@@ -333,7 +333,7 @@ def locked(frozen):
 def test_the_lock_binds_the_tag_model_code_runs_data_and_code(locked):
     lock = json.loads((locked / M.LOCK).read_text())
     assert lock["freeze"]["tag"] == "freeze-t" and lock["freeze"]["head_was_tag"] and lock["freeze"]["tree_clean"]
-    assert lock["model_code_sha256"] == M.model_code_hash(locked) and set(lock["code_sha256"]) == set(M.PINNED_CODE)
+    assert lock["model_code_sha256"] == M.model_code_hash(locked) and {d["path"] for d in lock["code_sha256"]} == set(M.PINNED_CODE)
     assert lock["run_files"]["duplex"]["sha256"] == hashlib.sha256((locked / "outputs/d.json").read_bytes()).hexdigest()
     assert lock["data_processed"]["files"] == 1 and lock["latest_lock_date"] == "2026-12-31"
     assert M.binding_problems(locked) == []
