@@ -204,3 +204,232 @@ states:
       personal_income_tax: Indiana's income tax rate for the model's years is not read, because the Department of Revenue site's terms allow personal use only and the General Assembly's code site refuses automated access, so income tax on construction wages is not counted.
       local_income_tax: Indiana's county local income tax rates are published by the Department of Revenue, whose site's terms allow personal use only, so the county local income tax on construction wages is not counted.
       realty_transfer_tax_state: Whether Indiana taxes real estate transfers is not read, because the Department of Revenue site's terms allow personal use only and the General Assembly's code site refuses automated access, so no transfer tax on resales is counted.
+  # D-460 (fiscal states lane): the 44 states and DC added for Paul's "i need these 46 working". Their tax rate
+  # pages are not yet read through the source guard (no terms basis recorded for their revenue department sites), so
+  # every state tax line is listed as not worked out with this reason, never guessed. A state moves to a full entry
+  # (as Kansas) once its site's terms and robots are read and its pages are fetched by pipeline/fiscal_fetch.py.
+  "01":
+    name: Alabama
+    rates: {}
+    not_read:
+      _all: Alabama's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard.
+  "02":
+    name: Alaska
+    rates: {}
+    not_read:
+      _all: Alaska's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard.
+  "04":
+    name: Arizona
+    rates: {}
+    not_read:
+      _all: Arizona's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard.
+  "05":
+    name: Arkansas
+    rates: {}
+    not_read:
+      _all: Arkansas' tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard.
+  "06":
+    name: California
+    rates: {}
+    not_read:
+      _all: California's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard.
+  "08":
+    name: Colorado
+    rates: {}
+    not_read:
+      _all: Colorado's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard.
+  "09":
+    name: Connecticut
+    rates: {}
+    not_read:
+      _all: Connecticut's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard.
+  "10":
+    name: Delaware
+    rates: {}
+    not_read:
+      _all: Delaware's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard.
+  "11":
+    name: District of Columbia
+    rates: {}
+    not_read:
+      _all: District of Columbia's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard.
+  "12":
+    name: Florida
+    rates: {}
+    not_read:
+      _all: Florida's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard.
+  "13":
+    name: Georgia
+    rates: {}
+    not_read:
+      _all: Georgia's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard.
+  "15":
+    name: Hawaii
+    rates: {}
+    not_read:
+      _all: Hawaii's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard.
+  "16":
+    name: Idaho
+    rates: {}
+    not_read:
+      _all: Idaho's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard.
+  "17":
+    name: Illinois
+    rates: {}
+    not_read:
+      _all: Illinois' tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard.
+  "19":
+    name: Iowa
+    rates: {}
+    not_read:
+      _all: Iowa's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard.
+  "21":
+    name: Kentucky
+    rates: {}
+    not_read:
+      _all: Kentucky's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard.
+  "22":
+    name: Louisiana
+    rates: {}
+    not_read:
+      _all: Louisiana's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard.
+  "23":
+    name: Maine
+    rates: {}
+    not_read:
+      _all: Maine's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard.
+  "24":
+    name: Maryland
+    rates: {}
+    not_read:
+      _all: Maryland's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard.
+  "25":
+    name: Massachusetts
+    rates: {}
+    not_read:
+      _all: Massachusetts' tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard.
+  "26":
+    name: Michigan
+    rates: {}
+    not_read:
+      _all: Michigan's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard.
+  "27":
+    name: Minnesota
+    rates: {}
+    not_read:
+      _all: Minnesota's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard.
+  "28":
+    name: Mississippi
+    rates: {}
+    not_read:
+      _all: Mississippi's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard.
+  "29":
+    name: Missouri
+    rates: {}
+    not_read:
+      _all: Missouri's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard.
+  "31":
+    name: Nebraska
+    rates: {}
+    not_read:
+      _all: Nebraska's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard.
+  "32":
+    name: Nevada
+    rates: {}
+    not_read:
+      _all: Nevada's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard.
+  "34":
+    name: New Jersey
+    rates: {}
+    not_read:
+      _all: New Jersey's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard.
+  "35":
+    name: New Mexico
+    rates: {}
+    not_read:
+      _all: New Mexico's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard.
+  "36":
+    name: New York
+    rates: {}
+    not_read:
+      _all: New York's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard.
+  "37":
+    name: North Carolina
+    rates: {}
+    not_read:
+      _all: North Carolina's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard.
+  "38":
+    name: North Dakota
+    rates: {}
+    not_read:
+      _all: North Dakota's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard.
+  "39":
+    name: Ohio
+    rates: {}
+    not_read:
+      _all: Ohio's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard.
+  "41":
+    name: Oregon
+    rates: {}
+    not_read:
+      _all: Oregon's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard.
+  "44":
+    name: Rhode Island
+    rates: {}
+    not_read:
+      _all: Rhode Island's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard.
+  "45":
+    name: South Carolina
+    rates: {}
+    not_read:
+      _all: South Carolina's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard.
+  "46":
+    name: South Dakota
+    rates: {}
+    not_read:
+      _all: South Dakota's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard.
+  "47":
+    name: Tennessee
+    rates: {}
+    not_read:
+      _all: Tennessee's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard.
+  "48":
+    name: Texas
+    rates: {}
+    not_read:
+      _all: Texas' tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard.
+  "49":
+    name: Utah
+    rates: {}
+    not_read:
+      _all: Utah's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard.
+  "50":
+    name: Vermont
+    rates: {}
+    not_read:
+      _all: Vermont's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard.
+  "51":
+    name: Virginia
+    rates: {}
+    not_read:
+      _all: Virginia's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard.
+  "53":
+    name: Washington
+    rates: {}
+    not_read:
+      _all: Washington's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard.
+  "54":
+    name: West Virginia
+    rates: {}
+    not_read:
+      _all: West Virginia's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard.
+  "55":
+    name: Wisconsin
+    rates: {}
+    not_read:
+      _all: Wisconsin's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard.
+  "56":
+    name: Wyoming
+    rates: {}
+    not_read:
+      _all: Wyoming's tax rates are not yet read, because the terms and robots rules of its revenue department site have not yet been checked through the source guard.

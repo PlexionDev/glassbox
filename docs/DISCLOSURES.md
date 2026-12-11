@@ -437,7 +437,7 @@ Every lever in the app's library is live, opt-out included. What a reader should
 
 Records: decision records "funnel plan", "homes the bill allows and homes that fit, by area", "funnel data in the build", "Pencils rebuild, not scored" and "county permit office rows in the Pencils measure".
 
-For every Pennsylvania area the funnel shows homes the bill allows, homes that fit on the land, Pencils and homes likely built in five years. What a reader should know:
+For every Pennsylvania area the funnel shows homes the bill allows, homes that fit on the land, Pencils and homes likely permitted in five years. What a reader should know:
 
 - **Pencils is an observed record.** The modelled stage (test record "Pencils check, waiting") did not pass its development readings and was not scored; it stays a registered draft. In its place the funnel shows the pre-declared measure "Where small buildings were permitted in the last five years (observed, not a model estimate)": Building Permits Survey buildings of two to four homes, 2021 to 2025, imputed estimates included (limit 92).
 - **County permit offices.** Where a county permit office reports for municipalities without their own row, an office that reported none gives each an observed zero with a note; an office that reported some leaves them inside its county total, shown with that note and never as a zero (limit 93).

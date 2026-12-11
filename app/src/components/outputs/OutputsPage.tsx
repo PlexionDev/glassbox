@@ -77,9 +77,9 @@ export function OutputsPage() {
   useEffect(() => {
     const r = fetchReader(`${BASE}bundles`);
     const pa = (f: string) => r.json(`pa/${f}`);
-    Promise.all([pa("workspace.json"), pa("history.json"), pa("answers.json"), r.json("accuracy.json"), loadLevers(pa), pa("bills.json"), pa("places/state/42.json"), pa("fiscal.json"), pa("districts/draws.json")])
-      .then(([ws, hist, ans, acc, lv, bills, stplace, fiscal, pair]) => {
-        setBase({ ws, hist, ans, acc, lv, bills, stplace, fiscal, pair } as Base);
+    Promise.all([pa("workspace.json"), pa("history.json"), pa("answers.json"), r.json("accuracy.json"), loadLevers(pa), pa("bills.json"), pa("places/state/42.json"), pa("fiscal.json"), pa("districts/draws.json"), r.json("display_figures.json").catch(() => null)])
+      .then(([ws, hist, ans, acc, lv, bills, stplace, fiscal, pair, figs]) => {
+        setBase({ ws, hist, ans, acc, lv, bills, stplace, fiscal, pair, figs } as Base);
         const key = view.geo.kind === "house" || view.geo.kind === "senate" ? scenarioFor(fiscal as never, view.policy)?.key : null;
         if (key) pa(`fiscal_districts/${key}.json`).then((x) => setFd({ [key]: x })).catch(() => setFd(null)); else setFd(null);
       }).catch((e: unknown) => setErr(String(e)));
@@ -132,7 +132,7 @@ export function OutputsPage() {
   return (
     <div className="out-page">
       {toolbar}
-      <div className="out-actions" aria-label="Save and print">
+      <div className="out-actions" role="group" aria-label="Save and print">
         <button type="button" onClick={() => window.print()}>Print or save as PDF</button>
         <button type="button" onClick={() => save(`${file}.html`, new Blob([docHtml(d, docCss)], { type: "text/html" }))}>Download HTML</button>
         {csvs.map((f) => <button key={f.name} type="button" onClick={() => save(`${file}-${f.name}`, new Blob([f.csv], { type: "text/csv" }))}>CSV: {f.name.replace(/\.csv$/, "").replace(/-/g, " ")}</button>)}

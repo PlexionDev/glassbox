@@ -86,6 +86,12 @@ SOURCE_CLASS: dict[str, tuple[str, str | None, str | None]] = {
     # D-256: current file only, latest quarters preliminary (revised); release date = server Last-Modified of the file fetched 2026-10-21
     "fhfa_nmdb_new_national_q": (TC, "2026-09-28", None),
 }
+# D-460 follow-up (fiscal states lane): each state's tax rate pages read through the guard (pipeline/fiscal_rates.d/<fips>.yaml),
+# a vintage as of the day read, as Kansas and Oklahoma above
+for _f in sorted((ROOT / "pipeline/fiscal_rates.d").glob("*.yaml")):
+    _s = (yaml.safe_load(_f.read_text()) or {}).get("source")
+    if _s:
+        SOURCE_CLASS.setdefault(_s["id"], (TC, None, str(_s["access_date"])))
 REAL_TIME_RULE = ("values as first published and not revised (Census BPS annual files are final when released; Treasury daily "
                   "yields and SLOOS responses are not revised: data/asof manifests and validation/retrocasts/<case>/prereg.json); "
                   "each year is used only after its release, so the series is strict at any origin")

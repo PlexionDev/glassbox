@@ -227,8 +227,16 @@ test("borrowed_from: listed only where the parameter's own source or citation sa
   }
 });
 
-test("the two unregistered sources stay listed as gaps with the reason they could not be filled here", () => {
-  for (const id of ["fed_h15_treasury", "census_bps_place_national"]) {
+test("the unregistered source stays listed as a gap with the reason it could not be filled here", () => {
+  // D-4xx (docs lane, judging panel): fed_h15_treasury and bts_ntm_rail_stops, which the published runs read and the
+  // registry has since replaced, carry their records as the registry held them (RETIRED_SOURCES), so the view names
+  // their publisher and licence
+  for (const id of ["fed_h15_treasury", "bts_ntm_rail_stops"]) {
+    assert.ok(P.sources[id]?.publisher && P.sources[id]?.licence, `${id}: publisher and licence`);
+  }
+  const text = readFileSync(join(PUB, "provenance.json"), "utf8");
+  for (const bad of ["Paul", "widened by and", "never committed, with no source URL", "terms never cleared"]) assert.ok(!text.includes(bad), bad);
+  for (const id of ["census_bps_place_national"]) {
     assert.ok(!P.sources[id], `${id} is registered now: drop this test's gap check`);
     assert.match(GAPS, new RegExp(`^${id}: .*vintage_register`, "m"), id);
   }

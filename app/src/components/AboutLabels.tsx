@@ -1,14 +1,19 @@
 /**
- * "About these labels": the odds and confidence display rules (app/display_rules.json, D-174) printed from the
- * bundle, with the cutoffs, and, for the chosen result, each input's grade and why.
+ * "About these labels": the odds rules (app/display_rules.json, D-174) printed from the bundle, and the wording rules of
+ * the three lines that say what is known about a result (range, data, track record; D-480, which replaced the single
+ * high, medium or low label), with, for the chosen result, its three lines and what they rest on.
  */
 import { plainCodes } from "../../lib/plain.ts";
-import { confidenceLabel, showsOdds, thresholdText, type AnswersFile, type Choice, type Economy } from "../../lib/answers.ts";
+import { showsOdds, thresholdText, type AnswersFile, type Choice, type Economy } from "../../lib/answers.ts";
+import { FACT_LABELS, KNOWN_PLAIN, WORDING_RULES, knownFacts, plainReason } from "../../lib/knownFacts.ts";
+import { KnownFacts } from "./KnownFacts.tsx";
+import { backtests } from "../../lib/displayFigures.ts";
+import { useDisplayFigures } from "./workspace/RangeContext.tsx";
 
 export function AboutLabels({ answers, choice, economy }: { answers: AnswersFile; choice?: Choice; economy?: Economy }) {
   const r = answers.display_rules;
-  const c = r.confidence;
-  const k = choice && economy ? confidenceLabel(answers, choice, economy) : null;
+  const figs = useDisplayFigures();
+  const k = choice && economy ? knownFacts(answers, choice, economy, { backtests: backtests(figs) }) : null;
   const t = choice && economy && showsOdds(choice) ? thresholdText(answers, choice, economy) : null;
   return (
     <details className="panel about-labels" id="about-labels">
@@ -20,49 +25,37 @@ export function AboutLabels({ answers, choice, economy }: { answers: AnswersFile
         <dt>{r.odds.meaningful.label}</dt><dd>The chance of {r.odds.meaningful.plain}.{t && <> For this result: {t}.</>} {r.odds.meaningful.why}</dd>
       </dl>
       <p className="text-note">{r.odds.reading} Odds are shown only for results whose method was back-tested on past reforms; other results show their range alone.</p>
-      <h3>Confidence: high, medium or low</h3>
-      <p>{c.combine_plain}</p>
+      <h3>What is known: range, data and track record</h3>
+      <p>{KNOWN_PLAIN}</p>
       <div className="table-wrap">
         <table className="data-table">
-          <caption>Cutoffs for each input</caption>
-          <thead><tr><th scope="col">Input</th><th scope="col">What it measures</th><th scope="col">High</th><th scope="col">Medium</th><th scope="col">Low</th></tr></thead>
+          <caption>How each line is worded</caption>
+          <thead><tr><th scope="col">Line</th><th scope="col">When</th><th scope="col">Wording</th></tr></thead>
           <tbody>
-            <tr>
-              <th scope="row">{c.range.label}</th><td>{capitalise(c.range.plain)}</td>
-              <td>up to {c.range.high_max_ratio} times</td><td>above {c.range.high_max_ratio}, up to {c.range.medium_max_ratio} times</td><td>above {c.range.medium_max_ratio} times, or a low end at or below zero</td>
-            </tr>
-            <tr>
-              <th scope="row">{c.data.label}</th><td>{capitalise(c.data.plain)}</td>
-              <td>tier {tiers(c.data.ledger_grade, "high")}; and, for {c.data.eligible_lot_mechanisms.map((m) => c.validation.mechanisms[m]?.label ?? m).join(", ")}, at least {pct(c.data.place.high_min_share_high)} of counties at high confidence</td>
-              <td>tier {tiers(c.data.ledger_grade, "medium")}; or at least {pct(c.data.place.medium_min_share_high_or_medium)} of counties at high or medium confidence</td>
-              <td>tier {tiers(c.data.ledger_grade, "low")}; or fewer counties than that</td>
-            </tr>
-            <tr>
-              <th scope="row">{c.validation.label}</th><td>{capitalise(c.validation.plain)}</td>
-              <td>{capitalise(plainCodes(c.validation.rules.high))}</td><td>{capitalise(plainCodes(c.validation.rules.medium))}</td><td>{capitalise(plainCodes(c.validation.rules.low))}</td>
-            </tr>
+            {WORDING_RULES.map((w) => (
+              <tr key={`${w.line} ${w.when}`}>
+                <th scope="row">{FACT_LABELS[w.line]}</th><td>{w.when}</td><td>{w.text}</td>
+              </tr>
+            ))}
           </tbody>
         </table>
       </div>
+      <p className="text-note">In the wording, the braces stand for the result's own figures: its range, the count of past reforms re-run for this kind of reform and their names, and the back-test figure. Counties are those the model fits. A note says when a figure is for an area below the state (the lines are stated for the statewide result) or comes from your own settings (an untested combination).</p>
       {k && choice && (
         <>
-          <h3>This result: {k.level}</h3>
+          <h3>This result</h3>
+          <KnownFacts facts={k} />
           <ul className="limits-list">
-            {k.inputs.map((x) => <li key={x.input}><strong>{x.label}: {x.grade}.</strong> {capitalise(plainCodes(x.reason).replace(/\.$/, ""))}.</li>)}
+            <li><strong>What the data line rests on.</strong> {capitalise(plainCodes(plainReason(choice.confidence_inputs.data.reason)).replace(/\.$/, ""))}.</li>
+            <li><strong>What the track record line rests on.</strong> {capitalise(plainCodes(plainReason(choice.confidence_inputs.validation.reason)).replace(/\.$/, ""))}.</li>
           </ul>
-          <p className="text-note">State data tier used: {answers.data_tier} ({c.data.ledger_file}).</p>
+          <p className="text-note">State data tier used: {answers.data_tier} ({r.confidence.data.ledger_file}).</p>
         </>
       )}
     </details>
   );
 }
 
-function tiers(g: Record<string, string>, level: string): string {
-  return Object.entries(g).filter(([, v]) => v === level).map(([k]) => k).join(" or ") || "none";
-}
-function pct(x: number): string {
-  return `${Math.round(x * 100)}%`;
-}
 function capitalise(s: string): string {
   return s ? s[0]!.toUpperCase() + s.slice(1) : s;
 }

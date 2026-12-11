@@ -1,0 +1,77 @@
+fips: "32"
+usps: nv
+status: complete
+status_reason: Sales and use tax and the state real property transfer tax are read from the Department of Taxation pages; Nevada levies no income tax on wages, said so by the Department.
+evidence: validation/fiscal/nv_rates_terms_evidence.json
+source:
+  id: fiscal_nv_tax_rates
+  name: Nevada Department of Taxation tax pages (sales and use tax, real property transfer tax, income tax) for the fiscal calculation
+  publisher: State of Nevada, Department of Taxation
+  fiscal_only: true
+  url: https://tax.nv.gov/
+  files: "Nevada Department of Taxation pages, as listed in pipeline/fiscal_rates.d/32.yaml pages"
+  license: Public government record; statutory tax rates are facts of law (NRS chapters 372, 374 and 375), stated with citation
+  license_status: conditional-documented
+  conditions: >-
+    The site posts no terms of use page; its privacy policy page (tax.nv.gov/privacy-policy) covers comments and
+    cookies only and sets no restriction on reading, reuse or automated access, and the footer carries a copyright
+    notice of the Department; only the published statutory rates are used, each cited to its page and statute
+    (validation/fiscal/nv_rates_terms_evidence.json).
+  terms_url: https://tax.nv.gov/privacy-policy
+  version: "Pages as read 2026-12-10"
+  access_date: 2026-12-10
+  access_method: http_download
+  cleaning: >-
+    Rates read from the pages and checked in code against the stated text (pipeline/fiscal_rates.d/32.yaml).
+  limitations: >-
+    County and city sales tax rates and the county parts of the real property transfer tax that differ by county are
+    not read; Nevada levies no income tax on wages.
+access:
+  - host: tax.nv.gov
+    used_by: pipeline/fiscal_fetch.py (D-460 follow-up; Nevada Department of Taxation tax rate pages for the fiscal calculation)
+    terms_basis: "Nevada Department of Taxation site (tax.nv.gov, read 2026-12-10 through the guard, validation/fiscal/nv_rates_terms_evidence.json): no terms of use page is posted; the privacy policy page covers 'comments' and 'cookies' only; footer notice '© 2026 State of Nevada Department of Taxation'; no clause restricts reading or automated access; only statutory tax rates (facts of law) are used, each cited to its page and statute; robots.txt checked by the guard"
+pages:
+  - {url: "https://tax.nv.gov/tax-types/real-property-transfer-tax", file: "real-property-transfer-tax.html"}
+  - {url: "https://tax.nv.gov/about-nevada-department-of-taxation/income-tax-in-nevada/", file: "income-tax-in-nevada.html"}
+  - {url: "https://tax.nv.gov/wp-content/uploads/2024/12/Components-of-Sales-Tax.pdf", file: "Components-of-Sales-Tax.pdf"}
+  - {url: "https://tax.nv.gov/wp-content/uploads/2026/07/Q3-FY-2025-2026-RPTT-Quarterly-Report.pdf", file: "Q3-FY-2025-2026-RPTT-Quarterly-Report.pdf"}
+rates_entry:
+  name: Nevada
+  rates:
+    sales_use_tax_state:
+      value: 0.046
+      label: measured
+      source: fiscal_nv_tax_rates (Nevada Department of Taxation, Components of Sales and Use Tax Rates)
+      page: Components-of-Sales-Tax.pdf
+      must_contain:
+        - "Components of 6.85% Minimum Statewide Tax Rate: RATE NRS PROVISION DESCRIPTION DISTRIBUTION 2.00 372 2.60 374 0.50 377 1.75 377"
+        - "Sales Tax To the State General Fund. Local School Support Tax In-State Business Returns and Out-of-State Business Returns: Tax is distributed to the State Education Fund."
+        - "Basic City-County Relief Tax In-State Business Returns: Tax is distributed to the county where the sale was made."
+        - "Supplemental City-County Relief Tax Tax is distributed to all qualifying local governments according to statutory formula."
+      citation: NRS chapter 372 (state sales and use tax, 2 percent) and NRS chapter 374 (local school support tax, 2.6 percent), as listed by the Department of Taxation
+      note: The state's part of the 6.85 percent minimum statewide rate, 2 percent to the State General Fund and 2.6 percent to the State Education Fund; the 2.25 percent city and county relief taxes go to local governments and are not counted here. Applied to building materials as for the other states; Nevada guidance on how contractors are taxed on materials was not read. County option sales taxes are not added.
+    realty_transfer_tax_state:
+      value: 0.0028
+      label: measured
+      source: fiscal_nv_tax_rates (Nevada Department of Taxation, Real Property Transfer Tax page and Real Property Transfer Tax 3rd Quarter FY 2025 2026 Report)
+      page: Q3-FY-2025-2026-RPTT-Quarterly-Report.pdf
+      must_contain:
+        - "The base rate in all counties of $0.65 is segregated between county revenue19 (consolidated tax $0.55) and state revenue 20 (low-income housing $0.10)."
+        - "Finally, NRS 375.023 provides for the imposition of $1.30 per $500 of value or fraction thereof for the State General Fund."
+        - "All other counties Consolidated Tax 1/1/1968 $0.55 Low Income Housing 7/1/1991 $0.10 State General Fund 10/1/2003 $1.30 $1.95"
+      also:
+        real-property-transfer-tax.html: ["For all counties, the rate is $1.95 for every $500 of the property"]
+      citation: NRS 375.023 ($1.30 per $500 to the State General Fund) and NRS 375.020 and 375.070 ($0.10 per $500 of the basic tax to the Account for Low-Income Housing)
+      note: $1.40 of the $1.95 per $500 of value charged in every county is state revenue ($1.30 to the State General Fund and $0.10 to the low income housing account); counties keep 1 percent of the state part for collecting it, which is not taken off here.
+  levies_none:
+    personal_income_tax:
+      why: Nevada levies no income tax on wages; the Department of Taxation says the state does not impose an income tax on individuals.
+      source: fiscal_nv_tax_rates (Nevada Department of Taxation, Income Tax in Nevada page)
+      page: income-tax-in-nevada.html
+      must_contain:
+        - "Nevada residents do not pay state tax on income earned from salaries, wages, or similar compensation."
+        - "The State of Nevada does not impose a state income tax on individuals or participate in the administration of Federal Income Tax."
+      citation: Nevada Constitution, Article 10, Section 1 (no income tax on the wages or personal income of natural persons), as stated by the Department of Taxation
+  not_read:
+    local_sales_tax: The 2.25 percent city and county relief taxes in the statewide rate and each county's own option sales taxes are not read in this pass (the Department's county table is dated 2020), so local sales tax on materials is not counted.
+    realty_transfer_tax_local: The local part of the real property transfer tax ($0.55 per $500 in every county) is pooled with other taxes and shared among counties, cities and districts by formula, and the extra amounts in Clark, Washoe and Churchill Counties are not read by county, so local transfer tax on resales is not counted.

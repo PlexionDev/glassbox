@@ -203,8 +203,8 @@ def test_district_shapes_are_remade_before_the_bundles():
     outputs/app-districts, which no step wrote)."""
     i = G.STEPS.index(G.BUNDLES)
     shapes = [k for k, c in enumerate(G.STEPS) if "districts.app_shapes" in c]
-    states = {G.STEPS[k][G.STEPS[k].index("--state") + 1] for k in shapes}
-    assert shapes and max(shapes) < i and states == {"PA", "NH", "IN", "KS", "OK"}  # D-424: every state with district bundles
+    # D-463: one budgeted --all step covers every state with district bundles (D-424), within the size budget
+    assert shapes and max(shapes) < i and all("--all" in G.STEPS[k] and "--state" not in G.STEPS[k] for k in shapes)
 
 
 def test_a_law_corpus_without_the_bills_reach_rows_refuses_before_anything_moves(monkeypatch, tmp_path):

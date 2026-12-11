@@ -1,0 +1,9 @@
+{
+  "source_id": "fiscal_id_tax_rates",
+  "note": "terms_basis and release_label values starting '#' are keys of 'texts' in the index",
+  "releases": [
+    {"source_id":"fiscal_id_tax_rates","file":"form40_2025.pdf","url":"https://tax.idaho.gov/document-mngr/forms_EFO00089","downloaded_at":"2026-12-10T23:46:25.666426+00:00","download_date":"2026-12-10","date_basis":"recorded at acquisition","archived_at":"2026-12-10T23:46:25.666459+00:00","sha256":"3b6c5eebad4bdc1c0eef4df2dcc476cd756e019817bc7d13dc01b096b8895a9e","bytes":863846,"archive_path":"fiscal_id_tax_rates/2026-12-10/form40_2025.pdf","release_label":"#1f0bd53d25","publisher_last_modified":"Mon, 07 Dec 2026 22:14:04 GMT","terms_basis":"#036ed280ef"},
+    {"source_id":"fiscal_id_tax_rates","file":"income-tax-rate-schedule.html","url":"https://tax.idaho.gov/taxes/income-tax/individual-income/individual-income-tax-rate-schedule/","downloaded_at":"2026-12-10T23:46:20.018399+00:00","download_date":"2026-12-10","date_basis":"recorded at acquisition","archived_at":"2026-12-10T23:46:20.018501+00:00","sha256":"48dbc7be8dd9ff258d4bec231ac13eab604f2a7f2fb4babc068ee385a0544496","bytes":291585,"archive_path":"fiscal_id_tax_rates/2026-12-10/income-tax-rate-schedule.html","release_label":"#1f0bd53d25","publisher_last_modified":null,"terms_basis":"#036ed280ef"},
+    {"source_id":"fiscal_id_tax_rates","file":"sales-use-online-guide.html","url":"https://tax.idaho.gov/taxes/sales-use/online-guide/","downloaded_at":"2026-12-10T23:46:30.306523+00:00","download_date":"2026-12-10","date_basis":"recorded at acquisition","archived_at":"2026-12-10T23:46:30.306554+00:00","sha256":"0cd11e90ed13507c2d4217273406589fb8fb5a833b2c057619dc9e121ebb5469","bytes":289206,"archive_path":"fiscal_id_tax_rates/2026-12-10/sales-use-online-guide.html","release_label":"#1f0bd53d25","publisher_last_modified":null,"terms_basis":"#036ed280ef"}
+  ]
+}

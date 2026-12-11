@@ -1,0 +1,82 @@
+fips: "23"
+usps: me
+status: complete
+status_reason: Sales, income and transfer tax rates read from the Maine Revised Statutes; the Maine Revenue Services site refuses the guard (its robots file answers HTTP 403), so the yearly inflation adjusted income tax brackets are not read.
+evidence: validation/fiscal/me_rates_terms_evidence.json
+source:
+  id: fiscal_me_tax_rates
+  name: Maine Revised Statutes, Title 36 (sales and use tax, real estate transfer tax, individual income tax) for the fiscal calculation
+  publisher: State of Maine, Maine Legislature
+  fiscal_only: true
+  url: https://legislature.maine.gov/statutes/36/title36sec1811.html
+  files: "Official Maine Revised Statutes pages, as listed in pipeline/fiscal_rates.d/23.yaml pages"
+  license: Official statute text, a public record; statutory tax rates are facts of law (36 MRSA 1811, 4641-A, 4641-B, 5111, 5124-C, 5126-A), stated with citation
+  license_status: conditional-documented
+  conditions: >-
+    The Maine Legislature site has no terms, disclaimer, legal or policy link on its home page (read through the guard
+    2026-12-10) and sets no restriction on reading, automated access or reuse; the statute pages are official
+    legislative records; only the statutory rates are used, each cited to its section
+    (validation/fiscal/me_rates_terms_evidence.json). The Maine Revenue Services site (www.maine.gov) is not read,
+    because its robots file answers HTTP 403.
+  terms_url: https://legislature.maine.gov/
+  version: "Pages as read 2026-12-10"
+  access_date: 2026-12-10
+  access_method: http_download
+  cleaning: >-
+    Rates read from the pages and checked in code against the stated text (pipeline/fiscal_rates.d/23.yaml).
+  limitations: >-
+    The income tax brackets and personal exemption are the statute's base amounts, without the yearly inflation
+    adjustments Maine Revenue Services publishes (its site refuses the guard); local sales taxes do not exist in Maine
+    but this is not read; the county share of the transfer tax and contractor treatment of materials are not read.
+pages:
+  - {url: "https://legislature.maine.gov/statutes/36/title36sec1811.html", file: "mrs_36-1811.html"}
+  - {url: "https://legislature.maine.gov/statutes/36/title36sec4641-A.html", file: "mrs_36-4641-A.html"}
+  - {url: "https://legislature.maine.gov/statutes/36/title36sec4641-B.html", file: "mrs_36-4641-B.html"}
+  - {url: "https://legislature.maine.gov/statutes/36/title36sec5111.html", file: "mrs_36-5111.html"}
+  - {url: "https://legislature.maine.gov/statutes/36/title36sec5124-C.html", file: "mrs_36-5124-C.html"}
+  - {url: "https://legislature.maine.gov/statutes/36/title36sec5126-A.html", file: "mrs_36-5126-A.html"}
+rates_entry:
+  name: Maine
+  rates:
+    personal_income_tax:
+      value: null
+      label: estimated
+      why_estimated: The rates, the brackets as written in the statute for tax years from 2017, the 2026 standard deduction and the personal exemption are statutory; the household the rate is worked out for (the county median household income, married couples filing jointly and other households singly, no dependents, standard deduction) is an assumption, applied to construction wages. The statute raises the bracket amounts and the exemption each year with prices, and those raised amounts are published only by Maine Revenue Services, whose site refuses the guard, so the bracket and exemption amounts are the unraised ones and the rate leans high.
+      source: "fiscal_me_tax_rates (Maine Revised Statutes, Title 36, sections 5111, 5124-C and 5126-A)"
+      page: mrs_36-5111.html
+      must_contain:
+        - "For tax years beginning on or after January 1, 2017, for single individuals and married persons filing separate returns: If Maine taxable income is: The tax is: Less than $21,050 5.8% of the Maine taxable income At least $21,050 but less than $50,000 $1,221 plus 6.75% of the excess over $21,050 $50,000 or more $3,175 plus 7.15% of the excess over $50,000"
+        - "For tax years beginning on or after January 1, 2017, for individuals filing married joint returns or surviving spouses permitted to file a joint return: If Maine taxable income is: The tax is: Less than $42,100 5.8% of the Maine taxable income At least $42,100 but less than $100,000 $2,442 plus 6.75% of the excess over $42,100 $100,000 or more $6,350 plus 7.15% of the excess over $100,000"
+      also:
+        mrs_36-5124-C.html: ["For tax years beginning on or after January 1, 2026 and before January 1, 2027, the standard deduction of a resident individual is equal to the sum of the basic standard deduction and the additional standard deduction", "(1) For single individuals and married persons filing separate returns, $15,700;", "(3) For individuals filing married joint returns or surviving spouses, the amount allowed under subparagraph (1) multiplied by 2."]
+        mrs_36-5126-A.html: ["a resident individual is allowed a personal exemption deduction for the taxable year equal to $4,150", "A resident individual is allowed an additional personal exemption deduction for the taxable year equal to $4,150 if the individual is married filing a joint return."]
+      citation: 36 MRSA 5111, subsections 1-F and 3-F (rates and brackets), 5124-C, subsection 1-C (2026 standard deduction) and 5126-A (personal exemption); yearly price adjustments under 36 MRSA 5403 not read
+      brackets:
+        single: [[21050, 0.058], [50000, 0.0675], [null, 0.0715]]
+        joint: [[42100, 0.058], [100000, 0.0675], [null, 0.0715]]
+      standard_deduction: {single: 15700, joint: 31400}
+      exemption: {single: 4150, joint: 8300}
+      income_basis: ACS 2020-2024 5-year B19013 (median household income) and B11001 (married-couple share of households), county
+      screen_note: Uses the bracket and exemption amounts as written in the statute, without the yearly raise with prices, so the rate leans high; the 2026 standard deduction is used for every year.
+    sales_use_tax_state:
+      value: 0.055
+      label: measured
+      source: "fiscal_me_tax_rates (Maine Revised Statutes, Title 36, section 1811)"
+      page: mrs_36-1811.html
+      must_contain: "D. For sales occurring on or after October 1, 2019, the rate of tax is 5.5% on the value of all tangible personal property and taxable services"
+      citation: 36 MRSA 1811, subsection 1, paragraph D (use tax at the same rate, 36 MRSA 1861)
+      note: Applied to building materials as for the other states; Maine guidance on how contractors are taxed on materials was not read.
+    realty_transfer_tax_state:
+      value: 0.00396
+      label: estimated
+      source: "fiscal_me_tax_rates (Maine Revised Statutes, Title 36, sections 4641-A and 4641-B)"
+      page: mrs_36-4641-A.html
+      must_contain: ["The rate of the tax is $2.20 for each $500 or fractional part of $500 of the value of the property transferred.", "The tax is imposed 1/2 on the grantor and 1/2 on the grantee."]
+      also:
+        mrs_36-4641-B.html: ["pay over to the State Tax Assessor 90% of the tax collected pursuant to this section during the previous month. The remaining 10% must be retained for the county by the register of deeds", "for fiscal years 2025-26 and 2026-27, each register of deeds shall, on or before the 10th day of each month, pay over to the State Tax Assessor 90.8% of the tax collected"]
+      citation: 36 MRSA 4641-A, subsection 1 (rate, half on each party) and 4641-B, subsection 3 (90 percent to the state, 10 percent kept for the county)
+      note: The tax is $2.20 per $500 of value, 0.44 percent of the price, half from the seller and half from the buyer; the state's 90 percent share, about 0.396 percent of the price, is the figure used (the state keeps 90.8 percent in fiscal years 2025-26 and 2026-27). The extra rate on value above $1,000,000 is not counted.
+  levies_none: {}
+  not_read:
+    realty_transfer_tax_local: The county keeps 10 percent of Maine's real estate transfer tax (about 0.044 percent of the price); that county share is not counted, because the run has no county line for transfer tax.
+    local_sales_tax: Whether any local sales tax applies in Maine is not read from a page that says so, so no local sales tax on materials is counted.

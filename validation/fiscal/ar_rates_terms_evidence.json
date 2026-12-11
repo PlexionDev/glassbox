@@ -1,0 +1,26 @@
+{
+ "what": "RATES_AR reads (pipeline/terms_hunt.py); bodies in outputs/fiscal_terms/raw/<sha256>.bin",
+ "reads": {
+  "fiscal_ar_tax_rates": [
+   {
+    "url": "https://www.dfa.arkansas.gov/office/taxes/excise-tax-administration/sales-use-tax/sales-use-tax-rates/",
+    "accessed_utc": "2026-12-10T23:41:12Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://portal.arkansas.gov/acceptable-use/",
+    "accessed_utc": "2026-12-10T23:41:14Z",
+    "verdict": "read",
+    "bytes": 196386,
+    "sha256": "107c413a106114abc9152dcb285f554a200d1d7a8cbbd39c8ddabf7fafe82aca"
+   },
+   {
+    "url": "https://www.dfa.arkansas.gov/",
+    "accessed_utc": "2026-12-10T23:41:22Z",
+    "verdict": "read",
+    "bytes": 600081,
+    "sha256": "de4061d698b21576e99101923d0f1e37455da1f4b0b706f63ad698b00dccea42"
+   }
+  ]
+ }
+}

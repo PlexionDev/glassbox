@@ -12,7 +12,7 @@ What:   Refuses until the freeze tag exists (an annotated model-freeze-<n> tag o
              the hand-written documents, run IDs included (pipeline.doc_blocks; D-234), all checked by R14/R16
              (tools/brief_check.py), and the nested-reach test on the remade bill runs (it may not be skipped);
           4. the app bundles (app/scripts/build-bundles.ts --run), after removing the old app runs, with the district
-             shapes and tables they copy remade first (districts.app_shapes, PA and NH; D-270), then the hero prototype's
+             shapes and tables they copy remade first (districts.app_shapes --all, within its size budget; D-270, D-463), then the hero prototype's
              extract (app/scripts/build-hero-bundles.ts). Between steps 3's extracts and R14, the hero prototype's
              published baselines for every state (pipeline.hero_baselines --run --write; Paul, 2026-10-25).
         The published folders (docs/generated/runs, app/public/bundles) are moved aside first, so every published file
@@ -90,7 +90,9 @@ STEPS = (
     ["make", "lenses-publish"],  # D-237 (V6): docs/generated/runs/<abbr>_lenses.json, from the full runs remade above
     # D-270 (found by the dry run): the district bundles copy shapes.json and districts.json from outputs/app-districts,
     # which no step made, so a fresh freeze worktree could not remake them; remade here from data/processed/districts.
-    *([sys.executable, "-m", "districts.app_shapes", "--state", st] for st in ("PA", "NH", "IN", "KS", "OK")),
+    # D-463: every state at the smallest tolerance within the size budget (--all, Montana sealed), the same shapes
+    # tests/python/test_districts_states.py checks, so the district bundles copy shapes that pass it
+    [sys.executable, "-m", "districts.app_shapes", "--all"],
     BUNDLES,  # answers and districts for every state (the lens line is rewritten after the lens bundle, below)
     # D-452: the yearly blocks the workspace cites (validation/yearly/pa_<run>_yearly_outputs.json, D-318, D-320), copied
     # from the bundle runs just made, which carry yearly_outputs as their last field

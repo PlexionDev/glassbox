@@ -3592,5 +3592,15 @@
    "old_outputs": null,
    "recovery_file_sha256": "0556356c39305bb36b80baf74d2d83c04a2115cf8c735f297019e54836ebf59f"
   }
+ },
+ "run_id": "41e9b34c2f47",
+ "historical": true,
+ "reproduce": {
+  "model_version": "freeze-3 production arm, with the freeze-4 candidate behind flags (off by default)",
+  "model_code_sha256": "fb5c3317d79fec80",
+  "original_commit": "9c611fd60cf9c2ea3987cb687d6a5efd4a09dd8f",
+  "git_head": "de70c7b0372dbcf8e5e92f619f73771776dbf958",
+  "seed": 20261107,
+  "not_reproducible": "Historical record, not reproduced. E-188 was scored once by design (D-326, D-332): the scorer refuses to run while this file exists. The recorded commands read a sealed early-permit file, and running the chain again would rescore the spent confirmation set, so no part of it was rerun for this label (D-455). Every other value in this file is the original run's, unedited. This is not a model version 6 result."
  }
 }

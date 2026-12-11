@@ -41,7 +41,7 @@ for (const st of readdirSync(join(ROOT, "bills", "watch")).filter((f) => /^[a-z]
     const m = mapBill(text);
     rows[b.id] = {
       text_sha256: b.text.sha256, printers_number: b.text.printers_number ?? null, clause_count: m.clauseCount,
-      proposals: m.proposals.map(({ id, rule, base, lever, value, quote, note }) => ({ id, rule, base, lever, value, quote: screened(quote), note })),
+      proposals: m.proposals.map(({ id, rule, base, lever, value, quote, note, said }) => ({ id, rule, base, lever, value, quote: screened(quote), note, ...(said ? { said } : {}) })),
       not_modelled: m.notModelled.slice(0, KEEP).map((n) => ({ ...n, quote: screened(n.quote) })), not_modelled_total: m.notModelledTotal,
     };
   }

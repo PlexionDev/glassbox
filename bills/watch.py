@@ -838,7 +838,8 @@ def summary_line(abbr: str, bills: list[dict], first: bool) -> str:
     new_open = [b for b in open_ if not b["encoded"]]
     changed = [b for b in bills if b["change"] in ("new", "changed")]
     parts = [f"{len(bills)} housing bills in {NAMES[abbr]}'s current record under the written rule",
-             f"{len(open_)} with no final action recorded ({len(new_open)} not reviewed by Glassbox)"]
+             # D-4xx (docs lane, judging panel): plain words, no double negative
+             (f"{len(open_)} still pending, {len(new_open)} of them not yet read by Glassbox" if open_ else "none still pending")]
     if not first:
         parts.append(f"{len(changed)} new or changed since the last check")
     return "; ".join(parts) + "."
@@ -1807,6 +1808,10 @@ def app_file() -> dict:
                 "proposals": [p | {"quote": screen(p["quote"], rules)} for p in m["proposals"]],
                 "not_modelled": [n | {"quote": screen(n["quote"], rules)} for n in m["not_modelled"]]}
 
+    def outcome_of(e: dict) -> str | None:
+        d = json.loads((ROOT / e["definition"]).read_text()) if e.get("definition") else {}
+        return (d.get("status") or {}).get("outcome")
+
     def text_state(b: dict) -> str:
         t = b.get("text") or {}
         return "read" if t.get("verdict") == "read" else "refused" if t else "none"
@@ -1827,7 +1832,9 @@ def app_file() -> dict:
                           for b in w["bills"] if b["no_final_action"] and not b["encoded"]],
             "encoded": [{"bill": e["bill"], "last_action": screen(e.get("last_action"), rules), "last_action_date": e.get("last_action_date"),
                          "checked": e.get("checked") or w["check_date"], "new_printers_number": e.get("new_printers_number", False),
-                         "current_printers_number": e.get("current_printers_number"), "encoded_printers_number": e.get("encoded_printers_number")}
+                         "current_printers_number": e.get("current_printers_number"), "encoded_printers_number": e.get("encoded_printers_number"),
+                         # Paul's ruling of 2026-12-10: a bill that died is said so in the definition's exact words (status.outcome)
+                         "outcome": outcome_of(e)}
                         for e in w["encoded_checks"] if e.get("found")],
             "ended_count": sum(1 for b in w["bills"] if not b["no_final_action"] and not b["encoded"]),
         }

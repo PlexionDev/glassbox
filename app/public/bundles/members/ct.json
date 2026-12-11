@@ -3,1315 +3,1315 @@
  "state": "CT",
  "as_of": "2026-11-26",
  "source": "Open States people repository (CC0 1.0), github.com/openstates/people",
- "fields": "name, chamber, district; our district id where a district bundle exists; the member's page on an official site",
+ "fields": "name, chamber, district; our district id (TIGER code; null for a seat with no single district); the member's page on an official site",
  "members": [
   {
    "name": "Matt Ritter",
    "chamber": "house",
    "district": "1",
-   "district_id": null,
+   "district_id": "001",
    "official_page": "https://www.cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27001%27&dist_name=001%20-%Ritter,%Matt"
   },
   {
    "name": "Raghib Allie-Brennan",
    "chamber": "house",
    "district": "2",
-   "district_id": null,
+   "district_id": "002",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27002%27&dist_name=Allie-Brennan,%20Raghib"
   },
   {
    "name": "Minnie Gonzalez",
    "chamber": "house",
    "district": "3",
-   "district_id": null,
+   "district_id": "003",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27003%27&dist_name=Gonzalez,%20Minnie"
   },
   {
    "name": "Julio Concepción",
    "chamber": "house",
    "district": "4",
-   "district_id": null,
+   "district_id": "004",
    "official_page": "https://www.cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27004%27&dist_name=004%20-%Concepcion,%Julio"
   },
   {
    "name": "Maryam Khan",
    "chamber": "house",
    "district": "5",
-   "district_id": null,
+   "district_id": "005",
    "official_page": "https://www.cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27005%27&dist_name=005%20-%Khan,%Maryam"
   },
   {
    "name": "Jimmy Sánchez",
    "chamber": "house",
    "district": "6",
-   "district_id": null,
+   "district_id": "006",
    "official_page": "https://www.housedems.ct.gov/sanchezJ"
   },
   {
    "name": "Joshua Hall",
    "chamber": "house",
    "district": "7",
-   "district_id": null,
+   "district_id": "007",
    "official_page": "https://www.cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27007%27&dist_name=007%20-%Hall,%Joshua"
   },
   {
    "name": "Tim Ackert",
    "chamber": "house",
    "district": "8",
-   "district_id": null,
+   "district_id": "008",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27008%27&dist_name=Ackert,%20Tim"
   },
   {
    "name": "Jason Rojas",
    "chamber": "house",
    "district": "9",
-   "district_id": null,
+   "district_id": "009",
    "official_page": "https://www.cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27009%27&dist_name=009%20-%Rojas,%Jason"
   },
   {
    "name": "Henry Genga",
    "chamber": "house",
    "district": "10",
-   "district_id": null,
+   "district_id": "010",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27010%27&dist_name=Genga,%20Henry%20J."
   },
   {
    "name": "Patrick Biggins",
    "chamber": "house",
    "district": "11",
-   "district_id": null,
+   "district_id": "011",
    "official_page": "https://www.housedems.ct.gov/Biggins"
   },
   {
    "name": "Geoff Luxenberg",
    "chamber": "house",
    "district": "12",
-   "district_id": null,
+   "district_id": "012",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27012%27&dist_name=Luxenberg,%20Geoff"
   },
   {
    "name": "Jason Doucette",
    "chamber": "house",
    "district": "13",
-   "district_id": null,
+   "district_id": "013",
    "official_page": "https://housedems.ct.gov/doucette"
   },
   {
    "name": "Tom Delnicki",
    "chamber": "house",
    "district": "14",
-   "district_id": null,
+   "district_id": "014",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27014%27&dist_name=Delnicki,%20Tom"
   },
   {
    "name": "Bobby Gibson",
    "chamber": "house",
    "district": "15",
-   "district_id": null,
+   "district_id": "015",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27015%27&dist_name=Gibson,%20Bobby%20G."
   },
   {
    "name": "Melissa Osborne",
    "chamber": "house",
    "district": "16",
-   "district_id": null,
+   "district_id": "016",
    "official_page": "https://www.housedems.ct.gov/Osborne"
   },
   {
    "name": "Eleni DeGraw",
    "chamber": "house",
    "district": "17",
-   "district_id": null,
+   "district_id": "017",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27017%27&dist_name=Kavros%20DeGraw,%20Eleni"
   },
   {
    "name": "Jill Gilchrest",
    "chamber": "house",
    "district": "18",
-   "district_id": null,
+   "district_id": "018",
    "official_page": "https://www.cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27018%27&dist_name=018%20-%Gilchrest,%Jillian"
   },
   {
    "name": "Tammy Exum",
    "chamber": "house",
    "district": "19",
-   "district_id": null,
+   "district_id": "019",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27019%27&dist_name=Exum,%20Tammy%20R."
   },
   {
    "name": "Kate Farrar",
    "chamber": "house",
    "district": "20",
-   "district_id": null,
+   "district_id": "020",
    "official_page": "https://www.cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27020%27&dist_name=020%20-%Farrar,%Kate"
   },
   {
    "name": "Mike Demicco",
    "chamber": "house",
    "district": "21",
-   "district_id": null,
+   "district_id": "021",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27021%27&dist_name=Demicco,%20Mike"
   },
   {
    "name": "Rebecca Martinez",
    "chamber": "house",
    "district": "22",
-   "district_id": null,
+   "district_id": "022",
    "official_page": "https://www.housedems.ct.gov/martinez"
   },
   {
    "name": "Devin Carney",
    "chamber": "house",
    "district": "23",
-   "district_id": null,
+   "district_id": "023",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27023%27&dist_name=Carney,%20Devin%20R."
   },
   {
    "name": "Manny Sanchez",
    "chamber": "house",
    "district": "24",
-   "district_id": null,
+   "district_id": "024",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27024%27&dist_name=Sanchez,%20Emmanuel"
   },
   {
    "name": "Iris Sánchez",
    "chamber": "house",
    "district": "25",
-   "district_id": null,
+   "district_id": "025",
    "official_page": "https://housedems.ct.gov/SanchezI"
   },
   {
    "name": "Dave DeFronzo",
    "chamber": "house",
    "district": "26",
-   "district_id": null,
+   "district_id": "026",
    "official_page": "https://www.housedems.ct.gov/DeFronzo"
   },
   {
    "name": "Gary Turco",
    "chamber": "house",
    "district": "27",
-   "district_id": null,
+   "district_id": "027",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27027%27&dist_name=Turco,%20Gary%20A."
   },
   {
    "name": "Amy Morrin Bello",
    "chamber": "house",
    "district": "28",
-   "district_id": null,
+   "district_id": "028",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27028%27&dist_name=Morrin%20Bello,%20Amy"
   },
   {
    "name": "Kerry Wood",
    "chamber": "house",
    "district": "29",
-   "district_id": null,
+   "district_id": "029",
    "official_page": "https://www.cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27029%27&dist_name=029%20-%Wood,%Kerry"
   },
   {
    "name": "Donna Veach",
    "chamber": "house",
    "district": "30",
-   "district_id": null,
+   "district_id": "030",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27030%27&dist_name=Veach,%20Donna"
   },
   {
    "name": "Jill Barry",
    "chamber": "house",
    "district": "31",
-   "district_id": null,
+   "district_id": "031",
    "official_page": "https://www.cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27031%27&dist_name=031%20-%Barry,%Jill"
   },
   {
    "name": "Christie Carpino",
    "chamber": "house",
    "district": "32",
-   "district_id": null,
+   "district_id": "032",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27032%27&dist_name=Carpino,%20Christie%20M."
   },
   {
    "name": "Brandon Chafee",
    "chamber": "house",
    "district": "33",
-   "district_id": null,
+   "district_id": "033",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27033%27&dist_name=Chafee,%20Brandon"
   },
   {
    "name": "Irene Haines",
    "chamber": "house",
    "district": "34",
-   "district_id": null,
+   "district_id": "034",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27034%27&dist_name=Haines,%20Irene%20M."
   },
   {
    "name": "Chris Aniskovich",
    "chamber": "house",
    "district": "35",
-   "district_id": null,
+   "district_id": "035",
    "official_page": null
   },
   {
    "name": "Renee Muir",
    "chamber": "house",
    "district": "36",
-   "district_id": null,
+   "district_id": "036",
    "official_page": "https://www.housedems.ct.gov/LaMarkMuir"
   },
   {
    "name": "Nick Menapace",
    "chamber": "house",
    "district": "37",
-   "district_id": null,
+   "district_id": "037",
    "official_page": "https://www.housedems.ct.gov/Menapace"
   },
   {
    "name": "Nick Gauthier",
    "chamber": "house",
    "district": "38",
-   "district_id": null,
+   "district_id": "038",
    "official_page": "https://www.housedems.ct.gov/Gauthier"
   },
   {
    "name": "Anthony Nolan",
    "chamber": "house",
    "district": "39",
-   "district_id": null,
+   "district_id": "039",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27039%27&dist_name=Nolan,%20Anthony%20L."
   },
   {
    "name": "Dan Gaiewski",
    "chamber": "house",
    "district": "40",
-   "district_id": null,
+   "district_id": "040",
    "official_page": "https://www.housedems.ct.gov/gaiewski"
   },
   {
    "name": "Aundré Bumgardner",
    "chamber": "house",
    "district": "41",
-   "district_id": null,
+   "district_id": "041",
    "official_page": "https://www.housedems.ct.gov/Bumgardner"
   },
   {
    "name": "Savet Constantine",
    "chamber": "house",
    "district": "42",
-   "district_id": null,
+   "district_id": "042",
    "official_page": "https://www.housedems.ct.gov/Constantine"
   },
   {
    "name": "Greg Howard",
    "chamber": "house",
    "district": "43",
-   "district_id": null,
+   "district_id": "043",
    "official_page": "https://www.cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27043%27&dist_name=Howard,%20Greg%20S."
   },
   {
    "name": "Anne Dauphinais",
    "chamber": "house",
    "district": "44",
-   "district_id": null,
+   "district_id": "044",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27044%27&dist_name=Dauphinais,%20Anne"
   },
   {
    "name": "Brian Lanoue",
    "chamber": "house",
    "district": "45",
-   "district_id": null,
+   "district_id": "045",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27045%27&dist_name=Lanoue,%20Brian"
   },
   {
    "name": "Derell Wilson",
    "chamber": "house",
    "district": "46",
-   "district_id": null,
+   "district_id": "046",
    "official_page": "https://www.housedems.ct.gov/Wilson"
   },
   {
    "name": "Doug Dubitsky",
    "chamber": "house",
    "district": "47",
-   "district_id": null,
+   "district_id": "047",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27047%27&dist_name=Dubitsky,%20Doug"
   },
   {
    "name": "Mark DeCaprio",
    "chamber": "house",
    "district": "48",
-   "district_id": null,
+   "district_id": "048",
    "official_page": null
   },
   {
    "name": "Susan Johnson",
    "chamber": "house",
    "district": "49",
-   "district_id": null,
+   "district_id": "049",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27049%27&dist_name=Johnson,%20Susan%20M."
   },
   {
    "name": "Pat Boyd",
    "chamber": "house",
    "district": "50",
-   "district_id": null,
+   "district_id": "050",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27050%27&dist_name=Boyd,%20Patrick%20S."
   },
   {
    "name": "Chris Stewart",
    "chamber": "house",
    "district": "51",
-   "district_id": null,
+   "district_id": "051",
    "official_page": null
   },
   {
    "name": "Kurt Vail",
    "chamber": "house",
    "district": "52",
-   "district_id": null,
+   "district_id": "052",
    "official_page": "https://www.cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27052%27&dist_name=Kurt,%20Vail"
   },
   {
    "name": "Tammy Nuccio",
    "chamber": "house",
    "district": "53",
-   "district_id": null,
+   "district_id": "053",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27053%27&dist_name=Nuccio,%20Tammy"
   },
   {
    "name": "Gregg Haddad",
    "chamber": "house",
    "district": "54",
-   "district_id": null,
+   "district_id": "054",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27054%27&dist_name=Haddad,%20Gregory"
   },
   {
    "name": "Steve Weir",
    "chamber": "house",
    "district": "55",
-   "district_id": null,
+   "district_id": "055",
    "official_page": null
   },
   {
    "name": "Kevin Brown",
    "chamber": "house",
    "district": "56",
-   "district_id": null,
+   "district_id": "056",
    "official_page": "https://www.housedems.ct.gov/BrownK"
   },
   {
    "name": "Jaime Foster",
    "chamber": "house",
    "district": "57",
-   "district_id": null,
+   "district_id": "057",
    "official_page": "https://www.cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27057%27&dist_name=057%20-%Foster,%Jaime"
   },
   {
    "name": "John Santanella",
    "chamber": "house",
    "district": "58",
-   "district_id": null,
+   "district_id": "058",
    "official_page": "https://www.housedems.ct.gov/Santanella"
   },
   {
    "name": "Carol Hall",
    "chamber": "house",
    "district": "59",
-   "district_id": null,
+   "district_id": "059",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27059%27&dist_name=Hall,%20Carol"
   },
   {
    "name": "Jane Garibay",
    "chamber": "house",
    "district": "60",
-   "district_id": null,
+   "district_id": "060",
    "official_page": "https://www.cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27060%27&dist_name=060%20-%Garibay,%Jane"
   },
   {
    "name": "Tami Zawistowski",
    "chamber": "house",
    "district": "61",
-   "district_id": null,
+   "district_id": "061",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27061%27&dist_name=Zawistowski,%20Tami"
   },
   {
    "name": "Mark Anderson",
    "chamber": "house",
    "district": "62",
-   "district_id": null,
+   "district_id": "062",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27062%27&dist_name=Anderson,%20Mark%20W"
   },
   {
    "name": "Jay Case",
    "chamber": "house",
    "district": "63",
-   "district_id": null,
+   "district_id": "063",
    "official_page": "https://www.cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27063%27&dist_name=Jay,%20Case"
   },
   {
    "name": "Maria Horn",
    "chamber": "house",
    "district": "64",
-   "district_id": null,
+   "district_id": "064",
    "official_page": "https://www.cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27064%27&dist_name=064%20-%Horn,%Maria"
   },
   {
    "name": "Joe Canino",
    "chamber": "house",
    "district": "65",
-   "district_id": null,
+   "district_id": "065",
    "official_page": null
   },
   {
    "name": "Karen Reddington-Hughes",
    "chamber": "house",
    "district": "66",
-   "district_id": null,
+   "district_id": "066",
    "official_page": null
   },
   {
    "name": "Billy Buckbee",
    "chamber": "house",
    "district": "67",
-   "district_id": null,
+   "district_id": "067",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27067%27&dist_name=Buckbee,%20Bill"
   },
   {
    "name": "Joe Polletta",
    "chamber": "house",
    "district": "68",
-   "district_id": null,
+   "district_id": "068",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27068%27&dist_name=Polletta,%20Joe"
   },
   {
    "name": "Jason Buchsbaum",
    "chamber": "house",
    "district": "69",
-   "district_id": null,
+   "district_id": "069",
    "official_page": null
   },
   {
    "name": "Seth Bronko",
    "chamber": "house",
    "district": "70",
-   "district_id": null,
+   "district_id": "070",
    "official_page": null
   },
   {
    "name": "Bill Pizzuto",
    "chamber": "house",
    "district": "71",
-   "district_id": null,
+   "district_id": "071",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27071%27&dist_name=Pizzuto,%20William"
   },
   {
    "name": "Larry Butler",
    "chamber": "house",
    "district": "72",
-   "district_id": null,
+   "district_id": "072",
    "official_page": "https://www.cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27072%27&dist_name=072%20-%Butler,%Larry%20B."
   },
   {
    "name": "Ron Napoli",
    "chamber": "house",
    "district": "73",
-   "district_id": null,
+   "district_id": "073",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27073%27&dist_name=Napoli,%20Ronald%20A."
   },
   {
    "name": "Michael DiGiovancarlo",
    "chamber": "house",
    "district": "74",
-   "district_id": null,
+   "district_id": "074",
    "official_page": "https://www.cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27074%27&dist_name=074%20-%DiGiovancarlo,%Michael"
   },
   {
    "name": "Geraldo Reyes",
    "chamber": "house",
    "district": "75",
-   "district_id": null,
+   "district_id": "075",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27075%27&dist_name=Reyes,%20Geraldo%20C."
   },
   {
    "name": "John Piscopo",
    "chamber": "house",
    "district": "76",
-   "district_id": null,
+   "district_id": "076",
    "official_page": "https://www.cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27076%27&dist_name=Piscopo,%20John"
   },
   {
    "name": "Cara Pavalock-D'Amato",
    "chamber": "house",
    "district": "77",
-   "district_id": null,
+   "district_id": "077",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27077%27&dist_name=Pavalock-D%27Amato,%20Cara%20Christine"
   },
   {
    "name": "Joe Hoxha",
    "chamber": "house",
    "district": "78",
-   "district_id": null,
+   "district_id": "078",
    "official_page": null
   },
   {
    "name": "Mary Fortier",
    "chamber": "house",
    "district": "79",
-   "district_id": null,
+   "district_id": "079",
    "official_page": "https://www.housedems.ct.gov/Fortier"
   },
   {
    "name": "Gale Mastrofrancesco",
    "chamber": "house",
    "district": "80",
-   "district_id": null,
+   "district_id": "080",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27080%27&dist_name=Mastrofrancesco,%20Gale%20L."
   },
   {
    "name": "Chris Poulos",
    "chamber": "house",
    "district": "81",
-   "district_id": null,
+   "district_id": "081",
    "official_page": "https://www.housedems.ct.gov/poulos"
   },
   {
    "name": "Michael Quinn",
    "chamber": "house",
    "district": "82",
-   "district_id": null,
+   "district_id": "082",
    "official_page": "https://www.cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27082%27&dist_name=082%20-%Quinn,%Michael%20D."
   },
   {
    "name": "Jack Fazzino",
    "chamber": "house",
    "district": "83",
-   "district_id": null,
+   "district_id": "083",
    "official_page": "https://www.housedems.ct.gov/Fazzino"
   },
   {
    "name": "Hilda Santiago",
    "chamber": "house",
    "district": "84",
-   "district_id": null,
+   "district_id": "084",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27084%27&dist_name=Santiago,%20Hilda%20E."
   },
   {
    "name": "Mary Mushinsky",
    "chamber": "house",
    "district": "85",
-   "district_id": null,
+   "district_id": "085",
    "official_page": "https://www.cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27085%27&dist_name=085%20-%Mushinsky,%Mary%20M."
   },
   {
    "name": "Vin Candelora",
    "chamber": "house",
    "district": "86",
-   "district_id": null,
+   "district_id": "086",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27086%27&dist_name=Candelora,%20Vincent%20J."
   },
   {
    "name": "Dave Yaccarino",
    "chamber": "house",
    "district": "87",
-   "district_id": null,
+   "district_id": "087",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27087%27&dist_name=Yaccarino,%20Dave%20W."
   },
   {
    "name": "Josh Elliott",
    "chamber": "house",
    "district": "88",
-   "district_id": null,
+   "district_id": "088",
    "official_page": "https://www.cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27088%27&dist_name=088%20-%Elliott,%Josh"
   },
   {
    "name": "Lezlye Zupkus",
    "chamber": "house",
    "district": "89",
-   "district_id": null,
+   "district_id": "089",
    "official_page": "https://www.cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27089%27&dist_name=089-Lezlye%20Zupkus"
   },
   {
    "name": "Craig Fishbein",
    "chamber": "house",
    "district": "90",
-   "district_id": null,
+   "district_id": "090",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27090%27&dist_name=Fishbein,%20Craig%20C."
   },
   {
    "name": "Laurie Sweet",
    "chamber": "house",
    "district": "91",
-   "district_id": null,
+   "district_id": "091",
    "official_page": "https://www.housedems.ct.gov/Sweet"
   },
   {
    "name": "Pat Dillon",
    "chamber": "house",
    "district": "92",
-   "district_id": null,
+   "district_id": "092",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27092%27&dist_name=Dillon,%20Patricia%20A."
   },
   {
    "name": "Toni Walker",
    "chamber": "house",
    "district": "93",
-   "district_id": null,
+   "district_id": "093",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27093%27&dist_name=Walker,%20Toni%20E."
   },
   {
    "name": "Steven Winter",
    "chamber": "house",
    "district": "94",
-   "district_id": null,
+   "district_id": "094",
    "official_page": "https://www.housedems.ct.gov/Winter"
   },
   {
    "name": "Juan Candelaria",
    "chamber": "house",
    "district": "95",
-   "district_id": null,
+   "district_id": "095",
    "official_page": "https://www.cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27095%27&dist_name=095%20-%Candelaria,%Juan%20R."
   },
   {
    "name": "Roland Lemar",
    "chamber": "house",
    "district": "96",
-   "district_id": null,
+   "district_id": "096",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27096%27&dist_name=Lemar,%20Roland%20J."
   },
   {
    "name": "Al Paolillo",
    "chamber": "house",
    "district": "97",
-   "district_id": null,
+   "district_id": "097",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27097%27&dist_name=Paolillo,%20Alphonse"
   },
   {
    "name": "Moira Rader",
    "chamber": "house",
    "district": "98",
-   "district_id": null,
+   "district_id": "098",
    "official_page": "https://www.housedems.ct.gov/Rader"
   },
   {
    "name": "Joe Zullo",
    "chamber": "house",
    "district": "99",
-   "district_id": null,
+   "district_id": "099",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27099%27&dist_name=Zullo,%20Joseph%20H."
   },
   {
    "name": "Kai Belton",
    "chamber": "house",
    "district": "100",
-   "district_id": null,
+   "district_id": "100",
    "official_page": "https://housedems.ct.gov/belton"
   },
   {
    "name": "John-Michael Parker",
    "chamber": "house",
    "district": "101",
-   "district_id": null,
+   "district_id": "101",
    "official_page": "https://www.cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27101%27&dist_name=101%20-%Parker,%John-Michael"
   },
   {
    "name": "Robin Comey",
    "chamber": "house",
    "district": "102",
-   "district_id": null,
+   "district_id": "102",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27102%27&dist_name=Comey,%20Robin%20E."
   },
   {
    "name": "Liz Linehan",
    "chamber": "house",
    "district": "103",
-   "district_id": null,
+   "district_id": "103",
    "official_page": "https://www.cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27103%27&dist_name=103%20-%Linehan,%Liz"
   },
   {
    "name": "Kara Rochelle",
    "chamber": "house",
    "district": "104",
-   "district_id": null,
+   "district_id": "104",
    "official_page": "https://www.cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27104%27&dist_name=104%20-%Rochelle,%Kara"
   },
   {
    "name": "Nicole Klarides-Ditria",
    "chamber": "house",
    "district": "105",
-   "district_id": null,
+   "district_id": "105",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27105%27&dist_name=Klarides-Ditria,%20Nicole"
   },
   {
    "name": "Mitch Bolinsky",
    "chamber": "house",
    "district": "106",
-   "district_id": null,
+   "district_id": "106",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27106%27&dist_name=Bolinsky,%20Mitch"
   },
   {
    "name": "Marty Foncello",
    "chamber": "house",
    "district": "107",
-   "district_id": null,
+   "district_id": "107",
    "official_page": null
   },
   {
    "name": "Pat Callahan",
    "chamber": "house",
    "district": "108",
-   "district_id": null,
+   "district_id": "108",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27108%27&dist_name=Callahan,%20Patrick%20E."
   },
   {
    "name": "Farley Santos",
    "chamber": "house",
    "district": "109",
-   "district_id": null,
+   "district_id": "109",
    "official_page": "https://www.housedems.ct.gov/Santos"
   },
   {
    "name": "Bob Godfrey",
    "chamber": "house",
    "district": "110",
-   "district_id": null,
+   "district_id": "110",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27110%27&dist_name=Godfrey,%20Bob"
   },
   {
    "name": "Aimee Berger-Girvalo",
    "chamber": "house",
    "district": "111",
-   "district_id": null,
+   "district_id": "111",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27111%27&dist_name=Berger-Girvalo,%20Aimee"
   },
   {
    "name": "Tony Scott",
    "chamber": "house",
    "district": "112",
-   "district_id": null,
+   "district_id": "112",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27112%27&dist_name=Scott,%20Tony%20J"
   },
   {
    "name": "Amy Romano",
    "chamber": "house",
    "district": "113",
-   "district_id": null,
+   "district_id": "113",
    "official_page": null
   },
   {
    "name": "Mary Welander",
    "chamber": "house",
    "district": "114",
-   "district_id": null,
+   "district_id": "114",
    "official_page": "https://www.cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27114%27&dist_name=114%20-%Welander,%Mary"
   },
   {
    "name": "Bill Heffernan",
    "chamber": "house",
    "district": "115",
-   "district_id": null,
+   "district_id": "115",
    "official_page": "https://www.housedems.ct.gov/heffernan"
   },
   {
    "name": "Treneé McGee",
    "chamber": "house",
    "district": "116",
-   "district_id": null,
+   "district_id": "116",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27116%27&dist_name=McGee,%20Trenee"
   },
   {
    "name": "M.J. Shannon",
    "chamber": "house",
    "district": "117",
-   "district_id": null,
+   "district_id": "117",
    "official_page": "https://www.housedems.ct.gov/Shannon"
   },
   {
    "name": "Frank Smith",
    "chamber": "house",
    "district": "118",
-   "district_id": null,
+   "district_id": "118",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27118%27&dist_name=Smith,%20Frank"
   },
   {
    "name": "Kathy Kennedy",
    "chamber": "house",
    "district": "119",
-   "district_id": null,
+   "district_id": "119",
    "official_page": "https://www.cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27119%27"
   },
   {
    "name": "Kaitlyn Shake",
    "chamber": "house",
    "district": "120",
-   "district_id": null,
+   "district_id": "120",
    "official_page": "https://www.housedems.ct.gov/Shake"
   },
   {
    "name": "Joe Gresko",
    "chamber": "house",
    "district": "121",
-   "district_id": null,
+   "district_id": "121",
    "official_page": "https://www.cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27121%27&dist_name=121%20-%Gresko,%Joseph%20P."
   },
   {
    "name": "Ben McGorty",
    "chamber": "house",
    "district": "122",
-   "district_id": null,
+   "district_id": "122",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27122%27&dist_name=McGorty,%20Ben"
   },
   {
    "name": "Dave Rutigliano",
    "chamber": "house",
    "district": "123",
-   "district_id": null,
+   "district_id": "123",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27123%27&dist_name=Rutigliano,%20David"
   },
   {
    "name": "Andre Baker",
    "chamber": "house",
    "district": "124",
-   "district_id": null,
+   "district_id": "124",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27124%27&dist_name=Baker,%20Andre%20F."
   },
   {
    "name": "Tom O'Dea",
    "chamber": "house",
    "district": "125",
-   "district_id": null,
+   "district_id": "125",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27125%27&dist_name=O%27Dea,%20Tom"
   },
   {
    "name": "Fred Gee",
    "chamber": "house",
    "district": "126",
-   "district_id": null,
+   "district_id": "126",
    "official_page": "https://www.housedems.ct.gov/gee"
   },
   {
    "name": "Marcus Brown",
    "chamber": "house",
    "district": "127",
-   "district_id": null,
+   "district_id": "127",
    "official_page": "https://www.housedems.ct.gov/BrownM"
   },
   {
    "name": "Christopher Rosario",
    "chamber": "house",
    "district": "128",
-   "district_id": null,
+   "district_id": "128",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27128%27&dist_name=Rosario,%20Christopher"
   },
   {
    "name": "Steve Stafstrom",
    "chamber": "house",
    "district": "129",
-   "district_id": null,
+   "district_id": "129",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27129%27&dist_name=Stafstrom,%20Steven%20J."
   },
   {
    "name": "Tone Felipe",
    "chamber": "house",
    "district": "130",
-   "district_id": null,
+   "district_id": "130",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27130%27&dist_name=Felipe,%20Antonio"
   },
   {
    "name": "Arnie Jensen",
    "chamber": "house",
    "district": "131",
-   "district_id": null,
+   "district_id": "131",
    "official_page": null
   },
   {
    "name": "Jenn Leeper",
    "chamber": "house",
    "district": "132",
-   "district_id": null,
+   "district_id": "132",
    "official_page": "https://www.cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27132%27&dist_name=132%20-%Leeper,%Jennifer"
   },
   {
    "name": "Cristin McCarthy Vahey",
    "chamber": "house",
    "district": "133",
-   "district_id": null,
+   "district_id": "133",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27133%27&dist_name=McCarthy%20Vahey,%20Cristin"
   },
   {
    "name": "Sarah Keitt",
    "chamber": "house",
    "district": "134",
-   "district_id": null,
+   "district_id": "134",
    "official_page": "https://www.housedems.ct.gov/keitt"
   },
   {
    "name": "Anne Hughes",
    "chamber": "house",
    "district": "135",
-   "district_id": null,
+   "district_id": "135",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27135%27&dist_name=Hughes,%20Anne%20M."
   },
   {
    "name": "Jonathan Steinberg",
    "chamber": "house",
    "district": "136",
-   "district_id": null,
+   "district_id": "136",
    "official_page": "https://www.cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27136%27&dist_name=136%20-%Steinberg,%Jonathan"
   },
   {
    "name": "Kadeem Roberts",
    "chamber": "house",
    "district": "137",
-   "district_id": null,
+   "district_id": "137",
    "official_page": "https://www.housedems.ct.gov/Roberts"
   },
   {
    "name": "Ken Gucker",
    "chamber": "house",
    "district": "138",
-   "district_id": null,
+   "district_id": "138",
    "official_page": "https://www.housedems.ct.gov/gucker"
   },
   {
    "name": "Larry Pemberton",
    "chamber": "house",
    "district": "139",
-   "district_id": null,
+   "district_id": "139",
    "official_page": "https://www.housedems.ct.gov/pemberton"
   },
   {
    "name": "Travis Simms",
    "chamber": "house",
    "district": "140",
-   "district_id": null,
+   "district_id": "140",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27140%27&dist_name=Simms,%20Travis"
   },
   {
    "name": "Tracy Marra",
    "chamber": "house",
    "district": "141",
-   "district_id": null,
+   "district_id": "141",
    "official_page": null
   },
   {
    "name": "Lucy Dathan",
    "chamber": "house",
    "district": "142",
-   "district_id": null,
+   "district_id": "142",
    "official_page": "https://www.cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27142%27&dist_name=142%20-%Dathan,%Lucy"
   },
   {
    "name": "Dominique Johnson",
    "chamber": "house",
    "district": "143",
-   "district_id": null,
+   "district_id": "143",
    "official_page": "https://www.housedems.ct.gov/JohnsonD"
   },
   {
    "name": "Hubert Delany",
    "chamber": "house",
    "district": "144",
-   "district_id": null,
+   "district_id": "144",
    "official_page": "https://www.cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27144%27&dist_name=144%20-%Delany,%Hubert"
   },
   {
    "name": "Corey Paris",
    "chamber": "house",
    "district": "145",
-   "district_id": null,
+   "district_id": "145",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27145%27&dist_name=Paris,%20Corey%20P."
   },
   {
    "name": "Eilish Collins Main",
    "chamber": "house",
    "district": "146",
-   "district_id": null,
+   "district_id": "146",
    "official_page": "https://www.housedems.ct.gov/CollinsMain"
   },
   {
    "name": "Matt Blumenthal",
    "chamber": "house",
    "district": "147",
-   "district_id": null,
+   "district_id": "147",
    "official_page": "https://www.cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27147%27&dist_name=147%20-%Blumenthal,%Matt"
   },
   {
    "name": "Jonathan Jacobson",
    "chamber": "house",
    "district": "148",
-   "district_id": null,
+   "district_id": "148",
    "official_page": "https://www.housedems.ct.gov/Jacobson"
   },
   {
    "name": "Tina Courpas",
    "chamber": "house",
    "district": "149",
-   "district_id": null,
+   "district_id": "149",
    "official_page": null
   },
   {
    "name": "Steve Meskers",
    "chamber": "house",
    "district": "150",
-   "district_id": null,
+   "district_id": "150",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27150%27&dist_name=Meskers,%20Stephen%20R"
   },
   {
    "name": "Héctor Arzeno",
    "chamber": "house",
    "district": "151",
-   "district_id": null,
+   "district_id": "151",
    "official_page": "https://www.housedems.ct.gov/arzeno"
   },
   {
    "name": "John Fonfara",
    "chamber": "senate",
    "district": "1",
-   "district_id": null,
+   "district_id": "001",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27S01%27&dist_name=Fonfara,%20John%20W."
   },
   {
    "name": "Doug McCrory",
    "chamber": "senate",
    "district": "2",
-   "district_id": null,
+   "district_id": "002",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27S02%27&dist_name=McCrory,%20Douglas"
   },
   {
    "name": "Saud Anwar",
    "chamber": "senate",
    "district": "3",
-   "district_id": null,
+   "district_id": "003",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27S03%27&dist_name=Anwar,%20Saud"
   },
   {
    "name": "M.D. Rahman",
    "chamber": "senate",
    "district": "4",
-   "district_id": null,
+   "district_id": "004",
    "official_page": "https://www.senatedems.ct.gov/Rahman"
   },
   {
    "name": "Derek Slap",
    "chamber": "senate",
    "district": "5",
-   "district_id": null,
+   "district_id": "005",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27S05%27&dist_name=Slap,%20Derek"
   },
   {
    "name": "Rick Lopes",
    "chamber": "senate",
    "district": "6",
-   "district_id": null,
+   "district_id": "006",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27S06%27&dist_name=Lopes,%20Rick"
   },
   {
    "name": "John Kissel",
    "chamber": "senate",
    "district": "7",
-   "district_id": null,
+   "district_id": "007",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27S07%27&dist_name=Kissel,%20John%20A."
   },
   {
    "name": "Paul Honig",
    "chamber": "senate",
    "district": "8",
-   "district_id": null,
+   "district_id": "008",
    "official_page": "https://www.senatedems.ct.gov/senator/paul-honig"
   },
   {
    "name": "Matt Lesser",
    "chamber": "senate",
    "district": "9",
-   "district_id": null,
+   "district_id": "009",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27S09%27&dist_name=Lesser,%20Matthew%20L."
   },
   {
    "name": "Gary Winfield",
    "chamber": "senate",
    "district": "10",
-   "district_id": null,
+   "district_id": "010",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27S10%27&dist_name=Winfield,%20Gary%20A."
   },
   {
    "name": "Martin Looney",
    "chamber": "senate",
    "district": "11",
-   "district_id": null,
+   "district_id": "011",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27S11%27&dist_name=Looney,%20Martin%20M."
   },
   {
    "name": "Christine Cohen",
    "chamber": "senate",
    "district": "12",
-   "district_id": null,
+   "district_id": "012",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27S12%27&dist_name=Cohen,%20Christine"
   },
   {
    "name": "Jan Hochadel",
    "chamber": "senate",
    "district": "13",
-   "district_id": null,
+   "district_id": "013",
    "official_page": "https://www.senatedems.ct.gov/hochadel"
   },
   {
    "name": "James Maroney",
    "chamber": "senate",
    "district": "14",
-   "district_id": null,
+   "district_id": "014",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27S14%27&dist_name=Maroney,%20James%20J."
   },
   {
    "name": "Joan Hartley",
    "chamber": "senate",
    "district": "15",
-   "district_id": null,
+   "district_id": "015",
    "official_page": "https://www.senatedems.ct.gov/Hartley"
   },
   {
    "name": "Rob Sampson",
    "chamber": "senate",
    "district": "16",
-   "district_id": null,
+   "district_id": "016",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27S16%27&dist_name=Sampson,%20Rob"
   },
   {
    "name": "Jorge Cabrera",
    "chamber": "senate",
    "district": "17",
-   "district_id": null,
+   "district_id": "017",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27S17%27&dist_name=Cabrera,%20Jorge"
   },
   {
    "name": "Heather Somers",
    "chamber": "senate",
    "district": "18",
-   "district_id": null,
+   "district_id": "018",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27S18%27&dist_name=Somers,%20Heather%20S."
   },
   {
    "name": "Cathy Osten",
    "chamber": "senate",
    "district": "19",
-   "district_id": null,
+   "district_id": "019",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27S19%27&dist_name=Osten,%20Catherine%20A."
   },
   {
    "name": "Martha Marx",
    "chamber": "senate",
    "district": "20",
-   "district_id": null,
+   "district_id": "020",
    "official_page": "https://www.senatedems.ct.gov/marx"
   },
   {
    "name": "Jason Perillo",
    "chamber": "senate",
    "district": "21",
-   "district_id": null,
+   "district_id": "021",
    "official_page": "https://www.cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27113%27&dist_name=Jason,%20Perillo"
   },
   {
    "name": "Sujata Gadkar-Wilcox",
    "chamber": "senate",
    "district": "22",
-   "district_id": null,
+   "district_id": "022",
    "official_page": "https://www.senatedems.ct.gov/senator/sujata-gadkar-wilcox"
   },
   {
    "name": "Herron Gaston",
    "chamber": "senate",
    "district": "23",
-   "district_id": null,
+   "district_id": "023",
    "official_page": "https://senatedems.ct.gov/gaston"
   },
   {
    "name": "Julie Kushner",
    "chamber": "senate",
    "district": "24",
-   "district_id": null,
+   "district_id": "024",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27S24%27&dist_name=Kushner,%20Julie"
   },
   {
    "name": "Bob Duff",
    "chamber": "senate",
    "district": "25",
-   "district_id": null,
+   "district_id": "025",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27S25%27&dist_name=Duff,%20Bob"
   },
   {
    "name": "Ceci Maher",
    "chamber": "senate",
    "district": "26",
-   "district_id": null,
+   "district_id": "026",
    "official_page": "https://www.senatedems.ct.gov/maher"
   },
   {
    "name": "Pat Miller",
    "chamber": "senate",
    "district": "27",
-   "district_id": null,
+   "district_id": "027",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27S27%27&dist_name=Miller,%20Patricia%20Billie"
   },
   {
    "name": "Tony Hwang",
    "chamber": "senate",
    "district": "28",
-   "district_id": null,
+   "district_id": "028",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27S28%27&dist_name=Hwang,%20Tony"
   },
   {
    "name": "Mae Flexer",
    "chamber": "senate",
    "district": "29",
-   "district_id": null,
+   "district_id": "029",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27S29%27&dist_name=Flexer,%20Mae"
   },
   {
    "name": "Stephen Harding",
    "chamber": "senate",
    "district": "30",
-   "district_id": null,
+   "district_id": "030",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27107%27&dist_name=Harding,%20Stephen%20G."
   },
   {
    "name": "Henri Martin",
    "chamber": "senate",
    "district": "31",
-   "district_id": null,
+   "district_id": "031",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27S31%27&dist_name=Martin,%20Henri"
   },
   {
    "name": "Eric Berthel",
    "chamber": "senate",
    "district": "32",
-   "district_id": null,
+   "district_id": "032",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27S32%27&dist_name=Berthel,%20Eric%20C."
   },
   {
    "name": "Norm Needleman",
    "chamber": "senate",
    "district": "33",
-   "district_id": null,
+   "district_id": "033",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27S33%27&dist_name=Needleman,%20Norman"
   },
   {
    "name": "Paul Cicarella",
    "chamber": "senate",
    "district": "34",
-   "district_id": null,
+   "district_id": "034",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27S34%27&dist_name=Cicarella,%20Paul"
   },
   {
    "name": "Jeff Gordon",
    "chamber": "senate",
    "district": "35",
-   "district_id": null,
+   "district_id": "035",
    "official_page": null
   },
   {
    "name": "Ryan Fazio",
    "chamber": "senate",
    "district": "36",
-   "district_id": null,
+   "district_id": "036",
    "official_page": "https://cga.ct.gov/asp/CGABillStatus/CGAMemberBills.asp?dist_code=%27S36%27&dist_name=Fazio,%20Ryan"
   }
  ]

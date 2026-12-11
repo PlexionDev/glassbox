@@ -5,6 +5,7 @@
 @import "./tokens.css";
 @import "./fiscal.css";
 @import "./provenance.css";
+@import "./known-facts.css";
 
 * { box-sizing: border-box; }
 body { margin: 0; font-family: var(--font-body); font-size: var(--font-size-base); line-height: var(--line-height); color: var(--color-fg); background: var(--color-bg); }
@@ -19,7 +20,6 @@ h3 { margin: var(--space-3) 0 var(--space-1); font-size: 1rem; }
 .site-nav { display: flex; gap: var(--space-5); align-items: center; padding-top: var(--space-3); padding-bottom: var(--space-3); border-bottom: 1px solid var(--color-line); flex-wrap: wrap; }
 .site-nav-links { display: flex; gap: var(--space-4); flex-wrap: wrap; }
 .site-brand { font-weight: 700; text-decoration: none; color: var(--color-fg); }
-.site-tagline { color: var(--color-muted); font-size: var(--font-size-small); margin-left: calc(-1 * var(--space-4)); }
 .site-footer { margin-top: var(--space-6); padding-bottom: var(--space-5); color: var(--color-muted); font-size: var(--font-size-small); }
 .skip-link { position: absolute; left: -999px; }
 .skip-link:focus { left: var(--space-2); top: var(--space-2); background: var(--color-bg); padding: var(--space-1) var(--space-2); z-index: 10; }
@@ -216,3 +216,13 @@ select { font: inherit; padding: 2px var(--space-1); max-width: 100%; }
 .sc-registered { padding-left: var(--space-4); }
 .sc-registered li { margin-bottom: var(--space-3); }
 .sc-reg-files { display: block; font-size: var(--font-size-small); color: var(--color-muted); overflow-wrap: anywhere; }
+
+/* a11y lane (docs/ACCESSIBILITY-CHECK.md): the district's members in the district readings (district map, 3D map), as in the workspace */
+.dm-title { margin: var(--space-3) 0 var(--space-1); font-size: 1rem; }
+.dm-list { list-style: none; padding: 0; margin: var(--space-1) 0; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); }
+.dm-item { display: flex; align-items: center; gap: var(--space-2); }
+.dm-avatar { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 999px; background: var(--color-surface-strong); color: var(--color-fg); font-size: 12px; font-weight: 600; flex: none; }
+.dm .ws-note { font-size: var(--font-size-small); color: var(--color-muted); margin: var(--space-1) 0; }
+/* a11y lane (docs/ACCESSIBILITY-CHECK.md): the focusable map canvas shows its focus inside its own edge (the map box clips anything outside) */
+.maplibregl-canvas:focus-visible { outline: 3px solid var(--color-focus); outline-offset: -3px; }
+

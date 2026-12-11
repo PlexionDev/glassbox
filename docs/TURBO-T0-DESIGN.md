@@ -274,7 +274,7 @@ So p_j = market-and-construction premium + exit-liquidity premium. Paul gives p_
 **What exists today.**
 - For a reform scenario: eligible lots × the share that pencil (σ) × uptake × ramp × absorption.
 - The baseline is a statistical forecast of permits. Glassbox does not forecast the housing cycle (docs/MODEL_AND_ASSUMPTIONS.md limit 37).
-- The fee and parking levers scale the baseline and inherit its low bias (limit 23; D-216).
+- The fee and parking levers scale the baseline and carry its errors (limit 23; D-216). Parking and fee effects could run high or low. Higher parking costs would make the effects larger; fee savings that partly go into land prices would make them smaller. Net direction uncertain.
 
 **Options.**
 - (a) Replace pencil and uptake.

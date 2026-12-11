@@ -278,7 +278,9 @@ export const LEVER_GROUPS: LeverDef[] = [
     source: "Contest fee definition: $50,000 per home",
     // D-387: the register's published comparison (K1, short run: 1.00 to 2.77, median 1.74, n 4) passed at every grid
     // setting from $10,000 to $100,000 (validation/d387/checks.json); $0 has no cut to compare
-    evidence: "consistent with published evidence: the implied construction response per 1% cost cut (about 1.6, middle 80% about 0.6 to 2.0) agrees with four short-run studies (1.00 to 2.77) at every fee level",
+    // D-480 (coordinator): the response is read from the published run (bundles/display_figures.json fee_response_*,
+    // copied from docs/generated/runs/pa.json), never typed here; leverEvidence() fills {fee_response}
+    evidence: "consistent with published evidence: the implied construction response per 1% cost cut ({fee_response}) agrees with four short-run studies (1.00 to 2.77) at every fee level",
     caveat: "A higher fee level means a larger dollar cut at the same share. The response comes from the spread of project returns fitted across California counties; the full cut is assumed to reach builders. Part of a fee cut may go to land sellers over time, so the result likely runs high. Bias: over." },
   { id: "adu_clock", group: "Costs and requirements", label: "Approval deadline (14 days, deemed approved)", plain: "A town must decide an ADU permit within 14 days or it is approved. Shown as its own line, never added to the headline.", status: "live",
     control: { lever: "adu_clock", kind: "choice", options: [{ value: "off", label: "No deadline" }, { value: "on", label: "14-day deadline" }] },
@@ -347,6 +349,18 @@ export function ledger(policy: PolicyId, user: Settings): LedgerRow[] {
     return { lever: k, label: d.label, from: settingText(k, p.official[k]), to: settingText(k, eff[k]) };
   });
 }
+/**
+ * A lever's evidence text as shown: figures it quotes are read from the checked figures file (the fee response from the
+ * published run, as its median over the draws and 80% range). Without the file the figure is named, not quoted.
+ */
+export const FEE_RESPONSE_IDS = ["fee_response_p50", "fee_response_p10", "fee_response_p90"] as const;
+export function leverEvidence(d: Pick<LeverDef, "evidence">, figs: { figures: Record<string, { text: string }> } | null): string {
+  const ev = d.evidence ?? "";
+  if (!ev.includes("{fee_response}")) return ev;
+  const [m, lo, hi] = FEE_RESPONSE_IDS.map((id) => figs?.figures[id]?.text);
+  return ev.replace("{fee_response}", m && lo && hi ? `median ${m}% more homes per 1% cut, 80% range ${lo} to ${hi}, in the published run` : "as stated in the published run");
+}
+
 /** D-396 minor 7: the evidence labels of the changed levers (assumption-driven, disagrees with evidence), shown beside
  *  every result under your assumptions, on screen and in the documents. */
 export function evidenceLabels(policy: PolicyId, user: Settings): string[] {

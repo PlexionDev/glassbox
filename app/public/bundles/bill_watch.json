@@ -10,7 +10,7 @@
    "source": "official",
    "cross_check": null,
    "session": "2025-2026 Regular Session",
-   "summary": "93 housing bills in Pennsylvania's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox); 89 new or changed since the last check.",
+   "summary": "93 housing bills in Pennsylvania's current record under the written rule; none still pending; 89 new or changed since the last check.",
    "new_bills": [],
    "encoded": [
     {
@@ -20,7 +20,8 @@
      "checked": "2026-12-01",
      "new_printers_number": false,
      "current_printers_number": "2789",
-     "encoded_printers_number": "2789"
+     "encoded_printers_number": "2789",
+     "outcome": "died at the end of the 2025 to 2026 session; analyzed as a proposal"
     },
     {
      "bill": "hb2185",
@@ -29,7 +30,8 @@
      "checked": "2026-12-01",
      "new_printers_number": false,
      "current_printers_number": "2841",
-     "encoded_printers_number": "2841"
+     "encoded_printers_number": "2841",
+     "outcome": "died at the end of the 2025 to 2026 session; analyzed as a proposal"
     },
     {
      "bill": "hb2186",
@@ -38,7 +40,8 @@
      "checked": "2026-12-01",
      "new_printers_number": false,
      "current_printers_number": "3373",
-     "encoded_printers_number": "3373"
+     "encoded_printers_number": "3373",
+     "outcome": "died at the end of the 2025 to 2026 session; analyzed as a proposal"
     },
     {
      "bill": "sb1346",
@@ -47,7 +50,8 @@
      "checked": "2026-12-01",
      "new_printers_number": false,
      "current_printers_number": "1747",
-     "encoded_printers_number": "1747"
+     "encoded_printers_number": "1747",
+     "outcome": "died at the end of the 2025 to 2026 session; analyzed as a proposal"
     }
    ],
    "ended_count": 89
@@ -60,7 +64,7 @@
    "source": "official",
    "cross_check": null,
    "session": "2026 session (second year of the 2025-2026 General Court)",
-   "summary": "83 housing bills in New Hampshire's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox); 0 new or changed since the last check.",
+   "summary": "83 housing bills in New Hampshire's current record under the written rule; none still pending; 0 new or changed since the last check.",
    "new_bills": [],
    "encoded": [],
    "ended_count": 83
@@ -78,7 +82,7 @@
     "notes_total": 0
    },
    "session": "2027 Regular Session",
-   "summary": "0 housing bills in Indiana's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox); 0 new or changed since the last check.",
+   "summary": "0 housing bills in Indiana's current record under the written rule; none still pending; 0 new or changed since the last check.",
    "new_bills": [],
    "encoded": [],
    "ended_count": 0
@@ -91,7 +95,7 @@
    "source": "official",
    "cross_check": null,
    "session": "2025-2026 biennium",
-   "summary": "21 housing bills in Kansas's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox); 0 new or changed since the last check.",
+   "summary": "21 housing bills in Kansas's current record under the written rule; none still pending; 0 new or changed since the last check.",
    "new_bills": [],
    "encoded": [],
    "ended_count": 21
@@ -109,7 +113,7 @@
     "notes_total": 0
    },
    "session": "2027 Regular Session",
-   "summary": "0 housing bills in Oklahoma's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox); 0 new or changed since the last check.",
+   "summary": "0 housing bills in Oklahoma's current record under the written rule; none still pending; 0 new or changed since the last check.",
    "new_bills": [],
    "encoded": [],
    "ended_count": 0
@@ -127,7 +131,7 @@
     "notes_total": 0
    },
    "session": "2027 Regular Session",
-   "summary": "0 housing bills in Florida's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox); 0 new or changed since the last check.",
+   "summary": "0 housing bills in Florida's current record under the written rule; none still pending; 0 new or changed since the last check.",
    "new_bills": [],
    "encoded": [],
    "ended_count": 0
@@ -145,7 +149,7 @@
     "notes_total": 0
    },
    "session": "136th Legislature (2025-2026)",
-   "summary": "15 housing bills in Ohio's current record under the written rule; 15 with no final action recorded (15 not reviewed by Glassbox); 0 new or changed since the last check.",
+   "summary": "15 housing bills in Ohio's current record under the written rule; 15 still pending, 15 of them not yet read by Glassbox; 0 new or changed since the last check.",
    "new_bills": [
     {
      "number": "HB 58",
@@ -384,7 +388,7 @@
    "source": "official",
    "cross_check": null,
    "session": "2025-2026 session (103rd Legislature)",
-   "summary": "122 housing bills in Michigan's current record under the written rule; 105 with no final action recorded (105 not reviewed by Glassbox); 0 new or changed since the last check.",
+   "summary": "122 housing bills in Michigan's current record under the written rule; 105 still pending, 105 of them not yet read by Glassbox; 0 new or changed since the last check.",
    "new_bills": [
     {
      "number": "HB 4027",
@@ -1368,7 +1372,7 @@
      "mapping": {
       "printers_number": "2025-HIB-5073",
       "clause_count": 367,
-      "not_modelled_total": 81,
+      "not_modelled_total": 84,
       "proposals": [],
       "not_modelled": [
        {
@@ -1427,6 +1431,21 @@
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        },
        {
+        "clause": 128,
+        "quote": "(ff) \"Infrastructure improvements\" means a street, road, sidewalk, parking facility, pedestrian mall, alley, bridge,",
+        "why": "parking rules for one area (near transit or within a distance): the parking levers apply statewide, and the transit lever is homes near stops, not parking alone"
+       },
+       {
+        "clause": 130,
+        "quote": "( i ) Underground parking.",
+        "why": "a parking clause the written rules cannot classify as a requirement, a cap or a repeal"
+       },
+       {
+        "clause": 131,
+        "quote": "( ii ) Multilevel parking structures.",
+        "why": "a parking clause the written rules cannot classify as a requirement, a cap or a repeal"
+       },
+       {
         "clause": 139,
         "quote": "The state tax commission shall prescribe the method for calculating the initial taxable value",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
@@ -1479,21 +1498,6 @@
        {
         "clause": 233,
         "quote": "(A) That the owner or developer of the eligible property shall require each employer",
-        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
-       },
-       {
-        "clause": 236,
-        "quote": "Under this safe harbor method, the Michigan strategic fund shall establish a safe harbor",
-        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
-       },
-       {
-        "clause": 237,
-        "quote": "The Michigan strategic fund shall establish the safe harbor amount for an eligible property",
-        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
-       },
-       {
-        "clause": 245,
-        "quote": "(1) The governing body and Michigan strategic fund shall determine whether to approve a",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        }
       ]
@@ -2246,13 +2250,18 @@
      "mapping": {
       "printers_number": "2026-HIB-5582",
       "clause_count": 5,
-      "not_modelled_total": 1,
+      "not_modelled_total": 2,
       "proposals": [],
       "not_modelled": [
        {
         "clause": 2,
         "quote": "A zoning ordinance must not do either of the following:",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+       },
+       {
+        "clause": 3,
+        "quote": "(a) Subject to requirements of and the regulations promulgated under the Americans with disabilities",
+        "why": "a parking clause the written rules cannot classify as a requirement, a cap or a repeal"
        }
       ]
      }
@@ -2273,20 +2282,30 @@
      "mapping": {
       "printers_number": "2026-HIB-5583",
       "clause_count": 8,
-      "not_modelled_total": 2,
-      "proposals": [],
-      "not_modelled": [
+      "not_modelled_total": 0,
+      "proposals": [
        {
-        "clause": 1,
+        "id": "adu_setback-1",
+        "rule": "adu_setback",
+        "base": "adu",
+        "lever": "setbacks",
+        "value": "15_ft",
         "quote": "minimum setback requirement for a dwelling or outbuilding of more than 15 feet from",
-        "why": "a 15 foot limit is not a setting the lever offers (local rules, 4 feet, none)"
+        "note": null,
+        "said": "a 15 foot limit"
        },
        {
-        "clause": 2,
+        "id": "adu_setback-2",
+        "rule": "adu_setback",
+        "base": "adu",
+        "lever": "setbacks",
+        "value": "25_ft",
         "quote": "may impose a setback requirement of not more than 25 feet from any of",
-        "why": "a 25 foot limit is not a setting the lever offers (local rules, 4 feet, none)"
+        "note": null,
+        "said": "a 25 foot limit"
        }
-      ]
+      ],
+      "not_modelled": []
      }
     },
     {
@@ -2305,7 +2324,7 @@
      "mapping": {
       "printers_number": "2026-HIB-5584",
       "clause_count": 40,
-      "not_modelled_total": 3,
+      "not_modelled_total": 4,
       "proposals": [
        {
         "id": "homes_per_lot-32",
@@ -2327,6 +2346,11 @@
         "clause": 34,
         "quote": "(3) A zoning ordinance must not do either of the following:",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+       },
+       {
+        "clause": 35,
+        "quote": "(a) Subject to requirements of the Americans with disabilities act of 1990, Public Law",
+        "why": "a parking clause the written rules cannot classify as a requirement, a cap or a repeal"
        },
        {
         "clause": 38,
@@ -2352,7 +2376,7 @@
      "mapping": {
       "printers_number": "2026-HIB-5585",
       "clause_count": 53,
-      "not_modelled_total": 4,
+      "not_modelled_total": 5,
       "proposals": [
        {
         "id": "adu_any-3",
@@ -2362,15 +2386,6 @@
         "value": null,
         "quote": "(a) \"Accessory dwelling unit\" or \"ADU\" means a secondary dwelling unit, whether constructed on-site",
         "note": null
-       },
-       {
-        "id": "adu_parking-46",
-        "rule": "adu_parking",
-        "base": "adu",
-        "lever": null,
-        "value": null,
-        "quote": "(b) An accessory dwelling unit is not subject to a parking space requirement or",
-        "note": "already the model's setting: every ADU run requires no parking for an ADU"
        }
       ],
       "not_modelled": [
@@ -2388,6 +2403,11 @@
         "clause": 45,
         "quote": "(a) In any zoning district with a maximum dwelling unit density, expressed in total",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+       },
+       {
+        "clause": 46,
+        "quote": "(b) An accessory dwelling unit is not subject to a parking space requirement or",
+        "why": "a parking clause the written rules cannot classify as a requirement, a cap or a repeal"
        },
        {
         "clause": 48,
@@ -2530,7 +2550,7 @@
      "mapping": {
       "printers_number": "2026-HIB-5660",
       "clause_count": 337,
-      "not_modelled_total": 118,
+      "not_modelled_total": 119,
       "proposals": [
        {
         "id": "adu_any-52",
@@ -2556,6 +2576,12 @@
         "clause": 43,
         "quote": "If rented, the property must be rented on a year-round basis.",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+       },
+       {
+        "clause": 50,
+        "quote": "( i ) Eliminate or reduce parking requirements so not more than 1.5 parking",
+        "why": "a parking requirement: the parking levers only lower or remove minimums, so a clause that requires spaces is not modelled",
+        "conflicts": "parking"
        },
        {
         "clause": 65,
@@ -2670,11 +2696,6 @@
        {
         "clause": 98,
         "quote": "(3) If MSHDA approves an application, MSHDA shall enter into a written agreement with",
-        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
-       },
-       {
-        "clause": 100,
-        "quote": "(2) MSHDA shall grant certification under subsection (1) if MSHDA determines that the local",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        }
       ]
@@ -2947,7 +2968,7 @@
      "mapping": {
       "printers_number": "2026-HIB-5732",
       "clause_count": 28,
-      "not_modelled_total": 6,
+      "not_modelled_total": 7,
       "proposals": [],
       "not_modelled": [
        {
@@ -2959,6 +2980,11 @@
         "clause": 16,
         "quote": "The local unit of government may limit but not prohibit the operation of a",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+       },
+       {
+        "clause": 18,
+        "quote": "(f) Meets regulations, if any, requiring a group child care home operator to provide",
+        "why": "a parking clause the written rules cannot classify as a requirement, a cap or a repeal"
        },
        {
         "clause": 21,
@@ -5818,9 +5844,14 @@
      "mapping": {
       "printers_number": "2025-SIB-0654",
       "clause_count": 89,
-      "not_modelled_total": 20,
+      "not_modelled_total": 21,
       "proposals": [],
       "not_modelled": [
+       {
+        "clause": 4,
+        "quote": "(c) \"Casino\" means a casino regulated by this state under the Michigan Gaming Control",
+        "why": "a parking clause the written rules cannot classify as a requirement, a cap or a repeal"
+       },
        {
         "clause": 14,
         "quote": "Beginning on the effective date of the economic development fair competition and free enterprise",
@@ -7532,7 +7563,7 @@
    "source": "official",
    "cross_check": null,
    "session": "2025-2026 session",
-   "summary": "43 housing bills in North Carolina's current record under the written rule; 43 with no final action recorded (43 not reviewed by Glassbox); 0 new or changed since the last check.",
+   "summary": "43 housing bills in North Carolina's current record under the written rule; 43 still pending, 43 of them not yet read by Glassbox; 0 new or changed since the last check.",
    "new_bills": [
     {
      "number": "HB 209",
@@ -7868,7 +7899,7 @@
      "mapping": {
       "printers_number": "H404v1",
       "clause_count": 130,
-      "not_modelled_total": 34,
+      "not_modelled_total": 35,
       "proposals": [],
       "not_modelled": [
        {
@@ -7934,7 +7965,8 @@
        {
         "clause": 73,
         "quote": "Credit reporting agencies are prohibited from collecting, storing, reporting, or using to determine a",
-        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+        "why": "a ban or a limit on the homes allowed: the model's levers only widen what is allowed, so this clause is not modelled",
+        "conflicts": "middle"
        },
        {
         "clause": 80,
@@ -7977,6 +8009,11 @@
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        },
        {
+        "clause": 107,
+        "quote": "(f) If a tenant elects to have that tenant 's rental payments reported to",
+        "why": "a dollar cap on fees: the fee lever is a percent cut of today's fees, and what a dollar cap cuts depends on each town's fees, which the written rules cannot read"
+       },
+       {
         "clause": 108,
         "quote": "The payment or nonpayment of this fee by the tenant shall not be reported",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
@@ -7989,11 +8026,6 @@
        {
         "clause": 110,
         "quote": "(1) The failure to pay the fee shall not be cause for termination of",
-        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
-       },
-       {
-        "clause": 111,
-        "quote": "(2) The landlord shall not deduct the unpaid fee from the tenant 's security",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        }
       ]
@@ -8349,6 +8381,15 @@
       "not_modelled_total": 10,
       "proposals": [
        {
+        "id": "fee_waive-6",
+        "rule": "fee_waive",
+        "base": "fees",
+        "lever": "fee_cut",
+        "value": 1,
+        "quote": "other sources of revenue to waive construction-related fees for the construction of low- or",
+        "note": null
+       },
+       {
         "id": "adu_any-8",
         "rule": "adu_any",
         "base": "adu",
@@ -8428,7 +8469,7 @@
      "mapping": {
       "printers_number": "H627v2",
       "clause_count": 29,
-      "not_modelled_total": 9,
+      "not_modelled_total": 10,
       "proposals": [
        {
         "id": "adu_any-0",
@@ -8438,15 +8479,6 @@
         "value": null,
         "quote": "THE CONSTRUCTION OR SITING OF ACCESSORY DWELLING UNITS.",
         "note": null
-       },
-       {
-        "id": "adu_parking-9",
-        "rule": "adu_parking",
-        "base": "adu",
-        "lever": null,
-        "value": null,
-        "quote": "parking requirements or other parking restrictions, including imposition of additional parking requirements where an",
-        "note": "already the model's setting: every ADU run requires no parking for an ADU"
        }
       ],
       "not_modelled": [
@@ -8458,7 +8490,8 @@
        {
         "clause": 5,
         "quote": "Nothing in this section shall prohibit a local government from permitting accessory dwelling units",
-        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+        "why": "a ban or a limit on ADUs: the model's levers only widen what is allowed, so this clause is not modelled",
+        "conflicts": "adu"
        },
        {
         "clause": 6,
@@ -8469,6 +8502,11 @@
         "clause": 7,
         "quote": "(1) Prohibit the use of the primary single-family detached dwelling and the accessory dwelling",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+       },
+       {
+        "clause": 9,
+        "quote": "(3) Establish minimum parking requirements or other parking restrictions, including imposition of additional parking",
+        "why": "a parking clause the written rules cannot classify as a requirement, a cap or a repeal"
        },
        {
         "clause": 10,
@@ -8514,7 +8552,7 @@
      "mapping": {
       "printers_number": "H914v1",
       "clause_count": 30,
-      "not_modelled_total": 10,
+      "not_modelled_total": 11,
       "proposals": [],
       "not_modelled": [
        {
@@ -8553,6 +8591,11 @@
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        },
        {
+        "clause": 22,
+        "quote": "(2) The total parking requirement for nonresidential space on the site does not exceed",
+        "why": "a parking clause the written rules cannot classify as a requirement, a cap or a repeal"
+       },
+       {
         "clause": 24,
         "quote": "(d) If the development project is located in an area not zoned for residential",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
@@ -8565,7 +8608,8 @@
        {
         "clause": 26,
         "quote": "(e) The proposed development shall provide off -street parking of up to one space",
-        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+        "why": "a parking requirement: the parking levers only lower or remove minimums, so a clause that requires spaces is not modelled",
+        "conflicts": "parking"
        }
       ]
      }
@@ -8703,7 +8747,7 @@
      "mapping": {
       "printers_number": "H1056v1",
       "clause_count": 111,
-      "not_modelled_total": 25,
+      "not_modelled_total": 26,
       "proposals": [],
       "not_modelled": [
        {
@@ -8730,6 +8774,11 @@
         "clause": 12,
         "quote": "(c) A zoning or other development regulation shall not do any of the following:",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+       },
+       {
+        "clause": 14,
+        "quote": "(2) Require a or otherwise establish a minimum size, placement, configuration, allocation, location, or",
+        "why": "a parking clause the written rules cannot classify as a requirement, a cap or a repeal"
        },
        {
         "clause": 22,
@@ -8824,11 +8873,6 @@
        {
         "clause": 104,
         "quote": "(d) Report. – Before February 15 of each year, the Agency shall report to",
-        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
-       },
-       {
-        "clause": 107,
-        "quote": "The State Controller shall transfer the sum of forty million dollars ($40,000,000) in nonrecurring",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        }
       ]
@@ -9190,7 +9234,7 @@
      "mapping": {
       "printers_number": "H1226v1",
       "clause_count": 34,
-      "not_modelled_total": 14,
+      "not_modelled_total": 15,
       "proposals": [],
       "not_modelled": [
        {
@@ -9232,6 +9276,11 @@
         "clause": 20,
         "quote": "The act of issuing a special use district permit shall be deemed to be",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+       },
+       {
+        "clause": 21,
+        "quote": "The conditions contained in a special use permit issued by the Board of Aldermen",
+        "why": "a parking clause the written rules cannot classify as a requirement, a cap or a repeal"
        },
        {
         "clause": 24,
@@ -9336,7 +9385,7 @@
      "mapping": {
       "printers_number": "S196v1",
       "clause_count": 34,
-      "not_modelled_total": 14,
+      "not_modelled_total": 15,
       "proposals": [],
       "not_modelled": [
        {
@@ -9378,6 +9427,11 @@
         "clause": 20,
         "quote": "The act of issuing a special use district permit shall be deemed to be",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+       },
+       {
+        "clause": 21,
+        "quote": "The conditions contained in a special use permit issued by the Board of Aldermen",
+        "why": "a parking clause the written rules cannot classify as a requirement, a cap or a repeal"
        },
        {
         "clause": 24,
@@ -9449,7 +9503,7 @@
      "mapping": {
       "printers_number": "S205v3",
       "clause_count": 358,
-      "not_modelled_total": 114,
+      "not_modelled_total": 115,
       "proposals": [],
       "not_modelled": [
        {
@@ -9548,6 +9602,11 @@
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        },
        {
+        "clause": 84,
+        "quote": "(2) Require a or otherwise specify the size, configuration, allocation, or number of parking",
+        "why": "a parking clause the written rules cannot classify as a requirement, a cap or a repeal"
+       },
+       {
         "clause": 88,
         "quote": "This subdivision shall not be construed to expand, diminish, or alter the Department of",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
@@ -9570,11 +9629,6 @@
        {
         "clause": 95,
         "quote": "(e) For purposes of this section, the term \"public road\" shall mean any road,",
-        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
-       },
-       {
-        "clause": 97,
-        "quote": "(a) A Except as expressly permitted by Chapter 160D of the General Statutes, a",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        }
       ]
@@ -9915,7 +9969,7 @@
      "mapping": {
       "printers_number": "S495v1",
       "clause_count": 29,
-      "not_modelled_total": 9,
+      "not_modelled_total": 10,
       "proposals": [
        {
         "id": "adu_any-0",
@@ -9925,15 +9979,6 @@
         "value": null,
         "quote": "THE CONSTRUCTION OR SITING OF ACCESSORY DWELLING UNITS.",
         "note": null
-       },
-       {
-        "id": "adu_parking-9",
-        "rule": "adu_parking",
-        "base": "adu",
-        "lever": null,
-        "value": null,
-        "quote": "parking requirements or other parking restrictions, including imposition of additional parking requirements where an",
-        "note": "already the model's setting: every ADU run requires no parking for an ADU"
        }
       ],
       "not_modelled": [
@@ -9945,7 +9990,8 @@
        {
         "clause": 5,
         "quote": "Nothing in this section shall prohibit a local government from permitting accessory dwelling units",
-        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+        "why": "a ban or a limit on ADUs: the model's levers only widen what is allowed, so this clause is not modelled",
+        "conflicts": "adu"
        },
        {
         "clause": 6,
@@ -9956,6 +10002,11 @@
         "clause": 7,
         "quote": "(1) Prohibit the use of the primary single-family detached dwelling and the accessory dwelling",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+       },
+       {
+        "clause": 9,
+        "quote": "(3) Establish minimum parking requirements or other parking restrictions, including imposition of additional parking",
+        "why": "a parking clause the written rules cannot classify as a requirement, a cap or a repeal"
        },
        {
         "clause": 10,
@@ -10004,6 +10055,15 @@
       "not_modelled_total": 11,
       "proposals": [
        {
+        "id": "fee_waive-36",
+        "rule": "fee_waive",
+        "base": "fees",
+        "lever": "fee_cut",
+        "value": 1,
+        "quote": "regulations that include waivers or deferrals of system development fees, dedication of recreation areas",
+        "note": null
+       },
+       {
         "id": "adu_any-39",
         "rule": "adu_any",
         "base": "adu",
@@ -10050,13 +10110,13 @@
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        },
        {
-        "clause": 34,
-        "quote": "This subdivision shall not apply to stormwater control regulations adopted under G.S.",
-        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+        "clause": 28,
+        "quote": "(4) Restrict the ability of the owner to determine the size and location of",
+        "why": "a parking clause the written rules cannot classify as a requirement, a cap or a repeal"
        },
        {
-        "clause": 36,
-        "quote": "(e) In adopting regulations or amending a comprehensive plan in accordance with this section,",
+        "clause": 34,
+        "quote": "This subdivision shall not apply to stormwater control regulations adopted under G.S.",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        },
        {
@@ -10125,7 +10185,7 @@
      "mapping": {
       "printers_number": "S518v1",
       "clause_count": 623,
-      "not_modelled_total": 224,
+      "not_modelled_total": 225,
       "proposals": [],
       "not_modelled": [
        {
@@ -10272,7 +10332,7 @@
      "mapping": {
       "printers_number": "S688v1",
       "clause_count": 116,
-      "not_modelled_total": 28,
+      "not_modelled_total": 29,
       "proposals": [],
       "not_modelled": [
        {
@@ -10309,6 +10369,11 @@
         "clause": 36,
         "quote": "(c) A zoning or other development regulation shall not do any of the following:",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+       },
+       {
+        "clause": 38,
+        "quote": "(2) Require a parking space to be larger than 9 feet wide by 20",
+        "why": "a parking clause the written rules cannot classify as a requirement, a cap or a repeal"
        },
        {
         "clause": 44,
@@ -10393,11 +10458,6 @@
        {
         "clause": 86,
         "quote": "(b) In any action in which any county commissioner, alderman, councilman, or other local",
-        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
-       },
-       {
-        "clause": 88,
-        "quote": "A commissioner, alderman, councilman, or other local elected official shall not be personally liable",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        }
       ]
@@ -10664,7 +10724,7 @@
      "mapping": {
       "printers_number": "S932v1",
       "clause_count": 34,
-      "not_modelled_total": 14,
+      "not_modelled_total": 15,
       "proposals": [],
       "not_modelled": [
        {
@@ -10706,6 +10766,11 @@
         "clause": 20,
         "quote": "The act of issuing a special use district permit shall be deemed to be",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+       },
+       {
+        "clause": 21,
+        "quote": "The conditions contained in a special use permit issued by the Board of Aldermen",
+        "why": "a parking clause the written rules cannot classify as a requirement, a cap or a repeal"
        },
        {
         "clause": 24,
@@ -11040,7 +11105,7 @@
     "notes_total": 0
    },
    "session": "58th Legislature - First Regular Session",
-   "summary": "0 housing bills in Arizona's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox); 0 new or changed since the last check.",
+   "summary": "0 housing bills in Arizona's current record under the written rule; none still pending; 0 new or changed since the last check.",
    "new_bills": [],
    "encoded": [],
    "ended_count": 0
@@ -11109,7 +11174,7 @@
     "notes_total": 119
    },
    "session": "2027-2028 Regular Session",
-   "summary": "0 housing bills in Washington's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox); 0 new or changed since the last check.",
+   "summary": "0 housing bills in Washington's current record under the written rule; none still pending; 0 new or changed since the last check.",
    "new_bills": [],
    "encoded": [],
    "ended_count": 0
@@ -11122,7 +11187,7 @@
    "source": "official",
    "cross_check": null,
    "session": "194th General Court (2025-2026)",
-   "summary": "265 housing bills in Massachusetts's current record under the written rule; 255 with no final action recorded (255 not reviewed by Glassbox); 0 new or changed since the last check.",
+   "summary": "265 housing bills in Massachusetts's current record under the written rule; 255 still pending, 255 of them not yet read by Glassbox; 0 new or changed since the last check.",
    "new_bills": [
     {
      "number": "H 65",
@@ -12409,8 +12474,18 @@
      "mapping": {
       "printers_number": "record",
       "clause_count": 49,
-      "not_modelled_total": 27,
-      "proposals": [],
+      "not_modelled_total": 26,
+      "proposals": [
+       {
+        "id": "effective_date-48",
+        "rule": "effective_date",
+        "base": "timing",
+        "lever": null,
+        "value": null,
+        "quote": "This act shall take effect on January 1, 2026.",
+        "note": "Set by the bill, not modelled: when the act takes effect. As for the bills Glassbox encoded, the stored runs start the change at once; a later start lowers the five-year figure somewhat."
+       }
+      ],
       "not_modelled": [
        {
         "clause": 1,
@@ -12623,31 +12698,28 @@
      "mapping": {
       "printers_number": "record",
       "clause_count": 4,
-      "not_modelled_total": 2,
+      "not_modelled_total": 3,
       "proposals": [
        {
-        "id": "adu_any-0",
+        "id": "adu_any-1",
         "rule": "adu_any",
         "base": "adu",
         "lever": null,
         "value": null,
-        "quote": "or structures for a single accessory dwelling unit, or the rental thereof, in a",
+        "quote": "owner occupancy of either the accessory dwelling unit or the principal dwelling unit under",
         "note": null
-       },
-       {
-        "id": "adu_parking-1",
-        "rule": "adu_parking",
-        "base": "adu",
-        "lever": null,
-        "value": null,
-        "quote": "1 additional parking space shall be required for an accessory dwelling unit; and provided",
-        "note": "already the model's setting: every ADU run requires no parking for an ADU"
        }
       ],
       "not_modelled": [
        {
         "clause": 0,
         "quote": "Section 3 of said chapter 40A, as so appearing in the 2024 Official Edition,",
+        "why": "a ban or a limit on ADUs: the model's levers only widen what is allowed, so this clause is not modelled",
+        "conflicts": "adu"
+       },
+       {
+        "clause": 1,
+        "quote": "Any city or town may, by local option, require owner occupancy of either the",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        },
        {
@@ -12850,7 +12922,7 @@
      "mapping": {
       "printers_number": "record",
       "clause_count": 7,
-      "not_modelled_total": 6,
+      "not_modelled_total": 7,
       "proposals": [
        {
         "id": "adu_any-0",
@@ -12892,6 +12964,11 @@
         "clause": 5,
         "quote": "Notwithstanding any general or special law to the contrary, a city or town may",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+       },
+       {
+        "clause": 6,
+        "quote": "A city or town may incentivize hosted parking of movable tiny houses with tax",
+        "why": "a parking clause the written rules cannot classify as a requirement, a cap or a repeal"
        }
       ]
      }
@@ -16172,7 +16249,7 @@
      "mapping": {
       "printers_number": "record",
       "clause_count": 35,
-      "not_modelled_total": 15,
+      "not_modelled_total": 16,
       "proposals": [],
       "not_modelled": [
        {
@@ -16249,6 +16326,11 @@
         "clause": 31,
         "quote": "Corridors, toilet rooms, kitchenettes and break rooms shall not otherwise be considered employee work",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+       },
+       {
+        "clause": 34,
+        "quote": "Said section 13A of said chapter 22, as so appearing, is hereby further amended",
+        "why": "a parking clause the written rules cannot classify as a requirement, a cap or a repeal"
        }
       ]
      }
@@ -16521,8 +16603,18 @@
      "mapping": {
       "printers_number": "record",
       "clause_count": 49,
-      "not_modelled_total": 27,
-      "proposals": [],
+      "not_modelled_total": 26,
+      "proposals": [
+       {
+        "id": "effective_date-48",
+        "rule": "effective_date",
+        "base": "timing",
+        "lever": null,
+        "value": null,
+        "quote": "This act shall take effect on January 1, 2026.",
+        "note": "Set by the bill, not modelled: when the act takes effect. As for the bills Glassbox encoded, the stored runs start the change at once; a later start lowers the five-year figure somewhat."
+       }
+      ],
       "not_modelled": [
        {
         "clause": 1,
@@ -17287,8 +17379,18 @@
      "mapping": {
       "printers_number": "record",
       "clause_count": 32,
-      "not_modelled_total": 23,
-      "proposals": [],
+      "not_modelled_total": 22,
+      "proposals": [
+       {
+        "id": "effective_date-31",
+        "rule": "effective_date",
+        "base": "timing",
+        "lever": null,
+        "value": null,
+        "quote": "This act shall take effect on January 1, 2026.",
+        "note": "Set by the bill, not modelled: when the act takes effect. As for the bills Glassbox encoded, the stored runs start the change at once; a later start lowers the five-year figure somewhat."
+       }
+      ],
       "not_modelled": [
        {
         "clause": 0,
@@ -17399,11 +17501,6 @@
         "clause": 29,
         "quote": "The spending plan shall be posted to a publicly accessible website in a machine",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
-       },
-       {
-        "clause": 31,
-        "quote": "This act shall take effect on January 1, 2026.",
-        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        }
       ]
      }
@@ -17505,9 +17602,14 @@
      "mapping": {
       "printers_number": "record",
       "clause_count": 10,
-      "not_modelled_total": 7,
+      "not_modelled_total": 8,
       "proposals": [],
       "not_modelled": [
+       {
+        "clause": 0,
+        "quote": "Notwithstanding any general or special law to the contrary, the commissioner of the division",
+        "why": "a parking clause the written rules cannot classify as a requirement, a cap or a repeal"
+       },
        {
         "clause": 3,
         "quote": "The consideration to be paid to the commonwealth for the conveyance authorized in section",
@@ -18657,29 +18759,30 @@
       "not_modelled_total": 2,
       "proposals": [
        {
-        "id": "adu_any-0",
+        "id": "adu_owner-1",
+        "rule": "adu_owner",
+        "base": "adu",
+        "lever": "owner_occupancy",
+        "value": "barred",
+        "quote": "unit under this paragraph shall not require owner occupancy of either the accessory dwelling",
+        "note": null
+       },
+       {
+        "id": "adu_any-1",
         "rule": "adu_any",
         "base": "adu",
         "lever": null,
         "value": null,
-        "quote": "or structures for a single accessory dwelling unit, or the rental thereof, in a",
+        "quote": "land or structures for an accessory dwelling unit under this paragraph shall not require",
         "note": null
-       },
-       {
-        "id": "adu_parking-1",
-        "rule": "adu_parking",
-        "base": "adu",
-        "lever": null,
-        "value": null,
-        "quote": "1 additional parking space shall be required for an accessory dwelling unit; provided further,",
-        "note": "already the model's setting: every ADU run requires no parking for an ADU"
        }
       ],
       "not_modelled": [
        {
         "clause": 0,
         "quote": "Section 3 of chapter 40A of the General Laws, as amended by section 8",
-        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+        "why": "a ban or a limit on ADUs: the model's levers only widen what is allowed, so this clause is not modelled",
+        "conflicts": "adu"
        },
        {
         "clause": 2,
@@ -18705,7 +18808,7 @@
      "mapping": {
       "printers_number": "record",
       "clause_count": 3,
-      "not_modelled_total": 1,
+      "not_modelled_total": 2,
       "proposals": [
        {
         "id": "adu_any-1",
@@ -18715,15 +18818,6 @@
         "value": null,
         "quote": "land or structures for an accessory dwelling unit under this paragraph shall require owner",
         "note": null
-       },
-       {
-        "id": "adu_parking-2",
-        "rule": "adu_parking",
-        "base": "adu",
-        "lever": null,
-        "value": null,
-        "quote": "additional parking spaces, if any, shall be required for an accessory dwelling unit.",
-        "note": "already the model's setting: every ADU run requires no parking for an ADU"
        }
       ],
       "not_modelled": [
@@ -18731,6 +18825,12 @@
         "clause": 1,
         "quote": "Said fifth paragraph of said section 3 of said chapter 40A, as so appearing,",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+       },
+       {
+        "clause": 2,
+        "quote": "A municipality may decide how many additional parking spaces, if any, shall be required",
+        "why": "a parking requirement for ADUs: every ADU run assumes no parking is required, so a clause that requires spaces is not modelled",
+        "conflicts": "adu_parking"
        }
       ]
      }
@@ -18983,7 +19083,8 @@
        {
         "clause": 0,
         "quote": "Section 3 of chapter 40A of the General Laws, as most recently amended by",
-        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+        "why": "a ban or a limit on the homes allowed: the model's levers only widen what is allowed, so this clause is not modelled",
+        "conflicts": "middle"
        }
       ]
      }
@@ -19092,7 +19193,8 @@
        {
         "clause": 19,
         "quote": "(8) a statement that discrimination based on race, color or national origin is prohibited",
-        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+        "why": "a ban or a limit on ADUs: the model's levers only widen what is allowed, so this clause is not modelled",
+        "conflicts": "adu"
        },
        {
         "clause": 20,
@@ -19948,7 +20050,7 @@
      "mapping": {
       "printers_number": "record",
       "clause_count": 7,
-      "not_modelled_total": 6,
+      "not_modelled_total": 7,
       "proposals": [
        {
         "id": "adu_any-0",
@@ -19990,6 +20092,11 @@
         "clause": 5,
         "quote": "Notwithstanding any general or special law to the contrary, a city or town may",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+       },
+       {
+        "clause": 6,
+        "quote": "A city or town may incentivize hosted parking of movable tiny houses with tax",
+        "why": "a parking clause the written rules cannot classify as a requirement, a cap or a repeal"
        }
       ]
      }
@@ -20552,27 +20659,8 @@
      "mapping": {
       "printers_number": "record",
       "clause_count": 36,
-      "not_modelled_total": 15,
-      "proposals": [
-       {
-        "id": "tod_radius-17",
-        "rule": "tod_radius",
-        "base": "tod",
-        "lever": "tod_radius",
-        "value": 0.5,
-        "quote": "0.5 miles from a commuter rail station, subway station, ferry terminal or bus station,",
-        "note": null
-       },
-       {
-        "id": "adu_any-34",
-        "rule": "adu_any",
-        "base": "adu",
-        "lever": null,
-        "value": null,
-        "quote": "or structures for a single accessory dwelling unit”:- \"Provided further that no zoning ordinance",
-        "note": null
-       }
-      ],
+      "not_modelled_total": 16,
+      "proposals": [],
       "not_modelled": [
        {
         "clause": 6,
@@ -20603,6 +20691,12 @@
         "clause": 14,
         "quote": "Section 20 of Chapter 186 of the General Laws, as appearing in the 2022",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+       },
+       {
+        "clause": 17,
+        "quote": "(a) Any zoning regulations adopted pursuant to Chapter 40A that allows mixed-use development or",
+        "why": "a parking requirement: the parking levers only lower or remove minimums, so a clause that requires spaces is not modelled",
+        "conflicts": "parking"
        },
        {
         "clause": 20,
@@ -20647,7 +20741,8 @@
        {
         "clause": 34,
         "quote": "Section 3 of Chapter 40A is hereby amended by adding the following sentence to",
-        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+        "why": "a ban or a limit on ADUs: the model's levers only widen what is allowed, so this clause is not modelled",
+        "conflicts": "adu"
        }
       ]
      }
@@ -24457,7 +24552,7 @@
      "mapping": {
       "printers_number": "record",
       "clause_count": 7,
-      "not_modelled_total": 6,
+      "not_modelled_total": 7,
       "proposals": [
        {
         "id": "adu_any-0",
@@ -24499,6 +24594,11 @@
         "clause": 5,
         "quote": "Notwithstanding any general or special law to the contrary, a city or town may",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+       },
+       {
+        "clause": 6,
+        "quote": "A city or town may incentivize hosted parking of movable tiny houses with tax",
+        "why": "a parking clause the written rules cannot classify as a requirement, a cap or a repeal"
        }
       ]
      }
@@ -25110,8 +25210,18 @@
      "mapping": {
       "printers_number": "record",
       "clause_count": 32,
-      "not_modelled_total": 23,
-      "proposals": [],
+      "not_modelled_total": 22,
+      "proposals": [
+       {
+        "id": "effective_date-31",
+        "rule": "effective_date",
+        "base": "timing",
+        "lever": null,
+        "value": null,
+        "quote": "This act shall take effect on January 1, 2026.",
+        "note": "Set by the bill, not modelled: when the act takes effect. As for the bills Glassbox encoded, the stored runs start the change at once; a later start lowers the five-year figure somewhat."
+       }
+      ],
       "not_modelled": [
        {
         "clause": 0,
@@ -25221,11 +25331,6 @@
        {
         "clause": 29,
         "quote": "The spending plan shall be posted to a publicly accessible website in a machine",
-        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
-       },
-       {
-        "clause": 31,
-        "quote": "This act shall take effect on January 1, 2026.",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        }
       ]
@@ -25390,8 +25495,18 @@
      "mapping": {
       "printers_number": "record",
       "clause_count": 19,
-      "not_modelled_total": 11,
-      "proposals": [],
+      "not_modelled_total": 10,
+      "proposals": [
+       {
+        "id": "effective_date-18",
+        "rule": "effective_date",
+        "base": "timing",
+        "lever": null,
+        "value": null,
+        "quote": "This act shall take effect on January 1, 2026.",
+        "note": "Set by the bill, not modelled: when the act takes effect. As for the bills Glassbox encoded, the stored runs start the change at once; a later start lowers the five-year figure somewhat."
+       }
+      ],
       "not_modelled": [
        {
         "clause": 0,
@@ -25441,11 +25556,6 @@
        {
         "clause": 16,
         "quote": "The spending plan shall be posted to a publicly accessible website in a machine",
-        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
-       },
-       {
-        "clause": 18,
-        "quote": "This act shall take effect on January 1, 2026.",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        }
       ]
@@ -26705,7 +26815,7 @@
    "source": "official",
    "cross_check": null,
    "session": "2025-2026 Legislature",
-   "summary": "57 housing bills in Wisconsin's current record under the written rule; 3 with no final action recorded (3 not reviewed by Glassbox); 0 new or changed since the last check.",
+   "summary": "57 housing bills in Wisconsin's current record under the written rule; 3 still pending, 3 of them not yet read by Glassbox; 0 new or changed since the last check.",
    "new_bills": [
     {
      "number": "AB 1070",
@@ -26723,8 +26833,19 @@
      "mapping": {
       "printers_number": "text",
       "clause_count": 72,
-      "not_modelled_total": 18,
-      "proposals": [],
+      "not_modelled_total": 16,
+      "proposals": [
+       {
+        "id": "adu_setback-18",
+        "rule": "adu_setback",
+        "base": "adu",
+        "lever": "setbacks",
+        "value": "35_ft",
+        "quote": "shoreland setback area unless the expansion would extend more than 35 feet above grade",
+        "note": null,
+        "said": "a 35 foot limit"
+       }
+      ],
       "not_modelled": [
        {
         "clause": 9,
@@ -26757,11 +26878,6 @@
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        },
        {
-        "clause": 18,
-        "quote": "shoreland setback area unless the expansion would extend more than 35 feet above grade",
-        "why": "a 35 foot limit is not a setting the lever offers (local rules, 4 feet, none)"
-       },
-       {
         "clause": 26,
         "quote": "AB1070,3,2 3 59.692 (1k) (a) (intro.) The department may not impair the interest of",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
@@ -26775,11 +26891,6 @@
         "clause": 37,
         "quote": "(ag), (b) , and (bm), requires 11 any approval or imposes any fee or",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
-       },
-       {
-        "clause": 43,
-        "quote": "setback area by operation of a 21 variance granted before July 13, 2015, unless",
-        "why": "a 35 foot limit is not a setting the lever offers (local rules, 4 feet, none)"
        },
        {
         "clause": 50,
@@ -26897,7 +27008,7 @@
      "mapping": {
       "printers_number": "text",
       "clause_count": 101,
-      "not_modelled_total": 26,
+      "not_modelled_total": 27,
       "proposals": [],
       "not_modelled": [
        {
@@ -27021,9 +27132,9 @@
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        },
        {
-        "clause": 93,
-        "quote": "Each community owner shall develop a plan 6 for evacuating the community residents and",
-        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+        "clause": 84,
+        "quote": "The cost of regular maintenance and repair of all roads, sidewalks, parking 14 pads,",
+        "why": "a parking clause the written rules cannot classify as a requirement, a cap or a repeal"
        }
       ]
      }
@@ -27096,7 +27207,7 @@
     "notes_total": 69
    },
    "session": "2025-2026, Special Session 1",
-   "summary": "0 housing bills in California's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox); 0 new or changed since the last check.",
+   "summary": "0 housing bills in California's current record under the written rule; none still pending; 0 new or changed since the last check.",
    "new_bills": [],
    "encoded": [],
    "ended_count": 0
@@ -27114,7 +27225,7 @@
     "notes_total": 0
    },
    "session": "90th Legislature (2027)",
-   "summary": "35 housing bills in Texas's current record under the written rule; 35 with no final action recorded (35 not reviewed by Glassbox); 0 new or changed since the last check.",
+   "summary": "35 housing bills in Texas's current record under the written rule; 35 still pending, 35 of them not yet read by Glassbox; 0 new or changed since the last check.",
    "new_bills": [
     {
      "number": "HB 120",
@@ -27653,7 +27764,7 @@
    "source": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)",
    "cross_check": null,
    "session": "2025-2026 General Assembly",
-   "summary": "0 housing bills in New York's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox); 0 new or changed since the last check.",
+   "summary": "0 housing bills in New York's current record under the written rule; none still pending; 0 new or changed since the last check.",
    "new_bills": [],
    "encoded": [],
    "ended_count": 0
@@ -27666,7 +27777,7 @@
    "source": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)",
    "cross_check": null,
    "session": "104th General Assembly",
-   "summary": "49 housing bills in Illinois's current record under the written rule; 46 with no final action recorded (46 not reviewed by Glassbox); 11 new or changed since the last check.",
+   "summary": "49 housing bills in Illinois's current record under the written rule; 46 still pending, 46 of them not yet read by Glassbox; 11 new or changed since the last check.",
    "new_bills": [
     {
      "number": "HB 1274",
@@ -28370,7 +28481,7 @@
    "source": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)",
    "cross_check": null,
    "session": "2025-2026 Regular Session",
-   "summary": "36 housing bills in Georgia's current record under the written rule; 32 with no final action recorded (32 not reviewed by Glassbox); 1 new or changed since the last check.",
+   "summary": "36 housing bills in Georgia's current record under the written rule; 32 still pending, 32 of them not yet read by Glassbox; 1 new or changed since the last check.",
    "new_bills": [
     {
      "number": "HB 248",
@@ -28864,7 +28975,7 @@
    "source": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)",
    "cross_check": null,
    "session": "2026-2027 Regular Session",
-   "summary": "0 housing bills in New Jersey's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox); 0 new or changed since the last check.",
+   "summary": "0 housing bills in New Jersey's current record under the written rule; none still pending; 0 new or changed since the last check.",
    "new_bills": [],
    "encoded": [],
    "ended_count": 0
@@ -28877,7 +28988,7 @@
    "source": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)",
    "cross_check": null,
    "session": "115th General Assembly",
-   "summary": "0 housing bills in Tennessee's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox); 0 new or changed since the last check.",
+   "summary": "0 housing bills in Tennessee's current record under the written rule; none still pending; 0 new or changed since the last check.",
    "new_bills": [],
    "encoded": [],
    "ended_count": 0
@@ -28890,7 +29001,7 @@
    "source": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)",
    "cross_check": null,
    "session": "2026 Regular Session",
-   "summary": "67 housing bills in Maryland's current record under the written rule; 45 with no final action recorded (45 not reviewed by Glassbox); 1 new or changed since the last check.",
+   "summary": "67 housing bills in Maryland's current record under the written rule; 45 still pending, 45 of them not yet read by Glassbox; 1 new or changed since the last check.",
    "new_bills": [
     {
      "number": "HB 93",
@@ -29579,7 +29690,7 @@
    "source": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)",
    "cross_check": null,
    "session": "2026 Regular Session",
-   "summary": "24 housing bills in Missouri's current record under the written rule; 24 with no final action recorded (24 not reviewed by Glassbox); 0 new or changed since the last check.",
+   "summary": "24 housing bills in Missouri's current record under the written rule; 24 still pending, 24 of them not yet read by Glassbox; 0 new or changed since the last check.",
    "new_bills": [
     {
      "number": "HB 1715",
@@ -29953,7 +30064,7 @@
    "source": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)",
    "cross_check": null,
    "session": "126th General Assembly",
-   "summary": "0 housing bills in South Carolina's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox); 0 new or changed since the last check.",
+   "summary": "0 housing bills in South Carolina's current record under the written rule; none still pending; 0 new or changed since the last check.",
    "new_bills": [],
    "encoded": [],
    "ended_count": 0
@@ -29966,7 +30077,7 @@
    "source": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)",
    "cross_check": null,
    "session": "2026 Regular Session",
-   "summary": "15 housing bills in Alabama's current record under the written rule; 10 with no final action recorded (10 not reviewed by Glassbox); 0 new or changed since the last check.",
+   "summary": "15 housing bills in Alabama's current record under the written rule; 10 still pending, 10 of them not yet read by Glassbox; 0 new or changed since the last check.",
    "new_bills": [
     {
      "number": "HB 401",
@@ -30130,7 +30241,7 @@
    "source": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)",
    "cross_check": null,
    "session": "2026 General Assembly",
-   "summary": "30 housing bills in Connecticut's current record under the written rule; 24 with no final action recorded (24 not reviewed by Glassbox); 1 new or changed since the last check.",
+   "summary": "30 housing bills in Connecticut's current record under the written rule; 24 still pending, 24 of them not yet read by Glassbox; 1 new or changed since the last check.",
    "new_bills": [
     {
      "number": "HB 5162",
@@ -30504,7 +30615,7 @@
    "source": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)",
    "cross_check": null,
    "session": "2026 Regular Session",
-   "summary": "28 housing bills in Mississippi's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox); 4 new or changed since the last check.",
+   "summary": "28 housing bills in Mississippi's current record under the written rule; none still pending; 4 new or changed since the last check.",
    "new_bills": [],
    "encoded": [],
    "ended_count": 28
@@ -30517,7 +30628,7 @@
    "source": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)",
    "cross_check": null,
    "session": "2026 Regular Session",
-   "summary": "0 housing bills in Idaho's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox); 0 new or changed since the last check.",
+   "summary": "0 housing bills in Idaho's current record under the written rule; none still pending; 0 new or changed since the last check.",
    "new_bills": [],
    "encoded": [],
    "ended_count": 0
@@ -30530,7 +30641,7 @@
    "source": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)",
    "cross_check": null,
    "session": "2026 Regular Session",
-   "summary": "22 housing bills in West Virginia's current record under the written rule; 21 with no final action recorded (21 not reviewed by Glassbox); 1 new or changed since the last check.",
+   "summary": "22 housing bills in West Virginia's current record under the written rule; 21 still pending, 21 of them not yet read by Glassbox; 1 new or changed since the last check.",
    "new_bills": [
     {
      "number": "HB 4495",
@@ -30859,7 +30970,7 @@
    "source": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)",
    "cross_check": null,
    "session": "26th Council",
-   "summary": "0 housing bills in District of Columbia's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox); 0 new or changed since the last check.",
+   "summary": "0 housing bills in District of Columbia's current record under the written rule; none still pending; 0 new or changed since the last check.",
    "new_bills": [],
    "encoded": [],
    "ended_count": 0
@@ -30872,7 +30983,7 @@
    "source": "official",
    "cross_check": null,
    "session": "2026 Regular Session",
-   "summary": "16 housing bills in Oregon's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox); 0 new or changed since the last check.",
+   "summary": "16 housing bills in Oregon's current record under the written rule; none still pending; 0 new or changed since the last check.",
    "new_bills": [],
    "encoded": [],
    "ended_count": 16
@@ -30885,7 +30996,7 @@
    "source": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)",
    "cross_check": null,
    "session": "96th General Assembly (2027 Regular)",
-   "summary": "0 housing bills in Arkansas's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox); 0 new or changed since the last check.",
+   "summary": "0 housing bills in Arkansas's current record under the written rule; none still pending; 0 new or changed since the last check.",
    "new_bills": [],
    "encoded": [],
    "ended_count": 0
@@ -30898,7 +31009,7 @@
    "source": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)",
    "cross_check": null,
    "session": "2026 Regular Session",
-   "summary": "11 housing bills in New Mexico's current record under the written rule; 10 with no final action recorded (10 not reviewed by Glassbox); 11 new or changed since the last check.",
+   "summary": "11 housing bills in New Mexico's current record under the written rule; 10 still pending, 10 of them not yet read by Glassbox; 11 new or changed since the last check.",
    "new_bills": [
     {
      "number": "HB 17",
@@ -31062,7 +31173,7 @@
    "source": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)",
    "cross_check": null,
    "session": "2027 Regular Session",
-   "summary": "24 housing bills in Virginia's current record under the written rule; 24 with no final action recorded (24 not reviewed by Glassbox); 24 new or changed since the last check.",
+   "summary": "24 housing bills in Virginia's current record under the written rule; 24 still pending, 24 of them not yet read by Glassbox; 24 new or changed since the last check.",
    "new_bills": [
     {
      "number": "HB 35",
@@ -31436,7 +31547,7 @@
    "source": "official",
    "cross_check": null,
    "session": "91st General Assembly (2025-2026)",
-   "summary": "48 housing bills in Iowa's current record under the written rule; 42 with no final action recorded (42 not reviewed by Glassbox); 1 new or changed since the last check.",
+   "summary": "48 housing bills in Iowa's current record under the written rule; 42 still pending, 42 of them not yet read by Glassbox; 1 new or changed since the last check.",
    "new_bills": [
     {
      "number": "HF 109",
@@ -32080,7 +32191,7 @@
    "source": "official",
    "cross_check": null,
    "session": "84th Session (2027)",
-   "summary": "4 housing bills in Nevada's current record under the written rule; 4 with no final action recorded (4 not reviewed by Glassbox); 0 new or changed since the last check.",
+   "summary": "4 housing bills in Nevada's current record under the written rule; 4 still pending, 4 of them not yet read by Glassbox; 0 new or changed since the last check.",
    "new_bills": [
     {
      "number": "AB 58",
@@ -32154,7 +32265,7 @@
    "source": "official",
    "cross_check": null,
    "session": "2026 Regular Session",
-   "summary": "22 housing bills in Louisiana's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox); 0 new or changed since the last check.",
+   "summary": "22 housing bills in Louisiana's current record under the written rule; none still pending; 0 new or changed since the last check.",
    "new_bills": [],
    "encoded": [],
    "ended_count": 22
@@ -32167,7 +32278,7 @@
    "source": "official",
    "cross_check": null,
    "session": "2026 Regular Session",
-   "summary": "26 housing bills in Kentucky's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox); 0 new or changed since the last check.",
+   "summary": "26 housing bills in Kentucky's current record under the written rule; none still pending; 0 new or changed since the last check.",
    "new_bills": [],
    "encoded": [],
    "ended_count": 26
@@ -32180,7 +32291,7 @@
    "source": "official",
    "cross_check": null,
    "session": "101st Session (2026)",
-   "summary": "15 housing bills in South Dakota's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox); 0 new or changed since the last check.",
+   "summary": "15 housing bills in South Dakota's current record under the written rule; none still pending; 0 new or changed since the last check.",
    "new_bills": [],
    "encoded": [],
    "ended_count": 15
@@ -32193,7 +32304,7 @@
    "source": "official",
    "cross_check": null,
    "session": "2026 Regular Session (second year of the 2025-2026 Legislature)",
-   "summary": "296 housing bills in Hawaii's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox); 0 new or changed since the last check.",
+   "summary": "296 housing bills in Hawaii's current record under the written rule; none still pending; 0 new or changed since the last check.",
    "new_bills": [],
    "encoded": [],
    "ended_count": 296
@@ -32206,7 +32317,7 @@
    "source": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)",
    "cross_check": null,
    "session": "34th Legislature",
-   "summary": "8 housing bills in Alaska's current record under the written rule; 5 with no final action recorded (5 not reviewed by Glassbox); 8 new or changed since the last check.",
+   "summary": "8 housing bills in Alaska's current record under the written rule; 5 still pending, 5 of them not yet read by Glassbox; 8 new or changed since the last check.",
    "new_bills": [
     {
      "number": "HB 80",
@@ -32295,7 +32406,7 @@
    "source": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)",
    "cross_check": null,
    "session": "153rd General Assembly",
-   "summary": "15 housing bills in Delaware's current record under the written rule; 5 with no final action recorded (5 not reviewed by Glassbox); 15 new or changed since the last check.",
+   "summary": "15 housing bills in Delaware's current record under the written rule; 5 still pending, 5 of them not yet read by Glassbox; 15 new or changed since the last check.",
    "new_bills": [
     {
      "number": "HB 39",
@@ -32384,7 +32495,7 @@
    "source": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)",
    "cross_check": null,
    "session": "2026 Regular Session",
-   "summary": "0 housing bills in Rhode Island's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox); 0 new or changed since the last check.",
+   "summary": "0 housing bills in Rhode Island's current record under the written rule; none still pending; 0 new or changed since the last check.",
    "new_bills": [],
    "encoded": [],
    "ended_count": 0
@@ -32397,7 +32508,7 @@
    "source": "official",
    "cross_check": null,
    "session": "2025-2026 Regular Session",
-   "summary": "40 housing bills in Vermont's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox); 0 new or changed since the last check.",
+   "summary": "40 housing bills in Vermont's current record under the written rule; none still pending; 0 new or changed since the last check.",
    "new_bills": [],
    "encoded": [],
    "ended_count": 40
@@ -32410,7 +32521,7 @@
    "source": "official",
    "cross_check": null,
    "session": "2026 Budget Session",
-   "summary": "10 housing bills in Wyoming's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox); 0 new or changed since the last check.",
+   "summary": "10 housing bills in Wyoming's current record under the written rule; none still pending; 0 new or changed since the last check.",
    "new_bills": [],
    "encoded": [],
    "ended_count": 10
@@ -32423,7 +32534,7 @@
    "source": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)",
    "cross_check": null,
    "session": "132nd Legislature",
-   "summary": "0 housing bills in Maine's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox); 0 new or changed since the last check.",
+   "summary": "0 housing bills in Maine's current record under the written rule; none still pending; 0 new or changed since the last check.",
    "new_bills": [],
    "encoded": [],
    "ended_count": 0
@@ -32436,7 +32547,7 @@
    "source": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)",
    "cross_check": null,
    "session": "109th Legislature",
-   "summary": "0 housing bills in Nebraska's current record under the written rule; 0 with no final action recorded (0 not reviewed by Glassbox); 0 new or changed since the last check.",
+   "summary": "0 housing bills in Nebraska's current record under the written rule; none still pending; 0 new or changed since the last check.",
    "new_bills": [],
    "encoded": [],
    "ended_count": 0
@@ -32449,7 +32560,7 @@
    "source": "LegiScan (legiscan.com, a third party; data under CC BY 4.0)",
    "cross_check": null,
    "session": "69th Legislative Assembly",
-   "summary": "8 housing bills in North Dakota's current record under the written rule; 6 with no final action recorded (6 not reviewed by Glassbox); 8 new or changed since the last check.",
+   "summary": "8 housing bills in North Dakota's current record under the written rule; 6 still pending, 6 of them not yet read by Glassbox; 8 new or changed since the last check.",
    "new_bills": [
     {
      "number": "HB 1362",

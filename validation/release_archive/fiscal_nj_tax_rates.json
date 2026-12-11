@@ -1,0 +1,9 @@
+{
+  "source_id": "fiscal_nj_tax_rates",
+  "note": "terms_basis and release_label values starting '#' are keys of 'texts' in the index",
+  "releases": [
+    {"source_id":"fiscal_nj_tax_rates","file":"1040i.pdf","url":"https://www.nj.gov/treasury/taxation/pdf/current/1040i.pdf","downloaded_at":"2026-12-10T23:32:06.273501+00:00","download_date":"2026-12-10","date_basis":"recorded at acquisition","archived_at":"2026-12-10T23:32:06.273537+00:00","sha256":"e7128095ef267599c4b09904b1824d1601e4174cc4b3a4519ad60141d3d95dc4","bytes":1122723,"archive_path":"fiscal_nj_tax_rates/2026-12-10/1040i.pdf","release_label":"#1f0bd53d25","publisher_last_modified":"Mon, 07 Dec 2026 14:25:44 GMT","terms_basis":"#8e9f5171b0"},
+    {"source_id":"fiscal_nj_tax_rates","file":"salestax.html","url":"https://www.nj.gov/treasury/taxation/salestax.shtml","downloaded_at":"2026-12-10T23:31:56.647232+00:00","download_date":"2026-12-10","date_basis":"recorded at acquisition","archived_at":"2026-12-10T23:31:56.647326+00:00","sha256":"b6d21277152b28a163f8ad860ac27075c17c2cbf5ddc268ee125447d52125650","bytes":50109,"archive_path":"fiscal_nj_tax_rates/2026-12-10/salestax.html","release_label":"#1f0bd53d25","publisher_last_modified":null,"terms_basis":"#8e9f5171b0"},
+    {"source_id":"fiscal_nj_tax_rates","file":"taxtables.html","url":"https://www.nj.gov/treasury/taxation/taxtables.shtml","downloaded_at":"2026-12-10T23:32:01.563111+00:00","download_date":"2026-12-10","date_basis":"recorded at acquisition","archived_at":"2026-12-10T23:32:01.563143+00:00","sha256":"cbae40ed63665522abd38312f5b88292e9a755a7dae8a245e123bd99f38c8dd1","bytes":53512,"archive_path":"fiscal_nj_tax_rates/2026-12-10/taxtables.html","release_label":"#1f0bd53d25","publisher_last_modified":null,"terms_basis":"#8e9f5171b0"}
+  ]
+}
