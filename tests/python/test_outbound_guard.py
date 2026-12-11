@@ -146,6 +146,8 @@ SHELL_THIRD_PARTY = {
     ".github/workflows/ci.yml": "GitHub actions (checkout, setup-node, setup-uv, upload-artifact; GitHub's runner); the SBOM tools run "
                                 "through make sbom (see Makefile); no email",
     ".github/workflows/codeql.yml": "gh api repos/<repo> (GitHub API with the job token; gh's agent); no email",
+    "tools/release/gates_evidence.sh": "gh api -X GET (GitHub API, read-only, with the signed-in user's gh token; gh's agent): the "
+                                       "repository's visibility, license, security settings, open alerts and workflow runs; no email",
 }
 SHELL_TOOLS = re.compile(r"(?<![\w.-])(uv sync|uvx|npm ci|npm install|npx --yes|npx -y|gh api|pip install|uses: actions/)")
 # TypeScript/JavaScript: browser or Node network calls. Each allowed file, why, and how many calls it may hold.
