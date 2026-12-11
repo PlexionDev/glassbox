@@ -36,7 +36,7 @@ export interface IndexState {
 }
 
 /** A state with no bundle: held back (Montana) or not built yet. */
-export interface IndexHeld { abbr: string; name: string; fips: string; level: "not yet"; label: string; reason: string }
+export interface IndexHeld { abbr: string; name: string; level: "not yet"; label: string; reason: string }
 
 export interface CoverageIndex {
   states: IndexState[];

@@ -57,7 +57,7 @@ export function buildIndex(root = ROOT): CoverageIndex {
   for (const r of [...ledger].sort((a, b) => a.name.localeCompare(b.name))) {
     if (listed.has(r.state)) continue;
     const h = held.find((x) => x.abbr === r.state);
-    rest.push({ abbr: r.state, name: r.name, fips: ALL_FIPS[r.state] ?? "", level: "not yet", label: "Not yet",
+    rest.push({ abbr: r.state, name: r.name, level: "not yet", label: "Not yet",
       reason: h ? h.label : "No bill or reform results for this state are on this site yet; the national map shows its current-law path." });
   }
   index.not_covered = rest;

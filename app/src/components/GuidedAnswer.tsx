@@ -122,7 +122,7 @@ export function GuidedAnswer() {
             ))}
           </div>}
           {stateAbbr && index?.states.find((s) => s.abbr === stateAbbr)?.coverage && <p className="step-note" data-coverage={index.states.find((s) => s.abbr === stateAbbr)!.coverage!.level}>Coverage: {coverageText(index.states.find((s) => s.abbr === stateAbbr)!.coverage)}</p>}
-          {index && <p className="step-note">Bill and reform results are here for {index.states.length > 8 ? statesCount(index.states.map((s) => s.abbr)) : andList(index.states.map((s) => s.name))}.{(index.not_covered ?? []).filter((x) => /held back/.test(x.reason)).map((x) => ` ${x.reason}`).join("")} For every state, the <a href={`${BASE}national/`}>national map</a> shows its current-law path.</p>}
+          {index && <p className="step-note">Bill and reform results are here for {andList(index.states.length > 8 ? [statesCount(index.states.map((s) => s.abbr))] : index.states.map((s) => s.name))}.{(index.not_covered ?? []).filter((x) => /held back/.test(x.reason)).map((x) => ` ${x.reason}`).join("")} For every state, the <a href={`${BASE}national/`}>national map</a> shows its current-law path.</p>}
         </fieldset>
 
         {stateAbbr && (

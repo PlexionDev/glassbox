@@ -27,7 +27,7 @@ const RUN_CH: Record<"house" | "senate", "lower" | "upper"> = { house: "lower", 
 
 const tri = (x: J | null | undefined): Triple | null => (x && typeof x.p50 === "number" ? [x.p10, x.p50, x.p90] : null);
 const at = (doc: J, ptr: string): J => ptr.split("/").slice(1).reduce((x: J, t) => x?.[t.replace(/~1/g, "/").replace(/~0/g, "~")], doc);
-const polys = (g: { type: string; coordinates: any }): number[][][] => // eslint-disable-line @typescript-eslint/no-explicit-any
+const polys = (g: J): number[][][] => // eslint-disable-line @typescript-eslint/no-explicit-any
   (g.type === "Polygon" ? [g.coordinates] : g.coordinates).map((p: number[][][]) => p.map((r) => encodeRing(r, SCALE)).filter((r) => r.length >= 6)).filter((p: number[][]) => p.length);
 
 export function buildMap(abbr: string, created: string, root = ROOT, log: (s: string) => void = () => {}): MapFile {
