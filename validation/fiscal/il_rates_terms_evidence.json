@@ -37,6 +37,12 @@
     "accessed_utc": "2026-12-10T23:38:34Z",
     "verdict": "error",
     "reason": "RobotsUnavailable: https://ilga.gov/robots.txt: robots unavailable (URLError); try again later"
+   },
+   {
+    "url": "https://www.ilga.gov/legislation/ilcs/ilcs.asp",
+    "accessed_utc": "2026-12-11T00:07:35Z",
+    "verdict": "error",
+    "reason": "RobotsUnavailable: https://www.ilga.gov/robots.txt: robots unavailable (URLError); try again later"
    }
   ]
  }
