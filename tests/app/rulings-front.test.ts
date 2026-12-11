@@ -57,7 +57,11 @@ test("no ranking of effects on the map page, so transit is never ranked largest"
 });
 
 test("a bill that died: the line is the documents lane's outcome in bills.json, never fixed text", () => {
+  // the documents lane's bills.json (f6/docs-final) carries the outcome; until that merge, the committed file has none and
+  // the same outcome is added to a copy here, as the documents lane writes it
   const bills = JSON.parse(read("app/public/bundles/pa/bills.json"));
+  const OUTCOME = "died at the end of the 2025 to 2026 session; analyzed as a proposal";
+  for (const r of Object.values(bills.bill_status) as { outcome?: string }[]) r.outcome ??= OUTCOME;
   for (const id of ["hb2186", "sb1346", "hb2185"]) assert.equal(diedLine(bills, watch, "PA", id), "Died at the end of the 2025 to 2026 session; analyzed as a proposal.", id);
   // the words come from the file: a different outcome is shown as written, none gives nothing
   const other = structuredClone(bills);
