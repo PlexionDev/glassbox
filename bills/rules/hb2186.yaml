@@ -7,15 +7,18 @@ title: "Amends Title 53 (Municipalities Generally): adds Chapter 63, Accessory D
 chamber: House
 prime_sponsor: "Rep. John Inglis (House District 38)"
 status:
-  as_of: "2026-10-16"
+  as_of: "2026-12-01"
   source_url: https://www.palegis.us/legislation/bills/2025/hb2186
   last_action: "In the Senate: referred to Urban Affairs and Housing, June 5, 2026"
+  # Paul's ruling of 2026-12-10: a bill that died is said so in these exact words everywhere (bill watch, official record read 2026-12-01)
+  outcome: "died at the end of the 2025 to 2026 session; analyzed as a proposal"
   history:
     - "PN 2842: referred to House Housing and Community Development, Feb. 2, 2026"
     - "PN 3173: reported as amended, April 13, 2026"
     - "PN 3373: second consideration with amendments, May 6, 2026"
     - "Third consideration and final passage, June 1, 2026 (139-62)"
     - "In the Senate: referred to Urban Affairs and Housing, June 5, 2026"
+    - "Session ended Nov. 30, 2026 with no final action (official bill record, read Dec. 1, 2026)"
 scenario: adu_benchmark
 overlay_note: >-
   HB 2186's own bill run (D-175): the Pennsylvania ADU run with no municipality excluded (the bill covers

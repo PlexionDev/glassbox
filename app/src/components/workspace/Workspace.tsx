@@ -313,7 +313,7 @@ export function Workspace() {
   // D-414: the funnel and lens setting the stored run is shown under (its id, or the id with "__detached")
   const runKey = resolved.kind === "exact" ? f5SettingKey(lv, resolved.run, resolved.scenario) : null;
   const f5r = st === "PA" && f5.state === "ready" && !na ? (() => {
-    // likely built as the answer reads it (chosen economy), from the same settings the funnel shows
+    // likely permitted as the answer reads it (chosen economy), from the same settings the funnel shows
     const setting = f5Setting(view.policy, runKey, [f5.files]);
     const official = setting === "official";
     const c = official ? forecastFor(ws, view.geo, view.policy, view.economy)?.addedFive ?? null : forecast?.addedFive ?? null;
@@ -562,14 +562,14 @@ export function Workspace() {
         </section>
 
         <section className="ws-card ws-funnel" aria-labelledby="ws-fun-title">
-          <h2 id="ws-fun-title" className="ws-h2">Funnel: homes the bill allows to homes likely built</h2>
+          <h2 id="ws-fun-title" className="ws-h2">Funnel: homes the bill allows to homes likely permitted</h2>
           {st === "PA" && na ? <p className="ws-na" data-not-available="figure">{na}</p> : st === "PA" ? <>
             <Funnel f5={f5} w={ws} wYours={wsE} runKey={runKey} yours={yours} geo={view.geo} policy={view.policy} areaName={name}
               addedFive={forecastFor(ws, view.geo, view.policy, "typical")?.addedFive ?? null}
               addedFiveYours={runKey ? forecastFor(wsE, view.geo, view.policy, "typical")?.addedFive ?? null : null} />
             {view.economy !== "typical" && <p className="ws-note">The funnel is shown for the typical economy, whatever the economy chosen above.</p>}
           </> : <NhPencils geo={view.geo} />}
-          <PanelSources panel="funnel" figure={`${name}: homes the bill allows to homes likely built`} topic={st === "PA" ? "funnel" : "nh"} lines={[read(src.funnel)]} />
+          <PanelSources panel="funnel" figure={`${name}: homes the bill allows to homes likely permitted`} topic={st === "PA" ? "funnel" : "nh"} lines={[read(src.funnel)]} />
         </section>
 
         <section className="ws-card ws-outputs" aria-labelledby="ws-out-title">

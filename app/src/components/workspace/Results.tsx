@@ -62,7 +62,7 @@ export function Results({ answers, choice, policyLabel, kind, forecast, w, econo
   return (
     <div className="ws-results">
       {f5 && <section className="ws-res-block" aria-labelledby="ws-rf">
-        <h3 id="ws-rf" className="ws-h3">From unlocked to likely built{tag}</h3>
+        <h3 id="ws-rf" className="ws-h3">From unlocked to likely permitted{tag}</h3>
         <FunnelStages pick={f5.funnel} />
       </section>}
 
