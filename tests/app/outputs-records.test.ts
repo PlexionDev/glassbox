@@ -25,7 +25,9 @@ test("noCodes matches the R14 checker's rule on the same cases (tests/python/tes
   for (const [s, want] of cases) assert.equal(noCodes(s), want, s);
 });
 
-test("no output shows a code, and the answer range is an 80% range with its one-in-five meaning", () => {
+// D-480 (judging panel, 2026-12-10): the range is described as four in five of the simulated futures, not as a promised
+// hit rate; how often such ranges held the real count is the Track record line.
+test("no output shows a code, and the answer range is an 80% range with its four-in-five meaning", () => {
   const geo: Geo = { kind: "state", id: null };
   for (const policy of ["hb2186", "hb2185"] as PolicyId[]) for (const kind of DOC_KINDS.map((d) => d.id)) {
     const c = makeCtx(bundles(geo), { geo, policy, economy: "typical", user: {} });
@@ -33,8 +35,9 @@ test("no output shows a code, and the answer range is an 80% range with its one-
     const text = d.blocks.map((b) => ("segs" in b ? segsText(b.segs) : JSON.stringify(b))).join(" ");
     assert.doesNotMatch(text, CODE, `${policy} ${kind}`);
     if (kind === "memo" || kind === "summary") {
-      assert.match(text, /80% range [\d,]+ to [\d,]+ \(one chance in five it falls outside\)/, `${policy} ${kind}`);
+      assert.match(text, /80% range [\d,]+ to [\d,]+ \(four in five simulated futures\)/, `${policy} ${kind}`);
       assert.doesNotMatch(text, /\bbetween [\d,]+ and [\d,]+/, `${policy} ${kind}: a range without its label`);
+      assert.doesNotMatch(text, /one chance in five it falls outside/, `${policy} ${kind}: no hit-rate promise`);
     }
   }
 });

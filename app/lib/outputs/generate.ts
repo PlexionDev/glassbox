@@ -20,7 +20,9 @@ import { ECONOMY_LABEL } from "../answers.ts";
 import type { AccuracyFile } from "../accuracy.ts";
 import { accuracyFor, caseName, MECHANISM } from "../accuracy.ts";
 import { effectiveSettings, evidenceLabels, ledger, overlayWorkspace, POLICY_LEVERS, resolveLevers, resultLabel, settingText, type LeversFile, type Resolved, type Settings } from "../levers.ts";
-import { caveatSet, confidencePlain } from "../results.ts";
+import { caveatSet } from "../results.ts";
+import { AREA_NOTE, BASELINE_DATA, FACT_LABELS, RANGE_CHANCE, plainLimit, TRACK_WORDS, YOURS_NOTE, dataFact, dataFacts, templateParts, trackFact, trackFacts } from "../knownFacts.ts";
+import { BACKTEST_IDS, backtests, type DisplayFiguresFile } from "../displayFigures.ts";
 import { E191_NOTE, REACH_READINGS, reachOf, uncertainReachText } from "../scope.ts";
 import { stripPlanning } from "../plain.ts";
 import { forecastFor, type Cite, type Geo, type HistoryFile, type PolicyId, type WorkspaceFile } from "../workspace.ts";
@@ -50,6 +52,9 @@ export interface Bundles {
   traps: { traps: { id: string; name: string; applies_to: string[]; address: { study?: string } }[] };
   /** Public budgets (bundles/pa/fiscal.json, a pruned copy of validation/fiscal/fiscal_42.json; D-357). */
   fiscal: FiscalBundle;
+  /** D-480: the figures shown beside ranges (bundles/display_figures.json), for the measured back-test hit rates; absent
+   *  in a build without it (the track record then names no figure). */
+  figs?: DisplayFiguresFile | null;
   /** D-402: each scenario's district public budgets (bundles/pa/fiscal_districts/<scenario>.json), for a district. */
   fiscalDistricts?: Record<string, unknown>;
   /** The district bundle's summaries (bundles/pa/districts/draws.json): the paired HB 2186 minus SB 1346 difference by district. */
@@ -88,7 +93,7 @@ export function sourcePaths(geo: Geo): Record<string, string> {
   return {
     ws: `${B}/pa/workspace.json`, hist: `${B}/pa/history.json`, ans: `${B}/pa/answers.json`, acc: `${B}/accuracy.json`, lv: `${B}/pa/levers.json`,
     bills: `${B}/pa/bills.json`, place: placePath(geo), stplace: `${B}/pa/places/state/42.json`, lit: "knowledge/econ-style/sources.json", traps: "knowledge/traps/catalog.json",
-    fiscal: `${B}/pa/fiscal.json`, pair: `${B}/pa/districts/draws.json`,
+    fiscal: `${B}/pa/fiscal.json`, pair: `${B}/pa/districts/draws.json`, figs: `${B}/display_figures.json`,
   };
 }
 
@@ -154,7 +159,7 @@ export function makeCtx(b: Bundles, v: OutView): Ctx {
   const dkey = v.geo.kind === "house" || v.geo.kind === "senate" ? scenarioFor(b.fiscal, v.policy)?.key ?? null : null;
   const fiscald = dkey ? b.fiscalDistricts?.[dkey] : undefined;
   const paths: Record<string, string> = { ...sourcePaths(v.geo), ...f5p, ...(fiscald ? { fiscald: districtFile("pa", dkey!) } : {}) };
-  const r = new PlainReader({ ws: b.ws, hist: b.hist, ans: b.ans, acc: b.acc, lv: b.lv, bills: b.bills, place: b.place, stplace: b.stplace, lit: b.lit, traps: b.traps, fiscal: b.fiscal, pair: b.pair, ...(fiscald ? { fiscald } : {}),
+  const r = new PlainReader({ ws: b.ws, hist: b.hist, ans: b.ans, acc: b.acc, lv: b.lv, bills: b.bills, place: b.place, stplace: b.stplace, lit: b.lit, traps: b.traps, fiscal: b.fiscal, pair: b.pair, ...(fiscald ? { fiscald } : {}), ...(b.figs ? { figs: b.figs } : {}),
     ...(b.f5 ? { fi: b.f5.fi, fa: b.f5.fa, pi: b.f5.pi, pa: b.f5.pa, ...(b.f5.la ? { la: b.f5.la } : {}) } : {}) }, paths);
   const ci = b.ans.choices.findIndex((c) => c.id === v.policy);
   const choice = v.policy === "current" ? null : b.ans.choices[ci] ?? null;
@@ -197,7 +202,9 @@ export function makeCtx(b: Bundles, v: OutView): Ctx {
 
 const NA = "no figure";
 /** D-428: what an 80% range means, beside the answer's range in every document. */
-const ONE_IN_FIVE = " (one chance in five it falls outside)";
+// D-480 (judging panel): the range is a statement about the simulated futures, not a promise about real outcomes; how
+// often such ranges held the real count is in the track-record line
+const ONE_IN_FIVE = " (four in five simulated futures)";
 const p = (...segs: Seg[]): Block => ({ b: "p", segs });
 const h2 = (...segs: Seg[]): Block => ({ b: "h", level: 2, segs });
 const h3 = (...segs: Seg[]): Block => ({ b: "h", level: 3, segs });
@@ -272,9 +279,41 @@ function caveatsFull(c: Ctx, brief = false): Block[] {
   return items.length ? [h2("Caveats in full"), { b: "list", items }] : [];
 }
 
-function confidenceBlock(c: Ctx): Block[] {
-  const s = confidencePlain(c.b.ans, c.choice, c.v.economy, { state: c.v.geo.kind === "state", kind: c.resolved.kind });
-  return s ? [p(s)] : [];
+/**
+ * D-480: what is known about the answer, in three short lines (range, data, track record; lib/knownFacts.ts), in place
+ * of the withdrawn confidence label. The range is the answer's own anchored range; the data and track-record lines are
+ * template text with no digit (the track record names no case here, since the case labels carry years). An area below
+ * the state, or your own settings, gets one note instead.
+ */
+function knownBlock(c: Ctx): Block[] {
+  const f = forecast(c);
+  if (c.choice && (f?.notAvailable ?? c.choice.not_available)) return [];
+  if (c.yours && c.choice) return [p(YOURS_NOTE)];
+  const q = c.fig((c.choice ? f?.addedFive : f?.currentFive) ?? null);
+  if (!q) return [];
+  const bt = c.b.figs ? backtests(c.b.figs) : null;
+  const range: Seg[] = [`${FACT_LABELS.range}: Between `, q[0], " and ", q[2], ` ${RANGE_CHANCE}.`];
+  // a county's current-law range was back-tested as a county range; other areas below the state were not
+  if (c.v.geo.kind === "county" && !c.choice && bt) {
+    return [{ b: "list", items: [range, [`${FACT_LABELS.data}: ${BASELINE_DATA}`], [`${FACT_LABELS.track}: `, ...btSegs(c, TRACK_WORDS.baseline_county, "county")]] }];
+  }
+  if (c.v.geo.kind !== "state") return [p(AREA_NOTE)];
+  const data = c.choice ? dataFact(dataFacts(c.b.ans, c.choice)) : BASELINE_DATA;
+  const track: Seg[] = c.choice
+    ? [trackFact(trackFacts(c.b.ans, c.choice), { names: false }), ...(bt ? [" ", ...btSegs(c, TRACK_WORDS.reform_range, "state")] : [])]
+    : bt ? btSegs(c, TRACK_WORDS.baseline_state, "state") : [TRACK_WORDS.baseline];
+  return [{ b: "list", items: [range, [`${FACT_LABELS.data}: ${data}`], [`${FACT_LABELS.track}: `, ...track]] }];
+}
+/** A track-record template with each measured hit rate anchored on the figures file (its value under the shown rule). */
+function btSegs(c: Ctx, t: string, level: "state" | "county"): Seg[] {
+  const ids: Record<string, string> = BACKTEST_IDS[level];
+  return templateParts(t).map((x) => {
+    if (typeof x === "string") return x;
+    const id = ids[x.key];
+    if (!id) throw new Error(`known facts: no figure for {${x.key}}`);
+    const f = c.b.figs!.figures[id]!;
+    return c.r.n("figs", `/figures/${id}/value`, "pct", f.dp ?? 0);
+  });
 }
 
 function fiveYearRows(c: Ctx, geo: Geo, label: Seg[]): Seg[][][] {
@@ -536,11 +575,11 @@ function driversBlocks(c: Ctx): Block[] {
 function limitsBlocks(c: Ctx): Block[] {
   const items: Seg[][] = [];
   if (c.choice) c.choice.limits.forEach((_, j) => items.push([c.r.q("ans", `/choices/${c.ci}/limits/${j}`)]));
-  c.b.ans.limits.forEach((_, j) => items.push([c.r.q("ans", `/limits/${j}`)]));
+  c.b.ans.limits.forEach((l, j) => items.push([plainLimit(l) !== l ? plainLimit(l) : c.r.q("ans", `/limits/${j}`)]));
   if (c.district) items.push([c.v.policy === "tod"
     ? "District figures: each county's simulated transit homes are split over its district parts by the homes near major stops, the same basis as the funnel, so a district with no station area gets none; district ranges are a share of county ranges."
     : "District figures: each county's simulated homes are split over its district parts by where homes were built, as in the published district results; district ranges are a share of county ranges."]);
-  if (c.v.geo.kind !== "state") items.push(["Confidence is graded for the statewide result; this area's figure is a share of it."]);
+  if (c.v.geo.kind !== "state") items.push([AREA_NOTE]);
   return [h2("Limits"), { b: "list", items }];
 }
 
@@ -626,7 +665,7 @@ export function districtScopeBlocks(c: Ctx): Block[] {
   if (!c.district) return [];
   return [h2("What a district document has, and what it does not"),
     p("Available for this district: the homes likely to be permitted over five years if nothing changes and with the policy, each with its ", I80, " range; the same by year; permits by building type over time; the area today from the Census American Community Survey; the district's share of the statewide added homes", PAIR[c.v.policy] ? "; and the paired difference between the House and Senate ADU bills" : "", "."),
-    p("Counted for the state or the county, not for a district: the split of added homes by building type, the confidence grade and the assumption sensitivity. Public budgets for a district are shared from the county by the district's share of added homes, draw by draw. District figures are each county's simulated homes shared out to its district parts by where homes were built in recent years, so a district range is a share of county ranges, not a separate estimate.")];
+    p("Counted for the state or the county, not for a district: the split of added homes by building type, what is known about the result (its data and track record) and the assumption sensitivity. Public budgets for a district are shared from the county by the district's share of added homes, draw by draw. District figures are each county's simulated homes shared out to its district parts by where homes were built in recent years, so a district range is a share of county ranges, not a separate estimate.")];
 }
 
 // ---------------------------------------------------------------- public budgets (D-357)
@@ -748,7 +787,7 @@ function paramSegs(c: Ctx, j: number): Seg[] {
 
 export function districtReport(c: Ctx): Doc {
   return docOf(c, "report", [
-    p(...answerSegs(c)), ...caveatShort(c), ...reachNoteBlocks(c), ...confidenceBlock(c),
+    p(...answerSegs(c)), ...caveatShort(c), ...reachNoteBlocks(c), ...knownBlock(c),
     h2(...c.name, " today"), todayTable(c, "area-today"),
     h2("Permits over time, by type, against the state"), chartBlock(c, "chart-permits", "permits-by-year"), ...historyBlocks(c, "permits-by-year"),
     h2("If nothing changes"), p("The current-law path: ", ...range(c.fig(forecast(c)?.currentFive ?? null)), " over five years (", ...c.period, ")."), byYearTable(c, "path-by-year"),
@@ -771,7 +810,7 @@ function staffQuestions(): Block[] {
   return [h2("Questions staff may hear"), { b: "list", items: [
     ["Is this the number of homes the law allows? No. It is homes likely to be permitted over five years, relative to current law. The law allows far more than are likely permitted; the gap is costs, owners' choices, demand and time."],
     ["Does it count homes that would have been built anyway? No. Those are in the current-law path and are subtracted, on the same simulated futures."],
-    ["How sure is it? The range is the answer. The confidence line above grades it, and the limits and caveats say where it may run high or low."],
+    ["How sure is it? The range is the answer. The lines under it say what data it is built on and how this kind of reform has done against past reforms; the limits and caveats say where it may run high or low."],
     ["Who benefits? The figures count homes, not who can afford them. Glassbox does not measure rents or prices."],
   ] }];
 }
@@ -799,7 +838,7 @@ export function briefingMemo(c: Ctx): Doc {
   const runs = howMadeBlocks(c, false).filter((b) => b.b === "list");
   return docOf(c, "memo", [
     p("To: members and staff. From: Glassbox (generated from the published runs). Subject: ", ...c.policy, " in ", ...c.name, "."),
-    h2("Bottom line"), p(...answerSegs(c)), ...caveatShort(c, mm ? " More: see Caveats in full." : " More: the caveats in full are in the district report."), ...reachNoteBlocks(c), ...confidenceBlock(c),
+    h2("Bottom line"), p(...answerSegs(c)), ...caveatShort(c, mm ? " More: see Caveats in full." : " More: the caveats in full are in the district report."), ...reachNoteBlocks(c), ...knownBlock(c),
     ...(c.choice ? [p("If nothing changes (current law): ", ...range(c.fig(f?.currentFive ?? null)), " over five years (", ...c.period, ").")] : []),
     h2("Key figures"), fiveYearTable(c, "key-figures"),
     ...(c.choice ? [h2("The policy"), ...policyDesc(c), ...billStatusBlocks(c), ...senateAduLine(c)] : []),

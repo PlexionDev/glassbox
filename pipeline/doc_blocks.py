@@ -264,7 +264,7 @@ def ma_retrocasts(c: Ctx) -> str:
     cases = c.s["card"].v("/retrocasts")
     ci, _, _, _ = coverage_rows(c)
     inside = sum(1 for r in cases if r.get("inside_80pct"))
-    segs: list = ["Ranges are ", Lit("interval", "80%"), " ranges: by design, about one real outcome in five falls outside them. Baseline "
+    segs: list = ["Ranges are ", Lit("interval", "80%"), " ranges of the simulated futures, not a promised hit rate. Baseline "
                   "ranges are set from the tool's own errors on past years, back-tested on revised historical data; on the origin-safe start years ",
                   *pct(c, "hum", f"/criteria/0/rows/{ci}/coverage_80"), " of county outcomes fell inside. The track record for reforms "
                   "is small: every scored past reform was used during tuning, so none is an independent test (validation/calibration_card.json). "

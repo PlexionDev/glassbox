@@ -58,6 +58,15 @@ export function citeText(p: StatePanelFile, c: PanelCite | null | undefined): st
 export function rankedCounties(p: StatePanelFile): StatePanelFile["baseline"]["counties"] {
   return [...p.baseline.counties].sort((a, b) => b.five_year.q[1] - a.five_year.q[1] || a.name.localeCompare(b.name));
 }
+/**
+ * D-480: the panel sentences as shown, with the withdrawn confidence words put plainly (bundles built before D-480
+ * still carry "Low confidence for every lot-based scenario" and "; low confidence."; app/scripts/build-state-panels.ts
+ * now writes these same words, so a rebuilt bundle passes through unchanged).
+ */
+export const THIN_LOTS = "Every lot-based scenario is built on statewide averages:";
+export function panelPlain(s: string): string {
+  return s.replace(/^Low confidence for every lot-based scenario:/, THIN_LOTS).replace(/; low confidence\.$/, "; a rough figure.");
+}
 export function filledClass(f: string): string {
   return f.split(",")[0]!.trim().replace(/\s+/g, "-");
 }

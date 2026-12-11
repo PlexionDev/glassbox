@@ -4,14 +4,15 @@
  *
  * What: types for app/public/bundles/<abbr>/answers.json (written by app/scripts/build-bundles.ts from
  *       committed-format run JSON, outputs/app-runs/), and helpers: chance of exceeding a threshold from
- *       the run's quantile grid (any added homes; the meaningful threshold), the confidence label (the lowest of
- *       the range-width, data-tier and validation grades, app/display_rules.json, D-174), the guided-answer
- *       sentence and the "why" line.
+ *       the run's quantile grid (any added homes; the meaningful threshold), the data-tier and validation grades
+ *       the bundle builder stores (app/display_rules.json, D-174), the guided-answer sentence and the "why" line.
+ *       Since D-480 no single high, medium or low label is shown: lib/knownFacts.ts words what the grades rest on.
  * Why:  every number on screen comes from one run and carries its run ID and command (CLAUDE.md §18).
  *       The helpers compute nothing new from the model: they read quantiles the run already wrote.
  * Inputs/outputs: plain JSON values; no I/O.
  */
 import { formatCount } from "./stats.ts";
+import { plainReason } from "./knownFacts.ts";
 
 export const ANSWERS_SCHEMA_MAJOR = 0;
 
@@ -169,7 +170,6 @@ export interface Choice {
 
 export type Grade = "high" | "medium" | "low";
 export interface GradedInput { grade: Grade; reason: string }
-export interface ConfidenceInput extends GradedInput { input: "range" | "data" | "validation"; label: string }
 
 /** app/display_rules.json (D-174), copied into every bundle so the screen prints the cutoffs it uses. */
 export interface DisplayRules {
@@ -182,7 +182,8 @@ export interface DisplayRules {
   };
   confidence: {
     levels: Grade[];
-    combine: "lowest";
+    /** D-480: "not shown" (no combined label); bundles built before it say "lowest". */
+    combine: "lowest" | "not shown";
     combine_plain: string;
     range: { label: string; plain: string; high_max_ratio: number; medium_max_ratio: number; low_if_low_end_at_or_below_zero: boolean };
     data: {
@@ -268,20 +269,11 @@ export function oddsThreshold(baseline: Quant, share: number): number {
   return Math.round(baseline.p50 * share);
 }
 
-// ---------------------------------------------------------------- confidence (display rules, D-174)
+// ---------------------------------------------------------------- grades (display rules, D-174; worded by lib/knownFacts.ts, D-480)
 
 const GRADE_ORDER: Record<Grade, number> = { high: 2, medium: 1, low: 0 };
 export function lowestGrade(gs: Grade[]): Grade {
   return gs.reduce<Grade>((a, g) => (GRADE_ORDER[g] < GRADE_ORDER[a] ? g : a), "high");
-}
-
-/** Range-width grade: the 80% range's high end over its low end, against the published cutoffs. */
-export function rangeGrade(rules: DisplayRules, q: Quant): { grade: Grade; ratio: number | null; reason: string } {
-  const r = rules.confidence.range;
-  if (q.p10 <= 0) return { grade: "low", ratio: null, reason: "the low end of the 80% range is zero or below" };
-  const ratio = q.p90 / q.p10;
-  const grade: Grade = ratio <= r.high_max_ratio ? "high" : ratio <= r.medium_max_ratio ? "medium" : "low";
-  return { grade, ratio, reason: `the high end of the 80% range is ${ratio.toFixed(1)} times its low end` };
 }
 
 /**
@@ -333,10 +325,10 @@ export function dataGrade(rules: DisplayRules, tier: string, mechanism: string, 
   return { grade, reason: parts.join("; ") };
 }
 
-/** D-429: the one line that says why a result's confidence was lowered for borrowed zoning, or null. */
+/** D-429, D-480: the one line that says where the zoning share is borrowed, with the county count, or null. */
 export function zoningLine(c: Choice): string | null {
   const m = BORROWED.exec(c.confidence_inputs.data.reason);
-  return m ? `Confidence lowered one step: the share of land zoned for single homes only is borrowed from similar places in ${m[1]} of the ${m[2]} counties the model fits, not measured there.` : null;
+  return m ? `Zoning borrowed, not measured: the share of land zoned for single homes only comes from similar places in ${m[1]} of the ${m[2]} counties the model fits.` : null;
 }
 
 /** One retrocast as validation/humming.json criterion 5 lists it (only the fields read here). */
@@ -369,20 +361,6 @@ export function validationGrade(rules: DisplayRules, mechanism: string, retrocas
     return { grade: ok ? "medium" : "low", reason: `no retrocast for ${m.label}; its lever's out-of-sample check is ${ok ? "confirmed" : "not confirmed"} (${m.lever_file})` };
   }
   return { grade: "low", reason: `no retrocast for ${m.label} yet${m.note ? `. ${m.note}` : ""}` };
-}
-
-/** The confidence label under one economy: the lowest of the range, data and validation grades. */
-export function confidenceLabel(a: AnswersFile, c: Choice, e: Economy): { level: Grade; inputs: ConfidenceInput[] } | null {
-  const r = quantFor(c, e);
-  if (!r) return null;
-  const rules = a.display_rules.confidence;
-  const rg = rangeGrade(a.display_rules, r.five_year);
-  const inputs: ConfidenceInput[] = [
-    { input: "range", label: rules.range.label, grade: rg.grade, reason: rg.reason },
-    { input: "data", label: rules.data.label, grade: c.confidence_inputs.data.grade, reason: fittedCounties(c.confidence_inputs.data.reason) },
-    { input: "validation", label: rules.validation.label, ...c.confidence_inputs.validation },
-  ];
-  return { level: lowestGrade(inputs.map((x) => x.grade)), inputs };
 }
 
 // ---------------------------------------------------------------- odds (display rules, D-174)
@@ -430,7 +408,7 @@ export function answerParts(a: AnswersFile, c: Choice, e: Economy): Part[] | nul
     `${what} over ${periodLabel(a.forecast_years)} under ${under}${standIn}, relative to current law: 80% range `,
     { figure: formatCount(q.p10), label: "low end of the 80% range (P10)" }, " to ", { figure: formatCount(q.p90), label: "high end of the 80% range (P90)" },
     ", median ", { figure: formatCount(q.p50), label: "median (P50)" },
-    `, under ${ECONOMY_LABEL[e].toLowerCase()} economic conditions (about one outcome in five falls outside the 80% range).`,
+    `, under ${ECONOMY_LABEL[e].toLowerCase()} economic conditions (the 80% range: four in every five of the model's simulated futures fall inside it).`,
   ];
 }
 
@@ -456,14 +434,6 @@ export function oddsSentences(a: AnswersFile, c: Choice, e: Economy): { any: str
   };
 }
 
-export function confidenceSentence(a: AnswersFile, c: Choice, e: Economy): string | null {
-  const k = confidenceLabel(a, c, e);
-  if (!k) return null;
-  const weakest = k.inputs.filter((x) => x.grade === k.level).map((x) => `${x.label.toLowerCase()} is ${x.grade}: ${x.reason.replace(/\.$/, "")}`);
-  const lead = weakest.length === 3 ? `All three grades are ${k.level}` : weakest.length === 1 ? "Lowest" : "Lowest, tied";
-  return `Confidence: ${k.level}, the lowest of three grades (range width, data tier, checks against past reforms). ${lead}: ${weakest.join("; ")}.`;
-}
-
 /** D-444: the sensitivity panel's central figure and what it measures; the headline when the bundle predates the field. */
 export function sensitivityMeasure(c: Choice): { label: string; p50: number; sameAsHeadline: boolean } | null {
   if (c.sensitivity_measure) return { label: c.sensitivity_measure.label, p50: c.sensitivity_measure.p50, sameAsHeadline: c.sensitivity_measure.same_as_headline };
@@ -487,18 +457,17 @@ function lowerFirst(s: string): string {
   return /^[A-Z][a-z]/.test(s) ? s[0]!.toLowerCase() + s.slice(1) : s;
 }
 
-/** Show-the-math steps for the figures the app derives from the run's quantiles (odds, confidence). */
+/** Show-the-math steps for what the app derives from the run's quantiles (odds) and what the data and track-record
+ *  lines rest on (the stored grade reasons, with the grade words taken out: D-480). */
 export function derivedSteps(a: AnswersFile, c: Choice, e: Economy): MathStep[] {
   const r = quantFor(c, e);
   const o = odds(a, c, e);
-  const k = confidenceLabel(a, c, e);
-  if (!r || !o || !k) return [];
+  if (!r || !o) return [];
   const rules = a.display_rules;
   const share = rules.odds.meaningful.share_of_current_law;
   const grid = r.five_year.quantiles ? "the 5th to 95th percentile grid of the result" : "the result's 10th, 50th and 90th percentiles (this economy's block carries no finer grid)";
   const src = e === "typical" || c.conditions[e]?.same_as_typical ? "increment_vs_baseline.five_year_total.quantiles" : `economy_conditions.conditions.${e}.increments_five_year.${c.scenario}`;
   const read = (ch: ReturnType<typeof chanceAbove>) => `${formatChance(ch)}, read from ${grid} with straight-line steps between grid points${ch.bound === "exact" ? "" : "; beyond the grid only a bound is given"}`;
-  const rg = rangeGrade(rules, r.five_year);
   // D-228 (Paul, C1): no odds for missing-middle results; the held alternative estimate is shown instead.
   // D-271 (Paul, 2026-10-22): no odds for a result that is not back-tested.
   const oddsSteps: MathStep[] = !showsOdds(c) ? [] : [
@@ -508,10 +477,8 @@ export function derivedSteps(a: AnswersFile, c: Choice, e: Economy): MathStep[] 
   ];
   return [
     ...oddsSteps,
-    { label: `Confidence, range width (high end ÷ low end of the 80% range; up to ${rules.confidence.range.high_max_ratio} high, up to ${rules.confidence.range.medium_max_ratio} medium, above that or a low end at or below zero low)`, value: rg.ratio === null ? `low (${rg.reason})` : `${formatCount(r.five_year.p90)} ÷ ${formatCount(r.five_year.p10)} = ${rg.ratio.toFixed(2)} → ${rg.grade}` },
-    { label: "Confidence, data tier", value: `${c.confidence_inputs.data.grade}: ${fittedCounties(c.confidence_inputs.data.reason)}`, source: `${rules.confidence.data.ledger_file}; run JSON eligible_lots.counties[].confidence` },
-    { label: "Confidence, checks against past reforms", value: `${c.confidence_inputs.validation.grade}: ${c.confidence_inputs.validation.reason}`, source: rules.confidence.validation.file },
-    { label: "Confidence label (display rule: the lowest of the three grades)", value: k.level },
+    { label: "What the data line rests on", value: plainReason(c.confidence_inputs.data.reason), source: `${rules.confidence.data.ledger_file}; run JSON eligible_lots.counties[].confidence` },
+    { label: "What the track record line rests on", value: plainReason(c.confidence_inputs.validation.reason), source: rules.confidence.validation.file },
   ];
 }
 
@@ -540,7 +507,7 @@ export function parseAnswers(raw: unknown): AnswersFile {
   if (!o.economies_available?.includes("typical")) throw new Error("answers: typical economy missing");
   const dr = o.display_rules;
   if (!Array.isArray(o.economy_limits) || typeof o.data_tier !== "string") throw new Error("answers: economy_limits or data_tier missing (rebuild the bundle)");
-  if (!dr || typeof dr.odds?.meaningful?.share_of_current_law !== "number" || !dr.confidence?.range || dr.confidence.combine !== "lowest") throw new Error("answers: display rules missing or not recognised");
+  if (!dr || typeof dr.odds?.meaningful?.share_of_current_law !== "number" || !dr.confidence?.range || !["lowest", "not shown"].includes(dr.confidence.combine)) throw new Error("answers: display rules missing or not recognised");
   for (const c of o.choices) if (!c.confidence_inputs?.data?.grade || !c.confidence_inputs?.validation?.grade) throw new Error(`answers: choice ${c.id} has no confidence inputs`);
   return o as AnswersFile;
 }

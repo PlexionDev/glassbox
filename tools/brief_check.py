@@ -1836,7 +1836,10 @@ def accuracy_problems(root: Path) -> tuple[list[str], int]:
 # --------------------------------------------------------------------------- display figures (R14 extension, D-360)
 DISPLAY_FIGURES = "app/public/bundles/display_figures.json"
 DISPLAY_FIGURE_SOURCES = ("validation/revision1/sensitivity.json", "validation/experiments/e074/rerun/run_42.json",  # D-431: E-074 rerun
-                          "validation/experiments/e074/rerun/run_33.json", "validation/accuracy/e188_result.json")
+                          "validation/experiments/e074/rerun/run_33.json", "validation/accuracy/e188_result.json",
+                          # D-480: the measured hit rate of the ranges by level (humming criterion 1; E-189 this year)
+                          "validation/humming.json", "validation/accuracy/e189_result.json",
+                          "docs/generated/runs/pa.json")  # D-480: the fee benchmark's implied response, as published
 
 
 def display_figures_problems(root: Path) -> tuple[list[str], int]:
@@ -1873,6 +1876,8 @@ def display_figures_problems(root: Path) -> tuple[list[str], int]:
             probs.append(f"{DISPLAY_FIGURES}: {fid}: pointer {fig['ptr']} not found")
             continue
         err = check_rule(fig.get("rule", ""), fig.get("text", ""), v, pointer=fig["ptr"], dp=int(fig.get("dp", 0)))
+        if not err and "value" in fig and fig["value"] != v:
+            err = f"value {fig['value']!r} is not the source's {v!r}"
         if err:
             probs.append(f"{DISPLAY_FIGURES}: {fid}: {err}")
         n += 1

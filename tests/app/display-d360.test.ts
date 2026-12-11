@@ -25,10 +25,10 @@ const choice = (id: string) => pa.choices.find((c) => c.id === id)!;
 const figs = parseDisplayFigures(read("app/public/bundles/display_figures.json"));
 const BANNED = /engine|predict|algorithm|smart|proprietary|guarantee|magic|black box|ai-powered/i;
 
-test("the answer sentence names its 80% range and says about one outcome in five falls outside it", () => {
+test("the answer sentence names its 80% range and says what it is, without promising a hit rate (D-480)", () => {
   const base = { area: "Pennsylvania", period: "2027 to 2031", economy: "typical" as const, kind: "official" as const };
   const a = answerLine({ ...base, policy: "HB 2185", q: [3530, 6364, 10398], current: null });
-  assert.match(a, /about 6,364 homes .* relative to current law, with an 80% range of 3,530 to 10,398 \(about one outcome in five falls outside it\)\.$/);
+  assert.match(a, /about 6,364 homes .* relative to current law, with an 80% range of 3,530 to 10,398 \(four in every five of the model's simulated futures fall inside it\)\.$/);
   const c = answerLine({ ...base, policy: null, q: null, current: [120694, 138620, 169533] });
   assert.match(c, /80% range of 120,694 to 169,533/);
   assert.ok(a.includes(OUTSIDE_RANGE) && c.includes(OUTSIDE_RANGE));

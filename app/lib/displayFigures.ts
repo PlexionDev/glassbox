@@ -12,8 +12,9 @@
  */
 
 import { stateCoverageText } from "./plain.ts";
+import type { Backtests } from "./knownFacts.ts";
 
-export interface DisplayFigure { src: string; ptr: string; rule: "int" | "sig2" | "pct"; dp?: number; text: string }
+export interface DisplayFigure { src: string; ptr: string; rule: "int" | "sig2" | "pct" | "dp2"; dp?: number; text: string; value?: number }
 export interface DisplayFiguresFile {
   schema_version: string; decision: string; about: string;
   sources: Record<string, { path: string; sha256: string }>;
@@ -89,6 +90,29 @@ export function stateCoverage(f: DisplayFiguresFile | null): { text: string; cit
   if (!f || !ids.every((id) => f.figures[id])) return null;
   const share = (id: string) => { const m = /^(\d+(?:\.\d+)?)%$/.exec(f.figures[id]!.text.trim()); return m ? Number(m[1]) / 100 : null; };
   return { text: stateCoverageText((id) => f.figures[id]!.text, share), cites: ids.map((id) => cite(f, id)) };
+}
+
+/** The figure ids backtests() reads, by level and line. */
+export const BACKTEST_IDS = {
+  state: { all: "state_all_5y", bust1: "bust_state_y1_5", bust2: "bust_state_y2_6" },
+  county: { all: "county_all_5y", bust1: "bust_county_y1_5", small: "county_small_y1_5", year: "county_this_year" },
+} as const;
+/**
+ * D-480: what the back-tests measured for the published ranges, by level, for the track-record line beside every range
+ * (state and county five-year ranges on the rolling-origin back-test, in back-tests that ran into a bust, for counties
+ * that permit few homes, and counties so far this year). Null when the file lacks any of them, or when it carries the
+ * widened ranges' figures (then these are the earlier, unwidened ranges', not the shown ranges').
+ */
+export function backtests(f: DisplayFiguresFile | null): Backtests | null {
+  if (!f || f.figures["widened_state_y1_5"]) return null;
+  const t = (id: string) => f.figures[id]?.text;
+  const s = BACKTEST_IDS.state, c = BACKTEST_IDS.county;
+  const ids = [...Object.values(s), ...Object.values(c)];
+  if (!ids.every((id) => t(id))) return null;
+  return {
+    state: { all: t(s.all)!, bust1: t(s.bust1)!, bust2: t(s.bust2)! },
+    county: { all: t(c.all)!, bust1: t(c.bust1)!, small: t(c.small)!, year: t(c.year)! },
+  };
 }
 
 /** The bust-window coverage line beside a range (state ranges; county ranges in brackets). */
