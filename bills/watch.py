@@ -838,7 +838,8 @@ def summary_line(abbr: str, bills: list[dict], first: bool) -> str:
     new_open = [b for b in open_ if not b["encoded"]]
     changed = [b for b in bills if b["change"] in ("new", "changed")]
     parts = [f"{len(bills)} housing bills in {NAMES[abbr]}'s current record under the written rule",
-             f"{len(open_)} with no final action recorded ({len(new_open)} not reviewed by Glassbox)"]
+             # D-4xx (docs lane, judging panel): plain words, no double negative
+             (f"{len(open_)} still pending, {len(new_open)} of them not yet read by Glassbox" if open_ else "none still pending")]
     if not first:
         parts.append(f"{len(changed)} new or changed since the last check")
     return "; ".join(parts) + "."

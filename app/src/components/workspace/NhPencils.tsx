@@ -36,7 +36,7 @@ export function NhPencils({ geo }: { geo: Geo }) {
       {detail && <p className="ws-note">{detail}</p>}
       {o.office_note && o.office_note !== floterial && <p className="ws-note">{o.office_note}.</p>}
       {floterial && <p className="ws-note" data-floterial="1">{floterial}</p>}
-      <p className="ws-note">The other stages of the funnel (homes the bill allows, homes that fit, homes likely built) are built for Pennsylvania.</p>
+      <p className="ws-note">The other stages of the funnel (homes the bill allows, homes that fit, homes likely permitted) are built for Pennsylvania.</p>
       <PanelSources panel="nh-pencils" lines={[`bundles/nh/pencils/${path}.json#/observed (${o.source})`]} />
     </div>
   );

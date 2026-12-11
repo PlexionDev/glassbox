@@ -233,4 +233,4 @@ Reproduce: run <code><span class="n" data-src="run" data-path="/run_id" data-rul
 
 Data mode: <span class="n" data-src="run" data-path="/reproduce/data_mode" data-rule="str">mixed</span>. <span class="n" data-src="run" data-path="/reproduce/note" data-rule="str">Live downloads can change when publishers revise data; the table checksums show whether yours match.</span>
 
-Editable assumptions: every parameter (value, range, source, evidence label) is in assumptions/; pin one with --set &lt;id&gt;=&lt;value&gt; on the command above and rerun (the run ID changes).
+Editable assumptions: each in assumptions/ with its range, source and evidence label; pin one with --set &lt;id&gt;=&lt;value&gt; and rerun (the run ID changes).

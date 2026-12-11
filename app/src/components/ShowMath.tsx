@@ -25,7 +25,8 @@ function Steps({ steps }: { steps: MathStep[] }) {
       {steps.map((s) => (
         <li key={s.label}>
           <strong>{s.label}:</strong> {namedCodes(s.value)}
-          {s.source && <span className="math-step-source">Source: {namedCodes(s.source)}</span>}
+          {/* D-4xx (docs lane, judging panel): the record path behind a closed toggle, not on the card */}
+          {s.source && <details className="math-step-source"><summary>Where this comes from</summary>{namedCodes(s.source)}</details>}
         </li>
       ))}
     </ol>
