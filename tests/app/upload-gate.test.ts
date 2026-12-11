@@ -9,7 +9,7 @@ import { test } from "node:test";
 import { joinLevers, type LeversFile } from "../../app/lib/levers.ts";
 import { ownResult } from "../../app/lib/ownScenario.ts";
 import {
-  ADJUSTED_LABEL, AUTO_LABEL, CONTRADICTION_LINE, NOT_MODELLED_LINE, OUT_OF_RANGE_LINE, figureAllowed, figureGate, leverHolds, mapBill, mappedLabel, partsOf, rangeText,
+  ADJUSTED_LABEL, AUTO_LABEL, CONTRADICTION_LINE, NOT_MODELLED_LINE, OUT_OF_RANGE_LINE, figureAllowed, figureGate, leverHolds, mapBill, mappedLabel, partsOf, rangeText, sameLabel, sameStored,
 } from "../../app/lib/billMapper.ts";
 import { parse } from "yaml";
 
@@ -151,4 +151,103 @@ test("other states: the Pennsylvania-only line with a link, the clause-only read
   assert.match(ws, /\{st === "PA" && \(\s*<section className="ws-card ws-own" id="ws-own"/);
   // Combine bills takes a pasted bill's parts only when its figure may show
   assert.match(ws, /mapped=\{partsForFigure\(mapped, lv\)\}/);
+});
+
+// ---------------------------------------------------------------- follow-up: a simulated House member's four texts
+const by = (m: ReturnType<typeof mapBill>) => Object.fromEntries(m.proposals.filter((p) => p.lever).map((p) => [p.lever, p.value]));
+const whyOf = (m: ReturnType<typeof mapBill>, re: RegExp) => m.notModelled.find((n) => re.test(n.quote));
+
+test("judge texts: none shows a figure; each misreading is fixed", () => {
+  // the realistic ADU draft: four clauses the model cannot run; no figure (before: HB 2186's stored run, unlabelled)
+  const adu = mapBill(FIX("judge_adu.txt"));
+  assert.deepEqual(by(adu), { adu_per_lot: "1", owner_occupancy: "barred", adu_clock: "30_days" });
+  const ag = figureGate(adu, {}, F);
+  assert.equal(ag.show, false);
+  assert.deepEqual(ag.outOfRange.map((o) => o.lever), ["adu_clock"]);
+  assert.ok(whyOf(adu, /gross floor area/), "the size floor is not modelled");
+  // the contradictory bill: the two-space requirement is a requirement, the ban is a ban; both contradict what is allowed
+  const con = mapBill(FIX("judge_contradict.txt"));
+  assert.deepEqual(by(con), { adu_per_lot: "1" });
+  assert.match(whyOf(con, /may require two off-street parking/)!.why, /parking requirement/);
+  assert.match(whyOf(con, /shall be prohibited/)!.why, /a ban or a limit on ADUs/);
+  const cg = figureGate(con, {}, F);
+  assert.equal(cg.show, false);
+  assert.deepEqual(cg.contradictions.map((c) => [c.lever, c.pickable]), [["adu_parking", false], ["adu", false]]);
+  assert.ok(cg.contradictions[1]!.sides.some((s) => /shall permit one accessory/.test(s.quote)));
+  // dropping every setting never lifts a ban against nothing: still no figure (the ban is not modelled)
+  assert.equal(figureGate(con, Object.fromEntries(con.proposals.map((p) => [p.id, false as const])), F).show, false);
+  // the mixed bill: the fee cut is read, the transit-area parking clause and the rent cap are not modelled
+  const mix = mapBill(FIX("judge_mixed.txt"));
+  assert.deepEqual(by(mix), { homes_per_lot: 4, max_stories: "3", fee_cut: 0.5 });
+  assert.match(whyOf(mix, /minimum off-street parking/)!.why, /one area/);
+  assert.ok(whyOf(mix, /rent increases/));
+  assert.equal(figureGate(mix, {}, F).show, false);
+  // the off-topic bill: no lever, no figure
+  const off = mapBill(FIX("judge_offtopic.txt"));
+  assert.deepEqual(off.proposals.filter((p) => p.lever), []);
+  assert.equal(figureGate(off, {}, F).show, false);
+  for (const m of [adu, con, mix, off]) for (const n of m.notModelled) clean(n.why);
+});
+
+test("parking: requirement against repeal, never guessed", () => {
+  const one = (t: string) => mapBill(`Section 1. ${t}`);
+  assert.deepEqual(by(one("A municipality may not require minimum off-street parking for any dwelling.")), { parking_per_home: "0" });
+  assert.deepEqual(by(one("A municipality may not require more than one parking space per dwelling unit.")), { parking_per_home: "1" });
+  for (const t of ["A municipality shall require at least two off-street parking spaces for each dwelling unit.",
+    "Each dwelling unit shall have no fewer than two parking spaces.",
+    "A municipality may not require fewer than two parking spaces per dwelling unit.",
+    "Off-street parking is required for every new dwelling unit."]) {
+    const m = one(t);
+    assert.deepEqual(by(m), {}, t);
+    assert.match(m.notModelled[0]!.why, /parking requirement/, t);
+  }
+  // an ADU parking requirement is never "no change needed"
+  const adu = one("A municipality may require two off-street parking spaces for each accessory dwelling unit.");
+  assert.equal(adu.proposals.some((p) => p.rule === "adu_parking"), false);
+  assert.equal(adu.notModelled.length, 1);
+  // a parking clause the rules cannot classify is not modelled, even without an operative word
+  const vague = one("Parking for accessory dwelling units is addressed in the regulations of the department.");
+  assert.equal(vague.notModelled.length, 1);
+});
+
+test("bans and limits never map to a lever that widens what is allowed", () => {
+  for (const t of ["A municipality shall not permit accessory dwelling units on any lot.", "Accessory dwelling units are prohibited.",
+    "A municipality may not allow a duplex on a lot zoned for a single-family dwelling.", "A triplex is not a permitted use in a single-family district."]) {
+    const m = mapBill(`Section 1. ${t}`);
+    assert.deepEqual(by(m), {}, t);
+    assert.match(m.notModelled[0]!.why, /a ban or a limit/, t);
+  }
+  // "may not prohibit" allows: it still maps
+  assert.deepEqual(by(mapBill("Section 1. A municipality may not prohibit a duplex on a lot zoned for a single-family dwelling.")), { homes_per_lot: 2 });
+});
+
+test("fees: plain cut phrasings read into the fee lever; waivers and caps handled; out of range flagged", () => {
+  const f = (t: string) => by(mapBill(`Section 1. ${t}`)).fee_cut;
+  assert.equal(f("Cut fees by 50 percent for new dwelling units."), 0.5);
+  assert.equal(f("A municipality shall reduce impact fees on new homes by 25%."), 0.25);
+  assert.equal(f("Impact fees for such buildings shall be reduced by 40 percent."), 0.4);
+  assert.equal(f("A municipality shall reduce its permit fees by half."), 0.5);
+  assert.equal(f("A municipality shall reduce its impact fees by fifty percent."), 0.5);
+  assert.equal(f("A municipality shall waive all impact fees for accessory dwelling units."), 1);
+  // a 5 percent cut lies under the lowest stored run: flagged, never clamped
+  const small = mapBill("Section 1. A municipality shall reduce its impact fees by 5 percent.");
+  assert.equal(by(small).fee_cut, 0.05);
+  assert.equal(figureGate(small, {}, F).outOfRange[0]?.lever, "fee_cut");
+  const cap = mapBill("Section 1. Impact fees on a new dwelling unit may not exceed $2,000.");
+  assert.deepEqual(by(cap), {});
+  assert.match(cap.notModelled[0]!.why, /dollar cap/);
+});
+
+test("a mapping equal to a stored bill's settings says so", () => {
+  assert.equal(sameStored({ base: "adu", user: { adu_per_lot: "1" } }), "HB 2186");
+  assert.equal(sameLabel("HB 2186"), "same settings as HB 2186");
+  assert.equal(sameStored({ base: "fees", user: { fee_cut: 0.5 } }), "the contest's fee benchmark");
+  assert.equal(sameStored({ base: "fees", user: { fee_cut: 0.4 } }), null);
+  // the previous fixtures keep their mappings
+  assert.deepEqual(by(mapBill(FIX("adu_test_bill.txt"))), { adu_per_lot: "1", owner_occupancy: "barred", setbacks: "bill_4ft", adu_clock: "on" });
+  assert.deepEqual(by(mapBill(FIX("middle_test_bill.txt"))), { homes_per_lot: 4, parking_per_home: "1", max_stories: "3", fee_cut: 0.4 });
+  assert.ok(figureGate(mapBill(CLEAN), {}, F).show);
+  // the workspace keeps the upload open when the text is cleared; a refused PDF says what to do instead
+  assert.match(SRC("workspace", "Workspace.tsx"), /id="ws-upload" open=\{uploadShown \|\| !!mapped\} onToggle=/);
+  assert.match(SRC("BillUpload.tsx"), /PDF files cannot be read here, so this file was not loaded\. Open the bill's PDF, select all of its text, copy it, and paste it into the Bill text box above\./);
 });

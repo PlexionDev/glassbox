@@ -18,8 +18,9 @@
  *       outside the lever's range or the stored grid's range, or two clauses set one lever to different settings.
  * Inputs/outputs: strings in, plain values out; no I/O, nothing is sent anywhere.
  */
-import { LEVER_GROUPS, settingText, type LeverId, type LeversFile, type Settings } from "./levers.ts";
-import { gridRange, type OwnState } from "./ownScenario.ts";
+import { LEVER_GROUPS, POLICY_LEVERS, effectiveSettings, ledger, settingText, type LeverId, type LeversFile, type Settings } from "./levers.ts";
+import { baseOf, gridRange, type OwnState } from "./ownScenario.ts";
+import type { PolicyId } from "./workspace.ts";
 
 /** Paul's ruling (D-442): one path and one label for every bill not reviewed by us, uploaded or found by the watch. */
 export const AUTO_LABEL = "Mapped automatically from the bill text";
@@ -34,10 +35,15 @@ export interface Proposal {
   /** Upload lane: for a value the lever does not hold, what the bill says in plain words (the value is kept as read, never clamped). */
   said?: string;
 }
-export interface NotModelled { clause: number; quote: string; why: string }
+export interface NotModelled {
+  clause: number; quote: string; why: string;
+  /** Upload lane follow-up: a ban or a requirement that runs against what other clauses allow: the base ("adu", "middle")
+   * or the rule ("adu_parking", "parking_cap", "parking_none") it contradicts; figureGate pairs it with those clauses. */
+  conflicts?: string;
+}
 export interface Mapping { clauseCount: number; proposals: Proposal[]; notModelled: NotModelled[]; /** all unmatched operative clauses (a stored mapping keeps the first ones only) */ notModelledTotal: number }
 
-const WORDS: Record<string, number> = { zero: 0, no: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, fourteen: 14, "one-half": 0.5, "one half": 0.5, half: 0.5, "one-quarter": 0.25, quarter: 0.25, "three-quarters": 0.75, "three-quarter": 0.75 };
+const WORDS: Record<string, number> = { zero: 0, no: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, ten: 10, fourteen: 14, fifteen: 15, twenty: 20, "twenty-five": 25, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, "seventy-five": 75, eighty: 80, ninety: 90, "one hundred": 100, hundred: 100, "one-half": 0.5, "one half": 0.5, half: 0.5, "one-quarter": 0.25, quarter: 0.25, "three-quarters": 0.75, "three-quarter": 0.75 };
 const num = (s: string | undefined): number | null => {
   if (s === undefined) return null;
   const t = s.toLowerCase().replace(/,/g, "").trim();
@@ -78,20 +84,23 @@ interface Rule {
   /** For a rule with no lever: why the clause needs no setting (already the model's setting). */
   note?: string;
   /** The setting read from the match; { out, said } is a value the lever does not hold (flagged beside the lever, never clamped). */
-  read: (m: RegExpExecArray) => string | number | null | Out;
+  read: (m: RegExpExecArray) => string | number | null | Out | Nm;
 }
 interface Out { out: string | number; said: string }
+/** A clause the rule recognises but cannot set: listed as not modelled with why. */
+interface Nm { nm: string }
 const choice = (lever: LeverId, v: string, said: string): string | Out => (LEVER_GROUPS.find((d) => d.control?.lever === lever)?.control as { options?: { value: string }[] } | undefined)?.options?.some((o) => o.value === v) ? v : { out: v, said };
 
 /** The written rules, applied to every clause in order. */
 export const MAP_RULES: Rule[] = [
-  { id: "adu_parking", base: "adu", lever: null, stop: true, re: /\bparking\b[^.;]*\baccessory dwelling units?\b|\baccessory dwelling units?\b[^.;]*\bparking\b/i,
+  // only a clause that bars requiring parking for an ADU (a clause that requires spaces is caught before the rules run)
+  { id: "adu_parking", base: "adu", lever: null, stop: true, re: /\b(?:may not|shall not|cannot|must not)\s+(?:require|impose|mandate|enforce)\b[^.;]*\bparking\b[^.;]*\baccessory dwelling units?\b|\baccessory dwelling units?\b[^.;]*\b(?:no|without)\s+(?:off-street\s+)?parking\b[^.;]*\b(?:required|requirement)\b/i,
     note: "already the model's setting: every ADU run requires no parking for an ADU", read: () => null },
   { id: "adu_per_lot", base: "adu", lever: "adu_per_lot", re: /\b(one|two|1|2)\s+accessory dwelling units?\s+(?:per|on (?:each|a|any|every))\s+(?:residential\s+)?lot\b/i,
     read: (m) => String(num(m[1])) },
   { id: "adu_min_size", base: "adu", lever: "adu_min_size", re: /accessory dwelling units?\b[^.;]*?\b(?:at least|a minimum of|no less than|not less than)\s+([\d,]+)\s+square feet/i,
     read: (m) => { const v = num(m[1]); return v !== null && v >= 400 && v <= 1000 ? Math.round(v / 50) * 50 : v === null ? null : { out: v, said: `${m[1]} square feet` }; } },
-  { id: "adu_owner", base: "adu", lever: "owner_occupancy", re: /\b(may not|shall not|cannot|prohibit\w*)\b[^.;]*\bowner[- ]occupan\w*|\bowner[- ]occupan\w*[^.;]*\b(may not|shall not|is prohibited|are prohibited)\b/i,
+  { id: "adu_owner", base: "adu", lever: "owner_occupancy", re: /\b(?:may not|shall not|cannot)\s+require\s+(?:that\s+)?(?:the\s+)?owner\b[^.;]*\b(?:occupy|reside|live)\b|\b(may not|shall not|cannot|prohibit\w*)\b[^.;]*\bowner[- ]occupan\w*|\bowner[- ]occupan\w*[^.;]*\b(may not|shall not|is prohibited|are prohibited)\b/i,
     read: () => "barred" },
   { id: "adu_owner_may", base: "adu", lever: "owner_occupancy", re: /\bmay require\b[^.;]*\bowner[- ]occupan\w*/i, read: () => "may_require" },
   { id: "adu_setback", base: "adu", lever: "setbacks", re: /\bsetbacks?\b[^.;]*?\b(?:greater than|more than|exceed\w*|in excess of)\s+(\w+)\s+(?:\(\d+\)\s+)?feet/i,
@@ -107,13 +116,22 @@ export const MAP_RULES: Rule[] = [
   { id: "homes_units", base: "middle", lever: "homes_per_lot", re: /\b(?:up to|at least|no fewer than)\s+(two|three|four|five|six|2|3|4|5|6)\s+(?:dwelling\s+|housing\s+)?units\b[^.;]*\bsingle-family\b|\bsingle-family\b[^.;]*\b(?:up to|at least)\s+(two|three|four|five|six|2|3|4|5|6)\s+(?:dwelling\s+|housing\s+)?units\b/i,
     read: (m) => num(m[1] ?? m[2]) },
   // a height limit, not any mention of stories (a building type or a code threshold is not a height limit)
-  { id: "max_stories", base: "middle", lever: "max_stories", re: /\b(?:up to|not (?:more|greater) than|no more than|a maximum of|at least)\s+(one|two|three|four|1|2|3|4)\s+(?:\(\d\)\s+)?stor(?:y|ies)\b(?![- ]?(?:building|structure|dwelling))/i, read: (m) => choice("max_stories", String(num(m[1])), `${m[1]} stories`) },
+  { id: "max_stories", base: "middle", lever: "max_stories", re: /\b(?:up to|not (?:more|greater) than|no more than|a maximum of|(?:a )?maximum height of|at least)\s+(one|two|three|four|1|2|3|4)\s+(?:\(\d\)\s+)?stor(?:y|ies)\b(?![- ]?(?:building|structure|dwelling))/i, read: (m) => choice("max_stories", String(num(m[1])), `${m[1]} stories`) },
   { id: "parking_cap", base: "parking", lever: "parking_per_home", stop: true, re: /\b(?:more than|exceed\w*|in excess of)\s+(one-half|one half|0\.5|one|two|1|2)\s+(?:off-street\s+)?parking spaces?\s+(?:for each|per)\s+(?:dwelling\s+)?unit/i,
     read: (m) => choice("parking_per_home", String(num(m[1])), `${m[1]} parking spaces per home`) },
   { id: "parking_none", base: "parking", lever: "parking_per_home", re: /\b(?:may not|shall not|cannot)\s+(?:require|impose|enforce|mandate)\b[^.;]*\b(?:minimum\s+)?(?:off-street\s+)?parking\b|\bminimum parking requirements?\b[^.;]*\b(?:prohibited|repealed|abolished|may not|shall not)\b/i,
     read: () => "0" },
-  { id: "fee_cut", base: "fees", lever: "fee_cut", re: /\b(?:impact |development |permit )?fees?\b[^.;]*?\b(?:reduc\w*|cut|lower\w*)\b[^.;]*?\bby\s+(\d+)\s*(?:percent|%)/i,
-    read: (m) => { const v = (num(m[1]) ?? 0) / 100; return v > 0 && v <= 1 ? Math.round(v * 20) / 20 : v > 1 ? { out: v, said: `${m[1]} percent` } : null; } },
+  // a percent cut, fees before or after the verb ("fees ... reduced by 40 percent", "reduce its impact fees ... by 50
+  // percent", "cut fees by half"); a value past what the grid holds is flagged, never clamped
+  { id: "fee_cut", base: "fees", lever: "fee_cut", stop: true, re: /\bfees?\b[^.;]*?\b(?:reduc\w*|cut|lower\w*)\b[^.;]*?\bby\s+(?:([\d.]+|[a-z]+(?:-[a-z]+)?)\s*(?:percent|per cent|%)|(one-half|one half|half))|\b(?:reduc\w*|cut|lower\w*)\b[^.;]*?\bfees?\b[^.;]*?\bby\s+(?:([\d.]+|[a-z]+(?:-[a-z]+)?)\s*(?:percent|per cent|%)|(one-half|one half|half))/i,
+    read: (m) => {
+      const t = m[1] ?? m[3]; const v = t !== undefined ? (num(t) ?? Number.NaN) / 100 : 0.5;
+      if (!Number.isFinite(v)) return null;
+      return v > 0 && v <= 1 ? v : { out: v, said: `a ${t} percent cut` };
+    } },
+  { id: "fee_waive", base: "fees", lever: "fee_cut", stop: true, re: /\bwaiv\w*\b[^.;]*\bfees?\b|\bfees?\b[^.;]*\b(?:shall be|are|is)\s+waived\b/i, read: () => 1 },
+  { id: "fee_cap", base: "fees", lever: "fee_cut", stop: true, re: /\bfees?\b[^.;]*\b(?:may not|shall not|must not|not to)\s+exceed\b[^.;]*\$\s?[\d,]+|\$\s?[\d,]+[^.;]*\bfees?\b[^.;]*\b(?:cap|maximum|limit)\b/i,
+    read: () => ({ nm: "a dollar cap on fees: the fee lever is a percent cut of today's fees, and what a dollar cap cuts depends on each town's fees, which the written rules cannot read" }) },
   { id: "tod_radius", base: "tod", lever: "tod_radius", re: /\b(one-half|one half|half|one-quarter|quarter|three-quarters?|0\.\d+)\s+(?:of\s+a\s+)?miles?\b[^.;]*\b(?:transit|station|stop)\b|\b(?:transit|station|stop)\b[^.;]*\b(one-half|one half|half|one-quarter|quarter|three-quarters?|0\.\d+)\s+(?:of\s+a\s+)?miles?\b/i,
     read: (m) => { const v = num(m[1] ?? m[2]); return v !== null && v >= 0.25 && v <= 0.75 ? v : v === null ? null : { out: v, said: `a ${m[1] ?? m[2]} mile radius` }; } },
   // a cap on minimum lot size: a clause that bars requiring more, or reduces the requirement, to a stated area (a clause
@@ -124,6 +142,31 @@ export const MAP_RULES: Rule[] = [
     read: (m) => choice("single_stair", String(num(m[1])), `${m[1]} stories`) },
 ];
 
+// ---------------------------------------------------------------- read before the rules (upload lane follow-up)
+
+const ADU_WORDS = /\baccessory dwelling units?\b|\bADUs?\b/i;
+const HOUSING_WORDS = /\b(?:duplex|triplex|quadplex|fourplex|two-family|three-family|four-family|multifamily|multi-family|dwelling units?|homes?|housing)\b/i;
+/** A ban or a limit on what is allowed: never read as a lever that widens what is allowed. "May not prohibit" is not one. */
+export function isRestriction(c: string): boolean {
+  return /\b(?:shall|may|must|will)\s+not\s+(?:be\s+)?(?:permit|allow|authoriz|approv)\w*/i.test(c)
+    || /\b(?:is|are)\s+not\s+(?:a\s+)?(?:permitted|allowed|authorized)\b/i.test(c)
+    || /\b(?:is|are|shall be|be|remain)\s+(?:hereby\s+)?(?:prohibited|banned|forbidden)\b/i.test(c)
+    || /\b(?:shall|may|must)\s+(?:prohibit|ban|forbid)\b/i.test(c)
+    || /\bno\s+(?:accessory dwelling units?|ADUs?)\s+(?:shall|may)\b/i.test(c);
+}
+/** A clause that requires parking (a minimum), as opposed to one that removes or caps minimums. */
+export function requiresParking(c: string): boolean {
+  if (!/\bparking\b/i.test(c)) return false;
+  return /\b(?:shall|must|may)\s+(?:require|provide|mandate|impose)\b/i.test(c) && !/\b(?:shall|must|may)\s+not\b/i.test(c)
+    || /\b(?:at least|no fewer than|not fewer than|not less than|no less than|a minimum of)\s+(?:[\d.]+|[a-z]+(?:-[a-z]+)?)\s+(?:\(\d+\)\s+)?(?:off-street\s+)?(?:parking\s+)?spaces?\b/i.test(c)
+    || /\b(?:fewer|less)\s+than\s+(?:[\d.]+|[a-z]+(?:-[a-z]+)?)\s+(?:\(\d+\)\s+)?(?:off-street\s+)?(?:parking\s+)?spaces?\b/i.test(c)
+    || /\bparking\b[^.;]*\b(?:is|are|shall be)\s+required\b/i.test(c) && !/\bno\b[^.;]*\bparking\b[^.;]*\brequired\b/i.test(c);
+}
+/** A parking clause limited to an area (near transit, within a distance): the parking levers are statewide. */
+const AREA_LIMITED = /\bwithin\b[^.;]*\b(?:miles?|feet|blocks?)\b|\b(?:near|adjacent to|around)\b[^.;]*\b(?:transit|station|stop)\b|\b(?:transit|rail|station|bus)\b/i;
+/** A transit clause the transit lever reads: higher density near stops, not parking alone. */
+const DENSITY_WORDS = /\b(?:dwelling units?|density|homes|residential use|height|stories|multifamily|multi-family|units per acre|by right|zon\w*)\b/i;
+
 /** An operative clause: one that commands, allows or forbids. */
 const OPERATIVE = /\b(?:shall|may not|must|prohibit\w*|is permitted|are permitted|is allowed|are allowed|by right)\b/i;
 
@@ -133,7 +176,26 @@ export function mapBill(text: string): Mapping {
   const notModelled: NotModelled[] = [];
   clauses.forEach((c, i) => {
     let hit = false;
+    const nm = (why: string, conflicts?: string) => notModelled.push({ clause: i, quote: quoteAround(c, 0, 0), why, ...(conflicts ? { conflicts } : {}) });
+    const adu = ADU_WORDS.test(c);
+    // a ban or a limit on what is allowed never maps to a lever that widens it; it runs against any clause that allows
+    if (isRestriction(c) && (adu || HOUSING_WORDS.test(c))) {
+      nm(`a ban or a limit on ${adu ? "ADUs" : "the homes allowed"}: the model's levers only widen what is allowed, so this clause is not modelled`, adu ? "adu" : "middle");
+      return;
+    }
+    if (/\bparking\b/i.test(c)) {
+      if (requiresParking(c)) {
+        nm(adu ? "a parking requirement for ADUs: every ADU run assumes no parking is required, so a clause that requires spaces is not modelled"
+          : "a parking requirement: the parking levers only lower or remove minimums, so a clause that requires spaces is not modelled", adu ? "adu_parking" : "parking");
+        return;
+      }
+      if (!adu && AREA_LIMITED.test(c)) {
+        nm("parking rules for one area (near transit or within a distance): the parking levers apply statewide, and the transit lever is homes near stops, not parking alone");
+        return;
+      }
+    }
     for (const r of MAP_RULES) {
+      if (r.lever === "tod_radius" && (!DENSITY_WORDS.test(c) || /\bparking\b/i.test(c))) continue;
       // an ADU clause names house types only to say where ADUs go; it is never a homes-per-lot setting
       if (r.lever === "homes_per_lot" && /\baccessory dwelling/i.test(c)) continue;
       const m = r.re.exec(c);
@@ -149,12 +211,15 @@ export function mapBill(text: string): Mapping {
       }
       if (v === null) continue;
       hit = true;
+      if (typeof v === "object" && "nm" in v) { nm(v.nm); if (r.stop) break; continue; }
       // a value the lever does not hold is kept as read, flagged beside the lever (figureGate), never clamped
-      const out = typeof v === "object" ? v : null;
+      const out = typeof v === "object" ? v as Out : null;
       const val = out ? out.out : v as string | number;
       if (!proposals.some((p) => p.lever === r.lever && p.value === val)) proposals.push({ id: `${r.id}-${i}`, rule: r.id, base: r.base, lever: r.lever, value: val, quote, clause: i, note: null, ...(out ? { said: out.said } : {}) });
       if (r.stop) break;
     }
+    // a parking clause the rules could not classify is never guessed: not modelled
+    if (!hit && /\bparking\b/i.test(c) && !OPERATIVE.test(c)) nm("a parking clause the written rules cannot classify as a requirement, a cap or a repeal");
     if (!hit && OPERATIVE.test(c)) notModelled.push({ clause: i, quote: quoteAround(c, 0, 0), why: "no written rule matches this clause; the model has no lever for it, or the rules do not read it" });
   });
   // the story lever is the height limit of the two to six home buildings a bill allows: without such a building, a story
@@ -224,7 +289,11 @@ export function leverHolds(lever: LeverId, v: string | number, f?: Pick<LeversFi
 }
 
 export interface RangeFlag { id: string; lever: LeverId; label: string; quote: string; said: string; range: string; byYou: boolean }
-export interface Contradiction { lever: LeverId; label: string; sides: { id: string; quote: string; setting: string }[] }
+export interface Contradiction {
+  lever: LeverId | string; label: string; sides: { id: string; quote: string; setting: string }[];
+  /** false for a ban or a requirement against what other clauses allow: picking cannot lift it (the ban is not modelled) */
+  pickable: boolean;
+}
 export interface FigureGate { show: boolean; notModelled: number; outOfRange: RangeFlag[]; contradictions: Contradiction[]; noLever: boolean }
 export const NOT_MODELLED_LINE = "No figure is shown because part of this bill is not modelled; a figure for only the parts we read would understate or overstate the bill.";
 export const OUT_OF_RANGE_LINE = "No figure is shown while a setting lies outside what the model holds. Change it to a supported setting, or drop it.";
@@ -256,10 +325,47 @@ export function figureGate(m: Mapping, edits: Edits, f?: Pick<LeversFile, "runs"
     contradictions.push({ lever: k, label: label(k), sides: ps.map((p) => {
       const v = valueOf(p, edits) as string | number;
       return { id: p.id, quote: p.quote, setting: edits[p.id] === undefined && p.said ? p.said : settingText(k, v) };
-    }) });
+    }), pickable: true });
+  }
+  // a ban or a requirement (not modelled) against clauses that allow: both sides shown, and no figure either way
+  for (const n of m.notModelled.filter((x) => x.conflicts)) {
+    const base = n.conflicts === "adu" || n.conflicts === "middle";
+    // a ban runs against the levers that allow (not against a "no change needed" note); a requirement against the clause that removes or caps parking
+    const against = m.proposals.filter((p) => (base ? p.base === n.conflicts && p.lever !== null : p.rule === n.conflicts || (n.conflicts === "parking" && p.lever === "parking_per_home"))
+      && valueOf(p, edits) !== false);
+    if (!against.length) continue;
+    contradictions.push({ lever: n.conflicts!, label: n.conflicts === "adu" ? "ADUs" : n.conflicts === "middle" ? "more homes" : "parking", pickable: false, sides: [
+      ...against.map((p) => ({ id: p.id, quote: p.quote, setting: p.lever ? settingText(p.lever, valueOf(p, edits)) : `No change needed: ${p.note}` })),
+      { id: `nm-${n.clause}`, quote: n.quote, setting: n.conflicts === "adu" || n.conflicts === "middle" ? "A ban or a limit (not modelled)" : "Requires parking spaces (not modelled)" },
+    ] });
   }
   const noLever = live.length === 0;
   return { show: !noLever && m.notModelledTotal === 0 && outOfRange.length === 0 && contradictions.length === 0, notModelled: m.notModelledTotal, outOfRange, contradictions, noLever };
 }
 /** Whether the mapped bill's view renders any figure: only with Pennsylvania's lever file, an open gate, and never in a clause-only reading (other states). */
 export const figureAllowed = (f: unknown, g: FigureGate, clausesOnly: boolean): boolean => !!f && g.show && !clausesOnly;
+
+// ---------------------------------------------------------------- same settings as a stored bill (upload lane follow-up)
+
+const STORED_BILLS: [PolicyId, string][] = [["hb2186", "HB 2186"], ["sb1346", "SB 1346"], ["hb2185", "HB 2185"], ["hb2155", "HB 2155"]];
+const BASE_NAMES: Record<string, string> = { adu: "HB 2186", parking: "HB 2155", middle: "the contest's missing-middle benchmark", fees: "the contest's fee benchmark", tod: "the contest's transit benchmark" };
+/**
+ * The stored bill or benchmark whose settings a mapped part matches exactly, or null: the result then says "same
+ * settings as HB 2186" rather than showing that stored run as if it were the pasted bill's own.
+ */
+export function sameStored(part: OwnState): string | null {
+  const b = baseOf(part.base);
+  const p = POLICY_LEVERS[b.policy];
+  if (!p?.family) return null;
+  if (ledger(b.policy, part.user).length === 0) return BASE_NAMES[b.id] ?? null;
+  const eff = effectiveSettings(b.policy, part.user) as Record<string, unknown>;
+  for (const [pol, name] of STORED_BILLS) {
+    const q = POLICY_LEVERS[pol];
+    if (!q || q.family !== p.family || pol === b.policy) continue;
+    const o = effectiveSettings(pol, {}) as Record<string, unknown>;
+    const keys = new Set([...Object.keys(eff), ...Object.keys(o)]);
+    if ([...keys].every((k) => eff[k] === o[k])) return name;
+  }
+  return null;
+}
+export const sameLabel = (name: string): string => `same settings as ${name}`;

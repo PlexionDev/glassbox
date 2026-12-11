@@ -141,6 +141,8 @@ export function Workspace() {
   // upload lane: upload=1 (the link from other states) opens "Map a bill's text" and scrolls to it
   const [uploadOpen] = useState(() => new URLSearchParams(window.location.search).get("upload") === "1");
   const [uploadScrolled, setUploadScrolled] = useState(false);
+  // the section stays open once opened: clearing the text does not collapse it (only the user's own toggle does)
+  const [uploadShown, setUploadShown] = useState(uploadOpen);
   useEffect(() => {
     if (!uploadOpen || uploadScrolled) return;
     const el = document.getElementById("ws-upload");
@@ -507,7 +509,7 @@ export function Workspace() {
               <summary className="ws-h3">Build your own scenario</summary>
               <OwnScenario f={lv} state={own} onChange={setOwn} geo={view.geo} areaName={name} />
             </details>
-            <details className="ws-own-part" id="ws-upload" open={!!mapped || uploadOpen}>
+            <details className="ws-own-part" id="ws-upload" open={uploadShown || !!mapped} onToggle={(e) => setUploadShown(e.currentTarget.open)}>
               <summary className="ws-h3">Map a bill's text</summary>
               <BillUpload f={lv} geo={view.geo} areaName={name} value={mapped} onChange={setMapped} onOpen={(x) => { setOwn(x); document.getElementById("ws-own")?.scrollIntoView(); }} />
             </details>

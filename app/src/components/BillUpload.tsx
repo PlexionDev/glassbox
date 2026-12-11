@@ -16,7 +16,7 @@
  */
 import { useState } from "react";
 import { LEVER_GROUPS, settingText, type LeversFile } from "../../lib/levers.ts";
-import { AUTO_NOTE, CONTRADICTION_LINE, NOT_MODELLED_LINE, OUT_OF_RANGE_LINE, figureAllowed, figureGate, mapBill, mappedLabel, partsOf, valueOf, type Edits, type Mapping } from "../../lib/billMapper.ts";
+import { AUTO_NOTE, CONTRADICTION_LINE, NOT_MODELLED_LINE, OUT_OF_RANGE_LINE, figureAllowed, figureGate, mapBill, mappedLabel, partsOf, sameLabel, sameStored, valueOf, type Edits, type Mapping } from "../../lib/billMapper.ts";
 import { baseOf, ownResult, type OwnState } from "../../lib/ownScenario.ts";
 import type { Geo } from "../../lib/workspace.ts";
 import { ResultBox } from "./OwnScenario.tsx";
@@ -94,13 +94,13 @@ export function MappedBillView({ f, mapping, edits, onEdits, geo, areaName, onOp
       )}
       {gate.contradictions.map((c) => (
         <div key={c.lever} className="ws-caveat upl-contra" role="group" aria-label={`Contradiction: ${c.label}`} data-contradiction={c.lever}>
-          <p><strong>Contradiction:</strong> two clauses set {c.label.toLowerCase()} differently.{clausesOnly ? "" : " Pick the one the bill means."}</p>
+          <p><strong>Contradiction:</strong> {c.pickable ? <>two clauses set {c.label.toLowerCase()} differently.{clausesOnly ? "" : " Pick the one the bill means."}</> : <>{c.label === "parking" ? "one clause removes or caps parking minimums and another requires spaces" : `one clause allows ${c.label} and another bans or limits them`}. The written rules cannot settle this, so no figure is shown.</>}</p>
           <div className="upl-pair">
             {c.sides.map((s) => (
               <div key={s.id} className="upl-side" data-side={s.id}>
                 <q className="upl-quote">{s.quote}</q>
                 <p className="upl-side-set">{s.setting}</p>
-                {!clausesOnly && <button type="button" className="ws-more" data-pick={s.id}
+                {!clausesOnly && c.pickable && <button type="button" className="ws-more" data-pick={s.id}
                   onClick={() => onEdits({ ...edits, ...Object.fromEntries(c.sides.filter((o) => o.id !== s.id).map((o) => [o.id, false])) })}>Use this one</button>}
               </div>
             ))}
@@ -118,13 +118,15 @@ export function MappedBillView({ f, mapping, edits, onEdits, geo, areaName, onOp
         <div role="status" data-no-figure="1">
           {gate.notModelled > 0 && <p className="ws-caveat" data-no-figure-why="not-modelled">{NOT_MODELLED_LINE}</p>}
           {gate.outOfRange.length > 0 && <p className="ws-caveat" data-no-figure-why="out-of-range">{OUT_OF_RANGE_LINE}</p>}
-          {gate.contradictions.length > 0 && <p className="ws-caveat" data-no-figure-why="contradiction">{CONTRADICTION_LINE}</p>}
+          {gate.contradictions.some((c) => c.pickable) && <p className="ws-caveat" data-no-figure-why="contradiction">{CONTRADICTION_LINE}</p>}
+          {gate.contradictions.some((c) => !c.pickable) && <p className="ws-caveat" data-no-figure-why="conflict">No figure is shown because one part of this bill bans, limits or requires against what another part allows.</p>}
         </div>
       )}
       {results.map(({ p, r }) => (
         <div key={p.base} className="upl-part" data-mapped-part={p.base}>
           <h4 className="ws-h4">{baseOf(p.base).label}</h4>
-          <ResultBox r={r} labelOverride={r.kind === "approximate" ? `${label} (approximate)` : label}
+          {sameStored(p) && <p className="ws-caveat" data-same-as={sameStored(p)!}>The settings found are the {sameLabel(sameStored(p)!)}: this is that stored run, not a reading of anything else in your text.</p>}
+          <ResultBox r={r} labelOverride={`${r.kind === "approximate" ? `${label} (approximate)` : label}${sameStored(p) ? `; ${sameLabel(sameStored(p)!)}` : ""}`}
             howOverride={r.kind === "official" ? `The settings found match the starting point (${baseOf(p.base).starts}), so this is that stored run.` : undefined} />
           {onOpen && <button type="button" className="ws-more" onClick={() => onOpen(p)} data-open-own={p.base}>Adjust these settings in Build your own scenario</button>}
         </div>
@@ -141,7 +143,7 @@ function BillInput({ onText, hasValue, onClear }: { onText: (t: string, name: st
   const onFile = (file: File | undefined) => {
     if (!file) return;
     if (/\.pdf$/i.test(file.name) || file.type === "application/pdf") {
-      setMsg("This page reads text files only. Open the PDF, copy its text and paste it in the box; the text stays in this browser.");
+      setMsg("PDF files cannot be read here, so this file was not loaded. Open the bill's PDF, select all of its text, copy it, and paste it into the Bill text box above. The text stays in this browser.");
       return;
     }
     setMsg(null);
@@ -168,7 +170,7 @@ export function BillUpload({ f, geo, areaName, value, onChange, onOpen }: { f: L
   const open = value && figureGate(value.mapping, value.edits, f).show ? onOpen : undefined;
   return (
     <div className="upl" data-bill-upload="1">
-      <p className="ws-note">Paste a bill's text or load a text file. It stays in this browser and is never sent anywhere. The same written rules used for every bill Glassbox has not reviewed map it to levers at once.</p>
+      <p className="ws-note">Paste a bill's text or load a plain text file (PDF files cannot be read here: copy the text out of the PDF and paste it). It stays in this browser and is never sent anywhere. The same written rules used for every bill Glassbox has not reviewed map it to levers at once.</p>
       <BillInput onText={read} hasValue={!!value} onClear={() => onChange(null)} />
       {value && (
         <MappedBillView f={f} mapping={value.mapping} edits={value.edits} geo={geo} areaName={areaName} onOpen={open} idPrefix="upl"
