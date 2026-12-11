@@ -290,3 +290,9 @@
 .hero-find-chips button:hover, .hero-find-chips button:focus-visible { border-color: var(--hero-cobalt); }
 .hero-test-bill { white-space: nowrap; }
 .hero-area-why { font-size: 13px; color: var(--hero-ink-soft); margin: 6px 0; }
+
+/* Paul's rulings (2026-12-10): the plain label goes before the number; a died bill says so */
+.hero-ruling-label { font-size: 13px; line-height: 1.45; font-weight: 600; color: var(--hero-ink); background: var(--hero-badge-medium-bg); border-radius: 10px; padding: 8px 12px; margin: 8px 0 6px; }
+.hero-bill-status { font-size: 13px; line-height: 1.45; color: var(--hero-ink-soft); border-left: 3px solid var(--hero-line); padding: 2px 0 2px 10px; margin: 8px 0 0; }
+.hero-sentence.hero-sentence-scenario { font-size: 16px; line-height: 1.45; font-weight: 500; color: var(--hero-ink-soft); }
+.hero-sentence.hero-sentence-scenario .hero-median { color: inherit; font-weight: 600; }

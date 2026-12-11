@@ -83,10 +83,12 @@ function FutureDots({ q }: { q: HeroAnswer["q"] }) {
 }
 
 /**
+ * `label`: the plain label shown before the number (Paul's rulings of 2026-12-10: the ADU bills' "likely high" label,
+ * and the scenario label on missing middle, fees, parking and transit). `scenario`: the reading is a labeled scenario, not a headline, so its sentence is set small. `billStatus`: the died line, from the data.
  * `knownFacts`: the mount point for the labels lane's KnownFacts component, which replaces the confidence pill. When
  * it is given, it is drawn where the pill was (data-slot="known-facts"); until then the pill stays.
  */
-export function HeroPanel({ answer, shown, onHow, onFind, findLabel, ctx, coverage, knownFacts }: { answer: HeroAnswer | null; shown: boolean; onHow: () => void; onFind: (() => void) | null; findLabel: string; ctx: PanelContext | null; coverage?: string | null; knownFacts?: ReactNode }) {
+export function HeroPanel({ answer, shown, onHow, onFind, findLabel, ctx, coverage, knownFacts, label, scenario, billStatus }: { answer: HeroAnswer | null; shown: boolean; onHow: () => void; onFind: (() => void) | null; findLabel: string; ctx: PanelContext | null; coverage?: string | null; knownFacts?: ReactNode; label?: string | null; scenario?: boolean; billStatus?: string | null }) {
   const a = answer;
   return (
     <section className="hero-panel hero-card" data-shown={shown && !!a} aria-live="polite" aria-labelledby="hero-answer">
@@ -98,7 +100,9 @@ export function HeroPanel({ answer, shown, onHow, onFind, findLabel, ctx, covera
               ? <div className="hero-known-facts" data-slot="known-facts">{knownFacts}</div>
               : a.confidence && <span className={`hero-badge hero-badge-${a.confidence.split(" ")[0]!.toLowerCase()}`}>{a.confidence}</span>}
           </div>
-          <h2 id="hero-answer" className="hero-sentence">
+          {billStatus && <p className="hero-bill-status" data-bill-status="died">{billStatus}</p>}
+          {label && <p className="hero-ruling-label" data-ruling-label>{label}</p>}
+          <h2 id="hero-answer" className={`hero-sentence${scenario ? " hero-sentence-scenario" : ""}`}>
             {a.lead}<span className="hero-median">{a.median}</span>{a.tail}{a.low} and {a.high}.
           </h2>
           <div className="hero-range">

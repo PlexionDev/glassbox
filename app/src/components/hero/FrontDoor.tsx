@@ -45,6 +45,7 @@ import { Budgets, Lenses } from "./HeroMore.tsx";
 import { FindDialog, HowDialog, type FindPlaces } from "./HeroDialogs.tsx";
 import { parseMunis, type Muni } from "./findPlaces.ts";
 import { ZeroReason } from "./ZeroReason.tsx";
+import { diedLine, leadFirst, scenarioLabel } from "./rulings.ts";
 import { FREEZE } from "../../../lib/freeze.ts";
 import { DistrictMembers, useMembersRecord } from "../DistrictMembers.tsx";
 import { labelCanvas } from "../mapA11y.ts";
@@ -189,6 +190,7 @@ export function FrontDoor() {
   const [districts, setDistricts] = useState<{ abbr: string; bundle: Bundle | null } | null>(null);
   const [panelShown, setPanelShown] = useState(false);
   const [status, setStatus] = useState<string | null>(null);
+  const [watch, setWatch] = useState<unknown>(null);
   const [tip, setTip] = useState<Tip>(null);
   const [how, setHow] = useState(false);
   const [find, setFind] = useState(false);
@@ -213,6 +215,7 @@ export function FrontDoor() {
     let live = true;
     fetchReader(`${BASE}bundles`).json("hero.json").then((h) => live && setHero(h as HeroBundle)).catch((e: unknown) => live && setLoadError(String(e)));
     fetchReader(`${BASE}bundles`).json("scorecard.json").then((x) => live && setScorecard(x as ScorecardLike)).catch(() => undefined);
+    fetchReader(`${BASE}bundles`).json("bill_watch.json").then((x) => live && setWatch(x)).catch(() => undefined);
     if (flat) return () => { live = false; };
     loadMapCode().catch(() => undefined); // in parallel with the boundary file, not after it
     fetchReader(`${BASE}hero`).json("geo.json").then((g) => live && setGeo(g as Geo)).catch((e: unknown) => { if (live) { setLoadError(String(e)); setFlat("The 3D map's boundary file could not be read, so the flat map is shown."); } });
@@ -229,10 +232,14 @@ export function FrontDoor() {
   const answers: AnswersFile | null = answersRaw && answersRaw.state_abbr === sel ? answersRaw : null;
   const choices: Choice[] = answers?.choices ?? [];
   const choice = choices.find((c) => c.id === choiceId) ?? null;
+  const menu = leadFirst(choices);
+  const ruling = choice ? scenarioLabel(choice) : null;
+  const died = choice && choice.kind === "bill" ? diedLine(watch, sel, choice.id) : null;
   useEffect(() => {
     if (!autoBill.current || sel !== HOME_STATE || !answers || choiceId) return;
     autoBill.current = false;
-    const first = answers.choices.find((c) => c.kind === "bill") ?? answers.choices[0];
+    // Paul's rulings (2026-12-10): the ADU bills lead
+    const first = leadFirst(answers.choices).lead[0] ?? answers.choices.find((c) => c.kind === "bill") ?? answers.choices[0];
     if (first) setChoiceId(first.id);
   }, [sel, answers, choiceId]);
   const econ: Economy = choice && !choice.conditions[economy] ? "typical" : economy;
@@ -694,7 +701,8 @@ export function FrontDoor() {
     const m = map.current;
     const p = points[level].get(id);
     if (!m || !p) return;
-    const z = level === "counties" ? 8.2 : level === "senate" ? 8.6 : 9.6;
+    // close enough to see the area, not so close that the smoothed surface reads as cliffs
+    const z = level === "counties" ? 7.6 : level === "senate" ? 7.9 : 8.3;
     const go = () => { setPicked(id); };
     if (reduced()) { m.jumpTo({ center: [p.lon, p.lat], zoom: z }); go(); return; }
     m.once("moveend", go);
@@ -761,11 +769,14 @@ export function FrontDoor() {
           <select className={`hero-select${choice ? " hero-select-active" : ""}`} value={choice?.id ?? ""} disabled={!answers}
             onChange={(e) => { endHold(); autoBill.current = false; setChoiceId(e.target.value || null); }} aria-describedby={pickerNote ? "hero-bill-note" : undefined}>
             <option value="">{answers ? "Choose a bill or reform" : pickerNote ?? "Loading"}</option>
-            {choices.some((c) => c.kind === "bill") && <optgroup label="Bills">
-              {choices.filter((c) => c.kind === "bill").map((b) => <option key={b.id} value={b.id}>{b.label}</option>)}
+            {menu.lead.length > 0 && <optgroup label="Accessory dwelling unit bills">
+              {menu.lead.map((b) => <option key={b.id} value={b.id}>{b.label}</option>)}
             </optgroup>}
-            <optgroup label="Benchmark reforms">
-              {choices.filter((c) => c.kind !== "bill").map((b) => <option key={b.id} value={b.id}>{b.label}</option>)}
+            {menu.scenarios.some((c) => c.kind === "bill") && <optgroup label="Other bills, shown as scenarios">
+              {menu.scenarios.filter((c) => c.kind === "bill").map((b) => <option key={b.id} value={b.id}>{b.label}</option>)}
+            </optgroup>}
+            <optgroup label="Benchmark reforms, shown as scenarios">
+              {menu.scenarios.filter((c) => c.kind !== "bill").map((b) => <option key={b.id} value={b.id}>{b.label}</option>)}
             </optgroup>
           </select>
           {pickerNote && <span className="visually-hidden" id="hero-bill-note">{pickerNote}.</span>}
@@ -812,7 +823,7 @@ export function FrontDoor() {
           {card}
           <div className="hero-status" data-shown={!!status} aria-live="polite">{status ?? ""}</div>
           {choice?.not_available && <p className="hero-flat-note" role="status" data-not-available="figure">{choiceName(choice)}: {choice.not_available}</p>}
-          <HeroPanel answer={answer} shown={panelShown} onHow={() => setHow(true)} onFind={drawable ? () => setFind(true) : null} findLabel={`Find a ${levelLabel.one}`} ctx={ctx} coverage={coverageLine(scorecard)} />
+          <HeroPanel answer={answer} shown={panelShown} onHow={() => setHow(true)} onFind={drawable ? () => setFind(true) : null} findLabel={`Find a ${levelLabel.one}`} ctx={ctx} coverage={coverageLine(scorecard)} label={ruling} scenario={!!choice && !menu.lead.includes(choice)} billStatus={died} />
           {sel !== "US" && <div className="hero-dock">
             {picked && choice && pickedName && (
               <section className="hero-area hero-card" aria-labelledby="hero-area-title" aria-live="polite">
@@ -820,6 +831,7 @@ export function FrontDoor() {
                 <h2 id="hero-area-title">{pickedName}</h2>
                 {!pickedFig && <p>No {levelLabel.one} figure for {choiceName(choice)} in the committed outputs.</p>}
                 {pickedFig && !pickedFig.q && <p className="hero-area-figure">Not reached by {choiceName(choice)}: <strong>0 homes</strong>.</p>}
+                {pickedFig?.q && ruling && <p className="hero-ruling-label" data-ruling-label>{ruling}</p>}
                 {pickedFig?.q && <p className="hero-area-figure">About <strong>{formatCount(pickedFig.q.p50)} added homes</strong> over five years, between {formatCount(pickedFig.q.p10)} and {formatCount(pickedFig.q.p90)} (80% range){econ !== "typical" ? `, under a ${econ} economy` : ""}.</p>}
                 {pickedFig?.q && <RangeGraphic a={{ q: pickedFig.q, mid: null }} />}
                 {pickedFig?.q && pickedFig.q.p50 === 0 && <ZeroReason state={sel} level={level} id={picked} bill={choice.id} billName={choiceName(choice)} />}
