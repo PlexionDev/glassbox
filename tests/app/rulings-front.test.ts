@@ -6,10 +6,11 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { diedLine, leadFirst, scenarioLabel } from "../../app/src/components/hero/rulings.ts";
+import type { Choice } from "../../app/lib/answers.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const read = (p: string) => readFileSync(join(ROOT, p), "utf8");
-const answers = JSON.parse(read("app/public/bundles/pa/answers.json")) as { choices: { id: string; kind: string; mechanism: string }[] };
+const answers = JSON.parse(read("app/public/bundles/pa/answers.json")) as { choices: Choice[] };
 const watch = JSON.parse(read("app/public/bundles/bill_watch.json")) as { states: Record<string, { session: string; encoded: { bill: string }[] }> };
 
 test("the ADU bills lead: first in the menu and the bill the front page opens on", () => {
