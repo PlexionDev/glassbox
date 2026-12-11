@@ -12,14 +12,14 @@
  "deliverables": {
   "overview": {
    "source": "docs/MODEL_ASSUMPTIONS_OVERVIEW.md",
-   "source_sha256": "692fecffbb58e95f370c7519ad0fddbf098c62466b76714239cc85dc6b0a8bff",
+   "source_sha256": "0fa8763b97917ada8a2899c0d93e82aa7c6497dfc260ddd32b5eb9173ad3bf3e",
    "pages": 24,
    "limit": 25,
    "within_limit": true
   },
   "comparison": {
    "source": "docs/generated/policy-scenario-comparison/comparison.html",
-   "source_sha256": "f9fadd7cb9a91ce494ac6435a0d37697dfdf9e0d31db1dfcfca56d08433ab795",
+   "source_sha256": "4e533b3c92567f4b27ac0e3c2524f3bf8ad51b1172ad12db9d7b0bc88c9c69d9",
    "pages": 4,
    "limit": 4,
    "within_limit": true

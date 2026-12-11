@@ -2496,6 +2496,7 @@ PSC_UNRANKED = ("missing_middle_benchmark", "fee_benchmark", "parking_benchmark"
 MM_LABEL = ("Tests show the model runs high for this kind of reform. Treat the figure as an upper end; the real effect is "
             "likely lower.")
 NO_TEST_LABEL = "No past reform to test against; the one direct US study found no effect."
+PARKING_LABEL = "No past reform to test against."
 
 
 def psc_label(c: Ctx, k: str) -> list[Seg]:
@@ -2507,6 +2508,8 @@ def psc_label(c: Ctx, k: str) -> list[Seg]:
                 c.n("k1", g + "/result/median", "dp2"), " percent more homes per percent of cost removed; the model's is ",
                 c.n("k1", g + "/glassbox_range/median", "dp2"), " (only ", c.n("k1", g + "/result/n", "int"),
                 " studies; fees partly fall back on land; ", Lit("ref", "limit 54"), ")."]
+    if k == "parking_benchmark":  # lead's decision (2026-12-10): the study clause is transit's; parking waits for Paul
+        return [PARKING_LABEL]
     return [NO_TEST_LABEL]
 
 

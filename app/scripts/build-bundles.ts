@@ -273,7 +273,7 @@ export function readFirst(mechanism: string): string | null {
 const READ_FIRST: Record<string, string> = {
   "missing_middle": "Tests show the model runs high for this kind of reform. Treat the figure as an upper end; the real effect is likely lower.",
   "fees": "This result fails its check against published studies: long-run studies put the response of construction to cost higher than the model does.",
-  "parking": "No past reform to test against; the one direct US study found no effect.",
+  "parking": "No past reform to test against.",
   "tod": "No past reform to test against; the one direct US study found no effect."
 };
 
