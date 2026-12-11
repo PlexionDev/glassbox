@@ -76,7 +76,7 @@ export function ScopePanel({ geo, areas, levels, level, onLevel, measure, onMeas
       <div className="ws-scope-cols">
         <div className="ws-scope-mapcol">
           <WorkspaceMap geo={geo} areas={areas} level={level} focus={focus} selId={selId} classes={cls.classOf} onPick={onPickArea} label={mapLabel} />
-          <div className="ws-choro-legend" aria-label="Map legend">
+          <div className="ws-choro-legend" role="group" aria-label="Map legend">
             <p className="ws-legend-title" data-breaks="fixed">{m.label}{share ? "" : ", median"}. Shades: five fixed classes for the {levelLabel.toLowerCase()}, the same under every policy and economy, so a shade always means the same number{cls.counts.some((n) => n > 0) ? "" : "; no area has a figure under this choice"}.</p>
             <ul>
               {cls.labels.map((l, i) => (

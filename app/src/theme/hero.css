@@ -1,5 +1,5 @@
 /*
- * Front door (the 3D map intro at /, D-437; docs/HERO-PROTOTYPE.md): every visual rule for the front door's class
+ * The 3D map intro (/3d-map/, D-437; the home page until D-453; docs/HERO-PROTOTYPE.md): every visual rule for the front door's class
  * names, from tokens.css ("Front door tokens") only. Layout follows docs/glassbox_static_hero.png: top bar card,
  * full-bleed 3D map under the site menu, answer card on the right, layer toggle and legend at bottom left; on a phone
  * the controls stack in two columns, the map comes next and the cards follow it. The flat fallback (no WebGL) stacks
@@ -7,6 +7,49 @@
  */
 @import "./tokens.css";
 @import "maplibre-gl/dist/maplibre-gl.css";
+
+/* Dark scheme for the 3D map page only: this stylesheet loads on /3d-map/ alone. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* the 3D map page only (D-437, moved here from tokens.css by D-453 so no other page turns navy): navy cards and a night map; the terrain images are dimmed, the columns stay bright */
+    --hero-ink: #e8eef6;
+    --hero-ink-soft: #c3cfdd;
+    --hero-muted: #9fb0c3;
+    --hero-line: #2f3f55;
+    --hero-card: rgba(18, 27, 41, 0.94);
+    --hero-card-soft: rgba(18, 27, 41, 0.84);
+    --hero-card-shadow: 0 18px 48px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.3);
+    --hero-cobalt: #7aa2ff;
+    --hero-cobalt-soft: #1f3460;
+    --hero-cobalt-text: #7aa2ff;
+    --hero-cobalt-track: #34507f;
+    --hero-primary: #e8eef6;
+    --hero-primary-fg: #0f1b2d;
+    --hero-focus-ring: #9dbbff;
+    --hero-badge-high-bg: #12391f;
+    --hero-badge-high-fg: #9be3b4;
+    --hero-badge-medium-bg: #3b2c0c;
+    --hero-badge-medium-fg: #f5cf86;
+    --hero-badge-low-bg: #461a14;
+    --hero-badge-low-fg: #ffb4a8;
+    --hero-page: #0d1522;
+    --hero-terrain-dim: 0.62;
+    --hero-water: #10233a;
+    --hero-land: #3c4d3a;
+    --hero-land-dim: #2a3530;
+    --hero-land-focus: #4c6346;
+    --hero-veil: #0b1320;
+    --hero-state-line: #93a8bf;
+    --hero-county-line: #b7c6d6;
+    --hero-inset-frame: #6f8aa3;
+    --hero-tint: #7aa2ff;
+    --hero-not-reached: #6b7682;
+    --hero-col-accessory: #7aa2ff;
+    --hero-col-middle: #f5b54a;
+    --hero-col-baseline: #c9d6e6;
+    --hero-col-light: #f7fbff;
+  }
+}
 
 /* The page around the front door: the site menu above, the footer below, the map full width between them. */
 
@@ -82,7 +125,7 @@
 .hero-range-head small { display: block; font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--hero-ink-soft); }
 .hero-range-svg { display: block; width: 100%; height: auto; overflow: visible; margin-top: 4px; }
 .hero-range-pill-row { position: relative; height: 34px; margin: 4px 0 6px; }
-.hero-range-pill { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; background: var(--hero-cobalt-soft); color: var(--hero-cobalt); font-size: 14px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; border-radius: 999px; padding: 5px 14px; }
+.hero-range-pill { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; background: var(--hero-cobalt-soft); color: var(--hero-cobalt-text); font-size: 14px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; border-radius: 999px; padding: 5px 14px; }
 .hero-range-svg .r-track { stroke: var(--hero-cobalt-track); stroke-width: 9; stroke-linecap: round; }
 .hero-range-svg .r-mid { stroke: var(--hero-cobalt); stroke-width: 9; opacity: 0.55; }
 .hero-range-svg .r-end { fill: var(--hero-ink); }
@@ -106,7 +149,7 @@
 .hero-toggle { display: flex; align-items: center; padding: 6px; gap: 2px; border-radius: 999px; }
 .hero-toggle button { font: inherit; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--hero-ink-soft); background: transparent;
   border: 0; border-radius: 999px; padding: 9px 12px; cursor: pointer; flex: 1; white-space: nowrap; }
-.hero-toggle button[aria-checked="true"] { background: var(--hero-primary); color: var(--hero-primary-fg); }
+.hero-toggle button[aria-pressed="true"] { background: var(--hero-primary); color: var(--hero-primary-fg); }
 .hero-toggle button:disabled { opacity: 0.45; cursor: not-allowed; }
 .hero-legend { padding: 18px 20px 18px; background: var(--hero-card-soft); }
 .hero-legend-title { font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--hero-ink-soft); margin: 0 0 10px; }
@@ -208,7 +251,7 @@
 .hero-more ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
 .hero-more p { margin: 4px 0 0; }
 .hero-more-note { font-size: 13px; color: var(--hero-muted); }
-.hero-more-badge { text-transform: none; letter-spacing: 0; font-weight: 600; background: var(--hero-cobalt-soft); color: var(--hero-cobalt); border-radius: 999px; padding: 1px 8px; margin-left: 6px; }
+.hero-more-badge { text-transform: none; letter-spacing: 0; font-weight: 600; background: var(--hero-cobalt-soft); color: var(--hero-cobalt-text); border-radius: 999px; padding: 1px 8px; margin-left: 6px; }
 
 /* Area reading (a county or district picked on the map or from Find a district) */
 .hero-area { padding: 16px 18px; font-variant-numeric: tabular-nums; }
@@ -247,3 +290,5 @@
   .hero-stage[data-first="answer"] .hero-panel { order: -1; }
   .hero-dock-us { position: relative; bottom: 0; }
 }
+/* a11y lane (docs/ACCESSIBILITY-CHECK.md): the focusable map canvas shows its focus inside its own edge */
+.hero .maplibregl-canvas:focus-visible { outline: 3px solid var(--hero-focus-ring); outline-offset: -4px; }

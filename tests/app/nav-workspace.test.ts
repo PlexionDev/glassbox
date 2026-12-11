@@ -1,8 +1,9 @@
-// D-436: the workspace is reachable from the rest of the site and the rest of the site from the workspace. The site
-// menu lists it first; the guided answer links into it carrying the state, the bill or reform and the economy; its
-// header carries the same menu back; the landing's states line names the states and promises no more.
+// D-436: the workspace is reachable from the rest of the site and the rest of the site from the workspace. The guided
+// answer links into it carrying the state, the bill or reform and the economy; the landing's states line names the
+// states and promises no more. D-453: the D-436 site menu is gone; the light header keeps its pre-D-436 links in their
+// order, the workspace and the 3D map follow them, and the workspace shows the same list as plain links above its bar.
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { SITE_LINKS } from "../../app/src/components/siteLinks.ts";
@@ -11,13 +12,15 @@ import { POLICIES_BY_STATE, parseView, workspaceLink } from "../../app/lib/works
 const APP = join(import.meta.dirname, "..", "..", "app");
 const src = (...p: string[]) => readFileSync(join(APP, ...p), "utf8");
 
-test("the site menu: the workspace first, then every page that was there, each built into the app", () => {
-  assert.deepEqual(SITE_LINKS.map(([, l]) => l), ["Workspace", "Guided answer", "Compare reforms", "Chamber view", "District map", "National map", "State data", "Test record"]);
-  assert.deepEqual(SITE_LINKS[0], ["workspace/", "Workspace"]);
+test("the site links: the pages from before D-436 in their order, then the workspace and the 3D map, each built into the app", () => {
+  assert.deepEqual(SITE_LINKS.map(([, l]) => l), ["Guided answer", "Compare reforms", "Chamber view", "District map", "National map", "State data", "Test record", "Workspace", "3D map"]);
+  assert.deepEqual(SITE_LINKS[0], ["", "Guided answer"], "the home page is the guided answer (D-453)");
+  assert.ok(SITE_LINKS.some(([p, l]) => p === "workspace/" && l === "Workspace"));
+  assert.ok(SITE_LINKS.some(([p, l]) => p === "3d-map/" && l === "3D map"));
   const vite = src("vite.config.ts");
   for (const [path] of SITE_LINKS) if (path) assert.ok(vite.includes(`"${path}index.html"`), `${path} is in the build`);
   assert.match(src("src", "components", "Shell.tsx"), /SITE_LINKS\.map/);
-  assert.match(src("src", "components", "workspace", "SiteMenu.tsx"), /SITE_LINKS\.map/);
+  assert.match(src("src", "components", "workspace", "Workspace.tsx"), /SITE_LINKS\.map/);
 });
 
 test("the guided answer's link carries the state, the bill or reform and the economy, and the workspace reads them back", () => {
@@ -42,13 +45,15 @@ test("the guided answer's link carries the state, the bill or reform and the eco
   assert.match(g, /national\/\?show=/);
 });
 
-test("the workspace header: the logo goes home and the site menu sits beside it", () => {
+test("the workspace header: no site menu (D-453); the logo goes home and plain links sit above the bar", () => {
   const w = src("src", "components", "workspace", "Workspace.tsx");
-  assert.match(w, /<SiteMenu state=\{st\} \/>/);
-  assert.doesNotMatch(w, /role="img" aria-label="Glassbox"/);
-  const m = src("src", "components", "workspace", "SiteMenu.tsx");
-  assert.match(m, /className="ws-logo" href=/);
-  assert.match(m, /Escape/);
+  assert.ok(!existsSync(join(APP, "src", "components", "workspace", "SiteMenu.tsx")), "the D-436 site menu is gone");
+  assert.doesNotMatch(w, /SiteMenu|<details className="ws-menu/);
+  assert.match(w, /<a className="ws-logo" href=\{`\$\{BASE\}\$\{stateQuery\(st\)\}`\} aria-label="Glassbox Housing home" \/>/);
+  assert.match(w, /<nav className="ws-site-links" aria-label="Main">/);
+  const css = src("src", "theme", "workspace.css");
+  assert.doesNotMatch(css, /\.ws-menu/);
+  assert.match(css, /\.ws-site-links \{/);
 });
 
 test("the landing's states line names the states and promises nothing more", () => {

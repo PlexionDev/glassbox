@@ -1,4 +1,4 @@
-// The front door's 3D map (D-437; docs/HERO-PROTOTYPE.md, app/lib/hero.ts): every figure it shows is read from the committed freeze-3
+// The 3D map intro (D-437, at /3d-map/ since D-453; docs/HERO-PROTOTYPE.md, app/lib/hero.ts): every figure it shows is read from the committed freeze-3
 // outputs, the D-287 note is shown exactly as committed, nothing is drawn where the outputs have no figure, and the
 // hero's own on-screen text has no en or em dashes and no banned words (R19).
 import assert from "node:assert/strict";
@@ -122,7 +122,7 @@ test("geometry: Census 1:500,000 states, counties and districts only (no parcel 
 
 test("hero source: no en or em dashes, no banned words, no parcel layer", () => {
   const dir = join(ROOT, "app", "src", "components", "hero");
-  const files = [...readdirSync(dir).map((f) => join(dir, f)), join(ROOT, "app", "lib", "hero.ts"), join(ROOT, "app", "scripts", "build-hero-bundles.ts"), join(ROOT, "app", "index.html"), join(ROOT, "app", "guided", "index.html")];
+  const files = [...readdirSync(dir).map((f) => join(dir, f)), join(ROOT, "app", "lib", "hero.ts"), join(ROOT, "app", "scripts", "build-hero-bundles.ts"), join(ROOT, "app", "index.html"), join(ROOT, "app", "guided", "index.html"), join(ROOT, "app", "3d-map", "index.html")];
   for (const f of files) {
     const s = readFileSync(f, "utf8");
     assert.doesNotMatch(s, /[–—]/, f);

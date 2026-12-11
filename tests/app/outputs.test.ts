@@ -4,7 +4,7 @@
 // assumptions mark every document and every printed page; the draft bill carries the floor clause and the counsel
 // caveat or says why it is coming later; the committed samples are current. Also the Phase I caveat cleanup.
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { parseAnswers } from "../../app/lib/answers.ts";
@@ -348,4 +348,14 @@ test("every memo kind stays within the two-page text budget (tripwire for R16, D
     const n = flatText(docHtml(build(geo, policy, "memo").d, CSS)).length;
     assert.ok(n <= MEMO_CHAR_BUDGET, `${policy} ${geo.kind} ${geo.id ?? ""}: ${n} characters`);
   }
+});
+
+test("documents are always light (D-454): no dark colour scheme in the stylesheet or the committed samples", () => {
+  const css = readFileSync(join(ROOT, "app", "src", "theme", "outputs-doc.css"), "utf8");
+  assert.match(css, /color-scheme: light;/);
+  assert.doesNotMatch(css, /prefers-color-scheme|data-theme/);
+  const dir = join(ROOT, "docs", "generated", "outputs");
+  const samples = readdirSync(dir).flatMap((d) => readdirSync(join(dir, d)).filter((f) => f.endsWith(".html")).map((f) => join(dir, d, f)));
+  assert.ok(samples.length >= 18, `samples read: ${samples.length}`);
+  for (const f of samples) assert.doesNotMatch(readFileSync(f, "utf8"), /prefers-color-scheme|data-theme="dark"/, f);
 });

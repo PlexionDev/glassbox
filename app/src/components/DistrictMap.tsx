@@ -16,6 +16,8 @@ import { RangesNote } from "./RangesNote.tsx";
 import { REACH_READINGS, uncertainReachText } from "../../lib/scope.ts";
 import { UNIFORM_NOTE } from "../../lib/results.ts";
 import { plainCodes } from "../../lib/plain.ts";
+import { DistrictMembers, useMembersRecord } from "./DistrictMembers.tsx";
+import { labelCanvas } from "./mapA11y.ts";
 
 /** D-360: where a bill's reading leaves places out and that reading is a question for counsel, its unreached districts read "uncertain reach". */
 const isUncertain = (scenario: string) => REACH_READINGS[scenario as keyof typeof REACH_READINGS]?.modelled === "excluded";
@@ -33,7 +35,8 @@ function boundsOf(g: Bundle["geometry"]): [[number, number], [number, number]] {
 }
 
 
-export function DistrictMap({ bundle }: { bundle: Bundle }) {
+/** stateAbbr: the two-letter state, for its members record (a11y lane, docs/ACCESSIBILITY-CHECK.md); none for a fixture bundle. */
+export function DistrictMap({ bundle, stateAbbr }: { bundle: Bundle; stateAbbr?: string }) {
   const chambers = chambersPresent(bundle);
   const scenarios = bundle.manifest.scenarios;
   const diffs = differencesOf(bundle);
@@ -46,6 +49,7 @@ export function DistrictMap({ bundle }: { bundle: Bundle }) {
   const el = useRef<HTMLDivElement>(null);
   const map = useRef<MlMap | null>(null);
   const [ready, setReady] = useState(false);
+  const membersRec = useMembersRecord(stateAbbr && !bundle.manifest.fixture ? stateAbbr : null);
 
   // D-271: the shading is one bill or a paired difference ("diff:<id>", one bill minus another, draw by draw).
   const diff = scenario.startsWith("diff:") ? diffs.find((x) => `diff:${x.id}` === scenario) ?? null : null;
@@ -118,7 +122,7 @@ export function DistrictMap({ bundle }: { bundle: Bundle }) {
       const addHatch = () => { if (hc && !m.hasImage("hatch")) m.addImage("hatch", hc.getImageData(0, 0, 8, 8)); };
       m.on("styleimagemissing", (e: { id: string }) => { if (e.id === "hatch") addHatch(); });
       m.on("load", addHatch);
-      m.on("load", () => { m.resize(); m.fitBounds(boundsOf(bundle.geometry), { padding: 20, animate: false }); setReady(true); });
+      m.on("load", () => { labelCanvas(m); m.resize(); m.fitBounds(boundsOf(bundle.geometry), { padding: 20, animate: false }); setReady(true); });
       m.on("click", "fill", (e: MapMouseEvent & { features?: { properties?: Record<string, unknown> }[] }) => {
         const d = e.features?.[0]?.properties?.district;
         if (typeof d === "string") setSelected(d);
@@ -173,7 +177,7 @@ export function DistrictMap({ bundle }: { bundle: Bundle }) {
       <div className="map-grid">
         {bundle.geometry ? (
           <div>
-            <div ref={el} className="map-canvas" role="img" aria-label={`Map of ${chamber} districts shaded by ${measureLabel} for ${viewLabel}${notReached.size ? `; ${notReached.size} districts ${unsure ? "where the bill's reach is uncertain" : "the bill does not reach"} are hatched` : ""}. A table with the same numbers follows.`} />
+            <div ref={el} className="map-canvas" role="group" aria-label={`Map of ${chamber} districts shaded by ${measureLabel} for ${viewLabel}${notReached.size ? `; ${notReached.size} districts ${unsure ? "where the bill's reach is uncertain" : "the bill does not reach"} are hatched` : ""}. A table with the same numbers follows.`} />
             <div className="map-legend" aria-hidden="true">
               <span>{formatCount(lo)}</span>
               <span className="map-ramp" />
@@ -190,7 +194,7 @@ export function DistrictMap({ bundle }: { bundle: Bundle }) {
         ) : (
           <p className="notice">District shapes are not in this bundle (they come from the districts build, <code>make districts</code>, which has not run here), so the map is not drawn. The table below holds every district; select one to see its range.</p>
         )}
-        <aside className="panel">
+        <section className="panel" aria-label="Selected district">
           {detail && selected ? (() => {
             const estimate = (
             <div aria-live="polite">
@@ -224,6 +228,7 @@ export function DistrictMap({ bundle }: { bundle: Bundle }) {
             return (
               <>
                 <h2>{districtName(bundle, chamber, selected)}</h2>
+                {stateAbbr && !bundle.manifest.fixture && <DistrictMembers f={membersRec === "failed" ? null : membersRec} failed={membersRec === "failed"} chamber={chamber} districtId={selected} districtName={districtName(bundle, chamber, selected)} heading={chamber === "house" ? "Represented in the House by" : "Represented in the Senate by"} />}
                 {pulse.doc && !bundle.manifest.fixture && hasMarketContext(pulse.doc, fips)
                   ? <Tabs label="District views" active={tab} onChange={setTab} tabs={[
                       { id: "estimate", label: "Estimate", content: estimate },
@@ -235,7 +240,7 @@ export function DistrictMap({ bundle }: { bundle: Bundle }) {
           })() : (
             <p aria-live="polite">Select a district on the map or in the table to see its range for each bill.</p>
           )}
-        </aside>
+        </section>
       </div>
 
       <div className="table-wrap">
