@@ -3,1406 +3,1406 @@
  "state": "MN",
  "as_of": "2026-11-26",
  "source": "Open States people repository (CC0 1.0), github.com/openstates/people",
- "fields": "name, chamber, district; our district id where a district bundle exists; the member's page on an official site",
+ "fields": "name, chamber, district; our district id (TIGER code; null for a seat with no single district); the member's page on an official site",
  "members": [
   {
    "name": "Ron Kresha",
    "chamber": "house",
    "district": "10A",
-   "district_id": null,
+   "district_id": "10A",
    "official_page": "https://www.house.mn.gov/members/profile/15404"
   },
   {
    "name": "Isaac Schultz",
    "chamber": "house",
    "district": "10B",
-   "district_id": null,
+   "district_id": "10B",
    "official_page": "https://www.house.mn.gov/members/profile/15597"
   },
   {
    "name": "Jeff Dotseth",
    "chamber": "house",
    "district": "11A",
-   "district_id": null,
+   "district_id": "11A",
    "official_page": "https://www.house.mn.gov/members/profile/15598"
   },
   {
    "name": "Nathan Nelson",
    "chamber": "house",
    "district": "11B",
-   "district_id": null,
+   "district_id": "11B",
    "official_page": "https://www.house.mn.gov/members/profile/15534"
   },
   {
    "name": "Paul Anderson",
    "chamber": "house",
    "district": "12A",
-   "district_id": null,
+   "district_id": "12A",
    "official_page": "https://www.house.mn.gov/members/profile/15301"
   },
   {
    "name": "Mary Franson",
    "chamber": "house",
    "district": "12B",
-   "district_id": null,
+   "district_id": "12B",
    "official_page": "https://www.house.mn.gov/members/profile/15347"
   },
   {
    "name": "Lisa Demuth",
    "chamber": "house",
    "district": "13A",
-   "district_id": null,
+   "district_id": "13A",
    "official_page": "https://www.house.mn.gov/members/profile/15498"
   },
   {
    "name": "Tim O'Driscoll",
    "chamber": "house",
    "district": "13B",
-   "district_id": null,
+   "district_id": "13B",
    "official_page": "https://www.house.mn.gov/members/profile/15364"
   },
   {
    "name": "Bernie Perryman",
    "chamber": "house",
    "district": "14A",
-   "district_id": null,
+   "district_id": "14A",
    "official_page": "https://www.house.mn.gov/members/profile/15599"
   },
   {
    "name": "Dan Wolgamott",
    "chamber": "house",
    "district": "14B",
-   "district_id": null,
+   "district_id": "14B",
    "official_page": "https://www.house.mn.gov/members/profile/15499"
   },
   {
    "name": "Chris Swedzinski",
    "chamber": "house",
    "district": "15A",
-   "district_id": null,
+   "district_id": "15A",
    "official_page": "https://www.house.mn.gov/members/profile/15369"
   },
   {
    "name": "Paul Torkelson",
    "chamber": "house",
    "district": "15B",
-   "district_id": null,
+   "district_id": "15B",
    "official_page": "https://www.house.mn.gov/members/profile/15304"
   },
   {
    "name": "Scott Van Binsbergen",
    "chamber": "house",
    "district": "16A",
-   "district_id": null,
+   "district_id": "16A",
    "official_page": "https://www.house.mn.gov/members/profile/15647"
   },
   {
    "name": "Dave Baker",
    "chamber": "house",
    "district": "16B",
-   "district_id": null,
+   "district_id": "16B",
    "official_page": "https://www.house.mn.gov/members/profile/15429"
   },
   {
    "name": "Dawn Gillman",
    "chamber": "house",
    "district": "17A",
-   "district_id": null,
+   "district_id": "17A",
    "official_page": "https://www.house.mn.gov/members/profile/15600"
   },
   {
    "name": "Bobbie Harder",
    "chamber": "house",
    "district": "17B",
-   "district_id": null,
+   "district_id": "17B",
    "official_page": "https://www.house.mn.gov/members/profile/15601"
   },
   {
    "name": "Erica Schwartz",
    "chamber": "house",
    "district": "18A",
-   "district_id": null,
+   "district_id": "18A",
    "official_page": "https://www.house.mn.gov/members/profile/15644"
   },
   {
    "name": "Luke Frederick",
    "chamber": "house",
    "district": "18B",
-   "district_id": null,
+   "district_id": "18B",
    "official_page": "https://www.house.mn.gov/members/profile/15542"
   },
   {
    "name": "Keith Allen",
    "chamber": "house",
    "district": "19A",
-   "district_id": null,
+   "district_id": "19A",
    "official_page": "https://www.house.mn.gov/members/profile/15627"
   },
   {
    "name": "Tom Sexton",
    "chamber": "house",
    "district": "19B",
-   "district_id": null,
+   "district_id": "19B",
    "official_page": "https://www.house.mn.gov/members/profile/15645"
   },
   {
    "name": "John Burkel",
    "chamber": "house",
    "district": "1A",
-   "district_id": null,
+   "district_id": "01A",
    "official_page": "https://www.house.mn.gov/members/profile/15538"
   },
   {
    "name": "Steve Gander",
    "chamber": "house",
    "district": "1B",
-   "district_id": null,
+   "district_id": "01B",
    "official_page": "https://www.house.mn.gov/members/profile/15631"
   },
   {
    "name": "Pam Altendorf",
    "chamber": "house",
    "district": "20A",
-   "district_id": null,
+   "district_id": "20A",
    "official_page": "https://www.house.mn.gov/members/profile/15602"
   },
   {
    "name": "Steve Jacob",
    "chamber": "house",
    "district": "20B",
-   "district_id": null,
+   "district_id": "20B",
    "official_page": "https://www.house.mn.gov/members/profile/15603"
   },
   {
    "name": "Marj Fogelman",
    "chamber": "house",
    "district": "21B",
-   "district_id": null,
+   "district_id": "21B",
    "official_page": "https://www.house.mn.gov/members/profile/15604"
   },
   {
    "name": "Bjorn Olson",
    "chamber": "house",
    "district": "22A",
-   "district_id": null,
+   "district_id": "22A",
    "official_page": "https://www.house.mn.gov/members/profile/15544"
   },
   {
    "name": "Terry Stier",
    "chamber": "house",
    "district": "22B",
-   "district_id": null,
+   "district_id": "22B",
    "official_page": "https://www.house.mn.gov/members/profile/15646"
   },
   {
    "name": "Peggy Bennett",
    "chamber": "house",
    "district": "23A",
-   "district_id": null,
+   "district_id": "23A",
    "official_page": "https://www.house.mn.gov/members/profile/15430"
   },
   {
    "name": "Patty Mueller",
    "chamber": "house",
    "district": "23B",
-   "district_id": null,
+   "district_id": "23B",
    "official_page": "https://www.house.mn.gov/members/profile/15561"
   },
   {
    "name": "Duane Quam",
    "chamber": "house",
    "district": "24A",
-   "district_id": null,
+   "district_id": "24A",
    "official_page": "https://www.house.mn.gov/members/profile/15366"
   },
   {
    "name": "Tina Liebling",
    "chamber": "house",
    "district": "24B",
-   "district_id": null,
+   "district_id": "24B",
    "official_page": "https://www.house.mn.gov/members/profile/12268"
   },
   {
    "name": "Kim Hicks",
    "chamber": "house",
    "district": "25A",
-   "district_id": null,
+   "district_id": "25A",
    "official_page": "https://www.house.mn.gov/members/profile/15605"
   },
   {
    "name": "Andy Smith",
    "chamber": "house",
    "district": "25B",
-   "district_id": null,
+   "district_id": "25B",
    "official_page": "https://www.house.mn.gov/members/profile/15606"
   },
   {
    "name": "Ripper Repinski",
    "chamber": "house",
    "district": "26A",
-   "district_id": null,
+   "district_id": "26A",
    "official_page": "https://www.house.mn.gov/members/profile/15641"
   },
   {
    "name": "Greg Davids",
    "chamber": "house",
    "district": "26B",
-   "district_id": null,
+   "district_id": "26B",
    "official_page": "https://www.house.mn.gov/members/profile/10123"
   },
   {
    "name": "Shane Mekeland",
    "chamber": "house",
    "district": "27A",
-   "district_id": null,
+   "district_id": "27A",
    "official_page": "https://www.house.mn.gov/members/profile/15500"
   },
   {
    "name": "Bryan Lawrence",
    "chamber": "house",
    "district": "27B",
-   "district_id": null,
+   "district_id": "27B",
    "official_page": "https://www.house.mn.gov/members/profile/15626"
   },
   {
    "name": "Jimmy Gordon",
    "chamber": "house",
    "district": "28A",
-   "district_id": null,
+   "district_id": "28A",
    "official_page": "https://www.house.mn.gov/members/profile/15632"
   },
   {
    "name": "Max Rymer",
    "chamber": "house",
    "district": "28B",
-   "district_id": null,
+   "district_id": "28B",
    "official_page": "https://www.house.mn.gov/members/profile/15643"
   },
   {
    "name": "Joe McDonald",
    "chamber": "house",
    "district": "29A",
-   "district_id": null,
+   "district_id": "29A",
    "official_page": "https://www.house.mn.gov/members/profile/15360"
   },
   {
    "name": "Marion Rarick",
    "chamber": "house",
    "district": "29B",
-   "district_id": null,
+   "district_id": "29B",
    "official_page": "https://www.house.mn.gov/members/profile/15409"
   },
   {
    "name": "Bidal Duran",
    "chamber": "house",
    "district": "2A",
-   "district_id": null,
+   "district_id": "02A",
    "official_page": "https://www.house.mn.gov/members/profile/15629"
   },
   {
    "name": "Matt Bliss",
    "chamber": "house",
    "district": "2B",
-   "district_id": null,
+   "district_id": "02B",
    "official_page": "https://www.house.mn.gov/members/profile/15458"
   },
   {
    "name": "Walter Hudson",
    "chamber": "house",
    "district": "30A",
-   "district_id": null,
+   "district_id": "30A",
    "official_page": "https://www.house.mn.gov/members/profile/15607"
   },
   {
    "name": "Paul Novotny",
    "chamber": "house",
    "district": "30B",
-   "district_id": null,
+   "district_id": "30B",
    "official_page": "https://www.house.mn.gov/members/profile/15536"
   },
   {
    "name": "Harry Niska",
    "chamber": "house",
    "district": "31A",
-   "district_id": null,
+   "district_id": "31A",
    "official_page": "https://www.house.mn.gov/members/profile/15608"
   },
   {
    "name": "Peggy Scott",
    "chamber": "house",
    "district": "31B",
-   "district_id": null,
+   "district_id": "31B",
    "official_page": "https://www.house.mn.gov/members/profile/15314"
   },
   {
    "name": "Nolan West",
    "chamber": "house",
    "district": "32A",
-   "district_id": null,
+   "district_id": "32A",
    "official_page": "https://www.house.mn.gov/members/profile/15476"
   },
   {
    "name": "Matt Norris",
    "chamber": "house",
    "district": "32B",
-   "district_id": null,
+   "district_id": "32B",
    "official_page": "https://www.house.mn.gov/members/profile/15609"
   },
   {
    "name": "Patti Anderson",
    "chamber": "house",
    "district": "33A",
-   "district_id": null,
+   "district_id": "33A",
    "official_page": "https://www.house.mn.gov/members/profile/15610"
   },
   {
    "name": "Josiah Hill",
    "chamber": "house",
    "district": "33B",
-   "district_id": null,
+   "district_id": "33B",
    "official_page": "https://www.house.mn.gov/members/profile/15611"
   },
   {
    "name": "Danny Nadeau",
    "chamber": "house",
    "district": "34A",
-   "district_id": null,
+   "district_id": "34A",
    "official_page": "https://www.house.mn.gov/members/profile/15612"
   },
   {
    "name": "Xp Lee",
    "chamber": "house",
    "district": "34B",
-   "district_id": null,
+   "district_id": "34B",
    "official_page": "https://www.house.mn.gov/members/profile/15652"
   },
   {
    "name": "Zack Stephenson",
    "chamber": "house",
    "district": "35A",
-   "district_id": null,
+   "district_id": "35A",
    "official_page": "https://www.house.mn.gov/members/profile/15507"
   },
   {
    "name": "Kari Rehrauer",
    "chamber": "house",
    "district": "35B",
-   "district_id": null,
+   "district_id": "35B",
    "official_page": "https://www.house.mn.gov/members/profile/15640"
   },
   {
    "name": "Elliott Engen",
    "chamber": "house",
    "district": "36A",
-   "district_id": null,
+   "district_id": "36A",
    "official_page": "https://www.house.mn.gov/members/profile/15613"
   },
   {
    "name": "Brion Curran",
    "chamber": "house",
    "district": "36B",
-   "district_id": null,
+   "district_id": "36B",
    "official_page": "https://www.house.mn.gov/members/profile/15614"
   },
   {
    "name": "Kristin Robbins",
    "chamber": "house",
    "district": "37A",
-   "district_id": null,
+   "district_id": "37A",
    "official_page": "https://www.house.mn.gov/members/profile/15504"
   },
   {
    "name": "Kristin Bahner",
    "chamber": "house",
    "district": "37B",
-   "district_id": null,
+   "district_id": "37B",
    "official_page": "https://www.house.mn.gov/members/profile/15505"
   },
   {
    "name": "Huldah Hiltsley",
    "chamber": "house",
    "district": "38A",
-   "district_id": null,
+   "district_id": "38A",
    "official_page": "https://www.house.mn.gov/members/profile/15634"
   },
   {
    "name": "Samantha Vang",
    "chamber": "house",
    "district": "38B",
-   "district_id": null,
+   "district_id": "38B",
    "official_page": "https://www.house.mn.gov/members/profile/15510"
   },
   {
    "name": "Erin Koegel",
    "chamber": "house",
    "district": "39A",
-   "district_id": null,
+   "district_id": "39A",
    "official_page": "https://www.house.mn.gov/members/profile/15465"
   },
   {
    "name": "Sandra Feist",
    "chamber": "house",
    "district": "39B",
-   "district_id": null,
+   "district_id": "39B",
    "official_page": "https://www.house.mn.gov/members/profile/15547"
   },
   {
    "name": "Roger Skraba",
    "chamber": "house",
    "district": "3A",
-   "district_id": null,
+   "district_id": "03A",
    "official_page": "https://www.house.mn.gov/members/profile/15623"
   },
   {
    "name": "Natalie Zeleznikar",
    "chamber": "house",
    "district": "3B",
-   "district_id": null,
+   "district_id": "03B",
    "official_page": "https://www.house.mn.gov/members/profile/15624"
   },
   {
    "name": "Kelly Moller",
    "chamber": "house",
    "district": "40A",
-   "district_id": null,
+   "district_id": "40A",
    "official_page": "https://www.house.mn.gov/members/profile/15511"
   },
   {
    "name": "David Gottfried",
    "chamber": "house",
    "district": "40B",
-   "district_id": null,
+   "district_id": "40B",
    "official_page": "https://www.house.mn.gov/members/profile/15650"
   },
   {
    "name": "Wayne Johnson",
    "chamber": "house",
    "district": "41A",
-   "district_id": null,
+   "district_id": "41A",
    "official_page": "https://www.house.mn.gov/members/profile/15637"
   },
   {
    "name": "Tom Dippel",
    "chamber": "house",
    "district": "41B",
-   "district_id": null,
+   "district_id": "41B",
    "official_page": "https://www.house.mn.gov/members/profile/15628"
   },
   {
    "name": "Ned Carroll",
    "chamber": "house",
    "district": "42A",
-   "district_id": null,
+   "district_id": "42A",
    "official_page": "https://www.house.mn.gov/members/profile/15617"
   },
   {
    "name": "Ginny Klevorn",
    "chamber": "house",
    "district": "42B",
-   "district_id": null,
+   "district_id": "42B",
    "official_page": "https://www.house.mn.gov/members/profile/15512"
   },
   {
    "name": "Cedrick Frazier",
    "chamber": "house",
    "district": "43A",
-   "district_id": null,
+   "district_id": "43A",
    "official_page": "https://www.house.mn.gov/members/profile/15548"
   },
   {
    "name": "Mike Freiberg",
    "chamber": "house",
    "district": "43B",
-   "district_id": null,
+   "district_id": "43B",
    "official_page": "https://www.house.mn.gov/members/profile/15398"
   },
   {
    "name": "Peter Fischer",
    "chamber": "house",
    "district": "44A",
-   "district_id": null,
+   "district_id": "44A",
    "official_page": "https://www.house.mn.gov/members/profile/15396"
   },
   {
    "name": "Leon Lillie",
    "chamber": "house",
    "district": "44B",
-   "district_id": null,
+   "district_id": "44B",
    "official_page": "https://www.house.mn.gov/members/profile/12269"
   },
   {
    "name": "Andrew Myers",
    "chamber": "house",
    "district": "45A",
-   "district_id": null,
+   "district_id": "45A",
    "official_page": "https://www.house.mn.gov/members/profile/15618"
   },
   {
    "name": "Patty Acomb",
    "chamber": "house",
    "district": "45B",
-   "district_id": null,
+   "district_id": "45B",
    "official_page": "https://www.house.mn.gov/members/profile/15513"
   },
   {
    "name": "Larry Kraft",
    "chamber": "house",
    "district": "46A",
-   "district_id": null,
+   "district_id": "46A",
    "official_page": "https://www.house.mn.gov/members/profile/15619"
   },
   {
    "name": "Cheryl Youakim",
    "chamber": "house",
    "district": "46B",
-   "district_id": null,
+   "district_id": "46B",
    "official_page": "https://www.house.mn.gov/members/profile/15450"
   },
   {
    "name": "Shelley Buck",
    "chamber": "house",
    "district": "47A",
-   "district_id": null,
+   "district_id": "47A",
    "official_page": "https://www.house.mn.gov/members/profile/15655"
   },
   {
    "name": "Ethan Cha",
    "chamber": "house",
    "district": "47B",
-   "district_id": null,
+   "district_id": "47B",
    "official_page": "https://www.house.mn.gov/members/profile/15621"
   },
   {
    "name": "Jim Nash",
    "chamber": "house",
    "district": "48A",
-   "district_id": null,
+   "district_id": "48A",
    "official_page": "https://www.house.mn.gov/members/profile/15441"
   },
   {
    "name": "Lucy Rehm",
    "chamber": "house",
    "district": "48B",
-   "district_id": null,
+   "district_id": "48B",
    "official_page": "https://www.house.mn.gov/members/profile/15622"
   },
   {
    "name": "Alex Falconer",
    "chamber": "house",
    "district": "49A",
-   "district_id": null,
+   "district_id": "49A",
    "official_page": "https://www.house.mn.gov/members/profile/15630"
   },
   {
    "name": "Carlie Kotyza-Witthuhn",
    "chamber": "house",
    "district": "49B",
-   "district_id": null,
+   "district_id": "49B",
    "official_page": "https://www.house.mn.gov/members/profile/15515"
   },
   {
    "name": "Heather Keeler",
    "chamber": "house",
    "district": "4A",
-   "district_id": null,
+   "district_id": "04A",
    "official_page": "https://www.house.mn.gov/members/profile/15539"
   },
   {
    "name": "Jim Joy",
    "chamber": "house",
    "district": "4B",
-   "district_id": null,
+   "district_id": "04B",
    "official_page": "https://www.house.leg.state.mn.us/members/profile/15591"
   },
   {
    "name": "Julie Greene",
    "chamber": "house",
    "district": "50A",
-   "district_id": null,
+   "district_id": "50A",
    "official_page": "https://www.house.mn.gov/members/profile/15633"
   },
   {
    "name": "Steve Elkins",
    "chamber": "house",
    "district": "50B",
-   "district_id": null,
+   "district_id": "50B",
    "official_page": "https://www.house.mn.gov/members/profile/15517"
   },
   {
    "name": "Mike Howard",
    "chamber": "house",
    "district": "51A",
-   "district_id": null,
+   "district_id": "51A",
    "official_page": "https://www.house.mn.gov/members/profile/15518"
   },
   {
    "name": "Nathan Coulter",
    "chamber": "house",
    "district": "51B",
-   "district_id": null,
+   "district_id": "51B",
    "official_page": "https://www.house.mn.gov/members/profile/15567"
   },
   {
    "name": "Liz Reyer",
    "chamber": "house",
    "district": "52A",
-   "district_id": null,
+   "district_id": "52A",
    "official_page": "https://www.house.leg.state.mn.us/members/profile/15549"
   },
   {
    "name": "Bianca Virnig",
    "chamber": "house",
    "district": "52B",
-   "district_id": null,
+   "district_id": "52B",
    "official_page": "https://www.house.mn.gov/members/profile/15625"
   },
   {
    "name": "Mary Clardy",
    "chamber": "house",
    "district": "53A",
-   "district_id": null,
+   "district_id": "53A",
    "official_page": "https://www.house.mn.gov/members/profile/15568"
   },
   {
    "name": "Rick Hansen",
    "chamber": "house",
    "district": "53B",
-   "district_id": null,
+   "district_id": "53B",
    "official_page": "https://www.house.mn.gov/members/profile/12282"
   },
   {
    "name": "Brad Tabke",
    "chamber": "house",
    "district": "54A",
-   "district_id": null,
+   "district_id": "54A",
    "official_page": "https://www.house.mn.gov/members/profile/15523"
   },
   {
    "name": "Ben Bakeberg",
    "chamber": "house",
    "district": "54B",
-   "district_id": null,
+   "district_id": "54B",
    "official_page": "https://www.house.mn.gov/members/profile/15569"
   },
   {
    "name": "Jess Hanson",
    "chamber": "house",
    "district": "55A",
-   "district_id": null,
+   "district_id": "55A",
    "official_page": "https://www.house.mn.gov/members/profile/15563"
   },
   {
    "name": "Kaela Berg",
    "chamber": "house",
    "district": "55B",
-   "district_id": null,
+   "district_id": "55B",
    "official_page": "https://www.house.mn.gov/members/profile/15550"
   },
   {
    "name": "Robert Bierman",
    "chamber": "house",
    "district": "56A",
-   "district_id": null,
+   "district_id": "56A",
    "official_page": "https://www.house.mn.gov/members/profile/15526"
   },
   {
    "name": "John Huot",
    "chamber": "house",
    "district": "56B",
-   "district_id": null,
+   "district_id": "56B",
    "official_page": "https://www.house.mn.gov/members/profile/15527"
   },
   {
    "name": "Jon Koznick",
    "chamber": "house",
    "district": "57A",
-   "district_id": null,
+   "district_id": "57A",
    "official_page": "https://www.house.mn.gov/members/profile/15436"
   },
   {
    "name": "Jeff Witte",
    "chamber": "house",
    "district": "57B",
-   "district_id": null,
+   "district_id": "57B",
    "official_page": "https://www.house.mn.gov/members/profile/15570"
   },
   {
    "name": "Kristi Pursell",
    "chamber": "house",
    "district": "58A",
-   "district_id": null,
+   "district_id": "58A",
    "official_page": "https://www.house.mn.gov/members/profile/15571"
   },
   {
    "name": "Drew Roach",
    "chamber": "house",
    "district": "58B",
-   "district_id": null,
+   "district_id": "58B",
    "official_page": "https://www.house.mn.gov/members/profile/15642"
   },
   {
    "name": "Fue Lee",
    "chamber": "house",
    "district": "59A",
-   "district_id": null,
+   "district_id": "59A",
    "official_page": "https://www.house.mn.gov/members/profile/15468"
   },
   {
    "name": "Esther Agbaje",
    "chamber": "house",
    "district": "59B",
-   "district_id": null,
+   "district_id": "59B",
    "official_page": "https://www.house.mn.gov/members/profile/15551"
   },
   {
    "name": "Krista Knudsen",
    "chamber": "house",
    "district": "5A",
-   "district_id": null,
+   "district_id": "05A",
    "official_page": "https://www.house.mn.gov/members/profile/15592"
   },
   {
    "name": "Mike Wiener",
    "chamber": "house",
    "district": "5B",
-   "district_id": null,
+   "district_id": "05B",
    "official_page": "https://www.house.mn.gov/members/profile/15593"
   },
   {
    "name": "Sydney Jordan",
    "chamber": "house",
    "district": "60A",
-   "district_id": null,
+   "district_id": "60A",
    "official_page": "https://www.house.mn.gov/members/profile/15535"
   },
   {
    "name": "Mohamud Noor",
    "chamber": "house",
    "district": "60B",
-   "district_id": null,
+   "district_id": "60B",
    "official_page": "https://www.house.mn.gov/members/profile/15528"
   },
   {
    "name": "Katie Jones",
    "chamber": "house",
    "district": "61A",
-   "district_id": null,
+   "district_id": "61A",
    "official_page": "https://www.house.mn.gov/members/profile/15638"
   },
   {
    "name": "Jamie Long",
    "chamber": "house",
    "district": "61B",
-   "district_id": null,
+   "district_id": "61B",
    "official_page": "https://www.house.mn.gov/members/profile/15529"
   },
   {
    "name": "Aisha Gomez",
    "chamber": "house",
    "district": "62A",
-   "district_id": null,
+   "district_id": "62A",
    "official_page": "https://www.house.mn.gov/members/profile/15531"
   },
   {
    "name": "Anquam Mahamoud",
    "chamber": "house",
    "district": "62B",
-   "district_id": null,
+   "district_id": "62B",
    "official_page": "https://www.house.mn.gov/members/profile/15639"
   },
   {
    "name": "Samantha Sencer-Mura",
    "chamber": "house",
    "district": "63A",
-   "district_id": null,
+   "district_id": "63A",
    "official_page": "https://www.house.mn.gov/members/profile/15572"
   },
   {
    "name": "Emma Greenman",
    "chamber": "house",
    "district": "63B",
-   "district_id": null,
+   "district_id": "63B",
    "official_page": "https://www.house.mn.gov/members/profile/15552"
   },
   {
    "name": "Meg Luger-Nikolai",
    "chamber": "house",
    "district": "64A",
-   "district_id": null,
+   "district_id": "64A",
    "official_page": "https://www.house.mn.gov/members/profile/15654"
   },
   {
    "name": "Dave Pinto",
    "chamber": "house",
    "district": "64B",
-   "district_id": null,
+   "district_id": "64B",
    "official_page": "https://www.house.mn.gov/members/profile/15444"
   },
   {
    "name": "Samakab Hussein",
    "chamber": "house",
    "district": "65A",
-   "district_id": null,
+   "district_id": "65A",
    "official_page": "https://www.house.mn.gov/members/profile/15573"
   },
   {
    "name": "María Isa Pérez-Vega",
    "chamber": "house",
    "district": "65B",
-   "district_id": null,
+   "district_id": "65B",
    "official_page": "https://www.house.mn.gov/members/profile/15574"
   },
   {
    "name": "Leigh Finke",
    "chamber": "house",
    "district": "66A",
-   "district_id": null,
+   "district_id": "66A",
    "official_page": "https://www.house.mn.gov/members/profile/15575"
   },
   {
    "name": "Athena Hollins",
    "chamber": "house",
    "district": "66B",
-   "district_id": null,
+   "district_id": "66B",
    "official_page": "https://www.house.leg.state.mn.us/members/profile/15553"
   },
   {
    "name": "Liz Lee",
    "chamber": "house",
    "district": "67A",
-   "district_id": null,
+   "district_id": "67A",
    "official_page": "https://www.house.mn.gov/members/profile/15576"
   },
   {
    "name": "Jay Xiong",
    "chamber": "house",
    "district": "67B",
-   "district_id": null,
+   "district_id": "67B",
    "official_page": "https://www.house.mn.gov/members/profile/15533"
   },
   {
    "name": "Ben Davis",
    "chamber": "house",
    "district": "6A",
-   "district_id": null,
+   "district_id": "06A",
    "official_page": "https://www.house.mn.gov/members/profile/15594"
   },
   {
    "name": "Josh Heintzeman",
    "chamber": "house",
    "district": "6B",
-   "district_id": null,
+   "district_id": "06B",
    "official_page": "https://www.house.mn.gov/members/profile/15435"
   },
   {
    "name": "Spencer Igo",
    "chamber": "house",
    "district": "7A",
-   "district_id": null,
+   "district_id": "07A",
    "official_page": "https://www.house.mn.gov/members/profile/15540"
   },
   {
    "name": "Cal Warwas",
    "chamber": "house",
    "district": "7B",
-   "district_id": null,
+   "district_id": "07B",
    "official_page": "https://www.house.mn.gov/members/profile/15648"
   },
   {
    "name": "Pete Johnson",
    "chamber": "house",
    "district": "8A",
-   "district_id": null,
+   "district_id": "08A",
    "official_page": "https://www.house.mn.gov/members/profile/15636"
   },
   {
    "name": "Liish Kozlowski",
    "chamber": "house",
    "district": "8B",
-   "district_id": null,
+   "district_id": "08B",
    "official_page": "https://www.house.mn.gov/members/profile/15595"
   },
   {
    "name": "Jeff Backer",
    "chamber": "house",
    "district": "9A",
-   "district_id": null,
+   "district_id": "09A",
    "official_page": "https://www.house.mn.gov/members/profile/15428"
   },
   {
    "name": "Tom Murphy",
    "chamber": "house",
    "district": "9B",
-   "district_id": null,
+   "district_id": "09B",
    "official_page": "https://www.house.mn.gov/members/profile/15596"
   },
   {
    "name": "Mark Johnson",
    "chamber": "senate",
    "district": "1",
-   "district_id": null,
+   "district_id": "001",
    "official_page": "https://www.senate.mn/members/member_bio.html?mem_id=1217"
   },
   {
    "name": "Steve Green",
    "chamber": "senate",
    "district": "2",
-   "district_id": null,
+   "district_id": "002",
    "official_page": "https://www.senate.mn/members/member_bio.html?mem_id=1251"
   },
   {
    "name": "Grant Hauschild",
    "chamber": "senate",
    "district": "3",
-   "district_id": null,
+   "district_id": "003",
    "official_page": "https://www.senate.mn/members/member_bio.html?mem_id=1252"
   },
   {
    "name": "Rob Kupec",
    "chamber": "senate",
    "district": "4",
-   "district_id": null,
+   "district_id": "004",
    "official_page": "https://www.senate.mn/members/member_bio.html?mem_id=1253"
   },
   {
    "name": "Paul Utke",
    "chamber": "senate",
    "district": "5",
-   "district_id": null,
+   "district_id": "005",
    "official_page": "https://www.senate.mn/members/member_bio.html?mem_id=1218"
   },
   {
    "name": "Keri Heintzeman",
    "chamber": "senate",
    "district": "6",
-   "district_id": null,
+   "district_id": "006",
    "official_page": "https://www.senate.mn/members/member_bio.html?mem_id=1276"
   },
   {
    "name": "Rob Farnsworth",
    "chamber": "senate",
    "district": "7",
-   "district_id": null,
+   "district_id": "007",
    "official_page": "https://www.senate.mn/members/member_bio.html?mem_id=1254"
   },
   {
    "name": "Jen McEwen",
    "chamber": "senate",
    "district": "8",
-   "district_id": null,
+   "district_id": "008",
    "official_page": "https://www.senate.mn/members/member_bio.html?mem_id=1241"
   },
   {
    "name": "Jordan Rasmusson",
    "chamber": "senate",
    "district": "9",
-   "district_id": null,
+   "district_id": "009",
    "official_page": "https://www.senate.mn/members/member_bio.html?mem_id=1255"
   },
   {
    "name": "Nathan Wesenberg",
    "chamber": "senate",
    "district": "10",
-   "district_id": null,
+   "district_id": "010",
    "official_page": "https://www.senate.mn/members/member_bio.html?mem_id=1256"
   },
   {
    "name": "Jason Rarick",
    "chamber": "senate",
    "district": "11",
-   "district_id": null,
+   "district_id": "011",
    "official_page": "https://www.senate.mn/members/member_bio.html?mem_id=1240"
   },
   {
    "name": "Torrey Westrom",
    "chamber": "senate",
    "district": "12",
-   "district_id": null,
+   "district_id": "012",
    "official_page": "https://www.senate.mn/members/member_bio.html?mem_id=1197"
   },
   {
    "name": "Jeff Howe",
    "chamber": "senate",
    "district": "13",
-   "district_id": null,
+   "district_id": "013",
    "official_page": "https://www.senate.mn/members/member_bio.html?mem_id=1239"
   },
   {
    "name": "Aric Putnam",
    "chamber": "senate",
    "district": "14",
-   "district_id": null,
+   "district_id": "014",
    "official_page": "https://www.senate.mn/members/member_bio.html?mem_id=1249"
   },
   {
    "name": "Gary Dahms",
    "chamber": "senate",
    "district": "15",
-   "district_id": null,
+   "district_id": "015",
    "official_page": "https://www.senate.mn/members/member_bio.html?mem_id=1174"
   },
   {
    "name": "Andrew Lang",
    "chamber": "senate",
    "district": "16",
-   "district_id": null,
+   "district_id": "016",
    "official_page": "https://www.senate.mn/members/member_bio.html?mem_id=1223"
   },
   {
    "name": "Glenn Gruenhagen",
    "chamber": "senate",
    "district": "17",
-   "district_id": null,
+   "district_id": "017",
    "official_page": "https://www.senate.mn/members/member_bio.html?mem_id=1257"
   },
   {
    "name": "Nick Frentz",
    "chamber": "senate",
    "district": "18",
-   "district_id": null,
+   "district_id": "018",
    "official_page": "https://www.senate.mn/members/member_bio.html?mem_id=1224"
   },
   {
    "name": "John Jasinski",
    "chamber": "senate",
    "district": "19",
-   "district_id": null,
+   "district_id": "019",
    "official_page": "https://www.senate.mn/members/member_bio.html?mem_id=1227"
   },
   {
    "name": "Steve Drazkowski",
    "chamber": "senate",
    "district": "20",
-   "district_id": null,
+   "district_id": "020",
    "official_page": "https://www.senate.mn/members/member_bio.html?mem_id=1258"
   },
   {
    "name": "Bill Weber",
    "chamber": "senate",
    "district": "21",
-   "district_id": null,
+   "district_id": "021",
    "official_page": "https://www.senate.mn/members/member_bio.html?mem_id=1199"
   },
   {
    "name": "Rich Draheim",
    "chamber": "senate",
    "district": "22",
-   "district_id": null,
+   "district_id": "022",
    "official_page": "https://www.senate.mn/members/member_bio.html?mem_id=1225"
   },
   {
    "name": "Gene Dornink",
    "chamber": "senate",
    "district": "23",
-   "district_id": null,
+   "district_id": "023",
    "official_page": "https://www.senate.mn/members/member_bio.html?mem_id=1250"
   },
   {
    "name": "Carla Nelson",
    "chamber": "senate",
    "district": "24",
-   "district_id": null,
+   "district_id": "024",
    "official_page": "https://www.senate.mn/members/member_bio.html?mem_id=1178"
   },
   {
    "name": "Liz Boldon",
    "chamber": "senate",
    "district": "25",
-   "district_id": null,
+   "district_id": "025",
    "official_page": "https://www.senate.mn/members/member_bio.html?mem_id=1259"
   },
   {
    "name": "Jeremy Miller",
    "chamber": "senate",
    "district": "26",
-   "district_id": null,
+   "district_id": "026",
    "official_page": "https://www.senate.mn/members/member_bio.html?mem_id=1179"
   },
   {
    "name": "Andrew Mathews",
    "chamber": "senate",
    "district": "27",
-   "district_id": null,
+   "district_id": "027",
    "official_page": "https://www.senate.mn/members/member_bio.html?mem_id=1222"
   },
   {
    "name": "Mark Koran",
    "chamber": "senate",
    "district": "28",
-   "district_id": null,
+   "district_id": "028",
    "official_page": "https://www.senate.mn/members/member_bio.html?mem_id=1228"
   },
   {
    "name": "Mike Holmstrom",
    "chamber": "senate",
    "district": "29",
-   "district_id": null,
+   "district_id": "029",
    "official_page": "https://www.senate.mn/members/member_bio.html?mem_id=1277"
   },
   {
    "name": "Eric Lucero",
    "chamber": "senate",
    "district": "30",
-   "district_id": null,
+   "district_id": "030",
    "official_page": "https://www.senate.mn/members/member_bio.html?mem_id=1260"
   },
   {
    "name": "Cal Bahr",
    "chamber": "senate",
    "district": "31",
-   "district_id": null,
+   "district_id": "031",
    "official_page": "https://www.senate.mn/members/member_bio.html?mem_id=1261"
   },
   {
    "name": "Michael Kreun",
    "chamber": "senate",
    "district": "32",
-   "district_id": null,
+   "district_id": "032",
    "official_page": "https://www.senate.mn/members/member_bio.html?mem_id=1262"
   },
   {
    "name": "Karin Housley",
    "chamber": "senate",
    "district": "33",
-   "district_id": null,
+   "district_id": "033",
    "official_page": "https://www.senate.mn/members/member_bio.html?mem_id=1214"
   },
   {
    "name": "John Hoffman",
    "chamber": "senate",
    "district": "34",
-   "district_id": null,
+   "district_id": "034",
    "official_page": "https://www.senate.mn/members/member_bio.html?mem_id=1205"
   },
   {
    "name": "Jim Abeler",
    "chamber": "senate",
    "district": "35",
-   "district_id": null,
+   "district_id": "035",
    "official_page": "https://www.senate.mn/members/member_bio.html?mem_id=1216"
   },
   {
    "name": "Heather Gustafson",
    "chamber": "senate",
    "district": "36",
-   "district_id": null,
+   "district_id": "036",
    "official_page": "https://www.senate.mn/members/member_bio.html?mem_id=1263"
   },
   {
    "name": "Warren Limmer",
    "chamber": "senate",
    "district": "37",
-   "district_id": null,
+   "district_id": "037",
    "official_page": "https://www.senate.mn/members/member_bio.html?mem_id=1032"
   },
   {
    "name": "Susan Pha",
    "chamber": "senate",
    "district": "38",
-   "district_id": null,
+   "district_id": "038",
    "official_page": "https://www.senate.mn/members/member_bio.html?mem_id=1264"
   },
   {
    "name": "Mary Kunesh",
    "chamber": "senate",
    "district": "39",
-   "district_id": null,
+   "district_id": "039",
    "official_page": "https://www.senate.mn/members/member_bio.html?mem_id=1242"
   },
   {
    "name": "John Marty",
    "chamber": "senate",
    "district": "40",
-   "district_id": null,
+   "district_id": "040",
    "official_page": "https://www.senate.mn/members/member_bio.html?mem_id=1035"
   },
   {
    "name": "Judy Seeberger",
    "chamber": "senate",
    "district": "41",
-   "district_id": null,
+   "district_id": "041",
    "official_page": "https://www.senate.mn/members/member_bio.html?mem_id=1265"
   },
   {
    "name": "Bonnie Westlin",
    "chamber": "senate",
    "district": "42",
-   "district_id": null,
+   "district_id": "042",
    "official_page": "https://www.senate.mn/members/member_bio.html?mem_id=1266"
   },
   {
    "name": "Ann Rest",
    "chamber": "senate",
    "district": "43",
-   "district_id": null,
+   "district_id": "043",
    "official_page": "https://www.senate.mn/members/member_bio.html?mem_id=1051"
   },
   {
    "name": "Tou Xiong",
    "chamber": "senate",
    "district": "44",
-   "district_id": null,
+   "district_id": "044",
    "official_page": "https://www.senate.mn/members/member_bio.html?mem_id=1267"
   },
   {
    "name": "Ann Johnson Stewart",
    "chamber": "senate",
    "district": "45",
-   "district_id": null,
+   "district_id": "045",
    "official_page": "https://www.senate.mn/members/member_bio.html?mem_id=1243"
   },
   {
    "name": "Ron Latz",
    "chamber": "senate",
    "district": "46",
-   "district_id": null,
+   "district_id": "046",
    "official_page": "https://www.senate.mn/members/member_bio.html?mem_id=1102"
   },
   {
    "name": "Amanda Hemmingsen-Jaeger",
    "chamber": "senate",
    "district": "47",
-   "district_id": null,
+   "district_id": "047",
    "official_page": "https://www.house.mn.gov/members/profile/15620"
   },
   {
    "name": "Julia Coleman",
    "chamber": "senate",
    "district": "48",
-   "district_id": null,
+   "district_id": "048",
    "official_page": "https://www.senate.mn/members/member_bio.html?mem_id=1244"
   },
   {
    "name": "Steve Cwodzinski",
    "chamber": "senate",
    "district": "49",
-   "district_id": null,
+   "district_id": "049",
    "official_page": "https://www.senate.mn/members/member_bio.html?mem_id=1234"
   },
   {
    "name": "Alice Mann",
    "chamber": "senate",
    "district": "50",
-   "district_id": null,
+   "district_id": "050",
    "official_page": "https://www.senate.mn/members/member_bio.html?mem_id=1270"
   },
   {
    "name": "Melissa Wiklund",
    "chamber": "senate",
    "district": "51",
-   "district_id": null,
+   "district_id": "051",
    "official_page": "https://www.senate.mn/members/member_bio.html?mem_id=1209"
   },
   {
    "name": "Jim Carlson",
    "chamber": "senate",
    "district": "52",
-   "district_id": null,
+   "district_id": "052",
    "official_page": "https://www.senate.mn/members/member_bio.html?mem_id=1140"
   },
   {
    "name": "Matt Klein",
    "chamber": "senate",
    "district": "53",
-   "district_id": null,
+   "district_id": "053",
    "official_page": "https://www.senate.mn/members/member_bio.html?mem_id=1235"
   },
   {
    "name": "Eric Pratt",
    "chamber": "senate",
    "district": "54",
-   "district_id": null,
+   "district_id": "054",
    "official_page": "https://www.senate.mn/members/member_bio.html?mem_id=1210"
   },
   {
    "name": "Lindsey Port",
    "chamber": "senate",
    "district": "55",
-   "district_id": null,
+   "district_id": "055",
    "official_page": "https://www.senate.mn/members/member_bio.html?mem_id=1245"
   },
   {
    "name": "Erin Maye Quade",
    "chamber": "senate",
    "district": "56",
-   "district_id": null,
+   "district_id": "056",
    "official_page": "https://www.senate.mn/members/member_bio.html?mem_id=1271"
   },
   {
    "name": "Zach Duckworth",
    "chamber": "senate",
    "district": "57",
-   "district_id": null,
+   "district_id": "057",
    "official_page": "https://www.senate.mn/members/member_bio.html?mem_id=1246"
   },
   {
    "name": "Bill Lieske",
    "chamber": "senate",
    "district": "58",
-   "district_id": null,
+   "district_id": "058",
    "official_page": "https://www.senate.mn/members/member_bio.html?mem_id=1272"
   },
   {
    "name": "Bobby Joe Champion",
    "chamber": "senate",
    "district": "59",
-   "district_id": null,
+   "district_id": "059",
    "official_page": "https://www.senate.mn/members/member_bio.html?mem_id=1212"
   },
   {
    "name": "Doron Clark",
    "chamber": "senate",
    "district": "60",
-   "district_id": null,
+   "district_id": "060",
    "official_page": "https://www.senate.mn/members/member_bio.html?mem_id=1275"
   },
   {
    "name": "Scott Dibble",
    "chamber": "senate",
    "district": "61",
-   "district_id": null,
+   "district_id": "061",
    "official_page": "https://www.senate.mn/members/member_bio.html?mem_id=1010"
   },
   {
    "name": "Omar Fateh",
    "chamber": "senate",
    "district": "62",
-   "district_id": null,
+   "district_id": "062",
    "official_page": "https://www.senate.mn/members/member_bio.html?mem_id=1247"
   },
   {
    "name": "Zaynab Mohamed",
    "chamber": "senate",
    "district": "63",
-   "district_id": null,
+   "district_id": "063",
    "official_page": "https://www.senate.mn/members/member_bio.html?mem_id=1273"
   },
   {
    "name": "Erin Murphy",
    "chamber": "senate",
    "district": "64",
-   "district_id": null,
+   "district_id": "064",
    "official_page": "https://www.senate.mn/members/member_bio.html?mem_id=1248"
   },
   {
    "name": "Sandy Pappas",
    "chamber": "senate",
    "district": "65",
-   "district_id": null,
+   "district_id": "065",
    "official_page": "https://www.senate.mn/members/member_bio.html?mem_id=1046"
   },
   {
    "name": "Clare Oumou Verbeten",
    "chamber": "senate",
    "district": "66",
-   "district_id": null,
+   "district_id": "066",
    "official_page": "https://www.senate.mn/members/member_bio.html?mem_id=1274"
   },
   {
    "name": "Foung Hawj",
    "chamber": "senate",
    "district": "67",
-   "district_id": null,
+   "district_id": "067",
    "official_page": "https://www.senate.mn/members/member_bio.html?mem_id=1213"
   }
  ]

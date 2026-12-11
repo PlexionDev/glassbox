@@ -42,7 +42,7 @@ BUNDLES = "app/public/bundles"
 # D-424: the published run files changed after freeze-5 (reproduce commands only: --sensitivity skip, --live and the
 # lever-grid key; no figure), so the record names the tag the coordinator cuts on the merged tree, freeze-5.1. Until the
 # tag exists the record reads "pending" and --check passes; once it is cut, rebuild the record there (Usage) and commit it.
-TAG = "freeze-5.1"  # was "freeze-5" (D-405)
+TAG = "freeze-6"  # D-452: model version 6, pending until Paul cuts it at the freeze (was "freeze-5.1", before that "freeze-5", D-405)
 
 
 def _git(root: Path, *args: str) -> str | None:

@@ -79,6 +79,7 @@ New evidence about the published model: on county origins <span class="k" data-l
 **Likely objection:** "Your state ranges missed half the outcomes the last time a boom turned into a bust."
 **Fix:** a successor baseline that keeps the wider state ranges without the momentum term's bust-onset bias and with state point accuracy no worse than freeze-3, registered fresh and confirmed prospectively (the E-188 confirmation set is never scored again; docs/FREEZE-4-REGISTRATION.md section 5.5). Until then the limit is stated with every state range (docs/MODEL_AND_ASSUMPTIONS.md limit 71).
 **Fixed when:** state 80% ranges fall inside the D-211 band on held-out origins that include a bust onset, under a pre-registered test.
+**Model version 6 (2026-12-10):** Downturn ranges are not widened for past bust years: that step was left out because its script touched sealed test data (docs/MODEL_AND_ASSUMPTIONS.md limit 100; docs/DISCLOSURES.md).
 
 
 ## W11. County ranges were briefly D-336's and ran too wide on 2026 county permits; freeze-3's ranges were restored, and they also ran slightly wide: MEDIUM (found 2026-11-07, updated 2026-11-08; D-336, D-341, D-345)
@@ -131,7 +132,7 @@ The county range layer also changed three times on data already seen (D-336, D-3
 
 ## W16. The Pencils model did not pass its development readings, so the funnel's third stage is observed, not estimated: HIGH (found 2026-11-11; E-193, D-399)
 **Today:** the modelled Pencils stage (whether a small building pays on the lots that fit) ranked place-years no better than chance in its one development round, below the past share of small buildings and below place size, and no method error, data correction or published evidence was found to change it. E-193 stays a registered, unscored draft. The funnel shows where small buildings were permitted in 2021 to 2025 (observed), and Money and Builder in the Five Lenses are limited to buyer affordability, the value gap and builder capacity (Model and Assumptions limits 92 and 93).
-**Likely objection:** "Your funnel jumps from 'fits' to 'likely built' without the step that matters: does the building pay?"
+**Likely objection:** "Your funnel jumps from 'fits' to 'likely permitted' without the step that matters: does the building pay?"
 **Fix:** a rebuilt Pencils layer, registered fresh, scored on place-years whose outcomes nobody has read, against the past share and size as benchmarks.
 **Fixed when:** a registered Pencils model passes on fresh place-years and the funnel shows it with its record.
 

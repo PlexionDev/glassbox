@@ -1,0 +1,84 @@
+fips: "41"
+usps: or
+status: complete
+status_reason: The income tax brackets, standard deduction and exemption credit are read; Oregon levies no general sales tax and its constitution bars a state tax on real property transfers, each said so from a checked page.
+evidence: validation/fiscal/or_rates_terms_evidence.json
+source:
+  id: fiscal_or_tax_rates
+  name: Oregon Department of Revenue tax pages and publications (personal income tax, sales tax, summary of Oregon taxes) for the fiscal calculation
+  publisher: State of Oregon, Department of Revenue
+  fiscal_only: true
+  url: https://www.oregon.gov/dor/
+  files: "Oregon Department of Revenue pages and publications, as listed in pipeline/fiscal_rates.d/41.yaml pages"
+  license: Public government record; statutory tax rates are facts of law (ORS 316.037), stated with citation
+  license_status: conditional-documented
+  conditions: >-
+    The State of Oregon Terms and Conditions, which govern Oregon.gov and its executive agencies' sites, provide the
+    content as is without warranty and forbid unauthorized attempts to upload or change information; no clause
+    restricts reading, quoting or automated access; only the published statutory rates are used, each cited to its
+    page and statute (validation/fiscal/or_rates_terms_evidence.json).
+  terms_url: https://www.oregon.gov/Pages/Terms-and-Conditions.aspx
+  version: "Pages as read 2026-12-10"
+  access_date: 2026-12-10
+  access_method: http_download
+  cleaning: >-
+    Rates read from the pages and checked in code against the stated text (pipeline/fiscal_rates.d/41.yaml).
+  limitations: >-
+    Local income taxes (transit and county taxes) and local real estate transfer taxes are not read; Oregon levies no
+    general sales tax.
+access:
+  - host: www.oregon.gov
+    used_by: pipeline/fiscal_fetch.py (D-460 follow-up; Oregon Department of Revenue tax rate pages and publications under www.oregon.gov/dor for the fiscal calculation)
+    terms_basis: "State of Oregon Terms and Conditions (www.oregon.gov/Pages/Terms-and-Conditions.aspx, read 2026-12-10 through the guard, validation/fiscal/or_rates_terms_evidence.json): they govern 'Oregon.gov and any other websites' of its executive agencies; content is 'provided \"as is\"'; only 'Unauthorized attempts to upload information or change information' are prohibited; no clause restricts reading or automated access; only statutory tax rates (facts of law) are used, each cited to its page and statute; robots.txt checked by the guard"
+  - host: www.oregonlegislature.gov
+    used_by: pipeline/fiscal_fetch.py (D-460 follow-up; Oregon State Legislature, Oregon Constitution text, for the fiscal calculation)
+    terms_basis: "Oregon State Legislature Website Disclaimers (www.oregonlegislature.gov/Pages/disclaimer.aspx, read 2026-12-10 through the guard, validation/fiscal/or_rates_terms_evidence.json; also reviewed for the law corpus, pipeline/law/sources.json or_leg): information 'is made available as a public service'; no clause restricts reading, reuse or automated access; official constitutional text, a public record, cited to its article and section; robots.txt checked by the guard"
+pages:
+  - {url: "https://www.oregon.gov/dor/forms/FormsPubs/publication-or-17_101-431_2025.pdf", file: "publication-or-17_101-431_2025.pdf"}
+  - {url: "https://www.oregon.gov/dor/programs/businesses/pages/sales-tax.aspx", file: "sales-tax.html"}
+  - {url: "https://www.oregon.gov/DOR/programs/gov-research/Documents/oregon-taxes-summary-150-800-401.pdf", file: "oregon-taxes-summary-150-800-401.pdf"}
+  - {url: "https://www.oregonlegislature.gov/bills_laws/Pages/OrConst.aspx", file: "OrConst.html"}
+rates_entry:
+  name: Oregon
+  rates:
+    personal_income_tax:
+      value: null
+      label: estimated
+      why_estimated: The brackets and standard deductions are the Oregon Department of Revenue's published 2025 figures; the household the rate is worked out for (the county median household income, married couples filing jointly and other households singly, no dependents, standard deduction) is an assumption, applied to construction wages. Oregon gives a personal exemption as a credit ($256 each in 2025) and lets filers subtract part of their federal income tax (up to $8,500); neither is counted, so the rate leans high. The 2025 schedule is the latest the Department publishes; any later change for the model's years is not read.
+      source: fiscal_or_tax_rates (Oregon Department of Revenue, 2025 Publication OR-17, Oregon Individual Income Tax Guide, tax years 2022 to 2025 table)
+      page: publication-or-17_101-431_2025.pdf
+      must_contain:
+        - "Tax year 2022 2023 2024 2025 Return due date"
+        - "Single $2,420 $2,605 $2,745 $2,835 Married filing jointly or qualifying surviving spouse $4,840 $5,210 $5,495 $5,670"
+        - "Exemption credit $219 or $0x% $236 or $0x% $249 or $0x% $256 or $0x%"
+        - "Marginal tax rates Single Married filing separately 4.75% First $3,750 First $4,050 First $4,300 First $4,400 6.75% $3,751–$9,450 $4,051–$10,200 $4,301–$10,750 $4,401–$11,100 8.75% $9,451–$125,000 $10,201–$125,000 $10,751–$125,000 $11,101–$125,000 9.9% Over $125,000"
+        - "Qualifying surviving spouse 4.75% First $7,500 First $8,100 First $8,600 First $8,800 6.75% $7,501–$18,900 $8,101–$20,400 $8,601–$21,500 $8,801–$22,200 8.75% $18,901–$250,000 $20,401–$250,000 $21,501–$250,000 $22,201–$250,000 9.9% Over $250,000"
+      citation: ORS 316.037 (rates and brackets, indexed), ORS 316.695 (standard deduction) and ORS 316.085 (exemption credit), as published by the Department of Revenue for tax year 2025
+      brackets:
+        single: [[4400, 0.0475], [11100, 0.0675], [125000, 0.0875], [null, 0.099]]
+        joint: [[8800, 0.0475], [22200, 0.0675], [250000, 0.0875], [null, 0.099]]
+      standard_deduction: {single: 2835, joint: 5670}
+      exemption: {single: 0, joint: 0}
+      income_basis: ACS 2020-2024 5-year B19013 (median household income) and B11001 (married-couple share of households), county
+      screen_note: Uses the latest schedule the Oregon Department of Revenue publishes (2025); any later change is not counted.
+  levies_none:
+    sales_use_tax_state:
+      why: Oregon levies no general sales or use tax, as the Department of Revenue says, so no sales tax falls on building materials.
+      source: fiscal_or_tax_rates (Oregon Department of Revenue, Sales Tax in Oregon page; A Summary of Oregon Taxes)
+      page: sales-tax.html
+      must_contain: ["Oregon doesn't have a general sales or use/transaction tax."]
+      also:
+        oregon-taxes-summary-150-800-401.pdf: ["Sales Tax Oregon does not have a state sales tax."]
+      citation: Oregon Revised Statutes (no general sales or use tax chapter), as stated by the Department of Revenue
+    realty_transfer_tax_state:
+      why: Oregon's constitution bars the state, and any city, county or district, from taxing the transfer of real property, except a tax already in effect on December 31, 2009, so no state transfer tax is counted.
+      source: fiscal_or_tax_rates (Oregon State Legislature, Oregon Constitution, Article IX, Section 15)
+      page: OrConst.html
+      must_contain:
+        - "Section 15. Prohibition on tax, fee or other assessment upon transfer of interest in real property; exception. The state, a city, county, district or other political subdivision or municipal corporation of this state shall not impose, by ordinance or other law, a tax, fee or other assessment upon the transfer of any interest in real property"
+        - "This section does not apply to any tax, fee or other assessment in effect and operative on December 31, 2009."
+      citation: Oregon Constitution, Article IX, Section 15 (adopted by the people November 6, 2012)
+  not_read:
+    local_income_tax: Local income and payroll taxes (in the Portland area and transit districts) are not read in this pass, so local income tax on construction wages is not counted.
+    local_sales_tax: Whether any Oregon city or county levies a general sales tax is not stated on the pages read, so no local sales tax on materials is counted.
+    realty_transfer_tax_local: Local real property transfer taxes kept by the constitution's exception for taxes in effect at the end of 2009 are not read by county, so local transfer tax on resales is not counted.

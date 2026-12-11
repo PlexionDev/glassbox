@@ -1,0 +1,7 @@
+{
+  "source_id": "fiscal_ca_tax_rates",
+  "note": "terms_basis and release_label values starting '#' are keys of 'texts' in the index",
+  "releases": [
+    {"source_id":"fiscal_ca_tax_rates","file":"sut-rates-description.html","url":"https://cdtfa.ca.gov/taxes-and-fees/sut-rates-description.htm","downloaded_at":"2026-12-10T23:38:48.688463+00:00","download_date":"2026-12-10","date_basis":"recorded at acquisition","archived_at":"2026-12-10T23:38:48.688558+00:00","sha256":"c23d6a6eebf489150879ac687f30c9dc936dafc1aa6bfc6fa9cbee5679574fc6","bytes":31725,"archive_path":"fiscal_ca_tax_rates/2026-12-10/sut-rates-description.html","release_label":"#1f0bd53d25","publisher_last_modified":"Wed, 12 Feb 2025 19:49:33 GMT","terms_basis":"#a918848153"}
+  ]
+}

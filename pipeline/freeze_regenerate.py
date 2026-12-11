@@ -12,7 +12,7 @@ What:   Refuses until the freeze tag exists (an annotated model-freeze-<n> tag o
              the hand-written documents, run IDs included (pipeline.doc_blocks; D-234), all checked by R14/R16
              (tools/brief_check.py), and the nested-reach test on the remade bill runs (it may not be skipped);
           4. the app bundles (app/scripts/build-bundles.ts --run), after removing the old app runs, with the district
-             shapes and tables they copy remade first (districts.app_shapes, PA and NH; D-270), then the hero prototype's
+             shapes and tables they copy remade first (districts.app_shapes --all, within its size budget; D-270, D-463), then the hero prototype's
              extract (app/scripts/build-hero-bundles.ts). Between steps 3's extracts and R14, the hero prototype's
              published baselines for every state (pipeline.hero_baselines --run --write; Paul, 2026-10-25).
         The published folders (docs/generated/runs, app/public/bundles) are moved aside first, so every published file
@@ -90,8 +90,13 @@ STEPS = (
     ["make", "lenses-publish"],  # D-237 (V6): docs/generated/runs/<abbr>_lenses.json, from the full runs remade above
     # D-270 (found by the dry run): the district bundles copy shapes.json and districts.json from outputs/app-districts,
     # which no step made, so a fresh freeze worktree could not remake them; remade here from data/processed/districts.
-    *([sys.executable, "-m", "districts.app_shapes", "--state", st] for st in ("PA", "NH", "IN", "KS", "OK")),
+    # D-463: every state at the smallest tolerance within the size budget (--all, Montana sealed), the same shapes
+    # tests/python/test_districts_states.py checks, so the district bundles copy shapes that pass it
+    [sys.executable, "-m", "districts.app_shapes", "--all"],
     BUNDLES,  # answers and districts for every state (the lens line is rewritten after the lens bundle, below)
+    # D-452: the yearly blocks the workspace cites (validation/yearly/pa_<run>_yearly_outputs.json, D-318, D-320), copied
+    # from the bundle runs just made, which carry yearly_outputs as their last field
+    ["node", "app/scripts/build-workspace.ts", "--extract-yearly", "outputs/app-runs"],
     ["node", "app/scripts/build-workspace.ts"],
     [sys.executable, "-m", "pipeline.funnel_runs"],  # outputs/funnel_geo/runs/<bill>/ from the grid's official runs
     ["node", "parta/l0.ts", "--draws", "5000", "--out", "outputs/funnel_geo/l0_draws.json"],
@@ -120,8 +125,10 @@ STEPS = (
     [sys.executable, "-m", "pipeline.doc_blocks"],  # D-234: the hand-written documents' generated blocks, run IDs included
     ["env", "GLASSBOX_REQUIRE_BILL_RUNS=1", "node", "--test", "tests/model/district-increments.test.ts"],
     # the state panels (make state-bundles), the next funnel, history, display figures, accuracy, market, bills
-    ["node", "cli/run.ts", "--state", "20", "--economy", "typical", "--lot-size-cap", "ks_sb418", "--approval-clock", "ks_sb418_hb2088", "--out-dir", "outputs/app-runs/ks-law"],
+    # D-439 (model version 6): Kansas's SB 418 and HB 2088 are inside the current-law path (bills/ledger/ks.json); the panel
+    # reads them from the current run's baseline_laws block, and cli/run.ts refuses the separate law run's flags.
     ["node", "app/scripts/build-state-panels.ts"],  # every state's panel (New Hampshire's too)
+    ["node", "app/scripts/build-baseline-laws.ts"],  # D-439: what is already in the baseline, for each state with a law ledger
     ["node", "app/scripts/build-next-funnel.ts"],
     [sys.executable, "-m", "pipeline.workspace_history"],
     ["node", "app/scripts/build-display-figures.ts"],
@@ -133,7 +140,13 @@ STEPS = (
     ["node", "app/scripts/build-hero-bundles.ts", "--outputs", "outputs"],
     ["node", "app/scripts/build-outputs.ts", "--sample"],  # docs/generated/outputs: the output samples quote run IDs and bundle hashes
     [sys.executable, "-m", "pipeline.briefs"],  # the PDFs (local, not committed) printed again from the remade pages, for R14
-    [sys.executable, "tools/brief_check.py"],  # R14 last, over every remade file
+    # D-452: the published bundles no step remade (found by the version 6 rerun), from committed records only, no network:
+    # the bill pickers' file and the legislator files (D-442) and the sources view (D-443), last as it reads the others
+    [sys.executable, "-m", "bills.watch", "run", "--offline"],
+    [sys.executable, "-m", "bills.watch", "app"],
+    [sys.executable, "-m", "bills.members", "build"],
+    ["node", "app/scripts/build-provenance.ts"],
+    [sys.executable, "tools/brief_check.py"],  # R14 last, over every remade file (main runs it after the restore guard)
 )
 
 
@@ -194,7 +207,33 @@ def law_preflight(run=subprocess.run) -> None:
                          "the source guard), then rerun")
 
 
-def main(run=subprocess.run, dry_run: bool = False) -> int:
+# D-439 (model version 6, Paul's approval): with --version-change the two reproduction checks against the moved-aside
+# published files (the HB 2185 reach file and the hero baselines) are skipped, since those files are the earlier model's;
+# every other step and check is unchanged. Use only for an approved model version change.
+VERSION_CHANGE_SKIPS = {"pipeline.reach_uncertain": ("--committed", "none"), "pipeline.hero_baselines": ("--published", "none")}
+
+
+def version_change_steps(steps=STEPS, name: str = "v6") -> list[list[str]]:
+    """STEPS with the two checks against the earlier model's files skipped, and the check that replaces them appended:
+    every published headline figure before and after, each moved figure with a reason, or the run fails
+    (pipeline/version_change_comparison.py -> validation/version_change/<name>_comparison.json; coordinator, 2026-12-03)."""
+    out = []
+    for cmd in steps:
+        cmd = list(cmd)
+        for mod, (flag, val) in VERSION_CHANGE_SKIPS.items():
+            if mod in cmd and flag in cmd:
+                cmd[cmd.index(flag) + 1] = val
+        out.append(cmd)
+    out.append(comparison_step(name))
+    return out
+
+
+def comparison_step(name: str = "v6") -> list[str]:
+    return [sys.executable, "-m", "pipeline.version_change_comparison", "--name", name,
+            "--before", str((PREVIOUS / "docs/generated/runs").relative_to(ROOT))]
+
+
+def main(run=subprocess.run, dry_run: bool = False, version_change: bool = False, version_name: str = "v6") -> int:
     if dry_run:  # rehearsal without a tag (D-270): everything else as at the freeze
         if not tree_clean(ROOT):
             raise SystemExit("freeze-regenerate --dry-run: refused: tracked files differ from HEAD (commit or discard them)")
@@ -225,8 +264,10 @@ def main(run=subprocess.run, dry_run: bool = False) -> int:
         if (ROOT / d).exists():
             (PREVIOUS / d).parent.mkdir(parents=True, exist_ok=True)
             shutil.move(str(ROOT / d), str(PREVIOUS / d))
+    steps = version_change_steps(name=version_name)[:-1] if version_change else list(STEPS)
+    assert "tools/brief_check.py" in steps[-1]
     try:
-        for cmd in STEPS:
+        for cmd in steps[:-1]:
             run(cmd, cwd=ROOT, check=True)
     except BaseException:
         for d in STALE:
@@ -235,6 +276,14 @@ def main(run=subprocess.run, dry_run: bool = False) -> int:
                 (ROOT / d).parent.mkdir(parents=True, exist_ok=True)
                 shutil.move(str(PREVIOUS / d), str(ROOT / d))
         raise
+    # R14, the last step, over every remade file (D-452: after the run folders are complete, so a failure here keeps the
+    # remade runs for the fix and a rerun of this check; it still fails the regeneration)
+    run(steps[-1], cwd=ROOT, check=True)
+    if version_change:
+        # D-452: the check that replaces the two skipped ones. It runs after the run folders are complete, so a moved figure
+        # with no reason fails the regeneration (non-zero exit) without discarding the remade runs: add the reason to
+        # validation/version_change/<name>_reasons.json and rerun this one step.
+        run(comparison_step(version_name), cwd=ROOT, check=True)
     res = {"decision": "D-229", "freeze_tag": tag, "commit": commit, **verify(model_code_hash(), ROOT, tag=tag, before=before)}
     record = RECORD
     if dry_run:
@@ -251,4 +300,5 @@ def main(run=subprocess.run, dry_run: bool = False) -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main(dry_run="--dry-run" in sys.argv[1:]))
+    vc = next((x.split("=", 1)[1] if "=" in x else "v6" for x in sys.argv[1:] if x.startswith("--version-change")), None)
+    raise SystemExit(main(dry_run="--dry-run" in sys.argv[1:], version_change=vc is not None, version_name=vc or "v6"))

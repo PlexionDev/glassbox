@@ -45,6 +45,9 @@ from pathlib import Path
 
 import yaml
 
+from pipeline.fiscal_states import USPS as USPS_ALL
+from pipeline.fiscal_states import check_not_sealed
+
 ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "validation" / "fiscal"
 EXTRACTS = "docs/generated/runs"
@@ -188,7 +191,7 @@ def pointer_get(doc, ptr: str):
 
 
 # --------------------------------------------------------------------------------------------- scenarios and homes
-USPS = {"42": "pa", "33": "nh", "18": "in", "20": "ks", "40": "ok"}
+USPS = dict(USPS_ALL)  # D-460 (fiscal states lane): every covered state; Montana is sealed and left out
 
 
 def scenarios_not_available(fips: str, root: Path = ROOT) -> dict[str, str]:
@@ -1093,6 +1096,7 @@ def main() -> int:
     ap.add_argument("--draws", type=int, default=DRAWS)
     ap.add_argument("--district-parts", type=Path, default=None, help="D-402: folder of <run>/district_parts_42.json and .f32 (GLASSBOX_DISTRICT_PART_DRAWS)")
     a = ap.parse_args()
+    check_not_sealed(a.state)
     out = split_districts(build(a.state, a.draws, parts_dir=a.district_parts), a.state)
     if not out["scenarios"]:
         print(f"fiscal: no published runs for state {a.state}", file=sys.stderr)

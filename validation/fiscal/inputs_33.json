@@ -197,9 +197,9 @@
     "school_district_property_tax": 92573000
    },
    "current_law_homes_five_year": {
-    "p10": 1160,
-    "p50": 1759,
-    "p90": 2802
+    "p10": 1212,
+    "p50": 1812,
+    "p90": 2856
    },
    "density_class": null,
    "fee_per_home": null,
@@ -348,9 +348,9 @@
     "school_district_property_tax": 84620000
    },
    "current_law_homes_five_year": {
-    "p10": 922,
-    "p50": 2083,
-    "p90": 4649
+    "p10": 974,
+    "p50": 2129,
+    "p90": 4698
    },
    "density_class": null,
    "fee_per_home": null,
@@ -499,9 +499,9 @@
     "school_district_property_tax": 113344000
    },
    "current_law_homes_five_year": {
-    "p10": 349,
-    "p50": 793,
-    "p90": 1768
+    "p10": 423,
+    "p50": 869,
+    "p90": 1853
    },
    "density_class": null,
    "fee_per_home": null,
@@ -650,9 +650,9 @@
     "school_district_property_tax": 28146000
    },
    "current_law_homes_five_year": {
-    "p10": 260,
-    "p50": 593,
-    "p90": 1292
+    "p10": 295,
+    "p50": 628,
+    "p90": 1329
    },
    "density_class": null,
    "fee_per_home": null,
@@ -801,9 +801,9 @@
     "school_district_property_tax": 192932000
    },
    "current_law_homes_five_year": {
-    "p10": 941,
-    "p50": 2142,
-    "p90": 4758
+    "p10": 1011,
+    "p50": 2216,
+    "p90": 4851
    },
    "density_class": null,
    "fee_per_home": null,
@@ -952,9 +952,9 @@
     "school_district_property_tax": 377824000
    },
    "current_law_homes_five_year": {
-    "p10": 3179,
-    "p50": 4759,
-    "p90": 7559
+    "p10": 3575,
+    "p50": 5176,
+    "p90": 7971
    },
    "density_class": null,
    "fee_per_home": null,
@@ -1105,9 +1105,9 @@
     "school_district_property_tax": 228795000
    },
    "current_law_homes_five_year": {
-    "p10": 765,
-    "p50": 1710,
-    "p90": 3792
+    "p10": 899,
+    "p50": 1847,
+    "p90": 3913
    },
    "density_class": null,
    "fee_per_home": null,
@@ -1257,9 +1257,9 @@
     "school_district_property_tax": 578094000
    },
    "current_law_homes_five_year": {
-    "p10": 4309,
-    "p50": 6552,
-    "p90": 10582
+    "p10": 4650,
+    "p50": 6923,
+    "p90": 10960
    },
    "density_class": null,
    "fee_per_home": null,
@@ -1410,9 +1410,9 @@
     "school_district_property_tax": 81001000
    },
    "current_law_homes_five_year": {
-    "p10": 2076,
-    "p50": 3119,
-    "p90": 4933
+    "p10": 2197,
+    "p50": 3252,
+    "p90": 5065
    },
    "density_class": null,
    "fee_per_home": null,
@@ -1560,9 +1560,9 @@
     "school_district_property_tax": 55208000
    },
    "current_law_homes_five_year": {
-    "p10": 235,
-    "p50": 548,
-    "p90": 1227
+    "p10": 264,
+    "p50": 578,
+    "p90": 1264
    },
    "density_class": null,
    "fee_per_home": null,
@@ -1759,12 +1759,11 @@
    }
   }
  },
- "rates_built_by": "uv run --frozen python -m pipeline.fiscal_inputs --state 33 --rates-only",
  "rates_not_available": null,
  "run": {
   "extract": "docs/generated/runs/nh.json",
-  "full_run_sha256": "198cac828d10d5685d060daeca0fb3b07fce9b951c5c3e1ba871e43fede84b89",
-  "run_id": "2d97e2389f80"
+  "full_run_sha256": "f2e8c9f7bf289a880c373a746859cc0b6424232608c5cdcf55abd52c9cfc314c",
+  "run_id": "34b316278dd0"
  },
  "run_scenarios": {
   "adu_benchmark": {
@@ -1878,106 +1877,106 @@
    "counties": [
     {
      "five_year_total": {
-      "p10": 30,
-      "p50": 64,
-      "p90": 138
+      "p10": 32,
+      "p50": 66,
+      "p90": 140
      },
      "geoid": "33001"
     },
     {
      "five_year_total": {
-      "p10": 22,
-      "p50": 60,
-      "p90": 175
+      "p10": 23,
+      "p50": 62,
+      "p90": 176
      },
      "geoid": "33003"
     },
     {
      "five_year_total": {
-      "p10": 13,
-      "p50": 36,
-      "p90": 101
+      "p10": 16,
+      "p50": 39,
+      "p90": 105
      },
      "geoid": "33005"
     },
     {
      "five_year_total": {
-      "p10": 11,
-      "p50": 32,
-      "p90": 87
+      "p10": 13,
+      "p50": 34,
+      "p90": 89
      },
      "geoid": "33007"
     },
     {
      "five_year_total": {
-      "p10": 30,
-      "p50": 84,
-      "p90": 234
+      "p10": 33,
+      "p50": 87,
+      "p90": 238
      },
      "geoid": "33009"
     },
     {
      "five_year_total": {
-      "p10": 105,
-      "p50": 219,
-      "p90": 472
+      "p10": 118,
+      "p50": 239,
+      "p90": 503
      },
      "geoid": "33011"
     },
     {
      "five_year_total": {
-      "p10": 27,
-      "p50": 73,
-      "p90": 204
+      "p10": 31,
+      "p50": 78,
+      "p90": 211
      },
      "geoid": "33013"
     },
     {
      "five_year_total": {
-      "p10": 145,
-      "p50": 304,
-      "p90": 664
+      "p10": 156,
+      "p50": 321,
+      "p90": 692
      },
      "geoid": "33015"
     },
     {
      "five_year_total": {
-      "p10": 71,
-      "p50": 150,
-      "p90": 326
+      "p10": 75,
+      "p50": 156,
+      "p90": 336
      },
      "geoid": "33017"
     },
     {
      "five_year_total": {
-      "p10": 7,
-      "p50": 20,
-      "p90": 54
+      "p10": 8,
+      "p50": 21,
+      "p90": 56
      },
      "geoid": "33019"
     }
    ],
    "county_pointer": "/scenarios/4/counties",
    "five_year_total": {
-    "p05": 524,
-    "p10": 611,
-    "p15": 688,
-    "p20": 761,
-    "p25": 822,
-    "p30": 883,
-    "p35": 946,
-    "p40": 1020,
-    "p45": 1092,
-    "p50": 1167,
-    "p55": 1256,
-    "p60": 1346,
-    "p65": 1475,
-    "p70": 1584,
-    "p75": 1721,
-    "p80": 1884,
-    "p85": 2125,
-    "p90": 2421,
-    "p95": 2973
+    "p05": 561,
+    "p10": 651,
+    "p15": 730,
+    "p20": 805,
+    "p25": 873,
+    "p30": 933,
+    "p35": 1001,
+    "p40": 1075,
+    "p45": 1151,
+    "p50": 1229,
+    "p55": 1325,
+    "p60": 1423,
+    "p65": 1543,
+    "p70": 1667,
+    "p75": 1801,
+    "p80": 1977,
+    "p85": 2211,
+    "p90": 2508,
+    "p95": 3066
    },
    "pointer": "/scenarios/4/increment_vs_baseline/five_year_total",
    "saving_per_home": 25000
@@ -1987,105 +1986,105 @@
     {
      "five_year_total": {
       "p10": 3,
-      "p50": 19,
-      "p90": 64
+      "p50": 20,
+      "p90": 66
      },
      "geoid": "33001"
     },
     {
      "five_year_total": {
-      "p10": 2,
+      "p10": 3,
       "p50": 18,
-      "p90": 62
+      "p90": 64
      },
      "geoid": "33003"
     },
     {
      "five_year_total": {
       "p10": 8,
-      "p50": 37,
-      "p90": 91
+      "p50": 39,
+      "p90": 96
      },
      "geoid": "33005"
     },
     {
      "five_year_total": {
       "p10": 2,
-      "p50": 13,
-      "p90": 38
+      "p50": 14,
+      "p90": 40
      },
      "geoid": "33007"
     },
     {
      "five_year_total": {
       "p10": 5,
-      "p50": 25,
-      "p90": 82
+      "p50": 26,
+      "p90": 85
      },
      "geoid": "33009"
     },
     {
      "five_year_total": {
-      "p10": 44,
-      "p50": 206,
-      "p90": 451
+      "p10": 45,
+      "p50": 215,
+      "p90": 469
      },
      "geoid": "33011"
     },
     {
      "five_year_total": {
       "p10": 11,
-      "p50": 54,
-      "p90": 141
+      "p50": 56,
+      "p90": 147
      },
      "geoid": "33013"
     },
     {
      "five_year_total": {
-      "p10": 42,
-      "p50": 197,
-      "p90": 428
+      "p10": 43,
+      "p50": 206,
+      "p90": 447
      },
      "geoid": "33015"
     },
     {
      "five_year_total": {
-      "p10": 12,
-      "p50": 58,
-      "p90": 127
+      "p10": 13,
+      "p50": 60,
+      "p90": 133
      },
      "geoid": "33017"
     },
     {
      "five_year_total": {
       "p10": 2,
-      "p50": 11,
-      "p90": 38
+      "p50": 12,
+      "p90": 40
      },
      "geoid": "33019"
     }
    ],
    "county_pointer": "/scenarios/1/counties",
    "five_year_total": {
-    "p05": 242,
-    "p10": 304,
-    "p15": 357,
-    "p20": 411,
-    "p25": 457,
-    "p30": 500,
-    "p35": 542,
-    "p40": 587,
-    "p45": 636,
-    "p50": 685,
-    "p55": 734,
-    "p60": 788,
-    "p65": 843,
-    "p70": 903,
-    "p75": 969,
-    "p80": 1053,
-    "p85": 1150,
-    "p90": 1281,
-    "p95": 1496
+    "p05": 241,
+    "p10": 319,
+    "p15": 375,
+    "p20": 429,
+    "p25": 476,
+    "p30": 520,
+    "p35": 567,
+    "p40": 617,
+    "p45": 667,
+    "p50": 715,
+    "p55": 764,
+    "p60": 819,
+    "p65": 878,
+    "p70": 940,
+    "p75": 1012,
+    "p80": 1094,
+    "p85": 1190,
+    "p90": 1331,
+    "p95": 1547
    },
    "pointer": "/scenarios/1/increment_vs_baseline/five_year_total"
   },
@@ -2093,8 +2092,8 @@
    "counties": [
     {
      "five_year_total": {
-      "p10": 4,
-      "p50": 11,
+      "p10": 2,
+      "p50": 8,
       "p90": 33
      },
      "geoid": "33001"
@@ -2102,8 +2101,8 @@
     {
      "five_year_total": {
       "p10": 1,
-      "p50": 6,
-      "p90": 21
+      "p50": 4,
+      "p90": 19
      },
      "geoid": "33003"
     },
@@ -2118,48 +2117,48 @@
     {
      "five_year_total": {
       "p10": 1,
-      "p50": 5,
-      "p90": 18
+      "p50": 4,
+      "p90": 16
      },
      "geoid": "33007"
     },
     {
      "five_year_total": {
-      "p10": 6,
-      "p50": 21,
-      "p90": 81
+      "p10": 4,
+      "p50": 16,
+      "p90": 77
      },
      "geoid": "33009"
     },
     {
      "five_year_total": {
-      "p10": 24,
-      "p50": 72,
-      "p90": 209
+      "p10": 16,
+      "p50": 52,
+      "p90": 222
      },
      "geoid": "33011"
     },
     {
      "five_year_total": {
-      "p10": 4,
-      "p50": 14,
-      "p90": 48
+      "p10": 3,
+      "p50": 10,
+      "p90": 47
      },
      "geoid": "33013"
     },
     {
      "five_year_total": {
-      "p10": 30,
-      "p50": 88,
-      "p90": 265
+      "p10": 19,
+      "p50": 63,
+      "p90": 276
      },
      "geoid": "33015"
     },
     {
      "five_year_total": {
-      "p10": 17,
-      "p50": 51,
-      "p90": 147
+      "p10": 11,
+      "p50": 35,
+      "p90": 146
      },
      "geoid": "33017"
     },
@@ -2174,25 +2173,25 @@
    ],
    "county_pointer": "/scenarios/2/counties",
    "five_year_total": {
-    "p05": 82,
-    "p10": 110,
-    "p15": 133,
-    "p20": 157,
-    "p25": 178,
-    "p30": 200,
-    "p35": 221,
-    "p40": 246,
-    "p45": 274,
-    "p50": 301,
-    "p55": 334,
-    "p60": 372,
-    "p65": 415,
-    "p70": 466,
-    "p75": 521,
-    "p80": 595,
-    "p85": 694,
-    "p90": 859,
-    "p95": 1153
+    "p05": 52,
+    "p10": 68,
+    "p15": 82,
+    "p20": 97,
+    "p25": 111,
+    "p30": 124,
+    "p35": 145,
+    "p40": 164,
+    "p45": 186,
+    "p50": 212,
+    "p55": 242,
+    "p60": 287,
+    "p65": 340,
+    "p70": 407,
+    "p75": 481,
+    "p80": 579,
+    "p85": 701,
+    "p90": 865,
+    "p95": 1199
    },
    "pointer": "/scenarios/2/increment_vs_baseline/five_year_total"
   },

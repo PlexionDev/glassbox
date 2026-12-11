@@ -1,0 +1,45 @@
+{
+ "what": "RATES_CT reads (pipeline/terms_hunt.py); bodies in outputs/fiscal_terms/raw/<sha256>.bin",
+ "reads": {
+  "fiscal_ct_tax_rates": [
+   {
+    "url": "https://portal.ct.gov/policies/disclaimer",
+    "accessed_utc": "2026-12-10T23:31:02Z",
+    "verdict": "read",
+    "bytes": 31848,
+    "sha256": "4fb1a72832a9c342811529c75c82bbf8b73d9480b9866b7207669095b08ca5bc"
+   },
+   {
+    "url": "https://portal.ct.gov/policies",
+    "accessed_utc": "2026-12-10T23:31:09Z",
+    "verdict": "read",
+    "bytes": 40341,
+    "sha256": "7d5b7bc68514d9ad1f6999f853ee67535b3c3c40e5f1edb422386678b783c2c1"
+   },
+   {
+    "url": "https://portal.ct.gov/drs/website-help-topics/privacy-policy-for-department-of-revenue-services-website",
+    "accessed_utc": "2026-12-10T23:31:17Z",
+    "verdict": "read",
+    "bytes": 42494,
+    "sha256": "6dbb97fdd93bd1651445603dc2b0c2dc9bdcff2bb1d8444d847f3366b73f45dc"
+   },
+   {
+    "url": "https://portal.ct.gov/drs/sales-tax/tax-information",
+    "accessed_utc": "2026-12-10T23:31:21Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://www.cga.ct.gov/its/policies.asp",
+    "accessed_utc": "2026-12-10T23:34:24Z",
+    "verdict": "error",
+    "reason": "RobotsUnavailable: https://www.cga.ct.gov/robots.txt: robots unavailable (URLError); try again later"
+   },
+   {
+    "url": "https://www.cga.ct.gov/current/pub/chap_223.htm",
+    "accessed_utc": "2026-12-10T23:34:24Z",
+    "verdict": "error",
+    "reason": "RobotsUnavailable: https://www.cga.ct.gov/robots.txt: robots unavailable (URLError); try again later"
+   }
+  ]
+ }
+}

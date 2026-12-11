@@ -1,0 +1,83 @@
+fips: "24"
+usps: md
+status: complete
+status_reason: Sales, income and state transfer tax rates read from the Annotated Code of Maryland; the Comptroller site refuses the guard, and county income, transfer and recordation taxes are not read.
+evidence: validation/fiscal/md_rates_terms_evidence.json
+source:
+  id: fiscal_md_tax_rates
+  name: Annotated Code of Maryland, Tax General and Tax Property articles (individual income tax, sales and use tax, state transfer tax) for the fiscal calculation
+  publisher: State of Maryland, General Assembly, Department of Legislative Services
+  fiscal_only: true
+  url: "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtg&section=10-105&enactments=false"
+  files: "Official Annotated Code of Maryland pages, as listed in pipeline/fiscal_rates.d/24.yaml pages"
+  license: Official statute text, a public record; statutory tax rates are facts of law (Md. Code, Tax General 10-105, 11-104; Tax Property 13-203), stated with citation
+  license_status: conditional-documented
+  conditions: >-
+    The Maryland General Assembly site has no terms of use page among its home page links (its privacy notice sets
+    no restriction on reading, automated access or reuse, and it offers open legislative data downloads); the statute
+    pages are official legislative records; only the statutory rates are used, each cited to its section
+    (validation/fiscal/md_rates_terms_evidence.json). The Comptroller's site (www.marylandtaxes.gov) refuses the guard
+    (its robots file redirects to another domain).
+  terms_url: https://mgaleg.maryland.gov/mgawebsite/Information/Text/privacy_notice
+  version: "Pages as read 2026-12-10"
+  access_date: 2026-12-10
+  access_method: http_download
+  cleaning: >-
+    Rates read from the pages and checked in code against the stated text (pipeline/fiscal_rates.d/24.yaml).
+  limitations: >-
+    County income tax rates, county transfer and recordation taxes and contractor treatment of building materials
+    are not read; see pipeline/fiscal_rates.d/24.yaml not_read for each.
+access:
+  - host: mgaleg.maryland.gov
+    used_by: pipeline/fiscal_fetch.py (D-460 follow-up; Maryland General Assembly statute pages for the fiscal calculation)
+    terms_basis: "No terms-of-use page among the Maryland General Assembly home page's terms, disclaimer, legal and policy links (home page and privacy notice read 2026-12-10 through the guard, validation/fiscal/md_rates_terms_evidence.json; as for the law corpus, pipeline/law/sources.json md_leg); the site offers 'Open Legislative Data' downloads; official statute text, a public record; no clause restricts reading or automated access; only statutory tax rates (facts of law) are used, each cited; robots.txt checked by the guard"
+pages:
+  - {url: "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtg&section=10-105&enactments=false", file: "gtg_10-105.html"}
+  - {url: "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtg&section=10-217&enactments=false", file: "gtg_10-217.html"}
+  - {url: "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtg&section=10-211&enactments=false", file: "gtg_10-211.html"}
+  - {url: "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtg&section=11-104&enactments=false", file: "gtg_11-104.html"}
+  - {url: "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtp&section=13-203&enactments=false", file: "gtp_13-203.html"}
+rates_entry:
+  name: Maryland
+  rates:
+    personal_income_tax:
+      value: null
+      label: estimated
+      why_estimated: The brackets, standard deductions and exemptions are statutory; the household the rate is worked out for (the county median household income, married couples filing jointly and other households singly, no dependents, standard deduction) is an assumption, applied to construction wages. The standard deduction is the amount written in the statute; the statute raises it with prices for tax years after 2025 and the raised amount, set by the Comptroller, is not read, so the rate leans slightly high. The exemption is not reduced for incomes above $100,000 (single) or $150,000 (joint) as the statute does, so the rate leans slightly low for counties with high incomes.
+      source: "fiscal_md_tax_rates (Annotated Code of Maryland, Tax General 10-105, 10-211 and 10-217)"
+      page: gtg_10-105.html
+      must_contain:
+        - "the State income tax rate is: (i) 2% of Maryland taxable income of $1 through $1,000; (ii) 3% of Maryland taxable income of $1,001 through $2,000; (iii) 4% of Maryland taxable income of $2,001 through $3,000; (iv) 4.75% of Maryland taxable income of $3,001 through $100,000; (v) 5% of Maryland taxable income of $100,001 through $125,000; (vi) 5.25% of Maryland taxable income of $125,001 through $150,000; (vii) 5.5% of Maryland taxable income of $150,001 through $250,000; (viii) 5.75% of Maryland taxable income of $250,001 through $500,000; (ix) 6.25% of Maryland taxable income of $500,001 through $1,000,000; and (x) 6.50% of Maryland taxable income in excess of $1,000,000."
+        - "(iv) 4.75% of Maryland taxable income of $3,001 through $150,000; (v) 5% of Maryland taxable income of $150,001 through $175,000; (vi) 5.25% of Maryland taxable income of $175,001 through $225,000; (vii) 5.5% of Maryland taxable income of $225,001 through $300,000; (viii) 5.75% of Maryland taxable income of $300,001 through $600,000; (ix) 6.25% of Maryland taxable income of $600,001 through $1,200,000; and (x) 6.50% of Maryland taxable income in excess of $1,200,000."
+      also:
+        gtg_10-217.html: ["(1) For an individual other than one described in paragraphs (2) and (3) of this subsection, the standard deduction is $3,350.", "(3) For spouses on a joint return, the standard deduction is $6,700.", "For each taxable year beginning after December 31, 2025, the standard deduction amount specified in subsection (b) of this section shall be increased"]
+        gtg_10-211.html: ["an individual other than a fiduciary may deduct as an exemption: (1) $3,200 for each exemption that the individual may deduct under subsection (a) of this section"]
+      citation: Md. Code, Tax General 10-105(a) (rates and brackets), 10-217(b) (standard deduction) and 10-211(b) (exemption of $3,200 for the taxpayer and for the spouse on a joint return)
+      brackets:
+        single: [[1000, 0.02], [2000, 0.03], [3000, 0.04], [100000, 0.0475], [125000, 0.05], [150000, 0.0525], [250000, 0.055], [500000, 0.0575], [1000000, 0.0625], [null, 0.065]]
+        joint: [[1000, 0.02], [2000, 0.03], [3000, 0.04], [150000, 0.0475], [175000, 0.05], [225000, 0.0525], [300000, 0.055], [600000, 0.0575], [1200000, 0.0625], [null, 0.065]]
+      standard_deduction: {single: 3350, joint: 6700}
+      exemption: {single: 3200, joint: 6400}
+      income_basis: ACS 2020-2024 5-year B19013 (median household income) and B11001 (married-couple share of households), county
+      screen_note: Uses the standard deduction as written in the statute, without the yearly raise with prices from 2026.
+    sales_use_tax_state:
+      value: 0.06
+      label: measured
+      source: "fiscal_md_tax_rates (Annotated Code of Maryland, Tax General 11-104)"
+      page: gtg_11-104.html
+      must_contain: ["the sales and use tax rate is:", "(2) for a taxable price of $1 or more: (i) 6 cents for each exact dollar;"]
+      citation: Md. Code, Tax General 11-104(a) (6 cents for each dollar of taxable price)
+      note: Applied to building materials as for the other states; Maryland guidance on how contractors are taxed on materials was not read. Maryland counties and cities levy no general sales tax, but no page read says so.
+    realty_transfer_tax_state:
+      value: 0.005
+      label: measured
+      source: "fiscal_md_tax_rates (Annotated Code of Maryland, Tax Property 13-203)"
+      page: gtp_13-203.html
+      must_contain: ["the rate of the transfer tax is 0.5% of the consideration payable for the instrument of writing.", "for a sale of improved residential real property to a first–time Maryland home buyer who will occupy the property as a principal residence, the rate of the transfer tax is 0.25% of the consideration"]
+      citation: Md. Code, Tax Property 13-203(a) (0.5 percent) and 13-203(b) (0.25 percent for a first-time Maryland home buyer)
+      note: The state transfer tax of 0.5 percent of the price is used for every resale; the reduced 0.25 percent rate for first-time Maryland home buyers is not counted, so this line leans slightly high.
+  levies_none: {}
+  not_read:
+    local_income_tax: Each Maryland county (and Baltimore City) sets its own local income tax rate, collected with the state tax; those rates are published by the Comptroller, whose site refuses the guard, so local income tax on construction wages is not counted.
+    realty_transfer_tax_local: County transfer taxes and the recordation tax (set county by county) are not read in this pass, so local transfer and recordation tax on resales is not counted.
+    local_sales_tax: Whether any county or city sales tax applies in Maryland is not read from a page that says so, so no local sales tax on materials is counted.

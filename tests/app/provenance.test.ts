@@ -160,15 +160,15 @@ test("no raw JSON or path is shown by default: raw values only behind the closed
 });
 
 test("the citation: plain text and BibTeX in a fixed form, with the model version, the run and a stable link", () => {
-  const c = citation({ title: "Pennsylvania: HB 2186", figure: "HB 2186 would likely add about 8,248 homes.", what: "median and 80% range over five years, relative to current law", tag: "freeze-5.1", modelCode: "641528e1316813cf", runIds: ["8ef056e49941"], link: "http://localhost:5173/workspace/?state=PA&policy=hb2186#src-answer", accessed: "2026-11-26" });
-  assert.equal(c.text, "Glassbox Housing (2026). Pennsylvania: HB 2186. HB 2186 would likely add about 8,248 homes. Median and 80% range over five years, relative to current law. Model version freeze-5.1 (model code 641528e1316813cf), run 8ef056e49941. http://localhost:5173/workspace/?state=PA&policy=hb2186#src-answer (accessed 2026-11-26).");
-  assert.match(c.bibtex, /^@misc\{glassbox_8ef056e49941_pennsylvania_hb_2186,\n  author {7}= \{\{Glassbox Housing\}\},\n  title {8}= \{\{Pennsylvania: HB 2186\}\},\n  year {9}= \{2026\},\n  howpublished = \{\\url\{http:\/\/localhost:5173\/workspace\/\?state=PA&policy=hb2186#src-answer\}\},\n  note {9}= \{.+\},\n\}$/s);
+  const c = citation({ title: "Pennsylvania: HB 2186", figure: "HB 2186 would likely add about 8,248 homes.", what: "median and 80% range over five years, relative to current law", tag: "freeze-5.1", modelCode: "641528e1316813cf", runIds: ["130d5b28db00"], link: "http://localhost:5173/workspace/?state=PA&policy=hb2186#src-answer", accessed: "2026-11-26" });
+  assert.equal(c.text, "Glassbox Housing (2026). Pennsylvania: HB 2186. HB 2186 would likely add about 8,248 homes. Median and 80% range over five years, relative to current law. Model version freeze-5.1 (model code 641528e1316813cf), run 130d5b28db00. http://localhost:5173/workspace/?state=PA&policy=hb2186#src-answer (accessed 2026-11-26).");
+  assert.match(c.bibtex, /^@misc\{glassbox_130d5b28db00_pennsylvania_hb_2186,\n  author {7}= \{\{Glassbox Housing\}\},\n  title {8}= \{\{Pennsylvania: HB 2186\}\},\n  year {9}= \{2026\},\n  howpublished = \{\\url\{http:\/\/localhost:5173\/workspace\/\?state=PA&policy=hb2186#src-answer\}\},\n  note {9}= \{.+\},\n\}$/s);
   const depth = [...c.bibtex].reduce((d, ch) => (d < 0 ? d : ch === "{" ? d + 1 : ch === "}" ? d - 1 : d), 0);
   assert.equal(depth, 0, "BibTeX braces balance");
   assert.match(c.bibtex, /80\\% range/, "special characters escaped in BibTeX");
   // every view's citation carries the current model version and each of its runs
-  const v = provenanceView({ ...BASE, title: "t", figure: "f", what: "w", topic: "reform", lines: ["published run 8ef056e49941, /state/policy/hb2186/added_five_year/typical"] });
-  assert.match(v.citation.text, new RegExp(`Model version ${P.model.tag} \\(model code ${P.model.model_code}\\), run 8ef056e49941\\.`));
+  const v = provenanceView({ ...BASE, title: "t", figure: "f", what: "w", topic: "reform", lines: ["published run 130d5b28db00, /state/policy/hb2186/added_five_year/typical"] });
+  assert.match(v.citation.text, new RegExp(`Model version ${P.model.tag} \\(model code ${P.model.model_code}\\), run 130d5b28db00\\.`));
   assert.equal(v.citation.link, BASE.link);
   assert.deepEqual(v.refs.map((r) => `${r.file}#${r.pointer}`), ["bundles/pa/workspace.json#/state/policy/hb2186/added_five_year/typical"], "a run and pointer resolve to the area bundle for the raw view");
 });
@@ -227,8 +227,16 @@ test("borrowed_from: listed only where the parameter's own source or citation sa
   }
 });
 
-test("the two unregistered sources stay listed as gaps with the reason they could not be filled here", () => {
-  for (const id of ["fed_h15_treasury", "census_bps_place_national"]) {
+test("the unregistered source stays listed as a gap with the reason it could not be filled here", () => {
+  // D-4xx (docs lane, judging panel): fed_h15_treasury and bts_ntm_rail_stops, which the published runs read and the
+  // registry has since replaced, carry their records as the registry held them (RETIRED_SOURCES), so the view names
+  // their publisher and licence
+  for (const id of ["fed_h15_treasury", "bts_ntm_rail_stops"]) {
+    assert.ok(P.sources[id]?.publisher && P.sources[id]?.licence, `${id}: publisher and licence`);
+  }
+  const text = readFileSync(join(PUB, "provenance.json"), "utf8");
+  for (const bad of ["Paul", "widened by and", "never committed, with no source URL", "terms never cleared"]) assert.ok(!text.includes(bad), bad);
+  for (const id of ["census_bps_place_national"]) {
     assert.ok(!P.sources[id], `${id} is registered now: drop this test's gap check`);
     assert.match(GAPS, new RegExp(`^${id}: .*vintage_register`, "m"), id);
   }
@@ -239,11 +247,11 @@ test("the front door's map source: plain words in the dialog, the exact path and
   const c = readFileSync(join(ROOT, "app", "src", "components", "hero", "HeroDialogs.tsx"), "utf8");
   assert.doesNotMatch(c, /plain\(areas\.source\)|\{areas\.source\}/, "the dialog's paragraph no longer prints the raw source");
   assert.match(c, /rawSources: areas\?\.source \? \[areas\.source\]/);
-  const raw = "app/public/bundles/pa/districts/draws.json, districts.house.<district>.hb2186 (run 8ef056e49941)";
+  const raw = "app/public/bundles/pa/districts/draws.json, districts.house.<district>.hb2186 (run 130d5b28db00)";
   const v = provenanceView({ ...BASE, title: "t", figure: "f", what: "w", topic: "bills", lines: [], rawSources: [raw] });
   assert.deepEqual(v.rawSources, [raw]);
   assert.ok(v.refs.some((r) => r.file === "bundles/pa/districts/draws.json"), "the path becomes a record for the raw view");
-  assert.ok(v.runs.some((r) => r.runId === "8ef056e49941"), "and its run resolves");
+  assert.ok(v.runs.some((r) => r.runId === "130d5b28db00"), "and its run resolves");
   for (const s of visible(v)) assert.ok(!s.includes("draws.json"), `no path in the visible text: ${s}`);
 });
 
@@ -262,5 +270,8 @@ test("Reproduce this: every run names its committed quantiles and check; offline
       assert.ok(r.repro.offline_result && r.repro.check.endsWith("--offline"), id);
     }
   }
-  assert.ok(offline >= 10, `${offline} runs with an offline route`);
+  // every published run the offline record measured (its run IDs) shows the offline route
+  const measured = new Set((JSON.parse(readFileSync(join(ROOT, "validation/repro/offline_record.json"), "utf8")) as { runs: { published_run_id: string }[] }).runs.map((x) => x.published_run_id));
+  const listed = Object.keys(P.runs).filter((id) => measured.has(id)).length;
+  assert.ok(offline >= 9 && offline === listed, `${offline} runs with an offline route, ${listed} measured runs listed`);
 });

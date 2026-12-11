@@ -1,0 +1,39 @@
+{
+ "what": "RATES_FL reads (pipeline/terms_hunt.py); bodies in outputs/fiscal_terms/raw/<sha256>.bin",
+ "reads": {
+  "fiscal_fl_tax_rates": [
+   {
+    "url": "https://floridarevenue.com/Pages/privacy.aspx",
+    "accessed_utc": "2026-12-10T23:35:18Z",
+    "verdict": "read",
+    "bytes": 67348,
+    "sha256": "5183dc87f08394d1d4cb8f161cae575db2d9dc3e55e540512a82d92fb1010594"
+   },
+   {
+    "url": "https://floridarevenue.com/Pages/conditions.aspx",
+    "accessed_utc": "2026-12-10T23:35:22Z",
+    "verdict": "read",
+    "bytes": 61867,
+    "sha256": "1fdd9461d586ccf83bd5472ce325f5a5e215e66510833ac9228dd27290887461"
+   },
+   {
+    "url": "https://floridarevenue.com/taxes/taxesfees/pages/doc_stamp.aspx",
+    "accessed_utc": "2026-12-10T23:35:24Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://www.flsenate.gov/about/privacy",
+    "accessed_utc": "2026-12-10T23:35:43Z",
+    "verdict": "read",
+    "bytes": 51153,
+    "sha256": "1a26945416b87966b084656605068f8e6d21b62e5a0a8a68e91f59f39d6e88ec"
+   },
+   {
+    "url": "https://www.flsenate.gov/Laws/Statutes/2026/0201.02",
+    "accessed_utc": "2026-12-10T23:35:48Z",
+    "guard_basis": "access_extra.yaml:bills/watch.py (D-442 bill watch: the Florida Senate's bill list and bill pages, which cover both chambers) (No terms-of-use page (home page and its About pages read 2026-11-27 through the guard: a privacy statement and a footer disclaimer that the information is unverified and the",
+    "verdict": "guard allows (check only; no data read)"
+   }
+  ]
+ }
+}

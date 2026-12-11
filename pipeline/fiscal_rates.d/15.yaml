@@ -1,0 +1,14 @@
+fips: "15"
+usps: hi
+status: refused
+status_reason: The State of Hawaii Terms of Use, which cover every hawaii.gov site including the Department of Taxation and the Legislature, forbid access by any automated means, so no Hawaii rate is read.
+evidence: validation/fiscal/hi_rates_terms_evidence.json
+rates_entry:
+  name: Hawaii
+  rates: {}
+  not_read:
+    _all: Hawaii's tax rates are not read, because the State of Hawaii Terms of Use, which cover every official hawaii.gov site including the Department of Taxation and the Legislature, forbid access by any automated means.
+    sales_use_tax_state: Hawaii's general excise and use tax rate is not read, because the State of Hawaii Terms of Use forbid automated access to its sites, so tax on materials is not counted.
+    personal_income_tax: Hawaii's income tax rates are not read, because the State of Hawaii Terms of Use forbid automated access to its sites, so income tax on construction wages is not counted.
+    realty_transfer_tax_state: Hawaii's conveyance tax rates are not read, because the State of Hawaii Terms of Use forbid automated access to its sites, so transfer tax on resales is not counted.
+    local_sales_tax: Hawaii's county surcharges on the general excise tax are not read, because the State of Hawaii Terms of Use forbid automated access to its sites, so local tax on materials is not counted.

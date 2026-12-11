@@ -3,636 +3,636 @@
  "state": "AZ",
  "as_of": "2026-11-26",
  "source": "Open States people repository (CC0 1.0), github.com/openstates/people",
- "fields": "name, chamber, district; our district id where a district bundle exists; the member's page on an official site",
+ "fields": "name, chamber, district; our district id (TIGER code; null for a seat with no single district); the member's page on an official site",
  "members": [
   {
    "name": "Quang Nguyen",
    "chamber": "house",
    "district": "1",
-   "district_id": null,
+   "district_id": "001",
    "official_page": "https://www.azleg.gov/house-member/?legislature=55&legislator=2063"
   },
   {
    "name": "Selina Bliss",
    "chamber": "house",
    "district": "1",
-   "district_id": null,
+   "district_id": "001",
    "official_page": "https://www.azleg.gov/house-member/?legislature=56&session=127&legislator=2149"
   },
   {
    "name": "Justin Wilmeth",
    "chamber": "house",
    "district": "2",
-   "district_id": null,
+   "district_id": "002",
    "official_page": "https://www.azleg.gov/house-member/?legislature=55&legislator=2068"
   },
   {
    "name": "Stephanie Simacek",
    "chamber": "house",
    "district": "2",
-   "district_id": null,
+   "district_id": "002",
    "official_page": "https://www.azleg.gov/house-member/?legislature=57&session=129&legislator=2353"
   },
   {
    "name": "Alex Kolodin",
    "chamber": "house",
    "district": "3",
-   "district_id": null,
+   "district_id": "003",
    "official_page": "https://www.azleg.gov/house-member/?legislature=56&session=127&legislator=2174"
   },
   {
    "name": "Cody Reim",
    "chamber": "house",
    "district": "3",
-   "district_id": null,
+   "district_id": "003",
    "official_page": "https://www.azleg.gov/house-member/?legislature=57&session=129&legislator=2417"
   },
   {
    "name": "Matt Gress",
    "chamber": "house",
    "district": "4",
-   "district_id": null,
+   "district_id": "004",
    "official_page": "https://www.azleg.gov/house-member/?legislature=56&session=127&legislator=2163"
   },
   {
    "name": "Pamela Carter",
    "chamber": "house",
    "district": "4",
-   "district_id": null,
+   "district_id": "004",
    "official_page": "https://www.azleg.gov/house-member/?legislature=57&session=129&legislator=2354"
   },
   {
    "name": "Aaron Márquez",
    "chamber": "house",
    "district": "5",
-   "district_id": null,
+   "district_id": "005",
    "official_page": "https://www.azleg.gov/house-member/?legislature=57&session=129&legislator=2355"
   },
   {
    "name": "Sarah Liguori",
    "chamber": "house",
    "district": "5",
-   "district_id": null,
+   "district_id": "005",
    "official_page": "https://www.azleg.gov/house-member/?legislature=56&session=128&legislator=2279"
   },
   {
    "name": "Mae Peshlakai",
    "chamber": "house",
    "district": "6",
-   "district_id": null,
+   "district_id": "006",
    "official_page": "https://www.azleg.gov/house-member/?legislature=56&session=127&legislator=2190"
   },
   {
    "name": "Myron Tsosie",
    "chamber": "house",
    "district": "6",
-   "district_id": null,
+   "district_id": "006",
    "official_page": "https://www.azleg.gov/house-member/?legislature=55&legislator=2037"
   },
   {
    "name": "Sylvia Allen",
    "chamber": "house",
    "district": "7",
-   "district_id": null,
+   "district_id": "007",
    "official_page": "https://www.azleg.gov/house-member/?legislature=57&legislator=2419"
   },
   {
    "name": "Walt Blackman",
    "chamber": "house",
    "district": "7",
-   "district_id": null,
+   "district_id": "007",
    "official_page": "https://www.azleg.gov/house-member/?legislature=57&session=129&legislator=2356"
   },
   {
    "name": "Brian Garcia",
    "chamber": "house",
    "district": "8",
-   "district_id": null,
+   "district_id": "008",
    "official_page": "https://www.azleg.gov/house-member/?legislature=57&session=129&legislator=2358"
   },
   {
    "name": "Janeen Connolly",
    "chamber": "house",
    "district": "8",
-   "district_id": null,
+   "district_id": "008",
    "official_page": "https://www.azleg.gov/house-member/?legislature=57&session=129&legislator=2357"
   },
   {
    "name": "Lorena Austin",
    "chamber": "house",
    "district": "9",
-   "district_id": null,
+   "district_id": "009",
    "official_page": "https://www.azleg.gov/house-member/?legislature=56&session=127&legislator=2206"
   },
   {
    "name": "Seth Blattman",
    "chamber": "house",
    "district": "9",
-   "district_id": null,
+   "district_id": "009",
    "official_page": "https://www.azleg.gov/house-member/?legislature=56&session=127&legislator=2148"
   },
   {
    "name": "Justin Olson",
    "chamber": "house",
    "district": "10",
-   "district_id": null,
+   "district_id": "010",
    "official_page": "https://www.azleg.gov/house-member/?legislature=57&legislator=2359"
   },
   {
    "name": "Ralph Heap",
    "chamber": "house",
    "district": "10",
-   "district_id": null,
+   "district_id": "010",
    "official_page": "https://www.azleg.gov/house-member/?legislature=57&session=129&legislator=2360"
   },
   {
    "name": "Junelle Cavero",
    "chamber": "house",
    "district": "11",
-   "district_id": null,
+   "district_id": "011",
    "official_page": "https://www.azleg.gov/house-member/?legislature=56&session=128&legislator=2287"
   },
   {
    "name": "Oscar De Los Santos",
    "chamber": "house",
    "district": "11",
-   "district_id": null,
+   "district_id": "011",
    "official_page": "https://www.azleg.gov/house-member/?legislature=56&session=127&legislator=2158"
   },
   {
    "name": "Patty Contreras",
    "chamber": "house",
    "district": "12",
-   "district_id": null,
+   "district_id": "012",
    "official_page": "https://www.azleg.gov/house-member/?legislature=56&session=127&legislator=2157"
   },
   {
    "name": "Stacey Travers",
    "chamber": "house",
    "district": "12",
-   "district_id": null,
+   "district_id": "012",
    "official_page": "https://www.azleg.gov/house-member/?legislature=56&session=127&legislator=2203"
   },
   {
    "name": "Jeff Weninger",
    "chamber": "house",
    "district": "13",
-   "district_id": null,
+   "district_id": "013",
    "official_page": "https://www.azleg.gov/house-member/?legislature=57&session=129&legislator=2361"
   },
   {
    "name": "Julie Willoughby",
    "chamber": "house",
    "district": "13",
-   "district_id": null,
+   "district_id": "013",
    "official_page": "https://www.azleg.gov/house-member/?legislature=56&session=127&legislator=2270"
   },
   {
    "name": "Khyl Powell",
    "chamber": "house",
    "district": "14",
-   "district_id": null,
+   "district_id": "014",
    "official_page": "https://www.azleg.gov/house-member/?legislature=57&session=129&legislator=2362"
   },
   {
    "name": "Laurin Hendrix",
    "chamber": "house",
    "district": "14",
-   "district_id": null,
+   "district_id": "014",
    "official_page": "https://www.azleg.gov/house-member/?legislature=56&session=127&legislator=2172"
   },
   {
    "name": "Michael Way",
    "chamber": "house",
    "district": "15",
-   "district_id": null,
+   "district_id": "015",
    "official_page": "https://www.azleg.gov/house-member/?legislature=57&session=129&legislator=2363"
   },
   {
    "name": "Neal Carter",
    "chamber": "house",
    "district": "15",
-   "district_id": null,
+   "district_id": "015",
    "official_page": "https://www.azleg.gov/house-member/?legislature=55&session=123&legislator=2098"
   },
   {
    "name": "Chris Lopez",
    "chamber": "house",
    "district": "16",
-   "district_id": null,
+   "district_id": "016",
    "official_page": "https://www.azleg.gov/house-member/?legislature=57&session=129&legislator=2364"
   },
   {
    "name": "Teresa Martinez",
    "chamber": "house",
    "district": "16",
-   "district_id": null,
+   "district_id": "016",
    "official_page": "https://www.azleg.gov/house-member/?legislature=55&session=123&legislator=2096"
   },
   {
    "name": "Kevin Volk",
    "chamber": "house",
    "district": "17",
-   "district_id": null,
+   "district_id": "017",
    "official_page": "https://www.azleg.gov/house-member/?legislature=57&session=129&legislator=2365"
   },
   {
    "name": "Rachel Keshel",
    "chamber": "house",
    "district": "17",
-   "district_id": null,
+   "district_id": "017",
    "official_page": "https://www.azleg.gov/house-member/?legislature=56&session=127&legislator=2173"
   },
   {
    "name": "Chris Mathis",
    "chamber": "house",
    "district": "18",
-   "district_id": null,
+   "district_id": "018",
    "official_page": "https://www.azleg.gov/house-member/?legislature=55&session=123&legislator=2103"
   },
   {
    "name": "Nancy Gutierrez",
    "chamber": "house",
    "district": "18",
-   "district_id": null,
+   "district_id": "018",
    "official_page": "https://www.azleg.gov/house-member/?legislature=56&session=127&legislator=2165"
   },
   {
    "name": "Gail Griffin",
    "chamber": "house",
    "district": "19",
-   "district_id": null,
+   "district_id": "019",
    "official_page": "https://www.azleg.gov/house-member/?legislature=55&legislator=2053"
   },
   {
    "name": "Lupe Diaz",
    "chamber": "house",
    "district": "19",
-   "district_id": null,
+   "district_id": "019",
    "official_page": "https://www.azleg.gov/house-member/?legislature=55&session=123&legislator=2100"
   },
   {
    "name": "Alma Hernández",
    "chamber": "house",
    "district": "20",
-   "district_id": null,
+   "district_id": "020",
    "official_page": "https://www.azleg.gov/house-member/?legislature=55&legislator=2033"
   },
   {
    "name": "Betty Villegas",
    "chamber": "house",
    "district": "20",
-   "district_id": null,
+   "district_id": "020",
    "official_page": "https://www.azleg.gov/house-member/?legislature=56&session=127&legislator=2274"
   },
   {
    "name": "Consuelo Hernandez",
    "chamber": "house",
    "district": "21",
-   "district_id": null,
+   "district_id": "021",
    "official_page": "https://www.azleg.gov/house-member/?legislature=56&session=127&legislator=2169"
   },
   {
    "name": "Stephanie Stahl Hamilton",
    "chamber": "house",
    "district": "21",
-   "district_id": null,
+   "district_id": "021",
    "official_page": "https://www.azleg.gov/house-member/?legislature=56&legislator=2199&session=128"
   },
   {
    "name": "Elda Luna-Nájera",
    "chamber": "house",
    "district": "22",
-   "district_id": null,
+   "district_id": "022",
    "official_page": "https://www.azleg.gov/house-member/?legislature=56&session=127&legislator=2281"
   },
   {
    "name": "Lupe Contreras",
    "chamber": "house",
    "district": "22",
-   "district_id": null,
+   "district_id": "022",
    "official_page": "https://www.azleg.gov/house-member/?legislature=56&session=127&legislator=2156"
   },
   {
    "name": "Mariana Sandoval",
    "chamber": "house",
    "district": "23",
-   "district_id": null,
+   "district_id": "023",
    "official_page": "https://www.azleg.gov/house-member/?legislature=56&session=127&legislator=2194"
   },
   {
    "name": "Michele Peña",
    "chamber": "house",
    "district": "23",
-   "district_id": null,
+   "district_id": "023",
    "official_page": "https://www.azleg.gov/house-member/?legislature=56&session=127&legislator=2189"
   },
   {
    "name": "Anna Abeytia",
    "chamber": "house",
    "district": "24",
-   "district_id": null,
+   "district_id": "024",
    "official_page": "https://www.azleg.gov/house-member/?legislature=57&session=129&legislator=2366"
   },
   {
    "name": "Lydia Hernandez",
    "chamber": "house",
    "district": "24",
-   "district_id": null,
+   "district_id": "024",
    "official_page": "https://www.azleg.gov/house-member/?legislature=56&session=127&legislator=2170"
   },
   {
    "name": "Michael Carbone",
    "chamber": "house",
    "district": "25",
-   "district_id": null,
+   "district_id": "025",
    "official_page": "https://www.azleg.gov/house-member/?legislature=56&session=127&legislator=2153"
   },
   {
    "name": "Nick Kupper",
    "chamber": "house",
    "district": "25",
-   "district_id": null,
+   "district_id": "025",
    "official_page": "https://www.azleg.gov/house-member/?legislature=57&session=129&legislator=2367"
   },
   {
    "name": "Cesar Aguilar",
    "chamber": "house",
    "district": "26",
-   "district_id": null,
+   "district_id": "026",
    "official_page": "https://www.azleg.gov/house-member/?legislature=56&session=127&legislator=2146"
   },
   {
    "name": "Quantá Crews",
    "chamber": "house",
    "district": "26",
-   "district_id": null,
+   "district_id": "026",
    "official_page": "https://www.azleg.gov/house-member/?legislature=56&session=127&legislator=2272"
   },
   {
    "name": "Lisa Fink",
    "chamber": "house",
    "district": "27",
-   "district_id": null,
+   "district_id": "027",
    "official_page": "https://www.azleg.gov/house-member/?legislature=57&session=129&legislator=2369"
   },
   {
    "name": "Tony Rivero",
    "chamber": "house",
    "district": "27",
-   "district_id": null,
+   "district_id": "027",
    "official_page": "https://www.azleg.gov/House/House-member/?legislature=54&session=122&legislator=1870"
   },
   {
    "name": "Beverly Pingerelli",
    "chamber": "house",
    "district": "28",
-   "district_id": null,
+   "district_id": "028",
    "official_page": "https://www.azleg.gov/house-member/?legislature=55&legislator=2071"
   },
   {
    "name": "David Livingston",
    "chamber": "house",
    "district": "28",
-   "district_id": null,
+   "district_id": "028",
    "official_page": "https://www.azleg.gov/house-member/?legislature=56&legislator=2175&session=128"
   },
   {
    "name": "James Taylor",
    "chamber": "house",
    "district": "29",
-   "district_id": null,
+   "district_id": "029",
    "official_page": "https://www.azleg.gov/house-member/?legislature=57&session=129&legislator=2370"
   },
   {
    "name": "Steve Montenegro",
    "chamber": "house",
    "district": "29",
-   "district_id": null,
+   "district_id": "029",
    "official_page": "https://www.azleg.gov/house-member/?legislature=56&session=127&legislator=2183"
   },
   {
    "name": "John Gillette",
    "chamber": "house",
    "district": "30",
-   "district_id": null,
+   "district_id": "030",
    "official_page": "https://www.azleg.gov/house-member/?legislature=56&session=127&legislator=2161"
   },
   {
    "name": "Leo Biasiucci",
    "chamber": "house",
    "district": "30",
-   "district_id": null,
+   "district_id": "030",
    "official_page": "https://www.azleg.gov/house-member/?legislature=55&legislator=2034"
   },
   {
    "name": "Mark Finchem",
    "chamber": "senate",
    "district": "1",
-   "district_id": null,
+   "district_id": "001",
    "official_page": "https://www.azleg.gov/House/House-member/?legislature=54&session=122&legislator=1865"
   },
   {
    "name": "Shawnna Bolick",
    "chamber": "senate",
    "district": "2",
-   "district_id": null,
+   "district_id": "002",
    "official_page": "https://www.azleg.gov/House/House-member/?legislature=54&session=122&legislator=1905"
   },
   {
    "name": "John Kavanagh",
    "chamber": "senate",
    "district": "3",
-   "district_id": null,
+   "district_id": "003",
    "official_page": "https://www.azleg.gov/house-member/?legislature=55&legislator=2056"
   },
   {
    "name": "Carine Werner",
    "chamber": "senate",
    "district": "4",
-   "district_id": null,
+   "district_id": "004",
    "official_page": "https://www.azleg.gov/senate-member/?legislature=57&legislator=2389"
   },
   {
    "name": "Lela Alston",
    "chamber": "senate",
    "district": "5",
-   "district_id": null,
+   "district_id": "005",
    "official_page": "https://www.azleg.gov/senate-member/?legislature=55&legislator=1978"
   },
   {
    "name": "Theresa Hatathlie",
    "chamber": "senate",
    "district": "6",
-   "district_id": null,
+   "district_id": "006",
    "official_page": "https://www.azleg.gov/senate-member/?legislature=56&legislator=2128"
   },
   {
    "name": "Wendy Rogers",
    "chamber": "senate",
    "district": "7",
-   "district_id": null,
+   "district_id": "007",
    "official_page": "https://www.azleg.gov/senate-member/?legislature=55&legislator=1960"
   },
   {
    "name": "Lauren Kuby",
    "chamber": "senate",
    "district": "8",
-   "district_id": null,
+   "district_id": "008",
    "official_page": "https://www.azleg.gov/senate-member/?legislature=57&legislator=2390"
   },
   {
    "name": "Kiana Sears",
    "chamber": "senate",
    "district": "9",
-   "district_id": null,
+   "district_id": "009",
    "official_page": "https://www.azleg.gov/senate-member/?legislature=57&legislator=2415"
   },
   {
    "name": "Dave Farnsworth",
    "chamber": "senate",
    "district": "10",
-   "district_id": null,
+   "district_id": "010",
    "official_page": "https://www.azleg.gov/senate-member/?legislature=56&legislator=2123"
   },
   {
    "name": "Catherine Miranda",
    "chamber": "senate",
    "district": "11",
-   "district_id": null,
+   "district_id": "011",
    "official_page": "https://www.azleg.gov/senate-member/?legislature=56&legislator=2138"
   },
   {
    "name": "Mitzi Epstein",
    "chamber": "senate",
    "district": "12",
-   "district_id": null,
+   "district_id": "012",
    "official_page": "https://www.azleg.gov/House/House-member/?legislature=54&session=122&legislator=1881"
   },
   {
    "name": "J.D. Mesnard",
    "chamber": "senate",
    "district": "13",
-   "district_id": null,
+   "district_id": "013",
    "official_page": "https://www.azleg.gov/senate-member/?legislature=56&legislator=2137"
   },
   {
    "name": "Warren Petersen",
    "chamber": "senate",
    "district": "14",
-   "district_id": null,
+   "district_id": "014",
    "official_page": "https://www.azleg.gov/House/House-member/?legislature=54&session=122&legislator=1914"
   },
   {
    "name": "Jake Hoffman",
    "chamber": "senate",
    "district": "15",
-   "district_id": null,
+   "district_id": "015",
    "official_page": "https://www.azleg.gov/House/House-member/?legislature=55&session=123&legislator=2066"
   },
   {
    "name": "T.J. Shope",
    "chamber": "senate",
    "district": "16",
-   "district_id": null,
+   "district_id": "016",
    "official_page": "https://www.azleg.gov/House/House-member/?legislature=54&session=122&legislator=1871"
   },
   {
    "name": "Vince Leach",
    "chamber": "senate",
    "district": "17",
-   "district_id": null,
+   "district_id": "017",
    "official_page": "https://www.azleg.gov/senate-member/?legislature=55&legislator=1965"
   },
   {
    "name": "Priya Sundareshan",
    "chamber": "senate",
    "district": "18",
-   "district_id": null,
+   "district_id": "018",
    "official_page": "https://www.azleg.gov/senate-member/?legislature=56&legislator=2143"
   },
   {
    "name": "David Gowan",
    "chamber": "senate",
    "district": "19",
-   "district_id": null,
+   "district_id": "019",
    "official_page": "https://www.azleg.gov/senate-member/?legislature=55&legislator=1968"
   },
   {
    "name": "Sally Gonzales",
    "chamber": "senate",
    "district": "20",
-   "district_id": null,
+   "district_id": "020",
    "official_page": "https://www.azleg.gov/senate-member/?legislature=55&legislator=1957"
   },
   {
    "name": "Rosanna Gabaldón",
    "chamber": "senate",
    "district": "21",
-   "district_id": null,
+   "district_id": "021",
    "official_page": "https://www.azleg.gov/House/House-member/?legislature=54&session=122&legislator=1867"
   },
   {
    "name": "Eva Diaz",
    "chamber": "senate",
    "district": "22",
-   "district_id": null,
+   "district_id": "022",
    "official_page": "https://www.azleg.gov/senate-member/?legislature=56&legislator=2121"
   },
   {
    "name": "Brian Fernandez",
    "chamber": "senate",
    "district": "23",
-   "district_id": null,
+   "district_id": "023",
    "official_page": "https://www.azleg.gov/house-member/?legislature=55&session=123&legislator=2101"
   },
   {
    "name": "Analise Ortiz",
    "chamber": "senate",
    "district": "24",
-   "district_id": null,
+   "district_id": "024",
    "official_page": "https://www.azleg.gov/house-member/?legislature=56&session=127&legislator=2178"
   },
   {
    "name": "Tim Dunn",
    "chamber": "senate",
    "district": "25",
-   "district_id": null,
+   "district_id": "025",
    "official_page": "https://www.azleg.gov/house-member/?legislature=55&legislator=2031"
   },
   {
    "name": "Flavio Bravo",
    "chamber": "senate",
    "district": "26",
-   "district_id": null,
+   "district_id": "026",
    "official_page": "https://www.azleg.gov/House/House-member/?legislature=56&session=127&legislator=2150"
   },
   {
    "name": "Kevin Payne",
    "chamber": "senate",
    "district": "27",
-   "district_id": null,
+   "district_id": "027",
    "official_page": "https://www.azleg.gov/house-member/?legislature=55&legislator=2023"
   },
   {
    "name": "Frank Carroll",
    "chamber": "senate",
    "district": "28",
-   "district_id": null,
+   "district_id": "028",
    "official_page": "https://www.azleg.gov/House/House-member/?legislature=54&session=122&legislator=1906"
   },
   {
    "name": "Janae Shamp",
    "chamber": "senate",
    "district": "29",
-   "district_id": null,
+   "district_id": "029",
    "official_page": "https://www.azleg.gov/senate-member/?legislature=56&legislator=2141"
   },
   {
    "name": "Hildy Angius",
    "chamber": "senate",
    "district": "30",
-   "district_id": null,
+   "district_id": "030",
    "official_page": "https://www.azleg.gov/senate-member/?legislature=57&legislator=2373"
   }
  ]

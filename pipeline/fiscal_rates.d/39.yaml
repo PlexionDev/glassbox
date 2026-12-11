@@ -1,0 +1,84 @@
+fips: "39"
+usps: oh
+status: complete
+status_reason: Sales and income tax rates read from the Ohio Revised Code on codes.ohio.gov, and no state transfer tax, said so from the same code; the Department of Taxation site answered every request from the guard with not found.
+evidence: validation/fiscal/oh_rates_terms_evidence.json
+source:
+  id: fiscal_oh_tax_rates
+  name: Ohio Revised Code sections on sales and use tax, personal income tax and real property conveyance fees (codes.ohio.gov), for the fiscal calculation
+  publisher: State of Ohio, General Assembly (Legislative Service Commission, Ohio Laws site)
+  fiscal_only: true
+  url: https://codes.ohio.gov/ohio-revised-code
+  files: "Ohio Revised Code section pages (HTML), as listed in pipeline/fiscal_rates.d/39.yaml pages"
+  license: Official statute text, a public record; statutory tax rates are facts of law (R.C. 5739.02, 5747.02), stated with citation
+  license_status: conditional-documented
+  conditions: >-
+    The Ohio Laws disclaimer page asks users to hold the General Assembly harmless and forbids use of the service for
+    unlawful activity; it sets no restriction on reading, automated access or reuse. Only statutory rates are used,
+    each cited to its section (validation/fiscal/oh_rates_terms_evidence.json). The Department of Taxation site
+    (tax.ohio.gov) answered every request from the guard with HTTP 404, so none of its pages is read.
+  terms_url: https://codes.ohio.gov/legal/disclaimer
+  version: "Pages as read 2026-12-10"
+  access_date: 2026-12-10
+  access_method: http_download
+  cleaning: >-
+    Rates read from the statute pages and checked in code against the stated text (pipeline/fiscal_rates.d/39.yaml).
+  limitations: >-
+    County and transit authority sales tax rates, municipal and school district income taxes and county conveyance
+    fees are not read.
+access:
+  - host: codes.ohio.gov
+    used_by: pipeline/fiscal_fetch.py (D-460 follow-up; Ohio Revised Code sections on state tax rates for the fiscal calculation)
+    terms_basis: "Ohio Laws disclaimer page (codes.ohio.gov/legal/disclaimer, read 2026-12-10 through the guard, validation/fiscal/oh_rates_terms_evidence.json): users 'agree to hold the General Assembly of Ohio and its agencies harmless'; no clause restricts reading, automated access or reuse; only statutory tax rates (facts of law) are used, each cited to its section; robots.txt checked by the guard"
+pages:
+  - {url: "https://codes.ohio.gov/ohio-revised-code/section-5739.02", file: "section-5739.02.html"}
+  - {url: "https://codes.ohio.gov/ohio-revised-code/section-5747.02", file: "section-5747.02.html"}
+  - {url: "https://codes.ohio.gov/ohio-revised-code/section-5747.025", file: "section-5747.025.html"}
+  - {url: "https://codes.ohio.gov/ohio-revised-code/section-319.54", file: "section-319.54.html"}
+  - {url: "https://codes.ohio.gov/ohio-revised-code/section-322.02", file: "section-322.02.html"}
+rates_entry:
+  name: Ohio
+  rates:
+    personal_income_tax:
+      value: null
+      label: estimated
+      why_estimated: The rates and the income amount are statutory for tax years 2026 on; the household the rate is worked out for (the county median household income, married couples filing jointly and other households singly, no dependents) is an assumption, applied to construction wages. Ohio has no standard deduction, so none is taken. The personal exemption is the statute's amount for incomes over $40,000 up to $80,000 ($2,100 a person); the yearly inflation adjustments to the exemption and to the $26,050 amount, the joint filing credit and the exemption credit are set by the Department of Taxation, whose site could not be read, so they are left out and the rate leans slightly high. The law taxes nothing when income after exemptions is $26,050 or less; the schedule here taxes that first $26,050 at 1.27448 percent in every case, which matches the law for any household above that amount.
+      source: fiscal_oh_tax_rates (Ohio Revised Code 5747.02, Tax rates; 5747.025, Personal exemptions)
+      page: section-5747.02.html
+      must_contain:
+        - "1.27448% for taxable years beginning in 2026 and thereafter"
+        - "If the balance thus obtained is equal to or less than twenty-six thousand fifty dollars, no tax shall be imposed on that balance."
+        - "(c) For taxable years beginning in 2026 and thereafter, $332.00 plus 2.75% of the amount in excess of $26,050."
+      also:
+        section-5747.025.html:
+          - "Two thousand one hundred dollars if the taxpayer's modified adjusted gross income for the taxable year as shown on an individual or joint annual return is greater than forty thousand dollars but less than or equal to eighty thousand dollars"
+      citation: R.C. 5747.02(A)(3)(c) (rates and income amount for taxable years beginning in 2026 and after); R.C. 5747.025(A)(2) (personal exemption)
+      brackets:
+        single: [[26050, 0.0127448], [null, 0.0275]]
+        joint: [[26050, 0.0127448], [null, 0.0275]]
+      standard_deduction: {single: 0, joint: 0}
+      exemption: {single: 2100, joint: 4200}
+      income_basis: ACS 2020-2024 5-year B19013 (median household income) and B11001 (married-couple share of households), county
+    sales_use_tax_state:
+      value: 0.0575
+      label: measured
+      source: fiscal_oh_tax_rates (Ohio Revised Code 5739.02, Levy of sales tax)
+      page: section-5739.02.html
+      must_contain: "The rate of the tax shall be five and three-fourths per cent."
+      citation: R.C. 5739.02(A)(1)
+      note: Applied to building materials as for the other states; Ohio rules on how contractors are taxed on materials were not read. County and transit authority sales taxes are not added.
+  levies_none:
+    realty_transfer_tax_state:
+      why: Ohio levies no state tax on real estate transfers; the conveyance fee of 10 cents per $100 of value is collected by the county auditor for the county general fund, and any real property transfer tax is levied by the county.
+      source: fiscal_oh_tax_rates (Ohio Revised Code 319.54, County auditor fees; 322.02, Real property transfer tax)
+      page: section-319.54.html
+      must_contain:
+        - "ten cents for each one hundred dollars or fraction of one hundred dollars, whichever is greater, of the value of the real property transferred"
+        - "The auditor shall deposit the receipts of the fees on conveyances in the county treasury daily to the credit of the general fund of the county"
+      also:
+        section-322.02.html: ["any county may levy and collect a tax to be known as the real property transfer tax"]
+      citation: R.C. 319.54(G)(3) (conveyance fee, county general fund); R.C. 322.02(A) (county real property transfer tax)
+  not_read:
+    realty_transfer_tax_local: Ohio's transfer charges are county revenue (a 10 cents per $100 conveyance fee everywhere and a county transfer tax of up to 30 cents per $100 that each county sets), and county rates are not read in this pass, so transfer charges on resales are not counted.
+    local_sales_tax: County and transit authority sales tax rates are not read in this pass, so local sales tax on materials is not counted.
+    local_income_tax: Ohio city, village and school district income taxes are not read in this pass, so local income tax on construction wages is not counted.

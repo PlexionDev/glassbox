@@ -67,7 +67,10 @@ SOURCE_PREFIXES = ("docs/generated/runs/", "bills/definitions/", "validation/exp
                    "validation/fiscal/",  # D-354: fiscal amounts by level of government (pipeline/fiscal.py), for W9 and the Policy Scenario Comparison
                    "validation/combos/checks.json",  # D-367 combined bills, featured in the Policy Scenario Comparison (D-369)
                    "validation/combos/results.json",  # D-432: the committed combined-bills results the app bundle cites
-                   "validation/accuracy/e196/")  # D-426: the Spokane result (E-196, scored once) in the Overview's validation record
+                   "validation/accuracy/e196/",  # D-426: the Spokane result (E-196, scored once) in the Overview's validation record
+                   "validation/fee_levels.json",  # D-4xx (docs lane): Pennsylvania documented fee range beside fee results (Paul, 2026-12-10)
+                   "validation/final_accuracy.json",  # D-4xx (docs lane): the locked ADU set's pooled result beside ADU figures
+                   "validation/regeneration_record.json")  # D-4xx (docs lane): the freeze tag the published runs are tied to
 # Deliverables outside docs/generated/ (Paul, 2026-10-19: remaining documents; numbers anchored for R14). CHECKED_DOCS are checked like a brief (every
 # digit anchored). ANCHORED_DOCS carry many cited records, dates and section numbers, so only their anchors are checked:
 # each anchor must match its source, and digits outside anchors are not read.
@@ -90,6 +93,8 @@ PDF_SOURCES = "docs/generated/pdf_sources.json"
 LITERALS: dict[str, object] = {
     "interval": {"80%", "50%"},  # D-362: the 50% range level beside the 80% one in the range-reliability disclosure
     "quantile": {"P05", "P10", "P50", "P90", "P95"},
+    # Paul's ruling of 2026-12-10: a Pennsylvania bill that died is said so in exactly these words
+    "status": {"died at the end of the 2025 to 2026 session; analyzed as a proposal"},
     # Benchmark definitions fixed by the challenge (docs/CHALLENGE_SPEC.md), and the Treasury maturity.
     "def": {"600 sq ft", "2 to 6", "3 stories", "$50,000", "50%", "10-year",
             "15 minutes"},  # D-239/D-279: the frequent-bus standard (PRC 21155(b) service interval)
@@ -172,6 +177,7 @@ QUOTE_FIELDS = {
     "bill", "title", "prime_sponsor", "session", "as_of", "last_action", "section", "reading",
     "label", "variant", "what_if", "limits", "method", "measure", "not_additive", "why_decisive", "assumption",
     "origins",  # D-228: the origin-safe start years, quoted as identifiers
+    "tag",  # D-4xx (docs lane): the freeze tag of validation/regeneration_record.json, quoted as an identifier
     "district",  # D-205: legislative district identifiers ("001"), quoted as identifiers, not numbers
     "lens_band",  # D-237 (V6): the Five Lenses threshold register's band text (docs/LENSES-THRESHOLDS.md), quoted verbatim
     "fragile_on",  # D-244: the register line (check label) and the value it moves to, quoted
@@ -187,6 +193,8 @@ QUOTE_FIELDS = {
     "cautions", "not_available", "why", "citation", "range", "built_by",
     # D-392: the freeze-5 Pencils index's registered experiment id ("E-193"), quoted as an identifier
     "registration",
+    # Paul's ruling of 2026-12-10: a bill's outcome ("died at the end of the 2025 to 2026 session; analyzed as a proposal"), quoted
+    "outcome",
 }
 # D-357: the fiscal bundle's formulas (/formulas/<name>, plain-words method text) and parameter ids (/parameters/<i>/id,
 # some carry a county code) are quoted verbatim; the field is the formula's name, so these are matched by pointer.
@@ -1828,7 +1836,10 @@ def accuracy_problems(root: Path) -> tuple[list[str], int]:
 # --------------------------------------------------------------------------- display figures (R14 extension, D-360)
 DISPLAY_FIGURES = "app/public/bundles/display_figures.json"
 DISPLAY_FIGURE_SOURCES = ("validation/revision1/sensitivity.json", "validation/experiments/e074/rerun/run_42.json",  # D-431: E-074 rerun
-                          "validation/experiments/e074/rerun/run_33.json", "validation/accuracy/e188_result.json")
+                          "validation/experiments/e074/rerun/run_33.json", "validation/accuracy/e188_result.json",
+                          # D-480: the measured hit rate of the ranges by level (humming criterion 1; E-189 this year)
+                          "validation/humming.json", "validation/accuracy/e189_result.json",
+                          "docs/generated/runs/pa.json")  # D-480: the fee benchmark's implied response, as published
 
 
 def display_figures_problems(root: Path) -> tuple[list[str], int]:
@@ -1865,6 +1876,8 @@ def display_figures_problems(root: Path) -> tuple[list[str], int]:
             probs.append(f"{DISPLAY_FIGURES}: {fid}: pointer {fig['ptr']} not found")
             continue
         err = check_rule(fig.get("rule", ""), fig.get("text", ""), v, pointer=fig["ptr"], dp=int(fig.get("dp", 0)))
+        if not err and "value" in fig and fig["value"] != v:
+            err = f"value {fig['value']!r} is not the source's {v!r}"
         if err:
             probs.append(f"{DISPLAY_FIGURES}: {fid}: {err}")
         n += 1

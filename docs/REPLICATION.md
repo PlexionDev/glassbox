@@ -19,7 +19,7 @@ Five-year county permit totals, forecast from 8 origins (2010 to 2014, 2016, 201
 
 macOS or Linux (tested: macOS 26.2, Apple silicon; Windows only through WSL, untested). `git`, [uv](https://docs.astral.sh/uv/) ≥ 0.11 (it installs the pinned Python 3.14), Node 24 with npm (`.nvmrc`). About 1.2 GB of free disk space (repository, dependencies and the 0.47 GB download). Peak memory under 0.5 GB. Internet access to `www2.census.gov`. Repository access: it is private until publication, so ask the project lead for read access. Clone the full history (`git clone`, not `--depth 1`): some tests read recorded commits, and a shallow clone lacks them.
 
-The model's own published figures (the Pennsylvania and New Hampshire runs) have a separate, fully offline route: `make setup && make data && make app && make repro-check`, described with its measured result and the tolerance for each benchmark (current law identical; each reform's statewide median within 0.5% to 3.5%, stated per benchmark and state) in the [README](../README.md), What reproduces from the repository.
+The model's own published figures (the Pennsylvania and New Hampshire runs) have a separate, fully offline route: `make setup && make data && make app && make repro-check`, described with its measured result and the tolerance for each benchmark (Pennsylvania's current law identical; New Hampshire's current law 4.9% lower offline, because its law ledger laws need inputs the extracts do not hold; each figure's statewide median within 0.5% to 5.5%, stated per benchmark and state) in the [README](../README.md), What reproduces from the repository.
 
 ## Setup and tests from a clean clone (eligibility gates 1 and 2)
 

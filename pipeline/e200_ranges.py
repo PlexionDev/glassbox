@@ -10,11 +10,9 @@ What:   calibrate  C1. Side-specific split-conformal scales of the published 80%
                    rows takes its level-and-window pooled scale. Writes validation/e200/range_scales.json (read by
                    cli/run.ts when assumptions/baseline.yaml range_model_e200 is 1) and validation/e200/calibration.json
                    (80% coverage before and after on the same rows, by level, window, regime and origin: IN-SAMPLE).
-        imputed    C3. Each county's imputed share of its anchor-year permits (the last three data years) from the Census
-                   county annual files (estimates with imputation against reported only, the layout of
-                   pipeline/g0_bps_reporting.py), flagged above 5%, and each state's point level (5 x mean of the last
-                   three years) on estimates and on reported-only units. Writes validation/e200/imputed_permits.json.
-                   Report only: no model value changes.
+        imputed    C3 moved (D-462) to pipeline/g0_bps_reporting.py (`python -m pipeline.g0_bps_reporting imputed`),
+                   the permit reporting check whose parse and seal guard it always used; same output,
+                   validation/e200/imputed_permits.json.
         spread     C4. Each county's within-county spread of rents and values: the housing-unit-weighted standard
                    deviation across its tracts of log tract median gross rent (B25064) and of log tract median home
                    value (B25077), weights B25001, from the ACS 2020-2024 table files on disk; s_c their mean; r_c =
@@ -27,7 +25,6 @@ Inputs: the E-188 confirmation rows and pools (--rows-dir; default the scoring c
         acsdt5y2024-b25064.dat, -b25077.dat, -b25001.dat. Nothing sealed is read: the rows were made with sealed
         county-years dropped, and Washington, North Carolina, Michigan and Montana are left out of every figure here.
 Usage:  uv run --frozen python -m pipeline.e200_ranges calibrate [--rows-dir DIR]
-        uv run --frozen python -m pipeline.e200_ranges imputed
         uv run --frozen python -m pipeline.e200_ranges spread
 """
 
@@ -56,7 +53,6 @@ REGIMES = ("above", "normal")
 SIDE_Q = 0.9  # each side holds nine outcomes in ten: the 80% range
 FLOOR_ROWS = 60  # D-327's regime floor
 SCALE_MIN, SCALE_MAX = 1.0, 3.0  # never narrower; the G-D cap
-IMPUTED_FLAG = 0.05  # E-155's low-imputation threshold
 SPREAD_MIN_TRACTS = 3
 SPREAD_BOUNDS = (0.5, 2.0)
 HUMMING_ROWS = ROOT / "validation/baseline_humming_rows.json"
@@ -331,56 +327,6 @@ def calibrate(rows_dir: Path) -> int:
     return 0
 
 
-# ---- C3: imputed permits ---------------------------------------------------------------------------------------------
-def county_year(year: int) -> dict[str, tuple[float, float]]:
-    """{geoid: (estimated units, reported-only units)} through pipeline/g0_bps_reporting.parse, which drops Connecticut,
-    the four left-out states and sealed county-years before any value is read."""
-    from pipeline.g0_bps_reporting import parse
-    return {r["geoid"]: (float(r["units_estimated"]), float(r["units_reported"])) for r in parse(RAW / "census_bps_county" / f"co{year}a.txt")}
-
-
-def imputed(last: int) -> int:
-    years = [last - 2, last - 1, last]
-    tabs = {y: county_year(y) for y in years}
-    by_state: dict = defaultdict(lambda: {"est": 0.0, "rep": 0.0, "counties": 0, "flagged": 0})
-    counties = {}
-    for g in sorted(set().union(*[t.keys() for t in tabs.values()])):
-        st = g[:2]
-        if st in LEFT_OUT:
-            continue
-        e = sum(tabs[y].get(g, (0, 0))[0] for y in years)
-        r = sum(tabs[y].get(g, (0, 0))[1] for y in years)
-        share = (1 - r / e) if e > 0 else 0.0
-        flag = share > IMPUTED_FLAG
-        counties[g] = {"est_units_3y": round(e), "reported_units_3y": round(r), "imputed_share": round(share, 4), "flag": flag}
-        b = by_state[st]
-        b["est"] += e
-        b["rep"] += r
-        b["counties"] += 1
-        b["flagged"] += int(flag)
-    states = {}
-    for st, b in sorted(by_state.items()):
-        lev_e, lev_r = 5 * b["est"] / 3, 5 * b["rep"] / 3
-        states[st] = {"counties": b["counties"], "counties_flagged": b["flagged"],
-                      "imputed_share_of_anchor_units": round(1 - b["rep"] / b["est"], 4) if b["est"] > 0 else None,
-                      "point_level_estimates": round(lev_e), "point_level_reported_only": round(lev_r),
-                      "change_if_imputed_left_out": round(lev_r / lev_e - 1, 4) if lev_e > 0 else None}
-    out = {"experiment": "E-200", "decision": "D-441", "change": "C3_imputed_permits", "role": "report only: no model value changes",
-           "anchor_years": years, "flag_rule": f"imputed share of the county's anchor-year units above {IMPUTED_FLAG:.0%} (E-155 threshold)",
-           "imputed_share": "1 - reported only / estimates with imputation, units of all sizes, summed over the anchor years",
-           "test": "each state's freeze-5 point level (5 x mean of the last three years) on estimates against the same on reported-only units; the change is the most the anchor could move if every imputed unit were left out",
-           "why_no_widening": "E-155 (D-206; validation/g0/e155_bps_stable_subset.json, imputation-only split): counties with little imputation had no lower back-test error in any size band, so no rule-based widening follows from imputation",
-           "left_out": "Washington, North Carolina, Michigan, Montana; sealed county-years; Connecticut planning regions have no county reported column (absent from the county files' current codes)",
-           "sources": {str(y): {"file": f"data/raw/census_bps_county/co{y}a.txt", "sha256": sha256(RAW / "census_bps_county" / f"co{y}a.txt")} for y in years},
-           "national": {"counties": len(counties), "counties_flagged": sum(c["flag"] for c in counties.values()),
-                        "imputed_share_of_anchor_units": round(1 - sum(c["reported_units_3y"] for c in counties.values()) / max(1, sum(c["est_units_3y"] for c in counties.values())), 4)},
-           "states": states, "counties": counties}
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    (OUT_DIR / "imputed_permits.json").write_text(json.dumps(out, indent=1) + "\n")
-    print(json.dumps({"national": out["national"], **{k: states[k] for k in ("42", "33", "20", "40", "18") if k in states}}, indent=1))
-    return 0
-
-
 # ---- C4: within-county spread of rents and values --------------------------------------------------------------------
 def acs_tracts(table: str) -> dict[str, float]:
     p = RAW / "census_acs5_county" / f"acsdt5y2024-{table}.dat"
@@ -441,14 +387,10 @@ def main(argv: list[str] | None = None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("calibrate")
     c.add_argument("--rows-dir", type=Path, default=DEFAULT_ROWS)
-    i = sub.add_parser("imputed")
-    i.add_argument("--last-data-year", type=int, default=2025)
     sub.add_parser("spread")
     a = ap.parse_args(argv)
     if a.cmd == "calibrate":
         return calibrate(a.rows_dir)
-    if a.cmd == "imputed":
-        return imputed(a.last_data_year)
     return spread()
 
 

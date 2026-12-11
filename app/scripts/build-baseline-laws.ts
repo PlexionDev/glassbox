@@ -16,6 +16,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { deadBills } from "./build-bundles.ts";
 
 type J = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "../..");
@@ -77,7 +78,7 @@ function main(): void {
     const out = buildBaselineLaws(abbr, s.fips, { doc: JSON.parse(text), path, sha256: sha(text) }, JSON.parse(ledgerText), ledgerText, register);
     const dest = join(ROOT, "app/public/bundles", folder, "baseline_laws.json");
     mkdirSync(dirname(dest), { recursive: true });
-    writeFileSync(dest, JSON.stringify(out, null, 1) + "\n");
+    writeFileSync(dest, deadBills(JSON.stringify(out, null, 1)) + "\n");
     console.log(`${abbr}: ${out.laws.length} ledger laws, ${out.laws.filter((l: J) => l.part).length} inside the path`);
   }
 }

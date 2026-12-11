@@ -1,0 +1,49 @@
+{
+ "what": "RATES_IL reads (pipeline/terms_hunt.py); bodies in outputs/fiscal_terms/raw/<sha256>.bin",
+ "reads": {
+  "fiscal_il_tax_rates": [
+   {
+    "url": "https://tax.illinois.gov/aboutidor/legalnotices.html",
+    "accessed_utc": "2026-12-10T23:38:09Z",
+    "verdict": "refused by guard",
+    "reason": "https://tax.illinois.gov/aboutidor/legalnotices.html: refused by the AI-agent rule (H24, D-272): robots disallow CCBot for 1 of 1 needed paths (e.g. /aboutidor/legalnotices.html); robots disallow Bytespider for 1 of 1 needed paths (e.g. /aboutidor/legalnotices.html); robots disallow Amazonbot for 1 "
+   },
+   {
+    "url": "https://ilga.gov/Disclaimers",
+    "accessed_utc": "2026-12-10T23:38:21Z",
+    "verdict": "error",
+    "reason": "RobotsUnavailable: https://ilga.gov/robots.txt: robots unavailable (URLError); try again later"
+   },
+   {
+    "url": "https://ilga.gov/legislation/ilcs/documents/003500050K201.htm",
+    "accessed_utc": "2026-12-10T23:38:22Z",
+    "verdict": "error",
+    "reason": "RobotsUnavailable: https://ilga.gov/robots.txt: robots unavailable (URLError); try again later"
+   },
+   {
+    "url": "https://www.ilga.gov/Disclaimers",
+    "accessed_utc": "2026-12-10T23:38:25Z",
+    "verdict": "error",
+    "reason": "RobotsUnavailable: https://www.ilga.gov/robots.txt: robots unavailable (URLError); try again later"
+   },
+   {
+    "url": "https://ilga.gov/Disclaimers",
+    "accessed_utc": "2026-12-10T23:38:26Z",
+    "verdict": "error",
+    "reason": "RobotsUnavailable: https://ilga.gov/robots.txt: robots unavailable (URLError); try again later"
+   },
+   {
+    "url": "https://ilga.gov/Disclaimers",
+    "accessed_utc": "2026-12-10T23:38:34Z",
+    "verdict": "error",
+    "reason": "RobotsUnavailable: https://ilga.gov/robots.txt: robots unavailable (URLError); try again later"
+   },
+   {
+    "url": "https://www.ilga.gov/legislation/ilcs/ilcs.asp",
+    "accessed_utc": "2026-12-11T00:07:35Z",
+    "verdict": "error",
+    "reason": "RobotsUnavailable: https://www.ilga.gov/robots.txt: robots unavailable (URLError); try again later"
+   }
+  ]
+ }
+}

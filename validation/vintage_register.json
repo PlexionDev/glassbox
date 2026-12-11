@@ -20,11 +20,11 @@
   "verdicts": "labels only: no registered verdict, score or output changes"
  },
  "summary": {
-  "inputs_registered": 622,
+  "inputs_registered": 659,
   "inputs_used_by_tests": 398,
   "used_dated": 398,
   "used_undated": 0,
-  "registered_dated": 622,
+  "registered_dated": 659,
   "registered_undated": 0,
   "origins_and_cases": 60,
   "relabelled": 60,
@@ -13708,10 +13708,10 @@
    "file": "assumptions/scenarios.yaml",
    "evidence_grade": "derived",
    "url": null,
-   "set_in_repository": "2026-10-17",
+   "set_in_repository": "2026-12-10",
    "archive": "assumptions/scenarios.yaml (git history)",
    "cited_year_without_url": 2026,
-   "release_date": "2026-10-17",
+   "release_date": "2026-12-10",
    "release_basis": "value set in this repository (last_reviewed); its citation names 2026 but gives no URL"
   },
   "param:parking_response_ramp_years": {
@@ -13958,10 +13958,10 @@
    "file": "assumptions/baseline.yaml",
    "evidence_grade": null,
    "url": null,
-   "set_in_repository": "2026-11-26",
+   "set_in_repository": "2026-12-10",
    "archive": "assumptions/baseline.yaml (git history)",
    "cited_year_without_url": 2011,
-   "release_date": "2026-11-26",
+   "release_date": "2026-12-10",
    "release_basis": "value set in this repository (last_reviewed); its citation names 2011 but gives no URL"
   },
   "param:rate_passthrough": {
@@ -16057,6 +16057,30 @@
    "release_latest": "2026-11-08",
    "release_basis": "earliest possible release: the day after the data period in the version string ends (the exact release date is not recorded in the repository)"
   },
+  "source:fiscal_al_tax_rates": {
+   "id": "source:fiscal_al_tax_rates",
+   "kind": "time_series",
+   "class": "truncated_current",
+   "url": "https://www.revenue.alabama.gov/",
+   "version": "Pages as read 2026-12-10",
+   "access_date": "2026-12-10",
+   "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
+   "release_earliest": "2026-12-10",
+   "release_latest": "2026-12-10",
+   "release_basis": "earliest possible release: the day after the data period in the version string ends (the exact release date is not recorded in the repository)"
+  },
+  "source:fiscal_ar_tax_rates": {
+   "id": "source:fiscal_ar_tax_rates",
+   "kind": "time_series",
+   "class": "truncated_current",
+   "url": "https://www.dfa.arkansas.gov/",
+   "version": "Pages as read 2026-12-10",
+   "access_date": "2026-12-10",
+   "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
+   "release_earliest": "2026-12-10",
+   "release_latest": "2026-12-10",
+   "release_basis": "earliest possible release: the day after the data period in the version string ends (the exact release date is not recorded in the repository)"
+  },
   "source:fiscal_bps_valuation": {
    "id": "source:fiscal_bps_valuation",
    "kind": "time_series",
@@ -16067,6 +16091,18 @@
    "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
    "release_earliest": "2025-01-01",
    "release_latest": "2026-11-08",
+   "release_basis": "earliest possible release: the day after the data period in the version string ends (the exact release date is not recorded in the repository)"
+  },
+  "source:fiscal_ca_tax_rates": {
+   "id": "source:fiscal_ca_tax_rates",
+   "kind": "time_series",
+   "class": "truncated_current",
+   "url": "https://cdtfa.ca.gov/taxes-and-fees/sut-rates-description.htm",
+   "version": "Pages as read 2026-12-10",
+   "access_date": "2026-12-10",
+   "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
+   "release_earliest": "2026-12-10",
+   "release_latest": "2026-12-10",
    "release_basis": "earliest possible release: the day after the data period in the version string ends (the exact release date is not recorded in the repository)"
   },
   "source:fiscal_cbp_jobs": {
@@ -16081,6 +16117,18 @@
    "release_latest": "2026-11-08",
    "release_basis": "earliest possible release: the day after the data period in the version string ends (the exact release date is not recorded in the repository)"
   },
+  "source:fiscal_co_tax_rates": {
+   "id": "source:fiscal_co_tax_rates",
+   "kind": "time_series",
+   "class": "truncated_current",
+   "url": "https://content.leg.colorado.gov/agencies/legislative-council-staff/individual-income-tax%C2%A0",
+   "version": "Pages as read 2026-12-10",
+   "access_date": "2026-12-10",
+   "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
+   "release_earliest": "2026-12-10",
+   "release_latest": "2026-12-10",
+   "release_basis": "earliest possible release: the day after the data period in the version string ends (the exact release date is not recorded in the repository)"
+  },
   "source:fiscal_cog_finance_2022": {
    "id": "source:fiscal_cog_finance_2022",
    "kind": "time_series",
@@ -16091,6 +16139,90 @@
    "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
    "release_earliest": "2023-01-01",
    "release_latest": "2026-11-08",
+   "release_basis": "earliest possible release: the day after the data period in the version string ends (the exact release date is not recorded in the repository)"
+  },
+  "source:fiscal_ct_tax_rates": {
+   "id": "source:fiscal_ct_tax_rates",
+   "kind": "time_series",
+   "class": "truncated_current",
+   "url": "https://portal.ct.gov/drs",
+   "version": "Pages as read 2026-12-10",
+   "access_date": "2026-12-10",
+   "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
+   "release_earliest": "2026-12-10",
+   "release_latest": "2026-12-10",
+   "release_basis": "earliest possible release: the day after the data period in the version string ends (the exact release date is not recorded in the repository)"
+  },
+  "source:fiscal_dc_tax_rates": {
+   "id": "source:fiscal_dc_tax_rates",
+   "kind": "time_series",
+   "class": "truncated_current",
+   "url": "https://otr.cfo.dc.gov/",
+   "version": "Pages as read 2026-12-10",
+   "access_date": "2026-12-10",
+   "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
+   "release_earliest": "2026-12-10",
+   "release_latest": "2026-12-10",
+   "release_basis": "earliest possible release: the day after the data period in the version string ends (the exact release date is not recorded in the repository)"
+  },
+  "source:fiscal_de_tax_rates": {
+   "id": "source:fiscal_de_tax_rates",
+   "kind": "time_series",
+   "class": "truncated_current",
+   "url": "https://delcode.delaware.gov/",
+   "version": "Pages as read 2026-12-10 (Delaware Code as of October 1, 2026)",
+   "access_date": "2026-12-10",
+   "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
+   "release_earliest": "2026-12-10",
+   "release_latest": "2026-12-10",
+   "release_basis": "earliest possible release: the day after the data period in the version string ends (the exact release date is not recorded in the repository)"
+  },
+  "source:fiscal_fl_tax_rates": {
+   "id": "source:fiscal_fl_tax_rates",
+   "kind": "time_series",
+   "class": "truncated_current",
+   "url": "https://www.flsenate.gov/Laws/Statutes",
+   "version": "Pages as read 2026-12-10",
+   "access_date": "2026-12-10",
+   "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
+   "release_earliest": "2026-12-10",
+   "release_latest": "2026-12-10",
+   "release_basis": "earliest possible release: the day after the data period in the version string ends (the exact release date is not recorded in the repository)"
+  },
+  "source:fiscal_ga_tax_rates": {
+   "id": "source:fiscal_ga_tax_rates",
+   "kind": "time_series",
+   "class": "truncated_current",
+   "url": "https://dor.georgia.gov/tax-rates",
+   "version": "Pages as read 2026-12-10",
+   "access_date": "2026-12-10",
+   "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
+   "release_earliest": "2026-12-10",
+   "release_latest": "2026-12-10",
+   "release_basis": "earliest possible release: the day after the data period in the version string ends (the exact release date is not recorded in the repository)"
+  },
+  "source:fiscal_ia_tax_rates": {
+   "id": "source:fiscal_ia_tax_rates",
+   "kind": "time_series",
+   "class": "truncated_current",
+   "url": "https://revenue.iowa.gov/iowa-sales-and-use-tax-guide",
+   "version": "Pages as read 2026-12-10",
+   "access_date": "2026-12-10",
+   "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
+   "release_earliest": "2026-12-10",
+   "release_latest": "2026-12-10",
+   "release_basis": "earliest possible release: the day after the data period in the version string ends (the exact release date is not recorded in the repository)"
+  },
+  "source:fiscal_id_tax_rates": {
+   "id": "source:fiscal_id_tax_rates",
+   "kind": "time_series",
+   "class": "truncated_current",
+   "url": "https://tax.idaho.gov/",
+   "version": "Pages as read 2026-12-10",
+   "access_date": "2026-12-10",
+   "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
+   "release_earliest": "2026-12-10",
+   "release_latest": "2026-12-10",
    "release_basis": "earliest possible release: the day after the data period in the version string ends (the exact release date is not recorded in the repository)"
   },
   "source:fiscal_ks_tax_rates": {
@@ -16105,6 +16237,150 @@
    "release_latest": "2026-11-11",
    "release_basis": "earliest possible release: the day after the data period in the version string ends (the exact release date is not recorded in the repository)"
   },
+  "source:fiscal_ky_tax_rates": {
+   "id": "source:fiscal_ky_tax_rates",
+   "kind": "time_series",
+   "class": "truncated_current",
+   "url": "https://revenue.ky.gov/Business/Sales-Use-Tax/Pages/default.aspx",
+   "version": "Pages as read 2026-12-10",
+   "access_date": "2026-12-10",
+   "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
+   "release_earliest": "2026-12-10",
+   "release_latest": "2026-12-10",
+   "release_basis": "earliest possible release: the day after the data period in the version string ends (the exact release date is not recorded in the repository)"
+  },
+  "source:fiscal_la_tax_rates": {
+   "id": "source:fiscal_la_tax_rates",
+   "kind": "time_series",
+   "class": "truncated_current",
+   "url": "https://legis.la.gov/Legis/Law.aspx?d=101946",
+   "version": "Pages as read 2026-12-10",
+   "access_date": "2026-12-10",
+   "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
+   "release_earliest": "2026-12-10",
+   "release_latest": "2026-12-10",
+   "release_basis": "earliest possible release: the day after the data period in the version string ends (the exact release date is not recorded in the repository)"
+  },
+  "source:fiscal_ma_tax_rates": {
+   "id": "source:fiscal_ma_tax_rates",
+   "kind": "time_series",
+   "class": "truncated_current",
+   "url": "https://malegislature.gov/Laws/GeneralLaws",
+   "version": "Pages as read 2026-12-10",
+   "access_date": "2026-12-10",
+   "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
+   "release_earliest": "2026-12-10",
+   "release_latest": "2026-12-10",
+   "release_basis": "earliest possible release: the day after the data period in the version string ends (the exact release date is not recorded in the repository)"
+  },
+  "source:fiscal_md_tax_rates": {
+   "id": "source:fiscal_md_tax_rates",
+   "kind": "time_series",
+   "class": "truncated_current",
+   "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtg&section=10-105&enactments=false",
+   "version": "Pages as read 2026-12-10",
+   "access_date": "2026-12-10",
+   "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
+   "release_earliest": "2026-12-10",
+   "release_latest": "2026-12-10",
+   "release_basis": "earliest possible release: the day after the data period in the version string ends (the exact release date is not recorded in the repository)"
+  },
+  "source:fiscal_me_tax_rates": {
+   "id": "source:fiscal_me_tax_rates",
+   "kind": "time_series",
+   "class": "truncated_current",
+   "url": "https://legislature.maine.gov/statutes/36/title36sec1811.html",
+   "version": "Pages as read 2026-12-10",
+   "access_date": "2026-12-10",
+   "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
+   "release_earliest": "2026-12-10",
+   "release_latest": "2026-12-10",
+   "release_basis": "earliest possible release: the day after the data period in the version string ends (the exact release date is not recorded in the repository)"
+  },
+  "source:fiscal_mi_tax_rates": {
+   "id": "source:fiscal_mi_tax_rates",
+   "kind": "time_series",
+   "class": "truncated_current",
+   "url": "https://legislature.mi.gov/Laws/MCL?objectName=mcl-206-51",
+   "version": "Pages as read 2026-12-10",
+   "access_date": "2026-12-10",
+   "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
+   "release_earliest": "2026-12-10",
+   "release_latest": "2026-12-10",
+   "release_basis": "earliest possible release: the day after the data period in the version string ends (the exact release date is not recorded in the repository)"
+  },
+  "source:fiscal_mn_tax_rates": {
+   "id": "source:fiscal_mn_tax_rates",
+   "kind": "time_series",
+   "class": "truncated_current",
+   "url": "https://www.revenue.state.mn.us/",
+   "version": "Pages as read 2026-12-10",
+   "access_date": "2026-12-10",
+   "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
+   "release_earliest": "2026-12-10",
+   "release_latest": "2026-12-10",
+   "release_basis": "earliest possible release: the day after the data period in the version string ends (the exact release date is not recorded in the repository)"
+  },
+  "source:fiscal_mo_tax_rates": {
+   "id": "source:fiscal_mo_tax_rates",
+   "kind": "time_series",
+   "class": "truncated_current",
+   "url": "https://dor.mo.gov/",
+   "version": "Pages as read 2026-12-10",
+   "access_date": "2026-12-10",
+   "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
+   "release_earliest": "2026-12-10",
+   "release_latest": "2026-12-10",
+   "release_basis": "earliest possible release: the day after the data period in the version string ends (the exact release date is not recorded in the repository)"
+  },
+  "source:fiscal_ms_tax_rates": {
+   "id": "source:fiscal_ms_tax_rates",
+   "kind": "time_series",
+   "class": "truncated_current",
+   "url": "https://billstatus.ls.state.ms.us/documents/2025/html/HB/0001-0099/HB0001SG.htm",
+   "version": "Pages as read 2026-12-10",
+   "access_date": "2026-12-10",
+   "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
+   "release_earliest": "2026-12-10",
+   "release_latest": "2026-12-10",
+   "release_basis": "earliest possible release: the day after the data period in the version string ends (the exact release date is not recorded in the repository)"
+  },
+  "source:fiscal_nc_tax_rates": {
+   "id": "source:fiscal_nc_tax_rates",
+   "kind": "time_series",
+   "class": "truncated_current",
+   "url": "https://www.ncleg.gov/Laws/GeneralStatuteSections/Chapter105",
+   "version": "Pages as read 2026-12-10",
+   "access_date": "2026-12-10",
+   "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
+   "release_earliest": "2026-12-10",
+   "release_latest": "2026-12-10",
+   "release_basis": "earliest possible release: the day after the data period in the version string ends (the exact release date is not recorded in the repository)"
+  },
+  "source:fiscal_nd_tax_rates": {
+   "id": "source:fiscal_nd_tax_rates",
+   "kind": "time_series",
+   "class": "truncated_current",
+   "url": "https://www.tax.nd.gov/",
+   "version": "Pages as read 2026-12-10",
+   "access_date": "2026-12-10",
+   "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
+   "release_earliest": "2026-12-10",
+   "release_latest": "2026-12-10",
+   "release_basis": "earliest possible release: the day after the data period in the version string ends (the exact release date is not recorded in the repository)"
+  },
+  "source:fiscal_ne_tax_rates": {
+   "id": "source:fiscal_ne_tax_rates",
+   "kind": "time_series",
+   "class": "truncated_current",
+   "url": "https://nebraskalegislature.gov/laws/browse-statutes.php",
+   "version": "Pages as read 2026-12-10",
+   "access_date": "2026-12-10",
+   "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
+   "release_earliest": "2026-12-10",
+   "release_latest": "2026-12-10",
+   "release_basis": "earliest possible release: the day after the data period in the version string ends (the exact release date is not recorded in the repository)"
+  },
   "source:fiscal_nh_tax_rates": {
    "id": "source:fiscal_nh_tax_rates",
    "kind": "time_series",
@@ -16117,6 +16393,54 @@
    "release_latest": "2026-11-15",
    "release_basis": "earliest possible release: the day after the data period in the version string ends (the exact release date is not recorded in the repository)"
   },
+  "source:fiscal_nj_tax_rates": {
+   "id": "source:fiscal_nj_tax_rates",
+   "kind": "time_series",
+   "class": "truncated_current",
+   "url": "https://www.nj.gov/treasury/taxation/",
+   "version": "Pages as read 2026-12-10",
+   "access_date": "2026-12-10",
+   "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
+   "release_earliest": "2026-12-10",
+   "release_latest": "2026-12-10",
+   "release_basis": "earliest possible release: the day after the data period in the version string ends (the exact release date is not recorded in the repository)"
+  },
+  "source:fiscal_nm_tax_rates": {
+   "id": "source:fiscal_nm_tax_rates",
+   "kind": "time_series",
+   "class": "truncated_current",
+   "url": "https://www.tax.newmexico.gov/",
+   "version": "Pages as read 2026-12-10",
+   "access_date": "2026-12-10",
+   "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
+   "release_earliest": "2026-12-10",
+   "release_latest": "2026-12-10",
+   "release_basis": "earliest possible release: the day after the data period in the version string ends (the exact release date is not recorded in the repository)"
+  },
+  "source:fiscal_nv_tax_rates": {
+   "id": "source:fiscal_nv_tax_rates",
+   "kind": "time_series",
+   "class": "truncated_current",
+   "url": "https://tax.nv.gov/",
+   "version": "Pages as read 2026-12-10",
+   "access_date": "2026-12-10",
+   "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
+   "release_earliest": "2026-12-10",
+   "release_latest": "2026-12-10",
+   "release_basis": "earliest possible release: the day after the data period in the version string ends (the exact release date is not recorded in the repository)"
+  },
+  "source:fiscal_oh_tax_rates": {
+   "id": "source:fiscal_oh_tax_rates",
+   "kind": "time_series",
+   "class": "truncated_current",
+   "url": "https://codes.ohio.gov/ohio-revised-code",
+   "version": "Pages as read 2026-12-10",
+   "access_date": "2026-12-10",
+   "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
+   "release_earliest": "2026-12-10",
+   "release_latest": "2026-12-10",
+   "release_basis": "earliest possible release: the day after the data period in the version string ends (the exact release date is not recorded in the repository)"
+  },
   "source:fiscal_ok_tax_rates": {
    "id": "source:fiscal_ok_tax_rates",
    "kind": "time_series",
@@ -16127,6 +16451,18 @@
    "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
    "release_earliest": "2026-11-15",
    "release_latest": "2026-11-15",
+   "release_basis": "earliest possible release: the day after the data period in the version string ends (the exact release date is not recorded in the repository)"
+  },
+  "source:fiscal_or_tax_rates": {
+   "id": "source:fiscal_or_tax_rates",
+   "kind": "time_series",
+   "class": "truncated_current",
+   "url": "https://www.oregon.gov/dor/",
+   "version": "Pages as read 2026-12-10",
+   "access_date": "2026-12-10",
+   "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
+   "release_earliest": "2026-12-10",
+   "release_latest": "2026-12-10",
    "release_basis": "earliest possible release: the day after the data period in the version string ends (the exact release date is not recorded in the repository)"
   },
   "source:fiscal_pa_clr": {
@@ -16165,6 +16501,18 @@
    "release_latest": "2026-11-08",
    "release_basis": "earliest possible release: the day after the data period in the version string ends (the exact release date is not recorded in the repository)"
   },
+  "source:fiscal_ri_tax_rates": {
+   "id": "source:fiscal_ri_tax_rates",
+   "kind": "time_series",
+   "class": "truncated_current",
+   "url": "https://tax.ri.gov/",
+   "version": "Pages as read 2026-12-10",
+   "access_date": "2026-12-10",
+   "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
+   "release_earliest": "2026-12-10",
+   "release_latest": "2026-12-10",
+   "release_basis": "earliest possible release: the day after the data period in the version string ends (the exact release date is not recorded in the repository)"
+  },
   "source:fiscal_school_finance_2023": {
    "id": "source:fiscal_school_finance_2023",
    "kind": "time_series",
@@ -16175,6 +16523,102 @@
    "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
    "release_earliest": "2023-07-01",
    "release_latest": "2026-11-08",
+   "release_basis": "earliest possible release: the day after the data period in the version string ends (the exact release date is not recorded in the repository)"
+  },
+  "source:fiscal_sd_tax_rates": {
+   "id": "source:fiscal_sd_tax_rates",
+   "kind": "time_series",
+   "class": "truncated_current",
+   "url": "https://dor.sd.gov/",
+   "version": "Pages as read 2026-12-10",
+   "access_date": "2026-12-10",
+   "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
+   "release_earliest": "2026-12-10",
+   "release_latest": "2026-12-10",
+   "release_basis": "earliest possible release: the day after the data period in the version string ends (the exact release date is not recorded in the repository)"
+  },
+  "source:fiscal_tx_tax_rates": {
+   "id": "source:fiscal_tx_tax_rates",
+   "kind": "time_series",
+   "class": "truncated_current",
+   "url": "https://comptroller.texas.gov/taxes/sales/",
+   "version": "Pages as read 2026-12-10",
+   "access_date": "2026-12-10",
+   "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
+   "release_earliest": "2026-12-10",
+   "release_latest": "2026-12-10",
+   "release_basis": "earliest possible release: the day after the data period in the version string ends (the exact release date is not recorded in the repository)"
+  },
+  "source:fiscal_ut_tax_rates": {
+   "id": "source:fiscal_ut_tax_rates",
+   "kind": "time_series",
+   "class": "truncated_current",
+   "url": "https://le.utah.gov/xcode/Title59/59.html",
+   "version": "Pages as read 2026-12-10",
+   "access_date": "2026-12-10",
+   "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
+   "release_earliest": "2026-12-10",
+   "release_latest": "2026-12-10",
+   "release_basis": "earliest possible release: the day after the data period in the version string ends (the exact release date is not recorded in the repository)"
+  },
+  "source:fiscal_vt_tax_rates": {
+   "id": "source:fiscal_vt_tax_rates",
+   "kind": "time_series",
+   "class": "truncated_current",
+   "url": "https://legislature.vermont.gov/statutes/title/32",
+   "version": "Pages as read 2026-12-10",
+   "access_date": "2026-12-10",
+   "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
+   "release_earliest": "2026-12-10",
+   "release_latest": "2026-12-10",
+   "release_basis": "earliest possible release: the day after the data period in the version string ends (the exact release date is not recorded in the repository)"
+  },
+  "source:fiscal_wa_tax_rates": {
+   "id": "source:fiscal_wa_tax_rates",
+   "kind": "time_series",
+   "class": "truncated_current",
+   "url": "https://dor.wa.gov/taxes-rates/retail-sales-tax",
+   "version": "Pages as read 2026-12-10",
+   "access_date": "2026-12-10",
+   "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
+   "release_earliest": "2026-12-10",
+   "release_latest": "2026-12-10",
+   "release_basis": "earliest possible release: the day after the data period in the version string ends (the exact release date is not recorded in the repository)"
+  },
+  "source:fiscal_wi_tax_rates": {
+   "id": "source:fiscal_wi_tax_rates",
+   "kind": "time_series",
+   "class": "truncated_current",
+   "url": "https://docs.legis.wisconsin.gov/statutes/statutes",
+   "version": "Pages as read 2026-12-10",
+   "access_date": "2026-12-10",
+   "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
+   "release_earliest": "2026-12-10",
+   "release_latest": "2026-12-10",
+   "release_basis": "earliest possible release: the day after the data period in the version string ends (the exact release date is not recorded in the repository)"
+  },
+  "source:fiscal_wv_tax_rates": {
+   "id": "source:fiscal_wv_tax_rates",
+   "kind": "time_series",
+   "class": "truncated_current",
+   "url": "https://tax.wv.gov/",
+   "version": "Pages as read 2026-12-10",
+   "access_date": "2026-12-10",
+   "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
+   "release_earliest": "2026-12-10",
+   "release_latest": "2026-12-10",
+   "release_basis": "earliest possible release: the day after the data period in the version string ends (the exact release date is not recorded in the repository)"
+  },
+  "source:fiscal_wy_tax_rates": {
+   "id": "source:fiscal_wy_tax_rates",
+   "kind": "time_series",
+   "class": "truncated_current",
+   "url": "https://wyoleg.gov/statutes/compress/title39.pdf",
+   "version": "Pages as read 2026-12-10",
+   "access_date": "2026-12-10",
+   "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
+   "release_earliest": "2026-12-10",
+   "release_latest": "2026-12-10",
    "release_basis": "earliest possible release: the day after the data period in the version string ends (the exact release date is not recorded in the repository)"
   },
   "source:gtfs_frequent_stops": {

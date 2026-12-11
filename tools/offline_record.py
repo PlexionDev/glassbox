@@ -49,8 +49,12 @@ OFFLINE_STATES = {"42": "Pennsylvania", "33": "New Hampshire"}  # the states the
 # quantiles that differ by one or two homes. In New Hampshire the transit tables (one frequent bus stop row in the
 # extract) also move the transit median by 2 homes (60 to 58). county_shapes, wildfire_county and the other differing
 # tables change nothing.
+# Measured again on 2026-12-11 at model version 6 (f8f9e6babeabb1b4): Pennsylvania as before (current law identical in every
+# run). New Hampshire's current law now includes two laws from its law ledger (cli/run.ts LAWS_ON), which a fixture run
+# leaves out by design, so its offline current law is the trend alone: the live tables with --baseline-laws none give the
+# offline current law at every quantile (199 of 199) and the parking median (201); the rest is the extract effects above.
 REASON = (
-    "Current law is identical offline because every table row it reads is identical in the committed extracts, and its "
+    "In Pennsylvania current law is identical offline because every table row it reads is identical in the committed extracts, and its "
     "district figures are split by population either way. The reform figures read two things the extracts lack. First, "
     "rows from outside the state: the hazard cost of building in each county is measured against reference places "
     "(California's counties for accessory dwelling units, Multnomah County, Oregon for missing middle, Montgomery County, "
@@ -65,8 +69,20 @@ REASON = (
     "more than statewide ones, and the two runs of SB 1346, which excludes Philadelphia and Pittsburgh block by block, "
     "cannot run offline. New Hampshire's transit median also moves by 2 homes (60 to 58) because the extract holds one "
     "frequent bus stop. With the four tables swapped in and the block assignment removed, the live tables give the "
-    "offline Pennsylvania run to within one or two homes on 18 of 6,859 quantiles."
+    "offline Pennsylvania run to within one or two homes on 18 of 6,859 quantiles (measured at the earlier model code; "
+    "at model version 6 the same reasons account for the Pennsylvania differences). New Hampshire differs in current law "
+    "too, for the reason in its runs' current_law_note."
 )
+# A state whose current-law path reads inputs the extracts do not hold: why its offline current law differs (measured).
+CURRENT_LAW_NOTES = {
+    "33": "New Hampshire's current law includes two state laws from its law ledger (bills/ledger/nh.json: single-stair "
+          "buildings and housing on commercial land), each applied through a lever whose inputs the committed extracts do "
+          "not hold. A run on the extracts is therefore the trend alone (cli/run.ts states this for fixture data), so its "
+          "current-law figures are lower than the published ones, and so are the parking and fee benchmarks, which act on "
+          "current-law homes. Measured: the live tables with the same command plus --baseline-laws none give the offline "
+          "current-law figures at every quantile (199 of 199) and the same parking median (201 homes); the remaining "
+          "differences are the extract effects in reason.",
+}
 LIVE_NOTE = (
     "The live command (make data-live, then the same model command) downloads every table again from its publisher. It "
     "refreshes the data rather than reproducing the published figures: three sources now refuse scripted access (FEMA's "
@@ -226,7 +242,8 @@ def record() -> int:
             "label": r["label"], "published_run_id": r["run_id"], "published_command": r["command"], "offline_command": r["offline_command"],
             "offline_run_id": doc.get("run_id"), "offline_data_mode": (doc.get("reproduce") or {}).get("data_mode"),
             "result": "identical" if identical else "current law identical, reforms close" if base and base[0]["relative"] == 0 else "close",
-            "current_law_identical": bool(base) and all(pub[p] == new.get(p) for p in pub if Q.current_law(p)),
+            "current_law_identical": (law_same := bool(base) and all(pub[p] == new.get(p) for p in pub if Q.current_law(p))),
+            **({} if law_same else {"current_law_note": CURRENT_LAW_NOTES.get(_state(r["offline_command"]), "not measured")}),
             "offline_figures_sha256": Q.figures_sha256(doc), "offline_model_code_sha256": (doc.get("reproduce") or {}).get("model_code_sha256"),
             "largest_statewide_reform_p50_difference": round(worst, 4),
             "statewide": st, "levels": levels,
@@ -234,7 +251,10 @@ def record() -> int:
     tolerances = benchmark_tolerances(runs)
     labels = {x["label"] for x in runs} | {x["label"] for x in need_live}
     other = sorted({json.loads(f.read_text())["run"]["label"] for f in Q.OUT.glob("*.json")} - labels)
-    worst_all = max((x["largest_statewide_reform_p50_difference"] for x in runs), default=0.0)
+    def _worst(fips: str) -> float:
+        return max((x["largest_statewide_reform_p50_difference"] for x in runs if _state(x["offline_command"]) == fips), default=0.0)
+    same_law = [st for fips, st in OFFLINE_STATES.items() if all(x["current_law_identical"] for x in runs if _state(x["offline_command"]) == fips)]
+    differ = [st for st in OFFLINE_STATES.values() if st not in same_law]
     doc = {
         "about": "The offline reproduce route, measured (tools/offline_record.py): every published run of a state the committed extracts cover, "
                  "remade with its offline command from a clean data folder built by `make data` (no network), compared figure by figure with "
@@ -243,7 +263,10 @@ def record() -> int:
         "how": "make setup && make data, then the offline command; compare with: uv run --frozen python -m tools.repro_quantiles check <run file> --label <label> --offline "
                "(make repro-check does this for make app's two runs)",
         "measured_with_model_code": sorted({x["offline_model_code_sha256"] for x in runs}),
-        "summary": f"Current-law figures identical in every run; the largest statewide reform difference is {worst_all:.2%} (median, five-year total).",
+        "summary": (f"Current-law figures identical in every {' and '.join(same_law)} run"
+                    + (f"; {' and '.join(differ)} current law differs for the reason in current_law_note" if differ else "")
+                    + "; the largest statewide reform difference (median, five-year total) is "
+                    + ", ".join(f"{_worst(f):.2%} in {st}" for f, st in OFFLINE_STATES.items()) + "."),
         "reason": REASON,
         "live_refresh": LIVE_NOTE,
         "other_states": "The committed extracts cover Pennsylvania and New Hampshire only (each extract file is kept under 1 MB), so the other "

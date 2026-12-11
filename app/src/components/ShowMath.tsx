@@ -25,7 +25,8 @@ function Steps({ steps }: { steps: MathStep[] }) {
       {steps.map((s) => (
         <li key={s.label}>
           <strong>{s.label}:</strong> {namedCodes(s.value)}
-          {s.source && <span className="math-step-source">Source: {namedCodes(s.source)}</span>}
+          {/* D-4xx (docs lane, judging panel): the record path behind a closed toggle, not on the card */}
+          {s.source && <details className="math-step-source"><summary>Where this comes from</summary>{namedCodes(s.source)}</details>}
         </li>
       ))}
     </ol>
@@ -62,9 +63,9 @@ export function ShowMath({ answers, focus, onClose }: { answers: AnswersFile; fo
           )}
           <h3>Equation{focus.extra ? " (headline)" : ""}</h3>
           <p className="math-equation">{namedCodes(c.math.equation)}</p>
-          <h3>Odds and confidence (worked out on this page from the run's quantiles)</h3>
+          <h3>Odds (worked out on this page from the run's quantiles), and what the data and track-record lines rest on</h3>
           <Steps steps={derivedSteps(answers, c, focus.economy ?? "typical")} />
-          <p className="text-note">The cutoffs are published under "About these labels" on this page (app/display_rules.json, {recordLabel(answers.display_rules.decision)}).</p>
+          <p className="text-note">The odds cutoffs and the wording of the range, data and track-record lines are published under "About these labels" on this page (app/display_rules.json, {recordLabel(answers.display_rules.decision)}).</p>
           {c.math.notes.length > 0 && (
             <details>
               <summary>Method notes from the run</summary>

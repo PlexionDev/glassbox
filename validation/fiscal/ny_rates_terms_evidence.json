@@ -1,0 +1,58 @@
+{
+ "what": "RATES_NY reads (pipeline/terms_hunt.py); bodies in outputs/fiscal_terms/raw/<sha256>.bin",
+ "reads": {
+  "fiscal_ny_tax_rates": [
+   {
+    "url": "https://www.tax.ny.gov/help/tech/disclaimer.htm",
+    "accessed_utc": "2026-12-10T23:30:54Z",
+    "verdict": "read",
+    "bytes": 23265,
+    "sha256": "9483a98b0a02c12559dcf2834f551f53b2bf5fde4f5de719b51b8ce650f9cdb8"
+   },
+   {
+    "url": "https://www.tax.ny.gov/help/tech/copyright.htm",
+    "accessed_utc": "2026-12-10T23:31:00Z",
+    "verdict": "read",
+    "bytes": 22329,
+    "sha256": "ec36f7f544c85de1063730137001eb676a1d318c2c5552f26bf333c350d1203e"
+   },
+   {
+    "url": "https://www.tax.ny.gov/help/tech/privacy-policy.htm",
+    "accessed_utc": "2026-12-10T23:31:06Z",
+    "verdict": "read",
+    "bytes": 33629,
+    "sha256": "ed837bdf0084e292bf290b89fe3f8c3497567598af8e64f09cacc16dd8418c2a"
+   },
+   {
+    "url": "https://www.nysenate.gov/policies-and-waivers",
+    "accessed_utc": "2026-12-10T23:31:28Z",
+    "verdict": "error",
+    "reason": "HTTPError: HTTP Error 403: Forbidden"
+   },
+   {
+    "url": "https://www.nysenate.gov/legislation/laws/TAX/601",
+    "accessed_utc": "2026-12-10T23:31:29Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://legislation.nysenate.gov/pdf/laws/TAX601",
+    "accessed_utc": "2026-12-10T23:31:31Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://legislation.nysenate.gov/static/docs/html/index.html",
+    "accessed_utc": "2026-12-10T23:31:40Z",
+    "verdict": "read",
+    "bytes": 8072,
+    "sha256": "2084437ab959157abcb15b1600dea577e02a74eb021857589a9d3eedf759f12b"
+   },
+   {
+    "url": "https://legislation.nysenate.gov/",
+    "accessed_utc": "2026-12-10T23:31:45Z",
+    "verdict": "read",
+    "bytes": 367,
+    "sha256": "4aad5e9b1561ce5fe9019b297b0d667ff07d17ccd8f8e7f94046db677183dd87"
+   }
+  ]
+ }
+}

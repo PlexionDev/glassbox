@@ -1,0 +1,52 @@
+{
+ "what": "RATES_NE reads (pipeline/terms_hunt.py); bodies in outputs/fiscal_terms/raw/<sha256>.bin",
+ "reads": {
+  "fiscal_ne_tax_rates": [
+   {
+    "url": "https://revenue.nebraska.gov/",
+    "accessed_utc": "2026-12-10T23:41:30Z",
+    "verdict": "read",
+    "bytes": 126736,
+    "sha256": "0fc53e63dc626005647b625fc195e143d7b096fd492dcb596ac170d0ebf36537"
+   },
+   {
+    "url": "https://revenue.nebraska.gov/node/998",
+    "accessed_utc": "2026-12-10T23:41:38Z",
+    "verdict": "read",
+    "bytes": 56923,
+    "sha256": "75b8f1e29ddd078d513ed9501c0e512e3bff5262d9e8ad2b3cc7c98f399429e4"
+   },
+   {
+    "url": "https://nebraska.gov/policies",
+    "accessed_utc": "2026-12-10T23:41:43Z",
+    "verdict": "refused by guard",
+    "reason": "https://www.nebraska.gov/policies: host www.nebraska.gov has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)"
+   },
+   {
+    "url": "https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/drafts/2026_tax_calculation_schedule.pdf",
+    "accessed_utc": "2026-12-10T23:41:44Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://www.nebraska.gov/policies",
+    "accessed_utc": "2026-12-10T23:41:50Z",
+    "verdict": "read",
+    "bytes": 59699,
+    "sha256": "834a0ea72d32031e4ac06f5b05ffb9baf08f7813f26ad7ca5e3ee32f170aa291"
+   },
+   {
+    "url": "https://nebraskalegislature.gov/contact/disclaimer.php",
+    "accessed_utc": "2026-12-10T23:42:11Z",
+    "verdict": "read",
+    "bytes": 39217,
+    "sha256": "3459fe8759472b4b4f1719d17115f16998c21a2d5c1e43f3b8f114f0fbec0eed"
+   },
+   {
+    "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=77-2715.03",
+    "accessed_utc": "2026-12-10T23:42:17Z",
+    "guard_basis": "access_extra.yaml:bills/watch.py (D-442 bill watch: the Nebraska Legislature's bill lists and status pages) (Disclaimer page (nebraskalegislature.gov/contact/disclaimer.php, read through the guard 2026-11-29, visible-text SHA-256 0fab31297fc24e7e...; bills/watch/terms_reviews.json): no sentence on a",
+    "verdict": "guard allows (check only; no data read)"
+   }
+  ]
+ }
+}

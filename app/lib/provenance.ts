@@ -170,8 +170,8 @@ export const METHODS: Record<MethodTopic, { section: string; text: string }> = {
     text: "Bills combined are run together with every lot counted once. The interaction is the combined result less the sum of the bills alone, worked out future by future, with its own range. Medians do not add.",
   },
   funnel: {
-    section: "4.10 From homes allowed to homes likely built: the funnel (Pennsylvania)",
-    text: "Each area shows four stages: the homes the bill allows, the homes that fit on the land after six site checks, where small buildings were permitted in the last five years (observed, not a model estimate), and the homes likely built, shared from the bill run's added homes. Each site check is labelled measured, modelled, proxy or judgment.",
+    section: "4.10 From homes allowed to homes likely permitted: the funnel (Pennsylvania)",
+    text: "Each area shows four stages: the homes the bill allows, the homes that fit on the land after six site checks, where small buildings were permitted in the last five years (observed, not a model estimate), and the homes likely permitted, shared from the bill run's added homes. Each site check is labelled measured, modelled, proxy or judgment.",
   },
   lenses: {
     section: "4.11 The Five Lenses for every area",
@@ -226,7 +226,7 @@ const FILE_NAMES: [RegExp, (m: RegExpExecArray) => string][] = [
   [/^bundles\/pa\/workspace\.json$/, () => "Pennsylvania figures by area and year"],
   [/^bundles\/(\w\w)\/answers\.json$/, (m) => `${stateName(m[1]!)} answer figures`],
   [/^bundles\/pa\/history\.json$/, () => "Pennsylvania permit history"],
-  [/^bundles\/pa\/funnel_geo\//, () => "Pennsylvania funnel: homes allowed to homes likely built"],
+  [/^bundles\/pa\/funnel_geo\//, () => "Pennsylvania funnel: homes allowed to homes likely permitted"],
   [/^bundles\/(\w\w)\/pencils\//, (m) => `${stateName(m[1]!)} small buildings permitted, last five years`],
   [/^bundles\/pa\/places\//, () => "Pennsylvania figures for download"],
   [/^bundles\/(\w\w)\/fiscal/, (m) => `${stateName(m[1]!)} public budgets`],

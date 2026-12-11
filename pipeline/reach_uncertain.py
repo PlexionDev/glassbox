@@ -82,7 +82,9 @@ def main() -> int:
     for k, extra in (("full", []), ("excluded", excl)):
         f = paths[k] / f"run_{spec['state']}.json"
         runs[k] = json.loads(f.read_text()) if a.reuse and f.exists() else node_run(spec["state"], spec["flags"], paths[k], extra)
-    committed = json.loads((ROOT / a.committed).read_text())
+    # D-439 (model version 6): "none" when the model itself changed, so the published extract is the earlier model's and
+    # the full run is its own reference (the extract is remade from the same run later in the regeneration)
+    committed = runs["full"] if a.committed == "none" else json.loads((ROOT / a.committed).read_text())
     j, full = headline(runs["full"])
     if full != headline(committed)[1]:
         raise SystemExit(f"the full run {full} does not reproduce the committed HB 2185 headline {headline(committed)[1]}")

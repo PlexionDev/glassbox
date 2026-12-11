@@ -1,0 +1,17 @@
+# Illinois: no rate is read. Checked through the guard 2026-12-10 (validation/fiscal/il_rates_terms_evidence.json): the
+# Department of Revenue site (tax.illinois.gov) refuses by robots under the AI-agent rule, starting with its legal
+# notices page; the General Assembly's statute site (ilga.gov, www.ilga.gov) could not be reached for its robots file
+# on three tries, which the guard treats as unreadable. Each is final for this pass.
+fips: "17"
+usps: il
+status: refused
+status_reason: The revenue department site refuses automated access by its robots file, and the General Assembly statute site's robots file could not be read.
+evidence: validation/fiscal/il_rates_terms_evidence.json
+rates_entry:
+  name: Illinois
+  rates: {}
+  not_read:
+    _all: Illinois' tax rates are not read, because the Department of Revenue site refuses automated access and the General Assembly's statute site could not be reached to check its robots rules.
+    sales_use_tax_state: Illinois' sales and use tax rate is not read, because the Department of Revenue site refuses automated access and the General Assembly's statute site could not be reached, so sales tax on materials is not counted.
+    personal_income_tax: Illinois' income tax rate is not read, because the Department of Revenue site refuses automated access and the General Assembly's statute site could not be reached, so income tax on construction wages is not counted.
+    realty_transfer_tax_state: Illinois' real estate transfer tax is not read, because the Department of Revenue site refuses automated access and the General Assembly's statute site could not be reached, so transfer tax on resales is not counted.

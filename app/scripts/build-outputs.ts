@@ -42,7 +42,7 @@ export function bundles(geo: Geo): Bundles {
     ws: J("app/public/bundles/pa/workspace.json"), hist: J("app/public/bundles/pa/history.json"), ans: J("app/public/bundles/pa/answers.json"),
     acc: J("app/public/bundles/accuracy.json"), lv: readLeversSync(join(ROOT, "app/public/bundles/pa/levers.json")) as never, bills: J("app/public/bundles/pa/bills.json"),
     stplace: J("app/public/bundles/pa/places/state/42.json"), lit: J("knowledge/econ-style/sources.json"), traps: J("knowledge/traps/catalog.json"),
-    fiscal: J("app/public/bundles/pa/fiscal.json"), pair: J("app/public/bundles/pa/districts/draws.json"),
+    fiscal: J("app/public/bundles/pa/fiscal.json"), pair: J("app/public/bundles/pa/districts/draws.json"), figs: J("app/public/bundles/display_figures.json"),
   };
   return { ...base, place: J(placePath(geo)), ...f5For(geo), ...(geo.kind === "house" || geo.kind === "senate" ? { fiscalDistricts: fiscalDistricts() } : {}) };
 }

@@ -3,692 +3,692 @@
  "state": "VT",
  "as_of": "2026-11-26",
  "source": "Open States people repository (CC0 1.0), github.com/openstates/people",
- "fields": "name, chamber, district; our district id where a district bundle exists; the member's page on an official site",
+ "fields": "name, chamber, district; our district id (TIGER code; null for a seat with no single district); the member's page on an official site",
  "members": [
   {
    "name": "Amy Sheldon",
    "chamber": "house",
    "district": "Addison-1",
-   "district_id": null,
+   "district_id": "A-1",
    "official_page": "https://legislature.vermont.gov/people/single/2022/24022"
   },
   {
    "name": "Robin Scheu",
    "chamber": "house",
    "district": "Addison-1",
-   "district_id": null,
+   "district_id": "A-1",
    "official_page": "https://legislature.vermont.gov/people/single/2020/27154"
   },
   {
    "name": "Peter Conlon",
    "chamber": "house",
    "district": "Addison-2",
-   "district_id": null,
+   "district_id": "A-2",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Addison-2.pdf"
   },
   {
    "name": "Matt Birong",
    "chamber": "house",
    "district": "Addison-3",
-   "district_id": null,
+   "district_id": "A-3",
    "official_page": "https://legislature.vermont.gov/people/single/2020/30938"
   },
   {
    "name": "Rob North",
    "chamber": "house",
    "district": "Addison-3",
-   "district_id": null,
+   "district_id": "A-3",
    "official_page": "https://legislature.vermont.gov/people/single/2026/40396"
   },
   {
    "name": "Herb Olson",
    "chamber": "house",
    "district": "Addison-4",
-   "district_id": null,
+   "district_id": "A-4",
    "official_page": "https://legislature.vermont.gov/people/single/2026/40397"
   },
   {
    "name": "Karen Lueders",
    "chamber": "house",
    "district": "Addison-4",
-   "district_id": null,
+   "district_id": "A-4",
    "official_page": "https://legislature.vermont.gov/people/single/2026/41827"
   },
   {
    "name": "Jubilee McGill",
    "chamber": "house",
    "district": "Addison-5",
-   "district_id": null,
+   "district_id": "A-5",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Addison-5.pdf"
   },
   {
    "name": "Jim Casey",
    "chamber": "house",
    "district": "Addison-Rutland",
-   "district_id": null,
+   "district_id": "A-R",
    "official_page": "https://legislature.vermont.gov/people/single/2026/40398"
   },
   {
    "name": "Jonathan Cooper",
    "chamber": "house",
    "district": "Bennington-1",
-   "district_id": null,
+   "district_id": "B-1",
    "official_page": "https://legislature.vermont.gov/people/single/2026/40399"
   },
   {
    "name": "Timothy Corcoran",
    "chamber": "house",
    "district": "Bennington-2",
-   "district_id": null,
+   "district_id": "B-2",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Bennington-2.pdf"
   },
   {
    "name": "Will Greer",
    "chamber": "house",
    "district": "Bennington-2",
-   "district_id": null,
+   "district_id": "B-2",
    "official_page": "https://legislature.vermont.gov/people/single/2026/40400"
   },
   {
    "name": "David Durfee",
    "chamber": "house",
    "district": "Bennington-3",
-   "district_id": null,
+   "district_id": "B-3",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Bennington-3.pdf"
   },
   {
    "name": "Kathleen James",
    "chamber": "house",
    "district": "Bennington-4",
-   "district_id": null,
+   "district_id": "B-4",
    "official_page": "https://legislature.vermont.gov/people/single/2020/30945"
   },
   {
    "name": "Rob Hunter",
    "chamber": "house",
    "district": "Bennington-4",
-   "district_id": null,
+   "district_id": "B-4",
    "official_page": "https://legislature.vermont.gov/people/single/2026/40401"
   },
   {
    "name": "Mary Morrissey",
    "chamber": "house",
    "district": "Bennington-5",
-   "district_id": null,
+   "district_id": "B-5",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Bennington-5.pdf"
   },
   {
    "name": "Michael Nigro",
    "chamber": "house",
    "district": "Bennington-5",
-   "district_id": null,
+   "district_id": "B-5",
    "official_page": "https://legislature.vermont.gov/people/single/2022/34714"
   },
   {
    "name": "Sandy Pinsonault",
    "chamber": "house",
    "district": "Bennington-Rutland",
-   "district_id": null,
+   "district_id": "B-R",
    "official_page": "https://legislature.vermont.gov/people/single/2026/40402"
   },
   {
    "name": "Debbie Powers",
    "chamber": "house",
    "district": "Caledonia-1",
-   "district_id": null,
+   "district_id": "CA1",
    "official_page": "https://legislature.vermont.gov/people/single/2026/40403"
   },
   {
    "name": "Mike Southworth",
    "chamber": "house",
    "district": "Caledonia-2",
-   "district_id": null,
+   "district_id": "CA2",
    "official_page": "https://legislature.vermont.gov/people/single/2026/40404"
   },
   {
    "name": "Beth Quimby",
    "chamber": "house",
    "district": "Caledonia-3",
-   "district_id": null,
+   "district_id": "CA3",
    "official_page": "https://legislature.vermont.gov/people/single/2024/39966"
   },
   {
    "name": "Marty Feltus",
    "chamber": "house",
    "district": "Caledonia-3",
-   "district_id": null,
+   "district_id": "CA3",
    "official_page": "https://legislature.vermont.gov/people/single/2022/20375"
   },
   {
    "name": "Debbie Dolgin",
    "chamber": "house",
    "district": "Caledonia-Essex",
-   "district_id": null,
+   "district_id": "CAE",
    "official_page": "https://legislature.vermont.gov/people/single/2026/40405"
   },
   {
    "name": "Scott Campbell",
    "chamber": "house",
    "district": "Caledonia-Essex",
-   "district_id": null,
+   "district_id": "CAE",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Caledonia-Essex.pdf"
   },
   {
    "name": "Greg Burtt",
    "chamber": "house",
    "district": "Caledonia-Washington",
-   "district_id": null,
+   "district_id": "CAW",
    "official_page": "https://legislature.vermont.gov/people/single/2026/40406"
   },
   {
    "name": "Jana Brown",
    "chamber": "house",
    "district": "Chittenden-1",
-   "district_id": null,
+   "district_id": "C-1",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Chittenden-1.pdf"
   },
   {
    "name": "Kate Nugent",
    "chamber": "house",
    "district": "Chittenden-10",
-   "district_id": null,
+   "district_id": "C10",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Chittenden-10.pdf"
   },
   {
    "name": "Brian Minier",
    "chamber": "house",
    "district": "Chittenden-11",
-   "district_id": null,
+   "district_id": "C11",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Chittenden-11.pdf"
   },
   {
    "name": "Martin LaLonde",
    "chamber": "house",
    "district": "Chittenden-12",
-   "district_id": null,
+   "district_id": "C12",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Chittenden-12.pdf"
   },
   {
    "name": "Bram Kleppner",
    "chamber": "house",
    "district": "Chittenden-13",
-   "district_id": null,
+   "district_id": "C13",
    "official_page": "https://legislature.vermont.gov/people/single/2026/40409"
   },
   {
    "name": "Tiff Bluemle",
    "chamber": "house",
    "district": "Chittenden-13",
-   "district_id": null,
+   "district_id": "C13",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Chittenden-13.pdf"
   },
   {
    "name": "Barbara Rachelson",
    "chamber": "house",
    "district": "Chittenden-14",
-   "district_id": null,
+   "district_id": "C14",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Chittenden-14.pdf"
   },
   {
    "name": "Mary-Katherine Stone",
    "chamber": "house",
    "district": "Chittenden-14",
-   "district_id": null,
+   "district_id": "C14",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Chittenden-14.pdf"
   },
   {
    "name": "Brian Cina",
    "chamber": "house",
    "district": "Chittenden-15",
-   "district_id": null,
+   "district_id": "C15",
    "official_page": "https://legislature.vermont.gov/people/single/2020/27162"
   },
   {
    "name": "Troy Headrick",
    "chamber": "house",
    "district": "Chittenden-15",
-   "district_id": null,
+   "district_id": "C15",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Chittenden-15.pdf"
   },
   {
    "name": "Jill Krowinski",
    "chamber": "house",
    "district": "Chittenden-16",
-   "district_id": null,
+   "district_id": "C16",
    "official_page": "https://legislature.vermont.gov/people/single/2020/19342"
   },
   {
    "name": "Kate Logan",
    "chamber": "house",
    "district": "Chittenden-16",
-   "district_id": null,
+   "district_id": "C16",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Chittenden-16.pdf"
   },
   {
    "name": "Abbey Duke",
    "chamber": "house",
    "district": "Chittenden-17",
-   "district_id": null,
+   "district_id": "C17",
    "official_page": "https://legislature.vermont.gov/people/single/2024/40324"
   },
   {
    "name": "Carol Ode",
    "chamber": "house",
    "district": "Chittenden-18",
-   "district_id": null,
+   "district_id": "C18",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Chittenden-18.pdf"
   },
   {
    "name": "Kevin Scully",
    "chamber": "house",
    "district": "Chittenden-18",
-   "district_id": null,
+   "district_id": "C18",
    "official_page": "https://legislature.vermont.gov/people/single/2026/43533"
   },
   {
    "name": "Sarita Austin",
    "chamber": "house",
    "district": "Chittenden-19",
-   "district_id": null,
+   "district_id": "C19",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Chittenden-19.pdf"
   },
   {
    "name": "Wendy Critchlow",
    "chamber": "house",
    "district": "Chittenden-19",
-   "district_id": null,
+   "district_id": "C19",
    "official_page": "https://legislature.vermont.gov/people/single/2026/40410"
   },
   {
    "name": "Angela Arsenault",
    "chamber": "house",
    "district": "Chittenden-2",
-   "district_id": null,
+   "district_id": "C-2",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Chittenden-19.pdf"
   },
   {
    "name": "Erin Brady",
    "chamber": "house",
    "district": "Chittenden-2",
-   "district_id": null,
+   "district_id": "C-2",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Chittenden-2.pdf"
   },
   {
    "name": "Doug Bishop",
    "chamber": "house",
    "district": "Chittenden-20",
-   "district_id": null,
+   "district_id": "C20",
    "official_page": "https://legislature.vermont.gov/people/single/2026/40411"
   },
   {
    "name": "Gayle Pezzo",
    "chamber": "house",
    "district": "Chittenden-20",
-   "district_id": null,
+   "district_id": "C20",
    "official_page": "https://legislature.vermont.gov/people/single/2026/40412"
   },
   {
    "name": "Chloe Tomlinson",
    "chamber": "house",
    "district": "Chittenden-21",
-   "district_id": null,
+   "district_id": "C21",
    "official_page": "https://legislature.vermont.gov/people/single/2026/40413"
   },
   {
    "name": "Daisy Berbeco",
    "chamber": "house",
    "district": "Chittenden-21",
-   "district_id": null,
+   "district_id": "C21",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Chittenden-21.pdf"
   },
   {
    "name": "Karen Dolan",
    "chamber": "house",
    "district": "Chittenden-22",
-   "district_id": null,
+   "district_id": "C22",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Chittenden-22.pdf"
   },
   {
    "name": "Lori Houghton",
    "chamber": "house",
    "district": "Chittenden-22",
-   "district_id": null,
+   "district_id": "C22",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Chittenden-22.pdf"
   },
   {
    "name": "Leonora Dodge",
    "chamber": "house",
    "district": "Chittenden-23",
-   "district_id": null,
+   "district_id": "C23",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Chittenden-23.pdf"
   },
   {
    "name": "Rey Garofano",
    "chamber": "house",
    "district": "Chittenden-23",
-   "district_id": null,
+   "district_id": "C23",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Chittenden-23.pdf"
   },
   {
    "name": "Alyssa Black",
    "chamber": "house",
    "district": "Chittenden-24",
-   "district_id": null,
+   "district_id": "C24",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Chittenden-24.pdf"
   },
   {
    "name": "Brenda Steady",
    "chamber": "house",
    "district": "Chittenden-25",
-   "district_id": null,
+   "district_id": "C25",
    "official_page": "https://legislature.vermont.gov/people/single/2026/40414"
   },
   {
    "name": "Edye Graning",
    "chamber": "house",
    "district": "Chittenden-3",
-   "district_id": null,
+   "district_id": "C-3",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Chittenden-3.pdf"
   },
   {
    "name": "Trevor Squirrell",
    "chamber": "house",
    "district": "Chittenden-3",
-   "district_id": null,
+   "district_id": "C-3",
    "official_page": "https://legislature.vermont.gov/people/single/2020/27159"
   },
   {
    "name": "Phil Pouech",
    "chamber": "house",
    "district": "Chittenden-4",
-   "district_id": null,
+   "district_id": "C-4",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Chittenden-4.pdf"
   },
   {
    "name": "Chea Evans",
    "chamber": "house",
    "district": "Chittenden-5",
-   "district_id": null,
+   "district_id": "C-5",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Chittenden-5.pdf"
   },
   {
    "name": "Kate Lalley",
    "chamber": "house",
    "district": "Chittenden-6",
-   "district_id": null,
+   "district_id": "C-6",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Chittenden-6.pdf"
   },
   {
    "name": "Shawn Sweeney",
    "chamber": "house",
    "district": "Chittenden-7",
-   "district_id": null,
+   "district_id": "C-7",
    "official_page": "https://legislature.vermont.gov/people/single/2026/40407"
   },
   {
    "name": "Bridget Burkhardt",
    "chamber": "house",
    "district": "Chittenden-8",
-   "district_id": null,
+   "district_id": "C-8",
    "official_page": "https://legislature.vermont.gov/people/single/2026/40408"
   },
   {
    "name": "Emilie Krasnow",
    "chamber": "house",
    "district": "Chittenden-9",
-   "district_id": null,
+   "district_id": "C-9",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Chittenden-9.pdf"
   },
   {
    "name": "Kumulia Long",
    "chamber": "house",
    "district": "Chittenden-Franklin",
-   "district_id": null,
+   "district_id": "C-F",
    "official_page": "https://legislature.vermont.gov/people/single/2026/43336"
   },
   {
    "name": "Tony Micklus",
    "chamber": "house",
    "district": "Chittenden-Franklin",
-   "district_id": null,
+   "district_id": "C-F",
    "official_page": "https://legislature.vermont.gov/people/single/2026/40415"
   },
   {
    "name": "John Kascenska",
    "chamber": "house",
    "district": "Essex-Caledonia",
-   "district_id": null,
+   "district_id": "E-C",
    "official_page": "https://legislature.vermont.gov/people/single/2022/36986"
   },
   {
    "name": "Larry Labor",
    "chamber": "house",
    "district": "Essex-Orleans",
-   "district_id": null,
+   "district_id": "E-O",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Essex-Orleans.pdf"
   },
   {
    "name": "Ashley Bartley",
    "chamber": "house",
    "district": "Franklin-1",
-   "district_id": null,
+   "district_id": "F-1",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Franklin-1.pdf"
   },
   {
    "name": "Carolyn Branagan",
    "chamber": "house",
    "district": "Franklin-1",
-   "district_id": null,
+   "district_id": "F-1",
    "official_page": "https://legislature.vermont.gov/people/single/2018.1/27151"
   },
   {
    "name": "Lynn Dickinson",
    "chamber": "house",
    "district": "Franklin-2",
-   "district_id": null,
+   "district_id": "F-2",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Franklin-2.pdf"
   },
   {
    "name": "Joe Luneau",
    "chamber": "house",
    "district": "Franklin-3",
-   "district_id": null,
+   "district_id": "F-3",
    "official_page": "https://legislature.vermont.gov/people/single/2026/40416"
   },
   {
    "name": "Matt Walker",
    "chamber": "house",
    "district": "Franklin-4",
-   "district_id": null,
+   "district_id": "F-4",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Franklin-4.pdf"
   },
   {
    "name": "Tom Oliver",
    "chamber": "house",
    "district": "Franklin-4",
-   "district_id": null,
+   "district_id": "F-4",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Franklin-4.pdf"
   },
   {
    "name": "Lisa Hango",
    "chamber": "house",
    "district": "Franklin-5",
-   "district_id": null,
+   "district_id": "F-5",
    "official_page": "https://legislature.vermont.gov/people/single/2020/31854"
   },
   {
    "name": "Wayne Laroche",
    "chamber": "house",
    "district": "Franklin-5",
-   "district_id": null,
+   "district_id": "F-5",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Franklin-5.pdf"
   },
   {
    "name": "James Gregoire",
    "chamber": "house",
    "district": "Franklin-6",
-   "district_id": null,
+   "district_id": "F-6",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Franklin-6.pdf"
   },
   {
    "name": "Penny Demar",
    "chamber": "house",
    "district": "Franklin-7",
-   "district_id": null,
+   "district_id": "F-7",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Franklin-7.pdf"
   },
   {
    "name": "Jack Brigham",
    "chamber": "house",
    "district": "Franklin-8",
-   "district_id": null,
+   "district_id": "F-8",
    "official_page": "https://legislature.vermont.gov/people/single/2026/43013"
   },
   {
    "name": "Leland Morgan",
    "chamber": "house",
    "district": "Grand Isle-Chittenden",
-   "district_id": null,
+   "district_id": "GIC",
    "official_page": "https://legislature.vermont.gov/people/single/2020/30960"
   },
   {
    "name": "Mike Morgan",
    "chamber": "house",
    "district": "Grand Isle-Chittenden",
-   "district_id": null,
+   "district_id": "GIC",
    "official_page": "https://legislature.vermont.gov/people/single/2024/34693"
   },
   {
    "name": "Jed Lipsky",
    "chamber": "house",
    "district": "Lamoille-1",
-   "district_id": null,
+   "district_id": "L-1",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Lamoille-1.pdf"
   },
   {
    "name": "Dan Noyes",
    "chamber": "house",
    "district": "Lamoille-2",
-   "district_id": null,
+   "district_id": "L-2",
    "official_page": "https://legislature.vermont.gov/people/single/2020/27171"
   },
   {
    "name": "Richard Bailey",
    "chamber": "house",
    "district": "Lamoille-2",
-   "district_id": null,
+   "district_id": "L-2",
    "official_page": "https://legislature.vermont.gov/people/single/2026/40417"
   },
   {
    "name": "Lucy Boyden",
    "chamber": "house",
    "district": "Lamoille-3",
-   "district_id": null,
+   "district_id": "L-3",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Lamoille-3.pdf"
   },
   {
    "name": "Dave Yacovone",
    "chamber": "house",
    "district": "Lamoille-Washington",
-   "district_id": null,
+   "district_id": "L-W",
    "official_page": "https://legislature.vermont.gov/people/single/2022/27172"
   },
   {
    "name": "Saudia Lamont",
    "chamber": "house",
    "district": "Lamoille-Washington",
-   "district_id": null,
+   "district_id": "L-W",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Lamoille-Washington.pdf"
   },
   {
    "name": "Mike Tagliavia",
    "chamber": "house",
    "district": "Orange-1",
-   "district_id": null,
+   "district_id": "OR1",
    "official_page": "https://legislature.vermont.gov/people/single/2026/40418"
   },
   {
    "name": "Monique Priestley",
    "chamber": "house",
    "district": "Orange-2",
-   "district_id": null,
+   "district_id": "OR2",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Orange-2.pdf"
   },
   {
    "name": "Josh Dobrovich",
    "chamber": "house",
    "district": "Orange-3",
-   "district_id": null,
+   "district_id": "OR3",
    "official_page": "https://legislature.vermont.gov/people/single/2026/40419"
   },
   {
    "name": "Joseph Parsons",
    "chamber": "house",
    "district": "Orange-Caledonia",
-   "district_id": null,
+   "district_id": "ORC",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Orange-Caledonia.pdf"
   },
   {
    "name": "Jay Hooper",
    "chamber": "house",
    "district": "Orange-Washington-Addison",
-   "district_id": null,
+   "district_id": "OWA",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Orange-Washington-Addison.pdf"
   },
   {
    "name": "Larry Satcowitz",
    "chamber": "house",
    "district": "Orange-Washington-Addison",
-   "district_id": null,
+   "district_id": "OWA",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Orange-Washington-Addison.pdf"
   },
   {
    "name": "Richard Nelson",
    "chamber": "house",
    "district": "Orleans-1",
-   "district_id": null,
+   "district_id": "O-1",
    "official_page": "https://legislature.vermont.gov/people/single/2026/40420"
   },
   {
    "name": "Woody Page",
    "chamber": "house",
    "district": "Orleans-2",
-   "district_id": null,
+   "district_id": "O-2",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Orleans-2.pdf"
   },
   {
    "name": "Ken Wells",
    "chamber": "house",
    "district": "Orleans-3",
-   "district_id": null,
+   "district_id": "O-3",
    "official_page": "https://legislature.vermont.gov/people/single/2026/40421"
   },
   {
    "name": "Leanne Harple",
    "chamber": "house",
    "district": "Orleans-4",
-   "district_id": null,
+   "district_id": "O-4",
    "official_page": "https://legislature.vermont.gov/people/single/2026/40422"
   },
   {
    "name": "Mark Higley",
    "chamber": "house",
    "district": "Orleans-Lamoille",
-   "district_id": null,
+   "district_id": "O-L",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Orleans-Lamoille.pdf"
   },
   {
    "name": "Michael Marcotte",
    "chamber": "house",
    "district": "Orleans-Lamoille",
-   "district_id": null,
+   "district_id": "O-L",
    "official_page": "https://legislature.vermont.gov/people/single/2020/14568"
   },
   {
    "name": "Pattie McCoy",
    "chamber": "house",
    "district": "Rutland-1",
-   "district_id": null,
+   "district_id": "R-1",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Rutland-1.pdf"
   },
   {
@@ -709,560 +709,560 @@
    "name": "Dave Bosch",
    "chamber": "house",
    "district": "Rutland-2",
-   "district_id": null,
+   "district_id": "R-2",
    "official_page": "https://legislature.vermont.gov/people/single/2026/40423"
   },
   {
    "name": "Tom Burditt",
    "chamber": "house",
    "district": "Rutland-2",
-   "district_id": null,
+   "district_id": "R-2",
    "official_page": "https://legislature.vermont.gov/people/single/2020/15771"
   },
   {
    "name": "Zak Harvey",
    "chamber": "house",
    "district": "Rutland-3",
-   "district_id": null,
+   "district_id": "R-3",
    "official_page": "https://legislature.vermont.gov/people/single/2026/40459"
   },
   {
    "name": "Christopher Howland",
    "chamber": "house",
    "district": "Rutland-4",
-   "district_id": null,
+   "district_id": "R-4",
    "official_page": "https://legislature.vermont.gov/people/single/2026/40425"
   },
   {
    "name": "Eric Maguire",
    "chamber": "house",
    "district": "Rutland-5",
-   "district_id": null,
+   "district_id": "R-5",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Rutland-5.pdf"
   },
   {
    "name": "Mary Howard",
    "chamber": "house",
    "district": "Rutland-6",
-   "district_id": null,
+   "district_id": "R-6",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Rutland-6.pdf"
   },
   {
    "name": "Chris Keyser",
    "chamber": "house",
    "district": "Rutland-7",
-   "district_id": null,
+   "district_id": "R-7",
    "official_page": "https://legislature.vermont.gov/people/single/2026/40426"
   },
   {
    "name": "Alicia Malay",
    "chamber": "house",
    "district": "Rutland-8",
-   "district_id": null,
+   "district_id": "R-8",
    "official_page": "https://legislature.vermont.gov/people/single/2026/40427"
   },
   {
    "name": "Todd Nielsen",
    "chamber": "house",
    "district": "Rutland-9",
-   "district_id": null,
+   "district_id": "R-9",
    "official_page": "https://legislature.vermont.gov/people/single/2026/40428"
   },
   {
    "name": "Chris Pritchard",
    "chamber": "house",
    "district": "Rutland-Bennington",
-   "district_id": null,
+   "district_id": "R-B",
    "official_page": "https://legislature.vermont.gov/people/single/2026/40429"
   },
   {
    "name": "Kevin Winter",
    "chamber": "house",
    "district": "Rutland-Windsor",
-   "district_id": null,
+   "district_id": "R-W",
    "official_page": "https://legislature.vermont.gov/people/single/2026/40430"
   },
   {
    "name": "Anne Donahue",
    "chamber": "house",
    "district": "Washington-1",
-   "district_id": null,
+   "district_id": "WA1",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Washington-1.pdf"
   },
   {
    "name": "Kenneth Goslant",
    "chamber": "house",
    "district": "Washington-1",
-   "district_id": null,
+   "district_id": "WA1",
    "official_page": "https://legislature.vermont.gov/people/single/2020/30968"
   },
   {
    "name": "Candice White",
    "chamber": "house",
    "district": "Washington-2",
-   "district_id": null,
+   "district_id": "WA2",
    "official_page": "https://legislature.vermont.gov/people/single/2026/40431"
   },
   {
    "name": "Dara Torre",
    "chamber": "house",
    "district": "Washington-2",
-   "district_id": null,
+   "district_id": "WA2",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Washington-2.pdf"
   },
   {
    "name": "Michael Boutin",
    "chamber": "house",
    "district": "Washington-3",
-   "district_id": null,
+   "district_id": "WA3",
    "official_page": "https://legislature.vermont.gov/people/single/2026/40432"
   },
   {
    "name": "Teddy Waszazak",
    "chamber": "house",
    "district": "Washington-3",
-   "district_id": null,
+   "district_id": "WA3",
    "official_page": "https://legislature.vermont.gov/people/single/2026/40433"
   },
   {
    "name": "Conor Casey",
    "chamber": "house",
    "district": "Washington-4",
-   "district_id": null,
+   "district_id": "WA4",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Washington-4.pdf"
   },
   {
    "name": "Kate McCann",
    "chamber": "house",
    "district": "Washington-4",
-   "district_id": null,
+   "district_id": "WA4",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Washington-4.pdf"
   },
   {
    "name": "Ela Chapin",
    "chamber": "house",
    "district": "Washington-5",
-   "district_id": null,
+   "district_id": "WA5",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Washington-5.pdf"
   },
   {
    "name": "Marc Mihaly",
    "chamber": "house",
    "district": "Washington-6",
-   "district_id": null,
+   "district_id": "WA6",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Washington-6.pdf"
   },
   {
    "name": "Theresa Wood",
    "chamber": "house",
    "district": "Washington-Chittenden",
-   "district_id": null,
+   "district_id": "WAC",
    "official_page": "https://legislature.vermont.gov/people/single/2020/25699"
   },
   {
    "name": "Tom Stevens",
    "chamber": "house",
    "district": "Washington-Chittenden",
-   "district_id": null,
+   "district_id": "WAC",
    "official_page": "https://legislature.vermont.gov/people/single/2020/14689"
   },
   {
    "name": "David Soucy",
    "chamber": "house",
    "district": "Washington-Orange",
-   "district_id": null,
+   "district_id": "WAO",
    "official_page": "https://legislature.vermont.gov/people/single/2026/43427"
   },
   {
    "name": "Gina Galfetti",
    "chamber": "house",
    "district": "Washington-Orange",
-   "district_id": null,
+   "district_id": "WAO",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Washington-Orange.pdf"
   },
   {
    "name": "Zon Eastes",
    "chamber": "house",
    "district": "Windham-1",
-   "district_id": null,
+   "district_id": "W-1",
    "official_page": "https://legislature.vermont.gov/people/single/2026/40434"
   },
   {
    "name": "Laura Sibilia",
    "chamber": "house",
    "district": "Windham-2",
-   "district_id": null,
+   "district_id": "W-2",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Windham-2.pdf"
   },
   {
    "name": "Leslie Goldman",
    "chamber": "house",
    "district": "Windham-3",
-   "district_id": null,
+   "district_id": "W-3",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Windham-3.pdf"
   },
   {
    "name": "Michelle Bos-Lun",
    "chamber": "house",
    "district": "Windham-3",
-   "district_id": null,
+   "district_id": "W-3",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Windham-3.pdf"
   },
   {
    "name": "Mike Mrowicki",
    "chamber": "house",
    "district": "Windham-4",
-   "district_id": null,
+   "district_id": "W-4",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Windham-4.pdf"
   },
   {
    "name": "Emily Long",
    "chamber": "house",
    "district": "Windham-5",
-   "district_id": null,
+   "district_id": "W-5",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Windham-5.pdf"
   },
   {
    "name": "Emily Carris-Duncan",
    "chamber": "house",
    "district": "Windham-6",
-   "district_id": null,
+   "district_id": "W-6",
    "official_page": "https://legislature.vermont.gov/people/single/2026/40435"
   },
   {
    "name": "Emilie Kornheiser",
    "chamber": "house",
    "district": "Windham-7",
-   "district_id": null,
+   "district_id": "W-7",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Windham-7.pdf"
   },
   {
    "name": "Mollie Burke",
    "chamber": "house",
    "district": "Windham-8",
-   "district_id": null,
+   "district_id": "W-8",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Windham-8.pdf"
   },
   {
    "name": "Ian Goodnow",
    "chamber": "house",
    "district": "Windham-9",
-   "district_id": null,
+   "district_id": "W-9",
    "official_page": "https://legislature.vermont.gov/people/single/2026/40436"
   },
   {
    "name": "Chris Morrow",
    "chamber": "house",
    "district": "Windham-Windsor-Bennington",
-   "district_id": null,
+   "district_id": "WWB",
    "official_page": "https://legislature.vermont.gov/people/single/2026/40437"
   },
   {
    "name": "Elizabeth Burrows",
    "chamber": "house",
    "district": "Windsor-1",
-   "district_id": null,
+   "district_id": "Y-1",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Windsor-1.pdf"
   },
   {
    "name": "John Bartholomew",
    "chamber": "house",
    "district": "Windsor-1",
-   "district_id": null,
+   "district_id": "Y-1",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Windsor-1.pdf"
   },
   {
    "name": "V.L. Coffin",
    "chamber": "house",
    "district": "Windsor-2",
-   "district_id": null,
+   "district_id": "Y-2",
    "official_page": "https://legislature.vermont.gov/people/single/2026/40438"
   },
   {
    "name": "Alice Emmons",
    "chamber": "house",
    "district": "Windsor-3",
-   "district_id": null,
+   "district_id": "Y-3",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Windsor-3.pdf"
   },
   {
    "name": "Kristi Morris",
    "chamber": "house",
    "district": "Windsor-3",
-   "district_id": null,
+   "district_id": "Y-3",
    "official_page": "https://legislature.vermont.gov/people/single/2020/33012"
   },
   {
    "name": "Michael Hoyt",
    "chamber": "house",
    "district": "Windsor-4",
-   "district_id": null,
+   "district_id": "Y-4",
    "official_page": "https://legislature.vermont.gov/people/single/2026/41882"
   },
   {
    "name": "Charlie Kimbell",
    "chamber": "house",
    "district": "Windsor-5",
-   "district_id": null,
+   "district_id": "Y-5",
    "official_page": "https://legislature.vermont.gov/people/single/2022/27184"
   },
   {
    "name": "Esme Cole",
    "chamber": "house",
    "district": "Windsor-6",
-   "district_id": null,
+   "district_id": "Y-6",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Windsor-6.pdf"
   },
   {
    "name": "Kevin Christie",
    "chamber": "house",
    "district": "Windsor-6",
-   "district_id": null,
+   "district_id": "Y-6",
    "official_page": "https://legislature.vermont.gov/people/single/2020/15774"
   },
   {
    "name": "Kirk White",
    "chamber": "house",
    "district": "Windsor-Addison",
-   "district_id": null,
+   "district_id": "Y-A",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Windsor-Addison.pdf"
   },
   {
    "name": "John O'Brien",
    "chamber": "house",
    "district": "Windsor-Orange-1",
-   "district_id": null,
+   "district_id": "YO1",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Windsor-Orange-1.pdf"
   },
   {
    "name": "Jim Masland",
    "chamber": "house",
    "district": "Windsor-Orange-2",
-   "district_id": null,
+   "district_id": "YO2",
    "official_page": "https://legislature.vermont.gov/people/single/2020/14523"
   },
   {
    "name": "Rebecca Holcombe",
    "chamber": "house",
    "district": "Windsor-Orange-2",
-   "district_id": null,
+   "district_id": "YO2",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Windsor-Orange-2.pdf"
   },
   {
    "name": "Tom Charlton",
    "chamber": "house",
    "district": "Windsor-Windham",
-   "district_id": null,
+   "district_id": "Y-W",
    "official_page": "https://legislature.vermont.gov/people/single/2026/40439"
   },
   {
    "name": "Ruth Hardy",
    "chamber": "senate",
    "district": "Addison",
-   "district_id": null,
+   "district_id": "ADD",
    "official_page": "https://legislature.vermont.gov/people/single/2020/30978"
   },
   {
    "name": "Steven Heffernan",
    "chamber": "senate",
    "district": "Addison",
-   "district_id": null,
+   "district_id": "ADD",
    "official_page": "https://legislature.vermont.gov/people/single/2026/40387"
   },
   {
    "name": "Rob Plunkett",
    "chamber": "senate",
    "district": "Bennington",
-   "district_id": null,
+   "district_id": "BEN",
    "official_page": "https://legislature.vermont.gov/people/single/2026/40389"
   },
   {
    "name": "Seth Bongartz",
    "chamber": "senate",
    "district": "Bennington",
-   "district_id": null,
+   "district_id": "BEN",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/House/Bennington-4.pdf"
   },
   {
    "name": "Scott Beck",
    "chamber": "senate",
    "district": "Caledonia",
-   "district_id": null,
+   "district_id": "CAL",
    "official_page": "https://legislature.vermont.gov/people/single/2020/23996"
   },
   {
    "name": "Martine Gulick",
    "chamber": "senate",
    "district": "Chittenden Central",
-   "district_id": null,
+   "district_id": "CHC",
    "official_page": "https://legislature.vermont.gov/people/single/2024/37408"
   },
   {
    "name": "Phil Baruth",
    "chamber": "senate",
    "district": "Chittenden Central",
-   "district_id": null,
+   "district_id": "CHC",
    "official_page": "https://legislature.vermont.gov/people/single/2024/15791"
   },
   {
    "name": "Tanya Vyhovsky",
    "chamber": "senate",
    "district": "Chittenden Central",
-   "district_id": null,
+   "district_id": "CHC",
    "official_page": "https://legislature.vermont.gov/people/single/2022/34715"
   },
   {
    "name": "Chris Mattos",
    "chamber": "senate",
    "district": "Chittenden North",
-   "district_id": null,
+   "district_id": "CHN",
    "official_page": "https://legislature.vermont.gov/people/single/2020/29153"
   },
   {
    "name": "Ginny Lyons",
    "chamber": "senate",
    "district": "Chittenden Southeast",
-   "district_id": null,
+   "district_id": "CHS",
    "official_page": "https://legislature.vermont.gov/people/single/2020/14616"
   },
   {
    "name": "Kesha Ram Hinsdale",
    "chamber": "senate",
    "district": "Chittenden Southeast",
-   "district_id": null,
+   "district_id": "CHS",
    "official_page": "https://legislature.vermont.gov/people/single/2024/34727"
   },
   {
    "name": "Thomas Chittenden",
    "chamber": "senate",
    "district": "Chittenden Southeast",
-   "district_id": null,
+   "district_id": "CHS",
    "official_page": "https://legislature.vermont.gov/people/single/2022/34724"
   },
   {
    "name": "Russ Ingalls",
    "chamber": "senate",
    "district": "Essex",
-   "district_id": null,
+   "district_id": "ESX",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/Senate/Essex.pdf"
   },
   {
    "name": "Bob Norris",
    "chamber": "senate",
    "district": "Franklin",
-   "district_id": null,
+   "district_id": "FRA",
    "official_page": "https://legislature.vermont.gov/people/single/2022/34702"
   },
   {
    "name": "Randy Brock",
    "chamber": "senate",
    "district": "Franklin",
-   "district_id": null,
+   "district_id": "FRA",
    "official_page": "https://legislature.vermont.gov/people/single/2020/29338"
   },
   {
    "name": "Patrick Brennan",
    "chamber": "senate",
    "district": "Grand Isle",
-   "district_id": null,
+   "district_id": "GRI",
    "official_page": "https://legislature.vermont.gov/people/single/2020/14549"
   },
   {
    "name": "Richard Westman",
    "chamber": "senate",
    "district": "Lamoille",
-   "district_id": null,
+   "district_id": "LAM",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/Senate/Lamoille.pdf"
   },
   {
    "name": "John Benson",
    "chamber": "senate",
    "district": "Orange",
-   "district_id": null,
+   "district_id": "ORA",
    "official_page": "https://legislature.vermont.gov/people/single/2026/41940"
   },
   {
    "name": "John S Morley",
    "chamber": "senate",
    "district": "Orleans",
-   "district_id": null,
+   "district_id": "ORL",
    "official_page": "https://legislature.vermont.gov/people/single/2026/41884"
   },
   {
    "name": "Brian Collamore",
    "chamber": "senate",
    "district": "Rutland",
-   "district_id": null,
+   "district_id": "RUT",
    "official_page": "https://legislature.vermont.gov/people/single/2020/24031"
   },
   {
    "name": "Dave Weeks",
    "chamber": "senate",
    "district": "Rutland",
-   "district_id": null,
+   "district_id": "RUT",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/Senate/Rutland.pdf"
   },
   {
    "name": "Terry Williams",
    "chamber": "senate",
    "district": "Rutland",
-   "district_id": null,
+   "district_id": "RUT",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/Senate/Rutland.pdf"
   },
   {
    "name": "Andrew Perchlik",
    "chamber": "senate",
    "district": "Washington",
-   "district_id": null,
+   "district_id": "WAS",
    "official_page": "https://legislature.vermont.gov/people/single/2022/30982"
   },
   {
    "name": "Ann Cummings",
    "chamber": "senate",
    "district": "Washington",
-   "district_id": null,
+   "district_id": "WAS",
    "official_page": "https://legislature.vermont.gov/people/single/2022/14604"
   },
   {
    "name": "Anne Watson",
    "chamber": "senate",
    "district": "Washington",
-   "district_id": null,
+   "district_id": "WAS",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/Senate/Washington.pdf"
   },
   {
    "name": "Nader Hashim",
    "chamber": "senate",
    "district": "Windham",
-   "district_id": null,
+   "district_id": "WDH",
    "official_page": "https://legislature.vermont.gov/people/single/2020/30973"
   },
   {
    "name": "Wendy Harrison",
    "chamber": "senate",
    "district": "Windham",
-   "district_id": null,
+   "district_id": "WDH",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/Senate/Windham.pdf"
   },
   {
    "name": "Alison Clarkson",
    "chamber": "senate",
    "district": "Windsor",
-   "district_id": null,
+   "district_id": "WSR",
    "official_page": "https://legislature.vermont.gov/Documents/SmallMaps/2022/Senate/Windsor.pdf"
   },
   {
    "name": "Becca White",
    "chamber": "senate",
    "district": "Windsor",
-   "district_id": null,
+   "district_id": "WSR",
    "official_page": "https://legislature.vermont.gov/people/single/2020/30976"
   },
   {
    "name": "Joe Major",
    "chamber": "senate",
    "district": "Windsor",
-   "district_id": null,
+   "district_id": "WSR",
    "official_page": "https://legislature.vermont.gov/people/single/2026/40395"
   }
  ]

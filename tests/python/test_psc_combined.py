@@ -32,8 +32,11 @@ def test_comparison_carries_the_combined_bills_subsection():
     md = PSC.read_text()
     sources = json.loads(re.match(r"<!-- glassbox-sources: (.*?) -->\n", md).group(1))
     assert sources["combos"] == "validation/combos/checks.json"
-    head = next(line for line in md.splitlines() if line.startswith("**Relative to current law"))
-    assert "together adds little beyond passing either one, because in the model they reach mostly the same lots" in head
+    head = next(line for line in md.splitlines() if line.startswith("**The ADU bills lead."))  # Paul's ruling of 2026-12-10: the ADU bills lead
+    assert "passing both adds little beyond either one, because in the model they reach mostly the same lots" in head
+    # Paul's ruling of 2026-12-10: four results are not ranked, and transit is never named the largest
+    assert "are not ranked" in head and "largest" not in md
+    assert 'data-path="/adu_uptake/pooled/observed_over_estimated" data-rule="sig2">0.69<' in head
     part = md.split("### Passing bills together", 1)[1].split("\n## ", 1)[0]
     base = f"/combinations/{_index('hb2186+sb1346')}/typical/combined"
     for q in ("p10", "p50", "p90"):
@@ -120,3 +123,57 @@ def test_code_filter_tidies_the_punctuation_it_leaves():
     assert f(["(Model and Assumptions ", L("ref", "limit 84"), ", ", L("ref", "D-367"), ")."]) == "(Model and Assumptions limit 84)."
     assert f(["the ", L("ref", "E-058"), " back-test's)"]) == "the back-test's)"
     assert f(["(file.json, ", L("ref", "E-108b"), ")"]) == "(file.json)"
+
+
+def test_transit_is_never_the_first_row():
+    """Paul's ruling of 2026-12-10: transit is never ranked as the largest effect. No results table in the two submission
+    documents opens with the transit-oriented benchmark; the comparison's first results table is the ADU headline."""
+    for f in ("docs/POLICY_SCENARIO_COMPARISON.md", "docs/MODEL_ASSUMPTIONS_OVERVIEW.md"):
+        md = re.sub(r"<[^>]+>", "", (ROOT / f).read_text())
+        tables = re.findall(r"((?:^\|.*\n)+)", md, re.M)
+        assert tables, f
+        for tb in tables:
+            rows = [ln for ln in tb.splitlines() if ln.startswith("|") and not ln.startswith("| ---")]
+            head = rows[0].split("|")[1].strip().lower()
+            # results tables only (a literature test table may open with the Chicago transit study)
+            if len(rows) > 1 and head in ("result", "scenario", "benchmark", "headline result", "benchmark (by central)"):
+                assert "transit" not in rows[1].split("|")[1].lower(), f"{f}: a table opens with transit: {rows[1][:80]}"
+    md = re.sub(r"<[^>]+>", "", PSC.read_text())
+    first = next(tb for tb in re.findall(r"((?:^\|.*\n)+)", md, re.M))
+    assert first.splitlines()[2].startswith("| ADU benchmark |"), first[:200]
+
+
+# Paul's ruling of 2026-12-10: the four Pennsylvania bills died at the end of the 2025 to 2026 session, and no document
+# calls them pending or in committee. Dated history is excluded: the decision, experiment and AI-use logs record what
+# was true on their dates. "pending rerun" (an estimate waiting for a rerun) is not a bill status.
+DEAD_BILLS = re.compile(r"\b(?:HB ?2186|SB ?1346|HB ?2185|HB ?2155)\b")
+STALE_STATUS = re.compile(r"\bin committee\b|\bpending\b(?! rerun)(?!['\"])", re.I)
+HISTORY = {"DECISIONS.md", "EXPERIMENTS.md", "AI-USE-LOG.md"}
+
+
+def test_no_document_calls_the_dead_bills_pending():
+    files = [ROOT / "CLAUDE.md", ROOT / "README.md"] + sorted(p for p in (ROOT / "docs").glob("*.md") if p.name not in HISTORY)
+    hits = []
+    for f in files:
+        for i, line in enumerate(f.read_text().splitlines(), 1):
+            for m in DEAD_BILLS.finditer(line):
+                near = line[max(0, m.start() - 150):m.end() + 150]
+                if STALE_STATUS.search(near):
+                    hits.append(f"{f.relative_to(ROOT)}:{i}: {near[:160]}")
+                    break
+    assert not hits, "\n".join(hits)
+    claude = (ROOT / "CLAUDE.md").read_text()
+    for bill in ("HB 2186", "SB 1346", "HB 2185", "HB 2155"):
+        row = next(ln for ln in claude.splitlines() if ln.startswith(f"| **{bill}**"))
+        assert "died at the end of the 2025 to 2026 session; analyzed as a proposal" in row, bill
+
+
+def test_every_dead_bill_has_its_outcome_in_the_data():
+    """Paul's ruling of 2026-12-10: the status is data the app reads. All four bills carry the outcome in their definitions
+    and in the app's bills bundle (built by node packages/law/src/cli.ts starter-variants)."""
+    died = "died at the end of the 2025 to 2026 session; analyzed as a proposal"
+    status = json.loads((ROOT / "app/public/bundles/pa/bills.json").read_text())["bill_status"]
+    for bill in ("HB 2186", "SB 1346", "HB 2185", "HB 2155"):
+        assert status.get(bill, {}).get("outcome") == died, f"bills.json: {bill}"
+        d = json.loads((ROOT / "bills/definitions" / f"{bill.replace(' ', '').lower()}.json").read_text())
+        assert d["status"].get("outcome") == died, f"definition: {bill}"

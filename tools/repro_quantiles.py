@@ -203,8 +203,12 @@ def build(roots: list[Path], allow_missing: bool) -> int:
         text = text.replace(',"/', ',\n"/').replace('{"/', '{\n"/')
         (OUT / f"{r['label']}.json").write_text(text)
         total += len(text.encode())
+    # a run no longer published (its record or app run was retired) leaves no quantile file behind
+    gone = sorted(f.stem for f in OUT.glob("*.json") if f.stem not in {r["label"] for r in want})
+    for stem in gone:
+        (OUT / f"{stem}.json").unlink()
     print(f"repro-quantiles: {len(want) - len(missing)} runs, {total / 1e6:.2f} MB in {OUT.relative_to(ROOT)}"
-          + (f"; missing: {', '.join(missing)}" if missing else ""))
+          + (f"; missing: {', '.join(missing)}" if missing else "") + (f"; removed (no longer published): {', '.join(gone)}" if gone else ""))
     return 0
 
 
@@ -283,7 +287,10 @@ def _check_offline(doc: dict, label: str, pub: dict, new: dict, absent: int) -> 
     print(f"  every figure {'equals' if same_as_measured else 'does NOT equal'} the measured offline result "
           f"(largest statewide reform difference from the published run {run['largest_statewide_reform_p50_difference']:.2%}; "
           f"reason: {rec_path.relative_to(ROOT)}, \"reason\")")
-    ok = absent == 0 and law_same == len(law) and same_as_measured
+    note = run.get("current_law_note")
+    if law_same != len(law) and note:
+        print(f"  current law differs offline, measured and explained: {note}")
+    ok = absent == 0 and same_as_measured and (law_same == len(law) or bool(note))
     print("  result: " + ("offline route reproduced" if ok else "differs from the measured offline result"))
     return 0 if ok else 1
 

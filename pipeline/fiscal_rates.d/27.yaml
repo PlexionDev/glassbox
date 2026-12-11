@@ -1,0 +1,76 @@
+fips: "27"
+usps: mn
+status: complete
+status_reason: Sales tax, income tax brackets and deed tax read from the Minnesota Department of Revenue pages.
+evidence: validation/fiscal/mn_rates_terms_evidence.json
+source:
+  id: fiscal_mn_tax_rates
+  name: Minnesota Department of Revenue tax pages (state sales and use tax, individual income tax brackets and standard deduction, deed tax) for the fiscal calculation
+  publisher: State of Minnesota, Department of Revenue
+  fiscal_only: true
+  url: https://www.revenue.state.mn.us/
+  files: "Minnesota Department of Revenue pages, as listed in pipeline/fiscal_rates.d/27.yaml pages"
+  license: Public government record; statutory tax rates are facts of law (Minn. Stat. 297A.62, 290.06, 287.21), stated with citation
+  license_status: conditional-documented
+  conditions: >-
+    The Use of Information page is a data practices notice (a right to see all public data); neither it nor the
+    Privacy and Security or Link Policy pages restricts reading, reuse or automated access. Only the published
+    statutory rates are used, each cited (validation/fiscal/mn_rates_terms_evidence.json).
+  terms_url: https://www.revenue.state.mn.us/use-information
+  version: "Pages as read 2026-12-10"
+  access_date: 2026-12-10
+  access_method: http_download
+  cleaning: >-
+    Rates read from the pages and checked in code against the stated text (pipeline/fiscal_rates.d/27.yaml).
+  limitations: >-
+    Local sales tax rates and the Hennepin and Ramsey county deed tax add-on are not read.
+access:
+  - host: www.revenue.state.mn.us
+    used_by: pipeline/fiscal_fetch.py (D-460 follow-up; Minnesota Department of Revenue tax rate pages for the fiscal calculation)
+    terms_basis: "Minnesota Department of Revenue Use of Information, Privacy and Security and Link Policy pages (www.revenue.state.mn.us/use-information, read 2026-12-10 through the guard, validation/fiscal/mn_rates_terms_evidence.json): 'You have a right to see all public data'; no clause restricts reading, reuse or automated access; only statutory tax rates (facts of law) are used, each cited to its page and statute; robots.txt checked by the guard"
+pages:
+  - {url: "https://www.revenue.state.mn.us/mndor-pp/21641?type=html", file: "inflation-2026.html"}
+  - {url: "https://www.revenue.state.mn.us/guide/taxes-and-rates", file: "sales-taxes-and-rates.html"}
+  - {url: "https://www.revenue.state.mn.us/mndor-pp/951?type=html", file: "deed-tax-rate.html"}
+rates_entry:
+  name: Minnesota
+  rates:
+    personal_income_tax:
+      value: null
+      label: estimated
+      why_estimated: The brackets and standard deductions are the Department of Revenue's published 2026 figures; Minnesota has no personal exemption for the filer (only a dependent exemption), so 0 is used and the rate leans high for households with dependents. The household the rate is worked out for (the county median household income, married couples filing jointly and other households singly, no dependents, standard deduction) is an assumption, applied to construction wages.
+      source: fiscal_mn_tax_rates (Minnesota Department of Revenue, 2026 income tax brackets, standard deduction and dependent exemption amounts)
+      page: inflation-2026.html
+      must_contain:
+        - "2026 Minnesota Income Tax Brackets Tax rate 5.35% 6.80% 7.85% 9.85% Married Joint up to $48,700 $48,701 - $193,480 $193,481 - $337,930 $337,931 and over"
+        - "Single up to $33,310 $33,311 - $109,430 $109,431 - $203,150 $203,151 and over"
+        - "Married Filing Joint standard deduction - $30,600"
+        - "Single standard deduction - $15,300"
+      citation: Minn. Stat. 290.06, subd. 2c (rates and brackets, adjusted yearly for inflation), as published by the Department of Revenue for tax year 2026; standard deduction under Minn. Stat. 290.0123
+      brackets:
+        single: [[33310, 0.0535], [109430, 0.068], [203150, 0.0785], [null, 0.0985]]
+        joint: [[48700, 0.0535], [193480, 0.068], [337930, 0.0785], [null, 0.0985]]
+      standard_deduction: {single: 15300, joint: 30600}
+      exemption: {single: 0, joint: 0}
+      income_basis: ACS 2020-2024 5-year B19013 (median household income) and B11001 (married-couple share of households), county
+      screen_note: Uses the 2026 brackets the Department of Revenue publishes; later yearly inflation changes are not counted.
+    sales_use_tax_state:
+      value: 0.06875
+      label: measured
+      source: fiscal_mn_tax_rates (Minnesota Department of Revenue, Sales and Use Tax, Taxes and Rates page)
+      page: sales-taxes-and-rates.html
+      must_contain: "combine the state general tax rate (6.875%) and all applicable local tax rates"
+      citation: Minn. Stat. 297A.62, subd. 1 and 1a
+      note: Applied to building materials as for the other states; Minnesota guidance on how contractors are taxed on materials was not read; local sales taxes are not added.
+    realty_transfer_tax_state:
+      value: 0.0033
+      label: measured
+      source: fiscal_mn_tax_rates (Minnesota Department of Revenue, Deed Tax Rate page)
+      page: deed-tax-rate.html
+      must_contain: ["The Deed Tax rate is 0.0033 of the net consideration.", "Hennepin and Ramsey counties have an additional Environmental Response Fund Tax of 0.0001"]
+      citation: Minn. Stat. 287.21
+      note: 0.33 percent of the net price in every county; the added 0.01 percent in Hennepin and Ramsey counties is a county tax and is not counted, so the amount there leans low. The share of the deed tax a county keeps is not read, so all of it is shown as state revenue.
+  levies_none: {}
+  not_read:
+    local_sales_tax: County and city sales tax rates are not read in this pass, so local sales tax on materials is not counted.
+    realty_transfer_tax_local: The Hennepin and Ramsey county Environmental Response Fund tax (0.01 percent) is not counted as a local line in this pass.

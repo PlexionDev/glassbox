@@ -2,29 +2,29 @@
  "what": "E-074's held production what-if (missing-middle rate triangular 0.25 / 0.5 / 1, everything else production; --sensitivity skip) rerun unchanged at the current model code; the missing-middle benchmark's five-year added homes",
  "experiment": "E-074 (held, not adopted; D-113, D-228)",
  "decision": "D-431",
- "model_code_sha256": "641528e1316813cf",
- "commit": "c8587dd241567c2fee1e0664b6b104c32b7f84f0",
+ "model_code_sha256": "f8f9e6babeabb1b4",
+ "commit": "07f8c210b4326488cd0d5263d3720037cd58481d",
  "data_dir": "data/processed",
  "same_as_earlier_recipe": "the earlier what-if set the parameter by editing assumptions/scenarios.yaml; --e191-mm-rate 0.5 makes the same change (checked: the two forms give the same scenarios and baseline, all draws)",
  "runs": [
   {
    "state_fips": "42",
-   "run_id": "5be8ebe2f130",
+   "run_id": "35dcbca3837d",
    "command": "node cli/run.ts --state 42 --sensitivity skip --e191-mm-rate 0.5 --out-dir outputs/e074_rerun/42",
    "reproduce": "make setup && make data-live && node cli/run.ts --state 42 --e191-mm-rate 0.5 --sensitivity skip",
-   "model_code_sha256": "641528e1316813cf",
-   "full_run_bytes": 12456136,
-   "full_run_sha256": "32e0421fad575846bb4bc5f8b5da2ae7cc69f362f0b17cfb7e141984ab0ea744",
+   "model_code_sha256": "f8f9e6babeabb1b4",
+   "full_run_bytes": 12464209,
+   "full_run_sha256": "cfe1ae07e602ff10abfc908113bc8780d3e9b6435477c69f5ad96ed70d8dded3",
    "extract": "validation/experiments/e074/rerun/run_42.json"
   },
   {
    "state_fips": "33",
-   "run_id": "645db19a2665",
+   "run_id": "a6404cde2baf",
    "command": "node cli/run.ts --state 33 --sensitivity skip --e191-mm-rate 0.5 --out-dir outputs/e074_rerun/33",
    "reproduce": "make setup && make data-live && node cli/run.ts --state 33 --e191-mm-rate 0.5 --sensitivity skip",
-   "model_code_sha256": "641528e1316813cf",
-   "full_run_bytes": 6460990,
-   "full_run_sha256": "59edce29e34c2736368976870037dcf4ae46caa06de66782116620a8e887fd67",
+   "model_code_sha256": "f8f9e6babeabb1b4",
+   "full_run_bytes": 6476908,
+   "full_run_sha256": "c78370f125ca11381f3f060c9049f1b9f3d05512d36adcb00dd028e8fdc12bba",
    "extract": "validation/experiments/e074/rerun/run_33.json"
   }
  ],
@@ -33,18 +33,18 @@
    "run_file": "validation/experiments/e074/rerun/run_42.json",
    "pointer": "/scenarios/1/increment_vs_baseline/five_year_total",
    "p10_p50_p90": [
-    721,
-    1403,
-    2349
+    750,
+    1468,
+    2457
    ]
   },
   "NH_a1": {
    "run_file": "validation/experiments/e074/rerun/run_33.json",
    "pointer": "/scenarios/1/increment_vs_baseline/five_year_total",
    "p10_p50_p90": [
-    76,
-    171,
-    320
+    80,
+    179,
+    333
    ]
   }
  },

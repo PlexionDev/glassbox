@@ -38,13 +38,17 @@ from pathlib import Path
 
 import yaml
 
+from pipeline.fiscal_states import NAMES, SEALED, check_not_sealed
+from pipeline.fiscal_states import USPS as USPS_ALL
+
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
 OUT_DIR = ROOT / "validation" / "fiscal"
 EXTRACTS = ROOT / "docs" / "generated" / "runs"
 Z90 = 1.645  # ACS margins of error are 90 percent intervals
-STATE_NAMES = {"42": "Pennsylvania", "33": "New Hampshire", "44": "Rhode Island", "09": "Connecticut", "18": "Indiana", "20": "Kansas", "40": "Oklahoma"}
-USPS = {"42": "pa", "33": "nh", "44": "ri", "09": "ct", "18": "in", "20": "ks", "40": "ok"}
+# D-460 (fiscal states lane): every covered state (pipeline/fiscal_states.py; Montana sealed and left out)
+STATE_NAMES = dict(NAMES)
+USPS = dict(USPS_ALL)
 
 # Census of Governments item-code groups (first character) and the codes read on their own (see cog()).
 REVENUE_PREFIXES = ("T", "A", "U", "B", "C", "D")
@@ -213,6 +217,8 @@ def bps(fips: str, years) -> tuple[dict, dict, list[dict]]:
         recs.append(file_record("fiscal_bps_valuation", f"st{y}a.txt"))
         for row in _bps_rows(f"st{y}a.txt"):
             st = row[1]
+            if st in SEALED:  # D-460: no sealed state's permits are kept, even in memory
+                continue
             # state file: date, fips, region, division, name, then the groups start one column earlier
             for k, (_, u, v) in BPS_GROUPS.items():
                 state[st][str(y)][k] = [int(row[u - 1]), int(row[v - 1]) * 1000]  # state files: thousands of dollars
@@ -276,10 +282,12 @@ def cog(fips: str, run_population: dict | None = None) -> tuple[dict, dict, list
     for g, p in (run_population or {}).items():  # no county government (Philadelphia, Marion): the run's county population
         if g not in pop_county and p:
             pop_county[g], pop_basis[g] = p, "the run's demographics/counties/*/population/2025 (no county government in the Census of Governments)"
-    state_pop = next(p for k, p in pid.items() if k[2] == "0")
+    state_pop = next((p for k, p in pid.items() if k[2] == "0"), None)
+    state = {"population": state_pop}
+    if state_pop is None:  # D-460: the District of Columbia has no state government row; its own government serves everyone
+        state = {"population": max(pid.values(), default=None), "population_basis": "no state government in the Census of Governments: the largest government's population (the District's own)"}
     counties = {g: {**{k: round(v) for k, v in agg[g].items()}, "population": pop_county.get(g), "population_basis": pop_basis.get(g)}
                 for g in sorted(k for k in agg if k != "state")}
-    state = {"population": state_pop}
     return counties, state, [rec]
 
 
@@ -393,7 +401,7 @@ def econ_census(fips: str) -> tuple[dict | None, list[dict]]:
         r = line.split("|")
         if r[ix["ST"]] == fips and r[ix["GEOTYPE"]] == "02" and r[ix["NAICS2022"]] in EC_NAICS.values():
             rows[r[ix["NAICS2022"]]] = {k: float(r[ix[k]] or 0) for k in ("RCPCWRK", "PAYANCW", "CSTMPRT", "CSTSCNT")}
-    if EC_NAICS["trades"] not in rows:
+    if EC_NAICS["trades"] not in rows or rows[EC_NAICS["trades"]]["RCPCWRK"] <= 0:  # D-460: withheld for the state (Rhode Island, Vermont)
         return None, [rec]
     t = rows[EC_NAICS["trades"]]
     t_mat, t_wage = t["CSTMPRT"] / t["RCPCWRK"], t["PAYANCW"] / t["RCPCWRK"]
@@ -468,8 +476,20 @@ def county_sales_table(fips: str, t: dict, sid: str, names: dict[str, str]) -> t
     return out, unmatched
 
 
+RATES_DIR = ROOT / "pipeline/fiscal_rates.d"
+
+
+def rate_spec(fips: str) -> dict | None:
+    """The state's published-rate entry: pipeline/fiscal_rates.d/<fips>.yaml where a state's rates have been read
+    (D-460 follow-up: one file per state, with its pages and registry entries), else pipeline/fiscal_rates.yaml."""
+    frag = RATES_DIR / f"{fips}.yaml"
+    if frag.is_file():
+        return yaml.safe_load(frag.read_text())["rates_entry"]
+    return (yaml.safe_load((ROOT / "pipeline/fiscal_rates.yaml").read_text())["states"] or {}).get(fips)
+
+
 def rates(fips: str, county_names: dict[str, str] | None = None) -> tuple[dict | None, list[dict]]:
-    spec = (yaml.safe_load((ROOT / "pipeline/fiscal_rates.yaml").read_text())["states"] or {}).get(fips)
+    spec = rate_spec(fips)
     if not spec:
         return None, []
     sid = "fiscal_pa_tax_rates" if fips == "42" else f"fiscal_{USPS.get(fips, fips)}_tax_rates"
@@ -565,8 +585,69 @@ def school_millage_check(fips: str, county_names: dict) -> dict | None:
             "files": [file_record("fiscal_pa_school_millage", mp.name), file_record("fiscal_pa_clr", cp.name)], "counties": out, "clr_factors_read": len(factors)}
 
 
+# ------------------------------------------------------------------------------------------------ public inputs
+def source_dates(files: list[dict]) -> dict:
+    """D-460: for each source the files come from, its registry entry (pipeline/sources.yaml: name, publisher, version,
+    access date, url, terms) and each file's local copy date (UTC, from the file), so every number traces to a dated
+    public source."""
+    import datetime as dt
+    reg = {s["id"]: s for s in yaml.safe_load((ROOT / "pipeline/sources.yaml").read_text())["sources"]}
+    out: dict = {}
+    for f in files:
+        sid = f["source"]
+        r = reg.get(sid, {})
+        e = out.setdefault(sid, {k: str(r[k]) for k in ("name", "publisher", "version", "access_date", "url", "terms_url", "license") if k in r})
+        p = RAW / sid / f["file"]
+        e.setdefault("files", {})[f["file"]] = dt.datetime.fromtimestamp(p.stat().st_mtime, dt.timezone.utc).strftime("%Y-%m-%d")
+    return out
+
+
+def reproduce_block(fips: str) -> dict:
+    return {"fetch": f"uv run --frozen python -m pipeline.fiscal_fetch --state {fips}",
+            "build": f"uv run --frozen python -m pipeline.fiscal_inputs --state {fips} --public-only",
+            "check": "each file's SHA-256 under files; pipeline/fiscal_fetch.py re-downloads through the source guard (pipeline/source_access.py, pipeline/http.py)"}
+
+
+def public_inputs(fips: str) -> dict:
+    """D-460 (fiscal states lane): every input that does not come from the model run, for one state, from the public
+    files alone: ACS county values and margins, building permits by county and year, Census of Governments by county
+    and level, school finance, County Business Patterns jobs, ACS PUMS persons and pupils per home, Economic Census
+    shares, the published tax rates (where a state's rates are recorded) and the ADU cost parameters. Written to
+    validation/fiscal/public_inputs_<fips>.json so the whole build can finish as soon as the state's run exists
+    (build() reads it and adds the run's fields; the run's county names are matched there)."""
+    check_not_sealed(fips)
+    years = (2020, 2021, 2022, 2023, 2024)
+    acs, acs_recs = acs_county(fips)
+    bps_c, bps_s, bps_recs = bps(fips, years)
+    cog_c, cog_s, cog_recs = cog(fips)
+    sch, sch_recs = school_finance(fips)
+    jb, jb_recs = jobs(fips)
+    pm, pm_recs, pm_why = pums(fips)
+    ec, ec_recs = econ_census(fips)
+    # a school district that crosses a state line can carry the other state's county code: kept to the state's own
+    counties = sorted(g for g in set(acs) | set(bps_c) | set(cog_c) | set(sch) | set(jb) if g.startswith(fips))
+    rt, rt_recs = rates(fips)  # a county rate table is matched to the run's county names in build(), not here
+    ib, ib_recs = income_basis(fips) if rt and any("brackets" in r for r in rt["rates"].values()) else (None, [])
+    return {
+        "what": "Inputs of the fiscal calculation that do not depend on the model run (D-460): aggregates only, every block names its source files with SHA-256. The run's fields (new-home value, effective tax rate, fees, current-law and scenario homes) are added by pipeline/fiscal_inputs.py when the state's published run exists.",
+        "decision": "D-460 (fiscal states lane)", "state_fips": fips, "state_name": STATE_NAMES.get(fips, fips),
+        "built_by": f"uv run --frozen python -m pipeline.fiscal_inputs --state {fips} --public-only",
+        "bps_years": list(years),
+        "counties": {g: {"acs": acs.get(g, {}), "bps": bps_c.get(g), "cog": cog_c.get(g), "school": sch.get(g), "jobs": jb.get(g)} for g in counties},
+        "state": {"bps": bps_s.get(fips), "bps_california": bps_s.get("06"), "cog": cog_s, "pums": pm, "pums_not_available": pm_why, "econ_census": ec},
+        "rates": rt, "rates_not_available": None if rt else "no published tax rates are recorded for this state in pipeline/fiscal_rates.yaml",
+        **({"income_basis": ib} if ib else {}),
+        "adu_cost": adu_params(),
+        "files": (files := acs_recs + bps_recs + cog_recs + sch_recs + jb_recs + pm_recs + ec_recs + rt_recs + ib_recs),
+        "sources": source_dates(files),
+        "reproduce": reproduce_block(fips),
+        "cautions": COG_CAUTIONS,
+    }
+
+
 # ------------------------------------------------------------------------------------------------------------- build
 def build(fips: str, full_dir: Path) -> dict:
+    check_not_sealed(fips)
     key, path = run_paths(fips, full_dir)
     run, run_ref = full_run(key, path)
     rc = run_county_fields(run)
@@ -612,8 +693,21 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--state", default="42")
     ap.add_argument("--outputs", default=str(ROOT / "outputs"), help="folder holding briefs/runs/ and hero_baselines/ (the published full runs)")
+    ap.add_argument("--public-only", action="store_true", help="D-460: write validation/fiscal/public_inputs_<fips>.json, the inputs that do not depend on the model run")
     ap.add_argument("--rates-only", action="store_true", help="item 15 after D-396: re-read only the published rates (pipeline/fiscal_rates.yaml) into the committed inputs file; every other block is kept as committed")
     a = ap.parse_args()
+    check_not_sealed(a.state)
+    if a.public_only:
+        try:
+            out = public_inputs(a.state)
+        except InputError as e:
+            print(f"fiscal inputs: {e}", file=sys.stderr)
+            return 1
+        OUT_DIR.mkdir(parents=True, exist_ok=True)
+        p = OUT_DIR / f"public_inputs_{a.state}.json"
+        p.write_text(json.dumps(out, indent=1, sort_keys=True) + "\n")
+        print(f"wrote {p.relative_to(ROOT)} ({p.stat().st_size:,} bytes)")
+        return 0
     if a.rates_only:
         p = OUT_DIR / f"inputs_{a.state}.json"
         out = json.loads(p.read_text())

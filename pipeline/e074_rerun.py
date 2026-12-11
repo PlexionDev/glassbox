@@ -11,6 +11,7 @@ What:   E-074 (D-113) held a re-tuned missing-middle rate. Its production what-i
         same JSON Pointers as the full run, which is git-ignored and over the size limit) and the run record
         (validation/experiments/e074/rerun/record.json: each run's command, run ID, model code hash and the SHA-256 of
         the full run file), so the Rules Gate's number check (R14) anchors the shown figures to the run files.
+        It then writes the two alternative-estimate lines of app/display_rules.json from these files (D-452).
 Usage:  uv run --frozen python -m pipeline.e074_rerun [--reuse]   # --reuse: record the runs already in outputs/e074_rerun
 """
 
@@ -47,6 +48,22 @@ def model_hash() -> str:
 def command(fips: str) -> list[str]:
     return ["node", "cli/run.ts", "--state", fips, "--sensitivity", "skip", "--e191-mm-rate", "0.5",
             "--out-dir", str((OUT / fips).relative_to(ROOT))]
+
+
+def write_display_rules() -> None:
+    """D-452: the app's alternative-estimate lines (app/display_rules.json) are written from the rerun files just recorded
+    (briefs.mm_alternative_plain), never typed by hand; only those two strings change, the file's layout is kept."""
+    from pipeline.briefs import DISPLAY_RULES, mm_alternative_plain
+    path = ROOT / DISPLAY_RULES
+    text = path.read_text()
+    alt = json.loads(text)["confidence"]["validation"]["mechanisms"]["missing_middle"]["alternative_estimate"]
+    for fips in STATES:
+        new = mm_alternative_plain(json.loads((DIR / f"run_{fips}.json").read_text()), fips)
+        old = json.dumps(alt[fips], ensure_ascii=False)
+        if text.count(old) != 1:
+            raise SystemExit(f"{DISPLAY_RULES}: the alternative estimate for {fips} is not written exactly once")
+        text = text.replace(old, json.dumps(new, ensure_ascii=False))
+    path.write_text(text)
 
 
 def main() -> int:
@@ -95,6 +112,7 @@ def main() -> int:
                                      **{k: earlier[k] for k in STATES.values()}},
            "shown_as": "the P50 to two significant figures (D-228), on the current model version"}
     RECORD.write_text(json.dumps(rec, indent=1) + "\n")
+    write_display_rules()
     print(json.dumps(readings, indent=1))
     return 0
 

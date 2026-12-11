@@ -1,0 +1,31 @@
+{
+ "what": "RATES_AL reads (pipeline/terms_hunt.py); bodies in outputs/fiscal_terms/raw/<sha256>.bin",
+ "reads": {
+  "fiscal_al_tax_rates": [
+   {
+    "url": "https://www.revenue.alabama.gov/disclaimer/",
+    "accessed_utc": "2026-12-10T23:37:30Z",
+    "verdict": "read",
+    "bytes": 270187,
+    "sha256": "88f45e4c20f1df06d026e85b69e49358e71984fecd5ed1c414228684467df085"
+   },
+   {
+    "url": "https://www.alabama.gov/privacy-policy.html",
+    "accessed_utc": "2026-12-10T23:37:35Z",
+    "verdict": "read",
+    "bytes": 2205570,
+    "sha256": "cbb607d596c697fbd0c2befda28b5b79f1aedff939318e807dfb59fd66ade4c2"
+   },
+   {
+    "url": "https://www.revenue.alabama.gov/sales-use/state-sales-use-tax-rates/",
+    "accessed_utc": "2026-12-10T23:38:18Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://www.revenue.alabama.gov/wp-content/uploads/2026/01/25stddeduction40.pdf",
+    "accessed_utc": "2026-12-10T23:38:19Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   }
+  ]
+ }
+}
