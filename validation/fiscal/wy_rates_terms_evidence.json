@@ -1,0 +1,20 @@
+{
+ "what": "RATES_WY reads (pipeline/terms_hunt.py); bodies in outputs/fiscal_terms/raw/<sha256>.bin",
+ "reads": {
+  "fiscal_wy_tax_rates": [
+   {
+    "url": "https://revenue.wyo.gov/",
+    "accessed_utc": "2026-12-10T23:47:59Z",
+    "verdict": "read",
+    "bytes": 153174,
+    "sha256": "04b8c708d619bccea49e638118e5b14f31122edbdab472216e07c4af09090cb7"
+   },
+   {
+    "url": "https://wyoleg.gov/statutes/compress/title39.pdf",
+    "accessed_utc": "2026-12-10T23:48:05Z",
+    "guard_basis": "access_extra.yaml:bills/watch.py (D-442 bill watch: the Wyoming Legislature's bill lists and API) (No terms, disclaimer, legal or policy link on the home page (wyoleg.gov, read through the guard 2026-11-29; bills/watch/terms_reviews.json WY); official legislative records, public; no clause restricti",
+    "verdict": "guard allows (check only; no data read)"
+   }
+  ]
+ }
+}

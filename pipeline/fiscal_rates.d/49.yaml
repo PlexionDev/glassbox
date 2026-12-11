@@ -1,0 +1,64 @@
+fips: "49"
+usps: ut
+status: complete
+status_reason: Sales and income tax rates read from the Utah Code on le.utah.gov, and no transfer tax chapter in its tax title, said so from the same code.
+evidence: validation/fiscal/ut_rates_terms_evidence.json
+source:
+  id: fiscal_ut_tax_rates
+  name: Utah Code sections on individual income tax and sales and use tax rates (le.utah.gov), for the fiscal calculation
+  publisher: State of Utah, Legislature (Office of Legislative Research and General Counsel)
+  fiscal_only: true
+  url: https://le.utah.gov/xcode/Title59/59.html
+  files: "Utah Code pages (HTML), as listed in pipeline/fiscal_rates.d/49.yaml pages"
+  license: Official statute text, a public record; statutory tax rates are facts of law (Utah Code 59-10-104, 59-12-103), stated with citation
+  license_status: conditional-documented
+  conditions: >-
+    The Utah Legislature terms of use let anyone view, copy or distribute the information and bar commercial use or
+    publication for commercial gain only without proper attribution of source; nothing restricts automated access.
+    Only statutory rates are used, each cited to its section (validation/fiscal/ut_rates_terms_evidence.json).
+  terms_url: https://le.utah.gov/documents/disclaimer.htm
+  version: "Pages as read 2026-12-10"
+  access_date: 2026-12-10
+  access_method: http_download
+  cleaning: >-
+    Rates read from the statute pages and checked in code against the stated text (pipeline/fiscal_rates.d/49.yaml).
+  limitations: >-
+    Local sales tax rates are not read; the Tax Commission's income tax site (incometax.utah.gov) refuses the guard by
+    robots, so its published figures are not read.
+access:
+  - host: le.utah.gov
+    used_by: pipeline/fiscal_fetch.py (D-460 follow-up; Utah Code sections on state tax rates for the fiscal calculation)
+    terms_basis: "Utah Legislature terms of use (le.utah.gov/documents/disclaimer.htm, read 2026-12-10 through the guard, validation/fiscal/ut_rates_terms_evidence.json): anyone 'may view, copy, or distribute information'; commercial use only 'without proper attribution of source' is barred; no clause restricts automated access; only statutory tax rates (facts of law) are used, each cited to its section; robots.txt checked by the guard"
+pages:
+  - {url: "https://le.utah.gov/xcode/Title59/Chapter10/C59-10-S104_2026050620260506.html", file: "C59-10-S104.html"}
+  - {url: "https://le.utah.gov/xcode/Title59/Chapter12/C59-12-S103_2026050620260701.html", file: "C59-12-S103.html"}
+  - {url: "https://le.utah.gov/xcode/Title59/C59_1800010118000101.html", file: "C59.html"}
+rates_entry:
+  name: Utah
+  rates:
+    personal_income_tax:
+      value: 0.0445
+      label: measured
+      source: fiscal_ut_tax_rates (Utah Code 59-10-104, Tax basis, tax rate, exemption, effective January 1, 2026)
+      page: C59-10-S104.html
+      must_contain: ["59-10-104. Tax basis -- Tax rate -- Exemption.", "Effective 1/1/2026", "(a) the resident individual's state taxable income for that taxable year; and (b) 4.45%."]
+      citation: Utah Code 59-10-104(2), as amended by Chapter 250, 2026 General Session
+      note: The flat rate on state taxable income from 2026; the taxpayer tax credit, which takes back part of the tax for lower incomes, is not read, so the rate leans slightly high.
+    sales_use_tax_state:
+      value: 0.0485
+      label: measured
+      source: fiscal_ut_tax_rates (Utah Code 59-12-103, Sales and use tax base and rates, effective July 1, 2026)
+      page: C59-12-S103.html
+      must_contain: ["Effective 7/1/2026", "a state tax imposed on the transaction at a tax rate equal to the sum of: (A) 4.70%; (B) the rate specified in Subsection (6)(a)", "(6) (a) The rate specified in this Subsection (6) is 0.15%."]
+      citation: Utah Code 59-12-103(2)(a)(i)(A) and (B), and (6)(a)
+      note: The state rate of 4.70 percent plus 0.15 percent, applied to building materials as for the other states; Utah rules on how contractors are taxed on materials were not read. The supplemental state sales tax charged in some places and local sales taxes are not added.
+  levies_none:
+    realty_transfer_tax_state:
+      why: Utah levies no real estate transfer tax; Title 59 (Revenue and Taxation) of its code has no transfer tax chapter.
+      source: fiscal_ut_tax_rates (Utah Code Title 59 table of chapters)
+      page: C59.html
+      must_contain: ["Utah Code Title 59 Revenue and Taxation Chapter 1 General Taxation Policies Chapter 2 Property Tax Act", "Chapter 10 Individual Income Tax Act Chapter 12 Sales and Use Tax Act"]
+      must_not_match: "Chapter [0-9]+[a-z]? [A-Za-z ,]*(Transfer|Conveyance|Deed|Recordation)"
+      citation: Utah Code Title 59, chapters 1 to 38
+  not_read:
+    local_sales_tax: County, city and special district sales tax rates are not read in this pass, so local sales tax on materials is not counted.

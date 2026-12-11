@@ -1,0 +1,83 @@
+fips: "54"
+usps: wv
+status: complete
+status_reason: Sales and income tax read from the West Virginia Code; the former state transfer tax became a county tax from July 1, 2025, so the state levies none.
+evidence: validation/fiscal/wv_rates_terms_evidence.json
+source:
+  id: fiscal_wv_tax_rates
+  name: West Virginia Tax Division tax pages and West Virginia Code sections (sales and use tax, personal income tax, real estate transfer excise tax) for the fiscal calculation
+  publisher: State of West Virginia, Department of Revenue, Tax Division; West Virginia Legislature
+  fiscal_only: true
+  url: https://tax.wv.gov/
+  files: "West Virginia Tax Division pages and West Virginia Code sections, as listed in pipeline/fiscal_rates.d/54.yaml pages"
+  license: Public government record; statutory tax rates are facts of law (W. Va. Code chapter 11), stated with citation
+  license_status: conditional-documented
+  conditions: >-
+    The Tax Division's Privacy Information page (its information disclaimer) says information on its websites is
+    intended to provide the public with convenient access to public information, and the Legislature's Terms of Use
+    and Disclaimer page says its site is intended to provide immediate access to public information; neither restricts
+    reading, automated access or reuse. Only statutory rates are used, each cited
+    (validation/fiscal/wv_rates_terms_evidence.json).
+  terms_url: https://tax.wv.gov/About/Privacy/Pages/Privacy.aspx
+  version: "Pages as read 2026-12-10"
+  access_date: 2026-12-10
+  access_method: http_download
+  cleaning: >-
+    Rates read from the pages and checked in code against the stated text (pipeline/fiscal_rates.d/54.yaml).
+  limitations: >-
+    Only the rates in pipeline/fiscal_rates.d/54.yaml rates_entry are read; every other tax line is listed there under
+    not_read with its reason.
+access:
+  - host: tax.wv.gov
+    used_by: pipeline/fiscal_fetch.py (D-460 follow-up; West Virginia Tax Division tax rate pages for the fiscal calculation)
+    terms_basis: "West Virginia Tax Division Privacy Information page (tax.wv.gov/About/Privacy/Pages/Privacy.aspx, read 2026-12-10 through the guard, validation/fiscal/wv_rates_terms_evidence.json): information on its websites 'is intended to provide the public with convenient access to public information'; no clause restricts reading or automated access; only statutory tax rates (facts of law) are used, each cited to its page and statute; robots.txt checked by the guard"
+  - host: code.wvlegislature.gov
+    used_by: pipeline/fiscal_fetch.py (D-460 follow-up; West Virginia Code sections on tax rates for the fiscal calculation)
+    terms_basis: "West Virginia Legislature Web Site Terms of Use and Disclaimer (www.wvlegislature.gov/termsofuse.cfm, read 2026-12-10 through the guard, validation/fiscal/wv_rates_terms_evidence.json): information 'is intended to provide immediate access to public information'; only attempts to defeat security or interfere with the system are prohibited; no clause restricts reading or automated access; only statutory tax rates (facts of law) are used, each cited; robots.txt checked by the guard"
+pages:
+  - {url: "https://code.wvlegislature.gov/11-21-4j/", file: "wvc-11-21-4j.html"}
+  - {url: "https://code.wvlegislature.gov/11-21-16/", file: "wvc-11-21-16.html"}
+  - {url: "https://code.wvlegislature.gov/11-15-3/", file: "wvc-11-15-3.html"}
+  - {url: "https://code.wvlegislature.gov/11-22-2/", file: "wvc-11-22-2.html"}
+rates_entry:
+  name: West Virginia
+  rates:
+    personal_income_tax:
+      value: null
+      label: estimated
+      why_estimated: The brackets and personal exemptions are statutory; West Virginia has no standard deduction, so none is taken. The household the rate is worked out for (the county median household income, married couples filing jointly and other households singly, no dependents) is an assumption, applied to construction wages. Further rate cuts that the law triggers from revenue in later years are not counted.
+      source: fiscal_wv_tax_rates (West Virginia Code 11-21-4j, rate of tax for taxable years from January 1, 2026; 11-21-16, personal exemptions)
+      page: wvc-11-21-4j.html
+      must_contain:
+        - "For taxable years beginning on and after January 1, 2026, the tax imposed by §11-21-3 of this code"
+        - "Not over $10,000 2.11% of the taxable income Over $10,000 but not over $25,000 $211 plus 2.81% of excess over $10,000 Over $25,000 but not over $40,000 $632.50 plus 3.16% of excess over $25,000 Over $40,000 but not over $60,000 $1,106.50 plus 4.22% of excess over $40,000 Over $60,000 $1,950.50 plus 4.58% of excess over $60,000"
+      also:
+        wvc-11-21-16.html:
+          - "with respect to any taxable year beginning on or after January 1, 1987, said exemption shall be $2,000."
+      citation: W. Va. Code 11-21-4j(a) (rates and brackets, the same table for single and joint returns); 11-21-16(a) (personal exemption of $2,000 each)
+      brackets:
+        single: [[10000, 0.0211], [25000, 0.0281], [40000, 0.0316], [60000, 0.0422], [null, 0.0458]]
+        joint: [[10000, 0.0211], [25000, 0.0281], [40000, 0.0316], [60000, 0.0422], [null, 0.0458]]
+      standard_deduction: {single: 0, joint: 0}
+      exemption: {single: 2000, joint: 4000}
+      income_basis: ACS 2020-2024 5-year B19013 (median household income) and B11001 (married-couple share of households), county
+    sales_use_tax_state:
+      value: 0.06
+      label: measured
+      source: fiscal_wv_tax_rates (West Virginia Code 11-15-3, consumers sales and service tax)
+      page: wvc-11-15-3.html
+      must_contain: "The general consumers sales and service tax imposed by this article shall be at the rate of six cents on the dollar of sales or services"
+      citation: W. Va. Code 11-15-3(b)
+      note: Applied to building materials as for the other states; West Virginia guidance on how contractors are taxed on materials was not read. Municipal sales taxes are not added.
+  levies_none:
+    realty_transfer_tax_state:
+      why: West Virginia's excise tax on transferring real estate ($1.10 for each $500 of value) has been a county tax kept by the county since July 1, 2025, so no state transfer tax is counted.
+      source: fiscal_wv_tax_rates (West Virginia Code 11-22-2, excise tax on the privilege of transferring real property)
+      page: wvc-11-22-2.html
+      must_contain:
+        - "an excise tax upon the privilege of transferring title to real estate at the rate of $1.10 for each $500 value or fraction thereof"
+        - "That beginning July 1, 2025, the excise tax collected pursuant to this subsection shall be a county excise tax retained by the county wherein the tax was collected"
+      citation: W. Va. Code 11-22-2(a)
+  not_read:
+    local_sales_tax: Municipal sales tax rates are not read in this pass, so local sales tax on materials is not counted.
+    realty_transfer_tax_local: West Virginia's county transfer taxes (at least $1.65 for each $500 of value, more where a county has raised its share) go to the county, and the calculation counts local transfer tax only for municipalities and school districts, so county transfer tax on resales is not counted.

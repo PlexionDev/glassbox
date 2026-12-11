@@ -1,0 +1,13 @@
+fips: "45"
+usps: sc
+status: unclear_terms
+status_reason: The Department of Revenue site posts only a privacy statement, while the terms of the state portal it sits under forbid screen scraping and reproduction without permission; the Legislature's site lets the Code text be copied but says its information is intended for personal, not commercial, uses.
+evidence: validation/fiscal/sc_rates_terms_evidence.json
+rates_entry:
+  name: South Carolina
+  rates: {}
+  not_read:
+    _all: South Carolina's tax rates are not read, because the terms of the state web portal that holds the Department of Revenue site forbid screen scraping and copying without permission, and the Legislature's site says its information is intended for personal use.
+    sales_use_tax_state: South Carolina's sales and use tax rate is not read, because the terms that cover the Department of Revenue site forbid screen scraping and copying without permission and the Legislature's site limits its information to personal use, so sales tax on materials is not counted.
+    personal_income_tax: South Carolina's income tax rates are not read, because the terms that cover the Department of Revenue site forbid screen scraping and copying without permission and the Legislature's site limits its information to personal use, so income tax on construction wages is not counted.
+    realty_transfer_tax_state: South Carolina's deed recording fee is not read, because the terms that cover the Department of Revenue site forbid screen scraping and copying without permission and the Legislature's site limits its information to personal use, so no transfer tax on resales is counted.

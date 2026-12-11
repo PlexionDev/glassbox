@@ -1,0 +1,39 @@
+{
+ "what": "RATES_MI reads (pipeline/terms_hunt.py); bodies in outputs/fiscal_terms/raw/<sha256>.bin",
+ "reads": {
+  "fiscal_mi_tax_rates": [
+   {
+    "url": "https://www.michigan.gov/policies",
+    "accessed_utc": "2026-12-10T23:33:55Z",
+    "verdict": "refused by guard",
+    "reason": "https://www.michigan.gov/robots.txt: robots unreadable (HTTP 403)"
+   },
+   {
+    "url": "https://www.michigan.gov/taxes/iit/tax-guidance/tax-year-info/tax-year-2025-guidance",
+    "accessed_utc": "2026-12-10T23:33:55Z",
+    "verdict": "refused by guard",
+    "reason": "https://www.michigan.gov/robots.txt: robots unreadable (HTTP 403)"
+   },
+   {
+    "url": "https://legislature.mi.gov/Home/AcceptableUse",
+    "accessed_utc": "2026-12-10T23:33:58Z",
+    "verdict": "read",
+    "bytes": 17596,
+    "sha256": "6f6a403bbd58a5062c10eb75dc42426b9bc674f3f2ec1dd4415234ebe07e30e3"
+   },
+   {
+    "url": "https://legislature.mi.gov/Home/AutomatedDataCollectionPolicy",
+    "accessed_utc": "2026-12-10T23:34:13Z",
+    "verdict": "read",
+    "bytes": 19917,
+    "sha256": "3cfccc5844ae2624f08f732679cdb1b5444212834696d0a33e12def785c1e378"
+   },
+   {
+    "url": "https://legislature.mi.gov/Laws/MCL?objectName=mcl-206-51",
+    "accessed_utc": "2026-12-10T23:34:27Z",
+    "guard_basis": "access_extra.yaml:bills/watch.py (D-442 bill watch: the Legislature's bill update feed and LITWebServices) (as www.legislature.mi.gov above (the same Automated Data Collection Policy names these resources); robots.txt read: no rules)",
+    "verdict": "guard allows (check only; no data read)"
+   }
+  ]
+ }
+}

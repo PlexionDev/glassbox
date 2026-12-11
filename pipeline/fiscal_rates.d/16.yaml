@@ -1,0 +1,71 @@
+fips: "16"
+usps: id
+status: partial
+status_reason: Sales and use tax and the income tax rate schedule and standard deduction are read; whether Idaho taxes real estate transfers is not stated on the pages read.
+evidence: validation/fiscal/id_rates_terms_evidence.json
+source:
+  id: fiscal_id_tax_rates
+  name: Idaho State Tax Commission pages (individual income tax rate schedule, 2025 Form 40, sales and use tax basics guide) for the fiscal calculation
+  publisher: State of Idaho, Idaho State Tax Commission
+  fiscal_only: true
+  url: https://tax.idaho.gov/
+  files: "Idaho State Tax Commission pages, as listed in pipeline/fiscal_rates.d/16.yaml pages"
+  license: Public government record; statutory tax rates are facts of law (Idaho Code 63-3024, 63-3619, 63-3621), stated with citation
+  license_status: conditional-documented
+  conditions: >-
+    The Idaho State Tax Commission privacy policy and the Idaho.gov privacy policy and legal notices (linked from every
+    Tax Commission page) cover what visitors submit, trademarks and copyright complaints; no clause restricts reading,
+    automated access or reuse of public information. Only the published statutory rates are used, each cited to its
+    page and statute (validation/fiscal/id_rates_terms_evidence.json).
+  terms_url: https://idaho.gov/about-us/legal-notices/
+  version: "Pages as read 2026-12-10"
+  access_date: 2026-12-10
+  access_method: http_download
+  cleaning: >-
+    Rates read from the pages and checked in code against the stated text (pipeline/fiscal_rates.d/16.yaml).
+  limitations: >-
+    Local option sales taxes (resort cities) are not read. Whether Idaho taxes real estate transfers is not stated on
+    the pages read. The income tax schedule is the latest published (2025); income tax credits (the grocery credit
+    among them) are not counted.
+access:
+  - host: tax.idaho.gov
+    used_by: pipeline/fiscal_fetch.py (D-460 follow-up; Idaho State Tax Commission tax rate pages for the fiscal calculation)
+    terms_basis: "Idaho State Tax Commission privacy policy and the Idaho.gov privacy policy and legal notices it links (tax.idaho.gov/about-us/privacy-policy, idaho.gov/about-us/privacy-policy, idaho.gov/about-us/legal-notices, read 2026-12-10 through the guard, validation/fiscal/id_rates_terms_evidence.json): they cover visitor data, trademarks and copyright complaints; no terms of use page restricts reading or automated access; only statutory tax rates (facts of law) are used, each cited to its page and statute; robots.txt checked by the guard"
+pages:
+  - {url: "https://tax.idaho.gov/taxes/income-tax/individual-income/individual-income-tax-rate-schedule/", file: "income-tax-rate-schedule.html"}
+  - {url: "https://tax.idaho.gov/document-mngr/forms_EFO00089", file: "form40_2025.pdf"}
+  - {url: "https://tax.idaho.gov/taxes/sales-use/online-guide/", file: "sales-use-online-guide.html"}
+rates_entry:
+  name: Idaho
+  rates:
+    personal_income_tax:
+      value: null
+      label: estimated
+      why_estimated: The rate schedule and standard deductions are the Idaho State Tax Commission's published 2025 figures (a single 5.3 percent rate above a zero rate band); the household the rate is worked out for (the county median household income, married couples filing jointly and other households singly, no dependents, standard deduction) is an assumption, applied to construction wages. Idaho has no personal exemption. Income tax credits, the grocery credit among them, are not counted, so the rate leans high. The 2025 schedule is the latest the Tax Commission publishes; any later change in law for the model's years is not read.
+      source: fiscal_id_tax_rates (Idaho State Tax Commission, Individual Income Tax Rate Schedule page; 2025 Form 40, standard deduction)
+      page: income-tax-rate-schedule.html
+      must_contain:
+        - "Year 2025 Single At least No more than Tax rate $1 $4,811 0.0% $4,812 5.3% Married At least No more than Tax rate $1 $9,622 0.0% $9,623 5.3%"
+      also:
+        form40_2025.pdf:
+          - "Form 40 2025"
+          - "Standard Deduction for Most People Single or Married Filing Separately: $15,750 Head of Household: $23,625 Married Filing Jointly or Qualifying Surviving Spouse: $31,500"
+      citation: Idaho Code 63-3024 (rate), as published by the Idaho State Tax Commission for tax year 2025; standard deduction as stated on the 2025 Form 40
+      brackets:
+        single: [[4811, 0.0], [null, 0.053]]
+        joint: [[9622, 0.0], [null, 0.053]]
+      standard_deduction: {single: 15750, joint: 31500}
+      exemption: {single: 0, joint: 0}
+      income_basis: ACS 2020-2024 5-year B19013 (median household income) and B11001 (married-couple share of households), county
+      screen_note: Uses the latest schedule the Idaho State Tax Commission publishes (2025); any later rate change is not counted.
+    sales_use_tax_state:
+      value: 0.06
+      label: measured
+      source: fiscal_id_tax_rates (Idaho State Tax Commission, Sales and Use Taxes Basics Guide)
+      page: sales-use-online-guide.html
+      must_contain: "Idaho’s sales tax rate is 6% . Idaho’s use tax rate is also 6% ."
+      citation: Idaho Code 63-3619 (sales tax) and 63-3621 (use tax)
+      note: Applied to building materials as for the other states; Idaho guidance on how contractors are taxed on materials was not read. Local option sales taxes are not added.
+  not_read:
+    local_sales_tax: Local option sales taxes, which some Idaho resort cities levy, are not read, so local sales tax on materials is not counted.
+    realty_transfer_tax_state: Whether Idaho taxes real estate transfers is not stated on the State Tax Commission pages read, so no transfer tax on resales is counted.

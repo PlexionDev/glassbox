@@ -1,0 +1,75 @@
+fips: "38"
+usps: nd
+status: partial
+status_reason: The state sales and use tax rate and the income tax brackets are read; whether North Dakota taxes real estate transfers is not read from any page.
+evidence: validation/fiscal/nd_rates_terms_evidence.json
+source:
+  id: fiscal_nd_tax_rates
+  name: North Dakota Office of State Tax Commissioner tax pages and publications (sales and use tax, individual income tax) for the fiscal calculation
+  publisher: State of North Dakota, Office of State Tax Commissioner
+  fiscal_only: true
+  url: https://www.tax.nd.gov/
+  files: "North Dakota Office of State Tax Commissioner pages and publications, as listed in pipeline/fiscal_rates.d/38.yaml pages"
+  license: Public government record; statutory tax rates are facts of law (N.D.C.C. 57-39.2-02.1 and 57-38-30.3), stated with citation
+  license_status: conditional-documented
+  conditions: >-
+    The Disclaimer page says information may be incorrect or not current and is relied on at the user's own risk, that
+    the official copy is kept in the Commissioner's files, and that links are not endorsements; it sets no restriction
+    on reading, reuse or automated access, and the footer carries a copyright notice of the Office; only the published
+    statutory rates are used, each cited to its page and statute (validation/fiscal/nd_rates_terms_evidence.json).
+  terms_url: https://www.tax.nd.gov/disclaimer
+  version: "Pages as read 2026-12-10"
+  access_date: 2026-12-10
+  access_method: http_download
+  cleaning: >-
+    Rates read from the pages and checked in code against the stated text (pipeline/fiscal_rates.d/38.yaml).
+  limitations: >-
+    City and county sales tax rates are not read.
+access:
+  - host: www.tax.nd.gov
+    used_by: pipeline/fiscal_fetch.py (D-460 follow-up; North Dakota Office of State Tax Commissioner tax rate pages for the fiscal calculation)
+    terms_basis: "North Dakota Office of State Tax Commissioner Disclaimer page (www.tax.nd.gov/disclaimer, read 2026-12-10 through the guard, validation/fiscal/nd_rates_terms_evidence.json): 'Portions of the information contained in this website may be incorrect or not current'; 'The official copy of any information contained in this website is maintained in the files of the Office of State Tax Commissioner'; no clause restricts reading or automated access; only statutory tax rates (facts of law) are used, each cited to its page and statute; robots.txt checked by the guard"
+pages:
+  - {url: "https://www.tax.nd.gov/individual-income-tax", file: "individual-income-tax.html"}
+  - {url: "https://www.tax.nd.gov/sales-and-use-tax", file: "sales-and-use-tax.html"}
+  - {url: "https://www.tax.nd.gov/sites/www/files/documents/forms/individual/2025-iit/2025-individual-income-tax-booklet.pdf", file: "2025-individual-income-tax-booklet.pdf"}
+  - {url: "https://www.tax.nd.gov/sites/www/files/documents/guidelines/business/sales-use/contractors-1.pdf", file: "contractors-1.pdf"}
+rates_entry:
+  name: North Dakota
+  rates:
+    personal_income_tax:
+      value: null
+      label: estimated
+      why_estimated: The brackets are the Office of State Tax Commissioner's published 2025 figures; the household the rate is worked out for (the county median household income, married couples filing jointly and other households singly, no dependents) is an assumption, applied to construction wages. North Dakota starts from federal taxable income, so the federal standard deduction applies, but no page read states its amount, so it is taken as 0 and the rate leans high. The 2025 schedule is the latest the Office publishes; any later change for the model's years is not read.
+      source: fiscal_nd_tax_rates (North Dakota Office of State Tax Commissioner, Individual Income Tax page, 2025 tax rates; 2025 Individual Income Tax booklet)
+      page: individual-income-tax.html
+      must_contain:
+        - "The tax rates applicable to each filing status for the 2025 tax year are as follows:"
+        - "Over But not over Tax Rate $0 $48,475 0.00% $48,475 $244,825 1.95% $244,825 2.50% Married filing jointly and qualifying widow(er)"
+        - "Over But not over Tax Rate $0 $80,975 0.00% $80,975 $298,075 1.95% $298,075 2.50% Married filing separately"
+      also:
+        2025-individual-income-tax-booklet.pdf:
+          - "The starting point for computing North Dakota taxable income perpetually conforms to the computation of federal taxable income."
+      citation: N.D.C.C. 57-38-30.3 (rates and brackets), as published by the Office of State Tax Commissioner for tax year 2025; federal taxable income as the starting point as stated in the 2025 Individual Income Tax booklet
+      brackets:
+        single: [[48475, 0.0], [244825, 0.0195], [null, 0.025]]
+        joint: [[80975, 0.0], [298075, 0.0195], [null, 0.025]]
+      standard_deduction: {single: 0, joint: 0}
+      exemption: {single: 0, joint: 0}
+      income_basis: ACS 2020-2024 5-year B19013 (median household income) and B11001 (married-couple share of households), county
+      screen_note: Uses the latest schedule the North Dakota Office of State Tax Commissioner publishes (2025); any later change is not counted.
+    sales_use_tax_state:
+      value: 0.05
+      label: measured
+      source: fiscal_nd_tax_rates (North Dakota Office of State Tax Commissioner, Sales and Use Tax page; Sales Tax Contractors guideline)
+      page: sales-and-use-tax.html
+      must_contain: "State Sales Tax – The North Dakota sales tax rate is 5% for most retail sales."
+      also:
+        contractors-1.pdf:
+          - "A contractor or subcontractor entering any contract, except for a labor only contract, is regarded as the final user or consumer of all tangible personal property installed into real property."
+      citation: N.D.C.C. 57-39.2-02.1 (sales tax) and chapter 57-40.2 (use tax); contractors are the final consumers of materials installed into real property, as stated in the Office's contractors guideline
+      note: Applied to building materials; the Office's guideline says contractors are the final consumers of the materials they install and pay sales or use tax on them. City and county sales taxes are not added.
+  levies_none: {}
+  not_read:
+    local_sales_tax: City and county sales tax rates are not read in this pass, so local sales tax on materials is not counted.
+    realty_transfer_tax_state: Whether North Dakota taxes real estate transfers is not stated on any page read, so no transfer tax on resales is counted.

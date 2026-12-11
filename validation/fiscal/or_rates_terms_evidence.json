@@ -1,0 +1,31 @@
+{
+ "what": "RATES_OR reads (pipeline/terms_hunt.py); bodies in outputs/fiscal_terms/raw/<sha256>.bin",
+ "reads": {
+  "fiscal_or_tax_rates": [
+   {
+    "url": "https://www.oregon.gov/Pages/Terms-and-Conditions.aspx",
+    "accessed_utc": "2026-12-10T23:45:11Z",
+    "verdict": "read",
+    "bytes": 108554,
+    "sha256": "5d14603143ad9f2022135d13fedf4f965effb53b90c89ddf68d9e34d167f4eaf"
+   },
+   {
+    "url": "https://www.oregon.gov/dor/forms/FormsPubs/publication-or-17_101-431_2025.pdf",
+    "accessed_utc": "2026-12-10T23:45:19Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://www.oregonlegislature.gov/Pages/disclaimer.aspx",
+    "accessed_utc": "2026-12-10T23:47:26Z",
+    "verdict": "read",
+    "bytes": 116877,
+    "sha256": "2a91d47a7f9431161247c19805100054ffd23468976726cb99893b02e12c4668"
+   },
+   {
+    "url": "https://www.oregonlegislature.gov/bills_laws/Pages/OrConst.aspx",
+    "accessed_utc": "2026-12-10T23:47:35Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   }
+  ]
+ }
+}

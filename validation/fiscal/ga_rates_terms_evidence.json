@@ -1,0 +1,32 @@
+{
+ "what": "RATES_GA reads (pipeline/terms_hunt.py); bodies in outputs/fiscal_terms/raw/<sha256>.bin",
+ "reads": {
+  "fiscal_ga_tax_rates": [
+   {
+    "url": "https://dor.georgia.gov/",
+    "accessed_utc": "2026-12-10T23:42:43Z",
+    "verdict": "read",
+    "bytes": 157662,
+    "sha256": "980d1b753d414c4d6f5284cbb468580dcbdc3fec80d1a8ff5f1ac2c75b1665a7"
+   },
+   {
+    "url": "https://dor.georgia.gov/privacy",
+    "accessed_utc": "2026-12-10T23:42:51Z",
+    "verdict": "error",
+    "reason": "HTTPError: HTTP Error 404: Not Found"
+   },
+   {
+    "url": "https://georgia.gov/privacy-and-security",
+    "accessed_utc": "2026-12-10T23:42:52Z",
+    "verdict": "read",
+    "bytes": 74739,
+    "sha256": "73d94062ca19ab36be6d61c6e14e5f770d7f1c7579c2e3bf6863c947b976fac1"
+   },
+   {
+    "url": "https://dor.georgia.gov/taxes/important-tax-updates",
+    "accessed_utc": "2026-12-10T23:42:59Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   }
+  ]
+ }
+}

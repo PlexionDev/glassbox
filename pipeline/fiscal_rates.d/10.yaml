@@ -1,0 +1,91 @@
+fips: "10"
+usps: de
+status: complete
+status_reason: Income tax brackets and the state realty transfer tax are read from the Delaware Code; Delaware levies no sales tax, said so by the Division of Revenue.
+evidence: validation/fiscal/de_rates_terms_evidence.json
+source:
+  id: fiscal_de_tax_rates
+  name: Delaware Code, Title 30 (State Taxes), chapters 11 (personal income tax) and 54 (realty transfer tax), and the Delaware Division of Revenue gross receipts tax page, for the fiscal calculation
+  publisher: State of Delaware, Division of Legislative Services (Delaware Code) and Department of Finance, Division of Revenue
+  fiscal_only: true
+  url: https://delcode.delaware.gov/
+  files: "Delaware Code and Division of Revenue pages, as listed in pipeline/fiscal_rates.d/10.yaml pages"
+  license: Public government record; statutory tax rates are facts of law (30 Del. C. 1102, 1108, 1110, 5402), stated with citation
+  license_status: conditional-documented
+  conditions: >-
+    The Delaware Code site (delcode.delaware.gov) states that its code is an official version of the State of Delaware
+    statutory code and carries a disclaimer of warranty and liability only; the Delaware.gov privacy policy, the only
+    policy page linked from the Division of Revenue site, covers what visitors submit and sets no restriction on reading,
+    automated access or reuse. Only the statutory rates are used, each cited to its page and statute
+    (validation/fiscal/de_rates_terms_evidence.json).
+  terms_url: https://delcode.delaware.gov/
+  version: "Pages as read 2026-12-10 (Delaware Code as of October 1, 2026)"
+  access_date: 2026-12-10
+  access_method: http_download
+  cleaning: >-
+    Rates read from the pages and checked in code against the stated text (pipeline/fiscal_rates.d/10.yaml).
+  limitations: >-
+    Local realty transfer taxes (set by each county and town) are not read; the state share is. Delaware levies no
+    sales tax at any level. The personal income tax credit ($110 for each exemption) and local wage taxes are not
+    counted.
+access:
+  - host: delcode.delaware.gov
+    used_by: pipeline/fiscal_fetch.py (D-460 follow-up; Delaware Code, Title 30, personal income tax and realty transfer tax chapters, for the fiscal calculation)
+    terms_basis: "Delaware Code site home page (delcode.delaware.gov, read 2026-12-10 through the guard, validation/fiscal/de_rates_terms_evidence.json): the code shown is 'considered an official version of the State of Delaware statutory code'; its disclaimer covers warranty and liability only; no clause restricts reading or automated access; only statutory tax rates (facts of law) are used, each cited to its section; robots.txt checked by the guard"
+  - host: revenue.delaware.gov
+    used_by: pipeline/fiscal_fetch.py (D-460 follow-up; Delaware Division of Revenue gross receipts tax page for the fiscal calculation)
+    terms_basis: "Delaware Division of Revenue home page and the Delaware.gov privacy policy it links (revenue.delaware.gov, delaware.gov/privacy-policy, read 2026-12-10 through the guard, validation/fiscal/de_rates_terms_evidence.json): no terms of use page is linked; the privacy policy covers what visitors submit and sets no restriction on reading or automated access; only the statement that Delaware levies no sales tax is used, cited to its page and statute; robots.txt checked by the guard"
+pages:
+  - {url: "https://delcode.delaware.gov/title30/c011/sc01/index.html", file: "title30_c011_sc01.html"}
+  - {url: "https://delcode.delaware.gov/title30/c011/sc02/index.html", file: "title30_c011_sc02.html"}
+  - {url: "https://delcode.delaware.gov/title30/c054/sc01/index.html", file: "title30_c054_sc01.html"}
+  - {url: "https://revenue.delaware.gov/doing-business-in-delaware/step-4-gross-receipts-taxes", file: "gross-receipts.html"}
+rates_entry:
+  name: Delaware
+  rates:
+    personal_income_tax:
+      value: null
+      label: estimated
+      why_estimated: The brackets and standard deductions are statutory and current (the Delaware Code as of October 1, 2026); the household the rate is worked out for (the county median household income, married couples filing jointly and other households singly, no dependents, standard deduction) is an assumption, applied to construction wages. Delaware gives a personal credit of $110 for each exemption instead of a deduction, which is not counted, so the rate leans high.
+      source: fiscal_de_tax_rates (Delaware Code, Title 30, chapter 11, subchapters I and II, sections 1102, 1108 and 1110)
+      page: title30_c011_sc01.html
+      must_contain:
+        - "(14) For taxable years beginning after December 31, 2013, the amount of tax shall be determined as follows: 2.2% of taxable income in excess of $2,000 but not in excess of $5,000; 3.9% of taxable income in excess of $5,000 but not in excess of $10,000; 4.8% of taxable income in excess of $10,000 but not in excess of $20,000; 5.2% of taxable income in excess of $20,000 but not in excess of $25,000; 5.55% of taxable income in excess of $25,000 but not in excess of $60,000; and 6.6% of taxable income in excess of $60,000."
+      also:
+        title30_c011_sc02.html:
+          - "(3) For taxable periods beginning after December 31, 1999, the standard deduction of a resident individual shall be $3,250, and the standard deduction of resident spouses shall be $6,500 if they file a joint return"
+          - "resident individuals shall be allowed a personal credit against the individual’s tax otherwise due under this chapter in the amount of: (1) $110 for each personal exemption"
+      must_not_match: "\\(15\\) For taxable years beginning"
+      citation: 30 Del. C. 1102(a)(14) (rates and brackets, the same for every filing status), 1108(a)(3) (standard deduction) and 1110(b) (personal credit)
+      brackets:
+        single: [[2000, 0.0], [5000, 0.022], [10000, 0.039], [20000, 0.048], [25000, 0.052], [60000, 0.0555], [null, 0.066]]
+        joint: [[2000, 0.0], [5000, 0.022], [10000, 0.039], [20000, 0.048], [25000, 0.052], [60000, 0.0555], [null, 0.066]]
+      standard_deduction: {single: 3250, joint: 6500}
+      exemption: {single: 0, joint: 0}
+      income_basis: ACS 2020-2024 5-year B19013 (median household income) and B11001 (married-couple share of households), county
+    realty_transfer_tax_state:
+      value: 0.025
+      label: measured
+      source: fiscal_de_tax_rates (Delaware Code, Title 30, chapter 54, section 5402)
+      page: title30_c054_sc01.html
+      must_contain:
+        - "a realty transfer tax at the rate of 3 percent of the value of the property represented by such document, unless the municipality or county where the property is located has enacted the full 1½ percent realty transfer tax authorized by § 1601 of Title 22 or § 8102 of Title 9, in which case 2½ percent"
+        - "Said tax is to be apportioned equally between grantor and grantee."
+      citation: 30 Del. C. 5402(a)
+      note: The state rate is 2.5 percent where the county or town levies the full 1.5 percent local tax and 3 percent where it does not; 2.5 percent is used everywhere, so places without the full local tax lean low by 0.5 percent of the price. The first time buyer reduction is not counted.
+  levies_none:
+    sales_use_tax_state:
+      why: Delaware levies no state sales tax; it taxes the gross receipts of sellers instead, which is not a tax on the buyer of building materials and is not counted here.
+      source: fiscal_de_tax_rates (Delaware Division of Revenue, Doing Business in Delaware, Step 4, gross receipts taxes)
+      page: gross-receipts.html
+      must_contain: "Delaware does not impose a state or local sales tax, but does impose a gross receipts tax on the seller of goods"
+      citation: Delaware Division of Revenue, Doing Business in Delaware, Step 4 (gross receipts taxes)
+    local_sales_tax:
+      why: Delaware counties and towns levy no sales tax, as the Division of Revenue states.
+      source: fiscal_de_tax_rates (Delaware Division of Revenue, Doing Business in Delaware, Step 4, gross receipts taxes)
+      page: gross-receipts.html
+      must_contain: "Delaware does not impose a state or local sales tax"
+      citation: Delaware Division of Revenue, Doing Business in Delaware, Step 4
+  not_read:
+    realty_transfer_tax_local: County and town realty transfer tax rates (up to 1.5 percent, set by each county and town) are not read place by place, so the local transfer tax on resales is not counted.
+    local_income_tax: Local taxes on wages, where a Delaware city levies one, are not read, so local income tax on construction wages is not counted.

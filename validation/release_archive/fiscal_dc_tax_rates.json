@@ -1,0 +1,9 @@
+{
+  "source_id": "fiscal_dc_tax_rates",
+  "note": "terms_basis and release_label values starting '#' are keys of 'texts' in the index",
+  "releases": [
+    {"source_id":"fiscal_dc_tax_rates","file":"income-tax-rates.html","url":"https://otr.cfo.dc.gov/page/dc-individual-and-fiduciary-income-tax-rates","downloaded_at":"2026-12-10T23:42:19.749063+00:00","download_date":"2026-12-10","date_basis":"recorded at acquisition","archived_at":"2026-12-10T23:42:19.749162+00:00","sha256":"e6f77f6c6c646525ecf1b67d018cfa9651f2e8826e484298ff2acfa674b3e530","bytes":98845,"archive_path":"fiscal_dc_tax_rates/2026-12-10/income-tax-rates.html","release_label":"#1f0bd53d25","publisher_last_modified":"Thu, 10 Dec 2026 21:38:28 GMT","terms_basis":"#164189cfdd"},
+    {"source_id":"fiscal_dc_tax_rates","file":"notice-oct-1-2026-tax-changes.html","url":"https://otr.cfo.dc.gov/release/notice-oct-1-2026-tax-changes","downloaded_at":"2026-12-10T23:42:22.458951+00:00","download_date":"2026-12-10","date_basis":"recorded at acquisition","archived_at":"2026-12-10T23:42:22.458984+00:00","sha256":"8e00ff8df0b9e03a99cb2b1d540747a8c22c63b83b36e4237d81419aac1addaa","bytes":106937,"archive_path":"fiscal_dc_tax_rates/2026-12-10/notice-oct-1-2026-tax-changes.html","release_label":"#1f0bd53d25","publisher_last_modified":"Thu, 10 Dec 2026 21:42:28 GMT","terms_basis":"#164189cfdd"},
+    {"source_id":"fiscal_dc_tax_rates","file":"rod-faqs.html","url":"https://otr.cfo.dc.gov/page/rod-faqs","downloaded_at":"2026-12-10T23:42:24.727969+00:00","download_date":"2026-12-10","date_basis":"recorded at acquisition","archived_at":"2026-12-10T23:42:24.728005+00:00","sha256":"1e98cc1f6fba4c8e9e946f881dc1b15f59e92d5aa0afed9b39abc6d6fd750fbd","bytes":109525,"archive_path":"fiscal_dc_tax_rates/2026-12-10/rod-faqs.html","release_label":"#1f0bd53d25","publisher_last_modified":"Thu, 10 Dec 2026 21:40:04 GMT","terms_basis":"#164189cfdd"}
+  ]
+}
