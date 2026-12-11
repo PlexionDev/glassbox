@@ -1,34 +1,38 @@
 {
  "about": "SHA-256 of each reviewed Pennsylvania bill's text after normalization (app/scripts/bill-text-hashes.ts). A pasted text shows that bill's reviewed answer only when its normalized hash matches and it names the bill's number.",
- "normalization": "app/lib/billText.ts normalizeBillText: page and line tags, bill and printer's number phrases removed; quotes and dashes unified; lowercased; whitespace collapsed",
+ "normalization": "app/lib/billText.ts normalizeBillText: page and line tags, the PDF's margin line numbers and page footers, hyphens at line wraps and inside words, bill and printer's number phrases removed; quotes and dashes unified; lowercased; whitespace collapsed",
  "bills": [
   {
    "policy": "hb2186",
    "number": "HB 2186",
    "pn": "3373",
    "source": "bills/sources/HB2186_PN3373.txt",
-   "sha256": "c1f02e2830efd1a09ab88da44916e21fe5f684ad9933fe881a367b1a7c4179b7"
+   "sha256": "066f6d1d51b01d2e9887634ae6f0e83aee030b4ef41a71464bb3dd07fe5439ab",
+   "outcome": "died at the end of the 2025 to 2026 session; analyzed as a proposal"
   },
   {
    "policy": "sb1346",
    "number": "SB 1346",
    "pn": "1747",
    "source": "bills/sources/SB1346_PN1747.txt",
-   "sha256": "55fd8e2f902ab39609c624064c98f34fb6b550d68d4282a75852f307cc0cfc9d"
+   "sha256": "9e0e28a9b26499203aaba190158fb3554b97aa4351c9071ceaff0386b55230bb",
+   "outcome": "died at the end of the 2025 to 2026 session; analyzed as a proposal"
   },
   {
    "policy": "hb2185",
    "number": "HB 2185",
    "pn": "2841",
    "source": "bills/sources/HB2185_PN2841.txt",
-   "sha256": "f339b60c9300970870e052825bc206558633556535f0b4f5b80923e1f3da44bb"
+   "sha256": "ba103f8c2699ceffb286e9bc2264043e0645d4d71dde6fb62fbeb05a979721e8",
+   "outcome": "died at the end of the 2025 to 2026 session; analyzed as a proposal"
   },
   {
    "policy": "hb2155",
    "number": "HB 2155",
    "pn": "2789",
    "source": "bills/sources/HB2155_PN2789.txt",
-   "sha256": "283d0750f955b459697fcb92a8c6f95750bddf82bc71010301073cd2d5751ca3"
+   "sha256": "283d0750f955b459697fcb92a8c6f95750bddf82bc71010301073cd2d5751ca3",
+   "outcome": "died at the end of the 2025 to 2026 session; analyzed as a proposal"
   }
  ]
 }

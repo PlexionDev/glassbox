@@ -12,7 +12,7 @@ import {
   ADJUSTED_LABEL, AUTO_LABEL, CONTRADICTION_LINE, NOT_MODELLED_LINE, OUT_OF_RANGE_LINE, figureAllowed, figureGate, leverHolds, mapBill, mappedLabel, partsOf, rangeText, sameLabel, sameNote, sameStored,
 } from "../../app/lib/billMapper.ts";
 import { parse } from "yaml";
-import { billNumbersIn, matchStoredBill, normalizeBillText, sameBillLine, sha256Hex, type BillTextsFile } from "../../app/lib/billText.ts";
+import { billNumbersIn, matchStoredBill, normalizeBillText, outcomeLine, sameBillLine, sha256Hex, type BillTextsFile } from "../../app/lib/billText.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const PUB = join(ROOT, "app", "public", "bundles");
@@ -314,7 +314,7 @@ test("same bill: the reviewed answer only for the bill's own text and number; on
   for (const n of ["judge_adu", "judge_contradict", "judge_mixed", "judge_offtopic"]) assert.equal(await matchStoredBill(FIX(`${n}.txt`), TEXTS), null, n);
   // the workspace shows the bill's own answer and status line for a match, never the mapped settings' run
   const ws = SRC("workspace", "Workspace.tsx");
-  assert.match(ws, /reviewed=\{\(p\) => <>[\s\S]*forecastFor\(ws, view\.geo, p as PolicyId, view\.economy\)\?\.addedFive[\s\S]*<EncodedBillStatus watch=\{watch\} state="PA" bill=\{p\} \/>/);
+  assert.match(ws, /reviewed=\{\(p\) => <>[\s\S]*?forecastFor\(ws, view\.geo, p as PolicyId, view\.economy\)\?\.addedFive/);
 });
 
 test("effective dates: a pure timing clause is a note and does not block; anything more in it stays strict", () => {
@@ -339,4 +339,73 @@ test("effective dates: a pure timing clause is a note and does not block; anythi
   const adu = mapBill(FIX("judge_adu.txt"));
   assert.ok(adu.proposals.some((x) => x.rule === "effective_date"));
   assert.equal(figureGate(adu, {}, F).show, false);
+});
+
+// ---------------------------------------------------------------- dead bills and PDF pastes
+const DIED = "died at the end of the 2025 to 2026 session; analyzed as a proposal";
+
+test("a matched bill shows Paul's died line, from the bill files, and is never called referred or pending", async () => {
+  const PA_BILLS = J(join(PUB, "pa", "bills.json")) as { bill_status: Record<string, { outcome: string }> };
+  for (const b of TEXTS.bills) {
+    assert.equal(b.outcome, DIED, b.number);
+    const rules = parse(readFileSync(join(ROOT, "bills", "rules", `${b.policy}.yaml`), "utf8")) as { status: { outcome: string } };
+    assert.equal(b.outcome, rules.status.outcome, `${b.number}: bills/rules`);
+    if (PA_BILLS.bill_status[b.number]) assert.equal(b.outcome, PA_BILLS.bill_status[b.number]!.outcome, `${b.number}: bills.json`);
+  }
+  const body = SOURCE("HB2186_PN3373.txt").replace(/\bp\d+ l\d+: ?/g, "");
+  const hit = (await matchStoredBill(`HOUSE BILL No. 2186\n${body}`, TEXTS))!;
+  const line = outcomeLine(hit)!;
+  assert.equal(line, "HB 2186 died at the end of the 2025 to 2026 session; analyzed as a proposal.");
+  assert.doesNotMatch(line, /referred|pending/i);
+  // the upload renders that line on a match, and the reviewed answer no longer carries the last-action line
+  const up = SRC("BillUpload.tsx");
+  assert.match(up, /data-bill-outcome=\{same\.policy\}[^\n]*\{outcomeLine\(same\)\}/);
+  const reviewed = SRC("workspace", "Workspace.tsx").match(/reviewed=\{\(p\) => <>[\s\S]*?<\/>\} /)![0];
+  assert.doesNotMatch(reviewed, /EncodedBillStatus|last_action|Last action|pending|Referred/);
+});
+
+/** HB 2186 as copied from the official PDF: the margin's line numbers (1 to 25 a page, from the source's page and line
+ * tags), a page footer, and words broken across lines with a hyphen. */
+function asPdf(src: string, footer = true): string {
+  const rows = src.split("\n").filter((l) => /^p\d+ l\d+:/.test(l)).map((l) => { const m = /^p(\d+) l(\d+): ?(.*)$/.exec(l)!; return { p: Number(m[1]), l: Number(m[2]), t: m[3]! }; });
+  // break the last long word of every seventh line across the wrap with a hyphen
+  rows.forEach((r, i) => {
+    const next = rows[i + 1];
+    if (i % 7 !== 3 || !next) return;
+    const m = /(\p{L}{8,})$/u.exec(r.t);
+    if (!m) return;
+    const w = m[1]!; const cut = Math.floor(w.length / 2);
+    r.t = `${r.t.slice(0, -w.length)}${w.slice(0, cut)}-`;
+    next.t = `${w.slice(cut)} ${next.t}`;
+  });
+  const out: string[] = ["HOUSE BILL", "No. 2186"];
+  let page = rows[0]!.p;
+  for (const r of rows) {
+    if (r.p !== page) { if (footer) out.push(`20250HB2186PN3373 - ${page} -`); page = r.p; }
+    out.push(`${r.l} ${r.t}`);
+  }
+  return out.join("\n");
+}
+
+test("PDF pastes: margin line numbers, page footers and wrap hyphens are formatting; the words must still match", async () => {
+  const pdf = asPdf(SOURCE("HB2186_PN3373.txt"));
+  assert.match(pdf, /\n1 Amending Title 53/);
+  assert.match(pdf, /-\n\d+ \p{L}/u, "the fixture breaks words at the wrap");
+  assert.equal((await matchStoredBill(pdf, TEXTS))?.number, "HB 2186");
+  // a changed word still fails, with the line numbers on
+  assert.equal(await matchStoredBill(pdf.replace("residential living unit", "residential sleeping unit"), TEXTS), null);
+  // a number pasted in the middle of a sentence is wording, not a margin number: it is never stripped, so it shows
+  const mid = pdf.replace(/(\n\d+ [^\n]*?\bmunicipality) (may not require owner-occupancy)/, "$1 12 $2");
+  assert.notEqual(mid, pdf);
+  assert.equal(await matchStoredBill(mid, TEXTS), null);
+  // a changed section number at the start of a line, after the margin's own number, is wording too
+  const sec = pdf.replace(/\n(\d+) 6301\. Definitions\./, "\n$1 6309. Definitions.");
+  assert.notEqual(sec, pdf);
+  assert.equal(await matchStoredBill(sec, TEXTS), null);
+  // a word swapped for a number at the start of a line breaks the margin's run there, so it is kept and fails
+  const lead = pdf.replace(/\n(\d+) Consolidated Statutes, providing/, "\n$1 7 Statutes, providing");
+  assert.notEqual(lead, pdf);
+  assert.equal(await matchStoredBill(lead, TEXTS), null);
+  // the plain text with no margin numbers is unaffected by the rule (fewer than five numbered lines: nothing stripped)
+  assert.equal(normalizeBillText("12 apples and\n3 pears"), "12 apples and 3 pears");
 });

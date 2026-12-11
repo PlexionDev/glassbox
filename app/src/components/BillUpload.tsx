@@ -20,7 +20,7 @@ import { AUTO_NOTE, CONTRADICTION_LINE, NOT_MODELLED_LINE, OUT_OF_RANGE_LINE, fi
 import { baseOf, ownResult, type OwnState } from "../../lib/ownScenario.ts";
 import type { Geo } from "../../lib/workspace.ts";
 import { ResultBox } from "./OwnScenario.tsx";
-import { matchStoredBill, sameBillLine, type BillTextsFile, type StoredBillText } from "../../lib/billText.ts";
+import { matchStoredBill, outcomeLine, sameBillLine, type BillTextsFile, type StoredBillText } from "../../lib/billText.ts";
 import { fetchReader } from "../../lib/loader.ts";
 
 export type { Edits };
@@ -191,6 +191,7 @@ export function BillUpload({ f, geo, areaName, value, onChange, onOpen, reviewed
         <div className="upl-same" data-same-bill={same.policy}>
           <p className="own-figure">{sameBillLine(same.number)}</p>
           {reviewed?.(same.policy)}
+          {outcomeLine(same) && <p className="ws-note" data-bill-outcome={same.policy}><span className="ws-badge ws-badge-official" data-reviewed="1">Reviewed by Glassbox</span> {outcomeLine(same)}</p>}
         </div>
       )}
       {value && (same

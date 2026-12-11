@@ -7,6 +7,7 @@
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { parse } from "yaml";
 import { normalizeBillText } from "../lib/billText.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
@@ -18,8 +19,10 @@ const BILLS: [string, string, string, string][] = [
 ];
 const out = {
   about: "SHA-256 of each reviewed Pennsylvania bill's text after normalization (app/scripts/bill-text-hashes.ts). A pasted text shows that bill's reviewed answer only when its normalized hash matches and it names the bill's number.",
-  normalization: "app/lib/billText.ts normalizeBillText: page and line tags, bill and printer's number phrases removed; quotes and dashes unified; lowercased; whitespace collapsed",
-  bills: BILLS.map(([policy, number, pn, source]) => ({ policy, number, pn, source, sha256: createHash("sha256").update(normalizeBillText(readFileSync(join(ROOT, source), "utf8"))).digest("hex") })),
+  normalization: "app/lib/billText.ts normalizeBillText: page and line tags, the PDF's margin line numbers and page footers, hyphens at line wraps and inside words, bill and printer's number phrases removed; quotes and dashes unified; lowercased; whitespace collapsed",
+  bills: BILLS.map(([policy, number, pn, source]) => ({ policy, number, pn, source, sha256: createHash("sha256").update(normalizeBillText(readFileSync(join(ROOT, source), "utf8"))).digest("hex"),
+    // Paul's ruling: the bill's outcome in his exact words, from its rules file (bills/rules/<bill>.yaml status.outcome)
+    outcome: (parse(readFileSync(join(ROOT, "bills", "rules", `${policy}.yaml`), "utf8")) as { status?: { outcome?: string } }).status?.outcome ?? null })),
 };
 const path = join(ROOT, "app", "public", "bundles", "pa", "bill_texts.json");
 const text = JSON.stringify(out, null, 1) + "\n";
