@@ -64,11 +64,12 @@ test("bill watch: every state has a check date; new bills carry record text and 
   for (const b of mapped) assert.ok(Array.isArray(b.mapping!.proposals), `${b.number}: proposals listed`);
 });
 
-test("bill watch: every encoded Pennsylvania bill shows its last action and the date its status was checked", () => {
+test("bill watch: every encoded Pennsylvania bill says it died, then its last action before the session ended and the date its status was checked", () => {
   for (const b of ["hb2186", "sb1346", "hb2185", "hb2155"]) {
     const e = encodedLine(WATCH, "PA", b);
     assert.ok(e, b);
-    assert.match(e!.line, /^Last action: .+\. Status checked [A-Z][a-z]+ \d{1,2}, \d{4}\.$/);
+    // Paul's ruling of 2026-12-10 (D-4xx follow-up 5 (upload lane)): the died line first; the last action only as a dated fact
+    assert.match(e!.line, /^[HS]B \d+ died at the end of the 2025 to 2026 session; analyzed as a proposal\. Last action before the session ended: .+\. Status checked [A-Z][a-z]+ \d{1,2}, \d{4}\.$/);
     screenClean(b, e!.line);
     screenClean(b, e!.pn);
   }
@@ -165,7 +166,9 @@ test("map a bill's text: proposals from written rules with quotes under fifteen 
     assert.ok(flat.includes(p.quote), `quote found in the text: ${p.quote}`);
   }
   assert.ok(m.proposals.some((p) => p.rule === "adu_parking" && p.note), "ADU parking: already the model's setting");
-  assert.deepEqual(m.notModelled.map((n) => n.quote).sort(), ["(f) Each accessory dwelling unit shall have a separate entrance.", "This act shall take effect in 60 days."]);
+  // upload lane follow-up: a pure effective-date clause is a note ("set by the bill, not modelled"), as in the encoded bills
+  assert.deepEqual(m.notModelled.map((n) => n.quote).sort(), ["(f) Each accessory dwelling unit shall have a separate entrance."]);
+  assert.ok(m.proposals.some((p) => p.rule === "effective_date" && p.note && p.quote === "This act shall take effect in 60 days."));
   assert.deepEqual(partsOf(m, {}), [{ base: "adu", user: { adu_per_lot: "1", owner_occupancy: "barred", setbacks: "bill_4ft", adu_clock: "on" } }]);
   // the user drops the deadline and keeps one ADU per lot: an official setting, so the stored run at the starting point
   const ids = Object.fromEntries(m.proposals.map((p) => [p.rule, p.id]));

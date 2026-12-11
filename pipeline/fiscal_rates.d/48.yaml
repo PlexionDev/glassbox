@@ -1,0 +1,81 @@
+fips: "48"
+usps: tx
+status: complete
+status_reason: Sales tax rate read from the Comptroller; no wage income tax and no real estate transfer tax, each said so from the Texas Constitution text and the Comptroller field guide.
+evidence: validation/fiscal/tx_rates_terms_evidence.json
+source:
+  id: fiscal_tx_tax_rates
+  name: Texas Comptroller of Public Accounts tax pages and publications (state sales and use tax; taxes Texas levies) for the fiscal calculation
+  publisher: State of Texas, Comptroller of Public Accounts
+  fiscal_only: true
+  url: https://comptroller.texas.gov/taxes/sales/
+  files: "Texas Comptroller of Public Accounts pages and publications, as listed in pipeline/fiscal_rates.d/48.yaml pages"
+  license: Public government record; statutory tax rates are facts of law (Texas Tax Code 151.051), stated with citation
+  license_status: conditional-documented
+  conditions: >-
+    The Comptroller's Privacy and Security Policy says information on its sites is public domain and may be copied and
+    used as permitted by law, except pictures, official symbols and registered marks; the Link Policy disclaims
+    warranties and sets no restriction on reading or automated access. Only the published statutory rates are used,
+    each cited to its page and statute (validation/fiscal/tx_rates_terms_evidence.json).
+  terms_url: https://comptroller.texas.gov/about/policies/privacy.php
+  version: "Pages as read 2026-12-10"
+  access_date: 2026-12-10
+  access_method: http_download
+  cleaning: >-
+    Rates read from the pages and checked in code against the stated text (pipeline/fiscal_rates.d/48.yaml).
+  limitations: >-
+    Local sales tax rates are not read. The Texas statute site (statutes.capitol.texas.gov) refuses the guard
+    (its robots file is an HTML page), so the constitution is read from the Texas Legislative Council's reference
+    text (tlc.texas.gov, amendments through November 4, 2025) and the Tax Code is not read directly.
+access:
+  - host: comptroller.texas.gov
+    used_by: pipeline/fiscal_fetch.py (D-460 follow-up; Texas Comptroller of Public Accounts tax rate pages and publications for the fiscal calculation)
+    terms_basis: "Texas Comptroller of Public Accounts Privacy and Security Policy and Link Policy (comptroller.texas.gov/about/policies/privacy.php and links.php, read 2026-12-10 through the guard, validation/fiscal/tx_rates_terms_evidence.json): 'Information on CPA's sites is public domain and may be copied and used as permitted by law', except pictures, official symbols and registered marks; no clause restricts reading or automated access; only statutory tax rates (facts of law) are used, each cited to its page and statute; robots.txt checked by the guard"
+  - host: tlc.texas.gov
+    used_by: pipeline/fiscal_fetch.py (D-460 follow-up; Texas Legislative Council reference text of the Texas Constitution for the fiscal calculation)
+    terms_basis: "Texas Legislative Council Privacy Policy and Texas Legislature Online Policies page (capitol.texas.gov/Resources/privacypolicy.aspx and Policies.aspx, read 2026-12-10 through the guard, validation/fiscal/tx_rates_terms_evidence.json): the policy 'applies to all pages beginning with the domains' including tlc.texas.gov; the disclaimer says 'Use of the information is the sole responsibility of the user'; no clause restricts reading or automated access; only constitutional text (facts of law) is used, cited to its article and section; robots.txt checked by the guard"
+pages:
+  - {url: "https://comptroller.texas.gov/taxes/sales/", file: "sales.html"}
+  - {url: "https://comptroller.texas.gov/transparency/revenue/docs/96-1774.pdf", file: "96-1774.pdf"}
+  - {url: "https://tlc.texas.gov/docs/legref/TxConst.pdf", file: "TxConst.pdf"}
+rates_entry:
+  name: Texas
+  rates:
+    sales_use_tax_state:
+      value: 0.0625
+      label: measured
+      source: fiscal_tx_tax_rates (Texas Comptroller of Public Accounts, Sales and Use Tax page; A Field Guide to the Taxes of Texas, December 2025)
+      page: sales.html
+      must_contain: "Texas imposes a 6.25 percent state sales and use tax on all retail sales, leases and rentals of most goods"
+      also:
+        96-1774.pdf: ["Texas imposes a 6.25 percent sales and use tax on sales, leases and rentals of goods"]
+      citation: Texas Tax Code 151.051
+      note: Applied to building materials as for the other states; Texas guidance on how contractors are taxed on materials was not read. Local sales taxes (up to 2 percent more) are not added.
+  levies_none:
+    personal_income_tax:
+      why: Texas levies no income tax on wages; its constitution bars a tax on the net incomes of individuals, and the Comptroller says Texans pay federal income taxes but not state or local income taxes.
+      source: fiscal_tx_tax_rates (Texas Legislative Council, Texas Constitution reference text, Article VIII; Texas Comptroller, A Field Guide to the Taxes of Texas, December 2025)
+      page: TxConst.pdf
+      must_contain:
+        - "Includes Amendments Through the November 4, 2025, Constitutional Amendment Election"
+        - "INDIVIDUAL INCOME TAX PROHIBITED. The legislature may not impose a tax on the net incomes of individuals, including an individual"
+      also:
+        96-1774.pdf: ["Taxes That Texas Does Not Levy", "Texans pay federal income taxes but not state or local income taxes."]
+      citation: Texas Constitution Article VIII, Section 24-a (added November 5, 2019)
+    local_income_tax:
+      why: Texas has no local income tax; the Comptroller says Texans pay federal income taxes but not state or local income taxes.
+      source: fiscal_tx_tax_rates (Texas Comptroller, A Field Guide to the Taxes of Texas, December 2025)
+      page: 96-1774.pdf
+      must_contain: ["Taxes That Texas Does Not Levy", "Texans pay federal income taxes but not state or local income taxes."]
+      citation: Texas Constitution Article VIII, Section 24-a; A Field Guide to the Taxes of Texas (Comptroller publication 96-1774, December 2025)
+    realty_transfer_tax_state:
+      why: Texas levies no real estate transfer tax; its constitution bars any law enacted after January 1, 2016 that taxes a transfer of fee simple title to real property, and the Comptroller's field guide of state taxes lists none.
+      source: fiscal_tx_tax_rates (Texas Legislative Council, Texas Constitution reference text, Article VIII)
+      page: TxConst.pdf
+      must_contain:
+        - "Includes Amendments Through the November 4, 2025, Constitutional Amendment Election"
+        - "TRANSFER TAX ON TRANSACTION CONVEYING FEE SIMPLE TITLE TO REAL PROPERTY PROHIBITED. (a) After January 1, 2016, no law may be enacted that imposes a transfer tax on a transaction that conveys fee simple title to real property."
+      citation: Texas Constitution Article VIII, Section 29 (added November 3, 2015)
+  not_read:
+    local_sales_tax: County and city sales tax rates are not read in this pass, so local sales tax on materials is not counted.
+    realty_transfer_tax_local: Local charges on deeds are not read in this pass; the constitution bars new transfer taxes on real property, so no local transfer tax on resales is counted.

@@ -122,7 +122,7 @@ The rows above are kept as written; where they differ from the primary text, the
 - **KS SB 418:** short title "by-right housing development act" (not "HOME Act"); the 3,000 sq ft lot applies to homes under 2,500 sq ft; third-party review after 30 days is a local opt-in.
 - **ME LD 1829:** as amended (P.L. 2026 c.733), 5,000 sq ft applies in growth areas only (10,000 sq ft outside); sewered or growth-area lots get 4 units, not 3.
 - **UT HB 184:** a 2026 bill that did not pass. Utah's infrastructure fund is HB 492 (2026, $100M), not HB 68; the "~200,000 latent lots" figure is secondary only.
-- **PA SB 1346, PA HB 2109, PA $1B infrastructure fund:** none is law (SB 1346's 14-day clause covers ADUs only; the $1B fund was not in the signed 2026-27 budget). They remain modeled or listed as pending proposals, not as enacted law.
+- **PA SB 1346, PA HB 2109, PA $1B infrastructure fund:** none is law (SB 1346's 14-day clause covers ADUs only; the $1B fund was not in the signed 2026-27 budget). They remain modeled or listed as proposals (SB 1346 died at the end of the 2025 to 2026 session; analyzed as a proposal), not as enacted law.
 - **CA SB 6:** housing becomes an allowed use, but not by right or ministerial. **ME LD 997:** units within existing buildings only, required from 2027-07-01. **FL Live Local 2023 parking:** "consider" only; mandatory reductions came in 2024.
 - **VA manufactured housing:** only homes converted to real property, under 5 years old at occupancy, on individual lots.
 - **OR rent stabilization:** the lesser of 7% + CPI or 10%.

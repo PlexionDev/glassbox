@@ -1,0 +1,9 @@
+{
+  "source_id": "fiscal_mn_tax_rates",
+  "note": "terms_basis and release_label values starting '#' are keys of 'texts' in the index",
+  "releases": [
+    {"source_id":"fiscal_mn_tax_rates","file":"deed-tax-rate.html","url":"https://www.revenue.state.mn.us/mndor-pp/951?type=html","downloaded_at":"2026-12-10T23:34:55.728451+00:00","download_date":"2026-12-10","date_basis":"recorded at acquisition","archived_at":"2026-12-10T23:34:55.728481+00:00","sha256":"5e09ccc32666930ff00e719285fceef6f9c50dfa1087080909470467026ec6f1","bytes":8697,"archive_path":"fiscal_mn_tax_rates/2026-12-10/deed-tax-rate.html","release_label":"#1f0bd53d25","publisher_last_modified":null,"terms_basis":"#565ec89d0c"},
+    {"source_id":"fiscal_mn_tax_rates","file":"inflation-2026.html","url":"https://www.revenue.state.mn.us/mndor-pp/21641?type=html","downloaded_at":"2026-12-10T23:34:49.934517+00:00","download_date":"2026-12-10","date_basis":"recorded at acquisition","archived_at":"2026-12-10T23:34:49.934619+00:00","sha256":"674295dd26a7d86125a4d9967ddad32f2ae7b7037a0f4c217a9f2135ed24d75f","bytes":11787,"archive_path":"fiscal_mn_tax_rates/2026-12-10/inflation-2026.html","release_label":"#1f0bd53d25","publisher_last_modified":null,"terms_basis":"#565ec89d0c"},
+    {"source_id":"fiscal_mn_tax_rates","file":"sales-taxes-and-rates.html","url":"https://www.revenue.state.mn.us/guide/taxes-and-rates","downloaded_at":"2026-12-10T23:34:52.930019+00:00","download_date":"2026-12-10","date_basis":"recorded at acquisition","archived_at":"2026-12-10T23:34:52.930049+00:00","sha256":"380eba6377ee7d4e68d7b74476ab41a851c33202a68dccf33f47b5fe490c0684","bytes":67668,"archive_path":"fiscal_mn_tax_rates/2026-12-10/sales-taxes-and-rates.html","release_label":"#1f0bd53d25","publisher_last_modified":null,"terms_basis":"#565ec89d0c"}
+  ]
+}

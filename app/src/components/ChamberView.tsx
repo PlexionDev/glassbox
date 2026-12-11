@@ -57,7 +57,9 @@ export function ChamberView({ bundle }: { bundle: Bundle }) {
             <p className="text-small">{s.label}</p>
             {s.stand_in && <p><span className="badge badge-stand-in">{s.stand_in}</span></p>}
             {sum ? <p className="figure-big">{formatCount(sum.p10)} to {formatCount(sum.p90)} <span className="text-small">80% range; median {formatCount(sum.p50)}</span></p> : <p>State total not supplied.</p>}
-            <p className="text-small">State total, {s.measure.toLowerCase()}.{s.run_id ? ` Run ${s.run_id}: ${s.command}` : ""}</p>
+            <p className="text-small">State total, {s.measure.toLowerCase()}.{s.run_id ? ` Run ${s.run_id}.` : ""}</p>
+            {/* D-4xx (docs lane, judging panel): the command line sits behind a closed toggle, not on the card */}
+            {s.run_id && s.command && <details className="text-small"><summary>Reproduce this</summary><code>{s.command}</code></details>}
           </div>
         ))}
       </section>

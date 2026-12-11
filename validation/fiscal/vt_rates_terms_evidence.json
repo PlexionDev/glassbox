@@ -1,0 +1,38 @@
+{
+ "what": "RATES_VT reads (pipeline/terms_hunt.py); bodies in outputs/fiscal_terms/raw/<sha256>.bin",
+ "reads": {
+  "fiscal_vt_tax_rates": [
+   {
+    "url": "https://tax.vermont.gov/",
+    "accessed_utc": "2026-12-10T23:34:53Z",
+    "verdict": "refused by guard",
+    "reason": "https://tax.vermont.gov/: refused by the AI-agent rule (H24, D-272): robots disallow ClaudeBot for 1 of 1 needed paths (e.g. /); robots disallow Claude-Web for 1 of 1 needed paths (e.g. /); robots disallow anthropic-ai for 1 of 1 needed paths (e.g. /); robots disallow GPTBot for 1 of 1 needed paths "
+   },
+   {
+    "url": "https://vermont.gov/policies",
+    "accessed_utc": "2026-12-10T23:34:53Z",
+    "verdict": "refused by guard",
+    "reason": "https://vermont.gov/policies: refused by the AI-agent rule (H24, D-272): robots disallow ClaudeBot for 1 of 1 needed paths (e.g. /policies); robots disallow Claude-Web for 1 of 1 needed paths (e.g. /policies); robots disallow anthropic-ai for 1 of 1 needed paths (e.g. /policies); robots disallow GPT"
+   },
+   {
+    "url": "https://tax.vermont.gov/sites/tax/files/documents/RateSched-2025.pdf",
+    "accessed_utc": "2026-12-10T23:34:54Z",
+    "verdict": "refused by guard",
+    "reason": "https://tax.vermont.gov/sites/tax/files/documents/RateSched-2025.pdf: refused by the AI-agent rule (H24, D-272): robots disallow ClaudeBot for 1 of 1 needed paths (e.g. /sites/tax/files/documents/RateSched-2025.pdf); robots disallow Claude-Web for 1 of 1 needed paths (e.g. /sites/tax/files/documents"
+   },
+   {
+    "url": "https://legislature.vermont.gov/home/site-resources/disclaimers",
+    "accessed_utc": "2026-12-10T23:34:57Z",
+    "verdict": "read",
+    "bytes": 53437,
+    "sha256": "249d672b284a12eb05c00195869d269ac1182829a90bc4283893754e02052650"
+   },
+   {
+    "url": "https://legislature.vermont.gov/statutes/section/32/151/05822",
+    "accessed_utc": "2026-12-10T23:35:43Z",
+    "guard_basis": "access_extra.yaml:bills/watch.py (D-442 bill watch: the Vermont General Assembly's bill lists and status pages) (Disclaimers page (legislature.vermont.gov/home/site-resources/disclaimers, read through the guard 2026-11-29, visible-text SHA-256 d9eaa7dacf42ea2f...; bills/watch/terms_reviews.json): pr",
+    "verdict": "guard allows (check only; no data read)"
+   }
+  ]
+ }
+}

@@ -3,1042 +3,1042 @@
  "state": "MI",
  "as_of": "2026-11-26",
  "source": "Open States people repository (CC0 1.0), github.com/openstates/people",
- "fields": "name, chamber, district; our district id where a district bundle exists; the member's page on an official site",
+ "fields": "name, chamber, district; our district id (TIGER code; null for a seat with no single district); the member's page on an official site",
  "members": [
   {
    "name": "Tyrone Carter",
    "chamber": "house",
    "district": "1",
-   "district_id": null,
+   "district_id": "001",
    "official_page": null
   },
   {
    "name": "Tullio Liberati",
    "chamber": "house",
    "district": "2",
-   "district_id": null,
+   "district_id": "002",
    "official_page": null
   },
   {
    "name": "Alabas Farhat",
    "chamber": "house",
    "district": "3",
-   "district_id": null,
+   "district_id": "003",
    "official_page": null
   },
   {
    "name": "Karen Whitsett",
    "chamber": "house",
    "district": "4",
-   "district_id": null,
+   "district_id": "004",
    "official_page": null
   },
   {
    "name": "Regina Weiss",
    "chamber": "house",
    "district": "5",
-   "district_id": null,
+   "district_id": "005",
    "official_page": null
   },
   {
    "name": "Natalie Price",
    "chamber": "house",
    "district": "6",
-   "district_id": null,
+   "district_id": "006",
    "official_page": null
   },
   {
    "name": "Tonya Phillips",
    "chamber": "house",
    "district": "7",
-   "district_id": null,
+   "district_id": "007",
    "official_page": null
   },
   {
    "name": "Helena Scott",
    "chamber": "house",
    "district": "8",
-   "district_id": null,
+   "district_id": "008",
    "official_page": null
   },
   {
    "name": "Joe Tate",
    "chamber": "house",
    "district": "9",
-   "district_id": null,
+   "district_id": "009",
    "official_page": null
   },
   {
    "name": "Veronica Paiz",
    "chamber": "house",
    "district": "10",
-   "district_id": null,
+   "district_id": "010",
    "official_page": null
   },
   {
    "name": "Donavan McKinney",
    "chamber": "house",
    "district": "11",
-   "district_id": null,
+   "district_id": "011",
    "official_page": null
   },
   {
    "name": "Kimberly Edwards",
    "chamber": "house",
    "district": "12",
-   "district_id": null,
+   "district_id": "012",
    "official_page": null
   },
   {
    "name": "Mai Xiong",
    "chamber": "house",
    "district": "13",
-   "district_id": null,
+   "district_id": "013",
    "official_page": null
   },
   {
    "name": "Mike McFall",
    "chamber": "house",
    "district": "14",
-   "district_id": null,
+   "district_id": "014",
    "official_page": null
   },
   {
    "name": "Erin Byrnes",
    "chamber": "house",
    "district": "15",
-   "district_id": null,
+   "district_id": "015",
    "official_page": null
   },
   {
    "name": "Stephanie Young",
    "chamber": "house",
    "district": "16",
-   "district_id": null,
+   "district_id": "016",
    "official_page": null
   },
   {
    "name": "Laurie Pohutsky",
    "chamber": "house",
    "district": "17",
-   "district_id": null,
+   "district_id": "017",
    "official_page": null
   },
   {
    "name": "Jason Hoskins",
    "chamber": "house",
    "district": "18",
-   "district_id": null,
+   "district_id": "018",
    "official_page": null
   },
   {
    "name": "Samantha Steckloff",
    "chamber": "house",
    "district": "19",
-   "district_id": null,
+   "district_id": "019",
    "official_page": null
   },
   {
    "name": "Noah Arbit",
    "chamber": "house",
    "district": "20",
-   "district_id": null,
+   "district_id": "020",
    "official_page": null
   },
   {
    "name": "Kelly Breen",
    "chamber": "house",
    "district": "21",
-   "district_id": null,
+   "district_id": "021",
    "official_page": null
   },
   {
    "name": "Matt Koleszar",
    "chamber": "house",
    "district": "22",
-   "district_id": null,
+   "district_id": "022",
    "official_page": null
   },
   {
    "name": "Jason Morgan",
    "chamber": "house",
    "district": "23",
-   "district_id": null,
+   "district_id": "023",
    "official_page": null
   },
   {
    "name": "Ranjeev Puri",
    "chamber": "house",
    "district": "24",
-   "district_id": null,
+   "district_id": "024",
    "official_page": null
   },
   {
    "name": "Peter Herzberg",
    "chamber": "house",
    "district": "25",
-   "district_id": null,
+   "district_id": "025",
    "official_page": null
   },
   {
    "name": "Dylan Wegela",
    "chamber": "house",
    "district": "26",
-   "district_id": null,
+   "district_id": "026",
    "official_page": null
   },
   {
    "name": "Rylee Linting",
    "chamber": "house",
    "district": "27",
-   "district_id": null,
+   "district_id": "027",
    "official_page": "https://gophouse.org/member/RepRyleeLinting"
   },
   {
    "name": "Jamie Thompson",
    "chamber": "house",
    "district": "28",
-   "district_id": null,
+   "district_id": "028",
    "official_page": "https://gophouse.org/member/RepJamieThompson/posts"
   },
   {
    "name": "Jim DeSana",
    "chamber": "house",
    "district": "29",
-   "district_id": null,
+   "district_id": "029",
    "official_page": "https://gophouse.org/member/RepJamesDeSana/posts"
   },
   {
    "name": "Will Bruck",
    "chamber": "house",
    "district": "30",
-   "district_id": null,
+   "district_id": "030",
    "official_page": "https://gophouse.org/member/RepWilliamBruck/posts"
   },
   {
    "name": "Reggie Miller",
    "chamber": "house",
    "district": "31",
-   "district_id": null,
+   "district_id": "031",
    "official_page": null
   },
   {
    "name": "Jimmie Wilson",
    "chamber": "house",
    "district": "32",
-   "district_id": null,
+   "district_id": "032",
    "official_page": null
   },
   {
    "name": "Morgan Foreman",
    "chamber": "house",
    "district": "33",
-   "district_id": null,
+   "district_id": "033",
    "official_page": null
   },
   {
    "name": "Nancy Jenkins-Arno",
    "chamber": "house",
    "district": "34",
-   "district_id": null,
+   "district_id": "034",
    "official_page": "https://gophouse.org/member/RepNancyJenkinsArno/"
   },
   {
    "name": "Jennifer Wortz",
    "chamber": "house",
    "district": "35",
-   "district_id": null,
+   "district_id": "035",
    "official_page": "https://gophouse.org/member/RepJenniferWortz/posts"
   },
   {
    "name": "Steve Carra",
    "chamber": "house",
    "district": "36",
-   "district_id": null,
+   "district_id": "036",
    "official_page": "https://gophouse.org/member/repstevecarra/about"
   },
   {
    "name": "Brad Paquette",
    "chamber": "house",
    "district": "37",
-   "district_id": null,
+   "district_id": "037",
    "official_page": "https://gophouse.org/member/repbradpaquette/about"
   },
   {
    "name": "Joey Andrews",
    "chamber": "house",
    "district": "38",
-   "district_id": null,
+   "district_id": "038",
    "official_page": null
   },
   {
    "name": "Pauline Wendzel",
    "chamber": "house",
    "district": "39",
-   "district_id": null,
+   "district_id": "039",
    "official_page": "https://gophouse.org/member/reppaulinewendzel/about"
   },
   {
    "name": "Matt Longjohn",
    "chamber": "house",
    "district": "40",
-   "district_id": null,
+   "district_id": "040",
    "official_page": null
   },
   {
    "name": "Julie Rogers",
    "chamber": "house",
    "district": "41",
-   "district_id": null,
+   "district_id": "041",
    "official_page": null
   },
   {
    "name": "Matt Hall",
    "chamber": "house",
    "district": "42",
-   "district_id": null,
+   "district_id": "042",
    "official_page": "https://gophouse.org/member/repmatthall/about"
   },
   {
    "name": "Rachelle Smit",
    "chamber": "house",
    "district": "43",
-   "district_id": null,
+   "district_id": "043",
    "official_page": "https://gophouse.org/member/RepRachelleSmit/posts"
   },
   {
    "name": "Steve Frisbie",
    "chamber": "house",
    "district": "44",
-   "district_id": null,
+   "district_id": "044",
    "official_page": "https://gophouse.org/member/RepSteveFrisbie/about"
   },
   {
    "name": "Sarah Lightner",
    "chamber": "house",
    "district": "45",
-   "district_id": null,
+   "district_id": "045",
    "official_page": "https://gophouse.org/member/repsarahlightner/about"
   },
   {
    "name": "Kathy Schmaltz",
    "chamber": "house",
    "district": "46",
-   "district_id": null,
+   "district_id": "046",
    "official_page": "https://gophouse.org/member/RepKathySchmaltz/posts"
   },
   {
    "name": "Carrie Rheingans",
    "chamber": "house",
    "district": "47",
-   "district_id": null,
+   "district_id": "047",
    "official_page": null
   },
   {
    "name": "Jennifer Conlin",
    "chamber": "house",
    "district": "48",
-   "district_id": null,
+   "district_id": "048",
    "official_page": null
   },
   {
    "name": "Ann Bollin",
    "chamber": "house",
    "district": "49",
-   "district_id": null,
+   "district_id": "049",
    "official_page": "https://gophouse.org/member/repannbollin/about"
   },
   {
    "name": "Jason Woolford",
    "chamber": "house",
    "district": "50",
-   "district_id": null,
+   "district_id": "050",
    "official_page": "https://gophouse.org/member/RepJasonWoolford/"
   },
   {
    "name": "Matt Maddock",
    "chamber": "house",
    "district": "51",
-   "district_id": null,
+   "district_id": "051",
    "official_page": "https://gophouse.org/member/repmattmaddock/about"
   },
   {
    "name": "Mike Harris",
    "chamber": "house",
    "district": "52",
-   "district_id": null,
+   "district_id": "052",
    "official_page": "https://gophouse.org/member/repmikeharris/posts"
   },
   {
    "name": "Brenda Carter",
    "chamber": "house",
    "district": "53",
-   "district_id": null,
+   "district_id": "053",
    "official_page": null
   },
   {
    "name": "Donni Steele",
    "chamber": "house",
    "district": "54",
-   "district_id": null,
+   "district_id": "054",
    "official_page": "https://gophouse.org/member/RepDonniSteele/posts"
   },
   {
    "name": "Mark Tisdel",
    "chamber": "house",
    "district": "55",
-   "district_id": null,
+   "district_id": "055",
    "official_page": "https://gophouse.org/member/repmarktisdel/about"
   },
   {
    "name": "Sharon MacDonell",
    "chamber": "house",
    "district": "56",
-   "district_id": null,
+   "district_id": "056",
    "official_page": null
   },
   {
    "name": "Tom Kuhn",
    "chamber": "house",
    "district": "57",
-   "district_id": null,
+   "district_id": "057",
    "official_page": "https://gophouse.org/member/RepTomKuhn/posts"
   },
   {
    "name": "Ron Robinson",
    "chamber": "house",
    "district": "58",
-   "district_id": null,
+   "district_id": "058",
    "official_page": "https://gophouse.org/member/RepRonRobinson"
   },
   {
    "name": "Doug Wozniak",
    "chamber": "house",
    "district": "59",
-   "district_id": null,
+   "district_id": "059",
    "official_page": "https://gophouse.org/member/repdougwozniak/posts"
   },
   {
    "name": "Joe Aragona",
    "chamber": "house",
    "district": "60",
-   "district_id": null,
+   "district_id": "060",
    "official_page": "https://gophouse.org/member/RepJosephAragona/posts"
   },
   {
    "name": "Denise Mentzer",
    "chamber": "house",
    "district": "61",
-   "district_id": null,
+   "district_id": "061",
    "official_page": null
   },
   {
    "name": "Alicia St. Germaine",
    "chamber": "house",
    "district": "62",
-   "district_id": null,
+   "district_id": "062",
    "official_page": "https://gophouse.org/member/RepAliciaStGermaine/posts"
   },
   {
    "name": "Jay DeBoyer",
    "chamber": "house",
    "district": "63",
-   "district_id": null,
+   "district_id": "063",
    "official_page": "https://gophouse.org/member/RepJayDeBoyer/posts"
   },
   {
    "name": "Joe Pavlov",
    "chamber": "house",
    "district": "64",
-   "district_id": null,
+   "district_id": "064",
    "official_page": "https://gophouse.org/member/RepJosephGPavlov"
   },
   {
    "name": "Jaime Greene",
    "chamber": "house",
    "district": "65",
-   "district_id": null,
+   "district_id": "065",
    "official_page": "https://gophouse.org/member/RepJaimeGreene/posts"
   },
   {
    "name": "Josh Schriver",
    "chamber": "house",
    "district": "66",
-   "district_id": null,
+   "district_id": "066",
    "official_page": "https://gophouse.org/member/RepJoshSchriver/posts"
   },
   {
    "name": "Phil Green",
    "chamber": "house",
    "district": "67",
-   "district_id": null,
+   "district_id": "067",
    "official_page": "https://gophouse.org/member/repphilgreen/about"
   },
   {
    "name": "David Martin",
    "chamber": "house",
    "district": "68",
-   "district_id": null,
+   "district_id": "068",
    "official_page": "https://gophouse.org/member/repdavidmartin/posts"
   },
   {
    "name": "Jaz Martus",
    "chamber": "house",
    "district": "69",
-   "district_id": null,
+   "district_id": "069",
    "official_page": null
   },
   {
    "name": "Cynthia Neeley",
    "chamber": "house",
    "district": "70",
-   "district_id": null,
+   "district_id": "070",
    "official_page": null
   },
   {
    "name": "Brian BeGole",
    "chamber": "house",
    "district": "71",
-   "district_id": null,
+   "district_id": "071",
    "official_page": "https://gophouse.org/member/RepBrianBeGole/posts"
   },
   {
    "name": "Mike Mueller",
    "chamber": "house",
    "district": "72",
-   "district_id": null,
+   "district_id": "072",
    "official_page": "https://gophouse.org/member/repmikemueller/about"
   },
   {
    "name": "Julie Brixie",
    "chamber": "house",
    "district": "73",
-   "district_id": null,
+   "district_id": "073",
    "official_page": null
   },
   {
    "name": "Kara Hope",
    "chamber": "house",
    "district": "74",
-   "district_id": null,
+   "district_id": "074",
    "official_page": null
   },
   {
    "name": "Penelope Tsernoglou",
    "chamber": "house",
    "district": "75",
-   "district_id": null,
+   "district_id": "075",
    "official_page": null
   },
   {
    "name": "Angela Witwer",
    "chamber": "house",
    "district": "76",
-   "district_id": null,
+   "district_id": "076",
    "official_page": null
   },
   {
    "name": "Emily Dievendorf",
    "chamber": "house",
    "district": "77",
-   "district_id": null,
+   "district_id": "077",
    "official_page": null
   },
   {
    "name": "Gina Johnsen",
    "chamber": "house",
    "district": "78",
-   "district_id": null,
+   "district_id": "078",
    "official_page": "https://gophouse.org/member/RepGinaJohnsen/posts"
   },
   {
    "name": "Angela Rigas",
    "chamber": "house",
    "district": "79",
-   "district_id": null,
+   "district_id": "079",
    "official_page": "https://gophouse.org/member/RepAngelaRigas/posts"
   },
   {
    "name": "Phil Skaggs",
    "chamber": "house",
    "district": "80",
-   "district_id": null,
+   "district_id": "080",
    "official_page": null
   },
   {
    "name": "Stephen Wooden",
    "chamber": "house",
    "district": "81",
-   "district_id": null,
+   "district_id": "081",
    "official_page": null
   },
   {
    "name": "Kristian Grant",
    "chamber": "house",
    "district": "82",
-   "district_id": null,
+   "district_id": "082",
    "official_page": null
   },
   {
    "name": "John Fitzgerald",
    "chamber": "house",
    "district": "83",
-   "district_id": null,
+   "district_id": "083",
    "official_page": null
   },
   {
    "name": "Carol Glanville",
    "chamber": "house",
    "district": "84",
-   "district_id": null,
+   "district_id": "084",
    "official_page": null
   },
   {
    "name": "Brad Slagh",
    "chamber": "house",
    "district": "85",
-   "district_id": null,
+   "district_id": "085",
    "official_page": "https://gophouse.org/member/repbradleyslagh/about"
   },
   {
    "name": "Nancy DeBoer",
    "chamber": "house",
    "district": "86",
-   "district_id": null,
+   "district_id": "086",
    "official_page": "https://gophouse.org/member/RepNancyDeBoer/posts"
   },
   {
    "name": "Will Snyder",
    "chamber": "house",
    "district": "87",
-   "district_id": null,
+   "district_id": "087",
    "official_page": null
   },
   {
    "name": "Greg VanWoerkom",
    "chamber": "house",
    "district": "88",
-   "district_id": null,
+   "district_id": "088",
    "official_page": "https://gophouse.org/member/repgregvanwoerkom/about"
   },
   {
    "name": "Luke Meerman",
    "chamber": "house",
    "district": "89",
-   "district_id": null,
+   "district_id": "089",
    "official_page": "https://gophouse.org/member/replukemeerman/posts"
   },
   {
    "name": "Bryan Posthumus",
    "chamber": "house",
    "district": "90",
-   "district_id": null,
+   "district_id": "090",
    "official_page": "https://gophouse.org/member/repbryanposthumus/about"
   },
   {
    "name": "Pat Outman",
    "chamber": "house",
    "district": "91",
-   "district_id": null,
+   "district_id": "091",
    "official_page": "https://gophouse.org/member/reppatoutman/about"
   },
   {
    "name": "Jerry Neyer",
    "chamber": "house",
    "district": "92",
-   "district_id": null,
+   "district_id": "092",
    "official_page": "https://gophouse.org/member/RepJerryNeyer/posts"
   },
   {
    "name": "Tim Kelly",
    "chamber": "house",
    "district": "93",
-   "district_id": null,
+   "district_id": "093",
    "official_page": "https://gophouse.org/member/RepTimKelly/"
   },
   {
    "name": "Amos O'Neal",
    "chamber": "house",
    "district": "94",
-   "district_id": null,
+   "district_id": "094",
    "official_page": null
   },
   {
    "name": "Bill Schuette",
    "chamber": "house",
    "district": "95",
-   "district_id": null,
+   "district_id": "095",
    "official_page": "https://gophouse.org/member/RepBillGSchuette/posts"
   },
   {
    "name": "Timmy Beson",
    "chamber": "house",
    "district": "96",
-   "district_id": null,
+   "district_id": "096",
    "official_page": "https://gophouse.org/member/reptimothybeson/about"
   },
   {
    "name": "Matt Bierlein",
    "chamber": "house",
    "district": "97",
-   "district_id": null,
+   "district_id": "097",
    "official_page": "https://gophouse.org/member/RepMatthewBierlein/posts"
   },
   {
    "name": "Greg Alexander",
    "chamber": "house",
    "district": "98",
-   "district_id": null,
+   "district_id": "098",
    "official_page": "https://gophouse.org/member/repgregalexander/posts"
   },
   {
    "name": "Mike Hoadley",
    "chamber": "house",
    "district": "99",
-   "district_id": null,
+   "district_id": "099",
    "official_page": "https://gophouse.org/member/RepMikeHoadley/posts"
   },
   {
    "name": "Tom Kunse",
    "chamber": "house",
    "district": "100",
-   "district_id": null,
+   "district_id": "100",
    "official_page": "https://gophouse.org/member/RepTomKunse/posts"
   },
   {
    "name": "Joseph Fox",
    "chamber": "house",
    "district": "101",
-   "district_id": null,
+   "district_id": "101",
    "official_page": "https://gophouse.org/member/RepJosephFox/posts"
   },
   {
    "name": "Curt VanderWall",
    "chamber": "house",
    "district": "102",
-   "district_id": null,
+   "district_id": "102",
    "official_page": "https://gophouse.org/member/RepCurtisVanderWall/posts"
   },
   {
    "name": "Betsy Coffia",
    "chamber": "house",
    "district": "103",
-   "district_id": null,
+   "district_id": "103",
    "official_page": null
   },
   {
    "name": "J.R. Roth",
    "chamber": "house",
    "district": "104",
-   "district_id": null,
+   "district_id": "104",
    "official_page": "https://gophouse.org/member/repjohnroth/posts"
   },
   {
    "name": "Ken Borton",
    "chamber": "house",
    "district": "105",
-   "district_id": null,
+   "district_id": "105",
    "official_page": "https://gophouse.org/member/repkenborton/about"
   },
   {
    "name": "Cam Cavitt",
    "chamber": "house",
    "district": "106",
-   "district_id": null,
+   "district_id": "106",
    "official_page": "https://gophouse.org/member/RepCamCavitt/posts"
   },
   {
    "name": "Parker Fairbairn",
    "chamber": "house",
    "district": "107",
-   "district_id": null,
+   "district_id": "107",
    "official_page": "https://gophouse.org/member/RepParkerFairbairn"
   },
   {
    "name": "Dave Prestin",
    "chamber": "house",
    "district": "108",
-   "district_id": null,
+   "district_id": "108",
    "official_page": "https://gophouse.org/member/RepDavePrestin/posts"
   },
   {
    "name": "Karl Bohnak",
    "chamber": "house",
    "district": "109",
-   "district_id": null,
+   "district_id": "109",
    "official_page": "https://gophouse.org/member/RepKarlBohnak/"
   },
   {
    "name": "Greg Markkanen",
    "chamber": "house",
    "district": "110",
-   "district_id": null,
+   "district_id": "110",
    "official_page": "https://gophouse.org/member/repgregmarkkanen/about"
   },
   {
    "name": "Erika Geiss",
    "chamber": "senate",
    "district": "1",
-   "district_id": null,
+   "district_id": "001",
    "official_page": null
   },
   {
    "name": "Sylvia Santana",
    "chamber": "senate",
    "district": "2",
-   "district_id": null,
+   "district_id": "002",
    "official_page": null
   },
   {
    "name": "Stephanie Chang",
    "chamber": "senate",
    "district": "3",
-   "district_id": null,
+   "district_id": "003",
    "official_page": null
   },
   {
    "name": "Darrin Camilleri",
    "chamber": "senate",
    "district": "4",
-   "district_id": null,
+   "district_id": "004",
    "official_page": null
   },
   {
    "name": "Dayna Polehanki",
    "chamber": "senate",
    "district": "5",
-   "district_id": null,
+   "district_id": "005",
    "official_page": null
   },
   {
    "name": "Mary Cavanagh",
    "chamber": "senate",
    "district": "6",
-   "district_id": null,
+   "district_id": "006",
    "official_page": null
   },
   {
    "name": "Jeremy Moss",
    "chamber": "senate",
    "district": "7",
-   "district_id": null,
+   "district_id": "007",
    "official_page": null
   },
   {
    "name": "Mallory McMorrow",
    "chamber": "senate",
    "district": "8",
-   "district_id": null,
+   "district_id": "008",
    "official_page": null
   },
   {
    "name": "Michael Webber",
    "chamber": "senate",
    "district": "9",
-   "district_id": null,
+   "district_id": "009",
    "official_page": null
   },
   {
    "name": "Paul Wojno",
    "chamber": "senate",
    "district": "10",
-   "district_id": null,
+   "district_id": "010",
    "official_page": null
   },
   {
    "name": "Veronica Klinefelt",
    "chamber": "senate",
    "district": "11",
-   "district_id": null,
+   "district_id": "011",
    "official_page": null
   },
   {
    "name": "Kevin Hertel",
    "chamber": "senate",
    "district": "12",
-   "district_id": null,
+   "district_id": "012",
    "official_page": null
   },
   {
    "name": "Rosemary Bayer",
    "chamber": "senate",
    "district": "13",
-   "district_id": null,
+   "district_id": "013",
    "official_page": null
   },
   {
    "name": "Sue Shink",
    "chamber": "senate",
    "district": "14",
-   "district_id": null,
+   "district_id": "014",
    "official_page": null
   },
   {
    "name": "Jeff Irwin",
    "chamber": "senate",
    "district": "15",
-   "district_id": null,
+   "district_id": "015",
    "official_page": null
   },
   {
    "name": "Joe Bellino",
    "chamber": "senate",
    "district": "16",
-   "district_id": null,
+   "district_id": "016",
    "official_page": "https://gophouse.org/representatives/southeast/bellino/"
   },
   {
    "name": "Jonathan Lindsey",
    "chamber": "senate",
    "district": "17",
-   "district_id": null,
+   "district_id": "017",
    "official_page": null
   },
   {
    "name": "Thomas Albert",
    "chamber": "senate",
    "district": "18",
-   "district_id": null,
+   "district_id": "018",
    "official_page": "https://gophouse.org/representatives/westmi/albert/"
   },
   {
    "name": "Sean McCann",
    "chamber": "senate",
    "district": "19",
-   "district_id": null,
+   "district_id": "019",
    "official_page": null
   },
   {
    "name": "Aric Nesbitt",
    "chamber": "senate",
    "district": "20",
-   "district_id": null,
+   "district_id": "020",
    "official_page": null
   },
   {
    "name": "Sarah Anthony",
    "chamber": "senate",
    "district": "21",
-   "district_id": null,
+   "district_id": "021",
    "official_page": null
   },
   {
    "name": "Lana Theis",
    "chamber": "senate",
    "district": "22",
-   "district_id": null,
+   "district_id": "022",
    "official_page": null
   },
   {
    "name": "Jim Runestad",
    "chamber": "senate",
    "district": "23",
-   "district_id": null,
+   "district_id": "023",
    "official_page": null
   },
   {
    "name": "Ruth Johnson",
    "chamber": "senate",
    "district": "24",
-   "district_id": null,
+   "district_id": "024",
    "official_page": null
   },
   {
    "name": "Dan Lauwers",
    "chamber": "senate",
    "district": "25",
-   "district_id": null,
+   "district_id": "025",
    "official_page": null
   },
   {
    "name": "Kevin Daley",
    "chamber": "senate",
    "district": "26",
-   "district_id": null,
+   "district_id": "026",
    "official_page": null
   },
   {
    "name": "John Cherry",
    "chamber": "senate",
    "district": "27",
-   "district_id": null,
+   "district_id": "027",
    "official_page": null
   },
   {
    "name": "Sam Singh",
    "chamber": "senate",
    "district": "28",
-   "district_id": null,
+   "district_id": "028",
    "official_page": null
   },
   {
    "name": "Winnie Brinks",
    "chamber": "senate",
    "district": "29",
-   "district_id": null,
+   "district_id": "029",
    "official_page": null
   },
   {
    "name": "Mark Huizenga",
    "chamber": "senate",
    "district": "30",
-   "district_id": null,
+   "district_id": "030",
    "official_page": null
   },
   {
    "name": "Roger Victory",
    "chamber": "senate",
    "district": "31",
-   "district_id": null,
+   "district_id": "031",
    "official_page": null
   },
   {
    "name": "Jon Bumstead",
    "chamber": "senate",
    "district": "32",
-   "district_id": null,
+   "district_id": "032",
    "official_page": null
   },
   {
    "name": "Rick Outman",
    "chamber": "senate",
    "district": "33",
-   "district_id": null,
+   "district_id": "033",
    "official_page": null
   },
   {
    "name": "Roger Hauck",
    "chamber": "senate",
    "district": "34",
-   "district_id": null,
+   "district_id": "034",
    "official_page": "https://gophouse.org/representatives/central/hauck/"
   },
   {
    "name": "Chedrick Greene",
    "chamber": "senate",
    "district": "35",
-   "district_id": null,
+   "district_id": "035",
    "official_page": null
   },
   {
    "name": "Michele Hoitenga",
    "chamber": "senate",
    "district": "36",
-   "district_id": null,
+   "district_id": "036",
    "official_page": null
   },
   {
    "name": "John Damoose",
    "chamber": "senate",
    "district": "37",
-   "district_id": null,
+   "district_id": "037",
    "official_page": null
   },
   {
    "name": "Ed McBroom",
    "chamber": "senate",
    "district": "38",
-   "district_id": null,
+   "district_id": "038",
    "official_page": null
   }
  ]

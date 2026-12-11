@@ -1,0 +1,73 @@
+{
+ "what": "RATES_SC reads (pipeline/terms_hunt.py); bodies in outputs/fiscal_terms/raw/<sha256>.bin",
+ "reads": {
+  "fiscal_sc_tax_rates": [
+   {
+    "url": "https://dor.sc.gov/about/privacy",
+    "accessed_utc": "2026-12-10T23:34:44Z",
+    "verdict": "read",
+    "bytes": 172912,
+    "sha256": "8f6f09a9a6c9d9f1273b3a158855b7f788d5532c2f9730151246beb385617303"
+   },
+   {
+    "url": "https://dor.sc.gov/",
+    "accessed_utc": "2026-12-10T23:34:48Z",
+    "verdict": "read",
+    "bytes": 187170,
+    "sha256": "ddbba318e5884466080ead8e6aca85a247fd065d2cadd3374b60900cb9b3dfc9"
+   },
+   {
+    "url": "https://dor.sc.gov/iit",
+    "accessed_utc": "2026-12-10T23:34:52Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://sc.gov/privacy-and-security-policy",
+    "accessed_utc": "2026-12-10T23:35:01Z",
+    "verdict": "read",
+    "bytes": 342776,
+    "sha256": "735689718163b6c0002b8d44e1453537a84ddaf3b5dfcd64ae0af08d00b92edd"
+   },
+   {
+    "url": "https://sc.gov/terms-and-conditions",
+    "accessed_utc": "2026-12-10T23:35:13Z",
+    "verdict": "read",
+    "bytes": 295348,
+    "sha256": "34308b10b24d13f5188e76433cf3eda9406cde4410dc984aaa68f06fc4df00cb"
+   },
+   {
+    "url": "https://www.scstatehouse.gov/code/t12c006.php",
+    "accessed_utc": "2026-12-10T23:35:38Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://www.scstatehouse.gov/",
+    "accessed_utc": "2026-12-10T23:35:43Z",
+    "verdict": "read",
+    "bytes": 51162,
+    "sha256": "cfa61b108d563db4fcc5c026008efb5d9fe1562760c6c830a1bb118e61b41e78"
+   },
+   {
+    "url": "https://www.scstatehouse.gov/code/statmast.php",
+    "accessed_utc": "2026-12-10T23:35:46Z",
+    "verdict": "read",
+    "bytes": 28131,
+    "sha256": "1ff8ebe5f57f5f51d66609b67c2689a7ecc0174d2b58b7899716c669bbe684c1"
+   },
+   {
+    "url": "https://www.scstatehouse.gov/disclaimer.php",
+    "accessed_utc": "2026-12-10T23:36:04Z",
+    "verdict": "read",
+    "bytes": 20229,
+    "sha256": "8ccbf54e1b0ecbb01dd2dd06139b429d958cd938e060f74870a1c314f4a7cf7c"
+   },
+   {
+    "url": "https://www.scstatehouse.gov/policies.php",
+    "accessed_utc": "2026-12-10T23:36:08Z",
+    "verdict": "read",
+    "bytes": 21548,
+    "sha256": "43127782ea12be68c3e963c5428174cf6c25064d4c7cfa6935253b4c141f1df5"
+   }
+  ]
+ }
+}

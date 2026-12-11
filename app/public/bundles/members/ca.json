@@ -3,832 +3,832 @@
  "state": "CA",
  "as_of": "2026-11-26",
  "source": "Open States people repository (CC0 1.0), github.com/openstates/people",
- "fields": "name, chamber, district; our district id where a district bundle exists; the member's page on an official site",
+ "fields": "name, chamber, district; our district id (TIGER code; null for a seat with no single district); the member's page on an official site",
  "members": [
   {
    "name": "Heather Hadwick",
    "chamber": "house",
    "district": "1",
-   "district_id": null,
+   "district_id": "001",
    "official_page": "https://www.assembly.ca.gov/assemblymembers/01"
   },
   {
    "name": "Chris Rogers",
    "chamber": "house",
    "district": "2",
-   "district_id": null,
+   "district_id": "002",
    "official_page": "https://www.assembly.ca.gov/assemblymembers/02"
   },
   {
    "name": "Cecilia Aguiar-Curry",
    "chamber": "house",
    "district": "4",
-   "district_id": null,
+   "district_id": "004",
    "official_page": "https://www.assembly.ca.gov/assemblymembers/04"
   },
   {
    "name": "Joe Patterson",
    "chamber": "house",
    "district": "5",
-   "district_id": null,
+   "district_id": "005",
    "official_page": null
   },
   {
    "name": "Maggy Krell",
    "chamber": "house",
    "district": "6",
-   "district_id": null,
+   "district_id": "006",
    "official_page": "https://www.assembly.ca.gov/assemblymembers/06"
   },
   {
    "name": "Joshua Hoover",
    "chamber": "house",
    "district": "7",
-   "district_id": null,
+   "district_id": "007",
    "official_page": null
   },
   {
    "name": "David Tangipa",
    "chamber": "house",
    "district": "8",
-   "district_id": null,
+   "district_id": "008",
    "official_page": "https://www.assembly.ca.gov/assemblymembers/08"
   },
   {
    "name": "Heath Flora",
    "chamber": "house",
    "district": "9",
-   "district_id": null,
+   "district_id": "009",
    "official_page": "https://www.assembly.ca.gov/assemblymembers/09"
   },
   {
    "name": "Stephanie Nguyen",
    "chamber": "house",
    "district": "10",
-   "district_id": null,
+   "district_id": "010",
    "official_page": null
   },
   {
    "name": "Lori Wilson",
    "chamber": "house",
    "district": "11",
-   "district_id": null,
+   "district_id": "011",
    "official_page": "https://www.assembly.ca.gov/assemblymembers/11"
   },
   {
    "name": "Damon Connolly",
    "chamber": "house",
    "district": "12",
-   "district_id": null,
+   "district_id": "012",
    "official_page": null
   },
   {
    "name": "Rhodesia Ransom",
    "chamber": "house",
    "district": "13",
-   "district_id": null,
+   "district_id": "013",
    "official_page": "https://www.assembly.ca.gov/assemblymembers/13"
   },
   {
    "name": "Buffy Wicks",
    "chamber": "house",
    "district": "14",
-   "district_id": null,
+   "district_id": "014",
    "official_page": null
   },
   {
    "name": "Anamarie Avila Farias",
    "chamber": "house",
    "district": "15",
-   "district_id": null,
+   "district_id": "015",
    "official_page": "https://www.assembly.ca.gov/assemblymembers/15"
   },
   {
    "name": "Rebecca Bauer-Kahan",
    "chamber": "house",
    "district": "16",
-   "district_id": null,
+   "district_id": "016",
    "official_page": null
   },
   {
    "name": "Matt Haney",
    "chamber": "house",
    "district": "17",
-   "district_id": null,
+   "district_id": "017",
    "official_page": null
   },
   {
    "name": "Mia Bonta",
    "chamber": "house",
    "district": "18",
-   "district_id": null,
+   "district_id": "018",
    "official_page": null
   },
   {
    "name": "Catherine Stefani",
    "chamber": "house",
    "district": "19",
-   "district_id": null,
+   "district_id": "019",
    "official_page": "https://www.assembly.ca.gov/assemblymembers/19"
   },
   {
    "name": "Liz Ortega",
    "chamber": "house",
    "district": "20",
-   "district_id": null,
+   "district_id": "020",
    "official_page": null
   },
   {
    "name": "Diane Papan",
    "chamber": "house",
    "district": "21",
-   "district_id": null,
+   "district_id": "021",
    "official_page": "https://www.assembly.ca.gov/assemblymembers/21"
   },
   {
    "name": "Juan Alanis",
    "chamber": "house",
    "district": "22",
-   "district_id": null,
+   "district_id": "022",
    "official_page": "https://www.assembly.ca.gov/assemblymembers/22"
   },
   {
    "name": "Marc Berman",
    "chamber": "house",
    "district": "23",
-   "district_id": null,
+   "district_id": "023",
    "official_page": "https://www.assembly.ca.gov/assemblymembers/23"
   },
   {
    "name": "Alex Lee",
    "chamber": "house",
    "district": "24",
-   "district_id": null,
+   "district_id": "024",
    "official_page": null
   },
   {
    "name": "Ash Kalra",
    "chamber": "house",
    "district": "25",
-   "district_id": null,
+   "district_id": "025",
    "official_page": null
   },
   {
    "name": "Patrick Ahrens",
    "chamber": "house",
    "district": "26",
-   "district_id": null,
+   "district_id": "026",
    "official_page": "https://www.assembly.ca.gov/assemblymembers/26"
   },
   {
    "name": "Esmeralda Soria",
    "chamber": "house",
    "district": "27",
-   "district_id": null,
+   "district_id": "027",
    "official_page": null
   },
   {
    "name": "Gail Pellerin",
    "chamber": "house",
    "district": "28",
-   "district_id": null,
+   "district_id": "028",
    "official_page": null
   },
   {
    "name": "Robert Rivas",
    "chamber": "house",
    "district": "29",
-   "district_id": null,
+   "district_id": "029",
    "official_page": null
   },
   {
    "name": "Dawn Addis",
    "chamber": "house",
    "district": "30",
-   "district_id": null,
+   "district_id": "030",
    "official_page": null
   },
   {
    "name": "Joaquin Arambula",
    "chamber": "house",
    "district": "31",
-   "district_id": null,
+   "district_id": "031",
    "official_page": null
   },
   {
    "name": "Stan Ellis",
    "chamber": "house",
    "district": "32",
-   "district_id": null,
+   "district_id": "032",
    "official_page": "https://www.assembly.ca.gov/assemblymembers/32"
   },
   {
    "name": "Ali Macedo",
    "chamber": "house",
    "district": "33",
-   "district_id": null,
+   "district_id": "033",
    "official_page": "https://www.assembly.ca.gov/assemblymembers/33"
   },
   {
    "name": "Tom Lackey",
    "chamber": "house",
    "district": "34",
-   "district_id": null,
+   "district_id": "034",
    "official_page": null
   },
   {
    "name": "Jasmeet Bains",
    "chamber": "house",
    "district": "35",
-   "district_id": null,
+   "district_id": "035",
    "official_page": "https://www.assembly.ca.gov/assemblymembers/35"
   },
   {
    "name": "Jeff Gonzalez",
    "chamber": "house",
    "district": "36",
-   "district_id": null,
+   "district_id": "036",
    "official_page": "https://www.assembly.ca.gov/assemblymembers/36"
   },
   {
    "name": "Gregg Hart",
    "chamber": "house",
    "district": "37",
-   "district_id": null,
+   "district_id": "037",
    "official_page": "https://www.assembly.ca.gov/assemblymembers/37"
   },
   {
    "name": "Steve Bennett",
    "chamber": "house",
    "district": "38",
-   "district_id": null,
+   "district_id": "038",
    "official_page": null
   },
   {
    "name": "Juan Carrillo",
    "chamber": "house",
    "district": "39",
-   "district_id": null,
+   "district_id": "039",
    "official_page": "https://www.assembly.ca.gov/assemblymembers/39"
   },
   {
    "name": "Pilar Schiavo",
    "chamber": "house",
    "district": "40",
-   "district_id": null,
+   "district_id": "040",
    "official_page": "https://www.assembly.ca.gov/assemblymembers/40"
   },
   {
    "name": "John Harabedian",
    "chamber": "house",
    "district": "41",
-   "district_id": null,
+   "district_id": "041",
    "official_page": "https://www.assembly.ca.gov/assemblymembers/41"
   },
   {
    "name": "Jacqui Irwin",
    "chamber": "house",
    "district": "42",
-   "district_id": null,
+   "district_id": "042",
    "official_page": "https://www.assembly.ca.gov/assemblymembers/42"
   },
   {
    "name": "Celeste Rodriguez",
    "chamber": "house",
    "district": "43",
-   "district_id": null,
+   "district_id": "043",
    "official_page": "https://www.assembly.ca.gov/assemblymembers/43"
   },
   {
    "name": "Nick Schultz",
    "chamber": "house",
    "district": "44",
-   "district_id": null,
+   "district_id": "044",
    "official_page": "https://www.assembly.ca.gov/assemblymembers/44"
   },
   {
    "name": "James Ramos",
    "chamber": "house",
    "district": "45",
-   "district_id": null,
+   "district_id": "045",
    "official_page": "https://www.assembly.ca.gov/assemblymembers/45"
   },
   {
    "name": "Jesse Gabriel",
    "chamber": "house",
    "district": "46",
-   "district_id": null,
+   "district_id": "046",
    "official_page": null
   },
   {
    "name": "Greg Wallis",
    "chamber": "house",
    "district": "47",
-   "district_id": null,
+   "district_id": "047",
    "official_page": null
   },
   {
    "name": "Blanca Rubio",
    "chamber": "house",
    "district": "48",
-   "district_id": null,
+   "district_id": "048",
    "official_page": "https://www.assembly.ca.gov/assemblymembers/48"
   },
   {
    "name": "Mike Fong",
    "chamber": "house",
    "district": "49",
-   "district_id": null,
+   "district_id": "049",
    "official_page": "https://www.assembly.ca.gov/assemblymembers/49"
   },
   {
    "name": "Robert Garcia",
    "chamber": "house",
    "district": "50",
-   "district_id": null,
+   "district_id": "050",
    "official_page": "https://www.assembly.ca.gov/assemblymembers/50"
   },
   {
    "name": "Rick Zbur",
    "chamber": "house",
    "district": "51",
-   "district_id": null,
+   "district_id": "051",
    "official_page": "https://www.assembly.ca.gov/assemblymembers/51"
   },
   {
    "name": "Jessica Caloza",
    "chamber": "house",
    "district": "52",
-   "district_id": null,
+   "district_id": "052",
    "official_page": "https://www.assembly.ca.gov/assemblymembers/52"
   },
   {
    "name": "Michelle Rodriguez",
    "chamber": "house",
    "district": "53",
-   "district_id": null,
+   "district_id": "053",
    "official_page": "https://www.assembly.ca.gov/assemblymembers/53"
   },
   {
    "name": "Mark González",
    "chamber": "house",
    "district": "54",
-   "district_id": null,
+   "district_id": "054",
    "official_page": "https://www.assembly.ca.gov/assemblymembers/54"
   },
   {
    "name": "Isaac Bryan",
    "chamber": "house",
    "district": "55",
-   "district_id": null,
+   "district_id": "055",
    "official_page": "https://www.assembly.ca.gov/assemblymembers/55"
   },
   {
    "name": "Lisa Calderon",
    "chamber": "house",
    "district": "56",
-   "district_id": null,
+   "district_id": "056",
    "official_page": null
   },
   {
    "name": "Sade Elhawary",
    "chamber": "house",
    "district": "57",
-   "district_id": null,
+   "district_id": "057",
    "official_page": "https://www.assembly.ca.gov/assemblymembers/57"
   },
   {
    "name": "Leticia Castillo",
    "chamber": "house",
    "district": "58",
-   "district_id": null,
+   "district_id": "058",
    "official_page": "https://www.assembly.ca.gov/assemblymembers/58"
   },
   {
    "name": "Phillip Chen",
    "chamber": "house",
    "district": "59",
-   "district_id": null,
+   "district_id": "059",
    "official_page": "https://www.assembly.ca.gov/assemblymembers/59"
   },
   {
    "name": "Corey Jackson",
    "chamber": "house",
    "district": "60",
-   "district_id": null,
+   "district_id": "060",
    "official_page": "https://www.assembly.ca.gov/assemblymembers/60"
   },
   {
    "name": "Tina McKinnor",
    "chamber": "house",
    "district": "61",
-   "district_id": null,
+   "district_id": "061",
    "official_page": null
   },
   {
    "name": "José Solache",
    "chamber": "house",
    "district": "62",
-   "district_id": null,
+   "district_id": "062",
    "official_page": "https://www.assembly.ca.gov/assemblymembers/62"
   },
   {
    "name": "Natasha Johnson",
    "chamber": "house",
    "district": "63",
-   "district_id": null,
+   "district_id": "063",
    "official_page": "https://www.assembly.ca.gov/assemblymembers/63"
   },
   {
    "name": "Blanca Pacheco",
    "chamber": "house",
    "district": "64",
-   "district_id": null,
+   "district_id": "064",
    "official_page": null
   },
   {
    "name": "Mike Gipson",
    "chamber": "house",
    "district": "65",
-   "district_id": null,
+   "district_id": "065",
    "official_page": "https://www.assembly.ca.gov/assemblymembers/65"
   },
   {
    "name": "Al Muratsuchi",
    "chamber": "house",
    "district": "66",
-   "district_id": null,
+   "district_id": "066",
    "official_page": null
   },
   {
    "name": "Sharon Quirk-Silva",
    "chamber": "house",
    "district": "67",
-   "district_id": null,
+   "district_id": "067",
    "official_page": null
   },
   {
    "name": "Avelino Valencia",
    "chamber": "house",
    "district": "68",
-   "district_id": null,
+   "district_id": "068",
    "official_page": null
   },
   {
    "name": "Josh Lowenthal",
    "chamber": "house",
    "district": "69",
-   "district_id": null,
+   "district_id": "069",
    "official_page": null
   },
   {
    "name": "Tri Ta",
    "chamber": "house",
    "district": "70",
-   "district_id": null,
+   "district_id": "070",
    "official_page": null
   },
   {
    "name": "Kate Sanchez",
    "chamber": "house",
    "district": "71",
-   "district_id": null,
+   "district_id": "071",
    "official_page": null
   },
   {
    "name": "Diane Dixon",
    "chamber": "house",
    "district": "72",
-   "district_id": null,
+   "district_id": "072",
    "official_page": null
   },
   {
    "name": "Cottie Petrie-Norris",
    "chamber": "house",
    "district": "73",
-   "district_id": null,
+   "district_id": "073",
    "official_page": null
   },
   {
    "name": "Laurie Davies",
    "chamber": "house",
    "district": "74",
-   "district_id": null,
+   "district_id": "074",
    "official_page": null
   },
   {
    "name": "Carl DeMaio",
    "chamber": "house",
    "district": "75",
-   "district_id": null,
+   "district_id": "075",
    "official_page": "https://www.assembly.ca.gov/assemblymembers/75"
   },
   {
    "name": "Darsh Patel",
    "chamber": "house",
    "district": "76",
-   "district_id": null,
+   "district_id": "076",
    "official_page": "https://www.assembly.ca.gov/assemblymembers/76"
   },
   {
    "name": "Tasha Boerner",
    "chamber": "house",
    "district": "77",
-   "district_id": null,
+   "district_id": "077",
    "official_page": null
   },
   {
    "name": "Chris Ward",
    "chamber": "house",
    "district": "78",
-   "district_id": null,
+   "district_id": "078",
    "official_page": "https://www.assembly.ca.gov/assemblymembers/78"
   },
   {
    "name": "LaShae Sharp-Collins",
    "chamber": "house",
    "district": "79",
-   "district_id": null,
+   "district_id": "079",
    "official_page": "https://www.assembly.ca.gov/assemblymembers/79"
   },
   {
    "name": "David Alvarez",
    "chamber": "house",
    "district": "80",
-   "district_id": null,
+   "district_id": "080",
    "official_page": null
   },
   {
    "name": "Megan Dahle",
    "chamber": "senate",
    "district": "1",
-   "district_id": null,
+   "district_id": "001",
    "official_page": "https://sr01.senate.ca.gov/"
   },
   {
    "name": "Mike McGuire",
    "chamber": "senate",
    "district": "2",
-   "district_id": null,
+   "district_id": "002",
    "official_page": "https://sd02.senate.ca.gov/"
   },
   {
    "name": "Christopher Cabaldon",
    "chamber": "senate",
    "district": "3",
-   "district_id": null,
+   "district_id": "003",
    "official_page": "https://sd03.senate.ca.gov/"
   },
   {
    "name": "Marie Alvarado-Gil",
    "chamber": "senate",
    "district": "4",
-   "district_id": null,
+   "district_id": "004",
    "official_page": "https://sd04.senate.ca.gov/"
   },
   {
    "name": "Jerry McNerney",
    "chamber": "senate",
    "district": "5",
-   "district_id": null,
+   "district_id": "005",
    "official_page": "https://sd05.senate.ca.gov/"
   },
   {
    "name": "Roger Niello",
    "chamber": "senate",
    "district": "6",
-   "district_id": null,
+   "district_id": "006",
    "official_page": "https://senate.ca.gov/sd06"
   },
   {
    "name": "Jesse Arreguín",
    "chamber": "senate",
    "district": "7",
-   "district_id": null,
+   "district_id": "007",
    "official_page": "https://sd07.senate.ca.gov/"
   },
   {
    "name": "Angelique Ashby",
    "chamber": "senate",
    "district": "8",
-   "district_id": null,
+   "district_id": "008",
    "official_page": "https://sd08.senate.ca.gov/"
   },
   {
    "name": "Tim Grayson",
    "chamber": "senate",
    "district": "9",
-   "district_id": null,
+   "district_id": "009",
    "official_page": "https://sd09.senate.ca.gov/"
   },
   {
    "name": "Scott Wiener",
    "chamber": "senate",
    "district": "11",
-   "district_id": null,
+   "district_id": "011",
    "official_page": "https://sd11.senate.ca.gov/"
   },
   {
    "name": "Shannon Grove",
    "chamber": "senate",
    "district": "12",
-   "district_id": null,
+   "district_id": "012",
    "official_page": "https://senate.ca.gov/sd12"
   },
   {
    "name": "Josh Becker",
    "chamber": "senate",
    "district": "13",
-   "district_id": null,
+   "district_id": "013",
    "official_page": "https://sd13.senate.ca.gov/"
   },
   {
    "name": "Anna Caballero",
    "chamber": "senate",
    "district": "14",
-   "district_id": null,
+   "district_id": "014",
    "official_page": "https://sd14.senate.ca.gov/"
   },
   {
    "name": "Dave Cortese",
    "chamber": "senate",
    "district": "15",
-   "district_id": null,
+   "district_id": "015",
    "official_page": "https://sd15.senate.ca.gov/"
   },
   {
    "name": "Melissa Hurtado",
    "chamber": "senate",
    "district": "16",
-   "district_id": null,
+   "district_id": "016",
    "official_page": "https://sd16.senate.ca.gov/"
   },
   {
    "name": "John Laird",
    "chamber": "senate",
    "district": "17",
-   "district_id": null,
+   "district_id": "017",
    "official_page": "https://sd17.senate.ca.gov/"
   },
   {
    "name": "Steve Padilla",
    "chamber": "senate",
    "district": "18",
-   "district_id": null,
+   "district_id": "018",
    "official_page": "https://sd18.senate.ca.gov/"
   },
   {
    "name": "Rosilicie Ochoa Bogh",
    "chamber": "senate",
    "district": "19",
-   "district_id": null,
+   "district_id": "019",
    "official_page": "https://senate.ca.gov/sd23"
   },
   {
    "name": "Caroline Menjivar",
    "chamber": "senate",
    "district": "20",
-   "district_id": null,
+   "district_id": "020",
    "official_page": "https://sd20.senate.ca.gov/"
   },
   {
    "name": "Monique Limón",
    "chamber": "senate",
    "district": "21",
-   "district_id": null,
+   "district_id": "021",
    "official_page": "https://sd21.senate.ca.gov/"
   },
   {
    "name": "Susan Rubio",
    "chamber": "senate",
    "district": "22",
-   "district_id": null,
+   "district_id": "022",
    "official_page": "https://sd22.senate.ca.gov/"
   },
   {
    "name": "Suzette Valladares",
    "chamber": "senate",
    "district": "23",
-   "district_id": null,
+   "district_id": "023",
    "official_page": "https://sr23.senate.ca.gov/"
   },
   {
    "name": "Ben Allen",
    "chamber": "senate",
    "district": "24",
-   "district_id": null,
+   "district_id": "024",
    "official_page": "https://sd24.senate.ca.gov/"
   },
   {
    "name": "Sasha Pérez",
    "chamber": "senate",
    "district": "25",
-   "district_id": null,
+   "district_id": "025",
    "official_page": "https://sd25.senate.ca.gov/"
   },
   {
    "name": "María Elena Durazo",
    "chamber": "senate",
    "district": "26",
-   "district_id": null,
+   "district_id": "026",
    "official_page": "https://sd26.senate.ca.gov/"
   },
   {
    "name": "Henry Stern",
    "chamber": "senate",
    "district": "27",
-   "district_id": null,
+   "district_id": "027",
    "official_page": "https://sd27.senate.ca.gov/"
   },
   {
    "name": "Lola Smallwood-Cuevas",
    "chamber": "senate",
    "district": "28",
-   "district_id": null,
+   "district_id": "028",
    "official_page": "https://sd28.senate.ca.gov/"
   },
   {
    "name": "Eloise Reyes",
    "chamber": "senate",
    "district": "29",
-   "district_id": null,
+   "district_id": "029",
    "official_page": "https://sd29.senate.ca.gov/"
   },
   {
    "name": "Bob Archuleta",
    "chamber": "senate",
    "district": "30",
-   "district_id": null,
+   "district_id": "030",
    "official_page": "https://sd30.senate.ca.gov/"
   },
   {
    "name": "Sabrina Cervantes",
    "chamber": "senate",
    "district": "31",
-   "district_id": null,
+   "district_id": "031",
    "official_page": "https://sd31.senate.ca.gov/"
   },
   {
    "name": "Kelly Seyarto",
    "chamber": "senate",
    "district": "32",
-   "district_id": null,
+   "district_id": "032",
    "official_page": "https://senate.ca.gov/sd32"
   },
   {
    "name": "Lena Gonzalez",
    "chamber": "senate",
    "district": "33",
-   "district_id": null,
+   "district_id": "033",
    "official_page": "https://sd33.senate.ca.gov/"
   },
   {
    "name": "Tom Umberg",
    "chamber": "senate",
    "district": "34",
-   "district_id": null,
+   "district_id": "034",
    "official_page": "https://sd34.senate.ca.gov/"
   },
   {
    "name": "Laura Richardson",
    "chamber": "senate",
    "district": "35",
-   "district_id": null,
+   "district_id": "035",
    "official_page": "https://sd35.senate.ca.gov/"
   },
   {
    "name": "Tony Strickland",
    "chamber": "senate",
    "district": "36",
-   "district_id": null,
+   "district_id": "036",
    "official_page": "https://sr36.senate.ca.gov/"
   },
   {
    "name": "Steve Choi",
    "chamber": "senate",
    "district": "37",
-   "district_id": null,
+   "district_id": "037",
    "official_page": "https://sr37.senate.ca.gov/"
   },
   {
    "name": "Catherine Blakespear",
    "chamber": "senate",
    "district": "38",
-   "district_id": null,
+   "district_id": "038",
    "official_page": "https://sd38.senate.ca.gov/"
   },
   {
    "name": "Akilah Weber Pierson",
    "chamber": "senate",
    "district": "39",
-   "district_id": null,
+   "district_id": "039",
    "official_page": "https://sd39.senate.ca.gov/"
   },
   {
    "name": "Brian Jones",
    "chamber": "senate",
    "district": "40",
-   "district_id": null,
+   "district_id": "040",
    "official_page": "https://senate.ca.gov/sd38"
   }
  ]

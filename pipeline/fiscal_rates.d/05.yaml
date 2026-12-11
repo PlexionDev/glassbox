@@ -1,0 +1,80 @@
+fips: "05"
+usps: ar
+status: complete
+status_reason: Sales and use, income and real property transfer tax rates read from the Arkansas Department of Finance and Administration pages.
+evidence: validation/fiscal/ar_rates_terms_evidence.json
+source:
+  id: fiscal_ar_tax_rates
+  name: Arkansas Department of Finance and Administration pages (state sales and use tax, individual income tax tables and instructions, real property transfer tax) for the fiscal calculation
+  publisher: State of Arkansas, Department of Finance and Administration
+  fiscal_only: true
+  url: https://www.dfa.arkansas.gov/
+  files: "Arkansas Department of Finance and Administration pages, as listed in pipeline/fiscal_rates.d/05.yaml pages"
+  license: Public government record; statutory tax rates are facts of law (Ark. Code Ann. 26-52-301, 26-51-201, 26-60-105), stated with citation
+  license_status: conditional-documented
+  conditions: >-
+    The Arkansas.gov Acceptable Use page, which the Department's site links as its policy, sets no restriction on
+    reading, reuse or automated access; it asks that pages not be framed or presented as one's own and that no
+    endorsement be implied. The Department's pages carry a copyright line, so only the published statutory rates are
+    used, each cited to its page and statute (validation/fiscal/ar_rates_terms_evidence.json).
+  terms_url: https://portal.arkansas.gov/acceptable-use/
+  version: "Pages as read 2026-12-10"
+  access_date: 2026-12-10
+  access_method: http_download
+  cleaning: >-
+    Rates read from the pages and checked in code against the stated text (pipeline/fiscal_rates.d/05.yaml).
+  limitations: >-
+    County and city sales taxes are not read; the personal tax credit is not applied.
+access:
+  - host: www.dfa.arkansas.gov
+    used_by: pipeline/fiscal_fetch.py (D-460 follow-up; Arkansas Department of Finance and Administration tax rate pages for the fiscal calculation)
+    terms_basis: "Arkansas.gov Acceptable Use page (portal.arkansas.gov/acceptable-use/, linked from the Department's site; read 2026-12-10 through the guard, validation/fiscal/ar_rates_terms_evidence.json): linking is permitted provided pages are not framed or presented as one's own; no clause restricts reading or automated access; the Department's pages carry a copyright line, so only statutory tax rates (facts of law) are used, each cited to its page and statute; robots.txt checked by the guard"
+pages:
+  - {url: "https://www.dfa.arkansas.gov/office/taxes/excise-tax-administration/sales-use-tax/sales-use-tax-rates/state-sales-use-tax-rates/", file: "state-sales-use-tax-rates.html"}
+  - {url: "https://www.dfa.arkansas.gov/wp-content/uploads/2025_TaxBrackets.pdf", file: "2025_TaxBrackets.pdf"}
+  - {url: "https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR1000F_and_AR1000NR_Instructions.pdf", file: "2025_AR1000F_and_AR1000NR_Instructions.pdf"}
+  - {url: "https://www.dfa.arkansas.gov/office/taxes/excise-tax-administration/miscellaneous-tax/arkansas-miscellaneous-tax-laws/real-property-transfer/", file: "real-property-transfer.html"}
+rates_entry:
+  name: Arkansas
+  rates:
+    personal_income_tax:
+      value: null
+      label: estimated
+      why_estimated: The brackets and standard deductions are the Department of Finance and Administration's published 2025 figures; the household the rate is worked out for (the county median household income, married couples filing jointly and other households singly, no dependents, standard deduction) is an assumption, applied to construction wages. Arkansas uses one bracket table for every filing status; it gives a personal tax credit of $29 a person rather than an exemption, so the exemption is set at zero and the credit is not applied, and the small extra tax on net income above $94,700 is left out; married couples who split their incomes on one return are not modeled.
+      source: fiscal_ar_tax_rates (Arkansas Department of Finance and Administration, 2025 Indexed Tax Brackets; 2025 AR1000F and AR1000NR Instructions, standard deduction and personal tax credits)
+      page: 2025_TaxBrackets.pdf
+      must_contain:
+        - "State of Arkansas Indexed Tax Brackets Tax Year 2025"
+        - "Tax Bracket From Less Than or Equal To Percentage Minus Adjustment $0 $5,599 0.00% $5,600 $11,199 2.00% $111.98 $11,200 $15,999 3.00% $223.97 $16,000 $26,399 3.40% $287.97 $26,400 $94,700 3.90% $419.96"
+      also:
+        2025_AR1000F_and_AR1000NR_Instructions.pdf:
+          - "Filing Standard Status Deduction 1 Single $2,470 2 Married Filing Joint $4,940"
+          - "Each taxpayer and spouse is entitled to one personal tax credit."
+          - "Multiply the number by $29 and write amount in space provided."
+      citation: Ark. Code Ann. 26-51-201 (rates and indexed brackets), as published by the Department of Finance and Administration for tax year 2025; standard deduction and personal tax credits as stated in the 2025 AR1000F and AR1000NR Instructions
+      brackets:
+        single: [[5600, 0.0], [11200, 0.02], [16000, 0.03], [26400, 0.034], [null, 0.039]]
+        joint: [[5600, 0.0], [11200, 0.02], [16000, 0.03], [26400, 0.034], [null, 0.039]]
+      standard_deduction: {single: 2470, joint: 4940}
+      exemption: {single: 0, joint: 0}
+      income_basis: ACS 2020-2024 5-year B19013 (median household income) and B11001 (married-couple share of households), county
+      screen_note: Uses the latest brackets the Department of Finance and Administration publishes (2025); any later indexing or rate change is not counted.
+    sales_use_tax_state:
+      value: 0.065
+      label: measured
+      source: fiscal_ar_tax_rates (Arkansas Department of Finance and Administration, State Sales and Use Tax Rates page)
+      page: state-sales-use-tax-rates.html
+      must_contain: "State Sales and Use Tax – 07/01/2013 6.500%"
+      citation: Ark. Code Ann. 26-52-301 and 26-53-106
+      note: Applied to building materials as for the other states; Arkansas guidance on how contractors are taxed on materials was not read. County and city sales taxes are not added.
+    realty_transfer_tax_state:
+      value: 0.0033
+      label: measured
+      source: fiscal_ar_tax_rates (Arkansas Department of Finance and Administration, Real Property Transfer Tax page)
+      page: real-property-transfer.html
+      must_contain: "The tax rate is $3.30 per $1,000 of actual consideration on transactions that exceed $100."
+      citation: Ark. Code Ann. 26-60-105
+      note: $3.30 per $1,000 of the price, 0.33 percent, counted as state revenue.
+  levies_none: {}
+  not_read:
+    local_sales_tax: County and city sales tax rates are not read in this pass, so local sales tax on materials is not counted.

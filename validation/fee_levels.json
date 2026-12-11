@@ -1,0 +1,13 @@
+{
+ "what": "Median fee per new single-family home in Pennsylvania by county density class: exp(mean_log) of the pooled log-normal fee prior the documented-fee companion draws from (pipeline/fee_levels.py).",
+ "source": "assumptions/fees_pooled.json",
+ "source_field": "level_prior for Pennsylvania (state 42), mean_log by county density class",
+ "as_of": "2026-10-17",
+ "pa_median_fee_by_class": {
+  "urban": 5844.03,
+  "suburban": 12076.79,
+  "rural": 12939.32
+ },
+ "pa_low": 5844.03,
+ "pa_high": 12939.32
+}

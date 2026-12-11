@@ -3,1385 +3,1385 @@
  "state": "MA",
  "as_of": "2026-11-26",
  "source": "Open States people repository (CC0 1.0), github.com/openstates/people",
- "fields": "name, chamber, district; our district id where a district bundle exists; the member's page on an official site",
+ "fields": "name, chamber, district; our district id (TIGER code; null for a seat with no single district); the member's page on an official site",
  "members": [
   {
    "name": "Mark Sylvia",
    "chamber": "house",
    "district": "10th Bristol",
-   "district_id": null,
+   "district_id": "019",
    "official_page": "https://malegislature.gov/Legislators/Profile/MDS1"
   },
   {
    "name": "Dan Cahill",
    "chamber": "house",
    "district": "10th Essex",
-   "district_id": null,
+   "district_id": "033",
    "official_page": "https://malegislature.gov/Legislators/Profile/DFC1"
   },
   {
    "name": "Carlos González",
    "chamber": "house",
    "district": "10th Hampden",
-   "district_id": null,
+   "district_id": "053",
    "official_page": "https://malegislature.gov/Legislators/Profile/C_G1"
   },
   {
    "name": "John Lawn",
    "chamber": "house",
    "district": "10th Middlesex",
-   "district_id": null,
+   "district_id": "068",
    "official_page": "https://malegislature.gov/Legislators/Profile/JJL2"
   },
   {
    "name": "Jeff Roy",
    "chamber": "house",
    "district": "10th Norfolk",
-   "district_id": null,
+   "district_id": "105",
    "official_page": "https://malegislature.gov/Legislators/Profile/JNR1"
   },
   {
    "name": "Michelle DuBois",
    "chamber": "house",
    "district": "10th Plymouth",
-   "district_id": null,
+   "district_id": "120",
    "official_page": "https://malegislature.gov/Legislators/Profile/MMD1"
   },
   {
    "name": "Billy MacGregor",
    "chamber": "house",
    "district": "10th Suffolk",
-   "district_id": null,
+   "district_id": "132",
    "official_page": "https://malegislature.gov/Legislators/Profile/WFM1"
   },
   {
    "name": "Brian Murray",
    "chamber": "house",
    "district": "10th Worcester",
-   "district_id": null,
+   "district_id": "151",
    "official_page": "https://malegislature.gov/Legislators/Profile/BWM1"
   },
   {
    "name": "Chris Hendricks",
    "chamber": "house",
    "district": "11th Bristol",
-   "district_id": null,
+   "district_id": "020",
    "official_page": "https://malegislature.gov/Legislators/Profile/C_H1"
   },
   {
    "name": "Sean Reid",
    "chamber": "house",
    "district": "11th Essex",
-   "district_id": null,
+   "district_id": "034",
    "official_page": "https://malegislature.gov/Legislators/Profile/S_R1"
   },
   {
    "name": "Bud Williams",
    "chamber": "house",
    "district": "11th Hampden",
-   "district_id": null,
+   "district_id": "054",
    "official_page": "https://malegislature.gov/Legislators/Profile/BLW1"
   },
   {
    "name": "Amy Sangiolo",
    "chamber": "house",
    "district": "11th Middlesex",
-   "district_id": null,
+   "district_id": "069",
    "official_page": "https://malegislature.gov/Legislators/Profile/AMS3"
   },
   {
    "name": "Paul McMurtry",
    "chamber": "house",
    "district": "11th Norfolk",
-   "district_id": null,
+   "district_id": "106",
    "official_page": "https://malegislature.gov/Legislators/Profile/P_M1"
   },
   {
    "name": "Rita Mendes",
    "chamber": "house",
    "district": "11th Plymouth",
-   "district_id": null,
+   "district_id": "121",
    "official_page": "https://malegislature.gov/Legislators/Profile/RAM1"
   },
   {
    "name": "Judith García",
    "chamber": "house",
    "district": "11th Suffolk",
-   "district_id": null,
+   "district_id": "133",
    "official_page": "https://malegislature.gov/Legislators/Profile/JAG2"
   },
   {
    "name": "Hannah Kane",
    "chamber": "house",
    "district": "11th Worcester",
-   "district_id": null,
+   "district_id": "152",
    "official_page": "https://malegislature.gov/Legislators/Profile/HEK1"
   },
   {
    "name": "Norm Orrall",
    "chamber": "house",
    "district": "12th Bristol",
-   "district_id": null,
+   "district_id": "021",
    "official_page": "https://malegislature.gov/Legislators/Profile/NJO1"
   },
   {
    "name": "Tom Walsh",
    "chamber": "house",
    "district": "12th Essex",
-   "district_id": null,
+   "district_id": "035",
    "official_page": "https://malegislature.gov/Legislators/Profile/TJW1"
   },
   {
    "name": "Angelo Puppolo",
    "chamber": "house",
    "district": "12th Hampden",
-   "district_id": null,
+   "district_id": "055",
    "official_page": "https://malegislature.gov/Legislators/Profile/AJP1"
   },
   {
    "name": "Greg Schwartz",
    "chamber": "house",
    "district": "12th Middlesex",
-   "district_id": null,
+   "district_id": "070",
    "official_page": "https://malegislature.gov/Legislators/Profile/G_S1"
   },
   {
    "name": "John Rogers",
    "chamber": "house",
    "district": "12th Norfolk",
-   "district_id": null,
+   "district_id": "107",
    "official_page": "https://malegislature.gov/Legislators/Profile/JHR1"
   },
   {
    "name": "Kathy LaNatra",
    "chamber": "house",
    "district": "12th Plymouth",
-   "district_id": null,
+   "district_id": "122",
    "official_page": "https://malegislature.gov/Legislators/Profile/KPL1"
   },
   {
    "name": "Brandy Fluker-Reid",
    "chamber": "house",
    "district": "12th Suffolk",
-   "district_id": null,
+   "district_id": "134",
    "official_page": "https://malegislature.gov/Legislators/Profile/BFO1"
   },
   {
    "name": "Meg Kilcoyne",
    "chamber": "house",
    "district": "12th Worcester",
-   "district_id": null,
+   "district_id": "153",
    "official_page": "https://malegislature.gov/Legislators/Profile/M_K1"
   },
   {
    "name": "Tony Cabral",
    "chamber": "house",
    "district": "13th Bristol",
-   "district_id": null,
+   "district_id": "022",
    "official_page": "https://malegislature.gov/Legislators/Profile/AFC1"
   },
   {
    "name": "Sally Kerans",
    "chamber": "house",
    "district": "13th Essex",
-   "district_id": null,
+   "district_id": "036",
    "official_page": "https://malegislature.gov/Legislators/Profile/SPK1"
   },
   {
    "name": "Carmine Gentile",
    "chamber": "house",
    "district": "13th Middlesex",
-   "district_id": null,
+   "district_id": "071",
    "official_page": "https://malegislature.gov/Legislators/Profile/CLG1"
   },
   {
    "name": "Josh Tarsky",
    "chamber": "house",
    "district": "13th Norfolk",
-   "district_id": null,
+   "district_id": "108",
    "official_page": "https://malegislature.gov/Legislators/Profile/J_T1"
   },
   {
    "name": "Dan Hunt",
    "chamber": "house",
    "district": "13th Suffolk",
-   "district_id": null,
+   "district_id": "135",
    "official_page": "https://malegislature.gov/Legislators/Profile/djh1"
   },
   {
    "name": "John Mahoney",
    "chamber": "house",
    "district": "13th Worcester",
-   "district_id": null,
+   "district_id": "154",
    "official_page": "https://malegislature.gov/Legislators/Profile/JJM2"
   },
   {
    "name": "Adam Scanlon",
    "chamber": "house",
    "district": "14th Bristol",
-   "district_id": null,
+   "district_id": "023",
    "official_page": "https://malegislature.gov/Legislators/Profile/AJS1"
   },
   {
    "name": "Adrianne Ramos",
    "chamber": "house",
    "district": "14th Essex",
-   "district_id": null,
+   "district_id": "037",
    "official_page": "https://malegislature.gov/Legislators/Profile/APR1"
   },
   {
    "name": "Simon Cataldo",
    "chamber": "house",
    "district": "14th Middlesex",
-   "district_id": null,
+   "district_id": "072",
    "official_page": "https://malegislature.gov/Legislators/Profile/S_C1"
   },
   {
    "name": "Alice Peisch",
    "chamber": "house",
    "district": "14th Norfolk",
-   "district_id": null,
+   "district_id": "109",
    "official_page": "https://malegislature.gov/Legislators/Profile/AHP1"
   },
   {
    "name": "Rob Consalvo",
    "chamber": "house",
    "district": "14th Suffolk",
-   "district_id": null,
+   "district_id": "136",
    "official_page": "https://malegislature.gov/Legislators/Profile/R_C1"
   },
   {
    "name": "Jim O'Day",
    "chamber": "house",
    "district": "14th Worcester",
-   "district_id": null,
+   "district_id": "155",
    "official_page": "https://malegislature.gov/Legislators/Profile/JJO1"
   },
   {
    "name": "Ryan Hamilton",
    "chamber": "house",
    "district": "15th Essex",
-   "district_id": null,
+   "district_id": "038",
    "official_page": "https://malegislature.gov/Legislators/Profile/RMH2"
   },
   {
    "name": "Michelle Ciccolo",
    "chamber": "house",
    "district": "15th Middlesex",
-   "district_id": null,
+   "district_id": "073",
    "official_page": "https://malegislature.gov/Legislators/Profile/M_C2"
   },
   {
    "name": "Tommy Vitolo",
    "chamber": "house",
    "district": "15th Norfolk",
-   "district_id": null,
+   "district_id": "110",
    "official_page": "https://malegislature.gov/Legislators/Profile/T_V1"
   },
   {
    "name": "Sam Montaño",
    "chamber": "house",
    "district": "15th Suffolk",
-   "district_id": null,
+   "district_id": "137",
    "official_page": "https://malegislature.gov/Legislators/Profile/S_M1"
   },
   {
    "name": "Mary Keefe",
    "chamber": "house",
    "district": "15th Worcester",
-   "district_id": null,
+   "district_id": "156",
    "official_page": "https://malegislature.gov/Legislators/Profile/MSK1"
   },
   {
    "name": "Francisco Paulino",
    "chamber": "house",
    "district": "16th Essex",
-   "district_id": null,
+   "district_id": "039",
    "official_page": "https://malegislature.gov/Legislators/Profile/FEP1"
   },
   {
    "name": "Jessica Giannino",
    "chamber": "house",
    "district": "16th Suffolk",
-   "district_id": null,
+   "district_id": "138",
    "official_page": "https://malegislature.gov/Legislators/Profile/JAG1"
   },
   {
    "name": "Dan Donahue",
    "chamber": "house",
    "district": "16th Worcester",
-   "district_id": null,
+   "district_id": "157",
    "official_page": "https://malegislature.gov/Legislators/Profile/DMD1"
   },
   {
    "name": "Frank Moran",
    "chamber": "house",
    "district": "17th Essex",
-   "district_id": null,
+   "district_id": "040",
    "official_page": "https://malegislature.gov/Legislators/Profile/FAM1"
   },
   {
    "name": "Kevin Honan",
    "chamber": "house",
    "district": "17th Suffolk",
-   "district_id": null,
+   "district_id": "139",
    "official_page": "https://malegislature.gov/Legislators/Profile/KGH1"
   },
   {
    "name": "David LeBoeuf",
    "chamber": "house",
    "district": "17th Worcester",
-   "district_id": null,
+   "district_id": "158",
    "official_page": "https://malegislature.gov/Legislators/Profile/DAL1"
   },
   {
    "name": "Tram Nguyen",
    "chamber": "house",
    "district": "18th Essex",
-   "district_id": null,
+   "district_id": "041",
    "official_page": "https://malegislature.gov/Legislators/Profile/TTN1"
   },
   {
    "name": "Tara Hong",
    "chamber": "house",
    "district": "18th Middlesex",
-   "district_id": null,
+   "district_id": "076",
    "official_page": "https://malegislature.gov/Legislators/Profile/TTH1"
   },
   {
    "name": "Mike Moran",
    "chamber": "house",
    "district": "18th Suffolk",
-   "district_id": null,
+   "district_id": "140",
    "official_page": "https://malegislature.gov/Legislators/Profile/MJM1"
   },
   {
    "name": "Joe McKenna",
    "chamber": "house",
    "district": "18th Worcester",
-   "district_id": null,
+   "district_id": "159",
    "official_page": "https://malegislature.gov/Legislators/Profile/JDM1"
   },
   {
    "name": "Dave Robertson",
    "chamber": "house",
    "district": "19th Middlesex",
-   "district_id": null,
+   "district_id": "077",
    "official_page": "https://malegislature.gov/Legislators/Profile/D_R1"
   },
   {
    "name": "Jeff Turco",
    "chamber": "house",
    "district": "19th Suffolk",
-   "district_id": null,
+   "district_id": "141",
    "official_page": "https://malegislature.gov/Legislators/Profile/JRT1"
   },
   {
    "name": "Kate Donaghue",
    "chamber": "house",
    "district": "19th Worcester",
-   "district_id": null,
+   "district_id": "160",
    "official_page": "https://malegislature.gov/Legislators/Profile/K_D1"
   },
   {
    "name": "Chris Flanagan",
    "chamber": "house",
    "district": "1st Barnstable",
-   "district_id": null,
+   "district_id": "001",
    "official_page": "https://malegislature.gov/Legislators/Profile/CRF1"
   },
   {
    "name": "John Barrett",
    "chamber": "house",
    "district": "1st Berkshire",
-   "district_id": null,
+   "district_id": "007",
    "official_page": "https://malegislature.gov/Legislators/Profile/J_B1"
   },
   {
    "name": "Mike Chaisson",
    "chamber": "house",
    "district": "1st Bristol",
-   "district_id": null,
+   "district_id": "010",
    "official_page": "https://malegislature.gov/Legislators/Profile/MSC1"
   },
   {
    "name": "Dawne Shand",
    "chamber": "house",
    "district": "1st Essex",
-   "district_id": null,
+   "district_id": "024",
    "official_page": "https://malegislature.gov/Legislators/Profile/D_S1"
   },
   {
    "name": "Todd Smola",
    "chamber": "house",
    "district": "1st Hampden",
-   "district_id": null,
+   "district_id": "044",
    "official_page": "https://malegislature.gov/Legislators/Profile/TMS2"
   },
   {
    "name": "Lindsay Sabadosa",
    "chamber": "house",
    "district": "1st Hampshire",
-   "district_id": null,
+   "district_id": "056",
    "official_page": "https://malegislature.gov/Legislators/Profile/L_S1"
   },
   {
    "name": "Margaret Scarsdale",
    "chamber": "house",
    "district": "1st Middlesex",
-   "district_id": null,
+   "district_id": "059",
    "official_page": "https://malegislature.gov/Legislators/Profile/MRS1"
   },
   {
    "name": "Bruce Ayers",
    "chamber": "house",
    "district": "1st Norfolk",
-   "district_id": null,
+   "district_id": "096",
    "official_page": "https://malegislature.gov/Legislators/Profile/BJA1"
   },
   {
    "name": "Michelle Badger",
    "chamber": "house",
    "district": "1st Plymouth",
-   "district_id": null,
+   "district_id": "111",
    "official_page": "https://malegislature.gov/Legislators/Profile/MLB1"
   },
   {
    "name": "Adrian Madaro",
    "chamber": "house",
    "district": "1st Suffolk",
-   "district_id": null,
+   "district_id": "123",
    "official_page": "https://malegislature.gov/Legislators/Profile/ACM1"
   },
   {
    "name": "Kim Ferguson",
    "chamber": "house",
    "district": "1st Worcester",
-   "district_id": null,
+   "district_id": "142",
    "official_page": "https://malegislature.gov/Legislators/Profile/KNF1"
   },
   {
    "name": "Brad Jones",
    "chamber": "house",
    "district": "20th Middlesex",
-   "district_id": null,
+   "district_id": "078",
    "official_page": "https://malegislature.gov/Legislators/Profile/BHJ1"
   },
   {
    "name": "Ken Gordon",
    "chamber": "house",
    "district": "21st Middlesex",
-   "district_id": null,
+   "district_id": "079",
    "official_page": "https://malegislature.gov/Legislators/Profile/KIG1"
   },
   {
    "name": "Marc Lombardo",
    "chamber": "house",
    "district": "22nd Middlesex",
-   "district_id": null,
+   "district_id": "080",
    "official_page": "https://malegislature.gov/Legislators/Profile/MTL1"
   },
   {
    "name": "Sean Garballey",
    "chamber": "house",
    "district": "23rd Middlesex",
-   "district_id": null,
+   "district_id": "081",
    "official_page": "https://malegislature.gov/Legislators/Profile/S_G1"
   },
   {
    "name": "Dave Rogers",
    "chamber": "house",
    "district": "24th Middlesex",
-   "district_id": null,
+   "district_id": "082",
    "official_page": "https://malegislature.gov/Legislators/Profile/DMR1"
   },
   {
    "name": "Marjorie Decker",
    "chamber": "house",
    "district": "25th Middlesex",
-   "district_id": null,
+   "district_id": "083",
    "official_page": "https://malegislature.gov/Legislators/Profile/MCD1"
   },
   {
    "name": "Mike Connolly",
    "chamber": "house",
    "district": "26th Middlesex",
-   "district_id": null,
+   "district_id": "084",
    "official_page": "https://malegislature.gov/Legislators/Profile/M_C1"
   },
   {
    "name": "Erika Uyterhoeven",
    "chamber": "house",
    "district": "27th Middlesex",
-   "district_id": null,
+   "district_id": "085",
    "official_page": "https://malegislature.gov/Legislators/Profile/E_U1"
   },
   {
    "name": "Joe McGonagle",
    "chamber": "house",
    "district": "28th Middlesex",
-   "district_id": null,
+   "district_id": "086",
    "official_page": "https://malegislature.gov/Legislators/Profile/jwm1"
   },
   {
    "name": "Steve Owens",
    "chamber": "house",
    "district": "29th Middlesex",
-   "district_id": null,
+   "district_id": "087",
    "official_page": "https://malegislature.gov/Legislators/Profile/SCO1"
   },
   {
    "name": "Kip Diggs",
    "chamber": "house",
    "district": "2nd Barnstable",
-   "district_id": null,
+   "district_id": "002",
    "official_page": "https://malegislature.gov/Legislators/Profile/KAD1"
   },
   {
    "name": "Tricia Farley-Bouvier",
    "chamber": "house",
    "district": "2nd Berkshire",
-   "district_id": null,
+   "district_id": "008",
    "official_page": "https://malegislature.gov/Legislators/Profile/TFB1"
   },
   {
    "name": "Jim Hawkins",
    "chamber": "house",
    "district": "2nd Bristol",
-   "district_id": null,
+   "district_id": "011",
    "official_page": "https://malegislature.gov/Legislators/Profile/JKH1"
   },
   {
    "name": "Kristin Kassner",
    "chamber": "house",
    "district": "2nd Essex",
-   "district_id": null,
+   "district_id": "025",
    "official_page": "https://malegislature.gov/Legislators/Profile/K_K2"
   },
   {
    "name": "Susannah Whipps",
    "chamber": "house",
    "district": "2nd Franklin",
-   "district_id": null,
+   "district_id": "043",
    "official_page": "https://malegislature.gov/Legislators/Profile/SLG1"
   },
   {
    "name": "Brian Ashe",
    "chamber": "house",
    "district": "2nd Hampden",
-   "district_id": null,
+   "district_id": "045",
    "official_page": "https://malegislature.gov/Legislators/Profile/BMA1"
   },
   {
    "name": "Homar Gomez",
    "chamber": "house",
    "district": "2nd Hampshire",
-   "district_id": null,
+   "district_id": "057",
    "official_page": "https://malegislature.gov/Legislators/Profile/H_G1"
   },
   {
    "name": "Jim Arciero",
    "chamber": "house",
    "district": "2nd Middlesex",
-   "district_id": null,
+   "district_id": "060",
    "official_page": "https://malegislature.gov/Legislators/Profile/J_A1"
   },
   {
    "name": "Tackey Chan",
    "chamber": "house",
    "district": "2nd Norfolk",
-   "district_id": null,
+   "district_id": "097",
    "official_page": "https://malegislature.gov/Legislators/Profile/T_C1"
   },
   {
    "name": "John Gaskey",
    "chamber": "house",
    "district": "2nd Plymouth",
-   "district_id": null,
+   "district_id": "112",
    "official_page": "https://malegislature.gov/Legislators/Profile/JRG2"
   },
   {
    "name": "Danny Ryan",
    "chamber": "house",
    "district": "2nd Suffolk",
-   "district_id": null,
+   "district_id": "124",
    "official_page": "https://malegislature.gov/Legislators/Profile/djr1"
   },
   {
    "name": "Jon Zlotnik",
    "chamber": "house",
    "district": "2nd Worcester",
-   "district_id": null,
+   "district_id": "143",
    "official_page": "https://malegislature.gov/Legislators/Profile/JDZ1"
   },
   {
    "name": "Rich Haggerty",
    "chamber": "house",
    "district": "30th Middlesex",
-   "district_id": null,
+   "district_id": "088",
    "official_page": "https://malegislature.gov/Legislators/Profile/RMH1"
   },
   {
    "name": "Mike Day",
    "chamber": "house",
    "district": "31st Middlesex",
-   "district_id": null,
+   "district_id": "089",
    "official_page": "https://malegislature.gov/Legislators/Profile/MSD1"
   },
   {
    "name": "Kate Lipper-Garabedian",
    "chamber": "house",
    "district": "32nd Middlesex",
-   "district_id": null,
+   "district_id": "090",
    "official_page": "https://malegislature.gov/Legislators/Profile/KLG1"
   },
   {
    "name": "Steve Ultrino",
    "chamber": "house",
    "district": "33rd Middlesex",
-   "district_id": null,
+   "district_id": "091",
    "official_page": "https://malegislature.gov/Legislators/Profile/S_G2"
   },
   {
    "name": "Christine Barber",
    "chamber": "house",
    "district": "34th Middlesex",
-   "district_id": null,
+   "district_id": "092",
    "official_page": "https://malegislature.gov/Legislators/Profile/CPB2"
   },
   {
    "name": "Paul Donato",
    "chamber": "house",
    "district": "35th Middlesex",
-   "district_id": null,
+   "district_id": "093",
    "official_page": "https://malegislature.gov/Legislators/Profile/PJD1"
   },
   {
    "name": "Colleen Garry",
    "chamber": "house",
    "district": "36th Middlesex",
-   "district_id": null,
+   "district_id": "094",
    "official_page": "https://malegislature.gov/Legislators/Profile/CMG1"
   },
   {
    "name": "Dan Sena",
    "chamber": "house",
    "district": "37th Middlesex",
-   "district_id": null,
+   "district_id": "095",
    "official_page": "https://malegislature.gov/Legislators/Profile/DAS1"
   },
   {
    "name": "Dave Vieira",
    "chamber": "house",
    "district": "3rd Barnstable",
-   "district_id": null,
+   "district_id": "003",
    "official_page": "https://malegislature.gov/Legislators/Profile/DTV1"
   },
   {
    "name": "Leigh Davis",
    "chamber": "house",
    "district": "3rd Berkshire",
-   "district_id": null,
+   "district_id": "009",
    "official_page": "https://malegislature.gov/Legislators/Profile/LSD1"
   },
   {
    "name": "Lisa Field",
    "chamber": "house",
    "district": "3rd Bristol",
-   "district_id": null,
+   "district_id": "012",
    "official_page": "https://malegislature.gov/Legislators/Profile/LMF1"
   },
   {
    "name": "Andy Vargas",
    "chamber": "house",
    "district": "3rd Essex",
-   "district_id": null,
+   "district_id": "026",
    "official_page": "https://malegislature.gov/Legislators/Profile/AXV1"
   },
   {
    "name": "Nick Boldyga",
    "chamber": "house",
    "district": "3rd Hampden",
-   "district_id": null,
+   "district_id": "046",
    "official_page": "https://malegislature.gov/Legislators/Profile/NAG1"
   },
   {
    "name": "Mindy Domb",
    "chamber": "house",
    "district": "3rd Hampshire",
-   "district_id": null,
+   "district_id": "058",
    "official_page": "https://malegislature.gov/Legislators/Profile/M_D2"
   },
   {
    "name": "Kate Hogan",
    "chamber": "house",
    "district": "3rd Middlesex",
-   "district_id": null,
+   "district_id": "061",
    "official_page": "https://malegislature.gov/Legislators/Profile/K_H1"
   },
   {
    "name": "Ron Mariano",
    "chamber": "house",
    "district": "3rd Norfolk",
-   "district_id": null,
+   "district_id": "098",
    "official_page": "https://malegislature.gov/Legislators/Profile/R_M1"
   },
   {
    "name": "Joan Meschino",
    "chamber": "house",
    "district": "3rd Plymouth",
-   "district_id": null,
+   "district_id": "113",
    "official_page": "https://malegislature.gov/Legislators/Profile/J_M1"
   },
   {
    "name": "Aaron Michlewitz",
    "chamber": "house",
    "district": "3rd Suffolk",
-   "district_id": null,
+   "district_id": "125",
    "official_page": "https://malegislature.gov/Legislators/Profile/AMM1"
   },
   {
    "name": "Mike Kushmerek",
    "chamber": "house",
    "district": "3rd Worcester",
-   "district_id": null,
+   "district_id": "144",
    "official_page": "https://malegislature.gov/Legislators/Profile/MPK1"
   },
   {
    "name": "Hadley Luddy",
    "chamber": "house",
    "district": "4th Barnstable",
-   "district_id": null,
+   "district_id": "004",
    "official_page": "https://malegislature.gov/Legislators/Profile/H_L1"
   },
   {
    "name": "Steven Howitt",
    "chamber": "house",
    "district": "4th Bristol",
-   "district_id": null,
+   "district_id": "013",
    "official_page": "https://malegislature.gov/Legislators/Profile/SSH1"
   },
   {
    "name": "Estela Reyes",
    "chamber": "house",
    "district": "4th Essex",
-   "district_id": null,
+   "district_id": "027",
    "official_page": "https://malegislature.gov/Legislators/Profile/EAR1"
   },
   {
    "name": "Kelly Pease",
    "chamber": "house",
    "district": "4th Hampden",
-   "district_id": null,
+   "district_id": "047",
    "official_page": "https://malegislature.gov/Legislators/Profile/KWP1"
   },
   {
    "name": "Danielle Gregoire",
    "chamber": "house",
    "district": "4th Middlesex",
-   "district_id": null,
+   "district_id": "062",
    "official_page": "https://malegislature.gov/Legislators/Profile/DWG1"
   },
   {
    "name": "Jamie Murphy",
    "chamber": "house",
    "district": "4th Norfolk",
-   "district_id": null,
+   "district_id": "099",
    "official_page": "https://malegislature.gov/Legislators/Profile/JMM1"
   },
   {
    "name": "Patrick Kearney",
    "chamber": "house",
    "district": "4th Plymouth",
-   "district_id": null,
+   "district_id": "114",
    "official_page": "https://malegislature.gov/Legislators/Profile/PJK1"
   },
   {
    "name": "David Biele",
    "chamber": "house",
    "district": "4th Suffolk",
-   "district_id": null,
+   "district_id": "126",
    "official_page": "https://malegislature.gov/Legislators/Profile/D_B1"
   },
   {
    "name": "Natalie Higgins",
    "chamber": "house",
    "district": "4th Worcester",
-   "district_id": null,
+   "district_id": "145",
    "official_page": "https://malegislature.gov/Legislators/Profile/N_H1"
   },
   {
    "name": "Steve Xiarhos",
    "chamber": "house",
    "district": "5th Barnstable",
-   "district_id": null,
+   "district_id": "005",
    "official_page": "https://malegislature.gov/Legislators/Profile/SGX1"
   },
   {
    "name": "Justin Thurber",
    "chamber": "house",
    "district": "5th Bristol",
-   "district_id": null,
+   "district_id": "014",
    "official_page": "https://malegislature.gov/Legislators/Profile/J_T2"
   },
   {
    "name": "Dru Tarr",
    "chamber": "house",
    "district": "5th Essex",
-   "district_id": null,
+   "district_id": "028",
    "official_page": "https://malegislature.gov/Legislators/Profile/AFT1"
   },
   {
    "name": "Pat Duffy",
    "chamber": "house",
    "district": "5th Hampden",
-   "district_id": null,
+   "district_id": "048",
    "official_page": "https://malegislature.gov/Legislators/Profile/PAD1"
   },
   {
    "name": "David Linsky",
    "chamber": "house",
    "district": "5th Middlesex",
-   "district_id": null,
+   "district_id": "063",
    "official_page": "https://malegislature.gov/Legislators/Profile/DPL1"
   },
   {
    "name": "Mark Cusack",
    "chamber": "house",
    "district": "5th Norfolk",
-   "district_id": null,
+   "district_id": "100",
    "official_page": "https://malegislature.gov/Legislators/Profile/MJC1"
   },
   {
    "name": "David DeCoste",
    "chamber": "house",
    "district": "5th Plymouth",
-   "district_id": null,
+   "district_id": "115",
    "official_page": "https://malegislature.gov/Legislators/Profile/DFD1"
   },
   {
    "name": "Chris Worrell",
    "chamber": "house",
    "district": "5th Suffolk",
-   "district_id": null,
+   "district_id": "127",
    "official_page": "https://malegislature.gov/Legislators/Profile/CJW1"
   },
   {
    "name": "Donnie Berthiaume",
    "chamber": "house",
    "district": "5th Worcester",
-   "district_id": null,
+   "district_id": "146",
    "official_page": "https://malegislature.gov/Legislators/Profile/DRB1"
   },
   {
    "name": "Carole Fiola",
    "chamber": "house",
    "district": "6th Bristol",
-   "district_id": null,
+   "district_id": "015",
    "official_page": "https://malegislature.gov/Legislators/Profile/CAF1"
   },
   {
    "name": "Hannah Bowen",
    "chamber": "house",
    "district": "6th Essex",
-   "district_id": null,
+   "district_id": "029",
    "official_page": "https://malegislature.gov/Legislators/Profile/HLB1"
   },
   {
    "name": "Mike Finn",
    "chamber": "house",
    "district": "6th Hampden",
-   "district_id": null,
+   "district_id": "049",
    "official_page": "https://malegislature.gov/Legislators/Profile/MJF1"
   },
   {
    "name": "Priscila Sousa",
    "chamber": "house",
    "district": "6th Middlesex",
-   "district_id": null,
+   "district_id": "064",
    "official_page": "https://malegislature.gov/Legislators/Profile/PSS1"
   },
   {
    "name": "Bill Galvin",
    "chamber": "house",
    "district": "6th Norfolk",
-   "district_id": null,
+   "district_id": "101",
    "official_page": "https://malegislature.gov/Legislators/Profile/WCG1"
   },
   {
    "name": "Ken Sweezey",
    "chamber": "house",
    "district": "6th Plymouth",
-   "district_id": null,
+   "district_id": "116",
    "official_page": "https://malegislature.gov/Legislators/Profile/KPS1"
   },
   {
    "name": "Russell Holmes",
    "chamber": "house",
    "district": "6th Suffolk",
-   "district_id": null,
+   "district_id": "128",
    "official_page": "https://malegislature.gov/Legislators/Profile/REH1"
   },
   {
    "name": "John Marsi",
    "chamber": "house",
    "district": "6th Worcester",
-   "district_id": null,
+   "district_id": "147",
    "official_page": "https://malegislature.gov/Legislators/Profile/JJM1"
   },
   {
    "name": "Alan Silvia",
    "chamber": "house",
    "district": "7th Bristol",
-   "district_id": null,
+   "district_id": "016",
    "official_page": "https://malegislature.gov/Legislators/Profile/A_S1"
   },
   {
    "name": "Manny Cruz",
    "chamber": "house",
    "district": "7th Essex",
-   "district_id": null,
+   "district_id": "030",
    "official_page": "https://malegislature.gov/Legislators/Profile/M_C3"
   },
   {
    "name": "Aaron Saunders",
    "chamber": "house",
    "district": "7th Hampden",
-   "district_id": null,
+   "district_id": "050",
    "official_page": "https://malegislature.gov/Legislators/Profile/ALS1"
   },
   {
    "name": "Jack Lewis",
    "chamber": "house",
    "district": "7th Middlesex",
-   "district_id": null,
+   "district_id": "065",
    "official_page": "https://malegislature.gov/Legislators/Profile/JPL1"
   },
   {
    "name": "Richard Wells",
    "chamber": "house",
    "district": "7th Norfolk",
-   "district_id": null,
+   "district_id": "102",
    "official_page": "https://malegislature.gov/Legislators/Profile/RGW1"
   },
   {
    "name": "Alyson Sullivan-Almeida",
    "chamber": "house",
    "district": "7th Plymouth",
-   "district_id": null,
+   "district_id": "117",
    "official_page": "https://malegislature.gov/Legislators/Profile/AMS2"
   },
   {
    "name": "Chynah Tyler",
    "chamber": "house",
    "district": "7th Suffolk",
-   "district_id": null,
+   "district_id": "129",
    "official_page": "https://malegislature.gov/Legislators/Profile/C_T1"
   },
   {
    "name": "Paul Frost",
    "chamber": "house",
    "district": "7th Worcester",
-   "district_id": null,
+   "district_id": "148",
    "official_page": "https://malegislature.gov/Legislators/Profile/PKF1"
   },
   {
    "name": "Steven Ouellette",
    "chamber": "house",
    "district": "8th Bristol",
-   "district_id": null,
+   "district_id": "017",
    "official_page": "https://malegislature.gov/Legislators/Profile/SJO1"
   },
   {
    "name": "Jenny Armini",
    "chamber": "house",
    "district": "8th Essex",
-   "district_id": null,
+   "district_id": "031",
    "official_page": "https://malegislature.gov/Legislators/Profile/JBA1"
   },
   {
    "name": "Shirley Arriaga",
    "chamber": "house",
    "district": "8th Hampden",
-   "district_id": null,
+   "district_id": "051",
    "official_page": "https://malegislature.gov/Legislators/Profile/SBA1"
   },
   {
    "name": "James Arena-DeRosa",
    "chamber": "house",
    "district": "8th Middlesex",
-   "district_id": null,
+   "district_id": "066",
    "official_page": "https://malegislature.gov/Legislators/Profile/JCD1"
   },
   {
    "name": "Ted Philips",
    "chamber": "house",
    "district": "8th Norfolk",
-   "district_id": null,
+   "district_id": "103",
    "official_page": "https://malegislature.gov/Legislators/Profile/ERP1"
   },
   {
    "name": "Dennis Gallagher",
    "chamber": "house",
    "district": "8th Plymouth",
-   "district_id": null,
+   "district_id": "118",
    "official_page": "https://malegislature.gov/Legislators/Profile/DCG2"
   },
   {
    "name": "Jay Livingstone",
    "chamber": "house",
    "district": "8th Suffolk",
-   "district_id": null,
+   "district_id": "130",
    "official_page": "https://malegislature.gov/Legislators/Profile/J_L1"
   },
   {
    "name": "Mike Soter",
    "chamber": "house",
    "district": "8th Worcester",
-   "district_id": null,
+   "district_id": "149",
    "official_page": "https://malegislature.gov/Legislators/Profile/MJS3"
   },
   {
    "name": "Christopher Markey",
    "chamber": "house",
    "district": "9th Bristol",
-   "district_id": null,
+   "district_id": "018",
    "official_page": "https://malegislature.gov/Legislators/Profile/CMM1"
   },
   {
    "name": "Donald Wong",
    "chamber": "house",
    "district": "9th Essex",
-   "district_id": null,
+   "district_id": "032",
    "official_page": "https://malegislature.gov/Legislators/Profile/DHW1"
   },
   {
    "name": "Orlando Ramos",
    "chamber": "house",
    "district": "9th Hampden",
-   "district_id": null,
+   "district_id": "052",
    "official_page": "https://malegislature.gov/Legislators/Profile/O_R1"
   },
   {
    "name": "Tom Stanley",
    "chamber": "house",
    "district": "9th Middlesex",
-   "district_id": null,
+   "district_id": "067",
    "official_page": "https://malegislature.gov/Legislators/Profile/TMS1"
   },
   {
    "name": "Marcus Vaughn",
    "chamber": "house",
    "district": "9th Norfolk",
-   "district_id": null,
+   "district_id": "104",
    "official_page": "https://malegislature.gov/Legislators/Profile/MSV1"
   },
   {
    "name": "Bridget Plouffe",
    "chamber": "house",
    "district": "9th Plymouth",
-   "district_id": null,
+   "district_id": "119",
    "official_page": "https://malegislature.gov/Legislators/Profile/BMP1"
   },
   {
    "name": "John Moran",
    "chamber": "house",
    "district": "9th Suffolk",
-   "district_id": null,
+   "district_id": "131",
    "official_page": "https://malegislature.gov/Legislators/Profile/JFM1"
   },
   {
    "name": "Dave Muradian",
    "chamber": "house",
    "district": "9th Worcester",
-   "district_id": null,
+   "district_id": "150",
    "official_page": "https://malegislature.gov/Legislators/Profile/DKM1"
   },
   {
    "name": "Thomas Moakley",
    "chamber": "house",
    "district": "Barnstable, Dukes and Nantucket",
-   "district_id": null,
+   "district_id": "006",
    "official_page": "https://malegislature.gov/Legislators/Profile/TWM1"
   },
   {
    "name": "Paul Mark",
    "chamber": "senate",
    "district": "Berkshire, Hampden, Franklin and Hampshire",
-   "district_id": null,
+   "district_id": "D01",
    "official_page": "https://malegislature.gov/Legislators/Profile/PWM0"
   },
   {
    "name": "Paul Feeney",
    "chamber": "senate",
    "district": "Bristol and Norfolk",
-   "district_id": null,
+   "district_id": "D35",
    "official_page": "https://malegislature.gov/Legislators/Profile/PRF0"
   },
   {
    "name": "Julian Cyr",
    "chamber": "senate",
    "district": "Cape and Islands",
-   "district_id": null,
+   "district_id": "D40",
    "official_page": "https://malegislature.gov/Legislators/Profile/JAC0"
   },
   {
    "name": "Jason Lewis",
    "chamber": "senate",
    "district": "Fifth Middlesex",
-   "district_id": null,
+   "district_id": "D23",
    "official_page": "https://malegislature.gov/Legislators/Profile/jml0"
   },
   {
    "name": "Michael Rodrigues",
    "chamber": "senate",
    "district": "First Bristol and Plymouth",
-   "district_id": null,
+   "district_id": "D37",
    "official_page": "https://malegislature.gov/Legislators/Profile/MJR0"
   },
   {
    "name": "Pavel Payano",
    "chamber": "senate",
    "district": "First Essex",
-   "district_id": null,
+   "district_id": "D19",
    "official_page": "https://malegislature.gov/Legislators/Profile/PMP0"
   },
   {
    "name": "Bruce Tarr",
    "chamber": "senate",
    "district": "First Essex and Middlesex",
-   "district_id": null,
+   "district_id": "D21",
    "official_page": "https://malegislature.gov/Legislators/Profile/BET0"
   },
   {
    "name": "Vanna Howard",
    "chamber": "senate",
    "district": "First Middlesex",
-   "district_id": null,
+   "district_id": "D11",
    "official_page": "https://malegislature.gov/Legislators/Profile/V_H0"
   },
   {
    "name": "Patrick O'Connor",
    "chamber": "senate",
    "district": "First Plymouth and Norfolk",
-   "district_id": null,
+   "district_id": "D31",
    "official_page": "https://malegislature.gov/Legislators/Profile/PMO"
   },
   {
    "name": "Nick Collins",
    "chamber": "senate",
    "district": "First Suffolk",
-   "district_id": null,
+   "district_id": "D30",
    "official_page": "https://malegislature.gov/Legislators/Profile/N_C0"
   },
   {
    "name": "Robyn Kennedy",
    "chamber": "senate",
    "district": "First Worcester",
-   "district_id": null,
+   "district_id": "D09",
    "official_page": "https://malegislature.gov/Legislators/Profile/RKK0"
   },
   {
    "name": "Cindy Friedman",
    "chamber": "senate",
    "district": "Fourth Middlesex",
-   "district_id": null,
+   "district_id": "D16",
    "official_page": "https://malegislature.gov/Legislators/Profile/CFF0"
   },
   {
    "name": "Adam Gómez",
    "chamber": "senate",
    "district": "Hampden",
-   "district_id": null,
+   "district_id": "D03",
    "official_page": "https://malegislature.gov/Legislators/Profile/A_G0"
   },
   {
    "name": "John Velis",
    "chamber": "senate",
    "district": "Hampden and Hampshire",
-   "district_id": null,
+   "district_id": "D02",
    "official_page": "https://malegislature.gov/Legislators/Profile/JCV0"
   },
   {
    "name": "Jake Oliveira",
    "chamber": "senate",
    "district": "Hampden, Hampshire and Worcester",
-   "district_id": null,
+   "district_id": "D04",
    "official_page": "https://malegislature.gov/Legislators/Profile/JRO0"
   },
   {
    "name": "Jo Comerford",
    "chamber": "senate",
    "district": "Hampshire, Franklin and Worcester",
-   "district_id": null,
+   "district_id": "D05",
    "official_page": "https://malegislature.gov/Legislators/Profile/JMC0"
   },
   {
    "name": "Karen Spilka",
    "chamber": "senate",
    "district": "Middlesex and Norfolk",
-   "district_id": null,
+   "district_id": "D13",
    "official_page": "https://malegislature.gov/Legislators/Profile/KES0"
   },
   {
    "name": "Sal DiDomenico",
    "chamber": "senate",
    "district": "Middlesex and Suffolk",
-   "district_id": null,
+   "district_id": "D26",
    "official_page": "https://malegislature.gov/Legislators/Profile/SND0"
   },
   {
    "name": "Jamie Eldridge",
    "chamber": "senate",
    "district": "Middlesex and Worcester",
-   "district_id": null,
+   "district_id": "D12",
    "official_page": "https://malegislature.gov/Legislators/Profile/JBE0"
   },
   {
    "name": "Cynthia Creem",
    "chamber": "senate",
    "district": "Norfolk and Middlesex",
-   "district_id": null,
+   "district_id": "D17",
    "official_page": "https://malegislature.gov/Legislators/Profile/CSC0"
   },
   {
    "name": "John Keenan",
    "chamber": "senate",
    "district": "Norfolk and Plymouth",
-   "district_id": null,
+   "district_id": "D32",
    "official_page": "https://malegislature.gov/Legislators/Profile/JFK0"
   },
   {
    "name": "Mike Rush",
    "chamber": "senate",
    "district": "Norfolk and Suffolk",
-   "district_id": null,
+   "district_id": "D18",
    "official_page": "https://malegislature.gov/Legislators/Profile/MFR0"
   },
   {
    "name": "Bill Driscoll",
    "chamber": "senate",
    "district": "Norfolk, Plymouth and Bristol",
-   "district_id": null,
+   "district_id": "D33",
    "official_page": "https://malegislature.gov/Legislators/Profile/WJD0"
   },
   {
    "name": "Becca Rausch",
    "chamber": "senate",
    "district": "Norfolk, Worcester and Middlesex",
-   "district_id": null,
+   "district_id": "D14",
    "official_page": "https://malegislature.gov/Legislators/Profile/RLR0"
   },
   {
    "name": "Dylan Fernandes",
    "chamber": "senate",
    "district": "Plymouth and Barnstable",
-   "district_id": null,
+   "district_id": "D39",
    "official_page": "https://malegislature.gov/Legislators/Profile/DAF0"
   },
   {
    "name": "Mark Montigny",
    "chamber": "senate",
    "district": "Second Bristol and Plymouth",
-   "district_id": null,
+   "district_id": "D38",
    "official_page": "https://malegislature.gov/Legislators/Profile/MCM0"
   },
   {
    "name": "Joan Lovely",
    "chamber": "senate",
    "district": "Second Essex",
-   "district_id": null,
+   "district_id": "D22",
    "official_page": "https://malegislature.gov/Legislators/Profile/JBL0"
   },
   {
    "name": "Barry Finegold",
    "chamber": "senate",
    "district": "Second Essex and Middlesex",
-   "district_id": null,
+   "district_id": "D20",
    "official_page": "https://malegislature.gov/Legislators/Profile/BRF0"
   },
   {
    "name": "Pat Jehlen",
    "chamber": "senate",
    "district": "Second Middlesex",
-   "district_id": null,
+   "district_id": "D27",
    "official_page": "https://malegislature.gov/Legislators/Profile/PDJ0"
   },
   {
    "name": "Mike Brady",
    "chamber": "senate",
    "district": "Second Plymouth and Norfolk",
-   "district_id": null,
+   "district_id": "D34",
    "official_page": "https://malegislature.gov/Legislators/Profile/MDB0"
   },
   {
    "name": "Liz Miranda",
    "chamber": "senate",
    "district": "Second Suffolk",
-   "district_id": null,
+   "district_id": "D29",
    "official_page": "https://malegislature.gov/Legislators/Profile/L M0"
   },
   {
    "name": "Mike Moore",
    "chamber": "senate",
    "district": "Second Worcester",
-   "district_id": null,
+   "district_id": "D08",
    "official_page": "https://malegislature.gov/Legislators/Profile/MOM0"
   },
   {
    "name": "Will Brownsberger",
    "chamber": "senate",
    "district": "Suffolk and Middlesex",
-   "district_id": null,
+   "district_id": "D28",
    "official_page": "https://malegislature.gov/Legislators/Profile/WNB0"
   },
   {
    "name": "Kelly Dooner",
    "chamber": "senate",
    "district": "Third Bristol and Plymouth",
-   "district_id": null,
+   "district_id": "D36",
    "official_page": "https://malegislature.gov/Legislators/Profile/KAD0"
   },
   {
    "name": "Brendan Crighton",
    "chamber": "senate",
    "district": "Third Essex",
-   "district_id": null,
+   "district_id": "D24",
    "official_page": "https://malegislature.gov/Legislators/Profile/BPC0"
   },
   {
    "name": "Mike Barrett",
    "chamber": "senate",
    "district": "Third Middlesex",
-   "district_id": null,
+   "district_id": "D15",
    "official_page": "https://malegislature.gov/Legislators/Profile/MJB0"
   },
   {
    "name": "Lydia Edwards",
    "chamber": "senate",
    "district": "Third Suffolk",
-   "district_id": null,
+   "district_id": "D25",
    "official_page": "https://malegislature.gov/Legislators/Profile/LME0"
   },
   {
    "name": "Ryan Fattman",
    "chamber": "senate",
    "district": "Worcester and Hampden",
-   "district_id": null,
+   "district_id": "D07",
    "official_page": "https://malegislature.gov/Legislators/Profile/RCF0"
   },
   {
    "name": "Peter Durant",
    "chamber": "senate",
    "district": "Worcester and Hampshire",
-   "district_id": null,
+   "district_id": "D06",
    "official_page": "https://malegislature.gov/Legislators/Profile/PJD0"
   },
   {
    "name": "John Cronin",
    "chamber": "senate",
    "district": "Worcester and Middlesex",
-   "district_id": null,
+   "district_id": "D10",
    "official_page": "https://malegislature.gov/Legislators/Profile/JJC0"
   }
  ]

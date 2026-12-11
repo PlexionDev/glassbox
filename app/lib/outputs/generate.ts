@@ -42,7 +42,7 @@ export interface BillsFile {
   /** The Municipalities Planning Code sections the law package's snapshot holds (the scans of the act read only these). */
   mpc_snapshot?: { sections: string[]; sections_text: string; count: number; note: string };
   /** D-428: each tracked bill's printer's number and last recorded action, from the law package's snapshot. */
-  bill_status?: Record<string, { bill: string; version: string; last_action: string; as_of: string }>;
+  bill_status?: Record<string, { bill: string; version: string; last_action: string; outcome?: string; as_of: string }>;
 }
 export interface Bundles {
   ws: WorkspaceFile; hist: HistoryFile; ans: AnswersFile; acc: AccuracyFile; lv: LeversFile; bills: BillsFile;
@@ -484,10 +484,10 @@ function todayTable(c: Ctx, name: string): Block {
 const roomCheckSegs = (): Seg[] => { const [a, b] = ROOM_CHECK.split("10 rural and suburban counties"); return [a!, lit("e192", "10 rural and suburban counties"), `${b}.`]; };
 function funnelBlocksF5(c: Ctx, f: F5Docs): Block[] {
   const naWhy = forecast(c)?.notAvailable ?? c.choice?.not_available ?? null; // Paul (2026-11-30): no stage figures, never 0
-  if (naWhy) return [h3("From homes allowed to homes likely built"), p(`${naWhy}.`)];
+  if (naWhy) return [h3("From homes allowed to homes likely permitted"), p(`${naWhy}.`)];
   const bill = c.v.policy as BillId;
   const byBill = f.fa.bills[bill];
-  if (!byBill?.settings.official) return [h3("From homes allowed to homes likely built"), p("The funnel is computed bill by bill, for ", ...bills(Object.values(f.fi.bills).map((x) => x!.name).join(", ")), ".")];
+  if (!byBill?.settings.official) return [h3("From homes allowed to homes likely permitted"), p("The funnel is computed bill by bill, for ", ...bills(Object.values(f.fi.bills).map((x) => x!.name).join(", ")), ".")];
   const base = `/bills/${bill}/settings/official`;
   const b = byBill.settings.official;
   const tri = (ptr: string): Seg[] => [c.r.n("fa", `${ptr}/p50`), " (", I80, " range ", c.r.n("fa", `${ptr}/p10`), " to ", c.r.n("fa", `${ptr}/p90`), ")"];
@@ -523,7 +523,7 @@ function funnelBlocksF5(c: Ctx, f: F5Docs): Block[] {
   const built = none ? null : c.fig(forecast(c)?.addedFive ?? null);
   const BB = `${STAGE_TEXT.built.label} (basis: the model's full run)`;
   const builtSegs: Seg[] = none ? [`${STAGE_TEXT.built.label}: none.`] : built ? [`${BB}: `, ...range(built), c.yours ? ", under your assumptions." : "."] : [`${BB}: `, ...tri(`${base}/likely_built/homes`), " homes."];
-  return [h3("From homes allowed to homes likely built"), ...(f.fi.fixture || f.pi.fixture || !!f.li?.fixture ? [p("Test fixture: these funnel and lens figures are synthetic and stand in for the funnel bundle.")] : []), { b: "list", ordered: true, items: [
+  return [h3("From homes allowed to homes likely permitted"), ...(f.fi.fixture || f.pi.fixture || !!f.li?.fixture ? [p("Test fixture: these funnel and lens figures are synthetic and stand in for the funnel bundle.")] : []), { b: "list", ordered: true, items: [
     stage(`${STAGE_TEXT.unlocked.label} (basis: the bill's text applied to counted single-family lots)`, `${base}/unlocked`, b.unlocked),
     stage(`${STAGE_TEXT.fits.label} (basis: a lot-area check only, not a site plan; the steps below name the basis of each other barrier)`, `${base}/fits`, b.fits),
     pencils,
@@ -536,17 +536,17 @@ function funnelBlocks(c: Ctx): Block[] {
   if (c.b.f5) return funnelBlocksF5(c, c.b.f5);
   const f = forecast(c);
   const naWhy = f?.notAvailable ?? c.choice.not_available ?? null;
-  if (naWhy) return [h3("From unlocked to likely built"), p(`${naWhy}.`)];
+  if (naWhy) return [h3("From unlocked to likely permitted"), p(`${naWhy}.`)];
   const built = f?.reached === false ? null : c.fig(f?.addedFive ?? null);
   let lots: Seg[] = [NA];
   if (c.v.geo.kind === "county") { const q = c.fig(c.b.ws.counties[c.v.geo.id!]?.eligible_lots ?? null); if (q) lots = [q[1], " eligible single-family lots (", I80, " range ", q[0], " to ", q[2], ")"]; }
   else if (c.v.geo.kind === "state") { const j = c.choice.math.steps.findIndex((s) => /^eligible_lots\b/.test(s.source ?? "")); if (j >= 0) lots = [c.r.q("ans", `/choices/${c.ci}/math/steps/${j}/value`)]; }
   else lots = [`${NA} for districts (lots are counted by county)`];
-  return [h3("From unlocked to likely built"), { b: "list", ordered: true, items: [
+  return [h3("From unlocked to likely permitted"), { b: "list", ordered: true, items: [
     ["Unlocked, lots where the policy allows new homes: ", ...lots, "."],
     [`Fits, lots where the homes physically fit: ${NA} (the published model does not report this stage on its own).`],
     [`Pencils, where the homes make financial sense: ${NA} (weighed inside the model's single calculation, not reported on its own).`],
-    ["Likely built, homes likely to be permitted over five years: ", ...range(built), c.yours ? ", under your assumptions." : "."],
+    ["Likely permitted, over five years: ", ...range(built), c.yours ? ", under your assumptions." : "."],
   ] }];
 }
 
@@ -808,7 +808,7 @@ function policyDesc(c: Ctx): Block[] {
 
 function staffQuestions(): Block[] {
   return [h2("Questions staff may hear"), { b: "list", items: [
-    ["Is this the number of homes the law allows? No. It is homes likely to be permitted over five years, relative to current law. The law allows far more than are likely built; the gap is costs, owners' choices, demand and time."],
+    ["Is this the number of homes the law allows? No. It is homes likely to be permitted over five years, relative to current law. The law allows far more than are likely permitted; the gap is costs, owners' choices, demand and time."],
     ["Does it count homes that would have been built anyway? No. Those are in the current-law path and are subtracted, on the same simulated futures."],
     ["How sure is it? The range is the answer. The lines under it say what data it is built on and how this kind of reform has done against past reforms; the limits and caveats say where it may run high or low."],
     ["Who benefits? The figures count homes, not who can afford them. Glassbox does not measure rents or prices."],
@@ -827,7 +827,7 @@ export function briefingMemo(c: Ctx): Doc {
   const f = forecast(c);
   const moved: string[] = [];
   if (PAIR[c.v.policy]) moved.push("the other chamber's bill side by side");
-  if (c.choice) moved.push("the steps from unlocked to likely built");
+  if (c.choice) moved.push("the steps from unlocked to likely permitted");
   if (c.district) moved.push("what a district document has and does not have");
   moved.push(c.district ? "public budgets (county documents)" : "public budgets");
   // Missing middle keeps its caveats in full on the memo: they size the likely upward lean (D-371 review ruling).
@@ -856,6 +856,8 @@ function billStatusBlocks(c: Ctx): Block[] {
   const st = name ? c.b.bills.bill_status?.[name] : undefined;
   if (!name || !st) return [];
   const bp = `/bill_status/${esc(name)}`;
+  // Paul's ruling of 2026-12-10: a bill that died says so first, in the record's exact words (bill_status.<bill>.outcome)
+  if (st.outcome) return [p("Status: ", c.r.q("bills", `${bp}/outcome`), ".")];
   return [p("Printer's number ", c.r.q("bills", `${bp}/version`), "; last action: ", c.r.q("bills", `${bp}/last_action`), ".")];
 }
 /** D-428: an ADU bill's memo names the Senate ADU bill and its official statewide figure (the side-by-side is in the report). */
@@ -866,7 +868,7 @@ function senateAduLine(c: Ctx): Block[] {
   return [p("The Senate ADU bill, ", ...bills("SB 1346"), ", in its official run: ", ...(q ? [q[1], " homes statewide (", I80, " range ", q[0], " to ", q[2], ")"] : [NA]),
     ", over the same five years, relative to current law. It is read as not reaching Philadelphia and Pittsburgh; the district report sets the two bills side by side.")];
 }
-const TRACKED_NAMES: Partial<Record<PolicyId, string>> = { hb2185: "HB 2185", hb2186: "HB 2186", sb1346: "SB 1346" };
+const TRACKED_NAMES: Partial<Record<PolicyId, string>> = { hb2185: "HB 2185", hb2186: "HB 2186", sb1346: "SB 1346", hb2155: "HB 2155" };
 
 // ---------------------------------------------------------------- 3. plain-language summary
 

@@ -1,0 +1,43 @@
+{
+ "what": "RATES_VA reads (pipeline/terms_hunt.py); bodies in outputs/fiscal_terms/raw/<sha256>.bin",
+ "reads": {
+  "fiscal_va_tax_rates": [
+   {
+    "url": "https://www.tax.virginia.gov/website-disclaimer",
+    "accessed_utc": "2026-12-10T23:35:15Z",
+    "verdict": "refused by guard",
+    "reason": "https://www.tax.virginia.gov/website-disclaimer: refused by the AI-agent rule (H24, D-272): robots disallow GPTBot for 1 of 1 needed paths (e.g. /website-disclaimer)"
+   },
+   {
+    "url": "https://www.tax.virginia.gov/disclaimer-laws-rules-and-decisions",
+    "accessed_utc": "2026-12-10T23:35:16Z",
+    "verdict": "refused by guard",
+    "reason": "https://www.tax.virginia.gov/disclaimer-laws-rules-and-decisions: refused by the AI-agent rule (H24, D-272): robots disallow GPTBot for 1 of 1 needed paths (e.g. /disclaimer-laws-rules-and-decisions)"
+   },
+   {
+    "url": "https://www.tax.virginia.gov/retail-sales-and-use-tax",
+    "accessed_utc": "2026-12-10T23:35:16Z",
+    "verdict": "refused by guard",
+    "reason": "https://www.tax.virginia.gov/retail-sales-and-use-tax: refused by the AI-agent rule (H24, D-272): robots disallow GPTBot for 1 of 1 needed paths (e.g. /retail-sales-and-use-tax)"
+   },
+   {
+    "url": "https://lis.virginia.gov/tos",
+    "accessed_utc": "2026-12-10T23:35:19Z",
+    "verdict": "refused by guard",
+    "reason": "https://lis.virginia.gov/robots.txt: robots unreadable (an HTML page)"
+   },
+   {
+    "url": "https://law.lis.virginia.gov/vacode/",
+    "accessed_utc": "2026-12-10T23:35:20Z",
+    "verdict": "refused by guard",
+    "reason": "https://law.lis.virginia.gov/vacode/: refused by the AI-agent rule (H24, D-272): robots disallow GPTBot for 1 of 1 needed paths (e.g. /vacode/)"
+   },
+   {
+    "url": "https://law.lis.virginia.gov/vacode/title58.1/chapter3/section58.1-320/",
+    "accessed_utc": "2026-12-10T23:35:20Z",
+    "verdict": "refused by guard",
+    "reason": "https://law.lis.virginia.gov/vacode/title58.1/chapter3/section58.1-320/: refused by the AI-agent rule (H24, D-272): robots disallow GPTBot for 1 of 1 needed paths (e.g. /vacode/title58.1/chapter3/section58.1-320/)"
+   }
+  ]
+ }
+}

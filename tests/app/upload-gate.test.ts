@@ -12,6 +12,7 @@ import {
   ADJUSTED_LABEL, AUTO_LABEL, CONTRADICTION_LINE, NOT_MODELLED_LINE, OUT_OF_RANGE_LINE, figureAllowed, figureGate, leverHolds, mapBill, mappedLabel, partsOf, rangeText, sameLabel, sameNote, sameStored,
 } from "../../app/lib/billMapper.ts";
 import { parse } from "yaml";
+import { billNumbersIn, matchStoredBill, normalizeBillText, outcomeLine, sameBillLine, sha256Hex, type BillTextsFile } from "../../app/lib/billText.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const PUB = join(ROOT, "app", "public", "bundles");
@@ -282,3 +283,129 @@ test("Paul's ruling: a stored bill's figure never stands in for pasted text; a b
   assert.equal(partsForFigureOf(ban).length, 0);
 });
 const partsForFigureOf = (m: ReturnType<typeof mapBill>) => (figureGate(m, {}, F).show ? partsOf(m, {}) : []);
+
+// ---------------------------------------------------------------- lead decisions: same-bill exception, effective dates
+const TEXTS = J(join(PUB, "pa", "bill_texts.json")) as BillTextsFile;
+const SOURCE = (n: string) => readFileSync(join(ROOT, "bills", "sources", n), "utf8");
+
+test("same bill: the reviewed answer only for the bill's own text and number; one word changed or the wrong number, no figure", async () => {
+  // the shipped hashes are the stored texts' (no stale file)
+  for (const b of TEXTS.bills) assert.equal(await sha256Hex(normalizeBillText(readFileSync(join(ROOT, b.source), "utf8"))), b.sha256, b.number);
+  assert.deepEqual(TEXTS.bills.map((b) => b.number), ["HB 2186", "SB 1346", "HB 2185", "HB 2155"]);
+  const body = SOURCE("HB2186_PN3373.txt").replace(/\bp\d+ l\d+: ?/g, "");
+  // exact: the bill's text as pasted (page and line tags gone), headed by its number
+  const exact = await matchStoredBill(`HOUSE BILL No. 2186 Printer's No. 3373\n${body}`, TEXTS);
+  assert.equal(exact?.policy, "hb2186");
+  assert.equal(sameBillLine(exact!.number), "This is HB 2186's text; this is its reviewed answer.");
+  assert.equal((await matchStoredBill(`HB 2186\n${SOURCE("HB2186_PN3373.txt")}`, TEXTS))?.number, "HB 2186", "the source file itself, tags and all");
+  // one word changed: no match, so the no-figure rule holds
+  const changed = body.replace(/\bresidential living unit\b/, "residential sleeping unit");
+  assert.notEqual(changed, body);
+  assert.equal(await matchStoredBill(`House Bill 2186\n${changed}`, TEXTS), null);
+  // the right number with the wrong text; the right text with the wrong number; the text with no number
+  assert.equal(await matchStoredBill(`House Bill 2186\n${SOURCE("HB2155_PN2789.txt")}`, TEXTS), null);
+  assert.equal(await matchStoredBill(`House Bill 2155\n${body}`, TEXTS), null);
+  assert.equal(await matchStoredBill(body, TEXTS), null);
+  assert.deepEqual(billNumbersIn("HOUSE BILL No. 2186; see also S.B. 1346 and HB2155"), ["HB 2186", "SB 1346", "HB 2155"]);
+  // the mapping alone still shows no figure for that text: the reviewed answer is the only figure, from the bill's answer
+  const g = figureGate(mapBill(body), {}, F);
+  assert.equal(g.show, false);
+  // the four reviewer texts match no stored bill
+  for (const n of ["judge_adu", "judge_contradict", "judge_mixed", "judge_offtopic"]) assert.equal(await matchStoredBill(FIX(`${n}.txt`), TEXTS), null, n);
+  // the workspace shows the bill's own answer and status line for a match, never the mapped settings' run
+  const ws = SRC("workspace", "Workspace.tsx");
+  assert.match(ws, /reviewed=\{\(p\) => <>[\s\S]*?forecastFor\(ws, view\.geo, p as PolicyId, view\.economy\)\?\.addedFive/);
+});
+
+test("effective dates: a pure timing clause is a note and does not block; anything more in it stays strict", () => {
+  for (const t of ["This act shall take effect in 60 days.", "This act shall take effect immediately.", "This act shall take effect in one year.",
+    "This act shall take effect 180 days after final enactment.", "This act shall take effect January 1, 2027.", "This act shall take effect in sixty (60) days."]) {
+    const m = mapBill(`${CLEAN}\nSection 5. ${t}`);
+    assert.equal(m.notModelledTotal, 0, t);
+    assert.ok(m.proposals.some((p) => p.rule === "effective_date"), t);
+    assert.ok(figureGate(m, {}, F).show, t);
+    assert.deepEqual(partsOf(m, {}), partsOf(mapBill(CLEAN), {}), t);
+  }
+  for (const t of ["This act shall take effect in 60 days, except that section 2 shall apply only to cities of the first class.",
+    "This act shall take effect in 60 days and shall expire in 2030.", "Sections 1 and 2 shall take effect in 60 days."]) {
+    const m = mapBill(`${CLEAN}\nSection 5. ${t}`);
+    assert.equal(m.notModelledTotal, 1, t);
+    assert.equal(figureGate(m, {}, F).show, false, t);
+  }
+  const p = mapBill("Section 2. This act shall take effect in 60 days.").proposals[0]!;
+  assert.match(p.note!, /^Set by the bill, not modelled: when the act takes effect\./);
+  clean(p.note!);
+  // the judge's ADU draft: its effective date is now a note, and the draft still shows no figure
+  const adu = mapBill(FIX("judge_adu.txt"));
+  assert.ok(adu.proposals.some((x) => x.rule === "effective_date"));
+  assert.equal(figureGate(adu, {}, F).show, false);
+});
+
+// ---------------------------------------------------------------- dead bills and PDF pastes
+const DIED = "died at the end of the 2025 to 2026 session; analyzed as a proposal";
+
+test("a matched bill shows Paul's died line, from the bill files, and is never called referred or pending", async () => {
+  const PA_BILLS = J(join(PUB, "pa", "bills.json")) as { bill_status: Record<string, { outcome: string }> };
+  for (const b of TEXTS.bills) {
+    assert.equal(b.outcome, DIED, b.number);
+    const rules = parse(readFileSync(join(ROOT, "bills", "rules", `${b.policy}.yaml`), "utf8")) as { status: { outcome: string } };
+    assert.equal(b.outcome, rules.status.outcome, `${b.number}: bills/rules`);
+    if (PA_BILLS.bill_status[b.number]) assert.equal(b.outcome, PA_BILLS.bill_status[b.number]!.outcome, `${b.number}: bills.json`);
+  }
+  const body = SOURCE("HB2186_PN3373.txt").replace(/\bp\d+ l\d+: ?/g, "");
+  const hit = (await matchStoredBill(`HOUSE BILL No. 2186\n${body}`, TEXTS))!;
+  const line = outcomeLine(hit)!;
+  assert.equal(line, "HB 2186 died at the end of the 2025 to 2026 session; analyzed as a proposal.");
+  assert.doesNotMatch(line, /referred|pending/i);
+  // the upload renders that line on a match, and the reviewed answer no longer carries the last-action line
+  const up = SRC("BillUpload.tsx");
+  assert.match(up, /data-bill-outcome=\{same\.policy\}[^\n]*\{outcomeLine\(same\)\}/);
+  const reviewed = SRC("workspace", "Workspace.tsx").match(/reviewed=\{\(p\) => <>[\s\S]*?<\/>\} /)![0];
+  assert.doesNotMatch(reviewed, /EncodedBillStatus|last_action|Last action|pending|Referred/);
+});
+
+/** HB 2186 as copied from the official PDF: the margin's line numbers (1 to 25 a page, from the source's page and line
+ * tags), a page footer, and words broken across lines with a hyphen. */
+function asPdf(src: string, footer = true): string {
+  const rows = src.split("\n").filter((l) => /^p\d+ l\d+:/.test(l)).map((l) => { const m = /^p(\d+) l(\d+): ?(.*)$/.exec(l)!; return { p: Number(m[1]), l: Number(m[2]), t: m[3]! }; });
+  // break the last long word of every seventh line across the wrap with a hyphen
+  rows.forEach((r, i) => {
+    const next = rows[i + 1];
+    if (i % 7 !== 3 || !next) return;
+    const m = /(\p{L}{8,})$/u.exec(r.t);
+    if (!m) return;
+    const w = m[1]!; const cut = Math.floor(w.length / 2);
+    r.t = `${r.t.slice(0, -w.length)}${w.slice(0, cut)}-`;
+    next.t = `${w.slice(cut)} ${next.t}`;
+  });
+  const out: string[] = ["HOUSE BILL", "No. 2186"];
+  let page = rows[0]!.p;
+  for (const r of rows) {
+    if (r.p !== page) { if (footer) out.push(`20250HB2186PN3373 - ${page} -`); page = r.p; }
+    out.push(`${r.l} ${r.t}`);
+  }
+  return out.join("\n");
+}
+
+test("PDF pastes: margin line numbers, page footers and wrap hyphens are formatting; the words must still match", async () => {
+  const pdf = asPdf(SOURCE("HB2186_PN3373.txt"));
+  assert.match(pdf, /\n1 Amending Title 53/);
+  assert.match(pdf, /-\n\d+ \p{L}/u, "the fixture breaks words at the wrap");
+  assert.equal((await matchStoredBill(pdf, TEXTS))?.number, "HB 2186");
+  // a changed word still fails, with the line numbers on
+  assert.equal(await matchStoredBill(pdf.replace("residential living unit", "residential sleeping unit"), TEXTS), null);
+  // a number pasted in the middle of a sentence is wording, not a margin number: it is never stripped, so it shows
+  const mid = pdf.replace(/(\n\d+ [^\n]*?\bmunicipality) (may not require owner-occupancy)/, "$1 12 $2");
+  assert.notEqual(mid, pdf);
+  assert.equal(await matchStoredBill(mid, TEXTS), null);
+  // a changed section number at the start of a line, after the margin's own number, is wording too
+  const sec = pdf.replace(/\n(\d+) 6301\. Definitions\./, "\n$1 6309. Definitions.");
+  assert.notEqual(sec, pdf);
+  assert.equal(await matchStoredBill(sec, TEXTS), null);
+  // a word swapped for a number at the start of a line breaks the margin's run there, so it is kept and fails
+  const lead = pdf.replace(/\n(\d+) Consolidated Statutes, providing/, "\n$1 7 Statutes, providing");
+  assert.notEqual(lead, pdf);
+  assert.equal(await matchStoredBill(lead, TEXTS), null);
+  // the plain text with no margin numbers is unaffected by the rule (fewer than five numbered lines: nothing stripped)
+  assert.equal(normalizeBillText("12 apples and\n3 pears"), "12 apples and 3 pears");
+});

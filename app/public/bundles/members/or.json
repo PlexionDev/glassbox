@@ -3,636 +3,636 @@
  "state": "OR",
  "as_of": "2026-11-26",
  "source": "Open States people repository (CC0 1.0), github.com/openstates/people",
- "fields": "name, chamber, district; our district id where a district bundle exists; the member's page on an official site",
+ "fields": "name, chamber, district; our district id (TIGER code; null for a seat with no single district); the member's page on an official site",
  "members": [
   {
    "name": "Court Boice",
    "chamber": "house",
    "district": "1",
-   "district_id": null,
+   "district_id": "001",
    "official_page": "https://www.oregonlegislature.gov/boice"
   },
   {
    "name": "Virgle Osborne",
    "chamber": "house",
    "district": "2",
-   "district_id": null,
+   "district_id": "002",
    "official_page": "https://www.oregonlegislature.gov/osborne"
   },
   {
    "name": "Dwayne Yunker",
    "chamber": "house",
    "district": "3",
-   "district_id": null,
+   "district_id": "003",
    "official_page": "https://www.oregonlegislature.gov/yunker"
   },
   {
    "name": "Alek Skarlatos",
    "chamber": "house",
    "district": "4",
-   "district_id": null,
+   "district_id": "004",
    "official_page": "https://www.oregonlegislature.gov/skarlatos"
   },
   {
    "name": "Pam Marsh",
    "chamber": "house",
    "district": "5",
-   "district_id": null,
+   "district_id": "005",
    "official_page": "https://www.oregonlegislature.gov/marsh"
   },
   {
    "name": "Kim Wallan",
    "chamber": "house",
    "district": "6",
-   "district_id": null,
+   "district_id": "006",
    "official_page": "https://www.oregonlegislature.gov/wallan"
   },
   {
    "name": "John Lively",
    "chamber": "house",
    "district": "7",
-   "district_id": null,
+   "district_id": "007",
    "official_page": "https://www.oregonlegislature.gov/lively"
   },
   {
    "name": "Lisa Fragala",
    "chamber": "house",
    "district": "8",
-   "district_id": null,
+   "district_id": "008",
    "official_page": "https://www.oregonlegislature.gov/fragala"
   },
   {
    "name": "Boomer Wright",
    "chamber": "house",
    "district": "9",
-   "district_id": null,
+   "district_id": "009",
    "official_page": "https://www.oregonlegislature.gov/wright"
   },
   {
    "name": "David Gomberg",
    "chamber": "house",
    "district": "10",
-   "district_id": null,
+   "district_id": "010",
    "official_page": "https://www.oregonlegislature.gov/gomberg"
   },
   {
    "name": "Jami Cate",
    "chamber": "house",
    "district": "11",
-   "district_id": null,
+   "district_id": "011",
    "official_page": "https://www.oregonlegislature.gov/cate"
   },
   {
    "name": "Darin Harbick",
    "chamber": "house",
    "district": "12",
-   "district_id": null,
+   "district_id": "012",
    "official_page": "https://www.oregonlegislature.gov/harbick"
   },
   {
    "name": "Nancy Nathanson",
    "chamber": "house",
    "district": "13",
-   "district_id": null,
+   "district_id": "013",
    "official_page": "https://www.oregonlegislature.gov/nathanson"
   },
   {
    "name": "Julie Fahey",
    "chamber": "house",
    "district": "14",
-   "district_id": null,
+   "district_id": "014",
    "official_page": "https://www.oregonlegislature.gov/fahey"
   },
   {
    "name": "Shelly Davis",
    "chamber": "house",
    "district": "15",
-   "district_id": null,
+   "district_id": "015",
    "official_page": "https://www.oregonlegislature.gov/boshartdavis"
   },
   {
    "name": "Sarah McDonald",
    "chamber": "house",
    "district": "16",
-   "district_id": null,
+   "district_id": "016",
    "official_page": "https://www.oregonlegislature.gov/mcdonald"
   },
   {
    "name": "Ed Diehl",
    "chamber": "house",
    "district": "17",
-   "district_id": null,
+   "district_id": "017",
    "official_page": "https://www.oregonlegislature.gov/diehl"
   },
   {
    "name": "Rick Lewis",
    "chamber": "house",
    "district": "18",
-   "district_id": null,
+   "district_id": "018",
    "official_page": "https://www.oregonlegislature.gov/lewis"
   },
   {
    "name": "Tom Andersen",
    "chamber": "house",
    "district": "19",
-   "district_id": null,
+   "district_id": "019",
    "official_page": "https://www.oregonlegislature.gov/andersen"
   },
   {
    "name": "Paul Evans",
    "chamber": "house",
    "district": "20",
-   "district_id": null,
+   "district_id": "020",
    "official_page": "https://www.oregonlegislature.gov/evans"
   },
   {
    "name": "Kevin Mannix",
    "chamber": "house",
    "district": "21",
-   "district_id": null,
+   "district_id": "021",
    "official_page": "https://www.oregonlegislature.gov/mannix"
   },
   {
    "name": "Lesly Muñoz",
    "chamber": "house",
    "district": "22",
-   "district_id": null,
+   "district_id": "022",
    "official_page": "https://www.oregonlegislature.gov/munoz"
   },
   {
    "name": "Anna Scharf",
    "chamber": "house",
    "district": "23",
-   "district_id": null,
+   "district_id": "023",
    "official_page": "https://www.oregonlegislature.gov/scharf"
   },
   {
    "name": "Lucetta Elmer",
    "chamber": "house",
    "district": "24",
-   "district_id": null,
+   "district_id": "024",
    "official_page": "https://www.oregonlegislature.gov/elmer"
   },
   {
    "name": "Ben Bowman",
    "chamber": "house",
    "district": "25",
-   "district_id": null,
+   "district_id": "025",
    "official_page": "https://www.oregonlegislature.gov/bowman"
   },
   {
    "name": "Sue Rieke Smith",
    "chamber": "house",
    "district": "26",
-   "district_id": null,
+   "district_id": "026",
    "official_page": "https://www.oregonlegislature.gov/riekesmith"
   },
   {
    "name": "Ken Helm",
    "chamber": "house",
    "district": "27",
-   "district_id": null,
+   "district_id": "027",
    "official_page": "https://www.oregonlegislature.gov/helm"
   },
   {
    "name": "Dacia Grayber",
    "chamber": "house",
    "district": "28",
-   "district_id": null,
+   "district_id": "028",
    "official_page": "https://www.oregonlegislature.gov/grayber"
   },
   {
    "name": "Susan McLain",
    "chamber": "house",
    "district": "29",
-   "district_id": null,
+   "district_id": "029",
    "official_page": "https://www.oregonlegislature.gov/mclain"
   },
   {
    "name": "Nathan Sosa",
    "chamber": "house",
    "district": "30",
-   "district_id": null,
+   "district_id": "030",
    "official_page": "https://www.oregonlegislature.gov/sosa"
   },
   {
    "name": "Darcey Edwards",
    "chamber": "house",
    "district": "31",
-   "district_id": null,
+   "district_id": "031",
    "official_page": "https://www.oregonlegislature.gov/edwards"
   },
   {
    "name": "Cyrus Javadi",
    "chamber": "house",
    "district": "32",
-   "district_id": null,
+   "district_id": "032",
    "official_page": "https://www.oregonlegislature.gov/javadi"
   },
   {
    "name": "Shannon Isadore",
    "chamber": "house",
    "district": "33",
-   "district_id": null,
+   "district_id": "033",
    "official_page": "https://www.oregonlegislature.gov/isadore"
   },
   {
    "name": "Mari Watanabe",
    "chamber": "house",
    "district": "34",
-   "district_id": null,
+   "district_id": "034",
    "official_page": "https://www.oregonlegislature.gov/watanabe"
   },
   {
    "name": "Farrah Chaichi",
    "chamber": "house",
    "district": "35",
-   "district_id": null,
+   "district_id": "035",
    "official_page": "https://www.oregonlegislature.gov/chaichi"
   },
   {
    "name": "Hai Pham",
    "chamber": "house",
    "district": "36",
-   "district_id": null,
+   "district_id": "036",
    "official_page": "https://www.oregonlegislature.gov/phamh"
   },
   {
    "name": "Jules Walters",
    "chamber": "house",
    "district": "37",
-   "district_id": null,
+   "district_id": "037",
    "official_page": "https://www.oregonlegislature.gov/walters"
   },
   {
    "name": "Daniel Nguyen",
    "chamber": "house",
    "district": "38",
-   "district_id": null,
+   "district_id": "038",
    "official_page": "https://www.oregonlegislature.gov/nguyend"
   },
   {
    "name": "April Dobson",
    "chamber": "house",
    "district": "39",
-   "district_id": null,
+   "district_id": "039",
    "official_page": "https://www.oregonlegislature.gov/dobson"
   },
   {
    "name": "Annessa Hartman",
    "chamber": "house",
    "district": "40",
-   "district_id": null,
+   "district_id": "040",
    "official_page": "https://www.oregonlegislature.gov/hartman"
   },
   {
    "name": "Mark Gamba",
    "chamber": "house",
    "district": "41",
-   "district_id": null,
+   "district_id": "041",
    "official_page": "https://www.oregonlegislature.gov/gamba"
   },
   {
    "name": "Rob Nosse",
    "chamber": "house",
    "district": "42",
-   "district_id": null,
+   "district_id": "042",
    "official_page": "https://www.oregonlegislature.gov/nosse"
   },
   {
    "name": "Tawna Sanchez",
    "chamber": "house",
    "district": "43",
-   "district_id": null,
+   "district_id": "043",
    "official_page": "https://www.oregonlegislature.gov/sanchez"
   },
   {
    "name": "Travis Nelson",
    "chamber": "house",
    "district": "44",
-   "district_id": null,
+   "district_id": "044",
    "official_page": "https://www.oregonlegislature.gov/nelson"
   },
   {
    "name": "Thuy Tran",
    "chamber": "house",
    "district": "45",
-   "district_id": null,
+   "district_id": "045",
    "official_page": "https://www.oregonlegislature.gov/tran"
   },
   {
    "name": "Willy Chotzen",
    "chamber": "house",
    "district": "46",
-   "district_id": null,
+   "district_id": "046",
    "official_page": "https://www.oregonlegislature.gov/chotzen"
   },
   {
    "name": "Andrea Valderrama",
    "chamber": "house",
    "district": "47",
-   "district_id": null,
+   "district_id": "047",
    "official_page": "https://www.oregonlegislature.gov/valderrama"
   },
   {
    "name": "Lamar Wise",
    "chamber": "house",
    "district": "48",
-   "district_id": null,
+   "district_id": "048",
    "official_page": "https://www.oregonlegislature.gov/wise"
   },
   {
    "name": "Zach Hudson",
    "chamber": "house",
    "district": "49",
-   "district_id": null,
+   "district_id": "049",
    "official_page": "https://www.oregonlegislature.gov/hudson"
   },
   {
    "name": "Ricki Ruiz",
    "chamber": "house",
    "district": "50",
-   "district_id": null,
+   "district_id": "050",
    "official_page": "https://www.oregonlegislature.gov/ruiz"
   },
   {
    "name": "Matt Bunch",
    "chamber": "house",
    "district": "51",
-   "district_id": null,
+   "district_id": "051",
    "official_page": "https://www.oregonlegislature.gov/bunch"
   },
   {
    "name": "Jeff Helfrich",
    "chamber": "house",
    "district": "52",
-   "district_id": null,
+   "district_id": "052",
    "official_page": "https://www.oregonlegislature.gov/helfrich"
   },
   {
    "name": "Em Levy",
    "chamber": "house",
    "district": "53",
-   "district_id": null,
+   "district_id": "053",
    "official_page": "https://www.oregonlegislature.gov/levye"
   },
   {
    "name": "Jason Kropf",
    "chamber": "house",
    "district": "54",
-   "district_id": null,
+   "district_id": "054",
    "official_page": "https://www.oregonlegislature.gov/kropf"
   },
   {
    "name": "Werner Reschke",
    "chamber": "house",
    "district": "55",
-   "district_id": null,
+   "district_id": "055",
    "official_page": "https://www.oregonlegislature.gov/reschke"
   },
   {
    "name": "Emily McIntire",
    "chamber": "house",
    "district": "56",
-   "district_id": null,
+   "district_id": "056",
    "official_page": "https://www.oregonlegislature.gov/mcintire"
   },
   {
    "name": "Greg Smith",
    "chamber": "house",
    "district": "57",
-   "district_id": null,
+   "district_id": "057",
    "official_page": "https://www.oregonlegislature.gov/smithg"
   },
   {
    "name": "Bobby Levy",
    "chamber": "house",
    "district": "58",
-   "district_id": null,
+   "district_id": "058",
    "official_page": "https://www.oregonlegislature.gov/levy"
   },
   {
    "name": "Vikki Breese Iverson",
    "chamber": "house",
    "district": "59",
-   "district_id": null,
+   "district_id": "059",
    "official_page": "https://www.oregonlegislature.gov/breese-iverson"
   },
   {
    "name": "Mark Owens",
    "chamber": "house",
    "district": "60",
-   "district_id": null,
+   "district_id": "060",
    "official_page": "https://www.oregonlegislature.gov/owens"
   },
   {
    "name": "David Smith",
    "chamber": "senate",
    "district": "1",
-   "district_id": null,
+   "district_id": "001",
    "official_page": "https://www.oregonlegislature.gov/smithd"
   },
   {
    "name": "Noah Robinson",
    "chamber": "senate",
    "district": "2",
-   "district_id": null,
+   "district_id": "002",
    "official_page": "https://www.oregonlegislature.gov/robinsonn"
   },
   {
    "name": "Jeff Golden",
    "chamber": "senate",
    "district": "3",
-   "district_id": null,
+   "district_id": "003",
    "official_page": "https://www.oregonlegislature.gov/golden"
   },
   {
    "name": "Floyd Prozanski",
    "chamber": "senate",
    "district": "4",
-   "district_id": null,
+   "district_id": "004",
    "official_page": "https://www.oregonlegislature.gov/prozanski"
   },
   {
    "name": "Dick Anderson",
    "chamber": "senate",
    "district": "5",
-   "district_id": null,
+   "district_id": "005",
    "official_page": "https://www.oregonlegislature.gov/anderson"
   },
   {
    "name": "Cedric Hayden",
    "chamber": "senate",
    "district": "6",
-   "district_id": null,
+   "district_id": "006",
    "official_page": "https://www.oregonlegislature.gov/hayden"
   },
   {
    "name": "James Manning",
    "chamber": "senate",
    "district": "7",
-   "district_id": null,
+   "district_id": "007",
    "official_page": "https://www.oregonlegislature.gov/Manning"
   },
   {
    "name": "Sara Gelser Blouin",
    "chamber": "senate",
    "district": "8",
-   "district_id": null,
+   "district_id": "008",
    "official_page": "https://www.oregonlegislature.gov/gelser"
   },
   {
    "name": "Fred Girod",
    "chamber": "senate",
    "district": "9",
-   "district_id": null,
+   "district_id": "009",
    "official_page": "https://www.oregonlegislature.gov/girod"
   },
   {
    "name": "Deb Patterson",
    "chamber": "senate",
    "district": "10",
-   "district_id": null,
+   "district_id": "010",
    "official_page": "https://www.oregonlegislature.gov/patterson"
   },
   {
    "name": "Kim Thatcher",
    "chamber": "senate",
    "district": "11",
-   "district_id": null,
+   "district_id": "011",
    "official_page": "https://www.oregonlegislature.gov/thatcher"
   },
   {
    "name": "Bruce Starr",
    "chamber": "senate",
    "district": "12",
-   "district_id": null,
+   "district_id": "012",
    "official_page": "https://www.oregonlegislature.gov/starr"
   },
   {
    "name": "Courtney Neron Misslin",
    "chamber": "senate",
    "district": "13",
-   "district_id": null,
+   "district_id": "013",
    "official_page": "https://www.oregonlegislature.gov/neron"
   },
   {
    "name": "Kate Lieber",
    "chamber": "senate",
    "district": "14",
-   "district_id": null,
+   "district_id": "014",
    "official_page": "https://www.oregonlegislature.gov/lieber"
   },
   {
    "name": "Janeen Sollman",
    "chamber": "senate",
    "district": "15",
-   "district_id": null,
+   "district_id": "015",
    "official_page": "https://www.oregonlegislature.gov/sollman"
   },
   {
    "name": "Suzanne Weber",
    "chamber": "senate",
    "district": "16",
-   "district_id": null,
+   "district_id": "016",
    "official_page": "https://www.oregonlegislature.gov/weber"
   },
   {
    "name": "Lisa Reynolds",
    "chamber": "senate",
    "district": "17",
-   "district_id": null,
+   "district_id": "017",
    "official_page": "https://www.oregonlegislature.gov/reynolds"
   },
   {
    "name": "Wlnsvey Campos",
    "chamber": "senate",
    "district": "18",
-   "district_id": null,
+   "district_id": "018",
    "official_page": "https://www.oregonlegislature.gov/campos"
   },
   {
    "name": "Rob Wagner",
    "chamber": "senate",
    "district": "19",
-   "district_id": null,
+   "district_id": "019",
    "official_page": "https://www.oregonlegislature.gov/wagner"
   },
   {
    "name": "Mark Meek",
    "chamber": "senate",
    "district": "20",
-   "district_id": null,
+   "district_id": "020",
    "official_page": "https://www.oregonlegislature.gov/meek"
   },
   {
    "name": "Kathleen Taylor",
    "chamber": "senate",
    "district": "21",
-   "district_id": null,
+   "district_id": "021",
    "official_page": "https://www.oregonlegislature.gov/taylor"
   },
   {
    "name": "Lew Frederick",
    "chamber": "senate",
    "district": "22",
-   "district_id": null,
+   "district_id": "022",
    "official_page": "https://www.oregonlegislature.gov/frederick"
   },
   {
    "name": "Khanh Pham",
    "chamber": "senate",
    "district": "23",
-   "district_id": null,
+   "district_id": "023",
    "official_page": "https://www.oregonlegislature.gov/pham"
   },
   {
    "name": "Kayse Jama",
    "chamber": "senate",
    "district": "24",
-   "district_id": null,
+   "district_id": "024",
    "official_page": "https://www.oregonlegislature.gov/jama"
   },
   {
    "name": "Chris Gorsek",
    "chamber": "senate",
    "district": "25",
-   "district_id": null,
+   "district_id": "025",
    "official_page": "https://www.oregonlegislature.gov/gorsek"
   },
   {
    "name": "Christine Drazan",
    "chamber": "senate",
    "district": "26",
-   "district_id": null,
+   "district_id": "026",
    "official_page": "https://www.oregonlegislature.gov/drazan"
   },
   {
    "name": "Anthony Broadman",
    "chamber": "senate",
    "district": "27",
-   "district_id": null,
+   "district_id": "027",
    "official_page": "https://www.oregonlegislature.gov/broadman"
   },
   {
    "name": "Diane Linthicum",
    "chamber": "senate",
    "district": "28",
-   "district_id": null,
+   "district_id": "028",
    "official_page": "https://www.oregonlegislature.gov/linthicumd"
   },
   {
    "name": "Todd Nash",
    "chamber": "senate",
    "district": "29",
-   "district_id": null,
+   "district_id": "029",
    "official_page": "https://www.oregonlegislature.gov/nash"
   },
   {
    "name": "Mike McLane",
    "chamber": "senate",
    "district": "30",
-   "district_id": null,
+   "district_id": "030",
    "official_page": "https://www.oregonlegislature.gov/mclane"
   }
  ]

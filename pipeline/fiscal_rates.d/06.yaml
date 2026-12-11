@@ -1,0 +1,58 @@
+fips: "06"
+usps: ca
+status: partial
+status_reason: The state sales and use tax rate is read from the Department of Tax and Fee Administration; the income tax and the documentary transfer tax are not read, because the Franchise Tax Board and Legislative Counsel sites refuse automated access.
+evidence: validation/fiscal/ca_rates_terms_evidence.json
+source:
+  id: fiscal_ca_tax_rates
+  name: California Department of Tax and Fee Administration sales and use tax rate pages for the fiscal calculation
+  publisher: State of California, Department of Tax and Fee Administration
+  fiscal_only: true
+  url: https://cdtfa.ca.gov/taxes-and-fees/sut-rates-description.htm
+  files: "California Department of Tax and Fee Administration pages, as listed in pipeline/fiscal_rates.d/06.yaml pages"
+  license: Public government record; statutory tax rates are facts of law (Revenue and Taxation Code 6051, 6201), stated with citation
+  license_status: conditional-documented
+  conditions: >-
+    The Conditions of Use page says information on the site, unless otherwise indicated, is considered in the public
+    domain and may be distributed or copied as permitted by law; photographs, seals and branding need permission; no
+    clause restricts reading or automated access. Only the published statutory rates are used, each cited to its
+    page and statute (validation/fiscal/ca_rates_terms_evidence.json).
+  terms_url: https://cdtfa.ca.gov/use.htm
+  version: "Pages as read 2026-12-10"
+  access_date: 2026-12-10
+  access_method: http_download
+  cleaning: >-
+    Rates read from the pages and checked in code against the stated text (pipeline/fiscal_rates.d/06.yaml).
+  limitations: >-
+    Only the state share of the sales and use tax is read. The Franchise Tax Board site (income tax rates) refuses the
+    guard (its robots file answers HTTP 403), and the Legislative Counsel's code site answers HTTP 403, so the income
+    tax and the documentary transfer tax are not read.
+access:
+  - host: cdtfa.ca.gov
+    used_by: pipeline/fiscal_fetch.py (D-460 follow-up; California Department of Tax and Fee Administration sales and use tax rate pages for the fiscal calculation)
+    terms_basis: "California Department of Tax and Fee Administration Conditions of Use (cdtfa.ca.gov/use.htm, read 2026-12-10 through the guard, validation/fiscal/ca_rates_terms_evidence.json): 'information presented on this web site, unless otherwise indicated, is considered in the public domain. It may be distributed or copied as permitted by law'; photographs, seals and branding need permission; no clause restricts reading or automated access; only statutory tax rates (facts of law) are used, each cited to its page and statute; robots.txt checked by the guard"
+pages:
+  - {url: "https://cdtfa.ca.gov/taxes-and-fees/sut-rates-description.htm", file: "sut-rates-description.html"}
+rates_entry:
+  name: California
+  rates:
+    sales_use_tax_state:
+      value: 0.06
+      label: measured
+      source: fiscal_ca_tax_rates (California Department of Tax and Fee Administration, Detailed Description of the Sales and Use Tax Rate page)
+      page: sut-rates-description.html
+      must_contain:
+        - "Components of the Statewide 7.25% Sales and Use Tax Rate"
+        - "3.6875% State Goes to State's General Fund Revenue and Taxation Code Sections 6051, 6201"
+        - "0.25% State Goes to State's General Fund Revenue and Taxation Code Sections 6051.3, 6201.3"
+        - "0.50% State Goes to Local Public Safety Fund to support local criminal justice activities (1993)"
+        - "0.50% State Goes to Local Revenue Fund to support local health and social services programs (1991 Realignment)"
+        - "1.0625% State Goes to Local Revenue Fund 2011"
+        - "1.25% Local 0.25% Goes to county transportation funds 1.00% Goes to city or county operations"
+      citation: Revenue and Taxation Code 6051, 6051.2, 6051.3, 6051.15, 6201, 6201.2, 6201.3, 6201.15; California Constitution Article XIII, Section 35
+      note: The 6 percent the page lists under the state (3.6875, 0.25, 0.50, 0.50 and 1.0625 percent), including the parts the state passes to the local public safety and local revenue funds. Applied to building materials as for the other states; California guidance on how contractors are taxed on materials was not read. The 1.25 percent local share of the statewide rate and district taxes are not added.
+  levies_none: {}
+  not_read:
+    local_sales_tax: The 1.25 percent local share of the statewide rate (city or county operations and county transportation funds) and district sales tax rates are not counted in this pass, so local sales tax on materials is not counted.
+    personal_income_tax: California's income tax rates are not read, because the Franchise Tax Board site refuses automated access and the Legislative Counsel's code site answers automated requests with a refusal, so income tax on construction wages is not counted.
+    realty_transfer_tax_state: California's documentary transfer tax is a county and city tax set in the Revenue and Taxation Code, which is not read because the Legislative Counsel's code site answers automated requests with a refusal, so transfer tax on resales is not counted.

@@ -3,741 +3,741 @@
  "state": "SD",
  "as_of": "2026-11-26",
  "source": "Open States people repository (CC0 1.0), github.com/openstates/people",
- "fields": "name, chamber, district; our district id where a district bundle exists; the member's page on an official site",
+ "fields": "name, chamber, district; our district id (TIGER code; null for a seat with no single district); the member's page on an official site",
  "members": [
   {
    "name": "Logan Manhart",
    "chamber": "house",
    "district": "1",
-   "district_id": null,
+   "district_id": "001",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/4685/Detail"
   },
   {
    "name": "Nick Fosness",
    "chamber": "house",
    "district": "1",
-   "district_id": null,
+   "district_id": "001",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/4839/Detail"
   },
   {
    "name": "David Kull",
    "chamber": "house",
    "district": "2",
-   "district_id": null,
+   "district_id": "002",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/4438/Detail"
   },
   {
    "name": "John Sjaarda",
    "chamber": "house",
    "district": "2",
-   "district_id": null,
+   "district_id": "002",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/4439/Detail"
   },
   {
    "name": "Al Novstrup",
    "chamber": "house",
    "district": "3",
-   "district_id": null,
+   "district_id": "003",
    "official_page": "https://sdlegislature.gov/Legislators/Legislators/MemberDetail.aspx?Member=1456&Session=2018s"
   },
   {
    "name": "Brandei Schaefbauer",
    "chamber": "house",
    "district": "3",
-   "district_id": null,
+   "district_id": "003",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/4444/Detail"
   },
   {
    "name": "Dylan Jordan",
    "chamber": "house",
    "district": "4",
-   "district_id": null,
+   "district_id": "004",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/4714/Detail"
   },
   {
    "name": "Kent Roe",
    "chamber": "house",
    "district": "4",
-   "district_id": null,
+   "district_id": "004",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/4713/Detail"
   },
   {
    "name": "Josephine Garcia",
    "chamber": "house",
    "district": "5",
-   "district_id": null,
+   "district_id": "005",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/4705/Detail"
   },
   {
    "name": "Matt Roby",
    "chamber": "house",
    "district": "5",
-   "district_id": null,
+   "district_id": "005",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/4704/Detail"
   },
   {
    "name": "Aaron Aylward",
    "chamber": "house",
    "district": "6",
-   "district_id": null,
+   "district_id": "006",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/3786/Detail"
   },
   {
    "name": "Tim Czmowski",
    "chamber": "house",
    "district": "6",
-   "district_id": null,
+   "district_id": "006",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/4730/Detail"
   },
   {
    "name": "Mellissa Heermann",
    "chamber": "house",
    "district": "7",
-   "district_id": null,
+   "district_id": "007",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/4450/Detail"
   },
   {
    "name": "Roger DeGroot",
    "chamber": "house",
    "district": "7",
-   "district_id": null,
+   "district_id": "007",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/4449/Detail"
   },
   {
    "name": "Tim Reisch",
    "chamber": "house",
    "district": "8",
-   "district_id": null,
+   "district_id": "008",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/4458/Detail"
   },
   {
    "name": "Tim Walburg",
    "chamber": "house",
    "district": "8",
-   "district_id": null,
+   "district_id": "008",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/4687/Detail"
   },
   {
    "name": "Bethany Soye",
    "chamber": "house",
    "district": "9",
-   "district_id": null,
+   "district_id": "009",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/3793/Detail"
   },
   {
    "name": "Tesa Schwans",
    "chamber": "house",
    "district": "9",
-   "district_id": null,
+   "district_id": "009",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/4717/Detail"
   },
   {
    "name": "Bobbi Andera",
    "chamber": "house",
    "district": "10",
-   "district_id": null,
+   "district_id": "010",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/4715/Detail"
   },
   {
    "name": "Erin Healy",
    "chamber": "house",
    "district": "10",
-   "district_id": null,
+   "district_id": "010",
    "official_page": "https://sdlegislature.gov/Legislators/Legislators/MemberDetail.aspx?Member=1624&Session=2019"
   },
   {
    "name": "Brian Mulder",
    "chamber": "house",
    "district": "11",
-   "district_id": null,
+   "district_id": "011",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/4447/Detail"
   },
   {
    "name": "Keri Weems",
    "chamber": "house",
    "district": "11",
-   "district_id": null,
+   "district_id": "011",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/4691/Detail"
   },
   {
    "name": "Amber Arlint",
    "chamber": "house",
    "district": "12",
-   "district_id": null,
+   "district_id": "012",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/4456/Detail"
   },
   {
    "name": "Greg Jamison",
    "chamber": "house",
    "district": "12",
-   "district_id": null,
+   "district_id": "012",
    "official_page": "https://sdlegislature.gov/Legislators/Legislators/MemberDetail.aspx?Member=1536&Session=2018s"
   },
   {
    "name": "Jack Kolbeck",
    "chamber": "house",
    "district": "13",
-   "district_id": null,
+   "district_id": "013",
    "official_page": "https://sdlegislature.gov/Legislators/Legislators/MemberDetail.aspx?Member=1538&Session=2018s"
   },
   {
    "name": "John Hughes",
    "chamber": "house",
    "district": "13",
-   "district_id": null,
+   "district_id": "013",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/4690/Detail"
   },
   {
    "name": "Taylor Rehfeldt",
    "chamber": "house",
    "district": "14",
-   "district_id": null,
+   "district_id": "014",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/3799/Detail"
   },
   {
    "name": "Tony Kayser",
    "chamber": "house",
    "district": "14",
-   "district_id": null,
+   "district_id": "014",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/4724/Detail"
   },
   {
    "name": "Erik Muckey",
    "chamber": "house",
    "district": "15",
-   "district_id": null,
+   "district_id": "015",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/4719/Detail"
   },
   {
    "name": "Kadyn Wittman",
    "chamber": "house",
    "district": "15",
-   "district_id": null,
+   "district_id": "015",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/4461/Detail"
   },
   {
    "name": "John Shubeck",
    "chamber": "house",
    "district": "16",
-   "district_id": null,
+   "district_id": "016",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/4947/Detail"
   },
   {
    "name": "Karla Lems",
    "chamber": "house",
    "district": "16",
-   "district_id": null,
+   "district_id": "016",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/4443/Detail"
   },
   {
    "name": "Chris Kassin",
    "chamber": "house",
    "district": "17",
-   "district_id": null,
+   "district_id": "017",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/4462/Detail"
   },
   {
    "name": "William Shorma",
    "chamber": "house",
    "district": "17",
-   "district_id": null,
+   "district_id": "017",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/4463/Detail"
   },
   {
    "name": "Julie Auch",
    "chamber": "house",
    "district": "18",
-   "district_id": null,
+   "district_id": "018",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/4445/Detail"
   },
   {
    "name": "Mike Stevens",
    "chamber": "house",
    "district": "18",
-   "district_id": null,
+   "district_id": "018",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/3790/Detail"
   },
   {
    "name": "Drew Peterson",
    "chamber": "house",
    "district": "19",
-   "district_id": null,
+   "district_id": "019",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/4440/Detail"
   },
   {
    "name": "Jessica Bahmuller",
    "chamber": "house",
    "district": "19",
-   "district_id": null,
+   "district_id": "019",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/4441/Detail"
   },
   {
    "name": "Jeff Bathke",
    "chamber": "house",
    "district": "20",
-   "district_id": null,
+   "district_id": "020",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/4688/Detail"
   },
   {
    "name": "Kaley Nolz",
    "chamber": "house",
    "district": "20",
-   "district_id": null,
+   "district_id": "020",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/4689/Detail"
   },
   {
    "name": "Jim Halverson",
    "chamber": "house",
    "district": "21",
-   "district_id": null,
+   "district_id": "021",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/4712/Detail"
   },
   {
    "name": "Marty Overweg",
    "chamber": "house",
    "district": "21",
-   "district_id": null,
+   "district_id": "021",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/1832/Detail"
   },
   {
    "name": "Kevin Van Diepen",
    "chamber": "house",
    "district": "22",
-   "district_id": null,
+   "district_id": "022",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/4699/Detail"
   },
   {
    "name": "Lana Greenfield",
    "chamber": "house",
    "district": "22",
-   "district_id": null,
+   "district_id": "022",
    "official_page": "https://sdlegislature.gov/Legislators/Legislators/MemberDetail.aspx?Member=1509&Session=2018s"
   },
   {
    "name": "Scott Moore",
    "chamber": "house",
    "district": "23",
-   "district_id": null,
+   "district_id": "023",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/4469/Detail"
   },
   {
    "name": "Spencer Gosch",
    "chamber": "house",
    "district": "23",
-   "district_id": null,
+   "district_id": "023",
    "official_page": "https://sdlegislature.gov/Legislators/Legislators/MemberDetail.aspx?Member=1434&Session=2019"
   },
   {
    "name": "Mike Weisgram",
    "chamber": "house",
    "district": "24",
-   "district_id": null,
+   "district_id": "024",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/3789/Detail"
   },
   {
    "name": "Will Mortenson",
    "chamber": "house",
    "district": "24",
-   "district_id": null,
+   "district_id": "024",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/3788/Detail"
   },
   {
    "name": "Jon Hansen",
    "chamber": "house",
    "district": "25",
-   "district_id": null,
+   "district_id": "025",
    "official_page": "https://sdlegislature.gov/Legislators/Legislators/MemberDetail.aspx?Member=1635&Session=2019"
   },
   {
    "name": "Les Heinemann",
    "chamber": "house",
    "district": "25",
-   "district_id": null,
+   "district_id": "025",
    "official_page": "https://sdlegislature.gov/#/Legislators/Profile/1250/Detail"
   },
   {
    "name": "Liz May",
    "chamber": "house",
    "district": "27",
-   "district_id": null,
+   "district_id": "027",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/3806/Detail"
   },
   {
    "name": "Peri Pourier",
    "chamber": "house",
    "district": "27",
-   "district_id": null,
+   "district_id": "027",
    "official_page": "https://sdlegislature.gov/Legislators/Legislators/MemberDetail.aspx?Member=1638&Session=2019"
   },
   {
    "name": "Kathy Rice",
    "chamber": "house",
    "district": "29",
-   "district_id": null,
+   "district_id": "029",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/4711/Detail"
   },
   {
    "name": "Terri Jorgenson",
    "chamber": "house",
    "district": "29",
-   "district_id": null,
+   "district_id": "029",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/4710/Detail"
   },
   {
    "name": "Tim Goodwin",
    "chamber": "house",
    "district": "30",
-   "district_id": null,
+   "district_id": "030",
    "official_page": "https://sdlegislature.gov/Legislators/Legislators/MemberDetail.aspx?Member=1444&Session=2019"
   },
   {
    "name": "Trish Ladner",
    "chamber": "house",
    "district": "30",
-   "district_id": null,
+   "district_id": "030",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/3802/Detail"
   },
   {
    "name": "Mary Fitzgerald",
    "chamber": "house",
    "district": "31",
-   "district_id": null,
+   "district_id": "031",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/3785/Detail"
   },
   {
    "name": "Scott Odenbach",
    "chamber": "house",
    "district": "31",
-   "district_id": null,
+   "district_id": "031",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/3784/Detail"
   },
   {
    "name": "Nicole Uhre-Balk",
    "chamber": "house",
    "district": "32",
-   "district_id": null,
+   "district_id": "032",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/4693/Detail"
   },
   {
    "name": "Steve Duffy",
    "chamber": "house",
    "district": "32",
-   "district_id": null,
+   "district_id": "032",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/4468/Detail"
   },
   {
    "name": "Curt Massie",
    "chamber": "house",
    "district": "33",
-   "district_id": null,
+   "district_id": "033",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/4451/Detail"
   },
   {
    "name": "Phil Jensen",
    "chamber": "house",
    "district": "33",
-   "district_id": null,
+   "district_id": "033",
    "official_page": "https://sdlegislature.gov/Legislators/Legislators/MemberDetail.aspx?Member=1442&Session=2019"
   },
   {
    "name": "Heather Baxter",
    "chamber": "house",
    "district": "34",
-   "district_id": null,
+   "district_id": "034",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/4721/Detail"
   },
   {
    "name": "Mike Derby",
    "chamber": "house",
    "district": "34",
-   "district_id": null,
+   "district_id": "034",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/3791/Detail"
   },
   {
    "name": "Tina Mulally",
    "chamber": "house",
    "district": "35",
-   "district_id": null,
+   "district_id": "035",
    "official_page": "https://sdlegislature.gov/Legislators/Legislators/MemberDetail.aspx?Member=1646&Session=2019"
   },
   {
    "name": "Tony Randolph",
    "chamber": "house",
    "district": "35",
-   "district_id": null,
+   "district_id": "035",
    "official_page": "https://sdlegislature.gov/Legislators/Legislators/MemberDetail.aspx?Member=1647&Session=2019"
   },
   {
    "name": "Eric Emery",
    "chamber": "house",
    "district": "26A",
-   "district_id": null,
+   "district_id": "26A",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/4471/Detail"
   },
   {
    "name": "Rebecca Reimer",
    "chamber": "house",
    "district": "26B",
-   "district_id": null,
+   "district_id": "26B",
    "official_page": "https://sdlegislature.gov/Legislators/Legislators/MemberDetail.aspx?Member=1554&Session=2018s"
   },
   {
    "name": "Jana Hunt",
    "chamber": "house",
    "district": "28A",
-   "district_id": null,
+   "district_id": "28A",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/4718/Detail"
   },
   {
    "name": "Travis Ismay",
    "chamber": "house",
    "district": "28B",
-   "district_id": null,
+   "district_id": "28B",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/4725/Detail"
   },
   {
    "name": "Michael Rohl",
    "chamber": "senate",
    "district": "1",
-   "district_id": null,
+   "district_id": "001",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/3805/Detail"
   },
   {
    "name": "Steve Kolbeck",
    "chamber": "senate",
    "district": "2",
-   "district_id": null,
+   "district_id": "002",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/4453/Detail"
   },
   {
    "name": "Carl Perry",
    "chamber": "senate",
    "district": "3",
-   "district_id": null,
+   "district_id": "003",
    "official_page": "https://sdlegislature.gov/Legislators/Legislators/MemberDetail.aspx?Member=1612&Session=2019"
   },
   {
    "name": "Stephanie Sauder",
    "chamber": "senate",
    "district": "4",
-   "district_id": null,
+   "district_id": "004",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/4455/Detail"
   },
   {
    "name": "Glen Vilhauer",
    "chamber": "senate",
    "district": "5",
-   "district_id": null,
+   "district_id": "005",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/4706/Detail"
   },
   {
    "name": "Ernie Otten",
    "chamber": "senate",
    "district": "6",
-   "district_id": null,
+   "district_id": "006",
    "official_page": "https://sdlegislature.gov/Legislators/Legislators/MemberDetail.aspx?Member=1479&Session=2018s"
   },
   {
    "name": "Tim Reed",
    "chamber": "senate",
    "district": "7",
-   "district_id": null,
+   "district_id": "007",
    "official_page": "https://sdlegislature.gov/Legislators/Legislators/MemberDetail.aspx?Member=1533&Session=2018s"
   },
   {
    "name": "Casey Crabtree",
    "chamber": "senate",
    "district": "8",
-   "district_id": null,
+   "district_id": "008",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/1881/Detail"
   },
   {
    "name": "Joy Hohn",
    "chamber": "senate",
    "district": "9",
-   "district_id": null,
+   "district_id": "009",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/4723/Detail"
   },
   {
    "name": "Liz Larson",
    "chamber": "senate",
    "district": "10",
-   "district_id": null,
+   "district_id": "010",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/4466/Detail"
   },
   {
    "name": "Chris Karr",
    "chamber": "senate",
    "district": "11",
-   "district_id": null,
+   "district_id": "011",
    "official_page": "https://sdlegislature.gov/Legislators/Legislators/MemberDetail.aspx?Member=1549&Session=2018s"
   },
   {
    "name": "Arch Beal",
    "chamber": "senate",
    "district": "12",
-   "district_id": null,
+   "district_id": "012",
    "official_page": "https://sdlegislature.gov/Legislators/Legislators/MemberDetail.aspx?Member=1518&Session=2018s"
   },
   {
    "name": "Sue Peterson",
    "chamber": "senate",
    "district": "13",
-   "district_id": null,
+   "district_id": "013",
    "official_page": "https://sdlegislature.gov/Legislators/Legislators/MemberDetail.aspx?Member=1431&Session=2019"
   },
   {
    "name": "Larry Zikmund",
    "chamber": "senate",
    "district": "14",
-   "district_id": null,
+   "district_id": "014",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/1870/Detail"
   },
   {
    "name": "Jamie Smith",
    "chamber": "senate",
    "district": "15",
-   "district_id": null,
+   "district_id": "015",
    "official_page": "https://sdlegislature.gov/Legislators/Legislators/MemberDetail.aspx?Member=1539&Session=2018s"
   },
   {
    "name": "Kevin Jensen",
    "chamber": "senate",
    "district": "16",
-   "district_id": null,
+   "district_id": "016",
    "official_page": "https://sdlegislature.gov/Legislators/Legislators/MemberDetail.aspx?Member=1427&Session=2019"
   },
   {
    "name": "Sydney Davis",
    "chamber": "senate",
    "district": "17",
-   "district_id": null,
+   "district_id": "017",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/3783/Detail"
   },
   {
    "name": "Lauren Nelson",
    "chamber": "senate",
    "district": "18",
-   "district_id": null,
+   "district_id": "018",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/4695/Detail"
   },
   {
    "name": "Kyle Schoenfish",
    "chamber": "senate",
    "district": "19",
-   "district_id": null,
+   "district_id": "019",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/1851/Detail"
   },
   {
    "name": "Paul Miskimins",
    "chamber": "senate",
    "district": "20",
-   "district_id": null,
+   "district_id": "020",
    "official_page": "https://sdlegislature.gov/Legislators/Legislators/MemberDetail.aspx?Member=1632&Session=2019"
   },
   {
    "name": "MyKala Voita",
    "chamber": "senate",
    "district": "21",
-   "district_id": null,
+   "district_id": "021",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/4697/Detail"
   },
   {
    "name": "Brandon Wipf",
    "chamber": "senate",
    "district": "22",
-   "district_id": null,
+   "district_id": "022",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/4837/Detail"
   },
   {
    "name": "Mark Lapka",
    "chamber": "senate",
    "district": "23",
-   "district_id": null,
+   "district_id": "023",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/4696/Detail"
   },
   {
    "name": "Jim Mehlhaff",
    "chamber": "senate",
    "district": "24",
-   "district_id": null,
+   "district_id": "024",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/4460/Detail"
   },
   {
    "name": "Tom Pischke",
    "chamber": "senate",
    "district": "25",
-   "district_id": null,
+   "district_id": "025",
    "official_page": "https://sdlegislature.gov/Legislators/Legislators/MemberDetail.aspx?Member=1446&Session=2019"
   },
   {
    "name": "Tamara Grove",
    "chamber": "senate",
    "district": "26",
-   "district_id": null,
+   "district_id": "026",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/4716/Detail"
   },
   {
    "name": "Red Dawn Foster",
    "chamber": "senate",
    "district": "27",
-   "district_id": null,
+   "district_id": "027",
    "official_page": "https://sdlegislature.gov/Legislators/Legislators/MemberDetail.aspx?Member=1605&Session=2019"
   },
   {
    "name": "Sam Marty",
    "chamber": "senate",
    "district": "28",
-   "district_id": null,
+   "district_id": "028",
    "official_page": "https://sdlegislature.gov/Legislators/Legislators/MemberDetail.aspx?Member=1514&Session=2018s"
   },
   {
    "name": "John Carley",
    "chamber": "senate",
    "district": "29",
-   "district_id": null,
+   "district_id": "029",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/4692/Detail"
   },
   {
    "name": "Amber Hulse",
    "chamber": "senate",
    "district": "30",
-   "district_id": null,
+   "district_id": "030",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/4701/Detail"
   },
   {
    "name": "Randy Deibert",
    "chamber": "senate",
    "district": "31",
-   "district_id": null,
+   "district_id": "031",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/4448/Detail"
   },
   {
    "name": "Helene Duhamel",
    "chamber": "senate",
    "district": "32",
-   "district_id": null,
+   "district_id": "032",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/1785/Detail"
   },
   {
    "name": "Curt Voight",
    "chamber": "senate",
    "district": "33",
-   "district_id": null,
+   "district_id": "033",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/4702/Detail"
   },
   {
    "name": "Taffy Howard",
    "chamber": "senate",
    "district": "34",
-   "district_id": null,
+   "district_id": "034",
    "official_page": "https://sdlegislature.gov/Legislators/Legislators/MemberDetail.aspx?Member=1547&Session=2018s"
   },
   {
    "name": "Greg Blanc",
    "chamber": "senate",
    "district": "35",
-   "district_id": null,
+   "district_id": "035",
    "official_page": "https://sdlegislature.gov/Legislators/Profile/4709/Detail"
   }
  ]

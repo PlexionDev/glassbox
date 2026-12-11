@@ -1,0 +1,46 @@
+{
+ "what": "RATES_NV reads (pipeline/terms_hunt.py); bodies in outputs/fiscal_terms/raw/<sha256>.bin",
+ "reads": {
+  "fiscal_nv_tax_rates": [
+   {
+    "url": "https://tax.nv.gov/privacy-policy",
+    "accessed_utc": "2026-12-10T23:30:52Z",
+    "verdict": "read",
+    "bytes": 92842,
+    "sha256": "c9a469572b9e134b5def8728f5a6fa1ff4ee88dfae7595cf9ddc26846016a617"
+   },
+   {
+    "url": "https://tax.nv.gov/disclaimer",
+    "accessed_utc": "2026-12-10T23:31:04Z",
+    "verdict": "read",
+    "bytes": 172989,
+    "sha256": "8c11478915c9a6298880c69800bf22c70306873bab071bace9ddbe143ddf0532"
+   },
+   {
+    "url": "https://tax.nv.gov/terms-of-use",
+    "accessed_utc": "2026-12-10T23:31:14Z",
+    "verdict": "read",
+    "bytes": 172989,
+    "sha256": "8c11478915c9a6298880c69800bf22c70306873bab071bace9ddbe143ddf0532"
+   },
+   {
+    "url": "https://tax.nv.gov/",
+    "accessed_utc": "2026-12-10T23:31:19Z",
+    "verdict": "read",
+    "bytes": 172989,
+    "sha256": "8c11478915c9a6298880c69800bf22c70306873bab071bace9ddbe143ddf0532"
+   },
+   {
+    "url": "https://tax.nv.gov/tax-types/sales-tax-use-tax",
+    "accessed_utc": "2026-12-10T23:31:23Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://nv.gov/privacy-policy",
+    "accessed_utc": "2026-12-10T23:31:44Z",
+    "verdict": "refused by guard",
+    "reason": "https://nv.gov/privacy-policy: disallowed by https://nv.gov/robots.txt for the project User-Agent"
+   }
+  ]
+ }
+}

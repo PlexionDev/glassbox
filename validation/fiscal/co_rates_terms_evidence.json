@@ -1,0 +1,43 @@
+{
+ "what": "RATES_CO reads (pipeline/terms_hunt.py); bodies in outputs/fiscal_terms/raw/<sha256>.bin",
+ "reads": {
+  "fiscal_co_tax_rates": [
+   {
+    "url": "https://tax.colorado.gov/",
+    "accessed_utc": "2026-12-10T23:36:48Z",
+    "verdict": "error",
+    "reason": "HTTPError: HTTP Error 403: Forbidden"
+   },
+   {
+    "url": "https://tax.colorado.gov/sales-tax-guide",
+    "accessed_utc": "2026-12-10T23:36:50Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://content.leg.colorado.gov/agencies/legislative-council-staff/individual-income-tax%C2%A0",
+    "accessed_utc": "2026-12-10T23:36:55Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://leg.colorado.gov/colorado-revised-statutes",
+    "accessed_utc": "2026-12-10T23:36:56Z",
+    "guard_basis": "access_extra.yaml:bills/watch.py (D-442 bill watch: Colorado bill list and bill pages) (as reviewed for the law corpus (pipeline/law/sources.json co_leg, 2026-10-18; re-checked 2026-11-27): no terms-of-use page, a privacy policy only; robots.txt read 2026-11-27: bill pages allowed, file downloads di",
+    "verdict": "guard allows (check only; no data read)"
+   },
+   {
+    "url": "https://content.leg.colorado.gov/",
+    "accessed_utc": "2026-12-10T23:37:11Z",
+    "verdict": "read",
+    "bytes": 51408,
+    "sha256": "0ad2bb4694d6eee3822af84b50c58633ee6053c8a8ba6a983606858ab11a7a46"
+   },
+   {
+    "url": "https://content.leg.colorado.gov/privacy-policy",
+    "accessed_utc": "2026-12-10T23:37:24Z",
+    "verdict": "read",
+    "bytes": 48963,
+    "sha256": "71201e379c72abdf6e522ec2c746f4bad642da3a2a581a9e58b2e58df6edbe75"
+   }
+  ]
+ }
+}

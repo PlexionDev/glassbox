@@ -14,12 +14,14 @@
  * other states, with a link to Pennsylvania's upload, and ClauseReading runs the same written rules there with no
  * figure. No benchmark figure ever stands in for an uploaded bill.
  */
-import { useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { LEVER_GROUPS, settingText, type LeversFile } from "../../lib/levers.ts";
 import { AUTO_NOTE, CONTRADICTION_LINE, NOT_MODELLED_LINE, OUT_OF_RANGE_LINE, figureAllowed, figureGate, mapBill, mappedLabel, partsOf, sameNote, valueOf, type Edits, type Mapping } from "../../lib/billMapper.ts";
 import { baseOf, ownResult, type OwnState } from "../../lib/ownScenario.ts";
 import type { Geo } from "../../lib/workspace.ts";
 import { ResultBox } from "./OwnScenario.tsx";
+import { matchStoredBill, outcomeLine, sameBillLine, type BillTextsFile, type StoredBillText } from "../../lib/billText.ts";
+import { fetchReader } from "../../lib/loader.ts";
 
 export type { Edits };
 export interface MappedBill { name: string; mapping: Mapping; edits: Edits; parts: OwnState[] }
@@ -39,8 +41,10 @@ export function partsForFigure(m: MappedBill | null, f: LeversFile | null): OwnS
  * The mapped levers (editable), the clauses not modelled, any out-of-range setting and contradiction, and the result of
  * each part when a figure may show. clausesOnly (states other than Pennsylvania): the clauses and levers found, never a figure.
  */
-export function MappedBillView({ f, mapping, edits, onEdits, geo, areaName, onOpen, idPrefix, clausesOnly = false }: {
+export function MappedBillView({ f, mapping, edits, onEdits, geo, areaName, onOpen, idPrefix, clausesOnly = false, sameBill = null }: {
   f: LeversFile | null; mapping: Mapping; edits: Edits; onEdits: (e: Edits) => void; geo: Geo; areaName: string; onOpen?: (s: OwnState) => void; idPrefix: string; clausesOnly?: boolean;
+  /** the stored bill this text is (hash and number match): its reviewed answer shows above, so the "see that bill" note is not repeated */
+  sameBill?: string | null;
 }) {
   const label = mappedLabel(edits);
   const gate = figureGate(mapping, edits, f);
@@ -80,7 +84,7 @@ export function MappedBillView({ f, mapping, edits, onEdits, geo, areaName, onOp
                   {!clausesOnly && d.control?.kind === "slider" && e !== false && (
                     <input type="number" aria-labelledby={id} min={d.control.min} max={d.control.max} step={d.control.step} value={Number(shown)} onChange={(ev) => set(p.id, Number(ev.target.value))} />
                   )}
-                </> : <span>No change needed: {p.note}</span>}
+                </> : <span>{p.rule === "effective_date" ? p.note : `No change needed: ${p.note}`}</span>}
                 <q className="upl-quote">{p.quote}</q>
                 {flag && (
                   <p className="ws-caveat" role="status" data-out-of-range={p.lever}>
@@ -118,7 +122,7 @@ export function MappedBillView({ f, mapping, edits, onEdits, geo, areaName, onOp
         <div role="status" data-no-figure="1">
           {gate.notModelled > 0 && <p className="ws-caveat" data-no-figure-why="not-modelled">{NOT_MODELLED_LINE}</p>}
           {gate.outOfRange.length > 0 && <p className="ws-caveat" data-no-figure-why="out-of-range">{OUT_OF_RANGE_LINE}</p>}
-          {gate.sameAs.map((n) => <p key={n} className="ws-caveat" data-no-figure-why="same-as" data-same-as={n}>{sameNote(n)} No figure is shown here: a stored bill's figure never stands in for pasted text.</p>)}
+          {gate.sameAs.filter((n) => n !== sameBill).map((n) => <p key={n} className="ws-caveat" data-no-figure-why="same-as" data-same-as={n}>{sameNote(n)} No figure is shown here: a stored bill's figure never stands in for pasted text.</p>)}
           {gate.contradictions.some((c) => c.pickable) && <p className="ws-caveat" data-no-figure-why="contradiction">{CONTRADICTION_LINE}</p>}
           {gate.contradictions.some((c) => !c.pickable) && <p className="ws-caveat" data-no-figure-why="conflict">No figure is shown because one part of this bill bans, limits or requires against what another part allows.</p>}
         </div>
@@ -161,8 +165,19 @@ function BillInput({ onText, hasValue, onClear }: { onText: (t: string, name: st
   </>;
 }
 
-export function BillUpload({ f, geo, areaName, value, onChange, onOpen }: { f: LeversFile | null; geo: Geo; areaName: string; value: MappedBill | null; onChange: (m: MappedBill | null) => void; onOpen?: (s: OwnState) => void }) {
+export function BillUpload({ f, geo, areaName, value, onChange, onOpen, reviewed, base = import.meta.env.BASE_URL }: {
+  f: LeversFile | null; geo: Geo; areaName: string; value: MappedBill | null; onChange: (m: MappedBill | null) => void; onOpen?: (s: OwnState) => void;
+  /** the reviewed answer of a stored bill (its figure and status line), shown only when the pasted text is that bill */
+  reviewed?: (policy: string) => ReactNode; base?: string;
+}) {
+  const [texts, setTexts] = useState<BillTextsFile | null>(null);
+  const [same, setSame] = useState<StoredBillText | null>(null);
+  const latest = useRef("");
+  useEffect(() => { fetchReader(`${base}bundles/pa`).json("bill_texts.json").then((x) => setTexts(x as BillTextsFile)).catch(() => setTexts(null)); }, [base]);
   const read = (t: string, n: string) => {
+    latest.current = t;
+    setSame(null);
+    if (t.trim()) void matchStoredBill(t, texts).then((h) => { if (latest.current === t) setSame(h); }).catch(() => setSame(null));
     if (!t.trim()) { onChange(null); return; }
     const mapping = mapBill(t);
     onChange({ name: n, mapping, edits: {}, parts: partsOf(mapping, {}) });
@@ -171,11 +186,23 @@ export function BillUpload({ f, geo, areaName, value, onChange, onOpen }: { f: L
   return (
     <div className="upl" data-bill-upload="1">
       <p className="ws-note">Paste a bill's text or load a plain text file (PDF files cannot be read here: copy the text out of the PDF and paste it). It stays in this browser and is never sent anywhere. The same written rules used for every bill Glassbox has not reviewed map it to levers at once.</p>
-      <BillInput onText={read} hasValue={!!value} onClear={() => onChange(null)} />
-      {value && (
-        <MappedBillView f={f} mapping={value.mapping} edits={value.edits} geo={geo} areaName={areaName} onOpen={open} idPrefix="upl"
-          onEdits={(edits) => onChange({ ...value, edits, parts: partsOf(value.mapping, edits) })} />
+      <BillInput onText={read} hasValue={!!value} onClear={() => { latest.current = ""; setSame(null); onChange(null); }} />
+      {value && same && (
+        <div className="upl-same" data-same-bill={same.policy}>
+          <p className="own-figure">{sameBillLine(same.number)}</p>
+          {reviewed?.(same.policy)}
+          {outcomeLine(same) && <p className="ws-note" data-bill-outcome={same.policy}><span className="ws-badge ws-badge-official" data-reviewed="1">Reviewed by Glassbox</span> {outcomeLine(same)}</p>}
+        </div>
       )}
+      {value && (same
+        ? <details className="ws-table" data-same-bill-reading="1"><summary>How the written rules read this text (no figure of their own)</summary>
+        <MappedBillView f={f} mapping={value.mapping} edits={value.edits} geo={geo} areaName={areaName} onOpen={open} idPrefix="upl" sameBill={same?.number ?? null}
+          onEdits={(edits) => onChange({ ...value, edits, parts: partsOf(value.mapping, edits) })} />
+        </details>
+        : <>
+        <MappedBillView f={f} mapping={value.mapping} edits={value.edits} geo={geo} areaName={areaName} onOpen={open} idPrefix="upl" sameBill={null}
+          onEdits={(edits) => onChange({ ...value, edits, parts: partsOf(value.mapping, edits) })} />
+        </>)}
     </div>
   );
 }

@@ -3,993 +3,993 @@
  "state": "ND",
  "as_of": "2026-11-26",
  "source": "Open States people repository (CC0 1.0), github.com/openstates/people",
- "fields": "name, chamber, district; our district id where a district bundle exists; the member's page on an official site",
+ "fields": "name, chamber, district; our district id (TIGER code; null for a seat with no single district); the member's page on an official site",
  "members": [
   {
    "name": "David Richter",
    "chamber": "house",
    "district": "1",
-   "district_id": null,
+   "district_id": "001",
    "official_page": "https://ndlegis.gov/biography/david-richter"
   },
   {
    "name": "Patrick Hatlestad",
    "chamber": "house",
    "district": "1",
-   "district_id": null,
+   "district_id": "001",
    "official_page": "https://ndlegis.gov/biography/patrick-hatlestad"
   },
   {
    "name": "Bert Anderson",
    "chamber": "house",
    "district": "2",
-   "district_id": null,
+   "district_id": "002",
    "official_page": "https://ndlegis.gov/biography/bert-anderson"
   },
   {
    "name": "Donald Longmuir",
    "chamber": "house",
    "district": "2",
-   "district_id": null,
+   "district_id": "002",
    "official_page": "https://ndlegis.gov/biography/donald-w-longmuir"
   },
   {
    "name": "Jeff Hoverson",
    "chamber": "house",
    "district": "3",
-   "district_id": null,
+   "district_id": "003",
    "official_page": "https://ndlegis.gov/biography/jeff-a-hoverson"
   },
   {
    "name": "Lori VanWinkle",
    "chamber": "house",
    "district": "3",
-   "district_id": null,
+   "district_id": "003",
    "official_page": "https://ndlegis.gov/biography/lori-vanwinkle"
   },
   {
    "name": "Jay Fisher",
    "chamber": "house",
    "district": "5",
-   "district_id": null,
+   "district_id": "005",
    "official_page": "https://ndlegis.gov/biography/jay-fisher"
   },
   {
    "name": "Scott Louser",
    "chamber": "house",
    "district": "5",
-   "district_id": null,
+   "district_id": "005",
    "official_page": "https://ndlegis.gov/biography/scott-louser"
   },
   {
    "name": "Dan Vollmer",
    "chamber": "house",
    "district": "6",
-   "district_id": null,
+   "district_id": "006",
    "official_page": "https://ndlegis.gov/biography/daniel-r-vollmer"
   },
   {
    "name": "Dick Anderson",
    "chamber": "house",
    "district": "6",
-   "district_id": null,
+   "district_id": "006",
    "official_page": "https://ndlegis.gov/biography/dick-anderson"
   },
   {
    "name": "Jason Dockter",
    "chamber": "house",
    "district": "7",
-   "district_id": null,
+   "district_id": "007",
    "official_page": "https://ndlegis.gov/biography/jason-dockter"
   },
   {
    "name": "Matt Heilman",
    "chamber": "house",
    "district": "7",
-   "district_id": null,
+   "district_id": "007",
    "official_page": "https://ndlegis.gov/biography/matt-heilman"
   },
   {
    "name": "Mike Berg",
    "chamber": "house",
    "district": "8",
-   "district_id": null,
+   "district_id": "008",
    "official_page": "https://ndlegis.gov/biography/mike-berg"
   },
   {
    "name": "SuAnn Olson",
    "chamber": "house",
    "district": "8",
-   "district_id": null,
+   "district_id": "008",
    "official_page": "https://ndlegis.gov/biography/suann-olson"
   },
   {
    "name": "Collette Brown",
    "chamber": "house",
    "district": "9",
-   "district_id": null,
+   "district_id": "009",
    "official_page": "https://ndlegis.gov/biography/collette-brown"
   },
   {
    "name": "Jayme Davis",
    "chamber": "house",
    "district": "9",
-   "district_id": null,
+   "district_id": "009",
    "official_page": "https://ndlegis.gov/biography/jayme-davis"
   },
   {
    "name": "Jared Hendrix",
    "chamber": "house",
    "district": "10",
-   "district_id": null,
+   "district_id": "010",
    "official_page": "https://ndlegis.gov/biography/jared-hendrix"
   },
   {
    "name": "Steve Swiontek",
    "chamber": "house",
    "district": "10",
-   "district_id": null,
+   "district_id": "010",
    "official_page": "https://ndlegis.gov/biography/steve-swiontek"
   },
   {
    "name": "Adam Goldwyn",
    "chamber": "house",
    "district": "11",
-   "district_id": null,
+   "district_id": "011",
    "official_page": "https://ndlegis.gov/biography/adam-goldwyn"
   },
   {
    "name": "Gretchen Dobervich",
    "chamber": "house",
    "district": "11",
-   "district_id": null,
+   "district_id": "011",
    "official_page": "https://ndlegis.gov/biography/gretchen-dobervich"
   },
   {
    "name": "Bernie Satrom",
    "chamber": "house",
    "district": "12",
-   "district_id": null,
+   "district_id": "012",
    "official_page": "https://ndlegis.gov/biography/bernie-satrom"
   },
   {
    "name": "Mitch Ostlie",
    "chamber": "house",
    "district": "12",
-   "district_id": null,
+   "district_id": "012",
    "official_page": "https://ndlegis.gov/biography/mitch-ostlie"
   },
   {
    "name": "Austen Schauer",
    "chamber": "house",
    "district": "13",
-   "district_id": null,
+   "district_id": "013",
    "official_page": "https://ndlegis.gov/biography/austen-schauer"
   },
   {
    "name": "Jim Jonas",
    "chamber": "house",
    "district": "13",
-   "district_id": null,
+   "district_id": "013",
    "official_page": "https://ndlegis.gov/biography/jim-jonas"
   },
   {
    "name": "Jon Nelson",
    "chamber": "house",
    "district": "14",
-   "district_id": null,
+   "district_id": "014",
    "official_page": "https://ndlegis.gov/biography/jon-o-nelson"
   },
   {
    "name": "Robin Weisz",
    "chamber": "house",
    "district": "14",
-   "district_id": null,
+   "district_id": "014",
    "official_page": "https://ndlegis.gov/biography/robin-weisz"
   },
   {
    "name": "Donna Henderson",
    "chamber": "house",
    "district": "15",
-   "district_id": null,
+   "district_id": "015",
    "official_page": "https://ndlegis.gov/biography/donna-henderson"
   },
   {
    "name": "Kathy Frelich",
    "chamber": "house",
    "district": "15",
-   "district_id": null,
+   "district_id": "015",
    "official_page": "https://ndlegis.gov/biography/kathy-frelich"
   },
   {
    "name": "Andrew Marschall",
    "chamber": "house",
    "district": "16",
-   "district_id": null,
+   "district_id": "016",
    "official_page": "https://ndlegis.gov/biography/andrew-marschall"
   },
   {
    "name": "Ben Koppelman",
    "chamber": "house",
    "district": "16",
-   "district_id": null,
+   "district_id": "016",
    "official_page": "https://ndlegis.gov/biography/ben-koppelman"
   },
   {
    "name": "Landon Bahl",
    "chamber": "house",
    "district": "17",
-   "district_id": null,
+   "district_id": "017",
    "official_page": "https://ndlegis.gov/biography/landon-bahl"
   },
   {
    "name": "Mark Sanford",
    "chamber": "house",
    "district": "17",
-   "district_id": null,
+   "district_id": "017",
    "official_page": "https://ndlegis.gov/biography/mark-sanford"
   },
   {
    "name": "Nels Christianson",
    "chamber": "house",
    "district": "18",
-   "district_id": null,
+   "district_id": "018",
    "official_page": "https://ndlegis.gov/biography/nels-christianson"
   },
   {
    "name": "Steve Vetter",
    "chamber": "house",
    "district": "18",
-   "district_id": null,
+   "district_id": "018",
    "official_page": "https://ndlegis.gov/biography/steve-vetter"
   },
   {
    "name": "Dave Monson",
    "chamber": "house",
    "district": "19",
-   "district_id": null,
+   "district_id": "019",
    "official_page": "https://ndlegis.gov/biography/david-monson"
   },
   {
    "name": "Karen Anderson",
    "chamber": "house",
    "district": "19",
-   "district_id": null,
+   "district_id": "019",
    "official_page": "https://ndlegis.gov/biography/karen-a-anderson"
   },
   {
    "name": "Dave Rustebakke",
    "chamber": "house",
    "district": "20",
-   "district_id": null,
+   "district_id": "020",
    "official_page": "https://ndlegis.gov/biography/dave-rustebakke"
   },
   {
    "name": "Mike Beltz",
    "chamber": "house",
    "district": "20",
-   "district_id": null,
+   "district_id": "020",
    "official_page": "https://ndlegis.gov/biography/mike-beltz"
   },
   {
    "name": "LaurieBeth Hager",
    "chamber": "house",
    "district": "21",
-   "district_id": null,
+   "district_id": "021",
    "official_page": "https://ndlegis.gov/biography/lauriebeth-hager"
   },
   {
    "name": "Mary Schneider",
    "chamber": "house",
    "district": "21",
-   "district_id": null,
+   "district_id": "021",
    "official_page": "https://ndlegis.gov/biography/mary-schneider"
   },
   {
    "name": "Brandy Pyle",
    "chamber": "house",
    "district": "22",
-   "district_id": null,
+   "district_id": "022",
    "official_page": "https://ndlegis.gov/biography/brandy-pyle"
   },
   {
    "name": "Jonathan Warrey",
    "chamber": "house",
    "district": "22",
-   "district_id": null,
+   "district_id": "022",
    "official_page": "https://ndlegis.gov/biography/jonathan-warrey"
   },
   {
    "name": "Dennis Nehring",
    "chamber": "house",
    "district": "23",
-   "district_id": null,
+   "district_id": "023",
    "official_page": "https://ndlegis.gov/biography/dennis-nehring"
   },
   {
    "name": "Nico Rios",
    "chamber": "house",
    "district": "23",
-   "district_id": null,
+   "district_id": "023",
    "official_page": "https://ndlegis.gov/biography/nico-rios"
   },
   {
    "name": "Dan Johnston",
    "chamber": "house",
    "district": "24",
-   "district_id": null,
+   "district_id": "024",
    "official_page": "https://ndlegis.gov/biography/daniel-johnston"
   },
   {
    "name": "Dwight Kiefert",
    "chamber": "house",
    "district": "24",
-   "district_id": null,
+   "district_id": "024",
    "official_page": "https://ndlegis.gov/biography/dwight-kiefert"
   },
   {
    "name": "Alisa Mitskog",
    "chamber": "house",
    "district": "25",
-   "district_id": null,
+   "district_id": "025",
    "official_page": "https://ndlegis.gov/biography/alisa-mitskog"
   },
   {
    "name": "Kathy Skroch",
    "chamber": "house",
    "district": "25",
-   "district_id": null,
+   "district_id": "025",
    "official_page": "https://ndlegis.gov/biography/kathy-skroch"
   },
   {
    "name": "Kelby Timmons",
    "chamber": "house",
    "district": "26",
-   "district_id": null,
+   "district_id": "026",
    "official_page": "https://ndlegis.gov/biography/kelby-timmons"
   },
   {
    "name": "Roger Maki",
    "chamber": "house",
    "district": "26",
-   "district_id": null,
+   "district_id": "026",
    "official_page": "https://ndlegis.gov/biography/roger-a-maki"
   },
   {
    "name": "Greg Stemen",
    "chamber": "house",
    "district": "27",
-   "district_id": null,
+   "district_id": "027",
    "official_page": "https://ndlegis.gov/biography/greg-stemen"
   },
   {
    "name": "T.J. Brown",
    "chamber": "house",
    "district": "27",
-   "district_id": null,
+   "district_id": "027",
    "official_page": "https://ndlegis.gov/biography/tj-brown"
   },
   {
    "name": "Jim Grueneich",
    "chamber": "house",
    "district": "28",
-   "district_id": null,
+   "district_id": "028",
    "official_page": "https://ndlegis.gov/biography/jim-grueneich"
   },
   {
    "name": "Mike Brandenburg",
    "chamber": "house",
    "district": "28",
-   "district_id": null,
+   "district_id": "028",
    "official_page": "https://ndlegis.gov/biography/mike-brandenburg"
   },
   {
    "name": "Craig Headland",
    "chamber": "house",
    "district": "29",
-   "district_id": null,
+   "district_id": "029",
    "official_page": "https://ndlegis.gov/biography/craig-headland"
   },
   {
    "name": "Don Vigesaa",
    "chamber": "house",
    "district": "29",
-   "district_id": null,
+   "district_id": "029",
    "official_page": "https://ndlegis.gov/biography/don-vigesaa"
   },
   {
    "name": "Glenn Bosch",
    "chamber": "house",
    "district": "30",
-   "district_id": null,
+   "district_id": "030",
    "official_page": "https://ndlegis.gov/biography/glenn-bosch"
   },
   {
    "name": "Mike Nathe",
    "chamber": "house",
    "district": "30",
-   "district_id": null,
+   "district_id": "030",
    "official_page": "https://ndlegis.gov/biography/mike-nathe"
   },
   {
    "name": "Dawson Holle",
    "chamber": "house",
    "district": "31",
-   "district_id": null,
+   "district_id": "031",
    "official_page": "https://ndlegis.gov/biography/dawson-holle"
   },
   {
    "name": "Karen Rohr",
    "chamber": "house",
    "district": "31",
-   "district_id": null,
+   "district_id": "031",
    "official_page": "https://ndlegis.gov/biography/karen-m-rohr"
   },
   {
    "name": "Lisa Meier",
    "chamber": "house",
    "district": "32",
-   "district_id": null,
+   "district_id": "032",
    "official_page": "https://ndlegis.gov/biography/lisa-meier"
   },
   {
    "name": "Pat Heinert",
    "chamber": "house",
    "district": "32",
-   "district_id": null,
+   "district_id": "032",
    "official_page": "https://ndlegis.gov/biography/pat-d-heinert"
   },
   {
    "name": "Anna Novak",
    "chamber": "house",
    "district": "33",
-   "district_id": null,
+   "district_id": "033",
    "official_page": "https://ndlegis.gov/biography/anna-s-novak"
   },
   {
    "name": "Bill Tveit",
    "chamber": "house",
    "district": "33",
-   "district_id": null,
+   "district_id": "033",
    "official_page": "https://ndlegis.gov/biography/bill-tveit"
   },
   {
    "name": "Nathan Toman",
    "chamber": "house",
    "district": "34",
-   "district_id": null,
+   "district_id": "034",
    "official_page": "https://ndlegis.gov/biography/nathan-toman"
   },
   {
    "name": "Todd Porter",
    "chamber": "house",
    "district": "34",
-   "district_id": null,
+   "district_id": "034",
    "official_page": "https://ndlegis.gov/biography/todd-porter"
   },
   {
    "name": "Bob Martinson",
    "chamber": "house",
    "district": "35",
-   "district_id": null,
+   "district_id": "035",
    "official_page": "https://ndlegis.gov/biography/bob-martinson"
   },
   {
    "name": "Karen Karls",
    "chamber": "house",
    "district": "35",
-   "district_id": null,
+   "district_id": "035",
    "official_page": "https://ndlegis.gov/biography/karen-karls"
   },
   {
    "name": "Dori Hauck",
    "chamber": "house",
    "district": "36",
-   "district_id": null,
+   "district_id": "036",
    "official_page": "https://ndlegis.gov/biography/dori-hauck"
   },
   {
    "name": "Ty Dressler",
    "chamber": "house",
    "district": "36",
-   "district_id": null,
+   "district_id": "036",
    "official_page": "https://ndlegis.gov/biography/ty-dressler"
   },
   {
    "name": "Mike Lefor",
    "chamber": "house",
    "district": "37",
-   "district_id": null,
+   "district_id": "037",
    "official_page": "https://ndlegis.gov/biography/mike-lefor"
   },
   {
    "name": "Vicky Steiner",
    "chamber": "house",
    "district": "37",
-   "district_id": null,
+   "district_id": "037",
    "official_page": "https://ndlegis.gov/biography/vicky-steiner"
   },
   {
    "name": "Christina Wolff",
    "chamber": "house",
    "district": "38",
-   "district_id": null,
+   "district_id": "038",
    "official_page": "https://ndlegis.gov/biography/christina-wolff"
   },
   {
    "name": "Dan Ruby",
    "chamber": "house",
    "district": "38",
-   "district_id": null,
+   "district_id": "038",
    "official_page": "https://ndlegis.gov/biography/dan-ruby"
   },
   {
    "name": "Keith Kempenich",
    "chamber": "house",
    "district": "39",
-   "district_id": null,
+   "district_id": "039",
    "official_page": "https://ndlegis.gov/biography/keith-kempenich"
   },
   {
    "name": "Mike Schatz",
    "chamber": "house",
    "district": "39",
-   "district_id": null,
+   "district_id": "039",
    "official_page": "https://ndlegis.gov/biography/mike-schatz"
   },
   {
    "name": "Macy Bolinske",
    "chamber": "house",
    "district": "40",
-   "district_id": null,
+   "district_id": "040",
    "official_page": "https://ndlegis.gov/biography/macy-bolinske"
   },
   {
    "name": "Matt Ruby",
    "chamber": "house",
    "district": "40",
-   "district_id": null,
+   "district_id": "040",
    "official_page": "https://ndlegis.gov/biography/matthew-ruby"
   },
   {
    "name": "Jorin Johnson",
    "chamber": "house",
    "district": "41",
-   "district_id": null,
+   "district_id": "041",
    "official_page": "https://ndlegis.gov/biography/jorin-johnson"
   },
   {
    "name": "Karen Grindberg",
    "chamber": "house",
    "district": "41",
-   "district_id": null,
+   "district_id": "041",
    "official_page": "https://ndlegis.gov/biography/karen-grindberg"
   },
   {
    "name": "Doug Osowski",
    "chamber": "house",
    "district": "42",
-   "district_id": null,
+   "district_id": "042",
    "official_page": "https://ndlegis.gov/biography/doug-osowski"
   },
   {
    "name": "Dustin McNally",
    "chamber": "house",
    "district": "42",
-   "district_id": null,
+   "district_id": "042",
    "official_page": "https://ndlegis.gov/biography/dustin-mcnally"
   },
   {
    "name": "Eric Murphy",
    "chamber": "house",
    "district": "43",
-   "district_id": null,
+   "district_id": "043",
    "official_page": "https://ndlegis.gov/biography/eric-james-murphy"
   },
   {
    "name": "Zac Ista",
    "chamber": "house",
    "district": "43",
-   "district_id": null,
+   "district_id": "043",
    "official_page": "https://ndlegis.gov/biography/zachary-ista"
   },
   {
    "name": "Austin Foss",
    "chamber": "house",
    "district": "44",
-   "district_id": null,
+   "district_id": "044",
    "official_page": "https://ndlegis.gov/biography/austin-foss"
   },
   {
    "name": "Karla Rose Hanson",
    "chamber": "house",
    "district": "44",
-   "district_id": null,
+   "district_id": "044",
    "official_page": "https://ndlegis.gov/biography/karla-rose-hanson"
   },
   {
    "name": "Carrie McLeod",
    "chamber": "house",
    "district": "45",
-   "district_id": null,
+   "district_id": "045",
    "official_page": "https://ndlegis.gov/biography/carrie-mcleod"
   },
   {
    "name": "Scott Wagner",
    "chamber": "house",
    "district": "45",
-   "district_id": null,
+   "district_id": "045",
    "official_page": "https://ndlegis.gov/biography/scott-wagner"
   },
   {
    "name": "Desiree Morton",
    "chamber": "house",
    "district": "46",
-   "district_id": null,
+   "district_id": "046",
    "official_page": "https://ndlegis.gov/biography/desiree-morton"
   },
   {
    "name": "Jim Kasper",
    "chamber": "house",
    "district": "46",
-   "district_id": null,
+   "district_id": "046",
    "official_page": "https://ndlegis.gov/biography/jim-kasper"
   },
   {
    "name": "Larry Klemin",
    "chamber": "house",
    "district": "47",
-   "district_id": null,
+   "district_id": "047",
    "official_page": "https://ndlegis.gov/biography/lawrence-r-klemin"
   },
   {
    "name": "Mike Motschenbacher",
    "chamber": "house",
    "district": "47",
-   "district_id": null,
+   "district_id": "047",
    "official_page": "https://ndlegis.gov/biography/mike-motschenbacher"
   },
   {
    "name": "Lisa Finley-DeVille",
    "chamber": "house",
    "district": "4A",
-   "district_id": null,
+   "district_id": "04A",
    "official_page": "https://ndlegis.gov/biography/lisa-finley-deville"
   },
   {
    "name": "Clayton Fegley",
    "chamber": "house",
    "district": "4B",
-   "district_id": null,
+   "district_id": "04B",
    "official_page": "https://ndlegis.gov/biography/clayton-fegley"
   },
   {
    "name": "Brad Bekkedahl",
    "chamber": "senate",
    "district": "1",
-   "district_id": null,
+   "district_id": "001",
    "official_page": "https://ndlegis.gov/biography/brad-bekkedahl"
   },
   {
    "name": "Mark Enget",
    "chamber": "senate",
    "district": "2",
-   "district_id": null,
+   "district_id": "002",
    "official_page": "https://ndlegis.gov/biography/mark-enget"
   },
   {
    "name": "Bob Paulson",
    "chamber": "senate",
    "district": "3",
-   "district_id": null,
+   "district_id": "003",
    "official_page": "https://ndlegis.gov/biography/bob-paulson"
   },
   {
    "name": "Chuck Walen",
    "chamber": "senate",
    "district": "4",
-   "district_id": null,
+   "district_id": "004",
    "official_page": "https://ndlegis.gov/biography/chuck-walen"
   },
   {
    "name": "Randy Burckhard",
    "chamber": "senate",
    "district": "5",
-   "district_id": null,
+   "district_id": "005",
    "official_page": "https://ndlegis.gov/biography/randy-a-burckhard"
   },
   {
    "name": "Paul Thomas",
    "chamber": "senate",
    "district": "6",
-   "district_id": null,
+   "district_id": "006",
    "official_page": "https://ndlegis.gov/biography/paul-j-thomas"
   },
   {
    "name": "Michelle Axtman",
    "chamber": "senate",
    "district": "7",
-   "district_id": null,
+   "district_id": "007",
    "official_page": "https://ndlegis.gov/biography/michelle-axtman"
   },
   {
    "name": "Jeff Magrum",
    "chamber": "senate",
    "district": "8",
-   "district_id": null,
+   "district_id": "008",
    "official_page": "https://ndlegis.gov/biography/jeffery-j-magrum"
   },
   {
    "name": "Richard Marcellais",
    "chamber": "senate",
    "district": "9",
-   "district_id": null,
+   "district_id": "009",
    "official_page": "https://ndlegis.gov/biography/richard-marcellais"
   },
   {
    "name": "Ryan Braunberger",
    "chamber": "senate",
    "district": "10",
-   "district_id": null,
+   "district_id": "010",
    "official_page": "https://ndlegis.gov/biography/ryan-braunberger"
   },
   {
    "name": "Tim Mathern",
    "chamber": "senate",
    "district": "11",
-   "district_id": null,
+   "district_id": "011",
    "official_page": "https://ndlegis.gov/biography/tim-mathern"
   },
   {
    "name": "Cole Conley",
    "chamber": "senate",
    "district": "12",
-   "district_id": null,
+   "district_id": "012",
    "official_page": "https://ndlegis.gov/biography/cole-conley"
   },
   {
    "name": "Judy Lee",
    "chamber": "senate",
    "district": "13",
-   "district_id": null,
+   "district_id": "013",
    "official_page": "https://ndlegis.gov/biography/judy-lee"
   },
   {
    "name": "Jerry Klein",
    "chamber": "senate",
    "district": "14",
-   "district_id": null,
+   "district_id": "014",
    "official_page": "https://ndlegis.gov/biography/jerry-klein"
   },
   {
    "name": "Kent Weston",
    "chamber": "senate",
    "district": "15",
-   "district_id": null,
+   "district_id": "015",
    "official_page": "https://ndlegis.gov/biography/kent-weston"
   },
   {
    "name": "David Clemens",
    "chamber": "senate",
    "district": "16",
-   "district_id": null,
+   "district_id": "016",
    "official_page": "https://ndlegis.gov/biography/david-a-clemens"
   },
   {
    "name": "Jonathan Sickler",
    "chamber": "senate",
    "district": "17",
-   "district_id": null,
+   "district_id": "017",
    "official_page": "https://ndlegis.gov/biography/jonathan-sickler"
   },
   {
    "name": "Scott Meyer",
    "chamber": "senate",
    "district": "18",
-   "district_id": null,
+   "district_id": "018",
    "official_page": "https://ndlegis.gov/biography/scott-meyer"
   },
   {
    "name": "Janne Myrdal",
    "chamber": "senate",
    "district": "19",
-   "district_id": null,
+   "district_id": "019",
    "official_page": "https://ndlegis.gov/biography/janne-myrdal"
   },
   {
    "name": "Randy Lemm",
    "chamber": "senate",
    "district": "20",
-   "district_id": null,
+   "district_id": "020",
    "official_page": "https://ndlegis.gov/biography/randy-d-lemm"
   },
   {
    "name": "Kathy Hogan",
    "chamber": "senate",
    "district": "21",
-   "district_id": null,
+   "district_id": "021",
    "official_page": "https://ndlegis.gov/biography/kathy-hogan"
   },
   {
    "name": "Mark Weber",
    "chamber": "senate",
    "district": "22",
-   "district_id": null,
+   "district_id": "022",
    "official_page": "https://ndlegis.gov/biography/mark-f-weber"
   },
   {
    "name": "Todd Beard",
    "chamber": "senate",
    "district": "23",
-   "district_id": null,
+   "district_id": "023",
    "official_page": "https://ndlegis.gov/biography/todd-beard"
   },
   {
    "name": "Mike Wobbema",
    "chamber": "senate",
    "district": "24",
-   "district_id": null,
+   "district_id": "024",
    "official_page": "https://ndlegis.gov/biography/michael-a-wobbema"
   },
   {
    "name": "Larry Luick",
    "chamber": "senate",
    "district": "25",
-   "district_id": null,
+   "district_id": "025",
    "official_page": "https://ndlegis.gov/biography/larry-luick"
   },
   {
    "name": "Dale Patten",
    "chamber": "senate",
    "district": "26",
-   "district_id": null,
+   "district_id": "026",
    "official_page": "https://ndlegis.gov/biography/dale-patten"
   },
   {
    "name": "Kristin Roers",
    "chamber": "senate",
    "district": "27",
-   "district_id": null,
+   "district_id": "027",
    "official_page": "https://ndlegis.gov/biography/kristin-roers"
   },
   {
    "name": "Robert Erbele",
    "chamber": "senate",
    "district": "28",
-   "district_id": null,
+   "district_id": "028",
    "official_page": "https://ndlegis.gov/biography/robert-erbele"
   },
   {
    "name": "Terry Wanzek",
    "chamber": "senate",
    "district": "29",
-   "district_id": null,
+   "district_id": "029",
    "official_page": "https://ndlegis.gov/biography/terry-m-wanzek"
   },
   {
    "name": "Diane Larson",
    "chamber": "senate",
    "district": "30",
-   "district_id": null,
+   "district_id": "030",
    "official_page": "https://ndlegis.gov/biography/diane-larson"
   },
   {
    "name": "Don Schaible",
    "chamber": "senate",
    "district": "31",
-   "district_id": null,
+   "district_id": "031",
    "official_page": "https://ndlegis.gov/biography/donald-schaible"
   },
   {
    "name": "Dick Dever",
    "chamber": "senate",
    "district": "32",
-   "district_id": null,
+   "district_id": "032",
    "official_page": "https://ndlegis.gov/biography/dick-dever"
   },
   {
    "name": "Keith Boehm",
    "chamber": "senate",
    "district": "33",
-   "district_id": null,
+   "district_id": "033",
    "official_page": "https://ndlegis.gov/biography/keith-boehm"
   },
   {
    "name": "Justin Gerhardt",
    "chamber": "senate",
    "district": "34",
-   "district_id": null,
+   "district_id": "034",
    "official_page": "https://ndlegis.gov/biography/justin-gerhardt"
   },
   {
    "name": "Sean Cleary",
    "chamber": "senate",
    "district": "35",
-   "district_id": null,
+   "district_id": "035",
    "official_page": "https://ndlegis.gov/biography/sean-cleary"
   },
   {
    "name": "Desiree Van Oosting",
    "chamber": "senate",
    "district": "36",
-   "district_id": null,
+   "district_id": "036",
    "official_page": "https://ndlegis.gov/biography/desiree-van-oosting"
   },
   {
    "name": "Dean Rummel",
    "chamber": "senate",
    "district": "37",
-   "district_id": null,
+   "district_id": "037",
    "official_page": "https://ndlegis.gov/biography/dean-rummel"
   },
   {
    "name": "David Hogue",
    "chamber": "senate",
    "district": "38",
-   "district_id": null,
+   "district_id": "038",
    "official_page": "https://ndlegis.gov/biography/david-hogue"
   },
   {
    "name": "Greg Kessel",
    "chamber": "senate",
    "district": "39",
-   "district_id": null,
+   "district_id": "039",
    "official_page": "https://ndlegis.gov/biography/greg-kessel"
   },
   {
    "name": "Jose Castaneda",
    "chamber": "senate",
    "district": "40",
-   "district_id": null,
+   "district_id": "040",
    "official_page": "https://ndlegis.gov/biography/jose-l-castaneda"
   },
   {
    "name": "Kyle Davison",
    "chamber": "senate",
    "district": "41",
-   "district_id": null,
+   "district_id": "041",
    "official_page": "https://ndlegis.gov/biography/kyle-davison"
   },
   {
    "name": "Claire Cory",
    "chamber": "senate",
    "district": "42",
-   "district_id": null,
+   "district_id": "042",
    "official_page": "https://ndlegis.gov/biography/claire-cory"
   },
   {
    "name": "Jeff Barta",
    "chamber": "senate",
    "district": "43",
-   "district_id": null,
+   "district_id": "043",
    "official_page": "https://ndlegis.gov/biography/jeff-barta"
   },
   {
    "name": "Jamie Selzler",
    "chamber": "senate",
    "district": "44",
-   "district_id": null,
+   "district_id": "044",
    "official_page": "https://ndlegis.gov/biography/jamie-selzler"
   },
   {
    "name": "Ron Sorvaag",
    "chamber": "senate",
    "district": "45",
-   "district_id": null,
+   "district_id": "045",
    "official_page": "https://ndlegis.gov/biography/ronald-sorvaag"
   },
   {
    "name": "Michelle Powers",
    "chamber": "senate",
    "district": "46",
-   "district_id": null,
+   "district_id": "046",
    "official_page": "https://ndlegis.gov/biography/michelle-powers"
   },
   {
    "name": "Mike Dwyer",
    "chamber": "senate",
    "district": "47",
-   "district_id": null,
+   "district_id": "047",
    "official_page": "https://ndlegis.gov/biography/michael-dwyer"
   }
  ]

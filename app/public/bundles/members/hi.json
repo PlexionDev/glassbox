@@ -3,538 +3,538 @@
  "state": "HI",
  "as_of": "2026-11-26",
  "source": "Open States people repository (CC0 1.0), github.com/openstates/people",
- "fields": "name, chamber, district; our district id where a district bundle exists; the member's page on an official site",
+ "fields": "name, chamber, district; our district id (TIGER code; null for a seat with no single district); the member's page on an official site",
  "members": [
   {
    "name": "Matthias Kusch",
    "chamber": "house",
    "district": "1",
-   "district_id": null,
+   "district_id": "001",
    "official_page": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=297"
   },
   {
    "name": "Sue Lee Loy",
    "chamber": "house",
    "district": "2",
-   "district_id": null,
+   "district_id": "002",
    "official_page": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=298"
   },
   {
    "name": "Chris Todd",
    "chamber": "house",
    "district": "3",
-   "district_id": null,
+   "district_id": "003",
    "official_page": "https://capitol.hawaii.gov/memberpage.aspx?member=todd&year=2019"
   },
   {
    "name": "Greggor Ilagan",
    "chamber": "house",
    "district": "4",
-   "district_id": null,
+   "district_id": "004",
    "official_page": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=61"
   },
   {
    "name": "Jeanné Kapela",
    "chamber": "house",
    "district": "5",
-   "district_id": null,
+   "district_id": "005",
    "official_page": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=71"
   },
   {
    "name": "Kirstin Kahaloa",
    "chamber": "house",
    "district": "6",
-   "district_id": null,
+   "district_id": "006",
    "official_page": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=264"
   },
   {
    "name": "Nicole Lowen",
    "chamber": "house",
    "district": "7",
-   "district_id": null,
+   "district_id": "007",
    "official_page": "https://capitol.hawaii.gov/memberpage.aspx?member=lowen&year=2019"
   },
   {
    "name": "David Tarnas",
    "chamber": "house",
    "district": "8",
-   "district_id": null,
+   "district_id": "008",
    "official_page": "https://capitol.hawaii.gov/memberpage.aspx?member=tarnas&year=2019"
   },
   {
    "name": "Justin Woodson",
    "chamber": "house",
    "district": "9",
-   "district_id": null,
+   "district_id": "009",
    "official_page": "https://capitol.hawaii.gov/memberpage.aspx?member=woodson&year=2019"
   },
   {
    "name": "Tyson Miyake",
    "chamber": "house",
    "district": "10",
-   "district_id": null,
+   "district_id": "010",
    "official_page": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=294"
   },
   {
    "name": "Terez Amato",
    "chamber": "house",
    "district": "11",
-   "district_id": null,
+   "district_id": "011",
    "official_page": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=250"
   },
   {
    "name": "Kyle Yamashita",
    "chamber": "house",
    "district": "12",
-   "district_id": null,
+   "district_id": "012",
    "official_page": "https://capitol.hawaii.gov/memberpage.aspx?member=yamashita&year=2019"
   },
   {
    "name": "Mahina Poepoe",
    "chamber": "house",
    "district": "13",
-   "district_id": null,
+   "district_id": "013",
    "official_page": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=284"
   },
   {
    "name": "Elle Cochran",
    "chamber": "house",
    "district": "14",
-   "district_id": null,
+   "district_id": "014",
    "official_page": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=253"
   },
   {
    "name": "Nadine Nakamura",
    "chamber": "house",
    "district": "15",
-   "district_id": null,
+   "district_id": "015",
    "official_page": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=100"
   },
   {
    "name": "Luke Evslin",
    "chamber": "house",
    "district": "16",
-   "district_id": null,
+   "district_id": "016",
    "official_page": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=291"
   },
   {
    "name": "Dee Morikawa",
    "chamber": "house",
    "district": "17",
-   "district_id": null,
+   "district_id": "017",
    "official_page": "https://capitol.hawaii.gov/memberpage.aspx?member=morikawa&year=2019"
   },
   {
    "name": "Joe Gedeon",
    "chamber": "house",
    "district": "18",
-   "district_id": null,
+   "district_id": "018",
    "official_page": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=309"
   },
   {
    "name": "Mark Hashem",
    "chamber": "house",
    "district": "19",
-   "district_id": null,
+   "district_id": "019",
    "official_page": "https://capitol.hawaii.gov/memberpage.aspx?member=hashem&year=2019"
   },
   {
    "name": "Tina Grandinetti",
    "chamber": "house",
    "district": "20",
-   "district_id": null,
+   "district_id": "020",
    "official_page": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=299"
   },
   {
    "name": "Jackson Sayama",
    "chamber": "house",
    "district": "21",
-   "district_id": null,
+   "district_id": "021",
    "official_page": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=120"
   },
   {
    "name": "Andrew Garrett",
    "chamber": "house",
    "district": "22",
-   "district_id": null,
+   "district_id": "022",
    "official_page": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=256"
   },
   {
    "name": "Ikaika Olds",
    "chamber": "house",
    "district": "23",
-   "district_id": null,
+   "district_id": "023",
    "official_page": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=300"
   },
   {
    "name": "Adrian Tam",
    "chamber": "house",
    "district": "24",
-   "district_id": null,
+   "district_id": "024",
    "official_page": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=132"
   },
   {
    "name": "Kim Coco Iwamoto",
    "chamber": "house",
    "district": "25",
-   "district_id": null,
+   "district_id": "025",
    "official_page": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=301"
   },
   {
    "name": "Della Belatti",
    "chamber": "house",
    "district": "26",
-   "district_id": null,
+   "district_id": "026",
    "official_page": "https://capitol.hawaii.gov/memberpage.aspx?member=belatti&year=2019"
   },
   {
    "name": "Jenna Takenouchi",
    "chamber": "house",
    "district": "27",
-   "district_id": null,
+   "district_id": "027",
    "official_page": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=290"
   },
   {
    "name": "Cov Ratcliffe",
    "chamber": "house",
    "district": "28",
-   "district_id": null,
+   "district_id": "028",
    "official_page": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=311"
   },
   {
    "name": "Ikaika Hussey",
    "chamber": "house",
    "district": "29",
-   "district_id": null,
+   "district_id": "029",
    "official_page": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=302"
   },
   {
    "name": "Shirley Templo",
    "chamber": "house",
    "district": "30",
-   "district_id": null,
+   "district_id": "030",
    "official_page": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=303"
   },
   {
    "name": "Linda Ichiyama",
    "chamber": "house",
    "district": "31",
-   "district_id": null,
+   "district_id": "031",
    "official_page": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=60"
   },
   {
    "name": "Garner Shimizu",
    "chamber": "house",
    "district": "32",
-   "district_id": null,
+   "district_id": "032",
    "official_page": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=306"
   },
   {
    "name": "Sam Kong",
    "chamber": "house",
    "district": "33",
-   "district_id": null,
+   "district_id": "033",
    "official_page": "https://capitol.hawaii.gov/memberpage.aspx?member=kong&year=2019"
   },
   {
    "name": "Gregg Takayama",
    "chamber": "house",
    "district": "34",
-   "district_id": null,
+   "district_id": "034",
    "official_page": "https://capitol.hawaii.gov/memberpage.aspx?member=takayama&year=2019"
   },
   {
    "name": "Cory Chun",
    "chamber": "house",
    "district": "35",
-   "district_id": null,
+   "district_id": "035",
    "official_page": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=252"
   },
   {
    "name": "Daisy Hartsfield",
    "chamber": "house",
    "district": "36",
-   "district_id": null,
+   "district_id": "036",
    "official_page": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=310"
   },
   {
    "name": "Trish La Chica",
    "chamber": "house",
    "district": "37",
-   "district_id": null,
+   "district_id": "037",
    "official_page": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=292"
   },
   {
    "name": "Lauren Matsumoto",
    "chamber": "house",
    "district": "38",
-   "district_id": null,
+   "district_id": "038",
    "official_page": "https://capitol.hawaii.gov/memberpage.aspx?member=matsumoto&year=2019"
   },
   {
    "name": "Elijah Pierick",
    "chamber": "house",
    "district": "39",
-   "district_id": null,
+   "district_id": "039",
    "official_page": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=283"
   },
   {
    "name": "Julie Reyes Oda",
    "chamber": "house",
    "district": "40",
-   "district_id": null,
+   "district_id": "040",
    "official_page": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=304"
   },
   {
    "name": "David Alcos",
    "chamber": "house",
    "district": "41",
-   "district_id": null,
+   "district_id": "041",
    "official_page": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=249"
   },
   {
    "name": "Diamond Garcia",
    "chamber": "house",
    "district": "42",
-   "district_id": null,
+   "district_id": "042",
    "official_page": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=255"
   },
   {
    "name": "Kanani Souza",
    "chamber": "house",
    "district": "43",
-   "district_id": null,
+   "district_id": "043",
    "official_page": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=288"
   },
   {
    "name": "Darius Kila",
    "chamber": "house",
    "district": "44",
-   "district_id": null,
+   "district_id": "044",
    "official_page": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=266"
   },
   {
    "name": "Chris Muraoka",
    "chamber": "house",
    "district": "45",
-   "district_id": null,
+   "district_id": "045",
    "official_page": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=307"
   },
   {
    "name": "Amy Perruso",
    "chamber": "house",
    "district": "46",
-   "district_id": null,
+   "district_id": "046",
    "official_page": "https://capitol.hawaii.gov/memberpage.aspx?member=perruso&year=2019"
   },
   {
    "name": "Sean Quinlan",
    "chamber": "house",
    "district": "47",
-   "district_id": null,
+   "district_id": "047",
    "official_page": "https://capitol.hawaii.gov/memberpage.aspx?member=quinlan&year=2019"
   },
   {
    "name": "Lisa Kitagawa",
    "chamber": "house",
    "district": "48",
-   "district_id": null,
+   "district_id": "048",
    "official_page": "https://capitol.hawaii.gov/memberpage.aspx?member=Kitagawa&year=2019"
   },
   {
    "name": "Scot Matayoshi",
    "chamber": "house",
    "district": "49",
-   "district_id": null,
+   "district_id": "049",
    "official_page": "https://capitol.hawaii.gov/memberpage.aspx?member=Matayoshi&year=2019"
   },
   {
    "name": "Mike Lee",
    "chamber": "house",
    "district": "50",
-   "district_id": null,
+   "district_id": "050",
    "official_page": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=305"
   },
   {
    "name": "Lisa Marten",
    "chamber": "house",
    "district": "51",
-   "district_id": null,
+   "district_id": "051",
    "official_page": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=87"
   },
   {
    "name": "Lorraine Inouye",
    "chamber": "senate",
    "district": "1",
-   "district_id": null,
+   "district_id": "001",
    "official_page": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=181&year=2023"
   },
   {
    "name": "Joy San Buenaventura",
    "chamber": "senate",
    "district": "2",
-   "district_id": null,
+   "district_id": "002",
    "official_page": "https://capitol.hawaii.gov/memberpage.aspx?member=Sanbuenaventura&year=2019"
   },
   {
    "name": "Dru Kanuha",
    "chamber": "senate",
    "district": "3",
-   "district_id": null,
+   "district_id": "003",
    "official_page": "https://capitol.hawaii.gov/memberpage.aspx?member=kanuha&year=2019"
   },
   {
    "name": "Tim Richards",
    "chamber": "senate",
    "district": "4",
-   "district_id": null,
+   "district_id": "004",
    "official_page": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=244"
   },
   {
    "name": "Troy Hashimoto",
    "chamber": "senate",
    "district": "5",
-   "district_id": null,
+   "district_id": "005",
    "official_page": "https://capitol.hawaii.gov/memberpage.aspx?member=hashimoto&year=2019"
   },
   {
    "name": "Angus McKelvey",
    "chamber": "senate",
    "district": "6",
-   "district_id": null,
+   "district_id": "006",
    "official_page": "https://capitol.hawaii.gov/memberpage.aspx?member=mckelvey&year=2019"
   },
   {
    "name": "Lynn DeCoite",
    "chamber": "senate",
    "district": "7",
-   "district_id": null,
+   "district_id": "007",
    "official_page": "https://capitol.hawaii.gov/memberpage.aspx?member=decoite&year=2019"
   },
   {
    "name": "Ron Kouchi",
    "chamber": "senate",
    "district": "8",
-   "district_id": null,
+   "district_id": "008",
    "official_page": "https://capitol.hawaii.gov/memberpage.aspx?member=kouchi&year=2019"
   },
   {
    "name": "Stanley Chang",
    "chamber": "senate",
    "district": "9",
-   "district_id": null,
+   "district_id": "009",
    "official_page": "https://capitol.hawaii.gov/memberpage.aspx?member=chang&year=2019"
   },
   {
    "name": "Les Ihara",
    "chamber": "senate",
    "district": "10",
-   "district_id": null,
+   "district_id": "010",
    "official_page": "https://capitol.hawaii.gov/memberpage.aspx?member=ihara&year=2019"
   },
   {
    "name": "Carol Fukunaga",
    "chamber": "senate",
    "district": "11",
-   "district_id": null,
+   "district_id": "011",
    "official_page": "https://capitol.hawaii.gov//memberpage.aspx?member=fukunaga"
   },
   {
    "name": "Sharon Moriwaki",
    "chamber": "senate",
    "district": "12",
-   "district_id": null,
+   "district_id": "012",
    "official_page": "https://capitol.hawaii.gov/memberpage.aspx?member=moriwaki&year=2019"
   },
   {
    "name": "Karl Rhoads",
    "chamber": "senate",
    "district": "13",
-   "district_id": null,
+   "district_id": "013",
    "official_page": "https://capitol.hawaii.gov/memberpage.aspx?member=krhoads&year=2019"
   },
   {
    "name": "Donna Kim",
    "chamber": "senate",
    "district": "14",
-   "district_id": null,
+   "district_id": "014",
    "official_page": "https://capitol.hawaii.gov/memberpage.aspx?member=kim&year=2019"
   },
   {
    "name": "Glenn Wakai",
    "chamber": "senate",
    "district": "15",
-   "district_id": null,
+   "district_id": "015",
    "official_page": "https://capitol.hawaii.gov/memberpage.aspx?member=wakai&year=2019"
   },
   {
    "name": "Brandon Elefante",
    "chamber": "senate",
    "district": "16",
-   "district_id": null,
+   "district_id": "016",
    "official_page": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=229"
   },
   {
    "name": "Donovan Dela Cruz",
    "chamber": "senate",
    "district": "17",
-   "district_id": null,
+   "district_id": "017",
    "official_page": "https://capitol.hawaii.gov/memberpage.aspx?member=delacruz&year=2019"
   },
   {
    "name": "Danielle Bass",
    "chamber": "senate",
    "district": "18",
-   "district_id": null,
+   "district_id": "018",
    "official_page": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=313"
   },
   {
    "name": "Rachele Lamosao",
    "chamber": "senate",
    "district": "19",
-   "district_id": null,
+   "district_id": "019",
    "official_page": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=270"
   },
   {
    "name": "Kurt Fevella",
    "chamber": "senate",
    "district": "20",
-   "district_id": null,
+   "district_id": "020",
    "official_page": "https://capitol.hawaii.gov/memberpage.aspx?member=fevella&year=2019"
   },
   {
    "name": "Mike Gabbard",
    "chamber": "senate",
    "district": "21",
-   "district_id": null,
+   "district_id": "021",
    "official_page": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=169"
   },
   {
    "name": "Samantha DeCorte",
    "chamber": "senate",
    "district": "22",
-   "district_id": null,
+   "district_id": "022",
    "official_page": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=308"
   },
   {
    "name": "Brenton Awa",
    "chamber": "senate",
    "district": "23",
-   "district_id": null,
+   "district_id": "023",
    "official_page": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=225"
   },
   {
    "name": "Jarrett Keohokalole",
    "chamber": "senate",
    "district": "24",
-   "district_id": null,
+   "district_id": "024",
    "official_page": "https://capitol.hawaii.gov/memberpage.aspx?member=jkeohokalole&year=2019"
   },
   {
    "name": "Chris Lee",
    "chamber": "senate",
    "district": "25",
-   "district_id": null,
+   "district_id": "025",
    "official_page": "https://capitol.hawaii.gov/memberpage.aspx?member=clee&year=2019"
   }
  ]

@@ -1,0 +1,46 @@
+{
+ "what": "RATES_MD reads (pipeline/terms_hunt.py); bodies in outputs/fiscal_terms/raw/<sha256>.bin",
+ "reads": {
+  "fiscal_md_tax_rates": [
+   {
+    "url": "https://www.marylandtaxes.gov/",
+    "accessed_utc": "2026-12-10T23:43:18Z",
+    "verdict": "refused by guard",
+    "reason": "https://www.marylandtaxes.gov/robots.txt: robots redirect refused (leaves the organisation's domain: https://www.marylandcomptroller.gov/robots.txt)"
+   },
+   {
+    "url": "https://www.marylandcomptroller.gov/",
+    "accessed_utc": "2026-12-10T23:43:22Z",
+    "verdict": "read",
+    "bytes": 190112,
+    "sha256": "86a66a4f4af8ced722441834b0438bebf48555e5ae66573dc0971ae45223bfa5"
+   },
+   {
+    "url": "https://www.marylandcomptroller.gov/privacy-statement.html",
+    "accessed_utc": "2026-12-10T23:43:30Z",
+    "verdict": "read",
+    "bytes": 74268,
+    "sha256": "a886371334f7c65456acbc5bc01b3c4424f88f589a882ca1b3d8a8c805abdf9d"
+   },
+   {
+    "url": "https://mgaleg.maryland.gov/mgawebsite",
+    "accessed_utc": "2026-12-10T23:43:46Z",
+    "verdict": "read",
+    "bytes": 94485,
+    "sha256": "ed325b082a09f4db8de3c02ac6699b27875a588946b50e20dc6c026d870dae23"
+   },
+   {
+    "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtg&section=10-105&enactments=false",
+    "accessed_utc": "2026-12-10T23:43:58Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://mgaleg.maryland.gov/mgawebsite/Information/Text/privacy_notice",
+    "accessed_utc": "2026-12-10T23:43:59Z",
+    "verdict": "read",
+    "bytes": 60034,
+    "sha256": "6372b846b392063ab00436629852f7d6cd6d4858b3b96567665f3d2619c0c55a"
+   }
+  ]
+ }
+}

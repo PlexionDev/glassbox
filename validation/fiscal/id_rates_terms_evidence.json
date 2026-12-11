@@ -1,0 +1,83 @@
+{
+ "what": "RATES_ID reads (pipeline/terms_hunt.py); bodies in outputs/fiscal_terms/raw/<sha256>.bin",
+ "reads": {
+  "fiscal_id_tax_rates": [
+   {
+    "url": "https://tax.idaho.gov/",
+    "accessed_utc": "2026-12-10T23:43:56Z",
+    "verdict": "read",
+    "bytes": 254571,
+    "sha256": "69c3e191aa4fac8c94bf5b1f23a8aa3a278943f49111dbda61ae94dd2b4ff77d"
+   },
+   {
+    "url": "https://www.idaho.gov/about-us/legal-notices/",
+    "accessed_utc": "2026-12-10T23:44:06Z",
+    "verdict": "refused by guard",
+    "reason": "https://idaho.gov/about-us/legal-notices/: host idaho.gov has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)"
+   },
+   {
+    "url": "https://tax.idaho.gov/about-us/privacy-policy/",
+    "accessed_utc": "2026-12-10T23:44:08Z",
+    "verdict": "read",
+    "bytes": 232952,
+    "sha256": "eacf6504d4cab180599dfaacdf00d89a870de09170b006f0d3f36c852407a9df"
+   },
+   {
+    "url": "https://idaho.gov/about-us/privacy-policy/",
+    "accessed_utc": "2026-12-10T23:44:15Z",
+    "verdict": "read",
+    "bytes": 312143,
+    "sha256": "4ffde2f18c8e4e74b25e3909c7f6f53565538e991fdb420f7f458a8f04f94608"
+   },
+   {
+    "url": "https://idaho.gov/about-us/legal-notices/",
+    "accessed_utc": "2026-12-10T23:44:26Z",
+    "verdict": "read",
+    "bytes": 190220,
+    "sha256": "131e7acafcd7bfd483422816a2b17d1b88bae410c117a2d3f2a539cf1847cfef"
+   },
+   {
+    "url": "https://tax.idaho.gov/taxes/income-tax/individual-income/online-guide/",
+    "accessed_utc": "2026-12-10T23:44:47Z",
+    "verdict": "read",
+    "bytes": 261554,
+    "sha256": "fa2da31d00822229a64cfd1e301f1bc1f9eb51299cb8916a9612affe0d0754d8"
+   },
+   {
+    "url": "https://tax.idaho.gov/taxes/sales-use/",
+    "accessed_utc": "2026-12-10T23:44:51Z",
+    "verdict": "read",
+    "bytes": 260039,
+    "sha256": "43aabd1c3df5f442385d3b3def09c4e4ad3d0a5f051609eab79e84d996da3a41"
+   },
+   {
+    "url": "https://tax.idaho.gov/taxes/income-tax/individual-income/individual-income-tax-rate-schedule/",
+    "accessed_utc": "2026-12-10T23:45:04Z",
+    "verdict": "read",
+    "bytes": 291585,
+    "sha256": "db4b024a54ca8ddc795a13a4bff7e3ac29ea96bf93667c023b6d455b4a909c45"
+   },
+   {
+    "url": "https://tax.idaho.gov/taxes/sales-use/online-guide/",
+    "accessed_utc": "2026-12-10T23:45:09Z",
+    "verdict": "read",
+    "bytes": 289206,
+    "sha256": "0e1d2d02ea7a72199c0572c475708e013a9de4d3075a80a79b3c051c1cabe99f"
+   },
+   {
+    "url": "https://tax.idaho.gov/taxes/income-tax/individual-income/popular-credits-and-deductions/",
+    "accessed_utc": "2026-12-10T23:45:15Z",
+    "verdict": "read",
+    "bytes": 249089,
+    "sha256": "ffa5075c6ba0bfc70abf0e6ae78a8fe3606696a0d0502fffcb6809e41d9ec7de"
+   },
+   {
+    "url": "https://tax.idaho.gov/document-mngr/forms_EFO00089",
+    "accessed_utc": "2026-12-10T23:45:30Z",
+    "verdict": "read",
+    "bytes": 863846,
+    "sha256": "3b6c5eebad4bdc1c0eef4df2dcc476cd756e019817bc7d13dc01b096b8895a9e"
+   }
+  ]
+ }
+}

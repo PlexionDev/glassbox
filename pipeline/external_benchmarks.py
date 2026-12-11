@@ -130,8 +130,10 @@ LIMIT23_NET = (
     "this figure than below it."
 )
 LIMIT23_INCREMENT = (
-    f"Limit 23 applies: this increment is computed on baseline homes and inherits the baseline's lean ({_BIAS}), so in an "
-    "expansion it is likely understated by a similar share."
+    # Paul's ruling (2026-12-10) on the economist review: the parking and fee lean is stated as uncertain in both directions
+    "Parking and fee effects could run high or low. Higher parking costs would make the effects larger; fee savings that "
+    f"partly go into land prices would make them smaller. Net direction uncertain. Limit 23 applies: this increment is "
+    f"computed on baseline homes and carries the baseline's errors ({_BIAS})."
 )
 
 
