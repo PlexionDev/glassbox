@@ -28,7 +28,7 @@
 | 5d | BTS National Transit Map rail stops | TOD stop set | **CLEARS** on the 2026-10-15 record (CC BY 3.0 US) | Both hosts (services.arcgis.com and www.bts.gov) now answer robots with HTTP 403; nothing could be re-read |
 | 5e | California HCD Annual Progress Reports, ADU county sums | ADU uptake calibration | **CLEARS** | data.ca.gov lists Rights "No restrictions on public use" (licence field "not specified"). New: data.ca.gov robots disallow /api/ and /datastore/, so the aggregate query cannot be re-run by script |
 
-**Draft requests for Paul** (not sent; no contact details; saved outside the repository in `~/Projects/permit-private/drafts/terms-requests/`): `city-of-philadelphia.txt`, `city-of-keene.txt`, `town-of-peterborough.txt`, `oregon-dlcd.txt`.
+**Draft requests for Paul** (not sent; no contact details; saved outside the repository in `<projects folder>/permit-private/drafts/terms-requests/`): `city-of-philadelphia.txt`, `city-of-keene.txt`, `town-of-peterborough.txt`, `oregon-dlcd.txt`.
 
 ## Legal context used in every section
 

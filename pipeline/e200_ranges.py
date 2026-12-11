@@ -236,7 +236,7 @@ def calm_rows() -> list[dict]:
                     "q": [float(r["p10"]), float(r["p10"]), float(r["p50"]), float(r["p90"]), float(r["p90"])]})
     return out
 ACCESS_NOTE = ("2026-11-26 17:49:02 EST, before the coordinator's pause: one run of `uv run --frozen python -m pipeline.e200_ranges "
-               "calibrate` in ~/Projects/permit-f6r-dev (a scratch worktree of f6/ranges at 6e4b67a94) read the E-137 build's raw "
+               "calibrate` in <projects folder>/permit-f6r-dev (a scratch worktree of f6/ranges at 6e4b67a94) read the E-137 build's raw "
                "files (state files st1980a-st1989a and county files co1990a-co1999a) through a symlink, each SHA-256-checked "
                "against validation/accuracy/e188_inputs.json, via pipeline.e188_pools.state_series, for the calm check. The values "
                "were used only in memory to set regime labels; nothing was printed or committed, and that run's two output files "

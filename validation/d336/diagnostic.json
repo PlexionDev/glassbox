@@ -11,7 +11,7 @@
  "nothing_chosen": "No value, option or setting of D-336 was chosen from these readings.",
  "confirmation": {
   "y1_5": {
-   "rows_file": "~/Projects/permit-cv/outputs/e188/confirmation/rows_h1_5.jsonl.gz",
+   "rows_file": "<projects folder>/permit-cv/outputs/e188/confirmation/rows_h1_5.jsonl.gz",
    "rows_file_sha256": "ecaee485391ed8ee08fff0797430e21edd1198f270b5fc861725dd7882e54af0",
    "rows_label": "confirmation",
    "interval_origins": [
@@ -375,7 +375,7 @@
    }
   },
   "y2_6": {
-   "rows_file": "~/Projects/permit-cv/outputs/e188/confirmation/rows_h2_6.jsonl.gz",
+   "rows_file": "<projects folder>/permit-cv/outputs/e188/confirmation/rows_h2_6.jsonl.gz",
    "rows_file_sha256": "043914229446b45efa186fbb0641e4bc8abbd0a1384206768d196e545bf16ab5",
    "rows_label": "confirmation",
    "interval_origins": [
@@ -702,7 +702,7 @@
  },
  "development": {
   "y1_5": {
-   "rows_file": "~/Projects/permit-f4final/outputs/e188/development_amend2/adopted/rows_h1_5.jsonl.gz",
+   "rows_file": "<projects folder>/permit-f4final/outputs/e188/development_amend2/adopted/rows_h1_5.jsonl.gz",
    "rows_file_sha256": "88848868ea208b6726a7da3b39e3c9c8ba101820bae6f13108b11c17f4535b40",
    "rows_label": "development (seen)",
    "interval_origins": [
@@ -1261,7 +1261,7 @@
    }
   },
   "y2_6": {
-   "rows_file": "~/Projects/permit-f4final/outputs/e188/development_amend2/adopted/rows_h2_6.jsonl.gz",
+   "rows_file": "<projects folder>/permit-f4final/outputs/e188/development_amend2/adopted/rows_h2_6.jsonl.gz",
    "rows_file_sha256": "ca13ffc642593fb546dfc43b996c58198190ae32bf62d24525ad802171227c7b",
    "rows_label": "development (seen)",
    "interval_origins": [

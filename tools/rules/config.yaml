@@ -78,7 +78,7 @@ restricted_catalog_dir: "data-catalog/"
 restricted_allowed_status: "restricted_not_used"
 restricted_scan_extensions: [".sh", ".py", ".ts", ".tsx", ".js", ".mjs", ".cjs", ".json", ".yaml", ".yml", ".toml", ".lock"]
 
-# R13 — strategy content that must stay in ~/Projects/permit-private/.
+# R13 — strategy content that must stay in <projects folder>/permit-private/.
 strategy_patterns:
   - '\bcompetitors?\b'
   - '\bcompetitive (landscape|picture|positioning)\b'

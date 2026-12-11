@@ -1,7 +1,7 @@
 {
  "what": "Why tools/brief_check.py counted 1,142,637 anchored numbers on f5/fiscal2 against 1,230,397 at D-415 (8c90bab20): per-check counts, base and head, in the same local data setup",
  "decision": "D-417",
- "cause": "Not a loss of anchors. place_problems and workspace_problems check values against Census raw files only where those git-ignored files are present with their recorded SHA-256 (data/raw/census_acs5_*, census_popest_subcounty, census BPS county files, data/processed/districts). The first fiscal-lane run had linked only the fiscal raw folders, so those two checks read 0 and 103,839 numbers instead of 130,712 and 111,075 (137,948 numbers). With every raw folder linked read-only from ~/Projects/permit-f5build, the head counts 1,280,585 numbers: base plus 50,188, all of them the new New Hampshire benchmarks and the new Oklahoma budgets; no file a reader sees lost an anchored number.",
+ "cause": "Not a loss of anchors. place_problems and workspace_problems check values against Census raw files only where those git-ignored files are present with their recorded SHA-256 (data/raw/census_acs5_*, census_popest_subcounty, census BPS county files, data/processed/districts). The first fiscal-lane run had linked only the fiscal raw folders, so those two checks read 0 and 103,839 numbers instead of 130,712 and 111,075 (137,948 numbers). With every raw folder linked read-only from <projects folder>/permit-f5build, the head counts 1,280,585 numbers: base plus 50,188, all of them the new New Hampshire benchmarks and the new Oklahoma budgets; no file a reader sees lost an anchored number.",
  "base_8c90bab20_full_data": {
   "total": 1230397,
   "place_problems": 130712,

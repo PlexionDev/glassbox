@@ -19,7 +19,7 @@ Why:    Back-tests can then use inputs exactly as they were published and fetche
 Inputs: the fetched files; pipeline/sources.yaml (release labels), pipeline/source_access.py and the law and sentiment
         registries (terms basis).
 Output: data/archive/ (bytes, git-ignored); validation/release_archive_manifest.json (one release per line).
-Usage:  python -m pipeline.release_archive seed --from ~/Projects/permit-cv ...   (no network)
+Usage:  python -m pipeline.release_archive seed --from <projects folder>/permit-cv ...   (no network)
         python -m pipeline.release_archive verify | as-of <source_id> <YYYY-MM-DD> [--file NAME]
 Notes:  Off under pytest unless GLASSBOX_ARCHIVE_DIR is set (tests use their own folder); GLASSBOX_ARCHIVE=0 turns it
         off. Checksums are computed by streaming bytes; no file is parsed, so sealed and masked files are only hashed.

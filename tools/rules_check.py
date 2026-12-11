@@ -652,7 +652,7 @@ def r13_strategy(files: list[str]) -> Result:
         for rx in pats:
             m = rx.search(text)
             if m:
-                r.fail(f"{f}: '{m.group(0)}' — move strategy notes to ~/Projects/permit-private/")
+                r.fail(f"{f}: '{m.group(0)}' — move strategy notes to <projects folder>/permit-private/")
     return r
 
 
