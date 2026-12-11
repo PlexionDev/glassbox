@@ -340,7 +340,10 @@ test("the HB 2185 memo points to the Census-basis sensitivity, which the distric
 // proof: a memo that grows past it must be reprinted and its pages counted before the budget is raised.
 // D-428: the memo's bill status line and labelled answer range added text; the five longest memos (SB 1346 in four
 // districts and Philadelphia County, up to 5,768 characters) were printed on 2026-11-17 and each is two pages.
-const MEMO_CHAR_BUDGET = 5775;
+// D-480: the three known-facts lines with the measured back-test hit rates added text; all 88 memos were regenerated and
+// the twelve longest (SB 1346 statewide at 5,948 characters, its districts and counties, HB 2185 and HB 2186 statewide)
+// were printed with the local Chromium on 2026-12-10 (pipeline/briefs print_pdf): each is two pages.
+const MEMO_CHAR_BUDGET = 5950;
 test("every memo kind stays within the two-page text budget (tripwire for R16, D-371)", () => {
   const geos: Geo[] = [...GEOS, { kind: "county", id: "42101" }, { kind: "county", id: "42001" }, { kind: "house", id: "180" }, { kind: "senate", id: "003" }];
   const pols: PolicyId[] = ["hb2186", "sb1346", "hb2185", "hb2155", "adu", "middle", "parking", "tod", "fees", "fees_documented", "current"];

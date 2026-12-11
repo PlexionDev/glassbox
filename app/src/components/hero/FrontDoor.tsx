@@ -47,7 +47,11 @@ import { Budgets, Lenses } from "./HeroMore.tsx";
 import { FindDialog, HowDialog, type FindPlaces } from "./HeroDialogs.tsx";
 import { parseMunis, type Muni } from "./findPlaces.ts";
 import { ZeroReason } from "./ZeroReason.tsx";
-import { diedLine, leadFirst, scenarioLabel } from "./rulings.ts";
+import { diedLine, leadFirst } from "./rulings.ts";
+import { leadChoice } from "../../../lib/resultLabels.ts";
+import { backtests } from "../../../lib/displayFigures.ts";
+import { useDisplayFigures, useLockedAdu } from "../workspace/RangeContext.tsx";
+import { ResultLabel } from "../ResultLabel.tsx";
 import { UploadAvailability, paUploadHref } from "../BillUpload.tsx";
 import { FREEZE } from "../../../lib/freeze.ts";
 import { DistrictMembers, StateMembers, useMembersRecord } from "../DistrictMembers.tsx";
@@ -238,13 +242,12 @@ export function FrontDoor() {
   const choices: Choice[] = answers?.choices ?? [];
   const choice = choices.find((c) => c.id === choiceId) ?? null;
   const menu = leadFirst(choices);
-  const ruling = choice ? scenarioLabel(choice) : null;
   const died = choice && choice.kind === "bill" ? diedLine(watch, sel, choice.id) : null;
   useEffect(() => {
     if (!autoBill.current || sel !== HOME_STATE || !answers || choiceId) return;
     autoBill.current = false;
     // Paul's rulings (2026-12-10): the ADU bills lead
-    const first = leadFirst(answers.choices).lead[0] ?? answers.choices.find((c) => c.kind === "bill") ?? answers.choices[0];
+    const first = leadChoice(answers.choices) ?? answers.choices[0];
     if (first) setChoiceId(first.id);
   }, [sel, answers, choiceId]);
   const econ: Economy = choice && !choice.conditions[economy] ? "typical" : economy;
@@ -340,7 +343,10 @@ export function FrontDoor() {
     : level !== levelAsked ? `Showing ${LEVELS.find((l) => l.id === level)!.label.toLowerCase()}: ${choiceName(choice)} has no ${LEVELS.find((l) => l.id === levelAsked)!.one} figures in the committed outputs.`
     : level === "house" ? "Showing House districts, the areas legislators represent; Senate districts and counties are one tap away."
     : level === "senate" ? "Showing Senate districts." : "Showing counties.";
-  const answer = choice && answers ? heroAnswer(answers, choice, econ) : null;
+  // the labels lane: the result label ("likely high" from the held-back ADU test; a scenario's plain label) and what is known
+  const figs = useDisplayFigures();
+  const lockedAdu = useLockedAdu();
+  const answer = choice && answers ? heroAnswer(answers, choice, econ, backtests(figs), lockedAdu) : null;
   const levelLabel = LEVELS.find((l) => l.id === level)!;
   const anyAbove = drawable && [...areas!.figures.values()].some((f) => f.q && f.q.p50 > 0);
   const areaNote = !choice ? null
@@ -835,7 +841,7 @@ export function FrontDoor() {
           {card}
           <div className="hero-status" data-shown={!!status} aria-live="polite">{status ?? ""}</div>
           {choice?.not_available && <p className="hero-flat-note" role="status" data-not-available="figure">{choiceName(choice)}: {choice.not_available}</p>}
-          <HeroPanel answer={answer} shown={panelShown} onHow={() => setHow(true)} onFind={drawable ? () => setFind(true) : null} findLabel={`Find a ${levelLabel.one}`} ctx={ctx} coverage={coverageLine(scorecard)} label={ruling} scenario={!!choice && !menu.lead.includes(choice)} billStatus={died} />
+          <HeroPanel answer={answer} shown={panelShown} onHow={() => setHow(true)} onFind={drawable ? () => setFind(true) : null} findLabel={`Find a ${levelLabel.one}`} ctx={ctx} coverage={coverageLine(scorecard)} billStatus={died} />
           {sel !== "US" && <div className="hero-dock">
             {picked && choice && pickedName && (
               <section className="hero-area hero-card" aria-labelledby="hero-area-title" aria-live="polite">
@@ -843,7 +849,7 @@ export function FrontDoor() {
                 <h2 id="hero-area-title">{pickedName}</h2>
                 {!pickedFig && <p>No {levelLabel.one} figure for {choiceName(choice)} in the committed outputs.</p>}
                 {pickedFig && !pickedFig.q && <p className="hero-area-figure">Not reached by {choiceName(choice)}: <strong>0 homes</strong>.</p>}
-                {pickedFig?.q && ruling && <p className="hero-ruling-label" data-ruling-label>{ruling}</p>}
+                {pickedFig?.q && answer?.label && <ResultLabel label={answer.label} className="hero-ruling-label" />}
                 {pickedFig?.q && <p className="hero-area-figure">About <strong>{formatCount(pickedFig.q.p50)} added homes</strong> over five years, between {formatCount(pickedFig.q.p10)} and {formatCount(pickedFig.q.p90)} (80% range){econ !== "typical" ? `, under a ${econ} economy` : ""}.</p>}
                 {pickedFig?.q && <RangeGraphic a={{ q: pickedFig.q, mid: null }} />}
                 {pickedFig?.q && pickedFig.q.p50 === 0 && <ZeroReason state={sel} level={level} id={picked} bill={choice.id} billName={choiceName(choice)} />}

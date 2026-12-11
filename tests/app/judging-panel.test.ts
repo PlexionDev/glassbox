@@ -62,6 +62,6 @@ test("4. the district map is shaded with the warm heat ramp, not grey", () => {
 test("5. answer first: a first visit lands in Pennsylvania with its first bill chosen; any choice ends that", () => {
   const fd = read("app/src/components/hero/FrontDoor.tsx");
   assert.match(fd, /const autoBill = useRef\(!readParam\("state"\) && !readParam\("bill"\)\);/);
-  assert.match(fd, /answers\.choices\.find\(\(c\) => c\.kind === "bill"\) \?\? answers\.choices\[0\]/);
+  assert.match(fd, /leadChoice\(answers\.choices\) \?\? answers\.choices\[0\]/); // the ADU bill leads (labels lane)
   assert.match(fd, /const choose = \(abbr: string\) => \{ endHold\(\); autoBill\.current = false;/);
 });

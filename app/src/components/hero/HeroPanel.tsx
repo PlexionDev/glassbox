@@ -8,6 +8,8 @@ import { ONE_SIGNED, type HeroAnswer } from "../../../lib/hero.ts";
 import type { Choice, Economy } from "../../../lib/answers.ts";
 import { Budgets, Lenses } from "./HeroMore.tsx";
 import { HeroCombine } from "./HeroCombine.tsx";
+import { ResultLabel } from "../ResultLabel.tsx";
+import { KnownFacts } from "../KnownFacts.tsx";
 
 /** fiscalFolder: the bundle folder of the state's public budgets, from the site index (null: none). */
 export type PanelContext = { state: string; stateName: string; choice: Choice; economy: Economy; fiscalFolder?: string | null };
@@ -84,12 +86,12 @@ function FutureDots({ q }: { q: HeroAnswer["q"] }) {
 }
 
 /**
- * `label`: the plain label shown before the number (Paul's rulings of 2026-12-10: the ADU bills' "likely high" label,
- * and the scenario label on missing middle, fees, parking and transit). `scenario`: the reading is a labeled scenario, not a headline, so its sentence is set small. `billStatus`: the died line, from the data.
+ * The labels lane's result label (a.label, components/ResultLabel.tsx) sits before the sentence; a result whose
+ * a.headline is false is a scenario, its sentence set small. Its KnownFacts lines follow the range. `billStatus`: the died line, from the data.
  * `knownFacts`: the mount point for the labels lane's KnownFacts component, which replaces the confidence pill. When
  * it is given, it is drawn where the pill was (data-slot="known-facts"); until then the pill stays.
  */
-export function HeroPanel({ answer, shown, onHow, onFind, findLabel, ctx, coverage, knownFacts, label, scenario, billStatus }: { answer: HeroAnswer | null; shown: boolean; onHow: () => void; onFind: (() => void) | null; findLabel: string; ctx: PanelContext | null; coverage?: string | null; knownFacts?: ReactNode; label?: string | null; scenario?: boolean; billStatus?: string | null }) {
+export function HeroPanel({ answer, shown, onHow, onFind, findLabel, ctx, coverage, knownFacts, billStatus }: { answer: HeroAnswer | null; shown: boolean; onHow: () => void; onFind: (() => void) | null; findLabel: string; ctx: PanelContext | null; coverage?: string | null; knownFacts?: ReactNode; billStatus?: string | null }) {
   const a = answer;
   return (
     <section className="hero-panel hero-card" data-shown={shown && !!a} aria-live="polite" aria-labelledby="hero-answer">
@@ -102,8 +104,10 @@ export function HeroPanel({ answer, shown, onHow, onFind, findLabel, ctx, covera
               : a.confidence && <span className={`hero-badge hero-badge-${a.confidence.split(" ")[0]!.toLowerCase()}`}>{a.confidence}</span>}
           </div>
           {billStatus && <p className="hero-bill-status" data-bill-status="died">{billStatus}</p>}
-          {label && <p className="hero-ruling-label" data-ruling-label>{label}</p>}
-          <h2 id="hero-answer" className={`hero-sentence${scenario ? " hero-sentence-scenario" : ""}`}>
+          {/* Paul's rulings of 2026-12-10: the plain label comes before the number; a result with headline false (missing
+              middle, fees, parking, transit) is a scenario, so its sentence is never set as the big number */}
+          {a.label && <ResultLabel label={a.label} className="hero-ruling-label" />}
+          <h2 id="hero-answer" className={`hero-sentence${!a.headline ? " hero-sentence-scenario" : ""}`}>
             {a.lead}<span className="hero-median">{a.median}</span>{a.tail}{a.low} and {a.high}.
           </h2>
           <div className="hero-range">
@@ -127,6 +131,7 @@ export function HeroPanel({ answer, shown, onHow, onFind, findLabel, ctx, covera
             <p className="hero-meta">{a.economy}</p>
             {coverage && <p className="hero-meta hero-coverage">{coverage} <a href={`${import.meta.env.BASE_URL}scorecard/`}>Test record</a></p>}
           </div>
+          {a.known && <KnownFacts facts={a.known} className="hero-known" />}
           {a.caveats.map((c) => <p key={c} className="hero-caveat">{c}</p>)}
           {a.driver && <p className="hero-driver">{a.driver}</p>}
           <More m={a.more} ctx={ctx} />

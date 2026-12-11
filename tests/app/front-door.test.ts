@@ -65,7 +65,7 @@ test("rents and values: the literature caveat is the guided answer's own sentenc
 
 test("the state readings are hero.json's baselines, each copied from its run file (R14 checks the same extract)", () => {
   const rows = nationalRows(hero);
-  assert.equal(rows.length, 51);
+  assert.equal(rows.length, 50); // every state and DC except Montana, which is sealed
   for (const r of rows.filter((x) => existsSync(join(ROOT, x.path)))) {
     const run = json(r.path);
     const at = r.pointer.split("/").slice(1).reduce((o: Record<string, unknown>, k: string) => o[k] as Record<string, unknown>, run) as unknown as { p10: number; p50: number; p90: number };

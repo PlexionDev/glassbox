@@ -22,7 +22,18 @@ def _tree(tmp_path: Path) -> Path:
 def test_committed_display_figures_pass():
     p, n = bc.display_figures_problems(ROOT)
     assert p == []
-    assert n == 12  # D-429: plus the earlier model version's three medians beside the Census-basis figures
+    assert n == 19  # D-429: plus the earlier model version's three medians; D-480: the measured back-test hit rates and the fee response
+
+
+def test_a_changed_value_fails(tmp_path):
+    """D-480: the numeric value the app anchors must equal its source too, not only the printed text."""
+    root = _tree(tmp_path)
+    p = root / bc.DISPLAY_FIGURES
+    doc = json.loads(p.read_text())
+    doc["figures"]["fee_response_p50"]["value"] = 1.6
+    p.write_text(json.dumps(doc))
+    probs, _ = bc.display_figures_problems(root)
+    assert any("fee_response_p50" in x for x in probs)
 
 
 def test_the_figures_are_the_disclosed_ones():

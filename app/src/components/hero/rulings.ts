@@ -5,31 +5,16 @@
  *    carry a plain label before the number. 2. The ADU bills lead, with a "likely high" label. 4. Transit is never the
  *    largest effect. 5. A bill that died is said to have died, from the bill-status data, never from fixed text.
  *
- * The labels lane is writing the shared labels (KnownFacts and its ruling labels). Until they are exported, the
- * wording here is Paul's, quoted where he gave it; replace scenarioLabel with the labels lane's export when it lands.
- * The ADU label states no ratio: the 0.69 figure and its band come only from the committed, published test record,
- * which the labels lane wires.
+ * The labels themselves are the labels lane's (lib/resultLabels.ts, components/ResultLabel.tsx, carried on the hero
+ * answer as label and headline); this file only orders the menu and words the died line.
  */
 import type { Choice } from "../../../lib/answers.ts";
+import { headlineEligible } from "../../../lib/resultLabels.ts";
 
-/** The mechanisms that lead (headline results). */
-export const LEADS = new Set(["adu"]);
-
-/** The plain label shown before a choice's number, or null for none. */
-export function scenarioLabel(c: Pick<Choice, "mechanism">): string | null {
-  switch (c.mechanism) {
-    case "adu": return "Likely high: in the locked test, actual permits came in below the estimate.";
-    case "missing_middle": return "Tests show the model runs high for this kind of reform. Treat the figure as an upper end; the real effect is likely lower.";
-    case "fees": return "Scenario: this result fails its check against published studies.";
-    case "parking":
-    case "tod": return "Scenario: there is no past reform to test against; the one direct US study found no effect.";
-    default: return null;
-  }
-}
-
-/** The choices in menu order: ADU bills first (they lead), then the other bills and reforms, which are scenarios. */
+/** The choices in menu order: the ADU bills first (they lead), then every other bill and reform, which are scenarios
+ *  or, for headline-eligible ones, follow the ADU bills (the labels lane's headlineEligible decides). */
 export function leadFirst<C extends Pick<Choice, "mechanism" | "kind">>(cs: C[]): { lead: C[]; scenarios: C[] } {
-  const lead = cs.filter((c) => c.kind === "bill" && LEADS.has(String(c.mechanism)));
+  const lead = cs.filter((c) => c.kind === "bill" && c.mechanism === "adu" && headlineEligible(c as Parameters<typeof headlineEligible>[0]));
   return { lead, scenarios: cs.filter((c) => !lead.includes(c)) };
 }
 

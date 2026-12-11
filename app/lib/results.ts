@@ -1,6 +1,6 @@
 /**
- * Results in words (docs/GLASSBOX-DASHBOARD-SPEC.md Section 8; Phase F): the answer sentence, confidence in plain
- * words, the three-part story and the Five Lenses, for the area and policy in scope.
+ * Results in words (docs/GLASSBOX-DASHBOARD-SPEC.md Section 8; Phase F): the answer sentence, what is known about
+ * it (range, data, track record; lib/knownFacts.ts, D-480), the three-part story and the Five Lenses, for the area and policy in scope.
  *
  * What: sentences assembled from stored figures only (each P10, P50, P90 as read; formatCount adds the thousands
  *       separator). Where the freeze-5 funnel and lens bundles are in the build (D-392), the workspace shows their
@@ -11,7 +11,7 @@
  * Inputs/outputs: plain values; no I/O.
  */
 import type { AnswersFile, Choice, Economy } from "./answers.ts";
-import { confidenceLabel } from "./answers.ts";
+import { AREA_NOTE, YOURS_NOTE, baselineFacts, factLines, knownFacts, type Backtests, type KnownFactsView } from "./knownFacts.ts";
 import { plainCodes } from "./plain.ts";
 import { formatCount } from "./stats.ts";
 
@@ -21,7 +21,8 @@ export type ResultKind = "official" | "exact" | "approximate" | "none";
 /** How a figure reads where a bill reaches no home: settled ("not reached") or a reading that is a question for counsel. */
 export type Reach = "not_reached" | "uncertain" | null;
 /** The range in the answer sentence: always named an 80% range, with the share of outcomes expected outside it. */
-export const OUTSIDE_RANGE = "about one outcome in five falls outside it";
+/** D-480 (judging panel): what the 80% range is, without promising how often real outcomes fall in it (the track-record line says that). */
+export const OUTSIDE_RANGE = "four in every five of the model's simulated futures fall inside it";
 const rangePhrase = (q: Q) => `with an 80% range of ${formatCount(q[0])} to ${formatCount(q[2])} (${OUTSIDE_RANGE})`;
 
 export function answerLine(o: { policy: string | null; based?: string | null; q: Q | null; current: Q | null; area: string; period: string; kind: ResultKind; economy: Economy; reason?: string | null; notAvailable?: string | null; reach?: Reach; uncertainWhere?: string | null }): string {
@@ -41,17 +42,24 @@ export function answerLine(o: { policy: string | null; based?: string | null; q:
   return `${who} would likely add ${about} ${formatCount(o.q[1])} homes in ${o.area} over five years (${o.period}), relative to current law${econ}, ${rangePhrase(o.q)}.`;
 }
 
-/** Confidence in plain words: graded for the statewide official result only (the display rules, D-174). */
-export function confidencePlain(a: AnswersFile, c: Choice | null, e: Economy, o: { state: boolean; kind: ResultKind }): string {
-  if (!c) return "";
-  if (o.kind !== "official") return "Confidence: not graded. Your settings are an untested combination.";
-  if (!o.state) return "Confidence is graded for the statewide result; this area's figure is a share of it.";
-  const k = confidenceLabel(a, c, e);
-  if (!k) return "Confidence: not rated for this economy (the confidence inputs are for the typical economy).";
-  const weakest = k.inputs.filter((x) => x.grade === k.level).map((x) => PLAIN_INPUT[x.input]);
-  return `Confidence: ${k.level}. It is the lowest of three checks (how wide the range is, how good the data are, and how past reforms came out); ${weakest.join(" and ")} ${weakest.length > 1 ? "set" : "sets"} it.`;
+/**
+ * What is known about the result in scope (D-480, replacing the single confidence label of D-174): the three lines for
+ * the statewide official result (a bill or reform, or with no policy the current-law baseline with its back-test
+ * coverage where the page has the figure); a note for an area below the state or for your own settings. `range` is the
+ * range the page shows beside it (the bundle's own range when absent); `facts` is null when there is nothing to say.
+ */
+export function knownPlain(a: AnswersFile, c: Choice | null, e: Economy, o: { state: boolean; county?: boolean; kind: ResultKind; range?: Q | null; backtests?: Backtests | null }): { facts: KnownFactsView | null; note: string | null } {
+  const bt = o.backtests ?? null;
+  if (c && o.kind !== "official") return { facts: null, note: YOURS_NOTE };
+  // a county's current-law range was back-tested as a county range; other areas below the state were not
+  if (!c && o.county && o.range) return { facts: baselineFacts({ p10: o.range[0], p90: o.range[2] }, bt, "county"), note: null };
+  if (!o.state) return { facts: null, note: c || o.range ? AREA_NOTE : null };
+  if (!c) return { facts: o.range ? baselineFacts({ p10: o.range[0], p90: o.range[2] }, bt) : null, note: null };
+  if (c.not_available) return { facts: null, note: null };
+  const k = knownFacts(a, c, e, { backtests: bt });
+  if (!k) return { facts: null, note: null };
+  return { facts: o.range ? factLines({ p10: o.range[0], p90: o.range[2] }, k.lines[1]!.text, k.lines[2]!.text) : k, note: null };
 }
-const PLAIN_INPUT = { range: "the range width", data: "the data", validation: "the checks against past reforms" } as const;
 
 /** Caveats beside the number, in plain words (the codes stay in the sources view). */
 export function caveats(c: Choice | null, e: Economy, extra: string[] = []): string[] {
@@ -74,7 +82,8 @@ export const STAND_IN_SHORT = "Stand-in: these figures come from another scenari
 export function caveatSet(c: Choice | null, e: Economy, extra: string[] = []): CaveatSet | null {
   const full = caveats(c, e, extra);
   if (!c || !full.length) return null;
-  const middle = c.mechanism === "missing_middle" || !!c.headline_caution || !!c.sensitivity_note;
+  // the missing-middle caution only: since D-480 fees, parking and transit carry a headline_caution too (their label)
+  const middle = c.mechanism === "missing_middle" || !!c.sensitivity_note;
   const short = middle ? MIDDLE_SHORT : c.conditions[e]?.stress_label ? STRESS_SHORT : c.stand_in ? STAND_IN_SHORT
     : full.length === 1 && full[0]!.length <= 120 && !/\d/.test(full[0]!) ? full[0]! : "Caveats apply to this figure.";
   return { short, full };
@@ -96,7 +105,7 @@ export function workspaceCaveats(c: Choice | null, e: Economy, o: { reachNote?: 
   const extra = [...(o.extra ?? []), ...(mm ? [APPROVAL_NOTE, TEARDOWN_NOTE] : []), ...(c.mechanism === "tod" ? [TOD_NOTE] : []), ...(o.reachNote ? [o.reachNote] : [])];
   const set = caveatSet(c, e, extra);
   if (!set) return null;
-  const middle = mm || !!c.headline_caution || !!c.sensitivity_note;
+  const middle = mm || !!c.sensitivity_note;
   const short = middle ? MIDDLE_SHORT : c.conditions[e]?.stress_label ? STRESS_SHORT : c.mechanism === "tod" ? TOD_SHORT : o.reachNote ? REACH_SHORT : set.short;
   return { short, full: set.full };
 }

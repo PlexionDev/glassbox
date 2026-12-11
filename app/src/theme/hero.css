@@ -299,3 +299,8 @@
 /* upload lane's mount point for states other than Pennsylvania: its one line, sized for the control card */
 .hero-upload-avail { max-width: 260px; align-self: center; }
 .hero-upload-avail .upl-avail { font-size: 12px; line-height: 1.35; color: var(--hero-ink-soft); margin: 0; }
+/* the labels lane's KnownFacts lines in the reading card: the card's small type, label and line run on together */
+.hero-panel .hero-known { margin: 10px 0 0; font-size: 12.5px; line-height: 1.45; color: var(--hero-ink-soft); }
+.hero-panel .hero-known .known-fact { display: block; }
+.hero-panel .hero-known .known-fact dt { display: inline; color: var(--hero-ink); }
+.hero-panel .hero-known .known-fact dd { display: inline; margin: 0 0 0 4px; }

@@ -10,6 +10,7 @@ import { formatCount } from "../../../lib/stats.ts";
 import { sourceShort } from "../../../lib/chartMarks.ts";
 import { middleBand, parseDisplayFigures, type CensusMark, type DisplayFiguresFile, type LowerEstimate } from "../../../lib/displayFigures.ts";
 import { namedCodes } from "../../../lib/plain.ts";
+import { lockedAdu, type LockedAdu } from "../../../lib/resultLabels.ts";
 
 let cache: Promise<DisplayFiguresFile> | null = null;
 /** D-429: bundles/display_figures.json, read once per page (null while loading or if it fails: the drawing is left out). */
@@ -22,6 +23,19 @@ export function useDisplayFigures(): DisplayFiguresFile | null {
     return () => { live = false; };
   }, []);
   return f;
+}
+
+let accCache: Promise<unknown> | null = null;
+/** bundles/accuracy.json, read once per page, for the held-back ADU test behind the ADU "likely high" label (Paul, 2026-12-10). */
+export function useLockedAdu(): LockedAdu | null {
+  const [l, setL] = useState<LockedAdu | null>(null);
+  useEffect(() => {
+    let live = true;
+    accCache ??= fetchReader(`${import.meta.env.BASE_URL}bundles`).json("accuracy.json");
+    accCache.then((x) => { if (live) setL(lockedAdu(x as Parameters<typeof lockedAdu>[0])); }, () => { accCache = null; });
+    return () => { live = false; };
+  }, []);
+  return l;
 }
 
 /**

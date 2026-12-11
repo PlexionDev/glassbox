@@ -9,7 +9,9 @@
  *       level or an economy, the hero shows nothing there and says so (AreaSet.gap).
  * Inputs/outputs: plain JSON values; no I/O.
  */
-import { confidenceLabel, literatureText, quantFor, type AnswersFile, type Choice, type Economy, type Quant } from "./answers.ts";
+import { literatureText, quantFor, type AnswersFile, type Choice, type Economy, type Quant } from "./answers.ts";
+import { knownFacts, type Backtests, type KnownFactsView } from "./knownFacts.ts";
+import { headlineEligible, repeatsLabel, resultLabel, type LockedAdu, type ResultLabel } from "./resultLabels.ts";
 import type { Bundle, Chamber } from "./contract.ts";
 import { formatCount } from "./stats.ts";
 import { plainCodes } from "./plain.ts";
@@ -22,7 +24,6 @@ export const LEVELS: { id: Level; label: string; one: string }[] = [
   { id: "senate", label: "Senate districts", one: "Senate district" },
 ];
 /** The Pennsylvania bills whose county figures app/public/bundles/hero.json carries (app/scripts/build-hero-bundles.ts). */
-export const HERO_BILLS = ["hb2186", "sb1346", "hb2185"] as const;
 
 /** The area levels the map can draw for a state: Pennsylvania's counties come from hero/geo.json; districts wherever
  *  the state's district bundle has shapes (D-437). */
@@ -187,7 +188,15 @@ export function fullResult(base: string, state: string, c: Choice | null, e: Eco
 
 export interface HeroAnswer {
   context: string;
+  /** D-480: always null. The single "low / medium / high confidence" badge is withdrawn; `known` replaces it. Kept so
+   *  a panel built before D-480 shows no badge (it renders the badge only when this is set). */
   confidence: string | null;
+  /** D-480: what is known, in three short lines (range, data, track record), for components/KnownFacts.tsx. */
+  known: KnownFactsView | null;
+  /** Paul's rulings of 2026-12-10: the plain label shown before the number (components/ResultLabel.tsx), and whether
+   *  this result may take a headline slot at all (false for missing middle, fees, parking and transit: a scenario). */
+  label: ResultLabel | null;
+  headline: boolean;
   lead: string;
   median: string;
   tail: string;
@@ -229,16 +238,17 @@ function moreFor(a: AnswersFile, c: Choice, e: Economy): HeroAnswer["more"] {
   };
 }
 
-export function heroAnswer(a: AnswersFile, c: Choice, e: Economy): HeroAnswer | null {
+/** backtests: the measured back-test hit rates (displayFigures.ts backtests()), for the track-record line; optional. */
+/** adu: the held-back ADU test (resultLabels.ts lockedAdu over bundles/accuracy.json), for the ADU "likely high" label. */
+export function heroAnswer(a: AnswersFile, c: Choice, e: Economy, backtests: Backtests | null = null, adu: LockedAdu | null = null): HeroAnswer | null {
   const r = quantFor(c, e);
   if (!r) return null;
   const q = r.five_year;
-  const k = confidenceLabel(a, c, e);
   const years = a.forecast_years;
   const qs = q.quantiles;
   const caveats: string[] = [];
   if (a.ranges) caveats.push(a.ranges.sum_note ? `${a.ranges.label} ${a.ranges.sum_note}` : a.ranges.label); // D-336, D-341
-  if (c.headline_caution) caveats.push(plain(c.headline_caution));
+  if (c.headline_caution && !repeatsLabel(c.headline_caution, resultLabel(c, adu))) caveats.push(plain(c.headline_caution));
   if (c.sensitivity_note) caveats.push(plain(c.sensitivity_note)); // D-287: as committed, its record code removed on screen
   if (c.reach_note) caveats.push(plain(c.reach_note));
   const stress = c.conditions[e]?.stress_label;
@@ -248,7 +258,10 @@ export function heroAnswer(a: AnswersFile, c: Choice, e: Economy): HeroAnswer | 
   const driver = top ? `Biggest driver of the range: ${plain(top.label)}${c.sensitivity_basis ? " (from the detached ADU panel)" : ""}.` : null;
   return {
     context: `${a.state} · ${choiceName(c)}`,
-    confidence: k ? `${k.level[0]!.toUpperCase()}${k.level.slice(1)} confidence` : null,
+    confidence: null,
+    known: knownFacts(a, c, e, { backtests }),
+    label: resultLabel(c, adu),
+    headline: headlineEligible(c),
     lead: `${c.kind === "bill" ? billName(c) : `The ${/^[A-Z][a-z]/.test(c.label) ? c.label[0]!.toLowerCase() + c.label.slice(1) : c.label}`} would likely add about `,
     median: `${formatCount(q.p50)} homes`,
     tail: " over five years, between ",

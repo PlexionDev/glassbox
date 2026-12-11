@@ -9,7 +9,7 @@ import { useEffect, useState } from "react";
 import { fetchReader } from "../../lib/loader.ts";
 import { formatCount } from "../../lib/stats.ts";
 import { coverageText, fiscalFolderOf, hasStatePanel, menuName } from "../../lib/coverage.ts";
-import { NOT_AVAILABLE, citeText, filledClass, parseStatePanel, rangeText, rankedCounties, type StatePanelFile } from "../../lib/statePanel.ts";
+import { NOT_AVAILABLE, citeText, filledClass, panelPlain, parseStatePanel, rangeText, rankedCounties, type StatePanelFile } from "../../lib/statePanel.ts";
 import { BundleGate } from "./BundleGate.tsx";
 import { NotCovered } from "./NotCovered.tsx";
 import { DistrictMap } from "./DistrictMap.tsx";
@@ -17,7 +17,8 @@ import { readParam, writeParams } from "./url.ts";
 import { useStateIndex } from "./useAnswers.ts";
 import { FiscalPanel } from "./FiscalPanel.tsx";
 import { FISCAL_STATES, parseFiscal, scenarioFor, type FiscalBundle } from "../../lib/fiscal.ts";
-import { bustCoverage, parseDisplayFigures, stateCoverage, type DisplayFiguresFile } from "../../lib/displayFigures.ts";
+import { backtests, bustCoverage, parseDisplayFigures, stateCoverage, type DisplayFiguresFile } from "../../lib/displayFigures.ts";
+import { FACT_LABELS, trackFact } from "../../lib/knownFacts.ts";
 import { BustCoverage } from "./workspace/RangeContext.tsx";
 import { namedCodes, plainCodes } from "../../lib/plain.ts";
 import { BaselineLawsPanel } from "./BaselineLawsPanel.tsx";
@@ -94,12 +95,14 @@ export function StatePanels() {
       {!away && err && <p role="alert" className="panel panel-error">This state's panel could not be loaded: {err}</p>}
       {!away && !p && !err && <p aria-live="polite">Loading the state panel.</p>}
       {!away && p && <>
-        <p className={`mode-badge mode-${p.data_mode.mode}`} data-mode={p.data_mode.mode}><strong>{p.data_mode.label}</strong>: {p.data_mode.counted} {p.data_mode.confidence}</p>
+        <p className={`mode-badge mode-${p.data_mode.mode}`} data-mode={p.data_mode.mode}><strong>{p.data_mode.label}</strong>: {p.data_mode.counted} {panelPlain(p.data_mode.confidence)}</p>
         <p className="step-note">{p.data_mode.rule}</p>
 
         <section className="panel" aria-labelledby="bp-title" id="baseline-panel">
           <h2 id="bp-title">Baseline panel: {p.state} under current law</h2>
-          <p>If nothing changes, about <strong><Fig p={p} c={p.baseline.state.five_year} /></strong> are likely to be permitted in {p.state} over {years[0]} to {years[years.length - 1]} (typical economy). About one outcome in five falls outside the 80% range.</p>
+          <p>If nothing changes, about <strong><Fig p={p} c={p.baseline.state.five_year} /></strong> are likely to be permitted in {p.state} over {years[0]} to {years[years.length - 1]} (typical economy). Four in every five of the model's simulated futures fall inside the 80% range; how often such ranges held the real count is below.</p>
+          {/* D-480: what the back-tests measured for state ranges, beside the range */}
+          {backtests(figs) && <p className="step-note">{FACT_LABELS.track}: {trackFact({ kind: "baseline", level: "state" }, { backtests: backtests(figs) })}</p>}
           <BustCoverage line={bustCoverage(figs)} className="step-note" />
           <BustCoverage line={stateCoverage(figs)} className="step-note" />
           <FigureSources label="Show sources" meta={{
@@ -168,7 +171,7 @@ export function StatePanels() {
             <thead><tr><th scope="col">Input</th><th scope="col">Available</th><th scope="col">Used</th><th scope="col">Missing</th><th scope="col">How the gap was filled</th></tr></thead>
             <tbody>{p.data_panel.map((r) => <tr key={r.id} data-row={r.id}>
               <th scope="row">{r.input}</th><td data-label="Available">{r.available}</td><td data-label="Used">{r.used}</td><td data-label="Missing">{r.missing}</td>
-              <td data-label="How the gap was filled"><span className={`filled filled-${filledClass(r.filled)}`}>{r.filled}</span>. {plainCodes(r.how)}</td>
+              <td data-label="How the gap was filled"><span className={`filled filled-${filledClass(r.filled)}`}>{r.filled}</span>. {panelPlain(plainCodes(r.how))}</td>
             </tr>)}</tbody>
           </table></div>
           {p.zoning_note && <p className="step-note" data-zoning-note="1"><strong>Zoning share:</strong> {p.zoning_note}</p>}

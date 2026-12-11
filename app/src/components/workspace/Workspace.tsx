@@ -29,9 +29,12 @@ import {
   type Cite, type Geo, type GeoKind, type HistoryFile, type PolicyId, type Q, type View, type WorkspaceFile,
 } from "../../../lib/workspace.ts";
 import { evidenceLabels, f5SettingKey, leversQuery, loadLevers, overlayWorkspace, parseLevers, resolveLevers, resultLabel, type LeversFile, type Resolved, type Settings } from "../../../lib/levers.ts";
-import { MEDIANS_NOTE, answerLine, confidencePlain, workspaceCaveats } from "../../../lib/results.ts";
-import { bustCoverage, censusBasis, lowerEstimates, parseDisplayFigures, stateCoverage, type DisplayFiguresFile } from "../../../lib/displayFigures.ts";
-import { BustCoverage, LowerEstimates } from "./RangeContext.tsx";
+import { MEDIANS_NOTE, answerLine, knownPlain, workspaceCaveats } from "../../../lib/results.ts";
+import { KnownFacts } from "../KnownFacts.tsx";
+import { backtests, bustCoverage, censusBasis, lowerEstimates, parseDisplayFigures, stateCoverage, type DisplayFiguresFile } from "../../../lib/displayFigures.ts";
+import { BustCoverage, LowerEstimates, useLockedAdu } from "./RangeContext.tsx";
+import { ResultLabel } from "../ResultLabel.tsx";
+import { SCENARIO_NOTE, isDemoted, resultLabel as plainLabel } from "../../../lib/resultLabels.ts";
 import { CaveatLine } from "./CaveatLine.tsx";
 import { DOC_KINDS } from "../../../lib/outputs/generate.ts";
 import { namedCodes, plainCodes } from "../../../lib/plain.ts";
@@ -144,6 +147,7 @@ function WorkspaceView() {
   const [market, setMarket] = useState<MarketBundle | null>(null);
   const [marketErr, setMarketErr] = useState<string | null>(null);
   const [figs, setFigs] = useState<DisplayFiguresFile | null>(null);
+  const adu = useLockedAdu();
   const [allSources, setAllSources] = useState(false);
   // D-442: the bill watch (bills/watch.py) for the Policy picker; if it fails to load, the picker shows no watch line
   const [watch, setWatch] = useState<BillWatchFile | null>(null);
@@ -351,7 +355,9 @@ function WorkspaceView() {
   const bust = bustCoverage(figs);
   const stateCov = stateCoverage(figs); // D-441: the state ranges' measured back-test coverage
   const answerSrc = choice ? (st === "PA" ? citeSource(wsE, forecast?.addedFive ?? null) : src.results) : st === "PA" ? citeSource(wsE, forecast?.currentFive ?? null) : src.results;
-  const conf = confidencePlain(answers, choice, view.economy, { state: view.geo.kind === "state", kind: resolved.kind });
+  // D-480: what is known (range, data, track record) in place of the withdrawn confidence label
+  const demoted = !!choice && isDemoted(choice);
+  const knownLines = !na && !reach && (choice ? addedQ : currentQ) ? knownPlain(answers, choice, view.economy, { state: view.geo.kind === "state", county: view.geo.kind === "county", kind: resolved.kind, range: choice ? addedQ : currentQ, backtests: backtests(figs) }) : null;
 
   // ------------------------------------------------ results inputs
   const lots = (() => {
@@ -464,18 +470,28 @@ function WorkspaceView() {
       </section>
 
       <section className={`ws-card ws-answer ${yours ? "ws-answer-yours" : ""}`} id="ws-answer" aria-labelledby="ws-answer-title">
-        <h1 id="ws-answer-title" className="ws-h1 ws-answer-line" aria-live="polite" aria-atomic="true"><span className="ws-fig" title={namedCodes(answerSrc)} data-src={answerSrc}>{answer}</span></h1>
+        {/* Paul (2026-12-10): missing middle, fees, parking and transit leave the headline: the heading names the scenario,
+            the plain label comes before any number, and the figure follows as a scenario line */}
+        {demoted ? <>
+          <h1 id="ws-answer-title" className="ws-h1">Scenario: {choice!.label}</h1>
+          <ResultLabel label={plainLabel(choice!, adu)} />
+          <p className="answer-scenario" data-scenario="true">{SCENARIO_NOTE}</p>
+          <p className="ws-answer-scenario" aria-live="polite" aria-atomic="true"><span className="ws-fig" title={namedCodes(answerSrc)} data-src={answerSrc}>{answer}</span></p>
+        </> : <>
+          {choice && <ResultLabel label={plainLabel(choice, adu)} />}
+          <h1 id="ws-answer-title" className="ws-h1 ws-answer-line" aria-live="polite" aria-atomic="true"><span className="ws-fig" title={namedCodes(answerSrc)} data-src={answerSrc}>{answer}</span></h1>
+        </>}
         <CaveatLine set={caveatsHere} where="answer" />
         <LowerEstimates rows={lower} range={addedQ ? `${formatCount(addedQ[0])} to ${formatCount(addedQ[2])}` : null} q={addedQ} mark={censusBasis(figs, st, view.policy)} src={answerSrc} />
         {(addedQ || (!choice && currentQ)) && !reach && <BustCoverage line={bust} />}
         {(addedQ || (!choice && currentQ)) && !reach && <BustCoverage line={stateCov} />}
         <div className="ws-answer-meta">
           {badge}{backToOfficial}
-          {conf && <p className="ws-conf">{conf}</p>}
-          {conf && choice && view.geo.kind === "state" && !yours && zoningLine(choice) && <p className="ws-conf" data-zoning="borrowed">{zoningLine(choice)}</p>}
+          {knownLines && <KnownFacts facts={knownLines.facts} note={knownLines.note} className="ws-conf" />}
+          {knownLines?.facts && choice && view.geo.kind === "state" && !yours && zoningLine(choice) && <p className="ws-conf" data-zoning="borrowed">{zoningLine(choice)}</p>}
         </div>
         {districtNote && <p className="ws-note">{districtNote}</p>}
-        <PanelSources panel="answer" steps={choice && view.geo.kind === "state" && !yours ? choice.math.steps : undefined} assumptions={choice && view.geo.kind === "state" && !yours ? choice.assumptions : undefined} figure={typeof answer === "string" ? answer : undefined} title={`${name}: ${policyLabel ?? "current law"}`} topic={choice ? "reform" : "baseline"} what={choice ? `median and 80% range of added homes likely permitted over five years (${period}), relative to current law, ${ECONOMY_LABEL[view.economy].toLowerCase()} economy` : `median and 80% range of homes likely permitted over five years (${period}) under current law, ${ECONOMY_LABEL[view.economy].toLowerCase()} economy`} lines={[answerSrc ? `Figure: ${answerSrc}` : null, choice ? `Confidence: display rules in bundles/${st.toLowerCase()}/answers.json#/display_rules` : null]} codes={[...(choice?.sensitivity_note ? ["D-287"] : []), ...(isMiddle(view.policy) ? ["E-191", "D-347"] : []), ...(district && st === "PA" ? ["E-181"] : [])]} />
+        <PanelSources panel="answer" steps={choice && view.geo.kind === "state" && !yours ? choice.math.steps : undefined} assumptions={choice && view.geo.kind === "state" && !yours ? choice.assumptions : undefined} figure={typeof answer === "string" ? answer : undefined} title={`${name}: ${policyLabel ?? "current law"}`} topic={choice ? "reform" : "baseline"} what={choice ? `median and 80% range of added homes likely permitted over five years (${period}), relative to current law, ${ECONOMY_LABEL[view.economy].toLowerCase()} economy` : `median and 80% range of homes likely permitted over five years (${period}) under current law, ${ECONOMY_LABEL[view.economy].toLowerCase()} economy`} lines={[answerSrc ? `Figure: ${answerSrc}` : null, choice ? `What is known: wording rules in app/display_rules.json (known_facts); grades in bundles/${st.toLowerCase()}/answers.json#/choices` : null]} codes={[...(choice?.sensitivity_note ? ["D-287"] : []), ...(isMiddle(view.policy) ? ["E-191", "D-347"] : []), ...(district && st === "PA" ? ["E-181"] : [])]} />
       </section>
 
       <section className="ws-card ws-market" id="ws-market" aria-labelledby="ws-market-title">
