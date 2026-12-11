@@ -141,3 +141,28 @@ def test_transit_is_never_the_first_row():
     md = re.sub(r"<[^>]+>", "", PSC.read_text())
     first = next(tb for tb in re.findall(r"((?:^\|.*\n)+)", md, re.M))
     assert first.splitlines()[2].startswith("| ADU benchmark |"), first[:200]
+
+
+# Paul's ruling of 2026-12-10: the four Pennsylvania bills died at the end of the 2025 to 2026 session, and no document
+# calls them pending or in committee. Dated history is excluded: the decision, experiment and AI-use logs record what
+# was true on their dates. "pending rerun" (an estimate waiting for a rerun) is not a bill status.
+DEAD_BILLS = re.compile(r"\b(?:HB ?2186|SB ?1346|HB ?2185|HB ?2155)\b")
+STALE_STATUS = re.compile(r"\bin committee\b|\bpending\b(?! rerun)(?!['\"])", re.I)
+HISTORY = {"DECISIONS.md", "EXPERIMENTS.md", "AI-USE-LOG.md"}
+
+
+def test_no_document_calls_the_dead_bills_pending():
+    files = [ROOT / "CLAUDE.md", ROOT / "README.md"] + sorted(p for p in (ROOT / "docs").glob("*.md") if p.name not in HISTORY)
+    hits = []
+    for f in files:
+        for i, line in enumerate(f.read_text().splitlines(), 1):
+            for m in DEAD_BILLS.finditer(line):
+                near = line[max(0, m.start() - 150):m.end() + 150]
+                if STALE_STATUS.search(near):
+                    hits.append(f"{f.relative_to(ROOT)}:{i}: {near[:160]}")
+                    break
+    assert not hits, "\n".join(hits)
+    claude = (ROOT / "CLAUDE.md").read_text()
+    for bill in ("HB 2186", "SB 1346", "HB 2185", "HB 2155"):
+        row = next(ln for ln in claude.splitlines() if ln.startswith(f"| **{bill}**"))
+        assert "died at the end of the 2025 to 2026 session; analyzed as a proposal" in row, bill
