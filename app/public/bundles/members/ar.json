@@ -3,930 +3,930 @@
  "state": "AR",
  "as_of": "2026-11-26",
  "source": "Open States people repository (CC0 1.0), github.com/openstates/people",
- "fields": "name, chamber, district; our district id where a district bundle exists; the member's page on an official site",
+ "fields": "name, chamber, district; our district id (TIGER code; null for a seat with no single district); the member's page on an official site",
  "members": [
   {
    "name": "Jeremy Wooldridge",
    "chamber": "house",
    "district": "1",
-   "district_id": null,
+   "district_id": "001",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Wooldridge"
   },
   {
    "name": "Trey Steimel",
    "chamber": "house",
    "district": "2",
-   "district_id": null,
+   "district_id": "002",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Steimel"
   },
   {
    "name": "Stetson Painter",
    "chamber": "house",
    "district": "3",
-   "district_id": null,
+   "district_id": "003",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Painter"
   },
   {
    "name": "Jason Nazarenko",
    "chamber": "house",
    "district": "4",
-   "district_id": null,
+   "district_id": "004",
    "official_page": "https://arkansashouse.org/district/4"
   },
   {
    "name": "Ron McNair",
    "chamber": "house",
    "district": "5",
-   "district_id": null,
+   "district_id": "005",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=McNair"
   },
   {
    "name": "Harlan Breaux",
    "chamber": "house",
    "district": "6",
-   "district_id": null,
+   "district_id": "006",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Breaux"
   },
   {
    "name": "Brit McKenzie",
    "chamber": "house",
    "district": "7",
-   "district_id": null,
+   "district_id": "007",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=B.+McKenzie"
   },
   {
    "name": "Diana Gonzales Worthen",
    "chamber": "house",
    "district": "9",
-   "district_id": null,
+   "district_id": "009",
    "official_page": "https://arkansashouse.org/district/9"
   },
   {
    "name": "Mindy McAlindon",
    "chamber": "house",
    "district": "10",
-   "district_id": null,
+   "district_id": "010",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=McAlindon"
   },
   {
    "name": "Rebecca Burkes",
    "chamber": "house",
    "district": "11",
-   "district_id": null,
+   "district_id": "011",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Burkes"
   },
   {
    "name": "Hope Duke",
    "chamber": "house",
    "district": "12",
-   "district_id": null,
+   "district_id": "012",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Duke"
   },
   {
    "name": "Scott Richardson",
    "chamber": "house",
    "district": "13",
-   "district_id": null,
+   "district_id": "013",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=R.+Scott+Richardson"
   },
   {
    "name": "Nick Burkes",
    "chamber": "house",
    "district": "14",
-   "district_id": null,
+   "district_id": "014",
    "official_page": "https://arkansashouse.org/district/14"
   },
   {
    "name": "John Carr",
    "chamber": "house",
    "district": "15",
-   "district_id": null,
+   "district_id": "015",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Carr"
   },
   {
    "name": "Kendon Underwood",
    "chamber": "house",
    "district": "16",
-   "district_id": null,
+   "district_id": "016",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Underwood"
   },
   {
    "name": "Randy Torres",
    "chamber": "house",
    "district": "17",
-   "district_id": null,
+   "district_id": "017",
    "official_page": "https://arkansashouse.org/district/17"
   },
   {
    "name": "Robin Lundstrum",
    "chamber": "house",
    "district": "18",
-   "district_id": null,
+   "district_id": "018",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Lundstrum"
   },
   {
    "name": "Steve Unger",
    "chamber": "house",
    "district": "19",
-   "district_id": null,
+   "district_id": "019",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Unger"
   },
   {
    "name": "Denise Garner",
    "chamber": "house",
    "district": "20",
-   "district_id": null,
+   "district_id": "020",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=D.+Garner"
   },
   {
    "name": "Nicole Clowney",
    "chamber": "house",
    "district": "21",
-   "district_id": null,
+   "district_id": "021",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Clowney"
   },
   {
    "name": "David Whitaker",
    "chamber": "house",
    "district": "22",
-   "district_id": null,
+   "district_id": "022",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=D.+Whitaker"
   },
   {
    "name": "Kendra Moore",
    "chamber": "house",
    "district": "23",
-   "district_id": null,
+   "district_id": "023",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=K.+Moore"
   },
   {
    "name": "Brad Hall",
    "chamber": "house",
    "district": "24",
-   "district_id": null,
+   "district_id": "024",
    "official_page": "https://arkansashouse.org/district/24"
   },
   {
    "name": "Chad Puryear",
    "chamber": "house",
    "district": "25",
-   "district_id": null,
+   "district_id": "025",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Puryear"
   },
   {
    "name": "James Eaton",
    "chamber": "house",
    "district": "26",
-   "district_id": null,
+   "district_id": "026",
    "official_page": "https://arkansashouse.org/district/26"
   },
   {
    "name": "Steven Walker",
    "chamber": "house",
    "district": "27",
-   "district_id": null,
+   "district_id": "027",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Walker"
   },
   {
    "name": "Bart Schulz",
    "chamber": "house",
    "district": "28",
-   "district_id": null,
+   "district_id": "028",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Schulz"
   },
   {
    "name": "Rick McClure",
    "chamber": "house",
    "district": "29",
-   "district_id": null,
+   "district_id": "029",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=McClure"
   },
   {
    "name": "Fran Cavenaugh",
    "chamber": "house",
    "district": "30",
-   "district_id": null,
+   "district_id": "030",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Cavenaugh"
   },
   {
    "name": "Jimmy Gazaway",
    "chamber": "house",
    "district": "31",
-   "district_id": null,
+   "district_id": "031",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Gazaway"
   },
   {
    "name": "Jack Ladyman",
    "chamber": "house",
    "district": "32",
-   "district_id": null,
+   "district_id": "032",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Ladyman"
   },
   {
    "name": "Jon Milligan",
    "chamber": "house",
    "district": "33",
-   "district_id": null,
+   "district_id": "033",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Milligan"
   },
   {
    "name": "Joey Carr",
    "chamber": "house",
    "district": "34",
-   "district_id": null,
+   "district_id": "034",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Joey+Carr"
   },
   {
    "name": "Jessie McGruder",
    "chamber": "house",
    "district": "35",
-   "district_id": null,
+   "district_id": "035",
    "official_page": "https://arkansashouse.org/district/35"
   },
   {
    "name": "Johnny Rye",
    "chamber": "house",
    "district": "36",
-   "district_id": null,
+   "district_id": "036",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Rye"
   },
   {
    "name": "Steve Hollowell",
    "chamber": "house",
    "district": "37",
-   "district_id": null,
+   "district_id": "037",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Hollowell"
   },
   {
    "name": "Dwight Tosh",
    "chamber": "house",
    "district": "38",
-   "district_id": null,
+   "district_id": "038",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Tosh"
   },
   {
    "name": "Wayne Long",
    "chamber": "house",
    "district": "39",
-   "district_id": null,
+   "district_id": "039",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Long"
   },
   {
    "name": "Shad Pearce",
    "chamber": "house",
    "district": "40",
-   "district_id": null,
+   "district_id": "040",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Pearce"
   },
   {
    "name": "Alyssa Brown",
    "chamber": "house",
    "district": "41",
-   "district_id": null,
+   "district_id": "041",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=A.+Brown"
   },
   {
    "name": "Stephen Meeks",
    "chamber": "house",
    "district": "42",
-   "district_id": null,
+   "district_id": "042",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=S.+Meeks"
   },
   {
    "name": "Rick Beck",
    "chamber": "house",
    "district": "43",
-   "district_id": null,
+   "district_id": "043",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Beck"
   },
   {
    "name": "Bill Teeter",
    "chamber": "house",
    "district": "44",
-   "district_id": null,
+   "district_id": "044",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Teeter"
   },
   {
    "name": "Aaron Pilkington",
    "chamber": "house",
    "district": "45",
-   "district_id": null,
+   "district_id": "045",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Pilkington"
   },
   {
    "name": "Jon Eubanks",
    "chamber": "house",
    "district": "46",
-   "district_id": null,
+   "district_id": "046",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Eubanks"
   },
   {
    "name": "Lee Johnson",
    "chamber": "house",
    "district": "47",
-   "district_id": null,
+   "district_id": "047",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=L.+Johnson"
   },
   {
    "name": "Ryan Rose",
    "chamber": "house",
    "district": "48",
-   "district_id": null,
+   "district_id": "048",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Rose"
   },
   {
    "name": "Jay Richardson",
    "chamber": "house",
    "district": "49",
-   "district_id": null,
+   "district_id": "049",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=J.+Richardson"
   },
   {
    "name": "Zack Gramlich",
    "chamber": "house",
    "district": "50",
-   "district_id": null,
+   "district_id": "050",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Gramlich"
   },
   {
    "name": "Cindy Crawford",
    "chamber": "house",
    "district": "51",
-   "district_id": null,
+   "district_id": "051",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Crawford"
   },
   {
    "name": "Marcus Richmond",
    "chamber": "house",
    "district": "52",
-   "district_id": null,
+   "district_id": "052",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Richmond"
   },
   {
    "name": "Matt Duffield",
    "chamber": "house",
    "district": "53",
-   "district_id": null,
+   "district_id": "053",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Duffield"
   },
   {
    "name": "Mary Bentley",
    "chamber": "house",
    "district": "54",
-   "district_id": null,
+   "district_id": "054",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Bentley"
   },
   {
    "name": "Matt Brown",
    "chamber": "house",
    "district": "55",
-   "district_id": null,
+   "district_id": "055",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=M.+Brown"
   },
   {
    "name": "Steve Magie",
    "chamber": "house",
    "district": "56",
-   "district_id": null,
+   "district_id": "056",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Magie"
   },
   {
    "name": "Cameron Cooper",
    "chamber": "house",
    "district": "57",
-   "district_id": null,
+   "district_id": "057",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=C.+Cooper"
   },
   {
    "name": "Les Eaves",
    "chamber": "house",
    "district": "58",
-   "district_id": null,
+   "district_id": "058",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Eaves"
   },
   {
    "name": "Jim Wooten",
    "chamber": "house",
    "district": "59",
-   "district_id": null,
+   "district_id": "059",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Wooten"
   },
   {
    "name": "Roger Lynch",
    "chamber": "house",
    "district": "60",
-   "district_id": null,
+   "district_id": "060",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Lynch"
   },
   {
    "name": "Jeremiah Moore",
    "chamber": "house",
    "district": "61",
-   "district_id": null,
+   "district_id": "061",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=J.+Moore"
   },
   {
    "name": "Mark McElroy",
    "chamber": "house",
    "district": "62",
-   "district_id": null,
+   "district_id": "062",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=M.+McElroy"
   },
   {
    "name": "Lincoln Barnett",
    "chamber": "house",
    "district": "63",
-   "district_id": null,
+   "district_id": "063",
    "official_page": "https://arkansashouse.org/district/63"
   },
   {
    "name": "Ken Ferguson",
    "chamber": "house",
    "district": "64",
-   "district_id": null,
+   "district_id": "064",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=K.+Ferguson"
   },
   {
    "name": "Glenn Barnes",
    "chamber": "house",
    "district": "65",
-   "district_id": null,
+   "district_id": "065",
    "official_page": "https://arkansashouse.org/district/65"
   },
   {
    "name": "Mark Perry",
    "chamber": "house",
    "district": "66",
-   "district_id": null,
+   "district_id": "066",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Perry"
   },
   {
    "name": "Karilyn Brown",
    "chamber": "house",
    "district": "67",
-   "district_id": null,
+   "district_id": "067",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=K.+Brown"
   },
   {
    "name": "Brian Evans",
    "chamber": "house",
    "district": "68",
-   "district_id": null,
+   "district_id": "068",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Evans"
   },
   {
    "name": "David Ray",
    "chamber": "house",
    "district": "69",
-   "district_id": null,
+   "district_id": "069",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Ray"
   },
   {
    "name": "Alex Holladay",
    "chamber": "house",
    "district": "70",
-   "district_id": null,
+   "district_id": "070",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Holladay"
   },
   {
    "name": "Brandon Achor",
    "chamber": "house",
    "district": "71",
-   "district_id": null,
+   "district_id": "071",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Achor"
   },
   {
    "name": "Tracy Steele",
    "chamber": "house",
    "district": "72",
-   "district_id": null,
+   "district_id": "072",
    "official_page": "https://arkansashouse.org/district/72"
   },
   {
    "name": "Andrew Collins",
    "chamber": "house",
    "district": "73",
-   "district_id": null,
+   "district_id": "073",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=A.+Collins"
   },
   {
    "name": "Tippi McCullough",
    "chamber": "house",
    "district": "74",
-   "district_id": null,
+   "district_id": "074",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=McCullough"
   },
   {
    "name": "Ashley Hudson",
    "chamber": "house",
    "district": "75",
-   "district_id": null,
+   "district_id": "075",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Hudson"
   },
   {
    "name": "Joy Springer",
    "chamber": "house",
    "district": "76",
-   "district_id": null,
+   "district_id": "076",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Springer"
   },
   {
    "name": "Fred Allen",
    "chamber": "house",
    "district": "77",
-   "district_id": null,
+   "district_id": "077",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=F.+Allen"
   },
   {
    "name": "Keith Brooks",
    "chamber": "house",
    "district": "78",
-   "district_id": null,
+   "district_id": "078",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Brooks"
   },
   {
    "name": "Tara Shephard",
    "chamber": "house",
    "district": "79",
-   "district_id": null,
+   "district_id": "079",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=T.+Shephard"
   },
   {
    "name": "Denise Ennett",
    "chamber": "house",
    "district": "80",
-   "district_id": null,
+   "district_id": "080",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Ennett"
   },
   {
    "name": "R.J. Hawk",
    "chamber": "house",
    "district": "81",
-   "district_id": null,
+   "district_id": "081",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Hawk"
   },
   {
    "name": "Tony Furman",
    "chamber": "house",
    "district": "82",
-   "district_id": null,
+   "district_id": "082",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Furman"
   },
   {
    "name": "Paul Childress",
    "chamber": "house",
    "district": "83",
-   "district_id": null,
+   "district_id": "083",
    "official_page": "https://arkansashouse.org/district/83"
   },
   {
    "name": "Les Warren",
    "chamber": "house",
    "district": "84",
-   "district_id": null,
+   "district_id": "084",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Warren"
   },
   {
    "name": "Richard McGrew",
    "chamber": "house",
    "district": "85",
-   "district_id": null,
+   "district_id": "085",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=McGrew"
   },
   {
    "name": "John Maddox",
    "chamber": "house",
    "district": "86",
-   "district_id": null,
+   "district_id": "086",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Maddox"
   },
   {
    "name": "DeAnn Vaught",
    "chamber": "house",
    "district": "87",
-   "district_id": null,
+   "district_id": "087",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Vaught"
   },
   {
    "name": "Dolly Henley",
    "chamber": "house",
    "district": "88",
-   "district_id": null,
+   "district_id": "088",
    "official_page": "https://arkansashouse.org/district/88"
   },
   {
    "name": "Justin Gonzales",
    "chamber": "house",
    "district": "89",
-   "district_id": null,
+   "district_id": "089",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Gonzales"
   },
   {
    "name": "Richard Womack",
    "chamber": "house",
    "district": "90",
-   "district_id": null,
+   "district_id": "090",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Womack"
   },
   {
    "name": "Bruce Cozart",
    "chamber": "house",
    "district": "91",
-   "district_id": null,
+   "district_id": "091",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Cozart"
   },
   {
    "name": "Julie Mayberry",
    "chamber": "house",
    "district": "92",
-   "district_id": null,
+   "district_id": "092",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=J.+Mayberry"
   },
   {
    "name": "Mike Holcomb",
    "chamber": "house",
    "district": "93",
-   "district_id": null,
+   "district_id": "093",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Holcomb"
   },
   {
    "name": "Jeff Wardlaw",
    "chamber": "house",
    "district": "94",
-   "district_id": null,
+   "district_id": "094",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Wardlaw"
   },
   {
    "name": "Howard Beaty",
    "chamber": "house",
    "district": "95",
-   "district_id": null,
+   "district_id": "095",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Beaty+Jr."
   },
   {
    "name": "Sonia Barker",
    "chamber": "house",
    "district": "96",
-   "district_id": null,
+   "district_id": "096",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Barker"
   },
   {
    "name": "Matthew Shepherd",
    "chamber": "house",
    "district": "97",
-   "district_id": null,
+   "district_id": "097",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=M.+Shepherd"
   },
   {
    "name": "Wade Andrews",
    "chamber": "house",
    "district": "98",
-   "district_id": null,
+   "district_id": "098",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Andrews"
   },
   {
    "name": "Lane Jean",
    "chamber": "house",
    "district": "99",
-   "district_id": null,
+   "district_id": "099",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Jean"
   },
   {
    "name": "Carol Dalby",
    "chamber": "house",
    "district": "100",
-   "district_id": null,
+   "district_id": "100",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Dalby"
   },
   {
    "name": "Matt Stone",
    "chamber": "senate",
    "district": "2",
-   "district_id": null,
+   "district_id": "002",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Stone"
   },
   {
    "name": "Steve Crowell",
    "chamber": "senate",
    "district": "3",
-   "district_id": null,
+   "district_id": "003",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Crowell"
   },
   {
    "name": "Jimmy Hickey",
    "chamber": "senate",
    "district": "4",
-   "district_id": null,
+   "district_id": "004",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Hickey"
   },
   {
    "name": "Terry Rice",
    "chamber": "senate",
    "district": "5",
-   "district_id": null,
+   "district_id": "005",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Rice"
   },
   {
    "name": "Matt McKee",
    "chamber": "senate",
    "district": "6",
-   "district_id": null,
+   "district_id": "006",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=M.+McKee"
   },
   {
    "name": "Alan Clark",
    "chamber": "senate",
    "district": "7",
-   "district_id": null,
+   "district_id": "007",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=A.+Clark"
   },
   {
    "name": "Stephanie Flowers",
    "chamber": "senate",
    "district": "8",
-   "district_id": null,
+   "district_id": "008",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=S.+Flowers"
   },
   {
    "name": "Reginald Murdock",
    "chamber": "senate",
    "district": "9",
-   "district_id": null,
+   "district_id": "009",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=R.+Murdock"
   },
   {
    "name": "Ron Caldwell",
    "chamber": "senate",
    "district": "10",
-   "district_id": null,
+   "district_id": "010",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Caldwell"
   },
   {
    "name": "Ricky Hill",
    "chamber": "senate",
    "district": "11",
-   "district_id": null,
+   "district_id": "011",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Hill"
   },
   {
    "name": "Jamie Scott",
    "chamber": "senate",
    "district": "12",
-   "district_id": null,
+   "district_id": "012",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=J.+Scott&dd"
   },
   {
    "name": "Jane English",
    "chamber": "senate",
    "district": "13",
-   "district_id": null,
+   "district_id": "013",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=J.+English"
   },
   {
    "name": "Clarke Tucker",
    "chamber": "senate",
    "district": "14",
-   "district_id": null,
+   "district_id": "014",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=C.+Tucker"
   },
   {
    "name": "Fred Love",
    "chamber": "senate",
    "district": "15",
-   "district_id": null,
+   "district_id": "015",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=F.+Love"
   },
   {
    "name": "Kim Hammer",
    "chamber": "senate",
    "district": "16",
-   "district_id": null,
+   "district_id": "016",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=K.+Hammer"
   },
   {
    "name": "Mark Johnson",
    "chamber": "senate",
    "district": "17",
-   "district_id": null,
+   "district_id": "017",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=M.+Johnson"
   },
   {
    "name": "Dave Wallace",
    "chamber": "senate",
    "district": "19",
-   "district_id": null,
+   "district_id": "019",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=D.+Wallace"
   },
   {
    "name": "Dan Sullivan",
    "chamber": "senate",
    "district": "20",
-   "district_id": null,
+   "district_id": "020",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=D.+Sullivan"
   },
   {
    "name": "Blake Johnson",
    "chamber": "senate",
    "district": "21",
-   "district_id": null,
+   "district_id": "021",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=B.+Johnson"
   },
   {
    "name": "John Payton",
    "chamber": "senate",
    "district": "22",
-   "district_id": null,
+   "district_id": "022",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=J.+Payton"
   },
   {
    "name": "Scott Flippo",
    "chamber": "senate",
    "district": "23",
-   "district_id": null,
+   "district_id": "023",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Flippo"
   },
   {
    "name": "Missy Irvin",
    "chamber": "senate",
    "district": "24",
-   "district_id": null,
+   "district_id": "024",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Irvin"
   },
   {
    "name": "Breanne Davis",
    "chamber": "senate",
    "district": "25",
-   "district_id": null,
+   "district_id": "025",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=B.+Davis"
   },
   {
    "name": "Brad Simon",
    "chamber": "senate",
    "district": "26",
-   "district_id": null,
+   "district_id": "026",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Simon"
   },
   {
    "name": "Justin Boyd",
    "chamber": "senate",
    "district": "27",
-   "district_id": null,
+   "district_id": "027",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=J.+Boyd"
   },
   {
    "name": "Bryan King",
    "chamber": "senate",
    "district": "28",
-   "district_id": null,
+   "district_id": "028",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=B.+King"
   },
   {
    "name": "Jim Petty",
    "chamber": "senate",
    "district": "29",
-   "district_id": null,
+   "district_id": "029",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=J.+Petty"
   },
   {
    "name": "Greg Leding",
    "chamber": "senate",
    "district": "30",
-   "district_id": null,
+   "district_id": "030",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=G.+Leding"
   },
   {
    "name": "Clint Penzo",
    "chamber": "senate",
    "district": "31",
-   "district_id": null,
+   "district_id": "031",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=C.+Penzo"
   },
   {
    "name": "Josh Bryant",
    "chamber": "senate",
    "district": "32",
-   "district_id": null,
+   "district_id": "032",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=J.+Bryant"
   },
   {
    "name": "Bart Hester",
    "chamber": "senate",
    "district": "33",
-   "district_id": null,
+   "district_id": "033",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Hester"
   },
   {
    "name": "Jim Dotson",
    "chamber": "senate",
    "district": "34",
-   "district_id": null,
+   "district_id": "034",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Dotson"
   },
   {
    "name": "Tyler Dees",
    "chamber": "senate",
    "district": "35",
-   "district_id": null,
+   "district_id": "035",
    "official_page": "https://arkleg.state.ar.us/Legislators/Detail?member=Dees"
   }
  ]

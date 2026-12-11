@@ -3,790 +3,790 @@
  "state": "RI",
  "as_of": "2026-11-26",
  "source": "Open States people repository (CC0 1.0), github.com/openstates/people",
- "fields": "name, chamber, district; our district id where a district bundle exists; the member's page on an official site",
+ "fields": "name, chamber, district; our district id (TIGER code; null for a seat with no single district); the member's page on an official site",
  "members": [
   {
    "name": "Edith Ajello",
    "chamber": "house",
    "district": "1",
-   "district_id": null,
+   "district_id": "001",
    "official_page": "https://www.rilegislature.gov/representatives/ajello/default.aspx"
   },
   {
    "name": "Chris Blazejewski",
    "chamber": "house",
    "district": "2",
-   "district_id": null,
+   "district_id": "002",
    "official_page": "https://www.rilegislature.gov/representatives/blazejewski/default.aspx"
   },
   {
    "name": "Nathan Biah",
    "chamber": "house",
    "district": "3",
-   "district_id": null,
+   "district_id": "003",
    "official_page": "https://www.rilegislature.gov/representatives/biah/default.aspx"
   },
   {
    "name": "Rebecca Kislak",
    "chamber": "house",
    "district": "4",
-   "district_id": null,
+   "district_id": "004",
    "official_page": "https://www.rilegislature.gov/representatives/carson/default.aspx"
   },
   {
    "name": "Anthony DeSimone",
    "chamber": "house",
    "district": "5",
-   "district_id": null,
+   "district_id": "005",
    "official_page": "https://www.rilegislature.gov/representatives/desimone/Pages/Biography.aspx"
   },
   {
    "name": "Raymond Hull",
    "chamber": "house",
    "district": "6",
-   "district_id": null,
+   "district_id": "006",
    "official_page": "https://www.rilegislature.gov/representatives/carson/default.aspx"
   },
   {
    "name": "David Morales",
    "chamber": "house",
    "district": "7",
-   "district_id": null,
+   "district_id": "007",
    "official_page": "https://www.rilegislature.gov/representatives/carson/default.aspx"
   },
   {
    "name": "John Lombardi",
    "chamber": "house",
    "district": "8",
-   "district_id": null,
+   "district_id": "008",
    "official_page": "https://www.rilegislature.gov/representatives/carson/default.aspx"
   },
   {
    "name": "Enrique Sanchez",
    "chamber": "house",
    "district": "9",
-   "district_id": null,
+   "district_id": "009",
    "official_page": "https://www.rilegislature.gov/representatives/sanchez/Pages/biography.aspx"
   },
   {
    "name": "Scott Slater",
    "chamber": "house",
    "district": "10",
-   "district_id": null,
+   "district_id": "010",
    "official_page": "https://www.rilegislature.gov/representatives/carson/default.aspx"
   },
   {
    "name": "Grace Diaz",
    "chamber": "house",
    "district": "11",
-   "district_id": null,
+   "district_id": "011",
    "official_page": "https://www.rilegislature.gov/representatives/carson/default.aspx"
   },
   {
    "name": "Jose Batista",
    "chamber": "house",
    "district": "12",
-   "district_id": null,
+   "district_id": "012",
    "official_page": "https://www.rilegislature.gov/representatives/batista/default.aspx"
   },
   {
    "name": "Ramon Perez",
    "chamber": "house",
    "district": "13",
-   "district_id": null,
+   "district_id": "013",
    "official_page": "https://www.rilegislature.gov/representatives/carson/default.aspx"
   },
   {
    "name": "Charlene Lima",
    "chamber": "house",
    "district": "14",
-   "district_id": null,
+   "district_id": "014",
    "official_page": "https://www.rilegislature.gov/representatives/carson/default.aspx"
   },
   {
    "name": "Chris Paplauskas",
    "chamber": "house",
    "district": "15",
-   "district_id": null,
+   "district_id": "015",
    "official_page": "https://rilegislature.gov/representatives/Paplauskas/Pages/Biography.aspx"
   },
   {
    "name": "Brandon Potter",
    "chamber": "house",
    "district": "16",
-   "district_id": null,
+   "district_id": "016",
    "official_page": "https://www.rilegislature.gov/representatives/carson/default.aspx"
   },
   {
    "name": "Jackie Baginski",
    "chamber": "house",
    "district": "17",
-   "district_id": null,
+   "district_id": "017",
    "official_page": "https://www.rilegislature.gov/representatives/baginski/default.aspx"
   },
   {
    "name": "Arthur Handy",
    "chamber": "house",
    "district": "18",
-   "district_id": null,
+   "district_id": "018",
    "official_page": "https://www.rilegislature.gov/representatives/carson/default.aspx"
   },
   {
    "name": "Joseph McNamara",
    "chamber": "house",
    "district": "19",
-   "district_id": null,
+   "district_id": "019",
    "official_page": "https://www.rilegislature.gov/representatives/carson/default.aspx"
   },
   {
    "name": "David Bennett",
    "chamber": "house",
    "district": "20",
-   "district_id": null,
+   "district_id": "020",
    "official_page": "https://www.rilegislature.gov/representatives/bennett/default.aspx"
   },
   {
    "name": "Marie Hopkins",
    "chamber": "house",
    "district": "21",
-   "district_id": null,
+   "district_id": "021",
    "official_page": "https://rilegislature.gov/representatives/Hopkins/Pages/Biography.aspx"
   },
   {
    "name": "Joseph Solomon",
    "chamber": "house",
    "district": "22",
-   "district_id": null,
+   "district_id": "022",
    "official_page": "https://www.rilegislature.gov/representatives/carson/default.aspx"
   },
   {
    "name": "Joe Shekarchi",
    "chamber": "house",
    "district": "23",
-   "district_id": null,
+   "district_id": "023",
    "official_page": "https://www.rilegislature.gov/representatives/carson/default.aspx"
   },
   {
    "name": "Evan Shanley",
    "chamber": "house",
    "district": "24",
-   "district_id": null,
+   "district_id": "024",
    "official_page": "https://www.rilegislature.gov/representatives/carson/default.aspx"
   },
   {
    "name": "Tom Noret",
    "chamber": "house",
    "district": "25",
-   "district_id": null,
+   "district_id": "025",
    "official_page": "https://www.rilegislature.gov/representatives/carson/default.aspx"
   },
   {
    "name": "Earl Read",
    "chamber": "house",
    "district": "26",
-   "district_id": null,
+   "district_id": "026",
    "official_page": "https://rilegislature.gov/representatives/Read/Pages/Biography.aspx"
   },
   {
    "name": "Pat Serpa",
    "chamber": "house",
    "district": "27",
-   "district_id": null,
+   "district_id": "027",
    "official_page": "https://www.rilegislature.gov/representatives/carson/default.aspx"
   },
   {
    "name": "George Nardone",
    "chamber": "house",
    "district": "28",
-   "district_id": null,
+   "district_id": "028",
    "official_page": "https://www.rilegislature.gov/representatives/carson/default.aspx"
   },
   {
    "name": "Sherry Roberts",
    "chamber": "house",
    "district": "29",
-   "district_id": null,
+   "district_id": "029",
    "official_page": "https://www.rilegislature.gov/representatives/carson/default.aspx"
   },
   {
    "name": "Justine Caldwell",
    "chamber": "house",
    "district": "30",
-   "district_id": null,
+   "district_id": "030",
    "official_page": "https://www.rilegislature.gov/representatives/caldwell/default.aspx"
   },
   {
    "name": "Robert Craven",
    "chamber": "house",
    "district": "32",
-   "district_id": null,
+   "district_id": "032",
    "official_page": "https://www.rilegislature.gov/representatives/carson/default.aspx"
   },
   {
    "name": "Carol McEntee",
    "chamber": "house",
    "district": "33",
-   "district_id": null,
+   "district_id": "033",
    "official_page": "https://www.rilegislature.gov/representatives/carson/default.aspx"
   },
   {
    "name": "Teresa Tanzi",
    "chamber": "house",
    "district": "34",
-   "district_id": null,
+   "district_id": "034",
    "official_page": "https://www.rilegislature.gov/representatives/carson/default.aspx"
   },
   {
    "name": "Kathleen Fogarty",
    "chamber": "house",
    "district": "35",
-   "district_id": null,
+   "district_id": "035",
    "official_page": "https://www.rilegislature.gov/representatives/carson/default.aspx"
   },
   {
    "name": "Tina Spears",
    "chamber": "house",
    "district": "36",
-   "district_id": null,
+   "district_id": "036",
    "official_page": "https://www.rilegislature.gov/representatives/spears/pages/biography.aspx"
   },
   {
    "name": "Sam Azzinaro",
    "chamber": "house",
    "district": "37",
-   "district_id": null,
+   "district_id": "037",
    "official_page": "https://www.rilegislature.gov/representatives/azzinaro/default.aspx"
   },
   {
    "name": "Brian Kennedy",
    "chamber": "house",
    "district": "38",
-   "district_id": null,
+   "district_id": "038",
    "official_page": "https://www.rilegislature.gov/representatives/carson/default.aspx"
   },
   {
    "name": "Megan Cotter",
    "chamber": "house",
    "district": "39",
-   "district_id": null,
+   "district_id": "039",
    "official_page": "https://www.rilegislature.gov/representatives/cotter/Pages/Biography.aspx"
   },
   {
    "name": "Mike Chippendale",
    "chamber": "house",
    "district": "40",
-   "district_id": null,
+   "district_id": "040",
    "official_page": "https://www.rilegislature.gov/representatives/carson/default.aspx"
   },
   {
    "name": "Bob Quattrocchi",
    "chamber": "house",
    "district": "41",
-   "district_id": null,
+   "district_id": "041",
    "official_page": "https://www.rilegislature.gov/representatives/carson/default.aspx"
   },
   {
    "name": "Dick Fascia",
    "chamber": "house",
    "district": "42",
-   "district_id": null,
+   "district_id": "042",
    "official_page": "https://rilegislature.gov/representatives/Fascia/Pages/Biography.aspx"
   },
   {
    "name": "Deb Fellela",
    "chamber": "house",
    "district": "43",
-   "district_id": null,
+   "district_id": "043",
    "official_page": "https://www.rilegislature.gov/representatives/carson/default.aspx"
   },
   {
    "name": "Greg Costantino",
    "chamber": "house",
    "district": "44",
-   "district_id": null,
+   "district_id": "044",
    "official_page": "https://www.rilegislature.gov/representatives/carson/default.aspx"
   },
   {
    "name": "Mia Ackerman",
    "chamber": "house",
    "district": "45",
-   "district_id": null,
+   "district_id": "045",
    "official_page": "https://www.rilegislature.gov/representatives/ackerman/default.aspx"
   },
   {
    "name": "Mary Ann Shallcross-Smith",
    "chamber": "house",
    "district": "46",
-   "district_id": null,
+   "district_id": "046",
    "official_page": "https://www.rilegislature.gov/representatives/carson/default.aspx"
   },
   {
    "name": "David Place",
    "chamber": "house",
    "district": "47",
-   "district_id": null,
+   "district_id": "047",
    "official_page": "https://www.rilegislature.gov/representatives/carson/default.aspx"
   },
   {
    "name": "Brian Newberry",
    "chamber": "house",
    "district": "48",
-   "district_id": null,
+   "district_id": "048",
    "official_page": "https://www.rilegislature.gov/representatives/carson/default.aspx"
   },
   {
    "name": "Jon Brien",
    "chamber": "house",
    "district": "49",
-   "district_id": null,
+   "district_id": "049",
    "official_page": "https://www.rilegislature.gov/representatives/brien/Pages/biography.aspx"
   },
   {
    "name": "Stephen Casey",
    "chamber": "house",
    "district": "50",
-   "district_id": null,
+   "district_id": "050",
    "official_page": "https://www.rilegislature.gov/representatives/carson/default.aspx"
   },
   {
    "name": "Bob Phillips",
    "chamber": "house",
    "district": "51",
-   "district_id": null,
+   "district_id": "051",
    "official_page": "https://www.rilegislature.gov/representatives/carson/default.aspx"
   },
   {
    "name": "Alex Marszalkowski",
    "chamber": "house",
    "district": "52",
-   "district_id": null,
+   "district_id": "052",
    "official_page": "https://www.rilegislature.gov/representatives/carson/default.aspx"
   },
   {
    "name": "Paul Santucci",
    "chamber": "house",
    "district": "53",
-   "district_id": null,
+   "district_id": "053",
    "official_page": "https://rilegislature.gov/representatives/Santucci/Pages/Biography.aspx"
   },
   {
    "name": "Bill O'Brien",
    "chamber": "house",
    "district": "54",
-   "district_id": null,
+   "district_id": "054",
    "official_page": "https://www.rilegislature.gov/representatives/carson/default.aspx"
   },
   {
    "name": "Doc Corvese",
    "chamber": "house",
    "district": "55",
-   "district_id": null,
+   "district_id": "055",
    "official_page": "https://www.rilegislature.gov/representatives/carson/default.aspx"
   },
   {
    "name": "Joshua Giraldo",
    "chamber": "house",
    "district": "56",
-   "district_id": null,
+   "district_id": "056",
    "official_page": "https://www.rilegislature.gov/representatives/carson/default.aspx"
   },
   {
    "name": "Brandon Voas",
    "chamber": "house",
    "district": "57",
-   "district_id": null,
+   "district_id": "057",
    "official_page": "https://www.rilegislature.gov/representatives/voas/pages/biography.aspx"
   },
   {
    "name": "Cherie Cruz",
    "chamber": "house",
    "district": "58",
-   "district_id": null,
+   "district_id": "058",
    "official_page": "https://www.rilegislature.gov/representatives/cruz/Pages/Biography.aspx"
   },
   {
    "name": "Jennifer Stewart",
    "chamber": "house",
    "district": "59",
-   "district_id": null,
+   "district_id": "059",
    "official_page": "https://www.rilegislature.gov/representatives/stewart/pages/biography.aspx"
   },
   {
    "name": "Karen Alzate",
    "chamber": "house",
    "district": "60",
-   "district_id": null,
+   "district_id": "060",
    "official_page": "https://www.rilegislature.gov/representatives/alzate/default.aspx"
   },
   {
    "name": "Leo Felix",
    "chamber": "house",
    "district": "61",
-   "district_id": null,
+   "district_id": "061",
    "official_page": "https://www.rilegislature.gov/representatives/carson/default.aspx"
   },
   {
    "name": "Mary Messier",
    "chamber": "house",
    "district": "62",
-   "district_id": null,
+   "district_id": "062",
    "official_page": "https://www.rilegislature.gov/representatives/carson/default.aspx"
   },
   {
    "name": "Katie Kazarian",
    "chamber": "house",
    "district": "63",
-   "district_id": null,
+   "district_id": "063",
    "official_page": "https://www.rilegislature.gov/representatives/carson/default.aspx"
   },
   {
    "name": "Jenni Furtado",
    "chamber": "house",
    "district": "64",
-   "district_id": null,
+   "district_id": "064",
    "official_page": "https://rilegislature.gov/representatives/Furtado/Pages/Biography.aspx"
   },
   {
    "name": "Matthew Dawson",
    "chamber": "house",
    "district": "65",
-   "district_id": null,
+   "district_id": "065",
    "official_page": "https://www.rilegislature.gov/representatives/dawson/Pages/Biography.aspx"
   },
   {
    "name": "Jennifer Boylan",
    "chamber": "house",
    "district": "66",
-   "district_id": null,
+   "district_id": "066",
    "official_page": "https://www.rilegislature.gov/representatives/boylan/Pages/Biography.aspx"
   },
   {
    "name": "Jason Knight",
    "chamber": "house",
    "district": "67",
-   "district_id": null,
+   "district_id": "067",
    "official_page": "https://www.rilegislature.gov/representatives/carson/default.aspx"
   },
   {
    "name": "June Speakman",
    "chamber": "house",
    "district": "68",
-   "district_id": null,
+   "district_id": "068",
    "official_page": "https://www.rilegislature.gov/representatives/carson/default.aspx"
   },
   {
    "name": "Susan Donovan",
    "chamber": "house",
    "district": "69",
-   "district_id": null,
+   "district_id": "069",
    "official_page": "https://www.rilegislature.gov/representatives/carson/default.aspx"
   },
   {
    "name": "Jay Edwards",
    "chamber": "house",
    "district": "70",
-   "district_id": null,
+   "district_id": "070",
    "official_page": "https://www.rilegislature.gov/representatives/carson/default.aspx"
   },
   {
    "name": "Michelle McGaw",
    "chamber": "house",
    "district": "71",
-   "district_id": null,
+   "district_id": "071",
    "official_page": "https://www.rilegislature.gov/representatives/carson/default.aspx"
   },
   {
    "name": "Terri Cortvriend",
    "chamber": "house",
    "district": "72",
-   "district_id": null,
+   "district_id": "072",
    "official_page": "https://www.rilegislature.gov/representatives/carson/default.aspx"
   },
   {
    "name": "Marvin Abney",
    "chamber": "house",
    "district": "73",
-   "district_id": null,
+   "district_id": "073",
    "official_page": "https://www.rilegislature.gov/representatives/abney/default.aspx"
   },
   {
    "name": "Alex Finkelman",
    "chamber": "house",
    "district": "74",
-   "district_id": null,
+   "district_id": "074",
    "official_page": "https://www.rilegislature.gov/representatives/finkelman/Pages/biography.aspx"
   },
   {
    "name": "Lauren Carson",
    "chamber": "house",
    "district": "75",
-   "district_id": null,
+   "district_id": "075",
    "official_page": "https://www.rilegislature.gov/representatives/carson/default.aspx"
   },
   {
    "name": "Jake Bissaillon",
    "chamber": "senate",
    "district": "1",
-   "district_id": null,
+   "district_id": "001",
    "official_page": "https://www.rilegislature.gov/senators/bissaillon/Pages/Biography.aspx"
   },
   {
    "name": "Ana Quezada",
    "chamber": "senate",
    "district": "2",
-   "district_id": null,
+   "district_id": "002",
    "official_page": "https://www.rilegislature.gov/senators/algiere/default.aspx"
   },
   {
    "name": "Sam Zurier",
    "chamber": "senate",
    "district": "3",
-   "district_id": null,
+   "district_id": "003",
    "official_page": "https://www.rilegislature.gov/senators/zurier/Pages/Biography.aspx"
   },
   {
    "name": "Stefano Famiglietti",
    "chamber": "senate",
    "district": "4",
-   "district_id": null,
+   "district_id": "004",
    "official_page": "https://www.rilegislature.gov/senators/famiglietti/Pages/Biography.aspx"
   },
   {
    "name": "Sam Bell",
    "chamber": "senate",
    "district": "5",
-   "district_id": null,
+   "district_id": "005",
    "official_page": "https://www.rilegislature.gov/senators/algiere/default.aspx"
   },
   {
    "name": "Tiara Mack",
    "chamber": "senate",
    "district": "6",
-   "district_id": null,
+   "district_id": "006",
    "official_page": "https://www.rilegislature.gov/senators/algiere/default.aspx"
   },
   {
    "name": "Frank Ciccone",
    "chamber": "senate",
    "district": "7",
-   "district_id": null,
+   "district_id": "007",
    "official_page": "https://www.rilegislature.gov/senators/algiere/default.aspx"
   },
   {
    "name": "Lori Urso",
    "chamber": "senate",
    "district": "8",
-   "district_id": null,
+   "district_id": "008",
    "official_page": "https://rilegislature.gov/senators/Urso/Pages/Biography.aspx"
   },
   {
    "name": "John Burke",
    "chamber": "senate",
    "district": "9",
-   "district_id": null,
+   "district_id": "009",
    "official_page": "https://www.rilegislature.gov/senators/algiere/default.aspx"
   },
   {
    "name": "Walter Felag",
    "chamber": "senate",
    "district": "10",
-   "district_id": null,
+   "district_id": "010",
    "official_page": "https://www.rilegislature.gov/senators/algiere/default.aspx"
   },
   {
    "name": "Linda Ujifusa",
    "chamber": "senate",
    "district": "11",
-   "district_id": null,
+   "district_id": "011",
    "official_page": "https://www.rilegislature.gov/Senators/ujifusa/pages/biography.aspx"
   },
   {
    "name": "Lou DiPalma",
    "chamber": "senate",
    "district": "12",
-   "district_id": null,
+   "district_id": "012",
    "official_page": "https://www.rilegislature.gov/senators/algiere/default.aspx"
   },
   {
    "name": "Dawn Euer",
    "chamber": "senate",
    "district": "13",
-   "district_id": null,
+   "district_id": "013",
    "official_page": "https://www.rilegislature.gov/senators/algiere/default.aspx"
   },
   {
    "name": "Val Lawson",
    "chamber": "senate",
    "district": "14",
-   "district_id": null,
+   "district_id": "014",
    "official_page": "https://www.rilegislature.gov/senators/algiere/default.aspx"
   },
   {
    "name": "Meghan Kallman",
    "chamber": "senate",
    "district": "15",
-   "district_id": null,
+   "district_id": "015",
    "official_page": "https://www.rilegislature.gov/senators/kallman/default.aspx"
   },
   {
    "name": "Jonathon Acosta",
    "chamber": "senate",
    "district": "16",
-   "district_id": null,
+   "district_id": "016",
    "official_page": "https://www.rilegislature.gov/senators/acosta/default.aspx"
   },
   {
    "name": "Thomas Paolino",
    "chamber": "senate",
    "district": "17",
-   "district_id": null,
+   "district_id": "017",
    "official_page": "https://www.rilegislature.gov/senators/algiere/default.aspx"
   },
   {
    "name": "Bob Britto",
    "chamber": "senate",
    "district": "18",
-   "district_id": null,
+   "district_id": "018",
    "official_page": "https://www.rilegislature.gov/senators/britto/Pages/Biography.aspx"
   },
   {
    "name": "Ryan Pearson",
    "chamber": "senate",
    "district": "19",
-   "district_id": null,
+   "district_id": "019",
    "official_page": "https://www.rilegislature.gov/senators/algiere/default.aspx"
   },
   {
    "name": "Brian Thompson",
    "chamber": "senate",
    "district": "20",
-   "district_id": null,
+   "district_id": "020",
    "official_page": "https://rilegislature.gov/senators/Thompson/Pages/Biography.aspx"
   },
   {
    "name": "Gordon Rogers",
    "chamber": "senate",
    "district": "21",
-   "district_id": null,
+   "district_id": "021",
    "official_page": "https://www.rilegislature.gov/senators/algiere/default.aspx"
   },
   {
    "name": "David Tikoian",
    "chamber": "senate",
    "district": "22",
-   "district_id": null,
+   "district_id": "022",
    "official_page": "https://www.rilegislature.gov/Senators/tikoian/pages/biography.aspx"
   },
   {
    "name": "Jessica de la Cruz",
    "chamber": "senate",
    "district": "23",
-   "district_id": null,
+   "district_id": "023",
    "official_page": "https://www.rilegislature.gov/senators/algiere/default.aspx"
   },
   {
    "name": "Melissa Murray",
    "chamber": "senate",
    "district": "24",
-   "district_id": null,
+   "district_id": "024",
    "official_page": "https://www.rilegislature.gov/senators/algiere/default.aspx"
   },
   {
    "name": "Andrew Dimitri",
    "chamber": "senate",
    "district": "25",
-   "district_id": null,
+   "district_id": "025",
    "official_page": "https://rilegislature.gov/senators/Dimitri/Pages/Biography.aspx"
   },
   {
    "name": "Todd Patalano",
    "chamber": "senate",
    "district": "26",
-   "district_id": null,
+   "district_id": "026",
    "official_page": "https://rilegislature.gov/senators/Patalano/Pages/Biography.aspx"
   },
   {
    "name": "Hanna Gallo",
    "chamber": "senate",
    "district": "27",
-   "district_id": null,
+   "district_id": "027",
    "official_page": "https://www.rilegislature.gov/senators/algiere/default.aspx"
   },
   {
    "name": "Lammis Vargas",
    "chamber": "senate",
    "district": "28",
-   "district_id": null,
+   "district_id": "028",
    "official_page": "https://rilegislature.gov/senators/Vargas/Pages/Biography.aspx"
   },
   {
    "name": "Pete Appollonio",
    "chamber": "senate",
    "district": "29",
-   "district_id": null,
+   "district_id": "029",
    "official_page": "https://www.rilegislature.gov/senators/Appollonio/Pages/Biography.aspx"
   },
   {
    "name": "Mark McKenney",
    "chamber": "senate",
    "district": "30",
-   "district_id": null,
+   "district_id": "030",
    "official_page": "https://www.rilegislature.gov/senators/mckenney/Pages/Biography.aspx"
   },
   {
    "name": "Matt LaMountain",
    "chamber": "senate",
    "district": "31",
-   "district_id": null,
+   "district_id": "031",
    "official_page": "https://www.rilegislature.gov/Senators/lamountain/pages/biography.aspx"
   },
   {
    "name": "Pam Lauria",
    "chamber": "senate",
    "district": "32",
-   "district_id": null,
+   "district_id": "032",
    "official_page": "https://www.rilegislature.gov/Senators/lauria/pages/biography.aspx"
   },
   {
    "name": "Lou Raptakis",
    "chamber": "senate",
    "district": "33",
-   "district_id": null,
+   "district_id": "033",
    "official_page": "https://www.rilegislature.gov/senators/algiere/default.aspx"
   },
   {
    "name": "Elaine Morgan",
    "chamber": "senate",
    "district": "34",
-   "district_id": null,
+   "district_id": "034",
    "official_page": "https://www.rilegislature.gov/senators/algiere/default.aspx"
   },
   {
    "name": "Bridget Valverde",
    "chamber": "senate",
    "district": "35",
-   "district_id": null,
+   "district_id": "035",
    "official_page": "https://www.rilegislature.gov/senators/algiere/default.aspx"
   },
   {
    "name": "Alana DiMario",
    "chamber": "senate",
    "district": "36",
-   "district_id": null,
+   "district_id": "036",
    "official_page": "https://www.rilegislature.gov/senators/algiere/default.aspx"
   },
   {
    "name": "Sue Sosnowski",
    "chamber": "senate",
    "district": "37",
-   "district_id": null,
+   "district_id": "037",
    "official_page": "https://www.rilegislature.gov/senators/algiere/default.aspx"
   },
   {
    "name": "Victoria Gu",
    "chamber": "senate",
    "district": "38",
-   "district_id": null,
+   "district_id": "038",
    "official_page": "https://www.rilegislature.gov/Senators/gu/Pages/biography.aspx"
   }
  ]

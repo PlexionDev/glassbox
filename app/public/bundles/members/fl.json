@@ -3,1091 +3,1091 @@
  "state": "FL",
  "as_of": "2026-11-26",
  "source": "Open States people repository (CC0 1.0), github.com/openstates/people",
- "fields": "name, chamber, district; our district id where a district bundle exists; the member's page on an official site",
+ "fields": "name, chamber, district; our district id (TIGER code; null for a seat with no single district); the member's page on an official site",
  "members": [
   {
    "name": "Michelle Salzman",
    "chamber": "house",
    "district": "1",
-   "district_id": null,
+   "district_id": "001",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4763&LegislativeTermId=90"
   },
   {
    "name": "Alex Andrade",
    "chamber": "house",
    "district": "2",
-   "district_id": null,
+   "district_id": "002",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4710&LegislativeTermId=90"
   },
   {
    "name": "Nathan Boyles",
    "chamber": "house",
    "district": "3",
-   "district_id": null,
+   "district_id": "003",
    "official_page": "https://www.flhouse.gov/Sections/Representatives/custom/details.aspx?MemberId=5063"
   },
   {
    "name": "Patt Maney",
    "chamber": "house",
    "district": "4",
-   "district_id": null,
+   "district_id": "004",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4764&LegislativeTermId=90"
   },
   {
    "name": "Shane Abbott",
    "chamber": "house",
    "district": "5",
-   "district_id": null,
+   "district_id": "005",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4864&LegislativeTermId=90"
   },
   {
    "name": "Griff Griffitts",
    "chamber": "house",
    "district": "6",
-   "district_id": null,
+   "district_id": "006",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4862&LegislativeTermId=90"
   },
   {
    "name": "Jason Shoaf",
    "chamber": "house",
    "district": "7",
-   "district_id": null,
+   "district_id": "007",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4756&LegislativeTermId=90"
   },
   {
    "name": "Gallop Franklin",
    "chamber": "house",
    "district": "8",
-   "district_id": null,
+   "district_id": "008",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4863&LegislativeTermId=90"
   },
   {
    "name": "Allison Tant",
    "chamber": "house",
    "district": "9",
-   "district_id": null,
+   "district_id": "009",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4765&LegislativeTermId=90"
   },
   {
    "name": "Chuck Brannan",
    "chamber": "house",
    "district": "10",
-   "district_id": null,
+   "district_id": "010",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4708&LegislativeTermId=90"
   },
   {
    "name": "Sam Garrison",
    "chamber": "house",
    "district": "11",
-   "district_id": null,
+   "district_id": "011",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4767&LegislativeTermId=90"
   },
   {
    "name": "Wyman Duggan",
    "chamber": "house",
    "district": "12",
-   "district_id": null,
+   "district_id": "012",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4712&LegislativeTermId=90"
   },
   {
    "name": "Angie Nixon",
    "chamber": "house",
    "district": "13",
-   "district_id": null,
+   "district_id": "013",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4766&LegislativeTermId=90"
   },
   {
    "name": "Kim Daniels",
    "chamber": "house",
    "district": "14",
-   "district_id": null,
+   "district_id": "014",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4652&LegislativeTermId=90"
   },
   {
    "name": "Dean Black",
    "chamber": "house",
    "district": "15",
-   "district_id": null,
+   "district_id": "015",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4865&LegislativeTermId=90"
   },
   {
    "name": "Kiyan Michael",
    "chamber": "house",
    "district": "16",
-   "district_id": null,
+   "district_id": "016",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4869&LegislativeTermId=90"
   },
   {
    "name": "Jessica Baker",
    "chamber": "house",
    "district": "17",
-   "district_id": null,
+   "district_id": "017",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4866&LegislativeTermId=90"
   },
   {
    "name": "Kim Kendall",
    "chamber": "house",
    "district": "18",
-   "district_id": null,
+   "district_id": "018",
    "official_page": "https://www.flhouse.gov/Sections/Representatives/custom/details.aspx?MemberId=4905"
   },
   {
    "name": "Sam Greco",
    "chamber": "house",
    "district": "19",
-   "district_id": null,
+   "district_id": "019",
    "official_page": "https://www.flhouse.gov/Sections/Representatives/details.aspx?MemberId=4906"
   },
   {
    "name": "Judson Sapp",
    "chamber": "house",
    "district": "20",
-   "district_id": null,
+   "district_id": "020",
    "official_page": "https://www.flhouse.gov/Sections/Representatives/details.aspx?MemberId=4907"
   },
   {
    "name": "Yvonne Hinson",
    "chamber": "house",
    "district": "21",
-   "district_id": null,
+   "district_id": "021",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4768&LegislativeTermId=90"
   },
   {
    "name": "Chad Johnson",
    "chamber": "house",
    "district": "22",
-   "district_id": null,
+   "district_id": "022",
    "official_page": "https://www.flhouse.gov/Sections/Representatives/custom/details.aspx?MemberId=4908&LegislativeTermId=91"
   },
   {
    "name": "J.J. Grow",
    "chamber": "house",
    "district": "23",
-   "district_id": null,
+   "district_id": "023",
    "official_page": "https://www.flhouse.gov/Sections/Representatives/custom/details.aspx?MemberId=4909"
   },
   {
    "name": "Ryan Chamberlin",
    "chamber": "house",
    "district": "24",
-   "district_id": null,
+   "district_id": "024",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4901&LegislativeTermId=90"
   },
   {
    "name": "Taylor Yarkosky",
    "chamber": "house",
    "district": "25",
-   "district_id": null,
+   "district_id": "025",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4868&LegislativeTermId=90"
   },
   {
    "name": "Nan Cobb",
    "chamber": "house",
    "district": "26",
-   "district_id": null,
+   "district_id": "026",
    "official_page": "https://www.flhouse.gov/Sections/Representatives/details.aspx?MemberId=4910"
   },
   {
    "name": "Richard Gentry",
    "chamber": "house",
    "district": "27",
-   "district_id": null,
+   "district_id": "027",
    "official_page": "https://www.flhouse.gov/Sections/Representatives/details.aspx?MemberId=4911"
   },
   {
    "name": "Bill Partington",
    "chamber": "house",
    "district": "28",
-   "district_id": null,
+   "district_id": "028",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4912&LegislativeTermId=91"
   },
   {
    "name": "Webster Barnaby",
    "chamber": "house",
    "district": "29",
-   "district_id": null,
+   "district_id": "029",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4770&LegislativeTermId=90"
   },
   {
    "name": "Chase Tramont",
    "chamber": "house",
    "district": "30",
-   "district_id": null,
+   "district_id": "030",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4867&LegislativeTermId=90"
   },
   {
    "name": "Tyler Sirois",
    "chamber": "house",
    "district": "31",
-   "district_id": null,
+   "district_id": "031",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4748&LegislativeTermId=90"
   },
   {
    "name": "Brian Hodgers",
    "chamber": "house",
    "district": "32",
-   "district_id": null,
+   "district_id": "032",
    "official_page": "https://www.flhouse.gov/Sections/Representatives/custom/details.aspx?MemberId=5064&LegislativeTermId=91"
   },
   {
    "name": "Monique Miller",
    "chamber": "house",
    "district": "33",
-   "district_id": null,
+   "district_id": "033",
    "official_page": "https://www.flhouse.gov/Sections/Representatives/custom/details.aspx?MemberId=4913"
   },
   {
    "name": "Robbie Brackett",
    "chamber": "house",
    "district": "34",
-   "district_id": null,
+   "district_id": "034",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4870&LegislativeTermId=90"
   },
   {
    "name": "Erika Booth",
    "chamber": "house",
    "district": "35",
-   "district_id": null,
+   "district_id": "035",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4914&LegislativeTermId=91"
   },
   {
    "name": "Rachel Plakon",
    "chamber": "house",
    "district": "36",
-   "district_id": null,
+   "district_id": "036",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4871&LegislativeTermId=90"
   },
   {
    "name": "Susan Plasencia",
    "chamber": "house",
    "district": "37",
-   "district_id": null,
+   "district_id": "037",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4872&LegislativeTermId=90"
   },
   {
    "name": "Dave Smith",
    "chamber": "house",
    "district": "38",
-   "district_id": null,
+   "district_id": "038",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4718&LegislativeTermId=90"
   },
   {
    "name": "Doug Bankson",
    "chamber": "house",
    "district": "39",
-   "district_id": null,
+   "district_id": "039",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4873&LegislativeTermId=90"
   },
   {
    "name": "RaShon Young",
    "chamber": "house",
    "district": "40",
-   "district_id": null,
+   "district_id": "040",
    "official_page": "https://www.flhouse.gov/Sections/Representatives/custom/details.aspx?MemberId=5065"
   },
   {
    "name": "Bruce Antone",
    "chamber": "house",
    "district": "41",
-   "district_id": null,
+   "district_id": "041",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4269&LegislativeTermId=90"
   },
   {
    "name": "Anna Eskamani",
    "chamber": "house",
    "district": "42",
-   "district_id": null,
+   "district_id": "042",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4746&LegislativeTermId=90"
   },
   {
    "name": "Johanna López",
    "chamber": "house",
    "district": "43",
-   "district_id": null,
+   "district_id": "043",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4875&LegislativeTermId=90"
   },
   {
    "name": "Rita Harris",
    "chamber": "house",
    "district": "44",
-   "district_id": null,
+   "district_id": "044",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4877&LegislativeTermId=90"
   },
   {
    "name": "Leonard Spencer",
    "chamber": "house",
    "district": "45",
-   "district_id": null,
+   "district_id": "045",
    "official_page": "https://www.flhouse.gov/Sections/Representatives/custom/details.aspx?MemberId=4915&LegislativeTermId=91"
   },
   {
    "name": "Jose Alvarez",
    "chamber": "house",
    "district": "46",
-   "district_id": null,
+   "district_id": "046",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4916&LegislativeTermId=91"
   },
   {
    "name": "Paula Stark",
    "chamber": "house",
    "district": "47",
-   "district_id": null,
+   "district_id": "047",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4878&LegislativeTermId=90"
   },
   {
    "name": "Jon Albert",
    "chamber": "house",
    "district": "48",
-   "district_id": null,
+   "district_id": "048",
    "official_page": "https://www.flhouse.gov/Sections/Representatives/custom/details.aspx?MemberId=4917&LegislativeTermId=91"
   },
   {
    "name": "Jennifer Kincart Jonsson",
    "chamber": "house",
    "district": "49",
-   "district_id": null,
+   "district_id": "049",
    "official_page": "https://www.flhouse.gov/Sections/Representatives/custom/details.aspx?MemberId=4918"
   },
   {
    "name": "Jennifer Canady",
    "chamber": "house",
    "district": "50",
-   "district_id": null,
+   "district_id": "050",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4879&LegislativeTermId=90"
   },
   {
    "name": "Hilary Holley",
    "chamber": "house",
    "district": "51",
-   "district_id": null,
+   "district_id": "051",
    "official_page": "https://www.flhouse.gov/Sections/Representatives/details.aspx?MemberId=5072"
   },
   {
    "name": "Samantha Scott",
    "chamber": "house",
    "district": "52",
-   "district_id": null,
+   "district_id": "052",
    "official_page": "https://www.flhouse.gov/Sections/Representatives/details.aspx?MemberId=5070"
   },
   {
    "name": "Jeff Holcomb",
    "chamber": "house",
    "district": "53",
-   "district_id": null,
+   "district_id": "053",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4890&LegislativeTermId=90"
   },
   {
    "name": "Randy Maggard",
    "chamber": "house",
    "district": "54",
-   "district_id": null,
+   "district_id": "054",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4758&LegislativeTermId=90"
   },
   {
    "name": "Brad Yeager",
    "chamber": "house",
    "district": "56",
-   "district_id": null,
+   "district_id": "056",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4882&LegislativeTermId=90"
   },
   {
    "name": "Adam Anderson",
    "chamber": "house",
    "district": "57",
-   "district_id": null,
+   "district_id": "057",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4885&LegislativeTermId=90"
   },
   {
    "name": "Kim Berfield",
    "chamber": "house",
    "district": "58",
-   "district_id": null,
+   "district_id": "058",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4210&LegislativeTermId=90"
   },
   {
    "name": "Berny Jacques",
    "chamber": "house",
    "district": "59",
-   "district_id": null,
+   "district_id": "059",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4886&LegislativeTermId=90"
   },
   {
    "name": "Lindsay Cross",
    "chamber": "house",
    "district": "60",
-   "district_id": null,
+   "district_id": "060",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4887&LegislativeTermId=90"
   },
   {
    "name": "Linda Chaney",
    "chamber": "house",
    "district": "61",
-   "district_id": null,
+   "district_id": "061",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4778&LegislativeTermId=90"
   },
   {
    "name": "Michele Rayner",
    "chamber": "house",
    "district": "62",
-   "district_id": null,
+   "district_id": "062",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4781&LegislativeTermId=90"
   },
   {
    "name": "Dianne Hart-Lowman",
    "chamber": "house",
    "district": "63",
-   "district_id": null,
+   "district_id": "063",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4736&LegislativeTermId=90"
   },
   {
    "name": "Susan Valdés",
    "chamber": "house",
    "district": "64",
-   "district_id": null,
+   "district_id": "064",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4752&LegislativeTermId=90"
   },
   {
    "name": "Karen Gonzalez Pittman",
    "chamber": "house",
    "district": "65",
-   "district_id": null,
+   "district_id": "065",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4888&LegislativeTermId=90"
   },
   {
    "name": "Traci Koster",
    "chamber": "house",
    "district": "66",
-   "district_id": null,
+   "district_id": "066",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4779&LegislativeTermId=90"
   },
   {
    "name": "Fentrice Driskell",
    "chamber": "house",
    "district": "67",
-   "district_id": null,
+   "district_id": "067",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4745&LegislativeTermId=90"
   },
   {
    "name": "Lawrence McClure",
    "chamber": "house",
    "district": "68",
-   "district_id": null,
+   "district_id": "068",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4686&LegislativeTermId=90"
   },
   {
    "name": "Danny Alvarez",
    "chamber": "house",
    "district": "69",
-   "district_id": null,
+   "district_id": "069",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4889&LegislativeTermId=90"
   },
   {
    "name": "Michael Owen",
    "chamber": "house",
    "district": "70",
-   "district_id": null,
+   "district_id": "070",
    "official_page": "https://www.flhouse.gov/Sections/Representatives/custom/details.aspx?MemberId=4919"
   },
   {
    "name": "Will Robinson",
    "chamber": "house",
    "district": "71",
-   "district_id": null,
+   "district_id": "071",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4733&LegislativeTermId=90"
   },
   {
    "name": "Bill Conerly",
    "chamber": "house",
    "district": "72",
-   "district_id": null,
+   "district_id": "072",
    "official_page": "https://www.flhouse.gov/Sections/Representatives/custom/details.aspx?MemberId=4920"
   },
   {
    "name": "Fiona McFarland",
    "chamber": "house",
    "district": "73",
-   "district_id": null,
+   "district_id": "073",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4780&LegislativeTermId=90"
   },
   {
    "name": "James Buchanan",
    "chamber": "house",
    "district": "74",
-   "district_id": null,
+   "district_id": "074",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4731&LegislativeTermId=90"
   },
   {
    "name": "Danny Nix",
    "chamber": "house",
    "district": "75",
-   "district_id": null,
+   "district_id": "075",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4921&LegislativeTermId=91"
   },
   {
    "name": "Vanessa Oliver",
    "chamber": "house",
    "district": "76",
-   "district_id": null,
+   "district_id": "076",
    "official_page": "https://www.flhouse.gov/Sections/Representatives/details.aspx?MemberId=4922"
   },
   {
    "name": "Tiffany Esposito",
    "chamber": "house",
    "district": "77",
-   "district_id": null,
+   "district_id": "077",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4892&LegislativeTermId=90"
   },
   {
    "name": "Mike Giallombardo",
    "chamber": "house",
    "district": "79",
-   "district_id": null,
+   "district_id": "079",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4783&LegislativeTermId=90"
   },
   {
    "name": "Adam Botana",
    "chamber": "house",
    "district": "80",
-   "district_id": null,
+   "district_id": "080",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4782&LegislativeTermId=90"
   },
   {
    "name": "Yvette Benarroch",
    "chamber": "house",
    "district": "81",
-   "district_id": null,
+   "district_id": "081",
    "official_page": "https://www.flhouse.gov/Sections/Representatives/custom/details.aspx?MemberId=4923"
   },
   {
    "name": "Lauren Melo",
    "chamber": "house",
    "district": "82",
-   "district_id": null,
+   "district_id": "082",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4784&LegislativeTermId=90"
   },
   {
    "name": "Kaylee Tuck",
    "chamber": "house",
    "district": "83",
-   "district_id": null,
+   "district_id": "083",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4776&LegislativeTermId=90"
   },
   {
    "name": "Dana Trabulsy",
    "chamber": "house",
    "district": "84",
-   "district_id": null,
+   "district_id": "084",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4788&LegislativeTermId=90"
   },
   {
    "name": "Toby Overdorf",
    "chamber": "house",
    "district": "85",
-   "district_id": null,
+   "district_id": "085",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4728&LegislativeTermId=90"
   },
   {
    "name": "John Snyder",
    "chamber": "house",
    "district": "86",
-   "district_id": null,
+   "district_id": "086",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4787&LegislativeTermId=90"
   },
   {
    "name": "Emily Gregory",
    "chamber": "house",
    "district": "87",
-   "district_id": null,
+   "district_id": "087",
    "official_page": "https://www.flhouse.gov/Sections/Representatives/details.aspx?MemberId=5069"
   },
   {
    "name": "Tae Edmonds",
    "chamber": "house",
    "district": "88",
-   "district_id": null,
+   "district_id": "088",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4842&LegislativeTermId=90"
   },
   {
    "name": "Debra Tendrich",
    "chamber": "house",
    "district": "89",
-   "district_id": null,
+   "district_id": "089",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4924&LegislativeTermId=91"
   },
   {
    "name": "Rob Long",
    "chamber": "house",
    "district": "90",
-   "district_id": null,
+   "district_id": "090",
    "official_page": "https://www.flhouse.gov/Sections/Representatives/details.aspx?MemberId=5067"
   },
   {
    "name": "Peggy Gossett-Seidman",
    "chamber": "house",
    "district": "91",
-   "district_id": null,
+   "district_id": "091",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4891&LegislativeTermId=90"
   },
   {
    "name": "Kelly Skidmore",
    "chamber": "house",
    "district": "92",
-   "district_id": null,
+   "district_id": "092",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4786&LegislativeTermId=90"
   },
   {
    "name": "Anne Gerwig",
    "chamber": "house",
    "district": "93",
-   "district_id": null,
+   "district_id": "093",
    "official_page": "https://www.flhouse.gov/Sections/Representatives/custom/details.aspx?MemberId=4925"
   },
   {
    "name": "Meg Weinberger",
    "chamber": "house",
    "district": "94",
-   "district_id": null,
+   "district_id": "094",
    "official_page": "https://www.flhouse.gov/Sections/Representatives/custom/details.aspx?MemberId=4926"
   },
   {
    "name": "Christine Hunschofsky",
    "chamber": "house",
    "district": "95",
-   "district_id": null,
+   "district_id": "095",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4799&LegislativeTermId=90"
   },
   {
    "name": "Dan Daley",
    "chamber": "house",
    "district": "96",
-   "district_id": null,
+   "district_id": "096",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4757&LegislativeTermId=90"
   },
   {
    "name": "Lisa Dunkley",
    "chamber": "house",
    "district": "97",
-   "district_id": null,
+   "district_id": "097",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4893&LegislativeTermId=90"
   },
   {
    "name": "Mitch Rosenwald",
    "chamber": "house",
    "district": "98",
-   "district_id": null,
+   "district_id": "098",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4927&LegislativeTermId=91"
   },
   {
    "name": "Daryl Campbell",
    "chamber": "house",
    "district": "99",
-   "district_id": null,
+   "district_id": "099",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4843&LegislativeTermId=90"
   },
   {
    "name": "Chip LaMarca",
    "chamber": "house",
    "district": "100",
-   "district_id": null,
+   "district_id": "100",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4722&LegislativeTermId=90"
   },
   {
    "name": "Hillary Cassel",
    "chamber": "house",
    "district": "101",
-   "district_id": null,
+   "district_id": "101",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4895&LegislativeTermId=90"
   },
   {
    "name": "Mike Gottlieb",
    "chamber": "house",
    "district": "102",
-   "district_id": null,
+   "district_id": "102",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4724&LegislativeTermId=90"
   },
   {
    "name": "Robin Bartleman",
    "chamber": "house",
    "district": "103",
-   "district_id": null,
+   "district_id": "103",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4793&LegislativeTermId=90"
   },
   {
    "name": "Felicia Robinson",
    "chamber": "house",
    "district": "104",
-   "district_id": null,
+   "district_id": "104",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4791&LegislativeTermId=90"
   },
   {
    "name": "Marie Woodson",
    "chamber": "house",
    "district": "105",
-   "district_id": null,
+   "district_id": "105",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4789&LegislativeTermId=90"
   },
   {
    "name": "Fabián Basabe",
    "chamber": "house",
    "district": "106",
-   "district_id": null,
+   "district_id": "106",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4900&LegislativeTermId=90"
   },
   {
    "name": "Wallace Aristide",
    "chamber": "house",
    "district": "107",
-   "district_id": null,
+   "district_id": "107",
    "official_page": "https://www.flhouse.gov/Sections/Representatives/custom/details.aspx?MemberId=4928"
   },
   {
    "name": "Dotie Joseph",
    "chamber": "house",
    "district": "108",
-   "district_id": null,
+   "district_id": "108",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4716&LegislativeTermId=90"
   },
   {
    "name": "Ashley Gantt",
    "chamber": "house",
    "district": "109",
-   "district_id": null,
+   "district_id": "109",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4897&LegislativeTermId=90"
   },
   {
    "name": "Tom Fabricio",
    "chamber": "house",
    "district": "110",
-   "district_id": null,
+   "district_id": "110",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4792&LegislativeTermId=90"
   },
   {
    "name": "David Borrero",
    "chamber": "house",
    "district": "111",
-   "district_id": null,
+   "district_id": "111",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4794&LegislativeTermId=90"
   },
   {
    "name": "Alex Rizo",
    "chamber": "house",
    "district": "112",
-   "district_id": null,
+   "district_id": "112",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4796&LegislativeTermId=90"
   },
   {
    "name": "Demi Busatta",
    "chamber": "house",
    "district": "114",
-   "district_id": null,
+   "district_id": "114",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4800&LegislativeTermId=90"
   },
   {
    "name": "Omar Blanco",
    "chamber": "house",
    "district": "115",
-   "district_id": null,
+   "district_id": "115",
    "official_page": "https://www.flhouse.gov/Sections/Representatives/custom/details.aspx?MemberId=4929"
   },
   {
    "name": "Kevin Chambliss",
    "chamber": "house",
    "district": "117",
-   "district_id": null,
+   "district_id": "117",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4798&LegislativeTermId=90"
   },
   {
    "name": "Mike Redondo",
    "chamber": "house",
    "district": "118",
-   "district_id": null,
+   "district_id": "118",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4902&LegislativeTermId=90"
   },
   {
    "name": "Juan Porras",
    "chamber": "house",
    "district": "119",
-   "district_id": null,
+   "district_id": "119",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4898&LegislativeTermId=90"
   },
   {
    "name": "Jim Mooney",
    "chamber": "house",
    "district": "120",
-   "district_id": null,
+   "district_id": "120",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4797&LegislativeTermId=90"
   },
   {
    "name": "Don Gaetz",
    "chamber": "senate",
    "district": "1",
-   "district_id": null,
+   "district_id": "001",
    "official_page": "https://www.flsenate.gov/Senators/s1"
   },
   {
    "name": "Jay Trumbull",
    "chamber": "senate",
    "district": "2",
-   "district_id": null,
+   "district_id": "002",
    "official_page": "https://flsenate.gov/Senators/2022-2024/S2"
   },
   {
    "name": "Corey Simon",
    "chamber": "senate",
    "district": "3",
-   "district_id": null,
+   "district_id": "003",
    "official_page": "https://flsenate.gov/Senators/2022-2024/S3"
   },
   {
    "name": "Clay Yarborough",
    "chamber": "senate",
    "district": "4",
-   "district_id": null,
+   "district_id": "004",
    "official_page": "https://flsenate.gov/Senators/2022-2024/S4"
   },
   {
    "name": "Tracie Davis",
    "chamber": "senate",
    "district": "5",
-   "district_id": null,
+   "district_id": "005",
    "official_page": "https://flsenate.gov/Senators/2022-2024/S5"
   },
   {
    "name": "Jennifer Bradley",
    "chamber": "senate",
    "district": "6",
-   "district_id": null,
+   "district_id": "006",
    "official_page": "https://flsenate.gov/Senators/2022-2024/S6"
   },
   {
    "name": "Tom Leek",
    "chamber": "senate",
    "district": "7",
-   "district_id": null,
+   "district_id": "007",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4662&LegislativeTermId=90"
   },
   {
    "name": "Tommy Wright",
    "chamber": "senate",
    "district": "8",
-   "district_id": null,
+   "district_id": "008",
    "official_page": "https://flsenate.gov/Senators/2022-2024/S8"
   },
   {
    "name": "Stan McClain",
    "chamber": "senate",
    "district": "9",
-   "district_id": null,
+   "district_id": "009",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4658&LegislativeTermId=90"
   },
   {
    "name": "Jason Brodeur",
    "chamber": "senate",
    "district": "10",
-   "district_id": null,
+   "district_id": "010",
    "official_page": "https://flsenate.gov/Senators/2022-2024/S10"
   },
   {
    "name": "Ralph Massullo",
    "chamber": "senate",
    "district": "11",
-   "district_id": null,
+   "district_id": "011",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4624&LegislativeTermId=90"
   },
   {
    "name": "Colleen Burton",
    "chamber": "senate",
    "district": "12",
-   "district_id": null,
+   "district_id": "012",
    "official_page": "https://flsenate.gov/Senators/2022-2024/S12"
   },
   {
    "name": "Keith Truenow",
    "chamber": "senate",
    "district": "13",
-   "district_id": null,
+   "district_id": "013",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4772&LegislativeTermId=90"
   },
   {
    "name": "Brian Nathan",
    "chamber": "senate",
    "district": "14",
-   "district_id": null,
+   "district_id": "014",
    "official_page": "https://www.flsenate.gov/Senators/S14"
   },
   {
    "name": "LaVon Bracy Davis",
    "chamber": "senate",
    "district": "15",
-   "district_id": null,
+   "district_id": "015",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4874&LegislativeTermId=90"
   },
   {
    "name": "Darryl Rouson",
    "chamber": "senate",
    "district": "16",
-   "district_id": null,
+   "district_id": "016",
    "official_page": "https://flsenate.gov/Senators/2022-2024/S16"
   },
   {
    "name": "Carlos Smith",
    "chamber": "senate",
    "district": "17",
-   "district_id": null,
+   "district_id": "017",
    "official_page": "https://www.flsenate.gov/Senators/S17"
   },
   {
    "name": "Nick DiCeglie",
    "chamber": "senate",
    "district": "18",
-   "district_id": null,
+   "district_id": "018",
    "official_page": "https://flsenate.gov/Senators/2022-2024/S18"
   },
   {
    "name": "Debbie Mayfield",
    "chamber": "senate",
    "district": "19",
-   "district_id": null,
+   "district_id": "019",
    "official_page": "https://flsenate.gov/Senators/2022-2024/S19"
   },
   {
    "name": "Jim Boyd",
    "chamber": "senate",
    "district": "20",
-   "district_id": null,
+   "district_id": "020",
    "official_page": "https://flsenate.gov/Senators/2022-2024/S20"
   },
   {
    "name": "Ed Hooper",
    "chamber": "senate",
    "district": "21",
-   "district_id": null,
+   "district_id": "021",
    "official_page": "https://flsenate.gov/Senators/2022-2024/S21"
   },
   {
    "name": "Joe Gruters",
    "chamber": "senate",
    "district": "22",
-   "district_id": null,
+   "district_id": "022",
    "official_page": "https://flsenate.gov/Senators/2022-2024/S22"
   },
   {
    "name": "Danny Burgess",
    "chamber": "senate",
    "district": "23",
-   "district_id": null,
+   "district_id": "023",
    "official_page": "https://flsenate.gov/Senators/2022-2024/S23"
   },
   {
    "name": "Mack Bernard",
    "chamber": "senate",
    "district": "24",
-   "district_id": null,
+   "district_id": "024",
    "official_page": "https://www.flhouse.gov/Sections/Representatives/details.aspx?MemberId=4422&SessionId=70"
   },
   {
    "name": "Kristen Arrington",
    "chamber": "senate",
    "district": "25",
-   "district_id": null,
+   "district_id": "025",
    "official_page": "https://myfloridahouse.gov/Sections/Representatives/details.aspx?MemberId=4774&LegislativeTermId=90"
   },
   {
    "name": "Lori Berman",
    "chamber": "senate",
    "district": "26",
-   "district_id": null,
+   "district_id": "026",
    "official_page": "https://flsenate.gov/Senators/2022-2024/S26"
   },
   {
    "name": "Ben Albritton",
    "chamber": "senate",
    "district": "27",
-   "district_id": null,
+   "district_id": "027",
    "official_page": "https://flsenate.gov/Senators/2022-2024/S27"
   },
   {
    "name": "Kathleen Passidomo",
    "chamber": "senate",
    "district": "28",
-   "district_id": null,
+   "district_id": "028",
    "official_page": "https://flsenate.gov/Senators/2022-2024/S28"
   },
   {
    "name": "Erin Grall",
    "chamber": "senate",
    "district": "29",
-   "district_id": null,
+   "district_id": "029",
    "official_page": "https://flsenate.gov/Senators/2022-2024/S29"
   },
   {
    "name": "Tina Polsky",
    "chamber": "senate",
    "district": "30",
-   "district_id": null,
+   "district_id": "030",
    "official_page": "https://flsenate.gov/Senators/2022-2024/S30"
   },
   {
    "name": "Gayle Harrell",
    "chamber": "senate",
    "district": "31",
-   "district_id": null,
+   "district_id": "031",
    "official_page": "https://flsenate.gov/Senators/2022-2024/S31"
   },
   {
    "name": "Rosalind Osgood",
    "chamber": "senate",
    "district": "32",
-   "district_id": null,
+   "district_id": "032",
    "official_page": "https://flsenate.gov/Senators/2022-2024/S32"
   },
   {
    "name": "Jonathan Martin",
    "chamber": "senate",
    "district": "33",
-   "district_id": null,
+   "district_id": "033",
    "official_page": "https://flsenate.gov/Senators/2022-2024/S33"
   },
   {
    "name": "Shev Jones",
    "chamber": "senate",
    "district": "34",
-   "district_id": null,
+   "district_id": "034",
    "official_page": "https://flsenate.gov/Senators/2022-2024/S34"
   },
   {
    "name": "Barbara Sharief",
    "chamber": "senate",
    "district": "35",
-   "district_id": null,
+   "district_id": "035",
    "official_page": "https://www.flsenate.gov/Senators/S35"
   },
   {
    "name": "Ileana Garcia",
    "chamber": "senate",
    "district": "36",
-   "district_id": null,
+   "district_id": "036",
    "official_page": "https://flsenate.gov/Senators/2022-2024/S36"
   },
   {
    "name": "Jason Pizzo",
    "chamber": "senate",
    "district": "37",
-   "district_id": null,
+   "district_id": "037",
    "official_page": "https://flsenate.gov/Senators/2022-2024/S37"
   },
   {
    "name": "Alexis Calatayud",
    "chamber": "senate",
    "district": "38",
-   "district_id": null,
+   "district_id": "038",
    "official_page": "https://flsenate.gov/Senators/2022-2024/S38"
   },
   {
    "name": "Ana Maria Rodriguez",
    "chamber": "senate",
    "district": "40",
-   "district_id": null,
+   "district_id": "040",
    "official_page": "https://flsenate.gov/Senators/2022-2024/S40"
   }
  ]
