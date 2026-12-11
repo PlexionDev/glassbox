@@ -105,8 +105,33 @@ def test_county_shapes_cover_every_county_within_budget(st):
     assert ids and len(ids) == len(set(ids)) and all(i.startswith(fips) and len(i) == 5 for i in ids), st
     assert all(f["geometry"]["coordinates"] and f["properties"]["name"] for f in fc["features"]), st
     assert p.stat().st_size <= COUNTY_BUDGET, st
-    if (FULL / "sld_crosswalk.parquet").exists() and st != "CT":  # CT: 2024 planning regions against 2020 counties
+    if (FULL / "sld_crosswalk.parquet").exists():  # CT: its 8 former counties, as the runs and the crosswalk use
         cw = set(pl.scan_parquet(FULL / "sld_crosswalk.parquet")
                  .filter((pl.col("state_fips") == fips) & (pl.col("target_type") == "county"))
                  .select("target_geoid").unique().collect()["target_geoid"])
         assert set(ids) == cw, st
+
+
+def test_connecticut_counties_are_its_eight_former_counties():
+    p = SHAPES / "ct" / "counties.json"
+    if not p.exists():
+        pytest.skip("run `uv run python -m districts.county_shapes --fetch-2020` and `--state CT` first")
+    ids = [f["properties"]["geoid"] for f in json.loads(p.read_text())["features"]]
+    assert ids == [f"09{c:03d}" for c in range(1, 16, 2)]
+    shares = json.loads((SHAPES / "ct" / "county_shares.json").read_text())["chambers"]
+    assert {g for ch in shares.values() for d in ch.values() for g in d} == set(ids)
+
+
+@pytest.mark.skipif(not (FULL / "sld_crosswalk.parquet").exists(), reason="run `make districts` first (large download)")
+def test_nebraska_perkins_county_split_is_the_2020_count():
+    """The 8.6-point gap the bundle builder reported (Senate 044, county 31135) is the ACS 2019-2023 estimate of a
+    900-person county part (895 +/- 135 in district 042), not the crosswalk: the D-081 split is the 2020 count of every
+    block (1,153 in 042 and 1,705 in 044, the county's 2,858 people in the 2020 census)."""
+    x = (pl.scan_parquet(FULL / "sld_crosswalk.parquet")
+         .filter((pl.col("target_type") == "county") & (pl.col("target_geoid") == "31135") & (pl.col("chamber") == "sldu"))
+         .collect().sort("district"))
+    assert x["district"].to_list() == ["042", "044"] and x["pop"].to_list() == [1153, 1705]
+    assert x["share_of_target"].sum() == pytest.approx(1.0, abs=1e-12)
+    blocks = (pl.scan_parquet(FULL / "sld_block_assignment.parquet").filter(pl.col("county") == "31135")
+              .group_by("sldu_district").agg(pl.col("pop").sum(), (pl.col("sldu_assignment") == "bef").all().alias("bef")).collect().sort("sldu_district"))
+    assert blocks["pop"].to_list() == [1153, 1705] and blocks["bef"].all()
