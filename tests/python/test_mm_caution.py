@@ -84,11 +84,16 @@ def test_missing_middle_briefs_drop_the_odds_and_show_the_alternative():
             head = next(i for i, p in enumerate(paras) if p.startswith("**Relative to current law"))
             assert paras[head + 2].startswith(ALT.replace("E-074, ", "")), f"{spec}/{stem}"  # D-428: briefs carry no codes
             assert "Odds:" not in text, f"{spec}/{stem} still has an odds line"
-    rows = [ln for ln in plain((ROOT / "docs/POLICY_SCENARIO_COMPARISON.md").read_text()).splitlines() if ln.startswith("|")]
-    for ln in [x for x in rows if ("Missing-middle benchmark" in x and "of current law" in x) or x.startswith("| HB 2185 |")]:
+    psc = plain((ROOT / "docs/POLICY_SCENARIO_COMPARISON.md").read_text())
+    rows = [ln for ln in psc.splitlines() if ln.startswith("|")]
+    for ln in [x for x in rows if x.startswith("| HB 2185 |")]:
         assert ALT.replace("E-074, ", "") in ln  # freeze-5: the comparison's text carries no decision or experiment codes
-        if "Missing-middle benchmark" in ln:  # D-228 review: the row shows both states, so both alternatives
-            assert "(New Hampshire: about " in ln, ln
+    # D-4xx (docs lane): the missing-middle row points below the table, where the full-width paragraph shows both states'
+    # alternatives (so the row fits its page); D-228 review: both alternatives are shown
+    mm_row = next(x for x in rows if "Missing-middle benchmark" in x and "of current law" in x)
+    assert "Lower estimates below the table." in mm_row, mm_row
+    para = next(p for p in psc.split("\n\n") if p.startswith("Missing middle and HB 2185."))
+    assert ALT.replace("E-074, ", "") in para and "(New Hampshire: about " in para, para
 
 
 def e074_runs() -> dict:

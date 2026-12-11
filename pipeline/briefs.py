@@ -1227,8 +1227,8 @@ def mm_alternative_cell(c: Ctx) -> list[Seg]:
 
 def mm_alternative_row(c: Ctx) -> list[Seg]:
     """D-228 in the comparison's ranking-table row (R16, trimmed for D-287): both states' alternative estimates, fewer words."""
-    return ["Alternative estimate (", Lit("ref", "E-074"), ", held, not adopted): re-tuned to measured city outcomes, Pennsylvania's "
-            "central would be about ", c.n("e074pa", E074_P50, "sig2"), " homes (New Hampshire: about ",
+    return ["Alternative estimate (", Lit("ref", "E-074"), ", held, not adopted): re-tuned to measured city outcomes, Pennsylvania "
+            "would be about ", c.n("e074pa", E074_P50, "sig2"), " homes (New Hampshire: about ",
             c.n("e074nh", E074_P50, "sig2"), ") on the current model version (the Census-basis figures are from an earlier one); "
             "context only, no odds."]
 
