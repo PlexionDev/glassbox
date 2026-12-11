@@ -1,0 +1,327 @@
+{
+ "experiment": "E-201",
+ "decision": "D-4xx (Montana lane)",
+ "result": "pass",
+ "commit": "d16c63cf25283d44d511c399a3026dcca4376233",
+ "ran_utc": "2026-12-10T22:18:00Z",
+ "what": "pipeline/montana_dry_run.py dry-run (guard G-F): the E-201 scoring path end to end in three sparse throwaway clones of this commit, each with its own bare remote and montana-score tracking origin/montana-score: check, forecast, commit and push through the hooks (gitleaks, R20, R11), the shared unlock, the date refusal, the score on synthetic annual state files, the result committed and pushed, a second score refused",
+ "registration_sha256_at_commit": "ca81913ec37dd64b79fe37df6154515a5f00f4cb035d6a588a7d2910ee15b3f3",
+ "synthetic_inputs": "validation/accuracy/e201/dry_run/synthetic_inputs.json",
+ "synthetic_sha256": "1fdf5cce43bb243c26d4632ddbc75b7ba324cd55d5b9ba75cbb90fbc87e6830a",
+ "code_sha256": {
+  "pipeline/montana_score.py": "ead3fb88348b999e91437447ef28a0e335bddb9cbb2aee75644d44252429e3e5",
+  "pipeline/montana_dry_run.py": "6a95d367dce88fcf18a34859bea872bc5d06dc42acf22cd4c23ae6445e6169a1",
+  "pipeline/scoring_unlock.py": "61b79aa13f4f52d1715eb0482fa0169531cc58c520b9f5072d90ebd005f145c4",
+  "tools/prereg_lint.py": "585d62155aca59352af00ab708be29a1475a4cd3645dd49b1da54e1dce392f3c"
+ },
+ "verdicts": {
+  "pass": {
+   "expected": {
+    "M1": "PASS",
+    "M2": "PASS"
+   },
+   "got": {
+    "result": "PASS",
+    "M2": "PASS",
+    "actual": 5100,
+    "upper_bound": 6120,
+    "why": "inside the with-law 80% range and above the no-law median"
+   }
+  },
+  "fail": {
+   "expected": {
+    "M1": "FAIL",
+    "M2": "PASS"
+   },
+   "got": {
+    "result": "FAIL",
+    "M2": "PASS",
+    "actual": 4500,
+    "upper_bound": 6120,
+    "why": "below the with-law 80% range"
+   }
+  },
+  "insufficient": {
+   "expected": {
+    "M1": "INSUFFICIENT EVIDENCE",
+    "M2": "FAIL"
+   },
+   "got": {
+    "result": "INSUFFICIENT EVIDENCE",
+    "M2": "FAIL",
+    "actual": 6115,
+    "upper_bound": 6120,
+    "why": "above the with-law 80% range but within the combined upper bound: the ADU law is in force but not modelled together with the duplex law"
+   }
+  }
+ },
+ "outcomes_read": "synthetic only: five in-memory annual state files per case, every row but the synthetic Montana row poisoned; no network (the source check recorded, not called); no Montana figure exists here",
+ "sealed_material_read": "none: the sealed paths were never checked out in the clones; nothing was listed, hashed or searched",
+ "not_done_here": "G-G: the independent review record of the scoring commit (docs/E201-GG-REVIEWER-BRIEF.md)",
+ "cases": {
+  "pass": [
+   {
+    "step": "sparse clone of the dry-run commit without the sealed paths; bare remote; montana-score tracks origin/montana-score",
+    "ok": true
+   },
+   {
+    "step": "check: the plan and the scorable date; the lock waits for the product freeze; nothing written",
+    "ok": true,
+    "detail": "E-201: window [2027, 2031], scorable from 2032-06-01\n  validation/accuracy/e201/forecast_lock.json is not locked yet (no forecast SHA-256): the forecast is locked at the product freeze\n"
+   },
+   {
+    "step": "score refused with no unlock and a draft registration; nothing read, nothing written",
+    "ok": true,
+    "detail": "E-201 scoring refused:\n  validation/accuracy/e201_scoring_unlock.json does not exist\n"
+   },
+   {
+    "step": "forecast on the two synthetic run files: the forecast file and the lock record, binding the copy's SHA-256",
+    "ok": true,
+    "detail": "b5c2dc27025c83c3a9fe6bbabd2922807ad63b712a4fb7041648c84b74f1a96f  validation/accuracy/e201/forecast.json\n"
+   },
+   {
+    "step": "the test record bundle rebuilt on the copy and the lock record (the R14 number check binds their SHA-256)",
+    "ok": true,
+    "detail": "wrote app/public/bundles/scorecard.json: 13 tests\n changed=app/public/bundles/scorecard.json"
+   },
+   {
+    "step": "commit through the hooks: Rules Gate with gitleaks (R1), the R20 lint of the non-draft copy, R11",
+    "ok": true,
+    "detail": "     \nPASS  R18  No API keys required                      \nPASS  R19  Copy guide: no banned words               \nPASS  R20  Registrations carry test guards G-A to G-G\n            1 registrations linted, 0 grandfathered (before D-338)\n\nRules Gate: all applicable checks passed\nno-inspection rule lifted (D-284): nothing to scan\nPASS  R11  AI-use log updated\n\nRules Gate: all applicable checks passed\n"
+   },
+   {
+    "step": "push to the bare remote through the pre-push hook; the scoring commit is on origin/montana-score",
+    "ok": true
+   },
+   {
+    "step": "score refused before the unlock and review record exist; nothing read",
+    "ok": true,
+    "detail": "E-201 scoring refused:\n  validation/accuracy/e201_scoring_unlock.json does not exist\n"
+   },
+   {
+    "step": "placeholder review record and the unlock commit through the hooks and push",
+    "ok": true,
+    "detail": "     \nPASS  R18  No API keys required                      \nPASS  R19  Copy guide: no banned words               \nPASS  R20  Registrations carry test guards G-A to G-G\n            0 registrations linted, 0 grandfathered (before D-338)\n\nRules Gate: all applicable checks passed\nno-inspection rule lifted (D-284): nothing to scan\nPASS  R11  AI-use log updated\n\nRules Gate: all applicable checks passed\n"
+   },
+   {
+    "step": "the shared unlock is valid: not a draft, R20 lint, review record, G-F commit, montana-score tracking origin/montana-score, clean tree",
+    "ok": true,
+    "detail": "valid\n"
+   },
+   {
+    "step": "the unlock refuses an untracked file (tree not clean)",
+    "ok": true,
+    "detail": "refused:\n  the tree is not clean (modified, staged or untracked files)\n"
+   },
+   {
+    "step": "the real score passes the unlock and the bindings, then refuses before 2032-06-01; nothing fetched or written",
+    "ok": true,
+    "detail": "E-201 score refused, nothing read:\n  not scorable before 2032-06-01 (the 2031 annual file is not public)\n"
+   },
+   {
+    "step": "stub-score: the unlock, the bindings, the five synthetic files from memory (poison rows never parsed), the bars: M1 PASS, M2 PASS",
+    "ok": true,
+    "detail": "a.txt\", \"https://www2.census.gov/econ/bps/State/st2030a.txt\", \"https://www2.census.gov/econ/bps/State/st2031a.txt\"], \"checked\": [\"https://www2.census.gov/econ/bps/State/st2027a.txt\", \"https://www2.census.gov/econ/bps/State/st2028a.txt\", \"https://www2.census.gov/econ/bps/State/st2029a.txt\", \"https://www2.census.gov/econ/bps/State/st2030a.txt\", \"https://www2.census.gov/econ/bps/State/st2031a.txt\"]}\n"
+   },
+   {
+    "step": "the result commits through the hooks and pushes; origin has montana-score only (no main, no phase3/cross-validation)",
+    "ok": true,
+    "detail": "API keys required                      \nPASS  R19  Copy guide: no banned words               \nPASS  R20  Registrations carry test guards G-A to G-G\n            0 registrations linted, 0 grandfathered (before D-338)\n\nRules Gate: all applicable checks passed\nno-inspection rule lifted (D-284): nothing to scan\nPASS  R11  AI-use log updated\n\nRules Gate: all applicable checks passed\n heads=montana-score"
+   },
+   {
+    "step": "a second score is refused (scored once, never rerun)",
+    "ok": true,
+    "detail": "E-201 score refused, nothing read:\n  validation/accuracy/e201/result.json exists: scored once, never rerun\n"
+   },
+   {
+    "readings": {
+     "result": "PASS",
+     "M2": "PASS",
+     "actual": 5100,
+     "upper_bound": 6120,
+     "why": "inside the with-law 80% range and above the no-law median"
+    },
+    "unlock_bound": {
+     "dry_run_commit": true,
+     "scoring_commit": true
+    }
+   }
+  ],
+  "fail": [
+   {
+    "step": "sparse clone of the dry-run commit without the sealed paths; bare remote; montana-score tracks origin/montana-score",
+    "ok": true
+   },
+   {
+    "step": "check: the plan and the scorable date; the lock waits for the product freeze; nothing written",
+    "ok": true,
+    "detail": "E-201: window [2027, 2031], scorable from 2032-06-01\n  validation/accuracy/e201/forecast_lock.json is not locked yet (no forecast SHA-256): the forecast is locked at the product freeze\n"
+   },
+   {
+    "step": "score refused with no unlock and a draft registration; nothing read, nothing written",
+    "ok": true,
+    "detail": "E-201 scoring refused:\n  validation/accuracy/e201_scoring_unlock.json does not exist\n"
+   },
+   {
+    "step": "forecast on the two synthetic run files: the forecast file and the lock record, binding the copy's SHA-256",
+    "ok": true,
+    "detail": "b5c2dc27025c83c3a9fe6bbabd2922807ad63b712a4fb7041648c84b74f1a96f  validation/accuracy/e201/forecast.json\n"
+   },
+   {
+    "step": "the test record bundle rebuilt on the copy and the lock record (the R14 number check binds their SHA-256)",
+    "ok": true,
+    "detail": "wrote app/public/bundles/scorecard.json: 13 tests\n changed=app/public/bundles/scorecard.json"
+   },
+   {
+    "step": "commit through the hooks: Rules Gate with gitleaks (R1), the R20 lint of the non-draft copy, R11",
+    "ok": true,
+    "detail": "     \nPASS  R18  No API keys required                      \nPASS  R19  Copy guide: no banned words               \nPASS  R20  Registrations carry test guards G-A to G-G\n            1 registrations linted, 0 grandfathered (before D-338)\n\nRules Gate: all applicable checks passed\nno-inspection rule lifted (D-284): nothing to scan\nPASS  R11  AI-use log updated\n\nRules Gate: all applicable checks passed\n"
+   },
+   {
+    "step": "push to the bare remote through the pre-push hook; the scoring commit is on origin/montana-score",
+    "ok": true
+   },
+   {
+    "step": "score refused before the unlock and review record exist; nothing read",
+    "ok": true,
+    "detail": "E-201 scoring refused:\n  validation/accuracy/e201_scoring_unlock.json does not exist\n"
+   },
+   {
+    "step": "placeholder review record and the unlock commit through the hooks and push",
+    "ok": true,
+    "detail": "     \nPASS  R18  No API keys required                      \nPASS  R19  Copy guide: no banned words               \nPASS  R20  Registrations carry test guards G-A to G-G\n            0 registrations linted, 0 grandfathered (before D-338)\n\nRules Gate: all applicable checks passed\nno-inspection rule lifted (D-284): nothing to scan\nPASS  R11  AI-use log updated\n\nRules Gate: all applicable checks passed\n"
+   },
+   {
+    "step": "the shared unlock is valid: not a draft, R20 lint, review record, G-F commit, montana-score tracking origin/montana-score, clean tree",
+    "ok": true,
+    "detail": "valid\n"
+   },
+   {
+    "step": "the unlock refuses an untracked file (tree not clean)",
+    "ok": true,
+    "detail": "refused:\n  the tree is not clean (modified, staged or untracked files)\n"
+   },
+   {
+    "step": "the real score passes the unlock and the bindings, then refuses before 2032-06-01; nothing fetched or written",
+    "ok": true,
+    "detail": "E-201 score refused, nothing read:\n  not scorable before 2032-06-01 (the 2031 annual file is not public)\n"
+   },
+   {
+    "step": "stub-score: the unlock, the bindings, the five synthetic files from memory (poison rows never parsed), the bars: M1 FAIL, M2 PASS",
+    "ok": true,
+    "detail": "a.txt\", \"https://www2.census.gov/econ/bps/State/st2030a.txt\", \"https://www2.census.gov/econ/bps/State/st2031a.txt\"], \"checked\": [\"https://www2.census.gov/econ/bps/State/st2027a.txt\", \"https://www2.census.gov/econ/bps/State/st2028a.txt\", \"https://www2.census.gov/econ/bps/State/st2029a.txt\", \"https://www2.census.gov/econ/bps/State/st2030a.txt\", \"https://www2.census.gov/econ/bps/State/st2031a.txt\"]}\n"
+   },
+   {
+    "step": "the result commits through the hooks and pushes; origin has montana-score only (no main, no phase3/cross-validation)",
+    "ok": true,
+    "detail": "API keys required                      \nPASS  R19  Copy guide: no banned words               \nPASS  R20  Registrations carry test guards G-A to G-G\n            0 registrations linted, 0 grandfathered (before D-338)\n\nRules Gate: all applicable checks passed\nno-inspection rule lifted (D-284): nothing to scan\nPASS  R11  AI-use log updated\n\nRules Gate: all applicable checks passed\n heads=montana-score"
+   },
+   {
+    "step": "a second score is refused (scored once, never rerun)",
+    "ok": true,
+    "detail": "E-201 score refused, nothing read:\n  validation/accuracy/e201/result.json exists: scored once, never rerun\n"
+   },
+   {
+    "readings": {
+     "result": "FAIL",
+     "M2": "PASS",
+     "actual": 4500,
+     "upper_bound": 6120,
+     "why": "below the with-law 80% range"
+    },
+    "unlock_bound": {
+     "dry_run_commit": true,
+     "scoring_commit": true
+    }
+   }
+  ],
+  "insufficient": [
+   {
+    "step": "sparse clone of the dry-run commit without the sealed paths; bare remote; montana-score tracks origin/montana-score",
+    "ok": true
+   },
+   {
+    "step": "check: the plan and the scorable date; the lock waits for the product freeze; nothing written",
+    "ok": true,
+    "detail": "E-201: window [2027, 2031], scorable from 2032-06-01\n  validation/accuracy/e201/forecast_lock.json is not locked yet (no forecast SHA-256): the forecast is locked at the product freeze\n"
+   },
+   {
+    "step": "score refused with no unlock and a draft registration; nothing read, nothing written",
+    "ok": true,
+    "detail": "E-201 scoring refused:\n  validation/accuracy/e201_scoring_unlock.json does not exist\n"
+   },
+   {
+    "step": "forecast on the two synthetic run files: the forecast file and the lock record, binding the copy's SHA-256",
+    "ok": true,
+    "detail": "b5c2dc27025c83c3a9fe6bbabd2922807ad63b712a4fb7041648c84b74f1a96f  validation/accuracy/e201/forecast.json\n"
+   },
+   {
+    "step": "the test record bundle rebuilt on the copy and the lock record (the R14 number check binds their SHA-256)",
+    "ok": true,
+    "detail": "wrote app/public/bundles/scorecard.json: 13 tests\n changed=app/public/bundles/scorecard.json"
+   },
+   {
+    "step": "commit through the hooks: Rules Gate with gitleaks (R1), the R20 lint of the non-draft copy, R11",
+    "ok": true,
+    "detail": "     \nPASS  R18  No API keys required                      \nPASS  R19  Copy guide: no banned words               \nPASS  R20  Registrations carry test guards G-A to G-G\n            1 registrations linted, 0 grandfathered (before D-338)\n\nRules Gate: all applicable checks passed\nno-inspection rule lifted (D-284): nothing to scan\nPASS  R11  AI-use log updated\n\nRules Gate: all applicable checks passed\n"
+   },
+   {
+    "step": "push to the bare remote through the pre-push hook; the scoring commit is on origin/montana-score",
+    "ok": true
+   },
+   {
+    "step": "score refused before the unlock and review record exist; nothing read",
+    "ok": true,
+    "detail": "E-201 scoring refused:\n  validation/accuracy/e201_scoring_unlock.json does not exist\n"
+   },
+   {
+    "step": "placeholder review record and the unlock commit through the hooks and push",
+    "ok": true,
+    "detail": "     \nPASS  R18  No API keys required                      \nPASS  R19  Copy guide: no banned words               \nPASS  R20  Registrations carry test guards G-A to G-G\n            0 registrations linted, 0 grandfathered (before D-338)\n\nRules Gate: all applicable checks passed\nno-inspection rule lifted (D-284): nothing to scan\nPASS  R11  AI-use log updated\n\nRules Gate: all applicable checks passed\n"
+   },
+   {
+    "step": "the shared unlock is valid: not a draft, R20 lint, review record, G-F commit, montana-score tracking origin/montana-score, clean tree",
+    "ok": true,
+    "detail": "valid\n"
+   },
+   {
+    "step": "the unlock refuses an untracked file (tree not clean)",
+    "ok": true,
+    "detail": "refused:\n  the tree is not clean (modified, staged or untracked files)\n"
+   },
+   {
+    "step": "the real score passes the unlock and the bindings, then refuses before 2032-06-01; nothing fetched or written",
+    "ok": true,
+    "detail": "E-201 score refused, nothing read:\n  not scorable before 2032-06-01 (the 2031 annual file is not public)\n"
+   },
+   {
+    "step": "stub-score: the unlock, the bindings, the five synthetic files from memory (poison rows never parsed), the bars: M1 INSUFFICIENT EVIDENCE, M2 FAIL",
+    "ok": true,
+    "detail": "a.txt\", \"https://www2.census.gov/econ/bps/State/st2030a.txt\", \"https://www2.census.gov/econ/bps/State/st2031a.txt\"], \"checked\": [\"https://www2.census.gov/econ/bps/State/st2027a.txt\", \"https://www2.census.gov/econ/bps/State/st2028a.txt\", \"https://www2.census.gov/econ/bps/State/st2029a.txt\", \"https://www2.census.gov/econ/bps/State/st2030a.txt\", \"https://www2.census.gov/econ/bps/State/st2031a.txt\"]}\n"
+   },
+   {
+    "step": "the result commits through the hooks and pushes; origin has montana-score only (no main, no phase3/cross-validation)",
+    "ok": true,
+    "detail": "API keys required                      \nPASS  R19  Copy guide: no banned words               \nPASS  R20  Registrations carry test guards G-A to G-G\n            0 registrations linted, 0 grandfathered (before D-338)\n\nRules Gate: all applicable checks passed\nno-inspection rule lifted (D-284): nothing to scan\nPASS  R11  AI-use log updated\n\nRules Gate: all applicable checks passed\n heads=montana-score"
+   },
+   {
+    "step": "a second score is refused (scored once, never rerun)",
+    "ok": true,
+    "detail": "E-201 score refused, nothing read:\n  validation/accuracy/e201/result.json exists: scored once, never rerun\n"
+   },
+   {
+    "readings": {
+     "result": "INSUFFICIENT EVIDENCE",
+     "M2": "FAIL",
+     "actual": 6115,
+     "upper_bound": 6120,
+     "why": "above the with-law 80% range but within the combined upper bound: the ADU law is in force but not modelled together with the duplex law"
+    },
+    "unlock_bound": {
+     "dry_run_commit": true,
+     "scoring_commit": true
+    }
+   }
+  ]
+ }
+}

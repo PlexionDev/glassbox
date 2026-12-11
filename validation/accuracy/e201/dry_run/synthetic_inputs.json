@@ -1,0 +1,342 @@
+{
+ "what": "SYNTHETIC inputs for the E-201 dry run (G-F); no value comes from any real file",
+ "production_run": {
+  "SYNTHETIC": "dry-run run file; no value comes from any real file",
+  "run_id": "synthetic-production",
+  "state_fips": "30",
+  "forecast_years": [
+   2027,
+   2028,
+   2029,
+   2030,
+   2031
+  ],
+  "reproduce": {
+   "command": "node cli/run.ts --state 30",
+   "model_code_sha256": "SYNTHETIC",
+   "panel_flags": "[[\"state\", \"30\"]]"
+  },
+  "baseline": {
+   "five_year_total": {
+    "p10": 4500,
+    "p50": 5000,
+    "p90": 6000
+   }
+  },
+  "scenarios": [
+   {
+    "scenario": "adu_benchmark",
+    "increment_vs_baseline": {
+     "five_year_total": {
+      "p10": 5,
+      "p50": 10,
+      "p90": 20
+     },
+     "by_year": []
+    }
+   },
+   {
+    "scenario": "missing_middle_benchmark",
+    "increment_vs_baseline": {
+     "five_year_total": {
+      "p10": 0,
+      "p50": 300,
+      "p90": 600
+     },
+     "by_year": []
+    }
+   }
+  ],
+  "yearly_outputs": {
+   "state": {
+    "current_law": {
+     "by_year": [
+      {
+       "p10": 900,
+       "p50": 1000,
+       "p90": 1200
+      },
+      {
+       "p10": 900,
+       "p50": 1000,
+       "p90": 1200
+      },
+      {
+       "p10": 900,
+       "p50": 1000,
+       "p90": 1200
+      },
+      {
+       "p10": 900,
+       "p50": 1000,
+       "p90": 1200
+      },
+      {
+       "p10": 900,
+       "p50": 1000,
+       "p90": 1200
+      }
+     ],
+     "five_year_from_years": {
+      "p10": 4600,
+      "p50": 5000,
+      "p90": 5900
+     }
+    },
+    "scenarios": {
+     "adu_benchmark": {
+      "with_reform_by_year": [
+       {
+        "p10": 902,
+        "p50": 1002,
+        "p90": 1202
+       },
+       {
+        "p10": 902,
+        "p50": 1002,
+        "p90": 1202
+       },
+       {
+        "p10": 902,
+        "p50": 1002,
+        "p90": 1202
+       },
+       {
+        "p10": 902,
+        "p50": 1002,
+        "p90": 1202
+       },
+       {
+        "p10": 902,
+        "p50": 1002,
+        "p90": 1202
+       }
+      ],
+      "with_reform_five_year_from_years": {
+       "p10": 4610,
+       "p50": 5010,
+       "p90": 5910
+      }
+     },
+     "missing_middle_benchmark": {
+      "with_reform_by_year": [
+       {
+        "p10": 960,
+        "p50": 1060,
+        "p90": 1260
+       },
+       {
+        "p10": 960,
+        "p50": 1060,
+        "p90": 1260
+       },
+       {
+        "p10": 960,
+        "p50": 1060,
+        "p90": 1260
+       },
+       {
+        "p10": 960,
+        "p50": 1060,
+        "p90": 1260
+       },
+       {
+        "p10": 960,
+        "p50": 1060,
+        "p90": 1260
+       }
+      ],
+      "with_reform_five_year_from_years": {
+       "p10": 4900,
+       "p50": 5300,
+       "p90": 6200
+      }
+     }
+    }
+   }
+  }
+ },
+ "duplex_run": {
+  "SYNTHETIC": "dry-run run file; no value comes from any real file",
+  "run_id": "synthetic-duplex",
+  "state_fips": "30",
+  "forecast_years": [
+   2027,
+   2028,
+   2029,
+   2030,
+   2031
+  ],
+  "reproduce": {
+   "command": "node cli/run.ts --state 30 --set middle_max_units=2",
+   "model_code_sha256": "SYNTHETIC",
+   "panel_flags": "[[\"state\", \"30\"], [\"set\", [\"middle_max_units=2\"]]]"
+  },
+  "baseline": {
+   "five_year_total": {
+    "p10": 4500,
+    "p50": 5000,
+    "p90": 6000
+   }
+  },
+  "scenarios": [
+   {
+    "scenario": "adu_benchmark",
+    "increment_vs_baseline": {
+     "five_year_total": {
+      "p10": 5,
+      "p50": 10,
+      "p90": 20
+     },
+     "by_year": []
+    }
+   },
+   {
+    "scenario": "missing_middle_benchmark",
+    "increment_vs_baseline": {
+     "five_year_total": {
+      "p10": 0,
+      "p50": 200,
+      "p90": 400
+     },
+     "by_year": []
+    }
+   }
+  ],
+  "yearly_outputs": {
+   "state": {
+    "current_law": {
+     "by_year": [
+      {
+       "p10": 900,
+       "p50": 1000,
+       "p90": 1200
+      },
+      {
+       "p10": 900,
+       "p50": 1000,
+       "p90": 1200
+      },
+      {
+       "p10": 900,
+       "p50": 1000,
+       "p90": 1200
+      },
+      {
+       "p10": 900,
+       "p50": 1000,
+       "p90": 1200
+      },
+      {
+       "p10": 900,
+       "p50": 1000,
+       "p90": 1200
+      }
+     ],
+     "five_year_from_years": {
+      "p10": 4600,
+      "p50": 5000,
+      "p90": 5900
+     }
+    },
+    "scenarios": {
+     "adu_benchmark": {
+      "with_reform_by_year": [
+       {
+        "p10": 902,
+        "p50": 1002,
+        "p90": 1202
+       },
+       {
+        "p10": 902,
+        "p50": 1002,
+        "p90": 1202
+       },
+       {
+        "p10": 902,
+        "p50": 1002,
+        "p90": 1202
+       },
+       {
+        "p10": 902,
+        "p50": 1002,
+        "p90": 1202
+       },
+       {
+        "p10": 902,
+        "p50": 1002,
+        "p90": 1202
+       }
+      ],
+      "with_reform_five_year_from_years": {
+       "p10": 4610,
+       "p50": 5010,
+       "p90": 5910
+      }
+     },
+     "missing_middle_benchmark": {
+      "with_reform_by_year": [
+       {
+        "p10": 940,
+        "p50": 1040,
+        "p90": 1240
+       },
+       {
+        "p10": 940,
+        "p50": 1040,
+        "p90": 1240
+       },
+       {
+        "p10": 940,
+        "p50": 1040,
+        "p90": 1240
+       },
+       {
+        "p10": 940,
+        "p50": 1040,
+        "p90": 1240
+       },
+       {
+        "p10": 940,
+        "p50": 1040,
+        "p90": 1240
+       }
+      ],
+      "with_reform_five_year_from_years": {
+       "p10": 4800,
+       "p50": 5200,
+       "p90": 6100
+      }
+     }
+    }
+   }
+  }
+ },
+ "cases": {
+  "pass": {
+   "montana_row_units_1_each_year": 1003,
+   "other_units_each_year": 17,
+   "five_year_total": 5100,
+   "expected_M1": "PASS",
+   "expected_M2": "PASS",
+   "why": "inside the with-law range and above the no-law median"
+  },
+  "fail": {
+   "montana_row_units_1_each_year": 883,
+   "other_units_each_year": 17,
+   "five_year_total": 4500,
+   "expected_M1": "FAIL",
+   "expected_M2": "PASS",
+   "why": "below the with-law range; inside the published no-law range (inclusive at P10)"
+  },
+  "insufficient": {
+   "montana_row_units_1_each_year": 1206,
+   "other_units_each_year": 17,
+   "five_year_total": 6115,
+   "expected_M1": "INSUFFICIENT EVIDENCE",
+   "expected_M2": "FAIL",
+   "why": "above the with-law range but within U = W90 + A90; above the published no-law range"
+  }
+ },
+ "other_rows": "states 01, 16, 29, 31 and 56 carry POISON in every measure (a parse of them raises)"
+}

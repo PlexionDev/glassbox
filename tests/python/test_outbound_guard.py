@@ -74,6 +74,8 @@ GIT_REMOTE_ALLOW = {
                                                "clone of a local path, no remote reached)",
     ("pipeline/spokane_score.py", "clone"): "E-196 dry run only (D-418): clones this checkout into a throwaway local folder (git "
                                             "clone of a local path, no remote reached)",
+    ("pipeline/montana_dry_run.py", "clone"): "E-201 dry run only (D-4xx (Montana lane)): clones this checkout into throwaway local "
+                                              "folders (git clone of a local path, no remote reached; pushes go to their own local bare remotes)",
 }
 # Process calls whose command is built in a variable: each file and what the variable holds (checked by hand, 2026-10-18).
 VARIABLE_CMD = {

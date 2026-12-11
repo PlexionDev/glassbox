@@ -211,3 +211,16 @@ def test_r20_fails_a_new_registration_without_guards(tmp_path, monkeypatch):
     res = rules_check.r20_guards(sorted(texts))
     assert res.status == "FAIL"
     assert res.details == ["validation/registrations/e189_registration.json: no guards block (G-A to G-G, D-338)"]
+
+
+def test_the_default_file_list_skips_every_sealed_path():
+    """The no-argument mode lists no file under a sealed path; checked against the guards' own list, without opening,
+    listing or hashing any sealed file (D-4xx (Montana lane))."""
+    sealed = lint.sealed_paths()
+    from pipeline import sealed as guard, spokane_score
+    root = Path(lint.ROOT)
+    assert guard.SEALED_FILE.relative_to(root).as_posix() in sealed
+    assert set(spokane_score.SEALED_PATHS) <= set(sealed)
+    paths = lint.repo_registrations()
+    assert paths and not [p for p in paths if lint.is_sealed_path(p, sealed)]
+    assert lint.is_sealed_path(sealed[0] + "/x.json", sealed) and not lint.is_sealed_path(sealed[0] + "x/y.json", sealed)

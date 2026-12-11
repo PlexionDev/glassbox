@@ -35,6 +35,7 @@ Usage:  uv run --frozen python tools/prereg_lint.py [PATH ...]     (no PATH: eve
 
 from __future__ import annotations
 
+import ast
 import json
 import re
 import subprocess
@@ -311,10 +312,34 @@ def lint_text(path: str, text: str, commit_exists: Callable[[str], bool] | None 
     return sc, (lint_record(rec, commit_exists) if sc == "lint" else [])
 
 
+def sealed_paths(root: Path = ROOT) -> tuple[str, ...]:
+    """The sealed and locked paths as the guards already define them, read from their sources, never from the sealed
+    files: the repo-root .ignore (pipeline/sealed.py SEALED_FILE and pipeline/crossval.py LOCK_FILE, kept in step by
+    tests/python/test_ignore_sealed.py) and pipeline/spokane_score.py SEALED_PATHS (parsed from its source, no import)."""
+    out: list[str] = []
+    ign = root / ".ignore"
+    if ign.is_file():
+        out += [ln.strip().lstrip("/").rstrip("/") for ln in ign.read_text().splitlines()
+                if ln.strip() and not ln.lstrip().startswith(("#", "!"))]
+    src = root / "pipeline/spokane_score.py"
+    if src.is_file():
+        for node in ast.parse(src.read_text()).body:
+            if isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "SEALED_PATHS" for t in node.targets):
+                out += [str(v).rstrip("/") for v in ast.literal_eval(node.value)]
+    return tuple(dict.fromkeys(out))
+
+
+def is_sealed_path(path: str, sealed: tuple[str, ...]) -> bool:
+    return any(path == s or path.startswith(s + "/") for s in sealed)
+
+
 def repo_registrations(root: Path = ROOT) -> list[str]:
-    out = subprocess.run(["git", "-C", str(root), "ls-files", "--cached", "--others", "--exclude-standard"],
-                         capture_output=True, text=True, check=True).stdout.split("\n")
-    return sorted(f for f in out if f and is_registration(f) and (root / f).is_file())
+    """Every registration git lists, the sealed paths excluded by pathspec (git never lists them, nothing reads them).
+    Run with no file argument, the lint therefore never opens a file under a sealed folder (D-4xx (Montana lane))."""
+    sealed = sealed_paths(root)
+    out = subprocess.run(["git", "-C", str(root), "ls-files", "--cached", "--others", "--exclude-standard", "--", ".",
+                          *(f":(exclude){s}" for s in sealed)], capture_output=True, text=True, check=True).stdout.split("\n")
+    return sorted(f for f in out if f and not is_sealed_path(f, sealed) and is_registration(f) and (root / f).is_file())
 
 
 def main(argv: list[str]) -> int:

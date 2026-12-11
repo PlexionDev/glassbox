@@ -60,14 +60,13 @@ def test_registration_sha256_is_recorded_beside_it():
     assert rows["E-201"]["registration_sha256"] == want and rows["E-201"]["registration"] == M.REGISTRATION
 
 
-def test_registration_passes_protocol_v2_and_the_guard_lint_except_the_dry_run_left_for_later():
+def test_registration_passes_protocol_v2_and_the_full_guard_lint_but_stays_a_draft_until_gg():
     assert protocol_v2.check_registration(REG) == []
     lint = _lint()
-    assert lint.scope(M.REGISTRATION, REG) == "draft"  # G-F and G-G are the coordinator's, completed later
-    assert lint.lint_record(REG, lambda s: True) == ["G-F: dry_run_commit must be a 40-hex commit"]
-    done = json.loads(json.dumps(REG))
-    done["guards"]["G-F"]["dry_run_commit"] = "a" * 40
-    assert lint.lint_record(done, lambda s: True) == []
+    # G-F completed by amendment 1 (the dry-run commit exists here); still a draft until the independent G-G review
+    assert lint.scope(M.REGISTRATION, REG) == "draft" and "not yet cleared for scoring" in REG["status"]
+    assert lint.lint_record(REG, lint.git_commit_exists(ROOT)) == []
+    assert REG["guards"]["G-F"]["record"] == "validation/accuracy/e201/dry_run.json"
 
 
 def test_each_law_is_its_own_arm_and_both_measures_are_separate():

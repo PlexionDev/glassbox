@@ -1,5 +1,5 @@
 {
- "status": "DRAFT under the R20 lint only until the coordinator completes G-F (the dry run of the scoring path) and G-G (the review record of the scoring commit); both are completed later by amendment and change no other field. Everything else is fixed and registered now (M1's fail side amended on the coordinator's review before the first commit), before any outcome exists: the measures, the window, the data source, the forecast commands, the pass bars and what counts as inconclusive. Committed and pushed on f6/montana with its SHA-256 recorded beside it (validation/registrations/e201_registration.sha256) and in the experiment log. A draft is never scored (pipeline/scoring_unlock.py refuses a draft)",
+ "status": "DRAFT under the R20 lint only until G-G (the independent review record of the scoring commit, validation/reviews/<commit>.json with the verdict 'cleared for scoring'); not yet cleared for scoring. Amendment 1 (2026-12-10, D-4xx (Montana lane)) completes G-F only: the dry run of the scoring path ran on commit d16c63cf on synthetic data and passed (validation/accuracy/e201/dry_run.json); it changes no other field. Everything else is fixed and registered as first committed (1f79ab503, SHA-256 ca81913e..., superseded by this amendment's SHA-256 recorded in validation/registrations/e201_registration.sha256), before any outcome exists: the measures, the window, the data source, the forecast commands, the pass bars and what counts as inconclusive (M1's fail side amended on the coordinator's review before the first commit). G-G is completed later by amendment and changes no other field. A draft is never scored (pipeline/scoring_unlock.py refuses a draft)",
  "protocol": "validation/protocol_v2.json",
  "protocol_version": "2.4",
  "protocol_sha256": "6e9db91f369c2efc4aeeb0ccc21320462832d71636f646debb4d4002be4845d2",
@@ -333,8 +333,8 @@
    ]
   },
   "G-F": {
-   "dry_run_commit": null,
-   "dataset": "to be completed by the coordinator before scoring: synthetic run files and synthetic annual state files in the Building Permits Survey layout, every row but a synthetic Montana row carrying poison, run through pipeline.montana_score in a throwaway clone with its own bare remote",
+   "dry_run_commit": "d16c63cf25283d44d511c399a3026dcca4376233",
+   "dataset": "synthetic only (validation/accuracy/e201/dry_run/synthetic_inputs.json): two synthetic run files shaped like cli/run.ts output for state 30 (production, and duplex with middle_max_units=2) and, per case, five in-memory annual state files in the Building Permits Survey layout in which every row but a synthetic Montana row carries poison; run through pipeline.montana_score (check, forecast, score) by pipeline/montana_dry_run.py in three sparse throwaway clones of the dry-run commit, each with its own bare remote and montana-score tracking origin/montana-score; the sealed paths were never checked out; no network (the source check recorded, not called)",
    "steps": [
     "commit",
     "push",
@@ -342,7 +342,10 @@
     "branch_tracking",
     "unlock"
    ],
-   "status": "to be completed later (amendment): the dry-run commit is recorded here before scoring; until then this file is a draft and the unlock refuses"
+   "status": "completed by amendment 1 (2026-12-10); the unlock checks that its dry_run_commit equals this one",
+   "record": "validation/accuracy/e201/dry_run.json",
+   "result": "pass, three clones of 15 steps each, 2026-12-10: check; score refused without an unlock; forecast and lock on the synthetic runs; the test record bundle rebuilt; commit through the hooks (gitleaks, R20 on a non-draft copy with this dry_run_commit, R11) and push; score refused before the unlock; placeholder review record and unlock committed and pushed; the shared unlock valid, and refused on an untracked file; the real score refused before 2032-06-01; the score at 2032-06-01 on synthetic files ended M1 PASS / M2 PASS (5,100), M1 FAIL / M2 PASS (4,500) and M1 INSUFFICIENT EVIDENCE / M2 FAIL (6,115, between W90 and U) as expected; result committed and pushed to montana-score only; a second score refused",
+   "phase2_note": "the dry run found that the test record bundle (app/public/bundles/scorecard.json) cites this registration's and the lock record's SHA-256, so the phase 2 lock commit must rebuild it (node app/scripts/build-scorecard.ts) or the Rules Gate number check refuses"
   },
   "G-G": {
    "review_record": "validation/reviews/<commit>.json",
