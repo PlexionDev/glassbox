@@ -312,30 +312,239 @@
    }
   }
  },
- "cases": {
-  "pass": {
-   "montana_row_units_1_each_year": 1003,
-   "other_units_each_year": 17,
-   "five_year_total": 5100,
-   "expected_M1": "PASS",
-   "expected_M2": "PASS",
-   "why": "inside the with-law range and above the no-law median"
+ "duplex_run_zero_lever": {
+  "SYNTHETIC": "dry-run run file; no value comes from any real file",
+  "run_id": "synthetic-duplex",
+  "state_fips": "30",
+  "forecast_years": [
+   2027,
+   2028,
+   2029,
+   2030,
+   2031
+  ],
+  "reproduce": {
+   "command": "node cli/run.ts --state 30 --set middle_max_units=2",
+   "model_code_sha256": "SYNTHETIC",
+   "panel_flags": "[[\"state\", \"30\"], [\"set\", [\"middle_max_units=2\"]]]"
   },
-  "fail": {
+  "baseline": {
+   "five_year_total": {
+    "p10": 4500,
+    "p50": 5000,
+    "p90": 6000
+   }
+  },
+  "scenarios": [
+   {
+    "scenario": "adu_benchmark",
+    "increment_vs_baseline": {
+     "five_year_total": {
+      "p10": 5,
+      "p50": 10,
+      "p90": 20
+     },
+     "by_year": []
+    }
+   },
+   {
+    "scenario": "missing_middle_benchmark",
+    "increment_vs_baseline": {
+     "five_year_total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "by_year": []
+    }
+   }
+  ],
+  "yearly_outputs": {
+   "state": {
+    "current_law": {
+     "by_year": [
+      {
+       "p10": 900,
+       "p50": 1000,
+       "p90": 1200
+      },
+      {
+       "p10": 900,
+       "p50": 1000,
+       "p90": 1200
+      },
+      {
+       "p10": 900,
+       "p50": 1000,
+       "p90": 1200
+      },
+      {
+       "p10": 900,
+       "p50": 1000,
+       "p90": 1200
+      },
+      {
+       "p10": 900,
+       "p50": 1000,
+       "p90": 1200
+      }
+     ],
+     "five_year_from_years": {
+      "p10": 4600,
+      "p50": 5000,
+      "p90": 5900
+     }
+    },
+    "scenarios": {
+     "adu_benchmark": {
+      "with_reform_by_year": [
+       {
+        "p10": 902,
+        "p50": 1002,
+        "p90": 1202
+       },
+       {
+        "p10": 902,
+        "p50": 1002,
+        "p90": 1202
+       },
+       {
+        "p10": 902,
+        "p50": 1002,
+        "p90": 1202
+       },
+       {
+        "p10": 902,
+        "p50": 1002,
+        "p90": 1202
+       },
+       {
+        "p10": 902,
+        "p50": 1002,
+        "p90": 1202
+       }
+      ],
+      "with_reform_five_year_from_years": {
+       "p10": 4610,
+       "p50": 5010,
+       "p90": 5910
+      }
+     },
+     "missing_middle_benchmark": {
+      "with_reform_by_year": [
+       {
+        "p10": 900,
+        "p50": 1000,
+        "p90": 1200
+       },
+       {
+        "p10": 900,
+        "p50": 1000,
+        "p90": 1200
+       },
+       {
+        "p10": 900,
+        "p50": 1000,
+        "p90": 1200
+       },
+       {
+        "p10": 900,
+        "p50": 1000,
+        "p90": 1200
+       },
+       {
+        "p10": 900,
+        "p50": 1000,
+        "p90": 1200
+       }
+      ],
+      "with_reform_five_year_from_years": {
+       "p10": 4600,
+       "p50": 5000,
+       "p90": 5900
+      }
+     }
+    }
+   }
+  }
+ },
+ "model_code_sha256": "set in each clone to the hash computed at its freeze tag",
+ "header": [
+  "Survey,FIPS,Region,Division,State,1-unit,,,2-units,,,3-4 units,,,5+ units,,,1-unit rep,,,2-units rep,,,3-4 units rep,,,5+ units rep,,",
+  "Date,State,Code,Code,Name,Bldgs,Units,Value,Bldgs,Units,Value,Bldgs,Units,Value,Bldgs,Units,Value,Bldgs,Units,Value,Bldgs,Units,Value,Bldgs,Units,Value,Bldgs,Units,Value"
+ ],
+ "cases": {
+  "pass_at_w90": {
+   "montana_row_units_1_each_year": 1203,
+   "other_units_each_year": 17,
+   "five_year_total": 6100,
+   "lever_each_year": 40,
+   "not_posted_years": [],
+   "expected_M1": "PASS",
+   "expected_M2": "FAIL",
+   "why": "at W90 exactly (inclusive) and above the no-law median; above the published no-law range"
+  },
+  "fail_below_w10": {
    "montana_row_units_1_each_year": 883,
    "other_units_each_year": 17,
    "five_year_total": 4500,
+   "lever_each_year": 40,
+   "not_posted_years": [],
    "expected_M1": "FAIL",
    "expected_M2": "PASS",
-   "why": "below the with-law range; inside the published no-law range (inclusive at P10)"
+   "why": "below W10; at the published no-law P10 exactly (inclusive)"
   },
-  "insufficient": {
+  "fail_above_u": {
+   "montana_row_units_1_each_year": 1208,
+   "other_units_each_year": 17,
+   "five_year_total": 6125,
+   "lever_each_year": 40,
+   "not_posted_years": [],
+   "expected_M1": "FAIL",
+   "expected_M2": "FAIL",
+   "why": "above U = W90 + A90"
+  },
+  "insufficient_above_range": {
    "montana_row_units_1_each_year": 1206,
    "other_units_each_year": 17,
    "five_year_total": 6115,
+   "lever_each_year": 40,
+   "not_posted_years": [],
    "expected_M1": "INSUFFICIENT EVIDENCE",
    "expected_M2": "FAIL",
-   "why": "above the with-law range but within U = W90 + A90; above the published no-law range"
+   "why": "above W90 but within U (the ADU law not modelled together)"
+  },
+  "insufficient_no_direction": {
+   "montana_row_units_1_each_year": 943,
+   "other_units_each_year": 17,
+   "five_year_total": 4800,
+   "lever_each_year": 40,
+   "not_posted_years": [],
+   "expected_M1": "INSUFFICIENT EVIDENCE",
+   "expected_M2": "PASS",
+   "why": "at W10 exactly (inclusive) but not above the no-law median"
+  },
+  "insufficient_zero_lever": {
+   "montana_row_units_1_each_year": 1003,
+   "other_units_each_year": 17,
+   "five_year_total": 5100,
+   "lever_each_year": 0,
+   "not_posted_years": [],
+   "expected_M1": "INSUFFICIENT EVIDENCE",
+   "expected_M2": "PASS",
+   "why": "inside the range, the lever's added-homes median is 0 (no direction to test)"
+  },
+  "not_posted": {
+   "montana_row_units_1_each_year": 1003,
+   "other_units_each_year": 17,
+   "five_year_total": null,
+   "lever_each_year": 40,
+   "not_posted_years": [
+    2031
+   ],
+   "expected_M1": "INSUFFICIENT EVIDENCE (data not published)",
+   "expected_M2": "NO VERDICT (data not published)",
+   "why": "the 2031 file answers 404: the score waits before 2033-06-01, then ends as not published"
   }
  },
  "other_rows": "states 01, 16, 29, 31 and 56 carry POISON in every measure (a parse of them raises)"

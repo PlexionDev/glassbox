@@ -7149,17 +7149,17 @@
    "hypothesis": "The frozen product version's five-year Montana forecast covers the actual 2027 to 2031 permit total: inside the 80% range with the duplex law, and above the middle forecast without the laws.",
    "role": "test",
    "change": "None to the model. Arms: the no-law path; with SB 323 (the missing-middle lever at duplex terms, middle_max_units = 2); with SB 528 (the ADU lever, reported only). No both-laws arm (D-442).",
-   "decisions": "D-4xx (Montana lane)",
+   "decisions": "D-490 (amendments D-493, D-495; scorer fixes D-494)",
    "expected": "Registered before any outcome exists; no expectation is tuned to any result.",
-   "rule": "M1 (primary): PASS if the actual 2027 to 2031 total is inside the with-SB 323 80% range and above the no-law median; FAIL if below that range, or above U = with-SB 323 P90 + the SB 528 arm's added-homes P90; INSUFFICIENT EVIDENCE if above the range but within U (both laws are in force but cannot be run together in the frozen version), if inside but not above the no-law median, or if the files are not posted by 2033-06-01. M2 (separate): the published no-law 80% range covers the actual, PASS or FAIL. Scorable from 2032-06-01 (Census BPS annual state files 2027 to 2031). Scored once.",
+   "rule": "M1 (primary): PASS if the actual 2027 to 2031 total is inside the with-SB 323 80% range and above the no-law median; FAIL if below that range, or above U = with-SB 323 P90 + the SB 528 arm's added-homes P90; INSUFFICIENT EVIDENCE if above the range but within U (both laws are in force but cannot be run together in the frozen version), if inside but not above the no-law median, if inside and the duplex law's added-homes median is zero or less, or if a file is still not posted (HTTP 404) on 2033-06-01. The checks run in a registered order; the outcome is the Montana row of the state files. M2 (separate): the published no-law 80% range covers the actual, PASS or FAIL. Scorable from 2032-06-01 (Census BPS annual state files 2027 to 2031). Scored once.",
    "registered": "2026-12-10",
    "protocol": "validation/protocol_v2.json",
    "registration": "validation/registrations/e201_registration.json",
-   "registration_sha256": "3de9f6e4af28a567a6ec326aac338d2092c544780f5a2dbc2b8bc0768e192eb6",
+   "registration_sha256": "bbf1935461dbc50ed97b1fab9f5f6d96aee6ceaa86c0c8ea458f30dfe2d1557d",
    "before": {},
    "after": {},
    "decision": "pending",
-   "note": "Registered as a draft; G-F (dry run) completed by amendment 1 (dry run on d16c63cf, pass on synthetic data: validation/accuracy/e201/dry_run.json; registration SHA-256 ca81913e... superseded by 3de9f6e4...); G-G (independent review of the scoring commit) still to come, so not yet cleared for scoring. The forecast itself is locked at the product freeze (phase 2): its file and SHA-256 go into validation/accuracy/e201/forecast_lock.json, pushed before the repository goes public. No Montana outcome was read or fetched."
+   "note": "Registered 2026-12-10. G-F (dry run) completed by amendment 1 and redone on the fixed scorer for amendment 2 (seven synthetic cases on fc4761c3, every M1 branch and the not-posted rule, all as expected: validation/accuracy/e201/dry_run.json). An independent pre-lock review asked for fixes before any lock; they are in D-494 (scorer, one-time lock, pinned inputs and scoring code, file layout check, not-posted rule) and amendment 2 (D-495), which lifts the draft and registers the check order, the not-posted rule and the latest lock date (2026-12-31). Registration SHA-256 ca81913e..., then 3de9f6e4..., now bbf19354.... At scoring the shared unlock also needs the review record of the scoring commit. The forecast is locked once at the product freeze with one command (validation/accuracy/e201/forecast_lock.json). No Montana outcome was read or fetched."
   }
  ]
 }

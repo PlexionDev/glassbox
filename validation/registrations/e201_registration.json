@@ -1,11 +1,11 @@
 {
- "status": "DRAFT under the R20 lint only until G-G (the independent review record of the scoring commit, validation/reviews/<commit>.json with the verdict 'cleared for scoring'); not yet cleared for scoring. Amendment 1 (2026-12-10, D-4xx (Montana lane)) completes G-F only: the dry run of the scoring path ran on commit d16c63cf on synthetic data and passed (validation/accuracy/e201/dry_run.json); it changes no other field. Everything else is fixed and registered as first committed (1f79ab503, SHA-256 ca81913e..., superseded by this amendment's SHA-256 recorded in validation/registrations/e201_registration.sha256), before any outcome exists: the measures, the window, the data source, the forecast commands, the pass bars and what counts as inconclusive (M1's fail side amended on the coordinator's review before the first commit). G-G is completed later by amendment and changes no other field. A draft is never scored (pipeline/scoring_unlock.py refuses a draft)",
+ "status": "REGISTERED 2026-12-10, amendment 2 (D-495), before the freeze tag and before any lock: registered by the commit that first held it (1f79ab503, SHA-256 ca81913e...), amendment 1 (D-493: G-F, SHA-256 3de9f6e4...) and this amendment, which lifts DRAFT after the independent pre-lock review and its fixes. Fixed before any outcome exists: the measures and their check order, the window, the data source and file layout, the not-posted rule, the lock rules and latest lock date, the forecast commands, the pass bars and what counts as inconclusive. This file is never edited after the lock: the lock record binds its SHA-256, and the scorer refuses if it changes. G-G is met at scoring only by the review record of the scoring commit (validation/reviews/<scoring_commit>.json, verdict 'cleared for scoring'), which the shared unlock requires; a missing or other verdict refuses the score",
  "protocol": "validation/protocol_v2.json",
  "protocol_version": "2.4",
  "protocol_sha256": "6e9db91f369c2efc4aeeb0ccc21320462832d71636f646debb4d4002be4845d2",
  "experiment": "E-201",
  "registered": "2026-12-10",
- "decision": "D-4xx (Montana lane)",
+ "decision": "D-490 (amendments D-493, D-495; scorer fixes D-494)",
  "ruling": {
   "by": "Paul",
   "date": "2026-12-10",
@@ -70,15 +70,17 @@
   "last_year_release": "the 2031 annual file, expected in the Census Bureau's annual release in spring 2032 (annual files usually post in May)",
   "scorable_from": "2032-06-01",
   "scorable_rule": "the first day of the month after the usual release, the project's public-date rule for Building Permits Survey annual files (D-072: BPS county files public from June). The scorer refuses before this date and until all five annual state files are posted",
-  "not_posted_rule": "if all five files are not posted by 2033-06-01, the test ends INSUFFICIENT EVIDENCE (data not published), recorded once",
-  "no_interim_score": "no reading of any year of the window is taken before the score: no partial-window or monthly look, so the score is taken once on the full five years"
+  "not_posted_rule": "a file is not posted only when its URL answers HTTP 404. Before 2033-06-01 a 404 for any of the five files makes the score wait: nothing is parsed or written. On or after 2033-06-01, a 404 for any of the five files ends the test INSUFFICIENT EVIDENCE (data not published), recorded once in the result with the download records: M1 takes that verdict, M2 has no verdict ('NO VERDICT (data not published)'), and no Montana row is parsed from any file. Any other HTTP status, a network error or a server refusal page refuses (the score waits) and never counts as not posted",
+  "no_interim_score": "no reading of any year of the window is taken before the score: no partial-window or monthly look, so the score is taken once on the full five years",
+  "score_date_note": "the score is taken once; a run that refuses (the score waits) reads and writes nothing, so the first run that passes every check is the score"
  },
  "forecast": {
-  "version": "the frozen product version: the model version the coordinator tags at the product freeze for legislators (the tag and its commit are written into the lock record at phase 2; D-374 keeps Montana sealed for that version)",
+  "version": "the frozen product version: the model version the coordinator tags at the product freeze for legislators; the decision record of the product freeze names the tag, and the lock record carries the tag and its commit (D-374 keeps Montana sealed for that version)",
   "commands": [
    "1. GLASSBOX_ARCHIVE=0 node cli/run.ts --state 30 --out-dir outputs/e201/production   (the production run: no-law path, ADU lever, missing-middle benchmark)",
    "2. GLASSBOX_ARCHIVE=0 node cli/run.ts --state 30 --set middle_max_units=2 --out-dir outputs/e201/duplex   (the same run with the missing-middle lever at duplex terms, SB 323's form)",
-   "3. uv run --frozen python -m pipeline.montana_score forecast --production outputs/e201/production/run_30.json --duplex outputs/e201/duplex/run_30.json --freeze-tag <tag>   (writes the forecast file and the lock record, prints the forecast file's SHA-256)"
+   "3. uv run --frozen python -m pipeline.montana_score lock --production outputs/e201/production/run_30.json --duplex outputs/e201/duplex/run_30.json --freeze-tag <tag>   (the one lock command: writes the forecast file, copies of the two run files, the data/processed manifest and the lock record, rebuilds the test record bundle, stages them together and prints the forecast file's SHA-256)",
+   "4. the lock commit through the hooks, then push; then montana-score is created at the lock commit and pushed (see scoring.branch_creation)"
   ],
   "checkout": "a clean checkout at the freeze tag, packages installed from package-lock.json and app/package-lock.json (npm ci) and Python from uv.lock (uv run --frozen), data/processed as shipped with the freeze",
   "pairing_check": "the forecast step refuses unless both runs are Montana (30), report 2027 to 2031, carry the same model code hash, and have identical no-law paths (published five-year range and by-year paths), so the two with-law arms share one no-law path draw for draw; and unless the duplex run's settings show middle_max_units=2 and the production run overrides nothing",
@@ -92,20 +94,36 @@
    "forecast": "validation/accuracy/e201/forecast.json",
    "lock_record": "validation/accuracy/e201/forecast_lock.json"
   },
-  "fingerprint": "phase 2 writes the forecast file, computes its SHA-256 (sha256sum validation/accuracy/e201/forecast.json) and stores it, with the freeze tag and commit, the run IDs, the lock date (UTC) and the forecast's P10, P50 and P90, in the lock record validation/accuracy/e201/forecast_lock.json, which the test record shows as 'locked at the product freeze'. This registration file is not edited at phase 2, so its own SHA-256 stays the one recorded today; the lock record binds this registration's SHA-256. Both are committed and pushed before the repository goes public, and the coordinator emails Paul the pre-registration note (hash, branch, push time, path, P10, P50, P90, SHA-256)",
-  "forecast_values": "not stated in this registration: the frozen version does not exist yet. They are fixed by the frozen version, the commands above and its shipped data, and are written to the forecast file at the freeze, before any outcome year is published"
+  "fingerprint": "phase 2 runs the lock command, which writes the forecast file and stores its SHA-256 with everything in lock_rules in the lock record validation/accuracy/e201/forecast_lock.json, which the test record shows as 'locked at the product freeze'. This registration file is not edited at phase 2 or after; the lock record binds its SHA-256. All of it is committed in one commit and pushed before the repository goes public, and the coordinator emails Paul the pre-registration note (hash, branch, push time, path, P10, P50, P90, SHA-256)",
+  "forecast_values": "not stated in this registration: the frozen version does not exist yet. They are fixed by the frozen version, the commands above and its shipped data, and are written to the forecast file at the freeze, before any outcome year is published",
+  "latest_lock_date": "2026-12-31",
+  "lock_rules": [
+   "the lock is made once, at the product freeze, on or before 2026-12-31 (before any 2027 permit figure exists); `lock` refuses after that date",
+   "`lock` refuses unless this registration is not a draft and matches its recorded SHA-256, no lock exists now or in git history, HEAD is the freeze tag's commit, the tree is clean, the two runs pass the pairing check, carry the model code hash computed at the tag (the cli/run.ts rule: SHA-256 over model/src/*.ts, first 16 hex), have whole-number quantiles and an ADU added-homes P90 that is not negative; it writes nothing unless every check holds",
+   "the lock record holds the freeze tag and commit, a clean tree at the tag, the model code hash, the SHA-256 of the forecast file, of both run files (committed beside it in validation/accuracy/e201/runs/), of the data/processed manifest (validation/accuracy/e201/data_manifest.json) and of the eight scoring-path files (pipeline/montana_score.py, pipeline/montana_dry_run.py, pipeline/scoring_unlock.py, tools/prereg_lint.py, pipeline/http.py, pipeline/source_access.py, pipeline/release_archive.py, pipeline/bandwidth.py), and this registration's SHA-256",
+   "the score refuses unless the forecast, run copies and manifest were each added by exactly one commit, the same commit that filled the lock record and the last to touch it, dated on or before 2026-12-31, an ancestor of HEAD, with none of them changed since; unless the tag points at the recorded commit, the model code at that commit equals the lock's and the forecast's, the forecast rebuilt from the run copies equals the locked forecast and the manifest matches; and unless each pinned file at HEAD has its locked SHA-256"
+  ]
  },
  "measures": {
-  "outcome": "Y = Montana's housing units authorized by building permits in 2027, 2028, 2029, 2030 and 2031 summed, all building types (Building Permits Survey units in 1-unit, 2-unit, 3 and 4 unit and 5 or more unit buildings), estimates with imputation, from the five annual state files as posted when the score is run",
+  "outcome": "Y = Montana's housing units authorized by building permits in 2027, 2028, 2029, 2030 and 2031 summed, all building types (Building Permits Survey units in 1-unit, 2-unit, 3 and 4 unit and 5 or more unit buildings), estimates with imputation, read from the Montana row (FIPS 30) of each of the five annual state files as the Census Bureau posts them; not a sum of the county files",
   "M1_primary": {
    "name": "the duplex law arm",
    "forecast": "with_sb323_duplex: the with-law five-year 80% range (W10 to W90, with_reform_five_year_from_years P10 and P90) and the paired no-law median N50 (current_law.five_year_from_years P50); and A90, the SB 528 arm's added homes, five-year P90 (scenarios[adu_benchmark].increment_vs_baseline.five_year_total.p90, production run)",
    "pass": "PASS if W10 <= Y <= W90 AND Y > N50 (inside the with-law 80% range and above the middle forecast without the laws: the direction of the effect). Unchanged",
    "fail": "FAIL if Y < W10, or if Y > U = W90 + A90",
-   "inconclusive": "INSUFFICIENT EVIDENCE if (a) W90 < Y <= U: above the with-SB 323 range but within the combined upper bound, because both laws are in force, so Y holds the ADU law's homes too, while the frozen version cannot model SB 528 together with SB 323 (no both-laws path, D-442), and A90 is the most the ADU arm adds at its own P90; or (b) W10 <= Y <= W90 and Y <= N50 (the range holds but the direction is not shown); or (c) the SB 323 lever's added homes have a five-year median of zero (no direction to test)",
+   "inconclusive": "INSUFFICIENT EVIDENCE if (a) W90 < Y <= U: above the with-SB 323 range but within the combined upper bound, because both laws are in force, so Y holds the ADU law's homes too, while the frozen version cannot model SB 528 together with SB 323 (no both-laws path, D-442), and A90 is the most the ADU arm adds at its own P90; or (b) W10 <= Y <= W90 and Y <= N50 (the range holds but the direction is not shown); or (c) the SB 323 lever's added homes have a five-year median of zero or less (<= 0; no direction to test)",
    "why_primary": "duplexes are new buildings the survey counts (2-unit buildings), while ADUs have no class of their own in the survey and reach it only where a local office reports them as new 1-unit homes",
    "upper_bound": "U = W90 + A90: the with-SB 323 P90 plus the SB 528 arm's added-homes P90. Both are whole numbers read from the forecast file; U is their sum, computed by the scorer and recorded in the result",
-   "bound_note": "adding two P90s gives a wider upper bound than the P90 of the two laws drawn together would be, so the bound leans toward INSUFFICIENT EVIDENCE rather than FAIL above the range; stated now, fixed now. Amended before commit on the coordinator's review (2026-12-10), before any outcome exists"
+   "bound_note": "adding two P90s gives a wider upper bound than the P90 of the two laws drawn together would be, so the bound leans toward INSUFFICIENT EVIDENCE rather than FAIL above the range; stated now, fixed now. Amended before commit on the coordinator's review (2026-12-10), before any outcome exists",
+   "check_order": [
+    "1. Y < W10: FAIL",
+    "2. Y > U = W90 + A90: FAIL",
+    "3. W90 < Y <= U: INSUFFICIENT EVIDENCE (a)",
+    "4. W10 <= Y <= W90 and the SB 323 lever's five-year added-homes median <= 0: INSUFFICIENT EVIDENCE (c)",
+    "5. W10 <= Y <= W90 and Y <= N50: INSUFFICIENT EVIDENCE (b)",
+    "6. otherwise (W10 <= Y <= W90 and Y > N50): PASS"
+   ],
+   "check_order_note": "the first rule that applies decides. So a lever of zero or less does not stop a FAIL below W10 or above U: (c) voids only the direction leg, and a count outside the bounds fails coverage whatever the lever does. Registered by amendment 2 exactly as the scorer applies it (pipeline/montana_score.py m1)"
   },
   "M2_state_baseline": {
    "name": "five-year state coverage of the no-law path",
@@ -131,7 +149,9 @@
    "SB 323 applies only in cities above a population threshold, but its lever runs on all of Montana's eligible lots (case.reach_note), so the duplex arm overstates the law's reach and leans high; the ADU lever likewise runs statewide",
    "one state and one five-year window: below every protocol v2 minimum, so it calibrates no range and changes no setting",
    "the two laws are in force together but the frozen version cannot run them on one path (D-442), so the outcome holds both laws' homes while the primary arm holds SB 323's alone; above the SB 323 range, M1 allows the SB 528 arm's added-homes P90 before calling a FAIL (M1_primary.upper_bound)"
-  ]
+  ],
+  "outcome_source_note": "written down because the independent pre-lock review asked whether the gap between the state file and the county files is registered: the model is built from county files (docs/DISCLOSURES.md: the production forecast sums every county-year), while the outcome is the state file's own row; the two can differ by the Census Bureau's state-level imputation and later corrections. The difference is not adjusted and not estimated; the state row is the outcome",
+  "file_layout": "before any Montana row is parsed, each posted file must show, before its first data row, two header lines: the first beginning 'Survey' and naming the four structure groups in this order (1-unit, 2-units, 3-4 units, 5+ units; spaces and a final 's' ignored), the second beginning 'Date' and naming 'Units' at least eight times. The Montana row must have 29 comma-separated fields (a trailing empty one allowed): survey date, FIPS state, region, division, state name, 12 estimate-with-imputation measures and 12 reported-only measures (buildings, units, value for each group); its survey date must be the file's year (YYYY, or YYYY99 as in the 1990s files), its name 'Montana' and every measure a whole number. Any other layout refuses (the score waits). The exact header text of a current annual state file was not read to write this, because every such file holds a Montana row; the check is structural and fails closed"
  },
  "test_set": {
   "outcome": "Census BPS housing units authorized, all building types, State of Montana (30), 2027 to 2031 summed",
@@ -215,11 +235,11 @@
   "unlock_call": "pipeline.scoring_unlock.require_scoring_unlock('validation/accuracy/e201_scoring_unlock.json', experiment='E-201', allowed_after=pipeline.montana_score.ALLOWED_AFTER), called first, before any date check, file read or fetch",
   "result": "validation/accuracy/e201/result.json",
   "steps": [
-   "1. the shared scoring unlock (G-F dry-run commit, G-G review record, the scoring branches below, a clean tree, a registration that is not a draft and passes the lint); else refuse, nothing read",
-   "2. this registration's SHA-256 equals the recorded value; the lock record exists, binds this registration's SHA-256, and names the forecast file's SHA-256, which equals the committed forecast file's; else refuse, nothing read",
+   "1. the shared scoring unlock (G-F dry-run commit, G-G review record of the scoring commit, the scoring branches below, a clean tree, a registration that is not a draft and passes the lint); else refuse, nothing read",
+   "2. this registration's SHA-256 equals the recorded value; the lock record exists, binds it and the forecast file; the lock's history, provenance and the pinned scoring code hold (forecast.lock_rules); else refuse, nothing read",
    "3. the date is on or after scorable_from (2032-06-01) and no result exists now or in git history; else refuse, nothing read",
-   "4. the five annual state files fetched only through pipeline.source_access and pipeline.http (fetch_bytes, release archive off), held in memory; each recorded with URL, UTC time, bytes and SHA-256; only the Montana row parsed. A file not posted refuses (the score waits); a server refusal page refuses",
-   "5. the pass bars of measures M1 and M2 and the report-only readings; the result written. The operator commits and pushes it; it is never rerun or rescored"
+   "4. the five annual state files fetched only through pipeline.source_access and pipeline.http (fetch_bytes, release archive off), held in memory; each recorded with URL, UTC time, status, bytes and SHA-256. A 404 follows window.not_posted_rule; any other error or a server refusal page refuses (the score waits). Each posted file's layout is checked (measures.file_layout) before only its Montana row is parsed",
+   "5. the M1 checks in measures.M1_primary.check_order, M2 and the report-only readings; the result written. The operator commits and pushes it; it is never rerun or rescored"
   ],
   "branches": [
    {
@@ -232,7 +252,9 @@
   "review_record": {
    "path": "validation/reviews/<scoring_commit>.json",
    "fields": "commit, reviewer, date, findings, verdict 'cleared for scoring' (uv run --frozen python -m pipeline.scoring_unlock review-fields <commit>)"
-  }
+  },
+  "branch_creation": "montana-score is created from the lock commit (after it is pushed on the integration branch the freeze names) and pushed to origin/montana-score; the score runs there. Nothing but the review record, the unlock, the result files and appended AI-use log rows is committed on it after the lock commit",
+  "post_lock_policy": "no file the lock pins may change after the lock: the scorer refuses. If by 2032 the pinned path cannot run (the network library, the source rules or the environment no longer work), the test is not scored by other code; Paul decides what is recorded, by a new decision record, and this registration is never edited"
  },
  "guards": {
   "G-A": {
@@ -267,7 +289,7 @@
      "no_law_log_distance_outside_80": 0
     }
    },
-   "note": "the five-year total decides; each year is read against its by-year range as well (G-A). The cycle phase of 2027 to 2031 cannot be known at registration, so the one phase is named by the laws' years in force. Margins: a distance outside the 80% range passes only at 0 (inside); the log ratio to the no-law median passes only above 0. A pooled pass with a failing year raises the G-A flag, answered in writing in validation/accuracy/e201/result_ga_response.json"
+   "note": "the five-year total decides; each year is read against its by-year range as well (G-A). The cycle phase of 2027 to 2031 cannot be known at registration, so the one phase is named by the laws' years in force. Margins: a distance outside the 80% range passes only at 0 (inside); the log ratio to the no-law median passes only above 0. The G-A flag is raised when M1 is PASS and any year fails a margin (outside its with-law or no-law by-year 80% range, or a log ratio to its no-law by-year median of 0 or less); it is answered in writing in validation/accuracy/e201/result_ga_response.json"
   },
   "G-B": {
    "arms": [
@@ -333,8 +355,8 @@
    ]
   },
   "G-F": {
-   "dry_run_commit": "d16c63cf25283d44d511c399a3026dcca4376233",
-   "dataset": "synthetic only (validation/accuracy/e201/dry_run/synthetic_inputs.json): two synthetic run files shaped like cli/run.ts output for state 30 (production, and duplex with middle_max_units=2) and, per case, five in-memory annual state files in the Building Permits Survey layout in which every row but a synthetic Montana row carries poison; run through pipeline.montana_score (check, forecast, score) by pipeline/montana_dry_run.py in three sparse throwaway clones of the dry-run commit, each with its own bare remote and montana-score tracking origin/montana-score; the sealed paths were never checked out; no network (the source check recorded, not called)",
+   "dry_run_commit": "fc4761c3893aed9eee2ef62ecfbd8d80a70e310e",
+   "dataset": "synthetic only (validation/accuracy/e201/dry_run/synthetic_inputs.json): synthetic run files shaped like cli/run.ts output for state 30 (production, duplex with middle_max_units=2, and a duplex run with a lever of zero) carrying the model code hash computed at each clone's freeze tag, the real data/processed linked in for the manifest, and per case five in-memory annual state files in the registered layout in which every row but a synthetic Montana row carries poison (one year answering 404 in the not-posted case); run by pipeline/montana_dry_run.py in seven sparse throwaway clones of the dry-run commit, each with its own bare remote and montana-score tracking origin/montana-score; the sealed paths were never checked out; no network (the source check recorded, not called)",
    "steps": [
     "commit",
     "push",
@@ -342,15 +364,16 @@
     "branch_tracking",
     "unlock"
    ],
-   "status": "completed by amendment 1 (2026-12-10); the unlock checks that its dry_run_commit equals this one",
+   "status": "completed by amendment 2; the unlock checks that its dry_run_commit equals this one",
    "record": "validation/accuracy/e201/dry_run.json",
-   "result": "pass, three clones of 15 steps each, 2026-12-10: check; score refused without an unlock; forecast and lock on the synthetic runs; the test record bundle rebuilt; commit through the hooks (gitleaks, R20 on a non-draft copy with this dry_run_commit, R11) and push; score refused before the unlock; placeholder review record and unlock committed and pushed; the shared unlock valid, and refused on an untracked file; the real score refused before 2032-06-01; the score at 2032-06-01 on synthetic files ended M1 PASS / M2 PASS (5,100), M1 FAIL / M2 PASS (4,500) and M1 INSUFFICIENT EVIDENCE / M2 FAIL (6,115, between W90 and U) as expected; result committed and pushed to montana-score only; a second score refused",
-   "phase2_note": "the dry run found that the test record bundle (app/public/bundles/scorecard.json) cites this registration's and the lock record's SHA-256, so the phase 2 lock commit must rebuild it (node app/scripts/build-scorecard.ts) or the Rules Gate number check refuses"
+   "result": "PASS. Seven synthetic cases on commit fc4761c3893a, each in its own throwaway clone with its own bare remote, 120 checked steps in all, every step as expected. Every M1 branch was exercised (PASS at W90; FAIL below W10; FAIL above U; inconclusive (a) above the range, (b) no direction, (c) lever <= 0; and the not-published rule at the cut-off date). Verdicts: pass_at_w90: M1 PASS, M2 FAIL; fail_below_w10: M1 FAIL, M2 PASS; fail_above_u: M1 FAIL, M2 FAIL; insufficient_above_range: M1 INSUFFICIENT EVIDENCE, M2 FAIL; insufficient_no_direction: M1 INSUFFICIENT EVIDENCE, M2 PASS; insufficient_zero_lever: M1 INSUFFICIENT EVIDENCE, M2 PASS; not_posted: M1 INSUFFICIENT EVIDENCE (data not published), M2 NO VERDICT (data not published). The lock was refused on a dirty tree and on a second attempt; scoring was refused before unlock, before the date and a second time.",
+   "superseded": "amendment 1's dry run on d16c63cf (three cases) is superseded: the scorer changed (D-494), and the lint had changed after it (764e9fc9d: tools/prereg_lint.py SHA-256 585d6215... to 2923f025..., the sealed-folder exclusion; D-494: fail closed), so it no longer covered the scoring path as it stands; this dry run covers the final files, whose SHA-256 the record lists"
   },
   "G-G": {
    "review_record": "validation/reviews/<commit>.json",
    "required": true,
-   "status": "to be completed later: the coordinator writes the review record of the scoring commit after an independent review"
+   "pre_lock_review": "an independent pre-lock review of the registration, scorer, dry run and lint (2026-12-10) found the scoring bars applied correctly and amendment 1 clean, and asked for fixes before any lock: the draft and review ordering would have broken the lock's binding; the not-posted rule was not implemented; the order of the M1 checks and the 'zero' wording were not registered; the lock could be redone at any time and its inputs and the scoring code were not pinned; the file layout and year were not checked before the one-time parse; and smaller points (the G-A flag wording, a negative A90, whole numbers, the bundle rebuild, the lint failing open). All blocking and major points are fixed by D-494 and this amendment, with a new dry run; the same reviewer checks the fixes before the freeze",
+   "status": "completed before the lock: the independent pre-lock review above was done (verdict: pass with required fixes) and its blocking and major fixes are in D-494 and this amendment. At scoring the shared unlock also requires the review record of the scoring commit with the verdict 'cleared for scoring'; this registration is not edited for it"
   }
  },
  "adequacy": {

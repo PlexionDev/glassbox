@@ -62,13 +62,17 @@ def test_registration_sha256_is_recorded_beside_it():
     assert rows["E-201"]["registration_sha256"] == want and rows["E-201"]["registration"] == M.REGISTRATION
 
 
-def test_registration_passes_protocol_v2_and_the_full_guard_lint_but_stays_a_draft_until_gg():
+def test_registration_passes_protocol_v2_and_the_full_guard_lint_and_is_no_longer_a_draft():
     assert protocol_v2.check_registration(REG) == []
     lint = _lint()
-    # G-F completed by amendment 1 (the dry-run commit exists here); still a draft until the independent G-G review
-    assert lint.scope(M.REGISTRATION, REG) == "draft" and "not yet cleared for scoring" in REG["status"]
+    # amendment 2 (D-495) lifts the draft after the pre-lock review; G-F redone on the fixed scorer
+    assert lint.scope(M.REGISTRATION, REG) != "draft" and REG["status"].startswith("REGISTERED")
     assert lint.lint_record(REG, lint.git_commit_exists(ROOT)) == []
     assert REG["guards"]["G-F"]["record"] == "validation/accuracy/e201/dry_run.json"
+    assert REG["forecast"]["latest_lock_date"] == M.LATEST_LOCK.isoformat()
+    assert "D-4xx" not in json.dumps(REG) and "completed later by amendment" not in json.dumps(REG)
+    assert len(REG["measures"]["M1_primary"]["check_order"]) >= 6
+    assert (ROOT / "validation/registrations/e201_registration.sha256").read_text().split()[0] == M.sha(ROOT / M.REGISTRATION)
 
 
 def test_each_law_is_its_own_arm_and_both_measures_are_separate():

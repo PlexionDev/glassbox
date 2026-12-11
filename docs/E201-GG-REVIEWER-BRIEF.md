@@ -2,6 +2,8 @@
 
 Internal working note for the guard G-G review (docs/TEST-GUARDS.md). It is not a submission document.
 
+**Update after the pre-lock review (amendment 2, D-495).** The first review asked for fixes before any lock. They are in pipeline/montana_score.py (D-494) and the registration's amendment 2, and the dry run was redone on the fixed scorer (seven cases, validation/accuracy/e201/dry_run.json). For the re-check, read the registration's measures.M1_primary.check_order, window.not_posted_rule, forecast.latest_lock_date and lock_rules, and the scorer's `lock` and `score` commands. The separate `forecast` command described below no longer exists; `lock` builds the forecast, writes the lock and rebuilds the scorecard bundle in one step. Where this brief and the registration differ, the registration wins.
+
 ## Who reviews
 
 G-G needs a review from someone who did not write the E-201 registration, the scorer or the dry run. The Montana lane wrote all three, so it cannot review them. The coordinator writes the review record after that independent review.
