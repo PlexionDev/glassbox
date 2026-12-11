@@ -1,8 +1,8 @@
 {
  "_extract": {
   "what": "current-law baseline of the published production run for the hero prototype's national view (pipeline/hero_baselines.py, Paul 2026-10-25); same JSON Pointers as the full run",
-  "full_run_bytes": 6471954,
-  "full_run_sha256": "d79633a46d6fd540eefaf381b20928dafe7bebfe5b71f6fa40e9a04f91d17473",
+  "full_run_bytes": 6481147,
+  "full_run_sha256": "5d7008ccfd10f01aa65ae23b6fc67f622173f4fdb58f05e54421e63cfad01f8f",
   "remake": "node cli/run.ts --state 06 --sensitivity skip (model-freeze-3 medians and ranges; D-345)"
  },
  "baseline": {
@@ -29,7 +29,7 @@
   },
   "command": "make setup && make data-live && node cli/run.ts --state 06 --sensitivity skip",
   "panel_flags": "[[\"allow-rail-only-tod\",false],[\"fresh-without-adu\",false],[\"lihtc-line\",false],[\"middle-parking\",\"required\"],[\"overlay\",\"overlay.yaml\"],[\"place-components\",\"missing_middle,parking\"],[\"sobol-n\",\"1024\"],[\"sobol-n-max\",\"16384\"],[\"state\",\"06\"],[\"without-placements-line\",false]]",
-  "model_code_sha256": "641528e1316813cf",
+  "model_code_sha256": "f8f9e6babeabb1b4",
   "assumptions_versions": [
    "baseline-v1",
    "benchmarks-v0",
@@ -231,6 +231,6 @@
   },
   "note": "Live downloads can change when publishers revise data; the table checksums show whether yours match."
  },
- "run_id": "a0a6eeae16ef",
+ "run_id": "78ff3535df5a",
  "state_fips": "06"
 }

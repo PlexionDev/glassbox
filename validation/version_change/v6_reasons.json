@@ -2,10 +2,35 @@
  "decision": "D-452",
  "what": "Reasons for published headline figures that move from the freeze-5 published files to the model version 6 rerun (pipeline/version_change_comparison.py). Each rule names the merged decision that moves the figure; the first matching rule gives the reason. A moved figure no rule matches fails the regeneration.",
  "rules": [
-  {"state": "ks", "figure": "current_law\\|p\\d0", "reason": "D-439: Kansas SB 418 and HB 2088 are inside the current-law path (law ledger, remaining ramp only)"},
-  {"state": "nh", "figure": "current_law\\|p\\d0", "reason": "D-439: New Hampshire's single-stair and commercial-land laws are inside the current-law path (law ledger, remaining ramp only)"},
-  {"state": "ks", "figure": "(parking_benchmark|fee_benchmark|fee_companion_documented_fees)\\|p\\d0", "reason": "D-439: these benchmarks act on current-law homes, which now include the Kansas ledger laws"},
-  {"state": "nh", "figure": "(parking_benchmark|fee_benchmark|fee_companion_documented_fees)\\|p\\d0", "reason": "D-439: these benchmarks act on current-law homes, which now include the New Hampshire ledger laws"},
-  {"state": "*", "figure": "adu_all_types_scenario\\|p\\d0", "reason": "D-440 (E-199): the ADU-types variant's conversion hazard scope (published bill overlay commands; attached lots and size caps are not in them)"}
+  {
+   "state": "ks",
+   "figure": "current_law\\|p\\d0",
+   "reason": "D-439: Kansas SB 418 and HB 2088 are inside the current-law path (law ledger, remaining ramp only)"
+  },
+  {
+   "state": "nh",
+   "figure": "current_law\\|p\\d0",
+   "reason": "D-439: New Hampshire's single-stair and commercial-land laws are inside the current-law path (law ledger, remaining ramp only)"
+  },
+  {
+   "state": "ks",
+   "figure": "(parking_benchmark|fee_benchmark|fee_companion_documented_fees)\\|p\\d0",
+   "reason": "D-439: these benchmarks act on current-law homes, which now include the Kansas ledger laws; the parking benchmark also moves by D-459 (parking cost per space draws centred on the stated $10,000)"
+  },
+  {
+   "state": "nh",
+   "figure": "(parking_benchmark|fee_benchmark|fee_companion_documented_fees)\\|p\\d0",
+   "reason": "D-439: these benchmarks act on current-law homes, which now include the New Hampshire ledger laws; the parking benchmark also moves by D-459 (parking cost per space draws centred on the stated $10,000)"
+  },
+  {
+   "state": "*",
+   "figure": "adu_all_types_scenario\\|p\\d0",
+   "reason": "D-440 (E-199): the ADU-types variant's conversion hazard scope (published bill overlay commands; attached lots and size caps are not in them)"
+  },
+  {
+   "state": "*",
+   "figure": "(parking_benchmark|missing_middle_benchmark)\\|p\\d0",
+   "reason": "D-459: parking cost per space draws now centre on the stated $10,000 (the parking benchmark's saving per dropped space and the missing-middle pro forma's parking cost)"
+  }
  ]
 }

@@ -1,0 +1,156 @@
+{
+ "schema_version": 1,
+ "decision": "D-439",
+ "experiment": "E-198",
+ "state": "PA",
+ "state_fips": "42",
+ "runs": {
+  "current": {
+   "path": "outputs/app-runs/pa-current/run_42.json",
+   "run_id": "a1e5897fba4b",
+   "run_json_sha256": "e88d3087b693555510720fc0b2b2d21caf3461c034b1b9cdf4c56b81880687c5"
+  }
+ },
+ "ledger": {
+  "path": "bills/ledger/pa.json",
+  "sha256": "f473f2220a24629d4dc275c4348c32a686ecabd567878b7de544886b2073084e",
+  "as_of": "2026-11-26",
+  "screen": "Every act year from 2015 to 2026 (the span of the 15-year fit window and the years since), Acts on General Legislation, palegis.us act lists"
+ },
+ "rule": "The current-law path carries forward the average of the last three permit years, 2023 to 2025, so a law already in force then is partly in it. For each law on a lever the model runs, the path adds only the part of the law's own yearly path, counted from its effective date, that those three years do not already show. A law in force since 2019 or earlier is fully in them and adds nothing. A law that took effect later adds what remains of its ramp-up. Only a statewide mandate with a stated reach, effective date and official source goes inside; any other law is shown as its own line. The path is always shown as the trend plus each law's part, so each law can be seen and removed. The law parts have not been checked against observed permits. Pending bills are never in the ledger.",
+ "not_validated": "The law parts have not been checked against observed permits: no held-out reform episodes are yet available to test them.",
+ "path": {
+  "label": "Current-law path, five years",
+  "five_year": {
+   "run": "current",
+   "ptr": "/baseline/five_year_total",
+   "q": [
+    120694,
+    138620,
+    169533
+   ]
+  }
+ },
+ "trend": {
+  "label": "Trend part (the permit history carried forward)",
+  "five_year": {
+   "run": "current",
+   "ptr": "/baseline/five_year_total",
+   "q": [
+    120694,
+    138620,
+    169533
+   ]
+  }
+ },
+ "laws": [
+  {
+   "id": "PA-ACT-2025-45-XVI-W.1",
+   "law": "Act 45 of 2025 (Fiscal Code omnibus amendments), Article XVI-W.1, Affordable Housing Tax Credit",
+   "citation": "Act of Nov. 12, 2025, P.L. 156, No. 45, Article XVI-W.1 (72 P.S., Fiscal Code)",
+   "effective": "2025-11-12",
+   "effective_basis": "Section 52(2): the remainder of the act, including Article XVI-W.1, takes effect immediately",
+   "reach": "the state credit program (statewide)",
+   "mandate": "mandate",
+   "placement": "Shown as its own line; not inside the path",
+   "treatment": "not_modelled",
+   "reading": "Creates a state affordable housing tax credit program run by the Pennsylvania Housing Finance Agency for qualified low-income housing projects.",
+   "reason": "The model's housing tax credit line is built but not adopted (limit 34: the federal project data could not convert credits to homes), so the current-law path carries none of this credit. Likely bias: current law under for subsidized homes from 2026.",
+   "source_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2025&ActNum=0045.&SessInd=0",
+   "part": null
+  },
+  {
+   "id": "PA-ACT-2020-107-XIX-G",
+   "law": "Act 107 of 2020 (Tax Reform Code), Article XIX-G, Pennsylvania Housing Tax Credit",
+   "citation": "Act of Nov. 3, 2020, P.L. 1074, No. 107, Article XIX-G (72 P.S., Tax Reform Code of 1971)",
+   "effective": "2020-11-03",
+   "effective_basis": "Section 5: the act takes effect immediately",
+   "reach": "the state credit program (statewide)",
+   "mandate": "mandate",
+   "placement": "Shown as its own line; not inside the path",
+   "treatment": "not_modelled",
+   "reading": "Creates the Pennsylvania Housing Tax Credit for low-income housing developments that receive the federal credit.",
+   "reason": "In force since 2020, so the 2023 to 2025 start years carry most of what it produces; any ramp-up left is not added because the housing tax credit line is not adopted (limit 34). Likely bias: current law under, small.",
+   "source_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2020&ActNum=0107.&SessInd=0",
+   "part": null
+  },
+  {
+   "id": "PA-MPC604-1968",
+   "law": "Manufactured and modular homes may not be excluded by a zoning ordinance (MPC section 604(4))",
+   "citation": "53 P.S. § 10604(4)",
+   "effective": "not established",
+   "effective_basis": "In force for decades (statute register, current text read 2026-10-17)",
+   "reach": "every municipality that zones (statewide)",
+   "mandate": "mandate",
+   "placement": "Already in the permit history the path is fitted to; nothing added",
+   "treatment": "in_history",
+   "reading": "Zoning ordinances must provide for manufactured housing; the rule predates the permit history.",
+   "reason": "In force long before the start years, so the permit history carries it (and manufactured homes are outside the permit measure).",
+   "source_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?2&iFrame=true&txtType=HTM&SessYr=1968&SessInd=0&ActNum=0247.&chpt=6&subchpt=000.&sctn=4&subsctn=000.",
+   "part": null
+  },
+  {
+   "id": "PA-HPTC-1971-XVIIH",
+   "law": "Pennsylvania historic preservation tax credit (Tax Reform Code Article XVII-H)",
+   "citation": "72 P.S. 8701-H et seq.",
+   "effective": "not established",
+   "effective_basis": "In force (statute register; the 20 million dollar limit applies to fiscal years after 2024-06-30)",
+   "reach": "the state credit program (statewide)",
+   "mandate": "mandate",
+   "placement": "Already in the permit history the path is fitted to; nothing added",
+   "treatment": "in_history",
+   "reading": "A state credit for rehabilitating historic buildings, one of the office conversion lever's layers.",
+   "reason": "In force before the start years, so the permit history carries what it produced; the office conversion lever uses it as a layer only when that lever is run.",
+   "source_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?2&iFrame=true&txtType=HTM&SessYr=1971&SessInd=0&ActNum=0002.&chpt=17H&subchpt=000.&sctn=3&subsctn=000.",
+   "part": null
+  }
+ ],
+ "already_state_law": [],
+ "benchmarks": {
+  "adu": {
+   "status": "none_in_screen",
+   "label": "Not state law (none found)",
+   "differs": [],
+   "note": "No enacted statewide ADU law in the 2015 to 2026 screen; HB 2186 and SB 1346 are pending bills (scenarios).",
+   "citation": null,
+   "effective": null,
+   "fetched": false
+  },
+  "missing_middle": {
+   "status": "none_in_screen",
+   "label": "Not state law (none found)",
+   "differs": [],
+   "note": "No enacted statewide rule; HB 2185 is pending.",
+   "citation": null,
+   "effective": null,
+   "fetched": false
+  },
+  "tod": {
+   "status": "none_in_screen",
+   "label": "Not state law (none found)",
+   "differs": [],
+   "note": "No enacted statewide transit-area density rule.",
+   "citation": null,
+   "effective": null,
+   "fetched": false
+  },
+  "parking": {
+   "status": "none_in_screen",
+   "label": "Not state law (none found)",
+   "differs": [],
+   "note": "No enacted statewide limit on parking minimums; HB 2155 is pending.",
+   "citation": null,
+   "effective": null,
+   "fetched": false
+  },
+  "fees": {
+   "status": "none_in_screen",
+   "label": "Not state law (none found)",
+   "differs": [],
+   "note": "No act of the 2015 to 2026 screen changes development fees; the planning code's 1990 limits on impact fees are older than the screen and in the permit history (the fee benchmark's Pennsylvania companion uses documented fees).",
+   "citation": null,
+   "effective": null,
+   "fetched": false
+  }
+ }
+}

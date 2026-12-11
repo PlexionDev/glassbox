@@ -21,7 +21,7 @@ from pipeline import deliverable_pages as dp
 
 ROOT = Path(__file__).resolve().parents[2]
 REC = ROOT / dp.RECORD
-MODEL_CODE = "641528e1316813cf"
+MODEL_CODE = "f8f9e6babeabb1b4"  # model version 6 (D-452); was 641528e1316813cf
 
 
 def _rec() -> dict:

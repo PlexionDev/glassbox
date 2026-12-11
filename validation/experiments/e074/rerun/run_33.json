@@ -22,7 +22,7 @@
   },
   "command": "make setup && make data-live && node cli/run.ts --state 33 --e191-mm-rate 0.5 --sensitivity skip",
   "panel_flags": "[[\"allow-rail-only-tod\",false],[\"e191-mm-rate\",\"0.5\"],[\"fresh-without-adu\",false],[\"lihtc-line\",false],[\"middle-parking\",\"required\"],[\"overlay\",\"overlay.yaml\"],[\"place-components\",\"missing_middle,parking\"],[\"sobol-n\",\"1024\"],[\"sobol-n-max\",\"16384\"],[\"state\",\"33\"],[\"without-placements-line\",false]]",
-  "model_code_sha256": "641528e1316813cf",
+  "model_code_sha256": "f8f9e6babeabb1b4",
   "assumptions_versions": [
    "baseline-v1",
    "benchmarks-v0",
@@ -30,7 +30,8 @@
    "eligibility-v5",
    "hazards-v1",
    "scenarios-v1",
-   "value-gap-v1"
+   "value-gap-v1",
+   "lever-commercial-by-right-v1"
   ],
   "data_mode": "mixed",
   "data_versions": [
@@ -173,6 +174,12 @@
     "table_sha256": "30b032404e983b5211bf55903353cf05ae861b36a8244a58581e295210a231ed"
    },
    {
+    "source": "ntd_facility_rail_stations",
+    "version": "2024 NTD Annual Data, Facility Inventory (report year 2024), as published on data.transportation.gov",
+    "fetched_at": "2026-12-01T22:34:36+00:00",
+    "table_sha256": "5ea091fef0d881b93f93533989734ff0a70cc0f0340d818fb60150cc302121c3"
+   },
+   {
     "source": "openfema_nfip_policies",
     "version": "OpenFEMA NfipPolicies v3 (v2 retired 2026-10-15); data set refreshed 2026-09-09 (monthly); policy terms effective 2025-09-01 to 2026-08-31",
     "fetched_at": "2026-10-15T18:31:48+00:00",
@@ -218,35 +225,35 @@
   },
   "note": "Live downloads can change when publishers revise data; the table checksums show whether yours match."
  },
- "run_id": "645db19a2665",
+ "run_id": "a6404cde2baf",
  "scenarios": [
   null,
   {
    "increment_vs_baseline": {
     "five_year_total": {
-     "p10": 76,
-     "p50": 171,
-     "p90": 320,
+     "p10": 80,
+     "p50": 179,
+     "p90": 333,
      "quantiles": {
-      "p05": 61,
-      "p10": 76,
-      "p15": 89,
-      "p20": 103,
-      "p25": 114,
-      "p30": 125,
-      "p35": 136,
-      "p40": 147,
-      "p45": 159,
-      "p50": 171,
-      "p55": 184,
-      "p60": 197,
-      "p65": 211,
-      "p70": 226,
-      "p75": 242,
-      "p80": 263,
-      "p85": 288,
-      "p90": 320,
-      "p95": 374
+      "p05": 60,
+      "p10": 80,
+      "p15": 94,
+      "p20": 107,
+      "p25": 119,
+      "p30": 130,
+      "p35": 142,
+      "p40": 154,
+      "p45": 167,
+      "p50": 179,
+      "p55": 191,
+      "p60": 205,
+      "p65": 220,
+      "p70": 235,
+      "p75": 253,
+      "p80": 273,
+      "p85": 298,
+      "p90": 333,
+      "p95": 387
      }
     }
    },
@@ -256,8 +263,8 @@
  "state_fips": "33",
  "_extract": {
   "what": "fields of the full run that the documents read (pipeline/e074_rerun.py); same JSON Pointers as the full run",
-  "full_run_bytes": 6460990,
-  "full_run_sha256": "59edce29e34c2736368976870037dcf4ae46caa06de66782116620a8e887fd67",
+  "full_run_bytes": 6476908,
+  "full_run_sha256": "c78370f125ca11381f3f060c9049f1b9f3d05512d36adcb00dd028e8fdc12bba",
   "remake": "uv run --frozen python -m pipeline.e074_rerun"
  }
 }

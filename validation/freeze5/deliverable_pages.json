@@ -1,7 +1,7 @@
 {
  "what": "Printed pages of the two page-limited submission documents (make deliverable-pages) and the totals of the Rules Gate's number check (tools/brief_check.py, R14), recorded so slides can cite a committed file",
  "decision": "D-432",
- "model_code_sha256": "641528e1316813cf",
+ "model_code_sha256": "f8f9e6babeabb1b4",
  "produced_by": "make deliverable-record (uv run --frozen python -m pipeline.deliverable_pages --record)",
  "print_settings": {
   "paper": "US Letter",
@@ -12,21 +12,21 @@
  "deliverables": {
   "overview": {
    "source": "docs/MODEL_ASSUMPTIONS_OVERVIEW.md",
-   "source_sha256": "524dceba21b582a69bdf8c3f65502f414f34dc4a5c67b36a0231900a4fafbc07",
+   "source_sha256": "f53903e367f1c5f5cca6cd0308c84f3a37ca9268b1fc1370557472d26291ca5b",
    "pages": 22,
    "limit": 25,
    "within_limit": true
   },
   "comparison": {
    "source": "docs/generated/policy-scenario-comparison/comparison.html",
-   "source_sha256": "7f5b7e3ce8154b441d9654777d0dae5bbe66069317785758d810fd970d758314",
+   "source_sha256": "8df757044f77113a28a7dfd3ecd5c83b7be9552297d07bec7ad84e85951482bd",
    "pages": 4,
    "limit": 4,
    "within_limit": true
   }
  },
  "anchored_numbers": {
-  "total": 1279624,
+  "total": 1279605,
   "files": 157,
   "pdfs": 81,
   "problems": 0,
@@ -34,16 +34,16 @@
    "accuracy_problems": 142,
    "combos_problems": 10563,
    "display_figures_problems": 12,
-   "documents": 2422,
+   "documents": 2418,
    "fiscal_bundle_problems": 431767,
-   "generated": 32222,
+   "generated": 32210,
    "hero_problems": 756,
    "levers_problems": 529314,
    "market_bundle_problems": 736,
    "next_funnel_problems": 12990,
    "place_problems": 130712,
    "scorecard_problems": 69,
-   "state_panel_problems": 16844,
+   "state_panel_problems": 16841,
    "workspace_problems": 111075
   },
   "note": "Counts depend on which git-ignored raw files are present with their recorded SHA-256 (place and workspace checks read them where present; D-417); this record was made with the full local data setup."
