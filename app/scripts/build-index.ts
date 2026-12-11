@@ -48,7 +48,7 @@ export function buildIndex(root = ROOT): CoverageIndex {
     const draws = read("districts/draws.json");
     const chambers = draws ? (["house", "senate"] as const).filter((c) => Object.keys(draws.districts?.[c] ?? {}).length > 0) : null;
     const coverage = coverageOf({ abbr: s.abbr, answers: answers as never, districtChambers: chambers ? [...chambers] : null,
-      shapes: existsSync(join(dir, "districts", "shapes.json")), fiscal: existsSync(join(dir, "fiscal.json")), statePanel: existsSync(join(dir, "state_panel.json")) });
+      shapes: existsSync(join(dir, "districts", "shapes.json")), fiscal: existsSync(join(dir, "fiscal.json")), statePanel: existsSync(join(dir, "state_panel.json")), shareCheck: (read("districts/manifest.json")?.share_check ?? null) as never });
     index.states.push({ abbr: s.abbr, name: s.name, fips: s.fips, folder, districts: !!draws, coverage });
     listed.add(s.abbr);
   }

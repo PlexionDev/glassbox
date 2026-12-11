@@ -243,6 +243,7 @@ export const RECORD_NAMES: Record<string, { kind: RecordKind; name: string; file
   "D-453": d("the guided answer back as the home page and the 3D map on its own page"),
   "D-454": d("the site always light, whatever the system setting"),
   "D-460": d("every other state and the District of Columbia on the site, with coverage labels and map files"),
+  "D-461": d("district figures split by the 2020 census blocks, with the ACS district estimates shown as a cross-check"),
   "E-043": e("recession stress path"),
   "E-053": e("ADU other-types variant"),
   "E-054": e("detached ADU benchmark refit"),
