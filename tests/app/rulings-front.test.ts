@@ -56,18 +56,25 @@ test("no ranking of effects on the map page, so transit is never ranked largest"
   assert.doesNotMatch(fd, /largest effect|biggest effect|ranked|\.sort\(\(a, b\) => b\.(p50|q)/);
 });
 
-test("a bill that died: the line comes from the bill-status data, never fixed text", () => {
-  // today's file marks no bill as dead, so nothing shows
-  for (const c of watch.states.PA!.encoded) assert.equal(diedLine(watch, "PA", c.bill), null);
-  const dead = structuredClone(watch) as unknown as { states: Record<string, { session_ended?: boolean; encoded: { bill: string; died?: boolean }[] }> };
-  dead.states.PA!.encoded[0]!.died = true;
-  assert.equal(diedLine(dead, "PA", dead.states.PA!.encoded[0]!.bill), "Died at the end of the 2025 to 2026 session; analyzed as a proposal.");
-  const ended = structuredClone(watch) as unknown as { states: Record<string, { session_ended?: boolean; session: string }> };
-  ended.states.PA!.session_ended = true;
-  assert.match(diedLine(ended, "PA", "hb2186")!, /died at the end of the 2025 to 2026 session; analyzed as a proposal/i);
-  assert.equal(diedLine(null, "PA", "hb2186"), null);
+test("a bill that died: the line is the documents lane's outcome in bills.json, never fixed text", () => {
+  const bills = JSON.parse(read("app/public/bundles/pa/bills.json"));
+  for (const id of ["hb2186", "sb1346", "hb2185"]) assert.equal(diedLine(bills, watch, "PA", id), "Died at the end of the 2025 to 2026 session; analyzed as a proposal.", id);
+  // the words come from the file: a different outcome is shown as written, none gives nothing
+  const other = structuredClone(bills);
+  other.bill_status["HB 2186"].outcome = "died in committee when the session ended";
+  assert.equal(diedLine(other, null, "PA", "hb2186"), "Died in committee when the session ended.");
+  delete other.bill_status["HB 2186"].outcome;
+  assert.equal(diedLine(other, null, "PA", "hb2186"), null);
+  // where bills.json has no outcome, a died flag in bill_watch.json still says so
+  const dead = structuredClone(watch) as unknown as { states: Record<string, { encoded: { bill: string; died?: boolean }[] }> };
+  dead.states.PA!.encoded.find((e) => e.bill === "hb2155")!.died = true;
+  assert.equal(diedLine(null, dead, "PA", "hb2155"), "Died at the end of the 2025 to 2026 session; analyzed as a proposal.");
+  assert.equal(diedLine(null, watch, "PA", "hb2155"), null);
   const fd = read("app/src/components/hero/FrontDoor.tsx");
-  assert.match(fd, /json\("bill_watch\.json"\)/);
+  assert.match(fd, /\.json\("bills\.json"\)/);
+  assert.match(fd, /diedLine\(billsFile\?\.abbr === sel \? billsFile\.data : null, watch, sel, choice\.id\)/);
   assert.match(fd, /billStatus=\{died\}/);
   assert.doesNotMatch(fd, /2025 to 2026/);
+  const hp = read("app/src/components/hero/HeroPanel.tsx");
+  assert.ok(hp.indexOf("data-bill-status") < hp.indexOf('<h2 id="hero-answer"'), "the status line before the number");
 });

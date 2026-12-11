@@ -18,14 +18,26 @@ export function leadFirst<C extends Pick<Choice, "mechanism" | "kind">>(cs: C[])
   return { lead, scenarios: cs.filter((c) => !lead.includes(c)) };
 }
 
-type Encoded = { bill: string; status?: string | null; died?: boolean; session_ended?: boolean };
-
+/** "HB 2186" -> "hb2186", the choice id form. */
+const billId = (name: string) => name.toLowerCase().replace(/[^a-z0-9]/g, "");
 
 /**
- * "died at the end of the 2025 to 2026 session; analyzed as a proposal" when the bill-status data marks the bill as
- * dead (a died or session_ended flag, or a status naming it); null otherwise. The session words come from the data.
+ * The died line for a bill, from the data, never fixed text: the documents lane's outcome in bundles/<st>/bills.json
+ * (bill_status.<bill>.outcome, "died at the end of the 2025 to 2026 session; analyzed as a proposal"), shown as a
+ * sentence; or, where bills.json has none, a died or session_ended flag in bill_watch.json. Null when neither says so.
  */
-export function diedLine(watch: unknown, state: string, bill: string): string | null {
+export function diedLine(bills: unknown, watch: unknown, state: string, bill: string): string | null {
+  const st = (bills as { bill_status?: Record<string, { bill?: string; outcome?: string | null }> } | null)?.bill_status;
+  const row = st ? Object.entries(st).find(([k, v]) => billId(v?.bill ?? k) === bill)?.[1] : undefined;
+  const outcome = row?.outcome?.trim();
+  if (outcome && /\bdied\b/i.test(outcome)) return `${outcome[0]!.toUpperCase()}${outcome.slice(1).replace(/\.?$/, ".")}`;
+  return watchDied(watch, state, bill);
+}
+
+type Encoded = { bill: string; status?: string | null; died?: boolean; session_ended?: boolean };
+
+/** bill_watch.json: a died or session_ended flag on the bill or its state, or a status naming it. */
+function watchDied(watch: unknown, state: string, bill: string): string | null {
   const s = (watch as { states?: Record<string, { session?: string; session_ended?: boolean; encoded?: Encoded[] }> } | null)?.states?.[state];
   const e = s?.encoded?.find((x) => x.bill === bill);
   if (!s || !e) return null;

@@ -198,6 +198,8 @@ export function FrontDoor() {
   const [panelShown, setPanelShown] = useState(false);
   const [status, setStatus] = useState<string | null>(null);
   const [watch, setWatch] = useState<unknown>(null);
+  // the state's bills file (bundles/<st>/bills.json): the documents lane's outcome for each bill (died at the session's end)
+  const [billsFile, setBillsFile] = useState<{ abbr: string; data: unknown } | null>(null);
   const [tip, setTip] = useState<Tip>(null);
   const [how, setHow] = useState(false);
   const [find, setFind] = useState(false);
@@ -242,7 +244,13 @@ export function FrontDoor() {
   const choices: Choice[] = answers?.choices ?? [];
   const choice = choices.find((c) => c.id === choiceId) ?? null;
   const menu = leadFirst(choices);
-  const died = choice && choice.kind === "bill" ? diedLine(watch, sel, choice.id) : null;
+  useEffect(() => {
+    if (!pages || billsFile?.abbr === sel) return;
+    let live = true;
+    fetchReader(`${BASE}bundles/${sel.toLowerCase()}`).json("bills.json").then((x) => live && setBillsFile({ abbr: sel, data: x })).catch(() => live && setBillsFile({ abbr: sel, data: null }));
+    return () => { live = false; };
+  }, [pages, sel, billsFile?.abbr]);
+  const died = choice && choice.kind === "bill" ? diedLine(billsFile?.abbr === sel ? billsFile.data : null, watch, sel, choice.id) : null;
   useEffect(() => {
     if (!autoBill.current || sel !== HOME_STATE || !answers || choiceId) return;
     autoBill.current = false;
