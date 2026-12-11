@@ -1,8 +1,8 @@
-// The 3D map intro (D-437; at /3d-map/ since D-453, when the guided answer went back to being the home page): every
-// figure it shows is read from a committed bundle that the number checks cover; its on-screen text has no codes, banned
-// words or dashes for any state, choice and economy; "Full result" carries the state, policy and economy; WebGL failure
-// and reduced motion are handled; the home page is the guided answer again and links shared while the map was home
-// still open the map; its dark colours stay on its own page; the build ships the page and no "prototype".
+// The 3D map (D-437; at /3d-map/ from D-453; the home page again by the front lane, Paul 2026-12-10): every figure it
+// shows is read from a committed bundle that the number checks cover; its on-screen text has no codes, banned words or
+// dashes for any state, choice and economy; "Full result" carries the state, policy and economy; WebGL failure and
+// reduced motion are handled; the load sequence, hover names and heat-topo surface are in place; /3d-map/ and old
+// guided-answer links still arrive; no page has a dark version; the build ships the page and no "prototype".
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
@@ -84,13 +84,38 @@ test("Full result: the workspace with state, policy and economy where it carries
   assert.equal(fullResult("/", "US", null, "typical").href, "/national/");
 });
 
-test("the legend names the tallest column drawn, not another choice's", () => {
-  const t = sharedScaleText(144, 37, "median added homes per House district");
-  assert.match(t, /tallest column drawn now is 37 homes/);
-  assert.match(t, /same for every bill and reform/);
+test("the heat-topo surface replaces the columns: one smooth relief, its legend says what height and colour mean (front lane)", () => {
   const src = read("app/src/components/hero/FrontDoor.tsx");
-  assert.match(src, /sharedScaleText\(sets\.max\[level\], drawnMax/);
-  assert.match(src, /drawable && drawnMax > 0/, "no scale text when nothing is drawn");
+  assert.match(src, /Height and color show the middle estimate per square mile, smoothed between areas\. Each area's range is in its reading\./);
+  assert.doesNotMatch(src, /fill-extrusion|columnFootprint|COLUMN_RADIUS_KM|ViewToggle|topDown/, "no towers and no 3D or top-down toggle");
+  assert.match(src, /view: null/, "an old view=top link opens the one view and drops it from the address");
+  assert.match(src, /type: "color-relief"/);
+  assert.match(src, /type: "hillshade"/);
+  assert.match(src, /setTerrain\(\{ source: "heat-dem"/);
+  const heat = read("app/src/components/hero/heatSurface.ts");
+  assert.match(heat, /addProtocol\(HEAT_PROTOCOL/, "the surface's tiles are made in the page (no request leaves it)");
+  assert.doesNotMatch(heat, /fetch\(|https?:\/\//, "no network");
+  // one scale per state and level, shared by every bill and reform there, so heights compare across choices
+  assert.match(src, /g\.scale = Math\.max\(0, \.\.\.choices\.map/);
+});
+
+test("load sequence: the United States first with Pennsylvania in the State menu, a two-second hold, then Pennsylvania; shared links do not wait", () => {
+  const src = read("app/src/components/hero/FrontDoor.tsx");
+  assert.match(src, /const HOME_STATE = "PA";/);
+  assert.match(src, /const HOLD_MS = 2000;/);
+  assert.match(src, /useState\(\(\) => !readParam\("state"\) && !readParam\("bill"\)\)/, "the hold only without a state or bill in the address");
+  assert.match(src, /const menuState = holding && sel === "US" \? HOME_STATE : sel;/);
+  assert.match(src, /state: sel === "US" \? null : sel/, "state=PA is written only once the map is in Pennsylvania");
+  for (const where of ["const choose = (abbr: string) => { endHold();", "onChange={(e) => { endHold(); setChoiceId", "onChange={(e) => { endHold(); setEconomy", "onClick={() => { endHold(); setLevel", "const touched = () => { stopDrift(); endHold(); };"]) assert.ok(src.includes(where), where);
+});
+
+test("hover: the area under the pointer is outlined and named (state, county, House or Senate district), for the mouse only", () => {
+  const src = read("app/src/components/hero/FrontDoor.tsx");
+  assert.match(src, /id: "hover-fill"/);
+  assert.match(src, /id: "hover-line"/);
+  assert.match(src, /id: "state-hover-line"/);
+  assert.match(src, /title = areaLabel\(level, raw, id, sel\)/);
+  assert.match(src, /membersFor\(membersRec, level, id\)/);
 });
 
 test("WebGL missing, refused or lost: the flat national map is drawn in place, automatically", () => {
@@ -103,7 +128,7 @@ test("WebGL missing, refused or lost: the flat national map is drawn in place, a
   assert.match(src, /readParam\("flat"\) === "1"/);
 });
 
-test("reduced motion: no drift, flights or rising columns; transitions off", () => {
+test("reduced motion: no drift, flights or rising surface; transitions off", () => {
   const src = read("app/src/components/hero/FrontDoor.tsx");
   assert.match(src, /prefers-reduced-motion: reduce/);
   assert.match(src, /if \(ms <= 0 \|\| reduced\(\)\) \{ fn\(1\)/);
@@ -112,46 +137,48 @@ test("reduced motion: no drift, flights or rising columns; transitions off", () 
   assert.match(read("app/src/theme/hero.css"), /@media \(prefers-reduced-motion: reduce\)/);
 });
 
-test("the home page is the guided answer again (D-453); /guided/ still opens it; the 3D map has its own page and menu entry", () => {
+test("the home page is the 3D map again (front lane, Paul 2026-12-10); /guided/ opens the guided answer; /3d-map/ sends its address home", () => {
   const home = read("app/src/entries/home.tsx");
-  assert.match(home, /<GuidedAnswer \/>/);
-  assert.doesNotMatch(home, /FrontDoor|hero\.css/);
+  assert.match(home, /<FrontDoor \/>/);
+  assert.match(home, /import "\.\.\/theme\/hero\.css";/);
+  assert.match(home, /<Shell siteNav=\{false\}>/, "no site header on the map page");
   assert.match(read("app/index.html"), /src\/entries\/home\.tsx/);
-  // links shared while the map was the home page (/?state=..&bill=..) open the map's own page with their address
-  assert.match(home, /\["bill", "level", "area", "flat", "view"\]/);
-  assert.match(home, /location\.replace\(`\$\{BASE\}3d-map\/\$\{window\.location\.search\}/);
-  assert.match(home, /!q\.has\("choice"\)/, "a guided-answer link is never sent away");
+  // a guided-answer link shared while it was the home page (/?state=..&choice=..) opens the guided answer
+  assert.match(home, /\.has\("choice"\)/);
+  assert.match(home, /location\.replace\(`\$\{BASE\}guided\/\$\{window\.location\.search\}\$\{window\.location\.hash\}`\)/);
   assert.match(read("app/src/entries/guided.tsx"), /<GuidedAnswer \/>/);
   assert.match(read("app/guided/index.html"), /src\/entries\/guided\.tsx/);
   assert.match(read("app/vite.config.ts"), /guided: resolve\(root, "guided\/index.html"\)/);
+  // /3d-map/ keeps working: it sends its query and hash to the home page
   const map = read("app/src/entries/map3d.tsx");
-  assert.match(map, /<FrontDoor \/>/);
-  assert.match(map, /import "\.\.\/theme\/hero\.css";/);
+  assert.match(map, /location\.replace\(`\$\{import\.meta\.env\.BASE_URL\}\$\{window\.location\.search\}\$\{window\.location\.hash\}`\)/);
+  assert.doesNotMatch(map, /FrontDoor|hero\.css/);
   assert.match(read("app/3d-map/index.html"), /src\/entries\/map3d\.tsx/);
   assert.match(read("app/vite.config.ts"), /map3d: resolve\(root, "3d-map\/index.html"\)/);
   const menu = read("app/src/components/siteLinks.ts");
-  assert.match(menu, /\["", "Guided answer"\]/);
-  assert.match(menu, /\["3d-map\/", "3D map"\]/);
+  assert.match(menu, /\["", "3D map"\]/);
+  assert.match(menu, /\["guided\/", "Guided answer"\]/);
+  // the site's links are under More in the map's white control card
+  const fd = read("app/src/components/hero/FrontDoor.tsx");
+  assert.match(fd, /<nav aria-label="Main" className="hero-links-menu hero-card">/);
+  assert.match(fd, /SITE_LINKS\.map/);
 });
 
-test("the 3D map's dark colours stay on its own page; the shared tokens keep the original light look (D-453)", () => {
+test("light only: no page has a dark version, the map page included (front lane; D-454)", () => {
   const tokens = read("app/src/theme/tokens.css");
-  // D-454: the shared tokens have no dark block at all (the light site is always light); the 3D map's dark values for
-  // them are in three-d-map-dark.css, loaded by that page alone
-  assert.doesNotMatch(tokens, /prefers-color-scheme/, "no token is darkened for every page");
+  assert.doesNotMatch(tokens, /prefers-color-scheme/, "no token is darkened for any page");
   assert.match(tokens, /color-scheme: light;/);
-  assert.match(read("app/src/theme/three-d-map-dark.css"), /@media \(prefers-color-scheme: dark\)/);
-  assert.match(read("app/src/entries/map3d.tsx"), /import "\.\.\/theme\/three-d-map-dark\.css";/);
+  assert.ok(!existsSync(join(APP, "src", "theme", "three-d-map-dark.css")), "the map page's dark values are gone");
+  for (const f of readdirSync(join(APP, "src", "theme")).filter((f) => f.endsWith(".css"))) assert.doesNotMatch(read(`app/src/theme/${f}`), /prefers-color-scheme:\s*dark/, f);
+  for (const f of readdirSync(join(APP, "src", "entries"))) assert.doesNotMatch(read(`app/src/entries/${f}`), /three-d-map-dark/, f);
   assert.doesNotMatch(read("app/src/theme/outputs-doc.css"), /prefers-color-scheme|data-theme/, "the documents have no dark version");
   assert.match(read("app/src/theme/outputs-doc.css"), /color-scheme: light;/);
   assert.doesNotMatch(tokens, /--hero-card-solid/);
-  assert.match(tokens, /--hero-terrain-dim: 1;/, "the map still reads its light terrain setting");
-  const hero = read("app/src/theme/hero.css");
-  assert.match(hero, /@media \(prefers-color-scheme: dark\) \{\n  :root \{[^}]*--hero-card: rgba\(18, 27, 41, 0\.94\);/);
-  // hero.css is loaded by the 3D map page only
+  assert.match(tokens, /--hero-map-land: #ffffff;/, "the map's land is white");
+  // hero.css is loaded by the home map page only
   for (const f of readdirSync(join(APP, "src", "entries"))) {
-    if (f === "map3d.tsx") continue;
-    assert.doesNotMatch(read(`app/src/entries/${f}`), /hero\.css|three-d-map-dark\.css/, f);
+    if (f === "home.tsx") continue;
+    assert.doesNotMatch(read(`app/src/entries/${f}`), /hero\.css/, f);
   }
   assert.doesNotMatch(read("app/src/theme/workspace.css") + read("app/src/theme/theme.css"), /hero\.css/);
 });
@@ -198,4 +225,14 @@ test("the coverage line is the test record's measured figure, not a fixed promis
   assert.doesNotMatch(panel, /Most likely|most likely/);
   assert.match(panel, /Middle estimate/);
   assert.doesNotMatch(read("app/src/components/hero/FrontDoor.tsx"), /hero-final|poster/i, "no static picture of figures on the front door");
+});
+
+test("zooming out stops at the whole country: no world copies, bounds around North America, a light sky (front lane)", () => {
+  const src = read("app/src/components/hero/FrontDoor.tsx");
+  assert.match(src, /renderWorldCopies: false,/);
+  assert.match(src, /maxBounds: MAX_BOUNDS,/);
+  assert.match(src, /m\.setMinZoom\(Math\.max\(0, cam\.zoom - 0\.25\)\)/);
+  assert.match(src, /m\.on\("resize", \(\) => limitZoomOut\(m, el\.current\)\);/);
+  assert.match(src, /sky: \{ "sky-color": c\.mapBg/);
+  assert.match(read("app/src/theme/hero.css"), /^\.hero \{[^}]*background: var\(--hero-map-bg\); \}/m);
 });

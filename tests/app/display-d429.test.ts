@@ -69,12 +69,13 @@ test("2. rent and home-value ranges are named in plain words, the same way every
   assert.doesNotMatch(read("app/src/components/AnswerCard.tsx"), /an 80% range of/);
 });
 
-test("3. hero columns have one fixed footprint per level, whatever the figure", () => {
+test("3. hero columns had one fixed footprint per level; the front lane's heat-topo surface has no per-area footprint at all", () => {
   for (const l of LEVELS) assert.ok(COLUMN_RADIUS_KM[l.id] > 0, l.id);
-  const src = read("app/src/components/hero/FrontDoor.tsx");
-  assert.match(src, /COLUMN_RADIUS_KM\[level\]/);
-  assert.doesNotMatch(src, /columnRadiusKm\(/, "no footprint from the area's size");
   assert.match(scaleText(100, "median added homes"), /same footprint/);
+  const src = read("app/src/components/hero/FrontDoor.tsx");
+  // the area's size enters only as the divisor of homes per square mile, never as a tower's width
+  assert.doesNotMatch(src, /columnRadiusKm\(|COLUMN_RADIUS_KM|fill-extrusion/);
+  assert.match(src, /q\.p50 \/ km2/);
   assert.match(read("app/src/theme/hero.css"), /\.hero-panel \{ font-variant-numeric: tabular-nums; \}/);
 });
 

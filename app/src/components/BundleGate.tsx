@@ -8,6 +8,8 @@ import type { Bundle } from "../../lib/contract.ts";
 import { BundleError, fetchReader, loadBundle } from "../../lib/loader.ts";
 import { readParam, stateFolder } from "./url.ts";
 import { tagFor } from "../../lib/freeze.ts";
+import { NotCovered, askedState, type Covered } from "./NotCovered.tsx";
+import { useStateIndex } from "./useAnswers.ts";
 
 /** D-271: the district bundle of the state named in the page address (?state=NH), Pennsylvania when none is named
  *  (built by app/scripts/build-bundles.ts); the synthetic fixture stays for tests. */
@@ -20,20 +22,40 @@ export function districtIntro(b: Bundle): string {
   return `Added homes likely to be permitted over 2027 to 2031 under ${named}, by legislative district, relative to current law. Homes likely permitted are shown by district, never by party or vote; how county figures are shared out to districts is in the note below the table.`;
 }
 
-export function BundleGate({ children, url = BUNDLE_URL }: { children: (b: Bundle) => ReactNode; url?: string }) {
+/**
+ * Front lane: before loading, the state is looked up in the site's index (bundles/index.json); a state without
+ * district pages, or whose district files are not on the site, gets the calm availability panel. The red box is only
+ * for a covered state whose files fail their checks, a real integrity failure.
+ */
+export function BundleGate({ children, url = BUNDLE_URL, page = "The district map", stateAbbr }: { children: (b: Bundle) => ReactNode; url?: string; page?: string; stateAbbr?: string }) {
+  const abbr = stateAbbr ?? askedState(readParam("state")) ?? "PA";
+  const { index, error: indexError } = useStateIndex();
+  const covered: Covered[] = (index?.states ?? []).filter((s) => s.districts).map((s) => ({ abbr: s.abbr, name: s.name }));
+  // without the index (it failed to load) the bundle is still tried: a missing one then shows the panel below
+  const known = index ? covered.some((c) => c.abbr === abbr) : indexError ? true : null;
   const [bundle, setBundle] = useState<Bundle | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [missing, setMissing] = useState(false);
 
   useEffect(() => {
+    if (known !== true) return;
     let live = true;
     loadBundle(fetchReader(url))
       .then((b) => live && setBundle(b))
-      .catch((e: unknown) => live && setError(e instanceof BundleError ? `${e.code}: ${e.message}` : String(e)));
+      .catch((e: unknown) => {
+        if (!live) return;
+        if (e instanceof BundleError && e.code === "not_found") setMissing(true);
+        else setError(e instanceof BundleError ? `${e.code}: ${e.message}` : String(e));
+      });
     return () => {
       live = false;
     };
-  }, [url]);
+  }, [url, known]);
 
+  if (known === false || missing) {
+    const here = typeof window === "undefined" ? "" : window.location.pathname;
+    return <NotCovered abbr={abbr} page={page} covered={covered.filter((c) => c.abbr !== abbr)} hrefFor={(a) => `${here}?state=${a}`} h1={!stateAbbr} />;
+  }
   if (error) {
     return (
       <div role="alert" className="panel panel-error">
@@ -43,7 +65,7 @@ export function BundleGate({ children, url = BUNDLE_URL }: { children: (b: Bundl
       </div>
     );
   }
-  if (!bundle) return <p aria-live="polite">Loading the run bundle.</p>;
+  if (!bundle) return <p aria-live="polite">Loading the figures.</p>;
   const m = bundle.manifest;
   return (
     <>

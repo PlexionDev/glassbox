@@ -13,6 +13,7 @@ import { ShowMath, type MathFocus } from "./ShowMath.tsx";
 import { Tabs } from "./Tabs.tsx";
 import { readParam, writeParams } from "./url.ts";
 import { useAnswers, useStateIndex } from "./useAnswers.ts";
+import { NotCovered } from "./NotCovered.tsx";
 import { workspaceLink } from "../../lib/workspace.ts";
 import { WORKSPACE_STATES } from "../../lib/scope.ts";
 
@@ -68,7 +69,7 @@ function Option({ name, checked, disabled = false, onChange, title, detail }: { 
 
 export function GuidedAnswer() {
   const { index, error: indexError } = useStateIndex();
-  const [stateAbbr, setStateAbbr] = useState<string | null>(readParam("state"));
+  const [stateAbbr, setStateAbbr] = useState<string | null>(readParam("state")?.toUpperCase() ?? null);
   const [choiceId, setChoiceId] = useState<string | null>(readParam("choice"));
   const [economy, setEconomy] = useState<Economy>((readParam("economy") as Economy | null) ?? "typical");
   const [math, setMath] = useState<MathFocus | null>(null);
@@ -119,7 +120,7 @@ export function GuidedAnswer() {
           <fieldset className="step">
             <legend className="step-legend"><span className="step-number">2.</span> Bill or reform</legend>
             {error && <p role="alert" className="panel panel-error">This state's results could not be loaded: {error}</p>}
-            {unknownState && <p role="alert" className="panel panel-error">No results for state "{stateAbbr}" in this build. Pick a state above.</p>}
+            {unknownState && index && <NotCovered abbr={stateAbbr.toUpperCase()} page="The guided answer for bills and reforms" covered={index.states} hrefFor={(a) => `${import.meta.env.BASE_URL}guided/?state=${a}`} />}
             {!answers && !error && !unknownState && <p aria-live="polite">Loading {stateAbbr} results.</p>}
             {answers && (
               <div className="option-groups">

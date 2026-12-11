@@ -1,6 +1,7 @@
-/** The front door's answer card (D-437; docs/HERO-PROTOTYPE.md "The answer panel"): the sentence, the 80% range drawn
- *  as the card's main visual, the comparison and years, the economy, caveats, the biggest driver and the two buttons
- *  (Find a district only where the map draws areas). Text from lib/hero.ts. */
+/** The front door's answer card (D-437; docs/HERO-PROTOTYPE.md "The answer panel"). Front lane (Paul, 2026-12-10: thinner
+ *  and cleaner): the headline sentence, the 80% range drawn under it, one line on what the figure is, the two buttons
+ *  (How was this made? and Find a district, only where the map draws areas), then the simulated futures, the comparison
+ *  and years, the economy, caveats, the biggest driver and More. Every figure as before; text from lib/hero.ts. */
 import { formatCount } from "../../../lib/stats.ts";
 import { ONE_SIGNED, type HeroAnswer } from "../../../lib/hero.ts";
 import type { Choice, Economy } from "../../../lib/answers.ts";
@@ -93,13 +94,22 @@ export function HeroPanel({ answer, shown, onHow, onFind, findLabel, ctx, covera
           <h2 id="hero-answer" className="hero-sentence">
             {a.lead}<span className="hero-median">{a.median}</span>{a.tail}{a.low} and {a.high}.
           </h2>
-          <p className="hero-sub">Added homes likely to be permitted, relative to current law</p>
           <div className="hero-range">
             <div className="hero-range-head">
               <span><small>80% likely range</small>{a.low}</span>
               <span>{a.high}</span>
             </div>
             <RangeGraphic a={a} />
+          </div>
+          <p className="hero-sub">Added homes likely to be permitted, relative to current law</p>
+          <div className="hero-panel-foot">
+            <div className="hero-actions">
+              <button type="button" className="hero-btn hero-btn-cobalt" onClick={onHow}>How was this made?</button>
+              {onFind && <button type="button" className="hero-btn hero-btn-ghost" onClick={onFind}>{findLabel}</button>}
+            </div>
+            <p className="hero-every">Every number opens to its calculation, assumptions and sources.</p>
+          </div>
+          <div className="hero-details">
             <FutureDots q={a.q} />
             <p className="hero-meta">{a.compared}{a.mid ? " · darker band: middle half of the range" : ""}</p>
             <p className="hero-meta">{a.economy}</p>
@@ -110,13 +120,6 @@ export function HeroPanel({ answer, shown, onHow, onFind, findLabel, ctx, covera
           <More m={a.more} ctx={ctx} />
           {ctx && <HeroCombine state={ctx.state} billId={ctx.choice.id} economy={ctx.economy} />}
           {ctx && <Budgets state={ctx.state} stateName={ctx.stateName} scope={{ kind: "state", id: ctx.state, name: ctx.stateName }} choice={ctx.choice} economy={ctx.economy} />}
-          <div className="hero-panel-foot">
-            <p className="hero-every">Every number opens to its calculation, assumptions and sources.</p>
-            <div className="hero-actions">
-              <button type="button" className="hero-btn hero-btn-cobalt" onClick={onHow}>How was this made?</button>
-              {onFind && <button type="button" className="hero-btn hero-btn-ghost" onClick={onFind}>{findLabel}</button>}
-            </div>
-          </div>
         </>
       )}
     </section>

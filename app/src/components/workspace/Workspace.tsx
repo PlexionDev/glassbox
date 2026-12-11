@@ -63,6 +63,7 @@ import { mappedLabel } from "../../../lib/billMapper.ts";
 import { useCombos } from "../CombinedPanel.tsx";
 import { ownQuery, parseOwn, type OwnState } from "../../../lib/ownScenario.ts";
 import { SITE_LINKS } from "../siteLinks.ts";
+import { NotCovered, askedState } from "../NotCovered.tsx";
 
 const BASE = import.meta.env.BASE_URL;
 const ECONOMIES: Economy[] = ["typical", "expansion", "downturn"];
@@ -89,7 +90,42 @@ function download(name: string, text: string) {
 }
 const qText = (q: Q | null) => q ? <><strong>{formatCount(q[1])}</strong> homes (80% range {formatCount(q[0])} to {formatCount(q[2])})</> : <span className="ws-na">{NOT_AVAILABLE}</span>;
 
+/**
+ * Front lane (Paul, 2026-12-10): an address naming a state the workspace does not have (/workspace/?state=NJ) used to
+ * open Pennsylvania without a word. It now shows the question bar's State menu and the availability panel; choosing a
+ * state opens its workspace.
+ */
 export function Workspace() {
+  const [away, setAway] = useState<string | null>(() => {
+    const a = askedState(new URLSearchParams(window.location.search).get("state"));
+    return a && !WORKSPACE_STATES.some((s) => s.abbr === a) ? a : null;
+  });
+  if (!away) return <WorkspaceView />;
+  const open = (abbr: string) => { window.history.replaceState(null, "", `${window.location.pathname}?state=${abbr}`); setAway(null); };
+  return (
+    <div className="ws">
+      <nav className="ws-site-links" aria-label="Main">
+        {SITE_LINKS.map(([path, label]) => (
+          <a key={path} href={`${BASE}${path}?state=${away}`} aria-current={path === "workspace/" ? "page" : undefined}>{label}</a>
+        ))}
+      </nav>
+      <header className="ws-bar" aria-label="Question">
+        <a className="ws-logo" href={`${BASE}?state=${away}`} aria-label="Glassbox Housing home" />
+        <label className="ws-field"><span>State</span>
+          <select value={away} onChange={(e) => open(e.target.value)}>
+            <option value={away} disabled>Choose a state</option>
+            {WORKSPACE_STATES.map((s) => <option key={s.abbr} value={s.abbr}>{s.name}</option>)}
+          </select>
+        </label>
+      </header>
+      <main id="ws-answer">
+        <NotCovered abbr={away} page="The workspace" covered={WORKSPACE_STATES} hrefFor={(a) => `${BASE}workspace/?state=${a}`} h1 />
+      </main>
+    </div>
+  );
+}
+
+function WorkspaceView() {
   const pa = useAnswers("pa");
   const nhA = useAnswers("nh");
   const [hist, setHist] = useState<HistoryFile | null>(null);

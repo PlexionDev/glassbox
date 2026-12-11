@@ -35,7 +35,7 @@ function Reading({ row, years }: { row: NationalRow; years: string }) {
       <p>Homes likely to be permitted over five years under current law ({years}): 80% range <Num v={row.p10} row={row} q="p10" /> to <Num v={row.p90} row={row} q="p90" /> (median <Num v={row.p50} row={row} q="p50" />) homes.</p>
       <p className="text-small">Map shade: <span className={`nat-swatch nat-c${row.cls}`} aria-hidden="true" /> {cls.label} homes (median).</p>
       {row.hasPages
-        ? <p><a href={`${BASE}?state=${row.abbr}`}>Bills and reforms for {row.name}</a>{" | "}<a href={`${BASE}states/?state=${row.abbr}`}>State data for {row.name}</a></p>
+        ? <p><a href={`${BASE}guided/?state=${row.abbr}`}>Bills and reforms for {row.name}</a>{" | "}<a href={`${BASE}states/?state=${row.abbr}`}>State data for {row.name}</a></p>
         : <p className="text-small">Bill and reform results are on this site for Pennsylvania, New Hampshire, Indiana, Kansas and Oklahoma; for {row.abbr === "DC" ? "the District of Columbia" : row.name} this map shows its current-law baseline.</p>}
       <p className="text-small nat-src" data-path={`${row.path}#${row.pointer}`}>Source: {recordName(row.path)}, run {row.runId}.</p>
       <FigureSources key={row.abbr} label="Show sources" meta={{

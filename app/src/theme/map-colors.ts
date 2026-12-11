@@ -21,6 +21,10 @@ export function heroMapColors() {
     water: t("water"), land: t("land"), landDim: t("land-dim"), landFocus: t("land-focus"), stateLine: t("state-line"),
     countyLine: t("county-line"), insetFrame: t("inset-frame"), veil: t("veil"), tint: t("tint"), notReached: t("not-reached"), focus: t("cobalt"),
     accessory: t("col-accessory"), middle: t("col-middle"), baseline: t("col-baseline"), light: t("col-light"), terrainDim: t("terrain-dim"),
+    // the home map (front lane): a light, quiet base and the heat-topo surface's ramp (tokens.css, "Home map tokens")
+    mapBg: t("map-bg"), mapLand: t("map-land"), mapVeil: t("map-veil"), mapStateLine: t("map-state-line"), mapCountyLine: t("map-county-line"),
+    mapAreaLine: t("map-area-line"), hoverFill: t("hover-fill"), hoverLine: t("hover-line"), shadow: t("heat-shadow"), highlight: t("heat-highlight"), clear: t("heat-clear"),
+    heat: [1, 2, 3, 4, 5, 6].map((i) => t(`heat-${i}`)),
   };
 }
 

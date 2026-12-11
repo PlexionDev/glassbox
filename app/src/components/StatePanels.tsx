@@ -10,6 +10,7 @@ import { fetchReader } from "../../lib/loader.ts";
 import { formatCount } from "../../lib/stats.ts";
 import { NOT_AVAILABLE, PANEL_STATES, citeText, filledClass, parseStatePanel, rangeText, rankedCounties, type StatePanelFile } from "../../lib/statePanel.ts";
 import { BundleGate } from "./BundleGate.tsx";
+import { NotCovered } from "./NotCovered.tsx";
 import { DistrictMap } from "./DistrictMap.tsx";
 import { readParam, writeParams } from "./url.ts";
 import { useStateIndex } from "./useAnswers.ts";
@@ -39,6 +40,9 @@ export function StatePanels() {
   const states = (index?.states ?? []).filter((s) => (PANEL_STATES as readonly string[]).includes(s.abbr));
   const asked = readParam("state")?.toUpperCase() ?? null;
   const [abbr, setAbbr] = useState<string>(asked && (PANEL_STATES as readonly string[]).includes(asked) ? asked : "KS");
+  // front lane: a state this page does not have (Pennsylvania's figures are in the workspace) gets the availability
+  // panel until another state is chosen, instead of silently showing Kansas
+  const [away, setAway] = useState<string | null>(() => (asked && /^[A-Z]{2}$/.test(asked) && asked !== "PA" && !(PANEL_STATES as readonly string[]).includes(asked) ? asked : null));
   const [panel, setPanel] = useState<StatePanelFile | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [chamber, setChamber] = useState<"house" | "senate">("house");
@@ -48,7 +52,7 @@ export function StatePanels() {
   const [fiscalPolicy, setFiscalPolicy] = useState<string>(() => readParam("budget") ?? "current");
   const [figs, setFigs] = useState<DisplayFiguresFile | null>(null);
   useEffect(() => { reader.json("display_figures.json").then((x) => setFigs(parseDisplayFigures(x))).catch(() => setFigs(null)); }, []);
-  useEffect(() => writeParams({ state: abbr, budget: fiscalPolicy === "current" ? null : fiscalPolicy }), [abbr, fiscalPolicy]);
+  useEffect(() => writeParams({ state: away ?? abbr, budget: fiscalPolicy === "current" ? null : fiscalPolicy }), [abbr, away, fiscalPolicy]);
   useEffect(() => {
     let live = true;
     setFiscal(null); setFiscalErr(null);
@@ -75,13 +79,15 @@ export function StatePanels() {
       <p className="landing-lede">For each state beyond Pennsylvania: how many homes are likely to be permitted over the next five years under current law, which state laws are already in that path, and which data the estimate rests on: measured in the state, borrowed from other places, or assumed.</p>
       {indexError && <p role="alert" className="panel panel-error">The state list could not be loaded: {indexError}</p>}
       <label className="field">State{" "}
-        <select value={abbr} onChange={(e) => setAbbr(e.target.value)} aria-label="State">
+        <select value={away ?? abbr} onChange={(e) => { setAway(null); setAbbr(e.target.value); }} aria-label="State">
+          {away && <option value={away} disabled>Choose a state</option>}
           {states.map((s) => <option key={s.abbr} value={s.abbr}>{s.name}</option>)}
         </select>
       </label>
-      {err && <p role="alert" className="panel panel-error">This state's panel could not be loaded: {err}</p>}
-      {!p && !err && <p aria-live="polite">Loading the state panel.</p>}
-      {p && <>
+      {away && <NotCovered abbr={away} page="The state data page" covered={states.map((s) => ({ abbr: s.abbr, name: s.name }))} hrefFor={(a) => `${BASE}states/?state=${a}`} stateData={false} />}
+      {!away && err && <p role="alert" className="panel panel-error">This state's panel could not be loaded: {err}</p>}
+      {!away && !p && !err && <p aria-live="polite">Loading the state panel.</p>}
+      {!away && p && <>
         <p className={`mode-badge mode-${p.data_mode.mode}`} data-mode={p.data_mode.mode}><strong>{p.data_mode.label}</strong>: {p.data_mode.counted} {p.data_mode.confidence}</p>
         <p className="step-note">{p.data_mode.rule}</p>
 
@@ -165,7 +171,7 @@ export function StatePanels() {
         <section aria-labelledby="map-title">
           <h2 id="map-title">District map: {p.state}</h2>
           <p className="step-note">Shaded by the added homes under a benchmark, by district (the state's district bundle). <a href={`${BASE}map/?state=${p.abbr}`}>Open the full district map</a>.</p>
-          <BundleGate url={`${BASE}bundles/${p.abbr.toLowerCase()}/districts`}>{(b) => <DistrictMap bundle={b} stateAbbr={p.abbr} />}</BundleGate>
+          <BundleGate url={`${BASE}bundles/${p.abbr.toLowerCase()}/districts`} stateAbbr={p.abbr}>{(b) => <DistrictMap bundle={b} stateAbbr={p.abbr} />}</BundleGate>
         </section>
 
         <section className="panel reproduce" aria-labelledby="runs-title">
