@@ -130,6 +130,9 @@ export interface Choice {
   cost_only: boolean;
   /** D-223: a caution shown beside the headline (missing middle: likely runs high, with the Portland retrocast). */
   headline_caution?: string | null;
+  /** Paul's ruling of 2026-12-10: the plain label shown before the number (ADU bills: likely high; missing middle, fees, parking
+   *  and transit: not in the headline or any ranking). Set by app/scripts/build-bundles.ts readFirst(). */
+  read_first?: string | null;
   /** D-228 (C1): an alternative estimate not adopted, shown beside the headline; when present, no odds lines are shown. */
   alternative_estimate?: string | null;
   /** D-287: the Census-basis sensitivity note (missing middle, HB 2185); revision not adopted. */

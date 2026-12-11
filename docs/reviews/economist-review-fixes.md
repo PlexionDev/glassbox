@@ -74,3 +74,13 @@ The app, the other generators (state and bill briefs still call the old label fu
 | 7. Plan after the contest | Short paragraph of what is in place, nothing promised beyond it | Overview section 9 |
 | 8. Oklahoma card quotes PA and NH figures | Labelled on every state other than Pennsylvania and New Hampshire | app/scripts/build-bundles.ts; in, ks, ok answers.json |
 | Fee-response figure printed three ways | Waiting for the labels lane's answer | not changed here |
+
+## Paul's rulings after the judging panel (2026-12-10)
+
+| Ruling | Applied | Where |
+| ------ | ------- | ----- |
+| 1. Four results leave the headline and every ranking, label first | Missing middle, fees, parking and transit in an unranked table, Paul's label before the number; the app bundles carry the label as `read_first` on each choice | Comparison, Overview headline section, README, app/public/bundles/*/answers.json, app/scripts/build-bundles.ts |
+| 2. The ADU bills lead, "likely high", about 0.69 inside the registered band | Read from validation/final_accuracy.json /adu_uptake (committed, published); never from sealed files | Comparison opening, Overview headline table, README, bundles (`read_first`) |
+| 3. Parking cost fixed at the source | Waiting for the version 6 lane's figure; wording unchanged until then | not changed here |
+| 4. Transit never ranked largest | No ranking of effects remains in either document | Comparison, Overview |
+| 5. Dead bills, exact words, status as data | "died at the end of the 2025 to 2026 session; analyzed as a proposal"; field `status.outcome` (bills/rules, bills/definitions) and `bill_status.<bill>.outcome` (app/public/bundles/pa/bills.json) | bills, Comparison, Overview, M&A, README, bill briefs, memos, bundle text |

@@ -259,6 +259,24 @@ export function deadBills(json: string): string {
   return json;
 }
 
+// Paul's rulings of 2026-12-10: the plain label read before each number. The ADU figures come only from the committed,
+// published locked-set record (validation/final_accuracy.json /adu_uptake), never from sealed files.
+export const NOT_HEADLINE = new Set(["missing_middle", "fees", "parking", "tod"]);
+export function readFirst(mechanism: string): string | null {
+  if (mechanism === "adu") {
+    const fa = (JSON.parse(readFileSync(join(ROOT, "validation", "final_accuracy.json"), "utf8")) as { adu_uptake: { pooled: { observed_over_estimated: number }; rule: { band: [number, number] } } }).adu_uptake;
+    const g = (x: number) => String(Number(x.toPrecision(2)));
+    return `Likely high: on ADU permits held back from tuning (a locked set, scored once), actual permits came in at about ${g(fa.pooled.observed_over_estimated)} times the estimate, inside the band registered before scoring (${g(fa.rule.band[0])} to ${g(fa.rule.band[1])}).`;
+  }
+  return READ_FIRST[mechanism] ?? null;
+}
+const READ_FIRST: Record<string, string> = {
+  "missing_middle": "Tests show the model runs high for this kind of reform. Treat the figure as an upper end; the real effect is likely lower.",
+  "fees": "This result fails its check against published studies: long-run studies put the response of construction to cost higher than the model does.",
+  "parking": "No past reform to test against; the one direct US study found no effect.",
+  "tod": "No past reform to test against; the one direct US study found no effect."
+};
+
 const SENS_OTHER_STATE = "Shown for comparison; these figures are for Pennsylvania and New Hampshire, the two states this check was run on, not this state. ";
 
 const EQUATION = "Added homes = Σ over building types k of Eligible lots × P(project pencils) × Uptake × Homes per project × Demand absorption × Capacity limit − Homes built anyway (the method in the Model and Assumptions Overview)";
@@ -489,6 +507,8 @@ export function buildAnswers(cfg: BundlesConfig, s: StateConfig, runs: Record<st
       cost_only: c.cost_only === true,
       // D-223 (Paul, 2026-10-19): the mechanism's headline caution (app/display_rules.json, generated from the calibration card).
       headline_caution: (labels.rules.confidence.validation.mechanisms[mechanism] as { headline_caution?: string } | undefined)?.headline_caution ?? null,
+      // Paul's ruling of 2026-12-10: the plain label before the number
+      read_first: readFirst(mechanism),
       // D-228 (Paul, C1): the held E-074 alternative estimate for this state, shown in place of the odds lines.
       alternative_estimate: (labels.rules.confidence.validation.mechanisms[mechanism] as { alternative_estimate?: Record<string, string> } | undefined)?.alternative_estimate?.[s.fips] ?? null,
       // D-287 (Paul, 2026-10-24): the Census-basis sensitivity note beside missing-middle and HB 2185 results.

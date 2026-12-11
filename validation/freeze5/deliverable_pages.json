@@ -12,7 +12,7 @@
  "deliverables": {
   "overview": {
    "source": "docs/MODEL_ASSUMPTIONS_OVERVIEW.md",
-   "source_sha256": "e6844173d7af1df0ecb4671517428ead28d84a0596cfe552d8211c6f67b08fdb",
+   "source_sha256": "692fecffbb58e95f370c7519ad0fddbf098c62466b76714239cc85dc6b0a8bff",
    "pages": 24,
    "limit": 25,
    "within_limit": true
@@ -26,7 +26,7 @@
   }
  },
  "anchored_numbers": {
-  "total": 1279715,
+  "total": 1279737,
   "files": 157,
   "pdfs": 0,
   "problems": 0,
@@ -34,9 +34,9 @@
    "accuracy_problems": 142,
    "combos_problems": 10563,
    "display_figures_problems": 12,
-   "documents": 2488,
+   "documents": 2504,
    "fiscal_bundle_problems": 431767,
-   "generated": 32247,
+   "generated": 32253,
    "hero_problems": 756,
    "levers_problems": 529314,
    "market_bundle_problems": 736,

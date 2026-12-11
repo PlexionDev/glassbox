@@ -1835,7 +1835,9 @@ def meta_line(c: Ctx, spec: Spec) -> list[Seg]:
             "lever": "Policy lever brief (one variant shown; others in the run JSON)"}[spec.kind]
     segs: list[Seg] = [f"{kind} · Glassbox · run ", c.n("run", "/run_id", "str", code=True), " · outcome: ", c.text("run", "/outcome")]
     if spec.kind == "bill":
-        segs += [" · bill status as of ", c.text("bill", "/status/as_of"), ": ", c.text("bill", "/status/last_action")]
+        # Paul's ruling of 2026-12-10: a bill that died says so in the record's exact words (status.outcome)
+        st = "/status/outcome" if "outcome" in (c.s["bill"].v("/status") or {}) else "/status/last_action"
+        segs += [" · bill status as of ", c.text("bill", "/status/as_of"), ": ", c.text("bill", st)]
     return segs
 
 
@@ -1999,7 +2001,9 @@ def what_is_modelled(c: Ctx, spec: Spec, doc: Doc, i: int | None) -> None:
     doc.add("ul", [["Bill: ", c.text(b, "/bill"), ", ", c.text(b, "/title"), "."],
                    ["Prime sponsor: ", c.text(b, "/prime_sponsor"), "; printer's number ", c.n(b, "/printers_number", "exact"),
                     "; ", c.text(b, "/session"), "."],
-                   ["Status as of ", c.text(b, "/status/as_of"), ": ", c.text(b, "/status/last_action"), " (",
+                   ["Status as of ", c.text(b, "/status/as_of"), ": ",
+                    *([c.text(b, "/status/outcome"), "; last action: "] if "outcome" in (c.s[b].v("/status") or {}) else []),
+                    c.text(b, "/status/last_action"), " (",
                     Link("official bill page", c.s[b].v("/source/bill_page_url")), ")."],
                    ["How the run reads it: ", c.text(b, "/overlay/note")]])
     kinds = {"default": "the benchmark's default value", "structural": "built into the scenario", "set": "sets a parameter",
