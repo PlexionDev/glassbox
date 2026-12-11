@@ -11,7 +11,9 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-MAX_WORDS = 12_800
+# Recalibrated 2026-12-10 (docs lane, Paul's rulings): 12,973 words printed to 24 pages (make deliverable-pages,
+# validation/freeze5/deliverable_pages.json), about 540 words a page, so 13,300 keeps a page of margin under 25.
+MAX_WORDS = 13_300
 
 
 def words(rel: str) -> int:
