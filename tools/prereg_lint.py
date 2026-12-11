@@ -312,21 +312,33 @@ def lint_text(path: str, text: str, commit_exists: Callable[[str], bool] | None 
     return sc, (lint_record(rec, commit_exists) if sc == "lint" else [])
 
 
+class SealedListMissing(RuntimeError):
+    """The sealed-path list cannot be built from the guards' sources: the lint refuses rather than list files."""
+
+
 def sealed_paths(root: Path = ROOT) -> tuple[str, ...]:
     """The sealed and locked paths as the guards already define them, read from their sources, never from the sealed
     files: the repo-root .ignore (pipeline/sealed.py SEALED_FILE and pipeline/crossval.py LOCK_FILE, kept in step by
-    tests/python/test_ignore_sealed.py) and pipeline/spokane_score.py SEALED_PATHS (parsed from its source, no import)."""
-    out: list[str] = []
-    ign = root / ".ignore"
-    if ign.is_file():
-        out += [ln.strip().lstrip("/").rstrip("/") for ln in ign.read_text().splitlines()
-                if ln.strip() and not ln.lstrip().startswith(("#", "!"))]
-    src = root / "pipeline/spokane_score.py"
-    if src.is_file():
-        for node in ast.parse(src.read_text()).body:
-            if isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "SEALED_PATHS" for t in node.targets):
-                out += [str(v).rstrip("/") for v in ast.literal_eval(node.value)]
-    return tuple(dict.fromkeys(out))
+    tests/python/test_ignore_sealed.py) and pipeline/spokane_score.py SEALED_PATHS (parsed from its source, no import).
+    Fails closed (SealedListMissing) when either source is missing, yields nothing, or the list lacks the sealed
+    county-years file that pipeline/sealed.py names (D-494)."""
+    ign, src, guard = root / ".ignore", root / "pipeline/spokane_score.py", root / "pipeline/sealed.py"
+    for f in (ign, src, guard):
+        if not f.is_file():
+            raise SealedListMissing(f"{f.relative_to(root)} is missing: the sealed-path list cannot be built; refusing")
+    from_ignore = [ln.strip().lstrip("/").rstrip("/") for ln in ign.read_text().splitlines()
+                   if ln.strip() and not ln.lstrip().startswith(("#", "!"))]
+    from_source: list[str] = []
+    for node in ast.parse(src.read_text()).body:
+        if isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "SEALED_PATHS" for t in node.targets):
+            from_source = [str(v).rstrip("/") for v in ast.literal_eval(node.value)]
+    if not from_ignore or not from_source:
+        raise SealedListMissing(".ignore or pipeline/spokane_score.py SEALED_PATHS yields no sealed path; refusing")
+    m = re.search(r'^SEALED_FILE\s*=\s*ROOT\s*/\s*"([^"]+)"', guard.read_text(), re.M)
+    out = tuple(dict.fromkeys(from_ignore + from_source))
+    if not m or m.group(1) not in out:
+        raise SealedListMissing("the sealed-path list lacks pipeline/sealed.py SEALED_FILE; refusing")
+    return out
 
 
 def is_sealed_path(path: str, sealed: tuple[str, ...]) -> bool:
@@ -335,7 +347,7 @@ def is_sealed_path(path: str, sealed: tuple[str, ...]) -> bool:
 
 def repo_registrations(root: Path = ROOT) -> list[str]:
     """Every registration git lists, the sealed paths excluded by pathspec (git never lists them, nothing reads them).
-    Run with no file argument, the lint therefore never opens a file under a sealed folder (D-4xx (Montana lane))."""
+    Run with no file argument, the lint therefore never opens a file under a sealed folder (D-493)."""
     sealed = sealed_paths(root)
     out = subprocess.run(["git", "-C", str(root), "ls-files", "--cached", "--others", "--exclude-standard", "--", ".",
                           *(f":(exclude){s}" for s in sealed)], capture_output=True, text=True, check=True).stdout.split("\n")

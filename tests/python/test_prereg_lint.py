@@ -215,7 +215,7 @@ def test_r20_fails_a_new_registration_without_guards(tmp_path, monkeypatch):
 
 def test_the_default_file_list_skips_every_sealed_path():
     """The no-argument mode lists no file under a sealed path; checked against the guards' own list, without opening,
-    listing or hashing any sealed file (D-4xx (Montana lane))."""
+    listing or hashing any sealed file (D-493)."""
     sealed = lint.sealed_paths()
     from pipeline import sealed as guard, spokane_score
     root = Path(lint.ROOT)
@@ -224,3 +224,36 @@ def test_the_default_file_list_skips_every_sealed_path():
     paths = lint.repo_registrations()
     assert paths and not [p for p in paths if lint.is_sealed_path(p, sealed)]
     assert lint.is_sealed_path(sealed[0] + "/x.json", sealed) and not lint.is_sealed_path(sealed[0] + "x/y.json", sealed)
+
+
+_SOURCES = (".ignore", "pipeline/spokane_score.py", "pipeline/sealed.py")
+
+
+def _copy_sources(tmp_path, skip=None):
+    for rel in _SOURCES:
+        if rel != skip:
+            (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)
+            (tmp_path / rel).write_bytes((Path(lint.ROOT) / rel).read_bytes())
+
+
+@pytest.mark.parametrize("missing", _SOURCES)
+def test_the_sealed_list_fails_closed_when_a_source_is_missing(tmp_path, missing):
+    """No sealed-path source, no file list: the lint refuses rather than list a sealed folder (D-494)."""
+    _copy_sources(tmp_path, skip=missing)
+    with pytest.raises(lint.SealedListMissing):
+        lint.sealed_paths(tmp_path)
+    with pytest.raises(lint.SealedListMissing):
+        lint.repo_registrations(tmp_path)
+
+
+def test_the_sealed_list_fails_closed_when_it_lacks_the_guard_file(tmp_path):
+    """The guard's own file (pipeline/sealed.py SEALED_FILE) must be on the list; taken from the guard, never typed."""
+    from pipeline import sealed as guard
+    _copy_sources(tmp_path)
+    gone = guard.SEALED_FILE.relative_to(Path(lint.ROOT)).as_posix()
+    keep = [ln for ln in (tmp_path / ".ignore").read_text().splitlines() if gone not in ln]
+    (tmp_path / ".ignore").write_text("\n".join(keep) + "\n")
+    src = (tmp_path / "pipeline/spokane_score.py").read_text()
+    (tmp_path / "pipeline/spokane_score.py").write_text(src.replace(f'"{gone}",', ""))
+    with pytest.raises(lint.SealedListMissing, match="SEALED_FILE"):
+        lint.sealed_paths(tmp_path)

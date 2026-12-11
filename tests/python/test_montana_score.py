@@ -11,7 +11,9 @@ import datetime as dt
 import hashlib
 import importlib.util
 import json
+import os
 import subprocess
+import urllib.error
 from pathlib import Path
 
 import pytest
@@ -93,7 +95,7 @@ def test_the_scorer_never_names_a_sealed_path():
 
 # ---------------------------------------------------------------------------------------------------- the forecast
 
-def _run(*, sets=(), state="30", years=(2027, 2028, 2029, 2030, 2031), code="c0de", shift=0):
+def _run(*, sets=(), state="30", years=(2027, 2028, 2029, 2030, 2031), code="c0de", shift=0, mm=None, adu90=20):
     by = [{"p10": 900, "p50": 1000, "p90": 1200}] * 5
     five = {"p10": 4600, "p50": 5000, "p90": 5900}
     flags = [["state", state]] + ([["set", list(sets)]] if sets else [])
@@ -102,12 +104,12 @@ def _run(*, sets=(), state="30", years=(2027, 2028, 2029, 2030, 2031), code="c0d
                 "added_five_year_from_years": {"p10": 0, "p50": 5 * add, "p90": 10 * add},
                 "with_reform_by_year": [{"p10": 900 + add, "p50": 1000 + add, "p90": 1200 + add}] * 5,
                 "with_reform_five_year_from_years": {"p10": 4600 + 5 * add, "p50": 5000 + 5 * add, "p90": 5900 + 5 * add}}
-    mm = 40 if sets else 60
+    mm = (40 if sets else 60) if mm is None else mm
     return {
         "run_id": f"run{len(sets)}", "state_fips": state, "forecast_years": list(years),
         "reproduce": {"command": "node cli/run.ts --state 30", "model_code_sha256": code, "panel_flags": json.dumps(flags)},
         "baseline": {"five_year_total": {"p10": 4500 + shift, "p50": 5000, "p90": 6000, "quantiles": {"p05": 4300}}},
-        "scenarios": [{"scenario": "adu_benchmark", "increment_vs_baseline": {"five_year_total": {"p10": 5, "p50": 10, "p90": 20}, "by_year": []}},
+        "scenarios": [{"scenario": "adu_benchmark", "increment_vs_baseline": {"five_year_total": {"p10": 5, "p50": 10, "p90": adu90}, "by_year": []}},
                       {"scenario": "missing_middle_benchmark", "increment_vs_baseline": {"five_year_total": {"p10": 0, "p50": 5 * mm, "p90": 10 * mm}, "by_year": []}}],
         "yearly_outputs": {"state": {"current_law": {"by_year": by, "five_year_from_years": five},
                                      "scenarios": {"adu_benchmark": arm(2), "missing_middle_benchmark": arm(mm)}}},
@@ -130,51 +132,71 @@ def test_build_forecast_pairs_the_runs_and_keeps_each_arm():
     (dict(), dict(sets=("middle_max_units=2",), code="other"), "same model code"),
     (dict(state="33"), dict(sets=("middle_max_units=2",)), "not 30"),
     (dict(years=(2026, 2027, 2028, 2029, 2030)), dict(sets=("middle_max_units=2",)), "reports"),
+    (dict(adu90=-1), dict(sets=("middle_max_units=2",)), "negative"),
 ])
 def test_build_forecast_refuses_unpaired_or_wrong_runs(prod, dup, why):
     with pytest.raises(M.Refused, match=why):
         M.build_forecast(_run(**prod), _run(**dup))
 
 
-def test_the_lock_record_binds_the_forecast_file_and_the_registration():
-    fc = M.build_forecast(_run(), _run(sets=("middle_max_units=2",)))
-    body = (json.dumps(fc, indent=1) + "\n").encode()
-    rec = M.lock_record(body, fc, registration_sha256="r" * 64, freeze_tag="freeze-x", freeze_commit="f" * 40,
-                        locked_utc="2026-12-14T12:00:00Z")
-    assert rec["forecast_sha256"] == hashlib.sha256(body).hexdigest() and rec["registration_sha256"] == "r" * 64
-    assert rec["status"] == "locked at the product freeze" and rec["locked_date"] == "2026-12-14"
-    assert rec["primary_with_law_five_year"] == {"p10": 4800, "p50": 5200, "p90": 6100}
+def test_build_forecast_refuses_a_quantile_that_is_not_a_whole_number():
+    d = _run(sets=("middle_max_units=2",))
+    d["yearly_outputs"]["state"]["scenarios"]["missing_middle_benchmark"]["with_reform_five_year_from_years"]["p90"] = 6100.5
+    with pytest.raises(M.Refused, match="not a whole number"):
+        M.build_forecast(_run(), d)
+
+
+def test_model_code_hash_matches_the_run_files_rule_at_head():
+    """cli/run.ts: SHA-256 over model/src/*.ts sorted, first 16 hex; the same from the tree and from git."""
+    assert M.model_code_hash(ROOT) == M.model_code_hash(ROOT, "HEAD") and len(M.model_code_hash(ROOT)) == 16
 
 
 # ------------------------------------------------------------------------------------------------------ the outcome
 
-def _row(state: str, units: int, poison: bool = False) -> str:
-    """One annual state row: date, FIPS state, region, division, name, then 12 imputed and 12 reported-only measures
-    (buildings, units, value for 1, 2, 3 and 4, 5 or more). A poisoned row raises if its measures are parsed."""
+HEADER = ("Survey,FIPS,Region,Division,State,1-unit,,,2-units,,,3-4 units,,,5+ units,,,1-unit rep,,,2-units rep,,,3-4 units rep,,,5+ units rep,,\n"
+          "Date,State,Code,Code,Name," + ",".join(["Bldgs,Units,Value"] * 8) + "\n\n")
+
+
+def _row(state: str, units: int, poison: bool = False, year: int = 2027, name: str = "Montana") -> str:
+    """One annual state row: survey year, FIPS state, region, division, name, then 12 imputed and 12 reported-only
+    measures (buildings, units, value for 1, 2, 3 and 4, 5 or more). A poisoned row raises if its measures are parsed."""
     if poison:
-        return f"202701,{state},4,8,Poison,{','.join(['x'] * 24)}"
+        return f"{year},{state},4,8,Poison,{','.join(['x'] * 24)}"
     imp = [units, units, 1, 2, 4, 1, 1, 3, 1, 1, 10, 1]  # 1-unit units = units; 2-unit 4; 3 and 4: 3; 5 or more: 10
     rep = [v - 1 if i % 3 == 1 else v for i, v in enumerate(imp)]
-    return f"202701,{state},4,8,Somewhere,{','.join(map(str, imp + rep))}"
+    return f"{year},{state},4,8,{name},{','.join(map(str, imp + rep))}"
 
 
-def _file(mt_units: int | None) -> bytes:
-    rows = ["Survey,FIPS,Region,Division,State,1-unit,,,2-units,,,3-4 units,,,5+ units", "Date,State,,,Name,Bldgs,Units,Value"]
-    rows += [_row("16", 0, poison=True), _row("29", 0, poison=True)]
+def _file(mt_units: int | None, year: int = 2027, header: str = HEADER, **kw) -> bytes:
+    rows = [_row("16", 0, poison=True, year=year), _row("29", 0, poison=True, year=year)]
     if mt_units is not None:
-        rows.append(_row("30", mt_units))
-    rows += [_row("31", 0, poison=True), _row("56", 0, poison=True)]
-    return ("\n".join(rows) + "\n").encode("latin-1")
+        rows.append(_row("30", mt_units, year=year, **kw))
+    rows += [_row("31", 0, poison=True, year=year), _row("56", 0, poison=True, year=year)]
+    return (header + "\n".join(rows) + "\n").encode("latin-1")
 
 
 def test_parse_reads_only_the_montana_row():
-    r = M.parse_state_row(_file(100).decode("latin-1"))
+    r = M.parse_state_row(_file(100).decode("latin-1"), 2027)
     assert r["units"] == 100 + 4 + 3 + 10 and r["units_2"] == 4 and r["rep_units"] == 99 + 3 + 2 + 9
-    assert M.parse_state_row(_file(None).decode("latin-1")) is None
+    assert M.parse_state_row(_file(None).decode("latin-1"), 2027) is None
+    assert M.parse_state_row(_file(100, year=2027).decode("latin-1").replace("2027,30", "202799,30"), 2027)["units"] == 117
 
 
-def _fc():
-    return M.build_forecast(_run(), _run(sets=("middle_max_units=2",)))
+@pytest.mark.parametrize("text,why", [
+    (_file(100, header="Date,State\n\n").decode("latin-1"), "header lines"),
+    (_file(100, header=HEADER.replace("3-4 units,", "3+ units,", 1)).decode("latin-1"), "structure-group label"),
+    (_file(100, header=HEADER.replace("Bldgs,Units,Value", "Bldgs,Homes,Value", 2)).decode("latin-1"), "'Units'"),
+    (_file(100, year=2026).decode("latin-1"), "dated '2026'"),
+    (_file(100, name="Nebraska").decode("latin-1"), "named 'Nebraska'"),
+    (_file(100).decode("latin-1").replace("Montana,", "Montana,7,"), "fields, not 29"),
+])
+def test_parse_refuses_a_file_not_in_the_registered_layout(text, why):
+    with pytest.raises(M.LayoutRefused, match=why):
+        M.parse_state_row(text, 2027)
+
+
+def _fc(**dup):
+    return M.build_forecast(_run(), _run(sets=("middle_max_units=2",), **dup))
 
 
 def _actual(total: int) -> dict:
@@ -185,9 +207,13 @@ def _actual(total: int) -> dict:
 
 @pytest.mark.parametrize("total,word,m2", [
     (5100, "PASS", "PASS"),  # inside 4800..6100 and above the no-law median 5000; inside the published 4500..6000
+    (6100, "PASS", "FAIL"),  # at W90 exactly: inside (inclusive); above the published no-law range
+    (6000, "PASS", "PASS"),  # at the published no-law P90 exactly: M2 inside (inclusive)
+    (4800, "INSUFFICIENT EVIDENCE", "PASS"),  # at W10 exactly: inside, but not above the no-law median
     (6050, "PASS", "FAIL"),  # inside the duplex arm's range, above the published no-law range: separate verdicts
     (4900, "INSUFFICIENT EVIDENCE", "PASS"),  # inside the with-law range, not above the no-law median
     (5000, "INSUFFICIENT EVIDENCE", "PASS"),  # equal to the median is not above it
+    (4799, "FAIL", "PASS"),  # just below W10
     (4700, "FAIL", "PASS"),  # below the with-law range
     (6120, "INSUFFICIENT EVIDENCE", "FAIL"),  # above W90 6100, at U = 6100 + 20 (the ADU arm's added-homes P90)
     (6121, "FAIL", "FAIL"),  # above U
@@ -200,16 +226,28 @@ def test_the_registered_pass_bars(total, word, m2):
     assert r["M1_primary"]["log_ratio_actual_to_no_law_median"] == round(__import__("math").log((total + 1) / 5001), 4)
 
 
+def test_at_w10_above_the_no_law_median_passes():
+    fc = _fc()
+    fc["no_law"]["five_year"]["p50"] = 4700  # the no-law median below W10, so Y = W10 is inside and above it
+    assert M.evaluate(fc, _actual(4800))["result"] == "PASS"
+
+
 def test_the_upper_bound_is_the_duplex_p90_plus_the_adu_added_p90():
     r = M.evaluate(_fc(), _actual(6110))["M1_primary"]
     assert r["upper_bound"] == 6100 + 20 and r["upper_bound_parts"] == {"with_law_p90": 6100, "adu_added_p90": 20}
     assert r["result"] == "INSUFFICIENT EVIDENCE" and "not modelled together" in r["why"]
 
 
-def test_no_direction_to_test_when_the_lever_adds_nothing():
-    fc = _fc()
-    fc["with_sb323_duplex"]["added_five_year"]["p50"] = 0
-    assert M.evaluate(fc, _actual(5100))["result"] == "INSUFFICIENT EVIDENCE"
+@pytest.mark.parametrize("total,word", [
+    (5100, "INSUFFICIENT EVIDENCE"),  # inside: no direction to test
+    (4500, "FAIL"),  # registered order: below W10 is FAIL before the lever is looked at
+    (6200, "FAIL"),  # above U is FAIL before the lever is looked at
+])
+def test_a_lever_of_zero_or_less_in_the_registered_order(total, word):
+    for median in (0, -5):
+        fc = _fc(mm=0)
+        fc["with_sb323_duplex"]["added_five_year"]["p50"] = median
+        assert M.evaluate(fc, _actual(total))["result"] == word
 
 
 def test_per_year_readings_and_the_ga_flag():
@@ -220,6 +258,11 @@ def test_per_year_readings_and_the_ga_flag():
     years = {b["year"]: b for b in r["guards"]["G-A"]["by_year"]}
     assert years[2027]["with_law_log_distance_outside_80"] > 0 and years[2029]["with_law_log_distance_outside_80"] == 0
     assert r["guards"]["G-A"]["years_outside"] == [2027, 2028]
+    # registered flag: an M1 PASS with a failing year (outside a by-year range, or a log ratio to the median of 0 or less)
+    even = _actual(5100)
+    even[2027]["units"], even[2028]["units"] = 990, 1050  # 990 is inside its ranges but at or below the median 1000
+    g = M.evaluate(_fc(), even)
+    assert g["result"] == "PASS" and g["guards"]["G-A"]["flag_raised"] and g["guards"]["G-A"]["years_failing"] == [2027]
 
 
 def test_a_missing_year_is_not_scored():
@@ -229,42 +272,158 @@ def test_a_missing_year_is_not_scored():
         M.evaluate(_fc(), act)
 
 
-# --------------------------------------------------------------------------------------------------------- the score
+# ---------------------------------------------------------------------------------------------- the lock and the score
 
-def _git(root, *a):
-    subprocess.run(["git", "-C", str(root), *a], check=True, capture_output=True, text=True)
+FIXED = "2026-12-14T12:00:00+00:00"
+
+
+def _git(root, *a, date=FIXED):
+    env = {**os.environ, "GIT_AUTHOR_DATE": date, "GIT_COMMITTER_DATE": date}
+    return subprocess.run(["git", "-C", str(root), "-c", "user.name=fixture", "-c", "user.email=fixture", "-c", "core.hooksPath=/dev/null",
+                           "-c", "commit.gpgsign=false", *a], check=True, capture_output=True, text=True, env=env)
+
+
+def _commit_all(root, msg, date=FIXED):
+    _git(root, "add", "-A")
+    _git(root, "commit", "-q", "-m", msg, date=date)
+    return _git(root, "rev-parse", "HEAD").stdout.strip()
 
 
 @pytest.fixture
-def locked(tmp_path, monkeypatch):
-    """A folder holding the registration (a copy), its SHA-256 record, a locked synthetic forecast and its lock."""
+def frozen(tmp_path, monkeypatch):
+    """A git repository at a freeze tag: the registration (a non-draft copy), its SHA-256 record, the empty lock, the
+    pinned scoring code, a model/src file and a data/processed file; two synthetic run files in outputs/ (ignored)."""
     root = tmp_path / "repo"
-    (root / "validation/registrations").mkdir(parents=True)
-    (root / "validation/accuracy/e201").mkdir(parents=True)
-    (root / M.REGISTRATION).write_bytes((ROOT / M.REGISTRATION).read_bytes())
-    rsha = hashlib.sha256((root / M.REGISTRATION).read_bytes()).hexdigest()
-    (root / M.REGISTRATION_SHA).write_text(f"{rsha}  {M.REGISTRATION}\n")
-    body = (json.dumps(_fc(), indent=1) + "\n").encode()
-    (root / M.FORECAST).write_bytes(body)
-    (root / M.LOCK).write_text(json.dumps(M.lock_record(body, _fc(), registration_sha256=rsha, freeze_tag="t", freeze_commit="f" * 40,
-                                                       locked_utc="2026-12-14T00:00:00Z")))
+    for rel in (*M.PINNED_CODE, "tools/rules/config.yaml", M.LOCK):
+        (root / rel).parent.mkdir(parents=True, exist_ok=True)
+        (root / rel).write_bytes((ROOT / rel).read_bytes())
+    reg = json.loads((ROOT / M.REGISTRATION).read_text())
+    reg["status"] = "REGISTERED (test copy)"
+    (root / M.REGISTRATION).parent.mkdir(parents=True)
+    (root / M.REGISTRATION).write_text(json.dumps(reg, indent=1) + "\n")
+    (root / M.REGISTRATION_SHA).write_text(f"{hashlib.sha256((root / M.REGISTRATION).read_bytes()).hexdigest()}  {M.REGISTRATION}\n")
+    (root / "model/src").mkdir(parents=True)
+    (root / "model/src/a.ts").write_text("export const a = 1;\n")
+    (root / "data/processed").mkdir(parents=True)
+    (root / "data/processed/x.parquet").write_bytes(b"synthetic")
+    (root / ".gitignore").write_text("outputs/\ndata/processed/\n")
     _git(root, "init", "-q")
-    # score() turns the release archive off in the process environment; monkeypatch restores it after each test
-    monkeypatch.setenv("GLASSBOX_ARCHIVE", "1")
+    _commit_all(root, "freeze")
+    _git(root, "tag", "freeze-t")
+    code = M.model_code_hash(root)
+    (root / "outputs").mkdir()
+    (root / "outputs/p.json").write_text(json.dumps(_run(code=code)))
+    (root / "outputs/d.json").write_text(json.dumps(_run(sets=("middle_max_units=2",), code=code)))
+    monkeypatch.setenv("GLASSBOX_ARCHIVE", "1")  # score() turns it off; monkeypatch restores it after each test
     return root
 
 
+def _lock(root, today=dt.date(2026, 12, 14)):
+    return M.make_lock(root, root / "outputs/p.json", root / "outputs/d.json", "freeze-t", today=today,
+                       utc="2026-12-14T12:00:00Z")
+
+
+@pytest.fixture
+def locked(frozen):
+    _lock(frozen)
+    _commit_all(frozen, "lock")
+    return frozen
+
+
+def test_the_lock_binds_the_tag_model_code_runs_data_and_code(locked):
+    lock = json.loads((locked / M.LOCK).read_text())
+    assert lock["freeze"]["tag"] == "freeze-t" and lock["freeze"]["head_was_tag"] and lock["freeze"]["tree_clean"]
+    assert lock["model_code_sha256"] == M.model_code_hash(locked) and set(lock["code_sha256"]) == set(M.PINNED_CODE)
+    assert lock["run_files"]["duplex"]["sha256"] == hashlib.sha256((locked / "outputs/d.json").read_bytes()).hexdigest()
+    assert lock["data_processed"]["files"] == 1 and lock["latest_lock_date"] == "2026-12-31"
+    assert M.binding_problems(locked) == []
+
+
+@pytest.mark.parametrize("change,why", [
+    ("draft", "is a draft"),
+    ("untracked", "not clean"),
+    ("moved_head", "not the freeze tag's commit"),
+    ("late", "past the latest lock date"),
+    ("code", "computed at the freeze tag"),
+])
+def test_the_lock_refuses_and_writes_nothing(frozen, change, why):
+    today = dt.date(2026, 12, 14)
+    if change == "draft":
+        reg = json.loads((frozen / M.REGISTRATION).read_text())
+        reg["status"] = "DRAFT (test)"
+        (frozen / M.REGISTRATION).write_text(json.dumps(reg, indent=1) + "\n")
+        (frozen / M.REGISTRATION_SHA).write_text(f"{hashlib.sha256((frozen / M.REGISTRATION).read_bytes()).hexdigest()}  {M.REGISTRATION}\n")
+        _commit_all(frozen, "draft")
+        _git(frozen, "tag", "-f", "freeze-t")
+    elif change == "untracked":
+        (frozen / "stray.txt").write_text("x\n")
+    elif change == "moved_head":
+        (frozen / "later.txt").write_text("x\n")
+        _commit_all(frozen, "after the tag")
+    elif change == "late":
+        today = dt.date(2027, 1, 1)
+    elif change == "code":
+        (frozen / "outputs/d.json").write_text(json.dumps(_run(sets=("middle_max_units=2",), code="other")))
+        (frozen / "outputs/p.json").write_text(json.dumps(_run(code="other")))
+    with pytest.raises(M.Refused, match=why):
+        _lock(frozen, today=today)
+    assert not (frozen / M.FORECAST).exists() and not json.loads((frozen / M.LOCK).read_text())["forecast_sha256"]
+
+
+def test_the_lock_is_made_once(locked):
+    with pytest.raises(M.Refused, match="already exists"):
+        _lock(locked)
+
+
+def test_score_refuses_a_lock_changed_or_dated_after_the_latest_lock_date(locked):
+    fc = json.loads((locked / M.FORECAST).read_text())
+    (locked / M.FORECAST).write_text(json.dumps(fc, indent=1) + "\n ")
+    lock = json.loads((locked / M.LOCK).read_text())
+    lock["forecast_sha256"] = hashlib.sha256((locked / M.FORECAST).read_bytes()).hexdigest()
+    (locked / M.LOCK).write_text(json.dumps(lock, indent=1) + "\n")
+    _commit_all(locked, "relock", date="2027-03-01T00:00:00+00:00")
+    probs = " ".join(M.binding_problems(locked))
+    assert "set by 2 commits" in probs and "filled by 2 commits" in probs
+
+
+def test_score_refuses_a_lock_committed_after_the_latest_lock_date(frozen):
+    _lock(frozen)
+    _commit_all(frozen, "late lock", date="2027-01-02T00:00:00+00:00")
+    assert any("after the latest lock date" in p for p in M.binding_problems(frozen))
+
+
+def test_score_refuses_changed_scoring_code_or_run_copies(locked):
+    with (locked / "pipeline/http.py").open("a") as f:
+        f.write("# changed after the lock\n")
+    (locked / M.RUN_COPIES["production"]).write_text("{}\n")
+    _commit_all(locked, "post-lock change")
+    probs = " ".join(M.binding_problems(locked))
+    assert "pipeline/http.py at HEAD is not the scoring code the lock pinned" in probs
+    assert "not the run file the lock recorded" in probs and "production_run_30.json was set by 2 commits" in probs
+
+
 class _Fetch:
-    def __init__(self, units=1000):
-        self.urls, self.units = [], units
+    def __init__(self, units=1000, missing=(), status=404):
+        self.urls, self.units, self.missing, self.status = [], units, set(missing), status
 
     def __call__(self, url):
         self.urls.append(url)
-        return _file(self.units)
+        year = int(url[-9:-5])
+        if year in self.missing:
+            raise urllib.error.HTTPError(url, self.status, "x", None, None)
+        return _file(self.units, year=year)
 
 
 def _ok_unlock(*a, **k):
     return {"experiment": M.EXPERIMENT, "fixture": True}
+
+
+@pytest.fixture
+def guard(monkeypatch):
+    from pipeline import source_access
+    checked = []
+    monkeypatch.setattr(source_access, "check", lambda url: checked.append(url) or "fixture")
+    return checked
 
 
 def test_score_calls_the_unlock_first_and_reads_nothing_when_it_refuses(locked, monkeypatch):
@@ -287,7 +446,7 @@ def test_score_refuses_before_the_scorable_date(locked):
     assert fetch.urls == []
 
 
-def test_score_refuses_an_unlocked_forecast_or_a_changed_file(locked):
+def test_score_refuses_a_changed_forecast_or_registration(locked):
     (locked / M.FORECAST).write_text("{}\n")
     fetch = _Fetch()
     with pytest.raises(M.Refused, match="not the locked fingerprint"):
@@ -298,26 +457,49 @@ def test_score_refuses_an_unlocked_forecast_or_a_changed_file(locked):
     assert fetch.urls == []
 
 
-def test_score_fetches_through_the_guard_scores_once_and_never_again(locked, monkeypatch):
-    from pipeline import source_access
-    checked = []
-    monkeypatch.setattr(source_access, "check", lambda url: checked.append(url) or "fixture")
+def test_score_fetches_through_the_guard_scores_once_and_never_again(locked, guard):
     fetch = _Fetch(units=1000)  # 1,017 a year, 5,085 over five years
     res = M.score(locked, today=dt.date(2032, 7, 1), fetch=fetch, unlock=_ok_unlock)
     want = [M.BPS_STATE.format(year=y) for y in M.YEARS]
-    assert fetch.urls == checked == want
+    assert fetch.urls == guard == want
     assert res["readings"]["actual"] == 5 * 1017 and res["readings"]["result"] == "PASS"
-    assert [d["montana_row"] for d in res["downloads"]] == [True] * 5 and res["release_archive"].startswith("off")
+    assert [d["posted"] for d in res["downloads"]] == [True] * 5 and res["release_archive"].startswith("off")
     assert json.loads((locked / M.RESULT).read_text())["readings"]["result"] == "PASS"
     with pytest.raises(M.Refused, match="scored once"):
         M.score(locked, today=dt.date(2032, 7, 1), fetch=_Fetch(), unlock=_ok_unlock)
 
 
-def test_a_file_without_the_montana_row_or_a_refusal_page_stops_the_score(locked, monkeypatch):
-    from pipeline import source_access
-    monkeypatch.setattr(source_access, "check", lambda url: "fixture")
+def test_not_posted_waits_before_the_not_posted_date_and_ends_insufficient_from_it(locked, guard):
+    with pytest.raises(M.Refused, match="the score waits"):
+        M.score(locked, today=M.NOT_POSTED_BY - dt.timedelta(days=1), fetch=_Fetch(missing=[2031]), unlock=_ok_unlock)
+    assert not (locked / M.RESULT).exists()
+    res = M.score(locked, today=M.NOT_POSTED_BY, fetch=_Fetch(missing=[2030, 2031]), unlock=_ok_unlock)
+    r = res["readings"]
+    assert r["result"] == M.NOT_POSTED == r["M1_primary"]["result"] and r["M2_state_baseline"]["result"] == M.NO_VERDICT
+    assert r["not_posted_years"] == [2030, 2031] and r["actual"] is None and r["montana_rows_parsed"] == 0
+    assert [d["status"] for d in res["downloads"]] == [200, 200, 200, 404, 404]
+
+
+@pytest.mark.parametrize("status", [403, 500, 503])
+def test_only_a_404_counts_as_not_posted(locked, guard, status):
+    with pytest.raises(M.Refused, match=f"HTTP {status}"):
+        M.score(locked, today=M.NOT_POSTED_BY, fetch=_Fetch(missing=[2029], status=status), unlock=_ok_unlock)
+    assert not (locked / M.RESULT).exists()
+
+
+def test_a_network_error_refuses_and_never_counts_as_not_posted(locked, guard):
+    def down(url):
+        raise urllib.error.URLError("no route")
+    with pytest.raises(M.Refused, match="the score waits"):
+        M.score(locked, today=M.NOT_POSTED_BY, fetch=down, unlock=_ok_unlock)
+    assert not (locked / M.RESULT).exists()
+
+
+def test_a_file_without_the_montana_row_a_refusal_page_or_a_bad_layout_stops_the_score(locked, guard):
     with pytest.raises(M.Refused, match="no Montana row"):
         M.score(locked, today=dt.date(2032, 7, 1), fetch=_Fetch(units=None), unlock=_ok_unlock)
     with pytest.raises(M.Refused, match="refusal page"):
         M.score(locked, today=dt.date(2032, 7, 1), fetch=lambda url: b"<!DOCTYPE html><html>403</html>", unlock=_ok_unlock)
+    with pytest.raises(M.LayoutRefused, match="dated"):
+        M.score(locked, today=dt.date(2032, 7, 1), fetch=lambda url: _file(1000, year=2026), unlock=_ok_unlock)
     assert not (locked / M.RESULT).exists()
