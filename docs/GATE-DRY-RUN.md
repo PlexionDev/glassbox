@@ -82,7 +82,7 @@ Second clone, tip 8026a0ab (2026-11-27 11:20 to 13:35 UTC), after the fix, the s
 | Golden (`make golden-ci`) | exit 0: all three states match | 17 s |
 | SBOM (`make sbom`) | `SBOM check: PASS` | 6 s |
 
-`make golden-ci` rewrites the timing fields of `validation/golden/status_fixtures.json` (timings only), as noted for gate 1. The temporary clone was deleted afterwards.
+`make golden-ci` rewrote the timing fields of `validation/golden/status_fixtures.json` (timings only), as noted for gate 1. (Since the replication review fixes it writes its status to `outputs/golden/fixtures/` and leaves the committed file alone unless `ACCEPT=` is given.) The temporary clone was deleted afterwards.
 
 **GitHub CI on `f5/clean` (not yet green, infrastructure).** Two manual runs (45917235059 on 780aa11b, 46008519939 on 8026a0ab) did not reach the tests: the SBOM job passed, and the test, reproduce and rules jobs ended with "The self-hosted runner lost communication with the server" while the shared machine ran at a load average near 110 with other work; runs on `f5/build` were cancelled or queued over the same hours. The fresh clones above run the same commands as the test and reproduce jobs; a CI run on an idle runner is still owed.
 

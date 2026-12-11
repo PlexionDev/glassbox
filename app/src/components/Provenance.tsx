@@ -6,7 +6,8 @@
  *       with its value, how it is known (measured, estimated, borrowed, assumed, set by rule) and its source (publisher,
  *       dataset, table, vintage, retrieval date, licence, official link); the data the run read, grouped by publisher; the
  *       method in a few sentences with a link to the Overview's section; the run; and, one click further, "Reproduce
- *       this" (the exact command, run ID, model code, run file and SHA-256, the records and JSON Pointers), "Cite this"
+ *       this" (the offline command with its measured result where the committed extracts cover the state, the check
+ *       command, the live command, run ID, model code, run file and SHA-256, the records and JSON Pointers), "Cite this"
  *       (plain text and BibTeX, each with a copy button, and a stable link) and "Raw data" (the bundle value at each
  *       pointer, pretty-printed, fetched only when opened). FigureSources is the button and panel for pages that had no
  *       sources view of their own. useProvenance loads app/public/bundles/provenance.json once per page.
@@ -242,6 +243,20 @@ export function ProvenanceBody({ v, headingLevel = 3 }: { v: ProvenanceView; hea
         {v.runs.map((r) => (
           <div key={r.runId} className="pv-repro">
             <p className="pv-repro-name">{r.name}</p>
+            {r.offlineCommand ? (
+              <>
+                <p className="pv-k">From the repository, offline (minutes)</p>
+                <div className="pv-cmd"><code>{r.offlineCommand}</code><Copy text={r.offlineCommand} label="Offline command" /></div>
+                {r.expected && <p className="pv-in-note">Expected result: {r.expected}</p>}
+              </>
+            ) : r.route && <p className="pv-in-note">No offline route for this run: {r.route.other_states}</p>}
+            {r.check && (
+              <>
+                <p className="pv-k">Check your run against the published one</p>
+                <div className="pv-cmd"><code>{r.check}</code><Copy text={r.check} label="Check command" /></div>
+              </>
+            )}
+            <p className="pv-k">{r.offlineCommand ? "Live refresh (hours; refreshes the data, does not remake the published figures)" : "Published command (live tables)"}</p>
             <div className="pv-cmd"><code>{r.command}</code>{r.command !== NOT_RECORDED && <Copy text={r.command} label="Command" />}</div>
             <dl className="pv-run pv-run-tight">
               <div><dt>Run ID</dt><dd className="pv-mono">{r.runId}</dd></div>
@@ -249,9 +264,16 @@ export function ProvenanceBody({ v, headingLevel = 3 }: { v: ProvenanceView; hea
               <div><dt>Run file</dt><dd className="pv-mono">{r.file}{r.file.startsWith("outputs/") ? " (not committed; the command rebuilds it)" : ""}</dd></div>
               <div><dt>Run file SHA-256</dt><dd className="pv-mono pv-wrap">{r.fileSha256}</dd></div>
               <div><dt>Assumption versions</dt><dd>{r.assumptions}</dd></div>
+              {r.quantiles && <div><dt>Every figure's quantiles</dt><dd className="pv-mono pv-wrap">{r.quantiles}</dd></div>}
             </dl>
           </div>
         ))}
+        {v.runs[0]?.route && (
+          <>
+            {v.runs.some((r) => r.offlineCommand) && <p className="pv-in-note">Why reform figures differ offline: {v.runs[0].route.reason}</p>}
+            <p className="pv-in-note">The live command: {v.runs[0].route.live_refresh}</p>
+          </>
+        )}
         {v.refs.length > 0 && (
           <>
             <p className="pv-k pv-refs-title">Records this figure is read from</p>

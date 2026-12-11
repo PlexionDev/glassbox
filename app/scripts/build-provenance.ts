@@ -17,7 +17,11 @@
  *         sources their own records name (data/raw/<source id>/ in their file lists and source lines);
  *       - for runs whose files are not committed (each over the 5 MB limit), the run file's own path, SHA-256 and
  *         reproduce block from validation/app_run_records.json (app/scripts/build-run-records.ts);
- *       - the model version (tag, commit, model code) from validation/regeneration_record.json.
+ *       - the model version (tag, commit, model code) from validation/regeneration_record.json;
+ *       - for each run, how a reader remakes it from the repository: its committed quantiles
+ *         (validation/repro/quantiles/<label>.json), and where the committed extracts cover the state the offline command
+ *         and its measured result, with the reason reform figures differ offline and what the live command does
+ *         (validation/repro/offline_record.json, tools/offline_record.py); the check command for any rerun.
  *       Text is copied with dashes turned to words and planning references removed, as every bundle builder does.
  *       A field missing in a record is left out here, and the sources view shows "not recorded" for it.
  * Run:  node app/scripts/build-provenance.ts            (writes the bundle)
@@ -29,7 +33,7 @@ import { fileURLToPath } from "node:url";
 import YAML from "yaml";
 import { stripPlanningDeep } from "../lib/plain.ts";
 import { plainDeep } from "../lib/workspace.ts";
-import type { AssumptionRecord, ProvenanceFile, RegistrySource, RunRecord, DataVersionRecord } from "../lib/provenance.ts";
+import type { AssumptionRecord, ProvenanceFile, RegistrySource, ReproduceRoute, RunRecord, DataVersionRecord } from "../lib/provenance.ts";
 
 const ROOT = join(fileURLToPath(new URL(".", import.meta.url)), "..", "..");
 const OUT = join(ROOT, "app", "public", "bundles", "provenance.json");
@@ -147,6 +151,10 @@ export function buildProvenance(): ProvenanceFile {
     if (!cur.data.length && rec.reproduce.data_versions?.length) cur.data = rec.reproduce.data_versions.map(dataIndex);
   }
 
+  // how each run is remade from the repository (replication review): its committed quantiles, and the offline command
+  // with its measured result where the committed extracts cover the state (tools/offline_record.py)
+  const reproduceRoute = addRepro(runs);
+
   // the assumption rows the answer bundles show (their sensitivity panels), with each parameter's own source and
   // citation from assumptions/*.yaml (the current files; the rows' values stay the bundles')
   const wanted = new Set<string>();
@@ -200,8 +208,42 @@ export function buildProvenance(): ProvenanceFile {
     about: "Records behind every sources view (app/scripts/build-provenance.ts): the source registry (pipeline/sources.yaml), the published runs and their data versions, and which run each figures bundle names. Copied, never computed.",
     model: { tag: regen.tag.tag, tag_commit: regen.tag.tag_commit, model_code: regen.model_code_sha256 },
     sources, data, runs, assumptions, bundle_runs: bundleRuns, choice_runs: choiceRuns, bundle_sources: bundleSources,
+    ...(reproduceRoute ? { reproduce_route: reproduceRoute } : {}),
   };
   return noCodesDeep(stripPlanningDeep(plainDeep(doc)));
+}
+
+interface OfflineRun { label: string; published_run_id: string; offline_command: string; current_law_identical: boolean; largest_statewide_reform_p50_difference: number; result: string }
+
+/** Fills each run's repro block from the committed quantile files and offline record; returns the route's plain text. */
+function addRepro(runs: Record<string, RunRecord>): ReproduceRoute | undefined {
+  const qdir = join(ROOT, "validation", "repro", "quantiles");
+  if (!existsSync(qdir)) return undefined;
+  const labelOf = new Map<string, string>();
+  for (const f of readdirSync(qdir).filter((n) => n.endsWith(".json")).sort()) {
+    const q = J(`validation/repro/quantiles/${f}`) as { run: { run_id: string; label: string } };
+    if (!labelOf.has(q.run.run_id)) labelOf.set(q.run.run_id, q.run.label);
+  }
+  const recPath = "validation/repro/offline_record.json";
+  const rec = existsSync(join(ROOT, recPath))
+    ? (J(recPath) as { reason: string; live_refresh: string; other_states: string; runs: OfflineRun[] }) : undefined;
+  const offline = new Map((rec?.runs ?? []).map((r) => [r.published_run_id, r]));
+  for (const [id, r] of Object.entries(runs)) {
+    const label = labelOf.get(id);
+    if (!label) continue;
+    const o = offline.get(id);
+    const pct = (x: number) => `${(x * 100).toFixed(2)}%`;
+    r.repro = {
+      quantiles: `validation/repro/quantiles/${label}.json`,
+      ...(o ? {
+        offline_command: o.offline_command,
+        offline_result: o.result === "identical" ? "Every figure identical to the published run."
+          : `${o.current_law_identical ? "Current-law figures identical to the published run (every quantile, every county and district)" : "Current-law figures close to the published run"}; reform figures within ${pct(o.largest_statewide_reform_p50_difference)} of it statewide (median), for the reason below.`,
+      } : {}),
+      check: `uv run --frozen python -m tools.repro_quantiles check <your run file> --label ${label}${o ? " --offline" : ""}`,
+    };
+  }
+  return rec ? { reason: rec.reason, live_refresh: rec.live_refresh, other_states: rec.other_states } : undefined;
 }
 
 /**

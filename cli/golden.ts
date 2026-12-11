@@ -18,7 +18,9 @@
  *         hashes, not values, and changed fields print "changed (masked, D-157)" only, in stdout and the status file.
  *         A stored summary from before the rule is rewritten to hashes when its run hash matches (format only).
  * Output: validation/golden/<mode>/run_<fips>.json (hash + summary), report_<fips>.json (report-only blocks),
- *         validation/golden/status_<mode>.json.
+ *         outputs/golden/<mode>/status_<mode>.json (every check, with timings; not committed). The committed
+ *         validation/golden/status_<mode>.json is written only with --accept or when it does not exist yet, so a
+ *         check never modifies a tracked file.
  * Usage:  node cli/golden.ts [--mode fixtures|live] [--accept E-NNN]
  */
 
@@ -112,7 +114,13 @@ function main(): void {
     }
   }
   const passed = Object.values(results).filter((r) => r.status !== "CHANGED" && r.status !== "REPORT CHANGED" && r.report !== "CHANGED").length;
-  writeFileSync(`validation/golden/status_${mode}.json`, JSON.stringify({ mode, passed, total: STATES.length, states: results }, null, 1) + "\n");
+  // A check writes its status (with timings) under outputs/ only; the committed status file changes only when goldens
+  // are accepted or created, so `make golden-ci` leaves the working tree clean (replication review, finding 16).
+  const status = JSON.stringify({ mode, passed, total: STATES.length, states: results }, null, 1) + "\n";
+  mkdirSync(OUT, { recursive: true });
+  writeFileSync(`${OUT}/status_${mode}.json`, status);
+  const committedStatus = `validation/golden/status_${mode}.json`;
+  if (values.accept || !existsSync(committedStatus)) writeFileSync(committedStatus, status);
   for (const line of resultLines(results)) console.log(line);
   if (passed < STATES.length) {
     console.error("Golden outputs changed. Log an experiment that explains the change, then: node cli/golden.ts --mode " + mode + " --accept E-NNN");

@@ -197,7 +197,7 @@ def test_r20_is_wired_into_the_rules_gate():
     good = rules_check.r20_guards([])
     assert good.rule == "R20" and good.status == "PASS"
     src = Path("tools/rules_check.py").read_text()
-    assert "r20_guards(files)]" in src  # runs in full, staged (commit hook) and CI modes alike
+    assert "r20_guards(files)," in src and "r21_local_paths(args.staged)]" in src  # runs in full, staged (commit hook) and CI modes alike
 
 
 def test_r20_fails_a_new_registration_without_guards(tmp_path, monkeypatch):

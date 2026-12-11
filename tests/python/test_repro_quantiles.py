@@ -1,0 +1,86 @@
+"""The committed quantiles of every published run and the measured offline route (tools/repro_quantiles.py,
+tools/offline_record.py; replication review, findings 2 and 3; decision record "offline reproduce route").
+
+Reads committed files only; no network, no full run file. When the published runs are remade, `make repro-quantiles`
+(with the full runs under outputs/) and `make offline-record` must be run again, or these tests fail.
+"""
+
+import json
+from pathlib import Path
+
+from tools import offline_record as O
+from tools import repro_quantiles as Q
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def test_every_published_run_has_quantiles_that_agree_with_its_extract():
+    assert Q.verify() == []
+
+
+def test_quantile_files_stay_compact():
+    total = sum(f.stat().st_size for f in Q.OUT.glob("*.json"))
+    assert total < 4_000_000, f"{total:,} bytes: the quantile files are meant to replace 13 MB full runs, not copy them"
+    assert all(f.stat().st_size < 1_000_000 for f in Q.OUT.glob("*.json"))
+
+
+def test_house_district_12_range_under_hb2186_is_committed():
+    figs = Q.ungroup(Q.load("app-pa-hb2186")["figures"])
+    hits = [q for p, q in figs.items() if "/district_increments/lower/" in p and "adu_all_types" in p and p.endswith("homes_added_five_year")]
+    assert hits and all({"p10", "p50", "p90"} <= set(q) for q in hits)
+
+
+def test_the_offline_record_covers_every_offline_state_run_and_states_its_reason():
+    rec = json.loads(O.RECORD.read_text())
+    want = {r["label"] for r in O.offline_runs()}
+    assert {r["label"] for r in rec["runs"]} | {r["label"] for r in rec["offline_state_runs_needing_live_tables"]} == want
+    assert all(r["needs"] for r in rec["offline_state_runs_needing_live_tables"])
+    for r in rec["runs"]:
+        assert r["offline_command"].startswith(Q.OFFLINE_PREFIX) and "data-live" not in r["offline_command"]
+        assert r["current_law_identical"], f"{r['label']}: the offline route must give the published current-law figures"
+        assert r["largest_statewide_reform_p50_difference"] <= 0.035, r["label"]  # the README states the measured margin
+        assert len(r["offline_figures_sha256"]) == 64
+        assert Q.load(r["label"])["run"]["run_id"] == r["published_run_id"]
+    assert "reference" in rec["reason"] and "percentile" in rec["reason"]
+    assert set(rec["runs_without_offline_route"]).isdisjoint(want)
+
+
+def test_offline_check_passes_the_measured_result_and_refuses_a_changed_one(tmp_path, capsys):
+    rec = json.loads(O.RECORD.read_text())
+    run = rec["runs"][0]
+    figs = Q.ungroup(Q.load(run["label"])["figures"])
+    doc = _doc_from(figs)
+    f = tmp_path / "run.json"
+    f.write_text(json.dumps(doc))
+    # the published figures themselves: current law identical, but not the measured offline result unless they match it
+    rc = Q.check(f, run["label"], 0.0, offline=True)
+    out = capsys.readouterr().out
+    assert "current law" in out
+    assert rc == (0 if Q.figures_sha256(doc) == run["offline_figures_sha256"] else 1)
+
+
+def _doc_from(figs: dict) -> dict:
+    """A run-shaped document holding exactly these figures at their pointers."""
+    doc: dict = {}
+    for ptr, q in figs.items():
+        node = doc
+        parts = ptr.split("/")[1:]
+        for i, p in enumerate(parts):
+            key = int(p) if p.isdigit() else p
+            last = i == len(parts) - 1
+            nxt = parts[i + 1] if not last else None
+            if isinstance(node, list):
+                while len(node) <= key:
+                    node.append({})
+                if last:
+                    node[key] = dict(q)
+                else:
+                    if not node[key]:
+                        node[key] = [] if nxt.isdigit() else {}
+                    node = node[key]
+            else:
+                if last:
+                    node[key] = dict(q)
+                else:
+                    node = node.setdefault(key, [] if nxt.isdigit() else {})
+    return doc

@@ -1,10 +1,10 @@
 # Replicating one Glassbox result
 
-One page for an outside economist (W7, D-110). Target: **does the no-reform baseline beat simple benchmarks out of sample, and are its 80% ranges honest?** That is the E-058 baseline benchmark table, `validation/baseline_benchmarks.json`. It uses public Census data only, needs no API key, and runs in about 4 minutes on a laptop (mostly download, so it depends on your connection; about 0.47 GB downloaded).
+One page for an outside economist (weakness "no outside expert has checked our work" in [WEAKNESSES.md](WEAKNESSES.md)). Target: **does the no-reform baseline beat simple benchmarks out of sample, and are its 80% ranges honest?** That is the baseline benchmark table of experiment record "baseline back-test, corrected", `validation/baseline_benchmarks.json`. It uses public Census data only, needs no API key, and runs in about 4 minutes on a laptop (mostly download, so it depends on your connection; about 0.47 GB downloaded).
 
 ## What to replicate
 
-Five-year county permit totals, forecast from 8 origins (2010 to 2014, 2016, 2018, 2019), 23,732 county forecasts in 50 states. Errors are log((actual + 1) ÷ (estimate + 1)). Paired differences are benchmark − model, with SEs clustered by state and a state-block bootstrap. Definitions and the verdict rule: E-058 in [EXPERIMENTS.md](EXPERIMENTS.md).
+Five-year county permit totals, forecast from 8 origins (2010 to 2014, 2016, 2018, 2019), 23,732 county forecasts in 50 states. Errors are log((actual + 1) ÷ (estimate + 1)). Paired differences are benchmark − model, with SEs clustered by state and a state-block bootstrap. Definitions and the verdict rule: experiment record "baseline back-test, corrected" in [EXPERIMENTS.md](EXPERIMENTS.md).
 
 | Headline (key `all` in the file) | Published |
 | --- | --- |
@@ -13,11 +13,13 @@ Five-year county permit totals, forecast from 8 origins (2010 to 2014, 2016, 201
 | Model vs last-3-yr average (MAE) | +0.0014 ± 0.0008, **ties** |
 | Model vs last year, drift, 10-yr trend (MAE) | **beats** all three |
 | 80% interval score: model 2.903; vs each benchmark | ties avg5; beats the rest |
-| Coverage of the 80% range, leave-one-origin-out pools: county / statewide (widths for origins 2010 to 2014 use later origins' errors, so these are not fully out of sample; the origin-safe figures, origins 2016, 2018 and 2019 only, are in docs/HUMMING.md, D-206) | 0.727 / 0.749 |
+| Coverage of the 80% range, leave-one-origin-out pools: county / statewide (widths for origins 2010 to 2014 use later origins' errors, so these are not fully out of sample; the origin-safe figures, origins 2016, 2018 and 2019 only, are in docs/HUMMING.md) | 0.727 / 0.749 |
 
 ## Prerequisites
 
-macOS or Linux (tested: macOS 26.2, Apple silicon; Windows only through WSL, untested). `git`, [uv](https://docs.astral.sh/uv/) ≥ 0.11 (it installs the pinned Python 3.14), Node 24 with npm (`.nvmrc`). About 1.2 GB of free disk space (repository, dependencies and the 0.47 GB download). Peak memory under 0.5 GB. Internet access to `www2.census.gov`. Repository access: it is private until publication, so ask the project lead for read access.
+macOS or Linux (tested: macOS 26.2, Apple silicon; Windows only through WSL, untested). `git`, [uv](https://docs.astral.sh/uv/) ≥ 0.11 (it installs the pinned Python 3.14), Node 24 with npm (`.nvmrc`). About 1.2 GB of free disk space (repository, dependencies and the 0.47 GB download). Peak memory under 0.5 GB. Internet access to `www2.census.gov`. Repository access: it is private until publication, so ask the project lead for read access. Clone the full history (`git clone`, not `--depth 1`): some tests read recorded commits, and a shallow clone lacks them.
+
+The model's own published figures (the Pennsylvania and New Hampshire runs) have a separate, fully offline route: `make setup && make data && make app && make repro-check`, described with its measured result in the [README](../README.md), What reproduces from the repository.
 
 ## Setup and tests from a clean clone (eligibility gates 1 and 2)
 
@@ -30,7 +32,7 @@ make test         # or: bash scripts/test.sh; Python and TypeScript suites, the 
 make all FIXTURES=1   # optional: CI's reproduce job (setup, offline data build, tests, the PA and NH runs)
 ```
 
-`make test` exits 0 when every suite passes. Measured on a fresh clone in an empty environment (`env -i PATH=... HOME=...`, the way CI runs it) on 2026-11-07 (D-331, docs/GATE-DRY-RUN.md): 1,574 Python tests passed and 22 skipped in about 4.5 minutes; 587 model and app TypeScript tests, 134 law package tests and 66 lens package tests passed, with 20 skipped in all. A skipped test is one whose input is not committed (full data runs, the acquired law corpus); each prints its reason. The commit hooks that `make setup` installs need `gitleaks` (README, Software requirements); setting up and testing do not.
+`make test` exits 0 when every suite passes: TESTS_PARAGRAPH A skipped test is one whose input is not committed (full data runs, the acquired law corpus, the saved back-test forecasts); each prints its reason. The commit hooks that `make setup` installs need `gitleaks` (README, Software requirements); setting up and testing do not.
 
 ## Commands (from a clean clone)
 
@@ -46,18 +48,13 @@ make replicate    # downloads, both back-test steps, comparison                 
 
 1. `pipeline.run --only census_bps_county census_acs5_county census_gazetteer_counties`: BPS county permits 2000 to 2025, ACS 2020 to 2024 5-year housing, 2024 Gazetteer → `data/processed/` (about 2 to 3 min, mostly download).
 2. `pipeline.replicate early`: BPS county files 1990 to 1999 → `outputs/replication/early_permits_1990s.parquet`, so 2010 to 2013 origins have 15-year fit windows (about 10 s).
-3. `cli/baseline-backtest.ts … --rows yes`: the calibration input, `validation/baseline_backtest.json` (about 25 s).
-4. `cli/baseline-backtest.ts … --calibrate-from validation/baseline_backtest.json --loo`: the benchmark table, `validation/baseline_benchmarks.json` (about 35 s).
-5. `pipeline.replicate compare`: every headline number against the committed file (`git show HEAD:`, which must be the pinned published file: its SHA-256 is stored in `pipeline/replicate.py` and the check fails if HEAD's copy differs), plus input checksums → `outputs/replication/e058_compare.json`. Exits non-zero if a number is outside tolerance.
+3. `cli/baseline-backtest.ts … --rows yes`: the calibration input, `validation/replication_run/baseline_backtest.json` (git-ignored; the back-test requires its calibration input under `validation/`; about 25 s).
+4. `cli/baseline-backtest.ts … --calibrate-from validation/replication_run/baseline_backtest.json --loo`: your benchmark table, `outputs/replication/baseline_benchmarks.json` (about 35 s).
+5. `pipeline.replicate compare`: every headline number of your table against the committed file (`git show HEAD:`, which must be the pinned published file: its SHA-256 is stored in `pipeline/replicate.py` and the check fails if HEAD's copy differs), plus input checksums → `outputs/replication/e058_compare.json`. Exits non-zero if a number is outside tolerance.
 
-**Measured (2026-10-17, clean clone, empty uv and npm caches, 10-core laptop):** setup 21 s, `make replicate` 190 s, total **3.5 min** on that machine; expect about 4 minutes on a typical laptop, most of it download. All 31 headline rows matched exactly, and all four input tables were byte-identical to the reference run.
+**Measured (2026-10-17, clean clone, empty uv and npm caches, 10-core laptop):** setup 21 s, `make replicate` 190 s, total **3.5 min** on that machine; expect about 4 minutes on a typical laptop, most of it download. All 31 headline rows matched exactly, and all four input tables were byte-identical to the reference run. **Measured again (2026-12-10, outside replication review, heavily loaded machine):** `make replicate` 4 min 29 s; all 31 headline rows matched, every printed value identical, but `compare` reported `inputs identical to the reference run: False`: the four input tables, rebuilt from the Census Bureau's current files, no longer match the reference checksums byte for byte (the publisher's files and the table writer's bytes can change without any row the back-test reads changing). Identical headline numbers on differing bytes are a pass; the tolerances below apply when a number does move.
 
-Steps 3 to 4 overwrite the two committed files, so run `make replicate` on a clean checkout and compare with `git diff validation/`:
-
-- `baseline_benchmarks.json` changes only in metadata (the early-permits file path and checksum, and `committed_unchanged: false`).
-- `baseline_backtest.json` changes in 42 lines, none of them a headline number: some sealed-rule labels are reworded, `file` and geography keys are added, and a `by_type_horizon_year_annual` diagnostics block is added. The committed file was written by an older version of the command, and it is not regenerated because its SHA-256 is recorded as the E-058 calibration input.
-
-Step 4 warns that `baseline_backtest.json` is not committed unchanged; that is expected. `git checkout validation/` restores both files. Do not commit the regenerated ones before `compare` has run: it checks the pinned published copy at HEAD.
+`make replicate` writes only git-ignored files (`outputs/replication/`, `validation/replication_run/`, `data/`); it leaves every committed file, the published table and the release archive records included, unchanged, so `git status` stays clean. Step 4 warns that its calibration input is not a committed file; that is expected.
 
 ## Tolerances and where results may legitimately differ
 
@@ -65,10 +62,10 @@ Step 4 warns that `baseline_backtest.json` is not committed unchanged; that is e
 - **Data vintages.** Vintages are pinned in `pipeline/sources.yaml`. Your run's manifest, `data/processed/provenance.json`, records the URL, size and SHA-256 of every downloaded file. If the Census Bureau revises or moves a file, checksums differ. Then expect drift within these tolerances: mean absolute log error ±0.005, coverage ±0.01, interval score ±0.03, paired differences in mean absolute log error ±0.003, paired differences in interval score ±0.03 (the same as for the level), and the same verdicts. Anything beyond that is worth reporting. The ±SEs shown above are not tolerance-checked. The county and state counts are checked exactly: they must match on identical inputs, and under revised vintages a count difference is expected, so report it rather than treating it as a failed replication.
 - **1990s permits.** The published run read these rows from a local as-of folder (`data/asof/ca_adu_2017`, not in the repository). Step 2 downloads the same ten files and keeps the same counties (30,071 county-years, checked identical).
 - **Held-out county-years.** 114 county-years in places whose outcomes are reserved for later tests are dropped by design (`validation/sealed_county_years.json`). They are part of the published definition; do not re-add them.
-- **Four sources the guard now refuses (checked 2026-11-07, D-342).** FEMA NRI, OpenFEMA NFIP, the BTS National Transit Map rail stops and California HCD's APR query path clear on terms, but their hosts now refuse the project's scripted agent (robots rules or HTTP 403). A live `make data` marks each "limited (D-217)" and keeps the stored table, so results are unchanged; you get the committed tables for these four, not fresh copies. The refusal is not worked around. None of the four enters the back-test replicated here.
+- **Three sources the guard now refuses (checked 2026-11-07, decision record "terms-hunt rulings").** FEMA NRI, OpenFEMA NFIP and California HCD's APR query path clear on terms, but their hosts now refuse the project's scripted agent (robots rules). `make data-live` marks each "limited" (decision record "BLS documented data products only") and keeps the stored table; you get the committed tables for these three, not fresh copies. The refusal is not worked around. Rail stops, once a fourth (the BTS National Transit Map: HTTP 403), now come from the NTD Facility Inventory (decision record "rail stations from the transit database facility inventory"). None of them enters the back-test replicated here.
 - **Environment.** A different Node or Python version could move the last printed digit. None was observed.
 
-## Beyond this table: the freeze-5 per-area figures
+## Beyond this table: the per-area figures
 
 The freeze-5 build leaves this back-test unchanged (the baseline is not touched by the levers, the funnel, the lenses or the public budgets), so the table above is still the one to replicate. The per-area figures are rebuilt from committed run files with their own commands, each of which checks itself:
 
@@ -77,7 +74,7 @@ The freeze-5 build leaves this back-test unchanged (the baseline is not touched 
 - **Five Lenses:** `make lenses-f5` writes `app/public/bundles/pa/lenses/`; `node packages/lenses/src/cli.ts f5-bundle --check` recomputes every file and reports any that differ.
 - **Levers and public budgets:** `make lever-grid` and `make fiscal-bundles` (inside `make dashboard-data`); the lever grid is long (one full run per stored setting).
 
-Every figure in those files cites its run file and JSON Pointer, and the Rules Gate (R14) checks the ones the documents quote.
+Every figure in those files cites its run file and JSON Pointer, and the Rules Gate's number check checks the ones the documents quote. The model's own run figures (state, county and district, every reform) are compared with a rerun by `tools/repro_quantiles.py` against the committed quantiles in `validation/repro/quantiles/` (README, What reproduces from the repository).
 
 ## How to report back
 

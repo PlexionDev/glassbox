@@ -3,7 +3,7 @@
  "decision": "D-112",
  "protocol": "docs/LITERATURE-BENCHMARKS.md Part 2",
  "label": "literature benchmark; designers knew the published conclusion",
- "sealed_file": "/Users/paulmartinez/Projects/permit-private/litbench-sealed/t9_saiz_elasticities.json (outside the repository; not readable by the model agent)",
+ "sealed_file": "permit-private/litbench-sealed/t9_saiz_elasticities.json in the project lead's private folder (outside the repository; not readable by the model agent)",
  "sealed_sha256": "b8f05d4ddd65f30cb771695e4bf862fed5c31152064451ac6af0278e92de5901",
  "unseal_rule": "Unseal only after the model agent's forecast for this test is committed, pushed to origin and externally timestamped (tag + OpenTimestamps, as for retrocasts); the unsealing commit must cite that forecast commit and check this sealed_sha256 against the sealed file (D-112).",
  "tuning_case": false,

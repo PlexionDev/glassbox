@@ -4,9 +4,13 @@ What:   Two helpers for `make replicate`:
           early    BPS county files 1990-1999 -> outputs/replication/early_permits_1990s.parquet, the same rows the
                    E-058 runs read from the California 2017 as-of folder (pipeline/retrocast.py early_permits, county
                    codes present in the permit table up to 2016), so origins 2010-2013 get full 15-year fit windows.
-          compare  headline numbers of the regenerated validation/baseline_benchmarks.json against the committed
-                   file (git HEAD), with tolerances; input-table SHA-256 against the reference values; writes
+          compare  headline numbers of the regenerated table, outputs/replication/baseline_benchmarks.json, against
+                   the committed validation/baseline_benchmarks.json (git HEAD), with tolerances; input-table SHA-256 against the reference values; writes
                    outputs/replication/e058_compare.json for the report template (validation/replications/).
+        `make replicate` writes only git-ignored paths: outputs/replication/, validation/replication_run/ (the
+        calibration input, which the back-test requires under validation/) and data/; the data step runs with the
+        release archive off, so no tracked file changes (replication review,
+        finding 9).
 Why:    An independent person should be able to rerun one published result from public data on a laptop and see
         at a glance what matched (W7).
 Usage:  uv run --frozen python -m pipeline.replicate {early|compare}
@@ -28,6 +32,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "outputs/replication"
 EARLY = OUT_DIR / "early_permits_1990s.parquet"
 TARGET = "validation/baseline_benchmarks.json"
+REPLICATED = "baseline_benchmarks.json"  # make replicate's step 4 writes OUT_DIR/REPLICATED (never over TARGET)
 
 # Inputs of the reference run (2026-10-17, pipeline/sources.yaml vintages: BPS county 2000-2025, ACS 2020-2024
 # 5-year, 2024 Gazetteer). Different hashes mean different data, not necessarily a failed replication.
@@ -125,7 +130,11 @@ def cmd_compare() -> int:
               f"expected {PUBLISHED_SHA256}). Check out the commit named in your invitation and run `git checkout validation/`.")
         return 2
     published = json.loads(raw)
-    replicated = json.loads((ROOT / TARGET).read_text())
+    mine = OUT_DIR / REPLICATED
+    if not mine.exists():
+        print(f"FAIL: outputs/replication/{REPLICATED} not found; run `make replicate` (its back-test steps write it)")
+        return 2
+    replicated = json.loads(mine.read_text())
     rows = compare(published, replicated)
     inputs = {f: {"sha256": sha256(ROOT / f), "reference": ref, "same": sha256(ROOT / f) == ref} for f, ref in REFERENCE_SHA256.items()}
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()

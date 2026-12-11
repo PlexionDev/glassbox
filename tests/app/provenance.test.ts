@@ -246,3 +246,21 @@ test("the front door's map source: plain words in the dialog, the exact path and
   assert.ok(v.runs.some((r) => r.runId === "8ef056e49941"), "and its run resolves");
   for (const s of visible(v)) assert.ok(!s.includes("draws.json"), `no path in the visible text: ${s}`);
 });
+
+test("Reproduce this: every run names its committed quantiles and check; offline states give the offline command and its result (replication review)", () => {
+  const route = P.reproduce_route;
+  assert.ok(route && route.reason.includes("reference") && route.live_refresh.includes("refreshes the data"));
+  let offline = 0;
+  for (const [id, r] of Object.entries(P.runs)) {
+    assert.ok(r.repro, `${id}: no repro block`);
+    assert.match(r.repro.quantiles ?? "", /^validation\/repro\/quantiles\/.+\.json$/, id);
+    assert.ok(existsSync(join(ROOT, r.repro.quantiles!)), `${id}: ${r.repro.quantiles} missing`);
+    assert.match(r.repro.check, /^uv run --frozen python -m tools\.repro_quantiles check /, id);
+    if (r.repro.offline_command) {
+      offline++;
+      assert.ok(r.repro.offline_command.startsWith("make setup && make data && ") && !r.repro.offline_command.includes("data-live"), id);
+      assert.ok(r.repro.offline_result && r.repro.check.endsWith("--offline"), id);
+    }
+  }
+  assert.ok(offline >= 10, `${offline} runs with an offline route`);
+});

@@ -545,10 +545,11 @@ def _iso(date: str) -> str:
 
 
 def _where(checkout: Path, f: Path) -> str:
-    """'<checkout folder>/<path inside it>' (no home directory in the committed manifest)."""
+    """"a project working copy's <path inside it>": no home directory and no working-copy name in the committed manifest
+    (replication review, finding 17: the names meant nothing to a reader)."""
     for c in (checkout, checkout.resolve()):
         with contextlib.suppress(ValueError):
-            return f"{checkout.name}/{f.relative_to(c).as_posix()}"
+            return f"a project working copy's {f.relative_to(c).as_posix()}"
     return f.name
 
 

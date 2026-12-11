@@ -7,6 +7,12 @@
 #   make test         Python + TypeScript test suites (network disabled)
 #   make app          run the tool for the demo states, Pennsylvania and New Hampshire (CLI until the web app)
 #   make all          setup + data + test + app
+#   make repro-check  make app's two runs (outputs/run_42.json, run_33.json) against the committed quantiles of the published
+#                     runs: current law identical, every figure equal to the measured offline result (D-460 (repro lane))
+#   make repro-quantiles  validation/repro/quantiles/: P5 to P95 of every published figure (state, county, district), read
+#                     from the published full runs under outputs/ (found by SHA-256); make test checks them against the extracts
+#   make offline-record  every published Pennsylvania and New Hampshire run remade offline from the committed extracts, then
+#                     validation/repro/offline_record.json (about 4 min a run; tools/offline_record.py)
 #   make validate     cross-validation on the tuning sets: hide-one-county / hide-one-state errors, maps of misses (D-057)
 #   make final-accuracy   score the locked ~20% test set once, the ADU set (D-082) included; refuses before the freeze tag (D-057, D-229)
 #   make freeze-regenerate  at the freeze tag only: remake every published run, brief and bundle and check their code hash (D-229)
@@ -57,8 +63,8 @@
 #   make bulk-archives  reproducible .tar.gz / .tar.zst archives with SHA256SUMS of the app bundles and input tables
 #                       -> outputs/bulk/ (for bulk downloads when the site is deployed; D-190). BULK_SETS= picks sets
 #   make dashboard-data  every dashboard extract below, in order (D-362): lever-grid, bill-combos, fiscal-bundles, state-bundles,
-#                     accuracy-bundle, outputs-samples, then regeneration-record
-#   make lever-grid   the stored lever runs (29 full runs on the live path, 5,000 draws, about 1 minute each; needs the
+#                     accuracy-bundle, outputs-samples, regeneration-record, then repro-quantiles
+#   make lever-grid   the stored lever runs (291 full runs at freeze-5.1 on the live path, 5,000 draws, about 1 minute each; needs the
 #                     live tables of make data-live) -> outputs/levers/, then app/public/bundles/pa/levers.json (D-350)
 #   make hero-baselines  every state's published full current-law run -> outputs/hero_baselines/ (about an hour; the
 #                     prerequisite of make fiscal-data for Indiana, Kansas and Oklahoma)
@@ -70,11 +76,11 @@
 #   make bill-combos  combined pending bills (D-367): the four PA bill runs on the lever grid's path, with and without the
 #                     ledger dump (about 6 min; needs make data-live) -> outputs/combos/, then app/public/bundles/pa/combos.json
 #   make outputs-samples  the R14-checked output samples in docs/generated/outputs, then a check that they are current (D-352)
-#   make regeneration-record  validation/regeneration_record.json: published run hashes, model code hash, the freeze-3.3 tag (pending until cut at the merge; D-363)
+#   make regeneration-record  validation/regeneration_record.json: published run hashes, model code hash, the current freeze tag (pending until cut at the merge; D-363)
 #                     (D-362); make test checks it
 # No API keys are needed for any target.
 
-.PHONY: bill-watch members state-channels bills-bundle lenses-runs lenses-f5 lenses-release-check dashboard-data lever-grid bill-combos hero-baselines fiscal-bundles state-bundles accuracy-bundle outputs-samples regeneration-record outputs asof-fresh prereg-fresh prereg-fresh-stage prereg-fresh-publish prereg-fresh-status prereg-fresh-dry-run bandwidth bulk-archives setup data data-live test test-law test-lenses lenses citation-check trap-citations law-data law-starter law-starter-nh law-loopholes law-preflight law-loopholes-nh law-reach law-health law-replicate law-repull law-diff app all rules-check validate final-accuracy freeze-regenerate freeze-regenerate-dry-run clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming eval-breakdowns noworse-proposal briefs briefs-runs briefs-pdf deliverable-pages deliverable-record turbo-t1 turbo-t2 turbo-t3 turbo-t3b turbo-t4 lenses-publish lenses-validate lenses-all-states eval-recompute eval-forecasts parta scoring-v4 e188-score e188-development e189-score e189-dry-run sbom sbom-lock fiscal-data fiscal
+.PHONY: repro-check repro-quantiles offline-record bill-watch members state-channels bills-bundle lenses-runs lenses-f5 lenses-release-check dashboard-data lever-grid bill-combos hero-baselines fiscal-bundles state-bundles accuracy-bundle outputs-samples regeneration-record outputs asof-fresh prereg-fresh prereg-fresh-stage prereg-fresh-publish prereg-fresh-status prereg-fresh-dry-run bandwidth bulk-archives setup data data-live test test-law test-lenses lenses citation-check trap-citations law-data law-starter law-starter-nh law-loopholes law-preflight law-loopholes-nh law-reach law-health law-replicate law-repull law-diff app all rules-check validate final-accuracy freeze-regenerate freeze-regenerate-dry-run clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming eval-breakdowns noworse-proposal briefs briefs-runs briefs-pdf deliverable-pages deliverable-record turbo-t1 turbo-t2 turbo-t3 turbo-t3b turbo-t4 lenses-publish lenses-validate lenses-all-states eval-recompute eval-forecasts parta scoring-v4 e188-score e188-development e189-score e189-dry-run sbom sbom-lock fiscal-data fiscal
 
 # Optional local settings (never committed); nothing in them is required.
 -include .env
@@ -89,9 +95,12 @@ setup:
 	npm --prefix app ci --no-audit --no-fund
 	@if [ -d .git ]; then git config core.hooksPath .githooks && echo "git hooks installed (.githooks)"; fi
 
+# Offline by default: with FIXTURES=1 every request is refused before it is made (pipeline/http.py offline mode) and no
+# tracked file is written; tests/python/test_make_data_offline.py runs both lines with the network disabled.
+OFFLINE_ENV := $(if $(filter 1,$(FIXTURES)),GLASSBOX_OFFLINE=1,)
 data:
-	uv run --frozen python -m pipeline.run $(PIPELINE_FLAGS)
-	uv run --frozen python -m pipeline.market_signals $(if $(filter 1,$(FIXTURES)),build,live)
+	$(OFFLINE_ENV) uv run --frozen python -m pipeline.run $(PIPELINE_FLAGS)
+	$(OFFLINE_ENV) uv run --frozen python -m pipeline.market_signals $(if $(filter 1,$(FIXTURES)),build,live)
 
 data-live:
 	$(MAKE) data FIXTURES=0
@@ -390,6 +399,18 @@ golden:
 golden-ci:
 	node cli/golden.ts --mode fixtures $(if $(ACCEPT),--accept $(ACCEPT),)
 
+# Replication review (D-460 (repro lane)): the committed quantiles of every published run and the measured offline route.
+repro-check:
+	uv run --frozen python -m tools.repro_quantiles check outputs/run_42.json --label pa --offline
+	uv run --frozen python -m tools.repro_quantiles check outputs/run_33.json --label nh --offline
+
+repro-quantiles:
+	uv run --frozen python -m tools.repro_quantiles build
+
+offline-record:
+	uv run --frozen python -m tools.offline_record run
+	uv run --frozen python -m tools.offline_record record
+
 # Build-time sensitivity panels (E-028): cached per assumptions version; runs and the app then load them.
 sensitivity:
 	for s in $(or $(STATES),42 33); do node cli/run.ts --state $$s --sensitivity compute --out-dir outputs/build > /dev/null || exit 1; done
@@ -405,10 +426,11 @@ REPL_ORIGINS := 2010,2011,2012,2013,2014,2016,2018,2019
 REPL_EARLY := outputs/replication/early_permits_1990s.parquet
 replicate:
 	@for d in data/processed data/cache data/asof; do if [ -L $$d ]; then echo "$$d is a symlink to shared data: run make replicate in a fresh clone"; exit 1; fi; done
-	uv run --frozen python -m pipeline.run --only census_bps_county census_acs5_county census_gazetteer_counties
-	uv run --frozen python -m pipeline.replicate early
-	node cli/baseline-backtest.ts --origins $(REPL_ORIGINS) --early-permits $(REPL_EARLY) --rows yes --pre-d324 > outputs/replication/step1.log
-	node cli/baseline-backtest.ts --origins $(REPL_ORIGINS) --early-permits $(REPL_EARLY) --calibrate-from validation/baseline_backtest.json --loo --rows no --pre-d324 --out validation/baseline_benchmarks.json > outputs/replication/step2.log
+	GLASSBOX_ARCHIVE=0 uv run --frozen python -m pipeline.run --only census_bps_county census_acs5_county census_gazetteer_counties
+	GLASSBOX_ARCHIVE=0 uv run --frozen python -m pipeline.replicate early
+	mkdir -p validation/replication_run
+	node cli/baseline-backtest.ts --origins $(REPL_ORIGINS) --early-permits $(REPL_EARLY) --rows yes --pre-d324 --out validation/replication_run/baseline_backtest.json > outputs/replication/step1.log
+	node cli/baseline-backtest.ts --origins $(REPL_ORIGINS) --early-permits $(REPL_EARLY) --calibrate-from validation/replication_run/baseline_backtest.json --loo --rows no --pre-d324 --out outputs/replication/baseline_benchmarks.json > outputs/replication/step2.log
 	uv run --frozen python -m pipeline.replicate compare
 
 districts:
@@ -515,7 +537,7 @@ fiscal:
 # Dashboard data (D-362): each extract the app and the generated outputs read, with the command that remakes it.
 # Every step copies stored values; none changes a model number (each builder's own check refuses a mismatch).
 LEVER_DATA ?= data/processed
-dashboard-data: lever-grid bill-combos fiscal-bundles state-bundles accuracy-bundle outputs-samples regeneration-record
+dashboard-data: lever-grid bill-combos fiscal-bundles state-bundles accuracy-bundle outputs-samples regeneration-record repro-quantiles
 
 lever-grid:
 	node app/scripts/lever-grid.ts --data-dir $(LEVER_DATA) $(if $(LEVER_JOBS),--jobs $(LEVER_JOBS),)
