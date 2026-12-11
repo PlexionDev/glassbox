@@ -32,6 +32,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import gzip
 import hashlib
 import json
 import os
@@ -305,11 +306,14 @@ def _one(root: Path, head: str, tmp: Path, case: str, reg_text: str) -> list[dic
     fsha = sha_bytes((clone / M.FORECAST).read_bytes()) if (clone / M.FORECAST).is_file() else ""
     staged = sorted(_git(clone, "diff", "--cached", "--name-only").stdout.split())
     step("lock: forecast, run copies, data manifest and lock record (freeze tag and commit, model code, run, data and "
-         "code SHA-256) written, the bundle rebuilt, all staged together",
+         "code SHA-256; the run copies gzip-compressed with both SHA-256s) written, the bundle rebuilt, all staged together",
          f.returncode == 0 and fsha and f.stdout.startswith(fsha) and lock.get("forecast_sha256") == fsha
          and lock.get("freeze", {}).get("commit") == freeze and lock.get("model_code_sha256") == code
          and lock.get("data_processed", {}).get("files", 0) > 0 and {d["path"] for d in lock.get("code_sha256", [])} == set(M.PINNED_CODE)
          and lock.get("dry_run", {}).get("commit") == head and lock.get("dry_run", {}).get("code_matches_record") is True
+         and all((clone / rf["path"]).is_file() and sha_bytes((clone / rf["path"]).read_bytes()) == rf["gzip_sha256"]
+                 and sha_bytes(gzip.decompress((clone / rf["path"]).read_bytes())) == rf["sha256"]
+                 for rf in lock.get("run_files", {}).values()) and len(lock.get("run_files", {})) == 2
          and staged == sorted([*M.LOCKED_FILES, M.SCORECARD]), f.stdout + f.stderr + " staged=" + ",".join(staged))
 
     log_row("synthetic lock")
@@ -412,7 +416,7 @@ def dry_run(root: Path, keep: bool = False) -> dict:
             shutil.rmtree(tmp, ignore_errors=True)
     syn = (json.dumps(synthetic(), indent=1) + "\n").encode()
     return {
-        "experiment": M.EXPERIMENT, "decision": "D-497", "result": "pass", "commit": head,
+        "experiment": M.EXPERIMENT, "decision": "D-499", "result": "pass", "commit": head,
         "ran_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "what": "pipeline/montana_dry_run.py dry-run (guard G-F): the E-201 lock and scoring path end to end in seven sparse "
                 "throwaway clones of this commit, each with its own bare remote and montana-score tracking "

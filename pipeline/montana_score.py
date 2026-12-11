@@ -37,8 +37,10 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import gzip
 import hashlib
 import importlib.util
+import io
 import json
 import math
 import os
@@ -56,8 +58,11 @@ REGISTRATION_SHA = "validation/registrations/e201_registration.sha256"
 UNLOCK = "validation/accuracy/e201_scoring_unlock.json"
 FORECAST = "validation/accuracy/e201/forecast.json"
 LOCK = "validation/accuracy/e201/forecast_lock.json"
-RUN_COPIES = {"production": "validation/accuracy/e201/runs/production_run_30.json",
-              "duplex": "validation/accuracy/e201/runs/duplex_run_30.json"}
+# the run files are committed gzip-compressed (a run file is several MB, over the Rules Gate's 5 MB limit), written
+# deterministically (mtime 0, no file name, level 9); the lock records the SHA-256 of both the run bytes and the gzip
+# bytes, and the score checks both (D-499)
+RUN_COPIES = {"production": "validation/accuracy/e201/runs/production_run_30.json.gz",
+              "duplex": "validation/accuracy/e201/runs/duplex_run_30.json.gz"}
 DATA_DIR = "data/processed"
 DATA_MANIFEST = "validation/accuracy/e201/data_manifest.json"
 LOCKED_FILES = (FORECAST, LOCK, *RUN_COPIES.values(), DATA_MANIFEST)
@@ -79,8 +84,6 @@ NOT_POSTED_BY = dt.date(2033, 6, 1)
 LATEST_LOCK = dt.date(2026, 12, 31)  # the lock commit is dated on or before this day, before any 2027 permit figure exists
 BPS_STATE = "https://www2.census.gov/econ/bps/State/st{year}a.txt"
 GROUPS = ("1", "2", "34", "5p")  # Building Permits Survey structure groups, in file order (each: buildings, units, value)
-# the registered header check: the four structure-group labels, in this order, in the first header line (spaces ignored)
-GROUP_LABELS = (r"1-?units?", r"2-?units?", r"3-4-?units?", r"5\+-?units?")
 ARMS = {"with_sb323_duplex": "missing_middle_benchmark", "with_sb528_adu": "adu_benchmark"}
 WORDS = ("PASS", "FAIL", "INSUFFICIENT EVIDENCE")
 NOT_POSTED = "INSUFFICIENT EVIDENCE (data not published)"
@@ -261,8 +264,17 @@ def build_forecast(prod: dict, duplex: dict) -> dict:
     return fc
 
 
+def gzip_bytes(b: bytes) -> bytes:
+    """Deterministic gzip: no timestamp (mtime 0), no file name, level 9, so the same bytes always give the same file."""
+    buf = io.BytesIO()
+    with gzip.GzipFile(filename="", mode="wb", fileobj=buf, mtime=0, compresslevel=9) as f:
+        f.write(b)
+    return buf.getvalue()
+
+
 def lock_record(forecast_bytes: bytes, fc: dict, *, registration_sha256: str, freeze_tag: str, freeze_commit: str,
-                locked_utc: str, run_sha256: dict[str, str], manifest_sha256: str, manifest_files: int,
+                locked_utc: str, run_sha256: dict[str, str], run_gzip_sha256: dict[str, str], manifest_sha256: str,
+                manifest_files: int,
                 code_sha256: list[dict]) -> dict:
     """The lock record phase 2 writes: the fingerprint of the forecast file, and everything it binds."""
     a = fc["with_sb323_duplex"]["with_law_five_year"]
@@ -273,7 +285,8 @@ def lock_record(forecast_bytes: bytes, fc: dict, *, registration_sha256: str, fr
         "registration": REGISTRATION, "registration_sha256": registration_sha256,
         "freeze": {"tag": freeze_tag, "commit": freeze_commit, "head_was_tag": True, "tree_clean": True},
         "run_ids": {k: v["run_id"] for k, v in fc["runs"].items()},
-        "run_files": {k: {"path": RUN_COPIES[k], "sha256": run_sha256[k]} for k in RUN_COPIES},
+        "run_files": {k: {"path": RUN_COPIES[k], "sha256": run_sha256[k], "gzip_sha256": run_gzip_sha256[k]}
+                      for k in RUN_COPIES},
         "model_code_sha256": fc["model_code_sha256"],
         "data_processed": {"manifest": DATA_MANIFEST, "manifest_sha256": manifest_sha256, "files": manifest_files},
         "code_sha256": code_sha256,
@@ -358,17 +371,19 @@ def make_lock(root: Path, production: Path, duplex: Path, freeze_tag: str, *, to
     if not man["files"]:
         raise Refused(f"lock refused, nothing written: {DATA_DIR} is empty (the lock records the shipped data)")
     body, mbody = canonical(fc), canonical(man)
+    pgz, dgz = gzip_bytes(pb), gzip_bytes(db)
     rec = lock_record(body, fc, registration_sha256=recorded_registration_sha(root), freeze_tag=freeze_tag,
                       freeze_commit=commit, locked_utc=utc or dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-                      run_sha256={"production": sha_bytes(pb), "duplex": sha_bytes(db)}, manifest_sha256=sha_bytes(mbody),
+                      run_sha256={"production": sha_bytes(pb), "duplex": sha_bytes(db)},
+                      run_gzip_sha256={"production": sha_bytes(pgz), "duplex": sha_bytes(dgz)}, manifest_sha256=sha_bytes(mbody),
                       manifest_files=len(man["files"]), code_sha256=code_hashes(root))
     rec["dry_run"] = {"record": DRY_RUN_RECORD, "commit": json.loads((root / DRY_RUN_RECORD).read_text())["commit"],
                       "code_matches_record": True}
     (root / FORECAST).parent.mkdir(parents=True, exist_ok=True)
     (root / RUN_COPIES["production"]).parent.mkdir(parents=True, exist_ok=True)
     (root / FORECAST).write_bytes(body)
-    (root / RUN_COPIES["production"]).write_bytes(pb)
-    (root / RUN_COPIES["duplex"]).write_bytes(db)
+    (root / RUN_COPIES["production"]).write_bytes(pgz)
+    (root / RUN_COPIES["duplex"]).write_bytes(dgz)
     (root / DATA_MANIFEST).write_bytes(mbody)
     (root / LOCK).write_bytes(canonical(rec))
     return list(LOCKED_FILES)
@@ -380,41 +395,15 @@ class LayoutRefused(Refused):
     """A posted file is not in the registered layout (or is not the year or state asked for): nothing is parsed."""
 
 
-def layout_problems(text: str, year: int) -> list[str]:
-    """The registered layout check of an annual state file: the header lines before the first data row, the first
-    starting 'Survey' and listing the four structure-group labels in order, the second starting 'Date' and naming
-    'Units' at least eight times (four imputed, four reported-only groups)."""
-    head = []
-    for line in text.splitlines():
-        rec = [x.strip() for x in line.split(",")]
-        if rec and rec[0].isdigit():
-            break
-        if line.strip():
-            head.append(rec)
-    out = []
-    if len(head) < 2 or head[0][0].lower() != "survey" or head[1][0].lower() != "date":
-        return [f"st{year}a.txt: the two header lines ('Survey ...', 'Date ...') are not in place"]
-    at = 0
-    for pat in GROUP_LABELS:
-        hit = next((i for i in range(at, len(head[0])) if re.fullmatch(pat, head[0][i].replace(" ", "").lower())), None)
-        if hit is None:
-            out.append(f"st{year}a.txt: the structure-group label {pat!r} is missing or out of order in the header")
-            break
-        at = hit + 1
-    if sum(1 for x in head[1] if x.lower() == "units") < 8:
-        out.append(f"st{year}a.txt: the second header line does not name 'Units' for the eight groups")
-    return out
-
-
 def parse_state_row(text: str, year: int, state: str = STATE) -> dict | None:
     """The one state row of a Building Permits Survey annual state file (comma-separated; survey date, FIPS state,
     region, division, state name, twelve estimate-with-imputation measures, then twelve reported-only ones). The layout
     is checked first; every other state's row is passed over on its state code alone and its measures are never parsed.
     The state's row must carry the survey year (YYYY, or YYYY99 as in the 1990s files) and the state name, and 29
-    fields (a trailing empty field allowed). None when the state has no row; LayoutRefused on any layout problem."""
-    probs = layout_problems(text, year)
-    if probs:
-        raise LayoutRefused("; ".join(probs))
+    fields (a trailing empty field allowed), with whole-number measures. Only these structural checks are made, each
+    failing closed: the header lines are not checked, because the Census Bureau's layout documentation gives the fields
+    but not the header text, and an unconfirmed label check could make the test unscorable for good (D-499). None when
+    the state has no row; LayoutRefused on any layout problem."""
     for line in text.splitlines():
         rec = [x.strip() for x in line.split(",")]
         if len(rec) < 17 or not rec[0].isdigit() or not rec[1].isdigit() or rec[1].zfill(2) != state:
@@ -618,11 +607,18 @@ def provenance_problems(root: Path, lock: dict) -> list[str]:
             out.append("the model code hash at the freeze commit, in the lock and in the forecast are not all equal")
     runs = {}
     for k, rel in RUN_COPIES.items():
-        want = ((lock.get("run_files") or {}).get(k) or {}).get("sha256")
-        if not (root / rel).is_file() or not want or sha(root / rel) != want:
+        rf = (lock.get("run_files") or {}).get(k) or {}
+        want, want_gz = rf.get("sha256"), rf.get("gzip_sha256")
+        raw = None
+        if (root / rel).is_file() and want and want_gz and sha(root / rel) == want_gz:
+            try:
+                raw = gzip.decompress((root / rel).read_bytes())
+            except (OSError, EOFError):
+                raw = None
+        if raw is None or sha_bytes(raw) != want:
             out.append(f"{rel} is missing or not the run file the lock recorded")
         else:
-            runs[k] = json.loads((root / rel).read_text())
+            runs[k] = json.loads(raw)
     if len(runs) == 2 and (root / FORECAST).is_file():
         try:
             if canonical(build_forecast(runs["production"], runs["duplex"])) != (root / FORECAST).read_bytes():

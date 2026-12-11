@@ -8,6 +8,7 @@ injected), no sealed file is read and no Montana figure exists anywhere in these
 from __future__ import annotations
 
 import datetime as dt
+import gzip
 import hashlib
 import importlib.util
 import json
@@ -187,12 +188,10 @@ def test_parse_reads_only_the_montana_row():
 
 
 @pytest.mark.parametrize("text,why", [
-    (_file(100, header="Date,State\n\n").decode("latin-1"), "header lines"),
-    (_file(100, header=HEADER.replace("3-4 units,", "3+ units,", 1)).decode("latin-1"), "structure-group label"),
-    (_file(100, header=HEADER.replace("Bldgs,Units,Value", "Bldgs,Homes,Value", 2)).decode("latin-1"), "'Units'"),
     (_file(100, year=2026).decode("latin-1"), "dated '2026'"),
     (_file(100, name="Nebraska").decode("latin-1"), "named 'Nebraska'"),
     (_file(100).decode("latin-1").replace("Montana,", "Montana,7,"), "fields, not 29"),
+    (_file(100).decode("latin-1").replace("Montana,100,100,", "Montana,100,10.5,", 1), "whole number"),
 ])
 def test_parse_refuses_a_file_not_in_the_registered_layout(text, why):
     with pytest.raises(M.LayoutRefused, match=why):
@@ -429,7 +428,7 @@ def test_score_refuses_changed_scoring_code_or_run_copies(locked):
     _commit_all(locked, "post-lock change")
     probs = " ".join(M.binding_problems(locked))
     assert "pipeline/http.py at HEAD is not the scoring code the lock pinned" in probs
-    assert "not the run file the lock recorded" in probs and "production_run_30.json was set by 2 commits" in probs
+    assert "not the run file the lock recorded" in probs and "production_run_30.json.gz was set by 2 commits" in probs
 
 
 class _Fetch:
@@ -533,3 +532,36 @@ def test_a_file_without_the_montana_row_a_refusal_page_or_a_bad_layout_stops_the
     with pytest.raises(M.LayoutRefused, match="dated"):
         M.score(locked, today=dt.date(2032, 7, 1), fetch=lambda url: _file(1000, year=2026), unlock=_ok_unlock)
     assert not (locked / M.RESULT).exists()
+
+
+def test_the_header_lines_are_not_checked_only_the_row_structure():
+    """D-499: the Census layout documentation gives the fields, not the header text; any header text is accepted, and
+    the row's structure (29 fields, date, FIPS, name, whole numbers) is what fails closed."""
+    for header in ("", "Anything,at,all\n", "Date,State\n\n", HEADER.replace("3-4 units,", "3+ units,", 1)):
+        assert M.parse_state_row(_file(100, header=header).decode("latin-1"), 2027)["units"] == 117
+
+
+def test_gzip_copies_are_byte_identical_on_two_runs_and_round_trip():
+    b = json.dumps(_run(), indent=1).encode()
+    one, two = M.gzip_bytes(b), M.gzip_bytes(b)
+    assert one == two and gzip.decompress(one) == b
+    assert one[4:8] == b"\0\0\0\0" and not (one[3] & 0x08)  # mtime 0; no file-name field in the header
+
+
+def test_the_lock_commits_gzip_run_copies_with_both_sha256s(locked):
+    lock = json.loads((locked / M.LOCK).read_text())
+    for k, rel in M.RUN_COPIES.items():
+        rf = lock["run_files"][k]
+        raw = gzip.decompress((locked / rel).read_bytes())
+        assert rel.endswith(".json.gz") and rf["path"] == rel
+        assert rf["gzip_sha256"] == hashlib.sha256((locked / rel).read_bytes()).hexdigest()
+        assert rf["sha256"] == hashlib.sha256(raw).hexdigest()
+
+
+def test_score_refuses_a_run_copy_recompressed_differently(locked):
+    """Same run bytes, other gzip bytes (a timestamp): the gzip SHA-256 no longer matches, so the score refuses."""
+    rel = M.RUN_COPIES["duplex"]
+    raw = gzip.decompress((locked / rel).read_bytes())
+    (locked / rel).write_bytes(gzip.compress(raw, mtime=12345))
+    _commit_all(locked, "recompressed")
+    assert any("not the run file the lock recorded" in p for p in M.binding_problems(locked))
