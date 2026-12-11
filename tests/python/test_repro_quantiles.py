@@ -45,18 +45,22 @@ def test_the_offline_record_covers_every_offline_state_run_and_states_its_reason
     assert set(rec["runs_without_offline_route"]).isdisjoint(want)
 
 
-def test_offline_check_passes_the_measured_result_and_refuses_a_changed_one(tmp_path, capsys):
+def test_offline_check_passes_the_published_figures_and_refuses_an_unmeasured_change(tmp_path, capsys):
     rec = json.loads(O.RECORD.read_text())
     run = rec["runs"][0]
     figs = Q.ungroup(Q.load(run["label"])["figures"])
     doc = _doc_from(figs)
+    assert Q.figures(doc) == figs  # the helper rebuilds exactly the committed figures
     f = tmp_path / "run.json"
     f.write_text(json.dumps(doc))
-    # the published figures themselves: current law identical, but not the measured offline result unless they match it
-    rc = Q.check(f, run["label"], 0.0, offline=True)
+    assert Q.check(f, run["label"], 0.0, offline=True) == 0  # the published figures themselves: identical
+    assert "result: identical" in capsys.readouterr().out
+    reform = next(p for p in figs if not Q.current_law(p) and "p50" in figs[p])
+    figs[reform] = {**figs[reform], "p50": figs[reform]["p50"] + 1}
+    f.write_text(json.dumps(_doc_from(figs)))
+    assert Q.check(f, run["label"], 0.0, offline=True) == 1  # neither the published nor the measured offline result
     out = capsys.readouterr().out
-    assert "current law" in out
-    assert rc == (0 if Q.figures_sha256(doc) == run["offline_figures_sha256"] else 1)
+    assert "current law" in out and "does NOT equal the measured offline result" in out
 
 
 def _doc_from(figs: dict) -> dict:
@@ -84,3 +88,17 @@ def _doc_from(figs: dict) -> dict:
                 else:
                     node = node.setdefault(key, [] if nxt.isdigit() else {})
     return doc
+
+
+def test_every_benchmark_has_a_stated_tolerance_that_covers_its_measured_difference():
+    rec = json.loads(O.RECORD.read_text())
+    tol = {(t["benchmark"], t["state"]): t for t in rec["tolerances"]}
+    assert {s for _, s in tol} == set(O.OFFLINE_STATES.values())
+    for t in tol.values():
+        assert abs(t["measured_difference"]) <= t["tolerance"] + 1e-12
+        assert (t["tolerance"] == 0) == (t["measured_difference"] == 0)
+    for st in O.OFFLINE_STATES.values():
+        assert tol[("Current law (baseline)", st)]["tolerance"] == 0
+    readme = (ROOT / "README.md").read_text()
+    for t in tol.values():
+        assert f"| {t['benchmark']} | {t['state']} | {t['published_p50']:,} | {t['offline_p50']:,} |" in readme, t

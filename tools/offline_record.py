@@ -173,6 +173,33 @@ def state_scenario_diffs(pub: dict[str, dict], new: dict[str, dict]) -> list[dic
     return rows
 
 
+BENCHMARKS = {"/baseline/five_year_total": "Current law (baseline)", "/scenarios/0/": "Accessory dwelling units (benchmark)",
+              "/scenarios/1/": "Missing middle (benchmark; HB 2185 settings in its runs)", "/scenarios/2/": "Parking requirements",
+              "/scenarios/3/": "Transit-oriented density", "/scenarios/4/": "Development fees", "/scenarios/5/": "Fee companion (documented fees)",
+              "/adu_all_types_scenario/": "HB 2186, all ADU types (headline)"}
+
+
+def benchmark_tolerances(runs: list[dict]) -> list[dict]:
+    """Per benchmark and state: the measured offline difference of the statewide median and the stated tolerance
+    (the measured largest difference rounded up to the next half percent; zero where it is identical)."""
+    import math
+    out = []
+    for prefix, name in BENCHMARKS.items():
+        for fips, st in OFFLINE_STATES.items():
+            xs = [x for r in runs if _state(r["offline_command"]) == fips for x in r["statewide"]
+                  if x["figure"].startswith(prefix) and x["figure"].endswith("increment_vs_baseline/five_year_total") or
+                  (prefix.startswith("/baseline") and x["figure"] == prefix and _state(r["offline_command"]) == fips)]
+            if not xs:
+                continue
+            worst = max(xs, key=lambda x: abs(x["relative"]))
+            tol = 0.0 if worst["relative"] == 0 else math.ceil(abs(worst["relative"]) * 200) / 200
+            out.append({"benchmark": name, "state": st, "published_p50": worst["published_p50"], "offline_p50": worst["offline_p50"],
+                        "measured_difference": worst["relative"], "tolerance": tol,
+                        "rule": "identical (every quantile, state, county and district)" if tol == 0 else
+                                f"statewide median within {tol:.1%} of the published figure; the offline run must equal the measured offline result exactly"})
+    return out
+
+
 def record() -> int:
     runs, need_live = [], []
     for r in offline_runs():
@@ -204,6 +231,7 @@ def record() -> int:
             "largest_statewide_reform_p50_difference": round(worst, 4),
             "statewide": st, "levels": levels,
         })
+    tolerances = benchmark_tolerances(runs)
     labels = {x["label"] for x in runs} | {x["label"] for x in need_live}
     other = sorted({json.loads(f.read_text())["run"]["label"] for f in Q.OUT.glob("*.json")} - labels)
     worst_all = max((x["largest_statewide_reform_p50_difference"] for x in runs), default=0.0)
@@ -221,6 +249,7 @@ def record() -> int:
         "other_states": "The committed extracts cover Pennsylvania and New Hampshire only (each extract file is kept under 1 MB), so the other "
                         "states' published runs have no offline route; they need the live tables, with the limits stated under live_refresh.",
         "runs_without_offline_route": other,
+        "tolerances": tolerances,
         "offline_state_runs_needing_live_tables": need_live,
         "runs": runs,
     }

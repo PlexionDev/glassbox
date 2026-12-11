@@ -66,7 +66,7 @@ All dependencies are permissively licensed (checked by `make rules-check`, the R
 | ---- | ------------------------------- | ------- |
 | `make setup` | 1 to 2 min | < 1 GB |
 | `make data` (offline extracts, default) | 1 to 2 min | < 100 MB |
-| `make test` | about 8 min (pytest about 7 min; measured on a clean checkout on 2026-11-10, decision record "release checks for generated documents") | none |
+| `make test` | about 30 to 45 min on an idle 10-core laptop, longer on a busy one: on 2026-12-10 it used 45 min of CPU time and took 63 min of wall time at load averages of 47 to 333 (the replication review measured 49 min at 70 to 137; CI's quiet Mac about 30 min) | none |
 | `make lever-grid` (the stored lever runs, 291 at freeze-5.1, live path, 5,000 draws; needs `make data-live` and an empty sensitivity cache, step 10) | about 5 h (about 1 min a run) | < 1 GB in `outputs/levers/` |
 | `make bill-combos` (8 bill runs, live path, 5,000 draws, with and without the ledger dump; needs `make data-live`) | about 6 min (about 3 min combining) | about 1.5 GB in `outputs/combos/` |
 | `make hero-baselines` (every state's published current-law run; prerequisite of `make fiscal-data` for Indiana and Kansas) | about 1 h | < 1 GB |
@@ -111,7 +111,7 @@ Every step reads only committed files; `make data` refuses every network request
 
 1. `make setup`: install pinned dependencies and git hooks (about 20 s plus download).
 2. `make data`: build every input table from the committed extracts in `data/sample/` (offline; 1 to 2 min).
-3. `make test`: Python and TypeScript suites, network disabled (TEST_TIME_SHORT; see Memory, runtime and storage requirements).
+3. `make test`: Python and TypeScript suites, network disabled (about 30 to 45 min on an idle laptop; see Memory, runtime and storage requirements).
 4. `make app`: the Pennsylvania and New Hampshire current-law and benchmark runs from the committed extracts (`outputs/run_42.json`, `outputs/run_33.json`; about 4 min). Any state: `node cli/run.ts --state <FIPS>` (states other than these two need the live tables, step 9).
 5. `make repro-check`: compares the two runs with the committed quantiles of the published runs (below, What reproduces from the repository). Expected: every current-law figure identical, at every quantile, for the state, every county and every district; every figure equal to the measured offline result, whose reform figures differ from the published ones by at most 1.66% in Pennsylvania and 3.33% in New Hampshire (2 homes of 60) statewide for the reason stated there.
 6. The accuracy figures: `node cli/calibrate-sigma.ts` (the ADU miss factor below; about 30 s, output byte-identical to the committed file), `make validate` (hide-one-county and hide-one-state errors, maps of misses), and `make replicate` (the baseline back-test table of [docs/REPLICATION.md](docs/REPLICATION.md); it downloads about 0.47 GB from www2.census.gov, about 4 min, and writes only git-ignored files).
@@ -141,6 +141,27 @@ The published runs were made on the live tables (`make data-live`). Their full r
 | SB 1346 (site, `app-pa-sb1346`) | no offline route | needs the 2020 block-to-district assignment (data/processed/districts/, 48 MB, over the file limit): SB 1346 leaves out Philadelphia and Pittsburgh, which is applied block by block | n/a |
 | Policy levers (documents, `pa_levers`) | no offline route | needs Florida's commercial-land rows (the commercial by-right lever's anchor county), which the Pennsylvania and New Hampshire extracts do not hold | n/a |
 | SB 1346 (documents, `pa_sb1346`) | no offline route | needs the 2020 block-to-district assignment (data/processed/districts/, 48 MB, over the file limit): SB 1346 leaves out Philadelphia and Pittsburgh, which is applied block by block | n/a |
+
+**Tolerance for each reproduced benchmark** (statewide median, five-year total; `tolerances` in the record). The stated tolerance is the measured offline difference rounded up to the next half percent. Current law has none: it must be identical at every quantile. Beyond the tolerance, `make repro-check` also requires every figure of your offline run to equal the measured offline result exactly, so any difference it reports is real, not noise:
+
+| Benchmark | State | Published | Offline (measured) | Difference | Tolerance |
+| --- | --- | --- | --- | --- | --- |
+| Current law (baseline) | Pennsylvania | 138,620 | 138,620 | +0.00% | identical |
+| Current law (baseline) | New Hampshire | 26,678 | 26,678 | +0.00% | identical |
+| Accessory dwelling units (benchmark) | Pennsylvania | 3,912 | 3,898 | -0.36% | 0.5% |
+| Accessory dwelling units (benchmark) | New Hampshire | 21 | 21 | +0.00% | identical |
+| Missing middle (benchmark; HB 2185 settings in its runs) | Pennsylvania | 4,758 | 4,679 | -1.66% | 2.0% |
+| Missing middle (benchmark; HB 2185 settings in its runs) | New Hampshire | 685 | 675 | -1.46% | 1.5% |
+| Parking requirements | Pennsylvania | 2,272 | 2,271 | -0.04% | 0.5% |
+| Parking requirements | New Hampshire | 301 | 301 | +0.00% | identical |
+| Transit-oriented density | Pennsylvania | 11,080 | 11,076 | -0.04% | 0.5% |
+| Transit-oriented density | New Hampshire | 60 | 58 | -3.33% | 3.5% |
+| Development fees | Pennsylvania | 7,393 | 7,388 | -0.07% | 0.5% |
+| Development fees | New Hampshire | 1,167 | 1,166 | -0.09% | 0.5% |
+| Fee companion (documented fees) | Pennsylvania | 1,583 | 1,582 | -0.06% | 0.5% |
+| HB 2186, all ADU types (headline) | Pennsylvania | 8,248 | 8,221 | -0.33% | 0.5% |
+
+The House and Senate district reform figures have no percentage tolerance: without the block-to-district assignment they are split by population within each county, so a small district can move from 0 to a few hundred homes; offline, they must equal the measured offline result, and the published ones are checked against the committed quantiles. These tolerances hold at the published runs' model code (next item); a differing `model/src` adds the model change's own differences, which is what a check at a newer commit shows.
 
 - **Why reform figures differ offline.** Two things the committed extracts lack, both measured by swapping tables between the live and the extract folders. (1) Rows from outside the state: hazard costs are measured against reference places in other states (California's counties for accessory dwelling units, Multnomah County, Oregon for missing middle, Montgomery County, Maryland for transit), the wind and snow cost tiers start at national percentiles of the National Risk Index, and insurance is priced against the national average premium; the extracts keep each file under 1 MB, so the seismic, flood, risk index and insurance extracts hold a few hundred counties and lack some references (alone, the seismic table moves missing middle by 1.28%, the flood table accessory dwelling units by 0.51%). (2) The 2020 block-to-district assignment (48 MB): without it, reform homes go to districts within a county by population rather than by station areas and by the places a bill reaches, so district reform figures differ more than statewide ones. New Hampshire's transit median is small (60 homes) and moves by 2 because the extract holds one frequent bus stop. With those four tables swapped in and the block assignment removed, the live tables give the offline Pennsylvania run to within one or two homes on 18 of 6,859 quantiles. The full account is the record's `reason`.
 - **Model code.** The quantile files and the record describe the published runs, made with model code `641528e1316813cf` (the record and every quantile file name it). A checkout whose `model/src` differs (`node cli/run.ts` prints the hash in each run's Reproduce block) gives other figures, and `make repro-check` says so; check out the commit that last wrote the published runs (`git log -1 -- docs/generated/runs`) to repeat the measurement. Whenever the published runs are remade, `make repro-quantiles` and `make offline-record` are run with them, and `make test` fails until they are.

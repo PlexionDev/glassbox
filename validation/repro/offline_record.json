@@ -67,6 +67,134 @@
   "wv",
   "wy"
  ],
+ "tolerances": [
+  {
+   "benchmark": "Current law (baseline)",
+   "state": "Pennsylvania",
+   "published_p50": 138620,
+   "offline_p50": 138620,
+   "measured_difference": 0.0,
+   "tolerance": 0.0,
+   "rule": "identical (every quantile, state, county and district)"
+  },
+  {
+   "benchmark": "Current law (baseline)",
+   "state": "New Hampshire",
+   "published_p50": 26678,
+   "offline_p50": 26678,
+   "measured_difference": 0.0,
+   "tolerance": 0.0,
+   "rule": "identical (every quantile, state, county and district)"
+  },
+  {
+   "benchmark": "Accessory dwelling units (benchmark)",
+   "state": "Pennsylvania",
+   "published_p50": 3912,
+   "offline_p50": 3898,
+   "measured_difference": -0.0036,
+   "tolerance": 0.005,
+   "rule": "statewide median within 0.5% of the published figure; the offline run must equal the measured offline result exactly"
+  },
+  {
+   "benchmark": "Accessory dwelling units (benchmark)",
+   "state": "New Hampshire",
+   "published_p50": 21,
+   "offline_p50": 21,
+   "measured_difference": 0.0,
+   "tolerance": 0.0,
+   "rule": "identical (every quantile, state, county and district)"
+  },
+  {
+   "benchmark": "Missing middle (benchmark; HB 2185 settings in its runs)",
+   "state": "Pennsylvania",
+   "published_p50": 4758,
+   "offline_p50": 4679,
+   "measured_difference": -0.0166,
+   "tolerance": 0.02,
+   "rule": "statewide median within 2.0% of the published figure; the offline run must equal the measured offline result exactly"
+  },
+  {
+   "benchmark": "Missing middle (benchmark; HB 2185 settings in its runs)",
+   "state": "New Hampshire",
+   "published_p50": 685,
+   "offline_p50": 675,
+   "measured_difference": -0.0146,
+   "tolerance": 0.015,
+   "rule": "statewide median within 1.5% of the published figure; the offline run must equal the measured offline result exactly"
+  },
+  {
+   "benchmark": "Parking requirements",
+   "state": "Pennsylvania",
+   "published_p50": 2272,
+   "offline_p50": 2271,
+   "measured_difference": -0.0004,
+   "tolerance": 0.005,
+   "rule": "statewide median within 0.5% of the published figure; the offline run must equal the measured offline result exactly"
+  },
+  {
+   "benchmark": "Parking requirements",
+   "state": "New Hampshire",
+   "published_p50": 301,
+   "offline_p50": 301,
+   "measured_difference": 0.0,
+   "tolerance": 0.0,
+   "rule": "identical (every quantile, state, county and district)"
+  },
+  {
+   "benchmark": "Transit-oriented density",
+   "state": "Pennsylvania",
+   "published_p50": 11080,
+   "offline_p50": 11076,
+   "measured_difference": -0.0004,
+   "tolerance": 0.005,
+   "rule": "statewide median within 0.5% of the published figure; the offline run must equal the measured offline result exactly"
+  },
+  {
+   "benchmark": "Transit-oriented density",
+   "state": "New Hampshire",
+   "published_p50": 60,
+   "offline_p50": 58,
+   "measured_difference": -0.0333,
+   "tolerance": 0.035,
+   "rule": "statewide median within 3.5% of the published figure; the offline run must equal the measured offline result exactly"
+  },
+  {
+   "benchmark": "Development fees",
+   "state": "Pennsylvania",
+   "published_p50": 7393,
+   "offline_p50": 7388,
+   "measured_difference": -0.0007,
+   "tolerance": 0.005,
+   "rule": "statewide median within 0.5% of the published figure; the offline run must equal the measured offline result exactly"
+  },
+  {
+   "benchmark": "Development fees",
+   "state": "New Hampshire",
+   "published_p50": 1167,
+   "offline_p50": 1166,
+   "measured_difference": -0.0009,
+   "tolerance": 0.005,
+   "rule": "statewide median within 0.5% of the published figure; the offline run must equal the measured offline result exactly"
+  },
+  {
+   "benchmark": "Fee companion (documented fees)",
+   "state": "Pennsylvania",
+   "published_p50": 1583,
+   "offline_p50": 1582,
+   "measured_difference": -0.0006,
+   "tolerance": 0.005,
+   "rule": "statewide median within 0.5% of the published figure; the offline run must equal the measured offline result exactly"
+  },
+  {
+   "benchmark": "HB 2186, all ADU types (headline)",
+   "state": "Pennsylvania",
+   "published_p50": 8248,
+   "offline_p50": 8221,
+   "measured_difference": -0.0033,
+   "tolerance": 0.005,
+   "rule": "statewide median within 0.5% of the published figure; the offline run must equal the measured offline result exactly"
+  }
+ ],
  "offline_state_runs_needing_live_tables": [
   {
    "label": "app-pa-sb1346",

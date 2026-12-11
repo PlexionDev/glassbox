@@ -19,7 +19,7 @@ Five-year county permit totals, forecast from 8 origins (2010 to 2014, 2016, 201
 
 macOS or Linux (tested: macOS 26.2, Apple silicon; Windows only through WSL, untested). `git`, [uv](https://docs.astral.sh/uv/) ≥ 0.11 (it installs the pinned Python 3.14), Node 24 with npm (`.nvmrc`). About 1.2 GB of free disk space (repository, dependencies and the 0.47 GB download). Peak memory under 0.5 GB. Internet access to `www2.census.gov`. Repository access: it is private until publication, so ask the project lead for read access. Clone the full history (`git clone`, not `--depth 1`): some tests read recorded commits, and a shallow clone lacks them.
 
-The model's own published figures (the Pennsylvania and New Hampshire runs) have a separate, fully offline route: `make setup && make data && make app && make repro-check`, described with its measured result in the [README](../README.md), What reproduces from the repository.
+The model's own published figures (the Pennsylvania and New Hampshire runs) have a separate, fully offline route: `make setup && make data && make app && make repro-check`, described with its measured result and the tolerance for each benchmark (current law identical; each reform's statewide median within 0.5% to 3.5%, stated per benchmark and state) in the [README](../README.md), What reproduces from the repository.
 
 ## Setup and tests from a clean clone (eligibility gates 1 and 2)
 
@@ -32,7 +32,7 @@ make test         # or: bash scripts/test.sh; Python and TypeScript suites, the 
 make all FIXTURES=1   # optional: CI's reproduce job (setup, offline data build, tests, the PA and NH runs)
 ```
 
-`make test` exits 0 when every suite passes: TESTS_PARAGRAPH A skipped test is one whose input is not committed (full data runs, the acquired law corpus, the saved back-test forecasts); each prints its reason. The commit hooks that `make setup` installs need `gitleaks` (README, Software requirements); setting up and testing do not.
+`make test` exits 0 when every suite passes. Measured on 2026-12-10 (replication review fixes): about 2,570 Python tests passed, 29 skipped and 1 expected failure; 982 model and app TypeScript tests passed with 11 skipped; the law package 136 passed with 13 skipped; the lens package 75 passed with 4 skipped. Time: about 30 to 45 min on an idle 10-core laptop, longer on a busy one: on 2026-12-10 it used 45 min of CPU time and took 63 min of wall time at load averages of 47 to 333 (the replication review measured 49 min at 70 to 137; CI's quiet Mac about 30 min). A skipped test is one whose input is not committed (full data runs, the acquired law corpus, the saved back-test forecasts); each prints its reason. The commit hooks that `make setup` installs need `gitleaks` (README, Software requirements); setting up and testing do not.
 
 ## Commands (from a clean clone)
 
