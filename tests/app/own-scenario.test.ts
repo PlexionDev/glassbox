@@ -64,11 +64,12 @@ test("bill watch: every state has a check date; new bills carry record text and 
   for (const b of mapped) assert.ok(Array.isArray(b.mapping!.proposals), `${b.number}: proposals listed`);
 });
 
-test("bill watch: every encoded Pennsylvania bill shows its last action and the date its status was checked", () => {
+test("bill watch: every encoded Pennsylvania bill says it died, then its last action before the session ended and the date its status was checked", () => {
   for (const b of ["hb2186", "sb1346", "hb2185", "hb2155"]) {
     const e = encodedLine(WATCH, "PA", b);
     assert.ok(e, b);
-    assert.match(e!.line, /^Last action: .+\. Status checked [A-Z][a-z]+ \d{1,2}, \d{4}\.$/);
+    // Paul's ruling of 2026-12-10 (D-4xx follow-up 5 (upload lane)): the died line first; the last action only as a dated fact
+    assert.match(e!.line, /^[HS]B \d+ died at the end of the 2025 to 2026 session; analyzed as a proposal\. Last action before the session ended: .+\. Status checked [A-Z][a-z]+ \d{1,2}, \d{4}\.$/);
     screenClean(b, e!.line);
     screenClean(b, e!.pn);
   }

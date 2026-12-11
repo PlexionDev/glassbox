@@ -25,6 +25,8 @@ export interface WatchedBill {
 export interface EncodedCheck {
   bill: string; last_action: string | null; last_action_date: string | null; checked: string;
   new_printers_number: boolean; current_printers_number: string | null; encoded_printers_number: string | null;
+  /** Paul's ruling of 2026-12-10, from bills/definitions status.outcome: "died at the end of the 2025 to 2026 session; analyzed as a proposal" */
+  outcome?: string | null;
 }
 
 
@@ -74,12 +76,21 @@ export function actionText(action: string | null, iso: string | null): string {
   return year && action.includes(year) ? action.replace(/[\s,.]+$/, "") : `${action.replace(/[\s,.]+$/, "")} (${longDate(iso)})`;
 }
 
-/** One line under an encoded bill: its last action and when its status was checked. */
+/** "hb2186" as "HB 2186". */
+export const billLabel = (id: string): string => id.replace(/^([a-z]+)\s*(\d+)$/i, (_, c: string, n: string) => `${c.toUpperCase()} ${n}`);
+
+/**
+ * One line under an encoded bill. Paul's ruling of 2026-12-10: a bill with an outcome (one that died) says so first,
+ * in its definition's exact words, and its last action follows only as a dated fact from before the session ended,
+ * never as its current status. A bill with no outcome shows its last action and when its status was checked.
+ */
 export function encodedLine(f: BillWatchFile | null, state: string, bill: string): { line: string; pn: string | null } | null {
   const w = watchFor(f, state);
   const e = w?.encoded.find((x) => x.bill === bill);
   if (!w || !e) return null;
-  const action = `Last action: ${actionText(e.last_action, e.last_action_date)}`;
+  const action = e.outcome
+    ? `${billLabel(e.bill)} ${e.outcome}. Last action before the session ended: ${actionText(e.last_action, e.last_action_date)}`
+    : `Last action: ${actionText(e.last_action, e.last_action_date)}`;
   return {
     line: `${action}. Status checked ${longDate(e.checked)}.`,
     pn: e.new_printers_number
