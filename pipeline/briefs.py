@@ -1289,18 +1289,37 @@ def mm_limits_note(c: Ctx, full: bool, portland: bool = True) -> list[list[Seg]]
     ]
 
 
+FEE_RESPONSE = "implied_output_response_per_1pct_cost_cut"
+
+
+def model_fee_response(c: Ctx, rng: bool = False) -> list[Seg]:
+    """The labels lane's ruling (2026-12-10): the model's fee response is the published run's median (scenarios[fee_benchmark]
+    .implied_output_response_per_1pct_cost_cut), with its 80% range; the literature file's own figure is not the model's.
+    Each state's brief uses its own run's figure; the literature file's figure only where the run has none."""
+    q = None
+    if "run" in c.s:
+        try:
+            q = ptr("scenarios", scen_index(c, "run", "fee_benchmark"), FEE_RESPONSE)
+        except Exception:  # noqa: BLE001 (a run without the fee benchmark)
+            q = None
+    if q and c.s["run"].has(q + "/p50"):
+        return ["median of ", c.n("run", q + "/p50", "dp2"), *([" (", Lit("interval", "80%"), " range ", c.n("run", q + "/p10", "dp2"), " to ",
+                                                                  c.n("run", q + "/p90", "dp2"), ")"] if rng else [])]
+    return ["marginal response in the literature comparison, ", c.n("k1", "/syntheses/0/glassbox_range/median", "dp2")]
+
+
 def k1_note(c: Ctx, short: bool = False) -> list[Seg]:
     """Paul's note beside the fee and parking results (D-224): the long-run literature (K1) puts the response higher.
     short (D-426): the same figures and caveats in the comparison's fewer words."""
     g = "/syntheses/0"
     if short:  # D-4xx (docs lane): fewer words for the comparison's page limit, the same figures and caveats
         return ["Long-run studies put the response of construction to cost higher: a median of ", c.n("k1", g + "/result/median", "dp2"),
-                " percent more homes per percent of cost removed, against the model's ", c.n("k1", g + "/glassbox_range/median", "dp2"),
+                " percent more homes per percent of cost removed, against the model's ", *model_fee_response(c),
                 " (only ", c.n("k1", g + "/result/n", "int"), " estimates, of the response to price; fees partly fall back on land). σ, the "
                 "decisive input here, fails this check; disclosed, not re-centred (Model and Assumptions ", Lit("ref", "limit 54"), ")."]
     return ["The long-run literature (", c.n("k1", g + "/result/n", "int"), " US studies) puts the response of construction higher than the "
             "model's: a median of ", c.n("k1", g + "/result/median", "dp2"), " percent more homes for each percent of cost "
-            "removed, against the model's median over its draws of ", c.n("k1", g + "/glassbox_range/median", "dp2"), ". Caveats: only ", c.n("k1", g + "/result/n", "int"),
+            "removed, against the model's ", *model_fee_response(c, rng=True), ". Caveats: only ", c.n("k1", g + "/result/n", "int"),
             " estimates, by different methods, one with standard errors; they measure the response to price, not to development cost; "
             "fees partly fall back on land prices (", Lit("ref", "K7"), "). "
             "σ, the spread of project returns, is the decisive input here and fails this check: its central value and the middle "
@@ -2415,7 +2434,7 @@ def confidence(c: Ctx, r: str, base: str, scenario: str) -> str:
 
 
 # Paul (2026-12-10): no single confidence label; each result shows three plain facts. The comparison gives the range in its
-# own columns (a 4 in 5 chance, stated above the table), and these two facts beside it.
+# own columns (four of every five simulated futures, stated above the table), and these two facts beside it.
 PSC_DATA = {
     "adu_benchmark": "county parcel counts where usable, else Census estimates; California's uptake",
     "missing_middle_benchmark": "county parcel counts where usable, else Census estimates; Portland's rate",
@@ -2505,8 +2524,8 @@ def psc_label(c: Ctx, k: str) -> list[Seg]:
     if k == "fee_benchmark":
         g = "/syntheses/0"
         return ["Fails its check against published studies: long-run studies put the response of construction to cost at a median of ",
-                c.n("k1", g + "/result/median", "dp2"), " percent more homes per percent of cost removed; the model's is ",
-                c.n("k1", g + "/glassbox_range/median", "dp2"), " (only ", c.n("k1", g + "/result/n", "int"),
+                c.n("k1", g + "/result/median", "dp2"), " percent more homes per percent of cost removed; the model's ",
+                *model_fee_response(c, rng=True), " (only ", c.n("k1", g + "/result/n", "int"),
                 " studies; fees partly fall back on land; ", Lit("ref", "limit 54"), ")."]
     if k == "parking_benchmark":  # lead's decision (2026-12-10): the study clause is transit's; parking waits for Paul
         return [PARKING_LABEL]
@@ -2562,8 +2581,9 @@ def build_comparison(sources: dict[str, Src]) -> Doc:
 
     doc.add("h2", ["Ranking of Results"])
     # D-4xx (docs lane, economist review finding 5): the one-in-five reading holds for the baseline back-tests only
-    doc.add("p", ["Range: likely between the two figures, a four in five chance (central in "
-                  "brackets); in back-tests the baseline's ranges held about four outcomes in five; reform ranges are not checked "
+    # the labels lane's range wording (2026-12-10, pending Paul's OK): the same words as the app's range lines
+    doc.add("p", ["Range: the result falls between the two figures in four of every five of the model's simulated futures "
+                  "(central in brackets); in back-tests the baseline's ranges held about four outcomes in five; reform ranges are not checked "
                   "against outcomes and are likely too narrow. Each reform runs alone, so results do not add."])
     nh_cell = lambda k: [na_text("nh", k)] if na("nh", k) else [*c.rng("nh", inc_nh[k]), " (", c.n("nh", inc_nh[k] + "/p50"), ")"]  # noqa: E731
     pa_cell = lambda k: [na_text("run", k)] if na("run", k) else [  # noqa: E731

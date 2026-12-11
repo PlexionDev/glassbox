@@ -123,3 +123,21 @@ def test_code_filter_tidies_the_punctuation_it_leaves():
     assert f(["(Model and Assumptions ", L("ref", "limit 84"), ", ", L("ref", "D-367"), ")."]) == "(Model and Assumptions limit 84)."
     assert f(["the ", L("ref", "E-058"), " back-test's)"]) == "the back-test's)"
     assert f(["(file.json, ", L("ref", "E-108b"), ")"]) == "(file.json)"
+
+
+def test_transit_is_never_the_first_row():
+    """Paul's ruling of 2026-12-10: transit is never ranked as the largest effect. No results table in the two submission
+    documents opens with the transit-oriented benchmark; the comparison's first results table is the ADU headline."""
+    for f in ("docs/POLICY_SCENARIO_COMPARISON.md", "docs/MODEL_ASSUMPTIONS_OVERVIEW.md"):
+        md = re.sub(r"<[^>]+>", "", (ROOT / f).read_text())
+        tables = re.findall(r"((?:^\|.*\n)+)", md, re.M)
+        assert tables, f
+        for tb in tables:
+            rows = [ln for ln in tb.splitlines() if ln.startswith("|") and not ln.startswith("| ---")]
+            head = rows[0].split("|")[1].strip().lower()
+            # results tables only (a literature test table may open with the Chicago transit study)
+            if len(rows) > 1 and head in ("result", "scenario", "benchmark", "headline result", "benchmark (by central)"):
+                assert "transit" not in rows[1].split("|")[1].lower(), f"{f}: a table opens with transit: {rows[1][:80]}"
+    md = re.sub(r"<[^>]+>", "", PSC.read_text())
+    first = next(tb for tb in re.findall(r"((?:^\|.*\n)+)", md, re.M))
+    assert first.splitlines()[2].startswith("| ADU benchmark |"), first[:200]
