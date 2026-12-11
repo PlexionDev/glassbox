@@ -36,6 +36,10 @@ import { range } from "../../model/src/stats.ts";
 import { LENS_NAMES, OUTCOME_WORDS, type LensArea } from "../lib/funnel.ts";
 import { decodeLensArea } from "../lib/lensFormat.ts";
 import { stripPlanningDeep } from "../lib/plain.ts";
+import { rulingsProblems } from "../lib/rulings.ts";
+
+/** The states built before the rollout; they get the label requirement once the labels lane's wording is merged. */
+const EARLIER_STATES = new Set(["PA", "NH", "IN", "KS", "OK"]);
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 
@@ -812,6 +816,10 @@ function main(): void {
       return g ? JSON.stringify({ decision: g.decision, label: g.label, ...(g.sum_note ? { sum_note: g.sum_note } : {}) }) : "none"; }))];
     if (layers.length !== 1) throw new Error(`${s.abbr}: the runs behind the bundle use different range layers (${layers.join(" / ")})`);
     if (layers[0] !== "none") answers.ranges = JSON.parse(layers[0]!) as { decision: string; label: string; sum_note?: string };
+    // D-460 (states lane), Paul's rulings of 2026-12-10: missing middle, fees, parking and transit never lead and are never
+    // ranked; transit is never called the largest effect; every state the rollout adds carries the labels lane's labels.
+    const ruled = rulingsProblems(answers as unknown as Parameters<typeof rulingsProblems>[0], { requireLabels: !EARLIER_STATES.has(s.abbr) });
+    if (ruled.length) throw new Error(`${s.abbr}: bundle refused under Paul's rulings of 2026-12-10:\n  ${ruled.join("\n  ")}`);
     writeFileSync(join(dir, "answers.json"), JSON.stringify(answers) + "\n");
     if (s.districts) {
       const sd = s.districts.shapes ? join(ROOT, s.districts.shapes) : null;
