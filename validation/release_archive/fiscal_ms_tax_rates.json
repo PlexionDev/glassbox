@@ -1,0 +1,8 @@
+{
+  "source_id": "fiscal_ms_tax_rates",
+  "note": "terms_basis and release_label values starting '#' are keys of 'texts' in the index",
+  "releases": [
+    {"source_id":"fiscal_ms_tax_rates","file":"hb1_2025_history.xml","url":"https://billstatus.ls.state.ms.us/2025/pdf/history/HB/HB0001.xml","downloaded_at":"2026-12-10T23:37:39.069974+00:00","download_date":"2026-12-10","date_basis":"recorded at acquisition","archived_at":"2026-12-10T23:37:39.070003+00:00","sha256":"2cd4068b0699325abcbf4e760144125b6f314b6975bab92a0fd414046e5c9d1b","bytes":22377,"archive_path":"fiscal_ms_tax_rates/2026-12-10/hb1_2025_history.xml","release_label":"#1f0bd53d25","publisher_last_modified":"Wed, 06 May 2026 10:25:24 GMT","terms_basis":"#9a9a825b86"},
+    {"source_id":"fiscal_ms_tax_rates","file":"hb1_2025_sg.htm","url":"https://billstatus.ls.state.ms.us/documents/2025/html/HB/0001-0099/HB0001SG.htm","downloaded_at":"2026-12-10T23:36:57.109289+00:00","download_date":"2026-12-10","date_basis":"recorded at acquisition","archived_at":"2026-12-10T23:36:57.109420+00:00","sha256":"fe94a0154edd0b0907d80d9e6f066c455441deee66d391e90250bf1d9885a724","bytes":332205,"archive_path":"fiscal_ms_tax_rates/2026-12-10/hb1_2025_sg.htm","release_label":"#1f0bd53d25","publisher_last_modified":"Fri, 21 Mar 2025 19:55:44 GMT","terms_basis":"#9a9a825b86","checks":[]}
+  ]
+}

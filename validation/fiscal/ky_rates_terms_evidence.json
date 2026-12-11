@@ -1,0 +1,58 @@
+{
+ "what": "RATES_KY reads (pipeline/terms_hunt.py); bodies in outputs/fiscal_terms/raw/<sha256>.bin",
+ "reads": {
+  "fiscal_ky_tax_rates": [
+   {
+    "url": "https://revenue.ky.gov/",
+    "accessed_utc": "2026-12-10T23:33:57Z",
+    "verdict": "read",
+    "bytes": 93872,
+    "sha256": "38190388bc7345084fbe14d081bd98d2d19130965eb546b38007ce84e97a77b2"
+   },
+   {
+    "url": "https://kentucky.gov/policies/Pages/default.aspx",
+    "accessed_utc": "2026-12-10T23:34:00Z",
+    "verdict": "refused by guard",
+    "reason": "https://www.kentucky.gov/policies/Pages/default.aspx: host www.kentucky.gov has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)"
+   },
+   {
+    "url": "https://kentucky.gov/policies/Pages/Disclaimer.aspx",
+    "accessed_utc": "2026-12-10T23:34:02Z",
+    "verdict": "refused by guard",
+    "reason": "https://www.kentucky.gov/policies/Pages/Disclaimer.aspx: host www.kentucky.gov has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)"
+   },
+   {
+    "url": "https://legislature.ky.gov/policies-security/Pages/default.aspx",
+    "accessed_utc": "2026-12-10T23:34:03Z",
+    "verdict": "read",
+    "bytes": 63269,
+    "sha256": "ab4f5fa5f34849e53f0a4d86d344192f8859a05a15cd07f538febb161ef12576"
+   },
+   {
+    "url": "https://www.kentucky.gov/policies/Pages/default.aspx",
+    "accessed_utc": "2026-12-10T23:34:10Z",
+    "verdict": "read",
+    "bytes": 48100,
+    "sha256": "0172786d1b19cf10c33220daf77a3d18ec2fe2548a6c41222c7277dc4a99d276"
+   },
+   {
+    "url": "https://www.kentucky.gov/policies/Pages/Disclaimer.aspx",
+    "accessed_utc": "2026-12-10T23:34:13Z",
+    "verdict": "read",
+    "bytes": 36190,
+    "sha256": "1c43d30d7aacdce672217888e882196352e3e6a04e9d4eed88bc2a2b0ac28fee"
+   },
+   {
+    "url": "https://revenue.ky.gov/Business/Sales-Use-Tax/Pages/default.aspx",
+    "accessed_utc": "2026-12-10T23:34:15Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=56339",
+    "accessed_utc": "2026-12-10T23:34:16Z",
+    "guard_basis": "access_extra.yaml:bills/watch.py (D-442 bill watch: the Kentucky General Assembly's bill lists and each listed bill's page) (No terms-of-use page found among the home page's terms, disclaimer, legal and policy links (law corpus review, pipeline/law/sources.json ky_leg, checked 2026-10-18); official ",
+    "verdict": "guard allows (check only; no data read)"
+   }
+  ]
+ }
+}

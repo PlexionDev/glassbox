@@ -1,0 +1,69 @@
+fips: "29"
+usps: mo
+status: partial
+status_reason: Sales tax and 2026 income tax brackets and standard deduction read from the Department of Revenue pages; whether Missouri taxes real estate transfers is not read.
+evidence: validation/fiscal/mo_rates_terms_evidence.json
+source:
+  id: fiscal_mo_tax_rates
+  name: Missouri Department of Revenue tax pages (state sales and use tax, individual income tax rates and standard deduction) for the fiscal calculation
+  publisher: State of Missouri, Department of Revenue
+  fiscal_only: true
+  url: https://dor.mo.gov/
+  files: "Missouri Department of Revenue pages, as listed in pipeline/fiscal_rates.d/29.yaml pages"
+  license: Public government record; statutory tax rates are facts of law (RSMo 144.020, 143.011), stated with citation
+  license_status: conditional-documented
+  conditions: >-
+    The Department of Revenue site links the State of Missouri Privacy Policy and Data Policy; neither restricts
+    reading, reuse or automated access. The Data Policy asks applications using its data to say the data came from
+    the State of Missouri and is given without warranty. Only the published statutory rates are used, each cited
+    (validation/fiscal/mo_rates_terms_evidence.json).
+  terms_url: https://mo.gov/data-policy
+  version: "Pages as read 2026-12-10"
+  access_date: 2026-12-10
+  access_method: http_download
+  cleaning: >-
+    Rates read from the pages and checked in code against the stated text (pipeline/fiscal_rates.d/29.yaml).
+  limitations: >-
+    Local sales tax rates, the Kansas City and St. Louis earnings taxes and any real estate transfer charge are not read.
+access:
+  - host: dor.mo.gov
+    used_by: pipeline/fiscal_fetch.py (D-460 follow-up; Missouri Department of Revenue tax rate pages for the fiscal calculation)
+    terms_basis: "State of Missouri Data Policy and Privacy Policy (mo.gov/data-policy and mo.gov/privacy-policy, linked from the dor.mo.gov footer, read 2026-12-10 through the guard, validation/fiscal/mo_rates_terms_evidence.json): no clause restricts reading, reuse or automated access; the Data Policy asks applications using its data to state that it 'has been modified for use from its original source, which is the State of Missouri' and is given without warranty; only statutory tax rates (facts of law) are used, each cited to its page and statute; robots.txt checked by the guard"
+pages:
+  - {url: "https://dor.mo.gov/taxation/business/tax-types/sales-use/", file: "sales-use.html"}
+  - {url: "https://dor.mo.gov/taxation/individual/tax-types/income/year-changes/", file: "income-year-changes.html"}
+rates_entry:
+  name: Missouri
+  rates:
+    personal_income_tax:
+      value: null
+      label: estimated
+      why_estimated: The brackets and standard deductions are the Department of Revenue's published 2026 figures (one rate table for every filing status); Missouri has no personal exemption, so 0 is used. The household the rate is worked out for (the county median household income, married couples filing combined and other households singly, no dependents, standard deduction) is an assumption, applied to construction wages.
+      source: fiscal_mo_tax_rates (Missouri Department of Revenue, 2026 Individual Income Tax Year Changes page, rate table and standard deduction)
+      page: income-year-changes.html
+      must_contain:
+        - "2026 Individual Income Tax Year Changes The following changes are effective for the tax year beginning January 1, 2026"
+        - "$0 to $1,348 $0 Over $1,348 but not over $2,696 2.00% of excess over $1,348 Over $2,696 but not over $4,044 $27 plus 2.50% of excess over $2,696 Over $4,044 but not over $5,392 $61 plus 3.00% of excess over $4,044 Over $5,392 but not over $6,740 $101 plus 3.50% of excess over $5,392 Over $6,740 but not over $8,088 $148 plus 4.00% of excess over $6,740 Over $8,088 but not over $9,436 $202 plus 4.50% of excess over $8,088"
+        - "Over $9,436 $263 plus 4.70% of excess over $9,436"
+        - "Filing Status Deduction Amount Single $16,100 Married filing combined $32,200"
+      citation: RSMo 143.011 (rates, brackets indexed for inflation) and 143.131 (standard deduction), as published by the Department of Revenue for tax year 2026
+      brackets:
+        single: [[1348, 0.0], [2696, 0.02], [4044, 0.025], [5392, 0.03], [6740, 0.035], [8088, 0.04], [9436, 0.045], [null, 0.047]]
+        joint: [[1348, 0.0], [2696, 0.02], [4044, 0.025], [5392, 0.03], [6740, 0.035], [8088, 0.04], [9436, 0.045], [null, 0.047]]
+      standard_deduction: {single: 16100, joint: 32200}
+      exemption: {single: 0, joint: 0}
+      income_basis: ACS 2020-2024 5-year B19013 (median household income) and B11001 (married-couple share of households), county
+      screen_note: Uses the 2026 schedule the Department of Revenue publishes, which it says may change after a special session; any later change is not counted.
+    sales_use_tax_state:
+      value: 0.04225
+      label: measured
+      source: fiscal_mo_tax_rates (Missouri Department of Revenue, Sales/Use Tax page)
+      page: sales-use.html
+      must_contain: ["The state sales tax rate is 4.225%.", "The 4.225 percent state sales and use tax is distributed into four funds"]
+      citation: RSMo 144.020 and Missouri Constitution Article IV, sections 43(a) and 47(a), and Article X, section 18(a)
+      note: Applied to building materials as for the other states; Missouri guidance on how contractors are taxed on materials was not read; local sales taxes are not added.
+  levies_none: {}
+  not_read:
+    local_sales_tax: City, county and district sales tax rates are not read in this pass, so local sales tax on materials is not counted.
+    local_income_tax: The Kansas City and St. Louis earnings taxes are not read in this pass, so local tax on construction wages there is not counted.
+    realty_transfer_tax_state: Whether Missouri taxes real estate transfers is not read from a page that says so in this pass, so no transfer tax on resales is counted.

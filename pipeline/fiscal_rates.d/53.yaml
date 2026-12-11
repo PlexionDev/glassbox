@@ -1,0 +1,58 @@
+fips: "53"
+usps: wa
+status: partial
+status_reason: Sales tax and the absence of a wage income tax are read; the state real estate excise tax is graduated by price, so no single rate is recorded.
+evidence: validation/fiscal/wa_rates_terms_evidence.json
+source:
+  id: fiscal_wa_tax_rates
+  name: Washington Department of Revenue tax pages (retail sales tax, income tax, real estate excise tax) for the fiscal calculation
+  publisher: State of Washington, Department of Revenue
+  fiscal_only: true
+  url: https://dor.wa.gov/taxes-rates/retail-sales-tax
+  files: "Washington Department of Revenue pages, as listed in pipeline/fiscal_rates.d/53.yaml pages"
+  license: Public government record; statutory tax rates are facts of law (RCW 82.08.020, RCW 82.45.060), stated with citation
+  license_status: conditional-documented
+  conditions: >-
+    The Website terms and conditions (Website privacy notice page) set no restriction on reading or automated access;
+    its copyright clause says the site may hold content copyrighted by others and recommends asking the Webmaster
+    before using content, so only the published statutory rates (facts of law) are used, each cited to its page and
+    statute (validation/fiscal/wa_rates_terms_evidence.json).
+  terms_url: https://dor.wa.gov/contact/your-privacy/website-privacy-notice
+  version: "Pages as read 2026-12-10"
+  access_date: 2026-12-10
+  access_method: http_download
+  cleaning: >-
+    Rates read from the pages and checked in code against the stated text (pipeline/fiscal_rates.d/53.yaml).
+  limitations: >-
+    Local sales tax rates and local real estate excise tax rates are not read; the state real estate excise tax is
+    graduated by sale price, so no single rate is recorded; contractor treatment of materials is not read.
+access:
+  - host: dor.wa.gov
+    used_by: pipeline/fiscal_fetch.py (D-460 follow-up; Washington Department of Revenue tax rate pages for the fiscal calculation)
+    terms_basis: "Washington Department of Revenue Website terms and conditions (dor.wa.gov/contact/your-privacy/website-privacy-notice, read 2026-12-10 through the guard, validation/fiscal/wa_rates_terms_evidence.json): the site 'may contain text, artwork, photos, or other content that is copyrighted by others'; no clause restricts reading or automated access; only statutory tax rates (facts of law) are used, each cited to its page and statute; robots.txt checked by the guard"
+pages:
+  - {url: "https://dor.wa.gov/taxes-rates/retail-sales-tax", file: "retail-sales-tax.html"}
+  - {url: "https://dor.wa.gov/taxes-rates/income-tax", file: "income-tax.html"}
+  - {url: "https://dor.wa.gov/taxes-rates/other-taxes/real-estate-excise-tax", file: "real-estate-excise-tax.html"}
+rates_entry:
+  name: Washington
+  rates:
+    sales_use_tax_state:
+      value: 0.065
+      label: measured
+      source: fiscal_wa_tax_rates (Washington Department of Revenue, Retail sales tax page)
+      page: retail-sales-tax.html
+      must_contain: ["The sales tax is comprised of two parts: a state portion and a local portion. The state tax rate is 6.5%."]
+      citation: RCW 82.08.020
+      note: Applied to building materials as for the other states; Washington guidance on how contractors are taxed on materials (construction for consumers is a retail service) was not read. Local sales taxes are not added.
+  levies_none:
+    personal_income_tax:
+      why: Washington has no individual income tax on wages now. A 9.9 percent income tax starts January 1, 2028, but only on adjusted gross income over $1 million, which a household at the county median income does not reach, so no income tax on construction wages is counted.
+      source: fiscal_wa_tax_rates (Washington Department of Revenue, Income tax page)
+      page: income-tax.html
+      must_contain: ["Washington does not currently have an individual income tax.", "Beginning Jan. 1, 2028, a new 9.9% income tax will apply to individuals and married couples filing jointly with annual adjusted gross income exceeding $1 million."]
+      citation: Senate Bill 6346 (2026), as described by the Department of Revenue
+  not_read:
+    local_sales_tax: County and city sales tax rates are not read in this pass, so local sales tax on materials is not counted.
+    realty_transfer_tax_state: Washington's state real estate excise tax is graduated by sale price (1.1 percent on the part of the price up to $551,000 from 2027, more above that), so no single rate is recorded and transfer tax on resales is not counted.
+    realty_transfer_tax_local: Local real estate excise tax rates differ by city and county and are not read in this pass, so local transfer tax on resales is not counted.

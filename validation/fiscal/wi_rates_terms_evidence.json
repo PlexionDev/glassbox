@@ -1,0 +1,54 @@
+{
+ "what": "RATES_WI reads (pipeline/terms_hunt.py); bodies in outputs/fiscal_terms/raw/<sha256>.bin",
+ "reads": {
+  "fiscal_wi_tax_rates": [
+   {
+    "url": "https://www.revenue.wi.gov/individuals",
+    "accessed_utc": "2026-12-10T23:44:08Z",
+    "verdict": "refused by guard",
+    "reason": "http://www.revenue.wi.gov/Pages/Individuals/home.aspx: https only"
+   },
+   {
+    "url": "https://www.revenue.wi.gov/Pages/Individuals/home.aspx",
+    "accessed_utc": "2026-12-10T23:44:13Z",
+    "verdict": "read",
+    "bytes": 112205,
+    "sha256": "f04b0118933223f55987f325535daeef221cb22f4c478b95d91c2da37142796a"
+   },
+   {
+    "url": "https://www.revenue.wi.gov/Pages/HTML/disclaim.aspx",
+    "accessed_utc": "2026-12-10T23:44:23Z",
+    "verdict": "read",
+    "bytes": 68135,
+    "sha256": "282650f8023b1b52454d91cce53a84bffa10effcd28c02b4103f880710147100"
+   },
+   {
+    "url": "https://www.revenue.wi.gov/Pages/Privacy/Home.aspx",
+    "accessed_utc": "2026-12-10T23:44:27Z",
+    "verdict": "read",
+    "bytes": 48717,
+    "sha256": "321c0a12c19afb44852b138a7102106a4ab11aaf17f5188acb46f7332f105829"
+   },
+   {
+    "url": "https://docs.legis.wisconsin.gov/statutes/statutes/71/i/06",
+    "accessed_utc": "2026-12-10T23:44:45Z",
+    "guard_basis": "access_extra.yaml:bills/watch.py (D-442 bill watch: Wisconsin proposal lists and histories) (as reviewed for the law corpus (pipeline/law/sources.json wi_leg, 2026-10-18; re-checked 2026-11-27): no terms-of-use page; official legislative records; robots.txt read 2026-11-27: feeds and search disallow",
+    "verdict": "guard allows (check only; no data read)"
+   },
+   {
+    "url": "https://docs.legis.wisconsin.gov/robots.txt",
+    "accessed_utc": "2026-12-10T23:44:45Z",
+    "verdict": "read",
+    "bytes": 338,
+    "sha256": "4bace78f2c6a86665265015ac8d0bcdfde1620f2601401700e907b1286c80065"
+   },
+   {
+    "url": "https://docs.legis.wisconsin.gov/",
+    "accessed_utc": "2026-12-10T23:44:47Z",
+    "verdict": "read",
+    "bytes": 14545,
+    "sha256": "c3efc4f09b5fd38cce276479184d714c59c77de0c229c440aa681e834011a6e7"
+   }
+  ]
+ }
+}

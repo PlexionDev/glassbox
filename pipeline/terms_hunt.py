@@ -59,8 +59,24 @@ RUNS = {  # --run <name>: evidence file, raw folder, guard basis, release archiv
 }
 
 
+def state_rates_run(run: str) -> tuple:
+    """D-460 follow-up (fiscal states lane; coordinator 2026-12-10): rates_<usps> for any covered state reads that
+    state's revenue department terms, policy and robots pages, before any host is recorded, into
+    validation/fiscal/<usps>_rates_terms_evidence.json (one file per state, as Kansas and Oklahoma)."""
+    from pipeline.fiscal_states import USPS
+    usps = run.removeprefix("rates_")
+    if usps not in USPS.values():
+        raise SystemExit(f"unknown run {run}")
+    return (ROOT / f"validation/fiscal/{usps}_rates_terms_evidence.json", ROOT / "outputs/fiscal_terms/raw",
+            "D-460 follow-up (coordinator, 2026-12-10): state revenue department terms, policy and robots pages only", "terms_hunt")
+
+
+def _run(run: str) -> tuple:
+    return RUNS[run] if run in RUNS else state_rates_run(run)
+
+
 def read(url: str, run: str = "d340", check_only: bool = False) -> dict:
-    _, raw, basis, source = RUNS[run]
+    _, raw, basis, source = _run(run)
     host = urlparse(url).hostname or ""
     row = {"url": url, "accessed_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
     try:
@@ -97,7 +113,7 @@ def main(argv: list[str]) -> None:
             check_only = True
         else:
             raise SystemExit(f"unknown flag {flag}")
-    out, raw, _, _ = RUNS[run]
+    out, raw, _, _ = _run(run)
     sid, urls = argv[0], argv[1:]
     old = json.loads(out.read_text()) if out.exists() else {
         "what": f"{run.upper()} reads (pipeline/terms_hunt.py); bodies in {raw.relative_to(ROOT)}/<sha256>.bin",

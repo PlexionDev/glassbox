@@ -1,0 +1,79 @@
+{
+ "what": "RATES_SD reads (pipeline/terms_hunt.py); bodies in outputs/fiscal_terms/raw/<sha256>.bin",
+ "reads": {
+  "fiscal_sd_tax_rates": [
+   {
+    "url": "https://dor.sd.gov/",
+    "accessed_utc": "2026-12-10T23:30:57Z",
+    "verdict": "read",
+    "bytes": 136651,
+    "sha256": "b358952d402ccfd2c4fb5918b2dbf97ae1cfd818df45f924c1b75af8885d0ab2"
+   },
+   {
+    "url": "https://dor.sd.gov/businesses/taxes/sales-use-tax/",
+    "accessed_utc": "2026-12-10T23:31:03Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://sd.gov/privacy.aspx",
+    "accessed_utc": "2026-12-10T23:31:16Z",
+    "verdict": "refused by guard",
+    "reason": "https://www.sd.gov/privacy.aspx: host www.sd.gov has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)"
+   },
+   {
+    "url": "https://sd.gov/disclaim.aspx",
+    "accessed_utc": "2026-12-10T23:31:17Z",
+    "verdict": "refused by guard",
+    "reason": "https://www.sd.gov/disclaim.aspx: host www.sd.gov has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)"
+   },
+   {
+    "url": "https://dor.sd.gov/disclaimer/",
+    "accessed_utc": "2026-12-10T23:31:18Z",
+    "verdict": "error",
+    "reason": "HTTPError: HTTP Error 404: Not Found"
+   },
+   {
+    "url": "https://www.sd.gov/privacy.aspx",
+    "accessed_utc": "2026-12-10T23:31:22Z",
+    "verdict": "read",
+    "bytes": 23448,
+    "sha256": "228e1761c432a19fbca46c786e87cb6793f4e15655ed80f3918f4d25efdf1421"
+   },
+   {
+    "url": "https://www.sd.gov/disclaim.aspx",
+    "accessed_utc": "2026-12-10T23:31:26Z",
+    "verdict": "read",
+    "bytes": 23506,
+    "sha256": "548736bfbda33f8d517c5bc50449e5d895ec912076f87551494c66af1781371e"
+   },
+   {
+    "url": "https://public.sd.gov/privacy.aspx",
+    "accessed_utc": "2026-12-10T23:31:53Z",
+    "verdict": "read",
+    "bytes": 45437,
+    "sha256": "8032285c09254d438e4938a81b8ac20c8ec82daa8451396de704937e9dbb3de4"
+   },
+   {
+    "url": "https://sdlegislature.gov/Disclaimer",
+    "accessed_utc": "2026-12-10T23:31:58Z",
+    "verdict": "read",
+    "bytes": 5982,
+    "sha256": "8a6985828487e5a715ca4f82a560a5ed573653cd79874671584d148baf910b33"
+   },
+   {
+    "url": "https://sdlegislature.gov/robots.txt",
+    "accessed_utc": "2026-12-10T23:32:04Z",
+    "verdict": "read",
+    "bytes": 325,
+    "sha256": "3a694e62d7104765c277f4709b6aa29ce382112131c79efdf473b02c76ee1f66"
+   },
+   {
+    "url": "https://public.sd.gov/disclaim.aspx",
+    "accessed_utc": "2026-12-10T23:32:12Z",
+    "verdict": "read",
+    "bytes": 46879,
+    "sha256": "83181b08180a897544413525f4925e9e091d7f3220ef2e280b46a51724497358"
+   }
+  ]
+ }
+}

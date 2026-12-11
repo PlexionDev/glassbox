@@ -1,0 +1,81 @@
+fips: "35"
+usps: nm
+status: partial
+status_reason: The state gross receipts tax rate and the income tax brackets are read; whether New Mexico taxes real estate transfers is not read from any page.
+evidence: validation/fiscal/nm_rates_terms_evidence.json
+source:
+  id: fiscal_nm_tax_rates
+  name: New Mexico Taxation and Revenue Department tax pages and publications (gross receipts tax, personal income tax) for the fiscal calculation
+  publisher: State of New Mexico, Taxation and Revenue Department
+  fiscal_only: true
+  url: https://www.tax.newmexico.gov/
+  files: "New Mexico Taxation and Revenue Department pages and publications, as listed in pipeline/fiscal_rates.d/35.yaml pages"
+  license: Public government record; statutory tax rates are facts of law (NMSA 1978 chapter 7, article 9, gross receipts and compensating tax, and section 7-2-7), stated with citation
+  license_status: conditional-documented
+  conditions: >-
+    The Site Policies page sets limits only on linking (no framing, no presenting the content as one's own, no implied
+    endorsement) and the Privacy and Security page's disclaimer says the content is general information that statute
+    overrides; no clause restricts reading, quoting or automated access; only the published statutory rates are used,
+    each cited to its page and statute (validation/fiscal/nm_rates_terms_evidence.json).
+  terms_url: https://www.tax.newmexico.gov/site-policies/
+  version: "Pages as read 2026-12-10"
+  access_date: 2026-12-10
+  access_method: http_download
+  cleaning: >-
+    Rates read from the pages and checked in code against the stated text (pipeline/fiscal_rates.d/35.yaml).
+  limitations: >-
+    County and municipal gross receipts tax rates are not read; gross receipts tax is applied to building materials
+    only, though New Mexico taxes the contractor's whole receipts.
+access:
+  - host: www.tax.newmexico.gov
+    used_by: pipeline/fiscal_fetch.py (D-460 follow-up; New Mexico Taxation and Revenue Department tax rate pages for the fiscal calculation)
+    terms_basis: "New Mexico Taxation and Revenue Department Site Policies page (www.tax.newmexico.gov/site-policies/) and Privacy and Security page (www.tax.newmexico.gov/privacy-security/), read 2026-12-10 through the guard, validation/fiscal/nm_rates_terms_evidence.json: the site's purpose is 'a comprehensive information resource'; the only limits are on linking ('You may not capture our pages within frames or present our content as your own'); no clause restricts reading or automated access; only statutory tax rates (facts of law) are used, each cited to its page and statute; robots.txt checked by the guard"
+  - host: realfile.tax.newmexico.gov
+    used_by: pipeline/fiscal_fetch.py (D-460 follow-up; New Mexico Taxation and Revenue Department forms and instructions host, personal income tax instructions for the fiscal calculation)
+    terms_basis: "The Taxation and Revenue Department's forms host, under the same Site Policies and Privacy and Security pages (www.tax.newmexico.gov, read 2026-12-10 through the guard, validation/fiscal/nm_rates_terms_evidence.json): the only limits are on linking; no clause restricts reading or automated access; only statutory tax rates (facts of law) are used, each cited to its page and statute; robots.txt checked by the guard"
+  - host: www.nmlegis.gov
+    used_by: pipeline/fiscal_fetch.py (D-460 follow-up; New Mexico Legislature, enacted House Bill 252 of 2024, personal income tax rates for the fiscal calculation)
+    terms_basis: "New Mexico Legislature site (www.nmlegis.gov): no terms of use page found; its Privacy Policy page (www.nmlegis.gov/PrivacyPolicy, read 2026-12-10 through the guard, validation/fiscal/nm_rates_terms_evidence.json) covers the information collected from users only; no clause restricts reading or automated access; official bill text, a public record; only statutory tax rates (facts of law) are used, each cited to the enacted bill; robots.txt checked by the guard"
+pages:
+  - {url: "https://realfile.tax.newmexico.gov/2025pit-1-ins.pdf", file: "2025pit-1-ins.pdf"}
+  - {url: "https://www.nmlegis.gov/Sessions/24%20Regular/final/HB0252.pdf", file: "HB0252.pdf"}
+  - {url: "https://realfile.tax.newmexico.gov/FYI-105.pdf", file: "FYI-105.pdf"}
+rates_entry:
+  name: New Mexico
+  rates:
+    personal_income_tax:
+      value: null
+      label: estimated
+      why_estimated: The brackets are statutory (House Bill 252 of 2024, for taxable years from 2025 on); the household the rate is worked out for (the county median household income, married couples filing jointly and other households singly, no dependents) is an assumption, applied to construction wages. New Mexico starts from federal income and allows the federal standard deduction, whose amount no page read states, and a low and middle income exemption only below set income limits, so both are taken as 0 and the rate leans high. Any later change in law for the model's years is not read.
+      source: fiscal_nm_tax_rates (New Mexico Legislature, House Bill 252 of 2024 as enacted, Section 5, NMSA 1978 7-2-7; Taxation and Revenue Department, 2025 PIT-1 instructions)
+      page: HB0252.pdf
+      must_contain:
+        - "shall be at the following rates for any taxable year beginning on or after January 1, 2025: A. For married individuals filing joint returns, heads of household and surviving spouses: For taxable income: The tax shall be: Not over $8,000 1.5% of taxable income Over $8,000 but not over $25,000 $120 plus 3.2% of excess over $8,000 Over $25,000 but not over $50,000 $664 plus 4.3% of excess over $25,000 Over $50,000 but not over $100,000 $1,739 plus 4.7% of excess over $50,000 Over $100,000 but not over $315,000 $4,089 plus 4.9% of excess over $100,000"
+        - "Over $315,000 $14,624 plus 5.9% of excess over $315,000."
+        - "B. For single individuals and for estates and trusts: For taxable income: The tax shall be: Not over $5,500 1.5% of taxable income Over $5,500 but not over $16,500 $82.50 plus 3.2% of excess over $5,500 Over $16,500 but not over $33,500 $434.50 plus 4.3% of excess over $16,500 Over $33,500 but not over $66,500 $1,165.50 plus 4.7% of excess over $33,500 Over $66,500 but not over $210,000 $2,716.50 plus 4.9% of excess over $66,500 Over $210,000 $9,748 plus 5.9% of excess over $210,000."
+      also:
+        2025pit-1-ins.pdf:
+          - "enter the allowable federal standard deduction from federal Form 1040 or 1040SR, line 12."
+          - "The maximum is $2,500 for each qualified exemption for income tax purposes."
+      citation: NMSA 1978 7-2-7 as amended by Laws 2024, House Bill 252, Section 5 (rates and brackets for taxable years from January 1, 2025); federal standard deduction and the low and middle income exemption as stated in the 2025 PIT-1 instructions
+      brackets:
+        single: [[5500, 0.015], [16500, 0.032], [33500, 0.043], [66500, 0.047], [210000, 0.049], [null, 0.059]]
+        joint: [[8000, 0.015], [25000, 0.032], [50000, 0.043], [100000, 0.047], [315000, 0.049], [null, 0.059]]
+      standard_deduction: {single: 0, joint: 0}
+      exemption: {single: 0, joint: 0}
+      income_basis: ACS 2020-2024 5-year B19013 (median household income) and B11001 (married-couple share of households), county
+    sales_use_tax_state:
+      value: 0.04875
+      label: measured
+      source: fiscal_nm_tax_rates (New Mexico Taxation and Revenue Department, FYI-105 Gross Receipts and Compensating Taxes, An Overview, July 1, 2025 to June 30, 2026)
+      page: FYI-105.pdf
+      must_contain:
+        - "GROSS RECEIPTS & COMPENSATING TAXES: AN OVERVIEW JULY 1, 2025 - JUNE 30, 2026"
+        - "The state's portion of the gross receipts tax (4.875%), which is also the largest portion of the tax, is determined by state law."
+        - "Compensating tax at a state rate of 4.875% plus any local option imposed."
+      citation: Gross Receipts and Compensating Tax Act, NMSA 1978 chapter 7, article 9 (state rate 4.875 percent for gross receipts and compensating tax), as stated in FYI-105
+      note: New Mexico's gross receipts tax at the state rate, applied to building materials as for the other states; New Mexico taxes the receipts of the business doing the work, and its treatment of contractors (who may buy materials for resale on a certificate and pay tax on the whole job) was not read, so the amount here leans low. County and city gross receipts taxes are not added.
+  levies_none: {}
+  not_read:
+    local_sales_tax: County and municipal gross receipts tax rates are not read in this pass, so local gross receipts tax on materials is not counted.
+    realty_transfer_tax_state: Whether New Mexico taxes real estate transfers is not stated on any page read, so no transfer tax on resales is counted.

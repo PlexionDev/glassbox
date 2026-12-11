@@ -1,0 +1,88 @@
+fips: "55"
+usps: wi
+status: complete
+status_reason: Sales tax, income tax and the state share of the real estate transfer fee read from the Wisconsin Statutes; the Department of Revenue site limits its material to noncommercial use, so it is not read.
+evidence: validation/fiscal/wi_rates_terms_evidence.json
+source:
+  id: fiscal_wi_tax_rates
+  name: Wisconsin Statutes (docs.legis.wisconsin.gov), sections on the income tax, the sales and use tax and the real estate transfer fee, for the fiscal calculation
+  publisher: State of Wisconsin, Legislative Reference Bureau
+  fiscal_only: true
+  url: https://docs.legis.wisconsin.gov/statutes/statutes
+  files: "Wisconsin Statutes section pages, as listed in pipeline/fiscal_rates.d/55.yaml pages"
+  license: Public government record; statutory tax rates are facts of law (Wis. Stat. chapters 71 and 77), stated with citation
+  license_status: conditional-documented
+  conditions: >-
+    The Legislature's statute site posts no terms of use (its host is already recorded for the law corpus and the
+    bill watch) and its robots file allows the statute pages. The Department of Revenue site is not read: its Legal
+    Notices, Disclaimers and Terms of Use page limits its material to noncommercial use of the general public and asks
+    for permission for uses outside fair use. Only statutory rates are used, each cited
+    (validation/fiscal/wi_rates_terms_evidence.json).
+  terms_url: https://www.revenue.wi.gov/Pages/HTML/disclaim.aspx
+  version: "Pages as read 2026-12-10"
+  access_date: 2026-12-10
+  access_method: http_download
+  cleaning: >-
+    Rates read from the statute pages and checked in code against the stated text (pipeline/fiscal_rates.d/55.yaml).
+  limitations: >-
+    Only the rates in pipeline/fiscal_rates.d/55.yaml rates_entry are read; every other tax line is listed there under
+    not_read with its reason.
+access:
+  - host: docs.legis.wisconsin.gov
+    used_by: pipeline/fiscal_fetch.py (D-460 follow-up; Wisconsin Statutes sections on tax rates for the fiscal calculation)
+    terms_basis: "already recorded for the law corpus and bill watch: no terms-of-use page; official legislative records; robots.txt read again 2026-12-10 through the guard (validation/fiscal/wi_rates_terms_evidence.json): statute pages allowed"
+pages:
+  - {url: "https://docs.legis.wisconsin.gov/statutes/statutes/71/i/06", file: "wis-71-06.html"}
+  - {url: "https://docs.legis.wisconsin.gov/statutes/statutes/71/i/05/22", file: "wis-71-05-22.html"}
+  - {url: "https://docs.legis.wisconsin.gov/statutes/statutes/71/i/05/23", file: "wis-71-05-23.html"}
+  - {url: "https://docs.legis.wisconsin.gov/statutes/statutes/77/iii/52", file: "wis-77-52.html"}
+  - {url: "https://docs.legis.wisconsin.gov/statutes/statutes/77/ii/22", file: "wis-77-22.html"}
+  - {url: "https://docs.legis.wisconsin.gov/statutes/statutes/77/ii/24", file: "wis-77-24.html"}
+rates_entry:
+  name: Wisconsin
+  rates:
+    personal_income_tax:
+      value: null
+      label: estimated
+      why_estimated: The brackets and personal exemptions are statutory. Wisconsin's standard deduction shrinks as income rises and its amounts are raised each year for inflation in tables published by the Department of Revenue, whose site is not read, so no standard deduction is taken and the rate leans high. The household the rate is worked out for (the county median household income, married couples filing jointly and other households singly, no dependents) is an assumption, applied to construction wages.
+      source: fiscal_wi_tax_rates (Wisconsin Statutes 71.06(1r) and (2)(k), rates for taxable years after 2024; 71.05(23), personal exemptions; 71.05(22), standard deduction)
+      page: wis-71-06.html
+      must_contain:
+        - "shall be computed at the following rates for taxable years beginning after December 31, 2024: 71.06(1r)(a) (a) On all taxable income from $0 to $14,680, 3.50 percent. 71.06(1r)(b) (b) On all taxable income exceeding $14,680 but not exceeding $50,480, 4.40 percent. 71.06(1r)(c) (c) On all taxable income exceeding $50,480 but not exceeding $323,290, 5.30 percent. 71.06(1r)(d) (d) On all taxable income exceeding $323,290, 7.65 percent."
+        - "(k) For joint returns, for taxable years beginning after December 31, 2024: 71.06(2)(k)1. 1. On all taxable income from $0 to $19,580, 3.50 percent. 71.06(2)(k)2. 2. On all taxable income exceeding $19,580 but not exceeding $67,300, 4.40 percent. 71.06(2)(k)3. 3. On all taxable income exceeding $67,300 but not exceeding $431,060, 5.30 percent. 71.06(2)(k)4. 4. On all taxable income exceeding $431,060, 7.65 percent."
+      also:
+        wis-71-05-23.html:
+          - "A personal exemption of $700 if the taxpayer is required to file a return under s. 71.03 (2) (a) 1. or 2. and $700 for the taxpayer’s spouse"
+        wis-71-05-22.html:
+          - "the standard deduction is the amount obtained by subtracting from $19,010 19.778 percent of aggregate Wisconsin adjusted gross income in excess of $21,360 but not less than $0."
+      citation: Wis. Stat. 71.06(1r) and (2)(k) (rates and brackets for taxable years after 2024); 71.05(23)(b) (personal exemption of $700 each); 71.05(22)(dp) and (dt) (standard deduction, shrinking with income and indexed)
+      brackets:
+        single: [[14680, 0.035], [50480, 0.044], [323290, 0.053], [null, 0.0765]]
+        joint: [[19580, 0.035], [67300, 0.044], [431060, 0.053], [null, 0.0765]]
+      standard_deduction: {single: 0, joint: 0}
+      exemption: {single: 700, joint: 1400}
+      income_basis: ACS 2020-2024 5-year B19013 (median household income) and B11001 (married-couple share of households), county
+      screen_note: No standard deduction is taken, because Wisconsin's shrinking standard deduction tables were not read, so the income tax on wages leans high.
+    sales_use_tax_state:
+      value: 0.05
+      label: measured
+      source: fiscal_wi_tax_rates (Wisconsin Statutes 77.52, imposition of retail sales tax)
+      page: wis-77-52.html
+      must_contain: "For the privilege of selling, licensing, leasing or renting tangible personal property at retail a tax is imposed upon all retailers at the rate of 5 percent of the sales price"
+      citation: Wis. Stat. 77.52(1)(a)
+      note: Applied to building materials as for the other states; Wisconsin guidance on how contractors are taxed on materials was not read. County and city sales taxes are not added.
+    realty_transfer_tax_state:
+      value: 0.0024
+      label: estimated
+      why_estimated: The fee is 30 cents for each $100 of value (0.3 percent of the price), and the county keeps 20 percent of it, so the state's share is 0.24 percent of the price; both figures are statutory.
+      source: fiscal_wi_tax_rates (Wisconsin Statutes 77.22, real estate transfer fee; 77.24, division of fee)
+      page: wis-77-22.html
+      must_contain: "There is imposed on the grantor of real estate a real estate transfer fee at the rate of 30 cents for each $100 of value or fraction thereof"
+      also:
+        wis-77-24.html: "Twenty percent of all fees collected under this subchapter shall be retained by the county and the balance shall be transmitted to the state."
+      citation: Wis. Stat. 77.22(1) (rate) and 77.24 (20 percent kept by the county)
+      note: The state's 80 percent share of the fee; the county's 20 percent share is not counted.
+  levies_none: {}
+  not_read:
+    local_sales_tax: County and city sales tax rates are not read in this pass, so local sales tax on materials is not counted.
+    realty_transfer_tax_local: The county keeps 20 percent of Wisconsin's real estate transfer fee (0.06 percent of the price), and the calculation counts local transfer tax only for municipalities and school districts, so the county share is not counted.

@@ -17,12 +17,20 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
+/** D-460: the 44 states and DC (45) added to the fiscal calculation (pipeline/fiscal_states.py NEW, same order). */
+export const NEW_STATES: { fips: string; abbr: string }[] = (
+  "01al 02ak 04az 05ar 06ca 08co 09ct 10de 11dc 12fl 13ga 15hi 16id 17il 19ia 21ky 22la 23me 24md 25ma 26mi 27mn 28ms 29mo " +
+  "31ne 32nv 34nj 35nm 36ny 37nc 38nd 39oh 41or 44ri 45sc 46sd 47tn 48tx 49ut 50vt 51va 53wa 54wv 55wi 56wy"
+).split(" ").map((x) => ({ fips: x.slice(0, 2), abbr: x.slice(2) }));
 export const FISCAL_BUNDLES: { fips: string; abbr: string }[] = [
   { fips: "42", abbr: "pa" },
   { fips: "33", abbr: "nh" }, // freeze-5 (D-404): New Hampshire from Census and ACS inputs
   { fips: "18", abbr: "in" },
   { fips: "20", abbr: "ks" },
   { fips: "40", abbr: "ok" }, // D-416: Oklahoma from Census and ACS inputs and its published run
+  // D-460 (fiscal states lane): every other covered state, once pipeline/fiscal.py has written its output from the
+  // version 6 run (Montana, 30, is sealed and never listed)
+  ...NEW_STATES.filter((s) => existsSync(join(ROOT, `validation/fiscal/fiscal_${s.fips}.json`))),
 ];
 export const DROPPED = ["/crosscheck_school_millage", "/closure/levels/<level>/by_county"];
 type Json = Record<string, unknown>;
