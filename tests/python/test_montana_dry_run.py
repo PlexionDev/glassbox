@@ -82,3 +82,10 @@ def test_the_dry_run_record_matches_the_registration():
         assert (v["got"]["result"], v["got"]["M2"]) == (v["expected"]["M1"], v["expected"]["M2"]), k
     syn = (ROOT / D.SYNTHETIC).read_bytes()
     assert D.sha_bytes(syn) == rec["synthetic_sha256"] and json.loads(syn) == D.synthetic()
+
+
+def test_the_pinned_scoring_code_is_still_the_code_the_dry_run_ran():
+    """Early warning for the lock's own check (D-497): if any of the pinned scoring files changes (a shared module merged
+    from another lane included), G-F must be rerun and the registration amended before the freeze tag, or the lock refuses."""
+    reg = json.loads((ROOT / M.REGISTRATION).read_text())
+    assert M.dry_run_code_problems(ROOT, reg) == []

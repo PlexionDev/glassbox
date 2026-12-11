@@ -2,6 +2,7 @@
 
 import importlib.util
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -257,3 +258,50 @@ def test_the_sealed_list_fails_closed_when_it_lacks_the_guard_file(tmp_path):
     (tmp_path / "pipeline/spokane_score.py").write_text(src.replace(f'"{gone}",', ""))
     with pytest.raises(lint.SealedListMissing, match="SEALED_FILE"):
         lint.sealed_paths(tmp_path)
+
+
+_FAKE = ("fake/sealed_dir", "fake/sealed_file.json")  # synthetic sealed list: no real sealed path is named here
+
+
+@pytest.mark.parametrize("path", ["fake/sealed_dir/r.json", "./fake/sealed_dir/r.json", "fake/other/../sealed_dir/r.json",
+                                  "FAKE/Sealed_Dir/r.json", "fake/sealed_file.json", "fake/sealed_dir"])
+def test_an_explicit_path_under_a_sealed_folder_is_refused_from_its_text(tmp_path, path):
+    """Refused from the path text alone; the file does not even exist, so nothing could have been read (D-496)."""
+    assert "sealed folder" in lint.refusal(path, _FAKE, tmp_path)
+
+
+@pytest.mark.parametrize("path", ["../outside.json", "/etc/hosts", "fake/../../outside.json"])
+def test_an_explicit_path_outside_the_repository_is_refused(tmp_path, path):
+    assert "outside the repository" in lint.refusal(path, _FAKE, tmp_path)
+
+
+def test_a_symlink_into_a_sealed_folder_is_refused(tmp_path):
+    (tmp_path / "fake/sealed_dir").mkdir(parents=True)
+    (tmp_path / "reg").mkdir()
+    os.symlink(tmp_path / "fake/sealed_dir", tmp_path / "reg/link")
+    assert "sealed folder" in lint.refusal("reg/link/r.json", _FAKE, tmp_path)
+
+
+@pytest.mark.parametrize("path", ["fake/sealed_dirx/r.json", "validation/registrations/r.json", "fake/sealed_file.json.bak"])
+def test_an_ordinary_path_is_not_refused(tmp_path, path):
+    assert lint.refusal(path, _FAKE, tmp_path) is None
+
+
+def test_main_refuses_a_sealed_explicit_path_before_opening_it(monkeypatch, capsys):
+    """main() decides from the path and never opens the file: any read would raise here."""
+    monkeypatch.setattr(lint, "sealed_paths", lambda root=lint.ROOT: _FAKE)
+    def no_read(*a, **k):
+        raise AssertionError("a refused path was opened")
+    monkeypatch.setattr(lint.Path, "read_text", no_read)
+    assert lint.main(["prereg_lint.py", "fake/sealed_dir/r.json", "fake/sealed_file.json"]) == 1
+    out = capsys.readouterr().out
+    assert out.count("REFUSED") == 2
+
+
+def test_an_ignore_line_joins_the_sealed_list(tmp_path):
+    """A folder added to .ignore (as the raw as-of folder is, D-496) is on the lint's list; synthetic folder here."""
+    _copy_sources(tmp_path)
+    with open(tmp_path / ".ignore", "a") as f:
+        f.write("/fake/sealed_dir/\n")
+    assert "fake/sealed_dir" in lint.sealed_paths(tmp_path)
+    assert set(lint.sealed_paths()) <= set(lint.sealed_paths(tmp_path))

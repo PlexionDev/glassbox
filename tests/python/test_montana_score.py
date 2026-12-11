@@ -306,6 +306,7 @@ def frozen(tmp_path, monkeypatch):
     (root / M.REGISTRATION).parent.mkdir(parents=True)
     (root / M.REGISTRATION).write_text(json.dumps(reg, indent=1) + "\n")
     (root / M.REGISTRATION_SHA).write_text(f"{hashlib.sha256((root / M.REGISTRATION).read_bytes()).hexdigest()}  {M.REGISTRATION}\n")
+    _dry_record(root, reg["guards"]["G-F"]["dry_run_commit"])
     (root / "model/src").mkdir(parents=True)
     (root / "model/src/a.ts").write_text("export const a = 1;\n")
     (root / "data/processed").mkdir(parents=True)
@@ -320,6 +321,13 @@ def frozen(tmp_path, monkeypatch):
     (root / "outputs/d.json").write_text(json.dumps(_run(sets=("middle_max_units=2",), code=code)))
     monkeypatch.setenv("GLASSBOX_ARCHIVE", "1")  # score() turns it off; monkeypatch restores it after each test
     return root
+
+
+def _dry_record(root, commit, **over):
+    """A synthetic G-F record for the fixture: the given commit, a pass, and the pinned files' SHA-256 as copied here."""
+    rec = {"result": "pass", "commit": commit, "code_sha256": M.code_hashes(root), **over}
+    (root / M.DRY_RUN_RECORD).parent.mkdir(parents=True, exist_ok=True)
+    (root / M.DRY_RUN_RECORD).write_text(json.dumps(rec, indent=1) + "\n")
 
 
 def _lock(root, today=dt.date(2026, 12, 14)):
@@ -340,6 +348,7 @@ def test_the_lock_binds_the_tag_model_code_runs_data_and_code(locked):
     assert lock["model_code_sha256"] == M.model_code_hash(locked) and {d["path"] for d in lock["code_sha256"]} == set(M.PINNED_CODE)
     assert lock["run_files"]["duplex"]["sha256"] == hashlib.sha256((locked / "outputs/d.json").read_bytes()).hexdigest()
     assert lock["data_processed"]["files"] == 1 and lock["latest_lock_date"] == "2026-12-31"
+    assert lock["dry_run"] == {"record": M.DRY_RUN_RECORD, "commit": json.loads((locked / M.DRY_RUN_RECORD).read_text())["commit"], "code_matches_record": True}
     assert M.binding_problems(locked) == []
 
 
@@ -349,6 +358,10 @@ def test_the_lock_binds_the_tag_model_code_runs_data_and_code(locked):
     ("moved_head", "not the freeze tag's commit"),
     ("late", "past the latest lock date"),
     ("code", "computed at the freeze tag"),
+    ("pinned_code_changed", "differs from the code the G-F dry run ran"),
+    ("record_other_commit", "is not the registration's G-F dry_run_commit"),
+    ("record_failed", "does not record a passing dry run"),
+    ("record_missing", "is missing"),
 ])
 def test_the_lock_refuses_and_writes_nothing(frozen, change, why):
     today = dt.date(2026, 12, 14)
@@ -366,6 +379,19 @@ def test_the_lock_refuses_and_writes_nothing(frozen, change, why):
         _commit_all(frozen, "after the tag")
     elif change == "late":
         today = dt.date(2027, 1, 1)
+    elif change in ("pinned_code_changed", "record_other_commit", "record_failed", "record_missing"):
+        if change == "pinned_code_changed":
+            with open(frozen / "pipeline/bandwidth.py", "a") as f:
+                f.write("# changed after the dry run\n")
+        elif change == "record_other_commit":
+            _dry_record(frozen, "0" * 40)
+        elif change == "record_failed":
+            rec = json.loads((frozen / M.DRY_RUN_RECORD).read_text())
+            _dry_record(frozen, rec["commit"], result="fail")
+        else:
+            (frozen / M.DRY_RUN_RECORD).unlink()
+        _commit_all(frozen, "after the dry run")
+        _git(frozen, "tag", "-f", "freeze-t")
     elif change == "code":
         (frozen / "outputs/d.json").write_text(json.dumps(_run(sets=("middle_max_units=2",), code="other")))
         (frozen / "outputs/p.json").write_text(json.dumps(_run(code="other")))

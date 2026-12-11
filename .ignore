@@ -6,3 +6,6 @@
 /validation/sealed_county_years.json
 #   pipeline/crossval.py LOCK_FILE: the locked test set.
 /validation/locked_test_set.json
+#   The raw as-of downloads: sealed by the seal rules but named by no pipeline constant, so listed here; the
+#   registration lint (tools/prereg_lint.py) reads this file as part of its sealed list (D-496).
+/data/raw_asof/

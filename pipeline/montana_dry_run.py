@@ -257,9 +257,17 @@ def _one(root: Path, head: str, tmp: Path, case: str, reg_text: str) -> list[dic
     reg["guards"]["G-F"]["dry_run_commit"] = head
     (clone / M.REGISTRATION).write_text(json.dumps(reg, indent=1, ensure_ascii=False) + "\n")
     (clone / M.REGISTRATION_SHA).write_text(f"{sha_bytes((clone / M.REGISTRATION).read_bytes())}  {M.REGISTRATION}\n")
+    # the clone's G-F record names this commit, as the real record will; one pinned file's SHA-256 is first set wrong,
+    # so the lock's dry-run code check (D-497) is seen to refuse before the matching record is committed
+    hashes = M.code_hashes(clone)
+    wrong = [{**d, "sha256": "0" * 64} if d["path"] == "pipeline/bandwidth.py" else d for d in hashes]
+    gf_record = {"experiment": M.EXPERIMENT, "result": "pass", "commit": head,
+                 "what": "dry-run clone only: the G-F record as the lock reads it"}
+    (clone / M.DRY_RUN_RECORD).write_text(json.dumps({**gf_record, "code_sha256": wrong}, indent=1) + "\n")
     b = subprocess.run(["node", M.SCORECARD_BUILD], cwd=clone, capture_output=True, text=True, env=env)
     log_row("registration copy (not a draft)")
-    c = commit([M.REGISTRATION, M.REGISTRATION_SHA, M.SCORECARD, "docs/AI-USE-LOG.md"], "E-201 dry run: registration copy, not a draft")
+    c = commit([M.REGISTRATION, M.REGISTRATION_SHA, M.DRY_RUN_RECORD, M.SCORECARD, "docs/AI-USE-LOG.md"],
+               "E-201 dry run: registration copy, not a draft")
     p = push()
     freeze = _git(clone, "rev-parse", "HEAD").stdout.strip()
     step("registration copy (not a draft) and the rebuilt bundle commit through the hooks (R20 on the copy, R14) and push",
@@ -273,6 +281,19 @@ def _one(root: Path, head: str, tmp: Path, case: str, reg_text: str) -> list[dic
     (clone / RUN_DIR / "duplex_run_30.json").write_text(json.dumps(synthetic_run(True, lever=want.get("lever", LEVER), code=code), indent=1) + "\n")
     lock_args = ("lock", "--production", f"{RUN_DIR}/production_run_30.json", "--duplex", f"{RUN_DIR}/duplex_run_30.json",
                  "--freeze-tag", FREEZE_TAG)
+    f = run("pipeline.montana_score", *lock_args)
+    step("the lock refuses when a pinned scoring file differs from the G-F record's SHA-256; nothing written",
+         f.returncode == 1 and "differs from the code the G-F dry run ran" in f.stdout and "pipeline/bandwidth.py" in f.stdout
+         and not (clone / M.FORECAST).exists() and clean(), f.stdout + f.stderr)
+    (clone / M.DRY_RUN_RECORD).write_text(json.dumps({**gf_record, "code_sha256": hashes}, indent=1) + "\n")
+    log_row("G-F record matching the pinned code")
+    c = commit([M.DRY_RUN_RECORD, "docs/AI-USE-LOG.md"], "E-201 dry run: G-F record matches the pinned code")
+    p = push()
+    freeze = _git(clone, "rev-parse", "HEAD").stdout.strip()
+    _git(clone, "tag", "-f", FREEZE_TAG, freeze)  # local tag in the throwaway clone; tags never reach any remote here
+    step("the matching G-F record commits through the hooks and pushes; the freeze tag moves to it (clone only)",
+         c.returncode == 0 and p.returncode == 0 and clean() and _git(clone, "rev-list", "-n", "1", FREEZE_TAG).stdout.strip() == freeze,
+         c.stdout + c.stderr + p.stderr)
     (clone / "e201_dry_run_fault.txt").write_text("fault\n")
     f = run("pipeline.montana_score", *lock_args)
     (clone / "e201_dry_run_fault.txt").unlink()
@@ -288,6 +309,7 @@ def _one(root: Path, head: str, tmp: Path, case: str, reg_text: str) -> list[dic
          f.returncode == 0 and fsha and f.stdout.startswith(fsha) and lock.get("forecast_sha256") == fsha
          and lock.get("freeze", {}).get("commit") == freeze and lock.get("model_code_sha256") == code
          and lock.get("data_processed", {}).get("files", 0) > 0 and {d["path"] for d in lock.get("code_sha256", [])} == set(M.PINNED_CODE)
+         and lock.get("dry_run", {}).get("commit") == head and lock.get("dry_run", {}).get("code_matches_record") is True
          and staged == sorted([*M.LOCKED_FILES, M.SCORECARD]), f.stdout + f.stderr + " staged=" + ",".join(staged))
 
     log_row("synthetic lock")
@@ -390,7 +412,7 @@ def dry_run(root: Path, keep: bool = False) -> dict:
             shutil.rmtree(tmp, ignore_errors=True)
     syn = (json.dumps(synthetic(), indent=1) + "\n").encode()
     return {
-        "experiment": M.EXPERIMENT, "decision": "D-494", "result": "pass", "commit": head,
+        "experiment": M.EXPERIMENT, "decision": "D-497", "result": "pass", "commit": head,
         "ran_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "what": "pipeline/montana_dry_run.py dry-run (guard G-F): the E-201 lock and scoring path end to end in seven sparse "
                 "throwaway clones of this commit, each with its own bare remote and montana-score tracking "

@@ -68,6 +68,9 @@ SCORECARD, SCORECARD_BUILD = "app/public/bundles/scorecard.json", "app/scripts/b
 # the scoring path, pinned by the lock: score refuses unless every file at HEAD has the SHA-256 the lock recorded
 PINNED_CODE = ("pipeline/montana_score.py", "pipeline/montana_dry_run.py", "pipeline/scoring_unlock.py", "tools/prereg_lint.py",
                "pipeline/http.py", "pipeline/source_access.py", "pipeline/release_archive.py", "pipeline/bandwidth.py")
+# the G-F dry-run record: the lock refuses unless its commit is the registration's G-F dry_run_commit and every pinned
+# file at the freeze tag has the SHA-256 that record holds, so the lock pins only code the dry run ran (D-497)
+DRY_RUN_RECORD = "validation/accuracy/e201/dry_run.json"
 STATE = "30"
 STATE_NAME = "Montana"
 YEARS = (2027, 2028, 2029, 2030, 2031)
@@ -286,6 +289,30 @@ def _lock_filled(root: Path) -> bool:
         return True  # unreadable: treat as present, never overwrite
 
 
+def dry_run_code_problems(root: Path, reg: dict) -> list[str]:
+    """Why the pinned code here is not the code the G-F dry run ran (empty: it is). Compares the files on disk with the
+    dry-run record's code_sha256, and the record's commit with the registration's G-F dry_run_commit (D-497)."""
+    gf = (reg.get("guards", {}).get("G-F", {}) or {}).get("dry_run_commit")
+    p = root / DRY_RUN_RECORD
+    if not p.is_file():
+        return [f"{DRY_RUN_RECORD} is missing: the lock pins only code a G-F dry run ran"]
+    rec = json.loads(p.read_text())
+    out = []
+    if rec.get("result") != "pass":
+        out.append(f"{DRY_RUN_RECORD} does not record a passing dry run")
+    if not gf or rec.get("commit") != gf:
+        out.append(f"{DRY_RUN_RECORD} commit {str(rec.get('commit'))[:12]} is not the registration's G-F dry_run_commit "
+                   f"{str(gf)[:12]}")
+    want = {d.get("path"): d.get("sha256") for d in rec.get("code_sha256", []) if isinstance(d, dict)}
+    if set(want) != set(PINNED_CODE):
+        out.append(f"{DRY_RUN_RECORD} does not list exactly the {len(PINNED_CODE)} pinned scoring files")
+    differ = [d["path"] for d in code_hashes(root) if d["path"] in want and want[d["path"]] != d["sha256"]]
+    if differ:
+        out.append("pinned scoring code differs from the code the G-F dry run ran (rerun G-F and amend the registration "
+                   "before the freeze tag): " + ", ".join(differ))
+    return out
+
+
 def lock_preconditions(root: Path, freeze_tag: str, today: dt.date) -> tuple[list[str], str]:
     """Every reason the lock may not be written now (empty: it may), and the freeze tag's commit."""
     out = []
@@ -309,6 +336,7 @@ def lock_preconditions(root: Path, freeze_tag: str, today: dt.date) -> tuple[lis
         out.append("the tree is not clean at the freeze tag")
     if today > LATEST_LOCK:
         out.append(f"past the latest lock date {LATEST_LOCK.isoformat()}: the forecast can no longer be locked")
+    out += dry_run_code_problems(root, reg)
     return out, commit
 
 
@@ -334,6 +362,8 @@ def make_lock(root: Path, production: Path, duplex: Path, freeze_tag: str, *, to
                       freeze_commit=commit, locked_utc=utc or dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                       run_sha256={"production": sha_bytes(pb), "duplex": sha_bytes(db)}, manifest_sha256=sha_bytes(mbody),
                       manifest_files=len(man["files"]), code_sha256=code_hashes(root))
+    rec["dry_run"] = {"record": DRY_RUN_RECORD, "commit": json.loads((root / DRY_RUN_RECORD).read_text())["commit"],
+                      "code_matches_record": True}
     (root / FORECAST).parent.mkdir(parents=True, exist_ok=True)
     (root / RUN_COPIES["production"]).parent.mkdir(parents=True, exist_ok=True)
     (root / FORECAST).write_bytes(body)

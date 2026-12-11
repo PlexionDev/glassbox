@@ -37,6 +37,7 @@ from __future__ import annotations
 
 import ast
 import json
+import os
 import re
 import subprocess
 import sys
@@ -354,10 +355,34 @@ def repo_registrations(root: Path = ROOT) -> list[str]:
     return sorted(f for f in out if f and not is_sealed_path(f, sealed) and is_registration(f) and (root / f).is_file())
 
 
+def refusal(path: str, sealed: tuple[str, ...], root: Path = ROOT) -> str | None:
+    """Why an explicitly named file may not be linted, or None. Decided before the file is opened (D-496): a path under
+    a sealed folder (also after '..' and './' are normalised and a symlink is resolved, and ignoring letter case, as the
+    macOS file system does) or outside the repository is refused. Resolving a symlink reads only the link, never a file."""
+    root_abs = os.path.abspath(root)
+    named = os.path.normpath(os.path.join(root_abs, path))
+    real, real_root = os.path.realpath(named), os.path.realpath(root_abs)
+    low = tuple(s.lower() for s in sealed)
+    for c, base in ((named, root_abs), (real, real_root)):
+        rel = os.path.relpath(c, base)
+        if rel == ".." or rel.startswith(".." + os.sep):
+            return "outside the repository: refused, not opened"
+        if is_sealed_path(Path(rel).as_posix().lower(), low):
+            return "under a sealed folder: refused, not opened"
+    return None
+
+
 def main(argv: list[str]) -> int:
-    paths = argv[1:] or repo_registrations()
+    explicit = argv[1:]
+    paths = explicit or repo_registrations()
+    sealed = sealed_paths() if explicit else ()
     failed = 0
     for p in paths:
+        why = refusal(p, sealed) if explicit else None
+        if why:
+            print(f"{'REFUSED':<13} {p}\n              {why}")
+            failed += 1
+            continue
         sc, probs = lint_text(p, (ROOT / p).read_text(encoding="utf-8"))
         print(f"{'FAIL' if probs else sc.upper() if sc != 'lint' else 'PASS':<13} {p}")
         for x in probs:
