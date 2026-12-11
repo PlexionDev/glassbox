@@ -30,8 +30,7 @@ export const SOURCES = {
   // D-480 (coordinator): the fee benchmark's implied construction response per 1% cost cut, as the published run states it
   run: "docs/generated/runs/pa.json",
   e189: "validation/accuracy/e189_result.json",
-  // E-200 (D-441): the same back-test rows after the widening (in-sample)
-  e200: "validation/e200/calibration.json",
+  // D-458: no figure from validation/e200/ (the bust-year widening is left out of model version 6)
 } as const;
 type Src = keyof typeof SOURCES;
 const SPEC: Record<string, { src: Src; ptr: string; rule: DisplayFigure["rule"]; dp?: number }> = {
@@ -60,15 +59,6 @@ const SPEC: Record<string, { src: Src; ptr: string; rule: DisplayFigure["rule"];
   fee_response_p10: { src: "run", ptr: "/scenarios/4/implied_output_response_per_1pct_cost_cut/p10", rule: "dp2", dp: 2 },
   fee_response_p50: { src: "run", ptr: "/scenarios/4/implied_output_response_per_1pct_cost_cut/p50", rule: "dp2", dp: 2 },
   fee_response_p90: { src: "run", ptr: "/scenarios/4/implied_output_response_per_1pct_cost_cut/p90", rule: "dp2", dp: 2 },
-  widened_state_y1_5: { src: "e200", ptr: "/windows/h1_5/state/in_sample_production/coverage_80_after", rule: "pct", dp: 1 },
-  widened_state_y2_6: { src: "e200", ptr: "/windows/h2_6/state/in_sample_production/coverage_80_after", rule: "pct", dp: 1 },
-  widened_county_y1_5: { src: "e200", ptr: "/windows/h1_5/county/in_sample_production/coverage_80_after", rule: "pct", dp: 1 },
-  widened_county_y2_6: { src: "e200", ptr: "/windows/h2_6/county/in_sample_production/coverage_80_after", rule: "pct", dp: 1 },
-  // D-441 (coordinator ruling 1): the state ranges' measured back-test coverage by window and the state's pace at the start
-  state_fast_y1_5: { src: "e200", ptr: "/windows/h1_5/state/by_cell/above/coverage_80_before", rule: "pct", dp: 1 },
-  state_fast_y2_6: { src: "e200", ptr: "/windows/h2_6/state/by_cell/above/coverage_80_before", rule: "pct", dp: 1 },
-  state_other_y1_5: { src: "e200", ptr: "/windows/h1_5/state/by_cell/all/coverage_80_before", rule: "pct", dp: 1 },
-  state_other_y2_6: { src: "e200", ptr: "/windows/h2_6/state/by_cell/all/coverage_80_before", rule: "pct", dp: 1 },
 };
 
 export function at(doc: unknown, ptr: string): unknown {

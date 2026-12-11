@@ -1,0 +1,235 @@
+{
+ "schema_version": 1,
+ "decision": "D-439",
+ "experiment": "E-198",
+ "state": "NH",
+ "state_fips": "33",
+ "runs": {
+  "current": {
+   "path": "outputs/app-runs/nh-current/run_33.json",
+   "run_id": "5d0a18c3a191",
+   "run_json_sha256": "a0f0f93454d5beed5fc76c4b7ca4ec9d89c16898a695e70d48b28d285b30d754"
+  }
+ },
+ "ledger": {
+  "path": "bills/ledger/nh.json",
+  "sha256": "cab00b58287ed7888b13abb5ae67b619a72389a049452aebee06179c9dabd254",
+  "as_of": "2026-11-26",
+  "screen": "RSA chapter 674 (local land use powers), every section's source note with a session law from 2015 on, and RSA 155-A:2 (state building code); the 2026 chaptered laws list (gc.nh.gov shows the current year only)"
+ },
+ "rule": "The current-law path carries forward the average of the last three permit years, 2023 to 2025, so a law already in force then is partly in it. For each law on a lever the model runs, the path adds only the part of the law's own yearly path, counted from its effective date, that those three years do not already show. A law in force since 2019 or earlier is fully in them and adds nothing. A law that took effect later adds what remains of its ramp-up. Only a statewide mandate with a stated reach, effective date and official source goes inside; any other law is shown as its own line. The path is always shown as the trend plus each law's part, so each law can be seen and removed. The law parts have not been checked against observed permits. Pending bills are never in the ledger.",
+ "not_validated": "The law parts have not been checked against observed permits: no held-out reform episodes are yet available to test them.",
+ "path": {
+  "label": "Current-law path, five years",
+  "five_year": {
+   "run": "current",
+   "ptr": "/baseline/five_year_total",
+   "q": [
+    22543,
+    28052,
+    38574
+   ]
+  }
+ },
+ "trend": {
+  "label": "Trend part (the permit history carried forward)",
+  "five_year": {
+   "run": "current",
+   "ptr": "/baseline_laws/trend/five_year_total",
+   "q": [
+    21278,
+    26678,
+    37232
+   ]
+  }
+ },
+ "laws": [
+  {
+   "id": "NH-SB282-2025",
+   "law": "Single-stair residential buildings up to 4 floors (2025 N.H. Laws ch. 257; SB 282 in the statute register)",
+   "citation": "RSA 155-A:2, XII",
+   "effective": "2025-07-15",
+   "effective_basis": "RSA 155-A:2 source note: 2025, 257:1, eff. July 15, 2025",
+   "reach": "every residential building of up to 4 floors in New Hampshire (the state building code, statewide), under conditions the review board sets",
+   "mandate": "mandate",
+   "placement": "Already state law: inside the current-law path (only the part of its ramp-up the 2023 to 2025 permits do not already show), never added again as a scenario",
+   "treatment": "applied",
+   "reading": "Residential buildings up to 4 floors above grade may have one stairway, under conditions the building code review board sets.",
+   "reason": null,
+   "source_url": "https://gc.nh.gov/rsa/html/XII/155-A/155-A-2.htm",
+   "part": {
+    "run": "current",
+    "ptr": "/baseline_laws/laws/0/five_year_total",
+    "q": [
+     8,
+     19,
+     46
+    ]
+   }
+  },
+  {
+   "id": "NH-RSA674-80-2025",
+   "law": "Multi-family homes on commercially zoned land (2025 N.H. Laws ch. 201, as amended 2026 chs. 319 and 329)",
+   "citation": "RSA 674:79 to 674:80",
+   "effective": "2026-07-01",
+   "effective_basis": "RSA 674:80 source note: 2025, 201:1, eff. July 1, 2026 (as a matter of right from Sept. 13, 2026, 329:6). The statute register's secondary source placed it at RSA 674:77 to 78, which the official text shows is the floor-area act (2025, ch. 301)",
+   "reach": "every municipality with commercially zoned land in New Hampshire (statewide)",
+   "mandate": "mandate",
+   "placement": "Already state law: inside the current-law path (only the part of its ramp-up the 2023 to 2025 permits do not already show), never added again as a scenario",
+   "treatment": "applied",
+   "reading": "Municipalities must allow multi-family homes on commercially zoned land where infrastructure is adequate; from September 13, 2026 as a matter of right, with no affordability set-aside.",
+   "reason": null,
+   "source_url": "https://gc.nh.gov/rsa/html/LXIV/674/674-mrg.htm",
+   "part": {
+    "run": "current",
+    "ptr": "/baseline_laws/laws/1/five_year_total",
+    "q": [
+     655,
+     1214,
+     2139
+    ]
+   }
+  },
+  {
+   "id": "NH-RSA674-72-2016",
+   "law": "One accessory dwelling unit per single-family home (2016 N.H. Laws ch. 6)",
+   "citation": "RSA 674:71 to 674:73",
+   "effective": "2017-06-01",
+   "effective_basis": "RSA 674:72 source note: 2016, 6:2, eff. June 1, 2017",
+   "reach": "every municipality that zones (statewide)",
+   "mandate": "mandate",
+   "placement": "Already in the permit history the path is fitted to; nothing added",
+   "treatment": "in_history",
+   "reading": "Towns that zone must allow ADUs wherever single-family homes are allowed.",
+   "reason": "In force since 2017, before the start years, so the permit history carries it. The ADU benchmark is measured against this law (its comparison point), so it is never added to the ADU result either.",
+   "source_url": "https://gc.nh.gov/rsa/html/LXIV/674/674-mrg.htm",
+   "part": null
+  },
+  {
+   "id": "NH-RSA674-72-2025",
+   "law": "ADU amendments: attached or detached by right, size and parking limits (2025 N.H. Laws ch. 197; HB 577)",
+   "citation": "RSA 674:71 to 674:73",
+   "effective": "2025-07-01",
+   "effective_basis": "RSA 674:72 source note: 2025, 197:2, eff. July 1, 2025",
+   "reach": "every municipality that zones (statewide)",
+   "mandate": "mandate",
+   "placement": "Shown as its own line; not inside the path",
+   "treatment": "not_modelled",
+   "reading": "One ADU, attached or detached, as a matter of right; living space at least 750 square feet may not be restricted further; at most one added parking space.",
+   "reason": "The ADU benchmark's comparison point already prices New Hampshire's ADU law as amended, as one law; no scenario flag runs the 2025 amendment's added part alone, so the path does not add it. Likely bias: current law under, by the amendment's ADUs not yet in the 2023 to 2025 permits.",
+   "source_url": "https://gc.nh.gov/rsa/html/LXIV/674/674-mrg.htm",
+   "part": null
+  },
+  {
+   "id": "NH-RSA674-72-2026",
+   "law": "ADUs within or attached to non-conforming structures (2026 N.H. Laws ch. 210; HB 1079)",
+   "citation": "RSA 674:71 to 674:72",
+   "effective": "2026-08-31",
+   "effective_basis": "RSA 674:72 source note: 2026, 210:2, eff. Aug. 31, 2026; signed 07/02/2026 (bill status page)",
+   "reach": "every municipality that zones (statewide)",
+   "mandate": "mandate",
+   "placement": "Shown as its own line; not inside the path",
+   "treatment": "not_modelled",
+   "reading": "Towns must allow ADUs converted from existing structures, such as detached garages, even where those structures break today's setback or lot coverage rules.",
+   "reason": "The model's ADU types (garage and interior conversions among them) do not separate structures that break today's dimensional rules, so no flag runs this amendment. Likely bias: current law under, small.",
+   "source_url": "https://gc.nh.gov/rsa/html/LXIV/674/674-mrg.htm",
+   "part": null
+  },
+  {
+   "id": "NH-RSA674-16-VII",
+   "law": "At most one required parking space per home",
+   "citation": "RSA 674:16, VII",
+   "effective": "not established",
+   "effective_basis": "Not established from the records read: the paragraph took effect between Sept. 24, 2024 and Sept. 13, 2025 (the source note's dates); the chaptered texts that would say which are served only through form posts, not read",
+   "reach": "every municipality that zones (statewide)",
+   "mandate": "mandate",
+   "placement": "Shown as its own line; not inside the path",
+   "treatment": "not_modelled",
+   "reading": "Towns may regulate parking but may not require more than one residential space per home (from September 13, 2026, nor require it to be garaged).",
+   "reason": "Its effective date is not established, so the registered ramp rule cannot be applied; and the parking cap lever acts on buildings of two or more homes only. Likely bias: current law under (a parking cap that took effect in 2024 or 2025 is at most partly in the start years).",
+   "source_url": "https://gc.nh.gov/rsa/html/LXIV/674/674-mrg.htm",
+   "part": null
+  },
+  {
+   "id": "NH-RSA674-16a-2024",
+   "law": "Alternative parking solutions (2024 N.H. Laws ch. 370)",
+   "citation": "RSA 674:16-a",
+   "effective": "2024-07-01",
+   "effective_basis": "RSA 674:16-a source note: 2024, 370:13, eff. July 1, 2024",
+   "reach": "every planning board (statewide)",
+   "mandate": "mandate",
+   "placement": "Shown as its own line; not inside the path",
+   "treatment": "not_modelled",
+   "reading": "A planning board must approve an applicant's alternative parking solution that meets the parking demand of a residential use.",
+   "reason": "An approval rule for substitutes, not a lower minimum; no parking lever setting expresses it. Likely bias: current law under, small (it is partly in the 2024 and 2025 permits).",
+   "source_url": "https://gc.nh.gov/rsa/html/LXIV/674/674-mrg.htm",
+   "part": null
+  }
+ ],
+ "already_state_law": [
+  {
+   "id": "NH-SB282-2025",
+   "lever": "single_stair",
+   "label": "Already state law: RSA 155-A:2, XII",
+   "effective": "2025-07-15"
+  },
+  {
+   "id": "NH-RSA674-80-2025",
+   "lever": "commercial_by_right",
+   "label": "Already state law: RSA 674:79 to 674:80",
+   "effective": "2026-07-01"
+  }
+ ],
+ "benchmarks": {
+  "adu": {
+   "status": "state_law",
+   "label": "Already state law: RSA 674:71 to 674:73",
+   "differs": [
+    "Towns may require one added parking space (the benchmark adds none)",
+    "Towns may require the owner to live on site"
+   ],
+   "note": "One ADU, attached or detached, by right wherever single-family homes are allowed (as amended 2025).",
+   "citation": "RSA 674:71 to 674:73",
+   "effective": "2017-06-01",
+   "fetched": true
+  },
+  "missing_middle": {
+   "status": "none_in_screen",
+   "label": "Not state law (none found)",
+   "differs": [],
+   "note": "No statewide rule for two to six homes on single-family lots in chapter 674.",
+   "citation": null,
+   "effective": null,
+   "fetched": false
+  },
+  "tod": {
+   "status": "none_in_screen",
+   "label": "Not state law (none found)",
+   "differs": [],
+   "note": "No statewide transit-area density rule in chapter 674.",
+   "citation": null,
+   "effective": null,
+   "fetched": false
+  },
+  "parking": {
+   "status": "partial_state_law",
+   "label": "Partly state law: RSA 674:16, VII",
+   "differs": [
+    "A cap of one space per home, not removal of minimums"
+   ],
+   "note": null,
+   "citation": "RSA 674:16, VII",
+   "effective": null,
+   "fetched": true
+  },
+  "fees": {
+   "status": "none_in_screen",
+   "label": "Not state law (none found)",
+   "differs": [],
+   "note": "RSA 674:21, V (impact fees) was amended in 2025 (ch. 58, eff. Aug. 1, 2025); the text in force sets rules for how fees are calculated, kept and refunded, not a cut in their amount, so no state law matches the benchmark. Which words the 2025 chapter changed is not identified from the text in force alone.",
+   "citation": null,
+   "effective": null,
+   "fetched": false
+  }
+ }
+}

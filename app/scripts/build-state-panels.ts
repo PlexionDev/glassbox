@@ -261,6 +261,7 @@ function lawLines(def: StateDef, runs: Record<string, { doc: J }>, answers: J, r
   const ledgerIds = new Set(existsSync(ledgerPath) ? (JSON.parse(readFileSync(ledgerPath, "utf8")).laws as J[]).flatMap((l) => [l.id, l.register_id].filter(Boolean)) : []);
   ((current.baseline_laws?.laws ?? []) as J[]).forEach((l, i) => out.push({ law: plain(String(l.law)), citation: plain(String(l.citation)), status: `enacted; in force ${plain(String(l.effective_date))}`,
     effect_label: "Its part of the current-law path over five years", effect: cite(current, "current", `/baseline_laws/laws/${i}/five_year_total`),
+    ...(REACH_NOTES[String(l.id)] ? { reach: REACH_NOTES[String(l.id)] } : {}),  // D-452: the register's reach stays beside a ledger law (D-360)
     in_trend: "Inside the path: only the part of its ramp-up the 2023 to 2025 permits do not already show. Not checked against observed permits." }));
   for (const b of def.bundleLaws ?? []) {
     const r = reg(b.register_id);

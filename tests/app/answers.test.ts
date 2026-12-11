@@ -119,12 +119,11 @@ test("committed bundles carry the three economies (E-134) and the economy block'
   }
 });
 
-test("NH single-stair headline is cost-only, with site feasibility apart", () => {
+// D-452: New Hampshire's single-stair choice was retired (D-439: the law is already in the current-law path), so the
+// published bundle no longer carries it; the cost-only headline test it had goes with it.
+test("NH single-stair is not an answer choice in the published bundle", () => {
   const a = parseAnswers(JSON.parse(readFileSync(join(BUNDLES, "nh", "answers.json"), "utf8")));
-  const ss = a.choices.find((c) => c.id === "single_stair")!;
-  assert.equal(ss.cost_only, true);
-  assert.match(answerSentence(a, ss, "typical")!, /cost saving alone/);
-  assert.ok(ss.separate_lines.some((l) => l.id === "site_feasibility"));
+  assert.ok(!a.choices.some((c) => c.id === "single_stair"));
 });
 
 test("literature-based figures carry the literature benchmark label", () => {
@@ -159,7 +158,8 @@ for (const st of ["pa", "nh"]) {
     const a: AnswersFile = parseAnswers(JSON.parse(readFileSync(join(BUNDLES, st, "answers.json"), "utf8")));
     const levels = Array.from({ length: 19 }, (_, i) => `p${String((i + 1) * 5).padStart(2, "0")}`);
     const lines = a.choices.flatMap((c) => [{ id: `${c.id} headline`, q: c.conditions.typical!.five_year }, ...c.separate_lines.map((l) => ({ id: `${c.id} ${l.id}`, q: l.five_year }))]);
-    assert.ok(lines.length > a.choices.length);
+    // D-452: New Hampshire's only separate line was the retired single-stair choice's (D-439); Pennsylvania keeps its own
+    if (st === "pa") assert.ok(lines.length > a.choices.length);
     for (const { id, q } of lines) {
       assert.deepEqual(Object.keys(q.quantiles ?? {}).sort(), [...levels].sort(), `${id}: quantile set`);
       assert.deepEqual([q.quantiles!.p10, q.quantiles!.p50, q.quantiles!.p90], [q.p10, q.p50, q.p90], `${id}: quantiles match the range`);

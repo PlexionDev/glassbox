@@ -2,7 +2,7 @@
  "decision": "D-230",
  "what": "stated central value, distribution centre and exact draw median of every distributed parameter; assumptions unchanged",
  "n_parameters": 281,
- "n_draw_median_at_least_10pct_from_stated": 64,
+ "n_draw_median_at_least_10pct_from_stated": 63,
  "parameters": [
   {
    "id": "dg_release_rate_65_74",
@@ -2594,11 +2594,11 @@
    "file": "assumptions/scenarios.yaml",
    "label": "Cost to build one parking space (mix of surface and structured)",
    "units": "USD per space",
-   "distribution": "triangular",
+   "distribution": "two_piece_uniform",
    "stated_central": 10000.0,
    "distribution_centre": 10000,
-   "draw_median": 20583.443855,
-   "shift_pct": 105.8
+   "draw_median": 10000,
+   "shift_pct": 0.0
   },
   {
    "id": "parking_share_dropped",

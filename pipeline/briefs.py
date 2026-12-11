@@ -749,11 +749,16 @@ def headline(c: Ctx, r: str, base: str, subject: list[Seg], noun: str = "additio
             " ", *subject, " (", Lit("interval", "80%"), " range; central estimate ", c.n(r, base + "/p50"), ")."]
 
 
+# D-458 (Paul, 2026-12-10, option c): the bust-year widening is left out of model version 6; this plain line replaces its
+# range label in every brief, in the same place
+DOWNTURN_NOTE = "Downturn ranges are not widened for past bust years: that step was left out because its script touched sealed test data."
+
+
 def reproduce_line(c: Ctx, full_href: str | None) -> list[Seg]:
     # D-336: a labelled range layer's label (and its sum note) goes with every range, read from the run (baseline.ranges);
     # D-345: production runs use freeze-3's ranges everywhere (one range model) and carry no ranges block, so no label
     g = c.s["run"].data.get("baseline", {}).get("ranges")
-    lab: list[Seg] = ([c.n("run", "/baseline/ranges/label", "str"), " "] if g else []) + ([c.n("run", "/baseline/ranges/sum_note", "str"), " "] if g and "sum_note" in g else [])
+    lab: list[Seg] = ([c.n("run", "/baseline/ranges/label", "str"), " "] if g else [DOWNTURN_NOTE, " "]) + ([c.n("run", "/baseline/ranges/sum_note", "str"), " "] if g and "sum_note" in g else [])
     segs: list[Seg] = [*lab, "Reproduce: run ", c.n("run", "/run_id", "str", code=True), ", model code ",
                        c.n("run", "/reproduce/model_code_sha256", "str", code=True), ": ",
                        c.n("run", "/reproduce/command", "str", code=True), "."]
@@ -1328,14 +1333,11 @@ def k1_note(c: Ctx, short: bool = False) -> list[Seg]:
 
 
 def parking_cost_note(c: Ctx) -> list[Seg]:
-    """D-273 (Paul, 2026-10-22: disclose, not re-centre): the parking headline reflects the median of the cost-per-space draws,
-    about twice its most likely value, the peak of its range (limit 55; wording per Paul, 2026-12-10)."""
+    """D-273, D-459 (Paul, 2026-12-10: fix the mismatch at the source): the cost-per-space draws now centre on the stated
+    central cost, so the note says what that cost assumes (limit 55)."""
     b = f"/parameters/{c.s['med'].v('/index')['parking_cost_per_space']}"
-    # Paul (2026-12-10): $10,000 is the peak of the range, not its centre; the median of the draws is what the result reflects
-    return ["The cost of a parking space has a most likely value of $", c.n("med", b + "/stated_central", "sig2"), " (the peak of its range); "
-            "because the range runs up toward structured-parking costs, the middle of its draws is $", c.n("med", b + "/draw_median", "sig2"),
-            ", and that is what the parking result reflects. At the most likely value the result would be much smaller. Disclosed, not "
-            "re-centred (Model and Assumptions ", Lit("ref", "limit 55"), ")."]
+    return ["The parking result uses a central cost of $", c.n("med", b + "/draw_median", "sig2"), " a space, mostly surface parking; "
+            "the share of structured parking is a judgment no cited study measures for Pennsylvania (Model and Assumptions ", Lit("ref", "limit 55"), ")."]
 
 
 COST_CHANGE = ("parking_benchmark", "fee_benchmark", "approval_clock_scenario", "single_stair_scenario",
@@ -1826,9 +1828,10 @@ def build(spec: Spec, sources: dict[str, Src], rels: dict[str, str]) -> tuple[Do
     full.add("p", ["Assumption files: ", *join([c.text("run", f"/assumptions_versions/{j}") for j in range(len(c.s['run'].v('/assumptions_versions')))]), "."])
     full.add("h2", ["Reproduce and edit"])
     full.add("p", reproduce_line(c, None))
-    full.add("p", ["Data mode: ", c.text("run", "/reproduce/data_mode"), ". ", c.text("run", "/reproduce/note")])
-    for b in editable():
-        full.add(*b)
+    # D-463 (R16): the editable-assumptions line joins the data-mode paragraph, so the full brief keeps its page limit
+    # with the downturn note (D-458) beside the reproduce line
+    full.add("p", ["Data mode: ", c.text("run", "/reproduce/data_mode"), ". ", c.text("run", "/reproduce/note"), " ",
+                   *[seg for _, segs in editable() for seg in segs]])
     return brief, full
 
 
@@ -2345,7 +2348,7 @@ PSC_PLAIN = (
     ("σ, the decisive input here,", "How much project returns vary within a county, the decisive input here,"),
     ("Ranges are parametric only, so uncertainty outside the model's structure is not in them", "Ranges show the uncertainty in the "
      "model's inputs only, not in how the model itself is built"),
-    ("disclosed, not re-centred", "disclosed, not changed"),
+    # D-463: "disclosed, not re-centred" only came from the parking sentence, which D-459 removed from the comparison
     ("(log +", "(on a log scale +"),
 )
 
@@ -2682,12 +2685,8 @@ def build_comparison(sources: dict[str, Src]) -> Doc:
          Lit("ref", "limit 32"), "); the scored cases were tuning cases, run with override settings. No fresh reform case has passed: "
          "Raleigh, Grand Rapids and Spokane each failed (Spokane's actual, ", c.n("e196", "/readings/actual", "int"), ", fell inside its range, "
          "but the range scored worse than the no-reform range)."],
-        ["Ranges are parametric only, so uncertainty outside the model's structure is not in them (", Lit("ref", "limit 53"), "). "
-         # Paul (2026-12-10): $10,000 is the peak of the range, not a stated centre
-         "A parking space's most likely cost is $", c.n("med", f"/parameters/{c.s['med'].v('/index')['parking_cost_per_space']}/stated_central", "int"),
-         " (the peak of its range); because the range runs up toward structured-parking costs, the middle of its draws is $",
-         c.n("med", f"/parameters/{c.s['med'].v('/index')['parking_cost_per_space']}/draw_median", "int"),
-         ", and that is what the parking result reflects (", Lit("ref", "limit 55"), "); disclosed, not re-centred."],
+        # D-459: the parking cost mismatch is fixed at the source (Paul, 2026-12-10), so its sentence is gone
+        ["Ranges are parametric only, so uncertainty outside the model's structure is not in them (", Lit("ref", "limit 53"), ")."],
         # D-270: the literature-benchmark caveat and the ADU county-detail limit are in the TOD and ADU full briefs; D-426
         # (11pt, one-inch margins): the pointer to them, and the per-area pointer below, are left to the full briefs and the app
         ["Displacement, who lives in the new homes and where building moves from are not estimated; Public budgets are untested "

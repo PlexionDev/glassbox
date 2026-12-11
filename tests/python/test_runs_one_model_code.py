@@ -72,6 +72,8 @@ def test_cited_runs_carry_the_current_model_code(rel):
         if not src.endswith(".json") or not p.exists():
             continue
         data = json.loads(p.read_text())
+        if isinstance(data, dict) and data.get("registration"):
+            continue  # D-452: a registered forecast (e.g. E-196's, scored once) stays at the model code that made it; it is a record
         if _listed_historical(src, data):  # D-455: a listed historical record names its own earlier model code on purpose
             continue
         code = _model_code(data)

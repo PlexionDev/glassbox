@@ -18,15 +18,10 @@ ROOT = Path(__file__).resolve().parents[2]
 REC = json.loads(e074_rerun.RECORD.read_text())
 
 
-# D-441 (model version 6): the model code changed on purpose; the E-074 rerun files stay at freeze-5 code until the
-# integration pass reruns them, which removes this mark. Strict: it applies only while the model hash differs.
-@pytest.mark.xfail(condition=e074_rerun.model_hash() != "641528e1316813cf", strict=True,
-                   reason="D-441: model version 6 changed the model code; E-074's rerun files are at freeze-5 code until the integration pass reruns them")
+# D-452: the integration pass remade the E-074 reruns at model version 6's code (the D-441 xfail mark is removed).
 def test_runs_are_at_the_current_model_code_with_e074s_rate_only():
     code = e074_rerun.model_hash()
-    if code != REC["model_code_sha256"]:  # D-439: model version 6 (Paul's approval) moves the code hash on purpose
-        pytest.skip(f"model code {code} is model version 6; the E-074 reruns ({REC['model_code_sha256']}) are remade at it by the integration pass")
-    assert REC["model_code_sha256"] == code == "641528e1316813cf"  # the freeze-5 lane rule: the model code does not change
+    assert REC["model_code_sha256"] == code == "f8f9e6babeabb1b4"  # model version 6 (D-452); was 641528e1316813cf at freeze-5
     for fips in ("42", "33"):
         run = json.loads((ROOT / briefs.E074[fips]).read_text())
         rep = run["reproduce"]

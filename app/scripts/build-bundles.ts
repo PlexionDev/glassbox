@@ -253,6 +253,10 @@ const DIED = "died at the end of the 2025 to 2026 session; analyzed as a proposa
 const DEAD_BILL_TEXT: [string, string][] = [
   ["is a pending bill, not law", `${DIED}, not law`],
   ["(PN 1747, pending, not law)", `(PN 1747; ${DIED}, not law)`],
+  // D-463: the statewide-reform register notes (bills/ledger, hashed into every run's ledger stamp, so left unchanged)
+  ["HB 2186 and SB 1346 are pending bills (scenarios).", `HB 2186 and SB 1346 each ${DIED}.`],
+  ["HB 2185 is pending.", `HB 2185 ${DIED}.`],
+  ["HB 2155 is pending.", `HB 2155 ${DIED}.`],
 ];
 export function deadBills(json: string): string {
   for (const [a, b] of DEAD_BILL_TEXT) json = json.split(a).join(b);

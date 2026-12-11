@@ -1006,12 +1006,12 @@ def ma_placebo_power(c: Ctx) -> str:
 def ma_parking_restated(c: Ctx) -> str:
     """Limit 55 and the share-of-the-old-minimum structure, restated together (no model change)."""
     i = next(j for j, p in enumerate(c.s["med"].v("/parameters")) if p["id"] == "parking_cost_per_space")
-    # Paul (2026-12-10): $10,000 is the peak of the range (its most likely value), not its centre
-    return md(["The cost per parking space has a most likely value of ", c.n("med", f"/parameters/{i}/stated_central", "int"), " dollars (the peak of its range); "
-               "because the range runs up toward structured-parking costs, the middle of its draws is about ", c.n("med", f"/parameters/{i}/draw_median", "sig2"),
-               " dollars, and that is what the parking results reflect (", Lit("ref", "limit 55"), "). After a repeal the spaces still built are a share of the old minimum (spaces required times one minus the share dropped; ",
+    # D-459: the stated centre and the median of the draws now agree (fixed at the source, Paul, 2026-12-10)
+    return md(["The cost per parking space has a stated centre of ", c.n("med", f"/parameters/{i}/stated_central", "int"), " dollars, and the median of its draws, "
+               "which the parking results reflect, is the same ", c.n("med", f"/parameters/{i}/draw_median", "int"), " dollars (", Lit("ref", "limit 55"),
+               "). After a repeal the spaces still built are a share of the old minimum (spaces required times one minus the share dropped; ",
                Lit("ref", "limit 10"), " and ", Lit("ref", "limit 11"), "), not a level set by demand, so a stricter old minimum leaves more spaces built after "
-               "the repeal and can make the repeal worth less in the missing-middle path. Both are disclosed, not changed: the model is frozen."])
+               "the repeal and can make the repeal worth less in the missing-middle path. This structure is disclosed, not changed."])
 
 
 # ------------------------------------------------------------------------------------------- the Overview's fiscal note (D-362)

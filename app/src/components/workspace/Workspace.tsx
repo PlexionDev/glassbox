@@ -303,7 +303,7 @@ export function Workspace() {
   });
   const lower = view.geo.kind === "state" && choice && !yours && isMiddle(view.policy) ? lowerEstimates(figs, st, view.policy) : null;
   const bust = bustCoverage(figs);
-  const stateCov = stateCoverage(figs); // D-441: the state ranges' measured back-test coverage
+  const stateCov = stateCoverage(figs); // D-458: the plain line that the bust-year widening is left out
   const answerSrc = choice ? (st === "PA" ? citeSource(wsE, forecast?.addedFive ?? null) : src.results) : st === "PA" ? citeSource(wsE, forecast?.currentFive ?? null) : src.results;
   // D-480: what is known (range, data, track record) in place of the withdrawn confidence label
   const demoted = !!choice && isDemoted(choice);

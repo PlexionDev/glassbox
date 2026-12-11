@@ -106,7 +106,9 @@ def main() -> None:
                         "z": round(diff / sd, 2) if sd else None, "flagged": abs(diff) > 3 * sd})
         pub = RUNS / f"{abbr.lower()}.json"
         cmp_pub = (ROOT / a.published if a.published else RUNS) / f"{abbr.lower()}.json"
-        if cmp_pub.exists():
+        if a.published == "none":  # D-439: a model version change, so the published extracts are the earlier model's
+            row["published_reproduced"] = None
+        elif cmp_pub.exists():
             p = json.loads(cmp_pub.read_text())
             pq = p["baseline"]["five_year_total"]
             same = p["run_id"] == r5["run_id"] and all(q5[k] == pq[k] for k in ("p10", "p50", "p90")) \

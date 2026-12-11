@@ -203,8 +203,8 @@ def test_district_shapes_are_remade_before_the_bundles():
     outputs/app-districts, which no step wrote)."""
     i = G.STEPS.index(G.BUNDLES)
     shapes = [k for k, c in enumerate(G.STEPS) if "districts.app_shapes" in c]
-    states = {G.STEPS[k][G.STEPS[k].index("--state") + 1] for k in shapes}
-    assert shapes and max(shapes) < i and states == {"PA", "NH", "IN", "KS", "OK"}  # D-424: every state with district bundles
+    # D-463: one budgeted --all step covers every state with district bundles (D-424), within the size budget
+    assert shapes and max(shapes) < i and all("--all" in G.STEPS[k] and "--state" not in G.STEPS[k] for k in shapes)
 
 
 def test_a_law_corpus_without_the_bills_reach_rows_refuses_before_anything_moves(monkeypatch, tmp_path):
@@ -294,3 +294,33 @@ def test_hero_baselines_are_checked_against_the_moved_aside_extracts():
     record reads the same in a rebuild from nothing as in place."""
     step = next(c for c in G.STEPS if "pipeline.hero_baselines" in c)
     assert (G.ROOT / step[step.index("--published") + 1]) == G.PREVIOUS / "docs/generated/runs"
+
+
+def test_version_change_skips_only_the_two_reproduction_checks():
+    """D-452: --version-change replaces only the reach file's and the hero baselines' comparison with the earlier model's
+    published files; every other step is the same command."""
+    from pipeline import freeze_regenerate as F
+    vc = F.version_change_steps()
+    assert len(vc) == len(F.STEPS) + 1 and "pipeline.version_change_comparison" in vc[-1]  # the replacement check, last
+    changed = [(a, b) for a, b in zip(F.STEPS, vc) if list(a) != b]
+    assert len(changed) == 2
+    assert any("pipeline.reach_uncertain" in b and b[b.index("--committed") + 1] == "none" for _, b in changed)
+    assert any("pipeline.hero_baselines" in b and b[b.index("--published") + 1] == "none" for _, b in changed)
+    assert not any("ks_sb418" in c for cmd in F.STEPS for c in cmd)
+
+
+def test_version_change_comparison_fails_on_a_moved_figure_without_a_reason(tmp_path):
+    """D-452: the check that replaces the two skipped ones lists every published headline figure old and new, and fails
+    when a moved figure has no reason (or a file is published on one side only)."""
+    import json as _j
+    from pipeline import version_change_comparison as V
+    b, a = tmp_path / "b", tmp_path / "a"
+    b.mkdir(); a.mkdir()
+    run = lambda m, s: {"baseline": {"five_year_total": {"p10": m - 1, "p50": m, "p90": m + 1}}, "scenarios": [{"scenario": "adu_benchmark", "increment_vs_baseline": {"five_year_total": {"p10": s, "p50": s, "p90": s}}}]}
+    (b / "ks.json").write_text(_j.dumps(run(100, 5))); (a / "ks.json").write_text(_j.dumps(run(110, 5)))
+    res = V.compare(b, a, [])
+    assert res["moved"] == 3 and len(res["problems"]) == 3 and all(r["reason"] == "" for r in res["rows"])
+    ok = V.compare(b, a, [{"state": "ks", "figure": r"current_law\|p\d0", "reason": "law ledger (D-439)"}])
+    assert ok["problems"] == [] and ok["unchanged"] == 3
+    (a / "ok.json").write_text(_j.dumps(run(1, 1)))
+    assert any("one side only" in p for p in V.compare(b, a, [{"state": "*", "figure": ".*", "reason": "x"}])["problems"])
