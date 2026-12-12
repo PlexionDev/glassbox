@@ -3,28 +3,28 @@
  "experiment": "E-074 (held, not adopted; D-113, D-228)",
  "decision": "D-431",
  "model_code_sha256": "f8f9e6babeabb1b4",
- "commit": "07f8c210b4326488cd0d5263d3720037cd58481d",
+ "commit": "644af3ffd9dc4749fe40875d5b266146cab841b6",
  "data_dir": "data/processed",
  "same_as_earlier_recipe": "the earlier what-if set the parameter by editing assumptions/scenarios.yaml; --e191-mm-rate 0.5 makes the same change (checked: the two forms give the same scenarios and baseline, all draws)",
  "runs": [
   {
    "state_fips": "42",
-   "run_id": "35dcbca3837d",
+   "run_id": "e9118815ff6d",
    "command": "node cli/run.ts --state 42 --sensitivity skip --e191-mm-rate 0.5 --out-dir outputs/e074_rerun/42",
    "reproduce": "make setup && make data-live && node cli/run.ts --state 42 --e191-mm-rate 0.5 --sensitivity skip",
    "model_code_sha256": "f8f9e6babeabb1b4",
-   "full_run_bytes": 12464209,
-   "full_run_sha256": "cfe1ae07e602ff10abfc908113bc8780d3e9b6435477c69f5ad96ed70d8dded3",
+   "full_run_bytes": 12464625,
+   "full_run_sha256": "37effbe57fd95adf1d037b788d97351d9f8234a02f56627c2ae55aca24f67367",
    "extract": "validation/experiments/e074/rerun/run_42.json"
   },
   {
    "state_fips": "33",
-   "run_id": "a6404cde2baf",
+   "run_id": "1950e4aa0c3f",
    "command": "node cli/run.ts --state 33 --sensitivity skip --e191-mm-rate 0.5 --out-dir outputs/e074_rerun/33",
    "reproduce": "make setup && make data-live && node cli/run.ts --state 33 --e191-mm-rate 0.5 --sensitivity skip",
    "model_code_sha256": "f8f9e6babeabb1b4",
-   "full_run_bytes": 6476908,
-   "full_run_sha256": "c78370f125ca11381f3f060c9049f1b9f3d05512d36adcb00dd028e8fdc12bba",
+   "full_run_bytes": 6475990,
+   "full_run_sha256": "538cae83d9f4f8f734dbf78ef9e07521506417b2e5ef78f1a6e339cca152e446",
    "extract": "validation/experiments/e074/rerun/run_33.json"
   }
  ],
@@ -33,18 +33,18 @@
    "run_file": "validation/experiments/e074/rerun/run_42.json",
    "pointer": "/scenarios/1/increment_vs_baseline/five_year_total",
    "p10_p50_p90": [
-    750,
-    1468,
-    2457
+    504,
+    1292,
+    2375
    ]
   },
   "NH_a1": {
    "run_file": "validation/experiments/e074/rerun/run_33.json",
    "pointer": "/scenarios/1/increment_vs_baseline/five_year_total",
    "p10_p50_p90": [
-    80,
-    179,
-    333
+    47,
+    145,
+    319
    ]
   }
  },
