@@ -303,7 +303,7 @@ def where_words(name: str, v: dict) -> str:
     p = v["position"]
     pc = round(100 * p["percentile"])
     s = v["spread_of_medians"]
-    base = (f"{name}: the published median, {fmt(v['published']['p50'])}, sits at the {pc}th percentile of the "
+    base = (f"{name}: the published median, {fmt(v['published']['p50'])}, is above about {pc}% of the "
             f"{v['runs']['representative']} representative ways of running it (medians from {fmt(s['min'])} to {fmt(s['max'])}).")
     if p["edge"] == "low":
         base += " That is at the low edge: most reasonable ways of running it give a higher figure."
@@ -410,6 +410,7 @@ def page(reg: dict, res: dict) -> str:
         if len(noise) > 1:
             L.append(f"Simulation alone (the same command with other random seeds) moves the median between {fmt(min(noise))} and {fmt(max(noise))}.")
             L.append("")
+    L += disclosures(res)
     so = res.get("states_overview")
     if so:
         edges = so["edges"]
@@ -442,6 +443,36 @@ def page(reg: dict, res: dict) -> str:
     return "\n".join(L)
 
 
+def _oat(res: dict, hid: str, choice: str, option: str) -> float | None:
+    """The one-at-a-time median with one choice moved to one option, or None if that run is not in the result."""
+    v = res["headlines"].get(hid)
+    for r in (v or {}).get("rows", []):
+        if r["kind"] == "one_at_a_time" and r.get("figures") and r["choices"].get(choice) == option:
+            return r["figures"][hid]["p50"]
+    return None
+
+
+def disclosures(res: dict) -> list[str]:
+    """Coordinator's decisions (2026-12-12): the two ADU choices disclosed in plain words; the published figures keep the
+    adopted settings (model changes are stopped for the freeze)."""
+    L: list[str] = []
+    a, b = _oat(res, "hb2186", "adu_noise_centre", "median_1"), _oat(res, "sb1346", "adu_noise_centre", "median_1")
+    c = _oat(res, "hb2186", "adu_attached_lots_hb2186", "on")
+    if a is None and b is None and c is None:
+        return L
+    L += ["## Two ADU choices worth knowing", ""]
+    if a is not None and b is not None:
+        pa, pb = res["headlines"]["hb2186"]["published"]["p50"], res["headlines"]["sb1346"]["published"]["p50"]
+        L += [f"- **How county-to-county ADU variation is centred.** The form written down before results were seen centred it on median 1; the mean 1 form was adopted after the results were seen. "
+              f"Run with the registered median 1 form, HB 2186 comes out at a median of {fmt(a)} ({100 * (a - pa) / pa:+.0f}%) and SB 1346 at {fmt(b)} ({100 * (b - pb) / pb:+.0f}%). "
+              "The published figures keep the adopted mean 1 form: model changes are stopped for the freeze."]
+    if c is not None:
+        pa = res["headlines"]["hb2186"]["published"]["p50"]
+        L += [f"- **Rowhouse and twin lots under HB 2186.** The bill reaches any lot with a residential building, and the model can count rowhouse and twin lots, but the published run counts single-family detached lots only. "
+              f"Counting them gives a median of {fmt(c)} ({100 * (c - pa) / pa:+.0f}%). Not adopted; shown here only."]
+    return L + [""]
+
+
 def _plain(s: str) -> str:
     import re
     s = re.sub(r"\s*\((?:[DE]-\d+(?:,\s*)?)+\)", "", s)
@@ -462,7 +493,7 @@ def _biggest_moves(res: dict, h: dict) -> list[str]:
     for r in oat:
         c = next(k for k in r["choices"] if r["choices"][k] != prod["choices"][k])
         d = 100 * (r["figures"][h]["p50"] - pub) / pub
-        moves.append((abs(d), f"{reg['choices'][c]['label'].lower()} set to {r['choices'][c]} ({d:+.0f}%, median {fmt(r['figures'][h]['p50'])})"))
+        moves.append((abs(d), f"{reg['choices'][c]['label']}: {r['choices'][c].replace('_', ' ')} ({d:+.0f}%, median {fmt(r['figures'][h]['p50'])})"))
     return [m for _, m in sorted(moves, reverse=True)[:3]]
 
 

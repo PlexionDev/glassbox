@@ -433,6 +433,7 @@ spread:
 spread-page:
 	uv run --frozen python -m tools.spread collect
 	uv run --frozen python -m tools.spread page
+	node app/scripts/build-spread.ts
 
 # Sobol panel (E-061, D-086): parking and fee variance decomposition for PA and NH -> validation/sensitivity_sobol.json (~8 min).
 sensitivity-sobol:

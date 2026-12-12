@@ -96,10 +96,21 @@ def test_position_rule():
 
 
 def test_side_analysis_feeds_nothing_published():
-    """No app, pipeline or brief code reads the spread result; it stays a side analysis."""
+    """No model, pipeline or brief code reads the spread result; it stays a side analysis. The one reader allowed is the
+    app's bundle builder for the Methods and evidence page section (coordinator, 2026-12-12)."""
     hits = subprocess.run(["git", "grep", "-l", "validation/spread", "--", "app", "pipeline", "model", "cli", "packages"],
                           cwd=ROOT, capture_output=True, text=True).stdout.split()
-    assert hits == []
+    assert [h for h in hits if h not in ("app/scripts/build-spread.ts", "app/lib/spread.ts")] == []
+
+
+@pytest.mark.skipif(not (ROOT / "app/public/bundles/spread.json").exists(), reason="spread bundle not built yet")
+def test_app_bundle_copies_the_committed_result():
+    b = json.loads((ROOT / "app/public/bundles/spread.json").read_text())
+    assert b["source_sha256"] == hashlib.sha256(spread.RESULT.read_bytes()).hexdigest()
+    for h in b["headlines"]:
+        v = RES["headlines"][h["id"]]
+        assert h["published_p50"] == v["published"]["p50"] and h["percentile"] == (v["position"] or {}).get("percentile")
+    assert (ROOT / "app/public/spread/spread.svg").read_bytes() == spread.SVG.read_bytes()
 
 
 needs_result = pytest.mark.skipif(RES is None, reason="validation/spread/result.json not built yet")

@@ -1,0 +1,59 @@
+/**
+ * "How much do the choices matter?" (D-542): the plain words for the spread section of the Methods and evidence page.
+ * Reads app/public/bundles/spread.json, which app/scripts/build-spread.ts copies from the committed side analysis
+ * (validation/spread/result.json). Nothing here computes a model figure; every number is copied.
+ */
+
+export const SPREAD_TITLE = "How much do the choices matter?";
+export const SPREAD_LEAD =
+  "A careful analyst could have made some choices differently: how many years of history to fit, how the starting level is set, how far the ADU rate borrows from other places, which lots a bill reaches. " +
+  "Each choice was written down, with its source, before any run; the model was then run every reasonable way (or a random sample of them), exactly as it ships. " +
+  "Each dot in the chart is one way of running it; the dark line is the published figure.";
+export const SPREAD_STATUS = "Each of the four bills died at the end of the 2025 to 2026 session; analyzed as a proposal.";
+export const SPREAD_PAGE = "docs/SPREAD.md";
+
+export interface SpreadHeadline {
+  id: string;
+  name: string;
+  label: string | null;
+  published_p50: number;
+  min: number | null;
+  max: number | null;
+  percentile: number | null;
+  edge: "low" | "high" | null;
+  representative: number;
+  done: number;
+  planned: number;
+  failed: number;
+}
+
+export interface SpreadFile {
+  schema_version: string;
+  source: string;
+  source_sha256: string;
+  chart: string;
+  page: string;
+  headlines: SpreadHeadline[];
+  states: { count: number; with_runs: number; edges: Record<string, string>; runs_done: number; runs_planned: number } | null;
+  disclosures: string[];
+}
+
+export function parseSpread(x: unknown): SpreadFile {
+  const f = x as SpreadFile;
+  if (!f || !Array.isArray(f.headlines) || typeof f.source_sha256 !== "string") throw new Error("spread.json: not a spread file");
+  return f;
+}
+
+const n = (x: number) => Math.round(x).toLocaleString("en-US");
+
+/** One plain sentence per headline: where the published median sits among the reasonable ways of running it. */
+export function spreadSentence(h: SpreadHeadline): string {
+  const lead = `${h.name}${h.label ? ` (${h.label})` : ""}: published median ${n(h.published_p50)}.`;
+  if (h.percentile === null || h.min === null || h.max === null || h.done < 2) return `${lead} Not enough runs finished yet to place it.`;
+  const pc = Math.round(100 * h.percentile);
+  const where = h.edge === "low" ? "at the low edge: most reasonable ways of running it give more"
+    : h.edge === "high" ? "at the high edge: most reasonable ways of running it give less"
+    : "inside the spread, not at an edge";
+  const done = h.done < h.planned ? ` (${h.done} of ${h.planned} planned runs finished${h.failed ? `, ${h.failed} could not run` : ""})` : h.failed ? ` (${h.failed} could not run)` : "";
+  return `${lead} Medians across the ways of running it go from ${n(h.min)} to ${n(h.max)}; the published figure is above about ${pc}% of them, ${where}${done}.`;
+}
