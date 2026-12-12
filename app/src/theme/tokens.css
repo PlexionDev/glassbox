@@ -5,7 +5,7 @@
  */
 :root {
   /* D-454 (Paul, 2026-12-04): the site is always light, whatever the system setting; dark mode is a future design task.
-   * The 3D map page keeps its own dark values (three-d-map-dark.css and hero.css, loaded by that page alone). */
+   * Front lane (D-4xx, Paul 2026-12-10): the home map page is light too; no page has a dark version. */
   color-scheme: light;
   --color-fg: #1a1a1a;
   --color-bg: #ffffff;
@@ -20,11 +20,12 @@
   --color-error: #6b0000;
   --color-map-bg: #ffffff;
   --color-map-line: #333333;
-  --map-ramp-0: #f2f2f2;
-  --map-ramp-1: #cccccc;
-  --map-ramp-2: #999999;
-  --map-ramp-3: #666666;
-  --map-ramp-4: #333333;
+  /* front lane (judging panel: the district map was pale grey): the heat ramp of the home map, light to dark red */
+  --map-ramp-0: #fff1c9;
+  --map-ramp-1: #fdc77a;
+  --map-ramp-2: #f4894a;
+  --map-ramp-3: #d24a2c;
+  --map-ramp-4: #8f2620;
 
   --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: ui-monospace, Menlo, Consolas, monospace;
@@ -46,7 +47,7 @@
 /*
  * 3D map tokens (the 3D map intro at /3d-map/; docs/HERO-PROTOTYPE.md): matched to the target frame
  * docs/glassbox_static_hero.png (cool light surfaces, cobalt accent, navy primary, white cards). The workspace and the
- * Public budgets panels share these light values in both colour schemes; the 3D map's own dark set is in hero.css (D-453).
+ * Public budgets panels share these light values; the home map is light as well (front lane, D-4xx: its dark set is gone).
  * Map: NLCD land cover in the natural palette of terrain-palette.json with USGS shaded relief, painted under these
  * flat colours' boundaries (docs/HERO-PROTOTYPE-SOURCES.md); --hero-land is the fallback when the images are absent.
  */
@@ -95,6 +96,26 @@
   --hero-col-middle: #f0a12c;
   --hero-col-baseline: #50627a;
   --hero-col-light: #f7fbff;
+
+  /* Home map tokens (front lane, D-4xx; Paul, 2026-12-10: white, not dark blue; light only): a quiet white base, the
+   * heat-topo surface's ramp (light to warm, read at runtime by map-colors.ts) and the hover outline */
+  --hero-map-bg: #eef2f6;
+  --hero-map-land: #ffffff;
+  --hero-map-veil: #eef2f6;
+  --hero-map-state-line: #b4bec9;
+  --hero-map-county-line: #cdd5dd;
+  --hero-map-area-line: #c3ccd5;
+  --hero-hover-fill: #2f63e6;
+  --hero-hover-line: #0f1b2d;
+  --hero-heat-shadow: rgba(70, 40, 20, 0.38);
+  --hero-heat-highlight: rgba(255, 255, 255, 0.5);
+  --hero-heat-clear: rgba(255, 255, 255, 0);
+  --hero-heat-1: #fff1c9;
+  --hero-heat-2: #fed98a;
+  --hero-heat-3: #fdae5c;
+  --hero-heat-4: #f47c3c;
+  --hero-heat-5: #d94a2b;
+  --hero-heat-6: #9e2a22;
 
   /* workspace timeline (placeholder theme) */
   --ws-type-1: #8fb0d9;

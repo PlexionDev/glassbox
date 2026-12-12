@@ -12,15 +12,16 @@ import { POLICIES_BY_STATE, parseView, workspaceLink } from "../../app/lib/works
 const APP = join(import.meta.dirname, "..", "..", "app");
 const src = (...p: string[]) => readFileSync(join(APP, ...p), "utf8");
 
-test("the site links: the pages from before D-436 in their order, then the workspace and the 3D map, each built into the app", () => {
-  assert.deepEqual(SITE_LINKS.map(([, l]) => l), ["Guided answer", "Compare reforms", "Chamber view", "District map", "National map", "State data", "Test record", "Workspace", "3D map"]);
-  assert.deepEqual(SITE_LINKS[0], ["", "Guided answer"], "the home page is the guided answer (D-453)");
+test("the site links: the home page (the 3D map, front lane) first, then the pages from before D-436 in their order and the workspace, each built into the app", () => {
+  assert.deepEqual(SITE_LINKS.map(([, l]) => l), ["3D map", "Guided answer", "Compare reforms", "Chamber view", "District map", "National map", "State data", "Test record", "Workspace"]);
+  assert.deepEqual(SITE_LINKS[0], ["", "3D map"], "the home page is the 3D map again (front lane, Paul 2026-12-10)");
+  assert.ok(SITE_LINKS.some(([p, l]) => p === "guided/" && l === "Guided answer"));
   assert.ok(SITE_LINKS.some(([p, l]) => p === "workspace/" && l === "Workspace"));
-  assert.ok(SITE_LINKS.some(([p, l]) => p === "3d-map/" && l === "3D map"));
   const vite = src("vite.config.ts");
   for (const [path] of SITE_LINKS) if (path) assert.ok(vite.includes(`"${path}index.html"`), `${path} is in the build`);
   assert.match(src("src", "components", "Shell.tsx"), /SITE_LINKS\.map/);
   assert.match(src("src", "components", "workspace", "Workspace.tsx"), /SITE_LINKS\.map/);
+  assert.match(src("src", "components", "hero", "FrontDoor.tsx"), /SITE_LINKS\.map/);
 });
 
 test("the guided answer's link carries the state, the bill or reform and the economy, and the workspace reads them back", () => {

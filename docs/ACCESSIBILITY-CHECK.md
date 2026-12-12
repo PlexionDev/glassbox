@@ -6,7 +6,7 @@ Automated rules came from axe-core 4.11.4 (WCAG 2.0 and 2.1 A and AA, plus best 
 
 ## What was checked
 
-Pages: `/` (guided answer), `/3d-map/` (United States and Pennsylvania with HB 2186, House and Senate), `/workspace/` (state and a House district), `/map/`, `/national/`, `/compare/` (with two picks), `/chamber/`, `/states/`, `/scorecard/`, `/outputs/`.
+Pages (2026-12-10, before the front lane moved the map to `/`): `/` (guided answer), `/3d-map/` (United States and Pennsylvania with HB 2186, House and Senate), `/workspace/` (state and a House district), `/map/`, `/national/`, `/compare/` (with two picks), `/chamber/`, `/states/`, `/scorecard/`, `/outputs/`.
 
 For each page and each state reached by keyboard:
 
@@ -47,3 +47,12 @@ The home page and the 3D map carry the site header, and the workspace carries th
 - The national map's states show focus with a drawn outline rather than a CSS outline; it was checked by eye and is clear (heavy dark outline on the focused state).
 - The 3D map in the system's dark setting was not part of this check: the light site is the subject, and the 3D map page is the only page with a dark version (D-454).
 - MapLibre's own keyboard panning is kept as it ships; every figure on a map is also in text on the same page, so nothing depends on panning.
+
+## Front lane recheck (D-4xx (front lane), 2026-12-10)
+
+The 3D map became the home page (`/`; `/3d-map/` now sends its address there), lost the site header and its dark version, and gained a heat-topo surface, hover names and a More menu with every page. Rechecked the same way (built app, system Chrome via Playwright, network blocked, offline axe-core 4.11.4) on `/` (the United States and Pennsylvania after the flight), `/?state=PA&bill=hb2186`, `/?state=PA&bill=hb2186&level=senate&area=001`, `/?state=PA&level=counties`, `/guided/`, and the other pages: no violations on any of them, and every focusable control shows a focus ring (the national map's drawn state outline is as noted above).
+
+- **Reachability:** the map page has no site header; its control card has a More disclosure (a `details` with its `summary`, so Enter and Space open it; Escape closes it and returns focus) listing every page: 3D map (home), Guided answer, Compare reforms, Chamber view, District map, National map, State data, Test record and Workspace. Every other page keeps the light header with the same links.
+- **Hover names** (state, county, House or Senate district with its member) are for the mouse only and are not a live region; keyboard and screen-reader users get the same names through Find a district and the area reading, and the map container's label names the surface and that list.
+- **The surface** has no figure of its own; its legend line says what height and color mean, and every figure stays in text in the reading card and the area reading.
+- **Contrast:** the map page is white; the legend, tagline and hover label use the existing ink and muted tokens on white (`--hero-muted` 6.1:1, `--hero-ink-soft` above 9:1).

@@ -11,6 +11,8 @@ import { comboFor } from "../../lib/combos.ts";
 import { ShowMath, type MathFocus } from "./ShowMath.tsx";
 import { readParam, writeParams } from "./url.ts";
 import { useAnswers, useStateIndex } from "./useAnswers.ts";
+import { NotCovered } from "./NotCovered.tsx";
+import { menuName } from "../../lib/coverage.ts";
 import { backtests, censusBasis } from "../../lib/displayFigures.ts";
 import { MiddleRange, useDisplayFigures, useLockedAdu } from "./workspace/RangeContext.tsx";
 import { knownFacts, plainLimit } from "../../lib/knownFacts.ts";
@@ -22,7 +24,7 @@ const MAX = 4;
 
 export function Compare() {
   const { index, error: indexError } = useStateIndex();
-  const [stateAbbr, setStateAbbr] = useState<string>(readParam("state") ?? "PA");
+  const [stateAbbr, setStateAbbr] = useState<string>(readParam("state")?.toUpperCase() ?? "PA");
   const [picks, setPicks] = useState<string[]>((readParam("picks") ?? "").split(",").filter(Boolean).slice(0, MAX));
   const [economy, setEconomy] = useState<Economy>((readParam("economy") as Economy | null) ?? "typical");
   const [math, setMath] = useState<MathFocus | null>(null);
@@ -55,7 +57,7 @@ export function Compare() {
       <div className="controls">
         <label>State{" "}
           <select value={stateAbbr} onChange={(e) => { setStateAbbr(e.target.value); setPicks([]); }}>
-            {index?.states.map((s) => <option key={s.abbr} value={s.abbr}>{s.name}</option>)}
+            {index?.states.map((s) => <option key={s.abbr} value={s.abbr}>{menuName(s)}</option>)}
             {unknownState && <option value={stateAbbr} disabled>Pick a state</option>}
           </select>
         </label>
@@ -67,7 +69,7 @@ export function Compare() {
       </div>
       <p className="text-note">{ECONOMY_FRAMING} {CYCLE_BIAS}{answers ? ` ${plainCodes(answers.economy_note)}` : ""}{econ !== "typical" ? " Under expansion and downturn the current-law comparison moves for every card; ranges that do not depend on it (ADU, missing middle and transit-oriented today) stay as under typical, and the others move with it (statewide ranges under these economies were not checked against the back-test and are likely too narrow). Separate lines and the sensitivity panel are from the typical economy." : ""}</p>
       {error && <p role="alert" className="panel panel-error">{error}</p>}
-      {unknownState && <p role="alert" className="panel panel-error">No results for state "{stateAbbr}" in this build. Pick a state above.</p>}
+      {unknownState && index && <NotCovered abbr={stateAbbr.toUpperCase()} page="The comparison of bills and reforms" covered={index.states} hrefFor={(a) => `${import.meta.env.BASE_URL}compare/?state=${a}`} />}
       {answers && (
         <>
           <fieldset className="step">

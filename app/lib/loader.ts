@@ -39,7 +39,9 @@ export type BundleErrorCode =
   | "missing_series"
   | "district_mismatch"
   | "table_invalid"
-  | "read_failed";
+  | "read_failed"
+  /** Front lane: the bundle's manifest is not on the site at all (a state without that page), not a broken bundle. */
+  | "not_found";
 
 export class BundleError extends Error {
   code: BundleErrorCode;
@@ -47,6 +49,15 @@ export class BundleError extends Error {
     super(message);
     this.name = "BundleError";
     this.code = code;
+  }
+}
+
+/** Front lane: a file the site does not have. A static host answers a missing path with 404 or with its index page
+ *  (HTML), so either one means "not here", never "corrupt". */
+export class MissingFileError extends Error {
+  constructor(path: string) {
+    super(`${path} is not on this site`);
+    this.name = "MissingFileError";
   }
 }
 
@@ -423,6 +434,7 @@ export async function loadBundle(reader: BundleReader, manifestPath = "manifest.
   try {
     rawManifest = await reader.json(manifestPath);
   } catch (e) {
+    if (e instanceof MissingFileError) throw new BundleError("not_found", `${manifestPath} is not on this site`);
     throw new BundleError("read_failed", `cannot read ${manifestPath}: ${e instanceof Error ? e.message : String(e)}`);
   }
   const manifest = parseManifest(rawManifest);
@@ -486,8 +498,12 @@ export function fetchReader(baseUrl: string): BundleReader {
   return {
     async json(path) {
       const res = await fetch(`${baseUrl.replace(/\/$/, "")}/${path}`);
+      if (res.status === 404) throw new MissingFileError(path);
       if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
-      return plainDeep(await res.json()); // no en or em dash reaches the screen (D-366)
+      const text = await res.text();
+      // the host's index page served for a path it does not have: an HTML document, never a JSON file
+      if (/^\s*</.test(text)) throw new MissingFileError(path);
+      return plainDeep(JSON.parse(text)); // no en or em dash reaches the screen (D-366)
     },
   };
 }

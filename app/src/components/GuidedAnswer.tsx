@@ -13,6 +13,8 @@ import { ShowMath, type MathFocus } from "./ShowMath.tsx";
 import { Tabs } from "./Tabs.tsx";
 import { readParam, writeParams } from "./url.ts";
 import { useAnswers, useStateIndex } from "./useAnswers.ts";
+import { NotCovered } from "./NotCovered.tsx";
+import { coverageText, menuName, statesCount } from "../../lib/coverage.ts";
 import { workspaceLink } from "../../lib/workspace.ts";
 import { WORKSPACE_STATES } from "../../lib/scope.ts";
 
@@ -68,7 +70,7 @@ function Option({ name, checked, disabled = false, onChange, title, detail }: { 
 
 export function GuidedAnswer() {
   const { index, error: indexError } = useStateIndex();
-  const [stateAbbr, setStateAbbr] = useState<string | null>(readParam("state"));
+  const [stateAbbr, setStateAbbr] = useState<string | null>(readParam("state")?.toUpperCase() ?? null);
   const [choiceId, setChoiceId] = useState<string | null>(readParam("choice"));
   const [economy, setEconomy] = useState<Economy>((readParam("economy") as Economy | null) ?? "typical");
   const [math, setMath] = useState<MathFocus | null>(null);
@@ -107,19 +109,28 @@ export function GuidedAnswer() {
         <fieldset className="step">
           <legend className="step-legend"><span className="step-number">1.</span> State</legend>
           {indexError && <p role="alert" className="panel panel-error">The state list could not be loaded: {indexError}</p>}
-          <div className="option-list">
+          {index && index.states.length > 8 ? (
+            // D-460 (states lane): with every state listed, one menu (name and coverage label) instead of a long list of options
+            <label className="field">State{" "}
+              <select value={stateAbbr ?? ""} onChange={(e) => { setStateAbbr(e.target.value || null); setChoiceId(null); }} aria-label="State">
+                {!stateAbbr && <option value="">Pick a state</option>}
+                {index.states.map((s) => <option key={s.abbr} value={s.abbr}>{menuName(s)}</option>)}
+              </select>
+            </label>
+          ) : <div className="option-list">
             {index?.states.map((s) => (
               <Option key={s.abbr} name="state" checked={stateAbbr === s.abbr} onChange={() => { setStateAbbr(s.abbr); setChoiceId(null); }} title={s.name} />
             ))}
-          </div>
-          {index && <p className="step-note">Bill and reform results are here for {andList(index.states.map((s) => s.name))}. For every state, the <a href={`${BASE}national/`}>national map</a> shows its current-law path.</p>}
+          </div>}
+          {stateAbbr && index?.states.find((s) => s.abbr === stateAbbr)?.coverage && <p className="step-note" data-coverage={index.states.find((s) => s.abbr === stateAbbr)!.coverage!.level}>Coverage: {coverageText(index.states.find((s) => s.abbr === stateAbbr)!.coverage)}</p>}
+          {index && <p className="step-note">Bill and reform results are here for {andList(index.states.length > 8 ? [statesCount(index.states.map((s) => s.abbr))] : index.states.map((s) => s.name))}.{(index.not_covered ?? []).filter((x) => /held back/.test(x.reason)).map((x) => ` ${x.reason}`).join("")} For every state, the <a href={`${BASE}national/`}>national map</a> shows its current-law path.</p>}
         </fieldset>
 
         {stateAbbr && (
           <fieldset className="step">
             <legend className="step-legend"><span className="step-number">2.</span> Bill or reform</legend>
             {error && <p role="alert" className="panel panel-error">This state's results could not be loaded: {error}</p>}
-            {unknownState && <p role="alert" className="panel panel-error">No results for state "{stateAbbr}" in this build. Pick a state above.</p>}
+            {unknownState && index && <NotCovered abbr={stateAbbr.toUpperCase()} page="The guided answer for bills and reforms" covered={index.states} hrefFor={(a) => `${import.meta.env.BASE_URL}guided/?state=${a}`} />}
             {!answers && !error && !unknownState && <p aria-live="polite">Loading {stateAbbr} results.</p>}
             {answers && (
               <div className="option-groups">

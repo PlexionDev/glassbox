@@ -14,14 +14,22 @@ const masked = loadMaskedStates(join(ROOT, "validation", "no_inspection.json"));
 
 test("the configured states hold no no-inspection state, and the index matches the config", () => {
   const states = planStates(cfg, masked);
-  assert.deepEqual(states.map((s) => s.abbr), ["PA", "NH", "IN", "KS", "OK"]); // D-353: one full-data and two thin-data states
+  assert.deepEqual(states.slice(0, 5).map((s) => s.abbr), ["PA", "NH", "IN", "KS", "OK"]); // D-353: one full-data and two thin-data states
+  // D-460 (states lane): every state and DC but Montana (held back) is configured
+  assert.equal(states.length, 50);
+  assert.ok(!states.some((s) => s.abbr === "MT"));
   const index = JSON.parse(readFileSync(join(ROOT, "app", "public", "bundles", "index.json"), "utf8")) as { states: { abbr: string }[] };
-  assert.deepEqual(index.states.map((s) => s.abbr), states.map((s) => s.abbr));
+  // the index lists the configured states that have an answer bundle, in config order
+  const order = states.map((s) => s.abbr);
+  assert.deepEqual(index.states.map((s) => s.abbr), order.filter((a) => index.states.some((s) => s.abbr === a)));
 });
 
 test("adding a state is configuration only; a masked state is refused before any run is read", () => {
-  const plus = { ...cfg, states: [...cfg.states, { fips: "44", abbr: "RI", name: "Rhode Island" }] };
+  const base = { ...cfg, states: cfg.states.slice(0, 5) };
+  const plus = { ...base, states: [...base.states, { fips: "44", abbr: "RI", name: "Rhode Island" }] };
   assert.deepEqual(planStates(plus, masked).map((s) => s.abbr), ["PA", "NH", "IN", "KS", "OK", "RI"]);
+  // D-460 (states lane): Montana is held back (a sealed test until after the product freeze) and refused like a masked state
+  assert.throws(() => planStates({ ...base, states: [...base.states, { fips: "30", abbr: "MT", name: "Montana" }] }, masked), /held back/);
   for (const m of masked) {
     assert.throws(() => planStates({ ...cfg, states: [...cfg.states, { fips: m.fips, abbr: m.abbr, name: m.name }] }, masked), /no-inspection state/);
   }

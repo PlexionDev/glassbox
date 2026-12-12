@@ -245,15 +245,6 @@
    "basis": "published production run (committed run extract, 5,000 draws)",
    "committed": true
   },
-  "published_MT": {
-   "path": "docs/generated/runs/mt.json",
-   "run_id": "1112d09c1abc",
-   "sha256": "7f5849a829922f76d67c00dd54afc00b152c20b7a217af19983118b8a4b62fda",
-   "bytes": 10291,
-   "draws": 5000,
-   "basis": "published production run (committed run extract, 5,000 draws)",
-   "committed": true
-  },
   "published_NC": {
    "path": "docs/generated/runs/nc.json",
    "run_id": "828991ad1017",
@@ -729,15 +720,6 @@
    "p10": 37827,
    "p50": 45685,
    "p90": 61921
-  },
-  {
-   "abbr": "MT",
-   "name": "Montana",
-   "run": "published_MT",
-   "pointer": "/baseline/five_year_total",
-   "p10": 20481,
-   "p50": 28863,
-   "p90": 50120
   },
   {
    "abbr": "NC",
@@ -3833,7 +3815,7 @@
   }
  },
  "verification": [
-  "Baselines: 51 from published production runs (5,000 draws; PA and NH equal to their answer bundles).",
+  "Baselines: 50 from published production runs (5,000 draws; PA and NH equal to their answer bundles); Montana is sealed and not shown.",
   "HB 2186: run 130d5b28db00, file SHA-256 equals the committed bundle's record; statewide P10, P50, P90 and grid equal; 253 district figures equal the committed district bundle; 5 top counties equal.",
   "SB 1346: run dda0aee91aa7, file SHA-256 equals the committed bundle's record; statewide P10, P50, P90 and grid equal; 253 district figures equal the committed district bundle; 5 top counties equal.",
   "HB 2185: run 635fda3945fa, file SHA-256 equals the committed bundle's record; statewide P10, P50, P90 and grid equal; 0 district figures equal the committed district bundle; 5 top counties equal; 67 counties equal the committed run extract."

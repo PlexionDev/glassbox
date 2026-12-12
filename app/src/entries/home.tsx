@@ -1,20 +1,23 @@
 /**
- * The home page (/): the guided answer, as before D-437 (D-453). Links shared while the 3D map was the home page
- * (/?state=..&bill=.., D-437) are sent to its own page, /3d-map/, with their address intact.
+ * The home page (/): the 3D map (FrontDoor), home again by Paul's ruling of 2026-12-10 (front lane, D-4xx), with no site
+ * header (its links are under More in the map's control card). The guided answer is at /guided/. A guided-answer link
+ * shared while it was the home page (/?state=..&choice=.., D-453) is sent there with its address intact.
  */
 import { createRoot } from "react-dom/client";
-import { GuidedAnswer } from "../components/GuidedAnswer.tsx";
+import { FrontDoor } from "../components/hero/FrontDoor.tsx";
 import { Shell } from "../components/Shell.tsx";
 import "../theme/theme.css";
+import "../theme/national.css";
+import "../theme/fiscal.css";
+import "../theme/hero.css";
 
 const BASE = import.meta.env.BASE_URL;
-const q = new URLSearchParams(window.location.search);
-if (!q.has("choice") && ["bill", "level", "area", "flat", "view"].some((k) => q.has(k))) {
-  window.location.replace(`${BASE}3d-map/${window.location.search}${window.location.hash}`);
+if (new URLSearchParams(window.location.search).has("choice")) {
+  window.location.replace(`${BASE}guided/${window.location.search}${window.location.hash}`);
 } else {
   createRoot(document.getElementById("root")!).render(
-    <Shell>
-      <GuidedAnswer />
+    <Shell siteNav={false}>
+      <FrontDoor />
     </Shell>,
   );
 }

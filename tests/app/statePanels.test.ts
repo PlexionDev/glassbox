@@ -20,13 +20,17 @@ test("every panel state is configured, bundled, and not a no-inspection state", 
   const cfg = read("app/bundles.config.json") as { states: { abbr: string }[] };
   const index = read("app/public/bundles/index.json") as { states: { abbr: string }[] };
   const masked = new Set(loadMaskedStates(join(ROOT, "validation", "no_inspection.json")).map((m) => m.abbr));
-  assert.deepEqual([...PANEL_STATES], STATES.map((s) => s.abbr));
+  // D-460 (states lane): the builder covers every configured state but Pennsylvania (its panels are its workspace);
+  // PANEL_STATES lists the panels committed so far, all among them.
+  assert.deepEqual(STATES.map((s) => s.abbr), cfg.states.map((s) => s.abbr).filter((s) => s !== "PA"));
+  for (const s of PANEL_STATES) assert.ok(STATES.some((x) => x.abbr === s), `${s} built by build-state-panels.ts`);
   for (const s of PANEL_STATES) {
     assert.ok(cfg.states.some((x) => x.abbr === s), `${s} in bundles.config.json`);
     assert.ok(index.states.some((x) => x.abbr === s), `${s} in index.json`);
     assert.ok(!masked.has(s), `${s} is masked`);
   }
-  for (const s of ["NC", "MI", "WA", "MT"]) assert.ok(!cfg.states.some((x) => x.abbr === s), `${s} must stay out (seals)`);
+  // D-284 lifted the rule for Washington, North Carolina and Michigan; Montana stays sealed (D-374) and out of the config.
+  assert.ok(!cfg.states.some((x) => x.abbr === "MT"), "MT must stay out (sealed)");
 });
 
 test("each panel reads the runs behind its committed answer bundle; the baseline equals the bundle's", () => {

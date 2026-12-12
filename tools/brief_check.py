@@ -932,6 +932,11 @@ def check_tree(root: Path) -> tuple[list[str], dict]:
     stats["numbers"] += scn
     stats["by_check"]["scorecard_problems"] = scn
     stats["files"] += 1 if scn else 0
+    abp, abn, abf = answer_bundle_problems(root)  # D-460 (states lane)
+    problems += abp
+    stats["numbers"] += abn
+    stats["by_check"]["answer_bundle_problems"] = abn
+    stats["files"] += abf
     sp, snum, sfiles = state_panel_problems(root)
     problems += sp
     stats["numbers"] += snum
@@ -1175,6 +1180,79 @@ def market_bundle_problems(root: Path) -> tuple[list[str], int]:
 
 
 # --------------------------------------------------------------------------- state panels (R14 extension, D-353)
+def answer_bundle_problems(root: Path) -> tuple[list[str], int, int]:
+    """D-460 (states lane): every state answer bundle outside Pennsylvania (app/public/bundles/<abbr>/answers.json) and its
+    district bundle. Each figure shown (the current-law path and every choice's P10/P50/P90 under each economy) must be an
+    ordered integer triple; the current-law path must equal the state's published run (docs/generated/runs/<abbr>.json)
+    where there is one; each district bundle's state totals must equal the answer's figures and its run's per-draw check
+    must have passed. Where the run file is present (outputs/app-runs/<abbr>-<run>/run_<fips>.json), its SHA-256 must
+    equal the bundle's record and every typical figure must equal the run's. Pennsylvania's bundle has its own checks.
+    Returns (problems, numbers checked, files checked)."""
+    import hashlib
+    probs: list[str] = []
+    n = files = 0
+
+    def triple(where: str, q) -> list | None:
+        nonlocal n
+        v = [q.get("p10"), q.get("p50"), q.get("p90")] if isinstance(q, dict) else None
+        if not (v and all(isinstance(x, (int, float)) and float(x).is_integer() for x in v) and v[0] <= v[1] <= v[2]):
+            probs.append(f"{where}: not an ordered whole-number P10/P50/P90 triple")
+            return None
+        n += 3
+        return v
+
+    for path in sorted((root / "app/public/bundles").glob("*/answers.json")):
+        abbr = path.parent.name
+        if abbr == "pa":
+            continue
+        rel = path.relative_to(root).as_posix()
+        files += 1
+        a = json.loads(path.read_text())
+        base = triple(f"{rel}: current-law path", a["context"]["baseline_five_year"])
+        pub = root / "docs/generated/runs" / f"{abbr}.json"
+        if base and pub.is_file():
+            b = json.loads(pub.read_text())["baseline"]["five_year_total"]
+            if base != [b["p10"], b["p50"], b["p90"]]:
+                probs.append(f"{rel}: current-law path differs from {pub.relative_to(root).as_posix()}")
+        runs = {}
+        for key, ref in a.get("runs", {}).items():
+            f = root / "outputs/app-runs" / f"{abbr}-{key}" / f"run_{a['state_fips']}.json"
+            if f.is_file():
+                raw = f.read_bytes()
+                if hashlib.sha256(raw).hexdigest() != ref.get("run_json_sha256"):
+                    probs.append(f"{rel}: run {key} file SHA-256 differs from the bundle's record")
+                else:
+                    runs[key] = json.loads(raw)
+        for c in a["choices"]:
+            if c.get("not_available"):
+                continue
+            for econ, r in c.get("conditions", {}).items():
+                triple(f"{rel}: {c['id']} {econ}", r.get("five_year"))
+            run = runs.get(c["run"])
+            t = c.get("conditions", {}).get("typical", {}).get("five_year")
+            if run is not None and t:
+                block = next((x for x in run.get("scenarios", []) if x.get("scenario") == c["scenario"]), None)
+                src = (block or {}).get("increment_vs_baseline", {}).get("five_year_total")
+                if not src or [src["p10"], src["p50"], src["p90"]] != [t["p10"], t["p50"], t["p90"]]:
+                    probs.append(f"{rel}: {c['id']} differs from run {c['run']} scenarios[{c['scenario']}]")
+        dd = path.parent / "districts"
+        if (dd / "draws.json").is_file():
+            files += 1
+            d = json.loads((dd / "draws.json").read_text())
+            if d.get("per_draw_check", {}).get("passed") is not True:
+                probs.append(f"{rel}: districts do not add to the state in every draw")
+            for sid, tot in d.get("state_total", {}).items():
+                c = next((x for x in a["choices"] if x["id"] == sid), None)
+                t = (c or {}).get("conditions", {}).get("typical", {}).get("five_year")
+                if not t or [tot["p10"], tot["p50"], tot["p90"]] != [t["p10"], t["p50"], t["p90"]]:
+                    probs.append(f"{dd.relative_to(root).as_posix()}/draws.json: state total for {sid} differs from the answer")
+            for ch, by in d.get("districts", {}).items():
+                for did, per in by.items():
+                    for sid, q in per.items():
+                        triple(f"{dd.relative_to(root).as_posix()}/draws.json: {ch} {did} {sid}", q)
+    return probs, n, files
+
+
 def state_panel_problems(root: Path) -> tuple[list[str], int, int]:
     """The per-state baseline and data panels (app/scripts/build-state-panels.ts, D-353): every figure is an ordered
     integer P10/P50/P90 triple citing a recorded run (or a committed bundle file) and a JSON Pointer; each run record

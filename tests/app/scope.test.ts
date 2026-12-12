@@ -113,7 +113,8 @@ test("Pennsylvania rows: every figure equals its workspace cite; current paths a
 
 test("national view: current path from each published state run; added homes only in the state in scope", () => {
   const cur = stateRows(hero, w, nh, "PA", "hb2186", "typical", "current");
-  assert.equal(cur.length, 51);
+  assert.equal(cur.length, 50); // every state and DC except Montana, which is sealed
+  assert.ok(!cur.some((r) => r.id === "MT"));
   const paRow = cur.find((r) => r.id === "PA")!;
   assert.deepEqual(paRow.q, [pa.context.baseline_five_year.p10, pa.context.baseline_five_year.p50, pa.context.baseline_five_year.p90]);
   const nhRow = cur.find((r) => r.id === "NH")!;

@@ -34,8 +34,11 @@ function watchWithoutExempt(): string {
   for (const s of WATCH_EXEMPT_STATES) delete w.states[s];
   return bundle({ [WATCH_FILE]: w });
 }
+// D-284 lifted the rule for these three and D-460 (states lane) puts them on the site; Montana stays guarded (D-374).
+const LIFTED = ["WA", "NC", "MI"];
 test("the committed app bundles hold no no-inspection state", () => {
-  const found = checkBundles(join(ROOT, "app", "public"), states);
+  assert.ok(states.some((s) => s.abbr === "MT") && !LIFTED.includes("MT"));
+  const found = checkBundles(join(ROOT, "app", "public"), states.filter((s) => !LIFTED.includes(s.abbr)));
   assert.deepEqual(found.filter((m) => !MEMBERS_EXEMPT.some((f) => m.startsWith(`${f}:`)) && !m.startsWith(`${WATCH_FILE}:`)), []);
   // the bill watch file passes once its exempt entries are taken out, so only those entries are exempt
   assert.deepEqual(checkBundles(watchWithoutExempt(), states), []);
