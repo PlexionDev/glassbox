@@ -218,7 +218,7 @@ export function buildProvenance(): ProvenanceFile {
   return noCodesDeep(stripPlanningDeep(plainDeep(doc)));
 }
 
-interface OfflineRun { label: string; published_run_id: string; offline_command: string; current_law_identical: boolean; current_law_note?: string; largest_statewide_reform_p50_difference: number; result: string }
+interface OfflineRun { label: string; published_run_id: string; offline_command: string; current_law_identical: boolean; largest_statewide_reform_p50_difference: number; result: string }
 
 /** Fills each run's repro block from the committed quantile files and offline record; returns the route's plain text. */
 function addRepro(runs: Record<string, RunRecord>): ReproduceRoute | undefined {
@@ -243,7 +243,7 @@ function addRepro(runs: Record<string, RunRecord>): ReproduceRoute | undefined {
       ...(o ? {
         offline_command: o.offline_command,
         offline_result: o.result === "identical" ? "Every figure identical to the published run."
-          : `${o.current_law_identical ? "Current-law figures identical to the published run (every quantile, every county and district)" : "Current-law figures lower than the published run"}; reform figures within ${pct(o.largest_statewide_reform_p50_difference)} of it statewide (median), for the reason below.${o.current_law_note ? ` ${o.current_law_note}` : ""}`,
+          : `${o.current_law_identical ? "Current-law figures identical to the published run (every quantile, every county and district)" : "Current-law figures close to the published run"}; reform figures within ${pct(o.largest_statewide_reform_p50_difference)} of it statewide (median), for the reason below.`,
       } : {}),
       check: `uv run --frozen python -m tools.repro_quantiles check <your run file> --label ${label}${o ? " --offline" : ""}`,
     };

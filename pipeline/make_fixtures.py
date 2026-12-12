@@ -28,9 +28,23 @@ DEMO_STATES = {"42": "PA", "33": "NH", "44": "RI"}
 REF_STATE_FIPS = ("06", "41")
 REF_COUNTY_GEOIDS = ("41051", "24031")  # Portland (missing middle), Montgomery County MD (TOD market anchor, D-053)
 REF_FROM_YEAR = 2021
+# Florida: the anchor of the housing-on-commercial-land lever (its observed rate, rents, recent multi-unit permits and their
+# hazard costs), which New Hampshire's current law runs through its law ledger; so a run on these extracts can apply it.
+ANCHOR_STATE_FIPS = ("12",)
 VALIDATION_STATES = ("09", "24", "39", "36", "11", "49", "25", "53", "55", "18", "34", "50")  # + MA, WA, WI, IN, NJ, VT (D-057)
 CALIBRATION_STATES = ("06",)  # California counties: σ calibration (D-051)
 H15_FROM = "2000-01-01"  # first year of Treasury yields kept in the sample
+
+
+def raw_of(source_id: str) -> Path:
+    """data/raw/<id>, or, when a live run no longer keeps it there (a source the source guard now refuses), its newest
+    copy in data/archive/<id>/ (the files the published tables were built from; their SHA-256 is in the archive record)."""
+    if (RAW / source_id).exists():
+        return RAW / source_id
+    kept = sorted(d for d in (ROOT / "data/archive" / source_id).glob("*") if d.is_dir() and any(d.iterdir()))
+    if not kept:
+        raise FileNotFoundError(f"{source_id}: not in data/raw or data/archive")
+    return kept[-1]
 
 
 def write(path: Path, text: str) -> None:
@@ -45,6 +59,7 @@ def bps() -> None:
         year = int(f.name[2:6])
         keep = lines[:3] + [ln for ln in lines[3:] if (ln.split(",")[1:2] or [""])[0] in (*DEMO_STATES, "09")  # + CT (town step)
                             or (year >= REF_FROM_YEAR and ln.split(",")[1:2] == ["06"])
+                            or (year >= REF_FROM_YEAR and (ln.split(",")[1:2] or [""])[0] in ANCHOR_STATE_FIPS)
                             or (year >= REF_FROM_YEAR and "".join(x.strip() for x in ln.split(",")[1:3]) in REF_COUNTY_GEOIDS)]
         write(OUT / "census_bps_county" / f.name, "".join(keep))
     # Connecticut town rows (place files) and the town-to-planning-region crosswalk.
@@ -59,7 +74,8 @@ def acs() -> None:
     # Connecticut's county-equivalents (planning regions) are validation counties for eligible lots.
     # Counties in the eligible-lots truth set (CT, MD, OH, NY, DC, UT) are validation counties.
     prefixes = (*(f"0400000US{s}|" for s in DEMO_STATES), *(f"0500000US{s}" for s in (*DEMO_STATES, *VALIDATION_STATES, *CALIBRATION_STATES)),
-                *(f"0400000US{s}|" for s in REF_STATE_FIPS), *(f"0500000US{g}|" for g in REF_COUNTY_GEOIDS))
+                *(f"0400000US{s}|" for s in (*REF_STATE_FIPS, *ANCHOR_STATE_FIPS)), *(f"0500000US{s}" for s in ANCHOR_STATE_FIPS),
+                *(f"0500000US{g}|" for g in REF_COUNTY_GEOIDS))
     for source_id in ("census_acs5_county", "census_acs5_county_2021"):  # 2021: earlier vintage for vacancy change (D-061)
         for f in sorted((RAW / source_id).glob("*.dat")):
             with f.open(encoding="utf-8") as src:
@@ -210,20 +226,24 @@ def hud_zones() -> None:
 
 
 def nri() -> None:
-    # Only the columns the adapter reads, for the demo/reference states and counties (FEMA bulk table is 24 MB).
+    # Only the columns the adapter reads, for every county: the wind and snow cost tiers start at national percentiles of
+    # the loss ratios, so a subset of counties moves them. As a CSV that is just over the 1 MB fixture limit, so it is kept
+    # in the publisher's own form, NRI_Table_Counties.zip holding NRI_Table_Counties.csv, which the adapter reads first.
     import zipfile
-    from adapters.national.fema_nri import COLUMNS
-    with zipfile.ZipFile(next((RAW / "fema_nri_county").glob("*.zip"))) as z:
+    from adapters.national.fema_nri import COLUMNS, EXTRACT_NAME, ZIP_NAME
+    with zipfile.ZipFile(next(raw_of("fema_nri_county").glob("*.zip"))) as z:
         text = z.read("NRI_Table_Counties.csv").decode("utf-8-sig")
-    keep_states = ("42", "33", "12", "06")  # PA, NH, FL, CA; plus OR 41051 and MD 24031 below
     buf = io.StringIO()
     w = csv.writer(buf, lineterminator="\n")
     w.writerow(COLUMNS)
     for r in csv.DictReader(io.StringIO(text)):
-        g = r["STCOFIPS"].zfill(5)
-        if g[:2] in keep_states or g in REF_COUNTY_GEOIDS:
-            w.writerow([r[c] for c in COLUMNS])
-    write(OUT / "fema_nri_county" / "nri_county_extract.csv", buf.getvalue())
+        w.writerow([r[c] for c in COLUMNS])
+    dest = OUT / "fema_nri_county" / ZIP_NAME
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(dest, "w", zipfile.ZIP_DEFLATED) as zout:
+        zout.writestr(zipfile.ZipInfo("NRI_Table_Counties.csv", date_time=(2025, 1, 1, 0, 0, 0)), buf.getvalue(), zipfile.ZIP_DEFLATED)
+    (OUT / "fema_nri_county" / EXTRACT_NAME).unlink(missing_ok=True)
+    print(f"{dest.relative_to(ROOT)}  {dest.stat().st_size:,} bytes")
 
 
 def nfip() -> None:
@@ -243,28 +263,26 @@ def nfip() -> None:
 
 
 def fio_homeowners() -> None:
-    """Fixture: workbook cut to 2022 rows of ZIPs that touch PA, NH, FL or CA counties (same sheet/headers) + their relationship rows."""
-    import openpyxl
-    import polars as pl
+    """Fixture: every 2022 ZIP row (zip, year and the five columns the adapter reads) as fio_zip_2022.csv.gz, owner-occupied
+    homes for every ZCTA as acsdt5y2024-b25003.dat.gz (original lines), and the relationship rows of every ZIP. The national
+    row is the owner-weighted mean over all ZIPs (the commercial-land anchor's insurance is priced against it), so a subset
+    of ZIPs moves it; the two large files are gzip-compressed to stay under the 1 MB fixture limit (the adapter reads them)."""
+    import gzip
     from adapters.national import treasury_fio_homeowners as m
-    src = RAW / "treasury_fio_homeowners_zip"
-    states = ("42", "33", "12", "06", "41", "24")
+    src = raw_of("treasury_fio_homeowners_zip")
     rel = [r for r in csv.DictReader((src / m.REL_FILE).open(encoding="utf-8-sig"), delimiter="|") if r["GEOID_ZCTA5_20"] and r["GEOID_COUNTY_20"]]
-    zips = {r["GEOID_ZCTA5_20"] for r in rel if r["GEOID_COUNTY_20"][:2] in states}
-    lines = ["GEOID_ZCTA5_20|GEOID_COUNTY_20|AREALAND_PART"] + [f'{r["GEOID_ZCTA5_20"]}|{r["GEOID_COUNTY_20"]}|{r["AREALAND_PART"]}' for r in rel if r["GEOID_ZCTA5_20"] in zips]
+    lines = ["GEOID_ZCTA5_20|GEOID_COUNTY_20|AREALAND_PART"] + [f'{r["GEOID_ZCTA5_20"]}|{r["GEOID_COUNTY_20"]}|{r["AREALAND_PART"]}' for r in rel]
     write(OUT / "treasury_fio_homeowners_zip" / m.REL_FILE, "\n".join(lines) + "\n")
-    fio = m._read_fio(src, 2022).filter(pl.col("zip").is_in(sorted(zips)))
-    wb = openpyxl.Workbook(write_only=True)
-    ws = wb.create_sheet(m.SHEET)
-    ws.append(list(m.FIO_COLUMNS))
-    for r in fio.select(m.FIO_COLUMNS.values()).iter_rows():
-        ws.append([int(r[0]), int(r[1]), *r[2:]])
+    fio = m._read_fio(src, 2022).select(list(m.FIO_COLUMNS.values()))
     acs = (src / m.ACS_FILE).read_text(encoding="utf-8-sig").splitlines()
-    write(OUT / "treasury_fio_homeowners_zip" / m.ACS_FILE,
-          "\n".join([acs[0]] + [ln for ln in acs[1:] if ln.startswith("860Z200US") and ln[9:14] in zips]) + "\n")
-    dest = OUT / "treasury_fio_homeowners_zip" / m.FIO_FILE
-    wb.save(dest)
-    print(f"{dest.relative_to(ROOT)}  {dest.stat().st_size:,} bytes")
+    for name, text in ((m.FIO_CSV + ".gz", fio.write_csv()),
+                       (m.ACS_FILE + ".gz", "\n".join([acs[0]] + [ln for ln in acs[1:] if ln.startswith("860Z200US")]) + "\n")):
+        dest = OUT / "treasury_fio_homeowners_zip" / name
+        with gzip.GzipFile(dest, "wb", mtime=0) as gz:
+            gz.write(text.encode("utf-8"))
+        print(f"{dest.relative_to(ROOT)}  {dest.stat().st_size:,} bytes")
+    for old in (m.FIO_FILE, m.ACS_FILE):  # the earlier cut (ZIPs of six states), replaced by the files above
+        (OUT / "treasury_fio_homeowners_zip" / old).unlink(missing_ok=True)
 
 
 def fema_flood() -> None:
@@ -282,7 +300,7 @@ def fema_flood() -> None:
 def usgs_seismic() -> None:
     import json
     src = RAW / "usgs_seismic_county"
-    keep = ("42", "33", "06", "53", "49")  # PA, NH, California, Washington, Utah: a spread of seismic tiers
+    keep = ("42", "33", "06", "53", "49", *ANCHOR_STATE_FIPS)  # PA, NH, California, Washington, Utah: a spread of seismic tiers; Florida (anchor)
     lines = (src / "CenPop2020_Mean_CO.txt").read_text(encoding="utf-8").splitlines(keepends=True)
     rows = [ln for ln in lines[1:] if ln[:2] in keep]
     write(OUT / "usgs_seismic_county" / "CenPop2020_Mean_CO.txt", "".join(lines[:1] + rows))

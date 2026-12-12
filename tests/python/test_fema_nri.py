@@ -40,8 +40,14 @@ def test_values_match_published():
     assert m["hrcn_ealr_b"] > m["swnd_ealr_b"] > 0
 
 
-def test_zip_input(tmp_path):
+def test_extract_input(tmp_path):
+    """The committed fixture is the publisher's zip form (every county, used columns); the CSV extract reads the same."""
     import zipfile
-    with zipfile.ZipFile(tmp_path / fema_nri.ZIP_NAME, "w") as z:
-        z.write(SAMPLE / fema_nri.EXTRACT_NAME, "NRI_Table_Counties.csv")
+    with zipfile.ZipFile(SAMPLE / fema_nri.ZIP_NAME) as z:
+        (tmp_path / fema_nri.EXTRACT_NAME).write_bytes(z.read("NRI_Table_Counties.csv"))
     assert fema_nri.clean(tmp_path, SOURCE).equals(fema_nri.clean(SAMPLE, SOURCE))
+
+
+def test_fixture_holds_every_county_within_the_fixture_limit():
+    assert fema_nri.clean(SAMPLE, SOURCE).height == 3232  # national percentiles need every county
+    assert (SAMPLE / fema_nri.ZIP_NAME).stat().st_size <= 1_000_000

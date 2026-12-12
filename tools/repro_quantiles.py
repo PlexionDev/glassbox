@@ -287,10 +287,7 @@ def _check_offline(doc: dict, label: str, pub: dict, new: dict, absent: int) -> 
     print(f"  every figure {'equals' if same_as_measured else 'does NOT equal'} the measured offline result "
           f"(largest statewide reform difference from the published run {run['largest_statewide_reform_p50_difference']:.2%}; "
           f"reason: {rec_path.relative_to(ROOT)}, \"reason\")")
-    note = run.get("current_law_note")
-    if law_same != len(law) and note:
-        print(f"  current law differs offline, measured and explained: {note}")
-    ok = absent == 0 and same_as_measured and (law_same == len(law) or bool(note))
+    ok = absent == 0 and law_same == len(law) and same_as_measured
     print("  result: " + ("offline route reproduced" if ok else "differs from the measured offline result"))
     return 0 if ok else 1
 

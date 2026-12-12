@@ -11,8 +11,9 @@ Why:    Hazard exposure drives building-code and insurance cost add-ons. The
         overall risk rating it leaves out social vulnerability and community
         resilience, which do not change construction cost.
 Input:  NRI_Table_Counties.zip (FEMA bulk download, holds NRI_Table_Counties.csv),
-        or a small CSV extract named nri_county_extract.csv with only the
-        columns in COLUMNS (the committed test fixture).
+        or a CSV extract named nri_county_extract.csv with only the columns in
+        COLUMNS. The committed fixture is the zip form, every county with only
+        those columns (pipeline/make_fixtures.py), so national percentiles match.
 Output: table `nri_county`, one row per county, 5-digit `geoid` (STCOFIPS).
         Columns per hazard h (lowercase prefix): `h_eal_b` (USD per year),
         `h_ealr_b` (= EALB / BUILDVALUE, null when BUILDVALUE is 0 or EALB is
@@ -39,7 +40,7 @@ TABLE = "nri_county"
 BASE = "https://www.fema.gov/about/reports-and-data/openfema/nri/"
 ZIP_NAME = "NRI_Table_Counties.zip"
 EXTRACT_NAME = "nri_county_extract.csv"
-FIXTURE_FILES = [EXTRACT_NAME]  # committed fixture: used columns only, demo and reference counties
+FIXTURE_FILES = [EXTRACT_NAME]  # a CSV extract, when one is committed (the fixture is now the zip form, read first)
 HAZARDS = ["HRCN", "SWND", "TRND", "CFLD", "IFLD", "ERQK", "WFIR", "WNTW"]
 ID_COLUMNS = ["STCOFIPS", "STATEABBRV", "COUNTY", "BUILDVALUE"]
 COLUMNS = ID_COLUMNS + [f"{h}_{s}" for h in HAZARDS for s in ("EALB", "RISKR")]

@@ -19,7 +19,8 @@ def test_bps_pennsylvania_counts():
     df = census_bps.clean(SAMPLE / "census_bps_county", SOURCES["census_bps_county"])
     # Fixtures hold Pennsylvania plus 2021+ reference rows: California (ADU) and
     # Multnomah County, OR (missing middle) and Montgomery County, MD (TOD anchor).
-    assert set(df["state_fips"].unique()) == {"42", "33", "44", "06", "41", "24", "09"}
+    # and 2021+ Florida rows (the commercial-land anchor New Hampshire's ledger law reads).
+    assert set(df["state_fips"].unique()) == {"42", "33", "44", "06", "41", "24", "09", "12"}
     ri = df.filter(pl.col("state_fips") == "44")
     assert ri.group_by("year").len()["len"].unique().to_list() == [5]  # Rhode Island's 5 counties every year
     assert df.filter(pl.col("state_fips") == "41")["geoid"].unique().to_list() == ["41051"]

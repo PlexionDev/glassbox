@@ -60,8 +60,8 @@ function main(): void {
   }
   if (values.accept) {
     // An experiment (E-NNN in validation/experiments.json) or, for a disclosed fix that is not an experiment (D-256), a
-    // decision (D-NNN with its own row in docs/DECISIONS.md).
-    if (/^D-\d{3}$/.test(values.accept)) {
+    // decision (D-NNN with its own row in docs/DECISIONS.md; a lane's row such as "D-460 (repro lane) follow-up 3" too).
+    if (/^D-\d{3}( \([a-z ]+\))?( follow-up( \d+)?)?$/.test(values.accept)) {
       if (!readFileSync("docs/DECISIONS.md", "utf8").split("\n").some((l) => l.startsWith(`| ${values.accept} |`))) throw new Error(`--accept ${values.accept}: no such decision in docs/DECISIONS.md`);
     } else {
       const log = JSON.parse(readFileSync("validation/experiments.json", "utf8")) as { experiments: { id: string }[] };
