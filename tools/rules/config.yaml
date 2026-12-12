@@ -134,7 +134,7 @@ copy_plain_english: ["docs/POLICY_SCENARIO_COMPARISON.md", "docs/generated/**"]
 copy_allow_technical_patterns: ['\bprediction intervals?\b']
 
 # R16 — page limits for generated brief PDFs (docs/generated/<brief>/; D-170): the Brief is one page by definition.
-generated_pdf_page_limits: {"brief.pdf": 1, "full.pdf": 10, "comparison.pdf": 4}  # comparison: the Policy Scenario Comparison (at most 4 pages)
+generated_pdf_page_limits: {"brief.pdf": 1, "full.pdf": 10, "comparison.pdf": 4, "hb2186.pdf": 1, "sb1346.pdf": 1, "hb2185.pdf": 1, "hb2155.pdf": 1}  # comparison: the Policy Scenario Comparison (at most 4 pages); D-486: the hearing cards (docs/generated/hearing-cards/) are one page each
 # R16 (D-371): the dashboard output samples printed by make briefs-pdf (docs/generated/outputs/<area>/<kind>.pdf): the
 # briefing memo is "One to two pages for staff" (app/lib/outputs/generate.ts DOC_KINDS); the outputs page states no
 # length for the other kinds, so they are listed with null (page count reported, no limit).

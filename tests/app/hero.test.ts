@@ -40,7 +40,10 @@ test("the answer card reads the bundle's figures for each bill and economy", () 
 test("D-287: the sensitivity note is beside HB 2185 as committed, its record code removed on screen; the ADU bills show their own caveat", () => {
   const c = choice("hb2185");
   assert.ok(c.sensitivity_note?.startsWith("Sensitivity (D-287)"));
-  const shown = heroAnswer(a, c, "typical")!.caveats.find((x) => x.startsWith("Sensitivity"))!;
+  // D-486: it sits in the "Other ways to estimate this" block, named, not among the caveats
+  const h = heroAnswer(a, c, "typical")!;
+  assert.ok(!h.caveats.some((x) => x.startsWith("Sensitivity")));
+  const shown = h.other!.items.find((x) => x.what === "Census-basis uptake rate")!.text;
   assert.equal(shown, plain(c.sensitivity_note!));
   assert.doesNotMatch(shown, /\b[DE]-\d{2,3}\b/);
   // the note's words are all there: only the code and its brackets go

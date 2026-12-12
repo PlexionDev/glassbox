@@ -13,7 +13,7 @@ Reform brief · Glassbox · run <code><span class="n" data-src="run" data-path="
 
 Under current law, <span class="n" data-src="run" data-path="/baseline/five_year_total/p10" data-rule="sig2">120,000</span> to <span class="n" data-src="run" data-path="/baseline/five_year_total/p90" data-rule="sig2">170,000</span> homes are likely to be permitted over the same years (central estimate <span class="n" data-src="run" data-path="/baseline/five_year_total/p50" data-rule="sig2">140,000</span>); the central estimate above is <span class="n" data-src="run" data-path="/scenarios/2/increment_vs_baseline/five_year_total/p50" data-rule="pct_of" data-path2="/baseline/five_year_total/p50" data-dp="1">1.1%</span> of that.
 
-Economic conditions: typical. The <span class="k" data-lit="def">10-year</span> Treasury is held at <span class="n" data-src="run" data-path="/treasury_10y_used/pct" data-rule="dp1">4.3</span>% (its <span class="n" data-src="run" data-path="/treasury_10y_used/year" data-rule="exact">2025</span> average) and construction costs grow at the pace of home values (a gap of <span class="n" data-src="run" data-path="/conditions/cost_to_value_drift_pct" data-rule="exact">0</span>% a year). The estimate compares policies under a chosen economy; it does not forecast the cycle.
+Economic conditions: typical. The <span class="k" data-lit="def">10-year</span> Treasury is held at <span class="n" data-src="run" data-path="/treasury_10y_used/pct" data-rule="dp1">4.3</span>% (its <span class="n" data-src="run" data-path="/treasury_10y_used/year" data-rule="exact">2025</span> average) and construction costs grow at the pace of home values (a gap of <span class="n" data-src="run" data-path="/conditions/cost_to_value_drift_pct" data-rule="exact">0</span>% a year). It compares policies under one economy; it does not forecast the cycle.
 
 ## What is modelled
 
@@ -27,7 +27,7 @@ For this result: Removing the cost of spaces builders would no longer provide ra
 
 - Spaces required per home today: <span class="n" data-src="run" data-path="/scenarios/2/spaces_required_per_home/p50" data-rule="dp1">1.5</span>; spaces builders still provide when minimums are removed: <span class="n" data-src="run" data-path="/scenarios/2/spaces_built_anyway_per_home/p50" data-rule="dp1">1.0</span>.
 
-Eligible lots by county, demand absorption, values, costs and every county's increment are in the run file cited in the sources (pruned to the fields this brief reads); the full run is remade by the command below.
+Each county's inputs and increment are in the cited run file (pruned to what this brief reads); the command below remakes the full run.
 
 ### Year by year, additions over current law
 
@@ -166,7 +166,7 @@ Lenders and buyers often expect parking whatever the rules say. The estimate ass
 
 How tested: not back-tested; no past reform has been scored for this scenario.
 
-Where a scenario has retrocasts (line above), the method was back-tested on revised historical data at the dates of reforms that already happened, on data before each reform, and scored on what followed (docs/MODEL_AND_ASSUMPTIONS.md and the calibration card); some inputs are later releases than those public at each start or reform date, and parameters were tuned in this project (vintage audit). Results against published studies are labelled literature benchmark; designers knew the published conclusion (docs/LITERATURE-BENCHMARKS.md). The fresh cases (Raleigh, Grand Rapids) were scored once under the original fresh-case rule, with validation protocol two shown beside it: both fail, running high; their difference-in-differences gate is kept as registered, and its design tends toward "inconclusive": its pre-trend test compares the largest pre-reform swing over a long window, often spanning a housing bust, with half the smallest post-reform effect, which few cases pass.
+Where a scenario has retrocasts (line above), each ran on data from before its reform (in later releases, line above) and was scored on what followed (docs/MODEL_AND_ASSUMPTIONS.md, the calibration card and the vintage audit). Results against published studies are labelled literature benchmark; designers knew the published conclusion (docs/LITERATURE-BENCHMARKS.md). No reform case forecast before its outcome was known has passed yet: the fresh cases Raleigh and Grand Rapids, scored once (validation protocol two beside it), both fail, running high; their difference-in-differences gate is kept as registered, though its pre-trend test is strict and few cases pass it.
 
 ## Sources and vintages
 
@@ -207,6 +207,6 @@ Assumption files: <span class="n" data-src="run" data-path="/assumptions_version
 
 ## Reproduce and edit
 
-Downturn ranges are not widened for past bust years: that step was left out because its script touched sealed test data. Reproduce: run <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">24a8465808ea</span></code>, model code <code><span class="n" data-src="run" data-path="/reproduce/model_code_sha256" data-rule="str">f8f9e6babeabb1b4</span></code>: <code><span class="n" data-src="run" data-path="/reproduce/command" data-rule="str">make setup &amp;&amp; make data-live &amp;&amp; node cli/run.ts --state 42</span></code>.
+Downturn ranges are not widened for past bust years: that step used data kept back for later tests of the model. Reproduce: run <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">24a8465808ea</span></code>, model code <code><span class="n" data-src="run" data-path="/reproduce/model_code_sha256" data-rule="str">f8f9e6babeabb1b4</span></code>: <code><span class="n" data-src="run" data-path="/reproduce/command" data-rule="str">make setup &amp;&amp; make data-live &amp;&amp; node cli/run.ts --state 42</span></code>.
 
-Data mode: <span class="n" data-src="run" data-path="/reproduce/data_mode" data-rule="str">mixed</span>. <span class="n" data-src="run" data-path="/reproduce/note" data-rule="str">Live downloads can change when publishers revise data; the table checksums show whether yours match.</span> Editable assumptions: each in assumptions/ with its range, source and evidence label; pin one with --set &lt;id&gt;=&lt;value&gt; and rerun (the run ID changes).
+Data mode: <span class="n" data-src="run" data-path="/reproduce/data_mode" data-rule="str">mixed</span>. <span class="n" data-src="run" data-path="/reproduce/note" data-rule="str">Live downloads can change when publishers revise data; the table checksums show whether yours match.</span> Editable assumptions: in assumptions/, each with range, source and evidence label; pin one with --set &lt;id&gt;=&lt;value&gt; and rerun (new run ID).

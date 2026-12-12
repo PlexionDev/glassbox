@@ -33,7 +33,7 @@ test("the committed index is the one the folders give (coverage worked out from 
 test("Montana is held back with its plain label and has no bundle", () => {
   assert.ok(!index.states.some((s: J) => s.abbr === "MT"));
   const mt = index.not_covered.find((s: J) => s.abbr === "MT");
-  assert.equal(mt?.reason, "Montana is held back as a sealed test until after the product freeze.");
+  assert.equal(mt?.reason, "Montana's results are kept back for a later test of the model and are not shown yet.");
   assert.ok(!existsSync(join(B, "mt")));
 });
 

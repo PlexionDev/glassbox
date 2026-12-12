@@ -2,6 +2,7 @@
  *  and cleaner): the headline sentence, the 80% range drawn under it, one line on what the figure is, the two buttons
  *  (How was this made? and Find a district, only where the map draws areas), then the simulated futures, the comparison
  *  and years, the economy, caveats, the biggest driver and More. Every figure as before; text from lib/hero.ts. */
+import { OtherEstimates } from "../OtherEstimates.tsx";
 import type { ReactNode } from "react";
 import { formatCount } from "../../../lib/stats.ts";
 import { FACT_LABELS } from "../../../lib/knownFacts.ts";
@@ -107,6 +108,7 @@ export function HeroPanel({ answer, shown, onHow, onFind, findLabel, ctx, covera
           {billStatus && <p className="hero-bill-status" data-bill-status="died">{billStatus}</p>}
           {/* Paul's rulings of 2026-12-10: the plain label comes before the number; a result with headline false (missing
               middle, fees, parking, transit) is a scenario, so its sentence is never set as the big number */}
+          {a.already && <p className="hero-already-law" data-already-law="1">{a.already}</p>}
           {a.label && <ResultLabel label={a.label} className="hero-ruling-label" />}
           <h2 id="hero-answer" className={`hero-sentence${!a.headline ? " hero-sentence-scenario" : ""}`}>
             {a.lead}<span className="hero-median">{a.median}</span>{a.tail}{a.low} and {a.high}.
@@ -134,6 +136,7 @@ export function HeroPanel({ answer, shown, onHow, onFind, findLabel, ctx, covera
           </div>
           {a.known && <KnownFacts facts={a.known} className="hero-known" />}
           {a.caveats.map((c) => <p key={c} className="hero-caveat">{c}</p>)}
+          <OtherEstimates block={a.other} className="hero-other" />
           {a.driver && <p className="hero-driver">{a.driver}</p>}
           <More m={a.more} ctx={ctx} />
           {ctx && <HeroCombine state={ctx.state} billId={ctx.choice.id} economy={ctx.economy} />}

@@ -72,13 +72,13 @@ test("data line: the zoning share, borrowed or assumed, is added for missing mid
   assert.equal(dataFact({ tier: "T2", lots: { parcel: 6, of: 10 }, zoning: { kind: "assumed", n: 0, of: 10 } }), LOT_WORDS.most);
 });
 
-const BT: Backtests = { state: { all: "94.0%", bust1: "64.4%", bust2: "48.9%" }, county: { all: "78.0%", bust1: "74.1%", small: "39.1%", year: "91.0%" } };
+const BT: Backtests = { state: { all: "94.0%", wide: "74.9%", bust1: "64.4%", bust2: "48.9%" }, county: { all: "78.0%", bust1: "74.1%", small: "39.1%", year: "91.0%" } };
 test("track record: the baseline's measured back-test hit rate, by level", () => {
   assert.equal(trackFact({ kind: "baseline", level: "state" }), "Back-tested against past permit history.");
-  assert.equal(trackFact({ kind: "baseline", level: "state" }, { backtests: BT }), "Back-tested against past permit history: state ranges held the real count 94.0% of the time, but only 64.4% over years one to five and 48.9% over years two to six when those years ran into a bust.");
-  assert.equal(trackFact({ kind: "baseline", level: "county" }, { backtests: BT }), "Back-tested against past permit history: county ranges held the real count 78.0% of the time, 74.1% when the years ran into a bust, 39.1% for counties that permit fewer than twenty homes in five years, and 91.0% so far this year.");
+  assert.equal(trackFact({ kind: "baseline", level: "state" }, { backtests: BT }), "Back-tested against past permit history: state ranges held the real count 94.0% of the time in back-tests whose ranges used only what was known at each start, and 74.9% across all back-tests, where some ranges used later outcomes; but only 64.4% over years one to five and 48.9% over years two to six when those years ran into a bust.");
+  assert.equal(trackFact({ kind: "baseline", level: "county" }, { backtests: BT }), "Back-tested against past permit history: county ranges held the real count 78.0% of the time in back-tests whose ranges used only what was known at each start, 74.1% when the years ran into a bust, 39.1% for counties that permit fewer than twenty homes in five years, and 91.0% so far this year.");
   // a reform's line adds what the state ranges it rests on measured, and says its own range has no back-test
-  assert.equal(trackFact({ kind: "none" }, { backtests: BT }), `${TRACK_WORDS.none} The range of added homes has no back-test of its own; the state current-law ranges it rests on held the real count 94.0% of the time, but only 64.4% and 48.9% when the years ran into a bust.`);
+  assert.equal(trackFact({ kind: "none" }, { backtests: BT }), `${TRACK_WORDS.none} The range of added homes has no back-test of its own; the state current-law ranges it rests on held the real count 94.0% of the time in back-tests whose ranges used only what was known at each start (74.9% across all back-tests, where some ranges used later outcomes), but only 64.4% and 48.9% when the years ran into a bust.`);
 });
 
 test("track record: no past reform, and a lever's own check", () => {

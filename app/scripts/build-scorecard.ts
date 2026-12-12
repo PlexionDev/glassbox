@@ -238,7 +238,7 @@ export const REGISTERED: { key: string; name: string; reason: string }[] = [
 
 /** The fresh reform cases: cities whose reform was forecast blind and scored once. The line is shown only as true:
  *  the builder and the Rules Gate check that each listed test's committed result is the one stated. */
-const FRESH = { keys: ["E-196", "E-183", "E-182"], result: "Fail" as const, text: "No fresh reform case has passed yet: Raleigh, Grand Rapids and Spokane (Spokane a tuning case: its earlier figures informed a production setting before it was sealed), each forecast before its outcome was known, all failed." };
+const FRESH = { keys: ["E-196", "E-183", "E-182"], result: "Fail" as const, text: "No fresh reform case has passed yet: Raleigh, Grand Rapids and Spokane (Spokane a tuning case: its earlier figures informed a production setting before it was kept back as a test), each forecast before its outcome was known, all failed." };
 
 export function at(doc: unknown, ptr: string): unknown {
   let x = doc as Record<string, unknown>;
