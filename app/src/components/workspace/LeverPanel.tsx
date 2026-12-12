@@ -8,7 +8,7 @@
  * "Run full model" gives the exact command for any setting and the nearest stored full runs (this static site has no
  * server). Every figure comes from app/public/bundles/pa/levers.json (lib/levers.ts).
  */
-import { formatCount } from "../../../lib/stats.ts";
+import { formatCount, formatWhole } from "../../../lib/stats.ts";
 import {
   LEVER_GROUPS, OPT_DISTRICT_NOTE, OPT_SHARE_DEFINITION, POLICY_LEVERS, SEPARATE_LINES, commandFor, effectiveSettings, ledger, leverEvidence, optOutShareExample, optOutView, separateLines, settingText,
   type LeverId, type LeversFile, type Resolved, type Settings,
@@ -78,7 +78,7 @@ export function LeverPanel({ f, policy, policyLabel, user, onChange, onReset, re
             {opt && <p className="ws-note" data-seed-spread="1">Which towns opt out is one seeded choice. Across three such choices the central estimate for {areaName} is {opt.p50.map((x) => formatCount(x)).join(", ")} homes (the first is shown).</p>}
             {opt?.largestOut && <p className="ws-caveat" data-largest-out="1">In the choice of towns shown, {areaName}'s largest town, {opt.largestOut}, opts out.</p>}
             {opt && (geo.kind === "house" || geo.kind === "senate") && <p className="ws-note" data-opt-district="1">{OPT_DISTRICT_NOTE}</p>}
-            {resolved.kind === "exact" && <p>Your settings match a stored full model run (run {f.runs[resolved.run]!.run_id}, {formatCount(f.draws)} simulated futures). Figures marked "your assumptions" below come from it: an untested combination, not checked against past reforms.</p>}
+            {resolved.kind === "exact" && <p>Your settings match a stored full model run (run {f.runs[resolved.run]!.run_id}, {formatWhole(f.draws)} simulated futures). Figures marked "your assumptions" below come from it: an untested combination, not checked against past reforms.</p>}
             {resolved.kind === "approximate" && <>
               <p><strong>Approximate.</strong> No stored full run at exactly {settingText(resolved.lever, resolved.value)}; the figures are a straight line between the full runs at {resolved.nearest.map((n) => settingText(resolved.lever, n.value)).join(" and ")}.</p>
               {err && <p className="ws-note" data-emulator-error={resolved.lever}>How close the straight line is to the full model: on {err.checks.length} settings left out of the grid and run in full, the statewide median was off by at most {pct1(err.max_abs_rel_error_state[1])} (range ends: at most {pct1(err.max_abs_rel_error_state[0])} and {pct1(err.max_abs_rel_error_state[2])}); a county's median was typically off by {err.checks.map((c) => c.county_p50_median_abs_error).sort((a, b) => a - b)[Math.floor((err.checks.length - 1) / 2)]} homes and at most {Math.max(...err.checks.map((c) => c.county_p50_max_abs_error))} homes.</p>}

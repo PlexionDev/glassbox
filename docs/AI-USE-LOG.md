@@ -1966,3 +1966,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-12-12 | Claude Code / Claude Opus 5.5 | Merged f6/maphonest (D-519) into f5/build; make test gated by merge5 | Branch reviewed; tests and golden green on the merge |
 | 2026-12-12 | Claude Code / Claude Opus 5.5 | Merged f6/headline (D-486) into f5/build; make test gated by merge5 | Branch reviewed; tests and golden green on the merge |
 | 2026-12-12 | Claude Code / Claude Opus 5.5 | Merged f6/polish (D-487) into f5/build; make test gated by merge5 | Branch reviewed; tests and golden green on the merge |
+| 2026-12-12 | Claude Code / Claude Opus 5.5 | D-537 (f7/polishwins): display rounding of home counts with an R14 rule, the "Check a number" page and presenter mode; presentation only, no model change | Unit tests for the rule in TypeScript and Python, the claim checker and presenter mode against every shipped bundle; R14 and make test |

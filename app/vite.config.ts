@@ -83,6 +83,9 @@ export default defineConfig({
         outputs: resolve(root, "outputs/index.html"),
         states: resolve(root, "states/index.html"),
         scorecard: resolve(root, "scorecard/index.html"),
+        // D-537: check a number against a published result; presenter mode for a committee room
+        check: resolve(root, "check/index.html"),
+        present: resolve(root, "present/index.html"),
       },
     },
   },
