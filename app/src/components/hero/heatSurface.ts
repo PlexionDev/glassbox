@@ -1,10 +1,12 @@
 /**
- * The 3D map's heat-topo surface (front lane, D-4xx): one smooth relief whose height and colour both show the middle
- * estimate per square mile, smoothed between areas, in place of one column per area (Paul, 2026-12-10: "not so much a
- * single tower that looks like its creating exact estimates").
+ * The 3D map's heat-topo surface (front lane, D-4xx): one smooth relief in place of one column per area (Paul,
+ * 2026-12-10: "not so much a single tower that looks like its creating exact estimates"). On the national view its
+ * height and colour show each state's current-law median per square mile, smoothed between states. In a state (D-519)
+ * they show the chosen bill's added homes in each area, the middle estimate in that area's reading, never per square
+ * mile (which drew small, built-up areas hottest whatever the bill added there) and never above the area's own figure.
  *
- * How: each area's middle estimate (p50, read from the committed outputs as before) is divided by its land area and
- * painted into a grid over the region in Web Mercator (an exact scanline fill, one area id per cell). The grid is blurred
+ * How: each area's value (national: the state's median over its land area; a state: the area's middle estimate of added
+ * homes, read from the committed outputs as before) is painted into a grid over the region in Web Mercator (an exact scanline fill, one area id per cell). The grid is blurred
  * with a normalized convolution (the blur of value times inside, divided by the blur of inside), so the surface stays
  * inside the state and its edge is not pulled down by the empty land around it. The result is served to MapLibre as
  * Terrarium elevation tiles through a local protocol (maplibregl.addProtocol, nothing fetched), drawn as terrain with a
@@ -124,18 +126,47 @@ function boxV(s: Float32Array, d: Float32Array, w: number, h: number, r: number)
   }
 }
 
-/** The smoothed density for one set of area values (per area index; any unit), before scaling. */
-export function heatField(g: HeatGrid, values: ArrayLike<number>): Float32Array {
+/** The bill views' smoothing (D-519): a share of the grid's radius, so each area keeps its own figure except near its edges. */
+export const AREA_SOFTEN = 0.2;
+/** The bill views (D-519): softening never takes a cell below this share of its own area's figure (nor above all of it). */
+export const AREA_KEEP = 0.75;
+
+/**
+ * The smoothed field for one set of area values (per area index; any unit), before scaling.
+ * honest (D-519, the bill views): smoothing only softens each area's edges (AREA_SOFTEN of the radius), and every cell
+ * stays between AREA_KEEP of its own area's figure and all of it, so a neighbour's homes are never lent to an area (an
+ * area a bill adds no homes to stays flat) and a small area is not washed out by larger neighbours (the senator judge found Philadelphia drawn hottest under
+ * SB 1346, which reaches 0 homes there, from its neighbours' figures per square mile).
+ */
+export function heatField(g: HeatGrid, values: ArrayLike<number>, honest = false): Float32Array {
   const v = new Float32Array(g.w * g.h);
   for (let i = 0; i < v.length; i++) { const id = g.ids[i]!; if (id >= 0) v[i] = Math.max(0, values[id] ?? 0); }
-  const a = blur(v, g.w, g.h, g.radius);
-  for (let i = 0; i < a.length; i++) a[i] = g.inside[i]! > 1e-4 ? (a[i]! / g.inside[i]!) * g.edge[i]! : 0;
+  const r = honest ? Math.max(1, g.radius * AREA_SOFTEN) : g.radius;
+  const a = blur(v, g.w, g.h, r);
+  const inside = honest ? blur(Float32Array.from(g.ids, (id) => (id >= 0 ? 1 : 0)), g.w, g.h, r) : g.inside;
+  for (let i = 0; i < a.length; i++) {
+    let x = inside[i]! > 1e-4 ? a[i]! / inside[i]! : 0;
+    if (honest) x = g.ids[i]! >= 0 ? Math.min(v[i]!, Math.max(x, AREA_KEEP * v[i]!)) : 0;
+    a[i] = x * g.edge[i]!;
+  }
   return a;
 }
 export function fieldMax(f: Float32Array): number {
   let m = 0;
   for (let i = 0; i < f.length; i++) if (f[i]! > m) m = f[i]!;
   return m;
+}
+
+/**
+ * D-519: an area whose figure is under this share of the largest area's figure for the same choice is drawn flat and
+ * uncoloured, so an area a bill adds almost nothing to does not glow (Philadelphia's Senate districts, median 5 homes
+ * each under HB 2186 against up to 458 elsewhere).
+ */
+export const HEAT_FLOOR = 0.025;
+/** The bill views' area values with near-zero figures set to 0 (HEAT_FLOOR of this choice's largest area). */
+export function nearZeroOff(values: number[]): number[] {
+  const top = Math.max(0, ...values);
+  return values.map((v) => (v > 0 && v >= HEAT_FLOOR * top ? v : 0));
 }
 
 /** A surface ready to serve: heights 0..1 (square root of the share of the scale, so small figures still show). */

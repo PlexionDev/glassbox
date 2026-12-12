@@ -7,17 +7,23 @@
  * automatically, then adjusted by you". Clauses no rule matches are listed as not modelled. Uploaded text stays in
  * this browser (read with the File API, never sent anywhere).
  *
- * Upload lane (Paul's ruling): no figure shows while any clause is not modelled (even one), while any setting in use
- * lies outside what the lever or the stored grid holds (flagged beside the lever with the quote and the supported
- * range, never clamped), or while two clauses set one lever differently (both quotes side by side until the user picks
- * one, which turns the label to adjusted). Testing your own bill is for Pennsylvania: UploadAvailability says so in
+ * Upload lane (Paul's ruling): no figure shows while any setting in use lies outside what the lever or the stored grid
+ * holds (flagged beside the lever with the quote and the supported range, never clamped), or while two clauses set one
+ * lever differently (both quotes side by side until the user picks one, which turns the label to adjusted), or a ban or
+ * a requirement runs against what another clause allows. Lead's design (judging panel, round 2): when some clauses are
+ * not modelled, the figure shows for the clauses read, labelled "Covers only the parts listed below", with each clause
+ * not counted and why directly under the number. Only an ADU part may lead; missing middle, fees, parking and transit
+ * keep their plain labels first and are shown as scenarios. A text whose settings equal a stored bill's computes its
+ * own figure from its own settings and says the settings are the same. Testing your own bill is for Pennsylvania: UploadAvailability says so in
  * other states, with a link to Pennsylvania's upload, and ClauseReading runs the same written rules there with no
  * figure. No benchmark figure ever stands in for an uploaded bill.
  */
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { LEVER_GROUPS, settingText, type LeversFile } from "../../lib/levers.ts";
-import { AUTO_NOTE, CONTRADICTION_LINE, NOT_MODELLED_LINE, OUT_OF_RANGE_LINE, figureAllowed, figureGate, mapBill, mappedLabel, partsOf, sameNote, valueOf, type Edits, type Mapping } from "../../lib/billMapper.ts";
-import { baseOf, ownResult, type OwnState } from "../../lib/ownScenario.ts";
+import { AUTO_NOTE, CONTRADICTION_LINE, NOT_COUNTED_HEAD, OUT_OF_RANGE_LINE, PARTIAL_LABEL, figureAllowed, figureGate, mapBill, mappedLabel, partsOf, sameNote, sameStored, valueOf, type Edits, type Mapping } from "../../lib/billMapper.ts";
+import { baseOf, ownResult, type OwnResult, type OwnState } from "../../lib/ownScenario.ts";
+import { RESULT_LABELS, SCENARIO_NOTE, aduLikelyHigh, type Demoted } from "../../lib/resultLabels.ts";
+import { useLockedAdu } from "./workspace/RangeContext.tsx";
 import type { Geo } from "../../lib/workspace.ts";
 import { ResultBox } from "./OwnScenario.tsx";
 import { matchStoredBill, outcomeLine, sameBillLine, type BillTextsFile, type StoredBillText } from "../../lib/billText.ts";
@@ -29,8 +35,25 @@ export interface MappedBill { name: string; mapping: Mapping; edits: Edits; part
 /** Paul's ruling (option C), word for word on screen. */
 export const PA_ONLY_LINE = "Testing your own bill is available for Pennsylvania, our full-depth state.";
 export const CLAUSES_ONLY_NOTE = "Results need Pennsylvania's full lever set, which this state does not have yet.";
-/** The Pennsylvania upload: the workspace for Pennsylvania with "Map a bill's text" open. */
-export const paUploadHref = (base: string = import.meta.env.BASE_URL): string => `${base}workspace/?state=PA&upload=1`;
+/** The Pennsylvania upload: the workspace for Pennsylvania with "Map a bill's text" open at the top; a bill chosen on the
+ * front page is carried along (it stays selected in the workspace's question bar). */
+export const paUploadHref = (base: string = import.meta.env.BASE_URL, bill?: string | null): string => `${base}workspace/?state=PA${bill ? `&policy=${encodeURIComponent(bill)}` : ""}&upload=1`;
+
+/** Which starting point's result may lead (Paul's ruling of 2026-12-10): ADUs only. The rest are scenarios with their labels first. */
+const DEMOTED_BASE: Record<string, Demoted> = { middle: "missing_middle", fees: "fees", parking: "parking", tod: "tod" };
+/** The parts in the order shown: an ADU part first (it may lead), then the scenarios, then lines of their own. */
+export function partOrder(parts: OwnState[]): OwnState[] {
+  const rank = (b: string) => (b === "adu" ? 0 : b === "lots" ? 2 : 1);
+  return [...parts].sort((a, b) => rank(a.base) - rank(b.base));
+}
+/** The label a part's result carries before its number: ADU "likely high", a scenario's plain label, or none (lines of their own). */
+export function partLabel(base: string, adu: Parameters<typeof aduLikelyHigh>[0]): string | null {
+  if (base === "adu") return aduLikelyHigh(adu);
+  const d = DEMOTED_BASE[base];
+  return d ? RESULT_LABELS[d] : null;
+}
+/** Whether a part's result has a figure to show (a stored run, a straight line, or a line of its own). */
+const hasFigure = (r: OwnResult): boolean => (r.kind === "lines" ? r.lines.some((l) => !!l.figure) : r.kind !== "none" && !r.reason && !!r.figure);
 
 /** The mapped bill's parts only when a figure may show (Combine bills uses this, so a blocked bill adds no figure there). */
 export function partsForFigure(m: MappedBill | null, f: LeversFile | null): OwnState[] {
@@ -49,7 +72,15 @@ export function MappedBillView({ f, mapping, edits, onEdits, geo, areaName, onOp
   const label = mappedLabel(edits);
   const gate = figureGate(mapping, edits, f);
   const parts = partsOf(mapping, edits);
-  const results = f && figureAllowed(f, gate, clausesOnly) ? parts.map((p) => ({ p, r: ownResult(f, p, geo, areaName) })) : [];
+  const adu = useLockedAdu();
+  // a stored bill's own text: its reviewed answer shows above, so the written rules' reading adds no figure of its own
+  const results = f && figureAllowed(f, gate, clausesOnly || sameBill !== null) ? partOrder(parts).map((p) => ({ p, r: ownResult(f, p, geo, areaName) })) : [];
+  // lead's design (judging panel, round 2): a figure for the clauses read, labelled, with what it leaves out right under it
+  const noFig = results.filter(({ r }) => !hasFigure(r)).map(({ p, r }) => ({ base: p.base, why: r.kind === "none" ? "no stored full run holds this combination of settings, so this part is not in the figure." : r.reason ?? "no stored figure for this part." }));
+  const partial = results.length > 0 && (gate.partial || noFig.length > 0);
+  const counted = mapping.proposals.filter((p) => p.lever && valueOf(p, edits) !== false && valueOf(p, edits) !== null && !noFig.some((x) => x.base === p.base))
+    .map((p) => ({ id: p.id, quote: p.quote, text: `${LEVER_GROUPS.find((x) => x.control?.lever === p.lever)?.label ?? p.lever}: ${settingText(p.lever!, valueOf(p, edits) as string | number)}.` }));
+  const sameAs = (p: OwnState): string | null => (sameBill === null ? sameStored(p) : null);
   const set = (id: string, v: string | number | false) => onEdits({ ...edits, [id]: v });
   const levers = mapping.proposals.filter((p) => p.lever || p.note);
   const flagOf = (id: string) => gate.outOfRange.find((x) => x.id === id);
@@ -111,7 +142,7 @@ export function MappedBillView({ f, mapping, edits, onEdits, geo, areaName, onOp
           </div>
         </div>
       ))}
-      {mapping.notModelledTotal > 0 && (
+      {mapping.notModelledTotal > 0 && !results.length && (
         <details className="ws-table" data-not-modelled-clauses="1" open>
           <summary>Not modelled: {mapping.notModelledTotal === 1 ? "one clause" : `${mapping.notModelledTotal} clauses`}</summary>
           <ul className="upl-list">{mapping.notModelled.map((n, i) => <li key={i}><q className="upl-quote">{n.quote}</q> <span className="ws-note">Not modelled: {n.why}.</span></li>)}</ul>
@@ -120,22 +151,46 @@ export function MappedBillView({ f, mapping, edits, onEdits, geo, areaName, onOp
       )}
       {!clausesOnly && !gate.noLever && !gate.show && (
         <div role="status" data-no-figure="1">
-          {gate.notModelled > 0 && <p className="ws-caveat" data-no-figure-why="not-modelled">{NOT_MODELLED_LINE}</p>}
           {gate.outOfRange.length > 0 && <p className="ws-caveat" data-no-figure-why="out-of-range">{OUT_OF_RANGE_LINE}</p>}
-          {gate.sameAs.filter((n) => n !== sameBill).map((n) => <p key={n} className="ws-caveat" data-no-figure-why="same-as" data-same-as={n}>{sameNote(n)} No figure is shown here: a stored bill's figure never stands in for pasted text.</p>)}
           {gate.contradictions.some((c) => c.pickable) && <p className="ws-caveat" data-no-figure-why="contradiction">{CONTRADICTION_LINE}</p>}
           {gate.contradictions.some((c) => !c.pickable) && <p className="ws-caveat" data-no-figure-why="conflict">No figure is shown because one part of this bill bans, limits or requires against what another part allows.</p>}
         </div>
       )}
-      {results.map(({ p, r }) => (
-        <div key={p.base} className="upl-part" data-mapped-part={p.base}>
-          <h4 className="ws-h4">{baseOf(p.base).label}</h4>
-          <ResultBox r={r} labelOverride={r.kind === "approximate" ? `${label} (approximate)` : label}
-            />
-          {onOpen && <button type="button" className="ws-more" onClick={() => onOpen(p)} data-open-own={p.base}>Adjust these settings in Build your own scenario</button>}
+      {results.length > 0 && (
+        <div className="upl-results" data-mapped-results="1" data-partial={partial ? "1" : "0"}>
+          {results.map(({ p, r }, i) => {
+            const lead = p.base === "adu";
+            const plain = partLabel(p.base, adu);
+            return (
+              <div key={p.base} className="upl-part" data-mapped-part={p.base} data-part-role={lead ? "lead" : p.base === "lots" ? "lines" : "scenario"}>
+                <h4 className="ws-h4">{baseOf(p.base).label}{!lead && p.base !== "lots" ? " (a scenario, not a headline result)" : ""}</h4>
+                {plain && <p className="ws-caveat" data-result-label={p.base}>{plain}</p>}
+                {!lead && p.base !== "lots" && <p className="ws-note">{SCENARIO_NOTE}</p>}
+                {partial && <p className="ws-badge ws-badge-yours" data-partial-label="1">{i === 0 ? PARTIAL_LABEL : `${PARTIAL_LABEL.replace(/below$/, "under the first figure")}`}</p>}
+                <ResultBox r={r} labelOverride={r.kind === "approximate" ? `${label} (approximate)` : label}
+                  howOverride={r.kind === "official" ? "A stored full model run at the settings read from this text." : r.kind === "exact" ? "A stored full model run at exactly the settings read from this text (an untested combination, not checked against past reforms)." : undefined} />
+                {i === 0 && partial && (
+                  <div className="upl-coverage" data-coverage="1">
+                    {counted.length > 0 && <>
+                      <p className="ws-note"><strong>Counted in this figure:</strong></p>
+                      <ul className="upl-list" data-counted="1">{counted.map((c) => <li key={c.id}>{c.text} <q className="upl-quote">{c.quote}</q></li>)}</ul>
+                    </>}
+                    <p className="ws-note"><strong>{NOT_COUNTED_HEAD}:</strong></p>
+                    <ul className="upl-list" data-not-counted="1">
+                      {mapping.notModelled.map((n, k) => <li key={`c${k}`} data-not-counted-clause={n.clause}><q className="upl-quote">{n.quote}</q> <span className="ws-note">{n.why}.</span></li>)}
+                      {noFig.map((x) => <li key={`p${x.base}`} data-not-counted-part={x.base}>{baseOf(x.base).label}: <span className="ws-note">{x.why}</span></li>)}
+                    </ul>
+                    {mapping.notModelled.length < mapping.notModelledTotal && <p className="ws-note">The rest are in the official text.</p>}
+                  </div>
+                )}
+                {sameAs(p) && <p className="ws-note" data-same-as={sameAs(p)}>{sameNote(sameAs(p)!)}</p>}
+                {onOpen && <button type="button" className="ws-more" onClick={() => onOpen(p)} data-open-own={p.base}>Adjust these settings in Build your own scenario</button>}
+              </div>
+            );
+          })}
+          {results.length > 1 && <p className="ws-caveat">This bill touches more than one kind of change. Each is shown alone; combining them is under "Combine bills".</p>}
         </div>
-      ))}
-      {results.length > 1 && <p className="ws-caveat">This bill touches more than one kind of change. Each is shown alone; combining them is under "Combine bills".</p>}
+      )}
     </div>
   );
 }

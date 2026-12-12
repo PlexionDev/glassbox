@@ -37,6 +37,7 @@ import { LENS_NAMES, OUTCOME_WORDS, type LensArea } from "../lib/funnel.ts";
 import { decodeLensArea } from "../lib/lensFormat.ts";
 import { stripPlanningDeep } from "../lib/plain.ts";
 import { rulingsProblems } from "../lib/rulings.ts";
+import { DISTRICT_SPLIT, DISTRICT_SPLIT_LIMIT } from "../lib/select.ts";
 
 /** The states built before the rollout; they get the label requirement once the labels lane's wording is merged. */
 const EARLIER_STATES = new Set(["PA", "NH", "IN", "KS", "OK"]);
@@ -667,7 +668,8 @@ export function allocationOf(run: AnyRec): { experiment: string; decision?: stri
 export function districtNote(alloc: { experiment: string; decision?: string } | null): string {
   const tail = "so each range is the district's own and districts add to the state total in every draw; district medians do not add to the state median.";
   if (!alloc) return `District figures (D-205): each county's added homes, draw by draw, shared out to its districts by population (ACS), ${tail} Homes are spread over a county's people, not placed where lots or transit are.`;
-  if (alloc.experiment === "E-181") return `District figures (D-205; split ${alloc.experiment}${alloc.decision ? `, ${alloc.decision}` : ""}): each county's added homes, draw by draw, shared out to its districts by where homes were built in the county in recent years (Census building permits by place), with a range from how far that rule missed in an earlier period, ${tail} Homes are placed by where building happened before, not where eligible lots or transit stops are.`;
+  // D-519: the same string as every other surface (app/lib/select.ts)
+  if (alloc.experiment === "E-181") return `District figures (D-205; split ${alloc.experiment}${alloc.decision ? `, ${alloc.decision}` : ""}): ${DISTRICT_SPLIT} ${DISTRICT_SPLIT_LIMIT}`;
   throw new Error(`no district note for the within-county split ${alloc.experiment}: add its wording to districtNote (app/scripts/build-bundles.ts)`);
 }
 
@@ -723,6 +725,13 @@ export function pairedDifference(s: StateConfig, x: { id: string; a: string; b: 
     districts };
 }
 
+/** D-519: what the run's district shares of each county were built from (district_increments.share_source, D-461). */
+export function shareWords(run: AnyRec): string {
+  const src = (run.district_increments as AnyRec | undefined)?.share_source;
+  return src === "2020 census block crosswalk" ? "2020 census block populations, by legislative district"
+    : typeof src === "string" && src.startsWith("ACS") ? "ACS county parts, by legislative district" : "by legislative district";
+}
+
 export function buildDistricts(s: StateConfig, runs: Record<string, { run: AnyRec }>, answers: AnswersFile, created: string, shapes: { dir: string; countyShares: Record<Chamber, Record<string, Record<string, number>>> } | null,
   drawsFor: (runKey: string) => DistrictDrawsDoc | null = () => null) {
   const d = s.districts!;
@@ -770,7 +779,7 @@ export function buildDistricts(s: StateConfig, runs: Record<string, { run: AnyRe
   // A district-id or vintage mismatch would show as a large gap: refuse rather than publish shapes for other districts.
   if (gap && gap.max > SHARE_GAP_LIMIT) throw new Error(`${s.abbr}: the run's district shares differ from the D-081 crosswalk by ${(100 * gap.max).toFixed(1)} share points (${gap.at}), over the ${100 * SHARE_GAP_LIMIT}-point limit`);
   const shapeNote = shapes
-    ? `District boundaries: Census TIGER/Line 2026 state legislative districts (the plans for the 2026 session; public domain), simplified for display (about 50 m; not for legal boundary use), from make districts (D-081). The county shares used here (ACS, by legislative district) differ from the 2020-block crosswalk of the drawn plans by at most ${(100 * gap!.max).toFixed(1)} percentage points (${gap!.at}; ${gap!.pairs} district-county pairs).`
+    ? `District boundaries: Census TIGER/Line 2026 state legislative districts (the plans for the 2026 session; public domain), simplified for display (about 50 m; not for legal boundary use), from make districts (D-081). The county shares used here (${shareWords(geo)}) differ from the 2020-block crosswalk of the drawn plans by at most ${(100 * gap!.max).toFixed(1)} percentage points (${gap!.at}; ${gap!.pairs} district-county pairs).`
     : "District shapes are not in this bundle (make districts, then uv run python -m districts.app_shapes, builds them).";
   const manifest = {
     schema_version: "0.1", fixture: false, run_id: ref.run_id, model_version: ref.model_code_sha256, freeze_tag: (treeClean(ROOT, CODE_PATHS) ? freezeTagAtHead(ROOT) : null) ?? "not frozen (development run before the model freeze)", // D-229: the tag once frozen, code unchanged from it

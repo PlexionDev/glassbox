@@ -19,7 +19,7 @@ import { ECONOMY_LABEL, TOD_LAND_PRICE, zoningLine, type AnswersFile, type Choic
 import type { Bundle, Chamber } from "../../../lib/contract.ts";
 import { fetchReader, loadBundle } from "../../../lib/loader.ts";
 import { formatCount } from "../../../lib/stats.ts";
-import { DISTRICT_CAVEAT, showDistrictCaveat, statFor } from "../../../lib/select.ts";
+import { DISTRICT_CAVEAT, DISTRICT_SPLIT_LINE, showDistrictCaveat, statFor } from "../../../lib/select.ts";
 import {
   E191_NOTE, MAP_LEVELS, MEASURES, NOT_AVAILABLE, REACH_READINGS, UNCERTAIN_REACH, WORKSPACE_STATES, areaCsv, levelsFor, nhAreaRows, paAreaRows, panelSources, reachOf, stateRows,
   type AreaRow, type HeroFile, type MapLevel, type Measure, type Place, type StateAbbr,
@@ -62,7 +62,7 @@ import { OwnScenario } from "../OwnScenario.tsx";
 import { BillUpload, ClauseReading, UploadAvailability, partsForFigure, type MappedBill } from "../BillUpload.tsx";
 import { ScenarioStack } from "../ScenarioStack.tsx";
 import { DistrictMembers, useMembers } from "../DistrictMembers.tsx";
-import { mappedLabel } from "../../../lib/billMapper.ts";
+import { PARTIAL_LABEL, figureGate, mappedLabel } from "../../../lib/billMapper.ts";
 import { useCombos } from "../CombinedPanel.tsx";
 import { ownQuery, parseOwn, type OwnState } from "../../../lib/ownScenario.ts";
 import { SITE_LINKS } from "../siteLinks.ts";
@@ -189,7 +189,8 @@ function WorkspaceView() {
   const [uploadShown, setUploadShown] = useState(uploadOpen || testBill);
   useEffect(() => {
     if (!uploadOpen || uploadScrolled) return;
-    const el = document.getElementById("ws-upload");
+    // the leading card (its scroll margin clears the sticky question bar), or elsewhere the upload section itself
+    const el = document.getElementById("ws-own") ?? document.getElementById("ws-upload");
     if (el) { el.scrollIntoView(); setUploadScrolled(true); }
   });
   const st = rawView.state as StateAbbr;
@@ -232,7 +233,7 @@ function WorkspaceView() {
     if (!(testBill || uploadOpen) || !ready) return;
     const t = window.setTimeout(() => {
       const d = document.getElementById("ws-upload");
-      d?.scrollIntoView({ block: "start" });
+      (document.getElementById("ws-own") ?? d)?.scrollIntoView({ block: "start" });
       d?.querySelector<HTMLTextAreaElement>("textarea")?.focus({ preventScroll: true });
     }, 50);
     return () => window.clearTimeout(t);
@@ -276,7 +277,7 @@ function WorkspaceView() {
   const districtNote = district ? st === "PA"
     ? view.policy === "tod"
       ? "District figures: each county's simulated transit homes are split over its district parts by the homes near major stops, the same basis as the funnel, so a district with no station area gets none."
-      : "District figures: each county's simulated homes are split over its district parts by where homes were built, as in the published district results."
+      : DISTRICT_SPLIT_LINE
     : `${plainCodes((nhB.manifest.note ?? "").split(". ")[0] ?? "")}.${showDistrictCaveat(nhB.manifest) ? ` ${plainCodes(DISTRICT_CAVEAT)}.` : ""}`
     : null;
 
@@ -401,6 +402,34 @@ function WorkspaceView() {
   const turnRows = st === "PA" ? paTurnRows(ws, view.geo, view.policy, view.economy, choice?.mechanism ?? null) : nhTurnRows(nh, nhB, view.geo, choice, view.economy);
   const compare: CompareSide[] = choice ? [sideFor(view.policy, wsE, resolved.kind), ...(cmpId ? [sideFor(cmpId as PolicyId, ws, "official")] : [])] : [];
 
+  // "Test your bill text" (upload=1, or #test-bill): the paste box leads the page, above the answer card
+  const uploadMode = (uploadOpen || testBill) && st === "PA";
+  const buildOwn = st === "PA" && lv ? (
+            <details className="ws-own-part" open={!!own}>
+              <summary className="ws-h3">Build your own scenario</summary>
+              <OwnScenario f={lv} state={own} onChange={setOwn} geo={view.geo} areaName={name} />
+            </details>
+  ) : null;
+  const ownSection = st === "PA" ? (
+          <section className={`ws-card ws-own${uploadMode ? " ws-own-lead" : ""}`} id="ws-own" aria-labelledby="ws-own-title">
+            <h2 id="ws-own-title" className="ws-h2">{uploadMode ? "Test your bill text" : "Build your own, map a bill's text, combine bills"}</h2>
+            {uploadMode && <p className="ws-sub" data-upload-intro="1">Paste your bill's text in the box below; the figure comes from its own clauses.{choice ? ` ${policyLabel}, the bill you chose, stays selected: its own answer is in the card below.` : ""}</p>}
+            <p className="ws-sub">Figures here are for {name} where the stored runs hold them; otherwise the whole state, labelled.</p>
+            {!uploadMode && buildOwn}
+            <details className="ws-own-part" id="ws-upload" open={uploadShown || !!mapped} onToggle={(e) => setUploadShown(e.currentTarget.open)}>
+              <summary className="ws-h3">Map a bill's text</summary>
+              <BillUpload f={lv} geo={view.geo} areaName={name} value={mapped} onChange={setMapped} base={BASE}
+                reviewed={(p) => <>
+                  <p className="own-figure" data-reviewed-figure={p}>Added homes over five years in {name}, {ECONOMY_LABEL[view.economy].toLowerCase()} economy, relative to current law: {ws ? qText(triple(forecastFor(ws, view.geo, p as PolicyId, view.economy)?.addedFive ?? null)) : <span className="ws-na">{NOT_AVAILABLE}</span>}.</p>
+                </>} onOpen={(x) => { setOwn(x); document.getElementById("ws-own")?.scrollIntoView(); }} />
+            </details>
+            {uploadMode && buildOwn}
+            <details className="ws-own-part">
+              <summary className="ws-h3">Combine bills</summary>
+              <ScenarioStack combos={combos} f={lv} own={own} mapped={partsForFigure(mapped, lv)} mappedBlocked={!!mapped && partsForFigure(mapped, lv).length === 0} mappedLabel={mapped ? `${mappedLabel(mapped.edits)}${figureGate(mapped.mapping, mapped.edits, lv).partial ? `. ${PARTIAL_LABEL.replace(/below$/, "under Map a bill's text")}` : ""}` : undefined} geo={view.geo} areaName={name} />
+            </details>
+          </section>
+  ) : null;
   return (
     <SourcesContext.Provider value={{ all: allSources, setAll: setAllSources }}>
     <div className="ws">
@@ -469,6 +498,7 @@ function WorkspaceView() {
         {yours && <> <strong className="ws-yours-flag" data-yours="true">Your assumptions are on.</strong> <button type="button" className="ws-linkish" onClick={reset} data-reset="scope">Back to official</button></>}</p>
       </section>
 
+      {uploadMode && ownSection}
       <section className={`ws-card ws-answer ${yours ? "ws-answer-yours" : ""}`} id="ws-answer" aria-labelledby="ws-answer-title">
         {/* Paul (2026-12-10): missing middle, fees, parking and transit leave the headline: the heading names the scenario,
             the plain label comes before any number, and the figure follows as a scenario line */}
@@ -567,27 +597,7 @@ function WorkspaceView() {
           <PanelSources panel="policy" figure={`${name}: ${policyLabel ?? "current law"}, policy options`} lines={[read(src.levers)]} />
         </section>
 
-        {st === "PA" && (
-          <section className="ws-card ws-own" id="ws-own" aria-labelledby="ws-own-title">
-            <h2 id="ws-own-title" className="ws-h2">Build your own, map a bill's text, combine bills</h2>
-            <p className="ws-sub">Figures here are for {name} where the stored runs hold them; otherwise the whole state, labelled.</p>
-            <details className="ws-own-part" open={!!own}>
-              <summary className="ws-h3">Build your own scenario</summary>
-              <OwnScenario f={lv} state={own} onChange={setOwn} geo={view.geo} areaName={name} />
-            </details>
-            <details className="ws-own-part" id="ws-upload" open={uploadShown || !!mapped} onToggle={(e) => setUploadShown(e.currentTarget.open)}>
-              <summary className="ws-h3">Map a bill's text</summary>
-              <BillUpload f={lv} geo={view.geo} areaName={name} value={mapped} onChange={setMapped} base={BASE}
-                reviewed={(p) => <>
-                  <p className="own-figure" data-reviewed-figure={p}>Added homes over five years in {name}, {ECONOMY_LABEL[view.economy].toLowerCase()} economy, relative to current law: {ws ? qText(triple(forecastFor(ws, view.geo, p as PolicyId, view.economy)?.addedFive ?? null)) : <span className="ws-na">{NOT_AVAILABLE}</span>}.</p>
-                </>} onOpen={(x) => { setOwn(x); document.getElementById("ws-own")?.scrollIntoView(); }} />
-            </details>
-            <details className="ws-own-part">
-              <summary className="ws-h3">Combine bills</summary>
-              <ScenarioStack combos={combos} f={lv} own={own} mapped={partsForFigure(mapped, lv)} mappedBlocked={!!mapped && partsForFigure(mapped, lv).length === 0} mappedLabel={mapped ? mappedLabel(mapped.edits) : undefined} geo={view.geo} areaName={name} />
-            </details>
-          </section>
-        )}
+        {!uploadMode && ownSection}
         {st !== "PA" && (
           <section className="ws-card ws-own" id="ws-upload" aria-labelledby="ws-upload-title" data-upload-elsewhere={st}>
             <h2 id="ws-upload-title" className="ws-h2">Test your own bill</h2>

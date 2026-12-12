@@ -1,6 +1,7 @@
 """District inputs for every covered state and DC (districts states lane): the committed district index matches the
-seat table, every members file maps to real district ids, and (where the local build exists) each state's app shapes
-cover every district within the size budget and the crosswalk shares add to 1. No network. Montana is sealed: skipped."""
+seat table, every members file maps to real district ids, each state's app shapes cover every district within the size
+budget (from the committed summary of the git-ignored build outputs, D-519, so this runs in CI; checked against the
+outputs where built), and (where the local build exists) the crosswalk shares add to 1. No network. Montana is sealed."""
 
 from __future__ import annotations
 
@@ -11,7 +12,7 @@ import polars as pl
 import pytest
 
 from bills import members
-from districts.app_shapes import BUDGET_BYTES
+from districts.app_shapes import BUDGET_BYTES, SUMMARY, summarize
 from districts.build import load_seats
 from districts.district_index import load
 
@@ -21,6 +22,23 @@ SEATS = load_seats()
 COVERED = sorted(INDEX["states"])
 SHAPES = ROOT / "outputs" / "app-districts"
 FULL = ROOT / "data" / "processed" / "districts"
+# D-519: the outputs are git-ignored; the committed summary carries what these tests check, so they run in CI.
+BUILT = json.loads(SUMMARY.read_text())["states"]
+
+
+def built(st: str) -> dict:
+    """The state's build outputs as the tests check them: from outputs/app-districts where built (and then the committed
+    summary must be their own), else from the committed summary."""
+    real = summarize(SHAPES / st.lower())
+    if real is not None:
+        assert BUILT.get(st) == real, f"{st}: districts/app_districts_summary.json is stale (uv run python -m districts.app_shapes --summary)"
+        return real
+    assert st in BUILT, f"{st}: not in districts/app_districts_summary.json"
+    return BUILT[st]
+
+
+def test_summary_covers_every_covered_state():
+    assert sorted(BUILT) == COVERED and "MT" not in BUILT
 
 
 def test_index_covers_every_state_and_dc_but_montana():
@@ -69,18 +87,16 @@ def test_members_map_to_index_districts(st):
 
 @pytest.mark.parametrize("st", COVERED)
 def test_app_shapes_cover_every_district_within_budget(st):
-    d = SHAPES / st.lower()
-    if not (d / "shapes.json").exists():
-        pytest.skip("run `uv run python -m districts.app_shapes --all` first (needs make districts)")
-    shapes = json.loads((d / "shapes.json").read_text())
-    rows = json.loads((d / "districts.json").read_text())
+    b = built(st)
+    assert set(b["chambers"]) == set(INDEX["states"][st]["chambers"]), st
     for ch, c in INDEX["states"][st]["chambers"].items():
         want = {x[0] for x in c["districts"]}
-        assert {f["properties"]["district"] for f in shapes["features"] if f["properties"]["chamber"] == ch} == want, (st, ch)
-        assert {r["district"] for r in rows if r["chamber"] == ch} == want, (st, ch)
-        assert {r["chamber_label"] for r in rows if r["chamber"] == ch} == {c["label"]}, (st, ch)
-    assert (d / "shapes.json").stat().st_size <= BUDGET_BYTES, st
-    assert all(f["geometry"]["coordinates"] for f in shapes["features"]), st
+        assert set(b["chambers"][ch]["shape_ids"]) == want, (st, ch)
+        assert len(b["chambers"][ch]["shape_ids"]) == len(want), (st, ch, "one shape per district")
+        assert set(b["chambers"][ch]["table_ids"]) == want, (st, ch)
+        assert b["chambers"][ch]["labels"] == [c["label"]], (st, ch)
+    assert b["shapes_bytes"] <= BUDGET_BYTES, st
+    assert b["shapes_have_coordinates"], st
 
 
 @pytest.mark.skipif(not (FULL / "sld_crosswalk.parquet").exists(), reason="run `make districts` first (large download)")
@@ -96,15 +112,15 @@ def test_crosswalk_county_shares_sum_to_one_for_every_covered_state():
 @pytest.mark.parametrize("st", COVERED)
 def test_county_shapes_cover_every_county_within_budget(st):
     from districts.county_shapes import BUDGET_BYTES as COUNTY_BUDGET
-    p = SHAPES / st.lower() / "counties.json"
-    if not p.exists():
-        pytest.skip("run `uv run python -m districts.county_shapes --all` first (needs the Census county file on disk)")
-    fc = json.loads(p.read_text())
+    c = built(st).get("counties")
+    assert c is not None, f"{st}: no counties.json (uv run python -m districts.county_shapes --all)"
     fips = INDEX["states"][st]["fips"]
-    ids = [f["properties"]["geoid"] for f in fc["features"]]
+    ids = c["geoids"]
     assert ids and len(ids) == len(set(ids)) and all(i.startswith(fips) and len(i) == 5 for i in ids), st
-    assert all(f["geometry"]["coordinates"] and f["properties"]["name"] for f in fc["features"]), st
-    assert p.stat().st_size <= COUNTY_BUDGET, st
+    assert c["complete"], st
+    assert c["bytes"] <= COUNTY_BUDGET, st
+    # every county the crosswalk shares out has a shape (the committed shares, CI as well as local)
+    assert set(built(st).get("county_share_geoids", [])) <= set(ids), st
     if (FULL / "sld_crosswalk.parquet").exists():  # CT: its 8 former counties, as the runs and the crosswalk use
         cw = set(pl.scan_parquet(FULL / "sld_crosswalk.parquet")
                  .filter((pl.col("state_fips") == fips) & (pl.col("target_type") == "county"))
@@ -113,13 +129,10 @@ def test_county_shapes_cover_every_county_within_budget(st):
 
 
 def test_connecticut_counties_are_its_eight_former_counties():
-    p = SHAPES / "ct" / "counties.json"
-    if not p.exists():
-        pytest.skip("run `uv run python -m districts.county_shapes --fetch-2020` and `--state CT` first")
-    ids = [f["properties"]["geoid"] for f in json.loads(p.read_text())["features"]]
+    b = built("CT")
+    ids = b["counties"]["geoids"]
     assert ids == [f"09{c:03d}" for c in range(1, 16, 2)]
-    shares = json.loads((SHAPES / "ct" / "county_shares.json").read_text())["chambers"]
-    assert {g for ch in shares.values() for d in ch.values() for g in d} == set(ids)
+    assert set(b["county_share_geoids"]) == set(ids)
 
 
 @pytest.mark.skipif(not (FULL / "sld_crosswalk.parquet").exists(), reason="run `make districts` first (large download)")
