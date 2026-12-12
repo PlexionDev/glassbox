@@ -68,6 +68,8 @@ def main() -> None:
     ap.add_argument("--published", default=None, help="folder of the published extracts to compare with (default docs/generated/runs)")
     ap.add_argument("--only", default=None, help="comma-separated state abbreviations (D-535): run, compare and write only "
                     "these; Montana is refused (sealed), and the check record is left as it is")
+    ap.add_argument("--same-or-stop", action="store_true", help="with --write: an extract that already exists must come out "
+                    "byte for byte the same; any difference stops the run before anything is written (D-535)")
     a = ap.parse_args()
     codes = dict(CODE)
     if a.only is not None:
@@ -144,7 +146,11 @@ def main() -> None:
                 "run_id": r5["run_id"],
                 "state_fips": r5["state_fips"],
             }
-            pub.write_text(json.dumps(ext, indent=1, ensure_ascii=False) + "\n")
+            text = json.dumps(ext, indent=1, ensure_ascii=False) + "\n"
+            if a.same_or_stop and pub.exists() and pub.read_text() != text:
+                raise SystemExit(f"{abbr}: the rebuilt extract differs from the committed {pub.relative_to(ROOT)}; nothing more written")
+            if not (a.same_or_stop and pub.exists()):
+                pub.write_text(text)
             written.append(abbr)
         rows.append(row)
     if a.only is not None:  # a partial publish leaves the all-states check record untouched (it is not read either)
