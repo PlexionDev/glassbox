@@ -3139,6 +3139,9 @@ def render_all(load) -> tuple[dict[str, str], dict[str, Src]]:
         where = f"hearing-cards/{bill}"
         out[f"{HEARING_DIR}/{bill}.md"] = render_md(card, where)
         out[f"{HEARING_DIR}/{bill}.html"] = render_html(card, where, "hearing", HEARING_CSS + "\n")
+    lt = doc_without_codes(legislator_table(hc))  # lane f7/handon (D-531): the legislator's one-table comparison
+    out[f"{LEGISLATOR_DIR}/{LEGISLATOR_STEM}.md"] = render_md(lt, "legislator-comparison")
+    out[f"{LEGISLATOR_DIR}/{LEGISLATOR_STEM}.html"] = render_html(lt, "legislator-comparison", LEGISLATOR_CLASS, LEGISLATOR_CSS + "\n")
     out[PSC_MD] = render_md(psc, "policy-scenario-comparison")
     out[PSC_HTML] = render_html(psc, "policy-scenario-comparison", PSC_CLASS, PSC_PRINT_CSS + "\n")
     return out, all_src
@@ -3205,6 +3208,91 @@ def hearing_card(c: Ctx, bill: str) -> Doc:
     brief = {"hb2186": "pa-hb2186", "sb1346": "pa-sb1346", "hb2185": "pa-hb2185", "hb2155": "pa-parking"}[bill]
     doc.add("p", ["Every figure traces to its run file. Fuller treatment: ", Link("bill brief", f"../{brief}/brief.html"),
                   "; the Policy Scenario Comparison compares all four bills."], "meta")
+    # lane f7/handon (D-531): the run ID in the footer, and where the per-district hearing brief is made
+    doc.add("p", ["For one district and its member, with three likely questions and their answers, use Hearing brief on the district "
+                  "card in the app. Run ", c.n(src, "/run_id", "str", code=True), "."], "meta")
+    return doc
+
+
+# --------------------------------------------------------------------------- legislator table (lane f7/handon, D-531)
+# One printable page for a member (second judging round, house member item 6): one row per reform, one sentence each, a
+# label before every figure, and a line on which clauses add the most homes. Paul's rulings of 2026-12-10 hold: the ADU
+# bills lead with the "likely high" label; missing middle, fees, parking and transit are scenarios in their own table,
+# with their exact labels (app/display_rules.json result_labels, never typed here), never ranked against the bills or each
+# other, so transit is never ranked largest. Every number is an anchor to the files the comparison reads (PSC_RELS).
+LEGISLATOR_DIR = f"{GEN}/legislator-comparison"
+LEGISLATOR_STEM = "legislator-table"
+LEGISLATOR_CLASS = "legislator"
+LEGISLATOR_CSS = (f"body.{LEGISLATOR_CLASS} {{ font-size: 10.5pt; line-height: 1.3; }} body.{LEGISLATOR_CLASS} table {{ font-size: 9.5pt; line-height: 1.25; width: 100%; }}\n"
+                  f"body.{LEGISLATOR_CLASS} th:nth-child(1), body.{LEGISLATOR_CLASS} td:nth-child(1) {{ width: 22%; }}\n"
+                  f"body.{LEGISLATOR_CLASS} th:nth-child(2), body.{LEGISLATOR_CLASS} td:nth-child(2) {{ width: 34%; }}\n"
+                  f"body.{LEGISLATOR_CLASS} h2 {{ break-after: avoid; }}\n"
+                  f"@media print {{ body.{LEGISLATOR_CLASS} main {{ max-width: none; padding: 0; }} }}\n@page {{ size: Letter; margin: 0.6in; }}")
+ADU_PARTS = (("detached", "detached ADUs"), ("garage_conversion", "garage conversions"),
+             ("interior_conversion_or_junior_adu", "interior conversions and junior ADUs"), ("attached_addition", "attached additions"))
+
+
+def result_labels() -> dict[str, str]:
+    """Paul's scenario labels as the app publishes them (app/display_rules.json result_labels.labels)."""
+    return load_json(ROOT / DISPLAY_RULES)["result_labels"]["labels"]
+
+
+def legislator_table(c: Ctx) -> Doc:
+    labels = result_labels()
+    adu = "/adu_all_types_scenario/increment_vs_baseline/five_year_total"
+    inc = lambda k: ptr("scenarios", scen_index(c, "run", k), "increment_vs_baseline", "five_year_total")  # noqa: E731
+    na = lambda k: c.s["run"].has(ptr("scenarios", scen_index(c, "run", k), "not_available"))  # noqa: E731
+    mm_bill = ptr("scenarios", scen_index(c, "hb2185", "missing_middle_benchmark"), "increment_vs_baseline", "five_year_total")
+
+    def sentence(src: str, base: str, tail: str = "", upper: bool = False) -> list[Seg]:
+        lead = "The model's figure, read as an upper end, is about " if upper else "About "
+        return [lead, c.n(src, base + "/p50"), " more homes, between ", c.n(src, base + "/p10"), " and ", c.n(src, base + "/p90"),
+                " ", range_chance(), tail, "."]
+
+    doc = Doc(["Housing bills and reforms in one table: Pennsylvania, ", *years(c)], dict(PSC_RELS), "brief")
+    doc.add("p", ["Glassbox · for members and staff · every figure is homes permitted in Pennsylvania (the Census Bureau's permit "
+                  "survey) over ", *years(c), " beyond what current law would bring · release ", c.n("regen", "/tag/tag", "str"), " of the model."], "meta")
+    bills4 = ("bill_hb2186", "bill_sb1346", "bill_hb2185", "bill_hb2155")
+    doc.add("p", ["Status: ", *[s for j, k in enumerate(bills4) for s in ([", " if j < 3 else " and "] if j else []) + [c.text(k, "/bill")]],
+                  ": each ", c.text("bill_hb2186", "/status/outcome"), ". Figures show each bill as printed."])
+    doc.add("h2", ["The ADU bills lead"])
+    doc.add("p", adu_high(c), "caution")
+    hb, sb = c.text("bill_hb2186", "/bill"), c.text("bill_sb1346", "/bill")
+    doc.add("table", [["Bill or reform"], ["Read first"], ["In one sentence (added homes)"]], [
+        [[hb], ["Likely high"], sentence("hb2186", adu, "; it covers Philadelphia and Pittsburgh in the project's reading")],
+        [[sb], ["Likely high"], sentence("sb1346", adu, "; it leaves out Philadelphia and Pittsburgh in the project's reading")],
+        [["ADU benchmark (one detached ADU per single-family lot)"], ["Likely high"], sentence("run", inc("adu_benchmark"))],
+    ])
+    doc.add("p", ["Passing both ADU bills adds little beyond either one: in the model they reach mostly the same lots, so their "
+                  "figures cannot be added."])
+    # which clauses add the most homes: the kinds of ADU the bills allow, ranked within HB 2186 by central figure
+    parts = "/adu_all_types_scenario/parts_on_shared_lots"
+    ranked = sorted(ADU_PARTS, key=lambda kv: -c.s["hb2186"].v(f"{parts}/{kv[0]}/five_year_total/p50"))
+    clause: list[Seg] = ["Which clauses add the most homes. Within the ADU bills, by the kind of ADU each clause allows (", hb, "): "]
+    for j, (key, name) in enumerate(ranked):
+        clause += ([", then " if j < len(ranked) - 1 else ", and last "] if j else []) + \
+                  [name, " (about ", c.n("hb2186", f"{parts}/{key}/five_year_total/p50"), ")"]
+    pair = combo_guard(c)
+    clause += [". ", sb, "'s deemed-approval clause adds a separate ", c.n("combos", pair + "/clock/p10"), " to ",
+               c.n("combos", pair + "/clock/p90"), " (about ", c.n("combos", pair + "/clock/p50"), "). The kinds share one supply of lots, "
+               "so their figures do not add up. Scenarios below are not ranked here."]
+    doc.add("p", clause)
+    doc.add("h2", ["Scenarios (not ranked against the bills or each other; read the label first)"])
+    rows: list[list[list[Seg]]] = []
+    rows.append([[c.text("bill_hb2185", "/bill"), " (duplexes to quadplexes by right)"], [labels["missing_middle"]], sentence("hb2185", mm_bill, upper=True)])
+    for k, name, lab, upper in (("missing_middle_benchmark", "Missing-middle benchmark", "missing_middle", True),
+                                ("fee_benchmark", "Fee benchmark (fees cut by half)", "fees", False),
+                                ("parking_benchmark", None, "parking", False),
+                                ("tod_benchmark", "Transit-oriented benchmark", "tod", False)):
+        title: list[Seg] = [name] if name else [c.text("bill_hb2155", "/bill"), " and the parking benchmark (the bill is run as the benchmark)"]
+        body = [c.text("run", ptr("scenarios", scen_index(c, "run", k), "not_available")), "."] if na(k) else sentence("run", inc(k), upper=upper)
+        rows.append([title, [labels[lab]], body])
+    doc.add("table", [["Bill or reform"], ["Read first"], ["In one sentence (added homes)"]], rows)
+    doc.add("p", ["Each result runs alone, so results do not add. The figures count homes likely to be permitted, not who can afford "
+                  "them or what they rent for. This page describes likely effects; it does not recommend a vote."])
+    doc.add("p", ["Runs: ", hb, " ", c.n("hb2186", "/run_id", "str", code=True), "; ", sb, " ", c.n("sb1346", "/run_id", "str", code=True),
+                  "; ", c.text("bill_hb2185", "/bill"), " ", c.n("hb2185", "/run_id", "str", code=True), "; current law and the benchmarks ",
+                  c.n("run", "/run_id", "str", code=True), ". Every figure traces to its run file; the Policy Scenario Comparison has the full treatment."], "meta")
     return doc
 
 

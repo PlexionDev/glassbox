@@ -50,6 +50,7 @@ import { FindDialog, HowDialog, type FindPlaces } from "./HeroDialogs.tsx";
 import { parseMunis, type Muni } from "./findPlaces.ts";
 import { ZeroReason } from "./ZeroReason.tsx";
 import { ShareCard } from "../ShareCard.tsx";
+import { ReporterQuestions } from "../ReporterQuestions.tsx";
 import { diedLine, leadFirst } from "./rulings.ts";
 import { leadChoice } from "../../../lib/resultLabels.ts";
 import { backtests } from "../../../lib/displayFigures.ts";
@@ -843,7 +844,7 @@ export function FrontDoor() {
           <div className="hero-flat-cards">
             {card}
             {choice?.not_available && <p className="hero-flat-note" role="status" data-not-available="figure">{choiceName(choice)}: {choice.not_available}</p>}
-            <HeroPanel answer={answer} shown={!!answer} onHow={() => setHow(true)} onFind={null} findLabel="" ctx={ctx} coverage={coverageLine(scorecard)} billStatus={died} share={shareState && answer ? <ShareCard input={shareState} /> : null} />
+            <HeroPanel answer={answer} shown={!!answer} onHow={() => setHow(true)} onFind={null} findLabel="" ctx={ctx} coverage={coverageLine(scorecard)} billStatus={died} share={shareState && answer ? <><ShareCard input={shareState} /><ReporterQuestions input={shareState} /></> : null} />
           </div>
           <div className="hero-flat-map">
             <NationalMap key={sel} />
@@ -864,7 +865,7 @@ export function FrontDoor() {
           {card}
           <div className="hero-status" data-shown={!!status} aria-live="polite">{status ?? ""}</div>
           {choice?.not_available && <p className="hero-flat-note" role="status" data-not-available="figure">{choiceName(choice)}: {choice.not_available}</p>}
-          <HeroPanel answer={answer} shown={panelShown} onHow={() => setHow(true)} onFind={drawable ? () => setFind(true) : null} findLabel={`Find a ${levelLabel.one}`} ctx={ctx} coverage={coverageLine(scorecard)} billStatus={died} share={shareState && answer ? <ShareCard input={shareState} /> : null} />
+          <HeroPanel answer={answer} shown={panelShown} onHow={() => setHow(true)} onFind={drawable ? () => setFind(true) : null} findLabel={`Find a ${levelLabel.one}`} ctx={ctx} coverage={coverageLine(scorecard)} billStatus={died} share={shareState && answer ? <><ShareCard input={shareState} /><ReporterQuestions input={shareState} /></> : null} />
           {sel !== "US" && <div className="hero-dock">
             {picked && choice && pickedName && (
               <section className="hero-area hero-card" aria-labelledby="hero-area-title" aria-live="polite">
@@ -884,6 +885,7 @@ export function FrontDoor() {
                 <p className="hero-area-src">The main answer card stays statewide ({stateName}); the figures above are for {pickedName}.</p>
                 {ctx && <details className="hero-more"><summary>Five lenses for {pickedName}</summary><Lenses state={sel} scope={{ kind: level === "counties" ? "county" : level, id: picked, name: pickedName }} choice={choice} /></details>}
                 {ctx && <Budgets state={sel} fiscalFolder={ctx.fiscalFolder} stateName={stateName} scope={{ kind: level === "counties" ? "county" : level, id: picked, name: pickedName }} choice={choice} economy={econ} />}
+                {shareArea && shareState && <ReporterQuestions input={{ ...shareState, area: shareArea }} />}
                 {shareArea && shareState && <ShareCard input={{ ...shareState, area: shareArea }} className="share-card-area" />}
                 <div className="hero-area-actions">
                   <button type="button" className="hero-btn hero-btn-cobalt" onClick={() => setHow(true)}>How was this made?</button>

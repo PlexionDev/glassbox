@@ -6,7 +6,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { parseAnswers, type AnswersFile } from "../../app/lib/answers.ts";
-import { shareCard, shareFileName, type ShareInput } from "../../app/lib/handOn.ts";
+import { hearingBrief, reporterQuestions, shareCard, shareFileName, type ShareInput } from "../../app/lib/handOn.ts";
 import { RANGE_CHANCE } from "../../app/lib/knownFacts.ts";
 import { membersFor, type MembersFile } from "../../app/lib/members.ts";
 import { layout, paint, pdfBytes, pdfText, type OnePage } from "../../app/lib/onePage.ts";
@@ -119,4 +119,60 @@ test("the cards are mounted on the answer card, the map's answer card and its di
   assert.equal((fd.match(/<ShareCard /g) ?? []).length, 3);
   assert.match(readFileSync(join(ROOT, "app/src/components/AnswerCard.tsx"), "utf8"), /<ShareCard input=/);
   assert.match(readFileSync(join(ROOT, "app/src/components/hero/HeroPanel.tsx"), "utf8"), /\{share\}/);
+});
+
+// ------------------------------------------------------------------ senator item 4: what a reporter will ask
+const nSentences = (s: string) => s.split(/(?<=[.!?])\s+(?=[A-Z])/).length;
+
+test("what a reporter will ask: three to five questions, two sentences at most, plain words, figures from the bundle", () => {
+  for (const st of readdirSync(join(ROOT, B))) {
+    if (!existsSync(join(ROOT, B, st, "answers.json"))) continue;
+    const a = parseAnswers(J(`${B}/${st}/answers.json`)) as AnswersFile;
+    for (const c of a.choices) {
+      const qs = reporterQuestions(input(a, c.id));
+      if (c.not_available) { assert.equal(qs.length, 1, `${st} ${c.id}`); continue; }
+      assert.ok(qs.length >= 3 && qs.length <= 5, `${st} ${c.id}: ${qs.length}`);
+      for (const x of qs) {
+        assert.ok(nSentences(x.a) <= 2, `${st} ${c.id}: ${x.a}`);
+        assert.doesNotMatch(`${x.q} ${x.a}`, /[\u2013\u2014]|80%|\bP(10|50|90)\b|percentile|\blimit \d|\b[0-9a-f]{12}\b|\b[DER]-\d/, `${st} ${c.id}`);
+        for (const w of BANNED) assert.doesNotMatch(`${x.q} ${x.a}`, w, `${st} ${c.id}`);
+      }
+      const q = c.conditions.typical!.five_year;
+      assert.ok(qs[0]!.a.includes(formatCount(q.p50)) && qs[0]!.a.includes(`Between ${formatCount(q.p10)} and ${formatCount(q.p90)} ${RANGE_CHANCE}.`), `${st} ${c.id}`);
+    }
+  }
+  const reach = (id: string) => reporterQuestions(input(pa, id)).find((x) => x.q === "Does it cover Philadelphia and Pittsburgh?")!.a;
+  assert.match(reach("hb2186"), /^In the project's reading, yes/);
+  assert.match(reach("sb1346"), /^In the project's reading, no/);
+  const mm = reporterQuestions(input(pa, "hb2185"));
+  assert.ok(mm.some((x) => x.a === "Yes, and it ran high. Treat the figure as an upper end; the real effect is likely lower."));
+  const d = reporterQuestions(input(pa, "sb1346", { area: { name: "Senate District 9", level: "senate", q: { p10: 70, p50: 230, p90: 602 }, members: [] } }));
+  assert.equal(d[0]!.a, `About 230 more homes over five years (2027 to 2031) than under current law. Between 70 and 602 ${RANGE_CHANCE}.`);
+  assert.ok(d.some((x) => x.q === "Why don't the district figures add up to the state figure?"));
+});
+
+test("the questions sit under the answer card, the map's answer card and its district card", () => {
+  const fd = readFileSync(join(ROOT, "app/src/components/hero/FrontDoor.tsx"), "utf8");
+  assert.equal((fd.match(/<ReporterQuestions /g) ?? []).length, 3);
+  assert.match(readFileSync(join(ROOT, "app/src/components/AnswerCard.tsx"), "utf8"), /<ReporterQuestions input=/);
+});
+
+test("the hearing brief: state and district figures, member, label, three likely questions, run ID; one page", () => {
+  const mem = J(`${B}/members/pa.json`) as MembersFile;
+  const draws = J(`${B}/pa/districts/draws.json`);
+  for (const ch of ["house", "senate"] as const) for (const [id, row] of Object.entries(draws.districts[ch]) as [string, any][]) {
+    for (const bill of ["hb2186", "sb1346"]) {
+      const names = membersFor(mem, ch, id).map((m) => m.name!).filter(Boolean);
+      const det = draws.detail?.[ch]?.[id]?.[bill];
+      const p = hearingBrief(input(pa, bill, { billStatus: "Died at the end of the 2025 to 2026 session; analyzed as a proposal.",
+        area: { name: `${ch === "house" ? "House" : "Senate"} District ${Number(id)}`, level: ch, q: det?.reached === false ? null : row[bill], members: names, membersAsOf: mem.as_of } }))!;
+      const qs = p.blocks.filter((b) => b.kind === "q");
+      assert.equal(qs.length, 3, `${ch} ${id}`);
+      const bytes = pdfBytes(p, made);
+      assert.equal((Buffer.from(bytes).toString("latin1").match(/\/Type \/Page\b/g) ?? []).length, 1);
+      const t = pdfText(bytes).join(" ");
+      assert.ok(t.includes(pa.runs[bill]!.run_id) && t.includes("Three likely questions"), `${ch} ${id}`);
+      if (names.length) assert.ok(text(p).includes(names[0]!), `${ch} ${id}`);
+    }
+  }
 });

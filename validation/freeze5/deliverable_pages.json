@@ -25,10 +25,47 @@
    "within_limit": true
   }
  },
+ "one_page_documents": {
+  "hearing-card-hb2186": {
+   "source": "docs/generated/hearing-cards/hb2186.html",
+   "source_sha256": "5bdd7917551d2f04bb6cc5947a621f6fa07e8f6a4b260e3e2e512756d733351d",
+   "pages": 1,
+   "limit": 1,
+   "within_limit": true
+  },
+  "hearing-card-sb1346": {
+   "source": "docs/generated/hearing-cards/sb1346.html",
+   "source_sha256": "65f440e834663e0f5b3c05687332421c0f372c5772b1f06dd7dba6afff4cffd9",
+   "pages": 1,
+   "limit": 1,
+   "within_limit": true
+  },
+  "hearing-card-hb2185": {
+   "source": "docs/generated/hearing-cards/hb2185.html",
+   "source_sha256": "b574bd8a6d02e32a358aacf3d354e9eaf3647da568dba8dcb29ad214ca80baf2",
+   "pages": 1,
+   "limit": 1,
+   "within_limit": true
+  },
+  "hearing-card-hb2155": {
+   "source": "docs/generated/hearing-cards/hb2155.html",
+   "source_sha256": "45969ca919042beb74eeece3b3699ef3dadf48ae704b72b41f3815e7c7a25fba",
+   "pages": 1,
+   "limit": 1,
+   "within_limit": true
+  },
+  "legislator-table": {
+   "source": "docs/generated/legislator-comparison/legislator-table.html",
+   "source_sha256": "e541d290ee374e98ebb47bd776118957fb43d5a1f02dbd1160e5c3186207b95c",
+   "pages": 1,
+   "limit": 1,
+   "within_limit": true
+  }
+ },
  "anchored_numbers": {
-  "total": 1283888,
-  "files": 173,
-  "pdfs": 85,
+  "total": 1284010,
+  "files": 175,
+  "pdfs": 86,
   "problems": 0,
   "by_check": {
    "accuracy_problems": 142,
@@ -37,7 +74,7 @@
    "display_figures_problems": 20,
    "documents": 2474,
    "fiscal_bundle_problems": 431767,
-   "generated": 32328,
+   "generated": 32450,
    "hero_problems": 753,
    "levers_problems": 529314,
    "market_bundle_problems": 736,

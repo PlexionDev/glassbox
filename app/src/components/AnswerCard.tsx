@@ -19,6 +19,7 @@ import { KnownFacts } from "./KnownFacts.tsx";
 import { MiddleRange, useDisplayFigures, useLockedAdu } from "./workspace/RangeContext.tsx";
 import { ResultLabel } from "./ResultLabel.tsx";
 import { ShareCard } from "./ShareCard.tsx";
+import { ReporterQuestions } from "./ReporterQuestions.tsx";
 import { FREEZE } from "../../lib/freeze.ts";
 import { SCENARIO_NOTE, isDemoted, repeatsLabel, resultLabel } from "../../lib/resultLabels.ts";
 
@@ -159,6 +160,7 @@ export function AnswerCard({ answers, choice, economy, onShowMath }: { answers: 
         </ul>
       </details>
       {/* lane f7/handon: a one-page PDF and an image of this answer, to send on without editing */}
+      <ReporterQuestions input={{ answers, choice, economy, adu }} />
       <ShareCard input={{ answers, choice, economy, adu, modelVersion: FREEZE.tag }} />
       <div className="answer-actions">
         <button type="button" className="button button-primary" onClick={() => onShowMath(choice, "median (P50)", formatCount(r.five_year.p50))}>Show the math</button>

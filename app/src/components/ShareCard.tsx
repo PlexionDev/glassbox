@@ -7,7 +7,7 @@
 import { useEffect, useState } from "react";
 import { fetchReader } from "../../lib/loader.ts";
 import { diedLine } from "./hero/rulings.ts";
-import { shareCard, shareFileName, type ShareInput } from "../../lib/handOn.ts";
+import { hearingBrief, shareCard, shareFileName, type ShareInput } from "../../lib/handOn.ts";
 import { paint, pdfBytes, pngSize } from "../../lib/onePage.ts";
 
 function save(name: string, blob: Blob) {
@@ -48,6 +48,12 @@ export function ShareCard({ input, className }: { input: Omit<ShareInput, "made"
     save(`${name}.pdf`, new Blob([pdfBytes(p) as BlobPart], { type: "application/pdf" }));
     setNote("Saved a one-page PDF of this card.");
   };
+  const brief = () => {
+    const p = hearingBrief({ ...input, billStatus, link: input.link ?? window.location.href, made: new Date() });
+    if (!p) return;
+    save(`${name}-hearing-brief.pdf`, new Blob([pdfBytes(p) as BlobPart], { type: "application/pdf" }));
+    setNote("Saved a one-page hearing brief with three likely questions.");
+  };
   const png = () => {
     const p = build();
     if (!p) return;
@@ -64,6 +70,7 @@ export function ShareCard({ input, className }: { input: Omit<ShareInput, "made"
       <span className="share-card-label">Share this card</span>
       <button type="button" className="share-btn" onClick={pdf}>One-page PDF</button>
       <button type="button" className="share-btn" onClick={png}>Image (PNG)</button>
+      <button type="button" className="share-btn" onClick={brief}>Hearing brief (PDF)</button>
       <span className="share-card-note" aria-live="polite">{note ?? "With the figure, range, label, source and run ID; ready to send."}</span>
     </div>
   );
