@@ -102,10 +102,12 @@ test("rankings of effects leave the demoted results out, so transit is never ran
     const ranked = rankEffects(a.choices, (c) => c, (c) => c.not_available ? null : c.conditions[e]?.five_year.p50 ?? null);
     assert.ok(ranked.every((c) => !isDemoted(c)), `${a.state_abbr} ${e}`);
     if (ranked.length) assert.notEqual(ranked[0]!.mechanism, "tod");
-    // transit has the largest median in Pennsylvania's typical run: the ranking must still not lead with it
+    // a demoted result has the largest median in Pennsylvania's typical run (fees since D-486, σ drawn around its fitted
+    // value; transit before): the ranking must still not lead with it, nor with transit
     if (a === pa && e === "typical") {
       const all = [...a.choices].filter((c) => !c.not_available).sort((x, y) => y.conditions.typical!.five_year.p50 - x.conditions.typical!.five_year.p50);
-      assert.equal(all[0]!.mechanism, "tod", "the case the rule exists for");
+      assert.ok(isDemoted(all[0]!), "the case the rule exists for");
+      assert.notEqual(ranked[0]!.id, all[0]!.id);
       assert.notEqual(ranked[0]!.mechanism, "tod");
     }
   }
