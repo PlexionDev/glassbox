@@ -1,18 +1,18 @@
 {
  "_extract": {
   "what": "current-law baseline of the published production run for the hero prototype's national view (pipeline/hero_baselines.py, Paul 2026-10-25); same JSON Pointers as the full run",
-  "full_run_bytes": 3879088,
-  "full_run_sha256": "649e4f1849dc637568efa49148ab680f9d53d2df023449f26e95f864557998dc",
+  "full_run_bytes": 3879053,
+  "full_run_sha256": "081842ba88152765f325f638e44b8498ce25ca4d78d74611aabe6e9da171a5a6",
   "remake": "node cli/run.ts --state 44 --sensitivity skip (model-freeze-3 medians and ranges; D-345)"
  },
  "baseline": {
   "five_year_total": {
-   "p10": 6340,
-   "p50": 8050,
-   "p90": 10893,
+   "p10": 6318,
+   "p50": 8026,
+   "p90": 10863,
    "quantiles": {
-    "p05": 5907,
-    "p95": 12424
+    "p05": 5889,
+    "p95": 12380
    }
   }
  },
@@ -231,6 +231,6 @@
   },
   "note": "Live downloads can change when publishers revise data; the table checksums show whether yours match."
  },
- "run_id": "7ca5f9be3f3d",
+ "run_id": "ca0134523208",
  "state_fips": "44"
 }

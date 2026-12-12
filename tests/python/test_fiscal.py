@@ -350,9 +350,11 @@ OLD_NUMBERS_SHA = {  # D-406 (freeze-5 regeneration): re-pinned; the budgets rea
     # D-452 (model version 6 rerun): re-pinned; the budgets read the remade runs and inputs. Only scenarios whose homes moved
     # change (PA missing middle, parking, HB 2185, HB 2186, SB 1346; IN missing middle and parking; KS current law, fee,
     # missing middle and parking). Was 8ac8e762..., 1f8a188f..., ffb6faaa... and 2885b231..., fa97c9f8..., d414adb1...
-    "42": "7c44f60679fe552d4bd16e1259f00bdcc5c6dba7b5e8ee58485a3724a033b61d",
-    "18": "b924d2248d3c62f1df995c578cffbbe6e4214f0d51fe1bc72b87126564ff7a23",
-    "20": "a03a8d09b2db9752c75699c463f40e517a3e68d045260ec42cef27093bdf6bb5",  # D-417: county sales tax from Publication KS-1700 (only county one-time amounts, their sums and parameter rows move; was 2c230deb...)
+    # D-486 (sigma lane): re-pinned; σ's draws now centre on its fitted value, so every scenario's homes and the current-law
+    # rate multipliers move in all three states. Was 7c44f606..., b924d224..., a03a8d09... and 4d5eb0bd..., 621e7226..., e6a30e2b...
+    "42": "4ae23fda3d471fb01e160a540c3d16da69ba3cc495b8757c2a0d4b1ee39dbcc2",
+    "18": "ef34e03b4e0f333a49f06aef8470ed2ba024ec4aecef943830b53fb6a9efc4a7",
+    "20": "3aa9e6ef2d52822d589501069328b1c4ad619b863a33ff6d7d39ff511127e5c9",  # D-417: county sales tax from Publication KS-1700 (only county one-time amounts, their sums and parameter rows move; was 2c230deb...)
 }
 
 
@@ -388,9 +390,11 @@ NUMBERS_SHA_C66453E4 = {  # D-406: re-pinned with OLD_NUMBERS_SHA at the freeze-
     # D-452 (model version 6 rerun): re-pinned; the budgets read the remade runs and inputs. Only scenarios whose homes moved
     # change (PA missing middle, parking, HB 2185, HB 2186, SB 1346; IN missing middle and parking; KS current law, fee,
     # missing middle and parking). Was 8ac8e762..., 1f8a188f..., ffb6faaa... and 2885b231..., fa97c9f8..., d414adb1...
-    "42": "4d5eb0bde4c51bc3815dc0c812b0781b60b9866880416d71e76039c0c84dd038",
-    "18": "621e7226ecbd941837904027dc7d0369d7d3b6bfce350f7c55f808f5fc2298f5",
-    "20": "e6a30e2bf851054b8164cc85fdd6ffba63534013776ad90e85f84d7924a27448",  # D-417: county sales tax from Publication KS-1700 (was 8c1d9c85..., Kansas income tax by both brackets after D-402)
+    # D-486 (sigma lane): re-pinned; σ's draws now centre on its fitted value, so every scenario's homes and the current-law
+    # rate multipliers move in all three states. Was 7c44f606..., b924d224..., a03a8d09... and 4d5eb0bd..., 621e7226..., e6a30e2b...
+    "42": "3e8ae91caa9e0a3ab016f45186c44002acfcb204cc8757395e818e1cec32bcd8",
+    "18": "72c200b46cd3a08951bc8df7e5fe0183d43556d1e2ec385c8fd19cfe0b4a9aa4",
+    "20": "441626314391499a5a97195a9498b482f7700a4906f5d4b62a64e5140e5ae90c",  # D-417: county sales tax from Publication KS-1700 (was 8c1d9c85..., Kansas income tax by both brackets after D-402)
 }
 
 

@@ -2,7 +2,7 @@
  "decision": "D-230",
  "what": "stated central value, distribution centre and exact draw median of every distributed parameter; assumptions unchanged",
  "n_parameters": 281,
- "n_draw_median_at_least_10pct_from_stated": 63,
+ "n_draw_median_at_least_10pct_from_stated": 61,
  "parameters": [
   {
    "id": "dg_release_rate_65_74",
@@ -2352,11 +2352,11 @@
    "file": "assumptions/scenarios.yaml",
    "label": "How much project returns vary within a county (σ of log yield)",
    "units": "standard deviation of log(yield on cost)",
-   "distribution": "triangular",
+   "distribution": "two_piece_uniform",
    "stated_central": 0.57,
    "distribution_centre": 0.57,
-   "draw_median": 0.894265,
-   "shift_pct": 56.9
+   "draw_median": 0.57,
+   "shift_pct": 0.0
   },
   {
    "id": "nh_adu_owner_occupancy_share",
@@ -2396,11 +2396,11 @@
    "file": "assumptions/scenarios.yaml",
    "label": "Cost of one surface parking space for an ADU",
    "units": "USD per space",
-   "distribution": "triangular",
+   "distribution": "two_piece_uniform",
    "stated_central": 5000.0,
    "distribution_centre": 5000,
-   "draw_median": 5669.872981,
-   "shift_pct": 13.4
+   "draw_median": 5000,
+   "shift_pct": 0.0
   },
   {
    "id": "local_adu_partial_credit",

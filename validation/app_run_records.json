@@ -2,10 +2,627 @@
  "about": "The app's run files' reproduce blocks (app/scripts/build-run-records.ts, D-443). Each run file is over the 5 MB file limit, so only its path, size, SHA-256 (matching the hash its bundle records) and its own reproduce block are committed; the command rebuilds the file.",
  "runs": [
   {
-   "run_id": "130d5b28db00",
+   "run_id": "24e73bebca91",
+   "path": "outputs/app-runs/pa-hb2185/run_42.json",
+   "bytes": 12931502,
+   "sha256": "cf7b23f7277f5dd2589e213c961d19b7100e6d4da2881d9e05a7e4055d21a82b",
+   "named_by": [
+    "bundles/pa/answers.json#/runs/hb2185",
+    "bundles/pa/workspace.json#/runs/hb2185"
+   ],
+   "reproduce": {
+    "command": "make setup && make data-live && node cli/run.ts --state 42 --economy typical --set middle_max_units=4 --middle-parking market --reach-population hb2185",
+    "model_code_sha256": "f8f9e6babeabb1b4",
+    "assumptions_versions": [
+     "baseline-v1",
+     "benchmarks-v0",
+     "demographics-v2",
+     "eligibility-v5",
+     "hazards-v1",
+     "scenarios-v1",
+     "value-gap-v1"
+    ],
+    "data_mode": "mixed",
+    "data_versions": [
+     {
+      "source": "bls_laus_county",
+      "version": "Annual averages 2000–2025 as published in the May 2026 release (2025 = 11-month average)",
+      "fetched_at": "2026-10-16T12:31:02+00:00",
+      "table_sha256": "dc13d4e2e328f66721432776c74aa58e3507d4f89ac9a5504d4dbb335935f5f8"
+     },
+     {
+      "source": "bls_ppi_residential_inputs",
+      "version": "Monthly from December 2014 (= 100); averaged to years; partial years flagged",
+      "fetched_at": "2026-10-15T14:00:37+00:00",
+      "table_sha256": "5c645684feda0e3190e78ad4fb976af742dc3f4eaf732f180cfd03044bfa16d1"
+     },
+     {
+      "source": "bls_qcew_county",
+      "version": "Annual averages 2005–2024 (2024 = latest full year)",
+      "fetched_at": "2026-10-16T13:45:13+00:00",
+      "table_sha256": "48d439384d93f2c94e3a7a0a328e43f49a45bd809497c8427a057de0007e75a3"
+     },
+     {
+      "source": "bts_ntm_rail_stops",
+      "version": "Compiled 2026-03-09 (quarterly maintenance); stop download_date recorded per row",
+      "fetched_at": "2026-10-16T03:03:10+00:00",
+      "table_sha256": "d8d2df974e35d625f022fd03ce894b4a73dc121d3a1ab96d2c891cae09bece30"
+     },
+     {
+      "source": "census_acs5_county",
+      "version": "ACS 2020–2024 5-year estimates, table-based Summary File",
+      "fetched_at": "2026-10-15T17:47:37+00:00",
+      "table_sha256": "c0cff9663fb5d48040566ccc7261c5c97ef58c1e0a7befe481030c0c52d00321"
+     },
+     {
+      "source": "census_acs5_county_2021",
+      "version": "ACS 2020–2024 5-year estimates, table-based Summary File",
+      "fetched_at": "2026-10-15T19:51:43+00:00",
+      "table_sha256": "f9dbeffc93273201857a3216e816724fb0bd0ca7e9e5854fcb0eb46770fc35bc"
+     },
+     {
+      "source": "census_acs5_households",
+      "version": "ACS 2020–2024 5-year estimates, table-based Summary File",
+      "fetched_at": "2026-10-15T20:07:33+00:00",
+      "table_sha256": "3408d1f4c2a6db4ed65411ac58c5d6274ed93624ac4562048494848d4e8782f4"
+     },
+     {
+      "source": "census_acs5_place",
+      "version": "ACS 2020–2024 5-year estimates, table-based Summary File",
+      "fetched_at": "2026-10-17T15:55:46+00:00",
+      "table_sha256": "ab7cedf4cf654413699858021a8077c8144260e313ae2693acc04aa28ce01e8c"
+     },
+     {
+      "source": "census_bps_county",
+      "version": "Annual county files, survey years 2000–2025 (2025 = latest annual release)",
+      "fetched_at": "2026-10-16T14:24:36+00:00",
+      "table_sha256": "94ed0d88d2034f8b03e625432ce63dc7a48e2c6e0e80206a10c48f87d98439ce"
+     },
+     {
+      "source": "census_cb_counties",
+      "version": "2024 cartographic boundary file, 1:20,000,000",
+      "fetched_at": "2026-10-15T14:47:24+00:00",
+      "table_sha256": "dcbe10aa8960d762105200e9bb9c7a11765a6d29eb058eeb4524a10b5c12e190"
+     },
+     {
+      "source": "census_gazetteer_counties",
+      "version": "2024 Gazetteer (county-equivalents incl. Connecticut planning regions), matching ACS 2024",
+      "fetched_at": "2026-10-15T14:44:19+00:00",
+      "table_sha256": "49fc08164d647bc4fd8d791e220fb05626f417852f11edb7f2111e67937b0fd9"
+     },
+     {
+      "source": "census_pl_occupancy",
+      "version": "2010 Census and 2020 Census Redistricting Data (PL 94-171) table H1, Occupancy Status",
+      "fetched_at": "2026-10-16T13:42:52+00:00",
+      "table_sha256": "6e474e1e0ac5514bc2b6da22d932ac15869cd1152d21ffcfa679af1f5b643938"
+     },
+     {
+      "source": "census_popest_county",
+      "version": "Vintage 2025 (released 2026); July 1 2020 to July 1 2025",
+      "fetched_at": "2026-10-15T20:07:58+00:00",
+      "table_sha256": "5cc20b4f9feaaf81dfa2158dd74b7f4847aa3812d586651ee2db98a643a4c74f"
+     },
+     {
+      "source": "census_popproj_national",
+      "version": "2023 National Population Projections (release November 2023), 2023-2045 kept",
+      "fetched_at": "2026-10-15T20:08:04+00:00",
+      "table_sha256": "8bcbb93748272b2a15715088b01b5c5ae6b97f2852420a764618de23631d4984"
+     },
+     {
+      "source": "census_pums_bedrooms",
+      "version": "ACS 2020–2024 5-year PUMS (housing records); Census 2020 tract-to-PUMA relationship file; ACS 2020–2024 B25003",
+      "fetched_at": "2026-10-15T20:07:43+00:00",
+      "table_sha256": "e9192f4087261ce9490b074bae93045e46d40715a0e9f023eca9703f2255ab4e"
+     },
+     {
+      "source": "census_tract_housing",
+      "version": "2024 Gazetteer tracts; ACS 2020–2024 5-year",
+      "fetched_at": "2026-10-16T03:03:13+00:00",
+      "table_sha256": "68c441979f401cceb8e2489901fba9f65d496229f57a7d38416dadd3b4ad4d60"
+     },
+     {
+      "source": "dot_ntd_agency_service",
+      "version": "NTD Annual Data View — Service (by Agency), report years 2022 onward",
+      "fetched_at": "2026-10-16T03:02:31+00:00",
+      "table_sha256": "4680f0160bc64eae14b61cbd41eac0669340ad38da44a123945d7f0c3543eb12"
+     },
+     {
+      "source": "fed_h15_treasury",
+      "version": "Daily series from 1962; refreshed each business day",
+      "fetched_at": "2026-10-15T14:00:37+00:00",
+      "table_sha256": "76d253f0c3c1126cf31581ebb1b8b0a2b69f8169b5c353cf6dc66a1a1605e91a"
+     },
+     {
+      "source": "fed_sloos_credit",
+      "version": "Quarterly survey, 1990 Q2 onward; downloaded 2026-10-16 (latest quarter 2026 Q3)",
+      "fetched_at": "2026-10-16T14:43:44+00:00",
+      "table_sha256": "3d0aace77db97c555962fe8d760866d0ec7c408fe722d1fb7d35516201439267"
+     },
+     {
+      "source": "fhfa_hpi_county",
+      "version": "Annual county indexes, last updated 2026-03-31 (through 2025)",
+      "fetched_at": "2026-10-16T03:02:30+00:00",
+      "table_sha256": "4737e6b412a5245a6a40ce0161a09a2770b61cd8d1adae1f5d1e758a7b404ff5"
+     },
+     {
+      "source": "hcd_apr_adu_county",
+      "version": "Report years 2018–2025 (resource last modified 2026-10-13)",
+      "fetched_at": "2026-10-15T14:00:38+00:00",
+      "table_sha256": "598486c0ec6ad0eebc3a5c1909c17482d403a0be7e8a1564e9ab7507b6b00874"
+     },
+     {
+      "source": "hud_mh_zones_county",
+      "version": "24 CFR 3280.305 as in force on 2026-09-28 (eCFR); wind zones on the ANSI/ASCE 7-88 basis",
+      "fetched_at": "2026-10-15T14:23:11+00:00",
+      "table_sha256": "93eb8fcb0123bc57eaeade64815859c8bc4a85b98bc987ee4e7a3e3f7c4120a3"
+     },
+     {
+      "source": "nchs_state_life_tables",
+      "version": "NVSR 74-12 (state, 2022) and NVSR 75-05 (U.S., 2024)",
+      "fetched_at": "2026-10-15T20:16:20+00:00",
+      "table_sha256": "30b032404e983b5211bf55903353cf05ae861b36a8244a58581e295210a231ed"
+     },
+     {
+      "source": "ntd_facility_rail_stations",
+      "version": "2024 NTD Annual Data, Facility Inventory (report year 2024), as published on data.transportation.gov",
+      "fetched_at": "2026-12-01T22:34:36+00:00",
+      "table_sha256": "5ea091fef0d881b93f93533989734ff0a70cc0f0340d818fb60150cc302121c3"
+     },
+     {
+      "source": "openfema_nfip_policies",
+      "version": "OpenFEMA NfipPolicies v3 (v2 retired 2026-10-15); data set refreshed 2026-09-09 (monthly); policy terms effective 2025-09-01 to 2026-08-31",
+      "fetched_at": "2026-10-15T18:31:48+00:00",
+      "table_sha256": "e5651ed90a32abf7aaf109b4d88eec14963ab397a2259bcc8163dfcd8ebfcb08"
+     },
+     {
+      "source": "pnnl_climate_zones_county",
+      "version": "PNNL-33270, September 2022 (IECC 2021 zones; Building America zones)",
+      "fetched_at": "2026-10-15T23:59:53+00:00",
+      "table_sha256": "fa68cd53c6bb74fbb2b740fe897114f310e437fba612206aa98a107ea91a1de9"
+     },
+     {
+      "source": "treasury_daily_yields",
+      "version": "Daily par yield curve rates, 1990 onward; refreshed each business day",
+      "fetched_at": "2026-10-16T00:49:36+00:00",
+      "table_sha256": "c9711d5be5497e77f17ebba2b58f7cb0e6c165cb8d6027b8c13e4f06a387f9f3"
+     },
+     {
+      "source": "treasury_fio_homeowners_zip",
+      "version": "FIO Analyses of U.S. Homeowners Insurance Markets 2018-2022 (released 2025-01-16); 2022 rows; Census 2020 relationship file",
+      "fetched_at": "2026-10-15T14:32:37+00:00",
+      "table_sha256": "dbfc5420f6eee433c29e81c98115a8d9ff7714703c10e5b3176b134548d17f59"
+     },
+     {
+      "source": "usfs_wildfire_county",
+      "version": "Scott et al. 2024, doi:10.2737/RDS-2020-0016-2 (BP, RPS, Exposure Type; burn probability as of end-2020, fire intensity as of end-2022) and Jaffe et al. 2024, doi:10.2737/RDS-2020-0060-2 (HUCount; 2020 Census housing units placed on 2022 building footprints); county boundaries Census TIGER/Line 2024",
+      "fetched_at": "2026-10-16T01:32:01+00:00",
+      "table_sha256": "51888bd1e6b2a8fe70f001f7f2e4452eb3f86ad8c43bebe0fc62e3c516144f3e"
+     },
+     {
+      "source": "usgs_seismic_county",
+      "version": "ASCE7-22 web service (erp-design-ws 1.2.2, model v5.0.x), queried 2026-10-15; Census 2020 centers of population",
+      "fetched_at": "2026-10-16T01:04:11+00:00",
+      "table_sha256": "a9c331e66beaca9761506135e52bbb3c17781f9ccd49ba24c3f6f0451c56d1ac"
+     }
+    ]
+   }
+  },
+  {
+   "run_id": "6f78c7216a95",
+   "path": "outputs/app-runs/ok-current/run_40.json",
+   "bytes": 8212380,
+   "sha256": "b19af46fb1d04a131d4339febde49b74031f818afcb7237b00109dad58fc2111",
+   "named_by": [
+    "bundles/ok/answers.json#/runs/current",
+    "bundles/ok/state_panel.json#/runs/current"
+   ],
+   "reproduce": {
+    "command": "make setup && make data-live && node cli/run.ts --state 40 --economy typical",
+    "model_code_sha256": "f8f9e6babeabb1b4",
+    "assumptions_versions": [
+     "baseline-v1",
+     "benchmarks-v0",
+     "demographics-v2",
+     "eligibility-v5",
+     "hazards-v1",
+     "scenarios-v1",
+     "value-gap-v1"
+    ],
+    "data_mode": "mixed",
+    "data_versions": [
+     {
+      "source": "bls_laus_county",
+      "version": "Annual averages 2000–2025 as published in the May 2026 release (2025 = 11-month average)",
+      "fetched_at": "2026-10-16T12:31:02+00:00",
+      "table_sha256": "dc13d4e2e328f66721432776c74aa58e3507d4f89ac9a5504d4dbb335935f5f8"
+     },
+     {
+      "source": "bls_ppi_residential_inputs",
+      "version": "Monthly from December 2014 (= 100); averaged to years; partial years flagged",
+      "fetched_at": "2026-10-15T14:00:37+00:00",
+      "table_sha256": "5c645684feda0e3190e78ad4fb976af742dc3f4eaf732f180cfd03044bfa16d1"
+     },
+     {
+      "source": "bls_qcew_county",
+      "version": "Annual averages 2005–2024 (2024 = latest full year)",
+      "fetched_at": "2026-10-16T13:45:13+00:00",
+      "table_sha256": "48d439384d93f2c94e3a7a0a328e43f49a45bd809497c8427a057de0007e75a3"
+     },
+     {
+      "source": "bts_ntm_rail_stops",
+      "version": "Compiled 2026-03-09 (quarterly maintenance); stop download_date recorded per row",
+      "fetched_at": "2026-10-16T03:03:10+00:00",
+      "table_sha256": "d8d2df974e35d625f022fd03ce894b4a73dc121d3a1ab96d2c891cae09bece30"
+     },
+     {
+      "source": "census_acs5_county",
+      "version": "ACS 2020–2024 5-year estimates, table-based Summary File",
+      "fetched_at": "2026-10-15T17:47:37+00:00",
+      "table_sha256": "c0cff9663fb5d48040566ccc7261c5c97ef58c1e0a7befe481030c0c52d00321"
+     },
+     {
+      "source": "census_acs5_county_2021",
+      "version": "ACS 2020–2024 5-year estimates, table-based Summary File",
+      "fetched_at": "2026-10-15T19:51:43+00:00",
+      "table_sha256": "f9dbeffc93273201857a3216e816724fb0bd0ca7e9e5854fcb0eb46770fc35bc"
+     },
+     {
+      "source": "census_acs5_households",
+      "version": "ACS 2020–2024 5-year estimates, table-based Summary File",
+      "fetched_at": "2026-10-15T20:07:33+00:00",
+      "table_sha256": "3408d1f4c2a6db4ed65411ac58c5d6274ed93624ac4562048494848d4e8782f4"
+     },
+     {
+      "source": "census_acs5_place",
+      "version": "ACS 2020–2024 5-year estimates, table-based Summary File",
+      "fetched_at": "2026-10-17T15:55:46+00:00",
+      "table_sha256": "ab7cedf4cf654413699858021a8077c8144260e313ae2693acc04aa28ce01e8c"
+     },
+     {
+      "source": "census_bps_county",
+      "version": "Annual county files, survey years 2000–2025 (2025 = latest annual release)",
+      "fetched_at": "2026-10-16T14:24:36+00:00",
+      "table_sha256": "94ed0d88d2034f8b03e625432ce63dc7a48e2c6e0e80206a10c48f87d98439ce"
+     },
+     {
+      "source": "census_cb_counties",
+      "version": "2024 cartographic boundary file, 1:20,000,000",
+      "fetched_at": "2026-10-15T14:47:24+00:00",
+      "table_sha256": "dcbe10aa8960d762105200e9bb9c7a11765a6d29eb058eeb4524a10b5c12e190"
+     },
+     {
+      "source": "census_gazetteer_counties",
+      "version": "2024 Gazetteer (county-equivalents incl. Connecticut planning regions), matching ACS 2024",
+      "fetched_at": "2026-10-15T14:44:19+00:00",
+      "table_sha256": "49fc08164d647bc4fd8d791e220fb05626f417852f11edb7f2111e67937b0fd9"
+     },
+     {
+      "source": "census_pl_occupancy",
+      "version": "2010 Census and 2020 Census Redistricting Data (PL 94-171) table H1, Occupancy Status",
+      "fetched_at": "2026-10-16T13:42:52+00:00",
+      "table_sha256": "6e474e1e0ac5514bc2b6da22d932ac15869cd1152d21ffcfa679af1f5b643938"
+     },
+     {
+      "source": "census_popest_county",
+      "version": "Vintage 2025 (released 2026); July 1 2020 to July 1 2025",
+      "fetched_at": "2026-10-15T20:07:58+00:00",
+      "table_sha256": "5cc20b4f9feaaf81dfa2158dd74b7f4847aa3812d586651ee2db98a643a4c74f"
+     },
+     {
+      "source": "census_popproj_national",
+      "version": "2023 National Population Projections (release November 2023), 2023-2045 kept",
+      "fetched_at": "2026-10-15T20:08:04+00:00",
+      "table_sha256": "8bcbb93748272b2a15715088b01b5c5ae6b97f2852420a764618de23631d4984"
+     },
+     {
+      "source": "census_pums_bedrooms",
+      "version": "ACS 2020–2024 5-year PUMS (housing records); Census 2020 tract-to-PUMA relationship file; ACS 2020–2024 B25003",
+      "fetched_at": "2026-10-15T20:07:43+00:00",
+      "table_sha256": "e9192f4087261ce9490b074bae93045e46d40715a0e9f023eca9703f2255ab4e"
+     },
+     {
+      "source": "census_tract_housing",
+      "version": "2024 Gazetteer tracts; ACS 2020–2024 5-year",
+      "fetched_at": "2026-10-16T03:03:13+00:00",
+      "table_sha256": "68c441979f401cceb8e2489901fba9f65d496229f57a7d38416dadd3b4ad4d60"
+     },
+     {
+      "source": "dot_ntd_agency_service",
+      "version": "NTD Annual Data View — Service (by Agency), report years 2022 onward",
+      "fetched_at": "2026-10-16T03:02:31+00:00",
+      "table_sha256": "4680f0160bc64eae14b61cbd41eac0669340ad38da44a123945d7f0c3543eb12"
+     },
+     {
+      "source": "fed_h15_treasury",
+      "version": "Daily series from 1962; refreshed each business day",
+      "fetched_at": "2026-10-15T14:00:37+00:00",
+      "table_sha256": "76d253f0c3c1126cf31581ebb1b8b0a2b69f8169b5c353cf6dc66a1a1605e91a"
+     },
+     {
+      "source": "fed_sloos_credit",
+      "version": "Quarterly survey, 1990 Q2 onward; downloaded 2026-10-16 (latest quarter 2026 Q3)",
+      "fetched_at": "2026-10-16T14:43:44+00:00",
+      "table_sha256": "3d0aace77db97c555962fe8d760866d0ec7c408fe722d1fb7d35516201439267"
+     },
+     {
+      "source": "fhfa_hpi_county",
+      "version": "Annual county indexes, last updated 2026-03-31 (through 2025)",
+      "fetched_at": "2026-10-16T03:02:30+00:00",
+      "table_sha256": "4737e6b412a5245a6a40ce0161a09a2770b61cd8d1adae1f5d1e758a7b404ff5"
+     },
+     {
+      "source": "hcd_apr_adu_county",
+      "version": "Report years 2018–2025 (resource last modified 2026-10-13)",
+      "fetched_at": "2026-10-15T14:00:38+00:00",
+      "table_sha256": "598486c0ec6ad0eebc3a5c1909c17482d403a0be7e8a1564e9ab7507b6b00874"
+     },
+     {
+      "source": "hud_mh_zones_county",
+      "version": "24 CFR 3280.305 as in force on 2026-09-28 (eCFR); wind zones on the ANSI/ASCE 7-88 basis",
+      "fetched_at": "2026-10-15T14:23:11+00:00",
+      "table_sha256": "93eb8fcb0123bc57eaeade64815859c8bc4a85b98bc987ee4e7a3e3f7c4120a3"
+     },
+     {
+      "source": "nchs_state_life_tables",
+      "version": "NVSR 74-12 (state, 2022) and NVSR 75-05 (U.S., 2024)",
+      "fetched_at": "2026-10-15T20:16:20+00:00",
+      "table_sha256": "30b032404e983b5211bf55903353cf05ae861b36a8244a58581e295210a231ed"
+     },
+     {
+      "source": "ntd_facility_rail_stations",
+      "version": "2024 NTD Annual Data, Facility Inventory (report year 2024), as published on data.transportation.gov",
+      "fetched_at": "2026-12-01T22:34:36+00:00",
+      "table_sha256": "5ea091fef0d881b93f93533989734ff0a70cc0f0340d818fb60150cc302121c3"
+     },
+     {
+      "source": "openfema_nfip_policies",
+      "version": "OpenFEMA NfipPolicies v3 (v2 retired 2026-10-15); data set refreshed 2026-09-09 (monthly); policy terms effective 2025-09-01 to 2026-08-31",
+      "fetched_at": "2026-10-15T18:31:48+00:00",
+      "table_sha256": "e5651ed90a32abf7aaf109b4d88eec14963ab397a2259bcc8163dfcd8ebfcb08"
+     },
+     {
+      "source": "pnnl_climate_zones_county",
+      "version": "PNNL-33270, September 2022 (IECC 2021 zones; Building America zones)",
+      "fetched_at": "2026-10-15T23:59:53+00:00",
+      "table_sha256": "fa68cd53c6bb74fbb2b740fe897114f310e437fba612206aa98a107ea91a1de9"
+     },
+     {
+      "source": "treasury_daily_yields",
+      "version": "Daily par yield curve rates, 1990 onward; refreshed each business day",
+      "fetched_at": "2026-10-16T00:49:36+00:00",
+      "table_sha256": "c9711d5be5497e77f17ebba2b58f7cb0e6c165cb8d6027b8c13e4f06a387f9f3"
+     },
+     {
+      "source": "treasury_fio_homeowners_zip",
+      "version": "FIO Analyses of U.S. Homeowners Insurance Markets 2018-2022 (released 2025-01-16); 2022 rows; Census 2020 relationship file",
+      "fetched_at": "2026-10-15T14:32:37+00:00",
+      "table_sha256": "dbfc5420f6eee433c29e81c98115a8d9ff7714703c10e5b3176b134548d17f59"
+     },
+     {
+      "source": "usfs_wildfire_county",
+      "version": "Scott et al. 2024, doi:10.2737/RDS-2020-0016-2 (BP, RPS, Exposure Type; burn probability as of end-2020, fire intensity as of end-2022) and Jaffe et al. 2024, doi:10.2737/RDS-2020-0060-2 (HUCount; 2020 Census housing units placed on 2022 building footprints); county boundaries Census TIGER/Line 2024",
+      "fetched_at": "2026-10-16T01:32:01+00:00",
+      "table_sha256": "51888bd1e6b2a8fe70f001f7f2e4452eb3f86ad8c43bebe0fc62e3c516144f3e"
+     },
+     {
+      "source": "usgs_seismic_county",
+      "version": "ASCE7-22 web service (erp-design-ws 1.2.2, model v5.0.x), queried 2026-10-15; Census 2020 centers of population",
+      "fetched_at": "2026-10-16T01:04:11+00:00",
+      "table_sha256": "a9c331e66beaca9761506135e52bbb3c17781f9ccd49ba24c3f6f0451c56d1ac"
+     }
+    ]
+   }
+  },
+  {
+   "run_id": "719c976cbc89",
+   "path": "outputs/funnel_geo/runs/hb2186/run_42.json",
+   "bytes": 13155614,
+   "sha256": "7cbc5f5c91bd1d02a7c36ffb9cdc2692cde1e554bce1c7078afb90f5419d1f9f",
+   "named_by": [
+    "bundles/pa/funnel_geo/index.json#/run"
+   ],
+   "reproduce": {
+    "command": "make setup && make data-live && GLASSBOX_GRID_KEY=official_hb2186 node cli/run.ts --state 42 --economy typical --draws 5000 --adu-headline all_types --live",
+    "model_code_sha256": "f8f9e6babeabb1b4",
+    "assumptions_versions": [
+     "baseline-v1",
+     "benchmarks-v0",
+     "demographics-v2",
+     "eligibility-v5",
+     "hazards-v1",
+     "scenarios-v1",
+     "value-gap-v1"
+    ],
+    "data_mode": "mixed",
+    "data_versions": [
+     {
+      "source": "bls_laus_county",
+      "version": "Annual averages 2000–2025 as published in the May 2026 release (2025 = 11-month average)",
+      "fetched_at": "2026-10-16T12:31:02+00:00",
+      "table_sha256": "dc13d4e2e328f66721432776c74aa58e3507d4f89ac9a5504d4dbb335935f5f8"
+     },
+     {
+      "source": "bls_ppi_residential_inputs",
+      "version": "Monthly from December 2014 (= 100); averaged to years; partial years flagged",
+      "fetched_at": "2026-10-15T14:00:37+00:00",
+      "table_sha256": "5c645684feda0e3190e78ad4fb976af742dc3f4eaf732f180cfd03044bfa16d1"
+     },
+     {
+      "source": "bls_qcew_county",
+      "version": "Annual averages 2005–2024 (2024 = latest full year)",
+      "fetched_at": "2026-10-16T13:45:13+00:00",
+      "table_sha256": "48d439384d93f2c94e3a7a0a328e43f49a45bd809497c8427a057de0007e75a3"
+     },
+     {
+      "source": "bts_ntm_rail_stops",
+      "version": "Compiled 2026-03-09 (quarterly maintenance); stop download_date recorded per row",
+      "fetched_at": "2026-10-16T03:03:10+00:00",
+      "table_sha256": "d8d2df974e35d625f022fd03ce894b4a73dc121d3a1ab96d2c891cae09bece30"
+     },
+     {
+      "source": "census_acs5_county",
+      "version": "ACS 2020–2024 5-year estimates, table-based Summary File",
+      "fetched_at": "2026-10-15T17:47:37+00:00",
+      "table_sha256": "c0cff9663fb5d48040566ccc7261c5c97ef58c1e0a7befe481030c0c52d00321"
+     },
+     {
+      "source": "census_acs5_county_2021",
+      "version": "ACS 2020–2024 5-year estimates, table-based Summary File",
+      "fetched_at": "2026-10-15T19:51:43+00:00",
+      "table_sha256": "f9dbeffc93273201857a3216e816724fb0bd0ca7e9e5854fcb0eb46770fc35bc"
+     },
+     {
+      "source": "census_acs5_households",
+      "version": "ACS 2020–2024 5-year estimates, table-based Summary File",
+      "fetched_at": "2026-10-15T20:07:33+00:00",
+      "table_sha256": "3408d1f4c2a6db4ed65411ac58c5d6274ed93624ac4562048494848d4e8782f4"
+     },
+     {
+      "source": "census_acs5_place",
+      "version": "ACS 2020–2024 5-year estimates, table-based Summary File",
+      "fetched_at": "2026-10-17T15:55:46+00:00",
+      "table_sha256": "ab7cedf4cf654413699858021a8077c8144260e313ae2693acc04aa28ce01e8c"
+     },
+     {
+      "source": "census_bps_county",
+      "version": "Annual county files, survey years 2000–2025 (2025 = latest annual release)",
+      "fetched_at": "2026-10-16T14:24:36+00:00",
+      "table_sha256": "94ed0d88d2034f8b03e625432ce63dc7a48e2c6e0e80206a10c48f87d98439ce"
+     },
+     {
+      "source": "census_cb_counties",
+      "version": "2024 cartographic boundary file, 1:20,000,000",
+      "fetched_at": "2026-10-15T14:47:24+00:00",
+      "table_sha256": "dcbe10aa8960d762105200e9bb9c7a11765a6d29eb058eeb4524a10b5c12e190"
+     },
+     {
+      "source": "census_gazetteer_counties",
+      "version": "2024 Gazetteer (county-equivalents incl. Connecticut planning regions), matching ACS 2024",
+      "fetched_at": "2026-10-15T14:44:19+00:00",
+      "table_sha256": "49fc08164d647bc4fd8d791e220fb05626f417852f11edb7f2111e67937b0fd9"
+     },
+     {
+      "source": "census_pl_occupancy",
+      "version": "2010 Census and 2020 Census Redistricting Data (PL 94-171) table H1, Occupancy Status",
+      "fetched_at": "2026-10-16T13:42:52+00:00",
+      "table_sha256": "6e474e1e0ac5514bc2b6da22d932ac15869cd1152d21ffcfa679af1f5b643938"
+     },
+     {
+      "source": "census_popest_county",
+      "version": "Vintage 2025 (released 2026); July 1 2020 to July 1 2025",
+      "fetched_at": "2026-10-15T20:07:58+00:00",
+      "table_sha256": "5cc20b4f9feaaf81dfa2158dd74b7f4847aa3812d586651ee2db98a643a4c74f"
+     },
+     {
+      "source": "census_popproj_national",
+      "version": "2023 National Population Projections (release November 2023), 2023-2045 kept",
+      "fetched_at": "2026-10-15T20:08:04+00:00",
+      "table_sha256": "8bcbb93748272b2a15715088b01b5c5ae6b97f2852420a764618de23631d4984"
+     },
+     {
+      "source": "census_pums_bedrooms",
+      "version": "ACS 2020–2024 5-year PUMS (housing records); Census 2020 tract-to-PUMA relationship file; ACS 2020–2024 B25003",
+      "fetched_at": "2026-10-15T20:07:43+00:00",
+      "table_sha256": "e9192f4087261ce9490b074bae93045e46d40715a0e9f023eca9703f2255ab4e"
+     },
+     {
+      "source": "census_tract_housing",
+      "version": "2024 Gazetteer tracts; ACS 2020–2024 5-year",
+      "fetched_at": "2026-10-16T03:03:13+00:00",
+      "table_sha256": "68c441979f401cceb8e2489901fba9f65d496229f57a7d38416dadd3b4ad4d60"
+     },
+     {
+      "source": "dot_ntd_agency_service",
+      "version": "NTD Annual Data View — Service (by Agency), report years 2022 onward",
+      "fetched_at": "2026-10-16T03:02:31+00:00",
+      "table_sha256": "4680f0160bc64eae14b61cbd41eac0669340ad38da44a123945d7f0c3543eb12"
+     },
+     {
+      "source": "fed_h15_treasury",
+      "version": "Daily series from 1962; refreshed each business day",
+      "fetched_at": "2026-10-15T14:00:37+00:00",
+      "table_sha256": "76d253f0c3c1126cf31581ebb1b8b0a2b69f8169b5c353cf6dc66a1a1605e91a"
+     },
+     {
+      "source": "fed_sloos_credit",
+      "version": "Quarterly survey, 1990 Q2 onward; downloaded 2026-10-16 (latest quarter 2026 Q3)",
+      "fetched_at": "2026-10-16T14:43:44+00:00",
+      "table_sha256": "3d0aace77db97c555962fe8d760866d0ec7c408fe722d1fb7d35516201439267"
+     },
+     {
+      "source": "fhfa_hpi_county",
+      "version": "Annual county indexes, last updated 2026-03-31 (through 2025)",
+      "fetched_at": "2026-10-16T03:02:30+00:00",
+      "table_sha256": "4737e6b412a5245a6a40ce0161a09a2770b61cd8d1adae1f5d1e758a7b404ff5"
+     },
+     {
+      "source": "hcd_apr_adu_county",
+      "version": "Report years 2018–2025 (resource last modified 2026-10-13)",
+      "fetched_at": "2026-10-15T14:00:38+00:00",
+      "table_sha256": "598486c0ec6ad0eebc3a5c1909c17482d403a0be7e8a1564e9ab7507b6b00874"
+     },
+     {
+      "source": "hud_mh_zones_county",
+      "version": "24 CFR 3280.305 as in force on 2026-09-28 (eCFR); wind zones on the ANSI/ASCE 7-88 basis",
+      "fetched_at": "2026-10-15T14:23:11+00:00",
+      "table_sha256": "93eb8fcb0123bc57eaeade64815859c8bc4a85b98bc987ee4e7a3e3f7c4120a3"
+     },
+     {
+      "source": "nchs_state_life_tables",
+      "version": "NVSR 74-12 (state, 2022) and NVSR 75-05 (U.S., 2024)",
+      "fetched_at": "2026-10-15T20:16:20+00:00",
+      "table_sha256": "30b032404e983b5211bf55903353cf05ae861b36a8244a58581e295210a231ed"
+     },
+     {
+      "source": "ntd_facility_rail_stations",
+      "version": "2024 NTD Annual Data, Facility Inventory (report year 2024), as published on data.transportation.gov",
+      "fetched_at": "2026-12-01T22:34:36+00:00",
+      "table_sha256": "5ea091fef0d881b93f93533989734ff0a70cc0f0340d818fb60150cc302121c3"
+     },
+     {
+      "source": "openfema_nfip_policies",
+      "version": "OpenFEMA NfipPolicies v3 (v2 retired 2026-10-15); data set refreshed 2026-09-09 (monthly); policy terms effective 2025-09-01 to 2026-08-31",
+      "fetched_at": "2026-10-15T18:31:48+00:00",
+      "table_sha256": "e5651ed90a32abf7aaf109b4d88eec14963ab397a2259bcc8163dfcd8ebfcb08"
+     },
+     {
+      "source": "pnnl_climate_zones_county",
+      "version": "PNNL-33270, September 2022 (IECC 2021 zones; Building America zones)",
+      "fetched_at": "2026-10-15T23:59:53+00:00",
+      "table_sha256": "fa68cd53c6bb74fbb2b740fe897114f310e437fba612206aa98a107ea91a1de9"
+     },
+     {
+      "source": "treasury_daily_yields",
+      "version": "Daily par yield curve rates, 1990 onward; refreshed each business day",
+      "fetched_at": "2026-10-16T00:49:36+00:00",
+      "table_sha256": "c9711d5be5497e77f17ebba2b58f7cb0e6c165cb8d6027b8c13e4f06a387f9f3"
+     },
+     {
+      "source": "treasury_fio_homeowners_zip",
+      "version": "FIO Analyses of U.S. Homeowners Insurance Markets 2018-2022 (released 2025-01-16); 2022 rows; Census 2020 relationship file",
+      "fetched_at": "2026-10-15T14:32:37+00:00",
+      "table_sha256": "dbfc5420f6eee433c29e81c98115a8d9ff7714703c10e5b3176b134548d17f59"
+     },
+     {
+      "source": "usfs_wildfire_county",
+      "version": "Scott et al. 2024, doi:10.2737/RDS-2020-0016-2 (BP, RPS, Exposure Type; burn probability as of end-2020, fire intensity as of end-2022) and Jaffe et al. 2024, doi:10.2737/RDS-2020-0060-2 (HUCount; 2020 Census housing units placed on 2022 building footprints); county boundaries Census TIGER/Line 2024",
+      "fetched_at": "2026-10-16T01:32:01+00:00",
+      "table_sha256": "51888bd1e6b2a8fe70f001f7f2e4452eb3f86ad8c43bebe0fc62e3c516144f3e"
+     },
+     {
+      "source": "usgs_seismic_county",
+      "version": "ASCE7-22 web service (erp-design-ws 1.2.2, model v5.0.x), queried 2026-10-15; Census 2020 centers of population",
+      "fetched_at": "2026-10-16T01:04:11+00:00",
+      "table_sha256": "a9c331e66beaca9761506135e52bbb3c17781f9ccd49ba24c3f6f0451c56d1ac"
+     }
+    ]
+   }
+  },
+  {
+   "run_id": "71dffcf468e1",
    "path": "outputs/app-runs/pa-hb2186/run_42.json",
-   "bytes": 13322098,
-   "sha256": "15629c4fd7220c8006340b432e0b0d8abf5f25c790cb4819ef69a0177f325bf4",
+   "bytes": 13321821,
+   "sha256": "f51e653750cf93ae25247fd30af44ae7636364081c95ed61e5cc3975fb88a90c",
    "named_by": [
     "bundles/pa/answers.json#/runs/hb2186",
     "bundles/pa/workspace.json#/runs/hb2186"
@@ -208,215 +825,10 @@
    }
   },
   {
-   "run_id": "427bb443d4de",
-   "path": "outputs/funnel_geo/runs/hb2186/run_42.json",
-   "bytes": 13155939,
-   "sha256": "f13d924d9b7500db7079660fce7d04a79a483d8453c27bc91d8c5ae531faeb71",
-   "named_by": [
-    "bundles/pa/funnel_geo/index.json#/run"
-   ],
-   "reproduce": {
-    "command": "make setup && make data-live && GLASSBOX_GRID_KEY=official_hb2186 node cli/run.ts --state 42 --economy typical --draws 5000 --adu-headline all_types --live",
-    "model_code_sha256": "f8f9e6babeabb1b4",
-    "assumptions_versions": [
-     "baseline-v1",
-     "benchmarks-v0",
-     "demographics-v2",
-     "eligibility-v5",
-     "hazards-v1",
-     "scenarios-v1",
-     "value-gap-v1"
-    ],
-    "data_mode": "mixed",
-    "data_versions": [
-     {
-      "source": "bls_laus_county",
-      "version": "Annual averages 2000–2025 as published in the May 2026 release (2025 = 11-month average)",
-      "fetched_at": "2026-10-16T12:31:02+00:00",
-      "table_sha256": "dc13d4e2e328f66721432776c74aa58e3507d4f89ac9a5504d4dbb335935f5f8"
-     },
-     {
-      "source": "bls_ppi_residential_inputs",
-      "version": "Monthly from December 2014 (= 100); averaged to years; partial years flagged",
-      "fetched_at": "2026-10-15T14:00:37+00:00",
-      "table_sha256": "5c645684feda0e3190e78ad4fb976af742dc3f4eaf732f180cfd03044bfa16d1"
-     },
-     {
-      "source": "bls_qcew_county",
-      "version": "Annual averages 2005–2024 (2024 = latest full year)",
-      "fetched_at": "2026-10-16T13:45:13+00:00",
-      "table_sha256": "48d439384d93f2c94e3a7a0a328e43f49a45bd809497c8427a057de0007e75a3"
-     },
-     {
-      "source": "bts_ntm_rail_stops",
-      "version": "Compiled 2026-03-09 (quarterly maintenance); stop download_date recorded per row",
-      "fetched_at": "2026-10-16T03:03:10+00:00",
-      "table_sha256": "d8d2df974e35d625f022fd03ce894b4a73dc121d3a1ab96d2c891cae09bece30"
-     },
-     {
-      "source": "census_acs5_county",
-      "version": "ACS 2020–2024 5-year estimates, table-based Summary File",
-      "fetched_at": "2026-10-15T17:47:37+00:00",
-      "table_sha256": "c0cff9663fb5d48040566ccc7261c5c97ef58c1e0a7befe481030c0c52d00321"
-     },
-     {
-      "source": "census_acs5_county_2021",
-      "version": "ACS 2020–2024 5-year estimates, table-based Summary File",
-      "fetched_at": "2026-10-15T19:51:43+00:00",
-      "table_sha256": "f9dbeffc93273201857a3216e816724fb0bd0ca7e9e5854fcb0eb46770fc35bc"
-     },
-     {
-      "source": "census_acs5_households",
-      "version": "ACS 2020–2024 5-year estimates, table-based Summary File",
-      "fetched_at": "2026-10-15T20:07:33+00:00",
-      "table_sha256": "3408d1f4c2a6db4ed65411ac58c5d6274ed93624ac4562048494848d4e8782f4"
-     },
-     {
-      "source": "census_acs5_place",
-      "version": "ACS 2020–2024 5-year estimates, table-based Summary File",
-      "fetched_at": "2026-10-17T15:55:46+00:00",
-      "table_sha256": "ab7cedf4cf654413699858021a8077c8144260e313ae2693acc04aa28ce01e8c"
-     },
-     {
-      "source": "census_bps_county",
-      "version": "Annual county files, survey years 2000–2025 (2025 = latest annual release)",
-      "fetched_at": "2026-10-16T14:24:36+00:00",
-      "table_sha256": "94ed0d88d2034f8b03e625432ce63dc7a48e2c6e0e80206a10c48f87d98439ce"
-     },
-     {
-      "source": "census_cb_counties",
-      "version": "2024 cartographic boundary file, 1:20,000,000",
-      "fetched_at": "2026-10-15T14:47:24+00:00",
-      "table_sha256": "dcbe10aa8960d762105200e9bb9c7a11765a6d29eb058eeb4524a10b5c12e190"
-     },
-     {
-      "source": "census_gazetteer_counties",
-      "version": "2024 Gazetteer (county-equivalents incl. Connecticut planning regions), matching ACS 2024",
-      "fetched_at": "2026-10-15T14:44:19+00:00",
-      "table_sha256": "49fc08164d647bc4fd8d791e220fb05626f417852f11edb7f2111e67937b0fd9"
-     },
-     {
-      "source": "census_pl_occupancy",
-      "version": "2010 Census and 2020 Census Redistricting Data (PL 94-171) table H1, Occupancy Status",
-      "fetched_at": "2026-10-16T13:42:52+00:00",
-      "table_sha256": "6e474e1e0ac5514bc2b6da22d932ac15869cd1152d21ffcfa679af1f5b643938"
-     },
-     {
-      "source": "census_popest_county",
-      "version": "Vintage 2025 (released 2026); July 1 2020 to July 1 2025",
-      "fetched_at": "2026-10-15T20:07:58+00:00",
-      "table_sha256": "5cc20b4f9feaaf81dfa2158dd74b7f4847aa3812d586651ee2db98a643a4c74f"
-     },
-     {
-      "source": "census_popproj_national",
-      "version": "2023 National Population Projections (release November 2023), 2023-2045 kept",
-      "fetched_at": "2026-10-15T20:08:04+00:00",
-      "table_sha256": "8bcbb93748272b2a15715088b01b5c5ae6b97f2852420a764618de23631d4984"
-     },
-     {
-      "source": "census_pums_bedrooms",
-      "version": "ACS 2020–2024 5-year PUMS (housing records); Census 2020 tract-to-PUMA relationship file; ACS 2020–2024 B25003",
-      "fetched_at": "2026-10-15T20:07:43+00:00",
-      "table_sha256": "e9192f4087261ce9490b074bae93045e46d40715a0e9f023eca9703f2255ab4e"
-     },
-     {
-      "source": "census_tract_housing",
-      "version": "2024 Gazetteer tracts; ACS 2020–2024 5-year",
-      "fetched_at": "2026-10-16T03:03:13+00:00",
-      "table_sha256": "68c441979f401cceb8e2489901fba9f65d496229f57a7d38416dadd3b4ad4d60"
-     },
-     {
-      "source": "dot_ntd_agency_service",
-      "version": "NTD Annual Data View — Service (by Agency), report years 2022 onward",
-      "fetched_at": "2026-10-16T03:02:31+00:00",
-      "table_sha256": "4680f0160bc64eae14b61cbd41eac0669340ad38da44a123945d7f0c3543eb12"
-     },
-     {
-      "source": "fed_h15_treasury",
-      "version": "Daily series from 1962; refreshed each business day",
-      "fetched_at": "2026-10-15T14:00:37+00:00",
-      "table_sha256": "76d253f0c3c1126cf31581ebb1b8b0a2b69f8169b5c353cf6dc66a1a1605e91a"
-     },
-     {
-      "source": "fed_sloos_credit",
-      "version": "Quarterly survey, 1990 Q2 onward; downloaded 2026-10-16 (latest quarter 2026 Q3)",
-      "fetched_at": "2026-10-16T14:43:44+00:00",
-      "table_sha256": "3d0aace77db97c555962fe8d760866d0ec7c408fe722d1fb7d35516201439267"
-     },
-     {
-      "source": "fhfa_hpi_county",
-      "version": "Annual county indexes, last updated 2026-03-31 (through 2025)",
-      "fetched_at": "2026-10-16T03:02:30+00:00",
-      "table_sha256": "4737e6b412a5245a6a40ce0161a09a2770b61cd8d1adae1f5d1e758a7b404ff5"
-     },
-     {
-      "source": "hcd_apr_adu_county",
-      "version": "Report years 2018–2025 (resource last modified 2026-10-13)",
-      "fetched_at": "2026-10-15T14:00:38+00:00",
-      "table_sha256": "598486c0ec6ad0eebc3a5c1909c17482d403a0be7e8a1564e9ab7507b6b00874"
-     },
-     {
-      "source": "hud_mh_zones_county",
-      "version": "24 CFR 3280.305 as in force on 2026-09-28 (eCFR); wind zones on the ANSI/ASCE 7-88 basis",
-      "fetched_at": "2026-10-15T14:23:11+00:00",
-      "table_sha256": "93eb8fcb0123bc57eaeade64815859c8bc4a85b98bc987ee4e7a3e3f7c4120a3"
-     },
-     {
-      "source": "nchs_state_life_tables",
-      "version": "NVSR 74-12 (state, 2022) and NVSR 75-05 (U.S., 2024)",
-      "fetched_at": "2026-10-15T20:16:20+00:00",
-      "table_sha256": "30b032404e983b5211bf55903353cf05ae861b36a8244a58581e295210a231ed"
-     },
-     {
-      "source": "ntd_facility_rail_stations",
-      "version": "2024 NTD Annual Data, Facility Inventory (report year 2024), as published on data.transportation.gov",
-      "fetched_at": "2026-12-01T22:34:36+00:00",
-      "table_sha256": "5ea091fef0d881b93f93533989734ff0a70cc0f0340d818fb60150cc302121c3"
-     },
-     {
-      "source": "openfema_nfip_policies",
-      "version": "OpenFEMA NfipPolicies v3 (v2 retired 2026-10-15); data set refreshed 2026-09-09 (monthly); policy terms effective 2025-09-01 to 2026-08-31",
-      "fetched_at": "2026-10-15T18:31:48+00:00",
-      "table_sha256": "e5651ed90a32abf7aaf109b4d88eec14963ab397a2259bcc8163dfcd8ebfcb08"
-     },
-     {
-      "source": "pnnl_climate_zones_county",
-      "version": "PNNL-33270, September 2022 (IECC 2021 zones; Building America zones)",
-      "fetched_at": "2026-10-15T23:59:53+00:00",
-      "table_sha256": "fa68cd53c6bb74fbb2b740fe897114f310e437fba612206aa98a107ea91a1de9"
-     },
-     {
-      "source": "treasury_daily_yields",
-      "version": "Daily par yield curve rates, 1990 onward; refreshed each business day",
-      "fetched_at": "2026-10-16T00:49:36+00:00",
-      "table_sha256": "c9711d5be5497e77f17ebba2b58f7cb0e6c165cb8d6027b8c13e4f06a387f9f3"
-     },
-     {
-      "source": "treasury_fio_homeowners_zip",
-      "version": "FIO Analyses of U.S. Homeowners Insurance Markets 2018-2022 (released 2025-01-16); 2022 rows; Census 2020 relationship file",
-      "fetched_at": "2026-10-15T14:32:37+00:00",
-      "table_sha256": "dbfc5420f6eee433c29e81c98115a8d9ff7714703c10e5b3176b134548d17f59"
-     },
-     {
-      "source": "usfs_wildfire_county",
-      "version": "Scott et al. 2024, doi:10.2737/RDS-2020-0016-2 (BP, RPS, Exposure Type; burn probability as of end-2020, fire intensity as of end-2022) and Jaffe et al. 2024, doi:10.2737/RDS-2020-0060-2 (HUCount; 2020 Census housing units placed on 2022 building footprints); county boundaries Census TIGER/Line 2024",
-      "fetched_at": "2026-10-16T01:32:01+00:00",
-      "table_sha256": "51888bd1e6b2a8fe70f001f7f2e4452eb3f86ad8c43bebe0fc62e3c516144f3e"
-     },
-     {
-      "source": "usgs_seismic_county",
-      "version": "ASCE7-22 web service (erp-design-ws 1.2.2, model v5.0.x), queried 2026-10-15; Census 2020 centers of population",
-      "fetched_at": "2026-10-16T01:04:11+00:00",
-      "table_sha256": "a9c331e66beaca9761506135e52bbb3c17781f9ccd49ba24c3f6f0451c56d1ac"
-     }
-    ]
-   }
-  },
-  {
-   "run_id": "5d0a18c3a191",
+   "run_id": "7481ca6041d8",
    "path": "outputs/app-runs/nh-current/run_33.json",
-   "bytes": 6686775,
-   "sha256": "a0f0f93454d5beed5fc76c4b7ca4ec9d89c16898a695e70d48b28d285b30d754",
+   "bytes": 6685615,
+   "sha256": "cd58907bb6117c8614a9d048538ec9e292d5f480aeed932870ed46c87c3b81c0",
    "named_by": [
     "bundles/nh/answers.json#/runs/current",
     "bundles/nh/state_panel.json#/runs/current"
@@ -620,16 +1032,16 @@
    }
   },
   {
-   "run_id": "635fda3945fa",
-   "path": "outputs/app-runs/pa-hb2185/run_42.json",
-   "bytes": 12931285,
-   "sha256": "0354be2bdef47a3782307ef971b773f65628d5e57d8212282369b0b49516ec48",
+   "run_id": "7b56d58fc3e1",
+   "path": "outputs/app-runs/pa-sb1346/run_42.json",
+   "bytes": 13855479,
+   "sha256": "0743e8269d7615fecd985a44eb0dc8f30be2237d418e7e2deafc0440990e92eb",
    "named_by": [
-    "bundles/pa/answers.json#/runs/hb2185",
-    "bundles/pa/workspace.json#/runs/hb2185"
+    "bundles/pa/answers.json#/runs/sb1346",
+    "bundles/pa/workspace.json#/runs/sb1346"
    ],
    "reproduce": {
-    "command": "make setup && make data-live && node cli/run.ts --state 42 --economy typical --set middle_max_units=4 --middle-parking market --reach-population hb2185",
+    "command": "make setup && make data-live && node cli/run.ts --state 42 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types",
     "model_code_sha256": "f8f9e6babeabb1b4",
     "assumptions_versions": [
      "baseline-v1",
@@ -826,216 +1238,10 @@
    }
   },
   {
-   "run_id": "99f8f23be53f",
-   "path": "outputs/app-runs/in-current/run_18.json",
-   "bytes": 8989623,
-   "sha256": "93a2d3b3dc02284b2f9b9e78559d713391b77d2e69137ede74da187dff2acdfc",
-   "named_by": [
-    "bundles/in/answers.json#/runs/current",
-    "bundles/in/state_panel.json#/runs/current"
-   ],
-   "reproduce": {
-    "command": "make setup && make data-live && node cli/run.ts --state 18 --economy typical",
-    "model_code_sha256": "f8f9e6babeabb1b4",
-    "assumptions_versions": [
-     "baseline-v1",
-     "benchmarks-v0",
-     "demographics-v2",
-     "eligibility-v5",
-     "hazards-v1",
-     "scenarios-v1",
-     "value-gap-v1"
-    ],
-    "data_mode": "mixed",
-    "data_versions": [
-     {
-      "source": "bls_laus_county",
-      "version": "Annual averages 2000–2025 as published in the May 2026 release (2025 = 11-month average)",
-      "fetched_at": "2026-10-16T12:31:02+00:00",
-      "table_sha256": "dc13d4e2e328f66721432776c74aa58e3507d4f89ac9a5504d4dbb335935f5f8"
-     },
-     {
-      "source": "bls_ppi_residential_inputs",
-      "version": "Monthly from December 2014 (= 100); averaged to years; partial years flagged",
-      "fetched_at": "2026-10-15T14:00:37+00:00",
-      "table_sha256": "5c645684feda0e3190e78ad4fb976af742dc3f4eaf732f180cfd03044bfa16d1"
-     },
-     {
-      "source": "bls_qcew_county",
-      "version": "Annual averages 2005–2024 (2024 = latest full year)",
-      "fetched_at": "2026-10-16T13:45:13+00:00",
-      "table_sha256": "48d439384d93f2c94e3a7a0a328e43f49a45bd809497c8427a057de0007e75a3"
-     },
-     {
-      "source": "bts_ntm_rail_stops",
-      "version": "Compiled 2026-03-09 (quarterly maintenance); stop download_date recorded per row",
-      "fetched_at": "2026-10-16T03:03:10+00:00",
-      "table_sha256": "d8d2df974e35d625f022fd03ce894b4a73dc121d3a1ab96d2c891cae09bece30"
-     },
-     {
-      "source": "census_acs5_county",
-      "version": "ACS 2020–2024 5-year estimates, table-based Summary File",
-      "fetched_at": "2026-10-15T17:47:37+00:00",
-      "table_sha256": "c0cff9663fb5d48040566ccc7261c5c97ef58c1e0a7befe481030c0c52d00321"
-     },
-     {
-      "source": "census_acs5_county_2021",
-      "version": "ACS 2020–2024 5-year estimates, table-based Summary File",
-      "fetched_at": "2026-10-15T19:51:43+00:00",
-      "table_sha256": "f9dbeffc93273201857a3216e816724fb0bd0ca7e9e5854fcb0eb46770fc35bc"
-     },
-     {
-      "source": "census_acs5_households",
-      "version": "ACS 2020–2024 5-year estimates, table-based Summary File",
-      "fetched_at": "2026-10-15T20:07:33+00:00",
-      "table_sha256": "3408d1f4c2a6db4ed65411ac58c5d6274ed93624ac4562048494848d4e8782f4"
-     },
-     {
-      "source": "census_acs5_place",
-      "version": "ACS 2020–2024 5-year estimates, table-based Summary File",
-      "fetched_at": "2026-10-17T15:55:46+00:00",
-      "table_sha256": "ab7cedf4cf654413699858021a8077c8144260e313ae2693acc04aa28ce01e8c"
-     },
-     {
-      "source": "census_bps_county",
-      "version": "Annual county files, survey years 2000–2025 (2025 = latest annual release)",
-      "fetched_at": "2026-10-16T14:24:36+00:00",
-      "table_sha256": "94ed0d88d2034f8b03e625432ce63dc7a48e2c6e0e80206a10c48f87d98439ce"
-     },
-     {
-      "source": "census_cb_counties",
-      "version": "2024 cartographic boundary file, 1:20,000,000",
-      "fetched_at": "2026-10-15T14:47:24+00:00",
-      "table_sha256": "dcbe10aa8960d762105200e9bb9c7a11765a6d29eb058eeb4524a10b5c12e190"
-     },
-     {
-      "source": "census_gazetteer_counties",
-      "version": "2024 Gazetteer (county-equivalents incl. Connecticut planning regions), matching ACS 2024",
-      "fetched_at": "2026-10-15T14:44:19+00:00",
-      "table_sha256": "49fc08164d647bc4fd8d791e220fb05626f417852f11edb7f2111e67937b0fd9"
-     },
-     {
-      "source": "census_pl_occupancy",
-      "version": "2010 Census and 2020 Census Redistricting Data (PL 94-171) table H1, Occupancy Status",
-      "fetched_at": "2026-10-16T13:42:52+00:00",
-      "table_sha256": "6e474e1e0ac5514bc2b6da22d932ac15869cd1152d21ffcfa679af1f5b643938"
-     },
-     {
-      "source": "census_popest_county",
-      "version": "Vintage 2025 (released 2026); July 1 2020 to July 1 2025",
-      "fetched_at": "2026-10-15T20:07:58+00:00",
-      "table_sha256": "5cc20b4f9feaaf81dfa2158dd74b7f4847aa3812d586651ee2db98a643a4c74f"
-     },
-     {
-      "source": "census_popproj_national",
-      "version": "2023 National Population Projections (release November 2023), 2023-2045 kept",
-      "fetched_at": "2026-10-15T20:08:04+00:00",
-      "table_sha256": "8bcbb93748272b2a15715088b01b5c5ae6b97f2852420a764618de23631d4984"
-     },
-     {
-      "source": "census_pums_bedrooms",
-      "version": "ACS 2020–2024 5-year PUMS (housing records); Census 2020 tract-to-PUMA relationship file; ACS 2020–2024 B25003",
-      "fetched_at": "2026-10-15T20:07:43+00:00",
-      "table_sha256": "e9192f4087261ce9490b074bae93045e46d40715a0e9f023eca9703f2255ab4e"
-     },
-     {
-      "source": "census_tract_housing",
-      "version": "2024 Gazetteer tracts; ACS 2020–2024 5-year",
-      "fetched_at": "2026-10-16T03:03:13+00:00",
-      "table_sha256": "68c441979f401cceb8e2489901fba9f65d496229f57a7d38416dadd3b4ad4d60"
-     },
-     {
-      "source": "dot_ntd_agency_service",
-      "version": "NTD Annual Data View — Service (by Agency), report years 2022 onward",
-      "fetched_at": "2026-10-16T03:02:31+00:00",
-      "table_sha256": "4680f0160bc64eae14b61cbd41eac0669340ad38da44a123945d7f0c3543eb12"
-     },
-     {
-      "source": "fed_h15_treasury",
-      "version": "Daily series from 1962; refreshed each business day",
-      "fetched_at": "2026-10-15T14:00:37+00:00",
-      "table_sha256": "76d253f0c3c1126cf31581ebb1b8b0a2b69f8169b5c353cf6dc66a1a1605e91a"
-     },
-     {
-      "source": "fed_sloos_credit",
-      "version": "Quarterly survey, 1990 Q2 onward; downloaded 2026-10-16 (latest quarter 2026 Q3)",
-      "fetched_at": "2026-10-16T14:43:44+00:00",
-      "table_sha256": "3d0aace77db97c555962fe8d760866d0ec7c408fe722d1fb7d35516201439267"
-     },
-     {
-      "source": "fhfa_hpi_county",
-      "version": "Annual county indexes, last updated 2026-03-31 (through 2025)",
-      "fetched_at": "2026-10-16T03:02:30+00:00",
-      "table_sha256": "4737e6b412a5245a6a40ce0161a09a2770b61cd8d1adae1f5d1e758a7b404ff5"
-     },
-     {
-      "source": "hcd_apr_adu_county",
-      "version": "Report years 2018–2025 (resource last modified 2026-10-13)",
-      "fetched_at": "2026-10-15T14:00:38+00:00",
-      "table_sha256": "598486c0ec6ad0eebc3a5c1909c17482d403a0be7e8a1564e9ab7507b6b00874"
-     },
-     {
-      "source": "hud_mh_zones_county",
-      "version": "24 CFR 3280.305 as in force on 2026-09-28 (eCFR); wind zones on the ANSI/ASCE 7-88 basis",
-      "fetched_at": "2026-10-15T14:23:11+00:00",
-      "table_sha256": "93eb8fcb0123bc57eaeade64815859c8bc4a85b98bc987ee4e7a3e3f7c4120a3"
-     },
-     {
-      "source": "nchs_state_life_tables",
-      "version": "NVSR 74-12 (state, 2022) and NVSR 75-05 (U.S., 2024)",
-      "fetched_at": "2026-10-15T20:16:20+00:00",
-      "table_sha256": "30b032404e983b5211bf55903353cf05ae861b36a8244a58581e295210a231ed"
-     },
-     {
-      "source": "ntd_facility_rail_stations",
-      "version": "2024 NTD Annual Data, Facility Inventory (report year 2024), as published on data.transportation.gov",
-      "fetched_at": "2026-12-01T22:34:36+00:00",
-      "table_sha256": "5ea091fef0d881b93f93533989734ff0a70cc0f0340d818fb60150cc302121c3"
-     },
-     {
-      "source": "openfema_nfip_policies",
-      "version": "OpenFEMA NfipPolicies v3 (v2 retired 2026-10-15); data set refreshed 2026-09-09 (monthly); policy terms effective 2025-09-01 to 2026-08-31",
-      "fetched_at": "2026-10-15T18:31:48+00:00",
-      "table_sha256": "e5651ed90a32abf7aaf109b4d88eec14963ab397a2259bcc8163dfcd8ebfcb08"
-     },
-     {
-      "source": "pnnl_climate_zones_county",
-      "version": "PNNL-33270, September 2022 (IECC 2021 zones; Building America zones)",
-      "fetched_at": "2026-10-15T23:59:53+00:00",
-      "table_sha256": "fa68cd53c6bb74fbb2b740fe897114f310e437fba612206aa98a107ea91a1de9"
-     },
-     {
-      "source": "treasury_daily_yields",
-      "version": "Daily par yield curve rates, 1990 onward; refreshed each business day",
-      "fetched_at": "2026-10-16T00:49:36+00:00",
-      "table_sha256": "c9711d5be5497e77f17ebba2b58f7cb0e6c165cb8d6027b8c13e4f06a387f9f3"
-     },
-     {
-      "source": "treasury_fio_homeowners_zip",
-      "version": "FIO Analyses of U.S. Homeowners Insurance Markets 2018-2022 (released 2025-01-16); 2022 rows; Census 2020 relationship file",
-      "fetched_at": "2026-10-15T14:32:37+00:00",
-      "table_sha256": "dbfc5420f6eee433c29e81c98115a8d9ff7714703c10e5b3176b134548d17f59"
-     },
-     {
-      "source": "usfs_wildfire_county",
-      "version": "Scott et al. 2024, doi:10.2737/RDS-2020-0016-2 (BP, RPS, Exposure Type; burn probability as of end-2020, fire intensity as of end-2022) and Jaffe et al. 2024, doi:10.2737/RDS-2020-0060-2 (HUCount; 2020 Census housing units placed on 2022 building footprints); county boundaries Census TIGER/Line 2024",
-      "fetched_at": "2026-10-16T01:32:01+00:00",
-      "table_sha256": "51888bd1e6b2a8fe70f001f7f2e4452eb3f86ad8c43bebe0fc62e3c516144f3e"
-     },
-     {
-      "source": "usgs_seismic_county",
-      "version": "ASCE7-22 web service (erp-design-ws 1.2.2, model v5.0.x), queried 2026-10-15; Census 2020 centers of population",
-      "fetched_at": "2026-10-16T01:04:11+00:00",
-      "table_sha256": "a9c331e66beaca9761506135e52bbb3c17781f9ccd49ba24c3f6f0451c56d1ac"
-     }
-    ]
-   }
-  },
-  {
-   "run_id": "9ce21cedf42a",
+   "run_id": "bb92665c1440",
    "path": "outputs/app-runs/ks-current/run_20.json",
-   "bytes": 9936976,
-   "sha256": "ce7fb12a40a7a1afd9af7c7f4df92daa2082991b133e3d72f7cdc0ddf9fa8ba6",
+   "bytes": 9936357,
+   "sha256": "e47e611da22b09c8f02ba97674e48a8bcbd835185f941444339360e62d8fdaf5",
    "named_by": [
     "bundles/ks/answers.json#/runs/current",
     "bundles/ks/state_panel.json#/runs/current"
@@ -1239,10 +1445,10 @@
    }
   },
   {
-   "run_id": "a1e5897fba4b",
+   "run_id": "d424139f12b9",
    "path": "outputs/app-runs/pa-current/run_42.json",
-   "bytes": 12682333,
-   "sha256": "e88d3087b693555510720fc0b2b2d21caf3461c034b1b9cdf4c56b81880687c5",
+   "bytes": 12682326,
+   "sha256": "b6b6f817c43f7c02e4bba5621703830f4cef8572c77cb2f07c523c4baa867813",
    "named_by": [
     "bundles/pa/answers.json#/runs/current",
     "bundles/pa/workspace.json#/runs/current"
@@ -1445,222 +1651,16 @@
    }
   },
   {
-   "run_id": "dda0aee91aa7",
-   "path": "outputs/app-runs/pa-sb1346/run_42.json",
-   "bytes": 13855935,
-   "sha256": "9cb79d63f7bcfe613a108b3f6fc0cae0efb9c6e0d8b1461262f18042c04fe758",
+   "run_id": "ee236148aef1",
+   "path": "outputs/app-runs/in-current/run_18.json",
+   "bytes": 8988648,
+   "sha256": "544522776c9af0061a9349d43ee480acd9da74929e65d78a0c1d0d188f667852",
    "named_by": [
-    "bundles/pa/answers.json#/runs/sb1346",
-    "bundles/pa/workspace.json#/runs/sb1346"
+    "bundles/in/answers.json#/runs/current",
+    "bundles/in/state_panel.json#/runs/current"
    ],
    "reproduce": {
-    "command": "make setup && make data-live && node cli/run.ts --state 42 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types",
-    "model_code_sha256": "f8f9e6babeabb1b4",
-    "assumptions_versions": [
-     "baseline-v1",
-     "benchmarks-v0",
-     "demographics-v2",
-     "eligibility-v5",
-     "hazards-v1",
-     "scenarios-v1",
-     "value-gap-v1"
-    ],
-    "data_mode": "mixed",
-    "data_versions": [
-     {
-      "source": "bls_laus_county",
-      "version": "Annual averages 2000–2025 as published in the May 2026 release (2025 = 11-month average)",
-      "fetched_at": "2026-10-16T12:31:02+00:00",
-      "table_sha256": "dc13d4e2e328f66721432776c74aa58e3507d4f89ac9a5504d4dbb335935f5f8"
-     },
-     {
-      "source": "bls_ppi_residential_inputs",
-      "version": "Monthly from December 2014 (= 100); averaged to years; partial years flagged",
-      "fetched_at": "2026-10-15T14:00:37+00:00",
-      "table_sha256": "5c645684feda0e3190e78ad4fb976af742dc3f4eaf732f180cfd03044bfa16d1"
-     },
-     {
-      "source": "bls_qcew_county",
-      "version": "Annual averages 2005–2024 (2024 = latest full year)",
-      "fetched_at": "2026-10-16T13:45:13+00:00",
-      "table_sha256": "48d439384d93f2c94e3a7a0a328e43f49a45bd809497c8427a057de0007e75a3"
-     },
-     {
-      "source": "bts_ntm_rail_stops",
-      "version": "Compiled 2026-03-09 (quarterly maintenance); stop download_date recorded per row",
-      "fetched_at": "2026-10-16T03:03:10+00:00",
-      "table_sha256": "d8d2df974e35d625f022fd03ce894b4a73dc121d3a1ab96d2c891cae09bece30"
-     },
-     {
-      "source": "census_acs5_county",
-      "version": "ACS 2020–2024 5-year estimates, table-based Summary File",
-      "fetched_at": "2026-10-15T17:47:37+00:00",
-      "table_sha256": "c0cff9663fb5d48040566ccc7261c5c97ef58c1e0a7befe481030c0c52d00321"
-     },
-     {
-      "source": "census_acs5_county_2021",
-      "version": "ACS 2020–2024 5-year estimates, table-based Summary File",
-      "fetched_at": "2026-10-15T19:51:43+00:00",
-      "table_sha256": "f9dbeffc93273201857a3216e816724fb0bd0ca7e9e5854fcb0eb46770fc35bc"
-     },
-     {
-      "source": "census_acs5_households",
-      "version": "ACS 2020–2024 5-year estimates, table-based Summary File",
-      "fetched_at": "2026-10-15T20:07:33+00:00",
-      "table_sha256": "3408d1f4c2a6db4ed65411ac58c5d6274ed93624ac4562048494848d4e8782f4"
-     },
-     {
-      "source": "census_acs5_place",
-      "version": "ACS 2020–2024 5-year estimates, table-based Summary File",
-      "fetched_at": "2026-10-17T15:55:46+00:00",
-      "table_sha256": "ab7cedf4cf654413699858021a8077c8144260e313ae2693acc04aa28ce01e8c"
-     },
-     {
-      "source": "census_bps_county",
-      "version": "Annual county files, survey years 2000–2025 (2025 = latest annual release)",
-      "fetched_at": "2026-10-16T14:24:36+00:00",
-      "table_sha256": "94ed0d88d2034f8b03e625432ce63dc7a48e2c6e0e80206a10c48f87d98439ce"
-     },
-     {
-      "source": "census_cb_counties",
-      "version": "2024 cartographic boundary file, 1:20,000,000",
-      "fetched_at": "2026-10-15T14:47:24+00:00",
-      "table_sha256": "dcbe10aa8960d762105200e9bb9c7a11765a6d29eb058eeb4524a10b5c12e190"
-     },
-     {
-      "source": "census_gazetteer_counties",
-      "version": "2024 Gazetteer (county-equivalents incl. Connecticut planning regions), matching ACS 2024",
-      "fetched_at": "2026-10-15T14:44:19+00:00",
-      "table_sha256": "49fc08164d647bc4fd8d791e220fb05626f417852f11edb7f2111e67937b0fd9"
-     },
-     {
-      "source": "census_pl_occupancy",
-      "version": "2010 Census and 2020 Census Redistricting Data (PL 94-171) table H1, Occupancy Status",
-      "fetched_at": "2026-10-16T13:42:52+00:00",
-      "table_sha256": "6e474e1e0ac5514bc2b6da22d932ac15869cd1152d21ffcfa679af1f5b643938"
-     },
-     {
-      "source": "census_popest_county",
-      "version": "Vintage 2025 (released 2026); July 1 2020 to July 1 2025",
-      "fetched_at": "2026-10-15T20:07:58+00:00",
-      "table_sha256": "5cc20b4f9feaaf81dfa2158dd74b7f4847aa3812d586651ee2db98a643a4c74f"
-     },
-     {
-      "source": "census_popproj_national",
-      "version": "2023 National Population Projections (release November 2023), 2023-2045 kept",
-      "fetched_at": "2026-10-15T20:08:04+00:00",
-      "table_sha256": "8bcbb93748272b2a15715088b01b5c5ae6b97f2852420a764618de23631d4984"
-     },
-     {
-      "source": "census_pums_bedrooms",
-      "version": "ACS 2020–2024 5-year PUMS (housing records); Census 2020 tract-to-PUMA relationship file; ACS 2020–2024 B25003",
-      "fetched_at": "2026-10-15T20:07:43+00:00",
-      "table_sha256": "e9192f4087261ce9490b074bae93045e46d40715a0e9f023eca9703f2255ab4e"
-     },
-     {
-      "source": "census_tract_housing",
-      "version": "2024 Gazetteer tracts; ACS 2020–2024 5-year",
-      "fetched_at": "2026-10-16T03:03:13+00:00",
-      "table_sha256": "68c441979f401cceb8e2489901fba9f65d496229f57a7d38416dadd3b4ad4d60"
-     },
-     {
-      "source": "dot_ntd_agency_service",
-      "version": "NTD Annual Data View — Service (by Agency), report years 2022 onward",
-      "fetched_at": "2026-10-16T03:02:31+00:00",
-      "table_sha256": "4680f0160bc64eae14b61cbd41eac0669340ad38da44a123945d7f0c3543eb12"
-     },
-     {
-      "source": "fed_h15_treasury",
-      "version": "Daily series from 1962; refreshed each business day",
-      "fetched_at": "2026-10-15T14:00:37+00:00",
-      "table_sha256": "76d253f0c3c1126cf31581ebb1b8b0a2b69f8169b5c353cf6dc66a1a1605e91a"
-     },
-     {
-      "source": "fed_sloos_credit",
-      "version": "Quarterly survey, 1990 Q2 onward; downloaded 2026-10-16 (latest quarter 2026 Q3)",
-      "fetched_at": "2026-10-16T14:43:44+00:00",
-      "table_sha256": "3d0aace77db97c555962fe8d760866d0ec7c408fe722d1fb7d35516201439267"
-     },
-     {
-      "source": "fhfa_hpi_county",
-      "version": "Annual county indexes, last updated 2026-03-31 (through 2025)",
-      "fetched_at": "2026-10-16T03:02:30+00:00",
-      "table_sha256": "4737e6b412a5245a6a40ce0161a09a2770b61cd8d1adae1f5d1e758a7b404ff5"
-     },
-     {
-      "source": "hcd_apr_adu_county",
-      "version": "Report years 2018–2025 (resource last modified 2026-10-13)",
-      "fetched_at": "2026-10-15T14:00:38+00:00",
-      "table_sha256": "598486c0ec6ad0eebc3a5c1909c17482d403a0be7e8a1564e9ab7507b6b00874"
-     },
-     {
-      "source": "hud_mh_zones_county",
-      "version": "24 CFR 3280.305 as in force on 2026-09-28 (eCFR); wind zones on the ANSI/ASCE 7-88 basis",
-      "fetched_at": "2026-10-15T14:23:11+00:00",
-      "table_sha256": "93eb8fcb0123bc57eaeade64815859c8bc4a85b98bc987ee4e7a3e3f7c4120a3"
-     },
-     {
-      "source": "nchs_state_life_tables",
-      "version": "NVSR 74-12 (state, 2022) and NVSR 75-05 (U.S., 2024)",
-      "fetched_at": "2026-10-15T20:16:20+00:00",
-      "table_sha256": "30b032404e983b5211bf55903353cf05ae861b36a8244a58581e295210a231ed"
-     },
-     {
-      "source": "ntd_facility_rail_stations",
-      "version": "2024 NTD Annual Data, Facility Inventory (report year 2024), as published on data.transportation.gov",
-      "fetched_at": "2026-12-01T22:34:36+00:00",
-      "table_sha256": "5ea091fef0d881b93f93533989734ff0a70cc0f0340d818fb60150cc302121c3"
-     },
-     {
-      "source": "openfema_nfip_policies",
-      "version": "OpenFEMA NfipPolicies v3 (v2 retired 2026-10-15); data set refreshed 2026-09-09 (monthly); policy terms effective 2025-09-01 to 2026-08-31",
-      "fetched_at": "2026-10-15T18:31:48+00:00",
-      "table_sha256": "e5651ed90a32abf7aaf109b4d88eec14963ab397a2259bcc8163dfcd8ebfcb08"
-     },
-     {
-      "source": "pnnl_climate_zones_county",
-      "version": "PNNL-33270, September 2022 (IECC 2021 zones; Building America zones)",
-      "fetched_at": "2026-10-15T23:59:53+00:00",
-      "table_sha256": "fa68cd53c6bb74fbb2b740fe897114f310e437fba612206aa98a107ea91a1de9"
-     },
-     {
-      "source": "treasury_daily_yields",
-      "version": "Daily par yield curve rates, 1990 onward; refreshed each business day",
-      "fetched_at": "2026-10-16T00:49:36+00:00",
-      "table_sha256": "c9711d5be5497e77f17ebba2b58f7cb0e6c165cb8d6027b8c13e4f06a387f9f3"
-     },
-     {
-      "source": "treasury_fio_homeowners_zip",
-      "version": "FIO Analyses of U.S. Homeowners Insurance Markets 2018-2022 (released 2025-01-16); 2022 rows; Census 2020 relationship file",
-      "fetched_at": "2026-10-15T14:32:37+00:00",
-      "table_sha256": "dbfc5420f6eee433c29e81c98115a8d9ff7714703c10e5b3176b134548d17f59"
-     },
-     {
-      "source": "usfs_wildfire_county",
-      "version": "Scott et al. 2024, doi:10.2737/RDS-2020-0016-2 (BP, RPS, Exposure Type; burn probability as of end-2020, fire intensity as of end-2022) and Jaffe et al. 2024, doi:10.2737/RDS-2020-0060-2 (HUCount; 2020 Census housing units placed on 2022 building footprints); county boundaries Census TIGER/Line 2024",
-      "fetched_at": "2026-10-16T01:32:01+00:00",
-      "table_sha256": "51888bd1e6b2a8fe70f001f7f2e4452eb3f86ad8c43bebe0fc62e3c516144f3e"
-     },
-     {
-      "source": "usgs_seismic_county",
-      "version": "ASCE7-22 web service (erp-design-ws 1.2.2, model v5.0.x), queried 2026-10-15; Census 2020 centers of population",
-      "fetched_at": "2026-10-16T01:04:11+00:00",
-      "table_sha256": "a9c331e66beaca9761506135e52bbb3c17781f9ccd49ba24c3f6f0451c56d1ac"
-     }
-    ]
-   }
-  },
-  {
-   "run_id": "e88ccae305e7",
-   "path": "outputs/app-runs/ok-current/run_40.json",
-   "bytes": 8212289,
-   "sha256": "f92b789ed5fff3677518d41e11f64c4b702d3fb3b60a71fb241b29a262f0fb4a",
-   "named_by": [
-    "bundles/ok/answers.json#/runs/current",
-    "bundles/ok/state_panel.json#/runs/current"
-   ],
-   "reproduce": {
-    "command": "make setup && make data-live && node cli/run.ts --state 40 --economy typical",
+    "command": "make setup && make data-live && node cli/run.ts --state 18 --economy typical",
     "model_code_sha256": "f8f9e6babeabb1b4",
     "assumptions_versions": [
      "baseline-v1",
