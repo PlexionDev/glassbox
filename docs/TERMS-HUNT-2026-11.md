@@ -6,7 +6,7 @@
 
 > **Not legal advice.** The author of this review is not a lawyer, and nothing here is a legal opinion. Statutes and court cases are cited as context only. Where a verdict depends on how a court would read a clause, the question is marked for Paul and, where useful, for counsel.
 
-**The rule being applied** (docs/GLASSBOX-WIN-PLAN.md section 0, rule 1; docs/CHALLENGE_SPEC.md): each dataset's terms must allow downstream use, including commercial use, and the source, version, access date, licence, cleaning and limits must be recorded. D-334 adds the standing principle: a source whose terms are not clearly open stays out until it clears.
+**The rule being applied** (the build plan's section 0, rule 1, kept outside the repository; docs/CHALLENGE_SPEC.md): each dataset's terms must allow downstream use, including commercial use, and the source, version, access date, licence, cleaning and limits must be recorded. D-334 adds the standing principle: a source whose terms are not clearly open stays out until it clears.
 
 **Nothing was removed or changed** in any data or model input. Each verdict waits for Paul's ruling.
 
