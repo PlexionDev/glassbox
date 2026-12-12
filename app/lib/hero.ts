@@ -9,6 +9,7 @@
  *       level or an economy, the hero shows nothing there and says so (AreaSet.gap).
  * Inputs/outputs: plain JSON values; no I/O.
  */
+import { otherEstimates, type OtherEstimates } from "./otherEstimates.ts";
 import { literatureText, quantFor, type AnswersFile, type Choice, type Economy, type Quant } from "./answers.ts";
 import { knownFacts, type Backtests, type KnownFactsView } from "./knownFacts.ts";
 import { headlineEligible, repeatsLabel, resultLabel, type LockedAdu, type ResultLabel } from "./resultLabels.ts";
@@ -208,6 +209,10 @@ export interface HeroAnswer {
   compared: string;
   economy: string;
   caveats: string[];
+  /** Lane f6/headline: the missing-middle alternatives in one titled block (lib/otherEstimates.ts), not in the caveats. */
+  other: OtherEstimates | null;
+  /** Lane f6/headline: where the benchmark is already state law, why the figure is small, said first. */
+  already: string | null;
   driver: string | null;
   /** "More on this result" (D-437): the five lenses and bottleneck, the separate lines (never added to the headline
    *  unless the run says they are part of it), and the literature benchmark for rents and home values. */
@@ -249,7 +254,7 @@ export function heroAnswer(a: AnswersFile, c: Choice, e: Economy, backtests: Bac
   const caveats: string[] = [];
   if (a.ranges) caveats.push(a.ranges.sum_note ? `${a.ranges.label} ${a.ranges.sum_note}` : a.ranges.label); // D-336, D-341
   if (c.headline_caution && !repeatsLabel(c.headline_caution, resultLabel(c, adu))) caveats.push(plain(c.headline_caution));
-  if (c.sensitivity_note) caveats.push(plain(c.sensitivity_note)); // D-287: as committed, its record code removed on screen
+  // D-287's sensitivity note and the held re-tune go to the "Other ways to estimate this" block (lane f6/headline)
   if (c.reach_note) caveats.push(plain(c.reach_note));
   const stress = c.conditions[e]?.stress_label;
   if (stress) caveats.push(`Downturn: ${plain(stress)}`);
@@ -262,7 +267,10 @@ export function heroAnswer(a: AnswersFile, c: Choice, e: Economy, backtests: Bac
     known: knownFacts(a, c, e, { backtests }),
     label: resultLabel(c, adu),
     headline: headlineEligible(c),
-    lead: `${c.kind === "bill" ? billName(c) : `The ${/^[A-Z][a-z]/.test(c.label) ? c.label[0]!.toLowerCase() + c.label.slice(1) : c.label}`} would likely add about `,
+    // lane f6/headline: a missing-middle figure is said as an upper end (its label), never as the likely effect
+    lead: c.mechanism === "missing_middle"
+      ? `${c.kind === "bill" ? billName(c) : `The ${/^[A-Z][a-z]/.test(c.label) ? c.label[0]!.toLowerCase() + c.label.slice(1) : c.label}`}: the model's figure, read as an upper end, is about `
+      : `${c.kind === "bill" ? billName(c) : `The ${/^[A-Z][a-z]/.test(c.label) ? c.label[0]!.toLowerCase() + c.label.slice(1) : c.label}`} would likely add about `,
     median: `${formatCount(q.p50)} homes`,
     tail: " over five years, between ",
     low: formatCount(q.p10),
@@ -272,6 +280,8 @@ export function heroAnswer(a: AnswersFile, c: Choice, e: Economy, backtests: Bac
     compared: `Compared with current law · ${years[0]} to ${years[years.length - 1]}`,
     economy: `Under a ${e} economy${e !== "typical" && c.conditions[e]?.same_as_typical ? " (same as typical for this bill)" : ""}.`,
     caveats,
+    other: otherEstimates(c),
+    already: c.already_law ?? null,
     driver,
     more: moreFor(a, c, e),
   };

@@ -13,7 +13,7 @@ Five-year county permit totals, forecast from 8 origins (2010 to 2014, 2016, 201
 | Model vs last-3-yr average (MAE) | +0.0014 ± 0.0008, **ties** |
 | Model vs last year, drift, 10-yr trend (MAE) | **beats** all three |
 | Interval score of the range: model 2.903; vs each benchmark | ties avg5; beats the rest |
-| Coverage of the range, leave-one-origin-out pools: county / statewide (widths for origins 2010 to 2014 use later origins' errors, so these are not fully out of sample; the origin-safe figures, origins 2016, 2018 and 2019 only, are in docs/HUMMING.md) | 0.727 / 0.749 |
+| Coverage of the range, leave-one-origin-out pools, all eight origins 2010 to 2019: county / statewide (widths for origins 2010 to 2014 use later origins' errors, so these are not fully out of sample; the origin-safe figures, origins 2016, 2018 and 2019 only, are in docs/HUMMING.md: county 0.780, statewide 0.940, the figures the tool shows first, with this statewide 0.749 beside it) | 0.727 / 0.749 |
 
 ## Prerequisites
 

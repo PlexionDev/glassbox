@@ -52,6 +52,9 @@ const SPEC: Record<string, { src: Src; ptr: string; rule: DisplayFigure["rule"];
   // county five-year ranges on the rolling-origin back-test (humming criterion 1, the gating rows), counties that permit
   // fewer than 20 homes in the five years before (E-188 size band 1, years one to five) and counties so far this year (E-189)
   state_all_5y: { src: "hum", ptr: "/criteria/0/rows/12/coverage_80", rule: "pct", dp: 1 },
+  // lane f6/headline: the same state ranges over all eight start years 2010 to 2019 (the figure docs/REPLICATION.md shows),
+  // where the ranges of 2010 to 2014 used later outcomes; shown beside the origin-safe figure so the two are not confused
+  state_all_origins_5y: { src: "hum", ptr: "/criteria/0/rows/22/coverage_80", rule: "pct", dp: 1 },
   county_all_5y: { src: "hum", ptr: "/criteria/0/rows/0/coverage_80", rule: "pct", dp: 1 },
   county_small_y1_5: { src: "e188", ptr: "/by_size_band/y1_5/1/freeze3/coverage_80", rule: "pct", dp: 1 },
   county_this_year: { src: "e189", ptr: "/county/arms/freeze3/coverage80", rule: "pct", dp: 1 },

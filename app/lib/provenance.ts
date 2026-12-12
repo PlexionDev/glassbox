@@ -151,7 +151,7 @@ export type MethodTopic = "baseline" | "reform" | "bills" | "combined" | "funnel
 export const METHODS: Record<MethodTopic, { section: string; text: string }> = {
   baseline: {
     section: "4.2 The baseline (current law)",
-    text: "Each county's five years of permits start from its average over the last three years, held level. Year-to-year swings are resampled from the county's own permit history, and 5,000 simulated futures give the median and the range. Counties are added to the state future by future.",
+    text: "Each county's five years of permits start from its average over the last three years, held level. Year-to-year swings are resampled from the county's own permit history, and 5,000 simulated futures give the median and the range. Counties are added to the state future by future, so the state median sits above the sum of the county medians and above five times the recent average (in Pennsylvania by about a tenth): each county's futures lean upward, and the middle of the sums is above the sum of the middles.",
   },
   national: {
     section: "4.2 The baseline (current law)",

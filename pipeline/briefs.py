@@ -453,6 +453,7 @@ td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; }
 code { font: 8.5pt/1.3 ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
 a { color: var(--accent); }
 .n { font-variant-numeric: tabular-nums; }
+td > .n[data-rule="prefix"], td > code > .n[data-path$="/source"] { white-space: nowrap; }  /* lane f6/headline (R16): a source id, fetch date or checksum prefix stays on one line */
 body.brief { font-size: 9.6pt; line-height: 1.34; }
 body.brief main { padding-top: 10px; }
 body.brief h2 { margin-top: 8px; }
@@ -720,7 +721,7 @@ def conditions_line(c: Ctx, short: bool = False) -> list[Seg]:
     return [f"Economic conditions: {'typical' if typical else 'as set in the run'}. The ", Lit("def", "10-year"),
             " Treasury is held at ", c.n("run", "/treasury_10y_used/pct", "dp1"), "% (its ", c.year("run", "/treasury_10y_used/year"),
             " average) and construction costs " + pace, c.n("run", "/conditions/cost_to_value_drift_pct", "exact"),
-            "% a year). The estimate compares policies under a chosen economy; it does not forecast the cycle."]
+            "% a year). It compares policies under one economy; it does not forecast the cycle."]
 
 
 def odds_line(c: Ctx, r: str, base: str, noun: str) -> list[Seg]:
@@ -752,17 +753,25 @@ def headline(c: Ctx, r: str, base: str, subject: list[Seg], noun: str = "more ho
 
 # D-458 (Paul, 2026-12-10, option c): the bust-year widening is left out of model version 6; this plain line replaces its
 # range label in every brief, in the same place
-DOWNTURN_NOTE = "Downturn ranges are not widened for past bust years: that step was left out because its script touched sealed test data."
+DOWNTURN_NOTE = "Downturn ranges are not widened for past bust years: that step used data kept back for later tests of the model."
 
 
-def reproduce_line(c: Ctx, full_href: str | None) -> list[Seg]:
+OFFLINE_REPRODUCE = "make setup && make data && make app && make repro-check"  # docs/REPLICATION.md; app/lib/answers.ts
+OFFLINE_STATES = ("42", "33")
+
+
+def reproduce_line(c: Ctx, full_href: str | None, state: str = "42") -> list[Seg]:
     # D-336: a labelled range layer's label (and its sum note) goes with every range, read from the run (baseline.ranges);
     # D-345: production runs use freeze-3's ranges everywhere (one range model) and carry no ranges block, so no label
     g = c.s["run"].data.get("baseline", {}).get("ranges")
     lab: list[Seg] = ([c.n("run", "/baseline/ranges/label", "str"), " "] if g else [DOWNTURN_NOTE, " "]) + ([c.n("run", "/baseline/ranges/sum_note", "str"), " "] if g and "sum_note" in g else [])
-    segs: list[Seg] = [*lab, "Reproduce: run ", c.n("run", "/run_id", "str", code=True), ", model code ",
-                       c.n("run", "/reproduce/model_code_sha256", "str", code=True), ": ",
-                       c.n("run", "/reproduce/command", "str", code=True), "."]
+    # lane f6/headline (coordinator): the run's recorded command is provenance (R14 ties it to the run), labelled as such;
+    # the offline route docs/REPLICATION.md documents goes beside it where one exists
+    offline: list[Seg] = ([" To reproduce offline: " + OFFLINE_REPRODUCE + " (docs/REPLICATION.md)."] if state in OFFLINE_STATES
+                          else [" There is no offline route for this state yet."])
+    segs: list[Seg] = [*lab, "The command that made this run (run ", c.n("run", "/run_id", "str", code=True), ", model code ",
+                       c.n("run", "/reproduce/model_code_sha256", "str", code=True), "): ",
+                       c.n("run", "/reproduce/command", "str", code=True), ".", *offline]
     if full_href:
         segs += [" Show the math, editable assumptions and sources: ", Link("full brief", full_href), "."]
     return segs
@@ -1136,6 +1145,14 @@ def mm_sensitivity(c: Ctx) -> list[Seg]:
             "), ", SENS_TAIL]
 
 
+def mm_sensitivity_block(c: Ctx) -> list[Seg]:
+    """Lane f6/headline: the D-287 note as an item of a Pennsylvania brief's "Other ways to estimate this" block: Paul's
+    words, Pennsylvania's own figures only (New Hampshire's figure is in New Hampshire's results)."""
+    return [SENS_HEAD, Lit("ref", "D-287"), "): blind tests show these estimates likely run high; a Census-basis uptake rate would put "
+            "Pennsylvania's missing middle near ", c.n("rev1", "/near/pa_missing_middle", "int"), " and ", Lit("ref", "HB 2185"), " near ",
+            c.n("rev1", "/near/pa_hb2185", "int"), ", ", SENS_TAIL]
+
+
 def mm_sensitivity_doc(c: Ctx) -> list[Seg]:
     """D-4xx (docs lane, economist review finding 12): the D-287 note as the two submission documents print it: it names
     missing middle and HB 2185, and says fresh and held-out tests, because Spokane, one of them, was a tuning case."""
@@ -1237,6 +1254,19 @@ def mm_alternative_row(c: Ctx) -> list[Seg]:
             "would be about ", c.n("e074pa", E074_P50, "sig2"), " homes (New Hampshire: about ",
             c.n("e074nh", E074_P50, "sig2"), ") on the current model version (the Census-basis figures are from an earlier one); "
             "context only, no odds."]
+
+
+def mm_alternative_block(c: Ctx, full: bool = True) -> list[Seg]:
+    """Lane f6/headline: the alternative as an item of the "Other ways to estimate this" block, whose item name already
+    says how it was set (R16: fewer words, same facts; the one-page brief the shortest form)."""
+    if not full:
+        return ["Held, not adopted (", Lit("ref", "E-074"), "): about ", c.n("e074pa", E074_P50, "sig2"), " homes for the missing-middle "
+                "benchmark on the current model version (the Census-basis figure below is from an earlier one); a benchmark "
+                "figure, not a bill's, with no odds."]
+    return ["Held, not adopted (", Lit("ref", "E-074"), "): the missing-middle benchmark's central estimate for Pennsylvania "
+            "would be about ", c.n("e074pa", E074_P50, "sig2"), " homes on the current model version (the Census-basis figures "
+            "are from an earlier one). It was run on the benchmark, not on any bill, so beside a bill it is context only; "
+            "no odds are shown for missing-middle results."]
 
 
 def mm_alternative(c: Ctx, with_nh: bool = False) -> list[Seg]:
@@ -1657,21 +1687,20 @@ def tested_how(spec: Spec, full: bool = True) -> list[Seg]:
 
 
 def method_tested() -> list[tuple]:
-    return [("p", ["Where a scenario has retrocasts (line above), the method was back-tested on revised historical data at the dates of reforms "
-                   "that already happened, on data before each reform, and scored on what followed (docs/MODEL_AND_ASSUMPTIONS.md and the calibration card); "
-                   "some inputs are later releases than those public at each start or reform date, and parameters were tuned in this project (vintage audit, ", Lit("ref", "D-245"), "). Results "
+    # lane f6/headline (R16): the vintage caveat is in the line above, and the fresh cases lead with the test record's verdict
+    return [("p", ["Where a scenario has retrocasts (line above), each ran on data from before its reform (in later releases, line above) "
+                   "and was scored on what followed (docs/MODEL_AND_ASSUMPTIONS.md, the calibration card and the vintage audit, ", Lit("ref", "D-245"), "). Results "
                    "against published studies are labelled literature benchmark; designers knew the published conclusion "
-                   "(docs/LITERATURE-BENCHMARKS.md). The fresh cases (Raleigh, Grand Rapids) were scored once under the original "
-                   "fresh-case rule (", Lit("ref", "D-083"), "), with validation protocol two shown beside it: both fail, running high (", Lit("ref", "D-281"), "); their difference-in-differences "
-                   "gate (", Lit("ref", "D-084"), ") is kept as registered, and its design tends toward \"inconclusive\": its pre-trend test compares the largest "
-                   "pre-reform swing over a long window, often spanning a housing bust, with half the smallest post-reform effect, which "
-                   "few cases pass (", Lit("ref", "D-273"), ")."])]
+                   "(docs/LITERATURE-BENCHMARKS.md). " + REFORM_TEST_LINE[:-len(" (test record).")] + ": the fresh cases Raleigh and Grand "
+                   "Rapids, scored once (", Lit("ref", "D-083"), "; validation protocol two beside it, ", Lit("ref", "D-281"), "), both fail, running "
+                   "high; their difference-in-differences gate (", Lit("ref", "D-084"), ") is kept as registered, though its pre-trend test is "
+                   "strict and few cases pass it (", Lit("ref", "D-273"), ")."])]
 
 
 def editable() -> list[tuple]:
     # D-270 (R16): the same facts in fewer words
-    return [("p", ["Editable assumptions: each in assumptions/ with its range, source and evidence label; pin one with "
-                   "--set <id>=<value> and rerun (the run ID changes)."])]
+    return [("p", ["Editable assumptions: in assumptions/, each with range, source and evidence label; pin one with "
+                   "--set <id>=<value> and rerun (new run ID)."])]
 
 
 def subject_phrase(c: Ctx, spec: Spec) -> list[Seg]:
@@ -1745,20 +1774,23 @@ def build(spec: Spec, sources: dict[str, Src], rels: dict[str, str]) -> tuple[Do
     panel_brief = ("p", decisive_line(c, spec, r, i))  # D-271 (A5): one line on the one-page brief; the panel is in the full brief
     limits = limits_for(c, spec, r, False)
 
+    mm = spec.scenario == "missing_middle_benchmark"
     brief = Doc(title, rels, "brief")
     brief.add("p", meta, "meta")
     brief.add("p", head, "headline")
-    if spec.scenario == "missing_middle_benchmark":
-        brief.add("p", mm_caution(c), "caution")
+    if mm:
+        brief.add("p", mm_upper_end(c), "caution")
+    if is_adu_spec(spec):
+        brief.add("p", adu_high(c), "caution")
     if spec.scenario == "fee_benchmark":
         brief.add("p", fee_basis(c, r))
-    if odds:
+    if odds and not mm:
         brief.add("p", odds)
-    if spec.scenario == "missing_middle_benchmark":
-        brief.add("p", mm_sensitivity(c), "caution")  # D-287: after the caution and the alternative estimate
     if spec.bill == "hb2185":
         brief.add("p", reach_uncertain_share(c))
     brief.add("p", ctx_line)
+    if mm:
+        other_estimates(c, brief, odds, intro=False)
     brief.add("p", ["Why: " + why])
     brief.add("p", tested_how(spec, full=False))
     extra_brief_lines(c, spec, brief)
@@ -1768,23 +1800,26 @@ def build(spec: Spec, sources: dict[str, Src], rels: dict[str, str]) -> tuple[Do
     brief.add("ul", limits)
     brief.add("p", conditions_line(c))
     brief.add(*panel_brief)
-    brief.add("p", reproduce_line(c, full_href), "meta")
+    brief.add("p", reproduce_line(c, full_href, spec.state), "meta")
 
     full = Doc(title, rels, "full")
     full.add("p", meta, "meta")
     full.add("h2", ["Bottom line"])
     full.add("p", head, "headline")
-    if spec.scenario == "missing_middle_benchmark":
-        full.add("p", mm_caution(c), "caution")
+    if mm:
+        full.add("p", mm_upper_end(c), "caution")
+    if is_adu_spec(spec):
+        full.add("p", adu_high(c), "caution")
     if spec.scenario == "fee_benchmark":
         full.add("p", fee_basis(c, r))
-    full.add("p", odds)
-    if spec.scenario == "missing_middle_benchmark":
-        full.add("p", mm_sensitivity(c), "caution")  # D-287: after the caution and the alternative estimate
+    if not mm:
+        full.add("p", odds)
     if spec.bill == "hb2185":
         full.add("p", reach_uncertain_share(c))
     full.add("p", ctx_line)
     full.add("p", conditions_line(c))
+    if mm:
+        other_estimates(c, full, odds)
     full.add("h2", ["What is modelled"])
     what_is_modelled(c, spec, full, i)
     full.add("h2", ["Method chain and the math"])
@@ -1828,7 +1863,7 @@ def build(spec: Spec, sources: dict[str, Src], rels: dict[str, str]) -> tuple[Do
     full.add("table", *sources_table(c))
     full.add("p", ["Assumption files: ", *join([c.text("run", f"/assumptions_versions/{j}") for j in range(len(c.s['run'].v('/assumptions_versions')))]), "."])
     full.add("h2", ["Reproduce and edit"])
-    full.add("p", reproduce_line(c, None))
+    full.add("p", reproduce_line(c, None, spec.state))
     # D-463 (R16): the editable-assumptions line joins the data-mode paragraph, so the full brief keeps its page limit
     # with the downturn note (D-458) beside the reproduce line
     full.add("p", ["Data mode: ", c.text("run", "/reproduce/data_mode"), ". ", c.text("run", "/reproduce/note"), " ",
@@ -2089,8 +2124,9 @@ def method_chain(c: Ctx, spec: Spec, doc: Doc, i: int | None, why: str) -> None:
     items = [x for x in items if x]
     if items:
         doc.add("ul", items)
-    doc.add("p", ["Eligible lots by county, demand absorption, values, costs and every county's increment are in the run file "
-                  "cited in the sources (pruned to the fields this brief reads); the full run is remade by the command below."])
+    # lane f6/headline (R16): the same facts in fewer words
+    doc.add("p", ["Each county's inputs and increment are in the cited run file (pruned to what this brief reads); the command "
+                  "below remakes the full run."])
 
 
 def lever_pin_table(c: Ctx, spec: Spec, doc: Doc) -> None:
@@ -2144,7 +2180,7 @@ def not_available_docs(c: Ctx, spec: Spec, rels: dict[str, str], i: int, st: str
         d.add("p", head, "headline")
         d.add("h2", ["Limits"])
         d.add("ul", lims)
-        d.add("p", reproduce_line(c, "full.html"), "meta")
+        d.add("p", reproduce_line(c, "full.html", spec.state), "meta")
         docs.append(d)
     return docs[0], docs[1]
 
@@ -2185,7 +2221,7 @@ def build_state(c: Ctx, spec: Spec, rels: dict[str, str]) -> tuple[Doc, Doc]:
     brief.add("ul", limits)
     brief.add("p", conditions_line(c))
     brief.add("p", decisive_line(c, spec, r, None))  # D-271 (A5): one line; the panel is in the full brief
-    brief.add("p", reproduce_line(c, "full.html"), "meta")
+    brief.add("p", reproduce_line(c, "full.html", spec.state), "meta")
 
     full = Doc(title, rels, "full")
     full.add("p", meta_line(c, spec), "meta")
@@ -2237,7 +2273,7 @@ def build_state(c: Ctx, spec: Spec, rels: dict[str, str]) -> tuple[Doc, Doc]:
     full.add("table", *sources_table(c))
     full.add("p", ["Assumption files: ", *join([c.text("run", f"/assumptions_versions/{j}") for j in range(len(c.s['run'].v('/assumptions_versions')))]), "."])
     full.add("h2", ["Reproduce and edit"])
-    full.add("p", reproduce_line(c, None))
+    full.add("p", reproduce_line(c, None, spec.state))
     full.add("p", ["Data mode: ", c.text("run", "/reproduce/data_mode"), ". ", c.text("run", "/reproduce/note")])
     for blk in editable():
         full.add(*blk)
@@ -2505,12 +2541,47 @@ def mm_below_range(c: Ctx) -> list[Seg]:
     return [" Both lower estimates fall below the range."] if all(x < p10 for x in lower) else []
 
 
+# Lane f6/headline (second judging round): the test record's verdict on reform effects, beside every ADU headline with the
+# 0.69 (the same words as app/lib/resultLabels.ts REFORM_TEST_LINE; tests/app/headline-honesty.test.ts holds them in step).
+REFORM_TEST_LINE = "No reform case forecast before its outcome was known has passed yet (test record)."
+
+
 def adu_high(c: Ctx) -> list[Seg]:
-    """D-4xx (docs lane, economist review finding 4): the ADU lean from the locked ADU set, scored once at model-freeze-3."""
+    """D-4xx (docs lane, economist review finding 4): the ADU lean from the ADU permits held back from all tuning, scored
+    once at model-freeze-3; lane f6/headline adds the test record's verdict on reform effects. The figure is not scaled."""
     # Paul's ruling of 2026-12-10: "likely high", about 0.69, inside the registered band, from the committed test record
-    return ["Likely high: on ADU permits held back from tuning (a locked set, scored once), actual permits came in at about ",
+    return ["Likely high: on ADU permits held back from all tuning and scored once, actual permits came in at about ",
             c.n("fa", "/adu_uptake/pooled/observed_over_estimated", "sig2"), " times the estimate, inside the band registered "
-            "before scoring (", c.n("fa", "/adu_uptake/rule/band/0", "exact"), " to ", c.n("fa", "/adu_uptake/rule/band/1", "exact"), ")."]
+            "before scoring (", c.n("fa", "/adu_uptake/rule/band/0", "exact"), " to ", c.n("fa", "/adu_uptake/rule/band/1", "exact"),
+            "). " + REFORM_TEST_LINE]
+
+
+def is_adu_spec(spec: Spec) -> bool:
+    """An ADU headline brief (the ADU benchmark, HB 2186, SB 1346): it carries the likely-high label beside its number."""
+    return spec.kind in ("reform", "bill") and (spec.scenario == "adu_benchmark" or spec.bill in ("hb2186", "sb1346"))
+
+
+def mm_upper_end(c: Ctx) -> list[Seg]:
+    """Lane f6/headline: beside the one missing-middle figure, Paul's upper-end label, then the Portland retrocast (D-223)."""
+    segs = list(mm_caution(c))
+    first = "Likely high: missing-middle results likely run high. "
+    assert isinstance(segs[0], str) and segs[0].startswith(first)
+    segs[0] = MM_LABEL + " " + segs[0][len(first):]
+    return segs
+
+
+OTHER_TITLE = "Other ways to estimate this"
+OTHER_INTRO = "Neither is adopted or this result's figure; each sets the missing-middle rate another way."
+
+
+def other_estimates(c: Ctx, doc: Doc, alternative: list[Seg], intro: bool = True) -> None:
+    """Lane f6/headline (second judging round): the missing-middle alternatives in one titled block, each saying what it
+    is, instead of back-to-back paragraphs beside the headline."""
+    doc.add("h2", [OTHER_TITLE])
+    if intro:  # the one-page brief keeps the block and its named items; the full brief adds the intro
+        doc.add("p", [OTHER_INTRO])
+    doc.add("ul", [["Re-tuned to measured city outcomes. ", *mm_alternative_block(c, intro)],
+                   ["Census-basis uptake rate. ", *mm_sensitivity_block(c)]])
 
 
 # Paul's rulings of 2026-12-10 (judging panel): four results leave the headline and every ranking; each keeps its full
@@ -2911,6 +2982,8 @@ def source_rels(spec: Spec) -> dict[str, str]:
         rels["bill2"] = "bills/definitions/sb1346.json"
     if spec.bill in ("hb2186", "sb1346"):
         rels["dur"] = DUR
+    if spec.kind in ("reform", "bill") and (spec.scenario == "adu_benchmark" or spec.bill in ("hb2186", "sb1346")):
+        rels["fa"] = "validation/final_accuracy.json"  # lane f6/headline: the ADU likely-high label beside the headline
     if spec.bill == "hb2185":
         rels["reach"] = REACH
     if spec.kind == "state" and spec.state in ("42", "33"):
@@ -3060,9 +3133,79 @@ def render_all(load) -> tuple[dict[str, str], dict[str, Src]]:
             all_src[rel] = Src(name, rel, load(name, rel))
         psc_src[name] = all_src[rel]
     psc = build_comparison(psc_src)
+    hc = Ctx(psc_src)
+    for bill in HEARING_BILLS:  # lane f6/headline: one printable page per Pennsylvania bill
+        card = doc_without_codes(hearing_card(hc, bill))
+        where = f"hearing-cards/{bill}"
+        out[f"{HEARING_DIR}/{bill}.md"] = render_md(card, where)
+        out[f"{HEARING_DIR}/{bill}.html"] = render_html(card, where, "hearing", HEARING_CSS + "\n")
     out[PSC_MD] = render_md(psc, "policy-scenario-comparison")
     out[PSC_HTML] = render_html(psc, "policy-scenario-comparison", PSC_CLASS, PSC_PRINT_CSS + "\n")
     return out, all_src
+
+
+# --------------------------------------------------------------------------- hearing cards (lane f6/headline)
+# One printable page per Pennsylvania bill for a member at a hearing (second judging round, senator): one figure safe to
+# repeat (the headline with its label), one sentence on what it means, one on what it leaves out. Every number is an
+# anchor to the same files the Policy Scenario Comparison reads (PSC_RELS), checked by the Rules Gate (R14).
+HEARING_DIR = f"{GEN}/hearing-cards"
+HEARING_CSS = ("body.hearing { font-size: 13pt; line-height: 1.35; } body.hearing p.headline { font-size: 16pt; }\n"
+               "@page { size: Letter; margin: 0.9in; }")
+HEARING_BILLS = ("hb2186", "sb1346", "hb2185", "hb2155")
+
+
+def hearing_card(c: Ctx, bill: str) -> Doc:
+    k = f"bill_{bill}"
+    adu = "/adu_all_types_scenario/increment_vs_baseline/five_year_total"
+    if bill in ("hb2186", "sb1346"):
+        src, base = bill, adu
+        label = adu_high(c)
+    elif bill == "hb2185":
+        src, base = "hb2185", ptr("scenarios", scen_index(c, "hb2185", "missing_middle_benchmark"), "increment_vs_baseline", "five_year_total")
+        label = [MM_LABEL]
+    else:
+        src, base = "run", ptr("scenarios", scen_index(c, "run", "parking_benchmark"), "increment_vs_baseline", "five_year_total")
+        label = ["Shown as a scenario only: ", PARKING_LABEL[0].lower() + PARKING_LABEL[1:], " Its parking response disagrees with published evidence."]
+    upper = bill == "hb2185"
+    figure = ["About ", c.n(src, base + "/p50"), " more homes permitted in Pennsylvania over ",
+              *years(c, src), " than under current law", (" (the model's figure, read as an upper end)" if upper else " (the model's central estimate)"),
+              "; between ", c.n(src, base + "/p10"), " and ", c.n(src, base + "/p90"), " ", range_chance(), "."]
+    means = {
+        "hb2186": ["If enacted as printed, owners of single-family lots could add an accessory dwelling unit by right, including in "
+                   "Philadelphia and Pittsburgh in the project's reading; the figure is the extra homes permitted beyond the ",
+                   *c.rng("run", "/baseline/five_year_total"), " current law would bring over the same years."],
+        "sb1346": ["If enacted as printed, owners of single-family lots could add an accessory dwelling unit by right outside "
+                   "Philadelphia and Pittsburgh in the project's reading; the figure is the extra homes permitted beyond the ",
+                   *c.rng("run", "/baseline/five_year_total"), " current law would bring over the same years."],
+        "hb2185": ["If enacted as printed, towns above the bill's population or density tiers would allow duplexes to quadplexes by "
+                   "right on single-family lots, with no parking minimums for them; past tests of this kind of reform ran high, "
+                   "so the true effect is likely below the figure."],
+        "hb2155": ["If enacted as printed, towns could no longer require parking spaces; the figure counts homes that pay off "
+                   "once spaces builders would not choose are no longer required (run as the parking benchmark)."],
+    }[bill]
+    leaves = {
+        "hb2186": ["It does not say who can afford these homes or what they rent for, it counts permits rather than finished "
+                   "homes, and it cannot be added to the other ADU bill's figure: the two reach mostly the same lots."],
+        "sb1346": ["It does not say who can afford these homes or what they rent for, it counts permits rather than finished "
+                   "homes, and it cannot be added to the other ADU bill's figure: the two reach mostly the same lots."],
+        "hb2185": ["It does not count the houses torn down to make room or who lives in them, and other ways of estimating it give "
+                   "lower figures (bill brief, \"Other ways to estimate this\")."],
+        "hb2155": ["It leaves out single houses and buildings other than homes (the run covers buildings of two or more homes), "
+                   "and no past reform of this kind has been tested."],
+    }[bill]
+    doc = Doc(["Hearing card: ", c.text(k, "/bill")], dict(PSC_RELS), "brief")
+    doc.add("p", ["Glassbox · Pennsylvania · bill status: ", c.text(k, "/status/outcome")], "meta")
+    doc.add("h2", ["One figure safe to repeat"])
+    doc.add("p", figure, "headline")
+    doc.add("p", label, "caution")
+    doc.add("h2", ["What it means"])
+    doc.add("p", means)
+    doc.add("h2", ["What it leaves out"])
+    doc.add("p", leaves)
+    brief = {"hb2186": "pa-hb2186", "sb1346": "pa-sb1346", "hb2185": "pa-hb2185", "hb2155": "pa-parking"}[bill]
+    doc.add("p", ["Every figure traces to its run file. Fuller treatment: ", Link("bill brief", f"../{brief}/brief.html"),
+                  "; the Policy Scenario Comparison compares all four bills."], "meta")
+    return doc
 
 
 def render_index(rows) -> str:

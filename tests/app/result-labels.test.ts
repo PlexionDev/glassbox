@@ -67,7 +67,7 @@ test("the ADU likely-high label takes 0.69 and the band from the committed test 
   const card = J("validation/calibration_card.json").locked_test_set.adu_uptake;
   assert.deepEqual(acc.items.find((x: any) => x.id === "locked_adu").value, card);
   assert.match(card.result, /observed ÷ estimated 0\.688\b/);
-  assert.equal(aduLikelyHigh(l), "Likely high: in the held-back ADU test, actual permits came in at about 0.69 times the estimate, inside the registered band of 0.5 to 2.0.");
+  assert.equal(aduLikelyHigh(l), "Likely high: in the held-back ADU test, actual permits came in at about 0.69 times the estimate, inside the registered band of 0.5 to 2.0. No reform case forecast before its outcome was known has passed yet (test record).");
   plain("adu label", aduLikelyHigh(l));
   plain("adu label without the record", aduLikelyHigh(null));
   assert.equal(lockedAdu(null), null);
