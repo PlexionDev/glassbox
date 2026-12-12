@@ -517,13 +517,15 @@ def dry_run(root: Path = ROOT, keep: bool = False) -> dict:
              rd.stdout[-500:] + rd.stderr[-300:])
         chk = scorer("--check")
         step("the log check passes in the clone (append-only, each item scored once)", chk.returncode == 0, chk.stdout + chk.stderr)
-        g("checkout", "-q", "-b", "e202-dry-run-code-change")
+        # last: an unreviewed code change on the scoring branch itself, committed through the hooks (never pushed)
         (clone / "pipeline/forecast_scores.py").write_text((clone / "pipeline/forecast_scores.py").read_text() + "# an unreviewed change\n")
-        g(*ident, "commit", "-q", "--no-verify", "-am", "dry run: an unreviewed code change (must be refused; throwaway clone)")
-        bad = unlock_cli()
-        g("checkout", "-q", "-f", SCORING_BRANCH)
-        step("a code change after the reviewed commit makes the unlock refuse", bad.returncode != 0 and "unreviewed" in (bad.stdout + bad.stderr),
-             (bad.stdout + bad.stderr)[-400:])
+        g("add", "--", "pipeline/forecast_scores.py")
+        cc = subprocess.run(["git", "-C", str(clone), *ident, "commit", "-q", "-m", "E-202 dry run: an unreviewed code change (must be refused)"],
+                            capture_output=True, text=True)
+        bad = unlock_cli(*sum((["--allow", a] for a in ALLOWED_AFTER), []))
+        step("a code change after the reviewed commit makes the unlock refuse (files changed after the reviewed commit)",
+             cc.returncode == 0 and bad.returncode != 0 and "unreviewed" in (bad.stdout + bad.stderr) and "scoring branches" not in (bad.stdout + bad.stderr),
+             (cc.stdout + cc.stderr + bad.stdout + bad.stderr)[-400:])
         from pipeline.scoring_unlock import unlock_problems
         real = unlock_problems(UNLOCK, experiment=EXPERIMENT, allowed_after=ALLOWED_AFTER, root=root)
         step("the real repository has no unlock: nothing can be scored there", bool(real), "; ".join(real)[:400])
