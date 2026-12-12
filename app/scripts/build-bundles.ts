@@ -779,6 +779,9 @@ export function buildDistricts(s: StateConfig, runs: Record<string, { run: AnyRe
   for (const sd of d.scenarios) {
     const ch = answers.choices.find((c) => c.id === sd.choice);
     if (!ch) throw new Error(`${s.abbr} districts: no choice ${sd.choice}`);
+    // D-486 (sigma lane, found by the regeneration): a result the run publishes no figure for (for example transit where the
+    // state's rail stations have no coordinates, D-448) has no district figures either, so it is left out of the district bundle
+    if (!ch.conditions.typical) continue;
     const run = runs[ch.run]!.run;
     const ref = answers.runs[ch.run]!;
     runIds.add(ref.run_id);

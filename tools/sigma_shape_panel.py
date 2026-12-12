@@ -11,16 +11,18 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "outputs/golden/live/run_42.json"  # Pennsylvania only; no masked state is read
-OUT = ROOT / "validation/experiments/e167/sigma_shape_panel.json"
+# D-486: the panel after σ's draws were centred on the fitted value; the D-226 record keeps the earlier file
+# (validation/experiments/e167/sigma_shape_panel.json), which its decision row anchors.
+OUT = ROOT / "validation/experiments/e167/sigma_shape_panel_d486.json"
 
 
 def main() -> None:
     run = json.loads(SRC.read_text())
     assert run["state_fips"] == "42", "this extract reads Pennsylvania only"
-    rows = [{"scenario": k, **{f: v["sigma_shape"][f] for f in ("p50_production_triangle", "p50_e166_lognormal", "change_pct")}}
+    rows = [{"scenario": k, **{f: v["sigma_shape"][f] for f in ("p50_production", "p50_e166_lognormal", "change_pct")}}
             for k, v in run["sensitivity"]["scenarios"].items() if "sigma_shape" in v]
     changes = [r["change_pct"] for r in rows]
-    out = {"experiment": "E-167", "decision": "D-226", "state_fips": "42", "mode": "live", "run_id": run["run_id"],
+    out = {"experiment": "E-167", "decision": "D-226; remade under D-486", "state_fips": "42", "mode": "live", "run_id": run["run_id"],
            "method": next(v["sigma_shape"]["method"] for v in run["sensitivity"]["scenarios"].values() if "sigma_shape" in v),
            "rows": rows, "min_change_pct": min(changes), "max_change_pct": max(changes)}
     OUT.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
