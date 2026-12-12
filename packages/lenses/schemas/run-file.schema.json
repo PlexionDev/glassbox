@@ -159,7 +159,15 @@
       ],
       "properties": {
        "five_year_total": {
-        "$ref": "#/$defs/range"
+        "anyOf": [
+         {
+          "$ref": "#/$defs/range"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "null only where the run publishes the scenario with no figure (not_available, e.g. rail stations listed by address only)"
        }
       }
      },
@@ -188,7 +196,15 @@
          "$ref": "#/$defs/geoid"
         },
         "five_year_total": {
-         "$ref": "#/$defs/range"
+         "anyOf": [
+          {
+           "$ref": "#/$defs/range"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "description": "null only where the run publishes the scenario with no figure (not_available, e.g. rail stations listed by address only)"
         }
        }
       }

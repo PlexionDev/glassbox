@@ -423,27 +423,38 @@
   },
   "IA": {
    "fips": "19",
-   "ledger": null,
+   "ledger": "bills/ledger/ia.json",
    "levers": {
     "adu": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "state_law",
+     "ledger_id": "IA-SF592-2025",
+     "differs": [
+      "One ADU per single-family lot, capped at 1,000 square feet or half the main home's size, whichever is larger",
+      "Private deed restrictions and common interest community rules may still bar an ADU (local rules may not)",
+      "Until June 30, 2026 the state historic building code could limit an ADU; since July 1, 2026 (SF 2369) a historic district's commission may limit one it finds incongruous",
+      "Since July 1, 2026 (SF 2369) the rule covers only zoning districts where a single-family home is an allowed principal use"
+     ],
+     "note": "Screen: every session from 2023 to 2026.",
+     "citation": "2025 Iowa Acts, SF 592 (enrolled); adds Iowa Code 331.301(27) and 364.3(20)",
+     "effective_date": "2025-07-01",
+     "fetched": true,
+     "source_url": "https://www.legis.iowa.gov/docs/publications/LGE/91/attachments/SF592.html"
     },
     "missing_middle": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "tod": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "parking": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. SF 592 bars extra parking only for an ADU; it does not remove or cap parking minimums."
     },
     "fees": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. SF 592 bars a different impact fee structure only for an ADU; it does not cut fees."
     }
    },
    "applied_laws": []
@@ -504,27 +515,27 @@
   },
   "KY": {
    "fips": "21",
-   "ledger": null,
+   "ledger": "bills/ledger/ky.json",
    "levers": {
     "adu": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. SB 129 (2025) restricts leasing on lots with an ADU in a county containing a consolidated local government; it does not allow ADUs."
     },
     "missing_middle": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "tod": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "parking": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "fees": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     }
    },
    "applied_laws": []
@@ -1438,30 +1449,44 @@
   },
   "WY": {
    "fips": "56",
-   "ledger": null,
+   "ledger": "bills/ledger/wy.json",
    "levers": {
     "adu": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "missing_middle": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "tod": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "parking": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "fees": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. HB 2 cuts a permit's fee by 10% only when conditions are added after approval; it does not cut fees as the benchmark does."
     }
    },
-   "applied_laws": []
+   "applied_laws": [
+    {
+     "id": "WY-HB2-2026",
+     "lever": "approval_clock",
+     "lever_flag": {
+      "flag": "approval-clock",
+      "value": "wy_hb2"
+     },
+     "status": "state_law",
+     "citation": "2026 Wyo. Sess. Laws ch. 42 (HB 2, Enrolled Act No. 16); creates W.S. 16-13-101 and 16-13-102",
+     "effective_date": "2026-07-01",
+     "fetched": true,
+     "source_url": "https://www.wyoleg.gov/2026/Enroll/HB0002.pdf"
+    }
+   ]
   }
  }
 }

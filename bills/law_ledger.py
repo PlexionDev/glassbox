@@ -309,8 +309,109 @@ def locate(text: BillText, quote: str, where: str) -> dict:
         raise ValueError(f"{where}: {e}") from None
 
 
+LONG_TEXT_LINES = 2000  # D-546: a longer text is committed as the lines around its quotes only
+EXCERPT_CONTEXT = 60  # lines kept before and after each quote
+
+
+def quote_windows(full: str, quotes: list[str]) -> list[tuple[int, int, int]]:
+    """(page, first line, last line) windows: each quote's lines with EXCERPT_CONTEXT lines either side, merged."""
+    t = BillText(full)
+    spans = []
+    for qt in quotes:
+        hits = t.find_all(qt)
+        if len(hits) != 1:
+            raise ValueError(f"quote must occur exactly once in the full text (found {len(hits)}): {qt!r}")
+        c = t.cite_at(hits[0], len(qt))
+        if c["page"] != c["page_end"]:
+            spans += [(c["page"], c["line"] - EXCERPT_CONTEXT, 10**9), (c["page_end"], 1, c["line_end"] + EXCERPT_CONTEXT)]
+        else:
+            spans.append((c["page"], c["line"] - EXCERPT_CONTEXT, c["line_end"] + EXCERPT_CONTEXT))
+    out: list[list[int]] = []
+    for p, a, b in sorted(spans):
+        if out and out[-1][0] == p and a <= out[-1][2] + 1:
+            out[-1][2] = max(out[-1][2], b)
+        else:
+            out.append([p, max(1, a), b])
+    return [tuple(x) for x in out]  # type: ignore[misc]
+
+
+def lines_excerpt(full: str, windows: list[tuple[int, int, int]]) -> str:
+    rows = []
+    for r in full.splitlines():
+        m = re.match(r"p(\d+) l(\d+): ", r)
+        pg, ln = int(m.group(1)), int(m.group(2))
+        if any(pg == p and a <= ln <= b for p, a, b in windows):
+            rows.append(r + "\n")
+    return "".join(rows)
+
+
+def _strategy_words(text: str) -> list[str]:
+    cfg = yaml.safe_load((ROOT / "tools" / "rules" / "config.yaml").read_text())
+    return [m.group(0) for p in cfg["strategy_patterns"] for m in re.finditer(p, text, re.I)]
+
+
+def _state_text_record(abbr: str, ref: str, pages: list[int] | None, quotes: list[str] | None = None, law_id: str | None = None) -> dict:
+    """A text bills/ledger_states.py read (D-546): promoted to bills/sources/ whole, or as the cited pages only (an
+    excerpt, labelled with its range, whose full text's SHA-256 is kept beside it and checked wherever the fetched copy
+    is present)."""
+    from bills.ledger_states import manifest
+    t = manifest(abbr)["texts"].get(ref)
+    if not t or not t.get("raw_text"):
+        raise ValueError(f"{abbr}:{ref}: no text read for it (bills/ledger_states.py fetch or fetch-extra)")
+    base = {"url": t["url"], "retrieved": t["retrieved"], "sha256": t["body_sha256"], "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"}
+    stem = f"{abbr.upper()}_{ref.replace('-', '_')}"
+    raw = ROOT / t["raw_text"]
+    long_text = (t.get("lines") or 0) > LONG_TEXT_LINES
+    if not pages and long_text and quotes and law_id:
+        # The lines around the quotes, numbered as in the full text; rebuilt from the fetched copy wherever present.
+        dest = SOURCES / f"{stem}_excerpt_{law_id}.txt"
+        if raw.exists():
+            full = raw.read_text()
+            if sha256_text(full) != t["text_sha256"]:
+                raise ValueError(f"{t['raw_text']}: SHA-256 differs from bills/sources/ledger_states/{abbr}.json; rerun fetch")
+            ex = lines_excerpt(full, quote_windows(full, quotes))
+            if bad := _strategy_words(ex):
+                raise ValueError(f"{dest.relative_to(ROOT)}: the excerpt holds {bad}, which the repository rules keep out; quote elsewhere")
+            if dest.exists() and dest.read_text() != ex:
+                raise ValueError(f"{dest.relative_to(ROOT)}: not the lines around the quotes in the full text (rebuild after deleting it)")
+            if not dest.exists():
+                dest.write_text(ex)
+        body = dest.read_text()
+        wins = sorted({(int(r.split()[0][1:]), int(r.split()[1][1:-1])) for r in body.splitlines()})
+        return base | {"text_path": str(dest.relative_to(ROOT)), "text_sha256": sha256_text(body), "excerpt_label": f"lines around the quotes, {len(wins)} of {t['lines']} lines",
+                       "full_text_sha256": t["text_sha256"]}
+    if not pages:
+        dest = SOURCES / f"{stem}.txt"
+        if not dest.exists():
+            body = raw.read_text()
+            if sha256_text(body) != t["text_sha256"]:
+                raise ValueError(f"{t['raw_text']}: SHA-256 differs from bills/sources/ledger_states/{abbr}.json; rerun fetch")
+            if bad := _strategy_words(body):
+                raise ValueError(f"{t['raw_text']}: the text holds {bad}, which the repository rules keep out of the repository; cite pages (excerpt_pages)")
+            dest.write_text(body)
+        return base | {"text_path": str(dest.relative_to(ROOT)), "text_sha256": t["text_sha256"]}
+    label = excerpt_label(pages)
+    dest = SOURCES / f"{stem}_excerpt_{label}.txt"
+    if raw.exists():
+        full = raw.read_text()
+        if sha256_text(full) != t["text_sha256"]:
+            raise ValueError(f"{t['raw_text']}: SHA-256 differs from bills/sources/ledger_states/{abbr}.json; rerun fetch")
+        ex = excerpt_of(full, pages)
+        if dest.exists() and dest.read_text() != ex:
+            raise ValueError(f"{dest.relative_to(ROOT)}: not the cited pages of the full text")
+        if not dest.exists():
+            dest.write_text(ex)
+    body = dest.read_text()
+    return base | {"text_path": str(dest.relative_to(ROOT)), "text_sha256": sha256_text(body), "excerpt_pages": pages,
+                   "excerpt_label": f"pages {excerpt_words(pages)} of {t['pages'] if t.get('pages') else 'the full text'}", "full_text_sha256": t["text_sha256"]}
+
+
 def _text_record(abbr: str, ref: str, man: dict, pending_man: dict, pages: list[int] | None = None, total: int | None = None) -> dict:
-    """Where a law's hashed text is: a NH section, a PA act, or a Kansas text read for the pending list (D-372)."""
+    """Where a law's hashed text is: a NH section, a PA act, a Kansas text read for the pending list (D-372), or a
+    text bills/ledger_states.py read (D-546)."""
+    from bills.ledger_states import STATES
+    if abbr in STATES:
+        return _state_text_record(abbr, ref, pages)
     if abbr == "ks":
         t = pending_man["states"]["ks"]["texts"][ref]
         return {"text_path": t["text_path"], "text_sha256": t["text_sha256"], "url": t["pdf_url"], "retrieved": t["retrieved"], "sha256": t["pdf_sha256"],
@@ -375,9 +476,12 @@ def _full_text(t: dict) -> str:
 def check_excerpts(ledgers: dict[str, dict]) -> list[str]:
     """Every committed excerpt equals its manifest record; where the fetched full text is present, it matches the
     manifest's full-text SHA-256, the excerpt is exactly its cited pages, and every quote is found once in it."""
+    from bills.ledger_states import STATES
     man = json.loads(MANIFEST.read_text())
     bad = []
     for abbr, d in ledgers.items():
+        if abbr in STATES:  # D-546 states: _state_text_record checks each excerpt against the fetched full text
+            continue
         for law in d["laws"]:
             src = law.get("source", {})
             if "excerpt_pages" not in src:
@@ -406,8 +510,14 @@ def check_excerpts(ledgers: dict[str, dict]) -> list[str]:
     return bad
 
 
-def build_state(abbr: str) -> dict:
-    rules = yaml.safe_load((RULES / f"{abbr}.yaml").read_text())
+# D-546: the variants the model already has for a D-546 state's own enacted law (assumptions/levers, model/src); an
+# applied law in any other state, or on any other variant, is refused (no model change in this lane).
+STATE_VARIANTS = {"wy": ("wy_hb2",), "az": ("az_sb1353",), "me": ("me_ld1829",), "co": ("co_hb1273",), "fl": ("fl",)}
+DRAFTS = RULES / "drafts"  # D-546: a state's readings before their review pass (never built into the register)
+
+
+def build_state(abbr: str, draft: bool = False) -> dict:
+    rules = yaml.safe_load(((DRAFTS if draft else RULES) / f"{abbr}.yaml").read_text())
     man = json.loads(MANIFEST.read_text())
     pending_man = json.loads((SOURCES / "pending_manifest.json").read_text())
     st = man["states"].get(abbr, {})
@@ -422,7 +532,10 @@ def build_state(abbr: str) -> dict:
                          "The law parts have not been checked against observed permits. Pending bills are never in the ledger."},
         "screen": rules["screen"], "access": {}, "laws": [],
     }
-    if abbr == "ks":
+    from bills.ledger_states import STATES
+    if abbr in STATES:
+        out["access"] = state_access(abbr)
+    elif abbr == "ks":
         k = pending_man["states"]["ks"]
         out["access"] = {"robots": k["robots"], "biennium_scan": {"biennium": k["biennium_scan"]["biennium"], "measures": k["biennium_scan"]["measures"],
                                                                  "title_screen_matches": k["biennium_scan"]["title_screen"]["matches"]},
@@ -442,6 +555,14 @@ def build_state(abbr: str) -> dict:
                                       for k, v in st["pages"].items()}
             out["access"]["source_notes_2015_on"] = st["pages"]["rsa_674"].get("source_notes_2015_on", {})
     out["access"]["reading"] = rules["access_reading"]
+    if abbr in STATES:  # D-546: a ledger enters only after its review pass against its sources, recorded here
+        rv = rules.get("review") or {}
+        if not draft and (rv.get("verdict") != "passed" or not rv.get("by") or not rv.get("date") or not rv.get("checked")):
+            raise ValueError(f"{abbr}: no passed review (review: by, date, checked, verdict passed); a state not reviewed stays out")
+        out["review"] = {k: rv[k] for k in ("by", "date", "checked", "verdict", "corrections") if k in rv}
+        bad = [x["id"] for x in rules["laws"] if x["treatment"] == "applied" and x["lever_flag"]["value"] not in STATE_VARIANTS.get(abbr, ())]
+        if bad:
+            raise ValueError(f"{abbr}: {bad}: an applied law runs only through a variant the model already has for this state's own law (STATE_VARIANTS); no model change")
     for law in rules["laws"]:
         where = f"{abbr}:{law['id']}"
         if law["treatment"] not in TREATMENTS:
@@ -468,7 +589,11 @@ def build_state(abbr: str) -> dict:
             lv = law.get("lever_flag") or {}
             if set(lv) != {"flag", "value"} or lv["flag"] not in LEVER_FLAGS:
                 raise ValueError(f"{where}: an applied law needs lever_flag {{flag, value}} with flag in {sorted(LEVER_FLAGS)}")
-        trec = _text_record(abbr, law["text"], man, pending_man, law.get("excerpt_pages"), law.get("excerpt_total_pages"))  # every rules entry cites a hashed text
+        from bills.ledger_states import STATES as _ST
+        if abbr in _ST:  # D-546: a long text is kept as the lines around its quotes (excerpt_lines)
+            trec = _state_text_record(abbr, law["text"], law.get("excerpt_pages"), [q["quote"] for q in law["quotes"]], law["id"])
+        else:
+            trec = _text_record(abbr, law["text"], man, pending_man, law.get("excerpt_pages"), law.get("excerpt_total_pages"))  # every rules entry cites a hashed text
         text = _text(trec["text_path"], trec["text_sha256"])
         quotes = [{"what": q["what"], "citation": locate(text, q["quote"], f"{where}:{q['what']}")} for q in law["quotes"]]
         row = {k: law[k] for k in ("id", "law", "citation", "session_law", "status", "enacted", "effective_date", "effective_basis", "reach", "mandate", "levers", "treatment", "reading") if k in law}
@@ -494,6 +619,19 @@ def build_state(abbr: str) -> dict:
     if len(levers) != len(set(levers)):
         raise ValueError(f"{abbr}: two applied laws name the same lever; combine them in one variant (as Kansas's clocks are)")
     return out
+
+
+def state_access(abbr: str) -> dict:
+    """The record of one D-546 state's reads: robots per host, LegiScan's sessions and the title screen, the extra
+    reads the hand reading named (bills/sources/ledger_states/<st>.json keeps every read)."""
+    from bills.ledger_states import manifest
+    m = manifest(abbr)
+    return {"channel": "LegiScan API (getSessionList, getMasterList, getBill; data under CC BY 4.0), then the legislature's own text of each passed match",
+            "robots": m["robots"], "legiscan_reads": len(m["reads"]), "window": m["window"], "title_rule_sha256": m["rule_sha256"],
+            "sessions": [{k: s.get(k) for k in ("name", "year_start", "year_end", "special", "verdict", "bills", "passed_bills", "title_screen_matches", "passed_matches")} for s in m["sessions"]],
+            "texts_read": {ref: {"number": t["number"], "title": t["title"], "screened_by": t.get("screened_by", "title screen"), "verdict": t.get("verdict"),
+                                 **({"url": t["url"]} if t.get("url") else {}), **({"reason": t["reason"]} if t.get("reason") else {})} for ref, t in sorted(m["texts"].items())},
+            "extra_reads": m.get("extra_reads", [])}
 
 
 def benchmark_row(abbr: str, rules: dict, ledger: dict) -> dict:
@@ -551,7 +689,10 @@ def build(write: bool = True) -> dict[str, dict]:
     if write:
         REGISTER_FILE.write_text(json.dumps(register_doc(out), indent=1, ensure_ascii=False) + "\n")
         man = json.loads(MANIFEST.read_text())
+        from bills.ledger_states import STATES
         for abbr, d in out.items():
+            if abbr in STATES:  # D-546 states: excerpts are checked against the fetched full text at build
+                continue
             ex = {law["source"]["text_path"]: {"text": next(k for k, v in man["states"][abbr]["texts"].items() if v.get("pdf_url") == law["source"]["url"]),
                                                "pages": law["source"]["excerpt_pages"], "label": law["source"]["excerpt_label"],
                                                "sha256": law["source"]["text_sha256"], "full_text_url": law["source"]["url"],
@@ -587,7 +728,14 @@ def main() -> int:
     f.add_argument("--states", default="pa,nh")
     sub.add_parser("build")
     sub.add_parser("check")
+    v = sub.add_parser("validate")  # D-546: one draft built in memory (quotes located, rules checked); nothing written
+    v.add_argument("state")
     a = ap.parse_args()
+    if a.cmd == "validate":
+        d = build_state(a.state.lower(), draft=True)
+        print(json.dumps({"laws": [{k: x.get(k) for k in ("id", "treatment", "effective_date", "levers")} | {"quotes": [q["citation"]["page"] for q in x.get("quotes", [])]} for x in d["laws"]],
+                          "applied": d["applied"], "benchmarks": {k: v["status"] for k, v in d["benchmark_register"].items() if k != "applied_laws"}}, indent=1))
+        return 0
     if a.cmd == "fetch":
         fetch(a.states.split(","))
         return 0
