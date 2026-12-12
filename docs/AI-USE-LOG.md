@@ -1966,3 +1966,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-12-12 | Claude Code / Claude Opus 5.5 | Merged f6/maphonest (D-519) into f5/build; make test gated by merge5 | Branch reviewed; tests and golden green on the merge |
 | 2026-12-12 | Claude Code / Claude Opus 5.5 | Merged f6/headline (D-486) into f5/build; make test gated by merge5 | Branch reviewed; tests and golden green on the merge |
 | 2026-12-12 | Claude Code / Claude Opus 5.5 | Merged f6/polish (D-487) into f5/build; make test gated by merge5 | Branch reviewed; tests and golden green on the merge |
+| 2026-12-12 | Claude Code / Claude Opus 5.5 | D-546 state law ledgers: reads through the guard, drafts by hand from the official texts, an independent review agent per state checks each draft against its sources before it is built | Review verdict recorded in each ledger; make test |
