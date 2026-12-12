@@ -2,7 +2,7 @@
  "schema_version": 1,
  "state": "NH",
  "state_name": "New Hampshire",
- "checked_utc": "2026-12-12T21:49:05Z",
+ "checked_utc": "2026-12-12T22:18:56Z",
  "check_date": "2026-12-12",
  "verdict": "read",
  "session": {
@@ -19,49 +19,49 @@
   "robots": {
    "host": "gc.nh.gov",
    "robots_url": "https://gc.nh.gov/robots.txt",
-   "checked_utc": "2026-12-12T21:49:05Z",
+   "checked_utc": "2026-12-12T22:18:56Z",
    "verdict": "robots read",
    "root_allowed": true
   },
   "reads": [
    {
     "url": "https://gc.nh.gov/dynamicdatadump/LSRs.txt",
-    "accessed_utc": "2026-12-12T21:49:05Z",
+    "accessed_utc": "2026-12-12T22:18:57Z",
     "verdict": "read",
     "bytes": 437218,
     "sha256": "e71d7d4855769a8a55ffe8a21425320e2cffa7f02e5bcacbf238285d2e7da293"
    },
    {
     "url": "https://gc.nh.gov/dynamicdatadump/Docket.txt",
-    "accessed_utc": "2026-12-12T21:49:10Z",
+    "accessed_utc": "2026-12-12T22:19:11Z",
     "verdict": "read",
     "bytes": 3253710,
     "sha256": "6442e6380762138a665ffd27def77ec0f4de1dc8c5c8eb94322ca1066484f2df"
    },
    {
     "url": "https://gc.nh.gov/dynamicdatadump/LsrsOnly.txt",
-    "accessed_utc": "2026-12-12T21:49:22Z",
+    "accessed_utc": "2026-12-12T22:19:25Z",
     "verdict": "read",
     "bytes": 1018044,
     "sha256": "086747a02c4e5edca7a18226ca58ee29b2016a87a9f1c2265c24e47601fb6672"
    },
    {
     "url": "https://gc.nh.gov/dynamicdatadump/legislators.txt",
-    "accessed_utc": "2026-12-12T21:49:32Z",
+    "accessed_utc": "2026-12-12T22:19:41Z",
     "verdict": "read",
     "bytes": 43338,
     "sha256": "d32f725124c717833bd63e82ccdb5005e951cd93303191f10aa66cfd3f3b7bc5"
    },
    {
     "url": "https://gc.nh.gov/dynamicdatadump/BodyStatusCodes.txt",
-    "accessed_utc": "2026-12-12T21:49:43Z",
+    "accessed_utc": "2026-12-12T22:19:58Z",
     "verdict": "read",
     "bytes": 822,
     "sha256": "d9791dc9359cde7a577a5e624f78c412f2a2546fa1b36fa1b4f4a0390dff971e"
    },
    {
     "url": "https://gc.nh.gov/dynamicdatadump/GeneralCodes.txt",
-    "accessed_utc": "2026-12-12T21:49:53Z",
+    "accessed_utc": "2026-12-12T22:20:10Z",
     "verdict": "read",
     "bytes": 186,
     "sha256": "3aed113259205ff524d1563a9933651aa3d9976f6005579a7396d9f32e719009"

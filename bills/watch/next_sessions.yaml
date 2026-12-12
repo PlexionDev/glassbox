@@ -4,10 +4,11 @@
 # The bill watch's own files are left as they are, so bills already analyzed keep their dated record.
 # Kansas, Indiana and Oklahoma need no entry: the Kansas API names the open biennium itself, and Open States names the
 # 2027 sessions for Indiana and Oklahoma.
+# Pennsylvania's session ID is not typed in: session_from: legiscan takes it from LegiScan's session list each run
+# (bills/first_reading.py legiscan_session); until the list shows the session, the page says it is not published yet.
 pa:
   name: 2027-2028 Regular Session
-  record_session: "2027_0"
-  ends: "2028-11-30"
+  session_from: legiscan
   basis: "The General Assembly's two-year session ends on November 30 of the even-numbered year, when House members' terms end (Pa. Const. art. II, sections 2 and 4)."
 nh:
   name: 2027 session (first year of the 2027-2028 General Court)

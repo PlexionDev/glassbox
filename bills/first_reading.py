@@ -152,7 +152,9 @@ def build() -> dict:
               "reason": w.get("reason_plain") or w.get("reason") if w["verdict"] != "read" else None, "figures": abbr in FIGURES,
               "house_total": len(table["states"][abbr.upper()]["all"]["house"]),
               "senate_total": len(table["states"][abbr.upper()]["all"]["senate"])}
-        if w["verdict"] != "read" and "404" in str(w.get("reason") or ""):
+        if w["verdict"] != "read" and w.get("reason") == NOT_YET:
+            st["reason"] = f"the {st['session'] or 'new session'} is not published yet: LegiScan's list of {w.get('state_name') or abbr.upper()} sessions does not show it, and it is read as soon as it appears"
+        elif w["verdict"] != "read" and "404" in str(w.get("reason") or ""):
             st["reason"] = f"the official record has no bill file for the {st['session'] or 'new session'} yet (the site answered that it was not found)"
         elif st["reason"]:
             st["reason"] = watch.screen(st["reason"], rules) or "refused under the project's access rules"
@@ -237,6 +239,36 @@ def check() -> list[str]:
 # --------------------------------------------------------------------------- the network step
 
 
+NOT_YET = "not yet in LegiScan's session list"
+
+
+def legiscan_session(abbr: str, cur: dict, transport=None) -> tuple[dict | None, dict]:
+    """The session after `cur` from LegiScan's session list for the state (getSessionList, one query, through the guarded
+    LegiScan access in bills/legiscan.py; key from the Keychain only, never printed). Returns the session block for
+    next_sessions.yaml's place, or None when the list does not hold it yet. The official site's session parameter is
+    "<first year>_<special>"; it is only built from LegiScan's list when the current session, built the same way, matches
+    the value the bill watch already reads (housing_rule.yaml), so no format is assumed."""
+    from bills import legiscan
+    from bills.keys import get_key
+    key = get_key("legiscan", env=False)
+    if key is None:
+        return None, {"verdict": "not read", "reason": "no LegiScan key in the Keychain"}
+    d, row = legiscan.ls_get("getSessionList", {"state": abbr.upper()}, key, transport=transport)
+    if d is None:
+        return None, row
+    sessions = [x for x in d.get("sessions") or [] if not x.get("special")]
+    start = int(str(cur["record_session"])[:4])
+    now = next((x for x in sessions if int(x.get("year_start", 0)) == start), None)
+    if now is None or f"{now['year_start']}_{now.get('special', 0)}" != cur["record_session"]:
+        return None, row | {"verdict": "not matched", "reason": "LegiScan's current session does not match the session the bill watch reads"}
+    nxt = next((x for x in sessions if int(x.get("year_start", 0)) > start), None)
+    if nxt is None:
+        return None, row | {"note": NOT_YET}
+    return {"name": f"{nxt['year_start']}-{nxt['year_end']} Regular Session", "record_session": f"{nxt['year_start']}_{nxt.get('special', 0)}",
+            "legiscan_session_id": nxt.get("session_id"), "legiscan_session_name": nxt.get("session_name"),
+            "ends": f"{nxt['year_end']}-11-30"}, row
+
+
 def run(log: list | None = None) -> None:
     """For each working state whose current session has ended: read the next session through the watch's own channel
     and guard (one try, no retry loop), read new bills' printed texts, map them, then build. A refusal is recorded."""
@@ -248,10 +280,18 @@ def run(log: list | None = None) -> None:
         if abbr not in nxt_rules or not cur.get("ends") or today <= cur["ends"]:
             continue
         r2 = copy.deepcopy(rule)
-        r2["sessions"][abbr] = nxt_rules[abbr]
+        r2["sessions"][abbr] = dict(nxt_rules[abbr])
         previous = json.loads((NEXT / f"{abbr}.json").read_text()) if (NEXT / f"{abbr}.json").exists() else None
         checked = watch.now_utc()
         try:
+            if nxt_rules[abbr].get("session_from") == "legiscan":  # the session ID is taken from LegiScan's list, never typed in
+                found, ls_row = legiscan_session(abbr, cur)
+                if found is None:
+                    w = watch.hand_watch(abbr, checked, {"legiscan_session_list": ls_row}, ls_row.get("note") or ls_row.get("reason") or "not read", previous)
+                    w["session"] = {"name": nxt_rules[abbr]["name"]}
+                    _keep(abbr, w, log, nxt_rules)
+                    continue
+                r2["sessions"][abbr].update(found)
             records, access, refusal = watch.FETCH[abbr](r2)
             if records is None:
                 w = watch.hand_watch(abbr, checked, access, refusal or "not read", previous)
@@ -262,14 +302,20 @@ def run(log: list | None = None) -> None:
         except Exception as e:  # one state failing never stops the run
             from bills.keys import redact
             w = watch.hand_watch(abbr, checked, {"error": redact(str(e)[:300])}, redact(f"{type(e).__name__}"), previous)
-        NEXT.mkdir(parents=True, exist_ok=True)
-        watch.write_json(NEXT / f"{abbr}.json", w)
-        print(f"{abbr} next session: {w['verdict']}: {w.get('summary') or w.get('reason')}", flush=True)
-        if log is not None:
-            log.append({"state": abbr, "session": nxt_rules[abbr]["name"], "verdict": w["verdict"], "bills": len(w.get("bills") or [])})
+        if r2["sessions"][abbr].get("legiscan_session_id"):
+            w["session_source"] = {k: r2["sessions"][abbr][k] for k in ("record_session", "legiscan_session_id", "legiscan_session_name")}
+        _keep(abbr, w, log, nxt_rules)
     if any((NEXT / f"{a}.json").exists() for a in WORKING):
         subprocess.run(["node", "app/scripts/map-watched-bills.ts", "--next"], cwd=ROOT, check=False)
     write()
+
+
+def _keep(abbr: str, w: dict, log: list | None, nxt_rules: dict) -> None:
+    NEXT.mkdir(parents=True, exist_ok=True)
+    watch.write_json(NEXT / f"{abbr}.json", w)
+    print(f"{abbr} next session: {w['verdict']}: {w.get('reason') if w['verdict'] != 'read' else w.get('summary')}", flush=True)
+    if log is not None:
+        log.append({"state": abbr, "session": nxt_rules[abbr]["name"], "verdict": w["verdict"], "bills": len(w.get("bills") or [])})
 
 
 def main(argv: list[str] | None = None) -> int:

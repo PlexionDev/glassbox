@@ -68,6 +68,7 @@ def test_run_reads_the_next_session_through_the_watch_channel_only_after_the_cur
         calls.append(rule["sessions"]["pa"]["record_session"])
         return [], {"reads": []}, None
 
+    monkeypatch.setattr(fr, "legiscan_session", lambda abbr, cur: ({"name": "2027-2028 Regular Session", "record_session": "2027_0", "legiscan_session_id": 9999, "legiscan_session_name": "2027-2028 Regular Session", "ends": "2028-11-30"}, {"verdict": "read"}))
     monkeypatch.setattr(fr, "NEXT", tmp_path)
     monkeypatch.setattr(watch, "FETCH", {**watch.FETCH, "pa": fake_fetch, "nh": lambda rule: (None, {"reads": []}, "HTTP Error 404")})
     monkeypatch.setattr(watch, "fetch_texts", lambda abbr, w: None)
@@ -98,3 +99,38 @@ def test_nothing_is_sent_to_anyone():
         assert bad not in src
     daily = (fr.ROOT / "bills" / "daily.py").read_text()
     assert "first_reading.run(fr_log)" in daily
+
+
+LIST = {"status": "OK", "sessions": [
+    {"session_id": 2200, "year_start": 2025, "year_end": 2026, "special": 0, "session_name": "2025-2026 Regular Session"},
+    {"session_id": 2300, "year_start": 2025, "year_end": 2026, "special": 1, "session_name": "2025-2026 Special Session #1"},
+]}
+
+
+def _ls(monkeypatch, body):
+    from bills import keys, legiscan
+    monkeypatch.setattr(keys, "_keychain", lambda service: "k" * 32)
+    monkeypatch.setattr(legiscan, "ls_get", lambda op, params, key, transport=None: (body, {"verdict": "read", "op": op, "state": params["state"]}))
+
+
+def test_pennsylvania_session_id_comes_from_legiscan_list_never_typed_in(monkeypatch):
+    import yaml
+    assert "record_session" not in yaml.safe_load(fr.NEXT_RULE.read_text())["pa"]
+    cur = watch.load_rule()["sessions"]["pa"]
+    _ls(monkeypatch, LIST)
+    found, row = fr.legiscan_session("pa", cur)
+    assert found is None and row["note"] == fr.NOT_YET  # the list does not hold 2027 yet: nothing is guessed
+    nxt = {**LIST, "sessions": LIST["sessions"] + [{"session_id": 2400, "year_start": 2027, "year_end": 2028, "special": 0, "session_name": "2027-2028 Regular Session"}]}
+    _ls(monkeypatch, nxt)
+    found, _ = fr.legiscan_session("pa", cur)
+    assert found["record_session"] == "2027_0" and found["legiscan_session_id"] == 2400
+    bad = {**nxt, "sessions": [dict(x, year_start=2024) if x["session_id"] == 2200 else x for x in nxt["sessions"]]}
+    _ls(monkeypatch, bad)
+    found, row = fr.legiscan_session("pa", cur)
+    assert found is None and row["verdict"] == "not matched"  # the current session must match what the watch reads
+
+
+def test_the_page_says_not_published_yet_when_the_list_lacks_the_session():
+    b = json.loads(fr.APP.read_text()) if hasattr(fr, "APP") else fr.build()
+    pa = b["states"]["PA"]
+    assert pa["verdict"] != "read" and "not published yet" in pa["reason"] and "sealed" not in json.dumps(b).lower()
