@@ -817,7 +817,7 @@ export function FrontDoor() {
           <span className="visually-hidden" id="hero-full-note">{full.note}</span>
           {/* judging panel: the bill-text check, one tap from the front page; the upload lane's mount point: Pennsylvania
               (and the national view) links to the upload, other states say it is Pennsylvania only */}
-          {(sel === "US" || sel === "PA") && <a className="hero-btn hero-btn-ghost hero-test-bill" href={paUploadHref(BASE)}>Test your bill text</a>}
+          {(sel === "US" || sel === "PA") && <a className="hero-btn hero-btn-ghost hero-test-bill" href={paUploadHref(BASE, sel === "PA" ? choice?.id : null)}>Test your bill text</a>}
           {sel !== "US" && sel !== "PA" && <div className="hero-upload-avail"><UploadAvailability base={BASE} stateName={stateName} /></div>}
           <MoreLinks onOpen={endHold} />
         </div>
@@ -867,7 +867,7 @@ export function FrontDoor() {
                 {pickedFig && !pickedFig.q && choice.reach_note && <p className="hero-area-src">{plain(choice.reach_note)}</p>}
                 {level !== "counties" && pickedFig?.q && <p className="hero-area-src">District figures share each county's homes out to its districts by population, as if the counties move together: exact for medians in that case, wider than the true range otherwise.</p>}
                 {areas?.source && <p className="hero-area-src">From {areas.source}{pickedFig?.pointer ? `; row ${pickedFig.pointer}` : ""}.</p>}
-                <p className="hero-area-src">The card on the right stays statewide ({stateName}); the figures above are for {pickedName}.</p>
+                <p className="hero-area-src">The main answer card stays statewide ({stateName}); the figures above are for {pickedName}.</p>
                 {ctx && <details className="hero-more"><summary>Five lenses for {pickedName}</summary><Lenses state={sel} scope={{ kind: level === "counties" ? "county" : level, id: picked, name: pickedName }} choice={choice} /></details>}
                 {ctx && <Budgets state={sel} fiscalFolder={ctx.fiscalFolder} stateName={stateName} scope={{ kind: level === "counties" ? "county" : level, id: picked, name: pickedName }} choice={choice} economy={econ} />}
                 <div className="hero-area-actions">

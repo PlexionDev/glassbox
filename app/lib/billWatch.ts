@@ -111,6 +111,7 @@ export function watchHeading(w: StateWatch): string {
   if (w.verdict === "checked by hand") return `${w.name}: checked by hand. The official record was not read: ${w.reason ?? "refused under the project's access rules"}. No bill is listed or guessed.`;
   const n = w.new_bills.length;
   // D-4xx (docs lane, judging panel): one plain statement, no double negative
-  const waiting = n === 0 ? "no pending housing bill is waiting for Glassbox to read it" : n === 1 ? "one pending housing bill is waiting for Glassbox to read it" : `${n} pending housing bills are waiting for Glassbox to read them`;
+  // upload lane (judging panel, round 2): said of the bill watch's own finds, so it never reads as a verdict on a bill the user brings
+  const waiting = n === 0 ? "the bill watch found no new housing bill for Glassbox to read" : n === 1 ? "the bill watch found one new housing bill for Glassbox to read" : `the bill watch found ${n} new housing bills for Glassbox to read`;
   return `${w.name}, ${w.session ?? "current session"}: ${waiting}. Checked ${longDate(w.checked)}.`;
 }

@@ -1,6 +1,7 @@
-// Upload lane (Paul's ruling): in Pennsylvania a pasted bill shows no figure while any clause is not modelled, any
-// setting lies outside what the lever or the stored grid holds, or two clauses set one lever differently; a clean bill's
-// figure is unchanged. Other states show the Pennsylvania-only line with a link, and never a figure. No network: the
+// Upload lane (Paul's ruling): in Pennsylvania a pasted bill shows no figure while any setting lies outside what the
+// lever or the stored grid holds, or two clauses set one lever differently; a clean bill's figure is unchanged. Lead's
+// design (judging panel, round 2): clauses not modelled no longer block the figure; it shows for the clauses read,
+// labelled "Covers only the parts listed below", with each clause not counted listed under it. Other states show the Pennsylvania-only line with a link, and never a figure. No network: the
 // shipped lever file (app/public/bundles/pa) and fixture texts written for these tests (tests/fixtures/bill_mapper).
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -9,7 +10,7 @@ import { test } from "node:test";
 import { joinLevers, type LeversFile } from "../../app/lib/levers.ts";
 import { ownResult } from "../../app/lib/ownScenario.ts";
 import {
-  ADJUSTED_LABEL, AUTO_LABEL, CONTRADICTION_LINE, NOT_MODELLED_LINE, OUT_OF_RANGE_LINE, figureAllowed, figureGate, leverHolds, mapBill, mappedLabel, partsOf, rangeText, sameLabel, sameNote, sameStored,
+  ADJUSTED_LABEL, ADU_FEE_WHY, AUTO_LABEL, CONTRADICTION_LINE, NOT_COUNTED_HEAD, OUT_OF_RANGE_LINE, PARTIAL_LABEL, REACH_BASE, figureAllowed, figureGate, leverHolds, mapBill, mappedLabel, partsOf, rangeText, sameLabel, sameNote, sameStored,
 } from "../../app/lib/billMapper.ts";
 import { parse } from "yaml";
 import { billNumbersIn, matchStoredBill, normalizeBillText, outcomeLine, sameBillLine, sha256Hex, type BillTextsFile } from "../../app/lib/billText.ts";
@@ -50,19 +51,24 @@ test("upload gate: a clean bill still shows its figure, the same parts and resul
   assert.ok(fee.figure);
 });
 
-test("upload gate: one clause not modelled means no figure, strictly, with the plain line", () => {
+test("upload gate: a clause not modelled gives a partial figure for the clauses read, labelled, the same parts as the clean bill", () => {
   const m = mapBill(`${CLEAN}\nSection 5. The municipality shall report the number of permits issued each year to the department.`);
   assert.equal(m.notModelledTotal, 1);
   const g = figureGate(m, {}, F);
-  assert.equal(g.show, false);
+  assert.equal(g.show, true);
+  assert.equal(g.partial, true);
   assert.equal(g.notModelled, 1);
-  assert.equal(figureAllowed(F, g, false), false);
-  // editing or dropping settings does not lift it while the clause stays in the mapping (no dismissal)
+  assert.ok(figureAllowed(F, g, false));
+  // the figure is the clean bill's parts: the clause not modelled adds nothing and takes nothing away
+  assert.deepEqual(partsOf(m, {}), partsOf(mapBill(CLEAN), {}));
+  assert.equal(figureGate(mapBill(CLEAN), {}, F).partial, false);
+  // with every setting dropped there is nothing to show
   const all = Object.fromEntries(m.proposals.map((p) => [p.id, false as const]));
   assert.equal(figureGate(m, all, F).show, false);
-  assert.equal(NOT_MODELLED_LINE, "No figure is shown because part of this bill is not modelled; a figure for only the parts we read would understate or overstate the bill.");
-  // the existing fixtures with unmatched clauses show no figure either
-  for (const n of ["adu_test_bill.txt", "middle_test_bill.txt"]) assert.equal(figureGate(mapBill(FIX(n)), {}, F).show, false, n);
+  assert.equal(PARTIAL_LABEL, "Covers only the parts listed below");
+  clean(PARTIAL_LABEL); clean(NOT_COUNTED_HEAD);
+  // the earlier fixtures with unmatched clauses now give partial figures
+  for (const n of ["adu_test_bill.txt", "middle_test_bill.txt"]) { const x = figureGate(mapBill(FIX(n)), {}, F); assert.ok(x.show && x.partial, n); }
 });
 
 test("upload gate: an out-of-range value is flagged beside its lever with the quote and the range, never clamped, and no figure shows", () => {
@@ -132,7 +138,7 @@ test("other states: the Pennsylvania-only line with a link, the clause-only read
   const up = SRC("BillUpload.tsx");
   assert.ok(up.includes('export const PA_ONLY_LINE = "Testing your own bill is available for Pennsylvania, our full-depth state.";'));
   assert.ok(up.includes('export const CLAUSES_ONLY_NOTE = "Results need Pennsylvania\'s full lever set, which this state does not have yet.";'));
-  assert.match(up, /paUploadHref = [^\n]*`\$\{base\}workspace\/\?state=PA&upload=1`/);
+  assert.match(up, /paUploadHref = [^\n]*`\$\{base\}workspace\/\?state=PA\$\{bill \? `&policy=\$\{encodeURIComponent\(bill\)\}` : ""\}&upload=1`/);
   // the clause-only reading passes no lever file and the clause-only flag, so no result box can render
   const reading = up.slice(up.indexOf("export function ClauseReading"));
   assert.match(reading, /<MappedBillView f=\{null\}.*clausesOnly \/>/);
@@ -149,7 +155,7 @@ test("other states: the Pennsylvania-only line with a link, the clause-only read
   assert.match(other, /<UploadAvailability /);
   assert.match(other, /<ClauseReading /);
   assert.doesNotMatch(other, /BillUpload|ResultBox|OwnScenario|ScenarioStack/);
-  assert.match(ws, /\{st === "PA" && \(\s*<section className="ws-card ws-own" id="ws-own"/);
+  assert.match(ws, /const ownSection = st === "PA" \? \(\s*<section className=\{`ws-card ws-own[^`]*`\} id="ws-own"/);
   // Combine bills takes a pasted bill's parts only when its figure may show
   assert.match(ws, /mapped=\{partsForFigure\(mapped, lv\)\}/);
 });
@@ -158,7 +164,7 @@ test("other states: the Pennsylvania-only line with a link, the clause-only read
 const by = (m: ReturnType<typeof mapBill>) => Object.fromEntries(m.proposals.filter((p) => p.lever).map((p) => [p.lever, p.value]));
 const whyOf = (m: ReturnType<typeof mapBill>, re: RegExp) => m.notModelled.find((n) => re.test(n.quote));
 
-test("judge texts: none shows a figure; each misreading is fixed", () => {
+test("judge texts (round 1): each misreading is fixed; out of range, contradiction and no lever still show no figure", () => {
   // the realistic ADU draft: four clauses the model cannot run; no figure (before: HB 2186's stored run, unlabelled)
   const adu = mapBill(FIX("judge_adu.txt"));
   assert.deepEqual(by(adu), { adu_per_lot: "1", owner_occupancy: "barred", adu_clock: "30_days" });
@@ -182,7 +188,9 @@ test("judge texts: none shows a figure; each misreading is fixed", () => {
   assert.deepEqual(by(mix), { homes_per_lot: 4, max_stories: "3", fee_cut: 0.5 });
   assert.match(whyOf(mix, /minimum off-street parking/)!.why, /one area/);
   assert.ok(whyOf(mix, /rent increases/));
-  assert.equal(figureGate(mix, {}, F).show, false);
+  // partial now: the clauses read give a figure, the two clauses not modelled are listed under it
+  const mg = figureGate(mix, {}, F);
+  assert.ok(mg.show && mg.partial);
   // the off-topic bill: no lever, no figure
   const off = mapBill(FIX("judge_offtopic.txt"));
   assert.deepEqual(off.proposals.filter((p) => p.lever), []);
@@ -229,7 +237,17 @@ test("fees: plain cut phrasings read into the fee lever; waivers and caps handle
   assert.equal(f("Impact fees for such buildings shall be reduced by 40 percent."), 0.4);
   assert.equal(f("A municipality shall reduce its permit fees by half."), 0.5);
   assert.equal(f("A municipality shall reduce its impact fees by fifty percent."), 0.5);
-  assert.equal(f("A municipality shall waive all impact fees for accessory dwelling units."), 1);
+  assert.equal(f("A municipality shall waive all impact fees on new dwelling units."), 1);
+  assert.equal(f("Impact fees on new dwelling units are prohibited."), 1);
+  // a waiver for ADUs alone is a fee change for ADUs: read, never a ban, and not counted (the fee lever is for every new home)
+  for (const t of ["A municipality shall waive all impact fees for accessory dwelling units.", "Impact fees for accessory dwelling units are prohibited.",
+    "A municipality may not charge an impact fee for an accessory dwelling unit."]) {
+    const m = mapBill(`Section 1. ${t}`);
+    assert.deepEqual(by(m), {}, t);
+    assert.equal(m.notModelled[0]!.why, ADU_FEE_WHY, t);
+    assert.equal(m.notModelled[0]!.conflicts, undefined, t);
+  }
+  clean(ADU_FEE_WHY);
   // a 5 percent cut lies under the lowest stored run: flagged, never clamped
   const small = mapBill("Section 1. A municipality shall reduce its impact fees by 5 percent.");
   assert.equal(by(small).fee_cut, 0.05);
@@ -253,34 +271,45 @@ test("a mapping equal to a stored bill's settings says so", () => {
   assert.match(SRC("BillUpload.tsx"), /PDF files cannot be read here, so this file was not loaded\. Open the bill's PDF, select all of its text, copy it, and paste it into the Bill text box above\./);
 });
 
-test("Paul's ruling: a stored bill's figure never stands in for pasted text; a ban blocks every figure", () => {
-  // settings that merely coincide with HB 2186's: the clause reading, no figure, and the note
+test("Paul's ruling: pasted text computes its own figure from its own reading, even when its settings equal a stored bill's", () => {
+  // settings that coincide with HB 2186's: the figure is computed from this text's parts, and the note says they are the same
   const one = mapBill("Section 1. A municipality shall allow one accessory dwelling unit per lot on every lot with a single-family dwelling.");
   const g = figureGate(one, {}, F);
   assert.deepEqual(g.sameAs, ["HB 2186"]);
-  assert.equal(g.show, false);
-  assert.equal(figureAllowed(F, g, false), false);
-  assert.equal(sameNote("HB 2186"), "These settings match HB 2186's; see that bill's answer.");
-  // a fee cut equal to the contest's benchmark: no figure either
-  assert.deepEqual(figureGate(mapBill("Section 1. A municipality shall reduce its impact fees by 50 percent."), {}, F).sameAs, ["the contest's fee benchmark"]);
-  // the four judge texts: no figure; the two ADU texts would have equalled HB 2186's stored run
-  const expect: Record<string, { sameAs: string[]; ban: boolean }> = {
-    judge_adu: { sameAs: ["HB 2186"], ban: false }, judge_contradict: { sameAs: ["HB 2186"], ban: true },
-    judge_mixed: { sameAs: ["the contest's fee benchmark"], ban: false }, judge_offtopic: { sameAs: [], ban: false },
+  assert.equal(g.show, true);
+  assert.ok(figureAllowed(F, g, false));
+  assert.deepEqual(partsOf(one, {}), [{ base: "adu", user: { adu_per_lot: "1" } }]);
+  assert.ok(ownResult(F, partsOf(one, {})[0]!, STATE, "Pennsylvania").figure, "a figure from the text's own settings");
+  assert.match(sameNote("HB 2186"), /^The settings read from this text are the same as HB 2186's as encoded, so this figure, computed from this text's own settings, equals that bill's\.$/);
+  clean(sameNote("HB 2186")); clean(sameNote("the contest's fee benchmark"));
+  // a fee cut equal to the contest's benchmark: its own figure too
+  const fee = figureGate(mapBill("Section 1. A municipality shall reduce its impact fees by 50 percent."), {}, F);
+  assert.deepEqual(fee.sameAs, ["the contest's fee benchmark"]);
+  assert.ok(fee.show);
+  // the four round-1 judge texts: out of range, contradiction and no lever still show no figure; the mixed bill is partial
+  const expect: Record<string, { sameAs: string[]; ban: boolean; show: boolean }> = {
+    judge_adu: { sameAs: ["HB 2186"], ban: false, show: false }, judge_contradict: { sameAs: ["HB 2186"], ban: true, show: false },
+    judge_mixed: { sameAs: ["the contest's fee benchmark"], ban: false, show: true }, judge_offtopic: { sameAs: [], ban: false, show: false },
   };
   for (const [n, e] of Object.entries(expect)) {
     const m = mapBill(FIX(`${n}.txt`));
     const jg = figureGate(m, {}, F);
-    assert.equal(jg.show, false, n);
+    assert.equal(jg.show, e.show, n);
     assert.deepEqual(jg.sameAs, e.sameAs, n);
     assert.equal(m.notModelled.some((x) => /a ban or a limit/.test(x.why)), e.ban, n);
     // even with every setting the user can change dropped or changed, nothing lifts a ban
     if (e.ban) for (const edits of [{}, Object.fromEntries(m.proposals.map((p) => [p.id, false as const]))]) assert.equal(figureGate(m, edits, F).show, false, n);
   }
-  // any ban blocks every figure, even beside a clean, in-range clause
+  // a ban against nothing the bill allows (an ADU ban beside a missing-middle bill) is listed as not counted; the figure is partial
   const ban = mapBill(`${CLEAN}\nSection 5. Accessory dwelling units are prohibited.`);
-  assert.equal(figureGate(ban, {}, F).show, false);
-  assert.equal(partsForFigureOf(ban).length, 0);
+  const bg = figureGate(ban, {}, F);
+  assert.ok(bg.show && bg.partial);
+  assert.deepEqual(bg.contradictions, []);
+  assert.match(ban.notModelled[0]!.why, /a ban or a limit on ADUs/);
+  assert.deepEqual(partsForFigureOf(ban), partsOf(mapBill(CLEAN), {}));
+  // a ban against what the bill allows is a true contradiction: no figure
+  const both = mapBill("Section 1. A municipality shall allow one accessory dwelling unit per lot on every lot with a single-family dwelling. Section 2. Accessory dwelling units are prohibited.");
+  assert.equal(figureGate(both, {}, F).show, false);
 });
 const partsForFigureOf = (m: ReturnType<typeof mapBill>) => (figureGate(m, {}, F).show ? partsOf(m, {}) : []);
 
@@ -307,9 +336,8 @@ test("same bill: the reviewed answer only for the bill's own text and number; on
   assert.equal(await matchStoredBill(`House Bill 2155\n${body}`, TEXTS), null);
   assert.equal(await matchStoredBill(body, TEXTS), null);
   assert.deepEqual(billNumbersIn("HOUSE BILL No. 2186; see also S.B. 1346 and HB2155"), ["HB 2186", "SB 1346", "HB 2155"]);
-  // the mapping alone still shows no figure for that text: the reviewed answer is the only figure, from the bill's answer
-  const g = figureGate(mapBill(body), {}, F);
-  assert.equal(g.show, false);
+  // for the bill's own text the reviewed answer is the only figure: the written rules' reading beside it renders none
+  assert.match(SRC("BillUpload.tsx"), /figureAllowed\(f, gate, clausesOnly \|\| sameBill !== null\)/);
   // the four reviewer texts match no stored bill
   for (const n of ["judge_adu", "judge_contradict", "judge_mixed", "judge_offtopic"]) assert.equal(await matchStoredBill(FIX(`${n}.txt`), TEXTS), null, n);
   // the workspace shows the bill's own answer and status line for a match, never the mapped settings' run
@@ -330,7 +358,8 @@ test("effective dates: a pure timing clause is a note and does not block; anythi
     "This act shall take effect in 60 days and shall expire in 2030.", "Sections 1 and 2 shall take effect in 60 days."]) {
     const m = mapBill(`${CLEAN}\nSection 5. ${t}`);
     assert.equal(m.notModelledTotal, 1, t);
-    assert.equal(figureGate(m, {}, F).show, false, t);
+    // not modelled: listed under a partial figure
+    assert.equal(figureGate(m, {}, F).partial, true, t);
   }
   const p = mapBill("Section 2. This act shall take effect in 60 days.").proposals[0]!;
   assert.match(p.note!, /^Set by the bill, not modelled: when the act takes effect\./);

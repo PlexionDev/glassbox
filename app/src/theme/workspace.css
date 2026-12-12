@@ -28,6 +28,10 @@ html { scroll-padding-top: 150px; }
 .ws-share { font: inherit; font-size: 14px; font-weight: 600; height: 42px; padding: 0 14px; border-radius: var(--hero-radius-control); border: 0; background: var(--hero-primary); color: var(--hero-primary-fg); cursor: pointer; }
 
 .ws-grid { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(300px, 1fr); grid-template-areas: "tl five" "pol pol" "res res" "fis fis" "map map" "fun fun" "out out"; gap: 16px; margin-top: 16px; }
+/* "Test your bill text" (upload=1): the paste box leads the page, above the answer card, instead of sitting under every other card */
+.ws-own-lead { margin-top: 16px; }
+/* the baseline law tables (BaselineLawsPanel) scroll inside their card on a phone; theme.css is not loaded on this page */
+.ws .table-wrap, .ws-grid .table-wrap { overflow-x: auto; max-width: 100%; }
 .ws-res { grid-area: res; }
 .ws-fiscal { grid-area: fis; }
 .ws-card { scroll-margin-top: var(--ws-bar-clearance); }
