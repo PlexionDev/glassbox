@@ -1145,27 +1145,37 @@
   },
   "OR": {
    "fips": "41",
-   "ledger": null,
+   "ledger": "bills/ledger/or.json",
    "levers": {
     "adu": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. SB 644 (2023) changes a county option for rural ADUs and SB 919 (2023) allows a local tax exemption for new ADUs, and SB 835 (2023) directs septic rules for ADUs; none is the benchmark's ADU rule."
     },
     "missing_middle": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "partial_state_law",
+     "ledger_id": "OR-HB2138-2025",
+     "differs": "Requires all middle housing types on residential lots only in counties, cities of 25,000 or more and Metro cities of 1,000 or more; cities outside Metro of 2,500 to 25,000 need allow only duplexes and smaller cities nothing; five or six units only with an accessible or affordable unit; cities conform by January 1, 2027.",
+     "citation": "2025 Or. Laws ch. 476 (HB 2138); amends ORS 197A.420 and other sections",
+     "effective_date": "2025-07-17",
+     "fetched": true,
+     "source_url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/HB2138/Enrolled"
     },
     "tod": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "parking": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "partial_state_law",
+     "ledger_id": "OR-SB1537-2024",
+     "differs": "Parking minimums are not removed; a housing applicant inside an urban growth boundary may ask for an adjustment to them, which must be granted when the act's conditions are met unless the local government holds an exemption, from 2025 until 2032. HB 2984 (2023) caps parking for commercial conversions and HB 2138 (2025) caps it for single room occupancies.",
+     "citation": "2024 Or. Laws ch. 110 (SB 1537)",
+     "effective_date": "2024-06-06",
+     "fetched": true,
+     "source_url": "https://olis.oregonlegislature.gov/liz/2024R1/Downloads/MeasureDocument/SB1537/Enrolled"
     },
     "fees": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. HB 2984 (2023) limits system development charges on commercial conversions and HB 3505 (2025) bars them for home fire sprinklers; neither cuts fees as the benchmark does."
     }
    },
    "applied_laws": []
