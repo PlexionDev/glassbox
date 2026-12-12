@@ -53,7 +53,9 @@ export const rangeShort = (low: string, high: string): string => `range ${low} t
 
 /** The measured back-test hit rates of the published ranges, by level, as shown (app/lib/displayFigures.ts backtests()). */
 export interface Backtests {
-  state: { all: string; bust1: string; bust2: string };
+  /** all: start years 2016, 2018 and 2019, ranges set only from outcomes known at each start (the gating row); wide: all
+   *  eight start years 2010 to 2019, where the ranges of 2010 to 2014 used later outcomes (docs/REPLICATION.md's figure). */
+  state: { all: string; wide: string; bust1: string; bust2: string };
   county: { all: string; bust1: string; small: string; year: string };
 }
 
@@ -83,9 +85,9 @@ export const ZONING_WORDS = {
 /** Track record lines. {n} is a count in words, {cases} the retrocasts' labels, {against} those that went the other way. */
 export const TRACK_WORDS = {
   baseline: "Back-tested against past permit history.",
-  baseline_state: "Back-tested against past permit history: state ranges held the real count {all} of the time, but only {bust1} over years one to five and {bust2} over years two to six when those years ran into a bust.",
-  baseline_county: "Back-tested against past permit history: county ranges held the real count {all} of the time, {bust1} when the years ran into a bust, {small} for counties that permit fewer than twenty homes in five years, and {year} so far this year.",
-  reform_range: "The range of added homes has no back-test of its own; the state current-law ranges it rests on held the real count {all} of the time, but only {bust1} and {bust2} when the years ran into a bust.",
+  baseline_state: "Back-tested against past permit history: state ranges held the real count {all} of the time in back-tests whose ranges used only what was known at each start, and {wide} across all back-tests, where some ranges used later outcomes; but only {bust1} over years one to five and {bust2} over years two to six when those years ran into a bust.",
+  baseline_county: "Back-tested against past permit history: county ranges held the real count {all} of the time in back-tests whose ranges used only what was known at each start, {bust1} when the years ran into a bust, {small} for counties that permit fewer than twenty homes in five years, and {year} so far this year.",
+  reform_range: "The range of added homes has no back-test of its own; the state current-law ranges it rests on held the real count {all} of the time in back-tests whose ranges used only what was known at each start ({wide} across all back-tests, where some ranges used later outcomes), but only {bust1} and {bust2} when the years ran into a bust.",
   none: "Not yet tested against a past reform of this kind.",
   lever_confirmed: "Not yet tested against a past reform of this kind; its rule passed a check on cases it was not fitted to.",
   lever_unconfirmed: "Not yet tested against a past reform of this kind, and its rule has not passed a check on cases it was not fitted to.",

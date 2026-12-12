@@ -144,6 +144,8 @@ LITERALS: dict[str, object] = {
             "D-339", "limit 58", "limit 10", "limit 11", "D-146", "D-354", "D-358", "W12",
             # D-369: the combined-bills subsection of the Policy Scenario Comparison (D-367, limit 84)
             "D-367", "limit 84",
+            # f6 polish lane: the comparison's technical note names these limits as pointers (they were spelled out in its body)
+            "limit 44", "limit 8",
             # D-426: the freeze tag the comparison's figures come from
             "freeze-5.1",
             # D-428: the Spokane tuning case scored once (E-196) and the no-pass weakness: their source files

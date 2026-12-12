@@ -64,6 +64,12 @@
   --hero-card-shadow: 0 18px 48px rgba(15, 27, 45, 0.16), 0 2px 6px rgba(15, 27, 45, 0.06);
   --hero-radius-card: 22px;
   --hero-radius-control: 12px;
+  /* f6 polish lane: the content pages (compare, chamber, guided, test record; site.css) use the home map's cards at a
+   * reading scale: a smaller radius and a softer shadow for long, stacked cards, and a pale well for cards inside cards */
+  --hero-radius-panel: 16px;
+  --hero-panel-shadow: 0 6px 20px rgba(15, 27, 45, 0.07), 0 1px 3px rgba(15, 27, 45, 0.05);
+  --hero-well: #f5f8fb;
+  --hero-panel-bg: #ffffff;
   --hero-cobalt: #2f63e6;
   --hero-cobalt-soft: #dfe8fd;
   /* a11y lane (docs/ACCESSIBILITY-CHECK.md): cobalt text on the soft cobalt chip; #2f63e6 there was 4.2:1, under WCAG AA's 4.5:1 */

@@ -3,6 +3,7 @@ import { BundleGate, districtIntro } from "../components/BundleGate.tsx";
 import { ChamberView } from "../components/ChamberView.tsx";
 import { Shell } from "../components/Shell.tsx";
 import "../theme/theme.css";
+import "../theme/site.css";
 
 createRoot(document.getElementById("root")!).render(
   <Shell>

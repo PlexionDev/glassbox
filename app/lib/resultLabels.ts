@@ -64,11 +64,19 @@ export function lockedAdu(acc: { source?: { path: string }; items: { id?: string
   if (!r || !b) return null;
   return { ratio: Number(r[1]).toFixed(2), low: b[1]!, high: b[2]!, cite: `${acc?.source?.path ?? "validation/calibration_card.json"}#${it?.ptr ?? ""}` };
 }
+/**
+ * The test record's verdict on reform effects, said beside every ADU headline with the 0.69 (lane f6/headline, after the
+ * second judging round): the scorecard's fresh reform cases (app/scripts/build-scorecard.ts FRESH, each checked to carry
+ * its committed Fail) are the only reform cases forecast before their outcome was known, and none has passed. The ADU
+ * figure itself is not adjusted by the 0.69 (that would tune to a seen result). tests/app/headline-honesty.test.ts shows
+ * this line only while the scorecard says so.
+ */
+export const REFORM_TEST_LINE = "No reform case forecast before its outcome was known has passed yet (test record).";
 /** Rule 2's label for ADU results, with the test's own figures; without the record, the words alone. */
 export function aduLikelyHigh(l: LockedAdu | null): string {
   return l
-    ? `Likely high: in the held-back ADU test, actual permits came in at about ${l.ratio} times the estimate, inside the registered band of ${l.low} to ${l.high}. This check was scored once on an earlier model version; the current figures were not rescored.`
-    : "Likely high: in the held-back ADU test, actual permits came in below the estimate, inside the registered band. This check was scored once on an earlier model version; the current figures were not rescored.";
+    ? `Likely high: in the held-back ADU test, actual permits came in at about ${l.ratio} times the estimate, inside the registered band of ${l.low} to ${l.high}. ${REFORM_TEST_LINE} This check was scored once on an earlier model version; the current figures were not rescored.`
+    : `Likely high: in the held-back ADU test, actual permits came in below the estimate, inside the registered band. ${REFORM_TEST_LINE} This check was scored once on an earlier model version; the current figures were not rescored.`;
 }
 
 /** The label a result carries before its number: a demoted result's (rule 1) or the ADU "likely high" (rule 2). */

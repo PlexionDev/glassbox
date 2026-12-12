@@ -23,7 +23,7 @@ overlay_note: >-
   SB 1346 runs as the Pennsylvania ADU benchmark without Philadelphia and Pittsburgh (--exclude-places;
   the MPC's § 107 does not name first- or second-class cities, so Philadelphia and Pittsburgh are treated as excluded; whether "home rule municipality" brings them in is a question for counsel): Philadelphia County drops out, and
   Allegheny County's ADUs are scaled by its single-family detached homes outside Pittsburgh (ACS B25024).
-  The 14-day deemed-approval clause runs as --approval-clock pa_sb1346 (E-080, a proposal: the bill is pending); it
+  The 14-day deemed-approval clause runs as --approval-clock pa_sb1346 (E-080; the bill died at the end of the 2025 to 2026 session; analyzed as a proposal); it
   covers every ADU permit on the reached lots, current-law ADUs included (E-083), and its ADUs are reported as a
   separate increment (approval_clock_scenario), not inside adu_benchmark. Headline: all ADU types the bill
   allows on the lots it reaches (--adu-headline all_types, adu_all_types_scenario; D-175),
@@ -142,7 +142,7 @@ clauses:
       flag: approval-clock
       value: pa_sb1346
       note: >-
-        A PROPOSAL (pending bill, not law). --approval-clock pa_sb1346 (P1 lever 3, E-080, D-116; scope E-083, D-119)
+        A PROPOSAL (not law: the bill died at the end of the 2025 to 2026 session; analyzed as a proposal). --approval-clock pa_sb1346 (P1 lever 3, E-080, D-116; scope E-083, D-119)
         applies the 14-day deemed approval to the ADU benchmark's county pro formas: permit months beyond the clock
         carry interest on predevelopment spending and a judgment share of the risk premium
         (assumptions/levers/approval_clocks.yaml). The clause covers every ADU permit application on a lot with an

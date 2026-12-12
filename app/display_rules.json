@@ -166,17 +166,17 @@
       {
         "line": "track",
         "when": "Current-law baseline for a state: the measured hit rate of state ranges on the rolling-origin back-test (validation/humming.json criterion 1) and in back-tests that ran into a bust (validation/accuracy/e188_result.json)",
-        "text": "Back-tested against past permit history: state ranges held the real count {all} of the time, but only {bust1} over years one to five and {bust2} over years two to six when those years ran into a bust."
+        "text": "Back-tested against past permit history: state ranges held the real count {all} of the time in back-tests whose ranges used only what was known at each start, and {wide} across all back-tests, where some ranges used later outcomes; but only {bust1} over years one to five and {bust2} over years two to six when those years ran into a bust."
       },
       {
         "line": "track",
         "when": "Current-law baseline for a county: the same for county ranges, for counties that permit few homes (the same file) and so far this year (validation/accuracy/e189_result.json)",
-        "text": "Back-tested against past permit history: county ranges held the real count {all} of the time, {bust1} when the years ran into a bust, {small} for counties that permit fewer than twenty homes in five years, and {year} so far this year."
+        "text": "Back-tested against past permit history: county ranges held the real count {all} of the time in back-tests whose ranges used only what was known at each start, {bust1} when the years ran into a bust, {small} for counties that permit fewer than twenty homes in five years, and {year} so far this year."
       },
       {
         "line": "track",
         "when": "Added after every bill or reform line below, where the page has the back-test figures",
-        "text": "The range of added homes has no back-test of its own; the state current-law ranges it rests on held the real count {all} of the time, but only {bust1} and {bust2} when the years ran into a bust."
+        "text": "The range of added homes has no back-test of its own; the state current-law ranges it rests on held the real count {all} of the time in back-tests whose ranges used only what was known at each start ({wide} across all back-tests, where some ranges used later outcomes), but only {bust1} and {bust2} when the years ran into a bust."
       },
       {
         "line": "track",
@@ -234,7 +234,7 @@
       "tod": "no past reform to test against; the one direct US study found no effect"
     },
     "scenario_note": "A scenario, not a headline result: its change against current law, drivers, sensitivity and limits are all shown.",
-    "adu_label": "Likely high: in the held-back ADU test, actual permits came in at about {ratio} times the estimate, inside the registered band of {low} to {high}. This check was scored once on an earlier model version; the current figures were not rescored.",
+    "adu_label": "Likely high: in the held-back ADU test, actual permits came in at about {ratio} times the estimate, inside the registered band of {low} to {high}. No reform case forecast before its outcome was known has passed yet (test record). This check was scored once on an earlier model version; the current figures were not rescored.",
     "adu_record": "validation/calibration_card.json#/locked_test_set/adu_uptake (copied into app/public/bundles/accuracy.json, item locked_adu): the ratio is observed ÷ estimated in its result text, rounded to two decimals; the band is its rule's registered interval",
     "headline_caution": "the same labels are each mechanism's confidence.validation.mechanisms.<kind>.headline_caution, which the bundle build copies into every result of that kind",
     "code": "app/lib/resultLabels.ts (isDemoted, headlineEligible, resultLabel, rankEffects, leadChoice, lockedAdu); app/src/components/ResultLabel.tsx"

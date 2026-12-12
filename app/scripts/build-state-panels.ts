@@ -121,7 +121,7 @@ export function gazetteerCounties(fips: string, text?: string): { geoid: string;
  */
 export interface CountyCoverage { state: number; fitted: number; missing_year: string[]; no_permit_rows: string[]; source: string }
 export function countyCoverage(run: J, all: { geoid: string; name: string }[]): CountyCoverage {
-  // D-486 (sigma lane, found by the regeneration): a statewide pseudo-county (geoid <state>000: permits the Census files
+  // D-488 (sigma lane, found by the regeneration): a statewide pseudo-county (geoid <state>000: permits the Census files
   // keep outside any county, as in Maine, Michigan, New Mexico and Oregon) is fitted but is not a county, so it is not counted
   const fitted = (run.baseline.counties as J[]).map((c) => String(c.geoid)).filter((g) => !g.endsWith("000"));
   const excluded = run.excluded_counties as J[];
@@ -152,7 +152,7 @@ export function coverageSentence(cc: CountyCoverage, name: string): string {
 export function dataPanel(run: J, def: StateDef, ledger: J, catalog: J[], register: J[], cc?: CountyCoverage): J[] {
   const nCounties = (run.baseline.counties as J[]).length;
   const cov = cc ?? countyCoverage(run, []);
-  // the statewide pseudo-county is left out here as in countyCoverage (D-486 (sigma lane))
+  // the statewide pseudo-county is left out here as in countyCoverage (D-488 (sigma lane))
   if ((run.eligible_lots.counties as J[]).filter((c) => !String(c.geoid).endsWith("000")).length !== cov.fitted) throw new Error(`${def.abbr}: the eligible-lot table does not cover exactly the fitted counties`);
   const lots = count(run, "/eligible_lots/counties", "basis", ["parcel count"]);
   const lotsNat = count(run, "/eligible_lots/counties", "basis", ["national estimate"]);

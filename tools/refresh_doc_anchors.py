@@ -1,4 +1,4 @@
-"""Refresh hand-written R14 anchors from the files they cite (D-486 (sigma lane)).
+"""Refresh hand-written R14 anchors from the files they cite (D-488 (sigma lane)).
 
 What:   For docs/MODEL_AND_ASSUMPTIONS.md and docs/MODEL_ASSUMPTIONS_OVERVIEW.md (or the files given), every
         <span class="n"> anchor whose shown text no longer matches its source under its rule (tools/brief_check.py

@@ -6,6 +6,7 @@
  * until that bundle exists. Mounted on the state page and in the workspace; the hero lane may mount it as well:
  * <BaselineLawsPanel abbr="PA" />.
  */
+import { stateSumNote } from "../../lib/plain.ts";
 import { useEffect, useState } from "react";
 import { fetchReader } from "../../lib/loader.ts";
 import { formatCount } from "../../lib/stats.ts";
@@ -32,6 +33,7 @@ export function BaselineLawsPanel({ abbr }: { abbr: string }) {
     <section className="baseline-laws" aria-labelledby={`bl-${abbr}`}>
       <h3 id={`bl-${abbr}`}>State laws already in the baseline</h3>
       <p className="step-note">{b.rule}</p>
+      <p className="step-note" data-state-sum="1">{stateSumNote(abbr.toUpperCase())}</p>
       <p className="step-note"><strong>{b.not_validated}</strong></p>
       <div className="table-wrap"><table className="data-table">
         <caption>Current-law path over five years, by part (median, range)</caption>

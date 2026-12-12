@@ -34,13 +34,16 @@ test("the answer card reads the bundle's figures for each bill and economy", () 
     assert.match(h.compared, /^Compared with current law · 2027 to 2031$/);
     for (const t of [h.context, h.lead, h.tail, h.compared, h.economy, h.driver ?? "", ...h.caveats]) assert.doesNotMatch(t, /[–—]/, t);
   }
-  assert.equal(heroAnswer(a, choice("hb2186"), "typical")!.median, "7,501 homes"); // D-486: σ drawn around its fitted value (was 8,232); model version 6 (D-452: D-440's ADU change; 8,248 from D-406, Westmoreland's flood share; 8,234 from D-363, 8,296 from D-342, 7,153 from D-334, 7,084 from D-292)
+  assert.equal(heroAnswer(a, choice("hb2186"), "typical")!.median, "7,501 homes"); // D-488: σ drawn around its fitted value (was 8,232); model version 6 (D-452: D-440's ADU change; 8,248 from D-406, Westmoreland's flood share; 8,234 from D-363, 8,296 from D-342, 7,153 from D-334, 7,084 from D-292)
 });
 
 test("D-287: the sensitivity note is beside HB 2185 as committed, its record code removed on screen; the ADU bills show their own caveat", () => {
   const c = choice("hb2185");
   assert.ok(c.sensitivity_note?.startsWith("Sensitivity (D-287)"));
-  const shown = heroAnswer(a, c, "typical")!.caveats.find((x) => x.startsWith("Sensitivity"))!;
+  // D-486: it sits in the "Other ways to estimate this" block, named, not among the caveats
+  const h = heroAnswer(a, c, "typical")!;
+  assert.ok(!h.caveats.some((x) => x.startsWith("Sensitivity")));
+  const shown = h.other!.items.find((x) => x.what === "Census-basis uptake rate")!.text;
   assert.equal(shown, plain(c.sensitivity_note!));
   assert.doesNotMatch(shown, /\b[DE]-\d{2,3}\b/);
   // the note's words are all there: only the code and its brackets go

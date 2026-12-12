@@ -10,6 +10,7 @@ import { ProvenanceFor } from "../Provenance.tsx";
 import { recordName } from "../../../lib/provenance.ts";
 import { plain, type AreaSet } from "../../../lib/hero.ts";
 import { formatCount } from "../../../lib/stats.ts";
+import { DISTRICT_SPLIT_LINE } from "../../../lib/select.ts";
 
 function useDialog(open: boolean, onClose: () => void) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -51,7 +52,7 @@ export function HowDialog({ open, onClose, answers, choice, economy, areas, full
             <h2 id="how-title">How was this made?</h2>
             <p>{plain(choice.description)}</p>
             <h3>Where the map's figures come from</h3>
-            <p>{areas?.source ? mapSourceWords(areas, answers.state) : "No area figures are drawn for this choice."} {areas?.level !== "counties" && areas?.source ? "District figures share each county's homes out to its districts by population." : ""} {areas?.source ? "The exact file and position are under Reproduce this, below." : ""}</p>
+            <p>{areas?.source ? mapSourceWords(areas, answers.state) : "No area figures are drawn for this choice."} {areas?.level !== "counties" && areas?.source ? DISTRICT_SPLIT_LINE : ""} {areas?.source ? "The exact file and position are under Reproduce this, below." : ""}</p>
             {economy !== "typical" && <p>Economy: {economy}. {plain(answers.economy_limits[0] ?? "")}</p>}
             {/* D-443: the calculation, its inputs and sources, the run, the command and a citation, in the shared sources view */}
             <ProvenanceFor headingLevel={3} meta={{

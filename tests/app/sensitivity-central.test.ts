@@ -48,7 +48,7 @@ test("HB 2186: the panel is the detached ADUs' and shows their median, 3,293", (
   const a = parseAnswers(JSON.parse(readFileSync(join(BUNDLES, "pa", "answers.json"), "utf8")));
   const c = a.choices.find((x) => x.id === "hb2186")!;
   const k = sensitivityMeasure(c)!;
-  assert.equal(k.p50, 3293); // D-486: σ drawn around its fitted value (was 3,905)
+  assert.equal(k.p50, 3293); // D-488: σ drawn around its fitted value (was 3,905)
   assert.equal(k.sameAsHeadline, false);
   assert.match(whyLine(c)!, /^Why: for detached ADUs \(the ADU benchmark\), part of the headline, the median \(3,293\)/);
 });

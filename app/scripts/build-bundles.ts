@@ -17,7 +17,9 @@
  *       data-tier grade (ledger tier, eligible-lot confidence) and validation grade (humming report) are worked out here.
  * Shapes: where configured and built (districts.app_shapes), the simplified TIGER boundaries and district table are
  *       copied into the district bundle, and the run's ACS district shares are compared with the D-081 crosswalk.
- * Run:  node app/scripts/build-bundles.ts [--run] [--only PA,NH] [--lenses-only]
+ * Run:  node app/scripts/build-bundles.ts [--run] [--only PA,NH] [--lenses-only] [--labels-only]
+ *       --labels-only rewrites only each choice's label texts (read_first, sensitivity_note, already_law) in the
+ *       committed answers.json (lane f6/headline; the runs did not change).
  *       --lenses-only rewrites only each choice's Five Lenses line in the committed answers.json (D-410).
  *       --run first runs each missing run (node cli/run.ts --state <fips> <run_flags> <args> --out-dir <folder>; ~1 min each).
  */
@@ -37,6 +39,8 @@ import { LENS_NAMES, OUTCOME_WORDS, type LensArea } from "../lib/funnel.ts";
 import { decodeLensArea } from "../lib/lensFormat.ts";
 import { stripPlanningDeep } from "../lib/plain.ts";
 import { rulingsProblems } from "../lib/rulings.ts";
+import { REFORM_TEST_LINE } from "../lib/resultLabels.ts";
+import { DISTRICT_SPLIT, DISTRICT_SPLIT_LIMIT } from "../lib/select.ts";
 
 /** The states built before the rollout; they get the label requirement once the labels lane's wording is merged. */
 const EARLIER_STATES = new Set(["PA", "NH", "IN", "KS", "OK"]);
@@ -279,7 +283,7 @@ export function readFirst(mechanism: string): string | null {
   if (mechanism === "adu") {
     const fa = (JSON.parse(readFileSync(join(ROOT, "validation", "final_accuracy.json"), "utf8")) as { adu_uptake: { pooled: { observed_over_estimated: number }; rule: { band: [number, number] } } }).adu_uptake;
     const g = (x: number) => String(Number(x.toPrecision(2)));
-    return `Likely high: on ADU permits held back from tuning (a locked set, scored once), actual permits came in at about ${g(fa.pooled.observed_over_estimated)} times the estimate, inside the band registered before scoring (${g(fa.rule.band[0])} to ${g(fa.rule.band[1])}). This check was scored once on an earlier model version; the current figures were not rescored.`;
+    return `Likely high: on ADU permits held back from all tuning and scored once, actual permits came in at about ${g(fa.pooled.observed_over_estimated)} times the estimate, inside the band registered before scoring (${g(fa.rule.band[0])} to ${g(fa.rule.band[1])}). ${REFORM_TEST_LINE} This check was scored once on an earlier model version; the current figures were not rescored.`;
   }
   return READ_FIRST[mechanism] ?? null;
 }
@@ -290,7 +294,35 @@ const READ_FIRST: Record<string, string> = {
   "tod": "No past reform to test against; the one direct US study found no effect."
 };
 
-const SENS_OTHER_STATE = "Shown for comparison; these figures are for Pennsylvania and New Hampshire, the two states this check was run on, not this state. ";
+/**
+ * The Census-basis sensitivity note (display rules, one text naming Pennsylvania's and New Hampshire's figures) as each
+ * state's card shows it: only that state's own figures (lane f6/headline: a Kansas card showed Pennsylvania's text).
+ * States the check was not run on get no note. Throws if the stored wording changes, so a card never shows the wrong
+ * state's figures (tests/app/headline-honesty.test.ts checks every shipped card).
+ */
+const SENS_FIGS = /would put PA missing middle near ([\d,]+) and HB 2185 near ([\d,]+) \(New Hampshire missing middle near ([\d,]+)\)/;
+export function sensitivityFor(note: string | null, fips: string): string | null {
+  if (!note) return null;
+  if (fips !== "42" && fips !== "33") return null;
+  const m = SENS_FIGS.exec(note);
+  if (!m) throw new Error("sensitivity note: stored wording changed; cannot split it by state");
+  return note.replace(m[0], fips === "42" ? `would put Pennsylvania's missing middle near ${m[1]} and HB 2185 near ${m[2]}` : `would put New Hampshire's missing middle near ${m[3]}`);
+}
+
+/**
+ * Lane f6/headline (second judging round): where the benchmark is already state law (bills/ledger/benchmark_register.json
+ * status state_law), the reason a small figure is small goes first, before the label and the number (New Hampshire's ADU
+ * result of about 21 homes read as "ADUs do nothing" without it). Only the register's own words and citation are used.
+ */
+const BENCH_KIND: Record<string, string> = { adu: "adu", missing_middle: "missing_middle", tod: "tod", parking: "parking", fees: "fees" };
+export function alreadyLaw(abbr: string, stateName: string, mechanism: string, kind: string): string | null {
+  if (kind !== "reform") return null;
+  const reg = JSON.parse(readFileSync(join(ROOT, "bills", "ledger", "benchmark_register.json"), "utf8")) as { states: Record<string, { levers: Record<string, { status: string; note?: string | null; citation?: string | null }> }> };
+  const b = BENCH_KIND[mechanism] ? reg.states[abbr]?.levers[BENCH_KIND[mechanism]!] : undefined;
+  if (!b || b.status !== "state_law" || !b.citation) return null;
+  const note = b.note ? ` ${b.note.replace(/\.$/, "")}.` : "";
+  return `Read this first: ${stateName} already has this rule in state law (${b.citation}).${note} So the benchmark adds only what goes beyond current law, which is why the figure is small; most of the reform is already in place.`;
+}
 
 const EQUATION = "Added homes = Σ over building types k of Eligible lots × P(project pencils) × Uptake × Homes per project × Demand absorption × Capacity limit − Homes built anyway (the method in the Model and Assumptions Overview)";
 
@@ -522,11 +554,12 @@ export function buildAnswers(cfg: BundlesConfig, s: StateConfig, runs: Record<st
       headline_caution: (labels.rules.confidence.validation.mechanisms[mechanism] as { headline_caution?: string } | undefined)?.headline_caution ?? null,
       // Paul's ruling of 2026-12-10: the plain label before the number
       read_first: readFirst(mechanism),
+      already_law: alreadyLaw(s.abbr, s.name, mechanism, c.kind),
       // D-228 (Paul, C1): the held E-074 alternative estimate for this state, shown in place of the odds lines.
       alternative_estimate: (labels.rules.confidence.validation.mechanisms[mechanism] as { alternative_estimate?: Record<string, string> } | undefined)?.alternative_estimate?.[s.fips] ?? null,
       // D-287 (Paul, 2026-10-24): the Census-basis sensitivity note beside missing-middle and HB 2185 results.
-      // D-4xx (docs lane, judging panel): the note's figures are Pennsylvania's and New Hampshire's; any other state's card labels them so
-      sensitivity_note: ((n) => n && !["42", "33"].includes(s.fips) ? `${SENS_OTHER_STATE}${n}` : n)((labels.rules.confidence.validation.mechanisms[mechanism] as { sensitivity_note?: string } | undefined)?.sensitivity_note ?? null),
+      // each state's card carries only its own figures; states the check was not run on carry none (sensitivityFor)
+      sensitivity_note: sensitivityFor((labels.rules.confidence.validation.mechanisms[mechanism] as { sensitivity_note?: string } | undefined)?.sensitivity_note ?? null, s.fips),
       // D-228 (Paul, 2026-10-19): beside the HB 2185 headline, the share from municipalities where its reach is uncertain
       // (docs/generated/runs/pa_hb2185_reach_uncertain.json, made by pipeline/reach_uncertain.py).
       lenses: lensesFor(s.abbr, c),
@@ -667,7 +700,8 @@ export function allocationOf(run: AnyRec): { experiment: string; decision?: stri
 export function districtNote(alloc: { experiment: string; decision?: string } | null): string {
   const tail = "so each range is the district's own and districts add to the state total in every draw; district medians do not add to the state median.";
   if (!alloc) return `District figures (D-205): each county's added homes, draw by draw, shared out to its districts by population (ACS), ${tail} Homes are spread over a county's people, not placed where lots or transit are.`;
-  if (alloc.experiment === "E-181") return `District figures (D-205; split ${alloc.experiment}${alloc.decision ? `, ${alloc.decision}` : ""}): each county's added homes, draw by draw, shared out to its districts by where homes were built in the county in recent years (Census building permits by place), with a range from how far that rule missed in an earlier period, ${tail} Homes are placed by where building happened before, not where eligible lots or transit stops are.`;
+  // D-519: the same string as every other surface (app/lib/select.ts)
+  if (alloc.experiment === "E-181") return `District figures (D-205; split ${alloc.experiment}${alloc.decision ? `, ${alloc.decision}` : ""}): ${DISTRICT_SPLIT} ${DISTRICT_SPLIT_LIMIT}`;
   throw new Error(`no district note for the within-county split ${alloc.experiment}: add its wording to districtNote (app/scripts/build-bundles.ts)`);
 }
 
@@ -723,6 +757,13 @@ export function pairedDifference(s: StateConfig, x: { id: string; a: string; b: 
     districts };
 }
 
+/** D-519: what the run's district shares of each county were built from (district_increments.share_source, D-461). */
+export function shareWords(run: AnyRec): string {
+  const src = (run.district_increments as AnyRec | undefined)?.share_source;
+  return src === "2020 census block crosswalk" ? "2020 census block populations, by legislative district"
+    : typeof src === "string" && src.startsWith("ACS") ? "ACS county parts, by legislative district" : "by legislative district";
+}
+
 export function buildDistricts(s: StateConfig, runs: Record<string, { run: AnyRec }>, answers: AnswersFile, created: string, shapes: { dir: string; countyShares: Record<Chamber, Record<string, Record<string, number>>> } | null,
   drawsFor: (runKey: string) => DistrictDrawsDoc | null = () => null) {
   const d = s.districts!;
@@ -738,7 +779,7 @@ export function buildDistricts(s: StateConfig, runs: Record<string, { run: AnyRe
   for (const sd of d.scenarios) {
     const ch = answers.choices.find((c) => c.id === sd.choice);
     if (!ch) throw new Error(`${s.abbr} districts: no choice ${sd.choice}`);
-    // D-486 (sigma lane, found by the regeneration): a result the run publishes no figure for (for example transit where the
+    // D-488 (sigma lane, found by the regeneration): a result the run publishes no figure for (for example transit where the
     // state's rail stations have no coordinates, D-448) has no district figures either, so it is left out of the district bundle
     if (!ch.conditions.typical) continue;
     const run = runs[ch.run]!.run;
@@ -773,7 +814,7 @@ export function buildDistricts(s: StateConfig, runs: Record<string, { run: AnyRe
   // A district-id or vintage mismatch would show as a large gap: refuse rather than publish shapes for other districts.
   if (gap && gap.max > SHARE_GAP_LIMIT) throw new Error(`${s.abbr}: the run's district shares differ from the D-081 crosswalk by ${(100 * gap.max).toFixed(1)} share points (${gap.at}), over the ${100 * SHARE_GAP_LIMIT}-point limit`);
   const shapeNote = shapes
-    ? `District boundaries: Census TIGER/Line 2026 state legislative districts (the plans for the 2026 session; public domain), simplified for display (about 50 m; not for legal boundary use), from make districts (D-081). The county shares used here (ACS, by legislative district) differ from the 2020-block crosswalk of the drawn plans by at most ${(100 * gap!.max).toFixed(1)} percentage points (${gap!.at}; ${gap!.pairs} district-county pairs).`
+    ? `District boundaries: Census TIGER/Line 2026 state legislative districts (the plans for the 2026 session; public domain), simplified for display (about 50 m; not for legal boundary use), from make districts (D-081). The county shares used here (${shareWords(geo)}) differ from the 2020-block crosswalk of the drawn plans by at most ${(100 * gap!.max).toFixed(1)} percentage points (${gap!.at}; ${gap!.pairs} district-county pairs).`
     : "District shapes are not in this bundle (make districts, then uv run python -m districts.app_shapes, builds them).";
   const manifest = {
     schema_version: "0.1", fixture: false, run_id: ref.run_id, model_version: ref.model_code_sha256, freeze_tag: (treeClean(ROOT, CODE_PATHS) ? freezeTagAtHead(ROOT) : null) ?? "not frozen (development run before the model freeze)", // D-229: the tag once frozen, code unchanged from it
@@ -806,6 +847,25 @@ function main(): void {
   if (oi >= 0 && (!args[oi + 1] || args[oi + 1]!.startsWith("--"))) throw new Error("--only needs a list of state abbreviations, e.g. --only PA,NH");
   const only = oi >= 0 ? args[oi + 1]!.toUpperCase().split(",") : undefined;
   const states = planStates(cfg, loadMaskedStates(join(ROOT, "validation", "no_inspection.json")), only);
+  if (args.includes("--labels-only")) {
+    // lane f6/headline: rewrite only the label texts of each choice in the committed answers.json (read_first,
+    // sensitivity_note, already_law); the runs did not change, so every figure is kept as it is
+    const rules = JSON.parse(readFileSync(join(ROOT, "app", "display_rules.json"), "utf8")) as DisplayRules;
+    for (const s of states) {
+      const f = join(ROOT, cfg.out_dir, s.abbr.toLowerCase(), "answers.json");
+      if (!existsSync(f)) continue;
+      const a = JSON.parse(readFileSync(f, "utf8")) as AnswersFile;
+      for (const c of a.choices) {
+        const m = (rules.confidence.validation.mechanisms as Record<string, { sensitivity_note?: string }>)[c.mechanism];
+        c.read_first = readFirst(c.mechanism);
+        c.sensitivity_note = sensitivityFor(m?.sensitivity_note ?? null, s.fips);
+        c.already_law = alreadyLaw(s.abbr, s.name, c.mechanism, c.kind);
+      }
+      writeFileSync(f, deadBills(JSON.stringify(a)) + "\n");
+      console.log(`${s.abbr}: label texts rewritten in ${f}`);
+    }
+    return;
+  }
   if (args.includes("--lenses-only")) {
     // D-410: rewrite only each choice's Five Lenses line in the committed answers.json (the lens bundle changed, the
     // runs did not); every other field is kept as it is

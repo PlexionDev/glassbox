@@ -73,7 +73,7 @@ export const RECORD_NAMES: Record<string, { kind: RecordKind; name: string; file
   "D-082": d("ADU uptake final test set redefined"),
   "D-083": d("rule for scoring blind tests"),
   "D-084": d("the inconclusive rule for effect estimates"),
-  "D-087": d("sealed county-years dropped from every baseline fit"),
+  "D-087": d("county-years kept back for later tests dropped from every baseline fit"),
   "D-092": d("Pennsylvania bills encoded clause by clause"),
   "D-093": d("bill inputs: municipal exclusions and market parking"),
   "D-099": d("Portland retrocast, scored once"),
@@ -114,7 +114,7 @@ export const RECORD_NAMES: Record<string, { kind: RecordKind; name: string; file
   "D-223": d("missing-middle caution beside the headline"),
   "D-228": d("fixes before the freeze, including the held alternative estimate"),
   "D-229": d("fixes before the model freeze"),
-  "D-232": d("Spokane figures kept sealed until scored"),
+  "D-232": d("Spokane figures kept back until scored"),
   "D-237": d("the Five Lenses"),
   "D-241": d("transit data, blank outputs and district range uncertainty"),
   "D-243": d("validation protocol, second version"),
@@ -233,7 +233,7 @@ export const RECORD_NAMES: Record<string, { kind: RecordKind; name: string; file
   "D-450": d("October forecast records rebuilt on model version 6"),
   "D-451": d("October check without the state law ledgers"),
   "D-458": d("bust-year widening left out of model version 6"),
-  "D-486": d("the spread of project returns drawn around its fitted value"),
+  "D-488": d("the spread of project returns drawn around its fitted value"),
   "D-455": d("older accuracy confirmation labelled a historical record"),
   "D-439": d("state laws already in the current-law path"),
   "D-436": d("site menu and links into the workspace"),
@@ -246,7 +246,9 @@ export const RECORD_NAMES: Record<string, { kind: RecordKind; name: string; file
   "D-453": d("the guided answer back as the home page and the 3D map on its own page"),
   "D-460": d("offline reproduce route, committed figure quantiles and check commands that leave the tree clean; every other state and the District of Columbia on the site, with coverage labels and map files"),
   "D-454": d("the site always light, whatever the system setting"),
+  "D-461": d("district shares of each county from the 2020 census blocks"),
   "D-480": d("what is known about a result in three lines, replacing the confidence label"),
+  "D-519": d("3D map shows each area's added homes; one wording for how district figures are made"),
   "E-043": e("recession stress path"),
   "E-053": e("ADU other-types variant"),
   "E-054": e("detached ADU benchmark refit"),
@@ -356,8 +358,27 @@ export function codesIn(s: string): string[] {
   return [...new Set(s.match(CODE) ?? [])];
 }
 
+/**
+ * Internal test-handling words in public, plain wording (lane f6/headline, second judging round: "script touched sealed
+ * test data" and "held back as a sealed test" read as internal notes on screen). Records keep their own words; this is
+ * applied wherever plainCodes is, and tests/app/headline-honesty.test.ts checks no screen text still says "sealed".
+ */
+export const PUBLIC_WORDS: [RegExp, string][] = [
+  [/\ba sealed tuning case\b/g, "a tuning case kept back for a later test"],
+  [/\bfigures held in the sealed note\b/g, "its figures kept outside the repository until that test is scored"],
+  [/\bwith the sealed-case material\b/g, "with the other material kept back for testing"],
+  [/\bbefore it was sealed\b/g, "before it was kept back as a test"],
+  [/\bsealed test data\b/g, "data kept back for later tests"],
+  [/\bsealed county-years\b/g, "county-years kept back for later tests"],
+  [/\bsealed\b/g, "kept back for testing"],
+];
+export function publicWords(s: string): string {
+  for (const [a, b] of PUBLIC_WORDS) s = s.replace(a, b);
+  return s;
+}
+
 export function plainCodes(s: string): string {
-  let t = namedMechanisms(stripPlanning(plainText(s)))
+  let t = publicWords(namedMechanisms(stripPlanning(plainText(s))))
     .replace(/\(E-181 location basis\)/g, "(by where homes were built)")
     .replace(/the E-181 location basis/g, "where homes were built")
     // D-429: freeze-3 is an earlier frozen version, not the current one (lib/freeze.ts names the current one)
@@ -395,5 +416,16 @@ export function hasCode(s: string): boolean {
 
 /** D-458 (Paul, 2026-12-10, option c): the plain line beside the ranges, on screen and in every brief, that the bust-year
  *  widening is left out of model version 6 (pipeline/briefs.py DOWNTURN_NOTE carries the same words). */
-export const DOWNTURN_NOTE = "Downturn ranges are not widened for past bust years: that step was left out because its script touched sealed test data.";
+export const DOWNTURN_NOTE = "Downturn ranges are not widened for past bust years: that step used data kept back for later tests of the model.";
+
+/**
+ * Why a state's current-law median sits above the stated rule (lane f6/headline, second judging round: Pennsylvania's
+ * 138,064 (138,620 before the σ correction) is about a tenth above five times its 2023 to 2025 average and above the sum of its county medians). Said
+ * beside the state figure and in the Model and Assumptions Overview. No figure is computed here; the Pennsylvania clause
+ * is a rounded statement of the economist's check, which tests/app/headline-honesty.test.ts recomputes from the bundles.
+ */
+export function stateSumNote(stateAbbr?: string): string {
+  return "Why the state figure is above five times the recent average: each county's simulated futures lean upward (permits vary in proportion, so a strong run adds more than a weak run takes away), and the state adds its counties future by future, so the middle of those sums sits above the sum of the county middles"
+    + (stateAbbr === "PA" ? " (in Pennsylvania by about a tenth)." : ".");
+}
 
