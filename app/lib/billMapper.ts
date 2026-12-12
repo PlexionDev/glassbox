@@ -52,10 +52,21 @@ const num = (s: string | undefined): number | null => {
   return Number.isFinite(n) ? n : null;
 };
 
+/**
+ * Bill reader lane: formatting a pasted bill carries that is not wording: the source files' page and line tags ("p1 l7:"),
+ * a PDF's margin line numbers (a line that is only a number), a page header ("Req. No. 10331 Page 2") and a printed
+ * page footer ("SENATE BILL No. 418—page 8"). Words are never changed.
+ */
+export function cleanPaste(text: string): string {
+  return text.replace(/\r/g, "").split("\n")
+    .map((l) => l.replace(/^\s*p\d+\s+l\d+:\s?/, ""))
+    .filter((l) => !/^\s*\d{1,3}\s*$/.test(l) && !/^\s*Req\.\s*No\.\s*\d+\s+Page\s+\d+\s*$/i.test(l) && !/^\s*(?:HOUSE|SENATE) BILL No\.\s*\d+\s*[\u2014-]+\s*page\s+\d+\s*$/i.test(l))
+    .join("\n");
+}
+
 /** Clauses: numbered paragraphs and sentences, whitespace collapsed; very short fragments dropped. */
 export function clausesOf(text: string): string[] {
-  return text
-    .replace(/\r/g, "")
+  return cleanPaste(text)
     .split(/\n\s*\n|(?<=[.;:])\s+(?=[A-Z(\d])|\n(?=\s*(?:\(\w{1,4}\)|\d+\.)\s)/)
     .map((c) => c.replace(/\s+/g, " ").trim())
     .filter((c) => c.split(" ").length >= 4);
@@ -97,9 +108,11 @@ export const EFFECTIVE_NOTE = "Set by the bill, not modelled: when the act takes
 
 /** The base of a "where it applies" clause of its own: its setting goes to every part that has the lever (partsOf). */
 export const REACH_BASE = "reach";
-const REACH_RE = /\bpopulation\s+(?:of\s+)?(?:at least|not less than|no less than|more than|over|greater than|exceeding|above|in excess of)\s+([\d,]{4,})\b|\bpopulation\s+(?:of\s+)?([\d,]{4,})\s+(?:or more|or greater|or above|and over|and above)\b/i;
+const REACH_RE = /\bpopulations?\s+(?:of\s+)?(?:at least|not less than|no less than|more than|over|greater than|exceeding|above|in excess of)\s+(?:[a-z][a-z -]*\s+\()?([\d,]{4,})\)?|\bpopulations?\s+(?:of\s+)?(?:[a-z][a-z -]*\s+\()?([\d,]{4,})\)?\s+(?:residents\s+|people\s+|persons\s+)?(?:or more|or greater|or above|and over|and above)\b/i;
 /** A waiver or a prohibition of fees (a 100 percent cut). */
 const FEE_WAIVE = /\bwaiv\w*\b[^.;]*\bfees?\b|\bfees?\b[^.;]*\b(?:shall be|are|is|be)\s+(?:hereby\s+)?(?:waived|prohibited|banned|eliminated|abolished|repealed)\b|\b(?:may|shall|must)\s+not\s+(?:charge|impose|assess|levy|collect)\b[^.;]*\bfees?\b/i;
+/** The development fees the fee lever cuts, named in a waiver. */
+const FEE_KIND = /\b(?:impact|development|connection|capacity|tap|system development|building permit|permit|utility|school|park|all)\s+(?:\w+\s+)?fees?\b|\bfees?\s+(?:on|for)\s+(?:new\s+)?(?:dwelling units?|homes?|housing|residential)/i;
 /** Why an ADU fee waiver is read but not counted (the fee lever cuts fees on every new home). */
 export const ADU_FEE_WHY = "a fee waiver for ADUs (a fee change that makes ADUs easier to build, not a ban on them): the fee lever cuts fees on every new home, not on ADUs alone, so this clause is not counted; leaving it out keeps the ADU figure on the low side on this point";
 
@@ -108,7 +121,7 @@ export const MAP_RULES: Rule[] = [
   // a pure effective-date clause and nothing else: set by the bill, not modelled, shown as a note (as in the encoded bills'
   // tables); it does not block the figure. Any other content in the clause keeps it strict.
   { id: "effective_date", base: TIMING_BASE, lever: null, stop: true,
-    re: /^(?:section\s+\d+\.\s*)?this act shall take effect\s+(?:immediately|in\s+[\w-]+(?:\s+\(\d+\))?\s+(?:days?|months?|years?)|[\w-]+(?:\s+\(\d+\))?\s+(?:days?|months?|years?)\s+after\s+(?:final\s+)?enactment|upon\s+(?:final\s+)?enactment|(?:on\s+)?(?:january|february|march|april|may|june|july|august|september|october|november|december)\s+\d{1,2},\s+\d{4})\.?$/i,
+    re: /^(?:section\s+\d+\.\s*)?this act shall take effect\s+(?:immediately|in\s+[\w-]+(?:\s+\(\d+\))?\s+(?:days?|months?|years?)|[\w-]+(?:\s+\(\d+\))?\s+(?:days?|months?|years?)\s+after\s+(?:final\s+)?enactment|upon\s+(?:final\s+)?enactment|(?:on\s+)?(?:january|february|march|april|may|june|july|august|september|october|november|december)\s+\d{1,2},\s+\d{4}|[\w-]+(?:\s+\(\d+\))?\s+days?\s+after\s+its\s+passage|and be in force from and after its publication in the statute book)\.?$|^(?:section\s+\d+\.\s*)?this act shall become effective\s+(?:immediately|(?:on\s+)?(?:january|february|march|april|may|june|july|august|september|october|november|december)\s+\d{1,2},\s+\d{4})\.?$|^\d+\s+effective date\.\s*this act shall take effect\s+[\w-]+(?:\s+\(\d+\))?\s+days?\s+after\s+its\s+passage\.?$/i,
     note: EFFECTIVE_NOTE, read: () => null },
   // only a clause that bars requiring parking for an ADU (a clause that requires spaces is caught before the rules run)
   { id: "adu_parking", base: "adu", lever: null, stop: true, re: /\b(?:may not|shall not|cannot|must not)\s+(?:require|impose|mandate|enforce)\b[^.;]*\bparking\b[^.;]*\baccessory dwelling units?\b|\baccessory dwelling units?\b[^.;]*\b(?:no|without)\s+(?:off-street\s+)?parking\b[^.;]*\b(?:required|requirement)\b/i,
@@ -134,7 +147,7 @@ export const MAP_RULES: Rule[] = [
     read: (m) => num(m[1] ?? m[2]) },
   // a height limit, not any mention of stories (a building type or a code threshold is not a height limit)
   { id: "max_stories", base: "middle", lever: "max_stories", re: /\b(?:up to|not (?:more|greater) than|no more than|a maximum of|(?:a )?maximum height of|at least)\s+(one|two|three|four|1|2|3|4)\s+(?:\(\d\)\s+)?stor(?:y|ies)\b(?![- ]?(?:building|structure|dwelling))/i, read: (m) => choice("max_stories", String(num(m[1])), `${m[1]} stories`) },
-  { id: "parking_cap", base: "parking", lever: "parking_per_home", stop: true, re: /\b(?:more than|exceed\w*|in excess of)\s+(one-half|one half|0\.5|one|two|1|2)\s+(?:off-street\s+)?parking spaces?\s+(?:for each|per)\s+(?:dwelling\s+)?unit/i,
+  { id: "parking_cap", base: "parking", lever: "parking_per_home", stop: true, re: /\b(?:more than|exceed\w*|in excess of)\s+(one-half|one half|[\d.]+|one|two|three)\s+(?:\(\d+\)\s+)?(?:off-street\s+|residential\s+)?parking spaces?\s+(?:for each|per)\s+(?:dwelling\s+|housing\s+)?unit/i,
     read: (m) => choice("parking_per_home", String(num(m[1])), `${m[1]} parking spaces per home`) },
   { id: "parking_none", base: "parking", lever: "parking_per_home", re: /\b(?:may not|shall not|cannot)\s+(?:require|impose|enforce|mandate)\b[^.;]*\b(?:minimum\s+)?(?:off-street\s+)?parking\b|\bminimum parking requirements?\b[^.;]*\b(?:prohibited|repealed|abolished|may not|shall not)\b/i,
     read: () => "0" },
@@ -146,17 +159,41 @@ export const MAP_RULES: Rule[] = [
       if (!Number.isFinite(v)) return null;
       return v > 0 && v <= 1 ? v : { out: v, said: `a ${t} percent cut` };
     } },
-  { id: "fee_waive", base: "fees", lever: "fee_cut", stop: true, re: FEE_WAIVE, read: () => 1 },
+  // bill reader lane: only the fees on building new homes (impact, development, connection, permit fees, or all fees);
+  // a ban on one narrower charge (an extra fee for a third-party plan review, say) is read and not modelled
+  { id: "fee_waive", base: "fees", lever: "fee_cut", stop: true, re: FEE_WAIVE,
+    read: (m) => (FEE_KIND.test(m.input) ? 1 : { nm: "a ban on one narrower charge, not on the fees for building new homes that the fee lever cuts" }) },
   { id: "fee_cap", base: "fees", lever: "fee_cut", stop: true, re: /\bfees?\b[^.;]*\b(?:may not|shall not|must not|not to)\s+exceed\b[^.;]*\$\s?[\d,]+|\$\s?[\d,]+[^.;]*\bfees?\b[^.;]*\b(?:cap|maximum|limit)\b/i,
     read: () => ({ nm: "a dollar cap on fees: the fee lever is a percent cut of today's fees, and what a dollar cap cuts depends on each town's fees, which the written rules cannot read" }) },
   { id: "tod_radius", base: "tod", lever: "tod_radius", re: /\b(one-half|one half|half|one-quarter|quarter|three-quarters?|0\.\d+)\s+(?:of\s+a\s+)?miles?\b[^.;]*\b(?:transit|station|stop)\b|\b(?:transit|station|stop)\b[^.;]*\b(one-half|one half|half|one-quarter|quarter|three-quarters?|0\.\d+)\s+(?:of\s+a\s+)?miles?\b/i,
     read: (m) => { const v = num(m[1] ?? m[2]); return v !== null && v >= 0.25 && v <= 0.75 ? v : v === null ? null : { out: v, said: `a ${m[1] ?? m[2]} mile radius` }; } },
   // a cap on minimum lot size: a clause that bars requiring more, or reduces the requirement, to a stated area (a clause
   // that only names a lot size as a condition, such as where ADUs go, is not a cap)
-  { id: "min_lot_size", base: "lots", lever: "min_lot_size", re: /\b(?:may not|shall not|cannot)\s+(?:require|impose|establish|adopt|enforce)\b[^.;]*\bminimum lot (?:size|area)s?\b[^.;]*?\b([\d,]+)\s+square feet|\bminimum lot (?:size|area)s?\b[^.;]*\b(?:may not|shall not|cannot)\s+exceed\b[^.;]*?\b([\d,]+)\s+square feet|\breduc\w*\s+minimum lot (?:size|area)s?(?:\s+requirements?)?\s+to\s+([\d,]+)\s+square feet/i,
-    read: (m) => choice("min_lot_size", String(num(m[1] ?? m[2] ?? m[3])), `${m[1] ?? m[2] ?? m[3]} square feet`) },
+  { id: "min_lot_size", base: "lots", lever: "min_lot_size", re: /\b(?:may not|shall not|cannot)\s+(?:require|impose|establish|adopt|enforce)\b[^.;]*\bminimum lot (?:size|area)s?\b[^.;]*?\b([\d,]+)\s+square feet|\bminimum lot (?:size|area)s?\b[^.;]*\b(?:may not|shall not|cannot)\s+exceed\b[^.;]*?\b([\d,]+)\s+square feet|\breduc\w*\s+minimum lot (?:size|area)s?(?:\s+requirements?)?\s+to\s+([\d,]+)\s+square feet|(?:^\(?\d{1,2}\)\s*|\b(?:shall|must)\s+(?:allow|permit)\b[^.;]*?)\ba minimum (?:residential\s+)?lot (?:size|area) of ([\d,]+)\s+square feet/i,
+    read: (m) => { const t = m[1] ?? m[2] ?? m[3] ?? m[4]; return choice("min_lot_size", String(num(t)), `${t} square feet`); } },
   { id: "single_stair", base: "lots", lever: "single_stair", re: /\bsingle[- ](?:stair|exit)\w*\b[^.;]*?\b(four|five|six|4|5|6)\s+(?:\(\d\)\s+)?stor(?:y|ies)/i,
     read: (m) => choice("single_stair", String(num(m[1])), `${m[1]} stories`) },
+  // bill reader lane: the levers no rule read before. Kinds of ADU: a clause allowing attached, interior or converted ADUs
+  // counts every kind (the stored ADU bills' setting); a clause allowing detached ADUs only counts detached ones
+  { id: "adu_types_all", base: "adu", lever: "adu_types", re: /\b(?:may be|shall (?:be )?(?:permit|allow)\w*|by right)\b[^.;]*\b(?:attached|interior|internal|within the (?:principal|primary)|convert\w*|garage)\b/i,
+    read: (m) => (ADU_WORDS.test(m.input) ? "all" : null) },
+  { id: "adu_types_detached", base: "adu", lever: "adu_types", re: /\b(?:shall (?:be )?(?:permit|allow)\w*|by right)\b[^.;]*\bdetached accessory dwelling units?\b[^.;]*\bonly\b|\bonly\s+(?:one\s+)?detached accessory dwelling units?\b/i, read: () => "detached" },
+  // a hearing or a special permit in place of approval by right (its approval odds are a model assumption, not bill text)
+  { id: "hearing", base: "adu", lever: "by_right", re: /\b(?:special exception|conditional use|special use permit|special permit)\b/i,
+    read: (m) => ((ADU_WORDS.test(m.input) || MIDDLE_WORDS.test(m.input)) && !NEGATED.test(m.input) ? "hearing" : null) },
+  // design review: objective standards only, or a town's own case-by-case review (its cost premium is a model assumption)
+  { id: "design_objective", base: "adu", lever: "design_standards", re: /\b(?:clear and objective|objective)\s+(?:design\s+)?standards\b/i,
+    read: (m) => (ADU_WORDS.test(m.input) || MIDDLE_WORDS.test(m.input) ? "objective" : null) },
+  { id: "design_review", base: "adu", lever: "design_standards", re: /\b(?:may|shall)\s+(?:require|conduct|subject\b[^.;]*\bto)\b[^.;]*\b(?:design|architectural|aesthetic) review\b/i,
+    read: (m) => ((ADU_WORDS.test(m.input) || MIDDLE_WORDS.test(m.input)) && !NEGATED.test(m.input) ? "local_review" : null) },
+  // a local opt-out (the share of lots in towns that opt out is a model assumption, not bill text)
+  { id: "opt_out", base: "adu", lever: "opt_out", re: /\bopt(?:s|ed)?\s+out\b|\b(?:may|shall)\s+(?:by\s+(?:ordinance|vote)\s+)?(?:elect|choose)\s+not\s+to\b|\bexempt\s+itself\b/i,
+    read: (m) => (NEGATED.test(m.input) || !LOCAL_BODY.test(m.input) ? null : "no_floor") },
+  // transit service that counts: rail only, or buses at least every N minutes
+  { id: "tod_frequency", base: "tod", lever: "tod_frequency", re: /\b(?:bus|transit)\b[^.;]*\b(?:every|headways? of|frequency of|intervals? of)\s+(?:no more than\s+|not more than\s+|at most\s+)?(\w+)\s+(?:\(\d+\)\s+)?minutes\b/i,
+    read: (m) => { const v = num(m[1]); return v === null ? null : choice("tod_frequency", String(v), `buses every ${m[1]} minutes`); } },
+  // Pennsylvania: a clause leaving out cities of the first and second class (Philadelphia and Pittsburgh)
+  { id: "adu_reach", base: "adu", lever: "adu_reach", re: /\bshall not apply\b[^.;]*\bcit(?:y|ies) of the first class\b|\bexcept\s+(?:in\s+)?(?:a\s+)?cit(?:y|ies) of the first class\b/i, read: () => "excluded" },
   // where the bill applies: towns of at least a population (the "Only towns above a population" lever). A clause that
   // also sets another lever limits that part only; a clause of its own (an applicability section) limits every part.
   // Only a floor reads ("of 10,000 or more", "over 10,000"); a ceiling ("under 10,000") has no lever and is not modelled.
@@ -167,14 +204,24 @@ export const MAP_RULES: Rule[] = [
 // ---------------------------------------------------------------- read before the rules (upload lane follow-up)
 
 const ADU_WORDS = /\baccessory dwelling units?\b|\bADUs?\b/i;
-const HOUSING_WORDS = /\b(?:duplex|triplex|quadplex|fourplex|two-family|three-family|four-family|multifamily|multi-family|dwelling units?|homes?|housing)\b/i;
+/** A clause that says what a town may not do or require: never read as the town's power to do it. */
+const NEGATED = /\b(?:shall|may|must)\s+not\b|\bwithout\b|\bno\s+(?:special|conditional|design)\b/i;
+/** A local government named in the clause: an opt-out is a town's, never a tenant's or a buyer's. */
+const LOCAL_BODY = /\b(?:municipalit(?:y|ies)|cit(?:y|ies)|towns?|townships?|boroughs?|count(?:y|ies)|local governments?|political subdivisions?|governing bod(?:y|ies)|legislative bod(?:y|ies))\b/i;
+/** Rules whose lever several starting points share: the part is the clause's own subject. */
+const SHARED_RULES = new Set(["hearing", "design_objective", "design_review", "opt_out"]);
+const sharedBase = (c: string): string => (ADU_WORDS.test(c) ? "adu" : MIDDLE_WORDS.test(c) ? "middle" : /\bparking\b/i.test(c) ? "parking" : /\bfees?\b/i.test(c) ? "fees" : "adu");
+const MIDDLE_WORDS = /\b(?:duplex|triplex|quadplex|fourplex|two-family|three-family|four-family|middle housing|multifamily|multi-family)(?:es)?\b/i;
+const HOUSING_WORDS = /\b(?:duplex(?:es)?|triplex(?:es)?|quadplex(?:es)?|fourplex(?:es)?|two-family|three-family|four-family|multifamily|multi-family|dwelling units?|homes?|housing)\b/i;
 /** A ban or a limit on what is allowed: never read as a lever that widens what is allowed. "May not prohibit" is not one. */
 export function isRestriction(c: string): boolean {
   return /\b(?:shall|may|must|will)\s+not\s+(?:be\s+)?(?:permit|allow|authoriz|approv)\w*/i.test(c)
     || /\b(?:is|are)\s+not\s+(?:a\s+)?(?:permitted|allowed|authorized)\b/i.test(c)
     || /\b(?:is|are|shall be|be|remain)\s+(?:hereby\s+)?(?:prohibited|banned|forbidden)\b/i.test(c)
     || /\b(?:shall|may|must)\s+(?:prohibit|ban|forbid)\b/i.test(c)
-    || /\bno\s+(?:accessory dwelling units?|ADUs?)\s+(?:shall|may)\b/i.test(c);
+    || /\bno\s+(?:accessory dwelling units?|ADUs?)\s+(?:shall|may)\b/i.test(c)
+    // bill reader lane: "No municipality shall permit accessory dwelling units" is a ban, not an allowance
+    || /\bno\s+(?:municipality|city|town|township|borough|county|political subdivision|local government|zoning ordinance)\s+(?:shall|may|must)\s+(?:permit|allow|approve|authoriz)\w*/i.test(c);
 }
 /** A clause that requires parking (a minimum), as opposed to one that removes or caps minimums. */
 export function requiresParking(c: string): boolean {
@@ -189,6 +236,16 @@ const AREA_LIMITED = /\bwithin\b[^.;]*\b(?:miles?|feet|blocks?)\b|\b(?:near|adja
 /** A transit clause the transit lever reads: higher density near stops, not parking alone. */
 const DENSITY_WORDS = /\b(?:dwelling units?|density|homes|residential use|height|stories|multifamily|multi-family|units per acre|by right|zon\w*)\b/i;
 
+/** Bill reader lane: a title ("AN ACT relating to"), a short title ("shall be known and may be cited as"), a bill's own
+ * summary ("This bill ..."), or a definition ("\"ADU\" means"): never operative, so never listed as not modelled. */
+export const NON_OPERATIVE = /^(?:an act\b|(?:\(?\w{1,4}\)\s*)*(?:\(?\d+\)?\.?\s*)?(?:this (?:act|section|chapter) shall be known and may be cited as)|this bill\b|explanation:|analysis\b|(?:\(?\w{1,4}[).]\s*)*(?:\d+\.\s+)?["\u201c][^"\u201d]{1,80}["\u201d](?:\s+or\s+["\u201c][^"\u201d]{1,40}["\u201d])?\s+(?:means|refers to|is a|includes)\b|as used in this\b)/i;
+/** A section heading ("1 On-site Parking Requirement for Accessory Dwelling Units."): short, title case, no command. */
+export function isHeading(c: string): boolean {
+  const w = c.replace(/^[\d.()\s]+/, "").replace(/[.;:]$/, "").split(/\s+/).filter(Boolean);
+  if (!w.length || w.length > 10 || OPERATIVE.test(c)) return false;
+  const big = w.filter((x) => /^[A-Z]/.test(x)).length;
+  return big / w.length >= 0.6;
+}
 /** An operative clause: one that commands, allows or forbids. */
 const OPERATIVE = /\b(?:shall|may not|must|prohibit\w*|is permitted|are permitted|is allowed|are allowed|by right)\b/i;
 
@@ -198,6 +255,8 @@ export function mapBill(text: string): Mapping {
   const notModelled: NotModelled[] = [];
   clauses.forEach((c, i) => {
     let hit = false;
+    // a title, a short title, a summary or a definition changes nothing on its own: not a clause to model or flag
+    if (NON_OPERATIVE.test(c) || isHeading(c)) return;
     const nm = (why: string, conflicts?: string) => notModelled.push({ clause: i, quote: quoteAround(c, 0, 0), why, ...(conflicts ? { conflicts } : {}) });
     const adu = ADU_WORDS.test(c);
     // a waiver or a prohibition of fees is a fee change, never a ban on homes: for ADUs alone it is read but not counted
@@ -241,7 +300,7 @@ export function mapBill(text: string): Mapping {
       // a value the lever does not hold is kept as read, flagged beside the lever (figureGate), never clamped
       const out = typeof v === "object" ? v as Out : null;
       const val = out ? out.out : v as string | number;
-      if (!proposals.some((p) => p.lever === r.lever && p.value === val)) proposals.push({ id: `${r.id}-${i}`, rule: r.id, base: r.base, lever: r.lever, value: val, quote, clause: i, note: null, ...(out ? { said: out.said } : {}) });
+      if (!proposals.some((p) => p.lever === r.lever && p.value === val)) proposals.push({ id: `${r.id}-${i}`, rule: r.id, base: SHARED_RULES.has(r.id) ? sharedBase(c) : r.base, lever: r.lever, value: val, quote, clause: i, note: null, ...(out ? { said: out.said } : {}) });
       if (r.stop) break;
     }
     // a population floor inside a clause that sets another lever limits that part only

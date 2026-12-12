@@ -35,6 +35,18 @@ export interface MappedBill { name: string; mapping: Mapping; edits: Edits; part
 /** Paul's ruling (option C), word for word on screen. */
 export const PA_ONLY_LINE = "Testing your own bill is available for Pennsylvania, our full-depth state.";
 export const CLAUSES_ONLY_NOTE = "Results need Pennsylvania's full lever set, which this state does not have yet.";
+/** Bill reader lane: levers whose stored runs exist for Pennsylvania only (the town population table, the lot-size and
+ * single-stair what-if runs, the Philadelphia and Pittsburgh reach, the 14-day approval clock). */
+export const PA_ONLY_LEVERS = new Set(["reach_population", "min_lot_size", "single_stair", "adu_reach", "adu_clock"]);
+export const paOnlyNote = (stateName: string): string => `The model runs this setting for Pennsylvania only; in ${stateName} it is read and listed, not run.`;
+/** The clause-only reading's count line: what was read, and how much is flagged. */
+export function readingSummary(m: Mapping): string {
+  const g = figureGate(m, {});
+  const set = m.proposals.filter((p) => p.lever).length;
+  const flagged = m.notModelledTotal + g.outOfRange.length + g.contradictions.length;
+  const n = (k: number, one: string, many: string) => (k === 1 ? one : `${k} ${many}`);
+  return `Read: ${n(set, "one setting", "settings")} for the model's levers; ${flagged === 0 ? "nothing flagged" : `${n(flagged, "one item flagged", "items flagged")} below (not modelled, outside what the model holds, or contradictory)`}.`;
+}
 /** The Pennsylvania upload: the workspace for Pennsylvania with "Map a bill's text" open at the top; a bill chosen on the
  * front page is carried along (it stays selected in the workspace's question bar). */
 export const paUploadHref = (base: string = import.meta.env.BASE_URL, bill?: string | null): string => `${base}workspace/?state=PA${bill ? `&policy=${encodeURIComponent(bill)}` : ""}&upload=1`;
@@ -64,10 +76,12 @@ export function partsForFigure(m: MappedBill | null, f: LeversFile | null): OwnS
  * The mapped levers (editable), the clauses not modelled, any out-of-range setting and contradiction, and the result of
  * each part when a figure may show. clausesOnly (states other than Pennsylvania): the clauses and levers found, never a figure.
  */
-export function MappedBillView({ f, mapping, edits, onEdits, geo, areaName, onOpen, idPrefix, clausesOnly = false, sameBill = null }: {
+export function MappedBillView({ f, mapping, edits, onEdits, geo, areaName, onOpen, idPrefix, clausesOnly = false, sameBill = null, stateName = null }: {
   f: LeversFile | null; mapping: Mapping; edits: Edits; onEdits: (e: Edits) => void; geo: Geo; areaName: string; onOpen?: (s: OwnState) => void; idPrefix: string; clausesOnly?: boolean;
   /** the stored bill this text is (hash and number match): its reviewed answer shows above, so the "see that bill" note is not repeated */
   sameBill?: string | null;
+  /** bill reader lane: the state of a clause-only reading, for the Pennsylvania-only lever notes */
+  stateName?: string | null;
 }) {
   const label = mappedLabel(edits);
   const gate = figureGate(mapping, edits, f);
@@ -89,6 +103,7 @@ export function MappedBillView({ f, mapping, edits, onEdits, geo, areaName, onOp
       <p className="ws-badge ws-badge-yours" data-auto-label="1">{label}</p>
       <p className="ws-note">{AUTO_NOTE} Written keyword and clause rules read {mapping.clauseCount === 1 ? "one clause" : `${mapping.clauseCount} clauses`}; each setting below shows the words it came from{clausesOnly ? "" : ", and you can change or drop it"}.</p>
       {clausesOnly && <p className="ws-caveat" data-clauses-only="1">{CLAUSES_ONLY_NOTE} No figure is shown.</p>}
+      {clausesOnly && <p className="ws-note" data-reading-summary="1">{readingSummary(mapping)}</p>}
       {mapping.proposals.every((p) => !p.lever) && <p className="ws-caveat" data-no-lever="1">The written rules found no lever the model supports in this text, so no figure is shown.</p>}
       {levers.length > 0 && (
         <ul className="upl-list">
@@ -117,6 +132,7 @@ export function MappedBillView({ f, mapping, edits, onEdits, geo, areaName, onOp
                   )}
                 </> : <span>{p.rule === "effective_date" ? p.note : `No change needed: ${p.note}`}</span>}
                 <q className="upl-quote">{p.quote}</q>
+                {clausesOnly && stateName && p.lever && PA_ONLY_LEVERS.has(p.lever) && <p className="ws-note" data-pa-only={p.lever}>{paOnlyNote(stateName)}</p>}
                 {flag && (
                   <p className="ws-caveat" role="status" data-out-of-range={p.lever}>
                     Outside what the model holds: {flag.byYou ? "your setting is" : "the bill sets"} {flag.said}. Supported: {flag.range}. The value is not changed to fit.
@@ -282,7 +298,7 @@ export function ClauseReading({ stateName }: { stateName: string }) {
     <div className="upl" data-clause-reading="1">
       <p className="ws-note">You can still paste a bill's text to see which clauses the written rules find in it and which levers they would set. It stays in this browser and is never sent anywhere. {CLAUSES_ONLY_NOTE}</p>
       <BillInput onText={(t) => setM(t.trim() ? mapBill(t) : null)} hasValue={!!m} onClear={() => setM(null)} />
-      {m && <MappedBillView f={null} mapping={m} edits={{}} onEdits={() => undefined} geo={noGeo} areaName={stateName} idPrefix="cr" clausesOnly />}
+      {m && <MappedBillView f={null} mapping={m} edits={{}} onEdits={() => undefined} geo={noGeo} areaName={stateName} idPrefix="cr" stateName={stateName} clausesOnly />}
     </div>
   );
 }

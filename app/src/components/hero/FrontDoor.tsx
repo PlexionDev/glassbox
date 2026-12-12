@@ -822,6 +822,8 @@ export function FrontDoor() {
           {/* judging panel: the bill-text check, one tap from the front page; the upload lane's mount point: Pennsylvania
               (and the national view) links to the upload, other states say it is Pennsylvania only */}
           {(sel === "US" || sel === "PA") && <a className="hero-btn hero-btn-ghost hero-test-bill" href={paUploadHref(BASE, sel === "PA" ? choice?.id : null)}>Test your bill text</a>}
+          {/* bill reader lane: every other state reads a bill's clauses and levers, with no figure (Paul's ruling) */}
+          {sel !== "US" && sel !== "PA" && <a className="hero-btn hero-btn-ghost hero-test-bill" href={`${BASE}bill/?state=${sel}`} data-clause-link={sel}>Read your bill's clauses</a>}
           {sel !== "US" && sel !== "PA" && <div className="hero-upload-avail"><UploadAvailability base={BASE} stateName={stateName} /></div>}
           <MoreLinks onOpen={endHold} />
         </div>
