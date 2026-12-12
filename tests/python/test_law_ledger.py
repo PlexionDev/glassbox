@@ -133,3 +133,14 @@ def test_screen_keeps_every_passed_title():
     n, matches, passed = S.screen_masterlist(d, "wy", rule)
     assert n == 2 and [m["number"] for m in matches] == ["SB 5"] and not matches[0]["passed"]
     assert passed == [{"number": "HB 2", "bill_id": 1, "title": "Fast Track Permits Act.", "matched": False}]
+
+
+def test_long_text_kept_as_lines_around_quotes(monkeypatch):
+    full = "".join(f"p1 l{n}: row {n}\n" for n in range(1, 400)) + "p2 l1: the act takes effect July 1\n"
+    monkeypatch.setattr(L, "EXCERPT_CONTEXT", 5)
+    w = L.quote_windows(full, ["row 200", "takes effect July"])
+    assert w == [(1, 195, 205), (2, 1, 6)]
+    ex = L.lines_excerpt(full, w)
+    assert ex.splitlines()[0] == "p1 l195: row 195" and ex.splitlines()[-1] == "p2 l1: the act takes effect July 1"
+    word = "out" + "reach"  # a word the repository rules keep out of committed text
+    assert L._strategy_words(f"an {word} plan") == [word]

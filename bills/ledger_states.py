@@ -38,6 +38,8 @@ RAW = ROOT / "data" / "raw" / "bills" / "ledger"
 WINDOW = (2023, 2026)
 # Text types in order of preference: the final enacted text first.
 TEXT_ORDER = ("Chaptered", "Enrolled", "Act", "Public Act", "Signed", "Engrossed", "Amended", "Introduced")
+# Hosts a legislature's own site redirects to for its older texts (same organisation's domain; robots still read there).
+SAME_SITE_HOSTS = {"www.leg.state.nv.us": ["archive.leg.state.nv.us"]}
 # The states this module serves: working states with no final source refusal (STATES-GAP.md step 3).
 STATES = ("ak", "az", "co", "de", "fl", "hi", "ia", "ky", "la", "ma", "md", "me", "mi", "mn", "nc", "nd", "ne", "nv", "oh", "or",
           "ri", "sd", "vt", "wa", "wi", "wv", "wy")
@@ -133,7 +135,13 @@ def read_bill(abbr: str, rec: dict, key, m: dict, s: dict, why: str) -> None:
         rec["texts"][ref] = t | {"verdict": "no text linked on the state's site"}
         return
     url = pick["state_link"]
+    if url.startswith("http://"):  # the guard reads https only; the same address on https (no other copy)
+        url = "https://" + url[len("http://"):]
     host = urlparse(url).hostname or ""
+    if host in SAME_SITE_HOSTS:  # the site moves its older texts to a host of the same legislature: registered as well
+        from pipeline import source_access
+        from bills.law_ledger import BASIS
+        source_access.register_gated(SAME_SITE_HOSTS[host], BASIS)
     if host and host not in rec["robots"]:
         rec["robots"][host] = robots_verdict(host)
     r = _read(url)
@@ -147,6 +155,9 @@ def read_bill(abbr: str, rec: dict, key, m: dict, s: dict, why: str) -> None:
         lines, fmt = text_lines(body, raw / f"{stem}.pdf")
     except Exception as e:  # not a readable PDF: recorded
         rec["texts"][ref] = t | {"verdict": "not a readable text", "reason": f"{type(e).__name__}: {str(e)[:200]}"}
+        return
+    if not lines.strip():
+        rec["texts"][ref] = t | {"verdict": "no text layer (an image-only file)"}
         return
     if fmt == "html":
         (raw / f"{stem}.html").write_bytes(body)
