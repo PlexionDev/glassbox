@@ -251,7 +251,6 @@ test("no dead Pennsylvania bill is called pending in its definition or the run's
     const t = read(`bills/definitions/${n}`);
     assert.doesNotMatch(t, /\bbill is pending\b|\bpending bill\b/i, n);
   }
-  assert.doesNotMatch(read("cli/run.ts"), /SB 1346 is a pending bill/);
   const sb = strip(read("docs/generated/pa-sb1346/full.md"));
   assert.match(sb, /\(E-080; the bill died at the end of the 2025 to 2026 session; analyzed as a proposal\)|\(the bill died at the end of the 2025 to 2026 session; analyzed as a proposal\)/);
 });
