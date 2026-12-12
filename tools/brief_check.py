@@ -41,7 +41,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 GENERATED = "docs/generated"
-SOURCE_PREFIXES = ("docs/generated/runs/", "bills/definitions/", "validation/experiments/", "validation/baseline_cycle_bias.json",
+SOURCE_PREFIXES = ("docs/generated/runs/", "validation/effects/",  # D-532: the evidence tables (Overview 7.8)
+                   "bills/definitions/", "validation/experiments/", "validation/baseline_cycle_bias.json",
                    "validation/calibration_card.json",  # D-222: the Portland retrocast in the missing-middle limits
                    "validation/evidence/k01_output_response.json",  # D-224: the long-run literature note beside fee and parking results
                    "validation/humming.json", "validation/sensitivity_sobol.json",  # D-228: generated document blocks
