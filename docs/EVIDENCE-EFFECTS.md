@@ -19,6 +19,13 @@ These are ideas only. None is in the model, none changes a figure, and each woul
 - County responses to a reform that differ for measured reasons, such as land that cannot be built on and how strict local rules are.
 - Land and rent feedback, so that part of a fee or parking saving goes into land prices and combined bills come out smaller than the sum of their parts.
 - Central values for each reform drawn from the measured-effects table below.
+- The centre of the range for how strongly ADU uptake rises with local home values.
+- The stated share of ADUs that replace a home that would have been built anyway, which sits at the edge of its own range.
+- For missing middle: the Portland rate the figure starts from, the share of lots where such a project pays its way, and the years it takes to ramp up.
+- The share of the housing stock near transit over five years.
+- Three inputs whose ranges run only one way by design: local ADU rules already in force that are not known, how the no-reform baseline responds to job growth, and how it responds to tighter lending.
+
+Each of these inputs would be checked against outside evidence before any change.
 
 ## The tables
 

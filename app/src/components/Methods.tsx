@@ -5,7 +5,7 @@
  */
 import { useEffect, useState } from "react";
 import { fetchReader } from "../../lib/loader.ts";
-import { BILLS, METHODS_LEAD, METHODS_TITLE, NEXT_STEPS, NEXT_STEPS_INTRO, NEXT_STEPS_TITLE, REBUILD, parseEvidence, type EvidenceFile } from "../../lib/evidence.ts";
+import { BILLS, METHODS_LEAD, METHODS_TITLE, NEXT_STEPS, NEXT_STEPS_CHECK, NEXT_STEPS_INTRO, NEXT_STEPS_TITLE, REBUILD, parseEvidence, type EvidenceFile } from "../../lib/evidence.ts";
 import { BaselineSection, CalibrationSection, EffectsSection, OutsideSection } from "./EvidenceTables.tsx";
 
 
@@ -51,6 +51,7 @@ export function Methods() {
         <h2 id="ev-next">{NEXT_STEPS_TITLE}</h2>
         <p>{NEXT_STEPS_INTRO}</p>
         <ul>{NEXT_STEPS.map((s) => <li key={s}>{s}</li>)}</ul>
+        <p>{NEXT_STEPS_CHECK}</p>
       </section>
     </div>
   );
