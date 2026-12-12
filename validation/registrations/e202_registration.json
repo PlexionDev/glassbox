@@ -1,5 +1,5 @@
 {
- "status": "DRAFT until the dry run (guard G-F) is committed; then REGISTERED with its commit. Every rule below is fixed before any outcome it scores exists (the first, Census's 2027 annual state file, is not yet posted)",
+ "status": "REGISTERED 2026-12-12 (D-538): every rule fixed before any outcome it scores exists; dry run (G-F) passed on 70fccce862cb (validation/forecast_log/e202_dry_run.json); each scoring round needs the coordinator's review record (G-G) and the scoring unlock; nothing is scored before submission",
  "experiment": "E-202",
  "registered": "2026-12-12",
  "decision": "D-538",
@@ -126,7 +126,7 @@
    ]
   },
   "G-F": {
-   "dry_run_commit": "pending: set to the commit the dry run cloned, then this file is REGISTERED",
+   "dry_run_commit": "70fccce862cbf419f9015b6d6b582abc28a25805",
    "dataset": "synthetic counts for 2023 to 2031 in every state with a scorable forecast (a fifth of its five-year P50 a year, times lognormal noise, seed 202), in a JSON file outside a sparse throwaway clone that never checks out the sealed paths or Montana's run file; no real value",
    "steps": [
     "commit",
@@ -135,7 +135,8 @@
     "branch_tracking",
     "unlock"
    ],
-   "record": "validation/forecast_log/e202_dry_run.json (make forecast-scores-dry-run)"
+   "record": "validation/forecast_log/e202_dry_run.json (make forecast-scores-dry-run)",
+   "result": "pass, 11 steps (validation/forecast_log/e202_dry_run.json): sparse clone with no sealed path or Montana's run file; commits and pushes through the hooks (Rules Gate with gitleaks, R11, R20); scoring refused before the unlock with nothing looked for; the unlock accepted after a dummy review; 360 items scored once from synthetic counts; a second run scored nothing; the reading complete with every census region; an unreviewed code change refused; no unlock in the real repository"
   },
   "G-G": {
    "review_record": "validation/reviews/<commit>.json",
