@@ -1,0 +1,31 @@
+{
+ "schema_version": 1,
+ "state": "PA",
+ "state_name": "Pennsylvania",
+ "checked_utc": "2026-12-12T21:49:03Z",
+ "check_date": "2026-12-12",
+ "verdict": "checked by hand",
+ "reason": "HTTPError: HTTP Error 404: Not Found",
+ "reason_plain": "the record could not be read under the project's access rules",
+ "access": {
+  "robots": {
+   "host": "www.palegis.us",
+   "robots_url": "https://www.palegis.us/robots.txt",
+   "checked_utc": "2026-12-12T21:49:04Z",
+   "verdict": "robots read",
+   "root_allowed": true
+  },
+  "reads": [
+   {
+    "url": "https://www.palegis.us/data/file?documentType=BillHistoryData&session=2027_0",
+    "accessed_utc": "2026-12-12T21:49:04Z",
+    "verdict": "refused or error",
+    "reason": "HTTPError: HTTP Error 404: Not Found"
+   }
+  ]
+ },
+ "bills": [],
+ "encoded_checks": [],
+ "last_read": null,
+ "summary": "Pennsylvania's official legislative record was not read: refused under the project access rules. Its bills are checked by hand; none is listed or guessed."
+}

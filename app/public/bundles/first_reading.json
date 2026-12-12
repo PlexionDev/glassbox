@@ -1,0 +1,68 @@
+{
+ "schema_version": 1,
+ "about": "First reading of newly introduced housing bills in the working states (bills/first_reading.py). Record fields as published, the written rules' mapping of each printed text, and the districts each bill reaches. Figures for Pennsylvania only. Nothing is sent to anyone; the subscription list stays in the reader's browser.",
+ "feed": "feeds/first-reading.xml",
+ "states": {
+  "PA": {
+   "name": "Pennsylvania",
+   "checked": "2026-12-12",
+   "verdict": "checked by hand",
+   "session": "2027-2028 Regular Session",
+   "source": "official",
+   "file": "bills/watch/next/pa.json",
+   "reason": "the official record has no bill file for the 2027-2028 Regular Session yet (the site answered that it was not found)",
+   "figures": true,
+   "house_total": 203,
+   "senate_total": 50
+  },
+  "NH": {
+   "name": "New Hampshire",
+   "checked": "2026-12-12",
+   "verdict": "read",
+   "session": "2027 session (first year of the 2027-2028 General Court)",
+   "source": "official",
+   "file": "bills/watch/next/nh.json",
+   "reason": null,
+   "figures": false,
+   "house_total": 164,
+   "senate_total": 24
+  },
+  "KS": {
+   "name": "Kansas",
+   "checked": "2026-12-01",
+   "verdict": "read",
+   "session": "2025-2026 biennium",
+   "source": "official",
+   "file": "bills/watch/ks.json",
+   "reason": null,
+   "figures": false,
+   "house_total": 125,
+   "senate_total": 40
+  },
+  "IN": {
+   "name": "Indiana",
+   "checked": "2026-12-01",
+   "verdict": "read",
+   "session": "2027 Regular Session",
+   "source": "Open States API v3 (openstates.org, a third party that gathers the records from the state's own site)",
+   "file": "bills/watch/in.json",
+   "reason": null,
+   "figures": false,
+   "house_total": 100,
+   "senate_total": 50
+  },
+  "OK": {
+   "name": "Oklahoma",
+   "checked": "2026-12-01",
+   "verdict": "read",
+   "session": "2027 Regular Session",
+   "source": "Open States API v3 (openstates.org, a third party that gathers the records from the state's own site)",
+   "file": "bills/watch/ok.json",
+   "reason": null,
+   "figures": false,
+   "house_total": 101,
+   "senate_total": 48
+  }
+ },
+ "bills": []
+}

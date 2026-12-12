@@ -1,0 +1,176 @@
+{
+ "schema_version": 1,
+ "about": "Promise and delivery: each enacted housing law the model carries with its own published figure, the figure as published, and actual permits beside it once the forecast log has scored them (validation/forecast_scores.jsonl). Built by app/scripts/build-promise.ts; nothing is scored here.",
+ "scores_file": "validation/forecast_scores.jsonl",
+ "scores_present": false,
+ "laws": [
+  {
+   "id": "KS-SB418-2026",
+   "state": "KS",
+   "state_name": "Kansas",
+   "law": "SB 418 (2026), the by-right housing development act",
+   "citation": "2026 Kan. Sess. Laws, SB 418 (enrolled); amends K.S.A. 12-757 and 12-758",
+   "enacted": "2026-04-07",
+   "effective": "2026",
+   "reach": "every city and county with zoning or subdivision rules in Kansas (statewide)",
+   "reading": "Local rules must allow a 3,000 square foot lot for new homes under 2,500 square feet; complete by-right applications are deemed approved unless denied within 30 days.",
+   "source_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/sb_418/sb418_enrolled.pdf",
+   "lever": "lot_size_cap",
+   "run_id": "9ce21cedf42a",
+   "fixed": "2026-11-14",
+   "years": [
+    2027,
+    2028,
+    2029,
+    2030,
+    2031
+   ],
+   "part": {
+    "q": [
+     138,
+     429,
+     1979
+    ],
+    "src": "app/public/bundles/ks/baseline_laws.json",
+    "ptr": "/laws/0/part/q"
+   },
+   "path": {
+    "q": [
+     45620,
+     56263,
+     75552
+    ],
+    "src": "app/public/bundles/ks/baseline_laws.json",
+    "ptr": "/path/five_year/q"
+   },
+   "not_validated": "The law parts have not been checked against observed permits: no held-out reform episodes are yet available to test them.",
+   "delivery": null
+  },
+  {
+   "id": "KS-HB2088-2025",
+   "state": "KS",
+   "state_name": "Kansas",
+   "law": "HB 2088 (2025), the fast-track permits act, with SB 418's 30-day clock",
+   "citation": "2025 Kan. Sess. Laws, HB 2088 (enrolled), Sec. 3; with SB 418 (2026) New Sec. 1(c)(2)",
+   "enacted": "2025-04-07",
+   "effective": "2025",
+   "reach": "every local government that issues building permits for single-family homes in Kansas (statewide)",
+   "reading": "A complete building permit application for a single-family home is deemed approved unless decided within 60 days; run together with SB 418's 30-day by-right clock, a home both reach credited the larger effect.",
+   "source_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2088/hb2088_enrolled.pdf",
+   "lever": "approval_clock",
+   "run_id": "9ce21cedf42a",
+   "fixed": "2026-11-14",
+   "years": [
+    2027,
+    2028,
+    2029,
+    2030,
+    2031
+   ],
+   "part": {
+    "q": [
+     144,
+     489,
+     1316
+    ],
+    "src": "app/public/bundles/ks/baseline_laws.json",
+    "ptr": "/laws/1/part/q"
+   },
+   "path": {
+    "q": [
+     45620,
+     56263,
+     75552
+    ],
+    "src": "app/public/bundles/ks/baseline_laws.json",
+    "ptr": "/path/five_year/q"
+   },
+   "not_validated": "The law parts have not been checked against observed permits: no held-out reform episodes are yet available to test them.",
+   "delivery": null
+  },
+  {
+   "id": "NH-SB282-2025",
+   "state": "NH",
+   "state_name": "New Hampshire",
+   "law": "Single-stair residential buildings up to 4 floors (2025 N.H. Laws ch. 257; SB 282 in the statute register)",
+   "citation": "RSA 155-A:2, XII",
+   "enacted": "2025",
+   "effective": "2025-07-15",
+   "reach": "every residential building of up to 4 floors in New Hampshire (the state building code, statewide), under conditions the review board sets",
+   "reading": "Residential buildings up to 4 floors above grade may have one stairway, under conditions the building code review board sets.",
+   "source_url": "https://gc.nh.gov/rsa/html/XII/155-A/155-A-2.htm",
+   "lever": "single_stair",
+   "run_id": "5d0a18c3a191",
+   "fixed": "2026-11-14",
+   "years": [
+    2027,
+    2028,
+    2029,
+    2030,
+    2031
+   ],
+   "part": {
+    "q": [
+     8,
+     19,
+     46
+    ],
+    "src": "app/public/bundles/nh/baseline_laws.json",
+    "ptr": "/laws/0/part/q"
+   },
+   "path": {
+    "q": [
+     22543,
+     28052,
+     38574
+    ],
+    "src": "app/public/bundles/nh/baseline_laws.json",
+    "ptr": "/path/five_year/q"
+   },
+   "not_validated": "The law parts have not been checked against observed permits: no held-out reform episodes are yet available to test them.",
+   "delivery": null
+  },
+  {
+   "id": "NH-RSA674-80-2025",
+   "state": "NH",
+   "state_name": "New Hampshire",
+   "law": "Multi-family homes on commercially zoned land (2025 N.H. Laws ch. 201, as amended 2026 chs. 319 and 329)",
+   "citation": "RSA 674:79 to 674:80",
+   "enacted": "2025",
+   "effective": "2026-07-01",
+   "reach": "every municipality with commercially zoned land in New Hampshire (statewide)",
+   "reading": "Municipalities must allow multi-family homes on commercially zoned land where infrastructure is adequate; from September 13, 2026 as a matter of right, with no affordability set-aside.",
+   "source_url": "https://gc.nh.gov/rsa/html/LXIV/674/674-mrg.htm",
+   "lever": "commercial_by_right",
+   "run_id": "5d0a18c3a191",
+   "fixed": "2026-11-14",
+   "years": [
+    2027,
+    2028,
+    2029,
+    2030,
+    2031
+   ],
+   "part": {
+    "q": [
+     655,
+     1214,
+     2139
+    ],
+    "src": "app/public/bundles/nh/baseline_laws.json",
+    "ptr": "/laws/1/part/q"
+   },
+   "path": {
+    "q": [
+     22543,
+     28052,
+     38574
+    ],
+    "src": "app/public/bundles/nh/baseline_laws.json",
+    "ptr": "/path/five_year/q"
+   },
+   "not_validated": "The law parts have not been checked against observed permits: no held-out reform episodes are yet available to test them.",
+   "delivery": null
+  }
+ ]
+}
