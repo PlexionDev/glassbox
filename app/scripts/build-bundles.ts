@@ -131,6 +131,13 @@ const q3 = (x: AnyRec | undefined | null): Quant | null => {
   return out;
 };
 const fmt = (n: number, d = 0): string => n.toLocaleString("en-US", { maximumFractionDigits: d, minimumFractionDigits: 0 });
+/** A per-home count in plain words: a run writes it as a number or as a range ({p10, p50, p90}); never "[object Object]". */
+export const perHome = (x: unknown): string => {
+  if (typeof x === "number") return fmt(x, 2);
+  const r = x as { p10?: unknown; p50?: unknown; p90?: unknown } | null | undefined;
+  if (r && typeof r.p50 === "number") return typeof r.p10 === "number" && typeof r.p90 === "number" ? `${fmt(r.p50, 2)} (range ${fmt(r.p10, 2)} to ${fmt(r.p90, 2)})` : fmt(r.p50, 2);
+  return "not recorded";
+};
 const rangeText = (x: Quant): string => `range ${fmt(x.p10)} to ${fmt(x.p90)}, median ${fmt(x.p50)}`;
 
 // The parts of an all-types ADU headline (D-175; Paul, 2026-10-18): detached ADUs (the benchmark) and the ADU-types
@@ -359,7 +366,7 @@ function mathFor(run: AnyRec, sc: AnyRec, c: ChoiceConfig): Choice["math"] {
   const da2 = sc.decisive_assumption as AnyRec | undefined;
   if (da2?.five_year_total_p50_at) steps.push({ label: "Decisive assumption, median with it pinned", value: Object.entries(da2.five_year_total_p50_at).map(([k, v]) => `${k.replace(/_/g, " ")}: ${fmt(v as number)}`).join(" · "), source: String(da2.assumption).split(":")[0] });
   if (sc.saving_per_home) steps.push({ label: "Saving per home", value: JSON.stringify(sc.saving_per_home).replace(/[{}"]/g, "").replace(/,/g, ", ").replace(/:/g, ": "), source: `${path}.saving_per_home` });
-  if (sc.spaces_required_per_home !== undefined) steps.push({ label: "Parking spaces required vs built anyway, per home", value: `${sc.spaces_required_per_home} required, ${sc.spaces_built_anyway_per_home} built anyway`, source: `${path}` });
+  if (sc.spaces_required_per_home !== undefined) steps.push({ label: "Parking spaces required vs built anyway, per home", value: `${perHome(sc.spaces_required_per_home)} required; ${perHome(sc.spaces_built_anyway_per_home)} built anyway`, source: `${path}` });
   if (sc.effect?.cost_cut_share_of_total_cost) steps.push({ label: "Cost cut as a share of total cost", value: `${fmt(100 * sc.effect.cost_cut_share_of_total_cost.p50, 1)}% (range ${fmt(100 * sc.effect.cost_cut_share_of_total_cost.p10, 1)}–${fmt(100 * sc.effect.cost_cut_share_of_total_cost.p90, 1)}%)`, source: `${path}.effect` });
   const notes = [...((sc.notes as string[] | undefined) ?? [])];
   if (typeof sc.method === "string") notes.push(`Method: ${sc.method}`);
