@@ -1,11 +1,13 @@
 /**
- * The site's main pages, in menu order: the light header's plain links on every page (Shell.tsx) and the plain links
- * above the workspace (Workspace.tsx), so the two never drift. Paths are relative to the app's base; "" is the home page,
- * the guided answer (D-453; also at guided/ for links from D-437). The order before D-436 is kept; the workspace (D-436)
- * and the 3D map on its own page (D-453) follow it.
+ * The site's main pages, in menu order: the light header's plain links on every page (Shell.tsx), the plain links
+ * above the workspace (Workspace.tsx) and the More menu in the home map's control card (hero/FrontDoor.tsx), so they
+ * never drift. Paths are relative to the app's base; "" is the home page. Front lane (D-4xx, Paul 2026-12-10): the
+ * home page is the 3D map again and comes first; the guided answer is at guided/ (its page since D-437); the order of
+ * the rest is kept.
  */
 export const SITE_LINKS: [string, string][] = [
-  ["", "Guided answer"],
+  ["", "3D map"],
+  ["guided/", "Guided answer"],
   ["compare/", "Compare reforms"],
   ["chamber/", "Chamber view"],
   ["map/", "District map"],
@@ -13,5 +15,4 @@ export const SITE_LINKS: [string, string][] = [
   ["states/", "State data"],
   ["scorecard/", "Test record"],
   ["workspace/", "Workspace"],
-  ["3d-map/", "3D map"],
 ];

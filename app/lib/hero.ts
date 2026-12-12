@@ -24,7 +24,6 @@ export const LEVELS: { id: Level; label: string; one: string }[] = [
   { id: "senate", label: "Senate districts", one: "Senate district" },
 ];
 /** The Pennsylvania bills whose county figures app/public/bundles/hero.json carries (app/scripts/build-hero-bundles.ts). */
-export const HERO_BILLS = ["hb2186", "sb1346", "hb2185"] as const;
 
 /** The area levels the map can draw for a state: Pennsylvania's counties come from hero/geo.json; districts wherever
  *  the state's district bundle has shapes (D-437). */
@@ -98,7 +97,7 @@ export interface HeroBundle {
 /** Area figures exist for the typical economy only; expansion reuses them where the run says the increment does not move. */
 function economyGap(c: Choice, e: Economy): string | null {
   if (e === "typical" || c.conditions[e]?.same_as_typical) return null;
-  return `Area figures under a ${e} economy are not in the committed outputs, so no columns are drawn; the statewide answer is shown.`;
+  return `Area figures under a ${e} economy are not in the committed outputs, so the map stays flat; the statewide answer is shown.`;
 }
 
 export function areaSet(a: AnswersFile, c: Choice, e: Economy, level: Level, b: Bundle | null, hero: HeroBundle | null, countyNames: Map<string, string>): AreaSet {
@@ -129,7 +128,7 @@ export function areaSet(a: AnswersFile, c: Choice, e: Economy, level: Level, b: 
   if (!b || !scen || !per) {
     const split = b?.manifest.scenarios.map((x) => x.label.replace(/\s*\(.*\)\s*$/, "")) ?? [];
     const why = split.length ? ` (the district split was run for ${split.join(" and ")} only)` : "";
-    return { level, figures, source: "", gap: `${label[0]!.toUpperCase()}${label.slice(1)} figures for ${choiceName(c)} are not in the committed outputs${why}, so no columns are drawn; the statewide answer is shown${a.state_abbr === "PA" ? " and Counties shows its county figures" : ""}.` };
+    return { level, figures, source: "", gap: `${label[0]!.toUpperCase()}${label.slice(1)} figures for ${choiceName(c)} are not in the committed outputs${why}, so the map stays flat; the statewide answer is shown${a.state_abbr === "PA" ? " and Counties shows its county figures" : ""}.` };
   }
   for (const [id, row] of Object.entries(per)) {
     const s = row[c.id];

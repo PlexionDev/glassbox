@@ -18,6 +18,8 @@ import { FigureSources } from "./Provenance.tsx";
 import { formatCount } from "../../lib/stats.ts";
 import { NATIONAL_CLASSES, SMALL_AREA, nationalRows, statePaths, yearsWords, type NationalRow, type StateShape } from "../../lib/national.ts";
 import { readParam, writeParams } from "./url.ts";
+import { useStateIndex } from "./useAnswers.ts";
+import { coverageText } from "../../lib/coverage.ts";
 
 const BASE = import.meta.env.BASE_URL;
 const W = 960, H = 600;
@@ -34,9 +36,10 @@ function Reading({ row, years }: { row: NationalRow; years: string }) {
       <h2 id="nat-reading-title">{row.name}</h2>
       <p>Homes likely to be permitted over five years under current law ({years}): 80% range <Num v={row.p10} row={row} q="p10" /> to <Num v={row.p90} row={row} q="p90" /> (median <Num v={row.p50} row={row} q="p50" />) homes.</p>
       <p className="text-small">Map shade: <span className={`nat-swatch nat-c${row.cls}`} aria-hidden="true" /> {cls.label} homes (median).</p>
+      {row.coverage && <p className="text-small" data-coverage={row.coverage.level}>Coverage on this site: {coverageText(row.coverage)}</p>}
       {row.hasPages
-        ? <p><a href={`${BASE}?state=${row.abbr}`}>Bills and reforms for {row.name}</a>{" | "}<a href={`${BASE}states/?state=${row.abbr}`}>State data for {row.name}</a></p>
-        : <p className="text-small">Bill and reform results are on this site for Pennsylvania, New Hampshire, Indiana, Kansas and Oklahoma; for {row.abbr === "DC" ? "the District of Columbia" : row.name} this map shows its current-law baseline.</p>}
+        ? <p><a href={`${BASE}?state=${row.abbr}`}>Bills and reforms for {row.name}</a>{row.abbr !== "PA" && <>{" | "}<a href={`${BASE}states/?state=${row.abbr}`}>State data for {row.name}</a></>}</p>
+        : <p className="text-small" data-coverage="not yet">{row.notCovered ?? `Bill and reform results are not on this site for ${row.abbr === "DC" ? "the District of Columbia" : row.name}; this map shows its current-law baseline.`}</p>}
       <p className="text-small nat-src" data-path={`${row.path}#${row.pointer}`}>Source: {recordName(row.path)}, run {row.runId}.</p>
       <FigureSources key={row.abbr} label="Show sources" meta={{
         id: `state-${row.abbr.toLowerCase()}`, topic: "national",
@@ -67,7 +70,8 @@ export function NationalMap() {
     return () => { live = false; };
   }, []);
 
-  const rows = useMemo(() => (hero ? nationalRows(hero) : []), [hero]);
+  const { index } = useStateIndex();
+  const rows = useMemo(() => (hero ? nationalRows(hero, index) : []), [hero, index]);
   const byAbbr = useMemo(() => new Map(rows.map((r) => [r.abbr, r])), [rows]);
   const row = byAbbr.get(sel) ?? byAbbr.get("PA") ?? rows[0] ?? null;
   const years = hero ? yearsWords(hero.forecast_years) : "";
@@ -107,7 +111,7 @@ export function NationalMap() {
       <div className="controls">
         <label>State{" "}
           <select value={row.abbr} onChange={(e) => choose(e.target.value)}>
-            {rows.map((r) => <option key={r.abbr} value={r.abbr}>{r.name}</option>)}
+            {rows.map((r) => <option key={r.abbr} value={r.abbr}>{r.name}{r.coverage ? ` (${r.coverage.label.toLowerCase()})` : index ? " (not yet)" : ""}</option>)}
           </select>
         </label>
         <a href="#nat-table">Skip to the table of every state</a>

@@ -66,6 +66,7 @@ import { mappedLabel } from "../../../lib/billMapper.ts";
 import { useCombos } from "../CombinedPanel.tsx";
 import { ownQuery, parseOwn, type OwnState } from "../../../lib/ownScenario.ts";
 import { SITE_LINKS } from "../siteLinks.ts";
+import { NotCovered, askedState } from "../NotCovered.tsx";
 
 const BASE = import.meta.env.BASE_URL;
 const ECONOMIES: Economy[] = ["typical", "expansion", "downturn"];
@@ -92,7 +93,42 @@ function download(name: string, text: string) {
 }
 const qText = (q: Q | null) => q ? <><strong>{formatCount(q[1])}</strong> homes (80% range {formatCount(q[0])} to {formatCount(q[2])})</> : <span className="ws-na">{NOT_AVAILABLE}</span>;
 
+/**
+ * Front lane (Paul, 2026-12-10): an address naming a state the workspace does not have (/workspace/?state=NJ) used to
+ * open Pennsylvania without a word. It now shows the question bar's State menu and the availability panel; choosing a
+ * state opens its workspace.
+ */
 export function Workspace() {
+  const [away, setAway] = useState<string | null>(() => {
+    const a = askedState(new URLSearchParams(window.location.search).get("state"));
+    return a && !WORKSPACE_STATES.some((s) => s.abbr === a) ? a : null;
+  });
+  if (!away) return <WorkspaceView />;
+  const open = (abbr: string) => { window.history.replaceState(null, "", `${window.location.pathname}?state=${abbr}`); setAway(null); };
+  return (
+    <div className="ws">
+      <nav className="ws-site-links" aria-label="Main">
+        {SITE_LINKS.map(([path, label]) => (
+          <a key={path} href={`${BASE}${path}?state=${away}`} aria-current={path === "workspace/" ? "page" : undefined}>{label}</a>
+        ))}
+      </nav>
+      <header className="ws-bar" aria-label="Question">
+        <a className="ws-logo" href={`${BASE}?state=${away}`} aria-label="Glassbox Housing home" />
+        <label className="ws-field"><span>State</span>
+          <select value={away} onChange={(e) => open(e.target.value)}>
+            <option value={away} disabled>Choose a state</option>
+            {WORKSPACE_STATES.map((s) => <option key={s.abbr} value={s.abbr}>{s.name}</option>)}
+          </select>
+        </label>
+      </header>
+      <main id="ws-answer">
+        <NotCovered abbr={away} page="The workspace" covered={WORKSPACE_STATES} hrefFor={(a) => `${BASE}workspace/?state=${a}`} h1 />
+      </main>
+    </div>
+  );
+}
+
+function WorkspaceView() {
   const pa = useAnswers("pa");
   const nhA = useAnswers("nh");
   const [hist, setHist] = useState<HistoryFile | null>(null);
@@ -137,6 +173,10 @@ export function Workspace() {
   }, []);
   const lastYear = ws ? ws.forecast_years[ws.forecast_years.length - 1]! : 2031;
   const [rawView, setView] = useState<View>(() => parseView(window.location.search, 2031));
+  // front lane (judging panel): "Test your bill text" on the map opens /workspace/?state=PA&upload=1 (paUploadHref, the
+  // upload lane's address; #test-bill from earlier links does the same); the section is opened, scrolled to and its
+  // text box focused once the workspace has loaded
+  const [testBill] = useState(() => window.location.hash === "#test-bill");
   const [user, setUser] = useState<Settings>(() => parseLevers(window.location.search));
   const [cmp, setCmp] = useState<string>(() => new URLSearchParams(window.location.search).get("cmp") ?? "");
   // D-442: your own scenario (kept in the address) and your mapped bill (kept in this browser only)
@@ -146,7 +186,7 @@ export function Workspace() {
   const [uploadOpen] = useState(() => new URLSearchParams(window.location.search).get("upload") === "1");
   const [uploadScrolled, setUploadScrolled] = useState(false);
   // the section stays open once opened: clearing the text does not collapse it (only the user's own toggle does)
-  const [uploadShown, setUploadShown] = useState(uploadOpen);
+  const [uploadShown, setUploadShown] = useState(uploadOpen || testBill);
   useEffect(() => {
     if (!uploadOpen || uploadScrolled) return;
     const el = document.getElementById("ws-upload");
@@ -187,6 +227,16 @@ export function Workspace() {
   // D-392: the freeze-5 funnel, Pencils and lens bundles for the area in scope (the legacy funnel shows while they are absent)
   const f5 = useF5(rawView.state === "PA" ? rawView.geo : null);
 
+  const ready = !!(pa.answers && nhA.answers && answers && hist && ws && geo && hero && nhB && lv && acc);
+  useEffect(() => {
+    if (!(testBill || uploadOpen) || !ready) return;
+    const t = window.setTimeout(() => {
+      const d = document.getElementById("ws-upload");
+      d?.scrollIntoView({ block: "start" });
+      d?.querySelector<HTMLTextAreaElement>("textarea")?.focus({ preventScroll: true });
+    }, 50);
+    return () => window.clearTimeout(t);
+  }, [testBill, uploadOpen, ready]);
   if (err) return <main className="ws"><p role="alert" className="ws-note">The workspace could not load its files: {err}</p></main>;
   if (!pa.answers || !nhA.answers || !answers || !hist || !ws || !geo || !hero || !nhB || !lv || !acc) return <main className="ws"><p aria-live="polite" className="ws-note">Loading the workspace.</p></main>;
 

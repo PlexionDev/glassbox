@@ -1,6 +1,7 @@
-// Static multi-page build: / (the guided answer, D-453), /guided/ (the same page), /3d-map/ (the 3D map intro, D-437 and D-453), /compare/, /chamber/, /map/, /national/, /workspace/, /outputs/, /states/ and /scorecard/ (the test record, D-427). No server, no database.
+// Static multi-page build: / (the 3D map, home again by the front lane's D-4xx), /guided/ (the guided answer), /3d-map/ (sends its address to /), /compare/, /chamber/, /map/, /national/, /workspace/, /outputs/, /states/ and /scorecard/ (the test record, D-427). No server, no database.
 // D-433: /national/ is the national map rebuilt as a finished page (plain SVG, no WebGL; a table of every figure with its source).
-// D-437: the 3D map study (docs/HERO-PROTOTYPE.md) finished as the front door at /; D-453 moved it to /3d-map/ and put the guided answer back at /.
+// D-437: the 3D map study (docs/HERO-PROTOTYPE.md) finished as the front door at /; D-453 moved it to /3d-map/ and put the guided answer back at /;
+// the front lane's D-4xx (Paul, 2026-12-10) made the map the home page again and /3d-map/ a redirect to it.
 import { copyFileSync, createReadStream, existsSync, mkdirSync, readFileSync, realpathSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";

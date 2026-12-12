@@ -14,7 +14,7 @@ import { caseName } from "../../app/lib/accuracy.ts";
 import { areaPath, funnelView, type AreaKind, type FunnelArea, type FunnelIndex, type PencilsArea, type PencilsIndex } from "../../app/lib/funnel.ts";
 import { LEVER_GROUPS, OPT_DISTRICT_NOTE, OPT_SHARE_DEFINITION } from "../../app/lib/levers.ts";
 import { SAME_AS_TYPICAL_NOTE } from "../../app/lib/market.ts";
-import { MECHANISMS, PLANNING, RECORD_NAMES, codesIn, namedCodes, plainCodes, recordLabel } from "../../app/lib/plain.ts";
+import { MECHANISMS, PLANNING, RECORD_NAMES, codesIn, namedCodes, plainCodes, recordLabel, withoutDistrictIds } from "../../app/lib/plain.ts";
 import { derivedSteps, type AnswersFile, type MathStep } from "../../app/lib/answers.ts";
 import { BANNED_SOURCES } from "../../app/lib/outputs/banned.ts";
 import { E191_NOTE } from "../../app/lib/scope.ts";
@@ -124,7 +124,8 @@ const BANNED = new RegExp(BANNED_SOURCES.map((p) => `(?:${p})`).join("|"), "i");
 function shippedCodes(): Map<string, string> {
   const where = new Map<string, string>();
   const files = [...walkFiles(PUB, /\.json$/), ...walkFiles(join(ROOT, "app", "src"), /\.tsx?$/), ...walkFiles(join(ROOT, "app", "lib"), /\.ts$/)];
-  for (const f of files) for (const m of readFileSync(f, "utf8").matchAll(CODE_G)) if (!where.has(m[0])) where.set(m[0], f.slice(ROOT.length + 1));
+  // D-460: district ids such as Vermont's "R10" are ids, not codes (only in id fields and object keys of bundle JSON)
+  for (const f of files) for (const m of (f.endsWith(".json") ? withoutDistrictIds(readFileSync(f, "utf8")) : readFileSync(f, "utf8")).matchAll(CODE_G)) if (!where.has(m[0])) where.set(m[0], f.slice(ROOT.length + 1));
   return where;
 }
 
@@ -184,4 +185,11 @@ test("sources views: the panel shows named records, never the bare code list", (
   const lib = readFileSync(join(ROOT, "app", "lib", "provenance.ts"), "utf8");
   assert.match(lib, /plainRecord\(recordLabel\(c\)\)/);
   assert.doesNotMatch(src + lib, /Codes used/);
+});
+
+test("D-460: a district id that looks like a code is exempt only in id fields and object keys, never in free text", () => {
+  assert.equal(codesIn(withoutDistrictIds('{"district":"R10","name":"Rutland-10"}')).length, 0);
+  assert.equal(codesIn(withoutDistrictIds('{"R11":{"adu":1},"id":"R12"}')).length, 0);
+  assert.deepEqual(codesIn(withoutDistrictIds('{"note":"checked by R10"}')), ["R10"]);
+  assert.deepEqual(codesIn(withoutDistrictIds('{"district":"R10 and more"}')), ["R10"]);
 });

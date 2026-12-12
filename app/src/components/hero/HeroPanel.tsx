@@ -1,13 +1,18 @@
-/** The front door's answer card (D-437; docs/HERO-PROTOTYPE.md "The answer panel"): the sentence, the 80% range drawn
- *  as the card's main visual, the comparison and years, the economy, caveats, the biggest driver and the two buttons
- *  (Find a district only where the map draws areas). Text from lib/hero.ts. */
+/** The front door's answer card (D-437; docs/HERO-PROTOTYPE.md "The answer panel"). Front lane (Paul, 2026-12-10: thinner
+ *  and cleaner): the headline sentence, the 80% range drawn under it, one line on what the figure is, the two buttons
+ *  (How was this made? and Find a district, only where the map draws areas), then the simulated futures, the comparison
+ *  and years, the economy, caveats, the biggest driver and More. Every figure as before; text from lib/hero.ts. */
+import type { ReactNode } from "react";
 import { formatCount } from "../../../lib/stats.ts";
 import { ONE_SIGNED, type HeroAnswer } from "../../../lib/hero.ts";
 import type { Choice, Economy } from "../../../lib/answers.ts";
 import { Budgets, Lenses } from "./HeroMore.tsx";
 import { HeroCombine } from "./HeroCombine.tsx";
+import { ResultLabel } from "../ResultLabel.tsx";
+import { KnownFacts } from "../KnownFacts.tsx";
 
-export type PanelContext = { state: string; stateName: string; choice: Choice; economy: Economy };
+/** fiscalFolder: the bundle folder of the state's public budgets, from the site index (null: none). */
+export type PanelContext = { state: string; stateName: string; choice: Choice; economy: Economy; fiscalFolder?: string | null };
 
 /** Lenses, separate lines and the rents and values benchmark, folded under the answer so the card stays short. */
 function More({ m, ctx }: { m: HeroAnswer["more"]; ctx: PanelContext | null }) {
@@ -80,7 +85,13 @@ function FutureDots({ q }: { q: HeroAnswer["q"] }) {
   );
 }
 
-export function HeroPanel({ answer, shown, onHow, onFind, findLabel, ctx, coverage }: { answer: HeroAnswer | null; shown: boolean; onHow: () => void; onFind: (() => void) | null; findLabel: string; ctx: PanelContext | null; coverage?: string | null }) {
+/**
+ * The labels lane's result label (a.label, components/ResultLabel.tsx) sits before the sentence; a result whose
+ * a.headline is false is a scenario, its sentence set small. Its KnownFacts lines follow the range. `billStatus`: the died line, from the data.
+ * `knownFacts`: the mount point for the labels lane's KnownFacts component, which replaces the confidence pill. When
+ * it is given, it is drawn where the pill was (data-slot="known-facts"); until then the pill stays.
+ */
+export function HeroPanel({ answer, shown, onHow, onFind, findLabel, ctx, coverage, knownFacts, billStatus }: { answer: HeroAnswer | null; shown: boolean; onHow: () => void; onFind: (() => void) | null; findLabel: string; ctx: PanelContext | null; coverage?: string | null; knownFacts?: ReactNode; billStatus?: string | null }) {
   const a = answer;
   return (
     <section className="hero-panel hero-card" data-shown={shown && !!a} aria-live="polite" aria-labelledby="hero-answer">
@@ -88,35 +99,44 @@ export function HeroPanel({ answer, shown, onHow, onFind, findLabel, ctx, covera
         <>
           <div className="hero-panel-head">
             <p className="hero-context">{a.context}</p>
-            {a.confidence && <span className={`hero-badge hero-badge-${a.confidence.split(" ")[0]!.toLowerCase()}`}>{a.confidence}</span>}
+            {knownFacts
+              ? <div className="hero-known-facts" data-slot="known-facts">{knownFacts}</div>
+              : a.confidence && <span className={`hero-badge hero-badge-${a.confidence.split(" ")[0]!.toLowerCase()}`}>{a.confidence}</span>}
           </div>
-          <h2 id="hero-answer" className="hero-sentence">
+          {billStatus && <p className="hero-bill-status" data-bill-status="died">{billStatus}</p>}
+          {/* Paul's rulings of 2026-12-10: the plain label comes before the number; a result with headline false (missing
+              middle, fees, parking, transit) is a scenario, so its sentence is never set as the big number */}
+          {a.label && <ResultLabel label={a.label} className="hero-ruling-label" />}
+          <h2 id="hero-answer" className={`hero-sentence${!a.headline ? " hero-sentence-scenario" : ""}`}>
             {a.lead}<span className="hero-median">{a.median}</span>{a.tail}{a.low} and {a.high}.
           </h2>
-          <p className="hero-sub">Added homes likely to be permitted, relative to current law</p>
           <div className="hero-range">
             <div className="hero-range-head">
               <span><small>80% likely range</small>{a.low}</span>
               <span>{a.high}</span>
             </div>
             <RangeGraphic a={a} />
+          </div>
+          <p className="hero-sub">Added homes likely to be permitted, relative to current law</p>
+          <div className="hero-panel-foot">
+            <div className="hero-actions">
+              <button type="button" className="hero-btn hero-btn-cobalt" onClick={onHow}>How was this made?</button>
+              {onFind && <button type="button" className="hero-btn hero-btn-ghost" onClick={onFind}>{findLabel}</button>}
+            </div>
+            <p className="hero-every">Every number opens to its calculation, assumptions and sources.</p>
+          </div>
+          <div className="hero-details">
             <FutureDots q={a.q} />
             <p className="hero-meta">{a.compared}{a.mid ? " · darker band: middle half of the range" : ""}</p>
             <p className="hero-meta">{a.economy}</p>
             {coverage && <p className="hero-meta hero-coverage">{coverage} <a href={`${import.meta.env.BASE_URL}scorecard/`}>Test record</a></p>}
           </div>
+          {a.known && <KnownFacts facts={a.known} className="hero-known" />}
           {a.caveats.map((c) => <p key={c} className="hero-caveat">{c}</p>)}
           {a.driver && <p className="hero-driver">{a.driver}</p>}
           <More m={a.more} ctx={ctx} />
           {ctx && <HeroCombine state={ctx.state} billId={ctx.choice.id} economy={ctx.economy} />}
-          {ctx && <Budgets state={ctx.state} stateName={ctx.stateName} scope={{ kind: "state", id: ctx.state, name: ctx.stateName }} choice={ctx.choice} economy={ctx.economy} />}
-          <div className="hero-panel-foot">
-            <p className="hero-every">Every number opens to its calculation, assumptions and sources.</p>
-            <div className="hero-actions">
-              <button type="button" className="hero-btn hero-btn-cobalt" onClick={onHow}>How was this made?</button>
-              {onFind && <button type="button" className="hero-btn hero-btn-ghost" onClick={onFind}>{findLabel}</button>}
-            </div>
-          </div>
+          {ctx && <Budgets state={ctx.state} fiscalFolder={ctx.fiscalFolder} stateName={ctx.stateName} scope={{ kind: "state", id: ctx.state, name: ctx.stateName }} choice={ctx.choice} economy={ctx.economy} />}
         </>
       )}
     </section>

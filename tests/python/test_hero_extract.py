@@ -33,7 +33,7 @@ def _edit(root: Path, fn) -> None:
 def test_committed_extract_passes(monkeypatch):
     monkeypatch.delenv("GLASSBOX_FREEZE3_OUTPUTS", raising=False)
     probs, n = bc.hero_problems(ROOT)
-    assert probs == [] and n >= 51 * 3 + 3 * 67 * 3
+    assert probs == [] and n >= 50 * 3 + 3 * 67 * 3   # 50 state baselines: Montana removed (sealed), lead 2026-12-11
 
 
 def test_a_changed_county_figure_fails(tmp_path, monkeypatch):

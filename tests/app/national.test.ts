@@ -19,8 +19,10 @@ const ptr = (doc: unknown, p: string) => p.split("/").slice(1).reduce<unknown>((
 
 test("every state's figure equals its committed run file at the recorded pointer, and the file's SHA-256 matches", () => {
   const rows = nationalRows(hero);
-  assert.equal(rows.length, 51);
-  assert.equal(new Set(rows.map((r) => r.abbr)).size, 51);
+  // every state and DC except Montana, which is sealed and carries no figure (front lane)
+  assert.equal(rows.length, 50);
+  assert.equal(new Set(rows.map((r) => r.abbr)).size, 50);
+  assert.ok(!rows.some((r) => r.abbr === "MT"));
   for (const r of rows) {
     const buf = readFileSync(join(ROOT, r.path));
     assert.equal(createHash("sha256").update(buf).digest("hex"), r.sha256, `${r.abbr}: ${r.path} SHA-256`);

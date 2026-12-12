@@ -72,6 +72,13 @@
 #                     app/public/bundles/<pa|nh|in|ks|ok>/fiscal.json (D-354 to D-358)
 #   make state-bundles  Indiana, Kansas and Oklahoma: their app runs (about 1 minute each), the Kansas law run (SB 418 and HB 2088, D-375), their
 #                     answer and district bundles and their baseline and data panels (D-353)
+#   make states-runs  D-460 (states lane): the current run of every rollout state (all but PA, NH, IN, KS, OK; Montana held
+#                     back), missing ones only, STATES_JOBS at a time (default 6; about 1 minute each alone)
+#   make states-rollout  states-runs, then each rollout state's answer and district bundle, its state data panel, and the
+#                     map file (bundles/<st>/map.json) and the index with every state's coverage label (bundles/index.json).
+#                     STATES= limits it (e.g. STATES=NJ,GA,WA)
+#   make states-fiscal  public budgets for the rollout states (fiscal inputs, fiscal, bundles), after hero-baselines
+#   make state-maps   the per-state map files (counties, House, Senate; docs/MAP-FILE.md) for every state with a bundle
 #   make accuracy-bundle  app/public/bundles/accuracy.json from the calibration card (D-350, D-362)
 #   make bill-combos  combined pending bills (D-367): the four PA bill runs on the lever grid's path, with and without the
 #                     ledger dump (about 6 min; needs make data-live) -> outputs/combos/, then app/public/bundles/pa/combos.json
@@ -80,7 +87,7 @@
 #                     (D-362); make test checks it
 # No API keys are needed for any target.
 
-.PHONY: repro-check repro-quantiles offline-record bill-watch members state-channels bills-bundle lenses-runs lenses-f5 lenses-release-check dashboard-data lever-grid bill-combos hero-baselines fiscal-bundles state-bundles accuracy-bundle outputs-samples regeneration-record outputs asof-fresh prereg-fresh prereg-fresh-stage prereg-fresh-publish prereg-fresh-status prereg-fresh-dry-run bandwidth bulk-archives setup data data-live test test-law test-lenses lenses citation-check trap-citations law-data law-starter law-starter-nh law-loopholes law-preflight law-loopholes-nh law-reach law-health law-replicate law-repull law-diff app all rules-check validate final-accuracy freeze-regenerate freeze-regenerate-dry-run clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming eval-breakdowns noworse-proposal briefs briefs-runs briefs-pdf deliverable-pages deliverable-record turbo-t1 turbo-t2 turbo-t3 turbo-t3b turbo-t4 lenses-publish lenses-validate lenses-all-states eval-recompute eval-forecasts parta scoring-v4 e188-score e188-development e189-score e189-dry-run sbom sbom-lock fiscal-data fiscal
+.PHONY: repro-check repro-quantiles offline-record states-runs states-rollout state-maps states-fiscal bill-watch members state-channels bills-bundle lenses-runs lenses-f5 lenses-release-check dashboard-data lever-grid bill-combos hero-baselines fiscal-bundles state-bundles accuracy-bundle outputs-samples regeneration-record outputs asof-fresh prereg-fresh prereg-fresh-stage prereg-fresh-publish prereg-fresh-status prereg-fresh-dry-run bandwidth bulk-archives setup data data-live test test-law test-lenses lenses citation-check trap-citations law-data law-starter law-starter-nh law-loopholes law-preflight law-loopholes-nh law-reach law-health law-replicate law-repull law-diff app all rules-check validate final-accuracy freeze-regenerate freeze-regenerate-dry-run clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming eval-breakdowns noworse-proposal briefs briefs-runs briefs-pdf deliverable-pages deliverable-record turbo-t1 turbo-t2 turbo-t3 turbo-t3b turbo-t4 lenses-publish lenses-validate lenses-all-states eval-recompute eval-forecasts parta scoring-v4 e188-score e188-development e189-score e189-dry-run sbom sbom-lock fiscal-data fiscal
 
 # Optional local settings (never committed); nothing in them is required.
 -include .env
@@ -557,6 +564,31 @@ state-bundles:
 	node app/scripts/build-bundles.ts --run --only IN,KS,OK
 	test -f outputs/app-runs/ks-law/run_20.json || node cli/run.ts --state 20 --economy typical --lot-size-cap ks_sb418 --approval-clock ks_sb418_hb2088 --out-dir outputs/app-runs/ks-law
 	node app/scripts/build-state-panels.ts --only IN,KS,OK
+
+# D-460 (states lane): every other state and DC (app/bundles.config.json). Montana is held back (held_back in the config).
+STATES_JOBS ?= 6
+ROLLOUT_STATES = $(or $(STATES),$(shell node -e 'const c=require("./app/bundles.config.json");console.log(c.states.map(s=>s.abbr).filter(a=>!["PA","NH","IN","KS","OK"].includes(a)).join(","))'))
+states-runs:
+	node -e 'const c=require("./app/bundles.config.json");const w="$(ROLLOUT_STATES)".split(",");for(const s of c.states)if(w.includes(s.abbr))console.log(s.abbr.toLowerCase()+" "+s.fips)' \
+	  | while read a f; do test -f outputs/app-runs/$$a-current/run_$$f.json || echo "$$a $$f"; done \
+	  | xargs -P $(STATES_JOBS) -n 2 sh -c 'node cli/run.ts --state $$1 --economy typical --out-dir outputs/app-runs/$$0-current > /dev/null || exit 255'
+
+states-rollout: states-runs
+	node app/scripts/build-bundles.ts --only $(ROLLOUT_STATES) --drop-mismatched-shapes
+	node app/scripts/build-state-panels.ts --only $(ROLLOUT_STATES)
+	node app/scripts/build-maps.ts --only $(ROLLOUT_STATES)
+	node app/scripts/build-index.ts
+
+# D-460 (states lane): public budgets for the rollout states, after hero-baselines and the published runs are current
+# (fiscal lane f6/states-fiscal: pipeline.fiscal_inputs then pipeline.fiscal per state, then the bundles)
+states-fiscal:
+	for f in $$(node -e 'const c=require("./app/bundles.config.json");const w="$(ROLLOUT_STATES)".split(",");console.log(c.states.filter(s=>w.includes(s.abbr)).map(s=>s.fips).join(" "))'); do \
+	  uv run --frozen python -m pipeline.fiscal_inputs --state $$f || exit 1; uv run --frozen python -m pipeline.fiscal --state $$f || exit 1; done
+	node app/scripts/build-fiscal.ts
+
+# D-460 (states lane): the per-state map files (docs/MAP-FILE.md) for every state with an answer bundle, PA included
+state-maps:
+	node app/scripts/build-maps.ts
 
 accuracy-bundle:
 	node app/scripts/build-accuracy.ts

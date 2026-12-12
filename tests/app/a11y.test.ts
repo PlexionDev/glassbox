@@ -2,7 +2,7 @@
 // The full check ran in a browser on the built app; these tests hold the parts that can regress without anyone
 // noticing: colour contrast of the light tokens (WCAG AA), the map containers' roles and their text equivalents,
 // pressed-button toggles, the Find dialog's focus, announced status changes, the district members panel (never blank)
-// and the site links that reach every page from the home page, the 3D map and the workspace. No network, no browser.
+// and the site links that reach every page from the home page (the 3D map), the guided answer and the workspace. No network, no browser.
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
@@ -115,7 +115,6 @@ test("every chart and picture has a text alternative, and no plain div or span c
 test("toggles are pressed buttons, not radios without arrow keys", () => {
   const s = src("src", "components", "hero", "FrontDoor.tsx");
   assert.doesNotMatch(s, /role="radio"/);
-  assert.match(s, /aria-pressed=\{!topDown\}/);
   assert.match(s, /aria-pressed=\{level === l\.id\}/);
   assert.match(src("src", "theme", "hero.css"), /\.hero-toggle button\[aria-pressed="true"\]/);
 });
@@ -124,7 +123,7 @@ test("Find a district opens in its search box (a space typed on the Close button
   const s = src("src", "components", "hero", "HeroDialogs.tsx");
   assert.match(s, /useEffect\(\(\) => \{ if \(open\) input\.current\?\.focus\(\); \}, \[open\]\);/);
   assert.match(s, /ref=\{input\} aria-controls="find-list"/);
-  assert.match(s, /role="status">\{list\.length\}/);
+  assert.match(s, /role="status">\{list\.length/);
 });
 
 test("status changes that matter are announced", () => {
@@ -169,12 +168,17 @@ test("every Pennsylvania House and Senate district in the district bundle has a 
 });
 
 // ---------------------------------------------------------------- reachability
-test("from the home page, the 3D map and the workspace every page is one link away", () => {
-  const need = ["Guided answer", "Compare reforms", "Chamber view", "District map", "National map", "State data", "Test record"];
+test("from the home page (the 3D map), the guided answer and the workspace every page is one link away", () => {
+  const need = ["3D map", "Guided answer", "Compare reforms", "Chamber view", "District map", "National map", "State data", "Test record"];
   const labels = SITE_LINKS.map(([, l]) => l);
   for (const n of need) assert.ok(labels.includes(n), n);
-  // the home page and the 3D map sit in the Shell (its header lists SITE_LINKS); the workspace lists them above its bar
-  for (const e of ["home.tsx", "map3d.tsx"]) assert.match(src("src", "entries", e), /<Shell>/, e);
+  // front lane (Paul, 2026-12-10): the map page has no site header; its control card lists SITE_LINKS under More, a
+  // disclosure the keyboard opens (Escape closes it and returns focus); other pages keep the light header (Shell)
+  assert.match(src("src", "entries", "home.tsx"), /<Shell siteNav=\{false\}>/);
+  assert.match(src("src", "entries", "guided.tsx"), /<Shell>/);
+  const fd = src("src", "components", "hero", "FrontDoor.tsx");
+  assert.match(fd, /<details className="hero-links"[^\n]*\n\s*<summary className="hero-btn hero-btn-ghost">More<\/summary>\s*<nav aria-label="Main" className="hero-links-menu hero-card">\s*<ul>\s*\{SITE_LINKS\.map/);
+  assert.match(fd, /e\.key === "Escape"/);
   assert.match(src("src", "components", "Shell.tsx"), /SITE_LINKS\.map/);
   assert.match(src("src", "components", "workspace", "Workspace.tsx"), /<nav className="ws-site-links" aria-label="Main">\s*\{SITE_LINKS\.map/);
   assert.match(src("src", "components", "Shell.tsx"), /className="skip-link" href="#main"/);

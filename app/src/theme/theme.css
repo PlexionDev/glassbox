@@ -226,3 +226,6 @@ select { font: inherit; padding: 2px var(--space-1); max-width: 100%; }
 /* a11y lane (docs/ACCESSIBILITY-CHECK.md): the focusable map canvas shows its focus inside its own edge (the map box clips anything outside) */
 .maplibregl-canvas:focus-visible { outline: 3px solid var(--color-focus); outline-offset: -3px; }
 
+/* Front lane: a state a page does not cover (NotCovered.tsx): a calm, light panel, not an error. */
+.panel-availability { background: #ffffff; border-left: 4px solid var(--color-line); }
+.panel-availability h1, .panel-availability h2 { font-size: 1.15rem; margin: 0 0 var(--space-2); }
