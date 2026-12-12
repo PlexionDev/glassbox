@@ -138,6 +138,18 @@ export const perHome = (x: unknown): string => {
   if (r && typeof r.p50 === "number") return typeof r.p10 === "number" && typeof r.p90 === "number" ? `${fmt(r.p50, 2)} (range ${fmt(r.p10, 2)} to ${fmt(r.p90, 2)})` : fmt(r.p50, 2);
   return "not recorded";
 };
+/** Dollars per home in plain words: a number, a range ({p10, p50, p90}) or a table by kind (urban, suburban, rural). */
+export const dollarsPerHome = (x: unknown): string => {
+  const d = (n: number) => `$${fmt(n)}`;
+  if (typeof x === "number") return d(x);
+  const r = x as Record<string, unknown> | null | undefined;
+  if (r && typeof r === "object" && typeof r.p50 === "number") return typeof r.p10 === "number" && typeof r.p90 === "number" ? `${d(r.p50)} (range ${d(r.p10)} to ${d(r.p90)})` : d(r.p50);
+  if (r && typeof r === "object") {
+    const parts = Object.entries(r).map(([k, v]) => { const t = dollarsPerHome(v); return t === "not recorded" ? null : `${k.replace(/_/g, " ")}: ${t}`; }).filter((t): t is string => t !== null);
+    if (parts.length) return parts.join("; ");
+  }
+  return "not recorded";
+};
 const rangeText = (x: Quant): string => `range ${fmt(x.p10)} to ${fmt(x.p90)}, median ${fmt(x.p50)}`;
 
 // The parts of an all-types ADU headline (D-175; Paul, 2026-10-18): detached ADUs (the benchmark) and the ADU-types
@@ -365,7 +377,7 @@ function mathFor(run: AnyRec, sc: AnyRec, c: ChoiceConfig): Choice["math"] {
   }
   const da2 = sc.decisive_assumption as AnyRec | undefined;
   if (da2?.five_year_total_p50_at) steps.push({ label: "Decisive assumption, median with it pinned", value: Object.entries(da2.five_year_total_p50_at).map(([k, v]) => `${k.replace(/_/g, " ")}: ${fmt(v as number)}`).join(" · "), source: String(da2.assumption).split(":")[0] });
-  if (sc.saving_per_home) steps.push({ label: "Saving per home", value: JSON.stringify(sc.saving_per_home).replace(/[{}"]/g, "").replace(/,/g, ", ").replace(/:/g, ": "), source: `${path}.saving_per_home` });
+  if (sc.saving_per_home) steps.push({ label: "Saving per home", value: dollarsPerHome(sc.saving_per_home), source: `${path}.saving_per_home` });
   if (sc.spaces_required_per_home !== undefined) steps.push({ label: "Parking spaces required vs built anyway, per home", value: `${perHome(sc.spaces_required_per_home)} required; ${perHome(sc.spaces_built_anyway_per_home)} built anyway`, source: `${path}` });
   if (sc.effect?.cost_cut_share_of_total_cost) steps.push({ label: "Cost cut as a share of total cost", value: `${fmt(100 * sc.effect.cost_cut_share_of_total_cost.p50, 1)}% (range ${fmt(100 * sc.effect.cost_cut_share_of_total_cost.p10, 1)}–${fmt(100 * sc.effect.cost_cut_share_of_total_cost.p90, 1)}%)`, source: `${path}.effect` });
   const notes = [...((sc.notes as string[] | undefined) ?? [])];
@@ -429,7 +441,7 @@ function separateLines(run: AnyRec, c: ChoiceConfig, sc: AnyRec): SeparateLine[]
     if (f) out.push({ id: "site_feasibility", label: `${p.label}: ${p.channel} (not in the headline)`, five_year: f, note: "Reported apart from the cost-only headline (D-126).",
       steps: [
         { label: "This figure: added homes over five years from site feasibility alone", value: rangeText(f), source: "run JSON single_stair_scenario.possible_additional_effect.five_year" },
-        ...(p.evidence_grade ? [{ label: "Evidence grade", value: typeof p.evidence_grade === "string" ? p.evidence_grade : JSON.stringify(p.evidence_grade) }] : []),
+        ...(p.evidence_grade ? [{ label: "Evidence grade", value: typeof p.evidence_grade === "string" ? p.evidence_grade : Object.entries(p.evidence_grade as AnyRec).map(([k, v]) => `${k.replace(/_/g, " ")}: ${String(v)}`).join("; ") }] : []),
         ...(typeof sc.method === "string" ? [{ label: "Method", value: sc.method }] : []),
       ] });
   }
