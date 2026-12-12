@@ -29,7 +29,7 @@ Each release records: source id, file, URL, download date and time (UTC), how th
 - A file whose acquisition the pipeline recorded keeps that date: matched by SHA-256 to a `provenance.json` (`make data`, as-of cases, law snapshots), a sentiment vintage manifest, or by path and SHA-256 to the bandwidth `validators.json`. The earliest recorded date for the same bytes is used. Which record supplied the date is kept in `date_basis`.
 - Any other file is marked `"archived 2026-10-21, original download date unknown"`, has no download date and sits in a folder named `<date>_date-unknown`. It counts only from its archive date, so it never stands in for an earlier origin.
 
-On this machine the archive is stored in the integration checkout (`~/Projects/permit-cv/data/archive`); a worktree links its `data/archive` to it. On APFS the copies are copy-on-write clones, so the archive takes almost no extra disk until the original files change. Worktrees share the bytes (a path already holding identical bytes is reused, never replaced), but each branch carries its own records; the integration branch's records are the reference, and a worktree that fetches data should merge its new record lines into them.
+On this machine the archive is stored in the integration checkout (`<projects folder>/permit-cv/data/archive`); a worktree links its `data/archive` to it. On APFS the copies are copy-on-write clones, so the archive takes almost no extra disk until the original files change. Worktrees share the bytes (a path already holding identical bytes is reused, never replaced), but each branch carries its own records; the integration branch's records are the reference, and a worktree that fetches data should merge its new record lines into them.
 
 ## As-of resolver
 

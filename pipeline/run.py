@@ -8,6 +8,8 @@ Why:    Reproducible, automated acquisition (Rules Gate R7) with a provenance
 Modes:  live (default) downloads from the authoritative URL into data/raw/;
         --fixtures copies the small extracts committed in data/sample/<id>/
         instead, so CI and tests run offline through the same cleaning code.
+        A --fixtures run turns on pipeline.http's offline mode: no request is
+        made at all, and no tracked file is written (tests/python/test_make_data_offline.py).
 Output: data/processed/*.parquet and data/processed/provenance.json.
 """
 
@@ -24,7 +26,7 @@ from pathlib import Path
 
 import yaml
 
-from pipeline import bandwidth
+from pipeline import bandwidth, http
 from pipeline.http import download, sha256_of
 from pipeline.pii import drop_pii_columns
 
@@ -196,6 +198,8 @@ def main() -> int:
     if args.bandwidth_status:
         return bandwidth.status()
     bandwidth.set_override(args.bandwidth_override)
+    if args.fixtures:  # `make data` is offline: any request in this process is refused before it is made (pipeline/http.py)
+        http.set_offline("make data builds from the committed extracts in data/sample/")
     try:
         run(args.data_dir, args.fixtures, set(args.only) if args.only else None)
     except bandwidth.BandwidthStop as exc:

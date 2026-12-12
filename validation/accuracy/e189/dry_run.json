@@ -64,7 +64,7 @@
   {
    "step": "an AI co-authored review and unlock commit without an AI-USE-LOG row is refused by the hooks (R11)",
    "ok": true,
-   "detail": "pection rule lifted (D-284): nothing to scan\nwarning: `VIRTUAL_ENV=/Users/paulmartinez/Projects/permit-e189/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\nFAIL  R11  AI-use log updated\n            this commit: AI-assisted (trailer or AI co-author) but does not update docs/AI-USE-LOG.md\n\nRules Gate: FAILED R11\n"
+   "detail": "pection rule lifted (D-284): nothing to scan\nwarning: `VIRTUAL_ENV=<projects folder>/permit-e189/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\nFAIL  R11  AI-use log updated\n            this commit: AI-assisted (trailer or AI co-author) but does not update docs/AI-USE-LOG.md\n\nRules Gate: FAILED R11\n"
   },
   {
    "step": "review and unlock commit with the co-author line and an appended AI-USE-LOG row through the hooks (R11, gitleaks on the SHA-256 manifest), pushed; the shared unlock accepts it",
@@ -94,12 +94,12 @@
   {
    "step": "a second run is refused (scored once)",
    "ok": true,
-   "detail": "warning: `VIRTUAL_ENV=/Users/paulmartinez/Projects/permit-e189/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\ne189-score: refused (files changed after the reviewed commit (unreviewed): ['validation/accuracy/e189_result.json']); docs/E189-REGISTRATION.md section 8\n"
+   "detail": "warning: `VIRTUAL_ENV=<projects folder>/permit-e189/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\ne189-score: refused (files changed after the reviewed commit (unreviewed): ['validation/accuracy/e189_result.json']); docs/E189-REGISTRATION.md section 8\n"
   },
   {
    "step": "deleting the marker does not re-arm the scorer",
    "ok": true,
-   "detail": "warning: `VIRTUAL_ENV=/Users/paulmartinez/Projects/permit-e189/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\ne189-score: refused: E-189 is scored once (a result or start marker exists, or the marker is in the git history)\n"
+   "detail": "warning: `VIRTUAL_ENV=<projects folder>/permit-e189/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\ne189-score: refused: E-189 is scored once (a result or start marker exists, or the marker is in the git history)\n"
   },
   {
    "step": "the dry-run unlock never unlocks a real score",

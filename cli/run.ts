@@ -491,10 +491,10 @@ const LAW_MODE = values["baseline-laws"] ?? "ledger";
 if (!["ledger", "none"].includes(LAW_MODE)) throw new Error(`--baseline-laws ${LAW_MODE}: ledger or none`);
 const LEDGER_REGISTER = JSON.parse(readFileSync("bills/ledger/benchmark_register.json", "utf8")) as { states: Record<string, { fips: string; ledger: string | null }> };
 const LEDGER_PATH = Object.values(LEDGER_REGISTER.states).find((s) => s.fips === stateFips)?.ledger ?? null;
-// Fixture data (the committed offline samples, provenance mode "fixtures") hold none of the ledger levers' inputs, so a
-// fixture run is the trend alone, as stated in its command; live data runs carry the ledger.
-const FIXTURE_DATA = (() => { try { return (JSON.parse(readFileSync(`${values["data-dir"]}/provenance.json`, "utf8")) as { mode?: string }).mode === "fixtures"; } catch { return false; } })();
-const LAWS_ON = LAW_MODE === "ledger" && !values["as-of"] && !values.place && !values.sobol && !FIXTURE_DATA && LEDGER_PATH !== null;
+// The committed offline samples hold the ledger levers' inputs for the states they cover (New Hampshire's two laws read the
+// Florida commercial-land anchor rows, the national risk index and the national insurance row; pipeline/make_fixtures.py),
+// so a fixture run carries the ledger exactly as a live run does.
+const LAWS_ON = LAW_MODE === "ledger" && !values["as-of"] && !values.place && !values.sobol && LEDGER_PATH !== null;
 const LEDGER_TEXT = LAWS_ON ? readFileSync(LEDGER_PATH!, "utf8") : "";
 const LEDGER_DOC = LAWS_ON ? JSON.parse(LEDGER_TEXT) as { laws: (LedgerLaw & { reach: string; mandate: string })[]; rule: { text: string; start_years: number[] } } : undefined;
 const LEDGER_LAWS: LedgerLaw[] = (LEDGER_DOC?.laws ?? []).filter((l) => l.treatment === "applied");

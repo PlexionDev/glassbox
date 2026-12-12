@@ -1,6 +1,6 @@
 # CLAUDE.md — Glassbox
 **Glassbox** (fuller form: Glassbox Housing). Tagline: *An open, glass-box model of housing legislation. Every number traceable.* Independent and open source. Developed by Plexion. (Renamed from its earlier working name on 2026-10-15, D-058; the old name must not reappear in copy — R19.)
-Read this file at the start of every session. **This file will become public when the repository is published — it contains technical guidance only.** Strategy, outreach and business notes live in a private folder outside the repo (`~/Projects/permit-private/`) and must never be copied into this repository.
+Read this file at the start of every session. **This file will become public when the repository is published — it contains technical guidance only.** Strategy, outreach and business notes live in a private folder outside the repo (`<projects folder>/permit-private/`) and must never be copied into this repository.
 
 Challenge: Housing Data and Technology Innovation Challenge (sponsor Arnold Ventures; administrator The Turnout). Team "Plexion" (solo; Paul Martinez, Team Leader).
 Coding period: **Oct 14, 2026 9:01 AM ET → Dec 16, 2026 11:59 PM ET.** Target submit: **Dec 15.**
@@ -16,7 +16,7 @@ Estimate what state housing legislation will likely produce over five years — 
 4. **No telemetry or analytics** in the app until launch.
 5. **Never touch EaseScore** (its repo, Vercel project, Supabase, domains). Never copy EaseScore or Plexion proprietary code.
 6. **No secrets in the repo**; gitleaks pre-commit; `.env` git-ignored; no API keys required by design.
-7. **No strategy documents in the repo** (competitors, outreach, funding, business plans). If asked to write one, save it to `~/Projects/permit-private/`.
+7. **No strategy documents in the repo** (competitors, outreach, funding, business plans). If asked to write one, save it to `<projects folder>/permit-private/`.
 8. The repo goes public only on Paul's explicit instruction (planned Dec 8–10). Before that, run the **pre-publication checklist** (§17).
 
 ## 1. NON-NEGOTIABLES (Official Rules + Handbook)
@@ -266,11 +266,11 @@ Use the private reference SOURCES-AND-LICENSES.md and DATA-RECON-MISSION.md. Sum
 One mechanism everywhere, with place-specific inputs; never city- or state-specific code paths (statute scope, sealed filters, hold-outs and documented data gaps excepted). Where local evidence exists, use partial pooling: start from pooled evidence and shift toward local data in proportion to its strength; sparse places borrow from similar places, defined before use.
 
 ## 19. WHERE TO RESUME (keep current; technical state only)
-- Integration branch `phase3/cross-validation`; push with an explicit refspec (`git push origin <b>:refs/heads/<b>`). Work branches `stageD/<name>` in worktrees `~/Projects/permit-d-<name>`.
+- Integration branch `phase3/cross-validation`; push with an explicit refspec (`git push origin <b>:refs/heads/<b>`). Work branches `stageD/<name>` in worktrees `<projects folder>/permit-d-<name>`.
 - Freeze-3 is cut: tag `model-freeze-3` (D-280), against the freeze criteria in `docs/TUNING-PROGRAM.md` (items 1 to 11). Decisions D-080..D-303 in `docs/DECISIONS.md`; experiments in `validation/experiments.json`. Changes after the freeze are disclosed fixes or labelled next-version items shown beside freeze-3, never edits to freeze-3 records (D-288, D-292, D-299, D-302).
 - Merged: lever 3 and the retune (2026-10-17), and `stageD/litmodel`, `stageD/lever3b` and `stageD/sealrev`.
 - Freeze-3 scoring is done: the blind tests were scored once and both failed, running high (Raleigh E-182, Grand Rapids E-183; D-281); the locked test set and the locked ADU set were scored once at model-freeze-3 (D-282); the calibration card is approved (D-285). The known limits are in `docs/MODEL_AND_ASSUMPTIONS.md` (limits 1-70).
 - Validation protocol v2 is at version 2.3 (`validation/protocol_v2.json`; D-294 for 2.1, D-297 for 2.2, D-303 for 2.3; earlier versions archived in `validation/protocol_archive/`).
 - CI runs on a self-hosted macOS runner (D-120): pull requests, pushes to the integration branch and manual runs only; CodeQL disabled until public. Green on that runner since 2026-10-17 (about 21 minutes per full run; jobs run one after another).
 - **No-inspection rule (D-157) lifted for Washington, North Carolina, Michigan and Montana on 2026-10-24 (D-284), after the fresh cases were scored:** `validation/no_inspection.json` lists no masked state and records the lift, and protocol 2.1 emptied `masked_state_fips` (D-294). **Still closed (binding on every session, helper and reviewer):** the Spokane sealed note, the Montana reserve cases, the Raleigh (Wake, Durham) and Grand Rapids (Kent) seals, and the locked set. Do not open these sealed or locked paths or their history; the seal guard is `validation/sealed_county_years.json` (`pipeline/sealed.py`). `tools/no_inspection_scan.py` (in `make test`) still runs and reports the rule lifted while no state is masked.
-- Private working notes (not part of the repo): `~/Projects/permit-private/STATUS.md`.
+- Private working notes (not part of the repo): `<projects folder>/permit-private/STATUS.md`.

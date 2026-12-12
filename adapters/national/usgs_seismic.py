@@ -61,7 +61,13 @@ def parse_centers(text: str) -> list[dict]:
 
 def _centers_text(source: dict) -> str:
     """The query points: the full national file, cached outside data/raw (offline fixture runs overwrite
-    data/raw with a trimmed copy). Offline (tests), the committed sample stands in."""
+    data/raw with a trimmed copy). Offline (`make data`, tests), the committed sample stands in and nothing is
+    fetched: `make data` once downloaded this file when the cache was empty (replication review, finding 4)."""
+    from pipeline import http
+
+    sample = ROOT / "data/sample" / source["id"] / CENTERS_FILE
+    if http.offline():
+        return sample.read_text(encoding="utf-8")
     cache = ROOT / "data/cache" / source["id"] / CENTERS_FILE
     if not cache.exists():
         from pipeline.http import download  # the same polite downloader the pipeline uses
@@ -69,7 +75,7 @@ def _centers_text(source: dict) -> str:
         try:
             download(CENTERS_URL, cache)
         except Exception:  # no network (tests, offline fixture runs): fixture counties only
-            return (ROOT / "data/sample" / source["id"] / CENTERS_FILE).read_text(encoding="utf-8")
+            return sample.read_text(encoding="utf-8")
     return cache.read_text(encoding="utf-8")
 
 

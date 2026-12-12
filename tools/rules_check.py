@@ -1,4 +1,4 @@
-"""Rules Gate: automated checks R1 to R20 from RULES-GATE.md §4a.
+"""Rules Gate: automated checks R1 to R21 from RULES-GATE.md §4a.
 
 What:   One script that blocks a commit (pre-commit hook), a push (CI) or a
         release when the change could break a challenge rule: secrets,
@@ -652,7 +652,7 @@ def r13_strategy(files: list[str]) -> Result:
         for rx in pats:
             m = rx.search(text)
             if m:
-                r.fail(f"{f}: '{m.group(0)}' — move strategy notes to ~/Projects/permit-private/")
+                r.fail(f"{f}: '{m.group(0)}' — move strategy notes to <projects folder>/permit-private/")
     return r
 
 
@@ -851,6 +851,32 @@ def r20_guards(files: list[str]) -> Result:
 # --------------------------------------------------------------------------- main
 
 
+# --------------------------------------------------------------------------- R21
+
+def r21_local_paths(staged: bool) -> Result:
+    """No local absolute path (a developer's home folder or a temporary folder) in the repository (replication review,
+    finding 6). `git grep` with exclusion pathspecs does the search, so the sealed paths are never read; records pinned
+    by SHA-256 in a scored record are listed in config (local_path_pinned) with what pins them, reported, not failed."""
+    r = Result("R21", "No local absolute paths")
+    pats = CONFIG.get("local_path_patterns", [])
+    pinned = CONFIG.get("local_path_pinned", {}) or {}
+    excl = list(CONFIG.get("local_path_exclude_pathspecs", []))
+    args = ["grep", "-l", "-I", "-E", *[x for p in pats for x in ("-e", p)], "--cached" if staged else "--untracked"]
+    proc = subprocess.run(["git", *args, "--", ".", *excl], cwd=ROOT, capture_output=True, text=True)
+    if proc.returncode not in (0, 1):
+        r.fail(f"git grep failed: {proc.stderr.strip()[:200]}")
+        return r
+    kept = []
+    for f in sorted(x for x in proc.stdout.splitlines() if x):
+        if f in pinned:
+            kept.append(f)
+            continue
+        r.fail(f"{f}: a local absolute path (/Users/<name>/, /home/<name>/, a Windows user folder or a temporary folder); use a repository-relative path")
+    if kept and r.status == "PASS":
+        r.details.append(f"{len(kept)} SHA-256-pinned scored records keep the path they were scored with (tools/rules/config.yaml local_path_pinned)")
+    return r
+
+
 def report(results: list[Result]) -> int:
     width = max(len(x.title) for x in results)
     for x in results:
@@ -887,7 +913,8 @@ def main() -> int:
         results.append(r11_range(args.commits))
     results += [r12_restricted(files), r13_strategy(files), r14_numbers(),
                 Result("R15", "Economic invariants", "INFO", ["run by `make test`"]),
-                r16_limits(), r17_no_network(), r18_no_keys(files), r19_copy(files), r20_guards(files)]
+                r16_limits(), r17_no_network(), r18_no_keys(files), r19_copy(files), r20_guards(files),
+                r21_local_paths(args.staged)]
     return report(results)
 
 

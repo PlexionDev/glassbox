@@ -74,12 +74,12 @@ def test_cmd_compare_exit_codes(tmp_path, monkeypatch, capsys):
     published = Path("validation/baseline_benchmarks.json").read_bytes()
     drifted = json.loads(published)
     drifted["all"]["forecasters"]["model"]["coverage_80"] += 0.05
-    (tmp_path / "validation/baseline_benchmarks.json").write_text(json.dumps(drifted))
+    (tmp_path / "baseline_benchmarks.json").write_text(json.dumps(drifted))  # make replicate writes under outputs/replication/
     real = subprocess.check_output
     monkeypatch.setattr(rep.subprocess, "check_output",
                         lambda cmd, **kw: published if cmd[:2] == ["git", "show"] else "abc" if "rev-parse" in cmd else real(cmd, **kw))
     assert rep.cmd_compare() == 1  # a number outside tolerance
-    (tmp_path / "validation/baseline_benchmarks.json").write_bytes(published)
+    (tmp_path / "baseline_benchmarks.json").write_bytes(published)
     assert rep.cmd_compare() == 0  # identical files
     monkeypatch.setattr(rep, "PUBLISHED_SHA256", "0" * 64)
     assert rep.cmd_compare() == 2  # HEAD's copy is not the pinned one

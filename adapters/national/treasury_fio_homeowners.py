@@ -34,6 +34,7 @@ Source: https://home.treasury.gov/news/press-releases/jy2791 (U.S. government wo
 from __future__ import annotations
 
 import csv
+import io
 from pathlib import Path
 
 import polars as pl
@@ -52,6 +53,20 @@ FIO_COLUMNS = {"ZIP Code": "zip", "Year": "year", "Policy Decile Grouping": "pol
                "Premiums Per Policy": "premium_per_policy", "Nonrenewal Rate": "nonrenewal_rate"}
 
 
+# The committed fixture (pipeline/make_fixtures.py): every ZIP, with the two large files gzip-compressed to stay under the
+# 1 MB fixture limit; read in place of the workbook and the ACS file when those are absent.
+FIXTURE_FILES = [FIO_CSV + ".gz", ACS_FILE + ".gz"]
+
+
+def _open_text(raw_dir: Path, name: str):
+    """The raw file, or its gzip-compressed fixture when the raw file is absent."""
+    p = raw_dir / name
+    if p.exists() or not (raw_dir / f"{name}.gz").exists():
+        return p.open(encoding="utf-8-sig", newline="")
+    import gzip
+    return gzip.open(raw_dir / f"{name}.gz", "rt", encoding="utf-8-sig", newline="")
+
+
 def files(source: dict) -> list[tuple[str, str]]:
     return [(FIO_URL, FIO_FILE), (REL_URL, REL_FILE), (ACS_URL, ACS_FILE)]
 
@@ -59,7 +74,7 @@ def files(source: dict) -> list[tuple[str, str]]:
 def _read_owner_homes(raw_dir: Path) -> pl.DataFrame:
     """Owner-occupied homes per ZCTA (ACS B25003_E002), from the table-based summary file."""
     rows = []
-    with (raw_dir / ACS_FILE).open(encoding="utf-8-sig") as f:
+    with _open_text(raw_dir, ACS_FILE) as f:
         header = f.readline().rstrip("\n").split("|")
         i_geo, i_own = header.index("GEO_ID"), header.index("B25003_E002")
         for line in f:
@@ -71,8 +86,9 @@ def _read_owner_homes(raw_dir: Path) -> pl.DataFrame:
 
 def _read_fio(raw_dir: Path, year: int) -> pl.DataFrame:
     csv_path = raw_dir / FIO_CSV
-    if csv_path.exists():
-        df = pl.read_csv(csv_path, schema_overrides={"zip": pl.Utf8})
+    if csv_path.exists() or (not (raw_dir / FIO_FILE).exists() and (raw_dir / f"{FIO_CSV}.gz").exists()):
+        with _open_text(raw_dir, FIO_CSV) as f:
+            df = pl.read_csv(io.StringIO(f.read()), schema_overrides={"zip": pl.Utf8})
     else:
         import openpyxl  # already a project dependency (pyproject.toml)
 

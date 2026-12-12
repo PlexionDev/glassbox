@@ -44,7 +44,7 @@ OUT_DIR = ROOT / "validation/e200"
 REGISTRATION = ROOT / "validation/registrations/e200_registration.json"
 E188_RESULT = ROOT / "validation/accuracy/e188_result.json"
 D336_FILE = ROOT / "validation/baseline_range_errors_d336.json"
-DEFAULT_ROWS = Path(os.environ.get("GLASSBOX_E188_ROWS", "/Users/paulmartinez/Projects/permit-cv/outputs/e188/confirmation"))
+DEFAULT_ROWS = Path(os.environ.get("GLASSBOX_E188_ROWS", ROOT / "outputs/e188/confirmation"))  # where make e188-score writes them
 RAW = Path(os.environ.get("GLASSBOX_RAW_DIR", ROOT / "data/raw"))
 LEFT_OUT = {"53", "37", "26", "30"}  # Washington, North Carolina, Michigan, Montana: in no figure here
 WINDOWS = ("h1_5", "h2_6")
@@ -232,7 +232,7 @@ def calm_rows() -> list[dict]:
                     "q": [float(r["p10"]), float(r["p10"]), float(r["p50"]), float(r["p90"]), float(r["p90"])]})
     return out
 ACCESS_NOTE = ("2026-11-26 17:49:02 EST, before the coordinator's pause: one run of `uv run --frozen python -m pipeline.e200_ranges "
-               "calibrate` in ~/Projects/permit-f6r-dev (a scratch worktree of f6/ranges at 6e4b67a94) read the E-137 build's raw "
+               "calibrate` in <projects folder>/permit-f6r-dev (a scratch worktree of f6/ranges at 6e4b67a94) read the E-137 build's raw "
                "files (state files st1980a-st1989a and county files co1990a-co1999a) through a symlink, each SHA-256-checked "
                "against validation/accuracy/e188_inputs.json, via pipeline.e188_pools.state_series, for the calm check. The values "
                "were used only in memory to set regime labels; nothing was printed or committed, and that run's two output files "
