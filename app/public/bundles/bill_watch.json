@@ -1372,8 +1372,69 @@
      "mapping": {
       "printers_number": "2025-HIB-5073",
       "clause_count": 367,
-      "not_modelled_total": 84,
-      "proposals": [],
+      "not_modelled_total": 83,
+      "proposals": [
+       {
+        "id": "reach_population-217",
+        "rule": "reach_population",
+        "base": "reach",
+        "lever": "reach_population",
+        "value": "600000",
+        "quote": "and that has a population of not less than 600,000, $500,000,000.00.",
+        "note": null,
+        "said": "towns of 600,000 people or more"
+       },
+       {
+        "id": "reach_population-218",
+        "rule": "reach_population",
+        "base": "reach",
+        "lever": "reach_population",
+        "value": "150000",
+        "quote": "and that has a population of not less than 150,000 and not more than",
+        "note": null,
+        "said": "towns of 150,000 people or more"
+       },
+       {
+        "id": "reach_population-219",
+        "rule": "reach_population",
+        "base": "reach",
+        "lever": "reach_population",
+        "value": "100000",
+        "quote": "and that has a population of not less than 100,000 and not more than",
+        "note": null,
+        "said": "towns of 100,000 people or more"
+       },
+       {
+        "id": "reach_population-220",
+        "rule": "reach_population",
+        "base": "reach",
+        "lever": "reach_population",
+        "value": "50000",
+        "quote": "and that has a population of not less than 50,000 and not more than",
+        "note": null,
+        "said": "towns of 50,000 people or more"
+       },
+       {
+        "id": "reach_population-221",
+        "rule": "reach_population",
+        "base": "reach",
+        "lever": "reach_population",
+        "value": "25000",
+        "quote": "and that has a population of not less than 25,000 and not more than",
+        "note": null,
+        "said": "towns of 25,000 people or more"
+       },
+       {
+        "id": "reach_population-317",
+        "rule": "reach_population",
+        "base": "reach",
+        "lever": "reach_population",
+        "value": "225000",
+        "quote": "in a city with a population greater than 225,000, at least an equal number",
+        "note": null,
+        "said": "towns of 225,000 people or more"
+       }
+      ],
       "not_modelled": [
        {
         "clause": 18,
@@ -3113,7 +3174,18 @@
       "printers_number": "2026-HIB-5804",
       "clause_count": 46,
       "not_modelled_total": 19,
-      "proposals": [],
+      "proposals": [
+       {
+        "id": "reach_population-13",
+        "rule": "reach_population",
+        "base": "reach",
+        "lever": "reach_population",
+        "value": "2700",
+        "quote": "1, 2008 had a population of more than 2,700 but less than 2,800.",
+        "note": null,
+        "said": "towns of 2,700 people or more"
+       }
+      ],
       "not_modelled": [
        {
         "clause": 1,
@@ -4723,8 +4795,18 @@
      "mapping": {
       "printers_number": "2026-HIB-6486",
       "clause_count": 71,
-      "not_modelled_total": 21,
-      "proposals": [],
+      "not_modelled_total": 20,
+      "proposals": [
+       {
+        "id": "fee_waive-70",
+        "rule": "fee_waive",
+        "base": "fees",
+        "lever": "fee_cut",
+        "value": 1,
+        "quote": "state land use agency shall not charge a fee to process a change of",
+        "note": null
+       }
+      ],
       "not_modelled": [
        {
         "clause": 3,
@@ -4825,11 +4907,6 @@
         "clause": 61,
         "quote": "(6) Except as otherwise provided in this subsection, the owner of land subject to",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
-       },
-       {
-        "clause": 70,
-        "quote": "(8) (7) The state land use agency shall not charge a fee to process",
-        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        }
       ]
      }
@@ -4850,8 +4927,18 @@
      "mapping": {
       "printers_number": "2025-SIB-0016",
       "clause_count": 75,
-      "not_modelled_total": 36,
-      "proposals": [],
+      "not_modelled_total": 35,
+      "proposals": [
+       {
+        "id": "fee_waive-30",
+        "rule": "fee_waive",
+        "base": "fees",
+        "lever": "fee_cut",
+        "value": 1,
+        "quote": "state land use agency shall not charge a fee to process a change of",
+        "note": null
+       }
+      ],
       "not_modelled": [
        {
         "clause": 2,
@@ -4906,11 +4993,6 @@
        {
         "clause": 25,
         "quote": "When a division of a development rights agreement is made under this subsection and",
-        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
-       },
-       {
-        "clause": 30,
-        "quote": "(7) (6) The state land use agency shall not charge a fee to process",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        },
        {
@@ -4976,6 +5058,11 @@
        {
         "clause": 57,
         "quote": "If the lien amount is paid before 30 days after the owner is notified,",
+        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+       },
+       {
+        "clause": 58,
+        "quote": "The lien may be paid and discharged at any time and is payable to",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        }
       ]
@@ -5845,7 +5932,18 @@
       "printers_number": "2025-SIB-0654",
       "clause_count": 89,
       "not_modelled_total": 21,
-      "proposals": [],
+      "proposals": [
+       {
+        "id": "reach_population-19",
+        "rule": "reach_population",
+        "base": "reach",
+        "lever": "reach_population",
+        "value": "50000",
+        "quote": "city that has a population of 50,000 or more according to the most recent",
+        "note": null,
+        "said": "towns of 50,000 people or more"
+       }
+      ],
       "not_modelled": [
        {
         "clause": 4,
@@ -8552,17 +8650,23 @@
      "mapping": {
       "printers_number": "H914v1",
       "clause_count": 30,
-      "not_modelled_total": 11,
-      "proposals": [],
+      "not_modelled_total": 10,
+      "proposals": [
+       {
+        "id": "reach_population-4",
+        "rule": "reach_population",
+        "base": "reach",
+        "lever": "reach_population",
+        "value": "50000",
+        "quote": "municipality (i) with a population of greater than 50,000 as of the most recent",
+        "note": null,
+        "said": "towns of 50,000 people or more"
+       }
+      ],
       "not_modelled": [
        {
         "clause": 0,
         "quote": "A BILL TO BE ENTITLED AN ACT TO ALLOW BY RIGHT DEVELOPMENT IN CERTAIN",
-        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
-       },
-       {
-        "clause": 4,
-        "quote": "(a) Notwithstanding any provision of this Chapter to the contrary, a municipality (i) with",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        },
        {
@@ -9823,7 +9927,18 @@
       "printers_number": "S493v2",
       "clause_count": 186,
       "not_modelled_total": 58,
-      "proposals": [],
+      "proposals": [
+       {
+        "id": "reach_population-112",
+        "rule": "reach_population",
+        "base": "reach",
+        "lever": "reach_population",
+        "value": "50000",
+        "quote": "a city with a population of 50,000 or more may apply the ordinance to",
+        "note": null,
+        "said": "towns of 50,000 people or more"
+       }
+      ],
       "not_modelled": [
        {
         "clause": 7,
@@ -10185,8 +10300,18 @@
      "mapping": {
       "printers_number": "S518v1",
       "clause_count": 623,
-      "not_modelled_total": 225,
-      "proposals": [],
+      "not_modelled_total": 224,
+      "proposals": [
+       {
+        "id": "fee_waive-150",
+        "rule": "fee_waive",
+        "base": "fees",
+        "lever": "fee_cut",
+        "value": 1,
+        "quote": "home park management shall not charge homeowners or residents a fee to meet in",
+        "note": null
+       }
+      ],
       "not_modelled": [
        {
         "clause": 3,
@@ -10332,8 +10457,19 @@
      "mapping": {
       "printers_number": "S688v1",
       "clause_count": 116,
-      "not_modelled_total": 29,
-      "proposals": [],
+      "not_modelled_total": 28,
+      "proposals": [
+       {
+        "id": "reach_population-47",
+        "rule": "reach_population",
+        "base": "reach",
+        "lever": "reach_population",
+        "value": "150000",
+        "quote": "a city with a population of 150,000 or more shall permit by right or",
+        "note": null,
+        "said": "towns of 150,000 people or more"
+       }
+      ],
       "not_modelled": [
        {
         "clause": 3,
@@ -10383,11 +10519,6 @@
        {
         "clause": 46,
         "quote": "160D-804.1(1c), the city shall record with the register of deeds a plat evincing ownership",
-        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
-       },
-       {
-        "clause": 47,
-        "quote": "(d) A zoning regulation or other development regulation adopted by a city with a",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        },
        {
@@ -10459,6 +10590,11 @@
         "clause": 86,
         "quote": "(b) In any action in which any county commissioner, alderman, councilman, or other local",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+       },
+       {
+        "clause": 88,
+        "quote": "A commissioner, alderman, councilman, or other local elected official shall not be personally liable",
+        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        }
       ]
      }
@@ -10479,7 +10615,7 @@
      "mapping": {
       "printers_number": "S736v1",
       "clause_count": 270,
-      "not_modelled_total": 94,
+      "not_modelled_total": 93,
       "proposals": [
        {
         "id": "adu_any-73",
@@ -10488,6 +10624,15 @@
         "lever": null,
         "value": null,
         "quote": "attached and one detach ed accessory dwelling unit which conform s to the North",
+        "note": null
+       },
+       {
+        "id": "reach_population-96",
+        "rule": "reach_population",
+        "base": "reach",
+        "lever": "reach_population",
+        "value": "10000",
+        "quote": "a local government with a population greater than 10,000 may not establish a minimum",
         "note": null
        }
       ],
@@ -10920,7 +11065,7 @@
      "mapping": {
       "printers_number": "S1055v1",
       "clause_count": 276,
-      "not_modelled_total": 97,
+      "not_modelled_total": 96,
       "proposals": [
        {
         "id": "adu_any-73",
@@ -10929,6 +11074,15 @@
         "lever": null,
         "value": null,
         "quote": "attached and one detach ed accessory dwelling unit which conform s to the North",
+        "note": null
+       },
+       {
+        "id": "reach_population-96",
+        "rule": "reach_population",
+        "base": "reach",
+        "lever": "reach_population",
+        "value": "10000",
+        "quote": "a local government with a population greater than 10,000 may not establish a minimum",
         "note": null
        }
       ],
@@ -12179,17 +12333,23 @@
      "mapping": {
       "printers_number": "record",
       "clause_count": 4,
-      "not_modelled_total": 4,
-      "proposals": [],
+      "not_modelled_total": 3,
+      "proposals": [
+       {
+        "id": "reach_population-1",
+        "rule": "reach_population",
+        "base": "reach",
+        "lever": "reach_population",
+        "value": "65000",
+        "quote": "(a) municipalities with a population of more than 65,000 residents but less than 150,000",
+        "note": null,
+        "said": "towns of 65,000 people or more"
+       }
+      ],
       "not_modelled": [
        {
         "clause": 0,
         "quote": "The secretary of the executive office of housing and livable communities, under the authority",
-        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
-       },
-       {
-        "clause": 1,
-        "quote": "(a) municipalities with a population of more than 65,000 residents but less than 150,000",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        },
        {
@@ -14429,8 +14589,18 @@
      "mapping": {
       "printers_number": "record",
       "clause_count": 23,
-      "not_modelled_total": 12,
-      "proposals": [],
+      "not_modelled_total": 10,
+      "proposals": [
+       {
+        "id": "fee_waive-13",
+        "rule": "fee_waive",
+        "base": "fees",
+        "lever": "fee_cut",
+        "value": 1,
+        "quote": "lessor, or agent thereof shall not assess any fee or other charge for a",
+        "note": null
+       }
+      ],
       "not_modelled": [
        {
         "clause": 4,
@@ -14468,11 +14638,6 @@
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        },
        {
-        "clause": 13,
-        "quote": "An owner, lessor, or agent thereof shall not assess any fee or other charge",
-        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
-       },
-       {
         "clause": 14,
         "quote": "(7F) Any rental agreement provision that provides that fees and costs may be considered",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
@@ -14485,11 +14650,6 @@
        {
         "clause": 21,
         "quote": "(10) Lessors or other persons in violation of this section shall pay damages to",
-        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
-       },
-       {
-        "clause": 22,
-        "quote": "Section 20 of chapter 186 of the General Laws, as appearing in the 2022",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        }
       ]
@@ -16466,8 +16626,18 @@
      "mapping": {
       "printers_number": "record",
       "clause_count": 48,
-      "not_modelled_total": 23,
-      "proposals": [],
+      "not_modelled_total": 22,
+      "proposals": [
+       {
+        "id": "fee_waive-10",
+        "rule": "fee_waive",
+        "base": "fees",
+        "lever": "fee_cut",
+        "value": 1,
+        "quote": "1A of chapter 40A shall not impose a transfer fee pursuant to this section",
+        "note": null
+       }
+      ],
       "not_modelled": [
        {
         "clause": 2,
@@ -16482,11 +16652,6 @@
        {
         "clause": 9,
         "quote": "(v) the fair market value, at the time of transfer, of any other consideration",
-        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
-       },
-       {
-        "clause": 10,
-        "quote": "(b) (1) A city or town that has established a municipal affordable housing trust",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        },
        {
@@ -18950,8 +19115,18 @@
      "mapping": {
       "printers_number": "record",
       "clause_count": 25,
-      "not_modelled_total": 21,
-      "proposals": [],
+      "not_modelled_total": 20,
+      "proposals": [
+       {
+        "id": "fee_waive-14",
+        "rule": "fee_waive",
+        "base": "fees",
+        "lever": "fee_cut",
+        "value": 1,
+        "quote": "Landlords shall not charge legal fees to tenants without court approval.",
+        "note": null
+       }
+      ],
       "not_modelled": [
        {
         "clause": 1,
@@ -19016,11 +19191,6 @@
        {
         "clause": 13,
         "quote": "(f) A tenant shall have access to free legal assistance and full representation for",
-        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
-       },
-       {
-        "clause": 14,
-        "quote": "Landlords shall not charge legal fees to tenants without court approval.",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        },
        {
@@ -20659,8 +20829,18 @@
      "mapping": {
       "printers_number": "record",
       "clause_count": 36,
-      "not_modelled_total": 16,
-      "proposals": [],
+      "not_modelled_total": 15,
+      "proposals": [
+       {
+        "id": "fee_waive-14",
+        "rule": "fee_waive",
+        "base": "fees",
+        "lever": "fee_cut",
+        "value": 1,
+        "quote": "of attorney’s fees, an owner, lessor, or agent thereof shall be prohibited from assessing",
+        "note": null
+       }
+      ],
       "not_modelled": [
        {
         "clause": 6,
@@ -20685,11 +20865,6 @@
        {
         "clause": 13,
         "quote": "(10) Lessors or other persons in violation of this section shall pay damages to",
-        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
-       },
-       {
-        "clause": 14,
-        "quote": "Section 20 of Chapter 186 of the General Laws, as appearing in the 2022",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        },
        {
@@ -21875,17 +22050,23 @@
      "mapping": {
       "printers_number": "record",
       "clause_count": 4,
-      "not_modelled_total": 4,
-      "proposals": [],
+      "not_modelled_total": 3,
+      "proposals": [
+       {
+        "id": "reach_population-1",
+        "rule": "reach_population",
+        "base": "reach",
+        "lever": "reach_population",
+        "value": "65000",
+        "quote": "(a) municipalities with a population of more than 65,000 residents but less than 150,000",
+        "note": null,
+        "said": "towns of 65,000 people or more"
+       }
+      ],
       "not_modelled": [
        {
         "clause": 0,
         "quote": "The secretary of the executive office of housing and livable communities, under the authority",
-        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
-       },
-       {
-        "clause": 1,
-        "quote": "(a) municipalities with a population of more than 65,000 residents but less than 150,000",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        },
        {
@@ -24278,14 +24459,20 @@
      "mapping": {
       "printers_number": "record",
       "clause_count": 11,
-      "not_modelled_total": 6,
-      "proposals": [],
-      "not_modelled": [
+      "not_modelled_total": 5,
+      "proposals": [
        {
-        "clause": 1,
-        "quote": "(a) All municipalities within the commonwealth having a population of greater than 2,000 shall",
-        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
-       },
+        "id": "reach_population-1",
+        "rule": "reach_population",
+        "base": "reach",
+        "lever": "reach_population",
+        "value": "2000",
+        "quote": "the commonwealth having a population of greater than 2,000 shall have a zoning ordinance",
+        "note": null,
+        "said": "towns of 2,000 people or more"
+       }
+      ],
+      "not_modelled": [
        {
         "clause": 2,
         "quote": "For the purposes of this section, a district of reasonable size shall have a",
@@ -24331,7 +24518,18 @@
       "printers_number": "record",
       "clause_count": 67,
       "not_modelled_total": 25,
-      "proposals": [],
+      "proposals": [
+       {
+        "id": "reach_population-16",
+        "rule": "reach_population",
+        "base": "reach",
+        "lever": "reach_population",
+        "value": "1500",
+        "quote": "or town with a population of at least 1,500 residents has adopted a zoning",
+        "note": null,
+        "said": "towns of 1,500 people or more"
+       }
+      ],
       "not_modelled": [
        {
         "clause": 2,
@@ -24862,8 +25060,18 @@
      "mapping": {
       "printers_number": "record",
       "clause_count": 48,
-      "not_modelled_total": 23,
-      "proposals": [],
+      "not_modelled_total": 22,
+      "proposals": [
+       {
+        "id": "fee_waive-10",
+        "rule": "fee_waive",
+        "base": "fees",
+        "lever": "fee_cut",
+        "value": 1,
+        "quote": "1A of chapter 40A shall not impose a transfer fee pursuant to this section",
+        "note": null
+       }
+      ],
       "not_modelled": [
        {
         "clause": 2,
@@ -24878,11 +25086,6 @@
        {
         "clause": 9,
         "quote": "(v) the fair market value, at the time of transfer, of any other consideration",
-        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
-       },
-       {
-        "clause": 10,
-        "quote": "(b) (1) A city or town that has established a municipal affordable housing trust",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        },
        {
@@ -26741,14 +26944,19 @@
      "mapping": {
       "printers_number": "record",
       "clause_count": 9,
-      "not_modelled_total": 6,
-      "proposals": [],
-      "not_modelled": [
+      "not_modelled_total": 5,
+      "proposals": [
        {
-        "clause": 1,
-        "quote": "(a) All municipalities within the commonwealth having a population of greater than 10,000 shall",
-        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
-       },
+        "id": "reach_population-1",
+        "rule": "reach_population",
+        "base": "reach",
+        "lever": "reach_population",
+        "value": "10000",
+        "quote": "the commonwealth having a population of greater than 10,000 shall have a zoning ordinance",
+        "note": null
+       }
+      ],
+      "not_modelled": [
        {
         "clause": 2,
         "quote": "For the purposes of this section, a district of reasonable size shall have a",
