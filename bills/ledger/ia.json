@@ -1,0 +1,1217 @@
+{
+ "schema_version": 1,
+ "state": "Iowa",
+ "state_fips": "19",
+ "as_of": "2026-12-12",
+ "decision": "D-439",
+ "experiment": "E-198",
+ "rule": {
+  "start_years": [
+   2023,
+   2024,
+   2025
+  ],
+  "in_history_through": 2019,
+  "last_permit_year": 2025,
+  "text": "The current-law path carries forward the average of the last three permit years, 2023 to 2025, so a law already in force then is partly in it. For each law on a lever the model runs, the path adds only the part of the law's own yearly path, counted from its effective date, that those three years do not already show. A law in force since 2019 or earlier is fully in them and adds nothing. A law that took effect later adds what remains of its ramp-up. Only a statewide mandate with a stated reach, effective date and official source goes inside; any other law is shown as its own line. The path is always shown as the trend plus each law's part, so each law can be seen and removed. The law parts have not been checked against observed permits. Pending bills are never in the ledger."
+ },
+ "screen": {
+  "window": "Every session from 2023 to 2026 (the 90th General Assembly, 2023 and 2024, and the 91st General Assembly, 2025 and 2026): every bill LegiScan lists as passed, read for housing laws",
+  "title_screen": "bills/watch/housing_rule.yaml (the bill watch's written rule, titles only) over every bill of the window, then every passed bill's title read by hand for housing laws the rule missed; each passed match's enrolled text and the enrolled text of every passed bill the hand reading named read by hand",
+  "result": "No enacted act touches a lever the model runs for Iowa. Sixteen enacted acts touch a housing lever the model does not carry: SF 592 (2025), one accessory dwelling unit allowed by right on every single-family lot, and SF 2369 (2026), its amendment; SF 2378 (2026), repeal of the zoning protest section and new rules on rezoning conditions and variance appeals; HF 652 (2025), area and dimensional variances; SF 455 (2024), limits on local topsoil and storm water rules at construction sites; HF 2276 (2024), maternity group homes as a permitted residential use; HF 2388 (2024) and HF 337 (2023), building material and refrigerant preemptions; HF 2800 (2026, Division III), the state electrical code for homes and a bar on stricter local electrical codes; HF 2297 (2026), passive radon systems in new homes; HF 718 (2023) and SF 2472 (2026), limits on urban revitalization exemptions for residential property; SF 575 (2023), greenfield new construction opened to the workforce housing tax incentives beyond small cities; SF 657 (2025), new award caps for the same incentives; SF 619 (2025), disaster recovery housing money; and HF 2772 (2026), the housing renewal program made permanent (SF 559 of 2023 amended and SF 645 of 2025 extended the same pilot, and SF 559, SF 2432 of 2024, SF 645 and HF 2772 fund it). Enacted but change no lever: HF 318 (2023, property tax credit deadlines), HF 605 (2023, ban on state and local energy benchmarking rules for private property), SF 2268 (2024, assistance animals in housing), SF 2387 (2024, the finance authority's housing credit allocation plan and award bars), HF 2390 (2024) and HF 776 (2025, inspections department duties), HF 2686 (2024, state agency realignment), HF 860 (2025, fuel-powered equipment rules), HF 975 (2025, historic rehabilitation credit and other development programs), SF 588 (2025, local notice periods), SF 612 (2025, tax and historic credit changes), SF 2289 (2026, state building code fund and agency names), HF 2799 (2026, business incentives), and the other divisions of HF 2800 (2026)."
+ },
+ "access": {
+  "channel": "LegiScan API (getSessionList, getMasterList, getBill; data under CC BY 4.0), then the legislature's own text of each passed match",
+  "robots": {
+   "www.legis.iowa.gov": {
+    "host": "www.legis.iowa.gov",
+    "robots_url": "https://www.legis.iowa.gov/robots.txt",
+    "checked_utc": "2026-12-12T21:54:03Z",
+    "verdict": "robots read",
+    "root_allowed": true
+   }
+  },
+  "legiscan_reads": 35,
+  "window": [
+   2023,
+   2026
+  ],
+  "title_rule_sha256": "5041b5d0243071190d4dd0675b1e457c1b109d53849ed3ae199e1c73a7bd2682",
+  "sessions": [
+   {
+    "name": "90th General Assembly",
+    "year_start": 2023,
+    "year_end": 2024,
+    "special": false,
+    "verdict": "read",
+    "bills": 2466,
+    "passed_bills": 352,
+    "title_screen_matches": 26,
+    "passed_matches": 6
+   },
+   {
+    "name": "91st General Assembly",
+    "year_start": 2025,
+    "year_end": 2026,
+    "special": false,
+    "verdict": "read",
+    "bills": 3024,
+    "passed_bills": 369,
+    "title_screen_matches": 48,
+    "passed_matches": 6
+   }
+  ],
+  "texts_read": {
+   "2023-HF2276": {
+    "number": "HF 2276",
+    "title": "A bill for an act relating to the zoning of maternity group homes. (Formerly HSB 516.) Effective date: 07/01/2024.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://www.legis.iowa.gov/docs/publications/LGE/90/attachments/HF2276.html"
+   },
+   "2023-HF2388": {
+    "number": "HF 2388",
+    "title": "A bill for an act relating to the regulation of styles and materials used for residential building exteriors. (Formerly HSB 619.) Effective date: 07/01/2024.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://www.legis.iowa.gov/docs/publications/LGE/90/attachments/HF2388.html"
+   },
+   "2023-HF2390": {
+    "number": "HF 2390",
+    "title": "A bill for an act relating to certain powers and duties of the department of inspections, appeals, and licensing including confidentiality of information and records, and dependent adult abuse, and making penalties applicable. (Formerly HSB 596.) Effective date: 07/01/2024.",
+    "screened_by": "review: passed omnibus and inspections acts that may touch building codes (national electrical code, building code administration)",
+    "verdict": "read",
+    "url": "https://www.legis.iowa.gov/docs/publications/LGE/90/attachments/HF2390.html"
+   },
+   "2023-HF2686": {
+    "number": "HF 2686",
+    "title": "A bill for an act relating to the organization, structure, and functions of state and local governments, providing for salaries of certain state officers, making statutory corrections, resolving inconsistencies, removing ambiguities, and including effective date provisions. (Formerly HF 2550, HSB 664.) Effective date: 06/21/2024, 07/01/2024.",
+    "screened_by": "hand reading of passed titles: possible housing supply lever (building code, land use, local regulation, housing tax credits or programs)",
+    "verdict": "read",
+    "url": "https://www.legis.iowa.gov/docs/publications/LGE/90/attachments/HF2686.html"
+   },
+   "2023-HF318": {
+    "number": "HF 318",
+    "title": "A bill for an act relating to certain filing deadlines for property tax credits available to certain elderly, disabled, and low-income persons and credits for manufactured or mobile home taxes and including effective date and applicability provisions. (Formerly HSB 93.) Effective date: 05/26/2023. Applicability date: 07/01/2023.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://www.legis.iowa.gov/docs/publications/LGE/90/attachments/HF318.html"
+   },
+   "2023-HF337": {
+    "number": "HF 337",
+    "title": "A bill for an act relating to the use of certain refrigerants. (Formerly HSB 148.) Effective date: 07/01/2023.",
+    "screened_by": "hand reading of passed titles: possible housing supply lever (building code, land use, local regulation, housing tax credits or programs)",
+    "verdict": "read",
+    "url": "https://www.legis.iowa.gov/docs/publications/LGE/90/attachments/HF337.html"
+   },
+   "2023-HF605": {
+    "number": "HF 605",
+    "title": "A bill for an act relating to energy benchmarking requirements for private properties. (Formerly HSB 216.) Effective date: 07/01/2023.",
+    "screened_by": "hand reading of passed titles: possible housing supply lever (building code, land use, local regulation, housing tax credits or programs)",
+    "verdict": "read",
+    "url": "https://www.legis.iowa.gov/docs/publications/LGE/90/attachments/HF605.html"
+   },
+   "2023-HF718": {
+    "number": "HF 718",
+    "title": "A bill for an act relating to local government property taxes, financial authority, operations, and budgets, modifying certain transit funding, property tax credits and exemptions, and appropriations, requiring certain information related to property taxation to be provided to property owners and taxpayers, modifying provisions relating to fees for driver's licenses and nonoperator's identification cards, modifying provisions relating to certain writing fees, modifying certain bonding procedures, making penalties applicable, and including effective date, applicability, and retroactive applicability provisions. (Formerly HF 1.) Effective date: 05/04/2023, 07/01/2023, 07/01/2024. Applicability date: 01/01/2023, 07/01/2023, 07/01/2024.",
+    "screened_by": "hand reading of passed titles: possible housing supply lever (building code, land use, local regulation, housing tax credits or programs)",
+    "verdict": "read",
+    "url": "https://www.legis.iowa.gov/docs/publications/LGE/90/attachments/HF718.html"
+   },
+   "2023-SF2268": {
+    "number": "SF 2268",
+    "title": "A bill for an act relating to assistance animals and service animals, including reasonable accommodations for housing and requirements for findings of disabilities. Effective date: 07/01/2024.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://www.legis.iowa.gov/docs/publications/LGE/90/attachments/SF2268.html"
+   },
+   "2023-SF2387": {
+    "number": "SF 2387",
+    "title": "A bill for an act relating to the duties of the Iowa finance authority. (Formerly SSB 3118.) Effective date: 07/01/2024.",
+    "screened_by": "hand reading of passed titles: possible housing supply lever (building code, land use, local regulation, housing tax credits or programs)",
+    "verdict": "read",
+    "url": "https://www.legis.iowa.gov/docs/publications/LGE/90/attachments/SF2387.html"
+   },
+   "2023-SF2432": {
+    "number": "SF 2432",
+    "title": "A bill for an act relating to and making appropriations for the economic development of the state, including to the economic development authority, the Iowa finance authority, the public employment relations board, the department of workforce development, and the state board of regents and certain regents institutions. (Formerly SSB 3198.) Effective date: 07/01/2024.",
+    "screened_by": "hand reading of passed titles: possible housing supply lever (building code, land use, local regulation, housing tax credits or programs)",
+    "verdict": "read",
+    "url": "https://www.legis.iowa.gov/docs/publications/LGE/90/attachments/SF2432.html"
+   },
+   "2023-SF455": {
+    "number": "SF 455",
+    "title": "A bill for an act relating to the regulation of topsoil and storm water at construction sites. (Formerly SF 34.) Effective date: 07/01/2024.",
+    "screened_by": "hand reading of passed titles: possible housing supply lever (building code, land use, local regulation, housing tax credits or programs)",
+    "verdict": "read",
+    "url": "https://www.legis.iowa.gov/docs/publications/LGE/90/attachments/SF455.html"
+   },
+   "2023-SF559": {
+    "number": "SF 559",
+    "title": "A bill for an act relating to and making appropriations for the economic development of the state, including to the economic development authority, the Iowa finance authority, the public employment relations board, the department of workforce development, and the state board of regents and certain regents institutions, and modifying the housing renewal pilot program and provisions related to regional industry sector partnerships, the apprenticeship training program, and new jobs training agreements. (Formerly SSB 1211.) Effective date: 07/01/2023.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://www.legis.iowa.gov/docs/publications/LGE/90/attachments/SF559.html"
+   },
+   "2023-SF575": {
+    "number": "SF 575",
+    "title": "A bill for an act relating to the economic development authority, including renewable chemical production, workforce housing, and innovation fund tax credits, the Iowa wine, beer, and spirits promotion board, and the beer and liquor control fund, and including applicability provisions. (Formerly SF 408, SSB 1087.) Effective date: 07/01/2023. Applicability date: 06/30/2023, 07/01/2023.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://www.legis.iowa.gov/docs/publications/LGE/90/attachments/SF575.html"
+   },
+   "2025-HF2297": {
+    "number": "HF 2297",
+    "title": "A bill for an act relating to radon mitigation in residential buildings. (Formerly HF 82.) Effective date: 07/01/2026.",
+    "screened_by": "hand reading of passed titles: possible housing supply lever (building code, land use, local regulation, housing tax credits or programs)",
+    "verdict": "read",
+    "url": "https://www.legis.iowa.gov/docs/publications/LGE/91/attachments/HF2297.html"
+   },
+   "2025-HF2772": {
+    "number": "HF 2772",
+    "title": "A bill for an act relating to and making appropriations for the economic development of the state, including to the economic development authority, Iowa finance authority, department of workforce development, and state board of regents and certain regents institutions, and codifying the housing renewal program. (Formerly HSB 773.) Effective date: 07/01/2026.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://www.legis.iowa.gov/docs/publications/LGE/91/attachments/HF2772.html"
+   },
+   "2025-HF2799": {
+    "number": "HF 2799",
+    "title": "A bill for an act relating to matters under the purview of the economic development authority, the utilities commission, and the department of education, including creation of the headquarters expansion and development for growth and employment program, and the business incentives for growth program training fund; repeal of the new jobs tax credit program; the major economic growth attraction program; load forecasting and analysis of electric transmission system expansion plans; creation of the electric transmission system expansion planning and analysis and load forecasting fund; the industrial new jobs training program; and establishing the new jobs training program interim study committee; and including effective date provisions. (Formerly HSB 755.) Effective date: 06/02/2026, 07/01/2026.",
+    "screened_by": "hand reading of passed titles: possible housing supply lever (building code, land use, local regulation, housing tax credits or programs)",
+    "verdict": "read",
+    "url": "https://www.legis.iowa.gov/docs/publications/LGE/91/attachments/HF2799.html"
+   },
+   "2025-HF2800": {
+    "number": "HF 2800",
+    "title": "A bill for an act relating to state and local government and finances, including by making, modifying, limiting, or reducing appropriations, distributions, or transfers, authorizing expenditure of unappropriated moneys in special funds, making corrections, and providing for properly related matters including the national electrical code, local civil rights laws, political party state central committees, noxious weeds, nonresident deer hunting licenses, proprietary treatment systems, poultry associations, tax credits, alternative nicotine and vapor products, public assistance programs, judicial branch and county attorney salaries, civil litigation abuse, human trafficking, federal grants and loans notifications, quarterly payments to area education agencies, civic proficiency in higher education, charter schools under the Iowa public employees' retirement system, school district incentives, extracurricular interscholastic eligibility, and levy increases, and including effective date, applicability, and retroactive applicability provisions. (Formerly HSB 784.) Contingent effective date, effective 06/02/2026, 06/19/2026, 07/01/2026, 01/01/2027. Applicability date: 01/01/2026, 05/12/2026, 06/02/2026, 07/01/2026, 07/01/2028.",
+    "screened_by": "review: passed omnibus and inspections acts that may touch building codes (national electrical code, building code administration)",
+    "verdict": "read",
+    "url": "https://www.legis.iowa.gov/docs/publications/LGE/91/attachments/HF2800.html"
+   },
+   "2025-HF652": {
+    "number": "HF 652",
+    "title": "A bill for an act concerning county and city regulation of real property and the powers granted to a board of adjustment. (Formerly HF 415.) Effective date: 07/01/2025.",
+    "screened_by": "hand reading of passed titles: possible housing supply lever (building code, land use, local regulation, housing tax credits or programs)",
+    "verdict": "read",
+    "url": "https://www.legis.iowa.gov/docs/publications/LGE/91/attachments/HF652.html"
+   },
+   "2025-HF776": {
+    "number": "HF 776",
+    "title": "A bill for an act relating to matters under the purview of the department of inspections, appeals, and licensing. (Formerly HSB 176.) Effective date: 07/01/2025.",
+    "screened_by": "review: passed omnibus and inspections acts that may touch building codes (national electrical code, building code administration)",
+    "verdict": "read",
+    "url": "https://www.legis.iowa.gov/docs/publications/LGE/91/attachments/HF776.html"
+   },
+   "2025-HF860": {
+    "number": "HF 860",
+    "title": "A bill for an act prohibiting state and local regulations on fuel-powered equipment based on the equipment's fuel source. (Formerly HSB 214.) Effective date: 07/01/2025.",
+    "screened_by": "hand reading of passed titles: possible housing supply lever (building code, land use, local regulation, housing tax credits or programs)",
+    "verdict": "read",
+    "url": "https://www.legis.iowa.gov/docs/publications/LGE/91/attachments/HF860.html"
+   },
+   "2025-HF975": {
+    "number": "HF 975",
+    "title": "A bill for an act relating to matters under the purview of the economic development authority and the Iowa finance authority including the strategic infrastructure program, brownfield, grayfield, and redevelopment tax credits, community attraction and tourism, vision Iowa, sports tourism marketing, the historic preservation tax credit, homelessness, the title guaranty board, arts and culture, and the Iowa reinvestment Act and including applicability and retroactive applicability provisions. (Formerly HSB 221.) Effective date: 07/01/2025. Applicability date: 07/01/2020, 07/01/2025.",
+    "screened_by": "hand reading of passed titles: possible housing supply lever (building code, land use, local regulation, housing tax credits or programs)",
+    "verdict": "read",
+    "url": "https://www.legis.iowa.gov/docs/publications/LGE/91/attachments/HF975.html"
+   },
+   "2025-SF2289": {
+    "number": "SF 2289",
+    "title": "A bill for an act relating to matters under the purview of the department of inspections, appeals, and licensing, and including effective date provisions. (Formerly SSB 3040.) Effective date: 05/15/2026, 07/01/2026.",
+    "screened_by": "review: passed omnibus and inspections acts that may touch building codes (national electrical code, building code administration)",
+    "verdict": "read",
+    "url": "https://www.legis.iowa.gov/docs/publications/LGE/91/attachments/SF2289.html"
+   },
+   "2025-SF2369": {
+    "number": "SF 2369",
+    "title": "A bill for an act relating to county and city regulation of accessory dwelling units. (Formerly SSB 3070.) Effective date: 07/01/2026.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://www.legis.iowa.gov/docs/publications/LGE/91/attachments/SF2369.html"
+   },
+   "2025-SF2378": {
+    "number": "SF 2378",
+    "title": "A bill for an act relating to the ability of property owners to protest proposed changes in zoning districts. (Formerly SF 2091.) Effective date: 07/01/2026.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://www.legis.iowa.gov/docs/publications/LGE/91/attachments/SF2378.html"
+   },
+   "2025-SF2472": {
+    "number": "SF 2472",
+    "title": "A bill for an act relating to state and local government taxes, fees, financial authority, and budgets, by modifying property assessment provisions, divisions of revenue, and funding from the secure an advanced vision for education fund, establishing a program for first-time homebuyers, modifying and making appropriations, and including effective date, applicability, and retroactive applicability provisions. (Formerly SSB 3001.) Effective date: 05/18/2026, 07/01/2026, 01/01/2027. Applicability date: 01/01/2026, 07/01/2026, 01/01/2027, 07/01/2027, 07/01/2028.",
+    "screened_by": "hand reading of passed titles: possible housing supply lever (building code, land use, local regulation, housing tax credits or programs)",
+    "verdict": "read",
+    "url": "https://www.legis.iowa.gov/docs/publications/LGE/91/attachments/SF2472.html"
+   },
+   "2025-SF588": {
+    "number": "SF 588",
+    "title": "A bill for an act concerning local government notice requirements on certain actions. (Formerly SSB 1116.) Effective date: 07/01/2025.",
+    "screened_by": "hand reading of passed titles: possible housing supply lever (building code, land use, local regulation, housing tax credits or programs)",
+    "verdict": "read",
+    "url": "https://www.legis.iowa.gov/docs/publications/LGE/91/attachments/SF588.html"
+   },
+   "2025-SF592": {
+    "number": "SF 592",
+    "title": "A bill for an act relating to county and city regulation of accessory dwelling units. (Formerly SSB 1182.) Effective date: 07/01/2025.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://www.legis.iowa.gov/docs/publications/LGE/91/attachments/SF592.html"
+   },
+   "2025-SF612": {
+    "number": "SF 612",
+    "title": "A bill for an act relating to state and local taxation and regulations by changing certain tax credits, cigarette and tobacco-related regulations, and certain city budget certification deadlines, providing for penalties, and including retroactive applicability and effective date provisions. (Formerly SSB 1153.) Effective date: 06/06/2025, 07/01/2025. Applicability date: 01/01/2025.",
+    "screened_by": "hand reading of passed titles: possible housing supply lever (building code, land use, local regulation, housing tax credits or programs)",
+    "verdict": "read",
+    "url": "https://www.legis.iowa.gov/docs/publications/LGE/91/attachments/SF612.html"
+   },
+   "2025-SF619": {
+    "number": "SF 619",
+    "title": "A bill for an act relating to the natural hazard mitigation financing program, the disaster recovery housing assistance program, the disaster recovery new housing program, post-loss assignment of benefits, the licensing and regulation of adjusters, appraisers, and umpires, and the Iowa economic emergency fund, and providing penalties, making appropriations, and including effective date and applicability provisions. (Formerly SF 591, SSB 1188.) Effective date: 04/22/2025, 07/01/2025. Applicability date: Conditional, 01/01/2024.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://www.legis.iowa.gov/docs/publications/LGE/91/attachments/SF619.html"
+   },
+   "2025-SF645": {
+    "number": "SF 645",
+    "title": "A bill for an act relating to and making appropriations for the economic development of the state, including to the economic development authority, Iowa finance authority, department of workforce development, and the state board of regents and certain regents institutions, and extending the repeal date for the housing renewal pilot program. (Formerly SSB 1236.) Effective date: 07/01/2025.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://www.legis.iowa.gov/docs/publications/LGE/91/attachments/SF645.html"
+   },
+   "2025-SF657": {
+    "number": "SF 657",
+    "title": "A bill for an act related to state taxation and finance and other related matters, by creating, modifying, and eliminating tax credits and tax incentive programs, providing for penalties, and including effective date and retroactive applicability provisions. (Formerly SSB 1205.) Effective date: 06/06/2025, 07/01/2025, 12/31/2025, 01/01/2026. Applicability date: 01/01/2017, 01/01/2025, 01/01/2026.",
+    "screened_by": "hand reading of passed titles: possible housing supply lever (building code, land use, local regulation, housing tax credits or programs)",
+    "verdict": "read",
+    "url": "https://www.legis.iowa.gov/docs/publications/LGE/91/attachments/SF657.html"
+   }
+  },
+  "extra_reads": [
+   {
+    "utc": "2026-12-12T22:18:40Z",
+    "bills": [
+     "2023-HF337",
+     "2023-HF605",
+     "2023-SF455",
+     "2023-HF718",
+     "2023-HF2686",
+     "2023-SF2387",
+     "2023-SF2432",
+     "2025-HF652",
+     "2025-HF975",
+     "2025-HF2297",
+     "2025-HF860",
+     "2025-SF588",
+     "2025-SF2472",
+     "2025-SF657",
+     "2025-HF2799",
+     "2025-SF612"
+    ],
+    "why": "hand reading of passed titles: possible housing supply lever (building code, land use, local regulation, housing tax credits or programs)"
+   },
+   {
+    "utc": "2026-12-12T22:39:10Z",
+    "bills": [
+     "2025-HF2800",
+     "2025-HF776",
+     "2025-SF2289",
+     "2023-HF2390"
+    ],
+    "why": "review: passed omnibus and inspections acts that may touch building codes (national electrical code, building code administration)"
+   }
+  ],
+  "reading": "Read through the guard on 2026-12-12: LegiScan's session lists, master lists and bill records, and the General Assembly's enrolled texts on www.legis.iowa.gov (robots read, root allowed)."
+ },
+ "laws": [
+  {
+   "id": "IA-SF592-2025",
+   "law": "SF 592 (2025), county and city regulation of accessory dwelling units",
+   "citation": "2025 Iowa Acts, SF 592 (enrolled); adds Iowa Code 331.301(27) and 364.3(20)",
+   "session_law": "SF 592 (2025)",
+   "status": "enacted",
+   "enacted": "2025-05-01",
+   "effective_date": "2025-07-01",
+   "effective_basis": "The act has no effective date section, so Iowa's general rule for acts of a regular session (in force July 1 after passage) applies: July 1, 2025. Signed 2025-05-01 (LegiScan's record of the General Assembly's history).",
+   "reach": "every county (Iowa Code 331.301) and every city (Iowa Code 364.3) (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "adu"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Every city and county must allow at least one accessory dwelling unit, attached or detached, on the same lot as a single-family home, up to 1,000 square feet or half the home's size, whichever is larger, and approve a complying permit without discretionary review or hearing on the single-family schedule. It may not apply stricter height, setback, lot size, coverage or density rules than to the home, or require extra parking, owner residence, matching design, separate utility lines where separate metering is possible, or a different impact fee structure; deed restrictions, common interest community rules and state historic building code limits still apply.",
+   "source": {
+    "url": "https://www.legis.iowa.gov/docs/publications/LGE/91/attachments/SF592.html",
+    "retrieved": "2026-12-12",
+    "sha256": "8d6e7a3bcde152cb2c21255d80007769a76e88e8e1c29462b2508db88ce2878d",
+    "text_path": "bills/sources/IA_2025_SF592.txt",
+    "text_sha256": "f5e8d608e9dcd2c7c523446f7c93cce7909f7d432f913f0232b0f280c9f6e3a6",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the mandate",
+     "citation": {
+      "page": 1,
+      "line": 923,
+      "page_end": 1,
+      "line_end": 933,
+      "quote": "A city shall allow a minimum of one accessory dwelling unit"
+     }
+    },
+    {
+     "what": "by-right approval",
+     "citation": {
+      "page": 1,
+      "line": 1507,
+      "page_end": 1,
+      "line_end": 1516,
+      "quote": "A city shall approve an accessory dwelling unit permit application"
+     }
+    },
+    {
+     "what": "no extra parking",
+     "citation": {
+      "page": 1,
+      "line": 1313,
+      "page_end": 1,
+      "line_end": 1321,
+      "quote": "additional parking beyond that required for a single-family residence"
+     }
+    }
+   ],
+   "reason": "The model runs ADU rules only as a scenario lever; no variant carries Iowa's own law, so the current-law path leaves it out. Likely bias: down (a statewide by-right ADU rule in force from the middle of 2025 adds homes the 2023 to 2025 trend does not yet show).",
+   "bias": "down"
+  },
+  {
+   "id": "IA-SF2369-2026",
+   "law": "SF 2369 (2026), county and city regulation of accessory dwelling units",
+   "citation": "2026 Iowa Acts, SF 2369 (enrolled); amends Iowa Code 331.301(29) and 364.3(23)",
+   "session_law": "SF 2369 (2026)",
+   "status": "enacted",
+   "enacted": "2026-04-09",
+   "effective_date": "2026-07-01",
+   "effective_basis": "No effective date section; Iowa's general rule for acts of a regular session puts it in force July 1, 2026. Signed 2026-04-09 (LegiScan's record of the General Assembly's history).",
+   "reach": "every county and every city with zoning (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "adu"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Amends the 2025 ADU rule: it applies in zoning districts where a single-family home is an allowed principal use; the ADU's size excludes unfinished basements and the home's size is its gross living area without garages, decks and unheated porches; and the state historic building code exception is struck, replaced by a rule that in a historic district (for cities, an area of historical significance) the county's historic preservation commission, or the city or its commission, may limit an ADU it finds incongruous with the district, stating its reasons. Deed restrictions and common interest community rules still apply.",
+   "source": {
+    "url": "https://www.legis.iowa.gov/docs/publications/LGE/91/attachments/SF2369.html",
+    "retrieved": "2026-12-12",
+    "sha256": "8bdec76c094273d287fba79752586df5dc4c09075aaf010b4ad12c239f54dd7d",
+    "text_path": "bills/sources/IA_2025_SF2369.txt",
+    "text_sha256": "b4f759af708dccf622e9afd5be550a0a56e27757013fc4e7e4d259cf6752bace",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "county section amended",
+     "citation": {
+      "page": 1,
+      "line": 35,
+      "page_end": 1,
+      "line_end": 42,
+      "quote": "Section 331.301, subsection 29, paragraph a, Code 2026,"
+     }
+    },
+    {
+     "what": "city section amended",
+     "citation": {
+      "page": 1,
+      "line": 422,
+      "page_end": 1,
+      "line_end": 429,
+      "quote": "Section 364.3, subsection 23, paragraph a, Code 2026,"
+     }
+    },
+    {
+     "what": "historic districts",
+     "citation": {
+      "page": 1,
+      "line": 278,
+      "page_end": 1,
+      "line_end": 287,
+      "quote": "historic preservation commission as defined in section 15.445, subsection 2,"
+     }
+    }
+   ],
+   "reason": "An amendment to SF 592, which the path does not carry either. Likely bias: none (it narrows the 2025 rule at the edges).",
+   "bias": "none"
+  },
+  {
+   "id": "IA-SF2378-2026",
+   "law": "SF 2378 (2026), property owner protests of proposed zoning changes",
+   "citation": "2026 Iowa Acts, SF 2378 (enrolled); amends Iowa Code 414.4, 414.7(2) and 657.9(1), repeals 414.5",
+   "session_law": "SF 2378 (2026)",
+   "status": "enacted",
+   "enacted": "2026-06-02",
+   "effective_date": "2026-07-01",
+   "effective_basis": "No effective date section; Iowa's general rule for acts of a regular session puts it in force July 1, 2026. Signed 2026-06-02 (LegiScan's record of the General Assembly's history).",
+   "reach": "every city that zones under Iowa Code chapter 414 (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "land_use"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Repeals Iowa Code section 414.5, the city zoning section on protests of proposed zoning changes (as the act's title states), and lets a council add conditions to a rezoning or site development plan only if the owner agrees to them in writing before the hearing and they are reasonable and meet public needs the change directly causes. It also lets any affected person appeal a board of adjustment variance to the council within 60 days, staying the variance, and lets the council overturn a variance by a two-thirds vote.",
+   "source": {
+    "url": "https://www.legis.iowa.gov/docs/publications/LGE/91/attachments/SF2378.html",
+    "retrieved": "2026-12-12",
+    "sha256": "e972c4f625d9dcbeb2d39dc189a8127bdb901edac277ca6b6e72f76afadde09e",
+    "text_path": "bills/sources/IA_2025_SF2378.txt",
+    "text_sha256": "fc74230dc7d9a88ebfdbef0dcc3c1866cc9fe8b6da7f70ab462cfccb8479e7cf",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the repeal",
+     "citation": {
+      "page": 1,
+      "line": 510,
+      "page_end": 1,
+      "line_end": 515,
+      "quote": "Section 414.5, Code 2026, is repealed."
+     }
+    },
+    {
+     "what": "conditions only by agreement",
+     "citation": {
+      "page": 1,
+      "line": 194,
+      "page_end": 1,
+      "line_end": 207,
+      "quote": "if the additional conditions have been agreed to in writing by the property owner"
+     }
+    },
+    {
+     "what": "variance appeal",
+     "citation": {
+      "page": 1,
+      "line": 286,
+      "page_end": 1,
+      "line_end": 297,
+      "quote": "appeal the decision of the board of adjustment to the city council"
+     }
+    }
+   ],
+   "reason": "A change to rezoning and variance procedure; the model has no lever for it. Likely bias: down (rezonings for housing get easier from the middle of 2026, which the trend cannot show; the variance appeal cuts the other way on single lots).",
+   "bias": "down"
+  },
+  {
+   "id": "IA-HF652-2025",
+   "law": "HF 652 (2025), county and city regulation of real property and board of adjustment powers",
+   "citation": "2025 Iowa Acts, HF 652 (enrolled); adds Iowa Code 335.15(4) and 414.12(4)",
+   "session_law": "HF 652 (2025)",
+   "status": "enacted",
+   "enacted": "2025-04-25",
+   "effective_date": "2025-07-01",
+   "effective_basis": "No effective date section; Iowa's general rule for acts of a regular session puts it in force July 1, 2025. Signed 2025-04-25 (LegiScan's record of the General Assembly's history).",
+   "reach": "every county board of adjustment (Iowa Code 335.15) and city board of adjustment (Iowa Code 414.12) (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "land_use"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Boards of adjustment may grant variances from area, dimensional or other numerical limits, such as minimum lot size, setbacks, height, bulk and off-street parking, where literal enforcement causes the owner practical difficulties unique to the property and not self-created, if the variance does not significantly alter the neighborhood's character.",
+   "source": {
+    "url": "https://www.legis.iowa.gov/docs/publications/LGE/91/attachments/HF652.html",
+    "retrieved": "2026-12-12",
+    "sha256": "0683538ef308bd7fb80c0fc3555e012ab4cd24939181d1ef9c9dd34a9cfa5fe1",
+    "text_path": "bills/sources/IA_2025_HF652.txt",
+    "text_sha256": "1b39cd3b2fdd39402d52e0c4dba5045d867ca2167303318a8ca075d0e6889281",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "county board",
+     "citation": {
+      "page": 1,
+      "line": 42,
+      "page_end": 1,
+      "line_end": 53,
+      "quote": "Section 335.15, Code 2025, is amended by adding the following new subsection:"
+     }
+    },
+    {
+     "what": "city board",
+     "citation": {
+      "page": 1,
+      "line": 230,
+      "page_end": 1,
+      "line_end": 241,
+      "quote": "Section 414.12, Code 2025, is amended by adding the following new subsection:"
+     }
+    }
+   ],
+   "reason": "A case-by-case variance standard; the model has no lever for variances. Likely bias: none (single lots, case by case).",
+   "bias": "none"
+  },
+  {
+   "id": "IA-SF455-2024",
+   "law": "SF 455 (2024), regulation of topsoil and storm water at construction sites",
+   "citation": "2024 Iowa Acts, SF 455 (enrolled); adds Iowa Code 331.301(23) and 364.3(18)",
+   "session_law": "SF 455 (2024)",
+   "status": "enacted",
+   "enacted": "2024-04-10",
+   "effective_date": "2024-07-01",
+   "effective_basis": "No effective date section; Iowa's general rule for acts of a regular session puts it in force July 1, 2024. Signed 2024-04-10 (LegiScan's record of the General Assembly's history).",
+   "reach": "every county (Iowa Code 331.301) and every city (Iowa Code 364.3) (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "site_development"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Cities and counties may not set topsoil rules at construction sites stricter than the state's storm water general permit no. 2, and may not require post-construction storm water flow rates stricter than a five-year storm's existing rate unless the city or county pays the added study, design, equipment and land costs.",
+   "source": {
+    "url": "https://www.legis.iowa.gov/docs/publications/LGE/90/attachments/SF455.html",
+    "retrieved": "2026-12-12",
+    "sha256": "5c7e3cb17835854c5e14ce8810280f261f6a50d3b4b6095e09ee3a83ea303c30",
+    "text_path": "bills/sources/IA_2023_SF455.txt",
+    "text_sha256": "a9723584bd29e05d41b0575144b59c3da2d82f74aba896bb7aaa7b4dec0015ee",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "topsoil rule",
+     "citation": {
+      "page": 1,
+      "line": 687,
+      "page_end": 1,
+      "line_end": 700,
+      "quote": "relating to the preservation, compaction, placement, or depth of topsoil at a construction site"
+     }
+    },
+    {
+     "what": "local pays for stricter rules",
+     "citation": {
+      "page": 1,
+      "line": 466,
+      "page_end": 1,
+      "line_end": 473,
+      "quote": "The county pays for the difference of costs"
+     }
+    }
+   ],
+   "reason": "A cap on local site rules that cuts a development cost; the model has no lever for site rules. Likely bias: down (small: a lower site cost for new subdivisions).",
+   "bias": "down"
+  },
+  {
+   "id": "IA-HF2276-2024",
+   "law": "HF 2276 (2024), zoning of maternity group homes",
+   "citation": "2024 Iowa Acts, HF 2276 (enrolled); creates Iowa Code 414.27",
+   "session_law": "HF 2276 (2024)",
+   "status": "enacted",
+   "enacted": "2024-05-01",
+   "effective_date": "2024-07-01",
+   "effective_basis": "No effective date section; Iowa's general rule for acts of a regular session puts it in force July 1, 2024. Signed 2024-05-01 (LegiScan's record of the General Assembly's history).",
+   "reach": "every city that zones under Iowa Code chapter 414 (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "land_use"
+   ],
+   "treatment": "not_modelled",
+   "reading": "A city must treat a maternity group home (a residential home with services for pregnant women and new mothers with their children) as a residential, permitted use in all residential zones, including single-family zones, without a conditional or special use permit or variance; covenants barring such homes are void.",
+   "source": {
+    "url": "https://www.legis.iowa.gov/docs/publications/LGE/90/attachments/HF2276.html",
+    "retrieved": "2026-12-12",
+    "sha256": "46c46194aa47037302a0549181d6c159080cf1e3732db3bc5b09efa465cc51e0",
+    "text_path": "bills/sources/IA_2023_HF2276.txt",
+    "text_sha256": "1aee3c70551275c75aaf15bbaae37da7892c3f73b618ea876d684a5b24b329a9",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "residential use",
+     "citation": {
+      "page": 1,
+      "line": 193,
+      "page_end": 1,
+      "line_end": 203,
+      "quote": "shall consider a maternity group home a residential use of property"
+     }
+    },
+    {
+     "what": "no special permit",
+     "citation": {
+      "page": 1,
+      "line": 262,
+      "page_end": 1,
+      "line_end": 273,
+      "quote": "obtain a conditional use permit, special use permit, special exception, or variance."
+     }
+    }
+   ],
+   "reason": "A use rule for one kind of group home; the model has no lever for it. Likely bias: none.",
+   "bias": "none"
+  },
+  {
+   "id": "IA-HF2388-2024",
+   "law": "HF 2388 (2024), regulation of styles and materials used for residential building exteriors",
+   "citation": "2024 Iowa Acts, HF 2388 (enrolled); adds Iowa Code 331.301(23) and 414.1(1)(h)",
+   "session_law": "HF 2388 (2024)",
+   "status": "enacted",
+   "enacted": "2024-05-17",
+   "effective_date": "2024-07-01",
+   "effective_basis": "No effective date section; Iowa's general rule for acts of a regular session puts it in force July 1, 2024. Signed 2024-05-17 (LegiScan's record of the General Assembly's history).",
+   "reach": "every county and every city, for residential buildings of up to twelve units outside historic, common interest and overlay areas (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "building_code"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Cities and counties may not prohibit or limit a specific style of exterior cladding or finish material for residential buildings (homes, townhouses, condominiums and apartments of up to twelve units) more strictly than the state building code, except in historic districts or landmarks, common interest communities and overlay or special purpose districts.",
+   "source": {
+    "url": "https://www.legis.iowa.gov/docs/publications/LGE/90/attachments/HF2388.html",
+    "retrieved": "2026-12-12",
+    "sha256": "ec3347142bf17fae74e507321deb3f87b26816f467a6e4462c3c64d36cc7030a",
+    "text_path": "bills/sources/IA_2023_HF2388.txt",
+    "text_sha256": "3370b847a2fdd0a7e39fa37ed122f6a9bf215b3a5e8398ed9e8e69c132981df9",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "county rule",
+     "citation": {
+      "page": 1,
+      "line": 55,
+      "page_end": 1,
+      "line_end": 65,
+      "quote": "A county shall not adopt, enforce, or otherwise administer an ordinance,"
+     }
+    },
+    {
+     "what": "exceptions",
+     "citation": {
+      "page": 1,
+      "line": 112,
+      "page_end": 1,
+      "line_end": 120,
+      "quote": "This section does not prohibit a county from regulating"
+     }
+    }
+   ],
+   "reason": "A limit on local design rules; the model has no lever for exterior material rules. Likely bias: none (a small cost effect).",
+   "bias": "none"
+  },
+  {
+   "id": "IA-HF337-2023",
+   "law": "HF 337 (2023), use of certain refrigerants",
+   "citation": "2023 Iowa Acts, HF 337 (enrolled); creates Iowa Code 103A.24",
+   "session_law": "HF 337 (2023)",
+   "status": "enacted",
+   "enacted": "2023-03-22",
+   "effective_date": "2023-07-01",
+   "effective_basis": "No effective date section; Iowa's general rule for acts of a regular session puts it in force July 1, 2023. Signed 2023-03-22 (LegiScan's record of the General Assembly's history).",
+   "reach": "every building regulation in Iowa (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "building_code"
+   ],
+   "treatment": "not_modelled",
+   "reading": "No building regulation may prohibit or limit a refrigerant that federal rules designate acceptable, if the equipment is listed and installed under the federal safety standards.",
+   "source": {
+    "url": "https://www.legis.iowa.gov/docs/publications/LGE/90/attachments/HF337.html",
+    "retrieved": "2026-12-12",
+    "sha256": "8b6924ba787e774cea98353a3eaf95c1be1e6cf21e43f9288281f1fbf6656116",
+    "text_path": "bills/sources/IA_2023_HF337.txt",
+    "text_sha256": "a2bd76d7ed462744154b0fdd3102fac7986dcfc9f3b541848988f10dc223ec77",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the rule",
+     "citation": {
+      "page": 1,
+      "line": 45,
+      "page_end": 1,
+      "line_end": 58,
+      "quote": "a building regulation shall not prohibit or otherwise limit the use of a refrigerant"
+     }
+    }
+   ],
+   "reason": "A rule on refrigerants in building codes; the model has no lever for it. Likely bias: none.",
+   "bias": "none"
+  },
+  {
+   "id": "IA-HF2800-2026",
+   "law": "HF 2800 (2026), state and local government and finances, Division III (national electrical code)",
+   "citation": "2026 Iowa Acts, HF 2800 (enrolled), Division III; adds Iowa Code 103.1(12A), creates 103.1B and 103.1C",
+   "session_law": "HF 2800 (2026)",
+   "status": "enacted",
+   "enacted": "2026-06-02",
+   "effective_date": "2026-06-02",
+   "effective_basis": "Sec. 39: Division III takes effect on enactment. Signed with item vetoes 2026-06-02 (LegiScan's record of the General Assembly's history); the governor's item veto reaches only items of an appropriation bill (Iowa Constitution, article III, section 16), and Division III appropriates nothing. Sec. 38 repeals 103.1(12A) and 103.1B once the electrical examining board adopts the 2026 national electrical code.",
+   "reach": "every political subdivision's electrical code and the state electrical examining board (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "building_code"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Sets the 2023 national electrical code as Iowa's electrical code with changes for homes, among them no arc-fault circuit interrupters required in one-family and two-family dwellings and townhouses, fewer ground-fault protection requirements in kitchens, and none for sump pump or refrigerator receptacles; no political subdivision may adopt a local electrical code more restrictive than the national electrical code, and the board must study consumer cost before adopting changes.",
+   "source": {
+    "url": "https://www.legis.iowa.gov/docs/publications/LGE/91/attachments/HF2800.html",
+    "retrieved": "2026-12-12",
+    "sha256": "91d2fb631f3233e1cb0c23587480f5cbcf037d469513257fcc3f0b7b43cb872d",
+    "text_path": "bills/sources/IA_2025_HF2800_excerpt_IA-HF2800-2026.txt",
+    "text_sha256": "0f679a2f9b2e99adaaba63b614dd30de180573c9df3dda9a92edc27b371fbd2c",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)",
+    "excerpt_label": "lines around the quotes, 394 of 10980 lines",
+    "full_text_sha256": "29a9e876d36a1cbc64f9cf1d598556bd05f493af769c9b1ff05f4ac91ffdb094"
+   },
+   "quotes": [
+    {
+     "what": "no arc-fault rule",
+     "citation": {
+      "page": 1,
+      "line": 3948,
+      "page_end": 1,
+      "line_end": 3959,
+      "quote": "arc-fault circuit interrupters shall not be required for one-family and two-family dwellings"
+     }
+    },
+    {
+     "what": "local codes",
+     "citation": {
+      "page": 1,
+      "line": 4291,
+      "page_end": 1,
+      "line_end": 4302,
+      "quote": "subdivision shall not adopt a local electrical code that is more restrictive"
+     }
+    },
+    {
+     "what": "effective date",
+     "citation": {
+      "page": 1,
+      "line": 4461,
+      "page_end": 1,
+      "line_end": 4470,
+      "quote": "Sec. 39. EFFECTIVE DATE. This division of this Act, being"
+     }
+    }
+   ],
+   "reason": "A building code cost rule for new homes; the model has no lever for it. Likely bias: none (a small cost per home).",
+   "bias": "none"
+  },
+  {
+   "id": "IA-HF2297-2026",
+   "law": "HF 2297 (2026), radon mitigation in residential buildings",
+   "citation": "2026 Iowa Acts, HF 2297 (enrolled); creates Iowa Code 103A.8E, amends 103A.10(4)",
+   "session_law": "HF 2297 (2026)",
+   "status": "enacted",
+   "enacted": "2026-05-19",
+   "effective_date": "2026-07-01",
+   "effective_basis": "No effective date section; Iowa's general rule for acts of a regular session puts it in force July 1, 2026; the requirement reaches construction begun after the commissioner adds it to the state building code. Signed 2026-05-19 (LegiScan's record of the General Assembly's history).",
+   "reach": "all new single-family and two-family construction under the state building code (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "building_code"
+   ],
+   "treatment": "not_modelled",
+   "reading": "The state building code must require a passive radon mitigation method (appendix AF of the 2021 International Residential Code) in new single-family and two-family homes begun after the requirement is adopted, and that provision applies to all such construction in the state.",
+   "source": {
+    "url": "https://www.legis.iowa.gov/docs/publications/LGE/91/attachments/HF2297.html",
+    "retrieved": "2026-12-12",
+    "sha256": "409f8eb43f983f12e9f4d8e34c30a9e0cf002b6a3e7ab6b84e623caf61d9c027",
+    "text_path": "bills/sources/IA_2025_HF2297.txt",
+    "text_sha256": "ee5ae7e676f7c03be9047b360de758c9609889d3aba66e0eee6e8f24a452c4f0",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the requirement",
+     "citation": {
+      "page": 1,
+      "line": 53,
+      "page_end": 1,
+      "line_end": 63,
+      "quote": "new single-family or two-family residential construction must include a passive method"
+     }
+    }
+   ],
+   "reason": "A building code cost on new homes; the model has no lever for it. Likely bias: none (a small cost per home).",
+   "bias": "none"
+  },
+  {
+   "id": "IA-HF718-2023",
+   "law": "HF 718 (2023), local government property taxes, Division VII (property tax benefits and incentives)",
+   "citation": "2023 Iowa Acts, HF 718 (enrolled), Division VII; creates Iowa Code 404.3C and 404.3D",
+   "session_law": "HF 718 (2023)",
+   "status": "enacted",
+   "enacted": "2023-05-04",
+   "effective_date": "2024-07-01",
+   "effective_basis": "Sec. 59: Division VII takes effect July 1, 2024. Signed 2023-05-04 (LegiScan's record of the General Assembly's history).",
+   "reach": "every city and county urban revitalization area under Iowa Code chapter 404 (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "tax_abatement"
+   ],
+   "treatment": "not_modelled",
+   "reading": "For revitalization areas created on or after July 1, 2024, and first-year exemption applications filed from that day in existing areas, the local property tax exemption for residential property no longer applies to school district levies (Iowa Code 404.3D).",
+   "source": {
+    "url": "https://www.legis.iowa.gov/docs/publications/LGE/90/attachments/HF718.html",
+    "retrieved": "2026-12-12",
+    "sha256": "d921bb1737999b094a379fa75744ef99abce91c73cae33bb34413eb05641d51b",
+    "text_path": "bills/sources/IA_2023_HF718_excerpt_IA-HF718-2023.txt",
+    "text_sha256": "3d616f193e2600c91ff507b84e555e18c442cb812a12193d35828c37e8407996",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)",
+    "excerpt_label": "lines around the quotes, 146 of 24113 lines",
+    "full_text_sha256": "7ce98f48823341d2407ed93bbad07c55ba8ca1e2a2c880e1694649aa6dcc8e1e"
+   },
+   "quotes": [
+    {
+     "what": "the cut",
+     "citation": {
+      "page": 1,
+      "line": 11084,
+      "page_end": 1,
+      "line_end": 11095,
+      "quote": "shall not apply to property tax levies imposed by a school district."
+     }
+    },
+    {
+     "what": "effective date",
+     "citation": {
+      "page": 1,
+      "line": 11096,
+      "page_end": 1,
+      "line_end": 11109,
+      "quote": "Sec. 59. EFFECTIVE DATE. This division of this Act takes effect July 1, 2024."
+     }
+    }
+   ],
+   "reason": "A cut to an opt-in local tax incentive often used for new homes; the model has no lever for local tax abatements. Likely bias: unknown (smaller abatements where cities use them, size not known).",
+   "bias": "unknown"
+  },
+  {
+   "id": "IA-SF2472-2026",
+   "law": "SF 2472 (2026), state and local government taxes, fees, financial authority and budgets, Divisions VIII, XIII and XVII",
+   "citation": "2026 Iowa Acts, SF 2472 (enrolled), Divisions VIII, XIII and XVII; amends Iowa Code 404.3A, 404.3D, 403.17 and 403.19, repeals 403.22",
+   "session_law": "SF 2472 (2026)",
+   "status": "enacted",
+   "enacted": "2026-05-18",
+   "effective_date": "2026-05-18",
+   "effective_basis": "Sec. 106 and Sec. 117: Divisions XIII and XVII take effect on enactment (signed 2026-05-18, LegiScan's record of the General Assembly's history); Sec. 81 puts Division VIII's changes to 404.3A and 404.3D in force January 1, 2027.",
+   "reach": "every city and county using urban revitalization (Iowa Code chapter 404) or urban renewal (Iowa Code chapter 403) (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "tax_abatement"
+   ],
+   "treatment": "not_modelled",
+   "reading": "From January 1, 2027 the school levy carve-out and the residential development area exemption also cover multiresidential property; for taxes due in fiscal years from July 1, 2027, school taxes on exempt residential property in both a revitalization and an urban renewal area go to the school district instead of the urban renewal fund; and Iowa Code 403.22, the urban renewal section for low and moderate income housing, is repealed, though tax increment may still be used to provide such housing under 403.19 as amended.",
+   "source": {
+    "url": "https://www.legis.iowa.gov/docs/publications/LGE/91/attachments/SF2472.html",
+    "retrieved": "2026-12-12",
+    "sha256": "5dbc6a098ca98e3d5737e831ac9c8ebce6762fae9a39e645657bf671b04acf8b",
+    "text_path": "bills/sources/IA_2025_SF2472_excerpt_IA-SF2472-2026.txt",
+    "text_sha256": "bfa51b4b44c2c72ca74f008d013a3b8976e14f9ead70da51aeccc1870eaef400",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)",
+    "excerpt_label": "lines around the quotes, 354 of 25398 lines",
+    "full_text_sha256": "6071571fd0a141cb61ac986271bdad174dc74f422311df67d7a30481cd2f8747"
+   },
+   "quotes": [
+    {
+     "what": "multiresidential",
+     "citation": {
+      "page": 1,
+      "line": 8560,
+      "page_end": 1,
+      "line_end": 8566,
+      "quote": "404.3D Exemptions for residential and multiresidential property."
+     }
+    },
+    {
+     "what": "repeal",
+     "citation": {
+      "page": 1,
+      "line": 14430,
+      "page_end": 1,
+      "line_end": 14438,
+      "quote": "Sec. 104. REPEAL. Section 403.22, Code 2026, is repealed."
+     }
+    },
+    {
+     "what": "effective date",
+     "citation": {
+      "page": 1,
+      "line": 14523,
+      "page_end": 1,
+      "line_end": 14536,
+      "quote": "Sec. 106. EFFECTIVE DATE. This division of this Act, being deemed of immediate importance,"
+     }
+    }
+   ],
+   "reason": "Changes to opt-in local tax tools; the model has no lever for local tax abatements or tax increment financing. Likely bias: unknown.",
+   "bias": "unknown"
+  },
+  {
+   "id": "IA-SF575-2023",
+   "law": "SF 575 (2023), economic development authority tax credits, Division I (workforce housing project types)",
+   "citation": "2023 Iowa Acts, SF 575 (enrolled), Division I, Sec. 11; amends Iowa Code 15.353(2)(d)",
+   "session_law": "SF 575 (2023)",
+   "status": "enacted",
+   "enacted": "2023-06-01",
+   "effective_date": "2023-07-01",
+   "effective_basis": "Sec. 11 carries no effective date (Sec. 17 sets applicability for other sections only), so Iowa's general rule for acts of a regular session puts it in force July 1, 2023. Signed 2023-06-01 (LegiScan's record of the General Assembly's history).",
+   "reach": "the state workforce housing tax incentives program (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "housing_tax_credit"
+   ],
+   "treatment": "not_modelled",
+   "reading": "The enrolled text strikes the words limiting greenfield development to housing projects in small cities and inserts construction of new dwelling units at a greenfield site as a qualifying project type, so greenfield new construction can qualify for the workforce housing tax incentives in any city.",
+   "source": {
+    "url": "https://www.legis.iowa.gov/docs/publications/LGE/90/attachments/SF575.html",
+    "retrieved": "2026-12-12",
+    "sha256": "a94fd744350e977c6359095b3cbc7208f2598b3587047359cf6532e2a9d5551d",
+    "text_path": "bills/sources/IA_2023_SF575_excerpt_IA-SF575-2023.txt",
+    "text_sha256": "cc51e86a0ece3d50334d909c95b4814688aa3e0bf7585385eed22e41e317fa53",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)",
+    "excerpt_label": "lines around the quotes, 129 of 2305 lines",
+    "full_text_sha256": "53c2f29e13e0133bb9a3e96505237e610b5de748bb78287ae0a385574220b326"
+   },
+   "quotes": [
+    {
+     "what": "new project type",
+     "citation": {
+      "page": 1,
+      "line": 1533,
+      "page_end": 1,
+      "line_end": 1541,
+      "quote": "Construction of new dwelling units at a greenfield site."
+     }
+    }
+   ],
+   "reason": "A wider set of projects for a capped state incentive the model's housing tax credit line does not include (that line is built but not adopted). Likely bias: none (the yearly cap is unchanged, so more eligible projects share the same credits).",
+   "bias": "none"
+  },
+  {
+   "id": "IA-SF657-2025",
+   "law": "SF 657 (2025), state taxation and tax credits, Divisions I and II (economic development tax credit limits)",
+   "citation": "2025 Iowa Acts, SF 657 (enrolled), Divisions I and II; amends Iowa Code 15.119 and 15.354(2) and (4)",
+   "session_law": "SF 657 (2025)",
+   "status": "enacted",
+   "enacted": "2025-06-06",
+   "effective_date": "2025-07-01",
+   "effective_basis": "Divisions I and II carry no effective date section; Iowa's general rule for acts of a regular session puts them in force July 1, 2025. Signed 2025-06-06 (LegiScan's record of the General Assembly's history).",
+   "reach": "the state workforce housing tax incentives program (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "housing_tax_credit"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Replaces the workforce housing tax incentives program's yearly award cap ($35 million, $17.5 million of it for small cities) with $39.5 million in fiscal 2026, $36.5 million in fiscal 2027 and $35 million after, half reserved for small-city projects, with at most $1 million per project and added scoring points for communities without a recent award or with new business incentives.",
+   "source": {
+    "url": "https://www.legis.iowa.gov/docs/publications/LGE/91/attachments/SF657.html",
+    "retrieved": "2026-12-12",
+    "sha256": "bdc55fb1fae8defc3a0c2a3bbc06eac6ab3a8d828e9d41a20afe2026fa2ba049",
+    "text_path": "bills/sources/IA_2025_SF657_excerpt_IA-SF657-2025.txt",
+    "text_sha256": "26bb88c1566b5aa376b0571837cfe98851d59a073ddafcf6b169a271be957b33",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)",
+    "excerpt_label": "lines around the quotes, 216 of 21547 lines",
+    "full_text_sha256": "af29d65345de8bd7bc45d861d6c7a41bfb8f879960e7609c6f9975f3fe02c3b5"
+   },
+   "quotes": [
+    {
+     "what": "fiscal 2026 cap",
+     "citation": {
+      "page": 1,
+      "line": 1646,
+      "page_end": 1,
+      "line_end": 1654,
+      "quote": "in excess of thirty-nine million five hundred thousand dollars."
+     }
+    },
+    {
+     "what": "small-city share",
+     "citation": {
+      "page": 1,
+      "line": 1729,
+      "page_end": 1,
+      "line_end": 1741,
+      "quote": "fifty percent of the allocation available in each fiscal year shall be reserved"
+     }
+    }
+   ],
+   "reason": "A state housing incentive the model's housing tax credit line does not include (that line is built but not adopted). Likely bias: unknown (a restructured cap on an existing incentive).",
+   "bias": "unknown"
+  },
+  {
+   "id": "IA-SF619-2025",
+   "law": "SF 619 (2025), natural hazard mitigation financing and disaster recovery housing programs, Divisions II, III and VIII",
+   "citation": "2025 Iowa Acts, SF 619 (enrolled), Divisions II, III and VIII; amends Iowa Code 16.57B to 16.57D, 422.7 and 422.35",
+   "session_law": "SF 619 (2025)",
+   "status": "enacted",
+   "enacted": "2025-04-22",
+   "effective_date": "2025-04-22",
+   "effective_basis": "Sec. 25 and Sec. 86: Divisions III and VIII take effect on enactment (signed 2025-04-22, LegiScan's record of the General Assembly's history); Division II carries no date, so July 1, 2025 under Iowa's general rule.",
+   "reach": "the state disaster recovery housing programs (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "public_funding"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Excludes state disaster recovery new housing grants applied for from August 20 to December 31, 2024 from state income tax, appropriates $11.6 million for fiscal 2025 to the disaster recovery housing assistance fund, and lets that program give grants, loans or forgivable loans to owners or renters of homes damaged by disasters since June 16, 2021, as the governor's proclamation specifies.",
+   "source": {
+    "url": "https://www.legis.iowa.gov/docs/publications/LGE/91/attachments/SF619.html",
+    "retrieved": "2026-12-12",
+    "sha256": "cdacf9808293541969ecc32c8c6ec28fc04f0ecaab4a602c3f6d117ffcf4158a",
+    "text_path": "bills/sources/IA_2025_SF619_excerpt_IA-SF619-2025.txt",
+    "text_sha256": "eca2c5abba2ced9969c6f6c81395c9bcc0495b02f3cc201b535f0eb9e1c3a7b7",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)",
+    "excerpt_label": "lines around the quotes, 262 of 27587 lines",
+    "full_text_sha256": "1b15f62ce31dde0e218e92da7e130ccf4a6dd7398b3df68e1b6a9778e42557d3"
+   },
+   "quotes": [
+    {
+     "what": "new housing grants",
+     "citation": {
+      "page": 1,
+      "line": 4428,
+      "page_end": 1,
+      "line_end": 4440,
+      "quote": "qualifying state disaster recovery new housing grant issued to an individual or business"
+     }
+    },
+    {
+     "what": "the fund",
+     "citation": {
+      "page": 1,
+      "line": 27414,
+      "page_end": 1,
+      "line_end": 27422,
+      "quote": "disaster recovery housing assistance fund created in section 16.57B:"
+     }
+    }
+   ],
+   "reason": "Disaster recovery money for damaged and new homes; the model has no lever for it. Likely bias: none (small and tied to past disasters).",
+   "bias": "none"
+  },
+  {
+   "id": "IA-HF2772-2026",
+   "law": "HF 2772 (2026), economic development appropriations, Division II (housing renewal program)",
+   "citation": "2026 Iowa Acts, HF 2772 (enrolled), Division II; creates Iowa Code 16.52",
+   "session_law": "HF 2772 (2026)",
+   "status": "enacted",
+   "enacted": "2026-06-02",
+   "effective_date": "2026-07-01",
+   "effective_basis": "No effective date section for Division II; Iowa's general rule for acts of a regular session puts it in force July 1, 2026. Signed 2026-06-02 (LegiScan's record of the General Assembly's history).",
+   "reach": "the state housing renewal program run through the Iowa finance authority (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "public_funding"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Makes the housing renewal pilot a standing program: the finance authority funds a nonprofit affiliate that gives cities, counties and nonprofits money to acquire, rehabilitate and resell ownership homes to buyers at or under 120% of area median income, or to demolish blighted structures and redevelop ownership units; the act appropriates $550,000 for fiscal 2027.",
+   "source": {
+    "url": "https://www.legis.iowa.gov/docs/publications/LGE/91/attachments/HF2772.html",
+    "retrieved": "2026-12-12",
+    "sha256": "5941786688d51876cd055f24272a7edf4da5a502cc7bce328410d296123bc1a3",
+    "text_path": "bills/sources/IA_2025_HF2772_excerpt_IA-HF2772-2026.txt",
+    "text_sha256": "a43220944400330993b3e6d9c508565e1603c54131ad329a3554a0d74c251793",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)",
+    "excerpt_label": "lines around the quotes, 256 of 7122 lines",
+    "full_text_sha256": "31b7b4b329fd887c26a684d70c437e671ead549c69128a60b02360fd24b088ba"
+   },
+   "quotes": [
+    {
+     "what": "new section",
+     "citation": {
+      "page": 1,
+      "line": 6247,
+      "page_end": 1,
+      "line_end": 6250,
+      "quote": "16.52 Housing renewal program."
+     }
+    },
+    {
+     "what": "uses",
+     "citation": {
+      "page": 1,
+      "line": 6537,
+      "page_end": 1,
+      "line_end": 6548,
+      "quote": "only for purposes of the acquisition, rehabilitation, and resale of ownership units;"
+     }
+    }
+   ],
+   "reason": "A small state grant for ownership homes, mostly rehabilitation; the model has no lever for it. Likely bias: none.",
+   "bias": "none"
+  }
+ ],
+ "review": {
+  "by": "independent review agent (f7/law lane)",
+  "date": "2026-12-12",
+  "checked": "Read all 721 passed titles of the 2023 to 2026 sessions and four more enrolled texts through the guard (HF 2390 of 2024, HF 776 of 2025, SF 2289 and HF 2800 of 2026). Read every ledger text against its entry, rendering the enrolled HTML's strike and underline rules so struck words were not read as law (SF 2369, SF 2378, SF 575, SF 657, SF 2472 and HF 718 depend on it); checked signing dates against LegiScan's history, the July 1 general rule against each act's effective date sections and the title's own effective dates, quotes, benchmark rows and wording.",
+  "verdict": "passed",
+  "corrections": [
+   "Added HF 2800 (2026), Division III: the state electrical code for homes (no arc-fault breakers in one-family and two-family dwellings) and a bar on local electrical codes stricter than the national code, as a not modelled building code law; the draft had missed it.",
+   "Moved SF 575 (2023) from 'change no lever' to a not modelled housing tax credit law: its enrolled text strikes the small-city limit on greenfield projects and inserts new dwelling construction at a greenfield site, opening it to every city.",
+   "SF 2369 reading now says the state historic building code exception is struck and replaced by a historic district commission rule, and how the home's size is measured; the ADU benchmark differences were rewritten to match.",
+   "SF 2378 reading now includes the new variance appeal to the council (60 days, with stay) and council override by two-thirds.",
+   "SF 2472 reading now dates the school tax change to taxes due from July 1, 2027, and says tax increment may still provide low and moderate income housing under 403.19 after 403.22 is repealed.",
+   "SF 657 reading now says the act replaces an existing $35 million cap (with a $17.5 million small-city share) rather than creating one, and names the new scoring points.",
+   "SF 592 reading adds the bar on stricter placement rules (height, setbacks, lot size, coverage, density).",
+   "Screen result: HF 605 described as a ban on benchmarking rules for private property (the text does not limit it to existing buildings); added the newly read texts set aside."
+  ]
+ },
+ "federal": [
+  {
+   "id": "US-PL119-101-2026",
+   "law": "21st Century ROAD to Housing Act, Sec. 301 (Pub. L. 119-101, 2026-07-11)",
+   "levers": [
+    "manufactured_housing"
+   ],
+   "treatment": "not_modelled",
+   "reason": "Manufactured homes are outside the building-permit measure (they are shipments and placements), so the path does not carry them; the manufactured housing lever (road301) reports them as their own line."
+  },
+  {
+   "id": "US-PL119-21-2025",
+   "law": "Housing credit ceiling raised 12% from 2026 (Pub. L. 119-21 sec. 70422)",
+   "levers": [
+    "housing_tax_credit"
+   ],
+   "treatment": "not_modelled",
+   "reason": "The housing tax credit line is built but not adopted (limit 34)."
+  }
+ ],
+ "applied": [],
+ "benchmark_register": {
+  "adu": {
+   "status": "state_law",
+   "ledger_id": "IA-SF592-2025",
+   "differs": [
+    "One ADU per single-family lot, capped at 1,000 square feet or half the main home's size, whichever is larger",
+    "Private deed restrictions and common interest community rules may still bar an ADU (local rules may not)",
+    "Until June 30, 2026 the state historic building code could limit an ADU; since July 1, 2026 (SF 2369) a historic district's commission may limit one it finds incongruous",
+    "Since July 1, 2026 (SF 2369) the rule covers only zoning districts where a single-family home is an allowed principal use"
+   ],
+   "note": "Screen: every session from 2023 to 2026.",
+   "citation": "2025 Iowa Acts, SF 592 (enrolled); adds Iowa Code 331.301(27) and 364.3(20)",
+   "effective_date": "2025-07-01",
+   "fetched": true,
+   "source_url": "https://www.legis.iowa.gov/docs/publications/LGE/91/attachments/SF592.html"
+  },
+  "missing_middle": {
+   "status": "none_in_screen",
+   "note": "Screen: every session from 2023 to 2026."
+  },
+  "tod": {
+   "status": "none_in_screen",
+   "note": "Screen: every session from 2023 to 2026."
+  },
+  "parking": {
+   "status": "none_in_screen",
+   "note": "Screen: every session from 2023 to 2026. SF 592 bars extra parking only for an ADU; it does not remove or cap parking minimums."
+  },
+  "fees": {
+   "status": "none_in_screen",
+   "note": "Screen: every session from 2023 to 2026. SF 592 bars a different impact fee structure only for an ADU; it does not cut fees."
+  },
+  "applied_laws": []
+ }
+}

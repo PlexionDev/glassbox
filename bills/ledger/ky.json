@@ -1,0 +1,960 @@
+{
+ "schema_version": 1,
+ "state": "Kentucky",
+ "state_fips": "21",
+ "as_of": "2026-12-12",
+ "decision": "D-439",
+ "experiment": "E-198",
+ "rule": {
+  "start_years": [
+   2023,
+   2024,
+   2025
+  ],
+  "in_history_through": 2019,
+  "last_permit_year": 2025,
+  "text": "The current-law path carries forward the average of the last three permit years, 2023 to 2025, so a law already in force then is partly in it. For each law on a lever the model runs, the path adds only the part of the law's own yearly path, counted from its effective date, that those three years do not already show. A law in force since 2019 or earlier is fully in them and adds nothing. A law that took effect later adds what remains of its ramp-up. Only a statewide mandate with a stated reach, effective date and official source goes inside; any other law is shown as its own line. The path is always shown as the trend plus each law's part, so each law can be seen and removed. The law parts have not been checked against observed permits. Pending bills are never in the ledger."
+ },
+ "screen": {
+  "window": "Every session from 2023 to 2026 (the 2023, 2024, 2025 and 2026 regular sessions; LegiScan lists no special session in the window): every bill LegiScan lists as passed, read for housing laws",
+  "title_screen": "bills/watch/housing_rule.yaml (the bill watch's written rule, titles only) over every bill of the window, then every passed bill's title read by hand for housing laws the rule missed; each passed match's enrolled text and the enrolled text of every passed bill the hand reading named read by hand",
+  "result": "No enacted act touches a lever the model runs for Kentucky. Eight enacted acts touch a housing lever the model does not carry: HB 443 (2024), objective standards applied ministerially to subdivision plats and development plans; HB 388 (2024), a one-year bar on density increases in a consolidated local government's land development code; HB 657 (2024), plats recorded before lots are sold in counties without subdivision rules; HB 160 (2025), qualified manufactured homes allowed in residential zones; HB 321 (2025), planning training and narrower standing to appeal zoning decisions; SB 129 (2025), map amendment review for denser projects and an owner residence rule for leases in single-family zones, both in a county containing a consolidated local government; HB 333 (2026), affordable housing by religious institutions as a permitted use; and HB 607 (2026), an optional lower tax rate on improvements than on land in a consolidated local government's urban service area. Enacted but change no lever: HB 248 (2023) and HB 462 (2024), recovery residence certification; HB 264 (2023, regulatory relief), SB 120 (2023, planned communities), SB 141 (2023, annexation and local revenue), HB 83 (2023, liens and interests in property), SB 52 (2023, county clerk fees; the housing trust fund's share is unchanged), HB 303 and HB 313 (2023, economic development and site programs); HB 18 (2024, source of income and landlord rules), HB 43 (2024, fire protection district hearings), HB 256 (2024, roof strengthening grants and insurance for existing homes), HB 403 (2024, real property boards), HB 456 (2024, sheriff deputies' overtime), HB 472 (2024, receivers for planned communities), HB 478 (2024, demolition waste sites), HB 488 (2024, mortgage amendments), HB 492 (2024, local access to federal tax information), HB 533 and HB 712 (2024, industrial bonds and a regional recreation authority), HB 596 (2024, annexation), SB 259 (2024, a redevelopment partnership's board), SB 164 (2024) and HB 54 (2025, trade licensing hours), HB 40 and HB 563 (2024, water systems); HB 10 (2025, unlawful occupants), HB 27 (2025, yard signs), HB 552 and HB 606 (2025, a trade commission and regional economic development districts), HB 555 (2025, local finance), SB 76 (2025, construction contracts); SB 11 (2026, safe room rebates), SB 20 and SB 192 (2026, local entities), SB 50 (2026, probate and recording fees; the housing trust fund's share is unchanged), HB 392 (2026, local contracts), HB 518 (2026, local business taxes), HB 565 (2026, fire code enforcement), HB 571 (2026, light pollution near farmland), HB 577 (2026, early-stage company programs) and HB 651 (2026, water project funding). No passed bill in the window sets ADU, missing-middle, transit-area, parking or fee rules."
+ },
+ "access": {
+  "channel": "LegiScan API (getSessionList, getMasterList, getBill; data under CC BY 4.0), then the legislature's own text of each passed match",
+  "robots": {
+   "apps.legislature.ky.gov": {
+    "host": "apps.legislature.ky.gov",
+    "robots_url": "https://apps.legislature.ky.gov/robots.txt",
+    "checked_utc": "2026-12-12T21:54:00Z",
+    "verdict": "robots read",
+    "root_allowed": true
+   }
+  },
+  "legiscan_reads": 55,
+  "window": [
+   2023,
+   2026
+  ],
+  "title_rule_sha256": "5041b5d0243071190d4dd0675b1e457c1b109d53849ed3ae199e1c73a7bd2682",
+  "sessions": [
+   {
+    "name": "2023 Regular Session",
+    "year_start": 2023,
+    "year_end": 2023,
+    "special": false,
+    "verdict": "read",
+    "bills": 876,
+    "passed_bills": 176,
+    "title_screen_matches": 6,
+    "passed_matches": 1
+   },
+   {
+    "name": "2024 Regular Session",
+    "year_start": 2024,
+    "year_end": 2024,
+    "special": false,
+    "verdict": "read",
+    "bills": 1218,
+    "passed_bills": 214,
+    "title_screen_matches": 6,
+    "passed_matches": 1
+   },
+   {
+    "name": "2025 Regular Session",
+    "year_start": 2025,
+    "year_end": 2025,
+    "special": false,
+    "verdict": "read",
+    "bills": 1080,
+    "passed_bills": 148,
+    "title_screen_matches": 14,
+    "passed_matches": 2
+   },
+   {
+    "name": "2026 Regular Session",
+    "year_start": 2026,
+    "year_end": 2026,
+    "special": false,
+    "verdict": "read",
+    "bills": 1293,
+    "passed_bills": 192,
+    "title_screen_matches": 26,
+    "passed_matches": 1
+   }
+  ],
+  "texts_read": {
+   "2023-HB248": {
+    "number": "HB 248",
+    "title": "AN ACT relating to recovery housing.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://apps.legislature.ky.gov/law/acts/23RS/documents/0085.pdf"
+   },
+   "2023-HB264": {
+    "number": "HB 264",
+    "title": "AN ACT relating to regulatory relief.",
+    "screened_by": "hand reading of passed titles: possible housing supply lever (land use, building code, local regulation, property, fees)",
+    "verdict": "read",
+    "url": "https://apps.legislature.ky.gov/law/acts/23RS/documents/0122.pdf"
+   },
+   "2023-HB303": {
+    "number": "HB 303",
+    "title": "AN ACT relating to economic development.",
+    "screened_by": "review: passed titles that may carry land use, development fee or housing incentive provisions (real property boards, local fees, local fiscal administration, economic development)",
+    "verdict": "read",
+    "url": "https://apps.legislature.ky.gov/law/acts/23RS/documents/0075.pdf"
+   },
+   "2023-HB313": {
+    "number": "HB 313",
+    "title": "AN ACT relating to economic development.",
+    "screened_by": "review: passed titles that may carry land use, development fee or housing incentive provisions (real property boards, local fees, local fiscal administration, economic development)",
+    "verdict": "read",
+    "url": "https://apps.legislature.ky.gov/law/acts/23RS/documents/0012.pdf"
+   },
+   "2023-HB83": {
+    "number": "HB 83",
+    "title": "AN ACT relating to interests in property.",
+    "screened_by": "hand reading of passed titles: possible housing supply lever (land use, building code, local regulation, property, fees)",
+    "verdict": "read",
+    "url": "https://apps.legislature.ky.gov/law/acts/23RS/documents/0177.pdf"
+   },
+   "2023-SB120": {
+    "number": "SB 120",
+    "title": "AN ACT relating to residential communities.",
+    "screened_by": "hand reading of passed titles: possible housing supply lever (land use, building code, local regulation, property, fees)",
+    "verdict": "read",
+    "url": "https://apps.legislature.ky.gov/law/acts/23RS/documents/0023.pdf"
+   },
+   "2023-SB141": {
+    "number": "SB 141",
+    "title": "AN ACT relating to local governments and declaring an emergency.",
+    "screened_by": "hand reading of passed titles: possible housing supply lever (land use, building code, local regulation, property, fees)",
+    "verdict": "read",
+    "url": "https://apps.legislature.ky.gov/law/acts/23RS/documents/0128.pdf"
+   },
+   "2023-SB52": {
+    "number": "SB 52",
+    "title": "AN ACT relating to the collection of fees in a county containing a consolidated local government.",
+    "screened_by": "review: passed titles that may carry land use, development fee or housing incentive provisions (real property boards, local fees, local fiscal administration, economic development)",
+    "verdict": "read",
+    "url": "https://apps.legislature.ky.gov/law/acts/23RS/documents/0189.pdf"
+   },
+   "2024-HB18": {
+    "number": "HB 18",
+    "title": "AN ACT relating to the rights of property owners and declaring an emergency.",
+    "screened_by": "hand reading of passed titles: possible housing supply lever (land use, building code, local regulation, property, fees)",
+    "verdict": "read",
+    "url": "https://apps.legislature.ky.gov/law/acts/24RS/documents/0003.pdf"
+   },
+   "2024-HB256": {
+    "number": "HB 256",
+    "title": "AN ACT relating to the promotion of stronger homes to resist losses due to catastrophic weather events and making an appropriation therefor.",
+    "screened_by": "hand reading of passed titles: possible housing supply lever (land use, building code, local regulation, property, fees)",
+    "verdict": "read",
+    "url": "https://apps.legislature.ky.gov/law/acts/24RS/documents/0102.pdf"
+   },
+   "2024-HB388": {
+    "number": "HB 388",
+    "title": "AN ACT relating to local government and declaring an emergency.",
+    "screened_by": "hand reading of passed titles: possible housing supply lever (land use, building code, local regulation, property, fees)",
+    "verdict": "read",
+    "url": "https://apps.legislature.ky.gov/law/acts/24RS/documents/0181.pdf"
+   },
+   "2024-HB40": {
+    "number": "HB 40",
+    "title": "AN ACT relating to water and wastewater systems.",
+    "screened_by": "hand reading of passed titles: possible local construction rule or utility connection fee",
+    "verdict": "read",
+    "url": "https://apps.legislature.ky.gov/law/acts/24RS/documents/0206.pdf"
+   },
+   "2024-HB403": {
+    "number": "HB 403",
+    "title": "AN ACT relating to real property boards.",
+    "screened_by": "review: passed titles that may carry land use, development fee or housing incentive provisions (real property boards, local fees, local fiscal administration, economic development)",
+    "verdict": "read",
+    "url": "https://apps.legislature.ky.gov/law/acts/24RS/documents/0182.pdf"
+   },
+   "2024-HB43": {
+    "number": "HB 43",
+    "title": "AN ACT relating to fire protection.",
+    "screened_by": "hand reading of passed titles: possible housing supply lever (land use, building code, local regulation, property, fees)",
+    "verdict": "read",
+    "url": "https://apps.legislature.ky.gov/law/acts/24RS/documents/0092.pdf"
+   },
+   "2024-HB443": {
+    "number": "HB 443",
+    "title": "AN ACT relating to land use.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://apps.legislature.ky.gov/law/acts/24RS/documents/0034.pdf"
+   },
+   "2024-HB456": {
+    "number": "HB 456",
+    "title": "AN ACT relating to counties and declaring an emergency.",
+    "screened_by": "hand reading of passed titles: possible housing supply lever (land use, building code, local regulation, property, fees)",
+    "verdict": "read",
+    "url": "https://apps.legislature.ky.gov/law/acts/24RS/documents/0086.pdf"
+   },
+   "2024-HB462": {
+    "number": "HB 462",
+    "title": "AN ACT relating to recovery residences.",
+    "screened_by": "hand reading of passed titles: possible housing supply lever (land use, building code, local regulation, property, fees)",
+    "verdict": "read",
+    "url": "https://apps.legislature.ky.gov/law/acts/24RS/documents/0132.pdf"
+   },
+   "2024-HB472": {
+    "number": "HB 472",
+    "title": "AN ACT relating to residential planned communities.",
+    "screened_by": "hand reading of passed titles: possible housing supply lever (land use, building code, local regulation, property, fees)",
+    "verdict": "read",
+    "url": "https://apps.legislature.ky.gov/law/acts/24RS/documents/0150.pdf"
+   },
+   "2024-HB478": {
+    "number": "HB 478",
+    "title": "AN ACT relating to construction or demolition waste disposal.",
+    "screened_by": "hand reading of passed titles: possible housing supply lever (land use, building code, local regulation, property, fees)",
+    "verdict": "read",
+    "url": "https://apps.legislature.ky.gov/law/acts/24RS/documents/0113.pdf"
+   },
+   "2024-HB488": {
+    "number": "HB 488",
+    "title": "AN ACT relating to legal instruments.",
+    "screened_by": "review: passed titles that may carry land use, development fee or housing incentive provisions (real property boards, local fees, local fiscal administration, economic development)",
+    "verdict": "read",
+    "url": "https://apps.legislature.ky.gov/law/acts/24RS/documents/0130.pdf"
+   },
+   "2024-HB492": {
+    "number": "HB 492",
+    "title": "AN ACT relating to local fiscal administration.",
+    "screened_by": "review: passed titles that may carry land use, development fee or housing incentive provisions (real property boards, local fees, local fiscal administration, economic development)",
+    "verdict": "read",
+    "url": "https://apps.legislature.ky.gov/law/acts/24RS/documents/0048.pdf"
+   },
+   "2024-HB533": {
+    "number": "HB 533",
+    "title": "AN ACT relating to economic development and declaring an emergency.",
+    "screened_by": "review: passed titles that may carry land use, development fee or housing incentive provisions (real property boards, local fees, local fiscal administration, economic development)",
+    "verdict": "read",
+    "url": "https://apps.legislature.ky.gov/law/acts/24RS/documents/0128.pdf"
+   },
+   "2024-HB563": {
+    "number": "HB 563",
+    "title": "AN ACT relating to public water and wastewater systems, making an appropriation therefor, and declaring an emergency.",
+    "screened_by": "hand reading of passed titles: possible local construction rule or utility connection fee",
+    "verdict": "read",
+    "url": "https://apps.legislature.ky.gov/law/acts/24RS/documents/0185.pdf"
+   },
+   "2024-HB596": {
+    "number": "HB 596",
+    "title": "AN ACT relating to annexation.",
+    "screened_by": "hand reading of passed titles: possible housing supply lever (land use, building code, local regulation, property, fees)",
+    "verdict": "read",
+    "url": "https://apps.legislature.ky.gov/law/acts/24RS/documents/0158.pdf"
+   },
+   "2024-HB657": {
+    "number": "HB 657",
+    "title": "AN ACT relating to transfers of land.",
+    "screened_by": "hand reading of passed titles: possible housing supply lever (land use, building code, local regulation, property, fees)",
+    "verdict": "read",
+    "url": "https://apps.legislature.ky.gov/law/acts/24RS/documents/0205.pdf"
+   },
+   "2024-HB712": {
+    "number": "HB 712",
+    "title": "AN ACT relating to economic development.",
+    "screened_by": "review: passed titles that may carry land use, development fee or housing incentive provisions (real property boards, local fees, local fiscal administration, economic development)",
+    "verdict": "read",
+    "url": "https://apps.legislature.ky.gov/law/acts/24RS/documents/0151.pdf"
+   },
+   "2024-SB164": {
+    "number": "SB 164",
+    "title": "AN ACT relating to building trade professions.",
+    "screened_by": "hand reading of passed titles: possible housing supply lever (land use, building code, local regulation, property, fees)",
+    "verdict": "read",
+    "url": "https://apps.legislature.ky.gov/law/acts/24RS/documents/0022.pdf"
+   },
+   "2024-SB259": {
+    "number": "SB 259",
+    "title": "AN ACT relating to the board of the West End Opportunity Partnership.",
+    "screened_by": "review: passed titles that may carry land use, development fee or housing incentive provisions (real property boards, local fees, local fiscal administration, economic development)",
+    "verdict": "read",
+    "url": "https://apps.legislature.ky.gov/law/acts/24RS/documents/0170.pdf"
+   },
+   "2025-HB10": {
+    "number": "HB 10",
+    "title": "AN ACT relating to the rights of real property owners.",
+    "screened_by": "hand reading of passed titles: possible housing supply lever (land use, building code, local regulation, property, fees)",
+    "verdict": "read",
+    "url": "https://apps.legislature.ky.gov/law/acts/25RS/documents/0063.pdf"
+   },
+   "2025-HB160": {
+    "number": "HB 160",
+    "title": "AN ACT relating to manufactured housing.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://apps.legislature.ky.gov/law/acts/25RS/documents/0154.pdf"
+   },
+   "2025-HB27": {
+    "number": "HB 27",
+    "title": "AN ACT relating to planned communities.",
+    "screened_by": "hand reading of passed titles: possible housing supply lever (land use, building code, local regulation, property, fees)",
+    "verdict": "read",
+    "url": "https://apps.legislature.ky.gov/law/acts/25RS/documents/0032.pdf"
+   },
+   "2025-HB321": {
+    "number": "HB 321",
+    "title": "AN ACT relating to planning and zoning.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://apps.legislature.ky.gov/law/acts/25RS/documents/0083.pdf"
+   },
+   "2025-HB54": {
+    "number": "HB 54",
+    "title": "AN ACT relating to building trade professions.",
+    "screened_by": "hand reading of passed titles: possible housing supply lever (land use, building code, local regulation, property, fees)",
+    "verdict": "read",
+    "url": "https://apps.legislature.ky.gov/law/acts/25RS/documents/0034.pdf"
+   },
+   "2025-HB552": {
+    "number": "HB 552",
+    "title": "AN ACT relating to economic development.",
+    "screened_by": "review: passed titles that may carry land use, development fee or housing incentive provisions (real property boards, local fees, local fiscal administration, economic development)",
+    "verdict": "read",
+    "url": "https://apps.legislature.ky.gov/law/acts/25RS/documents/0109.pdf"
+   },
+   "2025-HB555": {
+    "number": "HB 555",
+    "title": "AN ACT relating to local government financial practices.",
+    "screened_by": "hand reading of passed titles: possible housing supply lever (land use, building code, local regulation, property, fees)",
+    "verdict": "read",
+    "url": "https://apps.legislature.ky.gov/law/acts/25RS/documents/0153.pdf"
+   },
+   "2025-HB606": {
+    "number": "HB 606",
+    "title": "AN ACT relating to economic development.",
+    "screened_by": "review: passed titles that may carry land use, development fee or housing incentive provisions (real property boards, local fees, local fiscal administration, economic development)",
+    "verdict": "read",
+    "url": "https://apps.legislature.ky.gov/law/acts/25RS/documents/0159.pdf"
+   },
+   "2025-SB129": {
+    "number": "SB 129",
+    "title": "AN ACT relating to property.",
+    "screened_by": "hand reading of passed titles: possible housing supply lever (land use, building code, local regulation, property, fees)",
+    "verdict": "read",
+    "url": "https://apps.legislature.ky.gov/law/acts/25RS/documents/0056.pdf"
+   },
+   "2025-SB76": {
+    "number": "SB 76",
+    "title": "AN ACT relating to contracts for the improvement of real estate.",
+    "screened_by": "hand reading of passed titles: possible housing supply lever (land use, building code, local regulation, property, fees)",
+    "verdict": "read",
+    "url": "https://apps.legislature.ky.gov/law/acts/25RS/documents/0156.pdf"
+   },
+   "2026-HB333": {
+    "number": "HB 333",
+    "title": "AN ACT relating to housing.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://apps.legislature.ky.gov/law/acts/26RS/documents/0037.pdf"
+   },
+   "2026-HB392": {
+    "number": "HB 392",
+    "title": "AN ACT relating to local public agency transactions.",
+    "screened_by": "hand reading of passed titles: possible housing supply lever (land use, building code, local regulation, property, fees)",
+    "verdict": "read",
+    "url": "https://apps.legislature.ky.gov/law/acts/26RS/documents/0039.pdf"
+   },
+   "2026-HB518": {
+    "number": "HB 518",
+    "title": "AN ACT relating to the collection of local business taxes and fees.",
+    "screened_by": "hand reading of passed titles: possible housing supply lever (land use, building code, local regulation, property, fees)",
+    "verdict": "read",
+    "url": "https://apps.legislature.ky.gov/law/acts/26RS/documents/0044.pdf"
+   },
+   "2026-HB565": {
+    "number": "HB 565",
+    "title": "AN ACT relating to fire protection.",
+    "screened_by": "hand reading of passed titles: possible housing supply lever (land use, building code, local regulation, property, fees)",
+    "verdict": "read",
+    "url": "https://apps.legislature.ky.gov/law/acts/26RS/documents/0047.pdf"
+   },
+   "2026-HB571": {
+    "number": "HB 571",
+    "title": "AN ACT relating to light pollution and declaring an emergency.",
+    "screened_by": "hand reading of passed titles: possible local construction rule or utility connection fee",
+    "verdict": "read",
+    "url": "https://apps.legislature.ky.gov/law/acts/26RS/documents/0130.pdf"
+   },
+   "2026-HB577": {
+    "number": "HB 577",
+    "title": "AN ACT relating to economic development.",
+    "screened_by": "review: passed titles that may carry land use, development fee or housing incentive provisions (real property boards, local fees, local fiscal administration, economic development)",
+    "verdict": "read",
+    "url": "https://apps.legislature.ky.gov/law/acts/26RS/documents/0114.pdf"
+   },
+   "2026-HB607": {
+    "number": "HB 607",
+    "title": "AN ACT relating to consolidated local governments.",
+    "screened_by": "hand reading of passed titles: possible housing supply lever (land use, building code, local regulation, property, fees)",
+    "verdict": "read",
+    "url": "https://apps.legislature.ky.gov/law/acts/26RS/documents/0165.pdf"
+   },
+   "2026-HB651": {
+    "number": "HB 651",
+    "title": "AN ACT relating to public water and wastewater systems and declaring an emergency.",
+    "screened_by": "hand reading of passed titles: possible local construction rule or utility connection fee",
+    "verdict": "read",
+    "url": "https://apps.legislature.ky.gov/law/acts/26RS/documents/0116.pdf"
+   },
+   "2026-SB11": {
+    "number": "SB 11",
+    "title": "AN ACT relating to a residential safe room rebate program.",
+    "screened_by": "hand reading of passed titles: possible housing supply lever (land use, building code, local regulation, property, fees)",
+    "verdict": "read",
+    "url": "https://apps.legislature.ky.gov/law/acts/26RS/documents/0005.pdf"
+   },
+   "2026-SB192": {
+    "number": "SB 192",
+    "title": "AN ACT relating to local entities and declaring an emergency.",
+    "screened_by": "hand reading of passed titles: possible housing supply lever (land use, building code, local regulation, property, fees)",
+    "verdict": "read",
+    "url": "https://apps.legislature.ky.gov/law/acts/26RS/documents/0091.pdf"
+   },
+   "2026-SB20": {
+    "number": "SB 20",
+    "title": "AN ACT relating to local entities and declaring an emergency.",
+    "screened_by": "hand reading of passed titles: possible housing supply lever (land use, building code, local regulation, property, fees)",
+    "verdict": "read",
+    "url": "https://apps.legislature.ky.gov/law/acts/26RS/documents/0090.pdf"
+   },
+   "2026-SB50": {
+    "number": "SB 50",
+    "title": "AN ACT relating to the disposition of property.",
+    "screened_by": "hand reading of passed titles: possible housing supply lever (land use, building code, local regulation, property, fees)",
+    "verdict": "read",
+    "url": "https://apps.legislature.ky.gov/law/acts/26RS/documents/0134.pdf"
+   }
+  },
+  "extra_reads": [
+   {
+    "utc": "2026-12-12T22:29:23Z",
+    "bills": [
+     "2023-HB264",
+     "2023-SB120",
+     "2023-SB141",
+     "2023-HB83",
+     "2024-HB18",
+     "2024-HB472",
+     "2024-HB462",
+     "2024-HB596",
+     "2024-HB256",
+     "2024-HB478",
+     "2024-HB388",
+     "2024-HB456",
+     "2024-SB164",
+     "2024-HB657",
+     "2025-HB10",
+     "2025-HB27",
+     "2025-HB54",
+     "2025-SB76",
+     "2025-SB129",
+     "2026-SB11",
+     "2026-HB392",
+     "2026-HB518",
+     "2026-HB607",
+     "2026-SB20",
+     "2026-SB192",
+     "2026-HB565",
+     "2026-SB50",
+     "2025-HB555",
+     "2024-HB43"
+    ],
+    "why": "hand reading of passed titles: possible housing supply lever (land use, building code, local regulation, property, fees)"
+   },
+   {
+    "utc": "2026-12-12T22:33:47Z",
+    "bills": [
+     "2026-HB571",
+     "2026-HB651",
+     "2024-HB40",
+     "2024-HB563"
+    ],
+    "why": "hand reading of passed titles: possible local construction rule or utility connection fee"
+   },
+   {
+    "utc": "2026-12-12T22:44:15Z",
+    "bills": [
+     "2024-HB403",
+     "2024-SB259",
+     "2023-SB52",
+     "2024-HB492",
+     "2024-HB488",
+     "2024-HB712",
+     "2024-HB533",
+     "2025-HB552",
+     "2025-HB606",
+     "2026-HB577",
+     "2023-HB303",
+     "2023-HB313"
+    ],
+    "why": "review: passed titles that may carry land use, development fee or housing incentive provisions (real property boards, local fees, local fiscal administration, economic development)"
+   }
+  ],
+  "reading": "Read through the guard on 2026-12-12: LegiScan's session lists, master lists and bill records, and the Legislative Research Commission's enrolled acts on apps.legislature.ky.gov (robots read, root allowed)."
+ },
+ "laws": [
+  {
+   "id": "KY-HB443-2024",
+   "law": "HB 443 (2024), land use",
+   "citation": "2024 Ky. Acts ch. 34 (HB 443); creates a new section of KRS Chapter 100",
+   "session_law": "HB 443 (2024), ch. 34",
+   "status": "enacted",
+   "enacted": "2024-04-04",
+   "effective_date": "2025-07-01",
+   "effective_basis": "Section 2: takes effect July 1, 2025. Signed 2024-04-04 and assigned chapter 34 (the act's own text and LegiScan's record).",
+   "reach": "every planning unit's subdivision and development plan rules under KRS Chapter 100 (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "approval_process"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Local rules under KRS Chapter 100 for subdivision plats and development plans must be objective standards applied ministerially; rules for development plans (not plats) may allow discretion only when an applicant seeks a deviation or the approving authority finds, on substantial evidence, that strict application would pose a specific threat to public health, safety or welfare.",
+   "source": {
+    "url": "https://apps.legislature.ky.gov/law/acts/24RS/documents/0034.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "5c9cd09e6f1a917b4cdc53c38f81b9982ef3184a8eac9f3918a758f52d290cfc",
+    "text_path": "bills/sources/KY_2024_HB443.txt",
+    "text_sha256": "841b0b92d7e6de83769daa064341fb484f2c4466c4ba325ccb49833472938cd3",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the rule",
+     "citation": {
+      "page": 1,
+      "line": 10,
+      "page_end": 1,
+      "line_end": 11,
+      "quote": "in the form of objective standards that shall be applied ministerially."
+     }
+    },
+    {
+     "what": "effective date",
+     "citation": {
+      "page": 1,
+      "line": 18,
+      "page_end": 1,
+      "line_end": 18,
+      "quote": "This Act takes effect on July 1, 2025."
+     }
+    }
+   ],
+   "reason": "A rule on how plats and plans are reviewed; the model has no lever for objective standards or ministerial review (its approval clock runs only for listed states' own laws). Likely bias: down (review of subdivisions gets more certain from the middle of 2025, which the trend cannot fully show).",
+   "bias": "down"
+  },
+  {
+   "id": "KY-HB388-2024",
+   "law": "HB 388 (2024), local government, Section 12",
+   "citation": "2024 Ky. Acts ch. 181 (HB 388), Section 12 (uncodified)",
+   "session_law": "HB 388 (2024), ch. 181",
+   "status": "enacted",
+   "enacted": "2024-04-12",
+   "effective_date": "2024-04-12",
+   "effective_basis": "Section 14: emergency clause, Sections 11 and 12 take effect on becoming law; the veto was overridden April 12, 2024 (the act's own text; chapter 181).",
+   "reach": "each consolidated local government in the Commonwealth",
+   "mandate": "mandate",
+   "levers": [
+    "land_use"
+   ],
+   "treatment": "not_modelled",
+   "reading": "From the act's effective date to April 15, 2025, a consolidated local government could not amend its land development code to raise the allowed residential density per acre or per unit in any zoning district (map amendments under existing classifications were still allowed), and its mayor had to review the planning statutes and the code's residential zoning.",
+   "source": {
+    "url": "https://apps.legislature.ky.gov/law/acts/24RS/documents/0181.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "82818df60d5d28b3c691d33bf1505ddd796e6084fc0c61cc7abe80dfda2acf3d",
+    "text_path": "bills/sources/KY_2024_HB388.txt",
+    "text_sha256": "3e71ab30499295013fcb483e15d8cfc3b1be02e8986bb3516fd95e200ce1e062",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the bar",
+     "citation": {
+      "page": 16,
+      "line": 24,
+      "page_end": 16,
+      "line_end": 24,
+      "quote": "No consolidated local government shall amend its land development code zoning"
+     }
+    },
+    {
+     "what": "the end date",
+     "citation": {
+      "page": 16,
+      "line": 29,
+      "page_end": 16,
+      "line_end": 29,
+      "quote": "after the effective date of this Act and prior to April 15, 2025."
+     }
+    }
+   ],
+   "reason": "A temporary bar on raising density in consolidated local governments' codes; the model has no lever for it. Likely bias: none (it ended April 15, 2025, inside the 2023 to 2025 years the trend already shows).",
+   "bias": "none"
+  },
+  {
+   "id": "KY-HB657-2024",
+   "law": "HB 657 (2024), transfers of land",
+   "citation": "2024 Ky. Acts ch. 205 (HB 657); creates a new section of KRS Chapter 382",
+   "session_law": "HB 657 (2024), ch. 205",
+   "status": "enacted",
+   "enacted": "2024-04-18",
+   "effective_date": "2024",
+   "effective_basis": "No effective date section or emergency clause, so under Section 55 of the Kentucky Constitution it took effect 90 days after the 2024 session adjourned; the day was not read. Signed 2024-04-18 and assigned chapter 205 (the act's own text and LegiScan's record).",
+   "reach": "sales of subdivided land in counties that have not adopted subdivision regulations under KRS Chapter 100",
+   "mandate": "mandate",
+   "levers": [
+    "land_use"
+   ],
+   "treatment": "not_modelled",
+   "reading": "In counties without subdivision regulations under KRS Chapter 100, an owner may not sell or transfer a lot in a subdivision by reference to a plat until the plat is recorded with the county clerk at the subdivider's expense; such a sale is void unless the plat is later recorded (a contract or option to buy may be recorded if the plat is later recorded), and a violation carries a fine on conviction of $100 to $500 per lot.",
+   "source": {
+    "url": "https://apps.legislature.ky.gov/law/acts/24RS/documents/0205.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "babb1cdc7f3450346ffc722753f20b85b3916f30af9517ca55ad3382a9685dd1",
+    "text_path": "bills/sources/KY_2024_HB657.txt",
+    "text_sha256": "9a12239917c45589496603086f6a991febc4c4170f30048a3b7404f39efa009f",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the rule",
+     "citation": {
+      "page": 1,
+      "line": 14,
+      "page_end": 1,
+      "line_end": 14,
+      "quote": "before the plat has been recorded at the expense of the subdivider"
+     }
+    }
+   ],
+   "reason": "A recording step for lot sales in counties without subdivision rules; the model has no lever for it. Likely bias: none.",
+   "bias": "none"
+  },
+  {
+   "id": "KY-HB160-2025",
+   "law": "HB 160 (2025), manufactured housing",
+   "citation": "2025 Ky. Acts ch. 154 (HB 160); amends KRS 100.348",
+   "session_law": "HB 160 (2025), ch. 154",
+   "status": "enacted",
+   "enacted": "2025-04-01",
+   "effective_date": "2026-07-01",
+   "effective_basis": "Section 2: takes effect July 1, 2026. Signed 2025-04-01 and assigned chapter 154 (the act's own text and LegiScan's record).",
+   "reach": "every city and county government engaged in planning and zoning under KRS Chapter 100 (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "manufactured_housing"
+   ],
+   "treatment": "not_modelled",
+   "reading": "A local government may not exclude qualified manufactured homes from any residential zone that allows single-family homes, discriminate against them, or impose foundation rules that conflict with their structural design or state installation law; compatibility standards are limited to listed features no stricter than for site-built homes; homes in land-lease communities, and narrower homes where the lot cannot fit the minimum size, may qualify.",
+   "source": {
+    "url": "https://apps.legislature.ky.gov/law/acts/25RS/documents/0154.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "76384bbe147eee7420bb9f9d572538b44e884b6b87817f56f2788ecfa9e4a41e",
+    "text_path": "bills/sources/KY_2025_HB160.txt",
+    "text_sha256": "c479da1a515e18cfdeb28e887e0142a2d6474a5c694b63da0e7a17b58e88f040",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the bar",
+     "citation": {
+      "page": 1,
+      "line": 44,
+      "page_end": 1,
+      "line_end": 44,
+      "quote": "a local government shall not adopt or enforce any"
+     }
+    },
+    {
+     "what": "foundations",
+     "citation": {
+      "page": 2,
+      "line": 2,
+      "page_end": 2,
+      "line_end": 2,
+      "quote": "Imposes foundation requirements on manufactured homes that:"
+     }
+    },
+    {
+     "what": "effective date",
+     "citation": {
+      "page": 2,
+      "line": 43,
+      "page_end": 2,
+      "line_end": 43,
+      "quote": "This Act takes effect July 1, 2026."
+     }
+    }
+   ],
+   "reason": "Manufactured homes are outside the permit measure, and the model's manufactured housing lever is not run for any state's own law. Likely bias: none for permits.",
+   "bias": "none"
+  },
+  {
+   "id": "KY-HB321-2025",
+   "law": "HB 321 (2025), planning and zoning",
+   "citation": "2025 Ky. Acts ch. 83 (HB 321); repeals and reenacts KRS 147A.027 in KRS Chapter 100, amends KRS 100.347",
+   "session_law": "HB 321 (2025), ch. 83",
+   "status": "enacted",
+   "enacted": "2025-03-25",
+   "effective_date": "2025",
+   "effective_basis": "No effective date section or emergency clause, so under Section 55 of the Kentucky Constitution it took effect 90 days after the 2025 session adjourned; the day was not read. Signed 2025-03-25 and assigned chapter 83 (the act's own text and LegiScan's record).",
+   "reach": "every planning unit and board of adjustment under KRS Chapter 100 (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "land_use"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Planning commissioners, board of adjustment members and planning staff must take at least one hour of training on how planning and zoning affect housing supply and accessibility, and an appeal of a board of adjustment, planning commission or map amendment decision may be brought only by a person or entity that owns real property in the same zone as the subject property.",
+   "source": {
+    "url": "https://apps.legislature.ky.gov/law/acts/25RS/documents/0083.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "42777cbe5437c3978ef7c20a6e92d9674910632906aa5744ab3c140ce73cf331",
+    "text_path": "bills/sources/KY_2025_HB321.txt",
+    "text_sha256": "e6008a9077e8717b9feef32eef9680508fb46fce9fa2b8c4c88703591276d0ea",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "housing supply training",
+     "citation": {
+      "page": 1,
+      "line": 36,
+      "page_end": 1,
+      "line_end": 37,
+      "quote": "one (1) additional hour of training on the impact of planning and zoning"
+     }
+    },
+    {
+     "what": "standing to appeal",
+     "citation": {
+      "page": 2,
+      "line": 31,
+      "page_end": 2,
+      "line_end": 32,
+      "quote": "final action of the board of adjustment and that owns real property"
+     }
+    }
+   ],
+   "reason": "Training and narrower standing to appeal zoning decisions; the model has no lever for them. Likely bias: down (small: fewer appeals of approvals, which the trend cannot show).",
+   "bias": "down"
+  },
+  {
+   "id": "KY-SB129-2025",
+   "law": "SB 129 (2025), property, Sections 3, 4 and 9",
+   "citation": "2025 Ky. Acts ch. 56 (SB 129), Sections 3, 4 and 9; creates new sections of KRS Chapters 100 and 383 and of KRS 100.401 to 100.419",
+   "session_law": "SB 129 (2025), ch. 56",
+   "status": "enacted",
+   "enacted": "2025-03-24",
+   "effective_date": "2025",
+   "effective_basis": "No effective date section or emergency clause, so under Section 55 of the Kentucky Constitution it took effect 90 days after the 2025 session adjourned; the day was not read. Signed 2025-03-24 and assigned chapter 56 (the act's own text and LegiScan's record).",
+   "reach": "a county containing a consolidated local government (the act names no county)",
+   "mandate": "mandate",
+   "levers": [
+    "land_use",
+    "adu"
+   ],
+   "treatment": "not_modelled",
+   "reading": "In a county containing a consolidated local government, a residential project with multifamily housing (any type other than single-family homes and ADUs) in a zone that did not allow multifamily homes on January 1, 2025 must go through the full map amendment process with legislative body approval if it would lengthen fire or emergency medical response times or cut nearby road level of service a full grade or below grade D; and on a lot in such a zone holding a single-family home and any other unit (an ADU or another home), a unit may be newly leased only if the owner lives on the lot. A planning commission under KRS 100.401 to 100.419 may not waive or amend a binding element the legislative body added without its approval.",
+   "source": {
+    "url": "https://apps.legislature.ky.gov/law/acts/25RS/documents/0056.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "e94b14ef8362955cb76098bbde808c805995960978bef33a41c8b1e224783287",
+    "text_path": "bills/sources/KY_2025_SB129.txt",
+    "text_sha256": "2d7989e07204029c73dd37a329a045e34e0accbd094fcc14d8bc79c9ff685542",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "map amendment review",
+     "citation": {
+      "page": 5,
+      "line": 41,
+      "page_end": 5,
+      "line_end": 41,
+      "quote": "shall be treated as if it were an amendment to the zoning map,"
+     }
+    },
+    {
+     "what": "owner residence rule",
+     "citation": {
+      "page": 6,
+      "line": 11,
+      "page_end": 6,
+      "line_end": 11,
+      "quote": "a property owner shall not lease or allow to be occupied any"
+     }
+    }
+   ],
+   "reason": "Added review for denser projects and an owner residence rule in a county containing a consolidated local government; the model has no lever for them. Likely bias: up (small: leaving out a restriction in one class of county overstates the path a little).",
+   "bias": "up"
+  },
+  {
+   "id": "KY-HB333-2026",
+   "law": "HB 333 (2026), housing",
+   "citation": "2026 Ky. Acts ch. 37 (HB 333); creates a new section of KRS Chapter 100",
+   "session_law": "HB 333 (2026), ch. 37",
+   "status": "enacted",
+   "enacted": "2026-04-07",
+   "effective_date": "2026",
+   "effective_basis": "No effective date section or emergency clause, so under Section 55 of the Kentucky Constitution it took effect 90 days after the 2026 session adjourned; the day was not read. Signed 2026-04-07 and assigned chapter 37 (the act's own text and LegiScan's record).",
+   "reach": "every planning unit under KRS Chapter 100, for qualifying projects of religious institutions (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "land_use",
+    "approval_process"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Affordable housing (for households at or under 80% of area median income, kept so for 15 years by recorded agreement) built by or for a religious institution on land it bought before January 1, 2026 is a permitted use with only ministerial review, if it has 24 or fewer units (and no more than 24 such units on the institution's parcels within half a mile) and sits in a commercial or business zone, in a residential zone next to a state primary road and a commercial, business or industrial parcel, or in a former school building; homeless shelters run by religious institutions are permitted in commercial, business and industrial zones.",
+   "source": {
+    "url": "https://apps.legislature.ky.gov/law/acts/26RS/documents/0037.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "79645875032028cea58506a3277aa912c06a357e3469f31ed5e4c3a65efe9d3d",
+    "text_path": "bills/sources/KY_2026_HB333.txt",
+    "text_sha256": "b0639f03fa8c8511afff17d36946c31a6bea666ee3d800ff8cf59752ae7abcf4",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "permitted use",
+     "citation": {
+      "page": 1,
+      "line": 24,
+      "page_end": 1,
+      "line_end": 24,
+      "quote": "Affordable housing developed by a religious developer shall be considered a permitted use"
+     }
+    },
+    {
+     "what": "size limit",
+     "citation": {
+      "page": 1,
+      "line": 39,
+      "page_end": 1,
+      "line_end": 39,
+      "quote": "The development contains twenty-four (24) or fewer units;"
+     }
+    }
+   ],
+   "reason": "A by-right path for a narrow class of projects; the model has no lever for it. Likely bias: down (small: a few projects the trend cannot show).",
+   "bias": "down"
+  },
+  {
+   "id": "KY-HB607-2026",
+   "law": "HB 607 (2026), consolidated local governments, Section 7",
+   "citation": "2026 Ky. Acts ch. 165 (HB 607), Section 7; amends KRS 67C.147",
+   "session_law": "HB 607 (2026), ch. 165",
+   "status": "enacted",
+   "enacted": "2026-04-14",
+   "effective_date": "2026",
+   "effective_basis": "No effective date section or emergency clause, so under Section 55 of the Kentucky Constitution it took effect 90 days after the 2026 session adjourned; the day was not read. The veto was overridden April 14, 2026 and the act assigned chapter 165 (the act's own text and LegiScan's record).",
+   "reach": "the council of each consolidated local government, in the area that formerly made up the city of the first class (an option)",
+   "mandate": "opt-in",
+   "levers": [
+    "property_tax"
+   ],
+   "treatment": "not_modelled",
+   "reading": "A consolidated local government council may by ordinance split real property into land and improvements in the area that formerly made up the city of the first class and levy a lower tax rate on improvements than on land, with the compensating rate figured on the two rates together and the homestead exemption applied to improvements first.",
+   "source": {
+    "url": "https://apps.legislature.ky.gov/law/acts/26RS/documents/0165.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "cd66d1d1e67e7c9d639ef412331066cc715c9867a2c1a7695214f4572aaa3d7b",
+    "text_path": "bills/sources/KY_2026_HB607.txt",
+    "text_sha256": "16f1f9ddcdd5df02babb36aa6b156ef3f1fb08f98ec8e2373ad96c24a6ed22e2",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the option",
+     "citation": {
+      "page": 9,
+      "line": 31,
+      "page_end": 9,
+      "line_end": 32,
+      "quote": "may by ordinance adopt the following two (2) distinct subclassifications of real property"
+     }
+    },
+    {
+     "what": "lower rate on buildings",
+     "citation": {
+      "page": 9,
+      "line": 44,
+      "page_end": 9,
+      "line_end": 45,
+      "quote": "The rate levied on improvements may be lower than the rate levied on land."
+     }
+    }
+   ],
+   "reason": "An optional property tax structure that would lower the tax on new buildings where adopted; the model has no lever for property tax structure, and no adoption is known from the texts read. Likely bias: unknown.",
+   "bias": "unknown"
+  }
+ ],
+ "review": {
+  "by": "independent review agent (f7/law lane)",
+  "date": "2026-12-12",
+  "checked": "Read all 730 passed titles of the 2023 to 2026 regular sessions and twelve more enrolled acts through the guard (SB 52, HB 303, HB 313 of 2023; HB 403, HB 488, HB 492, HB 533, HB 712, SB 259 of 2024; HB 552, HB 606 of 2025; HB 577 of 2026). Read HB 443, HB 388, HB 657, HB 160, HB 321, SB 129, HB 333 and HB 607 line by line against their entries (reach, mandate, reading, quotes, chapters, signing or override dates, effective date sections and emergency clauses); checked the benchmark rows and wording.",
+  "verdict": "passed",
+  "corrections": [
+   "Added HB 607 (2026), Section 7: an opt-in lower tax rate on improvements than on land in a consolidated local government's former first-class city area, as a not modelled property tax law; the draft had listed the act as changing no lever.",
+   "SB 129 reach, reading, reason and the ADU benchmark note no longer name a county the act does not name; they say a county containing a consolidated local government. The reading adds the definition of multifamily housing, the response time test as written, and Section 9 on binding elements.",
+   "HB 388 reach no longer cites a chapter the act does not cite.",
+   "HB 443 reading now says the discretion exceptions apply to development plans only, plats being purely ministerial.",
+   "HB 321 bias changed from none to down: narrower standing to appeal approvals eases building, which the trend cannot show.",
+   "HB 657 and HB 333 readings completed (recordable sale contracts and the fine on conviction; the half-mile cumulative 24-unit cap and the adjacency test as written).",
+   "Screen result names the newly read acts set aside."
+  ]
+ },
+ "federal": [
+  {
+   "id": "US-PL119-101-2026",
+   "law": "21st Century ROAD to Housing Act, Sec. 301 (Pub. L. 119-101, 2026-07-11)",
+   "levers": [
+    "manufactured_housing"
+   ],
+   "treatment": "not_modelled",
+   "reason": "Manufactured homes are outside the building-permit measure (they are shipments and placements), so the path does not carry them; the manufactured housing lever (road301) reports them as their own line."
+  },
+  {
+   "id": "US-PL119-21-2025",
+   "law": "Housing credit ceiling raised 12% from 2026 (Pub. L. 119-21 sec. 70422)",
+   "levers": [
+    "housing_tax_credit"
+   ],
+   "treatment": "not_modelled",
+   "reason": "The housing tax credit line is built but not adopted (limit 34)."
+  }
+ ],
+ "applied": [],
+ "benchmark_register": {
+  "adu": {
+   "status": "none_in_screen",
+   "note": "Screen: every session from 2023 to 2026. SB 129 (2025) restricts leasing on lots with an ADU in a county containing a consolidated local government; it does not allow ADUs."
+  },
+  "missing_middle": {
+   "status": "none_in_screen",
+   "note": "Screen: every session from 2023 to 2026."
+  },
+  "tod": {
+   "status": "none_in_screen",
+   "note": "Screen: every session from 2023 to 2026."
+  },
+  "parking": {
+   "status": "none_in_screen",
+   "note": "Screen: every session from 2023 to 2026."
+  },
+  "fees": {
+   "status": "none_in_screen",
+   "note": "Screen: every session from 2023 to 2026."
+  },
+  "applied_laws": []
+ }
+}

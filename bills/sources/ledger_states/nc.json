@@ -1,0 +1,3742 @@
+{
+ "state": "NC",
+ "window": [
+  2023,
+  2026
+ ],
+ "fetched_utc": "2026-12-12T22:12:12Z",
+ "rule_sha256": "5041b5d0243071190d4dd0675b1e457c1b109d53849ed3ae199e1c73a7bd2682",
+ "reads": [
+  {
+   "url": "https://api.legiscan.com/?op=getSessionList&state=NC",
+   "accessed_utc": "2026-12-12T22:12:12Z",
+   "verdict": "read",
+   "bytes": 7144,
+   "sha256": "c67686c0763c1a889801d89d18481a9e1b496983c5a061f8857a1b15ff7d5b6b"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getMasterList&id=2032",
+   "accessed_utc": "2026-12-12T22:12:30Z",
+   "verdict": "read",
+   "bytes": 783135,
+   "sha256": "f14067d07b021e36eb779b48506175f3e2e0ec9d9434d3705035feabd12bee5c"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getMasterList&id=2189",
+   "accessed_utc": "2026-12-12T22:12:47Z",
+   "verdict": "read",
+   "bytes": 902441,
+   "sha256": "1fce730ae08998cbfeb51fc136c5b80a0ca96d4c91140d86fb1da6e1b4bea4b7"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getMasterList&id=2274",
+   "accessed_utc": "2026-12-12T22:13:05Z",
+   "verdict": "read",
+   "bytes": 1939,
+   "sha256": "91d430695e22db6a69390d26b9ef57eab05ff169747b63c264e9d60b5c6059d8"
+  }
+ ],
+ "sessions": [
+  {
+   "session_id": 2032,
+   "name": "2023-2024 Session",
+   "year_start": 2023,
+   "year_end": 2024,
+   "special": false,
+   "verdict": "read",
+   "bills": 2004,
+   "title_screen_matches": 30,
+   "passed_matches": 0,
+   "matches": [
+    {
+     "number": "H 208",
+     "bill_id": 1720951,
+     "title": "Low-Income Housing Tax Credits",
+     "status": 1,
+     "passed": false,
+     "last_action": "Ref to the Com on Finance, if favorable, Rules, Calendar, and Operations of the House",
+     "last_action_date": "2023-02-28",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 294",
+     "bill_id": 1728758,
+     "title": "NC Housing Choice Incentive",
+     "status": 1,
+     "passed": false,
+     "last_action": "Re-ref to the Com on Commerce, if favorable, Appropriations, if favorable, Rules, Calendar, and Operations of the House",
+     "last_action_date": "2023-03-21",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 318",
+     "bill_id": 1731043,
+     "title": "Building Code/EV Charging Station",
+     "status": 1,
+     "passed": false,
+     "last_action": "Ref To Com On Rules, Calendar, and Operations of the House",
+     "last_action_date": "2023-03-13",
+     "matched": [
+      "title: building codes?"
+     ]
+    },
+    {
+     "number": "H 409",
+     "bill_id": 1743190,
+     "title": "Regulation of Accessory Dwelling Units",
+     "status": 2,
+     "passed": false,
+     "last_action": "Ref To Com On Rules and Operations of the Senate",
+     "last_action_date": "2023-04-26",
+     "matched": [
+      "title: accessory dwelling units?",
+      "title: accessory dwellings?",
+      "title: dwelling units?",
+      "title: dwellings?"
+     ]
+    },
+    {
+     "number": "H 466",
+     "bill_id": 1746192,
+     "title": "Allow Temporary Dwellings During Construction",
+     "status": 2,
+     "passed": false,
+     "last_action": "Ref To Com On Rules and Operations of the Senate",
+     "last_action_date": "2023-08-21",
+     "matched": [
+      "title: dwellings?"
+     ]
+    },
+    {
+     "number": "H 474",
+     "bill_id": 1746569,
+     "title": "Facilitate Small Housing",
+     "status": 1,
+     "passed": false,
+     "last_action": "Ref To Com On Rules, Calendar, and Operations of the House",
+     "last_action_date": "2023-03-27",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 537",
+     "bill_id": 1749804,
+     "title": "Workforce Housing Act",
+     "status": 1,
+     "passed": false,
+     "last_action": "Re-ref to the Com on Local Government, if favorable, Finance, if favorable, Rules, Calendar, and Operations of the House",
+     "last_action_date": "2023-04-25",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 562",
+     "bill_id": 1752915,
+     "title": "Addressing the Workforce Housing Crisis",
+     "status": 1,
+     "passed": false,
+     "last_action": "Ref to the Com on Local Government - Land Use, Planning and Development, if favorable, Finance, if favorable, Rules, Calendar, and Operations of the House",
+     "last_action_date": "2023-04-05",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 584",
+     "bill_id": 1753686,
+     "title": "Mobile Home Park Act",
+     "status": 1,
+     "passed": false,
+     "last_action": "Ref To Com On Rules, Calendar, and Operations of the House",
+     "last_action_date": "2023-04-10",
+     "matched": [
+      "title: mobile homes?"
+     ]
+    },
+    {
+     "number": "H 645",
+     "bill_id": 1755895,
+     "title": "Inclusionary Zoning/Workforce Housing Funds",
+     "status": 1,
+     "passed": false,
+     "last_action": "Ref To Com On Rules, Calendar, and Operations of the House",
+     "last_action_date": "2023-04-18",
+     "matched": [
+      "title: housing",
+      "title: zoning"
+     ]
+    },
+    {
+     "number": "H 842",
+     "bill_id": 1758277,
+     "title": "Workforce Development &amp; Housing Act",
+     "status": 1,
+     "passed": false,
+     "last_action": "Ref to the Com on Appropriations, if favorable, Rules, Calendar, and Operations of the House",
+     "last_action_date": "2023-04-25",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 925",
+     "bill_id": 1875027,
+     "title": "Create Dept. of Housing and Comm. Development",
+     "status": 1,
+     "passed": false,
+     "last_action": "Ref to the Com on Appropriations, if favorable, Rules, Calendar, and Operations of the House",
+     "last_action_date": "2024-05-01",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 1022",
+     "bill_id": 1875898,
+     "title": "DHHS Transitional Housing Study",
+     "status": 1,
+     "passed": false,
+     "last_action": "Ref to the Com on Appropriations, if favorable, Rules, Calendar, and Operations of the House",
+     "last_action_date": "2024-05-07",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 1025",
+     "bill_id": 1875872,
+     "title": "Additional Funds - Housing Trust Fund",
+     "status": 1,
+     "passed": false,
+     "last_action": "Ref to the Com on Appropriations, if favorable, Rules, Calendar, and Operations of the House",
+     "last_action_date": "2024-05-07",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 1028",
+     "bill_id": 1875828,
+     "title": "Workforce Housing Loans-Preconstruction Costs",
+     "status": 1,
+     "passed": false,
+     "last_action": "Ref to the Com on Appropriations, if favorable, Rules, Calendar, and Operations of the House",
+     "last_action_date": "2024-05-07",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 1065",
+     "bill_id": 1876802,
+     "title": "Garner/Community Facilities Impact Fees",
+     "status": 1,
+     "passed": false,
+     "last_action": "Ref to the Com on Local Government, if favorable, Finance, if favorable, Rules, Calendar, and Operations of the House",
+     "last_action_date": "2024-05-08",
+     "matched": [
+      "title: impact fees?"
+     ]
+    },
+    {
+     "number": "H 1067",
+     "bill_id": 1876835,
+     "title": "Employee Housing/Durham County",
+     "status": 1,
+     "passed": false,
+     "last_action": "Re-ref Com On Rules, Calendar, and Operations of the House",
+     "last_action_date": "2024-06-04",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "S 244",
+     "bill_id": 1730408,
+     "title": "Housing Extension",
+     "status": 1,
+     "passed": false,
+     "last_action": "Ref To Com On Rules and Operations of the Senate",
+     "last_action_date": "2023-03-09",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "S 279",
+     "bill_id": 1731530,
+     "title": "Allow Durham Co/Provide Employee Housing",
+     "status": 1,
+     "passed": false,
+     "last_action": "Ref To Com On Rules and Operations of the Senate",
+     "last_action_date": "2023-03-13",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "S 317",
+     "bill_id": 1741765,
+     "title": "Addressing the Workforce Housing Crisis",
+     "status": 1,
+     "passed": false,
+     "last_action": "Ref To Com On Rules and Operations of the Senate",
+     "last_action_date": "2023-03-16",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "S 374",
+     "bill_id": 1747648,
+     "title": "Regulation of Accessory Dwelling Units",
+     "status": 1,
+     "passed": false,
+     "last_action": "Ref To Com On Rules and Operations of the Senate",
+     "last_action_date": "2023-03-28",
+     "matched": [
+      "title: accessory dwelling units?",
+      "title: accessory dwellings?",
+      "title: dwelling units?",
+      "title: dwellings?"
+     ]
+    },
+    {
+     "number": "S 519",
+     "bill_id": 1752709,
+     "title": "Property Tax Increase Limitation for Zoning",
+     "status": 1,
+     "passed": false,
+     "last_action": "Ref To Com On Rules and Operations of the Senate",
+     "last_action_date": "2023-04-04",
+     "matched": [
+      "title: zoning"
+     ]
+    },
+    {
+     "number": "S 568",
+     "bill_id": 1753030,
+     "title": "Create Dept. of Housing and Comm. Development",
+     "status": 1,
+     "passed": false,
+     "last_action": "Ref To Com On Rules and Operations of the Senate",
+     "last_action_date": "2023-04-05",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "S 583",
+     "bill_id": 1753105,
+     "title": "Housing Studies-Barriers and Homelessness",
+     "status": 1,
+     "passed": false,
+     "last_action": "Ref To Com On Rules and Operations of the Senate",
+     "last_action_date": "2023-04-05",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "S 633",
+     "bill_id": 1753356,
+     "title": "Mobile Home Park Act",
+     "status": 1,
+     "passed": false,
+     "last_action": "Ref To Com On Rules and Operations of the Senate",
+     "last_action_date": "2023-04-06",
+     "matched": [
+      "title: mobile homes?"
+     ]
+    },
+    {
+     "number": "S 675",
+     "bill_id": 1753709,
+     "title": "Land Use Clarification and Changes",
+     "status": 2,
+     "passed": false,
+     "last_action": "Ref To Com On Rules, Calendar, and Operations of the House",
+     "last_action_date": "2023-06-13",
+     "matched": [
+      "title: land use"
+     ]
+    },
+    {
+     "number": "S 809",
+     "bill_id": 1875848,
+     "title": "Expand Workforce Housing",
+     "status": 1,
+     "passed": false,
+     "last_action": "Ref To Com On Rules and Operations of the Senate",
+     "last_action_date": "2024-05-06",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "S 813",
+     "bill_id": 1875717,
+     "title": "Create Dept. of Housing and Comm. Development",
+     "status": 1,
+     "passed": false,
+     "last_action": "Ref To Com On Rules and Operations of the Senate",
+     "last_action_date": "2024-05-06",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "S 904",
+     "bill_id": 1876723,
+     "title": "Garner/Community Facilities Impact Fees",
+     "status": 1,
+     "passed": false,
+     "last_action": "Ref To Com On Rules and Operations of the Senate",
+     "last_action_date": "2024-05-08",
+     "matched": [
+      "title: impact fees?"
+     ]
+    },
+    {
+     "number": "S 905",
+     "bill_id": 1876812,
+     "title": "Employee Housing/Durham County",
+     "status": 1,
+     "passed": false,
+     "last_action": "Ref To Com On Rules and Operations of the Senate",
+     "last_action_date": "2024-05-08",
+     "matched": [
+      "title: housing"
+     ]
+    }
+   ],
+   "passed_bills": 249,
+   "passed": [
+    {
+     "number": "H 2",
+     "bill_id": 1679515,
+     "title": "2022 Budget Technical Corrections",
+     "matched": false
+    },
+    {
+     "number": "H 8",
+     "bill_id": 1679400,
+     "title": "Various Statutory Changes",
+     "matched": false
+    },
+    {
+     "number": "H 10",
+     "bill_id": 1679533,
+     "title": "Require ICE Cooperation &amp; Budget Adjustments",
+     "matched": false
+    },
+    {
+     "number": "H 11",
+     "bill_id": 1679682,
+     "title": "Schools for the Deaf and Blind",
+     "matched": false
+    },
+    {
+     "number": "H 27",
+     "bill_id": 1683193,
+     "title": "Elect Thomasville City Bd. of Ed",
+     "matched": false
+    },
+    {
+     "number": "H 30",
+     "bill_id": 1685197,
+     "title": "Reduce Length of Granville Bd. of Ed. Terms",
+     "matched": false
+    },
+    {
+     "number": "H 31",
+     "bill_id": 1685275,
+     "title": "Rowan-Salisbury Board of Educ. Elections",
+     "matched": false
+    },
+    {
+     "number": "H 34",
+     "bill_id": 1685248,
+     "title": "Protect Those Who Serve and Protect Act",
+     "matched": false
+    },
+    {
+     "number": "H 40",
+     "bill_id": 1689774,
+     "title": "Prevent Rioting and Civil Disorder",
+     "matched": false
+    },
+    {
+     "number": "H 57",
+     "bill_id": 1696084,
+     "title": "Harmony/Love Valley Election Changes",
+     "matched": false
+    },
+    {
+     "number": "H 66",
+     "bill_id": 1698201,
+     "title": "Boards of Education Elections",
+     "matched": false
+    },
+    {
+     "number": "H 73",
+     "bill_id": 1700437,
+     "title": "Town of Bridgeton - Charter Amendment",
+     "matched": false
+    },
+    {
+     "number": "H 76",
+     "bill_id": 1700373,
+     "title": "Access to Healthcare Options",
+     "matched": false
+    },
+    {
+     "number": "H 78",
+     "bill_id": 1700124,
+     "title": "Town of Oak Island/Parking Proceeds",
+     "matched": false
+    },
+    {
+     "number": "H 87",
+     "bill_id": 1702421,
+     "title": "Probation Modifications/Sheriff Authority",
+     "matched": false
+    },
+    {
+     "number": "H 88",
+     "bill_id": 1702241,
+     "title": "Omnibus Local Elections",
+     "matched": false
+    },
+    {
+     "number": "H 98",
+     "bill_id": 1704876,
+     "title": "Right to Try Individualized Treatments",
+     "matched": false
+    },
+    {
+     "number": "H 99",
+     "bill_id": 1704651,
+     "title": "Wake Co. Board of Comm. Elections",
+     "matched": false
+    },
+    {
+     "number": "H 103",
+     "bill_id": 1705414,
+     "title": "GSC Technical Corrections 2023",
+     "matched": false
+    },
+    {
+     "number": "H 116",
+     "bill_id": 1706617,
+     "title": "Modify Laws Affecting District Attorneys",
+     "matched": false
+    },
+    {
+     "number": "H 125",
+     "bill_id": 1708330,
+     "title": "NC Health &amp; Human Services Workforce Act",
+     "matched": false
+    },
+    {
+     "number": "H 130",
+     "bill_id": 1708070,
+     "title": "Energy Choice/Solar Decommissioning Rqmts",
+     "matched": false
+    },
+    {
+     "number": "H 135",
+     "bill_id": 1708702,
+     "title": "Even-Year Elections/City of Trinity",
+     "matched": false
+    },
+    {
+     "number": "H 140",
+     "bill_id": 1710220,
+     "title": "Civilian Traffic Investigators",
+     "matched": false
+    },
+    {
+     "number": "H 142",
+     "bill_id": 1711037,
+     "title": "Protect Our Students Act.-AB",
+     "matched": false
+    },
+    {
+     "number": "H 149",
+     "bill_id": 1714919,
+     "title": "Disaster Recovery Act of 2024",
+     "matched": false
+    },
+    {
+     "number": "H 155",
+     "bill_id": 1716131,
+     "title": "Titles for Off-Road Veh./Low Speed Veh. Insp",
+     "matched": false
+    },
+    {
+     "number": "H 166",
+     "bill_id": 1716849,
+     "title": "American Indians Graduating with Honors Act",
+     "matched": false
+    },
+    {
+     "number": "H 168",
+     "bill_id": 1716932,
+     "title": "DNCR Agency Bill.-AB",
+     "matched": false
+    },
+    {
+     "number": "H 173",
+     "bill_id": 1718236,
+     "title": "Treasury Administrative Changes Act.-AB",
+     "matched": false
+    },
+    {
+     "number": "H 174",
+     "bill_id": 1718331,
+     "title": "W-S/Forsyth Bd. of Ed./Rural Hall Even-Year",
+     "matched": false
+    },
+    {
+     "number": "H 181",
+     "bill_id": 1718364,
+     "title": "Unclaimed Property Division Changes.-AB",
+     "matched": false
+    },
+    {
+     "number": "H 184",
+     "bill_id": 1718297,
+     "title": "Maggie Valley Dev. Auth",
+     "matched": false
+    },
+    {
+     "number": "H 186",
+     "bill_id": 1718656,
+     "title": "Juv Just Mods/DOI Expenses/Tech Changes",
+     "matched": false
+    },
+    {
+     "number": "H 190",
+     "bill_id": 1719352,
+     "title": "Dept. of Health and Human Services Revisions.-AB",
+     "matched": false
+    },
+    {
+     "number": "H 192",
+     "bill_id": 1719156,
+     "title": "2023 Wildlife Resources Changes.-AB",
+     "matched": false
+    },
+    {
+     "number": "H 193",
+     "bill_id": 1719240,
+     "title": "AOC Ct Changes/Amd Expunction",
+     "matched": false
+    },
+    {
+     "number": "H 198",
+     "bill_id": 1719516,
+     "title": "DOT Legislative Changes.-AB",
+     "matched": false
+    },
+    {
+     "number": "H 199",
+     "bill_id": 1719599,
+     "title": "DMV Proposed Legislative Changes.-AB",
+     "matched": false
+    },
+    {
+     "number": "H 201",
+     "bill_id": 1719571,
+     "title": "Retirement Admin. Changes Act of 2023-AB",
+     "matched": false
+    },
+    {
+     "number": "H 203",
+     "bill_id": 1719789,
+     "title": "DST Technical Corrections.-AB",
+     "matched": false
+    },
+    {
+     "number": "H 219",
+     "bill_id": 1722536,
+     "title": "Charter School Omnibus",
+     "matched": false
+    },
+    {
+     "number": "H 223",
+     "bill_id": 1722768,
+     "title": "OSHR/Various SHRA Changes",
+     "matched": false
+    },
+    {
+     "number": "H 227",
+     "bill_id": 1722647,
+     "title": "Even-Year Elections/Town of Vanceboro",
+     "matched": false
+    },
+    {
+     "number": "H 228",
+     "bill_id": 1722678,
+     "title": "Rev. Laws Tech., Clarifying, &amp; Admin. Chngs",
+     "matched": false
+    },
+    {
+     "number": "H 229",
+     "bill_id": 1722588,
+     "title": "Stagger/Extend Terms of Town Officers/Halifax",
+     "matched": false
+    },
+    {
+     "number": "H 237",
+     "bill_id": 1723592,
+     "title": "Various Criminal and Election Law Changes",
+     "matched": false
+    },
+    {
+     "number": "H 247",
+     "bill_id": 1724180,
+     "title": "Avery Towns/Deed Record./Delinquent Taxes",
+     "matched": false
+    },
+    {
+     "number": "H 250",
+     "bill_id": 1724286,
+     "title": "Public Safety/Other Changes",
+     "matched": false
+    },
+    {
+     "number": "H 259",
+     "bill_id": 1725195,
+     "title": "2023 Appropriations Act",
+     "matched": false
+    },
+    {
+     "number": "H 267",
+     "bill_id": 1725703,
+     "title": "Holly Springs Deannex/Leland Annex Moratorium",
+     "matched": false
+    },
+    {
+     "number": "H 308",
+     "bill_id": 1730132,
+     "title": "Alexander Co. Bd. of Ed. Referendum",
+     "matched": false
+    },
+    {
+     "number": "H 323",
+     "bill_id": 1731547,
+     "title": "Retain Adult Devel. Voc. Rehab. Programs",
+     "matched": false
+    },
+    {
+     "number": "H 344",
+     "bill_id": 1731914,
+     "title": "Mental Health Lic. Fair Practice Stds",
+     "matched": false
+    },
+    {
+     "number": "H 346",
+     "bill_id": 1732169,
+     "title": "Reorganization &amp; Economic Development Act",
+     "matched": false
+    },
+    {
+     "number": "H 347",
+     "bill_id": 1737442,
+     "title": "Sports Wagering/Horse Racing Wagering",
+     "matched": false
+    },
+    {
+     "number": "H 361",
+     "bill_id": 1739538,
+     "title": "Require Report/Protection &amp; Advocacy Agency",
+     "matched": false
+    },
+    {
+     "number": "H 364",
+     "bill_id": 1739588,
+     "title": "Self-Liquidating Projects/Property Transfers",
+     "matched": false
+    },
+    {
+     "number": "H 378",
+     "bill_id": 1741869,
+     "title": "Firefighters Criminal History Record Checks",
+     "matched": false
+    },
+    {
+     "number": "H 387",
+     "bill_id": 1742329,
+     "title": "Medal of Valor Award for First Responders",
+     "matched": false
+    },
+    {
+     "number": "H 397",
+     "bill_id": 1742780,
+     "title": "Town of Lake Lure/Property Lease",
+     "matched": false
+    },
+    {
+     "number": "H 411",
+     "bill_id": 1743237,
+     "title": "General Assembly Appointments",
+     "matched": false
+    },
+    {
+     "number": "H 412",
+     "bill_id": 1743157,
+     "title": "Modify Property Transfer to Pender County",
+     "matched": false
+    },
+    {
+     "number": "H 415",
+     "bill_id": 1744018,
+     "title": "Stop Addiction Fraud Ethics Act of 2023",
+     "matched": false
+    },
+    {
+     "number": "H 419",
+     "bill_id": 1744264,
+     "title": "Youngsville Charter Revised &amp; Consolidated",
+     "matched": false
+    },
+    {
+     "number": "H 422",
+     "bill_id": 1744670,
+     "title": "Unfair Real Estate Agreements Act",
+     "matched": false
+    },
+    {
+     "number": "H 432",
+     "bill_id": 1745165,
+     "title": "Principal Licensure Changes",
+     "matched": false
+    },
+    {
+     "number": "H 438",
+     "bill_id": 1745421,
+     "title": "Franklin/Granville Recognized Common Boundary",
+     "matched": false
+    },
+    {
+     "number": "H 447",
+     "bill_id": 1745727,
+     "title": "Clarify Motor Vehicle Dealer Laws",
+     "matched": false
+    },
+    {
+     "number": "H 452",
+     "bill_id": 1745585,
+     "title": "Franklin Co. Bd. of Ed. Election Method",
+     "matched": false
+    },
+    {
+     "number": "H 453",
+     "bill_id": 1745793,
+     "title": "Cabarrus County Bd Commissioner/Vacancies",
+     "matched": false
+    },
+    {
+     "number": "H 455",
+     "bill_id": 1745572,
+     "title": "Expedite Water/Wastewater Franchise Transfer",
+     "matched": false
+    },
+    {
+     "number": "H 484",
+     "bill_id": 1747806,
+     "title": "Mental Health Confidential Info. Disclosure",
+     "matched": false
+    },
+    {
+     "number": "H 488",
+     "bill_id": 1747710,
+     "title": "Code Council Reorg. and Var. Code Amend",
+     "matched": false
+    },
+    {
+     "number": "H 495",
+     "bill_id": 1748540,
+     "title": "Revise Money Laundering/Retail Crime",
+     "matched": false
+    },
+    {
+     "number": "H 544",
+     "bill_id": 1750745,
+     "title": "Limited Shark Fishing Tournament Moratorium",
+     "matched": false
+    },
+    {
+     "number": "H 556",
+     "bill_id": 1752157,
+     "title": "Tenancy in Com./E-Notary/SmallClaims Changes",
+     "matched": false
+    },
+    {
+     "number": "H 574",
+     "bill_id": 1753439,
+     "title": "Fairness in Women&#x27;s Sports Act",
+     "matched": false
+    },
+    {
+     "number": "H 591",
+     "bill_id": 1754315,
+     "title": "Modernize Sex Crimes",
+     "matched": false
+    },
+    {
+     "number": "H 593",
+     "bill_id": 1754331,
+     "title": "Various General Local Laws",
+     "matched": false
+    },
+    {
+     "number": "H 600",
+     "bill_id": 1755234,
+     "title": "Regulatory Reform Act of 2023",
+     "matched": false
+    },
+    {
+     "number": "H 605",
+     "bill_id": 1755267,
+     "title": "School Threat Assessment Teams",
+     "matched": false
+    },
+    {
+     "number": "H 608",
+     "bill_id": 1755252,
+     "title": "Safety Requirements for Elevators",
+     "matched": false
+    },
+    {
+     "number": "H 611",
+     "bill_id": 1755273,
+     "title": "Modify Training/Standards Commissions Power",
+     "matched": false
+    },
+    {
+     "number": "H 618",
+     "bill_id": 1755270,
+     "title": "Charter School Review Board",
+     "matched": false
+    },
+    {
+     "number": "H 627",
+     "bill_id": 1755881,
+     "title": "On-Site Wastewater Rules Implementation",
+     "matched": false
+    },
+    {
+     "number": "H 628",
+     "bill_id": 1755855,
+     "title": "Amend On-Site Wastewater/Environment Statutes",
+     "matched": false
+    },
+    {
+     "number": "H 674",
+     "bill_id": 1756298,
+     "title": "Child Advocacy Centers/Share Information",
+     "matched": false
+    },
+    {
+     "number": "H 690",
+     "bill_id": 1756342,
+     "title": "No Centrl Bank Digital Currency Pmts to State",
+     "matched": false
+    },
+    {
+     "number": "H 750",
+     "bill_id": 1756445,
+     "title": "Address ESG Factors",
+     "matched": false
+    },
+    {
+     "number": "H 782",
+     "bill_id": 1756458,
+     "title": "Movie Sets/Radon/Licensee Experience",
+     "matched": false
+    },
+    {
+     "number": "H 790",
+     "bill_id": 1756668,
+     "title": "Innocence Inquiry Commission Provisions",
+     "matched": false
+    },
+    {
+     "number": "H 808",
+     "bill_id": 1756623,
+     "title": "Gender Transition/Minors",
+     "matched": false
+    },
+    {
+     "number": "H 813",
+     "bill_id": 1756393,
+     "title": "The Pretrial Integrity Act",
+     "matched": false
+    },
+    {
+     "number": "H 814",
+     "bill_id": 1756727,
+     "title": "Emergency Management Mods",
+     "matched": false
+    },
+    {
+     "number": "H 815",
+     "bill_id": 1756497,
+     "title": "The Loving Homes Act",
+     "matched": false
+    },
+    {
+     "number": "H 834",
+     "bill_id": 1757387,
+     "title": "Juvenile Justice Modifications",
+     "matched": false
+    },
+    {
+     "number": "H 898",
+     "bill_id": 1780966,
+     "title": "House Redistricting Plan 2023/H898 Ed 2",
+     "matched": false
+    },
+    {
+     "number": "H 900",
+     "bill_id": 1874213,
+     "title": "Certain CIHS Partners/Regulate Tobacco Prod",
+     "matched": false
+    },
+    {
+     "number": "H 909",
+     "bill_id": 1874257,
+     "title": "Various Local Provisions I",
+     "matched": false
+    },
+    {
+     "number": "H 911",
+     "bill_id": 1874276,
+     "title": "Various Local Provisions II",
+     "matched": false
+    },
+    {
+     "number": "H 912",
+     "bill_id": 1874416,
+     "title": "2024 UNC Self-Liquidating Capital Projects",
+     "matched": false
+    },
+    {
+     "number": "H 942",
+     "bill_id": 1875155,
+     "title": "SHALOM Act",
+     "matched": false
+    },
+    {
+     "number": "H 971",
+     "bill_id": 1875519,
+     "title": "Human Trafficking Changes",
+     "matched": false
+    },
+    {
+     "number": "H 988",
+     "bill_id": 1875619,
+     "title": "2024 Retirement Technical Corrections",
+     "matched": false
+    },
+    {
+     "number": "H 989",
+     "bill_id": 1875578,
+     "title": "Retirement Service Purchase Rewrite Part III",
+     "matched": false
+    },
+    {
+     "number": "H 1020",
+     "bill_id": 1875716,
+     "title": "Retirement Admin. Changes Act of 2024",
+     "matched": false
+    },
+    {
+     "number": "H 1064",
+     "bill_id": 1876861,
+     "title": "Various Local Provisions III",
+     "matched": false
+    },
+    {
+     "number": "H 1074",
+     "bill_id": 1880123,
+     "title": "Constitutional Amendment/Citizens-Only Voting",
+     "matched": false
+    },
+    {
+     "number": "H 1078",
+     "bill_id": 1892499,
+     "title": "Additional General Assembly Appointments",
+     "matched": false
+    },
+    {
+     "number": "H 1",
+     "bill_id": 1654237,
+     "title": "House Temporary Rules",
+     "matched": false
+    },
+    {
+     "number": "H 16",
+     "bill_id": 1680147,
+     "title": "Amend House Temp. Rules - Committee List",
+     "matched": false
+    },
+    {
+     "number": "H 102",
+     "bill_id": 1704929,
+     "title": "House Permanent Rules",
+     "matched": false
+    },
+    {
+     "number": "H 311",
+     "bill_id": 1730790,
+     "title": "House Select Committee on HOAs",
+     "matched": false
+    },
+    {
+     "number": "H 352",
+     "bill_id": 1737425,
+     "title": "Expressing Japanese Friendship",
+     "matched": false
+    },
+    {
+     "number": "H 499",
+     "bill_id": 1748531,
+     "title": "Support Lumbee Fairness Act",
+     "matched": false
+    },
+    {
+     "number": "H 894",
+     "bill_id": 1761080,
+     "title": "Recognizing Israel&#x27;s 75th Anniversary",
+     "matched": false
+    },
+    {
+     "number": "H 895",
+     "bill_id": 1761190,
+     "title": "House BOG Elections",
+     "matched": false
+    },
+    {
+     "number": "H 896",
+     "bill_id": 1776381,
+     "title": "Urge Congress/Expand Economic Ties With India",
+     "matched": false
+    },
+    {
+     "number": "H 897",
+     "bill_id": 1779950,
+     "title": "Support for Israel",
+     "matched": false
+    },
+    {
+     "number": "H 1076",
+     "bill_id": 1883607,
+     "title": "Expressing German Friendship",
+     "matched": false
+    },
+    {
+     "number": "H 1082",
+     "bill_id": 1896123,
+     "title": "Honoring Kelly Alexander, Former Member",
+     "matched": false
+    },
+    {
+     "number": "H 151",
+     "bill_id": 1715107,
+     "title": "Term Limits For Congress",
+     "matched": false
+    },
+    {
+     "number": "H 157",
+     "bill_id": 1716034,
+     "title": "State of the State Invitation",
+     "matched": false
+    },
+    {
+     "number": "H 175",
+     "bill_id": 1718140,
+     "title": "Confirm Ed Wilson/Special Superior Ct Judge",
+     "matched": false
+    },
+    {
+     "number": "H 652",
+     "bill_id": 1755987,
+     "title": "Honor Annie Brown Kennedy",
+     "matched": false
+    },
+    {
+     "number": "H 910",
+     "bill_id": 1874352,
+     "title": "Confirm Todd Brown/Special Superior Ct. Judge",
+     "matched": false
+    },
+    {
+     "number": "H 1079",
+     "bill_id": 1892500,
+     "title": "Confirm Roger Hawley, Director of SBI",
+     "matched": false
+    },
+    {
+     "number": "H 1080",
+     "bill_id": 1892497,
+     "title": "Confirm Director of Medicaid",
+     "matched": false
+    },
+    {
+     "number": "H 1081",
+     "bill_id": 1892498,
+     "title": "Adjournment Resolution Changes",
+     "matched": false
+    },
+    {
+     "number": "S 9",
+     "bill_id": 1679503,
+     "title": "Local Omnibus Changes",
+     "matched": false
+    },
+    {
+     "number": "S 17",
+     "bill_id": 1680313,
+     "title": "Stanly Bd. of Comm/Bd. of Educ",
+     "matched": false
+    },
+    {
+     "number": "S 18",
+     "bill_id": 1680232,
+     "title": "Stanly Cty Airport Authority/Members &amp; Leases",
+     "matched": false
+    },
+    {
+     "number": "S 20",
+     "bill_id": 1679982,
+     "title": "Care for Women, Children, and Families Act",
+     "matched": false
+    },
+    {
+     "number": "S 22",
+     "bill_id": 1682263,
+     "title": "Rename Outdoor Heritage Advisory Council",
+     "matched": false
+    },
+    {
+     "number": "S 41",
+     "bill_id": 1685462,
+     "title": "Guarantee 2nd Amend Freedom and Protections",
+     "matched": false
+    },
+    {
+     "number": "S 45",
+     "bill_id": 1688478,
+     "title": "CADC Supervision Requirements",
+     "matched": false
+    },
+    {
+     "number": "S 49",
+     "bill_id": 1688121,
+     "title": "Parents&#x27; Bill of Rights",
+     "matched": false
+    },
+    {
+     "number": "S 53",
+     "bill_id": 1689649,
+     "title": "Hotel Safety Issues",
+     "matched": false
+    },
+    {
+     "number": "S 58",
+     "bill_id": 1689863,
+     "title": "Protect Critical Infrastructure",
+     "matched": false
+    },
+    {
+     "number": "S 68",
+     "bill_id": 1695853,
+     "title": "Various Local Changes",
+     "matched": false
+    },
+    {
+     "number": "S 91",
+     "bill_id": 1701703,
+     "title": "Amend Rule 4/Acceptance of Service",
+     "matched": false
+    },
+    {
+     "number": "S 100",
+     "bill_id": 1706375,
+     "title": "Authorize Haw River State Trail",
+     "matched": false
+    },
+    {
+     "number": "S 115",
+     "bill_id": 1708494,
+     "title": "Repurpose R.J. Blackley Ctr as Psych Hospital",
+     "matched": false
+    },
+    {
+     "number": "S 124",
+     "bill_id": 1710559,
+     "title": "Predatory Roofing/Ins. Rebate Reform",
+     "matched": false
+    },
+    {
+     "number": "S 126",
+     "bill_id": 1710449,
+     "title": "City of Asheville/Parking Meter Proceeds",
+     "matched": false
+    },
+    {
+     "number": "S 132",
+     "bill_id": 1715079,
+     "title": "Early Voting Sites/Helene Counties",
+     "matched": false
+    },
+    {
+     "number": "S 135",
+     "bill_id": 1715731,
+     "title": "Registered Vet. Tech. Modification",
+     "matched": false
+    },
+    {
+     "number": "S 154",
+     "bill_id": 1719099,
+     "title": "Omnibus Occupancy Tax Changes",
+     "matched": false
+    },
+    {
+     "number": "S 157",
+     "bill_id": 1719268,
+     "title": "Limited Provisional License Modification",
+     "matched": false
+    },
+    {
+     "number": "S 166",
+     "bill_id": 1720916,
+     "title": "2024 Bldg. Code Regulatory Reform",
+     "matched": false
+    },
+    {
+     "number": "S 169",
+     "bill_id": 1722104,
+     "title": "Local Omnibus Changes",
+     "matched": false
+    },
+    {
+     "number": "S 171",
+     "bill_id": 1722102,
+     "title": "Department of Public Safety Agency Bill.-AB",
+     "matched": false
+    },
+    {
+     "number": "S 174",
+     "bill_id": 1722200,
+     "title": "Rev. Laws Tech., Clarifying, &amp; Admin. Chngs",
+     "matched": false
+    },
+    {
+     "number": "S 179",
+     "bill_id": 1722783,
+     "title": "Extend Sunset/Buncombe/CC Project/Spencer Mtn",
+     "matched": false
+    },
+    {
+     "number": "S 189",
+     "bill_id": 1724323,
+     "title": "Fentanyl Drug Offenses and Related Changes",
+     "matched": false
+    },
+    {
+     "number": "S 195",
+     "bill_id": 1725331,
+     "title": "UNC Omnibus",
+     "matched": false
+    },
+    {
+     "number": "S 203",
+     "bill_id": 1727837,
+     "title": "Authorize Skateboard Restrictions/Polk Co",
+     "matched": false
+    },
+    {
+     "number": "S 206",
+     "bill_id": 1728019,
+     "title": "Control Sub./Opioid/Vaccine/At Home Omnibus",
+     "matched": false
+    },
+    {
+     "number": "S 208",
+     "bill_id": 1727949,
+     "title": "Greater Asheville Regional Airport Authority",
+     "matched": false
+    },
+    {
+     "number": "S 211",
+     "bill_id": 1728367,
+     "title": "Permit Multistate Water/Sewer Authority",
+     "matched": false
+    },
+    {
+     "number": "S 218",
+     "bill_id": 1728728,
+     "title": "Estates &amp; Trusts Changes",
+     "matched": false
+    },
+    {
+     "number": "S 240",
+     "bill_id": 1729997,
+     "title": "Permit Choice/Certain Airport Authorities",
+     "matched": false
+    },
+    {
+     "number": "S 246",
+     "bill_id": 1730608,
+     "title": "Property Owners Protection Act",
+     "matched": false
+    },
+    {
+     "number": "S 248",
+     "bill_id": 1730918,
+     "title": "Nash Bd. of Educ/No. of Members/Districts",
+     "matched": false
+    },
+    {
+     "number": "S 265",
+     "bill_id": 1731795,
+     "title": "Increase Municipal Election Participation Act",
+     "matched": false
+    },
+    {
+     "number": "S 274",
+     "bill_id": 1731776,
+     "title": "Senior Care Options",
+     "matched": false
+    },
+    {
+     "number": "S 276",
+     "bill_id": 1731691,
+     "title": "Union County/Use Wheel Locks",
+     "matched": false
+    },
+    {
+     "number": "S 286",
+     "bill_id": 1731711,
+     "title": "Make Pamlico Bd. of Ed. Elect. Partisan",
+     "matched": false
+    },
+    {
+     "number": "S 291",
+     "bill_id": 1732295,
+     "title": "QRIS/Star Rating System Reform",
+     "matched": false
+    },
+    {
+     "number": "S 299",
+     "bill_id": 1737453,
+     "title": "Reimburse Late Audit Costs with Sales Tax Rev",
+     "matched": false
+    },
+    {
+     "number": "S 303",
+     "bill_id": 1737686,
+     "title": "Various Court Changes",
+     "matched": false
+    },
+    {
+     "number": "S 319",
+     "bill_id": 1743026,
+     "title": "Insurance Rev/Online Auctions/Firefighters",
+     "matched": false
+    },
+    {
+     "number": "S 327",
+     "bill_id": 1743204,
+     "title": "GSC Assignments of Error",
+     "matched": false
+    },
+    {
+     "number": "S 329",
+     "bill_id": 1743133,
+     "title": "Retail Installment Sales Act Amendments",
+     "matched": false
+    },
+    {
+     "number": "S 331",
+     "bill_id": 1743978,
+     "title": "Consumer Finance Act Amendments",
+     "matched": false
+    },
+    {
+     "number": "S 332",
+     "bill_id": 1743979,
+     "title": "2023 Appropriations Act Changes",
+     "matched": false
+    },
+    {
+     "number": "S 355",
+     "bill_id": 1745672,
+     "title": "North Carolina Farm Act of 2024",
+     "matched": false
+    },
+    {
+     "number": "S 357",
+     "bill_id": 1745610,
+     "title": "Adjustments to the 2023 Appropriations Act",
+     "matched": false
+    },
+    {
+     "number": "S 364",
+     "bill_id": 1746229,
+     "title": "Nondiscrim &amp; Dignity in State Work",
+     "matched": false
+    },
+    {
+     "number": "S 379",
+     "bill_id": 1747914,
+     "title": "Allow Changes/Resident Districts/Johnston Co",
+     "matched": false
+    },
+    {
+     "number": "S 382",
+     "bill_id": 1748551,
+     "title": "Disaster Relief-3/Budget/Various Law Changes",
+     "matched": false
+    },
+    {
+     "number": "S 389",
+     "bill_id": 1748698,
+     "title": "Parent Consent to Donate Blood/Tech Correct",
+     "matched": false
+    },
+    {
+     "number": "S 409",
+     "bill_id": 1749570,
+     "title": "Various Changes to Criminal and Civil Laws",
+     "matched": false
+    },
+    {
+     "number": "S 425",
+     "bill_id": 1749448,
+     "title": "HHS Omnibus",
+     "matched": false
+    },
+    {
+     "number": "S 429",
+     "bill_id": 1750110,
+     "title": "Modify Charitable Solicitation Licensing Laws",
+     "matched": false
+    },
+    {
+     "number": "S 445",
+     "bill_id": 1750381,
+     "title": "Recording of Court-Filed Documents",
+     "matched": false
+    },
+    {
+     "number": "S 452",
+     "bill_id": 1750864,
+     "title": "DOI &amp; Ins Law Amd/Revise HS Athletics",
+     "matched": false
+    },
+    {
+     "number": "S 465",
+     "bill_id": 1752206,
+     "title": "Cities/Remove &amp; Dispose of Abandoned Vessels",
+     "matched": false
+    },
+    {
+     "number": "S 477",
+     "bill_id": 1752145,
+     "title": "Amend Bus. Corp. Act/Bus. Opp. Disclosures",
+     "matched": false
+    },
+    {
+     "number": "S 492",
+     "bill_id": 1752118,
+     "title": "Adult Correction/Law Enf. Changes",
+     "matched": false
+    },
+    {
+     "number": "S 507",
+     "bill_id": 1752197,
+     "title": "Chiropractic Preceptorship Modifications",
+     "matched": false
+    },
+    {
+     "number": "S 508",
+     "bill_id": 1752050,
+     "title": "2023 Budget Tech/Other Corrections",
+     "matched": false
+    },
+    {
+     "number": "S 512",
+     "bill_id": 1752631,
+     "title": "Greater Accountability for Boards/Commissions",
+     "matched": false
+    },
+    {
+     "number": "S 527",
+     "bill_id": 1752846,
+     "title": "ABC Omnibus 2023-24",
+     "matched": false
+    },
+    {
+     "number": "S 531",
+     "bill_id": 1752834,
+     "title": "Dam Safety Law Clarification",
+     "matched": false
+    },
+    {
+     "number": "S 542",
+     "bill_id": 1752871,
+     "title": "DOL Omnibus/Other Changes",
+     "matched": false
+    },
+    {
+     "number": "S 552",
+     "bill_id": 1752978,
+     "title": "Modifications to Notary Public Act",
+     "matched": false
+    },
+    {
+     "number": "S 559",
+     "bill_id": 1752981,
+     "title": "Charter Schools/Pension/ESOP",
+     "matched": false
+    },
+    {
+     "number": "S 565",
+     "bill_id": 1752971,
+     "title": "Revise Automatic Expunction",
+     "matched": false
+    },
+    {
+     "number": "S 579",
+     "bill_id": 1753063,
+     "title": "Prevent Harm to Children",
+     "matched": false
+    },
+    {
+     "number": "S 582",
+     "bill_id": 1753095,
+     "title": "North Carolina Farm Act of 2023",
+     "matched": false
+    },
+    {
+     "number": "S 607",
+     "bill_id": 1753236,
+     "title": "Regulatory Reform Act of 2024",
+     "matched": false
+    },
+    {
+     "number": "S 615",
+     "bill_id": 1753313,
+     "title": "Adoption Law/Notary Changes/Guardianship Rts",
+     "matched": false
+    },
+    {
+     "number": "S 626",
+     "bill_id": 1753273,
+     "title": "Modify Human Trafficking and Rioting Laws",
+     "matched": false
+    },
+    {
+     "number": "S 673",
+     "bill_id": 1753703,
+     "title": "Wastewater Regulatory Relief Act",
+     "matched": false
+    },
+    {
+     "number": "S 677",
+     "bill_id": 1753707,
+     "title": "Surveyors Right of Entry/Exped. Comm. Bldg",
+     "matched": false
+    },
+    {
+     "number": "S 678",
+     "bill_id": 1753646,
+     "title": "Clean Energy/Other Changes",
+     "matched": false
+    },
+    {
+     "number": "S 722",
+     "bill_id": 1753890,
+     "title": "Child Care Flexibilities",
+     "matched": false
+    },
+    {
+     "number": "S 729",
+     "bill_id": 1753807,
+     "title": "CBBC Working Group Changes",
+     "matched": false
+    },
+    {
+     "number": "S 743",
+     "bill_id": 1753832,
+     "title": "The Disaster Recovery Act of 2024 - Part II",
+     "matched": false
+    },
+    {
+     "number": "S 747",
+     "bill_id": 1769644,
+     "title": "Elections Law Changes",
+     "matched": false
+    },
+    {
+     "number": "S 749",
+     "bill_id": 1771265,
+     "title": "No Partisan Advantage in Elections",
+     "matched": false
+    },
+    {
+     "number": "S 754",
+     "bill_id": 1773187,
+     "title": "General Assembly Appointments",
+     "matched": false
+    },
+    {
+     "number": "S 757",
+     "bill_id": 1781056,
+     "title": "Realign Congressional Districts 2023/CST-4",
+     "matched": false
+    },
+    {
+     "number": "S 758",
+     "bill_id": 1780874,
+     "title": "Realign NC Senate Districts 2023/SB758,2 Ed",
+     "matched": false
+    },
+    {
+     "number": "S 759",
+     "bill_id": 1780919,
+     "title": "Watauga County Board of Commissioners/LST-2",
+     "matched": false
+    },
+    {
+     "number": "S 761",
+     "bill_id": 1781511,
+     "title": "Additional General Assembly Appointments",
+     "matched": false
+    },
+    {
+     "number": "S 764",
+     "bill_id": 1874224,
+     "title": "Comm. Coll. Trustee Terms/Region 4",
+     "matched": false
+    },
+    {
+     "number": "S 769",
+     "bill_id": 1874227,
+     "title": "Comm. Coll. Trustee Terms/Region 1",
+     "matched": false
+    },
+    {
+     "number": "S 772",
+     "bill_id": 1874817,
+     "title": "Comm. Coll. Trustee Terms/Region 3",
+     "matched": false
+    },
+    {
+     "number": "S 776",
+     "bill_id": 1874822,
+     "title": "Comm. Coll. Trustee Terms/Region 2",
+     "matched": false
+    },
+    {
+     "number": "S 790",
+     "bill_id": 1875439,
+     "title": "State Bar Review Committee Recommendations",
+     "matched": false
+    },
+    {
+     "number": "S 802",
+     "bill_id": 1875683,
+     "title": "C-PACE Program",
+     "matched": false
+    },
+    {
+     "number": "S 902",
+     "bill_id": 1876747,
+     "title": "Durham County Occupancy Tax Modifications",
+     "matched": false
+    },
+    {
+     "number": "S 912",
+     "bill_id": 1881997,
+     "title": "Elections Changes for Watauga Ed &amp; County Bds",
+     "matched": false
+    },
+    {
+     "number": "S 915",
+     "bill_id": 1883405,
+     "title": "General Assembly Appointments",
+     "matched": false
+    },
+    {
+     "number": "S 917",
+     "bill_id": 1886775,
+     "title": "Additional General Assembly Appointments",
+     "matched": false
+    },
+    {
+     "number": "S 921",
+     "bill_id": 1893301,
+     "title": "Const. Am./Require Photo ID For All Voters",
+     "matched": false
+    },
+    {
+     "number": "S 1",
+     "bill_id": 1653745,
+     "title": "Senate Permanent Rules",
+     "matched": false
+    },
+    {
+     "number": "S 32",
+     "bill_id": 1682893,
+     "title": "Confirm Todd Ishee, Sec. of Adult Correction",
+     "matched": false
+    },
+    {
+     "number": "S 138",
+     "bill_id": 1716627,
+     "title": "Senate BOG Elections",
+     "matched": false
+    },
+    {
+     "number": "S 751",
+     "bill_id": 1771377,
+     "title": "Honor David Hoyle, Former Member",
+     "matched": false
+    },
+    {
+     "number": "S 752",
+     "bill_id": 1771425,
+     "title": "Honor Stan Bingham, Former Member",
+     "matched": false
+    },
+    {
+     "number": "S 753",
+     "bill_id": 1771609,
+     "title": "Honor Jerry Tillman. Former State Senator",
+     "matched": false
+    },
+    {
+     "number": "S 768",
+     "bill_id": 1874221,
+     "title": "Confirm Joey R. Hopkins/Sec. of DOT",
+     "matched": false
+    },
+    {
+     "number": "S 914",
+     "bill_id": 1883274,
+     "title": "BOG Vacancy",
+     "matched": false
+    },
+    {
+     "number": "S 2",
+     "bill_id": 1653989,
+     "title": "Adjourn 2023 Organizational Session",
+     "matched": false
+    },
+    {
+     "number": "S 31",
+     "bill_id": 1682970,
+     "title": "Confirm Nels Roseland, State Controller",
+     "matched": false
+    },
+    {
+     "number": "S 54",
+     "bill_id": 1689689,
+     "title": "Confirm Katherine Bosken, Comm. of Banks",
+     "matched": false
+    },
+    {
+     "number": "S 220",
+     "bill_id": 1728741,
+     "title": "Confirm Phil Baddour/Industrial Commission",
+     "matched": false
+    },
+    {
+     "number": "S 221",
+     "bill_id": 1728661,
+     "title": "Confirm Theresa Stephenson/Bd of Review",
+     "matched": false
+    },
+    {
+     "number": "S 746",
+     "bill_id": 1767346,
+     "title": "Confirm Charlotte Mitchell/Utilities Comm",
+     "matched": false
+    },
+    {
+     "number": "S 755",
+     "bill_id": 1779336,
+     "title": "Confirm Quintin McGee, Special Sup. Ct. Judge",
+     "matched": false
+    },
+    {
+     "number": "S 760",
+     "bill_id": 1781476,
+     "title": "Adjournment Resolution",
+     "matched": false
+    },
+    {
+     "number": "S 910",
+     "bill_id": 1879401,
+     "title": "Confirm James C. Gillen/Industrial Commission",
+     "matched": false
+    },
+    {
+     "number": "S 916",
+     "bill_id": 1883453,
+     "title": "Adjournment Resolution",
+     "matched": false
+    },
+    {
+     "number": "S 918",
+     "bill_id": 1886774,
+     "title": "Confirm Adam Lockhart Taylor/Bd of Review",
+     "matched": false
+    },
+    {
+     "number": "S 919",
+     "bill_id": 1888955,
+     "title": "Adjournment Resolution Changes",
+     "matched": false
+    }
+   ]
+  },
+  {
+   "session_id": 2189,
+   "name": "2025-2026 Session",
+   "year_start": 2025,
+   "year_end": 2026,
+   "special": false,
+   "verdict": "read",
+   "bills": 2342,
+   "title_screen_matches": 43,
+   "passed_matches": 0,
+   "matches": [
+    {
+     "number": "H 209",
+     "bill_id": 1983396,
+     "title": "Employee Housing/Durham County",
+     "status": 1,
+     "passed": false,
+     "last_action": "Ref to the Com on Judiciary 2, if favorable, Education - K-12, if favorable, State and Local Government, if favorable, Rules, Calendar, and Operations of the House",
+     "last_action_date": "2025-02-27",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 245",
+     "bill_id": 1986733,
+     "title": "Affordable Housing in Rural Areas",
+     "status": 1,
+     "passed": false,
+     "last_action": "Ref to the Com on Housing and Development, if favorable, Judiciary 1, if favorable, Rules, Calendar, and Operations of the House",
+     "last_action_date": "2025-03-03",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 248",
+     "bill_id": 1986859,
+     "title": "Live/Work Exemption for One-Family Dwellings",
+     "status": 1,
+     "passed": false,
+     "last_action": "Ref to the Com on Housing and Development, if favorable, Judiciary 1, if favorable, Rules, Calendar, and Operations of the House",
+     "last_action_date": "2025-03-03",
+     "matched": [
+      "title: dwellings?"
+     ]
+    },
+    {
+     "number": "H 306",
+     "bill_id": 1992212,
+     "title": "Affordable Housing for Local Employees",
+     "status": 1,
+     "passed": false,
+     "last_action": "Re-ref Com On Rules, Calendar, and Operations of the House",
+     "last_action_date": "2025-05-06",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 404",
+     "bill_id": 2006025,
+     "title": "Fair &amp; Affordable Housing Act",
+     "status": 1,
+     "passed": false,
+     "last_action": "Ref To Com On Rules, Calendar, and Operations of the House",
+     "last_action_date": "2025-03-17",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 458",
+     "bill_id": 2010865,
+     "title": "Improve Enforcement/Migrant Housing",
+     "status": 1,
+     "passed": false,
+     "last_action": "Ref To Com On Rules, Calendar, and Operations of the House",
+     "last_action_date": "2025-03-20",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 467",
+     "bill_id": 2011534,
+     "title": "Reenact Low-Income Housing Tax Credits",
+     "status": 1,
+     "passed": false,
+     "last_action": "Ref To Com On Rules, Calendar, and Operations of the House",
+     "last_action_date": "2025-03-24",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 603",
+     "bill_id": 2016852,
+     "title": "Workforce Housing Loans-Preconstruction Costs",
+     "status": 1,
+     "passed": false,
+     "last_action": "Ref to the Com on Appropriations, if favorable, Finance, if favorable, Rules, Calendar, and Operations of the House",
+     "last_action_date": "2025-04-01",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 626",
+     "bill_id": 2017064,
+     "title": "Housing Choice Act",
+     "status": 1,
+     "passed": false,
+     "last_action": "Ref To Com On Rules, Calendar, and Operations of the House",
+     "last_action_date": "2025-04-02",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 627",
+     "bill_id": 2017140,
+     "title": "Regulation of Accessory Dwelling Units",
+     "status": 1,
+     "passed": false,
+     "last_action": "Re-ref Com On Rules, Calendar, and Operations of the House",
+     "last_action_date": "2025-05-07",
+     "matched": [
+      "title: accessory dwelling units?",
+      "title: accessory dwellings?",
+      "title: dwelling units?",
+      "title: dwellings?"
+     ]
+    },
+    {
+     "number": "H 914",
+     "bill_id": 2022446,
+     "title": "Higher Ed./Religious Inst. Affordable Housing",
+     "status": 1,
+     "passed": false,
+     "last_action": "Ref To Com On Rules, Calendar, and Operations of the House",
+     "last_action_date": "2025-04-14",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 1042",
+     "bill_id": 2145265,
+     "title": "Affordable Housing Exemption Mods",
+     "status": 2,
+     "passed": false,
+     "last_action": "Ref To Com On Rules and Operations of the Senate",
+     "last_action_date": "2026-05-22",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 1056",
+     "bill_id": 2145939,
+     "title": "Relieving Housing Bottlenecks",
+     "status": 1,
+     "passed": false,
+     "last_action": "Ref to the Com on Appropriations, if favorable, Rules, Calendar, and Operations of the House",
+     "last_action_date": "2026-04-28",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 1069",
+     "bill_id": 2146075,
+     "title": "New Bern Unfit Dwelling Enforcement Options",
+     "status": 1,
+     "passed": false,
+     "last_action": "Re-ref Com On Rules, Calendar, and Operations of the House",
+     "last_action_date": "2026-04-29",
+     "matched": [
+      "title: dwellings?"
+     ]
+    },
+    {
+     "number": "H 1072",
+     "bill_id": 2146066,
+     "title": "Affordable Housing Infrastructure Development",
+     "status": 1,
+     "passed": false,
+     "last_action": "Ref to the Com on Housing and Development, if favorable, Appropriations, if favorable, Rules, Calendar, and Operations of the House",
+     "last_action_date": "2026-04-29",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 1118",
+     "bill_id": 2146553,
+     "title": "Workforce Housing Loan Renewal Act",
+     "status": 1,
+     "passed": false,
+     "last_action": "Ref to the Com on Appropriations, if favorable, Rules, Calendar, and Operations of the House",
+     "last_action_date": "2026-04-30",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 1192",
+     "bill_id": 2147068,
+     "title": "Energy and Housing Affordability Act",
+     "status": 1,
+     "passed": false,
+     "last_action": "Re-ref to the Com on Energy and Public Utilities, if favorable, Regulatory Reform, if favorable, Appropriations, if favorable, Rules, Calendar, and Operations of the House",
+     "last_action_date": "2026-05-07",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 1224",
+     "bill_id": 2148058,
+     "title": "Local Gov. Assisting Affordable Housing",
+     "status": 1,
+     "passed": false,
+     "last_action": "Ref To Com On Rules, Calendar, and Operations of the House",
+     "last_action_date": "2026-05-06",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 1225",
+     "bill_id": 2148072,
+     "title": "Winston-Salem Zoning Procedure Changes",
+     "status": 1,
+     "passed": false,
+     "last_action": "Re-ref Com On Rules, Calendar, and Operations of the House",
+     "last_action_date": "2026-06-17",
+     "matched": [
+      "title: zoning"
+     ]
+    },
+    {
+     "number": "H 1226",
+     "bill_id": 2148127,
+     "title": "Winston-Salem/Forsyth Co. Planning &amp; Zoning",
+     "status": 1,
+     "passed": false,
+     "last_action": "Ref To Com On Rules, Calendar, and Operations of the House",
+     "last_action_date": "2026-05-06",
+     "matched": [
+      "title: zoning"
+     ]
+    },
+    {
+     "number": "S 134",
+     "bill_id": 1979299,
+     "title": "Inclusionary Zoning/Workforce Housing Funds",
+     "status": 1,
+     "passed": false,
+     "last_action": "Re-ref Com On Appropriations/Base Budget",
+     "last_action_date": "2025-02-24",
+     "matched": [
+      "title: housing",
+      "title: zoning"
+     ]
+    },
+    {
+     "number": "S 164",
+     "bill_id": 1982590,
+     "title": "Theft of Temporary Housing During Emergency",
+     "status": 2,
+     "passed": false,
+     "last_action": "Re-ref to the Com on Education - K-12, if favorable, Rules, Calendar, and Operations of the House",
+     "last_action_date": "2026-05-12",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "S 196",
+     "bill_id": 1986348,
+     "title": "Winston-Salem/Forsyth Co. Planning &amp; Zoning",
+     "status": 1,
+     "passed": false,
+     "last_action": "Ref To Com On Rules and Operations of the Senate",
+     "last_action_date": "2025-03-03",
+     "matched": [
+      "title: zoning"
+     ]
+    },
+    {
+     "number": "S 200",
+     "bill_id": 1986637,
+     "title": "Housing Support for Hurricane Impacted Areas",
+     "status": 1,
+     "passed": false,
+     "last_action": "Ref To Com On Appropriations/Base Budget",
+     "last_action_date": "2025-03-03",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "S 205",
+     "bill_id": 1986838,
+     "title": "Swimming Pools/Housing Regulatory Reform",
+     "status": 2,
+     "passed": false,
+     "last_action": "Re-ref Com On Rules, Calendar, and Operations of the House",
+     "last_action_date": "2025-06-11",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "S 237",
+     "bill_id": 1992372,
+     "title": "Funds for Transitional Housing in Pitt County",
+     "status": 1,
+     "passed": false,
+     "last_action": "Re-ref Com On Appropriations/Base Budget",
+     "last_action_date": "2025-03-06",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "S 325",
+     "bill_id": 2009906,
+     "title": "Create Dept. of Housing and Comm. Development",
+     "status": 1,
+     "passed": false,
+     "last_action": "Ref To Com On Rules and Operations of the Senate",
+     "last_action_date": "2025-03-19",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "S 365",
+     "bill_id": 2011504,
+     "title": "Theft of Temporary Housing During Emergency",
+     "status": 1,
+     "passed": false,
+     "last_action": "Ref To Com On Rules and Operations of the Senate",
+     "last_action_date": "2025-03-24",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "S 446",
+     "bill_id": 2012900,
+     "title": "Expand Workforce Housing",
+     "status": 1,
+     "passed": false,
+     "last_action": "Ref To Com On Rules and Operations of the Senate",
+     "last_action_date": "2025-03-25",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "S 493",
+     "bill_id": 2013895,
+     "title": "Land Use Clarification and Changes",
+     "status": 2,
+     "passed": false,
+     "last_action": "Ref To Com On Rules, Calendar, and Operations of the House",
+     "last_action_date": "2025-05-06",
+     "matched": [
+      "title: land use"
+     ]
+    },
+    {
+     "number": "S 495",
+     "bill_id": 2013909,
+     "title": "Regulation of Accessory Dwelling Units",
+     "status": 1,
+     "passed": false,
+     "last_action": "Ref To Com On Rules and Operations of the Senate",
+     "last_action_date": "2025-03-26",
+     "matched": [
+      "title: accessory dwelling units?",
+      "title: accessory dwellings?",
+      "title: dwelling units?",
+      "title: dwellings?"
+     ]
+    },
+    {
+     "number": "S 497",
+     "bill_id": 2013966,
+     "title": "Expand Middle Housing",
+     "status": 1,
+     "passed": false,
+     "last_action": "Ref To Com On Rules and Operations of the Senate",
+     "last_action_date": "2025-03-26",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "S 499",
+     "bill_id": 2013860,
+     "title": "Allow Housing Near Jobs",
+     "status": 1,
+     "passed": false,
+     "last_action": "Ref To Com On Rules and Operations of the Senate",
+     "last_action_date": "2025-03-26",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "S 518",
+     "bill_id": 2013866,
+     "title": "Mobile Home Park Act",
+     "status": 1,
+     "passed": false,
+     "last_action": "Ref To Com On Rules and Operations of the Senate",
+     "last_action_date": "2025-03-26",
+     "matched": [
+      "title: mobile homes?"
+     ]
+    },
+    {
+     "number": "S 688",
+     "bill_id": 2014078,
+     "title": "Local Government Land Use Reform",
+     "status": 1,
+     "passed": false,
+     "last_action": "Ref To Com On Rules and Operations of the Senate",
+     "last_action_date": "2025-03-26",
+     "matched": [
+      "title: land use"
+     ]
+    },
+    {
+     "number": "S 736",
+     "bill_id": 2014232,
+     "title": "Foundation Act: Building NC&#x27;s Housing Future",
+     "status": 1,
+     "passed": false,
+     "last_action": "Ref To Com On Rules and Operations of the Senate",
+     "last_action_date": "2025-03-26",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "S 853",
+     "bill_id": 2146053,
+     "title": "Create Dept. of Housing and Comm. Development",
+     "status": 1,
+     "passed": false,
+     "last_action": "Re-ref Com On Appropriations/Base Budget",
+     "last_action_date": "2026-04-29",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "S 929",
+     "bill_id": 2146460,
+     "title": "Forsyth County Affordable Housing Funding",
+     "status": 1,
+     "passed": false,
+     "last_action": "Re-ref Com On Appropriations/Base Budget",
+     "last_action_date": "2026-04-30",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "S 932",
+     "bill_id": 2146358,
+     "title": "Winston-Salem/Forsyth Co. Planning &amp; Zoning",
+     "status": 1,
+     "passed": false,
+     "last_action": "Ref To Com On Rules and Operations of the Senate",
+     "last_action_date": "2026-04-30",
+     "matched": [
+      "title: zoning"
+     ]
+    },
+    {
+     "number": "S 998",
+     "bill_id": 2146942,
+     "title": "Housing Acceleration Fund",
+     "status": 1,
+     "passed": false,
+     "last_action": "Re-ref Com On Appropriations/Base Budget",
+     "last_action_date": "2026-05-05",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "S 1020",
+     "bill_id": 2146992,
+     "title": "Affordable Housing Efficiency Grant Program",
+     "status": 1,
+     "passed": false,
+     "last_action": "Re-ref Com On Appropriations/Base Budget",
+     "last_action_date": "2026-05-05",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "S 1055",
+     "bill_id": 2147126,
+     "title": "Carolina Housing Promise Act",
+     "status": 1,
+     "passed": false,
+     "last_action": "Re-ref Com On Appropriations/Base Budget",
+     "last_action_date": "2026-05-06",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "S 1069",
+     "bill_id": 2147194,
+     "title": "Inclusionary Zoning/Workforce Housing Funds",
+     "status": 1,
+     "passed": false,
+     "last_action": "Re-ref Com On Appropriations/Base Budget",
+     "last_action_date": "2026-05-05",
+     "matched": [
+      "title: housing",
+      "title: zoning"
+     ]
+    }
+   ],
+   "passed_bills": 207,
+   "passed": [
+    {
+     "number": "H 3",
+     "bill_id": 1945932,
+     "title": "Various Local Election Changes II",
+     "matched": false
+    },
+    {
+     "number": "H 17",
+     "bill_id": 1945530,
+     "title": "Various Local Election Changes",
+     "matched": false
+    },
+    {
+     "number": "H 23",
+     "bill_id": 1946281,
+     "title": "Various State and Local Gov&#x27;t Provisions",
+     "matched": false
+    },
+    {
+     "number": "H 26",
+     "bill_id": 1947196,
+     "title": "Various Local Provisions I",
+     "matched": false
+    },
+    {
+     "number": "H 40",
+     "bill_id": 1951781,
+     "title": "Various GSC Recommendations",
+     "matched": false
+    },
+    {
+     "number": "H 47",
+     "bill_id": 1953835,
+     "title": "Disaster Recovery Act of 2025 - Part I",
+     "matched": false
+    },
+    {
+     "number": "H 50",
+     "bill_id": 1955027,
+     "title": "LEO Special Separation Allowance Options",
+     "matched": false
+    },
+    {
+     "number": "H 56",
+     "bill_id": 1954328,
+     "title": "2026 Budget Technical Corrections",
+     "matched": false
+    },
+    {
+     "number": "H 58",
+     "bill_id": 1954857,
+     "title": "Various Local Elections",
+     "matched": false
+    },
+    {
+     "number": "H 67",
+     "bill_id": 1957485,
+     "title": "Healthcare Workforce Reforms",
+     "matched": false
+    },
+    {
+     "number": "H 74",
+     "bill_id": 1963467,
+     "title": "House Budget Technical Corrections",
+     "matched": false
+    },
+    {
+     "number": "H 83",
+     "bill_id": 1963457,
+     "title": "Revise Laws on Minors/Human Trafficking",
+     "matched": false
+    },
+    {
+     "number": "H 87",
+     "bill_id": 1963485,
+     "title": "Educational Choice for Children Act (ECCA)",
+     "matched": false
+    },
+    {
+     "number": "H 91",
+     "bill_id": 1963451,
+     "title": "Define Armed Forces/Religious Prop. Tax Excl",
+     "matched": false
+    },
+    {
+     "number": "H 116",
+     "bill_id": 1967047,
+     "title": "Jacksonville Annexation &amp; Conforming Changes",
+     "matched": false
+    },
+    {
+     "number": "H 117",
+     "bill_id": 1967191,
+     "title": "OIB/Topsail Beach Parking Fees",
+     "matched": false
+    },
+    {
+     "number": "H 125",
+     "bill_id": 1969116,
+     "title": "Continuing Budget Operations",
+     "matched": false
+    },
+    {
+     "number": "H 126",
+     "bill_id": 1968875,
+     "title": "Revise Voluntary Ag. District Laws",
+     "matched": false
+    },
+    {
+     "number": "H 133",
+     "bill_id": 1971853,
+     "title": "NC Farmland and Military Protection Act",
+     "matched": false
+    },
+    {
+     "number": "H 147",
+     "bill_id": 1972873,
+     "title": "Various Local Provisions XI",
+     "matched": false
+    },
+    {
+     "number": "H 162",
+     "bill_id": 1979059,
+     "title": "Parking Lot Reform/Stormwater Control",
+     "matched": false
+    },
+    {
+     "number": "H 169",
+     "bill_id": 1979004,
+     "title": "Haywood/Cherokee/Leland Occ. Tax. Mods",
+     "matched": false
+    },
+    {
+     "number": "H 173",
+     "bill_id": 1979235,
+     "title": "Various Local Provisions III",
+     "matched": false
+    },
+    {
+     "number": "H 183",
+     "bill_id": 1980987,
+     "title": "Various Local Provisions II",
+     "matched": false
+    },
+    {
+     "number": "H 193",
+     "bill_id": 1982280,
+     "title": "Firearm Law Revisions",
+     "matched": false
+    },
+    {
+     "number": "H 206",
+     "bill_id": 1982750,
+     "title": "DPS/Other Changes",
+     "matched": false
+    },
+    {
+     "number": "H 210",
+     "bill_id": 1983132,
+     "title": "Perpetual Care of Certain Cemeteries",
+     "matched": false
+    },
+    {
+     "number": "H 226",
+     "bill_id": 1984381,
+     "title": "City of Greensboro/Deannexations",
+     "matched": false
+    },
+    {
+     "number": "H 231",
+     "bill_id": 1984145,
+     "title": "Social Work Interstate Licensure Compact",
+     "matched": false
+    },
+    {
+     "number": "H 240",
+     "bill_id": 1984551,
+     "title": "Currituck/NH Beach Towns/J&#x27;ville OT",
+     "matched": false
+    },
+    {
+     "number": "H 247",
+     "bill_id": 1986368,
+     "title": "Underground Safety Revisions",
+     "matched": false
+    },
+    {
+     "number": "H 251",
+     "bill_id": 1986618,
+     "title": "Various Disaster Recovery Reforms",
+     "matched": false
+    },
+    {
+     "number": "H 258",
+     "bill_id": 1989336,
+     "title": "Worker Safety Act of 2026",
+     "matched": false
+    },
+    {
+     "number": "H 268",
+     "bill_id": 1990237,
+     "title": "2026 Budget Technical Corrections - II",
+     "matched": false
+    },
+    {
+     "number": "H 305",
+     "bill_id": 1992403,
+     "title": "Guilford County Sales Tax Distribution Mods",
+     "matched": false
+    },
+    {
+     "number": "H 307",
+     "bill_id": 1992023,
+     "title": "Iryna&#x27;s Law",
+     "matched": false
+    },
+    {
+     "number": "H 309",
+     "bill_id": 1992085,
+     "title": "Various Local Provisions VI",
+     "matched": false
+    },
+    {
+     "number": "H 315",
+     "bill_id": 1992774,
+     "title": "Prohibit Litigation Invest/Amend WC Benefits",
+     "matched": false
+    },
+    {
+     "number": "H 318",
+     "bill_id": 1992811,
+     "title": "The Criminal Illegal Alien Enforcement Act",
+     "matched": false
+    },
+    {
+     "number": "H 332",
+     "bill_id": 1993811,
+     "title": "Nash/Rocky Mount Occupancy Tax Changes",
+     "matched": false
+    },
+    {
+     "number": "H 357",
+     "bill_id": 1996138,
+     "title": "Continuing Care Retirement Communities Act.-AB",
+     "matched": false
+    },
+    {
+     "number": "H 358",
+     "bill_id": 1995989,
+     "title": "Continuing Budget Operations Part II",
+     "matched": false
+    },
+    {
+     "number": "H 372",
+     "bill_id": 1999999,
+     "title": "Home-Based Business Fairness Act",
+     "matched": false
+    },
+    {
+     "number": "H 373",
+     "bill_id": 1999772,
+     "title": "UNC Tuition Discounts for Certain Students",
+     "matched": false
+    },
+    {
+     "number": "H 376",
+     "bill_id": 2000196,
+     "title": "Water/Wastewater Affordability &amp; Capacity Act",
+     "matched": false
+    },
+    {
+     "number": "H 378",
+     "bill_id": 2000232,
+     "title": "Various Ed Law/Tax Acct/NIL Changes",
+     "matched": false
+    },
+    {
+     "number": "H 388",
+     "bill_id": 2004957,
+     "title": "Amend Business Corporations Act",
+     "matched": false
+    },
+    {
+     "number": "H 402",
+     "bill_id": 2006156,
+     "title": "Limit Rules With Substantial Financial Costs",
+     "matched": false
+    },
+    {
+     "number": "H 412",
+     "bill_id": 2008792,
+     "title": "Child Care Regulatory Reforms",
+     "matched": false
+    },
+    {
+     "number": "H 421",
+     "bill_id": 2008685,
+     "title": "Motor Vehicle Dealers",
+     "matched": false
+    },
+    {
+     "number": "H 433",
+     "bill_id": 2009681,
+     "title": "SFRF/NCPRO Revisions",
+     "matched": false
+    },
+    {
+     "number": "H 476",
+     "bill_id": 2011738,
+     "title": "DST Technical Corrections/Admin. Changes 2025.-AB",
+     "matched": false
+    },
+    {
+     "number": "H 477",
+     "bill_id": 2011873,
+     "title": "Retirement Death Benefits Rewrite.-AB",
+     "matched": false
+    },
+    {
+     "number": "H 481",
+     "bill_id": 2012932,
+     "title": "Pay Exceptions/Special Separation Allowance",
+     "matched": false
+    },
+    {
+     "number": "H 506",
+     "bill_id": 2013642,
+     "title": "2025 State Investment Modernization Act.-AB",
+     "matched": false
+    },
+    {
+     "number": "H 517",
+     "bill_id": 2014425,
+     "title": "Modify Nonprofit Corp. Act/Charitable Org",
+     "matched": false
+    },
+    {
+     "number": "H 536",
+     "bill_id": 2015006,
+     "title": "Physical Therapy Practice Act Mods",
+     "matched": false
+    },
+    {
+     "number": "H 537",
+     "bill_id": 2015131,
+     "title": "Alena&#x27;s Law &amp; Office of Vital Records Changes",
+     "matched": false
+    },
+    {
+     "number": "H 546",
+     "bill_id": 2015201,
+     "title": "Medicaid Modernization",
+     "matched": false
+    },
+    {
+     "number": "H 549",
+     "bill_id": 2015433,
+     "title": "Clarify Powers of State Auditor",
+     "matched": false
+    },
+    {
+     "number": "H 559",
+     "bill_id": 2015627,
+     "title": "Elevators/Interim Code Council Appt.-AB",
+     "matched": false
+    },
+    {
+     "number": "H 562",
+     "bill_id": 2015657,
+     "title": "Budget Technical Corrections Modifications",
+     "matched": false
+    },
+    {
+     "number": "H 568",
+     "bill_id": 2015757,
+     "title": "2025 Omnibus Labor Amendments.-AB",
+     "matched": false
+    },
+    {
+     "number": "H 576",
+     "bill_id": 2016945,
+     "title": "Dept. of Health and Human Services Revisions.-AB",
+     "matched": false
+    },
+    {
+     "number": "H 612",
+     "bill_id": 2016903,
+     "title": "Fostering Care in NC Act",
+     "matched": false
+    },
+    {
+     "number": "H 620",
+     "bill_id": 2017403,
+     "title": "AOC Agency Requests.-AB",
+     "matched": false
+    },
+    {
+     "number": "H 694",
+     "bill_id": 2018810,
+     "title": "Reg&#x27;l Water Study/IBT Subbasin/TMDL",
+     "matched": false
+    },
+    {
+     "number": "H 696",
+     "bill_id": 2018861,
+     "title": "Medicaid &amp; HHS Adjust./Other Critical Needs",
+     "matched": false
+    },
+    {
+     "number": "H 737",
+     "bill_id": 2019053,
+     "title": "DOI Omnibus Bill",
+     "matched": false
+    },
+    {
+     "number": "H 747",
+     "bill_id": 2019015,
+     "title": "2026 Wildlife Resources Changes",
+     "matched": false
+    },
+    {
+     "number": "H 762",
+     "bill_id": 2019289,
+     "title": "Modernize NC S.A.F.E. Act/2d Mortgage Fee Act",
+     "matched": false
+    },
+    {
+     "number": "H 763",
+     "bill_id": 2019364,
+     "title": "Neighbor State License Recognition Act",
+     "matched": false
+    },
+    {
+     "number": "H 768",
+     "bill_id": 2019599,
+     "title": "Emerg. Comm. Code Exempts/Sanitary Board/401",
+     "matched": false
+    },
+    {
+     "number": "H 805",
+     "bill_id": 2020969,
+     "title": "Prevent Sexual Exploitation/Women and Minors",
+     "matched": false
+    },
+    {
+     "number": "H 834",
+     "bill_id": 2021662,
+     "title": "SBOE Administrative Changes",
+     "matched": false
+    },
+    {
+     "number": "H 850",
+     "bill_id": 2021904,
+     "title": "Interbasin Transfer Moratorium/Study",
+     "matched": false
+    },
+    {
+     "number": "H 920",
+     "bill_id": 2022460,
+     "title": "Virtual Currency Kiosk Consumer Prot. Act",
+     "matched": false
+    },
+    {
+     "number": "H 926",
+     "bill_id": 2022552,
+     "title": "Regulatory Reform Act of 2025",
+     "matched": false
+    },
+    {
+     "number": "H 928",
+     "bill_id": 2022709,
+     "title": "Allow PTs in School Concussion Protocol",
+     "matched": false
+    },
+    {
+     "number": "H 948",
+     "bill_id": 2022841,
+     "title": "The P.A.V.E. Act",
+     "matched": false
+    },
+    {
+     "number": "H 959",
+     "bill_id": 2022806,
+     "title": "Various Education Changes",
+     "matched": false
+    },
+    {
+     "number": "H 975",
+     "bill_id": 2022903,
+     "title": "EMS Personnel Provisions",
+     "matched": false
+    },
+    {
+     "number": "H 992",
+     "bill_id": 2022889,
+     "title": "Timeshare Foreclosure/Paternity Matters",
+     "matched": false
+    },
+    {
+     "number": "H 1003",
+     "bill_id": 2022825,
+     "title": "Board of Funeral Service Modifications",
+     "matched": false
+    },
+    {
+     "number": "H 1012",
+     "bill_id": 2033097,
+     "title": "Disaster Recovery Act of 2025 - Part II",
+     "matched": false
+    },
+    {
+     "number": "H 1015",
+     "bill_id": 2040534,
+     "title": "General Assembly Appointments",
+     "matched": false
+    },
+    {
+     "number": "H 1035",
+     "bill_id": 2144701,
+     "title": "Various Local Election Changes III",
+     "matched": false
+    },
+    {
+     "number": "H 1040",
+     "bill_id": 2144987,
+     "title": "Pitt-Greenville Airport Authority Changes",
+     "matched": false
+    },
+    {
+     "number": "H 1089",
+     "bill_id": 2146336,
+     "title": "Const. Amend. Property Tax Levy Limit",
+     "matched": false
+    },
+    {
+     "number": "H 1094",
+     "bill_id": 2146359,
+     "title": "Ferry Div. Audit/DOT Omnibus",
+     "matched": false
+    },
+    {
+     "number": "H 1104",
+     "bill_id": 2146467,
+     "title": "Improve IVC Process and Enhance Public Safety",
+     "matched": false
+    },
+    {
+     "number": "H 1123",
+     "bill_id": 2146580,
+     "title": "UNC Omnibus &amp; Capital Contracting Law Changes",
+     "matched": false
+    },
+    {
+     "number": "H 1126",
+     "bill_id": 2146550,
+     "title": "2026 DST Admin/Technical/Clarifying Changes.-AB",
+     "matched": false
+    },
+    {
+     "number": "H 1173",
+     "bill_id": 2146988,
+     "title": "Jaleeyah&#x27;s Law",
+     "matched": false
+    },
+    {
+     "number": "H 1215",
+     "bill_id": 2147182,
+     "title": "Garner Town Mgr./Settle Claims",
+     "matched": false
+    },
+    {
+     "number": "H 1220",
+     "bill_id": 2147751,
+     "title": "Various Local Provisions IX",
+     "matched": false
+    },
+    {
+     "number": "H 1222",
+     "bill_id": 2148084,
+     "title": "Record Development Approval Votes/Brunswick",
+     "matched": false
+    },
+    {
+     "number": "H 1237",
+     "bill_id": 2153944,
+     "title": "Appointments &amp; Corrections",
+     "matched": false
+    },
+    {
+     "number": "H 1249",
+     "bill_id": 2163660,
+     "title": "Nov. Appointments Bill",
+     "matched": false
+    },
+    {
+     "number": "H 1",
+     "bill_id": 1906014,
+     "title": "House Temporary Rules",
+     "matched": false
+    },
+    {
+     "number": "H 18",
+     "bill_id": 1945822,
+     "title": "Honor Joe John, Former Member",
+     "matched": false
+    },
+    {
+     "number": "H 19",
+     "bill_id": 1946116,
+     "title": "Amend Temporary Rules of the House",
+     "matched": false
+    },
+    {
+     "number": "H 563",
+     "bill_id": 2015686,
+     "title": "House Permanent Rules",
+     "matched": false
+    },
+    {
+     "number": "H 904",
+     "bill_id": 2022634,
+     "title": "House BOG Elections",
+     "matched": false
+    },
+    {
+     "number": "H 1013",
+     "bill_id": 2035343,
+     "title": "Support for Israel",
+     "matched": false
+    },
+    {
+     "number": "H 1014",
+     "bill_id": 2037447,
+     "title": "Honor Efton Medford Sager, Former Member",
+     "matched": false
+    },
+    {
+     "number": "H 1238",
+     "bill_id": 2154514,
+     "title": "Honor 2026 Carolina Hurricanes Team",
+     "matched": false
+    },
+    {
+     "number": "H 1239",
+     "bill_id": 2154567,
+     "title": "Honor Mike Clampitt",
+     "matched": false
+    },
+    {
+     "number": "H 1245",
+     "bill_id": 2156608,
+     "title": "Honor 250th Anniversary and NC&#x27;s Role",
+     "matched": false
+    },
+    {
+     "number": "H 157",
+     "bill_id": 1973796,
+     "title": "State of the State Invitation",
+     "matched": false
+    },
+    {
+     "number": "H 1007",
+     "bill_id": 2023971,
+     "title": "Adjournment Resolution to Date Certain",
+     "matched": false
+    },
+    {
+     "number": "H 1241",
+     "bill_id": 2155031,
+     "title": "Honor Louis Milford Pate Jr",
+     "matched": false
+    },
+    {
+     "number": "H 1244",
+     "bill_id": 2155390,
+     "title": "Adjournment Resolution",
+     "matched": false
+    },
+    {
+     "number": "H 1247",
+     "bill_id": 2163656,
+     "title": "Appt. Caitlin Poe",
+     "matched": false
+    },
+    {
+     "number": "H 1248",
+     "bill_id": 2163650,
+     "title": "Appt. Richard Worf",
+     "matched": false
+    },
+    {
+     "number": "S 55",
+     "bill_id": 1956305,
+     "title": "Expedited Removal of Unauthorized Persons",
+     "matched": false
+    },
+    {
+     "number": "S 77",
+     "bill_id": 1965247,
+     "title": "School Contracted Health Services",
+     "matched": false
+    },
+    {
+     "number": "S 115",
+     "bill_id": 1972341,
+     "title": "General Assembly Appointments",
+     "matched": false
+    },
+    {
+     "number": "S 118",
+     "bill_id": 1973375,
+     "title": "Military and Veteran Support Act",
+     "matched": false
+    },
+    {
+     "number": "S 124",
+     "bill_id": 1978951,
+     "title": "State Hiring Accessibility and Modernization",
+     "matched": false
+    },
+    {
+     "number": "S 125",
+     "bill_id": 1979076,
+     "title": "Various Education Changes",
+     "matched": false
+    },
+    {
+     "number": "S 133",
+     "bill_id": 1979362,
+     "title": "NCCCS LMS/NCLDS",
+     "matched": false
+    },
+    {
+     "number": "S 153",
+     "bill_id": 1981520,
+     "title": "North Carolina Border Protection Act",
+     "matched": false
+    },
+    {
+     "number": "S 214",
+     "bill_id": 1987021,
+     "title": "Various Local Provisions VII",
+     "matched": false
+    },
+    {
+     "number": "S 227",
+     "bill_id": 1990299,
+     "title": "Eliminating &quot;DEI&quot; in Public Education",
+     "matched": false
+    },
+    {
+     "number": "S 245",
+     "bill_id": 1992342,
+     "title": "Expand Remote Drivers License Services",
+     "matched": false
+    },
+    {
+     "number": "S 248",
+     "bill_id": 1993434,
+     "title": "Birth Certificates for Persons Adopted",
+     "matched": false
+    },
+    {
+     "number": "S 249",
+     "bill_id": 1993188,
+     "title": "Realign Congressional Districts 2025",
+     "matched": false
+    },
+    {
+     "number": "S 254",
+     "bill_id": 1995973,
+     "title": "Charter School Changes",
+     "matched": false
+    },
+    {
+     "number": "S 257",
+     "bill_id": 1996111,
+     "title": "2026 Appropriations Act",
+     "matched": false
+    },
+    {
+     "number": "S 266",
+     "bill_id": 1999438,
+     "title": "The Power Bill Reduction Act",
+     "matched": false
+    },
+    {
+     "number": "S 295",
+     "bill_id": 2006375,
+     "title": "Clarify Motor Vehicle Dealer Laws",
+     "matched": false
+    },
+    {
+     "number": "S 307",
+     "bill_id": 2008873,
+     "title": "Info. Rights of Estate/Death of LLC Member",
+     "matched": false
+    },
+    {
+     "number": "S 311",
+     "bill_id": 2008845,
+     "title": "The Law and Order Act",
+     "matched": false
+    },
+    {
+     "number": "S 321",
+     "bill_id": 2009888,
+     "title": "Accounting Workforce Development Act",
+     "matched": false
+    },
+    {
+     "number": "S 344",
+     "bill_id": 2010981,
+     "title": "Pooled Trust Transfers/Public Benefits Elig",
+     "matched": false
+    },
+    {
+     "number": "S 355",
+     "bill_id": 2011527,
+     "title": "Support the Dept. of Adult Correction.-AB",
+     "matched": false
+    },
+    {
+     "number": "S 375",
+     "bill_id": 2011695,
+     "title": "Harrison&#x27;s Law",
+     "matched": false
+    },
+    {
+     "number": "S 387",
+     "bill_id": 2013115,
+     "title": "Brownfields Property Reuse Act Revisions",
+     "matched": false
+    },
+    {
+     "number": "S 391",
+     "bill_id": 2012898,
+     "title": "DOT Omnibus",
+     "matched": false
+    },
+    {
+     "number": "S 400",
+     "bill_id": 2013072,
+     "title": "Adult Protection Multidisciplinary Teams",
+     "matched": false
+    },
+    {
+     "number": "S 401",
+     "bill_id": 2013088,
+     "title": "NC Farm Act of 2025-2026",
+     "matched": false
+    },
+    {
+     "number": "S 416",
+     "bill_id": 2013096,
+     "title": "Personal Privacy Protection Act",
+     "matched": false
+    },
+    {
+     "number": "S 429",
+     "bill_id": 2012983,
+     "title": "2025 Public Safety Act",
+     "matched": false
+    },
+    {
+     "number": "S 442",
+     "bill_id": 2013077,
+     "title": "Parents Protection Act",
+     "matched": false
+    },
+    {
+     "number": "S 445",
+     "bill_id": 2012955,
+     "title": "Regulatory Reform Act of 2026",
+     "matched": false
+    },
+    {
+     "number": "S 449",
+     "bill_id": 2013393,
+     "title": "Continuing Budget Operations Part IV",
+     "matched": false
+    },
+    {
+     "number": "S 472",
+     "bill_id": 2013352,
+     "title": "Coastal Regulatory Reform",
+     "matched": false
+    },
+    {
+     "number": "S 474",
+     "bill_id": 2013131,
+     "title": "Adjust Counties/Reappraisal Moratorium",
+     "matched": false
+    },
+    {
+     "number": "S 477",
+     "bill_id": 2013879,
+     "title": "DNCR Agency Bill.-AB",
+     "matched": false
+    },
+    {
+     "number": "S 479",
+     "bill_id": 2013990,
+     "title": "SCRIPT Act",
+     "matched": false
+    },
+    {
+     "number": "S 484",
+     "bill_id": 2013900,
+     "title": "Clarify Tourism-Related Expenditures",
+     "matched": false
+    },
+    {
+     "number": "S 558",
+     "bill_id": 2014200,
+     "title": "Eliminating &quot;DEI&quot; in Public Higher Ed",
+     "matched": false
+    },
+    {
+     "number": "S 595",
+     "bill_id": 2014041,
+     "title": "Various Revenue Laws Changes",
+     "matched": false
+    },
+    {
+     "number": "S 600",
+     "bill_id": 2014221,
+     "title": "Improve Health and Human Services",
+     "matched": false
+    },
+    {
+     "number": "S 648",
+     "bill_id": 2014319,
+     "title": "Winter Sports Safety and Accidents",
+     "matched": false
+    },
+    {
+     "number": "S 655",
+     "bill_id": 2014267,
+     "title": "Extend Certain Rights to Catawba Nation",
+     "matched": false
+    },
+    {
+     "number": "S 664",
+     "bill_id": 2014280,
+     "title": "JMAC/ABC/Other Revisions",
+     "matched": false
+    },
+    {
+     "number": "S 690",
+     "bill_id": 2014148,
+     "title": "Various Real Estate and Business Law Changes",
+     "matched": false
+    },
+    {
+     "number": "S 695",
+     "bill_id": 2014288,
+     "title": "Incent Development Finance District Funding",
+     "matched": false
+    },
+    {
+     "number": "S 706",
+     "bill_id": 2014191,
+     "title": "County Waste Management Assistance",
+     "matched": false
+    },
+    {
+     "number": "S 710",
+     "bill_id": 2014025,
+     "title": "DPS Agency Changes.-AB",
+     "matched": false
+    },
+    {
+     "number": "S 770",
+     "bill_id": 2037853,
+     "title": "General Assembly Appointments",
+     "matched": false
+    },
+    {
+     "number": "S 775",
+     "bill_id": 2044887,
+     "title": "General Assembly Appointments",
+     "matched": false
+    },
+    {
+     "number": "S 777",
+     "bill_id": 2047025,
+     "title": "General Assembly Appointments",
+     "matched": false
+    },
+    {
+     "number": "S 809",
+     "bill_id": 2144673,
+     "title": "Satellite Annexation Cap/Rural Hall Fire Dist",
+     "matched": false
+    },
+    {
+     "number": "S 811",
+     "bill_id": 2144553,
+     "title": "Various Local Provisions VIII",
+     "matched": false
+    },
+    {
+     "number": "S 857",
+     "bill_id": 2146073,
+     "title": "GSC Update Funeral Board and DOI Licensing",
+     "matched": false
+    },
+    {
+     "number": "S 858",
+     "bill_id": 2146071,
+     "title": "GSC Add Member from High Point Law School",
+     "matched": false
+    },
+    {
+     "number": "S 876",
+     "bill_id": 2146156,
+     "title": "Various Local Provisions X",
+     "matched": false
+    },
+    {
+     "number": "S 889",
+     "bill_id": 2146112,
+     "title": "Property Tax Reappraisal Moratorium",
+     "matched": false
+    },
+    {
+     "number": "S 1041",
+     "bill_id": 2147043,
+     "title": "Public Workforce Modernization Act",
+     "matched": false
+    },
+    {
+     "number": "S 1074",
+     "bill_id": 2147634,
+     "title": "Eden/Mills River/Guilford Art 46 Local Act",
+     "matched": false
+    },
+    {
+     "number": "S 1076",
+     "bill_id": 2148052,
+     "title": "Rocky Mount/Louisburg Utility Rev./Advisory",
+     "matched": false
+    },
+    {
+     "number": "S 1080",
+     "bill_id": 2149594,
+     "title": "Lower Taxes for All NC",
+     "matched": false
+    },
+    {
+     "number": "S 1092",
+     "bill_id": 2156492,
+     "title": "2026 Senate &amp; House Appointments",
+     "matched": false
+    },
+    {
+     "number": "S 1",
+     "bill_id": 1906017,
+     "title": "Senate Permanent Rules",
+     "matched": false
+    },
+    {
+     "number": "S 104",
+     "bill_id": 1969756,
+     "title": "Senate BOG Elections",
+     "matched": false
+    },
+    {
+     "number": "S 150",
+     "bill_id": 1980812,
+     "title": "Confirm Joey Hopkins/Sec. of DOT",
+     "matched": false
+    },
+    {
+     "number": "S 221",
+     "bill_id": 1986964,
+     "title": "Confirm Pam Cashwell/Sec. N &amp; CR",
+     "matched": false
+    },
+    {
+     "number": "S 224",
+     "bill_id": 1989596,
+     "title": "Gabriel Esparza/Secretary of DOA",
+     "matched": false
+    },
+    {
+     "number": "S 225",
+     "bill_id": 1989845,
+     "title": "Eddie Buffaloe/Secretary of DPS",
+     "matched": false
+    },
+    {
+     "number": "S 260",
+     "bill_id": 1996262,
+     "title": "Confirm Dr. Devdutta Sangvai/DHHS",
+     "matched": false
+    },
+    {
+     "number": "S 372",
+     "bill_id": 2011617,
+     "title": "Confirm McKinley Wooten, Sec. of Rev",
+     "matched": false
+    },
+    {
+     "number": "S 760",
+     "bill_id": 2015853,
+     "title": "Confirm Lee Lilley, Sec. of Commerce",
+     "matched": false
+    },
+    {
+     "number": "S 761",
+     "bill_id": 2026805,
+     "title": "Confirm CIO",
+     "matched": false
+    },
+    {
+     "number": "S 762",
+     "bill_id": 2028388,
+     "title": "Confirm Sec. DMVA",
+     "matched": false
+    },
+    {
+     "number": "S 766",
+     "bill_id": 2030291,
+     "title": "Confirm Secretary of DEQ",
+     "matched": false
+    },
+    {
+     "number": "S 767",
+     "bill_id": 2030363,
+     "title": "Confirm Secretary of Adult Correction",
+     "matched": false
+    },
+    {
+     "number": "S 769",
+     "bill_id": 2035290,
+     "title": "Honoring Elizabeth Hanford Dole",
+     "matched": false
+    },
+    {
+     "number": "S 814",
+     "bill_id": 2144642,
+     "title": "Nathaniel Denny; NC Dept I.T",
+     "matched": false
+    },
+    {
+     "number": "S 1083",
+     "bill_id": 2150559,
+     "title": "Daniel Johnson (Senate; Transportation)",
+     "matched": false
+    },
+    {
+     "number": "S 1085",
+     "bill_id": 2152547,
+     "title": "BOG Vacancy",
+     "matched": false
+    },
+    {
+     "number": "S 1093",
+     "bill_id": 2163653,
+     "title": "Appt. Board of Agriculture",
+     "matched": false
+    },
+    {
+     "number": "S 2",
+     "bill_id": 1906020,
+     "title": "Adjourn 2025 Organizational Session",
+     "matched": false
+    },
+    {
+     "number": "S 763",
+     "bill_id": 2028433,
+     "title": "Confirm Don van der Vaart/Util. Comm",
+     "matched": false
+    },
+    {
+     "number": "S 764",
+     "bill_id": 2028410,
+     "title": "Confirm Chris Ayers/Ex. Dir. Util. Comm. PS",
+     "matched": false
+    },
+    {
+     "number": "S 765",
+     "bill_id": 2028590,
+     "title": "Confirm Regina Adams/Bd of Review",
+     "matched": false
+    },
+    {
+     "number": "S 768",
+     "bill_id": 2030226,
+     "title": "Confirm Appointment to Industrial Commission",
+     "matched": false
+    },
+    {
+     "number": "S 772",
+     "bill_id": 2038207,
+     "title": "Adjournment Resolution",
+     "matched": false
+    },
+    {
+     "number": "S 773",
+     "bill_id": 2044889,
+     "title": "Confirm Governor&#x27;s Appt/Investment Authority",
+     "matched": false
+    },
+    {
+     "number": "S 774",
+     "bill_id": 2044888,
+     "title": "Confirm Stephanie Lynch, Investment Authority",
+     "matched": false
+    },
+    {
+     "number": "S 776",
+     "bill_id": 2044890,
+     "title": "Adjournment Resolution Changes",
+     "matched": false
+    },
+    {
+     "number": "S 1088",
+     "bill_id": 2154611,
+     "title": "Appt. Floyd McKissick NC Utilities",
+     "matched": false
+    },
+    {
+     "number": "S 1089",
+     "bill_id": 2154617,
+     "title": "Appt. Melanie Bush Division of Health Benefit",
+     "matched": false
+    },
+    {
+     "number": "S 1090",
+     "bill_id": 2154614,
+     "title": "APPT John Gajda Utility Commission",
+     "matched": false
+    },
+    {
+     "number": "S 1091",
+     "bill_id": 2156491,
+     "title": "Adjournment Resolution",
+     "matched": false
+    }
+   ]
+  },
+  {
+   "session_id": 2274,
+   "name": "2026 First Extra Session",
+   "year_start": 2026,
+   "year_end": 2026,
+   "special": false,
+   "verdict": "read",
+   "bills": 5,
+   "title_screen_matches": 0,
+   "passed_matches": 0,
+   "matches": [],
+   "passed_bills": 4,
+   "passed": [
+    {
+     "number": "H 3",
+     "bill_id": 2160145,
+     "title": "Relief at the Pump",
+     "matched": false
+    },
+    {
+     "number": "H 1",
+     "bill_id": 2160143,
+     "title": "House Rules - 2026 First Extra Session",
+     "matched": false
+    },
+    {
+     "number": "H 2",
+     "bill_id": 2160141,
+     "title": "Adjourn 2026 First Extra Session Sine Die",
+     "matched": false
+    },
+    {
+     "number": "S 1",
+     "bill_id": 2160144,
+     "title": "Senate Rules - 2026 First Extra Session",
+     "matched": false
+    }
+   ]
+  }
+ ],
+ "robots": {},
+ "texts": {},
+ "finished_utc": "2026-12-12T22:13:21Z"
+}

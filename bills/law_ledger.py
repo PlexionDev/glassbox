@@ -309,7 +309,48 @@ def locate(text: BillText, quote: str, where: str) -> dict:
         raise ValueError(f"{where}: {e}") from None
 
 
-def _state_text_record(abbr: str, ref: str, pages: list[int] | None) -> dict:
+LONG_TEXT_LINES = 2000  # D-546: a longer text is committed as the lines around its quotes only
+EXCERPT_CONTEXT = 60  # lines kept before and after each quote
+
+
+def quote_windows(full: str, quotes: list[str]) -> list[tuple[int, int, int]]:
+    """(page, first line, last line) windows: each quote's lines with EXCERPT_CONTEXT lines either side, merged."""
+    t = BillText(full)
+    spans = []
+    for qt in quotes:
+        hits = t.find_all(qt)
+        if len(hits) != 1:
+            raise ValueError(f"quote must occur exactly once in the full text (found {len(hits)}): {qt!r}")
+        c = t.cite_at(hits[0], len(qt))
+        if c["page"] != c["page_end"]:
+            spans += [(c["page"], c["line"] - EXCERPT_CONTEXT, 10**9), (c["page_end"], 1, c["line_end"] + EXCERPT_CONTEXT)]
+        else:
+            spans.append((c["page"], c["line"] - EXCERPT_CONTEXT, c["line_end"] + EXCERPT_CONTEXT))
+    out: list[list[int]] = []
+    for p, a, b in sorted(spans):
+        if out and out[-1][0] == p and a <= out[-1][2] + 1:
+            out[-1][2] = max(out[-1][2], b)
+        else:
+            out.append([p, max(1, a), b])
+    return [tuple(x) for x in out]  # type: ignore[misc]
+
+
+def lines_excerpt(full: str, windows: list[tuple[int, int, int]]) -> str:
+    rows = []
+    for r in full.splitlines():
+        m = re.match(r"p(\d+) l(\d+): ", r)
+        pg, ln = int(m.group(1)), int(m.group(2))
+        if any(pg == p and a <= ln <= b for p, a, b in windows):
+            rows.append(r + "\n")
+    return "".join(rows)
+
+
+def _strategy_words(text: str) -> list[str]:
+    cfg = yaml.safe_load((ROOT / "tools" / "rules" / "config.yaml").read_text())
+    return [m.group(0) for p in cfg["strategy_patterns"] for m in re.finditer(p, text, re.I)]
+
+
+def _state_text_record(abbr: str, ref: str, pages: list[int] | None, quotes: list[str] | None = None, law_id: str | None = None) -> dict:
     """A text bills/ledger_states.py read (D-546): promoted to bills/sources/ whole, or as the cited pages only (an
     excerpt, labelled with its range, whose full text's SHA-256 is kept beside it and checked wherever the fetched copy
     is present)."""
@@ -320,12 +361,33 @@ def _state_text_record(abbr: str, ref: str, pages: list[int] | None) -> dict:
     base = {"url": t["url"], "retrieved": t["retrieved"], "sha256": t["body_sha256"], "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"}
     stem = f"{abbr.upper()}_{ref.replace('-', '_')}"
     raw = ROOT / t["raw_text"]
+    long_text = (t.get("lines") or 0) > LONG_TEXT_LINES
+    if not pages and long_text and quotes and law_id:
+        # The lines around the quotes, numbered as in the full text; rebuilt from the fetched copy wherever present.
+        dest = SOURCES / f"{stem}_excerpt_{law_id}.txt"
+        if raw.exists():
+            full = raw.read_text()
+            if sha256_text(full) != t["text_sha256"]:
+                raise ValueError(f"{t['raw_text']}: SHA-256 differs from bills/sources/ledger_states/{abbr}.json; rerun fetch")
+            ex = lines_excerpt(full, quote_windows(full, quotes))
+            if bad := _strategy_words(ex):
+                raise ValueError(f"{dest.relative_to(ROOT)}: the excerpt holds {bad}, which the repository rules keep out; quote elsewhere")
+            if dest.exists() and dest.read_text() != ex:
+                raise ValueError(f"{dest.relative_to(ROOT)}: not the lines around the quotes in the full text (rebuild after deleting it)")
+            if not dest.exists():
+                dest.write_text(ex)
+        body = dest.read_text()
+        wins = sorted({(int(r.split()[0][1:]), int(r.split()[1][1:-1])) for r in body.splitlines()})
+        return base | {"text_path": str(dest.relative_to(ROOT)), "text_sha256": sha256_text(body), "excerpt_label": f"lines around the quotes, {len(wins)} of {t['lines']} lines",
+                       "full_text_sha256": t["text_sha256"]}
     if not pages:
         dest = SOURCES / f"{stem}.txt"
         if not dest.exists():
             body = raw.read_text()
             if sha256_text(body) != t["text_sha256"]:
                 raise ValueError(f"{t['raw_text']}: SHA-256 differs from bills/sources/ledger_states/{abbr}.json; rerun fetch")
+            if bad := _strategy_words(body):
+                raise ValueError(f"{t['raw_text']}: the text holds {bad}, which the repository rules keep out of the repository; cite pages (excerpt_pages)")
             dest.write_text(body)
         return base | {"text_path": str(dest.relative_to(ROOT)), "text_sha256": t["text_sha256"]}
     label = excerpt_label(pages)
@@ -527,7 +589,11 @@ def build_state(abbr: str, draft: bool = False) -> dict:
             lv = law.get("lever_flag") or {}
             if set(lv) != {"flag", "value"} or lv["flag"] not in LEVER_FLAGS:
                 raise ValueError(f"{where}: an applied law needs lever_flag {{flag, value}} with flag in {sorted(LEVER_FLAGS)}")
-        trec = _text_record(abbr, law["text"], man, pending_man, law.get("excerpt_pages"), law.get("excerpt_total_pages"))  # every rules entry cites a hashed text
+        from bills.ledger_states import STATES as _ST
+        if abbr in _ST:  # D-546: a long text is kept as the lines around its quotes (excerpt_lines)
+            trec = _state_text_record(abbr, law["text"], law.get("excerpt_pages"), [q["quote"] for q in law["quotes"]], law["id"])
+        else:
+            trec = _text_record(abbr, law["text"], man, pending_man, law.get("excerpt_pages"), law.get("excerpt_total_pages"))  # every rules entry cites a hashed text
         text = _text(trec["text_path"], trec["text_sha256"])
         quotes = [{"what": q["what"], "citation": locate(text, q["quote"], f"{where}:{q['what']}")} for q in law["quotes"]]
         row = {k: law[k] for k in ("id", "law", "citation", "session_law", "status", "enacted", "effective_date", "effective_basis", "reach", "mandate", "levers", "treatment", "reading") if k in law}

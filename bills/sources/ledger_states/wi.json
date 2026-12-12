@@ -1,0 +1,5101 @@
+{
+ "state": "WI",
+ "window": [
+  2023,
+  2026
+ ],
+ "fetched_utc": "2026-12-12T22:21:50Z",
+ "rule_sha256": "5041b5d0243071190d4dd0675b1e457c1b109d53849ed3ae199e1c73a7bd2682",
+ "reads": [
+  {
+   "url": "https://api.legiscan.com/?op=getSessionList&state=WI",
+   "accessed_utc": "2026-12-12T22:21:50Z",
+   "verdict": "read",
+   "bytes": 8628,
+   "sha256": "203898652fc01b91511287444c45d54227dc679bfc7390337e60b71105e7862c"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getMasterList&id=2039",
+   "accessed_utc": "2026-12-12T22:22:09Z",
+   "verdict": "read",
+   "bytes": 1837306,
+   "sha256": "a67c3558d6449b322ad29cfdc5343eac98ba7afb5ccd1b848c3c3f7ed8834cbb"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1764887",
+   "accessed_utc": "2026-12-12T22:22:35Z",
+   "verdict": "read",
+   "bytes": 52752,
+   "sha256": "57efb9f23813bedbd37e8a21691ffbaf6318199fbb52f47a391947ac083dbf4c"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1765061",
+   "accessed_utc": "2026-12-12T22:23:15Z",
+   "verdict": "read",
+   "bytes": 68658,
+   "sha256": "2702e4c6bcc891cdf4b4f458516867409db05cac22557786398861758c05bfe8"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1765027",
+   "accessed_utc": "2026-12-12T22:23:55Z",
+   "verdict": "read",
+   "bytes": 36721,
+   "sha256": "f12b4e8b53389bb9ef529dc09ac0e56aaa679c83261d116835d9ad00fa168805"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1764955",
+   "accessed_utc": "2026-12-12T22:24:31Z",
+   "verdict": "read",
+   "bytes": 58647,
+   "sha256": "cc1128f620a7a4e7694b8d29ac0f5276812f4c73af178e493bb2553f36b389bb"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1841067",
+   "accessed_utc": "2026-12-12T22:25:09Z",
+   "verdict": "read",
+   "bytes": 13403,
+   "sha256": "36aa7e5b9dd58df019d4bb209b2b717680d92b93fee54d5cf18a0d2a972acc6b"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1793837",
+   "accessed_utc": "2026-12-12T22:25:35Z",
+   "verdict": "read",
+   "bytes": 25745,
+   "sha256": "1e2fb4abfbecf4968453c542e2ba2386032f42a376bca5a1962d10024303e1fa"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getMasterList&id=2101",
+   "accessed_utc": "2026-12-12T22:25:54Z",
+   "verdict": "read",
+   "bytes": 2431,
+   "sha256": "16c03040e2afd3ee087a5ced02b4ce3d78c1c9c3e11ce6ad75c611cbe2fd317b"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getMasterList&id=2197",
+   "accessed_utc": "2026-12-12T22:26:02Z",
+   "verdict": "read",
+   "bytes": 1863574,
+   "sha256": "2a5f2ef2cdac3f84de3387f16f0667ae579e2bd930b4eb09297e65438105d526"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2024043",
+   "accessed_utc": "2026-12-12T22:26:13Z",
+   "verdict": "read",
+   "bytes": 52732,
+   "sha256": "6686828b880133cfc940cd39cc715352c7c54a15fd8f356043d68970077a9295"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2024003",
+   "accessed_utc": "2026-12-12T22:26:33Z",
+   "verdict": "read",
+   "bytes": 77481,
+   "sha256": "18ea61453ee8227aaada551ecaabde729a96daf17b2db24aff3608b6b2a10e0a"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2034769",
+   "accessed_utc": "2026-12-12T22:26:48Z",
+   "verdict": "read",
+   "bytes": 38708,
+   "sha256": "8fbc32aa00fc28ad4ca1c70987b1ad4cebc78bf2f4f62ffa114436423414513e"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2044075",
+   "accessed_utc": "2026-12-12T22:27:07Z",
+   "verdict": "read",
+   "bytes": 27578,
+   "sha256": "e5d2275c260effc3fadf5b4612c039af2ef4275c0509579081eacb2d72d2987a"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2044089",
+   "accessed_utc": "2026-12-12T22:27:21Z",
+   "verdict": "read",
+   "bytes": 26374,
+   "sha256": "7cc16d47bf6e2214d23887e7afae57c0e0b987a0ce32b38b860c950fef58d787"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2045048",
+   "accessed_utc": "2026-12-12T22:27:38Z",
+   "verdict": "read",
+   "bytes": 37806,
+   "sha256": "dd9f7bd82929edc877669036474c387ed410f35a879376a8474cef8758483f64"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getMasterList&id=2264",
+   "accessed_utc": "2026-12-12T22:27:53Z",
+   "verdict": "read",
+   "bytes": 2598,
+   "sha256": "9c56c53f92934b63ac4284db732afe821c8ba652250bb197d0b8e264b4dce1e9"
+  }
+ ],
+ "sessions": [
+  {
+   "session_id": 2039,
+   "name": "2023-2024 Regular Session",
+   "year_start": 2023,
+   "year_end": 2024,
+   "special": false,
+   "verdict": "read",
+   "bills": 2342,
+   "title_screen_matches": 31,
+   "passed_matches": 6,
+   "matches": [
+    {
+     "number": "AB 39",
+     "bill_id": 1704938,
+     "title": "Changes to the low-income housing tax credit. (FE)",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to concur in pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2024-04-15",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "AB 264",
+     "bill_id": 1764887,
+     "title": "Residential housing infrastructure revolving loan fund and revolving loan program. (FE)",
+     "status": 4,
+     "passed": true,
+     "last_action": "Published 6-23-2023",
+     "last_action_date": "2023-06-23",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "AB 265",
+     "bill_id": 1765061,
+     "title": "A main street housing rehabilitation revolving loan fund and loan program. (FE)",
+     "status": 4,
+     "passed": true,
+     "last_action": "Published 6-23-2023",
+     "last_action_date": "2023-06-23",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "AB 266",
+     "bill_id": 1765027,
+     "title": "Judicial review of local governmental decisions related to certain land development, local approval of residential housing development, and amendment of zoning ordinances. (FE)",
+     "status": 4,
+     "passed": true,
+     "last_action": "Published 6-23-2023",
+     "last_action_date": "2023-06-23",
+     "matched": [
+      "title: housing",
+      "title: zoning",
+      "title: land development"
+     ]
+    },
+    {
+     "number": "AB 267",
+     "bill_id": 1764955,
+     "title": "Housing rehabilitation loans awarded by the Wisconsin Housing and Economic Development Authority. (FE)",
+     "status": 4,
+     "passed": true,
+     "last_action": "Published 6-23-2023",
+     "last_action_date": "2023-06-23",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "AB 400",
+     "bill_id": 1777354,
+     "title": "Prorated University of Wisconsin System housing and meal plan contracts. (FE)",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2024-04-15",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "AB 711",
+     "bill_id": 1784818,
+     "title": "Reimbursement of services to find and sustain housing under the Medical Assistance program. (FE)",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2024-04-15",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "AB 768",
+     "bill_id": 1791319,
+     "title": "Water and sewerage system connections and annexation of territory and extraterritorial zoning in certain towns. (FE)",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2024-04-15",
+     "matched": [
+      "title: zoning"
+     ]
+    },
+    {
+     "number": "AB 862",
+     "bill_id": 1795097,
+     "title": "Extension of tax incremental district lifespan for purposes of housing stock improvement. (FE)",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2024-04-15",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "AB 881",
+     "bill_id": 1795169,
+     "title": "Town withdrawals from county zoning and the effect of a jurisdiction change on zoning provisions.",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2024-04-15",
+     "matched": [
+      "title: zoning"
+     ]
+    },
+    {
+     "number": "AB 888",
+     "bill_id": 1795146,
+     "title": "Creating a nonrefundable individual and corporate income and franchise tax credit for costs paid to eliminate exposure to a lead hazard in a dwelling. (FE)",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2024-04-15",
+     "matched": [
+      "title: dwellings?"
+     ]
+    },
+    {
+     "number": "AB 1010",
+     "bill_id": 1828553,
+     "title": "Residents' right to purchase a mobile or manufactured home community. (FE)",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2024-04-15",
+     "matched": [
+      "title: manufactured (?:housing|homes?)"
+     ]
+    },
+    {
+     "number": "AB 1075",
+     "bill_id": 1841067,
+     "title": "Regional allocation of residential housing infrastructure revolving loan.",
+     "status": 4,
+     "passed": true,
+     "last_action": "Published 3-23-2024",
+     "last_action_date": "2024-03-25",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "AB 1126",
+     "bill_id": 1860259,
+     "title": "A property tax exemption for the Wisconsin Housing and Economic Development Authority headquarters. (FE)",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2024-04-15",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "AB 1159",
+     "bill_id": 1867107,
+     "title": "The restrictiveness of shoreland zoning ordinances.",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2024-04-15",
+     "matched": [
+      "title: zoning"
+     ]
+    },
+    {
+     "number": "AB 1215",
+     "bill_id": 1872101,
+     "title": "Grants and loans for housing cooperative infrastructure improvements and making an appropriation. (FE)",
+     "status": 6,
+     "passed": false,
+     "last_action": "Fiscal estimate received",
+     "last_action_date": "2024-05-13",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "AB 1216",
+     "bill_id": 1872021,
+     "title": "Creating a housing cooperative conversion revolving loan fund and loan program and making an appropriation. (FE)",
+     "status": 6,
+     "passed": false,
+     "last_action": "Fiscal estimate received",
+     "last_action_date": "2024-05-13",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 40",
+     "bill_id": 1695469,
+     "title": "Changes to the low-income housing tax credit. (FE)",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2024-04-15",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 293",
+     "bill_id": 1764603,
+     "title": "Residential housing infrastructure revolving loan fund and revolving loan program. (FE)",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2024-04-15",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 294",
+     "bill_id": 1764661,
+     "title": "A main street housing rehabilitation revolving loan fund and loan program. (FE)",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2024-04-15",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 296",
+     "bill_id": 1764576,
+     "title": "Judicial review of local governmental decisions related to certain land development, local approval of residential housing development, and amendment of zoning ordinances. (FE)",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2024-04-15",
+     "matched": [
+      "title: housing",
+      "title: zoning",
+      "title: land development"
+     ]
+    },
+    {
+     "number": "SB 297",
+     "bill_id": 1764582,
+     "title": "Housing rehabilitation loans awarded by the Wisconsin Housing and Economic Development Authority. (FE)",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2024-04-15",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 403",
+     "bill_id": 1777489,
+     "title": "Prorated University of Wisconsin System housing and meal plan contracts. (FE)",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2024-04-15",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 691",
+     "bill_id": 1784689,
+     "title": "Water and sewerage system connections and annexation of territory and extraterritorial zoning in certain towns. (FE)",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2024-04-15",
+     "matched": [
+      "title: zoning"
+     ]
+    },
+    {
+     "number": "SB 724",
+     "bill_id": 1784696,
+     "title": "Reimbursement of services to find and sustain housing under the Medical Assistance program. (FE)",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2024-04-15",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 825",
+     "bill_id": 1793844,
+     "title": "Extension of tax incremental district lifespan for purposes of housing stock improvement. (FE)",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2024-04-15",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 826",
+     "bill_id": 1793837,
+     "title": "Town withdrawals from county zoning and the effect of a jurisdiction change on zoning provisions.",
+     "status": 4,
+     "passed": true,
+     "last_action": "Published 3-30-2024",
+     "last_action_date": "2024-03-29",
+     "matched": [
+      "title: zoning"
+     ]
+    },
+    {
+     "number": "SB 861",
+     "bill_id": 1794618,
+     "title": "Creating a nonrefundable individual and corporate income and franchise tax credit for costs paid to eliminate exposure to a lead hazard in a dwelling. (FE)",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2024-04-15",
+     "matched": [
+      "title: dwellings?"
+     ]
+    },
+    {
+     "number": "SB 930",
+     "bill_id": 1822622,
+     "title": "Residents' right to purchase a mobile or manufactured home community. (FE)",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2024-04-15",
+     "matched": [
+      "title: manufactured (?:housing|homes?)"
+     ]
+    },
+    {
+     "number": "SB 985",
+     "bill_id": 1833825,
+     "title": "Regional allocation of residential housing infrastructure revolving loan.",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2024-04-15",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 1023",
+     "bill_id": 1845974,
+     "title": "A property tax exemption for the Wisconsin Housing and Economic Development Authority headquarters. (FE)",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2024-04-15",
+     "matched": [
+      "title: housing"
+     ]
+    }
+   ],
+   "passed_bills": 268,
+   "passed": [
+    {
+     "number": "AB 28",
+     "bill_id": 1703766,
+     "title": "Classifying county jailers as protective occupation participants under the Wisconsin Retirement System and the treatment of county jailers under the Municipal Employment Relations Act. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 29",
+     "bill_id": 1703987,
+     "title": "A sales and use tax exemption for precious metal bullion. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 36",
+     "bill_id": 1705027,
+     "title": "A time limit for processing sexual assault kits. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 47",
+     "bill_id": 1715624,
+     "title": "Public access to actions by Parole Commission.",
+     "matched": false
+    },
+    {
+     "number": "AB 49",
+     "bill_id": 1715594,
+     "title": "Disabled parking privileges on University of Wisconsin System campuses. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 55",
+     "bill_id": 1715652,
+     "title": "Penalties for reckless driving and providing a penalty. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 62",
+     "bill_id": 1719925,
+     "title": "Assignment of dental benefits under health insurance.",
+     "matched": false
+    },
+    {
+     "number": "AB 65",
+     "bill_id": 1719940,
+     "title": "Eligibility for producer-led watershed, lake, and river protection grants. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 67",
+     "bill_id": 1719963,
+     "title": "The award of Wisconsin Merit scholarships to University of Wisconsin System students. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 94",
+     "bill_id": 1730985,
+     "title": "Eliminating certain exceptions established for Pleasant Prairie Tax Incremental District Number 2. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 109",
+     "bill_id": 1740507,
+     "title": "Requiring one-half credit of personal financial literacy for high school graduation. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 131",
+     "bill_id": 1749006,
+     "title": "Membership in county land conservation committees.",
+     "matched": false
+    },
+    {
+     "number": "AB 133",
+     "bill_id": 1751892,
+     "title": "Farmland preservation agreements and tax credits. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 166",
+     "bill_id": 1754361,
+     "title": "Definition of \u201csexual contact\u201d for purposes of crimes against children and sexual assault and providing a penalty.",
+     "matched": false
+    },
+    {
+     "number": "AB 203",
+     "bill_id": 1757664,
+     "title": "Renewals of certain credentials.",
+     "matched": false
+    },
+    {
+     "number": "AB 223",
+     "bill_id": 1757926,
+     "title": "Maintaining a supply of usable opioid antagonist at a school. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 224",
+     "bill_id": 1757898,
+     "title": "Ambulance staffing on aircraft transporting pediatric patients between hospitals.",
+     "matched": false
+    },
+    {
+     "number": "AB 230",
+     "bill_id": 1757905,
+     "title": "Recreational vehicle manufacturers, distributors, and dealers, the definition of recreational vehicles, and providing a penalty. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 232",
+     "bill_id": 1757834,
+     "title": "Directing school boards to provide instruction on Hmong Americans and Asian Americans.",
+     "matched": false
+    },
+    {
+     "number": "AB 233",
+     "bill_id": 1760092,
+     "title": "Allowing a school board member to serve as a volunteer school bus driver.",
+     "matched": false
+    },
+    {
+     "number": "AB 237",
+     "bill_id": 1760024,
+     "title": "Requirements for releasing a prisoner to parole or extended supervision. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 245",
+     "bill_id": 1761076,
+     "title": "County and municipal aid; imposing a city sales tax and an additional county sales tax to pay the unfunded actuarial accrued liability of city and county retirement systems; requiring newly hired city and county employees of certain city agencies and counties to be enrolled in the Wisconsin Retirement System; fire and police commissions of first class cities; eliminating the personal property tax; reporting certain crimes and other incidents that occur on school property or school transportation; advisory referenda; local health officers; local public protection services; exceptions to local levy limits; local regulation of certain quarry operations; emergency services; local approval of projects and activities under the Warren Knowles-Gaylord Nelson Stewardship 2000 Program; requiring a referendum; and granting rule-making authority. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 251",
+     "bill_id": 1762115,
+     "title": "A tier I license issued by the Department of Public Instruction and modifying administrative rules promulgated by the Department of Public Instruction.",
+     "matched": false
+    },
+    {
+     "number": "AB 264",
+     "bill_id": 1764887,
+     "title": "Residential housing infrastructure revolving loan fund and revolving loan program. (FE)",
+     "matched": true
+    },
+    {
+     "number": "AB 265",
+     "bill_id": 1765061,
+     "title": "A main street housing rehabilitation revolving loan fund and loan program. (FE)",
+     "matched": true
+    },
+    {
+     "number": "AB 266",
+     "bill_id": 1765027,
+     "title": "Judicial review of local governmental decisions related to certain land development, local approval of residential housing development, and amendment of zoning ordinances. (FE)",
+     "matched": true
+    },
+    {
+     "number": "AB 267",
+     "bill_id": 1764955,
+     "title": "Housing rehabilitation loans awarded by the Wisconsin Housing and Economic Development Authority. (FE)",
+     "matched": true
+    },
+    {
+     "number": "AB 268",
+     "bill_id": 1764992,
+     "title": "Commercial-to-housing conversion revolving loan fund and loan program. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 298",
+     "bill_id": 1768617,
+     "title": "Polling place closures.",
+     "matched": false
+    },
+    {
+     "number": "AB 321",
+     "bill_id": 1771239,
+     "title": "Reading instruction in public schools and private schools participating in parental choice programs, an early literacy assessment and intervention program, providing an exemption from rule-making procedures, and granting rule-making authority. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 322",
+     "bill_id": 1771645,
+     "title": "Ratification of the agreement negotiated between the state of Wisconsin and the Wisconsin Law Enforcement Association, for the 2021-23 biennium, covering employees in the public safety collective bargaining unit, and authorizing an expenditure of funds. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 323",
+     "bill_id": 1771653,
+     "title": "Ratification of the agreement negotiated between the state of Wisconsin and the Wisconsin State Attorneys Association for the 2022-23 fiscal year, covering employees in the professional legal collective bargaining unit, and authorizing an expenditure of funds. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 324",
+     "bill_id": 1771617,
+     "title": "Ratification of the agreement negotiated between the University of Wisconsin\u2013Madison and the Wisconsin State Building Trades Negotiating Committee, for the 2022-23 fiscal year, covering employees in the building trades crafts collective bargaining unit, and authorizing an expenditure of funds. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 325",
+     "bill_id": 1771631,
+     "title": "Ratification of the agreement negotiated between the Board of Regents of the University of Wisconsin System and the Wisconsin State Building Trades Negotiating Committee, for the 2022-23 fiscal year, covering employees in the building trades crafts collective bargaining unit, and authorizing an expenditure of funds. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 326",
+     "bill_id": 1771639,
+     "title": "Ratification of the agreement negotiated between the State of Wisconsin and the Wisconsin State Building Trades Negotiating Committee, for the 2022-23 fiscal year, covering employees in the building trades crafts collective bargaining unit, and authorizing an expenditure of funds. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 330",
+     "bill_id": 1772701,
+     "title": "The number of signatures on nomination papers.",
+     "matched": false
+    },
+    {
+     "number": "AB 335",
+     "bill_id": 1772738,
+     "title": "Judgments concerning a candidate's felony violation of certain campaign finance or election fraud laws.",
+     "matched": false
+    },
+    {
+     "number": "AB 356",
+     "bill_id": 1774533,
+     "title": "Grants for incumbent local exchange carriers for costs associated with Next Generation 911 and making an appropriation. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 364",
+     "bill_id": 1775393,
+     "title": "Adopting federal tax law changes regarding contributions to a health savings account and telehealth services. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 385",
+     "bill_id": 1776148,
+     "title": "Indication of Hmong veteran status on an operator's license or identification card. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 394",
+     "bill_id": 1777269,
+     "title": "A driver education grant program. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 406",
+     "bill_id": 1777347,
+     "title": "Adopting changes to the federal Internal Revenue Code for state tax purposes. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 437",
+     "bill_id": 1778306,
+     "title": "Various changes to insurance laws and providing a penalty. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 438",
+     "bill_id": 1779020,
+     "title": "Baseball park district administration and funding for improvement of professional baseball park facilities. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 439",
+     "bill_id": 1779047,
+     "title": "Funding for improvement of baseball park facilities and making an appropriation. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 514",
+     "bill_id": 1780925,
+     "title": "Prohibiting certain indemnification provisions in contracts relating to design professional services.",
+     "matched": false
+    },
+    {
+     "number": "AB 548",
+     "bill_id": 1781283,
+     "title": "Requiring the Wisconsin Economic Development Corporation to create the Wisconsin-Ireland Trade Commission. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 550",
+     "bill_id": 1781349,
+     "title": "Technical education equipment grants, extending the time limit for emergency rule procedures, providing an exemption from emergency rule procedures, and making an appropriation. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 556",
+     "bill_id": 1781782,
+     "title": "Expediting criminal proceedings when a victim or witness is an elder person and preserving the testimony of a crime victim or witness who is an elder person.",
+     "matched": false
+    },
+    {
+     "number": "AB 558",
+     "bill_id": 1781806,
+     "title": "Identification of the Mount Horeb Veterans Memorial on state highway maps. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 569",
+     "bill_id": 1781859,
+     "title": "The location and operation of driver schools.",
+     "matched": false
+    },
+    {
+     "number": "AB 573",
+     "bill_id": 1782015,
+     "title": "A law enforcement officer virtual behavioral health crisis care pilot program. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 574",
+     "bill_id": 1782006,
+     "title": "Regulating earned wage access services, granting rule-making authority, and providing a penalty. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 576",
+     "bill_id": 1782089,
+     "title": "Public safety peer counseling and privilege for peer support and critical incident stress management services communications and granting rule-making authority. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 616",
+     "bill_id": 1782470,
+     "title": "Medical Assistance coverage of services provided in an institution for mental disease. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 627",
+     "bill_id": 1783233,
+     "title": "Various changes to the business development tax credit. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 637",
+     "bill_id": 1783255,
+     "title": "Removing a catalytic converter without consent and providing a penalty.",
+     "matched": false
+    },
+    {
+     "number": "AB 664",
+     "bill_id": 1783445,
+     "title": "Disclosures regarding content generated by artificial intelligence in political advertisements, granting rule-making authority, and providing a penalty. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 742",
+     "bill_id": 1789689,
+     "title": "Eliminating obsolete statutory references regarding property, sales, and income taxes; the uniform unclaimed property act; and lottery games. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 793",
+     "bill_id": 1791307,
+     "title": "Modifying the tax treatment of college savings accounts and the employee college savings account contribution credit. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 869",
+     "bill_id": 1795126,
+     "title": "Traffic control signal priority devices for snow removal vehicles. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 890",
+     "bill_id": 1795118,
+     "title": "Fund of funds investment program. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 910",
+     "bill_id": 1797256,
+     "title": "Remote sellers of cigars and pipe tobacco. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 912",
+     "bill_id": 1797359,
+     "title": "Financial statements of registered charitable organizations.",
+     "matched": false
+    },
+    {
+     "number": "AB 914",
+     "bill_id": 1797326,
+     "title": "The supply and use of short-acting bronchodilators on school premises or at a school-sponsored event.",
+     "matched": false
+    },
+    {
+     "number": "AB 917",
+     "bill_id": 1797271,
+     "title": "The sale of counterfeit lighters and unsafe lighters.",
+     "matched": false
+    },
+    {
+     "number": "AB 918",
+     "bill_id": 1798736,
+     "title": "Various changes regarding the laws governing real estate practice, disclosures regarding real property wholesalers, and providing a penalty.",
+     "matched": false
+    },
+    {
+     "number": "AB 932",
+     "bill_id": 1812795,
+     "title": "Modifying the certification criteria to be a qualified new business venture. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 933",
+     "bill_id": 1813000,
+     "title": "Transferring the angel investment tax credit. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 940",
+     "bill_id": 1812831,
+     "title": "Funding for victim services and domestic abuse services, training for grant recipients, grants to child advocacy centers, and making an appropriation. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 954",
+     "bill_id": 1812803,
+     "title": "Provisional licenses to practice medicine and surgery for internationally trained physicians and physician assistants and granting rule-making authority. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 960",
+     "bill_id": 1813987,
+     "title": "Emergency communications device location information.",
+     "matched": false
+    },
+    {
+     "number": "AB 964",
+     "bill_id": 1814199,
+     "title": "Local regulation of certain businesses operated by minors. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 965",
+     "bill_id": 1814422,
+     "title": "Picketing or parading at the residence of a judge with the intent to interfere with, obstruct, or impede the administration of justice or influence any judge and providing a penalty.",
+     "matched": false
+    },
+    {
+     "number": "AB 966",
+     "bill_id": 1814312,
+     "title": "Privacy protections for judicial officers, granting rule-making authority, and providing a penalty. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 967",
+     "bill_id": 1814529,
+     "title": "Withholding judicial security profiles from public access.",
+     "matched": false
+    },
+    {
+     "number": "AB 969",
+     "bill_id": 1818230,
+     "title": "The county sale of tax-deeded lands. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 973",
+     "bill_id": 1820948,
+     "title": "Mandatory training regarding human trafficking for employees of community-based residential facilities and owners of certain entities and certain other employees and granting rule-making authority. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 976",
+     "bill_id": 1821963,
+     "title": "The testimony of a child in a criminal proceeding for a human trafficking crime. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 978",
+     "bill_id": 1822183,
+     "title": "Creation of a Human Trafficking Council and requiring the establishment of county sex trafficking task forces. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 1013",
+     "bill_id": 1828958,
+     "title": "Healthy food incentive program. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 1023",
+     "bill_id": 1830543,
+     "title": "Expanding the child and dependent care credit. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 1050",
+     "bill_id": 1836374,
+     "title": "Position authorizations in the Office of School Safety and making an appropriation. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 1073",
+     "bill_id": 1841008,
+     "title": "Various changes to the worker's compensation law. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 1075",
+     "bill_id": 1841067,
+     "title": "Regional allocation of residential housing infrastructure revolving loan.",
+     "matched": true
+    },
+    {
+     "number": "AB 1079",
+     "bill_id": 1844215,
+     "title": "Employment of direct-care employees by veterans homes, eligibility for burial in veterans cemeteries, and elements of sexual assault under the Wisconsin Code of Military Justice. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 1096",
+     "bill_id": 1850721,
+     "title": "Agricultural producer security council membership (suggested as remedial legislation by the Department of Agriculture, Trade and Consumer Protection).",
+     "matched": false
+    },
+    {
+     "number": "AB 1097",
+     "bill_id": 1850818,
+     "title": "Renaming Lincoln County Correctional Institution Lincoln Correctional Institution (suggested as remedial legislation by the Department of Corrections).",
+     "matched": false
+    },
+    {
+     "number": "AB 1098",
+     "bill_id": 1850944,
+     "title": "Contributions by protective occupation participants and separation from service for retirement benefits under the Wisconsin Retirement System (suggested as remedial legislation by the Department of Employee Trust Funds).",
+     "matched": false
+    },
+    {
+     "number": "AB 1099",
+     "bill_id": 1850921,
+     "title": "Updating an obsolete reference to the National Association of Securities Dealers, Inc.; eliminating an obsolete provision in the Wisconsin Consumer Act; updating a cross-reference to a federal law definition of high-cost mortgage; information included on a notary public's stamp and clarifying terminology and removing statutory duplication relating to notaries public (suggested as remedial legislation by the Department of Financial Institutions).",
+     "matched": false
+    },
+    {
+     "number": "AB 1100",
+     "bill_id": 1850800,
+     "title": "Degree requirements for certain local health officers; admissions authorized by counties to mental health institutes; and eliminating references to defunct regional long-term care advisory committees (suggested as remedial legislation by the Department of Health Services).",
+     "matched": false
+    },
+    {
+     "number": "AB 1101",
+     "bill_id": 1850901,
+     "title": "The Wisconsin State Crime Laboratories division administrator (suggested as remedial legislation by the Department of Justice).",
+     "matched": false
+    },
+    {
+     "number": "AB 1102",
+     "bill_id": 1850743,
+     "title": "Administration of well drilling, heat exchange drilling, and pump installing examinations (suggested as remedial legislation by the Department of Natural Resources).",
+     "matched": false
+    },
+    {
+     "number": "AB 1103",
+     "bill_id": 1850843,
+     "title": "Requirements for school breakfast reimbursement and repealing a teaching license requirement (suggested as remedial legislation by the Department of Public Instruction).",
+     "matched": false
+    },
+    {
+     "number": "AB 1105",
+     "bill_id": 1850780,
+     "title": "Eliminating an obsolete provision relating to the state treasurer (suggested as remedial legislation by the Office of the State Treasurer).",
+     "matched": false
+    },
+    {
+     "number": "SB 7",
+     "bill_id": 1684350,
+     "title": "Use of epinephrine delivery systems and standing orders for epinephrine. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 13",
+     "bill_id": 1684440,
+     "title": "Eliminating the land recycling loan program. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 29",
+     "bill_id": 1694846,
+     "title": "The Uniform Unsworn Declarations Act.",
+     "matched": false
+    },
+    {
+     "number": "SB 34",
+     "bill_id": 1695115,
+     "title": "Modifying the designation of a free fishing weekend in January.",
+     "matched": false
+    },
+    {
+     "number": "SB 35",
+     "bill_id": 1694977,
+     "title": "Emergency contact records maintained by the Department of Transportation. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 36",
+     "bill_id": 1694886,
+     "title": "Modifying the Department of Tourism's reporting duties and repealing requirements to distribute cheese, submit a financial statement, and use famous residents in marketing.",
+     "matched": false
+    },
+    {
+     "number": "SB 60",
+     "bill_id": 1706718,
+     "title": "Fees for certain motor vehicle certificate of title transfers. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 66",
+     "bill_id": 1709478,
+     "title": "Seasonal period for farm service license endorsement.",
+     "matched": false
+    },
+    {
+     "number": "SB 67",
+     "bill_id": 1709205,
+     "title": "Changing the phase-out of utility aid payments for decommissioned power plants. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 75",
+     "bill_id": 1717072,
+     "title": "Statutory changes to implement the constitutional amendment relating to conditions of release.",
+     "matched": false
+    },
+    {
+     "number": "SB 76",
+     "bill_id": 1717080,
+     "title": "Reorganizing the crimes commonly known as \u201ccarjacking\u201d and providing a penalty.",
+     "matched": false
+    },
+    {
+     "number": "SB 85",
+     "bill_id": 1724527,
+     "title": "Authorizing email for notice of public inland lake protection and rehabilitation district board business.",
+     "matched": false
+    },
+    {
+     "number": "SB 92",
+     "bill_id": 1724538,
+     "title": "Impoundment of vehicles used in certain reckless driving offenses.",
+     "matched": false
+    },
+    {
+     "number": "SB 99",
+     "bill_id": 1724626,
+     "title": "Funding for reduction of infiltration and inflow in connecting laterals and sewer lines. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 101",
+     "bill_id": 1724461,
+     "title": "First-degree reckless homicide and providing a penalty.",
+     "matched": false
+    },
+    {
+     "number": "SB 105",
+     "bill_id": 1724449,
+     "title": "Signs along snowmobile trails that advertise nearby businesses.",
+     "matched": false
+    },
+    {
+     "number": "SB 109",
+     "bill_id": 1724571,
+     "title": "Operation of an all-terrain vehicle or utility terrain vehicle owned by an electric cooperative on a highway.",
+     "matched": false
+    },
+    {
+     "number": "SB 111",
+     "bill_id": 1724603,
+     "title": "The definition of \u201cstrip search\u201d for the purpose of the prohibition against strip searching a pupil.",
+     "matched": false
+    },
+    {
+     "number": "SB 119",
+     "bill_id": 1730528,
+     "title": "Public records identifying confidential law enforcement informants.",
+     "matched": false
+    },
+    {
+     "number": "SB 120",
+     "bill_id": 1730563,
+     "title": "The design of health care coverage plans for public safety employees. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 123",
+     "bill_id": 1730673,
+     "title": "Exemptions from the requirement that an original driver's license be a probationary license. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 124",
+     "bill_id": 1730872,
+     "title": "Issuance of temporary motor vehicle operation plates and permits to dealers and providing a penalty. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 136",
+     "bill_id": 1746370,
+     "title": "Modifying administrative rules related to supplemental aid for snowmobile trail maintenance and granting rule-making authority. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 140",
+     "bill_id": 1746590,
+     "title": "Financial assistance limits for dam removal. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 157",
+     "bill_id": 1752305,
+     "title": "Ambulance assessment program supplemental reimbursements, payment of administrative costs, and making an appropriation. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 159",
+     "bill_id": 1752478,
+     "title": "Department of Natural Resources habitat work plan.",
+     "matched": false
+    },
+    {
+     "number": "SB 161",
+     "bill_id": 1752512,
+     "title": "The Minnesota-Wisconsin tuition reciprocity agreement and making an appropriation. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 163",
+     "bill_id": 1752484,
+     "title": "Membership of the Agricultural Education and Workforce Development Council in the Department of Workforce Development.",
+     "matched": false
+    },
+    {
+     "number": "SB 166",
+     "bill_id": 1752573,
+     "title": "Punitive articles in the Wisconsin Code of Military Justice prohibiting certain activities; procedures applicable to courts-martial cases under the Wisconsin Code of Military Justice; treatment of victims of an offense under the Wisconsin Code of Military Justice; defining military offenses under the Wisconsin Code of Military Justice; punishments for violations of the Wisconsin Code of Military Justice; and the removal of gender-specific language from the Wisconsin Code of Military Justice.",
+     "matched": false
+    },
+    {
+     "number": "SB 167",
+     "bill_id": 1752355,
+     "title": "Annual reporting to the legislature of sexual harassment and assault that occurs in the Wisconsin National Guard and of changes to the Uniform Code of Military Justice.",
+     "matched": false
+    },
+    {
+     "number": "SB 168",
+     "bill_id": 1752505,
+     "title": "A case management system for tracking misconduct within the Wisconsin national guard. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 169",
+     "bill_id": 1752401,
+     "title": "Establishing a hotline for employers interested in hiring individuals with a conviction record. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 172",
+     "bill_id": 1752290,
+     "title": "Establishing and operating community reentry centers and making an appropriation. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 173",
+     "bill_id": 1752566,
+     "title": "Providing additional information fields regarding occupation on death records.",
+     "matched": false
+    },
+    {
+     "number": "SB 174",
+     "bill_id": 1752283,
+     "title": "Requiring use of the electronic system of vital records for medical certifications of death.",
+     "matched": false
+    },
+    {
+     "number": "SB 175",
+     "bill_id": 1752520,
+     "title": "Recommended training for persons who complete and sign medical certifications of death.",
+     "matched": false
+    },
+    {
+     "number": "SB 176",
+     "bill_id": 1752533,
+     "title": "Requiring the Department of Health Services to establish and encourage best practices for coroners and medical examiners.",
+     "matched": false
+    },
+    {
+     "number": "SB 178",
+     "bill_id": 1752323,
+     "title": "Requiring notification to the medical examiner or coroner of any death that occurs within 24 hours of presentment at or admission to certain facilities.",
+     "matched": false
+    },
+    {
+     "number": "SB 196",
+     "bill_id": 1752253,
+     "title": "Ratification of the Counseling Compact. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 197",
+     "bill_id": 1752472,
+     "title": "Ratification of the Audiology and Speech-Language Pathology Interstate Compact, extending the time limit for emergency rule procedures, providing an exemption from emergency rule procedures, and granting rule-making authority. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 207",
+     "bill_id": 1752625,
+     "title": "Eligibility for local wildlife control grants.",
+     "matched": false
+    },
+    {
+     "number": "SB 208",
+     "bill_id": 1752261,
+     "title": "Nuisance wildlife management at airports.",
+     "matched": false
+    },
+    {
+     "number": "SB 218",
+     "bill_id": 1755801,
+     "title": "Creating a grant program for public safety interoperable communication system upgrades. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 222",
+     "bill_id": 1755794,
+     "title": "A pre-disaster flood resilience grant program. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 223",
+     "bill_id": 1755755,
+     "title": "Designating and marking the Corporal Benjamin H. Neal Memorial Highway. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 239",
+     "bill_id": 1755785,
+     "title": "Software, communications equipment, and maps for nonprofit organizations that promote the operation of all-terrain and utility terrain vehicles. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 247",
+     "bill_id": 1757567,
+     "title": "An agricultural roads improvement grant program and making an appropriation. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 248",
+     "bill_id": 1757485,
+     "title": "County of residence for care management organization facility placements. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 249",
+     "bill_id": 1757589,
+     "title": "Designating and marking the Operations Desert Storm and Desert Shield Memorial Highway. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 251",
+     "bill_id": 1757503,
+     "title": "Members of the Council on Veterans Programs.",
+     "matched": false
+    },
+    {
+     "number": "SB 255",
+     "bill_id": 1757546,
+     "title": "Public access to wetlands benefitting from the in lieu fee subprogram.",
+     "matched": false
+    },
+    {
+     "number": "SB 259",
+     "bill_id": 1760789,
+     "title": "Payday loans.",
+     "matched": false
+    },
+    {
+     "number": "SB 261",
+     "bill_id": 1760722,
+     "title": "Regulation of tanning facilities. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 263",
+     "bill_id": 1760640,
+     "title": "100-day prescription drug supplies under SeniorCare and amending an administrative rule related to 100-day prescription drug supplies permitted under SeniorCare. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 267",
+     "bill_id": 1760798,
+     "title": "A grant program for recovery high schools and making an appropriation. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 268",
+     "bill_id": 1760744,
+     "title": "Department of Revenue enforcement and providing a penalty. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 270",
+     "bill_id": 1762175,
+     "title": "Damages claims relating to delayed relocation of utilities in a highway right-of-way and modifying administrative rules promulgated by the Department of Transportation. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 271",
+     "bill_id": 1761914,
+     "title": "A commercial driver training grant program and making an appropriation. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 280",
+     "bill_id": 1764586,
+     "title": "Tribal nation welcome signs.",
+     "matched": false
+    },
+    {
+     "number": "SB 283",
+     "bill_id": 1764567,
+     "title": "Broadcasting election night proceedings. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 290",
+     "bill_id": 1764637,
+     "title": "Third-party food delivery services and providing a penalty.",
+     "matched": false
+    },
+    {
+     "number": "SB 303",
+     "bill_id": 1767981,
+     "title": "Defining critical mapping data for school safety plans.",
+     "matched": false
+    },
+    {
+     "number": "SB 310",
+     "bill_id": 1767943,
+     "title": "Access to Department of Transportation records to establish residency for approvals issued by the Department of Natural Resources. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 311",
+     "bill_id": 1767953,
+     "title": "State aid for prizes awarded at local fairs. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 313",
+     "bill_id": 1767902,
+     "title": "Increased penalties for failing to stop for a school bus.",
+     "matched": false
+    },
+    {
+     "number": "SB 314",
+     "bill_id": 1768030,
+     "title": "Possession of child pornography and providing a penalty.",
+     "matched": false
+    },
+    {
+     "number": "SB 318",
+     "bill_id": 1769539,
+     "title": "Receipt of anatomical gifts by search and rescue organizations for human remains detection canines.",
+     "matched": false
+    },
+    {
+     "number": "SB 321",
+     "bill_id": 1770714,
+     "title": "Child sex dolls and providing a penalty.",
+     "matched": false
+    },
+    {
+     "number": "SB 323",
+     "bill_id": 1770710,
+     "title": "Exempting personal property from the tax imposed on telephone companies. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 324",
+     "bill_id": 1770703,
+     "title": "Restrictions on use of certain refrigerants.",
+     "matched": false
+    },
+    {
+     "number": "SB 325",
+     "bill_id": 1770707,
+     "title": "The broadband expansion grant program. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 330",
+     "bill_id": 1771115,
+     "title": "Increasing the per pupil payments in parental choice programs and the Special Needs Scholarship program and the per pupil payments made to independent charter schools and increasing the revenue ceiling for school districts. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 333",
+     "bill_id": 1771701,
+     "title": "Sexual misconduct against a pupil by a school staff member or volunteer and providing a penalty.",
+     "matched": false
+    },
+    {
+     "number": "SB 351",
+     "bill_id": 1773485,
+     "title": "Creating a sales and use tax exemption for the sale of certain memberships to a real estate broker. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 355",
+     "bill_id": 1774371,
+     "title": "Warning lights on public utility, telecommunications carrier, or cooperative vehicles.",
+     "matched": false
+    },
+    {
+     "number": "SB 362",
+     "bill_id": 1774379,
+     "title": "Permitted electronic transmissions under employer-sponsored health insurance policies and plans.",
+     "matched": false
+    },
+    {
+     "number": "SB 363",
+     "bill_id": 1774352,
+     "title": "Permits for the overweight transport of pig iron. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 367",
+     "bill_id": 1774917,
+     "title": "Guaranteed admission to University of Wisconsin System institutions and technical colleges and requiring high schools to prepare class rankings for certain pupils. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 369",
+     "bill_id": 1774923,
+     "title": "Newborn infant safety devices under the safe haven law.",
+     "matched": false
+    },
+    {
+     "number": "SB 373",
+     "bill_id": 1776104,
+     "title": "Selling and fitting over-the-counter hearing aids.",
+     "matched": false
+    },
+    {
+     "number": "SB 374",
+     "bill_id": 1776111,
+     "title": "Wisconsin and Minnesota income tax reciprocity. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 380",
+     "bill_id": 1776107,
+     "title": "Wisconsin grants and other financial aid for higher education. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 381",
+     "bill_id": 1776113,
+     "title": "Preadoption training formats. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 398",
+     "bill_id": 1776976,
+     "title": "A tax credit for transportation services for blind workers. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 399",
+     "bill_id": 1776983,
+     "title": "Designating a bridge in Pierce County as the Eisenhower Bridge of Valor. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 400",
+     "bill_id": 1776979,
+     "title": "Ratification of the PA Licensure Compact. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 408",
+     "bill_id": 1777483,
+     "title": "Public funds for substantially identical materials distributed by state senators and representatives to the assembly prior to a general election and providing a penalty.",
+     "matched": false
+    },
+    {
+     "number": "SB 411",
+     "bill_id": 1777469,
+     "title": "The transportation of fish taken by hook and line.",
+     "matched": false
+    },
+    {
+     "number": "SB 413",
+     "bill_id": 1777500,
+     "title": "Highway setback areas and the Department of Transportation's authority to approve subdivision plats. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 415",
+     "bill_id": 1777468,
+     "title": "Annual vehicle admission receipt validity period. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 416",
+     "bill_id": 1777499,
+     "title": "Grants to counties for veterans services.",
+     "matched": false
+    },
+    {
+     "number": "SB 419",
+     "bill_id": 1777473,
+     "title": "Practice of fitting and dealing in hearing aids, certification of hearing instrument specialists to engage in cerumen management, and granting rule-making authority. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 431",
+     "bill_id": 1777490,
+     "title": "Permits for the overweight transport of certain fluid milk products. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 433",
+     "bill_id": 1778019,
+     "title": "Timeline for sending or transmitting presidential preference primary absentee ballots. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 434",
+     "bill_id": 1778316,
+     "title": "Repair of complex rehabilitation technology under the Medical Assistance program. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 439",
+     "bill_id": 1778363,
+     "title": "Declaring discriminatory restrictions in instruments that affect real property void and unenforceable and allowing an owner of real property to discharge and release such a discriminatory restriction. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 440",
+     "bill_id": 1778357,
+     "title": "Creation of a cremation permit application form. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 447",
+     "bill_id": 1778353,
+     "title": "Ready-to-use glucagon rescue therapies in schools.",
+     "matched": false
+    },
+    {
+     "number": "SB 450",
+     "bill_id": 1778349,
+     "title": "Adopting modifications to, and renaming, the Uniform Fraudulent Transfer Act.",
+     "matched": false
+    },
+    {
+     "number": "SB 451",
+     "bill_id": 1778350,
+     "title": "Allowing certain municipalities to increase the rate of the premier resort area tax. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 452",
+     "bill_id": 1778434,
+     "title": "Designating and marking the Deputy Kaitie Leising Memorial Highway. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 460",
+     "bill_id": 1779247,
+     "title": "Traffic violations when railroad workers are present and providing a penalty.",
+     "matched": false
+    },
+    {
+     "number": "SB 462",
+     "bill_id": 1779240,
+     "title": "Crisis urgent care and observation facilities and granting rule-making authority. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 476",
+     "bill_id": 1779231,
+     "title": "Provision of health services through telehealth by out-of-state providers under the Medical Assistance program.",
+     "matched": false
+    },
+    {
+     "number": "SB 485",
+     "bill_id": 1779927,
+     "title": "Robbery of a financial institution and providing a penalty.",
+     "matched": false
+    },
+    {
+     "number": "SB 488",
+     "bill_id": 1779917,
+     "title": "Legislative redistricting.",
+     "matched": false
+    },
+    {
+     "number": "SB 514",
+     "bill_id": 1780613,
+     "title": "Fleeing an officer and providing a penalty.",
+     "matched": false
+    },
+    {
+     "number": "SB 520",
+     "bill_id": 1780639,
+     "title": "Inclusion of like-kin as an option for with whom children may be placed out of their home under certain circumstances and who may receive kinship care payments.",
+     "matched": false
+    },
+    {
+     "number": "SB 525",
+     "bill_id": 1780585,
+     "title": "Tinting windows on government-owned vehicles.",
+     "matched": false
+    },
+    {
+     "number": "SB 526",
+     "bill_id": 1780635,
+     "title": "Adding rural emergency medical services providers to the Emergency Medical Services Board.",
+     "matched": false
+    },
+    {
+     "number": "SB 527",
+     "bill_id": 1780587,
+     "title": "Grants for suicide prevention programming. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 531",
+     "bill_id": 1780594,
+     "title": "Caller identification spoofing, granting rule-making authority, and providing a penalty. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 541",
+     "bill_id": 1781359,
+     "title": "Use of fill in commercial waterways and Great Lakes waters.",
+     "matched": false
+    },
+    {
+     "number": "SB 546",
+     "bill_id": 1781398,
+     "title": "Admission of spouses at veterans homes. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 554",
+     "bill_id": 1781400,
+     "title": "Ratification of the agreement negotiated between the state of Wisconsin and the Wisconsin Law Enforcement Association, for the 2023-25 biennium, covering employees in the public safety collective bargaining unit, and authorizing an expenditure of funds. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 555",
+     "bill_id": 1781377,
+     "title": "Ratification of the agreement negotiated between the State of Wisconsin and the Wisconsin State Building Trades Negotiating Committee, for the 2023-24 fiscal year, covering employees in the building trades crafts collective bargaining unit, and authorizing an expenditure of funds. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 573",
+     "bill_id": 1781397,
+     "title": "Training expenses for officers.",
+     "matched": false
+    },
+    {
+     "number": "SB 586",
+     "bill_id": 1782064,
+     "title": "Hunting with an airgun, providing an exemption from emergency rule procedures, granting rule-making authority, and providing a penalty.",
+     "matched": false
+    },
+    {
+     "number": "SB 587",
+     "bill_id": 1782061,
+     "title": "Defining muzzle-loading firearm for hunting purposes.",
+     "matched": false
+    },
+    {
+     "number": "SB 591",
+     "bill_id": 1782051,
+     "title": "Driver education instruction related to work zone safety. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 592",
+     "bill_id": 1782041,
+     "title": "Reimbursement under the Medical Assistance program for complex rehabilitation technology wheelchair repairs and accessories. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 616",
+     "bill_id": 1782951,
+     "title": "A sales tax exemption for road-building equipment; increasing the income tax withholding threshold for nonresidents; modifying the certification requirement for a qualified opportunity fund; prohibiting certain lottery games; and extending the capital gains exclusion to family members who inherit certain farms organized as a partnership or limited liability company. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 624",
+     "bill_id": 1782947,
+     "title": "Method for establishing proof of financial responsibility for municipal solid waste facilities; payments for closure, long-term care, and corrective action costs for certain solid or hazardous waste facilities; extending the time limit for emergency rule procedures; providing an exemption from emergency rule procedures; granting rule-making authority; and making an appropriation. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 626",
+     "bill_id": 1782954,
+     "title": "Notarial acts performed for remotely located individuals.",
+     "matched": false
+    },
+    {
+     "number": "SB 628",
+     "bill_id": 1782932,
+     "title": "Financial exploitation of vulnerable adults.",
+     "matched": false
+    },
+    {
+     "number": "SB 633",
+     "bill_id": 1782936,
+     "title": "Designating and marking the Ho-Chunk World War II Code Talkers Memorial Highway. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 643",
+     "bill_id": 1782918,
+     "title": "Expanding graduate medical training grants and making an appropriation. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 654",
+     "bill_id": 1783471,
+     "title": "Modifying administrative rules of the Department of Transportation relating to applications for vehicle titles by nonresident insurance carriers.",
+     "matched": false
+    },
+    {
+     "number": "SB 668",
+     "bill_id": 1783466,
+     "title": "The licensing and regulation by the Department of Financial Institutions of consumer lenders, payday lenders, money transmitters, sales finance companies, collection agencies, mortgage bankers and mortgage brokers, adjustment service companies, community currency exchanges, and insurance premium finance companies; the Nationwide Multistate Licensing System and Registry; modifying and repealing rules promulgated by the Department of Financial Institutions; and granting rule-making authority. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 671",
+     "bill_id": 1783469,
+     "title": "Student qualification for employment as a nurse aide. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 672",
+     "bill_id": 1783441,
+     "title": "Value-based purchasing arrangements under the Medical Assistance program. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 687",
+     "bill_id": 1784073,
+     "title": "Specifying Crossroads College as the entity in which the Church of Christ's property vests if the Church of Christ becomes defunct or is dissolved.",
+     "matched": false
+    },
+    {
+     "number": "SB 689",
+     "bill_id": 1784080,
+     "title": "Licensure of dental therapists; extending the time limit for emergency rule procedures; providing an exemption from emergency rule procedures; providing an exemption from rule-making procedures; and granting rule-making authority. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 692",
+     "bill_id": 1784685,
+     "title": "Ratification of the Dentist and Dental Hygienist Compact. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 702",
+     "bill_id": 1784658,
+     "title": "Funding for technical college oral health care programs. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 706",
+     "bill_id": 1784698,
+     "title": "Scholarships for Marquette University School of Dentistry students who practice in dental health shortage areas. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 707",
+     "bill_id": 1784654,
+     "title": "National reading program grants. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 722",
+     "bill_id": 1784665,
+     "title": "Active psychosis and mental health treatment for prisoners.",
+     "matched": false
+    },
+    {
+     "number": "SB 728",
+     "bill_id": 1784686,
+     "title": "License fee exemptions for a dog that is a service animal. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 741",
+     "bill_id": 1791199,
+     "title": "Recommendations from the Ethics Commission regarding campaign finance, lobbying, open records, and closed sessions. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 742",
+     "bill_id": 1791181,
+     "title": "An alternative teacher certification program for an initial license to teach.",
+     "matched": false
+    },
+    {
+     "number": "SB 744",
+     "bill_id": 1791212,
+     "title": "The tuition grant program for national guard members administered by the Department of Military Affairs. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 753",
+     "bill_id": 1791169,
+     "title": "Supervision of local bridge projects funded under certain local bridge maintenance programs. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 759",
+     "bill_id": 1791188,
+     "title": "Trust administration, the Uniform Powers of Appointment Act, the Uniform Trust Decanting Act, disclosure of certain digital property, and the classification of certain digital property as individual property for purposes of determining marital property. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 768",
+     "bill_id": 1791246,
+     "title": "Prohibiting certain rules related to dispensing liquefied petroleum gases for vehicle fuel purposes.",
+     "matched": false
+    },
+    {
+     "number": "SB 773",
+     "bill_id": 1791214,
+     "title": "Authorized activities and operations of credit unions; the lending area of savings and loan associations; automated teller machines; residential mortgage loans and variable rate loans; payments for public deposit losses in failed financial institutions; promissory notes of certain public bodies; repealing rules promulgated by the Department of Financial Institutions; providing an exemption from rule-making procedures; and providing a penalty. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 780",
+     "bill_id": 1791187,
+     "title": "Nonresident archer and crossbow hunting license fees. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 787",
+     "bill_id": 1791210,
+     "title": "Limitations on the total value of taxable property that may be included in a tax incremental financing district created in the city of Evansville. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 788",
+     "bill_id": 1791191,
+     "title": "Delegation of adjunctive services by chiropractors.",
+     "matched": false
+    },
+    {
+     "number": "SB 789",
+     "bill_id": 1791174,
+     "title": "Fees for redacting certain records of law enforcement agencies. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 791",
+     "bill_id": 1791172,
+     "title": "Exemptions from public utility regulation regarding electric vehicle charging stations, installation and operation of electric vehicle charging stations by state agencies or local governmental units, and imposing an excise tax on electric vehicle charging. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 792",
+     "bill_id": 1791197,
+     "title": "An electric vehicle infrastructure program and making an appropriation. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 810",
+     "bill_id": 1791651,
+     "title": "Grants awarded by the Wisconsin Economic Development Corporation for the purpose of attracting opportunities and events to Wisconsin. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 812",
+     "bill_id": 1792418,
+     "title": "Increasing the penalties for gas pipeline safety violations and providing a penalty.",
+     "matched": false
+    },
+    {
+     "number": "SB 822",
+     "bill_id": 1793831,
+     "title": "Local candidates filing campaign finance reports and making an appropriation. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 826",
+     "bill_id": 1793837,
+     "title": "Town withdrawals from county zoning and the effect of a jurisdiction change on zoning provisions.",
+     "matched": true
+    },
+    {
+     "number": "SB 829",
+     "bill_id": 1793852,
+     "title": "Allowing a tactical emergency medical services professional to carry a firearm in prohibited areas. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 833",
+     "bill_id": 1793824,
+     "title": "Funding for the Nathan and Esther Pelz Holocaust Education Resource Center and making an appropriation. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 846",
+     "bill_id": 1794604,
+     "title": "Ratification of the agreement negotiated between the University of Wisconsin\u2013Madison and the Wisconsin State Building Trades Negotiating Committee, for the 2023-24 fiscal year, covering employees in the building trades crafts collective bargaining unit, and authorizing an expenditure of funds. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 847",
+     "bill_id": 1794619,
+     "title": "Ratification of the agreement negotiated between the Board of Regents of the University of Wisconsin System and the Wisconsin State Building Trades Negotiating Committee, for the 2023-24 fiscal year, covering employees in the building trades crafts collective bargaining unit, and authorizing an expenditure of funds. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 866",
+     "bill_id": 1794963,
+     "title": "Changes to the electronic waste recycling program and granting rule-making authority. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 868",
+     "bill_id": 1798834,
+     "title": "Electing to be a donor of an anatomical gift when filing income tax returns. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 874",
+     "bill_id": 1798777,
+     "title": "Counting convictions and findings for the purpose of the sex offender registry and notifications.",
+     "matched": false
+    },
+    {
+     "number": "SB 875",
+     "bill_id": 1798694,
+     "title": "Excepting xylazine testing materials from the definition of drug paraphernalia and civil and criminal liability exemptions for distributing and administering xylazine testing products.",
+     "matched": false
+    },
+    {
+     "number": "SB 880",
+     "bill_id": 1798764,
+     "title": "Limitations on the total value of taxable property that may be included in a tax incremental financing district created in the city of Stevens Point. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 894",
+     "bill_id": 1798895,
+     "title": "A technology and innovation hub grant to BioForward, Inc., and making an appropriation. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 895",
+     "bill_id": 1808207,
+     "title": "Amendments to the 2023-25 capital budget for University of Wisconsin System projects, granting bonding authority, and making an appropriation.",
+     "matched": false
+    },
+    {
+     "number": "SB 896",
+     "bill_id": 1808497,
+     "title": "Funding related to a Minnesota-Wisconsin student reciprocity agreement and making an appropriation.",
+     "matched": false
+    },
+    {
+     "number": "SB 898",
+     "bill_id": 1811292,
+     "title": "Electronic and remote witnessing and notarization of estate planning documents.",
+     "matched": false
+    },
+    {
+     "number": "SB 915",
+     "bill_id": 1811471,
+     "title": "The maximum life and allocation period for Tax Incremental District Number 4 in the city of Antigo. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 964",
+     "bill_id": 1829731,
+     "title": "Authorizing physical therapists to make certifications for acquiring disabled parking plates and cards. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 981",
+     "bill_id": 1831926,
+     "title": "Expanding alerts for missing adults to include certain missing children. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 990",
+     "bill_id": 1836500,
+     "title": "Mandatory early literacy professional development.",
+     "matched": false
+    }
+   ]
+  },
+  {
+   "session_id": 2101,
+   "name": "September 2023 Special Session",
+   "year_start": 2023,
+   "year_end": 2023,
+   "special": true,
+   "verdict": "read",
+   "bills": 1,
+   "title_screen_matches": 0,
+   "passed_matches": 0,
+   "matches": [],
+   "passed_bills": 0,
+   "passed": []
+  },
+  {
+   "session_id": 2197,
+   "name": "2025-2026 Regular Session",
+   "year_start": 2025,
+   "year_end": 2026,
+   "special": false,
+   "verdict": "read",
+   "bills": 2423,
+   "title_screen_matches": 57,
+   "passed_matches": 6,
+   "matches": [
+    {
+     "number": "AB 142",
+     "bill_id": 2009577,
+     "title": "Algorithmic software for residential housing, and providing a penalty.",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2026-03-23",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "AB 182",
+     "bill_id": 2024043,
+     "title": "Changes to the low-income housing tax credit. (FE)",
+     "status": 4,
+     "passed": true,
+     "last_action": "Published 4-9-2026",
+     "last_action_date": "2026-04-09",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "AB 194",
+     "bill_id": 2024003,
+     "title": "Modifications to housing programs under the Wisconsin Housing and Economic Development Authority. (FE)",
+     "status": 4,
+     "passed": true,
+     "last_action": "Published 4-9-2026",
+     "last_action_date": "2026-04-09",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "AB 213",
+     "bill_id": 2026134,
+     "title": "Prohibiting hedge funds from acquiring single-family homes in this state. (FE)",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2026-03-23",
+     "matched": [
+      "title: single-family"
+     ]
+    },
+    {
+     "number": "AB 247",
+     "bill_id": 2029807,
+     "title": "Local building permit fees for certain improvements of residences of disabled veterans. (FE)",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2026-03-23",
+     "matched": [
+      "title: building permits?"
+     ]
+    },
+    {
+     "number": "AB 280",
+     "bill_id": 2034769,
+     "title": "Workforce housing and childcare awards under the business development tax credit. (FE)",
+     "status": 4,
+     "passed": true,
+     "last_action": "Published 12-10-2025",
+     "last_action_date": "2025-12-10",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "AB 365",
+     "bill_id": 2039741,
+     "title": "Local and private regulation of accessory dwelling units. (FE)",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2026-03-23",
+     "matched": [
+      "title: accessory dwelling units?",
+      "title: accessory dwellings?",
+      "title: dwelling units?",
+      "title: dwellings?"
+     ]
+    },
+    {
+     "number": "AB 366",
+     "bill_id": 2039763,
+     "title": "Emotional support animals in housing; falsely claiming that an animal is a service animal; and providing a penalty. (FE)",
+     "status": 5,
+     "passed": false,
+     "last_action": "Failed to pass notwithstanding the objections of the Governor pursuant to Joint Rule 82",
+     "last_action_date": "2026-05-13",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "AB 383",
+     "bill_id": 2041038,
+     "title": "The veterans housing and recovery program and making an appropriation. (FE)",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2026-03-23",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "AB 424",
+     "bill_id": 2044075,
+     "title": "Requirements for the rental of mobile and manufactured homes. (FE)",
+     "status": 4,
+     "passed": true,
+     "last_action": "Representative J. Jacobson added as a coauthor",
+     "last_action_date": "2026-01-08",
+     "matched": [
+      "title: manufactured (?:housing|homes?)"
+     ]
+    },
+    {
+     "number": "AB 425",
+     "bill_id": 2044089,
+     "title": "Registration of trailers used for transporting manufactured housing units. (FE)",
+     "status": 4,
+     "passed": true,
+     "last_action": "Published 4-3-2026",
+     "last_action_date": "2026-04-02",
+     "matched": [
+      "title: housing",
+      "title: manufactured (?:housing|homes?)"
+     ]
+    },
+    {
+     "number": "AB 428",
+     "bill_id": 2044070,
+     "title": "The University of Wisconsin Missing-in-Action Recovery and Identification Project, funding for the veterans housing and recovery program, eligibility changes for the veterans and surviving spouses property tax credit, and making an appropriation. (FE)",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2026-03-23",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "AB 449",
+     "bill_id": 2045039,
+     "title": "Local regulation of accessory dwelling units. (FE)",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2026-03-23",
+     "matched": [
+      "title: accessory dwelling units?",
+      "title: accessory dwellings?",
+      "title: dwelling units?",
+      "title: dwellings?"
+     ]
+    },
+    {
+     "number": "AB 450",
+     "bill_id": 2045035,
+     "title": "Applicability of the commercial building code to certain buildings. (FE)",
+     "status": 5,
+     "passed": false,
+     "last_action": "Failed to pass notwithstanding the objections of the Governor pursuant to Joint Rule 82",
+     "last_action_date": "2026-05-13",
+     "matched": [
+      "title: building codes?"
+     ]
+    },
+    {
+     "number": "AB 453",
+     "bill_id": 2045048,
+     "title": "Required approvals of rezoning requests related to residential development, contents of and consistency of local ordinances with local comprehensive plans, certain tax incremental district project costs related to residential development, and tax incremental district lifespan extension. (FE)",
+     "status": 4,
+     "passed": true,
+     "last_action": "Published 4-3-2026",
+     "last_action_date": "2026-04-02",
+     "matched": [
+      "title: residential (?:construction|development|units?|building|zoning|parking|lots?)"
+     ]
+    },
+    {
+     "number": "AB 549",
+     "bill_id": 2046611,
+     "title": "Manufactured home sales and certificates of title and modifying administrative rules of the Department of Safety and Professional Services related to manufactured home purchase contracts. (FE)",
+     "status": 5,
+     "passed": false,
+     "last_action": "Failed to pass notwithstanding the objections of the Governor pursuant to Joint Rule 82",
+     "last_action_date": "2026-05-13",
+     "matched": [
+      "title: manufactured (?:housing|homes?)"
+     ]
+    },
+    {
+     "number": "AB 671",
+     "bill_id": 2053203,
+     "title": "A study of redundancies in legal requirements for new housing construction. (FE)",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2026-03-23",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "AB 708",
+     "bill_id": 2056239,
+     "title": "Extension of tax incremental district lifespan for purposes of housing stock improvement. (FE)",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2026-03-23",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "AB 784",
+     "bill_id": 2064731,
+     "title": "Creating a multifamily housing innovation council and allowing a multifamily dwelling up to six stories to be served by a single stairway. (FE)",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2026-03-23",
+     "matched": [
+      "title: dwellings?",
+      "title: housing",
+      "title: multifamily"
+     ]
+    },
+    {
+     "number": "AB 885",
+     "bill_id": 2084070,
+     "title": "Limitations on extraterritorial subdivision ordinances of incorporated municipalities.",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2026-03-23",
+     "matched": [
+      "title: subdivision (?:regulations?|ordinances?|plans?|review|approvals?)"
+     ]
+    },
+    {
+     "number": "AB 976",
+     "bill_id": 2103050,
+     "title": "Changes to the low-income housing tax credit. (FE)",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2026-03-23",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "AB 986",
+     "bill_id": 2103075,
+     "title": "Levy increase limits in political subdivisions with qualifying infill housing development. (FE)",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2026-03-23",
+     "matched": [
+      "title: housing",
+      "title: infill"
+     ]
+    },
+    {
+     "number": "AB 987",
+     "bill_id": 2103056,
+     "title": "The purpose statement for the statutory grant of local zoning authority.",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2026-03-23",
+     "matched": [
+      "title: zoning"
+     ]
+    },
+    {
+     "number": "AB 1047",
+     "bill_id": 2125533,
+     "title": "Setback restrictions in shoreland zoning ordinances in Waukesha County.",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2026-03-23",
+     "matched": [
+      "title: zoning"
+     ]
+    },
+    {
+     "number": "AB 1049",
+     "bill_id": 2125265,
+     "title": "Residents\u2019 right to purchase and regulations regarding a mobile or manufactured home community, low-interest loans and tax incentives for owners of mobile or manufactured home communities, and providing a penalty. (FE)",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2026-03-23",
+     "matched": [
+      "title: manufactured (?:housing|homes?)"
+     ]
+    },
+    {
+     "number": "AB 1050",
+     "bill_id": 2125373,
+     "title": "Local regulation of the short-term rental of residential dwellings.",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2026-03-23",
+     "matched": [
+      "title: dwellings?"
+     ]
+    },
+    {
+     "number": "AB 1070",
+     "bill_id": 2125213,
+     "title": "The restrictiveness of shoreland zoning ordinances. (FE)",
+     "status": 6,
+     "passed": false,
+     "last_action": "Fiscal estimate received",
+     "last_action_date": "2026-04-09",
+     "matched": [
+      "title: zoning"
+     ]
+    },
+    {
+     "number": "AB 1096",
+     "bill_id": 2133772,
+     "title": "A revolving loan program to provide gap funding for workforce housing programs and granting bonding authority. (FE)",
+     "status": 6,
+     "passed": false,
+     "last_action": "Fiscal estimate received",
+     "last_action_date": "2026-03-30",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "AB 1097",
+     "bill_id": 2133686,
+     "title": "Authorizing a city, village, town, or county to establish a fair housing department to assist and educate residents and enforce local fair housing ordinances, providing a grant program, and making an appropriation. (FE)",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2026-03-23",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "AB 1192",
+     "bill_id": 2136279,
+     "title": "Penalties imposed on owners of mobile or manufactured home communities, grants for mobile homes and manufactured homes, and making an appropriation. (FE)",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2026-03-23",
+     "matched": [
+      "title: manufactured (?:housing|homes?)",
+      "title: mobile homes?"
+     ]
+    },
+    {
+     "number": "SB 142",
+     "bill_id": 2012282,
+     "title": "Algorithmic software for residential housing, and providing a penalty.",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2026-03-23",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 175",
+     "bill_id": 2019992,
+     "title": "Local building permit fees for certain improvements of residences of disabled veterans. (FE)",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2026-03-23",
+     "matched": [
+      "title: building permits?"
+     ]
+    },
+    {
+     "number": "SB 178",
+     "bill_id": 2019882,
+     "title": "Changes to the low-income housing tax credit. (FE)",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2026-03-23",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 180",
+     "bill_id": 2021278,
+     "title": "Modifications to housing programs under the Wisconsin Housing and Economic Development Authority. (FE)",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2026-03-23",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 208",
+     "bill_id": 2024534,
+     "title": "Prohibiting hedge funds from acquiring single-family homes in this state. (FE)",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2026-03-23",
+     "matched": [
+      "title: single-family"
+     ]
+    },
+    {
+     "number": "SB 247",
+     "bill_id": 2030013,
+     "title": "Local and private regulation of accessory dwelling units. (FE)",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2026-03-23",
+     "matched": [
+      "title: accessory dwelling units?",
+      "title: accessory dwellings?",
+      "title: dwelling units?",
+      "title: dwellings?"
+     ]
+    },
+    {
+     "number": "SB 286",
+     "bill_id": 2034628,
+     "title": "Workforce housing and childcare awards under the business development tax credit. (FE)",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2026-03-23",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 327",
+     "bill_id": 2037131,
+     "title": "Emotional support animals in housing; falsely claiming that an animal is a service animal; and providing a penalty. (FE)",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2026-03-23",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 385",
+     "bill_id": 2041617,
+     "title": "The veterans housing and recovery program and making an appropriation. (FE)",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2026-03-23",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 411",
+     "bill_id": 2043251,
+     "title": "The University of Wisconsin Missing-in-Action Recovery and Identification Project, funding for the veterans housing and recovery program, eligibility changes for the veterans and surviving spouses property tax credit, and making an appropriation. (FE)",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2026-03-23",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 426",
+     "bill_id": 2043932,
+     "title": "Registration of trailers used for transporting manufactured housing units. (FE)",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2026-03-23",
+     "matched": [
+      "title: housing",
+      "title: manufactured (?:housing|homes?)"
+     ]
+    },
+    {
+     "number": "SB 427",
+     "bill_id": 2043922,
+     "title": "Requirements for the rental of mobile and manufactured homes. (FE)",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2026-03-23",
+     "matched": [
+      "title: manufactured (?:housing|homes?)"
+     ]
+    },
+    {
+     "number": "SB 472",
+     "bill_id": 2045642,
+     "title": "Required approvals of rezoning requests related to residential development, contents of and consistency of local ordinances with local comprehensive plans, certain tax incremental district project costs related to residential development, and tax incremental district lifespan extension. (FE)",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2026-03-23",
+     "matched": [
+      "title: residential (?:construction|development|units?|building|zoning|parking|lots?)"
+     ]
+    },
+    {
+     "number": "SB 473",
+     "bill_id": 2045623,
+     "title": "Local regulation of accessory dwelling units. (FE)",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2026-03-23",
+     "matched": [
+      "title: accessory dwelling units?",
+      "title: accessory dwellings?",
+      "title: dwelling units?",
+      "title: dwellings?"
+     ]
+    },
+    {
+     "number": "SB 475",
+     "bill_id": 2045625,
+     "title": "Applicability of the commercial building code to certain buildings. (FE)",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2026-03-23",
+     "matched": [
+      "title: building codes?"
+     ]
+    },
+    {
+     "number": "SB 545",
+     "bill_id": 2046831,
+     "title": "Manufactured home sales and certificates of title and modifying administrative rules of the Department of Safety and Professional Services related to manufactured home purchase contracts. (FE)",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2026-03-23",
+     "matched": [
+      "title: manufactured (?:housing|homes?)"
+     ]
+    },
+    {
+     "number": "SB 663",
+     "bill_id": 2053455,
+     "title": "A study of redundancies in legal requirements for new housing construction. (FE)",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to concur in pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2026-03-23",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 689",
+     "bill_id": 2056090,
+     "title": "Extension of tax incremental district lifespan for purposes of housing stock improvement. (FE)",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2026-03-23",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 771",
+     "bill_id": 2058773,
+     "title": "Creating a multifamily housing innovation council and allowing a multifamily dwelling up to six stories to be served by a single stairway. (FE)",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2026-03-23",
+     "matched": [
+      "title: dwellings?",
+      "title: housing",
+      "title: multifamily"
+     ]
+    },
+    {
+     "number": "SB 873",
+     "bill_id": 2091822,
+     "title": "Limitations on extraterritorial subdivision ordinances of incorporated municipalities.",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2026-03-23",
+     "matched": [
+      "title: subdivision (?:regulations?|ordinances?|plans?|review|approvals?)"
+     ]
+    },
+    {
+     "number": "SB 942",
+     "bill_id": 2111032,
+     "title": "Changes to the low-income housing tax credit. (FE)",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2026-03-23",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 943",
+     "bill_id": 2110958,
+     "title": "The purpose statement for the statutory grant of local zoning authority.",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2026-03-23",
+     "matched": [
+      "title: zoning"
+     ]
+    },
+    {
+     "number": "SB 1027",
+     "bill_id": 2118590,
+     "title": "Residents\u2019 right to purchase and regulations regarding a mobile or manufactured home community, low-interest loans and tax incentives for owners of mobile or manufactured home communities, and providing a penalty. (FE)",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2026-03-23",
+     "matched": [
+      "title: manufactured (?:housing|homes?)"
+     ]
+    },
+    {
+     "number": "SB 1042",
+     "bill_id": 2123092,
+     "title": "The restrictiveness of shoreland zoning ordinances. (FE)",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2026-03-23",
+     "matched": [
+      "title: zoning"
+     ]
+    },
+    {
+     "number": "SB 1080",
+     "bill_id": 2126154,
+     "title": "Local regulation of the short-term rental of residential dwellings.",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2026-03-23",
+     "matched": [
+      "title: dwellings?"
+     ]
+    },
+    {
+     "number": "SB 1095",
+     "bill_id": 2128934,
+     "title": "The property tax deferral loan program administered by the Wisconsin Housing and Economic Development Authority.",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2026-03-23",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 1144",
+     "bill_id": 2136961,
+     "title": "Penalties imposed on owners of mobile or manufactured home communities, grants for mobile homes and manufactured homes, and making an appropriation. (FE)",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed to pass pursuant to Senate Joint Resolution 1",
+     "last_action_date": "2026-03-23",
+     "matched": [
+      "title: manufactured (?:housing|homes?)",
+      "title: mobile homes?"
+     ]
+    }
+   ],
+   "passed_bills": 246,
+   "passed": [
+    {
+     "number": "AB 2",
+     "bill_id": 1952554,
+     "title": "Requiring school boards to adopt policies to prohibit the use of wireless communication devices during instructional time.",
+     "matched": false
+    },
+    {
+     "number": "AB 19",
+     "bill_id": 1958737,
+     "title": "Increased penalties for crimes against adults at risk; restraining orders for adults at risk; freezing assets of a defendant charged with financial exploitation of an adult at risk; sexual assault of an adult at risk; and providing a penalty.",
+     "matched": false
+    },
+    {
+     "number": "AB 35",
+     "bill_id": 1972772,
+     "title": "Withdrawal of candidacy for certain offices filled at the general election and providing a penalty. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 45",
+     "bill_id": 1972712,
+     "title": "Ratification of the Dietitian Licensure Compact. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 61",
+     "bill_id": 1981904,
+     "title": "Injuring or killing a police or fire animal and providing a penalty.",
+     "matched": false
+    },
+    {
+     "number": "AB 65",
+     "bill_id": 1981915,
+     "title": "Entering certain places with intent to commit battery and providing a penalty.",
+     "matched": false
+    },
+    {
+     "number": "AB 74",
+     "bill_id": 1988072,
+     "title": "Parental notification of alleged sexual misconduct by a school staff member. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 75",
+     "bill_id": 1988277,
+     "title": "Department of Justice collection and reporting of certain criminal case data. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 78",
+     "bill_id": 1988818,
+     "title": "Impoundment of vehicles used in certain reckless driving offenses. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 80",
+     "bill_id": 1988580,
+     "title": "Ratification of the Social Work Licensure Compact. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 86",
+     "bill_id": 1988746,
+     "title": "Imposing the penalty of life imprisonment for the crime of child trafficking and providing a penalty. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 89",
+     "bill_id": 1988843,
+     "title": "Theft crimes and providing a penalty. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 94",
+     "bill_id": 1988535,
+     "title": "Ratification of the agreement negotiated between the State of Wisconsin and the Wisconsin State Building Trades Negotiating Committee, for the 2024-25 fiscal year, covering employees in the building trades crafts collective bargaining unit, and authorizing an expenditure of funds. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 95",
+     "bill_id": 1988866,
+     "title": "Ratification of the agreement negotiated between the University of Wisconsin-Madison and the Wisconsin State Building Trades Negotiating Committee, for the 2024-25 fiscal year, covering employees in the building trades crafts collective bargaining unit, and authorizing an expenditure of funds. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 96",
+     "bill_id": 1988513,
+     "title": "Ratification of the agreement negotiated between the Board of Regents of the University of Wisconsin System and the Wisconsin State Building Trades Negotiating Committee, for the 2024-25 fiscal year, covering employees in the building trades crafts collective bargaining unit, and authorizing an expenditure of funds. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 98",
+     "bill_id": 1989594,
+     "title": "Pupils wearing traditional tribal regalia at a graduation ceremony or school-sponsored event.",
+     "matched": false
+    },
+    {
+     "number": "AB 99",
+     "bill_id": 1989998,
+     "title": "Authorization for tribal governments to copy certified copies of vital records for administrative use.",
+     "matched": false
+    },
+    {
+     "number": "AB 123",
+     "bill_id": 2000158,
+     "title": "Calculation of miles for purposes of relocation of a child 100 miles or more from the other parent in an action affecting the family.",
+     "matched": false
+    },
+    {
+     "number": "AB 130",
+     "bill_id": 2006640,
+     "title": "Exempting certain persons from PFAS enforcement actions under the spills law. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 131",
+     "bill_id": 2006749,
+     "title": "Programs and requirements to address PFAS.",
+     "matched": false
+    },
+    {
+     "number": "AB 136",
+     "bill_id": 2006828,
+     "title": "Classification of the crime of impersonating law enforcement officers, fire fighters, and certain other emergency personnel and providing a penalty.",
+     "matched": false
+    },
+    {
+     "number": "AB 140",
+     "bill_id": 2009550,
+     "title": "Limitations on the total value of taxable property that may be included in a tax incremental financing district created in the city of Port Washington. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 149",
+     "bill_id": 2009450,
+     "title": "The nomination of presidential electors.",
+     "matched": false
+    },
+    {
+     "number": "AB 153",
+     "bill_id": 2018674,
+     "title": "Income change notifications for child support or maintenance orders.",
+     "matched": false
+    },
+    {
+     "number": "AB 155",
+     "bill_id": 2018629,
+     "title": "Designating the Tom Diehl Memorial Highway. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 180",
+     "bill_id": 2024117,
+     "title": "Requiring the Department of Health Services to seek any necessary waiver to prohibit the purchase of candy or soft drinks with FoodShare benefits. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 182",
+     "bill_id": 2024043,
+     "title": "Changes to the low-income housing tax credit. (FE)",
+     "matched": true
+    },
+    {
+     "number": "AB 192",
+     "bill_id": 2024031,
+     "title": "Fatality review teams and granting rule-making authority. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 194",
+     "bill_id": 2024003,
+     "title": "Modifications to housing programs under the Wisconsin Housing and Economic Development Authority. (FE)",
+     "matched": true
+    },
+    {
+     "number": "AB 201",
+     "bill_id": 2024638,
+     "title": "Extortion, sexual extortion, and providing a penalty.",
+     "matched": false
+    },
+    {
+     "number": "AB 217",
+     "bill_id": 2026159,
+     "title": "Local government competitive bidding thresholds. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 219",
+     "bill_id": 2026130,
+     "title": "A tax credit for rail infrastructure modernization. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 221",
+     "bill_id": 2026189,
+     "title": "All-terrain vehicles and utility terrain vehicles with out-of-state registrations.",
+     "matched": false
+    },
+    {
+     "number": "AB 223",
+     "bill_id": 2026148,
+     "title": "Residency requirements for persons circulating nomination papers or recall petitions.",
+     "matched": false
+    },
+    {
+     "number": "AB 232",
+     "bill_id": 2028210,
+     "title": "Transferring adjudicatory functions for worker\u2019s compensation from the Division of Hearings and Appeals in the Department of Administration to the Department of Workforce Development. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 237",
+     "bill_id": 2028316,
+     "title": "The age at which an infant is covered under the safe haven law.",
+     "matched": false
+    },
+    {
+     "number": "AB 238",
+     "bill_id": 2028312,
+     "title": "Prohibiting hotels, inns, and motels from discriminating against dog handlers who are accompanied by search and rescue dogs.",
+     "matched": false
+    },
+    {
+     "number": "AB 239",
+     "bill_id": 2028320,
+     "title": "Harassment of search and rescue dogs and providing a penalty.",
+     "matched": false
+    },
+    {
+     "number": "AB 242",
+     "bill_id": 2028281,
+     "title": "Tampering with telecommunication or electric wires and providing a penalty.",
+     "matched": false
+    },
+    {
+     "number": "AB 253",
+     "bill_id": 2029748,
+     "title": "Independence accounts. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 257",
+     "bill_id": 2030170,
+     "title": "Advanced practice registered nurses, extending the time limit for emergency rule procedures, providing an exemption from emergency rule procedures, and granting rule-making authority. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 265",
+     "bill_id": 2032412,
+     "title": "Human trafficking and trafficking of a child and providing a penalty.",
+     "matched": false
+    },
+    {
+     "number": "AB 271",
+     "bill_id": 2032459,
+     "title": "Camera monitor systems as an alternative to mirrors for commercial motor vehicles.",
+     "matched": false
+    },
+    {
+     "number": "AB 273",
+     "bill_id": 2032399,
+     "title": "The membership of the Controlled Substances Board.",
+     "matched": false
+    },
+    {
+     "number": "AB 280",
+     "bill_id": 2034769,
+     "title": "Workforce housing and childcare awards under the business development tax credit. (FE)",
+     "matched": true
+    },
+    {
+     "number": "AB 294",
+     "bill_id": 2034702,
+     "title": "Membership on the Board of Nursing.",
+     "matched": false
+    },
+    {
+     "number": "AB 302",
+     "bill_id": 2036021,
+     "title": "Authorized lights for funeral procession vehicles.",
+     "matched": false
+    },
+    {
+     "number": "AB 320",
+     "bill_id": 2039009,
+     "title": "Increasing certain court fees and surcharges and indexing those amounts for inflation. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 346",
+     "bill_id": 2039041,
+     "title": "Fleet registration of certain motor vehicles. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 373",
+     "bill_id": 2039744,
+     "title": "Creating a refundable individual income tax credit for the parent of a stillbirth and making an appropriation. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 374",
+     "bill_id": 2039759,
+     "title": "Compliance with the federal Electoral Count Reform Act. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 375",
+     "bill_id": 2039747,
+     "title": "Modifications to the historic rehabilitation tax credit. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 387",
+     "bill_id": 2042457,
+     "title": "Correction bill for 2025 Wisconsin Act 15 and making an appropriation.",
+     "matched": false
+    },
+    {
+     "number": "AB 388",
+     "bill_id": 2042802,
+     "title": "Grant program for an integrated mental health facility. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 409",
+     "bill_id": 2042948,
+     "title": "Passing certain vehicles stopped on or near a highway and providing a penalty.",
+     "matched": false
+    },
+    {
+     "number": "AB 424",
+     "bill_id": 2044075,
+     "title": "Requirements for the rental of mobile and manufactured homes. (FE)",
+     "matched": true
+    },
+    {
+     "number": "AB 425",
+     "bill_id": 2044089,
+     "title": "Registration of trailers used for transporting manufactured housing units. (FE)",
+     "matched": true
+    },
+    {
+     "number": "AB 443",
+     "bill_id": 2044697,
+     "title": "Increasing the maximum fee for court costs collectible in a municipal court action. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 445",
+     "bill_id": 2044780,
+     "title": "Registers of deeds, transportation project plats, and providing a penalty. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 446",
+     "bill_id": 2044803,
+     "title": "Consideration of a certain definition of antisemitism for purposes of laws, ordinances, policies, or criminal penalty enhancers concerning discrimination based on race, religion, color, or national origin.",
+     "matched": false
+    },
+    {
+     "number": "AB 452",
+     "bill_id": 2045050,
+     "title": "Subdivision plat approvals. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 453",
+     "bill_id": 2045048,
+     "title": "Required approvals of rezoning requests related to residential development, contents of and consistency of local ordinances with local comprehensive plans, certain tax incremental district project costs related to residential development, and tax incremental district lifespan extension. (FE)",
+     "matched": true
+    },
+    {
+     "number": "AB 454",
+     "bill_id": 2045044,
+     "title": "A workforce home loan program. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 456",
+     "bill_id": 2045155,
+     "title": "Changes regarding the laws governing real estate practice. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 459",
+     "bill_id": 2045152,
+     "title": "County public works notice and competitive bidding thresholds. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 530",
+     "bill_id": 2046590,
+     "title": "The operation of drones over school property and providing a penalty.",
+     "matched": false
+    },
+    {
+     "number": "AB 543",
+     "bill_id": 2046597,
+     "title": "The sales tax exemption for memberships sold to real estate brokers. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 562",
+     "bill_id": 2046581,
+     "title": "Marking the Mississippi River Trail. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 572",
+     "bill_id": 2047429,
+     "title": "The definition of bingo.",
+     "matched": false
+    },
+    {
+     "number": "AB 592",
+     "bill_id": 2047373,
+     "title": "Professional development for science teachers. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 596",
+     "bill_id": 2047503,
+     "title": "A state matching grant program for recipients of federal per diem payments and making an appropriation. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 597",
+     "bill_id": 2047480,
+     "title": "A state matching grant program for recipients of federal per diem payments. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 598",
+     "bill_id": 2047780,
+     "title": "Consent to admissions to certain health care facilities by patient representatives without requiring a petition for guardianship or protective placement. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 601",
+     "bill_id": 2047784,
+     "title": "Excluding certain event or sports wagers from the definition of \u201cbet\u201d.",
+     "matched": false
+    },
+    {
+     "number": "AB 604",
+     "bill_id": 2047804,
+     "title": "Coverage under the Medical Assistance program for incarcerated individuals. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 605",
+     "bill_id": 2047802,
+     "title": "Retention of environmental repair fees by certain municipal solid waste facilities. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 619",
+     "bill_id": 2051963,
+     "title": "A tax credit for aviation biofuel manufacturing, authorizing the state to contract public debt for an aviation biofuel project grant, and making an appropriation. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 650",
+     "bill_id": 2052434,
+     "title": "Funding for identity verification under the unemployment insurance law and making an appropriation. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 651",
+     "bill_id": 2052407,
+     "title": "Various changes to the worker\u2019s compensation law, granting rule-making authority, making an appropriation, and providing a penalty. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 657",
+     "bill_id": 2053249,
+     "title": "A sales and use tax exemption for nuclear fusion technology projects. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 659",
+     "bill_id": 2053224,
+     "title": "Tuition and fee remission or grants for certain veterans and their dependents enrolled in the University of Wisconsin System, a technical college, or a private nonprofit institution of higher education; and the University of Wisconsin System nonresident tuition exemption for certain veterans. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 666",
+     "bill_id": 2053185,
+     "title": "Fraudulent claims for unclaimed property and providing a penalty. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 668",
+     "bill_id": 2053227,
+     "title": "Reports on the competency of involuntarily committed individuals to refuse medication or treatment based upon an examination by an advanced practice registered nurse.",
+     "matched": false
+    },
+    {
+     "number": "AB 670",
+     "bill_id": 2053206,
+     "title": "Exempting persons engaged in certain contract research services from the sales and use tax. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 676",
+     "bill_id": 2053178,
+     "title": "Creating a tax credit for insurers for certain investments in community development entities. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 677",
+     "bill_id": 2053221,
+     "title": "Creating a crime of grooming a child for sexual activity and providing a penalty.",
+     "matched": false
+    },
+    {
+     "number": "AB 679",
+     "bill_id": 2054037,
+     "title": "Weight limits for vehicles transporting grain, feed, or commercial fertilizer. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 685",
+     "bill_id": 2054399,
+     "title": "Individual income tax subtraction for certain theft losses. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 696",
+     "bill_id": 2054394,
+     "title": "Various changes to the laws governing the practice of accounting and modifying various administrative rules promulgated by the Accounting Examining Board relating to accounting.",
+     "matched": false
+    },
+    {
+     "number": "AB 699",
+     "bill_id": 2054404,
+     "title": "A long-term care insurance assessment and a long-term care insurance assessment tax credit. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 700",
+     "bill_id": 2054397,
+     "title": "An appropriation for refundable long-term care insurance assessment credits and making an appropriation. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 713",
+     "bill_id": 2056419,
+     "title": "Requiring battery stewardship organizations to administer battery collection and recycling programs and providing a penalty. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 737",
+     "bill_id": 2056252,
+     "title": "Financing certain infrastructure by special charge approved by a neighborhood improvement district.",
+     "matched": false
+    },
+    {
+     "number": "AB 751",
+     "bill_id": 2057244,
+     "title": "Calculation of fuel costs for an electric public utility\u2019s fuel cost plan.",
+     "matched": false
+    },
+    {
+     "number": "AB 759",
+     "bill_id": 2064689,
+     "title": "Eligibility to receive occupational credentials for recipients of deferred action under the Deferred Action for Childhood Arrivals program. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 768",
+     "bill_id": 2064733,
+     "title": "Operation of drones over certain utility facilities and providing a penalty.",
+     "matched": false
+    },
+    {
+     "number": "AB 778",
+     "bill_id": 2064695,
+     "title": "Eligibility for the Transform Milwaukee Jobs program and the Transitional Jobs program. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 786",
+     "bill_id": 2064756,
+     "title": "Ratification of the agreement negotiated between the State of Wisconsin and the Wisconsin State Building Trades Negotiating Committee, for the 2025-26 fiscal year, covering employees in the building trades crafts collective bargaining unit, and authorizing an expenditure of funds. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 787",
+     "bill_id": 2064697,
+     "title": "Ratification of the agreement negotiated between the Board of Regents of the University of Wisconsin System and the Wisconsin State Building Trades Negotiating Committee, for the 2025-26 fiscal year, covering employees in the building trades crafts collective bargaining unit, and authorizing an expenditure of funds. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 788",
+     "bill_id": 2064712,
+     "title": "Ratification of the agreement negotiated between the University of Wisconsin\u2013Madison and the Wisconsin State Building Trades Negotiating Committee, for the 2025-26 fiscal year, covering employees in the building trades crafts collective bargaining unit, and authorizing an expenditure of funds. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 789",
+     "bill_id": 2064701,
+     "title": "Ratification of the agreement negotiated between the state of Wisconsin and the Wisconsin Law Enforcement Association, for the 2025-27 biennium, covering employees in the public safety collective bargaining unit, and authorizing an expenditure of funds. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 813",
+     "bill_id": 2064675,
+     "title": "The opportunity attraction and promotion program administered by the Wisconsin Economic Development Corporation.",
+     "matched": false
+    },
+    {
+     "number": "AB 856",
+     "bill_id": 2084110,
+     "title": "Repealing unconstitutional provisions related to operating while intoxicated.",
+     "matched": false
+    },
+    {
+     "number": "AB 866",
+     "bill_id": 2084350,
+     "title": "The administration of the office of county sheriff and the appointment of county medical examiners. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 884",
+     "bill_id": 2084125,
+     "title": "Who may purchase certain contractual services and technical changes to tax provisions related to qualified retirement plans and the film production services credit.",
+     "matched": false
+    },
+    {
+     "number": "AB 905",
+     "bill_id": 2092412,
+     "title": "Threats to health care providers and providing a penalty.",
+     "matched": false
+    },
+    {
+     "number": "AB 907",
+     "bill_id": 2093823,
+     "title": "Requirements for state lottery drawings. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 911",
+     "bill_id": 2093652,
+     "title": "Funding for a battery collection and recycling program and making an appropriation. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 913",
+     "bill_id": 2094665,
+     "title": "Subtraction for certain income of members of the National Guard and Reserves. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 918",
+     "bill_id": 2100376,
+     "title": "Required subjects in a human growth and development instructional program. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 923",
+     "bill_id": 2100260,
+     "title": "Creating a civil cause of action for sexual extortion.",
+     "matched": false
+    },
+    {
+     "number": "AB 924",
+     "bill_id": 2100307,
+     "title": "Revising various provisions of the statutes for the purpose of making corrections and reconciling conflicts (Correction Bill).",
+     "matched": false
+    },
+    {
+     "number": "AB 925",
+     "bill_id": 2100580,
+     "title": "Revising various provisions of the statutes for the purpose of making corrections and reconciling conflicts (Correction Bill).",
+     "matched": false
+    },
+    {
+     "number": "AB 926",
+     "bill_id": 2100835,
+     "title": "Revising various provisions of the statutes for the purpose of making corrections and reconciling conflicts (Correction Bill).",
+     "matched": false
+    },
+    {
+     "number": "AB 927",
+     "bill_id": 2100616,
+     "title": "Revising various provisions of the statutes for the purpose of making corrections and reconciling conflicts (Correction Bill).",
+     "matched": false
+    },
+    {
+     "number": "AB 928",
+     "bill_id": 2100547,
+     "title": "Required livestock premises activities (suggested as remedial legislation by the Department of Agriculture, Trade and Consumer Protection).",
+     "matched": false
+    },
+    {
+     "number": "AB 929",
+     "bill_id": 2100530,
+     "title": "Correcting terminology for making additional contributions to the Wisconsin Retirement System; eliminating a social security account maintained in the public employee trust fund and removing a provision regarding liability for state employer social security remittances; and clarifying who may participate in an income continuation insurance plan provided by the Group Insurance Board (suggested as remedial legislation by the Department of Employee Trust Funds).",
+     "matched": false
+    },
+    {
+     "number": "AB 930",
+     "bill_id": 2100494,
+     "title": "Correcting a cross-reference related to enforcement of regulations applicable to earned wage access service providers (suggested as remedial legislation by the Department of Financial Institutions).",
+     "matched": false
+    },
+    {
+     "number": "AB 931",
+     "bill_id": 2100666,
+     "title": "Grants to HealthNet of Rock County, Inc.; a reference to generalized public health nursing programs; and updating terminology from \u201cadvanced practice nurse prescriber\u201d to \u201cadvanced practice registered nurse\u201d (suggested as remedial legislation by the Department of Health Services).",
+     "matched": false
+    },
+    {
+     "number": "AB 932",
+     "bill_id": 2100392,
+     "title": "Fixing a cross-reference in a definition of \u201cviolent crime\u201d and updating terminology to reflect changes in the Federal Bureau of Investigation (suggested as remedial language by the Department of Justice).",
+     "matched": false
+    },
+    {
+     "number": "AB 933",
+     "bill_id": 2100803,
+     "title": "Updating references to PI 34 of the administrative code and eliminating an obsolete grandfather provision related to a license to teach industrial arts (suggested as remedial legislation by the Department of Public Instruction).",
+     "matched": false
+    },
+    {
+     "number": "AB 934",
+     "bill_id": 2100291,
+     "title": "Eliminating the definition of relative for purposes of the lottery; the definition of taxable property in a tax incremental district; the order of certain withholdings and deposits in income tax computations; and eliminating an adjustment made to the economic development surcharge for certain businesses (suggested as remedial legislation by the Department of Revenue).",
+     "matched": false
+    },
+    {
+     "number": "AB 935",
+     "bill_id": 2100245,
+     "title": "Repealing expired programs within the Department of Veterans Affairs; definition, terminology, and grammatical changes for the Department of Veterans Affairs, mental health services for post-traumatic stress disorder; reporting on rules proposed by the Department of Veterans Affairs; asset calculation for determining eligibility for veterans assistance payments; and deceased veterans\u2019 graves (suggested as remedial legislation by the Department of Veterans Affairs).",
+     "matched": false
+    },
+    {
+     "number": "AB 936",
+     "bill_id": 2100343,
+     "title": "Definition of personal assistance services for the purposes of vocational rehabilitation; updating reference to federal vocational rehabilitation law; updating references to the federal Workforce Innovation and Opportunity Act of 2014; updating reference to federal law for certificate of registration as a migrant labor contractor; updating statutory reference to federal Social Security Act; and updating references to federal law for safety standards for vehicles used to transport traveling sales crews (suggested as remedial legislation by the Department of Workforce Development).",
+     "matched": false
+    },
+    {
+     "number": "AB 938",
+     "bill_id": 2100461,
+     "title": "An optional final hearing by affidavit for the dissolution of a marriage (suggested as remedial legislation by the Office of the Director of State Courts).",
+     "matched": false
+    },
+    {
+     "number": "AB 939",
+     "bill_id": 2100750,
+     "title": "Eliminating obsolete provisions regarding the term of a state public defender and the removal of the state public defender (suggested as remedial language by the State Public Defender).",
+     "matched": false
+    },
+    {
+     "number": "AB 940",
+     "bill_id": 2100408,
+     "title": "Eliminating defunct references to certain economic development positions (suggested as remedial language by the Wisconsin Economic Development Corporation).",
+     "matched": false
+    },
+    {
+     "number": "AB 957",
+     "bill_id": 2102194,
+     "title": "Internet crimes against children law enforcement and making an appropriation. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 958",
+     "bill_id": 2102100,
+     "title": "Position authorizations for Internet crimes against children law enforcement. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 964",
+     "bill_id": 2102130,
+     "title": "Internet crimes against children administrative subpoenas for the crime of sexual extortion when the crime victim is a child. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 966",
+     "bill_id": 2102162,
+     "title": "Requiring the Department of Justice to conduct a public awareness campaign. (FE)",
+     "matched": false
+    },
+    {
+     "number": "AB 968",
+     "bill_id": 2102864,
+     "title": "Virtual currency kiosks.",
+     "matched": false
+    },
+    {
+     "number": "AB 969",
+     "bill_id": 2102904,
+     "title": "The drug repository program.",
+     "matched": false
+    },
+    {
+     "number": "AB 1004",
+     "bill_id": 2104537,
+     "title": "Prohibiting education employers from entering into certain agreements related to information about alleged immoral conduct by an employee and civil immunity for information provided to a prospective employer.",
+     "matched": false
+    },
+    {
+     "number": "AB 1025",
+     "bill_id": 2110951,
+     "title": "Earned wage access services.",
+     "matched": false
+    },
+    {
+     "number": "AB 1034",
+     "bill_id": 2112791,
+     "title": "Name, image, and likeness rights for University of Wisconsin System student athletes; maintenance costs for University of Wisconsin\u2013Madison intercollegiate athletic facilities; and making an appropriation. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 5",
+     "bill_id": 1940622,
+     "title": "Battery or threat to jurors and providing a penalty.",
+     "matched": false
+    },
+    {
+     "number": "SB 11",
+     "bill_id": 1951782,
+     "title": "Allowing representatives of certain federally chartered youth membership organizations to provide information to pupils on public school property.",
+     "matched": false
+    },
+    {
+     "number": "SB 14",
+     "bill_id": 1952020,
+     "title": "Pelvic exams on unconscious patients and creating an administrative rule related to hospital requirements for pelvic exams on unconscious patients.",
+     "matched": false
+    },
+    {
+     "number": "SB 23",
+     "bill_id": 1956325,
+     "title": "Extension of eligibility under the Medical Assistance program for postpartum women. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 24",
+     "bill_id": 1956356,
+     "title": "Limitations on the total value of taxable property that may be included in, and the lifespan of, a tax incremental financing district created in the city of Middleton. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 31",
+     "bill_id": 1967743,
+     "title": "State agency status for certain physician assistants and advanced practice nurses who provide services without compensation for local health departments or school districts. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 33",
+     "bill_id": 1967893,
+     "title": "Representations depicting nudity and providing a penalty.",
+     "matched": false
+    },
+    {
+     "number": "SB 38",
+     "bill_id": 1967665,
+     "title": "Personalized registration plate fees for gold star family special registration plates. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 43",
+     "bill_id": 1968044,
+     "title": "Allowing advanced practice nurse prescribers to pronounce the date, time, and place of a patient\u2019s death for purposes of the preparation of death records.",
+     "matched": false
+    },
+    {
+     "number": "SB 56",
+     "bill_id": 1979645,
+     "title": "The use of federal capitalization grant funds for lead service line replacement. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 66",
+     "bill_id": 1979772,
+     "title": "Registration plate concealment devices and providing a penalty.",
+     "matched": false
+    },
+    {
+     "number": "SB 68",
+     "bill_id": 1981130,
+     "title": "The prescription drug monitoring program. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 78",
+     "bill_id": 1985364,
+     "title": "The distribution and labeling of fertilizers and soil or plant additives produced from manure. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 84",
+     "bill_id": 1984886,
+     "title": "Exempting certain conveyances between grandparents and grandchildren from the real estate transfer fee. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 96",
+     "bill_id": 1994960,
+     "title": "Exempting certain electric vehicle charging stations located at a residence from the electric vehicle charging tax. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 98",
+     "bill_id": 1995131,
+     "title": "Conversion of cooperative associations organized to establish and operate nonprofit plans or programs for health care into service insurance corporations.",
+     "matched": false
+    },
+    {
+     "number": "SB 106",
+     "bill_id": 1995027,
+     "title": "Psychiatric residential treatment facilities, providing an exemption from emergency rule procedures, and granting rule-making authority.",
+     "matched": false
+    },
+    {
+     "number": "SB 108",
+     "bill_id": 1994816,
+     "title": "Sharing minors\u2019 safety plans. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 121",
+     "bill_id": 1994856,
+     "title": "Recodification of battery statutes and providing a penalty.",
+     "matched": false
+    },
+    {
+     "number": "SB 124",
+     "bill_id": 2008023,
+     "title": "Creating a board to organize, promote, and host a Wisconsin nuclear power summit. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 125",
+     "bill_id": 2007842,
+     "title": "A nuclear power siting study and time limits for taking final action on certain certificate of public convenience and necessity applications. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 126",
+     "bill_id": 2007914,
+     "title": "The effective date of certain provisions contained in 2023 Wisconsin Act 126.",
+     "matched": false
+    },
+    {
+     "number": "SB 134",
+     "bill_id": 2007696,
+     "title": "Alternative open enrollment application procedures for residency change based on military orders.",
+     "matched": false
+    },
+    {
+     "number": "SB 136",
+     "bill_id": 2007805,
+     "title": "School bus back-up lamps.",
+     "matched": false
+    },
+    {
+     "number": "SB 152",
+     "bill_id": 2012328,
+     "title": "Financial eligibility for the Alzheimer\u2019s family and caregiver support program. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 158",
+     "bill_id": 2015725,
+     "title": "County forest administration grant eligibility.",
+     "matched": false
+    },
+    {
+     "number": "SB 159",
+     "bill_id": 2015844,
+     "title": "Requirements for lighting on police vehicles.",
+     "matched": false
+    },
+    {
+     "number": "SB 162",
+     "bill_id": 2015890,
+     "title": "Bid requirement for publication and printing of county board proceedings, notices, and advertisements in counties having a population of 250,000 or more and at least two English newspapers published daily.",
+     "matched": false
+    },
+    {
+     "number": "SB 164",
+     "bill_id": 2015748,
+     "title": "Use of certified seed potatoes in planting potatoes and providing a penalty. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 169",
+     "bill_id": 2019938,
+     "title": "Privacy protections for judicial officers.",
+     "matched": false
+    },
+    {
+     "number": "SB 172",
+     "bill_id": 2019762,
+     "title": "Prohibiting filing or recording contracts for services or materials that do not improve real estate and providing a penalty. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 181",
+     "bill_id": 2023683,
+     "title": "A levy limit exemption for regional emergency medical systems and eligibility for the expenditure restraint incentive program. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 182",
+     "bill_id": 2023742,
+     "title": "Emergency medical services education, tuition and materials reimbursement for emergency medical responders and emergency medical services practitioners, and a live 911 pilot program. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 183",
+     "bill_id": 2023723,
+     "title": "Reimbursement of emergency services under the Medical Assistance program when a patient is not transported, reporting on changes to the scope of practice of emergency medical responders and emergency medical services practitioners, and eligibility for the expenditure restraint incentive program. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 188",
+     "bill_id": 2023704,
+     "title": "Reduction of penalty surcharge when certain fines or forfeitures reduced. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 189",
+     "bill_id": 2023713,
+     "title": "An optional final hearing by affidavit for the dissolution of a marriage.",
+     "matched": false
+    },
+    {
+     "number": "SB 190",
+     "bill_id": 2023647,
+     "title": "Ratification of the Respiratory Care Interstate Compact. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 191",
+     "bill_id": 2023674,
+     "title": "Requiring a subpoena to a law enforcement officer or tribal law enforcement officer served in official capacity to be served at the officer\u2019s work address.",
+     "matched": false
+    },
+    {
+     "number": "SB 193",
+     "bill_id": 2023718,
+     "title": "Revoking a transfer of real property on death, obtaining evidence of the termination of a decedent\u2019s property interests, disbursing deposits after rescission of real property wholesaler contracts, and filing satisfactions of judgment.",
+     "matched": false
+    },
+    {
+     "number": "SB 210",
+     "bill_id": 2024428,
+     "title": "Changes to amount of, and criteria for designating recipients of, academic excellence higher education scholarships. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 215",
+     "bill_id": 2024414,
+     "title": "Town clerk and treasurer appointments, publication requirements for proposed budget summary and notice of public hearing, and discontinuance of highways. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 225",
+     "bill_id": 2026682,
+     "title": "Regulation of amusement rides located at campgrounds. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 232",
+     "bill_id": 2027295,
+     "title": "Grants to child advocacy centers. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 235",
+     "bill_id": 2027279,
+     "title": "Criminal trespass at a campground and providing a penalty. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 248",
+     "bill_id": 2029878,
+     "title": "License eligibility and restriction extensions relating to ignition interlock devices.",
+     "matched": false
+    },
+    {
+     "number": "SB 255",
+     "bill_id": 2029942,
+     "title": "Regulation of the Chippewa and Flambeau Improvement Company.",
+     "matched": false
+    },
+    {
+     "number": "SB 259",
+     "bill_id": 2032733,
+     "title": "The notice of an investigation of child abuse or neglect or unborn child abuse provided to appropriate authorities of the U.S. Department of Defense. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 264",
+     "bill_id": 2032792,
+     "title": "Coverage of breast cancer screenings by the Medical Assistance program and health insurance policies and plans. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 267",
+     "bill_id": 2032744,
+     "title": "The fee for filing limited liability company articles of organization with the Department of Financial Institutions. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 278",
+     "bill_id": 2033404,
+     "title": "Sunset of the community-oriented policing-house grant program.",
+     "matched": false
+    },
+    {
+     "number": "SB 279",
+     "bill_id": 2033283,
+     "title": "Grants to law enforcement agencies for data-sharing platforms.",
+     "matched": false
+    },
+    {
+     "number": "SB 283",
+     "bill_id": 2034374,
+     "title": "Public protective services hearing protection assistance. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 309",
+     "bill_id": 2035518,
+     "title": "Immunity for 911 call centers and dispatchers that transfer callers to the national 988 Suicide and Crisis Lifeline.",
+     "matched": false
+    },
+    {
+     "number": "SB 310",
+     "bill_id": 2035511,
+     "title": "Time limits on local unit of government chief executive officer emergency power proclamations.",
+     "matched": false
+    },
+    {
+     "number": "SB 331",
+     "bill_id": 2037745,
+     "title": "Operation of all-terrain and utility terrain vehicles, off-highway motorcycles, and snowmobiles and revision of the Department of Transportation highway maintenance manual.",
+     "matched": false
+    },
+    {
+     "number": "SB 339",
+     "bill_id": 2037780,
+     "title": "The weight limit for utility terrain vehicles.",
+     "matched": false
+    },
+    {
+     "number": "SB 358",
+     "bill_id": 2038517,
+     "title": "Fees charged for certain coroner or medical examiner services. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 366",
+     "bill_id": 2039094,
+     "title": "Technical education equipment grants. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 367",
+     "bill_id": 2039089,
+     "title": "Virtual credit card payments in health insurance policies.",
+     "matched": false
+    },
+    {
+     "number": "SB 374",
+     "bill_id": 2039597,
+     "title": "Exemptions from minimum wage, overtime pay, and recordkeeping requirements for minor league baseball players.",
+     "matched": false
+    },
+    {
+     "number": "SB 376",
+     "bill_id": 2039607,
+     "title": "A tax credit for employer-provided child care. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 387",
+     "bill_id": 2041612,
+     "title": "Indication of veteran status of certain service members on operators\u2019 licenses or identification cards. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 391",
+     "bill_id": 2042607,
+     "title": "Equipment of school buses with audiovisual recording devices.",
+     "matched": false
+    },
+    {
+     "number": "SB 392",
+     "bill_id": 2042620,
+     "title": "Driver education instruction related to school bus safety.",
+     "matched": false
+    },
+    {
+     "number": "SB 395",
+     "bill_id": 2042624,
+     "title": "Requirement for certain telecommunications providers to provide basic voice service.",
+     "matched": false
+    },
+    {
+     "number": "SB 413",
+     "bill_id": 2043263,
+     "title": "Immunity from prosecution for certain crimes based on assisting a victim of sexual assault, extending the time limit for prosecution of second-degree sexual assault, and the standard for terminating residential residency when tenant is the victim of sexual assault.",
+     "matched": false
+    },
+    {
+     "number": "SB 419",
+     "bill_id": 2043286,
+     "title": "Emergency testing of a criminal defendant for certain diseases. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 421",
+     "bill_id": 2043667,
+     "title": "A grant for modernization of a dam in the village of Rothschild. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 422",
+     "bill_id": 2043767,
+     "title": "Designating the Greg Quinn and Larry Millard Memorial Bridge.",
+     "matched": false
+    },
+    {
+     "number": "SB 423",
+     "bill_id": 2043887,
+     "title": "The time limitation on prosecution for hiding a corpse.",
+     "matched": false
+    },
+    {
+     "number": "SB 439",
+     "bill_id": 2045266,
+     "title": "Levy increase limit for the village of Oregon and the towns of Oregon and Rutland. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 440",
+     "bill_id": 2045287,
+     "title": "Newspaper publication and typeface for certain legal notices.",
+     "matched": false
+    },
+    {
+     "number": "SB 448",
+     "bill_id": 2045299,
+     "title": "The use of videoconferencing technology in certain civil actions.",
+     "matched": false
+    },
+    {
+     "number": "SB 459",
+     "bill_id": 2045612,
+     "title": "Admissibility of expert witness testimony.",
+     "matched": false
+    },
+    {
+     "number": "SB 461",
+     "bill_id": 2045651,
+     "title": "Alternative delivery of projects contracted by the Department of Transportation. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 466",
+     "bill_id": 2045634,
+     "title": "Age for the issuance of a Missing Child Alert.",
+     "matched": false
+    },
+    {
+     "number": "SB 474",
+     "bill_id": 2045631,
+     "title": "Fire suppression products derived from soybeans.",
+     "matched": false
+    },
+    {
+     "number": "SB 480",
+     "bill_id": 2045643,
+     "title": "Residential tax incremental districts. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 482",
+     "bill_id": 2045633,
+     "title": "Increasing the carryover period of the research income tax credit. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 485",
+     "bill_id": 2045641,
+     "title": "Video monitoring or recording in residential care centers for children and youth, group homes, and shelter care facilities.",
+     "matched": false
+    },
+    {
+     "number": "SB 501",
+     "bill_id": 2045637,
+     "title": "Creating a veterinary loan repayment grant program administered by the Higher Educational Aids Board and exempting from taxation amounts received from such a grant program.",
+     "matched": false
+    },
+    {
+     "number": "SB 504",
+     "bill_id": 2045659,
+     "title": "Dental provider network rental by insurance plans.",
+     "matched": false
+    },
+    {
+     "number": "SB 521",
+     "bill_id": 2046146,
+     "title": "Highway signs for the Mount Horeb Veterans Memorial. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 529",
+     "bill_id": 2046157,
+     "title": "Repeal of obsolete tax credits and tax provisions. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 531",
+     "bill_id": 2046161,
+     "title": "Postloss assignment of rights or benefits under property insurance policies to residential contractors and providing a penalty. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 533",
+     "bill_id": 2046552,
+     "title": "Intentionally disarming a correctional officer and providing a penalty.",
+     "matched": false
+    },
+    {
+     "number": "SB 537",
+     "bill_id": 2046833,
+     "title": "Nonfunctional and counterfeit airbags and providing a penalty.",
+     "matched": false
+    },
+    {
+     "number": "SB 556",
+     "bill_id": 2046838,
+     "title": "Providing utility aid payments for certain energy storage facilities. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 575",
+     "bill_id": 2047378,
+     "title": "Sexual assault forensic examination compensation.",
+     "matched": false
+    },
+    {
+     "number": "SB 576",
+     "bill_id": 2047362,
+     "title": "A property tax exemption for prefabricated recreational structures. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 593",
+     "bill_id": 2051073,
+     "title": "Various changes to insurance laws.",
+     "matched": false
+    },
+    {
+     "number": "SB 620",
+     "bill_id": 2051752,
+     "title": "Tracking a person who is registered as a sex offender but unable to provide an address.",
+     "matched": false
+    },
+    {
+     "number": "SB 673",
+     "bill_id": 2053456,
+     "title": "School board policies on appropriate communication with pupils. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 678",
+     "bill_id": 2053474,
+     "title": "The use of oral fluids for preliminary screening of a person suspected of operating a motor vehicle while intoxicated.",
+     "matched": false
+    },
+    {
+     "number": "SB 692",
+     "bill_id": 2056032,
+     "title": "Listing of carfentanil under the Uniform Controlled Substances Act and providing a penalty.",
+     "matched": false
+    },
+    {
+     "number": "SB 748",
+     "bill_id": 2058760,
+     "title": "Sales tax exemption certificates for the sale of precious metal bullion. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 782",
+     "bill_id": 2058785,
+     "title": "Intentionally sending false text messages to 911 and providing a penalty.",
+     "matched": false
+    },
+    {
+     "number": "SB 783",
+     "bill_id": 2058747,
+     "title": "The commercial driver training grant program. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 785",
+     "bill_id": 2064736,
+     "title": "Including information about investigations of license holders in an online licensing portal maintained by the Department of Public Instruction. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 787",
+     "bill_id": 2064704,
+     "title": "Increasing jurisdictional amounts in small claims actions. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 798",
+     "bill_id": 2064708,
+     "title": "A wetland assured delineation program, extending the time limit for emergency rule procedures, providing an exemption from emergency rule procedures, and granting rule-making authority. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 810",
+     "bill_id": 2064861,
+     "title": "Reimbursement for the provision of military funeral honors. (FE)",
+     "matched": false
+    },
+    {
+     "number": "SB 814",
+     "bill_id": 2073352,
+     "title": "Placement of sexually violent persons on supervised release.",
+     "matched": false
+    },
+    {
+     "number": "SB 822",
+     "bill_id": 2079313,
+     "title": "Allowing discounts for prompt payment of health care fees.",
+     "matched": false
+    },
+    {
+     "number": "SB 825",
+     "bill_id": 2078721,
+     "title": "Environmental review prerequisites for certain major highway project actions.",
+     "matched": false
+    },
+    {
+     "number": "SB 832",
+     "bill_id": 2081153,
+     "title": "Remote dispensing sites under the pharmacy practice law.",
+     "matched": false
+    },
+    {
+     "number": "SB 884",
+     "bill_id": 2092415,
+     "title": "An audiovisual recording of a child\u2019s statement admitted as evidence.",
+     "matched": false
+    },
+    {
+     "number": "SB 898",
+     "bill_id": 2094659,
+     "title": "The membership of the Pharmacy Examining Board.",
+     "matched": false
+    },
+    {
+     "number": "SB 920",
+     "bill_id": 2103751,
+     "title": "Health care providers providing excused absences under the compulsory school attendance law.",
+     "matched": false
+    },
+    {
+     "number": "SB 921",
+     "bill_id": 2103561,
+     "title": "Personal financial literacy high school graduation requirement.",
+     "matched": false
+    }
+   ]
+  },
+  {
+   "session_id": 2264,
+   "name": "May 2026 Special Session",
+   "year_start": 2026,
+   "year_end": 2026,
+   "special": true,
+   "verdict": "read",
+   "bills": 2,
+   "title_screen_matches": 0,
+   "passed_matches": 0,
+   "matches": [],
+   "passed_bills": 0,
+   "passed": []
+  }
+ ],
+ "robots": {
+  "docs.legis.wisconsin.gov": {
+   "host": "docs.legis.wisconsin.gov",
+   "robots_url": "https://docs.legis.wisconsin.gov/robots.txt",
+   "checked_utc": "2026-12-12T22:22:56Z",
+   "verdict": "robots read",
+   "root_allowed": true
+  }
+ },
+ "texts": {
+  "2023-AB264": {
+   "number": "AB 264",
+   "session": "2023-2024 Regular Session",
+   "title": "Residential housing infrastructure revolving loan fund and revolving loan program. (FE)",
+   "screened_by": "title screen",
+   "bill_record": "read",
+   "status_date": "2023-06-23",
+   "legiscan_url": "https://legiscan.com/WI/bill/AB264/2023",
+   "state_url": "https://docs.legis.wisconsin.gov/2023/proposals/reg/asm/bill/ab264",
+   "history_last": [
+    {
+     "date": "2023-06-15",
+     "action": "Representative Subeck added as a coauthor"
+    },
+    {
+     "date": "2023-06-16",
+     "action": "Presented to the Governor on 6-16-2023 by directive of the Speaker"
+    },
+    {
+     "date": "2023-06-23",
+     "action": "Report approved by the Governor on 6-22-2023. 2023 Wisconsin Act 14"
+    },
+    {
+     "date": "2023-06-23",
+     "action": "Published 6-23-2023"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-05-16",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/proposaltext/2023/REG/AB264.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/enrolledbills/2023/REG/AB264.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/acts/2023/14.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "0000-00-00",
+   "url": "https://docs.legis.wisconsin.gov/document/acts/2023/14.pdf",
+   "accessed_utc": "2026-12-12T22:22:57Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "17ff93c7cf001deea9956660a223b0f7f22e30613bcec59ae37c74caf511e2f6",
+   "bytes": 55057,
+   "raw_text": "data/raw/bills/ledger/wi/WI_2023_AB264.txt",
+   "text_sha256": "bb33298953dda755b89cea1314179477be3735ecc8dc6016f6508237fb9e83ae",
+   "lines": 376,
+   "pages": 4
+  },
+  "2023-AB265": {
+   "number": "AB 265",
+   "session": "2023-2024 Regular Session",
+   "title": "A main street housing rehabilitation revolving loan fund and loan program. (FE)",
+   "screened_by": "title screen",
+   "bill_record": "read",
+   "status_date": "2023-06-23",
+   "legiscan_url": "https://legiscan.com/WI/bill/AB265/2023",
+   "state_url": "https://docs.legis.wisconsin.gov/2023/proposals/reg/asm/bill/ab265",
+   "history_last": [
+    {
+     "date": "2023-06-16",
+     "action": "Report correctly enrolled on 6-16-2023"
+    },
+    {
+     "date": "2023-06-16",
+     "action": "Presented to the Governor on 6-16-2023 by directive of the Speaker"
+    },
+    {
+     "date": "2023-06-23",
+     "action": "Report approved by the Governor on 6-22-2023. 2023 Wisconsin Act 15"
+    },
+    {
+     "date": "2023-06-23",
+     "action": "Published 6-23-2023"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-05-16",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/proposaltext/2023/REG/AB265.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/enrolledbills/2023/REG/AB265.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2023-06-23",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/acts/2023/15.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2023-06-23",
+   "url": "https://docs.legis.wisconsin.gov/document/acts/2023/15.pdf",
+   "accessed_utc": "2026-12-12T22:23:32Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "21a8f9ad21f1a850efb1f95f8027c8e37cfaf03250737d1be1d40328b6b918cd",
+   "bytes": 51569,
+   "raw_text": "data/raw/bills/ledger/wi/WI_2023_AB265.txt",
+   "text_sha256": "1f6f009d84445f19f37d6801aa3f0f43c2a335b27c7d960557fef42914f39677",
+   "lines": 294,
+   "pages": 4
+  },
+  "2023-AB266": {
+   "number": "AB 266",
+   "session": "2023-2024 Regular Session",
+   "title": "Judicial review of local governmental decisions related to certain land development, local approval of residential housing development, and amendment of zoning ordinances. (FE)",
+   "screened_by": "title screen",
+   "bill_record": "read",
+   "status_date": "2023-06-23",
+   "legiscan_url": "https://legiscan.com/WI/bill/AB266/2023",
+   "state_url": "https://docs.legis.wisconsin.gov/2023/proposals/reg/asm/bill/ab266",
+   "history_last": [
+    {
+     "date": "2023-06-16",
+     "action": "Report correctly enrolled on 6-16-2023"
+    },
+    {
+     "date": "2023-06-16",
+     "action": "Presented to the Governor on 6-16-2023 by directive of the Speaker"
+    },
+    {
+     "date": "2023-06-23",
+     "action": "Report approved by the Governor on 6-22-2023. 2023 Wisconsin Act 16"
+    },
+    {
+     "date": "2023-06-23",
+     "action": "Published 6-23-2023"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-05-16",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/proposaltext/2023/REG/AB266.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/enrolledbills/2023/REG/AB266.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2023-06-23",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/acts/2023/16.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2023-06-23",
+   "url": "https://docs.legis.wisconsin.gov/document/acts/2023/16.pdf",
+   "accessed_utc": "2026-12-12T22:24:15Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "14948b2d3674378751b37cba574786dd22e774dc3e377e863a3012a3074549ee",
+   "bytes": 60361,
+   "raw_text": "data/raw/bills/ledger/wi/WI_2023_AB266.txt",
+   "text_sha256": "43d4dbcd3bba02f03bab71046638cb35da6e7470e932e5da2e88827c1b7aaf3a",
+   "lines": 375,
+   "pages": 4
+  },
+  "2023-AB267": {
+   "number": "AB 267",
+   "session": "2023-2024 Regular Session",
+   "title": "Housing rehabilitation loans awarded by the Wisconsin Housing and Economic Development Authority. (FE)",
+   "screened_by": "title screen",
+   "bill_record": "read",
+   "status_date": "2023-06-23",
+   "legiscan_url": "https://legiscan.com/WI/bill/AB267/2023",
+   "state_url": "https://docs.legis.wisconsin.gov/2023/proposals/reg/asm/bill/ab267",
+   "history_last": [
+    {
+     "date": "2023-06-16",
+     "action": "Presented to the Governor on 6-16-2023 by directive of the Speaker"
+    },
+    {
+     "date": "2023-06-20",
+     "action": "Fiscal estimate received"
+    },
+    {
+     "date": "2023-06-23",
+     "action": "Report approved by the Governor on 6-22-2023. 2023 Wisconsin Act 17"
+    },
+    {
+     "date": "2023-06-23",
+     "action": "Published 6-23-2023"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-05-16",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/proposaltext/2023/REG/AB267.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/enrolledbills/2023/REG/AB267.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/acts/2023/17.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "0000-00-00",
+   "url": "https://docs.legis.wisconsin.gov/document/acts/2023/17.pdf",
+   "accessed_utc": "2026-12-12T22:24:49Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "c265569ef21495911d94306005759bd7b0a041566b4c8901bd653f0b2363b863",
+   "bytes": 44070,
+   "raw_text": "data/raw/bills/ledger/wi/WI_2023_AB267.txt",
+   "text_sha256": "b043899214e758349684f4be48097d678600aad879aa86c9b5456b7be7a230a6",
+   "lines": 159,
+   "pages": 2
+  },
+  "2023-AB1075": {
+   "number": "AB 1075",
+   "session": "2023-2024 Regular Session",
+   "title": "Regional allocation of residential housing infrastructure revolving loan.",
+   "screened_by": "title screen",
+   "bill_record": "read",
+   "status_date": "2024-03-25",
+   "legiscan_url": "https://legiscan.com/WI/bill/AB1075/2023",
+   "state_url": "https://docs.legis.wisconsin.gov/2023/proposals/reg/asm/bill/ab1075",
+   "history_last": [
+    {
+     "date": "2024-03-15",
+     "action": "Report correctly enrolled on 3-15-2024"
+    },
+    {
+     "date": "2024-03-18",
+     "action": "Presented to the Governor on 3-18-2024"
+    },
+    {
+     "date": "2024-03-25",
+     "action": "Report approved by the Governor on 3-22-2024. 2023 Wisconsin Act 209"
+    },
+    {
+     "date": "2024-03-25",
+     "action": "Published 3-23-2024"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2024-02-08",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/proposaltext/2023/REG/AB1075.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2024-03-15",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/enrolledbills/2023/REG/AB1075.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/acts/2023/209.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "0000-00-00",
+   "url": "https://docs.legis.wisconsin.gov/document/acts/2023/209.pdf",
+   "accessed_utc": "2026-12-12T22:25:23Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "712244bd82a97edb8f2cd1d2b48a8ff227a17fba4a37e46d3b3bbbdec66fc025",
+   "bytes": 34828,
+   "raw_text": "data/raw/bills/ledger/wi/WI_2023_AB1075.txt",
+   "text_sha256": "b3e1332004d7b0eeaa40937ac666ca1515d2bccdd06181275988244faec97386",
+   "lines": 21,
+   "pages": 1
+  },
+  "2023-SB826": {
+   "number": "SB 826",
+   "session": "2023-2024 Regular Session",
+   "title": "Town withdrawals from county zoning and the effect of a jurisdiction change on zoning provisions.",
+   "screened_by": "title screen",
+   "bill_record": "read",
+   "status_date": "2024-03-29",
+   "legiscan_url": "https://legiscan.com/WI/bill/SB826/2023",
+   "state_url": "https://docs.legis.wisconsin.gov/2023/proposals/reg/sen/bill/sb826",
+   "history_last": [
+    {
+     "date": "2024-03-01",
+     "action": "Report correctly enrolled"
+    },
+    {
+     "date": "2024-03-26",
+     "action": "Presented to the Governor on 3-26-2024"
+    },
+    {
+     "date": "2024-03-29",
+     "action": "Report approved by the Governor on 3-29-2024. 2023 Wisconsin Act 264"
+    },
+    {
+     "date": "2024-03-29",
+     "action": "Published 3-30-2024"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-12-19",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/proposaltext/2023/REG/SB826.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2024-03-01",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/enrolledbills/2023/REG/SB826.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/acts/2023/264.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "0000-00-00",
+   "url": "https://docs.legis.wisconsin.gov/document/acts/2023/264.pdf",
+   "accessed_utc": "2026-12-12T22:25:43Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "faa49ef5dd2d1298a06d822cffdec1862e61074bdfc2832fec32ee80c730d6f3",
+   "bytes": 78117,
+   "raw_text": "data/raw/bills/ledger/wi/WI_2023_SB826.txt",
+   "text_sha256": "07c9757d4fef3b04d2ba4999b5120eccbf1141f0d7d782a4dbaddd4c7790da7e",
+   "lines": 292,
+   "pages": 4
+  },
+  "2025-AB182": {
+   "number": "AB 182",
+   "session": "2025-2026 Regular Session",
+   "title": "Changes to the low-income housing tax credit. (FE)",
+   "screened_by": "title screen",
+   "bill_record": "read",
+   "status_date": "2026-04-09",
+   "legiscan_url": "https://legiscan.com/WI/bill/AB182/2025",
+   "state_url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab182",
+   "history_last": [
+    {
+     "date": "2026-03-27",
+     "action": "Report correctly enrolled on 3-27-2026"
+    },
+    {
+     "date": "2026-04-02",
+     "action": "Presented to the Governor on 4-2-2026"
+    },
+    {
+     "date": "2026-04-09",
+     "action": "Report approved by the Governor on 4-8-2026. 2025 Wisconsin Act 236"
+    },
+    {
+     "date": "2026-04-09",
+     "action": "Published 4-9-2026"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-04-15",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/proposaltext/2025/REG/AB182.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/enrolledbills/2025/REG/AB182.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/acts/2025/236.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "0000-00-00",
+   "url": "https://docs.legis.wisconsin.gov/document/acts/2025/236.pdf",
+   "accessed_utc": "2026-12-12T22:26:22Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "69f620172b5e2fc6d11dd67e66ee206f0f80aba5a5c9c14a4a5086e9e14693a7",
+   "bytes": 55441,
+   "raw_text": "data/raw/bills/ledger/wi/WI_2025_AB182.txt",
+   "text_sha256": "94ac5506c342004a3594b1faef3773ee94e7a058c61b4d242dacd1aae59f9acc",
+   "lines": 213,
+   "pages": 3
+  },
+  "2025-AB194": {
+   "number": "AB 194",
+   "session": "2025-2026 Regular Session",
+   "title": "Modifications to housing programs under the Wisconsin Housing and Economic Development Authority. (FE)",
+   "screened_by": "title screen",
+   "bill_record": "read",
+   "status_date": "2026-04-09",
+   "legiscan_url": "https://legiscan.com/WI/bill/AB194/2025",
+   "state_url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab194",
+   "history_last": [
+    {
+     "date": "2026-03-26",
+     "action": "Report correctly enrolled on 3-26-2026"
+    },
+    {
+     "date": "2026-04-02",
+     "action": "Presented to the Governor on 4-2-2026"
+    },
+    {
+     "date": "2026-04-09",
+     "action": "Report approved by the Governor on 4-8-2026. 2025 Wisconsin Act 237"
+    },
+    {
+     "date": "2026-04-09",
+     "action": "Published 4-9-2026"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-04-15",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/proposaltext/2025/REG/AB194.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/enrolledbills/2025/REG/AB194.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/acts/2025/237.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "0000-00-00",
+   "url": "https://docs.legis.wisconsin.gov/document/acts/2025/237.pdf",
+   "accessed_utc": "2026-12-12T22:26:40Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "696004e7a44636ac360979b3054c959a215ea9c53f360af126a229a544432d97",
+   "bytes": 83880,
+   "raw_text": "data/raw/bills/ledger/wi/WI_2025_AB194.txt",
+   "text_sha256": "fd89f204709b04647456b65e912ca2d196dbff3716622c6176fbbfb81c97dc8d",
+   "lines": 608,
+   "pages": 7
+  },
+  "2025-AB280": {
+   "number": "AB 280",
+   "session": "2025-2026 Regular Session",
+   "title": "Workforce housing and childcare awards under the business development tax credit. (FE)",
+   "screened_by": "title screen",
+   "bill_record": "read",
+   "status_date": "2025-12-10",
+   "legiscan_url": "https://legiscan.com/WI/bill/AB280/2025",
+   "state_url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab280",
+   "history_last": [
+    {
+     "date": "2025-11-19",
+     "action": "Report correctly enrolled on 11-19-2025"
+    },
+    {
+     "date": "2025-12-04",
+     "action": "Presented to the Governor on 12-4-2025"
+    },
+    {
+     "date": "2025-12-10",
+     "action": "Report approved by the Governor on 12-9-2025. 2025 Wisconsin Act 78"
+    },
+    {
+     "date": "2025-12-10",
+     "action": "Published 12-10-2025"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-05-30",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/proposaltext/2025/REG/AB280.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-11-19",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/enrolledbills/2025/REG/AB280.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2025-12-10",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/acts/2025/78.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2025-12-10",
+   "url": "https://docs.legis.wisconsin.gov/document/acts/2025/78.pdf",
+   "accessed_utc": "2026-12-12T22:26:59Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "2141657a8af4c5c668d4de1811d281e55d1fca759e9e8a74010936f83e90ac06",
+   "bytes": 46948,
+   "raw_text": "data/raw/bills/ledger/wi/WI_2025_AB280.txt",
+   "text_sha256": "9bccc12af1ed18a8421afdd942ede24855ebba1f71e4a43594a3941f06e63267",
+   "lines": 75,
+   "pages": 2
+  },
+  "2025-AB424": {
+   "number": "AB 424",
+   "session": "2025-2026 Regular Session",
+   "title": "Requirements for the rental of mobile and manufactured homes. (FE)",
+   "screened_by": "title screen",
+   "bill_record": "read",
+   "status_date": "2025-12-10",
+   "legiscan_url": "https://legiscan.com/WI/bill/AB424/2025",
+   "state_url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab424",
+   "history_last": [
+    {
+     "date": "2025-12-04",
+     "action": "Presented to the Governor on 12-4-2025"
+    },
+    {
+     "date": "2025-12-10",
+     "action": "Report approved by the Governor on 12-9-2025. 2025 Wisconsin Act 67"
+    },
+    {
+     "date": "2025-12-10",
+     "action": "Published 12-10-2025"
+    },
+    {
+     "date": "2026-01-08",
+     "action": "Representative J. Jacobson added as a coauthor"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-09-15",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/proposaltext/2025/REG/AB424.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-11-19",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/enrolledbills/2025/REG/AB424.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2025-12-10",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/acts/2025/67.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2025-12-10",
+   "url": "https://docs.legis.wisconsin.gov/document/acts/2025/67.pdf",
+   "accessed_utc": "2026-12-12T22:27:13Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "79437eee165cf619d271612dae8c81bc16b8eb79940b20d3b6a10be4774451f2",
+   "bytes": 52353,
+   "raw_text": "data/raw/bills/ledger/wi/WI_2025_AB424.txt",
+   "text_sha256": "3309c6888e319c9155094603c26d0c592327b3c49938e18373757ed2e264e9cc",
+   "lines": 142,
+   "pages": 2
+  },
+  "2025-AB425": {
+   "number": "AB 425",
+   "session": "2025-2026 Regular Session",
+   "title": "Registration of trailers used for transporting manufactured housing units. (FE)",
+   "screened_by": "title screen",
+   "bill_record": "read",
+   "status_date": "2026-04-02",
+   "legiscan_url": "https://legiscan.com/WI/bill/AB425/2025",
+   "state_url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab425",
+   "history_last": [
+    {
+     "date": "2026-01-23",
+     "action": "Report correctly enrolled on 1-22-2026"
+    },
+    {
+     "date": "2026-04-01",
+     "action": "Presented to the Governor on 4-1-2026"
+    },
+    {
+     "date": "2026-04-02",
+     "action": "Report approved by the Governor on 4-2-2026. 2025 Wisconsin Act 162"
+    },
+    {
+     "date": "2026-04-02",
+     "action": "Published 4-3-2026"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-09-15",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/proposaltext/2025/REG/AB425.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/enrolledbills/2025/REG/AB425.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2026-04-02",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/acts/2025/162.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2026-04-02",
+   "url": "https://docs.legis.wisconsin.gov/document/acts/2025/162.pdf",
+   "accessed_utc": "2026-12-12T22:27:29Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "057d636276a6f1073a2e3d1cd5226a0c8cfd0f2d5adbef825dff8bffb530d355",
+   "bytes": 43861,
+   "raw_text": "data/raw/bills/ledger/wi/WI_2025_AB425.txt",
+   "text_sha256": "9ad41079af177f55c76eeeddf76a8cf05ef08cdd14a55b7cd8110b8c68f213d6",
+   "lines": 36,
+   "pages": 1
+  },
+  "2025-AB453": {
+   "number": "AB 453",
+   "session": "2025-2026 Regular Session",
+   "title": "Required approvals of rezoning requests related to residential development, contents of and consistency of local ordinances with local comprehensive plans, certain tax incremental district project costs related to residential development, and tax incremental district lifespan extension. (FE)",
+   "screened_by": "title screen",
+   "bill_record": "read",
+   "status_date": "2026-04-02",
+   "legiscan_url": "https://legiscan.com/WI/bill/AB453/2025",
+   "state_url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab453",
+   "history_last": [
+    {
+     "date": "2026-03-19",
+     "action": "Representative Emerson added as a coauthor"
+    },
+    {
+     "date": "2026-04-01",
+     "action": "Presented to the Governor on 4-1-2026"
+    },
+    {
+     "date": "2026-04-02",
+     "action": "Report approved by the Governor on 4-2-2026. 2025 Wisconsin Act 173"
+    },
+    {
+     "date": "2026-04-02",
+     "action": "Published 4-3-2026"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-09-25",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/proposaltext/2025/REG/AB453.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/enrolledbills/2025/REG/AB453.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2026-04-02",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/acts/2025/173.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2026-04-02",
+   "url": "https://docs.legis.wisconsin.gov/document/acts/2025/173.pdf",
+   "accessed_utc": "2026-12-12T22:27:45Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "4e794dd1655792a7b224d73549358e1d73ff3b472d74c46b25a323c3f9de0198",
+   "bytes": 70362,
+   "raw_text": "data/raw/bills/ledger/wi/WI_2025_AB453.txt",
+   "text_sha256": "6efc94ae7efdabee44b805f25080ed8c1925c55a42fb80bbeadda2bd93c61835",
+   "lines": 373,
+   "pages": 4
+  }
+ },
+ "finished_utc": "2026-12-12T22:27:59Z"
+}
