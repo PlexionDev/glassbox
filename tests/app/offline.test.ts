@@ -38,7 +38,7 @@ test("the worker reads and stores only this site's own files and sends nothing",
 test("the app installs: a manifest with a start page, a light theme and icons that exist", () => {
   const m = JSON.parse(readFileSync(join(APP, "public", "manifest.webmanifest"), "utf8"));
   assert.equal(m.display, "standalone");
-  assert.match(m.start_url, /^\.\/workspace\/\?state=PA$/);
+  assert.equal(m.start_url, "./", "the installed app opens on the home page, the site's front door");
   assert.equal(m.scope, "./");
   assert.equal(m.background_color, "#ffffff");
   for (const i of m.icons) assert.ok(existsSync(join(APP, "public", i.src)), i.src);
