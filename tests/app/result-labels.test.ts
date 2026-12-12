@@ -67,7 +67,7 @@ test("the ADU likely-high label takes 0.69 and the band from the committed test 
   const card = J("validation/calibration_card.json").locked_test_set.adu_uptake;
   assert.deepEqual(acc.items.find((x: any) => x.id === "locked_adu").value, card);
   assert.match(card.result, /observed ÷ estimated 0\.688\b/);
-  assert.equal(aduLikelyHigh(l), "Likely high: in the held-back ADU test, actual permits came in at about 0.69 times the estimate, inside the registered band of 0.5 to 2.0. No reform case forecast before its outcome was known has passed yet (test record).");
+  assert.equal(aduLikelyHigh(l), "Likely high: in the held-back ADU test, actual permits came in at about 0.69 times the estimate, inside the registered band of 0.5 to 2.0. This check was scored once on an earlier model version; the current figures were not rescored. No reform case forecast before its outcome was known has passed yet (test record).");
   plain("adu label", aduLikelyHigh(l));
   plain("adu label without the record", aduLikelyHigh(null));
   assert.equal(lockedAdu(null), null);
@@ -102,10 +102,12 @@ test("rankings of effects leave the demoted results out, so transit is never ran
     const ranked = rankEffects(a.choices, (c) => c, (c) => c.not_available ? null : c.conditions[e]?.five_year.p50 ?? null);
     assert.ok(ranked.every((c) => !isDemoted(c)), `${a.state_abbr} ${e}`);
     if (ranked.length) assert.notEqual(ranked[0]!.mechanism, "tod");
-    // transit has the largest median in Pennsylvania's typical run: the ranking must still not lead with it
+    // a demoted result has the largest median in Pennsylvania's typical run (fees since D-486, σ drawn around its fitted
+    // value; transit before): the ranking must still not lead with it, nor with transit
     if (a === pa && e === "typical") {
       const all = [...a.choices].filter((c) => !c.not_available).sort((x, y) => y.conditions.typical!.five_year.p50 - x.conditions.typical!.five_year.p50);
-      assert.equal(all[0]!.mechanism, "tod", "the case the rule exists for");
+      assert.ok(isDemoted(all[0]!), "the case the rule exists for");
+      assert.notEqual(ranked[0]!.id, all[0]!.id);
       assert.notEqual(ranked[0]!.mechanism, "tod");
     }
   }

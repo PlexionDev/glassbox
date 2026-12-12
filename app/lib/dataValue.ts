@@ -14,6 +14,7 @@ export type DataValueRow = {
   state: string; choice: string; kind: string | null; label: string; read_first: string | null; status: string | null;
   range: Q3; panel_basis: string | null; best: Measurable | null; others: Measurable[];
   after_law: { id: string; name: string; share: number }[]; unexplained_share: number; sentence: string;
+  checked_narrowing?: number;
 };
 export type DataValueState = { abbr: string; name: string; data_tier: string | null; rows: DataValueRow[] };
 export type DataValueFile = {

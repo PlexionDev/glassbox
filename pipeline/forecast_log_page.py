@@ -58,7 +58,7 @@ def build(root: Path = ROOT) -> dict:
         "summary": {"items": len(items), "scored": len(scored), "waiting": len(items) - len(scored),
                     "inside": sum(1 for r in scored if r["inside_80"]), "outside": sum(1 for r in scored if r["inside_80"] is False),
                     "next_due": due[0] if due else None, "states": sum(1 for s in states if s["abbr"] != "DC")},
-        "held_back": "Montana is held back as a sealed test and is not listed.",
+        "held_back": "Montana is not listed: its figures are kept back for a later test of the model.",
         "not_here": ("Two county-level forecasts for 2027 from an earlier accuracy check are scored by that check's own "
                      "registered procedure (pipeline/e189_score.py), not by this log."),
         "states": states,

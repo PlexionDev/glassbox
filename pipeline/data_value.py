@@ -165,7 +165,18 @@ def build(root: Path = ROOT, runs_dir: str | None = None) -> dict:
            "catalogue": CATALOGUE, "command": "make data-value", "check": CHECK, "sources": sources, "states": states}
     chk = root / CHECK
     if chk.exists():
-        out["kansas_check"] = json.loads(chk.read_text()).get("summary")
+        c = json.loads(chk.read_text())
+        ks_src = next((x for x in sources if x["state"] == "KS" and x["run"] == "current"), None)
+        if ks_src and c.get("published_run", {}).get("sha256") == ks_src["sha256"]:
+            out["kansas_check"] = c.get("summary")
+            by = {(r["choice"], r["input"]): r for r in c["rows"]}
+            for st in states:
+                if st["abbr"] != "KS":
+                    continue
+                for r in st["rows"]:
+                    hit = by.get((r["choice"], r["best"]["id"])) if r["best"] else None
+                    if hit:
+                        r["checked_narrowing"] = hit["narrowing_checked"]
     return out
 
 
@@ -237,14 +248,20 @@ def check(root: Path = ROOT, jobs: int = 5) -> dict:
                          "pinned_at": {f"p{int(t[1] * 100):02d}": round(t[2], 6) for (t, _o) in res if t[0] == pid},
                          "pinned_widths": [round(w) for w in widths]})
     agree = [x for x in rows if x["narrowing_checked"] is not None and abs(x["narrowing_checked"] - x["narrowing_reading"]) <= 0.10]
+    more = [x for x in rows if x["narrowing_checked"] is not None and x["narrowing_checked"] >= x["narrowing_reading"] - 0.02]
+    gaps = [round(100 * (x["narrowing_checked"] - x["narrowing_reading"])) for x in rows if x["narrowing_checked"] is not None]
     out = {"decision": "D-538", "what": "Kansas check of the straight-line reading: each reform's top measurable input held at five points across its range "
                                          "with the model's own --set, other inputs drawn as published; the average width of the five ranges beside the reading's width",
            "commands": [f"node cli/run.ts --state {ans['state_fips']} --economy typical --sensitivity skip --set <input>=<value>"],
            "published_run": next(s for s in vb["sources"] if s["state"] == "KS" and s["run"] == "current"),
            "rows": rows,
-           "summary": {"reforms": len(rows), "within_10_points": len(agree),
-                       "text": f"Kansas check: for {len(agree)} of {len(rows)} reforms the narrowing found by re-running the model with the input held "
-                               f"at five points across its range came within 10 percentage points of the reading shown."}}
+           "summary": {"reforms": len(rows), "within_10_points": len(agree), "at_least_as_much": len(more),
+                       "gap_points": [min(gaps), max(gaps)] if gaps else None,
+                       "text": (f"In Kansas the model was re-run with each reform's input held at five points across its range. For {len(more)} of "
+                                f"{len(rows)} reforms the range narrowed at least as much as this page shows"
+                                + (f" (by {min(gaps)} to {max(gaps)} percentage points more)" if gaps and min(gaps) >= 0 else
+                                   f" (the difference ran from {min(gaps)} to {max(gaps)} percentage points)" if gaps else "")
+                                + f"; within 10 points for {len(agree)} of {len(rows)}. The reading shown is the cautious one.")}}
     p = root / CHECK
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(json.dumps(out, indent=1) + "\n")

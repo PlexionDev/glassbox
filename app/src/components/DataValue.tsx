@@ -26,7 +26,7 @@ function Row({ r }: { r: DataValueRow }) {
     <tr data-choice={r.choice}>
       <th scope="row">{r.label}{r.read_first && <span className="step-note dv-label" data-label-note="1"> {r.read_first}</span>}{r.status && <span className="step-note"> {r.status[0]!.toUpperCase() + r.status.slice(1)}</span>}</th>
       <td className="num">{rangeShort(r.range)}</td>
-      <td className="num">{b ? <>{rangeShort(b.range)}<br /><span className="step-note">{percentWords(b.narrowing)} narrower</span></> : "No change"}</td>
+      <td className="num">{b ? <>{rangeShort(b.range)}<br /><span className="step-note">{percentWords(b.narrowing)} narrower</span>{r.checked_narrowing !== undefined && <><br /><span className="step-note" data-checked="1">re-run check: {percentWords(r.checked_narrowing)}</span></>}</> : "No change"}</td>
       <td>
         {b ? <>
           <strong>{b.measure}.</strong>{" "}

@@ -8,21 +8,54 @@
  "rule": "inside the 80% range (P10 to P90) or not, and the weighted interval score on log(units + 1) from the stored P10, P50 and P90 (as E-189, pipeline/protocol_v2.py), each beside the same scores of the three-year-average benchmark (five times the mean of the last three annual counts known when the run was made, 2023 to 2025); a forecast of current law, so a state that enacts a reform the run models is scored on current law only with that disclosed",
  "counts": "not a registered test: the terms say a score counts only under a registration with guards G-A to G-G (docs/TEST-GUARDS.md); this line records how the forecast did under the rule written with it",
  "summary": {
-  "items": 300,
+  "items": 360,
   "scored": 0,
-  "waiting": 300,
+  "waiting": 360,
   "inside": 0,
   "outside": 0,
   "next_due": "2028-06",
   "states": 49
  },
- "held_back": "Montana is held back as a sealed test and is not listed.",
+ "held_back": "Montana is not listed: its figures are kept back for a later test of the model.",
  "not_here": "Two county-level forecasts for 2027 from an earlier accuracy check are scored by that check's own registered procedure (pipeline/e189_score.py), not by this log.",
  "states": [
   {
    "abbr": "AL",
    "name": "Alabama",
    "versions": [
+    {
+     "run_id": "b648f28954af",
+     "file_sha256": "f67a8c0d8026f37b67b4fbac07fc684a0a2e45522398e1e8161ae93bcff7d2a1",
+     "fixed": "2026-12-12",
+     "items": [
+      {
+       "pointer": "/baseline/five_year_total",
+       "quantity": "homes permitted under current law, five-year total 2027 to 2031",
+       "year": null,
+       "years": [
+        2027,
+        2028,
+        2029,
+        2030,
+        2031
+       ],
+       "forecast_q": [
+        93217,
+        109842,
+        138898
+       ],
+       "due": "2032-06",
+       "status": "waiting",
+       "actual": null,
+       "actual_source": null,
+       "scored_at": null,
+       "inside_80": null,
+       "wis_log": null,
+       "benchmark_q": null,
+       "benchmark_wis_log": null
+      }
+     ]
+    },
     {
      "run_id": "b3c825240845",
      "file_sha256": "004209524bb8b0650fcd2fab48c5baaa4acb4c37e656c05d950b5326dc3a82fc",
@@ -195,6 +228,39 @@
    "name": "Alaska",
    "versions": [
     {
+     "run_id": "73b2d8211658",
+     "file_sha256": "2857f7483055d85f55bf7c3a971661705fe109e906bb29fbae259a0e6f00b3bc",
+     "fixed": "2026-12-12",
+     "items": [
+      {
+       "pointer": "/baseline/five_year_total",
+       "quantity": "homes permitted under current law, five-year total 2027 to 2031",
+       "year": null,
+       "years": [
+        2027,
+        2028,
+        2029,
+        2030,
+        2031
+       ],
+       "forecast_q": [
+        3817,
+        5366,
+        9603
+       ],
+       "due": "2032-06",
+       "status": "waiting",
+       "actual": null,
+       "actual_source": null,
+       "scored_at": null,
+       "inside_80": null,
+       "wis_log": null,
+       "benchmark_q": null,
+       "benchmark_wis_log": null
+      }
+     ]
+    },
+    {
      "run_id": "449af0f5a13e",
      "file_sha256": "26ad6237ec20d2dcf4e8747b4b5303e457598ecf70237d148792293346fecc85",
      "fixed": "2026-12-11",
@@ -365,6 +431,39 @@
    "abbr": "AZ",
    "name": "Arizona",
    "versions": [
+    {
+     "run_id": "0581c2f981da",
+     "file_sha256": "4630b336305bb882931cce0d3f2533301ffe317af21f5987ab491f2d92dac7c3",
+     "fixed": "2026-12-12",
+     "items": [
+      {
+       "pointer": "/baseline/five_year_total",
+       "quantity": "homes permitted under current law, five-year total 2027 to 2031",
+       "year": null,
+       "years": [
+        2027,
+        2028,
+        2029,
+        2030,
+        2031
+       ],
+       "forecast_q": [
+        227286,
+        309619,
+        469436
+       ],
+       "due": "2032-06",
+       "status": "waiting",
+       "actual": null,
+       "actual_source": null,
+       "scored_at": null,
+       "inside_80": null,
+       "wis_log": null,
+       "benchmark_q": null,
+       "benchmark_wis_log": null
+      }
+     ]
+    },
     {
      "run_id": "89558eb940c7",
      "file_sha256": "e6a496ff322091650078402d4ecb508f83aaf9196e1b4d44e132157201c226a0",
@@ -537,6 +636,39 @@
    "name": "Arkansas",
    "versions": [
     {
+     "run_id": "d2a558087d3a",
+     "file_sha256": "627380e85b1c0c7319d77511f7ba6366e44aa3cb24362b783a8f1096a90fc10f",
+     "fixed": "2026-12-12",
+     "items": [
+      {
+       "pointer": "/baseline/five_year_total",
+       "quantity": "homes permitted under current law, five-year total 2027 to 2031",
+       "year": null,
+       "years": [
+        2027,
+        2028,
+        2029,
+        2030,
+        2031
+       ],
+       "forecast_q": [
+        62896,
+        77029,
+        102595
+       ],
+       "due": "2032-06",
+       "status": "waiting",
+       "actual": null,
+       "actual_source": null,
+       "scored_at": null,
+       "inside_80": null,
+       "wis_log": null,
+       "benchmark_q": null,
+       "benchmark_wis_log": null
+      }
+     ]
+    },
+    {
      "run_id": "3ac317ab11a9",
      "file_sha256": "b625a6f9125b777654450aeda9cb79f84358bd8fbe8eac0bd11aa00ec61cad37",
      "fixed": "2026-12-11",
@@ -707,6 +839,39 @@
    "abbr": "CA",
    "name": "California",
    "versions": [
+    {
+     "run_id": "9445f0cf24d1",
+     "file_sha256": "7ae561e5181d784825c3b691adc3636a70bc82756a6c097d7a8baa414edb33de",
+     "fixed": "2026-12-12",
+     "items": [
+      {
+       "pointer": "/baseline/five_year_total",
+       "quantity": "homes permitted under current law, five-year total 2027 to 2031",
+       "year": null,
+       "years": [
+        2027,
+        2028,
+        2029,
+        2030,
+        2031
+       ],
+       "forecast_q": [
+        494985,
+        587256,
+        776154
+       ],
+       "due": "2032-06",
+       "status": "waiting",
+       "actual": null,
+       "actual_source": null,
+       "scored_at": null,
+       "inside_80": null,
+       "wis_log": null,
+       "benchmark_q": null,
+       "benchmark_wis_log": null
+      }
+     ]
+    },
     {
      "run_id": "78ff3535df5a",
      "file_sha256": "e51ffdb802c19d81c4e35f9137ece5fc70574daa54590c31285772f7efb20f1e",
@@ -879,6 +1044,39 @@
    "name": "Colorado",
    "versions": [
     {
+     "run_id": "52dae5bb451f",
+     "file_sha256": "c534f86c80f1ae7f0472a528145672896601f349481e99acc428135460167db0",
+     "fixed": "2026-12-12",
+     "items": [
+      {
+       "pointer": "/baseline/five_year_total",
+       "quantity": "homes permitted under current law, five-year total 2027 to 2031",
+       "year": null,
+       "years": [
+        2027,
+        2028,
+        2029,
+        2030,
+        2031
+       ],
+       "forecast_q": [
+        166146,
+        199346,
+        268851
+       ],
+       "due": "2032-06",
+       "status": "waiting",
+       "actual": null,
+       "actual_source": null,
+       "scored_at": null,
+       "inside_80": null,
+       "wis_log": null,
+       "benchmark_q": null,
+       "benchmark_wis_log": null
+      }
+     ]
+    },
+    {
      "run_id": "4426acd5937d",
      "file_sha256": "ff68691ab9bb390e42d1a6f68cbc8eefffdaf798f93b67b8653e121a71f51c83",
      "fixed": "2026-12-11",
@@ -1049,6 +1247,39 @@
    "abbr": "CT",
    "name": "Connecticut",
    "versions": [
+    {
+     "run_id": "aab049008f75",
+     "file_sha256": "29e0ebc11e69795372285db854c0e417612b6c0e57cc9b197b37455db3b1378b",
+     "fixed": "2026-12-12",
+     "items": [
+      {
+       "pointer": "/baseline/five_year_total",
+       "quantity": "homes permitted under current law, five-year total 2027 to 2031",
+       "year": null,
+       "years": [
+        2027,
+        2028,
+        2029,
+        2030,
+        2031
+       ],
+       "forecast_q": [
+        27976,
+        34092,
+        43794
+       ],
+       "due": "2032-06",
+       "status": "waiting",
+       "actual": null,
+       "actual_source": null,
+       "scored_at": null,
+       "inside_80": null,
+       "wis_log": null,
+       "benchmark_q": null,
+       "benchmark_wis_log": null
+      }
+     ]
+    },
     {
      "run_id": "061f4adabc0c",
      "file_sha256": "f3b140ef1ae796f82d122e7fdd906d7ede33cce00a1c1d31d0364dcd49866c0b",
@@ -1221,6 +1452,39 @@
    "name": "Delaware",
    "versions": [
     {
+     "run_id": "e58bd867c70c",
+     "file_sha256": "ebd5dbe2088884b5fffed9dec74c2922556f8282d57c509baaf41a721f0c1c88",
+     "fixed": "2026-12-12",
+     "items": [
+      {
+       "pointer": "/baseline/five_year_total",
+       "quantity": "homes permitted under current law, five-year total 2027 to 2031",
+       "year": null,
+       "years": [
+        2027,
+        2028,
+        2029,
+        2030,
+        2031
+       ],
+       "forecast_q": [
+        24407,
+        32805,
+        46448
+       ],
+       "due": "2032-06",
+       "status": "waiting",
+       "actual": null,
+       "actual_source": null,
+       "scored_at": null,
+       "inside_80": null,
+       "wis_log": null,
+       "benchmark_q": null,
+       "benchmark_wis_log": null
+      }
+     ]
+    },
+    {
      "run_id": "806c4da13804",
      "file_sha256": "e52b18374ff34443a2dcd149165a283cbc52670767739f89ccaec88ccb0b261d",
      "fixed": "2026-12-11",
@@ -1391,6 +1655,39 @@
    "abbr": "DC",
    "name": "District of Columbia",
    "versions": [
+    {
+     "run_id": "cadd3d97ab49",
+     "file_sha256": "c95fdcef1110d0a9be4949534bfd1205aea84d7234cefb3759251a9c9e7dbec5",
+     "fixed": "2026-12-12",
+     "items": [
+      {
+       "pointer": "/baseline/five_year_total",
+       "quantity": "homes permitted under current law, five-year total 2027 to 2031",
+       "year": null,
+       "years": [
+        2027,
+        2028,
+        2029,
+        2030,
+        2031
+       ],
+       "forecast_q": [
+        5706,
+        10379,
+        18329
+       ],
+       "due": "2032-06",
+       "status": "waiting",
+       "actual": null,
+       "actual_source": null,
+       "scored_at": null,
+       "inside_80": null,
+       "wis_log": null,
+       "benchmark_q": null,
+       "benchmark_wis_log": null
+      }
+     ]
+    },
     {
      "run_id": "391b25673826",
      "file_sha256": "3f726f5cb58edc116c8b09a9f5b180777da4b66ac1bd30559c8d9f28fb5e7937",
@@ -1563,6 +1860,39 @@
    "name": "Florida",
    "versions": [
     {
+     "run_id": "966f1c917389",
+     "file_sha256": "edd834b53fe3e94fa0ad9a0374ae10f8c46043a0f50cbecbefa2a7e67ad7daa4",
+     "fixed": "2026-12-12",
+     "items": [
+      {
+       "pointer": "/baseline/five_year_total",
+       "quantity": "homes permitted under current law, five-year total 2027 to 2031",
+       "year": null,
+       "years": [
+        2027,
+        2028,
+        2029,
+        2030,
+        2031
+       ],
+       "forecast_q": [
+        886608,
+        985345,
+        1140197
+       ],
+       "due": "2032-06",
+       "status": "waiting",
+       "actual": null,
+       "actual_source": null,
+       "scored_at": null,
+       "inside_80": null,
+       "wis_log": null,
+       "benchmark_q": null,
+       "benchmark_wis_log": null
+      }
+     ]
+    },
+    {
      "run_id": "ba9dc626cd31",
      "file_sha256": "641fee73dc791bfe0f16c8ecda73903073e1490caaa201450cdc859add304204",
      "fixed": "2026-12-11",
@@ -1733,6 +2063,39 @@
    "abbr": "GA",
    "name": "Georgia",
    "versions": [
+    {
+     "run_id": "36591351b3ea",
+     "file_sha256": "fc1f41744eac1c6f0c14604644efa24e4989b52089606414aff7f8352b370c63",
+     "fixed": "2026-12-12",
+     "items": [
+      {
+       "pointer": "/baseline/five_year_total",
+       "quantity": "homes permitted under current law, five-year total 2027 to 2031",
+       "year": null,
+       "years": [
+        2027,
+        2028,
+        2029,
+        2030,
+        2031
+       ],
+       "forecast_q": [
+        320046,
+        365719,
+        465660
+       ],
+       "due": "2032-06",
+       "status": "waiting",
+       "actual": null,
+       "actual_source": null,
+       "scored_at": null,
+       "inside_80": null,
+       "wis_log": null,
+       "benchmark_q": null,
+       "benchmark_wis_log": null
+      }
+     ]
+    },
     {
      "run_id": "6c9a83edff03",
      "file_sha256": "c3b97df79ffecd9599c488ddc5a0e27bb18e69904e6f7006145b703dc0ee2259",
@@ -1905,6 +2268,39 @@
    "name": "Hawaii",
    "versions": [
     {
+     "run_id": "e4b7ce50e482",
+     "file_sha256": "591d4704f178e4fa29e6fc729dd19db4ee1cdfe1618649525f304d109e94a218",
+     "fixed": "2026-12-12",
+     "items": [
+      {
+       "pointer": "/baseline/five_year_total",
+       "quantity": "homes permitted under current law, five-year total 2027 to 2031",
+       "year": null,
+       "years": [
+        2027,
+        2028,
+        2029,
+        2030,
+        2031
+       ],
+       "forecast_q": [
+        14269,
+        20301,
+        33968
+       ],
+       "due": "2032-06",
+       "status": "waiting",
+       "actual": null,
+       "actual_source": null,
+       "scored_at": null,
+       "inside_80": null,
+       "wis_log": null,
+       "benchmark_q": null,
+       "benchmark_wis_log": null
+      }
+     ]
+    },
+    {
      "run_id": "6612fa7fbbaa",
      "file_sha256": "71044d6575b2ed2db08af0a9300de6fb15e1a1df5ca59e393e12dbb94ab565e1",
      "fixed": "2026-12-11",
@@ -2075,6 +2471,39 @@
    "abbr": "ID",
    "name": "Idaho",
    "versions": [
+    {
+     "run_id": "e0fdc5a851b5",
+     "file_sha256": "cc5bc744db43f848e422aaf9b7e7c5764ae95f83d518ab2b6986b8ad8b281fba",
+     "fixed": "2026-12-12",
+     "items": [
+      {
+       "pointer": "/baseline/five_year_total",
+       "quantity": "homes permitted under current law, five-year total 2027 to 2031",
+       "year": null,
+       "years": [
+        2027,
+        2028,
+        2029,
+        2030,
+        2031
+       ],
+       "forecast_q": [
+        82285,
+        103508,
+        147268
+       ],
+       "due": "2032-06",
+       "status": "waiting",
+       "actual": null,
+       "actual_source": null,
+       "scored_at": null,
+       "inside_80": null,
+       "wis_log": null,
+       "benchmark_q": null,
+       "benchmark_wis_log": null
+      }
+     ]
+    },
     {
      "run_id": "3a8e63e44cfb",
      "file_sha256": "b8a8ec9456bd67c0004c63ac3bc0e01630a5c06ce1371dd5cbf61bcdad42fa72",
@@ -2247,6 +2676,39 @@
    "name": "Illinois",
    "versions": [
     {
+     "run_id": "154fb9ac4228",
+     "file_sha256": "557bf72f4de508f340e5bb93b93b5a9e6663a5086cfc8afa35452152f9d26293",
+     "fixed": "2026-12-12",
+     "items": [
+      {
+       "pointer": "/baseline/five_year_total",
+       "quantity": "homes permitted under current law, five-year total 2027 to 2031",
+       "year": null,
+       "years": [
+        2027,
+        2028,
+        2029,
+        2030,
+        2031
+       ],
+       "forecast_q": [
+        84768,
+        101716,
+        130637
+       ],
+       "due": "2032-06",
+       "status": "waiting",
+       "actual": null,
+       "actual_source": null,
+       "scored_at": null,
+       "inside_80": null,
+       "wis_log": null,
+       "benchmark_q": null,
+       "benchmark_wis_log": null
+      }
+     ]
+    },
+    {
      "run_id": "8256de1000b1",
      "file_sha256": "ed85d183e0042531923d9b552eb8b2a5ea3eb1ef598c7984d73fbaee41f0ca19",
      "fixed": "2026-12-11",
@@ -2417,6 +2879,39 @@
    "abbr": "IN",
    "name": "Indiana",
    "versions": [
+    {
+     "run_id": "065b156a5688",
+     "file_sha256": "1692944dda54e8a3946e93264c4909f444033db29f19d2a4f89660add47fee7e",
+     "fixed": "2026-12-12",
+     "items": [
+      {
+       "pointer": "/baseline/five_year_total",
+       "quantity": "homes permitted under current law, five-year total 2027 to 2031",
+       "year": null,
+       "years": [
+        2027,
+        2028,
+        2029,
+        2030,
+        2031
+       ],
+       "forecast_q": [
+        136427,
+        155944,
+        192397
+       ],
+       "due": "2032-06",
+       "status": "waiting",
+       "actual": null,
+       "actual_source": null,
+       "scored_at": null,
+       "inside_80": null,
+       "wis_log": null,
+       "benchmark_q": null,
+       "benchmark_wis_log": null
+      }
+     ]
+    },
     {
      "run_id": "893a0e14c4c0",
      "file_sha256": "50cd6f2e2590ffcb6c0c9983fc7136cac9d5d045bc55001ed5c8aa6d90970a8e",
@@ -2589,6 +3084,39 @@
    "name": "Iowa",
    "versions": [
     {
+     "run_id": "0a5dab7c41e4",
+     "file_sha256": "cea35524fa5cd31ef886e75107ba74b1bcd52062c17c9d73156ee9d52edef136",
+     "fixed": "2026-12-12",
+     "items": [
+      {
+       "pointer": "/baseline/five_year_total",
+       "quantity": "homes permitted under current law, five-year total 2027 to 2031",
+       "year": null,
+       "years": [
+        2027,
+        2028,
+        2029,
+        2030,
+        2031
+       ],
+       "forecast_q": [
+        60752,
+        72655,
+        94298
+       ],
+       "due": "2032-06",
+       "status": "waiting",
+       "actual": null,
+       "actual_source": null,
+       "scored_at": null,
+       "inside_80": null,
+       "wis_log": null,
+       "benchmark_q": null,
+       "benchmark_wis_log": null
+      }
+     ]
+    },
+    {
      "run_id": "cde3fc34941e",
      "file_sha256": "f5efb24555ef8138bd1db63174b6191e72ad906425c454350a352a3847c46e94",
      "fixed": "2026-12-11",
@@ -2759,6 +3287,39 @@
    "abbr": "KS",
    "name": "Kansas",
    "versions": [
+    {
+     "run_id": "3665ee971a26",
+     "file_sha256": "6a48830de1ec2c7ba453ea0012e741527e4c4d9e3584605a676b4b02051a72aa",
+     "fixed": "2026-12-12",
+     "items": [
+      {
+       "pointer": "/baseline/five_year_total",
+       "quantity": "homes permitted under current law, five-year total 2027 to 2031",
+       "year": null,
+       "years": [
+        2027,
+        2028,
+        2029,
+        2030,
+        2031
+       ],
+       "forecast_q": [
+        45683,
+        56330,
+        75660
+       ],
+       "due": "2032-06",
+       "status": "waiting",
+       "actual": null,
+       "actual_source": null,
+       "scored_at": null,
+       "inside_80": null,
+       "wis_log": null,
+       "benchmark_q": null,
+       "benchmark_wis_log": null
+      }
+     ]
+    },
     {
      "run_id": "d3eea93b9852",
      "file_sha256": "a0998dd32fcfff1cfa8d55efd98f61776cec22016f690cd3d5297b6697cbcad7",
@@ -2931,6 +3492,39 @@
    "name": "Kentucky",
    "versions": [
     {
+     "run_id": "512a422c8a94",
+     "file_sha256": "c509bdcc44aa3fd72f8cc90b4bb5eb03c72146f4d297b573f8d486747895ad74",
+     "fixed": "2026-12-12",
+     "items": [
+      {
+       "pointer": "/baseline/five_year_total",
+       "quantity": "homes permitted under current law, five-year total 2027 to 2031",
+       "year": null,
+       "years": [
+        2027,
+        2028,
+        2029,
+        2030,
+        2031
+       ],
+       "forecast_q": [
+        74993,
+        87176,
+        112666
+       ],
+       "due": "2032-06",
+       "status": "waiting",
+       "actual": null,
+       "actual_source": null,
+       "scored_at": null,
+       "inside_80": null,
+       "wis_log": null,
+       "benchmark_q": null,
+       "benchmark_wis_log": null
+      }
+     ]
+    },
+    {
      "run_id": "05ee82cd5dff",
      "file_sha256": "81cec034c2bf5d867a4689ec46bad88f72a7e2c6c05961d84971ea1817a585d2",
      "fixed": "2026-12-11",
@@ -3101,6 +3695,39 @@
    "abbr": "LA",
    "name": "Louisiana",
    "versions": [
+    {
+     "run_id": "5fcd1b1b81cd",
+     "file_sha256": "ce0abcb2327a09c40b6953b33cfd70f6c3313b759030a92e753f56d52b3a37ea",
+     "fixed": "2026-12-12",
+     "items": [
+      {
+       "pointer": "/baseline/five_year_total",
+       "quantity": "homes permitted under current law, five-year total 2027 to 2031",
+       "year": null,
+       "years": [
+        2027,
+        2028,
+        2029,
+        2030,
+        2031
+       ],
+       "forecast_q": [
+        69536,
+        80802,
+        103367
+       ],
+       "due": "2032-06",
+       "status": "waiting",
+       "actual": null,
+       "actual_source": null,
+       "scored_at": null,
+       "inside_80": null,
+       "wis_log": null,
+       "benchmark_q": null,
+       "benchmark_wis_log": null
+      }
+     ]
+    },
     {
      "run_id": "3fb584067a84",
      "file_sha256": "f1eb75cba0972f5dd9890ddbe6c59fa851e350e729ebd06830c717eef5f80114",
@@ -3273,6 +3900,39 @@
    "name": "Maine",
    "versions": [
     {
+     "run_id": "fab3e4ac5855",
+     "file_sha256": "fc46e69c2fc984d832505a1f978d84c867d98d29d2d3180ebedb548bcefb28db",
+     "fixed": "2026-12-12",
+     "items": [
+      {
+       "pointer": "/baseline/five_year_total",
+       "quantity": "homes permitted under current law, five-year total 2027 to 2031",
+       "year": null,
+       "years": [
+        2027,
+        2028,
+        2029,
+        2030,
+        2031
+       ],
+       "forecast_q": [
+        29272,
+        36329,
+        51558
+       ],
+       "due": "2032-06",
+       "status": "waiting",
+       "actual": null,
+       "actual_source": null,
+       "scored_at": null,
+       "inside_80": null,
+       "wis_log": null,
+       "benchmark_q": null,
+       "benchmark_wis_log": null
+      }
+     ]
+    },
+    {
      "run_id": "819545ece526",
      "file_sha256": "fe398e24e0c845f217f609efe7e029375d4ec72b2075f4f8ac5233a7cae75bee",
      "fixed": "2026-12-11",
@@ -3443,6 +4103,39 @@
    "abbr": "MD",
    "name": "Maryland",
    "versions": [
+    {
+     "run_id": "a1aa8e2460c4",
+     "file_sha256": "7c43778cb7b82dbea4be14cca79c40d5dca1ffd7278ce941ee6e33a64eeeea0c",
+     "fixed": "2026-12-12",
+     "items": [
+      {
+       "pointer": "/baseline/five_year_total",
+       "quantity": "homes permitted under current law, five-year total 2027 to 2031",
+       "year": null,
+       "years": [
+        2027,
+        2028,
+        2029,
+        2030,
+        2031
+       ],
+       "forecast_q": [
+        73680,
+        87364,
+        111552
+       ],
+       "due": "2032-06",
+       "status": "waiting",
+       "actual": null,
+       "actual_source": null,
+       "scored_at": null,
+       "inside_80": null,
+       "wis_log": null,
+       "benchmark_q": null,
+       "benchmark_wis_log": null
+      }
+     ]
+    },
     {
      "run_id": "6558c8551d6e",
      "file_sha256": "22aac2b1be5f9ffe3d98799cc8b31340be8358eb8cd1092fb9fdebc51d61ecf1",
@@ -3615,6 +4308,39 @@
    "name": "Massachusetts",
    "versions": [
     {
+     "run_id": "52d3dec4f165",
+     "file_sha256": "646a3c5da379def3f6c144ebf2b92b8e9c303be20529733403dfcc4cbe9d975d",
+     "fixed": "2026-12-12",
+     "items": [
+      {
+       "pointer": "/baseline/five_year_total",
+       "quantity": "homes permitted under current law, five-year total 2027 to 2031",
+       "year": null,
+       "years": [
+        2027,
+        2028,
+        2029,
+        2030,
+        2031
+       ],
+       "forecast_q": [
+        58061,
+        70427,
+        90781
+       ],
+       "due": "2032-06",
+       "status": "waiting",
+       "actual": null,
+       "actual_source": null,
+       "scored_at": null,
+       "inside_80": null,
+       "wis_log": null,
+       "benchmark_q": null,
+       "benchmark_wis_log": null
+      }
+     ]
+    },
+    {
      "run_id": "fba3ce3b50a8",
      "file_sha256": "ea27301b85a59bd0911a28ee49c24494b722c463dedcc764b120e7574b82cef3",
      "fixed": "2026-12-11",
@@ -3785,6 +4511,39 @@
    "abbr": "MI",
    "name": "Michigan",
    "versions": [
+    {
+     "run_id": "7ac65ffb74e9",
+     "file_sha256": "004f43378aaa99e93165d72fcda4ad00766b801ae5e2302239fcf68510d15514",
+     "fixed": "2026-12-12",
+     "items": [
+      {
+       "pointer": "/baseline/five_year_total",
+       "quantity": "homes permitted under current law, five-year total 2027 to 2031",
+       "year": null,
+       "years": [
+        2027,
+        2028,
+        2029,
+        2030,
+        2031
+       ],
+       "forecast_q": [
+        108499,
+        125126,
+        158217
+       ],
+       "due": "2032-06",
+       "status": "waiting",
+       "actual": null,
+       "actual_source": null,
+       "scored_at": null,
+       "inside_80": null,
+       "wis_log": null,
+       "benchmark_q": null,
+       "benchmark_wis_log": null
+      }
+     ]
+    },
     {
      "run_id": "e77580fea03a",
      "file_sha256": "04dd49aa2d5ad79dfa75cd1942207375c76c7f60dc02457a68abfdc17deb8e5a",
@@ -3957,6 +4716,39 @@
    "name": "Minnesota",
    "versions": [
     {
+     "run_id": "b440b11aa117",
+     "file_sha256": "cadde68d5918b1e43cecacbc9de53258a8a251e807faeb399699499e2a18ee91",
+     "fixed": "2026-12-12",
+     "items": [
+      {
+       "pointer": "/baseline/five_year_total",
+       "quantity": "homes permitted under current law, five-year total 2027 to 2031",
+       "year": null,
+       "years": [
+        2027,
+        2028,
+        2029,
+        2030,
+        2031
+       ],
+       "forecast_q": [
+        110012,
+        130204,
+        170482
+       ],
+       "due": "2032-06",
+       "status": "waiting",
+       "actual": null,
+       "actual_source": null,
+       "scored_at": null,
+       "inside_80": null,
+       "wis_log": null,
+       "benchmark_q": null,
+       "benchmark_wis_log": null
+      }
+     ]
+    },
+    {
      "run_id": "47873e3c896e",
      "file_sha256": "35a67cf9c0a982b524a8bff5476e51ea89a2933cfb5aae56b0f29d3beae08f92",
      "fixed": "2026-12-11",
@@ -4127,6 +4919,39 @@
    "abbr": "MS",
    "name": "Mississippi",
    "versions": [
+    {
+     "run_id": "365e90ed4941",
+     "file_sha256": "afe09da25b5c96e0ed87cb839aa8ae96dbfadcd1b2e832b0cf7e09865a51ab0a",
+     "fixed": "2026-12-12",
+     "items": [
+      {
+       "pointer": "/baseline/five_year_total",
+       "quantity": "homes permitted under current law, five-year total 2027 to 2031",
+       "year": null,
+       "years": [
+        2027,
+        2028,
+        2029,
+        2030,
+        2031
+       ],
+       "forecast_q": [
+        37723,
+        45524,
+        61792
+       ],
+       "due": "2032-06",
+       "status": "waiting",
+       "actual": null,
+       "actual_source": null,
+       "scored_at": null,
+       "inside_80": null,
+       "wis_log": null,
+       "benchmark_q": null,
+       "benchmark_wis_log": null
+      }
+     ]
+    },
     {
      "run_id": "0839b3fdb448",
      "file_sha256": "9678d4c94fedcdba4f9d7d7d310d29f1c7323031ee74cf233a069c2090a6313e",
@@ -4299,6 +5124,39 @@
    "name": "Missouri",
    "versions": [
     {
+     "run_id": "16b7154112d0",
+     "file_sha256": "061ed24e9b37aac34a9918dcc0ffa36b1ba08ed96fb44f97fb9920ada1c19341",
+     "fixed": "2026-12-12",
+     "items": [
+      {
+       "pointer": "/baseline/five_year_total",
+       "quantity": "homes permitted under current law, five-year total 2027 to 2031",
+       "year": null,
+       "years": [
+        2027,
+        2028,
+        2029,
+        2030,
+        2031
+       ],
+       "forecast_q": [
+        86194,
+        101503,
+        134385
+       ],
+       "due": "2032-06",
+       "status": "waiting",
+       "actual": null,
+       "actual_source": null,
+       "scored_at": null,
+       "inside_80": null,
+       "wis_log": null,
+       "benchmark_q": null,
+       "benchmark_wis_log": null
+      }
+     ]
+    },
+    {
      "run_id": "f217d7468ef7",
      "file_sha256": "bfed05a9becfaafc5e58ead8401c8e74f4a3798b92c5dda9fd793bbdea169c90",
      "fixed": "2026-12-11",
@@ -4469,6 +5327,39 @@
    "abbr": "NE",
    "name": "Nebraska",
    "versions": [
+    {
+     "run_id": "0ca43cbddf2b",
+     "file_sha256": "680fcd6c8c55a2f1e93e55d7d895024d2f723b5dd5a70570be5eb4fe488c9245",
+     "fixed": "2026-12-12",
+     "items": [
+      {
+       "pointer": "/baseline/five_year_total",
+       "quantity": "homes permitted under current law, five-year total 2027 to 2031",
+       "year": null,
+       "years": [
+        2027,
+        2028,
+        2029,
+        2030,
+        2031
+       ],
+       "forecast_q": [
+        43721,
+        55846,
+        77160
+       ],
+       "due": "2032-06",
+       "status": "waiting",
+       "actual": null,
+       "actual_source": null,
+       "scored_at": null,
+       "inside_80": null,
+       "wis_log": null,
+       "benchmark_q": null,
+       "benchmark_wis_log": null
+      }
+     ]
+    },
     {
      "run_id": "038c65456d85",
      "file_sha256": "24726cdf403b2718f4cfd13fce6b0fbaef144ef96f9ddad450f8c8d1b93eac2d",
@@ -4641,6 +5532,39 @@
    "name": "Nevada",
    "versions": [
     {
+     "run_id": "bdf054eefced",
+     "file_sha256": "9bb9b9886850fc577a339089fbd85cf0b5be41259a32e53a70a9e3c1ca41f0c0",
+     "fixed": "2026-12-12",
+     "items": [
+      {
+       "pointer": "/baseline/five_year_total",
+       "quantity": "homes permitted under current law, five-year total 2027 to 2031",
+       "year": null,
+       "years": [
+        2027,
+        2028,
+        2029,
+        2030,
+        2031
+       ],
+       "forecast_q": [
+        70381,
+        99568,
+        156277
+       ],
+       "due": "2032-06",
+       "status": "waiting",
+       "actual": null,
+       "actual_source": null,
+       "scored_at": null,
+       "inside_80": null,
+       "wis_log": null,
+       "benchmark_q": null,
+       "benchmark_wis_log": null
+      }
+     ]
+    },
+    {
      "run_id": "63e756357d8e",
      "file_sha256": "332547f2d74d10b7a9e74ba0bee4215582386010bd491aafeed8afa7be577fe1",
      "fixed": "2026-12-11",
@@ -4811,6 +5735,149 @@
    "abbr": "NH",
    "name": "New Hampshire",
    "versions": [
+    {
+     "run_id": "d3142160b6ad",
+     "file_sha256": "15cb7b7f1d792f37d11842572d6cbed752e1b41bbeab556686f96e392ce1259e",
+     "fixed": "2026-12-12",
+     "items": [
+      {
+       "pointer": "/baseline/five_year_total",
+       "quantity": "homes permitted under current law, five-year total 2027 to 2031",
+       "year": null,
+       "years": [
+        2027,
+        2028,
+        2029,
+        2030,
+        2031
+       ],
+       "forecast_q": [
+        22354,
+        27889,
+        38389
+       ],
+       "due": "2032-06",
+       "status": "waiting",
+       "actual": null,
+       "actual_source": null,
+       "scored_at": null,
+       "inside_80": null,
+       "wis_log": null,
+       "benchmark_q": null,
+       "benchmark_wis_log": null
+      },
+      {
+       "pointer": "/baseline/by_year",
+       "quantity": "homes permitted under current law in 2027",
+       "year": 2027,
+       "years": [
+        2027
+       ],
+       "forecast_q": [
+        4315,
+        5514,
+        7663
+       ],
+       "due": "2028-06",
+       "status": "waiting",
+       "actual": null,
+       "actual_source": null,
+       "scored_at": null,
+       "inside_80": null,
+       "wis_log": null,
+       "benchmark_q": null,
+       "benchmark_wis_log": null
+      },
+      {
+       "pointer": "/baseline/by_year",
+       "quantity": "homes permitted under current law in 2028",
+       "year": 2028,
+       "years": [
+        2028
+       ],
+       "forecast_q": [
+        4356,
+        5564,
+        7705
+       ],
+       "due": "2029-06",
+       "status": "waiting",
+       "actual": null,
+       "actual_source": null,
+       "scored_at": null,
+       "inside_80": null,
+       "wis_log": null,
+       "benchmark_q": null,
+       "benchmark_wis_log": null
+      },
+      {
+       "pointer": "/baseline/by_year",
+       "quantity": "homes permitted under current law in 2029",
+       "year": 2029,
+       "years": [
+        2029
+       ],
+       "forecast_q": [
+        4384,
+        5590,
+        7876
+       ],
+       "due": "2030-06",
+       "status": "waiting",
+       "actual": null,
+       "actual_source": null,
+       "scored_at": null,
+       "inside_80": null,
+       "wis_log": null,
+       "benchmark_q": null,
+       "benchmark_wis_log": null
+      },
+      {
+       "pointer": "/baseline/by_year",
+       "quantity": "homes permitted under current law in 2030",
+       "year": 2030,
+       "years": [
+        2030
+       ],
+       "forecast_q": [
+        4400,
+        5599,
+        7835
+       ],
+       "due": "2031-06",
+       "status": "waiting",
+       "actual": null,
+       "actual_source": null,
+       "scored_at": null,
+       "inside_80": null,
+       "wis_log": null,
+       "benchmark_q": null,
+       "benchmark_wis_log": null
+      },
+      {
+       "pointer": "/baseline/by_year",
+       "quantity": "homes permitted under current law in 2031",
+       "year": 2031,
+       "years": [
+        2031
+       ],
+       "forecast_q": [
+        4397,
+        5608,
+        7885
+       ],
+       "due": "2032-06",
+       "status": "waiting",
+       "actual": null,
+       "actual_source": null,
+       "scored_at": null,
+       "inside_80": null,
+       "wis_log": null,
+       "benchmark_q": null,
+       "benchmark_wis_log": null
+      }
+     ]
+    },
     {
      "run_id": "34b316278dd0",
      "file_sha256": "da1e96054cbb257ce1a665e86a6fc9ae05fff9d6dcbb1b80ae9207801e7c7103",
@@ -5533,6 +6600,39 @@
    "name": "New Jersey",
    "versions": [
     {
+     "run_id": "e501f18ec047",
+     "file_sha256": "86cb09dc22fb4c8c6885abb50db1e526c481ad689aba8131e5e5379d44b583ab",
+     "fixed": "2026-12-12",
+     "items": [
+      {
+       "pointer": "/baseline/five_year_total",
+       "quantity": "homes permitted under current law, five-year total 2027 to 2031",
+       "year": null,
+       "years": [
+        2027,
+        2028,
+        2029,
+        2030,
+        2031
+       ],
+       "forecast_q": [
+        144834,
+        170566,
+        221690
+       ],
+       "due": "2032-06",
+       "status": "waiting",
+       "actual": null,
+       "actual_source": null,
+       "scored_at": null,
+       "inside_80": null,
+       "wis_log": null,
+       "benchmark_q": null,
+       "benchmark_wis_log": null
+      }
+     ]
+    },
+    {
      "run_id": "3413851232df",
      "file_sha256": "6303eb5a6a8459cd38a28c4b5755269107331a183c4b2538b8a587434dc6ab41",
      "fixed": "2026-12-11",
@@ -5703,6 +6803,39 @@
    "abbr": "NM",
    "name": "New Mexico",
    "versions": [
+    {
+     "run_id": "32538ebcb5a5",
+     "file_sha256": "5556800b7ff2fb8f4017a6dc5e8432fd532dcbd8c5287444331bbefeee97598b",
+     "fixed": "2026-12-12",
+     "items": [
+      {
+       "pointer": "/baseline/five_year_total",
+       "quantity": "homes permitted under current law, five-year total 2027 to 2031",
+       "year": null,
+       "years": [
+        2027,
+        2028,
+        2029,
+        2030,
+        2031
+       ],
+       "forecast_q": [
+        32747,
+        45307,
+        78267
+       ],
+       "due": "2032-06",
+       "status": "waiting",
+       "actual": null,
+       "actual_source": null,
+       "scored_at": null,
+       "inside_80": null,
+       "wis_log": null,
+       "benchmark_q": null,
+       "benchmark_wis_log": null
+      }
+     ]
+    },
     {
      "run_id": "e96e46288349",
      "file_sha256": "ef73ad3f87c09e0a346ee7bcd6a18b8aed11d9ef5dc4043597c5eb2664334f63",
@@ -5875,6 +7008,39 @@
    "name": "New York",
    "versions": [
     {
+     "run_id": "6be667c56ce1",
+     "file_sha256": "da6aaa6022d6f4b9921149e5f43aa8d458e41eb0c40421f1fb2abde25e4bf859",
+     "fixed": "2026-12-12",
+     "items": [
+      {
+       "pointer": "/baseline/five_year_total",
+       "quantity": "homes permitted under current law, five-year total 2027 to 2031",
+       "year": null,
+       "years": [
+        2027,
+        2028,
+        2029,
+        2030,
+        2031
+       ],
+       "forecast_q": [
+        204227,
+        246489,
+        329844
+       ],
+       "due": "2032-06",
+       "status": "waiting",
+       "actual": null,
+       "actual_source": null,
+       "scored_at": null,
+       "inside_80": null,
+       "wis_log": null,
+       "benchmark_q": null,
+       "benchmark_wis_log": null
+      }
+     ]
+    },
+    {
      "run_id": "65527fe53629",
      "file_sha256": "d97b830cfe57320a50b2594eb310091a206bf059e34db58d55ef262ee65167e9",
      "fixed": "2026-12-11",
@@ -6045,6 +7211,39 @@
    "abbr": "NC",
    "name": "North Carolina",
    "versions": [
+    {
+     "run_id": "a97f696f6d80",
+     "file_sha256": "1f677d80b134d56d044776ac3e02ded1b2abb48df7148f26ae823867fc56723e",
+     "fixed": "2026-12-12",
+     "items": [
+      {
+       "pointer": "/baseline/five_year_total",
+       "quantity": "homes permitted under current law, five-year total 2027 to 2031",
+       "year": null,
+       "years": [
+        2027,
+        2028,
+        2029,
+        2030,
+        2031
+       ],
+       "forecast_q": [
+        454064,
+        516818,
+        618797
+       ],
+       "due": "2032-06",
+       "status": "waiting",
+       "actual": null,
+       "actual_source": null,
+       "scored_at": null,
+       "inside_80": null,
+       "wis_log": null,
+       "benchmark_q": null,
+       "benchmark_wis_log": null
+      }
+     ]
+    },
     {
      "run_id": "828991ad1017",
      "file_sha256": "33404a15557faa9b25e8f9ae006de87c1eabb0f0fa70db0a5c9674fb24f462a4",
@@ -6217,6 +7416,39 @@
    "name": "North Dakota",
    "versions": [
     {
+     "run_id": "bdb297ff2047",
+     "file_sha256": "380a0aefafc629ea90470e399ef603d0320db4fa50d71d177a12f46e1bf67c1e",
+     "fixed": "2026-12-12",
+     "items": [
+      {
+       "pointer": "/baseline/five_year_total",
+       "quantity": "homes permitted under current law, five-year total 2027 to 2031",
+       "year": null,
+       "years": [
+        2027,
+        2028,
+        2029,
+        2030,
+        2031
+       ],
+       "forecast_q": [
+        9458,
+        13882,
+        24459
+       ],
+       "due": "2032-06",
+       "status": "waiting",
+       "actual": null,
+       "actual_source": null,
+       "scored_at": null,
+       "inside_80": null,
+       "wis_log": null,
+       "benchmark_q": null,
+       "benchmark_wis_log": null
+      }
+     ]
+    },
+    {
      "run_id": "1ec5c101ad15",
      "file_sha256": "43cf4a640d455029ef434553d06668b184fb1f7340df9167ce87918112a41fc0",
      "fixed": "2026-12-11",
@@ -6387,6 +7619,39 @@
    "abbr": "OH",
    "name": "Ohio",
    "versions": [
+    {
+     "run_id": "4b96944ebbce",
+     "file_sha256": "8f8c003944d30e0d53c1c35cc1029156905b828b28a9e84c8b0f60034f0d7e54",
+     "fixed": "2026-12-12",
+     "items": [
+      {
+       "pointer": "/baseline/five_year_total",
+       "quantity": "homes permitted under current law, five-year total 2027 to 2031",
+       "year": null,
+       "years": [
+        2027,
+        2028,
+        2029,
+        2030,
+        2031
+       ],
+       "forecast_q": [
+        143298,
+        170577,
+        222061
+       ],
+       "due": "2032-06",
+       "status": "waiting",
+       "actual": null,
+       "actual_source": null,
+       "scored_at": null,
+       "inside_80": null,
+       "wis_log": null,
+       "benchmark_q": null,
+       "benchmark_wis_log": null
+      }
+     ]
+    },
     {
      "run_id": "b1a4b5271583",
      "file_sha256": "655c2954e2649750ebe8da749aadd670d49032a1ed98627ccbf83462b31a350a",
@@ -6559,6 +7824,39 @@
    "name": "Oklahoma",
    "versions": [
     {
+     "run_id": "3d6fa8fbfc9f",
+     "file_sha256": "8818fcec251131e50700ce48ccdbc11645d29ae7f84fa8c8a29ac1fa9313617c",
+     "fixed": "2026-12-12",
+     "items": [
+      {
+       "pointer": "/baseline/five_year_total",
+       "quantity": "homes permitted under current law, five-year total 2027 to 2031",
+       "year": null,
+       "years": [
+        2027,
+        2028,
+        2029,
+        2030,
+        2031
+       ],
+       "forecast_q": [
+        63583,
+        79664,
+        109734
+       ],
+       "due": "2032-06",
+       "status": "waiting",
+       "actual": null,
+       "actual_source": null,
+       "scored_at": null,
+       "inside_80": null,
+       "wis_log": null,
+       "benchmark_q": null,
+       "benchmark_wis_log": null
+      }
+     ]
+    },
+    {
      "run_id": "d4f011cdeec5",
      "file_sha256": "b6201cc3fdb51c5d8ea37ff2a44be8ccce3b795584f0404301f857590d542034",
      "fixed": "2026-12-11",
@@ -6730,6 +8028,39 @@
    "name": "Oregon",
    "versions": [
     {
+     "run_id": "ceaed9880783",
+     "file_sha256": "35d5db09b1fe1cf03314882fcbd107beb15f4f1112298e7fb158b1bf61022937",
+     "fixed": "2026-12-12",
+     "items": [
+      {
+       "pointer": "/baseline/five_year_total",
+       "quantity": "homes permitted under current law, five-year total 2027 to 2031",
+       "year": null,
+       "years": [
+        2027,
+        2028,
+        2029,
+        2030,
+        2031
+       ],
+       "forecast_q": [
+        72597,
+        90528,
+        132746
+       ],
+       "due": "2032-06",
+       "status": "waiting",
+       "actual": null,
+       "actual_source": null,
+       "scored_at": null,
+       "inside_80": null,
+       "wis_log": null,
+       "benchmark_q": null,
+       "benchmark_wis_log": null
+      }
+     ]
+    },
+    {
      "run_id": "371af5c10463",
      "file_sha256": "dfbcf9d1eda229736e60ba65d6bf4f5be4944706b5bad851d551ef26f704551b",
      "fixed": "2026-12-11",
@@ -6900,6 +8231,149 @@
    "abbr": "PA",
    "name": "Pennsylvania",
    "versions": [
+    {
+     "run_id": "a1c908a4dc5d",
+     "file_sha256": "2c8714e48140e7c9558d1c9f7dcf453678dcced2b4c5a23b8fbed1e9ab5d9980",
+     "fixed": "2026-12-12",
+     "items": [
+      {
+       "pointer": "/baseline/five_year_total",
+       "quantity": "homes permitted under current law, five-year total 2027 to 2031",
+       "year": null,
+       "years": [
+        2027,
+        2028,
+        2029,
+        2030,
+        2031
+       ],
+       "forecast_q": [
+        120183,
+        138064,
+        168972
+       ],
+       "due": "2032-06",
+       "status": "waiting",
+       "actual": null,
+       "actual_source": null,
+       "scored_at": null,
+       "inside_80": null,
+       "wis_log": null,
+       "benchmark_q": null,
+       "benchmark_wis_log": null
+      },
+      {
+       "pointer": "/baseline/by_year",
+       "quantity": "homes permitted under current law in 2027",
+       "year": 2027,
+       "years": [
+        2027
+       ],
+       "forecast_q": [
+        23571,
+        27746,
+        34551
+       ],
+       "due": "2028-06",
+       "status": "waiting",
+       "actual": null,
+       "actual_source": null,
+       "scored_at": null,
+       "inside_80": null,
+       "wis_log": null,
+       "benchmark_q": null,
+       "benchmark_wis_log": null
+      },
+      {
+       "pointer": "/baseline/by_year",
+       "quantity": "homes permitted under current law in 2028",
+       "year": 2028,
+       "years": [
+        2028
+       ],
+       "forecast_q": [
+        23484,
+        27567,
+        34379
+       ],
+       "due": "2029-06",
+       "status": "waiting",
+       "actual": null,
+       "actual_source": null,
+       "scored_at": null,
+       "inside_80": null,
+       "wis_log": null,
+       "benchmark_q": null,
+       "benchmark_wis_log": null
+      },
+      {
+       "pointer": "/baseline/by_year",
+       "quantity": "homes permitted under current law in 2029",
+       "year": 2029,
+       "years": [
+        2029
+       ],
+       "forecast_q": [
+        23465,
+        27374,
+        34201
+       ],
+       "due": "2030-06",
+       "status": "waiting",
+       "actual": null,
+       "actual_source": null,
+       "scored_at": null,
+       "inside_80": null,
+       "wis_log": null,
+       "benchmark_q": null,
+       "benchmark_wis_log": null
+      },
+      {
+       "pointer": "/baseline/by_year",
+       "quantity": "homes permitted under current law in 2030",
+       "year": 2030,
+       "years": [
+        2030
+       ],
+       "forecast_q": [
+        23460,
+        27591,
+        34212
+       ],
+       "due": "2031-06",
+       "status": "waiting",
+       "actual": null,
+       "actual_source": null,
+       "scored_at": null,
+       "inside_80": null,
+       "wis_log": null,
+       "benchmark_q": null,
+       "benchmark_wis_log": null
+      },
+      {
+       "pointer": "/baseline/by_year",
+       "quantity": "homes permitted under current law in 2031",
+       "year": 2031,
+       "years": [
+        2031
+       ],
+       "forecast_q": [
+        23471,
+        27669,
+        34597
+       ],
+       "due": "2032-06",
+       "status": "waiting",
+       "actual": null,
+       "actual_source": null,
+       "scored_at": null,
+       "inside_80": null,
+       "wis_log": null,
+       "benchmark_q": null,
+       "benchmark_wis_log": null
+      }
+     ]
+    },
     {
      "run_id": "24a8465808ea",
      "file_sha256": "738af7f6cb39f2c59966292ee27cc1cab441da8e85f083ae06c2c6a7ebb2f189",
@@ -7622,6 +9096,39 @@
    "name": "Rhode Island",
    "versions": [
     {
+     "run_id": "ca0134523208",
+     "file_sha256": "bbaa043a13a35aa2fdf9aedaaf0aa596377912f711f5bee0a6fbff0cbde0f0f2",
+     "fixed": "2026-12-12",
+     "items": [
+      {
+       "pointer": "/baseline/five_year_total",
+       "quantity": "homes permitted under current law, five-year total 2027 to 2031",
+       "year": null,
+       "years": [
+        2027,
+        2028,
+        2029,
+        2030,
+        2031
+       ],
+       "forecast_q": [
+        6318,
+        8026,
+        10863
+       ],
+       "due": "2032-06",
+       "status": "waiting",
+       "actual": null,
+       "actual_source": null,
+       "scored_at": null,
+       "inside_80": null,
+       "wis_log": null,
+       "benchmark_q": null,
+       "benchmark_wis_log": null
+      }
+     ]
+    },
+    {
      "run_id": "7ca5f9be3f3d",
      "file_sha256": "c24158751004162f393cd3fa46e3efa2aa20ecdf9f394821c92c589e67e2eea6",
      "fixed": "2026-12-11",
@@ -7792,6 +9299,39 @@
    "abbr": "SC",
    "name": "South Carolina",
    "versions": [
+    {
+     "run_id": "ee71de7d2106",
+     "file_sha256": "2f389ba85d77003b309bc04b02f9c0a6e19879da5720755fe631c7f9ccd95a52",
+     "fixed": "2026-12-12",
+     "items": [
+      {
+       "pointer": "/baseline/five_year_total",
+       "quantity": "homes permitted under current law, five-year total 2027 to 2031",
+       "year": null,
+       "years": [
+        2027,
+        2028,
+        2029,
+        2030,
+        2031
+       ],
+       "forecast_q": [
+        215402,
+        249491,
+        308924
+       ],
+       "due": "2032-06",
+       "status": "waiting",
+       "actual": null,
+       "actual_source": null,
+       "scored_at": null,
+       "inside_80": null,
+       "wis_log": null,
+       "benchmark_q": null,
+       "benchmark_wis_log": null
+      }
+     ]
+    },
     {
      "run_id": "2ff19810b560",
      "file_sha256": "bd9490b1ccefea717ac86c26299b91d5468748a6fb845a3fd32eb3252ab18ef4",
@@ -7964,6 +9504,39 @@
    "name": "South Dakota",
    "versions": [
     {
+     "run_id": "24f45efedb21",
+     "file_sha256": "8af542255dbb6e3949f88dad60600c9dac8d755a677145ace0830aa8eca21f3e",
+     "fixed": "2026-12-12",
+     "items": [
+      {
+       "pointer": "/baseline/five_year_total",
+       "quantity": "homes permitted under current law, five-year total 2027 to 2031",
+       "year": null,
+       "years": [
+        2027,
+        2028,
+        2029,
+        2030,
+        2031
+       ],
+       "forecast_q": [
+        27732,
+        35718,
+        53147
+       ],
+       "due": "2032-06",
+       "status": "waiting",
+       "actual": null,
+       "actual_source": null,
+       "scored_at": null,
+       "inside_80": null,
+       "wis_log": null,
+       "benchmark_q": null,
+       "benchmark_wis_log": null
+      }
+     ]
+    },
+    {
      "run_id": "7099c5631ca1",
      "file_sha256": "4988ae58b1702b7b723424e15ec429ba34d2f7e1688bef8ec3f6f6168bed93ea",
      "fixed": "2026-12-11",
@@ -8134,6 +9707,39 @@
    "abbr": "TN",
    "name": "Tennessee",
    "versions": [
+    {
+     "run_id": "c3f9cbb846e8",
+     "file_sha256": "ed9b60801df6c8d225573dcbf91de152a339a077fb8fc1909e30913e3d69fadb",
+     "fixed": "2026-12-12",
+     "items": [
+      {
+       "pointer": "/baseline/five_year_total",
+       "quantity": "homes permitted under current law, five-year total 2027 to 2031",
+       "year": null,
+       "years": [
+        2027,
+        2028,
+        2029,
+        2030,
+        2031
+       ],
+       "forecast_q": [
+        220698,
+        252952,
+        307535
+       ],
+       "due": "2032-06",
+       "status": "waiting",
+       "actual": null,
+       "actual_source": null,
+       "scored_at": null,
+       "inside_80": null,
+       "wis_log": null,
+       "benchmark_q": null,
+       "benchmark_wis_log": null
+      }
+     ]
+    },
     {
      "run_id": "7988cf5a9fb7",
      "file_sha256": "c20226a58f36f6cfa20f7689068a71ac5ec28962ae592224de6ca8b750ce0e63",
@@ -8306,6 +9912,39 @@
    "name": "Texas",
    "versions": [
     {
+     "run_id": "0cc254a3d03e",
+     "file_sha256": "ea4b911cc830546554709323487dfec71aa839bdcc846a1852d1899674d399c9",
+     "fixed": "2026-12-12",
+     "items": [
+      {
+       "pointer": "/baseline/five_year_total",
+       "quantity": "homes permitted under current law, five-year total 2027 to 2031",
+       "year": null,
+       "years": [
+        2027,
+        2028,
+        2029,
+        2030,
+        2031
+       ],
+       "forecast_q": [
+        1072037,
+        1225441,
+        1495239
+       ],
+       "due": "2032-06",
+       "status": "waiting",
+       "actual": null,
+       "actual_source": null,
+       "scored_at": null,
+       "inside_80": null,
+       "wis_log": null,
+       "benchmark_q": null,
+       "benchmark_wis_log": null
+      }
+     ]
+    },
+    {
      "run_id": "198f5faa7055",
      "file_sha256": "b768ef2854eb412fa05373548703ddd873d2cba3876059553b5bae28e4133d26",
      "fixed": "2026-12-11",
@@ -8476,6 +10115,39 @@
    "abbr": "UT",
    "name": "Utah",
    "versions": [
+    {
+     "run_id": "90218a9287ff",
+     "file_sha256": "2d7e7f29665dda5ed330197eb97e6c4ea61a949f917db48848796827ca2da0a0",
+     "fixed": "2026-12-12",
+     "items": [
+      {
+       "pointer": "/baseline/five_year_total",
+       "quantity": "homes permitted under current law, five-year total 2027 to 2031",
+       "year": null,
+       "years": [
+        2027,
+        2028,
+        2029,
+        2030,
+        2031
+       ],
+       "forecast_q": [
+        113482,
+        141219,
+        194120
+       ],
+       "due": "2032-06",
+       "status": "waiting",
+       "actual": null,
+       "actual_source": null,
+       "scored_at": null,
+       "inside_80": null,
+       "wis_log": null,
+       "benchmark_q": null,
+       "benchmark_wis_log": null
+      }
+     ]
+    },
     {
      "run_id": "8f0906c11346",
      "file_sha256": "7b624f9f231d0a87e1f1206b74bba07cb2dd93282cf6a86d25a479fafe7f13b0",
@@ -8648,6 +10320,39 @@
    "name": "Vermont",
    "versions": [
     {
+     "run_id": "bc258627bdc3",
+     "file_sha256": "9e7699ed62d1428f62a3ed3582f7e94607a285ae50f7d0894cb5d1f3b7421295",
+     "fixed": "2026-12-12",
+     "items": [
+      {
+       "pointer": "/baseline/five_year_total",
+       "quantity": "homes permitted under current law, five-year total 2027 to 2031",
+       "year": null,
+       "years": [
+        2027,
+        2028,
+        2029,
+        2030,
+        2031
+       ],
+       "forecast_q": [
+        10994,
+        14286,
+        22261
+       ],
+       "due": "2032-06",
+       "status": "waiting",
+       "actual": null,
+       "actual_source": null,
+       "scored_at": null,
+       "inside_80": null,
+       "wis_log": null,
+       "benchmark_q": null,
+       "benchmark_wis_log": null
+      }
+     ]
+    },
+    {
      "run_id": "5b96cfdbc658",
      "file_sha256": "0bf7349863df223c6682e18f1d1256c8c0b54fa78e08a23196b58ee31d55753a",
      "fixed": "2026-12-11",
@@ -8818,6 +10523,39 @@
    "abbr": "VA",
    "name": "Virginia",
    "versions": [
+    {
+     "run_id": "f92e76ecb576",
+     "file_sha256": "ffcfba1311480c639a585c62578e8f2413a35cf8f9a4ca78854684bf0bfca4b8",
+     "fixed": "2026-12-12",
+     "items": [
+      {
+       "pointer": "/baseline/five_year_total",
+       "quantity": "homes permitted under current law, five-year total 2027 to 2031",
+       "year": null,
+       "years": [
+        2027,
+        2028,
+        2029,
+        2030,
+        2031
+       ],
+       "forecast_q": [
+        175736,
+        201366,
+        274706
+       ],
+       "due": "2032-06",
+       "status": "waiting",
+       "actual": null,
+       "actual_source": null,
+       "scored_at": null,
+       "inside_80": null,
+       "wis_log": null,
+       "benchmark_q": null,
+       "benchmark_wis_log": null
+      }
+     ]
+    },
     {
      "run_id": "aa6bd60da5ee",
      "file_sha256": "cb07b3ffee828bad03d429c6ca10c5e1b574ed4a7980ee6223651e478ee5d8f6",
@@ -8990,6 +10728,39 @@
    "name": "Washington",
    "versions": [
     {
+     "run_id": "b947329015be",
+     "file_sha256": "87097367f11c32243495d03c6e0b5afe7e7b7d0640ba3e4027048d7742a9e080",
+     "fixed": "2026-12-12",
+     "items": [
+      {
+       "pointer": "/baseline/five_year_total",
+       "quantity": "homes permitted under current law, five-year total 2027 to 2031",
+       "year": null,
+       "years": [
+        2027,
+        2028,
+        2029,
+        2030,
+        2031
+       ],
+       "forecast_q": [
+        170878,
+        204562,
+        265092
+       ],
+       "due": "2032-06",
+       "status": "waiting",
+       "actual": null,
+       "actual_source": null,
+       "scored_at": null,
+       "inside_80": null,
+       "wis_log": null,
+       "benchmark_q": null,
+       "benchmark_wis_log": null
+      }
+     ]
+    },
+    {
      "run_id": "b468d3c71a27",
      "file_sha256": "ed0c4614b61a8a40e09e39447b1280d1fd03ddc2d188daac42c7cfc5abbefcec",
      "fixed": "2026-12-11",
@@ -9160,6 +10931,39 @@
    "abbr": "WV",
    "name": "West Virginia",
    "versions": [
+    {
+     "run_id": "0d12c5d06cb9",
+     "file_sha256": "b83ff5712894369c1bc13e47b9aab3f6dd8da077cc81274c36fd9cad8f2a45e9",
+     "fixed": "2026-12-12",
+     "items": [
+      {
+       "pointer": "/baseline/five_year_total",
+       "quantity": "homes permitted under current law, five-year total 2027 to 2031",
+       "year": null,
+       "years": [
+        2027,
+        2028,
+        2029,
+        2030,
+        2031
+       ],
+       "forecast_q": [
+        18314,
+        22698,
+        31621
+       ],
+       "due": "2032-06",
+       "status": "waiting",
+       "actual": null,
+       "actual_source": null,
+       "scored_at": null,
+       "inside_80": null,
+       "wis_log": null,
+       "benchmark_q": null,
+       "benchmark_wis_log": null
+      }
+     ]
+    },
     {
      "run_id": "4f776cc69482",
      "file_sha256": "0408ae8bc01c4f29b821bc5e3445390f7c3307e37634b6512ffbe877f5cf1f0d",
@@ -9332,6 +11136,39 @@
    "name": "Wisconsin",
    "versions": [
     {
+     "run_id": "aca1c4cabfb0",
+     "file_sha256": "37556317c01bbc1c7171d2937cc15575dc9bf41ce5cb512a1974f3e1d7aa6b8d",
+     "fixed": "2026-12-12",
+     "items": [
+      {
+       "pointer": "/baseline/five_year_total",
+       "quantity": "homes permitted under current law, five-year total 2027 to 2031",
+       "year": null,
+       "years": [
+        2027,
+        2028,
+        2029,
+        2030,
+        2031
+       ],
+       "forecast_q": [
+        118469,
+        138738,
+        183013
+       ],
+       "due": "2032-06",
+       "status": "waiting",
+       "actual": null,
+       "actual_source": null,
+       "scored_at": null,
+       "inside_80": null,
+       "wis_log": null,
+       "benchmark_q": null,
+       "benchmark_wis_log": null
+      }
+     ]
+    },
+    {
      "run_id": "176c008b1ffc",
      "file_sha256": "93fcdcdad306ebb967f95950de11434031c1f65de1b7ed545b85661f94924453",
      "fixed": "2026-12-11",
@@ -9502,6 +11339,39 @@
    "abbr": "WY",
    "name": "Wyoming",
    "versions": [
+    {
+     "run_id": "b613aba3585f",
+     "file_sha256": "308ba47be4b575e8d38e0d969c4625b5e218de8efa5745e731c0386d140fe9ab",
+     "fixed": "2026-12-12",
+     "items": [
+      {
+       "pointer": "/baseline/five_year_total",
+       "quantity": "homes permitted under current law, five-year total 2027 to 2031",
+       "year": null,
+       "years": [
+        2027,
+        2028,
+        2029,
+        2030,
+        2031
+       ],
+       "forecast_q": [
+        8897,
+        12032,
+        20566
+       ],
+       "due": "2032-06",
+       "status": "waiting",
+       "actual": null,
+       "actual_source": null,
+       "scored_at": null,
+       "inside_80": null,
+       "wis_log": null,
+       "benchmark_q": null,
+       "benchmark_wis_log": null
+      }
+     ]
+    },
     {
      "run_id": "1150c28e898a",
      "file_sha256": "ba66b275df19c32c116b2378e18c9285188ba929ded1d19260bc134ca75edfe9",
