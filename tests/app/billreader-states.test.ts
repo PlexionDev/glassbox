@@ -9,7 +9,7 @@ import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { join } from "node:path";
 import { test } from "node:test";
-import { joinLevers, type LeversFile } from "../../app/lib/levers.ts";
+import { LEVER_GROUPS, joinLevers, type LeversFile } from "../../app/lib/levers.ts";
 import { ADU_FEE_WHY, cleanPaste, figureAllowed, figureGate, isHeading, mapBill, type Mapping } from "../../app/lib/billMapper.ts";
 import { matchStoredBill, normalizeBillText, type BillTextsFile } from "../../app/lib/billText.ts";
 
@@ -176,4 +176,21 @@ test("the screens: other states get the clause reading and never a figure; Penns
   assert.match(SRC("vite.config.ts"), /bill: resolve\(root, "bill\/index\.html"\)/);
   assert.match(SRC("src", "components", "hero", "FrontDoor.tsx"), /href=\{`\$\{BASE\}bill\/\?state=\$\{sel\}`\}/);
   for (const s of [page, SRC("bill", "index.html")]) assert.doesNotMatch(s, /[–—]/);
+});
+
+test("the population lever's label names HB 2185's tiers only in Pennsylvania; every other state reads a state-neutral label", () => {
+  const up = SRC("src", "components", "BillUpload.tsx");
+  const pa = (LEVER_GROUPS.find((g) => g.control?.lever === "reach_population")?.label) ?? "";
+  assert.match(pa, /HB 2185's tiers/, "Pennsylvania keeps the label that names its bill");
+  const lit = up.match(/export const NEUTRAL_LABELS: Record<string, string> = (\{[^}]*\});/);
+  assert.ok(lit, "a state-neutral label table");
+  const table = Function(`return ${lit![1]}`)() as Record<string, string>;
+  assert.equal(table.reach_population, "Only towns above a population");
+  for (const v of Object.values(table)) assert.doesNotMatch(v, /\bHB\b|\bSB\b|2185|Pennsylvania/);
+  assert.match(up, /stateName && stateName !== "Pennsylvania" \? NEUTRAL_LABELS\[lever\] \?\? label : label/);
+  // every place the reading prints a lever's name goes through the state-aware label
+  assert.equal((up.match(/<span id=\{id\}>\{leverLabel\(p\.lever!, d\.label, stateName\)\}<\/span>/g) ?? []).length, 2);
+  assert.doesNotMatch(up, /<span id=\{id\}>\{d\.label\}<\/span>/);
+  // the non-PA page passes the state's name into the reading
+  assert.match(up, /idPrefix="cr" stateName=\{stateName\} clausesOnly \/>/);
 });

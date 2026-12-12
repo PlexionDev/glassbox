@@ -38,6 +38,10 @@ export const CLAUSES_ONLY_NOTE = "Results need Pennsylvania's full lever set, wh
 /** Bill reader lane: levers whose stored runs exist for Pennsylvania only (the town population table, the lot-size and
  * single-stair what-if runs, the Philadelphia and Pittsburgh reach, the 14-day approval clock). */
 export const PA_ONLY_LEVERS = new Set(["reach_population", "min_lot_size", "single_stair", "adu_reach", "adu_clock"]);
+/** Lever labels that name a Pennsylvania bill read state-neutral in every other state. */
+export const NEUTRAL_LABELS: Record<string, string> = { reach_population: "Only towns above a population" };
+export const leverLabel = (lever: string, label: string, stateName: string | null): string =>
+  stateName && stateName !== "Pennsylvania" ? NEUTRAL_LABELS[lever] ?? label : label;
 export const paOnlyNote = (stateName: string): string => `The model runs this setting for Pennsylvania only; in ${stateName} it is read and listed, not run.`;
 /** The clause-only reading's count line: what was read, and how much is flagged. */
 export function readingSummary(m: Mapping): string {
@@ -119,8 +123,8 @@ export function MappedBillView({ f, mapping, edits, onEdits, geo, areaName, onOp
               <li key={p.id} className="upl-prop" data-proposal={p.rule}>
                 {d ? <>
                   {clausesOnly
-                    ? <span><span id={id}>{d.label}</span>: {text}</span>
-                    : <label><input type="checkbox" checked={e !== false} onChange={(ev) => set(p.id, ev.target.checked ? (p.value ?? "") : false)} /> <span id={id}>{d.label}</span>: {text}</label>}
+                    ? <span><span id={id}>{leverLabel(p.lever!, d.label, stateName)}</span>: {text}</span>
+                    : <label><input type="checkbox" checked={e !== false} onChange={(ev) => set(p.id, ev.target.checked ? (p.value ?? "") : false)} /> <span id={id}>{leverLabel(p.lever!, d.label, stateName)}</span>: {text}</label>}
                   {!clausesOnly && d.control?.kind === "choice" && e !== false && (
                     <select aria-labelledby={id} value={String(shown)} onChange={(ev) => set(p.id, ev.target.value)}>
                       {flag && <option value={String(shown)} disabled>{text} (not a setting the model holds)</option>}
