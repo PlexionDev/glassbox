@@ -147,7 +147,7 @@ export function OutputsPage() {
         id: "document", topic: view.policy === "current" ? "baseline" : "bills",
         title: `${DOC_KINDS.find((k) => k.id === docKind)?.label ?? "Document"}: Pennsylvania, ${slug(view.geo).replace(/-/g, " ")}, ${view.policy === "current" ? "current law" : view.policy.toUpperCase().replace(/^(HB|SB)(\d+)$/, "$1 $2")}`,
         figure: `${DOC_KINDS.find((k) => k.id === docKind)?.label ?? "Document"} for this area: ${figures} figures, each read from a committed record`,
-        what: "medians and 80% ranges over five years, relative to current law, each checked against its record before the document is shown",
+        what: "medians and ranges over five years, relative to current law, each checked against its record before the document is shown",
         lines: docSourceLines(figuresOf(d), view.geo),
         runIds: [view.policy, "current"].map((k) => (base?.ws as { runs?: Record<string, { run_id: string }> } | undefined)?.runs?.[k]?.run_id).filter((x): x is string => !!x),
       }} />

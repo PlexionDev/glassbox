@@ -78,9 +78,9 @@ export const SPEC: Spec[] = [
     status: "scored", result: ["e196", "/readings/result"],
     figures: [
       { label: "Years counted", template: "{0} to {1}", parts: [["e196fc", "/forecast_quantity/years/0", "year"], ["e196fc", "/forecast_quantity/years/1", "year"]] },
-      { label: "Forecast, 80% range", template: "{0} to {1} homes, middle estimate {2}", parts: [["e196fc", "/forecast_80pct/p10", "int"], ["e196fc", "/forecast_80pct/p90", "int"], ["e196fc", "/forecast_80pct/p50", "int"]] },
+      { label: "Forecast range", template: "{0} to {1} homes, middle estimate {2}", parts: [["e196fc", "/forecast_80pct/p10", "int"], ["e196fc", "/forecast_80pct/p90", "int"], ["e196fc", "/forecast_80pct/p50", "int"]] },
       { label: "Actual", template: "{0} homes", parts: [["e196", "/readings/actual", "int"]] },
-      { label: "Inside the 80% range; inside the 50% range", template: "{0}; {1}", parts: [["e196", "/readings/inside_80pct", "bool"], ["e196", "/readings/inside_50pct", "bool"]] },
+      { label: "Inside the range; inside the 50% range", template: "{0}; {1}", parts: [["e196", "/readings/inside_80pct", "bool"], ["e196", "/readings/inside_50pct", "bool"]] },
       { label: "Range score (lower is better), against a plain no reform range", template: "{0} against {1}", parts: [["e196", "/readings/d083/interval_score_80", "int"], ["e196", "/readings/d083/distribution_benchmark_interval_scores_80/no_reform_baseline_distribution", "int"]] },
     ],
     explain: { label: "Why it failed", template: "Both of its ranges held the actual {0} homes, and its middle estimate, {1}, was closer than the no reform middle estimate, {2}. But its range was wider, so it scored {3} against the no reform range's {4} (lower is better), and the rule written in advance required it to score better.", parts: [["e196", "/readings/actual", "int"], ["e196fc", "/forecast_80pct/p50", "int"], ["e196fc", "/benchmarks/no_reform_baseline_median/value", "int"], ["e196", "/readings/d083/interval_score_80", "int"], ["e196", "/readings/d083/distribution_benchmark_interval_scores_80/no_reform_baseline_distribution", "int"]] },
@@ -109,7 +109,7 @@ export const SPEC: Spec[] = [
     status: "scored", result: ["e192", "/readings/result"],
     figures: [
       { label: "Counties with usable parcel data", template: "{0}", parts: [["e192", "/readings/thresholds/adu/components/F2_n/value", "int"]] },
-      { label: "Counties inside the 80% range: ADU lot size; two to four home lot size", template: "{0}; {1}", parts: [["e192", "/readings/thresholds/adu/components/F2_coverage/value", "pct", 0], ["e192", "/readings/thresholds/mm/components/F2_coverage/value", "pct", 0]] },
+      { label: "Counties inside the range: ADU lot size; two to four home lot size", template: "{0}; {1}", parts: [["e192", "/readings/thresholds/adu/components/F2_coverage/value", "pct", 0], ["e192", "/readings/thresholds/mm/components/F2_coverage/value", "pct", 0]] },
     ],
     takeaway: "The lot size step behind ADU and missing middle results held up on counties it had never seen.",
     caveat: "One state, and few of its counties had usable parcel data.",
@@ -123,10 +123,10 @@ export const SPEC: Spec[] = [
     figures: [
       { label: "Months of this year counted", template: "{0}", parts: [["e189", "/month", "int"]] },
       { label: "Counties scored", template: "{0}", parts: [["e189", "/rows/county", "int"]] },
-      { label: "Counties inside the wider 80% ranges that were being tried", template: "{0}", parts: [["e189", "/county/arms/d336/coverage80", "pct", 1]] },
-      { label: "Counties inside the published 80% ranges", template: "{0}", parts: [["e189", "/county/arms/freeze3/coverage80", "pct", 1]] },
+      { label: "Counties inside the wider ranges that were being tried", template: "{0}", parts: [["e189", "/county/arms/d336/coverage80", "pct", 1]] },
+      { label: "Counties inside the published ranges", template: "{0}", parts: [["e189", "/county/arms/freeze3/coverage80", "pct", 1]] },
     ],
-    takeaway: "One partial year cannot settle it. The wider ranges held more counties than an 80% range should, so they were dropped and the published county ranges were kept.",
+    takeaway: "One partial year cannot settle it. The wider ranges held more counties than the registered target band allows, so they were dropped and the published county ranges were kept.",
     caveat: "Not fully blind: the wider ranges were chosen after an earlier test's result was known.",
     fixed: ["e189reg", "/registered"], read: ["e189start", "/started_utc"], fingerprint: ["e189", "/registration_sha256"],
     files: [["result", SOURCES.e189], ["registration", SOURCES.e189reg]],
@@ -148,10 +148,10 @@ export const SPEC: Spec[] = [
   },
   {
     key: "register_v2_episodes", name: "Past reforms held out of all tuning",
-    asked: "For past state and city reforms kept out of all tuning, did the homes actually permitted fall inside the model's 80% ranges?",
+    asked: "For past state and city reforms kept out of all tuning, did the homes actually permitted fall inside the model's ranges?",
     status: "scored", result: ["card", "/register_v2_episodes/label"],
     figures: [
-      { label: "Inside the 80% range", template: "{0} of {1}", parts: [["card", "/register_v2_episodes/inside_80pct", "int"], ["card", "/register_v2_episodes/scored", "int"]] },
+      { label: "Inside the range", template: "{0} of {1}", parts: [["card", "/register_v2_episodes/inside_80pct", "int"], ["card", "/register_v2_episodes/scored", "int"]] },
       { label: "Cases needed for a verdict", template: "{0}", parts: [["card", "/register_v2_episodes/minimum_for_a_v2_verdict", "int"]] },
     ],
     takeaway: "Most landed inside their ranges and one, Utah's ADU law, fell below. There are too few cases to call the ranges proven.",
@@ -175,7 +175,7 @@ export const SPEC: Spec[] = [
     status: "scored", result: ["card", `${BLIND}/1/verdict`],
     figures: [
       { label: "Years counted", template: "{0} to {1}", parts: [["card", `${BLIND}/1/scored_years/0`, "year"], ["card", `${BLIND}/1/scored_years/4`, "year"]] },
-      { label: "Forecast, 80% range", template: "{0} to {1} homes, middle estimate {2}", parts: [["card", `${BLIND}/1/forecast_80pct/p10`, "int"], ["card", `${BLIND}/1/forecast_80pct/p90`, "int"], ["card", `${BLIND}/1/forecast_80pct/p50`, "int"]] },
+      { label: "Forecast range", template: "{0} to {1} homes, middle estimate {2}", parts: [["card", `${BLIND}/1/forecast_80pct/p10`, "int"], ["card", `${BLIND}/1/forecast_80pct/p90`, "int"], ["card", `${BLIND}/1/forecast_80pct/p50`, "int"]] },
       { label: "Actual", template: "{0} homes", parts: [["card", `${BLIND}/1/actual`, "int"]] },
       { label: "Range score (lower is better), against a plain no reform range", template: "{0} against {1}", parts: [["card", `${BLIND}/1/proper_scores/interval_score_80`, "int"], ["card", `${BLIND}/1/benchmark_interval_scores_80/no_reform_baseline_distribution`, "int"]] },
     ],
@@ -189,7 +189,7 @@ export const SPEC: Spec[] = [
     status: "scored", result: ["card", `${BLIND}/0/verdict`],
     figures: [
       { label: "Years counted", template: "{0} to {1}", parts: [["card", `${BLIND}/0/scored_years/0`, "year"], ["card", `${BLIND}/0/scored_years/4`, "year"]] },
-      { label: "Forecast, 80% range", template: "{0} to {1} homes, middle estimate {2}", parts: [["card", `${BLIND}/0/forecast_80pct/p10`, "int"], ["card", `${BLIND}/0/forecast_80pct/p90`, "int"], ["card", `${BLIND}/0/forecast_80pct/p50`, "int"]] },
+      { label: "Forecast range", template: "{0} to {1} homes, middle estimate {2}", parts: [["card", `${BLIND}/0/forecast_80pct/p10`, "int"], ["card", `${BLIND}/0/forecast_80pct/p90`, "int"], ["card", `${BLIND}/0/forecast_80pct/p50`, "int"]] },
       { label: "Actual", template: "{0} homes", parts: [["card", `${BLIND}/0/actual`, "int"]] },
     ],
     takeaway: "Far fewer homes were permitted than even the low end of the range. City missing middle results may run high.",
@@ -203,7 +203,7 @@ export const SPEC: Spec[] = [
     figures: [
       { label: "Start years", template: "{0} to {1}", parts: [["e181", "/score/origins/0", "year"], ["e181", "/score/origins/1", "year"]] },
       { label: "Range score (lower is better): new split, population split", template: "{0}, {1}", parts: [["e181", "/score/metrics/all_types_rows/candidate/wis", "dp2"], ["e181", "/score/metrics/all_types_rows/benchmark/wis", "dp2"]] },
-      { label: "Places inside the 80% range with the new split", template: "{0}", parts: [["e181", "/score/metrics/all_types_rows/candidate/coverage_80", "pct", 1]] },
+      { label: "Places inside the range with the new split", template: "{0}", parts: [["e181", "/score/metrics/all_types_rows/candidate/coverage_80", "pct", 1]] },
       { label: "Pennsylvania districts where the Senate ADU bill adds more homes than the House ADU bill", template: "{0} of {1}", parts: [["e181", "/score/d229/count", "int"], ["e181", "/score/d229/districts_compared", "int"]] },
     ],
     takeaway: "The district figures in this app use the split that passed.",

@@ -160,7 +160,7 @@ export function coverageLine(sc: ScorecardLike | null): string | null {
     const inside = fig("/county/arms/freeze3/coverage80");
     if (!inside) continue;
     const n = fig("/rows/county"), months = fig("/month");
-    return `Measured so far: ${inside} of ${n ?? "the"} counties scored${months ? ` over the first ${months} months of this year` : ""} fell inside the published 80% county ranges (test record result: ${t.result.text}).`;
+    return `Measured so far: ${inside} of ${n ?? "the"} counties scored${months ? ` over the first ${months} months of this year` : ""} fell inside the published county ranges (test record result: ${t.result.text}).`;
   }
   return null;
 }
@@ -221,7 +221,7 @@ export interface HeroAnswer {
 
 /** The literature benchmark's caveat, as the guided answer shows it (src/components/AnswerCard.tsx). */
 export const ONE_SIGNED = "This range is one-signed by construction: the benchmark never lets added homes raise rents or values, and its upper end of zero also stands for the studies that find little or no rent effect. It is a market-wide average and says nothing about particular neighbourhoods, renters or owners, or income groups.";
-const rangeOf = (q: Quant) => `median ${formatCount(q.p50)}, 80% range ${formatCount(q.p10)} to ${formatCount(q.p90)}`;
+const rangeOf = (q: Quant) => `median ${formatCount(q.p50)}, range ${formatCount(q.p10)} to ${formatCount(q.p90)}`;
 function moreFor(a: AnswersFile, c: Choice, e: Economy): HeroAnswer["more"] {
   const years = a.forecast_years;
   const tOnly = e !== "typical" ? " (typical economy)" : "";

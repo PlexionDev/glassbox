@@ -178,7 +178,7 @@ export async function buildHero(outputsDir: string): Promise<HeroBundle> {
   }
   return {
     schema_version: "0.2",
-    about: `Hero prototype compact extract (app/scripts/build-hero-bundles.ts): medians and 80% ranges copied from existing published run files (model version ${FREEZE.tag}, read from validation/regeneration_record.json), each with its run ID, the run file's SHA-256 and the JSON Pointer read. No model was run.`,
+    about: `Hero prototype compact extract (app/scripts/build-hero-bundles.ts): medians and ranges copied from existing published run files (model version ${FREEZE.tag}, read from validation/regeneration_record.json), each with its run ID, the run file's SHA-256 and the JSON Pointer read. No model was run.`,
     freeze_tag: FREEZE.tag, // D-429: the current freeze, from the regeneration record (lib/freeze.ts)
     model_code_sha256: freezeHash,
     forecast_years: years,

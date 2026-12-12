@@ -76,9 +76,9 @@ export function middleBand(q: [number, number, number], m: CensusMark, scaleMax 
   return {
     max, band, outside,
     lines: {
-      range: "Bar: the 80% range of the simulated futures, with the median as a tick.",
-      mark: `Diamond: the Census-basis estimate, near ${m.text} homes, the same calculation with a Census-basis uptake rate, worked out on the earlier model version${m.earlierMedian ? ` (whose median was ${m.earlierMedian})` : ""} and not rerun on the current one (untested on unseen cases; it ran low on most of the cases checked)${outside ? "; it lies outside the 80% range" : ""}.`,
-      band: "Shaded band: from the Census-basis estimate to the median, where the project reads the true effect as likely lying. Because the estimate comes from the earlier version, read the band as the size of this doubt, not as exact edges. The 80% range shows only the spread of the simulated futures, not this doubt about the method, so it is not the whole uncertainty.",
+      range: "Bar: the range of the simulated futures, with the median as a tick.",
+      mark: `Diamond: the Census-basis estimate, near ${m.text} homes, the same calculation with a Census-basis uptake rate, worked out on the earlier model version${m.earlierMedian ? ` (whose median was ${m.earlierMedian})` : ""} and not rerun on the current one (untested on unseen cases; it ran low on most of the cases checked)${outside ? "; it lies outside the range" : ""}.`,
+      band: "Shaded band: from the Census-basis estimate to the median, where the project reads the true effect as likely lying. Because the estimate comes from the earlier version, read the band as the size of this doubt, not as exact edges. The range shows only the spread of the simulated futures, not this doubt about the method, so it is not the whole uncertainty.",
     },
   };
 }
@@ -119,7 +119,7 @@ export function bustCoverage(f: DisplayFiguresFile | null): { text: string; cite
   if (!ids.every((id) => f.figures[id])) return null;
   const t = (id: string) => f.figures[id]!.text;
   return {
-    text: `In back-tests whose windows ran into a bust, state 80% ranges held ${t("bust_state_y1_5")} of outcomes over years one to five and ${t("bust_state_y2_6")} over years two to six (county ranges ${t("bust_county_y1_5")} and ${t("bust_county_y2_6")}), so in a period that runs into a bust these ranges are likely too narrow. On later start years the state ranges held more.`,
+    text: `In back-tests whose windows ran into a bust, state ranges held ${t("bust_state_y1_5")} of outcomes over years one to five and ${t("bust_state_y2_6")} over years two to six (county ranges ${t("bust_county_y1_5")} and ${t("bust_county_y2_6")}), so in a period that runs into a bust these ranges are likely too narrow. On later start years the state ranges held more.`,
     cites: ids.map((id) => cite(f, id)),
   };
 }

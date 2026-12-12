@@ -174,8 +174,8 @@ test("document charts carry a scale, years, a unit and a key, every figure an an
     assert.match(segsText(ch.note ?? []), /homes permitted a year/);
     const key = (ch.key ?? []).map((k) => segsText(k.segs));
     assert.deepEqual(key.slice(0, 3), ["Single-family, permits counted", "Two to four units, permits counted", "Five or more units, permits counted"]);
-    assert.ok(key.includes("If nothing changes, median") && key.includes("If nothing changes, 80% range"));
-    assert.ok(key.some((k) => /, median$/.test(k) && /^With /.test(k)) && key.some((k) => /^With .*80% range$/.test(k)), "the policy's line and band are in the key");
+    assert.ok(key.includes("If nothing changes, median") && key.includes("If nothing changes, range"));
+    assert.ok(key.some((k) => /, median$/.test(k) && /^With /.test(k)) && key.some((k) => /^With .*, range$/.test(k)), "the policy's line and band are in the key");
     for (const l of ch.over ?? []) assert.ok((l.left ?? 0) >= 0 && (l.left ?? 0) <= 100 && (l.right ?? 0) >= 0 && l.top >= 0 && l.top <= 100, "labels sit on the plot");
   }
   const html = docHtml(build(GEOS[1]!, "hb2185", "report").d, CSS);
@@ -283,7 +283,7 @@ test("the briefing memo keeps the answer, baseline, leans, limits and runs, and 
     const answer = segsText(answerSegs(memo.c));
     const paras = (d: typeof memo.d) => d.blocks.filter((b): b is { b: "p"; segs: Seg[] } => b.b === "p").map((b) => segsText(b.segs));
     assert.ok(paras(memo.d).includes(answer) && paras(report.d).includes(answer), `${tag}: the memo's answer, as in the report`);
-    assert.match(m, /If nothing changes \(current law\): .* homes \(80% range .* to .*\) over five years/, tag);
+    assert.match(m, /If nothing changes \(current law\): .* homes \(range .* to .*\) over five years/, tag);
     assert.match(m, /Homes are Census building permits/, tag);
     const set = caveatSet(memo.c.choice, "typical", mm ? [E191_NOTE] : []);
     if (set) assert.ok(m.includes(set.short.replace(/\s+/g, " ")), `${tag}: short caveat`);

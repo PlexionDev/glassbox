@@ -116,7 +116,7 @@ export function ScopePanel({ geo, areas, levels, level, onLevel, measure, onMeas
           <h3 className="ws-h3" id="ws-rank-title">Ranked: {levelLabel.toLowerCase()} by {m.short.toLowerCase()}</h3>
           <div className="ws-rank-wrap">
             <table className="ws-rank-table" aria-labelledby="ws-rank-title">
-              <thead><tr><th scope="col">#</th><th scope="col">Area</th><th scope="col">{share ? "Share" : "Median"}</th><th scope="col">80% range (P10 to P90)</th></tr></thead>
+              <thead><tr><th scope="col">#</th><th scope="col">Area</th><th scope="col">{share ? "Share" : "Median"}</th><th scope="col">Range (P10 to P90)</th></tr></thead>
               <tbody>
                 {shown.map((r, i) => (
                   <tr key={r.id} className={r.id === selId ? "ws-rank-sel" : undefined} aria-current={r.id === selId ? "true" : undefined}>
@@ -130,7 +130,7 @@ export function ScopePanel({ geo, areas, levels, level, onLevel, measure, onMeas
             </table>
           </div>
           {ranked.length > SHOW && <button type="button" className="ws-more" aria-expanded={all} onClick={() => setAll(!all)}>{all ? `Show the top ${SHOW}` : `Show all ${ranked.length}`}</button>}
-          {measure !== "current" && <p className="ws-note" data-uniform="rank">Ranks follow the medians; where two areas' 80% ranges overlap, their order is not settled. The note under the map says why places differ.</p>}
+          {measure !== "current" && <p className="ws-note" data-uniform="rank">Ranks follow the medians; where two areas' ranges overlap, their order is not settled. The note under the map says why places differ.</p>}
           {share && <p className="ws-note">Share change: the added-homes median over the current-path median (display arithmetic on two published medians). The runs carry no range for the share, so none is shown.</p>}
           <p className="ws-note">Hover a figure for its file and pointer.</p>
           <PanelSources panel="ranked" lines={[`Source: ${source}`]} />

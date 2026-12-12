@@ -262,10 +262,10 @@ test("every area kind shows the four stages with plain labels, ranges, step rows
           assert.equal(st[3]!.label, "Homes likely to be built in five years");
           assert.equal(st[1]!.rows.length, 6);
           assert.deepEqual(st[1]!.rows.map((r) => r.name), ["deed rules", "room on the lot", "flood zone", "historic district review", "sewer", "protected land"]);
-          for (const r of st[1]!.rows.filter((x) => x.applies)) assert.ok(r.basis.length > 0 && /80% range/.test(r.text), `${areaPath(a)} ${r.id}`);
+          for (const r of st[1]!.rows.filter((x) => x.applies)) assert.ok(r.basis.length > 0 && /\brange [\d,]+ to [\d,]+/.test(r.text), `${areaPath(a)} ${r.id}`);
           for (const x of st) assert.ok(x.src.length > 3, `${areaPath(a)} ${x.id}: no source`);
           const reached = fa.bills[bill as "hb2186"]!.settings[key]!.reach !== "not_reached";
-          if (reached) for (const x of [st[0]!, st[1]!, st[3]!]) assert.match(x.headline, /homes \(80% range [\d,]+ to [\d,]+\)/);
+          if (reached) for (const x of [st[0]!, st[1]!, st[3]!]) assert.match(x.headline, /homes \(range [\d,]+ to [\d,]+\)/);
           else assert.match(st[0]!.headline, /^0 homes: .+ does not reach /);
           if (a.kind === "municipality" || a.kind === "house" || a.kind === "senate") assert.ok(st[1]!.rows.filter((r) => r.applies).every((r) => /county rate/.test(r.basis)));
         }
@@ -288,7 +288,7 @@ test("ruling 4: unless the Pencils test passed with its record, the observed mea
         assert.equal(st.observed, true);
         assert.equal(st.homes, null);
         assert.ok(!JSON.stringify(st).includes(STAGE_TEXT.pencils.label), "the modelled label shows");
-        assert.ok(!/80% range/.test(st.headline), "a modelled range shows");
+        assert.ok(!/\(range [\d,]+ to/.test(st.headline), "a modelled range shows");
         assert.match(st.headline, new RegExp(`${s.pi.observed.first_year} to ${s.pi.observed.last_year}`));
         // coordinator ruling after D-396: the test is named in plain words on screen ("the builder test"); its code stays in the sources view
         assert.ok(st.notes.some((n) => n.text.includes("(the builder test)") && !/\bE-\d/.test(n.text) && /#\/registration$/.test(n.src ?? "")), "the registration is named in plain words, its pointer kept");
@@ -298,7 +298,7 @@ test("ruling 4: unless the Pencils test passed with its record, the observed mea
         assert.equal(st.label, STAGE_TEXT.pencils.label);
         assert.equal(st.observed, false);
         const reached = fa.bills.hb2186!.settings.official!.reach !== "not_reached";
-        if (reached) assert.match(st.headline, /80% range/);
+        if (reached) assert.match(st.headline, /\(range [\d,]+ to/);
         else { assert.match(st.headline, /^0 homes: .+ does not reach /); assert.equal(st.detail, null); }
       }
       // after a pass, an area with no modelled block says so, not "has not passed"
@@ -523,8 +523,8 @@ test("D-396 M6: homes added are the headline, the gross count the detail, and th
   assert.ok(p.ok);
   const [u, f] = p.view.stages;
   const fc = (n: number) => n.toLocaleString("en-US");
-  assert.equal(u!.headline, `${fc(b.unlocked.homes.p50)} homes (80% range ${fc(b.unlocked.homes.p10)} to ${fc(b.unlocked.homes.p90)}) added`);
-  assert.match(u!.detail ?? "", new RegExp(`; ${fc(gross.p50)} homes \\(80% range ${fc(gross.p10)} to ${fc(gross.p90)}\\) in all, including the existing house$`));
+  assert.equal(u!.headline, `${fc(b.unlocked.homes.p50)} homes (range ${fc(b.unlocked.homes.p10)} to ${fc(b.unlocked.homes.p90)}) added`);
+  assert.match(u!.detail ?? "", new RegExp(`; ${fc(gross.p50)} homes \\(range ${fc(gross.p10)} to ${fc(gross.p90)}\\) in all, including the existing house$`));
   assert.deepEqual(u!.notes.map((n) => n.text), ["Lots estimated from a fixture note."]);
   assert.match(f!.headline, / added$/);
   assert.doesNotMatch(f!.detail ?? "", /in all/, "a gross count equal to the added count is not repeated");
@@ -534,8 +534,8 @@ test("D-396 M6: the generated report uses the screen's headline, gross detail an
   const { render } = await import("../../app/scripts/build-outputs.ts");
   const text = (geo: { kind: "county" | "house"; id: string }) => render({ geo, policy: "hb2185", economy: "typical", user: {} } as never, "report").html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
   const t = text({ kind: "county", id: "42003" });
-  assert.match(t, /Homes the bill allows(?: \(basis: [^)]*\))?: [\d,]+ homes \( ?80% range [\d,]+ to [\d,]+ ?\) added, on /);
-  assert.match(t, /homes \( ?80% range [\d,]+ to [\d,]+ ?\) in all, including the existing house/);
+  assert.match(t, /Homes the bill allows(?: \(basis: [^)]*\))?: [\d,]+ homes \( ?range [\d,]+ to [\d,]+ ?\) added, on /);
+  assert.match(t, /homes \( ?range [\d,]+ to [\d,]+ ?\) in all, including the existing house/);
   assert.match(t, /Lots estimated from /);
   // D-401: Adams, Jefferson and House 91 are observed zeros reported by the county permit office, with its note
   for (const geo of [{ kind: "county" as const, id: "42001" }, { kind: "county" as const, id: "42065" }, { kind: "house" as const, id: "091" }]) {

@@ -7,7 +7,7 @@ Policy lever brief (one variant shown; others in the run JSON) · Glassbox · ru
 
 ## Bottom line
 
-**Relative to no conversion programme, the central estimate is no added homes. The <span class="k" data-lit="interval">80%</span> range is <span class="n" data-src="run" data-path="/office_conversion_scenario/homes_added_by_programme/increment_vs_baseline/five_year_total/p10" data-rule="sig2">0</span> to <span class="n" data-src="run" data-path="/office_conversion_scenario/homes_added_by_programme/increment_vs_baseline/five_year_total/p90" data-rule="sig2">56</span> homes in Pennsylvania over <span class="n" data-src="run" data-path="/forecast_years/0" data-rule="exact">2027</span> to <span class="n" data-src="run" data-path="/forecast_years/4" data-rule="exact">2031</span> with a capped gap grant for office-to-residential conversion (not building permits).**
+**Relative to no conversion programme, the central estimate is no added homes. The range is <span class="n" data-src="run" data-path="/office_conversion_scenario/homes_added_by_programme/increment_vs_baseline/five_year_total/p10" data-rule="sig2">0</span> to <span class="n" data-src="run" data-path="/office_conversion_scenario/homes_added_by_programme/increment_vs_baseline/five_year_total/p90" data-rule="sig2">56</span> homes in Pennsylvania over <span class="n" data-src="run" data-path="/forecast_years/0" data-rule="exact">2027</span> to <span class="n" data-src="run" data-path="/forecast_years/4" data-rule="exact">2031</span> with a capped gap grant for office-to-residential conversion (not building permits).**
 
 
 
@@ -43,7 +43,7 @@ Eligible lots by county, demand absorption, values, costs and every county's inc
 
 ### Where the homes come from (largest five counties by central estimate)
 
-| County | <span class="k" data-lit="interval">80%</span> range | Central |
+| County | Range | Central |
 | --- | ---: | ---: |
 | <span class="n" data-src="run" data-path="/office_conversion_scenario/homes_added_by_programme/counties/0/name" data-rule="str">Allegheny County</span> | <span class="n" data-src="run" data-path="/office_conversion_scenario/homes_added_by_programme/counties/0/five_year_total/p10" data-rule="sig2">0</span> to <span class="n" data-src="run" data-path="/office_conversion_scenario/homes_added_by_programme/counties/0/five_year_total/p90" data-rule="sig2">56</span> | <span class="n" data-src="run" data-path="/office_conversion_scenario/homes_added_by_programme/counties/0/five_year_total/p50" data-rule="sig2">0</span> |
 
@@ -73,7 +73,7 @@ Its stated central value is <span class="n" data-src="med" data-path="/parameter
 
 ### Other readings of the lever (same run)
 
-| Variant | <span class="k" data-lit="interval">80%</span> range | Central |
+| Variant | Range | Central |
 | --- | ---: | ---: |
 | <code><span class="n" data-src="run" data-path="/office_conversion_scenario/other_variants/0/variant" data-rule="str">market</span></code> | <span class="n" data-src="run" data-path="/office_conversion_scenario/other_variants/0/homes_added_by_programme/p10" data-rule="sig2">0</span> to <span class="n" data-src="run" data-path="/office_conversion_scenario/other_variants/0/homes_added_by_programme/p90" data-rule="sig2">0</span> | <span class="n" data-src="run" data-path="/office_conversion_scenario/other_variants/0/homes_added_by_programme/p50" data-rule="sig2">0</span> |
 | <code><span class="n" data-src="run" data-path="/office_conversion_scenario/other_variants/1/variant" data-rule="str">budget_pdcp</span></code> | <span class="n" data-src="run" data-path="/office_conversion_scenario/other_variants/1/homes_added_by_programme/p10" data-rule="sig2">120</span> to <span class="n" data-src="run" data-path="/office_conversion_scenario/other_variants/1/homes_added_by_programme/p90" data-rule="sig2">280</span> | <span class="n" data-src="run" data-path="/office_conversion_scenario/other_variants/1/homes_added_by_programme/p50" data-rule="sig2">170</span> |

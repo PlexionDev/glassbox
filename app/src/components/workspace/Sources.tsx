@@ -22,21 +22,21 @@ export function GlobalSourcesToggle() {
 
 /** What each panel's sources describe when the panel does not say: its plain title, what the figures are, and the method. */
 export const PANELS: Record<string, { title: string; what: string; topic: MethodTopic }> = {
-  answer: { title: "The answer", what: "median and 80% range of homes likely permitted over five years, relative to current law", topic: "reform" },
+  answer: { title: "The answer", what: "median and range of homes likely permitted over five years, relative to current law", topic: "reform" },
   timeline: { title: "Permits by year", what: "homes authorized by building permits each year, with the run's yearly path ahead", topic: "history" },
-  five: { title: "Five-year results", what: "median and 80% range over five years, relative to current law", topic: "reform" },
-  policy: { title: "Policy options", what: "added homes under the bill's lever settings, median and 80% range over five years", topic: "levers" },
-  levers: { title: "Policy lever results", what: "added homes under each lever setting, median and 80% range over five years, relative to current law", topic: "levers" },
+  five: { title: "Five-year results", what: "median and range over five years, relative to current law", topic: "reform" },
+  policy: { title: "Policy options", what: "added homes under the bill's lever settings, median and range over five years", topic: "levers" },
+  levers: { title: "Policy lever results", what: "added homes under each lever setting, median and range over five years, relative to current law", topic: "levers" },
   map: { title: "Map shading", what: "each area's median over five years, shaded in fixed classes", topic: "reform" },
-  funnel: { title: "From homes allowed to homes likely permitted", what: "each stage's median and 80% range over five years", topic: "funnel" },
-  "funnel-f5": { title: "From homes allowed to homes likely permitted", what: "each stage's median and 80% range over five years", topic: "funnel" },
-  outputs: { title: "Figures for download", what: "the area's stored medians and 80% ranges, with their sources", topic: "reform" },
+  funnel: { title: "From homes allowed to homes likely permitted", what: "each stage's median and range over five years", topic: "funnel" },
+  "funnel-f5": { title: "From homes allowed to homes likely permitted", what: "each stage's median and range over five years", topic: "funnel" },
+  outputs: { title: "Figures for download", what: "the area's stored medians and ranges, with their sources", topic: "reform" },
   results: { title: "How well the method has done", what: "tests registered before scoring and scored once", topic: "validation" },
   ranked: { title: "Areas ranked", what: "each area's median added homes over five years", topic: "reform" },
-  fiscal: { title: "Public budgets", what: "yearly revenue and service costs by level of government, median and 80% range", topic: "fiscal" },
+  fiscal: { title: "Public budgets", what: "yearly revenue and service costs by level of government, median and range", topic: "fiscal" },
   market: { title: "Market conditions now", what: "public national signals as published, context only", topic: "market" },
   "nh-pencils": { title: "Small buildings permitted", what: "buildings of two to four homes permitted over the last five years (observed)", topic: "nh" },
-  "combined-bills": { title: "Bills combined", what: "each bill alone, the bills together and their interaction, median and 80% range over five years", topic: "combined" },
+  "combined-bills": { title: "Bills combined", what: "each bill alone, the bills together and their interaction, median and range over five years", topic: "combined" },
 };
 
 /**

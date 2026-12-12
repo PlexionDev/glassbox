@@ -76,7 +76,7 @@ export function ShowMath({ answers, focus, onClose }: { answers: AnswersFile; fo
             <div className="table-wrap">
               <table className="data-table">
                 <caption>Counties adding the most (each county's own range; county medians do not add to the state median)</caption>
-                <thead><tr><th scope="col">County</th><th scope="col" className="num">80% range</th><th scope="col" className="num">Median</th></tr></thead>
+                <thead><tr><th scope="col">County</th><th scope="col" className="num">Range</th><th scope="col" className="num">Median</th></tr></thead>
                 <tbody>
                   {c.top_counties.map((t) => (
                     <tr key={t.name}><th scope="row">{t.name}</th><td className="num">{formatCount(t.five_year.p10)} to {formatCount(t.five_year.p90)}</td><td className="num">{formatCount(t.five_year.p50)}</td></tr>
@@ -90,7 +90,7 @@ export function ShowMath({ answers, focus, onClose }: { answers: AnswersFile; fo
             id: `math-${c.id}`,
             title: `${c.label}, ${answers.state}`,
             figure: `${focus.value}, the ${focus.label}`,
-            what: `median and 80% range of ${c.cost_only ? "added homes from the cost saving alone" : "added homes likely permitted"} over five years, ${periodLabel(answers.forecast_years)}, relative to current law, ${answers.state}`,
+            what: `median and range of ${c.cost_only ? "added homes from the cost saving alone" : "added homes likely permitted"} over five years, ${periodLabel(answers.forecast_years)}, relative to current law, ${answers.state}`,
             topic: c.kind === "bill" ? "bills" : "reform",
             lines: [`published run ${run.run_id}`, `bundles/${answers.state_abbr.toLowerCase()}/answers.json#/choices/${answers.choices.indexOf(c)}/math`],
             runIds: [run.run_id],

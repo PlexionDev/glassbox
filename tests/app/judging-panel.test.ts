@@ -44,7 +44,7 @@ test("3. a district at 0 says why, from the funnel's own figures; nothing invent
   assert.match(zeroReason({ reach: "reached", unlocked: { lots: q(0, 0, 0) } }, "HB 2186")!, /^Why 0: the model finds no lots here that HB 2186 makes eligible/);
   assert.match(zeroReason({ reach: "reached", unlocked: { lots: q(10, 40, 90) }, fits: { lots: q(0, 0, 3) } }, "HB 2186")!, /none has room/);
   assert.match(zeroReason({ reach: "reached", unlocked: { lots: q(300, 1313, 2311) }, fits: { lots: q(53, 916, 2060) }, likely_built: { homes: q(0, 0, 9) } }, "HB 2186")!,
-    /a median 916 eligible lots here have room, but the share likely to build within five years puts the middle estimate at 0 \(80% range 0 to 9 homes\)\./);
+    /a median 916 eligible lots here have room, but the share likely to build within five years puts the middle estimate at 0 \(range 0 to 9 homes\)\./);
   assert.equal(zeroReason({ reach: "not_reached" }, "HB 2186"), null, "the card already says Not reached");
   assert.equal(zeroReason(null, "HB 2186"), null);
   // House District 181 (Philadelphia) under HB 2186: the committed file gives lots that fit and a 0 middle

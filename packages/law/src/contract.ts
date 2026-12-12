@@ -190,7 +190,7 @@ export function impactSection(bundle: RunBundleRef | null | undefined): string[]
   if (bundle.results.masked) return [head, "Impact: withheld under the no-inspection rule (D-157); results hash " + bundle.results.results_sha256.slice(0, 12) + "."];
   const r = bundle.results;
   return [head,
-    `Baseline, five years, relative to current law: ${fmt(r.baseline_five_year_total.p50)} homes (80% range ${fmt(r.baseline_five_year_total.p10)} to ${fmt(r.baseline_five_year_total.p90)}).`,
-    ...r.scenarios.map((s) => `${s.scenario}: ${fmt(s.five_year_total.p50)} more homes than the baseline (80% range ${fmt(s.five_year_total.p10)} to ${fmt(s.five_year_total.p90)}).`),
+    `Baseline, five years, relative to current law: ${fmt(r.baseline_five_year_total.p50)} homes (range ${fmt(r.baseline_five_year_total.p10)} to ${fmt(r.baseline_five_year_total.p90)}).`,
+    ...r.scenarios.map((s) => `${s.scenario}: ${fmt(s.five_year_total.p50)} more homes than the baseline (range ${fmt(s.five_year_total.p10)} to ${fmt(s.five_year_total.p90)}).`),
     `Reproduce: ${bundle.command}`];
 }

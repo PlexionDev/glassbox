@@ -91,7 +91,7 @@ function download(name: string, text: string) {
   a.href = url; a.download = name; a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
-const qText = (q: Q | null) => q ? <><strong>{formatCount(q[1])}</strong> homes (80% range {formatCount(q[0])} to {formatCount(q[2])})</> : <span className="ws-na">{NOT_AVAILABLE}</span>;
+const qText = (q: Q | null) => q ? <><strong>{formatCount(q[1])}</strong> homes (range {formatCount(q[0])} to {formatCount(q[2])})</> : <span className="ws-na">{NOT_AVAILABLE}</span>;
 
 /**
  * Front lane (Paul, 2026-12-10): an address naming a state the workspace does not have (/workspace/?state=NJ) used to
@@ -296,7 +296,7 @@ function WorkspaceView() {
   const picked = nationalPick ? rows.find((r) => r.id === nationalPick) ?? null : null;
   const pickedCurrent = nationalPick ? stateRows(hero, ws, nh, st, view.policy, "typical", "current").find((r) => r.id === nationalPick) ?? null : null;
   const levelNote = level === "states"
-    ? `National view: each state's current path comes from its published run (typical economy). Added homes are shown only for ${st === "PA" ? "Pennsylvania's bills in Pennsylvania" : "New Hampshire's benchmarks in New Hampshire"}; other states read "${NOT_AVAILABLE}". Click Pennsylvania or New Hampshire to open its workspace.${picked ? ` ${picked.name}: current path over five years (typical economy) ${pickedCurrent?.q ? `${formatCount(pickedCurrent.q[1])} homes (80% range ${formatCount(pickedCurrent.q[0])} to ${formatCount(pickedCurrent.q[2])})` : NOT_AVAILABLE}; its counties, districts and bills are not in the workspace (${NOT_AVAILABLE}).` : ""}`
+    ? `National view: each state's current path comes from its published run (typical economy). Added homes are shown only for ${st === "PA" ? "Pennsylvania's bills in Pennsylvania" : "New Hampshire's benchmarks in New Hampshire"}; other states read "${NOT_AVAILABLE}". Click Pennsylvania or New Hampshire to open its workspace.${picked ? ` ${picked.name}: current path over five years (typical economy) ${pickedCurrent?.q ? `${formatCount(pickedCurrent.q[1])} homes (range ${formatCount(pickedCurrent.q[0])} to ${formatCount(pickedCurrent.q[2])})` : NOT_AVAILABLE}; its counties, districts and bills are not in the workspace (${NOT_AVAILABLE}).` : ""}`
     : st === "NH" ? `New Hampshire counties: ${NOT_AVAILABLE} (the committed bundles carry no county figures or county shapes for it). Districts carry added homes under the ADU and missing-middle benchmarks, typical economy.` : null;
   const context = `${MEASURES.find((m) => m.id === measure)!.short}, ${period}${measure === "current" ? "" : `, ${policyLabel ?? "no bill chosen"}`}, ${ECONOMY_LABEL[view.economy].toLowerCase()} economy. ${yours && measure !== "current" ? `Your assumptions (${resolved.kind === "approximate" ? "approximate; " : ""}untested combination).` : "Official figures (published runs; no assumption changed)."}`;
 
@@ -338,7 +338,7 @@ function WorkspaceView() {
   const fig = (c: Cite | null, what: string) => {
     const q = triple(c);
     if (!q) return <span className="ws-na">{na && what !== "current law, five years" ? <span data-not-available="figure">{na}</span> : NOT_AVAILABLE}</span>;
-    return <span className="ws-fig" title={namedCodes(`${what}: ${citeSource(wsE, c)}`)} data-src={citeSource(wsE, c)}><strong>{formatCount(q[1])}</strong> homes (80% range {formatCount(q[0])} to {formatCount(q[2])})</span>;
+    return <span className="ws-fig" title={namedCodes(`${what}: ${citeSource(wsE, c)}`)} data-src={citeSource(wsE, c)}><strong>{formatCount(q[1])}</strong> homes (range {formatCount(q[0])} to {formatCount(q[2])})</span>;
   };
   const areaOptions = view.geo.kind === "state" ? [] : places.filter((p) => p.kind === view.geo.kind);
   const read = (s: string) => `Read for ${name}: ${s}`;
@@ -491,7 +491,7 @@ function WorkspaceView() {
           {knownLines?.facts && choice && view.geo.kind === "state" && !yours && zoningLine(choice) && <p className="ws-conf" data-zoning="borrowed">{zoningLine(choice)}</p>}
         </div>
         {districtNote && <p className="ws-note">{districtNote}</p>}
-        <PanelSources panel="answer" steps={choice && view.geo.kind === "state" && !yours ? choice.math.steps : undefined} assumptions={choice && view.geo.kind === "state" && !yours ? choice.assumptions : undefined} figure={typeof answer === "string" ? answer : undefined} title={`${name}: ${policyLabel ?? "current law"}`} topic={choice ? "reform" : "baseline"} what={choice ? `median and 80% range of added homes likely permitted over five years (${period}), relative to current law, ${ECONOMY_LABEL[view.economy].toLowerCase()} economy` : `median and 80% range of homes likely permitted over five years (${period}) under current law, ${ECONOMY_LABEL[view.economy].toLowerCase()} economy`} lines={[answerSrc ? `Figure: ${answerSrc}` : null, choice ? `What is known: wording rules in app/display_rules.json (known_facts); grades in bundles/${st.toLowerCase()}/answers.json#/choices` : null]} codes={[...(choice?.sensitivity_note ? ["D-287"] : []), ...(isMiddle(view.policy) ? ["E-191", "D-347"] : []), ...(district && st === "PA" ? ["E-181"] : [])]} />
+        <PanelSources panel="answer" steps={choice && view.geo.kind === "state" && !yours ? choice.math.steps : undefined} assumptions={choice && view.geo.kind === "state" && !yours ? choice.assumptions : undefined} figure={typeof answer === "string" ? answer : undefined} title={`${name}: ${policyLabel ?? "current law"}`} topic={choice ? "reform" : "baseline"} what={choice ? `median and range of added homes likely permitted over five years (${period}), relative to current law, ${ECONOMY_LABEL[view.economy].toLowerCase()} economy` : `median and range of homes likely permitted over five years (${period}) under current law, ${ECONOMY_LABEL[view.economy].toLowerCase()} economy`} lines={[answerSrc ? `Figure: ${answerSrc}` : null, choice ? `What is known: wording rules in app/display_rules.json (known_facts); grades in bundles/${st.toLowerCase()}/answers.json#/choices` : null]} codes={[...(choice?.sensitivity_note ? ["D-287"] : []), ...(isMiddle(view.policy) ? ["E-191", "D-347"] : []), ...(district && st === "PA" ? ["E-181"] : [])]} />
       </section>
 
       <section className="ws-card ws-market" id="ws-market" aria-labelledby="ws-market-title">
@@ -507,7 +507,7 @@ function WorkspaceView() {
             const economyNote = view.economy !== "typical" && view.geo.kind !== "state" ? `Year by year under ${view.economy === "expansion" ? "an expansion" : "a downturn"}: no year-by-year figures for counties and districts (the runs carry their figures for the typical economy only; year-by-year paths under each economy are statewide).`
               : yours && !forecast?.withPolicyByYear && choice ? "Year by year under your assumptions: stored for the state only, and only at stored settings; the five-year figures are in the box." : null;
             return <>
-              <p className="ws-sub">History: Census building permits, {hist.years[0]} to {hist.years[hist.years.length - 1]}, by building type{view.geo.kind === "state" ? " (sum of the county files)" : view.geo.kind === "county" ? "" : " (place files allocated to districts by where homes were built)"}. Path: {period}, if nothing changes{policyLabel ? (forecast?.withPolicyByYear ? `, and with ${policyLabel}${yoursTag} (each line with its own 80% range from the simulated futures)` : `, and added homes under ${policyLabel}${yoursTag} over five years`) : ""}; {ECONOMY_LABEL[view.economy].toLowerCase()} economy. ADUs: {hist.adu}.</p>
+              <p className="ws-sub">History: Census building permits, {hist.years[0]} to {hist.years[hist.years.length - 1]}, by building type{view.geo.kind === "state" ? " (sum of the county files)" : view.geo.kind === "county" ? "" : " (place files allocated to districts by where homes were built)"}. Path: {period}, if nothing changes{policyLabel ? (forecast?.withPolicyByYear ? `, and with ${policyLabel}${yoursTag} (each line with its own range from the simulated futures)` : `, and added homes under ${policyLabel}${yoursTag} over five years`) : ""}; {ECONOMY_LABEL[view.economy].toLowerCase()} economy. ADUs: {hist.adu}.</p>
               {yours && badge}
               <Timeline history={history} forecast={forecast} w={wsE} from={view.from} to={view.to} onZoom={(from, to) => set({ from, to })} reach={reach} uncertainWhere={reachReading?.cities ?? null}
                 policyLabel={policyLabel ? `${policyLabel}${yoursTag}` : null} typeLabels={hist.types} economyNote={economyNote} />

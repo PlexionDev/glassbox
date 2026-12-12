@@ -43,7 +43,7 @@ const plainText = (where: string, s: string) => {
 
 // ---------------------------------------------------------------- wording branches
 
-test("range line: the 80% range as a statement about the simulated futures, not a promised hit rate", () => {
+test("range line: the range as a statement about the simulated futures, not a promised hit rate", () => {
   assert.equal(rangeFact({ p10: 4583, p90: 14160 }), "Between 4,583 and 14,160 in four of every five of the model's simulated futures.");
   assert.equal(RANGE_CHANCE, "in four of every five of the model's simulated futures");
 });
@@ -305,7 +305,7 @@ test("the fee response is read from the published run, never typed: one figure e
   assert.deepEqual([m!.text, lo!.text, hi!.text], [q.p50, q.p10, q.p90].map((v: number) => v.toFixed(2)));
   const fee = LEVER_GROUPS.find((d) => d.id === "fee_amount")!;
   assert.ok(fee.evidence.includes("{fee_response}"), "the lever's text holds no typed figure");
-  assert.equal(leverEvidence(fee, FIGS), fee.evidence.replace("{fee_response}", `median ${q.p50.toFixed(2)}% more homes per 1% cut, 80% range ${q.p10.toFixed(2)} to ${q.p90.toFixed(2)}, in the published run`));
+  assert.equal(leverEvidence(fee, FIGS), fee.evidence.replace("{fee_response}", `median ${q.p50.toFixed(2)}% more homes per 1% cut, range ${q.p10.toFixed(2)} to ${q.p90.toFixed(2)}, in the published run`));
   assert.doesNotMatch(leverEvidence(fee, null), /\{|\d\.\d\d,/);
   const src = readFileSync(join(ROOT, "app/lib/levers.ts"), "utf8");
   assert.doesNotMatch(src, /about 1\.6\b/, "the hard-coded response is gone");

@@ -13,6 +13,7 @@
  */
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
+import { plainRange } from "../lib/knownFacts.ts";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { ROOT } from "./lever-grid.ts";
@@ -21,7 +22,11 @@ import type { AccuracyFile, AccuracyItem } from "../lib/accuracy.ts";
 const SRC = "validation/calibration_card.json";
 const OUT = join(ROOT, "app", "public", "bundles", "accuracy.json");
 type Json = Record<string, unknown>;
-const pick = (o: Json, keys: string[]) => Object.fromEntries(keys.filter((k) => o[k] !== undefined).map((k) => [k, o[k]]));
+// Range words (Paul's ruling, 2026-12-11): stored text is copied in the range words ("80% range" becomes "range"); every
+// number and flag is copied as stored. tools/brief_check.py applies the same rule before comparing with the card.
+const plainDeep = (x: unknown): unknown => typeof x === "string" ? plainRange(x) : Array.isArray(x) ? x.map(plainDeep)
+  : x && typeof x === "object" ? Object.fromEntries(Object.entries(x as Json).map(([k, v]) => [k, plainDeep(v)])) : x;
+const pick = (o: Json, keys: string[]) => Object.fromEntries(keys.filter((k) => o[k] !== undefined).map((k) => [k, plainDeep(o[k])]));
 
 export function buildAccuracy(): AccuracyFile {
   const buf = readFileSync(join(ROOT, SRC));
@@ -42,7 +47,7 @@ export function buildAccuracy(): AccuracyFile {
   (rec.rows as Json[]).forEach((r, i) => items.push({ kind: "record", id: String(r.id), ptr: `/accuracy_record/rows/${i}`,
     value: pick(r, ["id", "role", "kind", "scored_first", "scored_last", "scored_window", "inside_80pct", "interval_score_80", "verdict", "freeze3_coverage", "freeze3", "county_rows", "states", "naive_benchmark", "source"]) }));
   return {
-    about: "Accuracy rows for the workspace, copied as stored from the approved calibration card by app/scripts/build-accuracy.ts; each item names the JSON Pointer it was read from.",
+    about: "Accuracy rows for the workspace, copied as stored from the approved calibration card by app/scripts/build-accuracy.ts (text in the range words: a range is called a range); each item names the JSON Pointer it was read from.",
     decision: "D-350",
     source: { path: SRC, sha256: createHash("sha256").update(buf).digest("hex"), approved: "D-285" },
     items,

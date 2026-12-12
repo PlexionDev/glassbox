@@ -34,7 +34,7 @@ export function BaselineLawsPanel({ abbr }: { abbr: string }) {
       <p className="step-note">{b.rule}</p>
       <p className="step-note"><strong>{b.not_validated}</strong></p>
       <div className="table-wrap"><table className="data-table">
-        <caption>Current-law path over five years, by part (median, 80% range)</caption>
+        <caption>Current-law path over five years, by part (median, range)</caption>
         <tbody>
           <tr><th scope="row">{b.trend.label}</th><td className="num"><Range c={b.trend.five_year} /></td></tr>
           {b.laws.filter((l) => l.part).map((l) => <tr key={l.id}><th scope="row">{l.law} <span className="step-note">({l.citation})</span></th><td className="num"><Range c={l.part} /></td></tr>)}

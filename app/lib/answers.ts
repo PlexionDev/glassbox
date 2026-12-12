@@ -12,7 +12,7 @@
  * Inputs/outputs: plain JSON values; no I/O.
  */
 import { formatCount } from "./stats.ts";
-import { plainReason } from "./knownFacts.ts";
+import { plainReason, RANGE_CHANCE, RANGE_HIGH, RANGE_LOW } from "./knownFacts.ts";
 
 export const ANSWERS_SCHEMA_MAJOR = 0;
 
@@ -404,10 +404,10 @@ export function answerParts(a: AnswersFile, c: Choice, e: Economy): Part[] | nul
   const q = r.five_year;
   const what = c.cost_only ? "Additional homes likely to be permitted from the cost saving alone" : "Additional homes likely to be permitted";
   return [
-    `${what} over ${periodLabel(a.forecast_years)} under ${under}${standIn}, relative to current law: 80% range `,
-    { figure: formatCount(q.p10), label: "low end of the 80% range (P10)" }, " to ", { figure: formatCount(q.p90), label: "high end of the 80% range (P90)" },
+    `${what} over ${periodLabel(a.forecast_years)} under ${under}${standIn}, relative to current law: range `,
+    { figure: formatCount(q.p10), label: `${RANGE_LOW} (P10)` }, " to ", { figure: formatCount(q.p90), label: `${RANGE_HIGH} (P90)` },
     ", median ", { figure: formatCount(q.p50), label: "median (P50)" },
-    `, under ${ECONOMY_LABEL[e].toLowerCase()} economic conditions (the 80% range: four in every five of the model's simulated futures fall inside it).`,
+    `, under ${ECONOMY_LABEL[e].toLowerCase()} economic conditions (the result falls inside the range ${RANGE_CHANCE}).`,
   ];
 }
 

@@ -131,7 +131,7 @@ export const BASIS_WORDS: Record<Basis, string> = {
 };
 const basisText = (s: F5Step) => `${BASIS_WORDS[s.basis]}${s.county_rate ? "; county rate" : ""}`;
 
-const range = (t: Trio) => `80% range ${formatCount(t.p10)} to ${formatCount(t.p90)}`;
+const range = (t: Trio) => `range ${formatCount(t.p10)} to ${formatCount(t.p90)}`;
 const homesText = (t: Trio) => `${formatCount(t.p50)} homes (${range(t)})`;
 // D-387: added homes are the headline where the funnel carries them; the gross count is the detail
 const headlineOf = (x: LotsHomes) => `${homesText(x.homes)} added`;

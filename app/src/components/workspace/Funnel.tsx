@@ -85,7 +85,7 @@ export function FunnelStages({ pick }: { pick: FunnelViewPick }) {
   return (
     <div className="ws-f5" data-f5="funnel">
       {v.fixture && <p className="ws-caveat" data-f5="fixture">Test fixture: these figures are synthetic and stand in for the funnel bundle.</p>}
-      <p className="ws-sub">{v.area}, {v.bill}. Median and 80% range over the run's simulated draws.</p>
+      <p className="ws-sub">{v.area}, {v.bill}. Median and range over the run's simulated draws.</p>
       {v.notes.map((n) => <NoteLine key={n.text} n={n} block />)}
       <ol className="ws-f5-stages">
         {v.stages.map((s) => (

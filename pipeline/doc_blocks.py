@@ -56,7 +56,7 @@ import re
 import sys
 from pathlib import Path
 
-from pipeline.briefs import Ctx, Lit, Src, e191_note, e191_plain, inline_md, mm_sensitivity, mm_sensitivity_doc, plain
+from pipeline.briefs import Ctx, Lit, Src, e191_note, e191_plain, inline_md, mm_sensitivity, mm_sensitivity_doc, plain, range_chance
 from pipeline.record_names import CODE, plain_refs
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -140,7 +140,7 @@ def overview_humming(c: Ctx) -> str:
             ci, si, _, _ = coverage_rows(c)
             k1 = crit(c, 1)
             fig = ["county ", *pct(c, "hum", f"{k1}/rows/{ci}/coverage_80"), ", state ", *pct(c, "hum", f"{k1}/rows/{si}/coverage_80"),
-                   " inside the ", Lit("interval", "80%"), " range (origin-safe start years, revised historical data)"]
+                   " inside the range (origin-safe start years, revised historical data)"]
         elif cr["id"] == 3:
             # D-362: "met" is the rule's reading (D-146: at least a tie at county level); the plain margins sit beside it
             k3 = crit(c, 3)
@@ -177,8 +177,7 @@ def overview_range(c: Ctx) -> str:
     o = "/criteria/0/leak_free_origins/origins"
     return md(["- **Range honesty**: on the origin-safe start years (", c.n("hum", o + "/0", "str"), ", ", c.n("hum", o + "/1", "str"), " and ",
                c.n("hum", o + "/2", "str"), "), ", *pct(c, "hum", f"/criteria/0/rows/{ci}/coverage_80"), " of county outcomes and ",
-               *pct(c, "hum", f"/criteria/0/rows/{si}/coverage_80"), " of statewide outcomes fell inside the ", Lit("interval", "80%"),
-               " range (docs/HUMMING.md). These are back-tested on revised historical data: some inputs are later releases than those public at each start or reform date, and parameters were tuned in this project (vintage audit, ", Lit("ref", "D-245"), "). The state figure rests on three start years whose errors move together, so it is a small "
+               *pct(c, "hum", f"/criteria/0/rows/{si}/coverage_80"), " of statewide outcomes fell inside the range (docs/HUMMING.md). These are back-tested on revised historical data: some inputs are later releases than those public at each start or reform date, and parameters were tuned in this project (vintage audit, ", Lit("ref", "D-245"), "). The state figure rests on three start years whose errors move together, so it is a small "
                "sample (", Lit("ref", "D-220"), "). Some groups fall short (back-test rows by group, ", Lit("ref", "D-207"), "): counties "
                "with fewer than twenty homes permitted in the five years before the start ", *pct(c, "hum", f"/criteria/0/eval_breakdowns/rows/{small}/coverage_80"),
                ", urban counties ", *pct(c, "hum", f"/criteria/0/eval_breakdowns/rows/{urban}/coverage_80"), "."])
@@ -264,11 +263,11 @@ def ma_retrocasts(c: Ctx) -> str:
     cases = c.s["card"].v("/retrocasts")
     ci, _, _, _ = coverage_rows(c)
     inside = sum(1 for r in cases if r.get("inside_80pct"))
-    segs: list = ["Ranges are ", Lit("interval", "80%"), " ranges of the simulated futures, not a promised hit rate. Baseline "
+    segs: list = [f"Each range holds the result {range_chance()}, not a promised hit rate. Baseline "
                   "ranges are set from the tool's own errors on past years, back-tested on revised historical data; on the origin-safe start years ",
                   *pct(c, "hum", f"/criteria/0/rows/{ci}/coverage_80"), " of county outcomes fell inside. The track record for reforms "
                   "is small: every scored past reform was used during tuning, so none is an independent test (validation/calibration_card.json). "
-                  f"Of the {_w(len(cases))} scored cases, the outcome fell inside the ", Lit("interval", "80%"), f" range in {_w(inside)}. "]
+                  f"Of the {_w(len(cases))} scored cases, the outcome fell inside the range in {_w(inside)}. "]
     for j, r in enumerate(cases):
         p = f"/retrocasts/{j}"
         segs += [CASE_NAMES.get(r["case"], r["case"]), ": central estimate ", c.n("card", p + "/forecast_80pct/p50", "int"),
@@ -570,7 +569,7 @@ def render_card(c: Ctx) -> str:
     r, f = c.s["e196"].data, c.s["e196f"].data
     card["tuning_case_scored_once"] = {
         "decision": "D-418", "experiment": "E-196", "case": r["case_id"], "role": "tuning case scored once (not blind evidence)",
-        "verdict": r["readings"]["result"], "statement": plain(e196_segs(c)),
+        "verdict": r["readings"]["result"], "statement": plain(e196_segs(c, old=True)),
         "forecast_80pct": f["forecast_80pct"], "forecast_50pct": {"p25": f["forecast_quantiles"]["p25"], "p75": f["forecast_quantiles"]["p75"]},
         "no_reform_80pct": {k: f["benchmarks"]["no_reform_baseline_distribution"]["quantiles"][k] for k in ("p10", "p50", "p90")},
         "actual": r["readings"]["actual"], "inside_80pct": r["readings"]["inside_80pct"], "inside_50pct": r["readings"]["inside_50pct"],
@@ -757,11 +756,16 @@ def e188_core(c: Ctx) -> list:
             ck("N11", "y1_5", "freeze3"), " and ", ck("N11", "y2_6", "candidate"), " against ", ck("N11", "y2_6", "freeze3"), ". "]
 
 
-def e188_improved(c: Ctx) -> list:
+def _iv(old: bool) -> list:
+    """Range words (Paul's ruling, 2026-12-11): ranges are not called "80%"; the registered documents keep their wording."""
+    return [Lit("interval", "80%"), " "] if old else []
+
+
+def e188_improved(c: Ctx, old: bool = False) -> list:
     return ["Some measures improved. County WIS for ", Lit("e188", "years 1 to 5"), " was ", c.n("e188", "/gate_result/G1/y1_5/gain", "pct", dp=0),
-            " lower. County ", Lit("interval", "80%"), " ranges held ", _cov(c, "y1_5", "champion", "county"), " and ",
+            " lower. County ", *_iv(old), "ranges held ", _cov(c, "y1_5", "champion", "county"), " and ",
             _cov(c, "y2_6", "champion", "county"), " of outcomes (", F3W, ": ", _cov(c, "y1_5", "freeze3", "county"), " and ",
-            _cov(c, "y2_6", "freeze3", "county"), "), and state ", Lit("interval", "80%"), " ranges held ", _cov(c, "y1_5", "champion", "state"),
+            _cov(c, "y2_6", "freeze3", "county"), "), and state ", *_iv(old), "ranges held ", _cov(c, "y1_5", "champion", "state"),
             " and ", _cov(c, "y2_6", "champion", "state"), " (", F3W, ": ", _cov(c, "y1_5", "freeze3", "state"), " and ",
             _cov(c, "y2_6", "freeze3", "state"), "), for ", Lit("e188", "years 1 to 5"), " and ", Lit("e188", "years 2 to 6"),
             ". The wider state ranges, which failed the state coverage check on the development origins, were right in this bust-onset period. "]
@@ -781,8 +785,8 @@ def e188_readings(c: Ctx) -> list:
             "secret-scan false positive (", Lit("ref", "D-333"), ") and a failed push (", Lit("ref", "D-335"), "). "]
 
 
-def e188_production(c: Ctx) -> list:
-    return ["New evidence about the published model: on county origins ", Lit("e188", "1995 to 2004"), ", ", F3W, "'s ", Lit("interval", "80%"), " ranges held ",
+def e188_production(c: Ctx, old: bool = False) -> list:
+    return ["New evidence about the published model: on county origins ", Lit("e188", "1995 to 2004"), ", ", F3W, "'s ", *_iv(old), "ranges held ",
             _cov(c, "y1_5", "freeze3", "county"), " of county outcomes and ", _cov(c, "y1_5", "freeze3", "state"), " of state outcomes for ",
             Lit("e188", "years 1 to 5"), ", and ", _cov(c, "y2_6", "freeze3", "county"), " and ", _cov(c, "y2_6", "freeze3", "state"),
             " for ", Lit("e188", "years 2 to 6"), ". At state level that is below the ", Lit("e188", "70 to 90%"),
@@ -791,12 +795,14 @@ def e188_production(c: Ctx) -> list:
             "'s (", Lit("ref", "D-345"), "; ", Lit("ref", "limit 72"), ")."]
 
 
-def ma_e188(c: Ctx) -> str:
+def ma_e188(c: Ctx, old: bool = False) -> str:
     f = _e188_checks_ok(c)
-    return md(e188_core(c) + e188_improved(c) + e188_ablations(c, f) + e188_readings(c) + e188_production(c))
+    return md(e188_core(c) + e188_improved(c, old) + e188_ablations(c, f) + e188_readings(c) + e188_production(c, old))
 
 
-e188_registration = ma_e188
+def e188_registration(c: Ctx) -> str:
+    """The registration document's section 9 keeps the wording it was written in (registered texts are not reworded)."""
+    return ma_e188(c, old=True)
 
 
 def e188_disclosures(c: Ctx) -> str:
@@ -847,8 +853,7 @@ def _e189_ok(c: Ctx) -> None:
 def d345_segs(c: Ctx) -> list:
     _e189_ok(c)
     return ["County ranges were briefly ", Lit("ref", "D-336"), " (", Lit("ref", "D-341"), "). ", Lit("ref", "E-189"), " found them too wide on ",
-            Lit("e189", "2026 county permits"), " (", c.n("e189", "/county/arms/d336/coverage80", "pct", dp=1), " of outcomes inside the ",
-            Lit("interval", "80%"), " range, above the ", Lit("e188", "70 to 90%"), " bar), so ", F3W, " ranges were restored (", Lit("ref", "D-345"),
+            Lit("e189", "2026 county permits"), " (", c.n("e189", "/county/arms/d336/coverage80", "pct", dp=1), " of outcomes inside the range, above the ", Lit("e188", "70 to 90%"), " bar), so ", F3W, " ranges were restored (", Lit("ref", "D-345"),
             "). ", Lit("e189", "Freeze-3"), "'s own county coverage was ", c.n("e189", "/county/arms/freeze3/coverage80", "pct", dp=1), ", also slightly wide."]
 
 
@@ -857,7 +862,8 @@ def d345_ranges(c: Ctx) -> str:
 
 
 def d345_plain(c: Ctx) -> str:
-    """The same sentence as plain text (the calibration card is JSON, not an anchored document)."""
+    """The same sentence as plain text (the calibration card is JSON, not an anchored document; the card is a record and keeps
+    its wording, so the range words of 2026-12-11 are not applied here)."""
     e = c.s["e189"]
     return (f"County ranges were briefly D-336 (D-341). E-189 found them too wide on 2026 county permits ({100 * e.v('/county/arms/d336/coverage80'):.1f}% "
             "of outcomes inside the 80% range, above the 70 to 90% bar), so freeze-3 ranges were restored (D-345). Freeze-3's own county coverage was "
@@ -928,18 +934,16 @@ def reliability_sets(c: Ctx, f: dict) -> list:
     hp = lambda r, k: c.n("hum", f"/criteria/0/rows/{r}/{k}", "pct", dp=1)  # noqa: E731
     e8 = lambda lvl, k: c.n("e188", f"{E188_F3}/{lvl}/{k}", "pct", dp=1)  # noqa: E731
     e9 = lambda lvl, k: c.n("e189", f"/{lvl}/arms/freeze3/{k}", "pct", dp=1)  # noqa: E731
-    return ["How often the published (", F3W, ") ranges held outcomes depends on the evidence set, and the two range levels move apart. County ",
-            Lit("interval", "80%"), " and ", Lit("interval", "50%"), " ranges held ", hp(ci, "coverage_80"), " and ", hp(ci, "coverage_50"),
+    return ["How often the published (", F3W, ") ranges held outcomes depends on the evidence set, and the two range levels move apart. County ranges and their ",
+            Lit("interval", "50%"), " ranges held ", hp(ci, "coverage_80"), " and ", hp(ci, "coverage_50"),
             " of outcomes in the back-test (start years ", c.n("hum", o + "/0", "str"), ", ", c.n("hum", o + "/1", "str"), " and ", c.n("hum", o + "/2", "str"),
             ", revised historical data), ", e8("county", "coverage_80"), " and ", e8("county", "coverage_50"), " on the ", Lit("ref", "E-188"),
             " confirmation origins (", Lit("e188", "1995 to 2004"), ", ", Lit("e188", "years 1 to 5"), "), and ", e9("county", "coverage80"), " and ",
             e9("county", "coverage50"), " on ", Lit("e189", "2026 county permits"), " (", Lit("ref", "E-189"), ", one partial year). State ranges held ",
             hp(si, "coverage_80"), " and ", hp(si, "coverage_50"), " in the back-test, ", e8("state", "coverage_80"), " and ", e8("state", "coverage_50"),
             " on the confirmation origins, and ", e9("state", "coverage80"), " and ", e9("state", "coverage50"), " in ", Y26, " (",
-            c.n("e189", "/rows/states", "int"), " states). At county level the ", Lit("interval", "50%"), " ranges miss their level by more than the ",
-            Lit("interval", "80%"), " ranges in every set: further short in the back-test and on the confirmation origins, further over in ", Y26, ". "
-            "That points to the shape of the ranges, not only their width. The same ranges run short in one period and wide in another, so an ",
-            Lit("interval", "80%"), " range is not a tested promise that four outcomes in five fall inside; the calibration and PIT charts are in "
+            c.n("e189", "/rows/states", "int"), " states). At county level the ", Lit("interval", "50%"), " ranges miss their level by more than the ranges themselves in every set: further short in the back-test and on the confirmation origins, further over in ", Y26, ". "
+            "That points to the shape of the ranges, not only their width. The same ranges run short in one period and wide in another, so a range is not a tested promise that four outcomes in five fall inside; the calibration and PIT charts are in "
             "docs/HUMMING.md (criterion one). "]
 
 
@@ -948,13 +952,13 @@ def reliability_small(c: Ctx) -> list:
     eb = c.s["hum"].v("/criteria/0/eval_breakdowns/rows")
     idx = {x["bin"]: i for i, x in enumerate(eb) if x["breakdown"].startswith("county size")}
     segs: list = ["Small counties are where county ranges fail. In the back-test by county size (homes permitted in the five years before the start; ",
-                  Lit("ref", "D-207"), "), ", Lit("interval", "80%"), " ranges held "]
+                  Lit("ref", "D-207"), "), ranges held "]
     for j, (b, words) in enumerate(SIZE_WORDS):
         if j:
             segs.append(", " if j < len(SIZE_WORDS) - 1 else " and ")
         segs += [c.n("hum", f"/criteria/0/eval_breakdowns/rows/{idx[b]}/coverage_80", "pct", dp=1), " in counties with ", words]
     bb = "/by_size_band/under_20/forecasters"
-    segs += [". In the rolling back-test the model's ", Lit("interval", "80%"), " ranges in the smallest counties held ",
+    segs += [". In the rolling back-test the model's ranges in the smallest counties held ",
              c.n("bench", f"{bb}/model/coverage_80", "pct", dp=1), ", fewer than the three-year average's (", c.n("bench", f"{bb}/last3/coverage_80", "pct", dp=1),
              "), and last year's count had the lower median scaled error there (", c.n("bench", f"{bb}/last1/mase_median", "dp2"), " against ",
              c.n("bench", f"{bb}/model/mase_median", "dp2"), "). In ", Y26, " every band ran wide but the order held: ",
@@ -1063,16 +1067,16 @@ def _e196_ok(c: Ctx) -> None:
         raise SystemExit(f"{E196_FILE} does not record the FAIL the Spokane text states (inside both ranges, median closer, wider range scored worse): rewrite it")
 
 
-def e196_segs(c: Ctx) -> list:
+def e196_segs(c: Ctx, old: bool = False) -> list:
+    """old: the calibration card's stored statement keeps the wording it was recorded in."""
     _e196_ok(c)
     d = "/readings/d083"
     return ["Spokane, a tuning case, was scored once against ", FREEZE5, " as pre-registered: homes in ", Lit("lim", "2 to 4"),
             " unit buildings permitted in the City of Spokane in ", Lit("e196", "2023 to 2025"), ", forecast as of mid-", Lit("e196", "2022"),
-            " from data before its reform. The verdict is FAIL. The actual count, ", c.n("e196", "/readings/actual", "int"), ", fell inside both the ",
-            Lit("interval", "80%"), " range (", c.n("e196f", "/forecast_80pct/p10", "int"), " to ", c.n("e196f", "/forecast_80pct/p90", "int"),
+            " from data before its reform. The verdict is FAIL. The actual count, ", c.n("e196", "/readings/actual", "int"), ", fell inside both the ", *_iv(old), "range (", c.n("e196f", "/forecast_80pct/p10", "int"), " to ", c.n("e196f", "/forecast_80pct/p90", "int"),
             ") and the ", Lit("interval", "50%"), " range (", c.n("e196f", "/forecast_quantiles/p25", "int"), " to ", c.n("e196f", "/forecast_quantiles/p75", "int"),
             "), and the with-reform median, ", c.n("e196f", "/forecast_80pct/p50", "int"), ", was closer to it than the no-reform median, ",
-            c.n("e196f", "/benchmarks/no_reform_baseline_median/value", "int"), ". But the with-reform ", Lit("interval", "80%"), " range scored ",
+            c.n("e196f", "/benchmarks/no_reform_baseline_median/value", "int"), ". But the with-reform ", *_iv(old), "range scored ",
             c.n("e196", f"{d}/interval_score_80", "int"), " against the no-reform range's ",
             c.n("e196", f"{d}/distribution_benchmark_interval_scores_80/no_reform_baseline_distribution", "int"),
             " (lower is better): both held the actual, and the with-reform range was wider, so the last of the four checks in the pass rule failed. "
@@ -1104,7 +1108,7 @@ def e196_weakness(c: Ctx) -> str:
         raise SystemExit("calibration card: the fresh cases' inside-range readings differ from the no-pass text: rewrite it")
     fc = lambda i, k: c.n("card", f"/fresh_cases/cases/{i}/{k}", "int")  # noqa: E731
     return md(["No reform case scored once has passed. Raleigh's missing-middle rules (a fresh case, scored blind) failed: the actual, ",
-               fc(0, "actual"), ", fell below its ", Lit("interval", "80%"), " range (", fc(0, "forecast_80pct/p10"), " to ", fc(0, "forecast_80pct/p90"),
+               fc(0, "actual"), ", fell below its range (", fc(0, "forecast_80pct/p10"), " to ", fc(0, "forecast_80pct/p90"),
                "). Grand Rapids's zoning changes (a fresh case, scored blind) failed: the actual, ", fc(1, "actual"), ", fell inside the range (",
                fc(1, "forecast_80pct/p10"), " to ", fc(1, "forecast_80pct/p90"), "), but the median, ", fc(1, "forecast_80pct/p50"),
                ", ran high and the range scored worse than the no-reform range. Spokane (a tuning case, so not blind) failed: the actual, ",

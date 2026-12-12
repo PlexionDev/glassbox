@@ -9,6 +9,8 @@
  *       simple benchmark, and the post-freeze tests (E-188, E-189, E-191) come back as `tests`.
  * Inputs/outputs: plain JSON values; no I/O.
  */
+import { RANGE_INSIDE, RANGE_OUTSIDE } from "./knownFacts.ts";
+
 export interface Trio { p10: number; p50: number; p90: number }
 export interface AccuracyItem { kind: "retrocast" | "blind" | "episode" | "note" | "record"; id: string; ptr: string; value: Record<string, unknown> }
 export interface AccuracyFile { about: string; decision: string; source: { path: string; sha256: string; approved: string }; items: AccuracyItem[] }
@@ -67,7 +69,7 @@ export function accuracyRecord(f: AccuracyFile): RecordRow[] {
   return f.items.filter((i) => i.kind === "record").map((it): RecordRow => {
     const v = it.value, role = shownRole(v);
     return { id: it.id, role, confirmatory: role !== "tuning" && role !== "development" && role !== "scored_once", kind: String(v.kind ?? ""), window: windowText(v),
-      inside: typeof v.inside_80pct === "boolean" ? v.inside_80pct : null, verdict: String(v.verdict ?? (v.inside_80pct === true ? "inside the 80% range" : v.inside_80pct === false ? "outside the 80% range" : "")),
+      inside: typeof v.inside_80pct === "boolean" ? v.inside_80pct : null, verdict: String(v.verdict ?? (v.inside_80pct === true ? RANGE_INSIDE : v.inside_80pct === false ? RANGE_OUTSIDE : "")),
       benchmark: benchmarkText(v), ptr: it.ptr };
   });
 }
@@ -89,13 +91,13 @@ export function accuracyFor(f: AccuracyFile, mech: Mechanism | null): { rows: Ac
       if (!it) continue;
       const v = it.value;
       rows.push({ id, kind: "past reform, tuning", what: String(v.reform ?? id), forecast: trio(v.forecast_80pct), actual: num(v.actual), inside: typeof v.inside_80pct === "boolean" ? v.inside_80pct : null,
-        verdict: v.inside_80pct ? "inside the 80% range" : "outside the 80% range", plain: direction(trio(v.forecast_80pct), num(v.actual)), ptr: it.ptr });
+        verdict: v.inside_80pct ? RANGE_INSIDE : RANGE_OUTSIDE, plain: direction(trio(v.forecast_80pct), num(v.actual)), ptr: it.ptr });
     }
     const fam = EPISODE_FAMILY[mech];
     for (const it of f.items.filter((i) => i.kind === "episode" && fam && i.value.family === fam)) {
       const v = it.value;
       rows.push({ id: it.id, kind: "held-out reform", what: it.id, forecast: trio(v.forecast_80pct), actual: num(v.actual), inside: typeof v.inside_80pct === "boolean" ? v.inside_80pct : null,
-        verdict: v.inside_80pct ? "inside the 80% range" : "outside the 80% range", plain: `Scored once against the frozen model (${String(v.settings ?? "")}).`, ptr: it.ptr });
+        verdict: v.inside_80pct ? RANGE_INSIDE : RANGE_OUTSIDE, plain: `Scored once against the frozen model (${String(v.settings ?? "")}).`, ptr: it.ptr });
     }
   }
   const blind = f.items.filter((i) => i.kind === "blind").map((it): AccuracyRow => {

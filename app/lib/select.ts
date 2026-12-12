@@ -40,9 +40,9 @@ export function chamberStats(b: Bundle, chamber: Chamber): DistrictScenarioStat[
 export type MapMeasure = "p50" | "p10" | "p90" | "width";
 export const MAP_MEASURES: { id: MapMeasure; label: string }[] = [
   { id: "p50", label: "Median" },
-  { id: "p10", label: "Low end of the 80% range (P10)" },
-  { id: "p90", label: "High end of the 80% range (P90)" },
-  { id: "width", label: "Width of the 80% range" },
+  { id: "p10", label: "Low end of the range (P10)" },
+  { id: "p90", label: "High end of the range (P90)" },
+  { id: "width", label: "Width of the range" },
 ];
 
 export function measureValue(s: Summary, m: MapMeasure): number {

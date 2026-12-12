@@ -45,7 +45,7 @@ export function parseStatePanel(x: unknown): StatePanelFile {
 /** "26,678 homes (80% range 21,278 to 37,232)", or "not available". */
 export function rangeText(c: PanelCite | null | undefined): string {
   if (!c) return NOT_AVAILABLE;
-  return `${formatCount(c.q[1])} homes (80% range ${formatCount(c.q[0])} to ${formatCount(c.q[2])})`;
+  return `${formatCount(c.q[1])} homes (range ${formatCount(c.q[0])} to ${formatCount(c.q[2])})`;
 }
 /** Where a figure comes from, for its hover and the sources line. */
 export function citeText(p: StatePanelFile, c: PanelCite | null | undefined): string {

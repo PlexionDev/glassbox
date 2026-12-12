@@ -82,8 +82,8 @@ export function chartSvg(s: ChartSpec, label: string, ticks: number[] = []): str
 export function chartKey(s: ChartSpec): { cls: string; label: string; kind: "fill" | "line" }[] {
   return [
     ...s.stacks.map((t, k) => ({ cls: `t${k}`, label: `${t.label}, permits counted`, kind: "fill" as const })),
-    ...(s.path ? [{ cls: "median", label: "If nothing changes, median", kind: "line" as const }, { cls: "band", label: "If nothing changes, 80% range", kind: "fill" as const }] : []),
-    ...(s.policy ? [{ cls: "pline", label: `${s.policy.label}, median`, kind: "line" as const }, { cls: "pband", label: `${s.policy.label}, 80% range`, kind: "fill" as const }] : []),
+    ...(s.path ? [{ cls: "median", label: "If nothing changes, median", kind: "line" as const }, { cls: "band", label: "If nothing changes, range", kind: "fill" as const }] : []),
+    ...(s.policy ? [{ cls: "pline", label: `${s.policy.label}, median`, kind: "line" as const }, { cls: "pband", label: `${s.policy.label}, range`, kind: "fill" as const }] : []),
   ];
 }
 

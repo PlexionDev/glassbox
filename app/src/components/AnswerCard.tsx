@@ -12,7 +12,7 @@ import { lensView, type LensArea, type LensIndex, type LensPick } from "../../li
 import { decodeLensArea } from "../../lib/lensFormat.ts";
 import type { PolicyId } from "../../lib/workspace.ts";
 import { backtests, censusBasis } from "../../lib/displayFigures.ts";
-import { baselineFacts, knownFacts, plainLimit } from "../../lib/knownFacts.ts";
+import { baselineFacts, knownFacts, plainLimit, RANGE_HIGH, RANGE_LOW } from "../../lib/knownFacts.ts";
 import { KnownFacts } from "./KnownFacts.tsx";
 import { MiddleRange, useDisplayFigures, useLockedAdu } from "./workspace/RangeContext.tsx";
 import { ResultLabel } from "./ResultLabel.tsx";
@@ -55,7 +55,7 @@ export function Parts({ parts, choice, onShowMath, extra }: { parts: Part[]; cho
 export function RangeText({ q, choice, what, onShowMath, steps }: { q: Quant; choice: Choice; what: string; onShowMath: OpenMath; steps?: MathStep[] }) {
   return (
     <Parts choice={choice} onShowMath={onShowMath} extra={steps?.length ? { title: `This figure: ${what}`, steps } : undefined} parts={[
-      "80% range ", { figure: formatCount(q.p10), label: `low end of the 80% range, ${what}` }, " to ", { figure: formatCount(q.p90), label: `high end of the 80% range, ${what}` },
+      "Range ", { figure: formatCount(q.p10), label: `${RANGE_LOW}, ${what}` }, " to ", { figure: formatCount(q.p90), label: `${RANGE_HIGH}, ${what}` },
       ", median ", { figure: formatCount(q.p50), label: `median, ${what}` },
     ]} />
   );
@@ -159,8 +159,8 @@ export function AnswerCard({ answers, choice, economy, onShowMath }: { answers: 
         id: `answer-${choice.id}`,
         topic: choice.kind === "bill" ? "bills" : "reform",
         title: `${answers.state}: ${choice.label}`,
-        figure: `${choice.label}: ${formatCount(r.five_year.p50)} added homes (80% range ${formatCount(r.five_year.p10)} to ${formatCount(r.five_year.p90)})`,
-        what: `median and 80% range of added homes likely permitted over five years, ${periodLabel(answers.forecast_years)}, relative to current law, ${ECONOMY_LABEL[economy].toLowerCase()} economy`,
+        figure: `${choice.label}: ${formatCount(r.five_year.p50)} added homes (range ${formatCount(r.five_year.p10)} to ${formatCount(r.five_year.p90)})`,
+        what: `median and range of added homes likely permitted over five years, ${periodLabel(answers.forecast_years)}, relative to current law, ${ECONOMY_LABEL[economy].toLowerCase()} economy`,
         lines: [`published run ${run.run_id}`, `bundles/${answers.state_abbr.toLowerCase()}/answers.json#/choices/${answers.choices.indexOf(choice)}/conditions/${economy}/five_year`],
         runIds: [run.run_id],
         steps: choice.math.steps,

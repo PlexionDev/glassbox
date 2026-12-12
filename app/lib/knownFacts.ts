@@ -2,7 +2,7 @@
  * What is known about a result, in three short lines (D-480, Paul's ruling of 2026-12-10, which replaces the single
  * high, medium or low label of D-174): the range, the data the result is built on, and its track record.
  *
- * What: pure wording. rangeFact() words the result's 80% range; dataFact() words the data-tier grade's own inputs (the
+ * What: pure wording. rangeFact() words the result's range; dataFact() words the data-tier grade's own inputs (the
  *       State Data Availability Ledger tier and, for reforms that count eligible lots, how many counties have lot
  *       counts from county parcel records, and whether the single-family zoning share is borrowed or assumed);
  *       trackFact() words the validation grade's own inputs (the retrocasts for this kind of reform in
@@ -24,11 +24,32 @@ export interface FactLine { key: FactKey; label: string; text: string }
 export interface KnownFactsView { lines: FactLine[] }
 
 /**
- * What the 80% range is, in words: a statement about the model's own simulated futures, not a promise about real
+ * What the range (P10 to P90) is, in words: a statement about the model's own simulated futures, not a promise about real
  * outcomes. How often such ranges really held the outcome is the track record's (the measured back-test hit rate by
  * level; coordinator ruling from the judging panel, 2026-12-10, which replaced Paul's first wording, "4 in 5 chance").
  */
 export const RANGE_CHANCE = "in four of every five of the model's simulated futures";
+
+/**
+ * Range words for every surface (lead's call under Paul's ruling, 2026-12-11): a range is never called "80%" on screen or
+ * in a document, because back-tests show such ranges do not hold four outcomes in five everywhere. Short labels say
+ * "range"; the first mention in a view or section says what it is (rangeBetween); the P10 and P90 ends are named
+ * RANGE_LOW and RANGE_HIGH; back-test verdicts say RANGE_INSIDE or RANGE_OUTSIDE. Data keys keep their names.
+ */
+export const RANGE_LOW = "low end of the range";
+export const RANGE_HIGH = "high end of the range";
+export const RANGE_INSIDE = "inside the range";
+export const RANGE_OUTSIDE = "outside the range";
+/** "between 4,563 and 14,143 in four of every five of the model's simulated futures" (lower case; the caller adds a capital). */
+export const rangeBetween = (low: string, high: string): string => `between ${low} and ${high} ${RANGE_CHANCE}`;
+/**
+ * Stored text copied from a committed record (the calibration card) in the range words: "80% range" and "80% ranges"
+ * become "range" and "ranges". The same rule is in tools/brief_check.py (plain_range), which checks the copies.
+ */
+export const plainRange = (s: string): string =>
+  s.replace(/\b([Aa])n 80 ?(?:%|percent) (ranges?)\b/g, "$1 $2").replace(/\b80 ?(?:%|percent) (ranges?)\b/g, "$1");
+/** The short label: "range 4,563 to 14,143". */
+export const rangeShort = (low: string, high: string): string => `range ${low} to ${high}`;
 
 /** The measured back-test hit rates of the published ranges, by level, as shown (app/lib/displayFigures.ts backtests()). */
 export interface Backtests {
@@ -91,7 +112,7 @@ export const KNOWN_PLAIN = "Beside each result, three short lines say what is kn
 
 /** Every wording rule, in order: which line, when it applies, and the sentence (app/display_rules.json known_facts.wording). */
 export const WORDING_RULES: { line: FactKey; when: string; text: string }[] = [
-  { line: "range", when: "Every result: the low and high ends of its 80% range (the 10th and 90th percentiles of the simulated futures); how often such ranges held the real count is in the track record", text: `Between {low} and {high} ${RANGE_CHANCE}.` },
+  { line: "range", when: "Every result: the low and high ends of its range (the 10th and 90th percentiles of the simulated futures); how often such ranges held the real count is in the track record", text: `Between {low} and {high} ${RANGE_CHANCE}.` },
   { line: "data", when: "Current-law baseline", text: "Built on each county's own permit history (Census building permits)." },
   { line: "data", when: "ADU, missing-middle and transit-oriented results, with lot counts from county parcel records in every county the model fits", text: LOT_WORDS.all },
   { line: "data", when: "The same, in at least half of the counties", text: LOT_WORDS.most },

@@ -90,8 +90,8 @@ export function Timeline({ history, forecast, w, from, to, onZoom, policyLabel, 
       <div className="ws-timeline-bar">
         <div className="ws-legend" aria-hidden="true">
           {Object.entries(typeLabels).map(([t, l]) => <span key={t}><i className={`ws-swatch ${TYPE_CLASS[t]}`} />{l}</span>)}
-          <span><i className="ws-swatch ws-band-sw" />If nothing changes (80% range, median)</span>
-          {policyLabel && pol && <span><i className="ws-swatch ws-pol-sw" />With {policyLabel} (80% range, median)</span>}
+          <span><i className="ws-swatch ws-band-sw" />If nothing changes (range, median)</span>
+          {policyLabel && pol && <span><i className="ws-swatch ws-pol-sw" />With {policyLabel} (range, median)</span>}
           {policyLabel && pol && <span><i className="ws-swatch ws-add-sw" />Gap between the medians: added homes</span>}
         </div>
         <div className="ws-zoom" role="group" aria-label="Zoom the timeline">
@@ -133,7 +133,7 @@ export function Timeline({ history, forecast, w, from, to, onZoom, policyLabel, 
           <div className={`ws-fivebox${cur ? " ws-fivebox-top" : ""}`} ref={placeBox(x(a) - bw / 2, x(b) - x(a) + bw)}>
             <strong>{fy[0]} to {fy[fy.length - 1]}, five-year totals</strong>
             <small>{economyNote ?? "Year by year: the runs report five-year totals only here."}</small>
-            {!cur && <span>If nothing changes: {five ? `${formatCount(five[1])} (80% range ${formatCount(five[0])} to ${formatCount(five[2])})` : "no figure in the runs"}</span>}
+            {!cur && <span>If nothing changes: {five ? `${formatCount(five[1])} (range ${formatCount(five[0])} to ${formatCount(five[2])})` : "no figure in the runs"}</span>}
             {policyLabel && <span>Added under {policyLabel}: {forecast?.notAvailable ? forecast.notAvailable : unsure ? `${UNCERTAIN_REACH} (a question for counsel)` : forecast?.reached === false ? "0 (not reached)" : added ? `${formatCount(added[1])} (${formatCount(added[0])} to ${formatCount(added[2])})` : "no figure in the runs"}</span>}
           </div>
         );
@@ -150,15 +150,15 @@ export function Timeline({ history, forecast, w, from, to, onZoom, policyLabel, 
           </> : null}
           {hi < 0 && fi < 0 && <span>No figure: the runs simulate {tipYear} but do not report it.</span>}
           {fi >= 0 && cur && <>
-            <span>If nothing changes: median {formatCount(cur[fi]![1])}, 80% range {formatCount(cur[fi]![0])} to {formatCount(cur[fi]![2])}</span>
+            <span>If nothing changes: median {formatCount(cur[fi]![1])}, range {formatCount(cur[fi]![0])} to {formatCount(cur[fi]![2])}</span>
             <small>{citeSource(w, forecast!.currentByYear)}/{fi}</small>
           </>}
           {fi >= 0 && pol && <>
-            <span>With {policyLabel}: median {formatCount(pol[fi]![1])}, 80% range {formatCount(pol[fi]![0])} to {formatCount(pol[fi]![2])}</span>
+            <span>With {policyLabel}: median {formatCount(pol[fi]![1])}, range {formatCount(pol[fi]![0])} to {formatCount(pol[fi]![2])}</span>
             <small>{citeSource(w, forecast!.withPolicyByYear)}/{fi}</small>
           </>}
           {fi >= 0 && add && <>
-            <span>Added homes: median {formatCount(add[fi]![1])}, 80% range {formatCount(add[fi]![0])} to {formatCount(add[fi]![2])}</span>
+            <span>Added homes: median {formatCount(add[fi]![1])}, range {formatCount(add[fi]![0])} to {formatCount(add[fi]![2])}</span>
             <small>{citeSource(w, forecast!.addedByYear)}/{fi}. Ranges from the simulated futures, draw by draw; medians do not add.</small>
           </>}
           {fi >= 0 && policyLabel && unsure && <span>{policyLabel}: {UNCERTAIN_REACH}. Glassbox reads the bill as not reaching {uncertainWhere ?? "this place"}; whether it does is a question for counsel.</span>}

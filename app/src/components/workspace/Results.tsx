@@ -75,7 +75,7 @@ export function Results({ answers, choice, policyLabel, kind, forecast, w, econo
         <h3 id="ws-rc" className="ws-h3">Charts</h3>
         <div className="ws-chart-grid">
           <div>
-            <h4 className="ws-h4">Added homes by year, with the 80% range{tag}</h4>
+            <h4 className="ws-h4">Added homes by year, with the range{tag}</h4>
             {addY ? <BandChart title="Added homes by year" years={years} lines={[{ label: `Added homes${policyLabel ? `, ${policyLabel}` : ""}`, q: addY, cls: "ws-c-pol", src: src(forecast?.addedByYear ?? null) }]} />
               : <p className="ws-na">{forecast?.notAvailable ? forecast.notAvailable : policyLabel ? `${yours ? "Stored year by year for the state only under changed settings; the five-year figures are above" : "The runs report no figure for this area and economy"}.` : "Choose a policy."}</p>}
           </div>
@@ -114,7 +114,7 @@ export function Results({ answers, choice, policyLabel, kind, forecast, w, econo
           </div>
           <div>
             <h4 className="ws-h4">Areas ranked</h4>
-            <p className="ws-note">The ranked list of counties and districts, with their 80% ranges, is beside the map below. <a href="#ws-map-title">Go to the ranked list</a>.</p>
+            <p className="ws-note">The ranked list of counties and districts, with their ranges, is beside the map below. <a href="#ws-map-title">Go to the ranked list</a>.</p>
           </div>
         </div>
       </section>
@@ -140,12 +140,12 @@ export function Results({ answers, choice, policyLabel, kind, forecast, w, econo
       <section className="ws-res-block" aria-labelledby="ws-ra">
         <h3 id="ws-ra" className="ws-h3">How well tested is this kind of result?</h3>
         {mech && <p className="ws-sub">Past reforms of this kind ({MECHANISM_LABEL[mech]}), re-run with only the data available before them; then the blind tests, forecast before the outcome was seen. These are some of the tests on the test record page.</p>}
-        {acc.rows.length > 0 && <RangeRows ownScale title="Past reforms: the 80% range against what happened" rows={acc.rows.map((r) => ({ label: `${caseName(r.id)}: ${r.verdict}`, q: r.forecast ? [r.forecast.p10, r.forecast.p50, r.forecast.p90] : null, mark: r.actual, markLabel: "actual", src: `${accuracy.source.path}#${r.ptr}`, cls: r.inside ? "ws-acc-in" : "ws-acc-out" }))} />}
+        {acc.rows.length > 0 && <RangeRows ownScale title="Past reforms: the range against what happened" rows={acc.rows.map((r) => ({ label: `${caseName(r.id)}: ${r.verdict}`, q: r.forecast ? [r.forecast.p10, r.forecast.p50, r.forecast.p90] : null, mark: r.actual, markLabel: "actual", src: `${accuracy.source.path}#${r.ptr}`, cls: r.inside ? "ws-acc-in" : "ws-acc-out" }))} />}
         {acc.none && <p className="ws-na">{acc.none}</p>}
         {!mech && <p className="ws-na">Choose a policy to see the tests for its kind of reform.</p>}
         {acc.rows.length > 0 && <RoleList rows={acc.rows} accSrc={accuracy.source.path} />}
         <h4 className="ws-h4">Blind tests</h4>
-        <RangeRows ownScale title="Blind tests: the 80% range against what happened" rows={acc.blind.map((r) => ({ label: `${caseName(r.id)}: ${r.verdict}`, q: r.forecast ? [r.forecast.p10, r.forecast.p50, r.forecast.p90] : null, mark: r.actual, markLabel: "actual", src: `${accuracy.source.path}#${r.ptr}`, inside: r.inside }))} />
+        <RangeRows ownScale title="Blind tests: the range against what happened" rows={acc.blind.map((r) => ({ label: `${caseName(r.id)}: ${r.verdict}`, q: r.forecast ? [r.forecast.p10, r.forecast.p50, r.forecast.p90] : null, mark: r.actual, markLabel: "actual", src: `${accuracy.source.path}#${r.ptr}`, inside: r.inside }))} />
         <RoleList rows={acc.blind} accSrc={accuracy.source.path} />
         {acc.tests.length > 0 && <>
           <h4 className="ws-h4">Tests scored after the model was frozen</h4>
@@ -157,7 +157,7 @@ export function Results({ answers, choice, policyLabel, kind, forecast, w, econo
           {acc.blind.map((r) => <li key={r.id}>{caseName(r.id)}: {plainCodes(r.plain)}</li>)}
           {acc.notes.cycle?.plain ? <li>{plainCodes(String(acc.notes.cycle.plain))}</li> : null}
           {mech === "adu" && acc.notes.locked_adu?.result ? <li>Held-back ADU check, scored once: {plainCodes(String(acc.notes.locked_adu.result))}.</li> : null}
-          {acc.notes.register_v2 ? <li>Six more past reforms held out and scored once: {String(acc.notes.register_v2.inside_80pct)} of {String(acc.notes.register_v2.scored)} inside their 80% range; {plainCodes(String(acc.notes.register_v2.label))}.</li> : null}
+          {acc.notes.register_v2 ? <li>Six more past reforms held out and scored once: {String(acc.notes.register_v2.inside_80pct)} of {String(acc.notes.register_v2.scored)} inside their range; {plainCodes(String(acc.notes.register_v2.label))}.</li> : null}
         </ul>
         <p className="ws-note" data-acc="record">{recordLine(record)} <a href={`${import.meta.env.BASE_URL}scorecard/`}>test record</a> page.</p>
       </section>

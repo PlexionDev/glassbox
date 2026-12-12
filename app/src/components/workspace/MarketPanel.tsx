@@ -24,7 +24,7 @@ function Cell({ c, what }: { c: TurnCell | null; what: string }) {
 export function SideBySide({ rows, policyLabel, area, period }: { rows: TurnRow[]; policyLabel: string | null; area: string; period: string }) {
   return (
     <table className="ws-turn-table">
-      <caption>{area}, five years ({period}): the median with its 80% range under each economy. The economy you chose is marked.</caption>
+      <caption>{area}, five years ({period}): the median with its range under each economy. The economy you chose is marked.</caption>
       <thead><tr><th scope="col">Economy</th><th scope="col">Current-law path</th><th scope="col">{policyLabel ? `Added homes under ${policyLabel}` : "Added homes under a bill"}</th></tr></thead>
       <tbody>
         {rows.map((r) => (

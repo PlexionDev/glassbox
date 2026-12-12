@@ -58,3 +58,11 @@ test("a stored pre-D-201 snapshot is read with today's wording, its official tex
   assert.ok(!/Paul|ruling/.test(n.records.reach[0].provenance.confidence_note));
   assert.equal(n.records.statute_section[0].text, "a court ruling under Paul's estate", "official text is never changed");
 });
+
+test("generated text never calls a range \"80%\": a result range is a range (Paul, 2026-12-11)", () => {
+  const rx = /\b80 ?(?:%|percent)(?:<\/span>)?\s+(?:likely\s+)?(?:ranges?|intervals?|bands?)\b/i;
+  for (const name of readdirSync(join(PKG, "src")).filter((n) => n.endsWith(".ts"))) {
+    const code = readFileSync(join(PKG, "src", name), "utf8").replace(/\/\*[\s\S]*?\*\//g, "").split("\n").filter((l) => !/^\s*\/\//.test(l)).join("\n");
+    assert.doesNotMatch(code, rx, name);
+  }
+});

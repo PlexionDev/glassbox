@@ -60,7 +60,7 @@ export function comboFor(f: CombosFile, picks: readonly string[]): Combo | null 
 
 const nf = new Intl.NumberFormat("en-US");
 export const fmt = (n: number) => (n < 0 ? `minus ${nf.format(-n)}` : nf.format(n));
-export const rangeText = (q: Q) => `${fmt(q[1])} (80% range ${fmt(q[0])} to ${fmt(q[2])})`;
+export const rangeText = (q: Q) => `${fmt(q[1])} (range ${fmt(q[0])} to ${fmt(q[2])})`;
 
 /** Where the interaction comes from, in plain words, for this combination (no figures in the template). */
 export function explain(f: CombosFile, c: Combo): string[] {
