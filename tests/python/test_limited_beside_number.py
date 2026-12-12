@@ -25,9 +25,13 @@ def test_synthetic_blocks():
 def test_fixture_run_never_shows_limited_alone(tmp_path):
     data = tmp_path / "fx"
     subprocess.run([sys.executable, "-m", "pipeline.run", "--fixtures", "--data-dir", str(data)], cwd=ROOT, check=True, capture_output=True)
-    od = tmp_path / "run"
-    subprocess.run(["node", "cli/run.ts", "--state", "33", "--draws", "60", "--sensitivity", "skip", "--out-dir", str(od),
-                    "--data-dir", str(data / "processed"), "--single-stair", "nh_sb282", "--approval-clock", "wy_hb2",
-                    "--manufactured", "road301"], cwd=ROOT, check=True, capture_output=True, text=True)
-    run = json.loads((od / "run_33.json").read_text())
-    assert js.limited_without_number(run) == []
+    # New Hampshire's single-stair and commercial-land laws are in its current law (law ledger), which fixture runs carry
+    # since the extracts hold their inputs; the single-stair flag is then refused as already current law, so it runs on
+    # the trend alone (--baseline-laws none) in the second run.
+    for name, extra in (("ledger", []), ("trend", ["--baseline-laws", "none", "--single-stair", "nh_sb282"])):
+        od = tmp_path / name
+        subprocess.run(["node", "cli/run.ts", "--state", "33", "--draws", "60", "--sensitivity", "skip", "--out-dir", str(od),
+                        "--data-dir", str(data / "processed"), "--approval-clock", "wy_hb2", "--manufactured", "road301", *extra],
+                       cwd=ROOT, check=True, capture_output=True, text=True)
+        run = json.loads((od / "run_33.json").read_text())
+        assert js.limited_without_number(run) == [], name

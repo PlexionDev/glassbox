@@ -13,7 +13,7 @@ cites the freeze-3.3 runs (for example PA ADU 3,907 to 3,912, missing middle 5,6
 
 ## Method
 
-- Before: the D-363 golden outputs kept in ~/Projects/permit-parcels/outputs/golden/live/ (2026-11-08). Each one's
+- Before: the D-363 golden outputs kept in <projects folder>/permit-parcels/outputs/golden/live/ (2026-11-08). Each one's
   canonical hash (cli/golden-lib.ts canon, report-only blocks out) equals the committed validation/golden/live/
   run_<fips>.json sha256 for all seven states, so they are exactly what was accepted.
 - After: `make golden` on this branch (model code = freeze-5).

@@ -29,7 +29,7 @@ def test_files_cover_every_county_point():
 
 def test_county_counts(df):
     by_state = df.group_by(pl.col("geoid").str.slice(0, 2)).len()
-    assert dict(zip(by_state["geoid"], by_state["len"])) == {"42": 67, "33": 10, "06": 58, "53": 39, "49": 29}
+    assert dict(zip(by_state["geoid"], by_state["len"])) == {"42": 67, "33": 10, "06": 58, "53": 39, "49": 29, "12": 67}  # Florida: the commercial-land anchor
     assert df["geoid"].is_unique().all()
 
 

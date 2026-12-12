@@ -19,7 +19,7 @@ Why:    Back-tests can then use inputs exactly as they were published and fetche
 Inputs: the fetched files; pipeline/sources.yaml (release labels), pipeline/source_access.py and the law and sentiment
         registries (terms basis).
 Output: data/archive/ (bytes, git-ignored); validation/release_archive_manifest.json (one release per line).
-Usage:  python -m pipeline.release_archive seed --from ~/Projects/permit-cv ...   (no network)
+Usage:  python -m pipeline.release_archive seed --from <projects folder>/permit-cv ...   (no network)
         python -m pipeline.release_archive verify | as-of <source_id> <YYYY-MM-DD> [--file NAME]
 Notes:  Off under pytest unless GLASSBOX_ARCHIVE_DIR is set (tests use their own folder); GLASSBOX_ARCHIVE=0 turns it
         off. Checksums are computed by streaming bytes; no file is parsed, so sealed and masked files are only hashed.
@@ -545,10 +545,11 @@ def _iso(date: str) -> str:
 
 
 def _where(checkout: Path, f: Path) -> str:
-    """'<checkout folder>/<path inside it>' (no home directory in the committed manifest)."""
+    """"a project working copy's <path inside it>": no home directory and no working-copy name in the committed manifest
+    (replication review, finding 17: the names meant nothing to a reader)."""
     for c in (checkout, checkout.resolve()):
         with contextlib.suppress(ValueError):
-            return f"{checkout.name}/{f.relative_to(c).as_posix()}"
+            return f"a project working copy's {f.relative_to(c).as_posix()}"
     return f.name
 
 

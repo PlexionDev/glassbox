@@ -27,7 +27,7 @@
   {
    "step": "commit through the hooks (Rules Gate with gitleaks and the R20 lint)",
    "ok": true,
-   "detail": "=/Users/paulmartinez/Projects/permit-f5-L/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\nno-inspection rule lifted (D-284): nothing to scan\nwarning: `VIRTUAL_ENV=/Users/paulmartinez/Projects/permit-f5-L/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\nPASS  R11  AI-use log updated\n\nRules Gate: all applicable checks passed\n"
+   "detail": "=<projects folder>/permit-f5-L/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\nno-inspection rule lifted (D-284): nothing to scan\nwarning: `VIRTUAL_ENV=<projects folder>/permit-f5-L/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\nPASS  R11  AI-use log updated\n\nRules Gate: all applicable checks passed\n"
   },
   {
    "step": "push to the bare remote",
@@ -41,12 +41,12 @@
   {
    "step": "the scorer refuses to run without the scoring unlock",
    "ok": true,
-   "detail": "wed_after=(STARTED,), root=root)\n  File \"/private/var/folders/6w/2xxv160x367_t_wf_5sg1fzh0000gn/T/e194-dry-run-u546_u_8/clone/pipeline/scoring_unlock.py\", line 212, in require_scoring_unlock\n    raise ScoringRefused(f\"{experiment} scoring refused:\\n  \" + \"\\n  \".join(probs))\npipeline.scoring_unlock.ScoringRefused: E-194 scoring refused:\n  validation/accuracy/e194_scoring_unlock.json does not exist\n"
+   "detail": "wed_after=(STARTED,), root=root)\n  File \"<temporary folder>/e194-dry-run-u546_u_8/clone/pipeline/scoring_unlock.py\", line 212, in require_scoring_unlock\n    raise ScoringRefused(f\"{experiment} scoring refused:\\n  \" + \"\\n  \".join(probs))\npipeline.scoring_unlock.ScoringRefused: E-194 scoring refused:\n  validation/accuracy/e194_scoring_unlock.json does not exist\n"
   },
   {
    "step": "review and unlock commit through the hooks",
    "ok": true,
-   "detail": "=/Users/paulmartinez/Projects/permit-f5-L/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\nno-inspection rule lifted (D-284): nothing to scan\nwarning: `VIRTUAL_ENV=/Users/paulmartinez/Projects/permit-f5-L/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\nPASS  R11  AI-use log updated\n\nRules Gate: all applicable checks passed\n"
+   "detail": "=<projects folder>/permit-f5-L/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\nno-inspection rule lifted (D-284): nothing to scan\nwarning: `VIRTUAL_ENV=<projects folder>/permit-f5-L/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\nPASS  R11  AI-use log updated\n\nRules Gate: all applicable checks passed\n"
   },
   {
    "step": "the shared unlock accepts it",
@@ -55,12 +55,12 @@
   {
    "step": "a real run with the CPI file absent is refused by the preflight before any marker (amendment 2)",
    "ok": true,
-   "detail": "warning: `VIRTUAL_ENV=/Users/paulmartinez/Projects/permit-f5-L/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\ne194 preflight: refused: the CPI file /private/var/folders/6w/2xxv160x367_t_wf_5sg1fzh0000gn/T/e194-dry-run-u546_u_8/clone/data/archive/bls_cpi_ppi_snapshot/2026-10-25/cu.data.1.AllItems is missing\n"
+   "detail": "warning: `VIRTUAL_ENV=<projects folder>/permit-f5-L/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\ne194 preflight: refused: the CPI file <temporary folder>/e194-dry-run-u546_u_8/clone/data/archive/bls_cpi_ppi_snapshot/2026-10-25/cu.data.1.AllItems is missing\n"
   },
   {
    "step": "score on the synthetic inputs: marker commit and push, measure, test, result commit and push",
    "ok": true,
-   "detail": "E-194 FAIL (stub)\nwarning: `VIRTUAL_ENV=/Users/paulmartinez/Projects/permit-f5-L/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\n"
+   "detail": "E-194 FAIL (stub)\nwarning: `VIRTUAL_ENV=<projects folder>/permit-f5-L/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\n"
   },
   {
    "step": "the result holds every pool county and a reading; tree clean",

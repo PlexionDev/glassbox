@@ -3,7 +3,7 @@
  "decision": "D-112",
  "protocol": "docs/LITERATURE-BENCHMARKS.md Part 2",
  "label": "literature benchmark; designers knew the published conclusion",
- "sealed_file": "/Users/paulmartinez/Projects/permit-private/litbench-sealed/t3_pew_austin.json (outside the repository; not readable by the model agent)",
+ "sealed_file": "permit-private/litbench-sealed/t3_pew_austin.json in the project lead's private folder (outside the repository; not readable by the model agent)",
  "sealed_sha256": "3facc8fff569f786e77a8af7e81b5c1710369269f08aba6a91ff50ad40706d19",
  "unseal_rule": "Unseal only after the model agent's forecast for this test is committed, pushed to origin and externally timestamped (tag + OpenTimestamps, as for retrocasts); the unsealing commit must cite that forecast commit and check this sealed_sha256 against the sealed file (D-112).",
  "tuning_case": true,

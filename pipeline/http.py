@@ -26,6 +26,10 @@ Method: identifies itself, waits >= 1 s between requests to the same host,
         basis, any bls.gov URL that is not a documented BLS data product, and any URL the host's robots.txt disallows.
         Release archive (Paul, 2026-10-21; pipeline/release_archive.py): download() and fetch_bytes() keep every file as
         fetched under data/archive/<source>/<date>/ and record it in validation/release_archive_manifest.json.
+        Offline mode (repro lane, decision record "offline reproduce route"): `make data` (fixtures) calls set_offline(),
+        or GLASSBOX_OFFLINE=1 is set, and then every request in this process is refused before any connection
+        (OfflineError, raised by open_url and by the audit hook below), so an offline build cannot fetch anything or
+        write a release-archive record; callers that have an offline fallback (the committed sample) use it.
 """
 
 from __future__ import annotations
@@ -45,6 +49,32 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 from pipeline import bandwidth
+
+class OfflineError(ConnectionError):
+    """A request made while offline mode is on (set_offline() or GLASSBOX_OFFLINE=1): refused before any connection."""
+
+
+_OFFLINE_REASON: str | None = None
+
+
+def set_offline(reason: str | None) -> None:
+    """Refuse every request in this process from now on (reason given) or allow them again (None)."""
+    global _OFFLINE_REASON
+    _OFFLINE_REASON = reason
+
+
+def offline() -> str | None:
+    """Why requests are refused in this process, or None when they are allowed."""
+    if _OFFLINE_REASON:
+        return _OFFLINE_REASON
+    return "GLASSBOX_OFFLINE=1" if os.environ.get("GLASSBOX_OFFLINE") == "1" else None
+
+
+def _refuse_if_offline(url: str) -> None:
+    why = offline()
+    if why:
+        raise OfflineError(f"offline ({why}): no request is made for {url}")
+
 
 USER_AGENT = "Glassbox-pipeline/0.1 (open-source housing policy model; +https://glassbox.org)"  # BLS refuses the GitHub URL (403)
 
@@ -111,6 +141,7 @@ def open_url(url: str, *, timeout: float, extra_headers: dict[str, str] | None =
     """Open `url` with the project headers; returns the response (use as a context manager). With
     follow_redirects=False a redirect raises urllib.error.HTTPError, whose headers carry its Location.
     Bandwidth protection applies to every call (module docstring); a refusal raises bandwidth.BandwidthStop."""
+    _refuse_if_offline(url)  # before the robots and terms check, which would itself fetch robots.txt
     from pipeline import source_access
     if not source_access.is_robots_fetch(url):
         source_access.check(url)  # terms basis, BLS documented products only, robots (D-217): every fetch, no bypass
@@ -243,6 +274,7 @@ def _audit(event: str, args: tuple) -> None:
     email-like."""
     if event != "urllib.Request":
         return
+    _refuse_if_offline(str(args[0]))
     hdrs = {str(k).lower(): str(v) for k, v in dict(args[2] or {}).items()}
     if hdrs.get("user-agent") != USER_AGENT:
         raise RuntimeError(f"outbound request to {args[0]} without the project User-Agent: use pipeline.http")
@@ -304,6 +336,7 @@ def download(url: str, dest: Path, retries: int = 4, timeout_s: int = 120, post_
 
     `expect="zip"` (inferred when `dest` or the URL path ends in .zip) requires the PK\\x03\\x04 signature and a non-HTML
     Content-Type; an HTTP 200 "Request Rejected" page raises RuntimeError and nothing is written to `dest`."""
+    _refuse_if_offline(url)  # nothing is created, archived or retried while offline
     if expect is None and (dest.suffix.lower() == ".zip" or urlparse(url).path.lower().endswith(".zip")):
         expect = "zip"
     host = urlparse(url).netloc

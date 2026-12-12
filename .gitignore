@@ -91,3 +91,6 @@ validation/lihtc_expansion_check.json
 # Brief PDFs (D-170): printed by `make briefs-pdf` for the release build, not committed; R14/R16 check them where present.
 docs/generated/**/*.pdf
 docs/generated/pdf_sources.json
+
+# make replicate's own back-test output (the calibration input must sit under validation/; never committed)
+validation/replication_run/

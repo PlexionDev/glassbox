@@ -254,3 +254,24 @@ test("the front door's map source: plain words in the dialog, the exact path and
   assert.ok(v.runs.some((r) => r.runId === "130d5b28db00"), "and its run resolves");
   for (const s of visible(v)) assert.ok(!s.includes("draws.json"), `no path in the visible text: ${s}`);
 });
+
+test("Reproduce this: every run names its committed quantiles and check; offline states give the offline command and its result (replication review)", () => {
+  const route = P.reproduce_route;
+  assert.ok(route && route.reason.includes("reference") && route.live_refresh.includes("refreshes the data"));
+  let offline = 0;
+  for (const [id, r] of Object.entries(P.runs)) {
+    assert.ok(r.repro, `${id}: no repro block`);
+    assert.match(r.repro.quantiles ?? "", /^validation\/repro\/quantiles\/.+\.json$/, id);
+    assert.ok(existsSync(join(ROOT, r.repro.quantiles!)), `${id}: ${r.repro.quantiles} missing`);
+    assert.match(r.repro.check, /^uv run --frozen python -m tools\.repro_quantiles check /, id);
+    if (r.repro.offline_command) {
+      offline++;
+      assert.ok(r.repro.offline_command.startsWith("make setup && make data && ") && !r.repro.offline_command.includes("data-live"), id);
+      assert.ok(r.repro.offline_result && r.repro.check.endsWith("--offline"), id);
+    }
+  }
+  // every published run the offline record measured (its run IDs) shows the offline route
+  const measured = new Set((JSON.parse(readFileSync(join(ROOT, "validation/repro/offline_record.json"), "utf8")) as { runs: { published_run_id: string }[] }).runs.map((x) => x.published_run_id));
+  const listed = Object.keys(P.runs).filter((id) => measured.has(id)).length;
+  assert.ok(offline >= 9 && offline === listed, `${offline} runs with an offline route, ${listed} measured runs listed`);
+});

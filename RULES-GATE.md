@@ -13,9 +13,9 @@
 ## 2. Locations
 | What | Where |
 |---|---|
-| Repository | `~/Projects/permit` (clone of PlexionDev/permit) |
-| Private notes + reference docs (never in the repo) | `~/Projects/permit-private/` |
-| Kickoff zip | `~/Downloads/permit-kickoff/` → move `private/*` to `~/Projects/permit-private/`; copy `repo/CLAUDE.md` and this file into the repo root |
+| Repository | `<projects folder>/permit` (clone of PlexionDev/permit) |
+| Private notes + reference docs (never in the repo) | `<projects folder>/permit-private/` |
+| Kickoff zip | `~/Downloads/permit-kickoff/` → move `private/*` to `<projects folder>/permit-private/`; copy `repo/CLAUDE.md` and this file into the repo root |
 
 ## 3. Session-start routine (every session)
 1. `git status` clean; on a feature branch, never commit straight to `main` for non-trivial work.
@@ -43,7 +43,7 @@ Every change must pass **all applicable checks** before commit/merge. Implement 
 | R10 | **Memory-safe languages only** (TypeScript/JavaScript, Python); no C/C++ authored by us | Language rule | file-type scan |
 | R11 | **AI-use log updated** when AI generated code in the change | AI disclosure | PR/commit trailer `AI-Assisted: yes` requires a new `docs/AI-USE-LOG.md` entry |
 | R12 | **No restricted sources/libraries** used: National Zoning Atlas/Mercatus atlas files, S&P 500 (FRED SP500), Moody's/ICE spreads, NAHB HMI, Tennessee parcels as core, Mapbox GL ≥v2, Google Maps/tiles, PolicyEngine. Never in `pipeline/sources.yaml`, `adapters/`, `model/`, `app/` (any file type); in `data-catalog/*.json` only on rows with `status: restricted_not_used` (schema-enforced field); not in other code/config | Licensing/data rules | denylist per path + catalog row status |
-| R13 | **No strategy content** (competitors, outreach, funding, pricing, business plans) | Privacy (repo becomes public) | keyword grep on staged files; matches → move to `~/Projects/permit-private/` |
+| R13 | **No strategy content** (competitors, outreach, funding, pricing, business plans) | Privacy (repo becomes public) | keyword grep on staged files; matches → move to `<projects folder>/permit-private/` |
 | R14 | **Number validator**: every number in generated briefs/docs matches the cited model run ID | Methodological soundness / transparency | `tools/brief_check.py` over `docs/generated/`: each number is an anchor (source file, JSON Pointer, rounding rule) checked against the committed run file it cites; any digit outside an anchor or a listed literal fails; PDFs must be prints of the current HTML (D-170) |
 | R15 | **Economic invariants + napkin checks** pass | Methodological soundness | `make test` suites |
 | R16 | **Document limits**: Model & Assumptions Overview ≤ 25 single-spaced pages; Policy Scenario Comparison ≤ 4 pages; slide deck ≤ 30 slides (PDF) | Deliverable limits | page/slide count on exported PDFs; generated brief PDFs: one page for a Brief, ten for a Full brief (`generated_pdf_page_limits`, D-170); dashboard output sample PDFs in docs/generated/outputs: two pages for a briefing memo, page count reported for the kinds with no stated length (`generated_outputs_pdf_page_limits`, D-371) |
@@ -51,6 +51,7 @@ Every change must pass **all applicable checks** before commit/merge. Implement 
 | R18 | **No secrets needed**: app and pipeline run without any API key (keys optional, from env, never required) | Secrets gate | CI runs with empty env |
 | R19 | **Copy guide**: no banned words ("AI-powered", "algorithm", "engine", "black box", "proprietary", "predicts", "guarantees", "magic", "smart") in user-facing copy — docs, assumptions, data catalog, CLI output, model headers, app; and not the former product name (its acronym and long form, case-sensitive patterns in tools/rules/config.yaml; D-058) | Transparency & positioning (CLAUDE.md §18) | word-form regex over copy files; verbatim third-party names allow-listed |
 | R20 | **Test guards G-A to G-G** in every registration from E-189 on (D-338): per-phase readings, no bundling, pre-declared fallback, no hand-fixed strengths, audit of passing components, a recorded dry-run commit that exists in git, and a review-record requirement; earlier registrations grandfathered | Methodological soundness (docs/TEST-GUARDS.md) | `tools/prereg_lint.py` over `validation/registrations/*.json`, `validation/*registration*.json`, `validation/*prereg*.json`; scoring refused by `pipeline/scoring_unlock.py` unless the reviewed commit, dry run, branch tracking and clean tree all hold |
+| R21 | **No developer paths** in tracked files (D-460 (repro lane)): no absolute home-directory path (`/Users/<name>/`, `/home/<name>/`, a Windows `\Users\` path) and no macOS temporary-folder path; sealed paths are skipped by exclusion pathspecs; ten SHA-256-pinned scored records keep the path they were read from, listed with their reason in `tools/rules/config.yaml` (`local_path_pinned`) | Reproducibility (a path on one person's machine cannot be followed by anyone else) | `git grep` over tracked files (or staged files in the commit hook) with the patterns in `tools/rules/config.yaml` (`local_path_patterns`, `local_path_exclude_pathspecs`) |
 
 ### 4b. Manual checks (state them in every PR description)
 | ID | Check | Rule |
@@ -95,7 +96,7 @@ Every change must pass **all applicable checks** before commit/merge. Implement 
 5. PA baseline v0 with ranges; `assumptions/*.yaml` v0.
 6. `docs/DECISIONS.md`, `docs/AI-USE-LOG.md` (log today's setup), Disclosures stub listing the starter template (Apache-2.0) as pre-existing material.
 7. All checks green; small commits; report to Paul in plain English.
-8. Separately: run `~/Projects/permit-private/reference/DATA-RECON-MISSION.md` **metadata-only** → `data-catalog/` (R4/R5/R13 apply to its outputs).
+8. Separately: run `<projects folder>/permit-private/reference/DATA-RECON-MISSION.md` **metadata-only** → `data-catalog/` (R4/R5/R13 apply to its outputs).
 
 ## 7. Pre-submission audit (Dec 8–15)
 - Run `make rules-check` on a fresh clone; all green.

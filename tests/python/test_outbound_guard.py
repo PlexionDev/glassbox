@@ -77,6 +77,10 @@ GIT_REMOTE_ALLOW = {
 }
 # Process calls whose command is built in a variable: each file and what the variable holds (checked by hand, 2026-10-18).
 VARIABLE_CMD = {
+    "tools/offline_record.py": "argv = node cli/run.ts plus the published run's own arguments (read from the committed quantile files), "
+                               "run with GLASSBOX_OFFLINE=1 on the committed extracts; the data step is pipeline.run --fixtures (offline) (D-460)",
+    "tests/python/test_make_data_offline.py": "python -c wrapper that disables sockets (pytest_socket) and then runs the two make data "
+                                              "modules (pipeline.run --fixtures, pipeline.market_signals build), to prove they fetch nothing (D-460)",
     "pipeline/spokane_score.py": "cmd = pipeline.retrocast.run_command: node cli/run.ts on the E-196 as-of folder (offline); downloads "
                                  "only through pipeline.retrocast build and the outcome loader (pipeline.http); the dry run's throwaway "
                                  "clone pushes to its own local bare remote (D-418)",

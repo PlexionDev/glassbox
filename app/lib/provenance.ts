@@ -26,7 +26,14 @@ export const NOT_RECORDED = "not recorded";
 
 export interface RegistrySource { dataset?: string; publisher?: string; table?: string; vintage?: string; accessed?: string; licence?: string; url?: string; terms_url?: string }
 export interface DataVersionRecord { source: string; vintage?: string; fetched?: string; sha256?: string }
-export interface RunRecord { label: string; file?: string; sha256?: string; command?: string; model?: string; assumptions?: string[]; data_mode?: string; data: number[] }
+/**
+ * How a reader remakes a run from the repository (tools/offline_record.py, tools/repro_quantiles.py): its committed
+ * quantiles, the offline command and the measured result where the committed extracts cover the state, and the check.
+ */
+export interface RunRepro { quantiles?: string; offline_command?: string; offline_result?: string; check: string }
+export interface RunRecord { label: string; file?: string; sha256?: string; command?: string; model?: string; assumptions?: string[]; data_mode?: string; data: number[]; repro?: RunRepro }
+/** The offline route in plain words (validation/repro/offline_record.json): why reforms differ offline, what the live command does. */
+export interface ReproduceRoute { reason: string; live_refresh: string; other_states: string }
 export interface AssumptionRecord { file: string; units?: string; source?: string; citation?: string; evidence?: string; borrowed_from?: string }
 export interface ProvenanceFile {
   schema_version: string;
@@ -43,6 +50,7 @@ export interface ProvenanceFile {
   choice_runs: Record<string, string[]>;
   /** Registry sources a non-run bundle's own records name ("bundles/pa/history.json", or a folder "bundles/pa/pencils/"). */
   bundle_sources: Record<string, string[]>;
+  reproduce_route?: ReproduceRoute;
 }
 
 // ---------- what a view holds ----------
@@ -106,6 +114,13 @@ export interface RunFacts {
   file: string;
   fileSha256: string;
   assumptions: string;
+  /** The offline command (committed extracts, minutes) and its measured result; null where the extracts do not cover the state. */
+  offlineCommand: string | null;
+  expected: string | null;
+  /** The command that compares a rerun with the committed quantiles of this run. */
+  check: string | null;
+  quantiles: string | null;
+  route: ReproduceRoute | null;
 }
 
 export interface MethodFacts { text: string; section: string; href: string }
@@ -347,6 +362,11 @@ export function runFacts(p: ProvenanceFile, runId: string): RunFacts {
     file: r?.file ?? NOT_RECORDED,
     fileSha256: r?.sha256 ?? NOT_RECORDED,
     assumptions: r?.assumptions?.length ? r.assumptions.join(", ") : NOT_RECORDED,
+    offlineCommand: r?.repro?.offline_command ?? null,
+    expected: r?.repro?.offline_result ?? null,
+    check: r?.repro?.check ?? null,
+    quantiles: r?.repro?.quantiles ?? null,
+    route: p.reproduce_route ?? null,
   };
 }
 
@@ -358,6 +378,7 @@ export function runFactsFromRef(run: RunRef, label: string, tag: string, modelCo
     modelVersion: run.model_code_sha256 === modelCode ? tag : "an earlier model version",
     modelCode: run.model_code_sha256, dataAsOf: dates.length ? dates[dates.length - 1]!.slice(0, 10) : NOT_RECORDED,
     command: run.command, file: NOT_RECORDED, fileSha256: run.run_json_sha256 ?? NOT_RECORDED, assumptions: run.assumptions_versions.join(", "),
+    offlineCommand: null, expected: null, check: null, quantiles: null, route: null,
   };
 }
 

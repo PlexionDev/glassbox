@@ -78,7 +78,7 @@ restricted_catalog_dir: "data-catalog/"
 restricted_allowed_status: "restricted_not_used"
 restricted_scan_extensions: [".sh", ".py", ".ts", ".tsx", ".js", ".mjs", ".cjs", ".json", ".yaml", ".yml", ".toml", ".lock"]
 
-# R13 — strategy content that must stay in ~/Projects/permit-private/.
+# R13 — strategy content that must stay in <projects folder>/permit-private/.
 strategy_patterns:
   - '\bcompetitors?\b'
   - '\bcompetitive (landscape|picture|positioning)\b'
@@ -184,3 +184,36 @@ prereg_lint:
     - validation/retrocasts/raleigh_missing_middle_2021/prereg.json
     - validation/turbo/t3_prereg.json
     - validation/turbo/t3b_prereg.json
+
+# R21 (replication review finding 6; decision record "offline reproduce route"): no local absolute path (a home folder
+# under /Users/ or /home/, a Windows user folder, or a macOS temporary folder) in any tracked or untracked file. The
+# search is `git grep` with the exclusion pathspecs below, so the sealed paths are never opened, read or searched.
+local_path_patterns:
+  - '(^|[^A-Za-z0-9._/:-])/Users/[A-Za-z0-9._-]+/'
+  - '(^|[^A-Za-z0-9._/:-])/home/[a-z_][a-z0-9_-]*/'
+  - '[A-Za-z]:\\\\Users\\\\[A-Za-z0-9._ -]+\\\\'
+  - '/private/var/folders/'
+local_path_exclude_pathspecs:  # the sealed paths (CLAUDE.md §1), as git exclusion pathspecs, plus this file's own patterns
+  - ':!validation/locked_test_set.json'
+  - ':!validation/sealed_county_years.json'
+  - ':!validation/retrocasts'
+  - ':!validation/fresh_adu'
+  - ':!data/asof'
+  - ':!data/raw_asof'
+  - ':!data/partc_parcels'
+  - ':!tools/rules/config.yaml'
+# Records pinned by SHA-256 in a scored record: changing their bytes would break the hash chain the scoring guards
+# check (and, for e188_result.json, every published run ID through validation/baseline_range_errors_d336.json). Their
+# paths name row files kept outside the repository at scoring time; docs/REPLICATION.md says these records cannot be
+# regenerated from the repository. Kept as committed and reported by R21, with the record that pins each.
+local_path_pinned:
+  validation/accuracy/e188_result.json: "pinned in validation/baseline_range_errors_d336.json (hashed into every run ID) and e188_scoring_unlock.json"
+  validation/accuracy/e188_development.json: "pinned in validation/accuracy/e188_amendment_2.json, itself pinned in e188_result.json"
+  validation/accuracy/e188_amendment_2/development_adopted.json: "pinned in validation/accuracy/e188_amendment_2.json"
+  validation/accuracy/e188_amendment_2/development_adopted_path.json: "pinned in validation/accuracy/e188_amendment_2.json"
+  validation/accuracy/e188_amendment_2/development_c4_only.json: "pinned in validation/accuracy/e188_amendment_2.json"
+  validation/accuracy/e188_amendment_2/development_c5_half.json: "pinned in validation/accuracy/e188_amendment_2.json"
+  validation/accuracy/e188_amendment_2/development_c5_only.json: "pinned in validation/accuracy/e188_amendment_2.json"
+  validation/accuracy/e188_amendment_2/development_c5_preC4.json: "pinned in validation/accuracy/e188_amendment_2.json"
+  validation/accuracy/e188_amendment_2/development_c5_within.json: "pinned in validation/accuracy/e188_amendment_2.json"
+  validation/registrations/e194_registration.json: "a pre-registration pinned in the E-194 scoring unlock, start and result records"

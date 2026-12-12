@@ -31,7 +31,7 @@ permissions:
 jobs:
   test:
     runs-on: [self-hosted, macOS, glassbox]
-    timeout-minutes: 150 # a hang fails with a time-limit message, not a 6-hour cancel (make test takes 30 min on a quiet Mac, longer when it is busy; D-445)
+    timeout-minutes: 150 # a hang fails with a time-limit message, not a 6-hour cancel (make test takes about 30 to 45 min on a quiet Mac, 45 min of CPU time; 63 min measured at load averages 47 to 333; D-445, D-460 (repro lane))
     # Same-repository events only: never run code from a fork on the self-hosted runner.
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     steps:

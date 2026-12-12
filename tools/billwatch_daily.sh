@@ -1,8 +1,8 @@
 #!/bin/sh
 # Daily bill run wrapper (D-442; Paul's approval of 2026-11-30). Started by the user LaunchAgent
 # tools/org.glassbox.billwatch.plist once a day, after Paul reviews and loads it himself; never loaded by a tool.
-# Runs in the test copy Paul named (~/Projects/permit-f6watch), after `git pull --ff-only` there, so the run never
-# leaves the merge target (~/Projects/permit-f5build) with uncommitted watch files. bills/daily.py refuses a frozen or
+# Runs in the test copy Paul named (<projects folder>/permit-f6watch), after `git pull --ff-only` there, so the run never
+# leaves the merge target (<projects folder>/permit-f5build) with uncommitted watch files. bills/daily.py refuses a frozen or
 # judged checkout, any checkout outside its allowlist and a second run the same day. Keys come from the Keychain inside the run; none is passed here. Nothing is committed or
 # pushed: the watch files and bills/watch/runs/<date>.json and .md wait for a reviewed commit.
 set -u

@@ -286,7 +286,7 @@ def diagnose(mode: str, rows_dir: Path, panel: dict, types: dict, sser: dict) ->
         g = {a: metrics(c, a) for a in arms}
         gs = {a: metrics(s, a) for a in arms}
         out[gw] = {
-            "rows_file": str(rows_dir / f"rows_{wdw}.jsonl.gz").replace(str(Path.home()), "~"), "rows_file_sha256": P.sha256(rows_dir / f"rows_{wdw}.jsonl.gz"),
+            "rows_file": str(rows_dir / f"rows_{wdw}.jsonl.gz").replace(str(Path.home() / "Projects"), "<projects folder>").replace(str(Path.home()), "<home folder>"), "rows_file_sha256": P.sha256(rows_dir / f"rows_{wdw}.jsonl.gz"),
             "rows_label": meta.get("label"), "interval_origins": sorted({r["o"] for r in c}),
             "county": g, "state": gs,
             "county_wis_gain_vs_freeze3": round(1 - g["d336"]["wis"] / g["freeze3"]["wis"], 4) if c else None,
