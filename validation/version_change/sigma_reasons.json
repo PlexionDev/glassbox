@@ -9,12 +9,12 @@
   },
   {
    "state": "*",
-   "figure": "(fee_benchmark|fee_companion_documented_fees|parking_benchmark|approval_clock_scenario|single_stair_scenario|manufactured_housing_scenario|lot_size_cap_scenario|commercial_by_right_scenario|impact_fee_scenario|min_lot_size_scenario)\\|p\\d0",
+   "figure": "(fee_benchmark|fee_companion_documented_fees|parking_benchmark|approval_clock_scenario|single_stair_scenario|manufactured_housing_scenario|lot_size_cap_scenario|impact_fee_scenario|min_lot_size_scenario)\\|p\\d0",
    "reason": "D-486: cost-change result; the share of projects a cost cut tips into paying depends on σ, and lower σ draws make the response larger"
   },
   {
    "state": "*",
-   "figure": "(adu_benchmark|adu_all_types_scenario|missing_middle_benchmark|tod_benchmark)\\|p\\d0",
+   "figure": "(adu_benchmark|adu_all_types_scenario|missing_middle_benchmark|tod_benchmark|commercial_by_right_scenario)\\|p\\d0",
    "reason": "D-486: site-opening result; its pencil test reads σ, and with σ's draws centred lower a smaller share of the newly allowed projects pays; ADU results where a state's ADU law requires a parking space also read the ADU surface parking cost, re-centred under D-486"
   }
  ]

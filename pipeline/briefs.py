@@ -36,6 +36,7 @@ import hashlib
 import html
 import functools
 import json
+import decimal
 import math
 import os
 import re
@@ -243,6 +244,12 @@ class Link:
     href: str
 
 
+def _round_half_up(v: float, places: int) -> float:
+    """D-486 (sigma lane): halves round away from zero, as the app's display figures do (Math.round in
+    app/scripts/build-display-figures.ts sig2); Python's round() sends a whole-number half to the even side (145 -> 140)."""
+    return float(decimal.Decimal(repr(v)).quantize(decimal.Decimal(1).scaleb(-places), rounding=decimal.ROUND_HALF_UP))
+
+
 def fmt_sig(v: float, n: int = 2) -> str:
     if v == 0:
         return "0"
@@ -250,10 +257,10 @@ def fmt_sig(v: float, n: int = 2) -> str:
         return f"{int(v):,}".replace("-", "−")  # whole numbers already within n figures are shown as they are
     e = math.floor(math.log10(abs(v)))
     places = -(e - n + 1)
-    r = round(v, places)
+    r = _round_half_up(v, places)
     if r and abs(r) >= 10 ** (e + 1):  # rounding carried to the next power of ten (0.996 -> 1.0, not 1.00; D-363)
         places -= 1
-        r = round(v, places)
+        r = _round_half_up(v, places)
     if places <= 0:
         s = f"{int(round(r)):,}"
     else:
@@ -2512,7 +2519,7 @@ def adu_high(c: Ctx) -> list[Seg]:
     # Paul's ruling of 2026-12-10: "likely high", about 0.69, inside the registered band, from the committed test record
     return ["Likely high: on ADU permits held back from tuning (a locked set, scored once), actual permits came in at about ",
             c.n("fa", "/adu_uptake/pooled/observed_over_estimated", "sig2"), " times the estimate, inside the band registered "
-            "before scoring (", c.n("fa", "/adu_uptake/rule/band/0", "exact"), " to ", c.n("fa", "/adu_uptake/rule/band/1", "exact"), ")."]
+            "before scoring (", c.n("fa", "/adu_uptake/rule/band/0", "exact"), " to ", c.n("fa", "/adu_uptake/rule/band/1", "exact"), "). This check was scored once on an earlier model version; the current figures were not rescored."]
 
 
 # Paul's rulings of 2026-12-10 (judging panel): four results leave the headline and every ranking; each keeps its full

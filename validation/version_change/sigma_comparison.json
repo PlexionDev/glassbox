@@ -1,0 +1,1805 @@
+{
+ "decision": "D-486 (sigma lane)",
+ "what": "every published headline figure (five-year P10, P50, P90) before and after the model version change, with the reason for each move",
+ "figures": 225,
+ "moved": 224,
+ "unchanged": 1,
+ "problems": [],
+ "rows": [
+  {
+   "file": "docs/generated/runs/ak.json",
+   "figure": "current_law|p10",
+   "old": 3832,
+   "new": 3817,
+   "change": -15,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/ak.json",
+   "figure": "current_law|p50",
+   "old": 5383,
+   "new": 5366,
+   "change": -17,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/ak.json",
+   "figure": "current_law|p90",
+   "old": 9654,
+   "new": 9603,
+   "change": -51,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/al.json",
+   "figure": "current_law|p10",
+   "old": 93556,
+   "new": 93217,
+   "change": -339,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/al.json",
+   "figure": "current_law|p50",
+   "old": 110256,
+   "new": 109842,
+   "change": -414,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/al.json",
+   "figure": "current_law|p90",
+   "old": 139092,
+   "new": 138898,
+   "change": -194,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/ar.json",
+   "figure": "current_law|p10",
+   "old": 63123,
+   "new": 62896,
+   "change": -227,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/ar.json",
+   "figure": "current_law|p50",
+   "old": 77258,
+   "new": 77029,
+   "change": -229,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/ar.json",
+   "figure": "current_law|p90",
+   "old": 102961,
+   "new": 102595,
+   "change": -366,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/az.json",
+   "figure": "current_law|p10",
+   "old": 228024,
+   "new": 227286,
+   "change": -738,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/az.json",
+   "figure": "current_law|p50",
+   "old": 310652,
+   "new": 309619,
+   "change": -1033,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/az.json",
+   "figure": "current_law|p90",
+   "old": 470843,
+   "new": 469436,
+   "change": -1407,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/ca.json",
+   "figure": "current_law|p10",
+   "old": 496631,
+   "new": 494985,
+   "change": -1646,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/ca.json",
+   "figure": "current_law|p50",
+   "old": 589273,
+   "new": 587256,
+   "change": -2017,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/ca.json",
+   "figure": "current_law|p90",
+   "old": 779094,
+   "new": 776154,
+   "change": -2940,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/co.json",
+   "figure": "current_law|p10",
+   "old": 166612,
+   "new": 166146,
+   "change": -466,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/co.json",
+   "figure": "current_law|p50",
+   "old": 199946,
+   "new": 199346,
+   "change": -600,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/co.json",
+   "figure": "current_law|p90",
+   "old": 269419,
+   "new": 268851,
+   "change": -568,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/ct.json",
+   "figure": "current_law|p10",
+   "old": 28089,
+   "new": 27976,
+   "change": -113,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/ct.json",
+   "figure": "current_law|p50",
+   "old": 34182,
+   "new": 34092,
+   "change": -90,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/ct.json",
+   "figure": "current_law|p90",
+   "old": 43910,
+   "new": 43794,
+   "change": -116,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/dc.json",
+   "figure": "current_law|p10",
+   "old": 5723,
+   "new": 5706,
+   "change": -17,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/dc.json",
+   "figure": "current_law|p50",
+   "old": 10425,
+   "new": 10379,
+   "change": -46,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/dc.json",
+   "figure": "current_law|p90",
+   "old": 18442,
+   "new": 18329,
+   "change": -113,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/de.json",
+   "figure": "current_law|p10",
+   "old": 24493,
+   "new": 24407,
+   "change": -86,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/de.json",
+   "figure": "current_law|p50",
+   "old": 32948,
+   "new": 32805,
+   "change": -143,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/de.json",
+   "figure": "current_law|p90",
+   "old": 46550,
+   "new": 46448,
+   "change": -102,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/fl.json",
+   "figure": "current_law|p10",
+   "old": 889994,
+   "new": 886608,
+   "change": -3386,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/fl.json",
+   "figure": "current_law|p50",
+   "old": 989245,
+   "new": 985345,
+   "change": -3900,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/fl.json",
+   "figure": "current_law|p90",
+   "old": 1143666,
+   "new": 1140197,
+   "change": -3469,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/ga.json",
+   "figure": "current_law|p10",
+   "old": 321395,
+   "new": 320046,
+   "change": -1349,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/ga.json",
+   "figure": "current_law|p50",
+   "old": 367080,
+   "new": 365719,
+   "change": -1361,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/ga.json",
+   "figure": "current_law|p90",
+   "old": 466767,
+   "new": 465660,
+   "change": -1107,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/hi.json",
+   "figure": "current_law|p10",
+   "old": 14314,
+   "new": 14269,
+   "change": -45,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/hi.json",
+   "figure": "current_law|p50",
+   "old": 20366,
+   "new": 20301,
+   "change": -65,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/hi.json",
+   "figure": "current_law|p90",
+   "old": 34116,
+   "new": 33968,
+   "change": -148,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/ia.json",
+   "figure": "current_law|p10",
+   "old": 60945,
+   "new": 60752,
+   "change": -193,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/ia.json",
+   "figure": "current_law|p50",
+   "old": 72866,
+   "new": 72655,
+   "change": -211,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/ia.json",
+   "figure": "current_law|p90",
+   "old": 94473,
+   "new": 94298,
+   "change": -175,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/id.json",
+   "figure": "current_law|p10",
+   "old": 82539,
+   "new": 82285,
+   "change": -254,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/id.json",
+   "figure": "current_law|p50",
+   "old": 103819,
+   "new": 103508,
+   "change": -311,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/id.json",
+   "figure": "current_law|p90",
+   "old": 147797,
+   "new": 147268,
+   "change": -529,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/il.json",
+   "figure": "current_law|p10",
+   "old": 85075,
+   "new": 84768,
+   "change": -307,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/il.json",
+   "figure": "current_law|p50",
+   "old": 102076,
+   "new": 101716,
+   "change": -360,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/il.json",
+   "figure": "current_law|p90",
+   "old": 130869,
+   "new": 130637,
+   "change": -232,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/in.json",
+   "figure": "current_law|p10",
+   "old": 136836,
+   "new": 136427,
+   "change": -409,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/in.json",
+   "figure": "current_law|p50",
+   "old": 156538,
+   "new": 155944,
+   "change": -594,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/in.json",
+   "figure": "current_law|p90",
+   "old": 193080,
+   "new": 192397,
+   "change": -683,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/ks.json",
+   "figure": "current_law|p10",
+   "old": 45620,
+   "new": 45683,
+   "change": 63,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/ks.json",
+   "figure": "current_law|p50",
+   "old": 56263,
+   "new": 56330,
+   "change": 67,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/ks.json",
+   "figure": "current_law|p90",
+   "old": 75552,
+   "new": 75660,
+   "change": 108,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/ky.json",
+   "figure": "current_law|p10",
+   "old": 75238,
+   "new": 74993,
+   "change": -245,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/ky.json",
+   "figure": "current_law|p50",
+   "old": 87502,
+   "new": 87176,
+   "change": -326,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/ky.json",
+   "figure": "current_law|p90",
+   "old": 112981,
+   "new": 112666,
+   "change": -315,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/la.json",
+   "figure": "current_law|p10",
+   "old": 69729,
+   "new": 69536,
+   "change": -193,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/la.json",
+   "figure": "current_law|p50",
+   "old": 81089,
+   "new": 80802,
+   "change": -287,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/la.json",
+   "figure": "current_law|p90",
+   "old": 103581,
+   "new": 103367,
+   "change": -214,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/ma.json",
+   "figure": "current_law|p10",
+   "old": 58257,
+   "new": 58061,
+   "change": -196,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/ma.json",
+   "figure": "current_law|p50",
+   "old": 70700,
+   "new": 70427,
+   "change": -273,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/ma.json",
+   "figure": "current_law|p90",
+   "old": 91145,
+   "new": 90781,
+   "change": -364,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/md.json",
+   "figure": "current_law|p10",
+   "old": 73877,
+   "new": 73680,
+   "change": -197,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/md.json",
+   "figure": "current_law|p50",
+   "old": 87668,
+   "new": 87364,
+   "change": -304,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/md.json",
+   "figure": "current_law|p90",
+   "old": 111905,
+   "new": 111552,
+   "change": -353,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/me.json",
+   "figure": "current_law|p10",
+   "old": 29400,
+   "new": 29272,
+   "change": -128,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/me.json",
+   "figure": "current_law|p50",
+   "old": 36488,
+   "new": 36329,
+   "change": -159,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/me.json",
+   "figure": "current_law|p90",
+   "old": 51768,
+   "new": 51558,
+   "change": -210,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/mi.json",
+   "figure": "current_law|p10",
+   "old": 108847,
+   "new": 108499,
+   "change": -348,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/mi.json",
+   "figure": "current_law|p50",
+   "old": 125566,
+   "new": 125126,
+   "change": -440,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/mi.json",
+   "figure": "current_law|p90",
+   "old": 158785,
+   "new": 158217,
+   "change": -568,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/mn.json",
+   "figure": "current_law|p10",
+   "old": 110470,
+   "new": 110012,
+   "change": -458,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/mn.json",
+   "figure": "current_law|p50",
+   "old": 130657,
+   "new": 130204,
+   "change": -453,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/mn.json",
+   "figure": "current_law|p90",
+   "old": 170794,
+   "new": 170482,
+   "change": -312,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/mo.json",
+   "figure": "current_law|p10",
+   "old": 86530,
+   "new": 86194,
+   "change": -336,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/mo.json",
+   "figure": "current_law|p50",
+   "old": 101829,
+   "new": 101503,
+   "change": -326,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/mo.json",
+   "figure": "current_law|p90",
+   "old": 134690,
+   "new": 134385,
+   "change": -305,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/ms.json",
+   "figure": "current_law|p10",
+   "old": 37827,
+   "new": 37723,
+   "change": -104,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/ms.json",
+   "figure": "current_law|p50",
+   "old": 45685,
+   "new": 45524,
+   "change": -161,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/ms.json",
+   "figure": "current_law|p90",
+   "old": 61921,
+   "new": 61792,
+   "change": -129,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/mt.json",
+   "figure": "current_law|p10",
+   "old": 20481,
+   "new": 20381,
+   "change": -100,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/mt.json",
+   "figure": "current_law|p50",
+   "old": 28863,
+   "new": 28762,
+   "change": -101,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/mt.json",
+   "figure": "current_law|p90",
+   "old": 50120,
+   "new": 49967,
+   "change": -153,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/nc.json",
+   "figure": "current_law|p10",
+   "old": 455346,
+   "new": 454064,
+   "change": -1282,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/nc.json",
+   "figure": "current_law|p50",
+   "old": 518453,
+   "new": 516818,
+   "change": -1635,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/nc.json",
+   "figure": "current_law|p90",
+   "old": 620951,
+   "new": 618797,
+   "change": -2154,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/nd.json",
+   "figure": "current_law|p10",
+   "old": 9490,
+   "new": 9458,
+   "change": -32,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/nd.json",
+   "figure": "current_law|p50",
+   "old": 13925,
+   "new": 13882,
+   "change": -43,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/nd.json",
+   "figure": "current_law|p90",
+   "old": 24592,
+   "new": 24459,
+   "change": -133,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/ne.json",
+   "figure": "current_law|p10",
+   "old": 43908,
+   "new": 43721,
+   "change": -187,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/ne.json",
+   "figure": "current_law|p50",
+   "old": 56043,
+   "new": 55846,
+   "change": -197,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/ne.json",
+   "figure": "current_law|p90",
+   "old": 77527,
+   "new": 77160,
+   "change": -367,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/nh.json",
+   "figure": "adu_benchmark|p10",
+   "old": 11,
+   "new": 9,
+   "change": -2,
+   "reason": "D-486: site-opening result; its pencil test reads σ, and with σ's draws centred lower a smaller share of the newly allowed projects pays; ADU results where a state's ADU law requires a parking space also read the ADU surface parking cost, re-centred under D-486"
+  },
+  {
+   "file": "docs/generated/runs/nh.json",
+   "figure": "adu_benchmark|p50",
+   "old": 21,
+   "new": 20,
+   "change": -1,
+   "reason": "D-486: site-opening result; its pencil test reads σ, and with σ's draws centred lower a smaller share of the newly allowed projects pays; ADU results where a state's ADU law requires a parking space also read the ADU surface parking cost, re-centred under D-486"
+  },
+  {
+   "file": "docs/generated/runs/nh.json",
+   "figure": "adu_benchmark|p90",
+   "old": 43,
+   "new": 41,
+   "change": -2,
+   "reason": "D-486: site-opening result; its pencil test reads σ, and with σ's draws centred lower a smaller share of the newly allowed projects pays; ADU results where a state's ADU law requires a parking space also read the ADU surface parking cost, re-centred under D-486"
+  },
+  {
+   "file": "docs/generated/runs/nh.json",
+   "figure": "current_law|p10",
+   "old": 22543,
+   "new": 22354,
+   "change": -189,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/nh.json",
+   "figure": "current_law|p50",
+   "old": 28052,
+   "new": 27889,
+   "change": -163,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/nh.json",
+   "figure": "current_law|p90",
+   "old": 38574,
+   "new": 38389,
+   "change": -185,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/nh.json",
+   "figure": "fee_benchmark|p10",
+   "old": 651,
+   "new": 597,
+   "change": -54,
+   "reason": "D-486: cost-change result; the share of projects a cost cut tips into paying depends on σ, and lower σ draws make the response larger"
+  },
+  {
+   "file": "docs/generated/runs/nh.json",
+   "figure": "fee_benchmark|p50",
+   "old": 1229,
+   "new": 1678,
+   "change": 449,
+   "reason": "D-486: cost-change result; the share of projects a cost cut tips into paying depends on σ, and lower σ draws make the response larger"
+  },
+  {
+   "file": "docs/generated/runs/nh.json",
+   "figure": "fee_benchmark|p90",
+   "old": 2508,
+   "new": 3557,
+   "change": 1049,
+   "reason": "D-486: cost-change result; the share of projects a cost cut tips into paying depends on σ, and lower σ draws make the response larger"
+  },
+  {
+   "file": "docs/generated/runs/nh.json",
+   "figure": "missing_middle_benchmark|p10",
+   "old": 319,
+   "new": 187,
+   "change": -132,
+   "reason": "D-486: site-opening result; its pencil test reads σ, and with σ's draws centred lower a smaller share of the newly allowed projects pays; ADU results where a state's ADU law requires a parking space also read the ADU surface parking cost, re-centred under D-486"
+  },
+  {
+   "file": "docs/generated/runs/nh.json",
+   "figure": "missing_middle_benchmark|p50",
+   "old": 715,
+   "new": 580,
+   "change": -135,
+   "reason": "D-486: site-opening result; its pencil test reads σ, and with σ's draws centred lower a smaller share of the newly allowed projects pays; ADU results where a state's ADU law requires a parking space also read the ADU surface parking cost, re-centred under D-486"
+  },
+  {
+   "file": "docs/generated/runs/nh.json",
+   "figure": "missing_middle_benchmark|p90",
+   "old": 1331,
+   "new": 1277,
+   "change": -54,
+   "reason": "D-486: site-opening result; its pencil test reads σ, and with σ's draws centred lower a smaller share of the newly allowed projects pays; ADU results where a state's ADU law requires a parking space also read the ADU surface parking cost, re-centred under D-486"
+  },
+  {
+   "file": "docs/generated/runs/nh.json",
+   "figure": "parking_benchmark|p10",
+   "old": 68,
+   "new": 70,
+   "change": 2,
+   "reason": "D-486: cost-change result; the share of projects a cost cut tips into paying depends on σ, and lower σ draws make the response larger"
+  },
+  {
+   "file": "docs/generated/runs/nh.json",
+   "figure": "parking_benchmark|p50",
+   "old": 212,
+   "new": 270,
+   "change": 58,
+   "reason": "D-486: cost-change result; the share of projects a cost cut tips into paying depends on σ, and lower σ draws make the response larger"
+  },
+  {
+   "file": "docs/generated/runs/nh.json",
+   "figure": "parking_benchmark|p90",
+   "old": 865,
+   "new": 1201,
+   "change": 336,
+   "reason": "D-486: cost-change result; the share of projects a cost cut tips into paying depends on σ, and lower σ draws make the response larger"
+  },
+  {
+   "file": "docs/generated/runs/nh.json",
+   "figure": "tod_benchmark|p10",
+   "old": 19,
+   "new": 7,
+   "change": -12,
+   "reason": "D-486: site-opening result; its pencil test reads σ, and with σ's draws centred lower a smaller share of the newly allowed projects pays; ADU results where a state's ADU law requires a parking space also read the ADU surface parking cost, re-centred under D-486"
+  },
+  {
+   "file": "docs/generated/runs/nh.json",
+   "figure": "tod_benchmark|p50",
+   "old": 60,
+   "new": 39,
+   "change": -21,
+   "reason": "D-486: site-opening result; its pencil test reads σ, and with σ's draws centred lower a smaller share of the newly allowed projects pays; ADU results where a state's ADU law requires a parking space also read the ADU surface parking cost, re-centred under D-486"
+  },
+  {
+   "file": "docs/generated/runs/nh.json",
+   "figure": "tod_benchmark|p90",
+   "old": 115,
+   "new": 116,
+   "change": 1,
+   "reason": "D-486: site-opening result; its pencil test reads σ, and with σ's draws centred lower a smaller share of the newly allowed projects pays; ADU results where a state's ADU law requires a parking space also read the ADU surface parking cost, re-centred under D-486"
+  },
+  {
+   "file": "docs/generated/runs/nj.json",
+   "figure": "current_law|p10",
+   "old": 145484,
+   "new": 144834,
+   "change": -650,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/nj.json",
+   "figure": "current_law|p50",
+   "old": 171165,
+   "new": 170566,
+   "change": -599,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/nj.json",
+   "figure": "current_law|p90",
+   "old": 222483,
+   "new": 221690,
+   "change": -793,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/nm.json",
+   "figure": "current_law|p10",
+   "old": 32818,
+   "new": 32747,
+   "change": -71,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/nm.json",
+   "figure": "current_law|p50",
+   "old": 45435,
+   "new": 45307,
+   "change": -128,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/nm.json",
+   "figure": "current_law|p90",
+   "old": 78552,
+   "new": 78267,
+   "change": -285,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/nv.json",
+   "figure": "current_law|p10",
+   "old": 70608,
+   "new": 70381,
+   "change": -227,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/nv.json",
+   "figure": "current_law|p50",
+   "old": 100032,
+   "new": 99568,
+   "change": -464,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/nv.json",
+   "figure": "current_law|p90",
+   "old": 156507,
+   "new": 156277,
+   "change": -230,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/ny.json",
+   "figure": "current_law|p10",
+   "old": 205128,
+   "new": 204227,
+   "change": -901,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/ny.json",
+   "figure": "current_law|p50",
+   "old": 247175,
+   "new": 246489,
+   "change": -686,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/ny.json",
+   "figure": "current_law|p90",
+   "old": 331029,
+   "new": 329844,
+   "change": -1185,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/oh.json",
+   "figure": "current_law|p10",
+   "old": 143877,
+   "new": 143298,
+   "change": -579,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/oh.json",
+   "figure": "current_law|p50",
+   "old": 171020,
+   "new": 170577,
+   "change": -443,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/oh.json",
+   "figure": "current_law|p90",
+   "old": 222833,
+   "new": 222061,
+   "change": -772,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/ok.json",
+   "figure": "current_law|p10",
+   "old": 63761,
+   "new": 63583,
+   "change": -178,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/ok.json",
+   "figure": "current_law|p50",
+   "old": 79978,
+   "new": 79664,
+   "change": -314,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/ok.json",
+   "figure": "current_law|p90",
+   "old": 110109,
+   "new": 109734,
+   "change": -375,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/or.json",
+   "figure": "current_law|p10",
+   "old": 72803,
+   "new": 72597,
+   "change": -206,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/or.json",
+   "figure": "current_law|p50",
+   "old": 90862,
+   "new": 90528,
+   "change": -334,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/or.json",
+   "figure": "current_law|p90",
+   "old": 133072,
+   "new": 132746,
+   "change": -326,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/pa.json",
+   "figure": "adu_benchmark|p10",
+   "old": 2034,
+   "new": 1431,
+   "change": -603,
+   "reason": "D-486: site-opening result; its pencil test reads σ, and with σ's draws centred lower a smaller share of the newly allowed projects pays; ADU results where a state's ADU law requires a parking space also read the ADU surface parking cost, re-centred under D-486"
+  },
+  {
+   "file": "docs/generated/runs/pa.json",
+   "figure": "adu_benchmark|p50",
+   "old": 3912,
+   "new": 3298,
+   "change": -614,
+   "reason": "D-486: site-opening result; its pencil test reads σ, and with σ's draws centred lower a smaller share of the newly allowed projects pays; ADU results where a state's ADU law requires a parking space also read the ADU surface parking cost, re-centred under D-486"
+  },
+  {
+   "file": "docs/generated/runs/pa.json",
+   "figure": "adu_benchmark|p90",
+   "old": 6961,
+   "new": 6669,
+   "change": -292,
+   "reason": "D-486: site-opening result; its pencil test reads σ, and with σ's draws centred lower a smaller share of the newly allowed projects pays; ADU results where a state's ADU law requires a parking space also read the ADU surface parking cost, re-centred under D-486"
+  },
+  {
+   "file": "docs/generated/runs/pa.json",
+   "figure": "current_law|p10",
+   "old": 120694,
+   "new": 120183,
+   "change": -511,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/pa.json",
+   "figure": "current_law|p50",
+   "old": 138620,
+   "new": 138064,
+   "change": -556,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/pa.json",
+   "figure": "current_law|p90",
+   "old": 169533,
+   "new": 168972,
+   "change": -561,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/pa.json",
+   "figure": "fee_benchmark|p10",
+   "old": 4004,
+   "new": 3674,
+   "change": -330,
+   "reason": "D-486: cost-change result; the share of projects a cost cut tips into paying depends on σ, and lower σ draws make the response larger"
+  },
+  {
+   "file": "docs/generated/runs/pa.json",
+   "figure": "fee_benchmark|p50",
+   "old": 7393,
+   "new": 10193,
+   "change": 2800,
+   "reason": "D-486: cost-change result; the share of projects a cost cut tips into paying depends on σ, and lower σ draws make the response larger"
+  },
+  {
+   "file": "docs/generated/runs/pa.json",
+   "figure": "fee_benchmark|p90",
+   "old": 14668,
+   "new": 20874,
+   "change": 6206,
+   "reason": "D-486: cost-change result; the share of projects a cost cut tips into paying depends on σ, and lower σ draws make the response larger"
+  },
+  {
+   "file": "docs/generated/runs/pa.json",
+   "figure": "fee_companion_documented_fees|p10",
+   "old": 738,
+   "new": 701,
+   "change": -37,
+   "reason": "D-486: cost-change result; the share of projects a cost cut tips into paying depends on σ, and lower σ draws make the response larger"
+  },
+  {
+   "file": "docs/generated/runs/pa.json",
+   "figure": "fee_companion_documented_fees|p50",
+   "old": 1583,
+   "new": 2031,
+   "change": 448,
+   "reason": "D-486: cost-change result; the share of projects a cost cut tips into paying depends on σ, and lower σ draws make the response larger"
+  },
+  {
+   "file": "docs/generated/runs/pa.json",
+   "figure": "fee_companion_documented_fees|p90",
+   "old": 3580,
+   "new": 5130,
+   "change": 1550,
+   "reason": "D-486: cost-change result; the share of projects a cost cut tips into paying depends on σ, and lower σ draws make the response larger"
+  },
+  {
+   "file": "docs/generated/runs/pa.json",
+   "figure": "missing_middle_benchmark|p10",
+   "old": 3000,
+   "new": 2014,
+   "change": -986,
+   "reason": "D-486: site-opening result; its pencil test reads σ, and with σ's draws centred lower a smaller share of the newly allowed projects pays; ADU results where a state's ADU law requires a parking space also read the ADU surface parking cost, re-centred under D-486"
+  },
+  {
+   "file": "docs/generated/runs/pa.json",
+   "figure": "missing_middle_benchmark|p50",
+   "old": 5867,
+   "new": 5165,
+   "change": -702,
+   "reason": "D-486: site-opening result; its pencil test reads σ, and with σ's draws centred lower a smaller share of the newly allowed projects pays; ADU results where a state's ADU law requires a parking space also read the ADU surface parking cost, re-centred under D-486"
+  },
+  {
+   "file": "docs/generated/runs/pa.json",
+   "figure": "missing_middle_benchmark|p90",
+   "old": 9824,
+   "new": 9495,
+   "change": -329,
+   "reason": "D-486: site-opening result; its pencil test reads σ, and with σ's draws centred lower a smaller share of the newly allowed projects pays; ADU results where a state's ADU law requires a parking space also read the ADU surface parking cost, re-centred under D-486"
+  },
+  {
+   "file": "docs/generated/runs/pa.json",
+   "figure": "parking_benchmark|p10",
+   "old": 471,
+   "new": 490,
+   "change": 19,
+   "reason": "D-486: cost-change result; the share of projects a cost cut tips into paying depends on σ, and lower σ draws make the response larger"
+  },
+  {
+   "file": "docs/generated/runs/pa.json",
+   "figure": "parking_benchmark|p50",
+   "old": 1532,
+   "new": 1923,
+   "change": 391,
+   "reason": "D-486: cost-change result; the share of projects a cost cut tips into paying depends on σ, and lower σ draws make the response larger"
+  },
+  {
+   "file": "docs/generated/runs/pa.json",
+   "figure": "parking_benchmark|p90",
+   "old": 5912,
+   "new": 8312,
+   "change": 2400,
+   "reason": "D-486: cost-change result; the share of projects a cost cut tips into paying depends on σ, and lower σ draws make the response larger"
+  },
+  {
+   "file": "docs/generated/runs/pa.json",
+   "figure": "tod_benchmark|p10",
+   "old": 3964,
+   "new": 2038,
+   "change": -1926,
+   "reason": "D-486: site-opening result; its pencil test reads σ, and with σ's draws centred lower a smaller share of the newly allowed projects pays; ADU results where a state's ADU law requires a parking space also read the ADU surface parking cost, re-centred under D-486"
+  },
+  {
+   "file": "docs/generated/runs/pa.json",
+   "figure": "tod_benchmark|p50",
+   "old": 11080,
+   "new": 7740,
+   "change": -3340,
+   "reason": "D-486: site-opening result; its pencil test reads σ, and with σ's draws centred lower a smaller share of the newly allowed projects pays; ADU results where a state's ADU law requires a parking space also read the ADU surface parking cost, re-centred under D-486"
+  },
+  {
+   "file": "docs/generated/runs/pa.json",
+   "figure": "tod_benchmark|p90",
+   "old": 19962,
+   "new": 20058,
+   "change": 96,
+   "reason": "D-486: site-opening result; its pencil test reads σ, and with σ's draws centred lower a smaller share of the newly allowed projects pays; ADU results where a state's ADU law requires a parking space also read the ADU surface parking cost, re-centred under D-486"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2185.json",
+   "figure": "current_law|p10",
+   "old": 120694,
+   "new": 120183,
+   "change": -511,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2185.json",
+   "figure": "current_law|p50",
+   "old": 138620,
+   "new": 138064,
+   "change": -556,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2185.json",
+   "figure": "current_law|p90",
+   "old": 169533,
+   "new": 168972,
+   "change": -561,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2185.json",
+   "figure": "missing_middle_benchmark|p10",
+   "old": 2770,
+   "new": 2117,
+   "change": -653,
+   "reason": "D-486: site-opening result; its pencil test reads σ, and with σ's draws centred lower a smaller share of the newly allowed projects pays; ADU results where a state's ADU law requires a parking space also read the ADU surface parking cost, re-centred under D-486"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2185.json",
+   "figure": "missing_middle_benchmark|p50",
+   "old": 4904,
+   "new": 4381,
+   "change": -523,
+   "reason": "D-486: site-opening result; its pencil test reads σ, and with σ's draws centred lower a smaller share of the newly allowed projects pays; ADU results where a state's ADU law requires a parking space also read the ADU surface parking cost, re-centred under D-486"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2185.json",
+   "figure": "missing_middle_benchmark|p90",
+   "old": 7902,
+   "new": 7609,
+   "change": -293,
+   "reason": "D-486: site-opening result; its pencil test reads σ, and with σ's draws centred lower a smaller share of the newly allowed projects pays; ADU results where a state's ADU law requires a parking space also read the ADU surface parking cost, re-centred under D-486"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "figure": "adu_all_types_scenario|p10",
+   "old": 4563,
+   "new": 3872,
+   "change": -691,
+   "reason": "D-486: site-opening result; its pencil test reads σ, and with σ's draws centred lower a smaller share of the newly allowed projects pays; ADU results where a state's ADU law requires a parking space also read the ADU surface parking cost, re-centred under D-486"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "figure": "adu_all_types_scenario|p50",
+   "old": 8232,
+   "new": 7501,
+   "change": -731,
+   "reason": "D-486: site-opening result; its pencil test reads σ, and with σ's draws centred lower a smaller share of the newly allowed projects pays; ADU results where a state's ADU law requires a parking space also read the ADU surface parking cost, re-centred under D-486"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "figure": "adu_all_types_scenario|p90",
+   "old": 14143,
+   "new": 13477,
+   "change": -666,
+   "reason": "D-486: site-opening result; its pencil test reads σ, and with σ's draws centred lower a smaller share of the newly allowed projects pays; ADU results where a state's ADU law requires a parking space also read the ADU surface parking cost, re-centred under D-486"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "figure": "current_law|p10",
+   "old": 120694,
+   "new": 120183,
+   "change": -511,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "figure": "current_law|p50",
+   "old": 138620,
+   "new": 138064,
+   "change": -556,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "figure": "current_law|p90",
+   "old": 169533,
+   "new": 168972,
+   "change": -561,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/pa_levers.json",
+   "figure": "approval_clock_scenario|p10",
+   "old": 293,
+   "new": 312,
+   "change": 19,
+   "reason": "D-486: cost-change result; the share of projects a cost cut tips into paying depends on σ, and lower σ draws make the response larger"
+  },
+  {
+   "file": "docs/generated/runs/pa_levers.json",
+   "figure": "approval_clock_scenario|p50",
+   "old": 1001,
+   "new": 1187,
+   "change": 186,
+   "reason": "D-486: cost-change result; the share of projects a cost cut tips into paying depends on σ, and lower σ draws make the response larger"
+  },
+  {
+   "file": "docs/generated/runs/pa_levers.json",
+   "figure": "approval_clock_scenario|p90",
+   "old": 2596,
+   "new": 3708,
+   "change": 1112,
+   "reason": "D-486: cost-change result; the share of projects a cost cut tips into paying depends on σ, and lower σ draws make the response larger"
+  },
+  {
+   "file": "docs/generated/runs/pa_levers.json",
+   "figure": "commercial_by_right_scenario|p10",
+   "old": 6244,
+   "new": 5147,
+   "change": -1097,
+   "reason": "D-486: site-opening result; its pencil test reads σ, and with σ's draws centred lower a smaller share of the newly allowed projects pays; ADU results where a state's ADU law requires a parking space also read the ADU surface parking cost, re-centred under D-486"
+  },
+  {
+   "file": "docs/generated/runs/pa_levers.json",
+   "figure": "commercial_by_right_scenario|p50",
+   "old": 10367,
+   "new": 9219,
+   "change": -1148,
+   "reason": "D-486: site-opening result; its pencil test reads σ, and with σ's draws centred lower a smaller share of the newly allowed projects pays; ADU results where a state's ADU law requires a parking space also read the ADU surface parking cost, re-centred under D-486"
+  },
+  {
+   "file": "docs/generated/runs/pa_levers.json",
+   "figure": "commercial_by_right_scenario|p90",
+   "old": 16431,
+   "new": 15490,
+   "change": -941,
+   "reason": "D-486: site-opening result; its pencil test reads σ, and with σ's draws centred lower a smaller share of the newly allowed projects pays; ADU results where a state's ADU law requires a parking space also read the ADU surface parking cost, re-centred under D-486"
+  },
+  {
+   "file": "docs/generated/runs/pa_levers.json",
+   "figure": "current_law|p10",
+   "old": 120694,
+   "new": 120183,
+   "change": -511,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/pa_levers.json",
+   "figure": "current_law|p50",
+   "old": 138620,
+   "new": 138064,
+   "change": -556,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/pa_levers.json",
+   "figure": "current_law|p90",
+   "old": 169533,
+   "new": 168972,
+   "change": -561,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/pa_levers.json",
+   "figure": "lot_size_cap_scenario|p10",
+   "old": 448,
+   "new": 498,
+   "change": 50,
+   "reason": "D-486: cost-change result; the share of projects a cost cut tips into paying depends on σ, and lower σ draws make the response larger"
+  },
+  {
+   "file": "docs/generated/runs/pa_levers.json",
+   "figure": "lot_size_cap_scenario|p50",
+   "old": 1504,
+   "new": 1728,
+   "change": 224,
+   "reason": "D-486: cost-change result; the share of projects a cost cut tips into paying depends on σ, and lower σ draws make the response larger"
+  },
+  {
+   "file": "docs/generated/runs/pa_levers.json",
+   "figure": "lot_size_cap_scenario|p90",
+   "old": 8558,
+   "new": 8649,
+   "change": 91,
+   "reason": "D-486: cost-change result; the share of projects a cost cut tips into paying depends on σ, and lower σ draws make the response larger"
+  },
+  {
+   "file": "docs/generated/runs/pa_levers.json",
+   "figure": "manufactured_housing_scenario|p50",
+   "old": 12,
+   "new": 14,
+   "change": 2,
+   "reason": "D-486: cost-change result; the share of projects a cost cut tips into paying depends on σ, and lower σ draws make the response larger"
+  },
+  {
+   "file": "docs/generated/runs/pa_levers.json",
+   "figure": "manufactured_housing_scenario|p90",
+   "old": 37,
+   "new": 51,
+   "change": 14,
+   "reason": "D-486: cost-change result; the share of projects a cost cut tips into paying depends on σ, and lower σ draws make the response larger"
+  },
+  {
+   "file": "docs/generated/runs/pa_levers.json",
+   "figure": "single_stair_scenario|p10",
+   "old": 78,
+   "new": 76,
+   "change": -2,
+   "reason": "D-486: cost-change result; the share of projects a cost cut tips into paying depends on σ, and lower σ draws make the response larger"
+  },
+  {
+   "file": "docs/generated/runs/pa_levers.json",
+   "figure": "single_stair_scenario|p50",
+   "old": 176,
+   "new": 224,
+   "change": 48,
+   "reason": "D-486: cost-change result; the share of projects a cost cut tips into paying depends on σ, and lower σ draws make the response larger"
+  },
+  {
+   "file": "docs/generated/runs/pa_levers.json",
+   "figure": "single_stair_scenario|p90",
+   "old": 427,
+   "new": 613,
+   "change": 186,
+   "reason": "D-486: cost-change result; the share of projects a cost cut tips into paying depends on σ, and lower σ draws make the response larger"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "figure": "adu_all_types_scenario|p10",
+   "old": 4428,
+   "new": 3772,
+   "change": -656,
+   "reason": "D-486: site-opening result; its pencil test reads σ, and with σ's draws centred lower a smaller share of the newly allowed projects pays; ADU results where a state's ADU law requires a parking space also read the ADU surface parking cost, re-centred under D-486"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "figure": "adu_all_types_scenario|p50",
+   "old": 7993,
+   "new": 7269,
+   "change": -724,
+   "reason": "D-486: site-opening result; its pencil test reads σ, and with σ's draws centred lower a smaller share of the newly allowed projects pays; ADU results where a state's ADU law requires a parking space also read the ADU surface parking cost, re-centred under D-486"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "figure": "adu_all_types_scenario|p90",
+   "old": 13725,
+   "new": 13086,
+   "change": -639,
+   "reason": "D-486: site-opening result; its pencil test reads σ, and with σ's draws centred lower a smaller share of the newly allowed projects pays; ADU results where a state's ADU law requires a parking space also read the ADU surface parking cost, re-centred under D-486"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "figure": "approval_clock_scenario|p10",
+   "old": 22,
+   "new": 23,
+   "change": 1,
+   "reason": "D-486: cost-change result; the share of projects a cost cut tips into paying depends on σ, and lower σ draws make the response larger"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "figure": "approval_clock_scenario|p50",
+   "old": 94,
+   "new": 100,
+   "change": 6,
+   "reason": "D-486: cost-change result; the share of projects a cost cut tips into paying depends on σ, and lower σ draws make the response larger"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "figure": "approval_clock_scenario|p90",
+   "old": 254,
+   "new": 286,
+   "change": 32,
+   "reason": "D-486: cost-change result; the share of projects a cost cut tips into paying depends on σ, and lower σ draws make the response larger"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "figure": "current_law|p10",
+   "old": 120694,
+   "new": 120183,
+   "change": -511,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "figure": "current_law|p50",
+   "old": 138620,
+   "new": 138064,
+   "change": -556,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "figure": "current_law|p90",
+   "old": 169533,
+   "new": 168972,
+   "change": -561,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/ri.json",
+   "figure": "current_law|p10",
+   "old": 6340,
+   "new": 6318,
+   "change": -22,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/ri.json",
+   "figure": "current_law|p50",
+   "old": 8050,
+   "new": 8026,
+   "change": -24,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/ri.json",
+   "figure": "current_law|p90",
+   "old": 10893,
+   "new": 10863,
+   "change": -30,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/sc.json",
+   "figure": "current_law|p10",
+   "old": 216357,
+   "new": 215402,
+   "change": -955,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/sc.json",
+   "figure": "current_law|p50",
+   "old": 250201,
+   "new": 249491,
+   "change": -710,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/sc.json",
+   "figure": "current_law|p90",
+   "old": 309626,
+   "new": 308924,
+   "change": -702,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/sd.json",
+   "figure": "current_law|p10",
+   "old": 27867,
+   "new": 27732,
+   "change": -135,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/sd.json",
+   "figure": "current_law|p50",
+   "old": 35833,
+   "new": 35718,
+   "change": -115,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/sd.json",
+   "figure": "current_law|p90",
+   "old": 53417,
+   "new": 53147,
+   "change": -270,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/tn.json",
+   "figure": "current_law|p10",
+   "old": 221439,
+   "new": 220698,
+   "change": -741,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/tn.json",
+   "figure": "current_law|p50",
+   "old": 253720,
+   "new": 252952,
+   "change": -768,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/tn.json",
+   "figure": "current_law|p90",
+   "old": 308197,
+   "new": 307535,
+   "change": -662,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/tx.json",
+   "figure": "current_law|p10",
+   "old": 1076524,
+   "new": 1072037,
+   "change": -4487,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/tx.json",
+   "figure": "current_law|p50",
+   "old": 1229938,
+   "new": 1225441,
+   "change": -4497,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/tx.json",
+   "figure": "current_law|p90",
+   "old": 1500627,
+   "new": 1495239,
+   "change": -5388,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/ut.json",
+   "figure": "current_law|p10",
+   "old": 113898,
+   "new": 113482,
+   "change": -416,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/ut.json",
+   "figure": "current_law|p50",
+   "old": 141748,
+   "new": 141219,
+   "change": -529,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/ut.json",
+   "figure": "current_law|p90",
+   "old": 194515,
+   "new": 194120,
+   "change": -395,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/va.json",
+   "figure": "current_law|p10",
+   "old": 176399,
+   "new": 175736,
+   "change": -663,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/va.json",
+   "figure": "current_law|p50",
+   "old": 202160,
+   "new": 201366,
+   "change": -794,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/va.json",
+   "figure": "current_law|p90",
+   "old": 274997,
+   "new": 274706,
+   "change": -291,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/vt.json",
+   "figure": "current_law|p10",
+   "old": 11037,
+   "new": 10994,
+   "change": -43,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/vt.json",
+   "figure": "current_law|p50",
+   "old": 14322,
+   "new": 14286,
+   "change": -36,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/vt.json",
+   "figure": "current_law|p90",
+   "old": 22316,
+   "new": 22261,
+   "change": -55,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/wa.json",
+   "figure": "current_law|p10",
+   "old": 171547,
+   "new": 170878,
+   "change": -669,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/wa.json",
+   "figure": "current_law|p50",
+   "old": 205251,
+   "new": 204562,
+   "change": -689,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/wa.json",
+   "figure": "current_law|p90",
+   "old": 266018,
+   "new": 265092,
+   "change": -926,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/wi.json",
+   "figure": "current_law|p10",
+   "old": 118876,
+   "new": 118469,
+   "change": -407,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/wi.json",
+   "figure": "current_law|p50",
+   "old": 139129,
+   "new": 138738,
+   "change": -391,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/wi.json",
+   "figure": "current_law|p90",
+   "old": 183361,
+   "new": 183013,
+   "change": -348,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/wv.json",
+   "figure": "current_law|p10",
+   "old": 18364,
+   "new": 18314,
+   "change": -50,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/wv.json",
+   "figure": "current_law|p50",
+   "old": 22790,
+   "new": 22698,
+   "change": -92,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/wv.json",
+   "figure": "current_law|p90",
+   "old": 31691,
+   "new": 31621,
+   "change": -70,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/wy.json",
+   "figure": "current_law|p10",
+   "old": 8925,
+   "new": 8897,
+   "change": -28,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/wy.json",
+   "figure": "current_law|p50",
+   "old": 12074,
+   "new": 12032,
+   "change": -42,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "file": "docs/generated/runs/wy.json",
+   "figure": "current_law|p90",
+   "old": 20575,
+   "new": 20566,
+   "change": -9,
+   "reason": "D-486: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  }
+ ],
+ "unchanged_figures": [
+  "docs/generated/runs/pa_levers.json#manufactured_housing_scenario|p10"
+ ]
+}
