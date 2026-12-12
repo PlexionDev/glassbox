@@ -2288,8 +2288,7 @@ PSC_DEFN = {
                                       "(semi-detached not counted, so it leans low)"],
     "missing_middle_benchmark": lambda c, r, i: [Lit("def", "2 to 6"), " homes per building by right, up to ", Lit("def", "3 stories"),
                                                  ", on single-family-only lots; current parking rules apply, though Portland's rate came without "
-                                                 "minimums and four homes with their spaces seldom fit the smallest eligible lot (likely high; ",
-                                                 Lit("ref", "limit 13"), ")"],
+                                                 "minimums and four homes with their spaces seldom fit the smallest eligible lot (likely high)"],
     "parking_benchmark": lambda c, r, i: ["minimums removed for buildings of two or more homes"],
     # D-4xx (docs lane, economist review blocker 1): the run counts rail stations only, as the ranking row says
     "tod_benchmark": lambda c, r, i: ["higher density within ", c.n(r, ptr("scenarios", i, "radius_miles"), "exact"),
@@ -2299,10 +2298,10 @@ PSC_DEFN = {
 }
 # D-426: what drives each benchmark, in the comparison's fewer words (the briefs keep SCEN[k]["why"] in full)
 PSC_WHY = {
-    "adu_benchmark": "lots with room × share where an ADU pays × an uptake rate borrowed from California.",
-    "missing_middle_benchmark": "single-family-only lots × the rate Portland permitted after its Residential Infill Project, less homes built anyway.",
+    "adu_benchmark": "lots with room, times the share where an ADU pays, times an uptake rate borrowed from California.",
+    "missing_middle_benchmark": "single-family-only lots, times the rate Portland permitted after its Residential Infill Project, less homes built anyway.",
     "parking_benchmark": "the cost of spaces builders stop providing (they still provide most).",
-    "tod_benchmark": "homes near rail stations × a five-year upzoning rate × how well mid-rise projects pay locally.",
+    "tod_benchmark": "homes near rail stations, times a five-year upzoning rate, times how well mid-rise projects pay locally.",
     "fee_benchmark": "a lower cost, so more projects pay; how many depends on how widely returns vary in a county.",
 }
 # The comparison's generated text carries no decision or experiment codes (freeze-5 documents rule); Model and
@@ -2350,13 +2349,12 @@ PSC_PLAIN = (
     ("a Census-basis uptake rate", "an uptake rate measured on Census permit counts"),
     ("Census-basis", "Census-count"),
     ("on a Census basis", "with that Census-count rate"),
-    (" after the centring correction", ""),
-    (" (validation/baseline_cycle_bias.json)", ""),
     ("σ, the decisive input here,", "How much project returns vary within a county, the decisive input here,"),
+    # f6 polish lane (judging panel round 2): a ratio in words
+    ("× the measured outcome", " times the measured outcome"),
     ("Ranges are parametric only, so uncertainty outside the model's structure is not in them", "Ranges show the uncertainty in the "
      "model's inputs only, not in how the model itself is built"),
     # D-463: "disclosed, not re-centred" only came from the parking sentence, which D-459 removed from the comparison
-    ("(log +", "(on a log scale +"),
 )
 
 
@@ -2519,7 +2517,7 @@ def adu_high(c: Ctx) -> list[Seg]:
 # scenario treatment with a plain label before its number (wording verbatim where Paul gave it)
 PSC_LEAD = "adu_benchmark"
 PSC_UNRANKED_NOTES = {"parking_benchmark": ["Disagrees with published evidence; net direction uncertain (note below)."],
-                      "tod_benchmark": ["Disagrees with published evidence; net lean unknown (", Lit("ref", "limit 59"), ")."]}
+                      "tod_benchmark": ["Disagrees with published evidence; net lean unknown."]}
 PSC_UNRANKED = ("missing_middle_benchmark", "fee_benchmark", "parking_benchmark", "tod_benchmark")
 MM_LABEL = ("Tests show the model runs high for this kind of reform. Treat the figure as an upper end; the real effect is "
             "likely lower.")
@@ -2535,10 +2533,24 @@ def psc_label(c: Ctx, k: str) -> list[Seg]:
         return ["Fails its check against published studies: long-run studies put the response of construction to cost at a median of ",
                 c.n("k1", g + "/result/median", "dp2"), " percent more homes per percent of cost removed; the model's ",
                 *model_fee_response(c, rng=True), " (only ", c.n("k1", g + "/result/n", "int"),
-                " studies; fees partly fall back on land; ", Lit("ref", "limit 54"), ")."]
+                " studies; fees partly fall back on land)."]
     if k == "parking_benchmark":  # lead's decision (2026-12-10): the study clause is transit's; parking waits for Paul
         return [PARKING_LABEL]
     return [NO_TEST_LABEL]
+
+
+def psc_parking_fee_note(c: Ctx) -> list[Seg]:
+    """f6 polish lane (judging panel round 2): the comparison's note on the parking and fee results for readers who are not
+    economists. Paul's statement (PARKING_FEE_LEAN) word for word, then both bias figures with their start years (Paul,
+    2026-10-19) in plain words, the two missing feedbacks, and the lot-based sentence. The county-type figures, the log
+    values and why the full-cycle figure is near zero are in the Overview (limit 23), named in the technical note."""
+    return [PARKING_FEE_LEAN, " These two results are worked out from the current-law forecast, so they share its errors. "
+            "Checked against past years, that forecast came in ", *lean(c, BIAS_EXP), " for the typical county when the economy was "
+            "growing (start years ", *start_years(c, BIAS_EXP), "), and high in the ", *start_years(c, BIAS_BUST),
+            " bust; over the whole cycle (start years ", *start_years(c, BIAS_FULL), ") it ran ", *lean(c, BIAS_FULL),
+            ", because the two errors cancel out. So read the parking and fee results as low in a growing economy and high in a "
+            "downturn. Two more things could make them run high: the model lets none of the savings go into land prices, and no "
+            "cap on regional household growth limits them. ", LOT_BASED_NOTE]
 
 
 def build_comparison(sources: dict[str, Src]) -> Doc:
@@ -2562,8 +2574,7 @@ def build_comparison(sources: dict[str, Src]) -> Doc:
     # D-4xx (docs lane, judging panel): the comparison is for non-technical readers, so its opening carries no run or code
     # identifiers; they are in the Overview ("Run IDs") and the run files
     doc.add("p", ["Glassbox · homes authorized by building permits (the Census Bureau's permit survey), relative to current law · "
-                  "figures from the frozen model, release ", c.n("regen", "/tag/tag", "str"), " (run identifiers are in the Overview) · "
-                  "\"Limit N\" is item N in the Model and Assumptions list of known limits."], "meta")  # D-4xx (docs lane): the tag from the regeneration record, not typed
+                  "figures from the frozen model, release ", c.n("regen", "/tag/tag", "str"), " (run identifiers are in the Overview)."], "meta")  # D-4xx (docs lane): the tag from the regeneration record, not typed
     # Paul's rulings of 2026-12-10: the ADU bills lead, with the "likely high" label; four results are scenarios, not ranked
     adu = "/adu_all_types_scenario/increment_vs_baseline/five_year_total"
     det = "/adu_all_types_scenario/parts_on_shared_lots/detached/five_year_total"
@@ -2617,8 +2628,10 @@ def build_comparison(sources: dict[str, Src]) -> Doc:
     # D-4xx (docs lane, economist review blocker 2 and finding 6; Paul's ruling of 2026-12-10): Paul's statement first; the
     # over side names the parking and fee results; the bias by county type and the offsetting errors; the lot-based sentence
     # last; the long-run literature note in the same paragraph for the page limit
-    doc.add("p", ["Note on the parking and fee results. ", *understatement_note(c, lot_based=False), " ", *over_side_note(False), " ",
-                  *cycle_offset_note(c), " ", LOT_BASED_NOTE])  # the long-run studies' check is the fee label (Paul, 2026-12-10)
+    # f6 polish lane (judging panel round 2: "on a log scale", "limit forty-four" in a non-technical document): the same
+    # cautions and the two required bias figures in plain words; the county-type figures and log values stay in the
+    # Overview (limit 23), and the limit pointers move to the technical note at the end
+    doc.add("p", ["Note on the parking and fee results. ", *psc_parking_fee_note(c)])  # the long-run studies' check is the fee label (Paul, 2026-12-10)
     # D-271 (A5): the comparison's paragraphs are trimmed to meet its page limit at the earlier type size; D-369: each
     # reform's σ-shape change (E-166) is stated in its full brief, so the comparison points there
     # D-426: the σ-shape sensitivity (E-166, not adopted) is stated in each full brief and the Overview (limit 43)
@@ -2638,7 +2651,7 @@ def build_comparison(sources: dict[str, Src]) -> Doc:
     mm = ptr("scenarios", scen_index(c, "hb2185", "missing_middle_benchmark"), "increment_vs_baseline", "five_year_total")
     bill_rows = [
         [[c.text("bill_hb2186", "/bill")], ["ADU by right where there is zoning; covers Philadelphia "
-                                             "and Pittsburgh (", Lit("ref", "Title 53"), " reading, not a court decision; whether the cities' charters "
+                                             "and Pittsburgh (the project's reading of the state code it amends, ", Lit("ref", "Title 53"), ", not a court decision; whether the cities' charters "
                                              "yield is a question for counsel)"],
          adu_cell("hb2186")],
         [[c.text("bill_sb1346", "/bill")], ["ADU by right; leaves out Philadelphia and Pittsburgh (",
@@ -2688,12 +2701,11 @@ def build_comparison(sources: dict[str, Src]) -> Doc:
     doc.add("ul", [
         ["Supply alone is not an affordability policy: the tool counts homes likely to be permitted, not who can afford them; rent "
          "and price effects are only an indirect, borrowed range."],
-        ["Whether these reforms work as estimated: no scored retrocast's effect yet separates from its placebos (",
-         Lit("ref", "limit 32"), "); the scored cases were tuning cases, run with override settings. No fresh reform case has passed: "
+        ["Whether these reforms work as estimated: no scored retrocast's effect yet separates from its placebos; the scored cases were tuning cases, run with override settings. No fresh reform case has passed: "
          "Raleigh, Grand Rapids and Spokane each failed (Spokane's actual, ", c.n("e196", "/readings/actual", "int"), ", fell inside its range, "
          "but the range scored worse than the no-reform range)."],
         # D-459: the parking cost mismatch is fixed at the source (Paul, 2026-12-10), so its sentence is gone
-        ["Ranges are parametric only, so uncertainty outside the model's structure is not in them (", Lit("ref", "limit 53"), ")."],
+        ["Ranges are parametric only, so uncertainty outside the model's structure is not in them."],
         # D-270: the literature-benchmark caveat and the ADU county-detail limit are in the TOD and ADU full briefs; D-426
         # (11pt, one-inch margins): the pointer to them, and the per-area pointer below, are left to the full briefs and the app
         ["Displacement, who lives in the new homes and where building moves from are not estimated; Public budgets are untested "
@@ -2706,6 +2718,13 @@ def build_comparison(sources: dict[str, Src]) -> Doc:
          ") are in its full brief and the Overview. Results describe places, never a member's position or record."],
     ])
     # D-271 (A5): the reproduce commands are in each full brief and the header names the runs, so no closing line here
+    # f6 polish lane: the technical pointers, out of the body, in one small-print note (a footnote at the end)
+    doc.add("p", ["Technical note. Each caution above is set out in full in the Model and Assumptions Overview's numbered list of "
+                  "known limits: the current-law forecast's past errors, by county type and economy (", Lit("ref", "limit 23"),
+                  "); cost savings and land prices (", Lit("ref", "limit 44"), "); regional household growth (", Lit("ref", "limit 8"),
+                  "); the fee check against published studies (", Lit("ref", "limit 54"), "); the transit-oriented rate (",
+                  Lit("ref", "limit 59"), "); missing middle (", Lit("ref", "limit 13"), "); past-reform tests (", Lit("ref", "limit 32"),
+                  "); and what the ranges leave out (", Lit("ref", "limit 53"), ")."], "meta")
     return psc_plain(psc_strip_codes(doc))
 
 

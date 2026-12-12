@@ -1,6 +1,6 @@
 # Gate Dry Run (W1)
 
-A private dry run of every contest eligibility gate (docs/CHALLENGE_SPEC.md, "Eligibility Gates") and of the win plan's rules 1 to 5 (docs/GLASSBOX-WIN-PLAN.md, section 0), run on 2026-11-07 for decision D-331. The repository is private and stays private until Paul decides (D-258); nothing here changed a repository setting, its visibility, or anything that costs money.
+A private dry run of every contest eligibility gate (docs/CHALLENGE_SPEC.md, "Eligibility Gates") and of the build plan's rules 1 to 5 (section 0 of a private planning file, kept outside the repository), run on 2026-11-07 for decision D-331. The repository is private and stays private until Paul decides (D-258); nothing here changed a repository setting, its visibility, or anything that costs money.
 
 **What was tested.** Branch `stageW1/gates`, cut from the integration branch at 02f95671 (the last confirmed green CI run is 66d91297, an ancestor: all four jobs passed; the run for 02f95671 itself was cancelled when integration moved on). A fresh `git clone` from GitHub into an empty scratch folder, no links and no copied data, run in an empty environment the way CI runs it (`env -i PATH=... HOME=...`). Machine: macOS 26.2, Apple silicon; uv 0.11.6, Python 3.14.4 (from `.python-version`), Node 24.15.0, npm 11.12.1.
 
