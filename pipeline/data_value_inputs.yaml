@@ -1,0 +1,202 @@
+# What better data would buy (D-538): for each borrowed or assumed model input, what measuring it in the state would
+# take, who would collect it and a rough cost. Read by pipeline/data_value.py. Not a model input: nothing here enters a
+# run. Cost bands are our rough estimates from the scale of similar public data projects (one-time studies, statewide
+# compilations of local rules, agency reporting set-ups); they are not quotes and no agency was asked.
+#
+# measurable_now: true when a dataset collected today, before any law passes, would pin the input down; false when the
+# input describes how builders respond after a reform (it can only be learned once one is in force).
+# collector: a role; pipeline/data_value.py names the state's own office for that role (agencies below).
+
+cost_note: >-
+  Rough cost bands are our estimates from the scale of similar public data projects; they are not quotes, and no
+  agency was asked.
+
+agencies:
+  KS: {hfa: Kansas Housing Resources Corporation, planning: Kansas Department of Commerce, revenue: "Kansas Department of Revenue, Property Valuation Division", gis: Kansas Data Access and Support Center}
+  OK: {hfa: Oklahoma Housing Finance Agency, planning: Oklahoma Department of Commerce, revenue: "Oklahoma Tax Commission, Ad Valorem Division", gis: Oklahoma Office of Geographic Information}
+  IN: {hfa: Indiana Housing and Community Development Authority, planning: Indiana Office of Community and Rural Affairs, revenue: Indiana Department of Local Government Finance, gis: Indiana Geographic Information Office}
+  NH: {hfa: New Hampshire Housing Finance Authority, planning: New Hampshire Office of Planning and Development, revenue: New Hampshire Department of Revenue Administration, gis: New Hampshire GRANIT GIS}
+  PA: {hfa: Pennsylvania Housing Finance Agency, planning: Pennsylvania Department of Community and Economic Development, revenue: Pennsylvania State Tax Equalization Board, gis: Pennsylvania Spatial Data Access}
+
+roles:
+  hfa: the state housing finance agency
+  planning: the state planning or community development office
+  revenue: the state property valuation office
+  gis: the state geographic information office
+
+inputs:
+  yield_dispersion:
+    name: How much project returns vary from one project to the next within a county
+    borrowed: fitted to California ADU permits
+    measure: Costs, rents and land prices of recent small housing projects across the state's counties, to fit the spread locally
+    collector: hfa
+    with: a state university housing research centre
+    cost: "$100,000 to $300,000, one time"
+    measurable_now: true
+  adu_transfer_factor_outside_ca:
+    name: How many owners build an ADU, compared with California
+    borrowed: California's ADU permits, scaled by a judgment factor
+    measure: ADU permits counted separately from other permits by the towns that already allow them, reported each year
+    collector: planning
+    with: town and county permit offices
+    cost: "$50,000 to $150,000 to set up, then a small yearly cost"
+    measurable_now: true
+  adu_detached_share_ca:
+    name: Share of ADUs that are detached new buildings
+    borrowed: California's ADU permits
+    measure: ADU permits by type from the towns that already allow them
+    collector: planning
+    with: town and county permit offices
+    cost: "$50,000 to $150,000 to set up, then a small yearly cost"
+    measurable_now: true
+  adu_types_share_garage:
+    name: Share of ADUs that are garage conversions
+    borrowed: California's ADU permits
+    measure: ADU permits by type from the towns that already allow them
+    collector: planning
+    with: town and county permit offices
+    cost: "$50,000 to $150,000 to set up, then a small yearly cost"
+    measurable_now: true
+  adu_uptake_home_value_elasticity:
+    name: How strongly ADU building rises with local home values
+    borrowed: California's ADU permits
+    measure: ADU permits by town matched to home values, from the towns that already allow them
+    collector: planning
+    with: town and county permit offices
+    cost: "$50,000 to $150,000 to set up, then a small yearly cost"
+    measurable_now: true
+  adu_rent_to_median_ratio:
+    name: ADU rents compared with typical local rents
+    borrowed: a judgment range
+    measure: A survey of rents for existing ADUs and small rentals
+    collector: hfa
+    with: a state university housing research centre
+    cost: "$25,000 to $75,000, one time"
+    measurable_now: true
+  local_adu_unknown_in_force:
+    name: Where a town's ADU rules are unknown, how many ADUs they already allow
+    borrowed: a judgment range
+    measure: Each town's ADU rules compiled into one table
+    collector: planning
+    with: regional planning commissions
+    cost: "$25,000 to $150,000, one time, then yearly updates"
+    measurable_now: true
+  adu_owner_rule_blocks_share:
+    name: How many ADUs owner-occupancy rules block
+    borrowed: a judgment range
+    measure: Each town's ADU rules compiled into one table
+    collector: planning
+    with: regional planning commissions
+    cost: "$25,000 to $150,000, one time, then yearly updates"
+    measurable_now: true
+  nh_adu_owner_occupancy_share:
+    name: Share of towns that require the owner to live on an ADU lot
+    borrowed: a judgment range
+    measure: Each town's ADU rules compiled into one table
+    collector: planning
+    with: regional planning commissions
+    cost: "$25,000 to $150,000, one time, then yearly updates"
+    measurable_now: true
+  nh_adu_parking_required_share:
+    name: Share of towns that require a parking space for an ADU
+    borrowed: a judgment range
+    measure: Each town's ADU rules compiled into one table
+    collector: planning
+    with: regional planning commissions
+    cost: "$25,000 to $150,000, one time, then yearly updates"
+    measurable_now: true
+  adu_surface_parking_cost:
+    name: Cost of a parking space for an ADU
+    borrowed: national cost studies
+    measure: Parking costs from recent project cost records and builder bids in the state
+    collector: hfa
+    with: builders' cost records it already receives
+    cost: "$10,000 to $50,000, one time"
+    measurable_now: true
+  mm_portland_rate_per_1000:
+    name: How many two- to four-home buildings owners build on each 1,000 lots once allowed
+    borrowed: Portland's reform
+    measure: Permits for two- to four-home buildings in the towns that already allow them, matched to their lot counts
+    collector: planning
+    with: the state geographic information office for lot counts
+    cost: "$50,000 to $150,000, one time"
+    measurable_now: true
+  mm_share_penciling_portland:
+    name: Share of two- to four-home projects that pay
+    borrowed: Portland's studies
+    measure: Land sale prices against building costs, from the state's property sales records
+    collector: revenue
+    with: a state university
+    cost: "$25,000 to $75,000, one time"
+    measurable_now: true
+  mm_land_to_median_value:
+    name: Land value compared with typical home values
+    borrowed: Portland's studies
+    measure: Land sale prices against home values, from the state's property sales records
+    collector: revenue
+    with: a state university
+    cost: "$25,000 to $75,000, one time"
+    measurable_now: true
+  land_share_of_cost:
+    name: Land as a share of what a project costs
+    borrowed: a judgment range
+    measure: Land sale prices against building costs, from the state's property sales records
+    collector: revenue
+    with: a state university
+    cost: "$25,000 to $75,000, one time"
+    measurable_now: true
+  parking_cost_per_space:
+    name: Cost to build one parking space
+    borrowed: Portland and Seattle studies
+    measure: Parking costs from recent project cost records and builder bids in the state
+    collector: hfa
+    with: builders' cost records it already receives
+    cost: "$10,000 to $50,000, one time"
+    measurable_now: true
+  parking_spaces_required_per_unit:
+    name: Parking spaces zoning requires for each home
+    borrowed: a judgment range set for Pennsylvania
+    measure: The parking minimums in each town's zoning code, compiled into one table
+    collector: planning
+    with: regional planning commissions
+    cost: "$50,000 to $200,000, one time, then yearly updates"
+    measurable_now: true
+  share_penciling_now:
+    name: Share of possible projects that pay at today's costs
+    borrowed: a judgment range
+    measure: A feasibility check of recent and proposed projects at today's costs and rents
+    collector: hfa
+    with: a state university housing research centre
+    cost: "$50,000 to $150,000, one time"
+    measurable_now: true
+  tod_anchor_pencil_share:
+    name: Share of projects near major transit stops that pay
+    borrowed: a judgment range
+    measure: A feasibility check of sites near the state's major transit stops
+    collector: hfa
+    with: the transit agencies' land records
+    cost: "$50,000 to $150,000, one time"
+    measurable_now: true
+  fees_pool_z_rural:
+    name: Development fees per new home in rural towns
+    borrowed: fees pooled from other states
+    measure: Each town's development fees per new home, compiled into one table
+    collector: planning
+    with: town finance offices
+    cost: "$25,000 to $100,000, one time, then yearly updates"
+    measurable_now: true
+  fees_pool_z_suburban:
+    name: Development fees per new home in suburban towns
+    borrowed: fees pooled from other states
+    measure: Each town's development fees per new home, compiled into one table
+    collector: planning
+    with: town finance offices
+    cost: "$25,000 to $100,000, one time, then yearly updates"
+    measurable_now: true
+  # Inputs about how builders respond after a reform: learned only once a law is in force.
+  adu_ramp_years: {name: Years for ADU building to reach its full pace after a law passes, measurable_now: false}
+  mm_ramp_years: {name: Years for two- to four-home building to reach its full pace, measurable_now: false}
+  fee_response_ramp_years: {name: Years for builders to respond to a fee cut, measurable_now: false}
+  parking_response_ramp_years: {name: Years for builders to respond to a parking change, measurable_now: false}
+  parking_share_dropped: {name: Share of parking builders leave out once it is not required, measurable_now: false}
+  tod_five_year_share_of_stock: {name: Share of homes near transit rebuilt within five years of a change, measurable_now: false}

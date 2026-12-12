@@ -23,6 +23,7 @@ import { BustCoverage } from "./workspace/RangeContext.tsx";
 import { namedCodes, plainCodes } from "../../lib/plain.ts";
 import { BaselineLawsPanel } from "./BaselineLawsPanel.tsx";
 import { FigureSources } from "./Provenance.tsx";
+import { DataValueSection } from "./DataValue.tsx";
 
 /** The public-budget scenarios a state page offers (current law and the five benchmarks). */
 const FISCAL_CHOICES: { id: string; label: string }[] = [
@@ -177,6 +178,8 @@ export function StatePanels() {
           {p.zoning_note && <p className="step-note" data-zoning-note="1"><strong>Zoning share:</strong> {p.zoning_note}</p>}
           <p className="step-note">{plainCodes(p.ranges_note)}</p>
         </section>
+
+        <DataValueSection abbr={p.abbr} stateName={p.state} />
 
         <section aria-labelledby="map-title">
           <h2 id="map-title">District map: {p.state}</h2>

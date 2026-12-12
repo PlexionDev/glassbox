@@ -248,6 +248,7 @@ export const RECORD_NAMES: Record<string, { kind: RecordKind; name: string; file
   "D-461": d("district shares of each county from the 2020 census blocks"),
   "D-480": d("what is known about a result in three lines, replacing the confidence label"),
   "D-519": d("3D map shows each area's added homes; one wording for how district figures are made"),
+  "D-538": d("What better data would buy, and the forecast log that scores itself"),
   "E-043": e("recession stress path"),
   "E-053": e("ADU other-types variant"),
   "E-054": e("detached ADU benchmark refit"),
