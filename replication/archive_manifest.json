@@ -1,0 +1,708 @@
+{
+  "about": "The committed record of the replication archive (tools/replication_archive.py build, D-536): every input table a published state run reads, with its bytes and SHA-256, and every working state's published run. `make archive` rewrites it; `verify` checks an archive against it.",
+  "version": "1.0.0",
+  "archive": "glassbox-replication-v1.0.0",
+  "sealed_input": {
+    "name": "ADU uptake hold-out list",
+    "input": "GLASSBOX_ADU_HOLDOUT_FILE (default: the locked test set in validation/)",
+    "what": "The California counties, and county-years, kept out of every ADU fit so that the held-back ADU test stays a test: the locked set's adu_uptake county names and its adu_uptake_final_test entry (counties, years, all_counties_years).",
+    "why_sealed": "It is part of the locked test set, which is sealed until its one scoring and is not published (Paul's ruling). Publishing the names would let anyone, the team included, see which counties the held-back test uses.",
+    "effect": "Every published state run reads it to leave those counties out of the ADU calibration. Without it a run stops with a message naming this input; with it, every other input comes from the archive and the run is fully offline.",
+    "in_archive": false
+  },
+  "tables": [
+    {
+      "file": "acs5_households_age.parquet",
+      "bytes": 16390372,
+      "sha256": "3408d1f4c2a6db4ed65411ac58c5d6274ed93624ac4562048494848d4e8782f4",
+      "sources": [
+        "census_acs5_households"
+      ]
+    },
+    {
+      "file": "acs5_housing.parquet",
+      "bytes": 1092154,
+      "sha256": "c0cff9663fb5d48040566ccc7261c5c97ef58c1e0a7befe481030c0c52d00321",
+      "sources": [
+        "census_acs5_county"
+      ]
+    },
+    {
+      "file": "acs5_housing_2021.parquet",
+      "bytes": 225329,
+      "sha256": "f9dbeffc93273201857a3216e816724fb0bd0ca7e9e5854fcb0eb46770fc35bc",
+      "sources": [
+        "census_acs5_county_2021"
+      ]
+    },
+    {
+      "file": "acs5_place_housing.parquet",
+      "bytes": 2055326,
+      "sha256": "ab7cedf4cf654413699858021a8077c8144260e313ae2693acc04aa28ce01e8c",
+      "sources": [
+        "census_acs5_place"
+      ]
+    },
+    {
+      "file": "ca_adu_county_year.parquet",
+      "bytes": 3542,
+      "sha256": "598486c0ec6ad0eebc3a5c1909c17482d403a0be7e8a1564e9ab7507b6b00874",
+      "sources": [
+        "hcd_apr_adu_county"
+      ]
+    },
+    {
+      "file": "climate_zone_county.parquet",
+      "bytes": 39360,
+      "sha256": "fa68cd53c6bb74fbb2b740fe897114f310e437fba612206aa98a107ea91a1de9",
+      "sources": [
+        "pnnl_climate_zones_county"
+      ]
+    },
+    {
+      "file": "county_land_area.parquet",
+      "bytes": 72320,
+      "sha256": "49fc08164d647bc4fd8d791e220fb05626f417852f11edb7f2111e67937b0fd9",
+      "sources": [
+        "census_gazetteer_counties"
+      ]
+    },
+    {
+      "file": "districts/sld_block_assignment.parquet",
+      "bytes": 48373462,
+      "sha256": "b5c30ac4bd1dbcc2904a31b09ef01a52f63c2fded412fd082fa776618e3ceae1",
+      "sources": [
+        "census_tiger_sld",
+        "census_pl_blocks"
+      ]
+    },
+    {
+      "file": "flood_insurance_county.parquet",
+      "bytes": 109058,
+      "sha256": "e5651ed90a32abf7aaf109b4d88eec14963ab397a2259bcc8163dfcd8ebfcb08",
+      "sources": [
+        "openfema_nfip_policies"
+      ]
+    },
+    {
+      "file": "frequent_bus_stops.parquet",
+      "bytes": 340861,
+      "sha256": "f1d43d250fd260c9bb40def0b4199d95044ee1d9b2546b98487ee5bd6746b534",
+      "sources": [
+        "gtfs_frequent_stops"
+      ]
+    },
+    {
+      "file": "hazard_flood_county.parquet",
+      "bytes": 103586,
+      "sha256": "8cf7903ec8e9d69cfa17808c4c1acd2045301f9b9bdcf7dd3d0fd438c0eda4ec",
+      "sources": [
+        "fema_nfhl_county"
+      ]
+    },
+    {
+      "file": "hazard_seismic_county.parquet",
+      "bytes": 87963,
+      "sha256": "a9c331e66beaca9761506135e52bbb3c17781f9ccd49ba24c3f6f0451c56d1ac",
+      "sources": [
+        "usgs_seismic_county"
+      ]
+    },
+    {
+      "file": "homeowners_insurance_county.parquet",
+      "bytes": 119543,
+      "sha256": "dbfc5420f6eee433c29e81c98115a8d9ff7714703c10e5b3176b134548d17f59",
+      "sources": [
+        "treasury_fio_homeowners_zip"
+      ]
+    },
+    {
+      "file": "hpi_county_annual.parquet",
+      "bytes": 1718962,
+      "sha256": "4737e6b412a5245a6a40ce0161a09a2770b61cd8d1adae1f5d1e758a7b404ff5",
+      "sources": [
+        "fhfa_hpi_county"
+      ]
+    },
+    {
+      "file": "hud_zones_county.parquet",
+      "bytes": 38811,
+      "sha256": "93eb8fcb0123bc57eaeade64815859c8bc4a85b98bc987ee4e7a3e3f7c4120a3",
+      "sources": [
+        "hud_mh_zones_county"
+      ]
+    },
+    {
+      "file": "laus_county_annual.parquet",
+      "bytes": 1124631,
+      "sha256": "dc13d4e2e328f66721432776c74aa58e3507d4f89ac9a5504d4dbb335935f5f8",
+      "sources": [
+        "bls_laus_county"
+      ]
+    },
+    {
+      "file": "life_tables_state.parquet",
+      "bytes": 285194,
+      "sha256": "30b032404e983b5211bf55903353cf05ae861b36a8244a58581e295210a231ed",
+      "sources": [
+        "nchs_state_life_tables"
+      ]
+    },
+    {
+      "file": "nri_county.parquet",
+      "bytes": 434772,
+      "sha256": "1341b763d76b6c6b5d49d37735875ee84b9380216238297774e9a49ded05d01a",
+      "sources": [
+        "fema_nri_county"
+      ]
+    },
+    {
+      "file": "permits_county_annual.parquet",
+      "bytes": 1950863,
+      "sha256": "94ed0d88d2034f8b03e625432ce63dc7a48e2c6e0e80206a10c48f87d98439ce",
+      "sources": [
+        "census_bps_county"
+      ]
+    },
+    {
+      "file": "population_county_age_sex.parquet",
+      "bytes": 6094991,
+      "sha256": "5cc20b4f9feaaf81dfa2158dd74b7f4847aa3812d586651ee2db98a643a4c74f",
+      "sources": [
+        "census_popest_county"
+      ]
+    },
+    {
+      "file": "projection_inputs_national.parquet",
+      "bytes": 158191,
+      "sha256": "8bcbb93748272b2a15715088b01b5c5ae6b97f2852420a764618de23631d4984",
+      "sources": [
+        "census_popproj_national"
+      ]
+    },
+    {
+      "file": "provenance.json",
+      "bytes": 1312743,
+      "sha256": "05dae86eeddad0c99307bf8ca3c02b490b6525c56649e93c16c9a3a51e327140",
+      "sources": [
+        "glassbox_provenance"
+      ]
+    },
+    {
+      "file": "pums_bedrooms_household_size.parquet",
+      "bytes": 97449,
+      "sha256": "e9192f4087261ce9490b074bae93045e46d40715a0e9f023eca9703f2255ab4e",
+      "sources": [
+        "census_pums_bedrooms"
+      ]
+    },
+    {
+      "file": "qcew_county_annual.parquet",
+      "bytes": 617052,
+      "sha256": "48d439384d93f2c94e3a7a0a328e43f49a45bd809497c8427a057de0007e75a3",
+      "sources": [
+        "bls_qcew_county"
+      ]
+    },
+    {
+      "file": "rail_station_coverage.parquet",
+      "bytes": 2689,
+      "sha256": "5a7aee2c89cf1873a4277cc742a1a47e245dae8c1c43183def003f3229a966d2",
+      "sources": [
+        "ntd_facility_rail_stations"
+      ]
+    },
+    {
+      "file": "rail_stops.parquet",
+      "bytes": 113800,
+      "sha256": "5ea091fef0d881b93f93533989734ff0a70cc0f0340d818fb60150cc302121c3",
+      "sources": [
+        "ntd_facility_rail_stations"
+      ]
+    },
+    {
+      "file": "tract_housing.parquet",
+      "bytes": 2471505,
+      "sha256": "68c441979f401cceb8e2489901fba9f65d496229f57a7d38416dadd3b4ad4d60",
+      "sources": [
+        "census_tract_housing"
+      ]
+    },
+    {
+      "file": "treasury_yields_annual.parquet",
+      "bytes": 4276,
+      "sha256": "c9711d5be5497e77f17ebba2b58f7cb0e6c165cb8d6027b8c13e4f06a387f9f3",
+      "sources": [
+        "fed_h15_treasury",
+        "treasury_daily_yields"
+      ]
+    },
+    {
+      "file": "wildfire_county.parquet",
+      "bytes": 181853,
+      "sha256": "51888bd1e6b2a8fe70f001f7f2e4452eb3f86ad8c43bebe0fc62e3c516144f3e",
+      "sources": [
+        "usfs_wildfire_county"
+      ]
+    }
+  ],
+  "withheld_tables": [],
+  "states": [
+    {
+      "abbr": "PA",
+      "fips": "42",
+      "name": "Pennsylvania",
+      "run_id": "24a8465808ea",
+      "model_command": "node cli/run.ts --state 42",
+      "quantile_file": "validation/repro/quantiles/pa.json",
+      "quantile_file_sha256": "ab0b8be1b9dd8c12c88b2c25d40ab12ab90d111a6b70bfabc9236a4a7d58a4d4"
+    },
+    {
+      "abbr": "NH",
+      "fips": "33",
+      "name": "New Hampshire",
+      "run_id": "34b316278dd0",
+      "model_command": "node cli/run.ts --state 33",
+      "quantile_file": "validation/repro/quantiles/nh.json",
+      "quantile_file_sha256": "2a883f2ce19b7311be85780d027eafe54f5c9d0bf4ea9111a1acd6be1ab4b980"
+    },
+    {
+      "abbr": "IN",
+      "fips": "18",
+      "name": "Indiana",
+      "run_id": "893a0e14c4c0",
+      "model_command": "node cli/run.ts --state 18 --sensitivity skip",
+      "quantile_file": "validation/repro/quantiles/in.json",
+      "quantile_file_sha256": "438b3ab1f76dd9da4b96d3c583a0bd620d460400fa854b5e2687ad000cda4015"
+    },
+    {
+      "abbr": "KS",
+      "fips": "20",
+      "name": "Kansas",
+      "run_id": "d3eea93b9852",
+      "model_command": "node cli/run.ts --state 20 --sensitivity skip",
+      "quantile_file": "validation/repro/quantiles/ks.json",
+      "quantile_file_sha256": "d93c542ddfe567152577c375b26578f9c73d8ff953d8c0888d8fc96d4f3e72c0"
+    },
+    {
+      "abbr": "OK",
+      "fips": "40",
+      "name": "Oklahoma",
+      "run_id": "d4f011cdeec5",
+      "model_command": "node cli/run.ts --state 40 --sensitivity skip",
+      "quantile_file": "validation/repro/quantiles/ok.json",
+      "quantile_file_sha256": "8978d3926128316d0d7fada1d7e79ed940b1d498062db031431a5793ec1eae5b"
+    },
+    {
+      "abbr": "AL",
+      "fips": "01",
+      "name": "Alabama",
+      "run_id": "b3c825240845",
+      "model_command": "node cli/run.ts --state 01 --sensitivity skip",
+      "quantile_file": "validation/repro/quantiles/al.json",
+      "quantile_file_sha256": "e55b1a0983e1148ee566016ad844cd7deccf0fb815a6c7646054c5836a586bea"
+    },
+    {
+      "abbr": "AK",
+      "fips": "02",
+      "name": "Alaska",
+      "run_id": "449af0f5a13e",
+      "model_command": "node cli/run.ts --state 02 --sensitivity skip",
+      "quantile_file": "validation/repro/quantiles/ak.json",
+      "quantile_file_sha256": "10aa618c8509afc03b1f35f1a3c0bb2020dae06455b13fc3006d05ac02914c48"
+    },
+    {
+      "abbr": "AZ",
+      "fips": "04",
+      "name": "Arizona",
+      "run_id": "89558eb940c7",
+      "model_command": "node cli/run.ts --state 04 --sensitivity skip",
+      "quantile_file": "validation/repro/quantiles/az.json",
+      "quantile_file_sha256": "82a7b286f267e2eb08039a7374f1045205242d164ac81afab8bf9baadb35d11d"
+    },
+    {
+      "abbr": "AR",
+      "fips": "05",
+      "name": "Arkansas",
+      "run_id": "3ac317ab11a9",
+      "model_command": "node cli/run.ts --state 05 --sensitivity skip",
+      "quantile_file": "validation/repro/quantiles/ar.json",
+      "quantile_file_sha256": "cb5802076533596d68f2c0385bcd19526349133c2cb8e73e929f6771df79c800"
+    },
+    {
+      "abbr": "CA",
+      "fips": "06",
+      "name": "California",
+      "run_id": "78ff3535df5a",
+      "model_command": "node cli/run.ts --state 06 --sensitivity skip",
+      "quantile_file": "validation/repro/quantiles/ca.json",
+      "quantile_file_sha256": "3e7b08c8d18c86fc9e529f0f8996005469554cbd5aed5b7d9d95daa90c68cb20"
+    },
+    {
+      "abbr": "CO",
+      "fips": "08",
+      "name": "Colorado",
+      "run_id": "4426acd5937d",
+      "model_command": "node cli/run.ts --state 08 --sensitivity skip",
+      "quantile_file": "validation/repro/quantiles/co.json",
+      "quantile_file_sha256": "ab4c792e5259a2595b55a2ff4f5877f9017f4bc91e8e1605d3e3acca90ce80bb"
+    },
+    {
+      "abbr": "CT",
+      "fips": "09",
+      "name": "Connecticut",
+      "run_id": "061f4adabc0c",
+      "model_command": "node cli/run.ts --state 09 --sensitivity skip",
+      "quantile_file": "validation/repro/quantiles/ct.json",
+      "quantile_file_sha256": "6724d56f7354ef87ab96d7887f3feaf49aff244064813d78a890b9f177dba15a"
+    },
+    {
+      "abbr": "DE",
+      "fips": "10",
+      "name": "Delaware",
+      "run_id": "806c4da13804",
+      "model_command": "node cli/run.ts --state 10 --sensitivity skip",
+      "quantile_file": "validation/repro/quantiles/de.json",
+      "quantile_file_sha256": "cb93c510225312c219e6ab2f5a5a0c787b369ce7aa20c5ea198201bd998537a0"
+    },
+    {
+      "abbr": "DC",
+      "fips": "11",
+      "name": "District of Columbia",
+      "run_id": "391b25673826",
+      "model_command": "node cli/run.ts --state 11 --sensitivity skip",
+      "quantile_file": "validation/repro/quantiles/dc.json",
+      "quantile_file_sha256": "4a20b47a4708428c85f7911756efac7edf5521cffa4865dd18be080d640cf04c"
+    },
+    {
+      "abbr": "FL",
+      "fips": "12",
+      "name": "Florida",
+      "run_id": "ba9dc626cd31",
+      "model_command": "node cli/run.ts --state 12 --sensitivity skip",
+      "quantile_file": "validation/repro/quantiles/fl.json",
+      "quantile_file_sha256": "f4661a754ed97004b54a45a2ebb5c7bab6ed3a134830d5e15e9e24f432b64fe9"
+    },
+    {
+      "abbr": "GA",
+      "fips": "13",
+      "name": "Georgia",
+      "run_id": "6c9a83edff03",
+      "model_command": "node cli/run.ts --state 13 --sensitivity skip",
+      "quantile_file": "validation/repro/quantiles/ga.json",
+      "quantile_file_sha256": "408dfefa08f2dd1ceb54d474982d7c29f9b379f3a4645b2cee009ac5d88863e1"
+    },
+    {
+      "abbr": "HI",
+      "fips": "15",
+      "name": "Hawaii",
+      "run_id": "6612fa7fbbaa",
+      "model_command": "node cli/run.ts --state 15 --sensitivity skip",
+      "quantile_file": "validation/repro/quantiles/hi.json",
+      "quantile_file_sha256": "9b20f80a797138d88bf089810ed89b2e859d91b2c87f9a543a38d88a23c96808"
+    },
+    {
+      "abbr": "ID",
+      "fips": "16",
+      "name": "Idaho",
+      "run_id": "3a8e63e44cfb",
+      "model_command": "node cli/run.ts --state 16 --sensitivity skip",
+      "quantile_file": "validation/repro/quantiles/id.json",
+      "quantile_file_sha256": "4a205580f103d6e870119ae1e589d47f982d3cf970f74558dede8f75bc812a65"
+    },
+    {
+      "abbr": "IL",
+      "fips": "17",
+      "name": "Illinois",
+      "run_id": "8256de1000b1",
+      "model_command": "node cli/run.ts --state 17 --sensitivity skip",
+      "quantile_file": "validation/repro/quantiles/il.json",
+      "quantile_file_sha256": "510c999a21b13b5857749e142d0565f583a793083169b75dce5446395f5a4eb0"
+    },
+    {
+      "abbr": "IA",
+      "fips": "19",
+      "name": "Iowa",
+      "run_id": "cde3fc34941e",
+      "model_command": "node cli/run.ts --state 19 --sensitivity skip",
+      "quantile_file": "validation/repro/quantiles/ia.json",
+      "quantile_file_sha256": "7dfa54df03852424513ee9a45052f49bca63215c95ff887dc58abf5326b1931b"
+    },
+    {
+      "abbr": "KY",
+      "fips": "21",
+      "name": "Kentucky",
+      "run_id": "05ee82cd5dff",
+      "model_command": "node cli/run.ts --state 21 --sensitivity skip",
+      "quantile_file": "validation/repro/quantiles/ky.json",
+      "quantile_file_sha256": "46e7bc8e82dc039d0ab290c3be6c6a97bc073ba251c05e2945173c5d88fb8a8a"
+    },
+    {
+      "abbr": "LA",
+      "fips": "22",
+      "name": "Louisiana",
+      "run_id": "3fb584067a84",
+      "model_command": "node cli/run.ts --state 22 --sensitivity skip",
+      "quantile_file": "validation/repro/quantiles/la.json",
+      "quantile_file_sha256": "aa3952a1ea050a6a07345079a54fe201aa4b05193b9b3bff8f0509addc77eff6"
+    },
+    {
+      "abbr": "ME",
+      "fips": "23",
+      "name": "Maine",
+      "run_id": "819545ece526",
+      "model_command": "node cli/run.ts --state 23 --sensitivity skip",
+      "quantile_file": "validation/repro/quantiles/me.json",
+      "quantile_file_sha256": "769bb2082f5d410dbb3538fcb88319e1ba9f0c56913db083224e65263f55ef6d"
+    },
+    {
+      "abbr": "MD",
+      "fips": "24",
+      "name": "Maryland",
+      "run_id": "6558c8551d6e",
+      "model_command": "node cli/run.ts --state 24 --sensitivity skip",
+      "quantile_file": "validation/repro/quantiles/md.json",
+      "quantile_file_sha256": "944461b1e94f0aa066ec96e344f860ade7eae997158e4ca7a760ac107784cc99"
+    },
+    {
+      "abbr": "MA",
+      "fips": "25",
+      "name": "Massachusetts",
+      "run_id": "fba3ce3b50a8",
+      "model_command": "node cli/run.ts --state 25 --sensitivity skip",
+      "quantile_file": "validation/repro/quantiles/ma.json",
+      "quantile_file_sha256": "0a0166d9f7ade05448b883af7a0d9ebacee86b9df1365cbc7fa5a5cc8722a2f9"
+    },
+    {
+      "abbr": "MI",
+      "fips": "26",
+      "name": "Michigan",
+      "run_id": "e77580fea03a",
+      "model_command": "node cli/run.ts --state 26 --sensitivity skip",
+      "quantile_file": "validation/repro/quantiles/mi.json",
+      "quantile_file_sha256": "7291a7e00cc1532b4006b6690aea4f57239b8fe4b7d7de998c084efb97bac736"
+    },
+    {
+      "abbr": "MN",
+      "fips": "27",
+      "name": "Minnesota",
+      "run_id": "47873e3c896e",
+      "model_command": "node cli/run.ts --state 27 --sensitivity skip",
+      "quantile_file": "validation/repro/quantiles/mn.json",
+      "quantile_file_sha256": "2d3eedfb631f36bda36121dda00988970ccf9dc3c20ffa1b6fc6f3dd1f1ef48b"
+    },
+    {
+      "abbr": "MS",
+      "fips": "28",
+      "name": "Mississippi",
+      "run_id": "0839b3fdb448",
+      "model_command": "node cli/run.ts --state 28 --sensitivity skip",
+      "quantile_file": "validation/repro/quantiles/ms.json",
+      "quantile_file_sha256": "0d0ebc53ad1917994ae545c66eda4b2903db0744898205c36f24e768dac5d8e0"
+    },
+    {
+      "abbr": "MO",
+      "fips": "29",
+      "name": "Missouri",
+      "run_id": "f217d7468ef7",
+      "model_command": "node cli/run.ts --state 29 --sensitivity skip",
+      "quantile_file": "validation/repro/quantiles/mo.json",
+      "quantile_file_sha256": "c1421b3c4ba4a4c47f019951a87c72054cf87c08227ad619ce1f7b9c51278fc7"
+    },
+    {
+      "abbr": "NE",
+      "fips": "31",
+      "name": "Nebraska",
+      "run_id": "038c65456d85",
+      "model_command": "node cli/run.ts --state 31 --sensitivity skip",
+      "quantile_file": "validation/repro/quantiles/ne.json",
+      "quantile_file_sha256": "428761df82f3d8981d7a0dae6f2cbd5d8d9d2af0b76ed577339c149d35289ee8"
+    },
+    {
+      "abbr": "NV",
+      "fips": "32",
+      "name": "Nevada",
+      "run_id": "63e756357d8e",
+      "model_command": "node cli/run.ts --state 32 --sensitivity skip",
+      "quantile_file": "validation/repro/quantiles/nv.json",
+      "quantile_file_sha256": "fabd027afbf13b1bfa022fe5fda1a5b101d838b701d9ca2bec58086a9d14986f"
+    },
+    {
+      "abbr": "NJ",
+      "fips": "34",
+      "name": "New Jersey",
+      "run_id": "3413851232df",
+      "model_command": "node cli/run.ts --state 34 --sensitivity skip",
+      "quantile_file": "validation/repro/quantiles/nj.json",
+      "quantile_file_sha256": "5a6b810189f5092b27c27dbe48eceb460c8f4e2587623cec0488c43f9f0faa09"
+    },
+    {
+      "abbr": "NM",
+      "fips": "35",
+      "name": "New Mexico",
+      "run_id": "e96e46288349",
+      "model_command": "node cli/run.ts --state 35 --sensitivity skip",
+      "quantile_file": "validation/repro/quantiles/nm.json",
+      "quantile_file_sha256": "344b8e300978671be65ebf0d4c8b025e607e36dcbe48e68dd68e7dd652740217"
+    },
+    {
+      "abbr": "NY",
+      "fips": "36",
+      "name": "New York",
+      "run_id": "65527fe53629",
+      "model_command": "node cli/run.ts --state 36 --sensitivity skip",
+      "quantile_file": "validation/repro/quantiles/ny.json",
+      "quantile_file_sha256": "ccd30aaf49c39f6ec5af38c3329c83f191b689992fa642895c043b56597b11b3"
+    },
+    {
+      "abbr": "NC",
+      "fips": "37",
+      "name": "North Carolina",
+      "run_id": "828991ad1017",
+      "model_command": "node cli/run.ts --state 37 --sensitivity skip",
+      "quantile_file": "validation/repro/quantiles/nc.json",
+      "quantile_file_sha256": "269422149df89035a9152f7b4206810cb156368712adfa950ccbacc24df0f0f3"
+    },
+    {
+      "abbr": "ND",
+      "fips": "38",
+      "name": "North Dakota",
+      "run_id": "1ec5c101ad15",
+      "model_command": "node cli/run.ts --state 38 --sensitivity skip",
+      "quantile_file": "validation/repro/quantiles/nd.json",
+      "quantile_file_sha256": "4128458713a65127f2023abe6a1cafe9337413a685d99630b9f6a28e805c2b42"
+    },
+    {
+      "abbr": "OH",
+      "fips": "39",
+      "name": "Ohio",
+      "run_id": "b1a4b5271583",
+      "model_command": "node cli/run.ts --state 39 --sensitivity skip",
+      "quantile_file": "validation/repro/quantiles/oh.json",
+      "quantile_file_sha256": "afbea9c50181acb16551e087fecdd9b3df0b4bf1e139f155078de79784213345"
+    },
+    {
+      "abbr": "OR",
+      "fips": "41",
+      "name": "Oregon",
+      "run_id": "371af5c10463",
+      "model_command": "node cli/run.ts --state 41 --sensitivity skip",
+      "quantile_file": "validation/repro/quantiles/or.json",
+      "quantile_file_sha256": "f85e52642b49308b560074d171d6ee5d68ce1ad9a22a201a6f97002faa333873"
+    },
+    {
+      "abbr": "RI",
+      "fips": "44",
+      "name": "Rhode Island",
+      "run_id": "7ca5f9be3f3d",
+      "model_command": "node cli/run.ts --state 44 --sensitivity skip",
+      "quantile_file": "validation/repro/quantiles/ri.json",
+      "quantile_file_sha256": "2116eeb3b9a719db7a9ee89d704ac8d01b78101d5a49b68c39efa435fd1db6e3"
+    },
+    {
+      "abbr": "SC",
+      "fips": "45",
+      "name": "South Carolina",
+      "run_id": "2ff19810b560",
+      "model_command": "node cli/run.ts --state 45 --sensitivity skip",
+      "quantile_file": "validation/repro/quantiles/sc.json",
+      "quantile_file_sha256": "7dd9a4b46b2c1f66e914543bbba433c1435a8a22c28ffd3815a4b789c6d0b63a"
+    },
+    {
+      "abbr": "SD",
+      "fips": "46",
+      "name": "South Dakota",
+      "run_id": "7099c5631ca1",
+      "model_command": "node cli/run.ts --state 46 --sensitivity skip",
+      "quantile_file": "validation/repro/quantiles/sd.json",
+      "quantile_file_sha256": "543823b0073812c57ef9c4bdb725a6ca39e2c5c076260c54e7de1054dc57bd9e"
+    },
+    {
+      "abbr": "TN",
+      "fips": "47",
+      "name": "Tennessee",
+      "run_id": "7988cf5a9fb7",
+      "model_command": "node cli/run.ts --state 47 --sensitivity skip",
+      "quantile_file": "validation/repro/quantiles/tn.json",
+      "quantile_file_sha256": "eb189ff40b233e0e3141bf116752abc04702bbe8d16ce3caae3c2a7b6613f205"
+    },
+    {
+      "abbr": "TX",
+      "fips": "48",
+      "name": "Texas",
+      "run_id": "198f5faa7055",
+      "model_command": "node cli/run.ts --state 48 --sensitivity skip",
+      "quantile_file": "validation/repro/quantiles/tx.json",
+      "quantile_file_sha256": "5300dfc9a2bc2d9df7be5f4e69dcff59782e45831ca753c747836f7a54df806b"
+    },
+    {
+      "abbr": "UT",
+      "fips": "49",
+      "name": "Utah",
+      "run_id": "8f0906c11346",
+      "model_command": "node cli/run.ts --state 49 --sensitivity skip",
+      "quantile_file": "validation/repro/quantiles/ut.json",
+      "quantile_file_sha256": "4a2fa6213f93e9997352db71ec9fdd4d8bd2f3a396dd4844805514d3f8a30505"
+    },
+    {
+      "abbr": "VT",
+      "fips": "50",
+      "name": "Vermont",
+      "run_id": "5b96cfdbc658",
+      "model_command": "node cli/run.ts --state 50 --sensitivity skip",
+      "quantile_file": "validation/repro/quantiles/vt.json",
+      "quantile_file_sha256": "7224dd581ada31192922fd352638f5a83e63281412f45dd462e9a6ed7a56fd21"
+    },
+    {
+      "abbr": "VA",
+      "fips": "51",
+      "name": "Virginia",
+      "run_id": "aa6bd60da5ee",
+      "model_command": "node cli/run.ts --state 51 --sensitivity skip",
+      "quantile_file": "validation/repro/quantiles/va.json",
+      "quantile_file_sha256": "709d20580ec248ed8f09a3c8aee516345928bb9012b81dccb91e9716d925e8a2"
+    },
+    {
+      "abbr": "WA",
+      "fips": "53",
+      "name": "Washington",
+      "run_id": "b468d3c71a27",
+      "model_command": "node cli/run.ts --state 53 --sensitivity skip",
+      "quantile_file": "validation/repro/quantiles/wa.json",
+      "quantile_file_sha256": "6c925ff0e037a97ac344fc417e7cf792b59d67a605cce689af3cce54599d0a6a"
+    },
+    {
+      "abbr": "WV",
+      "fips": "54",
+      "name": "West Virginia",
+      "run_id": "4f776cc69482",
+      "model_command": "node cli/run.ts --state 54 --sensitivity skip",
+      "quantile_file": "validation/repro/quantiles/wv.json",
+      "quantile_file_sha256": "7735d638869f1ccb5ab0a39517e7e3d80575f3a78c6015b927204f1dee208489"
+    },
+    {
+      "abbr": "WI",
+      "fips": "55",
+      "name": "Wisconsin",
+      "run_id": "176c008b1ffc",
+      "model_command": "node cli/run.ts --state 55 --sensitivity skip",
+      "quantile_file": "validation/repro/quantiles/wi.json",
+      "quantile_file_sha256": "bdf0f2128d9dbc7672fe267fb1ab58820276f52a5ef6e9f66e0406f780b6af65"
+    },
+    {
+      "abbr": "WY",
+      "fips": "56",
+      "name": "Wyoming",
+      "run_id": "1150c28e898a",
+      "model_command": "node cli/run.ts --state 56 --sensitivity skip",
+      "quantile_file": "validation/repro/quantiles/wy.json",
+      "quantile_file_sha256": "b34e9deb5eb585d21a330d0dccfe40fb66a163865559a117294c2b9f57c5258e"
+    }
+  ],
+  "tolerance": "none: every quantile of every published figure identical",
+  "csv": {
+    "file": "glassbox_state_scenarios.csv",
+    "rows": 302,
+    "sha256": "f8a035f9c404b4404222e37235692ce31de584b8d492ea23c08ebda8a05a58d3"
+  }
+}

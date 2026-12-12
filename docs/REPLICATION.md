@@ -76,6 +76,25 @@ The freeze-5 build leaves this back-test unchanged (the baseline is not touched 
 
 Every figure in those files cites its run file and JSON Pointer, and the Rules Gate's number check checks the ones the documents quote. The model's own run figures (state, county and district, every reform) are compared with a rerun by `tools/repro_quantiles.py` against the committed quantiles in `validation/repro/quantiles/` (README, What reproduces from the repository).
 
+## Every state's published figures: the replication archive
+
+The table above replicates the baseline back-test from public downloads. The model's own published figures (current law and the five benchmarks, for 49 states and the District of Columbia; Montana is held back for a later test) rebuild offline from one archive:
+
+```sh
+make archive                  # outputs/replication/glassbox-replication-v<version>/ and its .tar.gz
+make rebuild-state STATE=oh   # any working state; prints PASS or FAIL
+```
+
+- **What the archive holds.** The exact input tables every published state run reads (30 files: the Parquet tables, the district block assignment and the provenance record of every downloaded source file), byte for byte, found by tracing every working state's published run; the committed quantiles of every published state run; the citable table `glassbox_state_scenarios.csv` (every state by current law and every benchmark, P10, P50 and P90, and each scenario's plain label; also `make state-scenarios-csv`; its SHA-256 is pinned in the committed record) with its data dictionary ([`replication/DATA_DICTIONARY.md`](../replication/DATA_DICTIONARY.md)) and citation file; each table's sources and the terms that allow it to be redistributed (`LICENSES.md`); `MANIFEST.json` and `SHA256SUMS`. The register of tables, sources and terms is [`replication/tables.json`](../replication/tables.json); the committed record of every table's SHA-256 is [`replication/archive_manifest.json`](../replication/archive_manifest.json). Every table is public-domain U.S. Government data or carries terms that allow redistribution with credit; a table whose terms did not would be left out and listed with its fetch command, and this version leaves none out.
+- **What the rebuild does.** It checks every archive file against its checksums and the committed record, runs `node cli/run.ts` with the state's published command and `--data-dir` set to the archive's tables (no network), and compares every published figure, every quantile, state, county and district, with `validation/repro/quantiles/<state>.json`. **Stated tolerance: none.** Every quantile must be identical. A small state takes under a minute; Pennsylvania and New Hampshire also recompute their sensitivity panels and take longer. `make test` rebuilds Wyoming and Delaware this way whenever the machine holds the published tables.
+- **Nothing is published.** The archive is built locally under `outputs/` (git-ignored). It is ready to deposit as a versioned release; no upload, release, tag or identifier has been made.
+
+### The one sealed input
+
+One input of a published run is not in the archive: **the ADU uptake hold-out list**. It names the California counties, and the county-years, kept out of every fit of the ADU uptake rate, so that the held-back ADU test stays a test. The list is part of the locked test set, which stays sealed and is not published: publishing the names would let anyone, the team included, see which counties that test uses (Paul's ruling).
+
+A run reads the list through one named input, the environment variable `GLASSBOX_ADU_HOLDOUT_FILE` (default: its place in the repository; `cli/adu-lock.ts`). Where the list is present (the project's own checkout), `make rebuild-state` runs as written. Without it, a run stops with a message naming this input; nothing is guessed or filled in. Everything else every published state figure needs is in the archive or committed in the repository, and rebuilds offline.
+
 ## How to report back
 
 Copy `validation/replications/TEMPLATE.json` to `validation/replications/<date>_<label>.json`. Fill it in, attach `outputs/replication/e058_compare.json`, and send it to the project lead (contact in your invitation) or open a pull request. The short form:

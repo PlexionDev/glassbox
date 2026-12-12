@@ -9,11 +9,33 @@
  *         redefined as county-years nothing has read (D-082), and this check keeps them unread by tuning code.
  */
 
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
+
+/**
+ * D-536: the one sealed input a normal run reads, behind one named input. The ADU uptake hold-out list (the California
+ * counties and county-years kept out of every ADU fit: `locked.adu_uptake` and `adu_uptake_final_test`) lives in the
+ * sealed locked test set, which stays sealed and is never published (Paul's ruling). A run reads it from
+ * GLASSBOX_ADU_HOLDOUT_FILE when that is set, else from its place in the repository. Every other input of a published run
+ * is in the replication archive (docs/REPLICATION.md, "The one sealed input").
+ */
+export const ADU_HOLDOUT_ENV = "GLASSBOX_ADU_HOLDOUT_FILE";
+export const ADU_HOLDOUT_DEFAULT = "validation/locked_test_set.json";
+export function aduHoldoutFile(): string {
+  const path = process.env[ADU_HOLDOUT_ENV] || ADU_HOLDOUT_DEFAULT;
+  if (!existsSync(path)) {
+    throw new Error(`the ADU uptake hold-out list is missing (${path}; set ${ADU_HOLDOUT_ENV} to its path). It names the California counties `
+      + "kept out of every ADU fit; it is sealed and is not in the replication archive (docs/REPLICATION.md, \"The one sealed input\").");
+  }
+  return path;
+}
+/** The hold-out counties of the D-051 ADU uptake test (`locked.adu_uptake`), read from the named input only. */
+export function loadAduUptakeHoldout(path = aduHoldoutFile()): string[] {
+  return (JSON.parse(readFileSync(path, "utf8")) as { locked: Record<string, string[]> }).locked.adu_uptake ?? [];
+}
 
 export type AduLock = { counties: string[]; years: number[]; allCountiesYears: number[] };
 
-export function loadAduLock(path = "validation/locked_test_set.json"): AduLock {
+export function loadAduLock(path = aduHoldoutFile()): AduLock {
   const doc = JSON.parse(readFileSync(path, "utf8")) as {
     locked: Record<string, string[]>;
     adu_uptake_final_test?: { counties: string[]; years: number[]; all_counties_years: number[] };
