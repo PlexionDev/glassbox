@@ -569,54 +569,101 @@
   },
   "ME": {
    "fips": "23",
-   "ledger": null,
+   "ledger": "bills/ledger/me.json",
    "levers": {
     "adu": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "state_law",
+     "ledger_id": "ME-LD1706-2023",
+     "differs": "One ADU on a lot whose principal structure is a single-family home, wherever residential uses are allowed, from January 1 or July 1, 2024; lots under the state subsurface wastewater lot size law are excepted; shoreland zoning rules still apply; an attached ADU takes the main home's setbacks. LD 1829 and LD 2173 (from July 1, 2027) bar owner residence rules, exempt one ADU from density limits and allow ADUs beside 2-unit and 3-unit buildings.",
+     "note": "Screen: every session from 2023 to 2026.",
+     "citation": "P.L. 2023, ch. 192 (LD 1706, H.P. 1095); amends 30-A M.R.S. secs. 4364, 4364-A and 4364-B",
+     "effective_date": "2023-06-16",
+     "fetched": true,
+     "source_url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP1095&item=5&snum=131"
     },
     "missing_middle": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "state_law",
+     "ledger_id": "ME-LD1829-2025",
+     "differs": "At least three units per lot where residential uses are allowed, four in a designated growth area or on a lot with public water and sewer, ADUs included in the count, from July 1, 2027 (LD 2173); lots under the state subsurface wastewater lot size law and the Lewiston and Auburn watershed are excepted and towns may exempt coastal barrier, flood hazard and sand dune lots. Until then LD 1706 requires two units on a vacant lot (four in growth areas).",
+     "note": "Screen: every session from 2023 to 2026.",
+     "citation": "P.L. 2025, ch. 385 (LD 1829, H.P. 1224), Secs. 7 to 12 and 23; amends 30-A M.R.S. secs. 4364, 4364-A, 4364-B, 4401 and 4402; amended by P.L. 2026, ch. 733 (LD 2173), Secs. 12, 14, 15 and 25. Quoted from the chaptered text of ch. 733, which repeals and replaces the units per lot and lot size subsections of ch. 385 and amends its application section, so the quoted words are the law now in force",
+     "effective_date": "2027-07-01",
+     "fetched": true,
+     "source_url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP1461&item=5&snum=132"
     },
     "tod": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "parking": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "partial_state_law",
+     "ledger_id": "ME-LD427-2025",
+     "differs": "A cap of one off-street space per home, not removal, and only for residential development in designated growth areas, not near transit; off-site parking within 0.25 miles must be accepted; applies from July 1, 2027.",
+     "note": "Screen: every session from 2023 to 2026.",
+     "citation": "P.L. 2025, ch. 374 (LD 427, H.P. 281); enacts 30-A M.R.S. sec. 4364-D; application set by P.L. 2026, ch. 733, Sec. 24",
+     "effective_date": "2027-07-01",
+     "fetched": true,
+     "source_url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP0281&item=6&snum=132"
     },
     "fees": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. LD 1498 sets rules on how impact fees are justified and spent but does not cut them, and LD 2223 raises the state plan review fee."
     }
    },
-   "applied_laws": []
+   "applied_laws": [
+    {
+     "id": "ME-LD1829-2025",
+     "lever": "lot_size_cap",
+     "lever_flag": {
+      "flag": "lot-size-cap",
+      "value": "me_ld1829"
+     },
+     "status": "state_law",
+     "citation": "P.L. 2025, ch. 385 (LD 1829, H.P. 1224), Secs. 7 to 12 and 23; amends 30-A M.R.S. secs. 4364, 4364-A, 4364-B, 4401 and 4402; amended by P.L. 2026, ch. 733 (LD 2173), Secs. 12, 14, 15 and 25. Quoted from the chaptered text of ch. 733, which repeals and replaces the units per lot and lot size subsections of ch. 385 and amends its application section, so the quoted words are the law now in force",
+     "effective_date": "2027-07-01",
+     "fetched": true,
+     "source_url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP1461&item=5&snum=132"
+    }
+   ]
   },
   "MD": {
    "fips": "24",
-   "ledger": null,
+   "ledger": "bills/ledger/md.json",
    "levers": {
     "adu": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "partial_state_law",
+     "ledger_id": "MD-HB1466-2025",
+     "differs": "Each locality must adopt a law authorizing ADUs on land with a single family detached home by October 1, 2026, but the act does not require them on every such lot or set a number, approval is not by right, local zoning power stays, building codes and adequate public facilities rules apply, and extra parking may be required after a parking study.",
+     "citation": "2025 Md. Laws ch. 197 (HB 1466) and ch. 196 (SB 891), identical; adds Land Use 4-501 to 4-504 and Real Property 2-126",
+     "effective_date": "2025-10-01",
+     "fetched": true,
+     "source_url": "https://mgaleg.maryland.gov/2025RS/Chapters_noln/CH_197_hb1466t.pdf"
     },
     "missing_middle": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. HB 538 (2024) allows middle housing in single family zones only for qualified projects on former state land or nonprofit land; HB 1167 (2025) covers only building rules in Montgomery County municipalities."
     },
     "tod": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "partial_state_law",
+     "ledger_id": "MD-HB894-2026",
+     "differs": "Zoning must allow mixed use within 0.5 miles of rail stations with at least hourly weekday service, only for rezonings or actions from October 1, 2026, outside areas zoned single family on January 1, 2026, and with no height or density floor except on State, Baltimore City or transit authority land in transportation use next to a station under an approved plan; HB 538 (2024) adds a 30% density bonus within three quarters of a mile only for projects with 15% affordable units.",
+     "citation": "2026 Md. Laws ch. 592 (HB 894); amends Land Use 1-401, 4-104 and 10-103 and Economic Development 5-701, 5-707 and 10-134, adds Economic Development 5-709 (enterprise zones). Its Local Government 20-128 fee section (Sec. 3) was void because chapters 590 and 591 took effect, and its Transportation 7-1204 change was struck by amendment",
+     "effective_date": "2026-10-01",
+     "fetched": true,
+     "source_url": "https://mgaleg.maryland.gov/2026RS/Chapters_noln/CH_592_hb0894e.pdf"
     },
     "parking": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "partial_state_law",
+     "ledger_id": "MD-HB894-2026",
+     "differs": "No parking minimums only within 0.25 miles of rail stations with at least hourly weekday service, outside areas zoned single family on January 1, 2026, and a locality may keep them with a parking study from the last 3 years the Department of Transportation concurs in; HB 38 (2024) bars them within 0.25 miles of rail stations in Baltimore City only.",
+     "citation": "2026 Md. Laws ch. 592 (HB 894); amends Land Use 1-401, 4-104 and 10-103 and Economic Development 5-701, 5-707 and 10-134, adds Economic Development 5-709 (enterprise zones). Its Local Government 20-128 fee section (Sec. 3) was void because chapters 590 and 591 took effect, and its Transportation 7-1204 change was struck by amendment",
+     "effective_date": "2026-10-01",
+     "fetched": true,
+     "source_url": "https://mgaleg.maryland.gov/2026RS/Chapters_noln/CH_592_hb0894e.pdf"
     },
     "fees": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. HB 548 and SB 325 (2026) defer when impact fees are collected but do not cut them; the fee exemptions found (HB 453 of 2025, HB 1230 of 2025, SB 654 of 2024) are local."
     }
    },
    "applied_laws": []

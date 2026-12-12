@@ -1,0 +1,1845 @@
+{
+ "state": "OH",
+ "window": [
+  2023,
+  2026
+ ],
+ "fetched_utc": "2026-12-12T22:15:14Z",
+ "rule_sha256": "5041b5d0243071190d4dd0675b1e457c1b109d53849ed3ae199e1c73a7bd2682",
+ "reads": [
+  {
+   "url": "https://api.legiscan.com/?op=getSessionList&state=OH",
+   "accessed_utc": "2026-12-12T22:15:14Z",
+   "verdict": "read",
+   "bytes": 4400,
+   "sha256": "c1584cfe45777277f3b68d3421cb7c5af8369c2fecae75fa424274f2138d9627"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getMasterList&id=2033",
+   "accessed_utc": "2026-12-12T22:15:32Z",
+   "verdict": "read",
+   "bytes": 1265816,
+   "sha256": "f373ea7170f8dc6eda0c6cb2faad637dece4252e7dd7a2fdf5194e727888b39b"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1710940",
+   "accessed_utc": "2026-12-12T22:15:55Z",
+   "verdict": "read",
+   "bytes": 37980,
+   "sha256": "d1b0729e127472929872aa57f0951c78447d8f647ea259ad7eae5d101b9ebd05"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getMasterList&id=2142",
+   "accessed_utc": "2026-12-12T22:16:29Z",
+   "verdict": "read",
+   "bytes": 3412,
+   "sha256": "32dbb3bdd292ba12efd383fd3d5b69b53e33cbd8cd5d680b62e1efec66a55d6f"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getMasterList&id=2190",
+   "accessed_utc": "2026-12-12T22:16:45Z",
+   "verdict": "read",
+   "bytes": 1480062,
+   "sha256": "563b82c6db39d08557a20eedd067a46a399aa0167974114e7c6ca1938700b94e"
+  }
+ ],
+ "sessions": [
+  {
+   "session_id": 2033,
+   "name": "135th General Assembly (2023-2024)",
+   "year_start": 2023,
+   "year_end": 2024,
+   "special": false,
+   "verdict": "read",
+   "bills": 1053,
+   "title_screen_matches": 15,
+   "passed_matches": 1,
+   "matches": [
+    {
+     "number": "HB 3",
+     "bill_id": 1711081,
+     "title": "Authorize an affordable housing tax credit",
+     "status": 1,
+     "passed": false,
+     "last_action": "Referred to committee: Economic and Workforce Development",
+     "last_action_date": "2023-02-16",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "HB 50",
+     "bill_id": 1710940,
+     "title": "Create mechanism to allow relief-collateral sanction for housing",
+     "status": 4,
+     "passed": true,
+     "last_action": "Effective ",
+     "last_action_date": "2024-09-20",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "HB 65",
+     "bill_id": 1718311,
+     "title": "Regards State Fire Code and Building Code",
+     "status": 1,
+     "passed": false,
+     "last_action": "Referred to committee: Commerce and Labor",
+     "last_action_date": "2023-02-28",
+     "matched": [
+      "title: building codes?"
+     ]
+    },
+    {
+     "number": "HB 85",
+     "bill_id": 1723257,
+     "title": "Expand methods by which land banks acquire delinquent property",
+     "status": 1,
+     "passed": false,
+     "last_action": "Referred to committee: State and Local Government",
+     "last_action_date": "2023-03-14",
+     "matched": [
+      "title: land banks?"
+     ]
+    },
+    {
+     "number": "HB 227",
+     "bill_id": 1773128,
+     "title": "Regards ADAMH boards and recovery housing residences",
+     "status": 1,
+     "passed": false,
+     "last_action": "Referred to committee: Behavioral Health",
+     "last_action_date": "2023-09-12",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "HB 499",
+     "bill_id": 1873745,
+     "title": "Create grants for housing near megaprojects; revise property law",
+     "status": 1,
+     "passed": false,
+     "last_action": "Reported - Re-referred to Finance: Rules and Reference",
+     "last_action_date": "2024-12-17",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "HB 547",
+     "bill_id": 1878638,
+     "title": "Limit housing tax credits-projects that verify immigration status",
+     "status": 1,
+     "passed": false,
+     "last_action": "Reported - Amended: Economic and Workforce Development",
+     "last_action_date": "2024-12-04",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "HB 602",
+     "bill_id": 1879581,
+     "title": "Exempt home education groups from child care, zoning regulations",
+     "status": 1,
+     "passed": false,
+     "last_action": "Reported - Amended: Public Health Policy",
+     "last_action_date": "2024-11-26",
+     "matched": [
+      "title: zoning"
+     ]
+    },
+    {
+     "number": "SB 67",
+     "bill_id": 1718120,
+     "title": "Regards State Fire Code and Building Code",
+     "status": 1,
+     "passed": false,
+     "last_action": "Referred to committee: Veterans and Public Safety",
+     "last_action_date": "2023-02-22",
+     "matched": [
+      "title: building codes?"
+     ]
+    },
+    {
+     "number": "SB 105",
+     "bill_id": 1754940,
+     "title": "Regards ADAMH boards; recovery housing residences",
+     "status": 1,
+     "passed": false,
+     "last_action": "Referred to committee: Community Revitalization",
+     "last_action_date": "2023-04-19",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 120",
+     "bill_id": 1763878,
+     "title": "Allow certain TIF service payments to be used by land banks",
+     "status": 1,
+     "passed": false,
+     "last_action": "Referred to committee: Ways and Means",
+     "last_action_date": "2023-05-17",
+     "matched": [
+      "title: land banks?"
+     ]
+    },
+    {
+     "number": "SB 243",
+     "bill_id": 1873499,
+     "title": "Declare intent to address local zoning that impedes housing",
+     "status": 1,
+     "passed": false,
+     "last_action": "Referred to committee: Select Committee on Housing",
+     "last_action_date": "2024-04-24",
+     "matched": [
+      "title: housing",
+      "title: zoning"
+     ]
+    },
+    {
+     "number": "SB 246",
+     "bill_id": 1873530,
+     "title": "Modify housing law and rename Department of Development",
+     "status": 1,
+     "passed": false,
+     "last_action": "Referred to committee: General Government",
+     "last_action_date": "2024-04-24",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 300",
+     "bill_id": 1883264,
+     "title": "Require certain property fees be allocated for housing purposes",
+     "status": 1,
+     "passed": false,
+     "last_action": "Referred to committee: Local Government",
+     "last_action_date": "2024-06-25",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 340",
+     "bill_id": 1895812,
+     "title": "Revise Low- and Moderate-income Housing Trust Fund law",
+     "status": 1,
+     "passed": false,
+     "last_action": "Referred to committee: Select Committee on Housing",
+     "last_action_date": "2024-12-11",
+     "matched": [
+      "title: housing"
+     ]
+    }
+   ],
+   "passed_bills": 109,
+   "passed": [
+    {
+     "number": "HB 2",
+     "bill_id": 1711088,
+     "title": "Direct state funds for economic growth and community development",
+     "matched": false
+    },
+    {
+     "number": "HB 5",
+     "bill_id": 1710947,
+     "title": "Modernize the adoption process",
+     "matched": false
+    },
+    {
+     "number": "HB 7",
+     "bill_id": 1711070,
+     "title": "Enact the Strong Foundations Act",
+     "matched": false
+    },
+    {
+     "number": "HB 8",
+     "bill_id": 1711236,
+     "title": "Enact the Parents' Bill of Rights",
+     "matched": false
+    },
+    {
+     "number": "HB 23",
+     "bill_id": 1710721,
+     "title": "Enact FY 2024-2025 transportation budget",
+     "matched": false
+    },
+    {
+     "number": "HB 28",
+     "bill_id": 1711203,
+     "title": "Designate Triple Negative Breast Cancer Awareness Month",
+     "matched": false
+    },
+    {
+     "number": "HB 29",
+     "bill_id": 1711112,
+     "title": "Regards driver's license suspensions-failure to pay child support",
+     "matched": false
+    },
+    {
+     "number": "HB 31",
+     "bill_id": 1711044,
+     "title": "Enact FY 2024-2025 workers' compensation budget",
+     "matched": false
+    },
+    {
+     "number": "HB 32",
+     "bill_id": 1711162,
+     "title": "Enact FY 2024-2025 Industrial Commission budget",
+     "matched": false
+    },
+    {
+     "number": "HB 33",
+     "bill_id": 1710984,
+     "title": "Establishes operating appropriations for fiscal years 2024-2025",
+     "matched": false
+    },
+    {
+     "number": "HB 34",
+     "bill_id": 1710624,
+     "title": "Excuse breast-feeding mothers from jury service",
+     "matched": false
+    },
+    {
+     "number": "HB 35",
+     "bill_id": 1710919,
+     "title": "Eliminate limitations period for certain sexual abuse claims",
+     "matched": false
+    },
+    {
+     "number": "HB 37",
+     "bill_id": 1710795,
+     "title": "Increase penalties for OVI and aggravated vehicular homicide",
+     "matched": false
+    },
+    {
+     "number": "HB 47",
+     "bill_id": 1710657,
+     "title": "Require automated external defibrillators (AEDs) in schools",
+     "matched": false
+    },
+    {
+     "number": "HB 50",
+     "bill_id": 1710940,
+     "title": "Create mechanism to allow relief-collateral sanction for housing",
+     "matched": true
+    },
+    {
+     "number": "HB 52",
+     "bill_id": 1710870,
+     "title": "Reverse H.B. 509/134th GA changes to EMS training, continuing ed",
+     "matched": false
+    },
+    {
+     "number": "HB 56",
+     "bill_id": 1712488,
+     "title": "Increase penalty-fleeing police; regards motor vehicle pursuit",
+     "matched": false
+    },
+    {
+     "number": "HB 61",
+     "bill_id": 1718177,
+     "title": "Designate James A. Garfield Day",
+     "matched": false
+    },
+    {
+     "number": "HB 68",
+     "bill_id": 1723919,
+     "title": "Enact Ohio Saving Adolescents from Experimentation (SAFE) Act",
+     "matched": false
+    },
+    {
+     "number": "HB 70",
+     "bill_id": 1724389,
+     "title": "Require schools adopt a policy regarding over-the-counter drugs",
+     "matched": false
+    },
+    {
+     "number": "HB 74",
+     "bill_id": 1724183,
+     "title": "Regards state information technology systems and shared services",
+     "matched": false
+    },
+    {
+     "number": "HB 77",
+     "bill_id": 1724352,
+     "title": "Regards the operation of unmanned aerial vehicles in Ohio",
+     "matched": false
+    },
+    {
+     "number": "HB 78",
+     "bill_id": 1722344,
+     "title": "Regards State Teachers Retirement Board elections, membership",
+     "matched": false
+    },
+    {
+     "number": "HB 81",
+     "bill_id": 1724095,
+     "title": "Designate Sheriff Dale R. Williams Memorial Highway",
+     "matched": false
+    },
+    {
+     "number": "HB 101",
+     "bill_id": 1732032,
+     "title": "Modify the law regarding village dissolution",
+     "matched": false
+    },
+    {
+     "number": "HB 106",
+     "bill_id": 1739578,
+     "title": "Enact the Pay Stub Protection Act",
+     "matched": false
+    },
+    {
+     "number": "HB 107",
+     "bill_id": 1739522,
+     "title": "Designate Cleveland Firefighter Johnny Tetrick Memorial Highway",
+     "matched": false
+    },
+    {
+     "number": "HB 111",
+     "bill_id": 1739529,
+     "title": "Increase sentence range for third degree felony domestic violence",
+     "matched": false
+    },
+    {
+     "number": "HB 147",
+     "bill_id": 1754911,
+     "title": "Regards teacher licensure revocation, hiring practices, conduct",
+     "matched": false
+    },
+    {
+     "number": "HB 158",
+     "bill_id": 1759191,
+     "title": "Regards the regulation of cosmetologists and barbers",
+     "matched": false
+    },
+    {
+     "number": "HB 161",
+     "bill_id": 1760291,
+     "title": "Eliminate spousal exceptions for certain sex offenses",
+     "matched": false
+    },
+    {
+     "number": "HB 173",
+     "bill_id": 1765413,
+     "title": "Designate May as Older Ohioans Month",
+     "matched": false
+    },
+    {
+     "number": "HB 179",
+     "bill_id": 1767381,
+     "title": "Regards vicarious liability in tort actions; statutes of repose",
+     "matched": false
+    },
+    {
+     "number": "HB 184",
+     "bill_id": 1767544,
+     "title": "Regards charitable solicitations",
+     "matched": false
+    },
+    {
+     "number": "HB 191",
+     "bill_id": 1769214,
+     "title": "Revise the law regarding bail",
+     "matched": false
+    },
+    {
+     "number": "HB 195",
+     "bill_id": 1769304,
+     "title": "Create an adaptive mobility dealer license",
+     "matched": false
+    },
+    {
+     "number": "HB 201",
+     "bill_id": 1770374,
+     "title": "Prohibit sale restrictions on motor vehicle based on power source",
+     "matched": false
+    },
+    {
+     "number": "HB 202",
+     "bill_id": 1770270,
+     "title": "Designate Specialist Dennis Alan Combs Memorial Highway",
+     "matched": false
+    },
+    {
+     "number": "HB 206",
+     "bill_id": 1770353,
+     "title": "Regards public school expulsion for actions dangerous to others",
+     "matched": false
+    },
+    {
+     "number": "HB 214",
+     "bill_id": 1771828,
+     "title": "Regards public school staff member professional duties",
+     "matched": false
+    },
+    {
+     "number": "HB 226",
+     "bill_id": 1773133,
+     "title": "Regards customer-owned water service lines replacement costs",
+     "matched": false
+    },
+    {
+     "number": "HB 234",
+     "bill_id": 1773708,
+     "title": "Regards imposing sentence on offender who entered an Alford plea",
+     "matched": false
+    },
+    {
+     "number": "HB 236",
+     "bill_id": 1773957,
+     "title": "Enact Never Alone Act",
+     "matched": false
+    },
+    {
+     "number": "HB 238",
+     "bill_id": 1774306,
+     "title": "Regards occupational regulations",
+     "matched": false
+    },
+    {
+     "number": "HB 250",
+     "bill_id": 1775784,
+     "title": "Revise the Military Enlistment diploma seal",
+     "matched": false
+    },
+    {
+     "number": "HB 251",
+     "bill_id": 1775788,
+     "title": "Designate Deputy Sheriff James \"Jim\" Wert Memorial Highway",
+     "matched": false
+    },
+    {
+     "number": "HB 253",
+     "bill_id": 1776185,
+     "title": "Designate Brigadier General Charles Young Mem Historical Corridor",
+     "matched": false
+    },
+    {
+     "number": "HB 256",
+     "bill_id": 1776323,
+     "title": "Require ODNR to inquire about organ donation",
+     "matched": false
+    },
+    {
+     "number": "HB 257",
+     "bill_id": 1776883,
+     "title": "Authorize certain public bodies to meet virtually",
+     "matched": false
+    },
+    {
+     "number": "HB 265",
+     "bill_id": 1777632,
+     "title": "Exempt certain public service workers' forms from disclosure",
+     "matched": false
+    },
+    {
+     "number": "HB 269",
+     "bill_id": 1778184,
+     "title": "Designate Sgt Bradley J. Harper USMC Memorial Highway",
+     "matched": false
+    },
+    {
+     "number": "HB 289",
+     "bill_id": 1779513,
+     "title": "Regards SORN law compliance; add new sexually oriented offense",
+     "matched": false
+    },
+    {
+     "number": "HB 301",
+     "bill_id": 1781125,
+     "title": "Regards Nonprofit Corporation Law and dissolving corporations",
+     "matched": false
+    },
+    {
+     "number": "HB 303",
+     "bill_id": 1781146,
+     "title": "Establish a process to revise EMS training subjects",
+     "matched": false
+    },
+    {
+     "number": "HB 308",
+     "bill_id": 1781433,
+     "title": "Include energy generated by nuclear reaction as green energy",
+     "matched": false
+    },
+    {
+     "number": "HB 315",
+     "bill_id": 1782508,
+     "title": "Revise the township law",
+     "matched": false
+    },
+    {
+     "number": "HB 322",
+     "bill_id": 1783193,
+     "title": "Regards childhood sexual abuse registrants, offense of grooming",
+     "matched": false
+    },
+    {
+     "number": "HB 331",
+     "bill_id": 1784156,
+     "title": "Regards village dissolution",
+     "matched": false
+    },
+    {
+     "number": "HB 338",
+     "bill_id": 1784767,
+     "title": "Allow child support orders for children over 18 with a disability",
+     "matched": false
+    },
+    {
+     "number": "HB 364",
+     "bill_id": 1792368,
+     "title": "Regards non-commercial seed sharing; noxious weed removal",
+     "matched": false
+    },
+    {
+     "number": "HB 366",
+     "bill_id": 1793786,
+     "title": "Enact FORCE Act re: organized retail theft",
+     "matched": false
+    },
+    {
+     "number": "HB 403",
+     "bill_id": 1840883,
+     "title": "Create new causes of action re: vehicles towed after an accident",
+     "matched": false
+    },
+    {
+     "number": "HB 432",
+     "bill_id": 1855176,
+     "title": "Regards the teaching of career-technical education",
+     "matched": false
+    },
+    {
+     "number": "HB 452",
+     "bill_id": 1865907,
+     "title": "Regards hospital violence prevention, training, security plans",
+     "matched": false
+    },
+    {
+     "number": "HB 466",
+     "bill_id": 1868385,
+     "title": "Requires written real estate agency agreement for representation",
+     "matched": false
+    },
+    {
+     "number": "HB 496",
+     "bill_id": 1873728,
+     "title": "Revise the law governing property taxes and county auditors",
+     "matched": false
+    },
+    {
+     "number": "HB 497",
+     "bill_id": 1873652,
+     "title": "Make various changes regarding county law",
+     "matched": false
+    },
+    {
+     "number": "HB 503",
+     "bill_id": 1873671,
+     "title": "Prohibit activities re: garbage-fed swine, feral swine, wild boar",
+     "matched": false
+    },
+    {
+     "number": "HB 531",
+     "bill_id": 1878642,
+     "title": "Enact Braden's Law to prohibit sexual extortion",
+     "matched": false
+    },
+    {
+     "number": "SB 6",
+     "bill_id": 1659640,
+     "title": "Regards certain public entities' governance policies",
+     "matched": false
+    },
+    {
+     "number": "SB 10",
+     "bill_id": 1659649,
+     "title": "Incorporate changes in the Internal Revenue Code into Ohio law",
+     "matched": false
+    },
+    {
+     "number": "SB 16",
+     "bill_id": 1659639,
+     "title": "Regards immunity from liability for donations of perishable food",
+     "matched": false
+    },
+    {
+     "number": "SB 17",
+     "bill_id": 1659646,
+     "title": "Add capitalism to high school financial literacy standards",
+     "matched": false
+    },
+    {
+     "number": "SB 21",
+     "bill_id": 1659665,
+     "title": "Regards venue for appeal from an agency order, court changes",
+     "matched": false
+    },
+    {
+     "number": "SB 28",
+     "bill_id": 1679038,
+     "title": "Enter Physician Assistant Licensure Compact",
+     "matched": false
+    },
+    {
+     "number": "SB 29",
+     "bill_id": 1679058,
+     "title": "Regards education records and student data privacy",
+     "matched": false
+    },
+    {
+     "number": "SB 34",
+     "bill_id": 1683907,
+     "title": "Designate July as \"Sarcoma Awareness Month\"; name act Hank's Law",
+     "matched": false
+    },
+    {
+     "number": "SB 40",
+     "bill_id": 1688960,
+     "title": "Enter the Dentist and Dental Hygienist Compact",
+     "matched": false
+    },
+    {
+     "number": "SB 43",
+     "bill_id": 1689156,
+     "title": "Modify homestead exemption-surviving spouse of a disabled veteran",
+     "matched": false
+    },
+    {
+     "number": "SB 54",
+     "bill_id": 1706852,
+     "title": "Establish the New African Immigrants Grant and Gift Fund",
+     "matched": false
+    },
+    {
+     "number": "SB 56",
+     "bill_id": 1706567,
+     "title": "Enter the Interstate Massage Compact (IMpact)",
+     "matched": false
+    },
+    {
+     "number": "SB 58",
+     "bill_id": 1706636,
+     "title": "Prohibit requiring firearms liability insurance or certain fees",
+     "matched": false
+    },
+    {
+     "number": "SB 63",
+     "bill_id": 1718059,
+     "title": "Require plaintiff in asbestos claim to file specified disclosures",
+     "matched": false
+    },
+    {
+     "number": "SB 81",
+     "bill_id": 1729088,
+     "title": "Authorize certain nurses to sign hospital patient documents",
+     "matched": false
+    },
+    {
+     "number": "SB 90",
+     "bill_id": 1745569,
+     "title": "Enter the Social Work Licensure Compact",
+     "matched": false
+    },
+    {
+     "number": "SB 91",
+     "bill_id": 1745625,
+     "title": "Regards fraud, waste, and abuse of public funds",
+     "matched": false
+    },
+    {
+     "number": "SB 94",
+     "bill_id": 1746279,
+     "title": "Regards the Treasurer of State, recorded instruments, liens, etc.",
+     "matched": false
+    },
+    {
+     "number": "SB 95",
+     "bill_id": 1746243,
+     "title": "Authorize the operation of remote dispensing pharmacies",
+     "matched": false
+    },
+    {
+     "number": "SB 98",
+     "bill_id": 1748789,
+     "title": "Address fraudulent business filings, related documents",
+     "matched": false
+    },
+    {
+     "number": "SB 100",
+     "bill_id": 1748959,
+     "title": "Prohibit installing tracking device or app without consent",
+     "matched": false
+    },
+    {
+     "number": "SB 104",
+     "bill_id": 1754892,
+     "title": "Regards the College Credit Plus Program",
+     "matched": false
+    },
+    {
+     "number": "SB 106",
+     "bill_id": 1754930,
+     "title": "Regards workers' comp coverage for certain exposure testing",
+     "matched": false
+    },
+    {
+     "number": "SB 109",
+     "bill_id": 1756328,
+     "title": "Regards sex offenses, State Medical Board regulated persons",
+     "matched": false
+    },
+    {
+     "number": "SB 112",
+     "bill_id": 1759217,
+     "title": "Enact Ohio Childhood Safety Act",
+     "matched": false
+    },
+    {
+     "number": "SB 144",
+     "bill_id": 1777085,
+     "title": "Regards immunizations by pharmacists, pharmacy interns and techs",
+     "matched": false
+    },
+    {
+     "number": "SB 154",
+     "bill_id": 1777825,
+     "title": "Include Space Force in armed forces, armed and uniformed service",
+     "matched": false
+    },
+    {
+     "number": "SB 156",
+     "bill_id": 1778201,
+     "title": "Regards designation of wild, scenic, and recreational rivers",
+     "matched": false
+    },
+    {
+     "number": "SB 158",
+     "bill_id": 1778218,
+     "title": "Regards disbursement of municipal funds by residents",
+     "matched": false
+    },
+    {
+     "number": "SB 163",
+     "bill_id": 1779579,
+     "title": "Create Dublin City Schools license plate",
+     "matched": false
+    },
+    {
+     "number": "SB 168",
+     "bill_id": 1779574,
+     "title": "Regards education regulation reform",
+     "matched": false
+    },
+    {
+     "number": "SB 175",
+     "bill_id": 1780759,
+     "title": "Regards insurance regulations and taxes",
+     "matched": false
+    },
+    {
+     "number": "SB 196",
+     "bill_id": 1784887,
+     "title": "Regards authority of advanced practice registered nurses",
+     "matched": false
+    },
+    {
+     "number": "SB 208",
+     "bill_id": 1794017,
+     "title": "To require a military exception in an open enrollment policy",
+     "matched": false
+    },
+    {
+     "number": "SB 211",
+     "bill_id": 1808496,
+     "title": "Enter the Dietitian Licensure Compact",
+     "matched": false
+    },
+    {
+     "number": "SB 214",
+     "bill_id": 1828283,
+     "title": "Allow human trafficking victim to expunge certain records",
+     "matched": false
+    },
+    {
+     "number": "SB 225",
+     "bill_id": 1855227,
+     "title": "Designate Veterans Suicide Awareness and Prevention Day",
+     "matched": false
+    },
+    {
+     "number": "SB 234",
+     "bill_id": 1860312,
+     "title": "Designate Food Allergy Awareness Month",
+     "matched": false
+    },
+    {
+     "number": "SB 237",
+     "bill_id": 1868096,
+     "title": "Enacts the Uniform Public Expression Protection Act",
+     "matched": false
+    },
+    {
+     "number": "SB 257",
+     "bill_id": 1875784,
+     "title": "Allow military to participate in homeownership savings program",
+     "matched": false
+    }
+   ]
+  },
+  {
+   "session_id": 2142,
+   "name": "135th General Assembly 1st Special Session",
+   "year_start": 2024,
+   "year_end": 2024,
+   "special": true,
+   "verdict": "read",
+   "bills": 5,
+   "title_screen_matches": 0,
+   "passed_matches": 0,
+   "matches": [],
+   "passed_bills": 2,
+   "passed": [
+    {
+     "number": "HB 1",
+     "bill_id": 1881889,
+     "title": "To amend sections 3517.12, 3517.13, and 3517.155 of the Revised Code to modify the Campaign Finance Law regarding foreign nationals and statewide initiatives and referenda and to declare an emergency.",
+     "matched": false
+    },
+    {
+     "number": "HB 2",
+     "bill_id": 1881890,
+     "title": "To amend sections 3517.12, 3517.13, and 3517.155 of the Revised Code to modify the Campaign Finance Law regarding foreign nationals and statewide initiatives and referenda and to declare an emergency.",
+     "matched": false
+    }
+   ]
+  },
+  {
+   "session_id": 2190,
+   "name": "136th General Assembly",
+   "year_start": 2025,
+   "year_end": 2026,
+   "special": false,
+   "verdict": "read",
+   "bills": 1540,
+   "title_screen_matches": 15,
+   "passed_matches": 0,
+   "matches": [
+    {
+     "number": "HB 58",
+     "bill_id": 1956455,
+     "title": "Create recovery housing residences certificate of need program",
+     "status": 3,
+     "passed": false,
+     "last_action": "Sent To The Governor",
+     "last_action_date": "2026-12-01",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "HB 238",
+     "bill_id": 2024752,
+     "title": "Establish specified parking requirements",
+     "status": 1,
+     "passed": false,
+     "last_action": "Referred to committee: Government Oversight",
+     "last_action_date": "2025-04-30",
+     "matched": [
+      "title: parking (?:requirements?|minimums?|mandates?)"
+     ]
+    },
+    {
+     "number": "HB 361",
+     "bill_id": 2036987,
+     "title": "Regards building inspections, local regulations, and zoning",
+     "status": 1,
+     "passed": false,
+     "last_action": "Referred to committee: Local Government",
+     "last_action_date": "2025-06-18",
+     "matched": [
+      "title: zoning"
+     ]
+    },
+    {
+     "number": "HB 569",
+     "bill_id": 2051501,
+     "title": "Regards abandoned manufactured homes",
+     "status": 1,
+     "passed": false,
+     "last_action": "Referred to committee: Local Government",
+     "last_action_date": "2025-11-05",
+     "matched": [
+      "title: manufactured (?:housing|homes?)"
+     ]
+    },
+    {
+     "number": "HB 765",
+     "bill_id": 2135425,
+     "title": "Modify the affordable single-family home credit",
+     "status": 2,
+     "passed": false,
+     "last_action": "Introduced",
+     "last_action_date": "2026-12-07",
+     "matched": [
+      "title: single-family"
+     ]
+    },
+    {
+     "number": "HB 857",
+     "bill_id": 2149300,
+     "title": "Enact the Housing Recovery Act",
+     "status": 1,
+     "passed": false,
+     "last_action": "Referred to committee: Development",
+     "last_action_date": "2026-05-13",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "HB 925",
+     "bill_id": 2150844,
+     "title": "Allow area agency on aging to couple certain housing tax credits",
+     "status": 1,
+     "passed": false,
+     "last_action": "Referred to committee: Ways and Means",
+     "last_action_date": "2026-05-20",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "HB 997",
+     "bill_id": 2157786,
+     "title": "Regards recovery housing residences and zoning",
+     "status": 1,
+     "passed": false,
+     "last_action": "Referred to committee: Children and Human Services",
+     "last_action_date": "2026-11-10",
+     "matched": [
+      "title: housing",
+      "title: zoning"
+     ]
+    },
+    {
+     "number": "SB 54",
+     "bill_id": 1945976,
+     "title": "Certify specialty residential construction contractor",
+     "status": 1,
+     "passed": false,
+     "last_action": "Referred to committee: Workforce Development",
+     "last_action_date": "2025-01-29",
+     "matched": [
+      "title: residential (?:construction|development|units?|building|zoning|parking|lots?)"
+     ]
+    },
+    {
+     "number": "SB 122",
+     "bill_id": 1984153,
+     "title": "Regards local authority for agricultural land zoning resolutions",
+     "status": 1,
+     "passed": false,
+     "last_action": "Referred to committee: Local Government",
+     "last_action_date": "2025-02-26",
+     "matched": [
+      "title: zoning"
+     ]
+    },
+    {
+     "number": "SB 145",
+     "bill_id": 2005582,
+     "title": "Rename the Department of Development; modify the housing law",
+     "status": 1,
+     "passed": false,
+     "last_action": "Referred to committee: Housing",
+     "last_action_date": "2025-03-19",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 184",
+     "bill_id": 2027104,
+     "title": "Create residential development districts, housing grant program",
+     "status": 1,
+     "passed": false,
+     "last_action": "Referred to committee: Housing",
+     "last_action_date": "2025-04-30",
+     "matched": [
+      "title: housing",
+      "title: residential (?:construction|development|units?|building|zoning|parking|lots?)"
+     ]
+    },
+    {
+     "number": "SB 192",
+     "bill_id": 2029439,
+     "title": "Declare intent to provide funding re: housing in rural counties",
+     "status": 1,
+     "passed": false,
+     "last_action": "Referred to committee: Housing",
+     "last_action_date": "2025-05-14",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 208",
+     "bill_id": 2033281,
+     "title": "Require certain conveyance fees be allocated for housing purposes",
+     "status": 1,
+     "passed": false,
+     "last_action": "Referred to committee: Local Government",
+     "last_action_date": "2025-05-28",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 435",
+     "bill_id": 2148401,
+     "title": "Regards abandoned manufactured homes",
+     "status": 1,
+     "passed": false,
+     "last_action": "Referred to committee: Local Government",
+     "last_action_date": "2026-05-13",
+     "matched": [
+      "title: manufactured (?:housing|homes?)"
+     ]
+    }
+   ],
+   "passed_bills": 105,
+   "passed": [
+    {
+     "number": "HB 4",
+     "bill_id": 1939777,
+     "title": "Designate Ohio Stillbirth Prevention Day",
+     "matched": false
+    },
+    {
+     "number": "HB 10",
+     "bill_id": 1939871,
+     "title": "Regulate imitation meat and egg products",
+     "matched": false
+    },
+    {
+     "number": "HB 13",
+     "bill_id": 1939853,
+     "title": "Designate Roy Rogers Day",
+     "matched": false
+    },
+    {
+     "number": "HB 14",
+     "bill_id": 1939887,
+     "title": "Incorporate Internal Revenue Code changes into Ohio law",
+     "matched": false
+    },
+    {
+     "number": "HB 15",
+     "bill_id": 1939624,
+     "title": "Amend competitive retail electric service law",
+     "matched": false
+    },
+    {
+     "number": "HB 20",
+     "bill_id": 1942789,
+     "title": "Prohibit harassing or impeding an emergency service responder",
+     "matched": false
+    },
+    {
+     "number": "HB 23",
+     "bill_id": 1942711,
+     "title": "Create the escaped convict alert program",
+     "matched": false
+    },
+    {
+     "number": "HB 27",
+     "bill_id": 1943986,
+     "title": "Designate Specialist Jacob A. Ashton Memorial Bridge",
+     "matched": false
+    },
+    {
+     "number": "HB 29",
+     "bill_id": 1944160,
+     "title": "Regards inmates' access to feminine hygiene products and showers",
+     "matched": false
+    },
+    {
+     "number": "HB 31",
+     "bill_id": 1954047,
+     "title": "Require electronic recordings of all parole board hearings",
+     "matched": false
+    },
+    {
+     "number": "HB 38",
+     "bill_id": 1954134,
+     "title": "Designate Dr. Steven Takacs Veteran Memorial Highway",
+     "matched": false
+    },
+    {
+     "number": "HB 43",
+     "bill_id": 1954526,
+     "title": "Waive minimum instructional hours for specified high school",
+     "matched": false
+    },
+    {
+     "number": "HB 44",
+     "bill_id": 1953986,
+     "title": "Regards law enforcement training and competitive examinations",
+     "matched": false
+    },
+    {
+     "number": "HB 50",
+     "bill_id": 1956171,
+     "title": "Designate PFC John Wayne Richard Memorial Highway",
+     "matched": false
+    },
+    {
+     "number": "HB 51",
+     "bill_id": 1956381,
+     "title": "Designate Lt. James A. Kirkendall Memorial Highway",
+     "matched": false
+    },
+    {
+     "number": "HB 52",
+     "bill_id": 1956135,
+     "title": "Revise the practice of certified registered nurse anesthetists",
+     "matched": false
+    },
+    {
+     "number": "HB 54",
+     "bill_id": 1956551,
+     "title": "Make appropriations for transportation for FY 2026-27 biennium",
+     "matched": false
+    },
+    {
+     "number": "HB 55",
+     "bill_id": 1956357,
+     "title": "Revise fees for the administration of a probate estate",
+     "matched": false
+    },
+    {
+     "number": "HB 56",
+     "bill_id": 1956280,
+     "title": "Designate CPL David James Amheiser Memorial Highway",
+     "matched": false
+    },
+    {
+     "number": "HB 57",
+     "bill_id": 1956149,
+     "title": "Regards school policies on administering overdose reversal drugs",
+     "matched": false
+    },
+    {
+     "number": "HB 64",
+     "bill_id": 1963901,
+     "title": "Revise age for discounted hunting, fishing licenses and permits",
+     "matched": false
+    },
+    {
+     "number": "HB 65",
+     "bill_id": 1964028,
+     "title": "Enact the Agriculture Appreciation Act",
+     "matched": false
+    },
+    {
+     "number": "HB 80",
+     "bill_id": 1963599,
+     "title": "Make appropriations for the Industrial Commission for FY 2026-27",
+     "matched": false
+    },
+    {
+     "number": "HB 81",
+     "bill_id": 1964095,
+     "title": "Make appropriations for Bureau of Workers' Comp for FY 2026-27",
+     "matched": false
+    },
+    {
+     "number": "HB 96",
+     "bill_id": 1966320,
+     "title": "Make state operating appropriations for FY 2026-27",
+     "matched": false
+    },
+    {
+     "number": "HB 105",
+     "bill_id": 1973481,
+     "title": "Revise non-recourse litigation funding agreement regulations",
+     "matched": false
+    },
+    {
+     "number": "HB 114",
+     "bill_id": 1973645,
+     "title": "Regards age requirements for kindergarten admission",
+     "matched": false
+    },
+    {
+     "number": "HB 124",
+     "bill_id": 1981486,
+     "title": "Modify process for property tax sales-assessment ratio studies",
+     "matched": false
+    },
+    {
+     "number": "HB 129",
+     "bill_id": 1981553,
+     "title": "Limit ability to reallocate certain school property tax millage",
+     "matched": false
+    },
+    {
+     "number": "HB 144",
+     "bill_id": 1990771,
+     "title": "Enact Keith's Law regarding the communication disability database",
+     "matched": false
+    },
+    {
+     "number": "HB 170",
+     "bill_id": 2006069,
+     "title": "Establish process to regulate carbon capture, storage technology",
+     "matched": false
+    },
+    {
+     "number": "HB 171",
+     "bill_id": 2004898,
+     "title": "Designate CPT Louis John Speidel Memorial Highway",
+     "matched": false
+    },
+    {
+     "number": "HB 184",
+     "bill_id": 2010834,
+     "title": "Prescribe limitations on intercollegiate athlete contracts",
+     "matched": false
+    },
+    {
+     "number": "HB 186",
+     "bill_id": 2011498,
+     "title": "Regards school district property taxes, school funding formula",
+     "matched": false
+    },
+    {
+     "number": "HB 195",
+     "bill_id": 2013768,
+     "title": "Revise the Ohio Uniform Commercial Code",
+     "matched": false
+    },
+    {
+     "number": "HB 210",
+     "bill_id": 2018059,
+     "title": "Regards the sale of used catalytic converters",
+     "matched": false
+    },
+    {
+     "number": "HB 227",
+     "bill_id": 2021088,
+     "title": "Modify excavation requirements",
+     "matched": false
+    },
+    {
+     "number": "HB 229",
+     "bill_id": 2022225,
+     "title": "Establish licensing process, contract requirements for PBMs",
+     "matched": false
+    },
+    {
+     "number": "HB 246",
+     "bill_id": 2027155,
+     "title": "Require certain construction industry employers to use E-verify",
+     "matched": false
+    },
+    {
+     "number": "HB 247",
+     "bill_id": 2027088,
+     "title": "Revise dog law, including dangerous and vicious dogs",
+     "matched": false
+    },
+    {
+     "number": "HB 251",
+     "bill_id": 2027568,
+     "title": "Regards drone use by law enforcement; aviation facilities",
+     "matched": false
+    },
+    {
+     "number": "HB 268",
+     "bill_id": 2030595,
+     "title": "Regards filing for certificate of qualification for employment",
+     "matched": false
+    },
+    {
+     "number": "HB 292",
+     "bill_id": 2032630,
+     "title": "Establish the Ohio Defense Commission",
+     "matched": false
+    },
+    {
+     "number": "HB 297",
+     "bill_id": 2032596,
+     "title": "Regards funds provided by county for Memorial Day expenses",
+     "matched": false
+    },
+    {
+     "number": "HB 309",
+     "bill_id": 2033926,
+     "title": "Regards budget commissions, property tax, and certain funds",
+     "matched": false
+    },
+    {
+     "number": "HB 311",
+     "bill_id": 2033943,
+     "title": "Designate EMS week in Ohio",
+     "matched": false
+    },
+    {
+     "number": "HB 335",
+     "bill_id": 2035653,
+     "title": "Regards county budget commissions, property and sales tax, funds",
+     "matched": false
+    },
+    {
+     "number": "HB 359",
+     "bill_id": 2036957,
+     "title": "Regards emergency Joshua Alert system for certain missing kids",
+     "matched": false
+    },
+    {
+     "number": "HB 377",
+     "bill_id": 2038053,
+     "title": "Regards use of light-based medical devices for hair removal",
+     "matched": false
+    },
+    {
+     "number": "HB 393",
+     "bill_id": 2039072,
+     "title": "Require certain facilities assist inmates in obtaining ID cards",
+     "matched": false
+    },
+    {
+     "number": "HB 397",
+     "bill_id": 2040146,
+     "title": "Expand allowable uses of profits from jail commissary funds",
+     "matched": false
+    },
+    {
+     "number": "HB 433",
+     "bill_id": 2043067,
+     "title": "Alter amusement ride classification for inspection fee purposes",
+     "matched": false
+    },
+    {
+     "number": "HB 434",
+     "bill_id": 2043073,
+     "title": "Exempt military driver's license applicants from driver's ed",
+     "matched": false
+    },
+    {
+     "number": "HB 440",
+     "bill_id": 2043566,
+     "title": "Regards the Board of Nursing and criminal records check results",
+     "matched": false
+    },
+    {
+     "number": "HB 455",
+     "bill_id": 2044413,
+     "title": "Regards the operation of public schools and the DEW",
+     "matched": false
+    },
+    {
+     "number": "HB 462",
+     "bill_id": 2044911,
+     "title": "Regards student use of a nasal epinephrine delivery device",
+     "matched": false
+    },
+    {
+     "number": "HB 479",
+     "bill_id": 2045345,
+     "title": "Regards physician supervision of imaging contrast administration",
+     "matched": false
+    },
+    {
+     "number": "HB 492",
+     "bill_id": 2045596,
+     "title": "Prohibit interfering with motor vehicle-related arrests",
+     "matched": false
+    },
+    {
+     "number": "HB 519",
+     "bill_id": 2046406,
+     "title": "Prohibit specified actions with intent to steal a motor vehicle",
+     "matched": false
+    },
+    {
+     "number": "HB 533",
+     "bill_id": 2047136,
+     "title": "Revise list of vehicles that can commit vehicular homicide",
+     "matched": false
+    },
+    {
+     "number": "HB 541",
+     "bill_id": 2047155,
+     "title": "Designate Deputy Daniel \"Weston\" Sherrer Memorial Highway",
+     "matched": false
+    },
+    {
+     "number": "HB 730",
+     "bill_id": 2128060,
+     "title": "Make capital reappropriations for biennium ending June 30, 2028",
+     "matched": false
+    },
+    {
+     "number": "SB 1",
+     "bill_id": 1937139,
+     "title": "Enact Advance Ohio Higher Education Act",
+     "matched": false
+    },
+    {
+     "number": "SB 6",
+     "bill_id": 1936871,
+     "title": "Revise building inspection law",
+     "matched": false
+    },
+    {
+     "number": "SB 9",
+     "bill_id": 1936973,
+     "title": "Incorporate Internal Revenue Code changes into Ohio law",
+     "matched": false
+    },
+    {
+     "number": "SB 14",
+     "bill_id": 1937028,
+     "title": "Designate Speaker Jo Ann Davidson Day",
+     "matched": false
+    },
+    {
+     "number": "SB 17",
+     "bill_id": 1936923,
+     "title": "Designate 6888th Central Postal Directory Battalion Day",
+     "matched": false
+    },
+    {
+     "number": "SB 18",
+     "bill_id": 1936851,
+     "title": "Designate Cardiovascular Health Awareness Day",
+     "matched": false
+    },
+    {
+     "number": "SB 19",
+     "bill_id": 1937109,
+     "title": "Regards academic intervention, math improvement and intervention",
+     "matched": false
+    },
+    {
+     "number": "SB 20",
+     "bill_id": 1936930,
+     "title": "Designate Ohio Stroke Awareness Week",
+     "matched": false
+    },
+    {
+     "number": "SB 21",
+     "bill_id": 1936996,
+     "title": "Designate Rutherford B. Hayes Day",
+     "matched": false
+    },
+    {
+     "number": "SB 24",
+     "bill_id": 1937012,
+     "title": "Adopt the 1905 Wright Flyer III as the state airplane",
+     "matched": false
+    },
+    {
+     "number": "SB 27",
+     "bill_id": 1936878,
+     "title": "Designate Ameloblastoma Awareness Day",
+     "matched": false
+    },
+    {
+     "number": "SB 33",
+     "bill_id": 1945847,
+     "title": "Allow employers to post certain labor law notices on the internet",
+     "matched": false
+    },
+    {
+     "number": "SB 39",
+     "bill_id": 1945935,
+     "title": "Provide for informational poster on veteran benefits and services",
+     "matched": false
+    },
+    {
+     "number": "SB 52",
+     "bill_id": 1945789,
+     "title": "Designate Congressman David Hobson Memorial Highway",
+     "matched": false
+    },
+    {
+     "number": "SB 56",
+     "bill_id": 1945498,
+     "title": "Revise medical and adult-use marijuana laws; levy marijuana taxes",
+     "matched": false
+    },
+    {
+     "number": "SB 63",
+     "bill_id": 1945875,
+     "title": "Prohibit use of ranked choice voting; withhold funding for use",
+     "matched": false
+    },
+    {
+     "number": "SB 100",
+     "bill_id": 1964935,
+     "title": "Exclude certain agricultural entities from insurance regulations",
+     "matched": false
+    },
+    {
+     "number": "SB 101",
+     "bill_id": 1965008,
+     "title": "Regards recording of certain real property documents",
+     "matched": false
+    },
+    {
+     "number": "SB 103",
+     "bill_id": 1973529,
+     "title": "Allow alternative rate plans for certain natural gas companies",
+     "matched": false
+    },
+    {
+     "number": "SB 106",
+     "bill_id": 1973742,
+     "title": "Regulate the ownership of electric vehicle charging stations",
+     "matched": false
+    },
+    {
+     "number": "SB 114",
+     "bill_id": 1984173,
+     "title": "Prohibit law enforcement from using quotas for arrests, citations",
+     "matched": false
+    },
+    {
+     "number": "SB 137",
+     "bill_id": 1999973,
+     "title": "Require hospitals to provide overdose reversal drugs",
+     "matched": false
+    },
+    {
+     "number": "SB 138",
+     "bill_id": 1999755,
+     "title": "Modify alcohol, drug addiction, and mental health services laws",
+     "matched": false
+    },
+    {
+     "number": "SB 147",
+     "bill_id": 2010872,
+     "title": "Revise solid waste and construction and demolition debris laws",
+     "matched": false
+    },
+    {
+     "number": "SB 148",
+     "bill_id": 2010789,
+     "title": "Designate Specialist Lloyd Andrew Sellers Memorial Highway",
+     "matched": false
+    },
+    {
+     "number": "SB 151",
+     "bill_id": 2010780,
+     "title": "Allow certain natural gas suppliers to offer carbon offsets",
+     "matched": false
+    },
+    {
+     "number": "SB 152",
+     "bill_id": 2011594,
+     "title": "Allow wild animal rehab facility to get euthanasia drug permit",
+     "matched": false
+    },
+    {
+     "number": "SB 155",
+     "bill_id": 2014764,
+     "title": "Revise the real estate wholesaler law",
+     "matched": false
+    },
+    {
+     "number": "SB 162",
+     "bill_id": 2019131,
+     "title": "Regards timing of health insurer recoupment from providers",
+     "matched": false
+    },
+    {
+     "number": "SB 179",
+     "bill_id": 2026023,
+     "title": "Verify veteran status of imprisoned individuals",
+     "matched": false
+    },
+    {
+     "number": "SB 214",
+     "bill_id": 2035315,
+     "title": "Remove firearm mufflers, suppressors as dangerous ordnance",
+     "matched": false
+    },
+    {
+     "number": "SB 217",
+     "bill_id": 2036666,
+     "title": "Authorize conveyance of state-owned land.",
+     "matched": false
+    },
+    {
+     "number": "SB 219",
+     "bill_id": 2036647,
+     "title": "Revise the law governing oil and gas wells",
+     "matched": false
+    },
+    {
+     "number": "SB 223",
+     "bill_id": 2037567,
+     "title": "Require ODNR discount program for veterans, service members",
+     "matched": false
+    },
+    {
+     "number": "SB 244",
+     "bill_id": 2042523,
+     "title": "Designate Abbey Gate Remembrance Day",
+     "matched": false
+    },
+    {
+     "number": "SB 262",
+     "bill_id": 2044226,
+     "title": "Require construction contracts note variation from standard form",
+     "matched": false
+    },
+    {
+     "number": "SB 263",
+     "bill_id": 2044232,
+     "title": "Regards professional employer organizations and Unemployment Law",
+     "matched": false
+    },
+    {
+     "number": "SB 273",
+     "bill_id": 2044974,
+     "title": "Enact the Keep Them Safe Act",
+     "matched": false
+    },
+    {
+     "number": "SB 276",
+     "bill_id": 2045382,
+     "title": "Ratify the Interstate Compact for School Psychologists",
+     "matched": false
+    },
+    {
+     "number": "SB 293",
+     "bill_id": 2046271,
+     "title": "Revise deadline to return absent voter ballots",
+     "matched": false
+    },
+    {
+     "number": "SB 295",
+     "bill_id": 2047055,
+     "title": "Regards the timeline for restoring competency in criminal cases",
+     "matched": false
+    },
+    {
+     "number": "SB 315",
+     "bill_id": 2051663,
+     "title": "Enact the Enhanced Cybersecurity for SNAP Act",
+     "matched": false
+    },
+    {
+     "number": "SB 450",
+     "bill_id": 2152456,
+     "title": "Make capital appropriations for the biennium ending June 30, 2028",
+     "matched": false
+    }
+   ]
+  }
+ ],
+ "robots": {
+  "search-prod.lis.state.oh.us": {
+   "host": "search-prod.lis.state.oh.us",
+   "robots_url": "https://search-prod.lis.state.oh.us/robots.txt",
+   "checked_utc": "2026-12-12T22:16:12Z",
+   "verdict": "robots read",
+   "root_allowed": true
+  }
+ },
+ "texts": {
+  "2023-HB50": {
+   "number": "HB 50",
+   "session": "135th General Assembly (2023-2024)",
+   "title": "Create mechanism to allow relief-collateral sanction for housing",
+   "screened_by": "title screen",
+   "bill_record": "read",
+   "status_date": "2024-09-20",
+   "legiscan_url": "https://legiscan.com/OH/bill/HB50/2023",
+   "state_url": "https://www.legislature.ohio.gov/legislation/135/hb50",
+   "history_last": [
+    {
+     "date": "2024-05-22",
+     "action": "Concurred in Senate amendments"
+    },
+    {
+     "date": "2024-06-11",
+     "action": "Sent To The Governor"
+    },
+    {
+     "date": "2024-06-21",
+     "action": "Signed By The Governor"
+    },
+    {
+     "date": "2024-09-20",
+     "action": "Effective "
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-02-16",
+     "mime": "application/pdf",
+     "state_link": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_135/legislation/hb50/00_IN/pdf/"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2023-03-22",
+     "mime": "application/pdf",
+     "state_link": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_135/legislation/hb50/01_RH/pdf/"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-05-25",
+     "mime": "application/pdf",
+     "state_link": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_135/legislation/hb50/02_PH/pdf/"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-05-08",
+     "mime": "application/pdf",
+     "state_link": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_135/legislation/hb50/04_PS/pdf/"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2024-05-08",
+     "mime": "application/pdf",
+     "state_link": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_135/legislation/hb50/03_RS/pdf/"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2024-05-23",
+     "mime": "application/pdf",
+     "state_link": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_135/legislation/hb50/05_EN/pdf/"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2024-05-23",
+   "url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_135/legislation/hb50/05_EN/pdf/",
+   "accessed_utc": "2026-12-12T22:16:13Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "f5cefb420a9d5ebb5b489b1a701339e8cfb13d07cd6cc78dc16a8dde9537b3de",
+   "bytes": 115502,
+   "raw_text": "data/raw/bills/ledger/oh/OH_2023_HB50.txt",
+   "text_sha256": "e90d2daf1c49e6d42b9a099b14563dae08c323fd4427335735fcbda232d67f01",
+   "lines": 441,
+   "pages": 13
+  }
+ },
+ "finished_utc": "2026-12-12T22:16:59Z"
+}

@@ -1,0 +1,4035 @@
+{
+ "state": "VT",
+ "window": [
+  2023,
+  2026
+ ],
+ "fetched_utc": "2026-12-12T22:19:44Z",
+ "rule_sha256": "5041b5d0243071190d4dd0675b1e457c1b109d53849ed3ae199e1c73a7bd2682",
+ "reads": [
+  {
+   "url": "https://api.legiscan.com/?op=getSessionList&state=VT",
+   "accessed_utc": "2026-12-12T22:19:44Z",
+   "verdict": "read",
+   "bytes": 4123,
+   "sha256": "f26c66a64c9c5fc979f5abdc39debfe548e02cd998afc6212838afb2b95e5912"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getMasterList&id=2009",
+   "accessed_utc": "2026-12-12T22:19:59Z",
+   "verdict": "read",
+   "bytes": 787624,
+   "sha256": "baa3eee14a904b11309e4887af2fe2ad3fa51acb4f215f8f9c969b62c2cea89c"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1693874",
+   "accessed_utc": "2026-12-12T22:20:12Z",
+   "verdict": "read",
+   "bytes": 28949,
+   "sha256": "0f5f44b29029b61f3d27c58ea3bbf1f47df23eb5306ace3bb54908ca2a0cb1be"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1795245",
+   "accessed_utc": "2026-12-12T22:21:25Z",
+   "verdict": "read",
+   "bytes": 112219,
+   "sha256": "e17c7e60e8fa454f3da408d09a144b9c78b0289ec68d71452cd0ee2854eebe89"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1799616",
+   "accessed_utc": "2026-12-12T22:22:23Z",
+   "verdict": "read",
+   "bytes": 54499,
+   "sha256": "d0dbab064efcf401624a5a7f7fa7cd7a886f2d0cc13677d05bfd41dc6113b41c"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1719836",
+   "accessed_utc": "2026-12-12T22:23:22Z",
+   "verdict": "read",
+   "bytes": 34906,
+   "sha256": "047dc70616f82d6950c19cfa589cffb3c84bb0fe90f18f12dc1dce3cfd2d59be"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getMasterList&id=2195",
+   "accessed_utc": "2026-12-12T22:24:44Z",
+   "verdict": "read",
+   "bytes": 861356,
+   "sha256": "a86160ce0e2b7c3110caa90122ef934dccd5544bfb0cedcd8c6c0d5137d7601b"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2090038",
+   "accessed_utc": "2026-12-12T22:25:04Z",
+   "verdict": "read",
+   "bytes": 20898,
+   "sha256": "15b64bb5195c879481558986ed5c45f2ab89d5e2e551d8e1c1e1c9f5c51c3dab"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2009863",
+   "accessed_utc": "2026-12-12T22:25:48Z",
+   "verdict": "read",
+   "bytes": 33552,
+   "sha256": "d60aaf7ef9124ee9d44a817e5337132cdd60071287f564332024744dc3bd0064"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2102577",
+   "accessed_utc": "2026-12-12T22:26:47Z",
+   "verdict": "read",
+   "bytes": 42668,
+   "sha256": "e0cbcfc03c2547b937b0401b000d876c46da3c1e992957feee2307d81bbc6922"
+  }
+ ],
+ "sessions": [
+  {
+   "session_id": 2009,
+   "name": "2023-2024 Session",
+   "year_start": 2023,
+   "year_end": 2024,
+   "special": false,
+   "verdict": "read",
+   "bills": 1202,
+   "title_screen_matches": 44,
+   "passed_matches": 4,
+   "matches": [
+    {
+     "number": "H 58",
+     "bill_id": 1663492,
+     "title": "An act relating to the appointment of zoning administrators",
+     "status": 1,
+     "passed": false,
+     "last_action": "Read first time and referred to the Committee on Government Operations and Military Affairs",
+     "last_action_date": "2023-01-18",
+     "matched": [
+      "title: zoning"
+     ]
+    },
+    {
+     "number": "H 68",
+     "bill_id": 1665633,
+     "title": "An act relating to removing State and municipal regulatory barriers for fair zoning and housing affordability",
+     "status": 1,
+     "passed": false,
+     "last_action": "Read first time and referred to the Committee on Environment and Energy",
+     "last_action_date": "2023-01-19",
+     "matched": [
+      "title: housing",
+      "title: zoning"
+     ]
+    },
+    {
+     "number": "H 69",
+     "bill_id": 1665567,
+     "title": "An act relating to banning smoking outside places of public access and multiunit housing",
+     "status": 1,
+     "passed": false,
+     "last_action": "Read first time and referred to the Committee on Human Services",
+     "last_action_date": "2023-01-19",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 111",
+     "bill_id": 1679945,
+     "title": "An act relating to workforce housing",
+     "status": 1,
+     "passed": false,
+     "last_action": "Read first time and referred to the Committee on General and Housing",
+     "last_action_date": "2023-01-26",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 137",
+     "bill_id": 1685796,
+     "title": "An act relating to expanding the Vermont Housing Improvement Program",
+     "status": 1,
+     "passed": false,
+     "last_action": "Read first time and referred to the Committee on General and Housing",
+     "last_action_date": "2023-01-31",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 171",
+     "bill_id": 1693874,
+     "title": "An act relating to adult protective services and emergency housing transition",
+     "status": 4,
+     "passed": true,
+     "last_action": "House message: Governor approved bill on June 29, 2023",
+     "last_action_date": "2023-06-20",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 184",
+     "bill_id": 1696045,
+     "title": "An act relating to exempting an owner of rental housing from renovation, repair, painting, and maintenance (RRPM) licensing requirements",
+     "status": 1,
+     "passed": false,
+     "last_action": "Read first time and referred to the Committee on General and Housing",
+     "last_action_date": "2023-02-07",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 201",
+     "bill_id": 1698222,
+     "title": "An act relating to the installation of fireblocking in single-family dwellings",
+     "status": 1,
+     "passed": false,
+     "last_action": "Read first time and referred to the Committee on General and Housing",
+     "last_action_date": "2023-02-08",
+     "matched": [
+      "title: dwellings?",
+      "title: single-family"
+     ]
+    },
+    {
+     "number": "H 213",
+     "bill_id": 1700839,
+     "title": "An act relating to creating a study committee on mobile homes and mobile home parks",
+     "status": 2,
+     "passed": false,
+     "last_action": "Read 1st time & referred to Committee on Economic Development, Housing and General Affairs",
+     "last_action_date": "2023-03-30",
+     "matched": [
+      "title: mobile homes?"
+     ]
+    },
+    {
+     "number": "H 276",
+     "bill_id": 1709122,
+     "title": "An act relating to creating a rental housing registry",
+     "status": 2,
+     "passed": false,
+     "last_action": "Read 1st time & referred to Committee on Economic Development, Housing and General Affairs",
+     "last_action_date": "2023-04-04",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 309",
+     "bill_id": 1716834,
+     "title": "An act relating to property transfer tax revenues designated for the Vermont Housing and Conservation Trust Fund",
+     "status": 1,
+     "passed": false,
+     "last_action": "Pending entry on Notice Calendar, referred to Committee on Appropriations per Rule 35(a)",
+     "last_action_date": "2024-04-30",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 378",
+     "bill_id": 1719847,
+     "title": "An act relating to the creation of the Office of the Housing Advocate",
+     "status": 1,
+     "passed": false,
+     "last_action": "Read first time and referred to the Committee on General and Housing",
+     "last_action_date": "2023-02-24",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 394",
+     "bill_id": 1721071,
+     "title": "An act relating to clarifying the municipal zoning authority over group homes",
+     "status": 1,
+     "passed": false,
+     "last_action": "Read first time and referred to the Committee on Government Operations and Military Affairs",
+     "last_action_date": "2023-02-28",
+     "matched": [
+      "title: zoning"
+     ]
+    },
+    {
+     "number": "H 449",
+     "bill_id": 1723003,
+     "title": "An act relating to creating a short-term rental housing registry",
+     "status": 1,
+     "passed": false,
+     "last_action": "Read first time and referred to the Committee on General and Housing",
+     "last_action_date": "2023-03-01",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 540",
+     "bill_id": 1795353,
+     "title": "An act relating to the siting of tiny houses",
+     "status": 1,
+     "passed": false,
+     "last_action": "Read first time and referred to the Committee on Environment and Energy",
+     "last_action_date": "2024-01-03",
+     "matched": [
+      "title: tiny (?:homes?|houses?)"
+     ]
+    },
+    {
+     "number": "H 543",
+     "bill_id": 1795245,
+     "title": "An act relating to Vermont\u2019s adoption of the Social Work Licensure Compact and to emergency housing eligibility documentation",
+     "status": 4,
+     "passed": true,
+     "last_action": "House message: Governor approved bill on April 23, 2024",
+     "last_action_date": "2024-04-25",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 556",
+     "bill_id": 1795191,
+     "title": "An act relating to requiring mobile home park flood risk disclosure",
+     "status": 1,
+     "passed": false,
+     "last_action": "Read first time and referred to the Committee on General and Housing",
+     "last_action_date": "2024-01-03",
+     "matched": [
+      "title: mobile homes?"
+     ]
+    },
+    {
+     "number": "H 618",
+     "bill_id": 1795346,
+     "title": "An act relating to the definition of a mobile home park",
+     "status": 1,
+     "passed": false,
+     "last_action": "Read first time and referred to the Committee on General and Housing",
+     "last_action_date": "2024-01-03",
+     "matched": [
+      "title: mobile homes?"
+     ]
+    },
+    {
+     "number": "H 647",
+     "bill_id": 1796537,
+     "title": "An act relating to creation of the Housing Board of Appeals",
+     "status": 1,
+     "passed": false,
+     "last_action": "Read first time and referred to the Committee on General and Housing",
+     "last_action_date": "2024-01-04",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 675",
+     "bill_id": 1797344,
+     "title": "An act relating to issuing grants for permanent supportive housing",
+     "status": 1,
+     "passed": false,
+     "last_action": "Read first time and referred to the Committee on General and Housing",
+     "last_action_date": "2024-01-05",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 684",
+     "bill_id": 1799596,
+     "title": "An act relating to creating a rental housing registry",
+     "status": 1,
+     "passed": false,
+     "last_action": "Read first time and referred to the Committee on General and Housing",
+     "last_action_date": "2024-01-09",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 686",
+     "bill_id": 1799663,
+     "title": "An act relating to measuring progress toward statewide and regional housing targets",
+     "status": 1,
+     "passed": false,
+     "last_action": "Read first time and referred to the Committee on General and Housing",
+     "last_action_date": "2024-01-09",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 687",
+     "bill_id": 1799616,
+     "title": "An act relating to community resilience and biodiversity protection through land use",
+     "status": 4,
+     "passed": true,
+     "last_action": "Delivered to Secretary of State on June 25, 2024",
+     "last_action_date": "2024-06-17",
+     "matched": [
+      "title: land use"
+     ]
+    },
+    {
+     "number": "H 719",
+     "bill_id": 1803616,
+     "title": "An act relating to housing development and unit rehabilitation",
+     "status": 1,
+     "passed": false,
+     "last_action": "Read first time and referred to the Committee on Environment and Energy",
+     "last_action_date": "2024-01-10",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 733",
+     "bill_id": 1804278,
+     "title": "An act relating to General Assistance emergency housing",
+     "status": 1,
+     "passed": false,
+     "last_action": "Read first time and referred to the Committee on Human Services",
+     "last_action_date": "2024-01-10",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 734",
+     "bill_id": 1809045,
+     "title": "An act relating to establishing a residency requirement for the General Assistance Emergency Housing Program and the emergency housing transition benefit",
+     "status": 1,
+     "passed": false,
+     "last_action": "Read first time and referred to the Committee on Human Services",
+     "last_action_date": "2024-01-11",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 757",
+     "bill_id": 1809895,
+     "title": "An act relating to a property transfer tax surcharge to fund housing",
+     "status": 1,
+     "passed": false,
+     "last_action": "Read first time and referred to the Committee on Ways and Means",
+     "last_action_date": "2024-01-11",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 758",
+     "bill_id": 1808980,
+     "title": "An act relating to the local property tax exemption for homes and dwellings",
+     "status": 1,
+     "passed": false,
+     "last_action": "Read first time and referred to the Committee on Ways and Means",
+     "last_action_date": "2024-01-11",
+     "matched": [
+      "title: dwellings?"
+     ]
+    },
+    {
+     "number": "H 764",
+     "bill_id": 1808850,
+     "title": "An act relating to a study on employer-provided housing",
+     "status": 1,
+     "passed": false,
+     "last_action": "Read first time and referred to the Committee on General and Housing",
+     "last_action_date": "2024-01-11",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 791",
+     "bill_id": 1811284,
+     "title": "An act relating to impact fees and affordable housing",
+     "status": 1,
+     "passed": false,
+     "last_action": "Read first time and referred to the Committee on General and Housing",
+     "last_action_date": "2024-01-12",
+     "matched": [
+      "title: housing",
+      "title: impact fees?"
+     ]
+    },
+    {
+     "number": "H 793",
+     "bill_id": 1812630,
+     "title": "An act relating to studying the adoption of a residential building code",
+     "status": 1,
+     "passed": false,
+     "last_action": "Read first time and referred to the Committee on General and Housing",
+     "last_action_date": "2024-01-16",
+     "matched": [
+      "title: residential (?:construction|development|units?|building|zoning|parking|lots?)",
+      "title: building codes?"
+     ]
+    },
+    {
+     "number": "H 810",
+     "bill_id": 1812991,
+     "title": "An act relating to establishing the Agricultural Workforce and Housing Directory",
+     "status": 1,
+     "passed": false,
+     "last_action": "Read first time and referred to the Committee on Agriculture, Food Resiliency, and Forestry",
+     "last_action_date": "2024-01-16",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 814",
+     "bill_id": 1813004,
+     "title": "An act relating to supportive and transitional housing for justice-involved individuals",
+     "status": 1,
+     "passed": false,
+     "last_action": "Read first time and referred to the Committee on Human Services",
+     "last_action_date": "2024-01-16",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 829",
+     "bill_id": 1818044,
+     "title": "An act relating to long-term housing solutions",
+     "status": 2,
+     "passed": false,
+     "last_action": "Read 1st time & referred to Committee on Economic Development, Housing and General Affairs",
+     "last_action_date": "2024-04-04",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 830",
+     "bill_id": 1817860,
+     "title": "An act relating to the zoning requirements for group homes",
+     "status": 1,
+     "passed": false,
+     "last_action": "Read first time and referred to the Committee on Environment and Energy",
+     "last_action_date": "2024-01-17",
+     "matched": [
+      "title: zoning"
+     ]
+    },
+    {
+     "number": "H 846",
+     "bill_id": 1836931,
+     "title": "An act relating to advancing mobile homes as an energy-efficient, affordable housing alternative",
+     "status": 1,
+     "passed": false,
+     "last_action": "Read first time and referred to the Committee on General and Housing",
+     "last_action_date": "2024-02-06",
+     "matched": [
+      "title: housing",
+      "title: mobile homes?"
+     ]
+    },
+    {
+     "number": "H 865",
+     "bill_id": 1854445,
+     "title": "An act relating to an income tax surcharge and tax policies relating to housing",
+     "status": 1,
+     "passed": false,
+     "last_action": "Read first time and referred to the Committee on Ways and Means",
+     "last_action_date": "2024-02-27",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "S 69",
+     "bill_id": 1700467,
+     "title": "An act relating to a surcharge on nonprimary dwellings",
+     "status": 1,
+     "passed": false,
+     "last_action": "Read 1st time & referred to Committee on Finance",
+     "last_action_date": "2023-02-08",
+     "matched": [
+      "title: dwellings?"
+     ]
+    },
+    {
+     "number": "S 100",
+     "bill_id": 1719836,
+     "title": "An act relating to housing opportunities made for everyone",
+     "status": 4,
+     "passed": true,
+     "last_action": "Senate Message:  Signed by Governor June 5, 2023",
+     "last_action_date": "2023-05-12",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "S 147",
+     "bill_id": 1756306,
+     "title": "An act relating to banning smoking outside places of public access and multiunit housing",
+     "status": 1,
+     "passed": false,
+     "last_action": "Read 1st time & referred to Committee on Health and Welfare",
+     "last_action_date": "2023-04-18",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "S 244",
+     "bill_id": 1808918,
+     "title": "An act relating to the definition of a mobile home park",
+     "status": 1,
+     "passed": false,
+     "last_action": "Read 1st time & referred to Committee on Economic Development, Housing and General Affairs",
+     "last_action_date": "2024-01-10",
+     "matched": [
+      "title: mobile homes?"
+     ]
+    },
+    {
+     "number": "S 245",
+     "bill_id": 1808884,
+     "title": "An act relating to issuing grants for permanent supportive housing",
+     "status": 1,
+     "passed": false,
+     "last_action": "Read 1st time & referred to Committee on Economic Development, Housing and General Affairs",
+     "last_action_date": "2024-01-10",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "S 294",
+     "bill_id": 1818838,
+     "title": "An act relating to minimum timeframes to act on applications related to the development of housing",
+     "status": 1,
+     "passed": false,
+     "last_action": "Read 1st time & referred to Committee on Natural Resources and Energy",
+     "last_action_date": "2024-01-17",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "S 308",
+     "bill_id": 1833795,
+     "title": "An act relating to updates to land use planning",
+     "status": 1,
+     "passed": false,
+     "last_action": "Committed to Committee on Natural Resources and Energy on motion of Senator Bray",
+     "last_action_date": "2024-01-31",
+     "matched": [
+      "title: land use"
+     ]
+    }
+   ],
+   "passed_bills": 212,
+   "passed": [
+    {
+     "number": "H 1",
+     "bill_id": 1641616,
+     "title": "An act relating to legislative oversight of payment reform and conflict-free case management for developmental disability services",
+     "matched": false
+    },
+    {
+     "number": "H 10",
+     "bill_id": 1641609,
+     "title": "An act relating to amending the Vermont Employment Growth Incentive Program",
+     "matched": false
+    },
+    {
+     "number": "H 27",
+     "bill_id": 1646381,
+     "title": "An act relating to coercive controlling behavior and abuse prevention orders",
+     "matched": false
+    },
+    {
+     "number": "H 28",
+     "bill_id": 1646445,
+     "title": "An act relating to diversion and expungement",
+     "matched": false
+    },
+    {
+     "number": "H 31",
+     "bill_id": 1647044,
+     "title": "An act relating to aquatic nuisance control",
+     "matched": false
+    },
+    {
+     "number": "H 35",
+     "bill_id": 1647499,
+     "title": "An act relating to the Victims Assistance Program",
+     "matched": false
+    },
+    {
+     "number": "H 40",
+     "bill_id": 1651117,
+     "title": "An act relating to nonconsensual removal of or tampering with a condom",
+     "matched": false
+    },
+    {
+     "number": "H 41",
+     "bill_id": 1651012,
+     "title": "An act relating to referral of domestic and sexual violence cases to community justice centers",
+     "matched": false
+    },
+    {
+     "number": "H 42",
+     "bill_id": 1653992,
+     "title": "An act relating to temporary alternative procedures for annual municipal meetings and electronic meetings of public bodies",
+     "matched": false
+    },
+    {
+     "number": "H 45",
+     "bill_id": 1654474,
+     "title": "An act relating to abusive litigation filed against survivors of domestic abuse, stalking, or sexual assault",
+     "matched": false
+    },
+    {
+     "number": "H 46",
+     "bill_id": 1653908,
+     "title": "An act relating to approval of the dissolution of Colchester Fire District No.\u00c2 3",
+     "matched": false
+    },
+    {
+     "number": "H 53",
+     "bill_id": 1659490,
+     "title": "An act relating to driver\u2019s license suspensions and revenue for the Domestic and Sexual Violence Special Fund",
+     "matched": false
+    },
+    {
+     "number": "H 55",
+     "bill_id": 1664206,
+     "title": "An act relating to miscellaneous unemployment insurance, workers' compensation, and employment practices amendments and to establishing the Vermont Baby Bond Trust",
+     "matched": false
+    },
+    {
+     "number": "H 62",
+     "bill_id": 1664028,
+     "title": "An act relating to the interstate Counseling Compact",
+     "matched": false
+    },
+    {
+     "number": "H 67",
+     "bill_id": 1666207,
+     "title": "An act relating to household products containing hazardous substances",
+     "matched": false
+    },
+    {
+     "number": "H 72",
+     "bill_id": 1666268,
+     "title": "An act relating to a harm-reduction criminal justice response to drug use",
+     "matched": false
+    },
+    {
+     "number": "H 76",
+     "bill_id": 1668983,
+     "title": "An act relating to captive insurance",
+     "matched": false
+    },
+    {
+     "number": "H 77",
+     "bill_id": 1669666,
+     "title": "An act relating to Vermont\u2019s adoption of the Physical Therapy Licensure Compact",
+     "matched": false
+    },
+    {
+     "number": "H 86",
+     "bill_id": 1675774,
+     "title": "An act relating to Vermont\u2019s adoption of the Audiology and Speech-Language Pathology Interstate Compact",
+     "matched": false
+    },
+    {
+     "number": "H 89",
+     "bill_id": 1675332,
+     "title": "An act relating to civil and criminal procedures concerning legally protected health care activity",
+     "matched": false
+    },
+    {
+     "number": "H 94",
+     "bill_id": 1676301,
+     "title": "An act relating to removing the Reach Up ratable reduction",
+     "matched": false
+    },
+    {
+     "number": "H 102",
+     "bill_id": 1678171,
+     "title": "An act relating to the Art in State Buildings Program",
+     "matched": false
+    },
+    {
+     "number": "H 110",
+     "bill_id": 1680319,
+     "title": "An act relating to extending the sunset under 30 V.S.A. \u00a7 248a",
+     "matched": false
+    },
+    {
+     "number": "H 125",
+     "bill_id": 1685299,
+     "title": "An act relating to boards and commissions",
+     "matched": false
+    },
+    {
+     "number": "H 126",
+     "bill_id": 1685220,
+     "title": "An act relating to community resilience and biodiversity protection",
+     "matched": false
+    },
+    {
+     "number": "H 127",
+     "bill_id": 1685167,
+     "title": "An act relating to sports wagering",
+     "matched": false
+    },
+    {
+     "number": "H 145",
+     "bill_id": 1686249,
+     "title": "An act relating to fiscal year 2023 budget adjustments",
+     "matched": false
+    },
+    {
+     "number": "H 146",
+     "bill_id": 1688544,
+     "title": "An act relating to amendments to the charter of the Northeast Kingdom Waste Management District",
+     "matched": false
+    },
+    {
+     "number": "H 148",
+     "bill_id": 1688384,
+     "title": "An act relating to raising the age of eligibility to marry",
+     "matched": false
+    },
+    {
+     "number": "H 150",
+     "bill_id": 1687971,
+     "title": "An act relating to approval of an amendment to the charter of the Village of Alburgh",
+     "matched": false
+    },
+    {
+     "number": "H 157",
+     "bill_id": 1690785,
+     "title": "An act relating to the Vermont basic needs budget",
+     "matched": false
+    },
+    {
+     "number": "H 161",
+     "bill_id": 1690948,
+     "title": "An act relating to issuance of burning permits",
+     "matched": false
+    },
+    {
+     "number": "H 165",
+     "bill_id": 1692710,
+     "title": "An act relating to school food programs and universal school meals",
+     "matched": false
+    },
+    {
+     "number": "H 171",
+     "bill_id": 1693874,
+     "title": "An act relating to adult protective services and emergency housing transition",
+     "matched": true
+    },
+    {
+     "number": "H 173",
+     "bill_id": 1696351,
+     "title": "An act relating to prohibiting manipulating a child for the purpose of sexual contact",
+     "matched": false
+    },
+    {
+     "number": "H 175",
+     "bill_id": 1696103,
+     "title": "An act relating to modernizing the Children and Family Council for Prevention Programs",
+     "matched": false
+    },
+    {
+     "number": "H 178",
+     "bill_id": 1696228,
+     "title": "An act relating to commissioning Department of Corrections personnel as notaries public",
+     "matched": false
+    },
+    {
+     "number": "H 190",
+     "bill_id": 1696065,
+     "title": "An act relating to removing the residency requirement from Vermont\u2019s patient choice at end of life laws",
+     "matched": false
+    },
+    {
+     "number": "H 206",
+     "bill_id": 1699957,
+     "title": "An act relating to miscellaneous changes affecting the duties of the Department of Vermont Health Access",
+     "matched": false
+    },
+    {
+     "number": "H 217",
+     "bill_id": 1701934,
+     "title": "An act relating to child care, early education, workers' compensation, and unemployment insurance",
+     "matched": false
+    },
+    {
+     "number": "H 222",
+     "bill_id": 1701798,
+     "title": "An act relating to reducing overdoses",
+     "matched": false
+    },
+    {
+     "number": "H 227",
+     "bill_id": 1702429,
+     "title": "An act relating to the Vermont Uniform Power of Attorney Act",
+     "matched": false
+    },
+    {
+     "number": "H 230",
+     "bill_id": 1702530,
+     "title": "An act relating to implementing mechanisms to reduce suicide and community violence",
+     "matched": false
+    },
+    {
+     "number": "H 233",
+     "bill_id": 1704704,
+     "title": "An act relating to licensure and regulation of pharmacy benefit managers",
+     "matched": false
+    },
+    {
+     "number": "H 247",
+     "bill_id": 1704785,
+     "title": "An act relating to Vermont\u2019s adoption of the Occupational Therapy Licensure Compact",
+     "matched": false
+    },
+    {
+     "number": "H 270",
+     "bill_id": 1709208,
+     "title": "An act relating to miscellaneous amendments to the adult-use and medical cannabis programs",
+     "matched": false
+    },
+    {
+     "number": "H 271",
+     "bill_id": 1709448,
+     "title": "An act relating to approval of amendments to the charter of the Town of Springfield",
+     "matched": false
+    },
+    {
+     "number": "H 279",
+     "bill_id": 1710838,
+     "title": "An act relating to the Uniform Trust Decanting Act",
+     "matched": false
+    },
+    {
+     "number": "H 282",
+     "bill_id": 1710669,
+     "title": "An act relating to the Psychology Interjurisdictional Compact",
+     "matched": false
+    },
+    {
+     "number": "H 288",
+     "bill_id": 1711388,
+     "title": "An act relating to liability for the sale of alcoholic beverages",
+     "matched": false
+    },
+    {
+     "number": "H 289",
+     "bill_id": 1711696,
+     "title": "An act relating to the Renewable Energy Standard",
+     "matched": false
+    },
+    {
+     "number": "H 291",
+     "bill_id": 1713742,
+     "title": "An act relating to the creation of the Cybersecurity Advisory Council",
+     "matched": false
+    },
+    {
+     "number": "H 305",
+     "bill_id": 1716669,
+     "title": "An act relating to professions and occupations regulated by the Office of Professional Regulation",
+     "matched": false
+    },
+    {
+     "number": "H 350",
+     "bill_id": 1718688,
+     "title": "An act relating to the Uniform Directed Trust Act",
+     "matched": false
+    },
+    {
+     "number": "H 363",
+     "bill_id": 1719531,
+     "title": "An act relating to prohibiting discrimination based on certain hair types and styles",
+     "matched": false
+    },
+    {
+     "number": "H 386",
+     "bill_id": 1721065,
+     "title": "An act relating to approval of amendments to the charter of the Town of Brattleboro",
+     "matched": false
+    },
+    {
+     "number": "H 411",
+     "bill_id": 1721345,
+     "title": "An act relating to extending COVID-19 health care regulatory flexibility",
+     "matched": false
+    },
+    {
+     "number": "H 414",
+     "bill_id": 1721642,
+     "title": "An act relating to establishing an unused drug repository for Vermont",
+     "matched": false
+    },
+    {
+     "number": "H 418",
+     "bill_id": 1721316,
+     "title": "An act relating to approval of an amendment to the charter of the Town of Barre",
+     "matched": false
+    },
+    {
+     "number": "H 452",
+     "bill_id": 1723161,
+     "title": "An act relating to expanding apprenticeship and other workforce opportunities",
+     "matched": false
+    },
+    {
+     "number": "H 461",
+     "bill_id": 1724046,
+     "title": "An act relating to making miscellaneous changes in education laws",
+     "matched": false
+    },
+    {
+     "number": "H 466",
+     "bill_id": 1737434,
+     "title": "An act relating to technical corrections for the 2023 legislative session",
+     "matched": false
+    },
+    {
+     "number": "H 469",
+     "bill_id": 1737443,
+     "title": "An act relating to remote and electronic processes for executing an advance directive",
+     "matched": false
+    },
+    {
+     "number": "H 470",
+     "bill_id": 1740424,
+     "title": "An act relating to miscellaneous amendments to alcoholic beverage laws",
+     "matched": false
+    },
+    {
+     "number": "H 471",
+     "bill_id": 1742716,
+     "title": "An act relating to technical and administrative changes to Vermont\u2019s tax laws",
+     "matched": false
+    },
+    {
+     "number": "H 472",
+     "bill_id": 1742794,
+     "title": "An act relating to miscellaneous agricultural subjects",
+     "matched": false
+    },
+    {
+     "number": "H 473",
+     "bill_id": 1743368,
+     "title": "An act relating to radiologist assistants",
+     "matched": false
+    },
+    {
+     "number": "H 476",
+     "bill_id": 1743456,
+     "title": "An act relating to miscellaneous changes to law enforcement officer training laws",
+     "matched": false
+    },
+    {
+     "number": "H 479",
+     "bill_id": 1744080,
+     "title": "An act relating to the Transportation Program and miscellaneous changes to laws related to transportation",
+     "matched": false
+    },
+    {
+     "number": "H 480",
+     "bill_id": 1744000,
+     "title": "An act relating to property valuation and reappraisals",
+     "matched": false
+    },
+    {
+     "number": "H 481",
+     "bill_id": 1744049,
+     "title": "An act relating to public health initiatives to address death by suicide",
+     "matched": false
+    },
+    {
+     "number": "H 482",
+     "bill_id": 1744014,
+     "title": "An act relating to Vermont Criminal Justice Council recommendations for law enforcement officer training",
+     "matched": false
+    },
+    {
+     "number": "H 488",
+     "bill_id": 1745850,
+     "title": "An act relating to approval of the adoption of the charter of the Town of Ludlow",
+     "matched": false
+    },
+    {
+     "number": "H 489",
+     "bill_id": 1746465,
+     "title": "An act relating to approval of an amendment to the charter of the Town of Shelburne",
+     "matched": false
+    },
+    {
+     "number": "H 490",
+     "bill_id": 1746644,
+     "title": "An act relating to approving the merger of the Village of Lyndonville with the Town of Lyndon",
+     "matched": false
+    },
+    {
+     "number": "H 492",
+     "bill_id": 1747848,
+     "title": "An act relating to setting the homestead property tax yields and the nonhomestead property tax rate",
+     "matched": false
+    },
+    {
+     "number": "H 493",
+     "bill_id": 1747946,
+     "title": "An act relating to capital construction and State bonding",
+     "matched": false
+    },
+    {
+     "number": "H 494",
+     "bill_id": 1748379,
+     "title": "An act relating to making appropriations for the support of government",
+     "matched": false
+    },
+    {
+     "number": "H 495",
+     "bill_id": 1748635,
+     "title": "An act relating to the approval of the amendment to the charter of the Town of Middlebury",
+     "matched": false
+    },
+    {
+     "number": "H 503",
+     "bill_id": 1750720,
+     "title": "An act relating to approval of amendments to the charter of the Town of St. Johnsbury",
+     "matched": false
+    },
+    {
+     "number": "H 504",
+     "bill_id": 1752129,
+     "title": "An act relating to approval of amendments to the charter of the Town of Berlin",
+     "matched": false
+    },
+    {
+     "number": "H 505",
+     "bill_id": 1752035,
+     "title": "An act relating to approval of an amendment to the charter of the City of Rutland",
+     "matched": false
+    },
+    {
+     "number": "H 506",
+     "bill_id": 1752189,
+     "title": "An act relating to approval of amendments to the election boundary provisions of the charter of the City of Burlington",
+     "matched": false
+    },
+    {
+     "number": "H 507",
+     "bill_id": 1752066,
+     "title": "An act relating to approval of amendments to the polling place provisions of the charter of the City of Burlington",
+     "matched": false
+    },
+    {
+     "number": "H 508",
+     "bill_id": 1752159,
+     "title": "An act relating to approval of an amendment to the ranked choice voting provisions of the charter of the City of Burlington",
+     "matched": false
+    },
+    {
+     "number": "H 509",
+     "bill_id": 1752097,
+     "title": "An act relating to approval of amendments to the voter qualification provisions of the charter of the City of Burlington",
+     "matched": false
+    },
+    {
+     "number": "H 516",
+     "bill_id": 1756553,
+     "title": "An act relating to approval of amendments to the charter of the City of Essex Junction",
+     "matched": false
+    },
+    {
+     "number": "H 517",
+     "bill_id": 1756756,
+     "title": "An act relating to approval of the dissolution of Duxbury-Moretown Fire District No. 1 and to deputy State's Attorneys",
+     "matched": false
+    },
+    {
+     "number": "H 518",
+     "bill_id": 1759410,
+     "title": "An act relating to the approval of amendments to the charter of the Town of Essex",
+     "matched": false
+    },
+    {
+     "number": "H 534",
+     "bill_id": 1795355,
+     "title": "An act relating to retail theft",
+     "matched": false
+    },
+    {
+     "number": "H 543",
+     "bill_id": 1795245,
+     "title": "An act relating to Vermont\u2019s adoption of the Social Work Licensure Compact and to emergency housing eligibility documentation",
+     "matched": true
+    },
+    {
+     "number": "H 546",
+     "bill_id": 1795277,
+     "title": "An act relating to administrative and policy changes to tax laws",
+     "matched": false
+    },
+    {
+     "number": "H 554",
+     "bill_id": 1795199,
+     "title": "An act relating to approval of the adoption of the charter of the Town of South Hero",
+     "matched": false
+    },
+    {
+     "number": "H 563",
+     "bill_id": 1795195,
+     "title": "An act relating to unlawful trespass in a motor vehicle and unauthorized operation of a motor vehicle without the owner's consent",
+     "matched": false
+    },
+    {
+     "number": "H 585",
+     "bill_id": 1795332,
+     "title": "An act relating to amending the pension system for sheriffs and certain deputy sheriffs",
+     "matched": false
+    },
+    {
+     "number": "H 599",
+     "bill_id": 1795386,
+     "title": "An act relating to retroactively reinstating 10 V.S.A. \u00a7\u00c2 6081(b)",
+     "matched": false
+    },
+    {
+     "number": "H 603",
+     "bill_id": 1795282,
+     "title": "An act relating to the poultry slaughter exception to inspection",
+     "matched": false
+    },
+    {
+     "number": "H 606",
+     "bill_id": 1795258,
+     "title": "An act relating to professional licensure and immigration status",
+     "matched": false
+    },
+    {
+     "number": "H 612",
+     "bill_id": 1795380,
+     "title": "An act relating to miscellaneous cannabis amendments",
+     "matched": false
+    },
+    {
+     "number": "H 614",
+     "bill_id": 1795307,
+     "title": "An act relating to land improvement fraud and timber trespass",
+     "matched": false
+    },
+    {
+     "number": "H 621",
+     "bill_id": 1795250,
+     "title": "An act relating to health insurance coverage for diagnostic breast imaging",
+     "matched": false
+    },
+    {
+     "number": "H 622",
+     "bill_id": 1795230,
+     "title": "An act relating to emergency medical services",
+     "matched": false
+    },
+    {
+     "number": "H 626",
+     "bill_id": 1796102,
+     "title": "An act relating to animal welfare",
+     "matched": false
+    },
+    {
+     "number": "H 629",
+     "bill_id": 1796045,
+     "title": "An act relating to changes to property tax abatement and tax sales",
+     "matched": false
+    },
+    {
+     "number": "H 630",
+     "bill_id": 1796082,
+     "title": "An act relating to improving access to high-quality education through community collaboration",
+     "matched": false
+    },
+    {
+     "number": "H 644",
+     "bill_id": 1796568,
+     "title": "An act relating to access to records by individuals who were in foster care",
+     "matched": false
+    },
+    {
+     "number": "H 645",
+     "bill_id": 1796587,
+     "title": "An act relating to the expansion of approaches to restorative justice",
+     "matched": false
+    },
+    {
+     "number": "H 649",
+     "bill_id": 1796542,
+     "title": "An act relating to the Vermont Truth and Reconciliation Commission",
+     "matched": false
+    },
+    {
+     "number": "H 655",
+     "bill_id": 1796890,
+     "title": "An act relating to studies of policies and procedures regarding the sealing of criminal history records",
+     "matched": false
+    },
+    {
+     "number": "H 657",
+     "bill_id": 1797121,
+     "title": "An act relating to the modernization of Vermont\u2019s communications taxes and fees",
+     "matched": false
+    },
+    {
+     "number": "H 659",
+     "bill_id": 1797139,
+     "title": "An act relating to banking, insurance, and securities",
+     "matched": false
+    },
+    {
+     "number": "H 661",
+     "bill_id": 1797105,
+     "title": "An act relating to child abuse and neglect investigation and substantiation standards and procedures",
+     "matched": false
+    },
+    {
+     "number": "H 664",
+     "bill_id": 1796941,
+     "title": "An act relating to designating a State Mushroom",
+     "matched": false
+    },
+    {
+     "number": "H 666",
+     "bill_id": 1797334,
+     "title": "An act relating to escrow deposit bonds",
+     "matched": false
+    },
+    {
+     "number": "H 687",
+     "bill_id": 1799616,
+     "title": "An act relating to community resilience and biodiversity protection through land use",
+     "matched": true
+    },
+    {
+     "number": "H 694",
+     "bill_id": 1799879,
+     "title": "An act relating to sexual exploitation",
+     "matched": false
+    },
+    {
+     "number": "H 704",
+     "bill_id": 1799918,
+     "title": "An act relating to disclosure of compensation in job advertisements",
+     "matched": false
+    },
+    {
+     "number": "H 706",
+     "bill_id": 1800058,
+     "title": "An act relating to banning the use of neonicotinoid pesticides",
+     "matched": false
+    },
+    {
+     "number": "H 707",
+     "bill_id": 1799994,
+     "title": "An act relating to revising the delivery and governance of the Vermont workforce system",
+     "matched": false
+    },
+    {
+     "number": "H 741",
+     "bill_id": 1808718,
+     "title": "An act relating to health insurance coverage for colorectal cancer screening",
+     "matched": false
+    },
+    {
+     "number": "H 745",
+     "bill_id": 1809961,
+     "title": "An act relating to the Vermont Parentage Act",
+     "matched": false
+    },
+    {
+     "number": "H 766",
+     "bill_id": 1809013,
+     "title": "An act relating to prior authorization and step therapy requirements, health insurance claims, and provider contracts",
+     "matched": false
+    },
+    {
+     "number": "H 780",
+     "bill_id": 1811531,
+     "title": "An act relating to judicial nominations and appointments",
+     "matched": false
+    },
+    {
+     "number": "H 794",
+     "bill_id": 1812519,
+     "title": "An act relating to services provided by the Vermont Veterans\u2019 Home",
+     "matched": false
+    },
+    {
+     "number": "H 801",
+     "bill_id": 1812723,
+     "title": "An act relating to approval of the adoption of the charter of the Town of Waterbury",
+     "matched": false
+    },
+    {
+     "number": "H 839",
+     "bill_id": 1824271,
+     "title": "An act related to fiscal year 2024 budget adjustments",
+     "matched": false
+    },
+    {
+     "number": "H 847",
+     "bill_id": 1837020,
+     "title": "An act relating to peer support provider and peer recovery support specialist certification",
+     "matched": false
+    },
+    {
+     "number": "H 849",
+     "bill_id": 1838880,
+     "title": "An act relating to technical corrections for the 2024 legislative session",
+     "matched": false
+    },
+    {
+     "number": "H 850",
+     "bill_id": 1842425,
+     "title": "An act relating to transitioning education financing to the new system for pupil weighting",
+     "matched": false
+    },
+    {
+     "number": "H 861",
+     "bill_id": 1848995,
+     "title": "An act relating to reimbursement parity for health care services delivered in person, by telemedicine, and by audio-only telephone and extending time for flood abatement reimbursement",
+     "matched": false
+    },
+    {
+     "number": "H 862",
+     "bill_id": 1854104,
+     "title": "An act relating to approval of amendments to the charter of the Town of Barre",
+     "matched": false
+    },
+    {
+     "number": "H 867",
+     "bill_id": 1856840,
+     "title": "An act relating to miscellaneous amendments to the laws governing alcoholic beverages and the Board of Liquor and Lottery",
+     "matched": false
+    },
+    {
+     "number": "H 868",
+     "bill_id": 1857246,
+     "title": "An act relating to the fiscal year 2025 Transportation Program and miscellaneous changes to laws related to transportation",
+     "matched": false
+    },
+    {
+     "number": "H 869",
+     "bill_id": 1857382,
+     "title": "An act relating to approval of the merger of Brandon Fire District No. 1 and Brandon Fire District No. 2",
+     "matched": false
+    },
+    {
+     "number": "H 870",
+     "bill_id": 1857999,
+     "title": "An act relating to professions and occupations regulated by the Office of Professional Regulation",
+     "matched": false
+    },
+    {
+     "number": "H 871",
+     "bill_id": 1864090,
+     "title": "An act relating to the development of an updated State aid to school construction program",
+     "matched": false
+    },
+    {
+     "number": "H 872",
+     "bill_id": 1864393,
+     "title": "An act relating to miscellaneous updates to the powers of the Vermont Criminal Justice Council and the duties of law enforcement officers",
+     "matched": false
+    },
+    {
+     "number": "H 875",
+     "bill_id": 1864803,
+     "title": "An act relating to the State Ethics Commission and the State Code of Ethics",
+     "matched": false
+    },
+    {
+     "number": "H 876",
+     "bill_id": 1864776,
+     "title": "An act relating to miscellaneous amendments to the corrections laws",
+     "matched": false
+    },
+    {
+     "number": "H 877",
+     "bill_id": 1864797,
+     "title": "An act relating to miscellaneous agricultural subjects",
+     "matched": false
+    },
+    {
+     "number": "H 878",
+     "bill_id": 1864791,
+     "title": "An act relating to miscellaneous judiciary procedures",
+     "matched": false
+    },
+    {
+     "number": "H 881",
+     "bill_id": 1865252,
+     "title": "An act relating to approval of an amendment to the charter of the City of Burlington",
+     "matched": false
+    },
+    {
+     "number": "H 882",
+     "bill_id": 1866970,
+     "title": "An act relating to capital construction and State bonding budget adjustment",
+     "matched": false
+    },
+    {
+     "number": "H 883",
+     "bill_id": 1867468,
+     "title": "An act relating to making appropriations for the support of government",
+     "matched": false
+    },
+    {
+     "number": "H 884",
+     "bill_id": 1868360,
+     "title": "An act relating to the modernization of governance for the St. Albans Cemetery Association",
+     "matched": false
+    },
+    {
+     "number": "H 885",
+     "bill_id": 1872261,
+     "title": "An act relating to approval of an amendment to the charter of the Town of Berlin",
+     "matched": false
+    },
+    {
+     "number": "H 886",
+     "bill_id": 1872760,
+     "title": "An act relating to approval of amendments to the charter of the City of South Burlington",
+     "matched": false
+    },
+    {
+     "number": "H 887",
+     "bill_id": 1873214,
+     "title": "An act relating to homestead property tax yields, nonhomestead rates, and policy changes to education finance and taxation",
+     "matched": false
+    },
+    {
+     "number": "H 888",
+     "bill_id": 1874951,
+     "title": "An act relating to approval of amendments to the charter of the Town of Hartford",
+     "matched": false
+    },
+    {
+     "number": "S 3",
+     "bill_id": 1644633,
+     "title": "An act relating to prohibiting paramilitary training camps",
+     "matched": false
+    },
+    {
+     "number": "S 4",
+     "bill_id": 1644465,
+     "title": "An act relating to reducing crimes of violence associated with juveniles and dangerous weapons",
+     "matched": false
+    },
+    {
+     "number": "S 5",
+     "bill_id": 1644548,
+     "title": "An act relating to affordably meeting the mandated greenhouse gas reductions for the thermal sector through efficiency, weatherization measures, electrification, and decarbonization",
+     "matched": false
+    },
+    {
+     "number": "S 14",
+     "bill_id": 1656468,
+     "title": "An act relating to a report on criminal justice-related investments and trends",
+     "matched": false
+    },
+    {
+     "number": "S 17",
+     "bill_id": 1660614,
+     "title": "An act relating to sheriff reforms",
+     "matched": false
+    },
+    {
+     "number": "S 25",
+     "bill_id": 1672243,
+     "title": "An act relating to regulating consumer products containing perfluoroalkyl and polyfluoroalkyl substances or other chemicals",
+     "matched": false
+    },
+    {
+     "number": "S 30",
+     "bill_id": 1677335,
+     "title": "An act relating to creating a Sister State Program",
+     "matched": false
+    },
+    {
+     "number": "S 33",
+     "bill_id": 1680374,
+     "title": "An act relating to miscellaneous judiciary procedures",
+     "matched": false
+    },
+    {
+     "number": "S 36",
+     "bill_id": 1679891,
+     "title": "An act relating to crimes against health care workers at hospitals and against emergency medical treatment providers",
+     "matched": false
+    },
+    {
+     "number": "S 37",
+     "bill_id": 1680000,
+     "title": "An act relating to access to legally protected health care activity and regulation of health care providers",
+     "matched": false
+    },
+    {
+     "number": "S 47",
+     "bill_id": 1684304,
+     "title": "An act relating to the transport of individuals requiring psychiatric care",
+     "matched": false
+    },
+    {
+     "number": "S 48",
+     "bill_id": 1687572,
+     "title": "An act relating to regulating the sale of catalytic converters",
+     "matched": false
+    },
+    {
+     "number": "S 54",
+     "bill_id": 1689977,
+     "title": "An act relating to individual and small group insurance markets",
+     "matched": false
+    },
+    {
+     "number": "S 55",
+     "bill_id": 1690454,
+     "title": "An act relating to updating Vermont's Open Meeting Law",
+     "matched": false
+    },
+    {
+     "number": "S 58",
+     "bill_id": 1692425,
+     "title": "An act relating to public safety",
+     "matched": false
+    },
+    {
+     "number": "S 73",
+     "bill_id": 1700409,
+     "title": "An act relating to workers\u2019 compensation coverage for firefighters with cancer",
+     "matched": false
+    },
+    {
+     "number": "S 80",
+     "bill_id": 1706333,
+     "title": "An act relating to miscellaneous environmental conservation subjects",
+     "matched": false
+    },
+    {
+     "number": "S 89",
+     "bill_id": 1711011,
+     "title": "An act relating to establishing a forensic facility",
+     "matched": false
+    },
+    {
+     "number": "S 91",
+     "bill_id": 1713700,
+     "title": "An act relating to competency to stand trial and insanity as a defense",
+     "matched": false
+    },
+    {
+     "number": "S 95",
+     "bill_id": 1718044,
+     "title": "An act relating to banking and insurance",
+     "matched": false
+    },
+    {
+     "number": "S 98",
+     "bill_id": 1719827,
+     "title": "An act relating to Green Mountain Care Board authority over prescription drug costs and the Green Mountain Care Board nomination and appointment process",
+     "matched": false
+    },
+    {
+     "number": "S 99",
+     "bill_id": 1719653,
+     "title": "An act relating to miscellaneous changes to laws related to vehicles",
+     "matched": false
+    },
+    {
+     "number": "S 100",
+     "bill_id": 1719836,
+     "title": "An act relating to housing opportunities made for everyone",
+     "matched": true
+    },
+    {
+     "number": "S 102",
+     "bill_id": 1720170,
+     "title": "An act relating to expanding employment protections and collective bargaining rights",
+     "matched": false
+    },
+    {
+     "number": "S 103",
+     "bill_id": 1720249,
+     "title": "An act relating to amending the prohibitions against discrimination",
+     "matched": false
+    },
+    {
+     "number": "S 109",
+     "bill_id": 1722487,
+     "title": "An act relating to Medicaid coverage for doula services",
+     "matched": false
+    },
+    {
+     "number": "S 112",
+     "bill_id": 1724308,
+     "title": "An act relating to miscellaneous subjects related to the Public Utility Commission",
+     "matched": false
+    },
+    {
+     "number": "S 114",
+     "bill_id": 1723792,
+     "title": "An act relating to the establishment of the Psychedelic Therapy Advisory Working Group",
+     "matched": false
+    },
+    {
+     "number": "S 115",
+     "bill_id": 1724226,
+     "title": "An act relating to miscellaneous agricultural subjects",
+     "matched": false
+    },
+    {
+     "number": "S 120",
+     "bill_id": 1725473,
+     "title": "An act relating to postsecondary schools and sexual misconduct protections",
+     "matched": false
+    },
+    {
+     "number": "S 135",
+     "bill_id": 1743636,
+     "title": "An act relating to the establishment of VT Saves",
+     "matched": false
+    },
+    {
+     "number": "S 137",
+     "bill_id": 1744704,
+     "title": "An act relating to energy efficiency modernization",
+     "matched": false
+    },
+    {
+     "number": "S 138",
+     "bill_id": 1744669,
+     "title": "An act relating to school safety",
+     "matched": false
+    },
+    {
+     "number": "S 141",
+     "bill_id": 1747038,
+     "title": "An act relating to approval of the charter of Fairfax Fire District No. 1",
+     "matched": false
+    },
+    {
+     "number": "S 154",
+     "bill_id": 1762496,
+     "title": "An act relating to the Vermont State Plane Coordinate System",
+     "matched": false
+    },
+    {
+     "number": "S 159",
+     "bill_id": 1796086,
+     "title": "An act relating to the County and Regional Governance Study Committee",
+     "matched": false
+    },
+    {
+     "number": "S 160",
+     "bill_id": 1795973,
+     "title": "An act relating to State education property taxes and flood-related damage",
+     "matched": false
+    },
+    {
+     "number": "S 183",
+     "bill_id": 1796167,
+     "title": "An act relating to reenvisioning the Agency of Human Services",
+     "matched": false
+    },
+    {
+     "number": "S 184",
+     "bill_id": 1796153,
+     "title": "An act relating to the temporary use of automated traffic law enforcement (ATLE) systems",
+     "matched": false
+    },
+    {
+     "number": "S 186",
+     "bill_id": 1796022,
+     "title": "An act relating to the systemic evaluation of recovery residences and recovery communities",
+     "matched": false
+    },
+    {
+     "number": "S 187",
+     "bill_id": 1795984,
+     "title": "An act relating to student application of sunscreen",
+     "matched": false
+    },
+    {
+     "number": "S 189",
+     "bill_id": 1795976,
+     "title": "An act relating to mental health response service guidelines and the safety of social service and home health providers",
+     "matched": false
+    },
+    {
+     "number": "S 190",
+     "bill_id": 1796027,
+     "title": "An act relating to statements made by a child victim of an offense involving serious bodily injury",
+     "matched": false
+    },
+    {
+     "number": "S 191",
+     "bill_id": 1796122,
+     "title": "An act relating to New American educational grant opportunities",
+     "matched": false
+    },
+    {
+     "number": "S 192",
+     "bill_id": 1796054,
+     "title": "An act relating to civil commitment procedures at a secure residential recovery facility and a psychiatric residential treatment facility for youth and civil commitment procedures for individuals with an intellectual disability",
+     "matched": false
+    },
+    {
+     "number": "S 195",
+     "bill_id": 1796159,
+     "title": "An act relating to how a defendant\u2019s criminal record is considered in imposing conditions of release",
+     "matched": false
+    },
+    {
+     "number": "S 196",
+     "bill_id": 1796111,
+     "title": "An act relating to the types of evidence permitted in weight of the evidence hearings",
+     "matched": false
+    },
+    {
+     "number": "S 199",
+     "bill_id": 1796035,
+     "title": "An act relating to mergers and governance of communications union districts",
+     "matched": false
+    },
+    {
+     "number": "S 204",
+     "bill_id": 1796016,
+     "title": "An act relating to supporting Vermont's young readers through evidence-based literacy instruction",
+     "matched": false
+    },
+    {
+     "number": "S 206",
+     "bill_id": 1796014,
+     "title": "An act relating to designating Juneteenth as a legal holiday",
+     "matched": false
+    },
+    {
+     "number": "S 209",
+     "bill_id": 1796044,
+     "title": "An act relating to prohibiting unserialized firearms and unserialized firearms frames and receivers",
+     "matched": false
+    },
+    {
+     "number": "S 213",
+     "bill_id": 1797295,
+     "title": "An act relating to the regulation of wetlands, river corridor development, and dam safety",
+     "matched": false
+    },
+    {
+     "number": "S 220",
+     "bill_id": 1798515,
+     "title": "An act relating to Vermont\u2019s public libraries",
+     "matched": false
+    },
+    {
+     "number": "S 246",
+     "bill_id": 1811375,
+     "title": "An act relating to amending the Vermont basic needs budget and livable wage",
+     "matched": false
+    },
+    {
+     "number": "S 253",
+     "bill_id": 1811295,
+     "title": "An act relating to building energy codes",
+     "matched": false
+    },
+    {
+     "number": "S 254",
+     "bill_id": 1811476,
+     "title": "An act relating to including rechargeable batteries and battery-containing products under the State battery stewardship program",
+     "matched": false
+    },
+    {
+     "number": "S 259",
+     "bill_id": 1812461,
+     "title": "An act relating to climate change cost recovery",
+     "matched": false
+    },
+    {
+     "number": "S 278",
+     "bill_id": 1818628,
+     "title": "An act relating to prohibiting a comparative negligence defense in an action for a negligence claim relating to a sexual act or sexual conduct",
+     "matched": false
+    },
+    {
+     "number": "S 301",
+     "bill_id": 1829445,
+     "title": "An act relating to miscellaneous agricultural subjects",
+     "matched": false
+    },
+    {
+     "number": "S 302",
+     "bill_id": 1831550,
+     "title": "An act relating to public health [word withheld under the repository rules] programs regarding dementia risk",
+     "matched": false
+    },
+    {
+     "number": "S 305",
+     "bill_id": 1833509,
+     "title": "An act relating to miscellaneous changes related to the Public Utility Commission",
+     "matched": false
+    },
+    {
+     "number": "S 309",
+     "bill_id": 1838943,
+     "title": "An act relating to miscellaneous changes to laws related to the Department of Motor Vehicles, motor vehicles, and vessels",
+     "matched": false
+    },
+    {
+     "number": "S 310",
+     "bill_id": 1838997,
+     "title": "An act relating to natural disaster government response, recovery, and resiliency",
+     "matched": false
+    }
+   ]
+  },
+  {
+   "session_id": 2195,
+   "name": "2025-2026 Session",
+   "year_start": 2025,
+   "year_end": 2026,
+   "special": false,
+   "verdict": "read",
+   "bills": 1286,
+   "title_screen_matches": 40,
+   "passed_matches": 3,
+   "matches": [
+    {
+     "number": "H 42",
+     "bill_id": 1924824,
+     "title": "An act relating to the creation of the Housing Board of Appeals",
+     "status": 1,
+     "passed": false,
+     "last_action": "Read first time and referred to the Committee on General and Housing",
+     "last_action_date": "2025-01-17",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 73",
+     "bill_id": 1935612,
+     "title": "An act relating to the zoning requirements for group homes",
+     "status": 1,
+     "passed": false,
+     "last_action": "Read first time and referred to the Committee on Environment",
+     "last_action_date": "2025-01-23",
+     "matched": [
+      "title: zoning"
+     ]
+    },
+    {
+     "number": "H 91",
+     "bill_id": 1938244,
+     "title": "An act relating to the Vermont Homeless Emergency Assistance and Responsive Transition to Housing Program",
+     "status": 5,
+     "passed": false,
+     "last_action": "Rep. Wood of Waterbury moved to commit the bill to the Committee on Human Services, which was agreed to",
+     "last_action_date": "2026-01-06",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 134",
+     "bill_id": 1951655,
+     "title": "An act relating to calculating land use change tax and creating a new land use change tax exemption for developing affordable housing",
+     "status": 1,
+     "passed": false,
+     "last_action": "Rep. Kornheiser of Brattleboro moved that the Committee on Ways and Means be relieved of the bill and that the same be committed to the Committee on Agriculture, Food Resiliency, and Forestry, which was agreed to",
+     "last_action_date": "2025-02-06",
+     "matched": [
+      "title: housing",
+      "title: land use"
+     ]
+    },
+    {
+     "number": "H 197",
+     "bill_id": 1965359,
+     "title": "An act relating to establishing peer support positions for housing stability",
+     "status": 1,
+     "passed": false,
+     "last_action": "Read first time and referred to the Committee on Human Services",
+     "last_action_date": "2025-02-12",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 253",
+     "bill_id": 1971454,
+     "title": "An act relating to workforce housing zones",
+     "status": 1,
+     "passed": false,
+     "last_action": "Rep. Mihaly of Calais moved that the Committee on General and Housing be relieved of the bill and that the same be committed to the Committee on Environment, which was agreed to",
+     "last_action_date": "2025-04-16",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 309",
+     "bill_id": 1978010,
+     "title": "An act relating to creating a Housing and Conservation Trust Fund checkoff on the Vermont personal income tax return",
+     "status": 1,
+     "passed": false,
+     "last_action": "Read first time and referred to the Committee on Ways and Means",
+     "last_action_date": "2025-02-21",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 378",
+     "bill_id": 1983383,
+     "title": "An act relating to tax increment financing for housing infrastructure",
+     "status": 1,
+     "passed": false,
+     "last_action": "Read first time and referred to the Committee on Ways and Means",
+     "last_action_date": "2025-02-26",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 389",
+     "bill_id": 1983676,
+     "title": "An act relating to restricting the use of artificial intelligence to affect rental housing pricing and availability",
+     "status": 1,
+     "passed": false,
+     "last_action": "Read first time and referred to the Committee on Commerce and Economic Development",
+     "last_action_date": "2025-02-26",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 400",
+     "bill_id": 1983742,
+     "title": "An act relating to housing appeals",
+     "status": 1,
+     "passed": false,
+     "last_action": "Read first time and referred to the Committee on Environment",
+     "last_action_date": "2025-02-26",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 403",
+     "bill_id": 1984828,
+     "title": "An act relating to fair labor standards and housing standards for agricultural workers",
+     "status": 1,
+     "passed": false,
+     "last_action": "Rep. Mihaly of Calais moved that the Committee on General and Housing be relieved of the bill and that the same be committed to the Committee on Agriculture, Food Resiliency, and Forestry, which was agreed to",
+     "last_action_date": "2026-02-10",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 412",
+     "bill_id": 1986335,
+     "title": "An act relating to land use and housing development",
+     "status": 1,
+     "passed": false,
+     "last_action": "Read first time and referred to the Committee on Environment",
+     "last_action_date": "2025-02-27",
+     "matched": [
+      "title: housing",
+      "title: land use"
+     ]
+    },
+    {
+     "number": "H 434",
+     "bill_id": 1987507,
+     "title": "An act relating to requiring covenants on conservation lands funded by the Vermont Housing and Conservation Board",
+     "status": 1,
+     "passed": false,
+     "last_action": "Read first time and referred to the Committee on Environment",
+     "last_action_date": "2025-02-28",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 438",
+     "bill_id": 1987231,
+     "title": "An act relating to exempting sales of building materials and supplies from sales and use tax for priority housing projects",
+     "status": 1,
+     "passed": false,
+     "last_action": "Read first time and referred to the Committee on Ways and Means",
+     "last_action_date": "2025-02-28",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 479",
+     "bill_id": 2007022,
+     "title": "An act relating to housing",
+     "status": 3,
+     "passed": false,
+     "last_action": "Rep. Mihaly of Calais moved to commit the bill to the Committee on General and Housing, which was agreed to",
+     "last_action_date": "2025-05-30",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 594",
+     "bill_id": 2066548,
+     "title": "An act relating to establishing the Temporary Emergency Housing and Accountability Program and the Return Home Program in fiscal years 2027 and 2028",
+     "status": 1,
+     "passed": false,
+     "last_action": "Read first time and referred to the Committee on Human Services",
+     "last_action_date": "2026-01-07",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 602",
+     "bill_id": 2066911,
+     "title": "An act relating to housing and land use",
+     "status": 1,
+     "passed": false,
+     "last_action": "Read first time and referred to the Committee on Environment",
+     "last_action_date": "2026-01-07",
+     "matched": [
+      "title: housing",
+      "title: land use"
+     ]
+    },
+    {
+     "number": "H 678",
+     "bill_id": 2077672,
+     "title": "An act relating to the creation of a housing pilot program in Washington and Lamoille Counties",
+     "status": 1,
+     "passed": false,
+     "last_action": "Read first time and referred to the Committee on General and Housing",
+     "last_action_date": "2026-01-14",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 717",
+     "bill_id": 2084253,
+     "title": "An act relating to the Residential and Commercial Building Energy Standards and the adoption of a residential building code",
+     "status": 1,
+     "passed": false,
+     "last_action": "Read first time and referred to the Committee on Energy and Digital Infrastructure",
+     "last_action_date": "2026-01-20",
+     "matched": [
+      "title: residential (?:construction|development|units?|building|zoning|parking|lots?)",
+      "title: building codes?"
+     ]
+    },
+    {
+     "number": "H 748",
+     "bill_id": 2088788,
+     "title": "An act relating to regional plan future land use maps",
+     "status": 1,
+     "passed": false,
+     "last_action": "Read first time and referred to the Committee on Environment",
+     "last_action_date": "2026-01-22",
+     "matched": [
+      "title: land use"
+     ]
+    },
+    {
+     "number": "H 749",
+     "bill_id": 2089323,
+     "title": "An act relating to land use and conservation",
+     "status": 1,
+     "passed": false,
+     "last_action": "Read first time and referred to the Committee on Environment",
+     "last_action_date": "2026-01-22",
+     "matched": [
+      "title: land use"
+     ]
+    },
+    {
+     "number": "H 756",
+     "bill_id": 2090099,
+     "title": "An act relating to termination of residential rental agreements based on criminal activity and increased penalties for crimes within a dwelling",
+     "status": 1,
+     "passed": false,
+     "last_action": "Read first time and referred to the Committee on General and Housing",
+     "last_action_date": "2026-01-22",
+     "matched": [
+      "title: dwellings?"
+     ]
+    },
+    {
+     "number": "H 757",
+     "bill_id": 2090038,
+     "title": "An act relating to manufactured homes and limited equity cooperatives",
+     "status": 4,
+     "passed": true,
+     "last_action": "House message: Governor approved bill on June 17, 2026",
+     "last_action_date": "2026-05-29",
+     "matched": [
+      "title: manufactured (?:housing|homes?)"
+     ]
+    },
+    {
+     "number": "H 775",
+     "bill_id": 2093398,
+     "title": "An act relating to creating tools for housing production",
+     "status": 2,
+     "passed": false,
+     "last_action": "Referred to Committee on Appropriations per Senate Rule 31",
+     "last_action_date": "2026-05-22",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 825",
+     "bill_id": 2101167,
+     "title": "An act relating to zoning for construction of wheelchair ramps",
+     "status": 1,
+     "passed": false,
+     "last_action": "Read first time and referred to the Committee on Environment",
+     "last_action_date": "2026-01-29",
+     "matched": [
+      "title: zoning"
+     ]
+    },
+    {
+     "number": "H 839",
+     "bill_id": 2101743,
+     "title": "An act relating to transitional housing for unaccompanied homeless youths",
+     "status": 1,
+     "passed": false,
+     "last_action": "Read first time and referred to the Committee on Human Services",
+     "last_action_date": "2026-01-29",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 870",
+     "bill_id": 2104931,
+     "title": "An act relating to initiating eminent domain proceedings for the purposes of affordable housing",
+     "status": 1,
+     "passed": false,
+     "last_action": "Read first time and referred to the Committee on General and Housing",
+     "last_action_date": "2026-02-04",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 874",
+     "bill_id": 2105095,
+     "title": "An act relating to municipal acquisition of abandoned residential and commercial property, municipal regulation of housing, and State funding for housing development",
+     "status": 1,
+     "passed": false,
+     "last_action": "Read first time and referred to the Committee on General and Housing",
+     "last_action_date": "2026-02-04",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 893",
+     "bill_id": 2111583,
+     "title": "An act relating to creating the municipal emergency shelter program and reimbursing municipal corporations for costs associated with emergency housing programs",
+     "status": 1,
+     "passed": false,
+     "last_action": "Read first time and referred to the Committee on Human Services",
+     "last_action_date": "2026-02-10",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 899",
+     "bill_id": 2114280,
+     "title": "An act relating to financing multiunit housing through the Vermont Economic Development Authority",
+     "status": 1,
+     "passed": false,
+     "last_action": "Read first time and referred to the Committee on Commerce and Economic Development",
+     "last_action_date": "2026-02-11",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "H 947",
+     "bill_id": 2136275,
+     "title": "An act relating to the requirement to implement a residential universal design building code",
+     "status": 1,
+     "passed": false,
+     "last_action": "Read first time and referred to the Committee on General and Housing",
+     "last_action_date": "2026-03-20",
+     "matched": [
+      "title: building codes?"
+     ]
+    },
+    {
+     "number": "S 34",
+     "bill_id": 1948904,
+     "title": "An act relating to lowering the rate of increase for mobile home lot rents",
+     "status": 1,
+     "passed": false,
+     "last_action": "Read 1st time & referred to Committee on Economic Development, Housing and General Affairs",
+     "last_action_date": "2025-01-30",
+     "matched": [
+      "title: mobile homes?"
+     ]
+    },
+    {
+     "number": "S 102",
+     "bill_id": 1988402,
+     "title": "An act relating to land use and housing development",
+     "status": 1,
+     "passed": false,
+     "last_action": "Read 1st time & referred to Committee on Natural Resources and Energy",
+     "last_action_date": "2025-02-28",
+     "matched": [
+      "title: housing",
+      "title: land use"
+     ]
+    },
+    {
+     "number": "S 127",
+     "bill_id": 2009863,
+     "title": "An act relating to housing and housing development",
+     "status": 4,
+     "passed": true,
+     "last_action": "Senate Message: Signed by Governor June 12, 2025",
+     "last_action_date": "2025-06-13",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "S 133",
+     "bill_id": 2013849,
+     "title": "An act relating to land use, housing, and brownfields",
+     "status": 1,
+     "passed": false,
+     "last_action": "Read 1st time & referred to Committee on Natural Resources and Energy",
+     "last_action_date": "2025-03-25",
+     "matched": [
+      "title: housing",
+      "title: land use"
+     ]
+    },
+    {
+     "number": "S 238",
+     "bill_id": 2072479,
+     "title": "An act relating to revenue for education and housing development",
+     "status": 1,
+     "passed": false,
+     "last_action": "Read 1st time & referred to Committee on Economic Development, Housing and General Affairs",
+     "last_action_date": "2026-01-13",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "S 240",
+     "bill_id": 2072391,
+     "title": "An act relating to developing State-owned affordable housing",
+     "status": 1,
+     "passed": false,
+     "last_action": "Read 1st time & referred to Committee on Economic Development, Housing and General Affairs",
+     "last_action_date": "2026-01-13",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "S 267",
+     "bill_id": 2083741,
+     "title": "An act relating to housing and land use",
+     "status": 1,
+     "passed": false,
+     "last_action": "Read 1st time & referred to Committee on Natural Resources and Energy",
+     "last_action_date": "2026-01-16",
+     "matched": [
+      "title: housing",
+      "title: land use"
+     ]
+    },
+    {
+     "number": "S 305",
+     "bill_id": 2092321,
+     "title": "An act relating to housing and land use",
+     "status": 1,
+     "passed": false,
+     "last_action": "Read 1st time & referred to Committee on Economic Development, Housing and General Affairs",
+     "last_action_date": "2026-01-23",
+     "matched": [
+      "title: housing",
+      "title: land use"
+     ]
+    },
+    {
+     "number": "S 328",
+     "bill_id": 2102577,
+     "title": "An act relating to housing and common interest communities",
+     "status": 4,
+     "passed": true,
+     "last_action": "Senate Message: Signed by Governor June 18, 2026",
+     "last_action_date": "2026-05-29",
+     "matched": [
+      "title: housing"
+     ]
+    }
+   ],
+   "passed_bills": 191,
+   "passed": [
+    {
+     "number": "H 1",
+     "bill_id": 1904940,
+     "title": "An act relating to accepting and referring complaints by the State Ethics Commission",
+     "matched": false
+    },
+    {
+     "number": "H 2",
+     "bill_id": 1905031,
+     "title": "An act relating to increasing the minimum age for delinquency proceedings",
+     "matched": false
+    },
+    {
+     "number": "H 10",
+     "bill_id": 1904827,
+     "title": "An act relating to approval of amendments to the charter of the City of Barre",
+     "matched": false
+    },
+    {
+     "number": "H 13",
+     "bill_id": 1905257,
+     "title": "An act relating to Medicaid payment rates for community-based service providers",
+     "matched": false
+    },
+    {
+     "number": "H 17",
+     "bill_id": 1905099,
+     "title": "An act relating to approval of the adoption of the charter of the Town of Morristown",
+     "matched": false
+    },
+    {
+     "number": "H 21",
+     "bill_id": 1904918,
+     "title": "An act relating to service of writs of possession",
+     "matched": false
+    },
+    {
+     "number": "H 27",
+     "bill_id": 1908400,
+     "title": "An act relating to the Domestic Violence Fatality Review Commission",
+     "matched": false
+    },
+    {
+     "number": "H 31",
+     "bill_id": 1915053,
+     "title": "An act relating to claim edit standards and prior authorization requirements",
+     "matched": false
+    },
+    {
+     "number": "H 35",
+     "bill_id": 1919781,
+     "title": "An act relating to unmerging the individual and small group health insurance markets",
+     "matched": false
+    },
+    {
+     "number": "H 41",
+     "bill_id": 1925787,
+     "title": "An act relating to abuse of the dead body of a person",
+     "matched": false
+    },
+    {
+     "number": "H 44",
+     "bill_id": 1927469,
+     "title": "An act relating to miscellaneous amendments to the laws governing impaired driving",
+     "matched": false
+    },
+    {
+     "number": "H 46",
+     "bill_id": 1928331,
+     "title": "An act relating to the Rare Disease Advisory Council",
+     "matched": false
+    },
+    {
+     "number": "H 50",
+     "bill_id": 1928456,
+     "title": "An act relating to identifying underutilized State buildings and land",
+     "matched": false
+    },
+    {
+     "number": "H 78",
+     "bill_id": 1936884,
+     "title": "An act relating to the use of the Australian ballot system in local elections",
+     "matched": false
+    },
+    {
+     "number": "H 80",
+     "bill_id": 1938011,
+     "title": "An act relating to the Office of the Health Care Advocate",
+     "matched": false
+    },
+    {
+     "number": "H 84",
+     "bill_id": 1937670,
+     "title": "An act relating to allowing telehealth appointments to be recorded with patient and provider consent",
+     "matched": false
+    },
+    {
+     "number": "H 96",
+     "bill_id": 1942440,
+     "title": "An act relating to increasing the monetary thresholds for certificates of need",
+     "matched": false
+    },
+    {
+     "number": "H 98",
+     "bill_id": 1942707,
+     "title": "An act relating to confirmatory adoptions and standby guardianships",
+     "matched": false
+    },
+    {
+     "number": "H 105",
+     "bill_id": 1942824,
+     "title": "An act relating to expanding the Youth Substance Awareness Safety Program",
+     "matched": false
+    },
+    {
+     "number": "H 106",
+     "bill_id": 1942671,
+     "title": "An act relating to selling real property within a FEMA mapped flood hazard area",
+     "matched": false
+    },
+    {
+     "number": "H 118",
+     "bill_id": 1944205,
+     "title": "An act relating to expanding the scope of hate-motivated crimes",
+     "matched": false
+    },
+    {
+     "number": "H 137",
+     "bill_id": 1951484,
+     "title": "An act relating to the regulation of insurance products and services",
+     "matched": false
+    },
+    {
+     "number": "H 154",
+     "bill_id": 1957229,
+     "title": "An act relating to designating November as the Vermont Month of the Veteran",
+     "matched": false
+    },
+    {
+     "number": "H 167",
+     "bill_id": 1959799,
+     "title": "An act relating to establishing the Vermonters Feeding Vermonters Grant at the Agency of Agriculture, Food and Markets",
+     "matched": false
+    },
+    {
+     "number": "H 171",
+     "bill_id": 1960308,
+     "title": "An act relating to criminal justice agency protocols for an officer-involved shooting",
+     "matched": false
+    },
+    {
+     "number": "H 206",
+     "bill_id": 1965961,
+     "title": "An act relating to the Uniform Commercial Code",
+     "matched": false
+    },
+    {
+     "number": "H 209",
+     "bill_id": 1967558,
+     "title": "An act relating to intranasal epinephrine in schools",
+     "matched": false
+    },
+    {
+     "number": "H 211",
+     "bill_id": 1967346,
+     "title": "An act relating to data brokers and personal information",
+     "matched": false
+    },
+    {
+     "number": "H 218",
+     "bill_id": 1969764,
+     "title": "An act relating to fiscal year 2026 appropriations from the Opioid Abatement Special Fund",
+     "matched": false
+    },
+    {
+     "number": "H 222",
+     "bill_id": 1969425,
+     "title": "An act relating to civil orders of protection",
+     "matched": false
+    },
+    {
+     "number": "H 231",
+     "bill_id": 1971049,
+     "title": "An act relating to technical corrections to fish and wildlife statutes",
+     "matched": false
+    },
+    {
+     "number": "H 237",
+     "bill_id": 1971524,
+     "title": "An act relating to prescribing by doctoral-level psychologists",
+     "matched": false
+    },
+    {
+     "number": "H 238",
+     "bill_id": 1971083,
+     "title": "An act relating to the phaseout of consumer products containing added perfluoroalkyl and polyfluoroalkyl substances",
+     "matched": false
+    },
+    {
+     "number": "H 243",
+     "bill_id": 1971170,
+     "title": "An act relating to the regulation of business organizations",
+     "matched": false
+    },
+    {
+     "number": "H 259",
+     "bill_id": 1973830,
+     "title": "An act relating to preventing workplace violence in hospitals",
+     "matched": false
+    },
+    {
+     "number": "H 266",
+     "bill_id": 1974118,
+     "title": "An act relating to the 340B prescription drug pricing program",
+     "matched": false
+    },
+    {
+     "number": "H 270",
+     "bill_id": 1974863,
+     "title": "An act relating to confidentiality in peer support sessions for emergency service providers",
+     "matched": false
+    },
+    {
+     "number": "H 293",
+     "bill_id": 1975374,
+     "title": "An act relating to miscellaneous amendments to the Department of Health\u2019s reporting and programming requirements",
+     "matched": false
+    },
+    {
+     "number": "H 294",
+     "bill_id": 1975320,
+     "title": "An act relating to telecommunications services and wages in correctional facilities",
+     "matched": false
+    },
+    {
+     "number": "H 321",
+     "bill_id": 1980723,
+     "title": "An act relating to miscellaneous cannabis amendments",
+     "matched": false
+    },
+    {
+     "number": "H 339",
+     "bill_id": 1981449,
+     "title": "An act relating to removing the repeal of 7 V.S.A. \u00a7\u00c2 230",
+     "matched": false
+    },
+    {
+     "number": "H 364",
+     "bill_id": 1983086,
+     "title": "An act relating to approval of the annexation of property by the Village of Swanton",
+     "matched": false
+    },
+    {
+     "number": "H 385",
+     "bill_id": 1983590,
+     "title": "An act relating to remedies and protections for victims of coerced debt",
+     "matched": false
+    },
+    {
+     "number": "H 396",
+     "bill_id": 1983718,
+     "title": "An act relating to the creation of the Mollie Beattie Distinguished Service Award",
+     "matched": false
+    },
+    {
+     "number": "H 397",
+     "bill_id": 1983758,
+     "title": "An act relating to miscellaneous amendments to the statutes governing emergency management and flood response",
+     "matched": false
+    },
+    {
+     "number": "H 398",
+     "bill_id": 1983786,
+     "title": "An act relating to the Vermont Economic Development Authority",
+     "matched": false
+    },
+    {
+     "number": "H 401",
+     "bill_id": 1983910,
+     "title": "An act relating to exemptions for food manufacturing establishments",
+     "matched": false
+    },
+    {
+     "number": "H 410",
+     "bill_id": 1984916,
+     "title": "An act relating to the calculation of recidivism and other related criminology measures",
+     "matched": false
+    },
+    {
+     "number": "H 454",
+     "bill_id": 1987746,
+     "title": "An act relating to transforming Vermont\u2019s education governance, quality, and finance systems",
+     "matched": false
+    },
+    {
+     "number": "H 458",
+     "bill_id": 1996064,
+     "title": "An act relating to the Agency of Digital Services",
+     "matched": false
+    },
+    {
+     "number": "H 461",
+     "bill_id": 1996135,
+     "title": "An act relating to expanding employee access to unpaid leave",
+     "matched": false
+    },
+    {
+     "number": "H 463",
+     "bill_id": 2000171,
+     "title": "An act relating to technical corrections for the 2025 legislative session",
+     "matched": false
+    },
+    {
+     "number": "H 472",
+     "bill_id": 2004595,
+     "title": "An act relating to professions and occupations regulated by the Office of Professional Regulation",
+     "matched": false
+    },
+    {
+     "number": "H 474",
+     "bill_id": 2006940,
+     "title": "An act relating to miscellaneous changes to election law",
+     "matched": false
+    },
+    {
+     "number": "H 480",
+     "bill_id": 2008937,
+     "title": "An act relating to miscellaneous amendments to education law",
+     "matched": false
+    },
+    {
+     "number": "H 481",
+     "bill_id": 2008758,
+     "title": "An act relating to stormwater management",
+     "matched": false
+    },
+    {
+     "number": "H 482",
+     "bill_id": 2008711,
+     "title": "An act relating to Green Mountain Care Board authority to adjust a hospital\u2019s reimbursement rates and to appoint a hospital observer",
+     "matched": false
+    },
+    {
+     "number": "H 484",
+     "bill_id": 2008803,
+     "title": "An act relating to miscellaneous agricultural subjects",
+     "matched": false
+    },
+    {
+     "number": "H 488",
+     "bill_id": 2010803,
+     "title": "An act relating to the fiscal year 2026 Transportation Program and miscellaneous changes to laws related to transportation",
+     "matched": false
+    },
+    {
+     "number": "H 491",
+     "bill_id": 2012878,
+     "title": "An act relating to setting the homestead property tax yields and the nonhomestead property tax rate",
+     "matched": false
+    },
+    {
+     "number": "H 493",
+     "bill_id": 2013747,
+     "title": "An act relating to making appropriations for the support of the government",
+     "matched": false
+    },
+    {
+     "number": "H 494",
+     "bill_id": 2014650,
+     "title": "An act relating to capital construction and State bonding",
+     "matched": false
+    },
+    {
+     "number": "H 504",
+     "bill_id": 2022649,
+     "title": "An act relating to approval of amendments to the charter of the City of Rutland",
+     "matched": false
+    },
+    {
+     "number": "H 505",
+     "bill_id": 2022788,
+     "title": "An act relating to approval of amendments to the charter of the Town of Barre",
+     "matched": false
+    },
+    {
+     "number": "H 508",
+     "bill_id": 2024715,
+     "title": "An act relating to approval of amendments to the charter of the City of Burlington",
+     "matched": false
+    },
+    {
+     "number": "H 512",
+     "bill_id": 2026773,
+     "title": "An act relating to the regulation of the event ticketing market",
+     "matched": false
+    },
+    {
+     "number": "H 516",
+     "bill_id": 2031078,
+     "title": "An act relating to approval of amendments to the charter of the Town of Essex",
+     "matched": false
+    },
+    {
+     "number": "H 519",
+     "bill_id": 2032439,
+     "title": "An act relating to Vermont State Employees' Retirement System Group G membership",
+     "matched": false
+    },
+    {
+     "number": "H 527",
+     "bill_id": 2065405,
+     "title": "An act relating to extending the sunset of 30 V.S.A. \u00a7\u00c2 248a",
+     "matched": false
+    },
+    {
+     "number": "H 534",
+     "bill_id": 2065452,
+     "title": "An act relating to community action agencies",
+     "matched": false
+    },
+    {
+     "number": "H 536",
+     "bill_id": 2065472,
+     "title": "An act relating to toxic heavy metals in baby food products",
+     "matched": false
+    },
+    {
+     "number": "H 540",
+     "bill_id": 2065450,
+     "title": "An act relating to the recommendations of the Post-Adjudication Reparative Program Working Group",
+     "matched": false
+    },
+    {
+     "number": "H 542",
+     "bill_id": 2065494,
+     "title": "An act relating to testing of schools in Vermont for polychlorinated biphenyls",
+     "matched": false
+    },
+    {
+     "number": "H 545",
+     "bill_id": 2065431,
+     "title": "An act relating to issuing immunization recommendations",
+     "matched": false
+    },
+    {
+     "number": "H 549",
+     "bill_id": 2065352,
+     "title": "An act relating to eligibility of sentenced or detained individuals to obtain a State-issued nondriver identification card, replacement operator's license, or replacement learner's permit",
+     "matched": false
+    },
+    {
+     "number": "H 550",
+     "bill_id": 2065427,
+     "title": "An act relating to gender equity within Vermont\u2019s correctional facilities",
+     "matched": false
+    },
+    {
+     "number": "H 559",
+     "bill_id": 2065439,
+     "title": "An act relating to the Parole Board",
+     "matched": false
+    },
+    {
+     "number": "H 567",
+     "bill_id": 2065491,
+     "title": "An act relating to unclaimed property, State retirement systems, and capital debt",
+     "matched": false
+    },
+    {
+     "number": "H 577",
+     "bill_id": 2065338,
+     "title": "An act relating to establishing the Vermont Prescription Drug Discount Card Program",
+     "matched": false
+    },
+    {
+     "number": "H 578",
+     "bill_id": 2065502,
+     "title": "An act relating to penalties and procedures for animal cruelty offenses",
+     "matched": false
+    },
+    {
+     "number": "H 582",
+     "bill_id": 2065369,
+     "title": "An act relating to adult protective services",
+     "matched": false
+    },
+    {
+     "number": "H 583",
+     "bill_id": 2065380,
+     "title": "An act relating to clinical decision making",
+     "matched": false
+    },
+    {
+     "number": "H 588",
+     "bill_id": 2066052,
+     "title": "An act relating to professions and occupations regulated by the Office of Professional Regulation",
+     "matched": false
+    },
+    {
+     "number": "H 606",
+     "bill_id": 2067484,
+     "title": "An act relating to firearms relinquishment and storage procedures",
+     "matched": false
+    },
+    {
+     "number": "H 611",
+     "bill_id": 2068300,
+     "title": "An act relating to miscellaneous provisions affecting the Department of Vermont Health Access",
+     "matched": false
+    },
+    {
+     "number": "H 626",
+     "bill_id": 2068751,
+     "title": "An act relating to sexual extortion, voyeurism, and disclosure of sexually explicit images without consent",
+     "matched": false
+    },
+    {
+     "number": "H 635",
+     "bill_id": 2069082,
+     "title": "An act relating to eliminating Department of Corrections supervisory fees",
+     "matched": false
+    },
+    {
+     "number": "H 639",
+     "bill_id": 2071082,
+     "title": "An act relating to genetic data privacy",
+     "matched": false
+    },
+    {
+     "number": "H 642",
+     "bill_id": 2070917,
+     "title": "An act relating to youthful offender proceedings",
+     "matched": false
+    },
+    {
+     "number": "H 648",
+     "bill_id": 2071056,
+     "title": "An act relating to banking, insurance, and securities",
+     "matched": false
+    },
+    {
+     "number": "H 649",
+     "bill_id": 2071435,
+     "title": "An act relating to captive insurance companies",
+     "matched": false
+    },
+    {
+     "number": "H 657",
+     "bill_id": 2071516,
+     "title": "An act relating to various programming and requirements within the Department for Children and Families",
+     "matched": false
+    },
+    {
+     "number": "H 660",
+     "bill_id": 2071158,
+     "title": "An act relating to fiscal year 2027 Opioid Abatement Special Fund and Substance Misuse Prevention Special Fund appropriations",
+     "matched": false
+    },
+    {
+     "number": "H 686",
+     "bill_id": 2078495,
+     "title": "An act relating to expanding identification of certain lobbying advertisements",
+     "matched": false
+    },
+    {
+     "number": "H 694",
+     "bill_id": 2080095,
+     "title": "An act relating to approval of amendments to the charter of the Town of Bennington concerning the Town Manager",
+     "matched": false
+    },
+    {
+     "number": "H 723",
+     "bill_id": 2085214,
+     "title": "An act relating to posting of land",
+     "matched": false
+    },
+    {
+     "number": "H 733",
+     "bill_id": 2088904,
+     "title": "An act relating to designating a franchise relationship",
+     "matched": false
+    },
+    {
+     "number": "H 739",
+     "bill_id": 2088628,
+     "title": "An act relating to prohibiting the use and sale of the herbicide paraquat",
+     "matched": false
+    },
+    {
+     "number": "H 744",
+     "bill_id": 2088608,
+     "title": "An act relating to procedures for release after arrest",
+     "matched": false
+    },
+    {
+     "number": "H 757",
+     "bill_id": 2090038,
+     "title": "An act relating to manufactured homes and limited equity cooperatives",
+     "matched": true
+    },
+    {
+     "number": "H 762",
+     "bill_id": 2090454,
+     "title": "An act relating to the County and Regional Governance Study Committee",
+     "matched": false
+    },
+    {
+     "number": "H 778",
+     "bill_id": 2093529,
+     "title": "An act relating to dam safety",
+     "matched": false
+    },
+    {
+     "number": "H 790",
+     "bill_id": 2093632,
+     "title": "An act relating to fiscal year 2026 budget adjustments",
+     "matched": false
+    },
+    {
+     "number": "H 814",
+     "bill_id": 2097980,
+     "title": "An act relating to neurological rights and the use of artificial intelligence technology in health and human services",
+     "matched": false
+    },
+    {
+     "number": "H 816",
+     "bill_id": 2100382,
+     "title": "An act relating to regulating the use of artificial intelligence in the provision of mental health services",
+     "matched": false
+    },
+    {
+     "number": "H 841",
+     "bill_id": 2101923,
+     "title": "An act relating to miscellaneous animal welfare procedures",
+     "matched": false
+    },
+    {
+     "number": "H 849",
+     "bill_id": 2103407,
+     "title": "An act relating to a civil action for damages for deprivation of federal constitutional rights by any government official",
+     "matched": false
+    },
+    {
+     "number": "H 902",
+     "bill_id": 2118108,
+     "title": "An act relating to approval of amendments to the charter of the City of Barre",
+     "matched": false
+    },
+    {
+     "number": "H 907",
+     "bill_id": 2118511,
+     "title": "An act relating to legislative review of reporting requirements",
+     "matched": false
+    },
+    {
+     "number": "H 915",
+     "bill_id": 2123515,
+     "title": "An act relating to establishing an extended producer responsibility program for beverage containers",
+     "matched": false
+    },
+    {
+     "number": "H 917",
+     "bill_id": 2125486,
+     "title": "An act relating to military affairs",
+     "matched": false
+    },
+    {
+     "number": "H 921",
+     "bill_id": 2127041,
+     "title": "An act relating to alcoholic beverages",
+     "matched": false
+    },
+    {
+     "number": "H 927",
+     "bill_id": 2132404,
+     "title": "An act relating to technical corrections for the 2026 legislative session",
+     "matched": false
+    },
+    {
+     "number": "H 928",
+     "bill_id": 2132726,
+     "title": "An act relating to technical corrections to fish and wildlife statutes",
+     "matched": false
+    },
+    {
+     "number": "H 930",
+     "bill_id": 2133463,
+     "title": "An act relating to addressing and preventing chronic absenteeism",
+     "matched": false
+    },
+    {
+     "number": "H 931",
+     "bill_id": 2133537,
+     "title": "An act relating to miscellaneous changes in education law",
+     "matched": false
+    },
+    {
+     "number": "H 932",
+     "bill_id": 2133498,
+     "title": "An act relating to the regulation of forestry under Act 250",
+     "matched": false
+    },
+    {
+     "number": "H 933",
+     "bill_id": 2134023,
+     "title": "An act relating to miscellaneous administrative and policy changes to the tax laws",
+     "matched": false
+    },
+    {
+     "number": "H 935",
+     "bill_id": 2134049,
+     "title": "An act relating to emergency management",
+     "matched": false
+    },
+    {
+     "number": "H 937",
+     "bill_id": 2134143,
+     "title": "An act relating to miscellaneous judiciary procedures",
+     "matched": false
+    },
+    {
+     "number": "H 938",
+     "bill_id": 2134234,
+     "title": "An act relating to establishing the Vermont Homelessness Response Continuum",
+     "matched": false
+    },
+    {
+     "number": "H 940",
+     "bill_id": 2134171,
+     "title": "An act relating to miscellaneous public utility subjects",
+     "matched": false
+    },
+    {
+     "number": "H 941",
+     "bill_id": 2134112,
+     "title": "An act relating to municipal regulation of agriculture",
+     "matched": false
+    },
+    {
+     "number": "H 942",
+     "bill_id": 2134203,
+     "title": "An act relating to miscellaneous agricultural subjects",
+     "matched": false
+    },
+    {
+     "number": "H 944",
+     "bill_id": 2135787,
+     "title": "An act relating to the fiscal year 2027 Transportation Program and miscellaneous changes to laws related to transportation",
+     "matched": false
+    },
+    {
+     "number": "H 949",
+     "bill_id": 2136310,
+     "title": "An act relating to homestead property tax yields, the nonhomestead property tax rate, and technical changes to education finance",
+     "matched": false
+    },
+    {
+     "number": "H 951",
+     "bill_id": 2137340,
+     "title": "An act relating to making appropriations for the support of the government",
+     "matched": false
+    },
+    {
+     "number": "H 952",
+     "bill_id": 2139146,
+     "title": "An act relating to capital construction and State bonding budget adjustment",
+     "matched": false
+    },
+    {
+     "number": "H 953",
+     "bill_id": 2140274,
+     "title": "An act relating to approval of an amendment to the charter of the Town of Panton",
+     "matched": false
+    },
+    {
+     "number": "H 955",
+     "bill_id": 2140911,
+     "title": "An act relating to next steps in transforming Vermont\u2019s education system",
+     "matched": false
+    },
+    {
+     "number": "H 956",
+     "bill_id": 2141655,
+     "title": "An act relating to approval of an amendment to the charter of the City of Burlington relating to the Office of Racial Equity, Inclusion, and Belonging",
+     "matched": false
+    },
+    {
+     "number": "H 957",
+     "bill_id": 2143179,
+     "title": "An act relating to approval of amendments to the charter of the Town of Williston",
+     "matched": false
+    },
+    {
+     "number": "S 3",
+     "bill_id": 1910242,
+     "title": "An act relating to the transfer of property to a trust",
+     "matched": false
+    },
+    {
+     "number": "S 9",
+     "bill_id": 1920775,
+     "title": "An act relating to after-hours access to orders against sexual assault",
+     "matched": false
+    },
+    {
+     "number": "S 12",
+     "bill_id": 1927172,
+     "title": "An act relating to sealing criminal history records",
+     "matched": false
+    },
+    {
+     "number": "S 18",
+     "bill_id": 1935156,
+     "title": "An act relating to licensure of freestanding birth centers",
+     "matched": false
+    },
+    {
+     "number": "S 23",
+     "bill_id": 1934587,
+     "title": "An act relating to the use of synthetic media in elections",
+     "matched": false
+    },
+    {
+     "number": "S 27",
+     "bill_id": 1946202,
+     "title": "An act relating to medical debt relief and excluding medical debt from credit reports",
+     "matched": false
+    },
+    {
+     "number": "S 28",
+     "bill_id": 1946320,
+     "title": "An act relating to access to certain legally protected health care services",
+     "matched": false
+    },
+    {
+     "number": "S 30",
+     "bill_id": 1946080,
+     "title": "An act relating to updating and reorganizing the health insurance statutes in 8 V.S.A. chapter 107",
+     "matched": false
+    },
+    {
+     "number": "S 36",
+     "bill_id": 1948428,
+     "title": "An act relating to the delivery and payment of certain services provided through the Agency of Human Services, services for persons who are incapacitated, and Human Services Board proceedings",
+     "matched": false
+    },
+    {
+     "number": "S 44",
+     "bill_id": 1953552,
+     "title": "An act relating to authorization to enter into certain immigration agreements",
+     "matched": false
+    },
+    {
+     "number": "S 45",
+     "bill_id": 1953620,
+     "title": "An act relating to protection from nuisance suits for agricultural activities",
+     "matched": false
+    },
+    {
+     "number": "S 50",
+     "bill_id": 1956845,
+     "title": "An act relating to increasing the size of solar net metering projects that qualify for expedited registration",
+     "matched": false
+    },
+    {
+     "number": "S 51",
+     "bill_id": 1960015,
+     "title": "An act relating to Vermont income tax exclusions and tax credits",
+     "matched": false
+    },
+    {
+     "number": "S 53",
+     "bill_id": 1960158,
+     "title": "An act relating to certification of community-based perinatal doulas and Medicaid coverage for doula services",
+     "matched": false
+    },
+    {
+     "number": "S 56",
+     "bill_id": 1961584,
+     "title": "An act relating to creating an Office of New Americans",
+     "matched": false
+    },
+    {
+     "number": "S 59",
+     "bill_id": 1964784,
+     "title": "An act relating to amendments to Vermont\u2019s Open Meeting Law",
+     "matched": false
+    },
+    {
+     "number": "S 60",
+     "bill_id": 1964802,
+     "title": "An act relating to establishing the Farm and Forestry Operations Security Special Fund to provide payments for farm and forestry operation losses due to weather conditions",
+     "matched": false
+    },
+    {
+     "number": "S 63",
+     "bill_id": 1964900,
+     "title": "An act relating to modifying the regulatory duties of the Green Mountain Care Board",
+     "matched": false
+    },
+    {
+     "number": "S 64",
+     "bill_id": 1964985,
+     "title": "An act relating to amendments to the scope of practice for optometrists",
+     "matched": false
+    },
+    {
+     "number": "S 69",
+     "bill_id": 1969930,
+     "title": "An act relating to an age-appropriate design code",
+     "matched": false
+    },
+    {
+     "number": "S 71",
+     "bill_id": 1973283,
+     "title": "An act relating to consumer data privacy and online surveillance",
+     "matched": false
+    },
+    {
+     "number": "S 87",
+     "bill_id": 1982259,
+     "title": "An act relating to extradition procedures",
+     "matched": false
+    },
+    {
+     "number": "S 89",
+     "bill_id": 1982501,
+     "title": "An act relating to expanding survivor benefits",
+     "matched": false
+    },
+    {
+     "number": "S 109",
+     "bill_id": 1999439,
+     "title": "An act relating to miscellaneous judiciary procedures",
+     "matched": false
+    },
+    {
+     "number": "S 117",
+     "bill_id": 2006420,
+     "title": "An act relating to wage and hour, unemployment compensation, and workers' compensation",
+     "matched": false
+    },
+    {
+     "number": "S 122",
+     "bill_id": 2009795,
+     "title": "An act relating to economic and workforce development",
+     "matched": false
+    },
+    {
+     "number": "S 123",
+     "bill_id": 2009895,
+     "title": "An act relating to miscellaneous changes to laws related to motor vehicles",
+     "matched": false
+    },
+    {
+     "number": "S 124",
+     "bill_id": 2009663,
+     "title": "An act relating to miscellaneous agricultural subjects",
+     "matched": false
+    },
+    {
+     "number": "S 126",
+     "bill_id": 2009726,
+     "title": "An act relating to health care payment and delivery system reform",
+     "matched": false
+    },
+    {
+     "number": "S 127",
+     "bill_id": 2009863,
+     "title": "An act relating to housing and housing development",
+     "matched": true
+    },
+    {
+     "number": "S 142",
+     "bill_id": 2019744,
+     "title": "An act relating to a pathway to licensure for internationally trained physicians",
+     "matched": false
+    },
+    {
+     "number": "S 157",
+     "bill_id": 2034687,
+     "title": "An act relating to recovery residence certification",
+     "matched": false
+    },
+    {
+     "number": "S 163",
+     "bill_id": 2065847,
+     "title": "An act relating to the role of advanced practice providers in hospital care",
+     "matched": false
+    },
+    {
+     "number": "S 173",
+     "bill_id": 2065827,
+     "title": "An act relating to vocational rehabilitation and apprenticeships",
+     "matched": false
+    },
+    {
+     "number": "S 179",
+     "bill_id": 2065720,
+     "title": "An act relating to the Uniform Disclaimer of Property Interests Act",
+     "matched": false
+    },
+    {
+     "number": "S 181",
+     "bill_id": 2065751,
+     "title": "An act relating to eliminating the requirement for a presentence investigation for imposition of a deferred sentence",
+     "matched": false
+    },
+    {
+     "number": "S 189",
+     "bill_id": 2065760,
+     "title": "An act relating to establishing a process for the elimination of certain hospital services",
+     "matched": false
+    },
+    {
+     "number": "S 193",
+     "bill_id": 2065764,
+     "title": "An act relating to establishing a forensic facility for certain criminal justice-involved persons",
+     "matched": false
+    },
+    {
+     "number": "S 197",
+     "bill_id": 2065776,
+     "title": "An act relating to reform for primary care",
+     "matched": false
+    },
+    {
+     "number": "S 198",
+     "bill_id": 2065743,
+     "title": "An act relating to the regulation of tobacco products and tobacco substitutes",
+     "matched": false
+    },
+    {
+     "number": "S 202",
+     "bill_id": 2065710,
+     "title": "An act relating to plug-in photovoltaic devices",
+     "matched": false
+    },
+    {
+     "number": "S 209",
+     "bill_id": 2065771,
+     "title": "An act relating to prohibiting civil arrest in sensitive locations",
+     "matched": false
+    },
+    {
+     "number": "S 210",
+     "bill_id": 2067474,
+     "title": "An act relating to access to autopsy reports",
+     "matched": false
+    },
+    {
+     "number": "S 212",
+     "bill_id": 2067067,
+     "title": "An act relating to potable water supply and wastewater system connections",
+     "matched": false
+    },
+    {
+     "number": "S 214",
+     "bill_id": 2067167,
+     "title": "An act relating to the provision of prekindergarten education in geographically isolated school districts",
+     "matched": false
+    },
+    {
+     "number": "S 223",
+     "bill_id": 2068439,
+     "title": "An act relating to water quality of the waters of Vermont",
+     "matched": false
+    },
+    {
+     "number": "S 227",
+     "bill_id": 2069303,
+     "title": "An act relating to creating immigration protocols in Vermont schools",
+     "matched": false
+    },
+    {
+     "number": "S 232",
+     "bill_id": 2069432,
+     "title": "An act relating to public libraries and the Department of Libraries",
+     "matched": false
+    },
+    {
+     "number": "S 239",
+     "bill_id": 2072304,
+     "title": "An act relating to the Child Abuse and Neglect Reporting Working Group",
+     "matched": false
+    },
+    {
+     "number": "S 243",
+     "bill_id": 2072521,
+     "title": "An act relating to distributing funds to the Vermont Language Justice Project",
+     "matched": false
+    },
+    {
+     "number": "S 255",
+     "bill_id": 2081787,
+     "title": "An act relating to establishing a pilot Law Enforcement Governance Council in Windham County",
+     "matched": false
+    },
+    {
+     "number": "S 278",
+     "bill_id": 2088917,
+     "title": "An act relating to cannabis",
+     "matched": false
+    },
+    {
+     "number": "S 298",
+     "bill_id": 2092369,
+     "title": "An act relating to voter protections",
+     "matched": false
+    },
+    {
+     "number": "S 313",
+     "bill_id": 2094336,
+     "title": "An act relating to transforming Vermont\u2019s career technical education system",
+     "matched": false
+    },
+    {
+     "number": "S 323",
+     "bill_id": 2101806,
+     "title": "An act relating to miscellaneous agricultural subjects",
+     "matched": false
+    },
+    {
+     "number": "S 325",
+     "bill_id": 2102549,
+     "title": "An act relating to regional planning and Act 250 Tier jurisdiction",
+     "matched": false
+    },
+    {
+     "number": "S 326",
+     "bill_id": 2102712,
+     "title": "An act relating to miscellaneous amendments to laws relating to motor vehicles",
+     "matched": false
+    },
+    {
+     "number": "S 327",
+     "bill_id": 2102643,
+     "title": "An act relating to economic development",
+     "matched": false
+    },
+    {
+     "number": "S 328",
+     "bill_id": 2102577,
+     "title": "An act relating to housing and common interest communities",
+     "matched": true
+    }
+   ]
+  }
+ ],
+ "robots": {
+  "legislature.vermont.gov": {
+   "host": "legislature.vermont.gov",
+   "robots_url": "https://legislature.vermont.gov/robots.txt",
+   "checked_utc": "2026-12-12T22:20:24Z",
+   "verdict": "robots read",
+   "root_allowed": true
+  }
+ },
+ "texts": {
+  "2023-H171": {
+   "number": "H 171",
+   "session": "2023-2024 Session",
+   "title": "An act relating to adult protective services and emergency housing transition",
+   "screened_by": "title screen",
+   "bill_record": "read",
+   "status_date": "2023-06-20",
+   "legiscan_url": "https://legiscan.com/VT/bill/H0171/2023",
+   "state_url": "https://legislature.vermont.gov/bill/status/2024/H.171",
+   "history_last": [
+    {
+     "date": "2023-06-20",
+     "action": "Senate Message:  House proposal of amendment to Senate proposal of amendment concurred in"
+    },
+    {
+     "date": "2023-06-20",
+     "action": "Delivered to the Governor on June 23, 2023"
+    },
+    {
+     "date": "2023-06-20",
+     "action": "Signed by Governor on June 29, 2023"
+    },
+    {
+     "date": "2023-06-20",
+     "action": "House message: Governor approved bill on June 29, 2023"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-02-02",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/BILLS/H-0171/H-0171%20As%20Introduced.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-03-27",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/BILLS/H-0171/H-0171%20As%20passed%20by%20the%20House%20Official.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2023-06-22",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/BILLS/H-0171/H-0171%20As%20Passed%20by%20Both%20House%20and%20Senate%20Official.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2023-06-30",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/ACTS/ACT081/ACT081%20As%20Enacted.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2023-06-30",
+   "url": "https://legislature.vermont.gov/Documents/2024/Docs/ACTS/ACT081/ACT081%20As%20Enacted.pdf",
+   "accessed_utc": "2026-12-12T22:20:45Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "732e7c1c355e7ab311c5876abf0f206275239bf31e7db08cac9b69b03719ea76",
+   "bytes": 264063,
+   "raw_text": "data/raw/bills/ledger/vt/VT_2023_H171.txt",
+   "text_sha256": "313b10ff6e3f0e489c943f2b2d12c1f48c6961839b5f646c7ff7e2d90718fc06",
+   "lines": 1630,
+   "pages": 67
+  },
+  "2023-H543": {
+   "number": "H 543",
+   "session": "2023-2024 Session",
+   "title": "An act relating to Vermont\u2019s adoption of the Social Work Licensure Compact and to emergency housing eligibility documentation",
+   "screened_by": "title screen",
+   "bill_record": "read",
+   "status_date": "2024-04-23",
+   "legiscan_url": "https://legiscan.com/VT/bill/H0543/2023",
+   "state_url": "https://legislature.vermont.gov/bill/status/2024/H.543",
+   "history_last": [
+    {
+     "date": "2024-04-12",
+     "action": "House message: House concurred in Senate proposal of amendment"
+    },
+    {
+     "date": "2024-04-17",
+     "action": "Delivered to the Governor on April 17, 2024"
+    },
+    {
+     "date": "2024-04-23",
+     "action": "Signed by Governor on April 23, 2024"
+    },
+    {
+     "date": "2024-04-25",
+     "action": "House message: Governor approved bill on April 23, 2024"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2024-01-02",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/BILLS/H-0543/H-0543%20As%20Introduced.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-02-23",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/BILLS/H-0543/H-0543%20As%20passed%20by%20the%20House%20Official.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2024-04-15",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/BILLS/H-0543/H-0543%20As%20Passed%20by%20Both%20House%20and%20Senate%20Official.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2024-04-30",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/ACTS/ACT091/ACT091%20As%20Enacted.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2024-04-30",
+   "url": "https://legislature.vermont.gov/Documents/2024/Docs/ACTS/ACT091/ACT091%20As%20Enacted.pdf",
+   "accessed_utc": "2026-12-12T22:21:39Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "0a4f8cb04f4e3a3bb058d4bf13a46e0e58d7abc3e6a1df115af5705fde1e65e4",
+   "bytes": 237568,
+   "raw_text": "data/raw/bills/ledger/vt/VT_2023_H543.txt",
+   "text_sha256": "ebb2c73262b00b0f55f6ef6f628bd85eef5db1e07fc11a3b2687242c61add8eb",
+   "lines": 1152,
+   "pages": 47
+  },
+  "2023-H687": {
+   "number": "H 687",
+   "session": "2023-2024 Session",
+   "title": "An act relating to community resilience and biodiversity protection through land use",
+   "screened_by": "title screen",
+   "bill_record": "read",
+   "status_date": "2024-06-17",
+   "legiscan_url": "https://legiscan.com/VT/bill/H0687/2023",
+   "state_url": "https://legislature.vermont.gov/bill/status/2024/H.687",
+   "history_last": [
+    {
+     "date": "2024-06-17",
+     "action": "Veto of Governor overridden on a roll call Yeas = 21, Nays = 8"
+    },
+    {
+     "date": "2024-06-17",
+     "action": "Rules suspended & messaged to House forthwith, on motion of Senator Baruth"
+    },
+    {
+     "date": "2024-06-17",
+     "action": "Senate Message:  Governor's veto overridden"
+    },
+    {
+     "date": "2024-06-17",
+     "action": "Delivered to Secretary of State on June 25, 2024"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2024-01-08",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/BILLS/H-0687/H-0687%20As%20Introduced.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-04-02",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/BILLS/H-0687/H-0687%20As%20passed%20by%20the%20House%20Official.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2024-05-29",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/BILLS/H-0687/H-0687%20As%20Passed%20by%20Both%20House%20and%20Senate%20Official.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2024-06-27",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/ACTS/ACT181/ACT181%20As%20Enacted.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2024-06-27",
+   "url": "https://legislature.vermont.gov/Documents/2024/Docs/ACTS/ACT181/ACT181%20As%20Enacted.pdf",
+   "accessed_utc": "2026-12-12T22:22:42Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "2e975f498e131f6536512716df55a3c19e541220ea8ce49d8d825ba11705a0f0",
+   "bytes": 559805,
+   "raw_text": "data/raw/bills/ledger/vt/VT_2023_H687.txt",
+   "text_sha256": "4ee3c60c2241438472e27381bbda94fb61a5bd07cf2b29b42072b16901494f69",
+   "lines": 4188,
+   "pages": 171
+  },
+  "2023-S100": {
+   "number": "S 100",
+   "session": "2023-2024 Session",
+   "title": "An act relating to housing opportunities made for everyone",
+   "screened_by": "title screen",
+   "bill_record": "read",
+   "status_date": "2023-05-12",
+   "legiscan_url": "https://legiscan.com/VT/bill/S0100/2023",
+   "state_url": "https://legislature.vermont.gov/bill/status/2024/S.100",
+   "history_last": [
+    {
+     "date": "2023-05-12",
+     "action": "Senate Message:  House proposal of amendment concurred in"
+    },
+    {
+     "date": "2023-05-12",
+     "action": "Delivered to Governor on Tuesday, May 30, 2023"
+    },
+    {
+     "date": "2023-05-12",
+     "action": "Signed by Governor on Monday, June 5, 2023"
+    },
+    {
+     "date": "2023-05-12",
+     "action": "Senate Message:  Signed by Governor June 5, 2023"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-02-22",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/BILLS/S-0100/S-0100%20As%20Introduced.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-04-05",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/BILLS/S-0100/S-0100%20As%20passed%20by%20the%20Senate%20Official.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2023-05-22",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/BILLS/S-0100/S-0100%20As%20Passed%20by%20Both%20House%20and%20Senate%20Official.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2023-06-13",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/ACTS/ACT047/ACT047%20As%20Enacted.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2023-06-13",
+   "url": "https://legislature.vermont.gov/Documents/2024/Docs/ACTS/ACT047/ACT047%20As%20Enacted.pdf",
+   "accessed_utc": "2026-12-12T22:23:37Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "0fd8168d4a730fcb442298f86765c1247d3738fa975a437266c14f4e77d46a78",
+   "bytes": 284650,
+   "raw_text": "data/raw/bills/ledger/vt/VT_2023_S100.txt",
+   "text_sha256": "c7b1f882e5e6f756bdd800a1f7936563d22405722e10152c5b3d6fd23046ff46",
+   "lines": 1849,
+   "pages": 76
+  },
+  "2025-H757": {
+   "number": "H 757",
+   "session": "2025-2026 Session",
+   "title": "An act relating to manufactured homes and limited equity cooperatives",
+   "screened_by": "title screen",
+   "bill_record": "read",
+   "status_date": "2026-05-29",
+   "legiscan_url": "https://legiscan.com/VT/bill/H0757/2025",
+   "state_url": "https://legislature.vermont.gov/bill/status/2026/H.757",
+   "history_last": [
+    {
+     "date": "2026-05-27",
+     "action": "House message: House concurred in Senate proposal of amendment"
+    },
+    {
+     "date": "2026-05-29",
+     "action": "Delivered to the Governor on June 11, 2026"
+    },
+    {
+     "date": "2026-05-29",
+     "action": "Signed by Governor on June 17, 2026"
+    },
+    {
+     "date": "2026-05-29",
+     "action": "House message: Governor approved bill on June 17, 2026"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2026-01-22",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/BILLS/H-0757/H-0757%20As%20Introduced.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2026-03-20",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/BILLS/H-0757/H-0757%20As%20passed%20by%20the%20House%20Official.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2026-06-05",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/BILLS/H-0757/H-0757%20As%20Passed%20by%20Both%20House%20and%20Senate%20Official.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2026-06-19",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT155/ACT155%20As%20Enacted.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2026-06-19",
+   "url": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT155/ACT155%20As%20Enacted.pdf",
+   "accessed_utc": "2026-12-12T22:25:17Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "7efe761494ee72648e5761234e9936ce2c42b1b6f47f9ac48193c549308a0221",
+   "bytes": 123912,
+   "raw_text": "data/raw/bills/ledger/vt/VT_2025_H757.txt",
+   "text_sha256": "624d1bbc05a92574725508fb9270716e10c8d6fde37225c9d0d25a7c30bdaad5",
+   "lines": 294,
+   "pages": 12
+  },
+  "2025-S127": {
+   "number": "S 127",
+   "session": "2025-2026 Session",
+   "title": "An act relating to housing and housing development",
+   "screened_by": "title screen",
+   "bill_record": "read",
+   "status_date": "2025-06-13",
+   "legiscan_url": "https://legiscan.com/VT/bill/S0127/2025",
+   "state_url": "https://legislature.vermont.gov/bill/status/2026/S.127",
+   "history_last": [
+    {
+     "date": "2025-05-30",
+     "action": "Senate Message: Report of Committee of Conference adopted"
+    },
+    {
+     "date": "2025-06-06",
+     "action": "Delivered to Governor on June 6, 2025"
+    },
+    {
+     "date": "2025-06-13",
+     "action": "Signed by Governor on June 12, 2025"
+    },
+    {
+     "date": "2025-06-13",
+     "action": "Senate Message: Signed by Governor June 12, 2025"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-03-17",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/BILLS/S-0127/S-0127%20As%20Introduced.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2025-04-04",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/BILLS/S-0127/S-0127%20As%20passed%20by%20the%20Senate%20Official.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-06-04",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/BILLS/S-0127/S-0127%20As%20Passed%20by%20Both%20House%20and%20Senate%20Official.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2025-06-19",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT069/ACT069%20As%20Enacted.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2025-06-19",
+   "url": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT069/ACT069%20As%20Enacted.pdf",
+   "accessed_utc": "2026-12-12T22:25:56Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "c1355fee42fec6444e1bd8eb37014f3837b671bf107f783811cbb332aa3cbe27",
+   "bytes": 236690,
+   "raw_text": "data/raw/bills/ledger/vt/VT_2025_S127.txt",
+   "text_sha256": "ef0444546a9c0c755c4977d72116d8bcd03d01d0bfb0e23492983a407cb4c55c",
+   "lines": 1436,
+   "pages": 60
+  },
+  "2025-S328": {
+   "number": "S 328",
+   "session": "2025-2026 Session",
+   "title": "An act relating to housing and common interest communities",
+   "screened_by": "title screen",
+   "bill_record": "read",
+   "status_date": "2026-05-29",
+   "legiscan_url": "https://legiscan.com/VT/bill/S0328/2025",
+   "state_url": "https://legislature.vermont.gov/bill/status/2026/S.328",
+   "history_last": [
+    {
+     "date": "2026-05-28",
+     "action": "As passed by Senate and House"
+    },
+    {
+     "date": "2026-05-29",
+     "action": "Delivered to Governor on June 12, 2026"
+    },
+    {
+     "date": "2026-05-29",
+     "action": "Signed by Governor on June 18, 2026"
+    },
+    {
+     "date": "2026-05-29",
+     "action": "Senate Message: Signed by Governor June 18, 2026"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2026-01-29",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/BILLS/S-0328/S-0328%20As%20Introduced.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2026-03-31",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/BILLS/S-0328/S-0328%20As%20passed%20by%20the%20Senate%20Official.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2026-06-05",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/BILLS/S-0328/S-0328%20As%20Passed%20by%20Both%20House%20and%20Senate%20Official.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2026-06-22",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT179/ACT179%20As%20Enacted.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2026-06-22",
+   "url": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT179/ACT179%20As%20Enacted.pdf",
+   "accessed_utc": "2026-12-12T22:26:54Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "1ff17fd907c022a2b6db26b7a91ee0a05380218f325311e68e41919b916cda18",
+   "bytes": 163105,
+   "raw_text": "data/raw/bills/ledger/vt/VT_2025_S328.txt",
+   "text_sha256": "69cfd1429b5bb2fa9588f9878ea6f9c6d5b449cea1c6c3bef301a81a8ec85ba4",
+   "lines": 637,
+   "pages": 26
+  }
+ },
+ "finished_utc": "2026-12-12T22:27:27Z"
+}

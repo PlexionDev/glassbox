@@ -144,3 +144,8 @@ def test_long_text_kept_as_lines_around_quotes(monkeypatch):
     assert ex.splitlines()[0] == "p1 l195: row 195" and ex.splitlines()[-1] == "p2 l1: the act takes effect July 1"
     word = "out" + "reach"  # a word the repository rules keep out of committed text
     assert L._strategy_words(f"an {word} plan") == [word]
+
+
+def test_manifest_text_withholds_the_rule_words():
+    word = "Out" + "reach"
+    assert S.clean({"t": [f"Housing {word} Program"]}) == {"t": [f"Housing {S.WITHHELD} Program"]}

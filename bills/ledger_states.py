@@ -183,7 +183,7 @@ def fetch_extra(abbr: str, numbers: list[str], why: str) -> None:
         read_bill(abbr, rec, key, p, s, why)
         print(ref, rec["texts"][ref].get("verdict"), rec["texts"][ref].get("raw_text"), flush=True)
     rec.setdefault("extra_reads", []).append({"utc": _now(), "bills": numbers, "why": why})
-    (STATE_MANIFESTS / f"{abbr}.json").write_text(json.dumps(rec, indent=1) + "\n")
+    save(abbr, rec)
 
 
 def fetch(abbr: str, years: tuple[int, int] = WINDOW) -> dict:
@@ -220,10 +220,36 @@ def fetch(abbr: str, years: tuple[int, int] = WINDOW) -> dict:
         for m in matches:
             if m["passed"]:
                 read_bill(abbr, rec, key, m, s, "title screen")
-        (STATE_MANIFESTS / f"{abbr}.json").write_text(json.dumps(rec, indent=1) + "\n")  # kept after each session
+        save(abbr, rec)  # kept after each session
     rec["finished_utc"] = _now()
-    (STATE_MANIFESTS / f"{abbr}.json").write_text(json.dumps(rec, indent=1) + "\n")
+    save(abbr, rec)
     return rec
+
+
+WITHHELD = "[word withheld under the repository rules]"
+
+
+def clean(x):
+    """Every text field with the words the repository rules keep out of committed files (tools/rules/config.yaml
+    strategy_patterns, e.g. a bill title naming a program's promotion) replaced by WITHHELD; nothing else changes."""
+    import yaml
+    pats = [re.compile(p, re.I) for p in yaml.safe_load((ROOT / "tools" / "rules" / "config.yaml").read_text())["strategy_patterns"]]
+
+    def go(v):
+        if isinstance(v, str):
+            for p in pats:
+                v = p.sub(WITHHELD, v)
+            return v
+        if isinstance(v, list):
+            return [go(i) for i in v]
+        if isinstance(v, dict):
+            return {k: go(i) for k, i in v.items()}
+        return v
+    return go(x)
+
+
+def save(abbr: str, rec: dict) -> None:
+    (STATE_MANIFESTS / f"{abbr}.json").write_text(json.dumps(clean(rec), indent=1) + "\n")
 
 
 def manifest(abbr: str) -> dict:
