@@ -229,3 +229,8 @@ select { font: inherit; padding: 2px var(--space-1); max-width: 100%; }
 /* Front lane: a state a page does not cover (NotCovered.tsx): a calm, light panel, not an error. */
 .panel-availability { background: #ffffff; border-left: 4px solid var(--color-line); }
 .panel-availability h1, .panel-availability h2 { font-size: 1.15rem; margin: 0 0 var(--space-2); }
+
+/* the offline copy in the site footer (OfflineStatus.tsx) */
+.offline-status { margin: 6px 0 0; }
+.offline-status p { margin: 0; }
+.offline-status-off .offline-line { font-weight: 600; }

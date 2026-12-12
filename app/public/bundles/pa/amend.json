@@ -1,0 +1,202 @@
+{
+ "schema_version": "1.0",
+ "about": "The amendment bench: the paired change in added homes over five years (typical economy) between two versions of a Pennsylvania bill, each a stored full model run.",
+ "method": "Second version minus first, draw by draw over the 5,000 simulated futures both runs share (same seed and draws); P10, P50 and P90 of that difference, rounded to whole homes. Statewide and county figures sum each run's county draws over the five years; district figures use each run's own district draws.",
+ "draws": 5000,
+ "model_code_sha256": "f8f9e6babeabb1b4",
+ "data_date": "2026-12-01",
+ "runs": {
+  "official_hb2186": {
+   "run_id": "427bb443d4de",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types",
+   "scenario": "adu_all_types"
+  },
+  "f5_reach_5000_hb2186": {
+   "run_id": "eaff1a310267",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --reach-population 5000",
+   "scenario": "adu_all_types"
+  },
+  "f5_reach_10000_hb2186": {
+   "run_id": "3d8ed7dfce9d",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --reach-population 10000",
+   "scenario": "adu_all_types"
+  },
+  "f5_reach_20000_hb2186": {
+   "run_id": "24f96dd54d84",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --reach-population 20000",
+   "scenario": "adu_all_types"
+  },
+  "f5_owner_may_require_hb2186": {
+   "run_id": "d66d3c875ff2",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --owner-occupancy may-require",
+   "scenario": "adu_all_types"
+  },
+  "f5_adu_per_lot_2_hb2186": {
+   "run_id": "2a834a4ec745",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --adu-per-lot 2",
+   "scenario": "adu_all_types"
+  },
+  "f5_setbacks_none_hb2186": {
+   "run_id": "9ea97c8e37ec",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --setbacks none",
+   "scenario": "adu_all_types"
+  },
+  "adu_reach_out_noclock": {
+   "run_id": "22cd283cee99",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --adu-headline all_types",
+   "scenario": "adu_all_types"
+  },
+  "adu_min_400": {
+   "run_id": "5b8e48f8af1d",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --set adu_min_size_sqft=400",
+   "scenario": "adu_all_types"
+  },
+  "adu_min_800": {
+   "run_id": "a921e876bd4b",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --set adu_min_size_sqft=800",
+   "scenario": "adu_all_types"
+  },
+  "adu_min_1000": {
+   "run_id": "20679c451bc9",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --set adu_min_size_sqft=1000",
+   "scenario": "adu_all_types"
+  },
+  "official_sb1346": {
+   "run_id": "cecca15c718d",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types",
+   "scenario": "adu_all_types"
+  },
+  "f5_reach_5000_sb1346": {
+   "run_id": "641809c6dad7",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --reach-population 5000",
+   "scenario": "adu_all_types"
+  },
+  "f5_reach_10000_sb1346": {
+   "run_id": "00ae47069709",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --reach-population 10000",
+   "scenario": "adu_all_types"
+  },
+  "f5_reach_20000_sb1346": {
+   "run_id": "b91a2e190c9a",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --reach-population 20000",
+   "scenario": "adu_all_types"
+  },
+  "f5_owner_may_require_sb1346": {
+   "run_id": "5033629fbe95",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --owner-occupancy may-require",
+   "scenario": "adu_all_types"
+  },
+  "f5_adu_per_lot_2_sb1346": {
+   "run_id": "b63ce0551f89",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --adu-per-lot 2",
+   "scenario": "adu_all_types"
+  },
+  "f5_setbacks_none_sb1346": {
+   "run_id": "5649c37b4f63",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --setbacks none",
+   "scenario": "adu_all_types"
+  },
+  "official_hb2185": {
+   "run_id": "8766ba205297",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market",
+   "scenario": "missing_middle_benchmark"
+  },
+  "f5_reach_statewide_hb2185": {
+   "run_id": "0e1656eb5bf2",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market",
+   "scenario": "missing_middle_benchmark"
+  },
+  "f5_reach_5000_hb2185": {
+   "run_id": "0cc5844ef837",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --reach-population 5000",
+   "scenario": "missing_middle_benchmark"
+  },
+  "f5_reach_10000_hb2185": {
+   "run_id": "469c3c0c473d",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --reach-population 10000",
+   "scenario": "missing_middle_benchmark"
+  },
+  "f5_reach_20000_hb2185": {
+   "run_id": "5385e382146d",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --reach-population 20000",
+   "scenario": "missing_middle_benchmark"
+  },
+  "f5_parking_cap_0p5_hb2185": {
+   "run_id": "a02872c446e6",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --parking-cap 0.5",
+   "scenario": "missing_middle_benchmark"
+  },
+  "f5_parking_cap_1_hb2185": {
+   "run_id": "4c734fbc4d8f",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --parking-cap 1",
+   "scenario": "missing_middle_benchmark"
+  },
+  "f5_parking_cap_2_hb2185": {
+   "run_id": "89b00e08b2c1",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --parking-cap 2",
+   "scenario": "missing_middle_benchmark"
+  },
+  "f5_max_stories_1_hb2185": {
+   "run_id": "47acbc2f7afb",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --max-stories 1",
+   "scenario": "missing_middle_benchmark"
+  },
+  "f5_max_stories_2_hb2185": {
+   "run_id": "91ce48101c96",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --max-stories 2",
+   "scenario": "missing_middle_benchmark"
+  },
+  "f5_max_stories_4_hb2185": {
+   "run_id": "d7b7c9551229",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --max-stories 4",
+   "scenario": "missing_middle_benchmark"
+  },
+  "f5_hearing_0p8_hb2185": {
+   "run_id": "1e29738c7cf8",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --by-right hearing --relief-odds 0.8",
+   "scenario": "missing_middle_benchmark"
+  },
+  "f5_local_review_0p02_hb2185": {
+   "run_id": "0b4eb9bc137c",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --design-standards local_review --design-premium 0.02",
+   "scenario": "missing_middle_benchmark"
+  }
+ },
+ "bills": {
+  "hb2186": {
+   "number": "HB 2186",
+   "title": "Amends Title 53 (Municipalities Generally): adds Chapter 63, Accessory Dwelling Units",
+   "chamber": "House",
+   "prime_sponsor": "Rep. John Inglis (House District 38)",
+   "printers_number": 3373,
+   "outcome": "died at the end of the 2025 to 2026 session; analyzed as a proposal",
+   "status_as_of": "2026-12-01",
+   "page": "https://www.palegis.us/legislation/bills/2025/hb2186"
+  },
+  "sb1346": {
+   "number": "SB 1346",
+   "title": "Amends the Pennsylvania Municipalities Planning Code (Act 247 of 1968): definitions, subdivision ordinances, zoning; adds section 603.2, Accessory Dwelling Units",
+   "chamber": "Senate",
+   "prime_sponsor": "Sen. Greg Rothman (Senate District 34)",
+   "printers_number": 1747,
+   "outcome": "died at the end of the 2025 to 2026 session; analyzed as a proposal",
+   "status_as_of": "2026-12-01",
+   "page": "https://www.palegis.us/legislation/bills/2025/sb1346"
+  },
+  "hb2185": {
+   "number": "HB 2185",
+   "title": "Amends Title 53 (Municipalities Generally): adds Chapter 6, Special Provisions Relating to Ordinances (duplex, triplex and quadplex housing)",
+   "chamber": "House",
+   "prime_sponsor": "Rep. John Inglis (House District 38)",
+   "printers_number": 2841,
+   "outcome": "died at the end of the 2025 to 2026 session; analyzed as a proposal",
+   "status_as_of": "2026-12-01",
+   "page": "https://www.palegis.us/legislation/bills/2025/hb2185"
+  }
+ },
+ "pairs": {},
+ "pair_files": [
+  "amend_pairs/adu_all_types_00.json",
+  "amend_pairs/missing_middle_benchmark_00.json"
+ ]
+}

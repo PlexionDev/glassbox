@@ -1,0 +1,14 @@
+{
+  "name": "Glassbox Housing",
+  "short_name": "Glassbox",
+  "description": "An open, glass-box model of housing legislation. Every number traceable. Works offline once installed.",
+  "start_url": "./workspace/?state=PA",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    { "src": "icons/glassbox-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/glassbox-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

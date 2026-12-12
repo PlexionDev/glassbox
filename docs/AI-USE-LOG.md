@@ -1966,3 +1966,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-12-12 | Claude Code / Claude Opus 5.5 | Merged f6/maphonest (D-519) into f5/build; make test gated by merge5 | Branch reviewed; tests and golden green on the merge |
 | 2026-12-12 | Claude Code / Claude Opus 5.5 | Merged f6/headline (D-486) into f5/build; make test gated by merge5 | Branch reviewed; tests and golden green on the merge |
 | 2026-12-12 | Claude Code / Claude Opus 5.5 | Merged f6/polish (D-487) into f5/build; make test gated by merge5 | Branch reviewed; tests and golden green on the merge |
+| 2026-12-12 | Claude Code / Claude Opus 5.5 | Built the amendment bench, the housing impact note download and the offline copy (D-539, f7/amend) | Targeted tests green; merge gate runs make test |
