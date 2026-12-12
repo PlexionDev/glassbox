@@ -139,7 +139,7 @@ Assumption files: <span class="n" data-src="run" data-path="/assumptions_version
 
 ## Reproduce and edit
 
-Downturn ranges are not widened for past bust years: that step used data kept back for later tests of the model. Reproduce: run <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">34b316278dd0</span></code>, model code <code><span class="n" data-src="run" data-path="/reproduce/model_code_sha256" data-rule="str">f8f9e6babeabb1b4</span></code>: <code><span class="n" data-src="run" data-path="/reproduce/command" data-rule="str">make setup &amp;&amp; make data-live &amp;&amp; node cli/run.ts --state 33</span></code>.
+Downturn ranges are not widened for past bust years: that step used data kept back for later tests of the model. The command that made this run (run <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">34b316278dd0</span></code>, model code <code><span class="n" data-src="run" data-path="/reproduce/model_code_sha256" data-rule="str">f8f9e6babeabb1b4</span></code>): <code><span class="n" data-src="run" data-path="/reproduce/command" data-rule="str">make setup &amp;&amp; make data-live &amp;&amp; node cli/run.ts --state 33</span></code>. To reproduce offline: make setup &amp;&amp; make data &amp;&amp; make app &amp;&amp; make repro-check (docs/REPLICATION.md).
 
 Data mode: <span class="n" data-src="run" data-path="/reproduce/data_mode" data-rule="str">mixed</span>. <span class="n" data-src="run" data-path="/reproduce/note" data-rule="str">Live downloads can change when publishers revise data; the table checksums show whether yours match.</span>
 

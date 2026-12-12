@@ -756,14 +756,22 @@ def headline(c: Ctx, r: str, base: str, subject: list[Seg], noun: str = "more ho
 DOWNTURN_NOTE = "Downturn ranges are not widened for past bust years: that step used data kept back for later tests of the model."
 
 
-def reproduce_line(c: Ctx, full_href: str | None) -> list[Seg]:
+OFFLINE_REPRODUCE = "make setup && make data && make app && make repro-check"  # docs/REPLICATION.md; app/lib/answers.ts
+OFFLINE_STATES = ("42", "33")
+
+
+def reproduce_line(c: Ctx, full_href: str | None, state: str = "42") -> list[Seg]:
     # D-336: a labelled range layer's label (and its sum note) goes with every range, read from the run (baseline.ranges);
     # D-345: production runs use freeze-3's ranges everywhere (one range model) and carry no ranges block, so no label
     g = c.s["run"].data.get("baseline", {}).get("ranges")
     lab: list[Seg] = ([c.n("run", "/baseline/ranges/label", "str"), " "] if g else [DOWNTURN_NOTE, " "]) + ([c.n("run", "/baseline/ranges/sum_note", "str"), " "] if g and "sum_note" in g else [])
-    segs: list[Seg] = [*lab, "Reproduce: run ", c.n("run", "/run_id", "str", code=True), ", model code ",
-                       c.n("run", "/reproduce/model_code_sha256", "str", code=True), ": ",
-                       c.n("run", "/reproduce/command", "str", code=True), "."]
+    # lane f6/headline (coordinator): the run's recorded command is provenance (R14 ties it to the run), labelled as such;
+    # the offline route docs/REPLICATION.md documents goes beside it where one exists
+    offline: list[Seg] = ([" To reproduce offline: " + OFFLINE_REPRODUCE + " (docs/REPLICATION.md)."] if state in OFFLINE_STATES
+                          else [" There is no offline route for this state yet."])
+    segs: list[Seg] = [*lab, "The command that made this run (run ", c.n("run", "/run_id", "str", code=True), ", model code ",
+                       c.n("run", "/reproduce/model_code_sha256", "str", code=True), "): ",
+                       c.n("run", "/reproduce/command", "str", code=True), ".", *offline]
     if full_href:
         segs += [" Show the math, editable assumptions and sources: ", Link("full brief", full_href), "."]
     return segs
@@ -1792,7 +1800,7 @@ def build(spec: Spec, sources: dict[str, Src], rels: dict[str, str]) -> tuple[Do
     brief.add("ul", limits)
     brief.add("p", conditions_line(c))
     brief.add(*panel_brief)
-    brief.add("p", reproduce_line(c, full_href), "meta")
+    brief.add("p", reproduce_line(c, full_href, spec.state), "meta")
 
     full = Doc(title, rels, "full")
     full.add("p", meta, "meta")
@@ -1855,7 +1863,7 @@ def build(spec: Spec, sources: dict[str, Src], rels: dict[str, str]) -> tuple[Do
     full.add("table", *sources_table(c))
     full.add("p", ["Assumption files: ", *join([c.text("run", f"/assumptions_versions/{j}") for j in range(len(c.s['run'].v('/assumptions_versions')))]), "."])
     full.add("h2", ["Reproduce and edit"])
-    full.add("p", reproduce_line(c, None))
+    full.add("p", reproduce_line(c, None, spec.state))
     # D-463 (R16): the editable-assumptions line joins the data-mode paragraph, so the full brief keeps its page limit
     # with the downturn note (D-458) beside the reproduce line
     full.add("p", ["Data mode: ", c.text("run", "/reproduce/data_mode"), ". ", c.text("run", "/reproduce/note"), " ",
@@ -2172,7 +2180,7 @@ def not_available_docs(c: Ctx, spec: Spec, rels: dict[str, str], i: int, st: str
         d.add("p", head, "headline")
         d.add("h2", ["Limits"])
         d.add("ul", lims)
-        d.add("p", reproduce_line(c, "full.html"), "meta")
+        d.add("p", reproduce_line(c, "full.html", spec.state), "meta")
         docs.append(d)
     return docs[0], docs[1]
 
@@ -2213,7 +2221,7 @@ def build_state(c: Ctx, spec: Spec, rels: dict[str, str]) -> tuple[Doc, Doc]:
     brief.add("ul", limits)
     brief.add("p", conditions_line(c))
     brief.add("p", decisive_line(c, spec, r, None))  # D-271 (A5): one line; the panel is in the full brief
-    brief.add("p", reproduce_line(c, "full.html"), "meta")
+    brief.add("p", reproduce_line(c, "full.html", spec.state), "meta")
 
     full = Doc(title, rels, "full")
     full.add("p", meta_line(c, spec), "meta")
@@ -2265,7 +2273,7 @@ def build_state(c: Ctx, spec: Spec, rels: dict[str, str]) -> tuple[Doc, Doc]:
     full.add("table", *sources_table(c))
     full.add("p", ["Assumption files: ", *join([c.text("run", f"/assumptions_versions/{j}") for j in range(len(c.s['run'].v('/assumptions_versions')))]), "."])
     full.add("h2", ["Reproduce and edit"])
-    full.add("p", reproduce_line(c, None))
+    full.add("p", reproduce_line(c, None, spec.state))
     full.add("p", ["Data mode: ", c.text("run", "/reproduce/data_mode"), ". ", c.text("run", "/reproduce/note")])
     for blk in editable():
         full.add(*blk)

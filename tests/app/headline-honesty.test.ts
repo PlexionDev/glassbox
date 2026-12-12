@@ -212,6 +212,15 @@ test("7. the comparison page offers the offline reproduce route, never make data
     }
   }
   assert.ok(read("docs/REPLICATION.md").includes(`\`${OFFLINE_REPRODUCE}\``));
+  // the briefs keep the run's recorded command as provenance, labelled, with the offline route beside it
+  assert.ok(read("pipeline/briefs.py").includes(`OFFLINE_REPRODUCE = "${OFFLINE_REPRODUCE}"`));
+  for (const f of generated().filter((x) => /\/(brief|full)\.md$/.test(x))) {
+    const t = strip(read(f)).replace(/&amp;/g, "&");
+    if (!t.includes("make data-live")) continue;
+    assert.match(t, /The command that made this run \(run /, f);
+    assert.ok(t.includes(`To reproduce offline: ${OFFLINE_REPRODUCE} (docs/REPLICATION.md).`) || t.includes("There is no offline route for this state yet."), f);
+    assert.doesNotMatch(t, /Reproduce: run /, f);
+  }
   assert.match(read("app/src/components/Compare.tsx"), /reproduceLine\(answers\.runs\[c\.run\]!, answers\.state_fips\)/);
 });
 
@@ -234,4 +243,15 @@ test("8. a hearing card per Pennsylvania bill: one figure with its label, what i
     const pdf = join(ROOT, `docs/generated/hearing-cards/${bill}.pdf`);
     if (existsSync(pdf)) assert.equal((readFileSync(pdf, "latin1").match(/\/Type\s*\/Page\b/g) ?? []).length, 1, `${bill}.pdf pages`);
   }
+});
+
+// -------------------------------------------------------------------------------------------------- Paul's ruling 5
+test("no dead Pennsylvania bill is called pending in its definition or the run's own words", () => {
+  for (const n of readdirSync(join(ROOT, "bills/definitions"))) {
+    const t = read(`bills/definitions/${n}`);
+    assert.doesNotMatch(t, /\bbill is pending\b|\bpending bill\b/i, n);
+  }
+  assert.doesNotMatch(read("cli/run.ts"), /SB 1346 is a pending bill/);
+  const sb = strip(read("docs/generated/pa-sb1346/full.md"));
+  assert.match(sb, /\(E-080; the bill died at the end of the 2025 to 2026 session; analyzed as a proposal\)|\(the bill died at the end of the 2025 to 2026 session; analyzed as a proposal\)/);
 });
