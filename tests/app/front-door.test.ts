@@ -78,8 +78,10 @@ test("Full result: the workspace with state, policy and economy where it carries
   assert.equal(fullResult("/", "PA", answersFor("PA").choices.find((c) => c.id === "hb2186")!, "downturn").href, "/workspace/?state=PA&geo=state&policy=hb2186&economy=downturn");
   assert.equal(fullResult("/", "NH", answersFor("NH").choices.find((c) => c.id === "adu")!, "typical").href, "/workspace/?state=NH&geo=state&policy=adu");
   assert.equal(fullResult("/", "PA", null, "typical").href, "/workspace/?state=PA&geo=state");
-  // D-452: New Hampshire's single-stair choice was retired (D-439, already state law); Kansas's fees below cover the guided answer
-  assert.equal(fullResult("/", "KS", answersFor("KS").choices.find((c) => c.id === "fees")!, "expansion").href, "/guided/?state=KS&choice=fees&economy=expansion");
+  // D-535: every state the site index lists opens in the workspace (Kansas included); a state with results but no
+  // workspace pages (hasPages false) still opens the guided answer
+  assert.equal(fullResult("/", "KS", answersFor("KS").choices.find((c) => c.id === "fees")!, "expansion").href, "/workspace/?state=KS&geo=state&policy=fees&economy=expansion");
+  assert.equal(fullResult("/", "KS", answersFor("KS").choices.find((c) => c.id === "fees")!, "expansion", false).href, "/guided/?state=KS&choice=fees&economy=expansion");
   assert.equal(fullResult("/", "TX", null, "typical").href, "/national/?show=TX");
   assert.equal(fullResult("/", "US", null, "typical").href, "/national/");
 });
