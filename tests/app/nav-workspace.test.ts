@@ -39,8 +39,10 @@ test("the guided answer's link carries the state, the bill or reform and the eco
   // a reform the workspace does not carry opens the state at current law, and says so
   const ss = workspaceLink("NH", "single_stair", "typical")!;
   assert.equal(ss.carried, false); assert.equal(parseView(ss.query, 2031).policy, "current");
-  // states the workspace does not cover get no workspace link (the guided answer sends them to the national map)
-  for (const st of ["IN", "KS", "OK"]) assert.equal(workspaceLink(st, "adu", "typical"), null);
+  // D-535: every state with bill and reform results opens in the workspace (the senator's and funder's ask); Montana,
+  // held back as a sealed test, gets no workspace link (the guided answer sends it to the national map)
+  for (const st of ["IN", "KS", "OK"]) assert.equal(workspaceLink(st, "adu", "typical")!.query, `?state=${st}&geo=state&policy=adu`);
+  assert.equal(workspaceLink("MT", "adu", "typical"), null);
   const g = src("src", "components", "GuidedAnswer.tsx");
   assert.match(g, /Open in the workspace/);
   assert.match(g, /national\/\?show=/);

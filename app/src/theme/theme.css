@@ -61,6 +61,8 @@ h3 { margin: var(--space-3) 0 var(--space-1); font-size: 1rem; }
 .option-title { font-weight: 600; display: block; }
 .option-detail { display: block; font-size: var(--font-size-small); color: var(--color-muted); }
 .step-note { font-size: var(--font-size-small); color: var(--color-muted); margin: var(--space-2) 0 0; }
+/* D-535: the calm-and-bust and data-grade tables: the explanation under a row heading reads as plain text */
+.range-hold th .step-note, .data-grade th .step-note { font-weight: normal; }
 
 /* Answer card */
 .answer { border: 2px solid var(--color-accent); border-radius: var(--radius); padding: var(--space-3) var(--space-4); margin: var(--space-4) 0; }

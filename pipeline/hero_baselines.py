@@ -66,7 +66,18 @@ def main() -> None:
     # it into an output). The freeze regeneration moves docs/generated/runs aside and passes its moved-aside copy, so the
     # record's published_reproduced reads the same in a rebuild from nothing as in place.
     ap.add_argument("--published", default=None, help="folder of the published extracts to compare with (default docs/generated/runs)")
+    ap.add_argument("--only", default=None, help="comma-separated state abbreviations (D-535): run, compare and write only "
+                    "these; Montana is refused (sealed), and the check record is left as it is")
     a = ap.parse_args()
+    codes = dict(CODE)
+    if a.only is not None:
+        want = [s.strip().upper() for s in a.only.split(",") if s.strip()]
+        if "MT" in want:
+            raise SystemExit("--only: Montana is held back and sealed; its run file is never read or written here")
+        bad = [s for s in want if s not in CODE]
+        if bad:
+            raise SystemExit(f"--only: unknown states {bad}")
+        codes = {s: CODE[s] for s in want}
     runs_dir = Path(a.runs) if Path(a.runs).is_absolute() else ROOT / a.runs
     check_dir = Path(a.check) if Path(a.check).is_absolute() else ROOT / a.check
     if a.run:
@@ -78,11 +89,11 @@ def main() -> None:
             return subprocess.run(["node", "cli/run.ts", "--state", code, "--sensitivity", "skip", "--out-dir", str(runs_dir)],
                                   cwd=ROOT, capture_output=True).returncode
         with ThreadPoolExecutor(4) as ex:
-            bad = [c for c, rc in zip(CODE.values(), ex.map(one, CODE.values())) if rc]
+            bad = [c for c, rc in zip(codes.values(), ex.map(one, codes.values())) if rc]
         if bad:
             raise SystemExit(f"runs failed for state codes {bad}")
     rows, written = [], []
-    for abbr, code in sorted(CODE.items()):
+    for abbr, code in sorted(codes.items()):
         f5 = runs_dir / f"run_{code}.json"
         raw = f5.read_bytes()
         r5 = json.loads(raw)
@@ -136,6 +147,9 @@ def main() -> None:
             pub.write_text(json.dumps(ext, indent=1, ensure_ascii=False) + "\n")
             written.append(abbr)
         rows.append(row)
+    if a.only is not None:  # a partial publish leaves the all-states check record untouched (it is not read either)
+        print(f"{len(rows)} states (--only); flagged {[r['abbr'] for r in rows if r['flagged']] or 'none'}; written {len(written)}: {', '.join(written)}")
+        return
     RECORD.parent.mkdir(parents=True, exist_ok=True)
     RECORD.write_text(json.dumps({
         "decision": "Paul, 2026-10-25: re-run the other 49 states' current-law baselines at 5,000 draws at model-freeze-3 and publish them",

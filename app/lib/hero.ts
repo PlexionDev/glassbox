@@ -174,10 +174,11 @@ export function coverageLine(sc: ScorecardLike | null): string | null {
  * national map for a state with its current-law path only, or before a state is chosen. `note` says where, for the
  * button's description.
  */
-export function fullResult(base: string, state: string, c: Choice | null, e: Economy): { href: string; note: string; kind: "workspace" | "guided" | "national" } {
+export function fullResult(base: string, state: string, c: Choice | null, e: Economy, hasPages = true): { href: string; note: string; kind: "workspace" | "guided" | "national" } {
   const econ = e !== "typical" ? `&economy=${e}` : "";
   if (state === "US") return { href: `${base}national/`, note: "Opens the national map: every state's current-law path in a table.", kind: "national" };
-  const policies = POLICIES_BY_STATE[state] as string[] | undefined;
+  // D-535: every state with bill and reform results opens in the workspace (hasPages: the site index lists it)
+  const policies = hasPages ? POLICIES_BY_STATE[state] as string[] | undefined : undefined;
   if (policies && (!c || policies.includes(c.id))) {
     return { href: `${base}workspace/?state=${state}&geo=state${c ? `&policy=${c.id}` : ""}${econ}`, note: "Opens the workspace with this state, bill or reform and economy: permit history, five-year ranges, the map and every district.", kind: "workspace" };
   }
