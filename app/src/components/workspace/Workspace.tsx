@@ -19,7 +19,7 @@ import { ECONOMY_LABEL, TOD_LAND_PRICE, zoningLine, type AnswersFile, type Choic
 import type { Bundle, Chamber } from "../../../lib/contract.ts";
 import { fetchReader, loadBundle } from "../../../lib/loader.ts";
 import { formatCount } from "../../../lib/stats.ts";
-import { DISTRICT_CAVEAT, showDistrictCaveat, statFor } from "../../../lib/select.ts";
+import { DISTRICT_CAVEAT, DISTRICT_SPLIT_LINE, showDistrictCaveat, statFor } from "../../../lib/select.ts";
 import {
   E191_NOTE, MAP_LEVELS, MEASURES, NOT_AVAILABLE, REACH_READINGS, UNCERTAIN_REACH, WORKSPACE_STATES, areaCsv, levelsFor, nhAreaRows, paAreaRows, panelSources, reachOf, stateRows,
   type AreaRow, type HeroFile, type MapLevel, type Measure, type Place, type StateAbbr,
@@ -276,7 +276,7 @@ function WorkspaceView() {
   const districtNote = district ? st === "PA"
     ? view.policy === "tod"
       ? "District figures: each county's simulated transit homes are split over its district parts by the homes near major stops, the same basis as the funnel, so a district with no station area gets none."
-      : "District figures: each county's simulated homes are split over its district parts by where homes were built, as in the published district results."
+      : DISTRICT_SPLIT_LINE
     : `${plainCodes((nhB.manifest.note ?? "").split(". ")[0] ?? "")}.${showDistrictCaveat(nhB.manifest) ? ` ${plainCodes(DISTRICT_CAVEAT)}.` : ""}`
     : null;
 

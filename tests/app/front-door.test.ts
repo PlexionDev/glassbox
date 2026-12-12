@@ -86,7 +86,10 @@ test("Full result: the workspace with state, policy and economy where it carries
 
 test("the heat-topo surface replaces the columns: one smooth relief, its legend says what height and colour mean (front lane)", () => {
   const src = read("app/src/components/hero/FrontDoor.tsx");
-  assert.match(src, /Height and color show the middle estimate per square mile, smoothed between areas\. Each area's range is in its reading\./);
+  // D-519: in a state the colour is the bill's added homes in each area, never per square mile; the national view says its own
+  assert.match(src, /Height and color show the homes \$\{!choice \? "the bill" : choice\.kind === "bill" \? choiceName\(choice\) : `the \$\{choiceName\(choice\)\}`\} would add in each \$\{levelLabel\.one\}: the middle estimate in its reading, not how built-up it is\. Where it adds none or almost none the map stays flat and uncolored\./);
+  assert.match(src, /Height and color show each state's current-law path per square mile, smoothed between states\./);
+  assert.doesNotMatch(src, /middle estimate per square mile/);
   assert.doesNotMatch(src, /fill-extrusion|columnFootprint|COLUMN_RADIUS_KM|ViewToggle|topDown/, "no towers and no 3D or top-down toggle");
   assert.match(src, /view: null/, "an old view=top link opens the one view and drops it from the address");
   assert.match(src, /type: "color-relief"/);

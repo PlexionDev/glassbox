@@ -8,6 +8,20 @@ export function showDistrictCaveat(m: { allocation_experiment?: string }): boole
   return !(ADOPTED_DISTRICT_SPLIT !== "" && m.allocation_experiment === ADOPTED_DISTRICT_SPLIT);
 }
 
+/**
+ * D-519: how district figures are made under the adopted split (E-181, D-269), in one string for every surface: the
+ * district bundles' note (app/scripts/build-bundles.ts districtNote), the 3D map's district card and "How was this made?",
+ * the workspace and the written outputs. The code that makes them is cli/district-increments.ts with
+ * cli/district-split-e181.ts: each county's draw is split by where homes were built (Census building permits by place;
+ * D-461's 2020 census block populations only spread a place's share over the districts its blocks fall in), with an
+ * allocation error drawn per district, so a district's range is its own and medians do not add.
+ */
+export const DISTRICT_SPLIT = "each county's added homes, draw by draw, shared out to its districts by where homes were built in the county in recent years (Census building permits by place), with a range from how far that rule missed in an earlier period, so each range is the district's own and districts add to the state total in every draw; district medians do not add to the state median.";
+/** D-519: what that split does not do. */
+export const DISTRICT_SPLIT_LIMIT = "Homes are placed by where building happened before, not where eligible lots or transit stops are.";
+/** D-519: the sentence the app shows. */
+export const DISTRICT_SPLIT_LINE = `District figures: ${DISTRICT_SPLIT} ${DISTRICT_SPLIT_LIMIT}`;
+
 /** Selectors: turn a validated bundle into the rows the pages show. */
 import { CHAMBERS, type Bundle, type Chamber, type DifferenceDef, type DistrictDetail, type DistrictScenarioStat, type LongRangeDistrict, type Summary } from "./contract.ts";
 import { summarize } from "./stats.ts";

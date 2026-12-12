@@ -6,9 +6,9 @@
  *       gently pitched map (no basemap, no tile server: Census boundaries from app/public/hero). With no state in the
  *       address the map opens on the United States with Pennsylvania already in the State menu, holds for two seconds
  *       and flies into Pennsylvania; touching any control first stops that. A state or bill in the address opens
- *       there at once. The surface's height and colour show the middle estimate per square mile, smoothed between
- *       areas: every state's current-law path on the national view, and the chosen bill or reform's added homes per
- *       county or district in a state (heatSurface.ts). No single tower stands for an area, so nothing looks more exact
+ *       there at once. The surface's height and colour show every state's current-law path per square mile on the
+ *       national view, and in a state the chosen bill or reform's added homes in each county or district, never per
+ *       square mile and never above an area's own figure (D-519; heatSurface.ts). No single tower stands for an area, so nothing looks more exact
  *       than the ranges it comes from; each area's median and range are in its reading. Pointing at an area outlines
  *       it and names it (state, county, House or Senate district with its member); a tap or click opens its reading.
  *       "Full result" opens the workspace with the state, policy and economy in its address (the guided answer, or
@@ -37,6 +37,7 @@ import {
   type AreaSet, type HeroBundle, type Level,
 } from "../../../lib/hero.ts";
 import { membersFor } from "../../../lib/members.ts";
+import { DISTRICT_SPLIT_LINE } from "../../../lib/select.ts";
 import { heroMapColors } from "../../theme/map-colors.ts";
 import { useAnswers, useStateIndex } from "../useAnswers.ts";
 import { fiscalFolderOf, statesWithPages } from "../../../lib/coverage.ts";
@@ -58,7 +59,7 @@ import { FREEZE } from "../../../lib/freeze.ts";
 import { DistrictMembers, StateMembers, useMembersRecord } from "../DistrictMembers.tsx";
 import { labelCanvas } from "../mapA11y.ts";
 import { SITE_LINKS } from "../siteLinks.ts";
-import { fieldMax, heatField, heatGrid, heatSurface, putSurface, registerHeatProtocol, reliefColor, tileUrl, type HeatGrid } from "./heatSurface.ts";
+import { fieldMax, heatField, heatGrid, heatSurface, nearZeroOff, putSurface, registerHeatProtocol, reliefColor, tileUrl, type HeatGrid } from "./heatSurface.ts";
 
 const BASE = import.meta.env.BASE_URL;
 export { TAGLINE } from "../tagline.ts";
@@ -511,19 +512,20 @@ export function FrontDoor() {
     putSurface("us", heatSurface(g.grid, f, fieldMax(f)));
     return "us";
   }, [geo, rows, statePoints, gridFor]);
-  /** A state's surface for one choice: added homes per square mile by area, on one scale for every choice here. */
+  /** A state's surface for one choice (D-519): each area's added homes (the middle estimate in its reading), not per
+   *  square mile, never drawn above the area's own figure, near-zero areas flat; on one scale for every choice here. */
   const stateSurface = useCallback((c: Choice, e: Economy, l: Level, set: AreaSet): string | null => {
     if (!sets || !set.figures.size) return null;
     const fc = areaGeo[l];
     const g = gridFor(`${sel}|${l}`, fc, 0.5);
-    const values = (s: AreaSet) => g.ids.map((id) => { const q = s.figures.get(id)?.q; const km2 = points[l].get(id)?.km2 ?? 0; return q && km2 > 0 ? q.p50 / km2 : 0; });
+    const values = (s: AreaSet) => nearZeroOff(g.ids.map((id) => s.figures.get(id)?.q?.p50 ?? 0));
     // one scale per state and level, shared by every bill and reform there (typical economy), so heights compare
-    if (g.scale === undefined) g.scale = Math.max(0, ...choices.map((x) => fieldMax(heatField(g.grid, values(sets.mk(x, "typical", l))))));
-    const f = heatField(g.grid, values(set));
+    if (g.scale === undefined) g.scale = Math.max(0, ...choices.map((x) => fieldMax(heatField(g.grid, values(sets.mk(x, "typical", l)), true))));
+    const f = heatField(g.grid, values(set), true);
     const key = `${sel}-${c.id}-${e}-${l}`.replace(/[^\w-]/g, "");
     putSurface(key, heatSurface(g.grid, f, Math.max(g.scale, fieldMax(f))));
     return key;
-  }, [sets, areaGeo, gridFor, sel, points, choices]);
+  }, [sets, areaGeo, gridFor, sel, choices]);
 
   // ---------------------------------------------------------------- the director: runs the sequence for each change
   const tween = useCallback((ms: number, g: number, fn: (p: number) => void) => new Promise<boolean>((resolve) => {
@@ -757,7 +759,9 @@ export function FrontDoor() {
   const pickerNote = sel === "US" ? "Choose a state first" : pages ? null : `No bill or reform results for ${stateName}`;
   /** The State menu shows Pennsylvania during the hold, before the address names it. */
   const menuState = holding && sel === "US" ? HOME_STATE : sel;
-  const legendLine = "Height and color show the middle estimate per square mile, smoothed between areas. Each area's range is in its reading.";
+  // D-519: what the colour means, in plain words (the bill views and the national view show different things)
+  const legendLine = `Height and color show the homes ${!choice ? "the bill" : choice.kind === "bill" ? choiceName(choice) : `the ${choiceName(choice)}`} would add in each ${levelLabel.one}: the middle estimate in its reading, not how built-up it is. Where it adds none or almost none the map stays flat and uncolored. Edges are softened, never above an area's own figure nor more than a quarter below it; each area's range is in its reading.`;
+  const legendLineUS = "Height and color show each state's current-law path per square mile, smoothed between states. Each state's range is in its reading.";
   const card = (
     <section className="hero-prompt hero-card" data-shown={flat ? true : !(panelShown && answer) && !status} aria-labelledby="hero-card-title">
       <h2 className="hero-kicker" id="hero-card-title">{sel === "US" ? "Start with a state" : stateName}</h2>
@@ -838,7 +842,7 @@ export function FrontDoor() {
       ) : (
         <div className="hero-stage" data-first={readParam("bill") ? "answer" : "map"}>
           <div ref={el} className="hero-map" role="group"
-            aria-label={sel === "US" ? "Map of the United States, its surface raised by each state's current-law five-year path per square mile." : `Map of ${stateName}${choice && drawable ? ` ${levelLabel.label.toLowerCase()}, its surface raised by the median added homes per square mile under ${choiceName(choice)}. Find a ${levelLabel.one} lists every area with its figure` : ""}.`} />
+            aria-label={sel === "US" ? "Map of the United States, its surface raised by each state's current-law five-year path per square mile." : `Map of ${stateName}${choice && drawable ? ` ${levelLabel.label.toLowerCase()}, its surface raised by the median added homes in each area under ${choiceName(choice)}. Find a ${levelLabel.one} lists every area with its figure` : ""}.`} />
           {!mapReady && <p className="hero-loading" aria-hidden="true">Loading the map</p>}
           {tip && (
             <div ref={placeTip(tip)} className={`hero-tip${tip.pinned ? " hero-tip-pinned" : ""}`} role={tip.pinned ? "status" : undefined} aria-hidden={tip.pinned ? undefined : true}>
@@ -865,7 +869,7 @@ export function FrontDoor() {
                 {pickedFig?.byType?.map((t) => <p key={t.label}>{t.label}: median {formatCount(t.q.p50)}, range {formatCount(t.q.p10)} to {formatCount(t.q.p90)}.</p>)}
                 {level !== "counties" && <DistrictMembers f={membersRec === "failed" ? null : membersRec} failed={membersRec === "failed"} chamber={level} districtId={picked} districtName={pickedName} heading={UNICAMERAL.has(sel) ? "Represented in the Legislature by" : level === "house" ? "Represented in the House by" : "Represented in the Senate by"} />}
                 {pickedFig && !pickedFig.q && choice.reach_note && <p className="hero-area-src">{plain(choice.reach_note)}</p>}
-                {level !== "counties" && pickedFig?.q && <p className="hero-area-src">District figures share each county's homes out to its districts by population, as if the counties move together: exact for medians in that case, wider than the true range otherwise.</p>}
+                {level !== "counties" && pickedFig?.q && <p className="hero-area-src">{DISTRICT_SPLIT_LINE}</p>}
                 {areas?.source && <p className="hero-area-src">From {areas.source}{pickedFig?.pointer ? `; row ${pickedFig.pointer}` : ""}.</p>}
                 <p className="hero-area-src">The card on the right stays statewide ({stateName}); the figures above are for {pickedName}.</p>
                 {ctx && <details className="hero-more"><summary>Five lenses for {pickedName}</summary><Lenses state={sel} scope={{ kind: level === "counties" ? "county" : level, id: picked, name: pickedName }} choice={choice} /></details>}
@@ -894,7 +898,7 @@ export function FrontDoor() {
               {missingLevels.map((g) => <p key={g} className="hero-legend-note">{g.replace(/; the statewide answer is shown.*$/, ".")}</p>)}
             </div>
           </div>}
-          {sel === "US" && <div className="hero-dock hero-dock-us"><div className="hero-legend hero-card"><span className="hero-heat-ramp" aria-hidden="true"><span>Fewer</span><span>More</span></span><p className="hero-legend-line">{legendLine}</p></div></div>}
+          {sel === "US" && <div className="hero-dock hero-dock-us"><div className="hero-legend hero-card"><span className="hero-heat-ramp" aria-hidden="true"><span>Fewer</span><span>More</span></span><p className="hero-legend-line">{legendLineUS}</p></div></div>}
           {sel === "US" && <p className="hero-inset-note">Alaska and Hawaii are drawn in the lower left, not to scale or position.</p>}
         </div>
       )}
