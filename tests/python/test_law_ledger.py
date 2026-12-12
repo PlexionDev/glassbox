@@ -123,6 +123,9 @@ def test_html_lines_and_text_pick():
              {"type": "Chaptered", "date": "2025-04-01", "state_link": None}]
     assert S.pick_text(texts)["state_link"] == "https://a/2"
     assert S.pick_text([]) is None
+    ri = [{"type": "Introduced", "date": "2025-02-01", "state_link": "https://a/1"}, {"type": "Comm Sub", "date": "2025-06-01", "state_link": "https://a/3"},
+          {"type": "Amended", "date": "2025-04-01", "state_link": "https://a/2"}]
+    assert S.pick_text(ri)["state_link"] == "https://a/3"
 
 
 def test_screen_keeps_every_passed_title():

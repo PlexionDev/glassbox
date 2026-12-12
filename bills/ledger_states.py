@@ -37,7 +37,6 @@ STATE_MANIFESTS = ROOT / "bills" / "sources" / "ledger_states"
 RAW = ROOT / "data" / "raw" / "bills" / "ledger"
 WINDOW = (2023, 2026)
 # Text types in order of preference: the final enacted text first.
-TEXT_ORDER = ("Chaptered", "Enrolled", "Act", "Public Act", "Signed", "Engrossed", "Amended", "Introduced")
 # Hosts a legislature's own site redirects to for its older texts (same organisation's domain; robots still read there).
 SAME_SITE_HOSTS = {"www.leg.state.nv.us": ["archive.leg.state.nv.us"]}
 # The states this module serves: working states with no final source refusal (STATES-GAP.md step 3).
@@ -77,14 +76,82 @@ def _bill_ref(number: str, session_year: int) -> str:
     return f"{session_year}-{re.sub(r'[^A-Z0-9]', '', number.upper())}"
 
 
+FINAL_TYPES = ("Chaptered", "Enrolled", "Act", "Public Act", "Signed")
+
+
 def pick_text(texts: list[dict]) -> dict | None:
-    """The bill record's final text: the first type in TEXT_ORDER present, the latest of that type."""
-    for t in TEXT_ORDER:
+    """The bill record's final text: the first final type (FINAL_TYPES order) present, the latest of that type; when
+    the record lists no final type (Rhode Island's committee substitutes, for one), the latest-dated text."""
+    for t in FINAL_TYPES:
         rows = [x for x in texts if (x.get("type") or "").lower() == t.lower() and x.get("state_link")]
         if rows:
             return sorted(rows, key=lambda x: (x.get("date") or "", x.get("doc_id") or 0))[-1]
     rows = [x for x in texts if x.get("state_link")]
     return sorted(rows, key=lambda x: (x.get("date") or "", x.get("doc_id") or 0))[-1] if rows else None
+
+
+def refetch_final(abbr: str) -> list[str]:
+    """Re-read every passed bill whose kept text is not the one pick_text now chooses (the rule above replaced a fixed
+    type order on 2026-12-13, after Rhode Island's final committee substitutes were found unread)."""
+    from bills.keys import get_key
+    key = get_key("legiscan")
+    if key is None:
+        raise SystemExit("legiscan: no key in the Keychain (glassbox-legiscan); nothing read")
+    rec = manifest(abbr)
+    redo = []
+    for ref, t in rec["texts"].items():
+        p = pick_text([{"type": x["type"], "date": x["date"], "state_link": x["state_link"]} for x in t.get("texts_listed") or []])
+        if p and t.get("url") != p["state_link"] and t.get("url") != p["state_link"].replace("http://", "https://", 1):
+            redo.append(ref)
+    for ref in redo:
+        hit = [(s, x) for s in rec["sessions"] for x in s.get("passed", []) if _bill_ref(x["number"], s["year_start"]) == ref]
+        if hit:
+            s, x = hit[0]
+            read_bill(abbr, rec, key, x, s, rec["texts"][ref].get("screened_by", "title screen"))
+            print(ref, rec["texts"][ref].get("text_type"), rec["texts"][ref].get("verdict"), flush=True)
+    rec.setdefault("extra_reads", []).append({"utc": _now(), "bills": redo, "why": "re-read with the final-text rule (latest text when no final type is listed)"})
+    save(abbr, rec)
+    return redo
+
+
+def fetch_url(abbr: str, ref: str, url: str, why: str) -> None:
+    """The legislature's own final text of a passed bill when LegiScan's record links none (Massachusetts acts,
+    Minnesota session laws): only a host the state's reads already use or its law corpus source names; through the
+    same guard."""
+    from bills.keys import get_key  # noqa: F401  (no key is sent: an official page)
+    from bills.law_ledger import _read, robots_verdict
+    rec = manifest(abbr)
+    host = urlparse(url).hostname or ""
+    corpus = json.loads((ROOT / "pipeline" / "law" / "jurisdictions.json").read_text())["jurisdictions"]
+    allowed = set(rec["robots"]) | {urlparse(u).hostname for j in [corpus.get(abbr.upper(), {})] for st in j.get("statutes", [])
+                                      for u in ([st["url"]] if st.get("url") else []) + st.get("urls", [])}
+    if host not in allowed:
+        raise SystemExit(f"{abbr}: {host} is not a host of the state's own legislature in the reads ({sorted(h for h in allowed if h)})")
+    t = rec["texts"].get(ref)
+    if t is None:
+        raise SystemExit(f"{abbr}: {ref} has no bill record; read it with fetch-extra first")
+    if host not in rec["robots"]:
+        rec["robots"][host] = robots_verdict(host)
+    r = _read(url)
+    body = r.pop("_body", None)
+    t |= {"text_type": "session law (the legislature's page)", "text_date": None, "url": url, "accessed_utc": r["accessed_utc"], "verdict": r["verdict"],
+          "screened_by": t.get("screened_by", "title screen") + "; final text from the legislature's own page: " + why}
+    if body is None:
+        t["reason"] = r.get("reason")
+    else:
+        stem = f"{abbr.upper()}_{ref.replace('-', '_')}"
+        lines, fmt = text_lines(body, RAW / abbr / f"{stem}.pdf")
+        if fmt == "html":
+            (RAW / abbr / f"{stem}.html").write_bytes(body)
+        tp = RAW / abbr / f"{stem}.txt"
+        tp.write_text(lines)
+        t |= {"format": fmt, "retrieved": r["accessed_utc"][:10], "body_sha256": r["sha256"], "bytes": r["bytes"], "raw_text": str(tp.relative_to(ROOT)),
+              "text_sha256": sha256_text(lines), "lines": lines.count("\n"), "pages": len({x.split()[0] for x in lines.splitlines()})}
+        t.pop("reason", None)
+    rec["texts"][ref] = t
+    rec.setdefault("extra_reads", []).append({"utc": _now(), "bills": [ref], "url": url, "why": why})
+    save(abbr, rec)
+    print(ref, t["verdict"], t.get("raw_text"), t.get("reason", ""))
 
 
 def screen_masterlist(d: dict, abbr: str, rule: dict) -> tuple[int, list[dict], list[dict]]:
@@ -266,6 +333,13 @@ def main() -> int:
     x.add_argument("state")
     x.add_argument("bills", nargs="+")
     x.add_argument("--why", required=True)
+    rf = sub.add_parser("refetch-final")
+    rf.add_argument("state")
+    fu = sub.add_parser("fetch-url")
+    fu.add_argument("state")
+    fu.add_argument("ref")
+    fu.add_argument("url")
+    fu.add_argument("--why", required=True)
     t = sub.add_parser("texts")
     t.add_argument("state")
     t.add_argument("--all", action="store_true")
@@ -276,6 +350,12 @@ def main() -> int:
     if a.cmd == "fetch":
         y0, y1 = (int(x) for x in a.years.split("-"))
         fetch(abbr, (y0, y1))
+        return 0
+    if a.cmd == "refetch-final":
+        refetch_final(abbr)
+        return 0
+    if a.cmd == "fetch-url":
+        fetch_url(abbr, a.ref, a.url, a.why)
         return 0
     if a.cmd == "fetch-extra":
         fetch_extra(abbr, a.bills, a.why)
