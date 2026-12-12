@@ -20,7 +20,7 @@
     "combine_plain": "No combined label is shown (D-480, Paul's ruling 2026-12-10, reversing the lowest-of-three label of D-174). The data-tier and validation grades are kept as inputs and worded plainly by known_facts; the range is shown as itself.",
     "range": {
       "label": "Range width",
-      "plain": "the high end of the 80% range divided by its low end",
+      "plain": "the high end of the range divided by its low end",
       "high_max_ratio": 1.5,
       "medium_max_ratio": 3,
       "low_if_low_end_at_or_below_zero": true
@@ -83,14 +83,14 @@
     },
     "range_chance": "in four of every five of the model's simulated futures",
     "sources": {
-      "range": "the result's 80% range (P10 to P90) as the run wrote it: four in every five of the model's simulated futures, not a promised hit rate",
+      "range": "the result's range (P10 to P90) as the run wrote it: four in every five of the model's simulated futures, not a promised hit rate",
       "data": "confidence.data: the ledger tier (data-catalog/coverage-matrix.json) and, for reforms that count eligible lots, the counties whose lot counts come from county parcel records (run JSON eligible_lots.counties[].confidence high) and the zoning share's basis",
       "track": "confidence.validation: the retrocasts for this kind of reform (validation/humming.json criterion 5, retrocast_labels) or the lever's out-of-sample check (criterion 8); and, beside every range, the measured back-test hit rate of the published ranges for its level, read from bundles/display_figures.json (state_all_5y and county_all_5y: validation/humming.json criterion 1, gating five-year rows; bust_state_y1_5, bust_state_y2_6, bust_county_y1_5 and county_small_y1_5: validation/accuracy/e188_result.json; county_this_year: validation/accuracy/e189_result.json)"
     },
     "wording": [
       {
         "line": "range",
-        "when": "Every result: the low and high ends of its 80% range (the 10th and 90th percentiles of the simulated futures); how often such ranges held the real count is in the track record",
+        "when": "Every result: the low and high ends of its range (the 10th and 90th percentiles of the simulated futures); how often such ranges held the real count is in the track record",
         "text": "Between {low} and {high} in four of every five of the model's simulated futures."
       },
       {

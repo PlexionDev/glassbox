@@ -136,11 +136,11 @@ export type MethodTopic = "baseline" | "reform" | "bills" | "combined" | "funnel
 export const METHODS: Record<MethodTopic, { section: string; text: string }> = {
   baseline: {
     section: "4.2 The baseline (current law)",
-    text: "Each county's five years of permits start from its average over the last three years, held level. Year-to-year swings are resampled from the county's own permit history, and 5,000 simulated futures give the median and the 80% range. Counties are added to the state future by future.",
+    text: "Each county's five years of permits start from its average over the last three years, held level. Year-to-year swings are resampled from the county's own permit history, and 5,000 simulated futures give the median and the range. Counties are added to the state future by future.",
   },
   national: {
     section: "4.2 The baseline (current law)",
-    text: "Each state's figure is its own published run under current law, with no reform. Each county's permits start from its average over the last three years, held level, with year-to-year swings resampled from its own history; 5,000 simulated futures give the median and the 80% range.",
+    text: "Each state's figure is its own published run under current law, with no reform. Each county's permits start from its average over the last three years, held level, with year-to-year swings resampled from its own history; 5,000 simulated futures give the median and the range.",
   },
   reform: {
     section: "4.3 The added homes from a reform",

@@ -85,7 +85,7 @@ export function FiscalPanel({ b, file, stateName, policy, geo, yours, economy, l
     <div className="fiscal-panel" data-fiscal="ok" data-fiscal-scenario={v.scenario} data-fiscal-area={v.area}>
       <p className="fiscal-lead">{FISCAL_TEXT.headline}</p>
       {flags}
-      {v.homes && <p>These amounts rest on <Fig src={`${v.homes.file ?? file}#${v.homes.ptr} (${exactWords(v.homes).replace(" dollars", " homes")})`}><strong>{formatCount(v.homes.q[1])}</strong> homes (80% range {formatCount(v.homes.q[0])} to {formatCount(v.homes.q[2])})</Fig> in {v.name} over five years ({words(v.scenarioLabel)}), drawn from the run's stored range, so they can differ slightly from the headline.</p>}
+      {v.homes && <p>These amounts rest on <Fig src={`${v.homes.file ?? file}#${v.homes.ptr} (${exactWords(v.homes).replace(" dollars", " homes")})`}><strong>{formatCount(v.homes.q[1])}</strong> homes (range {formatCount(v.homes.q[0])} to {formatCount(v.homes.q[2])})</Fig> in {v.name} over five years ({words(v.scenarioLabel)}), drawn from the run's stored range, so they can differ slightly from the headline.</p>}
       {isMiddle(b, v.scenario) && <p className="fiscal-flag" data-fiscal-middle="true">{FISCAL_TEXT.middle}</p>}
       <p>{FISCAL_TEXT.levels} {FISCAL_TEXT.state}</p>
       <p className="ws-note" data-fiscal-range="assumptions">{FISCAL_TEXT.rangeNote}</p>

@@ -1,6 +1,6 @@
 # Replicating one Glassbox result
 
-One page for an outside economist (W7, D-110). Target: **does the no-reform baseline beat simple benchmarks out of sample, and are its 80% ranges honest?** That is the E-058 baseline benchmark table, `validation/baseline_benchmarks.json`. It uses public Census data only, needs no API key, and runs in about 4 minutes on a laptop (mostly download, so it depends on your connection; about 0.47 GB downloaded).
+One page for an outside economist (W7, D-110). Target: **does the no-reform baseline beat simple benchmarks out of sample, and are its ranges honest?** That is the E-058 baseline benchmark table, `validation/baseline_benchmarks.json`. It uses public Census data only, needs no API key, and runs in about 4 minutes on a laptop (mostly download, so it depends on your connection; about 0.47 GB downloaded).
 
 ## What to replicate
 
@@ -12,8 +12,8 @@ Five-year county permit totals, forecast from 8 origins (2010 to 2014, 2016, 201
 | Model vs last-5-yr average (MAE; benchmark − model ± SE) | +0.0188 ± 0.0054, **beats** |
 | Model vs last-3-yr average (MAE) | +0.0014 ± 0.0008, **ties** |
 | Model vs last year, drift, 10-yr trend (MAE) | **beats** all three |
-| 80% interval score: model 2.903; vs each benchmark | ties avg5; beats the rest |
-| Coverage of the 80% range, leave-one-origin-out pools: county / statewide (widths for origins 2010 to 2014 use later origins' errors, so these are not fully out of sample; the origin-safe figures, origins 2016, 2018 and 2019 only, are in docs/HUMMING.md, D-206) | 0.727 / 0.749 |
+| Interval score of the range: model 2.903; vs each benchmark | ties avg5; beats the rest |
+| Coverage of the range, leave-one-origin-out pools: county / statewide (widths for origins 2010 to 2014 use later origins' errors, so these are not fully out of sample; the origin-safe figures, origins 2016, 2018 and 2019 only, are in docs/HUMMING.md, D-206) | 0.727 / 0.749 |
 
 ## Prerequisites
 

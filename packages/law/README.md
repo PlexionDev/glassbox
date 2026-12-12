@@ -32,7 +32,7 @@ model's existing public command line only:
 No new model entry point was needed: the document becomes a command (`node packages/law/src/cli.ts levers <doc>`).
 
 **model → law: run-bundle reference** (`schemas/run-bundle-ref.schema.json`). Run ID, model version (code hash and
-assumption versions), the reproduce command, the baseline and each scenario's five-year 80% range, built from the run
+assumption versions), the reproduce command, the baseline and each scenario's five-year range, built from the run
 file the command writes (`node packages/law/src/cli.ts bundle outputs/run_42.json`). For a state on the no-inspection
 list (D-157) the results are a hash; the list has been empty since D-284 lifted it for Washington, North Carolina, Michigan and Montana.
 
@@ -171,7 +171,7 @@ finds in the snapshot) are in `pipeline/law/pa_curated.json`. Open States bulk f
   (R14, at export).
 - **Exports (§4d):** Word (`pa_<kind>_starter.docx`) and PDF (`pa_<kind>_starter.pdf`) with the header and footer on
   every page; the PDF ends with the impact appendix from one model run (statewide range; the district table, D-205:
-  homes added over five years in each state House and Senate district with its 80% range and the district's balance
+  homes added over five years in each state House and Senate district with its range and the district's balance
   without and with the bill, top ten per chamber, read from the run-bundle reference's `results.districts`; limits;
   run ID; snapshot date), whose numbers the Rules Gate's R14 validator checks against the run file.
 - Golden bills (`fixtures/starter/`) are rebuilt by the tests from the fixture snapshot and must match byte for byte.

@@ -341,7 +341,7 @@ def _fmt(x: float | None) -> str:
 
 
 def render_table(doc: dict) -> str:
-    lines = ["| Headline | Glassbox P50 (80% range), run | Published | Comparable 2027–31 | Ratio | Gap explained |",
+    lines = ["| Headline | Glassbox P50 (range), run | Published | Comparable 2027–31 | Ratio | Gap explained |",
              "| --- | --- | --- | --- | --- | --- |"]
     for r in doc["rows"]:
         g = r["glassbox"]

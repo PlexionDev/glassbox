@@ -1872,9 +1872,22 @@ def levers_problems(root: Path) -> tuple[list[str], int]:
     return probs, n
 
 
+def plain_range(x):
+    """Range words (Paul's ruling, 2026-12-11; app/lib/knownFacts.ts plainRange): stored text copied from a record says
+    "range" where the record says "80% range". Applied to every string, recursively; numbers and flags are untouched."""
+    if isinstance(x, str):
+        x = re.sub(r"\b([Aa])n 80 ?(?:%|percent) (ranges?)\b", r"\1 \2", x)
+        return re.sub(r"\b80 ?(?:%|percent) (ranges?)\b", r"\1", x)
+    if isinstance(x, list):
+        return [plain_range(v) for v in x]
+    if isinstance(x, dict):
+        return {k: plain_range(v) for k, v in x.items()}
+    return x
+
+
 def accuracy_problems(root: Path) -> tuple[list[str], int]:
     """The accuracy extract (app/scripts/build-accuracy.ts): the calibration card must have the recorded SHA-256 and
-    every copied field must equal the card at the item's pointer. Returns (problems, numbers checked)."""
+    every copied field must equal the card at the item's pointer (text in the range words, plain_range). Returns (problems, numbers checked)."""
     import hashlib
     path = root / ACCURACY
     if not path.is_file():
@@ -1905,7 +1918,7 @@ def accuracy_problems(root: Path) -> tuple[list[str], int]:
             probs.append(f"{ACCURACY}: {it['id']}: pointer {it['ptr']} not in the card")
             continue
         for k, v in it["value"].items():
-            if s.get(k) != v:
+            if plain_range(s.get(k)) != v:
                 probs.append(f"{ACCURACY}: {it['id']} {k} differs from the card")
         n += count(it["value"])
     return probs, n

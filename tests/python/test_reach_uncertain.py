@@ -80,14 +80,14 @@ def test_flagged_districts_keep_a_range_and_are_never_not_reached_or_zero():
                 # central 0 would mean the exclusion logic dropped it, which stays forbidden.
                 if not ADOPTED_SPLIT_IN_RUN:
                     assert "central 0)" not in ln, ln
-        assert f"| {label} | Homes added, 80% range | People in the two cities | Reach |" in full
+        assert f"| {label} | Homes added, range | People in the two cities | Reach |" in full
 
 
 def test_the_share_is_beside_every_hb2185_headline():
     for doc in ("brief.md", "full.md", "brief.html", "full.html"):
         text = plain((ROOT / "docs/generated/pa-hb2185" / doc).read_text())
         assert LABEL in text, doc
-        assert text.index("Relative to current law, an estimated") < text.index(LABEL), doc
+        assert text.index("Relative to current law, between") < text.index(LABEL), doc
     psc = plain((ROOT / "docs/POLICY_SCENARIO_COMPARISON.md").read_text())
     rows = [ln for ln in psc.splitlines() if ln.startswith("| HB 2185 |")]
     assert rows and all(LABEL in ln for ln in rows)

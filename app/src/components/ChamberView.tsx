@@ -6,6 +6,7 @@ import { Fragment, useMemo, useState } from "react";
 import type { Bundle, Chamber } from "../../lib/contract.ts";
 import { DISTRICT_CAVEAT, showDistrictCaveat, chambersPresent, detailFor, differenceFor, differencesOf, districtIds, districtName, statFor } from "../../lib/select.ts";
 import { formatCount, summarize } from "../../lib/stats.ts";
+import { RANGE_CHANCE } from "../../lib/knownFacts.ts";
 import { RangeBar } from "./RangeBar.tsx";
 import { NotAssessedLines } from "./DistrictFigure.tsx";
 import { RangesNote } from "./RangesNote.tsx";
@@ -47,7 +48,7 @@ export function ChamberView({ bundle }: { bundle: Bundle }) {
   return (
     <>
       <p>
-        Each cell gives the 80% range (the 10th to the 90th percentile of the simulated futures) and the median, in {scenarios[0]?.unit ?? "homes"}. Measure: {scenarios[0]?.measure}. {bundle.draws.mode === "draws" ? "Districts in a chamber add up to the state total in every draw." : bundle.draws.per_draw_check?.passed ? "Each district's range is its own (from the run's district draws); districts in a chamber add up to the state total in every draw (checked in the run)." : "This bundle holds summaries only, so district numbers were not checked against the state total."}
+        Each cell gives the range (the district's result falls inside it {RANGE_CHANCE}) and the median, in {scenarios[0]?.unit ?? "homes"}. Measure: {scenarios[0]?.measure}. {bundle.draws.mode === "draws" ? "Districts in a chamber add up to the state total in every draw." : bundle.draws.per_draw_check?.passed ? "Each district's range is its own (from the run's district draws); districts in a chamber add up to the state total in every draw (checked in the run)." : "This bundle holds summaries only, so district numbers were not checked against the state total."}
       </p>
 
       <section aria-label="State totals" className="grid-auto">
@@ -56,7 +57,7 @@ export function ChamberView({ bundle }: { bundle: Bundle }) {
             <h2>{s.bill}</h2>
             <p className="text-small">{s.label}</p>
             {s.stand_in && <p><span className="badge badge-stand-in">{s.stand_in}</span></p>}
-            {sum ? <p className="figure-big">{formatCount(sum.p10)} to {formatCount(sum.p90)} <span className="text-small">80% range; median {formatCount(sum.p50)}</span></p> : <p>State total not supplied.</p>}
+            {sum ? <p className="figure-big">{formatCount(sum.p10)} to {formatCount(sum.p90)} <span className="text-small">range; median {formatCount(sum.p50)}</span></p> : <p>State total not supplied.</p>}
             <p className="text-small">State total, {s.measure.toLowerCase()}.{s.run_id ? ` Run ${s.run_id}.` : ""}</p>
             {/* D-4xx (docs lane, judging panel): the command line sits behind a closed toggle, not on the card */}
             {s.run_id && s.command && <details className="text-small"><summary>Reproduce this</summary><code>{s.command}</code></details>}
@@ -85,18 +86,18 @@ export function ChamberView({ bundle }: { bundle: Bundle }) {
       <div className="table-wrap">
         {showDistrictCaveat(bundle.manifest) && <p className="text-small"><strong>{DISTRICT_CAVEAT}</strong>: each county's homes are shared out to its districts by population, with no allowance for where in the county they are built.</p>}
         <table className="data-table">
-          <caption>{CHAMBER_LABEL[chamber]} districts: 80% range and median by bill</caption>
+          <caption>{CHAMBER_LABEL[chamber]} districts: range and median by bill</caption>
           <thead>
             <tr>
               <th scope="col" rowSpan={2}>District</th>
               {scenarios.map((s) => <th scope="colgroup" colSpan={3} key={s.id}>{s.bill}</th>)}
-              {diffs.map((x) => <th scope="col" rowSpan={2} key={x.id}>{x.label}, paired draws: 80% range (median)</th>)}
+              {diffs.map((x) => <th scope="col" rowSpan={2} key={x.id}>{x.label}, paired draws: range (median)</th>)}
               {medianDiff && <th scope="col" rowSpan={2}>Difference in medians ({scenarios[1]?.bill} minus {scenarios[0]?.bill})</th>}
             </tr>
             <tr>
               {scenarios.map((s) => (
                 <Fragment key={s.id}>
-                  <th scope="col">80% range</th>
+                  <th scope="col">Range</th>
                   <th scope="col">Median</th>
                   <th scope="col"><span className="visually-hidden">Range chart</span></th>
                 </Fragment>

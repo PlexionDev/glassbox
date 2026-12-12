@@ -11,7 +11,7 @@
  * Inputs/outputs: plain values; no I/O.
  */
 import type { AnswersFile, Choice, Economy } from "./answers.ts";
-import { AREA_NOTE, YOURS_NOTE, baselineFacts, factLines, knownFacts, type Backtests, type KnownFactsView } from "./knownFacts.ts";
+import { AREA_NOTE, RANGE_CHANCE, YOURS_NOTE, baselineFacts, factLines, knownFacts, type Backtests, type KnownFactsView } from "./knownFacts.ts";
 import { plainCodes } from "./plain.ts";
 import { formatCount } from "./stats.ts";
 
@@ -22,8 +22,8 @@ export type ResultKind = "official" | "exact" | "approximate" | "none";
 export type Reach = "not_reached" | "uncertain" | null;
 /** The range in the answer sentence: always named an 80% range, with the share of outcomes expected outside it. */
 /** D-480 (judging panel): what the 80% range is, without promising how often real outcomes fall in it (the track-record line says that). */
-export const OUTSIDE_RANGE = "four in every five of the model's simulated futures fall inside it";
-const rangePhrase = (q: Q) => `with an 80% range of ${formatCount(q[0])} to ${formatCount(q[2])} (${OUTSIDE_RANGE})`;
+export const OUTSIDE_RANGE = `the result falls inside it ${RANGE_CHANCE}`;
+const rangePhrase = (q: Q) => `with a range of ${formatCount(q[0])} to ${formatCount(q[2])} (${OUTSIDE_RANGE})`;
 
 export function answerLine(o: { policy: string | null; based?: string | null; q: Q | null; current: Q | null; area: string; period: string; kind: ResultKind; economy: Economy; reason?: string | null; notAvailable?: string | null; reach?: Reach; uncertainWhere?: string | null }): string {
   const econ = o.economy === "typical" ? "" : ` under ${o.economy === "expansion" ? "an expansion" : "a downturn"}`;

@@ -25,15 +25,15 @@ const choice = (id: string) => pa.choices.find((c) => c.id === id)!;
 const figs = parseDisplayFigures(read("app/public/bundles/display_figures.json"));
 const BANNED = /engine|predict|algorithm|smart|proprietary|guarantee|magic|black box|ai-powered/i;
 
-test("the answer sentence names its 80% range and says what it is, without promising a hit rate (D-480)", () => {
+test("the answer sentence names its range and says what it is, without promising a hit rate (D-480)", () => {
   const base = { area: "Pennsylvania", period: "2027 to 2031", economy: "typical" as const, kind: "official" as const };
   const a = answerLine({ ...base, policy: "HB 2185", q: [3530, 6364, 10398], current: null });
-  assert.match(a, /about 6,364 homes .* relative to current law, with an 80% range of 3,530 to 10,398 \(four in every five of the model's simulated futures fall inside it\)\.$/);
+  assert.match(a, /about 6,364 homes .* relative to current law, with a range of 3,530 to 10,398 \(the result falls inside it in four of every five of the model's simulated futures\)\.$/);
   const c = answerLine({ ...base, policy: null, q: null, current: [120694, 138620, 169533] });
-  assert.match(c, /80% range of 120,694 to 169,533/);
+  assert.match(c, /a range of 120,694 to 169,533/);
   assert.ok(a.includes(OUTSIDE_RANGE) && c.includes(OUTSIDE_RANGE));
   // a place the bill does not reach has no zero-width range; an uncertain reading says so
-  assert.doesNotMatch(answerLine({ ...base, policy: "Transit", q: [0, 0, 0], current: null, reach: "not_reached" }), /between|80% range/);
+  assert.doesNotMatch(answerLine({ ...base, policy: "Transit", q: [0, 0, 0], current: null, reach: "not_reached" }), /between|range of/);
   assert.match(answerLine({ ...base, policy: "SB 1346", q: [0, 0, 0], current: null, reach: "uncertain", uncertainWhere: "Philadelphia and Pittsburgh" }), /uncertain reach.*question for counsel/);
 });
 

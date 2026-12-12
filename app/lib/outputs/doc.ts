@@ -144,11 +144,11 @@ export function prefix(r: Reader, src: SrcName, ptr: string, n = 12): N {
 }
 
 export const lit = (kind: string, text: string): L => ({ t: "l", kind, text });
-export const I80 = lit("interval", "80%");
 
 /** Literal kinds the generators use, each a closed list (R14 LITERALS, plus "setting" for browser-only documents). */
 export const LITERALS: Record<string, Set<string> | RegExp> = {
-  interval: new Set(["80%"]),
+  /** Range words (Paul's ruling, 2026-12-11): no document calls a range "80%", so no interval literal is listed. */
+  interval: new Set<string>(),
   quantile: new Set(["P10", "P50", "P90"]),
   bill: new Set(["HB 2186", "SB 1346", "HB 2185", "HB 2155"]),
   ref: new Set(["E-191", "D-347", "D-287", "D-276", "D-258", "D-174", "E-181", "D-318", "D-352", "Title 53"]),

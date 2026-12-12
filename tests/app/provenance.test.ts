@@ -80,7 +80,7 @@ test("each answer bundle choice: Show the math's view resolves its run, its inpu
     a.choices.forEach((c, i) => {
       const run = a.runs[c.run]!;
       const v = provenanceView({
-        ...BASE, title: `${c.label}, ${a.state}`, figure: `${run.run_id} median`, what: "median and 80% range over five years, relative to current law", topic: c.kind === "bill" ? "bills" : "reform",
+        ...BASE, title: `${c.label}, ${a.state}`, figure: `${run.run_id} median`, what: "median and range over five years, relative to current law", topic: c.kind === "bill" ? "bills" : "reform",
         lines: [`published run ${run.run_id}`, `bundles/${st}/answers.json#/choices/${i}/math`], runIds: [run.run_id], steps: c.math.steps, assumptions: c.assumptions,
       });
       checkView(`${st} ${c.id}`, { ...v, figure: "x" }, { needRun: true });
@@ -160,12 +160,13 @@ test("no raw JSON or path is shown by default: raw values only behind the closed
 });
 
 test("the citation: plain text and BibTeX in a fixed form, with the model version, the run and a stable link", () => {
-  const c = citation({ title: "Pennsylvania: HB 2186", figure: "HB 2186 would likely add about 8,248 homes.", what: "median and 80% range over five years, relative to current law", tag: "freeze-5.1", modelCode: "641528e1316813cf", runIds: ["130d5b28db00"], link: "http://localhost:5173/workspace/?state=PA&policy=hb2186#src-answer", accessed: "2026-11-26" });
-  assert.equal(c.text, "Glassbox Housing (2026). Pennsylvania: HB 2186. HB 2186 would likely add about 8,248 homes. Median and 80% range over five years, relative to current law. Model version freeze-5.1 (model code 641528e1316813cf), run 130d5b28db00. http://localhost:5173/workspace/?state=PA&policy=hb2186#src-answer (accessed 2026-11-26).");
+  const c = citation({ title: "Pennsylvania: HB 2186", figure: "HB 2186 would likely add about 8,248 homes.", what: "median and range over five years, relative to current law", tag: "freeze-5.1", modelCode: "641528e1316813cf", runIds: ["130d5b28db00"], link: "http://localhost:5173/workspace/?state=PA&policy=hb2186#src-answer", accessed: "2026-11-26" });
+  assert.equal(c.text, "Glassbox Housing (2026). Pennsylvania: HB 2186. HB 2186 would likely add about 8,248 homes. Median and range over five years, relative to current law. Model version freeze-5.1 (model code 641528e1316813cf), run 130d5b28db00. http://localhost:5173/workspace/?state=PA&policy=hb2186#src-answer (accessed 2026-11-26).");
   assert.match(c.bibtex, /^@misc\{glassbox_130d5b28db00_pennsylvania_hb_2186,\n  author {7}= \{\{Glassbox Housing\}\},\n  title {8}= \{\{Pennsylvania: HB 2186\}\},\n  year {9}= \{2026\},\n  howpublished = \{\\url\{http:\/\/localhost:5173\/workspace\/\?state=PA&policy=hb2186#src-answer\}\},\n  note {9}= \{.+\},\n\}$/s);
   const depth = [...c.bibtex].reduce((d, ch) => (d < 0 ? d : ch === "{" ? d + 1 : ch === "}" ? d - 1 : d), 0);
   assert.equal(depth, 0, "BibTeX braces balance");
-  assert.match(c.bibtex, /80\\% range/, "special characters escaped in BibTeX");
+  const pct = citation({ title: "t", figure: "f", what: "median and 50% range", tag: "freeze-5.1", modelCode: "641528e1316813cf", runIds: ["130d5b28db00"], link: "http://localhost:5173/", accessed: "2026-11-26" });
+  assert.match(pct.bibtex, /50\\% range/, "special characters escaped in BibTeX");
   // every view's citation carries the current model version and each of its runs
   const v = provenanceView({ ...BASE, title: "t", figure: "f", what: "w", topic: "reform", lines: ["published run 130d5b28db00, /state/policy/hb2186/added_five_year/typical"] });
   assert.match(v.citation.text, new RegExp(`Model version ${P.model.tag} \\(model code ${P.model.model_code}\\), run 130d5b28db00\\.`));

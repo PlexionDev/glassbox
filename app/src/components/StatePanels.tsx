@@ -18,7 +18,7 @@ import { useStateIndex } from "./useAnswers.ts";
 import { FiscalPanel } from "./FiscalPanel.tsx";
 import { FISCAL_STATES, parseFiscal, scenarioFor, type FiscalBundle } from "../../lib/fiscal.ts";
 import { backtests, bustCoverage, parseDisplayFigures, stateCoverage, type DisplayFiguresFile } from "../../lib/displayFigures.ts";
-import { FACT_LABELS, trackFact } from "../../lib/knownFacts.ts";
+import { FACT_LABELS, RANGE_CHANCE, trackFact } from "../../lib/knownFacts.ts";
 import { BustCoverage } from "./workspace/RangeContext.tsx";
 import { namedCodes, plainCodes } from "../../lib/plain.ts";
 import { BaselineLawsPanel } from "./BaselineLawsPanel.tsx";
@@ -100,7 +100,7 @@ export function StatePanels() {
 
         <section className="panel" aria-labelledby="bp-title" id="baseline-panel">
           <h2 id="bp-title">Baseline panel: {p.state} under current law</h2>
-          <p>If nothing changes, about <strong><Fig p={p} c={p.baseline.state.five_year} /></strong> are likely to be permitted in {p.state} over {years[0]} to {years[years.length - 1]} (typical economy). Four in every five of the model's simulated futures fall inside the 80% range; how often such ranges held the real count is below.</p>
+          <p>If nothing changes, about <strong><Fig p={p} c={p.baseline.state.five_year} /></strong> are likely to be permitted in {p.state} over {years[0]} to {years[years.length - 1]} (typical economy). The figure falls inside its range {RANGE_CHANCE}; how often such ranges held the real count is below.</p>
           {/* D-480: what the back-tests measured for state ranges, beside the range */}
           {backtests(figs) && <p className="step-note">{FACT_LABELS.track}: {trackFact({ kind: "baseline", level: "state" }, { backtests: backtests(figs) })}</p>}
           <BustCoverage line={bustCoverage(figs)} className="step-note" />
@@ -109,7 +109,7 @@ export function StatePanels() {
             id: "baseline", topic: "baseline",
             title: `${p.state}: homes likely permitted under current law`,
             figure: `About ${rangeText(p.baseline.state.five_year)} likely permitted in ${p.state}, ${years[0]} to ${years[years.length - 1]}`,
-            what: "median and 80% range of homes likely permitted over five years under current law, typical economy",
+            what: "median and range of homes likely permitted over five years under current law, typical economy",
             lines: [citeText(p, p.baseline.state.five_year), `bundles/${p.abbr.toLowerCase()}/state_panel.json#/baseline/state/five_year`],
           }} />
           <div className="table-wrap">

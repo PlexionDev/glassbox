@@ -1,5 +1,5 @@
 """Funnel stages Unlocked and Fits for Pennsylvania's counties, municipalities, House and Senate districts and the state,
-per draw with 80% ranges (F5 funnel plan section 1).
+per draw with ranges, P10 to P90 (F5 funnel plan section 1).
 
 What:   For HB 2186, SB 1346 and HB 2185, at a lever setting, per draw d:
           Unlocked lots  U(m) = E_c x w_m x R_m        (each municipality county part m of county c)
@@ -1016,7 +1016,7 @@ RUNS_DIR = OUT_DIR / "runs"
 SHARED_LABEL = "shared from the county by homes that fit"
 URBAN_ROOM_NOTE = ("room on the lot likely runs high in dense urban counties: in the development reading of the room-on-the-lot test on the 221 truth "
                    "counties (validation/accuracy/e192/dev_reading.json) the model's room share sat above "
-                   "measured shares in the 14 urban counties (ADU threshold: 80% range coverage 0.357, median log ratio -0.340; "
+                   "measured shares in the 14 urban counties (ADU threshold: range coverage 0.357, median log ratio -0.340; "
                    "0.115 acre: coverage 0.0, median log ratio -0.232); development data, so no value is changed")
 LB_ABOVE_FITS_TOD = ("the TOD benchmark adds homes over all station-area homes, row houses and apartments included, which sit on "
                      "lots the funnel's single-family lot base cannot see")
@@ -1205,7 +1205,7 @@ def write_bundle(base: Base, run: dict, alt: dict, levers: list | None = None, o
             run_q = r["likely_built_run"]
             if r["likely_built"] != run_q:  # capped draw by draw (B5)
                 lbk["homes"] = r["likely_built"]
-                lbk["source"] += f"; capped at the homes that fit here draw by draw: the run's own figure is {run_q['p50']:,} (80% range {run_q['p10']:,} to {run_q['p90']:,}), because " + why
+                lbk["source"] += f"; capped at the homes that fit here draw by draw: the run's own figure is {run_q['p50']:,} (range {run_q['p10']:,} to {run_q['p90']:,}), because " + why
                 (lb_above if L is None else lb_above_lever).append(f"{level} {aid} {b}" + ("" if L is None else f" {L.key}"))
         elif level == "municipality":
             cr = run["county"][aid[:5]][bill]
@@ -1217,7 +1217,7 @@ def write_bundle(base: Base, run: dict, alt: dict, levers: list | None = None, o
             if capped != lbk["homes"]:
                 run_q = lbk["homes"]
                 lbk["homes"] = capped
-                lbk["source"] += f"; capped at the homes that fit here: the run's own figure is {run_q['p50']:,} (80% range {run_q['p10']:,} to {run_q['p90']:,}), because " + why
+                lbk["source"] += f"; capped at the homes that fit here: the run's own figure is {run_q['p50']:,} (range {run_q['p10']:,} to {run_q['p90']:,}), because " + why
                 (lb_above if L is None else lb_above_lever).append(f"{level} {aid} {b}" + ("" if L is None else f" {L.key}"))
         out["likely_built"] = lbk
         if bill == "tod" and (tpl := tod_per_lot(level, aid, r)) is not None:

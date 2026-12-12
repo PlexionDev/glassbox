@@ -19,7 +19,7 @@ export function FigureLine({ fig, what }: { fig: AreaFigure | null; what: string
   if (!fig) return <p className="ws-note" data-own-figure="none">No figure: {what} has no stored result here.</p>;
   return (
     <p className="own-figure" data-own-figure={fig.level}>
-      <strong>{formatCount(fig.q[1])}</strong> added homes over five years in {LEVEL[fig.level]} (80% range {formatCount(fig.q[0])} to {formatCount(fig.q[2])}), typical economy, relative to current law.
+      <strong>{formatCount(fig.q[1])}</strong> added homes over five years in {LEVEL[fig.level]} (range {formatCount(fig.q[0])} to {formatCount(fig.q[2])}), typical economy, relative to current law.
       {fig.note && <span className="ws-caveat" data-fallback="true"> {fig.note}</span>}
     </p>
   );

@@ -95,7 +95,7 @@ const fmtInt = (v: number) => Math.round(v).toLocaleString("en-US");
 const get = (o: any, ptr: string) => ptr.split("/").slice(1).reduce((a, k) => (a == null ? undefined : a[k.replace(/~1/g, "/").replace(/~0/g, "~")]), o);
 const n = (run: any, ptr: string) => { const v = get(run, ptr); if (typeof v !== "number") throw new Error(`run file: ${ptr} is not a number`); return `<span class="n" data-src="run" data-path="${ptr}" data-rule="int">${fmtInt(v)}</span>`; };
 const s = (run: any, ptr: string) => { const v = get(run, ptr); if (typeof v !== "string") throw new Error(`run file: ${ptr} is not a string`); return `<span class="n" data-src="run" data-path="${ptr}" data-rule="str">${h(v)}</span>`; };
-const rng = (run: any, base: string) => `${n(run, base + "/p50")} (<span class="k" data-lit="interval">80%</span> range ${n(run, base + "/p10")} to ${n(run, base + "/p90")})`;
+const rng = (run: any, base: string) => `${n(run, base + "/p50")} (range ${n(run, base + "/p10")} to ${n(run, base + "/p90")})`;
 
 const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
 /** A lever row's name for the appendix, digit-free ('prohibited regulations item six'). */
@@ -205,7 +205,7 @@ export function appendixHtml(bill: StarterBill, run: any, runRel: string, reachL
 <h2>Statewide</h2>
 <ul><li>Homes likely to be permitted over five years under current law (baseline): ${rng(run, "/baseline/five_year_total")}.</li>
 <li>With the starter bill's provisions, relative to current law: ${rng(run, sc.headline)} more homes.${headlineCaution(bill.bill)}${alternativeEstimate(bill.bill, bill.jurisdiction.state_fips)}</li>${clock}</ul>
-<p>Confidence: the <span class="k" data-lit="interval">80%</span> range is the statement of confidence; the middle value is not a point forecast.</p>
+<p>Confidence: the range is the statement of confidence; the middle value is not a point forecast.</p>
 ${context(run, bill)}
 <h2>Districts</h2>
 ${districtSection(run, bundle, bill)}

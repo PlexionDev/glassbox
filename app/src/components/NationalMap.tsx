@@ -16,6 +16,7 @@ import { FREEZE } from "../../lib/freeze.ts";
 import { recordName } from "../../lib/provenance.ts";
 import { FigureSources } from "./Provenance.tsx";
 import { formatCount } from "../../lib/stats.ts";
+import { RANGE_CHANCE } from "../../lib/knownFacts.ts";
 import { NATIONAL_CLASSES, SMALL_AREA, nationalRows, statePaths, yearsWords, type NationalRow, type StateShape } from "../../lib/national.ts";
 import { readParam, writeParams } from "./url.ts";
 import { useStateIndex } from "./useAnswers.ts";
@@ -34,7 +35,7 @@ function Reading({ row, years }: { row: NationalRow; years: string }) {
   return (
     <>
       <h2 id="nat-reading-title">{row.name}</h2>
-      <p>Homes likely to be permitted over five years under current law ({years}): 80% range <Num v={row.p10} row={row} q="p10" /> to <Num v={row.p90} row={row} q="p90" /> (median <Num v={row.p50} row={row} q="p50" />) homes.</p>
+      <p>Homes likely to be permitted over five years under current law ({years}): range <Num v={row.p10} row={row} q="p10" /> to <Num v={row.p90} row={row} q="p90" /> (median <Num v={row.p50} row={row} q="p50" />) homes.</p>
       <p className="text-small">Map shade: <span className={`nat-swatch nat-c${row.cls}`} aria-hidden="true" /> {cls.label} homes (median).</p>
       {row.coverage && <p className="text-small" data-coverage={row.coverage.level}>Coverage on this site: {coverageText(row.coverage)}</p>}
       {row.hasPages
@@ -44,8 +45,8 @@ function Reading({ row, years }: { row: NationalRow; years: string }) {
       <FigureSources key={row.abbr} label="Show sources" meta={{
         id: `state-${row.abbr.toLowerCase()}`, topic: "national",
         title: `${row.name}: homes likely permitted under current law`,
-        figure: `${row.name}: 80% range ${formatCount(row.p10)} to ${formatCount(row.p90)} homes, median ${formatCount(row.p50)}`,
-        what: `median and 80% range of homes likely permitted over five years under current law (${years}), no reform`,
+        figure: `${row.name}: range ${formatCount(row.p10)} to ${formatCount(row.p90)} homes, median ${formatCount(row.p50)}`,
+        what: `median and range of homes likely permitted over five years under current law (${years}), no reform`,
         lines: [`${row.path}#${row.pointer}`, `run ${row.runId}`],
       }} />
     </>
@@ -130,7 +131,7 @@ export function NationalMap() {
                       <path key={s.abbr} ref={(n) => { if (n) pathRefs.current.set(s.abbr, n); else pathRefs.current.delete(s.abbr); }}
                         d={s.d} className={`nat-state nat-c${r.cls}`} role="option" aria-selected={r.abbr === row.abbr}
                         tabIndex={r.abbr === row.abbr ? 0 : -1}
-                        aria-label={`${r.name}: median ${formatCount(r.p50)} homes, 80% range ${formatCount(r.p10)} to ${formatCount(r.p90)}`}
+                        aria-label={`${r.name}: median ${formatCount(r.p50)} homes, range ${formatCount(r.p10)} to ${formatCount(r.p90)}`}
                         onClick={() => choose(r.abbr)} onKeyDown={(e) => onKey(e, r.abbr)} />
                     );
                   })}
@@ -175,7 +176,7 @@ export function NationalMap() {
         <table className="data-table nat-table">
           <caption>Every state, in homes: homes likely to be permitted over five years under current law, {years}, with the run file each figure is read from</caption>
           <thead>
-            <tr><th scope="col">State</th><th scope="col" className="num">Median</th><th scope="col">80% range</th><th scope="col" className="nat-shade-col">Map shade</th></tr>
+            <tr><th scope="col">State</th><th scope="col" className="num">Median</th><th scope="col">Range</th><th scope="col" className="nat-shade-col">Map shade</th></tr>
           </thead>
           <tbody>
             {rows.map((r) => (
@@ -194,7 +195,7 @@ export function NationalMap() {
           </tbody>
         </table>
       </div>
-      <p className="text-note">Current law means no reform: each figure is the number of new homes the state's own published run{draws ? ` (${formatCount(draws)} simulated futures)` : ""} finds likely to be permitted over the five years without any bill, as its median and 80% range (a 1 in 10 chance of fewer than the low end, and a 1 in 10 chance of more than the high end). No national total is shown: each state's range comes from its own run, and ranges do not add up.</p>
+      <p className="text-note">Current law means no reform: each figure is the number of new homes the state's own published run{draws ? ` (${formatCount(draws)} simulated futures)` : ""} finds likely to be permitted over the five years without any bill, as its median and range (the result falls inside the range {RANGE_CHANCE}; one in ten of those futures falls below the low end and one in ten above the high end). No national total is shown: each state's range comes from its own run, and ranges do not add up.</p>
       <p className="text-note">Every figure is copied from its run file, through the figures file bundles/hero.json, which records each run file's SHA-256. Boundaries: Census Bureau cartographic boundary files, 1:500,000 (public domain).</p>
     </>
   );

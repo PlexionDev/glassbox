@@ -4,6 +4,7 @@
  *  and years, the economy, caveats, the biggest driver and More. Every figure as before; text from lib/hero.ts. */
 import type { ReactNode } from "react";
 import { formatCount } from "../../../lib/stats.ts";
+import { FACT_LABELS } from "../../../lib/knownFacts.ts";
 import { ONE_SIGNED, type HeroAnswer } from "../../../lib/hero.ts";
 import type { Choice, Economy } from "../../../lib/answers.ts";
 import { Budgets, Lenses } from "./HeroMore.tsx";
@@ -49,7 +50,7 @@ export function RangeGraphic({ a }: { a: Pick<HeroAnswer, "q" | "mid"> }) {
   return (
     <>
     <svg className="hero-range-svg" viewBox={`0 0 ${W} 34`} role="img"
-      aria-label={`80% range ${formatCount(p10)} to ${formatCount(p90)} homes; middle estimate ${formatCount(p50)}${a.mid ? `; middle half ${formatCount(a.mid[0])} to ${formatCount(a.mid[1])}` : ""}`}>
+      aria-label={`Range ${formatCount(p10)} to ${formatCount(p90)} homes; middle estimate ${formatCount(p50)}${a.mid ? `; middle half ${formatCount(a.mid[0])} to ${formatCount(a.mid[1])}` : ""}`}>
       <g className="hero-range-draw">
         <line className="r-track" x1={x0} x2={x1} y1="16" y2="16" />
         {a.mid && <line className="r-mid" x1={x(a.mid[0])} x2={x(a.mid[1])} y1="16" y2="16" />}
@@ -112,7 +113,7 @@ export function HeroPanel({ answer, shown, onHow, onFind, findLabel, ctx, covera
           </h2>
           <div className="hero-range">
             <div className="hero-range-head">
-              <span><small>80% likely range</small>{a.low}</span>
+              <span><small>{FACT_LABELS.range}</small>{a.low}</span>
               <span>{a.high}</span>
             </div>
             <RangeGraphic a={a} />

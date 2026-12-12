@@ -30,6 +30,7 @@ import { ECONOMIES, ECONOMY_LABEL, type AnswersFile, type Choice, type Economy }
 import type { Bundle } from "../../../lib/contract.ts";
 import { fetchReader, loadBundle } from "../../../lib/loader.ts";
 import { formatCount } from "../../../lib/stats.ts";
+import { RANGE_CHANCE } from "../../../lib/knownFacts.ts";
 import { STATES_WITH_PAGES, nationalRows, yearsWords, type NationalRow } from "../../../lib/national.ts";
 import {
   LEVELS, areaSet, coverageLine, type ScorecardLike, plain, choiceName, fullResult, heroAnswer, labelPoint, levelsFor,
@@ -143,7 +144,7 @@ function loadDistricts(abbr: string): Promise<Bundle> {
 function StateReading({ row, years }: { row: NationalRow; years: string }) {
   return (
     <>
-      <p className="hero-reading">Under current law, about <strong>{formatCount(row.p50)} homes</strong> are likely to be permitted in {row.abbr === "DC" ? "the District of Columbia" : row.name} over five years ({years}), between {formatCount(row.p10)} and {formatCount(row.p90)} (80% range).</p>
+      <p className="hero-reading">Under current law, about <strong>{formatCount(row.p50)} homes</strong> are likely to be permitted in {row.abbr === "DC" ? "the District of Columbia" : row.name} over five years ({years}), between {formatCount(row.p10)} and {formatCount(row.p90)} {RANGE_CHANCE}.</p>
       <p className="hero-source">From {row.path}, run {row.runId}.</p>
     </>
   );
@@ -858,10 +859,10 @@ export function FrontDoor() {
                 {!pickedFig && <p>No {levelLabel.one} figure for {choiceName(choice)} in the committed outputs.</p>}
                 {pickedFig && !pickedFig.q && <p className="hero-area-figure">Not reached by {choiceName(choice)}: <strong>0 homes</strong>.</p>}
                 {pickedFig?.q && answer?.label && <ResultLabel label={answer.label} className="hero-ruling-label" />}
-                {pickedFig?.q && <p className="hero-area-figure">About <strong>{formatCount(pickedFig.q.p50)} added homes</strong> over five years, between {formatCount(pickedFig.q.p10)} and {formatCount(pickedFig.q.p90)} (80% range){econ !== "typical" ? `, under a ${econ} economy` : ""}.</p>}
+                {pickedFig?.q && <p className="hero-area-figure">About <strong>{formatCount(pickedFig.q.p50)} added homes</strong> over five years, between {formatCount(pickedFig.q.p10)} and {formatCount(pickedFig.q.p90)} {RANGE_CHANCE}{econ !== "typical" ? `, under a ${econ} economy` : ""}.</p>}
                 {pickedFig?.q && <RangeGraphic a={{ q: pickedFig.q, mid: null }} />}
                 {pickedFig?.q && pickedFig.q.p50 === 0 && <ZeroReason state={sel} level={level} id={picked} bill={choice.id} billName={choiceName(choice)} />}
-                {pickedFig?.byType?.map((t) => <p key={t.label}>{t.label}: median {formatCount(t.q.p50)}, 80% range {formatCount(t.q.p10)} to {formatCount(t.q.p90)}.</p>)}
+                {pickedFig?.byType?.map((t) => <p key={t.label}>{t.label}: median {formatCount(t.q.p50)}, range {formatCount(t.q.p10)} to {formatCount(t.q.p90)}.</p>)}
                 {level !== "counties" && <DistrictMembers f={membersRec === "failed" ? null : membersRec} failed={membersRec === "failed"} chamber={level} districtId={picked} districtName={pickedName} heading={UNICAMERAL.has(sel) ? "Represented in the Legislature by" : level === "house" ? "Represented in the House by" : "Represented in the Senate by"} />}
                 {pickedFig && !pickedFig.q && choice.reach_note && <p className="hero-area-src">{plain(choice.reach_note)}</p>}
                 {level !== "counties" && pickedFig?.q && <p className="hero-area-src">District figures share each county's homes out to its districts by population, as if the counties move together: exact for medians in that case, wider than the true range otherwise.</p>}

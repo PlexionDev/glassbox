@@ -40,9 +40,9 @@ export function ScenarioStack({ combos, f, own, mapped, mappedBlocked = false, m
           <p className="ws-lever-name">Combined, each lot counted once</p>
           <FigureLine fig={v.combined.figure} what="the combination" />
           <p className="ws-lever-name">Interaction (combined minus the sum alone, draw by draw)</p>
-          <p className="own-figure"><strong>{fmt(v.combined.interaction.q[1])}</strong> homes (80% range {fmt(v.combined.interaction.q[0])} to {fmt(v.combined.interaction.q[2])}){v.combined.interaction.note ? <span className="ws-caveat"> {v.combined.interaction.note}</span> : null}</p>
+          <p className="own-figure"><strong>{fmt(v.combined.interaction.q[1])}</strong> homes (range {fmt(v.combined.interaction.q[0])} to {fmt(v.combined.interaction.q[2])}){v.combined.interaction.note ? <span className="ws-caveat"> {v.combined.interaction.note}</span> : null}</p>
           <p className="ws-note">The combined median need not equal the medians alone plus the interaction's median: medians do not add, and the interaction is taken draw by draw.</p>
-          {v.combined.clock && <p className="ws-note">SB 1346's 14-day approval deadline, its own line, not added: {formatCount(v.combined.clock[1])} homes statewide (80% range {formatCount(v.combined.clock[0])} to {formatCount(v.combined.clock[2])}).</p>}
+          {v.combined.clock && <p className="ws-note">SB 1346's 14-day approval deadline, its own line, not added: {formatCount(v.combined.clock[1])} homes statewide (range {formatCount(v.combined.clock[0])} to {formatCount(v.combined.clock[2])}).</p>}
           {combos && c && <ul className="ws-lever-list">{explain(combos, c).map((x, i) => <li key={i}>{x}</li>)}</ul>}
           <details className="ws-table"><summary>Limits of combined results</summary><ul className="ws-lever-list">{COMBO_LIMITS.map((x, i) => <li key={i}>{x}</li>)}</ul></details>
         </div>

@@ -9,6 +9,7 @@ import { useEffect, useState } from "react";
 import { fetchReader } from "../../lib/loader.ts";
 import { FILE_LABEL, figureText, parseScorecard, tally, type Anchor, type ScoreTest, type ScorecardFile } from "../../lib/scorecard.ts";
 import { namedCodes } from "../../lib/plain.ts";
+import { RANGE_CHANCE } from "../../lib/knownFacts.ts";
 import { parseDisplayFigures, stateCoverage, type DisplayFiguresFile } from "../../lib/displayFigures.ts";
 import { FigureSources } from "./Provenance.tsx";
 
@@ -105,7 +106,7 @@ export function Scorecard() {
         <ul>
           <li><strong>Pass</strong> or <strong>Fail</strong>: the result under the rule written before scoring.</li>
           <li><strong>Not enough evidence</strong>: too few cases or too short a period to call it either way, as the rule says in advance.</li>
-          <li>An <strong>80% range</strong> is the span the model expects the actual count to fall inside about eight times in ten.</li>
+          <li>A <strong>range</strong> is the span the result falls inside {RANGE_CHANCE}: a statement about the model, not a promised hit rate; the tests on this page say how often such ranges held.</li>
           <li>A <strong>range score</strong> rewards a narrow range that still holds the actual count; lower is better.</li>
           <li>Each file path is a file in the project's code repository, relative to its top folder. Hover over a figure to see the file and the place in it that the figure comes from.</li>
         </ul>

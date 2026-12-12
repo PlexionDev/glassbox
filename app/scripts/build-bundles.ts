@@ -127,7 +127,7 @@ const q3 = (x: AnyRec | undefined | null): Quant | null => {
   return out;
 };
 const fmt = (n: number, d = 0): string => n.toLocaleString("en-US", { maximumFractionDigits: d, minimumFractionDigits: 0 });
-const rangeText = (x: Quant): string => `80% range ${fmt(x.p10)} to ${fmt(x.p90)}, median ${fmt(x.p50)}`;
+const rangeText = (x: Quant): string => `range ${fmt(x.p10)} to ${fmt(x.p90)}, median ${fmt(x.p50)}`;
 
 // The parts of an all-types ADU headline (D-175; Paul, 2026-10-18): detached ADUs (the benchmark) and the ADU-types
 // variant's types (D-076, E-053), each shown as its own line inside the headline.
@@ -301,7 +301,7 @@ function mathFor(run: AnyRec, sc: AnyRec, c: ChoiceConfig): Choice["math"] {
   steps.push({ label: "Result: added homes over five years, relative to current law", value: rangeText(five), source: `run JSON ${path}.increment_vs_baseline.five_year_total (state draws summed draw by draw)` });
   if (five.quantiles) steps.push({ label: "Full distribution (5th to 95th percentile)", value: Object.entries(five.quantiles).map(([k, v]) => `${k.toUpperCase()} ${fmt(v)}`).join(" · "), source: `${path}.increment_vs_baseline.five_year_total.quantiles` });
   const by = (sc.increment_vs_baseline?.by_year as AnyRec[] | undefined) ?? [];
-  if (by.length) steps.push({ label: "By year (80% range, median)", value: by.map((y, i) => `${run.forecast_years?.[i] ?? i + 1}: ${fmt(y.p10)}–${fmt(y.p90)}, median ${fmt(y.p50)}`).join(" · "), source: `${path}.increment_vs_baseline.by_year` });
+  if (by.length) steps.push({ label: "By year (range, median)", value: by.map((y, i) => `${run.forecast_years?.[i] ?? i + 1}: ${fmt(y.p10)}–${fmt(y.p90)}, median ${fmt(y.p50)}`).join(" · "), source: `${path}.increment_vs_baseline.by_year` });
   const base = q3(run.baseline?.five_year_total);
   if (base) steps.push({ label: "Current law (baseline): homes likely permitted over the same five years", value: rangeText(base), source: `baseline.five_year_total (${run.method?.baseline ?? "baseline"}; Census BPS county permits)` });
   if (run.treasury_10y_used) steps.push({ label: "10-year Treasury yield used (required return = yield + risk premium)", value: `${run.treasury_10y_used.pct}% (${run.treasury_10y_used.year} average)`, source: "fed_h15 / treasury_yields_annual" });
@@ -328,7 +328,7 @@ function mathFor(run: AnyRec, sc: AnyRec, c: ChoiceConfig): Choice["math"] {
   if (da2?.five_year_total_p50_at) steps.push({ label: "Decisive assumption, median with it pinned", value: Object.entries(da2.five_year_total_p50_at).map(([k, v]) => `${k.replace(/_/g, " ")}: ${fmt(v as number)}`).join(" · "), source: String(da2.assumption).split(":")[0] });
   if (sc.saving_per_home) steps.push({ label: "Saving per home", value: JSON.stringify(sc.saving_per_home).replace(/[{}"]/g, "").replace(/,/g, ", ").replace(/:/g, ": "), source: `${path}.saving_per_home` });
   if (sc.spaces_required_per_home !== undefined) steps.push({ label: "Parking spaces required vs built anyway, per home", value: `${sc.spaces_required_per_home} required, ${sc.spaces_built_anyway_per_home} built anyway`, source: `${path}` });
-  if (sc.effect?.cost_cut_share_of_total_cost) steps.push({ label: "Cost cut as a share of total cost", value: `${fmt(100 * sc.effect.cost_cut_share_of_total_cost.p50, 1)}% (80% range ${fmt(100 * sc.effect.cost_cut_share_of_total_cost.p10, 1)}–${fmt(100 * sc.effect.cost_cut_share_of_total_cost.p90, 1)}%)`, source: `${path}.effect` });
+  if (sc.effect?.cost_cut_share_of_total_cost) steps.push({ label: "Cost cut as a share of total cost", value: `${fmt(100 * sc.effect.cost_cut_share_of_total_cost.p50, 1)}% (range ${fmt(100 * sc.effect.cost_cut_share_of_total_cost.p10, 1)}–${fmt(100 * sc.effect.cost_cut_share_of_total_cost.p90, 1)}%)`, source: `${path}.effect` });
   const notes = [...((sc.notes as string[] | undefined) ?? [])];
   if (typeof sc.method === "string") notes.push(`Method: ${sc.method}`);
   if (typeof sc.headline_basis === "string") notes.push(`Headline: ${sc.headline_basis}`);
@@ -719,7 +719,7 @@ export function pairedDifference(s: StateConfig, x: { id: string; a: string; b: 
   }
   const billOf = (id: string) => s.districts!.scenarios.find((sc) => sc.choice === id)?.bill ?? id;
   return { id: x.id, a: x.a, b: x.b, label: `${billOf(x.a)} minus ${billOf(x.b)}`, run_ids: [String(A.run.run_id), String(B.run.run_id)],
-    method: `Draw by draw, the district's homes under ${billOf(x.a)} minus its homes under ${billOf(x.b)}, both runs on the same draws (same seed and baseline); 80% range and median of the ${A.doc.draws} paired differences. Positive: more homes under ${billOf(x.a)}.`,
+    method: `Draw by draw, the district's homes under ${billOf(x.a)} minus its homes under ${billOf(x.b)}, both runs on the same draws (same seed and baseline); range and median of the ${A.doc.draws} paired differences. Positive: more homes under ${billOf(x.a)}.`,
     districts };
 }
 

@@ -27,7 +27,7 @@ for (const st of ["pa", "nh"]) {
     assert.equal(a.fixture, false);
     for (const c of a.choices) {
       const s = answerSentence(a, c, "typical")!;
-      assert.match(s, /80% range [\d,]+ to [\d,]+, median [\d,]+/);
+      assert.match(s, /\brange [\d,]+ to [\d,]+, median [\d,]+/);
       assert.match(s, /relative to current law/);
       assert.doesNotMatch(s, /will build/i);
       // D-228, D-271: odds lines only for a back-tested result with no held alternative estimate

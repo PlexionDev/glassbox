@@ -49,7 +49,7 @@ export function MiddleRange({ q, mark, src, scaleMax }: { q: [number, number, nu
   return (
     <figure className="ws-middle" data-middle-band="1">
       <svg viewBox="0 0 100 22" preserveAspectRatio="none" role="img" className="ws-middle-svg"
-        aria-label={`80% range ${formatCount(q[0])} to ${formatCount(q[2])}, median ${formatCount(q[1])}; Census-basis estimate near ${mark.text}; shaded band from ${formatCount(b.band[0])} to ${formatCount(b.band[1])}`}>
+        aria-label={`Range ${formatCount(q[0])} to ${formatCount(q[2])}, median ${formatCount(q[1])}; Census-basis estimate near ${mark.text}; shaded band from ${formatCount(b.band[0])} to ${formatCount(b.band[1])}`}>
         <rect className="ws-middle-band" x={x(b.band[0])} width={Math.max(0.6, x(b.band[1]) - x(b.band[0]))} y={2} height={18} />
         <line className="ws-middle-zero" x1={x(0)} x2={x(0)} y1={1} y2={21} vectorEffect="non-scaling-stroke" />
         <rect className="ws-middle-range" x={x(q[0])} width={Math.max(0.6, x(q[2]) - x(q[0]))} y={8} height={6} />
@@ -69,7 +69,7 @@ export function LowerEstimates({ rows, range, q, mark, src }: { rows: LowerEstim
   return (
     <div className="ws-lower" data-lower="missing-middle">
       {q && <MiddleRange q={q} mark={mark ?? null} src={src} />}
-      <p className="ws-sub"><strong>Lower estimates the project also reports</strong> (statewide, beside the 80% range{range ? ` of ${range}` : ""}; the Census-basis estimate was worked out on the earlier model version and not rerun on the current one, and the re-tuned estimate was rerun on the current one). Past missing-middle results ran high; the project reads the true effect as likely lying between the published figure and the Census-basis estimate.</p>
+      <p className="ws-sub"><strong>Lower estimates the project also reports</strong> (statewide, beside the range{range ? ` of ${range}` : ""}; the Census-basis estimate was worked out on the earlier model version and not rerun on the current one, and the re-tuned estimate was rerun on the current one). Past missing-middle results ran high; the project reads the true effect as likely lying between the published figure and the Census-basis estimate.</p>
       <dl className="ws-dl ws-dl-tight">
         {rows.map((r) => <div key={r.label}><dt>{r.label}</dt><dd><span className="ws-fig" title={namedCodes(r.cite)} data-src={r.cite}><strong>{r.text}</strong> homes</span> <span className="ws-note">({r.note})</span></dd></div>)}
       </dl>

@@ -206,7 +206,7 @@ export function DistrictMap({ bundle, stateAbbr }: { bundle: Bundle; stateAbbr?:
                     if (dt && !dt.reached) return isUncertain(s.id) ? <p data-reach="uncertain">{head}: {uncertainReachText(s.id)}.</p> : <p>{head}: 0 homes (not reached by the bill).</p>;
                     return (
                       <>
-                        <p>{head}: likely to be permitted over five years, 80% range {dt ? <RangeText s={st} path={`${dt.source}/homes_added_five_year`} run={s.run_id} /> : <>{formatCount(st.p10)} to {formatCount(st.p90)} (median {formatCount(st.p50)})</>} added {s.unit}, relative to current law.{s.run_id && <span className="text-small"> Run {s.run_id}: {s.command}</span>}</p>
+                        <p>{head}: likely to be permitted over five years, range {dt ? <RangeText s={st} path={`${dt.source}/homes_added_five_year`} run={s.run_id} /> : <>{formatCount(st.p10)} to {formatCount(st.p90)} (median {formatCount(st.p50)})</>} added {s.unit}, relative to current law.{s.run_id && <span className="text-small"> Run {s.run_id}: {s.command}</span>}</p>
                         {dt && <DistrictDetailLines d={dt} runId={s.run_id} caveat={showDistrictCaveat(bundle.manifest)} />}
                       </>
                     );
@@ -215,7 +215,7 @@ export function DistrictMap({ bundle, stateAbbr }: { bundle: Bundle; stateAbbr?:
               ))}
               {diffs.map((x) => {
                 const st = differenceFor(bundle, x.id, chamber, selected);
-                return st && <p key={x.id}><strong>{x.label}</strong> (paired draws): 80% range {formatCount(st.p10)} to {formatCount(st.p90)} (median {formatCount(st.p50)}) {unit}. <span className="text-small">{x.method} Runs {x.run_ids.join(" and ")}.</span></p>;
+                return st && <p key={x.id}><strong>{x.label}</strong> (paired draws): range {formatCount(st.p10)} to {formatCount(st.p90)} (median {formatCount(st.p50)}) {unit}. <span className="text-small">{x.method} Runs {x.run_ids.join(" and ")}.</span></p>;
               })}
               {/* D-246: the shortage balance (and the long-range shortage note built on it) is not assessed; named, not shown */}
               <NotAssessedLines items={bundle.manifest.not_assessed} />

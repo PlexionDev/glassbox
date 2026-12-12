@@ -25,7 +25,7 @@ export function BandChart({ title, years, lines }: { title: string; years: numbe
   const y = (v: number) => P.t + (H - P.t - P.b) * (1 - (v - floor) / (nice - floor));
   return (
     <figure className="ws-chart">
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${title}. ${lines.map((l) => `${l.label}: ${years.map((yr, i) => `${yr} median ${formatCount(l.q[i]![1])}, 80% range ${formatCount(l.q[i]![0])} to ${formatCount(l.q[i]![2])}`).join("; ")}`).join(". ")}`}>
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${title}. ${lines.map((l) => `${l.label}: ${years.map((yr, i) => `${yr} median ${formatCount(l.q[i]![1])}, range ${formatCount(l.q[i]![0])} to ${formatCount(l.q[i]![2])}`).join("; ")}`).join(". ")}`}>
         {[...(floor < 0 ? [floor] : []), 0.5 * nice, nice].map((v) => <g key={v}><line className="ws-grid-line" x1={P.l} x2={W - P.r} y1={y(v)} y2={y(v)} /><text className="ws-axis" x={P.l - 6} y={y(v) + 4} textAnchor="end">{formatCount(v)}</text></g>)}
         <g data-zero="1"><line className="ws-zero-line" x1={P.l} x2={W - P.r} y1={y(0)} y2={y(0)} /><text className="ws-axis" x={P.l - 6} y={y(0) + 4} textAnchor="end">0</text></g>
         {years.map((yr, i) => <text key={yr} className="ws-axis" x={x(i)} y={H - 8} textAnchor="middle">{yr}</text>)}
@@ -33,7 +33,7 @@ export function BandChart({ title, years, lines }: { title: string; years: numbe
           <g key={l.label} className={l.cls}>
             <path className="ws-chart-band" d={`M${l.q.map((t, i) => `${x(i)},${y(t[2])}`).join("L")}L${[...l.q].map((t, i) => [t, i] as const).reverse().map(([t, i]) => `${x(i)},${y(t[0])}`).join("L")}Z`} />
             <path className="ws-chart-line" d={`M${l.q.map((t, i) => `${x(i)},${y(t[1])}`).join("L")}`} />
-            {l.q.map((t, i) => <circle key={i} className="ws-chart-dot" cx={x(i)} cy={y(t[1])} r={3}><title>{`${l.label}, ${years[i]}: median ${formatCount(t[1])}, 80% range ${formatCount(t[0])} to ${formatCount(t[2])}. ${l.src}`}</title></circle>)}
+            {l.q.map((t, i) => <circle key={i} className="ws-chart-dot" cx={x(i)} cy={y(t[1])} r={3}><title>{`${l.label}, ${years[i]}: median ${formatCount(t[1])}, range ${formatCount(t[0])} to ${formatCount(t[2])}. ${l.src}`}</title></circle>)}
           </g>
         ))}
       </svg>

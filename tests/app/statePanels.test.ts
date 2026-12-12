@@ -125,7 +125,7 @@ test("helpers: cite, count, plain and the screen formatters", () => {
   assert.deepEqual(count(run, "/rows", "b", ["x"]), { n: 2, of: 3, ptr: "/rows", field: "b", values: ["x"] });
   assert.equal(plain("2000–2025 and a — b"), "2000 to 2025 and a, b");
   assert.equal(rangeText(null), NOT_AVAILABLE);
-  assert.equal(rangeText({ run: "r", ptr: "/x", q: [1000, 2000, 3000] }), "2,000 homes (80% range 1,000 to 3,000)");
+  assert.equal(rangeText({ run: "r", ptr: "/x", q: [1000, 2000, 3000] }), "2,000 homes (range 1,000 to 3,000)");
   assert.equal(filledClass("not filled"), "not-filled");
   const p = panel("KS");
   assert.match(citeText(p, p.baseline.state.five_year), /^run [0-9a-f]{12} \(outputs\/app-runs\/ks-current\/run_20\.json\), \/baseline\/five_year_total$/);

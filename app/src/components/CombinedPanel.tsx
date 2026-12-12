@@ -49,7 +49,7 @@ export function CombinedPanel({ f, combo, economy }: { f: CombosFile; combo: Com
       <h2 id="combo-title">{names.join(" + ")} combined</h2>
       <p>Added homes likely to be permitted over five years relative to current law, each bill alone and the bills together, from the same simulated futures. Together, a lot is counted once.</p>
       <table className="combo-table">
-        <caption className="text-small">Median with its 80% range{economy !== "typical" && !combo.economies[economy] ? " (typical economy)" : ""}</caption>
+        <caption className="text-small">Median with its range{economy !== "typical" && !combo.economies[economy] ? " (typical economy)" : ""}</caption>
         <tbody>
           {combo.bills.map((b) => <Row key={b} label={`${f.bills[b].label} alone`} q={e.alone[b]!.q} max={max} title={namedCodes(src(f, e.alone[b]!))} />)}
           <Row label="Combined" q={e.combined.q} max={max} title={namedCodes(src(f, e.combined))} />

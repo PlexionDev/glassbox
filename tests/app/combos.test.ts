@@ -48,7 +48,7 @@ test("plain words: explanation, reach rule and limits hold no figure, code or da
     if (c.shared_lots) assert.ok(explain(f, c).some((l) => l.startsWith("Competition for the same lots") && l.includes("That rule alone") && !l.includes("a little below")));
     if (c.bills.includes("sb1346") && c.bills.includes("hb2186")) assert.ok(explain(f, c).some((l) => l.includes("in the model") && l.includes("without zoning")));
   }
-  assert.equal(rangeText([-13731, -8004, -4432]), "minus 8,004 (80% range minus 13,731 to minus 4,432)");
+  assert.equal(rangeText([-13731, -8004, -4432]), "minus 8,004 (range minus 13,731 to minus 4,432)");
 });
 
 test("the compare page renders the combined panel from the bundle with sources behind the toggle", () => {

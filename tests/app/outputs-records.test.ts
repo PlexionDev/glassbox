@@ -7,6 +7,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { billFor, DOC_KINDS, generate, makeCtx, noCodes, type BillsFile } from "../../app/lib/outputs/generate.ts";
 import { segsText } from "../../app/lib/outputs/doc.ts";
+import { RANGE_CHANCE } from "../../app/lib/knownFacts.ts";
 import type { Geo, PolicyId } from "../../app/lib/workspace.ts";
 import { bundles } from "../../app/scripts/build-outputs.ts";
 
@@ -27,7 +28,7 @@ test("noCodes matches the R14 checker's rule on the same cases (tests/python/tes
 
 // D-480 (judging panel, 2026-12-10): the range is described as four in five of the simulated futures, not as a promised
 // hit rate; how often such ranges held the real count is the Track record line.
-test("no output shows a code, and the answer range is an 80% range with its four-in-five meaning", () => {
+test("no output shows a code, and the answer range is given between its ends with its four-in-five meaning", () => {
   const geo: Geo = { kind: "state", id: null };
   for (const policy of ["hb2186", "hb2185"] as PolicyId[]) for (const kind of DOC_KINDS.map((d) => d.id)) {
     const c = makeCtx(bundles(geo), { geo, policy, economy: "typical", user: {} });
@@ -35,8 +36,8 @@ test("no output shows a code, and the answer range is an 80% range with its four
     const text = d.blocks.map((b) => ("segs" in b ? segsText(b.segs) : JSON.stringify(b))).join(" ");
     assert.doesNotMatch(text, CODE, `${policy} ${kind}`);
     if (kind === "memo" || kind === "summary") {
-      assert.match(text, /80% range [\d,]+ to [\d,]+ \(four in five simulated futures\)/, `${policy} ${kind}`);
-      assert.doesNotMatch(text, /\bbetween [\d,]+ and [\d,]+/, `${policy} ${kind}: a range without its label`);
+      assert.match(text, new RegExp(`between [\\d,]+ and [\\d,]+ ${RANGE_CHANCE}`), `${policy} ${kind}`);
+      assert.doesNotMatch(text, /80 ?%/, `${policy} ${kind}: a range is never called 80%`);
       assert.doesNotMatch(text, /one chance in five it falls outside/, `${policy} ${kind}: no hit-rate promise`);
     }
   }

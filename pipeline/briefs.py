@@ -443,7 +443,7 @@ p { margin: 4px 0; }
 ul { margin: 4px 0; padding-left: 18px; }
 li { margin: 2px 0; }
 .meta { color: var(--muted); font-size: 9pt; }
-.headline { font-size: 11.5pt; font-weight: 600; margin: 8px 0 4px; }
+.headline { font-size: 11pt; font-weight: 600; margin: 8px 0 4px; }
 .panel { background: var(--panel); border: 1px solid var(--rule); border-radius: 4px; padding: 6px 10px; margin: 8px 0; }
 .panel h3 { margin-top: 2px; }
 thead { display: table-row-group; }
@@ -743,10 +743,11 @@ def baseline_context(c: Ctx, r: str, base: str) -> list[Seg]:
             " of that."]
 
 
-def headline(c: Ctx, r: str, base: str, subject: list[Seg], noun: str = "additional homes are likely to be permitted",
+def headline(c: Ctx, r: str, base: str, subject: list[Seg], noun: str = "more homes would be permitted",
              opener: str = "Relative to current law") -> list[Seg]:
-    return [opener + ", an estimated ", *c.rng(r, base), f" {noun} in {state_name(c)} over ", *years(c),
-            " ", *subject, " (", Lit("interval", "80%"), " range; central estimate ", c.n(r, base + "/p50"), ")."]
+    lo, _, hi = c.rng(r, base)
+    return [opener + ", between ", lo, " and ", hi, f" {noun} in {state_name(c)} over ", *years(c),
+            " ", *subject, f" {range_chance()} (central ", c.n(r, base + "/p50"), ")."]
 
 
 # D-458 (Paul, 2026-12-10, option c): the bust-year widening is left out of model version 6; this plain line replaces its
@@ -896,7 +897,7 @@ def limits_for(c: Ctx, spec: Spec, r: str, full: bool) -> list[list[Seg]]:
         eb = c.s["hum"].v("/criteria/0/eval_breakdowns/rows")
         small = next(j for j, x in enumerate(eb) if x["breakdown"].startswith("county size") and x["bin"] == "under 20")
         urban = next(j for j, x in enumerate(eb) if x["breakdown"] == "county type" and x["bin"] == "urban")
-        out.append(["Baseline ranges cover too few outcomes in some groups: the ", Lit("interval", "80%"), " range held ",
+        out.append(["Baseline ranges cover too few outcomes in some groups: the range held ",
                     c.n("hum", f"/criteria/0/eval_breakdowns/rows/{small}/coverage_80", "pct", dp=1), " of outcomes in counties with fewer than "
                     "twenty homes permitted in the five years before the start and ", c.n("hum", f"/criteria/0/eval_breakdowns/rows/{urban}/coverage_80", "pct", dp=1),
                     " in urban counties (Model and Assumptions limit forty-five)."])
@@ -1183,10 +1184,10 @@ def e191_plain(e: dict) -> str:
 
 def mm_sensitivity_cell(c: Ctx, base: str | None = None) -> list[Seg]:
     """D-287 in a bill row of the comparison's table (R16): the bill's figure, with the full note in the ranking table's
-    missing-middle row. base (D-426): the bill's result pointer in the hb2185 run; a figure below its 80% range says so."""
+    missing-middle row. base (D-426): the bill's result pointer in the hb2185 run; a figure below its range says so."""
     below = base is not None and c.s["rev1"].v("/near/pa_hb2185") < c.s["hb2185"].v(base + "/p10")
     return [SENS_HEAD, Lit("ref", "D-287"), "): near ", c.n("rev1", "/near/pa_hb2185", "int"), " on a Census basis",
-            *([", below this bill's ", Lit("interval", "80%"), " range"] if below else []), " (note below the scenarios table)."]
+            *([", below this bill's range"] if below else []), " (note below the scenarios table)."]
 
 
 def mm_sensitivity_state(c: Ctx, fips: str) -> list[Seg]:
@@ -1279,7 +1280,7 @@ def mm_limits_note(c: Ctx, full: bool, portland: bool = True) -> list[list[Seg]]
     return [
         [f"Missing-middle results likely run high (lever bias: {mm_lever_bias()}; Model and Assumptions ", Lit("ref", "limit 13"), "): ", t13,
          f" (likely bias: {b13})", *([". In the city retrocasts Portland's outcome, ", c.n("card", pc + "/actual", "int"),
-         " units in ", Lit("lim", "2 to 4"), " unit buildings, fell below its ", Lit("interval", "80%"), " range (central ",
+         " units in ", Lit("lim", "2 to 4"), " unit buildings, fell below its range (central ",
          c.n("card", pc + "/forecast_80pct/p50", "int"), "; ", Lit("ref", "D-099"), "); part of the gap is measurement, since that count "
          "misses much of what the model counts as middle housing (", Lit("ref", "E-074"), ", ", Lit("ref", "D-113"), ")."] if portland else
          ["; the Portland retrocast figures are in the ranking table (", Lit("ref", "D-113"), ")."])],
@@ -1299,7 +1300,7 @@ FEE_RESPONSE = "implied_output_response_per_1pct_cost_cut"
 
 def model_fee_response(c: Ctx, rng: bool = False) -> list[Seg]:
     """The labels lane's ruling (2026-12-10): the model's fee response is the published run's median (scenarios[fee_benchmark]
-    .implied_output_response_per_1pct_cost_cut), with its 80% range; the literature file's own figure is not the model's.
+    .implied_output_response_per_1pct_cost_cut), with its range; the literature file's own figure is not the model's.
     Each state's brief uses its own run's figure; the literature file's figure only where the run has none."""
     q = None
     if "run" in c.s:
@@ -1308,7 +1309,7 @@ def model_fee_response(c: Ctx, rng: bool = False) -> list[Seg]:
         except Exception:  # noqa: BLE001 (a run without the fee benchmark)
             q = None
     if q and c.s["run"].has(q + "/p50"):
-        return ["median of ", c.n("run", q + "/p50", "dp2"), *([" (", Lit("interval", "80%"), " range ", c.n("run", q + "/p10", "dp2"), " to ",
+        return ["median of ", c.n("run", q + "/p50", "dp2"), *([" (range ", c.n("run", q + "/p10", "dp2"), " to ",
                                                                   c.n("run", q + "/p90", "dp2"), ")"] if rng else [])]
     return ["marginal response in the literature comparison, ", c.n("k1", "/syntheses/0/glassbox_range/median", "dp2")]
 
@@ -1427,7 +1428,7 @@ def top_counties(c: Ctx, r: str, base: str, n: int = 5) -> tuple[list, list]:
         t = f"{base}/{j}/five_year_total"
         rows.append([[c.text(r, f"{base}/{j}/name") if "name" in counties[j] else c.n(r, f"{base}/{j}/geoid", "str")],
                      c.rng(r, t), [c.n(r, t + "/p50")]])
-    return [["County"], [Lit("interval", "80%"), " range"], ["Central"]], rows
+    return [["County"], ["Range"], ["Central"]], rows
 
 
 def by_year(c: Ctx, r: str, base: str) -> tuple[list, list]:
@@ -1507,7 +1508,7 @@ def districts_blocks(c: Ctx, r: str, scenario: str | None, all_types: bool = Fal
                 if reach:
                     row.append(reach_cell(c, ch, c.s[r].v(b + "/district")))
                 rows.append(row)
-            heads = [[label[:-1].replace("districts", "district")], ["Homes added, ", Lit("interval", "80%"), " range"]] + ([["Detached ADUs alone"]] if det else []) + \
+            heads = [[label[:-1].replace("districts", "district")], ["Homes added, range"]] + ([["Detached ADUs alone"]] if det else []) + \
                     ([["Reach"]] if reach else [])
             out.append(("table", heads, rows, set(range(1, len(heads) - (1 if reach else 0)))))
         if reach:
@@ -1550,7 +1551,7 @@ def reach_district_blocks(c: Ctx) -> list[tuple]:
             inc = b + "/homes_added_five_year"
             rows.append([[c.text("reach", b + "/district")], [*c.rng("reach", inc), " (central ", c.n("reach", inc + "/p50"), ")"],
                          [c.n("reach", b + "/share_of_people_in_the_two_cities", "pct", dp=0)], ["Reach uncertain"]])
-        out.append(("table", [[label], ["Homes added, ", Lit("interval", "80%"), " range"], ["People in the two cities"], ["Reach"]], rows, {1, 2}))
+        out.append(("table", [[label], ["Homes added, range"], ["People in the two cities"], ["Reach"]], rows, {1, 2}))
     return out
 
 
@@ -1694,7 +1695,7 @@ def build(spec: Spec, sources: dict[str, Src], rels: dict[str, str]) -> tuple[Do
             return not_available_docs(c, spec, rels, i, st)
         base = (f"/{spec.headline_block}/increment_vs_baseline/five_year_total" if spec.headline_block
                 else ptr("scenarios", i, "increment_vs_baseline", "five_year_total"))
-        noun, measure = "additional homes are likely to be permitted", "addition"
+        noun, measure = "more homes would be permitted", "addition"
     else:
         i = None
         base, _ = lever_headline(spec.block)
@@ -1703,7 +1704,7 @@ def build(spec: Spec, sources: dict[str, Src], rels: dict[str, str]) -> tuple[Do
         elif spec.block == "office_conversion_scenario":
             noun, measure = "homes from office conversion are likely to be added by the programme grant (not building permits)", "addition"
         else:
-            noun, measure = "additional homes are likely to be permitted", "addition"
+            noun, measure = "more homes would be permitted", "addition"
 
     if spec.kind == "reform":
         title = [st, ": ", SCEN[spec.scenario]["title"],
@@ -1729,7 +1730,7 @@ def build(spec: Spec, sources: dict[str, Src], rels: dict[str, str]) -> tuple[Do
         # D-271: odds wording only for a back-tested result
         lead = [opener + ", the estimate is no added homes in at least ", c.odds(r, base + "/quantiles/p50", "odds_qle"),
                 " simulated futures. "] if tested else [opener + ", the central estimate is no added homes. "]
-        head = [*lead, "The ", Lit("interval", "80%"), " range is ", *c.rng(r, base), f" homes in {st} over ",
+        head = [*lead, "The range is ", *c.rng(r, base), f" homes in {st} over ",
                 *years(c), " ", *subject, " (not building permits)."]
     else:
         head = headline(c, r, base, subject, noun, opener)
@@ -1993,7 +1994,7 @@ def durability_blocks(c: Ctx, spec: Spec) -> list[tuple]:
     est = []
     for j, e in enumerate(c.s["dur"].v("/estimates")):
         b = f"/estimates/{j}"
-        label = [Lit("interval", "80%"), " range "] if e["interval"] == "eighty_percent" else ["approximate range with no stated coverage level (difference of the two runs' percentiles) "]
+        label = ["range "] if e["interval"] == "eighty_percent" else ["approximate range with no stated coverage level (difference of the two runs' percentiles) "]
         # Both directions of bias (D-201): each reason, low or high; conflicting reasons make the direction uncertain.
         why: list[Seg] = []
         for k, x in enumerate(e["biases"]):
@@ -2071,7 +2072,7 @@ def method_chain(c: Ctx, spec: Spec, doc: Doc, i: int | None, why: str) -> None:
     elif spec.scenario == "fee_benchmark":
         resp = ptr("scenarios", i, "implied_output_response_per_1pct_cost_cut")
         items.append(["Median over the simulation draws: ", c.n(r, resp + "/p50", "dp1"), "% more homes per ", c.n(r, resp, "keynum"),
-                      "% cut in development cost (", Lit("interval", "80%"), " range ", c.n(r, resp + "/p10", "dp1"), " to ", c.n(r, resp + "/p90", "dp1"),
+                      "% cut in development cost (range ", c.n(r, resp + "/p10", "dp1"), " to ", c.n(r, resp + "/p90", "dp1"),
                       "%). The literature note's model figure differs slightly: it is the response to a very small cost change, drawn over two "
                       "inputs (the share of projects that pay and σ), where this is the run's finite cut over all four cost inputs."])
         k = scen_index(c, r, "fee_companion_documented_fees")
@@ -2116,7 +2117,7 @@ def lever_variants(c: Ctx, spec: Spec, doc: Doc) -> None:
         rows.append([[c.text("run", f"{ov}/{j}/variant", code=True)], c.rng("run", f"{ov}/{j}/{key}"), [c.n("run", f"{ov}/{j}/{key}/p50")]])
     if rows:
         doc.add("h3", ["Other readings of the lever (same run)"])
-        doc.add("table", [["Variant"], [Lit("interval", "80%"), " range"], ["Central"]], rows, {1, 2})
+        doc.add("table", [["Variant"], ["Range"], ["Central"]], rows, {1, 2})
 
 
 def lever_limits(c: Ctx, spec: Spec) -> list[list[Seg]]:
@@ -2154,7 +2155,7 @@ def build_state(c: Ctx, spec: Spec, rels: dict[str, str]) -> tuple[Doc, Doc]:
     b = "/baseline/five_year_total"
     title = [st, ": homes likely to be permitted under current law and five benchmark reforms, ", *years(c)]
     head = ["Under current law, an estimated ", *c.rng(r, b), f" homes are likely to be permitted in {st} over ", *years(c),
-            " (", Lit("interval", "80%"), " range; central estimate ", c.n(r, b + "/p50"), "), compared with ",
+            " (range; central estimate ", c.n(r, b + "/p50"), "), compared with ",
             c.n(r, "/baseline/recent_annual_mean"), " a year recently."]
     odds = odds_line(c, r, b, "total")
     rows = []
@@ -2167,7 +2168,7 @@ def build_state(c: Ctx, spec: Spec, rels: dict[str, str]) -> tuple[Doc, Doc]:
             continue
         rows.append([[SCEN[name]["title"]], c.rng(r, t), [c.n(r, t + "/p50")],
                      [c.n(r, t + "/p50", "pct_of", path2=b + "/p50", dp=1)]])
-    table = ([["Reform, relative to current law"], ["Added homes, ", Lit("interval", "80%"), " range"], ["Central"], ["Share of current law"]], rows, {1, 2, 3})
+    table = ([["Reform, relative to current law"], ["Added homes, range"], ["Central"], ["Share of current law"]], rows, {1, 2, 3})
     panel = decisive_panel(c, spec, r, None)
     limits = limits_for(c, spec, r, False)
 
@@ -2263,6 +2264,12 @@ PSC_RELS = {"run": f"{RUNS}/pa.json", "nh": f"{RUNS}/nh.json", "hb2186": f"{RUNS
 # Confidence labels follow the app's published display rules (D-174) and the committed validation results; they are read
 # here as words, not numbers.
 DISPLAY_RULES = "app/display_rules.json"
+
+
+def range_chance() -> str:
+    """Paul's ruled range words (2026-12-11; app/lib/knownFacts.ts RANGE_CHANCE, published in app/display_rules.json
+    known_facts.range_chance): "in four of every five of the model's simulated futures". A range is never called "80%"."""
+    return load_json(ROOT / DISPLAY_RULES)["known_facts"]["range_chance"]
 HUMMING = "validation/humming.json"
 ORDINALS = ["First", "Second", "Third", "Fourth", "Fifth"]
 PSC_NOTES = {
@@ -2494,10 +2501,10 @@ def combo_guard(c: Ctx) -> str:
 
 def mm_below_range(c: Ctx) -> list[Seg]:
     """D-4xx (docs lane, economist review finding 5): say so when both lower missing-middle estimates fall below the
-    Pennsylvania benchmark's 80% range; checked from the files, so the sentence cannot outlive a rerun."""
+    Pennsylvania benchmark's range; checked from the files, so the sentence cannot outlive a rerun."""
     p10 = c.s["run"].v(ptr("scenarios", scen_index(c, "run", "missing_middle_benchmark"), "increment_vs_baseline", "five_year_total", "p10"))
     lower = [c.s["rev1"].v("/near/pa_missing_middle"), c.s["e074pa"].v(E074_P50)]
-    return [" Both lower estimates fall below the ", Lit("interval", "80%"), " range."] if all(x < p10 for x in lower) else []
+    return [" Both lower estimates fall below the range."] if all(x < p10 for x in lower) else []
 
 
 def adu_high(c: Ctx) -> list[Seg]:
@@ -2573,7 +2580,7 @@ def build_comparison(sources: dict[str, Src]) -> Doc:
     doc.add("p", ["The baseline and all five benchmarks, statewide, ", *years(c), ", in Pennsylvania (with its four bills) and New "
                   "Hampshire. Under current law, ",
                   *c.rng("run", b), " homes are likely to be permitted in Pennsylvania (central ", c.n("run", b + "/p50"), ") and ",
-                  *c.rng("nh", b), " in New Hampshire (central ", c.n("nh", b + "/p50"), "), ", Lit("interval", "80%"), " ranges. "
+                  *c.rng("nh", b), " in New Hampshire (central ", c.n("nh", b + "/p50"), "), as ranges. "
                   "Manufactured homes placed are a separate line (Overview), never in permit counts or any figure here.",
                   *([" ", c.n("run", "/baseline/ranges/label", "str")] if "ranges" in c.s["run"].data.get("baseline", {}) else [])])  # D-336 label if a run carries one (none since D-345)
     defs: list[Seg] = ["The five benchmarks: "]
@@ -2584,7 +2591,7 @@ def build_comparison(sources: dict[str, Src]) -> Doc:
     doc.add("h2", ["Ranking of Results"])
     # D-4xx (docs lane, economist review finding 5): the one-in-five reading holds for the baseline back-tests only
     # the labels lane's range wording (2026-12-10, pending Paul's OK): the same words as the app's range lines
-    doc.add("p", ["Range: the result falls between the two figures in four of every five of the model's simulated futures "
+    doc.add("p", [f"Range: the result falls between the two figures {range_chance()} "
                   "(central in brackets); in back-tests the baseline's ranges held about four outcomes in five; reform ranges are not checked "
                   "against outcomes and are likely too narrow. Each reform runs alone, so results do not add."])
     nh_cell = lambda k: [na_text("nh", k)] if na("nh", k) else [*c.rng("nh", inc_nh[k]), " (", c.n("nh", inc_nh[k] + "/p50"), ")"]  # noqa: E731
@@ -2645,7 +2652,7 @@ def build_comparison(sources: dict[str, Src]) -> Doc:
                                              "so it leaves out houses and other uses; disagrees with published evidence"],
          [*c.rng("run", inc["parking_benchmark"]), " (", c.n("run", inc["parking_benchmark"] + "/p50"), ")"]],
     ]
-    doc.add("table", [["Bill"], ["What the run is"], ["Added homes, ", Lit("interval", "80%"), " range (central)"]], bill_rows)
+    doc.add("table", [["Bill"], ["What the run is"], ["Added homes, range (central)"]], bill_rows)
     doc.add("p", ["ADU bills: all ADU types, then detached only, the part comparable with the other rows (garage and interior "
                   "conversions and junior ADUs are not in Census permit counts)."])
     # D-369 (Paul, 2026-11-09): the combined-bills finding (D-367), in plain words, with the disclosed leans beside it

@@ -34,7 +34,7 @@ function mapSourceWords(areas: AreaSet, state: string): string {
   const path = /\b(?:app\/public\/)?((?:bundles|docs\/generated|outputs)\/[\w./-]+\.json)/.exec(areas.source)?.[1];
   const record = path ? recordName(path.replace(/^outputs\/app-runs\//, "app-runs/")) : "the published run";
   const level = areas.level === "counties" ? "county" : areas.level === "senate" ? "Senate district" : "House district";
-  return `Each ${level} figure on the map is that area's median over five years, with its 80% range, from ${state}'s published run, read from the record \u201c${record}\u201d.`;
+  return `Each ${level} figure on the map is that area's median over five years, with its range, from ${state}'s published run, read from the record \u201c${record}\u201d.`;
 }
 
 export function HowDialog({ open, onClose, answers, choice, economy, areas, fullHref }: {
@@ -59,7 +59,7 @@ export function HowDialog({ open, onClose, answers, choice, economy, areas, full
               topic: choice.kind === "bill" ? "bills" : "reform",
               title: `${answers.state}: ${choice.label}`,
               figure: `${choice.label}, ${answers.state}`,
-              what: `median and 80% range of added homes likely permitted over five years, ${periodLabel(answers.forecast_years)}, relative to current law, ${economy} economy`,
+              what: `median and range of added homes likely permitted over five years, ${periodLabel(answers.forecast_years)}, relative to current law, ${economy} economy`,
               lines: [`published run ${run.run_id}`, `bundles/${answers.state_abbr.toLowerCase()}/answers.json#/choices/${answers.choices.indexOf(choice)}/math`],
               runIds: [run.run_id],
               rawSources: areas?.source ? [areas.source] : undefined,
@@ -123,7 +123,7 @@ export function FindDialog({ open, onClose, areas, names, onPick, levelLabel, ti
         <ul className="hero-find-list" id="find-list">
           {list.map((n) => {
             const f = areas?.figures.get(n.id);
-            const fig = !areas ? "" : f ? (f.q ? `median ${formatCount(f.q.p50)}, 80% range ${formatCount(f.q.p10)} to ${formatCount(f.q.p90)}` : "not reached: 0 homes") : "no figure";
+            const fig = !areas ? "" : f ? (f.q ? `median ${formatCount(f.q.p50)}, range ${formatCount(f.q.p10)} to ${formatCount(f.q.p90)}` : "not reached: 0 homes") : "no figure";
             return <li key={n.id}><button type="button" onClick={() => { onPick(n.id); onClose(); }}>{n.name}<span>{fig}</span></button></li>;
           })}
         </ul>
