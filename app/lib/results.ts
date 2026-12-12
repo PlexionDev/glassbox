@@ -96,14 +96,17 @@ export function caveatSet(c: Choice | null, e: Economy, extra: string[] = []): C
  */
 export const APPROVAL_NOTE = "Approval procedure is not modelled: a bill that keeps public hearings and one that makes approval automatic give the same figure, which carries the procedures of the places its rate comes from.";
 export const TEARDOWN_NOTE = "Not reported: each missing-middle project replaces an existing house, and the model does not report how many homes are torn down or what happens to the households living in them.";
-export const TOD_NOTE = "Likely high: the transit-oriented rate rests mostly on one citywide upzoning in a strong market, and the effect ramps in with no added delay for entitlement or for land prices rising before building starts.";
-export const TOD_SHORT = "Likely high: the transit-oriented rate leans high and has no entitlement delay.";
+// One lean for transit everywhere (lane f6/headline): net lean unknown, as the Model and Assumptions Overview limit 59
+// and the Policy Scenario Comparison say; the badge, the lever card and the documents no longer disagree.
+export const TOD_NOTE = "Net lean unknown: the transit-oriented rate rests mostly on one citywide upzoning in a strong market, the one direct US study found no effect, and the effect ramps in with no added delay for entitlement or for land prices rising before building starts, all of which point high; five studies of upzonings near transit point low.";
+export const TOD_SHORT = "Net lean unknown: some evidence points high, some low.";
 export const REACH_SHORT = "Reach in Philadelphia and Pittsburgh is a question for counsel.";
 export function workspaceCaveats(c: Choice | null, e: Economy, o: { reachNote?: string | null; extra?: string[] } = {}): CaveatSet | null {
   if (!c) return null;
   const mm = c.mechanism === "missing_middle";
   const extra = [...(o.extra ?? []), ...(mm ? [APPROVAL_NOTE, TEARDOWN_NOTE] : []), ...(c.mechanism === "tod" ? [TOD_NOTE] : []), ...(o.reachNote ? [o.reachNote] : [])];
-  const set = caveatSet(c, e, extra);
+  // lane f6/headline: the other estimates show in their own titled block beside the answer (lib/otherEstimates.ts)
+  const set = caveatSet({ ...c, alternative_estimate: null, sensitivity_note: null }, e, extra);
   if (!set) return null;
   const middle = mm || !!c.sensitivity_note;
   const short = middle ? MIDDLE_SHORT : c.conditions[e]?.stress_label ? STRESS_SHORT : c.mechanism === "tod" ? TOD_SHORT : o.reachNote ? REACH_SHORT : set.short;

@@ -34,7 +34,9 @@ def test_every_missing_middle_brief_has_the_caution_right_after_the_headline():
         for stem in ("brief", "full"):
             paras = [p for p in plain((GEN / spec / f"{stem}.md").read_text()).split("\n\n") if p.strip()]
             head = next(i for i, p in enumerate(paras) if p.startswith("**Relative to current law"))
-            assert paras[head + 1].startswith(CAUTION), f"{spec}/{stem}: no caution beside the headline"
+            # lane f6/headline: Paul's upper-end label opens the caution, then the Portland retrocast
+            assert paras[head + 1].startswith(briefs.MM_LABEL + CAUTION.replace("Likely high: missing-middle results likely run high.", "")), \
+                f"{spec}/{stem}: no caution beside the headline"
 
 
 def test_psc_missing_middle_and_hb2185_rows_carry_the_caution():
@@ -97,8 +99,12 @@ def test_missing_middle_briefs_drop_the_odds_and_show_the_alternative():
         for stem in ("brief", "full"):
             text = plain((GEN / spec / f"{stem}.md").read_text())
             paras = [p for p in text.split("\n\n") if p.strip()]
-            head = next(i for i, p in enumerate(paras) if p.startswith("**Relative to current law"))
-            assert paras[head + 2].startswith(ALT.replace("E-074, ", "")), f"{spec}/{stem}"  # D-428: briefs carry no codes
+            # lane f6/headline: the alternative sits in the "Other ways to estimate this" block, named, after the headline
+            block = paras.index("## " + briefs.OTHER_TITLE)
+            assert block > next(i for i, p in enumerate(paras) if p.startswith("**Relative to current law"))
+            item = paras[block + (2 if stem == "full" else 1)]  # the full brief has a one-line intro; the one-page brief none (R16)
+            assert item.startswith("- Re-tuned to measured city outcomes. Held, not adopted: "), f"{spec}/{stem}"  # D-428: no codes
+            assert "Census-basis uptake rate. Sensitivity: blind tests show these estimates likely run high" in item, f"{spec}/{stem}"
             assert "Odds:" not in text, f"{spec}/{stem} still has an odds line"
     psc = plain((ROOT / "docs/POLICY_SCENARIO_COMPARISON.md").read_text())
     rows = [ln for ln in psc.splitlines() if ln.startswith("|")]
@@ -125,7 +131,7 @@ def test_alternative_estimate_uses_one_rounding_everywhere():
     """D-228 review: two significant figures in briefs, the comparison, the app and the law package."""
     pa, nh = briefs.fmt_sig(e074_p50("42"), 2), briefs.fmt_sig(e074_p50("33"), 2)
     brief = plain((ROOT / "docs/generated/pa-missing-middle/brief.md").read_text())
-    assert f"Pennsylvania would be about {pa} homes" in brief
+    assert f"about {pa} homes for the missing-middle benchmark" in brief  # lane f6/headline: the brief's "Other ways" block
     psc = plain((ROOT / "docs/POLICY_SCENARIO_COMPARISON.md").read_text())
     assert f"Pennsylvania would be about {pa} homes (New Hampshire: about {nh}) on the current model version" in psc
     alt = json.loads((ROOT / "app/display_rules.json").read_text())["confidence"]["validation"]["mechanisms"]["missing_middle"]["alternative_estimate"]
@@ -158,7 +164,10 @@ def test_alternative_and_census_basis_say_which_model_version():
         for stem in ("brief", "full"):
             text = plain((GEN / spec / f"{stem}.md").read_text())
             assert "Census-basis uptake rate" in text, f"{spec}/{stem}"
-            assert "rerun on the current model version (the Census-basis figures were worked out on an earlier one)" in text, f"{spec}/{stem}"
+            # lane f6/headline: the "Other ways to estimate this" block (R16: fewer words, same facts)
+            want = ("on the current model version (the Census-basis figures are from an earlier one)" if stem == "full" else
+                    "on the current model version (the Census-basis figure below is from an earlier one)")
+            assert want in text, f"{spec}/{stem}"
     psc = plain((ROOT / "docs/POLICY_SCENARIO_COMPARISON.md").read_text())
     assert pscp("on the current model version (the Census-basis figures are from an earlier one)") in psc
     assert pscp("homes on the current model version (the Census-basis figure is from an earlier one)") in psc
@@ -193,9 +202,12 @@ def test_sensitivity_note_follows_the_revision_record():
 
 def test_sensitivity_note_is_beside_every_missing_middle_and_hb2185_result():
     note = briefs.mm_sensitivity_plain(json.loads((ROOT / "validation/revision1/sensitivity.json").read_text()))
+    # lane f6/headline: in a Pennsylvania brief's "Other ways to estimate this" block the note gives Pennsylvania's own figures
+    pa_only = ("Sensitivity: blind tests show these estimates likely run high; a Census-basis uptake rate would put Pennsylvania's "
+               "missing middle near 2,100 and HB 2185 near 1,300, " + SENS_TAIL)
     for spec in ("pa-missing-middle", "pa-hb2185"):
         for stem in ("brief", "full"):
-            assert note.replace(" (D-287)", "") in plain((GEN / spec / f"{stem}.md").read_text()), f"{spec}/{stem}"  # D-428: no codes
+            assert pa_only in plain((GEN / spec / f"{stem}.md").read_text()), f"{spec}/{stem}"  # D-428: no codes
     for spec, near in (("pa-current-law", "PA missing middle near 2,100 and HB 2185 near 1,300"), ("nh-current-law", "New Hampshire missing middle near 270")):
         text = plain((GEN / spec / "brief.md").read_text())
         assert "Sensitivity: blind tests show these estimates likely run high" in text and near in text and SENS_TAIL in text, spec
@@ -212,8 +224,12 @@ def test_sensitivity_note_is_beside_every_missing_middle_and_hb2185_result():
     assert rules["missing_middle"]["sensitivity_note"] == note
     for st in ("pa", "nh"):
         answers = json.loads((ROOT / f"app/public/bundles/{st}/answers.json").read_text())
+        # lane f6/headline: each state's card carries only its own figures (app/scripts/build-bundles.ts sensitivityFor)
+        both = "PA missing middle near 2,100 and HB 2185 near 1,300 (New Hampshire missing middle near 270)"
+        own = note.replace(both, "Pennsylvania's missing middle near 2,100 and HB 2185 near 1,300" if st == "pa" else "New Hampshire's missing middle near 270")
+        assert own != note
         for c in answers["choices"]:
-            assert c.get("sensitivity_note") == (note if c["mechanism"] == "missing_middle" else None), (st, c["id"])
+            assert c.get("sensitivity_note") == (own if c["mechanism"] == "missing_middle" else None), (st, c["id"])
 
 
 def test_card_records_the_register_episodes_as_too_few():

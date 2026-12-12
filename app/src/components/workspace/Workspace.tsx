@@ -14,6 +14,8 @@
  * (loadBundle); the rest reads "not available". The national view reads app/public/bundles/hero.json. Accuracy rows
  * come from app/public/bundles/accuracy.json (the approved calibration card).
  */
+import { OtherEstimates } from "../OtherEstimates.tsx";
+import { otherEstimates } from "../../../lib/otherEstimates.ts";
 import { useEffect, useMemo, useState } from "react";
 import { ECONOMY_LABEL, TOD_LAND_PRICE, zoningLine, type AnswersFile, type Choice, type Economy } from "../../../lib/answers.ts";
 import type { Bundle, Chamber } from "../../../lib/contract.ts";
@@ -508,10 +510,12 @@ function WorkspaceView() {
           <p className="answer-scenario" data-scenario="true">{SCENARIO_NOTE}</p>
           <p className="ws-answer-scenario" aria-live="polite" aria-atomic="true"><span className="ws-fig" title={namedCodes(answerSrc)} data-src={answerSrc}>{answer}</span></p>
         </> : <>
+          {choice?.already_law && view.geo.kind === "state" && !yours && <p className="ws-note" data-already-law="1">{choice.already_law}</p>}
           {choice && <ResultLabel label={plainLabel(choice, adu)} />}
           <h1 id="ws-answer-title" className="ws-h1 ws-answer-line" aria-live="polite" aria-atomic="true"><span className="ws-fig" title={namedCodes(answerSrc)} data-src={answerSrc}>{answer}</span></h1>
         </>}
         <CaveatLine set={caveatsHere} where="answer" />
+        {view.geo.kind === "state" && !yours && !lower?.length && <OtherEstimates block={otherEstimates(choice)} className="text-small" />}
         <LowerEstimates rows={lower} range={addedQ ? `${formatCount(addedQ[0])} to ${formatCount(addedQ[2])}` : null} q={addedQ} mark={censusBasis(figs, st, view.policy)} src={answerSrc} />
         {(addedQ || (!choice && currentQ)) && !reach && <BustCoverage line={bust} />}
         {(addedQ || (!choice && currentQ)) && !reach && <BustCoverage line={stateCov} />}

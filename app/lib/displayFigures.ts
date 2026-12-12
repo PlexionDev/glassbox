@@ -91,7 +91,7 @@ export function stateCoverage(f: DisplayFiguresFile | null): { text: string; cit
 
 /** The figure ids backtests() reads, by level and line. */
 export const BACKTEST_IDS = {
-  state: { all: "state_all_5y", bust1: "bust_state_y1_5", bust2: "bust_state_y2_6" },
+  state: { all: "state_all_5y", wide: "state_all_origins_5y", bust1: "bust_state_y1_5", bust2: "bust_state_y2_6" },
   county: { all: "county_all_5y", bust1: "bust_county_y1_5", small: "county_small_y1_5", year: "county_this_year" },
 } as const;
 /**
@@ -107,7 +107,7 @@ export function backtests(f: DisplayFiguresFile | null): Backtests | null {
   const ids = [...Object.values(s), ...Object.values(c)];
   if (!ids.every((id) => t(id))) return null;
   return {
-    state: { all: t(s.all)!, bust1: t(s.bust1)!, bust2: t(s.bust2)! },
+    state: { all: t(s.all)!, wide: t(s.wide)!, bust1: t(s.bust1)!, bust2: t(s.bust2)! },
     county: { all: t(c.all)!, bust1: t(c.bust1)!, small: t(c.small)!, year: t(c.year)! },
   };
 }

@@ -99,7 +99,7 @@ export interface LiteratureBenchmark {
 }
 
 /** D-429: the transit-oriented card's land-price caveat, in plain words (the same limit as lib/results.ts TOD_NOTE). */
-export const TOD_LAND_PRICE = "Land prices: when the rules near a station change, land close to it often gets dearer before anyone builds, and that can leave fewer projects that pay. This estimate does not allow for that rise, so it likely runs high.";
+export const TOD_LAND_PRICE = "Land prices: when the rules near a station change, land close to it often gets dearer before anyone builds, and that can leave fewer projects that pay. This estimate does not allow for that rise, which on its own pushes it high; taken with the other evidence, the net lean is unknown.";
 
 /** D-429: the plain label for the rent and home-value ranges (their P10 to P90), the same wherever they are shown. */
 export const EIGHT_IN_TEN = "8 in 10 outcomes fall in this range";
@@ -134,6 +134,8 @@ export interface Choice {
   /** Paul's ruling of 2026-12-10: the plain label shown before the number (ADU bills: likely high; missing middle, fees, parking
    *  and transit: not in the headline or any ranking). Set by app/scripts/build-bundles.ts readFirst(). */
   read_first?: string | null;
+  /** Lane f6/headline: where the benchmark is already state law, why its figure is small, said before the label and number. */
+  already_law?: string | null;
   /** D-228 (C1): an alternative estimate not adopted, shown beside the headline; when present, no odds lines are shown. */
   alternative_estimate?: string | null;
   /** D-287: the Census-basis sensitivity note (missing middle, HB 2185); revision not adopted. */
@@ -481,8 +483,21 @@ export function derivedSteps(a: AnswersFile, c: Choice, e: Economy): MathStep[] 
   ];
 }
 
-export function reproduceLine(r: RunRef): string {
-  return `Run ${r.run_id}: ${r.command}`;
+/**
+ * The reproduce line on the comparison page (lane f6/headline, after the second judging round). The run's own command
+ * starts with make data-live, which refreshes the data rather than remaking the published figures (README, "The live
+ * command"), so it is not offered as the way to reproduce them. Pennsylvania and New Hampshire get the offline route
+ * docs/REPLICATION.md documents; other states say plainly that they have no offline route yet and where their published
+ * figures are kept. The model command itself is shown without the data step.
+ */
+export const OFFLINE_REPRODUCE = "make setup && make data && make app && make repro-check";
+export const OFFLINE_STATES = ["42", "33"] as const;
+const LIVE_PREFIX = /^make setup && make data-live && /;
+export function reproduceLine(r: RunRef, fips?: string): string {
+  const model = r.command.replace(LIVE_PREFIX, "");
+  if (model === r.command) return `Run ${r.run_id}: ${r.command}`;
+  if (fips && (OFFLINE_STATES as readonly string[]).includes(fips)) return `Run ${r.run_id}. Reproduce the published figures offline (docs/REPLICATION.md): ${OFFLINE_REPRODUCE}. The model command for this run: ${model}.`;
+  return `Run ${r.run_id}: ${model}. This state has no offline route yet: its inputs are the live tables, which publishers have since revised, so a fresh download does not give the published figures; those are kept in validation/repro/quantiles/ (docs/REPLICATION.md).`;
 }
 
 /** Light structural check of an answers file; throws with a reason. */

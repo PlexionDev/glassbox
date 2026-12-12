@@ -1,11 +1,13 @@
 /** The guided answer: one sentence with range and odds, what is known (range, data, track record: D-480), a "why" line,
  *  separate lines, limits and reproduce. */
+import { OtherEstimates } from "./OtherEstimates.tsx";
+import { otherEstimates } from "../../lib/otherEstimates.ts";
 import type { AnswersFile, Choice, Economy, MathStep, Part, Quant } from "../../lib/answers.ts";
 import { ECONOMY_LABEL, answerParts, literatureText, TOD_LAND_PRICE, oddsSentences, periodLabel, whyLine, zoningLine } from "../../lib/answers.ts";
 import { formatCount } from "../../lib/stats.ts";
 import { RangesNote } from "./RangesNote.tsx";
 import { FigureSources } from "./Provenance.tsx";
-import { plainCodes } from "../../lib/plain.ts";
+import { plainCodes, stateSumNote } from "../../lib/plain.ts";
 import { useEffect, useState } from "react";
 import { fetchReader } from "../../lib/loader.ts";
 import { lensView, type LensArea, type LensIndex, type LensPick } from "../../lib/funnel.ts";
@@ -91,13 +93,11 @@ export function AnswerCard({ answers, choice, economy, onShowMath }: { answers: 
       <h2 id="answer-title">{answers.state}: {choice.label}{choice.stand_in && <> <span className="badge badge-stand-in">{choice.stand_in}</span></>}</h2>
       <div aria-live="polite">
         {/* Paul (2026-12-10): the plain label comes before any number; a demoted result is a scenario, not the headline */}
+        {choice.already_law && <p className="answer-line answer-already-law" data-already-law="1">{choice.already_law}</p>}
         <ResultLabel label={resultLabel(choice, adu)} />
         {isDemoted(choice) && <p className="answer-scenario" data-scenario="true">{SCENARIO_NOTE}</p>}
         <p className={isDemoted(choice) ? "answer-line" : "answer-sentence"}><Parts parts={parts} choice={choice} onShowMath={onShowMath} /></p>
         {choice.headline_caution && !repeatsLabel(choice.headline_caution, resultLabel(choice, adu)) && <p className="answer-line answer-caution">{plainCodes(choice.headline_caution)}</p>}
-        {choice.alternative_estimate && <p className="answer-line">{plainCodes(choice.alternative_estimate)}</p>}
-        {choice.sensitivity_note && <p className="answer-line answer-caution">{plainCodes(choice.sensitivity_note)}</p>}
-        {choice.mechanism === "missing_middle" && <MiddleRange q={[r.five_year.p10, r.five_year.p50, r.five_year.p90]} mark={censusBasis(figs, answers.state_abbr, choice.id)} src={`bundles/${answers.state_abbr.toLowerCase()}/answers.json#/choices/${answers.choices.indexOf(choice)}/conditions/${economy}/five_year`} />}
         {choice.reach_note && <p className="answer-line">{plainCodes(choice.reach_note)}</p>}
         {choice.mechanism === "tod" && <p className="answer-line answer-caution" data-caveat="tod-land">{TOD_LAND_PRICE}</p>}
         {o && <p className="answer-line">{o.any}</p>}
@@ -105,6 +105,11 @@ export function AnswerCard({ answers, choice, economy, onShowMath }: { answers: 
         {choice.back_tested === false && <p className="answer-line text-small">No odds are given for this result: its method has not been back-tested on past reforms, so only the range is shown.</p>}
         <RangesNote ranges={answers.ranges} />
         <KnownFacts facts={knownFacts(answers, choice, economy, { backtests: backtests(figs) })} onAbout={openAboutLabels} />
+        {/* lane f6/headline: one figure above; the other estimates in one titled block, each saying what it is */}
+        <OtherEstimates block={otherEstimates(choice)}>
+          {choice.mechanism === "missing_middle" && <MiddleRange q={[r.five_year.p10, r.five_year.p50, r.five_year.p90]} mark={censusBasis(figs, answers.state_abbr, choice.id)} src={`bundles/${answers.state_abbr.toLowerCase()}/answers.json#/choices/${answers.choices.indexOf(choice)}/conditions/${economy}/five_year`} />}
+        </OtherEstimates>
+        {choice.mechanism === "missing_middle" && !otherEstimates(choice) && <MiddleRange q={[r.five_year.p10, r.five_year.p50, r.five_year.p90]} mark={censusBasis(figs, answers.state_abbr, choice.id)} src={`bundles/${answers.state_abbr.toLowerCase()}/answers.json#/choices/${answers.choices.indexOf(choice)}/conditions/${economy}/five_year`} />}
         {zoningLine(choice) && <p className="answer-line text-small" data-zoning="borrowed">{zoningLine(choice)}</p>}
         <StateLenses state={answers.state_abbr} policy={choice.id} />
       </div>
@@ -127,6 +132,7 @@ export function AnswerCard({ answers, choice, economy, onShowMath }: { answers: 
         </p>
       )}
       <p className="text-note">Current law (the baseline) for comparison: <RangeText q={r.baseline_five_year} choice={choice} what="homes likely permitted under current law" onShowMath={onShowMath} /> homes permitted over the same years.</p>
+      <p className="text-note" data-state-sum="1">{stateSumNote(answers.state_abbr)}</p>
       <KnownFacts facts={baselineFacts(r.baseline_five_year, backtests(figs))} className="known-facts-baseline" />
 
       {choice.literature && (

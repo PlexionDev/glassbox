@@ -22,7 +22,7 @@ def _tree(tmp_path: Path) -> Path:
 def test_committed_display_figures_pass():
     p, n = bc.display_figures_problems(ROOT)
     assert p == []
-    assert n == 19  # D-429: plus the earlier model version's three medians; D-480: the measured back-test hit rates and the fee response
+    assert n == 20  # D-429: plus the earlier model version's three medians; D-480: the measured back-test hit rates and the fee response; D-486: the all-origins statewide coverage
 
 
 def test_a_changed_value_fails(tmp_path):

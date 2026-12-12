@@ -3815,7 +3815,7 @@
   }
  },
  "verification": [
-  "Baselines: 50 from published production runs (5,000 draws; PA and NH equal to their answer bundles); Montana is sealed and not shown.",
+  "Baselines: 50 from published production runs (5,000 draws; PA and NH equal to their answer bundles); Montana is kept back for a later test and not shown.",
   "HB 2186: run 130d5b28db00, file SHA-256 equals the committed bundle's record; statewide P10, P50, P90 and grid equal; 253 district figures equal the committed district bundle; 5 top counties equal.",
   "SB 1346: run dda0aee91aa7, file SHA-256 equals the committed bundle's record; statewide P10, P50, P90 and grid equal; 253 district figures equal the committed district bundle; 5 top counties equal.",
   "HB 2185: run 635fda3945fa, file SHA-256 equals the committed bundle's record; statewide P10, P50, P90 and grid equal; 0 district figures equal the committed district bundle; 5 top counties equal; 67 counties equal the committed run extract."

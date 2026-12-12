@@ -1,4 +1,6 @@
 /** Scenario comparison: two to four bills or reforms side by side, each a range relative to current law. */
+import { OtherEstimates } from "./OtherEstimates.tsx";
+import { otherEstimates } from "../../lib/otherEstimates.ts";
 import { useEffect, useMemo, useState } from "react";
 import { CYCLE_BIAS, ECONOMIES, ECONOMY_FRAMING, ECONOMY_LABEL, formatChance, odds, periodLabel, showsOdds, reproduceLine, whyLine, zoningLine, TOD_LAND_PRICE, type Choice, type Economy } from "../../lib/answers.ts";
 import { plainCodes } from "../../lib/plain.ts";
@@ -97,6 +99,7 @@ export function Compare() {
               return (
                 <article key={c.id} className="compare-card" aria-labelledby={`cmp-${c.id}`}>
                   <h2 id={`cmp-${c.id}`}>{c.label}</h2>
+                  {c.already_law && <p className="text-small answer-already-law" data-already-law="1">{c.already_law}</p>}
                   <ResultLabel label={resultLabel(c, adu)} className="text-small" />
                   {c.stand_in && <p><span className="badge badge-stand-in">{c.stand_in}</span></p>}
                   <p className="text-small">{c.description}</p>
@@ -106,8 +109,7 @@ export function Compare() {
                   {c.headline_caution && !repeatsLabel(c.headline_caution, resultLabel(c, adu)) && <p className="text-small answer-caution">{plainCodes(c.headline_caution)}</p>}
                   {c.reach_note && <p className="text-small">{plainCodes(c.reach_note)}</p>}
                   {c.mechanism === "tod" && <p className="text-small answer-caution" data-caveat="tod-land">{TOD_LAND_PRICE}</p>}
-                  {c.alternative_estimate && <p className="text-small">{plainCodes(c.alternative_estimate)}</p>}
-                  {c.sensitivity_note && <p className="text-small answer-caution">{plainCodes(c.sensitivity_note)}</p>}
+                  <OtherEstimates block={otherEstimates(c)} className="text-small" />
                   {c.back_tested === false && <p className="text-small">No odds: this result's method has not been back-tested on past reforms.</p>}
                   {showsOdds(c) && <p className="text-small">Chance it adds any homes: {formatChance(o.any)}. Chance it clears the meaningful threshold (at least {formatCount(o.threshold)} homes, {pct}% of the {formatCount(o.baseline_median)} likely under current law): {formatChance(o.meaningful)}.</p>}
                   <KnownFacts facts={knownFacts(answers, c, econ, { backtests: backtests(figs) })} className="text-small" onAbout={openAboutLabels} />
@@ -115,7 +117,7 @@ export function Compare() {
                   {c.separate_lines.map((l) => <p key={l.id} className="text-small separate-line">{l.in_headline ? (econ !== "typical" ? "Part of the typical-economy figure" : "Included") : "Separate line, not added"}: {l.label}: <RangeText q={l.five_year} choice={c} what={l.label} onShowMath={openMath} steps={l.steps} /> added homes, relative to current law.</p>)}
                   <p className="text-small">{whyLine(c) ?? "No precomputed sensitivity panel for this reform."}</p>
                   <button type="button" className="button" onClick={() => openMath(c, "median (P50)", formatCount(r.five_year.p50))}>Show the math</button>
-                  <p className="reproduce-line">{reproduceLine(answers.runs[c.run]!)}</p>
+                  <p className="reproduce-line">{reproduceLine(answers.runs[c.run]!, answers.state_fips)}</p>
                 </article>
               );
             })}
