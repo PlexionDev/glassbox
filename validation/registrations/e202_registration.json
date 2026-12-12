@@ -1,0 +1,146 @@
+{
+ "status": "DRAFT until the dry run (guard G-F) is committed; then REGISTERED with its commit. Every rule below is fixed before any outcome it scores exists (the first, Census's 2027 annual state file, is not yet posted)",
+ "experiment": "E-202",
+ "registered": "2026-12-12",
+ "decision": "D-538",
+ "ruling": {
+  "by": "coordinator, relaying Paul's decisions on the D-538 report (2026-12-12)",
+  "text": "write the G-A to G-G registration for the forecast log so its future scores count as a test; nothing is scored before submission; the ledger stays append-only with no withdrawals"
+ },
+ "title": "E-202: the forecast log scored as a registered test: published current-law state ranges against Census annual permit counts, 2027 to 2031",
+ "honesty": "Prospective: every forecast scored here was fixed and hashed in the append-only ledger before its outcome year began, and no outcome exists today. The gate is coverage of the 80% range across states; the back-test already showed the origin-safe state ranges running wide (94.0% held) and the all-origins ranges a little narrow (74.9%), so either a wide or a narrow miss is a live possibility and is reported as it falls.",
+ "scorer": {
+  "code": "pipeline/forecast_scores.py",
+  "command": "uv run --frozen python -m pipeline.forecast_scores run (make forecast-scores)",
+  "reading": "uv run --frozen python -m pipeline.forecast_scores reading --write (make forecast-scores-reading)",
+  "log": "validation/forecast_scores.jsonl (append-only; the script never rewrites it; --check refuses an edited committed version)",
+  "unlock": "validation/forecast_log/e202_scoring_unlock.json (pipeline/scoring_unlock.py; written by the coordinator for each scoring round)",
+  "result": "validation/forecast_log/e202_result.json (written once, when complete)"
+ },
+ "forecasts": {
+  "ledger": "validation/forecast_ledger.jsonl (append-only, D-273; no withdrawals)",
+  "terms": "validation/forecast_ledger_scoring.jsonl (D-362; the rule written with each forecast)",
+  "read_from": "the published run file whose SHA-256 the terms row names (the current file or the committed version with that hash)"
+ },
+ "test_set": {
+  "rule": "for each state, the last terms row (file order) of a published current-law state run whose ledger row is dated on or before the submission freeze, 2026-12-17: its five-year total 2027 to 2031 (/baseline/five_year_total)",
+  "count_now": 50,
+  "excluded": "Montana (kept back for a later test; never read or written); any state the no-inspection rule masks at scoring time; any state whose total would contain a sealed county-year (pipeline/g1_data.py parse_state drops it before its measures are read). Each exclusion is named in the result, never silently dropped",
+  "record_only": "earlier and later versions of each state's forecast, and the by-year figures of Pennsylvania and New Hampshire, are scored once under the same rule and reported; they are never pooled with the test set and do not enter the gate"
+ },
+ "outcome_data": {
+  "source": "Census Bureau Building Permits Survey annual state files (https://www2.census.gov/econ/bps/State/stYYYYa.txt), total units",
+  "access": "only through pipeline.http and pipeline/source_access.py; a robots or 403 refusal is final",
+  "due": "each year's figure with that year's annual file (about June of the next year); the five-year total with the 2031 file",
+  "benchmark": "the three-year average: five times the mean of the 2023 to 2025 annual counts (once each for a single year), fixed before any outcome"
+ },
+ "metrics": {
+  "inside_80": "the outcome lies within the published P10 to P90",
+  "wis_log": "weighted interval score on log(units + 1) from P10, P50 and P90 (pipeline/forecast_scores.py wis_log3), beside the benchmark's",
+  "state_coverage80_distance_points": "|share of test-set five-year totals inside their 80% range - 80%| in points (higher is worse)"
+ },
+ "pass_bar": {
+  "gate": "state_coverage80_distance_points <= 10 (coverage 70% to 90%), read once when every test-set total is scored",
+  "interim": "before then, readings are labelled interim and carry no verdict",
+  "reported_not_gated": "mean wis_log against the benchmark's (no development reading exists for it, limit 74 of docs/MODEL_AND_ASSUMPTIONS.md); the by-year figures",
+  "after": "a pass or fail is published as it falls, misses beside hits; no model setting is changed on these outcomes"
+ },
+ "scoring": {
+  "branches": [
+   {
+    "local": "forecast-log/score",
+    "upstream": "origin/forecast-log/score"
+   }
+  ],
+  "once": "an item with a scored line is never scored again; the log is append-only",
+  "allowed_after": [
+   "validation/forecast_scores.jsonl",
+   "app/public/bundles/forecast_log.json",
+   "validation/forecast_log/e202_result.json",
+   "docs/AI-USE-LOG.md (appended rows only)"
+  ],
+  "review_record": "validation/reviews/<scoring_commit>.json, written by the coordinator after an independent review, verdict 'cleared for scoring'"
+ },
+ "guards": {
+  "G-A": {
+   "per_phase": {
+    "metrics": [
+     "state_coverage80_distance_points"
+    ],
+    "unit": "period",
+    "units": [
+     "2027-2031"
+    ],
+    "phases": {
+     "expansion": [
+      "2027-2031"
+     ]
+    },
+    "margins": {
+     "state_coverage80_distance_points": 10
+    },
+    "phase_rule": "the E-188 phase rule (bust if at least 3 window years lie in 1990-1991 or 2006-2011, expansion if none, turn otherwise) labels the window 2027-2031 expansion; the rule knows only past national busts, so the label is mechanical",
+    "groups": "one period, so the reading is also made per census region (Northeast, Midwest, South, West), each a unit of pipeline/per_phase.py per_phase_report with the gate's pooled verdict as pooled_pass; a raised flag must be answered in writing in the result"
+   },
+   "note": "a pooled pass with any census region beyond 10 points raises the G-A flag; the response goes in the result under guards.G-A.state_coverage80_distance_points.response"
+  },
+  "G-B": {
+   "arms": [
+    {
+     "id": "published_ranges",
+     "changes": [
+      "glassbox_state_ranges"
+     ]
+    },
+    {
+     "id": "recent_average",
+     "changes": []
+    }
+   ],
+   "note": "one change, the published current-law state ranges as the ledger fixed them; the benchmark arm has none. Each version of each state's forecast is scored on its own line; versions are never bundled or pooled"
+  },
+  "G-C": {
+   "primary_arm": "published_ranges",
+   "fallback_arm": "recent_average",
+   "note": "named in advance: if the ranges fail the gate, the record says so and names the three-year average as the better plain guide for that period; this test changes no model setting"
+  },
+  "G-D": {
+   "coefficients": [],
+   "none_reason": "the scorer fits nothing: the ranges were fixed in the ledger before any outcome, and the benchmark is a fixed rule (the 2023 to 2025 mean)"
+  },
+  "G-E": {
+   "component_audit": [
+    {
+     "component": "glassbox_state_ranges",
+     "phase": "expansion",
+     "readings": {
+      "state_coverage80_distance_points": 14.0
+     },
+     "source": "validation/humming.json criteria[0].rows[12]: the origin-safe state back-test held 94.0% of outcomes in the 80% range (origins 2016, 2018, 2019)",
+     "beside": {
+      "state_coverage80_distance_points": 5.1,
+      "source": "rows[22]: all origins 2010 to 2019, 74.9%, some widths from later outcomes"
+     },
+     "audit_note": "the development reading already lies beyond the 10-point margin on the wide side; a fail on the wide side would repeat it and is not a surprise"
+    }
+   ]
+  },
+  "G-F": {
+   "dry_run_commit": "pending: set to the commit the dry run cloned, then this file is REGISTERED",
+   "dataset": "synthetic counts for 2023 to 2031 in every state with a scorable forecast (a fifth of its five-year P50 a year, times lognormal noise, seed 202), in a JSON file outside a sparse throwaway clone that never checks out the sealed paths or Montana's run file; no real value",
+   "steps": [
+    "commit",
+    "push",
+    "gitleaks",
+    "branch_tracking",
+    "unlock"
+   ],
+   "record": "validation/forecast_log/e202_dry_run.json (make forecast-scores-dry-run)"
+  },
+  "G-G": {
+   "review_record": "validation/reviews/<commit>.json",
+   "required": true,
+   "note": "each scoring round's unlock names a reviewed commit; the review record is the coordinator's, after an independent review; the scorer refuses without it"
+  }
+ }
+}

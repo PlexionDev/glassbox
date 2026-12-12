@@ -8,8 +8,8 @@
 # collector: a role; pipeline/data_value.py names the state's own office for that role (agencies below).
 
 cost_note: >-
-  Rough cost bands are our estimates from the scale of similar public data projects; they are not quotes, and no
-  agency was asked.
+  Every cost shown is our own rough estimate, made from the scale of similar public data projects. None is an agency
+  figure or a quote, and no agency was asked.
 
 agencies:
   KS: {hfa: Kansas Housing Resources Corporation, planning: Kansas Department of Commerce, revenue: "Kansas Department of Revenue, Property Valuation Division", gis: Kansas Data Access and Support Center}

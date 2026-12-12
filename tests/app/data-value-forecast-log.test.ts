@@ -65,3 +65,18 @@ test("forecast log: a miss is worded exactly like a hit", () => {
   assert.match(benchmarkWords(base), /closer than the three-year average rule/);
   assert.match(benchmarkWords({ ...base, wis_log: 0.3 }), /further off than/);
 });
+
+test("the data-value page and table keep each state's configured reform order: never a ranking, transit never first", () => {
+  for (const s of dv!.states) {
+    const configured = (J(`app/public/bundles/${s.abbr.toLowerCase()}/answers.json`) as { choices: { id: string }[] }).choices.map((c) => c.id);
+    const shown = s.rows.map((r) => r.choice);
+    assert.deepEqual(shown, configured.filter((c) => shown.includes(c)), s.abbr);
+    assert.notEqual(shown[0], "tod", s.abbr);
+  }
+  // the page renders rows as stored, with no sort anywhere on the way
+  for (const f of ["app/lib/dataValue.ts", "app/src/components/DataValue.tsx"]) {
+    const src = readFileSync(join(ROOT, f), "utf8");
+    assert.doesNotMatch(src, /\.sort\(|toSorted\(/, f);
+  }
+  assert.match(readFileSync(join(ROOT, "app/src/components/DataValue.tsx"), "utf8"), /s\.rows\.map\(/);
+});

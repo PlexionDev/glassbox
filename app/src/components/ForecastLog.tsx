@@ -67,7 +67,7 @@ export function ForecastLog() {
           <li><strong>Inside its range</strong> or <strong>Outside its range</strong>: whether the Census count fell between the forecast's low and high ends, the span it held {RANGE_CHANCE}.</li>
           <li><strong>Score</strong>: how close the forecast was, on a scale that rewards a narrow range that still holds the count; lower is better.</li>
           <li><strong>The simple rule</strong>: the average of each state's last three yearly counts known when the forecast was made (2023 to 2025), carried forward. It gets the same score, so you can see whether the model did better than a plain rule of thumb.</li>
-          <li>These scores follow the rule written with each forecast. They are a public record of how each forecast did, not one of the registered tests on the test record page.</li>
+          <li><strong>A registered test</strong>: each state's latest forecast, fixed before the submission, is a test written down before any count exists. It passes only if, once every state's five-year count is in, the share of states whose count fell inside its range is between 70% and 90%. The result is published as it falls, pass or fail. Earlier versions of a forecast are scored the same way for the record but do not count toward the test.</li>
           <li>{f.held_back} {f.not_here}</li>
         </ul>
       </details>

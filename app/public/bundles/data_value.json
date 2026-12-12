@@ -2,7 +2,7 @@
  "schema_version": "1",
  "decision": "D-538",
  "method": "For each input, the existing sensitivity step measures how much of the spread in the statewide result moves with it across the model's own simulated futures (the squared correlation). Measuring the input in the state removes that part, so the range narrows by the square root of what is left, around the same middle figure. A straight-line reading: where the real value lands moves the middle figure too, which this does not say.",
- "cost_note": "Rough cost bands are our estimates from the scale of similar public data projects; they are not quotes, and no agency was asked.",
+ "cost_note": "Every cost shown is our own rough estimate, made from the scale of similar public data projects. None is an agency figure or a quote, and no agency was asked.",
  "catalogue": "pipeline/data_value_inputs.yaml",
  "command": "make data-value",
  "check": "validation/data_value/kansas_check.json",

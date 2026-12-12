@@ -75,7 +75,7 @@ def test_bills_carry_their_status_and_scenarios_their_labels():
 
 def test_catalogue_inputs_are_named_collected_and_costed_as_estimates():
     cat = dv.load_yaml(dv.CATALOGUE)
-    assert "estimates" in cat["cost_note"] and "not quotes" in cat["cost_note"]
+    assert "our own rough estimate" in cat["cost_note"] and "None is an agency figure" in cat["cost_note"]
     for st, ag in cat["agencies"].items():
         assert set(ag) == set(cat["roles"]), st
     for pid, m in cat["inputs"].items():
@@ -130,3 +130,16 @@ def test_kansas_check_record_names_the_published_run():
 
 def test_committed_forecast_log_page_is_the_builders_output():
     assert json.loads((ROOT / flp.OUT).read_text()) == json.loads(json.dumps(flp.build(ROOT))), "run make forecast-scores"
+
+
+def test_reforms_keep_the_configured_order_never_a_ranking():
+    """Each state's rows follow its answers bundle's configured choice order, never a sort by figure or by narrowing,
+    and transit-oriented density is never first (its median can sit above the ADU median, so any sort could lead with
+    it). The build loops over the configured choices; only the inputs inside one reform are ordered by their share."""
+    for st in COMMITTED["states"]:
+        configured = [c["id"] for c in _answers(st["abbr"])["choices"]]
+        shown = [r["choice"] for r in st["rows"]]
+        assert shown == [c for c in configured if c in shown], st["abbr"]
+        assert shown and shown[0] != "tod", st["abbr"]
+    src = (ROOT / "pipeline/data_value.py").read_text()
+    assert "rows.sort" not in src and "sorted(rows" not in src and "states.sort" not in src

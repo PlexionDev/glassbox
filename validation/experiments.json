@@ -7140,6 +7140,25 @@
    "after": {},
    "decision": "pending",
    "note": "Registered as a draft before fitting: G-F (dry run) and G-G (review) are the coordinator's, who scores the judge once. The calibration rows were already scored and read; coverage on them after calibration is in-sample, never an out-of-sample pass. C4 gate scored once (2026-11-27): FAIL, the county spread of project returns made California's hide-one-county miss worse by more than the registered margin, so C4 is closed and off (validation/e200/c4_gate_record.json). C1 still waits for the October 2026 check."
+  },
+  {
+   "id": "E-202",
+   "date": "2026-12-12",
+   "stage": "Forecast log as a registered test (D-538)",
+   "title": "The published current-law state ranges scored against the Census annual state permit counts, 2027 to 2031",
+   "hypothesis": "Each state's last forecast fixed by the submission freeze (50 states with DC; Montana kept back) holds its outcome inside the 80% range about four times in five across states",
+   "role": "test",
+   "change": "None to the model: pipeline/forecast_scores.py scores the append-only log behind the shared scoring unlock (pipeline/scoring_unlock.py); make forecast-scores, forecast-scores-reading, forecast-scores-dry-run",
+   "decisions": "D-538",
+   "expected": "Development reading: origin-safe state back-test 94.0% held (14.0 points, wide); all origins 74.9% (5.1 points)",
+   "rule": "Gate: |share of test-set five-year totals inside their 80% ranges - 80%| at most 10 points, read once when all are scored; each census region reported beside it (G-A); interval score against the three-year average reported, not gated",
+   "registered": "2026-12-12",
+   "registration": "validation/registrations/e202_registration.json",
+   "registration_sha256": "872af48badd0aceb49b7bd34fb67c8c6d1f0217fc5b5800bf0ebf573dc176ed1",
+   "before": {},
+   "after": {},
+   "decision": "pending",
+   "note": "Prospective; nothing scored before submission. Draft until the dry run (G-F) is committed."
   }
  ]
 }

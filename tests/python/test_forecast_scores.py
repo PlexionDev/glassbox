@@ -1,4 +1,5 @@
-"""D-538: the forecast log that scores itself. Synthetic outcomes in a test repository only; nothing real is scored."""
+"""D-538 / E-202: the forecast log that scores itself. Synthetic outcomes in a test repository only; nothing real is scored.
+Scoring needs the shared unlock; these tests pass a stub (UNLOCKED) where the real one would refuse."""
 
 from __future__ import annotations
 
@@ -14,6 +15,7 @@ from pipeline import forecast_scores as fs
 
 ROOT = Path(__file__).resolve().parents[2]
 GITC = ["-c", "user.email=scores-test", "-c", "user.name=t", "-c", "commit.gpgsign=false", "-c", "core.hooksPath=/dev/null"]
+UNLOCKED = lambda root: {"scoring_commit": "a" * 40}  # noqa: E731  (stands in for pipeline/scoring_unlock.py)
 RULE = "inside the 80% range (P10 to P90) or not, and the weighted interval score on log(units + 1) (synthetic test rule)"
 
 
@@ -97,7 +99,7 @@ def test_scores_once_when_posted_and_never_rewrites(tmp_path):
     _commit(root)
     before = (root / fs.SCORES).read_text()
     # 2028-07: the 2027 annual file is posted; only Pennsylvania's 2027 figure is due
-    out = fs.run(root, outcomes=_outcomes([], 2027), today=dt.date(2028, 7, 1), masked=frozenset())
+    out = fs.run(root, outcomes=_outcomes([], 2027), today=dt.date(2028, 7, 1), masked=frozenset(), unlock=UNLOCKED)
     assert out["scored"] == 1
     text = (root / fs.SCORES).read_text()
     assert text.startswith(before)  # appended, never rewritten
@@ -105,16 +107,16 @@ def test_scores_once_when_posted_and_never_rewrites(tmp_path):
     assert len(s) == 1 and s[0]["state"] == "PA" and s[0]["year"] == 2027 and s[0]["actual"] == 30000
     assert s[0]["inside_80"] is True  # forecast 24,000 to 34,000
     assert s[0]["benchmark_q"] == [30000, 30000, 30000] and s[0]["benchmark_wis_log"] == 0
-    assert "not a registered test" in s[0]["counts"]
+    assert s[0]["counts"].startswith("E-202 registered test") and "reviewed commit aaaaaaaaaaaa" in s[0]["counts"]
     # run again in the same month: the scored item is not scored a second time
-    assert fs.run(root, outcomes=_outcomes([], 2027), today=dt.date(2028, 7, 2), masked=frozenset())["scored"] == 0
+    assert fs.run(root, outcomes=_outcomes([], 2027), today=dt.date(2028, 7, 2), masked=frozenset(), unlock=UNLOCKED)["scored"] == 0
     _commit(root)
     assert fs.check(root) == []
 
 
 def test_a_miss_is_recorded_like_a_hit(tmp_path):
     root = _repo(tmp_path)
-    fs.run(root, outcomes=_outcomes([], 2031), today=dt.date(2032, 7, 1), masked=frozenset())
+    fs.run(root, outcomes=_outcomes([], 2031), today=dt.date(2032, 7, 1), masked=frozenset(), unlock=UNLOCKED)
     s = {(r["state"], r["year"]): r for r in _lines(root) if r["status"] == "scored"}
     assert len(s) == 7
     ks = s[("KS", None)]  # 55,000 actual against 45,000 to 75,000: inside
@@ -125,19 +127,78 @@ def test_a_miss_is_recorded_like_a_hit(tmp_path):
 
 def test_masked_and_sealed_states_are_not_scored(tmp_path):
     root = _repo(tmp_path)
-    out = fs.run(root, outcomes=_outcomes([], 2031), today=dt.date(2032, 7, 1), masked=frozenset({"20"}))
+    out = fs.run(root, outcomes=_outcomes([], 2031), today=dt.date(2032, 7, 1), masked=frozenset({"20"}), unlock=UNLOCKED)
     assert out["scored"] == 6  # Pennsylvania only; Kansas stays waiting while masked
     assert all(r["state"] != "KS" or r["status"] == "waiting" for r in _lines(root))
 
 
-def test_withdrawn_rows_are_not_scored(tmp_path):
+def test_scoring_refused_without_the_unlock_looks_for_nothing(tmp_path):
     root = _repo(tmp_path)
-    led = (root / fs.LEDGER).read_text().splitlines()
-    ks = json.loads(led[0])
-    with (root / fs.LEDGER).open("a") as fh:
-        fh.write(json.dumps({"withdrawn": {"run_id": ks["run_id"], "sha256": ks["sha256"]}, "reason": "test"}) + "\n")
-    fs.run(root, outcomes=_outcomes([], 2031), today=dt.date(2032, 7, 1), masked=frozenset())
-    assert not any(r["state"] == "KS" for r in _lines(root))
+    calls: list[int] = []
+    fs.run(root, outcomes=_outcomes(calls, 2026), today=dt.date(2026, 12, 12), masked=frozenset())
+    before = (root / fs.SCORES).read_text()
+    out = fs.run(root, outcomes=_outcomes(calls, 2031), today=dt.date(2032, 7, 1), masked=frozenset())  # the real unlock
+    assert out["scored"] == 0 and "refused" in out["refused"] and calls == []  # no outcome looked for before the unlock
+    assert (root / fs.SCORES).read_text() == before
+
+
+def test_ledger_has_no_withdrawals():
+    """The ledger stays append-only with no withdrawals (Paul, 2026-12-12): the scorer has no withdrawal path."""
+    assert not hasattr(fs, "withdrawn")
+    assert not any("withdrawn" in r for r in fs.read_jsonl(ROOT / fs.LEDGER))
+
+
+def test_reading_gate_and_regions(tmp_path):
+    root = _repo(tmp_path)
+    assert fs.reading(root)["status"] == "nothing scored yet"
+    fs.run(root, outcomes=_outcomes([], 2031), today=dt.date(2032, 7, 1), masked=frozenset(), unlock=UNLOCKED)
+    r = fs.reading(root)
+    assert r["test_set"] == 2 and r["scored"] == 2 and r["status"] == "complete"
+    assert r["coverage80"] == 1.0 and r["distance_points"] == 20.0 and r["verdict"] == "fail"  # 2 of 2 inside: too wide
+    assert {u["unit"] for u in r["per_region"]["by_unit"]} == {"Midwest", "Northeast"}
+    assert not any("MT" in x for x in r["inside"] + r["outside"])
+
+
+def test_test_set_is_each_states_last_version_fixed_by_the_freeze(tmp_path):
+    root = _repo(tmp_path)
+    assert {rid for rid, _ in fs.e202_test_set(root)} == {"k1", "p1"}  # Montana never
+    led = root / fs.LEDGER
+    t = json.loads((root / fs.TERMS).read_text().splitlines()[0])
+    with led.open("a") as fh:  # a later version fixed after the freeze stays out of the test set
+        fh.write(json.dumps({"date": "2027-01-05", "file": t["file"], "model_code_sha256": "m", "run_id": "k2", "sha256": "f" * 64}) + "\n")
+    with (root / fs.TERMS).open("a") as fh:
+        fh.write(json.dumps({**t, "run_id": "k2", "sha256": "f" * 64}) + "\n")
+    assert {rid for rid, _ in fs.e202_test_set(root)} == {"k1", "p1"}
+
+
+def test_synthetic_counts_are_refused_outside_the_dry_run_clone(tmp_path):
+    root = _repo(tmp_path)
+    assert fs.dry_run_copy(root) is False and fs.dry_run_copy(ROOT) is False
+    fs.run(root, outcomes=_outcomes([], 2026), today=dt.date(2026, 12, 12), masked=frozenset())
+    _commit(root)
+    with (root / fs.SCORES).open("a") as fh:
+        r = json.loads((root / fs.SCORES).read_text().splitlines()[0])
+        fh.write(json.dumps({**r, "status": "scored", "actual": 1, "actual_source": "DRY RUN (synthetic counts): x"}) + "\n")
+    assert any("dry-run line" in p for p in fs.check(root))
+    p = subprocess.run(["uv", "run", "--frozen", "python", "-m", "pipeline.forecast_scores", "run", "--fixture", "x.json", "--today", "2032-07-01"],
+                       cwd=ROOT, capture_output=True, text=True)
+    assert p.returncode == 1 and "refused" in p.stderr
+
+
+def test_registration_carries_the_guards():
+    reg = json.loads((ROOT / fs.REGISTRATION).read_text())
+    assert reg["experiment"] == "E-202" and set(reg["guards"]) == {"G-A", "G-B", "G-C", "G-D", "G-E", "G-F", "G-G"}
+    assert reg["scoring"]["branches"] == [{"local": fs.SCORING_BRANCH, "upstream": f"origin/{fs.SCORING_BRANCH}"}]
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("prereg_lint", ROOT / "tools/prereg_lint.py")
+    lint = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(lint)
+    probe = json.loads(json.dumps(reg)) | {"status": "REGISTERED"}
+    if not str(probe["guards"]["G-F"]["dry_run_commit"]).startswith("pending"):
+        assert lint.lint_record(probe, lambda s: subprocess.run(["git", "cat-file", "-e", f"{s}^{{commit}}"], cwd=ROOT).returncode == 0) == []
+    else:
+        probe["guards"]["G-F"]["dry_run_commit"] = "0" * 40
+        assert lint.lint_record(probe, lambda s: True) == []
 
 
 def test_check_refuses_an_edited_log(tmp_path):
@@ -167,3 +228,4 @@ def test_committed_log_covers_every_scorable_terms_row():
     assert want <= have, "a published forecast has no line in the scores log: run make forecast-scores"
     assert not any(r["state"] == "MT" for r in rows)
     assert all(r["status"] == "waiting" for r in rows), "no outcome exists yet; nothing may be scored before 2028"
+    assert not (ROOT / fs.UNLOCK).exists() and not (ROOT / fs.RESULT).exists()  # nothing unlocked, nothing read
