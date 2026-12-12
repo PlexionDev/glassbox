@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "about": "Who already did this (f7/record): places that passed a reform like a Glassbox bill or benchmark, written by hand from the open test record. Every figure is a pointer into a committed record file that the build re-reads (app/scripts/build-precedents.ts); nothing here is computed from a model run and nothing is scored. Only results already on the test record are shown. Sealed material (the locked test set, Montana, the sealed case folders) is never read or listed.",
+ "about": "Who already did this: places that passed a reform like a Glassbox bill or benchmark, written by hand from the open test record. Every figure is a pointer into a committed record file that the build re-reads (app/scripts/build-precedents.ts); nothing here is computed from a model run and nothing is scored. Only results already on the test record are shown. Sealed material (the locked test set, Montana, the sealed case folders) is never read or listed.",
  "sources": {
   "card": "validation/calibration_card.json",
   "e196fc": "validation/accuracy/e196/forecast.json",
