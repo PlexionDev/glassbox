@@ -54,6 +54,21 @@ def test_clause_line_ranks_only_the_bills_parts_from_the_run_file():
     pos = [line.index(name) for _, name in order]
     assert pos == sorted(pos)
     assert "deemed-approval clause" in line and "Scenarios below are not ranked here." in line
+    # coordinator ruling: each kind carries its range; heavily overlapping neighbours are said to be in no certain order
+    for key, name in order:
+        f = parts[key]["five_year_total"]
+        assert name + " (about " in line and line.count(" and ") >= 1
+        assert all(isinstance(f[k], (int, float)) for k in ("p10", "p50", "p90"))
+    tri = [tuple(parts[k]["five_year_total"][x] for x in ("p10", "p50", "p90")) for k, _ in order]
+    heavy = [briefs.heavy_overlap(tri[i], tri[i + 1]) for i in range(len(tri) - 1)]
+    assert line.count("(their ranges overlap heavily, so their order is not certain)") == sum(
+        1 for i, h in enumerate(heavy) if h and (i == 0 or not heavy[i - 1]))
+
+
+def test_heavy_overlap():
+    assert briefs.heavy_overlap((2031, 3905, 6940), (1245, 2303, 4049))
+    assert not briefs.heavy_overlap((1245, 2303, 4049), (507, 1000, 1867))
+    assert briefs.heavy_overlap((507, 1000, 1867), (502, 935, 1681))
 
 
 def test_listed_as_a_one_page_printed_document():

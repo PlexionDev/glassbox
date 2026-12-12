@@ -3227,9 +3227,14 @@ LEGISLATOR_CSS = (f"body.{LEGISLATOR_CLASS} {{ font-size: 10.5pt; line-height: 1
                   f"body.{LEGISLATOR_CLASS} th:nth-child(1), body.{LEGISLATOR_CLASS} td:nth-child(1) {{ width: 22%; }}\n"
                   f"body.{LEGISLATOR_CLASS} th:nth-child(2), body.{LEGISLATOR_CLASS} td:nth-child(2) {{ width: 34%; }}\n"
                   f"body.{LEGISLATOR_CLASS} h2 {{ break-after: avoid; }}\n"
-                  f"@media print {{ body.{LEGISLATOR_CLASS} main {{ max-width: none; padding: 0; }} }}\n@page {{ size: Letter; margin: 0.6in; }}")
+                  f"@media print {{ body.{LEGISLATOR_CLASS} main {{ max-width: none; padding: 0; }} }}\n@page {{ size: Letter; margin: 0.5in; }}")
 ADU_PARTS = (("detached", "detached ADUs"), ("garage_conversion", "garage conversions"),
              ("interior_conversion_or_junior_adu", "interior conversions and junior ADUs"), ("attached_addition", "attached additions"))
+
+
+def heavy_overlap(a: tuple[float, float, float], b: tuple[float, float, float]) -> bool:
+    """Two (p10, p50, p90) ranges overlap heavily when each central figure lies inside the other's range."""
+    return b[0] <= a[1] <= b[2] and a[0] <= b[1] <= a[2]
 
 
 def result_labels() -> dict[str, str]:
@@ -3263,19 +3268,32 @@ def legislator_table(c: Ctx) -> Doc:
         [[sb], ["Likely high"], sentence("sb1346", adu, "; it leaves out Philadelphia and Pittsburgh in the project's reading")],
         [["ADU benchmark (one detached ADU per single-family lot)"], ["Likely high"], sentence("run", inc("adu_benchmark"))],
     ])
-    doc.add("p", ["Passing both ADU bills adds little beyond either one: in the model they reach mostly the same lots, so their "
-                  "figures cannot be added."])
     # which clauses add the most homes: the kinds of ADU the bills allow, ranked within HB 2186 by central figure
     parts = "/adu_all_types_scenario/parts_on_shared_lots"
-    ranked = sorted(ADU_PARTS, key=lambda kv: -c.s["hb2186"].v(f"{parts}/{kv[0]}/five_year_total/p50"))
-    clause: list[Seg] = ["Which clauses add the most homes. Within the ADU bills, by the kind of ADU each clause allows (", hb, "): "]
-    for j, (key, name) in enumerate(ranked):
-        clause += ([", then " if j < len(ranked) - 1 else ", and last "] if j else []) + \
-                  [name, " (about ", c.n("hb2186", f"{parts}/{key}/five_year_total/p50"), ")"]
+    q = lambda key, k: c.s["hb2186"].v(f"{parts}/{key}/five_year_total/{k}")  # noqa: E731
+    ranked = sorted(ADU_PARTS, key=lambda kv: -q(kv[0], "p50"))
+    # coordinator ruling (D-531): each kind shows its range, and where two neighbours overlap heavily (each one's central
+    # figure lies inside the other's range) the page says their order is not certain. No false precision.
+    tiers: list[list[tuple[str, str]]] = []
+    for kv in ranked:
+        if tiers and heavy_overlap(*(tuple(q(x, k) for k in ("p10", "p50", "p90")) for x in (tiers[-1][-1][0], kv[0]))):
+            tiers[-1].append(kv)
+        else:
+            tiers.append([kv])
+    clause: list[Seg] = ["Which clauses add the most homes. Within the ADU bills, by the kind of ADU each clause allows (", hb,
+                         "), largest first: "]
+    for j, tier in enumerate(tiers):
+        clause += ["; then " if j else ""]
+        for i, (key, name) in enumerate(tier):
+            clause += ([" and " if i == len(tier) - 1 else ", "] if i else []) + [name, " (about ", c.n("hb2186", f"{parts}/{key}/five_year_total/p50"), ", between ",
+                       c.n("hb2186", f"{parts}/{key}/five_year_total/p10"), " and ", c.n("hb2186", f"{parts}/{key}/five_year_total/p90"), ")"]
+        if len(tier) > 1:
+            clause += [" (their ranges overlap heavily, so their order is not certain)"]
     pair = combo_guard(c)
     clause += [". ", sb, "'s deemed-approval clause adds a separate ", c.n("combos", pair + "/clock/p10"), " to ",
                c.n("combos", pair + "/clock/p90"), " (about ", c.n("combos", pair + "/clock/p50"), "). The kinds share one supply of lots, "
-               "so their figures do not add up. Scenarios below are not ranked here."]
+               "so their figures do not add up. Scenarios below are not ranked here. Passing both ADU bills adds little beyond either "
+               "one: they reach mostly the same lots, so their figures cannot be added."]
     doc.add("p", clause)
     doc.add("h2", ["Scenarios (not ranked against the bills or each other; read the label first)"])
     rows: list[list[list[Seg]]] = []

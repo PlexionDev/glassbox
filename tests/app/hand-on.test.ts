@@ -155,6 +155,10 @@ test("the questions sit under the answer card, the map's answer card and its dis
   const fd = readFileSync(join(ROOT, "app/src/components/hero/FrontDoor.tsx"), "utf8");
   assert.equal((fd.match(/<ReporterQuestions /g) ?? []).length, 3);
   assert.match(readFileSync(join(ROOT, "app/src/components/AnswerCard.tsx"), "utf8"), /<ReporterQuestions input=/);
+  const rq = readFileSync(join(ROOT, "app/src/components/ReporterQuestions.tsx"), "utf8");
+  assert.match(rq, /<details className=/);  // closed by default: no open attribute
+  assert.doesNotMatch(rq, /<details[^>]*\bopen\b/);
+  assert.match(rq, /<summary className="reporter-qs-title">What a reporter will ask/);
 });
 
 test("the hearing brief: state and district figures, member, label, three likely questions, run ID; one page", () => {
