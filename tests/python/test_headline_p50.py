@@ -19,7 +19,7 @@ def test_headline_sentences_cite_draw_percentiles_only():
     seen = 0
     for f in PUBLISHED:
         for line in f.read_text().splitlines():
-            if not line.startswith("**") or "likely to be permitted" not in line:
+            if not line.startswith("**") or not re.search(r"(likely to|would) be permitted", line):
                 continue
             seen += 1
             for src, p in _paths(line):
