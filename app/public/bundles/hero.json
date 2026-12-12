@@ -454,8 +454,8 @@
   },
   "published_WY": {
    "path": "docs/generated/runs/wy.json",
-   "run_id": "b613aba3585f",
-   "sha256": "308ba47be4b575e8d38e0d969c4625b5e218de8efa5745e731c0386d140fe9ab",
+   "run_id": "33e0860836b3",
+   "sha256": "68ec9889ecdfa8322837d4cd912169ad621fbfbf552d716540834889489b2645",
    "bytes": 10289,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
@@ -933,9 +933,9 @@
    "name": "Wyoming",
    "run": "published_WY",
    "pointer": "/baseline/five_year_total",
-   "p10": 8897,
-   "p50": 12032,
-   "p90": 20566
+   "p10": 9014,
+   "p50": 12199,
+   "p90": 20771
   }
  ],
  "baselines_missing": [],

@@ -1,0 +1,156 @@
+{
+ "schema_version": 1,
+ "decision": "D-439",
+ "experiment": "E-198",
+ "state": "WY",
+ "state_fips": "56",
+ "runs": {
+  "current": {
+   "path": "outputs/app-runs/wy-current/run_56.json",
+   "run_id": "577d714aa6ea",
+   "run_json_sha256": "0e39e60c35953e8cfd68484cab756365df44b2c7da696c50717e707f5a0b0df0"
+  }
+ },
+ "ledger": {
+  "path": "bills/ledger/wy.json",
+  "sha256": "46839e2e4b6cb33af90796359839171b94b28e0fee20f694433993e3eed61c48",
+  "as_of": "2026-12-12",
+  "screen": "Every session from 2023 to 2026 (the 2023 and 2025 general sessions, the 2024 and 2026 budget sessions): every bill LegiScan lists as passed, read for housing laws"
+ },
+ "rule": "The current-law path carries forward the average of the last three permit years, 2023 to 2025, so a law already in force then is partly in it. For each law on a lever the model runs, the path adds only the part of the law's own yearly path, counted from its effective date, that those three years do not already show. A law in force since 2019 or earlier is fully in them and adds nothing. A law that took effect later adds what remains of its ramp-up. Only a statewide mandate with a stated reach, effective date and official source goes inside; any other law is shown as its own line. The path is always shown as the trend plus each law's part, so each law can be seen and removed. The law parts have not been checked against observed permits. Pending bills are never in the ledger.",
+ "not_validated": "The law parts have not been checked against observed permits: no held-out reform episodes are yet available to test them.",
+ "path": {
+  "label": "Current-law path, five years",
+  "five_year": {
+   "run": "current",
+   "ptr": "/baseline/five_year_total",
+   "q": [
+    9014,
+    12199,
+    20771
+   ]
+  }
+ },
+ "trend": {
+  "label": "Trend part (the permit history carried forward)",
+  "five_year": {
+   "run": "current",
+   "ptr": "/baseline_laws/trend/five_year_total",
+   "q": [
+    8897,
+    12032,
+    20566
+   ]
+  }
+ },
+ "laws": [
+  {
+   "id": "WY-HB2-2026",
+   "law": "HB 2 (2026), the Fast Track Permits Act",
+   "citation": "2026 Wyo. Sess. Laws ch. 42 (HB 2, Enrolled Act No. 16); creates W.S. 16-13-101 and 16-13-102",
+   "effective": "2026-07-01",
+   "effective_basis": "Sec. 3: effective July 1, 2026; Sec. 2 applies it to applications filed on or after that day. Signed 2026-03-05 and assigned chapter 42 (LegiScan's record of the Legislature's history).",
+   "reach": "every board of county commissioners that zones for residence (W.S. 18-5-201) or has adopted a version of the International Residential Code, and every city or town that zones (W.S. 15-1-601) and has adopted one; it covers only applications regulated under that code (statewide)",
+   "mandate": "mandate",
+   "placement": "Already state law: inside the current-law path (only the part of its ramp-up the 2023 to 2025 permits do not already show), never added again as a scenario",
+   "treatment": "applied",
+   "reading": "A completed residential building permit application for a dwelling of one or two units, at most three stories and at most 3,000 square feet of finished floor area per unit, must be approved or denied within 30 calendar days or it is deemed approved the next day; the clock pauses while clarification or a state or federal approval is pending and may be extended by written agreement. The local government must say within 10 business days whether an application is complete.",
+   "reason": null,
+   "source_url": "https://www.wyoleg.gov/2026/Enroll/HB0002.pdf",
+   "part": {
+    "run": "current",
+    "ptr": "/baseline_laws/laws/0/five_year_total",
+    "q": [
+     37,
+     144,
+     479
+    ]
+   }
+  },
+  {
+   "id": "WY-SF140-2023",
+   "law": "SF 140 (2023), building code requirements for refrigerants",
+   "citation": "2023 Wyo. Sess. Laws ch. 134 (SF 140, Enrolled Act No. 57); creates W.S. 35-33-101",
+   "effective": "2023-07-01",
+   "effective_basis": "Sec. 2: effective July 1, 2023. Signed 2023-02-28 and assigned chapter 134 (LegiScan's record of the Legislature's history).",
+   "reach": "the state building code rules on refrigerants (statewide)",
+   "mandate": "mandate",
+   "placement": "Shown as its own line; not inside the path",
+   "treatment": "not_modelled",
+   "reading": "No state or local code may prohibit or regulate a refrigerant that federal rules designate acceptable (creates W.S. 35-33-101).",
+   "reason": "A rule on refrigerants in building codes; the model has no lever for it. Likely bias: none.",
+   "source_url": "https://www.wyoleg.gov/2023/Enroll/SF0140.pdf",
+   "part": null
+  },
+  {
+   "id": "WY-SF137-2023",
+   "law": "SF 137 (2023), fencing requirements for subdivision permits",
+   "citation": "2023 Wyo. Sess. Laws ch. 173 (SF 137, Enrolled Act No. 91); creates W.S. 18-5-319, amends W.S. 18-5-306(a), repeals W.S. 11-28-106(b)",
+   "effective": "2023-07-01",
+   "effective_basis": "Sec. 4: effective July 1, 2023. Signed 2023-03-09 and assigned chapter 173 (LegiScan's record of the Legislature's history).",
+   "reach": "every subdivider seeking a county subdivision permit for land next to lands where livestock may lawfully run at large (statewide)",
+   "mandate": "mandate",
+   "placement": "Shown as its own line; not inside the path",
+   "treatment": "not_modelled",
+   "reading": "A subdivider must build, at its own cost, a lawful perimeter fence where the subdivision adjoins open range, unless one exists or every adjoining owner agrees none is needed, and must show the fence plans before a subdivision permit issues.",
+   "reason": "A subdivision cost on land next to open range; the model has no lever for subdivision rules, and the act was in force for most of the 2023 to 2025 permit years the trend already shows. Likely bias: none.",
+   "source_url": "https://www.wyoleg.gov/2023/Enroll/SF0137.pdf",
+   "part": null
+  }
+ ],
+ "already_state_law": [
+  {
+   "id": "WY-HB2-2026",
+   "lever": "approval_clock",
+   "label": "Already state law: 2026 Wyo. Sess. Laws ch. 42 (HB 2, Enrolled Act No. 16); creates W.S. 16-13-101 and 16-13-102",
+   "effective": "2026-07-01"
+  }
+ ],
+ "benchmarks": {
+  "adu": {
+   "status": "none_in_screen",
+   "label": "Not state law (none found)",
+   "differs": [],
+   "note": "Screen: every session from 2023 to 2026.",
+   "citation": null,
+   "effective": null,
+   "fetched": false
+  },
+  "missing_middle": {
+   "status": "none_in_screen",
+   "label": "Not state law (none found)",
+   "differs": [],
+   "note": "Screen: every session from 2023 to 2026.",
+   "citation": null,
+   "effective": null,
+   "fetched": false
+  },
+  "tod": {
+   "status": "none_in_screen",
+   "label": "Not state law (none found)",
+   "differs": [],
+   "note": "Screen: every session from 2023 to 2026.",
+   "citation": null,
+   "effective": null,
+   "fetched": false
+  },
+  "parking": {
+   "status": "none_in_screen",
+   "label": "Not state law (none found)",
+   "differs": [],
+   "note": "Screen: every session from 2023 to 2026.",
+   "citation": null,
+   "effective": null,
+   "fetched": false
+  },
+  "fees": {
+   "status": "none_in_screen",
+   "label": "Not state law (none found)",
+   "differs": [],
+   "note": "Screen: every session from 2023 to 2026. HB 2 cuts a permit's fee by 10% only when conditions are added after approval; it does not cut fees as the benchmark does.",
+   "citation": null,
+   "effective": null,
+   "fetched": false
+  }
+ }
+}

@@ -29,9 +29,15 @@ for (const abbr of GROUP2) {
   test(`${abbr}: five benchmarks, lenses from the same run, state panel, map, districts`, { skip: !existsSync(join(dir, "answers.json")) && "no bundle committed yet" }, () => {
     const a = read(join(dir, "answers.json"));
     assert.equal(a.state_abbr, abbr);
-    const ids = (a.choices as J[]).filter((c) => !c.not_available).map((c) => c.id).sort();
-    assert.deepEqual(ids, ["adu", "fees", "middle", "parking", "tod"], `${abbr}: all five benchmarks with figures`);
-    for (const c of a.choices as J[]) {
+    // every benchmark has a figure, except transit where the rail stop inventory lists the state's stations by street
+    // address only (Paul's ruling, D-448: no figure rather than an understated bus-only one), which says so plainly
+    const ids = (a.choices as J[]).map((c) => c.id).sort();
+    assert.deepEqual(ids, ["adu", "fees", "middle", "parking", "tod"], `${abbr}: all five benchmarks`);
+    for (const c of (a.choices as J[]).filter((x) => x.not_available)) {
+      assert.equal(c.id, "tod", `${abbr} ${c.id}: only transit may lack a figure`);
+      assert.match(String(c.not_available), /rail stop data missing/, `${abbr}: the reason is said plainly`);
+    }
+    for (const c of (a.choices as J[]).filter((x) => !x.not_available)) {
       const t = c.conditions.typical.five_year;
       assert.ok(t.p10 <= t.p50 && t.p50 <= t.p90, `${abbr} ${c.id}: ordered range`);
       assert.ok(typeof c.lenses?.strip === "string" && c.lenses.strip.length > 0, `${abbr} ${c.id}: Five Lenses line`);

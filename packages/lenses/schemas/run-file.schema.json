@@ -159,7 +159,15 @@
       ],
       "properties": {
        "five_year_total": {
-        "$ref": "#/$defs/range"
+        "anyOf": [
+         {
+          "$ref": "#/$defs/range"
+         },
+         {
+          "type": "null",
+          "description": "D-544: no figure for this scenario in this state (the run marks it not available, D-448); the lenses compute no result for it"
+         }
+        ]
        }
       }
      },
@@ -188,7 +196,15 @@
          "$ref": "#/$defs/geoid"
         },
         "five_year_total": {
-         "$ref": "#/$defs/range"
+         "anyOf": [
+          {
+           "$ref": "#/$defs/range"
+          },
+          {
+           "type": "null",
+           "description": "D-544: no figure for this scenario in this state (the run marks it not available, D-448); the lenses compute no result for it"
+          }
+         ]
         }
        }
       }
