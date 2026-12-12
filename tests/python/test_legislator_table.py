@@ -80,3 +80,19 @@ def test_listed_as_a_one_page_printed_document():
     for name, d in one.items():
         assert d["pages"] == 1 and d["limit"] == 1 and d["within_limit"] is True, name
         assert d["source_sha256"] == dp.sha256_file(ROOT / d["source"]), f"{d['source']} changed since the record: run make deliverable-record"
+
+
+def test_no_sort_across_reforms_and_transit_never_first():
+    """Coordinator check: the only ordering by figure is the ADU kinds inside HB 2186; the reform rows are in a fixed
+    order, so transit stays last even though its central figure is the largest scenario figure in Pennsylvania."""
+    import inspect
+    src = inspect.getsource(briefs.legislator_table)
+    assert src.count("sorted(") == 1 and "sorted(ADU_PARTS" in src and ".sort(" not in src
+    t = _text()
+    scen = t.index("## Scenarios (not ranked")
+    rows = _rows(t[scen:])
+    assert rows[-1][0].startswith("Transit-oriented") and not rows[0][0].startswith("Transit")
+    central = [int(re.search(r"about ([\d,]+) more homes", r[2], re.I).group(1).replace(",", "")) for r in rows]
+    assert central[-1] == max(central)  # largest, yet last: the rows are not sorted by figure
+    lead = _rows(t[t.index("## The ADU bills lead"):scen])
+    assert not any("Transit" in r[0] for r in lead)

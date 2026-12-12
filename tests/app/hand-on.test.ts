@@ -180,3 +180,26 @@ test("the hearing brief: state and district figures, member, label, three likely
     }
   }
 });
+
+// coordinator check: nothing here orders policy results by figure across kinds of reform, and transit is never first
+test("share cards, hearing briefs and reporter questions each carry one result: no ordering across reforms, in any state", () => {
+  for (const f of ["app/lib/handOn.ts", "app/lib/onePage.ts", "app/src/components/ShareCard.tsx", "app/src/components/ReporterQuestions.tsx"]) {
+    assert.doesNotMatch(readFileSync(join(ROOT, f), "utf8"), /\.sort\(|rankEffects|toSorted\(/, f);
+  }
+  let states = 0;
+  for (const st of readdirSync(join(ROOT, B))) {
+    if (!existsSync(join(ROOT, B, st, "answers.json"))) continue;
+    states++;
+    const a = parseAnswers(J(`${B}/${st}/answers.json`)) as AnswersFile;
+    for (const c of a.choices) {
+      const others = a.choices.filter((o) => o.id !== c.id && !c.label.includes(o.label)).map((o) => o.label);
+      const card = shareCard(input(a, c.id));
+      const brief = hearingBrief(input(a, c.id));
+      const qs = reporterQuestions(input(a, c.id)).map((x) => `${x.q} ${x.a}`).join(" ");
+      for (const t of [card ? text(card) : "", brief ? text(brief) : "", qs]) {
+        for (const o of others) assert.ok(!t.includes(o), `${st} ${c.id}: names ${o}`);
+      }
+    }
+  }
+  assert.ok(states >= 2, `${states} states`);
+});
