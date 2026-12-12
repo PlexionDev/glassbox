@@ -21,6 +21,7 @@ Method: Simplification keeps shared borders identical in neighbouring districts,
 Usage:  uv run python -m districts.app_shapes --state PA [--tolerance 0.0005] [--data-dir data] [--out-dir DIR]
         uv run python -m districts.app_shapes --all [--budget 400000]   (every covered state and DC, Montana sealed;
         each state at the smallest tolerance whose shapes.json fits the budget; D-4xx districts states lane)
+        uv run python -m districts.app_shapes --summary   (the committed summary the build-output tests read in CI)
 Refuses a state listed in validation/no_inspection.json (D-157). PA and NH have district bundles today; only
 PA is configured (app/bundles.config.json).
 Source: U.S. Census Bureau TIGER/Line 2026 SLDU/SLDL and the 2026 SLD block equivalency files (public domain).
@@ -259,16 +260,65 @@ def build_within_budget(abbr: str, data_dir: Path, out_dir: Path, budget: int = 
     return meta
 
 
+# D-519: the build outputs are git-ignored (outputs/), so CI could not check them and the 101 build-output tests in
+# tests/python/test_districts_states.py skipped. This committed summary (about 100 KB) holds, per state, exactly what
+# those tests check: the district ids and labels in shapes.json and districts.json, the file sizes, whether every
+# feature has coordinates, and the county ids in counties.json and county_shares.json. The tests check the summary in
+# CI and, where the outputs are built, that the summary is the outputs' own (so it cannot drift from them).
+SUMMARY = ROOT / "districts" / "app_districts_summary.json"
+
+
+def summarize(d: Path) -> dict | None:
+    """What the build-output tests check, read from one state's outputs/app-districts/<st>/ (None if not built)."""
+    if not (d / "shapes.json").exists():
+        return None
+    shapes = json.loads((d / "shapes.json").read_text())
+    rows = json.loads((d / "districts.json").read_text())
+    out: dict = {"shapes_bytes": (d / "shapes.json").stat().st_size,
+                 "shapes_have_coordinates": all(bool(f["geometry"]["coordinates"]) for f in shapes["features"]),
+                 "chambers": {}}
+    for ch in sorted({f["properties"]["chamber"] for f in shapes["features"]} | {r["chamber"] for r in rows}):
+        out["chambers"][ch] = {
+            "shape_ids": sorted(f["properties"]["district"] for f in shapes["features"] if f["properties"]["chamber"] == ch),
+            "table_ids": sorted(r["district"] for r in rows if r["chamber"] == ch),
+            "labels": sorted({r["chamber_label"] for r in rows if r["chamber"] == ch}),
+        }
+    c = d / "counties.json"
+    if c.exists():
+        fc = json.loads(c.read_text())
+        out["counties"] = {"geoids": [f["properties"]["geoid"] for f in fc["features"]], "bytes": c.stat().st_size,
+                           "complete": all(bool(f["geometry"]["coordinates"]) and bool(f["properties"]["name"]) for f in fc["features"])}
+    cs = d / "county_shares.json"
+    if cs.exists():
+        out["county_share_geoids"] = sorted({g for chm in json.loads(cs.read_text())["chambers"].values() for dd in chm.values() for g in dd})
+    return out
+
+
+def write_summary(base: Path) -> dict:
+    """Writes SUMMARY from every built state folder under base (outputs/app-districts)."""
+    states = {p.name.upper(): summarize(p) for p in sorted(base.iterdir()) if p.is_dir() and p.name.upper() not in SEALED}
+    doc = {"about": "Summary of outputs/app-districts (git-ignored) for the build-output tests in CI; written by "
+                    "uv run python -m districts.app_shapes --summary after --all and districts.county_shapes --all (D-519).",
+           "states": {k: v for k, v in states.items() if v is not None}}
+    SUMMARY.write_text(json.dumps(doc, separators=(",", ":"), sort_keys=True) + "\n")
+    return doc
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--state", help="USPS code, e.g. PA")
     g.add_argument("--all", action="store_true", help="every covered state and DC (Montana sealed), each within the size budget")
+    g.add_argument("--summary", action="store_true", help="write districts/app_districts_summary.json from the built outputs (D-519)")
     ap.add_argument("--budget", type=int, default=BUDGET_BYTES, help="--all: shapes.json budget in bytes")
     ap.add_argument("--tolerance", type=float, default=0.0005, help="Douglas-Peucker tolerance in degrees (default 0.0005, about 50 m)")
     ap.add_argument("--data-dir", type=Path, default=ROOT / "data")
     ap.add_argument("--out-dir", type=Path, default=None)
     args = ap.parse_args()
+    if args.summary:
+        doc = write_summary(args.out_dir or ROOT / "outputs" / "app-districts")
+        print(f"{SUMMARY.relative_to(ROOT)}: {len(doc['states'])} states")
+        return 0
     if args.all:
         base = args.out_dir or ROOT / "outputs" / "app-districts"
         for st in covered_states(args.data_dir):

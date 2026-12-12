@@ -25,6 +25,7 @@ import { AREA_NOTE, BASELINE_DATA, FACT_LABELS, RANGE_CHANCE, plainLimit, TRACK_
 import { BACKTEST_IDS, backtests, type DisplayFiguresFile } from "../displayFigures.ts";
 import { E191_NOTE, REACH_READINGS, reachOf, uncertainReachText } from "../scope.ts";
 import { stripPlanning } from "../plain.ts";
+import { DISTRICT_SPLIT_LINE } from "../select.ts";
 import { forecastFor, type Cite, type Geo, type HistoryFile, type PolicyId, type WorkspaceFile } from "../workspace.ts";
 import { BASIS_WORDS, OBSERVED_LABEL, STAGE_TEXT, STEP_IDS, STEP_WORDS, pencilsPassed, ROOM_CHECK, unlockedNote, LENS_NAMES, OUTCOME_WORDS, type BillId, type FunnelArea, type FunnelIndex, type LotsHomes, type LensArea, type LensIndex, type PencilsArea, type PencilsIndex } from "../funnel.ts";
 import { chartImage, chartPlace, chartSvg, Hh, MB, ML, MR, MT, W, type ChartSpec, type Palette, type Q } from "./chart.ts";
@@ -578,7 +579,7 @@ function limitsBlocks(c: Ctx): Block[] {
   c.b.ans.limits.forEach((l, j) => items.push([plainLimit(l) !== l ? plainLimit(l) : c.r.q("ans", `/limits/${j}`)]));
   if (c.district) items.push([c.v.policy === "tod"
     ? "District figures: each county's simulated transit homes are split over its district parts by the homes near major stops, the same basis as the funnel, so a district with no station area gets none; district ranges are a share of county ranges."
-    : "District figures: each county's simulated homes are split over its district parts by where homes were built, as in the published district results; district ranges are a share of county ranges."]);
+    : DISTRICT_SPLIT_LINE]);
   if (c.v.geo.kind !== "state") items.push([AREA_NOTE]);
   return [h2("Limits"), { b: "list", items }];
 }
@@ -665,7 +666,7 @@ export function districtScopeBlocks(c: Ctx): Block[] {
   if (!c.district) return [];
   return [h2("What a district document has, and what it does not"),
     p("Available for this district: the homes likely to be permitted over five years if nothing changes and with the policy, each with its range; the same by year; permits by building type over time; the area today from the Census American Community Survey; the district's share of the statewide added homes", PAIR[c.v.policy] ? "; and the paired difference between the House and Senate ADU bills" : "", "."),
-    p("Counted for the state or the county, not for a district: the split of added homes by building type, what is known about the result (its data and track record) and the assumption sensitivity. Public budgets for a district are shared from the county by the district's share of added homes, draw by draw. District figures are each county's simulated homes shared out to its district parts by where homes were built in recent years, so a district range is a share of county ranges, not a separate estimate.")];
+    p("Counted for the state or the county, not for a district: the split of added homes by building type, what is known about the result (its data and track record) and the assumption sensitivity. Public budgets for a district are shared from the county by the district's share of added homes, draw by draw. ", DISTRICT_SPLIT_LINE)];
 }
 
 // ---------------------------------------------------------------- public budgets (D-357)

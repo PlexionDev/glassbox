@@ -95,6 +95,14 @@ const choice = (lever: LeverId, v: string, said: string): string | Out => (LEVER
 export const TIMING_BASE = "timing";
 export const EFFECTIVE_NOTE = "Set by the bill, not modelled: when the act takes effect. As for the bills Glassbox encoded, the stored runs start the change at once; a later start lowers the five-year figure somewhat.";
 
+/** The base of a "where it applies" clause of its own: its setting goes to every part that has the lever (partsOf). */
+export const REACH_BASE = "reach";
+const REACH_RE = /\bpopulation\s+(?:of\s+)?(?:at least|not less than|no less than|more than|over|greater than|exceeding|above|in excess of)\s+([\d,]{4,})\b|\bpopulation\s+(?:of\s+)?([\d,]{4,})\s+(?:or more|or greater|or above|and over|and above)\b/i;
+/** A waiver or a prohibition of fees (a 100 percent cut). */
+const FEE_WAIVE = /\bwaiv\w*\b[^.;]*\bfees?\b|\bfees?\b[^.;]*\b(?:shall be|are|is|be)\s+(?:hereby\s+)?(?:waived|prohibited|banned|eliminated|abolished|repealed)\b|\b(?:may|shall|must)\s+not\s+(?:charge|impose|assess|levy|collect)\b[^.;]*\bfees?\b/i;
+/** Why an ADU fee waiver is read but not counted (the fee lever cuts fees on every new home). */
+export const ADU_FEE_WHY = "a fee waiver for ADUs (a fee change that makes ADUs easier to build, not a ban on them): the fee lever cuts fees on every new home, not on ADUs alone, so this clause is not counted; leaving it out keeps the ADU figure on the low side on this point";
+
 /** The written rules, applied to every clause in order. */
 export const MAP_RULES: Rule[] = [
   // a pure effective-date clause and nothing else: set by the bill, not modelled, shown as a note (as in the encoded bills'
@@ -118,7 +126,7 @@ export const MAP_RULES: Rule[] = [
     read: (m) => num(m[1] ?? m[2]) === 14 ? "on" : { out: `${m[1] ?? m[2]}_days`, said: `a ${m[1] ?? m[2]} day deadline` } },
   { id: "adu_any", base: "adu", lever: null, re: /\baccessory dwelling units?\b/i, read: () => null },
   // a building type sets homes per lot only where the clause allows it (a definition or a code requirement does not)
-  { id: "homes_per_lot", base: "middle", lever: "homes_per_lot", re: /\b(duplex|triplex|quadplex|fourplex|two-family|three-family|four-family)(?:es)?\b(?=[^.;]*\b(?:permitted use|shall (?:be )?(?:permit|allow)\w*|by right|may not (?:prohibit|exclude)))|\b(?:shall (?:be )?(?:permit|allow)\w*|by right|may not (?:prohibit|exclude))\b[^.;]*\b(duplex|triplex|quadplex|fourplex|two-family|three-family|four-family)/i,
+  { id: "homes_per_lot", base: "middle", lever: "homes_per_lot", re: /\b(duplex|triplex|quadplex|fourplex|two-family|three-family|four-family)(?:es)?\b(?=[^.;]*\b(?:permitted use|shall (?:be )?(?:permit|allow)\w*|by right|(?:may|shall|must) not (?:prohibit|exclude)))|\b(?:shall (?:be )?(?:permit|allow)\w*|by right|(?:may|shall|must) not (?:prohibit|exclude))\b[^.;]*\b(duplex|triplex|quadplex|fourplex|two-family|three-family|four-family)/i,
     // the largest building type the clause names (a clause listing "duplex, triplex or quadplex" allows four homes)
     read: (m) => Math.max(...[...m.input.matchAll(/\b(duplex|triplex|quadplex|fourplex|two-family|three-family|four-family)/gi)]
       .map((x) => ({ duplex: 2, "two-family": 2, triplex: 3, "three-family": 3, quadplex: 4, fourplex: 4, "four-family": 4 } as Record<string, number>)[x[1]!.toLowerCase()] ?? 0)) || null },
@@ -138,7 +146,7 @@ export const MAP_RULES: Rule[] = [
       if (!Number.isFinite(v)) return null;
       return v > 0 && v <= 1 ? v : { out: v, said: `a ${t} percent cut` };
     } },
-  { id: "fee_waive", base: "fees", lever: "fee_cut", stop: true, re: /\bwaiv\w*\b[^.;]*\bfees?\b|\bfees?\b[^.;]*\b(?:shall be|are|is)\s+waived\b/i, read: () => 1 },
+  { id: "fee_waive", base: "fees", lever: "fee_cut", stop: true, re: FEE_WAIVE, read: () => 1 },
   { id: "fee_cap", base: "fees", lever: "fee_cut", stop: true, re: /\bfees?\b[^.;]*\b(?:may not|shall not|must not|not to)\s+exceed\b[^.;]*\$\s?[\d,]+|\$\s?[\d,]+[^.;]*\bfees?\b[^.;]*\b(?:cap|maximum|limit)\b/i,
     read: () => ({ nm: "a dollar cap on fees: the fee lever is a percent cut of today's fees, and what a dollar cap cuts depends on each town's fees, which the written rules cannot read" }) },
   { id: "tod_radius", base: "tod", lever: "tod_radius", re: /\b(one-half|one half|half|one-quarter|quarter|three-quarters?|0\.\d+)\s+(?:of\s+a\s+)?miles?\b[^.;]*\b(?:transit|station|stop)\b|\b(?:transit|station|stop)\b[^.;]*\b(one-half|one half|half|one-quarter|quarter|three-quarters?|0\.\d+)\s+(?:of\s+a\s+)?miles?\b/i,
@@ -149,6 +157,11 @@ export const MAP_RULES: Rule[] = [
     read: (m) => choice("min_lot_size", String(num(m[1] ?? m[2] ?? m[3])), `${m[1] ?? m[2] ?? m[3]} square feet`) },
   { id: "single_stair", base: "lots", lever: "single_stair", re: /\bsingle[- ](?:stair|exit)\w*\b[^.;]*?\b(four|five|six|4|5|6)\s+(?:\(\d\)\s+)?stor(?:y|ies)/i,
     read: (m) => choice("single_stair", String(num(m[1])), `${m[1]} stories`) },
+  // where the bill applies: towns of at least a population (the "Only towns above a population" lever). A clause that
+  // also sets another lever limits that part only; a clause of its own (an applicability section) limits every part.
+  // Only a floor reads ("of 10,000 or more", "over 10,000"); a ceiling ("under 10,000") has no lever and is not modelled.
+  { id: "reach_population", base: REACH_BASE, lever: "reach_population", re: REACH_RE,
+    read: (m) => { const v = num(m[1] ?? m[2]); return v === null ? null : choice("reach_population", String(v), `towns of ${m[1] ?? m[2]} people or more`); } },
 ];
 
 // ---------------------------------------------------------------- read before the rules (upload lane follow-up)
@@ -187,8 +200,12 @@ export function mapBill(text: string): Mapping {
     let hit = false;
     const nm = (why: string, conflicts?: string) => notModelled.push({ clause: i, quote: quoteAround(c, 0, 0), why, ...(conflicts ? { conflicts } : {}) });
     const adu = ADU_WORDS.test(c);
+    // a waiver or a prohibition of fees is a fee change, never a ban on homes: for ADUs alone it is read but not counted
+    // (the fee lever is for every new home); otherwise the fee rules below read it
+    const feeChange = FEE_WAIVE.test(c);
+    if (feeChange && adu) { nm(ADU_FEE_WHY); return; }
     // a ban or a limit on what is allowed never maps to a lever that widens it; it runs against any clause that allows
-    if (isRestriction(c) && (adu || HOUSING_WORDS.test(c))) {
+    if (!feeChange && isRestriction(c) && (adu || HOUSING_WORDS.test(c))) {
       nm(`a ban or a limit on ${adu ? "ADUs" : "the homes allowed"}: the model's levers only widen what is allowed, so this clause is not modelled`, adu ? "adu" : "middle");
       return;
     }
@@ -227,6 +244,10 @@ export function mapBill(text: string): Mapping {
       if (!proposals.some((p) => p.lever === r.lever && p.value === val)) proposals.push({ id: `${r.id}-${i}`, rule: r.id, base: r.base, lever: r.lever, value: val, quote, clause: i, note: null, ...(out ? { said: out.said } : {}) });
       if (r.stop) break;
     }
+    // a population floor inside a clause that sets another lever limits that part only
+    const reach = proposals.find((p) => p.clause === i && p.lever === "reach_population");
+    const other = proposals.find((p) => p.clause === i && p.lever && p.lever !== "reach_population");
+    if (reach && other) reach.base = other.base;
     // a parking clause the rules could not classify is never guessed: not modelled
     if (!hit && /\bparking\b/i.test(c) && !OPERATIVE.test(c)) nm("a parking clause the written rules cannot classify as a requirement, a cap or a repeal");
     if (!hit && OPERATIVE.test(c)) notModelled.push({ clause: i, quote: quoteAround(c, 0, 0), why: "no written rule matches this clause; the model has no lever for it, or the rules do not read it" });
@@ -245,8 +266,14 @@ export function mapBill(text: string): Mapping {
 /** The parts the proposals make: one per starting point, its settings as mapped or as the user changed them. */
 export function partsOf(m: Pick<Mapping, "proposals">, edits: Record<string, string | number | false>): OwnState[] {
   const by = new Map<string, Settings>();
+  let reach: string | number | null = null;
   for (const p of m.proposals) {
     if (p.base === TIMING_BASE) continue;
+    if (p.base === REACH_BASE) {
+      const v = edits[p.id] ?? p.value;
+      if (v !== false && v !== null && leverHolds("reach_population", v) && reach === null) reach = v;
+      continue;
+    }
     const v = edits[p.id] ?? p.value;
     if (v === false) continue;
     // a value the lever does not hold is never clamped into a setting: figureGate flags it and no figure shows
@@ -264,6 +291,8 @@ export function partsOf(m: Pick<Mapping, "proposals">, edits: Record<string, str
     mid.mm_parking = "none";
     by.delete("parking");
   }
+  // a "where it applies" clause of its own limits every part whose starting point has the lever (a part's own floor stays)
+  if (reach !== null) for (const [base, s] of by) if (s.reach_population === undefined && POLICY_LEVERS[baseOf(base).policy]?.levers.includes("reach_population")) s.reach_population = reach as Settings["reach_population"];
   return [...by.entries()].map(([base, user]) => ({ base, user }));
 }
 
@@ -306,17 +335,25 @@ export interface Contradiction {
 }
 export interface FigureGate {
   show: boolean; notModelled: number; outOfRange: RangeFlag[]; contradictions: Contradiction[]; noLever: boolean;
-  /** Paul's ruling: a stored bill's figure never stands in for a pasted text. Parts whose settings match a stored bill or benchmark, by name. */
+  /** Lead's design (judging panel, round 2): the figure shows for the clauses read, labelled PARTIAL_LABEL, with every clause not counted listed under it. */
+  partial: boolean;
+  /** Parts whose settings, read from this text, equal a stored bill's or benchmark's, by name: said beside the figure, which is still computed from this text's own settings. */
   sameAs: string[];
 }
-export const NOT_MODELLED_LINE = "No figure is shown because part of this bill is not modelled; a figure for only the parts we read would understate or overstate the bill.";
+/** Lead's design (judging panel, round 2): the label of a figure that leaves clauses out, word for word. */
+export const PARTIAL_LABEL = "Covers only the parts listed below";
+export const NOT_COUNTED_HEAD = "Not counted in this figure";
 export const OUT_OF_RANGE_LINE = "No figure is shown while a setting lies outside what the model holds. Change it to a supported setting, or drop it.";
 export const CONTRADICTION_LINE = "No figure is shown until you pick one: two clauses set the same lever differently.";
 
 /**
- * Paul's ruling (upload lane): a figure shows only when no clause is not modelled (strict, even one), every setting in
- * use lies inside what the lever and the stored grid hold, and no two clauses in use set one lever differently (homes
- * per lot excepted: a bill allowing duplexes and fourplexes allows four homes, the largest building type).
+ * When a figure may show. Out of range (upload lane, Paul's ruling): no figure while any setting in use lies outside what
+ * the lever and the stored grid hold. Contradiction: no figure while two clauses in use set one lever differently (homes
+ * per lot excepted: a bill allowing duplexes and fourplexes allows four homes, the largest building type), or a ban or a
+ * requirement runs against what another clause allows. Clauses not modelled (lead's design, judging panel round 2,
+ * replacing the strict rule): the figure shows for the clauses read, partial, labelled PARTIAL_LABEL, with each clause
+ * not counted and why listed under it. A text whose settings equal a stored bill's computes its own figure from its own
+ * settings (Paul's ruling: a stored bill's figure never stands in for pasted text; this is the text's own reading).
  */
 export function figureGate(m: Mapping, edits: Edits, f?: Pick<LeversFile, "runs"> | null): FigureGate {
   const label = (k: LeverId) => LEVER_GROUPS.find((d) => d.control?.lever === k)?.label ?? k;
@@ -353,10 +390,12 @@ export function figureGate(m: Mapping, edits: Edits, f?: Pick<LeversFile, "runs"
       { id: `nm-${n.clause}`, quote: n.quote, setting: n.conflicts === "adu" || n.conflicts === "middle" ? "A ban or a limit (not modelled)" : "Requires parking spaces (not modelled)" },
     ] });
   }
-  const noLever = live.length === 0;
-  const sameAs = [...new Set(partsOf(m, edits).map(sameStored).filter((x): x is string => !!x))];
-  return { show: !noLever && m.notModelledTotal === 0 && outOfRange.length === 0 && contradictions.length === 0 && sameAs.length === 0,
-    notModelled: m.notModelledTotal, outOfRange, contradictions, noLever, sameAs };
+  const parts = partsOf(m, edits);
+  // a "where it applies" clause alone changes nothing: some lever of a part must be in use
+  const noLever = !live.some((p) => p.base !== REACH_BASE);
+  const sameAs = [...new Set(parts.map(sameStored).filter((x): x is string => !!x))];
+  return { show: !noLever && parts.length > 0 && outOfRange.length === 0 && contradictions.length === 0,
+    partial: m.notModelledTotal > 0, notModelled: m.notModelledTotal, outOfRange, contradictions, noLever, sameAs };
 }
 /** Whether the mapped bill's view renders any figure: only with Pennsylvania's lever file, an open gate, and never in a clause-only reading (other states). */
 export const figureAllowed = (f: unknown, g: FigureGate, clausesOnly: boolean): boolean => !!f && g.show && !clausesOnly;
@@ -385,7 +424,7 @@ export function sameStored(part: OwnState): string | null {
   return null;
 }
 export const sameLabel = (name: string): string => `same settings as ${name}`;
-/** Paul's ruling, word for word for a bill: the clause reading shows, never that bill's figure. */
+/** Said beside a figure whose settings, read from the pasted text, equal a stored bill's: the figure is this text's own. */
 export const sameNote = (name: string): string => /^(?:HB|SB) \d+$/.test(name)
-  ? `These settings match ${name}'s; see that bill's answer.`
-  : `These settings match ${name}; see that benchmark's answer.`;
+  ? `The settings read from this text are the same as ${name}'s as encoded, so this figure, computed from this text's own settings, equals that bill's.`
+  : `The settings read from this text are the same as ${name}'s, so this figure, computed from this text's own settings, equals that benchmark's.`;

@@ -73,9 +73,10 @@ test("3. hero columns had one fixed footprint per level; the front lane's heat-t
   for (const l of LEVELS) assert.ok(COLUMN_RADIUS_KM[l.id] > 0, l.id);
   assert.match(scaleText(100, "median added homes"), /same footprint/);
   const src = read("app/src/components/hero/FrontDoor.tsx");
-  // the area's size enters only as the divisor of homes per square mile, never as a tower's width
+  // the area's size is never a tower's width; D-519: nor a divisor in a bill view (each area's added homes, not per square mile)
   assert.doesNotMatch(src, /columnRadiusKm\(|COLUMN_RADIUS_KM|fill-extrusion/);
-  assert.match(src, /q\.p50 \/ km2/);
+  assert.doesNotMatch(src, /q\.p50 \/ km2/);
+  assert.match(src, /s\.figures\.get\(id\)\?\.q\?\.p50 \?\? 0/);
   assert.match(read("app/src/theme/hero.css"), /\.hero-panel \{ font-variant-numeric: tabular-nums; \}/);
 });
 
