@@ -425,7 +425,7 @@ sensitivity:
 # Every reasonable way to run it (D-542): the registered choice grid (validation/spread/choices.json) run with the shipped
 # model, a side analysis (about 540 runs; resumable; outputs/spread/ is git-ignored) -> validation/spread/result.json,
 # docs/SPREAD.md and docs/spread/spread.svg. `make spread-page` rebuilds the result and page from runs already made.
-SPREAD_JOBS ?= 4
+SPREAD_JOBS ?= 1
 spread:
 	uv run --frozen python -m tools.spread run -j $(SPREAD_JOBS)
 	$(MAKE) spread-page

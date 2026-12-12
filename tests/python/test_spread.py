@@ -123,7 +123,7 @@ def test_every_planned_run_is_reported_and_the_position_recomputes():
     for hid in PA_HEADLINES:
         v = RES["headlines"][hid]
         assert len(v["rows"]) == sum(1 for r in planned if r["headline"] == hid)
-        assert all(r.get("figures") or r.get("failed") for r in v["rows"])
+        assert all(r.get("figures") or r.get("failed") or r.get("not_run") for r in v["rows"])
         rep = [r["figures"][hid]["p50"] for r in v["rows"] if r.get("figures") and r["kind"] in ("production", "random", "full_grid")]
         allv = [r["figures"][hid]["p50"] for r in v["rows"] if r.get("figures") and r["kind"] != "seed"]
         assert spread.position(v["published"]["p50"], rep, allv) == v["position"]

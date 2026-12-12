@@ -205,7 +205,8 @@ def summarize(pub: dict, rows: list[dict], fid: str) -> dict:
     return {
         "published": pub,
         "production_reproduces_published": bool(prod) and prod["figures"][fid] == pub,
-        "runs": {"planned": len(rows), "done": len(ok), "failed": len(rows) - len(ok),
+        "runs": {"planned": len(rows), "done": len(ok), "failed": sum(1 for r in rows if r.get("failed")),
+                 "not_run": sum(1 for r in rows if r.get("not_run")),
                  "representative": len(rep), "one_at_a_time": sum(1 for r in ok if r["kind"] == "one_at_a_time")},
         "spread_of_medians": {"min": min(allv), "p10": pct(0.1), "median": pct(0.5), "p90": pct(0.9), "max": max(allv)} if s else None,
         "position": position(pub["p50"], rep, allv) if rep else None,
@@ -228,7 +229,10 @@ def collect(reg: dict) -> dict:
             row.update({"figures": rec["figures"], "run_id": rec["run_id"], "run_sha256": rec["run_sha256"], "command": rec["command"].replace(str(ROOT) + "/", "")})
         else:
             f = d / "failed.json"
-            row["failed"] = json.loads(f.read_text())["stderr_tail"][-400:] if f.exists() else "not run"
+            if f.exists():
+                row["failed"] = json.loads(f.read_text())["stderr_tail"][-400:]
+            else:
+                row["not_run"] = "not reached before the freeze (one model run at a time under the load rule)"
         by.setdefault((r["headline"], r["state"]), []).append(row)
     heads = {h["id"]: h for h in reg["headlines"]}
     out: dict = {"what": "Every reasonable way to run it (D-542): a side analysis. Each headline's registered choices run with the shipped model; no published figure reads this file.",
@@ -245,9 +249,12 @@ def collect(reg: dict) -> dict:
     sts = out["states"]
     out["states_overview"] = {
         "count": len(sts),
-        "all_reproduce_published": all(v["production_reproduces_published"] for v in sts.values()),
+        "all_reproduce_published": all(v["production_reproduces_published"] for v in sts.values() if v["runs"]["done"]),
         "edges": {k: v["position"]["edge"] for k, v in sts.items() if v["position"] and v["position"]["edge"]},
         "failed_runs": sum(v["runs"]["failed"] for v in sts.values()),
+        "states_with_runs": sum(1 for v in sts.values() if v["runs"]["done"]),
+        "runs_done": sum(v["runs"]["done"] for v in sts.values()),
+        "runs_planned": sum(v["runs"]["planned"] for v in sts.values()),
     } if sts else None
     return out
 
@@ -267,7 +274,7 @@ def beside(reg: dict) -> list[dict]:
     for name, hid in (("adu", "adu detached (not the all-types headline)"), ("parking", "hb2155")):
         sh = (s.get("scenarios", {}).get(name) or {}).get("sigma_shape")
         if sh:
-            rows.append({"headline": hid, "choice": "sigma draws: production triangle vs lognormal alternative", "p50_production_triangle": sh["p50_production_triangle"], "p50_lognormal": sh["p50_e166_lognormal"], "source": f"docs/generated/runs/pa.json /sensitivity/scenarios/{name}/sigma_shape"})
+            rows.append({"headline": hid, "choice": "sigma draws: production shape vs lognormal alternative", "p50_production": sh.get("p50_production", sh.get("p50_production_triangle")), "p50_lognormal": sh["p50_e166_lognormal"], "source": f"docs/generated/runs/pa.json /sensitivity/scenarios/{name}/sigma_shape"})
     return rows
 
 
@@ -420,7 +427,7 @@ def page(reg: dict, res: dict) -> str:
             if "p50" in b:
                 L.append(f"- Pennsylvania baseline, {b['choice']}: median {fmt(b['p50'])}.")
             else:
-                L.append(f"- {b['headline']}, {b['choice']}: median {fmt(b['p50_production_triangle'])} with the production draws, {fmt(b['p50_lognormal'])} with the alternative.")
+                L.append(f"- {b['headline']}, {b['choice']}: median {fmt(b['p50_production'])} with the production draws, {fmt(b['p50_lognormal'])} with the alternative.")
         L.append("")
     L += ["## The choices", "", "| Choice | Options (published first) | Source or reason |", "| --- | --- | --- |"]
     for cid, c in reg["choices"].items():
@@ -459,10 +466,27 @@ def _biggest_moves(res: dict, h: dict) -> list[str]:
     return [m for _, m in sorted(moves, reverse=True)[:3]]
 
 
+def priority(runs: list[dict]) -> list[dict]:
+    """Run order under the coordinator's load rule (one heavy model run at a time): Pennsylvania before the other
+    states; within each, round-robin across headlines (or states) in plan order: every production run first, then the
+    one-at-a-time runs, then the seed runs, then the random sample in its drawn order. Any prefix of a drawn random
+    sample is itself a random sample, so a grid cut short by the freeze stays unbiased; unrun runs are listed as such."""
+    rank = {"production": 0, "one_at_a_time": 1, "full_grid": 1, "seed": 2, "random": 3}
+    groups: dict[tuple, list[dict]] = {}
+    for r in runs:
+        groups.setdefault((r["headline"] == "state_baseline", rank[r["kind"]], r["headline"], r["state"]), []).append(r)
+    out: list[dict] = []
+    for tier in sorted({(k[0], k[1]) for k in groups}):
+        lists = [v for k, v in groups.items() if (k[0], k[1]) == tier]
+        for i in range(max(len(x) for x in lists)):
+            out += [x[i] for x in lists if i < len(x)]
+    return out
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("step", choices=["plan", "run", "collect", "page"])
-    ap.add_argument("-j", type=int, default=4)
+    ap.add_argument("-j", type=int, default=1)
     ap.add_argument("--only", help="comma list of headline ids (state_baseline for the states)")
     a = ap.parse_args()
     reg = load_choices()
@@ -474,7 +498,7 @@ def main() -> None:
         return
     if a.step == "run":
         runs = [r for r in plan(reg) if not a.only or r["headline"] in a.only.split(",")]
-        todo = [r for r in runs if not (Path(r["dir"]) / "fig.json").exists()]
+        todo = [r for r in priority(runs) if not (Path(r["dir"]) / "fig.json").exists()]
         print(f"{len(todo)} of {len(runs)} runs to make", flush=True)
         with ThreadPoolExecutor(a.j) as ex:
             futs = [ex.submit(run_one, reg, r) for r in todo]
