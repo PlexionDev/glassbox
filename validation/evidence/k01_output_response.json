@@ -660,18 +660,18 @@
     "max": 9.5
    },
    "glassbox_range": {
-    "min": 0.494019,
+    "min": 0.443818,
     "central": 1.543099,
-    "max": 2.084699,
-    "median": 0.980684,
+    "max": 2.948726,
+    "median": 1.381177,
     "how": "5th-95th percentile of phi(z)/(sigma p) over 20,000 draws of share_penciling_now and yield_dispersion from their assumption distributions (seed 20261017); central at their central values (the comparison rule's reference); median over the draws (the published figure, D-230)"
    },
    "comparison": {
     "deviates": true,
     "flags": [
      "central value 1.54 outside the min-max of the estimates [2.20, 9.50]",
-     "range [0.494, 2.08] excludes the literature centre 3.85",
-     "range width 1.59 narrower than the interquartile range of the estimates width 3.10"
+     "range [0.444, 2.95] excludes the literature centre 3.85",
+     "range width 2.50 narrower than the interquartile range of the estimates width 3.10"
     ],
     "glassbox_central_vs_literature": "below"
    }
@@ -701,10 +701,10 @@
     "max": 2.774
    },
    "glassbox_range": {
-    "min": 0.494019,
+    "min": 0.443818,
     "central": 1.543099,
-    "max": 2.084699,
-    "median": 0.980684,
+    "max": 2.948726,
+    "median": 1.381177,
     "how": "5th-95th percentile of phi(z)/(sigma p) over 20,000 draws of share_penciling_now and yield_dispersion from their assumption distributions (seed 20261017); central at their central values (the comparison rule's reference); median over the draws (the published figure, D-230)"
    },
    "comparison": {
