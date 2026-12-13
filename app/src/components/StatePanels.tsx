@@ -23,6 +23,19 @@ import { BustCoverage } from "./workspace/RangeContext.tsx";
 import { namedCodes, plainCodes } from "../../lib/plain.ts";
 import { BaselineLawsPanel } from "./BaselineLawsPanel.tsx";
 import { FigureSources } from "./Provenance.tsx";
+import { STATE_SPREAD_WHY, SPREAD_TITLE, parseSpread, stateSpreadParts, type SpreadState } from "../../lib/spread.ts";
+
+/** D-542 follow-up: where this state's current-law figure sits among other reasonable ways of running it. X and Y
+ * carry their pointer into bundles/spread.json, the copy of the committed spread record. */
+function SpreadLine({ abbr, s }: { abbr: string; s: SpreadState }) {
+  const [a, x, b, y, c] = stateSpreadParts(s);
+  return (
+    <>
+      <p className="step-note" data-spread-line={abbr}>{a}<span data-src="spread" data-path={`/state_lines/${abbr}/min`}>{x}</span>{b}<span data-src="spread" data-path={`/state_lines/${abbr}/max`}>{y}</span>{c}</p>
+      <p className="step-note">{STATE_SPREAD_WHY} <a href={`${BASE}methods/#choices`}>{SPREAD_TITLE}</a></p>
+    </>
+  );
+}
 
 /** The public-budget scenarios a state page offers (current law and the five benchmarks). */
 const FISCAL_CHOICES: { id: string; label: string }[] = [
@@ -49,6 +62,9 @@ export function StatePanels() {
   // panel until another state is chosen, instead of a failed load
   const away = index && !entry ? abbr : null;
   const [panel, setPanel] = useState<StatePanelFile | null>(null);
+  // D-542 follow-up: the spread record's copy; if it fails to load, the line is simply left out
+  const [spread, setSpread] = useState<ReturnType<typeof parseSpread> | null>(null);
+  useEffect(() => { reader.json("spread.json").then((x) => setSpread(parseSpread(x))).catch(() => setSpread(null)); }, []);
   const [err, setErr] = useState<string | null>(null);
   const [chamber, setChamber] = useState<"house" | "senate">("house");
   const [allCounties, setAllCounties] = useState(false);
@@ -101,6 +117,7 @@ export function StatePanels() {
         <section className="panel" aria-labelledby="bp-title" id="baseline-panel">
           <h2 id="bp-title">Baseline panel: {p.state} under current law</h2>
           <p>If nothing changes, about <strong><Fig p={p} c={p.baseline.state.five_year} /></strong> are likely to be permitted in {p.state} over {years[0]} to {years[years.length - 1]} (typical economy). The figure falls inside its range {RANGE_CHANCE}; how often such ranges held the real count is below.</p>
+          {spread?.state_lines?.[p.abbr] && p.abbr !== "PA" && p.abbr !== "MT" && <SpreadLine abbr={p.abbr} s={spread.state_lines[p.abbr]} />}
           {/* D-480: what the back-tests measured for state ranges, beside the range */}
           {backtests(figs) && <p className="step-note">{FACT_LABELS.track}: {trackFact({ kind: "baseline", level: "state" }, { backtests: backtests(figs) })}</p>}
           <BustCoverage line={bustCoverage(figs)} className="step-note" />

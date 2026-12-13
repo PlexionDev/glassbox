@@ -11,7 +11,7 @@ import { createHash } from "node:crypto";
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import type { SpreadFile, SpreadHeadline } from "../lib/spread.ts";
+import type { SpreadFile, SpreadHeadline, SpreadState } from "../lib/spread.ts";
 
 const ROOT = join(fileURLToPath(new URL(".", import.meta.url)), "..", "..");
 const RESULT = "validation/spread/result.json";
@@ -53,12 +53,21 @@ export function buildSpread(root = ROOT): SpreadFile {
     const lower = Math.round((100 * others.filter((x: number) => x < 1).length) / others.length);
     disclosures.push(`Every other state's current-law baseline: ${lower}% of the ${others.length} other ways of running it give a lower median than the published one, so the published state baselines sit at the high end of what reasonable choices give. The largest pulls are a five-year starting level and moving the ranges together.`);
   }
+  // Per state (not PA, which has its own lines; MT is held back and never in the record): the other seven ways of
+  // running it, copied from the committed runs, for the one sentence on each state page.
+  const states: Record<string, SpreadState> = {};
+  for (const [abbr, v] of Object.entries(res.states ?? {}) as [string, any][]) {
+    if (abbr === "PA" || abbr === "MT") continue;
+    const o = v.rows.filter((r: any) => r.kind !== "production" && r.figures).map((r: any) => (Object.values(r.figures)[0] as any).p50 as number);
+    if (o.length < 2) continue;
+    states[abbr] = { published_p50: v.published.p50, min: Math.min(...o), max: Math.max(...o), runs: o.length, below_published: o.filter((x: number) => x < v.published.p50).length };
+  }
   if (!reg.choices) throw new Error("spread: choices file has no choices");
   return {
     schema_version: "1.0", source: RESULT, source_sha256: createHash("sha256").update(raw).digest("hex"),
     chart: "spread/spread.svg", page: "docs/SPREAD.md", headlines,
     states: so ? { count: so.count, with_runs: so.states_with_runs ?? 0, edges: so.edges, runs_done: so.runs_done ?? 0, runs_planned: so.runs_planned ?? 0 } : null,
-    disclosures,
+    disclosures, state_lines: states,
   };
 }
 

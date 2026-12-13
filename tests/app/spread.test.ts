@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
-import { ADU_RECORD_SENTENCE, SPREAD_LEAD, SPREAD_STATUS, SPREAD_TITLE, parseSpread, spreadSentence, type SpreadHeadline } from "../../app/lib/spread.ts";
+import { ADU_RECORD_SENTENCE, STATE_SPREAD_WHY, stateSpreadParts, stateSpreadSentence, SPREAD_LEAD, SPREAD_STATUS, SPREAD_TITLE, parseSpread, spreadSentence, type SpreadHeadline } from "../../app/lib/spread.ts";
 import { BANNED_SOURCES } from "../../app/lib/outputs/banned.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
@@ -42,4 +42,32 @@ test("the ADU record sentence is pinned word for word and is plain", () => {
   plain("adu sentence", ADU_RECORD_SENTENCE);
   const src = readFileSync(join(ROOT, "app/src/components/SpreadSection.tsx"), "utf8");
   assert.ok(src.includes("ADU_RECORD_SENTENCE"), "the section shows the sentence");
+});
+
+const BUNDLE = join(ROOT, "app/public/bundles/spread.json");
+test("state pages: one sentence from the state's own runs; WV at the top, AK above most; MT and PA never", { skip: !existsSync(BUNDLE) }, () => {
+  const f = parseSpread(JSON.parse(readFileSync(BUNDLE, "utf8")));
+  const L = f.state_lines!;
+  assert.equal(stateSpreadSentence(L.WV!), "Other reasonable modelling choices all give a lower figure than this one, between 18,572 and 22,096; read it as the high end.");
+  assert.equal(stateSpreadSentence(L.AK!), "Other reasonable modelling choices give between 4,801 and 5,561; this figure is above most of them.");
+  assert.ok(!("MT" in L) && !("PA" in L), "Montana is held back and Pennsylvania has its own lines");
+  assert.equal(Object.keys(L).length, 49);
+  // every top-of-spread state is one of the record's high edges, and the wording follows the runs
+  for (const [abbr, x] of Object.entries(L)) {
+    const t = stateSpreadSentence(x);
+    plain(abbr, t);
+    assert.equal(t.includes("read it as the high end"), x.below_published === x.runs, abbr);
+  }
+  // the two shown numbers resolve through the page's pointers to the bundle, which copies the committed record
+  const [, xs, , ys] = stateSpreadParts(L.WV!);
+  assert.equal(xs, (18572).toLocaleString("en-US")); assert.equal(ys, (22096).toLocaleString("en-US"));
+  plain("why", STATE_SPREAD_WHY);
+});
+
+test("the state page renders the line with anchored figures, a Methods link, and never for MT or PA", () => {
+  const src = readFileSync(join(ROOT, "app/src/components/StatePanels.tsx"), "utf8");
+  assert.match(src, /data-src="spread" data-path=\{`\/state_lines\/\$\{abbr\}\/min`\}/);
+  assert.match(src, /data-src="spread" data-path=\{`\/state_lines\/\$\{abbr\}\/max`\}/);
+  assert.ok(src.includes("methods/#choices"), "links to the Methods spread section");
+  assert.ok(src.includes(`p.abbr !== "PA" && p.abbr !== "MT"`));
 });
