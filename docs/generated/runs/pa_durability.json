@@ -276,12 +276,12 @@
      "reason": "Non-adoption (no ordinance, no default) (partly open): a bill-level loophole not priced by the model"
     }
    ],
-   "p10": 22,
-   "p50": 94,
-   "p90": 254,
+   "p10": 23,
+   "p50": 100,
+   "p90": 286,
    "runs": [
     {
-     "run_id": "1b5757c3957e"
+     "run_id": "07c17bd9636c"
     }
    ]
   },
@@ -330,15 +330,15 @@
      "reason": "Open-ended 'reasonable regulation' (open): a bill-level loophole not priced by the model"
     }
    ],
-   "p10": 135,
-   "p50": 239,
-   "p90": 418,
+   "p10": 100,
+   "p50": 232,
+   "p90": 391,
    "runs": [
     {
-     "run_id": "aba0c344a062"
+     "run_id": "9dca9260bbef"
     },
     {
-     "run_id": "1b5757c3957e"
+     "run_id": "07c17bd9636c"
     }
    ]
   }
@@ -693,7 +693,7 @@
   }
  ],
  "coverage_pairing": {
-  "run_id": "3accae8f43c5",
+  "run_id": "2ddae308d347",
   "checked": "SB 1346's all-types block is the same with and without --approval-clock pa_sb1346, so the coverage-gap pair differs, for that block, only by --exclude-places"
  },
  "reach_readings": [

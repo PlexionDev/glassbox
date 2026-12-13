@@ -2345,11 +2345,11 @@ async function main(): Promise<void> {
     })) as Record<"parking" | "fees", string[]>;
     const varying = (id: string) => meta.get(id)!.distribution.type !== "fixed";
     const STRUCT = [{ id: "trend_persistence_phi", kind: "phi" as const }, { id: "fit_window_years", kind: "fit" as const }, { id: "shock_cap_log", kind: "cap" as const },
-      { id: "yield_dispersion_shape", kind: "shape" as const }]; // D-226: sigma's shape (production triangle or the E-166 lognormal)
+      { id: "yield_dispersion_shape", kind: "shape" as const }]; // D-226: sigma's shape (the production two-piece uniform, D-488, or the E-166 lognormal)
     const labelOf = (id: string) => id === "trend_persistence_phi" ? { label: "Trend persistence φ ∈ {0, 0.5, 1} (structural; production 0)", evidence: "structural choice (fixed in production)" }
       : id === "fit_window_years" ? { label: "Fit window ∈ {10, 15, 20} years (structural; production 15)", evidence: "structural choice (fixed in production)" }
       : id === "shock_cap_log" ? { label: "Shock cap ∈ {0.6, 0.8, none} (structural; production 0.8)", evidence: "structural choice (fixed in production)" }
-      : id === "yield_dispersion_shape" ? { label: "sensitivity: alternative σ shape (E-166, not adopted): σ shape ∈ {production triangle 0.29 / 0.57 / 2.0, lognormal median 0.57 log-sd 0.55}", evidence: "sensitivity (D-226)" }
+      : id === "yield_dispersion_shape" ? { label: "sensitivity: alternative σ shape (E-166, not adopted): σ shape ∈ {production two-piece uniform 0.29 / 0.57 / 2.0 (median 0.57), lognormal median 0.57 log-sd 0.55}", evidence: "sensitivity (D-226)" }
       : id === "baseline_future" ? { label: `Simulated baseline future (one of ${FUTURES.toLocaleString("en-US")} simulated futures at the sensitivity draw count)`, evidence: "simulated future" }
       : { label: meta.get(id)!.label, evidence: meta.get(id)!.evidence ?? "unlabeled" };
     const N0 = Number(values["sobol-n"]), NMAX = Number(values["sobol-n-max"]), TARGET = 0.03;
@@ -3755,15 +3755,16 @@ async function main(): Promise<void> {
       return ids.filter((id) => read.has(id));
     };
     // D-226: sigma's distribution shape as its own sensitivity block (not a tornado bar): the statewide median with sigma's
-    // draws from the production triangle vs the E-166 lognormal (median 0.57, log-sd 0.55; tested, not adopted), paired by
-    // quantile: each draw's own uniform (the triangle uses one per draw on sigma's keyed stream) goes through both shapes.
+    // draws from the production shape (two-piece uniform 0.29 / 0.57 / 2.0, D-488) vs the E-166 lognormal (median 0.57, log-sd
+    // 0.55; tested, not adopted), paired by quantile: each draw's own uniform (the production shape uses one per draw on
+    // sigma's keyed stream) goes through both shapes.
     const shapeDraws = ((r) => Float64Array.from({ length: SENSITIVITY_DRAWS }, () => inverseCdf(SIGMA_SHAPE_ALT, 0.57, r())))(makeRng(streamSeed(seed, "yield_dispersion")));
     const sigmaShape = (name: keyof ReturnType<typeof scenarios>) => {
       if (!readBy(name).includes("yield_dispersion") || pins.some(([id]) => id === "yield_dispersion")) return undefined;
       const at = (p: Draws) => (scenarios(p, SENSITIVITY_DRAWS, sBase.countyYearDraws!, SC_ENV)[name] as () => ScenarioResult)().state.total.p50;
       const lo = at(sParams), hi = at(new Map([...sParams, ["yield_dispersion", shapeDraws]]));
-      return { label: "sensitivity: alternative σ shape (E-166, not adopted): production triangle 0.29 / 0.57 / 2.0 vs lognormal, median 0.57, log-sd 0.55",
-        p50_production_triangle: Math.round(lo), p50_e166_lognormal: Math.round(hi), change_pct: Number((100 * (hi / lo - 1)).toFixed(1)),
+      return { label: "sensitivity: alternative σ shape (E-166, not adopted): production two-piece uniform 0.29 / 0.57 / 2.0 (median 0.57, D-488) vs lognormal, median 0.57, log-sd 0.55",
+        p50_production: Math.round(lo), p50_e166_lognormal: Math.round(hi), change_pct: Number((100 * (hi / lo - 1)).toFixed(1)),
         method: "statewide five-year median at the sensitivity draws, all other parameters as drawn; sigma's draws paired by quantile across the two shapes" };
     };
     const bars = (name: keyof ReturnType<typeof scenarios>) =>
@@ -3771,7 +3772,7 @@ async function main(): Promise<void> {
         .filter((b) => b.swing > 0)
         .map((b) => ({ ...b, label: meta.get(b.id)!.label, evidence: meta.get(b.id)!.evidence ?? "unlabeled" }));
       return {
-      method: `Tornado: statewide five-year median with one parameter pinned at its 10th vs 90th percentile, others varying (${SENSITIVITY_DRAWS.toLocaleString()} draws). sigma_shape (D-226): the same median with sigma's draws from the production triangle vs the E-166 lognormal (sensitivity, not adopted). Shares: squared correlation with the statewide result across the main run's draws (approximate; the rest is simulated futures and interactions).`,
+      method: `Tornado: statewide five-year median with one parameter pinned at its 10th vs 90th percentile, others varying (${SENSITIVITY_DRAWS.toLocaleString()} draws). sigma_shape (D-226): the same median with sigma's draws from the production two-piece uniform vs the E-166 lognormal (sensitivity, not adopted). Shares: squared correlation with the statewide result across the main run's draws (approximate; the rest is simulated futures and interactions).`,
       baseline: [
         // A different fit window needs the county history re-aligned to that many years.
         ...[10, 20].map((fit) => ({ assumption: `fit window ${fit} years`, p50: Math.round(runBase(alignCounties(records, fit).input, SENSITIVITY_DRAWS, sParams, { fit }).state.total.p50) })),
@@ -4399,7 +4400,7 @@ async function main(): Promise<void> {
       other_variants: clock.others, plausibility_checks_by_draw: clock.checks,
       checks_note: "consistency checks: true by construction of the formulas (regression guards), not evidence of plausibility",
       what_if: APPROVAL_CLOCK_VARIANTS[clock.variant].proposal
-        ? `a PROPOSAL: Pennsylvania SB 1346 is a pending bill, not law; its 14-day clause covers ADU permit applications only${stateFips !== "42" ? "; applied to this state as a what-if" : ""}`
+        ? `a PROPOSAL: Pennsylvania SB 1346 died at the end of the 2025 to 2026 session and is analyzed as a proposal; its 14-day clause covers ADU permit applications only${stateFips !== "42" ? "; applied to this state as a what-if" : ""}`
         : "a what-if run: the variant's terms are applied to this state; Wyoming, Arizona, Kansas and Georgia law is not this state's law",
       method: "E-080 (off by default; levers/permit_shot_clocks.yaml, levers/third_party_review.yaml): M4 only. Permit durations log-normal (mean ac_permit_months_now or ac_site_permit_months_now, log spread ac_permit_months_log_sd, derived in E-082); the clock (statutory days, plus a third party's review time for AZ) can only shorten the tail: months saved = time cut (by remedy) × E[(T − clock)+]; carry = interest (10-year Treasury + construction spread) on land and predevelopment spending (land_share_of_cost, vg_predevelopment_share_of_direct; ADUs: predevelopment only) for those months; required return cut = risk_premium_small_builder × ac_permit_risk_share × certainty (by remedy) × E[(T − clock)+] ÷ mean. New 1-unit homes (WY, AZ, KS, GA): share_penciling_now shifted by cost ratio × required-return ratio (σ), uplift on baseline 1-unit permits × coverage, ramped over fee_response_ramp_years, × demand absorption. KS (E-084): New Sec. 1(c)(2)'s 30-day deemed approval reaches (1 − ac_ks_by_right_excluded_share) × ac_ks_deemed_permit_stage_share of new 1-unit homes (both wide judgment); New Sec. 2's opt-in third-party review (30 + 15 days) reaches ac_ks_opt_in_share of the rest; homes = baseline 1-unit × (c1 u1 + (1 − c1) c2 u2), ramped, × absorption. ADUs (SB 1346 proposal): the ADU benchmark's county pro formas with costs and premium changed (California calibration rows unchanged); increment = with clock − without, over every ADU the clause covers on the reached lots (the benchmark's increment plus what the current law alone produces; E-083).",
       limits: "Not modeled: entitlement (zoning, subdivision) time, which none of the encoded clocks covers (vg_approval_months_sf stays the value-gap lens); for KS SB 418 (E-084), the deemed approval's 60- and 90-day plat clocks (subdivision stage), its ADUs and duplexes, and any land-use time it cuts (the share of permit-stage review it reaches and the share of homes its by-right exclusions remove are wide judgment ranges; the narrower reading of the stormwater exclusion is taken); GA SB 447's 2-business-day private-provider inspection rule and its permit-status website; WY's 10% fee cut for later requirements; denials or added conditions used to beat a clock; applicant fees for third-party review; time spent before an application is ruled complete (no completeness deadline in KS SB 418; WY's 10 business days are added); missing middle, TOD and other ADU types (no clock applied); 2-unit homes (WY covers them); for SB 1346, ADU types other than detached, which its clause also covers (bias under). The SB 1346 increment counts every ADU on the reached lots, current-law ADUs included (E-083); outside Pennsylvania it is a what-if applied statewide. The permit-risk share of the premium, the time cuts and the certainty factors are judgment." } } : {}),
