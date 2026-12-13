@@ -153,30 +153,62 @@
   },
   "CO": {
    "fips": "08",
-   "ledger": null,
+   "ledger": "bills/ledger/co.json",
    "levers": {
     "adu": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "partial_state_law",
+     "ledger_id": "CO-HB24-1152-2024",
+     "differs": "One ADU per single-unit detached home, through administrative approval, from June 30, 2025, but only in subject jurisdictions (municipalities of 1,000 or more in a metropolitan planning organization and census designated places of 40,000 or more in one), not statewide; parcels without water and sewer service, some historic properties and floodplain parcels are excepted.",
+     "note": "Screen: every session from 2023 to 2026.",
+     "citation": "HB24-1152 (2024); adds C.R.S. 29-35-101 to 29-35-109 and amends other sections",
+     "effective_date": "2025-06-30",
+     "fetched": true,
+     "source_url": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_1152_enr.pdf"
     },
     "missing_middle": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. HB26-1001 allows housing by right only on qualifying institutional and nonprofit land, and HB24-1313 sets transit area density goals; neither allows two to four units on residential lots generally."
     },
     "tod": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "partial_state_law",
+     "ledger_id": "CO-HB24-1313-2024",
+     "differs": "A zoning capacity goal of 40 units per acre over transit areas, met by December 31, 2027 through transit centers of at least 15 units per acre, in transit-oriented communities only (local governments of 4,000 or more in a metropolitan planning organization with 75 acres or more of transit area); the sanction is loss of certification and some grants.",
+     "note": "Screen: every session from 2023 to 2026. HB26-1065 (2026) adds transit area financing and a housing credit but sets no zoning near transit.",
+     "citation": "HB24-1313 (2024); adds C.R.S. 29-37-101 to 29-37-208 and amends other sections",
+     "effective_date": "2027-12-31",
+     "fetched": true,
+     "source_url": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_1313_enr.pdf"
     },
     "parking": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "partial_state_law",
+     "ledger_id": "CO-HB24-1304-2024",
+     "differs": "No parking minimums for multifamily housing and mostly residential adaptive reuse from June 30, 2025, but only within a metropolitan planning organization and at least partly within an applicable transit service area; up to one space per unit may be required for projects of 20 or more units or with regulated affordable housing after written findings.",
+     "note": "Screen: every session from 2023 to 2026.",
+     "citation": "HB24-1304 (2024); adds C.R.S. 29-36-101 to 29-36-104",
+     "effective_date": "2025-06-30",
+     "fetched": true,
+     "source_url": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_1304_enr.pdf"
     },
     "fees": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. HB24-1463 and HB25-1211 set disclosure and proportionality rules for special district tap fees but do not cut impact fees generally."
     }
    },
-   "applied_laws": []
+   "applied_laws": [
+    {
+     "id": "CO-HB25-1273-2025",
+     "lever": "single_stair",
+     "lever_flag": {
+      "flag": "single-stair",
+      "value": "co_hb1273"
+     },
+     "status": "state_law",
+     "citation": "Session Laws 2025, ch. 188 (HB25-1273); adds C.R.S. 31-15-605, repealed July 1, 2037",
+     "effective_date": "2027-12-01",
+     "fetched": true,
+     "source_url": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_1273_enr.pdf"
+    }
+   ]
   },
   "CT": {
    "fips": "09",
@@ -542,27 +574,27 @@
   },
   "LA": {
    "fips": "22",
-   "ledger": null,
+   "ledger": "bills/ledger/la.json",
    "levers": {
     "adu": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "missing_middle": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "tod": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "parking": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "fees": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     }
    },
    "applied_laws": []
@@ -1145,27 +1177,37 @@
   },
   "OR": {
    "fips": "41",
-   "ledger": null,
+   "ledger": "bills/ledger/or.json",
    "levers": {
     "adu": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. SB 644 (2023) changes a county option for rural ADUs and SB 919 (2023) allows a local tax exemption for new ADUs, and SB 835 (2023) directs septic rules for ADUs; none is the benchmark's ADU rule."
     },
     "missing_middle": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "partial_state_law",
+     "ledger_id": "OR-HB2138-2025",
+     "differs": "Requires all middle housing types on residential lots only in counties, cities of 25,000 or more and Metro cities of 1,000 or more; cities outside Metro of 2,500 to 25,000 need allow only duplexes and smaller cities nothing; five or six units only with an accessible or affordable unit; cities conform by January 1, 2027.",
+     "citation": "2025 Or. Laws ch. 476 (HB 2138); amends ORS 197A.420 and other sections",
+     "effective_date": "2025-07-17",
+     "fetched": true,
+     "source_url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/HB2138/Enrolled"
     },
     "tod": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "parking": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "partial_state_law",
+     "ledger_id": "OR-SB1537-2024",
+     "differs": "Parking minimums are not removed; a housing applicant inside an urban growth boundary may ask for an adjustment to them, which must be granted when the act's conditions are met unless the local government holds an exemption, from 2025 until 2032. HB 2984 (2023) caps parking for commercial conversions and HB 2138 (2025) caps it for single room occupancies.",
+     "citation": "2024 Or. Laws ch. 110 (SB 1537)",
+     "effective_date": "2024-06-06",
+     "fetched": true,
+     "source_url": "https://olis.oregonlegislature.gov/liz/2024R1/Downloads/MeasureDocument/SB1537/Enrolled"
     },
     "fees": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. HB 2984 (2023) limits system development charges on commercial conversions and HB 3505 (2025) bars them for home fire sprinklers; neither cuts fees as the benchmark does."
     }
    },
    "applied_laws": []
@@ -1415,27 +1457,80 @@
   },
   "WA": {
    "fips": "53",
-   "ledger": null,
+   "ledger": "bills/ledger/wa.json",
    "levers": {
     "adu": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "state_law",
+     "ledger_id": "WA-HB1337-2023",
+     "differs": [
+      "Only in urban growth areas of cities and counties planning under the Growth Management Act",
+      "Two ADUs per lot where single family homes are allowed, up to at least 1,000 square feet and 24 feet tall",
+      "Applies six months after each jurisdiction's next periodic plan update, or the act's rules preempt",
+      "Critical areas, some watersheds and lots not connected to public sewer may still be closed to ADUs"
+     ],
+     "note": "Screen: every session from 2023 to 2026.",
+     "citation": "Laws of 2023, ch. 334 (EHB 1337), partial veto of section 5; adds RCW 36.70A.680 and 36.70A.681, amends RCW 36.70A.696 and others",
+     "effective_date": "2023-07-23",
+     "fetched": true,
+     "source_url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/House/1337.SL.pdf"
     },
     "missing_middle": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "partial_state_law",
+     "ledger_id": "WA-HB1110-2023",
+     "differs": [
+      "Only cities of 25,000 or more planning under the Growth Management Act, and smaller cities in the urban growth area of a large city",
+      "Two to six units per lot by city size, transit distance and affordable units, not a single statewide floor",
+      "Applies six months after each city's next periodic plan update, or the model ordinance preempts",
+      "Critical areas, some watersheds and airport areas are exempt; counties may opt in under SB 5471 (2025)"
+     ],
+     "note": "Screen: every session from 2023 to 2026.",
+     "citation": "Laws of 2023, ch. 332 (E2SHB 1110); adds RCW 36.70A.635 and 36.70A.636, amends RCW 36.70A.030 and others",
+     "effective_date": "2023-07-23",
+     "fetched": true,
+     "source_url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/House/1110-S2.SL.pdf"
     },
     "tod": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "partial_state_law",
+     "ledger_id": "WA-HB1491-2025",
+     "differs": [
+      "Station areas of rail and bus rapid transit only, half a mile or a quarter mile",
+      "Average floor area ratio of 3.5 near rail and 2.5 near bus rapid transit, with affordability requirements",
+      "Cities comply by 2029 or their next plan update, so the rule is not yet in force"
+     ],
+     "note": "Screen: every session from 2023 to 2026.",
+     "citation": "Laws of 2025, ch. 267 (3SHB 1491); adds sections to chapter 36.70A RCW, amends RCW 82.02.060, chapter 84.14 RCW and others",
+     "effective_date": "2025-07-27",
+     "fetched": true,
+     "source_url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1491-S3.SL.pdf"
     },
     "parking": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "partial_state_law",
+     "ledger_id": "WA-SB5184-2025",
+     "differs": [
+      "Caps minimums at 0.5 space per multifamily unit and one per home rather than removing them",
+      "Only cities of more than 30,000 and counties planning under the Growth Management Act, from 2027 or 2028",
+      "A jurisdiction with a certified safety study may keep higher limits; areas near large airports are exempt",
+      "HB 1110, HB 1337 and HB 1491 bar parking minimums only near transit"
+     ],
+     "note": "Screen: every session from 2023 to 2026.",
+     "citation": "Laws of 2025, ch. 204 (ESSB 5184); adds sections to chapters 35.21, 35A.21, 36.01 and 19.27 RCW, repeals RCW 36.70A.620",
+     "effective_date": "2025-07-27",
+     "fetched": true,
+     "source_url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/Senate/5184-S.SL.pdf"
     },
     "fees": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "partial_state_law",
+     "ledger_id": "WA-HB1491-2025",
+     "differs": [
+      "Halves impact fees only for station area projects that claim the new 20 year multifamily tax exemption, not for housing generally",
+      "Jurisdictions adopt it six months after their next periodic plan update, so it is not yet in force",
+      "SB 5258 (2023) requires impact fees proportionate to unit size rather than a cut; HB 1337 (2023) limits ADU impact fees to half those of the main home"
+     ],
+     "note": "Screen: every session from 2023 to 2026.",
+     "citation": "Laws of 2025, ch. 267 (3SHB 1491); adds sections to chapter 36.70A RCW, amends RCW 82.02.060, chapter 84.14 RCW and others",
+     "effective_date": "2025-07-27",
+     "fetched": true,
+     "source_url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1491-S3.SL.pdf"
     }
    },
    "applied_laws": []

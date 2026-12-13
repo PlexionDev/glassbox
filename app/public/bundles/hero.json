@@ -58,8 +58,8 @@
   },
   "published_CO": {
    "path": "docs/generated/runs/co.json",
-   "run_id": "52dae5bb451f",
-   "sha256": "c534f86c80f1ae7f0472a528145672896601f349481e99acc428135460167db0",
+   "run_id": "03c54509952a",
+   "sha256": "123fdccffdb205552498b9f50c9aa709b68a7508d2d7b303220a0cf81c77fcfe",
    "bytes": 10296,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
@@ -537,9 +537,9 @@
    "name": "Colorado",
    "run": "published_CO",
    "pointer": "/baseline/five_year_total",
-   "p10": 166146,
-   "p50": 199346,
-   "p90": 268851
+   "p10": 166166,
+   "p50": 199370,
+   "p90": 268859
   },
   {
    "abbr": "CT",
