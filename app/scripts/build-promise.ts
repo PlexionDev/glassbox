@@ -20,6 +20,7 @@ import { deliveryFor, parseScoreLines, type PromiseFile, type PromiseLaw, type Q
 const ROOT = join(import.meta.dirname, "..", "..");
 const OUT = "app/public/bundles/promise.json";
 const SCORES = "validation/forecast_scores.jsonl";
+const LEDGER = "validation/forecast_ledger.jsonl";
 const HELD = new Set(["mt"]);
 
 const json = (root: string, p: string) => JSON.parse(readFileSync(join(root, p), "utf8"));
@@ -38,6 +39,11 @@ export function buildPromise(root = ROOT): PromiseFile {
     const runId: string = bl.runs.current.run_id;
     if (ans.runs?.current?.run_id !== runId) throw new Error(`${st}: baseline_laws and answers come from different runs`);
     const rowsSt = deliveryFor(rows, st);
+    // the day fixed: the forecast ledger's dates for this state's published run (append-only; every version kept)
+    const runFile = `docs/generated/runs/${st.toLowerCase()}.json`;
+    const dates = readFileSync(join(root, LEDGER), "utf8").split("\n").filter((x) => x.includes(`"${runFile}"`))
+      .map((x) => (JSON.parse(x) as { date: string }).date).sort();
+    if (!dates.length) throw new Error(`${st}: no ${runFile} row in ${LEDGER}`);
     for (const [i, l] of (bl.laws as { id: string; treatment: string; part: { ptr: string; q: Q3 } | null }[]).entries()) {
       if (l.treatment !== "applied" || !l.part) continue;
       const full = (ledger.laws as Record<string, unknown>[]).find((x) => x.id === l.id);
@@ -47,7 +53,7 @@ export function buildPromise(root = ROOT): PromiseFile {
         id: l.id, state: bl.state, state_name: ans.state, law: plainCodes(law.law), citation: law.citation,
         enacted: (full.enacted as string | undefined) ?? null, effective: law.effective, reach: plainCodes(law.reach), reading: plainCodes(law.reading),
         source_url: law.source_url, lever: (full.model_lever as string | undefined) ?? (full.levers as string[])[0]!,
-        run_id: runId, fixed: ans.created, years: ans.forecast_years,
+        run_id: runId, fixed: dates.at(-1)!, first_fixed: dates[0]!, ledger: LEDGER, years: ans.forecast_years,
         part: { q: l.part.q, src: blPath, ptr: `/laws/${i}/part/q` },
         path: { q: bl.path.five_year.q, src: blPath, ptr: "/path/five_year/q" },
         not_validated: plainCodes(bl.not_validated),

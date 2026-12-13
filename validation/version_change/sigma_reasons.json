@@ -1,0 +1,21 @@
+{
+ "decision": "D-488 (sigma lane)",
+ "what": "Reasons for published headline figures that move when σ's draws (and the ADU surface parking cost's) are centred on their stated values (pipeline/version_change_comparison.py). The only change between the two sides is in assumptions/scenarios.yaml (yield_dispersion and adu_surface_parking_cost); the model code hash is unchanged. Each rule names the path by which the figure reads σ; a moved figure no rule matches fails the regeneration.",
+ "rules": [
+  {
+   "state": "*",
+   "figure": "current_law\\|p\\d0",
+   "reason": "D-488: σ's draws now centre on the fitted 0.57 (median about 0.89 before); the current-law path reads σ through the interest-rate condition multipliers (cli/run.ts conditionMultipliers: the share of projects that pay under today's rates against the fit years')"
+  },
+  {
+   "state": "*",
+   "figure": "(fee_benchmark|fee_companion_documented_fees|parking_benchmark|approval_clock_scenario|single_stair_scenario|manufactured_housing_scenario|lot_size_cap_scenario|impact_fee_scenario|min_lot_size_scenario)\\|p\\d0",
+   "reason": "D-488: cost-change result; the share of projects a cost cut tips into paying depends on σ, and lower σ draws make the response larger"
+  },
+  {
+   "state": "*",
+   "figure": "(adu_benchmark|adu_all_types_scenario|missing_middle_benchmark|tod_benchmark|commercial_by_right_scenario)\\|p\\d0",
+   "reason": "D-488: site-opening result; its pencil test reads σ, and with σ's draws centred lower a smaller share of the newly allowed projects pays; ADU results where a state's ADU law requires a parking space also read the ADU surface parking cost, re-centred under D-488"
+  }
+ ]
+}

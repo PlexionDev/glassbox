@@ -110,6 +110,9 @@ test("promise: the committed bundle is the builder's output; one page per enacte
     assert.deepEqual(pointer(bl, l.part.ptr), l.part.q, `${l.id}: the figure is the one published`);
     assert.deepEqual(pointer(bl, l.path.ptr), l.path.q);
     assert.ok(l.part.q[0] <= l.part.q[1] && l.part.q[1] <= l.part.q[2]);
+    const dates = read(l.ledger).split("\n").filter((x) => x.includes(`"docs/generated/runs/${l.state.toLowerCase()}.json"`)).map((x) => (JSON.parse(x) as { date: string }).date).sort();
+    assert.equal(l.fixed, dates.at(-1), `${l.id}: the day fixed is the forecast ledger's latest date for the state's run`);
+    assert.equal(l.first_fixed, dates[0]);
   }
   screenClean("promise", prom.laws.map(({ law, reading, reach, not_validated }) => ({ law, reading, reach, not_validated })));
 });

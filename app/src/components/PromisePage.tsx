@@ -56,7 +56,7 @@ function LawSection({ l }: { l: PromiseLaw }) {
       <h3>The promise</h3>
       <p data-src={`${l.part.src}#${l.part.ptr}`}>This law's own part, as Glassbox published it, in added homes permitted in {l.state_name} over {span}: {rangeBetween(formatCount(l.part.q[0]), formatCount(l.part.q[2]))}, middle {formatCount(l.part.q[1])}.</p>
       <p data-src={`${l.path.src}#${l.path.ptr}`}>The current-law path that includes it, in homes permitted statewide over the same years: between {formatCount(l.path.q[0])} and {formatCount(l.path.q[2])}, middle {formatCount(l.path.q[1])}.</p>
-      <p className="text-small">Fixed on {longDate(l.fixed)} (run ID {l.run_id}), after the law passed and before any permits for {span} were counted. {l.not_validated}</p>
+      <p className="text-small" data-src={`${l.ledger}`}>Fixed on {longDate(l.fixed)} (run ID {l.run_id}), after the law passed and before any permits for {span} were counted.{l.first_fixed !== l.fixed ? ` Earlier versions of this state's run, published from ${longDate(l.first_fixed)} on, stay on the forecast ledger as they were published; none is changed.` : ""} {l.not_validated}</p>
       <h3>The delivery</h3>
       <p className="text-small">A law's own part cannot be seen in permit counts by itself, because the counts include every other home built. So the actual statewide permits are set beside the current-law path, which includes this law's part.</p>
       <Delivery l={l} />
