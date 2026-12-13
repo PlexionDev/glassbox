@@ -57,7 +57,9 @@ Simulation alone (the same command with other random seeds) moves the median bet
 
 ## Every other state's current-law baseline
 
-Each of the 49 other published state baselines was run 8 ways: the published command and a random sample from its full grid of choices. The published command reproduced every published figure exactly. No state's published baseline sits at an edge of its spread.
+Each of the 49 other published state baselines was run 8 ways: the published command and a random sample from its full grid of choices. The published command reproduced every published figure exactly. The published baseline sits at an edge of its spread in 16 states: AL (high), AZ (high), CA (high), FL (high), GA (high), HI (high), ID (high), KY (high), MN (high), NC (high), NM (high), NV (high), NY (high), TN (high), VA (high), WV (high). A high edge means most other reasonable ways of running it give less.
+
+The direction is one-sided: in 16 of 49 states no other way of running it gave a higher median, and 78% of all 343 other runs give a lower median than the published one (typically 3% lower). The published state baselines therefore sit at the high end of what reasonable choices give. The choices that pull them down most: Years averaged to set each county's starting level: 5 (typically 6% lower); How independently counties' ranges move: together (typically 5% lower). Each state has only eight runs, so its own position is coarse; the pattern across states is the firmer finding.
 
 ## Choices the command line cannot reach
 

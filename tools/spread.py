@@ -471,7 +471,8 @@ def page(reg: dict, res: dict) -> str:
         L += ["## Every other state's current-law baseline", "",
               f"Each of the {so['count']} other published state baselines was run {reg['sampling']['runs']['state_baseline']} ways: the published command and a random sample from its full grid of choices. "
               + ("The published command reproduced every published figure exactly. " if so["all_reproduce_published"] else "Not every published command reproduced its figure; see the result file. ")
-              + (f"The published baseline sits at an edge of its spread in {len(edges)} states: " + ", ".join(f"{k} ({e})" for k, e in sorted(edges.items())) + "." if edges else "No state's published baseline sits at an edge of its spread."), ""]
+              + (f"The published baseline sits at an edge of its spread in {len(edges)} states: " + ", ".join(f"{k} ({e})" for k, e in sorted(edges.items())) + (". A high edge means most other reasonable ways of running it give less" if any(e == "high" for e in edges.values()) else "") + "." if edges else "No state's published baseline sits at an edge of its spread."), ""]
+        L += state_direction(reg, res)
         if so["failed_runs"]:
             L += [f"{so['failed_runs']} state runs failed; each is listed with its error in the result file.", ""]
     bs = res.get("beside_the_grid") or []
@@ -509,6 +510,38 @@ def _oat(res: dict, hid: str, choice: str, option: str) -> float | None:
 # Coordinator's ruling (2026-12-12): one plain sentence under each ADU bill; the result cards keep "likely high" unchanged.
 ADU_RECORD_SENTENCE = ("The spread shows how the figure moves under other reasonable modelling choices; most of them give more homes, "
                        "but the test record shows past ADU estimates already ran high against what was built, so those choices would move further from what was observed.")
+
+
+def state_direction(reg: dict, res: dict) -> list[str]:
+    """The plain direction of the state spreads: how many states have no other run above the published figure, and
+    how far the other runs sit below it, choice by choice."""
+    import statistics as st
+    S = res.get("states") or {}
+    rat, by = [], {}
+    top = []
+    for s, v in S.items():
+        pub = v["published"]["p50"]
+        others = [list(r["figures"].values())[0]["p50"] for r in v["rows"] if r["kind"] != "production" and r.get("figures")]
+        if others and max(others) <= pub:
+            top.append(s)
+        for r in v["rows"]:
+            if r["kind"] == "production" or not r.get("figures"):
+                continue
+            x = list(r["figures"].values())[0]["p50"] / pub
+            rat.append(x)
+            for c, o in r["choices"].items():
+                by.setdefault((c, o), []).append(x)
+    if len(rat) < 10:
+        return []
+    low = sum(x < 1 for x in rat) / len(rat)
+    worst = sorted(((st.median(xs), c, o) for (c, o), xs in by.items() if len(xs) >= 20))[:2]
+    names = {c: reg["choices"][c]["label"] for _, c, _ in worst if c in reg["choices"]}
+    w = "; ".join(f"{names.get(c, c.replace('_', ' '))}: {o.replace('_', ' ')} (typically {100 * (1 - m):.0f}% lower)" for m, c, o in worst)
+    return [f"The direction is one-sided: in {len(top)} of {len(S)} states no other way of running it gave a higher median, and "
+            f"{100 * low:.0f}% of all {len(rat)} other runs give a lower median than the published one (typically "
+            f"{100 * (1 - st.median(rat)):.0f}% lower). The published state baselines therefore sit at the high end of what "
+            f"reasonable choices give. The choices that pull them down most: {w}. Each state has only eight runs, so its own "
+            "position is coarse; the pattern across states is the firmer finding.", ""]
 
 
 def disclosures(res: dict) -> list[str]:

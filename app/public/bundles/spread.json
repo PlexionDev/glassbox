@@ -1,7 +1,7 @@
 {
  "schema_version": "1.0",
  "source": "validation/spread/result.json",
- "source_sha256": "341e6c573dbb088ab1151246acd9a244e126ab05bbe00606be8a099ed102178a",
+ "source_sha256": "fb0b85788ce419bca303be4f25982e3e8ddea1611496abdc1d19e4e40f025949",
  "chart": "spread/spread.svg",
  "page": "docs/SPREAD.md",
  "headlines": [
@@ -78,13 +78,31 @@
  ],
  "states": {
   "count": 49,
-  "with_runs": 4,
-  "edges": {},
-  "runs_done": 4,
+  "with_runs": 49,
+  "edges": {
+   "AL": "high",
+   "AZ": "high",
+   "CA": "high",
+   "FL": "high",
+   "GA": "high",
+   "HI": "high",
+   "ID": "high",
+   "KY": "high",
+   "MN": "high",
+   "NC": "high",
+   "NM": "high",
+   "NV": "high",
+   "NY": "high",
+   "TN": "high",
+   "VA": "high",
+   "WV": "high"
+  },
+  "runs_done": 392,
   "runs_planned": 392
  },
  "disclosures": [
   "County-to-county ADU variation: the form written down before results were seen (median 1) gives about 20% more for HB 2186 and 20% more for SB 1346 than the form adopted after (mean 1), which the published figures keep.",
-  "Rowhouse and twin lots: HB 2186 reaches them, but the published run counts single-family detached lots only; counting them gives about 10% more. Not adopted; shown here only."
+  "Rowhouse and twin lots: HB 2186 reaches them, but the published run counts single-family detached lots only; counting them gives about 10% more. Not adopted; shown here only.",
+  "Every other state's current-law baseline: 78% of the 343 other ways of running it give a lower median than the published one, so the published state baselines sit at the high end of what reasonable choices give. The largest pulls are a five-year starting level and moving the ranges together."
  ]
 }

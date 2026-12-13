@@ -46,6 +46,13 @@ export function buildSpread(root = ROOT): SpreadFile {
   const pct = (x: number, hid: string) => Math.round((100 * (x - res.headlines[hid].published.p50)) / res.headlines[hid].published.p50);
   if (a !== undefined && b !== undefined) disclosures.push(`County-to-county ADU variation: the form written down before results were seen (median 1) gives about ${pct(a, "hb2186")}% more for HB 2186 and ${pct(b, "sb1346")}% more for SB 1346 than the form adopted after (mean 1), which the published figures keep.`);
   if (c !== undefined) disclosures.push(`Rowhouse and twin lots: HB 2186 reaches them, but the published run counts single-family detached lots only; counting them gives about ${pct(c, "hb2186")}% more. Not adopted; shown here only.`);
+  // The one-sided direction of the state spreads, counted from the committed runs (no model figure is computed).
+  const others = Object.values(res.states ?? {}).flatMap((v: any) => v.rows.filter((r: any) => r.kind !== "production" && r.figures)
+    .map((r: any) => (Object.values(r.figures)[0] as any).p50 / v.published.p50));
+  if (others.length >= 10) {
+    const lower = Math.round((100 * others.filter((x: number) => x < 1).length) / others.length);
+    disclosures.push(`Every other state's current-law baseline: ${lower}% of the ${others.length} other ways of running it give a lower median than the published one, so the published state baselines sit at the high end of what reasonable choices give. The largest pulls are a five-year starting level and moving the ranges together.`);
+  }
   if (!reg.choices) throw new Error("spread: choices file has no choices");
   return {
     schema_version: "1.0", source: RESULT, source_sha256: createHash("sha256").update(raw).digest("hex"),

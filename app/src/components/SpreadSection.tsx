@@ -28,7 +28,7 @@ export function SpreadSection() {
           {f.disclosures.length > 0 && <ul>{f.disclosures.map((d) => <li key={d}>{d}</li>)}</ul>}
           {f.states && f.states.with_runs > 0 && (
             <p>Every other state's current-law baseline: {f.states.runs_done} of {f.states.runs_planned} planned runs finished across {f.states.with_runs} states; {Object.keys(f.states.edges).length
-              ? `the published figure sits at an edge of its spread in ${Object.entries(f.states.edges).map(([s, e]) => `${s} (${e})`).join(", ")}.`
+              ? `the published figure sits at an edge of its spread in ${Object.entries(f.states.edges).map(([s, e]) => `${s} (${e})`).join(", ")}. A high edge means most other reasonable ways of running it give less.`
               : "no state's published figure sits at an edge of its spread."}</p>
           )}
           <figure>
