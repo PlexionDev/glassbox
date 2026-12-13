@@ -201,6 +201,9 @@
   .hero-field-economy { order: 3; }
   .hero-topbar-actions { order: 4; grid-column: 1 / -1; }
   .hero-topbar-actions .hero-btn-primary { flex: 1; height: 44px; justify-content: center; }
+  /* bill reader lane: other states carry a second button; the row wraps and the Pennsylvania-only line takes a row of its own */
+  .hero-topbar-actions { flex-wrap: wrap; }
+  .hero-upload-avail { max-width: none; flex-basis: 100%; order: 5; }
   .hero-links > summary { height: 44px; }
   .hero-field-economy { grid-column: 1 / -1; }
   .hero-stage { position: relative; background: #ffffff; }
