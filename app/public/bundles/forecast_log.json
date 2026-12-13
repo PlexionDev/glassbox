@@ -5,7 +5,7 @@
  "terms": "validation/forecast_ledger_scoring.jsonl",
  "ledger": "validation/forecast_ledger.jsonl",
  "command": "make forecast-scores",
- "rule": "inside the 80% range (P10 to P90) or not, and the weighted interval score on log(units + 1) from the stored P10, P50 and P90 (as E-189, pipeline/protocol_v2.py), each beside the same scores of the three-year-average benchmark (five times the mean of the last three annual counts known when the run was made, 2023 to 2025); a forecast of current law, so a state that enacts a reform the run models is scored on current law only with that disclosed",
+ "rule": "inside the range, P10 to P90, that holds the outcome in four of every five of the model's simulated futures or not, and the weighted interval score on log(units + 1) from the stored P10, P50 and P90 (as E-189, pipeline/protocol_v2.py), each beside the same scores of the three-year-average benchmark (five times the mean of the last three annual counts known when the run was made, 2023 to 2025); a forecast of current law, so a state that enacts a reform the run models is scored on current law only with that disclosed",
  "counts": "E-202 registered test (validation/registrations/e202_registration.json, guards G-A to G-G): in its test set, scored once under the rule written with the forecast",
  "summary": {
   "items": 360,

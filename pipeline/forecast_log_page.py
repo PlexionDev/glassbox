@@ -50,7 +50,9 @@ def build(root: Path = ROOT) -> dict:
     items = list(latest.values())
     scored = [r for r in items if r["status"] == "scored"]
     due = sorted({r["due"] for r in items if r["status"] == "waiting"})
-    rule = next((r["rule"] for r in items), "")
+    # The recorded terms keep their own wording (validation, append-only); the page shows the range in the house wording.
+    rule = next((r["rule"] for r in items), "").replace(
+        "inside the 80% range (P10 to P90)", "inside the range, P10 to P90, that holds the outcome in four of every five of the model's simulated futures")
     return {
         "schema_version": "1", "decision": "D-538",
         "source": fs.SCORES, "terms": fs.TERMS, "ledger": fs.LEDGER, "command": "make forecast-scores",
