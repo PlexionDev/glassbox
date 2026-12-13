@@ -216,6 +216,188 @@
    "verdict": "read",
    "bytes": 16136,
    "sha256": "c73b2f39219d2cc139c5fd8b02433cf59f125c2d9645bce3fa9927b4d751bdc2"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1656706",
+   "accessed_utc": "2026-12-13T00:07:17Z",
+   "verdict": "read",
+   "bytes": 82069,
+   "sha256": "a3fb13f6f5127e9130ce4e617ba221c5153e54f3dc3890f10b85718d178de4e6"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1754592",
+   "accessed_utc": "2026-12-13T00:07:23Z",
+   "verdict": "read",
+   "bytes": 46903,
+   "sha256": "b4ef210e5321c99a2ab70f8c44eb68daf2afa0d5698e8f85e576f5187f5ead27"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1779504",
+   "accessed_utc": "2026-12-13T00:07:26Z",
+   "verdict": "read",
+   "bytes": 13375,
+   "sha256": "f882dab43649d4c59b5737fda2b86508867e1688bf6ef2647f48b7fda7e60098"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1779677",
+   "accessed_utc": "2026-12-13T00:07:30Z",
+   "verdict": "read",
+   "bytes": 26121,
+   "sha256": "f763082c96457d84dbe64ec88d157de40a3ad8eb3ec39db033d341af1bc07504"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1758659",
+   "accessed_utc": "2026-12-13T00:07:33Z",
+   "verdict": "read",
+   "bytes": 33312,
+   "sha256": "ba91356aadd54c73ee37c35db1900506201dd61c658ba469c394bc59aa1a63f1"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1759534",
+   "accessed_utc": "2026-12-13T00:07:37Z",
+   "verdict": "read",
+   "bytes": 31353,
+   "sha256": "1220608524f97015e7604095b1583c94aeb3f2d8bad8146b42bb15aff1dc4a35"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2044829",
+   "accessed_utc": "2026-12-13T00:07:42Z",
+   "verdict": "read",
+   "bytes": 14716,
+   "sha256": "591e0b59cee735510709c574a197c7f2f9f9a5f9447e4eaae52e6ab1bd2d915e"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2056000",
+   "accessed_utc": "2026-12-13T00:07:45Z",
+   "verdict": "read",
+   "bytes": 12900,
+   "sha256": "35f1f4863eb39eaa65df0386b5dd8acf7ccd08657e817bbbeea0d06c8f1d4ae2"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2055915",
+   "accessed_utc": "2026-12-13T00:07:48Z",
+   "verdict": "read",
+   "bytes": 13736,
+   "sha256": "8610bcf87c29a0a69e7705e636a62551419640278c85d636c9a713777fcab94f"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2056158",
+   "accessed_utc": "2026-12-13T00:07:50Z",
+   "verdict": "read",
+   "bytes": 14410,
+   "sha256": "4280f8e7636b1429b2802a00431f2c8a5aa0ec457c171f1557a0827786e6fa63"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2123144",
+   "accessed_utc": "2026-12-13T00:07:53Z",
+   "verdict": "read",
+   "bytes": 37334,
+   "sha256": "b48968ac301eed4f2defee80bdd2b503e855b0e93aec7a70f628be80c925f72f"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2153518",
+   "accessed_utc": "2026-12-13T00:07:55Z",
+   "verdict": "read",
+   "bytes": 21180,
+   "sha256": "ba87d19c9c9b37544b245e4a816d21dec7e00f4d37dc22484274172a585f335c"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1954258",
+   "accessed_utc": "2026-12-13T00:07:58Z",
+   "verdict": "read",
+   "bytes": 19778,
+   "sha256": "875dfccad3acff5e8294bb6b2b3af9f80dfd69444d8dc18b2f635ce4c78eeb47"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1993637",
+   "accessed_utc": "2026-12-13T00:08:00Z",
+   "verdict": "read",
+   "bytes": 60337,
+   "sha256": "af3307599062a2444b2b221a1bcbb64507bb086b63303cf3dd6050d82caa8a31"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2044263",
+   "accessed_utc": "2026-12-13T00:10:21Z",
+   "verdict": "read",
+   "bytes": 20026,
+   "sha256": "1f2c3afed5e4465a8668aba3d85df34400c2b1e9a83b277ff22b279d0f93b802"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1656317",
+   "accessed_utc": "2026-12-13T00:10:53Z",
+   "verdict": "read",
+   "bytes": 85978,
+   "sha256": "f77e6c3224d8d3f7e12650242aa7312dde733b19160894e85ddc524bc4f1a8d8"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1860143",
+   "accessed_utc": "2026-12-13T00:10:57Z",
+   "verdict": "read",
+   "bytes": 15582,
+   "sha256": "be88b216bf32e0b998e855089e256b4125a1e190e0fa7335a3689b0e6b171c78"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1656800",
+   "accessed_utc": "2026-12-13T00:23:47Z",
+   "verdict": "read",
+   "bytes": 15504,
+   "sha256": "5caa7c615cfa5ed1f33f9f7d734c7948e1d05748985a43eb9fc9f225fe0b9c38"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1656845",
+   "accessed_utc": "2026-12-13T00:23:52Z",
+   "verdict": "read",
+   "bytes": 18118,
+   "sha256": "ad8fbcd1a354da4d438a3f4c89dfbf8b8438e54a4d9952be0b050e3b4328a8e3"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1743262",
+   "accessed_utc": "2026-12-13T00:23:55Z",
+   "verdict": "read",
+   "bytes": 18839,
+   "sha256": "db42fbc6d98f939f59db5b5ae640ef827450cf01bacf01b7d217dd59b85c11a2"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1757146",
+   "accessed_utc": "2026-12-13T00:23:59Z",
+   "verdict": "read",
+   "bytes": 17649,
+   "sha256": "3ba1003bdc7e92576af69145dab248c3ae0691262cecf80afa29c64224b23356"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1860964",
+   "accessed_utc": "2026-12-13T00:24:09Z",
+   "verdict": "read",
+   "bytes": 15676,
+   "sha256": "0f5e6b118c3a0c57e3482d0faa0703474c7831b6dcacf4cd9ebaa1e9cdf3daa4"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2038856",
+   "accessed_utc": "2026-12-13T00:24:16Z",
+   "verdict": "read",
+   "bytes": 20161,
+   "sha256": "b6f50e681b15dad22727fa0164a8cee28912c3ec37fcc7fac332005aacffb7bb"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2135488",
+   "accessed_utc": "2026-12-13T00:24:22Z",
+   "verdict": "read",
+   "bytes": 18576,
+   "sha256": "559e12293f7940a3dd8ace1a0878b5a0cb54de35ce52f6a0040ff2dc1ce63d76"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1934521",
+   "accessed_utc": "2026-12-13T00:27:34Z",
+   "verdict": "read",
+   "bytes": 13354,
+   "sha256": "cf408d93b8b3f0a91313062a00e83408b050cb7af3d1e41ff76576c8f42191c8"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2036572",
+   "accessed_utc": "2026-12-13T00:27:38Z",
+   "verdict": "read",
+   "bytes": 18838,
+   "sha256": "3269890153ec223e4f2cce832fb3555b88dd22488d4f063ff07f02b4e5eaf9f6"
   }
  ],
  "sessions": [
@@ -9240,7 +9422,1963 @@
    "text_sha256": "dc8f60e0bc25f0239b4811b170c4d46888d1e84cf89cb6fb6314abc2c609ba81",
    "lines": 708,
    "pages": 1
+  },
+  "2023-HB4001": {
+   "number": "HB 4001",
+   "session": "102nd Legislature",
+   "title": "Individual income tax: retirement or pension benefits; limitations and restrictions on deductions of certain retirement or pension benefits, revenue distributions, earned income tax credit, rebate payments, rebate and revitalization and placemaking funds; revise, increase, and provide for. Amends title & secs. 30, 51, 272 & 695 of 1967 PA 281 (MCL 206.30 et seq.) & adds secs. 51h, 476 & 696.",
+   "screened_by": "Passed titles found by hand that may change housing tax treatment, financing or building rules (brownfield, TIF, renaissance zones, land bank, commercial rehabilitation, PACE, housing code sunset, residential purchase limits)",
+   "bill_record": "read",
+   "status_date": "2023-03-07",
+   "legiscan_url": "https://legiscan.com/MI/bill/HB4001/2023",
+   "state_url": "https://legislature.mi.gov/Bills/Bill?ObjectName=2023-HB-4001",
+   "history_last": [
+    {
+     "date": "2023-03-01",
+     "action": "Presented To The Governor 03/01/2023 07:41 Pm"
+    },
+    {
+     "date": "2023-03-07",
+     "action": "Approved By The Governor 03/07/2023 09:34 Am"
+    },
+    {
+     "date": "2023-03-07",
+     "action": "Filed With Secretary Of State 03/07/2023 10:10 Am"
+    },
+    {
+     "date": "2023-03-07",
+     "action": "Assigned Pa 4'23"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-01-12",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2023-2024/billintroduced/House/htm/2023-HIB-4001.htm"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-01-12",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2023-2024/billengrossed/House/htm/2023-HEBH-4001.htm"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-02-01",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2023-2024/billengrossed/House/htm/2023-HEBS-4001.htm"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2023-03-01",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2023-2024/billenrolled/House/htm/2023-HNB-4001.htm"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2023-03-07",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2023-2024/publicact/htm/2023-PA-0004.htm"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2023-03-07",
+   "url": "https://legislature.mi.gov/documents/2023-2024/publicact/htm/2023-PA-0004.htm",
+   "accessed_utc": "2026-12-13T00:07:19Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "7a1c6bc798fc6299d1f9c9201698e4a7de450ffd5f1ca110c0d9d3e90b307dd5",
+   "bytes": 107276,
+   "raw_text": "data/raw/bills/ledger/mi/MI_2023_HB4001.txt",
+   "text_sha256": "fe86c61ffeb99db272120f72a8be6c84733a67f931902ad4d1e5c043728280ec",
+   "lines": 973,
+   "pages": 1
+  },
+  "2023-HB4375": {
+   "number": "HB 4375",
+   "session": "102nd Legislature",
+   "title": "Economic development: other; definition of qualified city; modify. Amends sec. 3 of 2003 PA 258 (MCL 124.753).",
+   "screened_by": "Passed titles found by hand that may change housing tax treatment, financing or building rules (brownfield, TIF, renaissance zones, land bank, commercial rehabilitation, PACE, housing code sunset, residential purchase limits)",
+   "bill_record": "read",
+   "status_date": "2023-07-18",
+   "legiscan_url": "https://legiscan.com/MI/bill/HB4375/2023",
+   "state_url": "https://legislature.mi.gov/Bills/Bill?ObjectName=2023-HB-4375",
+   "history_last": [
+    {
+     "date": "2023-06-27",
+     "action": "Presented To The Governor 06/26/2023 11:18 Am"
+    },
+    {
+     "date": "2023-07-18",
+     "action": "Approved By The Governor 06/29/2023 10:00 Am"
+    },
+    {
+     "date": "2023-07-18",
+     "action": "Filed With Secretary Of State 06/29/2023 10:24 Am"
+    },
+    {
+     "date": "2023-07-18",
+     "action": "Assigned Pa 52'23"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-04-11",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2023-2024/billintroduced/House/htm/2023-HIB-4375.htm"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-05-18",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2023-2024/billengrossed/House/htm/2023-HEBH-4375.htm"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-06-14",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2023-2024/billengrossed/House/htm/2023-HEBS-4375.htm"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2023-06-26",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2023-2024/billenrolled/House/htm/2023-HNB-4375.htm"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2023-06-29",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2023-2024/publicact/htm/2023-PA-0052.htm"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2023-06-29",
+   "url": "https://legislature.mi.gov/documents/2023-2024/publicact/htm/2023-PA-0052.htm",
+   "accessed_utc": "2026-12-13T00:07:24Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "e052c10f0776cc83b7f01cce8ce2af7b09917a39ee76b183107b2b872e4e4167",
+   "bytes": 22707,
+   "raw_text": "data/raw/bills/ledger/mi/MI_2023_HB4375.txt",
+   "text_sha256": "21bad6592f41de2f0656083f2f558b5b8ab2307a2ff9db88ff3506dc85421a6d",
+   "lines": 154,
+   "pages": 1
+  },
+  "2023-HB5074": {
+   "number": "HB 5074",
+   "session": "102nd Legislature",
+   "title": "Economic development: tax increment financing; retroactive application; allow. Amends sec. 402 of 2018 PA 57 (MCL 125.4402).",
+   "screened_by": "Passed titles found by hand that may change housing tax treatment, financing or building rules (brownfield, TIF, renaissance zones, land bank, commercial rehabilitation, PACE, housing code sunset, residential purchase limits)",
+   "bill_record": "read",
+   "status_date": "2023-12-31",
+   "legiscan_url": "https://legiscan.com/MI/bill/HB5074/2023",
+   "state_url": "https://legislature.mi.gov/Bills/Bill?ObjectName=2023-HB-5074",
+   "history_last": [
+    {
+     "date": "2023-12-31",
+     "action": "Presented To The Governor 12/06/2023 02:34 Pm"
+    },
+    {
+     "date": "2023-12-31",
+     "action": "Approved By The Governor 12/13/2023 05:02 Pm"
+    },
+    {
+     "date": "2023-12-31",
+     "action": "Filed With Secretary Of State 12/14/2023 10:10 Am"
+    },
+    {
+     "date": "2023-12-31",
+     "action": "Assigned Pa 312'23"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-10-03",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2023-2024/billintroduced/House/htm/2023-HIB-5074.htm"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-10-19",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2023-2024/billengrossed/House/htm/2023-HEBH-5074.htm"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-11-08",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2023-2024/billengrossed/House/htm/2023-HEBS-5074.htm"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2023-11-16",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2023-2024/billenrolled/House/htm/2023-HNB-5074.htm"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2023-12-18",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2023-2024/publicact/htm/2023-PA-0312.htm"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2023-12-18",
+   "url": "https://legislature.mi.gov/documents/2023-2024/publicact/htm/2023-PA-0312.htm",
+   "accessed_utc": "2026-12-13T00:07:27Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "bdd3be95f4e958f3f687c485d5c67e86a8164ba7c9d972583a0614fdab776b4d",
+   "bytes": 67460,
+   "raw_text": "data/raw/bills/ledger/mi/MI_2023_HB5074.txt",
+   "text_sha256": "3ceaa7631ba2f02b9b957e4bd5824eff7881b5d27aee6439d9cb5035ba875070",
+   "lines": 578,
+   "pages": 1
+  },
+  "2023-HB5096": {
+   "number": "HB 5096",
+   "session": "102nd Legislature",
+   "title": "Economic development: renaissance zones; designation of renaissance zone; modify. Amends secs. 3, 4, 6, 8a & 12 of 1996 PA 376 (MCL 125.2683 et seq.).",
+   "screened_by": "Passed titles found by hand that may change housing tax treatment, financing or building rules (brownfield, TIF, renaissance zones, land bank, commercial rehabilitation, PACE, housing code sunset, residential purchase limits)",
+   "bill_record": "read",
+   "status_date": "2024-05-21",
+   "legiscan_url": "https://legiscan.com/MI/bill/HB5096/2023",
+   "state_url": "https://legislature.mi.gov/Bills/Bill?ObjectName=2023-HB-5096",
+   "history_last": [
+    {
+     "date": "2024-05-15",
+     "action": "Presented To The Governor 05/15/2024 10:42 Am"
+    },
+    {
+     "date": "2024-05-21",
+     "action": "Approved By The Governor 05/17/2024 01:42 Pm"
+    },
+    {
+     "date": "2024-05-21",
+     "action": "Filed With Secretary Of State 05/17/2024 02:40 Pm"
+    },
+    {
+     "date": "2024-05-21",
+     "action": "Assigned Pa 40'24 With Immediate Effect"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-10-05",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2023-2024/billintroduced/House/htm/2023-HIB-5096.htm"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-10-31",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2023-2024/billengrossed/House/htm/2023-HEBH-5096.htm"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-02-29",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2023-2024/billengrossed/House/htm/2023-HEBS-5096.htm"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2024-05-14",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2023-2024/billenrolled/House/htm/2023-HNB-5096.htm"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2024-05-20",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2023-2024/publicact/htm/2024-PA-0040.htm"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2024-05-20",
+   "url": "https://legislature.mi.gov/documents/2023-2024/publicact/htm/2024-PA-0040.htm",
+   "accessed_utc": "2026-12-13T00:07:31Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "fad3bdc1fb11fdcdb2cd27c46131385564d2301f212334f1dfa18bd215a66f69",
+   "bytes": 64361,
+   "raw_text": "data/raw/bills/ledger/mi/MI_2023_HB5096.txt",
+   "text_sha256": "66acb3c71ae3978cce67e3d9ac86d067308f5b663eace5952cb25cef07b5e5ce",
+   "lines": 579,
+   "pages": 1
+  },
+  "2023-SB289": {
+   "number": "SB 289",
+   "session": "102nd Legislature",
+   "title": "Economic development: brownfield redevelopment authority; tax capture revenues; modify. Amends secs. 2, 8a, 11, 13, 13b, 13c, 14a, 15 & 16 of 1996 PA 381 (MCL 125.2652 et seq.).",
+   "screened_by": "Passed titles found by hand that may change housing tax treatment, financing or building rules (brownfield, TIF, renaissance zones, land bank, commercial rehabilitation, PACE, housing code sunset, residential purchase limits)",
+   "bill_record": "read",
+   "status_date": "2023-07-20",
+   "legiscan_url": "https://legiscan.com/MI/bill/SB0289/2023",
+   "state_url": "https://legislature.mi.gov/Bills/Bill?ObjectName=2023-SB-0289",
+   "history_last": [
+    {
+     "date": "2023-07-18",
+     "action": "Presented To Governor 07/06/2023 02:18 Pm"
+    },
+    {
+     "date": "2023-07-20",
+     "action": "Approved By Governor 07/18/2023 11:40 Am"
+    },
+    {
+     "date": "2023-07-20",
+     "action": "Filed With Secretary Of State 07/19/2023 10:36 Am"
+    },
+    {
+     "date": "2023-07-20",
+     "action": "Assigned Pa 0089'23 With Immediate Effect"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-04-25",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2023-2024/billintroduced/Senate/htm/2023-SIB-0289.htm"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-05-11",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2023-2024/billengrossed/Senate/htm/2023-SEBS-0289.htm"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-06-20",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2023-2024/billengrossed/Senate/htm/2023-SEBH-0289.htm"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2023-07-06",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2023-2024/billenrolled/Senate/htm/2023-SNB-0289.htm"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2023-07-27",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2023-2024/publicact/htm/2023-PA-0089.htm"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2023-07-27",
+   "url": "https://legislature.mi.gov/documents/2023-2024/publicact/htm/2023-PA-0089.htm",
+   "accessed_utc": "2026-12-13T00:07:35Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "77dfd60dee30defcd0452d60a6ab106ec02f1d99d0bdc8ffd839257e477ae31c",
+   "bytes": 235739,
+   "raw_text": "data/raw/bills/ledger/mi/MI_2023_SB289.txt",
+   "text_sha256": "8b7c6189171a1b1ca49208ae7c07a691e997da045ebd243e4966c2b70446383e",
+   "lines": 2088,
+   "pages": 1
+  },
+  "2023-SB302": {
+   "number": "SB 302",
+   "session": "102nd Legislature",
+   "title": "Energy: alternative sources; property assessed clean energy program; require new construction energy projects to exceed uniform energy code standards. Amends sec. 9 of 2010 PA 270 (MCL 460.939). TIE BAR WITH: SB 0303'23",
+   "screened_by": "Passed titles found by hand that may change housing tax treatment, financing or building rules (brownfield, TIF, renaissance zones, land bank, commercial rehabilitation, PACE, housing code sunset, residential purchase limits)",
+   "bill_record": "read",
+   "status_date": "2023-08-22",
+   "legiscan_url": "https://legiscan.com/MI/bill/SB0302/2023",
+   "state_url": "https://legislature.mi.gov/Bills/Bill?ObjectName=2023-SB-0302",
+   "history_last": [
+    {
+     "date": "2023-07-18",
+     "action": "Presented To Governor 07/17/2023 10:55 Am"
+    },
+    {
+     "date": "2023-08-22",
+     "action": "Approved By Governor 07/26/2023 11:56 Am"
+    },
+    {
+     "date": "2023-08-22",
+     "action": "Filed With Secretary Of State 07/27/2023 09:44 Am"
+    },
+    {
+     "date": "2023-08-22",
+     "action": "Assigned Pa 0106'23"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-04-27",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2023-2024/billintroduced/Senate/htm/2023-SIB-0302.htm"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-05-24",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2023-2024/billengrossed/Senate/htm/2023-SEBS-0302.htm"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-06-27",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2023-2024/billengrossed/Senate/htm/2023-SEBH-0302.htm"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2023-07-17",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2023-2024/billenrolled/Senate/htm/2023-SNB-0302.htm"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2023-08-01",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2023-2024/publicact/htm/2023-PA-0106.htm"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2023-08-01",
+   "url": "https://legislature.mi.gov/documents/2023-2024/publicact/htm/2023-PA-0106.htm",
+   "accessed_utc": "2026-12-13T00:07:40Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "ced6ad86b654821b06b250ce8ee464f3c5956dfdf9a19bb2ca0399c2eea1bf7d",
+   "bytes": 19035,
+   "raw_text": "data/raw/bills/ledger/mi/MI_2023_SB302.txt",
+   "text_sha256": "5f3497bcfa35d3fbc20b90490eee198d95c43d295d14b72a168534ce28296272",
+   "lines": 131,
+   "pages": 1
+  },
+  "2025-SB581": {
+   "number": "SB 581",
+   "session": "103rd Legislature",
+   "title": "Economic development: downtown development authorities; definition of downtown district; modify. Amends sec. 201 of 2018 PA 57 (MCL 125.4201). TIE BAR WITH: HB 5455'26",
+   "screened_by": "Passed titles found by hand that may change housing tax treatment, financing or building rules (brownfield, TIF, renaissance zones, land bank, commercial rehabilitation, PACE, housing code sunset, residential purchase limits)",
+   "bill_record": "read",
+   "status_date": "2026-04-14",
+   "legiscan_url": "https://legiscan.com/MI/bill/SB0581/2025",
+   "state_url": "https://legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-0581",
+   "history_last": [
+    {
+     "date": "2026-03-26",
+     "action": "Presented To Governor 3/25/2026 1:36 Pm"
+    },
+    {
+     "date": "2026-04-14",
+     "action": "Approved By Governor 3/26/2026 9:30 Am"
+    },
+    {
+     "date": "2026-04-14",
+     "action": "Filed With Secretary Of State 3/26/2026 11:37 Am"
+    },
+    {
+     "date": "2026-04-14",
+     "action": "Assigned Pa 0005'26 With Immediate Effect"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-09-22",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2025-2026/billintroduced/Senate/htm/2025-SIB-0581.htm"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2026-03-11",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2025-2026/billengrossed/Senate/htm/2025-SEBS-0581.htm"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2026-03-19",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2025-2026/billengrossed/Senate/htm/2025-SEBH-0581.htm"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2026-03-25",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2025-2026/billenrolled/Senate/htm/2025-SNB-0581.htm"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2026-03-26",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2025-2026/publicact/htm/2026-PA-0005.htm"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2026-03-26",
+   "url": "https://legislature.mi.gov/documents/2025-2026/publicact/htm/2026-PA-0005.htm",
+   "accessed_utc": "2026-12-13T00:07:43Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "81d12a51f986a259d19596c180f4d4d1379f8114eb44d54a7ae4a9039f9e734e",
+   "bytes": 51396,
+   "raw_text": "data/raw/bills/ledger/mi/MI_2025_SB581.txt",
+   "text_sha256": "93157b2396f1f4432066eb41895793e67515c24e7ae9c611d694ef240032a76e",
+   "lines": 434,
+   "pages": 1
+  },
+  "2025-SB721": {
+   "number": "SB 721",
+   "session": "103rd Legislature",
+   "title": "Economic development: commercial redevelopment; commercial redevelopment act; modify. Amends secs. 9, 12a, 16 & 18 of 1978 PA 255 (MCL 207.659 et seq.).",
+   "screened_by": "Passed titles found by hand that may change housing tax treatment, financing or building rules (brownfield, TIF, renaissance zones, land bank, commercial rehabilitation, PACE, housing code sunset, residential purchase limits)",
+   "bill_record": "read",
+   "status_date": "2026-07-29",
+   "legiscan_url": "https://legiscan.com/MI/bill/SB0721/2025",
+   "state_url": "https://legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-0721",
+   "history_last": [
+    {
+     "date": "2026-07-15",
+     "action": "Presented To Governor 7/14/2026 11:12 Am"
+    },
+    {
+     "date": "2026-07-29",
+     "action": "Approved By Governor 7/21/2026 1:32 Pm"
+    },
+    {
+     "date": "2026-07-29",
+     "action": "Filed With Secretary Of State 7/22/2026 10:32 Am"
+    },
+    {
+     "date": "2026-07-29",
+     "action": "Assigned Pa 0034'26 With Immediate Effect"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-12-02",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2025-2026/billintroduced/Senate/htm/2025-SIB-0721.htm"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2025-12-09",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2025-2026/billengrossed/Senate/htm/2025-SEBS-0721.htm"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2026-07-03",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2025-2026/billengrossed/Senate/htm/2025-SEBH-0721.htm"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2026-07-14",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2025-2026/billenrolled/Senate/htm/2025-SNB-0721.htm"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2026-07-22",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2025-2026/publicact/htm/2026-PA-0034.htm"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2026-07-22",
+   "url": "https://legislature.mi.gov/documents/2025-2026/publicact/htm/2026-PA-0034.htm",
+   "accessed_utc": "2026-12-13T00:07:46Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "76142460a412981fa4de0d41349e9b29557bf1f18a14430828238f787eb70c79",
+   "bytes": 13935,
+   "raw_text": "data/raw/bills/ledger/mi/MI_2025_SB721.txt",
+   "text_sha256": "9550207f26ba038f8a5b8baf4831e664bd0d8b506e867e9985f4697ec2d3e82b",
+   "lines": 97,
+   "pages": 1
+  },
+  "2025-SB722": {
+   "number": "SB 722",
+   "session": "103rd Legislature",
+   "title": "Economic development: commercial redevelopment; commercial rehabilitation act; modify. Amends secs. 2, 6, 7, 14 & 16 of 2005 PA 210 (MCL 207.842 et seq.).",
+   "screened_by": "Passed titles found by hand that may change housing tax treatment, financing or building rules (brownfield, TIF, renaissance zones, land bank, commercial rehabilitation, PACE, housing code sunset, residential purchase limits)",
+   "bill_record": "read",
+   "status_date": "2026-07-29",
+   "legiscan_url": "https://legiscan.com/MI/bill/SB0722/2025",
+   "state_url": "https://legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-0722",
+   "history_last": [
+    {
+     "date": "2026-07-15",
+     "action": "Presented To Governor 7/14/2026 11:14 Am"
+    },
+    {
+     "date": "2026-07-29",
+     "action": "Approved By Governor 7/21/2026 1:34 Pm"
+    },
+    {
+     "date": "2026-07-29",
+     "action": "Filed With Secretary Of State 7/22/2026 10:34 Am"
+    },
+    {
+     "date": "2026-07-29",
+     "action": "Assigned Pa 0035'26 With Immediate Effect"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-12-02",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2025-2026/billintroduced/Senate/htm/2025-SIB-0722.htm"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2025-12-09",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2025-2026/billengrossed/Senate/htm/2025-SEBS-0722.htm"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2026-07-03",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2025-2026/billengrossed/Senate/htm/2025-SEBH-0722.htm"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2026-07-14",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2025-2026/billenrolled/Senate/htm/2025-SNB-0722.htm"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2026-07-22",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2025-2026/publicact/htm/2026-PA-0035.htm"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2026-07-22",
+   "url": "https://legislature.mi.gov/documents/2025-2026/publicact/htm/2026-PA-0035.htm",
+   "accessed_utc": "2026-12-13T00:07:48Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "1ae9884a578567d8596189c174bb4a6504cd8ce4220cf2194911e94d85444836",
+   "bytes": 30754,
+   "raw_text": "data/raw/bills/ledger/mi/MI_2025_SB722.txt",
+   "text_sha256": "0da3d658e8769c39b3d2d25738dbb92c2f334485844450f30c8b6a3134b23986",
+   "lines": 253,
+   "pages": 1
+  },
+  "2025-SB723": {
+   "number": "SB 723",
+   "session": "103rd Legislature",
+   "title": "Economic development: brownfield redevelopment authority; transformational brownfield plan; modify. Amends secs. 2, 13c, 14a & 16 of 1996 PA 381 (MCL 125.2652 et seq.) & adds secs.16a & 16b.",
+   "screened_by": "Passed titles found by hand that may change housing tax treatment, financing or building rules (brownfield, TIF, renaissance zones, land bank, commercial rehabilitation, PACE, housing code sunset, residential purchase limits)",
+   "bill_record": "read",
+   "status_date": "2026-07-29",
+   "legiscan_url": "https://legiscan.com/MI/bill/SB0723/2025",
+   "state_url": "https://legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-0723",
+   "history_last": [
+    {
+     "date": "2026-07-15",
+     "action": "Presented To Governor 7/14/2026 11:16 Am"
+    },
+    {
+     "date": "2026-07-29",
+     "action": "Approved By Governor 7/21/2026 1:36 Pm"
+    },
+    {
+     "date": "2026-07-29",
+     "action": "Filed With Secretary Of State 7/22/2026 10:36 Am"
+    },
+    {
+     "date": "2026-07-29",
+     "action": "Assigned Pa 0036'26 With Immediate Effect"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-12-03",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2025-2026/billintroduced/Senate/htm/2025-SIB-0723.htm"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2025-12-09",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2025-2026/billengrossed/Senate/htm/2025-SEBS-0723.htm"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2026-07-03",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2025-2026/billengrossed/Senate/htm/2025-SEBH-0723.htm"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2026-07-14",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2025-2026/billenrolled/Senate/htm/2025-SNB-0723.htm"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2026-07-22",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2025-2026/publicact/htm/2026-PA-0036.htm"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2026-07-22",
+   "url": "https://legislature.mi.gov/documents/2025-2026/publicact/htm/2026-PA-0036.htm",
+   "accessed_utc": "2026-12-13T00:07:51Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "c468a727ee66c6dabeb388293c758d2609c6b531f6c3a68f880d63f6e2a8916a",
+   "bytes": 189597,
+   "raw_text": "data/raw/bills/ledger/mi/MI_2025_SB723.txt",
+   "text_sha256": "3d8c26592869fd37edc47ebb8168fe4bb83e32c22397ec10477bce84c3c42d73",
+   "lines": 1741,
+   "pages": 1
+  },
+  "2025-HB5571": {
+   "number": "HB 5571",
+   "session": "103rd Legislature",
+   "title": "Construction: code; sunset of MCL 125.1504j; provide for on adoption of certain rules by the department. Amends 1972 PA 230 (MCL 125.1501 - 125.1531) by adding sec. 4k. TIE BAR WITH: HB 5570'26",
+   "screened_by": "Passed titles found by hand that may change housing tax treatment, financing or building rules (brownfield, TIF, renaissance zones, land bank, commercial rehabilitation, PACE, housing code sunset, residential purchase limits)",
+   "bill_record": "read",
+   "status_date": "2026-07-29",
+   "legiscan_url": "https://legiscan.com/MI/bill/HB5571/2025",
+   "state_url": "https://legislature.mi.gov/Bills/Bill?ObjectName=2026-HB-5571",
+   "history_last": [
+    {
+     "date": "2026-07-14",
+     "action": "Presented To The Governor 07/14/2026 11:36 Am"
+    },
+    {
+     "date": "2026-07-29",
+     "action": "Approved By The Governor 07/21/2026 01:56 Pm"
+    },
+    {
+     "date": "2026-07-29",
+     "action": "Filed With Secretary Of State 07/21/2026 02:36 Pm"
+    },
+    {
+     "date": "2026-07-29",
+     "action": "Assigned Pa 29'26 With Immediate Effect"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2026-02-24",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2026-HIB-5571.htm"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2026-06-11",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2025-2026/billengrossed/House/htm/2026-HEBH-5571.htm"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2026-07-03",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2025-2026/billengrossed/House/htm/2026-HEBS-5571.htm"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2026-07-10",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2025-2026/billenrolled/House/htm/2026-HNB-5571.htm"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2026-07-22",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2025-2026/publicact/htm/2026-PA-0029.htm"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2026-07-22",
+   "url": "https://legislature.mi.gov/documents/2025-2026/publicact/htm/2026-PA-0029.htm",
+   "accessed_utc": "2026-12-13T00:07:54Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "f270dedbcea92e71894a4723a8f57f6ffe0e6ed415a24719236be89625d04b3e",
+   "bytes": 11277,
+   "raw_text": "data/raw/bills/ledger/mi/MI_2025_HB5571.txt",
+   "text_sha256": "26d8f161901120134f97e2d61f82d7863b723e524c6147a90b8cf5aca31a0686",
+   "lines": 46,
+   "pages": 1
+  },
+  "2025-HB6074": {
+   "number": "HB 6074",
+   "session": "103rd Legislature",
+   "title": "Property: land sales; purchase of residential property by certain businesses; prohibit. Creates new act.",
+   "screened_by": "Passed titles found by hand that may change housing tax treatment, financing or building rules (brownfield, TIF, renaissance zones, land bank, commercial rehabilitation, PACE, housing code sunset, residential purchase limits)",
+   "bill_record": "read",
+   "status_date": "2026-07-29",
+   "legiscan_url": "https://legiscan.com/MI/bill/HB6074/2025",
+   "state_url": "https://legislature.mi.gov/Bills/Bill?ObjectName=2026-HB-6074",
+   "history_last": [
+    {
+     "date": "2026-07-14",
+     "action": "Presented To The Governor 07/14/2026 12:36 Pm"
+    },
+    {
+     "date": "2026-07-29",
+     "action": "Approved By The Governor 07/21/2026 02:56 Pm"
+    },
+    {
+     "date": "2026-07-29",
+     "action": "Filed With Secretary Of State 07/21/2026 03:00 Pm"
+    },
+    {
+     "date": "2026-07-29",
+     "action": "Assigned Pa 32'26 With Immediate Effect"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2026-06-10",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2026-HIB-6074.htm"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2026-06-25",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2025-2026/billengrossed/House/htm/2026-HEBH-6074.htm"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2026-07-03",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2025-2026/billengrossed/House/htm/2026-HEBS-6074.htm"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2026-07-10",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2025-2026/billenrolled/House/htm/2026-HNB-6074.htm"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2026-07-22",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2025-2026/publicact/htm/2026-PA-0032.htm"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2026-07-22",
+   "url": "https://legislature.mi.gov/documents/2025-2026/publicact/htm/2026-PA-0032.htm",
+   "accessed_utc": "2026-12-13T00:07:56Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "eac44a752afe3ea65cd14f242a775ea55baf6cfe894d16d9bf39447738bb8cad",
+   "bytes": 19405,
+   "raw_text": "data/raw/bills/ledger/mi/MI_2025_HB6074.txt",
+   "text_sha256": "7477da2401ee1576ba674d3daaebd537f9196bbed0dbb4b6881a1254423e14d7",
+   "lines": 162,
+   "pages": 1
+  },
+  "2025-SB52": {
+   "number": "SB 52",
+   "session": "103rd Legislature",
+   "title": "State finance: authorities; use of grant funds and issuance of revenue bonds; modify. Amends title & secs. 2, 8, 9, 10, 13, 14, 14a, 16, 18, 20, 23, 24 & 25 of 1978 PA 639 (MCL 120.102 et seq.) & adds sec. 19a.",
+   "screened_by": "Passed titles found by hand that may change housing tax treatment, financing or building rules (brownfield, TIF, renaissance zones, land bank, commercial rehabilitation, PACE, housing code sunset, residential purchase limits)",
+   "bill_record": "read",
+   "status_date": "2026-07-29",
+   "legiscan_url": "https://legiscan.com/MI/bill/SB0052/2025",
+   "state_url": "https://legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-0052",
+   "history_last": [
+    {
+     "date": "2026-07-15",
+     "action": "Presented To Governor 7/14/2026 10:34 Am"
+    },
+    {
+     "date": "2026-07-29",
+     "action": "Approved By Governor 7/21/2026 12:54 Pm"
+    },
+    {
+     "date": "2026-07-29",
+     "action": "Filed With Secretary Of State 7/27/2026 11:54 Am"
+    },
+    {
+     "date": "2026-07-29",
+     "action": "Assigned Pa 0077'26 With Immediate Effect"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-02-04",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2025-2026/billintroduced/Senate/htm/2025-SIB-0052.htm"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2025-02-25",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2025-2026/billengrossed/Senate/htm/2025-SEBS-0052.htm"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2026-07-06",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2025-2026/billengrossed/Senate/htm/2025-SEBH-0052.htm"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2026-07-14",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2025-2026/billenrolled/Senate/htm/2025-SNB-0052.htm"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2026-07-28",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2025-2026/publicact/htm/2026-PA-0077.htm"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2026-07-28",
+   "url": "https://legislature.mi.gov/documents/2025-2026/publicact/htm/2026-PA-0077.htm",
+   "accessed_utc": "2026-12-13T00:07:58Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "2273fe1434f28f6ed4da52c26a774ecbaf65ed571709ffdef59981dedc0d30a6",
+   "bytes": 58477,
+   "raw_text": "data/raw/bills/ledger/mi/MI_2025_SB52.txt",
+   "text_sha256": "e36c21532d05d03b598b1bde6f1819b26613de67eb98bc2ac78a6dbb0bafe755",
+   "lines": 480,
+   "pages": 1
+  },
+  "2025-HB4187": {
+   "number": "HB 4187",
+   "session": "103rd Legislature",
+   "title": "Individual income tax: revenue distributions; distribution and use of renew Michigan fund and lapse of interest and earnings from the revitalization and placemaking fund to general fund; modify and provide for. Amends secs. 51, 51g & 696 of 1967 PA 281 (MCL 206.51 et seq.).",
+   "screened_by": "Passed titles found by hand that may change housing tax treatment, financing or building rules (brownfield, TIF, renaissance zones, land bank, commercial rehabilitation, PACE, housing code sunset, residential purchase limits)",
+   "bill_record": "read",
+   "status_date": "2026-07-29",
+   "legiscan_url": "https://legiscan.com/MI/bill/HB4187/2025",
+   "state_url": "https://legislature.mi.gov/Bills/Bill?ObjectName=2025-HB-4187",
+   "history_last": [
+    {
+     "date": "2026-07-14",
+     "action": "Presented To The Governor 07/14/2026 12:08 Pm"
+    },
+    {
+     "date": "2026-07-29",
+     "action": "Approved By The Governor 07/21/2026 02:28 Pm"
+    },
+    {
+     "date": "2026-07-29",
+     "action": "Filed With Secretary Of State 07/27/2026 12:04 Pm"
+    },
+    {
+     "date": "2026-07-29",
+     "action": "Assigned Pa 82'26 With Immediate Effect"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-03-06",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2025-HIB-4187.htm"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2025-03-19",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2025-2026/billengrossed/House/htm/2025-HEBH-4187.htm"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2026-07-03",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2025-2026/billengrossed/House/htm/2025-HEBS-4187.htm"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2026-07-10",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2025-2026/billenrolled/House/htm/2025-HNB-4187.htm"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2026-07-28",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2025-2026/publicact/htm/2026-PA-0082.htm"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2026-07-28",
+   "url": "https://legislature.mi.gov/documents/2025-2026/publicact/htm/2026-PA-0082.htm",
+   "accessed_utc": "2026-12-13T00:08:01Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "0b7a3e80bda99320f145de5647fb1a15dac2ac01be9149df59063addd3e73e3d",
+   "bytes": 28738,
+   "raw_text": "data/raw/bills/ledger/mi/MI_2025_HB4187.txt",
+   "text_sha256": "f4684412bffa7a05f76e0fd5bba2657f65cfcef91a95eb675ecaeada4f76cef7",
+   "lines": 248,
+   "pages": 1
+  },
+  "2025-HB4961": {
+   "number": "HB 4961",
+   "session": "103rd Legislature",
+   "title": "Individual income tax: income; treatment of certain provisions under the internal revenue code and revenue distributions; modify. Amends secs. 12, 30, 36, 607, 695 & 805 of 1967 PA 281 (MCL 206.12 et seq.) & repeals sec. 51d of 1967 PA 281 (MCL 206.51d). TIE BAR WITH: HB 4183'25, HB 4951'25, HB 4968'25",
+   "screened_by": "Amends sec. 695 of the income tax act, which directs income tax revenue to the Michigan housing and community development fund under 2023 PA 4",
+   "bill_record": "read",
+   "status_date": "2025-10-08",
+   "legiscan_url": "https://legiscan.com/MI/bill/HB4961/2025",
+   "state_url": "https://legislature.mi.gov/Bills/Bill?ObjectName=2025-HB-4961",
+   "history_last": [
+    {
+     "date": "2025-10-07",
+     "action": "Presented To The Governor 10/06/2025 03:06 Pm"
+    },
+    {
+     "date": "2025-10-08",
+     "action": "Approved By The Governor 10/07/2025 12:18 Pm"
+    },
+    {
+     "date": "2025-10-08",
+     "action": "Filed With Secretary Of State 10/07/2025 01:34 Pm"
+    },
+    {
+     "date": "2025-10-08",
+     "action": "Assigned Pa 24'25 With Immediate Effect"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-09-16",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2025-HIB-4961.htm"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2025-09-25",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2025-2026/billengrossed/House/htm/2025-HEBH-4961.htm"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2025-10-03",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2025-2026/billengrossed/House/htm/2025-HEBS-4961.htm"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-10-06",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2025-2026/billenrolled/House/htm/2025-HNB-4961.htm"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2025-10-07",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2025-2026/publicact/htm/2025-PA-0024.htm"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2025-10-07",
+   "url": "https://legislature.mi.gov/documents/2025-2026/publicact/htm/2025-PA-0024.htm",
+   "accessed_utc": "2026-12-13T00:10:22Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "eca479cee691a04db4332bd1a25991c553c3bcd5841b4885e8aa125e9c184e2c",
+   "bytes": 118348,
+   "raw_text": "data/raw/bills/ledger/mi/MI_2025_HB4961.txt",
+   "text_sha256": "ba2298594ce07e9727a66b1acfcd93d80103916ecfb72bd64f742da96a6cea84",
+   "lines": 1040,
+   "pages": 1
+  },
+  "2023-HB4007": {
+   "number": "HB 4007",
+   "session": "102nd Legislature",
+   "title": "Labor: hours and wages; prevailing wage; reenact. Creates new act.",
+   "screened_by": "Prevailing wage reenactment and apprentice ratio rules could change construction cost for housing; checking reach",
+   "bill_record": "read",
+   "status_date": "2023-03-23",
+   "legiscan_url": "https://legiscan.com/MI/bill/HB4007/2023",
+   "state_url": "https://legislature.mi.gov/Bills/Bill?ObjectName=2023-HB-4007",
+   "history_last": [
+    {
+     "date": "2023-03-23",
+     "action": "Presented To The Governor 03/23/2023 12:05 Pm"
+    },
+    {
+     "date": "2023-04-11",
+     "action": "Approved By The Governor 03/24/2023 09:36 Am"
+    },
+    {
+     "date": "2023-03-23",
+     "action": "Filed With Secretary Of State 03/24/2023 01:06 Pm"
+    },
+    {
+     "date": "2023-03-23",
+     "action": "Assigned Pa 10'23"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-01-12",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2023-2024/billintroduced/House/htm/2023-HIB-4007.htm"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-01-12",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2023-2024/billengrossed/House/htm/2023-HEBH-4007.htm"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-03-21",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2023-2024/billengrossed/House/htm/2023-HEBS-4007.htm"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2023-03-23",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2023-2024/billenrolled/House/htm/2023-HNB-4007.htm"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2023-03-24",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2023-2024/publicact/htm/2023-PA-0010.htm"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2023-03-24",
+   "url": "https://legislature.mi.gov/documents/2023-2024/publicact/htm/2023-PA-0010.htm",
+   "accessed_utc": "2026-12-13T00:10:54Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "6c11ad4b504e651238757d96544fc5dcf1308800eb265afe793625179d89b745",
+   "bytes": 37287,
+   "raw_text": "data/raw/bills/ledger/mi/MI_2023_HB4007.txt",
+   "text_sha256": "6161dc18e2c2291ae4119f73902e2425fda30207b9b563ca048380c570af5c5f",
+   "lines": 301,
+   "pages": 1
+  },
+  "2023-SB740": {
+   "number": "SB 740",
+   "session": "102nd Legislature",
+   "title": "Occupations: plumbers; ratio of apprentices to journey or master licensees on a jobsite; provide for plumbers and modify for electricians. Amends sec. 1117 of 2016 PA 407 (MCL 339.6117) & adds sec. 1117a.",
+   "screened_by": "Prevailing wage reenactment and apprentice ratio rules could change construction cost for housing; checking reach",
+   "bill_record": "read",
+   "status_date": "2024-12-30",
+   "legiscan_url": "https://legiscan.com/MI/bill/SB0740/2023",
+   "state_url": "https://legislature.mi.gov/Bills/Bill?ObjectName=2024-SB-0740",
+   "history_last": [
+    {
+     "date": "2024-12-11",
+     "action": "Presented To Governor 12/10/2024 09:20 Am"
+    },
+    {
+     "date": "2024-12-30",
+     "action": "Approved By Governor 12/23/2024 09:58 Am"
+    },
+    {
+     "date": "2024-12-30",
+     "action": "Filed With Secretary Of State 12/23/2024 11:06 Am"
+    },
+    {
+     "date": "2024-12-30",
+     "action": "Assigned Pa 0172'24"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2024-03-06",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2023-2024/billintroduced/Senate/htm/2024-SIB-0740.htm"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-06-26",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2023-2024/billengrossed/Senate/htm/2024-SEBS-0740.htm"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-11-13",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2023-2024/billengrossed/Senate/htm/2024-SEBH-0740.htm"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2024-12-10",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2023-2024/billenrolled/Senate/htm/2024-SNB-0740.htm"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2024-12-26",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2023-2024/publicact/htm/2024-PA-0172.htm"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2024-12-26",
+   "url": "https://legislature.mi.gov/documents/2023-2024/publicact/htm/2024-PA-0172.htm",
+   "accessed_utc": "2026-12-13T00:10:58Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "e808200458d25b100a8f54ad1088c1bceada1d0bdc50fe854d0e9a23d76283fd",
+   "bytes": 14768,
+   "raw_text": "data/raw/bills/ledger/mi/MI_2023_SB740.txt",
+   "text_sha256": "ad6ee5e747fd555875f757563cd246a40cba1fcd7dd4def72b0ca09c16cab39c",
+   "lines": 77,
+   "pages": 1
+  },
+  "2023-HB4016": {
+   "number": "HB 4016",
+   "session": "102nd Legislature",
+   "title": "Appropriations: supplemental; appropriations for multiple departments for fiscal years 2021-2022 and 2022-2023; provide for. Creates appropriation act.",
+   "screened_by": "Review: omnibus and supplemental appropriation acts, read for housing supply appropriations (housing funds, missing middle and other housing programs)",
+   "bill_record": "read",
+   "status_date": "2023-03-08",
+   "legiscan_url": "https://legiscan.com/MI/bill/HB4016/2023",
+   "state_url": "https://legislature.mi.gov/Bills/Bill?ObjectName=2023-HB-4016",
+   "history_last": [
+    {
+     "date": "2023-03-07",
+     "action": "Presented To The Governor 03/07/2023 11:16 Am"
+    },
+    {
+     "date": "2023-03-08",
+     "action": "Approved By The Governor 03/08/2023 10:30 Am"
+    },
+    {
+     "date": "2023-03-08",
+     "action": "Filed With Secretary Of State 03/08/2023 11:26 Am"
+    },
+    {
+     "date": "2023-03-08",
+     "action": "Assigned Pa 5'23 With Immediate Effect"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-01-12",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2023-2024/billintroduced/House/htm/2023-HIB-4016.htm"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-02-01",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2023-2024/billengrossed/House/htm/2023-HEBH-4016.htm"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-02-28",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2023-2024/billengrossed/House/htm/2023-HEBS-4016.htm"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2023-03-07",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2023-2024/billenrolled/House/htm/2023-HNB-4016.htm"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2023-03-14",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2023-2024/publicact/htm/2023-PA-0005.htm"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2023-03-14",
+   "url": "https://legislature.mi.gov/documents/2023-2024/publicact/htm/2023-PA-0005.htm",
+   "accessed_utc": "2026-12-13T00:23:49Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "d93d4006a4894d381c17e11d157a884e47ef78ace4346ff01dff6791d04c2214",
+   "bytes": 345326,
+   "raw_text": "data/raw/bills/ledger/mi/MI_2023_HB4016.txt",
+   "text_sha256": "4396e45e47531b601a9b4799b5620908d66b444c066253e03223fcba73e76583",
+   "lines": 1136,
+   "pages": 1
+  },
+  "2023-SB7": {
+   "number": "SB 7",
+   "session": "102nd Legislature",
+   "title": "Appropriations: supplemental; appropriations for multiple departments and branches for fiscal years 2021-2022 and 2022-2023; provide for. Creates appropriation act.",
+   "screened_by": "Review: omnibus and supplemental appropriation acts, read for housing supply appropriations (housing funds, missing middle and other housing programs)",
+   "bill_record": "read",
+   "status_date": "2023-01-31",
+   "legiscan_url": "https://legiscan.com/MI/bill/SB0007/2023",
+   "state_url": "https://legislature.mi.gov/Bills/Bill?ObjectName=2023-SB-0007",
+   "history_last": [
+    {
+     "date": "2023-01-31",
+     "action": "Presented To Governor 01/30/2023 11:59 Am"
+    },
+    {
+     "date": "2023-02-01",
+     "action": "Approved By Governor 01/31/2023 09:18 Am"
+    },
+    {
+     "date": "2023-02-01",
+     "action": "Filed With Secretary Of State 01/31/2023 11:00 Am"
+    },
+    {
+     "date": "2023-01-31",
+     "action": "Assigned Pa 0001'23 With Immediate Effect"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-01-12",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2023-2024/billintroduced/Senate/htm/2023-SIB-0007.htm"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-01-18",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2023-2024/billengrossed/Senate/htm/2023-SEBS-0007.htm"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-01-24",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2023-2024/billengrossed/Senate/htm/2023-SEBH-0007.htm"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2023-01-30",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2023-2024/billenrolled/Senate/htm/2023-SNB-0007.htm"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2023-02-02",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2023-2024/publicact/htm/2023-PA-0001.htm"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2023-02-02",
+   "url": "https://legislature.mi.gov/documents/2023-2024/publicact/htm/2023-PA-0001.htm",
+   "accessed_utc": "2026-12-13T00:23:53Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "0d6bf9e152d0b17618879b73d17c6eb4fee8e878feb16e7ae63a7bf0e432d9bd",
+   "bytes": 620667,
+   "raw_text": "data/raw/bills/ledger/mi/MI_2023_SB7.txt",
+   "text_sha256": "a8a298d9945846ba106f55d695a3777787617ed97ccf3087cef1ac97594aeaba",
+   "lines": 1971,
+   "pages": 1
+  },
+  "2023-HB4292": {
+   "number": "HB 4292",
+   "session": "102nd Legislature",
+   "title": "Appropriations: general government; appropriations for fiscal years 2022-2023 and 2023-2024; provide for. Creates appropriation act.",
+   "screened_by": "Review: omnibus and supplemental appropriation acts, read for housing supply appropriations (housing funds, missing middle and other housing programs)",
+   "bill_record": "read",
+   "status_date": "2023-12-31",
+   "legiscan_url": "https://legiscan.com/MI/bill/HB4292/2023",
+   "state_url": "https://legislature.mi.gov/Bills/Bill?ObjectName=2023-HB-4292",
+   "history_last": [
+    {
+     "date": "2023-12-31",
+     "action": "Presented To The Governor 12/06/2023 02:36 Pm"
+    },
+    {
+     "date": "2023-12-31",
+     "action": "Approved By The Governor 12/18/2023 09:28 Am"
+    },
+    {
+     "date": "2023-12-31",
+     "action": "Filed With Secretary Of State 12/18/2023 01:04 Pm"
+    },
+    {
+     "date": "2023-12-31",
+     "action": "Assigned Pa 321'23"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-03-16",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2023-2024/billintroduced/House/htm/2023-HIB-4292.htm"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-05-10",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2023-2024/billengrossed/House/htm/2023-HEBH-4292.htm"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-05-17",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2023-2024/billengrossed/House/htm/2023-HEBS-4292.htm"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2023-11-13",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2023-2024/billenrolled/House/htm/2023-HNB-4292.htm"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2023-12-18",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2023-2024/publicact/htm/2023-PA-0321.htm"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2023-12-18",
+   "url": "https://legislature.mi.gov/documents/2023-2024/publicact/htm/2023-PA-0321.htm",
+   "accessed_utc": "2026-12-13T00:23:56Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "8c05545db0f3714fd44132d070efcef909b591af41d5c3e519c2b70297bde8e9",
+   "bytes": 646753,
+   "raw_text": "data/raw/bills/ledger/mi/MI_2023_HB4292.txt",
+   "text_sha256": "0e14bf74f35bcf858ca2fc4e18d5647544a3319afe54ca0e240d7e2cbbfc6ee7",
+   "lines": 2263,
+   "pages": 1
+  },
+  "2023-HB4437": {
+   "number": "HB 4437",
+   "session": "102nd Legislature",
+   "title": "Appropriations: omnibus; appropriations for multiple departments and branches for fiscal year 2023-2024; provide for, and make supplemental appropriations for fiscal year 2022-2023. Creates appropriation act.",
+   "screened_by": "Review: omnibus and supplemental appropriation acts, read for housing supply appropriations (housing funds, missing middle and other housing programs)",
+   "bill_record": "read",
+   "status_date": "2023-08-22",
+   "legiscan_url": "https://legiscan.com/MI/bill/HB4437/2023",
+   "state_url": "https://legislature.mi.gov/Bills/Bill?ObjectName=2023-HB-4437",
+   "history_last": [
+    {
+     "date": "2023-08-22",
+     "action": "Approved By The Governor With Line Item(s) Vetoed 07/31/2023 02:50 Pm"
+    },
+    {
+     "date": "2023-08-22",
+     "action": "Filed With Secretary Of State 08/01/2023 09:52 Am"
+    },
+    {
+     "date": "2023-08-22",
+     "action": "Assigned Pa 119'23 With Immediate Effect"
+    },
+    {
+     "date": "2023-09-06",
+     "action": "Disapproved Line Item(s) Re-referred To Committee On Appropriations"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-04-19",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2023-2024/billintroduced/House/htm/2023-HIB-4437.htm"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-05-11",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2023-2024/billengrossed/House/htm/2023-HEBH-4437.htm"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-06-27",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2023-2024/billengrossed/House/htm/2023-HEBS-4437.htm"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2023-07-11",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2023-2024/billenrolled/House/htm/2023-HNB-4437.htm"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2023-08-01",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2023-2024/publicact/htm/2023-PA-0119.htm"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2023-08-01",
+   "url": "https://legislature.mi.gov/documents/2023-2024/publicact/htm/2023-PA-0119.htm",
+   "accessed_utc": "2026-12-13T00:23:59Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "8bbb0a230b253f73d6071dd984e416a03a481632d3852f18b95f2a42e6b9eee9",
+   "bytes": 7981373,
+   "raw_text": "data/raw/bills/ledger/mi/MI_2023_HB4437.txt",
+   "text_sha256": "1e52ac9564d62edf49f691db89f014a9a63151b1be2fae67e400c6ff8e0f16c5",
+   "lines": 35475,
+   "pages": 1
+  },
+  "2023-SB747": {
+   "number": "SB 747",
+   "session": "102nd Legislature",
+   "title": "Appropriations: omnibus; appropriations for multiple departments and branches for fiscal year 2024-2025 and supplemental appropriations for fiscal year 2023-2024; provide for. Creates appropriation act.",
+   "screened_by": "Review: omnibus and supplemental appropriation acts, read for housing supply appropriations (housing funds, missing middle and other housing programs)",
+   "bill_record": "read",
+   "status_date": "2024-07-30",
+   "legiscan_url": "https://legiscan.com/MI/bill/SB0747/2023",
+   "state_url": "https://legislature.mi.gov/Bills/Bill?ObjectName=2024-SB-0747",
+   "history_last": [
+    {
+     "date": "2024-07-30",
+     "action": "Approved By Governor With Line Item(s) Vetoed 07/24/2024 11:27 Am"
+    },
+    {
+     "date": "2024-07-30",
+     "action": "Filed With Secretary Of State 07/24/2024 04:22 Pm"
+    },
+    {
+     "date": "2024-07-30",
+     "action": "Assigned Pa 0121'24 With Immediate Effect"
+    },
+    {
+     "date": "2024-09-11",
+     "action": "Postponed For The Day"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2024-03-07",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2023-2024/billintroduced/Senate/htm/2024-SIB-0747.htm"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-06-12",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2023-2024/billengrossed/Senate/htm/2024-SEBS-0747.htm"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-06-20",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2023-2024/billengrossed/Senate/htm/2024-SEBH-0747.htm"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2024-07-15",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2023-2024/billenrolled/Senate/htm/2024-SNB-0747.htm"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2024-07-25",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2023-2024/publicact/htm/2024-PA-0121.htm"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2024-07-25",
+   "url": "https://legislature.mi.gov/documents/2023-2024/publicact/htm/2024-PA-0121.htm",
+   "accessed_utc": "2026-12-13T00:24:10Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "975ee39573f5a793d07cacf58707c42b8ccb0994a46cc376e224004670f36a93",
+   "bytes": 8117153,
+   "raw_text": "data/raw/bills/ledger/mi/MI_2023_SB747.txt",
+   "text_sha256": "733881306f896474e1fc54689c566cf3f5c14da18c27bb6507690b9fdbf373b4",
+   "lines": 36517,
+   "pages": 1
+  },
+  "2025-HB4706": {
+   "number": "HB 4706",
+   "session": "103rd Legislature",
+   "title": "Appropriations: omnibus; appropriations for multiple departments and branches for the fiscal year 2025-2026 and supplemental appropriations for fiscal year 2024-2025; provide for. Creates appropriation act.",
+   "screened_by": "Review: omnibus and supplemental appropriation acts, read for housing supply appropriations (housing funds, missing middle and other housing programs)",
+   "bill_record": "read",
+   "status_date": "2025-10-08",
+   "legiscan_url": "https://legiscan.com/MI/bill/HB4706/2025",
+   "state_url": "https://legislature.mi.gov/Bills/Bill?ObjectName=2025-HB-4706",
+   "history_last": [
+    {
+     "date": "2025-10-07",
+     "action": "Presented To The Governor 10/04/2025 08:52 Am"
+    },
+    {
+     "date": "2025-10-08",
+     "action": "Approved By The Governor 10/07/2025 12:14 Pm"
+    },
+    {
+     "date": "2025-10-08",
+     "action": "Filed With Secretary Of State 10/07/2025 01:30 Pm"
+    },
+    {
+     "date": "2025-10-08",
+     "action": "Assigned Pa 22'25 With Immediate Effect"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-07-01",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2025-HIB-4706.htm"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2025-08-26",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2025-2026/billengrossed/House/htm/2025-HEBH-4706.htm"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2025-10-01",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2025-2026/billengrossed/House/htm/2025-HEBS-4706.htm"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-10-04",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2025-2026/billenrolled/House/htm/2025-HNB-4706.htm"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2025-10-07",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2025-2026/publicact/htm/2025-PA-0022.htm"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2025-10-07",
+   "url": "https://legislature.mi.gov/documents/2025-2026/publicact/htm/2025-PA-0022.htm",
+   "accessed_utc": "2026-12-13T00:24:17Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "f9870420f731d34eedc2dcf052004c7217aa5a4ed0c3f4f993e14a875d55af2a",
+   "bytes": 7208230,
+   "raw_text": "data/raw/bills/ledger/mi/MI_2025_HB4706.txt",
+   "text_sha256": "c51602fea1816337563ec5a63d932bcc65ed77fe17b642f2cbdacb151b3ee52a",
+   "lines": 34198,
+   "pages": 1
+  },
+  "2025-SB878": {
+   "number": "SB 878",
+   "session": "103rd Legislature",
+   "title": "Appropriations: omnibus; supplemental appropriations for multiple departments and branches for the fiscal year 2026-2027 and supplemental appropriations for fiscal year 2025-2026; provide for. Creates appropriation act.",
+   "screened_by": "Review: omnibus and supplemental appropriation acts, read for housing supply appropriations (housing funds, missing middle and other housing programs)",
+   "bill_record": "read",
+   "status_date": "2026-07-29",
+   "legiscan_url": "https://legiscan.com/MI/bill/SB0878/2025",
+   "state_url": "https://legislature.mi.gov/Bills/Bill?ObjectName=2026-SB-0878",
+   "history_last": [
+    {
+     "date": "2026-07-15",
+     "action": "Presented To Governor 7/14/2026 10:30 Am"
+    },
+    {
+     "date": "2026-07-29",
+     "action": "Approved By Governor 7/21/2026 12:50 Pm"
+    },
+    {
+     "date": "2026-07-29",
+     "action": "Filed With Secretary Of State 7/21/2026 2:20 Pm"
+    },
+    {
+     "date": "2026-07-29",
+     "action": "Assigned Pa 0021'26 With Immediate Effect"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2026-03-18",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2025-2026/billintroduced/Senate/htm/2026-SIB-0878.htm"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2026-04-29",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2025-2026/billengrossed/Senate/htm/2026-SEBS-0878.htm"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2026-07-01",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2025-2026/billengrossed/Senate/htm/2026-SEBH-0878.htm"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2026-07-14",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2025-2026/billenrolled/Senate/htm/2026-SNB-0878.htm"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2026-07-22",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2025-2026/publicact/htm/2026-PA-0021.htm"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2026-07-22",
+   "url": "https://legislature.mi.gov/documents/2025-2026/publicact/htm/2026-PA-0021.htm",
+   "accessed_utc": "2026-12-13T00:24:23Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "7d0b9a131cf30d086f19b9bd0bc85fb0a0a7cf7242504956adc1e2ff659d5cf9",
+   "bytes": 7228537,
+   "raw_text": "data/raw/bills/ledger/mi/MI_2025_SB878.txt",
+   "text_sha256": "a3b9706c9b3f0821ed5f5fea8c3083fbd5ae82c0e58d706c0e55f722e9d44919",
+   "lines": 33989,
+   "pages": 1
+  },
+  "2025-SB22": {
+   "number": "SB 22",
+   "session": "103rd Legislature",
+   "title": "Housing: landlord and tenants; return of security deposit by electronic transfer; allow. Amends sec. 9 of 1972 PA 348 (MCL 554.609).",
+   "screened_by": "Review: landlord and tenant acts set aside by the drafter; also read for the 2025 session's sine die effective date (SB 23)",
+   "bill_record": "read",
+   "status_date": "2026-09-22",
+   "legiscan_url": "https://legiscan.com/MI/bill/SB0022/2025",
+   "state_url": "https://legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-0022",
+   "history_last": [
+    {
+     "date": "2026-09-22",
+     "action": "Presented To Governor 9/15/2026 1:24 Pm"
+    },
+    {
+     "date": "2026-09-22",
+     "action": "Approved By Governor 9/21/2026 9:30 Am"
+    },
+    {
+     "date": "2026-09-22",
+     "action": "Filed With Secretary Of State 9/21/2026 11:30 Am"
+    },
+    {
+     "date": "2026-09-22",
+     "action": "Assigned Pa 0102'26 With Immediate Effect"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-01-22",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2025-2026/billintroduced/Senate/htm/2025-SIB-0022.htm"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2026-07-03",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2025-2026/billengrossed/Senate/htm/2025-SEBS-0022.htm"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2026-08-25",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2025-2026/billengrossed/Senate/htm/2025-SEBH-0022.htm"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2026-09-15",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2025-2026/billenrolled/Senate/htm/2025-SNB-0022.htm"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2026-09-22",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2025-2026/publicact/htm/2026-PA-0102.htm"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2026-09-22",
+   "url": "https://legislature.mi.gov/documents/2025-2026/publicact/htm/2026-PA-0102.htm",
+   "accessed_utc": "2026-12-13T00:27:35Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "cb39841c0dda8198ea019645cdb45ead907fe42942940d295f15cd6c1c9d03dd",
+   "bytes": 11171,
+   "raw_text": "data/raw/bills/ledger/mi/MI_2025_SB22.txt",
+   "text_sha256": "a74579ca6e9722ec98065008dbde0a30d35f0688fa32f642dbed6bafec7f62af",
+   "lines": 62,
+   "pages": 1
+  },
+  "2025-SB373": {
+   "number": "SB 373",
+   "session": "103rd Legislature",
+   "title": "Housing: landlord and tenants; limitations on fees charged to tenants; provide for. Amends sec. 3 of 1978 PA 454 (MCL 554.633).",
+   "screened_by": "Review: landlord and tenant acts set aside by the drafter; also read for the 2025 session's sine die effective date (SB 23)",
+   "bill_record": "read",
+   "status_date": "2026-09-22",
+   "legiscan_url": "https://legiscan.com/MI/bill/SB0373/2025",
+   "state_url": "https://legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-0373",
+   "history_last": [
+    {
+     "date": "2026-09-22",
+     "action": "Presented To Governor 9/15/2026 1:26 Pm"
+    },
+    {
+     "date": "2026-09-22",
+     "action": "Approved By Governor 9/21/2026 9:32 Am"
+    },
+    {
+     "date": "2026-09-22",
+     "action": "Filed With Secretary Of State 9/21/2026 11:32 Am"
+    },
+    {
+     "date": "2026-09-22",
+     "action": "Assigned Pa 0103'26 With Immediate Effect"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-06-10",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2025-2026/billintroduced/Senate/htm/2025-SIB-0373.htm"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2026-07-03",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2025-2026/billengrossed/Senate/htm/2025-SEBS-0373.htm"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2026-08-25",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2025-2026/billengrossed/Senate/htm/2025-SEBH-0373.htm"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2026-09-15",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2025-2026/billenrolled/Senate/htm/2025-SNB-0373.htm"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2026-09-22",
+     "mime": "text/html",
+     "state_link": "https://legislature.mi.gov/documents/2025-2026/publicact/htm/2026-PA-0103.htm"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2026-09-22",
+   "url": "https://legislature.mi.gov/documents/2025-2026/publicact/htm/2026-PA-0103.htm",
+   "accessed_utc": "2026-12-13T00:27:39Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "a365cb3933f9cdbb972c585580bcf52fcbac9389e71ee0c2320677b28a98b7ce",
+   "bytes": 15895,
+   "raw_text": "data/raw/bills/ledger/mi/MI_2025_SB373.txt",
+   "text_sha256": "eb3b9ed02c55556aaa8d2f7642d4272eeb16773f5eff8c3795f956a9313b25e2",
+   "lines": 110,
+   "pages": 1
   }
  },
- "finished_utc": "2026-12-12T22:21:41Z"
+ "finished_utc": "2026-12-12T22:21:41Z",
+ "extra_reads": [
+  {
+   "utc": "2026-12-13T00:08:03Z",
+   "bills": [
+    "2023-HB4001",
+    "2023-HB4375",
+    "2023-HB5074",
+    "2023-HB5096",
+    "2023-SB289",
+    "2023-SB302",
+    "2025-SB581",
+    "2025-SB721",
+    "2025-SB722",
+    "2025-SB723",
+    "2025-HB5571",
+    "2025-HB6074",
+    "2025-SB52",
+    "2025-HB4187"
+   ],
+   "why": "Passed titles found by hand that may change housing tax treatment, financing or building rules (brownfield, TIF, renaissance zones, land bank, commercial rehabilitation, PACE, housing code sunset, residential purchase limits)"
+  },
+  {
+   "utc": "2026-12-13T00:10:25Z",
+   "bills": [
+    "2025-HB4961"
+   ],
+   "why": "Amends sec. 695 of the income tax act, which directs income tax revenue to the Michigan housing and community development fund under 2023 PA 4"
+  },
+  {
+   "utc": "2026-12-13T00:11:00Z",
+   "bills": [
+    "2023-HB4007",
+    "2023-SB740"
+   ],
+   "why": "Prevailing wage reenactment and apprentice ratio rules could change construction cost for housing; checking reach"
+  },
+  {
+   "utc": "2026-12-13T00:24:27Z",
+   "bills": [
+    "2023-HB4016",
+    "2023-SB7",
+    "2023-HB4292",
+    "2023-HB4437",
+    "2023-SB747",
+    "2025-HB4706",
+    "2025-SB878"
+   ],
+   "why": "Review: omnibus and supplemental appropriation acts, read for housing supply appropriations (housing funds, missing middle and other housing programs)"
+  },
+  {
+   "utc": "2026-12-13T00:27:40Z",
+   "bills": [
+    "2025-SB22",
+    "2025-SB373"
+   ],
+   "why": "Review: landlord and tenant acts set aside by the drafter; also read for the 2025 session's sine die effective date (SB 23)"
+  }
+ ]
 }

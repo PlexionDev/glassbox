@@ -122,7 +122,7 @@ def fetch_url(abbr: str, ref: str, url: str, why: str) -> None:
     from bills.law_ledger import _read, robots_verdict
     rec = manifest(abbr)
     host = urlparse(url).hostname or ""
-    corpus = json.loads((ROOT / "pipeline" / "law" / "jurisdictions.json").read_text())["jurisdictions"]
+    corpus = {j["abbr"]: j for j in json.loads((ROOT / "pipeline" / "law" / "jurisdictions.json").read_text())["jurisdictions"]}
     allowed = set(rec["robots"]) | {urlparse(u).hostname for j in [corpus.get(abbr.upper(), {})] for st in j.get("statutes", [])
                                       for u in ([st["url"]] if st.get("url") else []) + st.get("urls", [])}
     if host not in allowed:

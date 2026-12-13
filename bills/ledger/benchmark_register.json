@@ -729,27 +729,27 @@
   },
   "MI": {
    "fips": "26",
-   "ledger": null,
+   "ledger": "bills/ledger/mi.json",
    "levers": {
     "adu": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "missing_middle": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. SB 23 (2025) widens unplatted land divisions but sets no homes per lot; the missing middle housing program funded by SB 7 (2023), HB 4437 (2023) and SB 747 (2024) is a grant to developers, not a rule allowing more homes on a lot."
     },
     "tod": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "parking": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "fees": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     }
    },
    "applied_laws": []
@@ -1241,27 +1241,66 @@
   },
   "RI": {
    "fips": "44",
-   "ledger": null,
+   "ledger": "bills/ledger/ri.json",
    "levers": {
     "adu": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "partial_state_law",
+     "ledger_id": "RI-S2998-2024",
+     "differs": [
+      "One ADU per lot is by right only on residential lots of at least 20,000 square feet, inside an existing building's footprint, or for a family member with disabilities on an owner occupied lot; elsewhere it is not by right",
+      "Towns may cap size, but not below 900 square feet for a studio or one bedroom or 1,200 for two bedrooms (or 60 percent of the home if less)",
+      "Up to one parking space per ADU bedroom may be required",
+      "Short-term rental of an ADU is barred"
+     ],
+     "note": "Screen: every session from 2023 to 2026.",
+     "citation": "S 2998 Sub A (2024) and H 7062 Sub A (2024), identical, both signed 2024-06-25; amends R.I. Gen. Laws 45-24-31, 45-24-37 and 45-24-73 and repeals 45-24-74",
+     "effective_date": "2024-06-25",
+     "fetched": true,
+     "source_url": "https://webserver.rilegislature.gov/BillText24/SenateText24/S2998A.pdf"
     },
     "missing_middle": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "partial_state_law",
+     "ledger_id": "RI-H5798-2025",
+     "differs": [
+      "Allows attached single-family homes only in residential districts that already allow two or more units, at the same density; it adds no homes to single-family lots",
+      "H 5796 (2025) also requires towns in the urban services boundary to provide for homes other than single-family detached where water and sewer exist, without a set number"
+     ],
+     "note": "Screen: every session from 2023 to 2026.",
+     "citation": "H 5798 Sub A as amended (2025), signed 2025-06-27; Senate companion S 1083 (its passed substitute, also read, has the same text); amends R.I. Gen. Laws 45-24-33 and 45-24-37",
+     "effective_date": "2026-01-01",
+     "fetched": true,
+     "source_url": "https://webserver.rilegislature.gov/BillText25/HouseText25/H5798Aaa.pdf"
     },
     "tod": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "partial_state_law",
+     "ledger_id": "RI-S3303-2026",
+     "differs": [
+      "Caps parking near existing transit at one space per multifamily unit; it sets no density near transit",
+      "S 1052 (2023) and H 5794 (2025) add only a voluntary transit oriented pilot fund"
+     ],
+     "note": "Screen: every session from 2023 to 2026.",
+     "citation": "S 3303 (2026), signed 2026-06-23; House companion H 8005 (its passed substitute, also read, has the same text); amends R.I. Gen. Laws 45-24-33",
+     "effective_date": "2026-06-23",
+     "fetched": true,
+     "source_url": "https://webserver.rilegislature.gov/BillText26/SenateText26/S3303.pdf"
     },
     "parking": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "partial_state_law",
+     "ledger_id": "RI-S3303-2026",
+     "differs": [
+      "Caps at one space per unit only for multifamily within a quarter mile of a regional mobility hub or an eighth mile of a frequent transit stop",
+      "Other caps reach only certain projects: adaptive reuse (S 1035 of 2023, then H 5794 of 2025), comprehensive permit units up to two bedrooms (S 1037 of 2023), ADUs (one space per bedroom, S 2998 of 2024) and attached single-family homes (two spaces per unit)",
+      "Parking minimums elsewhere are not removed or capped"
+     ],
+     "note": "Screen: every session from 2023 to 2026.",
+     "citation": "S 3303 (2026), signed 2026-06-23; House companion H 8005 (its passed substitute, also read, has the same text); amends R.I. Gen. Laws 45-24-33",
+     "effective_date": "2026-06-23",
+     "fetched": true,
+     "source_url": "https://webserver.rilegislature.gov/BillText26/SenateText26/S3303.pdf"
     },
     "fees": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. S 2998 (2024) only bars ADU fees above those for a new single-family home; it does not cut fees."
     }
    },
    "applied_laws": []
