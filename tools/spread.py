@@ -153,12 +153,12 @@ _ACTIVE = [0]
 
 
 def _merge_gate_running() -> bool:
-    return subprocess.run(["pgrep", "-f", r"^(/bin/)?bash .*merge5b\.sh"], capture_output=True).returncode == 0
+    return subprocess.run(["pgrep", "-f", r"merge5b?\.sh"], capture_output=True).returncode == 0
 
 
 def _allowed(cap: int, active: int) -> int:
     """Coordinator's load rule (2026-12-12): up to `cap` at once while the 1-minute load is under 40; back to 1 above 60
-    or while a merge gate (merge5b.sh) runs; between 40 and 60, start nothing new beyond what is running."""
+    or while any process whose command line names merge5.sh or merge5b.sh runs; between 40 and 60, start nothing new beyond what is running."""
     load = os.getloadavg()[0]
     if load > 60 or _merge_gate_running():
         return 1
